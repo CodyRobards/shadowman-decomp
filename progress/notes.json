@@ -119013,15 +119013,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  },
  {
-  "function": "update_effect_parent",
-  "text": "Clean rev 533a0a60 (5500): frame 0x60 correct, pad48 after unk44 needed, locals struct {vec[3];pad4;buf[16]} no leading pad. Remaining: $f1 vs $f0 allocation from reused temps (saved_best 3420 uses per-site temp_f0_N), loop pointer form differs.\nClean rewrite, single reused temp/t variables\n5500 vs saved_best 3420; frame/offsets fixed",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796871200.834283,
-  "score_before": 8362,
-  "score_after": 5500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
- },
- {
   "function": "update_trail_effect",
   "text": "Score 2809 after: func_802AA3E0(void*) single arg, sp78 quat widened to [4], sp10pad[2] after sp10 (frame now 0xA0, sp28 at 0x28 matches). Remaining stack diff: candidate sp68=0x50, sp78=0x60, sp58(block-local)=0x70; target sp58=0x58, sp68=0x68, sp78=0x78. Moving sp58 decl to top before sp68 scored 2823 (worse). Target has unexplained 12-byte gap at 0x4C and 4-byte pads at 0x64/0x74, suggesting sp58 may be 16 bytes and/or a 12-byte local after sp28. Matrix blocks also differ in load order (target interleaves DC0/D590 rows, diff row108 target DC0 vs candidate DC4).",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -119800,15 +119791,6 @@
   "score_before": 5167,
   "score_after": 3380,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:966c8b6c03ec9e7a910a16f5cba99e7628ce92fef7bee99b38d8d6f8117f5553"
- },
- {
-  "function": "update_effect_parent",
-  "text": "Best 3265 (rev 03f10ce84287045c36f9); verified this session. Kept: loop sentinel &unksp50->&sp40[16] (frame 0x60). Tried and judged worse: counter-index loop sp40[var_s0*4+N] (5555); pointer-loop store reorder +0,+1,+2 (3555); condition-arm swap to if(temp_f3<=temp_f0_9) on top of reorder (3810, still bc1f, loop IV still anchored sp+0x43). Remaining from row 62: float regalloc (temp_f9_4 etc.), lui/lwc1 order for 0x215D84/88 vs unk14, loop pointer form (ours $a0=sp+0x43 negative offsets vs target $v1=sp+0x40 base, copies to $a0/$a1/$a2, end $t1=sp+0x50), DA4/DA8 load order (row182), bc1f vs bc1t/bc1tl on c.eq.s/c.le.s tests.\nsentinel &sp40[16] kept (3265); counter-index loop 5555; store reorder +0/+1/+2 3555; condition-arm swap 3810\n3275 -> 3265 via sentinel; frame matches 0x60",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796877280.8361175,
-  "score_before": 3275,
-  "score_after": 3265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
   "function": "sweep_effect_contacts",
@@ -120833,15 +120815,6 @@
   "score_before": 330,
   "score_after": 330,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:2092112c25a12e6b1fde2c6956d7a5821430a34b2890b1646590c7fd616ee5d9"
- },
- {
-  "function": "update_effect_parent",
-  "text": "New floor 3205 (86.6%), rev 6eb531577856e582aa4c. Winning edit: stage the k load into a named local before the else-branch statements (`var_f0 = D_8007DB78_unk14; f28 += var_f0 * const; f4C -= var_f0 * const;`) \u2014 recovered ~60\u219253 diff rows; target shape is lwc1 k first, const via $at, mul into the k register. Also verified: loop clamp must stay NEGATIVE form `if (!(lim <= x)) plain else sub` (positive form 3520 worse); volatile consts 4130 worse. Remaining 53 rows: (1) k register still f2 vs target f1 and second statement reuses f2 vs target re-loads k (target has lwc1 $f1,0x14($v0) twice \u2014 try TWO staged locals or reload per statement); (2) clamp blocks: target materializes 0x80000000 (lui) inside the taken arm AFTER the branch, mine hoists before; (3) color loop: target walk ptr $v1 + copies move a0/a1/a2=v1 for byte stores at offsets 2/1/0, end t1=sp+0x50, alpha move t0,v1; mine walk $a1, byte base a0=sp+0x43 offsets -1/-2. Next untested: two separate staged k locals (one per statement), and separate named pointer locals for the byte stores.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796886279.9833436,
-  "score_before": 3265,
-  "score_after": 3205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
   "function": "func_80248D18",
@@ -125258,15 +125231,6 @@
   "score_before": 285,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
- },
- {
-  "function": "update_effect_parent",
-  "text": "At ctx116, current verified baseline 3205. Absolute 0x215DA4 staged beside 0x215DA8 before loop gave 3095 (linked). Two real (u32) casts then gave 2705, rev 0c810dc7eb08c19ae0d6: they fix the pair of bc1tl/sub delay slots, but introduce unresolved .rdata at both 2^31 loads (thus not linkable). Two volatile global reloads made 3765 by folding D_8007DB78+0x14 to D_8007DB8C. RGBA struct p->b/g/r/a loop with a shared color temp gave 3080 on the linked source, kept induction pointer split. Next step: on the 3095 linked source (rev ce97fb48e69b51dd9bd6), express both manual alpha conversions with a separate conditional mutation of the f32 value followed by conversion/OR in each arm; preserve the absolute 0x215D90 and 0x215D9C loads while targeting bc1tl with sub.s in its delay slot. Session auto-released at 5 tries.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796966694.0009558,
-  "score_before": 3095,
-  "score_after": 2705,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
   "function": "func_802A811C",
@@ -129796,15 +129760,6 @@
   "score_before": 50,
   "score_after": 50,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ffd2c6ea6e126955a1f3ae880bddb28c5a6db53d5373231334d8e8c6921115cc"
- },
- {
-  "function": "update_effect_parent",
-  "text": "KEY: the saved best (2575, rev a3092ca88d88aa1325c4) does NOT link \u2014 its two `(u32)` float casts at var_v1/var_v1_2 emit `.rdata+0x0/+0x4` relocations for the 2^32 double correction (judge reports \"your code refers to .rdata+0x0 where the ROM's code has no address\"). It cannot be a real match.\n\nBest LINKED candidate found: rev e283694a169a6d09672c, score 2970. It differs from saved best only by replacing the two `(u32)` casts with explicit conversions exactly as in the m2c draft:\n  temp_f9_2 = inline_fn(0x215D90); if (temp_f9_2 <= temp_f0_7) var_v1 = (s32)(temp_f0_7 - temp_f9_2) | 0x80000000; else var_v1 = (s32) temp_f0_7;\nand the same for var_v1_2 with 0x215D9C / temp_f9_3. This reproduces the target's `bc1tl`/`sub.s` delay-slot pairs and removes .rdata. Frame stays 0x60 (correct).\n\nOther trials from this pass:\n- 059b19e... (4870): full rewrite staging scale before loop, changing `field *= mult` to `mult * field`, switching to `u8 *`, and removing the `do{}while(0)` wrapper around byte stores \u2014 frame became 0x68 (wrong). Avoid bundling those edits.\n- bf5e588... (3960): unconditional `p[2] = 0xFF;` before `if (temp_f2 == 0.0f)` \u2014 worse (3 more introduced mismatches), does not produce the target's delay-slot sb.\n- 0110424... (3160): adding a named `char *end = &sp40[16]` and using `while (var_v1_3 < end)` \u2014 slightly better than 3960 but still worse than 2970; pointer rotation unchanged.\n\nRemaining differences in the 2970 candidate: D_8007DB78_unk14 allocated to $f2 (target $f1) and the constant 0x215D84 to $f1 (target $f0); the byte-store loop pointer is rotated (`addiu $a0,$sp,0x43` with stores at -1/-2 offsets) while target keeps `addiu $v1,$sp,0x40` with stores at +2/+1/+0 and the increment at the bottom; `bc1f` vs target `bc1tl` at the temp_f2==0 branch; several `mul.s` operand orders. A `-fno-strength-reduce` profile was previously recorded at score 1700 with the original source \u2014 that is the most promising separate avenue.\nexplicit threshold conversions (fixed linking, score 2970), unconditional p[2]=0xFF (3960), named end pointer (3160), full multiplication-order rewrite (4870)\nlinked candidate obtained; FPU registers and byte-store pointer rotation still differ; saved best 2575 remains non-linking",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797492422.1284084,
-  "score_before": 2705,
-  "score_after": 2575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
   "function": "func_802A811C",
@@ -135344,14 +135299,6 @@
   "score_after": null
  },
  {
-  "function": "update_effect_parent",
-  "text": "Not matched. The m2c draft doesn't compile: the f64 divisor appears as `(second half of f64)` in three places, and the `M2C_FIELD`/`M2C_UNK` helper block must be included in the source. My trial compile omitted that block and failed to parse, so there is no scored mismatch yet. Next step: restore the m2c defines block, replace each `(second half of f64)` with the constant the assembly loads (ldc1 in get_assembly), and compile once for the first real mismatch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795543241.1275697,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "run_actor_move_step",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at func_8028C94C.s line 50 is a switch jump, and its table is not in the imported game data, so no machine draft is possible. Needs the jump table bytes added (memory_regions.json for the overlay) before this can be worked. No C was attempted.",
   "by": "claude-haiku-low-3",
@@ -138321,15 +138268,6 @@
   "score_after": 22045
  },
  {
-  "function": "update_effect_parent",
-  "text": "Not matched; best 8942 (62.7%), unchanged by recompile with M2C_DEFINES. Target frame is 0x60 (sw $s2 at 0x58); candidate frame 0x58 and saves s3-s5. Next step: rewrite the loop/repair block so only s0-s2 are live across calls, then check whether the frame becomes 0x60.\nRecompile of the m2c draft with M2C_DEFINES included, no source change.\nScore 8942, unchanged; 142 differing rows, frame mismatch 0x58 vs 0x60.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795872983.8595371,
-  "score_before": 8942,
-  "score_after": 8942,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
- },
- {
   "function": "handle_effect_contact2",
   "text": "Saved best 2430 (90.3%), revision 283dcfa864d5a54c74c9. Key wins: `*(Words3 *)sp28 = *(Words3 *)&D_8007BD50` struct copy; f32 prototypes `f32 func_8022EBE8(f32)` and `f32 func_8022EC3C(f32)` (removes cvt.d.s); a single `u8 *base = (u8 *)&D_8006A510;` at function top, read as `*(f32 *)(base + 0x80/0x84/0x88)`. Remaining diffs: (1) target computes `lui $s0,%hi(D_8006A510)` / `addiu $s0,$s0,%lo(...)` late (after the arg==2 bne), my base is hoisted to `lui $v0`; (2) float constant load order in arg==2 and arg==0 branches (0x2168E4/E8/EC/F0 and 0x2168F8..0x216904); (3) mov.s $f12 placement. Tried: moving base into each arg branch (2630, worse); base via `&D_8006A510` offset form without local (3430). Next step: keep the top-level base but try `base` declared inside arg==2 branch only, with arg==0 using `(u8*)&D_8006A510 + 0x80` directly, to test whether the late lui matches.",
   "by": "claude-haiku-low-1",
@@ -139999,15 +139937,6 @@
   "score_after": 17186
  },
  {
-  "function": "update_effect_parent",
-  "text": "Not matched. Measured this session: the m2c-based candidate (revision b11fa92c535967fad3fe, pasted as-is with M2C_DEFINES) scores 9172 (61.7%), 240 target vs 235 mine insns, 127 differing rows. The saved historical best is 8942 from an earlier agent (different source). The first mismatch is the stack frame: target is addiu $sp,-0x60 with s0-s2/ra saved at 0x50-0x58, mine is -0x58 and saves s0-s5 at 0x38-0x50. Also, the literal float reads like *(f32 *)0x215D78 need named globals to compile cleanly, and the data it uses (D_8007DB78, D_8007DB8C) is wrong in the draft (the target loads D_8007DB78 via %lo and lwc1 0x14 of it). Next step: remove the s3-s5 live values (the loop index and the fbits temporaries) so only s0-s2 are live across the calls; then check whether the frame becomes 0x60.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795958715.6876698,
-  "score_before": 8942,
-  "score_after": 8942,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
- },
- {
   "function": "run_actor_move_step",
   "text": "Blocked, no matching C. The compile of the candidate fails to parse: `extern M2C_UNK jtbl_2153C0;` is invalid because M2C_UNK is only defined in the m2c defines block, so declare it as `extern s32 jtbl_2153C0[];` instead. The real blocker is that the jr at func_8028C94C.s line 50 is a switch jump whose table (jtbl_2153C0) is not in the imported game data, so the cases can't be drafted. Next step: import the jump-table bytes for this overlay (memory_regions.json), then regenerate the m2c draft so the switch cases exist.",
   "by": "claude-haiku-low-10",
@@ -141531,15 +141460,6 @@
   "score_before": 6952,
   "score_after": 2094,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8d5497c9dcecf8e2008ae895cf3f5e6b78be758b0c9e03e2e10f8d5a49a183c"
- },
- {
-  "function": "update_effect_parent",
-  "text": "Frame reservation [layout] improved 6482\u21926474 and emits target -0x60 frame. Best remains 6474. Type variations (float/f32, char/u8, f32[] for D_8007DB78) were neutral. Remaining target uses D_8007DB78 + 0x14 for lwc1; candidate loads from D_8007DB8C and also has wrong integer/float register and stack behavior. Linker still reports orphan .rdata+0/+4, likely tied to constants 0x215D78..0x215D88. Further extern spelling/type edits have no evidence to improve result. Next step: inspect global data definitions for D_8007DB78 and constants near 0x215D78; express actual structure/member accesses and correct literal aliases.\n4 compiles\nAdded 0x10 frame padding, then varied global declarations to f32/u8/f32[]; no instruction changes. Frame padding was the only scored improvement.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796196578.7732148,
-  "score_before": 8942,
-  "score_after": 6474,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
   "function": "run_actor_move_step",
@@ -146507,15 +146427,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f8d5497c9dcecf8e2008ae895cf3f5e6b78be758b0c9e03e2e10f8d5a49a183c"
  },
  {
-  "function": "update_effect_parent",
-  "text": "Best now 6037 (rev 751b0f586bf26063f0f1): frame_padding[0x18] makes the prologue match -0x60. Still open: (1) the target reads the D_8007DB78 base with addiu $v0,%lo(D_8007DB78) and uses 0x14/0x24/0x28($v0) offsets. Our code uses separate externs D_8007DB8C/D_8007558C/D_80075590 that become unresolved .rdata+0x0/+0x4 at link time. Next step: declare D_8007DB78 as a struct or f32 array and read the float constants as ((f32*)D_8007DB78)[n] (or the 0x14/0x24/0x28 offsets) so the link has no .rdata refs. (2) The float constants 0x215D78..0x215DAC are read via inline_fn; the target uses lui $at,0x21 + lwc1 0x5d78($at), so constants are fine. (3) Only the rdata-link issue blocks a scoring pass. Untested.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430442.9618118,
-  "score_before": 12975,
-  "score_after": 6037,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
- },
- {
   "function": "func_802AF97C",
   "text": "Recompiled the saved-best/previous-agent C (revision b6d617b4a8ec549df59e): score 10232, unchanged. Frame is 0x108 against the target's 0x120; the target's stack slots (0x28-0x40 for the vec copies, 0x74/0x78/0x7C for sp74/sp78/sp80, 0x90 for sp90) differ in layout. Target also has a 3-word vec copy through $t0-$t2 and a 0x80000000 float-to-u32 branch that starts at lui $at, 0x21681C. Next step (untested): model the sp28/sp44/spA0/spD0 stack locals as one stack struct sized to fill 0x120 so the frame and the vec copies line up, and keep the rest of the C as is.",
   "by": "claude-haiku-low-38",
@@ -146615,15 +146526,6 @@
   "score_before": 2067,
   "score_after": 2067,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f8d5497c9dcecf8e2008ae895cf3f5e6b78be758b0c9e03e2e10f8d5a49a183c"
- },
- {
-  "function": "update_effect_parent",
-  "text": "Cannot get closer from here without a different approach. Saved best 6037 (rev 751b0f586bf26063f0f1). Two compiles of variants (261cdefc249130c76a1f = 6257, 89bca3b080d94a442e99 = 6887) regressed. The linker blocks every candidate: the float constants at 0x215D78..0x215DAC become unresolved .rdata+0x0/+0x4 on each compile, so the diff can't judge instruction order. Next step: resolve the .rdata float-constant addressing first (confirm which pool symbols the ROM reads at those addresses), then restore saved_best 751b0f586bf26063f0f1 and tune the byte-store order.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431426.1414008,
-  "score_before": 6037,
-  "score_after": 6037,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
   "function": "func_802AF97C",
@@ -151636,15 +151538,6 @@
   "score_before": 650,
   "score_after": 650,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:129d48948f61c242a3cd36f873d41cdb78d9de093350f4553c50b6ca840b238c"
- },
- {
-  "function": "update_effect_parent",
-  "text": "Focused residual experiment (claim 38af77e5faf40b4439866f6d): Candidate aad5f3e3d0fad8731d04 rechecked at 705. Tried deleting the temp_f0_9 assignment before testing direct use; score regressed to 1762. Then changed the if condition to inline `((arg0+0x54)/temp_f2)*scale`; score improved relative to that exploratory branch (1762\u21921182) but still regressed vs saved best 705. Current continuation restored to saved_best. This candidate\u2019s color-loop source has additional frame/stack mismatches, so these scores do not verify the supplied m2c residual hypothesis. Next: test the direct-expression condition against the actual m2c draft as a full compile_and_diff candidate, preserving m2c defines and declarations, or derive a typed local/form that yields target `$f0` multiplication without creating extra live locals.\n\nFocused experiments: saved_best revision aad5f3e3d0fad8731d04 remains best at score 705. Test reversed ratio*scale as scale*ratio: 710; two-step ratio assignment then *=scale: 705 tie, but residual at row 121 remains target mul.s $f0,$f0,$f2 vs candidate mul.s $f2,$f0,$f2. Cast buffer pointer var_v1_3=(char*)sp40 also score 705 tie and does not resolve core multiplier; buffer type s8 regresses 1505; direct indexed stores regress 1725; s8 var_v0 regresses 1485; reusing temp_f0_3 for scaled ratio regresses 750. Repair families scratch_role_reuse/parameter_carriers/dead_copy_source declined due volatile access guard. Remaining clear residual is color loop buffer/pointer mapping and float scratch reuse; maintain 705 baseline. Current claim state should be restored to saved_best before further patch.\n\nAdditional trial on saved_best: swapping the branches to `if (temp_f3 <= temp_f0_9) { subtract and set high-bit } else { truncate }` scored 1410, worse than 705; restored saved_best afterward. Current continuation is saved_best, score 705. Tried 10/12? Use app status for exact count. Pointer cast `(char *)sp40` was an equal-score alternate (705), but is not a saved improvement. Keep baseline. Remaining known blocker is temporary floating register assignment at the scaled color expression (target mul.s f0,f0,f2; candidate writes f2), plus color-buffer pointer/store allocation.",
-  "by": "codex-gpt-6-luna-low-149",
-  "created_at": 1798046527.3525915,
-  "score_before": 705,
-  "score_after": 705,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  },
  {
   "function": "func_80248210",
@@ -162671,5 +162564,112 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5c49b09e17f43bccfe87e2cca6047fd9a22c191ce3fb4068133f876b2f734f0d:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Clean rev 533a0a60 (5500): frame 0x60 correct, pad48 after unk44 needed, locals struct {vec[3];pad4;buf[16]} no leading pad. Remaining: $f1 vs $f0 allocation from reused temps (saved_best 3420 uses per-site temp_f0_N), loop pointer form differs.\nClean rewrite, single reused temp/t variables\n5500 vs saved_best 3420; frame/offsets fixed",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871200.834283,
+  "score_before": 8362,
+  "score_after": 5500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Best 3265 (rev 03f10ce84287045c36f9); verified this session. Kept: loop sentinel &unksp50->&sp40[16] (frame 0x60). Tried and judged worse: counter-index loop sp40[var_s0*4+N] (5555); pointer-loop store reorder +0,+1,+2 (3555); condition-arm swap to if(temp_f3<=temp_f0_9) on top of reorder (3810, still bc1f, loop IV still anchored sp+0x43). Remaining from row 62: float regalloc (temp_f9_4 etc.), lui/lwc1 order for 0x215D84/88 vs unk14, loop pointer form (ours $a0=sp+0x43 negative offsets vs target $v1=sp+0x40 base, copies to $a0/$a1/$a2, end $t1=sp+0x50), DA4/DA8 load order (row182), bc1f vs bc1t/bc1tl on c.eq.s/c.le.s tests.\nsentinel &sp40[16] kept (3265); counter-index loop 5555; store reorder +0/+1/+2 3555; condition-arm swap 3810\n3275 -> 3265 via sentinel; frame matches 0x60",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796877280.8361175,
+  "score_before": 3275,
+  "score_after": 3265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "New floor 3205 (86.6%), rev 6eb531577856e582aa4c. Winning edit: stage the k load into a named local before the else-branch statements (`var_f0 = D_8007DB78_unk14; f28 += var_f0 * const; f4C -= var_f0 * const;`) \u2014 recovered ~60\u219253 diff rows; target shape is lwc1 k first, const via $at, mul into the k register. Also verified: loop clamp must stay NEGATIVE form `if (!(lim <= x)) plain else sub` (positive form 3520 worse); volatile consts 4130 worse. Remaining 53 rows: (1) k register still f2 vs target f1 and second statement reuses f2 vs target re-loads k (target has lwc1 $f1,0x14($v0) twice \u2014 try TWO staged locals or reload per statement); (2) clamp blocks: target materializes 0x80000000 (lui) inside the taken arm AFTER the branch, mine hoists before; (3) color loop: target walk ptr $v1 + copies move a0/a1/a2=v1 for byte stores at offsets 2/1/0, end t1=sp+0x50, alpha move t0,v1; mine walk $a1, byte base a0=sp+0x43 offsets -1/-2. Next untested: two separate staged k locals (one per statement), and separate named pointer locals for the byte stores.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796886279.9833436,
+  "score_before": 3265,
+  "score_after": 3205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "At ctx116, current verified baseline 3205. Absolute 0x215DA4 staged beside 0x215DA8 before loop gave 3095 (linked). Two real (u32) casts then gave 2705, rev 0c810dc7eb08c19ae0d6: they fix the pair of bc1tl/sub delay slots, but introduce unresolved .rdata at both 2^31 loads (thus not linkable). Two volatile global reloads made 3765 by folding D_8007DB78+0x14 to D_8007DB8C. RGBA struct p->b/g/r/a loop with a shared color temp gave 3080 on the linked source, kept induction pointer split. Next step: on the 3095 linked source (rev ce97fb48e69b51dd9bd6), express both manual alpha conversions with a separate conditional mutation of the f32 value followed by conversion/OR in each arm; preserve the absolute 0x215D90 and 0x215D9C loads while targeting bc1tl with sub.s in its delay slot. Session auto-released at 5 tries.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796966694.0009558,
+  "score_before": 3095,
+  "score_after": 2705,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "KEY: the saved best (2575, rev a3092ca88d88aa1325c4) does NOT link \u2014 its two `(u32)` float casts at var_v1/var_v1_2 emit `.rdata+0x0/+0x4` relocations for the 2^32 double correction (judge reports \"your code refers to .rdata+0x0 where the ROM's code has no address\"). It cannot be a real match.\n\nBest LINKED candidate found: rev e283694a169a6d09672c, score 2970. It differs from saved best only by replacing the two `(u32)` casts with explicit conversions exactly as in the m2c draft:\n  temp_f9_2 = inline_fn(0x215D90); if (temp_f9_2 <= temp_f0_7) var_v1 = (s32)(temp_f0_7 - temp_f9_2) | 0x80000000; else var_v1 = (s32) temp_f0_7;\nand the same for var_v1_2 with 0x215D9C / temp_f9_3. This reproduces the target's `bc1tl`/`sub.s` delay-slot pairs and removes .rdata. Frame stays 0x60 (correct).\n\nOther trials from this pass:\n- 059b19e... (4870): full rewrite staging scale before loop, changing `field *= mult` to `mult * field`, switching to `u8 *`, and removing the `do{}while(0)` wrapper around byte stores \u2014 frame became 0x68 (wrong). Avoid bundling those edits.\n- bf5e588... (3960): unconditional `p[2] = 0xFF;` before `if (temp_f2 == 0.0f)` \u2014 worse (3 more introduced mismatches), does not produce the target's delay-slot sb.\n- 0110424... (3160): adding a named `char *end = &sp40[16]` and using `while (var_v1_3 < end)` \u2014 slightly better than 3960 but still worse than 2970; pointer rotation unchanged.\n\nRemaining differences in the 2970 candidate: D_8007DB78_unk14 allocated to $f2 (target $f1) and the constant 0x215D84 to $f1 (target $f0); the byte-store loop pointer is rotated (`addiu $a0,$sp,0x43` with stores at -1/-2 offsets) while target keeps `addiu $v1,$sp,0x40` with stores at +2/+1/+0 and the increment at the bottom; `bc1f` vs target `bc1tl` at the temp_f2==0 branch; several `mul.s` operand orders. A `-fno-strength-reduce` profile was previously recorded at score 1700 with the original source \u2014 that is the most promising separate avenue.\nexplicit threshold conversions (fixed linking, score 2970), unconditional p[2]=0xFF (3960), named end pointer (3160), full multiplication-order rewrite (4870)\nlinked candidate obtained; FPU registers and byte-store pointer rotation still differ; saved best 2575 remains non-linking",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797492422.1284084,
+  "score_before": 2705,
+  "score_after": 2575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Not matched. The m2c draft doesn't compile: the f64 divisor appears as `(second half of f64)` in three places, and the `M2C_FIELD`/`M2C_UNK` helper block must be included in the source. My trial compile omitted that block and failed to parse, so there is no scored mismatch yet. Next step: restore the m2c defines block, replace each `(second half of f64)` with the constant the assembly loads (ldc1 in get_assembly), and compile once for the first real mismatch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795543241.1275697,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Not matched; best 8942 (62.7%), unchanged by recompile with M2C_DEFINES. Target frame is 0x60 (sw $s2 at 0x58); candidate frame 0x58 and saves s3-s5. Next step: rewrite the loop/repair block so only s0-s2 are live across calls, then check whether the frame becomes 0x60.\nRecompile of the m2c draft with M2C_DEFINES included, no source change.\nScore 8942, unchanged; 142 differing rows, frame mismatch 0x58 vs 0x60.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795872983.8595371,
+  "score_before": 8942,
+  "score_after": 8942,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Not matched. Measured this session: the m2c-based candidate (revision b11fa92c535967fad3fe, pasted as-is with M2C_DEFINES) scores 9172 (61.7%), 240 target vs 235 mine insns, 127 differing rows. The saved historical best is 8942 from an earlier agent (different source). The first mismatch is the stack frame: target is addiu $sp,-0x60 with s0-s2/ra saved at 0x50-0x58, mine is -0x58 and saves s0-s5 at 0x38-0x50. Also, the literal float reads like *(f32 *)0x215D78 need named globals to compile cleanly, and the data it uses (D_8007DB78, D_8007DB8C) is wrong in the draft (the target loads D_8007DB78 via %lo and lwc1 0x14 of it). Next step: remove the s3-s5 live values (the loop index and the fbits temporaries) so only s0-s2 are live across the calls; then check whether the frame becomes 0x60.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795958715.6876698,
+  "score_before": 8942,
+  "score_after": 8942,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Frame reservation [layout] improved 6482\u21926474 and emits target -0x60 frame. Best remains 6474. Type variations (float/f32, char/u8, f32[] for D_8007DB78) were neutral. Remaining target uses D_8007DB78 + 0x14 for lwc1; candidate loads from D_8007DB8C and also has wrong integer/float register and stack behavior. Linker still reports orphan .rdata+0/+4, likely tied to constants 0x215D78..0x215D88. Further extern spelling/type edits have no evidence to improve result. Next step: inspect global data definitions for D_8007DB78 and constants near 0x215D78; express actual structure/member accesses and correct literal aliases.\n4 compiles\nAdded 0x10 frame padding, then varied global declarations to f32/u8/f32[]; no instruction changes. Frame padding was the only scored improvement.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796196578.7732148,
+  "score_before": 8942,
+  "score_after": 6474,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Best now 6037 (rev 751b0f586bf26063f0f1): frame_padding[0x18] makes the prologue match -0x60. Still open: (1) the target reads the D_8007DB78 base with addiu $v0,%lo(D_8007DB78) and uses 0x14/0x24/0x28($v0) offsets. Our code uses separate externs D_8007DB8C/D_8007558C/D_80075590 that become unresolved .rdata+0x0/+0x4 at link time. Next step: declare D_8007DB78 as a struct or f32 array and read the float constants as ((f32*)D_8007DB78)[n] (or the 0x14/0x24/0x28 offsets) so the link has no .rdata refs. (2) The float constants 0x215D78..0x215DAC are read via inline_fn; the target uses lui $at,0x21 + lwc1 0x5d78($at), so constants are fine. (3) Only the rdata-link issue blocks a scoring pass. Untested.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430442.9618118,
+  "score_before": 12975,
+  "score_after": 6037,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Cannot get closer from here without a different approach. Saved best 6037 (rev 751b0f586bf26063f0f1). Two compiles of variants (261cdefc249130c76a1f = 6257, 89bca3b080d94a442e99 = 6887) regressed. The linker blocks every candidate: the float constants at 0x215D78..0x215DAC become unresolved .rdata+0x0/+0x4 on each compile, so the diff can't judge instruction order. Next step: resolve the .rdata float-constant addressing first (confirm which pool symbols the ROM reads at those addresses), then restore saved_best 751b0f586bf26063f0f1 and tune the byte-store order.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431426.1414008,
+  "score_before": 6037,
+  "score_after": 6037,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
+ },
+ {
+  "function": "update_effect_parent",
+  "text": "Focused residual experiment (claim 38af77e5faf40b4439866f6d): Candidate aad5f3e3d0fad8731d04 rechecked at 705. Tried deleting the temp_f0_9 assignment before testing direct use; score regressed to 1762. Then changed the if condition to inline `((arg0+0x54)/temp_f2)*scale`; score improved relative to that exploratory branch (1762\u21921182) but still regressed vs saved best 705. Current continuation restored to saved_best. This candidate\u2019s color-loop source has additional frame/stack mismatches, so these scores do not verify the supplied m2c residual hypothesis. Next: test the direct-expression condition against the actual m2c draft as a full compile_and_diff candidate, preserving m2c defines and declarations, or derive a typed local/form that yields target `$f0` multiplication without creating extra live locals.\n\nFocused experiments: saved_best revision aad5f3e3d0fad8731d04 remains best at score 705. Test reversed ratio*scale as scale*ratio: 710; two-step ratio assignment then *=scale: 705 tie, but residual at row 121 remains target mul.s $f0,$f0,$f2 vs candidate mul.s $f2,$f0,$f2. Cast buffer pointer var_v1_3=(char*)sp40 also score 705 tie and does not resolve core multiplier; buffer type s8 regresses 1505; direct indexed stores regress 1725; s8 var_v0 regresses 1485; reusing temp_f0_3 for scaled ratio regresses 750. Repair families scratch_role_reuse/parameter_carriers/dead_copy_source declined due volatile access guard. Remaining clear residual is color loop buffer/pointer mapping and float scratch reuse; maintain 705 baseline. Current claim state should be restored to saved_best before further patch.\n\nAdditional trial on saved_best: swapping the branches to `if (temp_f3 <= temp_f0_9) { subtract and set high-bit } else { truncate }` scored 1410, worse than 705; restored saved_best afterward. Current continuation is saved_best, score 705. Tried 10/12? Use app status for exact count. Pointer cast `(char *)sp40` was an equal-score alternate (705), but is not a saved improvement. Keep baseline. Remaining known blocker is temporary floating register assignment at the scaled color expression (target mul.s f0,f0,f2; candidate writes f2), plus color-buffer pointer/store allocation.",
+  "by": "codex-gpt-6-luna-low-149",
+  "created_at": 1798046527.3525915,
+  "score_before": 705,
+  "score_after": 705,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fee787ab3354c716b8cfc586ae79bca036588ae39b7403c1a837c35853ff29a7"
  }
 ]
