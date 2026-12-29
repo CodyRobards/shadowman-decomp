@@ -21,8 +21,8 @@ typedef struct {
 
 extern SndSlot D_8004DB48[];
 extern f32 gAudioVolumes;
-s16 func_8010F020(void *, void *);
-void func_8010FD60(void *, s16);
+s16 sndp_alloc_sound(void *, void *);
+void sndp_set_sound(void *, s16);
 void alSndpSetPitch(void *, s32);
 void alSndpSetFXMix(void *, u8);
 void alSndpSetPan(void *, u8);
@@ -37,14 +37,14 @@ s32 func_8010836C(void *sndp, SndInfo *info, s32 index, s8 arg3) {
         return -1;
     }
     slot = &D_8004DB48[index];
-    slot->id = func_8010F020(sndp, (*((void ***)D_8004DB48 - 1))[info->unkC]);
+    slot->id = sndp_alloc_sound(sndp, (*((void ***)D_8004DB48 - 1))[info->unkC]);
     if (slot->id >= 0) {
         slot->active = 1;
         slot->unk7 = arg3;
         slot->unk6 = info->unk8;
         slot->unk8 = info->unkC;
         slot->unkA = info->unkE;
-        func_8010FD60(sndp, slot->id);
+        sndp_set_sound(sndp, slot->id);
         alSndpSetPitch(sndp, info->unk10);
         alSndpSetFXMix(sndp, info->unk9);
         alSndpSetPan(sndp, info->unkA);

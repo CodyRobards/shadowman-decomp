@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8004DA90;
+extern M2C_UNK gMusicState;
 extern s32 D_8004DB48;
 
 void func_801085C4(void) {
@@ -30,8 +30,8 @@ void func_801085C4(void) {
         var_a0 += 1;
         var_v1 += 3;
     } while (var_a0 < 0x10);
-    if ((M2C_FIELD(&D_8004DA90, s32 *, 0) == 1) && (M2C_FIELD(&D_8004DA90, s16 *, 0x14) == 0)) {
-        M2C_FIELD(&D_8004DA90, s32 *, 0) = 3;
+    if ((M2C_FIELD(&gMusicState, s32 *, 0) == 1) && (M2C_FIELD(&gMusicState, s16 *, 0x14) == 0)) {
+        M2C_FIELD(&gMusicState, s32 *, 0) = 3;
     }
 }
 

@@ -15,7 +15,7 @@ inline static Slot *inline_fn(char *arg0)
   return (Slot *) arg0;
 }
 
-s32 func_8010F020(void *arg0, void *arg1)
+s32 sndp_alloc_sound(void *arg0, void *arg1)
 {
   s16 i;
   Slot *base;

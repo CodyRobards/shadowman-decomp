@@ -12,9 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800512E8;
-
-s32 func_8011B5BC(void) {
-    return D_800512E8;
+s32 sndp_sound_state(void *arg0) {
+    return M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x3C) * 0x30) + M2C_FIELD(arg0, s32 *, 0x40)), s32 *, 0x28);
 }
 

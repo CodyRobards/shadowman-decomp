@@ -18,7 +18,7 @@ s32 func_80237428();
 s32 flag_is_set();
 extern s32 D_8002D4B4;
 extern s32 D_8002D2B4;
-extern s32 gObjectListHeads;
+extern void **gObjectListHeads;
 extern char D_80052770[];
 extern void *gCurrentLevel;
 extern s32 gFrameCount;
@@ -66,7 +66,7 @@ void update_puzzle_trigger(void *trigger) {
     case 0:
         M2C_FIELD(state, s32 *, 0xC) = (s32) M2C_FIELD(puzzle, s16 *, 0x7A);
         M2C_FIELD(puzzle, s16 *, 0x7A) = 0;
-        node = *(s32 *)*(s32 *)((M2C_FIELD(puzzle, s8 *, 0x71) * 4) + gObjectListHeads);
+        node = *(void **)gObjectListHeads[M2C_FIELD(puzzle, s8 *, 0x71)];
         M2C_FIELD(state, void **, 0x14) = NULL;
         if (node != NULL) {
             shapeA = 0x161;
@@ -199,5 +199,3 @@ state3:
         break;
     }
 }
-
-

@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8004DA90;
+extern M2C_UNK gMusicState;
 
 void func_8010830C(void *arg0) {
     M2C_UNK *__base_D_8004DA90;
     s32 temp_v0;
     s16 var_v1;
 
-    __base_D_8004DA90 = &D_8004DA90;
+    __base_D_8004DA90 = &gMusicState;
     M2C_FIELD(__base_D_8004DA90, u16 *, 0x18) = (u16) M2C_FIELD(arg0, u16 *, 8);
     M2C_FIELD(__base_D_8004DA90, s16 *, 0x1A) = (s16) (s32) ((f32) M2C_FIELD(arg0, s16 *, 0xA) * *(f32 *)0x10059C);
     M2C_FIELD(__base_D_8004DA90, u16 *, 0x1C) = (u16) M2C_FIELD(arg0, u16 *, 0xC);

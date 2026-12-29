@@ -17,15 +17,15 @@ typedef struct {
     void *unk8;
 } SndGlob;
 
-extern SndState D_8004DAEC;
-extern SndGlob D_8004DA90;
+extern SndState gSoundPlayer;
+extern SndGlob gMusicState;
 extern volatile u8 D_8004DAD4;
 extern f32 gAudioVolumes;
 extern u8 D_8004DF20[];
-void func_80107E64(void);
-void func_8010FD60(void *, s16);
-s32 func_8010F130(void *);
-void func_8010F0E0(void *, s16);
+void update_music(void);
+void sndp_set_sound(void *, s16);
+s32 sndp_sound_state(void *);
+void sndp_free_sound(void *, s16);
 void alSndpSetVol(void *, s16);
 void alSndpPlay(void *);
 void alSndpStop(void *);
@@ -45,16 +45,16 @@ void func_80108630(void) {
     SndSlot *slot;
     void *sndp;
 
-    sndp = &D_8004DAEC;
-    func_80107E64();
+    sndp = &gSoundPlayer;
+    update_music();
     index = -1;
-    slot = D_8004DAEC.slots;
+    slot = gSoundPlayer.slots;
     for (i = 0; i < 16; i++, slot++) {
         switch (slot->active) {
         case 2:
-            func_8010FD60(sndp, slot->id);
-            if (func_8010F130(sndp) == 0) {
-                func_8010F0E0(sndp, slot->id);
+            sndp_set_sound(sndp, slot->id);
+            if (sndp_sound_state(sndp) == 0) {
+                sndp_free_sound(sndp, slot->id);
                 counter_tmp = D_8004DAD4;
                 slot->active = 0;
                 counter_tmp++;
@@ -63,16 +63,16 @@ void func_80108630(void) {
             break;
         case 6:
             slot->active = 1;
-            func_8010FD60(sndp, slot->id);
+            sndp_set_sound(sndp, slot->id);
             alSndpSetVol(sndp, (s16)(slot->unkA * gAudioVolumes));
             /* fall through */
         case 1:
-            func_8010FD60(sndp, slot->id);
-            if (func_8010F130(sndp) == 0) {
+            sndp_set_sound(sndp, slot->id);
+            if (sndp_sound_state(sndp) == 0) {
                 if (slot->unk7 != 0) {
                     alSndpPlay(sndp);
                 } else {
-                    func_8010F0E0(sndp, slot->id);
+                    sndp_free_sound(sndp, slot->id);
                     counter_tmp = D_8004DAD4;
                     slot->active = 0;
                     counter_tmp++;
@@ -81,10 +81,10 @@ void func_80108630(void) {
             }
             break;
         case 4:
-            func_8010FD60(sndp, slot->id);
-            state = func_8010F130(sndp);
+            sndp_set_sound(sndp, slot->id);
+            state = sndp_sound_state(sndp);
             if (state == 0) {
-                func_8010F0E0(sndp, slot->id);
+                sndp_free_sound(sndp, slot->id);
                 counter_tmp = D_8004DAD4;
                 slot->active = 0;
                 counter_tmp++;
@@ -112,7 +112,7 @@ void func_80108630(void) {
             func_801085C4(sndp);
             break;
         case 3:
-            D_8004DA90.unk8 = msg;
+            gMusicState.unk8 = msg;
             break;
         case 4:
             func_8010830C(msg);

@@ -19,7 +19,7 @@ typedef struct {
     s32 c;
 } Msg2;
 
-s32 func_80106874(s32 arg0) {
+s32 stream_create(s32 arg0) {
     s32 queue[6];
     Msg1 m1;
     Msg2 m2;

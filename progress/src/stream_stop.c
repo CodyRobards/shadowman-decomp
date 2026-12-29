@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_800512E8;
 
-void func_8011B5CC(void) {
+void stream_stop(void) {
     D_800512E8 = 0;
 }
 
