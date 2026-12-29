@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK update_camera_effect(M2C_UNK);                     /* extern */
 
-void func_80266298(void) {
-    update_camera_effect(1);
+void update_camera_effect_0(void) {
+    update_camera_effect(0);
 }
 

@@ -51,7 +51,7 @@ extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
 extern s32 spawn_effect_at(Vec662B4 *, Vec662B4 *, void *, s32, s32, s32);
 extern void play_indexed_sound(void *, s32);
-extern char D_21798C[];
+extern char gCameraEffectDef[];
 extern s32 D_800458F0;
 extern Vec662B4 *gView;
 extern Camera662B4 gSweepState;
@@ -169,7 +169,7 @@ void update_camera_effect(s32 arg0)
       pos.z = gSweepState.position.z;
     }
   }
-  result = spawn_effect_at(&pos, &vel, D_21798C, 0, 0, 0);
+  result = spawn_effect_at(&pos, &vel, gCameraEffectDef, 0, 0, 0);
   if (gEffectState[arg0 + 0x48] == 0)
   {
     play_indexed_sound(gCameraPos, 0x21);
