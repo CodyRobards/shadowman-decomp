@@ -45,13 +45,11 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
 }
 
 /**
- * Performs one frame of camera update: it clears the camera's per-frame flag, refreshes the water
- * impulse and the underwater camera motions, and restarts the default camera motion while the reset
- * input is free. It then picks a pan rate from which actor slots are occupied, forcing the matching
- * turn input bit for the duration of the pan call, and sweeps a probe line across the water surface in
- * front of the camera. When the probe runs over the sweep state's model it raises the probe and traces
- * again, and on a clear result it resets the camera motion, zeroes the camera's positional offsets and
- * clear
+ * Runs one frame of camera update: clears the camera's frame flag, refreshes the water impulse and the
+ * underwater camera motions, and restarts the default camera motion while the reset input is free. It
+ * picks a pan rate from which actor slots are occupied, forcing the matching turn input bit for the
+ * call, then sweeps a probe line at the water surface in front of the camera and resets the camera
+ * motion and ground-contact state when the probe comes back clear.
  */
 void update_camera(void) {
     Player *sweep;
