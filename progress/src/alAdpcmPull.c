@@ -6,6 +6,7 @@ typedef struct { u8 *base; s32 len; u8 type; u8 flags; union { ALADPCMWaveInfo a
 typedef struct { void *source; void *handler; void *setParam; s16 inp; s16 outp; s32 type; } ALFilter;
 typedef struct { ALFilter filter; void *state; void *lstate; ALRawLoop loop; ALWaveTable *table; s32 bookSize; void *dma; void *dmaState; s32 sample; s32 lastsam; s32 first; s32 memin; } ALLoadFilter;
 Acmd *load_adpcm_chunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+u32 cache_adpcm_book(void *, s32);
 /**
  * libultra ADPCM load filter: emits the A-commands that load the predictor book and decode outCount
  * ADPCM frames into the DMEM output buffer, wrapping around the sample loop when the stream crosses
