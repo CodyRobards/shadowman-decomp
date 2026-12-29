@@ -28,7 +28,7 @@ void func_8021E3BC(void *);
 s32 func_802D0B28(s32, s32, s32);
 extern Level *D_8005E9F0;
 extern Shade *D_8005E9F8;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern Vec D_8005EA30;
 extern Model *gActiveModel;
 extern SavedShade D_80061A20[];
@@ -43,7 +43,7 @@ void func_80237F4C(Spot *spot)
     f32 t, r, dot, slope, scale, inner, inv;
     s32 count;
 
-    if (!func_802D0B28(D_8005EA14, D_800755D9, 0)) return;
+    if (!func_802D0B28(gObjectList, D_800755D9, 0)) return;
     buf = allocBuffer(gActiveModel->numVerts);
     if (buf == NULL) return;
     room = D_8005E9F0->rooms;

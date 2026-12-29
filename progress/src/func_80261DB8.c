@@ -17,7 +17,7 @@ extern Row61DB8 gLevels[];
 extern char D_20DC7C[];
 extern char D_20DC88[];
 extern void *D_8005E9EC;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern Obj61DB8 *D_80072CB0;
 extern s8 D_80073330[];
 extern Obj61DB8 *D_80073360;
@@ -52,9 +52,9 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
     if (arg1 == 0x171) {
         if (flag_is_set(0xA0)) return 0;
     }
-    D_8005E9EC = func_80233CD8(D_8005EA14, arg0->unk24);
+    D_8005E9EC = func_80233CD8(gObjectList, arg0->unk24);
     if (D_8005E9EC == 0) return 0;
-    func_802D0B28(D_8005EA14, arg0->unk24, 1);
+    func_802D0B28(gObjectList, arg0->unk24, 1);
     obj = spawn_object(pos, vel, arg1, arg0->unk18, arg0->unk1C, &D_203A10[arg1]);
     if (obj != 0) {
         if (obj->unk16 != 0x10) {

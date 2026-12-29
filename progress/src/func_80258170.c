@@ -42,7 +42,7 @@ typedef struct {
 } Event258170;
 extern s32 D_80052774;
 extern Room258170 *D_8005E9F0;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 s32 func_802D0B28(s32, s32, s32);
 void func_8026E4CC(Actor258170 *, s32);
 
@@ -60,7 +60,7 @@ void func_80258170(Event258170 *ev) {
         lift->state = 1;
         lift->startY = actor->y;
         old = D_8005E9F0;
-        if (func_802D0B28(D_8005EA14, actor->room, 0) != 0) {
+        if (func_802D0B28(gObjectList, actor->room, 0) != 0) {
 box = D_8005E9F0->boxes; i = 0; if (D_8005E9F0->numBoxes > 0) do { if ((*box).type == 2) {
  f32 dx = (*box).x1 - (*box).x0; f32 dz = (*box).z1 - (*box).z0;
  if (dx > 1000.0f && dz > 1000.0f) { lift->box = &(*box); } }box++; i++; } while (i < D_8005E9F0->numBoxes);

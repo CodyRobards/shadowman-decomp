@@ -11,12 +11,12 @@ struct Link33 {
     void *unused;
     Object33 *object;
 };
-extern Link33 **D_8005EA14;
+extern Link33 **gObjectList;
 extern Position33 D_8005EA30;
 
 void *func_80233CD8(s32 unused, s32 id)
 {
-    Link33 *link = *D_8005EA14;
+    Link33 *link = *gObjectList;
     Object33 *object;
     Position33 *destination = &D_8005EA30;
     if (link->next) {

@@ -17,7 +17,7 @@ extern AnimInfo D_8003A4F4[];
 extern Sweep D_800453D8;
 extern s16 D_8007551C;
 extern Player gCamera;
-extern Vec3f D_8007BE08;
+extern Vec3f gCameraOffset;
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
 {
@@ -29,7 +29,7 @@ static inline void xform(f32 *dst, f32 *v, f32 *m)
     dst[2] = x * m[6] + y * m[7] + z * m[8];
 }
 
-s32 func_802BAC20(f32 rise, f32 reach)
+s32 try_move_camera(f32 rise, f32 reach)
 {
     Vec3f local;
     Vec3f step;
@@ -85,8 +85,8 @@ s32 func_802BAC20(f32 rise, f32 reach)
         gCamera.pos = old;
         return 0;
     }
-    D_8007BE08.x += dx;
-    D_8007BE08.y += dy;
-    D_8007BE08.z += dz;
+    gCameraOffset.x += dx;
+    gCameraOffset.y += dy;
+    gCameraOffset.z += dz;
     return 1;
 }

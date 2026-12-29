@@ -53,7 +53,7 @@ extern s32 D_8002D2B4;
 extern s32 D_800305A0;
 extern s16 D_80052770;
 extern s32 D_8005E90C;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_80072CB0;
 extern s32 gLevelId;
 extern s32 D_80074BF0;
@@ -112,7 +112,7 @@ void func_8025BF90(s32 arg0) {
         func_80259A2C();
         break;
     }
-    func_802D0B28(D_8005EA14, gLevels[arg0].unk4, 1);
+    func_802D0B28(gObjectList, gLevels[arg0].unk4, 1);
     D_8002D2B4 = gLevels[arg0].unk4;
     func_80109DBC();
     func_802D1F54();

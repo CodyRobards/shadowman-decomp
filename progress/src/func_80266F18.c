@@ -49,7 +49,7 @@ extern u16 D_80075534, D_8004541C;
 extern s32 D_80052774, gLevelId;
 extern f32 D_80045418;
 extern MotionAccumulator D_80030E40;
-extern MotionVec D_8007BE08, gExternalMotion, D_8007BEB8;
+extern MotionVec gCameraOffset, gExternalMotion, D_8007BEB8;
 extern MotionOutput D_800453D8;
 extern const MotionMap gLevels[];
 
@@ -82,7 +82,7 @@ void func_80266F18(MotionObject *obj) {
     entries = gCameraMotion.entries;
     decay = func_8011BA50(entries[index].factor, gFrameDelta);
     transformVector(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
-    len = D_8007BE08.x * D_8007BE08.x + D_8007BE08.y * D_8007BE08.y + D_8007BE08.z * D_8007BE08.z;
+    len = gCameraOffset.x * gCameraOffset.x + gCameraOffset.y * gCameraOffset.y + gCameraOffset.z * gCameraOffset.z;
     if (D_8004541C || len > 1.0f) {
         external = 1;
     }

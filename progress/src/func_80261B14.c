@@ -7,13 +7,13 @@ s32 find_object_spawn_arg();
 s32 func_802D0B28();
 extern char D_24F54C[];
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 
 s32 func_80261B14(void *arg0, s32 arg1) {
     void *s0;
 
     s0 = alloc_object();
-    func_802D0B28(D_8005EA14, F(arg0, s16, 0x24), 1);
+    func_802D0B28(gObjectList, F(arg0, s16, 0x24), 1);
     F(s0, u8, 0x71) = F(arg0, u8, 0x25);
     F(s0, u16, 0x7A) = F(arg0, u16, 0x1A);
     F(s0, u16, 0x7C) = F(arg0, u16, 0x1E);

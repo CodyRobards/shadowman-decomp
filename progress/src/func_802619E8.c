@@ -4,7 +4,7 @@ void *spawn_object();
 s32 activate_shape_entities();
 s32 func_802D0B28();
 extern char D_203A10[];
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 
 typedef struct { unsigned char pad_0[4]; float field_4; float field_8; float field_C; int field_10; int field_14; int field_18; int field_1C; unsigned char pad_20[4]; short field_24; } __repair_record_arg0;
 s32 func_802619E8(void *arg0, s32 arg1) {
@@ -38,7 +38,7 @@ s32 func_802619E8(void *arg0, s32 arg1) {
             sp28[1] = var_fv0;
         } while (temp_fv0f <= var_fv0);
     }
-    func_802D0B28(D_8005EA14, ((__repair_record_arg0*)arg0)->field_24, 1);
+    func_802D0B28(gObjectList, ((__repair_record_arg0*)arg0)->field_24, 1);
     temp_v0 = spawn_object(sp18, sp28, arg1, ((__repair_record_arg0*)arg0)->field_18, ((__repair_record_arg0*)arg0)->field_1C, (arg1 * 0x2C) + D_203A10);
     if (temp_v0 != NULL) {
         activate_shape_entities((*(s32 *)((char *)(temp_v0) + 8)));

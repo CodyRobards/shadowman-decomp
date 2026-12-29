@@ -56,7 +56,7 @@ extern s32 D_8004563C;
 extern SceneIndex D_80045640[];
 extern u8 D_8004566C[];
 extern Block45930 D_80045930;
-extern s32 D_8005EA14, D_8006196C;
+extern s32 gObjectList, D_8006196C;
 extern s32 D_80072BC0, D_80072BC4, D_80072BC8, D_80072BCC, D_80072BD0, D_80072BD4, D_80072BD8, D_80072BDC, D_80072BE0, D_80072BE4, D_80072BE8;
 extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, D_80072C18, D_80072C1C;
 extern s32 gLevelId, gAltViewActive;
@@ -184,7 +184,7 @@ void func_802BFE08(void)
     gCameraMotion.m2 = -1;
     start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0, 2);
     func_8023CEE0(&gCamera, &gCameraMotion);
-    func_802D0B28(D_8005EA14, gCamera.room, 1);
+    func_802D0B28(gObjectList, gCamera.room, 1);
     func_802BDFA8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     func_802BE0A8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     if (gEffectState.m23 == 0) {

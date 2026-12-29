@@ -14,7 +14,7 @@ extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern s32 *D_80052778;
 extern void *D_8005E9F0;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 *gView;
 extern s32 D_8006973C;
 extern s32 D_800698A0;
@@ -33,7 +33,7 @@ void func_8025C7C0(void) {
         func_80107D8C(0, -1, 1, 0x7F);
     }
     D_800305B0 = 0;
-    func_802D0B28(D_8005EA14, D_800755D9, 1);
+    func_802D0B28(gObjectList, D_800755D9, 1);
     temp_v1 = *(s32 *)((char *)D_8005E9F0 + 0x10);
     if (temp_v1 != 0) {
         D_800698A0 = temp_v1;

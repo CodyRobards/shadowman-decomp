@@ -17,7 +17,7 @@ M2C_UNK func_802D0B28(s32, s32, M2C_UNK);           /* extern */
 extern s32 D_8002D2B4;
 extern void *D_8005E9F0;
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_8006973C;
 extern s32 D_800698A0;
 
@@ -25,7 +25,7 @@ typedef struct { unsigned char pad_0[16]; int field_10; unsigned char pad_14[8];
 void func_8025D79C(s32 arg0) {
     s32 temp_a0;
 
-    func_802D0B28(D_8005EA14, arg0, 1);
+    func_802D0B28(gObjectList, arg0, 1);
     D_8002D2B4 = D_8005EA0C;
     temp_a0 = ((__repair_record_D_8005E9F0*)D_8005E9F0)->field_10;
     if (temp_a0 != 0) {

@@ -1,7 +1,7 @@
 typedef struct { char pad0[0x24]; f32 x, y, z; } T8026E;
 typedef struct { s16 x, y, z; u8 type; s8 arg; u8 tex; u8 pad; } R8026E;
 T8026E *func_80233CD8(s32, u8);
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 gLevelId;
 extern s32 D_80031110;
 extern s16 D_80075F80;
@@ -26,7 +26,7 @@ s32 find_level_spawn_arg(f32 *pos) {
     for (i = 1; i < count; i++) {
         D_80031110 = i;
         if (RECS[i].type == type) {
-            T8026E *t = func_80233CD8(D_8005EA14, RECS[i].tex);
+            T8026E *t = func_80233CD8(gObjectList, RECS[i].tex);
 
             if (v[0] == RECS[i].x + (s32)t->x && v[1] == RECS[i].y + (s32)t->y && v[2] == RECS[i].z + (s32)t->z) {
                 return RECS[i].arg;

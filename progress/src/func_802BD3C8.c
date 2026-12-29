@@ -15,7 +15,7 @@ extern s32 D_80045678;
 extern Vec3_3C8 D_80045680;
 extern G_3C8 *D_8005E9F0;
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_8006973C;
 extern s32 D_800698A0;
 extern s32 D_80074BFC;
@@ -29,7 +29,7 @@ void func_802D0B28(s32, s32, s32);
 
 void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
 {
-    func_802D0B28(D_8005EA14, arg1, 1);
+    func_802D0B28(gObjectList, arg1, 1);
     D_8002D2B4 = arg1;
     playSound(0x1FB, &D_8007558C, 0);
     D_80030C74 = 5;

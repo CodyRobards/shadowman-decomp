@@ -5,14 +5,14 @@ s32 func_80261408(void);
 s32 flag_is_set();
 s32 func_802D0B28();
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 gLevelId;
 
 s32 func_80262B54(void *arg0, s32 arg1) {
     void *temp_s1;
 
     temp_s1 = alloc_object();
-    func_802D0B28(D_8005EA14, *(s16 *)((u8 *)arg0 + 0x24), 1);
+    func_802D0B28(gObjectList, *(s16 *)((u8 *)arg0 + 0x24), 1);
     *(f32 *)((u8 *)temp_s1 + 0x24) = (f32) *(f32 *)((u8 *)arg0 + 4);
     *(f32 *)((u8 *)temp_s1 + 0x28) = (f32) *(f32 *)((u8 *)arg0 + 8);
     *(f32 *)((u8 *)temp_s1 + 0x2C) = (f32) *(f32 *)((u8 *)arg0 + 0xC);

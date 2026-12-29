@@ -55,7 +55,7 @@ extern s32 gCameraMotion;
 extern Game gContacts;
 extern Entry D_8005EA80[];
 extern s32 gActiveModel;
-extern V3 D_8007BE08;
+extern V3 gCameraOffset;
 f32 sqrtf(f32, f32);
 f32 fabsf(f32);
 void clear_slot_actors(s32);
@@ -166,12 +166,12 @@ void func_8024D0B0(Obj *arg0)
             f32 xDiff = out.x - cam->pos.x;
             f32 yDiff = out.y - cam->pos.y;
             f32 zDiff;
-            D_8007BE08.x = xDiff;
+            gCameraOffset.x = xDiff;
             zDiff = z - cam->pos.z;
-            D_8007BE08.y = yDiff;
+            gCameraOffset.y = yDiff;
             out.z = z;
             cam->pos = out;
-            D_8007BE08.z = zDiff;
+            gCameraOffset.z = zDiff;
           }
         }
       }

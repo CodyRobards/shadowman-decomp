@@ -16,7 +16,7 @@ extern s32 gLevelId;
 extern S_5CAA4 D_80075F20;
 extern O_5CAA4 gCamera;
 extern T_5CAA4 gLevels[];
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern P_5CAA4 *D_8005E9F0;
 extern P_5CAA4 *D_8005E9EC;
 extern V_5CAA4 D_80074F70;
@@ -76,7 +76,7 @@ void func_8025CAA4(void) {
         P_5CAA4 *p;
         u8 id = gLevels[gLevelId].id;
         gCamera.unk71 = id;
-        func_802D0B28(D_8005EA14, id, 1);
+        func_802D0B28(gObjectList, id, 1);
         p = D_8005E9F0;
         gCamera.pos.x = p->pos.x;
         gCamera.pos.y = p->pos.y;
@@ -85,7 +85,7 @@ void func_8025CAA4(void) {
         gCamera.vx = gCamera.vz = 0.0f;
     } else {
         gCamera.unk71 = D_80075F20.id;
-        func_802D0B28(D_8005EA14, D_80075F20.id, 1);
+        func_802D0B28(gObjectList, D_80075F20.id, 1);
         gCamera.pos.x = D_80075F20.x + D_8005E9EC->pos.x;
         gCamera.pos.y = D_80075F20.y + D_8005E9EC->pos.y;
         gCamera.pos.z = D_80075F20.z + D_8005E9EC->pos.z;

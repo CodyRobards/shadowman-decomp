@@ -61,7 +61,7 @@ extern s32 gActiveModel;
 extern Animation gCameraMotion;
 extern Camera gCamera;
 extern u8 D_8007558C[];
-extern Vec D_8007BE08;
+extern Vec gCameraOffset;
 f32 sqrtf(f32, f32);
 void func_80109DB4(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -211,9 +211,9 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 
         result.x += actor->pos.x; result.y += actor->pos.y; fz = result.z + actor->pos.z;
         newX = result.x - cam->pos.x; newY = result.y - cam->pos.y;
-        D_8007BE08.x = newX; newZ = fz - cam->pos.z; D_8007BE08.y = newY; result.z = fz;
+        gCameraOffset.x = newX; newZ = fz - cam->pos.z; gCameraOffset.y = newY; result.z = fz;
         cam->pos = result;
-        D_8007BE08.z = newZ;
+        gCameraOffset.z = newZ;
 } else if ((diff < 20.0f) || (340.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
@@ -231,9 +231,9 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 
         result.x += actor->pos.x; result.y += actor->pos.y; fz = result.z + actor->pos.z;
         newX = result.x - cam->pos.x; newY = result.y - cam->pos.y;
-        D_8007BE08.x = newX; newZ = fz - cam->pos.z; D_8007BE08.y = newY; result.z = fz;
+        gCameraOffset.x = newX; newZ = fz - cam->pos.z; gCameraOffset.y = newY; result.z = fz;
         cam->pos = result;
-        D_8007BE08.z = newZ;
+        gCameraOffset.z = newZ;
 
 } while (0);}
     }

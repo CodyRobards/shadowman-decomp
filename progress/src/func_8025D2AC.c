@@ -31,7 +31,7 @@ extern s32 D_8002D2B4;
 extern char D_80036AF8[];
 extern s32 D_800458F0;
 extern u32 *D_8005387C;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 gLevelId;
 extern s32 D_80074BF0;
 extern u8 D_8007C2E1;
@@ -45,7 +45,7 @@ void func_8025D2AC(void) {
     func_802688E8();
     func_8024249C();
     if (D_8007DB98 == 0) {
-        func_80232310(func_80233CD8(D_8005EA14, D_8002D2B4));
+        func_80232310(func_80233CD8(gObjectList, D_8002D2B4));
     }
     if (!(D_8002C0F0 & 0x8000)) {
         if (D_8002C1BD) {

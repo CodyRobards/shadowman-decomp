@@ -1,6 +1,6 @@
 void *func_80233CD8(void *, s32);
 extern void *D_8005E9EC;
-extern void *D_8005EA14;
+extern void *gObjectList;
 extern s32 gActiveModel;
 
 void func_80233DC4(void) {
@@ -10,11 +10,11 @@ void func_80233DC4(void) {
     s32 v;
     s32 cond;
 
-    node = *(s32 **)D_8005EA14;
+    node = *(s32 **)gObjectList;
     if (*node != 0) {
         do {
             inner = *(s32 **)(*(s32 *)((s8 *)node + 8) + 0x6C);
-            r = func_80233CD8(D_8005EA14, *inner);
+            r = func_80233CD8(gObjectList, *inner);
             v = *(s32 *)((s8 *)r + 0x64);
             node = *(s32 **)node;
             cond = *node;

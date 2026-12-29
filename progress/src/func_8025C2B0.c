@@ -12,7 +12,7 @@ extern s32 D_800305F8;
 extern s32 D_8005276C;
 extern void *D_8005E9F0;
 extern u8 D_8005EA0F;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_8006973C;
 extern s32 D_800698A0;
 extern s32 gLevelId;
@@ -35,7 +35,7 @@ void func_8025C2B0(void) {
         func_80237AA8(D_8005E9F0);
     }
     {
-        s32 a0 = D_8005EA14;
+        s32 a0 = gObjectList;
         e_1 = gLevels;
         e_2 = e_1 + gLevelId * 0x34;
         func_802D0B28(a0, *(s32 *)(e_2 + 4), 1);

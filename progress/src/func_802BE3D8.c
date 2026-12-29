@@ -42,7 +42,7 @@ s32 acquireObject(M2C_UNK);                         /* extern */
 void func_8029F170(void *, f32, f32, f32, s32); /* extern */
 M2C_UNK func_802A2A78();                            /* extern */
 M2C_UNK func_802BAB68();                            /* extern */
-M2C_UNK func_802BAF28();                            /* extern */
+M2C_UNK update_camera_follow();                            /* extern */
 M2C_UNK func_802BB408();                            /* extern */
 M2C_UNK func_802BBAE4();                            /* extern */
 M2C_UNK func_802BBAEC();                            /* extern */
@@ -87,7 +87,7 @@ extern f32 D_80045440;
 extern s32 D_800458AC;
 extern M2C_UNK D_80052770;
 extern M2C_UNK D_8005E9E4;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern void *gView;
 extern M2C_UNK D_8006A4F0;
 extern s32 D_8006A504;
@@ -145,7 +145,7 @@ extern void *gAimTargets;
 extern void *D_8007BDEC;
 extern s32 D_8007BDF4;
 extern s32 gAimCandidateCount;
-extern M2C_UNK D_8007BE08;
+extern M2C_UNK gCameraOffset;
 extern s32 gAimFallbackPlayerCount;
 extern s32 D_8007BE44;
 extern M2C_UNK D_8007BE50;
@@ -375,7 +375,7 @@ void func_802BE3D8(void) {
                 D_80044E8C = 0;
             }
             func_802D2180((M2C_UNK *)&gCamera);
-            func_802D0B28(D_8005EA14, gCamera.slot, 0);
+            func_802D0B28(gObjectList, gCamera.slot, 0);
             D_8006A5B8 = 0;
             {
                 s32 *p = (s32 *)&gActorSlots;
@@ -438,7 +438,7 @@ block_19:
                 func_802673F0((M2C_UNK *)&gCamera);
 
             }
-            func_802D0B28(D_8005EA14, gCamera.slot, 0);
+            func_802D0B28(gObjectList, gCamera.slot, 0);
             if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
                 temp_f3 = (f32) M2C_FIELD(&D_80052770, s32 *, 4);
                 sp30.step.x = (gCamera.position.x - sp20.x) / temp_f3;
@@ -471,11 +471,11 @@ block_19:
             zp[1] = temp_f20;
             zp[2] = temp_f20;
             zp[3] = temp_f20;
-            M2C_FIELD(&D_8007BE08, f32 *, 0) = (f32) (M2C_FIELD(&D_8007BE08, f32 *, 0) - (M2C_FIELD(&D_8007BE08, f32 *, 0) * *(f32 *)0x218184));
-            M2C_FIELD(&D_8007BE08, f32 *, 4) = (f32) (M2C_FIELD(&D_8007BE08, f32 *, 4) - (M2C_FIELD(&D_8007BE08, f32 *, 4) * *(f32 *)0x218184));
-            M2C_FIELD(&D_8007BE08, f32 *, 8) = (f32) (M2C_FIELD(&D_8007BE08, f32 *, 8) - (M2C_FIELD(&D_8007BE08, f32 *, 8) * *(f32 *)0x218184));
+            M2C_FIELD(&gCameraOffset, f32 *, 0) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 0) - (M2C_FIELD(&gCameraOffset, f32 *, 0) * *(f32 *)0x218184));
+            M2C_FIELD(&gCameraOffset, f32 *, 4) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 4) - (M2C_FIELD(&gCameraOffset, f32 *, 4) * *(f32 *)0x218184));
+            M2C_FIELD(&gCameraOffset, f32 *, 8) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 8) - (M2C_FIELD(&gCameraOffset, f32 *, 8) * *(f32 *)0x218184));
             func_802477A0();
-            func_802BAF28();
+            update_camera_follow();
             func_802BD70C();
             if (D_80075534 & 0x400) {
                 if (gApproachActor != NULL) {
@@ -509,9 +509,9 @@ block_19:
             func_802BC8F0(0);
             func_802BC8F0(1);
             if (gInputHeld & 0x80) {
-                M2C_FIELD(&D_8007BE08, f32 *, 0) = 0.0f;
-                M2C_FIELD(&D_8007BE08, f32 *, 4) = 0.0f;
-                M2C_FIELD(&D_8007BE08, f32 *, 8) = 0.0f;
+                M2C_FIELD(&gCameraOffset, f32 *, 0) = 0.0f;
+                M2C_FIELD(&gCameraOffset, f32 *, 4) = 0.0f;
+                M2C_FIELD(&gCameraOffset, f32 *, 8) = 0.0f;
             } else {
                 D_800458AC = 0;
             }
@@ -565,10 +565,10 @@ block_19:
             gQueuedInput = D_8002D426;
         }
         if (D_80074BF4 & 2) {
-            func_802D0B28(D_8005EA14, gCamera.slot, 0);
-            gCamera.position.x = (f32) (gCamera.position.x - M2C_FIELD(&D_8007BE08, f32 *, 0));
-            gCamera.position.y = (f32) (gCamera.position.y - M2C_FIELD(&D_8007BE08, f32 *, 4));
-            gCamera.position.z = (f32) (gCamera.position.z - M2C_FIELD(&D_8007BE08, f32 *, 8));
+            func_802D0B28(gObjectList, gCamera.slot, 0);
+            gCamera.position.x = (f32) (gCamera.position.x - M2C_FIELD(&gCameraOffset, f32 *, 0));
+            gCamera.position.y = (f32) (gCamera.position.y - M2C_FIELD(&gCameraOffset, f32 *, 4));
+            gCamera.position.z = (f32) (gCamera.position.z - M2C_FIELD(&gCameraOffset, f32 *, 8));
             func_8023AFD0((M2C_UNK *)&gCamera);
             func_8023B094((M2C_UNK *)&gCamera);
             if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
@@ -697,9 +697,9 @@ block_19:
             ((struct { u8 r; u8 g; u8 b; } *)&D_8005E9E4)->g = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->g;
             ((struct { u8 r; u8 g; u8 b; } *)&D_8005E9E4)->b = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->b;
             temp_s0 = var_s0_4 - 0x34;
-            (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) + M2C_FIELD(&D_8007BE08, f32 *, 0));
-            (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) + M2C_FIELD(&D_8007BE08, f32 *, 4));
-            (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m2C) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m2C) + M2C_FIELD(&D_8007BE08, f32 *, 8));
+            (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) + M2C_FIELD(&gCameraOffset, f32 *, 0));
+            (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) + M2C_FIELD(&gCameraOffset, f32 *, 4));
+            (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m2C) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m2C) + M2C_FIELD(&gCameraOffset, f32 *, 8));
         }
     }
 }

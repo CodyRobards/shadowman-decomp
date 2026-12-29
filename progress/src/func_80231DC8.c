@@ -5,7 +5,7 @@ extern s32 D_8002C0F0;
 extern s32 D_8002D290[];
 extern s32 D_8002D2B4;
 extern s32 D_8005E9CC;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_8006973C;
 extern s32 D_800698A0;
 extern s32 D_800753E4;
@@ -36,7 +36,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
             switch (z->type) {
             case 0:
                 if (D_8005E9F0->current != z->id) {
-                    func_802D0B28(D_8005EA14, z->id, 1);
+                    func_802D0B28(gObjectList, z->id, 1);
                     D_8002D2B4 = z->id;
                     func_80234780();
                     if (D_8005E9F0->unk10 != 0) {

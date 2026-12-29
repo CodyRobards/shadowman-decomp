@@ -4,7 +4,7 @@ extern S_80075568_t gCamera;
 extern V3_8025C8FC D_800305C4[];
 extern u8 D_800305F4[];
 extern s32 D_8002D2B4;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 gLevelId;
 extern s8 D_800755D9;
 extern s8 gAreaId;
@@ -38,6 +38,6 @@ void func_8025C8FC(void) {
         break;
     }
     D_8002D2B4 = D_800755D9;
-    func_802D0B28(D_8005EA14, D_800755D9, 1);
+    func_802D0B28(gObjectList, D_800755D9, 1);
 }
 

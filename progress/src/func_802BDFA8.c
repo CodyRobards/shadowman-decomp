@@ -2,7 +2,7 @@ extern unsigned char D_800755D9;
 volatile long func_80231D44(f32, f32, f32, s32);
 s32 func_802D0B28();
 extern void *D_8005E9F0;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern unsigned char gCamera[];
 void func_802BDFA8(f32 arg0, f32 arg1, f32 arg2)
 {
@@ -22,7 +22,7 @@ void func_802BDFA8(f32 arg0, f32 arg1, f32 arg2)
         temp_a1 = *((s16 *) (var_s1 + 2));
         if ((*((s32 *) (((char *) D_8005E9F0) + 0))) != temp_a1)
         {
-          func_802D0B28(D_8005EA14, temp_a1, 1);
+          func_802D0B28(gObjectList, temp_a1, 1);
           gCamera[0x71] = *((u8 *) (var_s1 + 3));
         }
       }

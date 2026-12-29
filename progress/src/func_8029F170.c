@@ -75,7 +75,7 @@ typedef struct {
 } ProjectScratch;
 
 extern ProjectTexture *loadedObject;
-extern s32 D_8005EA14, D_8006A5B4;
+extern s32 gObjectList, D_8006A5B4;
 extern ProjectCamera *gView;
 extern ProjectResult D_8006A510;
 extern s8 D_800755D9;
@@ -138,7 +138,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     work.end = *point;
     work.start = work.end;
     work.end.y -= distance;
-    if (!func_802D0B28(D_8005EA14, D_800755D9, 0)) return;
+    if (!func_802D0B28(gObjectList, D_800755D9, 0)) return;
 
     D_8006A5B4 = arg4;
     hit = trace_collision(&work.start, &work.end, 1.0f);

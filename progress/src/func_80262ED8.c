@@ -9,7 +9,7 @@ void func_80263DFC(void *);
 void func_80264180(void *);
 void func_80233F78(void *);
 void func_8021F064(void);
-extern void *D_8005EA14;
+extern void *gObjectList;
 extern void *D_8002D2B4;
 extern f32 D_80030C70;
 extern s32 D_80030C74;
@@ -27,7 +27,7 @@ void func_80262ED8(void)
   f32 fv;
   s32 mode;
   static void *dummy[] = {&&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7};
-  func_802D0B28(D_8005EA14, D_8002D2B4, 0);
+  func_802D0B28(gObjectList, D_8002D2B4, 0);
   fv = *(f32 *)0x0020DD38;
   if (D_80030C74 != 0)
   {

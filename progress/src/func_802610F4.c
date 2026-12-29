@@ -3,7 +3,7 @@ extern s32 D_8002E0A0;
 extern s32 *gObjectListHeads;
 extern s32 *gTeamListHeads;
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_80074CF8[];
 extern s8 D_800755D9;
 void func_8023934C(s32);
@@ -15,14 +15,14 @@ void func_802610F4(s32 arg0) {
     s32 prev = D_8005EA0C;
     s32 i;
 
-    if (func_802D0B28(D_8005EA14, arg0, 0) != 0) {
+    if (func_802D0B28(gObjectList, arg0, 0) != 0) {
         func_8023934C(gObjectListHeads[arg0]);
         func_8023934C(D_8002E0A0);
         func_8023934C(gTeamListHeads[arg0]);
         func_8023934C(D_8002D490);
         func_80260F00();
         for (i = 0; D_80074CF8[i] != -1; i++) {
-            if (func_802D0B28(D_8005EA14, D_80074CF8[i], 0) != 0) {
+            if (func_802D0B28(gObjectList, D_80074CF8[i], 0) != 0) {
                 func_8023934C(gObjectListHeads[D_80074CF8[i]]);
                 func_8023934C(gTeamListHeads[D_80074CF8[i]]);
             } else {
@@ -30,8 +30,8 @@ void func_802610F4(s32 arg0) {
                 func_80239774(gTeamListHeads[D_80074CF8[i]]);
             }
         }
-        if (func_802D0B28(D_8005EA14, prev, 0) == 0) {
-            func_802D0B28(D_8005EA14, D_800755D9, 0);
+        if (func_802D0B28(gObjectList, prev, 0) == 0) {
+            func_802D0B28(gObjectList, D_800755D9, 0);
         }
     }
 }

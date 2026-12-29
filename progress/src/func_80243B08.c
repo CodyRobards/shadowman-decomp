@@ -8,7 +8,7 @@ extern s32 D_80045C40;
 extern P43B08 *D_80075510;
 extern V43B08 D_80070798;
 extern s32 D_800753E4;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_8002D2B4;
 extern u8 D_800751C8[];
 extern s32 D_8002D488;
@@ -46,7 +46,7 @@ s32 func_80243B08(A43B08 *arg0) {
             D_80070798.z += c->unk58.z;
             D_800753E4 = 3;
             D_8002D2B4 = c->unk71;
-            func_802D0B28(D_8005EA14, D_8002D2B4, 1);
+            func_802D0B28(gObjectList, D_8002D2B4, 1);
             func_80263020(D_800751C8, c->unk24, &D_80070798);
             arg0->state = 2;
         } else {

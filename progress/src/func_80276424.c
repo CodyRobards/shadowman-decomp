@@ -110,7 +110,7 @@ extern M2C_UNK gYawMatrix;
 extern u8 D_80031211;
 extern u8 D_80052777;
 extern s32 D_8005EA0C;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern Cam *gActiveModel;
 extern Actor *gBody;
 extern s32 D_80074BF4;
@@ -177,7 +177,7 @@ void func_80276424(Obj *arg0) {
             s2[0x18] = (s32) a->mtx;
         }
         D_8007AFB6 = gActor->m3B;
-        if (func_802D0B28(D_8005EA14, a->m71, 2) == 0) {
+        if (func_802D0B28(gObjectList, a->m71, 2) == 0) {
             goto end;
         }
         if (gActiveModel == NULL) {

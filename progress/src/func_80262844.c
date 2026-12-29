@@ -11,7 +11,7 @@ extern u8 D_20DD14[];
 extern u8 D_253024[];
 extern s32 D_8002D490;
 extern s32 D_8002D4A4;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 
 s32 func_80262844(O2844 *obj, s32 msg) {
     V2844 pos;
@@ -21,7 +21,7 @@ s32 func_80262844(O2844 *obj, s32 msg) {
     s32 res;
     M2844 *ev;
 
-    func_802D0B28(D_8005EA14, obj->f24, 1);
+    func_802D0B28(gObjectList, obj->f24, 1);
     found = 0;
     cb = 0;
     pos.x = obj->f4;

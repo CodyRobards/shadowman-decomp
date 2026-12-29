@@ -1,7 +1,7 @@
 s32 func_80233CD8(s32, s32);
 extern s8 D_80059640;
 extern s32 D_8005E9D4;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 f32 func_80228808(f32 arg0)
 {
   unsigned char i = (s32) arg0;
@@ -10,7 +10,7 @@ f32 func_80228808(f32 arg0)
   {
     dir = 1;
   }
-  while (func_80233CD8(D_8005EA14, (s8) i) == 0)
+  while (func_80233CD8(gObjectList, (s8) i) == 0)
   {
     i += dir;
     if (D_8005E9D4 < ((s8) i))

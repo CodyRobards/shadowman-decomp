@@ -3,7 +3,7 @@ s32 func_8026D7D0(s32 *);
 s32 func_802D0B28(s32, s16, s32);
 extern s32 D_20DC98;
 extern s32 D_20DCA8;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 gLevelId;
 extern s32 D_80075F10;
 extern s8 gAreaId;
@@ -31,7 +31,7 @@ s32 func_80262088(void *arg0, s32 arg1)
     goto block_8;
   }
   block_8:
-  if (func_802D0B28(D_8005EA14, *((s16 *) (((char *) arg0) + 0x24)), 1) != 0)
+  if (func_802D0B28(gObjectList, *((s16 *) (((char *) arg0) + 0x24)), 1) != 0)
   {
     spawn_object(sp18, sp28, arg1 + 0x225, *((s32 *) (((char *) arg0) + 0x18)), *((s32 *) (((char *) arg0) + 0x1C)), D_80075F10 + (arg1 * 0x2C));
     return 1;

@@ -3,7 +3,7 @@ s32 func_802D0B28();
 extern s32 D_8002D2B0;
 extern s32 D_8002D2B4;
 extern s32 D_8005E9F0;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 
 s32 isActorVisible(s32 arg0) {
     s32 temp_v0;
@@ -12,7 +12,7 @@ s32 isActorVisible(s32 arg0) {
     if ((D_8005E9F0 == 0) || (D_8002D2B0 == 0)) {
         return 1;
     }
-    if (func_802D0B28(D_8005EA14, D_8002D2B4, 0) == 0) {
+    if (func_802D0B28(gObjectList, D_8002D2B4, 0) == 0) {
         return 0;
     }
     temp_v0 = func_80232908(arg0);

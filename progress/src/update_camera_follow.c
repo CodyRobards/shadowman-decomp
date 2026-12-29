@@ -89,20 +89,20 @@ typedef struct
   u8 pad18[0xC];
   Vec3 pos;
 } ViewState;
-extern GroupState *D_80045404;
+extern GroupState *gContactGroupState;
 extern S_D_80044EB0 gContacts;
-extern S_D_80044EB0 D_80045068;
+extern S_D_80044EB0 gAltContacts;
 extern SceneState gCameraMotion;
 extern ViewState gCamera;
 extern Vec3 D_8007BDA8;
-extern Vec3 D_8007BE08;
+extern Vec3 gCameraOffset;
 extern Mesh *gActiveModel;
 extern f32 D_8005EA30[];
 extern s16 D_80075546;
 extern u32 gInputHeld;
 void normalizeVec(Vec3 *);
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
-void func_802BAC20(f32, f32);
+void try_move_camera(f32, f32);
 inline static void transform(Vec3 *out, const Vec3 *in, f32 matrix[3][3])
 {
   out->x = ((in->x * matrix[0][0]) + (in->y * matrix[0][1])) + (in->z * matrix[0][2]);
@@ -115,13 +115,20 @@ inline static f32 inline_fn(f32 arg0)
   return arg0;
 }
 
-void func_802BAF28(void)
+/**
+ * Repositions the camera every frame: it scans both contact groups for the surface under the camera
+ * and, when that surface has dropped too far away, asks try_move_camera to correct the height; then,
+ * when nothing is held and no obstacle blocks the way, it traces forward and moves the camera the
+ * traced distance. It returns early while the contact groups are not in the expected state, while a
+ * button is held, or when an obstacle is already within reach.
+ */
+void update_camera_follow(void)
 {
   Vec3 pos;
   Vec3 end;
-  Vec3 local;
-  Vec3 transformed;
-  GroupState *state = D_80045404;
+  Vec3 localPos;
+  Vec3 worldPos;
+  GroupState *state = gContactGroupState;
   f32 base = F32_AT(0x217F60);
   s32 group;
   f32 first;
@@ -139,7 +146,7 @@ void func_802BAF28(void)
   group = 0;
   do
   {
-    S_D_80044EB0 *owner = (group) ? (&gContacts) : (&D_80045068);
+    S_D_80044EB0 *owner = (group) ? (&gContacts) : (&gAltContacts);
     s32 i = 0;
     u8 *cursor = (u8 *) owner;
     do
@@ -154,7 +161,7 @@ void func_802BAF28(void)
       FaceIndex *heights;
       s32 j;
       int count;
-      f32 top;
+      f32 maxHeight;
       f32 relative;
       if ((owner->loaded == 0) || (owner->active == 0))
       {
@@ -192,15 +199,15 @@ void func_802BAF28(void)
         {
           goto next_entry;
         }
-        local.x = vertex->pos.x;
-        local.y = vertex->pos.y;
-        local.z = vertex->pos.z;
+        localPos.x = vertex->pos.x;
+        localPos.y = vertex->pos.y;
+        localPos.z = vertex->pos.z;
         do
         {
-          transform(&transformed, &local, owner->entries[i].object->matrix);
+          transform(&worldPos, &localPos, owner->entries[i].object->matrix);
         }
         while (0);
-        height = transformed.y;
+        height = worldPos.y;
       }
       if (!(__builtin_fabs(height) < F64_AT(0x217F68)))
       {
@@ -209,7 +216,7 @@ void func_802BAF28(void)
       faces = &gActiveModel->faces[region->firstFace];
       heights = gActiveModel->heights;
       j = 1;
-      top = heights[faces->index].height;
+      maxHeight = heights[faces->index].height;
       count = region->count;
       if (j < count)
       {
@@ -221,9 +228,9 @@ void func_802BAF28(void)
           do
           {
             f32 next = loopHeights[face->index].height;
-            if (top < next)
+            if (maxHeight < next)
             {
-              top = next;
+              maxHeight = next;
             }
             j++;
             face++;
@@ -232,7 +239,7 @@ void func_802BAF28(void)
         }
         while (0);
       }
-      relative = top - (inline_fn(gCamera.pos.y) - F32_AT(0x217F70));
+      relative = maxHeight - (inline_fn(gCamera.pos.y) - F32_AT(0x217F70));
       object = owner->entries[i].object;
       if (object->type != NULL)
       {
@@ -246,7 +253,7 @@ void func_802BAF28(void)
       {
         second = base * F32_AT(0x217F78);
         first = relative + F32_AT(0x217F7C);
-        func_802BAC20(first, second);
+        try_move_camera(first, second);
         return;
       }
       next_entry:
@@ -267,7 +274,7 @@ void func_802BAF28(void)
     return;
   }
   limit = F32_AT(0x217F88);
-  if ((((movement < limit) && (D_80075546 < 5)) || (F32_AT(0x217F8C) < direction)) || (limit < (((D_8007BE08.x * D_8007BE08.x) + (D_8007BE08.y * D_8007BE08.y)) + ((&D_8007BE08)->z * D_8007BE08.z))))
+  if ((((movement < limit) && (D_80075546 < 5)) || (F32_AT(0x217F8C) < direction)) || (limit < (((gCameraOffset.x * gCameraOffset.x) + (gCameraOffset.y * gCameraOffset.y)) + ((&gCameraOffset)->z * gCameraOffset.z))))
   {
     return;
   }
@@ -293,7 +300,7 @@ void func_802BAF28(void)
     first = distance;
     second = F32_AT(0x217F9C);
   }
-  func_802BAC20(first, second);
+  try_move_camera(first, second);
 
 }
 

@@ -45,7 +45,7 @@ void func_8023AFD0(GameObj *);
 void func_8025B40C(Actor *);
 s32 func_802D0B28(s32, s32, s32);
 extern s32 D_8002D2B4;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_80074BF4;
 extern u8 D_8007DB98;
 
@@ -64,7 +64,7 @@ void func_8025B6C0(Actor *actor) {
         if (!(actor->unk16 & 4)) {
             def = actor->def;
             func_8023AFD0(obj);
-            if (func_802D0B28(D_8005EA14, obj->team, 0) != 0) {
+            if (func_802D0B28(gObjectList, obj->team, 0) != 0) {
                 if (def->update != NULL) {
                     def->update(actor);
                 }

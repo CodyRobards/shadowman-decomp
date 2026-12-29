@@ -5,7 +5,7 @@ extern s32 D_8002D2B0;
 extern s32 D_8002D2B4;
 extern s32 D_8005E6F0;
 extern char *D_8005E9F0;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern char *gView;
 inline static float inline_fn(float arg0, f32 arg1, f32 arg2)
 {
@@ -20,7 +20,7 @@ void func_8025CE84(void)
   f32 d;
   s32 idx;
   char *p;
-  func_802D0B28(D_8005EA14, D_8002D2B4, 0);
+  func_802D0B28(gObjectList, D_8002D2B4, 0);
   idx = func_80232908(gView);
   p = (*((char **) (D_8005E9F0 + 8))) + (idx * 0x28);
   a = (f32) (*((s16 *) (p + 0x18)));

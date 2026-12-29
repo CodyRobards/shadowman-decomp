@@ -10,7 +10,7 @@ s32 func_802D0B28(s32, s32, s32);
 extern s32 D_8002D2B4;
 extern Vec3f D_80036B1C;
 extern s32 D_80036C90;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 gActiveModel;
 extern s32 D_8006A5B4;
 extern f32 D_8005EA40;
@@ -45,7 +45,7 @@ s32 func_802973F4(Obj *arg0, f32 arg1)
         to.x += arg0->vel.x * D_8007DB88.y;
         to.y += arg0->vel.y * D_8007DB88.y;
         to.z += arg0->vel.z * D_8007DB88.y;
-        if (func_802D0B28(D_8005EA14, D_8002D2B4, 0) == 0) {
+        if (func_802D0B28(gObjectList, D_8002D2B4, 0) == 0) {
             return;
         }
         D_8006A5B4 = 1;

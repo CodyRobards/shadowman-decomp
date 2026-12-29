@@ -4,7 +4,7 @@ void func_802D0B28(s32, s32, s32);
 s32 func_80231D44(f32, f32, f32, f32 *);
 s32 func_80231C20(f32 *, s32);
 extern H80260F00 *D_8005E9F0;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_8002D2B4;
 extern f32 *gView;
 extern f32 D_8005EA30[3];
@@ -16,7 +16,7 @@ void func_80260F00(void) {
     E80260F00 *e;
     f32 box[6];
 
-    func_802D0B28(D_8005EA14, D_8002D2B4, n);
+    func_802D0B28(gObjectList, D_8002D2B4, n);
     i = n;
     e = D_8005E9F0->entries;
     while (i < D_8005E9F0->count) {

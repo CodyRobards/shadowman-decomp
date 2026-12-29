@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0xC]; Vec3 vel; Vec3 rot; Vec3 pos; u8 pad30[0x38]; s32
 typedef struct { u8 pad0[0x24]; Vec3 pos; } Actor;
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Level;
 typedef struct { u8 pad0[0x10]; s32 unk10; u8 pad14[8]; s16 unk1C; } Music;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern s32 D_8005276C;
 extern Camera gCamera;
 extern Actor *D_8005E9EC;
@@ -25,7 +25,7 @@ void func_80237AA8(void);
 void func_80277800(s32 arg0) {
     waitPiDmaDone();
     D_8005276C = 1;
-    func_802D0B28(D_8005EA14, arg0, 1);
+    func_802D0B28(gObjectList, arg0, 1);
     gCamera.unk71 = arg0;
     D_8002D2B4 = arg0;
     D_80074F70.x = gMode0Camera.x = gCamera.pos.x = D_8005E9EC->pos.x;

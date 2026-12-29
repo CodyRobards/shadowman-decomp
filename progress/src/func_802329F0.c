@@ -5,7 +5,7 @@ extern s32 D_8002D2B0;
 extern s32 D_8002D2B4;
 extern f32 D_8002D2BC;
 extern s32 D_8005E9F0;
-extern s32 D_8005EA14;
+extern s32 gObjectList;
 extern f32 *gView;
 
 s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
@@ -33,7 +33,7 @@ s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
         }
     }
     if ((arg2 & 4) && D_8005E9F0 != 0 && D_8002D2B0 != 0) {
-        if (func_802D0B28(D_8005EA14, D_8002D2B4, 0) == 0) {
+        if (func_802D0B28(gObjectList, D_8002D2B4, 0) == 0) {
             return 0;
         }
         n = func_80232908(arg0);

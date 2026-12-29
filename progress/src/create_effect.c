@@ -29,8 +29,8 @@ typedef struct
   u8 pad;
 } EffectColor;
 typedef f32 Matrix[4][3];
-extern s32 D_8005EA14;
-extern Vec3 D_80036974;
+extern s32 gObjectList;
+extern Vec3 gEffectPos;
 extern u32 gLightColorCount;
 extern EffectColor gLightColorTable[];
 extern const Vec3 D_20DCB8;
@@ -70,7 +70,7 @@ s32 create_effect(EffectInput *input, u32 kind)
   Effect *effect;
   u32 index;
   EffectColor *color;
-  func_802D0B28(D_8005EA14, input->id, 1);
+  func_802D0B28(gObjectList, input->id, 1);
   pos.x = input->pos.x;
   pos.y = input->pos.y;
   pos.z = input->pos.z;
@@ -111,7 +111,7 @@ s32 create_effect(EffectInput *input, u32 kind)
     }
 
     case 6:
-      D_80036974 = pos;
+      gEffectPos = pos;
       goto __shared_return_1;
 
     case 7:

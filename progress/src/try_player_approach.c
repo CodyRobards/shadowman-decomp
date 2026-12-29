@@ -26,7 +26,7 @@ extern Trace_BD98 D_8006A510;
 extern Anim_BD98 gCameraMotion;
 extern Actor_BD98 gCamera;
 extern f32 gApproachDist;
-extern Vec3_BD98 D_8007BE08;
+extern Vec3_BD98 gCameraOffset;
 extern s32 D_8007BE30;
 extern Actor_BD98 *gApproachActor;
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -104,26 +104,26 @@ void try_player_approach(void)
             gApproachActor = actor;
             oldPos = player->position;
             place_player_at_actor();
-            D_8007BE08.x = player->position.x - oldPos.x;
-            D_8007BE08.y = player->position.y - oldPos.y;
-            D_8007BE08.z = player->position.z - oldPos.z;
-            movedSq = SQ(D_8007BE08.x) + SQ(D_8007BE08.z);
+            gCameraOffset.x = player->position.x - oldPos.x;
+            gCameraOffset.y = player->position.y - oldPos.y;
+            gCameraOffset.z = player->position.z - oldPos.z;
+            movedSq = SQ(gCameraOffset.x) + SQ(gCameraOffset.z);
             if (movedSq > 10000.0f) {
                 gApproachDist = -dist;
                 gApproachActor = actor;
                 place_player_at_actor();
-                D_8007BE08.x = player->position.x - oldPos.x;
-                D_8007BE08.y = player->position.y - oldPos.y;
-                D_8007BE08.z = player->position.z - oldPos.z;
-                if (movedSq < SQ(D_8007BE08.x) + SQ(D_8007BE08.z)) {
+                gCameraOffset.x = player->position.x - oldPos.x;
+                gCameraOffset.y = player->position.y - oldPos.y;
+                gCameraOffset.z = player->position.z - oldPos.z;
+                if (movedSq < SQ(gCameraOffset.x) + SQ(gCameraOffset.z)) {
                     gApproachDist = dist;
                     gApproachActor = actor;
                     place_player_at_actor();
-                    D_8007BE08.x = player->position.x - oldPos.x;
-                    D_8007BE08.y = player->position.y - oldPos.y;
-                    D_8007BE08.z = player->position.z - oldPos.z;
+                    gCameraOffset.x = player->position.x - oldPos.x;
+                    gCameraOffset.y = player->position.y - oldPos.y;
+                    gCameraOffset.z = player->position.z - oldPos.z;
                 }
-                if (SQ(D_8007BE08.x) + SQ(D_8007BE08.z) > 250000.0f) {
+                if (SQ(gCameraOffset.x) + SQ(gCameraOffset.z) > 250000.0f) {
                     gApproachActor = NULL;
                     start_motion(player, &gCameraMotion, 0x12, 0xA, 0x19, 2);
                     gCameraMotion.unk22 = 0x4A;
