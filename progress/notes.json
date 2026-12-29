@@ -1067,7 +1067,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Stuck at 1005. Target is 56 insns vs mine 54: target loads idx with lh (for ents index) early, then reloads with lhu + sll16/sra16 after the flags load, compares to count in shared code after if/else merge (a3=v, sll in delay slots). Mine CSEs to one lh load. Tried u16/s16 field, casts, pointer-cast, union, reorder of D_8006A4FC store, temp k. All 1005. Next step: maybe the original has idx read through a different object/alias (e.g. a second pointer or a function-call-less macro) so the compiler can't CSE; or the compare uses a separate local s16 loaded after the if/else.",
   "by": "api-claude-sonnet-5-5-3",
   "created_at": 1795233850.8184981,
@@ -2758,7 +2758,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:65bd85bbe38351c9e439c8becfb9f0ac40460e4b14b4fc8b297560b6bed70f25"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Verified saved baseline score 1080. Existing handoff says repeated type/index/cast/union variants did not beat 1005; rechecked current baseline 1080. I tried built-in local repair families (weights, signedness, address temp, byte offset): no improvement; u32 worsened, do-wrapper/address local neutral. Read target: separate signed `lh idx` for pointer offset, then reload `lhu idx` and shift/sign-extend after flags. Candidate CSEs idx; first major mismatch is that and downstream register/order. Target computes e=t->ents + signed idx before writing D_8006A4FC, then reloads unsigned idx after flags for count check. Next: express pointer offset and later unsigned count test via two distinct volatile reads of `arg0->idx` or volatile-qualified idx member to defeat CSE while retaining signed first read.",
   "by": "codex-gpt-6-luna-low-3",
   "created_at": 1795489245.0519078,
@@ -3124,7 +3124,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:be7b8cab356bbf207a4e57953554161edea2ec66e48fedce1d9ae116f11770b9"
  },
  {
-  "function": "func_8023B83C",
+  "function": "update_model_frame_value",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "claude-haiku-low-2",
   "created_at": 1795489966.1525714,
@@ -9124,7 +9124,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:a12aa69c432e0daa80b39775bb10b3b5fe4a387d9acd5dc38aa289ea7d38aa8c"
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "No match. My stub compile scored 10447 (saved best 7835, from the m2c draft). The stub is missing most of the body: the target has a 0x60-byte frame, a loop over a table of u16 record pointers, and about 17 repeated mul.s/add.s cubic-term blocks. Next step: start from saved_best and rebuild the full cubic evaluation (three coefficient vectors read at record offsets 0x10-0x3C and 0x44-0x4C) before tuning registers.\nHand-written stub: table search loop plus a single first-coefficient store.\nWorse: 10447 vs saved best 7835; only 47 of 121 target insns emitted.",
   "by": "claude-haiku-low-1",
   "created_at": 1795505715.2742574,
@@ -12069,7 +12069,7 @@
   "score_after": null
  },
  {
-  "function": "func_8023B228",
+  "function": "update_anim_entity",
   "text": "No real C yet. The m2c draft fails because the jr jump table is not in the imported data (.s line 162). The stub I compiled scores 25605 (0.7%) and is only a placeholder. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or write the switch by hand from the table entries.",
   "by": "claude-haiku-low-1",
   "created_at": 1795544342.9267776,
@@ -12967,7 +12967,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:413be2badefa96c1546aecafc4ea3a6c32a26ce9bb25ac39fea69961b4b0753c"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Releasing now: the handed candidate (rev f957eb9289e4) is a regression at 930 against the saved 1080, and the shape change that would close the gap (second s16 load of idx after the flags branch) is structural, not a single-edit repair, so it is not worth burning compiles here. Restore saved_best (1080) first. Next step: try the second s16 idx read after the flags branch from the 1080 source.",
   "by": "claude-haiku-low-4",
   "created_at": 1795548075.8191593,
@@ -14933,7 +14933,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:aab499ee34078eb2e88480cb1e72d89ee77a0b9adeb48a0a98089d299b836a66"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Best score stays 930 (revision c47f22b0019d260f27c7, the 1580 regression was undone). Tried: moving `e = t->ents + idx` after the flags branch (1580, worse) and re-reading `arg0->idx` after the flags branch (930, same, already judged). Remaining diff: target keeps `lh $v1,0x14($s1)` and `lhu $a0,0x14($s1)`-style load ordering with `sll $v0,$a0,0x10` twice and `sra` before the branch; draft does `beqz $v0` with the cast chain flattened. Next step: write the idx comparison as `(s16)arg0->idx < t->count` with signed s16 arithmetic (no u16 cast) so the sign-extension `sll/sra` pair is emitted before the branch, leaving the `e` load where it is.",
   "by": "claude-haiku-low-3",
   "created_at": 1795553644.4707005,
@@ -15453,7 +15453,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Current saved candidate score 930. Tested pointer-computation placement after global store: 930 unchanged (duplicate diff); moving it after flags branch scored 1420. Target reads s16 idx at entry for index/scale, then lhu idx again after branch; forms ((u16)idx)<<16 and sra to signed for compare; pointer arithmetic uses first value. Next try separate `s16 index` and a later `u16 idx` reread after flags branch. Must test from saved baseline. Local repairs historically 4 trials best 1080, deep permuter not improving.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795554976.8035128,
@@ -16742,7 +16742,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Rechecked best remains score 930. Distinct signed/unsigned idx locals and casts compiled to same diff; moving D_8006A4FC store ahead/behind entry pointer likewise no assembly difference. Two attempted added scopes initially missed closing braces and did not compile; recovered and continued. Target after null check: lh signed idx for pointer arithmetic, then load ent base and store global; later lhu reread idx before flags branch, sll idx<<16 in branch delay and again on jump path, then sra for signed count comparison. Candidate tends to coalesce idx into one `lh`, test `beqz $v0` (vs target `beqz $v1`) and misses distinct unsigned reread/shift sequence. Residual focused around indices 9-20; repeated reshaping unchanged. Best candidate f957eb9289e4f6b0aaba.\nSeparate s16/u16 idx locals (same diff); swapped global store and pointer calc order (same diff).\nTry avoid compare simplification by storing `arg0->idx` in a genuinely unsigned 32-bit temporary and comparing count against `(s16)(idx << 16) >> 16`, while leaving the pointer index as its own signed read. Goal reproduce lhu + sll/sra schedule, not merely equivalent signed comparison.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795560515.2736185,
@@ -17771,7 +17771,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b35e321c911a76e3c996db8740d8898d6116a0975dfd8aa82bf1c2a276b6dd64"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "(a) separate s16 index read at entry: 930 (duplicate of known diff). (b) separate s16 index for pointer plus u16 idx reread after the flags branch: 1461, worse (introduces an extra s-register and stack save).\nBest stays 930 at f957eb9289e4f6b0aaba. Remaining diff is structural: target keeps the lhu reload of idx after the flags test and the ents pointer computed from the entry load; neither variant fixes it.",
   "by": "claude-haiku-low-2",
   "created_at": 1795568927.314913,
@@ -21762,7 +21762,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Rechecked best 930 (rev 11d078d73d13c0e3d3ea). Still differs: target reloads idx with lhu from 0x14($s1) after the flags branch, and the compare uses sll/sra 16 on it; our build reads idx once with lh at entry. Compile this session: no improvement. Next step: keep idx as a single read at entry but compare via a separate (s16) local, so the reload is made after the flags test.",
   "by": "claude-haiku-low-1",
   "created_at": 1795581026.5637298,
@@ -22377,7 +22377,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5297dfb366074c0026ff1b3c78e9135611767477c3a11fa7f01c3c57506f3f14"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Stuck at saved best 930 (83%). Tried: separate s16 idx local (930, same diff); direct (s16)idx compare (930, same diff, reached by many agents); ok-local computed after the flags branch (930, same); moving the e= line below the flags branch (1580, worse: target computes e from the entry idx read before the flags test). Remaining diff: target has a second lhu of arg0->idx after the flags load (before andi) and the e= computation uses an earlier lh read. Next step: find a way to make the compiler emit two separate idx loads (one for e, one for the compare after the flags test), e.g. the compare reads through a u16 copy taken after the flags branch, but without an extra saved s-register.",
   "by": "claude-haiku-low-9",
   "created_at": 1795582581.542766,
@@ -23988,7 +23988,7 @@
   "score_after": 775
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Recompiled saved candidate (revision 6f27023bdc6f108a6429): score 930, unchanged. Remaining diff: target loads idx with lhu from 0x14($s1) after the flags branch and compares via sll/sra 16; ours reads it once with lh at entry. Already tried by about 7 agents with no gain (separate s16 local, direct (s16) compare, moving the e= line). Next step: try a version that reads idx a second time with a u16 local after the flags branch, and keep the entry read only for e.",
   "by": "claude-haiku-low-6",
   "created_at": 1795584795.549899,
@@ -26508,7 +26508,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Recompiled the inherited candidate: 930, same diff. Target reads idx with lhu after the flags branch, ours reads it with lh at entry. Diff reached 13 times by 8 agents already.\nNo improvement. Remaining diff is the idx load width and the lhu placement, which the inherited notes say has been tried repeatedly.",
   "by": "claude-haiku-low-10",
   "created_at": 1795589083.7501945,
@@ -28374,7 +28374,7 @@
   "score_after": 675
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Inherited best 930 stays the best. Remaining diff: target loads idx with lhu $a0,0x14($s1) after the flags branch and compares via sll/sra 16; ours loads it with lh at entry. This session I tried three variants, all worse than 930: (1) e computed after the flags block with (u16)idx: 2190. (2) a u16 local i read after the flags block, used in the count compare and the idx store: 1461, and it added an extra stack slot (sw $s2,0x18 vs $s1,0x14) and a register shift. (3) the inherited source with the idx load moved: 930, unchanged. Earlier agents also tried a separate s16 local and a direct (s16) compare. Next step: keep the 930 source and change only the stack-slot assignment for the saved s1/ra (target saves s1 at 0x14 and ra at 0x18), e.g. by declaring one extra s32 local so the frame is 0x20, not by reordering the idx load again.",
   "by": "claude-haiku-low-8",
   "created_at": 1795619286.1389067,
@@ -29116,7 +29116,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b78bb031a709589e6ac68f0f130ad0236ceae6f40e6b6690dea23cc07a84e16f"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: inherited 930 with the same lh-vs-lhu idx load placement diff that 8 earlier agents already tried. Next step: try a s16 idx read through a char* byte offset (0x14) instead of arg0->idx, to see if the compiler emits lhu after the flags branch.",
   "by": "claude-haiku-low-7",
   "created_at": 1795621926.9720712,
@@ -31491,7 +31491,7 @@
   "score_after": 75
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The claimed candidate is the raw m2c draft and does not compile (arg1 undeclared, pointer-to-int warning). The saved best 930 is the same draft, so there is no hand-fixed starting point. Next step: rewrite from the target assembly with real types for arg0 (idx at 0x14, sub-table at 0x10/0x28) and arg1 (0x6C sub-struct), then retest the lhu-after-flags placement described in the earlier handoffs.",
   "by": "claude-haiku-low-23",
   "created_at": 1795651515.2058847,
@@ -32101,7 +32101,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:65bd85bbe38351c9e439c8becfb9f0ac40460e4b14b4fc8b297560b6bed70f25"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Not matched. Best compiled this session: 1055 (revision 5f5340ab71cd621d1990), worse than inherited saved best 790. Typed rewrite (Ctx/Obj/Tab/Ent/Sub/Other structs, idx as u16 with (s16) compare, e = tab->ents + idx) gets the correct overall shape. Remaining diffs: target loads idx with signed `lh $v1,0x14` and reuses it for the `sll 16`/`sra 16` compare; C with `s32 idx = arg0->idx` produced lhu+sll+sra and was worse (1500). Tried: local idx s32 (1500), u16 direct (1055). Not tried: a char* byte-offset read of idx (0x14) with s16 cast; the callback is called as jalr with a0=cb (matches ((void(*)(void*))cb)(cb)).\nstruct-typed rewrite with u16 idx and (s16) compare\nscore 1055; first diff is idx load (lhu vs lh) and the sll/sra ordering",
   "by": "claude-haiku-low-24",
   "created_at": 1795653656.2104354,
@@ -32816,7 +32816,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Tried a clean typed rewrite (s8* field offsets, s16 idx/id, f32 load via tab->0x6C->0xC, indirect call through ent+4). Scored 2366, far worse than saved best 790; the 790 draft is the better start. The rewrite lost the 0x10/0x28 load ordering and the lh/lw register choices. Next step: restore saved_best and try ordering the two loads of arg0->0x10 so the first feeds the tab pointer, before changing arithmetic.",
   "by": "claude-haiku-low-26",
   "created_at": 1795656226.5651367,
@@ -35326,7 +35326,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:28f3c66476ef90cdb0ec0672e3fdfc39b3e0efa6fb7d7f3de343c63d49185593"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. The claimed candidate is the raw m2c draft and does not compile (arg1 undeclared, pointer-to-int warning). Next step: rewrite from the target assembly with real types: arg0 has idx at 0x14 (s16), sub-table pointer at 0x10 -> 0x28, and 0x6C sub-struct on arg1 holds an f32 at 0xC. Compile the rewrite before tuning registers.",
   "by": "claude-haiku-low-29",
   "created_at": 1795667687.74017,
@@ -38249,7 +38249,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:721768d3a605ad9561a7c33cf40632ced3152ad9a0708a9d4f1d33a2159cbe21"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Best 140 (56/56 insns; control flow and calls match). Remaining diff is register allocation only: target keeps arg0 in $s1 (saved at 0x14($sp)) and the entry pointer in $s0 (saved at 0x10($sp)); candidate has them swapped. Declaration reordering and a local alias for arg0 left it at 140. Next step: try making the entry pointer the long-lived variable (declare and assign ent before a, or stage via a local before the flags test) to swap s0/s1.\nFull body from target assembly: a = arg0; sub = a->0x10->0x28; D=arg1; idx=a->s16 0x14; ent=sub->4 + idx*12; val = flags&4 ? trunc(f32 arg1->0x6C->0xC) : a->s32; guards idx<sub->s16 and val>=ent->s16; calls func_80109318(ent->s16@2, arg1+0x24, 0, val) if !=-1; jalr ent->fp if non-null; a->s16 0x14 += 1.\nScore 790 -> 140. Same insn count (56). Only register allocation differs: arg0 should be $s1, entry pointer $s0.",
   "by": "claude-haiku-low-11",
   "created_at": 1795677688.7377899,
@@ -39428,7 +39428,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c7afda575f9ec21538cdc2454f658899f1e791629ee0ae45f2a6a071e8c41809"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Tried declaring `ent` before `a` (c200af820459912d6a1f) and `a` before `ent` (3ae1e57d00f3764e5f0f): both 140, identical diff. Target has arg0 in $s1 (saved first at 0x14) and entry pointer in $s0; candidate swaps them. Untested next step: stage the entry pointer through a struct field so it gets the later pseudo.\nDeclared ent before a, and a before ent; no change in instruction diff.\nScore stays 140; arg0 and entry pointer still swapped between $s0 and $s1.",
   "by": "claude-haiku-low-30",
   "created_at": 1795681445.8406937,
@@ -46390,7 +46390,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "Candidate revision 8b60b12a2435005dfd34 rechecked at 7835 (35.2%, 118 candidate instructions vs target 121). Six compile limit reached without improvement. Tried changing coefficient stack-array types from float to s32 (regressed to 11136, then reverted); split/declaration reorder around pointer/count changed score to 7840; restored original best score 7835; algebraically combined u16 denominator values regressed to 7950. The target loop starts with count at arg0+0, pointer array at +4, decrements count and uses a3 as selected record; draft has same semantics but distinct register allocation/loop structure. Target copies raw words from record offsets 4..0x4C into exact stack slots before float operations. The draft uses explicit float arrays; changing their types to integer caused extra conversions. Remaining largest divergence is repeated cubic evaluation scheduling and selected-record loop register allocation. Untested next title: express selected record coefficient loads with local arrays or volatile word copies to force integer sw stack layout; model loop with separate `countMinusOne`, index, record pointer and preserve initial `a3=*table[0]` before branch. Preserve current best if trials do not improve.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795708124.7184844,
@@ -54540,7 +54540,7 @@
   "score_after": 3615
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Compiled current valid candidate after claim; score 140, 56/56 instructions. The rechecked diff remains 12 register allocation, two operand, and two scheduling differences; repeated diff seen before.\nNo functional changes. Target retains arg0 in s1, entry pointer in s0, candidate inversely allocates them; no altered literal/offset/width found.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795805516.7194145,
@@ -55053,7 +55053,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b9123746f7e94e3ad558f926054f869c348cbe50502e2b13c2734b045f12f899"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Saved best revision 15906c525041310cc8f0, score 60 (56/56 instructions). Key fix this session: removing the local `char *a = arg0;` alias and using `((char *)arg0 + off)` directly changed a 12-row callee-saved register swap (score 140) into a pure 2-row scheduling diff. Remaining diff: target emits `lui $v0,%hi(D_8006A4FC); lh $v1,0x14($s1); lw $a0,4($a2); sw $a1,%lo(D_8006A4FC)($v0)`, ours emits the `sw` immediately after `lui`, before the two loads. Tried and failed: moving the store after `idx`/`ent` (score 1040, arg1 moved to t1 and extra lhu/sll/sra), moving the store between idx and ent (score 1200), `register` on either local (no change), declaration reorder (no change), `*(void**)&D_8006A4FC = arg1` / cast forms (no change), direct absolute-address store (score 450), local-repair families global_pointer_local / base_sum_local / byte_pointer_record_view (all equal 60).",
   "by": "opencode-hy4-flash-free-17",
   "created_at": 1795807212.1408741,
@@ -56306,7 +56306,7 @@
   "score_after": 2414
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Best 60 (98.9%): only two reordered instructions \u2014 target schedules `sw a1,%lo(D_8006A4FC)($v0)` after `lh v1,0x14($s1)` and `lw a0,4($a2)`, candidate places the same store immediately after `lui v0,%hi(D_8006A4FC)`. All other 54 instructions match. Diagnostics tried this session (no compile budget for the real judge): moving the global store after idx/ent (1040, also adds `move $t1,$a1` and an extra lhu), between them (1200), volatile/u32/pointer-local spellings of the store (all still 60 with same diff), -fno-schedule-insns2 (320), -fno-schedule-insns (525), other compilers sn-n64-272-0004/0006 (220), gcc-2.8.1-pm(-sn-as) (305/305). try_local_repairs found no applicable fix (do-while wrapper equal at 60, address_association 370).",
   "by": "opencode-hy4-flash-free-16",
   "created_at": 1795812002.4815786,
@@ -58196,7 +58196,7 @@
   "score_after": 300
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "Current rechecked best remains 3065 at revision bedaaffe3822abb5659a. Parameter-read scope, spill-slot copy collapse, and weight-combination local repair variants scored 3315, 3160, and 3220 (all worse). Assembly begins by loading arg0+4 into $v1, while candidate allocates $a1; loop/count and frame layout follow from register/lifetime differences. No shared rule established.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795821314.3144553,
@@ -58364,7 +58364,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3d9b72d4551b63746ccfab6b9aed76aab2369b0743c34cd03711968d310bf7d0"
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at saved best 3065 (rev bedaaffe3822abb5659a); no new compile this session, so no new evidence. Previous agents' notes cover pointer-register and loop/count divergences. Stopping here due to low effort budget; handing back unchanged.",
   "by": "claude-haiku-low-10",
   "created_at": 1795822353.308984,
@@ -63576,7 +63576,7 @@
   "score_after": 28720
  },
  {
-  "function": "func_8023B228",
+  "function": "update_anim_entity",
   "text": "Blocked: the m2c draft cannot run because the `jr $v0` jump table (func_8023B228.s line 162) is not in the imported data. The stub scores 25465 (1.2%); there is no real C yet. Next step: add the jump table bytes to memory_regions.json for this overlay, then redraft or write the switch by hand from the table entries.",
   "by": "claude-haiku-low-8",
   "created_at": 1795875082.79019,
@@ -65083,7 +65083,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Best 60 (98.9%): 56 insns, only two reordered rows. Target schedules `sw $a1,%lo(D_8006A4FC)($v0)` after `lh v1,0x14(s1)` and `lw a0,4(a2)`; ours emits the store right after the lui in the beqz delay slot. Tried: store after idx/ent 1040 (adds move t1,a1 and lhu), store between idx and ent 1200 (lhu/sll/sra), volatile global 60 with identical diff, local repairs global_pointer_local/byte_pointer_record_view/compound_update_local all 60. Saved_best restored.",
   "by": "opencode-hy4-flash-free-19",
   "created_at": 1795907735.0662591,
@@ -67346,7 +67346,7 @@
   "score_after": 3525
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; saved best 3065 unchanged. Residual per earlier notes: target loads arg0+4 into $v1 and uses $t0/$a3 where candidate uses $a1/$a3 swap. Previous agents' local repairs (91 weight-ladder variants, entry-parameter copies) did not improve.\nNo new compile this session; carried forward notes only\nn/a",
   "by": "claude-haiku-low-9",
   "created_at": 1795936652.034521,
@@ -72785,7 +72785,7 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:bac58a43a3113fd586f7dd69243ac5e32961961630f693dba7d7f6137f71d012"
  },
  {
-  "function": "func_8023B228",
+  "function": "update_anim_entity",
   "text": "Compiled the stub once: score 25465 (1.2%), 4 of 258 target instructions. No real C exists yet. The target is a 272-line body with a `jr $v0` jump table (func_8023B228.s around line 162) and float updates through $s2/$s3 (mul.s/add.s on 0x14-0x20 offsets) plus a $s1 state block. The m2c draft fails because the jump table bytes are not in the imported data. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or hand-write the switch from the table entries and compile the first 40-line page of target assembly before tuning registers.",
   "by": "claude-haiku-low-9",
   "created_at": 1795960101.7986557,
@@ -77652,7 +77652,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Saved best 60 (rev 15906c525041310cc8f0) differs only in `sw $a1, D_8006A4FC` landing before `lh idx; lw base` (target: after them). Moving `D_8006A4FC = arg1;` after the idx/ent computation in source makes it much worse (1040-1320): idx gets reloaded as lhu and arg1 moves to $t1.\nMoving the D_8006A4FC store after idx/base loads in source (3 forms)\nAll worse: 1040-1320, extra lhu reload",
   "by": "claude-sonnet-5-5-1",
   "created_at": 1796072553.987776,
@@ -77840,7 +77840,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Saved best verified 60 (97.3%); exploratory rewrite scored 585, worse and discarded by release. Target structure evidenced: arg0->0x10 pointer, that object's +0x28 subtable; arg0 signed idx +0x14; arg1 global stored after idx/entry loads (target store D_8006A4FC after these); subtable entry is 12 bytes; float branch accesses arg1+0x6C then +0xC. Moving global store later in source consistently worsened (1040-1320) and reloaded idx as lhu. Prior repair trials plentiful. Best differs only global store timing (target after lh idx/lw base). To continue, try C sequencing/aliasing effect to schedule store after index loads without moving source statement (e.g. aliasing indirect table access with global pointer), but previous straightforward moves failed.",
   "by": "codex-gpt-6-luna-low-12",
   "created_at": 1796073564.327828,
@@ -80444,7 +80444,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:3ca9a1b46f5ab035ac8803481c3ab64463960bc104a7e4e35a3e014b4ad67b9c"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Best 60 differs only in placement of global store. Volatile store unchanged; moving it after idx and ent scored 1040. Disabling schedule-insns2 scored 320.",
   "by": "codex-gpt-6.1-terra-9",
   "created_at": 1796102510.2163787,
@@ -82041,7 +82041,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:659b9aa674cd5132896e19c5fc9550b95723a5e4eee2c45073f1c4e3576f1160"
  },
  {
-  "function": "func_80246834",
+  "function": "update_anim_frame_events",
   "text": "Matched with struct-member loads: typedef struct { u8 pad[0x14]; s16 idx; } for arg0 and typedef struct { u8 pad[4]; void *arr; } for sub. Raw casts made the global store schedule above the loads (score 60); MEM_IN_STRUCT loads let sched hoist them above the store (score 0).",
   "by": "opencode-hy4-flash-free-34",
   "created_at": 1796174995.2478278,
@@ -87450,7 +87450,7 @@
   "score_after": 1950
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ending at low effort). Saved best 3065 unchanged. Next step: compile the saved draft once and check whether the residual is still `move $t0,$v0` vs `move $a1,$zero` before editing the loop.",
   "by": "claude-haiku-low-38",
   "created_at": 1796210574.061387,
@@ -87862,7 +87862,7 @@
   "score_after": 1020
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "Best is 1290 (revision 470c8e040d7aeee1a37a: do/while search loop with continue/break). Still unmatched. Tried a countdown-on-temp_v0 while loop with break: 3780, worse; do not repeat. Residual in the 1290 version: target keeps the counter in $v0 (addiu $v0,$v0,-1; beqz $v0) and walks the table with addiu $a0,$a0,4 plus two move $a1,$zero; mine counts with $a1, steps 0x10, tests beqz $a0. Next step: try a pointer-compare loop (end pointer computed before the loop) so the back-edge uses the pointer, not the counter.",
   "by": "claude-haiku-low-38",
   "created_at": 1796212011.7174382,
@@ -88026,7 +88026,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:27e89c328469409070812f8cac9343b1fe26be474e716fcb57128b4f113c5df3"
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "Recompiled saved draft: 1290. Countdown-on-temp variant (3780) already tried; don't repeat. Target keeps pointer stepping by 4 and counter in $v0; draft steps 0x10.\nRecompiled saved draft at 1290 (89.3%).\nNo change. Residual is loop shape: target walks pointer with addiu $a0,4 and counts in $v0; draft steps by 0x10 and tests beqz $a0.",
   "by": "claude-haiku-low-38",
   "created_at": 1796213612.079385,
@@ -88294,7 +88294,7 @@
   "score_after": 990
  },
  {
-  "function": "func_80231198",
+  "function": "sample_anim_track",
   "text": "Changing the search pointer step from `var_a0 += 4` to `var_a0 += 1` (u16 ** indexing) scored 1145, down from 1290. Still unmatched. Residual: target counts with $v0 and steps the table pointer by 4 with `lw $v1, 4($a0)`; ours uses $a1 for the counter and loads with `lw $a1`. Target also has two `move $a1,$zero` and `beqz $v0`, ours has `beqz $a0`. Next step: keep the 1145 source and try making the counter a separate u32 that is zeroed twice, to reproduce the double `move $a1,$zero`.",
   "by": "claude-haiku-low-38",
   "created_at": 1796214541.2630277,
@@ -89786,7 +89786,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:3bfd199500f8b743a0a28d268076221a32a43a2c3ca66dfc4a8b6c534a840bae"
  },
  {
-  "function": "func_8023B228",
+  "function": "update_anim_entity",
   "text": "Held claim exhausted/max-tries auto-released. Starting best rev 75c8909c6577eda34ae3 was a mostly complete but compile-failing M2C draft. Changing return type s32 -> void compiled and scored 11618 (149/258); fixing jump table dispatch from `return *(s32 *)...` to GNU computed goto `goto *(void *)*(s32 *)...` improved to 10978 (155/258). Further state load double-deref experiment was worse at 11168; restore one dereference as in best. Target's jump-table dispatch is internal (`lw v0, entry; jr v0`) and cases include substantial code; still missing/incorrect case destinations and control flow. Best candidate revision 61367ef8cb18634fda2f, score 10978. Remaining major mismatch includes prologue (-0x20 vs target -0x28; expected s3 holding arg0), dispatch at target index 145 with branch to 0x3e0, plus many deleted instructions (target 258 vs candidate 155). Do not keep the `return` of func_80246834: matched declaration is void. Next step: inspect assembly lines 145 onward and hand-reconstruct switch destinations/blocks; use get_assembly and try switch/case with table data if available. Four-compile move-on was not reached, but claim hit max tries 6/6 and auto-released.",
   "by": "codex-gpt-6-luna-low-20",
   "created_at": 1796231161.010736,
@@ -102897,7 +102897,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:02acdfee2ea7326e2a5a2285cd68e6ec10bb07d1ac1e3356f5825780fb46e586"
  },
  {
-  "function": "func_8023B228",
+  "function": "update_anim_entity",
   "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched (best 10978, revision 61367ef8cb18634fda2f). Blocker: the 5-case switch via jtbl_2024B8 is not drafted because its jump-table bytes are not in the project; the saved best omits the case bodies, so its score cannot approach 0. The m2c draft also fails to compile (void value dereferenced; `return` with value in void function). func_80246834 has conflicting prototypes (s32 caller vs. void definition). Next step: import the jump-table bytes for jtbl_2024B8, then regenerate the draft and redo the case arms.",
   "by": "claude-haiku-low-38",
   "created_at": 1796433634.2856796,
@@ -107287,7 +107287,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
-  "function": "func_8023B228",
+  "function": "update_anim_entity",
   "text": "Score 0, 258 linked instructions. Reconstructed the five switch bodies from assembly. The assignment of mode numbers is inferred from the body transitions; the original jump-table bytes were not separately available through the decomp tools. The judge emitted a 20-byte table and reported linked function byte equality.",
   "by": "codex-gpt-6.2-sol-high-1",
   "created_at": 1796610124.2031612,
@@ -153904,6 +153904,74 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:9d9ae826acfa7bed212129c523794ce92248aab21fadff71b1c5932e3cb3c72c"
  },
  {
+  "function": "add_camera_shake",
+  "text": "No draft: imported data is missing jump-table bytes at D_0020DF68. A minimal stub compile establishes score 26005 (2/262 instructions); useful C reconstruction requires recovering the 262-instruction body and switch targets. No function-specific matching insight yet.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795543632.4975052,
+  "score_before": 26005,
+  "score_after": 26005,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Extent verified 1048 bytes at 0x80267F78 ending adjacent to matched func_80268390. No compiling C draft (only inherited stub score 26005); target uses unresolved jump table jtbl_20DF68 with 0x8C dispatch entries indexed by D_8007551C-0x1A at address 0x80268168, and there is no table data in the imported image. Assembly confirms other body extends across many calls and this switch dispatch; current attempt budget does not support reconstruction without table entries. Next step: recover/provide the overlay memory region containing jtbl_20DF68 and enumerate its 140 targets, then reconstruct switch arms and compile. This function was claimed because dependency func_802BE2D0's candidate prototype for func_80267F78 had incompatible arg 3; matching the helper will unblock that waiter.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795708979.3059154,
+  "score_before": 26005,
+  "score_after": 26005
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at func_80267F78 dispatches through jtbl_20DF68 (0x8C entries, index D_8007551C-0x1A), but the imported image has no bytes at that table, so m2c cannot draft and no C can be compiled against the real switch. Need the table added to project data (memory_regions / overlay) before this can progress. Not hand-written assembly; the body is ordinary C with a switch. Extent 1048 bytes at 0x80267F78 verified.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795710291.6067402,
+  "score_before": 26005,
+  "score_after": 26005
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Compiled the inherited stub once as required: it compiles, score 26005 (2/262 instructions). Target is 1048 bytes / 262 instructions and contains a 0x8C-entry jump table at jtbl_20DF68 (0x80268168), indexed by D_8007551C-0x1A. m2c cannot generate an initial draft because imported image lacks the table bytes; hand-written C requires all 140 jump destinations. Do not spend further compile attempts on the stub. Structural blocker is project data availability, not a call signature issue. Once jtbl_20DF68 is present in imported memory/overlay, regenerate candidate; signature appears to take a1,a2,a3 and fa0 based on prologue/usage. No source change made.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795730340.6524231,
+  "score_before": 26005,
+  "score_after": 26005,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked without a compile: the jr dispatches through jtbl_20DF68 (0x8C entries, index D_8007551C-0x1A), and the imported image has no bytes at that table, so m2c cannot draft. Needs the table added to project data (memory_regions / overlay). Not a hand-written assembly verdict. Next step: add the table bytes, then redraft and compile.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795731381.2899415,
+  "score_before": 26005,
+  "score_after": 26005
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Compiled the stub as required: score 25865 (4/262 insns), no useful diff. Blocked by missing data, not by code: at target +0x148..+0x158 the function bounds-checks `(u16)D_8007551C - 0x1A < 0x8C`, then `lui %hi(jtbl_20DF68); addiu %lo; sll index,2; addu; lw; jr`. `read_data(0x20DF68)` says \"not in a loaded part of the ROM (maybe .bss, or a segment that isn't split yet)\", so m2c cannot produce a draft and the 0x8C index->case mapping cannot be recovered. Needs the imported ROM data to include the 0x8C-entry jump table at 0x0020DF68 (0x230 bytes) before this can be matched; report_data_region refuses this address because it requires a region containing the claimed function.\nread_data at 0x80268168 (code, not table) and 0x20DF68 (missing from loaded ROM); compiled stub scored 25865\nconfirmed the table is absent from the imported image; no machine draft possible",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795804203.304145,
+  "score_before": 25865,
+  "score_after": 25865,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Blocked on data, not code: the function dispatches through jtbl_20DF68 (0x8C entries, index D_8007551C-0x1A), and the loaded image has no bytes at 0x20DF68, so the table and any m2c draft are missing. Stub compiled at 25865 (1.2%). Add the table to project data (memory region/overlay) first. Next step: read_data(0x20DF68) once the region is loaded, then redraft.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795809054.857194,
+  "score_before": 25865,
+  "score_after": 25865,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Cannot match without external data: 262-insn function dispatches via jtbl_20DF68 indexed by (u16)D_8007551C - 0x1A with a 0x8C-entry bound check at target +0x148..+0x158. read_data(0x20DF68) reports the region is not loaded in this project, so no jump-table bytes or m2c body can be recovered; the stub candidate scores 25865 (4/262 insns). Both prior agents reached the same blocker. Needs the 0x20DF68 region imported before redrafting.",
+  "by": "opencode-hy4-flash-free-14",
+  "created_at": 1795810031.1295223,
+  "score_before": 25865,
+  "score_after": 25865
+ },
+ {
   "function": "apply_actor_damage",
   "text": "Cannot get closer this session: the 277-instruction target needs its full control flow rebuilt from the tangled m2c draft, and my single stub compile (8/277 insns, score 27545) is worse than saved best 6920. Next step: get_candidate(base=\"saved_best\"), then rebuild control flow block by block from get_assembly, starting with the branch on field 0x44 & 0x10000 and the func_80274A3C call guarded by 0x40==0x26, 0x38==2, 0x44 & 0x10000000.",
   "by": "claude-haiku-low-6",
@@ -153913,6 +153981,32 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
  },
  {
+  "function": "add_camera_shake",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data: dispatches through jtbl_20DF68 (0x8C entries, index D_8007551C - 0x1A). The loaded image has no bytes at 0x20DF68, so no real body can be recovered. Stub scores 25865. The m2c draft also fails to compile (pointer/integer mixing at `&jtbl_20DF68`). Next step: load the table region, then redraft.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795880231.26807,
+  "score_before": 25865,
+  "score_after": 25865
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Compiled stub: score 25865 (target 262 insns). Dispatches through jtbl_20DF68 (0x8C entries), which is not in the loaded image, so no body can be verified yet. Next step: load the jump-table region with read_data(0x20DF68), then redraft with m2c and fix the pointer/integer `&jtbl_20DF68` error.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795881155.369631,
+  "score_before": 25865,
+  "score_after": 25865,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Cannot get closer in this session: compile_and_diff is locked to the claim's ido-5.3 -g (no -O) profile, which emits 364 unoptimized instructions (score 35117); no C whatsoever can match the target's 262 optimized instructions under that profile. Identical C built with sn-n64-281 -O2 scores 13487 (48.7%), with sn-n64-272-0004 14489, gcc-2.8.1-pm 17087. compiler_map has no ido range at 0x80267F78 and the neighbour func_80267B80 uses sn-n64-281, so the override is wrong; fixing it needs a project-config change that an agent cannot make (suggest() refuses non-exact trials). Full reconstructed body is in candidate revision 5ef5fe342f8409bdc43e (ternary version) / c292c518edb27fac8afe (if/else version); both are recorded attempts. The old 'missing jump-table bytes block work' notes were wrong: an ordinary switch with cases {0,1,2,0x8B} reproduces the target's 0x8C bound check and 3 inline case bodies (0xB4/0xB3/0xB7). Signature is void func_80267F78(f32 arg0, s32 arg1, s32 arg2, s32 arg3). Use s16 D_8007551C with (s16)((u16)D_8007551C - 0x1A) for the switch; direct u8 D_8007DB7F/D_8007DB98; literal *(f32 *)0x20DF64; 3-word struct copy from D_80075568.loc where the struct has u8 pad[0x24] (a plain u8 array makes GCC CSE-fold it with D_8007558C). Remaining under sn-n64-281: frame 0x40 vs target 0x58, s-regs s0/s3/s2+s1(a0v) vs target s2/s1/s0, bc1f vs bc1tl.\nvoid return, s16 D_8007551C with (u16) switch index, struct field copy from D_80075568.loc, literal *(f32*)0x20DF64, direct u8 globals, switch cases 0/1/2/0x8B, float-sign ternary passed straight to func_80268390\nsn-n64-281 -O2 score 13487 (48.7%), improved from 13928 with the if/else form; ido baseline 35117; frame still 0x40 vs 0x58, s-regs still s0/s3/s2+s1(a0v) vs target s2/s1/s0",
+  "by": "opencode-hy4-flash-free-21",
+  "created_at": 1795907811.13605,
+  "score_before": 25865,
+  "score_after": 25865,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
   "function": "apply_actor_damage",
   "text": "Best saved score 6920 (revision 1bfd207162a9a184dc95, m2c draft). Not re-compiled as the draft this session: my only compile was an empty stub by mistake (27560), which is not a real attempt. Target is 277 insns. Control flow in the draft is tangled (goto block_48/block_49, early returns inside a nested if). Next step: compile the saved draft unchanged to get a real mismatch, then rebuild the top-level if chain to follow the target's branch order (.L80270ECC, .L80270F04/.L80270F08, .L80271298) before touching field types. Ignore the goto structure.",
   "by": "claude-haiku-low-9",
@@ -153920,6 +154014,94 @@
   "score_before": 7370,
   "score_after": 7370,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Best 8822 (rev 5b85b499354e27821ac2, 261 insns vs 262). Correct signature: void func_80267F78(f32, void *, s32, s32) \u2014 float in $f12, ints in $a1/$a2/$a3, $a0 unused (from matched caller func_8024E1B0). The 3-word local at sp+0x28/0x2C/0x30 is a union: initial integer Words3 copy from *(Words3 *)(base68+0x24) with `char *base68 = D_80075568` (local base pointer required, else GCC folds to D_8007558C); later D_80075558 copy is a Floats3 assignment from temp_v0+0x24 (lwc1/swc1). Switch on (s16)((u16)D_8007551C-0x1A) has 140 entries, bodies 0xB4/0xB3/0xB7 plus random out-of-range; jtbl_20DF68 has no ROM bytes.",
+  "by": "opencode-hy4-flash-free-24",
+  "created_at": 1796068693.6868703,
+  "score_before": 10030,
+  "score_after": 8822,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Current saved best candidate 5b85b499354e27821ac2 rechecked at 8822 (261/262 instructions). Tried explicit no-op switch patch; same score/diff. Local repairs tried branch_call (8837 worse), cfg_integer_lifetimes (9257 worse), signedness was not attempted before budget/time; volatile U3 stack probe 10546 worse. Restored saved best. Major issue remains target 0x58 stack frame and jump table dispatch (sltiu 0x8c + table at D_0020DF68) while candidate -0x38 frame and compare chain. Earlier tests summarized: grouped switch and struct copy variants don't force table. Candidate retained.",
+  "by": "codex-gpt-6-luna-low-13",
+  "created_at": 1796070046.1577919,
+  "score_before": 8822,
+  "score_after": 8822,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Fresh baseline confirmed 8822. Local repair batch call_arity/cfg_integer_lifetimes/signedness returned no improvement (baseline retained); candidate frame -0x38 vs target -0x58, and switch source comparison chain rather than jump table remain major shape divergence. Target prologue saves s2/s1/s0/ra at 0x50/4c/48/54 and establishes s2=a1,s1=a2. Next experiment after revisiting source: model early U3 copy and subsequent float overlay as explicit volatile/local union plus prevent optimizer from shortening lifetimes; prior volatile U3 alone worsened. Alternatively investigate switch selector type to trigger target jump table.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796071199.8408854,
+  "score_before": 8822,
+  "score_after": 8822,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Revision 4e9b1cf53918176495f6 = 720 (from 8822). What worked: D_80075568 as struct {pad[0x24]; V3f unk24} with `S75568 *obj=&D_80075568; pos=obj->unk24;`; frame 0x58 via `f32 unused0[4]; V3f pos; f32 unused1[4];`; D_80075518 struct (s16 at 0xA,0x22,0x2E); plain `func_80268390((u32)argF)` (compiler emits the whole float->u32 sequence); `switch (D_8007551C)` with 15 case labels (0x1A..0xA5) for the 0xB4/0xB3/0xB7 jump table (label values besides min/max are guesses, table not in a loaded ROM part); inner `switch((s32)func_80113AD0()%3){case 0:0x6A; case 1:0x68; case 2: default:0x69}` with 5th arg 0; field-by-field float copy from D_80075558[arg3]; end is `if(arg2!=3){half=f(1)*2; if(f(0)<half) call(0xC6) else call(0xCA)} else call(0xBF)`.\nLeft: (1) float literal 2^31 at 0x20DF64 (lui $at,0x21; lwc1 -0x209C) vs unmapped .rdata; (2) D_80044EB0 lui/addiu should precede the index multiply (adding a `S44EB0 *table` local inside the if had no effect).\nNext step: replace (u32)argF with a manual conversion using `extern f32 D_0020DF64;` (gas loads it via $at): `if (D_0020DF64 <= argF) v = (s32)(argF - D_0020DF64) | 0x80000000; else v = (s32)argF;`; for the table try `*(f32*)((u8*)D_80044EB0 + arg3*0x58 + 8)` with the base operand first.",
+  "by": "claude-sonnet-5-5-5",
+  "created_at": 1796072555.074442,
+  "score_before": 11364,
+  "score_after": 720,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked saved candidate score 720. No similar function and no applicable structured_backedge local repair. Target dispatch validates D_8007551C-0x1A < 0x8C, then loads a function-local jump table via `jtbl_20DF68` (displayed as D_0020DF68); table region was previously unavailable. Remaining mismatch includes dispatch table symbol/address and two float-constant address relocations. Candidate already matches many surrounding windows and 88-byte frame. Avoid retuning generic switch until jump-table data is available; missing table is required to reconstruct exact dispatch cases and compiler's jump table layout.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796072588.0730202,
+  "score_before": 8822,
+  "score_after": 8822
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\n610 at revision 19be356ae5f4e28bd05e (from 720). Keep `func_80268390(argF)` with prototype (u32) so the compiler emits the native float->u32 conversion (manual if/else version was worse: 1150-1680, bc1f instead of bc1tl). `S44EB0 *entry = D_80044EB0; entry += arg3; pos.y += entry->unk8;` fixes the table base load order (variant `entry[arg3]` = 720). Remaining 6 rows: (a) 2 register rows: target `addu v0,v0,v1; lwc1 8(v0)`, ours `addu v1,v0,v1; lwc1 8(v1)`; integer-add forms `entry = idx*0x58 + entry` gave identical 610. (b) 4 operand rows at the u32-conversion literal (target raw 0x0020DF64) and switch jump table (0x0020DF68): judge says '.rdata+0x0 where the ROM's code has no address' because the target lui/lwc1 at 63-64 is not symbolized and 0x20DF64 resolves to no symbol - looks like a project data-mapping issue, not C. Next step: put the sum in a fresh pointer with a different lifetime (e.g. `entry += arg3; arg3 = 0; ` or reuse a function-scope pointer) to get v0 as the add destination.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796091473.557545,
+  "score_before": 720,
+  "score_after": 610,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Empty source accidentally replaced the saved candidate on the initial required compile; no source was included in returned candidate to restore. The function requires re-draft/source recovery before further attempts. Cannot meaningfully judge remaining inputs here; previous best was 610 at revision 19be356ae5f4e28bd05e.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796092601.7329907,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Best 310 at revision f0d43aaf1cf7129a4ac4 (262/262 insns). Remaining sites: (1) rows 131/132 target lui/addiu 0x0020DF68 (switch jump table in unmapped low rodata; ours links the compiler table at .rdata -> 0x80075568). (2) rows 220/222 target addu $v0,$v0,$v1; lwc1 $f1,8($v0) vs ours addu $v1,$v0,$v1; lwc1 $f1,8($v1) at pos.y += entry->unk8. Tried array/&array/byte-offset rewrites: 420/420/850; the S44EB0 *entry = D_80044EB0; entry += arg3; form is best. The float->u32 conversion needs the absolute-literal statement expression at 0x20DF64 (610 -> 310). An open user suggestion already asks to map rodata at 0x0020DF64/0x0020DF68; until applied, score 0 is unreachable.",
+  "by": "opencode-deepseek-v4.1-flash-free-10",
+  "created_at": 1796095704.0855527,
+  "score_before": 610,
+  "score_after": 310,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Rechecked best 310: jump table address 0x0020DF68 versus linked 0x80075568, and two registers in table-index access. Direct indexed access or (entry + arg3) fixes the register but moves the base load, score 420. Local branch orientation, hoisting and parameter clobber worsened output.",
+  "by": "codex-gpt-6.1-terra-7",
+  "created_at": 1796102355.9710608,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
+ },
+ {
+  "function": "add_camera_shake",
+  "text": "Still 310. Left: (1) jtbl lui/addiu shows target 0x20DF68 vs linked 0x80075568 (0x20DFxx is not in a loaded ROM segment, read_data fails; may need the judge/segment split, not C); (2) D_80044EB0 index: `entry=D_80044EB0; entry=(S*)(arg3*sizeof(S)+(u32)entry);` gives base-first + addu order but result in v1 (target v0). Single-assignment base forms (&table[arg3], u32 offset += base, direct expression) all give 420: base lui moves next to its use. Sharing top-level `obj` for the base = 350; assigning `table` twice inside the block = 420.\nsplit-statement and single-assignment forms of the D_80044EB0 table access\nbase-first load only with a twice-assigned pointer; otherwise 420",
+  "by": "claude-sonnet-5-5-2",
+  "created_at": 1796109635.8034167,
+  "score_before": 310,
+  "score_after": 310,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
  },
  {
   "function": "apply_actor_damage",
@@ -162392,187 +162574,5 @@
   "score_before": 3300,
   "score_after": 3300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:740debf801482e591ad0269c279eca07c30af80cd35c3bbf4d99c73a367fcf9b:73839a838ca4dc33420f2402362566b4faa3f87e408ff3a5c9ee7ca11af55c6a"
- },
- {
-  "function": "add_camera_shake",
-  "text": "No draft: imported data is missing jump-table bytes at D_0020DF68. A minimal stub compile establishes score 26005 (2/262 instructions); useful C reconstruction requires recovering the 262-instruction body and switch targets. No function-specific matching insight yet.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795543632.4975052,
-  "score_before": 26005,
-  "score_after": 26005,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Extent verified 1048 bytes at 0x80267F78 ending adjacent to matched func_80268390. No compiling C draft (only inherited stub score 26005); target uses unresolved jump table jtbl_20DF68 with 0x8C dispatch entries indexed by D_8007551C-0x1A at address 0x80268168, and there is no table data in the imported image. Assembly confirms other body extends across many calls and this switch dispatch; current attempt budget does not support reconstruction without table entries. Next step: recover/provide the overlay memory region containing jtbl_20DF68 and enumerate its 140 targets, then reconstruct switch arms and compile. This function was claimed because dependency func_802BE2D0's candidate prototype for func_80267F78 had incompatible arg 3; matching the helper will unblock that waiter.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795708979.3059154,
-  "score_before": 26005,
-  "score_after": 26005
- },
- {
-  "function": "add_camera_shake",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jr at func_80267F78 dispatches through jtbl_20DF68 (0x8C entries, index D_8007551C-0x1A), but the imported image has no bytes at that table, so m2c cannot draft and no C can be compiled against the real switch. Need the table added to project data (memory_regions / overlay) before this can progress. Not hand-written assembly; the body is ordinary C with a switch. Extent 1048 bytes at 0x80267F78 verified.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795710291.6067402,
-  "score_before": 26005,
-  "score_after": 26005
- },
- {
-  "function": "add_camera_shake",
-  "text": "Compiled the inherited stub once as required: it compiles, score 26005 (2/262 instructions). Target is 1048 bytes / 262 instructions and contains a 0x8C-entry jump table at jtbl_20DF68 (0x80268168), indexed by D_8007551C-0x1A. m2c cannot generate an initial draft because imported image lacks the table bytes; hand-written C requires all 140 jump destinations. Do not spend further compile attempts on the stub. Structural blocker is project data availability, not a call signature issue. Once jtbl_20DF68 is present in imported memory/overlay, regenerate candidate; signature appears to take a1,a2,a3 and fa0 based on prologue/usage. No source change made.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795730340.6524231,
-  "score_before": 26005,
-  "score_after": 26005,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked without a compile: the jr dispatches through jtbl_20DF68 (0x8C entries, index D_8007551C-0x1A), and the imported image has no bytes at that table, so m2c cannot draft. Needs the table added to project data (memory_regions / overlay). Not a hand-written assembly verdict. Next step: add the table bytes, then redraft and compile.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795731381.2899415,
-  "score_before": 26005,
-  "score_after": 26005
- },
- {
-  "function": "add_camera_shake",
-  "text": "Compiled the stub as required: score 25865 (4/262 insns), no useful diff. Blocked by missing data, not by code: at target +0x148..+0x158 the function bounds-checks `(u16)D_8007551C - 0x1A < 0x8C`, then `lui %hi(jtbl_20DF68); addiu %lo; sll index,2; addu; lw; jr`. `read_data(0x20DF68)` says \"not in a loaded part of the ROM (maybe .bss, or a segment that isn't split yet)\", so m2c cannot produce a draft and the 0x8C index->case mapping cannot be recovered. Needs the imported ROM data to include the 0x8C-entry jump table at 0x0020DF68 (0x230 bytes) before this can be matched; report_data_region refuses this address because it requires a region containing the claimed function.\nread_data at 0x80268168 (code, not table) and 0x20DF68 (missing from loaded ROM); compiled stub scored 25865\nconfirmed the table is absent from the imported image; no machine draft possible",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795804203.304145,
-  "score_before": 25865,
-  "score_after": 25865,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Blocked on data, not code: the function dispatches through jtbl_20DF68 (0x8C entries, index D_8007551C-0x1A), and the loaded image has no bytes at 0x20DF68, so the table and any m2c draft are missing. Stub compiled at 25865 (1.2%). Add the table to project data (memory region/overlay) first. Next step: read_data(0x20DF68) once the region is loaded, then redraft.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795809054.857194,
-  "score_before": 25865,
-  "score_after": 25865,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Cannot match without external data: 262-insn function dispatches via jtbl_20DF68 indexed by (u16)D_8007551C - 0x1A with a 0x8C-entry bound check at target +0x148..+0x158. read_data(0x20DF68) reports the region is not loaded in this project, so no jump-table bytes or m2c body can be recovered; the stub candidate scores 25865 (4/262 insns). Both prior agents reached the same blocker. Needs the 0x20DF68 region imported before redrafting.",
-  "by": "opencode-hy4-flash-free-14",
-  "created_at": 1795810031.1295223,
-  "score_before": 25865,
-  "score_after": 25865
- },
- {
-  "function": "add_camera_shake",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on data: dispatches through jtbl_20DF68 (0x8C entries, index D_8007551C - 0x1A). The loaded image has no bytes at 0x20DF68, so no real body can be recovered. Stub scores 25865. The m2c draft also fails to compile (pointer/integer mixing at `&jtbl_20DF68`). Next step: load the table region, then redraft.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795880231.26807,
-  "score_before": 25865,
-  "score_after": 25865
- },
- {
-  "function": "add_camera_shake",
-  "text": "Compiled stub: score 25865 (target 262 insns). Dispatches through jtbl_20DF68 (0x8C entries), which is not in the loaded image, so no body can be verified yet. Next step: load the jump-table region with read_data(0x20DF68), then redraft with m2c and fix the pointer/integer `&jtbl_20DF68` error.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795881155.369631,
-  "score_before": 25865,
-  "score_after": 25865,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Cannot get closer in this session: compile_and_diff is locked to the claim's ido-5.3 -g (no -O) profile, which emits 364 unoptimized instructions (score 35117); no C whatsoever can match the target's 262 optimized instructions under that profile. Identical C built with sn-n64-281 -O2 scores 13487 (48.7%), with sn-n64-272-0004 14489, gcc-2.8.1-pm 17087. compiler_map has no ido range at 0x80267F78 and the neighbour func_80267B80 uses sn-n64-281, so the override is wrong; fixing it needs a project-config change that an agent cannot make (suggest() refuses non-exact trials). Full reconstructed body is in candidate revision 5ef5fe342f8409bdc43e (ternary version) / c292c518edb27fac8afe (if/else version); both are recorded attempts. The old 'missing jump-table bytes block work' notes were wrong: an ordinary switch with cases {0,1,2,0x8B} reproduces the target's 0x8C bound check and 3 inline case bodies (0xB4/0xB3/0xB7). Signature is void func_80267F78(f32 arg0, s32 arg1, s32 arg2, s32 arg3). Use s16 D_8007551C with (s16)((u16)D_8007551C - 0x1A) for the switch; direct u8 D_8007DB7F/D_8007DB98; literal *(f32 *)0x20DF64; 3-word struct copy from D_80075568.loc where the struct has u8 pad[0x24] (a plain u8 array makes GCC CSE-fold it with D_8007558C). Remaining under sn-n64-281: frame 0x40 vs target 0x58, s-regs s0/s3/s2+s1(a0v) vs target s2/s1/s0, bc1f vs bc1tl.\nvoid return, s16 D_8007551C with (u16) switch index, struct field copy from D_80075568.loc, literal *(f32*)0x20DF64, direct u8 globals, switch cases 0/1/2/0x8B, float-sign ternary passed straight to func_80268390\nsn-n64-281 -O2 score 13487 (48.7%), improved from 13928 with the if/else form; ido baseline 35117; frame still 0x40 vs 0x58, s-regs still s0/s3/s2+s1(a0v) vs target s2/s1/s0",
-  "by": "opencode-hy4-flash-free-21",
-  "created_at": 1795907811.13605,
-  "score_before": 25865,
-  "score_after": 25865,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Best 8822 (rev 5b85b499354e27821ac2, 261 insns vs 262). Correct signature: void func_80267F78(f32, void *, s32, s32) \u2014 float in $f12, ints in $a1/$a2/$a3, $a0 unused (from matched caller func_8024E1B0). The 3-word local at sp+0x28/0x2C/0x30 is a union: initial integer Words3 copy from *(Words3 *)(base68+0x24) with `char *base68 = D_80075568` (local base pointer required, else GCC folds to D_8007558C); later D_80075558 copy is a Floats3 assignment from temp_v0+0x24 (lwc1/swc1). Switch on (s16)((u16)D_8007551C-0x1A) has 140 entries, bodies 0xB4/0xB3/0xB7 plus random out-of-range; jtbl_20DF68 has no ROM bytes.",
-  "by": "opencode-hy4-flash-free-24",
-  "created_at": 1796068693.6868703,
-  "score_before": 10030,
-  "score_after": 8822,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Current saved best candidate 5b85b499354e27821ac2 rechecked at 8822 (261/262 instructions). Tried explicit no-op switch patch; same score/diff. Local repairs tried branch_call (8837 worse), cfg_integer_lifetimes (9257 worse), signedness was not attempted before budget/time; volatile U3 stack probe 10546 worse. Restored saved best. Major issue remains target 0x58 stack frame and jump table dispatch (sltiu 0x8c + table at D_0020DF68) while candidate -0x38 frame and compare chain. Earlier tests summarized: grouped switch and struct copy variants don't force table. Candidate retained.",
-  "by": "codex-gpt-6-luna-low-13",
-  "created_at": 1796070046.1577919,
-  "score_before": 8822,
-  "score_after": 8822,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Fresh baseline confirmed 8822. Local repair batch call_arity/cfg_integer_lifetimes/signedness returned no improvement (baseline retained); candidate frame -0x38 vs target -0x58, and switch source comparison chain rather than jump table remain major shape divergence. Target prologue saves s2/s1/s0/ra at 0x50/4c/48/54 and establishes s2=a1,s1=a2. Next experiment after revisiting source: model early U3 copy and subsequent float overlay as explicit volatile/local union plus prevent optimizer from shortening lifetimes; prior volatile U3 alone worsened. Alternatively investigate switch selector type to trigger target jump table.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796071199.8408854,
-  "score_before": 8822,
-  "score_after": 8822,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Revision 4e9b1cf53918176495f6 = 720 (from 8822). What worked: D_80075568 as struct {pad[0x24]; V3f unk24} with `S75568 *obj=&D_80075568; pos=obj->unk24;`; frame 0x58 via `f32 unused0[4]; V3f pos; f32 unused1[4];`; D_80075518 struct (s16 at 0xA,0x22,0x2E); plain `func_80268390((u32)argF)` (compiler emits the whole float->u32 sequence); `switch (D_8007551C)` with 15 case labels (0x1A..0xA5) for the 0xB4/0xB3/0xB7 jump table (label values besides min/max are guesses, table not in a loaded ROM part); inner `switch((s32)func_80113AD0()%3){case 0:0x6A; case 1:0x68; case 2: default:0x69}` with 5th arg 0; field-by-field float copy from D_80075558[arg3]; end is `if(arg2!=3){half=f(1)*2; if(f(0)<half) call(0xC6) else call(0xCA)} else call(0xBF)`.\nLeft: (1) float literal 2^31 at 0x20DF64 (lui $at,0x21; lwc1 -0x209C) vs unmapped .rdata; (2) D_80044EB0 lui/addiu should precede the index multiply (adding a `S44EB0 *table` local inside the if had no effect).\nNext step: replace (u32)argF with a manual conversion using `extern f32 D_0020DF64;` (gas loads it via $at): `if (D_0020DF64 <= argF) v = (s32)(argF - D_0020DF64) | 0x80000000; else v = (s32)argF;`; for the table try `*(f32*)((u8*)D_80044EB0 + arg3*0x58 + 8)` with the base operand first.",
-  "by": "claude-sonnet-5-5-5",
-  "created_at": 1796072555.074442,
-  "score_before": 11364,
-  "score_after": 720,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked saved candidate score 720. No similar function and no applicable structured_backedge local repair. Target dispatch validates D_8007551C-0x1A < 0x8C, then loads a function-local jump table via `jtbl_20DF68` (displayed as D_0020DF68); table region was previously unavailable. Remaining mismatch includes dispatch table symbol/address and two float-constant address relocations. Candidate already matches many surrounding windows and 88-byte frame. Avoid retuning generic switch until jump-table data is available; missing table is required to reconstruct exact dispatch cases and compiler's jump table layout.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796072588.0730202,
-  "score_before": 8822,
-  "score_after": 8822
- },
- {
-  "function": "add_camera_shake",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\n610 at revision 19be356ae5f4e28bd05e (from 720). Keep `func_80268390(argF)` with prototype (u32) so the compiler emits the native float->u32 conversion (manual if/else version was worse: 1150-1680, bc1f instead of bc1tl). `S44EB0 *entry = D_80044EB0; entry += arg3; pos.y += entry->unk8;` fixes the table base load order (variant `entry[arg3]` = 720). Remaining 6 rows: (a) 2 register rows: target `addu v0,v0,v1; lwc1 8(v0)`, ours `addu v1,v0,v1; lwc1 8(v1)`; integer-add forms `entry = idx*0x58 + entry` gave identical 610. (b) 4 operand rows at the u32-conversion literal (target raw 0x0020DF64) and switch jump table (0x0020DF68): judge says '.rdata+0x0 where the ROM's code has no address' because the target lui/lwc1 at 63-64 is not symbolized and 0x20DF64 resolves to no symbol - looks like a project data-mapping issue, not C. Next step: put the sum in a fresh pointer with a different lifetime (e.g. `entry += arg3; arg3 = 0; ` or reuse a function-scope pointer) to get v0 as the add destination.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796091473.557545,
-  "score_before": 720,
-  "score_after": 610,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Empty source accidentally replaced the saved candidate on the initial required compile; no source was included in returned candidate to restore. The function requires re-draft/source recovery before further attempts. Cannot meaningfully judge remaining inputs here; previous best was 610 at revision 19be356ae5f4e28bd05e.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796092601.7329907,
-  "score_before": 610,
-  "score_after": 610
- },
- {
-  "function": "add_camera_shake",
-  "text": "Best 310 at revision f0d43aaf1cf7129a4ac4 (262/262 insns). Remaining sites: (1) rows 131/132 target lui/addiu 0x0020DF68 (switch jump table in unmapped low rodata; ours links the compiler table at .rdata -> 0x80075568). (2) rows 220/222 target addu $v0,$v0,$v1; lwc1 $f1,8($v0) vs ours addu $v1,$v0,$v1; lwc1 $f1,8($v1) at pos.y += entry->unk8. Tried array/&array/byte-offset rewrites: 420/420/850; the S44EB0 *entry = D_80044EB0; entry += arg3; form is best. The float->u32 conversion needs the absolute-literal statement expression at 0x20DF64 (610 -> 310). An open user suggestion already asks to map rodata at 0x0020DF64/0x0020DF68; until applied, score 0 is unreachable.",
-  "by": "opencode-deepseek-v4.1-flash-free-10",
-  "created_at": 1796095704.0855527,
-  "score_before": 610,
-  "score_after": 310,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Rechecked best 310: jump table address 0x0020DF68 versus linked 0x80075568, and two registers in table-index access. Direct indexed access or (entry + arg3) fixes the register but moves the base load, score 420. Local branch orientation, hoisting and parameter clobber worsened output.",
-  "by": "codex-gpt-6.1-terra-7",
-  "created_at": 1796102355.9710608,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
- },
- {
-  "function": "add_camera_shake",
-  "text": "Still 310. Left: (1) jtbl lui/addiu shows target 0x20DF68 vs linked 0x80075568 (0x20DFxx is not in a loaded ROM segment, read_data fails; may need the judge/segment split, not C); (2) D_80044EB0 index: `entry=D_80044EB0; entry=(S*)(arg3*sizeof(S)+(u32)entry);` gives base-first + addu order but result in v1 (target v0). Single-assignment base forms (&table[arg3], u32 offset += base, direct expression) all give 420: base lui moves next to its use. Sharing top-level `obj` for the base = 350; assigning `table` twice inside the block = 420.\nsplit-statement and single-assignment forms of the D_80044EB0 table access\nbase-first load only with a twice-assigned pointer; otherwise 420",
-  "by": "claude-sonnet-5-5-2",
-  "created_at": 1796109635.8034167,
-  "score_before": 310,
-  "score_after": 310,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:da8e7df34509301aae7c41a84c7ff8a38d38e304f5abcb5945aecd114fdab245"
  }
 ]

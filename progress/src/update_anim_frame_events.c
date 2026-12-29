@@ -4,7 +4,7 @@ extern void playSound(s16, void *, s32, s32);
 typedef struct { u8 pad[0x14]; s16 idx; } S80246834_A;
 typedef struct { u8 pad[4]; void *arr; } S80246834_B;
 
-void func_80246834(void *arg0, void *arg1) {
+void update_anim_frame_events(void *arg0, void *arg1) {
     char *sub = *(char **)(*(char **)((char *)arg0 + 0x10) + 0x28);
     s16 idx;
     s32 val;

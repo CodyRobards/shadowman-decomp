@@ -1,4 +1,4 @@
-s32 func_8023B228(void);
+s32 update_anim_entity(void);
 s32 func_8024763C(s32);
 extern s32 D_8007BDF4;
 extern s32 D_8007BE80;
@@ -13,7 +13,7 @@ volatile unsigned int func_8023AFD0(void *arg0)
   if (temp_v0 != NULL)
   {
     s32 *temp_s0 = *((s32 **) (((char *) temp_v0) + 0x10));
-    func_8023B228();
+    update_anim_entity();
     if ((*temp_s0) & 4)
     {
       void *temp_v0_2;

@@ -1,4 +1,4 @@
-void func_8023B83C(u8 *arg0) {
+void update_model_frame_value(u8 *arg0) {
     u8 *temp_a0;
     u8 *temp_a1;
     u8 *temp_v1;

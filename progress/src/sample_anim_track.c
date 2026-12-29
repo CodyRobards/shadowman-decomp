@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec31198;
 typedef struct { u16 time; Vec31198 pos; Vec31198 a; Vec31198 b; Vec31198 c; Vec31198 d; } Key31198;
 typedef struct { u16 count; Key31198 **keys; } Track31198;
 
-void func_80231198(Track31198 *track, f32 time, Vec31198 *out) {
+void sample_anim_track(Track31198 *track, f32 time, Vec31198 *out) {
     Vec31198 a;
     Vec31198 b;
     Vec31198 c;

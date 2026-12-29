@@ -48,7 +48,8 @@ typedef struct {
 typedef struct {
     u8 pad00[0x18];
     AnimVec drift;
-    u8 pad24[0x40];
+    AnimVec position;
+    u8 pad30[0x34];
     AnimModel *model;
     AnimState *anim;
     AnimMotion *motion;
@@ -57,22 +58,31 @@ typedef struct {
 } AnimEntity;
 
 extern s32 gFrameTicks;
-void func_80231198(AnimTrack *, f32, AnimVec *);
-void func_8023B83C(u8 *);
-void func_80246834(void *, void *);
+void sample_anim_track(AnimTrack *, f32, AnimVec *);
+void update_model_frame_value(u8 *);
+void update_anim_frame_events(void *, void *);
 
 #define SAMPLE_MOTION(m) \
     (m)->previous = (m)->position; \
-    func_80231198((m)->track, (m)->time, &(m)->position); \
+    sample_anim_track((m)->track, (m)->time, &(m)->position); \
     (m)->delta.x = (m)->position.x - (m)->previous.x; \
     (m)->delta.y = (m)->position.y - (m)->previous.y; \
     (m)->delta.z = (m)->position.z - (m)->previous.z
 
-void func_8023B228(AnimEntity *entity) {
+/**
+ * Advance one animated entity by a single frame.
+ *
+ * Integrates the entity's drift from the config's drift rate, steps the frame animation
+ * (looping, clamping or ping-ponging according to state->frameMode) and installs the frame's
+ * model and value on the entity and on the model, samples the configured motion track to
+ * refresh the motion's position and per-frame delta, and finally fires the animation's frame
+ * events. Does nothing for a stage the config's flags do not request.
+ */
+void update_anim_entity(AnimEntity *entity) {
     AnimState *state = entity->anim;
     AnimConfig *config = state->config;
     AnimMotion *motion;
-    AnimTrackEntry *entry;
+    AnimTrackEntry *trackEntry;
     s32 frame;
     s32 ticks;
     f32 end;
@@ -123,10 +133,10 @@ void func_8023B228(AnimEntity *entity) {
         config->frames[state->frame].model->flags = entity->model->flags;
         entity->model = config->frames[state->frame].model;
         entity->frameValue = config->frames[state->frame].value;
-        func_8023B83C((u8 *)entity);
+        update_model_frame_value((u8 *)entity);
     }
     if (config->flags & 4) {
-        entry = &config->tracks[state->trackIndex];
+        trackEntry = &config->tracks[state->trackIndex];
         motion = entity->motion;
         switch (motion->mode) {
             case 3:
@@ -147,7 +157,7 @@ void func_8023B228(AnimEntity *entity) {
                 break;
             case 2:
                 motion->time += gFrameDelta * motion->speed;
-                end = (f32)((s32)entry->limit->end - 10);
+                end = (f32)((s32)trackEntry->limit->end - 10);
                 if (end <= motion->time) {
                     motion->time = end;
                     motion->mode = 0;
@@ -156,7 +166,7 @@ void func_8023B228(AnimEntity *entity) {
                 goto sample;
             case 1:
                 motion->time += gFrameDelta * motion->speed;
-                end = (f32)((s32)entry->limit->end - 10);
+                end = (f32)((s32)trackEntry->limit->end - 10);
                 if (end < motion->time) {
                     motion->time = 0.0f;
                     state->counter = 0;
@@ -166,5 +176,5 @@ sample:
                 break;
         }
     }
-    func_80246834(state, entity);
+    update_anim_frame_events(state, entity);
 }

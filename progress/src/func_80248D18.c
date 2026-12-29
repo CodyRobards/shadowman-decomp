@@ -57,7 +57,7 @@ extern u8 gCameraMotion[], gCamera[], gCameraPos[];
 
 s32 playSound(s16, s32, s32);
 void func_80109A78(s32);
-void func_80231198(void *, f32, Vec48D18 *);
+void sample_anim_track(void *, f32, Vec48D18 *);
 void compute_shape_bounds(void *, void *);
 void func_8023B094(Actor48D18 *);
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -85,7 +85,7 @@ static inline void startTrack48D18(State48D18 *state, TrackPlayer48D18 *player,
     *(volatile f32 *)&player->time = 0.0f;
     player->track = track;
     *(volatile s32 *)&player->mode = 2;
-    func_80231198(player->track, player->time, &player->position);
+    sample_anim_track(player->track, player->time, &player->position);
     player->previous = player->position;
     func_80247600(object);
 }
@@ -167,7 +167,7 @@ modeZero:
             state->active = 1;
             state->mode = 1;
             state->owner = actor;
-            func_80231198(player->track, player->time, &player->position);
+            sample_anim_track(player->track, player->time, &player->position);
             player->previous = player->position;
             actor->height += player->position.y;
             actor->y += player->position.y;
