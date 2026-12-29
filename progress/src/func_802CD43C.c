@@ -7,7 +7,7 @@ extern s32 gCamera[];
 s32 start_motion(void *a, void *b, s32 c, s32 d, s32 e, s32 f);
 void func_802CC680(void);
 void func_80265348(void);
-s32 func_802654E8(void);
+s32 camera_under_water(void);
 
 typedef struct { s32 v; } Field_s32;
 void func_802CD43C(void) {
@@ -23,7 +23,7 @@ void func_802CD43C(void) {
         *(s32 *)((((Field_s32 *) ((char *)&gCameraMotion + 0x44))->v) + 0x14C) = 0;
         *(s32 *)((((Field_s32 *) ((char *)&gCameraMotion + 0x44))->v) + 0x20C) = 0;
     }
-    if (func_802654E8() == 0) {
+    if (camera_under_water() == 0) {
         start_motion(gCamera, &gCameraMotion, 0, 0xA, 0x28, 2);
     }
     if ((gInputHeld & 0x28) != 0x28) {

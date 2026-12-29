@@ -22,15 +22,15 @@ typedef struct {
 
 s32 pfs_raw_read(void *, s32, u16, u8 *);
 s32 pfs_raw_write(void *, s32, u16, u8 *, s32);
-s32 func_802DE974(PakFileSystem *, u8 *, u8, u8);
-s32 func_802DECCC(PakFileSystem *);
+s32 pfsReadWriteInodeBank(PakFileSystem *, u8 *, u8, u8);
+s32 __osCheckId(PakFileSystem *);
 s32 func_802DED94(PakFileSystem *);
 
 static inline s32 pakNextPage(PakFileSystem *pak, u8 *lastBank, u16 *inode, PakFilePage *page) {
     s32 ret;
     if (page->parts.bank != *lastBank) {
         *lastBank = page->parts.bank;
-        ret = func_802DE974(pak, (u8 *)inode, 0, *lastBank);
+        ret = pfsReadWriteInodeBank(pak, (u8 *)inode, 0, *lastBank);
         if (ret != 0) {
             return ret;
         }
@@ -60,7 +60,7 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
         offset < 0 || (offset & 31) || !(pak->status & 1)) {
         return 5;
     }
-    if (func_802DECCC(pak) == 2) {
+    if (__osCheckId(pak) == 2) {
         return 2;
     }
     if (pak->activeBank != 0) {

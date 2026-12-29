@@ -1,5 +1,5 @@
 s32 start_motion();
-s32 func_802654E8();
+s32 camera_under_water();
 extern f32 D_800754F0;
 extern char gCameraMotion[];
 extern char gCamera[];
@@ -9,7 +9,7 @@ void func_802CC680(void) {
     if ((gUnderwater != 0) && (D_800754F0 > *(f32 *)0x218714)) {
         start_motion(gCamera, gCameraMotion, 0x28, 0xA, 0x1E, 2);
     }
-    if (func_802654E8() == 0) {
+    if (camera_under_water() == 0) {
         start_motion(gCamera, gCameraMotion, 0x30, 0xA, 0x46, 2);
     }
 }

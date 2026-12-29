@@ -1,6 +1,6 @@
 /* adapted from similar verified C in pfsCountInodePageHits in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to func_802DD788 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802DD788 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodePageHits in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodePageHits in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -5326,7 +5326,7 @@ s32 __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);
 s32 __osCheckPackId(OSPfs *pfs, __OSPackId *temp);
 s32 __osGetId(OSPfs *pfs);
 s32 __osCheckId(OSPfs *pfs);
-s32 func_802DE974(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
+s32 pfsReadWriteInodeBank(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
 s32 __osPfsSelectBank(OSPfs *pfs);
 
@@ -5375,14 +5375,14 @@ extern u8 osMaxControllers;
 
 
 s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
-s32 func_802DD788(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+s32 pfsCountInodePageHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 
 
 
 s32 osPfsChecker(OSPfs* pfs);
 s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
 
-/* Counts how many banks hold the given inode page, stopping at two; returns 2 if it is duplicated (corrupt), otherwise the count. */ s32 func_802DD788(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+/* Counts how many banks hold the given inode page, stopping at two; returns 2 if it is duplicated (corrupt), otherwise the count. */ s32 pfsCountInodePageHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     int j;
     int cacheSlot;
     int hits;
@@ -5408,7 +5408,7 @@ s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
 
         if (bank == fpage.inode_t.bank || cache->map[cacheSlot] & (1 << (bank % 8 ))) {
             if (bank != cache->bank) {
-                ret = func_802DE974(pfs, &cache->inode, 0, bank);
+                ret = pfsReadWriteInodeBank(pfs, &cache->inode, 0, bank);
 
                 if (ret != 0 && ret != 3 ) {
                     return ret;

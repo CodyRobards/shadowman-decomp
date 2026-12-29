@@ -16,7 +16,7 @@ void *spawn_particle();
 extern char D_80036D88[];
 
 typedef struct { unsigned char pad_0[12]; float field_C; float field_10; float field_14; unsigned char pad_18[52]; float field_4C; float field_50; float field_54; } __repair_record_temp_v0;
-void func_80297EB4(s32 arg0) {
+void spawn_splash_particle(s32 arg0) {
     f32 temp_fv0;
     void *temp_v0;
 

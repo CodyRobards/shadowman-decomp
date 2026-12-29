@@ -44,19 +44,19 @@ typedef struct {
     u8 activebank;
 } Pfs;
 
-s32 func_802DECCC(Pfs *);
-s32 func_802DE788(Pfs *);
-s32 func_802DD63C(Pfs *, Cache *);
+s32 __osCheckId(Pfs *);
+s32 __osGetId(Pfs *);
+s32 pfsBuildInodeCache(Pfs *, Cache *);
 s32 pfs_raw_read(s32, s32, s32, u8 *);
 s32 pfs_raw_write(s32, s32, s32, u8 *, s32);
-s32 func_802DE974(Pfs *, u8 *, u8, u8);
-s32 func_802DD788(Pfs *, InodeUnit, Cache *);
-s32 func_802DED94(Pfs *);
+s32 pfsReadWriteInodeBank(Pfs *, u8 *, u8, u8);
+s32 pfsCountInodePageHits(Pfs *, InodeUnit, Cache *);
+s32 __osPfsSelectBank(Pfs *);
 
 #define PFS_EOF 1
 #define PFS_PAGE_NOT_USED 3
 
-s32 func_802DD200(Pfs *pfs)
+s32 osPfsChecker(Pfs *pfs)
 {
     int j;
     s32 ret;
@@ -72,14 +72,14 @@ s32 func_802DD200(Pfs *pfs)
     s32 cl;
     s32 offset;
 
-    ret = func_802DECCC(pfs);
+    ret = __osCheckId(pfs);
     if (ret == 2) {
-        ret = func_802DE788(pfs);
+        ret = __osGetId(pfs);
     }
     if (ret != 0) {
         return ret;
     }
-    ret = func_802DD63C(pfs, &cache);
+    ret = pfsBuildInodeCache(pfs, &cache);
     if (ret != 0) {
         return ret;
     }
@@ -98,12 +98,12 @@ s32 func_802DD200(Pfs *pfs)
                    next_page.inode_t.page < 0x80) {
                 if (bank != next_page.inode_t.bank) {
                     bank = next_page.inode_t.bank;
-                    ret = func_802DE974(pfs, (u8 *)&tmp_inode, 0, bank);
+                    ret = pfsReadWriteInodeBank(pfs, (u8 *)&tmp_inode, 0, bank);
                     if (ret != 0 && ret != 3) {
                         return ret;
                     }
                 }
-                cc = func_802DD788(pfs, next_page, &cache) - cl;
+                cc = pfsCountInodePageHits(pfs, next_page, &cache) - cl;
                 if (cc != 0) {
                     break;
                 }
@@ -118,7 +118,7 @@ s32 func_802DD200(Pfs *pfs)
                 tmp_dir.data_sum = 0;
                 if (pfs->activebank != 0) {
                     pfs->activebank = 0;
-                    ret = func_802DED94(pfs);
+                    ret = __osPfsSelectBank(pfs);
                     if (ret != 0) {
                         return ret;
                     }
@@ -138,7 +138,7 @@ s32 func_802DD200(Pfs *pfs)
                 tmp_dir.data_sum = 0;
                 if (pfs->activebank != 0) {
                     pfs->activebank = 0;
-                    ret = func_802DED94(pfs);
+                    ret = __osPfsSelectBank(pfs);
                     if (ret != 0) {
                         return ret;
                     }
@@ -164,7 +164,7 @@ s32 func_802DD200(Pfs *pfs)
         }
     }
     for (bank = 0; bank < pfs->banks; bank++) {
-        ret = func_802DE974(pfs, (u8 *)&tmp_inode, 0, bank);
+        ret = pfsReadWriteInodeBank(pfs, (u8 *)&tmp_inode, 0, bank);
         if (ret != 0 && ret != 3) {
             return ret;
         }
@@ -182,7 +182,7 @@ s32 func_802DD200(Pfs *pfs)
                 file_next_node[j] = checked_inode.inode_page[pp] = tmp_inode.inode_page[pp];
             }
         }
-        ret = func_802DE974(pfs, (u8 *)&checked_inode, 1, bank);
+        ret = pfsReadWriteInodeBank(pfs, (u8 *)&checked_inode, 1, bank);
         if (ret != 0) {
             return ret;
         }

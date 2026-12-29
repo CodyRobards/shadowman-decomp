@@ -43,7 +43,7 @@ static inline void checksum_802DE788(u16 *temp, u16 *csum, u16 *icsum) {
     }
 }
 
-s32 func_802DE788(Pfs_802DE788 *pfs) {
+s32 __osGetId(Pfs_802DE788 *pfs) {
     u8 temp[32];
     PackId_802DE788 newid;
     u16 sum;

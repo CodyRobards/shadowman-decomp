@@ -18,7 +18,7 @@ typedef struct {
 
 typedef struct { s32 a; s32 b; s32 c; } Words3;
 
-void *func_80297AF4(s32 arg0) {
+void *spawn_droplet_particle(s32 arg0) {
     s32 random;
     f32 scale;
     f32 offset;

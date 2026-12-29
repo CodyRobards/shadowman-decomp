@@ -2,6 +2,7 @@ typedef struct {
     f32 x, y, z;
 } Vec3f;
 
+/* Camera block at gCamera; unk10 is the camera's height above the water plane. */
 typedef struct {
     u8 pad0[4];
     f32 unk04;
@@ -21,21 +22,28 @@ extern WaterObject gCamera;
 extern Vec3f gCameraPos;
 extern s32 gUnderwater;
 
-s32 playSound(s16, s32, s32);
+s32 playSound(s16, void *, s32);
 u32 randomNext(void);
 void transform_motion_point(void *, s32, void *, void *);
-s32 func_802654E8(void);
+s32 camera_under_water(void);
 void add_camera_shake(f32, void *, s32, s32);
-void *func_80297AF4(s32);
-void func_80297EB4(s32);
+void *spawn_droplet_particle(void *);
+void spawn_splash_particle(void *);
 void spawn_effect_once(s32, s32);
 
+/**
+ * Per-frame water update for the camera. While the camera sits inside a level
+ * water volume it keeps D_800754F0 (water surface height measured from the
+ * camera, the value camera_under_water tests) up to date, watches two points of
+ * the motion rig for submersion so it can play the entry and exit water sounds
+ * and throw spray at the surface, scatters an occasional droplet on the surface
+ * near the camera, and - when the volume carries water FX - either shakes the
+ * camera with a rumble or spawns effects on four points of the rig.
+ */
 void update_water_effects(void) {
-    Vec3f origin;
-    Vec3f hit;
-    Vec3f pos;
-    f32 depth;
-    s32 r;
+    Vec3f localOrigin;
+    Vec3f nodePos;
+    Vec3f spawnPos;
 
     if (gCameraInWater != 0) {
         if (D_80044FB8 == 0) {
@@ -43,46 +51,46 @@ void update_water_effects(void) {
         } else {
             D_800754F0 = (gWaterLevel - gCamera.unk04) + (*(const f32 *)0x20DF34);
         }
-        origin.x = origin.y = origin.z = 0.0f;
-        transform_motion_point(gCameraMotion, D_80072BD0, &origin, &hit);
-        if (hit.y < gWaterLevel) {
+        localOrigin.x = localOrigin.y = localOrigin.z = 0.0f;
+        transform_motion_point(gCameraMotion, D_80072BD0, &localOrigin, &nodePos);
+        if (nodePos.y < gWaterLevel) {
             if (gSplashDone == 0) {
                 if (gCamera.unk10 < (*(const f32 *)0x20DF38)) {
-                    pos = gCamera.pos;
-                    pos.y = gWaterLevel;
-                    func_80297EB4((s32)&pos);
-                    playSound(0x10F, (s32)&gCamera.pos, 0);
+                    spawnPos = gCamera.pos;
+                    spawnPos.y = gWaterLevel;
+                    spawn_splash_particle(&spawnPos);
+                    playSound(0x10F, &gCamera.pos, 0);
                 }
                 gSplashDone = 1;
             }
         } else {
             gSplashDone = 0;
         }
-        transform_motion_point(gCameraMotion, D_80072C18, &origin, &hit);
-        if (hit.y == 0.0f && hit.x == 0.0f && hit.z == 0.0f) {
+        transform_motion_point(gCameraMotion, D_80072C18, &localOrigin, &nodePos);
+        if (nodePos.y == 0.0f && nodePos.x == 0.0f && nodePos.z == 0.0f) {
             gUnderwater = 0;
-        } else if (hit.y < gWaterLevel - (*(const f32 *)0x20DF3C)) {
+        } else if (nodePos.y < gWaterLevel - (*(const f32 *)0x20DF3C)) {
             if (gUnderwater == 0 && gCamera.unk10 < (*(const f32 *)0x20DF40)) {
-                playSound(0x142, (s32)&gCamera.pos, 0);
+                playSound(0x142, &gCamera.pos, 0);
             }
             gUnderwater = 1;
         } else {
             if (gUnderwater != 0) {
-                playSound(0xBE, (s32)&gCameraPos, 0);
+                playSound(0xBE, &gCameraPos, 0);
             }
             gUnderwater = 0;
         }
-        if (func_802654E8() == 1 && (s32)randomNext() % 20 >= 19 && gUnderwater == 0) {
-            pos.x = gCamera.pos.x + (f32)((s32)randomNext() % 50 - 25);
-            pos.y = gWaterLevel;
-            pos.z = gCamera.pos.z + (f32)((s32)randomNext() % 50 - 25);
-            func_80297AF4((s32)&pos);
+        if (camera_under_water() == 1 && (s32)randomNext() % 20 >= 19 && gUnderwater == 0) {
+            spawnPos.x = gCamera.pos.x + (f32)((s32)randomNext() % 50 - 25);
+            spawnPos.y = gWaterLevel;
+            spawnPos.z = gCamera.pos.z + (f32)((s32)randomNext() % 50 - 25);
+            spawn_droplet_particle(&spawnPos);
         }
     } else {
         gSplashDone = 0;
         D_800754F0 = (*(const f32 *)0x20DF44);
         if (gUnderwater != 0) {
-            playSound(0xBE, (s32)&gCameraPos, 0);
+            playSound(0xBE, &gCameraPos, 0);
         }
         gUnderwater = 0;
     }
@@ -90,7 +98,7 @@ void update_water_effects(void) {
         if (!(gCameraEventFlags & 4)) {
             if (!(gCameraMotionMode & 4)) {
                 add_camera_shake((*(const f32 *)0x20DF48), &gCameraPos, 9, 0);
-                playSound(0xC2, (s32)&gCameraPos, 0);
+                playSound(0xC2, &gCameraPos, 0);
             }
         } else if (gCameraMotionMode & 0x100) {
             spawn_effect_once(4, 9);
@@ -100,4 +108,3 @@ void update_water_effects(void) {
         }
     }
 }
-

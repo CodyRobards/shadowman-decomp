@@ -19,7 +19,7 @@ extern s32 loadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 acquireObject(s32);
 void func_80297748(void *, f32);
-void func_80297AF4(void *);
+void spawn_droplet_particle(void *);
 
 void func_8029798C(Obj8029798C *obj) {
     f32 max;
@@ -39,7 +39,7 @@ void func_8029798C(Obj8029798C *obj) {
         f32 zero = 0.0f;
         obj->unk50 = zero;
         obj->unk54 = zero;
-        func_80297AF4(obj);
+        spawn_droplet_particle(obj);
     }
     loadedObject = acquireObject(0x1B);
     if (loadedObject != 0) {

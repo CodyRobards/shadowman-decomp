@@ -19,7 +19,7 @@ typedef struct {
     s32 dir_table;
 } PfsE1B0;
 s32 pfs_raw_read();
-s32 func_802DECCC();
+s32 __osCheckId();
 s32 func_802DE1B0(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 *file_no)
 {
     PfsDirE1B0 dir;
@@ -28,7 +28,7 @@ s32 func_802DE1B0(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
     s32 ret;
     s32 err;
 
-    if (func_802DECCC(pfs) == 2) {
+    if (__osCheckId(pfs) == 2) {
         return 2;
     }
     for (j = 0; j < pfs->dir_size; j++) {

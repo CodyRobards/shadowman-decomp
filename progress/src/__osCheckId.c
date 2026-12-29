@@ -2,7 +2,7 @@ typedef struct { u8 pad0[4]; s32 f4; s32 f8; u8 fC[0x20]; u8 pad2C[0x39]; u8 f65
 s32 func_802DED94(S *);
 s32 pfs_raw_read(s32, s32, s32, u8 *);
 
-s32 func_802DECCC(S *a) {
+s32 __osCheckId(S *a) {
     u8 buf[0x20];
     s32 r;
     s32 i;

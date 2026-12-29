@@ -25,7 +25,7 @@ static inline s32 checksum16(u8 *p, s32 n) {
     return sum;
 }
 
-s32 func_802DE974(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
+s32 pfsReadWriteInodeBank(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     s32 i;
     s32 start;
     s32 r;

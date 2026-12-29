@@ -5,7 +5,7 @@ typedef struct { s32 pad[6]; s32 value; } Obj;
 extern Obj gCamera;
 void func_802CC680(void);
 void func_80265348(void);
-s32 func_802654E8(void);
+s32 camera_under_water(void);
 void start_motion(void *, void *, s32, s32, s32, s32);
 
 void func_802CD2BC(void) {
@@ -20,7 +20,7 @@ void func_802CD2BC(void) {
     }
     if (gInputPressed & 0x80)
         start_motion(&gCamera, &gCameraMotion, 0x28, 0xA, 0x1E, 2);
-    if (func_802654E8() == 0)
+    if (camera_under_water() == 0)
         start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0x28, 2);
     if ((gInputHeld & 0x24) != 0x24 && !(gInputHeld & 0x800000))
         start_motion(&gCamera, &gCameraMotion, 0x23, 0xA, 0x8C, 2);

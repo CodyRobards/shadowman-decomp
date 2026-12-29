@@ -1,16 +1,16 @@
-s32 func_802DE974(void *, u16 (*)[], s32, s32);
-s32 func_802DECCC();
+s32 pfsReadWriteInodeBank(void *, u16 (*)[], s32, s32);
+s32 __osCheckId();
 s32 func_802DCD30(void *arg0, s32 *arg1) {
     u16 buf[128];
     s32 s2 = 0;
     s32 s1;
     s32 r;
     if (!(*(s32 *)arg0 & 1)) return 5;
-    if (func_802DECCC(arg0) == 2) return 2;
+    if (__osCheckId(arg0) == 2) return 2;
     s1 = 0;
     if ((u32)s2 < *(u8 *)((u8 *)arg0 + 0x64)) {
         do {
-            r = func_802DE974(arg0, (u16 (*)[])buf, 0, s1 & 0xFF);
+            r = pfsReadWriteInodeBank(arg0, (u16 (*)[])buf, 0, s1 & 0xFF);
             if (r != 0) return r;
             {
                 s32 t = (s1 & 0xFF) == 0 ? *(s32 *)((u8 *)arg0 + 0x60) : 1;

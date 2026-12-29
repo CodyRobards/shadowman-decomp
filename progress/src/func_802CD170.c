@@ -8,7 +8,7 @@ extern f32 D_2187C0, D_2187C4, D_2187C8, D_2187CC, D_2187D0, D_2187D4;
 void func_802CC680(void);
 void func_802C3934(f32);
 void func_80265348(void);
-s32 func_802654E8(void);
+s32 camera_under_water(void);
 void start_motion(s32 *, s32 *, s32, s32, s32, s32);
 void func_802CD170(void) {
     f32 f;
@@ -36,6 +36,6 @@ void func_802CD170(void) {
     func_80265348();
     if ((gInputHeld & 2) == 0)
         start_motion(&gCamera, &gCameraMotion, 0x23, 0xA, 0x8C, 2);
-    if (func_802654E8() == 0)
+    if (camera_under_water() == 0)
         start_motion(&gCamera, &gCameraMotion, 0x31, 0xA, 0x28, 2);
 }
