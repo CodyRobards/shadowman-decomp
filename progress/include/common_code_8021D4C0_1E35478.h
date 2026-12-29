@@ -11,6 +11,8 @@ typedef signed long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
+typedef unsigned long uintptr_t;
+typedef long intptr_t;
 typedef volatile u8 vu8;
 typedef volatile u16 vu16;
 typedef volatile u32 vu32;
@@ -38,8 +40,13 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
+#ifdef PORT
+void *memcpy(void *, const void *, unsigned long);
+double fabs(double);
+float fabsf(float);
+#endif
 f64 sqrt(f64);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 typedef struct S_func_8029706C_arg1 {
     f32 unk_00;
@@ -75,7 +82,7 @@ typedef struct S_func_80118D24_arg0 {
     u8 pad_35[1];
     u16 unk_36;
 } S_func_80118D24_arg0;
-void func_80118D24(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
+void format_convert(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
 s32 str_len(u8 *);
 void func_80119190(S_func_80118D24_arg0 *, u8);
 void func_80119470();
@@ -92,7 +99,7 @@ extern f32 D_202E94;
 typedef struct S_D_80058F4C { s32 unk_00; s32 unk_04; s32 unk_08; s8 unk_0C; u8 unk_0D[0x3F]; s32 unk_4C; s32 unk_50; s32 unk_54; s32 unk_58; s32 unk_5C; s32 unk_60; u8 unk_64; u8 unk_65; } S_D_80058F4C;
 
 extern s32 D_8006A5B0;
-void func_802341E4(void *);
+void update_camera_mode0(void *);
 
 extern f32 D_80077CD0[];
 extern f32 D_001020E0;
@@ -175,3 +182,27 @@ extern f32 D_216390;
 extern f32 D_202410;
 extern f32 D_202414;
 
+/* A 3-float vector: effect particle positions, velocities and spin angles. */
+typedef struct {
+    f32 x, y, z;
+} EffectVec;
+
+/* State of a camera particle-burst effect (0x201C bytes), worked out from
+ * updateEffectParticles' EffectState and spawn_particle_burst's accesses:
+ *   0x0000 phase[256] / 0x0400 speed[256]  per-particle phase along the four lines
+ *   0x0800 velocity[256]                   burst velocity per particle
+ *   0x1400 rotation[256]                   spin angles turned into a matrix per particle
+ *   0x2000 origin                          point the lines run toward
+ *   0x200C sound, 0x2010 age, 0x2014 count, 0x2018 stage
+ */
+typedef struct {
+    s32 phase[256];
+    s32 speed[256];
+    EffectVec velocity[256];
+    EffectVec rotation[256];
+    EffectVec origin;
+    void *sound;
+    s32 age;
+    s32 count;
+    s32 stage;
+} ParticleEffectState;
