@@ -20,7 +20,7 @@ extern char D_80036C08[];
 extern f32 D_8007DB88[];
 
 Rec802A3AD0 *spawn_particle(s32, s32, void *);
-void *func_80103878(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 f32 math_cos(f32);
 s32 randomNext(void);
 f32 math_sin(f32);
@@ -41,7 +41,7 @@ Rec802A3AD0 *func_802A3AD0(s32 arg0)
         r->unk2C = zero;
         r->unk24 = zero;
         r->vel = D_80036B1C;
-        p = func_80103878(0x9C, 2, 0);
+        p = allocZeroedBlock(0x9C, 2, 0);
         r->unk44 = p;
         if (p != NULL) {
             *(s32 *)p = 0;

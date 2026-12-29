@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 s32 func_80103660();
 s32 setMem();
 
-s32 func_80103878(s32 arg0, s32 arg1, s32 arg2) {
+s32 allocZeroedBlock(s32 arg0, s32 arg1, s32 arg2) {
     s32 r;
 
     if (arg0 == 0) {

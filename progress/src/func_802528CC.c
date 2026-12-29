@@ -36,7 +36,7 @@ s32 playSound(s32, Vec3f *, s32);
 s32 play_sound_at(Vec3f *, s32, s32);
 void stop_sound(s32);
 void func_80109A78(s32);
-void func_80295544(void);
+void init_burst_effect(void);
 extern s32 D_8002D4A8;
 extern s32 D_8002D4AC;
 extern SfxPair D_8002DD94[];
@@ -118,7 +118,7 @@ void func_802528CC(LiftArg *arg0)
       {
         obj->pos.y = st->target;
         st->state = 1;
-        func_80295544();
+        init_burst_effect();
         playSound(0x1B4, &obj->pos, 0);
         stop_sound(st->handle);
       }

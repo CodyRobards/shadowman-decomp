@@ -25,7 +25,7 @@ typedef struct SndNode {
     struct SndNode *prev;
 } SndNode;
 
-void *func_80103878(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 SndNode *func_802B7354();
 void func_802B7394(SndNode *, s32);
 s32 func_802BA118(u8, s32);
@@ -123,7 +123,7 @@ s32 func_802B7470(u32 type, Actor *actor, s32 arg2) {
             } else {
                 node->unk10 = 3;
             }
-            p = func_80103878(8, 2, 0);
+            p = allocZeroedBlock(8, 2, 0);
             node->unk24 = p;
             if (p != NULL) {
                 k = *(f32 *)0x217CA8;

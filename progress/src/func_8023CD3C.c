@@ -1,4 +1,4 @@
-u16 *func_80103878();
+u16 *allocZeroedBlock();
 s32 memBlockFree();
 s32 memcpy();
 typedef struct 
@@ -23,7 +23,7 @@ void func_8023CD3C(void *arg0, void *arg1)
   if ((*((u16 *) (((s8 *) arg0) + 4))) != 0)
   {
     memcpy(*((u16 **) (((s8 *) arg1) + 0x18)), *((u16 **) (((s8 *) arg0) + 0x14)), (*((u16 *) (((s8 *) arg1) + 0x32))) * 6);
-    temp_v0 = func_80103878((*((u16 *) (((s8 *) arg1) + 0x32))) * 8, 2, 0);
+    temp_v0 = allocZeroedBlock((*((u16 *) (((s8 *) arg1) + 0x32))) * 8, 2, 0);
     memcpy(temp_v0, *((u16 **) (((s8 *) arg1) + 0x28)), (*((u16 *) (((s8 *) arg1) + 0x32))) * 8);
     var_a1 = 0;
     if ((*((u16 *) (((s8 *) arg1) + 0x32))) != 0)

@@ -14,7 +14,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-void *func_80103878();
+void *allocZeroedBlock();
 s32 func_802A7CD4();
 
 void func_802B1D64(void *arg0, s32 arg1) {
@@ -31,7 +31,7 @@ void func_802B1D64(void *arg0, s32 arg1) {
     *(s32 *)((u8 *)arg0 + 0x60) = 0;
     *(u8 *)((u8 *)arg0 + 0x50) = flags | 1;
     *(f32 *)((u8 *)arg0 + 0x38) = f;
-    temp_v0 = func_80103878(0x9C, 2, 0);
+    temp_v0 = allocZeroedBlock(0x9C, 2, 0);
     *(void **)((u8 *)arg0 + 0xC) = temp_v0;
     if (temp_v0 != NULL) {
         *(s32 *)((u8 *)temp_v0 + 0) = 0;

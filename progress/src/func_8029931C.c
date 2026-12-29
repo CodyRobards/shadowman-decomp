@@ -61,7 +61,7 @@ typedef struct
 extern ParticleTexture *gLoadedObject;
 extern ParticleTarget gCamera;
 extern ParticleClock gEffectState;
-void *func_80103878(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 TrailVertex *alloc_vertices(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
 void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
@@ -127,7 +127,7 @@ void func_8029931C(Particle *p, Particle *parent)
           p->velocity.x = (p->position.x - parent->position.x) * 1.5f;
           p->velocity.y = (p->position.y - parent->position.y) * 1.5f;
           p->velocity.z = (p->position.z - parent->position.z) * 1.5f;
-          p->trail = trail = func_80103878(sizeof(ParticleTrail), 2, 0);
+          p->trail = trail = allocZeroedBlock(sizeof(ParticleTrail), 2, 0);
           if (trail != NULL)
           {
             trail->index = 0;

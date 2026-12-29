@@ -1,6 +1,6 @@
 f32 randomOffset(f32);
 void *spawn_particle(s32, s32, void *);
-void *func_80103878(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 void *func_80299248(f32 *);
 extern s32 D_80036CC0;
 
@@ -60,7 +60,7 @@ count = count | 0x80000000;
             count = 20;
             obj->unk_4C = *(f32 *)0x215D6C;
         }
-        obj->unk_44 = func_80103878(count * 4 + 8, 2, 0);
+        obj->unk_44 = allocZeroedBlock(count * 4 + 8, 2, 0);
         if (obj->unk_44 != NULL) {
             i = 0;
             list = obj->unk_44;

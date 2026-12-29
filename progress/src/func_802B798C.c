@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80103878(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
+s32 allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);       /* extern */
 
 void func_802B798C(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x20) = func_80103878(0x708, 2, 0);
+    M2C_FIELD(arg0, s32 *, 0x20) = allocZeroedBlock(0x708, 2, 0);
 }
 

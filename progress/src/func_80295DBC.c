@@ -1,4 +1,4 @@
-/* identical to func_80295544 (matched), with its names changed by decompdecomp */
+/* identical to init_burst_effect (matched), with its names changed by decompdecomp */
 typedef struct { f32 x, y, z; } Vec3f;
 typedef struct {
     s32 a[256];
@@ -17,7 +17,7 @@ extern Vec3f gBurstLinesLevel14[];
 extern s32 gLevelId;
 extern Vec3f gCamera[];
 extern Vec3f D_8007B650;
-extern void *func_80103878(s32, s32, s32);
+extern void *allocZeroedBlock(s32, s32, s32);
 extern void setMem(void *, s32, s32);
 extern s32 randomNext(void);
 extern void normalizeVec(void *);
@@ -26,7 +26,7 @@ extern void playSound(s32, void *, s32);
 void func_80295DBC(void) {
     s32 i;
     if (gBurstEffect2 == NULL) {
-        gBurstEffect2 = func_80103878(0x201C, 2, 0);
+        gBurstEffect2 = allocZeroedBlock(0x201C, 2, 0);
         setMem(gBurstEffect2, 0, 0x201C);
         gBurstEffect2->f = 0x100;
         for (i = 0; i < 256; i++) {

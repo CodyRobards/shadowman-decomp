@@ -11,7 +11,7 @@ extern Tbl D_8004A510;
 extern void **D_8004AD78[];
 extern s32 D_100540;
 extern s32 D_8004A5A0;
-void *func_80103878(s32, s32, s32 *);
+void *allocZeroedBlock(s32, s32, s32 *);
 s32 func_80104114(void **);
 void *memcpy(void *, const void *, u32);
 
@@ -20,7 +20,7 @@ void func_801041C4(void) {
     s16 i;
 
     D_8004A510.cnt2 = 0x64;
-    D_8004A510.buf = func_80103878(0x7D0, 3, &D_100540);
+    D_8004A510.buf = allocZeroedBlock(0x7D0, 3, &D_100540);
     D_8004A510.cnt0 = func_80104114(D_8004AD78[0]);
     D_8004A510.cnt1 = func_80104114(D_8004AD78[1]);
     p = D_8004AD78[0];

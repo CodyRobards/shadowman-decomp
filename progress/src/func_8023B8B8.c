@@ -11,7 +11,7 @@ extern s32 func_80104EB0(s32);
 extern void read_stream_bytes(void *, s32, s32, s32);
 extern s32 func_801052C0(void *, s16, s32);
 extern void *memBlockAllocZeroed(s32, s32, s32);
-extern void *func_80103878(s32, s32, s32);
+extern void *allocZeroedBlock(s32, s32, s32);
 extern void *func_802304E0(s32);
 extern void *func_80230AA8(s32, u16);
 extern void setMem(void *, s32, s32);
@@ -121,7 +121,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         buffer = memBlockAllocZeroed(size, 2, 0);
         break;
       case 1:
-        buffer = func_80103878(size, 2, 0);
+        buffer = allocZeroedBlock(size, 2, 0);
         break;
       case 2:
         buffer = func_802304E0(size);
@@ -225,7 +225,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         aux = memBlockAllocZeroed(size, 2, 0);
         break;
       case 1:
-        aux = func_80103878(size, 2, 0);
+        aux = allocZeroedBlock(size, 2, 0);
         break;
       case 2:
         aux = func_802304E0(size);
@@ -311,7 +311,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         aux = memBlockAllocZeroed(skinSize, 2, 0);
         break;
       case 1:
-        aux = func_80103878(skinSize, 2, 0);
+        aux = allocZeroedBlock(skinSize, 2, 0);
         break;
       case 2:
         aux = func_802304E0(skinSize);

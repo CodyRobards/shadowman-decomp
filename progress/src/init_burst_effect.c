@@ -16,16 +16,16 @@ extern Vec3f gBurstLinesLevel14[];
 extern s32 gLevelId;
 extern Vec3f gCamera[];
 extern Vec3f D_8007B650;
-extern void *func_80103878(s32, s32, s32);
+extern void *allocZeroedBlock(s32, s32, s32);
 extern void setMem(void *, s32, s32);
 extern s32 randomNext(void);
 extern void normalizeVec(void *);
 extern void playSound(s32, void *, s32);
 
-void func_80295544(void) {
+void init_burst_effect(void) {
     s32 i;
     if (gBurstEffect == NULL) {
-        gBurstEffect = func_80103878(0x201C, 2, 0);
+        gBurstEffect = allocZeroedBlock(0x201C, 2, 0);
         setMem(gBurstEffect, 0, 0x201C);
         gBurstEffect->f = 0x100;
         for (i = 0; i < 256; i++) {

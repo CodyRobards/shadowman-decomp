@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80103878(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
+void *allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 
 typedef struct { int field_0; float field_4; } __repair_record_temp_v0;
 void func_802B79FC(void *arg0) {
     void *temp_v0;
 
-    temp_v0 = func_80103878(8, 2, 0);
+    temp_v0 = allocZeroedBlock(8, 2, 0);
     M2C_FIELD(arg0, void **, 0x20) = temp_v0;
     if (temp_v0 != NULL) {
         ((__repair_record_temp_v0*)temp_v0)->field_0 = 0;

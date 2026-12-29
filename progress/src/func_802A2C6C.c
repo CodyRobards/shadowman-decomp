@@ -1,5 +1,5 @@
 extern char gEffectDelta[];
-void *func_80103878(s32, s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32, s32);
 s32 randomNext();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -56,7 +56,7 @@ void func_802A2C6C(void *arg0) {
         *((f32 *)((char *)temp_v0 + 0x54)) = temp_fv0_5;
         temp_ret = randomNext();
         *((s32 *)((char *)temp_v0 + 0x6C)) = temp_ret % 22;
-        *((void **)((char *)temp_v0 + 0x44)) = func_80103878(0xBC, 2, 0, temp_ret / 22);
+        *((void **)((char *)temp_v0 + 0x44)) = allocZeroedBlock(0xBC, 2, 0, temp_ret / 22);
         *((u8 *)((char *)temp_v0 + 0x72)) = *((u8 *)((char *)temp_v0 + 0x72)) | 8;
         temp_v1 = *((void **)((char *)temp_v0 + 0x44));
         if (temp_v1 != NULL) {

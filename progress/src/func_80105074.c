@@ -1,4 +1,4 @@
-s32 func_80103878(s32, s32, s32);
+s32 allocZeroedBlock(s32, s32, s32);
 s32 read_word(s32);
 extern s32 *D_8004ADE0;
 
@@ -22,7 +22,7 @@ void func_80105074(s32 *arg0, s32 arg1, Obj80105074 *arg2) {
         arg2->table = 0;
         arg2->count = 1;
         if (arg2->flags & 2) {
-            arg2->table = (s32 *)func_80103878(4, 3, 0);
+            arg2->table = (s32 *)allocZeroedBlock(4, 3, 0);
         } else {
             arg2->table = D_8004ADE0;
         }
@@ -31,7 +31,7 @@ void func_80105074(s32 *arg0, s32 arg1, Obj80105074 *arg2) {
     }
     i = (u32)(size + 0x4000) >> 14;
     if (arg2->flags & 2) {
-        arg2->table = (s32 *)func_80103878(i * 4, 3, 0);
+        arg2->table = (s32 *)allocZeroedBlock(i * 4, 3, 0);
     } else {
         arg2->table = D_8004ADE0;
     }

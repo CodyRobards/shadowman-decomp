@@ -1,4 +1,4 @@
-void *func_80103878(s32, s32, s32);
+void *allocZeroedBlock(s32, s32, s32);
 s32 receiveMessage(s32 *, s32 *, s32);
 s32 sendMessage(s32 *, void *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
@@ -28,7 +28,7 @@ s32 func_8010670C(s32 arg0, s32 arg1)
   m.type = 3;
   m.val = arg0;
   m.q = q;
-  temp_v0 = func_80103878(inline_fn(var_s0, 4, temp_s1, 0x18), 3, 0);
+  temp_v0 = allocZeroedBlock(inline_fn(var_s0, 4, temp_s1, 0x18), 3, 0);
   m.p = temp_v0;
   *((s32 *) (((char *) temp_v0) + 8)) = arg1;
   sendMessage(&D_8004B44C, &m, 1);

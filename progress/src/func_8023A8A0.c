@@ -45,7 +45,7 @@ typedef struct {
     s16 m14;
 } Holder;
 
-void *func_80103878();
+void *allocZeroedBlock();
 void *memBlockAllocZeroed();
 void func_80104458();
 s32 func_80104C50();
@@ -151,7 +151,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     size5 = size4 + ((e * 8 + 3) & ~3);
     total = size5 + ((d * 16 + 3) & ~3);
     if (arg1) {
-        mem = func_80103878(total, 2, 0);
+        mem = allocZeroedBlock(total, 2, 0);
     } else {
         mem = memBlockAllocZeroed(total, 2, 0);
     }
@@ -200,11 +200,11 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         stream_read_u32(r);
         if (arg1) {
             cnt = stream_read_s16(r);
-            obj->parts = func_80103878(cnt * 12, 2, 0);
+            obj->parts = allocZeroedBlock(cnt * 12, 2, 0);
             obj->parts->count = cnt;
             obj->parts->n1 = stream_read_s16(r);
-            obj->parts->p4 = func_80103878(obj->parts->n1, 2, 0);
-            ptr = func_80103878((6 * obj->m32) * obj->parts->count, 2, 0);
+            obj->parts->p4 = allocZeroedBlock(obj->parts->n1, 2, 0);
+            ptr = allocZeroedBlock((6 * obj->m32) * obj->parts->count, 2, 0);
         } else {
             cnt = stream_read_s16(r);
             obj->parts = memBlockAllocZeroed(cnt * 12, 2, 0);
