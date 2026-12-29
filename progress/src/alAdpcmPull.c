@@ -54,7 +54,7 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
         else
             *outp += (16 <<1);
         f->lastsam = f->loop.start &0xf;
-        f->memin = (s32) f->table->base + 9  *
+        f->memin = (intptr_t) f->table->base + 9  *
             ((s32) (f->loop.start>> 4 ) + 1);
         f->sample = f->loop.start;
         bEnd = *outp;
@@ -64,7 +64,7 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
             bEnd += (nSam<<1);
             if ((f->loop.count != -1) && (f->loop.count != 0))
                 f->loop.count--;
-            nSam = (( outCount ) < (  f->loop.end - f->loop.start ) ? ( outCount ) : (  f->loop.end - f->loop.start )) ;
+            nSam = (( outCount ) < (  f->loop.end - f->loop.start ) ? ( outCount ) :  (  f->loop.end - f->loop.start ) ) ;
             tsam = nSam - 16  + f->lastsam;
             if (tsam<0) tsam = 0;
             nframes = (tsam+ 16 -1)>> 4 ;
@@ -78,7 +78,7 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
         return ptr;
     }
     nSam = nframes<< 4 ;
-    overFlow = f->memin + nbytes - ((s32) f->table->base + f->table->len);
+    overFlow = f->memin + nbytes - ((intptr_t) f->table->base + f->table->len);
     if (overFlow < 0)
         overFlow = 0;
     nOver = (overFlow/ 9 )<< 4 ;
