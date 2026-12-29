@@ -1,6 +1,6 @@
 typedef struct { int a; int b; } P;
 extern s32 gInputHeld;
-extern P D_80075508;
+extern P gCameraEffectSounds;
 extern char gCameraMotion[];
 extern char gCamera[];
 extern char gCameraPos[];
@@ -13,9 +13,9 @@ void play_indexed_sound(char *, int);
 void func_802CE770(void) {
     if (!(gInputHeld & 0x200)) {
         if (D_8007DBC1 != 0) {
-            if (D_80075508.b != 0) {
-                stop_sound(D_80075508.b);
-                D_80075508.b = 0;
+            if (gCameraEffectSounds.b != 0) {
+                stop_sound(gCameraEffectSounds.b);
+                gCameraEffectSounds.b = 0;
             }
             play_indexed_sound(gCameraPos, 0x23);
         }

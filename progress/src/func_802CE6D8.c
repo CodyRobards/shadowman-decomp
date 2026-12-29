@@ -17,7 +17,7 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 M2C_UNK func_8026B618(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK play_indexed_sound(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 gInputHeld;
-extern s32 D_80075508;
+extern s32 gCameraEffectSounds;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 extern M2C_UNK gCameraPos;
@@ -27,7 +27,7 @@ void func_802CE6D8(void) {
     s32 *__base_D_80075508;
     if (!(gInputHeld & 0x100)) {
         if (D_8007DBC0 != 0) {
-            __base_D_80075508 = &D_80075508;
+            __base_D_80075508 = &gCameraEffectSounds;
             if ((*__base_D_80075508) != 0) {
                 stop_sound((*__base_D_80075508));
                 (*__base_D_80075508) = 0;

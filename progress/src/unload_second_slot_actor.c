@@ -5,7 +5,7 @@ extern void func_8026B618(s32, s32);
 extern void play_indexed_sound(void *, s32);
 extern void request_actor_scene(s32, s32, s32);
 typedef struct { s32 a; s32 b; } P2;
-extern P2 D_80075508;
+extern P2 gCameraEffectSounds;
 extern P2 gEmitterSounds;
 typedef struct { s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; u16 g; u16 h; } P3;
 extern P3 gActorSlots;
@@ -14,9 +14,9 @@ extern P4 D_80075F58;
 extern char gCameraPos;
 
 void unload_second_slot_actor(s16 arg0) {
-    if (D_80075508.b != 0) {
-        stop_sound(D_80075508.b);
-        D_80075508.b = 0;
+    if (gCameraEffectSounds.b != 0) {
+        stop_sound(gCameraEffectSounds.b);
+        gCameraEffectSounds.b = 0;
         play_indexed_sound(&gCameraPos, 0x23);
     }
     if (gEmitterSounds.b != 0) {

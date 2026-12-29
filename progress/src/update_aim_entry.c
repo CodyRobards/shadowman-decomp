@@ -22,13 +22,11 @@ f32 sqrtf(f32, f32);
 #endif
 
 /**
- * Updates one aim entry of an aim state each frame. In release mode (mode 0) it
- * eases the entry's weight toward zero and, once it is negligible, clears the
- * entry's angles; in aim mode it points the entry at the fallback direction (when
- * there is no target or flag 0x100 forces it, lowering the pitch underwater) or
- * at the target seen from the origin, wrapping the yaw into range and easing the
- * weight toward that mode's target value. The easing runs once per tick in
- * gFrameTicks, so the speed does not depend on the frame rate.
+ * Updates one aim entry of an aim state each frame: in release mode it eases the entry's weight toward
+ * zero and clears its angles, while in aim mode it points the entry at a target (or at the fallback
+ * direction when there is no target or flag 0x100 forces it), wrapping the yaw into range and easing
+ * the weight toward that mode's target value. The easing runs once per gFrameTicks tick, so its speed
+ * does not depend on the frame rate.
  */
 void update_aim_entry(s32 index, s32 mode, AimState *state, Vec3 *target, Vec3 *fallback, Vec3 *origin, f32 yawOffset) {
     Vec3 angles;

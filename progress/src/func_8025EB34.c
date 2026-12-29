@@ -35,7 +35,7 @@ extern s8 D_80074C3A[2];
 extern s32 D_80074C40;
 extern s8 D_80074C48[3];
 extern s32 D_80075500;
-extern s32 D_80075508;
+extern s32 gCameraEffectSounds;
 extern s32 D_80075F4C;
 extern s32 gSaveMenuState;
 typedef struct { u8 pad[8]; s16 value; u8 rest[0x2A]; } Entry;
@@ -65,13 +65,13 @@ void func_8025EB34(void)
         stop_sound(*(s32 *)((char *)&gEmitterSounds + 4));
         *(s32 *)((char *)&gEmitterSounds + 4) = 0;
     }
-    if (*(s32 *)((char *)&D_80075508 + 0) != 0) {
-        stop_sound(*(s32 *)((char *)&D_80075508 + 0));
-        *(s32 *)((char *)&D_80075508 + 0) = 0;
+    if (*(s32 *)((char *)&gCameraEffectSounds + 0) != 0) {
+        stop_sound(*(s32 *)((char *)&gCameraEffectSounds + 0));
+        *(s32 *)((char *)&gCameraEffectSounds + 0) = 0;
     }
-    if (*(s32 *)((char *)&D_80075508 + 4) != 0) {
-        stop_sound(*(s32 *)((char *)&D_80075508 + 4));
-        *(s32 *)((char *)&D_80075508 + 4) = 0;
+    if (*(s32 *)((char *)&gCameraEffectSounds + 4) != 0) {
+        stop_sound(*(s32 *)((char *)&gCameraEffectSounds + 4));
+        *(s32 *)((char *)&gCameraEffectSounds + 4) = 0;
     }
     if (*(s32 *)((char *)&D_80075500 + 0) != 0) {
         stop_sound(*(s32 *)((char *)&D_80075500 + 0));

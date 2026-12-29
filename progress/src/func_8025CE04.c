@@ -21,7 +21,7 @@ extern s32 D_8005276C;
 extern s32 gNextLevelId;
 extern s32 D_80074BF8;
 extern s8 D_80074C00;
-extern M2C_UNK D_80075508;
+extern M2C_UNK gCameraEffectSounds;
 extern s8 D_8007DB7B;
 
 void func_8025CE04(void) {
@@ -32,8 +32,8 @@ void func_8025CE04(void) {
     D_80074C00 = 0;
     gNextLevelId = -1;
     D_8007DB7B = 0;
-    M2C_FIELD(&D_80075508, s32 *, 0) = 0;
-    M2C_FIELD(&D_80075508, s32 *, 4) = 0;
+    M2C_FIELD(&gCameraEffectSounds, s32 *, 0) = 0;
+    M2C_FIELD(&gCameraEffectSounds, s32 *, 4) = 0;
     D_80030E58 = 0;
     D_80030E59 = 0;
 }

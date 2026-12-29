@@ -25,7 +25,7 @@ void freeBuffer(void *);
 void transform_vec3(Vec *, Vec *, Mtx43 *);
 void transform_point_to_local(Vec *, Vec *, Mtx43 *);
 
-void func_80237B58(Instance *obj, Spot *spot)
+void apply_spot_light_to_instance(Instance *obj, Spot *spot)
 {
     Vec dir, pos, d;
     Model *model = obj->model;

@@ -6,14 +6,14 @@ extern void play_indexed_sound(void *, s32);
 extern void request_actor_scene(s32, s32, s32);
 extern s32 gActorSlots[];
 extern s32 gEmitterSounds;
-extern s32 D_80075508;
+extern s32 gCameraEffectSounds;
 extern char gCameraPos[];
 extern s16 D_80075F58[];
 
 void unload_first_slot_actor(s16 arg0) {
-    if (D_80075508 != 0) {
-        stop_sound(D_80075508);
-        D_80075508 = 0;
+    if (gCameraEffectSounds != 0) {
+        stop_sound(gCameraEffectSounds);
+        gCameraEffectSounds = 0;
         play_indexed_sound(gCameraPos, 0x23);
     }
     if (gEmitterSounds != 0) {
