@@ -90,16 +90,23 @@ extern s32 D_8007DAC0[];
 extern Global D_8007DB68;
 extern State gEffectState;
 extern s8 D_8007DB82;
+/**
+ * Sets up a game mode: waits for the pending PI DMA, loads the mode's assets (0x35, the script
+ * object built from D_8004ADF8 and 0x36), resets the effect, level and camera state, points the
+ * active view at gMode0Camera and applies the pending video mode. Depending on gEffectState.f90
+ * it then picks the script entry point, music and screen fade for that state, starts the script
+ * and clears the frame's pending flags.
+ */
 void init_game_mode(void)
 {
-  Vec5 sp18;
+  Vec5 bases;
   s32 i;
-  sp18 = D_2D6D80;
+  bases = D_2D6D80;
   waitPiDmaDone();
   D_8002D18C = func_80221E98(0x35);
   func_80225570();
   func_802DB660();
-  D_8007DB68.ptr = func_8022ADB0(&D_8004ADF8, 0, sp18.v);
+  D_8007DB68.ptr = func_8022ADB0(&D_8004ADF8, 0, bases.v);
   D_8007DB68.unkC.h = 0x708;
   D_8007DB68.unk4 = 0;
   (&D_80000322)[-1] = 0;
@@ -204,5 +211,3 @@ void init_game_mode(void)
   D_8004AEB0 = 0;
   D_8004AEB4 = 0;
 }
-
-
