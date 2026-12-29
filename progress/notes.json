@@ -162283,15 +162283,6 @@
   "score_after": 900
  },
  {
-  "function": "load_first_slot_actor",
-  "text": "Saved best 5235 (39.1%) uses D_80045680 as a struct {s32 a,b,c} with stores from M2C_FIELD offsets 0xC/0x10/0x14. Tried: typing D_8002DBD0 as a struct with field at offset 4 (5355, worse). Remaining diff is register allocation and instruction order: target keeps $s7=&D_8002DBD0 and $fp=$a0, compiler here allocates $fp to the D_8002DBD0 pointer. Next step: restore saved_best and try reordering the three struct stores and the $fp/$s7 pointer lifetimes via compile_patch; the loop shape and calls already match.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795496440.1551945,
-  "score_before": 6640,
-  "score_after": 5235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
- },
- {
   "function": "load_second_slot_actor",
   "text": "The supplied candidate's comparison uses D_8002DBE4, while assembly loads D_8002DBD0 at row offset 0x14. Typed-pointer rewrite compiled but scored 6760; inherited candidate did not compile in current context. Need correct the compared global and inspect full assembly before further compile.\nRecovered candidate still fails compilation because M2C_FIELD is unavailable. A typed-pointer rewrite compiled at 6760, worse than saved historical 6220; current score not comparable to historical.\nAssembly shows D_8002DBD0 is a separate comparison global accessed at offset 0x14. Candidate incorrectly compares against D_8002DBE4. Current rewrite's pointer start is D_8004568C, but actual per-row stride 0x24 and byte status at +8.",
   "by": "codex-gpt-6-luna-low-4",
@@ -162299,15 +162290,6 @@
   "score_before": 6220,
   "score_after": 6220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
- },
- {
-  "function": "load_first_slot_actor",
-  "text": "Baseline verified at 5235. Three local variants: explicit goto loop worsened 7838, inferred record layout 5605, unsigned pointer same 5235. Main mismatch begins register/loop allocation: target saves s1 at 0x1c and uses it as loop count, s7 holds D_8002DBD0, fp is arg0; candidate uses different callee-saved assignment. Large 77 instruction differences.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795580081.2845309,
-  "score_before": 7838,
-  "score_after": 5235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
  },
  {
   "function": "load_second_slot_actor",
@@ -162319,15 +162301,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
  },
  {
-  "function": "load_first_slot_actor",
-  "text": "Rechecked inherited candidate at score 5235. Target uses $s0 as D_8004568C cursor, $s1 as an independent loop counter, and $s7 as D_8002DBD0; candidate conflates cursor and counter, producing addiu cursor += 0x90 in branch delay slots. Inferred record layout scored 5605. Moving cursor increment before counter increment scored 5665; no improvement. Saved best retained. Next experiment: express traversal as indexed lookup var_s0 = (s32 *)D_8004568C + var_s1 * 9 while keeping D_8002DBD0 explicit, or otherwise make per-iteration cursor/counter updates independent to match target $s1 increments in each branch.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795687199.994583,
-  "score_before": 6640,
-  "score_after": 5235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
- },
- {
   "function": "load_second_slot_actor",
   "text": "Best score improved to 3332 using inferred record layout with byte tag at +8 and 15-byte padding to field +0x18. Calling with two args to func_80266BA4 improved to 3482; shortening func_8023DF7C args worsened. Multiple local-repair variants plateaued at 3332; first prologue mismatch remains target saves $fp at 0x38 and moves arg0 to $fp, while candidate saves $s7 at 0x34/moves to $s7. No more compile budget on this function.",
   "by": "codex-gpt-6-luna-low-7",
@@ -162335,15 +162308,6 @@
   "score_before": 3574,
   "score_after": 3332,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
- },
- {
-  "function": "load_first_slot_actor",
-  "text": "Stalled at saved best 5235 (39.1%). Target stores s1 at 0x1c($sp) and uses it as loop count, s7 = D_8002DBD0, cursor base is D_8004568C in $s0. Candidate conflates cursor and counter (addiu 0x90 in delay slots). Variants tried this session: same source (5235), local repairs 4 trials best 5235. Next step: write the loop as separate cursor (s0 += 0x90) and counter (s1) with the D_8002DBD0 compare hoisted before the loop, and check the callee-saved spill order (s1 at 0x1c, s7 at 0x34) against the target.\nsame C with pointer-cursor and counter kept as separate variables; compile_and_diff unchanged at 5235\nscore 5235 unchanged; diff still shows s2/s5/s4 spill order instead of target s1/s7",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795688652.120806,
-  "score_before": 5235,
-  "score_after": 5235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
  },
  {
   "function": "load_second_slot_actor",
@@ -162388,15 +162352,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
  },
  {
-  "function": "load_first_slot_actor",
-  "text": "Stalled at saved best 5235 (39.1%). This session's trials, all judged: cursor increment moved before counter (5665); early `continue` skip with counter++ (5235, same diff); counter incremented in an else branch plus a loop-tail counter++ (5571, worse, counter double-counted). Target keeps s1 as the loop counter, incremented in branch delay slots, and advances s0 once at the loop tail. Candidates keep folding the cursor step into delay slots as `addiu $s0,$s0,0x90`. Also the target's cursor base is D_8004568C loaded into s0 while D_8002DBD0 sits in s7; candidates load D_8004568C into s2 first. Next step: restore saved_best and try a loop that keeps the counter as the only loop variable, with the record pointer recomputed as D_8004568C + s1*0x90 at each access (no separate cursor).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795723849.6316838,
-  "score_before": 6640,
-  "score_after": 5235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
- },
- {
   "function": "load_second_slot_actor",
   "text": "Session haiku-low-10: compiled the inherited candidate once: 3332 (61.7%), unchanged. Diff is large (62 rows): the target keeps arg0 in $fp, and the candidate keeps it in $s7; the target computes `&D_8002DBD0` into $s7 once before the loop, while the candidate re-materialises it through $s5. Repair casts (__repair_record_var_s0, Rec, M2C_FIELD) make the struct accesses unreliable. Next step: rewrite as plain C with a single `u8 *rec = D_8004568C` pointer and index fields by offset, check the struct stride (`var_s1*9` words = 0x24 bytes) against the target's `addiu` steps, and fix the prologue save of arg0 before touching the body.",
   "by": "claude-haiku-low-10",
@@ -162413,15 +162368,6 @@
   "score_before": 4205,
   "score_after": 3900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
- },
- {
-  "function": "load_first_slot_actor",
-  "text": "Best is revision 9ea45253d3a305ad7115 (score 3995, 53.5%): cfg = (s32*)D_8002DBD0 loaded before the cursor and cfg[1] used in the match test. Tried: arg0 copied to a local flag (4040, worse). Remaining diff: target keeps the arg in $fp (sw $fp,0x38 frame slot, move $fp,$a0) and the cursor in $s7 with lw 4($s7); ours puts the arg in $s5 and the cursor in $fp. Next step: swap which of cfg/cursor gets the callee-saved $fp/$s7 by declaring the cursor before cfg.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795833328.7840223,
-  "score_before": 4332,
-  "score_after": 3995,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
  },
  {
   "function": "load_second_slot_actor",
@@ -162442,6 +162388,78 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
  },
  {
+  "function": "load_second_slot_actor",
+  "text": "Current saved best reverified at 2447 (71.8%). The draft's globals/types and wrong struct/table access cause major operand/address mismatch: target uses D_80075568 +0x71 indexed via s2; candidate accesses D_800755D9 and D_8004568C as wrong pointer expression. Target preserves arg0 in fp and record base in s0; candidate allocation differs. Two repair variants worsened scores (call arity 2861, goto loop 5912); no meaningful improvement. Similar neighbor func_802C147C has opposite status predicate and structurally related code.",
+  "by": "codex-gpt-6-luna-low-14",
+  "created_at": 1796078639.12771,
+  "score_before": 2447,
+  "score_after": 2447,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
+ },
+ {
+  "function": "load_second_slot_actor",
+  "text": "Claim required compile: first compile attempt exposed duplicate extern D_80075518 conflicting with the inherited char[] declaration; removed duplicate declaration and compiled. Corrected source scored 2525, worse than saved historical 2447; recovered best saved candidate. Do not mistake historical 2447 for current-input verification. Target uses D_80075568 + 0x71 indexed by s2 (lb 0x71($s2)), but candidate uses D_800755D9 global; target call argument uses D_80075518 while candidate's pointer argument mapping yields D_80075568. Target initializes s7=&D_8002DBD0 then lw 0x14(s7), candidate repeatedly loads global via lw offset(s7). Major structural mismatch remains: target preserves arg0 in fp, record base in s0, 0x40 frame. Last measured candidate 2525, no match; hand off.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796094319.1347053,
+  "score_before": 2447,
+  "score_after": 2447,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
+ },
+ {
+  "function": "load_first_slot_actor",
+  "text": "Saved best 5235 (39.1%) uses D_80045680 as a struct {s32 a,b,c} with stores from M2C_FIELD offsets 0xC/0x10/0x14. Tried: typing D_8002DBD0 as a struct with field at offset 4 (5355, worse). Remaining diff is register allocation and instruction order: target keeps $s7=&D_8002DBD0 and $fp=$a0, compiler here allocates $fp to the D_8002DBD0 pointer. Next step: restore saved_best and try reordering the three struct stores and the $fp/$s7 pointer lifetimes via compile_patch; the loop shape and calls already match.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795496440.1551945,
+  "score_before": 6640,
+  "score_after": 5235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
+ },
+ {
+  "function": "load_first_slot_actor",
+  "text": "Baseline verified at 5235. Three local variants: explicit goto loop worsened 7838, inferred record layout 5605, unsigned pointer same 5235. Main mismatch begins register/loop allocation: target saves s1 at 0x1c and uses it as loop count, s7 holds D_8002DBD0, fp is arg0; candidate uses different callee-saved assignment. Large 77 instruction differences.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795580081.2845309,
+  "score_before": 7838,
+  "score_after": 5235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
+ },
+ {
+  "function": "load_first_slot_actor",
+  "text": "Rechecked inherited candidate at score 5235. Target uses $s0 as D_8004568C cursor, $s1 as an independent loop counter, and $s7 as D_8002DBD0; candidate conflates cursor and counter, producing addiu cursor += 0x90 in branch delay slots. Inferred record layout scored 5605. Moving cursor increment before counter increment scored 5665; no improvement. Saved best retained. Next experiment: express traversal as indexed lookup var_s0 = (s32 *)D_8004568C + var_s1 * 9 while keeping D_8002DBD0 explicit, or otherwise make per-iteration cursor/counter updates independent to match target $s1 increments in each branch.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795687199.994583,
+  "score_before": 6640,
+  "score_after": 5235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
+ },
+ {
+  "function": "load_first_slot_actor",
+  "text": "Stalled at saved best 5235 (39.1%). Target stores s1 at 0x1c($sp) and uses it as loop count, s7 = D_8002DBD0, cursor base is D_8004568C in $s0. Candidate conflates cursor and counter (addiu 0x90 in delay slots). Variants tried this session: same source (5235), local repairs 4 trials best 5235. Next step: write the loop as separate cursor (s0 += 0x90) and counter (s1) with the D_8002DBD0 compare hoisted before the loop, and check the callee-saved spill order (s1 at 0x1c, s7 at 0x34) against the target.\nsame C with pointer-cursor and counter kept as separate variables; compile_and_diff unchanged at 5235\nscore 5235 unchanged; diff still shows s2/s5/s4 spill order instead of target s1/s7",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795688652.120806,
+  "score_before": 5235,
+  "score_after": 5235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
+ },
+ {
+  "function": "load_first_slot_actor",
+  "text": "Stalled at saved best 5235 (39.1%). This session's trials, all judged: cursor increment moved before counter (5665); early `continue` skip with counter++ (5235, same diff); counter incremented in an else branch plus a loop-tail counter++ (5571, worse, counter double-counted). Target keeps s1 as the loop counter, incremented in branch delay slots, and advances s0 once at the loop tail. Candidates keep folding the cursor step into delay slots as `addiu $s0,$s0,0x90`. Also the target's cursor base is D_8004568C loaded into s0 while D_8002DBD0 sits in s7; candidates load D_8004568C into s2 first. Next step: restore saved_best and try a loop that keeps the counter as the only loop variable, with the record pointer recomputed as D_8004568C + s1*0x90 at each access (no separate cursor).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795723849.6316838,
+  "score_before": 6640,
+  "score_after": 5235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
+ },
+ {
+  "function": "load_first_slot_actor",
+  "text": "Best is revision 9ea45253d3a305ad7115 (score 3995, 53.5%): cfg = (s32*)D_8002DBD0 loaded before the cursor and cfg[1] used in the match test. Tried: arg0 copied to a local flag (4040, worse). Remaining diff: target keeps the arg in $fp (sw $fp,0x38 frame slot, move $fp,$a0) and the cursor in $s7 with lw 4($s7); ours puts the arg in $s5 and the cursor in $fp. Next step: swap which of cfg/cursor gets the callee-saved $fp/$s7 by declaring the cursor before cfg.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795833328.7840223,
+  "score_before": 4332,
+  "score_after": 3995,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
+ },
+ {
   "function": "load_first_slot_actor",
   "text": "Stopping this claim early; no match. Best is still the saved 3100 (63.9%). Tried this session: (1) the current candidate d4bc32f8 scores 3100 with the same diff. Target loads the cfg pointer (D_8002DBD0) and the D_800755D9 byte test before materialising D_80045680, so the order of the global bases is wrong. (2) Rewrite cba41431 using a u8* cursor with direct offset reads and D_80045680.a/b/c field stores: 3705, worse. It reorders the base loads and stores of D_80045680, D_8004568C and D_80045678. Next step: restore the saved best (get_candidate base=saved_best), then try moving only the `cfg = (s32 *) D_8002DBD0` load ahead of the D_80045680 base setup, keeping the struct-pointer form of the first version. Do not change the u8* cursor version.",
   "by": "claude-haiku-low-4",
@@ -162459,15 +162477,6 @@
   "score_after": 3100
  },
  {
-  "function": "load_second_slot_actor",
-  "text": "Current saved best reverified at 2447 (71.8%). The draft's globals/types and wrong struct/table access cause major operand/address mismatch: target uses D_80075568 +0x71 indexed via s2; candidate accesses D_800755D9 and D_8004568C as wrong pointer expression. Target preserves arg0 in fp and record base in s0; candidate allocation differs. Two repair variants worsened scores (call arity 2861, goto loop 5912); no meaningful improvement. Similar neighbor func_802C147C has opposite status predicate and structurally related code.",
-  "by": "codex-gpt-6-luna-low-14",
-  "created_at": 1796078639.12771,
-  "score_before": 2447,
-  "score_after": 2447,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
- },
- {
   "function": "load_first_slot_actor",
   "text": "Compile-and-diff explicitly reports move-on after 16 compiles with 6 since improvement and no better result. Best saved candidate e8d50014882c368f8acf rechecks at 3095; direct-global rewrite compiled at 3565, and an attempted full rewrite failed because it lacked context declarations. Remaining key mismatch: target prologue starts with bnel/control-flow/register setup and uses 0x8002DBD0 at row 15, whereas candidate schedules the global pointer and D_80045680 base differently. Raw addresses also indicate target 0x80045688 vs candidate 0x8004567C at row 52. Next step: use declarations/context, then rewrite pointer/global initializers jointly so cfg is set up first and defer D_80045680 address formation into matched branch; compile and compare prologue.\nDeclaration-order local repair improved saved score from 3100 to 3095. Further local repairs made no improvement; a direct-global rewrite compiled at 3565, 470 points worse. A prior rewrite without context declarations failed compilation.\nBest remains 3095. Diff points to prologue/control-flow and register ordering; raw address evidence shows target 0x8002DBD0 at row 15 and 0x80045688 versus candidate 0x8004567C at row 52.",
   "by": "codex-gpt-6-luna-low-16",
@@ -162475,15 +162484,6 @@
   "score_before": 4595,
   "score_after": 3095,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:a76c0bf78aadfd9d356ac601a604cdd8ddd2fe95e73969919ad069eaf8136cf6"
- },
- {
-  "function": "load_second_slot_actor",
-  "text": "Claim required compile: first compile attempt exposed duplicate extern D_80075518 conflicting with the inherited char[] declaration; removed duplicate declaration and compiled. Corrected source scored 2525, worse than saved historical 2447; recovered best saved candidate. Do not mistake historical 2447 for current-input verification. Target uses D_80075568 + 0x71 indexed by s2 (lb 0x71($s2)), but candidate uses D_800755D9 global; target call argument uses D_80075518 while candidate's pointer argument mapping yields D_80075568. Target initializes s7=&D_8002DBD0 then lw 0x14(s7), candidate repeatedly loads global via lw offset(s7). Major structural mismatch remains: target preserves arg0 in fp, record base in s0, 0x40 frame. Last measured candidate 2525, no match; hand off.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796094319.1347053,
-  "score_before": 2447,
-  "score_after": 2447,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:728de2064cd7d95ce9ed715068b35613d7a4c72bf815b6b62a522251559f25f5"
  },
  {
   "function": "load_first_slot_actor",
