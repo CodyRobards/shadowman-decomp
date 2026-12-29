@@ -5,7 +5,7 @@ extern f32 gFrameDelta;
 extern char D_80075518[];
 extern char gCamera[];
 s32 func_8023DF7C();
-s32 func_802C3274();
+s32 update_camera_ground_contact();
 s32 func_802C43C0();
 s32 func_802CC190();
 void func_802C70B4(void) {
@@ -29,6 +29,6 @@ void func_802C70B4(void) {
     if (*(s32 *)(q + 0xC) == 0 && *(s32 *)(q + 0x1C) == 0) {
         func_8023DF7C(gCamera, D_80075518, 0xC, 0xA, 0x46, 2);
     }
-    func_802C3274();
+    update_camera_ground_contact();
     func_802CC190();
 }

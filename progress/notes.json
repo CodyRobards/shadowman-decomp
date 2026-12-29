@@ -107606,7 +107606,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7b904749c1040d6d969d3e4956b24eb45eff8f6d6418ebeb6261a13e9376e1dc"
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "Saved de772c8b3315a9388bff at 10762 (from 12406). Symbolic globals and correct func_80272144(f32,u8) give 12286; switch source order 0, 1, 0x14, 2 then improves to 10762. Remaining main diff: saved high halves for globals and timer/sound join using an FP condition vs candidate integer boolean. Next step: in the timer block write `if (threshold < timer || state == 1)` enclosing `if (threshold < timer) id = 0xB1; else id = (s32)func_80113AD0() % 3 + 0x8E;`, then load D_8006A4FC and call once after selecting the ID. The variant judge released after saving the switch before this queued alternative ran.",
   "by": "codex-gpt-6.2-sol-high-1",
   "created_at": 1796512243.4835646,
@@ -112710,7 +112710,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on in this session (session claim cap reached). Inherited candidate revision aa73e190455f744b2bf5 has undeclared/invalid pseudo-C (sp18/temp_* variables, block_31-35 gotos) and the machine draft fails to compile (exit 33). Saved best per prior notes is 5540 (revision 53a9eb8c3b1274f7b284). Next step: start from saved best 53a9eb8c3b1274f7b284, not this candidate; rewrite the D_80075518 state access and the two vector copies from get_assembly.",
   "by": "claude-haiku-low-38",
   "created_at": 1796624013.7909327,
@@ -121532,7 +121532,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f2099bd6eb938f2126e66b6bc9aecec8c628688d4a57ea50712e5b4ead78ea72"
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "Rechecked saved best 10507. Starting candidate retained. Local repair compare tested verified_caller_prototype (neutral), switch_case_local_label_order (worse, 14226), local_widening (neutral); no useful improvement. Historical inherited best was 10507. Remaining prominent mismatch includes prologue register/global base selection (target saves s0/s1 and loads 0x8007/0x8008 bases, candidate differs), plus extensive timer/call/join ordering. \nNext agent should inspect get_assembly(focus=\"mismatch\") and the first instructions, then try reshaping global pointer/base access declarations or locals to recover s0/s1 prologue allocation before downstream tuning. Existing source has raw globals and an unusual float-condition join around timer; avoid repeating switch local label reorder or simply widening temp_v0_5.",
   "by": "opencode-gpt-6-luna-low-1",
   "created_at": 1796848466.1911805,
@@ -121694,7 +121694,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1fc4f785bed018b4c0c60ed484099c47cecaa7787ea0c6c7a4a33e7ca28d7a2c"
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "Best 10487 (rev f93398d14e4a32e1f157, = saved-best source with func_80290098 constant args swapped: if-arm 0x215638, else 0x21563C; category constants).\nTried and rejected (all worse): (1) extern symbol spelling of the globals (extern void *D_8007AFF8 / D_8006A4FC used as variables instead of *(void**)0x... literal derefs) -> 11697: %hi/%lo split shape appears but D_8006A4FC reloaded 28x vs target 7x. (2) Typed-pointer globals (extern Ent*/Obj* + struct fields, TBAA aliasing hypothesis) -> 13150, no better.\nTarget regalloc signature still unmatched: %hi constants pinned in callee-saved regs ($s0=lui 0x8008 for D_8007AFF8 loads x20 lw -0x5008($s0); $s1=lui 0x8007 for D_8006A4FC, lw -0x5b04($s1) x7), both spilled ($s0@0x20($sp), $s1@0x24($sp), $s2@0x28($sp), $ra@0x2c($sp), frame 0x30); candidate instead materializes full constants (ori $s1,0xaff8 / lw ($s1)) and uses $v0 temps. Target also holds the 1 constant in $s2 (addiu $s2,$zero,1) for the byte38==1 compare.\nNext step: spell every D_8007AFF8/D_8006A4FC access as a direct literal-address deref with NO cached pointer locals (delete temp_v1/temp_a0/... caches; each use re-reads *(void**)0x8007AFF8), keeping the rest of the saved-best flow verbatim - untested combination; goal is lui-per-site materialization into pinned $s0/$s1 like target.",
   "by": "opencode-glm-5.3-flash-low-1",
   "created_at": 1796850326.654114,
@@ -122196,7 +122196,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:03a17a4a93f2ee4bc01f44278a4bee097b089543497b3ab1d9335b160f7da163"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Camera D_80075568 layout: position 0x0..0xC, pad0C[4], height 0x10, pad14[0x10], eye at 0x24 (target loads eye.y at 0x28, eye.z 0x2C, position copy sw to 0x28..0x30($sp) covers position+height? actual sp28 copy is lw/s lw x3 from base). Typing D_8007BED8/D_8007BE68 as plain Vec3f (f32 x,y,z) externs did NOT improve the first-block regalloc (f3 vs f2 diff persists); rewriting with cleaned struct made score worse (4950 vs best 3960). Best saved revision 5f260c54822d03a9ebbf (3960), 84 diff rows, mostly regalloc in the three eye-beacon subtractions and the 3x3 matrix block. Next step: keep original struct offsets (eye at 0x24) and attack first-block statement order/temps.",
   "by": "opencode-glm-5.3-flash-low-1",
   "created_at": 1796858889.4738517,
@@ -122293,6 +122293,15 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "Baseline 1790 (revision a04e31790b4c1293ad87). First mismatch at row 41: in the third matrix dot product, target loads matrix element 8($v1) then vector 8($v0) with mul.s $f9,$f6,$f9; candidate loads them in the other order with mul.s $f9,$f9,$f6 \u2014 so the target's C spells the product operands in the opposite order from the m2c draft, at least for the z terms. Tried swapping ALL operands of the three dot products to matrix*vector: 1910 (worse); only-row1 swap: 1805 (worse). Untested: swapping operand order per-term individually (e.g. only the third term of each product, matching the mixed pattern already present in the draft: terms 1,2 are vector*matrix, term 3 is matrix*vector).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796859208.603764,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
  },
  {
   "function": "func_802A5C9C",
@@ -124463,7 +124472,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Saved best 3960 rev 5f260c5. Inline delta expr 4185 worse; local repairs 3985/6220/5305 worse.\ninline expanded squared-sum expression\n4185 vs 3960; dy/dz registers swapped, target lui deduped",
   "by": "opencode-muse-ember-1.1-free-low-1",
   "created_at": 1796871972.2562387,
@@ -124499,7 +124508,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8c749c77d26877d24e45674b2b1bca44d1f723f416f710cb5951422361c5f8c7"
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "Best 10487 rev f93398d verified. Local repairs: unsigned_switch 10917 worse, guard_temp/constant equal. Target pins lui bases 0x8007/0x8008 in saved s1/s0; candidate materializes per-site.",
   "by": "opencode-muse-ember-1.1-free-low-1",
   "created_at": 1796872130.8627276,
@@ -125459,7 +125468,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Baseline 3960 rechecked. Instruction set identical; 84 rows mostly regalloc (dy target $f3 vs cand $f2). Swapping dy/dz statement or declaration order: identical output. Local repairs: sum_shape equal, hoist 6953, branch_flip 4580.",
   "by": "opencode-muse-ember-1.1-free-low-1",
   "created_at": 1796878690.5446718,
@@ -125495,7 +125504,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:8c749c77d26877d24e45674b2b1bca44d1f723f416f710cb5951422361c5f8c7"
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "Cannot get closer: target pins lui bases in s0/s1 with negative offsets; extern spelling and hi-base constants both fail to reproduce (11677 / identical 10487). Register cascade remains.\nextern full conversion 11677, hi-base constants equal 10487, local repairs 14206/10682/equal\nhi-base spelling identical assembly 10487; extern 11677 worse; local repairs worse/equal",
   "by": "opencode-muse-ember-1.1-free-low-1",
   "created_at": 1796878908.5914645,
@@ -126409,6 +126418,15 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "Best 1790 rev 9545f0db. Diff sites: row41 dot3 load/mul order, sp20 f0/f1 allocation rows73-99, swc1 in bc1f delay slot, lb via $a0 base vs folded D_80059098 symbol.\nSwapping temp_fv1 third-term operands to mat*vec: 2210 worse. Reverted.\n1790 baseline kept (44 diff rows).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796885899.5449457,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
  },
  {
   "function": "func_802DB324",
@@ -136316,7 +136334,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6a67fadc4069979e69f8f84bd31d79b5ee5d2b43b3ca9cc5c6fd3b175d457eb0"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Best 3960 (88.2%, 334 vs 336 insns), stalled across 8 agents/243 trials. First mismatch row 15: target `lwc1 $f3,0x28($v1)`+`sub.s $f3,$f3,$f0` vs ours `lwc1 $f2,0x28($v1)`+`sub.s $f6,$f2,$f0`. Dominant diff: target keeps base var_a2 with `lw $v0,0x20($a2)` x3 / `lw $v1,0x1c($a2)` x2, `swc1 $f0,4($a3)`, `swc1 $f3,8($a3)`, `lwc1 $f0,0x1c($sp)`; ours strength-reduces to `addiu $a2,$v1,0x20`, `lw $v0,($a2)` x4, `lw $a0,-4($a2)` x2, `swc1 $f2,0x1c($sp)` x4. Same C scores 3260 under -fno-strength-reduce, so strength reduction of the m20/m1C pointer is the main obstacle. Prototype review: func_802403D4/func_802BAAF8 declared s32(CameraVec*,CameraVec*,f32) here but matched defs are void(void). Local repairs: sum_shape 3960, loop_counter_init_hoist 4310, join_tail_arm_split 5305, pointer_local_reuse 3960. No flag-changing tool exists in this CLI.\ntry_local_repairs families sum_shape, loop_counter_init_hoist, join_tail_arm_split on 83eac9333543bee35c6b\n3960/4310/5305 respectively; all equal or worse than baseline; advanced-pointer diff persists",
   "by": "opencode-hy4-flash-14",
   "created_at": 1797497490.7489111,
@@ -136396,7 +136414,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8c749c77d26877d24e45674b2b1bca44d1f723f416f710cb5951422361c5f8c7"
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "Best b8ece7b367e8622ecd70 = 8680 (rechecked). Target pins gCam base in $s1=0x8007 and gObj base in $s0=0x8008 with negative-offset loads (lw $v0,-0x5b04($s1), lw $v1,-0x5008($s0)) and reloads pointers ~20x; best uses $v0 for gCam base and caches gObj pointer in $s0. Extern declarations give the right %hi/%lo addressing form but recompute bases into caller-saved $v0 and score worse (9935 cached, 9922 direct). Try forcing both rounded bases into saved regs via locals live across calls. Saved best restored via get_candidate(base=saved_best).\nextern D_8007AFF8/D_8006A4FC with cached locals, then extern with direct accesses\nscores 9935 / 9922, both worse than 8680",
   "by": "opencode-hy4-flash-13",
   "created_at": 1797498394.4466755,
@@ -136464,6 +136482,15 @@
   "score_before": 5205,
   "score_after": 4520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:87d044647b86a4b75bc73db13167c5d5ada1d665ee5ca528c2559515693718fc"
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "Score 10; only 2 reg rows differ. Target lwc1 $f0,0x28($s0)/sub.s $f0,$f0,$f2; ours lwc1 $f1,0x28($s0)/sub.s $f0,$f1,$f2. k=$f3, rot[1]=$f2, ad=$f1, rate=$f20 already match. Edits making tgt[1] short-lived renumber pseudos and move k to $f2 (score 140). Need coalescing change without pseudo renumber, or profile where $f0 is globally allocatable.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797499231.1854656,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
  },
  {
   "function": "func_8024423C",
@@ -137770,7 +137797,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "343-insn function, 2 prior agents, best 8680 (rechecked). Target pins two absolute bases in saved registers: $s1=0x80070000 (gCam pointer at 0x8006A4FC -> lw -0x5b04($s1)) and $s0=0x80080000 (gObj pointer at 0x8007AFF8 -> lw -0x5008($s0)), reloading the pointers ~20x. Saved best uses absolute-address macros and caches gObj in $s0, gCam hi in $v0. Extern declarations (named or anonymous) consistently score 9935. Need a source construct that keeps BOTH hi constants in callee-saved registers \u2014 try live-across-call locals holding the hi bases, or reorder first accesses so gCam hi is allocated before gObj hi. Note gCam=0x8006A4FC, gObj=0x8007AFF8.\nExtern declarations with plain names gObj/gCam scored 9935 (unresolved relocations ?gObj/?gCam); named externs D_8007AFF8/D_8006A4FC also scored 9935. Both worse than saved best 8680 which uses absolute-address macros and a cached gObj pointer.\nTarget begins `lui $s1,0x8007; lui $s0,0x8008; lw $v0,-0x5b04($s1); lw $v1,-0x5008($s0)` and reloads gObj ~22x from -0x5008($s0). Extern forms instead put gObj hi in $s1, gCam hi in caller-saved $v0, and re-lui gObj ~16x in $s1.",
   "by": "opencode-hy4-flash-12",
   "created_at": 1797513847.149306,
@@ -137894,6 +137921,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
  },
  {
+  "function": "update_camera_mode0",
+  "text": "Best 10: 2 register diffs at row 143; target loads tgt[1] into $f0, ours into $f1. First block matches; 356+ trials never beat 10.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797515470.4131982,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+ },
+ {
   "function": "func_8025ADD4",
   "text": "Blocked by compiler profile: target has bare signed `div $zero,$v0,$v1` (row 217) with no zero-divisor guard; default sn-n64-281 -O2 always emits the divmodsi4 guard (bnez/nop/break 7 or the longer break 6 path). Best under project profile 905; ~5 under -mno-check-zero-division. This session had no try_compiler/suggest/compiler_experiments tool, so score 0 is unreachable here.\nSource reorder of delays-base + index to index + delays-base left addu operand diff unchanged (score 905, identical diff); signed and unsigned div forms both keep the guard under default profile.\nNo improvement; score stayed 905 and instruction diff unchanged.",
   "by": "opencode-hy4-flash-16",
@@ -137980,7 +138016,7 @@
   "score_after": 6925
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "Best=6340 (revision 3db35ff1dfd08191ccfe), from 8680 historical. TWO big wins: (1) hold round bases in local u8* (camBase=(u8*)0x80070000, objBase=(u8*)0x80080000) and access gCam/gObj as *(T**)(base - 0x5B04 / -0x5008). This emits target's `lui $s1,0x8007; lw $v0,-0x5b04($s1)` and `lui $s0,0x8008; lw $v1,-0x5008($s0)`; raw absolute casts merged the two lui into `lui+ori` (9166), named externs recomputed into caller-saved $v0 (9922), pointer-to-extern locals needed 4 saved regs (12609). (2) correct callee types: Obj8028.unkC8/unkCC are f32 (not s32), Cam8028.unk28/unk2C are f32; func_802701A4 is f32(f32,f32,s32,s32,f32,f32,f32) \u2014 target passes $f12/$f14 and stack floats. This took 8025 -> 6340. Also u8 func_80272144(f32,u8) caller prototype emits target's `andi $v0,$v0,0xff` (no score change alone). Remaining ~94 diff rows are mostly register/order plus: target's `c.lt.s $f1,$f0` + `bc1f` + `addiu $a0,$zero,0xB1` delay slot + `j .L8028FBF4` shared call site (every tried source shape gives `bc1t` or `c.le.s`, none matched); target rematerializes `lui $v0,0x8008; lw $v0,-0x5008($v0)` after calls while best keeps base in $s0; final func_80290098 ternary: target = `lwc1 0x5638; bne unk38,1; nop; lwc1 0x563C`, best has `beq`+`j`, inverting to `==1 ? 0x563C : 0x5638` gives the bne but swaps the two constants (6360), explicit if-form 6505. Don't retry: arg-local if/else for func_80109318 (6350), `d >= unkD4` default-first shape (6350), branch_orientation/unsigned_switch/narrow_widening local repairs (all worse/equal).\n\nBest 6340 from 8680, unmatched. Wins: round-base u8* locals for lui bases; f32 types for func_802701A4. ~94 diff rows remain, mostly register/order and post-call base rematerialization. Full dead ends in add_note.\nabsolute/extern/base-locals, type fixes, ternary inversion, arg locals, local repairs\nAdd u8 func_80272144 proto and extern gPos; then try arg=0xB1 before `if (!(d<gObj->unkD4))` for target bc1f delay slot. Avoid inversion(6360), if-form(6505), arg-local(6350).",
   "by": "opencode-hy4-flash-15",
   "created_at": 1797516549.2168372,
@@ -142382,7 +142418,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Current baseline rechecked 14945 (target 336 instructions); objective is recover frame/stack local. Tested replacing `u8 sp[80]` with `f32 sp[3]`; compiled same score 14945, but frame changed from 0x70 to 0x30 against target 0x50. Removing artificial array entirely failed because source uses raw `sp` macros. The buffer isn't a direct frame-size control; synthetic raw-sp locals and compiler temporaries likely drive the mismatch.\nChanged artificial local `u8 sp[80]` to `f32 sp[3]` to test the large byte buffer as frame culprit.\nCompilation scored 14945 unchanged; emitted frame is 0x30 (target 0x50). Removing array entirely fails due to raw-sp macros.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795544992.145019,
@@ -142431,6 +142467,14 @@
   "created_at": 1795545511.0550647,
   "score_before": 12900,
   "score_after": 12900
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "Blocked, cannot get closer yet: the draft never compiles (undeclared D_8002D318/D_8002D314/D_80052770, literal float constants 0x2022FC..0x202328 that aren't valid C). No real score exists, so tuning compiles would be wasted. Need named f32 constants and typed externs first. Declarations to use: D_8002D2E0/D2F0/D300 (f32 arrays), D_8002D310 (s32 index), D_8002D314 (f32), D_8002D318 (s32 flag), D_8002D360 (f32 matrix-like, offsets 0..0x20), D_80052770 (s32 array, field at +4), D_80058F08 (s8 fields at 0x190/0x191), D_800590B0 (s32 bitmask), D_8005EA20 (f32[3]), D_80074BC0 (f32), D_80075568 (f32 array, offsets 0x24..0x2C). Next step: read the rodata at 0x2022FC..0x202328 and declare those as f32 constants via edit_context, then compile the first branch (D_8002D318 != 0) alone.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795545629.8580537,
+  "score_before": 12429,
+  "score_after": 12429
  },
  {
   "function": "func_801187E0",
@@ -145429,7 +145473,7 @@
   "score_after": 15861
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read the work packet only. I did not compile the candidate myself, so no new measurement from me. The 336-instruction target is far from matched (saved score 14945). Frame is 0x70 against the target's 0x50. Prior note: `f32 sp[3]` kept the score but moved the frame to 0x30. Next step: size the stack buffer so the frame lands at 0x50 before touching the body.",
   "by": "claude-haiku-low-1",
   "created_at": 1795876699.6457098,
@@ -145478,6 +145522,14 @@
   "score_before": 20267,
   "score_after": 20267,
   "handoff_inputs": "5e9980fa89b48fb4fe807b73a5d022d9953d2caf6b725058f1e8c12d457deab2:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e09105962d1f84b8368b5fe0d97a52ef3cf12f14a59d0895ad3c2798c77e102e"
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ran out of effort budget). Inherited draft does not compile: undeclared D_8002D318/D_8002D314/D_80052770 and literal float constants 0x2022FC..0x202328 must become named f32 constants. Fix compile errors first, then tune.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795877460.2014332,
+  "score_before": 10515,
+  "score_after": 10515
  },
  {
   "function": "update_actor_behaviour",
@@ -147330,7 +147382,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Still not matched. Best now 13915 at revision 5825aef15a0f6c7d641c (was 13921): added pad local `s32 sp44[8];`, which makes the frame 0x50 to match the target's addiu -0x50. Remaining diff: target stores sp slots at 0x38/0x3c/0x28 with t4/t5 and reloads from $t7 = &D_80075568 with addiu; candidate passes $sp+0x40/0x44 to the calls and stores $v0 there. The candidate's D_8007558C reference is wrong: the target uses D_80075568 as the base of the 0x24/0x28/0x2C reads, so the candidate's use of D_8007558C (+0x24 offset from D_80075568 was written as a wrong address) must be fixed. 188 rows before, 182 now.",
   "by": "claude-haiku-low-10",
   "created_at": 1795960882.5844193,
@@ -149399,6 +149451,15 @@
   "score_after": 22949
  },
  {
+  "function": "update_camera_mode0",
+  "text": "Data evidence: D_8002D318 s32, D_8002D314 f32, D_80052774 s32, D_8002D360 and D_8005EA20 are f32 arrays. D_8002D2E0/D2F0/D300 likely float arrays. Rewrite did not improve; saved best restored.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796232193.6002944,
+  "score_before": 16400,
+  "score_after": 16400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+ },
+ {
   "function": "update_actor_behaviour",
   "text": "Local repairs (narrow_widening, signedness, declaration_order) all retained score 34499 with no diff changes. Candidate is truncated m2c draft because jtbl_214D00 data is missing; 27 switch cases absent. First target frame is 0x20 with saved s1, while candidate frame is 0x18. Need jump table/data import or regenerate decomp with its bytes before useful source work.",
   "by": "codex-gpt-6-luna-low-21",
@@ -150218,7 +150279,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
  },
  {
-  "function": "func_8028FAC0",
+  "function": "update_wander_ai",
   "text": "Stalled, not matched. The saved best (16931, revision ce0bc0e930f7107057d6) is the m2c draft, which is the better starting point. My cleaned rewrite at revision 9acc34bf8dfef1449e25 scored 27098 and emits only 117 of 343 target instructions. I dropped most of the control flow, including the second half that uses the ${s0}/$s1 globals at 0x8007AFF8/0x8006A4FC and the 0x14/2/0 state dispatch, so it is a stub and nothing about its registers can be judged yet. Verified in this pass: the first block (decrement at +0xD4, the 0x215614 compare, the func_80109318 call with a 0xB1 or (rand%3)+0x8E id) and the +0x98 countdown. Next step: start from saved_best, and redraft the body from the target assembly with the 0x3B state switch (cases 1, 2, 0x14) written out, then judge once the instruction count is close to 343.\nRewrote the m2c draft as a cleaned function with a local struct pointer (rev 9acc34bf8dfef1449e25, score 27098, stub emitting 117/343 insns). Dropped the 0x3B switch and the big tail.\nWorse than saved best 16931; stub, not judged on registers.",
   "by": "claude-haiku-low-38",
   "created_at": 1796277557.678418,
@@ -154471,6 +154532,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e09105962d1f84b8368b5fe0d97a52ef3cf12f14a59d0895ad3c2798c77e102e"
  },
  {
+  "function": "update_camera_mode0",
+  "text": "Saved 57abe4a3c7d51cee41d3 at 3351 (from 7585). Matched callee func_802399E4 takes one float and returns void. Float table indexing, corrected D_80075568 pointer, and storing both complemented sp20 angles removed operand errors (6311); wrap-first if/else restored the FP branches (3856 then 3351). Remaining blocks are matrix/position scheduling, load ordering near angle stores, and stick byte base addressing. Next step: test an inline Vec3 matrix multiplication using a typed f32 (*)[3] and keep the result copies as struct assignments, with D_80075568+0x24 represented by a position member.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796511326.7013013,
+  "score_before": 7585,
+  "score_after": 3351,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+ },
+ {
   "function": "func_80116790",
   "text": "Baseline 400, only diff: target materializes &D_800285DC (lui $v1; addiu $v1,%lo; lw $a0,0($v1); sw $s0,0($v1)), ours folds to lw/sw %lo(D_800285DC)($v1) (53 vs 54 insns). Tried this session: local Thread**headp=&D_800285DC assigned after __osDisableInt call then *headp load/store = still 400 (compiler folds symbolic address); *(Thread* volatile*)&D_800285DC accesses = 400; *(&D_800285DC) = 400; try_local_repairs families (scaffold_strip 1040, parameter_carriers 400, member_store_declaration_order not better) - no address-materialization family. Handoff history: headp live at entry = 1565 (extra spill, frame 0x20). Next step ideas: make the address a genuine runtime value without extra insns - e.g. declare D_800285DC as a struct/array or access via a pointer variable whose value is not a known constant (check shared header for how other matched functions access this global; a matched twin using lui+addiu+0($v1) on D_800285DC would show the idiom). search_notes/find_similar for 'materialize' idioms in this project.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -154516,7 +154586,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:1fc4f785bed018b4c0c60ed484099c47cecaa7787ea0c6c7a4a33e7ca28d7a2c"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Saved 53a9eb8c3b1274f7b284 scores 5540 (was 11727). 12-byte struct assignments recovered the two vector copies and 0x28/0x38 stack arguments. Fixed D_80052770+4 to one s32, then typed D_80075568 as a struct (6080 with correct member offsets) and D_80075518's state at +0x30 (5540). Claim auto-released at trial cap. Next step: load a Camera *camera = &D_80075568 separately inside each early mode branch before checking height, and pass &camera->position in the shared 0x12 call, testing whether the compiler retains $s0 across the intervening call. Function-scope pointer applied throughout scored 7903. Tail next: use a typed inline 3\u00d73 transform and stack-vector pointer to get the missing $a3 stores and Y reload.",
   "by": "codex-gpt-6.2-sol-high-1",
   "created_at": 1796512699.652547,
@@ -158576,7 +158646,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:73839a838ca4dc33420f2402362566b4faa3f87e408ff3a5c9ee7ca11af55c6a"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Default sn-n64-281 saved 1090 rev 55e50139b8a7b59ee285, 336 instructions. Corrected inherited swapped tests after func_802403D4 (D_8006A588==0) and tail (D_800458B0<2). Keep explicit volatile out pointer, sentinel temp_v1_2=-1 and reuse temp_v1 for indexed base. Cursor copy after sentinel avoids strength reduction but adds a move; try moving copy after m24 check. Plain goto loop 2280. Alternate -fno-strength-reduce scored 665 on trial 30064953133 (rev 1d35d36f3cd056ed4ff4), same flags otherwise, no profile change. Initial dy has f2/f3 swapped. Further investigate cursor lifetime and loop invariant scheduling.",
   "by": "codex-gpt-6.3-astra-high-191",
   "created_at": 1797960276.4775732,
@@ -158728,7 +158798,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:912a6323527bc34af52ddebb6d8b040cf9e112cd090b195c2a09fff13a9a8c64"
  },
  {
-  "function": "func_802C3274",
+  "function": "update_camera_ground_contact",
   "text": "Focused trials: consolidating `var_a2` into `cursor` compiled to score 1505 (worse than saved best 1090). First trial accidentally renamed substrings in generated struct type identifiers and changed member offsets; second used standalone identifier replacement preserving types and had no score/instruction effect. Saved best remains 1090. Do not repeat cursor consolidation. Current speculative continuation revision 367fc8c3c44c7c6faf54.",
   "by": "codex-gpt-6-luna-low-81",
   "created_at": 1797971550.4707394,
@@ -162460,73 +162530,21 @@
   "score_after": 0
  },
  {
-  "function": "update_camera_mode0",
-  "text": "Baseline 1790 (revision a04e31790b4c1293ad87). First mismatch at row 41: in the third matrix dot product, target loads matrix element 8($v1) then vector 8($v0) with mul.s $f9,$f6,$f9; candidate loads them in the other order with mul.s $f9,$f9,$f6 \u2014 so the target's C spells the product operands in the opposite order from the m2c draft, at least for the z terms. Tried swapping ALL operands of the three dot products to matrix*vector: 1910 (worse); only-row1 swap: 1805 (worse). Untested: swapping operand order per-term individually (e.g. only the third term of each product, matching the mixed pattern already present in the draft: terms 1,2 are vector*matrix, term 3 is matrix*vector).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796859208.603764,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+  "function": "update_switch_actor",
+  "text": "Made readable (score 0). Naming caveats for future agents: (1) the actor's fiction is unproven - it owns two id-0x145 switches, returns to `origin` and slides along +Z while active, so it is a lift/gate/platform of some kind; name kept behaviour-based (update_switch_actor). (2) gGameMode (ex D_8007DC04, u8 0..5, written to 2 by func_8025C654 cases 0/1) - modes 4 and 5 are special sessions (skip normal level setup in func_8025C7C0/func_8022F17C, run actor AI in update_actor_ai, area-keyed sound in func_802D3A80); exact enum labels unproven. (3) gAreaId (ex D_80075F21, s8, -1 default) compared against an `area` field of level/area tables (func_80250E38, func_8025C8FC) and set by script func_802D44A0. (4) gFrameDelta (ex D_80074BC0) is an integer frame count written per tick by func_8022F084 (0..6), not seconds. (5) effectDirections[i>>1] is the vector passed as spawnEffect's aim/target argument - direction vs fixed point not proven. (6) func_802D2B40 left unnamed: per-level 0x14-byte table with a callback; could be a sound or an event/sequence trigger (sets D_800458F4 and calls func_802D1990).",
+  "by": "opencode-mimo-v2.6-flash-15",
+  "created_at": 1798566717.2858384,
+  "score_before": 900,
+  "score_after": 900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:564ee1efdd3058fab1ede3a0e84b08acccb95ddb716fcf1abbd5e29b037b5acb:8a4ff18137e4dbef453ad744ad5d15d3475360a4e393ebdf281d1828db7aeb9f"
  },
  {
-  "function": "update_camera_mode0",
-  "text": "Best 1790 rev 9545f0db. Diff sites: row41 dot3 load/mul order, sp20 f0/f1 allocation rows73-99, swc1 in bc1f delay slot, lb via $a0 base vs folded D_80059098 symbol.\nSwapping temp_fv1 third-term operands to mat*vec: 2210 worse. Reverted.\n1790 baseline kept (44 diff rows).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796885899.5449457,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Score 10; only 2 reg rows differ. Target lwc1 $f0,0x28($s0)/sub.s $f0,$f0,$f2; ours lwc1 $f1,0x28($s0)/sub.s $f0,$f1,$f2. k=$f3, rot[1]=$f2, ad=$f1, rate=$f20 already match. Edits making tgt[1] short-lived renumber pseudos and move k to $f2 (score 140). Need coalescing change without pseudo renumber, or profile where $f0 is globally allocatable.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797499231.1854656,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Best 10: 2 register diffs at row 143; target loads tgt[1] into $f0, ours into $f1. First block matches; 356+ trials never beat 10.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797515470.4131982,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Blocked, cannot get closer yet: the draft never compiles (undeclared D_8002D318/D_8002D314/D_80052770, literal float constants 0x2022FC..0x202328 that aren't valid C). No real score exists, so tuning compiles would be wasted. Need named f32 constants and typed externs first. Declarations to use: D_8002D2E0/D2F0/D300 (f32 arrays), D_8002D310 (s32 index), D_8002D314 (f32), D_8002D318 (s32 flag), D_8002D360 (f32 matrix-like, offsets 0..0x20), D_80052770 (s32 array, field at +4), D_80058F08 (s8 fields at 0x190/0x191), D_800590B0 (s32 bitmask), D_8005EA20 (f32[3]), D_80074BC0 (f32), D_80075568 (f32 array, offsets 0x24..0x2C). Next step: read the rodata at 0x2022FC..0x202328 and declare those as f32 constants via edit_context, then compile the first branch (D_8002D318 != 0) alone.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795545629.8580537,
-  "score_before": 12429,
-  "score_after": 12429
- },
- {
-  "function": "update_camera_mode0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ran out of effort budget). Inherited draft does not compile: undeclared D_8002D318/D_8002D314/D_80052770 and literal float constants 0x2022FC..0x202328 must become named f32 constants. Fix compile errors first, then tune.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795877460.2014332,
-  "score_before": 10515,
-  "score_after": 10515
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Data evidence: D_8002D318 s32, D_8002D314 f32, D_80052774 s32, D_8002D360 and D_8005EA20 are f32 arrays. D_8002D2E0/D2F0/D300 likely float arrays. Rewrite did not improve; saved best restored.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796232193.6002944,
-  "score_before": 16400,
-  "score_after": 16400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Saved 57abe4a3c7d51cee41d3 at 3351 (from 7585). Matched callee func_802399E4 takes one float and returns void. Float table indexing, corrected D_80075568 pointer, and storing both complemented sp20 angles removed operand errors (6311); wrap-first if/else restored the FP branches (3856 then 3351). Remaining blocks are matrix/position scheduling, load ordering near angle stores, and stick byte base addressing. Next step: test an inline Vec3 matrix multiplication using a typed f32 (*)[3] and keep the result copies as struct assignments, with D_80075568+0x24 represented by a position member.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796511326.7013013,
-  "score_before": 7585,
-  "score_after": 3351,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+  "function": "loadGameData",
+  "text": "PC check (check_for_pc): 1 error, 0 pointer-size warnings \u2014 line 25 `conflicting types for 'memcpy'`: the function's own extern `void *memcpy(void *, const void *, unsigned int);` clashes with context.h's `unsigned long` (size_t) prototype. Verified fix: change that one line to `unsigned long` (re-ran check_for_pc with the edit: 0 errors, 0 warnings). fix_for_pc refuses with \"hasn't been compiled for a PC yet: run Compile for PC (Port readiness) first\", so the fix is NOT applied yet; apply it when the PC pass runs. No pointer/int casts to fix; everything else is PC-clean.",
+  "by": "opencode-mimo-v2.6-flash-13",
+  "created_at": 1798566812.5579581,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:564ee1efdd3058fab1ede3a0e84b08acccb95ddb716fcf1abbd5e29b037b5acb:f610321545e542091c5d4b39eed572e5692f8ed8e857605cc5d43b3a4fa2eba9"
  }
 ]

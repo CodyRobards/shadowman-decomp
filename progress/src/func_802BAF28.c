@@ -90,7 +90,7 @@ typedef struct
   Vec3 pos;
 } ViewState;
 extern GroupState *D_80045404;
-extern S_D_80044EB0 D_80044EB0;
+extern S_D_80044EB0 gContacts;
 extern S_D_80044EB0 D_80045068;
 extern SceneState D_80075518;
 extern ViewState gCamera;
@@ -139,7 +139,7 @@ void func_802BAF28(void)
   group = 0;
   do
   {
-    S_D_80044EB0 *owner = (group) ? (&D_80044EB0) : (&D_80045068);
+    S_D_80044EB0 *owner = (group) ? (&gContacts) : (&D_80045068);
     s32 i = 0;
     u8 *cursor = (u8 *) owner;
     do

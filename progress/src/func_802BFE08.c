@@ -48,7 +48,7 @@ extern struct { u8 pad00[0x14]; s32 flags; } D_80030E40;
 extern u8 D_800374B4[], D_8003A4F4[], D_8004AE48[];
 extern s32 D_80044E80, D_80044E8C;
 extern s16 D_80044EA0[];
-extern Slot D_80044EB0[];
+extern Slot gContacts[];
 extern struct { s16 m0; } D_8004541C;
 extern void *D_80045438;
 extern f32 D_80045440;
@@ -219,7 +219,7 @@ void func_802BFE08(void)
     gCamera.model->m12 = 0x82;
     D_8004541C.m0 = 0;
     for (i = 0; i < 15; i++) {
-        slot = &D_80044EB0[i];
+        slot = &gContacts[i];
         for (j = 0; j < 5; j++) {
             slot->slots[j].value = -1;
             slot->m16 = 0;

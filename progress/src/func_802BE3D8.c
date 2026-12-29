@@ -80,7 +80,7 @@ extern s32 D_80044E8C;
 extern f32 D_80044E94;
 extern u16 D_80044E98;
 extern u16 gQueuedInput;
-extern M2C_UNK D_80044EB0;
+extern M2C_UNK gContacts;
 extern M2C_UNK D_800453D8;
 extern M2C_UNK D_80045438;
 extern f32 D_80045440;
@@ -491,7 +491,7 @@ block_19:
                 func_802C8DBC();
                 if (D_80075518.active != 0) {
                     for (var_s1 = 0; var_s1 < 0xF; var_s1++) {
-                        if ((((Rec_func_802BE3D8_var_s0_2 *)&D_80044EB0)[var_s1].m0 != 0) && (((Rec_func_802BE3D8_var_s0_2 *)&D_80044EB0)[var_s1].m16 != 0)) {
+                        if ((((Rec_func_802BE3D8_var_s0_2 *)&gContacts)[var_s1].m0 != 0) && (((Rec_func_802BE3D8_var_s0_2 *)&gContacts)[var_s1].m16 != 0)) {
                             func_8023DF7C((M2C_UNK *)&gCamera, (M2C_UNK *)&D_80075518, 0x58, 0xA, 0x28, 2);
                         }
                     }

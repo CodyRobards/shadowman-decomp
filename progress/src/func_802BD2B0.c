@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x88]; Item *item; } Holder;
 typedef struct { u8 pad0[8]; u16 index; } Ref;
 typedef struct { Bank *bank; Holder *holder; Ref *ref; } Slot;
 typedef struct { s32 active; u8 pad4[0x12]; s16 count; s32 pad18; Slot slots[5]; } Group;
-extern Group D_80044EB0[];
+extern Group gContacts[];
 extern s32 D_8007BE5C;
 extern s32 D_8007BE60;
 
@@ -20,7 +20,7 @@ void func_802BD2B0(void) {
     ItemOps *ops;
 
     for (i = 0; i < 15; i++) {
-        g = &D_80044EB0[i];
+        g = &gContacts[i];
         if (g->active != 0 && g->count != 0) {
             for (j = 0; j < 5; j++) {
                 bank = g->slots[j].bank;

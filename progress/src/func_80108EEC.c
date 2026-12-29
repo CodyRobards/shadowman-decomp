@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x34]; u8 unk34[0x4C]; s32 unk80; u8 pad84[4]; Sub *unk
 typedef struct { Dat *unk0; Obj *unk4; Cfg *unk8; } Ent;
 typedef struct { u8 pad0[0x16]; s16 unk16; u8 pad18[4]; Ent ent[5]; } Base;
 extern s32 D_80044E90;
-extern Base D_80044EB0;
+extern Base gContacts;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
 extern Dat *D_80061A10;
@@ -22,24 +22,24 @@ s32 func_80108EEC(void) {
     Obj *b;
 
     D_80044E90 = 0;
-    if (D_80044EB0.unk16 == 0) {
+    if (gContacts.unk16 == 0) {
         return -1;
     }
     result = -1;
     obj = NULL;
     best = 0.0f;
     for (i = 0; i < 5; i++) {
-        if (D_80044EB0.ent[i].unk0 == (Dat *)-1) {
+        if (gContacts.ent[i].unk0 == (Dat *)-1) {
             break;
         }
-        c = D_80044EB0.ent[i].unk8;
+        c = gContacts.ent[i].unk8;
         if (c == NULL) {
             break;
         }
-        D_80061A10 = D_80044EB0.ent[i].unk0;
+        D_80061A10 = gContacts.ent[i].unk0;
         a = D_80061A10->unk1C + c->unk8 * 16;
         if (a != NULL) {
-            b = D_80044EB0.ent[i].unk4;
+            b = gContacts.ent[i].unk4;
             if (b != NULL) {
                 if (b->unk88 == NULL) {
                     if (((f32 *)a)[1] < best) {
@@ -53,8 +53,8 @@ s32 func_80108EEC(void) {
                         best = v[1];
                         result = c->unk2;
                         obj = NULL;
-                        if (D_80044EB0.ent[i].unk4->unk80 != D_8005E90C) {
-                            obj = D_80044EB0.ent[i].unk4;
+                        if (gContacts.ent[i].unk4->unk80 != D_8005E90C) {
+                            obj = gContacts.ent[i].unk4;
                         }
                     }
                 }

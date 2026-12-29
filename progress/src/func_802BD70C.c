@@ -27,7 +27,7 @@ void transform_vec3(Vec3f *, Vec3f *, f32 *);
 void transformVector(f32, f32, f32, Vec3f *, f32 *);
 s32 func_802BA800(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
-extern Sphere D_80044EB0[];
+extern Sphere gContacts[];
 extern ColliderSet D_800453D8;
 extern Vec3f D_8005EA30;
 extern f32 D_8005EA50;
@@ -60,7 +60,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
 
     for (i = 0; i < 15; i++) {
         if (D_800453D8.entries[i].active != NULL) {
-            transformVector(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], gCamera.rot);
+            transformVector(gContacts[i].pos.x, gContacts[i].pos.y, gContacts[i].pos.z, &pos[i], gCamera.rot);
             pos[i].x += gCamera.pos.x;
             pos[i].y += gCamera.pos.y;
             pos[i].z += gCamera.pos.z;
@@ -116,7 +116,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
             }
             dist = local.x * plane->x + local.y * plane->y + local.z * plane->z + plane->d;
             dist = __builtin_fabsf(dist);
-            if (dist + 2.0f < D_80044EB0[i].radius) {
+            if (dist + 2.0f < gContacts[i].radius) {
                 hit.x = local.x + dist * plane->x;
                 hit.y = local.y + dist * plane->y;
                 hit.z = local.z + dist * plane->z;
@@ -125,7 +125,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     if (side[0] < 0.0f) {
                         if (obj->actor == NULL) {
                             D_800453D8.entries[i].touched = 1;
-                            dist = (D_80044EB0[i].radius - dist) * 0.1f;
+                            dist = (gContacts[i].radius - dist) * 0.1f;
                             push.x = -plane->x * dist;
                             push.y = -plane->y * dist;
                             push.z = -plane->z * dist;
@@ -141,7 +141,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                             if (touch != NULL) {
                                 touch(obj->actor, 0);
                             }
-                            dist = (D_80044EB0[i].radius - dist) * 0.1f;
+                            dist = (gContacts[i].radius - dist) * 0.1f;
                             push.x = -plane->x * dist;
                             push.y = -plane->y * dist;
                             push.z = -plane->z * dist;

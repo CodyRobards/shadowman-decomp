@@ -52,7 +52,7 @@ typedef struct
 } Game;
 extern Cam gCamera;
 extern s32 D_80075518;
-extern Game D_80044EB0;
+extern Game gContacts;
 extern Entry D_8005EA80[];
 extern s32 D_80061A10;
 extern V3 D_8007BE08;
@@ -84,10 +84,10 @@ void func_8024D0B0(Obj *arg0)
     dx = a->pos.x - gCamera.pos.x;
     dy = a->pos.y - gCamera.pos.y;
     dz = a->pos.z - gCamera.pos.z;
-    if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
+    if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (gContacts.unk160 != 0)) && (gContacts.unk176 != 0))
     {
-      D_80061A10 = D_8005EA80[D_80044EB0.unk178].a;
-      if (D_8005EA80[D_80044EB0.unk178].actor == a)
+      D_80061A10 = D_8005EA80[gContacts.unk178].a;
+      if (D_8005EA80[gContacts.unk178].actor == a)
       {
         delta.x = a->pos.x - gCamera.pos.x;
         delta.z = a->pos.z - gCamera.pos.z;

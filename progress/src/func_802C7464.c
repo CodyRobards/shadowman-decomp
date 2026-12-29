@@ -4,12 +4,12 @@ void func_802C71E4(void);
 void func_802CBBA8(void);
 void func_802CC190(void);
 extern s32 gInputHeld;
-extern S D_80044EB0;
+extern S gContacts;
 extern s32 D_80075518;
 extern s32 gCamera;
 
 void func_802C7464(void) {
-    if (D_80044EB0.a != 0 && D_80044EB0.b != 0) {
+    if (gContacts.a != 0 && gContacts.b != 0) {
         func_802CBBA8();
         if ((gInputHeld & 0x24) == 0x24) {
             func_8023DF7C(&gCamera, &D_80075518, 0x91, 0xA, 0x14, 2);

@@ -1,5 +1,5 @@
 extern int gInputHeld;
-extern int D_80044EB0;
+extern int gContacts;
 extern short D_80044EB0_16[];
 extern char D_80075518[], gCamera[];
 void func_8023DF7C(void *, void *, int, int, int, int);
@@ -8,7 +8,7 @@ void func_802CBBA8(void);
 void func_802CC190(void);
 
 void func_802C7524(void) {
-    if (D_80044EB0 != 0 && *(short *)((char *)&D_80044EB0 + 0x16) != 0) {
+    if (gContacts != 0 && *(short *)((char *)&gContacts + 0x16) != 0) {
         func_802CBBA8();
         if ((gInputHeld & 0x28) == 0x28) {
             func_8023DF7C(gCamera, D_80075518, 0x95, 10, 20, 2);

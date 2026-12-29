@@ -3,7 +3,7 @@ extern s32 D_80030E40;
 extern f32 D_80030E48;
 extern f32 D_800458A8;
 extern s32 D_80052774;
-extern char D_80044EB0[];
+extern char gContacts[];
 extern char D_80075518[];
 extern char gCamera[];
 s32 func_8023DF7C();
@@ -23,7 +23,7 @@ void func_802C72FC(void) {
     }
     if (D_80030E40 >= 0x19)
         func_8023DF7C(gCamera,D_80075518,0x12,0xA,0x4B,2);
-    c = D_80044EB0;
+    c = gContacts;
     if (*(s32 *)(c+0x420) != 0 && *(s16 *)(c+0x436) != 0) {
         char *b = gCamera;
         if (*(f32 *)(b+0x10) > 0.0f) *(f32 *)(b+0x10)=0.0f;

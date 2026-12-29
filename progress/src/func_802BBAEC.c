@@ -17,7 +17,7 @@ typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0xC]; s32 unk18; } B_BAEC;
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802403D4(Vec3_BAEC *, Vec3_BAEC *, f32);
 f32 func_802C880C(void *);
-extern A_BAEC D_80044EB0;
+extern A_BAEC gContacts;
 extern B_BAEC gActorSlots;
 extern s32 D_80061A10;
 extern Glob_BAEC D_8006A510;
@@ -37,7 +37,7 @@ void func_802BBAEC(void) {
     f32 x;
     f32 f;
 
-    if (D_80044EB0.unkB0 != 0 && D_80044EB0.unkC6 != 0 && (gActorSlots.unk18 == 0 || gActorSlots.unk8 == 0)) {
+    if (gContacts.unkB0 != 0 && gContacts.unkC6 != 0 && (gActorSlots.unk18 == 0 || gActorSlots.unk8 == 0)) {
         rec = &gCamera;
         v = rec->pos;
         v.y += *(f32 *)0x217FE4;

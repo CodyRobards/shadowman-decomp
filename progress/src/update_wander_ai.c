@@ -13,19 +13,19 @@ typedef struct {
     u8 pad92[6];
     u16 field98;
     s16 field9A;
-    s16 field9C;
+    s16 turnStep;
     u8 pad9E[2];
-    s16 fieldA0;
+    s16 wanderTimer;
     u8 padA2[2];
-    s16 fieldA4;
-    s16 fieldA6;
-    s16 fieldA8;
-    s16 fieldAA;
-    s16 fieldAC;
+    s16 forwardTimer;
+    s16 reverseTimer;
+    s16 reverseDelay;
+    s16 turnInterval;
+    s16 turnDuration;
     u8 padAE[0xC8 - 0xAE];
     Vec3 home;
-    f32 fieldD4;
-} Player;
+    f32 soundTimer;
+} ActorState;
 typedef struct {
     u8 pad0[0x10];
     f32 speed;
@@ -49,22 +49,31 @@ void func_80290098(f32);
 void func_80290320(void);
 void func_8029045C(void);
 
-extern Player *gActor;
+extern ActorState *gActor;
 extern Obj *gBody;
 extern Obj gCamera;
 
-void func_8028FAC0(void)
+/**
+ * Wandering-actor AI update. It stops the body, ticks a sound countdown that barks when it expires,
+ * counts down an attack timer and applies pending damage, then switches on the actor's mode: mode 0
+ * keeps the current animation, mode 1 either repositions the actor or drops it into the patrol, mode
+ * 0x14 respawns it at the camera with its heading reversed and arms the patrol timers, and mode 2
+ * wanders it around its home point — turning for a few frames in a random direction, walking forward
+ * and then backwards on independent random timers, and repositioning it once it is more than 200
+ * units from home or the wander timer runs out.
+ */
+void update_wander_ai(void)
 {
     f32 angle;
 
     gBody->speed = 0.0f;
-    gActor->fieldD4 -= 1.0f;
-    if (gActor->fieldD4 <= 0.0f) {
+    gActor->soundTimer -= 1.0f;
+    if (gActor->soundTimer <= 0.0f) {
         if (gActor->field38 == 1) {
-            gActor->fieldD4 = randomNext() % 63 + 63;
+            gActor->soundTimer = randomNext() % 63 + 63;
         }
-        if (gActor->fieldD4 > 227.0f || gActor->field38 == 1) {
-            if (gActor->fieldD4 > 227.0f) {
+        if (gActor->soundTimer > 227.0f || gActor->field38 == 1) {
+            if (gActor->soundTimer > 227.0f) {
                 playSound(0xB1, &gBody->pos, 0);
             } else {
                 playSound(randomNext() % 3 + 0x8E, &gBody->pos, 0);
@@ -101,48 +110,48 @@ void func_8028FAC0(void)
         }
         gBody->angle = angle;
         func_802776D8(gActor->mode);
-        gActor->fieldAC = 0x32;
-        gActor->fieldAA = 0xFA;
-        gActor->fieldA0 = 0xC8;
-        gActor->fieldD4 = randomNext() & 0xF;
+        gActor->turnDuration = 0x32;
+        gActor->turnInterval = 0xFA;
+        gActor->wanderTimer = 0xC8;
+        gActor->soundTimer = randomNext() & 0xF;
         set_actor_state(2);
         break;
     case 2:
-        if (gActor->fieldAC != 0) {
-            gActor->fieldAC--;
-            turn_body_yaw((s8)gActor->field9C);
+        if (gActor->turnDuration != 0) {
+            gActor->turnDuration--;
+            turn_body_yaw((s8)gActor->turnStep);
         }
-        if (gActor->fieldA4 != 0) {
-            gActor->fieldA4--;
+        if (gActor->forwardTimer != 0) {
+            gActor->forwardTimer--;
             gBody->speed = 9.75f;
         } else {
             gBody->speed = 0.0f;
-            if (gActor->fieldA6 != 0) {
-                gActor->fieldA8--;
-                if (gActor->fieldA8 < 0) {
-                    gActor->fieldA6--;
+            if (gActor->reverseTimer != 0) {
+                gActor->reverseDelay--;
+                if (gActor->reverseDelay < 0) {
+                    gActor->reverseTimer--;
                     gBody->speed = -9.75f;
                 }
             }
         }
-        if (gActor->fieldA4 == 0 && gActor->fieldA6 == 0) {
-            gActor->fieldA6 = gActor->fieldA4 = (randomNext() & 0xF) + 0xF;
-            gActor->fieldA8 = randomNext() & 0x1E;
+        if (gActor->forwardTimer == 0 && gActor->reverseTimer == 0) {
+            gActor->reverseTimer = gActor->forwardTimer = (randomNext() & 0xF) + 0xF;
+            gActor->reverseDelay = randomNext() & 0x1E;
         }
-        gActor->fieldA0--;
-        if (gActor->fieldAA != 0) {
-            gActor->fieldAA--;
-            if (gActor->fieldAA <= 0) {
-                gActor->fieldAA = randomNext() & 0x16;
-                gActor->fieldAC = randomNext() & 0x16;
+        gActor->wanderTimer--;
+        if (gActor->turnInterval != 0) {
+            gActor->turnInterval--;
+            if (gActor->turnInterval <= 0) {
+                gActor->turnInterval = randomNext() & 0x16;
+                gActor->turnDuration = randomNext() & 0x16;
                 if (randomNext() % 100 > 50) {
-                    gActor->field9C = (randomNext() & 7) + 7;
+                    gActor->turnStep = (randomNext() & 7) + 7;
                 } else {
-                    gActor->field9C = -((randomNext() & 7) + 7);
+                    gActor->turnStep = -((randomNext() & 7) + 7);
                 }
             }
         }
-        if (distance_within_radius(gActor->home.x, gActor->home.y, gActor->home.z, gBody->pos.x, gBody->pos.y, gBody->pos.z, 200.0f) != -1.0f || gActor->fieldA0 <= 0) {
+        if (distance_within_radius(gActor->home.x, gActor->home.y, gActor->home.z, gBody->pos.x, gBody->pos.y, gBody->pos.z, 200.0f) != -1.0f || gActor->wanderTimer <= 0) {
             gActor->field38 = 0;
             if (gActor->field90 == 0) {
                 func_80290320();

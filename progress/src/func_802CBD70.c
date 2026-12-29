@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; u16 idx; } Pt;
 typedef struct { Mdl *mdl; Obj *obj; Pt *pt; } Ent;
 struct S_D_80044EB0 { u8 pad0[0x16]; s16 unk16; u8 pad18[4]; Ent ent[5]; };
 typedef struct { f32 x, y, z; } Vec3;
-extern S_D_80044EB0 D_80044EB0;
+extern S_D_80044EB0 gContacts;
 extern Mdl *D_80061A10;
 extern s16 D_80075546;
 void func_802CBBA8(void);
@@ -18,7 +18,7 @@ static inline void applyMat(Vec3 *out, Vt *in, f32 (*m)[3]) {
 }
 
 void func_802CBD70(void) {
-    S_D_80044EB0 *s = &D_80044EB0;
+    S_D_80044EB0 *s = &gContacts;
     Vec3 vec;
     f32 h;
     s32 i;

@@ -4,7 +4,7 @@ typedef struct {
 } S80075518;
 
 s32 func_8023DF7C();
-void func_802C3274();
+void update_camera_ground_contact();
 void func_802C382C();
 void func_802C3934(f32);
 void func_802C49AC();
@@ -39,7 +39,7 @@ void func_802C4E98(void) {
     }
     func_802C3934(*(f32 *)0x21847C);
     func_802C49AC();
-    func_802C3274();
+    update_camera_ground_contact();
     if (D_80075518.unkA == 0) {
         func_802CC190();
     }

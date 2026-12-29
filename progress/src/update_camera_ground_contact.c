@@ -46,7 +46,7 @@ typedef struct {
 void func_8023DF7C(Actor802C3274 *, Anim802C3274 *, s32, s32, s32, s32);
 s32 func_802403D4(Vec802C3274 *, Vec802C3274 *, f32);
 s32 func_802BAAF8(Vec802C3274 *, Vec802C3274 *, f32);
-extern Contact802C3274 D_80044EB0;
+extern Contact802C3274 gContacts;
 extern u16 D_8004541C;
 extern s32 D_800458B0;
 extern s32 D_800458B4;
@@ -71,7 +71,7 @@ static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 
     out->z = x * m->r[2].x + y * m->r[2].y + z * m->r[2].z;
 }
 
-void func_802C3274(void)
+void update_camera_ground_contact(void)
 {
     Vec802C3274 normal;
     Vec802C3274 start;
@@ -89,7 +89,7 @@ void func_802C3274(void)
             D_800458B0 = 0;
         }
     }
-    if (D_80044EB0.count == 0) {
+    if (gContacts.count == 0) {
         D_800458B4 = 0;
         if (D_8004541C == 0) {
             if (gCamera.velocity <= -3.0f) {
@@ -124,16 +124,16 @@ void func_802C3274(void)
         D_800458B8 = 0;
         if (D_8007BE68.x * D_8007BE68.x + D_8007BE68.y * D_8007BE68.y + D_8007BE68.z * D_8007BE68.z < 100.0f) {
             for (i = 0; i < 5; i++) {
-                if (D_80044EB0.hits[i].model == (Model802C3274 *)-1) {
+                if (gContacts.hits[i].model == (Model802C3274 *)-1) {
                     break;
                 }
-                face = D_80044EB0.hits[i].face;
+                face = gContacts.hits[i].face;
                 if (face == NULL) {
                     break;
                 }
-                if (D_80044EB0.hits[i].object != NULL) {
-                    if (D_80044EB0.hits[i].object->unk88 == 0) {
-                        D_80061A10 = D_80044EB0.hits[i].model;
+                if (gContacts.hits[i].object != NULL) {
+                    if (gContacts.hits[i].object->unk88 == 0) {
+                        D_80061A10 = gContacts.hits[i].model;
                         plane = &D_80061A10->planes[face->plane];
                         if (D_80061A10->planes != NULL) {
                             if (plane->y < -0.8f) {
@@ -143,20 +143,20 @@ void func_802C3274(void)
                             }
                         }
                     } else {
-                        D_80061A10 = D_80044EB0.hits[i].model;
+                        D_80061A10 = gContacts.hits[i].model;
                         plane = &D_80061A10->planes[face->plane];
                         if (plane != NULL) {
-                            rotate802C3274(&normal, (Vec802C3274 *)plane, &D_80044EB0.hits[i].object->mtx);
+                            rotate802C3274(&normal, (Vec802C3274 *)plane, &gContacts.hits[i].object->mtx);
                             if (normal.y < -0.8f) {
                                 D_800458B4 = 0;
                                 D_800458B0 = 0;
                                 return;
                             }
                         } else {
-                            D_80061A10 = D_80044EB0.hits[i].model;
+                            D_80061A10 = gContacts.hits[i].model;
                             plane = &D_80061A10->planes[face->plane];
                             if (plane != NULL) {
-                                rotate802C3274(&normal, (Vec802C3274 *)plane, &D_80044EB0.hits[i].object->mtx);
+                                rotate802C3274(&normal, (Vec802C3274 *)plane, &gContacts.hits[i].object->mtx);
                                 if (normal.y < -0.8f) {
                                     D_800458B0 = 0;
                                     D_800458B4 = 0;

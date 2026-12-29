@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 func_80265464();                                /* extern */
 M2C_UNK func_802C2F30();                            /* extern */
-M2C_UNK func_802C3274();                            /* extern */
+M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK func_802C37BC();                            /* extern */
 M2C_UNK func_802C3934(f32);                         /* extern */
 M2C_UNK func_802C413C();                            /* extern */
@@ -27,7 +27,7 @@ void func_802C6ED8(void) {
     func_802C413C();
     func_802C37BC();
     func_802C3934(*(f32 *)0x218534);
-    func_802C3274();
+    update_camera_ground_contact();
     func_802CC190();
     func_802C2F30();
     if (func_80265464() != 0) {

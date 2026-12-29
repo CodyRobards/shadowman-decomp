@@ -2,7 +2,7 @@ typedef struct { s32 id; u8 *obj; u8 *data; } Slot802BE2D0;
 typedef struct { s32 unk0; char pad4[0x12]; s16 unk16; s32 unk18; Slot802BE2D0 slots[5]; } S802BE2D0;
 typedef struct { char pad0[0x14]; s32 unk14; } S802BE2D0Flags;
 typedef struct { char pad0[7]; u8 unk7; } S802BE2D0State;
-extern S802BE2D0 D_80044EB0;
+extern S802BE2D0 gContacts;
 extern S802BE2D0Flags D_80030E40;
 extern S802BE2D0State D_8007DB78;
 extern u8 D_8004DF50[];
@@ -12,7 +12,7 @@ void add_camera_shake(f32, void *, s32, s32);
 
 void func_802BE2D0(void) {
     s32 i;
-    S802BE2D0 *p = &D_80044EB0;
+    S802BE2D0 *p = &gContacts;
 
     for (i = 0; i < 5; i++) {
         if (p->unk16 != 0 && p->unk0 != 0) {

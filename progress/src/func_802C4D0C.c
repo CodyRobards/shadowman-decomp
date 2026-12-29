@@ -1,5 +1,5 @@
 extern void func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
-void func_802C3274(void);
+void update_camera_ground_contact(void);
 void func_802C382C(void);
 void func_802C3934(f32);
 void func_802C49AC(void);
@@ -33,7 +33,7 @@ void func_802C4D0C(void) {
     if (gInputPressed & 0x40) {
         func_8023DF7C(&gCamera, &D_80075518, 0x99, 0xA, 0x2D, 2);
     }
-    func_802C3274();
+    update_camera_ground_contact();
     if (D_80075522 == 0) {
         func_802CC190();
     }

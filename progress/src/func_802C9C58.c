@@ -6,7 +6,7 @@ typedef struct { PtrObj *p; MatrixObj *obj; EntryInfo *info; } Slot;
 typedef struct { u8 pad00[0x16]; s16 n; u8 pad18[4]; Slot s[5]; u8 pad58[0xB0]; } Group;
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad00[0x14]; s32 f14; } Rec30E40;
-extern Group D_80044EB0[2];
+extern Group gContacts[2];
 extern Rec30E40 D_80030E40;
 extern char D_80075518[];
 extern char gCamera[];
@@ -33,30 +33,30 @@ s32 func_802C9C58(void)
   if (D_800755F8 != 0) {
     return 0;
   }
-  if (D_80044EB0[0].n != 0) {
+  if (gContacts[0].n != 0) {
     for (i = 0; i < 5; i++) {
-      if (D_80044EB0[0].s[i].p == (PtrObj *) -1) {
+      if (gContacts[0].s[i].p == (PtrObj *) -1) {
         break;
       }
-      info = D_80044EB0[0].s[i].info;
+      info = gContacts[0].s[i].info;
       if (info == NULL) {
         break;
       }
-      D_80061A10 = D_80044EB0[0].s[i].p;
+      D_80061A10 = gContacts[0].s[i].p;
       q = &D_80061A10->f1C[info->index];
-      if (D_80044EB0[0].s[i].obj != NULL) {
-        if (D_80044EB0[0].s[i].obj->f88 == 0) {
+      if (gContacts[0].s[i].obj != NULL) {
+        if (gContacts[0].s[i].obj->f88 == 0) {
           if (q->y < -0.8f) {
             return 0;
           }
         } else {
-          D_80061A10 = D_80044EB0[0].s[i].p;
+          D_80061A10 = gContacts[0].s[i].p;
           q = &D_80061A10->f1C[info->index];
           if (q != NULL) {
             px = q->x;
             py = q->y;
             pz = q->z;
-            m = D_80044EB0[0].s[i].obj->m[0];
+            m = gContacts[0].s[i].obj->m[0];
             v = &vec.x;
             vec.x = px * m[0] + py * m[1] + pz * m[2];
             v[1] = px * m[3] + py * m[4] + pz * m[5];
@@ -69,8 +69,8 @@ s32 func_802C9C58(void)
       }
     }
   }
-  if (D_80044EB0[1].n != 0) {
-  g = &D_80044EB0[1];
+  if (gContacts[1].n != 0) {
+  g = &gContacts[1];
     for (i = 0; i < 5; i++) {
       if (g->s[i].p == (PtrObj *) -1) {
         return 1;

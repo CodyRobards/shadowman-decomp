@@ -87,7 +87,7 @@ s32 func_8023641C(Vec3_802BB408 *, f32);
 void transform_vec3(f32 *, f32 *, void *);
 
 extern S_802BB408_75518 D_80075518;
-extern S_802BB408_44EB0 D_80044EB0;
+extern S_802BB408_44EB0 gContacts;
 extern s32 D_80044F60;
 extern S_802BB408_453D8 D_800453D8;
 extern s32 D_80072C18;
@@ -117,9 +117,9 @@ void func_802BB408(void)
     void *temp_v0_2;
 
     temp_a1 = *(u16 *)((D_80075518.unk04 * 0x38) + D_80075518.unk30 + 0x34);
-    D_80044EB0.unk00 = temp_a1 & 1;
-    D_80044EB0.unk58 = temp_a1 & 2;
-    D_80044EB0.unkB0 = temp_a1 & 4;
+    gContacts.unk00 = temp_a1 & 1;
+    gContacts.unk58 = temp_a1 & 2;
+    gContacts.unkB0 = temp_a1 & 4;
     if ((D_80075518.unk22 == 0x40) || (D_80075518.unk22 == 0x4A) || (D_80075518.unk22 == 0x49)) {
         D_80044F60 = 0;
     }
@@ -127,7 +127,7 @@ void func_802BB408(void)
     if ((u32)((u16)p->unk22 - 0x17) < 3U) {
         D_80044F60 = 0;
     }
-    q = &D_80044EB0;
+    q = &gContacts;
     temp_v1 = temp_a1 & 8;
     q->unk108 = temp_v1;
     q->unk160 = temp_a1 & 0x10;
@@ -160,8 +160,8 @@ void func_802BB408(void)
         q->unk3C8 = 0;
     }
     if ((gActorSlots.unk08 != 0) && (gActorSlots.unk18 != 0)) {
-        D_80044EB0.unkB0 = 0;
-        D_80044EB0.unk370 = 0;
+        gContacts.unkB0 = 0;
+        gContacts.unk370 = 0;
     }
     func_80234CDC();
     s = &D_800453D8;

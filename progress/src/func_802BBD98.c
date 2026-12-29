@@ -19,7 +19,7 @@ typedef struct { u8 pad0[0x78]; s32 hit; u8 pad7C[0x1C]; Model_BD98 *model; } Tr
 typedef struct { u8 pad0[0x22]; s16 unk22; } Anim_BD98;
 typedef struct { f32 x, y; } Pair_BD98;
 
-extern World_BD98 D_80044EB0;
+extern World_BD98 gContacts;
 extern s32 D_80044E90;
 extern Mode_BD98 gActorSlots;
 extern Trace_BD98 D_8006A510;
@@ -49,11 +49,11 @@ void func_802BBD98(void)
     f32 angle;
     f32 yaw;
 
-    if (!D_80044EB0.list.enabled || !D_80044EB0.list.count || D_80044E90) {
+    if (!gContacts.list.enabled || !gContacts.list.count || D_80044E90) {
         return;
     }
     player = &gCamera;
-    list = &D_80044EB0.list;
+    list = &gContacts.list;
     for (i = 0; i < 5; i++) {
         if (!list->slots[i].active) {
             return;

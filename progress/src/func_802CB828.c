@@ -40,7 +40,7 @@ typedef struct
 } Cam802CB828;
 extern f32 sqrtf(f32, f32);
 extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
-extern Tbl802CB828 D_80044EB0;
+extern Tbl802CB828 gContacts;
 extern s32 D_800458B0;
 extern void *D_80061A10;
 extern u8 D_80075518[];
@@ -70,22 +70,22 @@ s32 func_802CB828(void)
   q2 = *((f32 *) 0x2186B8);
   for (i = 0; i < 5; i++)
   {
-    if (D_80044EB0.e[i].mdl == ((Mdl802CB828 *) (-1)))
+    if (gContacts.e[i].mdl == ((Mdl802CB828 *) (-1)))
     {
       break;
     }
-    if (D_80044EB0.e[i].node == NULL)
+    if (gContacts.e[i].node == NULL)
     {
       continue;
     }
-    if (D_80044EB0.e[i].obj == NULL)
+    if (gContacts.e[i].obj == NULL)
     {
       continue;
     }
-    if (D_80044EB0.e[i].obj->m88 == 0)
+    if (gContacts.e[i].obj->m88 == 0)
     {
-      p = &D_80044EB0.e[i].mdl->pts[D_80044EB0.e[i].node->idx];
-      D_80061A10 = D_80044EB0.e[i].mdl;
+      p = &gContacts.e[i].mdl->pts[gContacts.e[i].node->idx];
+      D_80061A10 = gContacts.e[i].mdl;
       if (p->y < lo)
       {
         return 0;
@@ -123,13 +123,13 @@ s32 func_802CB828(void)
     }
     else
     {
-      p = &D_80044EB0.e[i].mdl->pts[D_80044EB0.e[i].node->idx];
-      D_80061A10 = D_80044EB0.e[i].mdl;
+      p = &gContacts.e[i].mdl->pts[gContacts.e[i].node->idx];
+      D_80061A10 = gContacts.e[i].mdl;
       if (p == NULL)
       {
         continue;
       }
-      y = p->y * D_80044EB0.e[i].obj->scale;
+      y = p->y * gContacts.e[i].obj->scale;
       if (y < lo)
       {
         return 0;

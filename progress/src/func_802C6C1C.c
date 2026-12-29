@@ -8,7 +8,7 @@ extern Body gCamera;
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802C413C(void);
 void func_802C2CC0(void);
-void func_802C3274(void);
+void update_camera_ground_contact(void);
 void func_802CC190(void);
 
 void func_802C6C1C(void) {
@@ -49,7 +49,7 @@ void func_802C6C1C(void) {
 
     func_802C413C();
     func_802C2CC0();
-    func_802C3274();
+    update_camera_ground_contact();
     func_802CC190();
 }
 

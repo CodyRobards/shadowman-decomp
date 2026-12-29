@@ -12,7 +12,7 @@ void transformVector(f32, f32, s32, V3_77B4 *, void *);
 s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802401D0(V3_77B4 *, V3_77B4 *, f32);
 extern V3_77B4 D_218548;
-extern Cfg_77B4 D_80044EB0;
+extern Cfg_77B4 gContacts;
 extern St_77B4 D_8006A510;
 extern u8 *D_8006A5A0;
 extern s32 D_8006A5B4;
@@ -26,7 +26,7 @@ void func_802C77B4(void)
     V3_77B4 dir;
     V3_77B4 d;
     f32 r;
-    Cfg_77B4 *cfg = &D_80044EB0;
+    Cfg_77B4 *cfg = &gContacts;
     St_77B4 *st;
     f32 (*mat)[3] = gCamera.m;
 

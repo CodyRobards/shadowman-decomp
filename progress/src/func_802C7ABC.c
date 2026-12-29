@@ -21,7 +21,7 @@ typedef struct {
 extern s32 gInputHeld;
 extern u8 gActorSlots[];
 extern u8 D_80030E40[];
-extern u8 D_80044EB0[];
+extern u8 gContacts[];
 extern s32 D_8006A588;
 extern s32 D_8006A5B4;
 extern C7ABC_State D_80075518;
@@ -93,7 +93,7 @@ void func_802C7ABC(void)
             }
         }
         func_802C77B4();
-        entryTable = D_80044EB0;
+        entryTable = gContacts;
         if (*(s16 *)(entryTable + 0x11E) != 0) {
             i = 0;
             loopFlags = D_80030E40;

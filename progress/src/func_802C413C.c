@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0xC]; f32 x, y, z; u8 pad18[0x1C]; f32 m[9]; } Body;
 typedef struct { s32 unk0; u8 pad4[0x12]; s16 unk16; u8 pad18[0x368]; f32 unk380; } Ctl;
 extern s32 gInputHeld;
 extern s32 D_800458AC;
-extern Ctl D_80044EB0;
+extern Ctl gContacts;
 extern Actor D_80075518;
 extern Body gCamera;
 void func_8023A154(f32, f32, f32, void *, void *);
@@ -13,7 +13,7 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802C413C(void) {
     f32 out[3];
 
-    if ((gInputHeld & 0x80) && D_800458AC == 0 && D_80044EB0.unk16 != 0 && D_80044EB0.unk0 != 0) {
+    if ((gInputHeld & 0x80) && D_800458AC == 0 && gContacts.unk16 != 0 && gContacts.unk0 != 0) {
         D_80075518.anim->unk410 = 0;
         D_80075518.anim->unk40C = 0;
         func_8023A154(gCamera.x, gCamera.y, gCamera.z, out, gCamera.m);
@@ -27,18 +27,18 @@ void func_802C413C(void) {
             }
             D_80075518.anim->unk3A0 = out[2];
             func_8023DF7C(&gCamera, &D_80075518, 0x22, 0xA, 0xA, 2);
-            D_80044EB0.unk380 = *(f32 *)0x218434;
+            gContacts.unk380 = *(f32 *)0x218434;
         } else if (gInputHeld & 2) {
             if (out[2] < *(f32 *)0x218438) {
                 out[2] = *(f32 *)0x218438;
             }
             D_80075518.anim->unk1600 = *(f32 *)0x21843C;
             func_8023DF7C(&gCamera, &D_80075518, 0x65, 0xA, 0xA, 2);
-            D_80044EB0.unk380 = *(f32 *)0x218440;
+            gContacts.unk380 = *(f32 *)0x218440;
         } else {
             D_80075518.anim->unk3A0 = 0.0f;
             func_8023DF7C(&gCamera, &D_80075518, 0xF, 0xA, 0x14, 2);
-            D_80044EB0.unk380 = *(f32 *)0x218444;
+            gContacts.unk380 = *(f32 *)0x218444;
         }
     }
 }

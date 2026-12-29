@@ -5,7 +5,7 @@ typedef struct { char pad0[0x24]; V3f unk24; char pad30[0x10]; } S75558;
 typedef struct { char pad0[0x24]; V3f unk24; } S75568;
 extern s32 D_80030E34;
 extern s32 D_80030E54;
-extern S44EB0 D_80044EB0[];
+extern S44EB0 gContacts[];
 extern f32 D_80045440;
 extern s32 D_800458F0;
 extern s32 gAltViewActive;
@@ -91,7 +91,7 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             if (arg3 >= 0x16) {
                 arg3 -= 0x16;
                 if (arg3 < 0x10) {
-                    pos.y += D_80044EB0[arg3].unk8;
+                    pos.y += gContacts[arg3].unk8;
                 }
             } else if (arg3 >= 0) {
                 pos.x = D_80075558[arg3].unk24.x;

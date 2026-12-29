@@ -54,7 +54,7 @@ typedef struct
   u8 unk00[4];
   s16 anim;
 } Animation;
-extern Control D_80044EB0;
+extern Control gContacts;
 extern Entry D_8005EA80[];
 extern s32 D_80030E54;
 extern s32 D_80061A10;
@@ -115,7 +115,7 @@ void func_8024CC4C(Object *obj)
   {
     return;
   }
-  control = &D_80044EB0;
+  control = &gContacts;
   if ((!control->active) || (!control->enabled))
   {
     return;
