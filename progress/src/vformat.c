@@ -12,11 +12,9 @@ u8 *str_chr(const u8 *, s32);
 #define ARG(ap) (ap = (u8 *) ((((unsigned long) ap + 3) & ~3UL) + 4), ((s32 *) ap)[-1])
 
 /**
- * Formats a printf-style format string into the caller's buffer.
- * Copies literal runs of text through the prout callback, parses each % specifier
- * (flags, width, precision and length qualifier), lets format_convert render the
- * field into 'field', then pads it out to width and precision. Returns the total
- * number of characters written, or the running count if prout fails.
+ * Formats a printf-style format string into the caller's buffer: copies literal text, parses each %
+ * specifier (flags, width, precision, length qualifier), lets format_convert render the field, then
+ * pads it to width and precision. Returns the number of characters written.
  */
 s32 vformat(u8 *(*prout)(u8 *, const u8 *, s32), u8 *arg, const u8 *fmt, u8 *args) {
     Pft st;
