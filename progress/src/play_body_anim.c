@@ -4,7 +4,7 @@ extern Obj *gActor;
 extern u16 D_8007AFB6;
 extern void *gBody;
 void start_motion();
-void func_80109A1C();
+void stop_sound();
 
 s32 play_body_anim(s32 arg0, s32 arg1, s32 arg2) {
     Obj *o = gActor;
@@ -16,7 +16,7 @@ s32 play_body_anim(s32 arg0, s32 arg1, s32 arg2) {
             if (o->f40 != 0x20) {
                 if (o->f40 == 0x23) return 1;
                 if (o->f108 == 0) return 1;
-                func_80109A1C(o->f108);
+                stop_sound(o->f108);
                 gActor->f108 = 0;
             }
             return 1;

@@ -78,7 +78,7 @@ f32 func_80272260(void);
 void func_80274468(void);
 void func_802744E8(void);
 void playSound(s32, void *, s32);
-void func_80109A1C(s32, void *);
+void stop_sound(s32, void *);
 u8 func_8026F8FC(void);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
@@ -216,7 +216,7 @@ void func_80279A60(void) {
             p->vC8 = (node[0] - gBody->x24) * *(f32 *)0x21443C;
             p->vCC = (node[1] - gBody->y28) * *(f32 *)0x21443C;
             p->vD0 = (node[2] - gBody->z2C) * *(f32 *)0x21443C;
-            func_80109A1C(p->m108, p);
+            stop_sound(p->m108, p);
             func_80274468();
         }
         turn_body_yaw((randomNext() & 0xF) + 0xF);

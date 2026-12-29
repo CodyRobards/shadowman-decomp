@@ -39,7 +39,7 @@ void func_8023B094(void *);
 void apply_actor_damage(void *);
 void func_80274468(void);
 void func_802744E8(void);
-void func_80109A1C(s8 *);
+void stop_sound(s8 *);
 s32 playSound(s16, s32, s32);
 void set_actor_state(u8);
 
@@ -74,7 +74,7 @@ void func_80281380(void) {
             gActor->unk9C = 1;
             gActor->unk44 |= 0x10000;
             func_80274468();
-            func_80109A1C(gActor->unk108);
+            stop_sound(gActor->unk108);
             gActor->unk108 = 0;
             playSound(0xEE, (s32)&gBody->unk24, 0);
         }

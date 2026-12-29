@@ -5,7 +5,7 @@ extern char gCameraMotion[];
 extern char gCamera[];
 extern char D_8007558C[];
 extern u8 D_8007DBC1;
-void func_80109A1C(int);
+void stop_sound(int);
 void start_motion();
 void func_8026B618(int, int);
 void func_802A6548(char *, int);
@@ -14,7 +14,7 @@ void func_802CE770(void) {
     if (!(gInputHeld & 0x200)) {
         if (D_8007DBC1 != 0) {
             if (D_80075508.b != 0) {
-                func_80109A1C(D_80075508.b);
+                stop_sound(D_80075508.b);
                 D_80075508.b = 0;
             }
             func_802A6548(D_8007558C, 0x23);

@@ -16,7 +16,7 @@ extern s32 D_8002D4A4;
 extern f32 gFrameDelta;
 void playSound(s32, void *, s32);
 s32 play_sound_at(void *, s32, s32);
-void func_80109A1C(s32);
+void stop_sound(s32);
 void func_80107D8C(s32, s32, s32, s32);
 void func_80251514(void *arg0)
 {
@@ -54,7 +54,7 @@ void func_80251514(void *arg0)
     {
       *((Words3 *) (d + 0x24)) = *((Words3 *) (&r->f4));
       r->f0 = 3;
-      func_80109A1C(r->f10);
+      stop_sound(r->f10);
       r->f10 = 0;
       playSound(0x1B4, d + 0x24, 0);
       return;

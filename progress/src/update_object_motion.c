@@ -35,7 +35,7 @@ extern s32 gFrameTicks;
 extern void buildYawMatrix(f32);
 extern f32 trace_collision(Vec3 *, Vec3 *, f32);
 extern void func_8026E4CC(MotionActor *, s32);
-extern void func_80109A1C(s8 *);
+extern void stop_sound(s8 *);
 extern s8 *play_sound_at(Vec3 *, s32, u16);
 extern s32 playSound(s16, Vec3 *, s32);
 inline static void rotate_vec3(Vec3 *out, Vec3 *in, f32 m[3][3])
@@ -141,7 +141,7 @@ void update_object_motion(MotionObject *object)
       motion->pos = actor->pos;
       offset = motion->pos;
       offset.y -= *((f32 *) 0x2038D4);
-      func_80109A1C(motion->effect);
+      stop_sound(motion->effect);
       motion->effect = NULL;
       height = trace_collision(&motion->pos, &offset, 1.0f);
       motion->height = height;

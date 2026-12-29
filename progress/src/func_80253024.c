@@ -2,7 +2,7 @@
 
 s32 func_80107D8C(s32, s32, s32, s32); /* extern */
 s32 func_80108AAC(s32, s32, s32);   /* extern */
-s32 func_80109A1C(s32);                         /* extern */
+s32 stop_sound(s32);                         /* extern */
 s32 func_8026E26C(s32);                     /* extern */
 s32 flag_is_set(s32);                         /* extern */
 s32 func_80297254(void *);                      /* extern */
@@ -25,7 +25,7 @@ void func_80253024(void *arg0) {
         (*(s32 *)((char *)(temp_s0) + 0x50)) = 0;
         (*(s32 *)((char *)(temp_s0) + 0x54)) = 0;
         if (temp_a0 != 0) {
-            func_80109A1C(temp_a0);
+            stop_sound(temp_a0);
             (*(s32 *)((char *)(temp_s0) + 0x44)) = 0;
         }
         func_80297254(temp_s0);

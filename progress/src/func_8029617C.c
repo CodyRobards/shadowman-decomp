@@ -27,7 +27,7 @@ extern u8 D_80036A28[];
 extern s32 D_80052770[];
 extern s32 loadedObject;
 void *play_sound_at(s32, s32, u16);
-void func_80109A1C(void *);
+void stop_sound(void *);
 u32 randomNext(void);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void anglesToMatrix(f32 *, f32 *);
@@ -67,7 +67,7 @@ void func_8029617C(void)
     }
     else
     {
-      func_80109A1C(D_80036964->sound);
+      stop_sound(D_80036964->sound);
       D_80036964->sound = play_sound_at((s32) (&gCamera.origin), 0x7F, 0x1AD);
       D_80036964->phase++;
     }

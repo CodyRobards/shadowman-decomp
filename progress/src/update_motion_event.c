@@ -39,16 +39,16 @@ typedef struct {
     s32 sound;
 } MotionSound;
 
-extern MotionSound D_8002DC64[];
+extern MotionSound gMotionSounds[];
 extern s32 D_80052768;
 extern s32 gFrameTicks;
 extern f32 gFrameDelta;
 s32 playSound(s16, void *, s32);
 void *play_sound_at(void *, s32, s16);
-void func_80109A1C(void *);
+void stop_sound(void *);
 void func_8026E4CC(void *, s32);
 
-void func_8024D44C(MotionEvent *event)
+void update_motion_event(MotionEvent *event)
 {
     MotionActor *actor = event->actor;
     MotionState *motion = actor->motion;
@@ -65,12 +65,12 @@ void func_8024D44C(MotionEvent *event)
         } else {
             motion->fullVelocity = setup->velocity;
         }
-        for (i = 0; D_8002DC64[i].id != -1; i++) {
-            if (event->id == D_8002DC64[i].id) {
+        for (i = 0; gMotionSounds[i].id != -1; i++) {
+            if (event->id == gMotionSounds[i].id) {
                 break;
             }
         }
-        motion->soundId = D_8002DC64[i].id != -1 ? D_8002DC64[i].sound : 0;
+        motion->soundId = gMotionSounds[i].id != -1 ? gMotionSounds[i].sound : 0;
         motion->sound = NULL;
         if (actor->trigger == 1 || (actor->trigger == 0x7F && event->id == 0x173)) {
             motion->phase = 1;
@@ -128,7 +128,7 @@ void func_8024D44C(MotionEvent *event)
                 func_8026E4CC(actor, 0x7F);
             }
             if (motion->sound != NULL) {
-                func_80109A1C(motion->sound);
+                stop_sound(motion->sound);
             }
         }
         break;

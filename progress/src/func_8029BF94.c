@@ -31,7 +31,7 @@ extern s32 gAltViewActive;
 extern s16 D_216BDC[];
 
 void *play_sound_at(EmitterBF94 *, s32, s16);
-void func_80109A1C(void *);
+void stop_sound(void *);
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -83,7 +83,7 @@ modeZero:
             sounds = D_80036B10;
             sound = sounds[emitter->index];
             if (sound != NULL) {
-                func_80109A1C(sound);
+                stop_sound(sound);
                 sounds[emitter->index] = NULL;
             }
             state->activeByIndex[emitter->index] = 0;
@@ -134,7 +134,7 @@ modeOne:
     sounds = D_80036B10;
     sound = sounds[emitter->index];
     if (sound != NULL) {
-        func_80109A1C(sound);
+        stop_sound(sound);
         sounds[emitter->index] = NULL;
     }
     timer = emitter->timer;

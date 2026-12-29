@@ -34,7 +34,7 @@ typedef struct
 } LiftArg;
 s32 playSound(s32, Vec3f *, s32);
 s32 play_sound_at(Vec3f *, s32, s32);
-void func_80109A1C(s32);
+void stop_sound(s32);
 void func_80109A78(s32);
 void func_80295544(void);
 extern s32 D_8002D4A8;
@@ -120,7 +120,7 @@ void func_802528CC(LiftArg *arg0)
         st->state = 1;
         func_80295544();
         playSound(0x1B4, &obj->pos, 0);
-        func_80109A1C(st->handle);
+        stop_sound(st->handle);
       }
         break;
 

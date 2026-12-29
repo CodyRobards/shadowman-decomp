@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK memBlockFree(void *);                      /* extern */
-M2C_UNK func_80109A1C(s32);                         /* extern */
+M2C_UNK stop_sound(s32);                         /* extern */
 extern void *D_80036964;
 
 void func_802965A0(void) {
     if (D_80036964 != NULL) {
-        func_80109A1C(M2C_FIELD(D_80036964, s32 *, 0x200C));
+        stop_sound(M2C_FIELD(D_80036964, s32 *, 0x200C));
         memBlockFree(D_80036964);
         D_80036964 = NULL;
     }

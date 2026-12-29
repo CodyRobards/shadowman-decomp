@@ -1,4 +1,4 @@
-extern void func_80109A1C(s32);
+extern void stop_sound(s32);
 extern void set_slot_actor(s32, s32);
 extern void func_80268E6C(s32, s32);
 extern void func_8026B618(s32, s32);
@@ -12,12 +12,12 @@ extern s16 D_80075F58[];
 
 void unload_first_slot_actor(s16 arg0) {
     if (D_80075508 != 0) {
-        func_80109A1C(D_80075508);
+        stop_sound(D_80075508);
         D_80075508 = 0;
         func_802A6548(D_8007558C, 0x23);
     }
     if (D_80036B10 != 0) {
-        func_80109A1C(D_80036B10);
+        stop_sound(D_80036B10);
         D_80036B10 = 0;
     }
     func_8026B618(0, 0);

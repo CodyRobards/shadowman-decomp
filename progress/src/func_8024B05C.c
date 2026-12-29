@@ -1,6 +1,6 @@
 s32 playSound();
 s32 play_sound_at(void *, s32, s32);
-s32 func_80109A1C(s32);
+s32 stop_sound(s32);
 extern s32 D_8002DC40;
 extern void *D_8002E0A0;
 extern s32 D_80052770;
@@ -160,7 +160,7 @@ f32 __repair_phase_temp_ft0;
           temp_a0 = *((s32 *) (inline_fn(temp_s1) + 0x1C));
           if (temp_a0 != 0)
           {
-            func_80109A1C(temp_a0);
+            stop_sound(temp_a0);
           }
         }
       }
@@ -209,7 +209,7 @@ f32 __repair_phase_temp_ft0;
         temp_a0 = *((s32 *) (inline_fn(temp_s1) + 0x1C));
         if (temp_a0 != 0)
         {
-          func_80109A1C(temp_a0);
+          stop_sound(temp_a0);
         }
       }
     }

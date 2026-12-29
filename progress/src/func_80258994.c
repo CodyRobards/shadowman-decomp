@@ -28,7 +28,7 @@ typedef struct {
 } S80075510;
 
 s32 play_sound_at(void *, s32, s32);
-void func_80109A1C(s32);
+void stop_sound(s32);
 void build_matrix(void *, void *, void *);
 extern f32 gFrameDelta;
 extern S80075510 *D_80075510;
@@ -60,7 +60,7 @@ void func_80258994(Arg80258994 *arg0) {
         if (*(f32 *)0x203834 <= data->offset) {
             data->offset = *(f32 *)0x203834;
             data->state = 0;
-            func_80109A1C(data->sound);
+            stop_sound(data->sound);
         }
         D_80075510->unk16 = 2;
         obj->unk18 = data->base + data->offset;

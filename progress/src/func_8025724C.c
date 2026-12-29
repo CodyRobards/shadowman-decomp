@@ -60,7 +60,7 @@ extern Vec5724C D_800751C8, D_8007558C;
 
 s32 playSound(s16, s32, s32);
 s32 play_sound_at(Vec5724C *, s32, s32);
-void func_80109A1C(s32);
+void stop_sound(s32);
 void func_80257138(Node5724C *, s32);
 void func_802571C0(Node5724C *);
 void func_80263020(Vec5724C *, Vec5724C *, Vec5724C *);
@@ -285,7 +285,7 @@ set_destination:
                         state->phase = 2;
                         D_80075510->status = 2;
                     }
-                    func_80109A1C(state->sound);
+                    stop_sound(state->sound);
                     playSound(0x1BB, (s32)&obj->pos, 0);
                 }
                 state->partnerInstance->pos.z = obj->pos.z + state->partnerOffset;

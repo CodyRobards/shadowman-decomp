@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80109A1C(s32);                         /* extern */
+M2C_UNK stop_sound(s32);                         /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8026B618(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_802A6548(M2C_UNK *, M2C_UNK);          /* extern */
@@ -29,7 +29,7 @@ void func_802CE6D8(void) {
         if (D_8007DBC0 != 0) {
             __base_D_80075508 = &D_80075508;
             if ((*__base_D_80075508) != 0) {
-                func_80109A1C((*__base_D_80075508));
+                stop_sound((*__base_D_80075508));
                 (*__base_D_80075508) = 0;
             }
             func_802A6548(&D_8007558C, 0x23);

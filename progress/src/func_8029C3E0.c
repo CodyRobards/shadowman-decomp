@@ -1,4 +1,4 @@
-s32 func_80109A1C(s32);
+s32 stop_sound(s32);
 void func_80297254(void *);
 extern s32 D_80036B10[];
 extern u8 gEffectState[];
@@ -10,7 +10,7 @@ void func_8029C3E0(void *arg0) {
     if (*(f32 *)((u8 *)arg0 + 0x54) <= 0.0f) {
         temp_a0 = D_80036B10[*(u8 *)((u8 *)arg0 + 0x72)];
         if (temp_a0 != 0) {
-            func_80109A1C(temp_a0);
+            stop_sound(temp_a0);
             D_80036B10[*(u8 *)((u8 *)arg0 + 0x72)] = 0;
         }
         base = gEffectState;

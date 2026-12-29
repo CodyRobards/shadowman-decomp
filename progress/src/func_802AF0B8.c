@@ -40,7 +40,7 @@ struct Obj {
 };
 
 s32 play_sound_at(Vec3 *, s32, s32);
-void func_80109A1C(s32);
+void stop_sound(s32);
 f32 math_cos(f32);
 f32 math_sin(f32);
 f32 powf(f32, f32);
@@ -118,7 +118,7 @@ void func_802AF0B8(Obj *arg0) {
         break;
     case 1:
         if (arg0->handle != 0) {
-            func_80109A1C(arg0->handle);
+            stop_sound(arg0->handle);
             arg0->handle = 0;
             func_802A6508(arg0, 2);
         }

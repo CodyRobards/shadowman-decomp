@@ -74,7 +74,7 @@ void draw_mark_ribbon();
 s32 func_80268E6C();
 s32 play_sound_at();
 void func_8026B858();
-void func_80109A1C();
+void stop_sound();
 void func_8026413C();
 void func_8026B618();
 void func_802A6548();
@@ -228,7 +228,7 @@ void func_8026BA68(s32 arg0) {
             gEffectState.e[arg0].f70 += gEffectState.e[arg0].f6C * (gEffectState.unk14 * 0.5f);
         } else {
             if (D_80075500[arg0] != 0) {
-                func_80109A1C(D_80075500[arg0]);
+                stop_sound(D_80075500[arg0]);
                 D_80075500[arg0] = 0;
             }
             gEffectState.e[arg0].f6C -= gEffectState.e[arg0].f6C * 0.25f;

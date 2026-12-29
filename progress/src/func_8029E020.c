@@ -67,7 +67,7 @@ extern u16 gCameraMotionMode[];
 extern u8 *loadedObject;
 extern s32 D_8002C704;
 
-void func_80109A1C(s8 *);
+void stop_sound(s8 *);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
 void func_8025DCDC(u8, u8, u8, u8);
 void func_8025DD7C(void *, s32, s32, s32);
@@ -93,7 +93,7 @@ void func_8029E020(SpiritObject *obj) {
         if (!(gCameraMotionMode[0] & 4) &&
             delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < 6400.0f) {
             if (attachment != NULL && attachment->effect != NULL) {
-                func_80109A1C(attachment->effect);
+                stop_sound(attachment->effect);
             }
             if (func_80260888(obj) == 1) {
                 func_802A6548(obj, 0x30);

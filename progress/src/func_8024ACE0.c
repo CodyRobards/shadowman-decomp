@@ -36,7 +36,7 @@ typedef struct
 } Arg;
 s32 playSound(s32, Vec *, s32);
 s32 play_sound_at(Vec *, s32, s32);
-s32 func_80109A1C(s32);
+s32 stop_sound(s32);
 f32 func_802369D8(void *, Vec *);
 s32 func_80254770(Obj *, f32);
 extern s32 D_8002DC40;
@@ -101,7 +101,7 @@ void func_8024ACE0(Arg *a0)
       obj->pos = s->pos;
       if (a0->id == 0x164)
       {
-        func_80109A1C(s->snd);
+        stop_sound(s->snd);
         s->snd = 0;
       }
       break;
@@ -132,7 +132,7 @@ void func_8024ACE0(Arg *a0)
       }
       if (a0->id == 0x164)
       {
-        func_80109A1C(s->snd);
+        stop_sound(s->snd);
         s->snd = 0;
       }
     }

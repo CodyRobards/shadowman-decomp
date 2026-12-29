@@ -25,7 +25,7 @@ extern u8 D_800369F8[], D_80036A58[];
 extern s32 D_80052770[], gLevelId, loadedObject;
 
 void *play_sound_at(s32, s32, u16);
-void func_80109A1C(void *);
+void stop_sound(void *);
 u32 randomNext(void);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void anglesToMatrix(f32 *, f32 *);
@@ -68,7 +68,7 @@ void func_80295904(void) {
         if (D_80036960->scale < 0xA0) {
             D_80036960->scale += D_80052770[1];
         } else {
-            func_80109A1C(D_80036960->sound);
+            stop_sound(D_80036960->sound);
             D_80036960->sound = play_sound_at((s32)&gCamera.origin, 0x7F, 0x1AD);
             D_80036960->phase++;
         }

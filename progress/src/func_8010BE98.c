@@ -1,4 +1,4 @@
-s32 func_80109A1C(s32);
+s32 stop_sound(s32);
 s32 start_motion(s32, void *, s32, s32, s32, s32);
 extern s32 gBody;
 extern u16 D_8007AFB6;
@@ -21,7 +21,7 @@ s32 func_8010BE98(void *arg0, s32 arg1) {
             *(u16 *)((s8 *)temp_v1 + 0x1C) = (u16)(*(u16 *)((s8 *)temp_v1 + 0x1C) & 0xFFFD);
             temp_a0_2 = *(s32 *)((s8 *)gActor + 0x108);
             if (temp_a0_2 != 0) {
-                func_80109A1C(temp_a0_2);
+                stop_sound(temp_a0_2);
                 *(s32 *)((s8 *)gActor + 0x108) = 0;
             }
             *(s8 *)((s8 *)arg0 + 0x66) = 0;

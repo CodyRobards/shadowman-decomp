@@ -16,7 +16,7 @@ extern s32 D_80072C28;
 extern s32 D_8005276C;
 extern s32 D_80052770;
 s32 play_sound_at(void *, s32, s32);
-void func_80109A1C(s32);
+void stop_sound(s32);
 void func_8026E4CC(O2 *, s32);
 
 void func_8024EB78(A *arg0) {
@@ -46,7 +46,7 @@ void func_8024EB78(A *arg0) {
         if (r[1] < 0) {
             q->f1C = 0;
             r[0] = 2;
-            if (r[2] != 0) func_80109A1C(r[2]);
+            if (r[2] != 0) stop_sound(r[2]);
             r[2] = 0;
         }
         break;

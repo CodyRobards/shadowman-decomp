@@ -1,6 +1,6 @@
 s32 play_sound_at(void *, s32, s32);
 s32 playSound(s32, s32 *, s32, void *);
-s32 func_80109A1C(void);
+s32 stop_sound(void);
 extern s32 D_8007558C;
 
 typedef struct { s32 w0, w1, w2; } Words3;
@@ -51,7 +51,7 @@ void func_8025260C(void *arg0) {
             *(s32 *)temp_s0 = 1;
             temp_a0 = *(s32 *)(temp_s0 + 0x24);
             if (temp_a0 != 0) {
-                func_80109A1C();
+                stop_sound();
                 *(s32 *)(temp_s0 + 0x24) = 0;
             }
         } else {
@@ -62,7 +62,7 @@ void func_8025260C(void *arg0) {
                 *(s32 *)temp_s0 = 1;
                 temp_a0 = *(s32 *)(temp_s0 + 0x24);
                 if (temp_a0 != 0) {
-                    func_80109A1C();
+                    stop_sound();
                     *(s32 *)(temp_s0 + 0x24) = 0;
                 }
             }
