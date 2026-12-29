@@ -1,6 +1,6 @@
 /* adapted from similar verified C in _decodeChunk in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to func_80119FE4 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80119FE4 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to load_adpcm_chunk in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to load_adpcm_chunk in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -7900,7 +7900,7 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 static
-Acmd *func_80119FE4(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *load_adpcm_chunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 Acmd *alRaw16Pull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
@@ -7911,7 +7911,7 @@ alLoadParam(void *filter, s32 paramID, void *param);
 
 
 
-Acmd *func_80119FE4(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags)
+Acmd *load_adpcm_chunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags)
 
 {
 
