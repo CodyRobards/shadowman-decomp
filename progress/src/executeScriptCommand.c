@@ -5,7 +5,7 @@ typedef struct {
     f32 rot[3];
     u8 unk20[0xc];
     u8 next[1];
-} Command472C;
+} ScriptCommand;
 
 typedef struct {
     u8 pad00[0x10];
@@ -14,18 +14,18 @@ typedef struct {
     s32 unk54;
     u8 pad58[0x18];
     s16 unk70;
-} Actor472C;
+} ScriptActor;
 
 typedef struct {
-    Actor472C *actor;
+    ScriptActor *actor;
     s32 id;
     s32 status;
     s32 unk0c;
-} ActorSlot472C;
+} ScriptActorSlot;
 
-extern ActorSlot472C gActorSlots[];
-extern Actor472C *D_8007B0B8, *D_8007B1D0;
-extern Actor472C *D_8007C850, *D_8007C854, *D_8007C858;
+extern ScriptActorSlot gActorSlots[];
+extern ScriptActor *D_8007B0B8, *D_8007B1D0;
+extern ScriptActor *D_8007C850, *D_8007C854, *D_8007C858;
 extern u8 D_002C2B4C[], D_002D46A8[], D_002286E8[];
 extern u8 D_8004ADF8[];
 extern u8 *D_80052778;
@@ -39,12 +39,12 @@ extern s16 D_8004E050;
 extern s32 D_8007DC08;
 
 void func_802BFA9C(void);
-Actor472C *func_8029DEF4(void *, f32, s32);
+ScriptActor *func_8029DEF4(void *, f32, s32);
 void func_80260474(void);
 s32 func_8025FEA0(s32);
 void func_802601F4(s32);
 void func_802604A0(void);
-void func_8029E488(Actor472C *);
+void func_8029E488(ScriptActor *);
 void func_802470A0(s32, s32);
 void func_802A44F4(void);
 void func_8025BF10(void *);
@@ -74,7 +74,7 @@ s32 playSound(s16, s32, s32);
  * command's action (spawning or freeing actors, playing sounds, setting flags, triggering effects) and
  * returns a pointer to the next command in the stream.
  */
-void *executeScriptCommand(Command472C *cmd)
+void *executeScriptCommand(ScriptCommand *cmd)
 {
     u8 *obj;
     s32 *flags;
@@ -86,10 +86,10 @@ void *executeScriptCommand(Command472C *cmd)
         func_802BFA9C();
         return cmd->next;
     case 0: {
-        Actor472C *actor = func_8029DEF4(cmd->pos, 50.0f, 0);
+        ScriptActor *actor = func_8029DEF4(cmd->pos, 50.0f, 0);
         D_8007C850 = actor;
         actor->unk70 = -1;
-        playSound(0xaf, (s32)cmd->pos, 0);
+        playSound(0xaf, (s32)(uintptr_t)cmd->pos, 0);
         return cmd->next;
     }
     case 2:
@@ -104,7 +104,7 @@ void *executeScriptCommand(Command472C *cmd)
         func_802604A0();
         return cmd->next;
     case 4: {
-        Actor472C *actor = D_8007C850;
+        ScriptActor *actor = D_8007C850;
         actor->unk54 = 0;
         func_8029E488(actor);
         return cmd->next;
@@ -113,7 +113,7 @@ void *executeScriptCommand(Command472C *cmd)
         func_802470A0(8, 0);
         return cmd->next;
     case 6: {
-        Actor472C *actor = gActorSlots[0].actor;
+        ScriptActor *actor = gActorSlots[0].actor;
         actor->script = NULL;
         gActorSlots[0].actor = NULL;
         D_8007B1D0 = actor;
@@ -122,12 +122,12 @@ void *executeScriptCommand(Command472C *cmd)
         break;
     }
     case 7: {
-        Actor472C *actor = D_8007B1D0;
+        ScriptActor *actor = D_8007B1D0;
         D_8007B1D0 = NULL;
         D_8007C854 = actor;
         actor->script = D_002C2B4C;
         func_802A44F4();
-        playSound(-1, (s32)D_80045930[2], 0);
+        playSound(-1, (s32)(uintptr_t)D_80045930[2], 0);
         target = D_80045930[2];
         sound = 0xbd;
         goto play_sound;
@@ -150,14 +150,14 @@ void *executeScriptCommand(Command472C *cmd)
         sound = 0xb9;
         target = D_80045930[0x120 / 4];
     play_and_restore:
-        playSound(sound, (s32)target, 0);
+        playSound(sound, (s32)(uintptr_t)target, 0);
         func_8027006C();
         return cmd->next;
     case 14:
         func_802470A0(0x1d, 1);
         return cmd->next;
     case 15: {
-        Actor472C *actor = gActorSlots[1].actor;
+        ScriptActor *actor = gActorSlots[1].actor;
         D_8007B0B8 = actor;
         actor->script = NULL;
         gActorSlots[1].actor = NULL;
@@ -166,7 +166,7 @@ void *executeScriptCommand(Command472C *cmd)
         break;
     }
     case 16: {
-        Actor472C *actor = D_8007B0B8;
+        ScriptActor *actor = D_8007B0B8;
         D_8007B0B8 = NULL;
         D_8007C858 = actor;
         actor->script = D_002D46A8;
@@ -208,14 +208,14 @@ void *executeScriptCommand(Command472C *cmd)
         return cmd->next;
     case 25:
         func_802A486C(0);
-        playSound(0xb5, (s32)D_80045938, 1);
+        playSound(0xb5, (s32)(uintptr_t)D_80045938, 1);
         return cmd->next;
     case 26:
         func_802A486C(1);
         sound = 0xbb;
         target = D_80045938;
     play_sound:
-        playSound(sound, (s32)target, 0);
+        playSound(sound, (s32)(uintptr_t)target, 0);
         return cmd->next;
     case 27:
         func_802A486C(2);
@@ -230,7 +230,7 @@ void *executeScriptCommand(Command472C *cmd)
         func_802A4C98(2);
         return cmd->next;
     case 31:
-        func_80228ED0((s32)D_8004ADF8, 0x57);
+        func_80228ED0((s32)(uintptr_t)D_8004ADF8, 0x57);
         D_80045C50 = 0;
         D_8007DB7E = 1;
         break;
@@ -297,4 +297,3 @@ void *executeScriptCommand(Command472C *cmd)
     }
     return cmd->next;
 }
-
