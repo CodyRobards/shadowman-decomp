@@ -110499,14 +110499,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
-  "function": "update_motion_event",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jump table jtbl_203008 / D_00203008 (0x203008) is not in imported data, so the switch on motion->phase (cases 0-4) cannot be drafted or matched. The saved draft fails to compile (undeclared temp_f2_3 / var_f0_3, SN64 exit 33). Best saved candidate scores 1120 (9801cc96399d5f05f689) with the case bodies inlined from the best attempt. Next step: import the jump-table bytes for overlay 0x203008 from memory_regions.json and regenerate the draft, then re-measure the best attempt before any repairs.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796621553.6230133,
-  "score_before": 1120,
-  "score_after": 1120
- },
- {
   "function": "update_camera_motion",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to keep the claim from expiring idle. The saved draft does not compile (undeclared temp_f4_3 / temp_f9_2 in the machine draft; the candidate C in the brief has not been compiled by this agent). Next step: compile the saved candidate once to confirm its status, then fix the undeclared locals and re-measure.",
   "by": "claude-haiku-low-38",
@@ -110679,15 +110671,6 @@
   "score_after": 10475
  },
  {
-  "function": "update_motion_event",
-  "text": "Blocked: jump table at 0x203008 (D_00203008 in the candidate, jtbl_203008 in the assembly) is not in imported data, so the switch cannot link. Assembly: s2=*(arg0+8), s1=*(s2+0x6C), state=*(s1+0), cases 0..4 via table. Earlier duplicate jtbl_203008 declarations conflict; keep only one. The simplified rewrite used D_00203008 as an array, which the target does not use as a scan table, so do not reuse the scan loop without checking the assembly.\nSimplified switch rewrite with case bodies cut down (no table-scan sound lookup, no wrap-up block). Compiled once: score 13132, worse than saved best 1120 on 9801cc96399d5f05f689.\nFrame is -0x18 vs target -0x20; target saves s2, s1, ra and reads through s2=*(arg0+8). The simplified cases dropped about 95 instructions, so the switch body is the missing part, not registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796622495.6577265,
-  "score_before": 1120,
-  "score_after": 1120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
- },
- {
   "function": "update_camera_motion",
   "text": "Released without a better score after 1 compile (5627, 81.8%, same as saved best). First mismatch is stack layout: the target saves s6..s0 at 0x50..0x38 with ra at 0x54, and ours saves s0..s1 with ra at 0x50, so the live-local set is too small. Next step: add a live local that lasts across the first func_8023A0DC call so the callee-save set grows to s0..s6, then recheck frame size 0x58 before touching registers. The volatile-on-first warning means `&first` is passed as f32 *; check whether the target uses a non-volatile temp.",
   "by": "claude-haiku-low-38",
@@ -110853,14 +110836,6 @@
   "created_at": 1796623513.7445583,
   "score_before": 3345,
   "score_after": 3345
- },
- {
-  "function": "update_motion_event",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this pass. Carried-over blocker: the switch table jtbl_203008 / D_00203008 at 0x203008 is not in imported data, so the candidate cannot link or compile (undeclared temp_f2_3 / var_f0_3). Next step: confirm the table's extent with get_boundary_evidence, then declare it once in the shared header before drafting the cases.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623519.4301012,
-  "score_before": 1120,
-  "score_after": 1120
  },
  {
   "function": "update_camera_motion",
@@ -124083,15 +124058,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:02acdfee2ea7326e2a5a2285cd68e6ec10bb07d1ac1e3356f5825780fb46e586"
  },
  {
-  "function": "update_motion_event",
-  "text": "Best 1070 rev d1c2071b. Sound table is D_8002DC64 not D_00203008 (latter is switch jtbl). Renaming table to D_8002DC64 fixed scan operands (4->2 operand diffs, switch table remains) but score 1200: candidate computes &table in $a1, target keeps lui-hi in $a1, lw first id via %lo($a1), then $v1=addiu $a1,%lo (table), $a1=$v1 (sound), reload id into $v0 each iter, $t0=-1.\nrenamed sound table D_00203008 to D_8002DC64\n1200 vs best 1070; operand diffs down but scan regalloc ($a1 vs $v1 for &table) still off",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796883959.1545777,
-  "score_before": 1070,
-  "score_after": 1070,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
- },
- {
   "function": "func_80107E64",
   "text": "Best current 375 (rev d921d0a7bdd1fa6986da, stream split into stream_0/stream_4) vs rechecked saved 630. Remaining: 15 regalloc rows all s0/s1 swap in case 0 (index should be s0, &D_8004AE90 CSE s1, DA90 ptr later s0) + 2 operand rows for jump table lui/addiu (target jtbl_100588/D_00100588 vs candidate D_8004DA90). Greg table: index pseudo 305 (4 refs/16 live, pri 0.500) allocated after pseudo 288 (11 refs/58 live, 0.569) takes s0; needs >0.569 e.g. 5th ref or shorter live range. Tried: declaration reorders (no change), s16 index (1326 worse), per-arm indexCmd/indexQ split+join copy permutations (best 375 unchanged, coalesced), prove_chain no improvement in 29 children.\ncase_temporary_split stream->stream_0/stream_4 (630->375); declaration order and s16 index variants (no change / 1326); per-arm index split with join copy (375 unchanged)\nscore 375; remaining s0/s1 swap (greg: index pseudo 305 pri 0.500 after pseudo 288 pri 0.569) and jump-table lui operand rows",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -133696,15 +133662,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
  },
  {
-  "function": "update_motion_event",
-  "text": "Best verified 900 at revisions 7aa9d3c7f7b5cf91bae2 and f37948c530d1a46530f2 (same diff, different source); target 300 insns vs candidate 297. Move-on triggered after 5/4 compiles. Sound lookup table is D_8002DC64 (array of 8-byte {s32 id; s32 sound} entries, sentinel id==-1), NOT D_00203008 \u2014 D_00203008 is the switch jump table at 0x203008. The symbol fix improved 1190 -> 900. First remaining mismatch at row 37: target `lui $a1,%hi(D_8002DC64); lw $v1,%lo(D_8002DC64)($a1)` vs candidate `lui $v0; addiu $a1,$v0,%lo; lw $v1,%lo($v0)`. Target reloads the first entry id into $v0 and keeps -1 sentinel in $t0, using $v1 as base and $a1 as loop pointer; candidate CSEs the guard load into $v1 and materializes -1 in $v0 each iteration, with base in $t0. Forcing a reload with `*(volatile s32 *)D_8002DC64` broke regalloc elsewhere (score 1215, but jump-table case addresses aligned for first 3 entries). Structured do-while on the sound loop scored 940 and aligned the emitted jump-table data with ROM for 3 of 5 entries. Prototype mismatches remain: candidate declares func_80109918 third arg s16 / func_8026E4CC 2 args; selected definitions use u16 and 1 arg respectively. Matched twin func_8024D8FC shows the house style (switch, goto sound label, do-while, if/else wrapping). Jump-table linker diagnostic: candidate entries 0x8024d494/d5a0/d634/d6e0/d778 vs ROM d494/d5a4/d638/d6e8/d780 (last two ROM entries have 0x00 high byte \u2014 likely data-import quirk).\nD_00203008\u2192D_8002DC64 symbol; *(s32*) guard; *(volatile s32*) guard; structured do-while sound loop; branch_orientation/one_shot_scope/local repairs\nsymbol fix 1190\u2192900; volatile guard 1215; do-while 940; branch orientation 1120",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797494768.875078,
-  "score_before": 1070,
-  "score_after": 900,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
- },
- {
   "function": "func_802C5D04",
   "text": "Best 295 (99.4%), 518 insns, 59 FPR-only diffs cascading from row 100 (x into $f3 not $f1 in D_8002D420&4 branch). Saved best source rev 23249856a311b2c7a077. ~100 prior attempts/10 agents, best never below 295. Volatile casts on y/z in swingRotateYZ/swingRotatePoint are load-bearing; do not remove. Naming x-product temps regressed to 2580. Instruction structure/arithmetic correct; only FPR assignment differs.\nReordered x load after y/z; named px local for 0x2184D4; dropped volatile on y/z; try_local_repairs scratch_role_reuse/parameter_carriers/dead_copy_source\nAll three variants byte-identical (score 295, 0 diff rows changed); local repairs declined because volatile must stay. First diff row 100: lwc1 $f1 (target) vs $f3 (candidate) at 0x2184D4.",
   "by": "opencode-hy4-flash-15",
@@ -139578,14 +139535,6 @@
   "score_after": null
  },
  {
-  "function": "update_motion_event",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Machine draft fails: func_8024D44C.s line 18 is a `jr` through a jump table missing from the imported data. Same blocker as func_8024C7BC. Next step: add the jump table to memory_regions or the .s input, then redraft.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795544055.6430063,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_80240BC4",
   "text": "Verified frame correction u8 sp[72], score 11125 from 11127, exact target stack allocation/deallocation. Narrowing arg1 to u16 worsened score to 11135. Integer address locals temp_s2,var_s1 required for compilation. Target scans 0x12-byte records and calls func_80241120. Broad differences remain; implicit fabsf warning.",
   "by": "codex-gpt-6-luna-low-1",
@@ -142654,14 +142603,6 @@
   "score_after": 7551
  },
  {
-  "function": "update_motion_event",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Blocked by a jump table (jtbl_203008 at 0x203008) missing from the imported game data, so the switch on the 5-entry table at arg +0x6C cannot be drafted. Same blocker as func_8024C7BC. Next step: add the table bytes to memory_regions (or the .s input), then redraft and compile the switch cases.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795874333.5131514,
-  "score_before": 24580,
-  "score_after": 24580
- },
- {
   "function": "func_80247A20",
   "text": "Compiled once after declaring the globals (score 27316; saved best 27286, so no gain). The candidate is still a stub: 27 of 299 target instructions. The target has a 0x48 frame with s0/ra saved at 0x40/0x44, and about 27 `addu` plus 26 `sll $v1,1` and 15 `add.s`/`swc1 0x18($sp)`, so the body is a large float loop that the candidate lacks. Target begins `lw $t6,8($s0)`, `lw $a0,0x64($t6)`, `lhu $v0,0x30($a0)` and has `beqz` and `lui/lwc1 D_80074BC0` after the first call. Next step: rebuild the missing loops from the assembly (start with the float loop using D_80074BC0 and the `sll 1` indexing into D_80072D18) before tuning registers. Not matched; needs a full redraft.",
   "by": "claude-haiku-low-8",
@@ -144543,15 +144484,6 @@
   "score_after": 30233
  },
  {
-  "function": "update_motion_event",
-  "text": "Blocked: the switch dispatch (`lw $v1,(state)`, `sltiu $v0,$v1,5`, `jr` through jtbl_203008 at 0x203008) needs the jump-table bytes, which are not in the imported data. Compiled a tail-only stub (revision 86c0c437e878527aa412): score 28340, 19 of 300 insns, so it is not a real match. Next step: import the table at 0x203008 (report_data_region or memory_regions), redraft, then compile the switch cases in ROM layout order.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795959873.7748244,
-  "score_before": 24630,
-  "score_after": 24630,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
- },
- {
   "function": "func_8011A334",
   "text": "Compiled the m2c draft with its undeclared D_ names fixed and casts rewritten as plain pointer derefs: score 12017 (53.2%), worse than the saved best 11612. Remaining diff: frame is 0x50 vs target 0x58, callee-saved registers are assigned in a different order, and the target has `move $t2,$a0`, `move $t1,$a1`, `move $t0,$a3`, and six `sh $zero,($t0)` that the draft lacks. Next step: start from the saved best (revision 58b7e3d09e15), grow the frame to 0x58 by keeping an extra local live across the func_8011A160 calls, then fix the s-register order.",
   "by": "claude-haiku-low-9",
@@ -146090,14 +146022,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
  },
  {
-  "function": "update_motion_event",
-  "text": "Target assembly has complete 330-instruction body and five case blocks, but dispatch table jtbl_203008 at 0x203008 is absent from imported data. Cases at code offsets after jr/nop begin: 0xD4B0 neg/copy velocity plus common initialization; 0xD5B8 state 2 and timer effects; 0xD620 state 3/rotation-like easing; 0xD6D8 state 4 and callback; 0xD770 reverse timer easing; default at 0xD824 wraps three coordinates using constants 0x203024/28/2C. Best current draft has invalid return type/body and only 62/300 instructions in prior notes. Prior agents independently reported same missing jump table; recommend importing bytes for 5 entries, then fresh redraft. This function is likely C-decompilable once table is supplied; no no-C verdict.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796198911.1329122,
-  "score_before": 24280,
-  "score_after": 24280
- },
- {
   "function": "func_80292884",
   "text": "Rechecked saved candidate rev aaed862c91f9db5dabab: score 300, unchanged. Only residual is the assembler divu divide-guard (bnez $v1 / nop / break 7) that the target has and our C does not emit. Source edits tried previously did not clear it. Next step: only if the divide-guard setting is known to differ, test a different compiler profile via compiler_experiments; otherwise leave as-is.",
   "by": "claude-haiku-low-38",
@@ -146644,14 +146568,6 @@
   "created_at": 1796230984.142713,
   "score_before": 10509,
   "score_after": 10509
- },
- {
-  "function": "update_motion_event",
-  "text": "compile_and_diff on revision 0877ebbae5cf9ff1cc07 attempted compilation and failed: duplicate conflicting jtbl_203008 declarations (local draft plus context v94), and bogus pointer return from truncated table handling. Baseline still omits 238/300 instructions because the table is absent from imported data. Assembly evidence: s2=*(arg0+8), s1=*(s2+0x6C), state=*(s1+0), switch 0..4 via jtbl_203008. First target case checks s2+0x7C then copies/negates 3 floats. Restore/import table data and regenerate full candidate.\ncompile_and_diff\nAdded a shared jump table declaration, then compiled the old truncated draft; it failed on conflicting declarations and pointer-return typing.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796231006.2635381,
-  "score_before": 24280,
-  "score_after": 24280
  },
  {
   "function": "func_802234F4",
@@ -151349,15 +151265,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
  },
  {
-  "function": "update_motion_event",
-  "text": "Blocked on jump table jtbl_203008: target dispatches via lui/addiu/sll 2/lw/jr, but the table is not in imported data, so switch cases cannot be reproduced. Saved candidate is a 19-of-300 stub. Next agent should import the table before drafting the full body.\nCompiled the saved stub. Measured 19 of 300 target instructions; 286 differing rows; no new body written.\nScore 28185 (unchanged). The target begins with a 0x20 frame and a switch on a field at 0x6C of the object, dispatching through jtbl_203008.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796433244.8710098,
-  "score_before": 28185,
-  "score_after": 28185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
- },
- {
   "function": "func_802DDBC0",
   "text": "Tried a clean structured rewrite (early-return guard chain plus the func_80114D60 call into sp[0x18]). Scored 22515, worse than the saved best 9050, because it emits only 55 of 269 target instructions. The loop/switch body (func_802DE974 calls, the 8-word block loop around sp13A/sp138, and the func_80115120/func_80114D60 per-block calls) is missing entirely. Target prologue saves s0-s7/fp/ra with frame 0x168, which the stub does not reproduce (it uses 0x188). Next step: start from the saved best (saved_best revision) and rebuild the loop bodies from the assembly at lines 52-120 before touching register allocation.",
   "by": "claude-haiku-low-38",
@@ -152117,15 +152024,6 @@
   "score_before": 27538,
   "score_after": 3035,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5717b0654e85fe2982c7d13b02e3a92d9c1d0164b7a80cb3bfbe56974cd0684c"
- },
- {
-  "function": "update_motion_event",
-  "text": "Best 1250 (299/300), revision 6fa7422cbe01b19c0ce3. Reconstructed state cases 0\u20134 from state assignments and neighbouring func_8024D8FC. Jump dispatch now emits a 20-byte compiler table. Judge displays D_8002DC64 on its HI/LO, while target uses 0x203008. Verify ROM table data/relocation independently once .text aligns. Original table scan discrepancies remain: target reloads the first ID inside the nonempty guard (lw v0,0(a1)) and keeps -1 in t0, while the candidate propagates the guard's first ID and duplicates a -1 literal. Distinct direct global use inside both tick-loop conditions caused reloading each iteration (score 3740 combined); block-local tick captures and wrap locals improved to 1250. Next step: use a pointer postincrement at the scan label with explicit entryId reload (move from table into scan cursor before the label, reload at label, increment in the equality test), then adjust only the loop boundary if GCC still CSEs the setup load.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796530900.8473032,
-  "score_before": 28185,
-  "score_after": 1250,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
  },
  {
   "function": "func_80240BC4",
@@ -162523,5 +162421,107 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a5086027f0274bcd9c5b1df95fb14e132d774bf86d90c92adbc91488ec15ef67"
+ },
+ {
+  "function": "update_motion_event",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked: the jump table jtbl_203008 / D_00203008 (0x203008) is not in imported data, so the switch on motion->phase (cases 0-4) cannot be drafted or matched. The saved draft fails to compile (undeclared temp_f2_3 / var_f0_3, SN64 exit 33). Best saved candidate scores 1120 (9801cc96399d5f05f689) with the case bodies inlined from the best attempt. Next step: import the jump-table bytes for overlay 0x203008 from memory_regions.json and regenerate the draft, then re-measure the best attempt before any repairs.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796621553.6230133,
+  "score_before": 1120,
+  "score_after": 1120
+ },
+ {
+  "function": "update_motion_event",
+  "text": "Blocked: jump table at 0x203008 (D_00203008 in the candidate, jtbl_203008 in the assembly) is not in imported data, so the switch cannot link. Assembly: s2=*(arg0+8), s1=*(s2+0x6C), state=*(s1+0), cases 0..4 via table. Earlier duplicate jtbl_203008 declarations conflict; keep only one. The simplified rewrite used D_00203008 as an array, which the target does not use as a scan table, so do not reuse the scan loop without checking the assembly.\nSimplified switch rewrite with case bodies cut down (no table-scan sound lookup, no wrap-up block). Compiled once: score 13132, worse than saved best 1120 on 9801cc96399d5f05f689.\nFrame is -0x18 vs target -0x20; target saves s2, s1, ra and reads through s2=*(arg0+8). The simplified cases dropped about 95 instructions, so the switch body is the missing part, not registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796622495.6577265,
+  "score_before": 1120,
+  "score_after": 1120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
+ },
+ {
+  "function": "update_motion_event",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this pass. Carried-over blocker: the switch table jtbl_203008 / D_00203008 at 0x203008 is not in imported data, so the candidate cannot link or compile (undeclared temp_f2_3 / var_f0_3). Next step: confirm the table's extent with get_boundary_evidence, then declare it once in the shared header before drafting the cases.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623519.4301012,
+  "score_before": 1120,
+  "score_after": 1120
+ },
+ {
+  "function": "update_motion_event",
+  "text": "Best 1070 rev d1c2071b. Sound table is D_8002DC64 not D_00203008 (latter is switch jtbl). Renaming table to D_8002DC64 fixed scan operands (4->2 operand diffs, switch table remains) but score 1200: candidate computes &table in $a1, target keeps lui-hi in $a1, lw first id via %lo($a1), then $v1=addiu $a1,%lo (table), $a1=$v1 (sound), reload id into $v0 each iter, $t0=-1.\nrenamed sound table D_00203008 to D_8002DC64\n1200 vs best 1070; operand diffs down but scan regalloc ($a1 vs $v1 for &table) still off",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796883959.1545777,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
+ },
+ {
+  "function": "update_motion_event",
+  "text": "Best verified 900 at revisions 7aa9d3c7f7b5cf91bae2 and f37948c530d1a46530f2 (same diff, different source); target 300 insns vs candidate 297. Move-on triggered after 5/4 compiles. Sound lookup table is D_8002DC64 (array of 8-byte {s32 id; s32 sound} entries, sentinel id==-1), NOT D_00203008 \u2014 D_00203008 is the switch jump table at 0x203008. The symbol fix improved 1190 -> 900. First remaining mismatch at row 37: target `lui $a1,%hi(D_8002DC64); lw $v1,%lo(D_8002DC64)($a1)` vs candidate `lui $v0; addiu $a1,$v0,%lo; lw $v1,%lo($v0)`. Target reloads the first entry id into $v0 and keeps -1 sentinel in $t0, using $v1 as base and $a1 as loop pointer; candidate CSEs the guard load into $v1 and materializes -1 in $v0 each iteration, with base in $t0. Forcing a reload with `*(volatile s32 *)D_8002DC64` broke regalloc elsewhere (score 1215, but jump-table case addresses aligned for first 3 entries). Structured do-while on the sound loop scored 940 and aligned the emitted jump-table data with ROM for 3 of 5 entries. Prototype mismatches remain: candidate declares func_80109918 third arg s16 / func_8026E4CC 2 args; selected definitions use u16 and 1 arg respectively. Matched twin func_8024D8FC shows the house style (switch, goto sound label, do-while, if/else wrapping). Jump-table linker diagnostic: candidate entries 0x8024d494/d5a0/d634/d6e0/d778 vs ROM d494/d5a4/d638/d6e8/d780 (last two ROM entries have 0x00 high byte \u2014 likely data-import quirk).\nD_00203008\u2192D_8002DC64 symbol; *(s32*) guard; *(volatile s32*) guard; structured do-while sound loop; branch_orientation/one_shot_scope/local repairs\nsymbol fix 1190\u2192900; volatile guard 1215; do-while 940; branch orientation 1120",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797494768.875078,
+  "score_before": 1070,
+  "score_after": 900,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
+ },
+ {
+  "function": "update_motion_event",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Machine draft fails: func_8024D44C.s line 18 is a `jr` through a jump table missing from the imported data. Same blocker as func_8024C7BC. Next step: add the jump table to memory_regions or the .s input, then redraft.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795544055.6430063,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "update_motion_event",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Blocked by a jump table (jtbl_203008 at 0x203008) missing from the imported game data, so the switch on the 5-entry table at arg +0x6C cannot be drafted. Same blocker as func_8024C7BC. Next step: add the table bytes to memory_regions (or the .s input), then redraft and compile the switch cases.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795874333.5131514,
+  "score_before": 24580,
+  "score_after": 24580
+ },
+ {
+  "function": "update_motion_event",
+  "text": "Blocked: the switch dispatch (`lw $v1,(state)`, `sltiu $v0,$v1,5`, `jr` through jtbl_203008 at 0x203008) needs the jump-table bytes, which are not in the imported data. Compiled a tail-only stub (revision 86c0c437e878527aa412): score 28340, 19 of 300 insns, so it is not a real match. Next step: import the table at 0x203008 (report_data_region or memory_regions), redraft, then compile the switch cases in ROM layout order.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795959873.7748244,
+  "score_before": 24630,
+  "score_after": 24630,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
+ },
+ {
+  "function": "update_motion_event",
+  "text": "Target assembly has complete 330-instruction body and five case blocks, but dispatch table jtbl_203008 at 0x203008 is absent from imported data. Cases at code offsets after jr/nop begin: 0xD4B0 neg/copy velocity plus common initialization; 0xD5B8 state 2 and timer effects; 0xD620 state 3/rotation-like easing; 0xD6D8 state 4 and callback; 0xD770 reverse timer easing; default at 0xD824 wraps three coordinates using constants 0x203024/28/2C. Best current draft has invalid return type/body and only 62/300 instructions in prior notes. Prior agents independently reported same missing jump table; recommend importing bytes for 5 entries, then fresh redraft. This function is likely C-decompilable once table is supplied; no no-C verdict.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796198911.1329122,
+  "score_before": 24280,
+  "score_after": 24280
+ },
+ {
+  "function": "update_motion_event",
+  "text": "compile_and_diff on revision 0877ebbae5cf9ff1cc07 attempted compilation and failed: duplicate conflicting jtbl_203008 declarations (local draft plus context v94), and bogus pointer return from truncated table handling. Baseline still omits 238/300 instructions because the table is absent from imported data. Assembly evidence: s2=*(arg0+8), s1=*(s2+0x6C), state=*(s1+0), switch 0..4 via jtbl_203008. First target case checks s2+0x7C then copies/negates 3 floats. Restore/import table data and regenerate full candidate.\ncompile_and_diff\nAdded a shared jump table declaration, then compiled the old truncated draft; it failed on conflicting declarations and pointer-return typing.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796231006.2635381,
+  "score_before": 24280,
+  "score_after": 24280
+ },
+ {
+  "function": "update_motion_event",
+  "text": "Blocked on jump table jtbl_203008: target dispatches via lui/addiu/sll 2/lw/jr, but the table is not in imported data, so switch cases cannot be reproduced. Saved candidate is a 19-of-300 stub. Next agent should import the table before drafting the full body.\nCompiled the saved stub. Measured 19 of 300 target instructions; 286 differing rows; no new body written.\nScore 28185 (unchanged). The target begins with a 0x20 frame and a switch on a field at 0x6C of the object, dispatching through jtbl_203008.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796433244.8710098,
+  "score_before": 28185,
+  "score_after": 28185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
+ },
+ {
+  "function": "update_motion_event",
+  "text": "Best 1250 (299/300), revision 6fa7422cbe01b19c0ce3. Reconstructed state cases 0\u20134 from state assignments and neighbouring func_8024D8FC. Jump dispatch now emits a 20-byte compiler table. Judge displays D_8002DC64 on its HI/LO, while target uses 0x203008. Verify ROM table data/relocation independently once .text aligns. Original table scan discrepancies remain: target reloads the first ID inside the nonempty guard (lw v0,0(a1)) and keeps -1 in t0, while the candidate propagates the guard's first ID and duplicates a -1 literal. Distinct direct global use inside both tick-loop conditions caused reloading each iteration (score 3740 combined); block-local tick captures and wrap locals improved to 1250. Next step: use a pointer postincrement at the scan label with explicit entryId reload (move from table into scan cursor before the label, reload at label, increment in the equality test), then adjust only the loop boundary if GCC still CSEs the setup load.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796530900.8473032,
+  "score_before": 28185,
+  "score_after": 1250,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
  }
 ]
