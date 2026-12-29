@@ -32,7 +32,7 @@ static inline void mul(EffectVec *out, EffectVec *in, f32 *matrix) {
  */
 void spawn_particle_burst(void) {
     s32 index;
-    EffectVec point;
+    EffectVec pos;
     f32 matrix[12];
 
     if (gBurstEffect == NULL) {
@@ -73,20 +73,20 @@ void spawn_particle_burst(void) {
                 gBurstEffect->velocity[index].x -= gBurstEffect->velocity[index].x / (f32)((s32)randomNext() % 32 + 48);
                 gBurstEffect->velocity[index].y -= gBurstEffect->velocity[index].y / (f32)((s32)randomNext() % 32 + 48);
                 gBurstEffect->velocity[index].z -= gBurstEffect->velocity[index].z / (f32)((s32)randomNext() % 32 + 48);
-                point = gBurstEffect->velocity[index];
+                pos = gBurstEffect->velocity[index];
                 anglesToMatrix(&gBurstEffect->rotation[index].x, matrix);
                 gBurstEffect->rotation[index].x += 4.0f;
                 gBurstEffect->rotation[index].y += 16.0f;
                 gBurstEffect->rotation[index].z += 8.0f;
-                point.x *= (f32)gBurstEffect->age;
-                point.y *= (f32)gBurstEffect->age;
-                point.z *= (f32)gBurstEffect->age;
-                mul(&point, &point, matrix);
-                point.x += gCamera.pos.x;
-                point.y += gCamera.pos.y + 48.0f;
-                point.z += gCamera.pos.z;
+                pos.x *= (f32)gBurstEffect->age;
+                pos.y *= (f32)gBurstEffect->age;
+                pos.z *= (f32)gBurstEffect->age;
+                mul(&pos, &pos, matrix);
+                pos.x += gCamera.pos.x;
+                pos.y += gCamera.pos.y + 48.0f;
+                pos.z += gCamera.pos.z;
                 if (loadedObject != 0) {
-                    spawnSprite(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
+                    spawnSprite(pos.x, pos.y, pos.z, 8.0f, 8.0f, 1.0f,
                                   gBurstColor[0], gBurstColor[1], gBurstColor[2], gBurstColor[3],
                                   loadedObject);
                 }
