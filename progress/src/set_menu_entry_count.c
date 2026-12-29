@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_80030630;
 
-void set_menu_entry_count(s32 arg0, s16 arg1) {
+void func_8025F12C(s32 arg0, s16 arg1) {
     M2C_UNK *var_v1;
     s32 var_a2;
 
