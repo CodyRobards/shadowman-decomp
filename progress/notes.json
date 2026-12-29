@@ -162011,87 +162011,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:0b27e9a49641fb68739515bd6474b6598d86144c20b72fae357512bdb1f4d89e:ede09f31fe5f343ec1ba4e0201f7d7763d8a80ad2bcf2a3ff6fed8464b44b785"
  },
  {
-  "function": "set_hud_alpha",
-  "text": "Best 1115 (72.1%) at rev c40fb1904b0b8a299146: struct base as s8 *p = D_80075AA8 with *(s32*)(p+off) stores matched the stores. Remaining: the table index math. Target does x*13*4 via shifts; ours emits sllv and hoists differently; the lui of D_00209890 is placed late. Tried the explicit shift/add index (no change).\nexplicit shift/add form for D_80074BB0*0x34\nno score change; still sllv",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795489708.2498243,
-  "score_before": 3465,
-  "score_after": 1115,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
-  "function": "set_hud_alpha",
-  "text": "Current-input baseline verified at 1115 (72.1%), preserving all stores and call. One compile of saved candidate rechecked the same. Remaining divergence is the table-index calculation: target loads D_00209890 base into a0, loads D_80074BB0 into v1, computes index via shift/add (sll v0,v1,1 etc.) and lh 8(v0); candidate uses multiplier expression leading to sllv and direct %lo(D_00209898) addressing. Prior explicit shift/add reportedly no change; const-walked pointer same output. No improvement this claim; move on.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561802.0228693,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
-  "function": "set_hud_alpha",
-  "text": "Tried an s32 idx = D_80074BB0 * 52 temporary (rev 079a9dd9ff31d9e763f5): no change, still 1115. Remaining diff: target uses lui/addiu of D_00209890 then sll v0,v1,1 and lh 8(v0) (a halfword table at base+idx+8 with idx scaled by 26 in halfwords, i.e. 13*4 bytes); candidate emits sllv and lh %lo(D_00209898). Next step: write the index as an explicit s16 pointer table, e.g. ((s16 *)D_00209890)[...] or a struct-array stride of 0x34 with a 2-byte field at offset 8, and try to force the address of D_00209890 to be computed into a0 before the load.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795577210.7876697,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
-  "function": "set_hud_alpha",
-  "text": "Current baseline verified 1115. Tried equivalent stride `(index*13)*4`, scored 1960; restoring conventional `D_00209890 + index*52 + 8` gets 1115. Another cast to s8* with explicit 52 had no effect. Existing history also says s32 idx=index*52 temporary unchanged. Residual target loads base D_00209890 and index D_80074BB0 separately, computes index as `sll v0,v1,1; addu v0,v0,v1; sll v0,v0,2` then adds base; current compiler folds/multiplies into symbol displacement. Next step: try a struct field representation of table elements (stride 0x34) or alias index into a local struct to force base+scaled index rather than direct absolute-symbol relocation.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795584430.6887286,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
-  "function": "set_hud_alpha",
-  "text": "Saved score 1115. Baseline compile ties. Mismatch is indexed table load: target computes D_209890 + 0x34*D_80074BB0 and loads s16 at +8; C byte pointer expression folded into wrong symbol D_00209898 and variable shift. Next experiment: express table as s16 array and index with D_80074BB0 * 26 + 4, then load element, preserving +8 byte offset equivalence and encouraging multiply-by-52 sequence.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795662834.4652557,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
-  "function": "set_hud_alpha",
-  "text": "Best so far 925 (not matched). Best source: indexing the s16 table as `D_00209890[D_80074BB0 * 26 + 4]`. Target still differs at the table base: it computes `addiu $a0,$a0,%lo(D_00209890)` early and then indexes with `sll/addu` on the loaded index. Our version folds the base into `lh %lo(D_00209898)`. Tried `s8 *tbl = (s8*)D_00209890; *(s16*)(tbl + D_80074BB0*52 + 8)` -> 1115. Next step: write the base as a separate local `s8 *tbl = (s8 *)D_00209890;` and index with `tbl + idx*52` where idx is a local copy loaded before the stores, so the lui/addiu of the base is scheduled before the indexed load.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795664517.9474223,
-  "score_before": 1115,
-  "score_after": 925,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
-  "function": "set_hud_alpha",
-  "text": "Still 925 (not matched). Tried this session: (a) s16 array index D_00209890[idx*26+4] with idx copied to a local (no change); (b) s16 *tbl = D_00209890 local base with tbl[idx*26+4] (no change, 925 again). Target loads D_00209890 into $a0 with addiu %lo early, then sll/addu chain on D_80074BB0 (3v<<2+v<<2+v = 52*v), lh at +8, and andi $a0 before the call. Ours folds the base into lh %lo(D_00209898). Next step: write the base as an explicit pointer local assigned before the lw of D_80074BB0 (e.g. s8 *base = (s8 *)D_00209890 + 8 with base indexed by idx*52), and check whether the andi on arg0 must come after the table load.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795665493.8495705,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
-  "function": "set_hud_alpha",
-  "text": "Not matched; best stays 925. Tried this session: (a) candidate f8f69d... unchanged = 925; (b) hoisting `tbl = D_00209890` and `i = D_80074BB0` into locals, indexing `tbl[i*26+4]` = still 925 (no effect). The target differs at the table base: it loads `lui $a0,%hi(D_00209890)` + `addiu %lo` before the index load from D_80074BB0, while ours folds the base into `lh %lo(D_00209898)`. Also the target's andi comes before the 0xB4 store. Next step: try the andi on the call argument as a separate temp (`s32 v = tbl[...] & 0xFF;` ordering) or spell the D_00209890 base as `(s8*)D_00209890 + 8` with index*52 to force the addiu-first layout.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795672822.5168045,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
-  "function": "set_hud_alpha",
-  "text": "Current saved best rechecked 925. Target builds D_00209890 base before reading index D_80074BB0, computes index*26 and loads halfword at +8; candidate expression references D_00209890[index*26+4], producing direct load at D_00209898 and different order. Tested unchanged candidate and tbl/index locals in earlier attempts; no effect. Tried address/declaration repairs this claim, all score 925 unchanged. No match.\nunchanged candidate; table/index locals; local address temp/declaration repairs; all 925\ntarget explicitly forms D_00209890 base then index*26 and lh +8; candidate folds to direct D_00209898",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795676050.111912,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
- },
- {
   "function": "reset_actor_tracking",
   "text": "Best saved at score 2915/revision 5bd4595f6c4f78983581; selected after experiments. Corrected func_8023A0DC to matched f32,f32,f32,void*,void* signature improved score 3173\u21922963; signed 64-bit reciprocal-multiply expression variant then scored 2915 and is saved best. func_8023B714 matched void signature change and D_8006A4FC extern type change yielded no instruction diff; do not treat as proven repairs. Another reciprocal expression form scored worse 3075. Local repair variants were equal/worse. Remaining mismatch is major frame/control/call setup: target frame 0x60 vs candidate 0x68, target uses mult/mfhi versus candidate arithmetic expansion, plus argument/register ordering and later call signatures. No exact match; handoff should focus on full assembly around reciprocal divide and argument production. Claim objective partly addressed through signature evidence, but unresolved structure warrants release.",
   "by": "codex-gpt-6-luna-low-4",
@@ -162528,5 +162447,86 @@
   "created_at": 1796781137.3037302,
   "score_before": 900,
   "score_after": 900
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Best 1115 (72.1%) at rev c40fb1904b0b8a299146: struct base as s8 *p = D_80075AA8 with *(s32*)(p+off) stores matched the stores. Remaining: the table index math. Target does x*13*4 via shifts; ours emits sllv and hoists differently; the lui of D_00209890 is placed late. Tried the explicit shift/add index (no change).\nexplicit shift/add form for D_80074BB0*0x34\nno score change; still sllv",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795489708.2498243,
+  "score_before": 3465,
+  "score_after": 1115,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Current-input baseline verified at 1115 (72.1%), preserving all stores and call. One compile of saved candidate rechecked the same. Remaining divergence is the table-index calculation: target loads D_00209890 base into a0, loads D_80074BB0 into v1, computes index via shift/add (sll v0,v1,1 etc.) and lh 8(v0); candidate uses multiplier expression leading to sllv and direct %lo(D_00209898) addressing. Prior explicit shift/add reportedly no change; const-walked pointer same output. No improvement this claim; move on.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561802.0228693,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Tried an s32 idx = D_80074BB0 * 52 temporary (rev 079a9dd9ff31d9e763f5): no change, still 1115. Remaining diff: target uses lui/addiu of D_00209890 then sll v0,v1,1 and lh 8(v0) (a halfword table at base+idx+8 with idx scaled by 26 in halfwords, i.e. 13*4 bytes); candidate emits sllv and lh %lo(D_00209898). Next step: write the index as an explicit s16 pointer table, e.g. ((s16 *)D_00209890)[...] or a struct-array stride of 0x34 with a 2-byte field at offset 8, and try to force the address of D_00209890 to be computed into a0 before the load.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795577210.7876697,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Current baseline verified 1115. Tried equivalent stride `(index*13)*4`, scored 1960; restoring conventional `D_00209890 + index*52 + 8` gets 1115. Another cast to s8* with explicit 52 had no effect. Existing history also says s32 idx=index*52 temporary unchanged. Residual target loads base D_00209890 and index D_80074BB0 separately, computes index as `sll v0,v1,1; addu v0,v0,v1; sll v0,v0,2` then adds base; current compiler folds/multiplies into symbol displacement. Next step: try a struct field representation of table elements (stride 0x34) or alias index into a local struct to force base+scaled index rather than direct absolute-symbol relocation.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795584430.6887286,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Saved score 1115. Baseline compile ties. Mismatch is indexed table load: target computes D_209890 + 0x34*D_80074BB0 and loads s16 at +8; C byte pointer expression folded into wrong symbol D_00209898 and variable shift. Next experiment: express table as s16 array and index with D_80074BB0 * 26 + 4, then load element, preserving +8 byte offset equivalence and encouraging multiply-by-52 sequence.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795662834.4652557,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Best so far 925 (not matched). Best source: indexing the s16 table as `D_00209890[D_80074BB0 * 26 + 4]`. Target still differs at the table base: it computes `addiu $a0,$a0,%lo(D_00209890)` early and then indexes with `sll/addu` on the loaded index. Our version folds the base into `lh %lo(D_00209898)`. Tried `s8 *tbl = (s8*)D_00209890; *(s16*)(tbl + D_80074BB0*52 + 8)` -> 1115. Next step: write the base as a separate local `s8 *tbl = (s8 *)D_00209890;` and index with `tbl + idx*52` where idx is a local copy loaded before the stores, so the lui/addiu of the base is scheduled before the indexed load.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795664517.9474223,
+  "score_before": 1115,
+  "score_after": 925,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Still 925 (not matched). Tried this session: (a) s16 array index D_00209890[idx*26+4] with idx copied to a local (no change); (b) s16 *tbl = D_00209890 local base with tbl[idx*26+4] (no change, 925 again). Target loads D_00209890 into $a0 with addiu %lo early, then sll/addu chain on D_80074BB0 (3v<<2+v<<2+v = 52*v), lh at +8, and andi $a0 before the call. Ours folds the base into lh %lo(D_00209898). Next step: write the base as an explicit pointer local assigned before the lw of D_80074BB0 (e.g. s8 *base = (s8 *)D_00209890 + 8 with base indexed by idx*52), and check whether the andi on arg0 must come after the table load.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795665493.8495705,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Not matched; best stays 925. Tried this session: (a) candidate f8f69d... unchanged = 925; (b) hoisting `tbl = D_00209890` and `i = D_80074BB0` into locals, indexing `tbl[i*26+4]` = still 925 (no effect). The target differs at the table base: it loads `lui $a0,%hi(D_00209890)` + `addiu %lo` before the index load from D_80074BB0, while ours folds the base into `lh %lo(D_00209898)`. Also the target's andi comes before the 0xB4 store. Next step: try the andi on the call argument as a separate temp (`s32 v = tbl[...] & 0xFF;` ordering) or spell the D_00209890 base as `(s8*)D_00209890 + 8` with index*52 to force the addiu-first layout.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795672822.5168045,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "set_hud_alpha",
+  "text": "Current saved best rechecked 925. Target builds D_00209890 base before reading index D_80074BB0, computes index*26 and loads halfword at +8; candidate expression references D_00209890[index*26+4], producing direct load at D_00209898 and different order. Tested unchanged candidate and tbl/index locals in earlier attempts; no effect. Tried address/declaration repairs this claim, all score 925 unchanged. No match.\nunchanged candidate; table/index locals; local address temp/declaration repairs; all 925\ntarget explicitly forms D_00209890 base then index*26 and lh +8; candidate folds to direct D_00209898",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795676050.111912,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
  }
 ]
