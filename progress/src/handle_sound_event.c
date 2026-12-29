@@ -54,6 +54,7 @@ void queue_timed_event(void *, void *, s32);
 void remove_queued_events(void *, void *);
 void alSynStopVoice(void *, SoundState *);
 void alSynFreeVoice(void *, SoundState *);
+extern const f32 D_00102124; /* lowest pitch a voice may be tuned to */
 
 /**
  * Handles one sound event pulled from the player's event queue: starts a sound
@@ -136,8 +137,8 @@ void handle_sound_event(SoundPlayer *player, SoundEvent *event) {
         break;
     case SOUND_EVENT_PITCH:
         voice->pitch = event->data.pitch;
-        if (voice->pitch < *(const f32 *)0x102124) {
-            voice->pitch = *(const f32 *)0x102124;
+        if (voice->pitch < D_00102124) {
+            voice->pitch = D_00102124;
         }
         if (voice->state == SOUND_VOICE_PLAYING) {
             alSynSetPitch(player->synth, voice, voice->pitch);
