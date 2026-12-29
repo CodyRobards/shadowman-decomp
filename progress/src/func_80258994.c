@@ -27,7 +27,7 @@ typedef struct {
     s16 unk16;
 } S80075510;
 
-s32 func_80109918(void *, s32, s32);
+s32 play_sound_at(void *, s32, s32);
 void func_80109A1C(s32);
 void build_matrix(void *, void *, void *);
 extern f32 gFrameDelta;
@@ -52,7 +52,7 @@ void func_80258994(Arg80258994 *arg0) {
             data->state = 2;
             obj->unk7A = 0;
             D_80075510->unk16 = 2;
-            data->sound = func_80109918(obj->unk24, 0x7F, 0x17B);
+            data->sound = play_sound_at(obj->unk24, 0x7F, 0x17B);
         }
         break;
     case 2:

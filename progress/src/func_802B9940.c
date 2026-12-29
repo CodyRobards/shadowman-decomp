@@ -8,7 +8,7 @@ s8 *setMem(void *, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8023E724(void *, s32, void *, void *);
-s32 func_80299D50(s32, Vec3 *, Vec3 *, f32, f32, s32);
+s32 spawn_effect(s32, Vec3 *, Vec3 *, f32, f32, s32);
 void func_802BA2B0(s32, s32, s32);
 void func_802B9940(Effect *arg0, Actor *arg1) {
     if (arg0->unk16 == 1) {
@@ -40,11 +40,11 @@ void func_802B9940(Effect *arg0, Actor *arg1) {
                     func_8023E724(model, i, &offset, &pos);
                     switch (arg0->type) {
                     case 1:
-                        func_80299D50(0x4B, &pos, &dir, randomScaled(8.0f) + 1.4f, randomScaled(0.1f) + 0.2f, 1);
+                        spawn_effect(0x4B, &pos, &dir, randomScaled(8.0f) + 1.4f, randomScaled(0.1f) + 0.2f, 1);
                         break;
                     case 2:
                     case 3:
-                        func_80299D50(3, &pos, &dir, randomScaled(8.0f) + 1.4f, randomScaled(0.1f) + 0.2f, 1);
+                        spawn_effect(3, &pos, &dir, randomScaled(8.0f) + 1.4f, randomScaled(0.1f) + 0.2f, 1);
                         break;
                     }
                 }

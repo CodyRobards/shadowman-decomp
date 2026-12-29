@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 f32 randomOffset(f32);                             /* extern */
 f32 randomScaled(f32);                             /* extern */
-M2C_UNK func_80299D50(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32); /* extern */
+M2C_UNK spawn_effect(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32); /* extern */
 M2C_UNK play_effect_sound(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_80036B1C;
 extern M2C_UNK D_8006A510;
@@ -32,7 +32,7 @@ void func_802B266C(void *arg0, s32 arg1) {
         sp18[1] = M2C_FIELD(__base_D_8006A510, f32 *, 0x84) + randomOffset(temp_fs0);
         sp18[2] = M2C_FIELD(__base_D_8006A510, f32 *, 0x88) + randomOffset(temp_fs0);
         temp_fs0_2 = randomScaled(*(f32 *)0x2169D8) + *(f32 *)0x2169DC;
-        func_80299D50(0x3D, sp18, &D_80036B1C, temp_fs0_2, randomScaled(*(f32 *)0x2169E0) + *(f32 *)0x2169E4, 1);
+        spawn_effect(0x3D, sp18, &D_80036B1C, temp_fs0_2, randomScaled(*(f32 *)0x2169E0) + *(f32 *)0x2169E4, 1);
         do { play_effect_sound(arg0, 2); } while (0);
     }
     if (gEffectBounced == 0) {

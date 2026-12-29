@@ -36,7 +36,7 @@ extern void buildYawMatrix(f32);
 extern f32 trace_collision(Vec3 *, Vec3 *, f32);
 extern void func_8026E4CC(MotionActor *, s32);
 extern void func_80109A1C(s8 *);
-extern s8 *func_80109918(Vec3 *, s32, u16);
+extern s8 *play_sound_at(Vec3 *, s32, u16);
 extern s32 playSound(s16, Vec3 *, s32);
 inline static void rotate_vec3(Vec3 *out, Vec3 *in, f32 m[3][3])
 {
@@ -113,7 +113,7 @@ void update_object_motion(MotionObject *object)
         {
           func_8026E4CC(actor, 2);
         }
-        motion->effect = func_80109918(&actor->pos, 0x7F, 0xED);
+        motion->effect = play_sound_at(&actor->pos, 0x7F, 0xED);
         motion->state = 3;
       }
       motion->travel += gFrameDelta + gFrameDelta;

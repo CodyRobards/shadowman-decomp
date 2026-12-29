@@ -35,7 +35,7 @@ typedef struct
   s16 id;
 } Arg;
 s32 playSound(s32, Vec *, s32);
-s32 func_80109918(Vec *, s32, s32);
+s32 play_sound_at(Vec *, s32, s32);
 s32 func_80109A1C(s32);
 f32 func_802369D8(void *, Vec *);
 s32 func_80254770(Obj *, f32);
@@ -71,7 +71,7 @@ void func_8024ACE0(Arg *a0)
       {
         if (a0->id == 0x164)
         {
-          s->snd = func_80109918(pos, 0x7F, 0xF4);
+          s->snd = play_sound_at(pos, 0x7F, 0xF4);
         }
         s->state = 2;
         if (a0->id == 0x21F)

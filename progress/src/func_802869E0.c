@@ -56,7 +56,7 @@ void *func_8010D6F8(Boss *, void **, s32);
 void func_8010D9EC(Anim *, Boss *);
 void func_8010E7D8(Boss *, void *);
 void func_8023B094(Obj *);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 u8 func_8026F8FC(void);
 void set_actor_state(u8);
 void apply_actor_damage(void);
@@ -100,7 +100,7 @@ void func_802869E0(void)
     u16 snd;
     void *next;
 
-    if (func_8026E2F4(0x8A) == 0) {
+    if (flag_is_set(0x8A) == 0) {
         if (D_800458F0 == 1) {
             func_80276050();
             func_802D2180(gBody);

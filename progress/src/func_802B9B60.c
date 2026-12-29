@@ -8,7 +8,7 @@ extern Vec3 D_217EB8;
 s32 randomNext();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
+void spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 void spawnEffect(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802B9B60(s32 arg0, unsigned short arg1, void *arg2)
 {
@@ -33,7 +33,7 @@ void func_802B9B60(s32 arg0, unsigned short arg1, void *arg2)
   sp40 = D_217EB8;
   do
   {
- do { temp_ret = randomNext(); if ((temp_ret % 10) >= 8) { sp30[0] = (*((f32 *) (((s8 *) arg2) + 0x24))) + randomOffset(temp_fs0f); sp30[1] = (*((f32 *) (((s8 *) arg2) + 0x28))) + randomOffset(temp_fs0f); sp30[2] = (*((f32 *) (((s8 *) arg2) + 0x2C))) + randomOffset(temp_fs0f); temp_fs0 = randomScaled(temp_fs1) + temp_fs1; func_80299D50(0x2D, sp30, &sp40.x, temp_fs0, randomScaled(*((f32 *) 0x217ECC)) + (*((f32 *) 0x217ED0)), 1); } } while (0);
+ do { temp_ret = randomNext(); if ((temp_ret % 10) >= 8) { sp30[0] = (*((f32 *) (((s8 *) arg2) + 0x24))) + randomOffset(temp_fs0f); sp30[1] = (*((f32 *) (((s8 *) arg2) + 0x28))) + randomOffset(temp_fs0f); sp30[2] = (*((f32 *) (((s8 *) arg2) + 0x2C))) + randomOffset(temp_fs0f); temp_fs0 = randomScaled(temp_fs1) + temp_fs1; spawn_effect(0x2D, sp30, &sp40.x, temp_fs0, randomScaled(*((f32 *) 0x217ECC)) + (*((f32 *) 0x217ED0)), 1); } } while (0);
     var_s0 += 1;
   }
   while (var_s0 < 6U);

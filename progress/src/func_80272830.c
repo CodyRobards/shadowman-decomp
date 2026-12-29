@@ -98,7 +98,7 @@ s32 *func_80261418(void);
 u32 get_state_value(s32);
 void func_8026E0BC(void *, s16, void *, s16, void *);
 s32 func_8026E230(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3 *);
 void *func_8026ED38(void *, s16);
 void func_80274A3C(Ai2830 *);
@@ -134,7 +134,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     if (type == 8 && gLevelId == 0x12) {
         type = 0x33;
     }
-    if (type == 0x24 && (flags & 0xFF) == 0xB && func_8026E2F4(0x8C) != 0) {
+    if (type == 0x24 && (flags & 0xFF) == 0xB && flag_is_set(0x8C) != 0) {
         return NULL;
     }
     switch (type) {

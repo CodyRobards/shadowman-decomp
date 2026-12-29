@@ -16,7 +16,7 @@ extern s32 D_8002E0A0;
 extern s32 D_8005EA0C;
 extern u8 D_8005EA0F;
 
-Node9918 *func_80109918(s32 arg0, s32 arg1, u16 arg2) {
+Node9918 *play_sound_at(s32 arg0, s32 arg1, u16 arg2) {
     Node9918 *node;
     Data9918 *data;
 

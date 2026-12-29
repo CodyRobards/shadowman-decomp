@@ -85,9 +85,9 @@ extern void func_80237470(void *);
 extern void update_puzzle_mechanism(void *);
 extern void func_8023B094(void *);
 extern s32 playSound(s16, s32, s32);
-extern s8 *func_80109918(s32, s32, u16);
+extern s8 *play_sound_at(s32, s32, u16);
 extern void func_80109A1C(s8 *);
-extern s32 func_8026E2F4(s32);
+extern s32 flag_is_set(s32);
 extern void func_8026E26C(s32);
 
 #define PUZZLE_FLOAT(addr) (*(const f32 *)(addr))
@@ -169,7 +169,7 @@ s32 __repair_phase_i;
                     if (partModel->group == state->index) {
                         state->arm1 = partModel;
                         D_8005EA0C = partModel->room;
-                        state->sound1 = func_80109918((s32)&partModel->pos, 0x7F, 0x19D);
+                        state->sound1 = play_sound_at((s32)&partModel->pos, 0x7F, 0x19D);
                         i++;
                     }
                     break;
@@ -183,7 +183,7 @@ s32 __repair_phase_i;
                     if (partModel->group == state->index) {
                         state->arm2 = partModel;
                         D_8005EA0C = partModel->room;
-                        state->sound2 = func_80109918((s32)&partModel->pos, 0x7F, 0x19E);
+                        state->sound2 = play_sound_at((s32)&partModel->pos, 0x7F, 0x19E);
                         i++;
                     }
                     break;
@@ -207,7 +207,7 @@ s32 __repair_phase_i;
             state->mode = 6;
         } else if (!state->parts[2]) {
             state->mode = 6;
-        } else if (func_8026E2F4(flags.flag[state->index])) {
+        } else if (flag_is_set(flags.flag[state->index])) {
             for (i = 0; i < 3; i++) {
                 part_c = state->parts[i]->state;
                 part_c->current = part_c->goal;

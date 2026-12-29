@@ -26,7 +26,7 @@ extern u8 D_8007B360[4];
 extern u8 D_80036A28[];
 extern s32 D_80052770[];
 extern s32 loadedObject;
-void *func_80109918(s32, s32, u16);
+void *play_sound_at(s32, s32, u16);
 void func_80109A1C(void *);
 u32 randomNext(void);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -58,7 +58,7 @@ void func_8029617C(void)
     case 0:
       if (D_80036964->sound == NULL)
     {
-      D_80036964->sound = func_80109918((s32) (&gCamera.origin), 0x7F, 0x1AE);
+      D_80036964->sound = play_sound_at((s32) (&gCamera.origin), 0x7F, 0x1AE);
     }
       updateEffectParticles(D_80036964, D_80036A28, 0x46, 0x40);
       if (D_80036964->scale < 0xA0)
@@ -68,7 +68,7 @@ void func_8029617C(void)
     else
     {
       func_80109A1C(D_80036964->sound);
-      D_80036964->sound = func_80109918((s32) (&gCamera.origin), 0x7F, 0x1AD);
+      D_80036964->sound = play_sound_at((s32) (&gCamera.origin), 0x7F, 0x1AD);
       D_80036964->phase++;
     }
       break;

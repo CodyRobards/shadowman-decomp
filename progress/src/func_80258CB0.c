@@ -8,7 +8,7 @@ extern s32 D_80052770[];
 void playSound(s32, void *, s32);
 void build_matrix(void *, void *, void *);
 s32 func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 
 void func_80258CB0(A_58CB0 *arg0) {
     O_58CB0 *obj = arg0->obj;
@@ -28,7 +28,7 @@ void func_80258CB0(A_58CB0 *arg0) {
         if (st->target != 0) {
             st->state = 1;
             st->unk8 = obj->pos;
-            if (func_8026E2F4(0x9A) != 0) {
+            if (flag_is_set(0x9A) != 0) {
                 obj->pos = 0.0f;
                 st->state = 4;
                 build_matrix(&obj->pos, obj->unk34, obj->unk24);

@@ -6,7 +6,7 @@ s32 playSound(s32, void *, s32);
 s32 func_80109450(s16, s32, void *);
 void func_80109A78(s32);
 void func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 
 void func_802530D0(void *arg0) {
     u8 *s1;
@@ -20,7 +20,7 @@ void func_802530D0(void *arg0) {
     switch (W(s0, 0)) {
     case 0:
         { s32 id = H(arg0,20); base = *(volatile f32 *)(s1+28); { f32 a = *(f32 *)0x203354; f32 r; if(id != 190) r = base + a; else r = base + *(f32 *)0x203358; F(s0,4) = r; } }
-        if (func_8026E2F4(0x2D) != 0) {
+        if (flag_is_set(0x2D) != 0) {
             W(s0, 0) = 3;
             F(s1, 0x1C) = F(s0, 4);
             return;
@@ -28,7 +28,7 @@ void func_802530D0(void *arg0) {
         W(s0, 0) = 1;
         return;
     case 1:
-        if (func_8026E2F4(0x2D) != 0) {
+        if (flag_is_set(0x2D) != 0) {
             W(s0, 0) = 2;
             F(s0, 8) = 0.0f;
             W(s0, 0xC) = -1;

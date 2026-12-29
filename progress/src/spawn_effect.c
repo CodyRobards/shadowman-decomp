@@ -1,7 +1,7 @@
 s32 func_80296698(s32);
 void *spawn_particle(s32, s32, s32 *);
 extern s32 D_80036C78;
-void *func_80299D50(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5)
+void *spawn_effect(s32 arg0, s32 arg1, s32 arg2, f32 arg3, f32 arg4, s32 arg5)
 {
   f32 temp_fv0;
   void *temp_v0;

@@ -59,7 +59,7 @@ extern Positions5724C D_80074F70;
 extern Vec5724C D_800751C8, D_8007558C;
 
 s32 playSound(s16, s32, s32);
-s32 func_80109918(Vec5724C *, s32, s32);
+s32 play_sound_at(Vec5724C *, s32, s32);
 void func_80109A1C(s32);
 void func_80257138(Node5724C *, s32);
 void func_802571C0(Node5724C *);
@@ -182,7 +182,7 @@ set_destination:
         }
         if (state->phase == 3) {
             playSound(0x1BB, (s32)&obj->pos, 0);
-            state->sound = func_80109918(&obj->pos, 0x7F, -1);
+            state->sound = play_sound_at(&obj->pos, 0x7F, -1);
         }
         obj->command = 0;
         break;

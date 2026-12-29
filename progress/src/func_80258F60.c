@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x24]; Vec58F60 pos; u8 pad30[4]; u8 unk34[0x38]; Data5
 typedef struct { u8 pad0[8]; Obj58F60 *obj; } Arg58F60;
 s8 *setMem(void *, s8, s32);
 void func_80239F50(void *, void *, void *);
-s32 func_80109918(void *, s32, s32);
+s32 play_sound_at(void *, s32, s32);
 void func_8026E4E8(void *, s32);
 
 void func_80258F60(Arg58F60 *arg0) {
@@ -30,13 +30,13 @@ void func_80258F60(Arg58F60 *arg0) {
         obj->pos.y = data->pos.y + out.y;
         obj->pos.z = data->pos.z + out.z;
         if (data->state == 3)
-            data->sound = func_80109918(&obj->pos, 0x7F, 0xED);
+            data->sound = play_sound_at(&obj->pos, 0x7F, 0xED);
         break;
     case 1:
         if (obj->flag == 1) {
             func_8026E4E8(&data->pos, 0x7F);
             data->state = 3;
-            data->sound = func_80109918(&obj->pos, 0x7F, 0xED);
+            data->sound = play_sound_at(&obj->pos, 0x7F, 0xED);
         }
         break;
     case 2:

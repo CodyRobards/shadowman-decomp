@@ -1,5 +1,5 @@
 void *func_80103878(s32, s32, s32);
-s32 func_80109918(void *, s32, s16);
+s32 play_sound_at(void *, s32, s16);
 s32 get_state_value(s32);
 s32 func_802A6548(void *, s32);
 s32 func_802A7CD4(void *);
@@ -47,7 +47,7 @@ void func_802AAE58(void *arg0) {
             func_802A6548((u8 *)arg0 + 0x78, 0x1B);
         }
         if (*(f32 *)((u8 *)arg0 + 0x28) == *(f32 *)0x2164F0) {
-            { extern s16 D_216C00; *(s32 *)((u8 *)arg0 + 0x1C) = func_80109918((u8 *)arg0 + 0x54, 0x7F, D_216C00); }
+            { extern s16 D_216C00; *(s32 *)((u8 *)arg0 + 0x1C) = play_sound_at((u8 *)arg0 + 0x54, 0x7F, D_216C00); }
         }
     }
 }

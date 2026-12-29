@@ -1,6 +1,6 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_80299D50(s32, f32 *, s32 *, f32, f32, s32);
+s32 spawn_effect(s32, f32 *, s32 *, f32, f32, s32);
 s32 func_8029CFA0(f32 *, s32 *, f32, f32);
 s32 play_effect_sound(void *, s32);
 s32 func_802A6588(void *, void *);
@@ -88,7 +88,7 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
       sp28.y += randomOffset(temp_fs0_3);
       sp28.z += randomOffset(temp_fs0_3);
       temp_fs0_4 = randomScaled(*((f32 *) 0x21687C)) + (*((f32 *) 0x216880));
-      func_80299D50(0x2D, &sp28, &D_80036B1C, temp_fs0_4, randomScaled(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
+      spawn_effect(0x2D, &sp28, &D_80036B1C, temp_fs0_4, randomScaled(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
     }
     play_effect_sound(arg0, 5);
     *((s32 *) (inline_fn(arg0) + 0x30)) = 0;
@@ -105,10 +105,10 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
     temp_fs2 = *((f32 *) 0x216890);
     temp_fs0_6 = randomScaled(temp_fs2) + (temp_fs1f = *((f32 *) 0x216898));
     temp_fs1 = *((f32 *) 0x216894);
-    func_80299D50(3, sp18, &D_80036DE4, temp_fs0_6, randomScaled(temp_fs1) + (temp_fs0f_2 = *((f32 *) 0x21689C)), 1);
+    spawn_effect(3, sp18, &D_80036DE4, temp_fs0_6, randomScaled(temp_fs1) + (temp_fs0f_2 = *((f32 *) 0x21689C)), 1);
     temp_fs0_7 = randomScaled(temp_fs2) + temp_fs1f;
     {
-      func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0_7, randomScaled(temp_fs1) + temp_fs0f_2, 3);
+      spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0_7, randomScaled(temp_fs1) + temp_fs0f_2, 3);
     }
     *((s32 *) (((char *) arg0) + 0x30)) = 0;
     return;
@@ -123,10 +123,10 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
     temp_fs2_2 = *((f32 *) 0x2168A4);
     temp_fs0_9 = randomScaled(temp_fs2_2) + (temp_fs1f_2 = *((f32 *) 0x2168AC));
     temp_fs1_2 = *((f32 *) 0x2168A8);
-    func_80299D50(3, sp18, &D_80036DE4, temp_fs0_9, randomScaled(temp_fs1_2) + (temp_fs0f_3 = *((f32 *) 0x2168B0)), 1);
+    spawn_effect(3, sp18, &D_80036DE4, temp_fs0_9, randomScaled(temp_fs1_2) + (temp_fs0f_3 = *((f32 *) 0x2168B0)), 1);
     temp_fs0_10 = randomScaled(temp_fs2_2) + temp_fs1f_2;
     {
-      func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0_10, randomScaled(temp_fs1_2) + temp_fs0f_3, 3);
+      spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0_10, randomScaled(temp_fs1_2) + temp_fs0f_3, 3);
     }
     if (!((*((u8 *) (inline_fn(arg0) + 0x50))) & 4))
     {

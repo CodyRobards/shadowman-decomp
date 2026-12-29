@@ -1,7 +1,7 @@
 s32 playSound(s32, void *, s32);
 s32 func_80109A78(s32);
 s32 func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 extern f32 gFrameDelta;
 
 void func_80253DE4(void *arg0) {
@@ -25,14 +25,14 @@ void func_80253DE4(void *arg0) {
         *(f32 *)((s8 *)s1 + 8) = t2;
         *(s32 *)((s8 *)s1 + 0) = 1;
         var = 3;
-        if (func_8026E2F4(0x9E) != 0) {
+        if (flag_is_set(0x9E) != 0) {
             *(f32 *)((s8 *)s0 + 0x28) = *(f32 *)((s8 *)s1 + 8);
             *(s32 *)((s8 *)s1 + 0) = var;
         }
         return;
     case 1:
         if (*(s16 *)((s8 *)s0 + 0x7A) == st) {
-            if (func_8026E2F4(0x65) != 0) {
+            if (flag_is_set(0x65) != 0) {
                 *(s32 *)((s8 *)s1 + 0xC) = playSound(-1, (u8 *)s0 + 0x24, 1);
                 func_8026E26C(0x9E);
                 *(s32 *)((s8 *)s1 + 0) = 2;

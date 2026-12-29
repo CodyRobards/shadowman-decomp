@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3_9DBC;
 Vec3_9DBC *memBlockAllocZeroed();
 s32 func_80104E4C();
 void func_80109870();
-void func_80109918();
+void play_sound_at();
 u32 randomNext(void);
 s32 func_8023646C();
 s16 func_8023648C();
@@ -35,7 +35,7 @@ void func_80109DBC(void) {
             p->z = func_802364D0(D_8005E9FC);
             switch (func_8023646C(D_8005E9FC)) {
             case 0:
-                func_80109918(p, 0x7F, func_8023648C(D_8005E9FC));
+                play_sound_at(p, 0x7F, func_8023648C(D_8005E9FC));
                 break;
             case 1:
                 count = func_8023646C(D_8005E9FC);

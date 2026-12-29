@@ -12,7 +12,7 @@ s32 func_8025FEE8(s32);
 s32 func_802601F4(s32);
 s32 func_80266BA4(s32, s32, s32 *);
 s32 get_state_value(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 extern s32 D_109620;
 extern u8 gLevels[];
 extern s32 D_25DF9C;
@@ -81,7 +81,7 @@ void func_8025EB34(void)
         func_80109A1C(*(s32 *)((char *)&D_80075500 + 4));
         *(s32 *)((char *)&D_80075500 + 4) = 0;
     }
-    if (func_8026E2F4(0x20) != 0) {
+    if (flag_is_set(0x20) != 0) {
         menuEntry0Alt = 1;
     } else {
         menuEntry0Alt = 0;

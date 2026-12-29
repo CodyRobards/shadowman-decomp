@@ -7,7 +7,7 @@ extern u8 D_8004566C[];
 extern s16 D_80044EA0[];
 extern S75568 gCamera;
 s32 func_8022C730(s16, s32, s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void func_802965A0(void);
 void func_80295D78(void);
 
@@ -15,14 +15,14 @@ void func_802BF468(u8 arg0) {
     s16 flags;
     u16 i;
 
-    flags = func_8026E2F4(0x40) != 0;
-    if (func_8026E2F4(0x41)) {
+    flags = flag_is_set(0x40) != 0;
+    if (flag_is_set(0x41)) {
         flags |= 2;
     }
-    if (func_8026E2F4(0x42)) {
+    if (flag_is_set(0x42)) {
         flags |= 4;
     }
-    if (func_8026E2F4(0x43)) {
+    if (flag_is_set(0x43)) {
         flags |= 8;
     }
     if (arg0 || (flags != D_80030E54 && D_80045640[D_8004563C].unk4 == -1)) {

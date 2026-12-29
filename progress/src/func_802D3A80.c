@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 func_8025FEA0();
 void func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void func_802D2B40(s32);
 extern u8 D_21A094[];
 extern s32 D_80045BBC;
@@ -48,8 +48,8 @@ void func_802D3A80(void) {
         temp_s1 = func_8025FEA0(0x10);
         temp_s0 = func_8025FEA0(0x11);
         temp_s1_2 = (temp_s1 & 0xFF) + (temp_s0 & 0xFF) + (func_8025FEA0(0x1C) & 0xFF);
-        if ((gLevelId == 0x10) && (temp_s1_2 == 3) && (func_8026E2F4(0x20) == 0)) {
-            if (func_8026E2F4(0xE) != 0) {
+        if ((gLevelId == 0x10) && (temp_s1_2 == 3) && (flag_is_set(0x20) == 0)) {
+            if (flag_is_set(0xE) != 0) {
                 func_802D2B40(6);
             } else {
                 func_802D2B40(7);
@@ -60,7 +60,7 @@ void func_802D3A80(void) {
         }
         if ((D_8007DC05 != 0) || (gAreaId != -1)) {
             { u8 *bp = D_21A094; temp_a0 = bp + gLevelId * 8; }
-            if ((M2C_FIELD(temp_a0, s32 *, 0) != -1) && (func_8026E2F4(M2C_FIELD(temp_a0, s32 *, 4)) == 0)) {
+            if ((M2C_FIELD(temp_a0, s32 *, 0) != -1) && (flag_is_set(M2C_FIELD(temp_a0, s32 *, 4)) == 0)) {
                 func_8026E26C(((struct __rows_D_21A094_8 *)D_21A094)->e[gLevelId].m4);
                 func_802D2B40(((struct __rows_D_21A094_8 *)D_21A094)->e[gLevelId].m0);
                 if (D_8007C33C == 1) {

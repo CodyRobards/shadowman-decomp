@@ -22,7 +22,7 @@ void func_80225570(void);
 s32 func_8022EFF4(s32 *, s32, s32);
 u32 func_80104BC0(s32 *, s32);
 void func_80104980(s32, s32, s32 *, s32 *);
-s32 func_8026E2F4(s16);
+s32 flag_is_set(s16);
 inline static u8 inline_fn(u8 arg0)
 {
   return arg0;
@@ -52,7 +52,7 @@ void func_8025FB78(void)
   var_s1 = (s8 *) (&gEffectState);
   var_s0 = (s8 *) (&menuEntries);
   init_entry:
-  if (func_8026E2F4(*((s16 *) var_s0)) != 0)
+  if (flag_is_set(*((s16 *) var_s0)) != 0)
   {
     var_s0[2] = one;
   }

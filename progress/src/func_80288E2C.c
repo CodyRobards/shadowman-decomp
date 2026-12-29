@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_8027003C(char *); /* matched callee */
 void func_8027006C(void); /* matched callee */
 s32 force_play_actor_anim(s32, s32); /* matched callee */
-s32 func_80109918(s32, M2C_UNK, M2C_UNK);           /* extern */
+s32 play_sound_at(s32, M2C_UNK, M2C_UNK);           /* extern */
 extern s32 gBody;
 extern void *gActor;
 
@@ -44,7 +44,7 @@ void func_80288E2C(s8 *arg0) {
     force_play_actor_anim(0xE, 0x64);
     (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m90) = 0;
     (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) = (s32) ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) | 0x22088);
-    (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m108) = func_80109918(gBody + 0x24, 0x7F, -1);
+    (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m108) = play_sound_at(gBody + 0x24, 0x7F, -1);
     if ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m40) == 0x23) {
         (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m90) = 1;
         (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) = (s32) ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) | 0x10000);

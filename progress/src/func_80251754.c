@@ -1,4 +1,4 @@
-s32 func_80109918(void *, s32, s32);
+s32 play_sound_at(void *, s32, s32);
 s32 func_8026E4CC(void *, s32);
 extern f32 gFrameDelta;
 
@@ -60,7 +60,7 @@ void func_80251754(Arg_51754 *arg0) {
         if (obj->command == 1) {
             ctl->state = 2;
             ctl->speed = 0.0f;
-            ctl->sound = func_80109918(obj->pos, 0x7F, 0x1CA);
+            ctl->sound = play_sound_at(obj->pos, 0x7F, 0x1CA);
             func_8026E4CC(obj, ctl->dir + 2);
         }
         break;

@@ -653,15 +653,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:bc854bfb72d55a509eb1e4e225465eff29227b444665cc3d22e562ad3f51162f"
  },
  {
-  "function": "func_8026199C",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest score 10 (rev ffd04937571030a8222d): only or/sh regs differ (v1 vs v0). Typed structs Outer{pad[0x64];Inner*in}, Inner{pad[0x14];Ent*ents;pad[0x18];u16 count}, Ent{u16 a;pad[0x10]}; body `e->a = (((u8*)e)[1] & 0x7F | 0x10) | (e->a & 0xFF80);`. Reordering operands -> 415+; temp u8, signedness, backedge no change. Next: try bitfield/union Ent or pointer-end loop.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795226516.5243928,
-  "score_before": 415,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
- },
- {
   "function": "func_8025FD6C",
   "text": "Score 225: only register/schedule diffs (target copies a0->a1 and hoists lui D_20B3F0 into delay slot). Tried if/else, ternary, signature types, locals, struct stride-28 array. Next: unexplored arg-copy structure (e.g. callee-style wrapper or different decl order of externs).",
   "by": "api-claude-sonnet-5-5-3",
@@ -2371,15 +2362,6 @@
   "score_before": 55,
   "score_after": 55,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cd30097a69157db521bbdeb599960f06898c7bdd29791528492891c77ed692c0"
- },
- {
-  "function": "func_8026199C",
-  "text": "Best 10 (99.4%): only `or`/`sh` register allocation differs ($v1 vs $v0). Tried swapping the OR operand order: 415, worse (compiler reloads the byte and mask differently). Next step: try a temporary holding (e->a & 0xFF80) assigned before the byte-OR, or a u16 local for the merged value.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795488782.463564,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
  },
  {
   "function": "func_8025FD6C",
@@ -8182,7 +8164,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f0c880cf87663b44c4dd654144fa8327b6f1252912dc1aa4750a6da10f73d430"
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "Best 1325 (79.6%), revision 8042dc16a3752a550b97. Early exits are plain `return` (target jumps to the epilogue, no call to func_80109A04). Structure: if (arg2 < 0x1FF && arg0 != 0) { if (D_8005EA0C == -1) { func_801099B0(D_8002E0A0,0,0,D_1096B0,0x10); return; } base = func_80261408(arg0); a1 = func_80239398(*(s32*)(D_8005EA0C*4 + base),0,0,D_1096B0,0x10)+8; store arg0 at a1-8, byte 0 at a1+4, word a1+4 &= 0xFF7FFFFF, u16 arg2 at a1+6, word a1+4 = (w & 0xFF80FFFF) | ((D_8005EA0F&0x7F)<<16) }. Tried, worse: merging the -1 path into one func_80239398 call with obj=D_8002E0A0 (1950) \u2014 the target does jump into the func_80239398 setup from the -1 branch, so this is close but the branch layout differs. Remaining diff: register assignment (target arg0 in s2, arg2 in s1, saved at 0x20/0x1c), branch layout of the -1 path. Next step: try declaring arg2 before arg0 in the signature or a local copy `s32 s = arg0` to shift which value lands in s2; untested.",
   "by": "claude-haiku-low-2",
   "created_at": 1795504108.2118006,
@@ -13022,15 +13004,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0df769d473fb34d2acb3ac3b989ad7491b3f3e8a18aa64234d7c7f41b891fa10"
  },
  {
-  "function": "func_8026199C",
-  "text": "Stalled at 10 (99.4%). Only `or`/`sh` register choice differs ($v1 vs $v0). Tried: u16 temp for OR value (10, same diff); hoisted `e->a & 0xFF80` before byte OR (425); masked load in its own temp (425); byte term in u16 temp then `(u16)(e->a & 0xFF80) | t` (10, same diff, already seen 3x). Operand-order and load-hoisting moves are all worse. Next step: try a different expression of the sh value only, e.g. storing through a local `u16 *p = &e->a` or using `e->a |= ...` compound form, which may change which register the final OR writes.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795547570.5966547,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
- },
- {
   "function": "func_8027E380",
   "text": "Best verified: 165 (revision a9ce3f056a5174582750; pointer p = (s32 *)D_8007AFF8, p[0x44/4] |= 0x20080, p[0x48/4] &= ~0x40). Only register and order differences remain. Target emits `lui $v1,2` after the first call, then `lui $v0,%hi(D_8007AFF8)`, loads the pointer into $a1 (ours $a0), and schedules `addiu $a0,$zero,0x12` before `move $a1,$zero`. Tried: hoisting 0x20080 into a local before the pointer load (165, no effect); try_local_repairs families signedness (u32 *p), declaration order, temporary hoist of the pointer (all 165, no effect). Edits are at the scheduler's mercy, so the C shape looks right and the remaining diff is not reachable by local rewrites. Next step: try a version that reads the field values through a struct pointer typed with the 0x44/0x48 offsets, to change the load order.",
   "by": "claude-haiku-low-3",
@@ -13334,15 +13307,6 @@
   "score_before": 515,
   "score_after": 350,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fd91733219cf90e9d3235c8f7f51830f4f6dda572700c518cbb71da4820cb927"
- },
- {
-  "function": "func_8026199C",
-  "text": "Saved/reverified best remains score 10: target and candidate match except the commutative OR register orientation and subsequent store operand; target `or $v1,$v1,$v0; sh $v1,($a0)`, candidate reverses to v0. Tried three local repair variants: explicit temporary split (70), operand reassociation (415), address hoist (220); all worse. Tried C89-correct separate hi/lo temporaries (425), then reversed expression ordering (415), both worse. Restored saved best. Profile is proprietary SN, so compiler_passes unavailable. Next experiments should target operand lifetime/allocation via faithful types or sequencing, avoid these failed rearrangements.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795548002.3037763,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
  },
  {
   "function": "func_8026E374",
@@ -15338,15 +15302,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:460c497e3b637f47116de72f8e77b9bd8e41d81d4db3e3dda5724edb045ab3e3"
  },
  {
-  "function": "func_8026199C",
-  "text": "Session attempt (claude-haiku-low-1): tried splitting the OR operand into a u8 temp `b = ((u8*)e)[1] & 0x7F; e->a = (e->a & 0xFF80) | (b | 0x10)` -> 70, worse than saved 10. Remaining diff is the same: target `or $v1,$v1,$v0; sh $v1`, candidates place the result in $v0. Untested next step: keep the saved best (10) and try expressing `0x10` as a separate statement on the byte (e.g. `((u8*)e)[1] |= 0x10` style via a u8 pointer write) so the OR's left operand is the masked halfword.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795553538.807817,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
- },
- {
   "function": "func_80279730",
   "text": "claude-haiku-low-4: releasing early. Two compiles this claim, both worse than saved 1163 (2431 with hoisted locals; the `lui $at,0x21` + `lwc1 off($at)` target pattern needs absolute-address globals, which the saved source already uses). Next step: restore the saved 1163 source and test only the load hoist in front of the func_80113AD0 call. Not closer than that from this session.",
   "by": "claude-haiku-low-4",
@@ -15452,15 +15407,6 @@
   "score_before": 1961,
   "score_after": 1711,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
- },
- {
-  "function": "func_8026199C",
-  "text": "Measured score 10 (19 insns, 2 register diffs). Target has `or $v1,$v1,$v0` / `sh $v1,($a0)`; candidate computes into $v0. Next step: stage the OR result in a separate temporary (e.g. u16 t = ...; e->a = t;) so the compiler keeps it in $v1.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795553669.231202,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
  },
  {
   "function": "func_80262ADC",
@@ -16977,15 +16923,6 @@
   "score_before": 2535,
   "score_after": 1390,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:53e69c97a3360ec721180a3c6602750c066fe2d85ba92b7e400954c28365b222"
- },
- {
-  "function": "func_8026199C",
-  "text": "Saved best rechecked 10/19 instructions. Isolated intended u16 temporary created from low byte then OR with preserved high bits; split expression `t=lowbyte|0x10; t |= e->a & 0xff80; e->a=t` restored 99.4% and two register mismatches remain (target or/sh v1, candidate v0). Local loop/hoist forms did not improve. Handoff: try different operand staging to keep final OR in v1.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795559718.2977946,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
  },
  {
   "function": "func_8025FD6C",
@@ -22730,15 +22667,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cfa029bba05bccc4cb4c1b72db8e9a060fbf31a6b6f58efed33262dcacde867f"
  },
  {
-  "function": "func_8026199C",
-  "text": "Session attempt (haiku-low): best stays 10 (2 register diffs). Tried u16 temp t = (low-byte|0x10)|(e->a&0xFF80) -> 10 (or $v0,$v0,$v1 vs target or $v1,$v1,$v0). Tried t = e->a&0xFF80 first, then store t|(...) -> 425 (reorders loads). Next step: from revision 6a40d6f1cc1d8bb47d0c, make the final OR's result land in $v1 by declaring the temporary as s32 instead of u16, or by swapping operand order of the | expression.\nu16 temp t = (lowbyte|0x10)|(e->a & 0xFF80); e->a = t\nscore 10, 2 register diffs (or operand order)",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795581648.5250177,
-  "score_before": 425,
-  "score_after": 425,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
- },
- {
   "function": "func_80282364",
   "text": "Current candidate rechecked at 165. Target has five entry instructions before .L80282378: two global float loads and lui $a2,0x4282; candidate emits stack frame first, an extra addiu $a2,$zero,0, and lui in $a3. This appears to be an externally-entered interior-label stub; function body C cannot naturally account for duplicated entry path. Same source/literal has prior attempts; no new better source found.\nRecompiled saved candidate; score 165, 13 candidate insns vs 12 target. Literal remains wide unsigned long long; target still gets extra zero instruction and $a3 placement.\nNo improvement; underlying divergence is entry block before shared .L80282378 body",
   "by": "codex-gpt-6-luna-low-1",
@@ -23288,15 +23216,6 @@
   "score_before": 810,
   "score_after": 810,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:920d4601f3c697241d552b10416f440026834f2d6a12ae40058a3fd24d4e859a"
- },
- {
-  "function": "func_8026199C",
-  "text": "Haiku-low session: u16 temp variant and s32 temp variant (t declared s32, then e->a = t) both score 10 (2 register diffs: target `or $v1,$v1,$v0`/`sh $v1`, ours `or $v0,$v0,$v1`/`sh $v0`). Declaring the temp s32 did not change the score. Untested next step: keep the temp but write the OR with the masked high-bits term first, e.g. t = (e->a & 0xFF80) | (lowbyte|0x10), to see if the result lands in $v1.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795582846.0254185,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
  },
  {
   "function": "func_8010670C",
@@ -25288,15 +25207,6 @@
   "score_before": 415,
   "score_after": 415,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:672d2779b2d6e2adcfa36b948429465fb3ed88601e237dbe6a194b8cb98a61e6"
- },
- {
-  "function": "func_8026199C",
-  "text": "Best remains 10 (saved revision 6259c91208b1, 2 register diffs). Split-temp version (u16 t = e->a&0xFF80 first) scores 415 because the target loads lhu, then lbu 1(a0), then a second lhu for the masked high bits, then andi/ori on the byte, then or. Next step: from the saved best, try reloading e->a into a separate temp for the high part so the byte path is computed first.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795585550.3809714,
-  "score_before": 415,
-  "score_after": 415,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
  },
  {
   "function": "func_80296698",
@@ -28114,14 +28024,6 @@
   "created_at": 1795590351.4302802,
   "score_before": 410,
   "score_after": 410
- },
- {
-  "function": "func_8026199C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in batch but not worked this session; released unstarted.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795590352.0500288,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "func_80297AF4",
@@ -41986,7 +41888,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:e8d8197cb4cb2f4edaf39cee14f7b043aa505558f6c1190b8d2ee1adcbe06b2c"
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "Saved best 1090 rechecks. Six local repair families (signedness, declaration order, address temporary, constant local, call arity, temporary hoist) gave no improvement; call arity worsened. One full structural rewrite with gotos regressed to 2610. Target's early return uses short branches to a shared epilogue, while saved source's nested conditional creates long branches; target then reuses common allocation label for both calls. Next step: rewrite with forward labels/gotos matching `.L80109948` and `.L801099B0`, retaining existing target-like field bit operations and function call signatures.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795685800.4781542,
@@ -51891,7 +51793,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a1739a6565885d9b0458c342c7f923efbb18afb3d9a8fac15cff49e54f1f0160"
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "Best saved source revision 44a1342930e0b12330e4; recheck score 1090 (65 target vs 64 candidate). Prior saved best has early return layout and 5-arg func_80239398 call. Target uses common .L801099B0 call, reachable from error path and normal path; normal path fetches *(*(D_8005EA0C*4)+base), passes D_1096B0 and 0x10. After call both paths write arg0 to result+8 and initialize fields. Tested alternate outer condition yielded identical diff; structuring as if D_8005EA0C != -1 around initialization and manual traversal of allocator structure caused lower scores (2395/3799). Avoid relying on those worse candidates. Claim move-on count 3/6.\nSaved best rechecked at score 1090; alternate boolean sense and existing matched allocator-style traversal lowered scores to 2395 and 3799.\nTarget tail calls func_80239398 once from two control paths via shared .L801099B0, then initializes returned record; saved source structurally does two calls / distinct paths.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795724600.3774166,
@@ -52115,7 +52017,7 @@
   "score_after": 4343
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session and released without a new compile; the saved best (revision 44a1342930e0b12330e4) rechecks at 1090 (65 target vs 64 candidate insns). Earlier agent tried six local-repair families with no gain, and a gotos rewrite regressed to 2610. Next step: the target's early-return error path jumps to a shared epilogue with short branches; try writing the error path as a goto to one trailing return and keep the single call to func_801099B0 with arg list D_1096B0, 0x10.",
   "by": "claude-haiku-low-9",
   "created_at": 1795725672.0056322,
@@ -55471,7 +55373,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b82f640be72534ecca63daeb066b00c2db969208cf1e69ce5853a239a5a0021a"
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "Single shared call with a0 chosen by if/else (saved structure otherwise), two guard forms; all scored 1910 vs saved 1090. Repeated compiles produce identical instructions, so this is not a close path.\nNo improvement; the -1 path still differs in the guard branches (target beqz to epilogue, bnez $s2) and sw ordering.",
   "by": "claude-haiku-low-4",
   "created_at": 1795799354.9826171,
@@ -59449,7 +59351,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "Recheck of saved best (revision 44a1342930e0b12330e4) gives 1090 (64 vs 65 insns). Two-guard and if/else call forms scored worse (1910). Remaining diff: target has beqz $v0 to a shared epilogue, bnez $s2, and a 'move $v0,$zero' path jumping to the tail; candidate has an extra jal before sw $v0,0x10($sp). Next step: model the target's zero-return path as an explicit early return 0 on the D_8005EA0C==-1 branch and check whether the second func_80239398 call sits only in the else arm.",
   "by": "claude-haiku-low-1",
   "created_at": 1795819026.567439,
@@ -68978,7 +68880,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:14974d93960318da2a15094196ff001351032f054e78184876d6d8645c198435"
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "Session (haiku-low-6): recompiled saved best (rev 2beb6a42f30d) = 1090, unchanged. Tried explicit `s32` return with `return 0` on both early-return paths: 2180 (worse, the extra `move $a1,$zero`/`beq` shape diverges; discarded). Remaining diff: target's zero-return path jumps to a shared epilogue via `j +0xec` with `move $v0,$zero`, and the D_8005EA0C==-1 test is compiled as `lw`/`addiu -1`/`bne` in the target but as a `beqz` pair in ours. Next step: restore saved_best (1090) and try the -1 comparison as `if (D_8005EA0C + 1 == 0)`-style to match the lw/addiu/bne order; do not retry the plain s32-return form.",
   "by": "claude-haiku-low-6",
   "created_at": 1795931622.762362,
@@ -75953,7 +75855,7 @@
   "score_after": 5485
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Two earlier agents left the saved best at 1090 (rev 44a1342930e0b12330e4). Their residual: the target's zero-return path jumps to a shared epilogue (j +0xec with move $v0,$zero), while the candidate has an extra jal before sw $v0,0x10($sp). Next step: model the zero return as an explicit early return on the D_8005EA0C == -1 branch, starting from the saved best.",
   "by": "claude-haiku-low-10",
   "created_at": 1795963428.1744397,
@@ -81955,7 +81857,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
  },
  {
-  "function": "func_80109918",
+  "function": "play_sound_at",
   "text": "Saved best 1090 rechecks. Tried shared-call argument variant (1910), explicit record layout (1550), split guards (1370), s32 return (1190), direct shared epilogue goto (1090, same diff), and unsigned-short boundary comparison (1090, identical diff). Structural/control-flow edits do not beat saved best. Remaining target mismatch starts at prologue guards: target branches separately to .L80109948 and .L80109950, then zero path jumps to shared epilogue. Best diff also has one fewer instruction; downstream callee argument/store register scheduling differs.",
   "by": "codex-gpt-6-luna-low-17",
   "created_at": 1796081589.6939874,
@@ -162523,5 +162425,103 @@
   "created_at": 1797541848.9027035,
   "score_before": 505,
   "score_after": 5
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest score 10 (rev ffd04937571030a8222d): only or/sh regs differ (v1 vs v0). Typed structs Outer{pad[0x64];Inner*in}, Inner{pad[0x14];Ent*ents;pad[0x18];u16 count}, Ent{u16 a;pad[0x10]}; body `e->a = (((u8*)e)[1] & 0x7F | 0x10) | (e->a & 0xFF80);`. Reordering operands -> 415+; temp u8, signedness, backedge no change. Next: try bitfield/union Ent or pointer-end loop.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795226516.5243928,
+  "score_before": 415,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Best 10 (99.4%): only `or`/`sh` register allocation differs ($v1 vs $v0). Tried swapping the OR operand order: 415, worse (compiler reloads the byte and mask differently). Next step: try a temporary holding (e->a & 0xFF80) assigned before the byte-OR, or a u16 local for the merged value.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795488782.463564,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Stalled at 10 (99.4%). Only `or`/`sh` register choice differs ($v1 vs $v0). Tried: u16 temp for OR value (10, same diff); hoisted `e->a & 0xFF80` before byte OR (425); masked load in its own temp (425); byte term in u16 temp then `(u16)(e->a & 0xFF80) | t` (10, same diff, already seen 3x). Operand-order and load-hoisting moves are all worse. Next step: try a different expression of the sh value only, e.g. storing through a local `u16 *p = &e->a` or using `e->a |= ...` compound form, which may change which register the final OR writes.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795547570.5966547,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Saved/reverified best remains score 10: target and candidate match except the commutative OR register orientation and subsequent store operand; target `or $v1,$v1,$v0; sh $v1,($a0)`, candidate reverses to v0. Tried three local repair variants: explicit temporary split (70), operand reassociation (415), address hoist (220); all worse. Tried C89-correct separate hi/lo temporaries (425), then reversed expression ordering (415), both worse. Restored saved best. Profile is proprietary SN, so compiler_passes unavailable. Next experiments should target operand lifetime/allocation via faithful types or sequencing, avoid these failed rearrangements.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795548002.3037763,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Session attempt (claude-haiku-low-1): tried splitting the OR operand into a u8 temp `b = ((u8*)e)[1] & 0x7F; e->a = (e->a & 0xFF80) | (b | 0x10)` -> 70, worse than saved 10. Remaining diff is the same: target `or $v1,$v1,$v0; sh $v1`, candidates place the result in $v0. Untested next step: keep the saved best (10) and try expressing `0x10` as a separate statement on the byte (e.g. `((u8*)e)[1] |= 0x10` style via a u8 pointer write) so the OR's left operand is the masked halfword.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795553538.807817,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Measured score 10 (19 insns, 2 register diffs). Target has `or $v1,$v1,$v0` / `sh $v1,($a0)`; candidate computes into $v0. Next step: stage the OR result in a separate temporary (e.g. u16 t = ...; e->a = t;) so the compiler keeps it in $v1.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795553669.231202,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Saved best rechecked 10/19 instructions. Isolated intended u16 temporary created from low byte then OR with preserved high bits; split expression `t=lowbyte|0x10; t |= e->a & 0xff80; e->a=t` restored 99.4% and two register mismatches remain (target or/sh v1, candidate v0). Local loop/hoist forms did not improve. Handoff: try different operand staging to keep final OR in v1.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795559718.2977946,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Session attempt (haiku-low): best stays 10 (2 register diffs). Tried u16 temp t = (low-byte|0x10)|(e->a&0xFF80) -> 10 (or $v0,$v0,$v1 vs target or $v1,$v1,$v0). Tried t = e->a&0xFF80 first, then store t|(...) -> 425 (reorders loads). Next step: from revision 6a40d6f1cc1d8bb47d0c, make the final OR's result land in $v1 by declaring the temporary as s32 instead of u16, or by swapping operand order of the | expression.\nu16 temp t = (lowbyte|0x10)|(e->a & 0xFF80); e->a = t\nscore 10, 2 register diffs (or operand order)",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795581648.5250177,
+  "score_before": 425,
+  "score_after": 425,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Haiku-low session: u16 temp variant and s32 temp variant (t declared s32, then e->a = t) both score 10 (2 register diffs: target `or $v1,$v1,$v0`/`sh $v1`, ours `or $v0,$v0,$v1`/`sh $v0`). Declaring the temp s32 did not change the score. Untested next step: keep the temp but write the OR with the masked high-bits term first, e.g. t = (e->a & 0xFF80) | (lowbyte|0x10), to see if the result lands in $v1.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795582846.0254185,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "Best remains 10 (saved revision 6259c91208b1, 2 register diffs). Split-temp version (u16 t = e->a&0xFF80 first) scores 415 because the target loads lhu, then lbu 1(a0), then a second lhu for the masked high bits, then andi/ori on the byte, then or. Next step: from the saved best, try reloading e->a into a separate temp for the high part so the byte path is computed first.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795585550.3809714,
+  "score_before": 415,
+  "score_after": 415,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:cb52632c9a24145dea41e643c405b6eb65373ae60d2275bd8a5f9b72ebfbbb60"
+ },
+ {
+  "function": "activate_shape_entities",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in batch but not worked this session; released unstarted.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795590352.0500288,
+  "score_before": 10,
+  "score_after": 10
  }
 ]

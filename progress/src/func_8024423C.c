@@ -72,7 +72,7 @@ void func_8025D960(EventVec *);
 s32 get_state_value(s32);
 void func_80268E6C(s32, s32);
 void func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void func_8026E4CC(EventActor *, s32);
 void func_80293208(EventState *);
 void *func_8029ACC8(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
@@ -159,7 +159,7 @@ s32 func_8024423C(EventState *event)
                     s32 i;
 
                     D_8006A9C4 -= D_80052774 + 1;
-                    if (func_8026E2F4(8) == 0) {
+                    if (flag_is_set(8) == 0) {
                         func_8026E26C(8);
                     }
                     func_8026E4CC(actor, 0);

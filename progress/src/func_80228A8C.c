@@ -14,7 +14,7 @@ void func_8022EFF4(void *, s32, s32);
 void func_8023040C(s32);
 s32 func_802304E0(s32);
 void func_80266BA4(s32, s32, void *);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 extern Blk5 D_201424;
 extern u8 D_109620[];
 extern u8 D_228904[];
@@ -68,7 +68,7 @@ void func_80228A8C(void) {
     D_80059640 = D_800755D9;
     gIconIds = func_802304E0(func_80104BC0(D_8004AE08, 4));
     func_8022EFF4(D_8004AE08, 4, gIconIds);
-    if (func_8026E2F4(0xA3) != 0) {
+    if (flag_is_set(0xA3) != 0) {
         D_80059648->mid->ent->flags |= 0x80;
     }
 }

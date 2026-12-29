@@ -1,4 +1,4 @@
-extern int func_8026E2F4(int);
+extern int flag_is_set(int);
 extern void func_802D2B40(int);
 extern int D_80052774;
 
@@ -14,7 +14,7 @@ void func_8025A1D0(void *arg0) {
     float c;
     switch (s0) {
     case 0:
-        if (func_8026E2F4(0x83) != 0) {
+        if (flag_is_set(0x83) != 0) {
             *(float *)(s2 + 0x28) = *(float *)(s2 + 0x28) - *(float *)0x203928;
             *(int *)s1 = 3;
         } else {
@@ -24,7 +24,7 @@ void func_8025A1D0(void *arg0) {
         *(short *)(s2 + 0x7A) = 0;
         return;
     case 1:
-        if (func_8026E2F4(0x83) != 0) {
+        if (flag_is_set(0x83) != 0) {
             *(float *)(s1 + 8) = 0.0f;
             *(int *)s1 = 2;
         }
@@ -50,7 +50,7 @@ void func_8025A1D0(void *arg0) {
         if (fs0 < *(float *)(s1 + 4) - *(float *)(s2 + 0x28)) {
             *(int *)s1 = 3;
         }
-        if (func_8026E2F4(0xA5) != 0) {
+        if (flag_is_set(0xA5) != 0) {
             *(float *)(s2 + 0x28) = *(float *)(s2 + 0x28) - fs0;
             *(int *)s1 = 3;
         }

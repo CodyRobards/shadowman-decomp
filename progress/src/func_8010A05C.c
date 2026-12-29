@@ -28,7 +28,7 @@ void func_80107D8C(s32, s16, s32, s32);
 s32 func_80108B80(void);
 s32 playSound(s16, s32, s32);
 void func_80109A78(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 
 static void *const jtbl_100730[20] = {
     (void *)0x0010A5CC, (void *)0x0010A3C0, (void *)0x0010A1C0, (void *)0x0010A160,
@@ -68,7 +68,7 @@ void func_8010A05C(void)
     }
     goto Lend;
 L0:
-    if (func_8026E2F4(0x7F)) {
+    if (flag_is_set(0x7F)) {
         if ((s16)D_8004DF18 != 0x14 && func_80108B80()) goto Lend;
         func_80107D8C(0x14, 0x16, 0, 0x7F);
     } else {
@@ -204,7 +204,7 @@ L7:
         if (func_80108B80()) goto Lend;
         func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
         D_8004E050 = 0;
-    } else if (func_8026E2F4(0xA8) && (s16)D_8004DF18 == 0x1F && !func_80108B80()) {
+    } else if (flag_is_set(0xA8) && (s16)D_8004DF18 == 0x1F && !func_80108B80()) {
         func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
     }
     goto Lend;

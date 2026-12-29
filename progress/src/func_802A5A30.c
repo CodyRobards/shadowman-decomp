@@ -4,7 +4,7 @@ extern char D_80036B1C[];
 s32 randomNext(void);
 f32 randomScaled(f32);
 s32 func_8023E724(void *, s32, void *, void *);
-s32 func_80299D50(s32, void *, void *, f32, f32, s32);
+s32 spawn_effect(s32, void *, void *, f32, f32, s32);
 s32 func_8029B14C(void *, void *, f32, f32, s32);
 static inline s32 Count5A30(S5A30 *p) { return p->count; }
 
@@ -27,10 +27,10 @@ void func_802A5A30(void) {
                 if ((randomNext() % 10) >= 5) {
                     func_8029B14C(sp18, sp28, 0.9f, 15.0f, 2);
                 } else {
-                    func_80299D50(0x2C, sp18, sp28, randomScaled(4.0f) + 0.2f, randomScaled(0.6f) + 0.2f, 1);
+                    spawn_effect(0x2C, sp18, sp28, randomScaled(4.0f) + 0.2f, randomScaled(0.6f) + 0.2f, 1);
                 }
                 if ((randomNext() % 10) >= 9) {
-                    func_80299D50(0x2B, sp18, sp28, randomScaled(8.0f) + 1.4f, randomScaled(0.4f) + 0.1f, 1);
+                    spawn_effect(0x2B, sp18, sp28, randomScaled(8.0f) + 1.4f, randomScaled(0.4f) + 0.1f, 1);
                 }
             }
             i++;

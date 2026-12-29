@@ -50,7 +50,7 @@ extern void func_80250C2C(Entity50 *, State50 *);
 extern void func_80250D5C(Entity50 *, State50 *);
 extern void func_802D2B40(s32);
 extern s32 playSound(s16, Vec50 *, s32);
-extern void *func_80109918(Vec50 *, s32, u16);
+extern void *play_sound_at(Vec50 *, s32, u16);
 extern void func_80109A1C(void *);
 extern void func_802D1C9C(void);
 
@@ -130,7 +130,7 @@ f32 __repair_phase_min;
             func_802D2B40(0);
             entity->selected = 0;
             playSound(0x186, &entity->position, 0);
-            D_80072C48 = func_80109918(&entity->position, 0x7F, 0x185);
+            D_80072C48 = play_sound_at(&entity->position, 0x7F, 0x185);
         }
         return;
     case 2:
@@ -174,7 +174,7 @@ f32 __repair_phase_min;
                 entity->position.x += *(f32 *)0x20325C;
                 break;
             }
-            D_80072C48 = func_80109918(&entity->position, 0x7F, 0x185);
+            D_80072C48 = play_sound_at(&entity->position, 0x7F, 0x185);
             state->timer = 1;
             return;
         }

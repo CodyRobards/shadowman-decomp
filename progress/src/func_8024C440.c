@@ -1,4 +1,4 @@
-s32 func_80109918(void *, s32, s32);
+s32 play_sound_at(void *, s32, s32);
 s32 func_80109A1C(s32);
 s32 buildYawMatrix(f32);
 s32 func_8026E4E8(void *, s32);
@@ -83,11 +83,11 @@ void func_8024C440(void *arg0)
         *((s32 *) (inline_fn(temp_s0) + 0)) = 3;
         if ((*((u8 *) (inline_fn(*((s32 **) (inline_fn(arg0) + 0xC))) + 0x28))) == 1)
         {
-          *((s32 *) (inline_fn(temp_s0) + 0x20)) = func_80109918(temp_s1 + 0x24, 0x7F, 0xED);
+          *((s32 *) (inline_fn(temp_s0) + 0x20)) = play_sound_at(temp_s1 + 0x24, 0x7F, 0xED);
         }
         else
         {
-          *((s32 *) (inline_fn(temp_s0) + 0x20)) = func_80109918(temp_s1 + 0x24, 0x7F, 0xF4);
+          *((s32 *) (inline_fn(temp_s0) + 0x20)) = play_sound_at(temp_s1 + 0x24, 0x7F, 0xF4);
         }
       }
       temp_fv0f_3 = (*((f32 *) (inline_fn(temp_s0) + 4))) + (2.0f * gFrameDelta);

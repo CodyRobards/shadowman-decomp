@@ -31,7 +31,7 @@ s32 func_80262ED8();
 s32 get_state_value();
 s32 func_80268E6C();
 s32 func_8026E26C();
-s32 func_8026E2F4();
+s32 flag_is_set();
 s32 func_802A2C1C();
 s32 clear_slot_actors();
 extern u8 D_203AEC[];
@@ -77,7 +77,7 @@ void func_8024C060(Arg *arg0)
     state = s1->unk6C;
     if (*state == 0) {
         *state = 1;
-        if (func_8026E2F4(s1->unk7A + 0x22) != 0) {
+        if (flag_is_set(s1->unk7A + 0x22) != 0) {
             sp18[0] = 0.0f;
             sp18[1] = K_202EC4;
             sp18[2] = K_202EC8;
@@ -115,7 +115,7 @@ void func_8024C060(Arg *arg0)
             return;
         }
         if (temp_f20 < K_202ECC) {
-            if (func_8026E2F4((s16)temp_a0 + 0x22) != 0) {
+            if (flag_is_set((s16)temp_a0 + 0x22) != 0) {
                 func_80108AAC(0x55, 0x3F, 0x7FFF);
             } else if (get_state_value(8) >= 0x64) {
                 sp38[0] = 0.0f;
@@ -153,7 +153,7 @@ void func_8024C060(Arg *arg0)
     }
     if (temp_f20 < K_202ED4) {
         D_80075AA4 += 1;
-        if (func_8026E2F4(0x28) == 0) {
+        if (flag_is_set(0x28) == 0) {
             func_80108AAC(0x52, 0x3F, 0x7FFF);
             func_8026E26C(0x28);
         }

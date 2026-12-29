@@ -10,13 +10,13 @@ extern G *gActor;
 extern u8 D_800312D0[];
 extern V3 D_2142E8;
 extern V3 D_2142F4;
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_8023B094(void *);
 void func_8027363C(s32, s32);
 
 void func_80277A34(void) {
-    if (func_8026E2F4(0x8A) == 0) {
+    if (flag_is_set(0x8A) == 0) {
         G *g = D_8007B0B0;
         s32 state = g->unk9A;
         if (state == 2) {

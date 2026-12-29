@@ -9,7 +9,7 @@ typedef struct { u8 pad0[8]; u16 unk8; } C_802B6C20;
 typedef struct { B_802B6C20 *unk0; C_802B6C20 *unk4; } A_802B6C20;
 extern V_802B6C20 D_80036B1C;
 extern s16 D_00216C40;
-s32 func_80109918(void *, s32, s16);
+s32 play_sound_at(void *, s32, s16);
 void play_effect_sound(void *, s32);
 void func_802A6508(void *, s32);
 void func_802A6588(void *, void *);
@@ -49,7 +49,7 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
             s32 temp = D_00216C40;
             arg0->unk51 = state + 1;
             arg0->unk30 = arg0->unk2C = value;
-            arg0->unk1C = func_80109918(arg0->unk54, 0x7F, temp);
+            arg0->unk1C = play_sound_at(arg0->unk54, 0x7F, temp);
         }
     }
     arg0->unk90 = arg0->unk6C;

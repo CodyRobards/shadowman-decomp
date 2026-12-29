@@ -41,7 +41,7 @@ extern S8005E9F0 *D_8005E9F0;
 extern s32 D_80069738;
 extern Part80249744 *D_800698A0;
 s32 func_80237428();
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 
 void func_80249744(Arg80249744 *arg0) {
     Obj80249744 *obj;
@@ -50,7 +50,7 @@ void func_80249744(Arg80249744 *arg0) {
     s32 idx;
     f32 k;
 
-    if (func_8026E2F4(0xA7) != 0) {
+    if (flag_is_set(0xA7) != 0) {
         obj = arg0->obj;
         slot = obj->slot;
         if (obj->unk71 == D_8002D2B4) {

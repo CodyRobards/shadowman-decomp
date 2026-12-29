@@ -1,5 +1,5 @@
 #define F(e, t, o) (*(t *)((u8 *)(e) + (o)))
-s32 create_task();
+s32 func_80239398();
 void *alloc_object();
 s32 func_8023C43C();
 s32 func_80261408();
@@ -26,7 +26,7 @@ s32 func_80261B14(void *arg0, s32 arg1) {
     } else {
         F(s0, f32, 0xC) = F(arg0, s32, 0x18);
         F(s0, f32, 0x10) = F(arg0, s32, 0x18);
-        F(s0, s32, 0x88) = create_task(*(s32 *)((D_8005EA0C * 4) + func_80261408()), s0, arg1, D_24F54C, 0x20000);
+        F(s0, s32, 0x88) = func_80239398(*(s32 *)((D_8005EA0C * 4) + func_80261408()), s0, arg1, D_24F54C, 0x20000);
         return 1;
     }
     func_8023C43C(s0);

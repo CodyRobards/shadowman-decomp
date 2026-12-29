@@ -36,7 +36,7 @@ typedef struct
   f32 matrix[3][3];
 } Matrix662B4;
 extern s32 func_80108B30(void);
-extern s32 func_80109918(s32, s32, s16);
+extern s32 play_sound_at(s32, s32, s16);
 extern s16 D_216C08;
 extern void func_80109DB4();
 extern void setMem(void *, s32, s32);
@@ -176,7 +176,7 @@ void func_802662B4(s32 arg0)
   }
   if (result != 0)
   {
- do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = func_80109918((s32) D_8007558C, 0x7F, D_216C08); } func_8026B618(arg0, 1); } while (0);
+ do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = play_sound_at((s32) D_8007558C, 0x7F, D_216C08); } func_8026B618(arg0, 1); } while (0);
     func_8026B718(arg0, -1);
     func_8022B114(3, 2.0f, 1.0f, 0.0f);
   }

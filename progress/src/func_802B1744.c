@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 f32 randomOffset(f32);                             /* extern */
 f32 randomScaled(f32);                             /* extern */
-void *func_80299D50(s32, s32, s32, f32, f32, s32); /* extern */
+void *spawn_effect(s32, s32, s32, f32, f32, s32); /* extern */
 M2C_UNK func_802B6E54(void *);                      /* extern */
 extern M2C_UNK D_80036B1C;
 extern f32 D_8006A510[0xA3];
@@ -31,7 +31,7 @@ void func_802B1744(void *arg0, s32 arg1) {
         sp18[1] = M2C_FIELD(&D_8006A510, f32 *, 0x84) + randomOffset(temp_fs0);
         sp18[2] = M2C_FIELD(&D_8006A510, f32 *, 0x88) + randomOffset(temp_fs0);
         temp_fs0_2 = randomScaled(*(f32 *)0x21696C) + *(f32 *)0x216970;
-        func_80299D50(0x34, sp18, &D_80036B1C, temp_fs0_2, randomScaled(*(f32 *)0x216974) + *(f32 *)0x216978, 3);
+        spawn_effect(0x34, sp18, &D_80036B1C, temp_fs0_2, randomScaled(*(f32 *)0x216974) + *(f32 *)0x216978, 3);
         if (!(M2C_FIELD(arg0, const u8 *, 0x50) & 4)) {
             func_802B6E54(arg0);
             M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, const u8 *, 0x50) | 4);

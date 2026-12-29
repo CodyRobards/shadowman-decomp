@@ -2,7 +2,7 @@ s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8023E724(void *, s32, void *, void *);
-s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
+s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 func_8029B14C(f32 *, f32 *, s32, f32, s32);
 extern char D_80036B1C[];
 extern f32 D_8007DB88[];
@@ -43,7 +43,7 @@ void func_802A2098(void *arg0)
             fv = randomScaled(*(f32 *)0x215FE8);
             n = 0x2C;
         }
-        func_80299D50(n, sp28, sp18, fs, fv + k, 1);
+        spawn_effect(n, sp28, sp18, fs, fv + k, 1);
     }
     idx = randomNext();
     if ((idx % 10) >= 9) {
@@ -51,12 +51,12 @@ void func_802A2098(void *arg0)
             fs = randomScaled(*(f32 *)0x215FEC) + *(f32 *)0x215FF0;
             fv = randomScaled(*(f32 *)0x215FF4);
             n = 3;
-          func_80299D50(n, sp28, sp18, fs, fv + *(f32 *)0x216004, 1);
+          spawn_effect(n, sp28, sp18, fs, fv + *(f32 *)0x216004, 1);
         } else {
             fs = randomScaled(*(f32 *)0x215FF8) + *(f32 *)0x215FFC;
             fv = randomScaled(*(f32 *)0x216000);
             n = 0x2B;
-          func_80299D50(n, sp28, sp18, fs, fv + *(f32 *)0x216004, 1);
+          spawn_effect(n, sp28, sp18, fs, fv + *(f32 *)0x216004, 1);
         }
     }
     {

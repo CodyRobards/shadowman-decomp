@@ -155,7 +155,7 @@ void setMem(void *, s32, s32);
 void func_8010B5DC(void);
 void func_80276050(void);
 void func_802D2180(Obj *);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void apply_actor_damage(void);
 void func_802D2B40(s32);
 void func_8023B094(Obj *);
@@ -206,7 +206,7 @@ void func_80282AB0(void) {
         func_802D2180(gBody);
         return;
     }
-    if (func_8026E2F4(0x71) == 0) {
+    if (flag_is_set(0x71) == 0) {
         apply_actor_damage();
         if (gActor->m48 & 0x10000) {
             func_802D2B40(8);

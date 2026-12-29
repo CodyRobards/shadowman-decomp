@@ -19,7 +19,7 @@ s32 setMem();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 func_8023E724();
-s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
+s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 func_8029B14C(f32 *, f32 *, f32, f32, s32);
 extern u8 D_217D88[];
 typedef struct { f32 x, y, z; } F32x3;
@@ -81,7 +81,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
                     func_8029B14C(sp28, sp38, 0.9f, 15.0f, 2);
                 } else {
                     temp_fs0 = randomScaled(*(f32 *)0x217DB0) + temp_fs1f;
-                    func_80299D50(0x2C, sp28, sp38, temp_fs0, randomScaled(*(f32 *)0x217DB4) + temp_fs1f, 1);
+                    spawn_effect(0x2C, sp28, sp38, temp_fs0, randomScaled(*(f32 *)0x217DB4) + temp_fs1f, 1);
                 }
                 if (var_s4 != NULL) {
                     *(F32x3 *)((char *)(((char *) (var_s4) + var_s0 * 0xC)) + 0x0) = *(F32x3 *)&sp28[0];
@@ -89,7 +89,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
                 temp_ret = randomNext();
                 if ((temp_ret % 10) >= 9) {
                     temp_fs0_2 = randomScaled(*(f32 *)0x217DB8) + *(f32 *)0x217DBC;
-                    func_80299D50(0x2B, sp28, sp38, temp_fs0_2, randomScaled(*(f32 *)0x217DC0) + *(f32 *)0x217DC4, 1);
+                    spawn_effect(0x2B, sp28, sp38, temp_fs0_2, randomScaled(*(f32 *)0x217DC0) + *(f32 *)0x217DC4, 1);
                 }
                 var_s0 += 1;
             } while (var_s0 < (u32) (*(s16 *)((s8 *)temp_s2 + 0x3E)));

@@ -15,7 +15,7 @@ s32 func_802546D0(Obj *, f32);
 s32 func_80254770(Obj *, f32);
 s32 func_8025A390(s32);
 void func_8025BF10(Actor *);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3f *);
 void func_8026E26C(s32);
 void func_8026E82C(Vec3f *, s32);
@@ -91,7 +91,7 @@ void func_802548FC(Actor *arg0) {
         switch (door->state) {
         case 0:
             if (arg0->id == 0x31) {
-                if (func_8026E2F4(func_8025A390(gLevelId)) != 0) {
+                if (flag_is_set(func_8025A390(gLevelId)) != 0) {
                     obj->m7A |= 2;
                 }
             } else {
@@ -151,7 +151,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         break;
                     case 9:
                         if (gLevelId == 8 && D_8005EA0C == 0) {
-                            if (func_8026E2F4(0xA1) != 0) {
+                            if (flag_is_set(0xA1) != 0) {
                                 break;
                             }
                             func_8026E26C(0xA1);

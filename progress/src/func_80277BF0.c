@@ -48,7 +48,7 @@ typedef struct {
     Child *f8;
 } Arg0;
 
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void func_8023B094(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_8027363C(void *, s32);
@@ -72,7 +72,7 @@ void func_80277BF0(Arg0 *arg0) {
     Vec3 pos;
     Vec3 rot;
 
-    if (func_8026E2F4(0x8A) != 0) {
+    if (flag_is_set(0x8A) != 0) {
         return;
     }
     child = arg0->f8;

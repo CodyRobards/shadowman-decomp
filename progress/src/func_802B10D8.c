@@ -9,7 +9,7 @@ typedef struct { u8 pad[0x80]; f32 unk80; f32 unk84; f32 unk88; } S_D_8006A510;
 
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-M2C_UNK func_80299D50(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32);
+M2C_UNK spawn_effect(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32);
 M2C_UNK func_8029CFA0(f32 *, M2C_UNK *, f32, f32);
 M2C_UNK play_effect_sound(void *, M2C_UNK);
 M2C_UNK func_802A6588(void *, void *);
@@ -52,7 +52,7 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
             sp28[1] += randomOffset(temp_fs0);
             sp28[2] += randomOffset(temp_fs0);
             temp_fs0 = randomScaled(*(f32 *)0x216924) + *(f32 *)0x216928;
-            func_80299D50(0x2D, sp28, &D_80036B1C, temp_fs0, randomScaled(*(f32 *)0x21692C) + *(f32 *)0x216930, 1);
+            spawn_effect(0x2D, sp28, &D_80036B1C, temp_fs0, randomScaled(*(f32 *)0x21692C) + *(f32 *)0x216930, 1);
         }
         play_effect_sound(arg0, 5);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
@@ -71,9 +71,9 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
         temp_fs0 = temp_fs0 + temp_fs1f;
         temp_fs0g = randomScaled(temp_fs1);
         temp_fs0f = *(f32 *)0x216944;
-        func_80299D50(3, sp18, &D_80036DE4, temp_fs0, temp_fs0g + temp_fs0f, 1);
+        spawn_effect(3, sp18, &D_80036DE4, temp_fs0, temp_fs0g + temp_fs0f, 1);
         temp_fs0 = randomScaled(temp_fs2) + temp_fs1f;
-        func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0, randomScaled(temp_fs1) + temp_fs0f, 3);
+        spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0, randomScaled(temp_fs1) + temp_fs0f, 3);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
         return;
     }
@@ -89,9 +89,9 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
         temp_fs0 = temp_fs0 + temp_fs1f;
         temp_fs0g = randomScaled(temp_fs1);
         temp_fs0f = *(f32 *)0x216958;
-        func_80299D50(3, sp18, &D_80036DE4, temp_fs0, temp_fs0g + temp_fs0f, 1);
+        spawn_effect(3, sp18, &D_80036DE4, temp_fs0, temp_fs0g + temp_fs0f, 1);
         temp_fs0 = randomScaled(temp_fs2) + temp_fs1f;
-        func_80299D50(0x34, sp18, &D_80036DE4, temp_fs0, randomScaled(temp_fs1) + temp_fs0f, 3);
+        spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0, randomScaled(temp_fs1) + temp_fs0f, 3);
         if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
             func_802B6E54(arg0);
             M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) | 4);

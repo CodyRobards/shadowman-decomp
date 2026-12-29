@@ -1,4 +1,4 @@
-s32 func_80109918(void *, s32, s32);
+s32 play_sound_at(void *, s32, s32);
 s32 playSound(s32, s32 *, s32, void *);
 s32 func_80109A1C(void);
 extern s32 D_8007558C;
@@ -36,7 +36,7 @@ void func_8025260C(void *arg0) {
             *(s32 *)temp_s0 = 2;
             *(s16 *)(temp_a3 + 0x7A) = 0;
             playSound(-1, &D_8007558C, 0, temp_a3);
-            *(s32 *)(temp_s0 + 0x24) = func_80109918(temp_a3 + 0x24, 0x7F, 0x1BD);
+            *(s32 *)(temp_s0 + 0x24) = play_sound_at(temp_a3 + 0x24, 0x7F, 0x1BD);
         }
         return;
     case 2:

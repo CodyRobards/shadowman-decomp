@@ -2,7 +2,7 @@ f32 sqrtf(f32, f32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8025DAB8(f32 *, f32 (*)[3]);
-s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
+s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 func_8029CFA0(f32 *, f32 *, f32, f32);
 s32 func_802A6588(void *, void *);
 s32 func_802B6E54(void *);
@@ -75,7 +75,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp98.y += randomOffset(temp_f20_3);
     sp98.z += randomOffset(temp_f20_3);
     temp_f20_3 = randomScaled(*(f32 *)0x216368) + *(f32 *)0x21636C;
-    func_80299D50(0x2D, &sp98.x, &D_80036B1C, temp_f20_3, randomScaled(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
+    spawn_effect(0x2D, &sp98.x, &D_80036B1C, temp_f20_3, randomScaled(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
     *(s32 *)((char *)arg0 + 0x30) = 0;
     return;
   }
@@ -136,8 +136,8 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp38.y = randomScaled(temp_f21_2) + *(f32 *)0x216380;
     temp_f20_5 = *(f32 *)0x216384;
     temp_f21 = randomScaled(temp_f20_5) + *(f32 *)0x216388;
-    func_80299D50(3, &sp28.x, &sp38.x, temp_f21, randomScaled(temp_f20_5) + *(f32 *)0x21638C, 1);
-    func_80299D50(5, &sp28.x, 0, temp_f21_2, *(f32 *)0x216390, 3);
+    spawn_effect(3, &sp28.x, &sp38.x, temp_f21, randomScaled(temp_f20_5) + *(f32 *)0x21638C, 1);
+    spawn_effect(5, &sp28.x, 0, temp_f21_2, *(f32 *)0x216390, 3);
     if (!(*(u8 *)((char *)arg0 + 0x50) & 4))
     {
       func_802B6E54(arg0);

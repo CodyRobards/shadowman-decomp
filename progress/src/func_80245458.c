@@ -1,5 +1,5 @@
 extern s32 func_80245684(void *);
-extern s32 func_8026E2F4(s32);
+extern s32 flag_is_set(s32);
 extern s32 func_8026E26C(s32);
 extern void func_80245614(void *);
 s32 func_80245458(void *arg0) {
@@ -12,13 +12,13 @@ s32 func_80245458(void *arg0) {
             switch (*((u8 *)p + 0x38)) {
             case 0: break;
             case 1:
-                if (!func_8026E2F4(0x67)) func_8026E26C(0x67);
+                if (!flag_is_set(0x67)) func_8026E26C(0x67);
                 break;
             case 2:
-                if (!func_8026E2F4(0x68)) func_8026E26C(0x68);
+                if (!flag_is_set(0x68)) func_8026E26C(0x68);
                 break;
             case 3:
-                if (!func_8026E2F4(0x69)) func_8026E26C(0x69);
+                if (!flag_is_set(0x69)) func_8026E26C(0x69);
                 break;
             case 4: *((u16 *)((u8 *)p + 0x96)) = 4; break;
             case 5: *((u16 *)((u8 *)p + 0x96)) = 5; break;

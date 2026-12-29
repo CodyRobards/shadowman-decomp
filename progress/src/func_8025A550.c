@@ -24,7 +24,7 @@ extern VecA550 D_80072C70[];
 extern s32 gLevelId;
 extern s32 D_80074BF4;
 extern u8 D_8007DB98;
-void *func_80109918(s32, s32, u16);
+void *play_sound_at(s32, s32, u16);
 u32 randomNext(void);
 void func_8022E848(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
 f32 randomOffset(f32);
@@ -120,7 +120,7 @@ void func_8025A550(ObjectA550 *obj)
         if (D_80072C50[i] == NULL)
         {
           D_80072C70[i] = point;
-          D_80072C50[i] = func_80109918((s32) &D_80072C70[i], 0x7F, 0xE8);
+          D_80072C50[i] = play_sound_at((s32) &D_80072C70[i], 0x7F, 0xE8);
         }
         loadedObject = D_80036B9C;
         func_8022E848(&actor->pos, &point, randomOffset(1.5f) + 6.0f, 0, 60, 2, 0, colors);

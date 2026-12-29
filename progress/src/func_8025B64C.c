@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8026E2F4(M2C_UNK);                         /* extern */
+s32 flag_is_set(M2C_UNK);                         /* extern */
 
 void func_8025B64C(void *arg0) {
     s32 *temp_v1;
 
-    if (func_8026E2F4(0xA4) != 0) {
+    if (flag_is_set(0xA4) != 0) {
         temp_v1 = M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 **, 0x6C);
         if (*temp_v1 != 1) {
             *temp_v1 = 1;

@@ -4,7 +4,7 @@ typedef struct { s32 state; u8 pad4[0x18]; s32 timer; s32 limit; } St8024F920;
 typedef struct { u8 pad0[0x24]; Vec8024F920 pos; u8 pad30[4]; u8 mtx[0x30]; Info8024F920 *info; u8 pad68[4]; St8024F920 *st; } Obj8024F920;
 typedef struct { u8 pad0[8]; Obj8024F920 *obj; } Arg8024F920;
 s32 func_80254840(void *, f32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 f32 func_802369D8(void *, void *);
 s32 playSound(s16, s32, s32);
 void transformVector(f32, f32, f32, void *, void *);
@@ -26,7 +26,7 @@ void func_8024F920(Arg8024F920 *arg0) {
         st->state = 1;
         break;
     case 1:
-        if (func_8026E2F4(0x9B)) {
+        if (flag_is_set(0x9B)) {
             st->state = 3;
         }
         break;

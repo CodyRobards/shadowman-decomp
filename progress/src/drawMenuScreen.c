@@ -7,7 +7,7 @@ typedef struct
 } MenuColor;
 typedef struct 
 {
-  s16 id;            /* unlock flag id checked with func_8026E2F4 when the menu is built */
+  s16 id;            /* unlock flag id checked with flag_is_set when the menu is built */
   u8 enabled;        /* only drawn, and only selectable, while this is non-zero */
   u8 statsIndex;     /* row of entryStats shown beside the name */
   u8 *labels[6];     /* localized name, one per language */

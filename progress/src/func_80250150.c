@@ -11,7 +11,7 @@ extern s32 D_80072C44;
 extern Vec_80250150 D_80073370;
 extern Vec_80250150 D_80073380;
 extern Cam_80250150 gCamera;
-s32 func_80109918(u8 *, s32, s32);
+s32 play_sound_at(u8 *, s32, s32);
 s32 func_80230EC0(void *, s32);
 void func_80263D48(Emit_80250150 *);
 void calcAnglesToTarget(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
@@ -26,7 +26,7 @@ void func_80250150(Task_80250150 *task) {
         D_8002DC8C.unk14 = handle;
         D_8002DCA4.unk14 = handle;
         task->state++;
-        D_80072C44 = func_80109918((u8 *)&obj->pos, 0x7F, 0x145);
+        D_80072C44 = play_sound_at((u8 *)&obj->pos, 0x7F, 0x145);
     } else {
         Vec_80250150 offset;
         f32 height;

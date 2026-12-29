@@ -33,7 +33,7 @@ typedef struct
 } T2AC6AC;
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_80299D50(s32, V2AC6AC *, s32 *, f32, f32, s32);
+void spawn_effect(s32, V2AC6AC *, s32 *, f32, f32, s32);
 R2AC6AC *func_8029B14C(V2AC6AC *, V2AC6AC *, f32, f32, s32);
 void func_802A6448(O2AC6AC *);
 void func_802A6508(O2AC6AC *, s32);
@@ -79,7 +79,7 @@ void func_802AC6AC(O2AC6AC *arg0)
       {
         f32 factor = 0.15f;
         f32 random = randomScaled(factor);
-        func_80299D50(0x29, &v, &D_80036B1C, 8.0f, random + factor, 1);
+        spawn_effect(0x29, &v, &D_80036B1C, 8.0f, random + factor, 1);
         c = factor;
       }
       point = &p;
@@ -90,7 +90,7 @@ void func_802AC6AC(O2AC6AC *arg0)
         p.y += randomOffset(a);
         p.z += randomOffset(a);
         s = randomScaled(4.0f) + b;
-        func_80299D50(0x29, point, &D_80036B1C, s, randomScaled(0.45f) + c, 1);
+        spawn_effect(0x29, point, &D_80036B1C, s, randomScaled(0.45f) + c, 1);
       }
 
       if (!(arg0->flags & 4))

@@ -20,7 +20,7 @@ typedef struct {
 s32 randomNext();
 void func_802A7CD4(Obj2798 *);
 f32 randomOffset(f32);
-s32 func_80109918(void *, s32, s16);
+s32 play_sound_at(void *, s32, s16);
 void *func_80103878(s32, s32, s32);
 void func_802A6508(Obj2798 *, s32);
 extern const s16 D_216C1A;
@@ -59,6 +59,6 @@ void func_802B2798(Obj2798 *arg0) {
     }
 
     func_802A6508(arg0, 0x29);
-    arg0->field_1C = func_80109918(arg0->field_54, 0x7F, D_216C1A);
+    arg0->field_1C = play_sound_at(arg0->field_54, 0x7F, D_216C1A);
     arg0->field_50 |= 2;
 }

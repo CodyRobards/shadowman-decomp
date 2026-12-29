@@ -76,7 +76,7 @@ extern View D_80075574;
 extern SpawnNode *D_8007BD60;
 extern SpawnNode *D_8007BD64;
 s32 playSound(s16, s32, s32);
-void *func_80109918(s32, s32, s16);
+void *play_sound_at(s32, s32, s16);
 s8 *setMem(s8 *, s8, s32);
 f32 randomScaled(f32);
 void transform_vec3(void *, void *, void *);
@@ -162,7 +162,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     if (D_800458F0[0] == 0 || (s16) node->subtype != 2) {
         play_effect_sound(node, 0);
         if (node->def->entries[node->index].sound38.word != -1) {
-            node->sound = func_80109918((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
+            node->sound = play_sound_at((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
         }
     }
     node->next = D_8007BD64;

@@ -4,7 +4,7 @@ s32 func_8023F58C(void *, void *, void *);
 s32 func_8023F818(void *, f32);
 s32 func_8023FA1C(void *, void *, void *);
 s32 func_8025D960(void *);
-s32 func_80299D50(s32, s32, s32, f32, f32, s32);
+s32 spawn_effect(s32, s32, s32, f32, f32, s32);
 s32 func_802A6448(void *);
 s32 func_802A6508(void *, s32);
 s32 update_effect();
@@ -62,13 +62,13 @@ void func_802B43A0(Rec *r) {
         sp28.x -= r->v6C.x * 2.0f;
         sp28.y -= r->v6C.y * 2.0f;
         sp28.z -= r->v6C.z * 2.0f;
-        func_80299D50(0x46, (s32)&sp28, (s32)&D_80036B1C, 8.0f, randomScaled(0.15f) + 0.15f, 1);
+        spawn_effect(0x46, (s32)&sp28, (s32)&D_80036B1C, 8.0f, randomScaled(0.15f) + 0.15f, 1);
         for (i = 0; i < 3; i++) {
             sp18 = sp28;
             sp18.x += randomOffset(75.0f);
             sp18.y += randomOffset(75.0f);
             sp18.z += randomOffset(75.0f);
-            func_80299D50(0x46, (s32)&sp18, (s32)&D_80036B1C, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
+            spawn_effect(0x46, (s32)&sp18, (s32)&D_80036B1C, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
         }
         r->m51++;
     }

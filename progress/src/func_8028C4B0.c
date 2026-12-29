@@ -41,7 +41,7 @@ s32 playSound(s32, s32, s32, s32);
 s32 randomNext(void);
 s32 func_8022DEA0(void);
 s32 func_8023B094(G8028C4B0 *);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void apply_actor_damage(void);
 void func_8028C94C(void);
 void set_actor_state(s32);
@@ -78,7 +78,7 @@ void func_8028C4B0(void) {
         gActor->m44 |= 0x10;
         return;
     }
-    if (func_8026E2F4(0x83) == 0) {
+    if (flag_is_set(0x83) == 0) {
         gActor->m44 |= 0x10;
         return;
     }

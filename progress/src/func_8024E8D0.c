@@ -7,7 +7,7 @@ s32 playSound(s32, V3 *, s32);
 s16 func_80231A5C(Obj *);
 void transformVector(f32, f32, f32, V3 *, void *);
 void func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void func_8026E4CC(Obj *, s32);
 extern s32 gLevelId;
 
@@ -23,7 +23,7 @@ void func_8024E8D0(Actor *arg0) {
     obj->f78 = 1;
     data = obj->data;
     obj->f7E &= 0xFFFE;
-    if (data->state == 0 && gLevelId == 4 && func_8026E2F4(0x44) != 0) {
+    if (data->state == 0 && gLevelId == 4 && flag_is_set(0x44) != 0) {
         func_8026E4CC(obj, obj->f7A);
         t = obj->info->h12 * 2;
         transformVector(0.0f, 0.0f, t, &v, obj->rot);

@@ -4,7 +4,7 @@ typedef struct { u8 pad0[2]; u8 flag; u8 id; s16 x, y, z; u8 padA[2]; f32 vy; } 
 typedef struct { u8 pad0[0x24]; V_5CAA4 pos; f32 unk30; } P_5CAA4;
 typedef struct { u8 pad0[7]; u8 id; u8 pad8[0x2C]; } T_5CAA4;
 void func_802D0850(void *);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void func_8026E26C(s32);
 u8 func_8025FEA0(s32);
 void func_8025BF90(s32);
@@ -24,7 +24,7 @@ extern V_5CAA4 D_80074F70;
 void func_8025CAA4(void) {
     func_802D0850(D_20A0B0);
     gLevelId = gEffectState;
-    if (func_8026E2F4(0x20) != 0) {
+    if (flag_is_set(0x20) != 0) {
         switch (gLevelId) {
         case 1:
             gLevelId = 0x11;

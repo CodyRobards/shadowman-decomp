@@ -57,7 +57,7 @@ s32 func_8025BF10();
 s32 func_8025FEA0();
 s32 get_state_value();
 s32 func_8026E4CC();
-s32 func_80299D50(s32, Vec3f *, Vec3f *, f32, f32, s32);
+s32 spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 s32 func_8029D29C();
 s32 func_8029E4BC(Vec3f *, f32);
 extern char D_203A10[];
@@ -167,14 +167,14 @@ dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;out
                         pos.x = obj->center.x + randomOffset(obj->model->radius);
                         pos.y = obj->center.y + randomOffset(obj->model->radius);
                         pos.z = obj->center.z + randomOffset(obj->model->radius);
-                        func_80299D50(0xF, &pos, &rot, randomScaled(4.0f) + 3.0f, randomScaled(0.2f) + 0.2f, 1);
+                        spawn_effect(0xF, &pos, &rot, randomScaled(4.0f) + 3.0f, randomScaled(0.2f) + 0.2f, 1);
                     }
                     D_8002DC44 = 2;
                 } else {
                     D_8002DC44 = 0x19;
                 }
             }
-            func_80299D50(3, &obj->center, &rot, randomScaled(16.0f) + 4.0f, randomScaled(0.125f) + 0.1f, 1);
+            spawn_effect(3, &obj->center, &rot, randomScaled(16.0f) + 4.0f, randomScaled(0.125f) + 0.1f, 1);
             mesh = obj->model->meshes;
             for (i = 0; (obj->model->meshCount < 0x80 ? obj->model->meshCount : 0x80) > i; i++, mesh++, outMesh++) {
                 Tri *src;

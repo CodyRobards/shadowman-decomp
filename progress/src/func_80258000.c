@@ -1,5 +1,5 @@
 void func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 extern s32 D_80052774;
 void func_80258000(void *arg0) {
     f32 temp_fv0;
@@ -15,7 +15,7 @@ void func_80258000(void *arg0) {
     temp_v1 = *(s32 *)(temp_s0 + 0);
     switch (temp_v1) {
     case 0:
-        if (func_8026E2F4(0x62) != 0) {
+        if (flag_is_set(0x62) != 0) {
             *(f32 *)(temp_s1 + 0x2C) = *(f32 *)(temp_s1 + 0x2C) - *(f32 *)0x2037F0;
             *(s32 *)(temp_s0 + 0) = 3;
             return;

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80109A1C(s32);                         /* extern */
 M2C_UNK func_8024ED8C(void *);                      /* extern */
-s32 func_8026E2F4(M2C_UNK);                         /* extern */
+s32 flag_is_set(M2C_UNK);                         /* extern */
 
 void func_8024A6AC(void *arg0) {
     s32 temp_a0;
     void *temp_s0;
 
-    if (func_8026E2F4(0xA7) != 0) {
+    if (flag_is_set(0xA7) != 0) {
         temp_s0 = M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x6C);
         temp_a0 = M2C_FIELD(temp_s0, s32 *, 4);
         if (temp_a0 != 0) {

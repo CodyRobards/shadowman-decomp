@@ -1,6 +1,6 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void *func_80299D50(s32, f32 *, void *, f32, f32, s32);
+void *spawn_effect(s32, f32 *, void *, f32, f32, s32);
 void *spawn_effect_actor(f32, s32, s32, s32);
 void func_802A6508(void *, s32);
 void func_802A6588(void *, void *);
@@ -55,12 +55,12 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
       pos[0] = obj->x;
       pos[1] = obj->y;
       pos[2] = obj->z;
-      func_80299D50(0x29, pos, &D_80036B1C, 8.0f, randomScaled(0.15f) + 0.15f, 1);
+      spawn_effect(0x29, pos, &D_80036B1C, 8.0f, randomScaled(0.15f) + 0.15f, 1);
       for (i = 0; i < 6; i++) {
         pos[0] = obj->x + randomOffset(75.0f);
         pos[1] = obj->y + randomOffset(75.0f);
         pos[2] = obj->z + randomOffset(75.0f);
-        func_80299D50(0x29, pos, &D_80036B1C, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
+        spawn_effect(0x29, pos, &D_80036B1C, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
       }
       spawn_effect_actor(40.0f, D_8007BD38, gEffectContactIndex, 1);
       obj->unk_30 = obj->unk_2C = 0.0f;
@@ -75,7 +75,7 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
         pos[0] = obj->x + randomOffset(50.0f);
         pos[1] = obj->y + randomOffset(50.0f);
         pos[2] = obj->z + randomOffset(50.0f);
-        func_80299D50(0x29, pos, &D_80036B1C, randomScaled(3.0f) + 1.5f, randomScaled(0.45f) + 0.15f, 1);
+        spawn_effect(0x29, pos, &D_80036B1C, randomScaled(3.0f) + 1.5f, randomScaled(0.45f) + 0.15f, 1);
       }
     }
   }

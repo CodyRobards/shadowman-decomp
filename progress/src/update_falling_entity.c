@@ -4,8 +4,8 @@ f32 math_sin(f32);
 s32 setMem(f32 *, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_8026E2F4(s32);
-void *func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
+s32 flag_is_set(s32);
+void *spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 typedef struct 
 {
   s32 values[4];
@@ -75,7 +75,7 @@ void update_falling_entity(void *arg0)
       return;
 
     case 1:
-      if (func_8026E2F4(0x8E) != 0)
+      if (flag_is_set(0x8E) != 0)
     {
       *((s32 *) (((char *) temp_s0) + 0)) = 2;
       *((f32 *) (((char *) temp_s0) + 8)) = 0.0f;
@@ -152,10 +152,10 @@ void update_falling_entity(void *arg0)
           sp38[2] = temp_fv0f;
           sp28[1] = randomScaled(temp_fs1);
           temp_fs0 = randomScaled(temp_fs0f) + (*((f32 *) 0x2039DC));
-          *((s16 *) (((char *) func_80299D50(0x2C, sp38, sp28, temp_fs0, randomScaled(*((f32 *) 0x2039E0)) + (*((f32 *) 0x2039E4)), 1)) + 0x70)) = -1;
+          *((s16 *) (((char *) spawn_effect(0x2C, sp38, sp28, temp_fs0, randomScaled(*((f32 *) 0x2039E0)) + (*((f32 *) 0x2039E4)), 1)) + 0x70)) = -1;
           sp28[1] = randomScaled(temp_fs1);
           temp_fs0_2 = randomScaled(temp_fs0f) + (*((f32 *) 0x2039E8));
-          *((s16 *) (((char *) func_80299D50(0xF, sp38, sp28, temp_fs0_2, randomScaled(*((f32 *) 0x2039EC)) + (*((f32 *) 0x2039F0)), 1)) + 0x70)) = -1;
+          *((s16 *) (((char *) spawn_effect(0xF, sp38, sp28, temp_fs0_2, randomScaled(*((f32 *) 0x2039EC)) + (*((f32 *) 0x2039F0)), 1)) + 0x70)) = -1;
           return;
         }
         if (temp_v1_3 < 0xE)
@@ -165,7 +165,7 @@ void update_falling_entity(void *arg0)
           sp28[1] = zero;
           sp28[0] = zero;
           temp_fs0_3 = randomScaled(*((f32 *) 0x2039F4)) + (*((f32 *) 0x2039F8));
-          *((s16 *) (((char *) func_80299D50(0x2D, sp38, sp28, temp_fs0_3, randomScaled(*((f32 *) 0x2039FC)) + (*((f32 *) 0x203A00)), 1)) + 0x70)) = -1;
+          *((s16 *) (((char *) spawn_effect(0x2D, sp38, sp28, temp_fs0_3, randomScaled(*((f32 *) 0x2039FC)) + (*((f32 *) 0x203A00)), 1)) + 0x70)) = -1;
         }
       }
     }

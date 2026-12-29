@@ -1,8 +1,8 @@
 typedef struct { int state; int handle; } Inner;
 typedef struct { char pad[0x8]; int a; } Dummy;
-extern int func_8026E2F4(int);
+extern int flag_is_set(int);
 extern void func_8024ED8C(void *);
-extern int func_80109918(void *, int, int);
+extern int play_sound_at(void *, int, int);
 
 void func_8024A5B8(void *arg0) {
     char *obj = *(char **)((char *)arg0 + 8);
@@ -11,7 +11,7 @@ void func_8024A5B8(void *arg0) {
         s[0] = *(short *)(obj + 0x7A) + 1;
         *(short *)(obj + 0x7A) = 0;
     }
-    if (func_8026E2F4(0xA7) != 0) {
+    if (flag_is_set(0xA7) != 0) {
         switch (s[0]) {
         case 1:
             s[0] = 4;
@@ -21,12 +21,12 @@ void func_8024A5B8(void *arg0) {
         case 2:
             s[0] = 4;
             func_8024ED8C(arg0);
-            s[1] = func_80109918(obj + 0x24, 0x7F, -1);
+            s[1] = play_sound_at(obj + 0x24, 0x7F, -1);
             break;
         case 3:
             s[0] = 4;
             func_8024ED8C(arg0);
-            s[1] = func_80109918(obj + 0x24, 0x7F, 0x166);
+            s[1] = play_sound_at(obj + 0x24, 0x7F, 0x166);
             break;
         }
     }

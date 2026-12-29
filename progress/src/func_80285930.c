@@ -2,7 +2,7 @@ s32 func_80108AAC(s32, s32, s32);
 s32 func_80108B30();
 s32 randomNext();
 s32 start_motion(void *, s32, s32, s32, s32, s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 s32 func_802D2180(void *);
 extern s32 D_80033CE0;
 extern s32 D_800458F0;
@@ -41,7 +41,7 @@ void func_80285930(void)
       *((s16 *) (((char *) ((__repair_record_D_8006A4FC *) gBody)->field_64) + 0x10)) = 0;
     }
     ((__repair_record_D_8006A4FC *) gBody)->field_1C = (temp_fs0 = *((f32 *) 0x214EC0));
-    if (func_8026E2F4(0x20) != 0)
+    if (flag_is_set(0x20) != 0)
     {
       if ((*((s16 *) (((char *) D_8007AF84) + 4))) != 3)
       {
@@ -68,10 +68,10 @@ void func_80285930(void)
     }
     if ((*((f32 *) (((char *) gActor) + 0x80))) < (*((f32 *) 0x214ED0)))
     {
-      if (func_8026E2F4(0x1A) != 0)
+      if (flag_is_set(0x1A) != 0)
       {
         *((s16 *) (((char *) gActor) + 0x9C)) = 0x1F4;
-        if (func_8026E2F4(0x10) == 0)
+        if (flag_is_set(0x10) == 0)
         {
           (void)&temp_v0;
           temp_v0 = randomNext() % 2;

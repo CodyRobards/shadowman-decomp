@@ -1,6 +1,6 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void *func_80299D50(s32, s32, s32, f32, f32, s32);
+void *spawn_effect(s32, s32, s32, f32, f32, s32);
 s32 func_8029CBA4();
 s32 func_802B7394();
 extern char D_217EB8[];
@@ -30,7 +30,7 @@ void func_802B9E10(s32 arg0, void *arg1, void *arg2)
     sp18[1] = ((Rec_arg2 *) arg2)->m28 + randomOffset(outer);
     sp18[2] = ((Rec_arg2 *) arg2)->m2C + randomOffset(outer);
     a = randomScaled(*((f32 *) 0x217EF4)) + (*((f32 *) 0x217EF8));
-    func_80299D50(0x2D, (s32) sp18, (s32) sp28, a, randomScaled(*((f32 *) 0x217EFC)) + (*((f32 *) 0x217F00)), 1);
+    spawn_effect(0x2D, (s32) sp18, (s32) sp28, a, randomScaled(*((f32 *) 0x217EFC)) + (*((f32 *) 0x217F00)), 1);
     sp28[0] = randomOffset(inner);
     i += 1;
     sp28[1] = randomScaled(*((f32 *) 0x217F04)) + (*((f32 *) 0x217F08));

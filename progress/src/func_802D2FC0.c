@@ -18,7 +18,7 @@ typedef struct
 s16 func_80228FE0();
 s32 func_8025FEA0();
 void func_8026E26C(s32);
-s32 func_8026E2F4();
+s32 flag_is_set();
 s32 func_802D2E34();
 extern Ent12 D_218F8C[];
 extern s8 D_219F50[];
@@ -76,13 +76,13 @@ s32 __repair_phase_a;
       return 0;
     }
     D_80045BBC = 1;
-    if (func_8026E2F4(0xE) != 0)
+    if (flag_is_set(0xE) != 0)
     {
       func_8026E26C(0xC);
       func_8026E26C(0xD);
     }
     else
-      if (func_8026E2F4(0xD) != 0)
+      if (flag_is_set(0xD) != 0)
     {
       func_8026E26C(0xC);
     }

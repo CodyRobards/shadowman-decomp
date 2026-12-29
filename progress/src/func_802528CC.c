@@ -33,7 +33,7 @@ typedef struct
   LiftObj *obj;
 } LiftArg;
 s32 playSound(s32, Vec3f *, s32);
-s32 func_80109918(Vec3f *, s32, s32);
+s32 play_sound_at(Vec3f *, s32, s32);
 void func_80109A1C(s32);
 void func_80109A78(s32);
 void func_80295544(void);
@@ -108,7 +108,7 @@ void func_802528CC(LiftArg *arg0)
         if (obj->pos.y != st->target)
       {
         st->state = 2;
-        st->handle = func_80109918(&obj->pos, 0x7F, -1);
+        st->handle = play_sound_at(&obj->pos, 0x7F, -1);
       }
         break;
 

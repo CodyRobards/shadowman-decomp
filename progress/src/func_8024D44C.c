@@ -44,7 +44,7 @@ extern s32 D_80052768;
 extern s32 D_80052774;
 extern f32 gFrameDelta;
 s32 playSound(s16, void *, s32);
-void *func_80109918(void *, s32, s16);
+void *play_sound_at(void *, s32, s16);
 void func_80109A1C(void *);
 void func_8026E4CC(void *, s32);
 
@@ -79,7 +79,7 @@ void func_8024D44C(MotionEvent *event)
             motion->phase = 3;
             motion->velocity = motion->fullVelocity;
             if (motion->soundId != 0) {
-                motion->sound = func_80109918(actor->soundSource, 0x7F, motion->soundId);
+                motion->sound = play_sound_at(actor->soundSource, 0x7F, motion->soundId);
             }
         }
         break;
@@ -92,11 +92,11 @@ void func_8024D44C(MotionEvent *event)
                 if (D_80052768 >= 0x1F) {
                     playSound(0x1CB, actor->soundSource, 0);
                 }
-                func_80109918(actor->soundSource, 0x7F, 0x1CA);
-                func_80109918(actor->soundSource, 0x7F, -1);
+                play_sound_at(actor->soundSource, 0x7F, 0x1CA);
+                play_sound_at(actor->soundSource, 0x7F, -1);
             }
             if (motion->soundId != 0) {
-                motion->sound = func_80109918(actor->soundSource, 0x7F, motion->soundId);
+                motion->sound = play_sound_at(actor->soundSource, 0x7F, motion->soundId);
             }
         }
         break;

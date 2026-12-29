@@ -63,7 +63,7 @@ extern char D_80036640[];
 extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } gCamera;
 
 s32 get_state_value(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 u8 func_8026F8FC(void);
 void set_actor_state(u8);
 void apply_actor_damage(void);
@@ -118,7 +118,7 @@ void func_80290BE0(void) {
         func_802D2180(gBody);
         return;
     }
-    if (!(gActor->f44 & 0x10000000) && func_8026E2F4(0x8B) == 0) {
+    if (!(gActor->f44 & 0x10000000) && flag_is_set(0x8B) == 0) {
         Obj *p8007AFF8_a1;
         func_802D2B40(9);
         do {

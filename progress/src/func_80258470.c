@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern int D_80052774;
 s32 playSound();
 s32 func_80237428();
-s32 func_8026E2F4();
+s32 flag_is_set();
 extern s32 D_8002D4B4;
 extern s32 D_8002D2B4;
 extern s32 gObjectListHeads;
@@ -77,9 +77,9 @@ void func_80258470(void *arg0) {
         M2C_FIELD(temp_s1, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s16 *, 0x14) != 0x160) * 2);
         switch (temp_v1_3) {                        /* switch 2; irregular */
         case 0:                                     /* switch 2 */
-            if (func_8026E2F4(0x76) != 0) {
+            if (flag_is_set(0x76) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (func_8026E2F4(0x77) != 0) {
+                if (flag_is_set(0x77) != 0) {
                     temp_v1_4 = M2C_FIELD(temp_s1, void **, 0x14);
                     M2C_FIELD(temp_v1_4, u16 *, 0x7E) |= 0x400;
                     M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
@@ -91,9 +91,9 @@ void func_80258470(void *arg0) {
             }
             return;
         case 1:
-            if (func_8026E2F4(0x72) != 0) {
+            if (flag_is_set(0x72) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (func_8026E2F4(0x78) != 0) {
+                if (flag_is_set(0x78) != 0) {
                     temp_v1_5 = M2C_FIELD(temp_s1, void **, 0x14);
                       M2C_FIELD(temp_v1_5, u16 *, 0x7E) |= 0x400;
                       M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
@@ -104,9 +104,9 @@ void func_80258470(void *arg0) {
             }
             return;
         case 2:
-            if ((func_8026E2F4(0x73) != 0) && (func_8026E2F4(0x74) != 0) && (func_8026E2F4(0x75) != 0)) {
+            if ((flag_is_set(0x73) != 0) && (flag_is_set(0x74) != 0) && (flag_is_set(0x75) != 0)) {
                 M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (func_8026E2F4(0x79) != 0) {
+                if (flag_is_set(0x79) != 0) {
                     temp_v1_5 = M2C_FIELD(temp_s1, void **, 0x14);
                     M2C_FIELD(temp_v1_5, u16 *, 0x7E) |= 0x400;
                     M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
@@ -117,13 +117,13 @@ state3:
                 M2C_FIELD(temp_s1, s32 *, 0) = 3;
                 return;
             }
-            if (func_8026E2F4(0x73) != 0) {
+            if (flag_is_set(0x73) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 4) += 1;
             }
-            if (func_8026E2F4(0x74) != 0) {
+            if (flag_is_set(0x74) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 4) += 1;
             }
-            if (func_8026E2F4(0x75) != 0) {
+            if (flag_is_set(0x75) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 4) += 1;
                 return;
             }

@@ -31,9 +31,9 @@ typedef struct {
 } Arg_D8FC;
 
 s32 playSound(s32, void *, s32);
-s32 func_80109918(void *, s32, s32);
+s32 play_sound_at(void *, s32, s32);
 s32 func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 extern s32 D_80052768;
 extern s32 D_80052770[];
 extern f32 gFrameDelta;
@@ -65,7 +65,7 @@ void func_8024D8FC(Arg_D8FC *arg0) {
             st->dir.y = src->v.y * *(f32 *)0x203034;
             st->dir.z = src->v.z * *(f32 *)0x203034;
         }
-        if (func_8026E2F4(0x8F) == 0) {
+        if (flag_is_set(0x8F) == 0) {
             st->state = 1;
             obj->m7A = 0;
             break;
@@ -84,8 +84,8 @@ void func_8024D8FC(Arg_D8FC *arg0) {
                 if (D_80052768 >= 0x1F) {
                     playSound(0x1CB, &obj->m24, 0);
                 }
-                func_80109918(&obj->m24, 0x7F, 0x1CA);
-                func_80109918(&obj->m24, 0x7F, -1);
+                play_sound_at(&obj->m24, 0x7F, 0x1CA);
+                play_sound_at(&obj->m24, 0x7F, -1);
             }
         }
         break;

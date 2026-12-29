@@ -67,12 +67,12 @@ s32 randomNext();
 void setMem();
 void func_8023E724();
 f32 randomScaled(f32);
-void func_80299D50(s32, void *, void *, f32, f32, s32);
+void spawn_effect(s32, void *, void *, f32, f32, s32);
 void func_8029FB2C(void *, f32, f32, s32, s32, s32);
 s32 get_state_value();
 void draw_mark_ribbon();
 s32 func_80268E6C();
-s32 func_80109918();
+s32 play_sound_at();
 void func_8026B858();
 void func_80109A1C();
 void func_8026413C();
@@ -145,7 +145,7 @@ void func_8026BA68(s32 arg0) {
             v18.x = v18.z = 0.0f;
             v18.y = randomScaled(0.5f) + 0.05f;
             a = randomScaled(3.5f) + 5.0f;
-            func_80299D50(0xD, &v38, &v18, a, randomScaled(0.3f) + 0.05f, 3);
+            spawn_effect(0xD, &v38, &v18, a, randomScaled(0.3f) + 0.05f, 3);
         }
         if (D_8005276C & 3) {
             break;
@@ -200,7 +200,7 @@ void func_8026BA68(s32 arg0) {
         }
         if (r == -6 || gEffectState.unk9 == 1) {
             if (D_80075500[arg0] == 0) {
-                D_80075500[arg0] = func_80109918(D_8007558C, 0x7F, D_216C56);
+                D_80075500[arg0] = play_sound_at(D_8007558C, 0x7F, D_216C56);
             }
             func_8026B858(arg0);
             if (gEffectState.unk48[arg0] == 1) {
@@ -252,7 +252,7 @@ void func_8026BA68(s32 arg0) {
                 v18.x = v18.z = 0.0f;
                 v18.y = randomScaled(0.5f) + 0.05f;
                 a = gEffectState.e[arg0].f6C * 0.041666668f + randomScaled(0.2f);
-                func_80299D50(0x2C, &v28, &v18, a, randomScaled(0.5f) + 0.08f, 1);
+                spawn_effect(0x2C, &v28, &v18, a, randomScaled(0.5f) + 0.08f, 1);
             }
             if (gEffectState.e[arg0].f6C < 48.0f) {
                 gEffectState.e[arg0].f6C += gEffectState.unk14 * 0.15f;

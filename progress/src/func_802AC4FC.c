@@ -33,7 +33,7 @@ extern s32 D_8006A5B4;
 extern s16 D_216C2C;
 void func_802A7CD4(void *);
 void func_802401D0(V4FC *, V4FC *, f32);
-s32 func_80109918(void *, s32, s16);
+s32 play_sound_at(void *, s32, s16);
 
 void func_802AC4FC(O4FC *arg0) {
     V4FC dir;
@@ -66,6 +66,6 @@ void func_802AC4FC(O4FC *arg0) {
     } else {
         arg0->plane = NULL;
     }
-    arg0->unk1C = func_80109918(&arg0->pos, 0x7F, D_216C2C);
+    arg0->unk1C = play_sound_at(&arg0->pos, 0x7F, D_216C2C);
 }
 

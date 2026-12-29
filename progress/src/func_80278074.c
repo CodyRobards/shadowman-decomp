@@ -5,7 +5,7 @@ extern char *gActor;
 extern B0 *D_8007B0B0;
 extern B4 *D_8007B0B4;
 extern s32 D_8007B0B8;
-s32 func_8026E2F4();
+s32 flag_is_set();
 void func_8027003C();
 void func_8027006C();
 void func_8027363C();
@@ -19,7 +19,7 @@ void func_80278074(void *arg0) {
     D_8007B0B0 = (B0 *)gActor;
     D_80045930.f110 = t;
     ((B0 *)gActor)->f9a = 0;
-    if (func_8026E2F4(0x6E, t) != 0 && func_8026E2F4(0x8A) != 0) {
+    if (flag_is_set(0x6E, t) != 0 && flag_is_set(0x8A) != 0) {
         D_8007B0B4->p64->a = 0;
         D_8007B0B4->p64->b = 0;
         D_8007B0B4->p64->c = 0;

@@ -2,13 +2,13 @@ typedef struct { u8 p0[4]; f32 x, y, z; s32 vx, vy; s32 unk18; s32 unk1C; s32 un
 typedef struct { u8 p0[8]; s32 unk8; u8 pC[0xA]; s16 unk16; } Obj61DB8;
 typedef struct { u8 p0[0x2C]; } Info61DB8;
 typedef struct { u8 p0[8]; s16 unk8; u8 pA[0x2A]; } Row61DB8;
-void *func_80109918(s32, s32, s32);
+void *play_sound_at(s32, s32, s32);
 u32 randomNext(void);
 s8 *setMem(s8 *, s8, s32);
 void *func_80233CD8(s32, s32);
 Obj61DB8 *spawn_object(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
 s32 func_8026D7D0(char *);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void func_802D0B28(s32, s32, s32);
 void func_802D20C0(s32, Obj61DB8 *);
 extern Info61DB8 D_203A10[];
@@ -44,13 +44,13 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
     vel[2] = 0;
     if (arg1 == 0x71) {
         if (arg0->unk24 == 0x17) {
-            if (func_8026E2F4(0x9B)) return 0;
+            if (flag_is_set(0x9B)) return 0;
         } else if (arg0->unk24 == 5) {
-            if (func_8026E2F4(0x9C)) return 0;
+            if (flag_is_set(0x9C)) return 0;
         }
     }
     if (arg1 == 0x171) {
-        if (func_8026E2F4(0xA0)) return 0;
+        if (flag_is_set(0xA0)) return 0;
     }
     D_8005E9EC = func_80233CD8(D_8005EA14, arg0->unk24);
     if (D_8005E9EC == 0) return 0;
@@ -65,13 +65,13 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
             }
             if (func_8026D7D0(D_20DC7C) == arg0->unk20) {
                 base = obj->unk8;
-                func_80109918(base + 0x24, 0x7F, 0x169);
+                play_sound_at(base + 0x24, 0x7F, 0x169);
             } else if (func_8026D7D0(D_20DC88) == arg0->unk20) {
                 base = obj->unk8;
                 if (randomNext() & 0x100) {
-                    func_80109918(base + 0x24, 0x7F, 0x104);
+                    play_sound_at(base + 0x24, 0x7F, 0x104);
                 } else {
-                    func_80109918(base + 0x24, 0x7F, -1);
+                    play_sound_at(base + 0x24, 0x7F, -1);
                 }
             }
             if (arg1 == 0x144) {

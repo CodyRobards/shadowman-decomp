@@ -38,7 +38,7 @@ extern void func_80265E80(Vec3f *, s32);
 extern void func_80268E6C(s32, s32);
 extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
-extern void func_80299D50(s32, Vec3f *, Vec3f *, f32, f32, s32);
+extern void spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 extern s32 func_802A5EC4(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void func_802AAD2C(Vec3f *, Vec3f *, s32, void *, s32);
 
@@ -182,7 +182,7 @@ void func_80264698(s32 mode)
                 break;
             }
             scaleVec = D_20DE20;
-            func_80299D50(3, &result, &scaleVec, 2.0f, 0.6f, 1);
+            spawn_effect(3, &result, &scaleVec, 2.0f, 0.6f, 1);
         }
     }
 }

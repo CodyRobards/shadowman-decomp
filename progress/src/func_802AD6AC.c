@@ -1,6 +1,6 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void *func_80299D50(s32, s32, s32, f32, f32, s32);
+void *spawn_effect(s32, s32, s32, f32, f32, s32);
 void func_802A6448(void *);
 void update_effect(void);
 
@@ -43,7 +43,7 @@ void func_802AD6AC(Rec_func_802AD6AC_arg0 *arg0) {
             pos.x += randomOffset(range);
             pos.z += randomOffset(range);
             vel.y = randomScaled(range);
-            func_80299D50(0x2C, (s32)&pos, (s32)&vel, randomScaled(*(f32 *)0x216680) + base, randomScaled(*(f32 *)0x216684) + base, 1);
+            spawn_effect(0x2C, (s32)&pos, (s32)&vel, randomScaled(*(f32 *)0x216680) + base, randomScaled(*(f32 *)0x216684) + base, 1);
         }
     }
     if (arg0->m51 != 2) {

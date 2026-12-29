@@ -63,7 +63,7 @@ void func_8023B094(Actor48D18 *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
 void func_80248C84(void);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 s32 find_level_spawn_arg(void *);
 void func_8026E82C(void *, s32);
 void func_802D1C9C(void);
@@ -182,7 +182,7 @@ modeOne:
         if (trigger != D_80073330.mode) {
             return;
         }
-        if (func_8026E2F4(0xA7) == 0) {
+        if (flag_is_set(0xA7) == 0) {
             if (D_8002D4B0 - 1 < 2U) {
                 playSound(0x156, (s32)D_8007558C, 0);
             }

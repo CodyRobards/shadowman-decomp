@@ -18,7 +18,7 @@ M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK func_80239A94(f32);                         /* extern */
 M2C_UNK build_matrix(void *, M2C_UNK *, void *);   /* extern */
 M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
-s32 func_8026E2F4(M2C_UNK);                         /* extern */
+s32 flag_is_set(M2C_UNK);                         /* extern */
 extern M2C_UNK gYawMatrix;
 extern M2C_UNK D_8002D3C0;
 extern f32 gFrameDelta;
@@ -38,7 +38,7 @@ void func_80257A6C(void *arg0) {
     temp_v1 = M2C_FIELD(temp_s1, s32 *, 0);
     switch (temp_v1) {                              /* irregular */
     case 0:
-        if (((M2C_FIELD(temp_s0, s8 *, 0x71) == 0) && (func_8026E2F4(0x5F) != 0)) || ((M2C_FIELD(temp_s0, s8 *, 0x71) == 6) && (func_8026E2F4(0x60) != 0))) {
+        if (((M2C_FIELD(temp_s0, s8 *, 0x71) == 0) && (flag_is_set(0x5F) != 0)) || ((M2C_FIELD(temp_s0, s8 *, 0x71) == 6) && (flag_is_set(0x60) != 0))) {
             build_matrix(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
             if (M2C_FIELD(temp_s0, f32 *, 0x18) == 0.0f) {
                 func_80239A94(*(f32 *)0x2037AC);

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80248210(void *);                      /* extern */
 M2C_UNK spawn_object(s32, void *, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
-s32 func_8026E2F4(M2C_UNK);                         /* extern */
+s32 flag_is_set(M2C_UNK);                         /* extern */
 M2C_UNK func_80297254(void *);                      /* extern */
 extern M2C_UNK D_208608;
 
@@ -23,7 +23,7 @@ void func_802496B8(void *arg0) {
     void *temp_s0;
     void *temp_v0;
 
-    if (func_8026E2F4(0xA7) != 0) {
+    if (flag_is_set(0xA7) != 0) {
         temp_a1 = M2C_FIELD(arg0, void **, 8);
         temp_s0 = M2C_FIELD(temp_a1, void **, 0x6C);
         spawn_object(temp_a1 + 0x24, temp_a1 + 0x18, 0x1BA, 0, 0, &D_208608);

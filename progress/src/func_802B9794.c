@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 s32 setMem();
 f32 randomScaled(f32);
 s32 func_8023E724();
-s32 func_80299D50(s32, s32 *, s32 *, f32, f32, s32);
+s32 spawn_effect(s32, s32 *, s32 *, f32, f32, s32);
 void func_802B9794(s32 arg0, void *arg1)
 {
   char sp18[0x10];
@@ -40,7 +40,7 @@ void func_802B9794(s32 arg0, void *arg1)
       do
       {
  do { func_8023E724(temp_s1, var_s0, sp28, sp18); var_s0 += 1; sp38[1] = randomScaled(*((f32 *) 0x217E90)) + temp_fs1f; temp_fs0 = randomScaled(*((f32 *) 0x217E94)) + temp_fs1; } while (0);
-        do { func_80299D50(0x2B, sp18, sp38, temp_fs0, randomScaled(*((f32 *) 0x217E98)) + temp_fs0f, 1); } while (0);
+        do { spawn_effect(0x2B, sp18, sp38, temp_fs0, randomScaled(*((f32 *) 0x217E98)) + temp_fs0f, 1); } while (0);
       }
       while (var_s0 < ((u32) (*((s16 *) (((char *) temp_s1) + 0x3E)))));
     }

@@ -1,4 +1,4 @@
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void build_matrix(f32 *,f32 *,f32 *);
 void playSound(s32, void *, s32);
 typedef struct { s32 state; unsigned char pad_4[8]; f32 vel; } S80258ABC;
@@ -17,7 +17,7 @@ void func_80258ABC(A80258ABC *arg0) {
     case 0:
         obj->unk7A = 0;
         data->state = 1;
-        if (func_8026E2F4(0x9A) != 0) {
+        if (flag_is_set(0x9A) != 0) {
             obj->pos = *(f32 *)0x203838;
             data->state = 4;
             build_matrix(&obj->pos, obj->v34, obj->v24);

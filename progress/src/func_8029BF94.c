@@ -30,7 +30,7 @@ extern void *D_80036B10[];
 extern s32 gAltViewActive;
 extern s16 D_216BDC[];
 
-void *func_80109918(EmitterBF94 *, s32, s16);
+void *play_sound_at(EmitterBF94 *, s32, s16);
 void func_80109A1C(void *);
 s32 randomNext(void);
 f32 randomOffset(f32);
@@ -75,7 +75,7 @@ modeZero:
             D_80036AF0 = 1;
             sounds = D_80036B10;
             if (sounds[emitter->index] == NULL) {
-                sounds[emitter->index] = func_80109918(emitter, 127, D_216BDC[0]);
+                sounds[emitter->index] = play_sound_at(emitter, 127, D_216BDC[0]);
             }
             emitter->timer = *(f32 *)0x215BE8;
         } else {

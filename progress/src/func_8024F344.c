@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x14]; f32 unk14; u8 pad18[0x10]; u8 unk28; } A1_4F;
 typedef struct { u8 pad0[8]; S1_4F *unk8; A1_4F *unkC; u8 pad10[4]; s16 unk14; } Arg_4F;
 s32 playSound(s32, void *, s32);
 f32 yaw_between_points(void *, void *);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 extern s32 D_8005EA0C;
 extern s32 gLevelId;
 extern s32 D_8007558C;
@@ -66,7 +66,7 @@ void func_8024F344(Arg_4F *arg0) {
             }
         }
         if (arg0->unk14 == 0x170) {
-            if (func_8026E2F4(0xA0) == 0) {
+            if (flag_is_set(0xA0) == 0) {
                 s->state = 0;
             } else {
                 playSound(0x168, obj->pos, 0);

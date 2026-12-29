@@ -8,10 +8,10 @@ typedef struct {
 } Obj9130;
 extern s16 D_216C26;
 void func_802A7CD4(void *);
-void *func_80109918(Vec9130 *, s32, s16);
+void *play_sound_at(Vec9130 *, s32, s16);
 
 void func_802A9130(Obj9130 *obj) {
     func_802A7CD4(obj);
     obj->vel.x = 0.0f;
-    obj->sound = func_80109918(&obj->pos, 0x7F, D_216C26);
+    obj->sound = play_sound_at(&obj->pos, 0x7F, D_216C26);
 }

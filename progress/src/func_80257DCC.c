@@ -1,5 +1,5 @@
 void func_8026E26C(s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 s32 playSound(s16, s32, s32);
 typedef struct { f32 v[4]; } Quad57DCC;
 extern Quad57DCC D_2037C8;
@@ -17,7 +17,7 @@ void func_80257DCC(void *arg0) {
     case 0:
         *(s32 *)(temp_s0 + 4) = *(s16 *)(temp_s1 + 0x7A);
         *(s16 *)(temp_s1 + 0x7A) = 0;
-        if (func_8026E2F4(0x5E) != 0) {
+        if (flag_is_set(0x5E) != 0) {
             *(f32 *)(temp_s1 + 0x28) = *(f32 *)(temp_s1 + 0x28) + *(f32 *)0x2037D8;
             *(s32 *)(temp_s0 + 0) = 4;
             return;

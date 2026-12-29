@@ -1,12 +1,12 @@
 f32 func_8011B7E0(f32, f32);
 extern f32 sqrtf(f32);
-void *func_80109918(void *, s32, s16);
+void *play_sound_at(void *, s32, s16);
 void func_80109A1C(void *);
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 func_80296698(s32);
-void func_80299D50(s32, void *, void *, f32, f32, s32);
+void spawn_effect(s32, void *, void *, f32, f32, s32);
 void func_80299FB0(s32, f32 *, f32 *, f32);
 void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void func_802A6508(void *, s32);
@@ -72,7 +72,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                     pt.x = gEffectContactPos.x + randomOffset(30.0f);
                     pt.y = gEffectContactPos.y + randomOffset(30.0f);
                     pt.z = gEffectContactPos.z + randomOffset(30.0f);
-                    func_80299D50(0x24, &gEffectContactPos, &D_80036B1C, 4.0f, randomScaled(0.1f) + 0.15f, 3);
+                    spawn_effect(0x24, &gEffectContactPos, &D_80036B1C, 4.0f, randomScaled(0.1f) + 0.15f, 3);
                 }
                 pt = gEffectContactPos;
                 for (i = 0; i < 0x10; i++) {
@@ -106,7 +106,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                             func_80109A1C(obj->sound);
                         }
                         if (D_800458F0 == 0) {
-                            obj->sound = func_80109918(obj->f54, 0x7F, D_00216BFE);
+                            obj->sound = play_sound_at(obj->f54, 0x7F, D_00216BFE);
                         }
                     } else {
                         obj->pos = *gView;
@@ -164,7 +164,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
             }
             obj->flags |= 4;
             if (!(func_802B6E08() & 0xFF)) {
-                func_80299D50(0, obj->f54, &D_80036B1C, 4.0f, 0.3f, 3);
+                spawn_effect(0, obj->f54, &D_80036B1C, 4.0f, 0.3f, 3);
             }
         }
     } else if (!(obj->flags & 4)) {

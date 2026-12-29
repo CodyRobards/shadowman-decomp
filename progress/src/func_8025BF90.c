@@ -15,7 +15,7 @@ s32 func_80262CA0();
 s32 func_80268840();
 s32 func_80268B14(f32, f32, f32, u8);
 s32 func_8026D8E0();
-s32 func_8026E2F4();
+s32 flag_is_set();
 s32 func_80275578();
 s32 func_8029225C();
 s32 func_802D0850();
@@ -119,12 +119,12 @@ void func_8025BF90(s32 arg0) {
     func_80225CD0();
     switch (gLevelId) {
     case 0xC:
-        if (func_8026E2F4(0x63)) {
+        if (flag_is_set(0x63)) {
             func_802422FC();
         }
         break;
     case 0xE:
-        if (func_8026E2F4(0x64)) {
+        if (flag_is_set(0x64)) {
             func_802422FC();
         }
         break;

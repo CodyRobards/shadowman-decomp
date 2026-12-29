@@ -7,7 +7,7 @@ void func_80247F98(s32);
 s32 func_80267AF4();
 void func_80268E6C(s32, s32);
 void func_8026B618(s32, s32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void func_802A2388(s32, s32, s32, s32, s32);
 void func_802D2B40(s32);
 extern s32 D_80030C74, gLevelId, gAltViewActive, D_800753E4, D_80075510, D_800755F8;
@@ -33,7 +33,7 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
     if (p->flags & 4) {
         return;
     }
-    if (func_8026E2F4(0x8A)) {
+    if (flag_is_set(0x8A)) {
         playSound(0xC0, D_8007558C, 0);
         start_motion(D_8007558C - 9, p, func_80267AF4(), 0xA, 0x4B, 2);
         func_802D2B40(0x10);

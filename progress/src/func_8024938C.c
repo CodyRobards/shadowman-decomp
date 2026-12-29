@@ -1,7 +1,7 @@
 typedef struct { s32 a; s32 b; s32 c; s32 d; s32 e; } G;
 typedef struct { char pad[0x6C]; s32 *p; } O;
 extern G *D_80073324;
-extern s32 func_8026E2F4(s32);
+extern s32 flag_is_set(s32);
 extern void func_80248C84(void);
 extern void playSound(s32, void *, s32);
 
@@ -9,7 +9,7 @@ void func_8024938C(s32 *arg0) {
     G *g;
     O *o;
     s32 *q;
-    if (func_8026E2F4(0xA7) == 0) {
+    if (flag_is_set(0xA7) == 0) {
         func_80248C84();
         return;
     }

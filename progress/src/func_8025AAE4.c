@@ -17,7 +17,7 @@ extern FrameTicks D_80052770;
 s32 randomNext(void);
 f32 math_sin(f32);
 f32 math_cos(f32);
-s32 func_8026E2F4(s32);
+s32 flag_is_set(s32);
 void spawnEffect(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802D2240(f32);
 s32 playSound(s32, Vec3 *, s32);
@@ -39,7 +39,7 @@ void func_8025AAE4(DropArg *arg0) {
         data->state = 1;
         break;
     case 1:
-        if (func_8026E2F4(0x8D)) {
+        if (flag_is_set(0x8D)) {
             obj->pos.y -= 5000.0f;
             data->state = 2;
             data->speed = 0.0f;

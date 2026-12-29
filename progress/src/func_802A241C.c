@@ -6,7 +6,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8023E724(void *, u32, void *, Vec_2A241C *);
 Part_2A241C *func_802978E4(Vec_2A241C *, Vec_2A241C *, s32);
-void func_80299D50(s32, Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
+void spawn_effect(s32, Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
 void func_8029B14C(Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
 extern u8 D_80036B1C[];
 extern u32 D_80036B2C[];
@@ -52,19 +52,19 @@ void func_802A241C(void)
           effect = 0xF;
           if (D_8007BAB8.kind == 1) effect = 0x2C;
           x = randomScaled(4.0f) + 0.2f;
-          func_80299D50(effect, &origin, &velocity, x, randomScaled(0.6f) + 0.2f, 1);
+          spawn_effect(effect, &origin, &velocity, x, randomScaled(0.6f) + 0.2f, 1);
         }
         if (randomNext() % 10 >= 9)
         {
           if (D_8007BAB8.kind == 1)
           {
             x = randomScaled(8.0f) + 1.4f;
-            func_80299D50(0x2B, &origin, &velocity, x, randomScaled(0.4f) + 0.1f, 1);
+            spawn_effect(0x2B, &origin, &velocity, x, randomScaled(0.4f) + 0.1f, 1);
           }
           else
           {
             x = randomScaled(8.0f) + 1.4f;
-            func_80299D50(3, &origin, &velocity, x, randomScaled(0.4f) + 0.1f, 1);
+            spawn_effect(3, &origin, &velocity, x, randomScaled(0.4f) + 0.1f, 1);
           }
         }
       }

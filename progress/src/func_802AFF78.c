@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 randomNext();                                /* extern */
 f32 randomOffset(f32);                             /* extern */
 f32 randomScaled(f32);                        /* extern */
-M2C_UNK func_80299D50(M2C_UNK, f32 *, f32 *, f32, f32, s32); /* extern */
+M2C_UNK spawn_effect(M2C_UNK, f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK func_8029B14C(f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK func_802A6448(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
@@ -71,7 +71,7 @@ void func_802AFF78(void *arg0) {
             do {
                 sp18[1] = randomScaled(*(f32 *)0x216848);
                 temp_fs0 = randomScaled(*(f32 *)0x21684C) + temp_fs1;
-                func_80299D50(0x2C, sp28, sp18, temp_fs0, randomScaled(*(f32 *)0x216850) + temp_fs1, 1);
+                spawn_effect(0x2C, sp28, sp18, temp_fs0, randomScaled(*(f32 *)0x216850) + temp_fs1, 1);
             } while (0);
         }
     }

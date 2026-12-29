@@ -47,7 +47,7 @@ extern s32 D_80036B1C;
 extern s32 randomNext(void);
 extern f32 randomOffset(f32);
 extern f32 randomScaled(f32);
-extern void *func_80299D50(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
+extern void *spawn_effect(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
 extern void func_8029BC3C(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
 extern void func_802A6508(SmokeActor *, s32);
 extern void update_effect(SmokeActor *);
@@ -100,7 +100,7 @@ f32 __repair_phase_randomA;
             actor->started = 1;
             actor->delay = spread_1;
             actor->timer = spread_1;
-            func_80299D50(0x2D, &position, &velocity, randomScaled(early) + F(0x216490), F(0x216494), 1);
+            spawn_effect(0x2D, &position, &velocity, randomScaled(early) + F(0x216490), F(0x216494), 1);
             func_802A7E94(origin, &D_80036B1C, 150.0f, 0x14, 1, 0x13, 0);
             func_802A6508(actor, 0x41);
         }
@@ -133,7 +133,7 @@ f32 __repair_phase_randomA;
             velocity.x = velocity.z = 0.0f;
             velocity.y = randomScaled(F(0x2164C4)) + F(0x2164C8);
             __repair_phase_randomA = randomScaled(F(0x2164CC)) + F(0x2164D0);
-            func_80299D50(0x2D, &position, &velocity, __repair_phase_randomA, randomScaled(F(0x2164D4)) + F(0x2164D8), 1);
+            spawn_effect(0x2D, &position, &velocity, __repair_phase_randomA, randomScaled(F(0x2164D4)) + F(0x2164D8), 1);
         }
         if (actor->timer <= 0.0f && info->onExpire != NULL) {
             info->onExpire(actor);
