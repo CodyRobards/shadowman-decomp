@@ -1,9 +1,9 @@
-extern float D_8007DB8C;
+extern float gEffectDelta;
 u32 randomNext(void);
 s32 setMem();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_8023E724();
+s32 transform_motion_point();
 s32 func_8029ACC8(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
 s32 func_8029CFA0(s32 *, f32 *, f32, f32);
 s32 func_802A6548();
@@ -177,7 +177,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
             {
               do
               {
-                func_8023E724(temp_s5, var_s1, sp30, sp40);
+                transform_motion_point(temp_s5, var_s1, sp30, sp40);
                 sp20[0] = randomOffset(temp_f22_2);
                 sp20[1] = randomScaled(*((f32 *) 0x217D4C)) + (*((f32 *) 0x217D50));
                 sp20[2] = randomOffset(temp_f22_2);
@@ -246,7 +246,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
     temp_f4 = ((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4;
     if (temp_f4 > 0.0f)
     {
-      ((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4 = (f32) (temp_f4 - D_8007DB8C);
+      ((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4 = (f32) (temp_f4 - gEffectDelta);
     }
   }
   else

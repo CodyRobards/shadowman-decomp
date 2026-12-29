@@ -26,7 +26,7 @@ typedef struct {
 
 Rec *spawn_particle(void *, s32, s32 *);
 
-Rec *func_8029B14C(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
+Rec *spawn_scatter_particle(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
     f32 in[3];
     f32 out[3];
     f32 m[11];

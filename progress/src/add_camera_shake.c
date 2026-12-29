@@ -16,7 +16,7 @@ extern s16 D_8007551C;
 extern u16 gCameraMotionMode;
 extern S75558 *D_80075558;
 extern S75568 gCamera;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern s32 D_800755F8;
 extern u8 D_8007DB7F;
 extern u8 D_8007DB98;
@@ -59,7 +59,7 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             } else {
                 func_80267A40();
             }
-            playSound(0xC6, D_8007558C, 0);
+            playSound(0xC6, gCameraPos, 0);
         } else {
             switch (D_8007551C) {
             case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
@@ -102,12 +102,12 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
                 if (arg2 != 3) {
                     s32 half = get_state_value(1) * 2;
                     if (get_state_value(0) < half) {
-                        playSound(0xC6, D_8007558C, 0);
+                        playSound(0xC6, gCameraPos, 0);
                     } else {
-                        playSound(0xCA, D_8007558C, 0);
+                        playSound(0xCA, gCameraPos, 0);
                     }
                 } else {
-                    playSound(0xBF, D_8007558C, 0);
+                    playSound(0xBF, gCameraPos, 0);
                 }
             }
         }

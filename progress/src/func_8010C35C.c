@@ -10,7 +10,7 @@ s32 func_8010C170(void *, s32);
 s16 func_8010C8C8(Vec3 *, f32);
 extern Node *D_80036944;
 extern Actor *gBody;
-extern Vec3 D_8007558C;
+extern Vec3 gCameraPos;
 extern s16 D_8007B0A2;
 
 s32 func_8010C35C(Walker *r) {
@@ -22,7 +22,7 @@ s32 func_8010C35C(Walker *r) {
     f32 bias, min, max, dot, turn;
 
     if (r->goal == -2) {
-        r->goal = D_8007B0A2 = func_8010C8C8(&D_8007558C, 2000.0f);
+        r->goal = D_8007B0A2 = func_8010C8C8(&gCameraPos, 2000.0f);
     }
     bias = 1.0f;
     if (r->goal < 0) {

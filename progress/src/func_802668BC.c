@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec668BC;
 typedef struct { u8 p0[4]; u16 flags; u8 p6[0x32]; } Ent668BC;
 typedef struct { u8 p0[4]; s16 idx; u8 p6[0x2A]; Ent668BC *table; } Hdr668BC;
 typedef struct { u8 p0[0x78]; s32 active; u8 p7C[4]; f32 x, y, z; } Cam668BC;
-void func_8023E724(void *, s32, void *, void *);
+void transform_motion_point(void *, s32, void *, void *);
 void func_802401D0(void *, void *, f32);
 void func_802645F0(s32, void *, void *);
 void func_80265E80(f32 *, s32);
@@ -19,8 +19,8 @@ extern s32 gTraceMode;
 extern s32 gAltViewActive;
 extern Hdr668BC gCameraMotion;
 extern char gCamera[];
-extern char D_8007558C[];
-extern f32 D_8007559C[3][3];
+extern char gCameraPos[];
+extern f32 gCameraMatrix[3][3];
 extern Vec668BC D_8007BB10;
 extern s32 gAimTargets[];
 
@@ -44,11 +44,11 @@ void func_802668BC(s32 arg0) {
     switch (arg0) {
     case 0:
         dir = first;
-        func_8023E724(&gCameraMotion, 9, &dir, &pos);
+        transform_motion_point(&gCameraMotion, 9, &dir, &pos);
         break;
     case 1:
         dir = D_20DEFC;
-        func_8023E724(&gCameraMotion, 0xD, &dir, &pos);
+        transform_motion_point(&gCameraMotion, 0xD, &dir, &pos);
         break;
     }
     speed = *(f32 *)0x20DF08;
@@ -67,14 +67,14 @@ void func_802668BC(s32 arg0) {
         vel.y *= speed;
         vel.z *= speed;
     } else {
-        rot668BC(&vel, D_8007559C, &dir);
+        rot668BC(&vel, gCameraMatrix, &dir);
     }
     if (!(gCameraMotion.table[gCameraMotion.idx].flags & 0x20)) {
         gTraceMode = 3;
         if (D_800458F0 != 0) {
             func_802401D0(gCamera, &pos, 1.0f);
         } else {
-            func_802401D0(D_8007558C, &pos, 1.0f);
+            func_802401D0(gCameraPos, &pos, 1.0f);
         }
         if (gSweepState.active != 0) {
             pos.x = gSweepState.x;

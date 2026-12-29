@@ -24,14 +24,14 @@ extern s32 gAimTargets[];
 extern EffectEntries gCameraMotion;
 extern EffectState gSweepState;
 extern CameraInfo gCamera;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern u8 D_2177EC[];
 extern u8 D_21782C[];
 extern WeaponInfo gLevels[];
-extern f32 D_8007559C[3][3];
+extern f32 gCameraMatrix[3][3];
 extern s8 *setMem(s8 *, s8, s32);
 extern void func_8023B714(Vec3f *, Mtx43 *, Vec3f *);
-extern void func_8023E724(EffectEntries *, s32, Vec3f *, Vec3f *);
+extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void func_802401D0(void *, Vec3f *, f32);
 extern void func_802645F0(s32, Vec3f *, Vec3f *);
 extern void func_80265E80(Vec3f *, s32);
@@ -76,10 +76,10 @@ void func_80264698(s32 mode)
     localDirection.z = D_80030E5C[mode].z;
     switch (mode) {
     case 0:
-        func_8023E724(&gCameraMotion, 9, &localDirection, &position);
+        transform_motion_point(&gCameraMotion, 9, &localDirection, &position);
         break;
     case 1:
-        func_8023E724(&gCameraMotion, 13, &localDirection, &position);
+        transform_motion_point(&gCameraMotion, 13, &localDirection, &position);
         break;
     }
     if (D_80044FB8 != 0) {
@@ -101,7 +101,7 @@ void func_80264698(s32 mode)
         direction.y *= scale;
         direction.z *= scale;
     } else if (D_800755F8 == 0) {
-        rot = D_8007559C;
+        rot = gCameraMatrix;
         transform_effect_direction(&direction, &localDirection, rot);
     } else {
         point = gCamera.angle;
@@ -119,7 +119,7 @@ void func_80264698(s32 mode)
             if (D_800458F0 != 0) {
                 func_802401D0(&gCamera, &position, 1.0f);
             } else {
-                func_802401D0(D_8007558C, &position, 1.0f);
+                func_802401D0(gCameraPos, &position, 1.0f);
             }
             if (gSweepState.overridePosition != 0) {
                 position.x = gSweepState.position.x;
@@ -142,7 +142,7 @@ void func_80264698(s32 mode)
             if (D_800458F0 != 0) {
                 func_802401D0(&gCamera, &position, 1.0f);
             } else {
-                func_802401D0(D_8007558C, &position, 1.0f);
+                func_802401D0(gCameraPos, &position, 1.0f);
             }
             if (gSweepState.overridePosition != 0) {
                 position.x = gSweepState.position.x;
@@ -169,13 +169,13 @@ void func_80264698(s32 mode)
             }
             switch (mode) {
             case 0:
-                func_8023E724(&gCameraMotion, D_80072BC8, &point, &result);
+                transform_motion_point(&gCameraMotion, D_80072BC8, &point, &result);
                 for (i = 0; i < 12; i++) {
                     params.m[i] = gCameraMotion.matrices[D_80072BC8].m[i];
                 }
                 break;
             case 1:
-                func_8023E724(&gCameraMotion, D_80072BCC, &point, &result);
+                transform_motion_point(&gCameraMotion, D_80072BCC, &point, &result);
                 for (i = 0; i < 12; i++) {
                     params.m[i] = gCameraMotion.matrices[D_80072BCC].m[i];
                 }

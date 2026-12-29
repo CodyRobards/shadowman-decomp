@@ -52,7 +52,7 @@ s32 queue_primitive();
 s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
 s32 anglesToMatrix();
 s32 func_80239F50();
-s32 func_8023E724();
+s32 transform_motion_point();
 s32 get_state_value();
 s32 func_80293068();
 void *acquireObject();
@@ -64,7 +64,7 @@ extern char D_80036A88[];
 extern char D_80036B1C[];
 extern void *gView;
 extern char gCameraMotion[];
-extern char D_8007558C[];
+extern char gCameraPos[];
 extern char D_80075598[];
 extern s32 D_8007B2CC;
 extern void *D_8007B2D0;
@@ -317,7 +317,7 @@ void func_80293208(void *arg0) {
             ((S2B0 *)&D_8007B2B0)->b0 = (f32) (temp_v0_2 % 360);
             setMem(&D_8007B930, 0, 0xF0);
             D_8007B2CC = -1;
-            D_8007B2D4 = playSound(-1, D_8007558C, 0);
+            D_8007B2D4 = playSound(-1, gCameraPos, 0);
             D_8007B2D8 = -1;
             return;
         }
@@ -518,7 +518,7 @@ void func_80293208(void *arg0) {
                 temp_v0_4 = alloc_vertices(0xC);
                 if (temp_v0_4 != NULL) {
                     temp_fs0_4 = 32.0f;
-                    func_8023E724(gCameraMotion, **(s32 **)((s32 **)D_80036A88 + var_s4_3), D_80036B1C, &vE8);
+                    transform_motion_point(gCameraMotion, **(s32 **)((s32 **)D_80036A88 + var_s4_3), D_80036B1C, &vE8);
                     for (var_s6 = 3; var_s6 > 0; var_s6--, temp_v0_4 = (char *)temp_v0_4 + 0x40) {
                     vC8.z = randomNext() % 360;
                     anglesToMatrix(&vC8, D_8007B310);
@@ -588,7 +588,7 @@ void func_80293208(void *arg0) {
             for (; var_s4_3 > 0; var_s4_3--, var_s1_4++) {
                 var_v1 = (char *)&D_8007B370;
                 if (var_s1_4->life == 0) {
-                    func_8023E724(gCameraMotion, *tbl93[var_s4_3 & 7], D_80036B1C, &var_s1_4->pos);
+                    transform_motion_point(gCameraMotion, *tbl93[var_s4_3 & 7], D_80036B1C, &var_s1_4->pos);
                     var_s1_4->life = randomNext() % 64 + 1;
                     var_s1_4->speed = 4 / var_s1_4->life;
                     var_s1_4->pos.x += randomNext() % 64 - 32;

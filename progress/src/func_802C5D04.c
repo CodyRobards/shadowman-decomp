@@ -19,7 +19,7 @@ typedef struct {
 extern SwingVec D_218414, gExternalMotion;
 extern SwingActor gCamera;
 extern u8 gCameraMotion[];
-extern f32 D_8007559C[3][3];
+extern f32 gCameraMatrix[3][3];
 extern SwingState gSweepState;
 extern s32 gInputHeld;
 

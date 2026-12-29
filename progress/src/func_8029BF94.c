@@ -37,7 +37,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 func_80268E6C(s32, s32);
 void func_8029706C(s32, f32 *);
-void func_8029B14C(f32 *, f32 *, f32, f32, s32);
+void spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
 void *func_8029FB2C(EmitterBF94 *, f32, f32, u8, u8, u8);
 
 void func_8029BF94(EmitterBF94 *emitter) {
@@ -99,7 +99,7 @@ modeZero:
             velocity[0] = randomOffset(input);
             velocity[1] = randomOffset(input);
             velocity[2] = randomOffset(input);
-            func_8029B14C(emitter->pos, velocity, 0.99f, 5.0f, 2);
+            spawn_scatter_particle(emitter->pos, velocity, 0.99f, 5.0f, 2);
         } else {
             input = *(f32 *)0x215BFC;
             i = 0;
@@ -107,7 +107,7 @@ modeZero:
                 velocity[0] = randomOffset(input);
                 velocity[1] = randomOffset(input);
                 velocity[2] = randomOffset(input);
-                func_8029B14C(emitter->pos, velocity, 0.9f, 15.0f, 2);
+                spawn_scatter_particle(emitter->pos, velocity, 0.9f, 15.0f, 2);
                 i++;
             } while (i < 3);
             if (randomNext() % 10 >= 8) {
@@ -117,7 +117,7 @@ modeZero:
                 pos[0] = emitter->pos[0] + randomOffset(input);
                 pos[1] = emitter->pos[1];
                 pos[2] = emitter->pos[2] + randomOffset(input);
-                func_8029B14C(pos, velocity, 0.9f, 15.0f, 2);
+                spawn_scatter_particle(pos, velocity, 0.9f, 15.0f, 2);
             }
         }
     }

@@ -14,7 +14,7 @@ typedef struct
 } NearObj;
 f32 trace_collision(void *, NVec *, f32);
 extern NearObj *D_80036944;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
 {
   NVec src;
@@ -53,7 +53,7 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
           dst.x = cur.x;
           dst.z = cur.z;
           dst.y = cur.y + (50.0f);
-          if (trace_collision(D_8007558C, &dst, radius) != 0.0f)
+          if (trace_collision(gCameraPos, &dst, radius) != 0.0f)
           {
             if (trace_collision(&src, &dst, radius) != 0.0f)
             {

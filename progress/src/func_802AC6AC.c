@@ -34,7 +34,7 @@ typedef struct
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void spawn_effect(s32, V2AC6AC *, s32 *, f32, f32, s32);
-R2AC6AC *func_8029B14C(V2AC6AC *, V2AC6AC *, f32, f32, s32);
+R2AC6AC *spawn_scatter_particle(V2AC6AC *, V2AC6AC *, f32, f32, s32);
 void func_802A6448(O2AC6AC *);
 void func_802A6508(O2AC6AC *, s32);
 void update_effect(O2AC6AC *);
@@ -59,7 +59,7 @@ void func_802AC6AC(O2AC6AC *arg0)
   {
     arg0->timer = 0.0f;
   }
-  r = func_8029B14C(&arg0->pos, &arg0->vel, 0.9f, 15.0f, 2);
+  r = spawn_scatter_particle(&arg0->pos, &arg0->vel, 0.9f, 15.0f, 2);
   if (r != NULL)
   {
     r->unkC = (r->unk4C = randomScaled(40.0f) + (120.0f));

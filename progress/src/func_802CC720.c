@@ -16,7 +16,7 @@ typedef struct
   u8 pad20[8];
   f32 unk28;
 } S75568;
-void func_8023E724(void *, s32, V3 *, V3 *);
+void transform_motion_point(void *, s32, V3 *, V3 *);
 extern f32 gStickXNeg;
 extern f32 gStickXPos;
 extern f32 gStickYPos;
@@ -52,7 +52,7 @@ void func_802CC720(f32 arg0)
     V3 out;
     D_800754F0 = (D_8005E6E8 - gCamera.unk28) + (*((f32 *) 0x218720));
     in.x = (in.y = (in.z = 0.0f));
-    func_8023E724(gCameraMotion, D_80072BD0, &in, &out);
+    transform_motion_point(gCameraMotion, D_80072BD0, &in, &out);
     if (out.y < (D_8005E6E8 - (*((f32 *) 0x218724))))
     {
       if (gCamera.unk18 < (*((f32 *) 0x218728)))

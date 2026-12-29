@@ -1,4 +1,4 @@
-extern char D_8007559C[];
+extern char gCameraMatrix[];
 typedef struct { f32 x, y, z; } Vec3;
 
 typedef struct {
@@ -14,7 +14,7 @@ extern s32 gFrameTicks;
 extern s32 gActiveModel;
 extern s32 gInputHeld;
 extern u8 D_80075598[];
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern u8 gCamera[];
 extern u8 gCameraMotion[];
 
@@ -57,7 +57,7 @@ void func_802CAC7C(void)
     sp18[2] = *(f32 *)0x218668;
     temp_fv1f = p[1];
     temp_ft0f = p[2];
-    temp_v0 = ((u8 *)&D_8007559C);
+    temp_v0 = ((u8 *)&gCameraMatrix);
     temp_ft0_1 = temp_fv1f * *(f32 *)(temp_v0 + 4) + temp_ft0f * *(f32 *)(temp_v0 + 8);
     temp_fv0f = temp_fv1f * *(f32 *)(temp_v0 + 0x10) + temp_ft0f * *(f32 *)(temp_v0 + 0x14);
     temp_s1 = temp_v0 - 0x34;
@@ -96,7 +96,7 @@ void func_802CAC7C(void)
             } while (i < gFrameTicks);
         }
     }
-    s1 = D_8007558C;
+    s1 = gCameraPos;
     if (func_802CA6E0(s1) == 0.0f) {
         start_motion(s1 - 0x24, gCameraMotion, 0x1A, 0xA, 0x28, 2);
     }

@@ -1,4 +1,4 @@
-extern char D_8007559C[];
+extern char gCameraMatrix[];
 extern short D_80075F60;
 extern short D_80075F5C;
 s32 setMem();
@@ -30,7 +30,7 @@ void func_802C8B24(void)
   p = D_80075F58;
   *((s16 *) (p + 8)) = -1;
   *((s16 *) (p + 4)) = -1;
-  temp_v0 = ((char *)&D_8007559C);
+  temp_v0 = ((char *)&gCameraMatrix);
   p = (char *) (&sp10);
   temp_ft1f = *((f32 *) (p + 4));
   temp_ft1 = *((f32 *) (p + 8));

@@ -22,7 +22,7 @@ extern s8 D_8001FDF2, gAreaId;
 extern u8 D_8007AFBC, D_8007B008;
 extern s32 D_800458F0, D_8005E9D8, D_800755F8;
 extern u32 gLevelId;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 
 void func_80107D8C(s32, s16, s32, s32);
 s32 func_80108B80(void);
@@ -44,9 +44,9 @@ void func_8010A05C(void)
     if (!D_8004DF42.active) {
         if (D_800755F8) {
             if (!D_8005E9D8) {
-                D_8004DF42.handle = playSound(0x149, (s32)D_8007558C, 1);
+                D_8004DF42.handle = playSound(0x149, (s32)gCameraPos, 1);
             } else {
-                D_8004DF42.handle = playSound(0x141, (s32)D_8007558C, 1);
+                D_8004DF42.handle = playSound(0x141, (s32)gCameraPos, 1);
             }
             if (D_8004DF42.handle != -1) {
                 D_8004DF42.active = 1;

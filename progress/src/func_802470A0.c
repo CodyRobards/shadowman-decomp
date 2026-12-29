@@ -10,7 +10,7 @@ extern Rec gActorSlots[];
 extern const Info D_00203A10[];
 extern u8 D_002473F0[];
 extern void **D_80075510;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern S8007DB78 gEffectState;
 Obj *func_8026A828();
 void func_802393D4(void *arg0, void **arg1);
@@ -21,7 +21,7 @@ void func_802470A0(s32 arg0, s32 arg1) {
     Ent *ent;
     f32 r;
 
-    gActorSlots[arg1].obj = func_8026A828(D_8007558C, D_8007558C - 0xC, arg0, 0, arg1);
+    gActorSlots[arg1].obj = func_8026A828(gCameraPos, gCameraPos - 0xC, arg0, 0, arg1);
     func_802393D4(gActorSlots[arg1].obj, D_80075510);
     gActorSlots[arg1].obj->func = D_002473F0;
     gActorSlots[arg1].obj->id = arg1;

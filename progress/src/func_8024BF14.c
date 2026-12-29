@@ -8,7 +8,7 @@ s32 playSound(s16, s32, s32);
 u32 randomNext(void);
 f32 func_802369D8(V *, V *);
 void add_camera_shake(f32, void *, s32, s32);
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 void func_8024BF14(Arg *a) {
     O *o = a->obj;
     D *d = o->data;
@@ -24,7 +24,7 @@ void func_8024BF14(Arg *a) {
             a->started = 1;
             s->frame = (s32)randomNext() % (s32)n->count;
         }
-        if (func_802369D8((V *)D_8007558C, (V *)o) < *(f32 *)0x202EBC && (u32)(s->frame - 4) < 8) {
+        if (func_802369D8((V *)gCameraPos, (V *)o) < *(f32 *)0x202EBC && (u32)(s->frame - 4) < 8) {
             s->frame = 12;
             add_camera_shake(*(f32 *)0x202EC0, o, 1, 0x16);
         }

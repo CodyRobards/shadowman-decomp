@@ -16,7 +16,7 @@ typedef struct { u8 pad0[0x40]; Bone *bones; } Model;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0xCB]; Model *model; } Player;
 f64 cos(f64);
 void normalizeVec(Vec3 *);
-void func_8023E724(Model *, s32, Vec3 *, Vec3 *);
+void transform_motion_point(Model *, s32, Vec3 *, Vec3 *);
 void func_802A1A98(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
 void func_802A5EC4(Vec3 *, Vec3 *, void *, s32, s32, s32);
 extern u8 D_2177EC[][0x20];
@@ -31,7 +31,7 @@ void func_8010E590(Emitter *e, Vec3 *target) {
     f32 (*m)[3];
     f32 x, y, z, a, b, c, p, oy, oz;
 
-    func_8023E724(gActor->model, e->bone, &e->pos, &pos);
+    transform_motion_point(gActor->model, e->bone, &e->pos, &pos);
     in = &e->dir;
     m = ((Bone *)(e->bone * sizeof(Bone) + (s32)gActor->model->bones))->m;
     x = in->x;

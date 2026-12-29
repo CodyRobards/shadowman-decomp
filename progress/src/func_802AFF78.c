@@ -20,7 +20,7 @@ s32 randomNext();                                /* extern */
 f32 randomOffset(f32);                             /* extern */
 f32 randomScaled(f32);                        /* extern */
 M2C_UNK spawn_effect(M2C_UNK, f32 *, f32 *, f32, f32, s32); /* extern */
-M2C_UNK func_8029B14C(f32 *, f32 *, f32, f32, s32); /* extern */
+M2C_UNK spawn_scatter_particle(f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK func_802A6448(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
 extern M2C_UNK D_8007DB88;
@@ -63,7 +63,7 @@ void func_802AFF78(void *arg0) {
         if ((temp_ret % 10) >= 4) {
             do {
                 sp18[1] = randomScaled(temp_fs1f) + temp_fs1f;
-                func_8029B14C(sp28, sp18, 0.9f, 10.0f, 2);
+                spawn_scatter_particle(sp28, sp18, 0.9f, 10.0f, 2);
             } while (0);
             var_s1 += 1;
         } else {

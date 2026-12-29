@@ -1,5 +1,5 @@
 extern f32 gFrameDelta;
-extern f32 D_8007DB8C;
+extern f32 gEffectDelta;
 extern char D_8007C1AC[];
 extern s32 D_8007C300;
 extern s32 D_8007C304;
@@ -19,7 +19,7 @@ void func_802D2688(s32 arg0, s32 arg1) {
 
     func_8023A154(D_8007C30C, D_8007C310, D_8007C314, &vec[0], D_8007C1AC);
     temp = vec[0];
-    scale = D_8007DB8C;
+    scale = gEffectDelta;
     p = (f32 *)(D_8007C1AC - 0x254);
     p[0x1F4 / 4] += temp * scale;
     p[0x1F8 / 4] += vec[1] * scale;

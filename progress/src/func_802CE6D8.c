@@ -20,7 +20,7 @@ extern s32 gInputHeld;
 extern s32 D_80075508;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
-extern M2C_UNK D_8007558C;
+extern M2C_UNK gCameraPos;
 extern u8 D_8007DBC0;
 
 void func_802CE6D8(void) {
@@ -32,7 +32,7 @@ void func_802CE6D8(void) {
                 stop_sound((*__base_D_80075508));
                 (*__base_D_80075508) = 0;
             }
-            func_802A6548(&D_8007558C, 0x23);
+            func_802A6548(&gCameraPos, 0x23);
         }
         func_8026B618(0, 0);
         start_motion(&gCamera, &gCameraMotion, 0xEA, 0xA, 0x46, 0);

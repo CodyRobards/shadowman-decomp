@@ -141,7 +141,7 @@ extern s32 D_800331B8;
 extern s32 D_80033620;
 extern s32 D_800337F4;
 extern s32 D_80033148;
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 extern u32 gFrameTicks;
 extern u16 D_80052776;
 extern f32 D_80075590;
@@ -224,7 +224,7 @@ void func_80282AB0(void) {
     D_8007B1A0 = t;
     if (D_8004EC80.m3 == 0) {
         if (D_8004EC26 == -1) {
-            gBody->m1C = yaw_between_points(&gBody->m24, &D_8007558C);
+            gBody->m1C = yaw_between_points(&gBody->m24, &gCameraPos);
             return;
         }
         t->m128 = 1;

@@ -7,7 +7,7 @@ f32 yaw_between_points(void *, void *);
 s32 flag_is_set(s32);
 extern s32 D_8005EA0C;
 extern s32 gLevelId;
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 extern u8 D_8007AFE0;
 
 void func_8024F344(Arg_4F *arg0) {
@@ -42,7 +42,7 @@ void func_8024F344(Arg_4F *arg0) {
             }
             playSound(sound, obj->pos, 0);
         }
-        diff = yaw_between_points(&D_8007558C, obj->pos) - s->base;
+        diff = yaw_between_points(&gCameraPos, obj->pos) - s->base;
         if (diff < 0.0f) {
             diff += *(f32 *)0x2030F4;
         }

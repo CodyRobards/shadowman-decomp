@@ -26,8 +26,8 @@ extern s32 gTraceResult;
 extern s32 gTraceMode;
 extern C7ABC_State gCameraMotion;
 extern u8 gCamera[];
-extern u8 D_8007558C[];
-extern f32 D_8007559C[][3];
+extern u8 gCameraPos[];
+extern f32 gCameraMatrix[][3];
 extern s32 D_800755F8;
 
 s32 func_80108B30(void);
@@ -58,14 +58,14 @@ void update_camera_clearance(void)
     f32 y, z;
     f32 pitch, blend;
 
-    horiz = (s32)trace_horiz_clearance(D_8007558C);
-    vert = (s32)trace_vert_clearance(D_8007558C);
+    horiz = (s32)trace_horiz_clearance(gCameraPos);
+    vert = (s32)trace_vert_clearance(gCameraPos);
     inputFlags = gActorSlots;
     if (*(s32 *)(inputFlags + 8) != 0)
         horiz = 0;
     if (*(s32 *)(inputFlags + 0x18) != 0)
         vert = 0;
-    initialActor = D_8007558C - 0x24;
+    initialActor = gCameraPos - 0x24;
     if (*(f32 *)(initialActor + 0x10) < 0.0f && D_800755F8 != 0)
         start_motion(initialActor, &gCameraMotion, 0x2B, 0xA, 0x32, 2);
 
@@ -140,7 +140,7 @@ void update_camera_clearance(void)
         exitAnim = &gCameraMotion;
         if (exitAnim->duration >= 2) {
             C7ABC_Vec *v = &input;
-            matrix = D_8007559C;
+            matrix = gCameraMatrix;
             input.x = 0.0f;
             input.y = 0.0f;
             input.z = 64.0f;

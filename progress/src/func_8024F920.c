@@ -8,7 +8,7 @@ s32 flag_is_set(s32);
 f32 func_802369D8(void *, void *);
 s32 playSound(s16, s32, s32);
 void transformVector(f32, f32, f32, void *, void *);
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 
 void func_8024F920(Arg8024F920 *arg0) {
     Obj8024F920 *obj = arg0->obj;
@@ -31,7 +31,7 @@ void func_8024F920(Arg8024F920 *arg0) {
         }
         break;
     case 3:
-        if (func_802369D8(D_8007558C, &obj->pos) < *(f32 *)0x203130) {
+        if (func_802369D8(gCameraPos, &obj->pos) < *(f32 *)0x203130) {
             st->timer = 0;
             st->state = 4;
             playSound(0x1C4, (s32)&obj->pos, 0);
@@ -51,7 +51,7 @@ void func_8024F920(Arg8024F920 *arg0) {
         obj->pos.z += v.z;
         break;
     case 5:
-        if (*(f32 *)0x203138 < func_802369D8(D_8007558C, &obj->pos)) {
+        if (*(f32 *)0x203138 < func_802369D8(gCameraPos, &obj->pos)) {
             st->timer = 0;
             st->state = 6;
             playSound(0x1C3, (s32)&obj->pos, 0);

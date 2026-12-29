@@ -1,4 +1,4 @@
-void func_8023E724(void *, s32, void *, void *);
+void transform_motion_point(void *, s32, void *, void *);
 void *spawn_particle();
 extern char D_80036B1C[];
 extern char D_80036C50[];
@@ -49,7 +49,7 @@ void *func_802A52E4(u32 arg0, s32 arg1) {
         if (var_s0 != NULL) {
             *((s8 *)var_s0 + 0x73) = 0;
             *(s32 *)((char *)var_s0 + 0x6C) = arg1;
-            func_8023E724(gCameraMotion, arg1, D_80036B1C, var_s0);
+            transform_motion_point(gCameraMotion, arg1, D_80036B1C, var_s0);
         }
     }
     return var_s0;

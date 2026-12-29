@@ -7,7 +7,7 @@ s32 flag_is_set(s32);
 extern s32 D_24BC14;
 extern s32 D_8002DC5C;
 extern void *gObjectListHeads;
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 typedef struct { unsigned char pad_0[28]; float field_1C; unsigned char pad_20[72]; void * field_68; unsigned char pad_6C[14]; short field_7A; } __repair_record_temp_s0;
 void func_8024BC48(void *arg0) {
     f32 __repair_fzero = 0.0f;
@@ -24,7 +24,7 @@ void func_8024BC48(void *arg0) {
         __base_D_8002DC5C = &D_8002DC5C;
         if ((*__base_D_8002DC5C) == 0) {
             func_80107D8C(0x1E, 0x1D, 1, 0x7F);
-            playSound(0xF5, &D_8007558C, 0);
+            playSound(0xF5, &gCameraPos, 0);
             play_sound_at(temp_s0 + 0x24, 0x7F, 0x17C);
             (*__base_D_8002DC5C) = 1;
             func_80266BA4(((struct { u8 pad[0x10]; struct { s32 unk0; } *unk10; } *)gObjectListHeads)->unk10->unk0, 2, &D_24BC14);

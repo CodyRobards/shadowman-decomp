@@ -27,7 +27,7 @@ extern s32 gTraceMode;
 extern f32 gFrameDelta;
 extern s32 gCameraMotion;
 extern Obj93 gCamera;
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
 extern void *gApproachActor;
@@ -98,7 +98,7 @@ void func_802C93DC(void)
   }
   if ((((u32) (s3[0x28] - 2)) >= 2) && ((randomNext() & 0x1F) <= D_80052770[1]))
   {
-    playSound(0x130, &D_8007558C, 0);
+    playSound(0x130, &gCameraPos, 0);
   }
 }
 

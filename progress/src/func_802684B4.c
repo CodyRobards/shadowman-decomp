@@ -1,5 +1,5 @@
 f32 randomScaled(f32);
-void *func_8023E724(void *, s32, f32 *, void *);
+void *transform_motion_point(void *, s32, f32 *, void *);
 s32 func_80265490();
 void *func_80297F20(void *, f32, f32, f32);
 extern s32 D_80072BD0;
@@ -16,7 +16,7 @@ void func_802684B4(void) {
         sp10[2] = z;
         sp10[1] = z;
         sp10[0] = z;
-        func_8023E724(&gCameraMotion, D_80072BD0, sp10, sp20);
+        transform_motion_point(&gCameraMotion, D_80072BD0, sp10, sp20);
         temp_fs0 = *(f32 *)0x20E19C;
         sp20[1] += *(f32 *)0x20E198;
         func_80297F20(sp20, 4.5f, 8.0f, randomScaled(temp_fs0) + temp_fs0);

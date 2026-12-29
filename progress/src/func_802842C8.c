@@ -23,7 +23,7 @@ extern void *D_8007AF84;
 extern f32 D_8007B1B0[3];
 extern f32 D_8007B1C0[3];
 
-void func_8023E724(void *arg0, s32 arg1, void *arg2, void *arg3);
+void transform_motion_point(void *arg0, s32 arg1, void *arg2, void *arg3);
 void *func_802A1CA4(void *arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6, f32 arg7, s32 arg8);
 
 typedef struct {
@@ -42,7 +42,7 @@ void func_802842C8(s32 arg0) {
         gActor->unk9E = 2;
         gActor->unk94 = (gActor->unk94 + 1) & 3;
     }
-    func_8023E724(D_8007AF84, D_80033A00, D_80033A1C, D_8007B1C0);
+    transform_motion_point(D_8007AF84, D_80033A00, D_80033A1C, D_8007B1C0);
     mtxMul802842C8(D_80033A04, gBody->mtx, D_8007B1B0);
     func_802A1CA4(D_8007B1C0, D_8007B1B0, D_80033A10, 0x1B, gActor->unk94, gActor->unkB4, ({ d = arg0; if (arg0 < 0) { d += *(f64 *)0x214D98; } (f32)d; }), gActor->unkB0, 0);
 }

@@ -19,7 +19,7 @@ extern G802AE960 D_8007DB88;
 f32 randomScaled(f32);
 void update_effect(E802AE960 *);
 void func_8029FB2C(V802AE960 *, f32, f32, s32, s32, s32);
-void func_8029B14C(V802AE960 *, V802AE960 *, f32, f32, s32);
+void spawn_scatter_particle(V802AE960 *, V802AE960 *, f32, f32, s32);
 
 void func_802AE960(E802AE960 *arg0) {
     T802AE960 *trail = arg0->trail;
@@ -38,7 +38,7 @@ void func_802AE960(E802AE960 *arg0) {
         v.x *= *(f32 *)0x216754;
         v.y *= *(f32 *)0x216754;
         v.z *= *(f32 *)0x216754;
-        func_8029B14C(&arg0->pos, &v, 0.8f, 30.0f, 2);
+        spawn_scatter_particle(&arg0->pos, &v, 0.8f, 30.0f, 2);
     }
     if (trail != NULL) {
         for (i = 11; i != 0; i--) {

@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 func_802369D8(M2C_UNK *, s32);                  /* extern */
-extern M2C_UNK D_8007558C;
+extern M2C_UNK gCameraPos;
 extern s32 D_80075B3C;
 
 void func_80250040(void *arg0) {
-    if (func_802369D8(&D_8007558C, M2C_FIELD(arg0, s32 *, 8) + 0x24) < *(f32 *)0x2031A0) {
+    if (func_802369D8(&gCameraPos, M2C_FIELD(arg0, s32 *, 8) + 0x24) < *(f32 *)0x2031A0) {
         D_80075B3C += 1;
     }
 }

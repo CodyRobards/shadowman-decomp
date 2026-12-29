@@ -1,7 +1,7 @@
 s32 play_sound_at(void *, s32, s32);
 s32 playSound(s32, s32 *, s32, void *);
 s32 stop_sound(void);
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 
 typedef struct { s32 w0, w1, w2; } Words3;
 
@@ -35,7 +35,7 @@ void func_8025260C(void *arg0) {
             *(s32 *)(temp_s0 + 0x1C) = var_v1;
             *(s32 *)temp_s0 = 2;
             *(s16 *)(temp_a3 + 0x7A) = 0;
-            playSound(-1, &D_8007558C, 0, temp_a3);
+            playSound(-1, &gCameraPos, 0, temp_a3);
             *(s32 *)(temp_s0 + 0x24) = play_sound_at(temp_a3 + 0x24, 0x7F, 0x1BD);
         }
         return;

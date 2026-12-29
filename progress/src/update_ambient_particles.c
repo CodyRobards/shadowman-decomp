@@ -4,19 +4,19 @@ typedef struct { s32 kind; s32 state; u8 pad8[0x10]; f32 amount; } Fx_2A241C;
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8023E724(void *, u32, void *, Vec_2A241C *);
-Part_2A241C *func_802978E4(Vec_2A241C *, Vec_2A241C *, s32);
+void transform_motion_point(void *, u32, void *, Vec_2A241C *);
+Part_2A241C *spawn_ambient_particle(Vec_2A241C *, Vec_2A241C *, s32);
 void spawn_effect(s32, Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
-void func_8029B14C(Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
+void spawn_scatter_particle(Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
 extern u8 D_80036B1C[];
 extern u32 D_80036B2C[];
 extern s32 D_8005E6E8[];
 extern u8 gCameraMotion[];
-extern s16 D_80075556;
-extern Fx_2A241C D_8007BAB8;
-extern s32 D_8007BABC;
-extern f32 D_8007BAD0;
-extern f32 D_8007DB8C;
+extern s16 gMotionFrameCount;
+extern Fx_2A241C gAmbientFx;
+extern s32 gAmbientMode;
+extern f32 gAmbientAmount;
+extern f32 gEffectDelta;
 
 void update_ambient_particles(void)
 {
@@ -29,14 +29,14 @@ void update_ambient_particles(void)
   f32 x;
   Part_2A241C *part;
 
-  switch (D_8007BABC)
+  switch (gAmbientMode)
   {
     case 3:
     case 9:
-      count = D_8007BAD0 * 0.22f;
+      count = gAmbientAmount * 0.22f;
       for (i = 0; i < count; i++)
       {
-        func_8023E724(gCameraMotion, D_80036B2C[i], D_80036B1C, &origin);
+        transform_motion_point(gCameraMotion, D_80036B2C[i], D_80036B1C, &origin);
         offset = origin;
         offset.x += randomOffset(15.0f);
         offset.y += randomOffset(15.0f);
@@ -45,18 +45,18 @@ void update_ambient_particles(void)
         velocity.y = randomScaled(2.0f) + 0.5f;
         if (randomNext() % 10 >= 5)
         {
-          func_8029B14C(&origin, &velocity, 0.9f, 15.0f, 2);
+          spawn_scatter_particle(&origin, &velocity, 0.9f, 15.0f, 2);
         }
         else
         {
           effect = 0xF;
-          if (D_8007BAB8.kind == 1) effect = 0x2C;
+          if (gAmbientFx.kind == 1) effect = 0x2C;
           x = randomScaled(4.0f) + 0.2f;
           spawn_effect(effect, &origin, &velocity, x, randomScaled(0.6f) + 0.2f, 1);
         }
         if (randomNext() % 10 >= 9)
         {
-          if (D_8007BAB8.kind == 1)
+          if (gAmbientFx.kind == 1)
           {
             x = randomScaled(8.0f) + 1.4f;
             spawn_effect(0x2B, &origin, &velocity, x, randomScaled(0.4f) + 0.1f, 1);
@@ -70,19 +70,19 @@ void update_ambient_particles(void)
       }
       break;
     case 0xA:
-      count = D_80075556;
+      count = gMotionFrameCount;
       for (i = 0; i < count; i++)
       {
         if (randomScaled(10.0f) > 9.0f)
         {
-          func_8023E724(gCameraMotion, i, D_80036B1C, &origin);
+          transform_motion_point(gCameraMotion, i, D_80036B1C, &origin);
           offset = origin;
           offset.x += randomOffset(15.0f);
           offset.y += randomOffset(15.0f);
           offset.z += randomOffset(15.0f);
           velocity.x = velocity.z = 0.0f;
           velocity.y = randomScaled(2.0f) + 0.5f;
-          part = func_802978E4(&origin, &velocity, D_8005E6E8[0]);
+          part = spawn_ambient_particle(&origin, &velocity, D_8005E6E8[0]);
           if (part != NULL)
           {
             part->unk58 = 0.0f;
@@ -94,6 +94,6 @@ void update_ambient_particles(void)
     default:
       return;
   }
-  if (D_8007BAB8.amount < 100.0f) D_8007BAB8.amount += D_8007DB8C;
-  if (D_8007BAB8.amount > 100.0f) D_8007BAB8.amount = 100.0f;
+  if (gAmbientFx.amount < 100.0f) gAmbientFx.amount += gEffectDelta;
+  if (gAmbientFx.amount > 100.0f) gAmbientFx.amount = 100.0f;
 }

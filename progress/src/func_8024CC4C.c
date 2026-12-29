@@ -60,7 +60,7 @@ extern s32 D_80030E54;
 extern s32 gActiveModel;
 extern Animation gCameraMotion;
 extern Camera gCamera;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern Vec gCameraOffset;
 f32 sqrtf(f32, f32);
 void func_80109DB4(s32);
@@ -244,7 +244,7 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
     if (anim->anim != 0x90)
     {
       func_80109DB4(0);
-      arg = D_8007558C;
+      arg = gCameraPos;
       add_camera_shake(1000.0f, arg, 3, 0);
       start_motion(arg - 0x24, anim, 0x90, 0xA, 0, 2);
     }

@@ -9,7 +9,7 @@ extern Count_80260888 entryStats[];
 extern Stats_80260888 D_80075F20;
 extern s32 D_20B410[];
 extern u8 gCameraMotion[];
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 void func_8022B588(void *);
 void func_8022B090(void);
 void func_8026E1F0(s32);
@@ -52,15 +52,15 @@ s32 func_80260888(s32 key) {
         }
         func_80268ED8(3, level * 1000);
         if (old != get_state_value(3)) {
-            playSound(0xDA, D_8007558C, 0);
+            playSound(0xDA, gCameraPos, 0);
             func_8026413C(1);
-            start_motion(D_8007558C - 0x24, gCameraMotion, 0x8F, 10, 0, 2);
+            start_motion(gCameraPos - 0x24, gCameraMotion, 0x8F, 10, 0, 2);
             result = 1;
             func_80108AAC(0x6F, 0x3F, 0x7FFF);
         } else {
-            playSound(0xD9, D_8007558C, 0);
+            playSound(0xD9, gCameraPos, 0);
             func_8026413C(0);
-            start_motion(D_8007558C - 0x24, gCameraMotion, 0x39, 10, 0, 2);
+            start_motion(gCameraPos - 0x24, gCameraMotion, 0x39, 10, 0, 2);
             func_80108AAC(0x71, 0x3F, 0x7FFF);
         }
         func_802A376C(result);

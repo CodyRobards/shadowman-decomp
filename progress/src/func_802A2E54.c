@@ -18,7 +18,7 @@ typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
 void *alloc_vertices(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
-void func_8023E724(void *, s32, Vec3f *, Vec3f *);
+void transform_motion_point(void *, s32, Vec3f *, Vec3f *);
 s32 acquireObject(s32);
 extern Texture *loadedObject;
 extern Vec3f D_80036B1C;
@@ -45,7 +45,7 @@ void func_802A2E54(Spark *arg0) {
     f32 life;
     f32 alphaStep;
 
-    func_8023E724(gCameraMotion, arg0->bone, &D_80036B1C, &pos);
+    transform_motion_point(gCameraMotion, arg0->bone, &D_80036B1C, &pos);
     arg0->vel.x += (pos.x - arg0->pos.x) * 0.012f * gEffectState.dt;
     arg0->vel.y += (pos.y - arg0->pos.y) * 0.012f * gEffectState.dt;
     arg0->vel.z += (pos.z - arg0->pos.z) * 0.012f * gEffectState.dt;

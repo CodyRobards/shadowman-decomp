@@ -2,7 +2,7 @@
 
 s32 randomNext();                                /* extern */
 f32 randomOffset(f32);                             /* extern */
-s32 func_8029B14C(void *, f32 *, f32, f32, s32); /* extern */
+s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32); /* extern */
 s32 func_802A6448(void *);                      /* extern */
 s32 update_effect();                            /* extern */
 extern s32 D_8007DB88;
@@ -24,7 +24,7 @@ void func_802AD310(void *arg0) {
     var_s0 = 0;
     do {/*__repair_loop_weight*/do {
         var_s0 += 1;} while (0);
-        func_8029B14C(arg0 + 0x54, arg0 + 0x6C, 0.85f, 15.0f, (randomNext() % 2) + 3);
+        spawn_scatter_particle(arg0 + 0x54, arg0 + 0x6C, 0.85f, 15.0f, (randomNext() % 2) + 3);
     } while (var_s0 < 3U);
     temp_v0 = (*(void **)((char *)(arg0) + 0xC));
     if (temp_v0 != NULL) {
@@ -36,7 +36,7 @@ void func_802AD310(void *arg0) {
                 sp18[0] = randomOffset(temp_fs0);
                 sp18[1] = randomOffset(temp_fs0);
                 sp18[2] = randomOffset(temp_fs0);
-                func_8029B14C(arg0 + 0x54, sp18, 0.95f, 15.0f, (randomNext() % 2) + 3);
+                spawn_scatter_particle(arg0 + 0x54, sp18, 0.95f, 15.0f, (randomNext() % 2) + 3);
                 var_s0_2 += 1;
             } while (var_s0_2 < 0x20U);
         }

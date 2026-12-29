@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x20]; } Weapon;
 
 f64 cos(f64);
 void normalizeVec(Vec *);
-void func_8023E724(Skeleton *, s32, Muzzle *, Vec *);
+void transform_motion_point(Skeleton *, s32, Muzzle *, Vec *);
 void func_802A1A98(Vec *, Vec *, Vec *, s32, f32, f32, u32);
 void func_802A5EC4(Vec *, Vec *, Weapon *, s32, s32, s32);
 extern Weapon D_2177EC[];
@@ -30,7 +30,7 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
     Vec delta;
     f32 limit;
 
-    func_8023E724(gActor->skeleton, muzzle->bone, muzzle, &pos);
+    transform_motion_point(gActor->skeleton, muzzle->bone, muzzle, &pos);
     rotate(&dir.x, &muzzle->dir.x, gActor->skeleton->matrices[muzzle->bone]);
     delta.x = target->x - pos.x;
     delta.y = target->y - pos.y;

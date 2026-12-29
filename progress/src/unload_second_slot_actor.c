@@ -11,13 +11,13 @@ typedef struct { s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; u16 g; u16 h; } P3;
 extern P3 gActorSlots;
 typedef struct { s16 a; s16 b; s16 c; s16 d; s16 e; s16 f; } P4;
 extern P4 D_80075F58;
-extern char D_8007558C;
+extern char gCameraPos;
 
 void unload_second_slot_actor(s16 arg0) {
     if (D_80075508.b != 0) {
         stop_sound(D_80075508.b);
         D_80075508.b = 0;
-        func_802A6548(&D_8007558C, 0x23);
+        func_802A6548(&gCameraPos, 0x23);
     }
     if (D_80036B10.b != 0) {
         stop_sound(D_80036B10.b);

@@ -1,4 +1,4 @@
-extern float D_8007DB8C;
+extern float gEffectDelta;
 s32 playSound();
 s32 randomNext();
 f32 randomScaled(f32);
@@ -6,7 +6,7 @@ s32 func_80232BD8(s32, f32, s32);
 f32 func_8023B800();
 s32 add_camera_shake(f32, void *, s32, s32);
 s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-extern char D_8007558C[];
+extern char gCameraPos[];
 extern char D_8007DB88[];
 inline static float inline_fn(f32 arg0, f32 arg1)
 {
@@ -20,7 +20,7 @@ void func_802A088C(void *arg0)
   f32 temp_fv0f;
   f32 temp_5c;
   s8 temp_v1;
-  temp_fv0 = (*((f32 *) (((s8 *) arg0) + 0x54))) - D_8007DB8C;
+  temp_fv0 = (*((f32 *) (((s8 *) arg0) + 0x54))) - gEffectDelta;
   *((f32 *) (((s8 *) arg0) + 0x54)) = temp_fv0;
   if (temp_fv0 <= 0.0f)
   {
@@ -54,7 +54,7 @@ void func_802A088C(void *arg0)
       {
         spawnEffect(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (randomNext() % 3), 0xFF, 0xFF, 0xFF, 2);
       }
-      if (func_8023B800(D_8007558C, arg0) < (*((f32 *) 0x215EE0)))
+      if (func_8023B800(gCameraPos, arg0) < (*((f32 *) 0x215EE0)))
       {
         if ((*((f32 *) (((s8 *) arg0) + 0x10))) <= 0.0f)
         {
@@ -66,7 +66,7 @@ void func_802A088C(void *arg0)
   }
   if ((*((f32 *) (((s8 *) arg0) + 0x10))) > 0.0f)
   {
-    *((f32 *) (((s8 *) arg0) + 0x10)) -= D_8007DB8C;
+    *((f32 *) (((s8 *) arg0) + 0x10)) -= gEffectDelta;
   }
 }
 

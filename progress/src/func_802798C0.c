@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 s32 randomNext();
 M2C_UNK transformVector(f32, f32, f32, s32 *, void *);
-M2C_UNK func_8023E724(s32, s32, s32 *, M2C_UNK *);
+M2C_UNK transform_motion_point(s32, s32, s32 *, M2C_UNK *);
 f32 func_802759C4(f32);
 M2C_UNK func_802A5EC4(M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK, s32, s32);
 extern M2C_UNK D_2178AC;
@@ -32,7 +32,7 @@ void func_802798C0(s32 arg0) {
     sp28[0] = 0;
     sp28[1] = 0;
     sp28[2] = 0;
-    func_8023E724(D_8007AF84, arg0, sp28, sp18);
+    transform_motion_point(D_8007AF84, arg0, sp28, sp18);
     temp_fa0 = *(f32 *)0x2143E0;
     transformVector(temp_fa0, temp_fa0, 6.0f, sp28, gBody + 0x34);
     divisor = 60;

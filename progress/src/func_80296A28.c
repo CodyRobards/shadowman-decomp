@@ -13,7 +13,7 @@ extern s32 D_80036B0C;
 extern Pair80296A28 D_80036B10;
 extern Color80296A28 D_8007BAB0;
 extern Color80296A28 D_8007BAB4;
-extern s32 D_8007BAB8;
+extern s32 gAmbientFx;
 extern Color80296A28 D_8007BAD8;
 extern s32 D_8007BAE0;
 extern s32 D_8007BAE4;
@@ -51,7 +51,7 @@ void func_80296A28(void) {
     } while (i >= 0);
     D_80036B08 = 0;
     D_80036B0C = 0;
-    D_8007BAB8 = 0;
+    gAmbientFx = 0;
     D_80036B10.unk_4 = 0;
     D_80036AF0 = 0;
     D_80036B10.unk_0 = 0;

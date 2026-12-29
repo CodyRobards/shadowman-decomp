@@ -1,9 +1,9 @@
-extern int D_8007558C;
+extern int gCameraPos;
 extern unsigned short D_8007AFFE;
 extern unsigned short D_8007B0A2;
 unsigned short func_802761B0(int *, float);
 int func_8027035C(void) {
-    short v = func_802761B0(&D_8007558C, 2000.0f);
+    short v = func_802761B0(&gCameraPos, 2000.0f);
     D_8007B0A2 = v;
     if (v < 0) {
         D_8007B0A2 = D_8007AFFE;

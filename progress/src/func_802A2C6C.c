@@ -1,4 +1,4 @@
-extern char D_8007DB8C[];
+extern char gEffectDelta[];
 void *func_80103878(s32, s32, s32, s32);
 s32 randomNext();
 f32 randomOffset(f32);
@@ -19,7 +19,7 @@ void func_802A2C6C(void *arg0) {
     void *temp_v0;
     void *temp_v1;
 
-    temp_fv0 = *((f32 *)((char *)arg0 + 0x54)) - *((f32 *)((char *)&D_8007DB8C));
+    temp_fv0 = *((f32 *)((char *)arg0 + 0x54)) - *((f32 *)((char *)&gEffectDelta));
     *((f32 *)((char *)arg0 + 0x54)) = temp_fv0;
     if (temp_fv0 <= 0.0f) {
         *((f32 *)((char *)arg0 + 0x54)) = 0.0f;

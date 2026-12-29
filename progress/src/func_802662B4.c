@@ -42,7 +42,7 @@ extern void func_80109DB4();
 extern void setMem(void *, s32, s32);
 extern void func_8022B114(s32, f32, f32, f32);
 extern void func_8023B714(Vec662B4 *, f32 (*)[3], f32 *);
-extern void func_8023E724(void *, s32, void *, void *);
+extern void transform_motion_point(void *, s32, void *, void *);
 extern f32 func_802401D0(void *, void *, f32);
 extern void func_802645F0(s32, void *, void *);
 extern void func_80265E80(f32 *, s32);
@@ -60,7 +60,7 @@ extern s32 gAltViewActive;
 extern s32 D_80075508[];
 extern Model662B4 gCameraMotion;
 extern Object662B4 gCamera;
-extern char D_8007558C[];
+extern char gCameraPos[];
 extern Matrix662B4 D_80075598;
 extern s32 D_800755F8;
 extern Vec662B4 D_8007BB10;
@@ -86,12 +86,12 @@ void func_802662B4(s32 arg0)
   {
     case 0:
       dir = first;
-      func_8023E724(&gCameraMotion, 9, &dir, &pos);
+      transform_motion_point(&gCameraMotion, 9, &dir, &pos);
       break;
 
     case 1:
       dir = second;
-      func_8023E724(&gCameraMotion, 13, &dir, &pos);
+      transform_motion_point(&gCameraMotion, 13, &dir, &pos);
       break;
 
   }
@@ -160,7 +160,7 @@ void func_802662B4(s32 arg0)
     }
     else
     {
-      func_802401D0(D_8007558C, &pos, 1.0f);
+      func_802401D0(gCameraPos, &pos, 1.0f);
     }
     if (gSweepState.active != 0)
     {
@@ -172,11 +172,11 @@ void func_802662B4(s32 arg0)
   result = func_802A5EC4(&pos, &vel, D_21798C, 0, 0, 0);
   if (gEffectState[arg0 + 0x48] == 0)
   {
-    func_802A6548(D_8007558C, 0x21);
+    func_802A6548(gCameraPos, 0x21);
   }
   if (result != 0)
   {
- do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = play_sound_at((s32) D_8007558C, 0x7F, D_216C08); } func_8026B618(arg0, 1); } while (0);
+ do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = play_sound_at((s32) gCameraPos, 0x7F, D_216C08); } func_8026B618(arg0, 1); } while (0);
     func_8026B718(arg0, -1);
     func_8022B114(3, 2.0f, 1.0f, 0.0f);
   }

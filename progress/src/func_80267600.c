@@ -18,12 +18,12 @@ extern f32 D_800754F0, D_80075590;
 extern u8 gCameraMotion[];
 extern u16 gCameraMotionMode;
 extern WaterObject gCamera;
-extern Vec3f D_8007558C;
+extern Vec3f gCameraPos;
 extern s32 D_800755F8;
 
 s32 playSound(s16, s32, s32);
 u32 randomNext(void);
-void func_8023E724(void *, s32, void *, void *);
+void transform_motion_point(void *, s32, void *, void *);
 s32 func_802654E8(void);
 void add_camera_shake(f32, void *, s32, s32);
 void *func_80297AF4(s32);
@@ -44,7 +44,7 @@ void func_80267600(void) {
             D_800754F0 = (D_8005E6E8 - gCamera.unk04) + (*(const f32 *)0x20DF34);
         }
         origin.x = origin.y = origin.z = 0.0f;
-        func_8023E724(gCameraMotion, D_80072BD0, &origin, &hit);
+        transform_motion_point(gCameraMotion, D_80072BD0, &origin, &hit);
         if (hit.y < D_8005E6E8) {
             if (D_80030ED8 == 0) {
                 if (gCamera.unk10 < (*(const f32 *)0x20DF38)) {
@@ -58,7 +58,7 @@ void func_80267600(void) {
         } else {
             D_80030ED8 = 0;
         }
-        func_8023E724(gCameraMotion, D_80072C18, &origin, &hit);
+        transform_motion_point(gCameraMotion, D_80072C18, &origin, &hit);
         if (hit.y == 0.0f && hit.x == 0.0f && hit.z == 0.0f) {
             D_800755F8 = 0;
         } else if (hit.y < D_8005E6E8 - (*(const f32 *)0x20DF3C)) {
@@ -68,7 +68,7 @@ void func_80267600(void) {
             D_800755F8 = 1;
         } else {
             if (D_800755F8 != 0) {
-                playSound(0xBE, (s32)&D_8007558C, 0);
+                playSound(0xBE, (s32)&gCameraPos, 0);
             }
             D_800755F8 = 0;
         }
@@ -82,15 +82,15 @@ void func_80267600(void) {
         D_80030ED8 = 0;
         D_800754F0 = (*(const f32 *)0x20DF44);
         if (D_800755F8 != 0) {
-            playSound(0xBE, (s32)&D_8007558C, 0);
+            playSound(0xBE, (s32)&gCameraPos, 0);
         }
         D_800755F8 = 0;
     }
     if (D_8005E9D8 != 0) {
         if (!(D_80030E54 & 4)) {
             if (!(gCameraMotionMode & 4)) {
-                add_camera_shake((*(const f32 *)0x20DF48), &D_8007558C, 9, 0);
-                playSound(0xC2, (s32)&D_8007558C, 0);
+                add_camera_shake((*(const f32 *)0x20DF48), &gCameraPos, 9, 0);
+                playSound(0xC2, (s32)&gCameraPos, 0);
             }
         } else if (gCameraMotionMode & 0x100) {
             func_802A52E4(4, 9);

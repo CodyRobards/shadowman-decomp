@@ -14,7 +14,7 @@ extern s32 gActorSlots[];
 extern Collision gSweepState;
 extern Player gCameraMotion;
 extern char gCamera[], D_80075598[];
-extern Vec3 D_8007558C;
+extern Vec3 gCameraPos;
 
 void start_motion(void *, Player *, s32, s32, s32, s32);
 void func_802401D0(Vec3 *, Vec3 *, f32);
@@ -34,7 +34,7 @@ void func_802CB1D8(void) {
     Vec3 from, to;
     volatile Vec3 axis;
     Vec3 next;
-    Vec3 *pos = &D_8007558C;
+    Vec3 *pos = &gCameraPos;
     s32 left, right;
     s32 *status;
     s32 flags;
@@ -158,13 +158,13 @@ void func_802CB1D8(void) {
     flags = gInputHeld;
     if (flags & 4) {
         if (right && left) {
-            if (func_802CA45C(&D_8007558C) != 0.0f) {
-                start_motion((u8 *)&D_8007558C - 0x24, &gCameraMotion, 0x1C, 0xA, 0x28, 2);
+            if (func_802CA45C(&gCameraPos) != 0.0f) {
+                start_motion((u8 *)&gCameraPos - 0x24, &gCameraMotion, 0x1C, 0xA, 0x28, 2);
             }
         }
     } else if ((flags & 8) && right && left) {
-        if (func_802CA6E0(&D_8007558C) != 0.0f) {
-            start_motion((u8 *)&D_8007558C - 0x24, &gCameraMotion, 0x1D, 0xA, 0x28, 2);
+        if (func_802CA6E0(&gCameraPos) != 0.0f) {
+            start_motion((u8 *)&gCameraPos - 0x24, &gCameraMotion, 0x1D, 0xA, 0x28, 2);
         }
     }
 }

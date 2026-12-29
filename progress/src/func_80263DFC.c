@@ -14,7 +14,7 @@ typedef struct { u8 pad00[4]; f32 unk04; u8 pad08[0x14]; f32 unk1C; u8 pad20[4];
 
 void setMem(void *, s32, s32);
 void buildYawMatrix(f32);
-void func_8023E724(AnimObj *, s32, Vec3f *, Vec3f *);
+void transform_motion_point(AnimObj *, s32, Vec3f *, Vec3f *);
 extern f32 gYawMatrix[3][3];
 extern s32 gInputPressed;
 extern s32 D_80030C74;
@@ -67,7 +67,7 @@ void func_80263DFC(CamState *cam) {
     } else {
         cam->unk24 += dx;
     }
-    func_8023E724(&gCameraMotion, 5, &dir, &out);
+    transform_motion_point(&gCameraMotion, 5, &dir, &out);
     out.y -= D_20DDD4;
     buildYawMatrix(gCamera.unk1C);
     dir.y = 0.0f;

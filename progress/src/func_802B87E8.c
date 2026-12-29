@@ -61,7 +61,7 @@ extern s32 *loadedObject;
 extern s32 D_80036B9C[];
 extern f32 D_800373B8[];
 extern RingActor *gActor;
-extern f32 D_8007DB8C;
+extern f32 gEffectDelta;
 extern u8 D_8007DB98;
 
 s32 randomNext(void);
@@ -72,7 +72,7 @@ void set_vertex(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void anglesToMatrix(Vec3f *, f32 *);
-void func_8023E724(Model *, u32, Vec3f *, Vec3f *);
+void transform_motion_point(Model *, u32, Vec3f *, Vec3f *);
 void func_80298710(Vec3f *, Vec3f *);
 void func_8029ACC8(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
 void func_8029CFA0(Vec3f *, Vec3f *, f32, f32);
@@ -251,7 +251,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             {
               for (j = 0; j < n; j++)
               {
-                func_8023E724(model, i, &sp60, &sp70);
+                transform_motion_point(model, i, &sp60, &sp70);
                 sp30.x = randomOffset(a3);
                 sp30.y = randomScaled(5.5f) + 2.5f;
                 sp30.z = randomOffset(a3);
@@ -289,7 +289,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
     }
     if (ring->timer > 0.0f)
     {
-      ring->timer -= D_8007DB8C;
+      ring->timer -= gEffectDelta;
     }
     if (ring->count != 0 && D_8007DB98 == 0)
     {
@@ -311,7 +311,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           if (model != NULL)
           {
             setMem(&sp178, 0, 12);
-            func_8023E724(model, 0, &sp178, &sp120);
+            transform_motion_point(model, 0, &sp178, &sp120);
           }
           else
           {

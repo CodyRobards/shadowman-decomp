@@ -30,7 +30,7 @@ extern s32 loadedObject;
 extern char D_800619F0[];
 s32 randomNext();
 s32 acquireObject();
-void func_8029B14C(O17 *, V17 *, f32, f32, s32);
+void spawn_scatter_particle(O17 *, V17 *, f32, f32, s32);
 void func_8022E848(V17 *, V17 *, f32, s32, s32, s32, s32, char *);
 void func_802A17E0(O17 *obj)
 {
@@ -47,7 +47,7 @@ void func_802A17E0(O17 *obj)
   v.x = -obj->vel.x;
   v.y = -obj->vel.y;
   v.z = -obj->vel.z;
-  func_8029B14C(obj, &v, 0.8f, 30.0f, 2);
+  spawn_scatter_particle(obj, &v, 0.8f, 30.0f, 2);
   if (t != NULL)
   {
     if ((t->head--) == 0)

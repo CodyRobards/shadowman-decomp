@@ -1,4 +1,4 @@
-extern char D_8007559C[];
+extern char gCameraMatrix[];
 typedef struct 
 {
   f32 x;
@@ -63,7 +63,7 @@ extern u8 gCameraMotion[];
 extern u8 gCamera[];
 extern u8 D_80075598[];
 extern u8 gSaveMenuState[];
-extern TransitionVector D_8007558C;
+extern TransitionVector gCameraPos;
 inline static u8 *inline_fn()
 {
   return &D_25EB34;
@@ -96,7 +96,7 @@ void update_transition(Transition *transition)
   }
   if (transition->state == 0)
   {
-    reference = &D_8007558C;
+    reference = &gCameraPos;
     if (!(func_8023B800(reference, &data->origin) < (*((f32 *) 0x202EEC))))
     {
       return;
@@ -143,7 +143,7 @@ void update_transition(Transition *transition)
     else
     {
       angle = *((f32 *) 0x202F48);
-      transformVector(angle, angle, 20.0f, &position, ((u8 *)&D_8007559C));
+      transformVector(angle, angle, 20.0f, &position, ((u8 *)&gCameraMatrix));
     }
     position.x += data->offset.x;
     position.y += data->offset.y;

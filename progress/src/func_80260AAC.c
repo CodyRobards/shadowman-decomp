@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_80268E6C(M2C_UNK, M2C_UNK);            /* extern */
 extern u16 gCameraMotionMode;
-extern M2C_UNK D_8007558C;
+extern M2C_UNK gCameraPos;
 
 void func_80260AAC(void) {
     if (!(gCameraMotionMode & 4)) {
-        playSound(0xEC, &D_8007558C, 0);
+        playSound(0xEC, &gCameraPos, 0);
         func_80268E6C(5, 0x3E8);
     }
 }

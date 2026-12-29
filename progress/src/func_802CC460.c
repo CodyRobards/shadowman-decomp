@@ -3,7 +3,7 @@ typedef struct { s32 bone[3]; } Bones;
 typedef struct { u8 pad0[0xC]; Vec3f vel; u8 pad18[0xC]; Vec3f pos; } Player;
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8023E724(void *, s32, Vec3f *, Vec3f *);
+void transform_motion_point(void *, s32, Vec3f *, Vec3f *);
 void func_802978E4(Vec3f *, Vec3f *, s32);
 extern s32 D_8005E6E8;
 extern s32 D_80072BD4;
@@ -25,7 +25,7 @@ void func_802CC460(u32 count) {
 
     for (i = 0; i < n; i++) {
         offset.x = offset.y = offset.z = 0.0f;
-        func_8023E724(&gCameraMotion, bones[i], &offset, &joint);
+        transform_motion_point(&gCameraMotion, bones[i], &offset, &joint);
         if (D_800754F0 + (gCamera.pos.y - joint.y) - 93.0f > 0.0f) {
             for (j = 0; j < each; j++) {
                 pos.x = joint.x + randomOffset(0.64f);

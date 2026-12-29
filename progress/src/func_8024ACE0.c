@@ -42,7 +42,7 @@ s32 func_80254770(Obj *, f32);
 extern s32 D_8002DC40;
 extern s32 gLevelId;
 extern f32 gFrameDelta;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
 {
   out->x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
@@ -65,7 +65,7 @@ void func_8024ACE0(Arg *a0)
     case 3:
         pos = &obj->pos;
         {
-      f32 d = func_802369D8(D_8007558C, pos);
+      f32 d = func_802369D8(gCameraPos, pos);
       D_8002DC40 = 1;
       if ((*((f32 *) 0x202E30)) < d)
       {

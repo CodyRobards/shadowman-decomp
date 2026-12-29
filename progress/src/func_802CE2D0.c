@@ -1,6 +1,6 @@
 extern s32 gInputPressed;
 extern u8 gCameraMotion[];
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 void func_8026B618(s32, s32);
 void func_8026D244(void);
 void func_802A6548(void *, s32);
@@ -14,11 +14,11 @@ void func_802CE2D0(void) {
     if (gInputPressed & 0x100) {
         func_8026B618(0, 1);
         func_8026D244();
-        func_802A6548(D_8007558C, 4);
+        func_802A6548(gCameraPos, 4);
         if (((Obj *)gCameraMotion)->ents[((Obj *)gCameraMotion)->idx].flags & 4) {
-            start_motion(D_8007558C - 0x24, gCameraMotion, 0xC6, 0xA, 0, 0);
+            start_motion(gCameraPos - 0x24, gCameraMotion, 0xC6, 0xA, 0, 0);
         } else {
-            start_motion(D_8007558C - 0x24, gCameraMotion, 0xFD, 0xA, 0, 0);
+            start_motion(gCameraPos - 0x24, gCameraMotion, 0xFD, 0xA, 0, 0);
         }
     }
 }

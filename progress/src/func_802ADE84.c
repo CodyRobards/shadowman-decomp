@@ -1,6 +1,6 @@
 f32 randomScaled(f32);
 s32 vec3_normalize(f32 *);
-s32 func_8029B14C(void *, f32 *, f32, f32, s32);
+s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32);
 s32 func_8029FB2C(void *, f32, f32, s32, s32, s32);
 s32 update_effect(void *);
 s32 func_802AE7D0(void *);
@@ -187,7 +187,7 @@ void func_802ADE84(void *arg0)
     sp18[0] = -((Rec_func_802ADE84_arg0 *) arg0)->velocity.x;
     sp18[1] = -((Rec_func_802ADE84_arg0 *) arg0)->velocity.y;
     sp18[2] = -((Rec_func_802ADE84_arg0 *) arg0)->velocity.z;
-    func_8029B14C(arg0 + 0x54, sp18, 0.8f, 30.0f, 2);
+    spawn_scatter_particle(arg0 + 0x54, sp18, 0.8f, 30.0f, 2);
   }
   if (temp_s1 != NULL)
   {

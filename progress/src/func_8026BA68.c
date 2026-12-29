@@ -41,7 +41,7 @@ extern S2DBD0 gActorSlots[];
 extern S7DB78 gEffectState;
 extern u8 D_80030EA4[];
 extern s32 D_80075500[];
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern u8 gCameraMotion[];
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
@@ -65,7 +65,7 @@ extern s16 D_216C56;
 void *func_8029BF00();
 s32 randomNext();
 void setMem();
-void func_8023E724();
+void transform_motion_point();
 f32 randomScaled(f32);
 void spawn_effect(s32, void *, void *, f32, f32, s32);
 void func_8029FB2C(void *, f32, f32, s32, s32, s32);
@@ -136,10 +136,10 @@ void func_8026BA68(s32 arg0) {
             setMem(&v28, 0, 0xC);
             switch (arg0) {
             case 0:
-                func_8023E724(gCameraMotion, D_80072BC8, &v28, &v38);
+                transform_motion_point(gCameraMotion, D_80072BC8, &v28, &v38);
                 break;
             case 1:
-                func_8023E724(gCameraMotion, D_80072BCC, &v28, &v38);
+                transform_motion_point(gCameraMotion, D_80072BCC, &v28, &v38);
                 break;
             }
             v18.x = v18.z = 0.0f;
@@ -153,10 +153,10 @@ void func_8026BA68(s32 arg0) {
         setMem(&v48, 0, 0xC);
         switch (arg0) {
         case 0:
-            func_8023E724(gCameraMotion, D_80072BC8, &v48, &v58);
+            transform_motion_point(gCameraMotion, D_80072BC8, &v48, &v58);
             break;
         case 1:
-            func_8023E724(gCameraMotion, D_80072BCC, &v48, &v58);
+            transform_motion_point(gCameraMotion, D_80072BCC, &v48, &v58);
             break;
         }
         func_8029FB2C(&v58, 2.0f, 300.0f, 0xFF, 0xFF, 0xFF);
@@ -171,17 +171,17 @@ void func_8026BA68(s32 arg0) {
                 switch (arg0) {
                 case 0:
                     v28 = D_80030F78;
-                    func_8023E724(gCameraMotion, 9, &v28, &v38);
+                    transform_motion_point(gCameraMotion, 9, &v28, &v38);
                     v28 = D_80030F78;
                     v28.z -= 30.0f;
-                    func_8023E724(gCameraMotion, 9, &v28, &v48);
+                    transform_motion_point(gCameraMotion, 9, &v28, &v48);
                     break;
                 case 1:
                     v28 = D_80030F84;
-                    func_8023E724(gCameraMotion, 0xD, &v28, &v38);
+                    transform_motion_point(gCameraMotion, 0xD, &v28, &v38);
                     v28 = D_80030F84;
                     v28.z -= 30.0f;
-                    func_8023E724(gCameraMotion, 0xD, &v28, &v48);
+                    transform_motion_point(gCameraMotion, 0xD, &v28, &v48);
                     break;
                 }
                 gMarks[0][gMarkCount].p = v38;
@@ -200,11 +200,11 @@ void func_8026BA68(s32 arg0) {
         }
         if (r == -6 || gEffectState.unk9 == 1) {
             if (D_80075500[arg0] == 0) {
-                D_80075500[arg0] = play_sound_at(D_8007558C, 0x7F, D_216C56);
+                D_80075500[arg0] = play_sound_at(gCameraPos, 0x7F, D_216C56);
             }
             func_8026B858(arg0);
             if (gEffectState.unk48[arg0] == 1) {
-                func_8029FB2C(D_8007558C, 2.0f, gEffectState.e[arg0].f6C * 300.0f, (u32)(gEffectState.e[arg0].f6C * 250.0f) & 0xFF,
+                func_8029FB2C(gCameraPos, 2.0f, gEffectState.e[arg0].f6C * 300.0f, (u32)(gEffectState.e[arg0].f6C * 250.0f) & 0xFF,
                               (u32)(gEffectState.e[arg0].f6C * 143.0f) & 0xFF, 0);
                 {
                 f32 f;
@@ -241,10 +241,10 @@ void func_8026BA68(s32 arg0) {
             u32 i;
             switch (arg0) {
             case 0:
-                func_8023E724(gCameraMotion, D_80072BC8, D_80030F90, &v28);
+                transform_motion_point(gCameraMotion, D_80072BC8, D_80030F90, &v28);
                 break;
             case 1:
-                func_8023E724(gCameraMotion, D_80072BCC, D_80030F9C, &v28);
+                transform_motion_point(gCameraMotion, D_80072BCC, D_80030F9C, &v28);
                 break;
             }
             for (i = 0; (f32)i < gEffectState.e[arg0].f6C * 0.125f; i++) {

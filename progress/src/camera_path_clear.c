@@ -1,4 +1,4 @@
-extern char D_8007559C[];
+extern char gCameraMatrix[];
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad0[0x24]; Vec3 pos; } Obj;
 extern char D_80075598[];
@@ -10,7 +10,7 @@ s32 camera_path_clear(void) {
     Vec3 out;
     Vec3 p;
     Vec3 *pi = &in;
-    f32 (*m)[3] = (f32 (*)[3])(((char *)&D_8007559C));
+    f32 (*m)[3] = (f32 (*)[3])(((char *)&gCameraMatrix));
     Obj *o;
     f32 c, zero;
 

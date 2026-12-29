@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8023641C(M2C_UNK *, s32);              /* extern */
 extern s32 gCameraSweep;
-extern M2C_UNK D_8007558C;
+extern M2C_UNK gCameraPos;
 
 void func_802657F8(void) {
-    func_8023641C(&D_8007558C, gCameraSweep);
+    func_8023641C(&gCameraPos, gCameraSweep);
 }
 

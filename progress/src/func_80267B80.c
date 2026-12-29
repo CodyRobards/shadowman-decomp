@@ -12,7 +12,7 @@ void func_802A2388(s32, s32, s32, s32, s32);
 void func_802D2B40(s32);
 extern s32 D_80030C74, gLevelId, gAltViewActive, D_800753E4, D_80075510, D_800755F8;
 extern S75518 gCameraMotion;
-extern s32 gCamera[], D_8007558C[], gSaveMenuState[];
+extern s32 gCamera[], gCameraPos[], gSaveMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
 typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
@@ -34,8 +34,8 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
         return;
     }
     if (flag_is_set(0x8A)) {
-        playSound(0xC0, D_8007558C, 0);
-        start_motion(D_8007558C - 9, p, func_80267AF4(), 0xA, 0x4B, 2);
+        playSound(0xC0, gCameraPos, 0);
+        start_motion(gCameraPos - 9, p, func_80267AF4(), 0xA, 0x4B, 2);
         func_802D2B40(0x10);
         return;
     }
@@ -43,8 +43,8 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
     func_8026B618(0, 0);
     func_8026B618(1, 0);
     if (D_800755F8) {
-        playSound(0xC3, D_8007558C, 0);
-        start_motion(D_8007558C - 9, p, 0x67, 0xA, 0x78, 2);
+        playSound(0xC3, gCameraPos, 0);
+        start_motion(gCameraPos - 9, p, 0x67, 0xA, 0x78, 2);
         if (arg1 == 3) {
             func_802A2388(3, arg0, arg2, 0, 0x6E);
         } else {
@@ -59,21 +59,21 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
         func_80247F98(D_80075510);
         return;
     case 9:
-        playSound(0xC2, D_8007558C, 0);
+        playSound(0xC2, gCameraPos, 0);
         func_802A2388(9, arg0, arg2, 0, 0x6E);
-        start_motion(D_8007558C - 9, p, 0xB2, 0xA, 0x4B, 2);
+        start_motion(gCameraPos - 9, p, 0xB2, 0xA, 0x4B, 2);
         return;
     case 3:
-        playSound(0xC1, D_8007558C, 0);
+        playSound(0xC1, gCameraPos, 0);
         func_802A2388(3, arg0, arg2, 0, 0x6E);
-        start_motion(D_8007558C - 9, p, 0xB1, 0xA, 0x4B, 2);
+        start_motion(gCameraPos - 9, p, 0xB1, 0xA, 0x4B, 2);
         return;
     case 5:
         switch (gCurEffectOwner->owner->rows[gCurEffectOwner->row].kind) {
         case 1:
             func_802A2388(3, arg0, arg2, 1, 0x6E);
-            playSound(0xC1, D_8007558C, 0);
-            start_motion(D_8007558C - 9, p, 0xB1, 0xA, 0x4B, 2);
+            playSound(0xC1, gCameraPos, 0);
+            start_motion(gCameraPos - 9, p, 0xB1, 0xA, 0x4B, 2);
             return;
         case 3:
             start_motion(gCamera, p, func_80267AF4(), 0xA, 0x4B, 2);
@@ -85,9 +85,9 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
             return;
         }
     default:
-        playSound(0xC0, D_8007558C, 0);
+        playSound(0xC0, gCameraPos, 0);
         func_802A2388(arg1, arg0, arg2, 0, 0x6E);
-        start_motion(D_8007558C - 9, &gCameraMotion, func_80267AF4(), 0xA, 0x4B, 2);
+        start_motion(gCameraPos - 9, &gCameraMotion, func_80267AF4(), 0xA, 0x4B, 2);
         return;
     }
 }

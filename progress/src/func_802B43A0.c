@@ -13,7 +13,7 @@ typedef struct { f32 w, x, y, z; } Quat;
 typedef struct { char pad0[0x24]; Vec3 v24; } D75568_t;
 extern D75568_t gCamera;
 extern Vec3 D_80036B1C;
-extern f32 D_8007DB8C;
+extern f32 gEffectDelta;
 typedef struct {
     char pad0[0x2C];
     f32 m2C;
@@ -72,7 +72,7 @@ void func_802B43A0(Rec *r) {
         }
         r->m51++;
     }
-    r->m30 -= D_8007DB8C;
+    r->m30 -= gEffectDelta;
     if (r->m30 <= 0.0f) {
         r->m30 = 0.0f;
     }

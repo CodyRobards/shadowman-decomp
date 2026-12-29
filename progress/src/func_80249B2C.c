@@ -21,7 +21,7 @@ typedef struct {
 } S3;
 
 extern f32 gFrameDelta;
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 
 f32 func_802369D8(V3 *, V3 *);
 f32 yaw_between_points(void *, void *);
@@ -65,7 +65,7 @@ s32 func_80249B2C(Arg *arg0)
 
     s1 = arg0->unk8;
     s0 = s1->unk6C;
-    dist = func_802369D8((V3 *)&D_8007558C, &s1->unk24);
+    dist = func_802369D8((V3 *)&gCameraPos, &s1->unk24);
     s3 = (S3 *)arg0->unkC;
     state = s0->state;
     if (state >= 5U) {
@@ -83,7 +83,7 @@ case0:
         goto sw_end;
     }
     s2 = &s1->unk24;
-    angle = yaw_between_points(&D_8007558C, s2) - s0->unk4;
+    angle = yaw_between_points(&gCameraPos, s2) - s0->unk4;
     if (angle < 0.0f) {
         angle += K_202DB8;
     }

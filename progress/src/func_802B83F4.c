@@ -18,9 +18,9 @@ s32 randomNext();
 s32 setMem();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_8023E724();
+s32 transform_motion_point();
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
-s32 func_8029B14C(f32 *, f32 *, f32, f32, s32);
+s32 spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
 extern u8 D_217D88[];
 typedef struct { f32 x, y, z; } F32x3;
 void func_802B83F4(void *arg0, void *arg1, void *arg2) {
@@ -59,7 +59,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
             temp_fs0f = *(f32 *)0x217D98;
             temp_fs1f = *(f32 *)0x217D9C;
             do {
-                do { func_8023E724(temp_s2, var_s0, sp18, sp28); } while (0);
+                do { transform_motion_point(temp_s2, var_s0, sp18, sp28); } while (0);
                 sp48[0] = sp28[0] + randomOffset(temp_fs1);
                 sp48[1] = sp28[1] + randomOffset(temp_fs1);
                 sp48[2] = sp28[2] + randomOffset(temp_fs1);
@@ -78,7 +78,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
                     sp38[1] = randomScaled(*(f32 *)0x217DA8) + *(f32 *)0x217DAC;
                 }
                 if ((randomNext() % 10) >= 5) {
-                    func_8029B14C(sp28, sp38, 0.9f, 15.0f, 2);
+                    spawn_scatter_particle(sp28, sp38, 0.9f, 15.0f, 2);
                 } else {
                     temp_fs0 = randomScaled(*(f32 *)0x217DB0) + temp_fs1f;
                     spawn_effect(0x2C, sp28, sp38, temp_fs0, randomScaled(*(f32 *)0x217DB4) + temp_fs1f, 1);
@@ -107,7 +107,7 @@ void func_802B83F4(void *arg0, void *arg1, void *arg2) {
             var_s0 += 1;
             sp48[2] = (*(f32 *)((s8 *)arg2 + 0x2C)) + randomOffset(temp_fs0f_2);
             temp_fs0_3 = randomScaled(*(f32 *)0x217DCC) + temp_fs0f_2;
-            func_8029B14C(sp28, sp38, 0.98f, temp_fs0_3, (randomNext() % 2) + 1);
+            spawn_scatter_particle(sp28, sp38, 0.98f, temp_fs0_3, (randomNext() % 2) + 1);
         } while (var_s0 < 0xAU);
     }
 }

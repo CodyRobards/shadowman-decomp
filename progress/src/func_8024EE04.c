@@ -3,7 +3,7 @@ f32 func_802369D8(void *, void *);
 void func_80254840(void *, f32);
 extern s32 D_80052770[];
 extern s32 gLevelId;
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 
 typedef struct { s32 state; f32 target; s32 rising; s32 timer; } Rec8024EE04;
 typedef struct { u8 pad0[0x1C]; f32 y; u8 pad20[4]; u8 pos[0x48]; Rec8024EE04 *rec; u8 pad70[0xA]; s16 unk7A; } Obj8024EE04;
@@ -17,7 +17,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
   Obj8024EE04 *obj = arg0->obj;
   u8 *pos = obj->pos;
   Rec8024EE04 *rec = obj->rec;
-  f32 dist = func_802369D8(&D_8007558C, pos);
+  f32 dist = func_802369D8(&gCameraPos, pos);
   Info8024EE04 *info = arg0->info;
 
   switch (rec->state) {

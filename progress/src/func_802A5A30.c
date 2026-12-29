@@ -3,9 +3,9 @@ extern S5A30 gCameraMotion;
 extern char D_80036B1C[];
 s32 randomNext(void);
 f32 randomScaled(f32);
-s32 func_8023E724(void *, s32, void *, void *);
+s32 transform_motion_point(void *, s32, void *, void *);
 s32 spawn_effect(s32, void *, void *, f32, f32, s32);
-s32 func_8029B14C(void *, void *, f32, f32, s32);
+s32 spawn_scatter_particle(void *, void *, f32, f32, s32);
 static inline s32 Count5A30(S5A30 *p) { return p->count; }
 
 void func_802A5A30(void) {
@@ -19,13 +19,13 @@ void func_802A5A30(void) {
         do {
             s32 r = randomNext();
             if ((r % 10) >= 5) {
-                func_8023E724(&gCameraMotion, i, D_80036B1C, sp18);
+                transform_motion_point(&gCameraMotion, i, D_80036B1C, sp18);
                 zero = 0.0f;
                 sp28[2] = zero;
                 sp28[0] = zero;
                 sp28[1] = randomScaled(2.0f) + 0.5f;
                 if ((randomNext() % 10) >= 5) {
-                    func_8029B14C(sp18, sp28, 0.9f, 15.0f, 2);
+                    spawn_scatter_particle(sp18, sp28, 0.9f, 15.0f, 2);
                 } else {
                     spawn_effect(0x2C, sp18, sp28, randomScaled(4.0f) + 0.2f, randomScaled(0.6f) + 0.2f, 1);
                 }

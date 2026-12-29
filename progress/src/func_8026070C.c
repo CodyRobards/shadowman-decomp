@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_80268E6C(M2C_UNK, M2C_UNK);            /* extern */
-extern M2C_UNK D_8007558C;
+extern M2C_UNK gCameraPos;
 
 void func_8026070C(void) {
-    playSound(0xD0, &D_8007558C, 0);
+    playSound(0xD0, &gCameraPos, 0);
     func_80268E6C(7, 0x3E7);
 }
 

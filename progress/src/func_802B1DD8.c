@@ -1,4 +1,4 @@
-extern f32 D_8007DB8C;
+extern f32 gEffectDelta;
 s32 update_effect();
 s32 func_802B275C();
 
@@ -24,9 +24,9 @@ void func_802B1DD8(Obj *arg0) {
 
     update_effect();
     if (*(u8 *)(*(s32 *)(arg0->field_8 + 8) + arg0->field_44 * 0x50 + 0x33) & 1) {
-        arg0->field_70 = arg0->field_70 - D_8007DB8C * *(f32 *)0x2169A8;
+        arg0->field_70 = arg0->field_70 - gEffectDelta * *(f32 *)0x2169A8;
     }
-    t = arg0->field_60 + D_8007DB8C;
+    t = arg0->field_60 + gEffectDelta;
     arg0->field_60 = t;
     if (*(f32 *)0x2169AC < t) {
         arg0->field_60 = 0.0f;
@@ -43,7 +43,7 @@ void func_802B1DD8(Obj *arg0) {
             h->count = 0xC;
         }
     }
-    t2 = arg0->field_30 - D_8007DB8C;
+    t2 = arg0->field_30 - gEffectDelta;
     arg0->field_30 = t2;
     if (t2 <= 0.0f) {
         arg0->field_30 = 0.0f;

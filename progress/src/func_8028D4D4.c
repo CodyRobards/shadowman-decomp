@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } V3;
 void transformVector(f32, f32, f32, V3 *, void *);
-s32 func_8023E724();
+s32 transform_motion_point();
 s32 func_802A5EC4();
 extern s32 D_217BCC;
 extern char *gBody;
@@ -23,7 +23,7 @@ void func_8028D4D4(void)
   {
     f32 z = off.x;
     zero.x = zero.y = zero.z = z;
-    func_8023E724(D_8007AF84, 0xF, &zero, &res);
+    transform_motion_point(D_8007AF84, 0xF, &zero, &res);
     k = *(f32 *)0x215428;
     transformVector(z, z, k, &out, gBody + 0x34);
   }

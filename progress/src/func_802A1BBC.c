@@ -1,5 +1,5 @@
 extern float D_8007DB88[2];
-#define D_8007DB8C D_8007DB88[1]
+#define gEffectDelta D_8007DB88[1]
 s32 buildRotationMatrix();
 s32 func_8025DD7C();
 s32 acquireObject();
@@ -26,7 +26,7 @@ void func_802A1BBC(void *arg0) {
     f32 temp_fv0;
     s32 temp_v0;
 
-    temp_fv0 = *(f32 *)((s8 *)arg0 + 0x54) - D_8007DB8C;
+    temp_fv0 = *(f32 *)((s8 *)arg0 + 0x54) - gEffectDelta;
     *(f32 *)((s8 *)arg0 + 0x54) = temp_fv0;
     if (temp_fv0 <= 0.0f) {
         *(f32 *)((s8 *)arg0 + 0x54) = 0.0f;

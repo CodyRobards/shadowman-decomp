@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 s32 randomNext();
 s32 transformVector(f32,f32,f32,s32*,void*);
-s32 func_8023E724();
+s32 transform_motion_point();
 f32 func_802759C4(f32);
 s32 func_802A5EC4();
 extern char D_2178AC[]; extern void *gBody; extern char gCamera[]; extern s32 D_8007AF84; extern void *gActor;
@@ -26,7 +26,7 @@ void func_8027ED5C(void) {
  s32 temp_v1; s16 divisor; f32 *hero;
   f32 temp;
  sp28[0]=0; sp28[1]=0; sp28[2]=0;
- func_8023E724(D_8007AF84,1,sp28,sp18);
+ transform_motion_point(D_8007AF84,1,sp28,sp18);
  temp_fa0=*(f32*)0x21485C;
  transformVector(temp_fa0,temp_fa0,6.0f,sp28,gBody+0x34);
  divisor=60;

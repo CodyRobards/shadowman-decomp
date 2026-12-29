@@ -57,7 +57,7 @@ extern S108 gWeaponInfo[];
 extern S52 gLevels[];
 extern s32 gLevelId;
 extern f32 D_80075590;
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 extern char D_80036650[];
 extern char D_80036640[];
 extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } gCamera;
@@ -307,9 +307,9 @@ L27C:
             func_8026F078(0x16);
             if (func_80272354(7, gWeaponInfo[gActor->f40].f10) == 1) break;
         }
-        func_802BC4F0(7, 1, gActor->f10C, &D_8007558C, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B26C);
-        func_802BC4F0(8, 1, gActor->f10C, &D_8007558C, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B264);
-        func_802BC4F0(9, 1, gActor->f10C, &D_8007558C, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B268);
+        func_802BC4F0(7, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B26C);
+        func_802BC4F0(8, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B264);
+        func_802BC4F0(9, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B268);
         gActor->f54 = 0xA;
         set_state_if_anim_done(6);
         return;

@@ -28,7 +28,7 @@ extern Clock D_80052770;
 extern s32 D_8005EA0C;
 extern s32 gLevelId;
 extern f32 gFrameDelta;
-extern Vec3f D_8007558C;
+extern Vec3f gCameraPos;
 
 static inline void xform(Vec3f *in, Vec3f *out, f32 *m) {
     f32 x = in->x;
@@ -60,7 +60,7 @@ void func_802548FC(Actor *arg0) {
     s32 i;
     SlideDef *d;
 
-    if (func_8023B800(&D_8007558C, obj) < 40000.0f && door->open == 0 && door->state != 1) {
+    if (func_8023B800(&gCameraPos, obj) < 40000.0f && door->open == 0 && door->state != 1) {
         D_8002DC40 = 1;
     }
     if (arg0->id == 0x12A && door->state == 3) {
@@ -302,7 +302,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 obj->m7A = 0;
             }
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
-                func_802369D8(&D_8007558C, obj) > 200.0f && !(near & 0xFF)) {
+                func_802369D8(&gCameraPos, obj) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 func_8026E9C4(obj, 0);
             }
@@ -558,7 +558,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 obj->m7A = 0;
             }
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
-                func_802369D8(&D_8007558C, &door->pos) > 200.0f && !(near & 0xFF)) {
+                func_802369D8(&gCameraPos, &door->pos) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 door->t = 1.0f;
                 func_8026E82C(&door->pos, 0);

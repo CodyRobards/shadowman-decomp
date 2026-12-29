@@ -1,9 +1,9 @@
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8023E724(void *, s32, void *, void *);
+void transform_motion_point(void *, s32, void *, void *);
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
-s32 func_8029B14C(f32 *, f32 *, s32, f32, s32);
+s32 spawn_scatter_particle(f32 *, f32 *, s32, f32, s32);
 extern char D_80036B1C[];
 extern f32 D_8007DB88[];
 
@@ -19,7 +19,7 @@ void func_802A2098(void *arg0)
     s32 idx;
 
     k = *(f32 *)0x215FC8;
-    func_8023E724(*(s32 *)((char *)arg0 + 0x44), *(s32 *)((char *)arg0 + 0x6C), D_80036B1C, arg0);
+    transform_motion_point(*(s32 *)((char *)arg0 + 0x44), *(s32 *)((char *)arg0 + 0x6C), D_80036B1C, arg0);
     sp28[0] = *(f32 *)((char *)arg0 + 0) + randomOffset(k);
     sp28[1] = *(f32 *)((char *)arg0 + 4) + randomOffset(k);
     sp28[2] = *(f32 *)((char *)arg0 + 8) + randomOffset(k);
@@ -28,7 +28,7 @@ void func_802A2098(void *arg0)
     sp18[0] = zero;
     sp18[1] = randomScaled(*(f32 *)0x215FCC) + *(f32 *)0x215FD0;
     if ((randomNext() % 10) >= 5) {
-        func_8029B14C(sp28, sp18, 0x3F666666, k, 2);
+        spawn_scatter_particle(sp28, sp18, 0x3F666666, k, 2);
     } else {
         if (*(f32 *)((char *)arg0 + 0xC) == 0.0f) {
             fs = randomScaled(*(f32 *)0x215FD4);

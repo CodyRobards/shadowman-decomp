@@ -36,9 +36,9 @@ extern s32 gAimTargets[];
 extern EffectEntries gCameraMotion;
 extern EffectState gSweepState;
 extern u8 gCamera[];
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern u8 D_21780C[];
-extern f32 D_8007559C[3][3];
+extern f32 gCameraMatrix[3][3];
 extern s32 func_80108B30(void);
 extern void func_80109DB4(s32);
 extern s32 randomNext(void);
@@ -46,7 +46,7 @@ extern s8 *setMem(s8 *, s8, s32);
 extern void func_8022B114(s32, f32, f32, f32);
 extern f32 randomOffset(f32);
 extern f32 randomScaled(f32);
-extern void func_8023E724(EffectEntries *, s32, Vec3f *, Vec3f *);
+extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void func_802401D0(void *, Vec3f *, f32);
 extern void func_802645F0(s32, Vec3f *, Vec3f *);
 extern void func_80265E80(Vec3f *, s32);
@@ -96,12 +96,12 @@ void spawnEffectBurst(s32 mode)
   {
     case 0:
       scratch = leftOffset;
-      func_8023E724(&gCameraMotion, 9, &scratch, &position);
+      transform_motion_point(&gCameraMotion, 9, &scratch, &position);
       break;
 
     case 1:
       scratch = rightOffset;
-      func_8023E724(&gCameraMotion, 13, &scratch, &position);
+      transform_motion_point(&gCameraMotion, 13, &scratch, &position);
       break;
 
   }
@@ -128,7 +128,7 @@ void spawnEffectBurst(s32 mode)
   }
   else
   {
-    f32 (*matrix)[3] = D_8007559C;
+    f32 (*matrix)[3] = gCameraMatrix;
     transform_effect_direction(&direction, &scratch, matrix);
   }
   if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20))
@@ -140,7 +140,7 @@ void spawnEffectBurst(s32 mode)
     }
     else
     {
-      func_802401D0(D_8007558C, &position, 1.0f);
+      func_802401D0(gCameraPos, &position, 1.0f);
     }
     if (gSweepState.overridePosition != 0)
     {
@@ -184,7 +184,7 @@ void spawnEffectBurst(s32 mode)
     bias = *((f32 *) 0x20DE6C);
     color = 0x50;
     func_802A1A98(&position, &direction, &effectDirection, 0x14, *((f32 *) 0x20DE70), *((f32 *) 0x20DE74), 0);
-    func_802A6548(D_8007558C, 0x17);
+    func_802A6548(gCameraPos, 0x17);
     i = 0;
     do
     {

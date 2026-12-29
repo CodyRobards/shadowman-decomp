@@ -14,7 +14,7 @@ typedef struct {
 } S_D_8007DB78_func_802AD6AC;
 
 extern S_D_8007DB78_func_802AD6AC gEffectState;
-extern f32 D_8007DB8C;
+extern f32 gEffectDelta;
 
 typedef struct {
     char pad0[0x30];
@@ -56,7 +56,7 @@ void func_802AD6AC(Rec_func_802AD6AC_arg0 *arg0) {
             arg0->m34 = 0.0f;
         }
     } else {
-        arg0->m30 -= D_8007DB8C * *(f32 *)0x216690;
+        arg0->m30 -= gEffectDelta * *(f32 *)0x216690;
     }
     if (arg0->m30 <= 0.0f) {
         if (arg0->m51 != 2) {

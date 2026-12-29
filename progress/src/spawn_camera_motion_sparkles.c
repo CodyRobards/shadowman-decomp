@@ -25,7 +25,7 @@ EffectVertex947 * alloc_vertices ( s32 ) ;
 void queue_primitive ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
 void spawnSprite ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
 void anglesToMatrix ( f32 * , f32 * ) ;
-void func_8023E724 ( void * , s32 , EffectVector947 * , EffectVector947 * ) ;
+void transform_motion_point ( void * , s32 , EffectVector947 * , EffectVector947 * ) ;
 EffectTexture947 * acquireObject ( s32 ) ;
 static inline void rotate_effect_point ( EffectVector947 * out , const EffectVector947 * point , f32 matrix [ 3 ] [ 3 ] , f32 m00, f32 px ) {
 out -> x = px * m00 + point -> y * matrix [ 0 ] [ 1 ] + point -> z * matrix [ 0 ] [ 2 ] ;
@@ -58,7 +58,7 @@ float temp ;
 do {
 loadedObject [ 0 ] = acquireObject ( 0x1C ) ;
 if ( loadedObject [ 0 ] != NULL ) {
-func_8023E724 ( gCameraMotion , * D_80036AA8 [ part ] , & D_80036B1C , & origin ) ;
+transform_motion_point ( gCameraMotion , * D_80036AA8 [ part ] , & D_80036B1C , & origin ) ;
 count = 2 ;
 do {
 point = origin ;

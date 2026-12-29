@@ -1,7 +1,7 @@
 void update_effect(void);
 void func_802A7D38(void *, u32);
 void func_802B339C(void *);
-extern f32 D_8007DB8C;
+extern f32 gEffectDelta;
 
 typedef struct { s32 w[3]; } vec3w;
 
@@ -15,7 +15,7 @@ void func_802B28E4(void *arg0) {
     do { s0 = *(u32 **)((u8 *)arg0 + 0xC);
     update_effect();
     func_802A7D38(arg0, 0x3F7FC3B5);
-    *(f32 *)((u8 *)arg0 + 0x8C) = *(f32 *)((u8 *)arg0 + 0x8C) + *(f32 *)((u8 *)arg0 + 0x98) * D_8007DB8C; } while (0);
+    *(f32 *)((u8 *)arg0 + 0x8C) = *(f32 *)((u8 *)arg0 + 0x8C) + *(f32 *)((u8 *)arg0 + 0x98) * gEffectDelta; } while (0);
     if (s0 != NULL) {
         cnt = 0x1F;
         off = 0x174;
@@ -35,7 +35,7 @@ void func_802B28E4(void *arg0) {
             s0[0] = 0x20U;
         }
     }
-    *(f32 *)((u8 *)arg0 + 0x30) = *(f32 *)((u8 *)arg0 + 0x30) - D_8007DB8C;
+    *(f32 *)((u8 *)arg0 + 0x30) = *(f32 *)((u8 *)arg0 + 0x30) - gEffectDelta;
     if (*(f32 *)((u8 *)arg0 + 0x30) <= 0.0f) {
         *(f32 *)((u8 *)arg0 + 0x30) = 0.0f;
     }

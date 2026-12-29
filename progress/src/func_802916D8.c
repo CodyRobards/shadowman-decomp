@@ -2,7 +2,7 @@
 
 s32 func_802BC4F0(s32, s32, s32, s32 *, s32, s32, f32); /* extern */
 extern s32 gBody;
-extern s32 D_8007558C;
+extern s32 gCameraPos;
 extern void *gActor;
 extern f32 D_8007B268;
 extern f32 D_8007B264;
@@ -13,8 +13,8 @@ void func_802916D8(void) {
     s32 *__base_D_8006A4FC;
     __base_D_8007AFF8 = &gActor;
     __base_D_8006A4FC = &gBody;
-    func_802BC4F0(7, 0, (*(s32 *)((char *)((*__base_D_8007AFF8)) + 0x10C)), &D_8007558C, (*(&gBody)) + 0x18, (*__base_D_8006A4FC) + 0x24, D_8007B26C);
-    func_802BC4F0(8, 0, (*(s32 *)((char *)((*__base_D_8007AFF8)) + 0x10C)), &D_8007558C, (*__base_D_8006A4FC) + 0x18, (*__base_D_8006A4FC) + 0x24, D_8007B264);
-    func_802BC4F0(9, 0, (*(s32 *)((char *)((*__base_D_8007AFF8)) + 0x10C)), &D_8007558C, (*__base_D_8006A4FC) + 0x18, (*__base_D_8006A4FC) + 0x24, D_8007B268);
+    func_802BC4F0(7, 0, (*(s32 *)((char *)((*__base_D_8007AFF8)) + 0x10C)), &gCameraPos, (*(&gBody)) + 0x18, (*__base_D_8006A4FC) + 0x24, D_8007B26C);
+    func_802BC4F0(8, 0, (*(s32 *)((char *)((*__base_D_8007AFF8)) + 0x10C)), &gCameraPos, (*__base_D_8006A4FC) + 0x18, (*__base_D_8006A4FC) + 0x24, D_8007B264);
+    func_802BC4F0(9, 0, (*(s32 *)((char *)((*__base_D_8007AFF8)) + 0x10C)), &gCameraPos, (*__base_D_8006A4FC) + 0x18, (*__base_D_8006A4FC) + 0x24, D_8007B268);
 }
 

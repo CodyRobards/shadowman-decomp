@@ -2,7 +2,7 @@ typedef struct { u8 pad0[4]; s32 state; u8 pad8[0x24]; f32 unk2C; } Sub802A6650;
 typedef struct { u32 type; s32 unk4; Sub802A6650 *sub; } Obj802A6650;
 s32 func_80268E6C(s32, s32);
 void func_802A6548(void *, s32);
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern u8 D_8007DB81;
 
 s32 func_802A6650(Obj802A6650 *obj) {
@@ -12,7 +12,7 @@ s32 func_802A6650(Obj802A6650 *obj) {
             switch (obj->type) {
             case 1:
                 if ((f32)func_80268E6C(6, (s32)-obj->sub->unk2C) != -obj->sub->unk2C) {
-                    func_802A6548(D_8007558C, 0x16);
+                    func_802A6548(gCameraPos, 0x16);
                     return 0;
                 }
                 break;

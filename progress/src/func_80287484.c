@@ -10,7 +10,7 @@ typedef struct { f32 m[3][3]; u8 pad24[0x1C]; } Mtx7484;
 typedef struct { u8 pad00[0x40]; Mtx7484 *mtx; } Model7484;
 typedef struct { u8 pad00[0x10C]; Model7484 *model; } State7484;
 typedef struct { Vec7484 unk00; Vec7484 offset; s32 joint; } Data7484;
-void func_8023E724(Model7484 *, s32, Data7484 *, Vec7484 *);
+void transform_motion_point(Model7484 *, s32, Data7484 *, Vec7484 *);
 extern Data7484 D_80034B78;
 extern State7484 *gActor;
 extern Cam7484 *D_8007B1E0;
@@ -29,7 +29,7 @@ void func_80287484(void) {
 
     D_8007B1E0->prevDir = D_8007B1E0->dir;
     D_8007B1E0->prevPos = D_8007B1E0->pos;
-    func_8023E724(gActor->model, D_80034B78.joint, &D_80034B78, &D_8007B1E0->pos);
+    transform_motion_point(gActor->model, D_80034B78.joint, &D_80034B78, &D_8007B1E0->pos);
     rotate7484(&D_8007B1E0->dir, &D_80034B78.offset, &gActor->model->mtx[D_80034B78.joint]);
     scale = *(f32 *)0x214FF8;
     D_8007B1E0->dir.x *= scale;

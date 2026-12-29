@@ -6,7 +6,7 @@ void setMem(void *, s32, s32);
 s32 func_80108B30(void);
 s32 func_80109DB4(s32);
 s32 func_8022B114(s32, f32, f32, s32);
-void func_8023E724(void *, s32, void *, void *);
+void transform_motion_point(void *, s32, void *, void *);
 void func_802401D0(void *, void *, f32);
 void func_802645F0(s32, void *, void *);
 void func_80265E80(f32 *, s32);
@@ -25,8 +25,8 @@ extern s32 gTraceMode;
 extern s32 gAltViewActive;
 extern Hdr65F64 gCameraMotion;
 extern char gCamera[];
-extern char D_8007558C[];
-extern f32 D_8007559C[3][3];
+extern char gCameraPos[];
+extern f32 gCameraMatrix[3][3];
 extern Vec65F64 D_8007BB10;
 extern s32 gAimTargets[];
 
@@ -52,11 +52,11 @@ void func_80265F64(s32 arg0) {
     switch (arg0) {
     case 0:
         dir = first;
-        func_8023E724(&gCameraMotion, 9, D_80030EC0, &pos);
+        transform_motion_point(&gCameraMotion, 9, D_80030EC0, &pos);
         break;
     case 1:
         dir = second;
-        func_8023E724(&gCameraMotion, 0xD, D_80030ECC, &pos);
+        transform_motion_point(&gCameraMotion, 0xD, D_80030ECC, &pos);
         break;
     }
     speed = *(f32 *)0x20DEDC;
@@ -75,14 +75,14 @@ void func_80265F64(s32 arg0) {
         vel.y *= speed;
         vel.z *= speed;
     } else {
-        rot65F64(&vel, D_8007559C, &dir);
+        rot65F64(&vel, gCameraMatrix, &dir);
     }
     if (!(gCameraMotion.table[gCameraMotion.idx].flags & 0x20)) {
         gTraceMode = 3;
         if (D_800458F0 != 0) {
             func_802401D0(gCamera, &pos, 1.0f);
         } else {
-            func_802401D0(D_8007558C, &pos, 1.0f);
+            func_802401D0(gCameraPos, &pos, 1.0f);
         }
         if (gSweepState.active != 0) {
             pos.x = gSweepState.x;
@@ -102,5 +102,5 @@ void func_80265F64(s32 arg0) {
     if (func_80108B30() == 0) {
         func_80109DB4(1);
     }
-    func_802A6548(D_8007558C, 0x47);
+    func_802A6548(gCameraPos, 0x47);
 }

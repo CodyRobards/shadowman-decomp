@@ -23,7 +23,7 @@ extern s32 gLevelId;
 extern f32 gFrameDelta;
 extern s16 D_8007551C;
 extern u16 gCameraMotionMode;
-extern char D_8007558C[];
+extern char gCameraPos[];
 extern s32 D_800755F8;
 extern u8 D_8007DB7F;
 
@@ -67,7 +67,7 @@ block_15:
                     }
                 }
                 if ((temp_s0 == 0) && (D_8007DB7F == 0) && (D_8007551C != 0x66)) {
-                    func_80267B80(D_8007558C, 0xA, -1);
+                    func_80267B80(gCameraPos, 0xA, -1);
                 }
             }
         } else {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8023E724(void *arg0, s32 arg1, void *arg2, void *arg3) {
+void transform_motion_point(void *arg0, s32 arg1, void *arg2, void *arg3) {
     f32 temp_ft0;
     f32 temp_ft0f;
     f32 temp_fv1f;

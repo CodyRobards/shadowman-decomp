@@ -1,8 +1,8 @@
-extern char D_8007DB8C[];
+extern char gEffectDelta[];
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_8023E724(void *, s32, void *, void *);
+s32 transform_motion_point(void *, s32, void *, void *);
 s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char D_80036B1C[];
 extern char gCameraMotion[];
@@ -28,7 +28,7 @@ void func_802A5738(void *arg0)
     u32 u;
     f32 f;
   } c2;
-  func_8023E724(gCameraMotion, *((s32 *) (((char *) arg0) + 0x6C)), D_80036B1C, arg0);
+  transform_motion_point(gCameraMotion, *((s32 *) (((char *) arg0) + 0x6C)), D_80036B1C, arg0);
   if ((*((s8 *) (((char *) arg0) + 0x73))) == 0)
   {
     *((u8 *) (((char *) arg0) + 0x68)) = 0xFF;
@@ -44,7 +44,7 @@ void func_802A5738(void *arg0)
     *((u8 *) (((char *) arg0) + 0x73)) = cnt;
   }
   ret = randomNext();
-  var_v0 = (f32 *) (((char *)&D_8007DB8C));
+  var_v0 = (f32 *) (((char *)&gEffectDelta));
   if ((ret % 5) >= 3)
   {
     fs0 = *((f32 *) 0x216260);

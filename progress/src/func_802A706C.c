@@ -68,7 +68,7 @@ extern void *D_8007BD38;
 extern s32 gEffectContactIndex;
 extern Vec3f gEffectContactPos;
 extern Ply *gCurEffectOwner;
-extern f32 D_8007DB8C;
+extern f32 gEffectDelta;
 s32 func_80241504(Vec3f *, Vec3f *, s32, Vec3f *, f32);
 
 void func_802A706C(s32 arg0, Arg1 *arg1)
@@ -92,9 +92,9 @@ void func_802A706C(s32 arg0, Arg1 *arg1)
     }
     end = pl->pos;
     start = end;
-    end.x = end.x + pl->m6C * D_8007DB8C;
-    end.y = end.y + pl->m70 * D_8007DB8C;
-    end.z = end.z + pl->m74 * D_8007DB8C;
+    end.x = end.x + pl->m6C * gEffectDelta;
+    end.y = end.y + pl->m70 * gEffectDelta;
+    end.z = end.z + pl->m74 * gEffectDelta;
     gActor = s2;
     if (end.x == start.x && end.x == start.y && end.z == start.z) {
         end.y = end.y + *(f32 *)0x2162F8;

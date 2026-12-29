@@ -6,7 +6,7 @@ typedef struct { u8 pad0[8]; Obj *obj; Info *info; } Arg;
 extern void func_80254840(Obj *, f32);
 extern f32 func_802369D8(void *, Vec *);
 extern f32 gFrameDelta;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 
 static __inline__ void rotate(Vec *out, Vec *in, f32 (*m)[3]) {
     out->x = in->x * m[0][0] + in->y * m[0][1] + in->z * m[0][2];
@@ -41,7 +41,7 @@ void func_80251BD4(Arg *a0) {
             }
             break;
         case 5:
-            if (*(f32 *)0x2032C8 < func_802369D8(D_8007558C, &obj->pos)) {
+            if (*(f32 *)0x2032C8 < func_802369D8(gCameraPos, &obj->pos)) {
                 s->state = 4;
             }
             break;

@@ -49,7 +49,7 @@ extern ViewHeight *gView;
 extern s32 D_80072C3C;
 extern Scene *D_80075558[];
 extern LiftActor gCamera;
-extern Position D_8007558C;
+extern Position gCameraPos;
 extern Position D_8007BDB8;
 
 s32 playSound(s16, void *, s32);
@@ -128,13 +128,13 @@ void update_elevator(ActorNode *node)
     case 3:
         state->column = phase;
         state->phase = 2;
-        playSound(0x15D, &D_8007558C, 0);
+        playSound(0x15D, &gCameraPos, 0);
         break;
 
     case 4:
         state->column = 0;
         state->phase = 2;
-        playSound(0x15D, &D_8007558C, 0);
+        playSound(0x15D, &gCameraPos, 0);
         break;
 
 }
@@ -174,9 +174,9 @@ void update_elevator(ActorNode *node)
             state->timer = remaining;
             if (ticks_3 >= 0x15 && remaining < 0x15) {
                 func_80109A78(D_80072C3C);
-                playSound(0x163, &D_8007558C, 0);
+                playSound(0x163, &gCameraPos, 0);
             } else if (D_80072C3C == 0) {
-                D_80072C3C = playSound(0x160, &D_8007558C, 1);
+                D_80072C3C = playSound(0x160, &gCameraPos, 1);
             }
         } else {
             state->phase = 4;
@@ -190,7 +190,7 @@ void update_elevator(ActorNode *node)
         } else {
             actor->event = 0;
             state->phase = 1;
-            playSound(0x161, &D_8007558C, 0);
+            playSound(0x161, &gCameraPos, 0);
         }
         break;
     }

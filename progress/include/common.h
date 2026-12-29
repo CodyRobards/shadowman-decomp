@@ -182,3 +182,27 @@ extern f32 D_216390;
 extern f32 D_202410;
 extern f32 D_202414;
 
+/* A 3-float vector: effect particle positions, velocities and spin angles. */
+typedef struct {
+    f32 x, y, z;
+} EffectVec;
+
+/* State of a camera particle-burst effect (0x201C bytes), worked out from
+ * updateEffectParticles' EffectState and spawn_particle_burst's accesses:
+ *   0x0000 phase[256] / 0x0400 speed[256]  per-particle phase along the four lines
+ *   0x0800 velocity[256]                   burst velocity per particle
+ *   0x1400 rotation[256]                   spin angles turned into a matrix per particle
+ *   0x2000 origin                          point the lines run toward
+ *   0x200C sound, 0x2010 age, 0x2014 count, 0x2018 stage
+ */
+typedef struct {
+    s32 phase[256];
+    s32 speed[256];
+    EffectVec velocity[256];
+    EffectVec rotation[256];
+    EffectVec origin;
+    void *sound;
+    s32 age;
+    s32 count;
+    s32 stage;
+} ParticleEffectState;

@@ -4,7 +4,7 @@ typedef struct
   s32 b;
   s32 c;
 } Triple;
-extern s32 func_8023E724();
+extern s32 transform_motion_point();
 extern void func_802667A4();
 extern void func_802667B8();
 extern void func_8026B618();
@@ -45,12 +45,12 @@ void func_8026671C(s32 arg0)
   {
     case 0:
       t = D_80030F78;
-      func_8023E724(gCameraMotion, 9, (s32 *) (&t), sp28);
+      transform_motion_point(gCameraMotion, 9, (s32 *) (&t), sp28);
       break;
 
     case 1:
       t = D_80030F84;
-      func_8023E724(gCameraMotion, 0xD, (s32 *) (&t), sp28);
+      transform_motion_point(gCameraMotion, 0xD, (s32 *) (&t), sp28);
       break;
 
   }

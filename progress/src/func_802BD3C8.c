@@ -3,7 +3,7 @@ typedef struct { Vec3_3C8 pos; u8 pad[0x41]; s8 unk4D; } S_3C8;
 typedef struct { u8 pad[0x10]; s32 unk10; u8 pad14[8]; s16 unk1C; } G_3C8;
 typedef struct { u8 pad[0x16]; s16 unk16; } H_3C8;
 typedef struct { void *unk0; } E_3C8;
-extern S_3C8 D_8007558C;
+extern S_3C8 gCameraPos;
 extern Vec3_3C8 D_8007BDB8;
 extern s32 D_8002D2B4;
 extern E_3C8 **gObjectListHeads;
@@ -31,12 +31,12 @@ void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
 {
     set_active_model(gObjectList, arg1, 1);
     D_8002D2B4 = arg1;
-    playSound(0x1FB, &D_8007558C, 0);
+    playSound(0x1FB, &gCameraPos, 0);
     D_80030C74 = 5;
     D_80075510->unk16 = 2;
-    D_8007558C.pos = *arg0;
+    gCameraPos.pos = *arg0;
     D_8007BDB8 = *arg0;
-    D_8007558C.unk4D = arg1;
+    gCameraPos.unk4D = arg1;
     D_80030E34 = D_80030E3C;
     if (gCurrentLevel->unk10 != 0) {
         gEntityPool = gCurrentLevel->unk10;

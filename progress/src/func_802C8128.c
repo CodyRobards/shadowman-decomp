@@ -33,7 +33,7 @@ extern AnimRow8128 gLevels[];
 extern s32 gInputHeld, gInputPressed, D_800458AC, gLevelId;
 extern AnimInput8128 gActorSlots;
 extern AnimState8128 gCameraMotion, gCamera;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 
 void start_motion(void *, void *, s32, s32, s32, s32);
 s32 func_802C4308(void);
@@ -42,8 +42,8 @@ f32 trace_horiz_clearance(void *);
 f32 trace_vert_clearance(void *);
 
 void func_802C8128(void) {
-    s32 first = (s32)trace_horiz_clearance(D_8007558C);
-    s32 second = (s32)trace_vert_clearance(D_8007558C);
+    s32 first = (s32)trace_horiz_clearance(gCameraPos);
+    s32 second = (s32)trace_vert_clearance(gCameraPos);
     if (gActorSlots.first != 0) {
         first = 0;
     }
@@ -54,11 +54,11 @@ void func_802C8128(void) {
     if ((gInputHeld & 0x80) && D_800458AC == 0) {
         D_800458AC = 1;
         if (gCameraMotion.anim == 0x43) {
-            start_motion((u8 *)D_8007558C - 0x24, &gCameraMotion, 0x5C, 10, 0, 2);
+            start_motion((u8 *)gCameraPos - 0x24, &gCameraMotion, 0x5C, 10, 0, 2);
         } else if (gCameraMotion.anim == 0x42) {
-            start_motion(D_8007558C - 0x24, &gCameraMotion, 0x5D, 10, 0, 2);
+            start_motion(gCameraPos - 0x24, &gCameraMotion, 0x5D, 10, 0, 2);
         } else {
-            start_motion(D_8007558C - 0x24, &gCameraMotion, 0x5B, 10, 0, 2);
+            start_motion(gCameraPos - 0x24, &gCameraMotion, 0x5B, 10, 0, 2);
         }
     }
     if ((u32)((u16)gCameraMotion.anim - 0x42) < 2U) {

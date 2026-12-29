@@ -4,7 +4,7 @@ f32 randomScaled(f32);
 void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void func_802A6448(void *);
 void update_effect(void *);
-extern f32 D_8007DB8C;
+extern f32 gEffectDelta;
 typedef struct { f32 x, y, z; } Vec3_ACB44;
 typedef struct {
   u8 pad_0[0x2C];
@@ -27,7 +27,7 @@ void func_802ACB44(Obj_ACB44 *arg0)
   f32 fs0f;
   u32 i;
 
-  arg0->field_30 -= D_8007DB8C;
+  arg0->field_30 -= gEffectDelta;
   if (arg0->field_30 <= 0.0f) {
     arg0->field_30 = 0.0f;
   }

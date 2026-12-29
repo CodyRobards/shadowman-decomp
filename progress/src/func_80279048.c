@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023E724(s32, M2C_UNK, s32 *, s32);    /* extern */
+M2C_UNK transform_motion_point(s32, M2C_UNK, s32 *, s32);    /* extern */
 M2C_UNK func_80278F9C();                            /* extern */
 extern void *gActor;
 extern s32 D_8007B0C0;
@@ -23,7 +23,7 @@ void func_80279048(void) {
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = 0;
-    func_8023E724(M2C_FIELD(gActor, const s32 *, 0x10C), 0x17, sp10, D_8007B0C0 + 0x15C);
+    transform_motion_point(M2C_FIELD(gActor, const s32 *, 0x10C), 0x17, sp10, D_8007B0C0 + 0x15C);
     func_80278F9C();
 }
 

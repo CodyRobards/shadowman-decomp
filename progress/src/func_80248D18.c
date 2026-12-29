@@ -53,7 +53,7 @@ extern u8 D_8002DC50, D_8007DB98;
 extern u32 D_8002D4B0;
 extern void *volatile D_8003001C, *volatile D_80030030;
 extern s32 D_80072C20;
-extern u8 gCameraMotion[], gCamera[], D_8007558C[];
+extern u8 gCameraMotion[], gCamera[], gCameraPos[];
 
 s32 playSound(s16, s32, s32);
 void func_80109A78(s32);
@@ -184,7 +184,7 @@ modeOne:
         }
         if (flag_is_set(0xA7) == 0) {
             if (D_8002D4B0 - 1 < 2U) {
-                playSound(0x156, (s32)D_8007558C, 0);
+                playSound(0x156, (s32)gCameraPos, 0);
             }
             func_80248C84();
             actor->trigger = 0;
@@ -192,7 +192,7 @@ modeOne:
         }
         switch (D_8002D4B0) {
         case 1:
-            playSound(0x156, (s32)D_8007558C, 0);
+            playSound(0x156, (s32)gCameraPos, 0);
             if (state->active == trigger) {
                 startTrack48D18(state, player, 0, D_80030030, object);
                 position_1 = ACTOR_POS(actor);
@@ -210,7 +210,7 @@ modeOne:
             break;
 
         case 2:
-            playSound(0x156, (s32)D_8007558C, 0);
+            playSound(0x156, (s32)gCameraPos, 0);
             if (state->active == 0) {
                 startTrack48D18(state, player, trigger, D_8003001C, object);
                 position_2 = ACTOR_POS(actor);

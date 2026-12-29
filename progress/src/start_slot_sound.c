@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSound();
 extern char gSlotSoundHandles[];
-extern char D_8007558C[];
+extern char gCameraPos[];
 
 void start_slot_sound(s32 arg0) {
     char *__base_D_80045884;
@@ -23,7 +23,7 @@ void start_slot_sound(s32 arg0) {
     __base_D_80045884 = gSlotSoundHandles;
     temp_s0 = (arg0 * 4) + __base_D_80045884;
     if (*temp_s0 == -1) {
-        *temp_s0 = playSound(0x1DF, D_8007558C, 0);
+        *temp_s0 = playSound(0x1DF, gCameraPos, 0);
     }
 }
 

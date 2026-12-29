@@ -9,19 +9,19 @@ extern Def D_2041F8[];
 extern u8 D_2BF5B4[];
 extern u8 D_2BF78C[];
 extern void *D_80075510;
-extern u8 D_8007558C[];
+extern u8 gCameraPos[];
 extern s32 D_8007BE14;
 extern V3 D_8007BE38;
 static inline void set(V3 *a, f32 x, f32 y, f32 z) { a->x = x; a->y = y; a->z = z; }
 void func_802BF8EC(void) {
     Node *node;
     Obj *obj;
-    node = spawn_object(D_8007558C, D_8007558C - 0xC, 0x2E, 0, 0, &D_2041F8[0]);
+    node = spawn_object(gCameraPos, gCameraPos - 0xC, 0x2E, 0, 0, &D_2041F8[0]);
     func_802393D4(node, D_80075510);
     obj = node->obj;
     node->func = D_2BF5B4;
     obj->v24.x = 0.0f; obj->v24.y = 2.0f; obj->v24.z = 11.0f; obj->v18.x = 0.0f; obj->v18.y = 180.0f; obj->v18.z = 0.0f; D_8007BE14 = -1; obj->model->flags &= ~4; D_8007BE38.x = 0.0f; D_8007BE38.y = 8.0f; D_8007BE38.z = 7.0f;
-    node = spawn_object(D_8007558C, D_8007558C - 0xC, 0x2F, 0, 0, &D_2041F8[1]);
+    node = spawn_object(gCameraPos, gCameraPos - 0xC, 0x2F, 0, 0, &D_2041F8[1]);
     func_802393D4(node, D_80075510);
     obj = node->obj;
     node->func = D_2BF78C;

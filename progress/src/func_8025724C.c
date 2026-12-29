@@ -56,7 +56,7 @@ extern Node5724C **gObjectListHeads;
 extern Node5724C *D_80075510;
 extern Instance5724C gCamera;
 extern Positions5724C D_80074F70;
-extern Vec5724C D_800751C8, D_8007558C;
+extern Vec5724C D_800751C8, gCameraPos;
 
 s32 playSound(s16, s32, s32);
 s32 play_sound_at(Vec5724C *, s32, s32);
@@ -200,7 +200,7 @@ set_destination:
             for (; rooms.room[i] >= 0; i++) {
                 if (rooms.room[i] == room) break;
             }
-            func_80263020(&D_800751C8, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &D_8007558C, &obj->pos);
+            func_80263020(&D_800751C8, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &gCameraPos, &obj->pos);
         } else {
             s16 command;
             command = obj->command;

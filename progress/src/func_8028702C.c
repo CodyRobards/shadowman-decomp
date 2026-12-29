@@ -14,7 +14,7 @@ extern char D_80034A58[];
 extern char D_80034A90[];
 extern char D_80034AC8[];
 extern char D_80034B00[];
-extern char D_8007559C[];
+extern char gCameraMatrix[];
 
 void *func_8028702C(Obj8028702C *obj) {
     s32 list[20];
@@ -42,7 +42,7 @@ void *func_8028702C(Obj8028702C *obj) {
             func_8010D6D8(list, D_80034924, &count);
             break;
         case 1:
-            transformVector(0.0f, 0.0f, 1.0f, &v, D_8007559C);
+            transformVector(0.0f, 0.0f, 1.0f, &v, gCameraMatrix);
             if (v.x * obj->unk4 + v.z * obj->unkC < 0.0f || (s32)randomNext() % 8 == 1) {
                 func_8010D6D8(list, D_80034A90, &count);
             } else {
