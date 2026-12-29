@@ -25,8 +25,8 @@ typedef union {
 
 extern SavedStateBF94 D_8005EA0C;
 extern EmitterStateBF94 gEffectState;
-extern u8 D_80036AF0;
-extern void *D_80036B10[];
+extern u8 gEmitterSoundActive;
+extern void *gEmitterSounds[];
 extern s32 gAltViewActive;
 extern s16 D_216BDC[];
 
@@ -36,11 +36,11 @@ s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 func_80268E6C(s32, s32);
-void func_8029706C(s32, f32 *);
+void place_at_camera_anchor(s32, f32 *);
 void spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
-void *func_8029FB2C(EmitterBF94 *, f32, f32, u8, u8, u8);
+void *spawn_glow_particle(EmitterBF94 *, f32, f32, u8, u8, u8);
 
-void func_8029BF94(EmitterBF94 *emitter) {
+void update_effect_emitter(EmitterBF94 *emitter) {
     f32 velocity[3];
     f32 pos[3];
     EmitterStateBF94 *state;
@@ -55,7 +55,7 @@ void func_8029BF94(EmitterBF94 *emitter) {
     u16 saved = D_8005EA0C.half[1];
 
     D_8005EA0C.word = -1;
-    func_8029706C(emitter->index, emitter->pos);
+    place_at_camera_anchor(emitter->index, emitter->pos);
     mode = emitter->mode;
     if (mode == 0)
         goto modeZero;
@@ -72,15 +72,15 @@ modeZero:
     limit = *(f32 *)0x215BE4;
     if (timer <= limit) {
         if (func_80268E6C(5, -100) == -100 || state->active == 1) {
-            D_80036AF0 = 1;
-            sounds = D_80036B10;
+            gEmitterSoundActive = 1;
+            sounds = gEmitterSounds;
             if (sounds[emitter->index] == NULL) {
                 sounds[emitter->index] = play_sound_at(emitter, 127, D_216BDC[0]);
             }
             emitter->timer = *(f32 *)0x215BE8;
         } else {
-            D_80036AF0 = 0;
-            sounds = D_80036B10;
+            gEmitterSoundActive = 0;
+            sounds = gEmitterSounds;
             sound = sounds[emitter->index];
             if (sound != NULL) {
                 stop_sound(sound);
@@ -90,7 +90,7 @@ modeZero:
             emitter->timer = limit;
         }
     }
-    if (D_80036AF0 == 0)
+    if (gEmitterSoundActive == 0)
         goto restore;
     if (gAltViewActive == 0) {
         if (emitter->strength < *(f32 *)0x215BEC) {
@@ -121,7 +121,7 @@ modeZero:
             }
         }
     }
-    func_8029FB2C(emitter, 2.0f, emitter->strength * *(f32 *)0x215C0C, 0xFF, 0x96, 0);
+    spawn_glow_particle(emitter, 2.0f, emitter->strength * *(f32 *)0x215C0C, 0xFF, 0x96, 0);
     goto restore;
 
 modeOne:
@@ -131,7 +131,7 @@ modeOne:
     emitter->timer -= state->step;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;
-    sounds = D_80036B10;
+    sounds = gEmitterSounds;
     sound = sounds[emitter->index];
     if (sound != NULL) {
         stop_sound(sound);

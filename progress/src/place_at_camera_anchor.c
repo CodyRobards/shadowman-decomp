@@ -22,7 +22,7 @@ static inline void xform_706C(Obj_706C *obj, s32 idx, Vec3_706C *v, Vec3_706C *o
     out->z += obj->mtx[idx].t[2];
 }
 
-void func_8029706C(s32 which, Vec3_706C *out) {
+void place_at_camera_anchor(s32 which, Vec3_706C *out) {
     Vec3_706C *v;
     s32 idx;
 

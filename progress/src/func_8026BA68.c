@@ -68,7 +68,7 @@ void setMem();
 void transform_motion_point();
 f32 randomScaled(f32);
 void spawn_effect(s32, void *, void *, f32, f32, s32);
-void func_8029FB2C(void *, f32, f32, s32, s32, s32);
+void spawn_glow_particle(void *, f32, f32, s32, s32, s32);
 s32 get_state_value();
 void draw_mark_ribbon();
 s32 func_80268E6C();
@@ -159,7 +159,7 @@ void func_8026BA68(s32 arg0) {
             transform_motion_point(gCameraMotion, D_80072BCC, &v48, &v58);
             break;
         }
-        func_8029FB2C(&v58, 2.0f, 300.0f, 0xFF, 0xFF, 0xFF);
+        spawn_glow_particle(&v58, 2.0f, 300.0f, 0xFF, 0xFF, 0xFF);
         break;
     case 18:
         if (get_state_value(5) == 0) {
@@ -204,7 +204,7 @@ void func_8026BA68(s32 arg0) {
             }
             func_8026B858(arg0);
             if (gEffectState.unk48[arg0] == 1) {
-                func_8029FB2C(gCameraPos, 2.0f, gEffectState.e[arg0].f6C * 300.0f, (u32)(gEffectState.e[arg0].f6C * 250.0f) & 0xFF,
+                spawn_glow_particle(gCameraPos, 2.0f, gEffectState.e[arg0].f6C * 300.0f, (u32)(gEffectState.e[arg0].f6C * 250.0f) & 0xFF,
                               (u32)(gEffectState.e[arg0].f6C * 143.0f) & 0xFF, 0);
                 {
                 f32 f;

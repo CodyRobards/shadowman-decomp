@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *spawn_particle();
 extern char D_80036CD0[];
 
-void *func_8029FB2C(s32 arg0, f32 arg1, f32 arg2, s8 arg3, u8 arg4, u8 arg5) {
+void *spawn_glow_particle(s32 arg0, f32 arg1, f32 arg2, s8 arg3, u8 arg4, u8 arg5) {
     void *temp_v0;
 
     temp_v0 = spawn_particle(arg0, 0, D_80036CD0);

@@ -35,7 +35,7 @@ typedef struct
 } XModel;
 extern XView *gView;
 extern SVtx *D_800619D4;
-extern XVtx *D_800619D8;
+extern XVtx *gTransitionPoints;
 extern XModel *gActiveModel;
 extern const f32 D_0020262C;
 s16 func_8023E4F8(s32 arg0, XMtx *m, s32 count, u16 *arg3)
@@ -49,7 +49,7 @@ s16 func_8023E4F8(s32 arg0, XMtx *m, s32 count, u16 *arg3)
   XView *vp;
   andF = 0xFF;
   orF = 0;
-  out = &D_800619D8[arg0];
+  out = &gTransitionPoints[arg0];
   v = &gActiveModel->verts[arg0];
   scr = &D_800619D4[arg0];
   i = 0;

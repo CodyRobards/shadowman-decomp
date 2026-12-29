@@ -23,12 +23,12 @@ typedef struct {
 } Out;
 
 extern View *gView;
-extern Out *D_800619D8;
+extern Out *gTransitionPoints;
 
 s32 func_80224820(Model *model, u16 start, u16 count) {
     s16 orFlags = 0;
     s16 andFlags = 0xFF;
-    Out *out = D_800619D8;
+    Out *out = gTransitionPoints;
     Mtx43 *mtx = &gView->mtx;
     V3s *v = &model->verts[start];
     f32 m00 = mtx->m[0][0];

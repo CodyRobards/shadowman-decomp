@@ -44,7 +44,7 @@ extern u16 D_800591F0, D_800591F2, D_800591F4;
 extern u16 D_80059200[];
 extern u16 D_80059400, D_80059402, D_80059404, D_8005941C;
 extern View *gView;
-extern Clip *D_800619D8;
+extern Clip *gTransitionPoints;
 extern Model *gActiveModel;
 s32 func_80224820(Model *, u16, u16);
 
@@ -124,7 +124,7 @@ void collect_region_faces(Region *region, u8 checkClip)
                     if (!(plane->x*x + plane->y*y + plane->z*z + plane->d >= 0.0f)) {
                         mask = 0xFF;
                         entry = &model->indices[face->indexStart];
- for (count = face->count; count != 0; count--, entry++) { mask &= D_800619D8[entry->vertex - region->vertexStart].flags; }
+ for (count = face->count; count != 0; count--, entry++) { mask &= gTransitionPoints[entry->vertex - region->vertexStart].flags; }
  if (mask == 0) {
                             total += face->count;
                             link_face(face, faceIndex);

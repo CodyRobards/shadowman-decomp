@@ -18,7 +18,7 @@ typedef struct { f32 unk0; f32 delta; } G802AE960;
 extern G802AE960 D_8007DB88;
 f32 randomScaled(f32);
 void update_effect(E802AE960 *);
-void func_8029FB2C(V802AE960 *, f32, f32, s32, s32, s32);
+void spawn_glow_particle(V802AE960 *, f32, f32, s32, s32, s32);
 void spawn_scatter_particle(V802AE960 *, V802AE960 *, f32, f32, s32);
 
 void func_802AE960(E802AE960 *arg0) {
@@ -32,7 +32,7 @@ void func_802AE960(E802AE960 *arg0) {
         arg0->timer = 0.0f;
     }
     update_effect(arg0);
-    func_8029FB2C(&arg0->pos, 2.0f, 500.0f, 0xFF, 0xF7, 0);
+    spawn_glow_particle(&arg0->pos, 2.0f, 500.0f, 0xFF, 0xF7, 0);
     if (*(f32 *)0x216750 < randomScaled(*(f32 *)0x21674C)) {
         v = arg0->vel;
         v.x *= *(f32 *)0x216754;

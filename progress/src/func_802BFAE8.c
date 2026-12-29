@@ -1,6 +1,6 @@
 extern s32 D_80072C18;
 extern void *D_80075560;
-extern void *D_800755CC;
+extern void *gTransitionMesh;
 inline static int inline_fn(int arg0)
 {
   return arg0;
@@ -17,7 +17,7 @@ void func_802BFAE8(f32 arg0_in)
   do
   {
     var_a2 = 0;
-    row_global = &D_800755CC;
+    row_global = &gTransitionMesh;
     arg0 = arg0_in;
     temp_a3 = (*((s32 *) (((char *) D_80075560) + 8))) + (D_80072C18 * 0xC);
   }

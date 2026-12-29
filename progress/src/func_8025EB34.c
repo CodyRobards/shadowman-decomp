@@ -22,7 +22,7 @@ extern s32 gActorSlots;
 extern s32 D_8002E0A0;
 extern u8 D_80030630[];
 extern s8 menuEntry0Alt;
-extern s32 D_80036B10;
+extern s32 gEmitterSounds;
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s8 D_8004DF42;
@@ -57,13 +57,13 @@ void func_8025EB34(void)
     } else {
         D_80030630[0x63] &= 0xF7;
     }
-    if (*(s32 *)((char *)&D_80036B10 + 0) != 0) {
-        stop_sound(*(s32 *)((char *)&D_80036B10 + 0));
-        *(s32 *)((char *)&D_80036B10 + 0) = 0;
+    if (*(s32 *)((char *)&gEmitterSounds + 0) != 0) {
+        stop_sound(*(s32 *)((char *)&gEmitterSounds + 0));
+        *(s32 *)((char *)&gEmitterSounds + 0) = 0;
     }
-    if (*(s32 *)((char *)&D_80036B10 + 4) != 0) {
-        stop_sound(*(s32 *)((char *)&D_80036B10 + 4));
-        *(s32 *)((char *)&D_80036B10 + 4) = 0;
+    if (*(s32 *)((char *)&gEmitterSounds + 4) != 0) {
+        stop_sound(*(s32 *)((char *)&gEmitterSounds + 4));
+        *(s32 *)((char *)&gEmitterSounds + 4) = 0;
     }
     if (*(s32 *)((char *)&D_80075508 + 0) != 0) {
         stop_sound(*(s32 *)((char *)&D_80075508 + 0));

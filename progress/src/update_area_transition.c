@@ -14,15 +14,15 @@ typedef struct {
 } TransitionCamera;
 typedef struct { u8 pad00[0x32]; u16 count; } TransitionMesh;
 
-extern const TransitionTable D_2180B8;
+extern const TransitionTable gAreaTransitionTable;
 extern f32 gTransitionDir, gTransitionRadiusSq;
 extern s32 D_8005E9CC;
 extern TransitionCamera *gView;
-extern TransitionPoint *D_800619D8;
+extern TransitionPoint *gTransitionPoints;
 extern s32 gLevelId;
 extern s16 gCameraMotion[];
 extern s32 gCamera;
-extern TransitionMesh *D_800755CC;
+extern TransitionMesh *gTransitionMesh;
 extern u8 gAreaId;
 extern s32 D_8007BE00;
 typedef struct { f32 x, y, z; } Vec3;
@@ -42,18 +42,18 @@ out->y *= *scale; out->x = x;
 }
 
 void update_area_transition(void) {
-    TransitionTable table = D_2180B8;
+    TransitionTable table = gAreaTransitionTable;
     TransitionPoint center;
     TransitionPoint delta;
     TransitionPoint *point;
     s32 i, untouched, moved, count, index;
 
     gTransitionRadiusSq += gTransitionDir * __builtin_sqrtf(gTransitionRadiusSq) * gFrameDelta;
-    count = D_800755CC->count;
+    count = gTransitionMesh->count;
     transform(&center, &D_8007BEA8, (f32 *)&gView->matrix, &gView->scale);
     moved = 0;
     untouched = 0;
-    point = D_800619D8;
+    point = gTransitionPoints;
     for (i = 0; i < count; i++, point++) {
         f32 distance, factor;
         delta.x = (point->x - center.x) * 0.25f;

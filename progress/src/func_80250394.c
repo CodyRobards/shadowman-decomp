@@ -10,7 +10,7 @@ s32 func_80230EC0(void *, s32);
 void func_80263D48(Emit_80250394 *);
 void calcAnglesToTarget(Emit_80250394 *, Emit_80250394 *, Vec_80250394 *);
 void anglesToMatrix(Vec_80250394 *, Mtx_80250394 *);
-void func_8029FB2C(Vec_80250394 *, f32, f32, s32, s32, s32);
+void spawn_glow_particle(Vec_80250394 *, f32, f32, s32, s32, s32);
 
 static inline void Column_80250394(Vec_80250394 *out, Mtx_80250394 *mtx, f32 k) {
     out->x = mtx->m[2] * k;
@@ -54,7 +54,7 @@ void func_80250394(Task_80250394 *task) {
         end.x = obj->pos.x + offset.x;
         end.y = obj->pos.y + offset.y;
         end.z = obj->pos.z + offset.z;
-        func_8029FB2C(&end, 2.0f, 600.0f, 255, 255, 255);
+        spawn_glow_particle(&end, 2.0f, 600.0f, 255, 255, 255);
     }
 }
 

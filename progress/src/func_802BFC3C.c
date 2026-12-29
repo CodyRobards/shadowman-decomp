@@ -5,7 +5,7 @@ extern s16 D_80045640[][3];
 extern u8 D_8004AE48[];
 extern s32 gLevelId;
 extern u8 D_80075560[];
-extern s32 D_800755CC[];
+extern s32 gTransitionMesh[];
 extern u8 gLevels[];
 s32 func_8022C730();
 s32 func_8023B8B8();
@@ -33,7 +33,7 @@ void func_802BFC3C(void) {
     } else {
         D_8004563C = 0;
     }
-    s1 = D_800755CC;
+    s1 = gTransitionMesh;
     func_8023B8B8(D_8004AE48, D_80045640[D_8004563C][0], D_80045640[D_8004563C][1], s1, D_80075560, 4);
     if (D_8004563C != 0) {
         s0 = s1 - 0x19;
@@ -43,7 +43,7 @@ void func_802BFC3C(void) {
     }
     g = D_80075F20;
     if (*(s32 *)(g + 0x30) & 4) {
-        func_802BFBB0(D_800755CC[0], 0.5f);
+        func_802BFBB0(gTransitionMesh[0], 0.5f);
     }
     if (*(s32 *)(D_80075F20 + 0x30) & 0x400) {
         func_802BFAE8(*(f32 *)0x2181D4);

@@ -54,7 +54,7 @@ typedef struct
   Vec3f pos;
 } FaceCam;
 extern FaceCam *gView;
-extern ClipVtx *D_800619D8;
+extern ClipVtx *gTransitionPoints;
 void func_8023A048(void *, Vec3f *, void *);
 inline static s32 facing(FacePlane *p, Vec3f *v)
 {
@@ -105,7 +105,7 @@ s32 func_802250C4(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u
           ref = &mesh->refs[rec->vtxStart];
           for (i = 0; i < rec->h.b.count; ref++)
           {
-            andFlags &= D_800619D8[ref->vtx].flags;
+            andFlags &= gTransitionPoints[ref->vtx].flags;
             i++;
           }
 
@@ -157,7 +157,7 @@ s32 func_802250C4(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u
       ref = &mesh->refs[rec->vtxStart];
       for (i = 0; i < rec->h.b.count; ref++)
       {
-        andFlags &= D_800619D8[ref->vtx].flags;
+        andFlags &= gTransitionPoints[ref->vtx].flags;
         i++;
       }
 

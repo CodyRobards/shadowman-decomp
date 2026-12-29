@@ -206,3 +206,13 @@ typedef struct {
     s32 count;
     s32 stage;
 } ParticleEffectState;
+
+/* Effect emitter record (0x78 bytes), spawned by func_8029BF00 and driven each
+ * frame by update_effect_emitter:
+ *   0x00 f32 pos[3]  world position, refreshed from the camera-motion anchor
+ *   0x4C f32 strength  ramps up while the sound runs, decays while winding down
+ *   0x54 f32 timer     seconds left before the next sound/particle decision
+ *   0x72 u8  slot      emitter slot index (0/1): selects sound handle + state
+ *   0x73 s8  mode      0 = running (loops sound, throws particles), 1 = winding down
+ * gEffectState fields the emitter reads: 0x09 force-active flag, 0x14 frame
+ * delta, 0x48 per-slot active flag. */

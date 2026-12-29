@@ -11,7 +11,7 @@ extern s32 D_8004DA70[];
 extern Node *alloc_from_heap(s32, s32, s32 *, s32, s32);
 extern void func_801176C0(void *);
 extern void func_80118630(void *, int);
-void func_80108BB4(s32 arg0, s32 arg1)
+void cache_adpcm_book(s32 arg0, s32 arg1)
 {
   Node *node;
   Node *freeNode = NULL;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800619D8;
+extern s32 gTransitionPoints;
 
 s32 func_80225428(void *arg0, void *arg1) {
     s32 var_a2;
@@ -27,7 +27,7 @@ s32 func_80225428(void *arg0, void *arg1) {
     if (temp_a0 != 0) {
         do {
             var_a2 += 1;
-            var_a3 &= M2C_FIELD(((*(u16 *)var_v1 * 0x10) + D_800619D8), s32 *, 0xC);
+            var_a3 &= M2C_FIELD(((*(u16 *)var_v1 * 0x10) + gTransitionPoints), s32 *, 0xC);
             var_v1 += 6;
         } while (var_a2 < (s32) temp_a0);
     }

@@ -31,7 +31,7 @@ typedef struct
   FaceVtxRef *refs;
 } FaceMesh;
 extern V3s *D_800619D4;
-extern XVtx *D_800619D8;
+extern XVtx *gTransitionPoints;
 
 inline static s32 facing2(FaceMesh *mesh, FaceRec *rec)
 {
@@ -79,7 +79,7 @@ s32 func_80224CFC(FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u8 checkVe
           andFlags = 0xFF;
           for (i = 0; i < rec->h.b.count; ref++)
           {
-            andFlags &= D_800619D8[ref->vtx].flags;
+            andFlags &= gTransitionPoints[ref->vtx].flags;
             i++;
           }
           if (andFlags)
@@ -131,7 +131,7 @@ s32 func_80224CFC(FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u8 checkVe
         ref = &mesh->refs[rec->vtxStart];
         for (i = 0; i < rec->h.b.count; ref++)
         {
-          andFlags &= D_800619D8[ref->vtx].flags;
+          andFlags &= gTransitionPoints[ref->vtx].flags;
           i++;
         }
         if (andFlags)

@@ -1,7 +1,7 @@
 f32 randomScaled(f32);
 s32 vec3_normalize(f32 *);
 s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32);
-s32 func_8029FB2C(void *, f32, f32, s32, s32, s32);
+s32 spawn_glow_particle(void *, f32, f32, s32, s32, s32);
 s32 update_effect(void *);
 s32 func_802AE7D0(void *);
 extern struct 
@@ -167,7 +167,7 @@ void func_802ADE84(void *arg0)
     var_a3 = var_a3_2 & 0xFF;
     var_a2 = (((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * (*((f32 *) 0x2166EC));
     ;
-    func_8029FB2C(var_a0, 2.0f, var_a2, var_a3, var_v1 & 0xFF, 0);
+    spawn_glow_particle(var_a0, 2.0f, var_a2, var_a3, var_v1 & 0xFF, 0);
   }
   else
   {
@@ -177,7 +177,7 @@ void func_802ADE84(void *arg0)
     do
     {
       {
-        func_8029FB2C(var_a0, 2.0f, var_a2, var_a3, 0xF7, 0);
+        spawn_glow_particle(var_a0, 2.0f, var_a2, var_a3, 0xF7, 0);
       }
     }
     while (0);
