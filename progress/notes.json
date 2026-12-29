@@ -106107,15 +106107,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:166d4c3214bf9e38a944e8d319351a1576e29d85d0527841a582bd53f2e09a8c"
  },
  {
-  "function": "create_effect",
-  "text": "Auto-released at the 5-compile cap. Revision a3d9d108c4f181e95253 (2965, previously 30033) reconstructs 13 visible switch bodies, with a provisional hole at case 12; 14-entry table bytes remain unavailable, so mapping is unverified. Plain in-place matrix helper overwrote coordinates early; explicit x/y/z captures recovered its schedule (4941\u21923475). Chained float-zero recovered case 4's mtc1/swc1 (4431 alone); combined score 2965. Single return label scored 3066 alone. Remaining structure: GCC cross-jumps two func_8029EB04 calls and two func_802A07D0 calls into shared call sites; target keeps them separate. Next step: combine the saved vector/zero fixes with the tested common return label, then investigate per-case result capture to preserve distinct call sites; use real ROM data to verify selector mapping if exposed.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796513712.13169,
-  "score_before": 4941,
-  "score_after": 2965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "func_8022BDE0",
   "text": "Best 70: target subu in jal delay executes pre-call, so off=(count-a[4])<<2 not (count-ret). Split form (off=count-a[4]; call; off<<=2) =290, count/off swapped s2/s1. One-expr form =460, regs shifted. Decl swaps and size var: identical output.\nsplit off before call, <<= after: 290, count/off swapped\noff refs 1->2 in split form, likely boosting it above count in allocno priority",
   "by": "opencode-tinsel-alpha-free-1",
@@ -110445,15 +110436,6 @@
   "score_after": 1120
  },
  {
-  "function": "create_effect",
-  "text": "Not matched. Best 2965 (310 vs 317 insns) at revision 6465001d0bac8a6171fe. Tried splitting cases 0-2 with early returns (revision 4899749754aa47df5c88): no change in score. Target has four separate jal func_8029EB04 sites each followed by move $v1,$v0 and a jump to a shared tail at +0x4cc; the candidate merges them differently. Root blocker: jump table at 0x0020DCC8 (14 entries) is not imported, so case order and the case 12 hole can't be verified. Next step: import the jump-table bytes at 0x0020DCC8, then redraft with sn-n64-281 and check case order against the table.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796621609.6480238,
-  "score_before": 30233,
-  "score_after": 2965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "func_802D0B28",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Claimed at low effort and released so it is not left held. Next step: write structured C from get_assembly (309 insns, 0x30 frame saving s0-s5, reads D_8005E9EC/D_8005E9F0 and the D_8007BEF0 table with stride 0x28) rather than starting from the goto-heavy m2c draft.",
   "by": "claude-haiku-low-38",
@@ -110618,15 +110600,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:708cf0741187db1a6ebb84eab469d9bc54497871960359e940f45eec966ebe24"
  },
  {
-  "function": "create_effect",
-  "text": "Not matched. Recompiled saved best at revision b42522eea3d0: 2965 (310 vs 317 insns). Remaining diff: target calls func_8029EB04 four times, each followed by move $v1,$v0 and jumping to shared tail +0x4cc; the candidate uses addiu $v0,$zero,1 x3 and jumps to +0xa4. Root blocker: jump table at 0x0020DCC8 (14 entries) is not imported, so the switch cannot be linked faithfully. Next step: confirm the jump table declaration is available, then restructure the case 0-2 calls so each returns through a shared tail with a move $v1,$v0 before the common epilogue.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796622587.1203668,
-  "score_before": 2965,
-  "score_after": 2965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "func_802D0B28",
   "text": "Not matched. Baseline m2c candidate (rev 59011c12c8ec5939ea57) measures 3035. try_local_repairs (2 trials) gave 4986 for the block_32 return-value patch and 3200 for the temp_s0 move, both worse. The first mismatch is at row 49: the target loads 0x6c from $a0 before the D_80061A10 store, while the candidate emits lui/sw $zero for D_80061A10 first. Control flow is the main problem: the candidate is goto-heavy with duplicated return nodes. Target is 323 asm lines, 0x30 frame, saves s0-s5.",
   "by": "claude-haiku-low-38",
@@ -110782,15 +110755,6 @@
   "created_at": 1796623519.4301012,
   "score_before": 1120,
   "score_after": 1120
- },
- {
-  "function": "create_effect",
-  "text": "Recompiled the saved candidate (a3d9d108c4f1): 2965, 317 target vs 310 ours, unchanged from the prior agent. The remaining diff is the four jal func_8029EB04 sites, each followed by move $v1,$v0 and a jump to the shared tail at +0x4cc. Ours uses addiu $v0,$zero,1 x3 and jumps to +0xa4. The case-body layout follows from the jump table at 0x0020DCC8 (14 entries), which is not imported, so the switch cannot be linked faithfully. Next step: use get_boundary_evidence on 0x0020DCC8 to confirm the table extent and import it. Then recheck the switch with the table in place before changing the case bodies.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623579.2310066,
-  "score_before": 2965,
-  "score_after": 2965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
  },
  {
   "function": "func_80237F4C",
@@ -112354,15 +112318,6 @@
   "score_before": 1880,
   "score_after": 1880,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
- },
- {
-  "function": "create_effect",
-  "text": "Baseline 2965 (310 vs 317 insns), frame matches (0x148). Main structural diff: target cases 0/1/2 each have their own `jal func_8029EB04` + `j .L80262788; move $v1,$v0`; our GCC tail-merges the common suffix into one shared call block at +0xa4, so cases 0/1/2 jump there. Target has 4 call sites of func_8029EB04? No: 3 sites (0.9/1.0/2.5) plus case3 uses func_8029D29C, all with own jal. Tried: (1) goto-done for case6/case11 return 1 \u2014 score unchanged 2965, GCC still merges cases 0-2; (2) distinct e0/e1/e2 temps for cases 0-2 with if-chain after switch \u2014 worse 5863 because temps stayed live across calls, adding s3-s5 saves and 0x158 frame. The shared-call merge is the root cause of the 7 missing insns and shifted branch targets; case5 also has a register-only ordering diff (lui D_80074E18 hoisted, index math in v0 vs v1) and case13 a delay-slot store-order diff, both likely follow once code size/flow is fixed.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796657694.6176217,
-  "score_before": 2965,
-  "score_after": 2965,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
  },
  {
   "function": "func_8011A334",
@@ -124114,15 +124069,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
  },
  {
-  "function": "create_effect",
-  "text": "880, only case5 differs (17 rows): GCC cross-jumps the two func_8029F644 calls into a shared jal block; target has separate jal per arm (317 vs 318 insns). Failed: goto case5_done after if-arm (neutral), symmetric do-while(0) on both arms (neutral), removing else do-while (1225, worse elsewhere). Cases 0/1/2 same-call pattern does NOT merge, so merge is specific to case5 shape.\ngoto, symmetric do-while neutral; removing do-while 1225\nidentical diff for goto/do-while variants",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796885146.3462682,
-  "score_before": 880,
-  "score_after": 880,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "update_actor_slot_input",
   "text": "Best remains 890 (saved). Temp stageIdx=D_80074BB0 with stages assigned first hoists lui/lw to target slots 2-3 (940, worse overall: sw s0 stays in prologue saves instead of bne delay slot, +1 insn 377 vs 376). Original 890: load after saves, sw s0 before load. Only prologue rows differ in both.\nstageIdx temp both assignment orders: 960/940 vs 890 baseline\nload hoisted to correct slot but s0 save not in delay slot",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -133549,15 +133495,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a1ff7f8346b04d67eb549bd2a4d6f1e3cced1fe559adae84ae5645a466dc514a"
  },
  {
-  "function": "create_effect",
-  "text": "Near-match; only case5 tail differs. Putting 64.0f into a local forces a .rdata spill, so it must stay inline in a call expression. Also fix jump table D_0020DCC8 entries (case body offsets shifted).",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797494890.0179331,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "func_80119480",
   "text": "Large complex function. Best score 3092 (best historical too). First diff row 0 is stack: target addiu $sp,$sp,-0x58 vs candidate -0x50, plus saved-register swaps (target sw $s2,0x38($sp)/lw $s2,0x68($sp) vs candidate sw $s1,0x2c/lw $s1,0x60). 154 differing rows: 4 opcode, 109 register, 17 stack, 3 branch target, 6 operand, 2 reordered, 3 inserted, 10 deleted. ~288 automatic repair trials, 12 agents, best 3092. Try_local_repairs discovery paused at generation budget (at least 39 known proposals cached); stages resume next pass. Divisor /9 handled via known constant-divisor convention already. Compiler flags/profile look correct. This needs a fresh structural hypothesis, not small local repairs.\nVerified local-repair candidate: frame addiu $sp,$sp,-0x50; saved regs sw $s1,+0x2c($sp) / lw $s1,+0x60($sp). Also tried dropping the (var_s3 != -1U) check (score 4700) and an arg0+0x44 matrix deref variant (score 3092).\nScore stayed 3092; target still wants frame -0x58, sw $s2,+0x38($sp), lw $s2,+0x68($sp). No instruction-level improvement from local repairs.",
   "by": "opencode-hy4-flash-16",
@@ -134987,15 +134924,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
  },
  {
-  "function": "create_effect",
-  "text": "Near-match 820. Only case5 tail differs. f32 local spills 64.0f to .rdata; u32 union keeps it inline but shifts regalloc. Jump table D_0020DCC8 bytes also differ.\nbest 820; unified call->1825 rdata spill; union u32 bits->1445 regalloc shift\ntarget cross-jumps 2 case5 calls into one jal at func_8026245C; candidate has 2 calls (318 vs 317)",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797511316.17087,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "func_8029FE00",
   "text": "Blocker is intrinsic to the profile: target has two bare signed `div $zero,$v1,$a0` (0xA0 / p->b4 and p->b5) with no zero guard; -O2 always emits bnez/break + divisor==-1 checks (~18 extra insns). -mno-check-zero-division scores 1085 but that flag/tool is unavailable. Do not retry u8->s32 var_s1 with branch flip (3645) or the tail-copy local repairs (14700/3580/20009).",
   "by": "opencode-hy4-flash-12",
@@ -135154,15 +135082,6 @@
   "score_before": 3300,
   "score_after": 3300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
-  "function": "create_effect",
-  "text": "Near-match 820; only case 5 differs. Target cross-jumps the two func_8029F644 calls into one shared jal at start+0x1a0 and hoists lui D_80074E18 into the bnez delay slot; candidate has two jals and bnez 0x16c. Moving 64.0f into a f32 local across the merge spills to .rdata (1825/1720). Next step: try a union {f32 f; u32 u;} size with size.u=0x42800000 to keep 64.0f inline while making one call.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797513941.5546386,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
  },
  {
   "function": "func_80264698",
@@ -139421,15 +139340,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
  },
  {
-  "function": "create_effect",
-  "text": "No source draft possible from project import: m2c fails at switch jr because jump table data is missing. A stub only matches 2/317 instructions (score 31505), so not useful to tune. Target uses jtbl_20DCC8 at 0x0020DCC8, indexed by s0 (arg1), with guard arg1 < 0xE and default .L80262798. First cases dispatch to func_8029EB04 with constants 0x3F666666, 0x3F800000, 0x40200000; then func_8029D29C and func_802A0AA8. Need import the jump table bytes / provide overlay memory region before drafting.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795544084.336773,
-  "score_before": 31505,
-  "score_after": 31505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "func_8026B17C",
   "text": "Best candidate revision 9c286b712ea6c8c428d3, score 8041 (72.7%), 287 vs 295 insns. Tried: m2c draft control flow with M2C_FIELD defined in source, literal float addresses kept (0x20E314/318/31C/320/324), goto block_31. Diffs: arg0 s16 field should be loaded as lh once and kept in $s4 (candidate reloads it); frame layout differs (target saves $fp at 0x30, $s7 at 0x2c, $ra at 0x34, extra $a0 spill at 0x40); float literal addresses 0x20E320/0x20E324 appear swapped in the temp_s4 branches. Next step: swap those two literals, make temp_s4 a single s16 load, and re-check the frame.\nm2c draft control flow with M2C_FIELD macro, literal float addresses, goto block_31\ncompiles; score 8041 (72.7%), 287 vs 295 insns",
   "by": "claude-haiku-low-6",
@@ -142488,15 +142398,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
  },
  {
-  "function": "create_effect",
-  "text": "Released unmatched. Compiled the stub once: score 31231, 7 of 317 insns. Blocker: the switch jump table at 0x0020DCC8 (jtbl_20DCC8, indexed by arg1, guard arg1 < 0xE, default .L80262798) is not in the imported data, so m2c cannot draft. Target is a 0x148-byte frame with many lwc1/mul.s/jal func_802D0B28 sequences. Next step: add the jump-table bytes to memory_regions.json, then hand-write the switch and the per-case calls, and compile.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795874662.0814786,
-  "score_before": 31231,
-  "score_after": 31231,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "func_8010F290",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. 1084 bytes / 271 insns with a jump table (jr at the switch). The draft has no table data, so the switch cases are missing. Next step: import the jump table bytes at 0x102100 (or the table's real address) so m2c can emit the cases, then write the switch on (u16)state with cases in ROM layout order. The brief's compiler hint suggests odd-register FP use, so check compiler_experiments with the suggested flags before judging.",
   "by": "claude-haiku-low-2",
@@ -144341,14 +144242,6 @@
   "score_before": 26599,
   "score_after": 26599,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
- },
- {
-  "function": "create_effect",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C this session: 317 insns, dispatches through jtbl_20DCC8 (0x0020DCC8), whose bytes aren't imported, so m2c can't draft it. Compiler map points at sn-n64-281 -O2 rather than ido-5.3. Next step: import the jump-table bytes at 0x0020DCC8 (guard arg1 < 0xE, default .L80262798), then redraft with sn-n64-281 and fix the 0x148 frame before registers.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795959863.187404,
-  "score_before": 30233,
-  "score_after": 30233
  },
  {
   "function": "func_8024D44C",
@@ -151165,14 +151058,6 @@
   "score_before": 22515,
   "score_after": 22515,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:fd7060031abfffa5247e0116a03f2b3ac4fed25b99d8cafba9e5b201300d1e34"
- },
- {
-  "function": "create_effect",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not attempted. The function is a 14-case switch dispatched through jtbl_20DCC8 (ROM 0x0020DCC8). The table's bytes aren't in the project, so case order and bodies can't be determined from the assembly. The saved candidate's tail (`return *(s32*)(arg1*4 + &jtbl)`) cannot match. Next step: import the jump table bytes at 0x0020DCC8 (D_0020DCB8 is adjacent) into project data, regenerate the m2c draft, then write case bodies in the table's order (see the switch-order convention in accepted knowledge).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796433354.1601007,
-  "score_before": 30033,
-  "score_after": 30033
  },
  {
   "function": "func_802DD200",
@@ -162282,15 +162167,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
  },
  {
-  "function": "create_effect",
-  "text": "Readable rewrite kept byte-identical (score 0); check_for_pc: 0 errors, 0 pointer-size warnings. Renames applied: func_802622BC->create_effect, func_80239C38->buildRotationMatrix, func_8026E230->testFlag, D_8005EA14->gObjectList, D_80036974->gEffectPos, D_80074E18->gLightColorTable, D_80074CF0->gLightColorCount; struct fields EffectInput.unk1C->flag and EffectColor.size->radius. Still unnamed: D_20DCB8 (const Vec3 base direction rotated by buildRotationMatrix for kinds 9/11) - read_data says it is not in a loaded part of the ROM, so its components could not be confirmed. EffectInput.unk00/unk20 are unused here. Note: rename_symbol must be re-run if it reports success but get_function cannot find the new name (happened once for buildRotationMatrix).",
-  "by": "opencode-mimo-v2.6-flash-14",
-  "created_at": 1798571153.8449636,
-  "score_before": 1950,
-  "score_after": 1950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:d29c661ff3149cfbac62d6c21f92c6a48fbce9c55e0b0b33bd634f3f9e701c43:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
   "function": "powf",
   "text": "Saved best 2060 rechecked; no local repairs available for floating point scheduling. Two source rewrites worsened to 3990 and 3595; restored saved best. First remaining block has incorrect FP zero constant register allocation (target mtc1 zero -> f1 and conditional bc1fl/bc1tl; candidate uses f3 and bc1f), followed by scheduling/control-flow differences. Next step: establish the original signature/float constant idiom using another matched routine in this unit or inspect a direct source twin, then adjust zero/local reuse to force f1 while preserving bc1 likely/unlikely branches.",
   "by": "codex-gpt-6-luna-low-7",
@@ -162523,5 +162399,129 @@
   "score_before": 8114,
   "score_after": 5627,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c367abb2e9b0ecb987b1c1f4d61150809bc82f6b7a0bd03c082d520001a1365b"
+ },
+ {
+  "function": "create_effect",
+  "text": "Auto-released at the 5-compile cap. Revision a3d9d108c4f181e95253 (2965, previously 30033) reconstructs 13 visible switch bodies, with a provisional hole at case 12; 14-entry table bytes remain unavailable, so mapping is unverified. Plain in-place matrix helper overwrote coordinates early; explicit x/y/z captures recovered its schedule (4941\u21923475). Chained float-zero recovered case 4's mtc1/swc1 (4431 alone); combined score 2965. Single return label scored 3066 alone. Remaining structure: GCC cross-jumps two func_8029EB04 calls and two func_802A07D0 calls into shared call sites; target keeps them separate. Next step: combine the saved vector/zero fixes with the tested common return label, then investigate per-case result capture to preserve distinct call sites; use real ROM data to verify selector mapping if exposed.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796513712.13169,
+  "score_before": 4941,
+  "score_after": 2965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "Not matched. Best 2965 (310 vs 317 insns) at revision 6465001d0bac8a6171fe. Tried splitting cases 0-2 with early returns (revision 4899749754aa47df5c88): no change in score. Target has four separate jal func_8029EB04 sites each followed by move $v1,$v0 and a jump to a shared tail at +0x4cc; the candidate merges them differently. Root blocker: jump table at 0x0020DCC8 (14 entries) is not imported, so case order and the case 12 hole can't be verified. Next step: import the jump-table bytes at 0x0020DCC8, then redraft with sn-n64-281 and check case order against the table.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796621609.6480238,
+  "score_before": 30233,
+  "score_after": 2965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "Not matched. Recompiled saved best at revision b42522eea3d0: 2965 (310 vs 317 insns). Remaining diff: target calls func_8029EB04 four times, each followed by move $v1,$v0 and jumping to shared tail +0x4cc; the candidate uses addiu $v0,$zero,1 x3 and jumps to +0xa4. Root blocker: jump table at 0x0020DCC8 (14 entries) is not imported, so the switch cannot be linked faithfully. Next step: confirm the jump table declaration is available, then restructure the case 0-2 calls so each returns through a shared tail with a move $v1,$v0 before the common epilogue.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796622587.1203668,
+  "score_before": 2965,
+  "score_after": 2965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "Recompiled the saved candidate (a3d9d108c4f1): 2965, 317 target vs 310 ours, unchanged from the prior agent. The remaining diff is the four jal func_8029EB04 sites, each followed by move $v1,$v0 and a jump to the shared tail at +0x4cc. Ours uses addiu $v0,$zero,1 x3 and jumps to +0xa4. The case-body layout follows from the jump table at 0x0020DCC8 (14 entries), which is not imported, so the switch cannot be linked faithfully. Next step: use get_boundary_evidence on 0x0020DCC8 to confirm the table extent and import it. Then recheck the switch with the table in place before changing the case bodies.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623579.2310066,
+  "score_before": 2965,
+  "score_after": 2965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "Baseline 2965 (310 vs 317 insns), frame matches (0x148). Main structural diff: target cases 0/1/2 each have their own `jal func_8029EB04` + `j .L80262788; move $v1,$v0`; our GCC tail-merges the common suffix into one shared call block at +0xa4, so cases 0/1/2 jump there. Target has 4 call sites of func_8029EB04? No: 3 sites (0.9/1.0/2.5) plus case3 uses func_8029D29C, all with own jal. Tried: (1) goto-done for case6/case11 return 1 \u2014 score unchanged 2965, GCC still merges cases 0-2; (2) distinct e0/e1/e2 temps for cases 0-2 with if-chain after switch \u2014 worse 5863 because temps stayed live across calls, adding s3-s5 saves and 0x158 frame. The shared-call merge is the root cause of the 7 missing insns and shifted branch targets; case5 also has a register-only ordering diff (lui D_80074E18 hoisted, index math in v0 vs v1) and case13 a delay-slot store-order diff, both likely follow once code size/flow is fixed.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796657694.6176217,
+  "score_before": 2965,
+  "score_after": 2965,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "880, only case5 differs (17 rows): GCC cross-jumps the two func_8029F644 calls into a shared jal block; target has separate jal per arm (317 vs 318 insns). Failed: goto case5_done after if-arm (neutral), symmetric do-while(0) on both arms (neutral), removing else do-while (1225, worse elsewhere). Cases 0/1/2 same-call pattern does NOT merge, so merge is specific to case5 shape.\ngoto, symmetric do-while neutral; removing do-while 1225\nidentical diff for goto/do-while variants",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796885146.3462682,
+  "score_before": 880,
+  "score_after": 880,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "Near-match; only case5 tail differs. Putting 64.0f into a local forces a .rdata spill, so it must stay inline in a call expression. Also fix jump table D_0020DCC8 entries (case body offsets shifted).",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797494890.0179331,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "Near-match 820. Only case5 tail differs. f32 local spills 64.0f to .rdata; u32 union keeps it inline but shifts regalloc. Jump table D_0020DCC8 bytes also differ.\nbest 820; unified call->1825 rdata spill; union u32 bits->1445 regalloc shift\ntarget cross-jumps 2 case5 calls into one jal at func_8026245C; candidate has 2 calls (318 vs 317)",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797511316.17087,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "Near-match 820; only case 5 differs. Target cross-jumps the two func_8029F644 calls into one shared jal at start+0x1a0 and hoists lui D_80074E18 into the bnez delay slot; candidate has two jals and bnez 0x16c. Moving 64.0f into a f32 local across the merge spills to .rdata (1825/1720). Next step: try a union {f32 f; u32 u;} size with size.u=0x42800000 to keep 64.0f inline while making one call.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797513941.5546386,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "No source draft possible from project import: m2c fails at switch jr because jump table data is missing. A stub only matches 2/317 instructions (score 31505), so not useful to tune. Target uses jtbl_20DCC8 at 0x0020DCC8, indexed by s0 (arg1), with guard arg1 < 0xE and default .L80262798. First cases dispatch to func_8029EB04 with constants 0x3F666666, 0x3F800000, 0x40200000; then func_8029D29C and func_802A0AA8. Need import the jump table bytes / provide overlay memory region before drafting.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795544084.336773,
+  "score_before": 31505,
+  "score_after": 31505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "Released unmatched. Compiled the stub once: score 31231, 7 of 317 insns. Blocker: the switch jump table at 0x0020DCC8 (jtbl_20DCC8, indexed by arg1, guard arg1 < 0xE, default .L80262798) is not in the imported data, so m2c cannot draft. Target is a 0x148-byte frame with many lwc1/mul.s/jal func_802D0B28 sequences. Next step: add the jump-table bytes to memory_regions.json, then hand-write the switch and the per-case calls, and compile.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795874662.0814786,
+  "score_before": 31231,
+  "score_after": 31231,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "create_effect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in C this session: 317 insns, dispatches through jtbl_20DCC8 (0x0020DCC8), whose bytes aren't imported, so m2c can't draft it. Compiler map points at sn-n64-281 -O2 rather than ido-5.3. Next step: import the jump-table bytes at 0x0020DCC8 (guard arg1 < 0xE, default .L80262798), then redraft with sn-n64-281 and fix the 0x148 frame before registers.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795959863.187404,
+  "score_before": 30233,
+  "score_after": 30233
+ },
+ {
+  "function": "create_effect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked, not attempted. The function is a 14-case switch dispatched through jtbl_20DCC8 (ROM 0x0020DCC8). The table's bytes aren't in the project, so case order and bodies can't be determined from the assembly. The saved candidate's tail (`return *(s32*)(arg1*4 + &jtbl)`) cannot match. Next step: import the jump table bytes at 0x0020DCC8 (D_0020DCB8 is adjacent) into project data, regenerate the m2c draft, then write case bodies in the table's order (see the switch-order convention in accepted knowledge).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796433354.1601007,
+  "score_before": 30033,
+  "score_after": 30033
+ },
+ {
+  "function": "create_effect",
+  "text": "Readable rewrite kept byte-identical (score 0); check_for_pc: 0 errors, 0 pointer-size warnings. Renames applied: func_802622BC->create_effect, func_80239C38->buildRotationMatrix, func_8026E230->testFlag, D_8005EA14->gObjectList, D_80036974->gEffectPos, D_80074E18->gLightColorTable, D_80074CF0->gLightColorCount; struct fields EffectInput.unk1C->flag and EffectColor.size->radius. Still unnamed: D_20DCB8 (const Vec3 base direction rotated by buildRotationMatrix for kinds 9/11) - read_data says it is not in a loaded part of the ROM, so its components could not be confirmed. EffectInput.unk00/unk20 are unused here. Note: rename_symbol must be re-run if it reports success but get_function cannot find the new name (happened once for buildRotationMatrix).",
+  "by": "opencode-mimo-v2.6-flash-14",
+  "created_at": 1798571153.8449636,
+  "score_before": 1950,
+  "score_after": 1950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:d29c661ff3149cfbac62d6c21f92c6a48fbce9c55e0b0b33bd634f3f9e701c43:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
  }
 ]
