@@ -12,7 +12,7 @@ objects live under `generated/` and are ignored by Git.
 
 - `build_game_objects.py` regenerates patched C from `progress/src`,
   `progress/include` and `progress/data`, then compiles with the system GCC for
-  x86_64 (`compiled 3440 of 3440 objects`, `link rc 0`).
+  x86_64 (`compiled 3443 of 3443 objects`, `link rc 0`).
 - Game data symbols are placed at their real N64 addresses in the
   `0x80000000–0x80800000` KSEG0 window; the low overlay/code alias window is
   `0x00100000–0x00400000`; runtime globals stay low.
@@ -104,6 +104,48 @@ objects live under `generated/` and are ignored by Git.
   `MenuList`, and `MenuOwner` (`func_802D9924`), fixing deep
   Save/Restore-screen traversal crashes; the option/controller-config pages and
   submenus were exercised with longer left/right/up/down sequences.
+- A static N64-vs-LP64 struct-layout audit (offsets computed with 4-byte vs
+  8-byte pointers) now tracks structs whose generated layout drifts from the
+  N64 layout; the first fixes from it preserve 32-bit pointer fields in raw
+  heap/global overlays: `R_401D0` in `func_802401D0` (was reading
+  `D_8005E9EC+0x74` and zeroing the collision context `D_8005E9F0`, crashing
+  later player sweeps in `func_80234CE8`), the raw `Model`/`Mesh` views in
+  `func_8026CB74`/`func_8026CF68` (pointer fields and `count` must stay at
+  N64 offsets over heap model data), the weapon/actor fields in
+  `func_8026F6BC`, and `Obj.m64` in `func_802244AC`. The auto-generated weak
+  stub list excludes libc symbols (`fprintf`, `stderr`, ...), so game sources
+  may include `<stdio.h>` for diagnostics without stub conflicts.
+- A hardware-watchpoint hunt (ptrace DR0 write-watch on a corrupted bone-list
+  word) pinned the remaining stress crashes on one LP64 overlay defect:
+  `func_802C3934` views `D_80075518` through a struct whose pointer field sits
+  at N64 offset 0x44 but pads to 0x48 on LP64, so it read the skin pointer
+  (`m48`) instead of the blend array (`m44`) and wrote its aim-smoothing
+  floats over the skin: `skin+0x48` clobbered a bone parent index with float
+  bits (later read by `func_8023CEE0` as a joint index -> wild matrix pointer
+  -> crash) and `skin+0x78/0xA8/0x108` corrupted `Range.count/first`
+  (out-of-bounds `fr` reads in `func_8023D030`). The same 8-byte-pointer-over-
+  4-byte-field defect in `func_802C30D8` and `func_802C3274` is fixed too.
+  `func_80104EC4` byte-reverses 2/4-byte elements and copies 6/12-byte
+  elements raw, which showed the skin loader's payload and index swap loops
+  double-converted already-converted data (garbage frame matrices); those two
+  loops were removed while the ranges/triples loops (needed for raw copies)
+  were kept. The HLE renderer now rejects implausible (`< 0x100000`)
+  color-image addresses — some display lists parse past their end into vertex
+  data and emit `SetColorImage` with a garbage address; those triangles are
+  skipped instead of crashing (bounded `[rdp] implausible cimg` diagnostics
+  remain as a tripwire).
+- Randomized input stress (`PC_PAD_STRESS=1`, optionally
+  `PC_PAD_STRESS_SEED=<n>` to vary the button/stick sequence) drives long
+  multi-seed gameplay/menu runs. The stress runs exposed and fixed a batch of
+  LP64/N64-layout bugs: `func_8023B8B8` model/skin output pointers now
+  read/write 32-bit N64 pointer slots (`modelOut`/`auxOut`), the
+  `func_8022F17C` UI-image struct keeps N64 pointer-field offsets, the
+  resource-slot helpers `func_80230D88`/`func_802308A4`/`func_80296738`
+  forward their output pointers and keep 0x28-byte slot layout, and
+  `func_80263DFC`, `func_80266C04`/`func_80266D74` and `func_802C296C` read
+  N64 pointer fields as 32-bit slots. The generated-source `memcpy`
+  declaration filter is declaration-only, so real `memcpy` calls in model,
+  texture and save/load paths are preserved.
 - 32-bit pointer layouts and ABI fixes are handled for many generated patterns:
   N64 pointer-slot loads/stores, pointer casts, pointer globals, `M2C_FIELD`
   pointer-to-pointer accesses, Pfs/controller-pak `queue` fields, sprite-list
@@ -126,16 +168,19 @@ With `baserom.z64` present and the build helpers run from WSL Ubuntu:
 [pc] calling func_80103060
 [rt] OS init
 [pc] func_80103060 returned; waiting for game threads
-[rt] UNRESOLVED thread entry 0x10635c (t=0x8004b048)
-[rt] wait done: frames=889 sp_tasks=879 swaps=879 threads=10/11 active
+[rt] wait done: frames=1012 sp_tasks=1002 swaps=1002 threads=11/11 active
 [pc] done waiting
 ```
 
-Recent runs completed an 8 s no-input smoke (~1,400 frames), a 12 s
-`PC_PAD_TEST=1` input cycle (~5,200 frames), scripted pause-menu navigation
-across In-Game Options, Controller Configuration, Save/Restore Adventure and
-Quit, and 20 s / 45 s synthetic gameplay cycles (movement, run, jump, attacks,
-weapon/strafe cycles) without a crash. The pause overlay renders the dimmed
+Recent runs completed an 8 s no-input smoke (~1,000 frames), a 12 s
+`PC_PAD_TEST=1` input cycle (~1,550 frames), 20 s `PC_PAD_PLAY_CYCLE` (~3,300
+frames) and `PC_PAD_ROAM` (~6,400 frames) synthetic gameplay cycles
+(movement, run, jump, attacks, weapon/strafe cycles), scripted pause-menu
+navigation across In-Game Options, Controller Configuration, Save/Restore
+Adventure and Quit (all rc=0), and three 90 s `PC_PAD_STRESS` runs with
+distinct `PC_PAD_STRESS_SEED` values (~1k-35k frames each) without a
+crash. The pause overlay renders the dimmed gameplay snapshot, level title,
+menu options, colored status icons and controller-configuration key labels. The pause overlay renders the dimmed
 gameplay snapshot, level title, menu options, colored status icons and
 controller-configuration key labels. Set
 `PC_FRAME_OUT=/tmp/frame.ppm` when launching `shadowman-pc` to dump the last

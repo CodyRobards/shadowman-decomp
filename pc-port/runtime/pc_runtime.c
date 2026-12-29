@@ -974,6 +974,35 @@ void pc_frame_tick(void) {
                 btn = 0x1000;
                 if (f == 20) last_press = pc_frames;
             }
+        } else if (getenv("PC_PAD_STRESS")) {
+            static unsigned long long rs;
+            static int rs_init;
+            static unsigned long hold_until;
+            static unsigned short held_btn;
+            static signed char held_sx, held_sy;
+            if (!rs_init) {
+                const char *seed_env = getenv("PC_PAD_STRESS_SEED");
+                rs = seed_env ? strtoull(seed_env, NULL, 0) : 0x9e3779b97f4a7c15ULL;
+                if (rs == 0) rs = 0x9e3779b97f4a7c15ULL;
+                rs_init = 1;
+            }
+            if (pc_frames >= hold_until) {
+                rs = rs * 6364136223846793005ULL + 1442695040888963407ULL;
+                unsigned int r = (unsigned int)(rs >> 32);
+                static const unsigned short pool[16] = {
+                    0, 0, 0x0400, 0x0800, 0x0200, 0x0100, 0x8000, 0x4000,
+                    0x2000, 0x0010, 0x0020, 0x0001, 0x0002, 0x1000, 0x0100, 0x0800
+                };
+                held_btn = pool[(r >> 8) & 15];
+                if ((r & 7) == 0) held_btn |= pool[(r >> 12) & 15];
+                held_sx = ((r >> 16) & 7) == 0 ? (signed char)((int)((r >> 19) & 0xFF) - 128) : 0;
+                held_sy = ((r >> 27) & 7) == 0 ? (signed char)((int)((r >> 3) & 0xFF) - 128) : 0;
+                hold_until = pc_frames + 3 + ((r >> 24) & 15);
+            }
+            *(volatile unsigned short *)(uintptr_t)(0x80058F08UL + 0x2C) = held_btn;
+            *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2E) = held_sx;
+            *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2F) = held_sy;
+            return;
         } else if (getenv("PC_PAD_ROAM")) {
             unsigned long ph = (pc_frames / 180) % 12;
             signed char sx = 0, sy = 100;
@@ -1335,7 +1364,7 @@ static unsigned int pc_rgba5551_from_rgb(unsigned int r, unsigned int g, unsigne
 }
 
 static void pc_rdp_fill_rect(unsigned int w0, unsigned int w1) {
-    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width) return;
+    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width || !pc_addr_plausible(pc_rdp.cimg_addr, 2)) return;
     unsigned int x0 = (w1 >> 14) & 0x3FFu, y0 = (w1 >> 2) & 0x3FFu;
     unsigned int x1 = (w0 >> 14) & 0x3FFu, y1 = (w0 >> 2) & 0x3FFu;
     unsigned int H = *(volatile unsigned short *)(uintptr_t)0x8002C112U;
@@ -1480,7 +1509,7 @@ static int pc_rdp_sample_rgba(int u, int v, int *out_r, int *out_g, int *out_b, 
 }
 
 static void pc_rdp_draw_texrect(void) {
-    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width) return;
+    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width || !pc_addr_plausible(pc_rdp.cimg_addr, 2)) return;
     int x0 = (int)((pc_rdp.tr_w1 >> 12) & 0xFFFu);
     int y0 = (int)(pc_rdp.tr_w1 & 0xFFFu);
     int x1 = (int)((pc_rdp.tr_w0 >> 12) & 0xFFFu);
@@ -1680,7 +1709,7 @@ static unsigned short pc_pack5551(int r, int g, int b) {
     return (unsigned short)(((r >> 3) << 11) | ((g >> 3) << 6) | ((b >> 3) << 1) | 1);
 }
 static void pc_gfx_tri(int ia, int ib, int ic) {
-    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width) return;
+    if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width || !pc_addr_plausible(pc_rdp.cimg_addr, 2)) return;
     PcProjVtx a, b, c;
     if (!pc_gfx_project(ia, &a) || !pc_gfx_project(ib, &b) || !pc_gfx_project(ic, &c)) {
                 return;
@@ -1857,6 +1886,10 @@ static void pc_render_dl(unsigned int addr, int depth) {
             pc_rdp.cimg_siz = (w0 >> 19) & 3u;
             pc_rdp.cimg_width = (w0 & 0xFFFu) + 1u;
             pc_rdp.cimg_addr = pc_rdp_translate(w1);
+            if (!pc_addr_plausible(pc_rdp.cimg_addr, 2)) {
+                static int pc_cimg_bad; if (pc_cimg_bad++ < 8)
+                    fprintf(stderr, "[rdp] implausible cimg w1=%08x -> %08x op_ctx\n", w1, pc_rdp.cimg_addr);
+            }
         } else if (op == 0xFD) {
             pc_rdp.timg_fmt = (w0 >> 21) & 7u;
             pc_rdp.timg_siz = (w0 >> 19) & 3u;
