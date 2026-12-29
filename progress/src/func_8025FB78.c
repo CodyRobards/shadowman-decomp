@@ -15,7 +15,7 @@ extern s8 menuCursorCol;
 extern s8 menuCursorRow;
 extern u8 menuSelection;
 extern s32 gEffectState;
-extern s32 D_8007DC30;
+extern s32 gSaveMenuState;
 void func_8022B090(void);
 void func_8022B588(s32 *);
 void func_80225570(void);
@@ -36,7 +36,7 @@ void func_8025FB78(void)
   s32 one;
   struct Entry { u8 prefix[3]; u8 key; u8 rest[24]; } *entries;
   func_8022B090();
-  func_8022B588(&D_8007DC30);
+  func_8022B588(&gSaveMenuState);
   D_8002C1BC = 1;
   D_80052778 = &D_25F1E8;
   func_80225570();

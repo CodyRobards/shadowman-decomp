@@ -12,7 +12,7 @@ void func_802A2388(s32, s32, s32, s32, s32);
 void func_802D2B40(s32);
 extern s32 D_80030C74, gLevelId, gAltViewActive, D_800753E4, D_80075510, D_800755F8;
 extern S75518 gCameraMotion;
-extern s32 gCamera[], D_8007558C[], D_8007DC30[];
+extern s32 gCamera[], D_8007558C[], gSaveMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
 typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
@@ -22,7 +22,7 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
 {
     S75518 *p;
 
-    func_8022B588(D_8007DC30);
+    func_8022B588(gSaveMenuState);
     func_8022B090();
     if (gAltViewActive) {
         gAltViewActive = 0;

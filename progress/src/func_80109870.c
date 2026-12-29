@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80239398();
+void *create_task();
 s32 func_80261408();
 extern char D_10954C[];
 extern s32 D_8005EA0C;
@@ -23,7 +23,7 @@ void func_80109870(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
 
     if (((u32) (arg1 & 0xFFFF) < 0x1FFU)) {
         if ((arg0 != 0)) {
-            temp_v0 = func_80239398(*(s32 *)((D_8005EA0C * 4) + func_80261408()), 0, 0, D_10954C, 0x10);
+            temp_v0 = create_task(*(s32 *)((D_8005EA0C * 4) + func_80261408()), 0, 0, D_10954C, 0x10);
             M2C_FIELD(temp_v0, s32 *, 8) = arg0;
             temp_v0_2 = temp_v0 + 8;
             M2C_FIELD(temp_v0_2, s16 *, 4) = 0;

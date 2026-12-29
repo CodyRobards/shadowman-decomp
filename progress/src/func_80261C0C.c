@@ -1,4 +1,4 @@
-s32 func_80239398();
+s32 create_task();
 void *alloc_object();
 void func_8023C43C();
 s32 func_80261408();
@@ -26,7 +26,7 @@ s32 func_80261C0C(A *arg0, s32 arg1) {
     }
     s0->a = *(s32 *)((u8 *)arg0 + 0x18);
     s0->b = *(s32 *)((u8 *)arg0 + 0x18);
-    s0->w88 = func_80239398(*(s32 *)((D_8005EA0C * 4) + func_80261408()), s0, arg1, D_229320, 0x20000);
+    s0->w88 = create_task(*(s32 *)((D_8005EA0C * 4) + func_80261408()), s0, arg1, D_229320, 0x20000);
     return 1;
 }
 

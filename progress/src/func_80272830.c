@@ -83,7 +83,7 @@ typedef struct {
 void *memBlockAllocZeroed(s32, s32, s32);
 s32 randomNext(void);
 s32 func_8021DD0C(s32, s16);
-void *func_80239398(s32, void *, s32, void *, s32);
+void *create_task(s32, void *, s32, void *, s32);
 void *load_shape(s32, s32);
 void func_8023B094(void *);
 void *create_model_instance(void *);
@@ -97,7 +97,7 @@ void func_8023E7C4(void *, void *);
 s32 *func_80261418(void);
 u32 get_state_value(s32);
 void func_8026E0BC(void *, s16, void *, s16, void *);
-s32 func_8026E230(s32);
+s32 testFlag(s32);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3 *);
 void *func_8026ED38(void *, s16);
@@ -148,7 +148,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     case 44:
     case 61:
         D_8007B0A8 = arg5;
-        if (func_8026E230(arg5) != 0) {
+        if (testFlag(arg5) != 0) {
             return NULL;
         }
         arg5 = 0;
@@ -279,7 +279,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         slot = -1;
         break;
     }
-    node = func_80239398(func_80261418()[D_8005EA0C], obj, type, D_276424, 1);
+    node = create_task(func_80261418()[D_8005EA0C], obj, type, D_276424, 1);
     obj->unk88 = node;
     if (slot != -1) {
         D_8004EC90[slot] = node;

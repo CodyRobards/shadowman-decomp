@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x24]; u8 unk24[0x10]; u8 unk34[0x24]; V43B08 unk58; u8
 typedef struct { s32 unk0; s32 unk4; } F43B08;
 typedef struct { u8 pad0[4]; s32 unk4; s32 state; C43B08 *unkC; F43B08 *unk10; u8 pad14[4]; s32 unk18; u8 pad1C[0x1C]; s32 unk38; } A43B08;
 typedef struct { u8 pad0[0x16]; s16 unk16; } P43B08;
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 extern s32 D_80045C40;
 extern P43B08 *D_80075510;
 extern V43B08 D_80070798;
@@ -32,7 +32,7 @@ s32 func_80243B08(A43B08 *arg0) {
     case 0:
         break;
     case 1:
-        func_8022B588((s32)D_8007DC30);
+        func_8022B588((s32)gSaveMenuState);
         func_8022B090();
         if (func_80245684(arg0)) {
             if (f->unk0 & 0x40) {

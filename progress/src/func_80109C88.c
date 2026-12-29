@@ -1,5 +1,5 @@
 void *memBlockAllocZeroed(s32, s32, s32);
-void func_80239398(s32 *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
+void create_task(s32 *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 s32 func_80261408(void);
 extern char D_1006F0[];
 extern char D_109AD4[];
@@ -23,6 +23,6 @@ void func_80109C88(void *arg0) {
     if ((*(s32 *)((char *)(base) + 0x44)) != 0) {
         (*(s8 *)((char *)(temp_v0) + 0)) = 1;
     }
-    func_80239398((s32 *)(*(s32 *)(((*(s32 *)((char *)(base) + 0xC)) * 4) + func_80261408())), temp_v0, 0, D_109AD4, 0x100);
+    create_task((s32 *)(*(s32 *)(((*(s32 *)((char *)(base) + 0xC)) * 4) + func_80261408())), temp_v0, 0, D_109AD4, 0x100);
 }
 

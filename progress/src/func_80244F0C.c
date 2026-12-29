@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } Vec44F0C;
 typedef struct { f32 m[3][3]; } Mtx44F0C;
-extern void *D_800707A4; extern s32 D_8007DC30;
+extern void *D_800707A4; extern s32 gSaveMenuState;
 void func_8022B090(void); s32 func_8022B588(s32); void func_80245614(void *); s32 func_80245684(void *); void *func_8029A6B8(void); s32 func_802BD3C8(f32 *,s8);
 
 static inline void rot44F0C(Vec44F0C *out, Mtx44F0C *m, Vec44F0C *in) {
@@ -22,7 +22,7 @@ s32 func_80244F0C(void *arg0) {
     if (state == 3) goto s3;
     goto done;
 s1:
-    func_8022B588((s32)&D_8007DC30);
+    func_8022B588((s32)&gSaveMenuState);
     func_8022B090();
     if (func_80245684(arg0)) {
         if (*(s32 *)((u8 *)arg0 + 0x38) == state) {

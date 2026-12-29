@@ -62,7 +62,7 @@ extern u8 D_800751C8[];
 extern u8 gCameraMotion[];
 extern u8 gCamera[];
 extern u8 D_80075598[];
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 extern TransitionVector D_8007558C;
 inline static u8 *inline_fn()
 {
@@ -125,7 +125,7 @@ void func_8024C7BC(Transition *transition)
   skipSound:
     do
     {
-      func_8022B588(D_8007DC30);
+      func_8022B588(gSaveMenuState);
     }
     while (0);
     func_8022B090();

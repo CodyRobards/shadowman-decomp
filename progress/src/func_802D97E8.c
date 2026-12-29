@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 reportResult();
-extern s32 D_8007E074;
+extern s32 gSaveMenuList;
 
 void func_802D97E8(s32 arg0) {
-    reportResult(arg0, D_8007E074);
+    reportResult(arg0, gSaveMenuList);
 }
 

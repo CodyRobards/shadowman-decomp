@@ -1,7 +1,7 @@
 typedef struct { int pad[2]; char *p; } S;
 extern void func_802D9E20(int *, char *);
 extern S *D_8007DB68;
-extern char D_8007DC30[];
+extern char gSaveMenuState[];
 extern int D_8007E038[];
 
 void func_802DACC8(void) {
@@ -18,13 +18,13 @@ void func_802DACC8(void) {
     a1 = D_8007DB68->p + 0x500;
     D_8007E038[15] = (int)a1;
     D_8007E038[16] = 0;
-    D_8007DC30[0x3F4] = 2;
-    D_8007DC30[0x3F1] = 1;
-    D_8007DC30[0x3ED] = 9;
-    D_8007DC30[0x3EE] = 7;
-    D_8007DC30[0x3F2] = 0;
-    D_8007DC30[0x3F3] = 0;
-    D_8007DC30[0x3EF] = 5;
+    gSaveMenuState[0x3F4] = 2;
+    gSaveMenuState[0x3F1] = 1;
+    gSaveMenuState[0x3ED] = 9;
+    gSaveMenuState[0x3EE] = 7;
+    gSaveMenuState[0x3F2] = 0;
+    gSaveMenuState[0x3F3] = 0;
+    gSaveMenuState[0x3EF] = 5;
     func_802D9E20(D_8007E038, a1);
 }
 

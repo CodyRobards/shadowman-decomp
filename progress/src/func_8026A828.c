@@ -86,7 +86,7 @@ extern SpawnGlobals gEffectState;
 s32 func_8021DD0C(s32, s16);
 void func_80230D88(u16, SpawnModel **);
 void compute_shape_bounds(SpawnModel *, void *);
-SpawnNode *func_80239398(s32 *, SpawnObject *, s32, void *, s32);
+SpawnNode *create_task(s32 *, SpawnObject *, s32, void *, s32);
 void *load_shape(s32, s32);
 void func_8023B094(SpawnObject *);
 s32 create_model_instance(s32);
@@ -248,7 +248,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     compute_shape_bounds(obj->model, (u8 *)obj->model + 0xC);
     obj->unk71 = D_8005EA0C;
     func_8023B094(obj);
-    obj->node = func_80239398(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
+    obj->node = create_task(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
     obj->node->definition = &D_203A10[type];
     if (resource != -1) {
         D_80075B40[slot] = *D_200468[resource].ids;

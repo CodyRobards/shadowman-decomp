@@ -9,7 +9,7 @@ s32 receiveMessage(void *, void *, s32);
 s32 mapSaveReply(s32);
 void reportResult(void *, s32);
 void saveGameData(void *);
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 extern u8 D_8005901C[];
 extern u8 D_80046380[];
 extern u8 D_002D6DB4[];
@@ -27,7 +27,7 @@ void func_802D928C(void *arg0) {
     req.magic = 0x4E534445;
     func_802DA134(D_002D6DB4, req.name);
     setMem(req.data, 0, 4);
-    req.data[0] = func_802DA048(D_8007DC30[0x3EA]);
+    req.data[0] = func_802DA048(gSaveMenuState[0x3EA]);
     gSaveRequest.cmd = 5;
     gSaveRequest.req = &req;
     {
@@ -35,7 +35,7 @@ void func_802D928C(void *arg0) {
         gSaveRequest.resp = p;
         gSaveRequest.addr = 0x4900;
         sendMessage(D_8005901C, D_80046380, 1);
-        receiveMessage(D_8007DC30, &resp.msg, 1);
+        receiveMessage(gSaveMenuState, &resp.msg, 1);
         gSaveRequest.unk5 = p[3];
     }
     switch (mapSaveReply(resp.msg)) {

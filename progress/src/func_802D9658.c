@@ -7,7 +7,7 @@ extern u8 D_80046380[];
 extern u8 D_8004638C;
 extern u8 D_8005901C[];
 extern S802D9658 gSaveRequest;
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 extern s32 D_8007E038;
 extern s32 D_8007E03C;
 extern s32 D_8007E048;
@@ -23,7 +23,7 @@ void func_802D9658(void *arg0) {
     gSaveRequest.unk_00 = 0;
     gSaveRequest.unk_04 = 0;
     sendMessage(D_8005901C, D_80046380, 1);
-    receiveMessage(D_8007DC30, &sp10, 1);
+    receiveMessage(gSaveMenuState, &sp10, 1);
     res = mapSaveReply(sp10);
     switch (res) {
     case 0:
@@ -39,7 +39,7 @@ void func_802D9658(void *arg0) {
     default:
         gSaveRequest.unk_00 = 3;
         sendMessage(D_8005901C, D_80046380, 1);
-        receiveMessage(D_8007DC30, &sp10, 1);
+        receiveMessage(gSaveMenuState, &sp10, 1);
         res = mapSaveReply(sp10);
         D_8004638C = 1;
         if (res == 0) {

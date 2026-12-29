@@ -1,7 +1,7 @@
 typedef struct { s32 text; s32 key; } Entry_80260888;
 typedef struct { u8 unk0; u8 count; } Count_80260888;
 typedef struct { u8 pad0[0x28]; u16 total; } Stats_80260888;
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 extern u16 D_80075534;
 extern Entry_80260888 D_80074C50[];
 extern s32 gLevelId;
@@ -28,7 +28,7 @@ s32 func_80260888(s32 key) {
     s32 i;
     s32 old;
 
-    func_8022B588(D_8007DC30);
+    func_8022B588(gSaveMenuState);
     func_8022B090();
     result = 0;
     if (!(D_80075534 & 4)) {

@@ -27,7 +27,7 @@ extern u8 gAreaId;
 extern s32 D_8007BE00;
 typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 D_8007BEA8;
-extern s32 D_8007DC30[];
+extern s32 gSaveMenuState[];
 void func_8022B090(void);
 s32 func_8022B588(s32);
 void func_8022DDD0(s32, s16, s8, s8, s8);
@@ -97,7 +97,7 @@ void func_802BCE2C(void) {
             }
             D_8005E9CC = table.entries[index].value;
             gAreaId = table.entries[index].id;
-            func_8022B588((s32)D_8007DC30);
+            func_8022B588((s32)gSaveMenuState);
             func_8022B090();
         }
     }

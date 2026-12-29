@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022954C(s32 *);
+s32 cancel_menu(s32 *);
 s32 func_8022961C(s32 *, void *);
 s32 func_802299E8(void *, f32);
 void *func_80229BF8(s32 *);
@@ -57,7 +57,7 @@ void *func_80229F98(void) {
                     if (D_800590C0 & 0x40800) var_s1 = func_80229F2C(temp_s0, var_s1);
                     else if (D_800590C0 & 0x80400) var_s1 = func_80229EDC(temp_s0, var_s1);
                     (*(void **)((s8 *)temp_s0 + 8)) = var_s1;
-                    if ((D_800590C0 & 0x4000) && !((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x80) && !((*(u8 *)((s8 *)temp_s0 + 0x14)) & 1)) func_8022954C(hoist_D_800596B0);
+                    if ((D_800590C0 & 0x4000) && !((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x80) && !((*(u8 *)((s8 *)temp_s0 + 0x14)) & 1)) cancel_menu(hoist_D_800596B0);
                     if (!((*(u16 *)((s8 *)var_s1 + 0x1E)) & 0x80)) {
                         if ((D_800590C0 & 0x9000) && !((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x80)) do { func_8022961C(hoist_D_800596B0, var_s1); } while (0);
                         temp_a0 = (*(void **)((s8 *)var_s1 + 0x28));

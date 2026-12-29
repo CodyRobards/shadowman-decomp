@@ -41,7 +41,7 @@ extern u8 gCameraMotion[];
 extern Obj802C1034 gCamera;
 extern f32 D_8007BDA0;
 extern void *D_8007BE78;
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 
 static inline void mtxmul(V3 *out, f32 (*m)[3], V3 *v) {
     out->x = v->x * m[0][0] + v->y * m[0][1] + v->z * m[0][2];
@@ -82,7 +82,7 @@ void func_802C1034(Arg802C1034 *arg0) {
     if (diff < gAimConeHalfAngle || lim - gAimConeHalfAngle < diff) {
         D_80045678 = 1;
         D_8007BE78 = arg0;
-        func_8022B588(D_8007DC30);
+        func_8022B588(gSaveMenuState);
         func_8022B090();
         if (D_8004567C == 0x220) {
             cam->rotY = o->rotY - *(f32 *)0x218294;

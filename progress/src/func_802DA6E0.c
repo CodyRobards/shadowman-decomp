@@ -37,7 +37,7 @@ typedef struct {
   void *unk10;
   void *unk14;
 } PReq;
-extern PMgr D_8007DC30;
+extern PMgr gSaveMenuState;
 extern PReq gSaveRequest;
 extern u8 D_80046380[];
 extern u8 D_8005901C[];
@@ -58,66 +58,66 @@ s32 func_802DA6E0(void)
   PEntry *e_3;
   PEntry *e_4;
 
-  receiveMessage(&D_8007DC30, &msg, 1);
+  receiveMessage(&gSaveMenuState, &msg, 1);
   result = mapSaveReply(msg);
-  switch ((u32) D_8007DC30.mode)
+  switch ((u32) gSaveMenuState.mode)
   {
     case 0:
       if (result != 0)
         return result;
-      D_8007DC30.mode = 1;
+      gSaveMenuState.mode = 1;
       gSaveRequest.type = 1;
-      gSaveRequest.unk5 = D_8007DC30.index;
-      gSaveRequest.unk14 = &D_8007DC30.entries[D_8007DC30.index].state;
+      gSaveRequest.unk5 = gSaveMenuState.index;
+      gSaveRequest.unk14 = &gSaveMenuState.entries[gSaveMenuState.index].state;
       sendMessage(D_8005901C, D_80046380, 1);
       return 1;
     case 1:
       if (result == 6)
       {
-        e_1 = (PEntry *) (D_8007DC30.index << 4);
-        e_2 = (PEntry *) ((u32) e_1 - D_8007DC30.index);
-        e_3 = (PEntry *) ((u32) D_8007DC30.entries + ((u32) e_2 << 2));
+        e_1 = (PEntry *) (gSaveMenuState.index << 4);
+        e_2 = (PEntry *) ((u32) e_1 - gSaveMenuState.index);
+        e_3 = (PEntry *) ((u32) gSaveMenuState.entries + ((u32) e_2 << 2));
         setMem(e_3, 0, sizeof(PEntry));
         __builtin_memcpy(e_3->name, D_2D70A8, 6);
         e_3->unk3B = 0;
         e_3->pages = 0;
         e_3->unk3A = 1;
-        D_8007DC30.unk3F6++;
+        gSaveMenuState.unk3F6++;
       }
       else if (result == 0)
       {
-        e_4 = &D_8007DC30.entries[D_8007DC30.index];
+        e_4 = &gSaveMenuState.entries[gSaveMenuState.index];
         func_802DA198(&e_4->state, e_4);
         e_4->unk3A = 0;
         e_4->unk3B = 0;
         e_4->pages = (u32) (e_4->state.file_size + 0xFF) >> 8;
-        D_8007DC30.unk3FA += *(volatile u16 *)&e_4->pages;
-        D_8007DC30.unk3F8++;
+        gSaveMenuState.unk3FA += *(volatile u16 *)&e_4->pages;
+        gSaveMenuState.unk3F8++;
         if (e_4->state.company_code == 0x3531 && e_4->state.game_code == 0x4E534445)
         {
           e_4->unk3B = 1;
-          D_8007DC30.unk3E8++;
+          gSaveMenuState.unk3E8++;
         }
       }
       else
         return result;
-      D_8007DC30.index++;
-      gSaveRequest.unk5 = D_8007DC30.index;
-      gSaveRequest.unk14 = &D_8007DC30.entries[D_8007DC30.index].state;
-      if (D_8007DC30.index >= 16)
+      gSaveMenuState.index++;
+      gSaveRequest.unk5 = gSaveMenuState.index;
+      gSaveRequest.unk14 = &gSaveMenuState.entries[gSaveMenuState.index].state;
+      if (gSaveMenuState.index >= 16)
       {
-        D_8007DC30.mode = 2;
+        gSaveMenuState.mode = 2;
         gSaveRequest.type = 2;
-        gSaveRequest.unk10 = &D_8007DC30.unk400;
+        gSaveRequest.unk10 = &gSaveMenuState.unk400;
       }
       sendMessage(D_8005901C, D_80046380, 1);
       return 1;
     case 2:
       if (result != 0)
         return result;
-      D_8007DC30.mode = 3;
-      D_8007DC30.unk3FC = D_8007DC30.unk400 / 256;
-      D_8007DC30.unk3EA = func_802DA654();
+      gSaveMenuState.mode = 3;
+      gSaveMenuState.unk3FC = gSaveMenuState.unk400 / 256;
+      gSaveMenuState.unk3EA = func_802DA654();
     case 3:
       return 0;
     default:

@@ -35,7 +35,7 @@ extern Root8A *D_80059648;
 extern void *D_80059668;
 extern u8 D_800755D9;
 extern DB68 D_8007DB68;
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 
 void func_80228A8C(void) {
     Blk5 blk;
@@ -49,7 +49,7 @@ void func_80228A8C(void) {
     func_80266BA4(D_8002E0A0, 0x10, D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
-    func_8022B588(D_8007DC30);
+    func_8022B588(gSaveMenuState);
     func_8022B090();
     dst = menuAssetBase;
     src = D_8002C114[(D_8002C240 + 1) % 2];

@@ -15,7 +15,7 @@ extern u8 D_80074C48[];
 extern u8 D_8004E050[];
 extern u8 D_8005901C[];
 extern u8 D_80046380[];
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 extern s32 D_8007E03C;
 extern s32 D_8007E050;
 extern s32 D_8007E060;
@@ -170,7 +170,7 @@ void saveGameData(s32 task)
   gSaveRequest.size = 0x4900;
   gSaveRequest.buffer = saveBuffer;
   sendMessage(D_8005901C, D_80046380, 1);
-  receiveMessage(D_8007DC30, &replyCode, 1);
+  receiveMessage(gSaveMenuState, &replyCode, 1);
   switch (mapSaveReply(replyCode))
   {
     case 2:

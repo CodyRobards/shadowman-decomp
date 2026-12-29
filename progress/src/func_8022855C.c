@@ -1,6 +1,6 @@
 extern s32 func_802D9E20(s32 *);
 extern s32 D_80059648;
-extern s32 D_8007DC30;
+extern s32 gSaveMenuState;
 extern s32 D_8007E038[];
 
 void func_8022855C(void) {
@@ -18,7 +18,7 @@ void func_8022855C(void) {
     D_8007E038[13] = p[2] + 0x370;
     D_8007E038[14] = p[2] + 0x348;
     D_8007E038[15] = p[2] + 0x398;
-    base = (u8 *)&D_8007DC30;
+    base = (u8 *)&gSaveMenuState;
     q = p[2];
     base[0x3F3] = 1;
     base[0x3F4] = 2;

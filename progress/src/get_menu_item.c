@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80229AD8(void *arg0, s32 arg1) {
+void *get_menu_item(void *arg0, s32 arg1) {
     s32 var_a1;
     void *var_v0;
 

@@ -3,7 +3,7 @@ extern u8 D_8004638C;
 extern u8 D_8005901C[];
 extern u8 D_80046380[];
 extern u8 gSaveRequest[];
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 
 void func_802DA5CC(s8 arg0) {
     u8 *p;
@@ -16,11 +16,11 @@ u8 *__repair_phase_p;
         p = D_8005901C;
         sendMessage(p, (s32)D_80046380, 1);
     } else {
-        p = D_8007DC30;
+        p = gSaveMenuState;
         sendMessage(p, (s32)0, 1);
     }
     D_8004638C = 0;
-    __repair_phase_p = D_8007DC30;
+    __repair_phase_p = gSaveMenuState;
     __repair_phase_p[0x3EB] = 0;
     *(s32 *)(__repair_phase_p + 0x3E0) = 0;
     __repair_phase_p[0x3E8] = 0;

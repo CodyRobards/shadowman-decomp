@@ -31,14 +31,14 @@ typedef struct
 typedef f32 Matrix[4][3];
 extern s32 D_8005EA14;
 extern Vec3 D_80036974;
-extern u32 D_80074CF0;
-extern EffectColor D_80074E18[];
+extern u32 gLightColorCount;
+extern EffectColor gLightColorTable[];
 extern const Vec3 D_20DCB8;
 void func_802D0B28(s32, s16, s32);
 s8 *setMem(s8 *, s8, s32);
 f32 randomScaled(f32);
-void func_80239C38(Vec3 *, Matrix);
-s32 func_8026E230(s32);
+void buildRotationMatrix(Vec3 *, Matrix);
+s32 testFlag(s32);
 Effect *func_8029EB04(Vec3 *, f32);
 Effect *func_8029D29C(Vec3 *);
 Effect *func_802A0AA8(Vec3 *, Vec3 *);
@@ -62,7 +62,7 @@ inline static void scale(Vec3 *v, f32 amount)
 }
 
 
-s32 func_802622BC(EffectInput *input, u32 kind)
+s32 create_effect(EffectInput *input, u32 kind)
 {
   EffectColor *tab1;
   Vec3 pos;
@@ -106,7 +106,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
 
     case 5:
     {
-{ Effect *e2; index = input->color % 10; if (index >= D_80074CF0) { e2 = spawnLight(&pos, 64.0f, 255, 255, 255, 0); } else { tab1 = D_80074E18; color = tab1 + index; e2 = spawnLight(&pos, color->size, color->r, color->g, color->b, 0);} effect = e2; }
+{ Effect *e2; index = input->color % 10; if (index >= gLightColorCount) { e2 = spawnLight(&pos, 64.0f, 255, 255, 255, 0); } else { tab1 = gLightColorTable; color = tab1 + index; e2 = spawnLight(&pos, color->size, color->r, color->g, color->b, 0);} effect = e2; }
       break;
     }
 
@@ -133,7 +133,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
       Vec3 out;
       Matrix matrix;
       in = D_20DCB8;
-      func_80239C38(&angles, matrix);
+      buildRotationMatrix(&angles, matrix);
       transform(&out, &in, matrix);
       scale(&out, 12.0f);
       effect = func_802A07D0(&pos, &out, 7.0f, 60.0f);
@@ -145,7 +145,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
       Vec3 v;
       Matrix matrix;
       setMem((s8 *) (&v), 0, sizeof(v));
-      func_80239C38(&angles, matrix);
+      buildRotationMatrix(&angles, matrix);
       {
         f32 x = v.x;
         f32 y = v.y;
@@ -159,7 +159,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
     }
 
     case 3:
-      if (func_8026E230(input->unk1C) != 0)
+      if (testFlag(input->unk1C) != 0)
     {
       goto __shared_return_1;
     }
@@ -172,7 +172,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
       Vec3 out;
       Matrix matrix;
       in = D_20DCB8;
-      func_80239C38(&angles, matrix);
+      buildRotationMatrix(&angles, matrix);
       transform(&out, &in, matrix);
       scale(&out, 12.0f);
       effect = func_802A51A8(&pos, &out);

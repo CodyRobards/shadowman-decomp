@@ -10,14 +10,14 @@ extern FadeStateDEB0 D_80059848;
 extern s16 gScreenWidth, gScreenHeight;
 extern s32 D_80052774;
 extern u8 D_80059540[256];
-extern u8 D_80036AF8[], D_8007DC30[];
+extern u8 D_80036AF8[], gSaveMenuState[];
 extern void *jtbl_202100[];
 void queue_sprite(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
 s32 func_8022B588(s32);
 void func_8022B090(void);
 void func_8022FE7C(void *);
 #define FADE_U8(value, addr) ({ f32 fadeValue = (value); u32 fadeResult; if (!(*(f32 *)(addr) <= fadeValue)) { fadeResult = (s32)fadeValue; } else { fadeResult = (s32)(fadeValue - *(f32 *)(addr)); fadeResult |= 0x80000000; } (u8)fadeResult; })
-#define FADE_TRIGGER(fade) if ((fade)->trigger != 0 && (fade)->remaining < (fade)->duration >> 1) { (fade)->trigger--; func_8022B588((s32)D_8007DC30); func_8022B090(); }
+#define FADE_TRIGGER(fade) if ((fade)->trigger != 0 && (fade)->remaining < (fade)->duration >> 1) { (fade)->trigger--; func_8022B588((s32)gSaveMenuState); func_8022B090(); }
 void func_8022DEB0(void)
 {
     f32 opacity;

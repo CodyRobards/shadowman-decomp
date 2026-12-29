@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *memBlockAllocZeroed(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK func_80239398(s32, void *, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK create_task(s32, void *, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_8002D498;
 
 typedef struct { s32 w[3]; } __repair_words3;
@@ -27,7 +27,7 @@ s32 func_8010BC54(void *arg0, s32 arg1, s32 arg2, s16 arg3) {
     ((__repair_record_temp_v0*)temp_v0)->field_C = arg1;
     ((__repair_record_temp_v0*)temp_v0)->field_10 = arg2;
     ((__repair_record_temp_v0*)temp_v0)->field_14 = 0;
-    func_80239398(D_8002D498, temp_v0, 0, 0, 0x8000);
+    create_task(D_8002D498, temp_v0, 0, 0, 0x8000);
     return 1;
 }
 

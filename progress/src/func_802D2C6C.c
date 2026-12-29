@@ -15,7 +15,7 @@ void func_802322A4(f32 *);
 s16 func_8023648C(s32);
 s32 func_802364D0(s32);
 f32 func_80236544(s32);
-void func_80239398();
+void create_task();
 s32 *func_80261408();
 extern char D_2D2A50[];
 extern EvtRec D_8007C448[];
@@ -52,7 +52,7 @@ s32 func_802D2C6C(s32 *arg0, s16 arg1)
                 D_8007C448[i].unk14 = func_80236544(file);
                 D_8007C448[i].unk1C = func_80236544(file);
                 func_802322A4(&D_8007C448[i].unk8);
-                func_80239398(func_80261408()[id], &D_8007C448[i], 0, D_2D2A50, 0x800);
+                create_task(func_80261408()[id], &D_8007C448[i], 0, D_2D2A50, 0x800);
             }
         }
         func_80104DE0(file);

@@ -1,6 +1,6 @@
 extern void *D_80059648;
 extern s32 D_8007E038[];
-extern u8 D_8007DC30[];
+extern u8 gSaveMenuState[];
 void func_802D9E20(s32 *, s32);
 
 void func_80228450(void) {
@@ -14,7 +14,7 @@ void func_80228450(void) {
     temp = *(s32 *)(p + 8) + 0xF0;
     d = D_8007E038;
     d[0] = temp;
-    q = D_8007DC30;
+    q = gSaveMenuState;
     d[1] = *(s32 *)(p + 8) + 0x118;
     d[2] = *(s32 *)(p + 8) + 0x140;
     d[3] = *(s32 *)(p + 8) + 0x190;

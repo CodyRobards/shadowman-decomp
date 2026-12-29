@@ -42,7 +42,7 @@ extern s32 D_8007C30C;
 extern s32 D_8007C310;
 extern s32 D_8007C314;
 extern u8 gGameMode;
-extern s32 D_8007DC30;
+extern s32 gSaveMenuState;
 
 s32 func_802D1990(void) {
     void *temp_s0;
@@ -120,7 +120,7 @@ s32 func_802D1990(void) {
     D_80052778 = &D_2D6340;
     D_8007BF40 = 0;
     D_8004AEB4 = 0;
-    func_8022B588(&D_8007DC30);
+    func_8022B588(&gSaveMenuState);
     func_8022B090();
     return 1;
 }

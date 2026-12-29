@@ -17,10 +17,10 @@ M2C_UNK func_8022B090();                            /* extern */
 M2C_UNK func_8022B588(M2C_UNK *);                   /* extern */
 M2C_UNK func_802429C0();                            /* extern */
 M2C_UNK func_802D1834();                            /* extern */
-extern M2C_UNK D_8007DC30;
+extern M2C_UNK gSaveMenuState;
 
 void func_8022EC80(void) {
-    func_8022B588(&D_8007DC30);
+    func_8022B588(&gSaveMenuState);
     func_8022B090();
     func_802D1834();
     func_802429C0();

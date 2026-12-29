@@ -37,7 +37,7 @@ void *memBlockAllocZeroed(s32, s32, s32);
 void *create_model_instance(Model *);
 void compute_shape_bounds(Shape *, SVec *);
 void build_matrix(Vec *, Matrix *, Vec *);
-Task *func_80239398(s32, Object *, s32, void *, s32);
+Task *create_task(s32, Object *, s32, void *, s32);
 s32 *func_80261408(void);
 void play_sound_at(Vec *, s32, s32);
 void activate_shape_entities(Object *);
@@ -56,6 +56,13 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
     out->z = x * m[6] + y * m[7] + z * m[8] + m[11];
 }
 
+/**
+ * Spawn an object from its definition (Def): validate the definition and its model parts, allocate and
+ * place the object, resolve its animation id, shape and model instance, build its transform and
+ * bounding centre, then create and return the task that drives it. Handles level spawn-record
+ * ownership for def flag 0x10, the fixed placement override for object type 0x15, optional timer and
+ * sound setup, and records the object globally for type 0x3D.
+ */
 Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) {
     Object *obj;
     s32 id;
@@ -160,9 +167,9 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
     build_matrix(&obj->rot, &obj->matrix, &obj->pos);
     transform(&obj->centre, &obj->shape->centre, (f32 *)&obj->matrix);
     if (def->flags & 0x40) {
-        obj->task = func_80239398(D_8002E0A0, obj, type, D_25B6C0, 2);
+        obj->task = create_task(D_8002E0A0, obj, type, D_25B6C0, 2);
     } else {
-        obj->task = func_80239398(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
+        obj->task = create_task(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
     }
     if (def->sound != -1) {
         play_sound_at(&obj->pos, 0x7F, def->sound);

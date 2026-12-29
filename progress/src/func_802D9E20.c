@@ -1,9 +1,9 @@
 extern u8 gEffectState[];
-extern s8 D_8007DC29;
+extern s8 gSaveMenuActive;
 extern s32 D_8007E014;
 extern u8 D_8007E01D;
-extern s32 D_8007E074;
-void *func_80229AD8();
+extern s32 gSaveMenuList;
+void *get_menu_item();
 s32 setMem();
 s32 func_802DA5CC();
 s32 str_len();
@@ -14,7 +14,7 @@ char *__repair_addr;
     s32 *p;
     s32 len;
 
-    p = func_80229AD8(D_8007E074, D_8007E01D);
+    p = get_menu_item(gSaveMenuList, D_8007E01D);
     while (p != 0) {
 __repair_addr = (char *)((u8 *)p + gEffectState[0x8E] * 4);
 
@@ -23,7 +23,7 @@ __repair_addr = (char *)((u8 *)p + gEffectState[0x8E] * 4);
         p = (s32 *)p[0x34 / 4];
     }
     func_802DA5CC(0);
-    D_8007DC29 = 0;
+    gSaveMenuActive = 0;
     D_8007E014 = 3;
 }
 

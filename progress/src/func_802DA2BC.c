@@ -9,8 +9,8 @@ extern F2BC gSaveRequest;
 extern u8 D_80046380[];
 extern s8 D_8004638C;
 extern u8 D_8005901C[];
-extern s8 D_8007DC29;
-extern Q2BC D_8007DC30;
+extern s8 gSaveMenuActive;
+extern Q2BC gSaveMenuState;
 s32 sendMessage(void *, void *, s32);
 s32 receiveMessage(void *, void *, s32);
 s32 mapSaveReply(s32);
@@ -29,7 +29,7 @@ void func_802DA2BC(O2BC *o) {
     gSaveRequest.unk0 = 0;
     gSaveRequest.unk4 = 0;
     sendMessage(D_8005901C, D_80046380, 1);
-    receiveMessage(&D_8007DC30, &msg, 1);
+    receiveMessage(&gSaveMenuState, &msg, 1);
     r = mapSaveReply(msg);
     D_8004638C = 0;
 #define PUSH(off) func_80229470(D_8007DB68->unk8 + off); o->stack[(s16)o->count++] = D_8007DB68->unk4; return
@@ -45,7 +45,7 @@ void func_802DA2BC(O2BC *o) {
         break;
     }
     func_802DA5CC(0);
-    D_8007DC29 = 0;
+    gSaveMenuActive = 0;
     do {
         r = func_802DA6E0();
     } while (r == 1);
@@ -60,12 +60,12 @@ void func_802DA2BC(O2BC *o) {
     case 3:
         break;
     }
-    if (D_8007DC30.unk3F6 == 0 || D_8007DC30.unk400 < 0x4900) {
-        if (D_8007DC30.unk3E8 == 0) {
+    if (gSaveMenuState.unk3F6 == 0 || gSaveMenuState.unk400 < 0x4900) {
+        if (gSaveMenuState.unk3E8 == 0) {
             func_80229470(D_8007DB68->unk8 + 0x410);
             o->stack[(s16)o->count++] = D_8007DB68->unk4;
         }
     }
-    D_8007DC29 = 1;
+    gSaveMenuActive = 1;
 }
 
