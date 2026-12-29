@@ -1,4 +1,4 @@
-f64 func_8011B910(f64 arg0) {
+f64 cos(f64 arg0) {
     f64 t;
     f64 z;
     f64 w;

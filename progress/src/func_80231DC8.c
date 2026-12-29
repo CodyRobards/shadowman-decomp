@@ -11,7 +11,7 @@ extern s32 D_800698A0;
 extern s32 D_800753E4;
 extern s8 gCamera[];
 extern char D_2022CC[];
-void func_801186D0(char *, char *, s32);
+void sprintf(char *, char *, s32);
 void func_80220F7C(f32, f32, f32, char *);
 s32 func_80231D44(f32, f32, f32, f32 *);
 void func_80234780(void);
@@ -28,7 +28,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
     while (i < D_8005E9F0->count) {
         if (D_8002C0F0 & 0x200) {
             if ((z->type >= 0 && z->type < 4) || z->type == 6 || z->type == 5) {
-                func_801186D0(buf, D_2022CC, D_8002D290[z->type]);
+                sprintf(buf, D_2022CC, D_8002D290[z->type]);
                 func_80220F7C((z->x1 - z->x0) * 0.5f + z->x0, (z->y1 - z->y0) * 0.5f + z->y0, (z->z1 - z->z0) * 0.5f + z->z0, buf);
             }
         }

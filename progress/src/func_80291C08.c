@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0xC]; Vec dir; u8 pad18[0xC]; Vec pos; } Player;
 typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
 typedef struct { u8 pad0[0x20]; } Weapon;
 
-f64 func_8011B910(f64);
+f64 cos(f64);
 void normalizeVec(Vec *);
 void func_8023E724(Skeleton *, s32, Muzzle *, Vec *);
 void func_802A1A98(Vec *, Vec *, Vec *, s32, f32, f32, u32);
@@ -36,7 +36,7 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
     delta.y = target->y - pos.y;
     delta.z = target->z - pos.z;
     normalizeVec(&delta);
-    limit = func_8011B910(muzzle->angle * 0.017453294f);
+    limit = cos(muzzle->angle * 0.017453294f);
     spin.x = 0.0f;
     spin.y = muzzle->speed;
     spin.z = 0.0f;

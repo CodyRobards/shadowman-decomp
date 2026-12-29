@@ -120,7 +120,7 @@ extern f32 D_8007AFA8;
 extern Obj *D_8007AFAC;
 extern s16 D_8007AFB6;
 extern s32 *D_8007AFDC;
-extern f32 D_8007AFE4;
+extern f32 gStepHeight;
 extern State *gActor;
 extern s32 D_8007B09C;
 extern u8 D_8007DB98;
@@ -198,12 +198,12 @@ void func_80276424(Obj *arg0) {
                 fn = D_00212078[idx].update;
                 if (fn != NULL) {
                     if (gActor->m40 == 0x1F) {
-                        D_8007AFA8 = D_8007AFE4;
-                        D_8007AFE4 = *(f32 *)0x2142A4;
+                        D_8007AFA8 = gStepHeight;
+                        gStepHeight = *(f32 *)0x2142A4;
                     }
                     if (gActor->m40 == 0x37) {
-                        D_8007AFA8 = D_8007AFE4;
-                        D_8007AFE4 = *(f32 *)0x2142A8;
+                        D_8007AFA8 = gStepHeight;
+                        gStepHeight = *(f32 *)0x2142A8;
                     }
                     gActor->m48 &= ~0x100000;
                     if (a->m71 == D_800755D9 || (a->m78 |= 8) != 0
@@ -212,7 +212,7 @@ void func_80276424(Obj *arg0) {
                     }
                     gActor->m48 &= ~0x80000;
                     if (gActor->m40 == 0x1F || gActor->m40 == 0x37) {
-                        D_8007AFE4 = D_8007AFA8;
+                        gStepHeight = D_8007AFA8;
                     }
                 }
             }

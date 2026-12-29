@@ -34,7 +34,7 @@ extern s32 D_8007AF9C;
 extern s8 D_8007AFA4;
 extern s8 D_8007AFBC;
 extern s8 D_8007AFE2;
-extern f32 D_8007AFE4;
+extern f32 gStepHeight;
 extern s16 D_8007AFFE;
 extern s32 D_8007B000;
 extern f32 D_8007B010;
@@ -66,7 +66,7 @@ void func_80275578(void) {
     D_80031208 = 0x64;
     D_8007B00C = (f32) *(f32 *)0x214268;
     D_8007B010 = *(f32 *)0x21426C;
-    D_8007AFE4 = *(f32 *)0x214270;
+    gStepHeight = *(f32 *)0x214270;
     D_8007AF80 = *(f32 *)0x214274;
 }
 

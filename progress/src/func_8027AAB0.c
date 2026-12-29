@@ -8,7 +8,7 @@ typedef struct {
 
 void transformVector(f32, f32, f32, void *, void *);
 void func_8023B094(void *);
-void func_80276EC0(f32, f32, f32, s32);
+void move_actor(f32, f32, f32, s32);
 extern s32 D_80052774;
 extern Obj_8027AAB0 *gBody;
 
@@ -41,5 +41,5 @@ void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     gBody->vx = vx;
     gBody->vy = vy;
     gBody->vz = vz;
-    func_80276EC0(sumX, sumY, sumZ, 0x60);
+    move_actor(sumX, sumY, sumZ, 0x60);
 }

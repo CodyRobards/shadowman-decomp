@@ -20,7 +20,7 @@ void func_8022FBA0(s32);
 void func_802300F8(void);
 u32 func_8022FF14(s32);
 s32 func_8022FFB8(void);
-void func_801186D0(char *, char *, ...);
+void sprintf(char *, char *, ...);
 
 void func_8022F9D8(A8022F9D8 *arg0) {
     u8 dead_count_0 = 0;
@@ -60,7 +60,7 @@ void func_8022F9D8(A8022F9D8 *arg0) {
                 temp2 = a >> 10;
                 b = func_8022FF14(1) >> 10;
                 a = temp2 - b;
-                func_801186D0(buf, D_20220C, a, b, func_8022FFB8());
+                sprintf(buf, D_20220C, a, b, func_8022FFB8());
             } else {
                 dead_count_0++;
             }

@@ -1,4 +1,4 @@
-s32 func_801186D0();
+s32 sprintf();
 s32 func_8011BF20();
 extern char D_100530[];
 extern char D_100534[];
@@ -29,7 +29,7 @@ char *func_801032F0(f32 value, s16 digits_in)
     {
       D_8001E410 = 0;
     }
-    func_801186D0(str, D_100530, (s32) value);
+    sprintf(str, D_100530, (s32) value);
     if (digits != 0)
     {
       scale = *((f32 *) 0x100538);
@@ -38,7 +38,7 @@ char *func_801032F0(f32 value, s16 digits_in)
         scale *= *((f32 *) 0x100538);
       }
 
-      func_801186D0(buf, D_100534, (s32) ((value * scale) - (((f32) ((s32) value)) * scale)));
+      sprintf(buf, D_100534, (s32) ((value * scale) - (((f32) ((s32) value)) * scale)));
       func_8011BF20(p, buf);
       while ((*(p++)) != '.')
       {

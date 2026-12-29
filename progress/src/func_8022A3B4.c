@@ -32,7 +32,7 @@ extern char D_201E28[];
 extern char D_201E30[];
 
 char *func_801032F0(f32, s16);
-s32 func_801186D0(char *, const char *, ...);
+s32 sprintf(char *, const char *, ...);
 s32 func_80221788(u8 *, u8 *);
 void func_80221CE8(u8 *, u8 *, s16, s16, s32, TextColor, f32, f32);
 f32 func_802296C4(TextValue *);
@@ -107,17 +107,17 @@ void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected,
                     if (value->flags & 0x20) {
                         const char *format = D_201E28;
                         u8 lang = D_8007DB78[0x8E];
-                        func_801186D0(buffer, format, line->format[lang],
+                        sprintf(buffer, format, line->format[lang],
                                       value->choices[(s32)number * 6 + lang]);
                     } else {
                         char *choice = value->choices[(s32)number];
-                        func_801186D0(buffer, D_201E28, line->format[D_8007DB78[0x8E]], choice);
+                        sprintf(buffer, D_201E28, line->format[D_8007DB78[0x8E]], choice);
                     }
                 } else if (value->digits != 0) {
                     char *formatted = func_801032F0(number, value->digits);
-                    func_801186D0(buffer, D_201E28, line->format[D_8007DB78[0x8E]], formatted);
+                    sprintf(buffer, D_201E28, line->format[D_8007DB78[0x8E]], formatted);
                 } else {
-                    func_801186D0(buffer, D_201E30, line->format[D_8007DB78[0x8E]], (s32)number);
+                    sprintf(buffer, D_201E30, line->format[D_8007DB78[0x8E]], (s32)number);
                 }
                 text = (u8 *)buffer;
             } else {

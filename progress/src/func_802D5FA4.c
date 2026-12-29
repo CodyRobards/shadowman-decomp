@@ -1,7 +1,7 @@
 s32 func_80104C50(void *, s32);
 void func_80104DE0(s32);
 void func_80104EC4(void *, s32, s32, s32);
-void func_801186D0(void *, void *, s32);
+void sprintf(void *, void *, s32);
 s32 func_80228FE0(void *, void *);
 void func_80229178(s32, void *, s32, s32);
 void func_802D5F24(s32, s32);
@@ -21,7 +21,7 @@ void func_802D5FA4(s32 arg0)
     s32 temp_v0;
     u32 var_s0;
 
-    func_801186D0(sp10, D_21B1A0, arg0);
+    sprintf(sp10, D_21B1A0, arg0);
     temp_s0 = func_80228FE0(sp10, D_201450) & 0xFFFF;
     if (temp_s0 != 0xFFFF) {
         func_80229178(0, sp10, 1, 0x7F);

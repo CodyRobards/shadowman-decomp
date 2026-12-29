@@ -6,7 +6,7 @@ s32 func_80226F54(s32);
 s32 func_80226FC8(s32);
 s32 func_80226FE0(s32);
 u32 func_80227024(u32);
-u8 *func_80118778(u8 *, s32);
+u8 *str_chr(u8 *, s32);
 s32 func_8011C6D0(u8 *, u8 **, s32);
 u32 func_8011C8B0(u8 *, u8 **, s32);
 f64 func_8011C0B0(u8 *, u8 **);
@@ -555,7 +555,7 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
         *end = 0;
         do
       {
-        if ((func_80118778(buffer, (u8) ch) == 0) != invert)
+        if ((str_chr(buffer, (u8) ch) == 0) != invert)
         {
           break;
         }

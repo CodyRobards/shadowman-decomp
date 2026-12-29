@@ -2,7 +2,7 @@
 #define VA8(ap) ({ s32 _a = (*(ap) + 7) & ~7; *(ap) = _a + 8; _a; })
 #define LL(p) (*(s64 *)&(p)->unk_00)
 
-void func_80118D24(S_func_80118D24_arg0 *px, s32 *pap, u8 code, u8 *ac)
+void format_convert(S_func_80118D24_arg0 *px, s32 *pap, u8 code, u8 *ac)
 {
     static void *cases[] = {
         &&case_c, &&case_d, &&case_x, &&case_e, &&case_n, &&case_p, &&case_s, &&case_percent, &&case_default

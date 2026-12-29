@@ -13,8 +13,8 @@ typedef struct {
     f32 speed;
 } Obj178;
 f64 sqrt(f64);
-f64 func_8011B5E0(f64);
-f64 func_8011B910(f64);
+f64 asin(f64);
+f64 cos(f64);
 f64 func_8011BDB0(f64);
 u32 randomNext(void);
 s32 playSound(s32, Vec178 *, s32);
@@ -36,17 +36,17 @@ void func_80256178(Obj178 *obj) {
     part = obj->unk1C;
     part->rot = func_8011BDB0(obj->phase) * 30.0;
     ang = part->rot * 0.017453294f;
-    c = func_8011B910(ang) * 728.0;
+    c = cos(ang) * 728.0;
     s = func_8011BDB0(ang) * -728.0;
     d = 728.0f;
     d -= c;
-    rot = func_8011B5E0(d * 0.000921659f) * -57.29577791868204;
+    rot = asin(d * 0.000921659f) * -57.29577791868204;
     obj->unk18->rot = rot;
     obj->unk18->pos.y = obj->unk1C->pos.y + s - (f32) sqrt(1177225.0f - (d *= d));
-    c = func_8011B910(ang) * 1016.0;
+    c = cos(ang) * 1016.0;
     s = func_8011BDB0(ang) * 1016.0;
-    obj->unk20->rot = obj->type >= 2 ? func_8011B5E0((843.0f - c) * 0.0010266941f) * -57.29577791868204
-                                     : func_8011B5E0((843.0f - c) * 0.0010266941f) * 57.29577791868204;
+    obj->unk20->rot = obj->type >= 2 ? asin((843.0f - c) * 0.0010266941f) * -57.29577791868204
+                                     : asin((843.0f - c) * 0.0010266941f) * 57.29577791868204;
     c = 1016.0f - c;
     d = -(f32) sqrt(948676.0f - c * c);
     obj->unk20->pos.y = obj->unk1C->pos.y + s + d;

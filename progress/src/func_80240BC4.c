@@ -40,7 +40,7 @@ typedef struct {
     f32 t;
 } SweepState;
 
-extern s32 D_800311F0;
+extern s32 gTraceActive;
 extern SweepMesh *D_80061A10;
 extern SweepState D_8006A510;
 extern s32 D_8006A5B0;
@@ -78,7 +78,7 @@ void func_80240BC4(s32 first, s32 count) {
     s32 skip;
     s32 crossed;
 
-    if (D_800311F0 == 1) {
+    if (gTraceActive == 1) {
         func_802416BC(first, count);
         return;
     }

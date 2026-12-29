@@ -18,7 +18,7 @@ typedef struct {
     u8 pad46[0x26];
 } TableEntry71370;
 extern TableEntry71370 gWeaponInfo[];
-extern s32 D_800311F0;
+extern s32 gTraceActive;
 typedef struct {
     u8 pad00[0xC];
     s32 unk0C, unk10, unk14;
@@ -27,7 +27,7 @@ typedef struct {
 } Motion71370;
 extern Motion71370 *gBody;
 extern s32 D_8006A588;
-extern f32 D_8007AFE4;
+extern f32 gStepHeight;
 typedef struct {
     u8 pad00[0x14];
     s8 unk14;
@@ -198,7 +198,7 @@ void func_80271370(void) {
     temp_a0_4->unk24 = (f32) (temp_a0_4->unk24 + sp28[0]);
     temp_a0_4->unk28 = (f32) (temp_a0_4->unk28 + sp28[1]);
     temp_a0_4->unk2C = (f32) (temp_a0_4->unk2C + sp28[2]);
-    D_800311F0 = 1;
+    gTraceActive = 1;
     sp18[0] = temp_a0_4->unk24;
     sp18[1] = temp_a0_4->unk28 + gWeaponInfo[gActor->unk40].unk38;
     sp18[2] = temp_a0_4->unk2C;
@@ -210,7 +210,7 @@ void func_80271370(void) {
     sp28[2] += temp_v0->unk2C;
     func_802403D4(sp18, sp28, (f32) gWeaponInfo[gActor->unk40].unk3C);
     temp_f21 = (f32) D_8006A588;
-    D_800311F0 = 0;
+    gTraceActive = 0;
     if (!(gActor->unk10C->unk1C & 0x20)) {
         temp_f22 = 1.0f;
         temp_f0_5 = func_802738C8(*(Vec3f71370 *)&gBody->unk24, 0.0f, temp_f22);
@@ -222,7 +222,7 @@ void func_80271370(void) {
         if (gActor->unk8C < 0.7f) {
             temp_f21 = temp_f22;
         }
-        if ((fabs(temp_v1_4->unk28 - temp_f0_5) > D_8007AFE4) || (temp_f21 == temp_f22)) {
+        if ((fabs(temp_v1_4->unk28 - temp_f0_5) > gStepHeight) || (temp_f21 == temp_f22)) {
             temp_v1_4->unk24 = gActor->unk70;
             temp_v1_4->unk28 = gActor->unk74;
             temp_v1_4->unk2C = gActor->unk78;

@@ -13,16 +13,16 @@ f32 func_802738C8(CameraVec, f32, f32);
 M2C_UNK func_80273FB8(void);
 s32 func_80276148();
 extern CameraProfile gWeaponInfo[];
-extern s32 D_800311F0;
+extern s32 gTraceActive;
 extern void *gBody;
 extern M2C_UNK D_8006A510;
 extern s32 D_8006A588;
-extern f32 D_8007AFE4;
+extern f32 gStepHeight;
 extern void *gActor;
 extern u16 D_8007B0A2;
 
 typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; CameraVec pos; } PtrRec_D_8006A4FC;
-void func_80276EC0(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
+void move_actor(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
     M2C_UNK *__base_D_8006A510;
     f32 sp18[3];
     f32 sp28[3];
@@ -65,12 +65,12 @@ void func_80276EC0(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
         if ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142B4) {
             temp_fv1 = fabsf(temp_fa1 - temp_fv1f);
             if (temp_fv1 != 0.0f) {
-                if (temp_fv1 <= D_8007AFE4) {
+                if (temp_fv1 <= gStepHeight) {
                     ((PtrRec_D_8006A4FC *) gBody)->pos.y = temp_fv1f;
                 }
             }
         }
-        if ((fabs((f64) (((PtrRec_D_8006A4FC *) gBody)->pos.y - temp_fv1f)) > (f64) D_8007AFE4) || (M2C_FIELD(gActor, f32 *, 0x8C) < *(f32 *)0x2142B8)) {
+        if ((fabs((f64) (((PtrRec_D_8006A4FC *) gBody)->pos.y - temp_fv1f)) > (f64) gStepHeight) || (M2C_FIELD(gActor, f32 *, 0x8C) < *(f32 *)0x2142B8)) {
             M2C_FIELD(gActor, s8 *, 0x39) = 1;
             func_80273898();
             ((PtrRec_D_8006A4FC *) gBody)->fC = 0;
@@ -100,12 +100,12 @@ block_28: {
         temp_fs0 = (f32) gWeaponInfo[M2C_FIELD(gActor, u8 *, 0x40)].distance;
         temp_a1 = gBody + 0x34;
         transformVector(zero, zero, temp_fs0, sp28, temp_a1);
-        D_800311F0 = 1;
+        gTraceActive = 1;
         sp28[0] += sp18[0];
         sp28[1] += sp18[1];
         sp28[2] += sp18[2];
         traceLineOfSight(sp18, sp28, temp_fs0, 1);
-        D_800311F0 = 0;
+        gTraceActive = 0;
         hit = D_8006A588;
         if ((hit == 1) && (M2C_FIELD(gActor, u8 *, 0x40) != 0x24)) {
             if (M2C_FIELD(gActor, u8 *, 0x38) != 0xB) {

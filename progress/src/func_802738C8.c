@@ -11,7 +11,7 @@ void func_802403F8(f32 *, f32 *, s32, s32);
 extern K738C8 gWeaponInfo[];
 extern Q738C8 *gBody;
 extern C738C8 D_8006A510;
-extern f32 D_8007AFE4;
+extern f32 gStepHeight;
 extern P738C8 *gActor;
 
 f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
@@ -27,7 +27,7 @@ f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
     start[0] *= gActor->unk3E;
     start[2] *= gActor->unk3E;
     start[0] += pos.x;
-    start[1] += pos.y + D_8007AFE4;
+    start[1] += pos.y + gStepHeight;
     start[2] += pos.z;
     end[0] = start[0];
     end[1] = pos.y - *(f32 *)0x21412C;

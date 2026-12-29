@@ -74,7 +74,7 @@ typedef struct S_func_80118D24_arg0 {
     u8 pad_35[1];
     u16 unk_36;
 } S_func_80118D24_arg0;
-void func_80118D24(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
+void format_convert(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
 
 extern void (*jtbl_218A50[])(void *);
 extern f32 D_0021428C;

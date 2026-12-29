@@ -2,7 +2,7 @@ typedef struct { unsigned char pad_0[8]; void *obj; } Rec0;
 typedef struct { unsigned char pad_0[12]; f32 f_C; f32 f_10; f32 f_14; unsigned char pad_18[98]; s16 s_7A; s16 s_7C; } Obj;
 
 extern s32 func_80108B30(void);
-extern void func_801186D0(void *, void *, s16);
+extern void sprintf(void *, void *, s16);
 extern void func_80229178(s32, void *, s32, s32);
 extern void func_8026E4E8(void *, s32);
 extern s32 abs(s32);
@@ -31,7 +31,7 @@ void func_80229320(Rec0 *arg0) {
                         if (func_80108B30() == 0) {
                             o->s_7A = -3;
                             func_8026E4E8((u8 *)o + 0x24, 0);
-                            func_801186D0(sp10, D_201D7C, o->s_7C);
+                            sprintf(sp10, D_201D7C, o->s_7C);
                             func_80229178(0, sp10, 1, 0x7F);
                             o->f_14 = v;
                         }

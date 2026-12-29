@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801187E0();
+s32 vformat();
 extern char D_118728[];
 
-s32 func_801186D0(s32 arg0, s32 arg1, ...) {
+s32 sprintf(s32 arg0, s32 arg1, ...) {
     char *__repair_ap;
     s32 temp_v0;
 
     __repair_ap = (char *) __builtin_next_arg(arg1);
-    temp_v0 = func_801187E0(D_118728, arg0, arg1, __repair_ap);
+    temp_v0 = vformat(D_118728, arg0, arg1, __repair_ap);
     if (temp_v0 >= 0) {
         *(s8 *)(arg0 + temp_v0) = 0;
     }

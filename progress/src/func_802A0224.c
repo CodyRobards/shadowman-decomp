@@ -10,7 +10,7 @@ typedef struct {
     s32 texture;
 } Overlay;
 f32 func_80113BE0(f32);
-f64 func_8011B910(f64);
+f64 cos(f64);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8022EF10(f32, f32, f32, f32, s32, s32, Color *);
@@ -52,7 +52,7 @@ void func_802A0224(Overlay *o) {
         y2 = o->y;
         a = D_8005276C * 4;
         a *= 0.017453294f;
-        y2 = y2 + func_8011B910(a) * radius;
+        y2 = y2 + cos(a) * radius;
         func_8022EF10(x, y2, w, h, 0, 0x86, D_8007BB00); }
         D_8007BB00[0].a = D_8007BB00[1].a = D_8007BB00[2].a = D_8007BB00[3].a = 20;
         if (o->time < o->duration) {
@@ -68,7 +68,7 @@ void func_802A0224(Overlay *o) {
         y2 = o->y;
         a = D_8005276C * 4;
         a *= 0.017453294f;
-        y2 = y2 - func_8011B910(a) * radius;
+        y2 = y2 - cos(a) * radius;
         func_8022EF10(x, y2, w + dx, h + dy, 0, 6, D_8007BB00); }
     }
 }

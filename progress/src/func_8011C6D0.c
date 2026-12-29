@@ -1,4 +1,4 @@
-u8 *func_80118778(u8 *, s32);
+u8 *str_chr(u8 *, s32);
 extern u8 D_8002BF81[];
 extern u8 D_8002C090[];
 s32 func_8011C6D0(u8 *s, u8 **end, s32 base)
@@ -60,7 +60,7 @@ s32 func_8011C6D0(u8 *s, u8 **end, s32 base)
     {
       lower = c + 0x20;
     }
-    p = func_80118778(D_8002C090, lower & 0xFF);
+    p = str_chr(D_8002C090, lower & 0xFF);
     if (p == 0)
     {
       s--;

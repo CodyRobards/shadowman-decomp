@@ -37,7 +37,7 @@ extern s32 menuPreviewStep;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 void func_80104980(s32, s32, u8 *, u8 *);
-s32 func_801186D0(u8 *, u8 *, ...);
+s32 sprintf(u8 *, u8 *, ...);
 void func_80221CE8(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
 void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
@@ -59,15 +59,15 @@ void drawMenuScreen(void)
   if (menuSelection < 17) {
     if (menuEntries[menuSelection].enabled) {
       func_80221CE8(menuFont, menuEntries[menuSelection].labels[menuLanguage], 160, 194, 2, textColor, 1.0f, 1.0f);
-      func_801186D0(text, entryStatFormat, entryStats[menuEntries[menuSelection].statsIndex][1]);
+      sprintf(text, entryStatFormat, entryStats[menuEntries[menuSelection].statsIndex][1]);
       func_80221CE8(menuFont, text, 207, 188, 2, textColor, 1.0f, 1.0f);
-      func_801186D0(text, entryStatFormat, entryStats[menuEntries[menuSelection].statsIndex][0]);
+      sprintf(text, entryStatFormat, entryStats[menuEntries[menuSelection].statsIndex][0]);
       func_80221CE8(menuFont, text, 220, 210, 2, textColor, 1.0f, 1.0f);
     }
   } else if (menuSelection == 19) {
     func_80221CE8(menuFont, menuExitLabels[menuLanguage], 160, 194, 2, textColor, 1.0f, 1.0f);
   }
-  func_801186D0(text, statValueFormat, statValue);
+  sprintf(text, statValueFormat, statValue);
   func_80221CE8(menuFont, text, 233, 188, 0, textColor, 1.0f, 1.0f);
   func_80221CE8(menuFont, statSuffix, 246, 210, 0, textColor, 1.0f, 1.0f);
   entry = 0;

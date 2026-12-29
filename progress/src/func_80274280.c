@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x38]; f32 height; u8 size; u8 pad3D[0x2F]; } TypeInfo;
 void transformVector(f32, f32, f32, Vec3 *, f32 *);
 void func_802403D4(Vec3 *, Vec3 *, f32);
 extern TypeInfo gWeaponInfo[];
-extern s32 D_800311F0;
+extern s32 gTraceActive;
 extern s32 D_8006A588;
 extern Cam *gBody;
 extern Obj *gActor;
@@ -30,12 +30,12 @@ void func_80274280(void)
     zero = r_1;
     r_2 = gWeaponInfo[gActor->type].size;
     transformVector(zero, zero, r_2, &b, gBody->mtx);
-    D_800311F0 = 1;
+    gTraceActive = 1;
     b.x += a.x;
     b.y += a.y;
     b.z += a.z;
     func_802403D4(&a, &b, r_2);
-    D_800311F0 = 0;
+    gTraceActive = 0;
     if (D_8006A588 == 1)
       gActor->flags |= 0x04000000;
   }

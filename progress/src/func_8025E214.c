@@ -21,7 +21,7 @@ typedef struct {
     u8 language;
 } MenuState;
 
-extern s32 func_801186D0(char *, const char *, ...);
+extern s32 sprintf(char *, const char *, ...);
 extern void func_8011BFB0(char *, const char *);
 extern void func_8021F8CC(f32, f32, f32, f32, f32, f32,
                          s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -81,18 +81,18 @@ void func_8025E214(void) {
         switch (D_80074C40 / 180) {
         case 0:
             if (D_80030630[D_80074C36].count != -1) {
-                func_801186D0(text, D_20B078, D_80030630[D_80074C36].names[menuLanguage], D_80030630[D_80074C36].count);
+                sprintf(text, D_20B078, D_80030630[D_80074C36].names[menuLanguage], D_80030630[D_80074C36].count);
 } else if (D_80030630[D_80074C36].id == 7) { if (D_80074C32 == 2) { func_8011BFB0(text, D_80030BD4[menuLanguage]); } else { func_8011BFB0(text, D_80030630[D_80074C36].names[menuLanguage]); } } else { func_8011BFB0(text, D_80030630[D_80074C36].names[menuLanguage]); }
             textY = 205;
             break;
         case 1:
             switch (D_80030630[D_80074C36].detailType) {
             case 0:
-                func_801186D0(text, D_20B210, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), D_80030BEC[D_8007DB78.language], func_802DB2C4(gActionButtonMap.values[6]), D_80030C04[D_8007DB78.language]);
+                sprintf(text, D_20B210, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), D_80030BEC[D_8007DB78.language], func_802DB2C4(gActionButtonMap.values[6]), D_80030C04[D_8007DB78.language]);
                 textY = 200;
                 break;
             case 1:
-                func_801186D0(text, D_20B280, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), func_802DB2C4(gActionButtonMap.values[6]), D_80030C1C[menuLanguage]);
+                sprintf(text, D_20B280, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), func_802DB2C4(gActionButtonMap.values[6]), D_80030C1C[menuLanguage]);
                 textY = 205;
                 break;
             }

@@ -25,7 +25,7 @@ extern void func_8011365C(void *, void *);
 extern void func_8011393C(f32 *, s16 *, f32, f32, f32, f32, f32);
 extern void func_80113B7C(void *, f32, f32, f32);
 extern void receiveMessage(void *, s32, s32);
-extern s32 func_801186D0(char *, const char *, ...);
+extern s32 sprintf(char *, const char *, ...);
 extern void *func_8021D4C0(void);
 extern void func_8021D4DC(void);
 extern void func_8021D53C(void);
@@ -142,18 +142,18 @@ void func_8021D5A0(void)
             if (D_800753E4 == 2 || D_800753E4 == 5 || D_800753E4 == 4) {
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
-                func_801186D0(debug.position, D_200000,
+                sprintf(debug.position, D_200000,
                              (s32)gView->x, (s32)gView->y, (s32)gView->z,
                              time, rate, D_8002D2B4, D_80052774);
             } else {
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
-                func_801186D0(debug.position, D_200000,
+                sprintf(debug.position, D_200000,
                              (s32)gCamera.pos.x, (s32)gCamera.pos.y, (s32)gCamera.pos.z,
                              time, rate, gCamera.mode, D_80052774);
             }
             if (D_8002C270 != 0) {
-                func_801186D0(debug.position, D_20002C, debug.position);
+                sprintf(debug.position, D_20002C, debug.position);
             }
             func_802214F8(&D_1007A0, debug.position, 0x14, 0xFF, 0xFF, 0xFF, 0xFF);
         }
@@ -163,7 +163,7 @@ void func_8021D5A0(void)
         }
         if (D_8002C0F0 & 0x10) {
             func_8010798C(&debug.stats);
-            func_801186D0(debug.timing, D_200038, debug.stats.values[2], debug.stats.values[1]);
+            sprintf(debug.timing, D_200038, debug.stats.values[2], debug.stats.values[1]);
             func_802213DC(&D_1007A0, debug.timing, 0x14, 0xB4, 0xFF, 0xFF, 0xFF, 0xFF);
         }
         if (D_8002C1BD != 0) {

@@ -46,7 +46,7 @@ void func_802D9400(MenuOwner *);
 void func_8022954C(MenuOwner *);
 s32 func_80229AAC(MenuList *);
 MenuItem *func_80229AD8(MenuList *, s32);
-s32 func_801186D0(s32, const char *, ...);
+s32 sprintf(s32, const char *, ...);
 
 void func_802D9924(MenuOwner *owner) {
     s32 selection;
@@ -140,9 +140,9 @@ void func_802D9924(MenuOwner *owner) {
                 break;
             }
             if (D_8007DC30.rows[selection].used) {
-                func_801186D0(item->text[D_8007DB78.language], D_2D6E08, selection + 1, D_8007DC30.rows[selection].name);
+                sprintf(item->text[D_8007DB78.language], D_2D6E08, selection + 1, D_8007DC30.rows[selection].name);
             } else {
-                func_801186D0(item->text[D_8007DB78.language], D_2D6E10, selection + 1, D_8007DC30.rows[selection].name,
+                sprintf(item->text[D_8007DB78.language], D_2D6E10, selection + 1, D_8007DC30.rows[selection].name,
                               D_8007DC30.rows[selection].count, D_8007DC30.rows[selection].count == 1 ? D_2D6E24 : D_2D6E28);
             }
             item = item->next;

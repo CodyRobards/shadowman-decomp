@@ -18,7 +18,7 @@ void transformVector(f32, f32, f32, V3_80290098 *, f32 *);
 void func_8023B094(void *);
 void turn_body_yaw(f32);
 void func_802737DC(void);
-void func_80276EC0(f32, f32, f32, s32);
+void move_actor(f32, f32, f32, s32);
 
 void func_80290098(f32 arg0) {
     V3_80290098 out;
@@ -26,7 +26,7 @@ void func_80290098(f32 arg0) {
 
     func_8023B094(gBody);
     transformVector(zero, zero, arg0, &out, gBody->mtx);
-    func_80276EC0(out.x, gBody->pos.y, out.z, 0x60);
+    move_actor(out.x, gBody->pos.y, out.z, 0x60);
     if (gActor->unk39 != 0) {
         gBody->pos.x = zero;
         gBody->pos.y = zero;

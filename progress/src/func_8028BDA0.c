@@ -22,7 +22,7 @@ typedef struct {
 void transformVector(f32, f32, f32, VecBDA0 *, f32 *);
 s32 traceLineOfSight(VecBDA0 *, VecBDA0 *, f32, s32);
 extern InfoBDA0 gWeaponInfo[];
-extern s32 D_800311F0;
+extern s32 gTraceActive;
 extern ObjBDA0 *gBody;
 extern s32 D_8006A588;
 extern StateBDA0 *gActor;
@@ -42,9 +42,9 @@ void func_8028BDA0(void) {
         end.x += start.x;
         end.y += start.y;
         end.z += start.z;
-        D_800311F0 = 1;
+        gTraceActive = 1;
         traceLineOfSight(&start, &end, radius, 3);
-        D_800311F0 = 0;
+        gTraceActive = 0;
         if (D_8006A588 == 1 || (gActor->flags & 8)) {
             gBody->pos = D_8007B220;
         }

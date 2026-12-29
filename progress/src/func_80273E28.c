@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0xC]; Vec vel; u8 pad18[0x1C]; u8 unk34[4]; } Camera;
 typedef struct { u8 pad0[0x1C]; Vec unk1C; } Out;
 extern void transformVector(f32, f32, f32, Vec *, void *);
 extern void func_80273C5C(void);
-extern void func_80276EC0(f32, f32, f32, s16);
+extern void move_actor(f32, f32, f32, s16);
 extern s32 D_80052770[];
 extern Camera *gBody;
 extern Out *D_8007AFDC;
@@ -50,7 +50,7 @@ void func_80273E28(void) {
         gBody->vel.y = y;
         gBody->vel.z = z;
         if (!(gActor->unk44 & 0x100000)) {
-            func_80276EC0(sumX, sumY, sumZ, gActor->unk10C->unk1C);
+            move_actor(sumX, sumY, sumZ, gActor->unk10C->unk1C);
         } else {
             D_8007AFDC->unk1C.x = sumX;
             D_8007AFDC->unk1C.y = sumY;
