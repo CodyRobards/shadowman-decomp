@@ -24,7 +24,7 @@ extern struct
   u8 *f8C;
   u8 *f90;
 } D_8006A510;
-s32 func_802403D4(Vec3 *, Vec3 *, f32);
+s32 trace_collision(Vec3 *, Vec3 *, f32);
 inline static Ent *inline_fn(u8 arg0)
 {
   return &gWeaponInfo[arg0];
@@ -37,7 +37,7 @@ s32 func_8027EC00(void)
   Vec3 *p = (Vec3 *) (gBody + 0x24);
   a = *p; a.y += gWeaponInfo[gActor[0x40]].f38;
   b.x = a.x; b.y = (*((f32 *) (gBody + 0x28))) - (*((f32 *) 0x214858)); b.z = a.z;
-  func_802403D4(&a, &b, 1.0f);
+  trace_collision(&a, &b, 1.0f);
   if (D_8006A510.f78)
   {
     f32 t;

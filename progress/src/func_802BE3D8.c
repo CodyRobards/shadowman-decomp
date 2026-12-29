@@ -61,7 +61,7 @@ M2C_UNK func_802BE2D0();                            /* extern */
 M2C_UNK func_802C1DA0();                            /* extern */
 M2C_UNK func_802C2654();                            /* extern */
 M2C_UNK func_802C296C();                            /* extern */
-M2C_UNK func_802C8DBC();                            /* extern */
+M2C_UNK place_player_at_actor();                            /* extern */
 M2C_UNK func_802CC1F0();                            /* extern */
 M2C_UNK func_802D0B28(s32, s8, M2C_UNK);            /* extern */
 M2C_UNK func_802D2180(M2C_UNK *);                   /* extern */
@@ -151,7 +151,7 @@ extern s32 D_8007BE44;
 extern M2C_UNK D_8007BE50;
 extern s32 D_8007BE5C;
 extern M2C_UNK D_8007BE64;
-extern void *D_8007BE7C;
+extern void *gApproachActor;
 extern s32 D_8007BE80;
 extern M2C_UNK D_8007BEA8;
 extern u8 D_8007DB98;
@@ -478,17 +478,17 @@ block_19:
             func_802BAF28();
             func_802BD70C();
             if (D_80075534 & 0x400) {
-                if (D_8007BE7C != NULL) {
-                    temp_v0_2 = (((Rec_func_802BE3D8_D_8007BE7C *) D_8007BE7C)->m88);
+                if (gApproachActor != NULL) {
+                    temp_v0_2 = (((Rec_func_802BE3D8_D_8007BE7C *) gApproachActor)->m88);
                     if (temp_v0_2 != NULL) {
                         temp_a1 = M2C_FIELD((((Rec_func_802BE3D8_temp_v0_2 *) temp_v0_2)->mC), M2C_UNK (**)(void *, M2C_UNK), 0x24);
                         D_8007BE5C = 3;
                         if (temp_a1 != NULL) {
-                            ((void (*)(void *))temp_a1)((((Rec_func_802BE3D8_D_8007BE7C *) D_8007BE7C)->m88));
+                            ((void (*)(void *))temp_a1)((((Rec_func_802BE3D8_D_8007BE7C *) gApproachActor)->m88));
                         }
                     }
                 }
-                func_802C8DBC();
+                place_player_at_actor();
                 if (gCameraMotion.active != 0) {
                     for (var_s1 = 0; var_s1 < 0xF; var_s1++) {
                         if ((((Rec_func_802BE3D8_var_s0_2 *)&gContacts)[var_s1].m0 != 0) && (((Rec_func_802BE3D8_var_s0_2 *)&gContacts)[var_s1].m16 != 0)) {

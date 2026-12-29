@@ -52,7 +52,7 @@ extern P_73A60 *gBody;
 extern G_73A60 *gActor;
 extern E_73A60 gWeaponInfo[];
 extern H_73A60 D_8006A510;
-extern void func_802403D4(V3_73A60 *, V3_73A60 *, f32);
+extern void trace_collision(V3_73A60 *, V3_73A60 *, f32);
 inline static f32 inline_fn()
 {
   return D_8006A510.y;
@@ -67,7 +67,7 @@ void func_8028F624(V3_73A60 pos)
   end.x = start.x;
   end.y = pos.y - (*((f32 *) 0x2155F4));
   end.z = start.z;
-  func_802403D4(&start, &end, 1.0f);
+  trace_collision(&start, &end, 1.0f);
   if (D_8006A510.hit != 0)
   {
     f32 v;

@@ -34,7 +34,7 @@ void func_8010BD70(Actor *, s32);
 u8 func_8010C35C(Actor *);
 u8 func_8010BE98(Actor *, s32);
 void func_8010B470(f32);
-f32 func_802403D4(Vec3 *, Vec3 *, f32);
+f32 trace_collision(Vec3 *, Vec3 *, f32);
 s16 func_8010D490(Vec3 *, s32, s32);
 s16 func_8010D28C(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
@@ -151,8 +151,8 @@ s32 __repair_phase_t;
                 b2.x += a->vx * k0;
                 b2.y += a->vy * k0 + k1;
                 b2.z += a->vz * k0;
-                r1 = func_802403D4(&gCamera.pos, &b1, k2);
-                r2 = func_802403D4(&gCamera.pos, &b2, k2);
+                r1 = trace_collision(&gCamera.pos, &b1, k2);
+                r2 = trace_collision(&gCamera.pos, &b2, k2);
                 if (r2 == 0.0f) r2 = ((volatile DistancePage *)0x100000)->distance;
                 if (r1 == 0.0f) r1 = ((volatile DistancePage *)0x100000)->distance;
                 if (r2 < r1) {
@@ -228,7 +228,7 @@ s32 __repair_phase_t;
             g2.x = g1.x + gBody->v0 * k2;
             g2.y = g1.y + gBody->v1 * k2;
             g2.z = g1.z + gBody->v2 * k2;
-            if (func_802403D4(&g1, &g2, 30.0f) != 0.0f) s->flag = 1;
+            if (trace_collision(&g1, &g2, 30.0f) != 0.0f) s->flag = 1;
             break;
         }
         case 10:

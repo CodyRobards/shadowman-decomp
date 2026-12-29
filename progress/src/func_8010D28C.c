@@ -12,7 +12,7 @@ typedef struct
   f32 z;
   u8 pad[0x24];
 } NearObj;
-f32 func_802403D4(void *, NVec *, f32);
+f32 trace_collision(void *, NVec *, f32);
 extern NearObj *D_80036944;
 extern u8 D_8007558C[];
 s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
@@ -53,9 +53,9 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
           dst.x = cur.x;
           dst.z = cur.z;
           dst.y = cur.y + (50.0f);
-          if (func_802403D4(D_8007558C, &dst, radius) != 0.0f)
+          if (trace_collision(D_8007558C, &dst, radius) != 0.0f)
           {
-            if (func_802403D4(&src, &dst, radius) != 0.0f)
+            if (trace_collision(&src, &dst, radius) != 0.0f)
             {
  do { best = dist; } while (0);
               result = *p;

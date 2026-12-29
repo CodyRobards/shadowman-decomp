@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_802401D0();                            /* extern */
 extern s32 D_8006A5B4;
 
-void func_802403D4(void) {
+void trace_collision(void) {
     D_8006A5B4 = 3;
     func_802401D0();
 }

@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x24]; Vec3 pos; f32 unk30; f32 mtx[9]; } Cam;
 typedef struct { u8 pad[0x40]; u8 type; u8 pad41[3]; s32 flags; } Obj;
 typedef struct { u8 pad[0x38]; f32 height; u8 size; u8 pad3D[0x2F]; } TypeInfo;
 void transformVector(f32, f32, f32, Vec3 *, f32 *);
-void func_802403D4(Vec3 *, Vec3 *, f32);
+void trace_collision(Vec3 *, Vec3 *, f32);
 extern TypeInfo gWeaponInfo[];
 extern s32 gTraceActive;
 extern s32 gTraceResult;
@@ -34,7 +34,7 @@ void func_80274280(void)
     b.x += a.x;
     b.y += a.y;
     b.z += a.z;
-    func_802403D4(&a, &b, r_2);
+    trace_collision(&a, &b, r_2);
     gTraceActive = 0;
     if (gTraceResult == 1)
       gActor->flags |= 0x04000000;

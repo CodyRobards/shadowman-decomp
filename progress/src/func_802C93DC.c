@@ -1,4 +1,4 @@
-extern char D_8007BD94[];
+extern char gApproachDist[];
 typedef struct 
 {
   f32 x;
@@ -30,7 +30,7 @@ extern Obj93 gCamera;
 extern s32 D_8007558C;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
-extern void *D_8007BE7C;
+extern void *gApproachActor;
 inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])
 {
   out->x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
@@ -44,7 +44,7 @@ void func_802C93DC(void)
   Vec3 t;
   f32 r;
   u8 *s3;
-  s3 = *((u8 **) ((*((u8 **) (((u8 *) D_8007BE7C) + 0x88))) + 0xC));
+  s3 = *((u8 **) ((*((u8 **) (((u8 *) gApproachActor) + 0x88))) + 0xC));
   v.x = 0.0f;
   v.y = *((f32 *) 0x2185A8);
   v.z = *((f32 *) 0x2185AC);
@@ -71,13 +71,13 @@ void func_802C93DC(void)
     f32 d;
     if (D_8007BE30 == -1)
     {
-      d = *(f32 *)((s8 *)&D_8007BD94) + gFrameDelta * *(f32 *)0x2185B8;
-      *(f32 *)((s8 *)&D_8007BD94) = d;
+      d = *(f32 *)((s8 *)&gApproachDist) + gFrameDelta * *(f32 *)0x2185B8;
+      *(f32 *)((s8 *)&gApproachDist) = d;
     }
     else
     {
-      d = *(f32 *)((s8 *)&D_8007BD94) - gFrameDelta * *(f32 *)0x2185BC;
-      *(f32 *)((s8 *)&D_8007BD94) = d;
+      d = *(f32 *)((s8 *)&gApproachDist) - gFrameDelta * *(f32 *)0x2185BC;
+      *(f32 *)((s8 *)&gApproachDist) = d;
     }
   }
   if (gInputPressed & 0x80)

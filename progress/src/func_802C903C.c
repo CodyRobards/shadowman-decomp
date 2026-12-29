@@ -16,7 +16,7 @@ extern s32 gCameraMotion;
 extern s32 gCamera;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
-extern void *D_8007BE7C;
+extern void *gApproachActor;
 extern f32 gFrameDelta;
 typedef struct 
 {
@@ -49,7 +49,7 @@ void func_802C903C(void)
   s32 *temp_1;
   s32 *temp_2;
   s8 *temp2;
-  temp_s3 = *((s32 **) (((s8 *) (*((s32 **) (((s8 *) D_8007BE7C) + 0x88)))) + 0xC));
+  temp_s3 = *((s32 **) (((s8 *) (*((s32 **) (((s8 *) gApproachActor) + 0x88)))) + 0xC));
   sp18.v[0] = 0.0f;
   sp18.v[1] = *((f32 *) 0x218590);
   sp18.v[2] = *((f32 *) 0x218594);

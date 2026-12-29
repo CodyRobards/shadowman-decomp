@@ -25,16 +25,24 @@ extern Mode_BD98 gActorSlots;
 extern Trace_BD98 D_8006A510;
 extern Anim_BD98 gCameraMotion;
 extern Actor_BD98 gCamera;
-extern f32 D_8007BD94;
+extern f32 gApproachDist;
 extern Vec3_BD98 D_8007BE08;
 extern s32 D_8007BE30;
-extern Actor_BD98 *D_8007BE7C;
+extern Actor_BD98 *gApproachActor;
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_802403D4(Vec3_BD98 *, Vec3_BD98 *, f32);
-void func_802C8DBC(void);
+void trace_collision(Vec3_BD98 *, Vec3_BD98 *, f32);
+void place_player_at_actor(void);
 double sqrt(double);
 #define SQ(x) ((x) * (x))
 
+/**
+ * Brings the player up to a touchable actor: it freezes the player's motion, starts the approach
+ * motion, aims the player's heading along the actor's, then teleports the player to gApproachDist from
+ * the actor and rejects the placement when the jump is too large, when the path crosses world
+ * geometry, or when a probe above the new position misses the actor's model. A rejected placement
+ * restores the saved position and motion and starts motion 0x12; a kept one leaves gApproachActor
+ * pointing at the actor.
+ */
 void try_player_approach(void)
 {
     Vec3_BD98 oldPos;
@@ -45,7 +53,7 @@ void try_player_approach(void)
     SlotList_BD98 *list;
     s32 i;
     f32 dist;
-    f32 moved;
+    f32 movedSq;
     f32 angle;
     f32 yaw;
 
@@ -92,31 +100,31 @@ void try_player_approach(void)
                 D_8007BE30 = 1;
                 player->yaw = actor->yaw;
             }
-            D_8007BD94 = dist;
-            D_8007BE7C = actor;
+            gApproachDist = dist;
+            gApproachActor = actor;
             oldPos = player->position;
-            func_802C8DBC();
+            place_player_at_actor();
             D_8007BE08.x = player->position.x - oldPos.x;
             D_8007BE08.y = player->position.y - oldPos.y;
             D_8007BE08.z = player->position.z - oldPos.z;
-            moved = SQ(D_8007BE08.x) + SQ(D_8007BE08.z);
-            if (moved > 10000.0f) {
-                D_8007BD94 = -dist;
-                D_8007BE7C = actor;
-                func_802C8DBC();
+            movedSq = SQ(D_8007BE08.x) + SQ(D_8007BE08.z);
+            if (movedSq > 10000.0f) {
+                gApproachDist = -dist;
+                gApproachActor = actor;
+                place_player_at_actor();
                 D_8007BE08.x = player->position.x - oldPos.x;
                 D_8007BE08.y = player->position.y - oldPos.y;
                 D_8007BE08.z = player->position.z - oldPos.z;
-                if (moved < SQ(D_8007BE08.x) + SQ(D_8007BE08.z)) {
-                    D_8007BD94 = dist;
-                    D_8007BE7C = actor;
-                    func_802C8DBC();
+                if (movedSq < SQ(D_8007BE08.x) + SQ(D_8007BE08.z)) {
+                    gApproachDist = dist;
+                    gApproachActor = actor;
+                    place_player_at_actor();
                     D_8007BE08.x = player->position.x - oldPos.x;
                     D_8007BE08.y = player->position.y - oldPos.y;
                     D_8007BE08.z = player->position.z - oldPos.z;
                 }
                 if (SQ(D_8007BE08.x) + SQ(D_8007BE08.z) > 250000.0f) {
-                    D_8007BE7C = NULL;
+                    gApproachActor = NULL;
                     start_motion(player, &gCameraMotion, 0x12, 0xA, 0x19, 2);
                     gCameraMotion.unk22 = 0x4A;
                     player->position = oldPos;
@@ -124,9 +132,9 @@ void try_player_approach(void)
                     return;
                 }
             }
-            func_802403D4(&oldPos, &gCamera.position, 1.0f);
+            trace_collision(&oldPos, &gCamera.position, 1.0f);
             if (D_8006A510.hit) {
-                D_8007BE7C = NULL;
+                gApproachActor = NULL;
                 start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x19, 2);
                 gCameraMotion.unk22 = 0x4A;
                 gCamera.position = oldPos;
@@ -134,9 +142,9 @@ void try_player_approach(void)
             }
             testPos = gCamera.position;
 { f32 y = testPos.y + 127.0f; testPos.x += 2.0f; testPos.z += 2.0f; testPos.y = y + 150.0f; }
-            func_802403D4(&gCamera.position, &testPos, 5.0f);
-            if (!D_8006A510.hit || D_8006A510.model != D_8007BE7C->model) {
-                D_8007BE7C = NULL;
+            trace_collision(&gCamera.position, &testPos, 5.0f);
+            if (!D_8006A510.hit || D_8006A510.model != gApproachActor->model) {
+                gApproachActor = NULL;
                 start_motion(player, &gCameraMotion, 0x12, 0xA, 0x19, 2);
                 gCameraMotion.unk22 = 0x4A;
                 gCamera.position = oldPos;

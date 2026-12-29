@@ -15,7 +15,7 @@ typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x10]; s32 unk8C; void *unk9
 typedef struct { u8 pad0[0xB0]; s32 unkB0; u8 padB4[0x12]; s16 unkC6; } A_BAEC;
 typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0xC]; s32 unk18; } B_BAEC;
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_802403D4(Vec3_BAEC *, Vec3_BAEC *, f32);
+void trace_collision(Vec3_BAEC *, Vec3_BAEC *, f32);
 f32 func_802C880C(void *);
 extern A_BAEC gContacts;
 extern B_BAEC gActorSlots;
@@ -44,7 +44,7 @@ void func_802BBAEC(void) {
         v.z += *(f32 *)0x217FE8;
         k = *(f32 *)0x217FE8;
         v.x += k;
-        func_802403D4(&rec->pos, &v, k);
+        trace_collision(&rec->pos, &v, k);
         if (D_8006A510.unk78 == 0) {
             src = &v;
             ky = *(f32 *)0x217FEC;
@@ -63,7 +63,7 @@ void func_802BBAEC(void) {
             v.y += ky;
             rec->unk10 = x;
             D_8006A5B4 = 3;
-            func_802403D4(&v, &out, k);
+            trace_collision(&v, &out, k);
             gActiveModel = D_8006A510.unk8C;
             if (D_8006A510.unk90 != 0 && D_8006A510.unk78 != 0) {
                 f = func_802C880C(D_8006A510.unk90);

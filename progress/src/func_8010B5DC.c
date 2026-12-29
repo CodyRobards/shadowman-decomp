@@ -4,7 +4,7 @@ extern Ent gWeaponInfo[];
 extern u8 *gBody;
 extern u8 *gActor;
 extern struct { u8 p[0x78]; s32 f78; f32 f7C; f32 f80; f32 f84; u8 p2[4]; u8 *f8C; u8 *f90; } D_8006A510;
-s32 func_802403D4(Vec3 *, Vec3 *, f32);
+s32 trace_collision(Vec3 *, Vec3 *, f32);
 s32 func_8010B74C(void);
 s32 func_8010B5DC(void) {
  Vec3 a,b;
@@ -15,7 +15,7 @@ s32 func_8010B5DC(void) {
  b.y=*(f32 *)(gBody+0x28)-*(f32 *)0x101F58;
  b.z=a.z;
  *(f32 *)(gBody+0x10)-=*(f32 *)0x101F5C;
- func_802403D4(&a,&b,1.0f);
+ trace_collision(&a,&b,1.0f);
  if(D_8006A510.f78) {
   *(s32 *)(gActor+0xDC)=*(s32 *)(D_8006A510.f8C+0x1C)+*(u16 *)(D_8006A510.f90+8)*0x10;
   *(f32 *)(gActor+0xD8)=D_8006A510.f84;

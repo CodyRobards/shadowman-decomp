@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 
-f32 func_802403D4(f32 *, f32 *, f32);           /* extern */
+f32 trace_collision(f32 *, f32 *, f32);           /* extern */
 s32 func_802727A0();
 s32 func_80273800();
 s32 func_802776D8();
@@ -61,7 +61,7 @@ char *__repair_addr;
                         __repair_addr = (char *)(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078));
                         sp20[1] = M2C_FIELD(p8006A4FC, f32 *, 0x28) + M2C_FIELD(__repair_addr, f32 *, 0x30) + *(f32 *)0x213FEC;
                         sp20[2] = M2C_FIELD(p8006A4FC, f32 *, 0x2C);
-                        temp_fv0_3 = func_802403D4(sp10, sp20, 1.0f);
+                        temp_fv0_3 = trace_collision(sp10, sp20, 1.0f);
                         D_8007B0A4 = temp_fv0_3;
                         if (temp_fv0_3 == 0.0f) {
                             M2C_FIELD(gActor, f32 *, 0x70) = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x24);

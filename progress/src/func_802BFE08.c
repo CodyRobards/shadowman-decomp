@@ -72,7 +72,7 @@ extern Vec D_8007BDA8, D_8007BDB8;
 extern IVec gAimTargets, gExternalMotion, D_8007BEB8;
 extern s32 D_8007BDF4;
 extern u8 D_8007BDF8;
-extern s32 D_8007BE2C, D_8007BE7C;
+extern s32 D_8007BE2C, gApproachActor;
 extern struct { s32 x, y; } D_8007BE98;
 extern Save gEffectState;
 extern u8 D_8007DB79, gGameMode, D_8007DC05;
@@ -233,7 +233,7 @@ void func_802BFE08(void)
     D_8007BEB8.x = 0;
     D_8007BEB8.y = 0;
     D_8007BEB8.z = 0;
-    D_8007BE7C = 0;
+    gApproachActor = 0;
     D_8007BDF4 = 0;
     gCamera.m78 = (gCamera.m78 & 0xFFF8) | 2;
     D_80075510->m8 = &gCamera;

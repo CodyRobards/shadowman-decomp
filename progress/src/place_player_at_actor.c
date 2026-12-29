@@ -7,9 +7,9 @@ typedef struct { u8 pad0[0x18]; Vec3 rot; Vec3 pos; u8 pad30[4]; Mat33 mtx; u8 p
 typedef struct { u8 pad0[0x10]; s32 unk10; u8 pad14[4]; Vec3 rot; Vec3 pos; } Camera;
 typedef struct { u8 pad0[0x48]; Vec3 pos; } View;
 typedef struct { f32 unk0; f32 dist; } CamDist;
-extern f32 D_8007BD94;
+extern f32 gApproachDist;
 extern s32 D_80044E90;
-extern Actor *D_8007BE7C;
+extern Actor *gApproachActor;
 extern s32 D_24D44C;
 extern f32 gFrameDelta;
 extern Camera gCamera;
@@ -24,30 +24,30 @@ static inline void mulVec(Vec3 *o, Mat33 *m, Vec3 *v) {
 }
 static inline void setVec(Vec3 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline Vec3 makeVec(f32 x, f32 y, f32 z) { Vec3 r; r.x = x; r.y = y; r.z = z; return r; }
-void func_802C8DBC(void) {
+void place_player_at_actor(void) {
     Vec3 out;
-    Vec3 dir = { 0.0f, 0.0f, D_8007BD94 };
+    Vec3 dir = { 0.0f, 0.0f, gApproachDist };
     Vec3 rot;
     Mtx34 mtx;
     Anim *anim;
     D_80044E90 = 1;
-    anim = D_8007BE7C->track->anim;
+    anim = gApproachActor->track->anim;
     if (anim->kind == &D_24D44C) {
         D_8007BED0 += anim->move.y * gFrameDelta;
         gCamera.rot.y += anim->move.y * gFrameDelta;
-        rot = D_8007BE7C->rot;
+        rot = gApproachActor->rot;
         rot.x += anim->move.x * gFrameDelta;
         rot.y += anim->move.y * gFrameDelta;
         rot.z += anim->move.z * gFrameDelta;
         func_80239C38(&rot, &mtx.r);
-        dir.z = D_8007BD94;
+        dir.z = gApproachDist;
         mulVec(&out, &mtx.r, &dir);
     } else {
-        mulVec(&out, &D_8007BE7C->mtx, &dir);
+        mulVec(&out, &gApproachActor->mtx, &dir);
     }
-    D_800453D8.pos.x = gCamera.pos.x = D_8007BE7C->pos.x + out.x;
-    D_800453D8.pos.y = gCamera.pos.y = D_8007BE7C->pos.y + out.y - D_800458C0;
+    D_800453D8.pos.x = gCamera.pos.x = gApproachActor->pos.x + out.x;
+    D_800453D8.pos.y = gCamera.pos.y = gApproachActor->pos.y + out.y - D_800458C0;
     gCamera.unk10 = 0;
-    D_800453D8.pos.z = gCamera.pos.z = D_8007BE7C->pos.z + out.z;
+    D_800453D8.pos.z = gCamera.pos.z = gApproachActor->pos.z + out.z;
 }
 
