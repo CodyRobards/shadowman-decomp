@@ -56,10 +56,10 @@ typedef struct
 } TrailTime;
 extern TrailTime gEffectState;
 f32 randomOffset(f32);
-f32 func_8025D960(TrailVec *);
-void func_8023FA1C(TrailVec *, TrailVec *, TrailQuat *);
-void func_8023F818(TrailQuat *, f32);
-void func_8023F58C(void *, void *, void *);
+f32 vec3_normalize(TrailVec *);
+void quat_from_vectors(TrailVec *, TrailVec *, TrailQuat *);
+void quat_limit_w(TrailQuat *, f32);
+void quat_rotate_vec(void *, void *, void *);
 void update_effect(TrailObject *);
 void func_802AAFC8(TrailObject *object)
 {
@@ -105,15 +105,15 @@ base->points[trail][i].z = base->points[trail][i-1].z + randomOffset(8.0f);
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
-    if (50.0f < func_8025D960(&delta))
+    if (50.0f < vec3_normalize(&delta))
     {
       if (object->arrived == 0)
       {
         direction = object->velocity;
-        func_8025D960(&direction);
-        func_8023FA1C(&direction, &delta, &rotation);
-        func_8023F818(&rotation, 0.97814f);
-        func_8023F58C(&rotation, &direction, &object->velocity);
+        vec3_normalize(&direction);
+        quat_from_vectors(&direction, &delta, &rotation);
+        quat_limit_w(&rotation, 0.97814f);
+        quat_rotate_vec(&rotation, &direction, &object->velocity);
         object->velocity.x *= 12.0f;
         object->velocity.y *= 12.0f;
         object->velocity.z *= 12.0f;
@@ -138,13 +138,13 @@ base->points[trail][i].z = base->points[trail][i-1].z + randomOffset(8.0f);
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
-    if (100.0f < func_8025D960(&delta))
+    if (100.0f < vec3_normalize(&delta))
     {
       direction = object->velocity;
-      func_8025D960(&direction);
-      func_8023FA1C(&direction, &delta, &rotation);
-      func_8023F818(&rotation, 0.97814f);
-      func_8023F58C(&rotation, &direction, &object->velocity);
+      vec3_normalize(&direction);
+      quat_from_vectors(&direction, &delta, &rotation);
+      quat_limit_w(&rotation, 0.97814f);
+      quat_rotate_vec(&rotation, &direction, &object->velocity);
       object->velocity.x *= 15.0f;
       object->velocity.y *= 15.0f;
       object->velocity.z *= 15.0f;

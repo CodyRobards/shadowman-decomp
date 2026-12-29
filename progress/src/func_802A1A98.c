@@ -1,5 +1,5 @@
 f32 func_8011B7E0(f32, f32);
-s32 func_8025D960();
+s32 vec3_normalize();
 s32 func_80296A04();
 void *spawn_particle();
 f32 sqrtf(f32);
@@ -23,7 +23,7 @@ void *func_802A1A98(s32 arg0, void *arg1, void *arg2, s32 arg3, f32 arg4, f32 ar
         *(f32 *)((s8 *)temp_v0 + 0x50) = temp_fv0;
         *(f32 *)((s8 *)temp_v0 + 0x54) = temp_fv0;
         *(f32 *)((s8 *)temp_v0 + 0x4C) = arg4;
-        func_8025D960(arg1);
+        vec3_normalize(arg1);
         temp_fa1 = *(f32 *)((s8 *)arg1 + 0);
         temp_fv0_2 = *(f32 *)((s8 *)arg1 + 8);
         temp_fs0 = *(f32 *)0x215F98;

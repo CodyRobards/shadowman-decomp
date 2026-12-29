@@ -68,7 +68,7 @@ f32 randomScaled(f32);
 void transformVector(f32, f32, f32, EventVec *, f32 (*)[3]);
 void start_motion(EventActor *, EventActor *, s32, s32, s32, s32);
 s32 func_80245684(EventState *);
-void func_8025D960(EventVec *);
+void vec3_normalize(EventVec *);
 s32 get_state_value(s32);
 void func_80268E6C(s32, s32);
 void func_8026E26C(s32);
@@ -182,7 +182,7 @@ s32 func_8024423C(EventState *event)
                     direction.y = (gCamera.origin.y + *(f32 *)0x2028C4) - position.y;
                     direction.z = gCamera.origin.z - position.z;
                     spread = *(f32 *)0x2028C8;
-                    func_8025D960(&direction);
+                    vec3_normalize(&direction);
                     for (i = 25; i >= 0; i--) {
                         s32 variant;
                         f32 speed;

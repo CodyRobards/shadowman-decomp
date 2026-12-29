@@ -1,9 +1,9 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_8023F58C(void *, void *, void *);
-s32 func_8023F818(void *, f32);
-s32 func_8023FA1C(void *, void *, void *);
-s32 func_8025D960(void *);
+s32 quat_rotate_vec(void *, void *, void *);
+s32 quat_limit_w(void *, f32);
+s32 quat_from_vectors(void *, void *, void *);
+s32 vec3_normalize(void *);
 s32 spawn_effect(s32, s32, s32, f32, f32, s32);
 s32 func_802A6448(void *);
 s32 func_802A6508(void *, s32);
@@ -48,10 +48,10 @@ void func_802B43A0(Rec *r) {
             sp38.y = gCamera.v24.y - r->v54.y;
             sp38.z = gCamera.v24.z - r->v54.z;
             sp48 = r->v6C;
-            func_8025D960(&sp48);
-            func_8023FA1C(&sp48, &sp38, &sp58);
-            func_8023F818(&sp58, 0.9992f);
-            func_8023F58C(&sp58, &sp48, &r->v6C);
+            vec3_normalize(&sp48);
+            quat_from_vectors(&sp48, &sp38, &sp58);
+            quat_limit_w(&sp58, 0.9992f);
+            quat_rotate_vec(&sp58, &sp48, &r->v6C);
             k = *(f32 *)(*(u8 **)0x217BD4 + 0x1C);
             r->v6C.x *= k;
             r->v6C.y *= k;

@@ -4,10 +4,10 @@ typedef struct { u8 pad[8]; Info *info; u8 pad2[0x14]; } Entry;
 typedef struct { u8 pad[0x50]; u8 flags; u8 pad51; s16 id; Vec3 pos; u8 pad60[0xC]; Vec3 vel; } Obj;
 extern f32 gCamera[];
 extern Entry D_2177EC[];
-void func_8025D960(Vec3 *a, f32 b);
-void func_8023FA1C(void *a, void *b, void *c);
-void func_8023F818(void *a, f32 b);
-void func_8023F58C(void *a, void *b, void *c);
+void vec3_normalize(Vec3 *a, f32 b);
+void quat_from_vectors(void *a, void *b, void *c);
+void quat_limit_w(void *a, f32 b);
+void quat_rotate_vec(void *a, void *b, void *c);
 
 void func_802A7D38(Obj *arg0, f32 arg1) {
     Vec3 d;
@@ -24,10 +24,10 @@ void func_802A7D38(Obj *arg0, f32 arg1) {
             do { vp = &v; } while (0); d.z = gz - pz;
         }
         *vp = arg0->vel;
-        func_8025D960(vp, arg1);
-        func_8023FA1C(vp, &d, out);
-        func_8023F818(out, arg1);
-        func_8023F58C(out, vp, &arg0->vel);
+        vec3_normalize(vp, arg1);
+        quat_from_vectors(vp, &d, out);
+        quat_limit_w(out, arg1);
+        quat_rotate_vec(out, vp, &arg0->vel);
         {
             arg0->vel.x = arg0->vel.x * *(f32 *)0x216314 * D_2177EC[arg0->id].info->f1C;
             arg0->vel.y = arg0->vel.y * *(f32 *)0x216314 * D_2177EC[arg0->id].info->f1C;

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 func_8011B7E0(f32, f32);                      /* extern */
-s32 func_8025D960();
+s32 vec3_normalize();
 void *spawn_particle();
 extern char D_80036C68[];
 
@@ -43,7 +43,7 @@ void *func_802A1CA4(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, f32 ar
         M2C_FIELD(temp_v0, f32 *, 0x54) = var_f20;
         M2C_FIELD(temp_v0, f32 *, 0x4C) = arg5;
         M2C_FIELD(temp_v0, f32 *, 0xC) = arg7;
-        func_8025D960(arg1);
+        vec3_normalize(arg1);
         temp_f14 = M2C_FIELD(arg1, f32 *, 0);
         temp_f0_2 = M2C_FIELD(arg1, f32 *, 8);
         temp_f20 = *(f32 *)0x215FA4;

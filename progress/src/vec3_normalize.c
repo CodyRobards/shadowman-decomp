@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8025D960(void *arg0) {
+f32 vec3_normalize(void *arg0) {
     f32 sp0[3];
     f32 temp_fv0;
     f32 temp_fv0_2;

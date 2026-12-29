@@ -18,7 +18,7 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-f32 func_8025D960(Vec3f *);
+f32 vec3_normalize(Vec3f *);
 s32 acquireObject(s32);
 void func_8029B6C4(Vec3f *, Vec3f *);
 extern Texture *loadedObject;
@@ -41,7 +41,7 @@ void func_80298AF4(Spark *arg0) {
     delta.y = arg0->target.y - arg0->pos.y;
     delta.z = arg0->target.z - arg0->pos.z;
     if (sqrtf(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z) >= 8.0f) {
-        func_8025D960(&delta);
+        vec3_normalize(&delta);
         arg0->vel.x = delta.x * 8.0f;
         arg0->vel.y = delta.y * 8.0f;
         arg0->vel.z = delta.z * 8.0f;

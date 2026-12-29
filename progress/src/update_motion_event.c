@@ -48,6 +48,13 @@ void *play_sound_at(void *, s32, s16);
 void stop_sound(void *);
 void func_8026E4CC(void *, s32);
 
+/**
+ * Runs one frame of a moving object's state machine: phase 0 takes the setup velocity (negated when
+ * the actor is reversed) and looks up its sound, phase 1 waits for a trigger, phases 2 and 4 ramp the
+ * speed up to and down from full over 300 steps, and phase 3 moves the actor at full speed. The
+ * actor's position is wrapped back into the 0..360 range on every axis, and the object's sounds are
+ * started or stopped as the phases change.
+ */
 void update_motion_event(MotionEvent *event)
 {
     MotionActor *actor = event->actor;

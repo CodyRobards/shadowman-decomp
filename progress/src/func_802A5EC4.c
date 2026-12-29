@@ -81,7 +81,7 @@ s8 *setMem(s8 *, s8, s32);
 f32 randomScaled(f32);
 void transform_vec3(void *, void *, void *);
 void transformVector(f32, f32, f32, void *, void *);
-void func_8025D960(void *);
+void vec3_normalize(void *);
 void play_effect_sound(void *, s32);
 s32 func_802A6650(SpawnDef *);
 static inline SpawnNode *popNode(void) {
@@ -140,7 +140,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     node->unk18 = 0;
     node->flags &= 0xFB;
     if (info->entries[node->index].flags & 1) {
-        func_8025D960(&node->dir);
+        vec3_normalize(&node->dir);
         scale = randomScaled(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
         node->dir.x *= scale;
         node->dir.y *= scale;

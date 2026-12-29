@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8023F58C(void *arg0, void *arg1, void *arg2) {
+void quat_rotate_vec(void *arg0, void *arg1, void *arg2) {
     f32 temp_fa0;
     f32 temp_fa0f;
     f32 temp_fa1;

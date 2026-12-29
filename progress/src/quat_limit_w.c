@@ -1,4 +1,4 @@
-void func_8023F818(f32 *p, f32 arg1) {
+void quat_limit_w(f32 *p, f32 arg1) {
     f32 s;
     if (p[0] < arg1) {
         s = (*(f32 *)0x2026B4 - arg1 * arg1) / (p[1] * p[1] + p[2] * p[2] + p[3] * p[3]);

@@ -17,7 +17,7 @@ typedef struct
   f32 m8;
   f32 mC;
 } Rec_func_8023FA1C_arg2;
-void func_8023FA1C(void *arg0, void *arg1, void *arg2)
+void quat_from_vectors(void *arg0, void *arg1, void *arg2)
 {
   f32 temp_f0;
   f32 temp_f10;

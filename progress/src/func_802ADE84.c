@@ -1,5 +1,5 @@
 f32 randomScaled(f32);
-s32 func_8025D960(f32 *);
+s32 vec3_normalize(f32 *);
 s32 func_8029B14C(void *, f32 *, f32, f32, s32);
 s32 func_8029FB2C(void *, f32, f32, s32, s32, s32);
 s32 update_effect(void *);
@@ -125,7 +125,7 @@ void func_802ADE84(void *arg0)
           sp28.x = ((Rec_func_802ADE84_temp_v0 *) temp_v0)->m24 - ((Rec_func_802ADE84_arg0 *) arg0)->m54;
           sp28.y = ((Rec_func_802ADE84_temp_v0 *) temp_v0)->m28 - ((Rec_func_802ADE84_arg0 *) arg0)->m58;
           sp28.z = ((Rec_func_802ADE84_temp_v0 *) temp_v0)->m2C - ((Rec_func_802ADE84_arg0 *) arg0)->m5C;
-          func_8025D960(&sp28.x);
+          vec3_normalize(&sp28.x);
           temp_f2 = *((f32 *) 0x2166D4);
           sp28.x *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
           sp28.y *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
