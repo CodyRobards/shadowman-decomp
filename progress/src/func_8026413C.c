@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80233F78(M2C_UNK *);                   /* extern */
-extern s32 D_80074E60;
+extern s32 gCameraShotTicks;
 extern M2C_UNK D_80074E68;
-extern s32 D_800751A8;
+extern s32 gCameraMode;
 extern s32 gAltViewActive;
 extern s32 D_800753E4;
 
 void func_8026413C(s32 arg0) {
-    D_800751A8 = arg0;
-    D_80074E60 = 0;
+    gCameraMode = arg0;
+    gCameraShotTicks = 0;
     func_80233F78(&D_80074E68);
     D_800753E4 = 7;
     gAltViewActive = 0;

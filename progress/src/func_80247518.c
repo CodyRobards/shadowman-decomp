@@ -2,7 +2,7 @@ extern int gActorSlots[];
 extern char gYawMatrix[];
 extern char D_80031C50[];
 extern int D_80072BFC;
-extern char *D_80075558;
+extern char *gCameraTargets;
 extern float D_80075584;
 extern int D_8007B0F8;
 extern char D_8002DC0C[];
@@ -25,7 +25,7 @@ void func_80247518(void) {
     if (gActorSlots[5] == 0xE) {
         i = 9;
 body:
-        p = (float *)((i << 6) + (int)D_80075558);
+        p = (float *)((i << 6) + (int)gCameraTargets);
         sp10[0] = p[0x24 / 4];
         sp10[1] = p[0x28 / 4];
         D_80072BFC = 1;

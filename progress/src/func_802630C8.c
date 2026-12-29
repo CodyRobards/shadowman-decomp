@@ -49,7 +49,7 @@ extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern CameraState *D_80075510;
 extern CameraSubject gCameraMotion;
-extern CameraObject *D_80075558;
+extern CameraObject *gCameraTargets;
 extern CameraPlayer gCamera;
 extern f32 D_80075580;
 extern f32 D_80075584;
@@ -136,7 +136,7 @@ void func_802630C8(Camera *arg0) {
     }
     if ((D_80044FB8 != 0) || (gCameraMotion.flags & 0x200) || (gCameraMotion.mode == 0x40)) {
         sp20 = gCamera.pos;
-        sp20.y = D_80075558->height;
+        sp20.y = gCameraTargets->height;
         D_80030D00->unk10 = 10.0f;
     } else {
         sp20 = gCamera.pos;

@@ -12174,7 +12174,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:930e23a7ddb1a1cab8f217e5618e42eeecc2bbecb4064a92bbf49fa44c00f24c"
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "Local repair operand_temporary improved score to 23159 from 23704 by isolating D_8007558C. Adding saved_arg0 did not change output. Full rewrite failed due omitted shared declarations/macros; discarded. Major issue remains target size 283 vs candidate 203 and prologue -0x68 vs -0x60.\npreserved arg0 in a local; score unchanged, 23159. Previous operand temporary change reached 23159 from 23704, still 203/283 insns.\nTarget opens with stack frame -0x68, saves s2 then assigns a0 to s2 in branch delay slot; target makes extensive direct calls/register/global accesses unlike the draft. Also raw address mismatch row 87 target 0x20DDF4 vs draft 0x20DE0C.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795543952.0869346,
@@ -64236,7 +64236,16 @@
   "score_after": 11274
  },
  {
-  "function": "func_80264180",
+  "function": "update_camera_clearance",
+  "text": "Compiled saved_best source once: score 13518 (53.2%), 259 vs 289 insns. Still unmatched. Diffs: frame is -0x50 vs target -0x60, so the saved-register and sdc1 slots sit 0x10 low (s0 at 0x30 vs 0x38; ra, s3 and s2 are missing or misplaced). Start there. Also missing: a `bnel` at the D_8002DBD8 check (row 21), and the rest is register/order from the control flow. Next step: add a 0x10 frame pad (`u8 pad[16]; if (0) pad[0]=0;`, see the shared frame-control note) and add the missing s3 live local for the loop counter, then recompile before touching registers.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795873885.4251797,
+  "score_before": 26535,
+  "score_after": 13518,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
+ },
+ {
+  "function": "updateCameraShot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The machine draft fails to compile: func.sn.i reports D_80052770 and D_80030C70 undeclared, and the draft has int/pointer casts from float. Size is 283 target vs 203 candidate, and the prologue is -0x68 vs -0x60. Next step: declare the globals (D_80052770 as s32 table, D_80030C70 as f32), fix the float-from-integer casts, then compile_and_diff against the saved best.",
   "by": "claude-haiku-low-8",
   "created_at": 1795873907.939571,
@@ -73535,6 +73544,15 @@
   "created_at": 1795959324.8732882,
   "score_before": 6951,
   "score_after": 6951
+ },
+ {
+  "function": "update_camera_clearance",
+  "text": "Stalled this session (haiku-low-9). Saved best 13518 (53.2%) still the best; my m2c-based reshaping (dropped unused locals, rewrote dot-product as 2 separate expressions) scored 14736, worse. Target: 0x60 frame, 289 insns; 7x D_8002DBD0 loads and the bnel guards need to be modelled in the first if-chain. Next step: restart from saved_best (13518), restructure the first if-chain to follow the target branch order, then fix the frame size. Do not re-try adding unused locals (GCC drops them).",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795959334.2097542,
+  "score_before": 13518,
+  "score_after": 13518,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
  },
  {
   "function": "func_80267600",
@@ -109257,6 +109275,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
  },
  {
+  "function": "update_camera_clearance",
+  "text": "Best is rev d4cd724565c77bdb41ce (score 670, 288 vs 289 insns, 7 diff rows). Remaining diff is the loop over the entry table: target keeps the entry base in $s0 (addiu $s0,$v1,0x108) and loads id at 0x1c($s0) and object at 0x24($s0); candidate uses base 0x12c via a C7ABC_Entry slot pointer, and the flag load/branch order differs. Tried: reading id/object directly at entry+0x1C / entry+0x24 via compile_patch (rev bb7f6db85e53457e658d): worse, 1390. Do not repeat. Next step: keep entry as the loop pointer with no slot variable, and try spelling the id check as a separate s32 read before the object read so the compiler keeps $s0 at 0x108.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620689.9053185,
+  "score_before": 670,
+  "score_after": 670,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
+ },
+ {
   "function": "set_active_model",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim is not left held at low effort. Saved best (6575) is a goto-heavy m2c draft with duplicate return nodes. Target is 309 insns, 0x30 frame saving s0-s5, reads D_8005E9EC/D_8005E9F0 and the D_8007BEF0 table (stride 0x28). Next step: write structured C from get_assembly, starting with the frame and the s0-s5 saves, and compile before adding control flow.",
   "by": "claude-haiku-low-38",
@@ -109283,7 +109310,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:3c93e43fcd40725ba922eeee47db5ff7ccbd992858bfb5f79ba9961d9b010c5f"
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the session stopped before any compile. The inherited candidate does not compile (undeclared symbols, goto blocks), so the first step is to fix declarations and compile once.",
   "by": "claude-haiku-low-38",
   "created_at": 1796620880.6992674,
@@ -109447,7 +109474,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:05d7957d5bca5e7a1522464558fd0b86523b7609349dd53af3252b759e33e7a9"
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "Compiled the saved candidate (rev c7834ac312b05e021853) once: 2765 (90.2%), unchanged. Remaining diff is control flow, not registers: target has an extra `jal func_801132A0` after the case-1 setup, plus three `lui $v0,0x8007` (D_80075568/D_80072C1C addressing) and `mul.s $f12,$f12,$f20` that the candidate lacks. Target has 283 insns vs ours 277. Next step: in case 1, add the missing func_801132A0 call result into the z term (the extra call looks like the second sin-like term on phase) and re-check row 1 before touching registers.",
   "by": "claude-haiku-low-38",
   "created_at": 1796621889.39284,
@@ -109594,7 +109621,7 @@
   "score_after": 2320
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "Not matched. Saved best is 2765 (rev c7834ac312b05e021853), unchanged on recompile. Tried one extra discarded call `func_801132A0(phase)` in case 1 (rev bf06407e541ee2d57ff8): 2785, worse; it produces the extra jal but misplaces the lui/addiu for D_80075568 and mov.s $f12 ordering. Remaining diff: target has three `lui $v0,0x8007`, `mul.s $f12,$f12,$f20` before the jal, `swc1 $f2,0x14($sp)`, and `lwc1 $f1,0x2c($s1)` from D_80075568. Next step: rebuild case 1 so `phase*scale` (or the mul by $f20) is computed into the call argument before loading base, and compare the stack slot for the swc1.",
   "by": "claude-haiku-low-38",
   "created_at": 1796622840.1285543,
@@ -111227,7 +111254,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5717b0654e85fe2982c7d13b02e3a92d9c1d0164b7a80cb3bfbe56974cd0684c"
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "Best remains 1985 (rev db94ebd5ad61a4392c8d); no improvement in 4 compiles. Tried making case 0/1 share a tail: sharing the whole tail scored 2510; hoisting desired.z/target copy after the switch with case 2/default jumping over it scored 5105. Both disturbed the switch layout and case-0 scheduling (missing jal func_801132A0 + swc1 f2,0x14(sp), then mul/lwc1). Target at 0x802642A8-0x8026438C shows each case separately computes z, mul.s f0=f21*f0, and loads base z, then both enter common 0x8026438C for the index/base loads, add.s f1=base_z+f0, and entry copy.\nShared case 0/1 tail (whole tail first, then only post-switch copy) to recover common target copy block.\nWhole shared tail scored 2510; post-switch copy scored 5105, both worse than 1985; case-0 call/store scheduling and switch branches regressed.",
   "by": "api-us.amazon.ergo-1.0-low-1",
   "created_at": 1796656040.0544813,
@@ -122651,6 +122678,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
  },
  {
+  "function": "update_camera_clearance",
+  "text": "510, 289/289 insns. Diffs: loop IV base (target table+0x108, loads +0x1c/+0x24; ours +0x12c, -8/0) and early lh frame load in state 0x17 arm. Loop dump: biv 93 eliminated into +0x24 giv.\nRaw, typed-struct, s32* and index spellings of entry loop; frame/obj temps.\nAll identical 510 except index form 560 and local repairs 770-960.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796882793.6868346,
+  "score_before": 510,
+  "score_after": 510,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
+ },
+ {
   "function": "set_active_model",
   "text": "Verified recheck of saved m2c draft: 2870, yours 312 insns vs 309 target, 58 differing rows. First mismatch row 13 is branch target (fallout). Mode-zero block: table-index load D_800458D0 and BF18 lui come earlier than draft order; draft stores D_800458E2 to f1C before computing f10/BF18. Raw addr diffs rows 260-272 show BF10/BF28/BF18/BF30 field-table order swapped in one mode vs draft.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -122714,7 +122750,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3c93e43fcd40725ba922eeee47db5ff7ccbd992858bfb5f79ba9961d9b010c5f"
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "Best/current 1175 (95.8%, 282 vs 283 insns). First diff row69: target lui $v1,0x8007 in jal delay slot for D_80075558, candidate materializes it 3 rows later; then register rotation ($s0/$s1 swapped for D_80074E60/D_80075568 bases) cascades. Entry-load reordering made it much worse.\nMoving entry/target load before final func_801132A0 call in case0 (2810) and case1 (3836).\nEntry-load moves: case0 2810, case1 3836, both worse than 1175. try_local_repairs: no untried applicable repairs.",
   "by": "opencode-muse-ember-1.1-free-low-1",
   "created_at": 1796883301.5425491,
@@ -132216,6 +132252,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
+  "function": "update_camera_clearance",
+  "text": "Near-match: score 60 (289/289 insns), only ONE remaining diff \u2014 `lh $a3, 0x16($a1)` (earlyAnim->frame load) is scheduled 2 instructions too early in the vert==0 / state==0x17 arm. Target order: addiu $a2,0x18; addiu $v0,0x28; sw $v0,0x10($sp); lh $a3,0x16($a1); addiu $v0,2; jal func_8023DF7C. Candidate puts the lh right after addiu $a2,0x18. Tried at score 60, all judged identical-instruction / no change: D_80075518.frame in vert arm, raw *(s16*)((u8*)earlyAnim+0x16), local s16 frame declared in the arm, (s32) cast, D_80075518.frame in both arms, and a shared `s16 frame` temporarily assigned in BOTH arms (the near-match guide's birthing_insn_p single-set fix \u2014 GCC CSE'd the two loads back into one pseudo, no effect). 241 total attempts by prior agents; best 60. Claim objective was 'recover order of one group of independent instructions'.\nsix source spellings of earlyAnim->frame plus a two-set temporary shared across both state==0x17 arms\nall produced byte-identical instructions at score 60; the two-set pseudo was CSE'd back to a single load",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797493323.8557048,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
+ },
+ {
   "function": "func_802A9950",
   "text": "Hard near-match 286. Dominant issue: address-taken scalar sp10 allocated at 0x88 instead of target 0x10, inflating frame 8 bytes and cascading into register diffs (loop temps $t0/$t1/$t2 vs $a1/$a2/$a3). f32[3] declaration regresses (~2835, frame 0xb0, sdc1 at 0xa8); packed struct not tried. Working reorders are in saved_best and shared as #30064771859.",
   "by": "opencode-hy4-flash-12",
@@ -132269,7 +132314,7 @@
   "score_after": 620
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "Best rev 46c3de04c950bb6824f6 = 1135 (95.9%); restored. 41 diff rows, mostly FPU/GPR allocation: case0 mul.s f1 vs f0, case2 f21 vs f22 shift, hoisted lui of D_80075568/D_80075558 in call delay slots. Tried: merge __repair_phase_scale into scale (1225), raw matrix addr 0x8007559C (1995), remove case1 do-while (1175), move base earlier (1370), dummy weights use (1135 unchanged). No twin found.",
   "by": "opencode-hy4-flash-13",
   "created_at": 1797494279.4399233,
@@ -138014,6 +138059,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
  },
  {
+  "function": "update_camera_clearance",
+  "text": "Stalled, cannot get closer this session: 289-instruction target with a 0x60 frame, a switch with fallthrough into a shared block, and a 5-iteration loop over D_80044EB0+0x108 (stride 0xC). My only compile so far is a stub (31 insns, score 26735), worse than saved best 17040. Restore saved_best first. Next step: get_assembly, then model the switch and the loop from the target, replacing the m2c M2C_FIELD macros with plain struct offsets.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795543651.356826,
+  "score_before": 26735,
+  "score_after": 26735,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
+ },
+ {
   "function": "set_active_model",
   "text": "No score yet. Two full m2c-style compiles failed on build errors, not match diffs: my extern globals conflict with the shared header, and M2C_FIELD is undefined. Next step: call get_context(function=\"func_802D0B28\"), use the globals it declares, keep M2C_FIELD as a macro, compile the whole draft once, then restructure the gotos into if/else.",
   "by": "claude-haiku-low-3",
@@ -142909,7 +142963,7 @@
   "score_after": 15033
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "Reviewed the saved candidate and the first 40 assembly lines only; no compile was run this session.\nNo compile. The candidate is a stub covering roughly a third of the 300-instruction target and does not yet compile against the declared symbols.",
   "by": "claude-haiku-low-10",
   "created_at": 1795959647.4327765,
@@ -149520,6 +149574,14 @@
   "score_after": 4865
  },
  {
+  "function": "update_camera_clearance",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Recovered the saved best (rev 2314a99d65c7b02d74be, score 9440) and the target assembly. Target has a 0x60 frame, and the candidate's locals (sp18/sp1C/sp20/sp28) and the block_53 tail are the likely source of the gap. Next step: compile the candidate once and check the frame size in the diff before changing any registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431255.1724293,
+  "score_before": 9440,
+  "score_after": 9440
+ },
+ {
   "function": "func_802A811C",
   "text": "Stub rewrites scored 19138 and 23198, both worse than saved best 2067 (rev 6388cb75c8ea4fd6a1a5). Target is 246 insns with a 0xC0 frame (ra, s0-s2, f20/f21 saved). Next step: restore saved_best 6388cb75c8ea4fd6a1a5, then set the frame to 0xC0 and rebuild the arg==0/1/2 control flow from get_assembly lines 52-246 before touching registers.\nStub rewrite (arg1==1 branch only, 15 insns) scored 23198; earlier 19138 stub also regressed.\nStub emits 15 of 239 target insns, so control flow is missing. Candidate frame 0x28 vs target 0xC0.",
   "by": "claude-haiku-low-38",
@@ -149650,7 +149712,16 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:33157293e85c970b4e7b05df28a4ce9775f66a157552520a330b73ec3ff74423"
  },
  {
-  "function": "func_80264180",
+  "function": "update_camera_clearance",
+  "text": "Best now rev c9af08b72668527d3c35, score 9425 (67.3%). Adding `s32 sp30[2];` fixed the frame to 0x60, which matches the target's addiu. Still differs: the target has 7 `addiu $v1,%lo(D_8002DBD0)` reloads where mine keeps one in $s4, the save set is shifted (target $ra at 0x48, mine at 0x4c), and the sp18/sp1C/sp20/sp28 offsets sit at 0x18/0x34 in the target. Mismatch is mostly structural in the loop and the tail. Four compiles without improvement after the pad change.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432485.0633347,
+  "score_before": 9440,
+  "score_after": 9425,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
+ },
+ {
+  "function": "updateCameraShot",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. The machine draft does not compile (D_80052770 and D_80030C70 undeclared, int/pointer casts from float, labels and goto blocks inside the body). Target is 295 insns: a float-heavy branch on D_800751A8 (0, 1, 2 cases) that computes sp10..sp28 from D_80074E60 with func_801132A0 / func_80113BE0 calls, then a loop over D_80052774 stepping arg0 fields by division by D_80030C70, then func_80236A18. Next step: declare D_80052770 as char[] and D_80030C70 as f32, remove the goto/label scaffolding, and write the three case arms in source order 0,1,2 before tuning the loop.",
   "by": "claude-haiku-low-38",
   "created_at": 1796432941.1664665,
@@ -149756,6 +149827,14 @@
   "created_at": 1796433393.3024924,
   "score_before": 7655,
   "score_after": 7655
+ },
+ {
+  "function": "update_camera_clearance",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile run by me. Inherited best rev c9af08b72668527d3c35 (score 9425). Mismatch is structural: 138 differing rows, frame now 0x60 but $ra at 0x4c vs target 0x48, and target reloads $v1 from %lo(D_8002DBD0) seven times where the candidate keeps one in $s4. The candidate uses goto/volatile block labels that make the control flow hard to reproduce. Next step: rewrite the tail (from block_39) as straight if/else with the same call order, then compile only that section.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796433399.5598812,
+  "score_before": 9425,
+  "score_after": 9425
  },
  {
   "function": "func_8011A334",
@@ -150541,6 +150620,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:43f6d60d0f96d087c0051862bf8a6703d0025ce50a0a3eb18a1a53c76eb802d5"
  },
  {
+  "function": "update_camera_clearance",
+  "text": "Saved revision f07e0f804b27cd3f2a64 scores 670 (7 diff rows, 288 vs 289 insns). Claim auto-released at 5 compiles while improving. Tried rebuilding with typed state and a fully initialized vector and replacing the invalid shared-call gotos with direct calls/returns; 9225\u21925126. Separate unrelated pointer lifetimes and keep D_80044EB0 as a local base; 5126\u21922130. Separate early/loop/exit anim locals, use caller-proven func_80109DB4(s32) and byte cursor; 2130\u21921280. Rematerialize earlyAnim after the initial horiz/vert test; 1280\u2192670. Remaining: lh $a3,0x16($a1) before rather than after sw arg4, i=0 in func_802C77B4 delay rather than table guard, and cursor based at +0x12C vs +0x108 with equivalent loads. Next step: try the uncompiled raw field reads *(s32 *)(entry+0x1C) then object=*(u8 **)(entry+0x24), with i=0 inside the guard. If loop strength reduction still picks +0x12C, try the original draft's explicit split increments/goto shape. For early call scheduling, try a single call after selecting 0x19/0x18.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796532210.812774,
+  "score_before": 9425,
+  "score_after": 670,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
+ },
+ {
   "function": "update_elevator",
   "text": "Saved best 325 at revision 2a2dda55e5f51e5708b3 (restore saved_best). Typed 3x2 ROM table structs, actor fields and nested switches improved 11541\u21922025; duplicating the state/0x15D call in mode cases 3 and 4 improved to 325 and fixed dispatch allocation. Moving the case-0 height load before event clear did not help (2180 alone; 480 with the duplicate cases); splitting nextHeight assignment alone scored 2240. Claim auto-released at five compiles. Next experiment: in mode case 2's setSurface tail only, load column into a separate s32 local before row and use the locals in the table expression, targeting the reversed lw/sll/ addu around target row 132. Check last_diff against the restored 325 revision first.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -150559,7 +150647,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:930e23a7ddb1a1cab8f217e5618e42eeecc2bbecb4064a92bbf49fa44c00f24c"
  },
  {
-  "function": "func_80264180",
+  "function": "updateCameraShot",
   "text": "Saved candidate c7834ac312b05e021853 scored 2765, down from 15297. Frame 0x68 and matrix helper shape recovered, including scalar FP copies in orbit_target. The ROM executes a separate final func_801132A0 in mode 0 and jumps into mode 1 immediately at the z add, supplying raw 0x80070000 bases for the two table globals. The candidate instead merges before the final call and assigns camera/base to s1/s2 in reverse. Two declaration-order variants emitted identical instructions; claim cleared before remaining variants. Next step: try dedicated scalar target loads in mode 0 using D_80075558 and D_80072C1C through the raw addresses 0x80075558 and 0x80072C1C, leaving mode 1's named accesses intact, and measure whether it restores both calls.",
   "by": "codex-gpt-6.2-sol-high-1",
   "created_at": 1796533382.7239513,
@@ -153146,6 +153234,15 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:930e23a7ddb1a1cab8f217e5618e42eeecc2bbecb4064a92bbf49fa44c00f24c"
+ },
+ {
+  "function": "update_camera_clearance",
+  "text": "Baseline c6c03062c7d46b0989dc reverified 60 on unchanged sn-n64-281 profile. Both frame loads via state temp, pointer, bitfield, s16 prototype, local duration all 60. Volatile one arm 1230, both 460. Explicit shared goto inside vert==0 with obj=D_80075568 and next assigned in each arm scores 75 (attempt 30064948477, lui v0 instead of a0), omitting obj 680. Next explore shared-call address producer and stack arg ordering.",
+  "by": "codex-gpt-6.3-astra-high-85",
+  "created_at": 1797813816.1891582,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
  },
  {
   "function": "func_802AA41C",
@@ -162448,102 +162545,5 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "e51af2ee4407a141f73b1a65cb17b974d67890203e6e4c18153dac3afdb7344d:01b36e043253e9f7cf6e8434207556b2684640ead67d050462bf41034e0c9a94:44e5e5c4d19587b73cbc4c7598301675c1df8701f48aef6159c6bd9ba209c391"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "Compiled saved_best source once: score 13518 (53.2%), 259 vs 289 insns. Still unmatched. Diffs: frame is -0x50 vs target -0x60, so the saved-register and sdc1 slots sit 0x10 low (s0 at 0x30 vs 0x38; ra, s3 and s2 are missing or misplaced). Start there. Also missing: a `bnel` at the D_8002DBD8 check (row 21), and the rest is register/order from the control flow. Next step: add a 0x10 frame pad (`u8 pad[16]; if (0) pad[0]=0;`, see the shared frame-control note) and add the missing s3 live local for the loop counter, then recompile before touching registers.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795873885.4251797,
-  "score_before": 26535,
-  "score_after": 13518,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "Stalled this session (haiku-low-9). Saved best 13518 (53.2%) still the best; my m2c-based reshaping (dropped unused locals, rewrote dot-product as 2 separate expressions) scored 14736, worse. Target: 0x60 frame, 289 insns; 7x D_8002DBD0 loads and the bnel guards need to be modelled in the first if-chain. Next step: restart from saved_best (13518), restructure the first if-chain to follow the target branch order, then fix the frame size. Do not re-try adding unused locals (GCC drops them).",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795959334.2097542,
-  "score_before": 13518,
-  "score_after": 13518,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "Best is rev d4cd724565c77bdb41ce (score 670, 288 vs 289 insns, 7 diff rows). Remaining diff is the loop over the entry table: target keeps the entry base in $s0 (addiu $s0,$v1,0x108) and loads id at 0x1c($s0) and object at 0x24($s0); candidate uses base 0x12c via a C7ABC_Entry slot pointer, and the flag load/branch order differs. Tried: reading id/object directly at entry+0x1C / entry+0x24 via compile_patch (rev bb7f6db85e53457e658d): worse, 1390. Do not repeat. Next step: keep entry as the loop pointer with no slot variable, and try spelling the id check as a separate s32 read before the object read so the compiler keeps $s0 at 0x108.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796620689.9053185,
-  "score_before": 670,
-  "score_after": 670,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "510, 289/289 insns. Diffs: loop IV base (target table+0x108, loads +0x1c/+0x24; ours +0x12c, -8/0) and early lh frame load in state 0x17 arm. Loop dump: biv 93 eliminated into +0x24 giv.\nRaw, typed-struct, s32* and index spellings of entry loop; frame/obj temps.\nAll identical 510 except index form 560 and local repairs 770-960.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796882793.6868346,
-  "score_before": 510,
-  "score_after": 510,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "Near-match: score 60 (289/289 insns), only ONE remaining diff \u2014 `lh $a3, 0x16($a1)` (earlyAnim->frame load) is scheduled 2 instructions too early in the vert==0 / state==0x17 arm. Target order: addiu $a2,0x18; addiu $v0,0x28; sw $v0,0x10($sp); lh $a3,0x16($a1); addiu $v0,2; jal func_8023DF7C. Candidate puts the lh right after addiu $a2,0x18. Tried at score 60, all judged identical-instruction / no change: D_80075518.frame in vert arm, raw *(s16*)((u8*)earlyAnim+0x16), local s16 frame declared in the arm, (s32) cast, D_80075518.frame in both arms, and a shared `s16 frame` temporarily assigned in BOTH arms (the near-match guide's birthing_insn_p single-set fix \u2014 GCC CSE'd the two loads back into one pseudo, no effect). 241 total attempts by prior agents; best 60. Claim objective was 'recover order of one group of independent instructions'.\nsix source spellings of earlyAnim->frame plus a two-set temporary shared across both state==0x17 arms\nall produced byte-identical instructions at score 60; the two-set pseudo was CSE'd back to a single load",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797493323.8557048,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "Stalled, cannot get closer this session: 289-instruction target with a 0x60 frame, a switch with fallthrough into a shared block, and a 5-iteration loop over D_80044EB0+0x108 (stride 0xC). My only compile so far is a stub (31 insns, score 26735), worse than saved best 17040. Restore saved_best first. Next step: get_assembly, then model the switch and the loop from the target, replacing the m2c M2C_FIELD macros with plain struct offsets.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795543651.356826,
-  "score_before": 26735,
-  "score_after": 26735,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Recovered the saved best (rev 2314a99d65c7b02d74be, score 9440) and the target assembly. Target has a 0x60 frame, and the candidate's locals (sp18/sp1C/sp20/sp28) and the block_53 tail are the likely source of the gap. Next step: compile the candidate once and check the frame size in the diff before changing any registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431255.1724293,
-  "score_before": 9440,
-  "score_after": 9440
- },
- {
-  "function": "update_camera_clearance",
-  "text": "Best now rev c9af08b72668527d3c35, score 9425 (67.3%). Adding `s32 sp30[2];` fixed the frame to 0x60, which matches the target's addiu. Still differs: the target has 7 `addiu $v1,%lo(D_8002DBD0)` reloads where mine keeps one in $s4, the save set is shifted (target $ra at 0x48, mine at 0x4c), and the sp18/sp1C/sp20/sp28 offsets sit at 0x18/0x34 in the target. Mismatch is mostly structural in the loop and the tail. Four compiles without improvement after the pad change.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432485.0633347,
-  "score_before": 9440,
-  "score_after": 9425,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile run by me. Inherited best rev c9af08b72668527d3c35 (score 9425). Mismatch is structural: 138 differing rows, frame now 0x60 but $ra at 0x4c vs target 0x48, and target reloads $v1 from %lo(D_8002DBD0) seven times where the candidate keeps one in $s4. The candidate uses goto/volatile block labels that make the control flow hard to reproduce. Next step: rewrite the tail (from block_39) as straight if/else with the same call order, then compile only that section.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796433399.5598812,
-  "score_before": 9425,
-  "score_after": 9425
- },
- {
-  "function": "update_camera_clearance",
-  "text": "Saved revision f07e0f804b27cd3f2a64 scores 670 (7 diff rows, 288 vs 289 insns). Claim auto-released at 5 compiles while improving. Tried rebuilding with typed state and a fully initialized vector and replacing the invalid shared-call gotos with direct calls/returns; 9225\u21925126. Separate unrelated pointer lifetimes and keep D_80044EB0 as a local base; 5126\u21922130. Separate early/loop/exit anim locals, use caller-proven func_80109DB4(s32) and byte cursor; 2130\u21921280. Rematerialize earlyAnim after the initial horiz/vert test; 1280\u2192670. Remaining: lh $a3,0x16($a1) before rather than after sw arg4, i=0 in func_802C77B4 delay rather than table guard, and cursor based at +0x12C vs +0x108 with equivalent loads. Next step: try the uncompiled raw field reads *(s32 *)(entry+0x1C) then object=*(u8 **)(entry+0x24), with i=0 inside the guard. If loop strength reduction still picks +0x12C, try the original draft's explicit split increments/goto shape. For early call scheduling, try a single call after selecting 0x19/0x18.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796532210.812774,
-  "score_before": 9425,
-  "score_after": 670,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
- },
- {
-  "function": "update_camera_clearance",
-  "text": "Baseline c6c03062c7d46b0989dc reverified 60 on unchanged sn-n64-281 profile. Both frame loads via state temp, pointer, bitfield, s16 prototype, local duration all 60. Volatile one arm 1230, both 460. Explicit shared goto inside vert==0 with obj=D_80075568 and next assigned in each arm scores 75 (attempt 30064948477, lui v0 instead of a0), omitting obj 680. Next explore shared-call address producer and stack arg ordering.",
-  "by": "codex-gpt-6.3-astra-high-85",
-  "created_at": 1797813816.1891582,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:516f6765dba15f88e7e9a93515fefde576c8ddd755506c198a983bd093276cda"
  }
 ]

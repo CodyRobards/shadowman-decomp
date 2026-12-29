@@ -14,7 +14,7 @@ extern u8 *D_80075510;
 extern S75518 gCameraMotion;
 extern s16 D_8007551C;
 extern u16 gCameraMotionMode;
-extern S75558 *D_80075558;
+extern S75558 *gCameraTargets;
 extern S75568 gCamera;
 extern u8 gCameraPos[];
 extern s32 D_800755F8;
@@ -94,9 +94,9 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
                     pos.y += gContacts[arg3].unk8;
                 }
             } else if (arg3 >= 0) {
-                pos.x = D_80075558[arg3].unk24.x;
-                pos.y = D_80075558[arg3].unk24.y;
-                pos.z = D_80075558[arg3].unk24.z;
+                pos.x = gCameraTargets[arg3].unk24.x;
+                pos.y = gCameraTargets[arg3].unk24.y;
+                pos.z = gCameraTargets[arg3].unk24.z;
             }
             if (func_80108B30() == 0) {
                 if (arg2 != 3) {

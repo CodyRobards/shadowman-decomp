@@ -8,7 +8,7 @@ extern void func_8023B714(void *, void *, void *);
 extern s32 loadedObject;
 extern s32 gActorSlots[];
 extern s32 gView;
-extern s32 D_80075558;
+extern s32 gCameraTargets;
 inline static u8 *inline_fn(void *arg0)
 {
   return (u8 *) arg0;
@@ -45,11 +45,11 @@ void transform_and_draw_object(void *arg0, s32 arg1)
     p = &sp10[0];
     if (arg1 == 1)
     {
-      func_802398C8((f32 *) (D_80075558 + 0x340), p, (f32 *) (inline_fn(arg0) + 0x34));
+      func_802398C8((f32 *) (gCameraTargets + 0x340), p, (f32 *) (inline_fn(arg0) + 0x34));
     }
     else
     {
-      func_802398C8((f32 *) (D_80075558 + 0x240), p, (f32 *) (inline_fn(arg0) + 0x34));
+      func_802398C8((f32 *) (gCameraTargets + 0x240), p, (f32 *) (inline_fn(arg0) + 0x34));
     }
   }
   if ((*((u16 *) ((*((u8 **) (inline_fn(arg0) + 0x64))) + 0x3C))) & 8)

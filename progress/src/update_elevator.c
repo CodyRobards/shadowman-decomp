@@ -47,7 +47,7 @@ extern u32 D_8002D4B4;
 extern s32 gFrameTicks;
 extern ViewHeight *gView;
 extern s32 D_80072C3C;
-extern Scene *D_80075558[];
+extern Scene *gCameraTargets[];
 extern LiftActor gCamera;
 extern Position gCameraPos;
 extern Position D_8007BDB8;
@@ -157,7 +157,7 @@ void update_elevator(ActorNode *node)
         D_8007BDB8 = player->pos;
         heightState = gView;
         heightState->height = heightState->nextHeight += delta;
-        D_80075558[0]->height += delta;
+        gCameraTargets[0]->height += delta;
         state->phase = 3;
         state->timer = 0x15E;
         player->surface = surfaces.value[state->row][state->column];

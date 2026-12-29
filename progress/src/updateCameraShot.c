@@ -17,14 +17,14 @@ typedef struct {
 
 typedef struct { u8 pad00[0x24]; Vec64180 target; f32 unk30; f32 matrix[3][3]; } Player64180;
 extern Player64180 gCamera;
-extern CameraTarget64180 *D_80075558;
+extern CameraTarget64180 *gCameraTargets;
 extern struct {
     f32 unused;
     f32 matrix[3][3];
 } D_80075598;
 extern s32 gFrameTicks;
 extern f32 D_80030C70;
-extern s32 D_80072C1C, D_80074E60, D_800751A8;
+extern s32 gCameraTargetIndex, gCameraShotTicks, gCameraMode;
 f32 math_cos(f32);
 f32 math_sin(f32);
 void calcAnglesToTarget(f32 *, f32 *, f32 *);
@@ -36,7 +36,12 @@ static inline void transform64180(Vec64180 *out, const Vec64180 *in, f32 m[3][3]
 }
 
 static inline Player64180 *player64180(void) { return &gCamera; }
-void func_80264180(Camera64180 *camera) {
+/**
+ * Computes the camera's desired position for the current shot mode (orbiting flyby, circling path, or
+ * weight-blended follow of the player frame), eases camera->current toward it once per frame tick,
+ * then aims camera->angles at the target and advances the shot's tick counter.
+ */
+void updateCameraShot(Camera64180 *camera) {
     Vec64180 desired;
     Vec64180 target;
     Vec64180 weights;
@@ -45,42 +50,42 @@ void func_80264180(Camera64180 *camera) {
     f32 y;
     s32 i;
 
-    switch (D_800751A8) {
+    switch (gCameraMode) {
     case 0:
-        amplitude = math_cos((f32)(D_80074E60 + 30) * 0.008726647f) * 75.0f + 125.0f;
-        desired.x = player64180()->target.x + amplitude * math_sin((f32)(D_80074E60 + 180) * 0.017453294f);
+        amplitude = math_cos((f32)(gCameraShotTicks + 30) * 0.008726647f) * 75.0f + 125.0f;
+        desired.x = player64180()->target.x + amplitude * math_sin((f32)(gCameraShotTicks + 180) * 0.017453294f);
         y = player64180()->target.y;
-        if (D_80074E60 < 300) {
-            y += (f32)(300 - D_80074E60);
+        if (gCameraShotTicks < 300) {
+            y += (f32)(300 - gCameraShotTicks);
         }
         desired.y = y;
-        desired.z = player64180()->target.z + amplitude * math_cos((f32)(D_80074E60 + 180) * 0.017453294f);
+        desired.z = player64180()->target.z + amplitude * math_cos((f32)(gCameraShotTicks + 180) * 0.017453294f);
         {
-CameraTarget64180 *t = D_80075558;
-        target.x = t[D_80072C1C].target.x;
-        target.y = t[D_80072C1C].target.y;
-        target.z = t[D_80072C1C].target.z;
+CameraTarget64180 *t = gCameraTargets;
+        target.x = t[gCameraTargetIndex].target.x;
+        target.y = t[gCameraTargetIndex].target.y;
+        target.z = t[gCameraTargetIndex].target.z;
         }
         break;
     case 1:
-        amplitude = math_cos((f32)(D_80074E60 + 30) * 0.008726647f) * 75.0f + 175.0f;
-        phase = math_sin((f32)D_80074E60 * 0.017453294f) * 360.0f;
+        amplitude = math_cos((f32)(gCameraShotTicks + 30) * 0.008726647f) * 75.0f + 175.0f;
+        phase = math_sin((f32)gCameraShotTicks * 0.017453294f) * 360.0f;
         desired.x = player64180()->target.x + amplitude * math_sin(phase * 0.017453294f);
         y = player64180()->target.y;
-        if (D_80074E60 < 200) {
-            y += (f32)(50 - D_80074E60 / 4);
+        if (gCameraShotTicks < 200) {
+            y += (f32)(50 - gCameraShotTicks / 4);
         }
         desired.y = y;
         desired.z = player64180()->target.z + amplitude * math_cos(phase * 0.017453294f);
         {
-CameraTarget64180 *t = D_80075558;
-        target.x = t[D_80072C1C].target.x;
-        target.y = t[D_80072C1C].target.y;
-        target.z = t[D_80072C1C].target.z;
+CameraTarget64180 *t = gCameraTargets;
+        target.x = t[gCameraTargetIndex].target.x;
+        target.y = t[gCameraTargetIndex].target.y;
+        target.z = t[gCameraTargetIndex].target.z;
         }
         break;
     case 2:
-        amplitude = (f32)D_80074E60 * 0.4f;
+        amplitude = (f32)gCameraShotTicks * 0.4f;
         weights.x = weights.z = amplitude + 80.0f;
         weights.y = 20.0f - amplitude;
         transform64180(&desired, &weights, gCamera.matrix);
@@ -93,7 +98,7 @@ CameraTarget64180 *t = D_80075558;
         break;
     }
     camera->desired = desired;
-    if (D_80074E60 == 0) {
+    if (gCameraShotTicks == 0) {
         camera->current = camera->desired;
     } else {
         for (i = 0; i < (gFrameTicks > 0 ? gFrameTicks : 1); i++) {
@@ -106,5 +111,5 @@ CameraTarget64180 *t = D_80075558;
     camera->angles.x = -camera->angles.x;
     camera->angles.y = -camera->angles.y;
     camera->output = camera->angles;
-    D_80074E60 += gFrameTicks;
+    gCameraShotTicks += gFrameTicks;
 }

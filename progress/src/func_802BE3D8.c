@@ -121,7 +121,7 @@ typedef struct {
 extern FrameObject gCameraMotion;
 extern f32 fabsf(f32);
 extern u16 gCameraMotionMode;
-extern s32 D_80075558;
+extern s32 gCameraTargets;
 typedef struct { f32 x, y, z; } FrameVec;
 typedef struct {
     u8 pad0[0xC];
@@ -666,7 +666,7 @@ block_19:
                     }
                 }
                 if (D_80045440 > 0.0f) {
-                    { s32 b = D_80075558; temp_v0_7 = (D_80072C18 << 6) + b; }
+                    { s32 b = gCameraTargets; temp_v0_7 = (D_80072C18 << 6) + b; }
                     temp_f17_10 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m24) - M2C_FIELD(&D_8007BEA8, f32 *, 0);
                     temp_f3_7 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m28) - M2C_FIELD(&D_8007BEA8, f32 *, 4);
                     temp_f0_5 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m2C) - M2C_FIELD(&D_8007BEA8, f32 *, 8);

@@ -6,7 +6,7 @@ void func_8026304C(void *);
 void func_802D2254(void);
 void func_80263CB0(void *);
 void func_80263DFC(void *);
-void func_80264180(void *);
+void updateCameraShot(void *);
 void func_80233F78(void *);
 void func_8021F064(void);
 extern void *gObjectList;
@@ -65,7 +65,7 @@ Lcase5:
   func_80233F78(&D_80075078);
   goto Lskip;
 Lcase6:
-  func_80264180(&D_80074E68);
+  updateCameraShot(&D_80074E68);
   func_80233F78(&D_80074E68);
   goto Lskip;
 Lcase7:

@@ -40,7 +40,7 @@ void func_802244AC(Handle *, s32);
 void func_8023981C(void *);
 extern s32 loadedObject;
 extern u8 *gView;
-extern u8 *D_80075558;
+extern u8 *gCameraTargets;
 void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5, f32 *arg6, unsigned char arg7, s32 arg8, volatile s32 arg9, volatile s32 arg10, volatile f32 arg11)
 {
   Handle handle;
@@ -83,7 +83,7 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
   work.mtx.t.x = work.rot.x;
   work.mtx.t.y = work.rot.y;
   work.mtx.t.z = work.rot.z;
-  func_802398C8(D_80075558 + (arg4 << 6), &work.mtx, &tmp);
+  func_802398C8(gCameraTargets + (arg4 << 6), &work.mtx, &tmp);
   func_802398C8(&tmp, &scale, &tmp);
   p = gView + 0x3C;
   func_802398C8(p, &tmp, p);

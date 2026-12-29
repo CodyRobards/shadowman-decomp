@@ -8,7 +8,7 @@ extern s32 loadedObject;
 extern s32 gView;
 extern s32 gUpdateFlags;
 extern s32 gAltViewActive;
-extern s32 D_80075558;
+extern s32 gCameraTargets;
 typedef struct
 {
   unsigned char pad_0[24];
@@ -51,7 +51,7 @@ void func_802C2B4C(void *arg0)
       sp30[0] *= ((__repair_record_temp_s1 *) temp_s1)->field_30;
     }
     temp_s2 = (f32 *) (temp_s1 + 0x34);
-    func_802398C8((f32 *) (D_80075558 + 0x80), sp10, (f32 *) (temp_s1 + 0x34));
+    func_802398C8((f32 *) (gCameraTargets + 0x80), sp10, (f32 *) (temp_s1 + 0x34));
     if ((*((u16 *) (((char *) ((__repair_record_temp_s1 *) temp_s1)->field_64) + 0x3C))) & 8)
     {
       func_802383C0(temp_s1);
