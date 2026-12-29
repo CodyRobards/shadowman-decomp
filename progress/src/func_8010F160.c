@@ -37,7 +37,7 @@ typedef struct {
 void *alloc_from_heap(s32, s32, void *, s32, s32);
 void alEvtqNew(void *, void *, s32);
 void alSynAddPlayer(void *, void *);
-void func_8010F9A4(void *, SndEvent *, s32);
+void queue_timed_event(void *, SndEvent *, s32);
 s32 alEvtqNextEvent(void *, SndEvent *);
 extern void *D_80027410;
 extern void D_10F6CC(void);
@@ -64,7 +64,7 @@ void func_8010F160(SndPlayer *sndp, SndConfig *c) {
     sndp->node.clientData = sndp;
     alSynAddPlayer(sndp->drvr, sndp);
     evt.type = 5;
-    func_8010F9A4(sndp->evtq, &evt, sndp->frameTime);
+    queue_timed_event(sndp->evtq, &evt, sndp->frameTime);
     sndp->nextDelta = alEvtqNextEvent(sndp->evtq, &sndp->nextEvent);
 }
 

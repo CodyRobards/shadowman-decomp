@@ -56,21 +56,29 @@ s32 __osPfsSelectBank(Pfs *);
 #define PFS_EOF 1
 #define PFS_PAGE_NOT_USED 3
 
+/**
+ * Checks every controller-pak directory entry and repairs the pak's inode bookkeeping: it walks each
+ * file's page chain to confirm the first page is referenced only by the directory and every later page
+ * by exactly one inode entry, clears the entries whose chain is broken or does not end at EOF, then
+ * rebuilds each bank's inode table keeping only the pages the surviving chains still reach (marking
+ * the rest PFS_PAGE_NOT_USED). Bit 2 of pfs->status is set when it had to clear at least one entry;
+ * returns 0 or the first IO error.
+ */
 s32 osPfsChecker(Pfs *pfs)
 {
     int j;
     s32 ret;
     InodeUnit next_page;
-    Inode checked_inode;
-    Inode tmp_inode;
-    Dir tmp_dir;
+    Inode rebuilt_inode;
+    Inode bank_inode;
+    Dir dir_entry;
     InodeUnit file_next_node[16];
     Cache cache;
     int fixed = 0;
     u8 bank;
-    s32 cc;
-    s32 cl;
-    s32 offset;
+    s32 ref_error;
+    s32 expected_refs;
+    s32 start;
 
     ret = __osCheckId(pfs);
     if (ret == 2) {
@@ -84,13 +92,13 @@ s32 osPfsChecker(Pfs *pfs)
         return ret;
     }
     for (j = 0; j < pfs->dir_size; j++) {
-        ret = osPfsRawRead(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
+        ret = osPfsRawRead(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&dir_entry);
         if (ret != 0) {
             return ret;
         }
-        if (tmp_dir.company_code != 0 && tmp_dir.game_code != 0) {
-            next_page = tmp_dir.start_page;
-            cl = cc = 0;
+        if (dir_entry.company_code != 0 && dir_entry.game_code != 0) {
+            next_page = dir_entry.start_page;
+            expected_refs = ref_error = 0;
             bank = 255;
             while (next_page.ipage >= pfs->inode_start_page &&
                    next_page.inode_t.bank < pfs->banks &&
@@ -98,24 +106,24 @@ s32 osPfsChecker(Pfs *pfs)
                    next_page.inode_t.page < 0x80) {
                 if (bank != next_page.inode_t.bank) {
                     bank = next_page.inode_t.bank;
-                    ret = __osPfsRWInode(pfs, (u8 *)&tmp_inode, 0, bank);
+                    ret = __osPfsRWInode(pfs, (u8 *)&bank_inode, 0, bank);
                     if (ret != 0 && ret != 3) {
                         return ret;
                     }
                 }
-                cc = pfsCountInodePageHits(pfs, next_page, &cache) - cl;
-                if (cc != 0) {
+                ref_error = pfsCountInodePageHits(pfs, next_page, &cache) - expected_refs;
+                if (ref_error != 0) {
                     break;
                 }
-                cl = 1;
-                next_page = tmp_inode.inode_page[next_page.inode_t.page];
+                expected_refs = 1;
+                next_page = bank_inode.inode_page[next_page.inode_t.page];
             }
-            if (cc != 0 || next_page.ipage != PFS_EOF) {
-                tmp_dir.company_code = 0;
-                tmp_dir.game_code = 0;
-                tmp_dir.start_page.ipage = 0;
-                tmp_dir.status = 0;
-                tmp_dir.data_sum = 0;
+            if (ref_error != 0 || next_page.ipage != PFS_EOF) {
+                dir_entry.company_code = 0;
+                dir_entry.game_code = 0;
+                dir_entry.start_page.ipage = 0;
+                dir_entry.status = 0;
+                dir_entry.data_sum = 0;
                 if (pfs->activebank != 0) {
                     pfs->activebank = 0;
                     ret = __osPfsSelectBank(pfs);
@@ -123,19 +131,19 @@ s32 osPfsChecker(Pfs *pfs)
                         return ret;
                     }
                 }
-                ret = osPfsRawWrite(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
+                ret = osPfsRawWrite(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&dir_entry, 0);
                 if (ret != 0) {
                     return ret;
                 }
                 fixed++;
             }
         } else {
-            if (tmp_dir.company_code != 0 || tmp_dir.game_code != 0) {
-                tmp_dir.company_code = 0;
-                tmp_dir.game_code = 0;
-                tmp_dir.start_page.ipage = 0;
-                tmp_dir.status = 0;
-                tmp_dir.data_sum = 0;
+            if (dir_entry.company_code != 0 || dir_entry.game_code != 0) {
+                dir_entry.company_code = 0;
+                dir_entry.game_code = 0;
+                dir_entry.start_page.ipage = 0;
+                dir_entry.status = 0;
+                dir_entry.data_sum = 0;
                 if (pfs->activebank != 0) {
                     pfs->activebank = 0;
                     ret = __osPfsSelectBank(pfs);
@@ -143,7 +151,7 @@ s32 osPfsChecker(Pfs *pfs)
                         return ret;
                     }
                 }
-                ret = osPfsRawWrite(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
+                ret = osPfsRawWrite(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&dir_entry, 0);
                 if (ret != 0) {
                     return ret;
                 }
@@ -152,37 +160,37 @@ s32 osPfsChecker(Pfs *pfs)
         }
     }
     for (j = 0; j < pfs->dir_size; j++) {
-        ret = osPfsRawRead(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
+        ret = osPfsRawRead(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&dir_entry);
         if (ret != 0) {
             return ret;
         }
-        if (tmp_dir.company_code != 0 && tmp_dir.game_code != 0 &&
-            tmp_dir.start_page.ipage >= (u16)pfs->inode_start_page) {
-            file_next_node[j].ipage = tmp_dir.start_page.ipage;
+        if (dir_entry.company_code != 0 && dir_entry.game_code != 0 &&
+            dir_entry.start_page.ipage >= (u16)pfs->inode_start_page) {
+            file_next_node[j].ipage = dir_entry.start_page.ipage;
         } else {
             file_next_node[j].ipage = 0;
         }
     }
     for (bank = 0; bank < pfs->banks; bank++) {
-        ret = __osPfsRWInode(pfs, (u8 *)&tmp_inode, 0, bank);
+        ret = __osPfsRWInode(pfs, (u8 *)&bank_inode, 0, bank);
         if (ret != 0 && ret != 3) {
             return ret;
         }
-        offset = (bank > 0) ? 1 : pfs->inode_start_page;
-        for (j = 0; j < offset; j++) {
-            checked_inode.inode_page[j].ipage = tmp_inode.inode_page[j].ipage;
+        start = (bank > 0) ? 1 : pfs->inode_start_page;
+        for (j = 0; j < start; j++) {
+            rebuilt_inode.inode_page[j].ipage = bank_inode.inode_page[j].ipage;
         }
         for (; j < 128; j++) {
-            checked_inode.inode_page[j].ipage = PFS_PAGE_NOT_USED;
+            rebuilt_inode.inode_page[j].ipage = PFS_PAGE_NOT_USED;
         }
         for (j = 0; j < pfs->dir_size; j++) {
             while (file_next_node[j].inode_t.bank == bank &&
                    file_next_node[j].ipage >= (u16)pfs->inode_start_page) {
-                u8 pp = file_next_node[j].inode_t.page;
-                file_next_node[j] = checked_inode.inode_page[pp] = tmp_inode.inode_page[pp];
+                u8 page_no = file_next_node[j].inode_t.page;
+                file_next_node[j] = rebuilt_inode.inode_page[page_no] = bank_inode.inode_page[page_no];
             }
         }
-        ret = __osPfsRWInode(pfs, (u8 *)&checked_inode, 1, bank);
+        ret = __osPfsRWInode(pfs, (u8 *)&rebuilt_inode, 1, bank);
         if (ret != 0) {
             return ret;
         }

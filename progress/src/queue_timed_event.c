@@ -2,7 +2,7 @@ void alLink(void *, void *);
 void alUnlink(void *);
 void func_8010FBE0(s32, void *, s32);
 s32 func_80118570(s32);
-void func_8010F9A4(s32 *arg0, s32 arg1, s32 arg2) {
+void queue_timed_event(s32 *arg0, s32 arg1, s32 arg2) {
   s32 *node, *link, *next;
   s32 special, oldmask;
   special=0;

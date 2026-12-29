@@ -22,6 +22,26 @@ typedef int s32_bool;
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
+/* SoundEvent.type: what a queued sound event asks handle_sound_event to do. */
+enum SoundEventType {
+    SOUND_EVENT_START = 0,    /* allocate a voice and start the sound */
+    SOUND_EVENT_RELEASE = 1,  /* ramp to silence, then end the sound */
+    SOUND_EVENT_PAN = 2,      /* new pan for the voice */
+    SOUND_EVENT_VOLUME = 3,   /* new volume for the voice */
+    SOUND_EVENT_PITCH = 4,    /* new pitch for the voice */
+    SOUND_EVENT_FRAME = 5,    /* per-frame tick, re-queued by the sound pump */
+    SOUND_EVENT_DECAY = 6,    /* attack finished: start the decay envelope */
+    SOUND_EVENT_END = 7,      /* stop and free the voice */
+    SOUND_EVENT_FX_MIX = 8    /* new fx mix for the voice */
+};
+
+/* SoundState.state: where a sound voice is in its life cycle. */
+enum SoundVoiceState {
+    SOUND_VOICE_IDLE = 0,
+    SOUND_VOICE_PLAYING = 1,
+    SOUND_VOICE_RELEASING = 2
+};
+
 typedef struct {
     f32 unk_00;
     u8 pad_04[0x10];

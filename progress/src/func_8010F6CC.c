@@ -1,6 +1,6 @@
-s32 func_8010F290(void *, s32);
+s32 handle_sound_event(void *, s32);
 s32 alEvtqNextEvent(void *, void *);
-s32 func_8010F9A4(void *, s16 *, s32);
+s32 queue_timed_event(void *, s16 *, s32);
 s32 func_8010F6CC(void *arg0)
 {
   struct { s16 frame; volatile s32 pad[3]; } a;
@@ -13,11 +13,11 @@ s32 func_8010F6CC(void *arg0)
     if ((*temp) == 5)
     {
       a.frame = 5;
-      func_8010F9A4(p + 0x14, &a.frame, *((s32 *) (p + 0x48)));
+      queue_timed_event(p + 0x14, &a.frame, *((s32 *) (p + 0x48)));
     }
     else
     {
-      func_8010F290(arg0, (s32) (p + 0x28));
+      handle_sound_event(arg0, (s32) (p + 0x28));
     }
     ret = alEvtqNextEvent(p + 0x14, p + 0x28);
     *((s32 *) (p + 0x4C)) = ret;
