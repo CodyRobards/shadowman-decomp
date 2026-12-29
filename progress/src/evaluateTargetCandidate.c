@@ -20,7 +20,7 @@ typedef struct { u8 pad0[0xC]; Info1EB4 *info; u8 pad10[8]; s32 type; } Entry1EB
 typedef struct { u8 pad0[0xA]; s8 unkA; u8 padB[5]; f32 range; u8 pad14[0x58]; } Weapon1EB4;
 typedef struct { u8 pad0[0x18]; f32 pitch; f32 yaw; u8 pad20[4]; Vec1EB4 pos; } Camera1EB4;
 typedef struct { u8 pad0[0x18]; f32 pitch; } View1EB4;
-extern Weapon1EB4 D_212078[];
+extern Weapon1EB4 gWeaponInfo[];
 extern f32 gAimConeHalfAngle;
 extern s32 gAimSlot;
 extern View1EB4 *gView;
@@ -38,6 +38,12 @@ void calcAnglesToTarget(Vec1EB4 *, Actor1EB4 *, f32 *);
 s32 traceLineOfSight(Vec1EB4 *, Actor1EB4 *, f32, s32);
 #define NORM(a) while ((a) < 0.0f) (a) += 360.0f; while ((a) > 360.0f) (a) -= 360.0f;
 
+/**
+ * Evaluate one auto-aim candidate: filter it by entry type, distance and the camera aim cone, then
+ * score how centered and how close the target is. If the score beats gAimBestScore and the
+ * line-of-sight trace is clear, the actor is locked into gAimTargets[gAimSlot] and the candidate
+ * counters are bumped; this runs per candidate from the aim update (func_802C2654).
+ */
 void evaluateTargetCandidate(Entry1EB4 *entry, Actor1EB4 *actor) {
     f32 ang[3];
     f32 weight;
@@ -54,7 +60,7 @@ void evaluateTargetCandidate(Entry1EB4 *entry, Actor1EB4 *actor) {
         if (!(player->flags & 0x8000000)) {
             return;
         }
-        weight = D_212078[player->weapon].unkA;
+        weight = gWeaponInfo[player->weapon].unkA;
         if (weight == 0.0f) {
             weight = 1.0f;
         }
@@ -63,7 +69,7 @@ void evaluateTargetCandidate(Entry1EB4 *entry, Actor1EB4 *actor) {
             return;
         }
         ang[1] = player->yaw;
-        if (dist != 0.0f && dist < D_212078[player->weapon].range * D_212078[player->weapon].range) {
+        if (dist != 0.0f && dist < gWeaponInfo[player->weapon].range * gWeaponInfo[player->weapon].range) {
             player->flags |= 0x800000;
         }
     } else if (entry->type == 2) {

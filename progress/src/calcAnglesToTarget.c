@@ -1,6 +1,6 @@
 f32 func_8011B7E0(f32, f32);
 
-void func_80236A18(f32 *arg0, f32 *arg1, f32 *arg2) {
+void calcAnglesToTarget(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 dx;
     f32 dy;
     f32 dz;

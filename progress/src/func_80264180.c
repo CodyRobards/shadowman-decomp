@@ -27,7 +27,7 @@ extern f32 D_80030C70;
 extern s32 D_80072C1C, D_80074E60, D_800751A8;
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
-void func_80236A18(f32 *, f32 *, f32 *);
+void calcAnglesToTarget(f32 *, f32 *, f32 *);
 
 static inline void transform64180(Vec64180 *out, const Vec64180 *in, f32 m[3][3]) {
     out->x = in->x * m[0][0] + in->y * m[0][1] + in->z * m[0][2];
@@ -102,7 +102,7 @@ CameraTarget64180 *t = D_80075558;
             camera->current.z += (camera->desired.z - camera->current.z) / D_80030C70;
         }
     }
-    func_80236A18(&camera->current.x, &target.x, &camera->angles.x);
+    calcAnglesToTarget(&camera->current.x, &target.x, &camera->angles.x);
     camera->angles.x = -camera->angles.x;
     camera->angles.y = -camera->angles.y;
     camera->output = camera->angles;

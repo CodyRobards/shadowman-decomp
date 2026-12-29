@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x14]; f32 unk14; f32 unk18; u8 pad1C[0x14]; f32 unk30;
 extern void func_80270090();
 extern f32 func_80272260(Actor *);
 extern void func_8026FCC4(Vec, Vec, f32);
-extern Weapon D_212078[];
+extern Weapon gWeaponInfo[];
 extern Camera *D_8006A4FC;
 extern Vec gCamera[];
 extern Vec D_8007AFC0;
@@ -19,8 +19,8 @@ s32 func_8026F288(s8 arg0, f32 arg1) {
     D_8007AFF8->unk44 |= 0x80000000;
     d = func_80272260(D_8007AFF8);
     if (d < *(f32 *)0x213ED0 || *(f32 *)0x213ED4 < d
-        || D_8007AFF8->unk80 < D_212078[D_8007AFF8->unk40].unk14 * D_212078[D_8007AFF8->unk40].unk14
-        || D_212078[D_8007AFF8->unk40].unk18 * D_212078[D_8007AFF8->unk40].unk18 < D_8007AFF8->unk80
+        || D_8007AFF8->unk80 < gWeaponInfo[D_8007AFF8->unk40].unk14 * gWeaponInfo[D_8007AFF8->unk40].unk14
+        || gWeaponInfo[D_8007AFF8->unk40].unk18 * gWeaponInfo[D_8007AFF8->unk40].unk18 < D_8007AFF8->unk80
         || arg1 > 0.0f) {
         do { func_80270090(arg0 & 0xFF); } while (0);
         return 1;
@@ -34,7 +34,7 @@ s32 func_8026F288(s8 arg0, f32 arg1) {
     D_8007AFD0.y = gCamera[3].y + *(f32 *)0x213EDC;
     D_8007AFD0.z = gCamera[3].z;
     D_8007AFC0.x = D_8006A4FC->pos.x;
-    D_8007AFC0.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->unk40].unk30 + *(f32 *)0x213EE0;
+    D_8007AFC0.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->unk40].unk30 + *(f32 *)0x213EE0;
     D_8007AFC0.z = D_8006A4FC->pos.z;
     func_8026FCC4(D_8007AFC0, D_8007AFD0, *(f32 *)0x213EE4);
     return 0;

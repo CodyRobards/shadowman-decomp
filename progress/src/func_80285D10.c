@@ -37,7 +37,7 @@ extern u8 D_8007DC04;
 extern s16 D_8007B0A2;
 extern u8 D_80052777;
 extern f32 gCamera[];
-extern const EntityType D_212078[];
+extern const EntityType gWeaponInfo[];
 extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void func_80270E5C(void);
 u8 func_8026F8FC(void); u8 func_80272100(s32); void func_8027206C(s32, s32); void func_80272260(Entity *);
@@ -91,7 +91,7 @@ void func_80285D10(void) {
     case 2:
         D_8007AFF8->flags &= ~0x8000;
         func_80271F88(9, 75);
-        if (func_802725CC(6) != 1 && func_80272354(7, D_212078[D_8007AFF8->kind].unk10) != 1) {
+        if (func_802725CC(6) != 1 && func_80272354(7, gWeaponInfo[D_8007AFF8->kind].unk10) != 1) {
             func_80270430(4);
         }
         break;
@@ -153,7 +153,7 @@ void func_80285D10(void) {
         break;
     case 9:
         D_8007AFF8->flags48 &= ~0x1000;
-        D_8007AFF8->unk90 = func_8026F480(9, D_212078[D_8007AFF8->kind].unk10);
+        D_8007AFF8->unk90 = func_8026F480(9, gWeaponInfo[D_8007AFF8->kind].unk10);
         D_8007AFF8->flags48 |= 0x1000;
         if (func_80272100(7) == 1 && D_8007AFF8->unk90 == 1) {
             D_8007AFF8->timer = 10;

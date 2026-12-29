@@ -53,7 +53,7 @@ extern s32 D_80052770[];
 extern s32 gActorSlots[];
 extern s32 D_8004EC88[];
 extern s32 D_8002D420;
-extern S108 D_212078[];
+extern S108 gWeaponInfo[];
 extern S52 D_209890[];
 extern s32 D_80074BB0;
 extern f32 D_80075590;
@@ -184,7 +184,7 @@ void func_80290BE0(void) {
         p8007AFF8 = D_8007AFF8;
         p8007AFF8->f44 &= 0xFFFF7FFF;
         if (!(u8)x) {
-            if (func_80272354(7, D_212078[D_8007AFF8->f40].f10) == 1) break;
+            if (func_80272354(7, gWeaponInfo[D_8007AFF8->f40].f10) == 1) break;
         }
         if (D_8007AFF8->f3C != 2 && !(u8)x && D_8007AFF8->f4F == 0) {
             s = (u16)D_8007AFF8->f20;
@@ -305,7 +305,7 @@ L27C:
         }
         if (D_8007AFF8->fC8 < 60.0f) {
             func_8026F078(0x16);
-            if (func_80272354(7, D_212078[D_8007AFF8->f40].f10) == 1) break;
+            if (func_80272354(7, gWeaponInfo[D_8007AFF8->f40].f10) == 1) break;
         }
         func_802BC4F0(7, 1, D_8007AFF8->f10C, &D_8007558C, (char *)D_8006A4FC + 0x18, (char *)D_8006A4FC + 0x24, D_8007B26C);
         func_802BC4F0(8, 1, D_8007AFF8->f10C, &D_8007558C, (char *)D_8006A4FC + 0x18, (char *)D_8006A4FC + 0x24, D_8007B264);

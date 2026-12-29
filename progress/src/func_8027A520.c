@@ -1,6 +1,6 @@
 f32 func_80236880(f32 *, void *);
 f32 func_802712B0(f32, f32);
-extern u8 D_212078[];
+extern u8 gWeaponInfo[];
 extern u8 *D_8006A4FC;
 extern u8 *D_8007AFF8;
 void func_8027A520(void)
@@ -33,10 +33,10 @@ void func_8027A520(void)
       var_fs1 = *((f32 *) 0x214474);
     }
   }
-  *((u8 *) (D_8007AFF8 + 0x5C)) = D_212078[((*((u8 *) (D_8007AFF8 + 0x40))) * 0x6C) + 0xD];
+  *((u8 *) (D_8007AFF8 + 0x5C)) = gWeaponInfo[((*((u8 *) (D_8007AFF8 + 0x40))) * 0x6C) + 0xD];
   if ((temp_fs0 - ((f32) (temp_fv1 & 0xFFFF))) < var_fs1)
   {
-    *((u8 *) (D_8007AFF8 + 0x5C)) = -D_212078[((*((u8 *) (D_8007AFF8 + 0x40))) * 0x6C) + 0xD];
+    *((u8 *) (D_8007AFF8 + 0x5C)) = -gWeaponInfo[((*((u8 *) (D_8007AFF8 + 0x40))) * 0x6C) + 0xD];
   }
 }
 

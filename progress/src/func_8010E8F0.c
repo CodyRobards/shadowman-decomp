@@ -1,6 +1,6 @@
 extern s32 func_80241504(s32, s32, f32, void *, f32);
 extern void func_80267F78(f32, s32, s32, s32);
-extern char D_212078[];
+extern char gWeaponInfo[];
 extern s32 D_8006A4FC;
 extern u8 D_80075518[];
 extern char D_8007558C[];
@@ -29,7 +29,7 @@ s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
     {
       f32 y = thr;
       do {
-      char *table = D_212078;
+      char *table = gWeaponInfo;
       if (func_80241504(arg0, arg1, a2, p + 0x24, y) != 0)
       {
         s32 idx = D_8007AFF8[0x40];

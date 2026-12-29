@@ -53,7 +53,7 @@ extern Actor *D_8007AFF8;
 extern Cam *D_8006A4FC;
 extern f32 D_8005E9E0;
 extern S_D_80075568_Layout gCamera;
-extern Rec212 D_212078[];
+extern Rec212 gWeaponInfo[];
 
 s32 randomNext(void);
 s32 func_8026F760(f32);
@@ -97,7 +97,7 @@ void func_8027C270(void) {
         func_802745C4(-1, -1, -1, 0);
         return;
     case 1:
-        func_8026FD80(D_212078[D_8007AFF8->m40].m2C, 2);
+        func_8026FD80(gWeaponInfo[D_8007AFF8->m40].m2C, 2);
         return;
     case 2:
         func_80271F88(0, 0);
@@ -222,7 +222,7 @@ void func_8027C270(void) {
     } else {
         kind = func_80273800();
         if (kind != 0 && fabs(D_8006A4FC->m28 - gCamera.pos.y) < *(f64 *)0x2146B8) {
-            if ((u8)func_8026F760(D_212078[D_8007AFF8->m40].m10) == 1) {
+            if ((u8)func_8026F760(gWeaponInfo[D_8007AFF8->m40].m10) == 1) {
                 if (kind == 1) {
                     D_8007AFF8->mAA = 60;
                 }

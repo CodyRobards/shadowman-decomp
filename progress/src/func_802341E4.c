@@ -13,7 +13,7 @@ typedef struct {
     s8 stickY;
 } CtlState;
 
-void func_80236A18(f32 *, f32 *, f32 *);
+void calcAnglesToTarget(f32 *, f32 *, f32 *);
 void func_802399E4(f32);
 void func_80239FCC(void *, void *, void *);
 extern f32 D_8002D2E0[];
@@ -69,7 +69,7 @@ void func_802341E4(void *a0)
         arg0->pos[0] = gCamera.pos.x + sp20[0];
         arg0->pos[1] = gCamera.pos.y + sp20[1];
         arg0->pos[2] = gCamera.pos.z + sp20[2];
-        func_80236A18(arg0->pos, &gCamera.pos.x, sp20);
+        calcAnglesToTarget(arg0->pos, &gCamera.pos.x, sp20);
         ad = sp20[0];
         k = *(f32 *)0x202304;
         sp20[0] = k - ad;

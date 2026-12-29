@@ -5,11 +5,11 @@ typedef struct { u8 pad0[0x3C]; u8 b3C; u8 pad3D[3]; u8 kind; u8 pad41[3]; s32 f
 typedef struct { VecB pos0; u8 pad0C[0x18]; VecB pos; } CamB;
 typedef struct { u8 pad0[0xC]; VecB pos0C; u8 pad18[0x54]; PathB *path; } TgtB;
 typedef struct { u8 pad0[8]; TgtB *actor; } ObjB;
-void func_80236A18(void *, void *, f32 *);
+void calcAnglesToTarget(void *, void *, f32 *);
 void func_80239A3C(f32);
 void func_80239FCC(void *, void *, void *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
-extern KindB D_212078[];
+extern KindB gWeaponInfo[];
 extern s32 D_8002D390;
 extern s32 D_8002D420;
 extern s16 D_80044EC6;
@@ -35,16 +35,16 @@ void func_802BB6C4(ObjB *arg0)
   path = actor->path;
   dx = gCamera.pos.x - D_8006A4FC->pos.x;
   dz = gCamera.pos.z - D_8006A4FC->pos.z;
-  dy = gCamera.pos.y - (D_8006A4FC->pos.y + D_212078[path->kind].height);
+  dy = gCamera.pos.y - (D_8006A4FC->pos.y + gWeaponInfo[path->kind].height);
   dist = dx * dx + dz * dz + dy * dy;
   if (!(path->f48 & 0x80)) {
-    func_80236A18(&gCamera.pos, (u8 *)actor + 0x24, (f32 *)&rot);
+    calcAnglesToTarget(&gCamera.pos, (u8 *)actor + 0x24, (f32 *)&rot);
     path->yaw = rot.y;
     if (dist != 0.0f) {
       path->dist = dist;
       dx = gCamera.pos.x - D_8006A4FC->pos0.x;
       dz = gCamera.pos.z - D_8006A4FC->pos0.z;
-      kind = &D_212078[path->kind];
+      kind = &gWeaponInfo[path->kind];
       dy = gCamera.pos.y - (D_8006A4FC->pos.y + kind->height);
       dist = dx * dx + dz * dz + dy * dy;
       if (dist < kind->range * kind->range && (path->f44 & 2)) {

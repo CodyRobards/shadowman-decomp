@@ -14,7 +14,7 @@ extern Cam_80250150 gCamera;
 s32 func_80109918(u8 *, s32, s32);
 s32 func_80230EC0(void *, s32);
 void func_80263D48(Emit_80250150 *);
-void func_80236A18(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
+void calcAnglesToTarget(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
 void func_80239A3C(f32);
 void func_8023A0DC(f32, f32, f32, Vec_80250150 *, void *);
 
@@ -38,7 +38,7 @@ void func_80250150(Task_80250150 *task) {
         height = *(f32 *)0x2031B0;
         obj->pos.y = D_8002DC8C.pos.y - *(f32 *)0x2031AC + height;
         obj->pos.z = D_8002DC8C.pos.z;
-        func_80236A18(&D_8002DC8C, &D_8002DCA4, &obj->rot);
+        calcAnglesToTarget(&D_8002DC8C, &D_8002DCA4, &obj->rot);
         gCamera.rot.x = obj->rot.x;
         gCamera.rot.y = obj->rot.y;
         gCamera.rot.z = obj->rot.z;

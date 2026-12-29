@@ -3,7 +3,7 @@ typedef struct {u8 pad0[0x20];s16 unk20;u8 pad22[0x1A];u8 unk3C;u8 pad3D[3];u8 u
 typedef struct {u8 pad0[0x24];Vec pos;} Camera;
 typedef struct {u8 pad0[0x30];f32 unk30;u8 pad34[0x38];} Weapon;
 extern void func_802776D8(); extern void func_802753F0(void); extern void func_8026FCC4(Vec,Vec,f32);
-extern Weapon D_212078[]; extern Camera *D_8006A4FC; extern Vec gCamera[]; extern Vec D_8007AFC0,D_8007AFD0; extern Actor *D_8007AFF8; extern f32 D_8007B0A4;
+extern Weapon gWeaponInfo[]; extern Camera *D_8006A4FC; extern Vec gCamera[]; extern Vec D_8007AFC0,D_8007AFD0; extern Actor *D_8007AFF8; extern f32 D_8007B0A4;
 s32 func_802750B4(s32 arg0,f32 arg1) {
 if(D_8007AFF8->unk3C==4) {
  if(arg1>0.0f) {
@@ -16,7 +16,7 @@ if(D_8007AFF8->unk3C==4) {
  D_8007B0A4=D_8007AFF8->unk6C;
  if(D_8007AFF8->unk6C!=*(f32*)0x214250){D_8007AFF8->unk6C=*(f32*)0x214250;D_8007AFF8->unk44&=~0x400;}
  D_8007AFD0.x=gCamera[3].x; D_8007AFD0.z=gCamera[3].z; D_8007AFD0.y=gCamera[3].y+*(f32*)0x214254;
- D_8007AFC0.x=D_8006A4FC->pos.x; D_8007AFC0.y=D_8006A4FC->pos.y+D_212078[D_8007AFF8->unk40].unk30+*(f32*)0x214258; D_8007AFC0.z=D_8006A4FC->pos.z;
+ D_8007AFC0.x=D_8006A4FC->pos.x; D_8007AFC0.y=D_8006A4FC->pos.y+gWeaponInfo[D_8007AFF8->unk40].unk30+*(f32*)0x214258; D_8007AFC0.z=D_8006A4FC->pos.z;
  func_8026FCC4(D_8007AFC0,D_8007AFD0,*(f32*)0x21425C);
 }
 return 0;

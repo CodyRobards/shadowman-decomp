@@ -21,7 +21,7 @@ typedef struct {
 } InfoBDA0;
 void func_8023A0DC(f32, f32, f32, VecBDA0 *, f32 *);
 s32 traceLineOfSight(VecBDA0 *, VecBDA0 *, f32, s32);
-extern InfoBDA0 D_212078[];
+extern InfoBDA0 gWeaponInfo[];
 extern s32 D_800311F0;
 extern ObjBDA0 *D_8006A4FC;
 extern s32 D_8006A588;
@@ -36,8 +36,8 @@ void func_8028BDA0(void) {
     if (D_8007AFF8->unk90 != 0) {
         start.x = D_8006A4FC->pos.x;
         start.z = D_8006A4FC->pos.z;
-        start.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->type].height;
-        radius = D_212078[D_8007AFF8->type].radius;
+        start.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->type].height;
+        radius = gWeaponInfo[D_8007AFF8->type].radius;
         func_8023A0DC(0.0f, 0.0f, radius, &end, D_8006A4FC->mtx);
         end.x += start.x;
         end.y += start.y;

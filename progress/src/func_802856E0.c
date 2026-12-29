@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x1C]; f32 y; } O856E0;
 extern P856E0 *D_8007AFF8;
 extern u16 D_80052776;
 extern O856E0 *D_8006A4FC;
-extern const T856E0 D_212078[];
+extern const T856E0 gWeaponInfo[];
 f32 func_80271DE0(f32, f32, f32);
 void func_80270090(s32);
 f32 fabsf(f32);
@@ -15,9 +15,9 @@ void func_802856E0(void) {
     if (D_8007AFF8->timer <= 0) {
         
         D_8007AFF8->timer = 10;
-        up = func_80271DE0(-200.0f, D_212078[D_8007AFF8->type].height, 600.0f);
+        up = func_80271DE0(-200.0f, gWeaponInfo[D_8007AFF8->type].height, 600.0f);
         if (up == 0.0f) up = 600.0f;
-        down = func_80271DE0(200.0f, D_212078[D_8007AFF8->type].height, 600.0f);
+        down = func_80271DE0(200.0f, gWeaponInfo[D_8007AFF8->type].height, 600.0f);
         if (down == 0.0f) down = 600.0f;
         if (up < 600.0f || down < 600.0f) {
             if (fabsf(up - down) > 100.0f || D_8007AFF8->vel < 2.0f) {

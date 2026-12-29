@@ -6,7 +6,7 @@ extern f32 func_80272260(Actor *);
 extern void func_80270090(s32);
 extern void func_802776D8();
 extern void func_8026FCC4(Vec, Vec, f32);
-extern Weapon D_212078[];
+extern Weapon gWeaponInfo[];
 extern Camera *D_8006A4FC;
 extern Vec gCamera[];
 extern Vec D_8007AFC0;
@@ -41,7 +41,7 @@ s32 func_8026FDD8(f32 arg0, s32 arg1) {
             D_8007AFD0.y = gCamera[3].y + *(f32 *)0x213F34;
             D_8007AFD0.z = gCamera[3].z;
             D_8007AFC0.x = D_8006A4FC->pos.x;
-            D_8007AFC0.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->unk40].unk30 + *(f32 *)0x213F38;
+            D_8007AFC0.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->unk40].unk30 + *(f32 *)0x213F38;
             D_8007AFC0.z = D_8006A4FC->pos.z;
             func_8026FCC4(D_8007AFC0, D_8007AFD0, *(f32 *)0x213F3C);
             if (D_8007B0A4 == 0.0f) {

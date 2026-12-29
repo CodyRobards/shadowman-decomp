@@ -10,7 +10,7 @@ typedef struct
   f32 f38;
   u8 pad2[0x6C - 0x3C];
 } Ent;
-extern Ent D_212078[];
+extern Ent gWeaponInfo[];
 extern u8 *D_8006A4FC;
 extern u8 *D_8007AFF8;
 extern struct 
@@ -27,7 +27,7 @@ extern struct
 s32 func_802403D4(Vec3 *, Vec3 *, f32);
 inline static Ent *inline_fn(u8 arg0)
 {
-  return &D_212078[arg0];
+  return &gWeaponInfo[arg0];
 }
 
 s32 func_8027EC00(void)
@@ -35,7 +35,7 @@ s32 func_8027EC00(void)
   Vec3 a;
   Vec3 b;
   Vec3 *p = (Vec3 *) (D_8006A4FC + 0x24);
-  a = *p; a.y += D_212078[D_8007AFF8[0x40]].f38;
+  a = *p; a.y += gWeaponInfo[D_8007AFF8[0x40]].f38;
   b.x = a.x; b.y = (*((f32 *) (D_8006A4FC + 0x28))) - (*((f32 *) 0x214858)); b.z = a.z;
   func_802403D4(&a, &b, 1.0f);
   if (D_8006A510.f78)

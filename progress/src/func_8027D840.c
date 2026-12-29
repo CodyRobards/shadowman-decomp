@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x30]; f32 off; u8 pad1[0x6C-0x34]; } C;
 extern f32 gCamera[];
 extern A *D_8006A4FC;
 extern B *D_8007AFF8;
-extern C D_212078[];
+extern C gWeaponInfo[];
 #define D_214758 (*(f32 *)0x214758)
 extern u8 D_8006A58B;
 void traceLineOfSight(f32 *, f32 *, f32, s32);
@@ -16,7 +16,7 @@ u8 func_8027D840(void) {
     sp10[1] = gCamera[10] + D_214758;
     sp10[2] = gCamera[11];
     sp20[0] = D_8006A4FC->x;
-    sp20[1] = D_8006A4FC->y + D_212078[D_8007AFF8->idx].off + D_214758;
+    sp20[1] = D_8006A4FC->y + gWeaponInfo[D_8007AFF8->idx].off + D_214758;
     sp20[2] = D_8006A4FC->z;
     traceLineOfSight(sp20, sp10, 40.0f, 3);
     return D_8006A58B;

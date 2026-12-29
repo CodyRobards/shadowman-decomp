@@ -37,7 +37,7 @@ extern Node *D_80036944;
 extern s32 *D_8003694C;
 extern s32 D_800311FC;
 extern s32 D_80074BB0;
-extern KindInfo D_212078[];
+extern KindInfo gWeaponInfo[];
 extern WeaponInfo D_209890[];
 extern s16 D_8007B0A2;
 extern f32 D_8007B0A4;
@@ -148,7 +148,7 @@ void func_802705B8(s32 arg0) {
     to.y = gCamera.pos.y + -70.0f;
     to.z = gCamera.pos.z;
     from.x = D_8006A4FC->pos.x;
-    from.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->kind].height + 60.000004f;
+    from.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->kind].height + 60.000004f;
     if (D_8007AFF8->kind == 0x1F) {
         to.y += 100.0f;
     }

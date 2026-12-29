@@ -1,4 +1,4 @@
-extern u8 D_212078[];
+extern u8 gWeaponInfo[];
 extern u8 *D_8007AFF8;
 u32 randomNext(void);
 s32 func_8026F078(s32);
@@ -27,7 +27,7 @@ void func_802748D4(s32 arg0, short arg1)
   u16 var;
   if ((func_8026F078(2) & 0xFF) != 1)
   {
-    __base_D_212078 = D_212078;
+    __base_D_212078 = gWeaponInfo;
     ent = inline_fn2(__base_D_212078, D_8007AFF8[0x40] * 0x6C);
     r = *((f32 *) (D_8007AFF8 + 0x80));
     var = 2;

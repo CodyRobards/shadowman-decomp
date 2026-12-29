@@ -50,7 +50,7 @@ void func_80274A90(s32, void *, s32);
 void func_80271F88(s32, s32);
 u8 func_80272100(u8);
 void func_802D2B40(s32);
-extern Rec212078_8028C4B0 D_212078[];
+extern Rec212078_8028C4B0 gWeaponInfo[];
 extern s32 D_800458F0;
 extern s32 D_80052774;
 extern G8028C4B0 *D_8006A4FC;
@@ -91,7 +91,7 @@ void func_8028C4B0(void) {
     if (D_8007AFF8->m9E == -1) {
         func_8028C94C();
     }
-    if ((s16)D_212078[D_8007AFF8->m40].m4 / 2 >= D_8007AFF8->m5A) {
+    if ((s16)gWeaponInfo[D_8007AFF8->m40].m4 / 2 >= D_8007AFF8->m5A) {
         D_8007AFF8->mC0 = 1.0f;
     }
     func_80270E5C();

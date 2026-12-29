@@ -8,7 +8,7 @@ typedef struct {
 } O_80283660;
 extern G930_80283660 D_80045930;
 typedef struct { u8 pad0[0x68]; s16 unk68; u8 pad6A[2]; } E212078;
-extern const E212078 D_212078[];
+extern const E212078 gWeaponInfo[];
 extern const s16 D_2120E0;
 extern char D_80033140[];
 extern char D_80033758[];
@@ -66,7 +66,7 @@ void func_80283660(s32 arg0) {
     o->unk78 = o->unk7C;
     D_8007AFF8->unk9E = D_8007AFF8->unk5A;
     o->unk68 = D_80033140;
-    o->unk6C = D_8007B018[D_212078[0].unk68];
+    o->unk6C = D_8007B018[gWeaponInfo[0].unk68];
     o->unk70 = D_800337F4;
     o->unk130 = -1;
     o->unk3C = D_8004EC30;

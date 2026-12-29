@@ -22,7 +22,7 @@ typedef struct { u8 p0[0xC]; f32 v0, v1, v2; u8 p18[0xC]; Vec3 pos; } Player;
 typedef struct { u8 p0[0x3B]; u8 f3B; u8 p3C[4]; u8 f40; u8 p41[0x3F]; f32 f80; } Glob;
 typedef struct { u8 p0[0x10]; s32 f10; u8 p14[0x10]; u8 f24; u8 p25[0x13]; f32 f38; u8 p3C[0x30]; } Tbl;
 
-extern Tbl D_212078[];
+extern Tbl gWeaponInfo[];
 extern s32 D_80052770[];
 extern u16 D_80052776;
 extern Player *D_8006A4FC;
@@ -219,12 +219,12 @@ s32 __repair_phase_t;
                 dz *= dz;
                 dz = __builtin_fabsf(dx + dz);
                 if (dz < n) {
-                    func_80267F78((f32)(D_212078[D_8007AFF8->f40].f24 * 100), &D_8006A4FC->pos, 7, -1);
+                    func_80267F78((f32)(gWeaponInfo[D_8007AFF8->f40].f24 * 100), &D_8006A4FC->pos, 7, -1);
                     s->flag = 1;
                 }
             }
             g1 = D_8006A4FC->pos;
-            g1.y += D_212078[D_8007AFF8->f40].f38;
+            g1.y += gWeaponInfo[D_8007AFF8->f40].f38;
             g2.x = g1.x + D_8006A4FC->v0 * k2;
             g2.y = g1.y + D_8006A4FC->v1 * k2;
             g2.z = g1.z + D_8006A4FC->v2 * k2;
@@ -324,7 +324,7 @@ s32 __repair_phase_t;
             break;
         case 25:
             func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &gCamera.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
+            if (func_8010C5E8(a, &gCamera.pos, gWeaponInfo[D_8007AFF8->f40].f10)) s->flag = 1;
             break;
         case 26: {
             s32 arg = s->cur->arg;

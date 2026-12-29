@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad34[0x38]; } Weapon;
 extern void func_802776D8();
 extern void func_802753F0(void);
 extern void func_8026FCC4(Vec, Vec, f32);
-extern Weapon D_212078[];
+extern Weapon gWeaponInfo[];
 extern Camera *D_8006A4FC;
 extern Vec gCamera[];
 extern Vec D_8007AFC0;
@@ -34,7 +34,7 @@ s32 func_80274D6C(s32 arg0, f32 arg1) {
         D_8007AFD0.y = gCamera[3].y + *(f32 *)0x214234;
         D_8007AFD0.z = gCamera[3].z;
         D_8007AFC0.x = D_8006A4FC->pos.x;
-        D_8007AFC0.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->unk40].unk30 + *(f32 *)0x214238;
+        D_8007AFC0.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->unk40].unk30 + *(f32 *)0x214238;
         D_8007AFC0.z = D_8006A4FC->pos.z;
         func_8026FCC4(D_8007AFC0, D_8007AFD0, *(f32 *)0x21423C);
     }

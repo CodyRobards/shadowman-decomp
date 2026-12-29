@@ -17,7 +17,7 @@ typedef struct {
     u8 unk45;
     u8 pad46[0x26];
 } TableEntry71370;
-extern TableEntry71370 D_212078[];
+extern TableEntry71370 gWeaponInfo[];
 extern s32 D_800311F0;
 typedef struct {
     u8 pad00[0xC];
@@ -141,21 +141,21 @@ void func_80271370(void) {
                 D_8007AFF8->unk44 = (s32) (temp_v1_2 | 0x40);
                 D_8007AFF8->unk2C = (u32) temp_f20;
                 temp_a0_2 = D_8007AFF8;
-                temp_a0_2->unk5C = (u8) D_212078[temp_a0_2->unk40].unk0E;
+                temp_a0_2->unk5C = (u8) gWeaponInfo[temp_a0_2->unk40].unk0E;
                 temp_v1_3 = D_8007AFF8;
                 if (temp_v1_3->unk48 & 8) {
                     temp_v1_3->unk54 = 0x14U;
                 } else {
                     temp_v1_3->unk4F = 0;
                     temp_a0_3 = D_8007AFF8;
-                    temp_a0_3->unk54 = (u8) D_212078[temp_a0_3->unk40].unk45;
+                    temp_a0_3->unk54 = (u8) gWeaponInfo[temp_a0_3->unk40].unk45;
                 }
                 D_8007AFF8->unk14 = 0x32;
                 D_8007AFF8->unk3E = 0;
                 D_8007AFF8->unk3D = 0x28;
                 func_80270090(0xF);
             } else {
-                D_8007AFF8->unk54 = (u8) D_212078[D_8007AFF8->unk40].unk45;
+                D_8007AFF8->unk54 = (u8) gWeaponInfo[D_8007AFF8->unk40].unk45;
                 func_80270090(2);
             }
             return;
@@ -163,7 +163,7 @@ void func_80271370(void) {
         {
             State71370 *p = D_8007AFF8;
             temp_f20 = p->unk60;
-            p->unk5C = D_212078[p->unk40].unk0D;
+            p->unk5C = gWeaponInfo[p->unk40].unk0D;
             p->unk60 = temp_f20 + 25.0f;
         }
         if (!((u8) D_8007AFF8->unk51 & 1)) {
@@ -200,15 +200,15 @@ void func_80271370(void) {
     temp_a0_4->unk2C = (f32) (temp_a0_4->unk2C + sp28[2]);
     D_800311F0 = 1;
     sp18[0] = temp_a0_4->unk24;
-    sp18[1] = temp_a0_4->unk28 + D_212078[D_8007AFF8->unk40].unk38;
+    sp18[1] = temp_a0_4->unk28 + gWeaponInfo[D_8007AFF8->unk40].unk38;
     sp18[2] = temp_a0_4->unk2C;
     temp_a0_5 = temp_a0_4->unk34;
-    func_8023A0DC(0.0f, 0.0f, (f32) D_212078[D_8007AFF8->unk40].unk3C, sp28, temp_a0_5);
+    func_8023A0DC(0.0f, 0.0f, (f32) gWeaponInfo[D_8007AFF8->unk40].unk3C, sp28, temp_a0_5);
     temp_v0 = D_8006A4FC;
     sp28[0] += temp_v0->unk24;
     sp28[1] = sp18[1];
     sp28[2] += temp_v0->unk2C;
-    func_802403D4(sp18, sp28, (f32) D_212078[D_8007AFF8->unk40].unk3C);
+    func_802403D4(sp18, sp28, (f32) gWeaponInfo[D_8007AFF8->unk40].unk3C);
     temp_f21 = (f32) D_8006A588;
     D_800311F0 = 0;
     if (!(D_8007AFF8->unk10C->unk1C & 0x20)) {
@@ -268,7 +268,7 @@ void func_80271370(void) {
             D_8007AFF8->unk3E = 0;
             D_8007AFF8->unk3D = 0x28;
             func_802776D8(0xF);
-            D_8007AFF8->unk54 = (u8) D_212078[D_8007AFF8->unk40].unk45;
+            D_8007AFF8->unk54 = (u8) gWeaponInfo[D_8007AFF8->unk40].unk45;
             D_8007AFF8->unk14 = 0x32;
             if (D_8007AFF8->unk48 & 8) {
                 D_8007AFF8->unk54 = 0x14U;
@@ -280,7 +280,7 @@ void func_80271370(void) {
             return;
         }
         func_802776D8(5);
-        D_8007AFF8->unk54 = (u8) D_212078[D_8007AFF8->unk40].unk45;
+        D_8007AFF8->unk54 = (u8) gWeaponInfo[D_8007AFF8->unk40].unk45;
         if ((D_8007AFF8->unk48 & 8) && (D_8007AFF8->unk4C > 0)) {
             D_8007AFF8->unk54 = 0x14U;
         }

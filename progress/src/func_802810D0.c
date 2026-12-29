@@ -26,7 +26,7 @@ typedef struct
 extern P_810D0 *D_8007AFF8;
 extern u16 D_80052776;
 extern O_810D0 *D_8006A4FC;
-extern T_810D0 D_212078[];
+extern T_810D0 gWeaponInfo[];
 f32 func_80271DE0(f32, f32, f32);
 void func_80270090(s32);
 void func_80280FB4(s32);
@@ -53,14 +53,14 @@ void func_802810D0(void)
     P_810D0 *q = D_8007AFF8;
     range = *((f32 *) 0x214ADC);
     offset_1 = *((f32 *) 0x214AE0);
-    temp = D_212078[q->type].height + offset_1;
+    temp = gWeaponInfo[q->type].height + offset_1;
     q->timer = 6;
     a = func_80271DE0(*((f32 *) 0x214AD8), temp, range);
     if (a == 0.0f)
     {
       a = *((f32 *) 0x214AE4);
     }
-    offset_2 = inline_fn(D_212078[D_8007AFF8->type].height + offset_1);
+    offset_2 = inline_fn(gWeaponInfo[D_8007AFF8->type].height + offset_1);
     limit = *((f32 *) 0x214AE8);
     b = func_80271DE0(limit, offset_2, range);
     do { if (b == 0.0f)

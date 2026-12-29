@@ -26,7 +26,7 @@ typedef struct { u8 pad0[0x40]; u8 type; } Ent;
 typedef struct { u8 pad0[0x138]; s8 timer; } Act;
 extern Actor *D_8006A4FC;
 extern Ent *D_8007AFF8;
-extern const Row D_212078[];
+extern const Row gWeaponInfo[];
 extern s32 D_80052774;
 void func_8023988C(void *);
 void func_80234CDC(void *);
@@ -51,7 +51,7 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
     end.x = D_8006A4FC->pos.x + step.x;
     end.y = D_8006A4FC->pos.y + step.y;
     end.z = D_8006A4FC->pos.z + step.z;
-    tr.radius = D_212078[D_8007AFF8->type].radius;
+    tr.radius = gWeaponInfo[D_8007AFF8->type].radius;
     tr.start.x = old.x;
     tr.start.y = old.y;
     tr.start.z = old.z;
@@ -69,7 +69,7 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
     pm.off.x = 0.0f;
     pm.off.y = 140.0f;
     pm.off.z = 0.0f;
-    pm.radius = D_212078[D_8007AFF8->type].radius;
+    pm.radius = gWeaponInfo[D_8007AFF8->type].radius;
     pm.unk14 = 4;
     tr.params = &pm;
     func_80234CDC(D_8006A4FC->list);

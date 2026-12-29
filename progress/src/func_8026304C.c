@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80236A18(M2C_UNK *, s32, s32);         /* extern */
+M2C_UNK calcAnglesToTarget(M2C_UNK *, s32, s32);         /* extern */
 extern M2C_UNK D_80075198;
 extern s32 D_800753E0;
 
 void func_8026304C(void *arg0) {
-    func_80236A18(&D_80075198, D_800753E0, arg0 + 0x18);
+    calcAnglesToTarget(&D_80075198, D_800753E0, arg0 + 0x18);
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) -M2C_FIELD(arg0, f32 *, 0x18);
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) -M2C_FIELD(arg0, f32 *, 0x1C);
     M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(&D_80075198, f32 *, 0);

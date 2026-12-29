@@ -23,7 +23,7 @@ void func_80234CDC(void);
 s32 func_80234CE8(f32 *, f32);
 void func_8023567C(CameraView *, f32);
 s32 func_8023641C(f32 *, f32);
-void func_80236A18(f32 *, f32 *, f32 *);
+void calcAnglesToTarget(f32 *, f32 *, f32 *);
 void func_80239A3C(f32);
 extern s32 D_8002D320;
 extern f32 D_8002D390[9];
@@ -201,7 +201,7 @@ void func_802630C8(Camera *arg0) {
     sp10[0] += sp20.x;
     sp10[1] += sp20.y;
     sp10[2] += sp20.z;
-    func_80236A18(&arg0->pos.x, sp10, &arg0->rot2.x);
+    calcAnglesToTarget(&arg0->pos.x, sp10, &arg0->rot2.x);
     arg0->rot2.x = 360.0f - arg0->rot2.x;
     arg0->rot2.y = 360.0f - arg0->rot2.y;
     d = arg0->rot2.x - arg0->rot.x;

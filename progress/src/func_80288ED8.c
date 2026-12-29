@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_8026F760(f32);
-extern u8 D_212078[];
+extern u8 gWeaponInfo[];
 extern void *D_8007AFF8;
 
 void func_80288ED8(void) {
     u8 *__base_D_212078;
-    __base_D_212078 = D_212078;
+    __base_D_212078 = gWeaponInfo;
     func_8026F760(M2C_FIELD(((M2C_FIELD(D_8007AFF8, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10));
 }

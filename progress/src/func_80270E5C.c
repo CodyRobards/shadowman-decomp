@@ -38,7 +38,7 @@ typedef struct {
 } EntityType;
 
 extern Entity *D_8007AFF8;
-extern const EntityType D_212078[];
+extern const EntityType gWeaponInfo[];
 extern u8 D_8007DB80;
 
 void func_80270090(u8);
@@ -70,7 +70,7 @@ void func_80270E5C(void) {
                 func_80274574(-1);
             }
         } else {
-fthr = 100 - D_212078[D_8007AFF8->kind].resistance; damage = D_8007AFF8->effect * fthr * 0.01f; damage *= 0.8f;
+fthr = 100 - gWeaponInfo[D_8007AFF8->kind].resistance; damage = D_8007AFF8->effect * fthr * 0.01f; damage *= 0.8f;
             if (D_8007AFF8->reaction == 0xE && !(D_8007AFF8->flags & 0x2000)) {
                 damage = D_8007AFF8->health;
             }
@@ -80,7 +80,7 @@ fthr = 100 - D_212078[D_8007AFF8->kind].resistance; damage = D_8007AFF8->effect 
             D_8007AFF8->health -= damage;
             D_8007AFF8->flags48 |= 0x10000;
             if (D_8007AFF8->flags48 & 0x800) {
-                pct = (s16)D_212078[D_8007AFF8->kind].health / 100;
+                pct = (s16)gWeaponInfo[D_8007AFF8->kind].health / 100;
                 if (D_8007AFF8->health <= pct * 20) {
                     D_8007AFF8->flags48 &= ~0x800;
                 }
@@ -94,7 +94,7 @@ fthr = 100 - D_212078[D_8007AFF8->kind].resistance; damage = D_8007AFF8->effect 
                 if (!(D_8007AFF8->flags & 0x4000)) {
                     D_8007AFF8->flags &= ~1;
                     D_8007AFF8->flags &= ~0x80000;
-                    if (D_212078[D_8007AFF8->kind].threshold <= damage) {
+                    if (gWeaponInfo[D_8007AFF8->kind].threshold <= damage) {
                         D_8007AFF8->flags |= 0x80000;
                         D_8007AFF8->flags48 &= ~0x4000;
                     } else { damage = 0.0f; }
