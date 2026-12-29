@@ -69,6 +69,11 @@ void func_8022F360(void);
 void func_8022FE7C(void *);
 s32 playSound(s16, s32, s32);
 
+/**
+ * Executes one command from an actor's script stream. It switches on the command opcode, performs that
+ * command's action (spawning or freeing actors, playing sounds, setting flags, triggering effects) and
+ * returns a pointer to the next command in the stream.
+ */
 void *executeScriptCommand(Command472C *cmd)
 {
     u8 *obj;
