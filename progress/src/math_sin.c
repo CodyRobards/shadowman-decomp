@@ -1,6 +1,6 @@
 extern f64 D_1024B0[];
 extern f32 D_1024F0;
-f32 math_sin(f32 arg0)
+f32 func_80113BE0(f32 arg0)
 {
   f32 x, xx, t, r, p;
   f64 *P;
