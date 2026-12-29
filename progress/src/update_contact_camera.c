@@ -54,21 +54,21 @@ typedef struct
   u8 unk00[4];
   s16 anim;
 } Animation;
-extern Control gContacts;
-extern Entry gContactEntries[];
-extern s32 gCameraEventFlags;
-extern s32 gActiveModel;
-extern Animation gCameraMotion;
-extern Camera gCamera;
-extern u8 gCameraPos[];
-extern Vec gCameraOffset;
+extern Control D_80044EB0;
+extern Entry D_8005EA80[];
+extern s32 D_80030E54;
+extern s32 D_80061A10;
+extern Animation D_80075518;
+extern Camera D_80075568;
+extern u8 D_8007558C[];
+extern Vec D_8007BE08;
 f32 sqrtf(f32, f32);
 void func_80109DB4(s32);
-void start_motion(void *, void *, s32, s32, s32, s32);
-void add_camera_shake(f32, void *, s32, s32);
-void spawn_effect_once(s32, s32);
-void clear_slot_actors(s32);
-void update_contact_camera(Object *obj)
+void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void func_80267F78(f32, void *, s32, s32);
+void func_802A52E4(s32, s32);
+void func_802C0C1C(s32);
+void func_8024CC4C(Object *obj)
 {
   Vec offset;
   Vec result;
@@ -115,23 +115,23 @@ void update_contact_camera(Object *obj)
   {
     return;
   }
-  control = &gContacts;
+  control = &D_80044EB0;
   if ((!control->active) || (!control->enabled))
   {
     return;
   }
-  entries = gContactEntries;
+  entries = D_8005EA80;
   entry = entries + control->index;
   id = entry->id;
   selected = entry->actor;
-  gActiveModel = id;
+  D_80061A10 = id;
   if (selected != actor)
   {
     return;
   }
-  if (gCameraEventFlags & 1)
+  if (D_80030E54 & 1)
   {
-    cam = &gCamera;
+    cam = &D_80075568;
     x = actor->pos.x - cam->pos.x;
     y = actor->pos.y - cam->pos.y;
     z = actor->pos.z - cam->pos.z;
@@ -157,9 +157,9 @@ void update_contact_camera(Object *obj)
     {
       return;
     }
-    clear_slot_actors(1);
-    spawn_effect_once(1, 9);
-    spawn_effect_once(1, 0xD);
+    func_802C0C1C(1);
+    func_802A52E4(1, 9);
+    func_802A52E4(1, 0xD);
     intDiff = (s32) (cam->yaw - actor->yaw);
     if (intDiff < 0)
     {
@@ -196,9 +196,9 @@ void update_contact_camera(Object *obj)
       if ((diff < 200.0f) && (160.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-start_motion(&gCamera, &gCameraMotion, 0x50, 0xA, 0, 2);
+func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
 do {
-cam = &gCamera;
+cam = &D_80075568;
 cam->yaw = actor->yaw - 180.0f;
 } while (0);
 state->direction = 1;
@@ -211,14 +211,14 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 
         result.x += actor->pos.x; result.y += actor->pos.y; fz = result.z + actor->pos.z;
         newX = result.x - cam->pos.x; newY = result.y - cam->pos.y;
-        gCameraOffset.x = newX; newZ = fz - cam->pos.z; gCameraOffset.y = newY; result.z = fz;
+        D_8007BE08.x = newX; newZ = fz - cam->pos.z; D_8007BE08.y = newY; result.z = fz;
         cam->pos = result;
-        gCameraOffset.z = newZ;
+        D_8007BE08.z = newZ;
 } else if ((diff < 20.0f) || (340.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-start_motion(&gCamera, &gCameraMotion, 0x50, 0xA, 0, 2);
-cam = &gCamera;
+func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
+cam = &D_80075568;
 do {
 cam->yaw = actor->yaw;
 state->direction = -1;
@@ -231,22 +231,22 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 
         result.x += actor->pos.x; result.y += actor->pos.y; fz = result.z + actor->pos.z;
         newX = result.x - cam->pos.x; newY = result.y - cam->pos.y;
-        gCameraOffset.x = newX; newZ = fz - cam->pos.z; gCameraOffset.y = newY; result.z = fz;
+        D_8007BE08.x = newX; newZ = fz - cam->pos.z; D_8007BE08.y = newY; result.z = fz;
         cam->pos = result;
-        gCameraOffset.z = newZ;
+        D_8007BE08.z = newZ;
 
 } while (0);}
     }
   }
   else
   {
-    anim = &gCameraMotion;
+    anim = &D_80075518;
     if (anim->anim != 0x90)
     {
       func_80109DB4(0);
-      arg = gCameraPos;
-      add_camera_shake(1000.0f, arg, 3, 0);
-      start_motion(arg - 0x24, anim, 0x90, 0xA, 0, 2);
+      arg = D_8007558C;
+      func_80267F78(1000.0f, arg, 3, 0);
+      func_8023DF7C(arg - 0x24, anim, 0x90, 0xA, 0, 2);
     }
   }
 }
