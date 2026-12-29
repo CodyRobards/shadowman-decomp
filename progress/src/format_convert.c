@@ -92,7 +92,7 @@ void format_convert(S_func_80118D24_arg0 *st, s32 *args, u8 spec, u8 *out)
         }
         return;
     case_p:
-        LL(st) = (s32)*(void **)VA4(args);
+        LL(st) = (s32)(long)*(void **)VA4(args);
         st->unk_08 = &out[st->unk_0C];
         format_number(st, 'x');
         return;
