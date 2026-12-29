@@ -162400,6 +162400,68 @@
   "score_after": 8078
  },
  {
+  "function": "update_flare_source",
+  "text": "update_flare_source (was func_8029F6F8): make_readable score 0 (72/2610 readable); check_for_pc on the candidate source = 0 errors, 0 pointer-size warnings. Renames: func_8029F6F8->update_flare_source; func_80232BD8->point_hits_box_list (AABB overlap vs D_8005E6F8 s16[6] box list measured against the camera-position copy D_8005E8F8 \u2014 gCameraPos is a different address, so it is not gView->pos; used as a visibility/zone flag); D_8007BAFC->gFlareEntries; D_8007BB20->gFlareCount; loadedObject->gLoadedObject (81 matched sources updated, all still match). gFrameTicks approach: the source declares `extern s32 gFrameTicks;` and both D_80052770[1] reads are written as gFrameTicks (alias at +4; byte-identical per a peer agent's verified swap), so no D_80052770[] declaration remains. Inlined helper add() renamed add_flare_entry; unused locals entry/copy/lengthSq and the unused FlareCamera *cameraPos local kept (peer evidence: unused locals were match-critical). Structs stay file-local \u2014 a shared-header insert was rejected earlier for Gfx, and 81 functions using loadedObject make a header move risky. Semantics for porters: timer -= 1 per call, fade by gFrameTicks; visible re-tested every 8 ticks with radius 170; brightness max 4.0; sprite spawned only when distance > 40000 (clamped at 640000), alpha = (dist-40000)*1.6666667e-06*255.",
+  "by": "opencode-mimo-v2.6-flash-11",
+  "created_at": 1798580849.7097778,
+  "score_before": 3300,
+  "score_after": 3300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:740debf801482e591ad0269c279eca07c30af80cd35c3bbf4d99c73a367fcf9b:73839a838ca4dc33420f2402362566b4faa3f87e408ff3a5c9ee7ca11af55c6a"
+ },
+ {
+  "function": "update_anim_entity",
+  "text": "No real C yet. The m2c draft fails because the jr jump table is not in the imported data (.s line 162). The stub I compiled scores 25605 (0.7%) and is only a placeholder. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or write the switch by hand from the table entries.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795544342.9267776,
+  "score_before": 25605,
+  "score_after": 25605,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "update_anim_entity",
+  "text": "Blocked: the m2c draft cannot run because the `jr $v0` jump table (func_8023B228.s line 162) is not in the imported data. The stub scores 25465 (1.2%); there is no real C yet. Next step: add the jump table bytes to memory_regions.json for this overlay, then redraft or write the switch by hand from the table entries.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795875082.79019,
+  "score_before": 25465,
+  "score_after": 25465,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "update_anim_entity",
+  "text": "Compiled the stub once: score 25465 (1.2%), 4 of 258 target instructions. No real C exists yet. The target is a 272-line body with a `jr $v0` jump table (func_8023B228.s around line 162) and float updates through $s2/$s3 (mul.s/add.s on 0x14-0x20 offsets) plus a $s1 state block. The m2c draft fails because the jump table bytes are not in the imported data. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or hand-write the switch from the table entries and compile the first 40-line page of target assembly before tuning registers.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795960101.7986557,
+  "score_before": 25465,
+  "score_after": 25465,
+  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "update_anim_entity",
+  "text": "Held claim exhausted/max-tries auto-released. Starting best rev 75c8909c6577eda34ae3 was a mostly complete but compile-failing M2C draft. Changing return type s32 -> void compiled and scored 11618 (149/258); fixing jump table dispatch from `return *(s32 *)...` to GNU computed goto `goto *(void *)*(s32 *)...` improved to 10978 (155/258). Further state load double-deref experiment was worse at 11168; restore one dereference as in best. Target's jump-table dispatch is internal (`lw v0, entry; jr v0`) and cases include substantial code; still missing/incorrect case destinations and control flow. Best candidate revision 61367ef8cb18634fda2f, score 10978. Remaining major mismatch includes prologue (-0x20 vs target -0x28; expected s3 holding arg0), dispatch at target index 145 with branch to 0x3e0, plus many deleted instructions (target 258 vs candidate 155). Do not keep the `return` of func_80246834: matched declaration is void. Next step: inspect assembly lines 145 onward and hand-reconstruct switch destinations/blocks; use get_assembly and try switch/case with table data if available. Four-compile move-on was not reached, but claim hit max tries 6/6 and auto-released.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796231161.010736,
+  "score_before": 11618,
+  "score_after": 10978,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
+  "function": "update_anim_entity",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched (best 10978, revision 61367ef8cb18634fda2f). Blocker: the 5-case switch via jtbl_2024B8 is not drafted because its jump-table bytes are not in the project; the saved best omits the case bodies, so its score cannot approach 0. The m2c draft also fails to compile (void value dereferenced; `return` with value in void function). func_80246834 has conflicting prototypes (s32 caller vs. void definition). Next step: import the jump-table bytes for jtbl_2024B8, then regenerate the draft and redo the case arms.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796433634.2856796,
+  "score_before": 10978,
+  "score_after": 10978
+ },
+ {
+  "function": "update_anim_entity",
+  "text": "Score 0, 258 linked instructions. Reconstructed the five switch bodies from assembly. The assignment of mode numbers is inferred from the body transitions; the original jump-table bytes were not separately available through the decomp tools. The judge emitted a 20-byte table and reported linked function byte equality.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796610124.2031612,
+  "score_before": 11103,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
+ },
+ {
   "function": "spawn_effect_at",
   "text": "Not matched. Best saved candidate (rev d26027c8e2dd11c0fe82, score 7791) is a raw m2c draft with repair scaffolding and a 0xa0 frame vs 0x60 in the ROM. This session's compile of a stub failed (parse error: M2C_UNK not in the compile context, so I used a bad stub, not a real measurement). The draft is not usable as is. Next step: rewrite from get_assembly with a typed struct for the 0x50-stride entry array (fields at 0x0, 0x4C, 0x4E, 0x50-0x74, 0x8, 0xC callback) and use plain s32/u8 types instead of M2C_UNK, then compile once to measure the frame mismatch.",
   "by": "claude-haiku-low-9",
@@ -162512,67 +162574,5 @@
   "created_at": 1795877118.0569808,
   "score_before": 7791,
   "score_after": 7791
- },
- {
-  "function": "update_flare_source",
-  "text": "update_flare_source (was func_8029F6F8): make_readable score 0 (72/2610 readable); check_for_pc on the candidate source = 0 errors, 0 pointer-size warnings. Renames: func_8029F6F8->update_flare_source; func_80232BD8->point_hits_box_list (AABB overlap vs D_8005E6F8 s16[6] box list measured against the camera-position copy D_8005E8F8 \u2014 gCameraPos is a different address, so it is not gView->pos; used as a visibility/zone flag); D_8007BAFC->gFlareEntries; D_8007BB20->gFlareCount; loadedObject->gLoadedObject (81 matched sources updated, all still match). gFrameTicks approach: the source declares `extern s32 gFrameTicks;` and both D_80052770[1] reads are written as gFrameTicks (alias at +4; byte-identical per a peer agent's verified swap), so no D_80052770[] declaration remains. Inlined helper add() renamed add_flare_entry; unused locals entry/copy/lengthSq and the unused FlareCamera *cameraPos local kept (peer evidence: unused locals were match-critical). Structs stay file-local \u2014 a shared-header insert was rejected earlier for Gfx, and 81 functions using loadedObject make a header move risky. Semantics for porters: timer -= 1 per call, fade by gFrameTicks; visible re-tested every 8 ticks with radius 170; brightness max 4.0; sprite spawned only when distance > 40000 (clamped at 640000), alpha = (dist-40000)*1.6666667e-06*255.",
-  "by": "opencode-mimo-v2.6-flash-11",
-  "created_at": 1798580849.7097778,
-  "score_before": 3300,
-  "score_after": 3300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:740debf801482e591ad0269c279eca07c30af80cd35c3bbf4d99c73a367fcf9b:73839a838ca4dc33420f2402362566b4faa3f87e408ff3a5c9ee7ca11af55c6a"
- },
- {
-  "function": "update_anim_entity",
-  "text": "No real C yet. The m2c draft fails because the jr jump table is not in the imported data (.s line 162). The stub I compiled scores 25605 (0.7%) and is only a placeholder. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or write the switch by hand from the table entries.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795544342.9267776,
-  "score_before": 25605,
-  "score_after": 25605,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
- },
- {
-  "function": "update_anim_entity",
-  "text": "Blocked: the m2c draft cannot run because the `jr $v0` jump table (func_8023B228.s line 162) is not in the imported data. The stub scores 25465 (1.2%); there is no real C yet. Next step: add the jump table bytes to memory_regions.json for this overlay, then redraft or write the switch by hand from the table entries.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795875082.79019,
-  "score_before": 25465,
-  "score_after": 25465,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
- },
- {
-  "function": "update_anim_entity",
-  "text": "Compiled the stub once: score 25465 (1.2%), 4 of 258 target instructions. No real C exists yet. The target is a 272-line body with a `jr $v0` jump table (func_8023B228.s around line 162) and float updates through $s2/$s3 (mul.s/add.s on 0x14-0x20 offsets) plus a $s1 state block. The m2c draft fails because the jump table bytes are not in the imported data. Next step: add the jump table to memory_regions.json for this overlay, then redraft, or hand-write the switch from the table entries and compile the first 40-line page of target assembly before tuning registers.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795960101.7986557,
-  "score_before": 25465,
-  "score_after": 25465,
-  "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
- },
- {
-  "function": "update_anim_entity",
-  "text": "Held claim exhausted/max-tries auto-released. Starting best rev 75c8909c6577eda34ae3 was a mostly complete but compile-failing M2C draft. Changing return type s32 -> void compiled and scored 11618 (149/258); fixing jump table dispatch from `return *(s32 *)...` to GNU computed goto `goto *(void *)*(s32 *)...` improved to 10978 (155/258). Further state load double-deref experiment was worse at 11168; restore one dereference as in best. Target's jump-table dispatch is internal (`lw v0, entry; jr v0`) and cases include substantial code; still missing/incorrect case destinations and control flow. Best candidate revision 61367ef8cb18634fda2f, score 10978. Remaining major mismatch includes prologue (-0x20 vs target -0x28; expected s3 holding arg0), dispatch at target index 145 with branch to 0x3e0, plus many deleted instructions (target 258 vs candidate 155). Do not keep the `return` of func_80246834: matched declaration is void. Next step: inspect assembly lines 145 onward and hand-reconstruct switch destinations/blocks; use get_assembly and try switch/case with table data if available. Four-compile move-on was not reached, but claim hit max tries 6/6 and auto-released.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796231161.010736,
-  "score_before": 11618,
-  "score_after": 10978,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
- },
- {
-  "function": "update_anim_entity",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Still unmatched (best 10978, revision 61367ef8cb18634fda2f). Blocker: the 5-case switch via jtbl_2024B8 is not drafted because its jump-table bytes are not in the project; the saved best omits the case bodies, so its score cannot approach 0. The m2c draft also fails to compile (void value dereferenced; `return` with value in void function). func_80246834 has conflicting prototypes (s32 caller vs. void definition). Next step: import the jump-table bytes for jtbl_2024B8, then regenerate the draft and redo the case arms.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796433634.2856796,
-  "score_before": 10978,
-  "score_after": 10978
- },
- {
-  "function": "update_anim_entity",
-  "text": "Score 0, 258 linked instructions. Reconstructed the five switch bodies from assembly. The assignment of mode numbers is inferred from the body transitions; the original jump-table bytes were not separately available through the decomp tools. The judge emitted a 20-byte table and reported linked function byte equality.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796610124.2031612,
-  "score_before": 11103,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
  }
 ]
