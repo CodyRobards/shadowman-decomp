@@ -1,78 +1,93 @@
-typedef struct { f32 x, y, z; } Vec3_802BC4F0;
-typedef struct { u8 pad0[0x20]; Vec3_802BC4F0 v; f32 f; } Entry_802BC4F0;
-typedef struct { u8 pad0[0x1C]; u16 flags; u8 pad1E[0x26]; Entry_802BC4F0 *entries; } Obj_802BC4F0;
+/* A 3-float vector: aim angles (x pitch, y yaw, z roll), a direction or a position. */
+typedef struct { f32 x, y, z; } Vec3;
+
+/* One aim entry: the pitch/yaw angles it holds (0x20) and the weight the aim
+ * eases toward a target value, or toward zero when the aim is released (0x2C). */
+typedef struct { u8 pad0[0x20]; Vec3 angles; f32 weight; } AimEntry;
+
+/* Aim state: flags at 0x1C (bit 0x100 = ignore the target and follow the
+ * fallback direction) and the entry array pointer at 0x44. */
+typedef struct { u8 pad0[0x1C]; u16 flags; u8 pad1E[0x26]; AimEntry *entries; } AimState;
 extern s32 gFrameTicks;
 extern s32 gUnderwater;
 f32 fabsf(f32);
-void setMem(Vec3_802BC4F0 *, s32, s32);
-f32 func_8011B7E0(f32, f32);
-void update_aim_entry(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, Vec3_802BC4F0 *arg4, Vec3_802BC4F0 *arg5, f32 arg6) {
-    Vec3_802BC4F0 ang;
-    Vec3_802BC4F0 diff;
+void setMem(Vec3 *, s32, s32);
+/* The ROM symbol sqrtf is this game's two-float atan2-style helper, not a scalar sqrt. */
+f32 sqrtf(f32, f32);
+
+/**
+ * Updates one aim entry of an aim state each frame. In release mode (mode 0) it
+ * eases the entry's weight toward zero and, once it is negligible, clears the
+ * entry's angles; in aim mode it points the entry at the fallback direction (when
+ * there is no target or flag 0x100 forces it, lowering the pitch underwater) or
+ * at the target seen from the origin, wrapping the yaw into range and easing the
+ * weight toward that mode's target value. The easing runs once per tick in
+ * gFrameTicks, so the speed does not depend on the frame rate.
+ */
+void update_aim_entry(s32 index, s32 mode, AimState *state, Vec3 *target, Vec3 *fallback, Vec3 *origin, f32 yawOffset) {
+    Vec3 angles;
+    Vec3 diff;
     f32 len;
     f32 scale;
     s32 i;
-    f32 a6;
-    a6 = arg6;
-    setMem(&ang, 0, 0xC);
-    if (arg1 == 0) {
-        if (arg2->entries[arg0].f != 0.0f) {
+    f32 yawAdj;
+    yawAdj = yawOffset;
+    setMem(&angles, 0, 0xC);
+    if (mode == 0) {
+        if (state->entries[index].weight != 0.0f) {
             for (i = 0; i < gFrameTicks; i++) {
-                arg2->entries[arg0].f = arg2->entries[arg0].f - arg2->entries[arg0].f * *(f32 *)0x218030;
+                state->entries[index].weight = state->entries[index].weight - state->entries[index].weight * *(f32 *)0x218030;
             }
-            if (fabsf(arg2->entries[arg0].f) < *(f32 *)0x218034) {
-                arg2->entries[arg0].f = 0.0f;
-                arg2->entries[arg0].v.x = 0.0f;
-                arg2->entries[arg0].v.y = 0.0f;
-                arg2->entries[arg0].v.z = 0.0f;
+            if (fabsf(state->entries[index].weight) < *(f32 *)0x218034) {
+                state->entries[index].weight = 0.0f;
+                state->entries[index].angles.x = 0.0f;
+                state->entries[index].angles.y = 0.0f;
+                state->entries[index].angles.z = 0.0f;
             }
         }
     } else {
-        if ((arg3 == NULL) || ((arg2->flags & 0x100) != 0)) {
-            ang.y = arg4->y;
-            if (((arg2->flags & 0x100) != 0) && (gUnderwater != 0)) {
-                ang.x = arg4->x - *(f32 *)0x218038;
+        if ((target == NULL) || ((state->flags & 0x100) != 0)) {
+            angles.y = fallback->y;
+            if (((state->flags & 0x100) != 0) && (gUnderwater != 0)) {
+                angles.x = fallback->x - *(f32 *)0x218038;
             } else {
-                ang.x = arg4->x;
+                angles.x = fallback->x;
             }
-            if (ang.y < *(f32 *)0x21803C) {
-                ang.y += *(f32 *)0x218040;
+            if (angles.y < *(f32 *)0x21803C) {
+                angles.y += *(f32 *)0x218040;
             }
-            if (ang.y > *(f32 *)0x218044) {
-                ang.y -= *(f32 *)0x218048;
+            if (angles.y > *(f32 *)0x218044) {
+                angles.y -= *(f32 *)0x218048;
             }
             for (i = 0; i < gFrameTicks; i++) {
-                arg2->entries[arg0].f = arg2->entries[arg0].f + (*(f32 *)0x21804C - arg2->entries[arg0].f) * *(f32 *)0x218050;
+                state->entries[index].weight = state->entries[index].weight + (*(f32 *)0x21804C - state->entries[index].weight) * *(f32 *)0x218050;
             }
         } else {
-            diff.x = arg3->x - arg5->x;
-            diff.y = arg3->y - arg5->y;
-            diff.z = arg3->z - arg5->z;
+            diff.x = target->x - origin->x;
+            diff.y = target->y - origin->y;
+            diff.z = target->z - origin->z;
             len = __builtin_sqrtf(diff.x * diff.x + diff.z * diff.z);
             if (len == 0.0f) {
                 return;
             }
             scale = *(f32 *)0x218054;
-            ang.x = func_8011B7E0(-diff.y, len) * scale;
+            angles.x = sqrtf(-diff.y, len) * scale;
             if (diff.z != 0.0f) {
-                ang.y = func_8011B7E0(diff.x, diff.z) * scale;
+                angles.y = sqrtf(diff.x, diff.z) * scale;
             } else {
-                ang.y = ((diff.x * *(f32 *)0x218058) / fabsf(diff.x)) * scale;
+                angles.y = ((diff.x * *(f32 *)0x218058) / fabsf(diff.x)) * scale;
             }
-            if (ang.y < *(f32 *)0x21805C) {
-                ang.y += *(f32 *)0x218060;
+            if (angles.y < *(f32 *)0x21805C) {
+                angles.y += *(f32 *)0x218060;
             }
-            if (ang.y > *(f32 *)0x218064) {
-                ang.y -= *(f32 *)0x218068;
+            if (angles.y > *(f32 *)0x218064) {
+                angles.y -= *(f32 *)0x218068;
             }
             for (i = 0; i < gFrameTicks; i++) {
-                arg2->entries[arg0].f = arg2->entries[arg0].f + (*(f32 *)0x21806C - arg2->entries[arg0].f) * *(f32 *)0x218070;
+                state->entries[index].weight = state->entries[index].weight + (*(f32 *)0x21806C - state->entries[index].weight) * *(f32 *)0x218070;
             }
         }
-        arg2->entries[arg0].v = ang;
-        arg2->entries[arg0].v.y += a6;
+        state->entries[index].angles = angles;
+        state->entries[index].angles.y += yawAdj;
     }
 }
-
-
-
