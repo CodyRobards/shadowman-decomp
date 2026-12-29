@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8025BF10(s32);                         /* extern */
+M2C_UNK retire_actor(s32);                         /* extern */
 extern s32 D_8007AFAC;
 
 void func_802737DC(void) {
-    func_8025BF10(D_8007AFAC);
+    retire_actor(D_8007AFAC);
 }
 

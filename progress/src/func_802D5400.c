@@ -1,7 +1,7 @@
 typedef struct { char pad[0x64]; s32 f64; char pad2[0x18]; s32 f80; char pad3[4]; s32 f88; } Obj;
 typedef struct { char pad[8]; Obj *p8; char pad2[8]; } R;
 s32 memBlockFree(s32);
-s32 func_8025BF10(s32);
+s32 retire_actor(s32);
 extern R D_80045930[];
 
 void *func_802D5400(char *arg0) {
@@ -17,7 +17,7 @@ void *func_802D5400(char *arg0) {
                 s0->p8->f64 = 0;
                 s0->p8->f80 = 0;
             }
-            func_8025BF10(s1->p8->f88);
+            retire_actor(s1->p8->f88);
             s1->p8 = 0;
         }
     }

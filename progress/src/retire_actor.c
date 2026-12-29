@@ -3,7 +3,7 @@ s32 func_802393D4();
 extern s32 D_80074BA0;
 extern s32 D_80074BA8;
 
-void func_8025BF10(S *arg0) {
+void retire_actor(S *arg0) {
     s32 v;
     arg0->a = 0x10;
     if (arg0->b == 1) {

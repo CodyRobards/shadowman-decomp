@@ -7,7 +7,7 @@ extern f32 D_8002DC50[];
 extern s32 D_8002DC58;
 extern s32 D_80052768;
 extern s32 gLevelId;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 
 typedef struct { f32 x, y, z; } V3;
 typedef struct { u8 pad[0x12]; u16 h12; } Sub64;
@@ -42,7 +42,7 @@ void func_80249EA8(Arg *arg0) {
 
     o = arg0->obj;
     st = o->st;
-    if (D_80074BF4 & 1) {
+    if (gUpdateFlags & 1) {
         if (st->init == 0) {
             st->base.x = o->p18.x;
             st->base.y = o->p18.y;
@@ -94,7 +94,7 @@ void func_80249EA8(Arg *arg0) {
             o->p58.z = o->p24.z;
         }
     }
-    if (D_80074BF4 & 2) {
+    if (gUpdateFlags & 2) {
         sp = o->pos;
         sp.y -= (f32)o->p64->h12 - *(f32 *)0x202DFC;
         *(s32 *)&o->p58.x = 0;

@@ -14,7 +14,7 @@ f32 func_8023B800(void *, void *);
 s32 func_802546D0(Obj *, f32);
 s32 func_80254770(Obj *, f32);
 s32 func_8025A390(s32);
-void func_8025BF10(Actor *);
+void retire_actor(Actor *);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3f *);
 void func_8026E26C(s32);
@@ -64,7 +64,7 @@ void func_802548FC(Actor *arg0) {
         D_8002DC40 = 1;
     }
     if (arg0->id == 0x12A && door->state == 3) {
-        func_8025BF10(arg0);
+        retire_actor(arg0);
         return;
     }
     near = 0;

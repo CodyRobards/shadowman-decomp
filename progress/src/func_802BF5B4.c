@@ -8,7 +8,7 @@ extern f32 D_80045440;
 extern s16 D_80045624[];
 extern u8 *gView;
 extern s32 D_80072C18;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 extern s32 gAltViewActive;
 extern G_802BF5B4 gCameraMotion;
 extern u8 D_8007BDF8;
@@ -31,7 +31,7 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
     f32 dx, dy, dz;
     s32 n;
 
-    if (D_80074BF4 & 2) {
+    if (gUpdateFlags & 2) {
         if (gCameraMotion.unk4 != 0xB0 && D_8007BDF8 != 0 && gAltViewActive == 0) {
             obj = arg0->unk8;
             if (D_80045440 > 0.0f) {

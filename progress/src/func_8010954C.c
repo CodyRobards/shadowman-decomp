@@ -2,7 +2,7 @@ static __inline__ u16 __repair_inline(u16 a) { return a; }
 extern s32 randomNext(u16);
 extern void playSound(s16, s32, s32);
 extern u16 D_80052776;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 
 void func_8010954C(void *arg0) {
     s16 temp_v0;
@@ -10,7 +10,7 @@ void func_8010954C(void *arg0) {
     u16 temp_a0;
     u8 *temp_s0;
 
-    if (D_80074BF4 & 1) {
+    if (gUpdateFlags & 1) {
         temp_s0 = (u8 *)arg0 + 8;
         temp_a0 = __repair_inline(*(s16 *)(temp_s0 + 4));
         if (*(s16 *)(temp_s0 + 4) == *(s16 *)(temp_s0 + 6)) {

@@ -22,14 +22,14 @@ extern VecA550 D_8002E04C[];
 extern void *D_80072C50[];
 extern VecA550 D_80072C70[];
 extern s32 gLevelId;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 extern u8 D_8007DB98;
 void *play_sound_at(s32, s32, u16);
 u32 randomNext(void);
 void func_8022E848(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8025B6C0(void);
+void update_actor(void);
 void spawnEffect(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 void func_8025A550(ObjectA550 *obj)
@@ -39,8 +39,8 @@ void func_8025A550(ObjectA550 *obj)
   {
     return;
   }
-  func_8025B6C0();
-  if (!(D_80074BF4 & 2))
+  update_actor();
+  if (!(gUpdateFlags & 2))
   {
     return;
   }

@@ -94,7 +94,7 @@ extern s32 D_8006A504;
 extern M2C_UNK gSweepState;
 extern s32 D_8006A5B8;
 extern s32 D_80072C18;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 extern M2C_UNK D_80075078;
 extern s32 gAltViewActive;
 extern s32 D_800753E4;
@@ -355,7 +355,7 @@ void func_802BE3D8(void) {
     void *var_s0_4;
 
     if (gCamera.slot != -1) {
-        if (D_80074BF4 & 1) {
+        if (gUpdateFlags & 1) {
             {
                 s32 *p = (s32 *)&D_8003A4F4;
                 p[0x2C1] = 0;
@@ -564,7 +564,7 @@ block_19:
             D_80044E98 = D_8002D422;
             gQueuedInput = D_8002D426;
         }
-        if (D_80074BF4 & 2) {
+        if (gUpdateFlags & 2) {
             set_active_model(gObjectList, gCamera.slot, 0);
             gCamera.position.x = (f32) (gCamera.position.x - M2C_FIELD(&gCameraOffset, f32 *, 0));
             gCamera.position.y = (f32) (gCamera.position.y - M2C_FIELD(&gCameraOffset, f32 *, 4));

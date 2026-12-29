@@ -2,7 +2,7 @@ s32 playSound(s32, void *, s32);
 s32 randomNext();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_8025BF10(void *);
+s32 retire_actor(void *);
 s32 func_8029ACC8(s32, s32, f32 *, f32 *, f32 *, f32 *, f32, f32);
 extern s32 D_80075510;
 struct Words3
@@ -78,7 +78,7 @@ void func_80247F98(void *arg0)
   }
   if (arg0 != D_80075510)
   {
-    func_8025BF10(arg0);
+    retire_actor(arg0);
   }
 }
 

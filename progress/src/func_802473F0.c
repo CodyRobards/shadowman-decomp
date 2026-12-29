@@ -4,7 +4,7 @@ s32 func_8026AF1C(volatile short);
 s32 func_8026B17C(void *);
 s32 func_8026BA68(s16, s32);
 extern f32 D_80045440;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 extern s32 gAltViewActive;
 extern s32 D_80075558;
 extern s32 D_8007BEA8;
@@ -27,7 +27,7 @@ void func_802473F0(void *arg0)
     func_8026BA68(*((s16 *) (((char *) arg0) + 0x14)), 0);
     return;
   }
-  if ((D_80074BF4 & 2) && ((!(D_80045440 > 0.0f)) || ((temp_v0 = ((*((s16 *) (((char *) arg0) + 0x14))) << 6) + D_80075558, temp_fv0f = (*((f32 *) (((char *) temp_v0) + 0x24))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 0))), temp_fv1f = (*((f32 *) (((char *) temp_v0) + 0x28))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 4))), temp_fv0 = (*((f32 *) (((char *) temp_v0) + 0x2C))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 8))), !((((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f)) + (temp_fv0 * temp_fv0)) < D_80045440)))))
+  if ((gUpdateFlags & 2) && ((!(D_80045440 > 0.0f)) || ((temp_v0 = ((*((s16 *) (((char *) arg0) + 0x14))) << 6) + D_80075558, temp_fv0f = (*((f32 *) (((char *) temp_v0) + 0x24))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 0))), temp_fv1f = (*((f32 *) (((char *) temp_v0) + 0x28))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 4))), temp_fv0 = (*((f32 *) (((char *) temp_v0) + 0x2C))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 8))), !((((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f)) + (temp_fv0 * temp_fv0)) < D_80045440)))))
   {
     temp_a0 = *((s16 *) (((char *) arg0) + 0x14));
     if (inline_fn(temp_a0))

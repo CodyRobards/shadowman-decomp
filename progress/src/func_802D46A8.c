@@ -18,13 +18,13 @@ M2C_UNK func_8023981C(s32);                         /* extern */
 M2C_UNK func_802398C8(s32, s32, s32);               /* extern */
 extern s32 loadedObject;
 extern s32 gView;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 
 void func_802D46A8(void *arg0) {
     s32 temp_a0;
     void *temp_s1;
 
-    if (D_80074BF4 & 2) {
+    if (gUpdateFlags & 2) {
         temp_s1 = M2C_FIELD(arg0, void **, 8);
         func_802397D0(gView + 0x3C);
         temp_a0 = gView + 0x3C;

@@ -8,7 +8,7 @@ extern char D_8001E5B0[];
 extern s32 D_8002E0A0;
 extern s32 gObjectListHeads;
 extern s32 D_800458F0;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 inline static s32 inline_fn(void *arg0)
 {
   return *((s32 *) (((char *) arg0) + 4));
@@ -26,7 +26,7 @@ void func_801096B0(void *arg0)
   s8 temp_v0_2;
   void *temp_s0;
   temp_s0 = ((char *) arg0) + 8;
-  if (D_80074BF4 & 1)
+  if (gUpdateFlags & 1)
   {
     func_80108DA8(&sp18, *((s32 *) (((char *) arg0) + 8)));
     var_s1 = (s32) func_80108D1C(&sp18, *((u32 *) (D_8001E5B0 + ((*((u16 *) (((char *) temp_s0) + 6))) * 0xC))));

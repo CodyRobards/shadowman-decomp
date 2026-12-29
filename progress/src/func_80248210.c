@@ -53,7 +53,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 anglesToMatrix();
 Actor *spawn_object();
-s32 func_8025BF10();
+s32 retire_actor();
 s32 func_8025FEA0();
 s32 get_state_value();
 s32 func_8026E4CC();
@@ -70,12 +70,12 @@ extern char D_203AEC[];
 extern char D_203F90[];
 extern s16 D_8002DC44;
 extern s16 D_8002DC46;
-extern s32 D_8002DC48;
+extern s32 gFragLifeTicks;
 extern s32 D_8005EA0C;
 extern Model D_80072CB8;
-extern Vec3f D_80072D18[];
+extern Vec3f gFragVelocity[];
 extern Actor *D_80073328;
-extern f32 D_80073390[][12];
+extern f32 gFragRotation[][12];
 extern Game *gEffectContactOwner;
 extern s32 gLevelId;
 extern Ent209890 gLevels[];
@@ -104,13 +104,13 @@ void func_80248210(Actor *arg0) {
     total = 0;
     setMem(&rot, 0, 0xC);
     spawned = NULL;
-    if (D_8002DC48 != 0) {
-        func_8025BF10(D_80073328);
+    if (gFragLifeTicks != 0) {
+        retire_actor(D_80073328);
     }
     saved = D_8005EA0C;
     obj = arg0->obj;
     D_80073328 = arg0;
-    D_8002DC48 = 0xC8;
+    gFragLifeTicks = 0xC8;
     D_8005EA0C = obj->m71;
     if (arg0->kind->flags & 0x10) {
         func_8026E4CC(obj, 0);
@@ -188,13 +188,13 @@ dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;out
                     dst[j].index = n;
                     dst[j].unk4 = 0;
                 }
-                D_80072D18[i].x = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.5f;
-                D_80072D18[i].y = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.25f;
-                D_80072D18[i].z = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.5f;
+                gFragVelocity[i].x = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.5f;
+                gFragVelocity[i].y = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.25f;
+                gFragVelocity[i].z = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.5f;
                 rot.x = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
                 rot.y = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
                 rot.z = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
-                anglesToMatrix(&rot, D_80073390[i]);
+                anglesToMatrix(&rot, gFragRotation[i]);
             }
 D_80072CB8.m32 = cnt = total < 0x201 ? total : 0x200; D_80072CB8.m36 = cnt; D_80072CB8.m38 = cnt;            D_80072CB8.meshCount = obj->model->meshCount > 0x80 ? 0x80 : obj->model->meshCount;
             D_80072CB8.m1C = obj->model->m1C;

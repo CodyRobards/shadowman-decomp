@@ -1,6 +1,6 @@
 s32 func_80230A3C();
 s32 func_802470A0();
-s32 func_8025BF10();
+s32 retire_actor();
 s32 func_8026D780();
 extern volatile long gActorSlots[];
 extern u16 D_80075B40[];
@@ -28,7 +28,7 @@ void set_slot_actor(s32 arg0, s32 arg1)
     {
       *((u16 *) (((char *) temp_v1) + 0x3C)) |= 4;
     }
-    func_8025BF10(*((void **) (((char *) temp_s0) + 0)));
+    retire_actor(*((void **) (((char *) temp_s0) + 0)));
     *((void **) (((char *) temp_s0) + 0)) = NULL;
     *((s32 *) (((char *) temp_s0) + 8)) = 0;
     *((s32 *) (((char *) temp_s0) + 4)) = -1;

@@ -1,4 +1,4 @@
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 extern s32 D_80075F20;
 extern s32 D_8002C2A0;
 void func_8024F54C(void *arg0) {
@@ -10,7 +10,7 @@ void func_8024F54C(void *arg0) {
     s32 *flags;
     s16 *tbl;
 
-    if (D_80074BF4 & 1) {
+    if (gUpdateFlags & 1) {
         temp_s1 = ((void **)((s8 *)arg0 + 8))[0];
         if ((*(s16 *)((s8 *)temp_s1 + 0x7A) == 1) && (*(f32 *)((s8 *)temp_s1 + 0x14) != *(f32 *)0x203104)) {
             temp_fv0 = *(f32 *)((s8 *)temp_s1 + 0xC);

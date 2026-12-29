@@ -47,7 +47,7 @@ void func_802604A0(void);
 void func_8029E488(ScriptActor *);
 void func_802470A0(s32, s32);
 void func_802A44F4(void);
-void func_8025BF10(void *);
+void retire_actor(void *);
 void func_80264698(s32);
 void func_8027003C(void *);
 void func_8029202C(void);
@@ -133,7 +133,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         goto play_sound;
     }
     case 8:
-        func_8025BF10(D_8007C854);
+        retire_actor(D_8007C854);
         return cmd->next;
     case 10:
         func_80264698(1);
@@ -173,7 +173,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         break;
     }
     case 17:
-        func_8025BF10(D_8007C858);
+        retire_actor(D_8007C858);
         return cmd->next;
     case 18:
         func_80272830(cmd->pos, cmd->rot, 0x21, 0, 0, 0);
@@ -278,7 +278,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         D_80052778 = D_002286E8;
         break;
     case 42:
-        func_8025BF10(*(void **)((u8 *)D_80045930[0x6c / 4] + 0x88));
+        retire_actor(*(void **)((u8 *)D_80045930[0x6c / 4] + 0x88));
         D_80045930[0x6c / 4] = NULL;
         break;
     case 45:

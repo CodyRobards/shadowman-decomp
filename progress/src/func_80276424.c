@@ -113,7 +113,7 @@ extern s32 D_8005EA0C;
 extern s32 gObjectList;
 extern Cam *gActiveModel;
 extern Actor *gBody;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 extern s8 D_800755D9;
 extern Link *D_8007AF84;
 extern f32 D_8007AFA8;
@@ -162,9 +162,9 @@ void func_80276424(Obj *arg0) {
     D_8007AF84 = st->m10C;
     s6 = D_8005EA0C;
     s2 = NULL;
-    if (D_80074BF4 & 1) {
+    if (gUpdateFlags & 1) {
         func_802BB6C4(arg0);
-        if (!(D_80074BF4 & 1)) {
+        if (!(gUpdateFlags & 1)) {
             goto part2;
         }
         if (!(a->pos[0] + a->pos[1] + a->pos[2] == 0.0f || (gActor->m44 & 0x02000000)
@@ -254,7 +254,7 @@ void func_80276424(Obj *arg0) {
         func_8023AFD0(a);
     }
 part2:
-    if (D_80074BF4 & 2) {
+    if (gUpdateFlags & 2) {
         if (D_8007DB98 != 0) {
             goto end;
         }

@@ -46,10 +46,10 @@ void func_8025B40C(Actor *);
 s32 set_active_model(s32, s32, s32);
 extern s32 D_8002D2B4;
 extern s32 gObjectList;
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 extern u8 D_8007DB98;
 
-void func_8025B6C0(Actor *actor) {
+void update_actor(Actor *actor) {
     GameObj *obj;
     ObjDef *def;
     s32 type;
@@ -60,7 +60,7 @@ void func_8025B6C0(Actor *actor) {
 
     obj = actor->obj;
     type = actor->type;
-    if (D_80074BF4 & 1) {
+    if (gUpdateFlags & 1) {
         if (!(actor->unk16 & 4)) {
             def = actor->def;
             func_8023AFD0(obj);
@@ -75,7 +75,7 @@ void func_8025B6C0(Actor *actor) {
             actor->unk16 &= ~4;
         }
     }
-    if (!(D_80074BF4 & 2)) {
+    if (!(gUpdateFlags & 2)) {
         return;
     }
     if ((obj->flags) & 0x1000) {

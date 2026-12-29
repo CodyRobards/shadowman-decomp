@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8025BF10(M2C_UNK *);                   /* extern */
+M2C_UNK retire_actor(M2C_UNK *);                   /* extern */
 
 void func_80261574(M2C_UNK *arg0) {
     M2C_UNK *var_a0;
@@ -22,7 +22,7 @@ void func_80261574(M2C_UNK *arg0) {
     if (var_a0 != NULL) {
         do {
             if ((M2C_FIELD(var_a0, s32 *, 0x18) == 2) && (M2C_FIELD(var_a0, s16 *, 0x16) == 0x10)) {
-                func_8025BF10(var_a0);
+                retire_actor(var_a0);
                 var_a0 = arg0;
             }
             var_a0 = *var_a0;

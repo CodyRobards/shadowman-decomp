@@ -5,10 +5,10 @@ typedef struct {
 } Words3;
 s32 randomNext();
 f32 randomScaled(f32);
-s32 func_8025B6C0();
+s32 update_actor();
 s32 spawnEffect(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 D_2030A4[];
-extern s32 D_80074BF4;
+extern s32 gUpdateFlags;
 inline static s8 *inline_fn(void *arg0)
 {
   return (s8 *) arg0;
@@ -24,13 +24,13 @@ void func_8024E640(void *arg0)
   s32 temp_ret;
   void *temp_s0;
   void *temp_v0;
-  if (D_80074BF4 == 1)
+  if (gUpdateFlags == 1)
   {
-    func_8025B6C0();
+    update_actor();
     return;
   }
   *((Words3 *) sp30) = *((Words3 *) D_2030A4);
-  func_8025B6C0(arg0);
+  update_actor(arg0);
   temp_s0 = *((void **) (inline_fn(arg0) + 8));
   temp_ft0f = *((f32 *) (inline_fn(sp30) + 4));
   temp_v0 = ((s8 *) temp_s0) + 0x34;

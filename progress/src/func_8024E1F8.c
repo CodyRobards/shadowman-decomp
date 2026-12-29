@@ -2,7 +2,7 @@ extern char gFrameTicks[];
 typedef struct { u32 a, b, c; } V3;
 s32 playSound(s32, void *, s32);
 s32 func_8023204C(f32, f32, s32);
-s32 func_8025BF10(void *);
+s32 retire_actor(void *);
 s32 func_80266D74(s32, void *);
 s32 func_8026E4CC(void *, s32);
 extern s32 D_24AB48;
@@ -41,13 +41,13 @@ void func_8024E1F8(void *arg0) {
             *(V3 *)(s0 + 0x24) = *(V3 *)(s1 + 4);
             func_8026E4CC(s0, 0);
             playSound(0x151, s0 + 0x24, 0);
-            func_8025BF10(arg0);
+            retire_actor(arg0);
         }
     }
     if (*(s32 *)s1 >= 0x12D) {
         *(V3 *)(s0 + 0x24) = *(V3 *)(s1 + 4);
         func_8026E4CC(s0, 0);
-        func_8025BF10(arg0);
+        retire_actor(arg0);
     }
 }
 

@@ -3,7 +3,7 @@ typedef struct { u32 state; V24A pos; } D24A;
 typedef struct { u8 p0[0x12]; u16 h; } I24A;
 typedef struct { V24A p0; u8 pC[0xC]; V24A v18; V24A v24; u8 p30[4]; u8 v34[0x24]; V24A v58; I24A *info; u8 p68[4]; D24A *data; u8 p70; s8 kind; u8 p72[8]; s16 phase; u8 p7C[2]; u16 flags; } O24A;
 typedef struct { u8 p0[8]; O24A *obj; } A24A;
-extern s32 D_80074BF4, gLevelId, D_80052768, D_8002DC58;
+extern s32 gUpdateFlags, gLevelId, D_80052768, D_8002DC58;
 extern f32 D_8002DC50[];
 f32 math_sin(f32);
 f64 func_8011BDB0(f64);
@@ -16,7 +16,7 @@ void func_8024A1C0(A24A *arg0) {
     D24A *d = o->data;
     V24A v;
 
-    if (D_80074BF4 & 1) {
+    if (gUpdateFlags & 1) {
         if (d->state == 0) {
             d->pos.x = o->v18.x;
             d->pos.y = o->v18.y;
@@ -40,7 +40,7 @@ void func_8024A1C0(A24A *arg0) {
             o->v18.z = base + func_8011BDB0(t) * D_8002DC50[1];
         }
     }
-    if (D_80074BF4 & 2) {
+    if (gUpdateFlags & 2) {
         v = o->p0;
         v.y -= (f32)o->info->h - *(f32 *)0x202E0C;
         o->v58.x = 0.0f;
