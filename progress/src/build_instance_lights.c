@@ -8,38 +8,38 @@ typedef struct { u8 r, g, b, pad3, r2, g2, b2, pad7; s8 x, y, z, padB; u8 padC[4
 typedef struct { u8 r, g, b, pad3, r2, g2, b2, pad7; } Ambient;
 typedef struct { Ambient ambient; Light lights[6]; } Lights;
 typedef struct { s16 id; s16 unk2; Vec pos; f32 unk10; f32 range; f32 unk18; u8 r, g, b, a; u8 pad20[0x3C]; } PointLight;
-extern Lights *D_80069750;
-extern s32 D_80069838;
-extern Color D_80069730, D_8005E9E4;
-extern f32 D_8002D2C8, D_8002D2CC, D_8002D2D0;
-extern PointLight *D_800698A0;
-extern u32 D_8006973C;
-void *func_8021E320(s32);
+extern Lights *gLightBuffer;
+extern s32 gLightCount;
+extern Color gAmbientColor, gDirectionalLightColor;
+extern f32 gLightDirX, gLightDirY, gLightDirZ;
+extern PointLight *gEntityPool;
+extern u32 gEntityPoolCount;
+void *allocBuffer(s32);
 
-void func_80238C28(Instance *obj)
+void build_instance_lights(Instance *obj)
 {
     Vec d, pos;
     Lights *buf;
     Light *light;
-    PointLight *p;
+    PointLight *pt;
     u32 i;
 
-    D_80069838 = 0;
-    buf = D_80069750 = func_8021E320(0x68);
+    gLightCount = 0;
+    buf = gLightBuffer = allocBuffer(0x68);
     if (buf == NULL) return;
-    D_80069750->ambient.r = D_80069750->ambient.r2 = D_80069730.r;
-    D_80069750->ambient.g = D_80069750->ambient.g2 = D_80069730.g;
-    D_80069750->ambient.b = D_80069750->ambient.b2 = D_80069730.b;
+    gLightBuffer->ambient.r = gLightBuffer->ambient.r2 = gAmbientColor.r;
+    gLightBuffer->ambient.g = gLightBuffer->ambient.g2 = gAmbientColor.g;
+    gLightBuffer->ambient.b = gLightBuffer->ambient.b2 = gAmbientColor.b;
     light = buf->lights;
     if (obj->flags & 8) {
-        light->r = light->r2 = D_8005E9E4.r;
-        light->g = light->g2 = D_8005E9E4.g;
-        light->b = light->b2 = D_8005E9E4.b;
-        light->x = -D_8002D2C8 * 127.0f;
-        light->y = -D_8002D2CC * 127.0f;
-        light->z = -D_8002D2D0 * 127.0f;
+        light->r = light->r2 = gDirectionalLightColor.r;
+        light->g = light->g2 = gDirectionalLightColor.g;
+        light->b = light->b2 = gDirectionalLightColor.b;
+        light->x = -gLightDirX * 127.0f;
+        light->y = -gLightDirY * 127.0f;
+        light->z = -gLightDirZ * 127.0f;
         light++;
-        D_80069838++;
+        gLightCount++;
     }
     if (obj->flags & 4) {
         SVec *c = &obj->model->center;
@@ -51,27 +51,27 @@ x = vx * m->m[0][0] + vy * m->m[0][1] + vz * m->m[0][2] + m->t.x;
 pos.y = vx * m->m[1][0] + vy * m->m[1][1] + vz * m->m[1][2] + m->t.y;
 z = vx * m->m[2][0] + vy * m->m[2][1] + vz * m->m[2][2] + m->t.z;
 pos.x = x; pos.z = z;}
-        p = D_800698A0;
-        for (i = 0; i < D_8006973C; i++, p++) {
+        pt = gEntityPool;
+        for (i = 0; i < gEntityPoolCount; i++, pt++) {
             f32 dist, k;
-            if (p->id == -1) continue;
-            d.x = pos.x - p->pos.x;
-            d.y = pos.y - p->pos.y;
-            d.z = pos.z - p->pos.z;
+            if (pt->id == -1) continue;
+            d.x = pos.x - pt->pos.x;
+            d.y = pos.y - pt->pos.y;
+            d.z = pos.z - pt->pos.z;
             dist = d.x * d.x + d.y * d.y + d.z * d.z;
-            if (dist < p->range) {
-                k = 1.0f - dist / p->range;
-                light->r = light->r2 = (u32)(p->r * k);
-                light->g = light->g2 = (u32)(p->g * k);
-                light->b = light->b2 = (u32)(p->b * k);
+            if (dist < pt->range) {
+                k = 1.0f - dist / pt->range;
+                light->r = light->r2 = (u32)(pt->r * k);
+                light->g = light->g2 = (u32)(pt->g * k);
+                light->b = light->b2 = (u32)(pt->b * k);
                 if (dist != 0.0f) dist = 16129.0f / dist;
                 else dist = 127.0f;
                 light->x = d.x * dist;
                 light->y = d.y * dist;
                 light->z = d.z * dist;
                 light++;
-                D_80069838++;
-                if (D_80069838 >= 6) break;
+                gLightCount++;
+                if (gLightCount >= 6) break;
             }
         }
     }
