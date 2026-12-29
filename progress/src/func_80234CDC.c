@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8006196C;
+extern s32 gContactEntryCount;
 
 void func_80234CDC(void) {
-    D_8006196C = 0;
+    gContactEntryCount = 0;
 }
 

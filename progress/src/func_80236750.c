@@ -19,7 +19,7 @@ M2C_UNK func_80242330(M2C_UNK);                     /* extern */
 M2C_UNK func_80242340();                            /* extern */
 extern s32 gCurrentLevel;
 extern s32 D_800619D0;
-extern s32 D_800619D4;
+extern s32 gTransitionPositions;
 extern s32 gTransitionPoints;
 extern s32 D_8006A9A8;
 
@@ -28,7 +28,7 @@ void func_80236750(void) {
     D_800619D0 = 0x136;
     D_8006A9A8 = 0;
     gTransitionPoints = 0;
-    D_800619D4 = 0;
+    gTransitionPositions = 0;
     func_80236570();
     func_80241EAC();
     func_80236820();

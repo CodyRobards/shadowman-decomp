@@ -34,7 +34,7 @@ extern Info_80234CE8 *gCurrentLevel;
 extern Ctx_80234CE8 *gActiveModel;
 extern s32 D_80061988;
 extern s32 D_80061978;
-extern s32 D_8006196C;
+extern s32 gContactEntryCount;
 extern Pos_80234CE8 D_8005EA70;
 extern Vec_80234CE8 gLevelOrigin;
 extern Row_80234CE8 gContactEntries[];
@@ -53,8 +53,8 @@ s32 func_80234CE8(Vec_80234CE8 *arg0, s32 arg1) {
         D_8005EA70.y -= gLevelOrigin.y;
         D_8005EA70.z -= gLevelOrigin.z;
         func_80234DC8(0);
-        gContactEntries[D_8006196C].unk_00 = -1;
+        gContactEntries[gContactEntryCount].unk_00 = -1;
     }
-    return D_8006196C;
+    return gContactEntryCount;
 }
 

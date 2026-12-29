@@ -9,13 +9,13 @@ s32 func_80241070(Poly5FD8 *, V5FD8 *, f32);
 extern f32 D_8005EA50;
 extern u16 D_8005EA5C;
 extern Ent5FD8 gContactEntries[];
-extern s32 D_8006196C;
-extern f32 D_80061970;
+extern s32 gContactEntryCount;
+extern f32 gSweepHitT;
 extern f32 D_80061974;
 extern s32 D_8006197C;
 extern s32 D_80061980;
 extern Inst5FD8 *gActiveModel;
-s32 func_80235FD8(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
+s32 sweep_sphere_contacts(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
     V5FD8 hit, a, b;
     Obj5FD8 *last;
     s16 found;
@@ -24,7 +24,7 @@ s32 func_80235FD8(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
     f32 t, d0, d1, dd;
 
     found = 0; last = NULL;
-    for (i = 0; i < D_8006196C; i++) {
+    for (i = 0; i < gContactEntryCount; i++) {
         poly = gContactEntries[i].poly; obj = gContactEntries[i].obj; gActiveModel = gContactEntries[i].inst; plane = &gActiveModel->planes[poly->plane];
         if ((D_8005EA5C & 0x10) && !(poly->flags & 0x22)) continue;
         if ((D_8005EA5C & 0x20) && !(poly->flags & 0x10)) continue;
@@ -69,7 +69,7 @@ s32 func_80235FD8(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
                 D_8006197C = i;
                 break;
             }
-            if (D_80061974 <= t) continue; D_80061974 = t; D_80061970 = t; D_8006197C = i; D_80061980 = (s16) id; if (t == 0.0f) break;
+            if (D_80061974 <= t) continue; D_80061974 = t; gSweepHitT = t; D_8006197C = i; D_80061980 = (s16) id; if (t == 0.0f) break;
         }
     }
     return found;

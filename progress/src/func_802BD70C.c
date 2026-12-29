@@ -32,7 +32,7 @@ extern ColliderSet gCameraSweep;
 extern Vec3f gLevelOrigin;
 extern f32 D_8005EA50;
 extern Candidate gContactEntries[];
-extern s32 D_8006196C;
+extern s32 gContactEntryCount;
 extern Model *gActiveModel;
 extern World gCameraMotion;
 extern Body gCamera;
@@ -69,7 +69,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
             flags[i] = 0;
         }
     }
-    for (n = 0; n < D_8006196C; n++) {
+    for (n = 0; n < gContactEntryCount; n++) {
         obj = gContactEntries[n].object;
         for (i = 0; i < 15; i++) {
             if (flags[i] == 0) {

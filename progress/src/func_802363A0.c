@@ -4,7 +4,7 @@ extern s32 D_8002D320;
 extern s32 D_8005EA50;
 extern s32 D_8005EA58;
 extern s32 gContactEntries;
-extern s32 D_8006196C;
+extern s32 gContactEntryCount;
 
 void func_802363A0(int __reuse_arg0, void *arg1) {
     u16 temp_v1;
@@ -14,7 +14,7 @@ void func_802363A0(int __reuse_arg0, void *arg1) {
     if ((temp_v1 & 1) && (!(temp_v1 & 0x200) || (D_8002D320 == 0))) {
         func_80235470(D_8005EA58, *(s32 *)((s8 *)&D_8005EA54), arg1);
         p = &gContactEntries;
-        p[D_8006196C * 3] = -1;
+        p[gContactEntryCount * 3] = -1;
     }
 }
 

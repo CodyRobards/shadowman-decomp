@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0x34]; s32 m34; u8 pad38[0x2C]; Obj47 *obj; } Owner47;
 typedef struct { Obj47 *obj; void *owner; Node47 *node; } Hit47;
 void transform_point_to_local(s32, Vec47 *, void *);
 extern Hit47 gContactEntries[];
-extern s32 D_8006196C;
+extern s32 gContactEntryCount;
 extern Obj47 *gActiveModel;
 
 void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
@@ -28,7 +28,7 @@ void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
     dist = dx * dx + dy * dy + dz * dz;
     if (dist < rr + ext) {
         f32 rad = radius;
-        s32 num = D_8006196C;
+        s32 num = gContactEntryCount;
         Hit47 *out = &gContactEntries[num];
         Node47 *node;
         Pln47 *planes;
@@ -61,6 +61,6 @@ void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
             }
             node++;
         }
-        D_8006196C = num;
+        gContactEntryCount = num;
     }
 }

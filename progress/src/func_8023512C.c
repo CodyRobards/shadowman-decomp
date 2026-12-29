@@ -44,7 +44,7 @@ typedef struct {
 } Actor;
 
 extern CollEntry gContactEntries[1000];
-extern s32 D_8006196C;
+extern s32 gContactEntryCount;
 extern void *gActiveModel;
 
 extern float sqrtf(float);
@@ -138,13 +138,13 @@ s16 *__repair_phase_src;
                     dz = tmp * tmp;
                     rb = (f32)rec->radius * (f32)rec->radius;
                     if (dx + dy + dz < rb + scale) {
-                        if (D_8006196C >= 1000) {
+                        if (gContactEntryCount >= 1000) {
                             return;
                         }
-                        gContactEntries[D_8006196C].obj = gActiveModel;
-                        gContactEntries[D_8006196C].record = rec;
-                        gContactEntries[D_8006196C].owner = b;
-                        D_8006196C++;
+                        gContactEntries[gContactEntryCount].obj = gActiveModel;
+                        gContactEntries[gContactEntryCount].record = rec;
+                        gContactEntries[gContactEntryCount].owner = b;
+                        gContactEntryCount++;
                     } else {
                         dead_count_0++;
                     }

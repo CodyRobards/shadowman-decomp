@@ -64,7 +64,7 @@ typedef struct {
     s32 m20;
 } Rec_func_802A9950_temp_s4;
 
-void func_802A9950(void *arg0) {
+void update_trail_effect(void *arg0) {
     volatile f32 sp10;
     f32 sp1C[4];
     f32 sp28[9];

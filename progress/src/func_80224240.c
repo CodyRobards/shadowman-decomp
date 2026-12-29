@@ -15,7 +15,7 @@ typedef struct { u8 pad0[0x64]; Rec224 *rec; } Obj224;
 Gfx224 *alloc_display_list(u16);
 s32 alloc_vertices(s32);
 s32 func_802234F4(void *, s32, void *, void *, s32, s32, s32);
-s32 func_80224CFC(void *, void *, u16, s16, s32);
+s32 select_transition_faces(void *, void *, u16, s16, s32);
 void func_80225910(s32);
 void func_802259B0(s32);
 void func_80225A50(s32);
@@ -39,7 +39,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
         return;
     }
     verts = rec->verts;
-    id = func_80224CFC(rec, verts, rec->unk30, rec->flags, arg1);
+    id = select_transition_faces(rec, verts, rec->unk30, rec->flags, arg1);
     if (id == 0) {
         return;
     }

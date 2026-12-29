@@ -45,14 +45,14 @@ extern u16 D_8005EA5C;
 extern SweepTransform *D_8005EA60;
 extern f32 D_8005EA64, D_8005EA68, D_8005EA6C;
 extern SweepContact gContactEntries[];
-extern f32 D_80061960, D_80061964, D_80061968, D_80061970, D_80061974;
+extern f32 D_80061960, D_80061964, D_80061968, gSweepHitT, D_80061974;
 extern s32 D_8006197C;
 extern s32 D_80061980;
 extern u16 D_80061982;
 extern SweepMesh *gActiveModel;
 extern void transformVector(f32, f32, f32, void *, void *);
 extern void func_8023A154(f32, f32, f32, void *, void *);
-extern s32 func_80235FD8(SweepVec *, SweepVec *, s32, s32);
+extern s32 sweep_sphere_contacts(SweepVec *, SweepVec *, s32, s32);
 extern void func_80235F38(SweepHit *);
 extern void func_802CB820(void);
 
@@ -118,7 +118,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                     end.x = D_8005EA64 + ox;
                     end.y = D_8005EA68 + oy;
                     end.z = D_8005EA6C + oz;
-                    flags = func_80235FD8(&start, &end, probe->parameter, i);
+                    flags = sweep_sphere_contacts(&start, &end, probe->parameter, i);
                     flags |= probe->result;
                     probe->result = flags;
                     if (flags) {
@@ -171,7 +171,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                 D_80061964 -= transform->translation.y;
                 D_80061968 -= transform->translation.z;
             }
-            fraction = D_80061970;
+            fraction = gSweepHitT;
             fx = fraction * dx;
             fy = fraction * dy;
             fz = fraction * dz;
