@@ -1,4 +1,4 @@
-void multiply_matrix(f32 *arg0, f32 *arg1, f32 *arg2) {
+void func_80239974(f32 *arg0, f32 *arg1, f32 *arg2) {
     u32 j;
     u32 base;
     f32 a0;
