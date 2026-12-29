@@ -14,13 +14,13 @@ extern VidRegs D_800278A0[];
 extern s32 D_8002C0F0;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } Vp;
 extern Vp D_8002C100;
-extern u16 gScreenWidth;
-extern u16 gScreenHeight;
+extern u16 D_8002C110;
+extern u16 D_8002C112;
 extern s32 D_8002C114[];
 extern s8 D_8002C1BC;
 extern s32 D_8002C240;
-extern f32 screenScaleX;
-extern f32 screenScaleY;
+extern f32 D_8002D200;
+extern f32 D_8002D204;
 extern f32 D_8002D208;
 extern f32 D_8002D20C;
 extern VidRegs *D_8002D210;
@@ -35,12 +35,12 @@ void func_8022D6A8(s32, s32, s32);
 void func_8022D91C(s32, s32, s32, s32);
 void func_8022D538(void);
 void osViSwapBuffer(s32);
-void setMem(s32, s32, s32, s32);
+void func_8011BA20(s32, s32, s32, s32);
 void osWritebackDCacheAll(void);
 void func_80116200(VidRegs *);
 void func_80116250(s32);
 
-void set_video_mode(s32 mode)
+void func_8022DAF0(s32 mode)
 {
   u8 changed;
   s16 idx;
@@ -64,17 +64,17 @@ void set_video_mode(s32 mode)
     func_80103170();
     osViBlack(1);
   }
-  gScreenWidth = D_201FD0[mode].w; gScreenHeight = D_201FD0[mode].h; D_8002C1BC = 1;
-  idx = func_8022D634(gScreenWidth, gScreenHeight); regs = &D_800278A0[D_2020CC[idx]];
+  D_8002C110 = D_201FD0[mode].w; D_8002C112 = D_201FD0[mode].h; D_8002C1BC = 1;
+  idx = func_8022D634(D_8002C110, D_8002C112); regs = &D_800278A0[D_2020CC[idx]];
   D_800597B8 = idx; D_8002D210 = regs; D_800597C8 = *regs;
-  func_8022D6A8(D_8002D214[D_800597B8], gScreenWidth, gScreenHeight);
+  func_8022D6A8(D_8002D214[D_800597B8], D_8002C110, D_8002C112);
   func_8022D91C(0, 0, 0, 0);
   func_8022D538();
-  sw = gScreenWidth; sh = gScreenHeight; D_8002C100.vscale[0] = sw + sw; D_8002C100.vscale[1] = sh + sh; D_8002C100.vtrans[0] = sw + sw; D_8002C100.vtrans[1] = sh + sh;
-  screenScaleX = gScreenWidth * 0.003125f; screenScaleY = gScreenHeight * 0.004166667f; D_8002D208 = 1.0f / screenScaleX; D_8002D20C = 1.0f / screenScaleY;
+  sw = D_8002C110; sh = D_8002C112; D_8002C100.vscale[0] = sw + sw; D_8002C100.vscale[1] = sh + sh; D_8002C100.vtrans[0] = sw + sw; D_8002C100.vtrans[1] = sh + sh;
+  D_8002D200 = D_8002C110 * 0.003125f; D_8002D204 = D_8002C112 * 0.004166667f; D_8002D208 = 1.0f / D_8002D200; D_8002D20C = 1.0f / D_8002D204;
   osViSwapBuffer(D_8002C114[D_8002C240]);
   next = D_8002C240 + 1; next -= next / 2 * 2; D_8002C240 = next;
-  setMem(D_8002C114[0], 0, (gScreenWidth * gScreenHeight) * 4, gScreenWidth);
+  func_8011BA20(D_8002C114[0], 0, (D_8002C110 * D_8002C112) * 4, D_8002C110);
   if (changed)
   {
     osWritebackDCacheAll();
