@@ -107606,15 +107606,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7b904749c1040d6d969d3e4956b24eb45eff8f6d6418ebeb6261a13e9376e1dc"
  },
  {
-  "function": "update_wander_ai",
-  "text": "Saved de772c8b3315a9388bff at 10762 (from 12406). Symbolic globals and correct func_80272144(f32,u8) give 12286; switch source order 0, 1, 0x14, 2 then improves to 10762. Remaining main diff: saved high halves for globals and timer/sound join using an FP condition vs candidate integer boolean. Next step: in the timer block write `if (threshold < timer || state == 1)` enclosing `if (threshold < timer) id = 0xB1; else id = (s32)func_80113AD0() % 3 + 0x8E;`, then load D_8006A4FC and call once after selecting the ID. The variant judge released after saving the switch before this queued alternative ran.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796512243.4835646,
-  "score_before": 12406,
-  "score_after": 10762,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
- },
- {
   "function": "func_802D2EA4",
   "text": "Rechecked score 465 (71/71 insns). Remaining 4 rows: target `lui $a0,%hi(D_218F8C); lw $v0,-0x7074($a0); beqz $v0; addiu $s0,$a0,%lo(...)`, candidate uses `$v0` base and `$v1` loaded value; also two omitted relocation-rendering rows for D_219B90 (`lui $a1,0x22` target vs `%hi` symbol). Six compile attempts: baseline 465; raw `0x218F8C` pointer 910; raw `0x219B90` base 815; corrected `func_802D2E34(s32 *)` prototype with cast 465 (identical diff); local byte_pointer_record_view 465; loop_tail_update_order 465. Historical 7036+6808+2210 trials produced no exact. Next step: revisit only with a profile that renders the D_218F8C base in $a0 and the D_219B90 hi as an immediate 0x22; do not retry raw-address pointers or prototype casts.",
   "by": "manual-6e7539c919624e01",
@@ -121532,15 +121523,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f2099bd6eb938f2126e66b6bc9aecec8c628688d4a57ea50712e5b4ead78ea72"
  },
  {
-  "function": "update_wander_ai",
-  "text": "Rechecked saved best 10507. Starting candidate retained. Local repair compare tested verified_caller_prototype (neutral), switch_case_local_label_order (worse, 14226), local_widening (neutral); no useful improvement. Historical inherited best was 10507. Remaining prominent mismatch includes prologue register/global base selection (target saves s0/s1 and loads 0x8007/0x8008 bases, candidate differs), plus extensive timer/call/join ordering. \nNext agent should inspect get_assembly(focus=\"mismatch\") and the first instructions, then try reshaping global pointer/base access declarations or locals to recover s0/s1 prologue allocation before downstream tuning. Existing source has raw globals and an unusual float-condition join around timer; avoid repeating switch local label reorder or simply widening temp_v0_5.",
-  "by": "opencode-gpt-6-luna-low-1",
-  "created_at": 1796848466.1911805,
-  "score_before": 10507,
-  "score_after": 10507,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
- },
- {
   "function": "func_80264698",
   "text": "Current best 16030 after rewriting the initial arg0 dispatch as direct if/else calls (was 16550); this better matches target's beqz/branch-to-case flow. Still 161 advisory differing rows; first block's branch shape remains imperfect. Addresses differ at 0x80075568 vs candidate 0x80075580, 0x00209890 vs 0x00209898, 0x80075518 vs 0x8007551C, and 0x0020DE38 vs 0x0020DE44. Large remaining stack/store/register/order mismatch. Compile completed against changed inputs. Next step: inspect assembly around row ~130 and ~330 to correct global member offsets (target 0x80075568 and 0x20DE38) before further local repairs; then tackle stack layout.",
   "by": "opencode-gpt-6-luna-low-1",
@@ -121692,15 +121674,6 @@
   "score_before": 5144,
   "score_after": 4739,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1fc4f785bed018b4c0c60ed484099c47cecaa7787ea0c6c7a4a33e7ca28d7a2c"
- },
- {
-  "function": "update_wander_ai",
-  "text": "Best 10487 (rev f93398d14e4a32e1f157, = saved-best source with func_80290098 constant args swapped: if-arm 0x215638, else 0x21563C; category constants).\nTried and rejected (all worse): (1) extern symbol spelling of the globals (extern void *D_8007AFF8 / D_8006A4FC used as variables instead of *(void**)0x... literal derefs) -> 11697: %hi/%lo split shape appears but D_8006A4FC reloaded 28x vs target 7x. (2) Typed-pointer globals (extern Ent*/Obj* + struct fields, TBAA aliasing hypothesis) -> 13150, no better.\nTarget regalloc signature still unmatched: %hi constants pinned in callee-saved regs ($s0=lui 0x8008 for D_8007AFF8 loads x20 lw -0x5008($s0); $s1=lui 0x8007 for D_8006A4FC, lw -0x5b04($s1) x7), both spilled ($s0@0x20($sp), $s1@0x24($sp), $s2@0x28($sp), $ra@0x2c($sp), frame 0x30); candidate instead materializes full constants (ori $s1,0xaff8 / lw ($s1)) and uses $v0 temps. Target also holds the 1 constant in $s2 (addiu $s2,$zero,1) for the byte38==1 compare.\nNext step: spell every D_8007AFF8/D_8006A4FC access as a direct literal-address deref with NO cached pointer locals (delete temp_v1/temp_a0/... caches; each use re-reads *(void**)0x8007AFF8), keeping the rest of the saved-best flow verbatim - untested combination; goal is lui-per-site materialization into pinned $s0/$s1 like target.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796850326.654114,
-  "score_before": 10507,
-  "score_after": 10487,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
  },
  {
   "function": "func_802727A0",
@@ -124508,15 +124481,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8c749c77d26877d24e45674b2b1bca44d1f723f416f710cb5951422361c5f8c7"
  },
  {
-  "function": "update_wander_ai",
-  "text": "Best 10487 rev f93398d verified. Local repairs: unsigned_switch 10917 worse, guard_temp/constant equal. Target pins lui bases 0x8007/0x8008 in saved s1/s0; candidate materializes per-site.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796872130.8627276,
-  "score_before": 10487,
-  "score_after": 10487,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
- },
- {
   "function": "func_802727A0",
   "text": "Best 205 rev e2ea9a5. Tail-return spelling also 205 (jal+a0 vs target j+v1). Inline local tail 705 worse. Boundary: default arm j to shared tail at 0x80272810 inside func_8027280C extent, tail reads $v1 input.\nreturn tail-call spelling; inline local tail label\n205 equal; 705 worse",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -125502,15 +125466,6 @@
   "score_before": 6817,
   "score_after": 6817,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:8c749c77d26877d24e45674b2b1bca44d1f723f416f710cb5951422361c5f8c7"
- },
- {
-  "function": "update_wander_ai",
-  "text": "Cannot get closer: target pins lui bases in s0/s1 with negative offsets; extern spelling and hi-base constants both fail to reproduce (11677 / identical 10487). Register cascade remains.\nextern full conversion 11677, hi-base constants equal 10487, local repairs 14206/10682/equal\nhi-base spelling identical assembly 10487; extern 11677 worse; local repairs worse/equal",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796878908.5914645,
-  "score_before": 11677,
-  "score_after": 10487,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
  },
  {
   "function": "func_8026A828",
@@ -136414,15 +136369,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8c749c77d26877d24e45674b2b1bca44d1f723f416f710cb5951422361c5f8c7"
  },
  {
-  "function": "update_wander_ai",
-  "text": "Best b8ece7b367e8622ecd70 = 8680 (rechecked). Target pins gCam base in $s1=0x8007 and gObj base in $s0=0x8008 with negative-offset loads (lw $v0,-0x5b04($s1), lw $v1,-0x5008($s0)) and reloads pointers ~20x; best uses $v0 for gCam base and caches gObj pointer in $s0. Extern declarations give the right %hi/%lo addressing form but recompute bases into caller-saved $v0 and score worse (9935 cached, 9922 direct). Try forcing both rounded bases into saved regs via locals live across calls. Saved best restored via get_candidate(base=saved_best).\nextern D_8007AFF8/D_8006A4FC with cached locals, then extern with direct accesses\nscores 9935 / 9922, both worse than 8680",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797498394.4466755,
-  "score_before": 8750,
-  "score_after": 8680,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
- },
- {
   "function": "evaluateTargetCandidate",
   "text": "Best 330, 34 diff rows at row 132, mostly regalloc. Keep the __repair_pin_0 pin; try reordering the comparison or a zero-typed local so GCC keeps zero in $f0 instead of emitting mtc1 $zero,$f2. 399 insns; full match needs broad register alignment.\nRemoving the `(__repair_pin_0 = 0.0f)` pin in the first `var_fs0 < 0` wrap loop scored 1370 (j + bc1t, loop restructured).\nThe pin is load-bearing: candidate then had target loop shape but extra `mtc1 $zero,$f2` with turn in $f0; target has zero in $f0, turn in $f1.",
   "by": "opencode-hy4-flash-14",
@@ -137797,15 +137743,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
  },
  {
-  "function": "update_wander_ai",
-  "text": "343-insn function, 2 prior agents, best 8680 (rechecked). Target pins two absolute bases in saved registers: $s1=0x80070000 (gCam pointer at 0x8006A4FC -> lw -0x5b04($s1)) and $s0=0x80080000 (gObj pointer at 0x8007AFF8 -> lw -0x5008($s0)), reloading the pointers ~20x. Saved best uses absolute-address macros and caches gObj in $s0, gCam hi in $v0. Extern declarations (named or anonymous) consistently score 9935. Need a source construct that keeps BOTH hi constants in callee-saved registers \u2014 try live-across-call locals holding the hi bases, or reorder first accesses so gCam hi is allocated before gObj hi. Note gCam=0x8006A4FC, gObj=0x8007AFF8.\nExtern declarations with plain names gObj/gCam scored 9935 (unresolved relocations ?gObj/?gCam); named externs D_8007AFF8/D_8006A4FC also scored 9935. Both worse than saved best 8680 which uses absolute-address macros and a cached gObj pointer.\nTarget begins `lui $s1,0x8007; lui $s0,0x8008; lw $v0,-0x5b04($s1); lw $v1,-0x5008($s0)` and reloads gObj ~22x from -0x5008($s0). Extern forms instead put gObj hi in $s1, gCam hi in caller-saved $v0, and re-lui gObj ~16x in $s1.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797513847.149306,
-  "score_before": 8680,
-  "score_after": 8680,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
- },
- {
   "function": "func_802BCE2C",
   "text": "Profile-blocked: target has bare sqrt.s; default sn-n64-281 emits NaN guard + libcall. Best 3300 uses __builtin_fabsf. Large register cascade from prologue copy-pointer allocation. Needs per-function -ffast-math (no flag tools in this CLI). Do not retry sqrt spellings.",
   "by": "opencode-hy4-flash-13",
@@ -138014,15 +137951,6 @@
   "created_at": 1797516484.201658,
   "score_before": 6925,
   "score_after": 6925
- },
- {
-  "function": "update_wander_ai",
-  "text": "Best=6340 (revision 3db35ff1dfd08191ccfe), from 8680 historical. TWO big wins: (1) hold round bases in local u8* (camBase=(u8*)0x80070000, objBase=(u8*)0x80080000) and access gCam/gObj as *(T**)(base - 0x5B04 / -0x5008). This emits target's `lui $s1,0x8007; lw $v0,-0x5b04($s1)` and `lui $s0,0x8008; lw $v1,-0x5008($s0)`; raw absolute casts merged the two lui into `lui+ori` (9166), named externs recomputed into caller-saved $v0 (9922), pointer-to-extern locals needed 4 saved regs (12609). (2) correct callee types: Obj8028.unkC8/unkCC are f32 (not s32), Cam8028.unk28/unk2C are f32; func_802701A4 is f32(f32,f32,s32,s32,f32,f32,f32) \u2014 target passes $f12/$f14 and stack floats. This took 8025 -> 6340. Also u8 func_80272144(f32,u8) caller prototype emits target's `andi $v0,$v0,0xff` (no score change alone). Remaining ~94 diff rows are mostly register/order plus: target's `c.lt.s $f1,$f0` + `bc1f` + `addiu $a0,$zero,0xB1` delay slot + `j .L8028FBF4` shared call site (every tried source shape gives `bc1t` or `c.le.s`, none matched); target rematerializes `lui $v0,0x8008; lw $v0,-0x5008($v0)` after calls while best keeps base in $s0; final func_80290098 ternary: target = `lwc1 0x5638; bne unk38,1; nop; lwc1 0x563C`, best has `beq`+`j`, inverting to `==1 ? 0x563C : 0x5638` gives the bne but swaps the two constants (6360), explicit if-form 6505. Don't retry: arg-local if/else for func_80109318 (6350), `d >= unkD4` default-first shape (6350), branch_orientation/unsigned_switch/narrow_widening local repairs (all worse/equal).\n\nBest 6340 from 8680, unmatched. Wins: round-base u8* locals for lui bases; f32 types for func_802701A4. ~94 diff rows remain, mostly register/order and post-call base rematerialization. Full dead ends in add_note.\nabsolute/extern/base-locals, type fixes, ternary inversion, arg locals, local repairs\nAdd u8 func_80272144 proto and extern gPos; then try arg=0xB1 before `if (!(d<gObj->unkD4))` for target bc1f delay slot. Avoid inversion(6360), if-form(6505), arg-local(6350).",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797516549.2168372,
-  "score_before": 8680,
-  "score_after": 6340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
  },
  {
   "function": "func_802A2E54",
@@ -150277,15 +150205,6 @@
   "score_before": 2575,
   "score_after": 2575,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "update_wander_ai",
-  "text": "Stalled, not matched. The saved best (16931, revision ce0bc0e930f7107057d6) is the m2c draft, which is the better starting point. My cleaned rewrite at revision 9acc34bf8dfef1449e25 scored 27098 and emits only 117 of 343 target instructions. I dropped most of the control flow, including the second half that uses the ${s0}/$s1 globals at 0x8007AFF8/0x8006A4FC and the 0x14/2/0 state dispatch, so it is a stub and nothing about its registers can be judged yet. Verified in this pass: the first block (decrement at +0xD4, the 0x215614 compare, the func_80109318 call with a 0xB1 or (rand%3)+0x8E id) and the +0x98 countdown. Next step: start from saved_best, and redraft the body from the target assembly with the 0x3B state switch (cases 1, 2, 0x14) written out, then judge once the instruction count is close to 343.\nRewrote the m2c draft as a cleaned function with a local struct pointer (rev 9acc34bf8dfef1449e25, score 27098, stub emitting 117/343 insns). Dropped the 0x3B switch and the big tail.\nWorse than saved best 16931; stub, not judged on registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277557.678418,
-  "score_before": 16931,
-  "score_after": 16931,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
  },
  {
   "function": "func_8011C020",
@@ -162546,5 +162465,86 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:564ee1efdd3058fab1ede3a0e84b08acccb95ddb716fcf1abbd5e29b037b5acb:f610321545e542091c5d4b39eed572e5692f8ed8e857605cc5d43b3a4fa2eba9"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "Saved de772c8b3315a9388bff at 10762 (from 12406). Symbolic globals and correct func_80272144(f32,u8) give 12286; switch source order 0, 1, 0x14, 2 then improves to 10762. Remaining main diff: saved high halves for globals and timer/sound join using an FP condition vs candidate integer boolean. Next step: in the timer block write `if (threshold < timer || state == 1)` enclosing `if (threshold < timer) id = 0xB1; else id = (s32)func_80113AD0() % 3 + 0x8E;`, then load D_8006A4FC and call once after selecting the ID. The variant judge released after saving the switch before this queued alternative ran.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796512243.4835646,
+  "score_before": 12406,
+  "score_after": 10762,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "Rechecked saved best 10507. Starting candidate retained. Local repair compare tested verified_caller_prototype (neutral), switch_case_local_label_order (worse, 14226), local_widening (neutral); no useful improvement. Historical inherited best was 10507. Remaining prominent mismatch includes prologue register/global base selection (target saves s0/s1 and loads 0x8007/0x8008 bases, candidate differs), plus extensive timer/call/join ordering. \nNext agent should inspect get_assembly(focus=\"mismatch\") and the first instructions, then try reshaping global pointer/base access declarations or locals to recover s0/s1 prologue allocation before downstream tuning. Existing source has raw globals and an unusual float-condition join around timer; avoid repeating switch local label reorder or simply widening temp_v0_5.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796848466.1911805,
+  "score_before": 10507,
+  "score_after": 10507,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "Best 10487 (rev f93398d14e4a32e1f157, = saved-best source with func_80290098 constant args swapped: if-arm 0x215638, else 0x21563C; category constants).\nTried and rejected (all worse): (1) extern symbol spelling of the globals (extern void *D_8007AFF8 / D_8006A4FC used as variables instead of *(void**)0x... literal derefs) -> 11697: %hi/%lo split shape appears but D_8006A4FC reloaded 28x vs target 7x. (2) Typed-pointer globals (extern Ent*/Obj* + struct fields, TBAA aliasing hypothesis) -> 13150, no better.\nTarget regalloc signature still unmatched: %hi constants pinned in callee-saved regs ($s0=lui 0x8008 for D_8007AFF8 loads x20 lw -0x5008($s0); $s1=lui 0x8007 for D_8006A4FC, lw -0x5b04($s1) x7), both spilled ($s0@0x20($sp), $s1@0x24($sp), $s2@0x28($sp), $ra@0x2c($sp), frame 0x30); candidate instead materializes full constants (ori $s1,0xaff8 / lw ($s1)) and uses $v0 temps. Target also holds the 1 constant in $s2 (addiu $s2,$zero,1) for the byte38==1 compare.\nNext step: spell every D_8007AFF8/D_8006A4FC access as a direct literal-address deref with NO cached pointer locals (delete temp_v1/temp_a0/... caches; each use re-reads *(void**)0x8007AFF8), keeping the rest of the saved-best flow verbatim - untested combination; goal is lui-per-site materialization into pinned $s0/$s1 like target.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796850326.654114,
+  "score_before": 10507,
+  "score_after": 10487,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "Best 10487 rev f93398d verified. Local repairs: unsigned_switch 10917 worse, guard_temp/constant equal. Target pins lui bases 0x8007/0x8008 in saved s1/s0; candidate materializes per-site.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796872130.8627276,
+  "score_before": 10487,
+  "score_after": 10487,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "Cannot get closer: target pins lui bases in s0/s1 with negative offsets; extern spelling and hi-base constants both fail to reproduce (11677 / identical 10487). Register cascade remains.\nextern full conversion 11677, hi-base constants equal 10487, local repairs 14206/10682/equal\nhi-base spelling identical assembly 10487; extern 11677 worse; local repairs worse/equal",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796878908.5914645,
+  "score_before": 11677,
+  "score_after": 10487,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "Best b8ece7b367e8622ecd70 = 8680 (rechecked). Target pins gCam base in $s1=0x8007 and gObj base in $s0=0x8008 with negative-offset loads (lw $v0,-0x5b04($s1), lw $v1,-0x5008($s0)) and reloads pointers ~20x; best uses $v0 for gCam base and caches gObj pointer in $s0. Extern declarations give the right %hi/%lo addressing form but recompute bases into caller-saved $v0 and score worse (9935 cached, 9922 direct). Try forcing both rounded bases into saved regs via locals live across calls. Saved best restored via get_candidate(base=saved_best).\nextern D_8007AFF8/D_8006A4FC with cached locals, then extern with direct accesses\nscores 9935 / 9922, both worse than 8680",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797498394.4466755,
+  "score_before": 8750,
+  "score_after": 8680,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "343-insn function, 2 prior agents, best 8680 (rechecked). Target pins two absolute bases in saved registers: $s1=0x80070000 (gCam pointer at 0x8006A4FC -> lw -0x5b04($s1)) and $s0=0x80080000 (gObj pointer at 0x8007AFF8 -> lw -0x5008($s0)), reloading the pointers ~20x. Saved best uses absolute-address macros and caches gObj in $s0, gCam hi in $v0. Extern declarations (named or anonymous) consistently score 9935. Need a source construct that keeps BOTH hi constants in callee-saved registers \u2014 try live-across-call locals holding the hi bases, or reorder first accesses so gCam hi is allocated before gObj hi. Note gCam=0x8006A4FC, gObj=0x8007AFF8.\nExtern declarations with plain names gObj/gCam scored 9935 (unresolved relocations ?gObj/?gCam); named externs D_8007AFF8/D_8006A4FC also scored 9935. Both worse than saved best 8680 which uses absolute-address macros and a cached gObj pointer.\nTarget begins `lui $s1,0x8007; lui $s0,0x8008; lw $v0,-0x5b04($s1); lw $v1,-0x5008($s0)` and reloads gObj ~22x from -0x5008($s0). Extern forms instead put gObj hi in $s1, gCam hi in caller-saved $v0, and re-lui gObj ~16x in $s1.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797513847.149306,
+  "score_before": 8680,
+  "score_after": 8680,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "Best=6340 (revision 3db35ff1dfd08191ccfe), from 8680 historical. TWO big wins: (1) hold round bases in local u8* (camBase=(u8*)0x80070000, objBase=(u8*)0x80080000) and access gCam/gObj as *(T**)(base - 0x5B04 / -0x5008). This emits target's `lui $s1,0x8007; lw $v0,-0x5b04($s1)` and `lui $s0,0x8008; lw $v1,-0x5008($s0)`; raw absolute casts merged the two lui into `lui+ori` (9166), named externs recomputed into caller-saved $v0 (9922), pointer-to-extern locals needed 4 saved regs (12609). (2) correct callee types: Obj8028.unkC8/unkCC are f32 (not s32), Cam8028.unk28/unk2C are f32; func_802701A4 is f32(f32,f32,s32,s32,f32,f32,f32) \u2014 target passes $f12/$f14 and stack floats. This took 8025 -> 6340. Also u8 func_80272144(f32,u8) caller prototype emits target's `andi $v0,$v0,0xff` (no score change alone). Remaining ~94 diff rows are mostly register/order plus: target's `c.lt.s $f1,$f0` + `bc1f` + `addiu $a0,$zero,0xB1` delay slot + `j .L8028FBF4` shared call site (every tried source shape gives `bc1t` or `c.le.s`, none matched); target rematerializes `lui $v0,0x8008; lw $v0,-0x5008($v0)` after calls while best keeps base in $s0; final func_80290098 ternary: target = `lwc1 0x5638; bne unk38,1; nop; lwc1 0x563C`, best has `beq`+`j`, inverting to `==1 ? 0x563C : 0x5638` gives the bne but swaps the two constants (6360), explicit if-form 6505. Don't retry: arg-local if/else for func_80109318 (6350), `d >= unkD4` default-first shape (6350), branch_orientation/unsigned_switch/narrow_widening local repairs (all worse/equal).\n\nBest 6340 from 8680, unmatched. Wins: round-base u8* locals for lui bases; f32 types for func_802701A4. ~94 diff rows remain, mostly register/order and post-call base rematerialization. Full dead ends in add_note.\nabsolute/extern/base-locals, type fixes, ternary inversion, arg locals, local repairs\nAdd u8 func_80272144 proto and extern gPos; then try arg=0xB1 before `if (!(d<gObj->unkD4))` for target bc1f delay slot. Avoid inversion(6360), if-form(6505), arg-local(6350).",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797516549.2168372,
+  "score_before": 8680,
+  "score_after": 6340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
+ },
+ {
+  "function": "update_wander_ai",
+  "text": "Stalled, not matched. The saved best (16931, revision ce0bc0e930f7107057d6) is the m2c draft, which is the better starting point. My cleaned rewrite at revision 9acc34bf8dfef1449e25 scored 27098 and emits only 117 of 343 target instructions. I dropped most of the control flow, including the second half that uses the ${s0}/$s1 globals at 0x8007AFF8/0x8006A4FC and the 0x14/2/0 state dispatch, so it is a stub and nothing about its registers can be judged yet. Verified in this pass: the first block (decrement at +0xD4, the 0x215614 compare, the func_80109318 call with a 0xB1 or (rand%3)+0x8E id) and the +0x98 countdown. Next step: start from saved_best, and redraft the body from the target assembly with the 0x3B state switch (cases 1, 2, 0x14) written out, then judge once the instruction count is close to 343.\nRewrote the m2c draft as a cleaned function with a local struct pointer (rev 9acc34bf8dfef1449e25, score 27098, stub emitting 117/343 insns). Dropped the 0x3B switch and the big tail.\nWorse than saved best 16931; stub, not judged on registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796277557.678418,
+  "score_before": 16931,
+  "score_after": 16931,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
  }
 ]
