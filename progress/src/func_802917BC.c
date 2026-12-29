@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802BC4F0(M2C_UNK, M2C_UNK, s32, M2C_UNK *, s32, s32, f32); /* extern */
+M2C_UNK update_aim_entry(M2C_UNK, M2C_UNK, s32, M2C_UNK *, s32, s32, f32); /* extern */
 extern s32 gBody;
 extern M2C_UNK gCameraPos;
 extern void *gActor;
@@ -26,8 +26,8 @@ void func_802917BC(void) {
 
     __base_D_8007AFF8 = &gActor;
     __base_D_8006A4FC = &gBody;
-    func_802BC4F0(7, 1, M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x10C), &gCameraPos, (*(&gBody)) + 0x18, (*(&gBody)) + 0x24, D_8007B26C);
-    func_802BC4F0(8, 1, M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x10C), &gCameraPos, (*(&gBody)) + 0x18, (*(&gBody)) + 0x24, D_8007B264);
-    func_802BC4F0(9, 1, M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x10C), &gCameraPos, (*(&gBody)) + 0x18, (*(&gBody)) + 0x24, D_8007B268);
+    update_aim_entry(7, 1, M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x10C), &gCameraPos, (*(&gBody)) + 0x18, (*(&gBody)) + 0x24, D_8007B26C);
+    update_aim_entry(8, 1, M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x10C), &gCameraPos, (*(&gBody)) + 0x18, (*(&gBody)) + 0x24, D_8007B264);
+    update_aim_entry(9, 1, M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x10C), &gCameraPos, (*(&gBody)) + 0x18, (*(&gBody)) + 0x24, D_8007B268);
 }
 

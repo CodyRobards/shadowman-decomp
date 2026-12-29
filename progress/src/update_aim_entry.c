@@ -6,7 +6,7 @@ extern s32 gUnderwater;
 f32 fabsf(f32);
 void setMem(Vec3_802BC4F0 *, s32, s32);
 f32 func_8011B7E0(f32, f32);
-void func_802BC4F0(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, Vec3_802BC4F0 *arg4, Vec3_802BC4F0 *arg5, f32 arg6) {
+void update_aim_entry(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, Vec3_802BC4F0 *arg4, Vec3_802BC4F0 *arg5, f32 arg6) {
     Vec3_802BC4F0 ang;
     Vec3_802BC4F0 diff;
     f32 len;

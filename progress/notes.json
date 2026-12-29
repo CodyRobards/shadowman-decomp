@@ -12163,12 +12163,30 @@
   "score_after": null
  },
  {
+  "function": "update_homing_effect",
+  "text": "Rewrote the m2c draft with plain f32 division (the `(second half of f64)` artifacts were a divide of arg0+0x30 by arg0+0x2C) and used literal f32 constants at 0x2166xx. It compiles and scores 10081 (61% match, 235 of 259 insns). Remaining diffs: stack frame is -0x40 vs target -0x48, the target keeps D_8007DB78 in a register (s2 = D_8007DB78 base, then lwc1 0x14), and the callee-saved register set differs. Next step: fix the frame/register layout first (the target saves s0,s1,s2,ra,f20,f21 with an extra 8-byte slot), then check the float literal loads, before touching the arithmetic.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795545751.0536177,
+  "score_before": 10231,
+  "score_after": 10081,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+ },
+ {
   "function": "update_ring_effect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved m2c draft (rev 0538f88d19da95d2a52e) fails to parse in the SN64 compiler: placeholder text 'second half of f64' in the sp38/sp40 f64 stores and the unksp4B macro cause errors at func.sn.i:113/117. Next step: replace those placeholders with explicit f32 stores (or split the f64 into two f32 words), use a plain stack access instead of unksp4B, then compile once to get the first measured mismatch.",
   "by": "claude-haiku-low-1",
   "created_at": 1795545768.1637692,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "update_homing_effect",
+  "text": "Not matched. Measured: candidate rev f0600723fe39eba34f17 scores 20122 (22.3%), 100 of 259 target insns, a stub. Saved best 10081 is from an earlier attempt, so restore it with get_candidate(base=\"saved_best\") before continuing. Changes made: replaced the m2c literal ROM constants with 1.0f placeholders (not real values), and dropped the second mode branch and the `1 == mode` path. Still missing: the mode==1 branch (temp_a0/P(temp_a0,8) path, func_8025D960 call, mul/sub float chain), the func_8022EC3C / func_8029B14C branch on the 0x2166F0/0x2166F4 constants, and the 0x2166DC..0x2166EC constants. Target begins with addiu $sp,-0x48 and uses lui %hi(D_8007DB78) with lwc1 at 0x14 and 0x30 offsets, so the frame and the extra saved regs ($s1, $s2, $ra, $f20) are wrong. Next step: rebuild the frame size to 0x48 and the mode==1 block from the assembly, then compile once before touching registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795545798.4045298,
+  "score_before": 20122,
+  "score_after": 20122,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:3fbcb9a6fe79ad5c274bb2645a6c77846225fe37cdb41f8e0b8bf934ff63baf9:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
   "function": "evaluateTargetCandidate",
@@ -63300,6 +63318,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  },
  {
+  "function": "update_homing_effect",
+  "text": "Not matched. Best candidate rev 636e6be4ad9f2c0bc3c2 scores 8931 (65%, 241 vs 259 insns). Frame is -0x40 vs target -0x48, and the target keeps s2 = D_8007DB78+0x? via `lui/addiu` base (lwc1 0x14($s2)), while the candidate reads D_8007DB8C directly. Recompiling the same source is pointless; the judge already flagged it. Next step: rewrite the `D_8007DB78` base as a local pointer `void *base = D_8007DB78;` used for all F(base,0x14) reads so GCC keeps it in $s2 and adds the extra saved-register spills to reach 0x48.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795875608.3696663,
+  "score_before": 8931,
+  "score_after": 8931,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+ },
+ {
   "function": "update_effect_particle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked at low effort. The inherited draft does not compile as shipped: it uses the pseudo-expression `(second half of f64)` and wrong pointer types. Also `unksp13` is used uninitialised. Next step: fix the f64 expression with an explicit integer conversion, declare the locals properly, then compile once to get the first measured mismatch.",
   "by": "claude-haiku-low-2",
@@ -72507,6 +72534,15 @@
   "score_before": 26548,
   "score_after": 26258,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
+ },
+ {
+  "function": "update_homing_effect",
+  "text": "Not matched. Saved best 3831 (rev e2860b3c563748408c9c) is still the baseline; my stripped-down rewrite (rev b6c59ff937474c29c62c, score 24503) is a 36-insn stub and is worse, so do not use it. Findings: D_8007DB78 is used as a base with float at +0x14 (lwc1 0x14($s2)); the target keeps it in $s2 via lui/addiu, so write it as a char base from &D_8007DB78, not a bare global. The saved draft's `__repair_rows` label and undeclared `__base_D_8007DB78` break compilation (sn cc1 exit 33); remove them and use a normal for-loop for the 12-word row shift (copy words 2..4 at +8 from row n-1 to row n, n=11..1). Next step: restore saved_best, replace the bare `__base_D_8007DB78` with a local `char *base = (char*)&D_8007DB78;`, and replace the 0x2166xx float literal pointers with real constants before judging register diffs.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795960311.3667474,
+  "score_before": 7131,
+  "score_after": 7131,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
   "function": "update_camera_aim",
@@ -89359,6 +89395,15 @@
   "score_before": 100160,
   "score_after": 100160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:1301de27013ad56394bcd454af9328500a2242123ba1ad001922e590a381b433"
+ },
+ {
+  "function": "update_homing_effect",
+  "text": "Candidate revision 7f2499ac2a7246891246 remains 2685/3000. Typed D_8007DB78+0x14 as f32; score/diff unchanged and warning reports incompatible pointer type. Tried try_local_repairs variants goto_loop_invariants, direct_compound_store, shared_assignment_inline; all three remain 2685 with zero displayed mismatch rows changed. Next experiment: inspect the first divergent block near row 30 using get_assembly(focus=mismatch), focusing on target c.le.s $f1,$f0 and integer stack load/store at 0x28 versus candidate float stack operations. Change one structural or call signature detail and compile.",
+  "by": "codex-gpt-6-luna-low-21",
+  "created_at": 1796231644.669694,
+  "score_before": 2685,
+  "score_after": 2685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
   "function": "update_ambient_particles",
@@ -106738,6 +106783,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:42dd8b4419e8c73e3441af12510a70e98146256d871e66960d40ae0b1a056582"
  },
  {
+  "function": "update_homing_effect",
+  "text": "Verified saved candidate 9de6e5c13a9121c9c069 scores 60. The sole delta is addiu $a0,$a0,-1 moving two instructions too early, before the destination index's sll by 2 and base add. The typed vector assignment, corrected NaN comparison and history cap, and named rate loads recovered all other bytes. Tried a typed row-array for-loop with rows[i] = rows[i-1]; score 2025 as strength reduction changed the induction variable into a pointer. Batch stopped at Max tries and automatically cleared the claim, so the remaining variants were not compiled. Next step: retain the destination address and backedge as-is, and put predecrement inside the source address expression `temp_v0_2 = temp_s1 + (--var_a0_2 * 0xC);`, removing the separate preceding decrement.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796609882.265795,
+  "score_before": 8667,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+ },
+ {
   "function": "update_anim_entity",
   "text": "Score 0, 258 linked instructions. Reconstructed the five switch bodies from assembly. The assignment of mode numbers is inferred from the body transitions; the original jump-table bytes were not separately available through the decomp tools. The judge emitted a 20-byte table and reported linked function byte equality.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -107638,15 +107692,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f8bdbbc592c8fb0a51290613e45ef0148146fc4bb61a75743b3c1d58f8607f6f"
  },
  {
-  "function": "func_802BC4F0",
-  "text": "Hand rewrite of the m2c draft compiles (no goto, no undefined vars) but scores 13041, far worse than saved best 4811, and it dropped the loop/store structure of the draft, so it is not a usable base. Use saved_best (4811) or the m2c draft with the goto replaced by a flag. Still unresolved: the float-pool constants at 0x218030-0x218070 (name them from rodata), the D_80052770 loop bound (target reads it at 0x80052774, not 0x80052770, so the field offset is +4), and the register allocation of the sw $s5/$s4 frame saves. Next step: restore saved_best, fix the D_80052770 field offset to +4 and recheck.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796620483.246915,
-  "score_before": 8146,
-  "score_after": 8146,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
- },
- {
   "function": "osPfsChecker",
   "text": "Recompiled saved candidate (rev 0c2435c98c191dde60f9): still 1955 (272 vs 271 insns), no improvement. Remaining diff is register/order: target stores pak in $s2 at 0x468 and the loop temporaries in $s7/$fp at 0x47c/0x480; candidate uses $s3 at 0x46c and $fp at 0x480. Also target has lbu $v0,($a3) x2 where candidate has lbu from 0x220($a1) with addiu $a3,$sp,0x218, plus a beql in the candidate that the target lacks. Next step: restructure the oldInode/newInode pointer use in the repair loop so pak is held in $s2, then re-diff before changing loop bodies. Earlier approaches already tried and not to repeat: comma-expression/in-condition cleanup (no change).",
   "by": "claude-haiku-low-38",
@@ -107775,15 +107820,6 @@
   "score_before": 22140,
   "score_after": 21235,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
- },
- {
-  "function": "func_802BC4F0",
-  "text": "Measured once: saved candidate rev bcee172e79c5bb75fb77 scores 4811 with 92 differing rows. The first mismatch is at prologue row 9: the ROM loads two stack args (lw $s2,0x78($sp); lw $s3,0x7C($sp); lwc1 $fs1,0x80($sp)) before the func_8011BA20 call, but the candidate does not read them there. The draft's arg list (s32 arg0..arg1, void* arg2..arg5, f32 arg6) likely needs the stack-arg order fixed first. A variant that renamed var_a0_2 to var_a0 (try_local_repairs arm_variable_share) gave the same 4811, so it is not the issue. Dead ends: hand rewrite scored 13041; the goto into block_32/block_33 remains.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796621509.0556421,
-  "score_before": 8146,
-  "score_after": 4811,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
   "function": "update_motion_event",
@@ -107921,14 +107957,6 @@
   "created_at": 1796622386.2923281,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "func_802BC4F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved candidate is an m2c draft with goto/undefined temps, so it does not compile as-is. Next step (untested): measure the saved candidate's first mismatch via get_assembly, then fix the stack-argument prologue (lw 0x78/0x7C, lwc1 0x80 before func_8011BA20) and the float-pool constants at 0x218030-0x218070.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796622443.8069792,
-  "score_before": 4163,
-  "score_after": 4163
  },
  {
   "function": "update_motion_event",
@@ -109486,14 +109514,6 @@
   "score_before": 2370,
   "score_after": 2370,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6c9c36318f22dc6fe813851ebfd2a105f3b519ebd895869d35f3487ac868e90d"
- },
- {
-  "function": "func_802BC4F0",
-  "text": "Got a clean structured rebuild (revision d41fbf5862a490259e7b) scoring 3874, near the saved best 3688. Key fixes over the draft: use struct entries/Vec3 types, named func_8011B7E0(f32,f32) for the 2-arg sqrtf helper (not __builtin_sqrtf), D_80052774 loop bound, no goto. Remaining: frame -0x70 vs target -0x68; target reads arg4/arg5 from incoming stack slots 0x78/0x7C and arg6 into $fs1 at 0x80 early in the prologue, while the draft-derived code materializes them late and uses $fs2. Target copies sp10[0..2] to the entry with lw/sw integer triples (Vec3 aggregate assignment), not three lwc1/swc1. Next step: declare the function with 7 stack-passed params or read those stack args early, and use a whole Vec3 struct copy for the entry store.\nTyped struct/array rewrite with func_8011B7E0 two-arg sqrt helper and D_80052774 bound; measured 3874 vs inherited 3688.\nFrame and arg placement still differ: target -0x68 with arg4=0x78(sp), arg5=0x7c(sp), arg6=0x80(sp) loaded into s2/s3/fs1 before func_8011BA20; ours -0x70 with late loads/fs2. Entry copy is integer lw/sw triples in target.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796653545.392808,
-  "score_before": 3688,
-  "score_after": 3688
  },
  {
   "function": "func_8011C350",
@@ -119342,15 +119362,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:7e0e16fa4d37bbeaafe86b5cf269a316c8a3bdc688015435b6750cb40a6a1c1e"
  },
  {
-  "function": "func_802BC4F0",
-  "text": "Rechecked baseline 4811 (historical 3688). Draft signature matches target prologue: a0->s5,a1->s0,a2->s4,a3->s1, stack 0x78->s2(arg4), 0x7C->s3(arg5), 0x80->fs1(arg6 f32). First mismatch row9: candidate lacks sw s2/lw s2,0x78($sp) (and s3/fs1 equivalents), frame mismatch. Prior agent had structured rebuild rev d41fbf5862a490259e7b at 3874 using func_8011B7E0(f32,f32) named sqrt helper instead of __builtin_sqrtf and D_80052774 bound - recover that revision if possible. Local repairs (pointer_block_scope, guard_temp_sink, constant_local) all 4811 unchanged.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796871510.3248234,
-  "score_before": 4811,
-  "score_after": 4811,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
- },
- {
   "function": "update_camera_motion",
   "text": "4018, 149 diff rows, root is allocation shifted by one s-reg: target obj s2,index s3,entries s6,entry s0,adjustY s4,s1/s5 flags, saves s0-s6+ra@0x54 frame 0x78; candidate index s1,entries s5,adjustY s3, saves one fewer. Also candidate sw $zero for first.x/z=0 vs target mtc1/swc1 (keep volatile: removing it scored 6302). Next: find local live across func_8011BA50/func_8023A0DC to force 7th callee-save.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -120192,15 +120203,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:af358f274fb84d6fb685f9ee8da1cd761f2c0eb5d5df1ce14aac2878b996a829"
- },
- {
-  "function": "func_802BC4F0",
-  "text": "Score 200 (99.2%), only diff: sqrt.s $f14,$f2 (target insn 158) vs abs.s from diagnostic '#define __builtin_sqrtf __builtin_fabsf'. Real __builtin_sqrtf tested: 965 (c.eq.s/bc1t NaN guard + jal sqrtf libcall, +8 insns). Clean rebuild key fixes: direct extern s32 D_80052774 (not struct+4); local a6=arg6 copy forces callee-saved fs1 + frame -0x68; ang.y = expr*scale folded in each arm (no intermediate store); wrap tests spelled ang.y > CONST. Needs compiler profile (e.g. -ffast-math) dropping sqrt NaN guard, same blocker as func_8029EEBC.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796877975.7416651,
-  "score_before": 4512,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
   "function": "func_802AC6AC",
@@ -125396,15 +125398,6 @@
   "score_after": 4400
  },
  {
-  "function": "func_802BC4F0",
-  "text": "Current profile rechecks the diagnostic abs.so replacement at 200, one opcode. The sound sqrt version is revision dacfff4e7c5c181b2782 (965) and has a NaN guard and runtime fallback. The compiler/profile experiment interface is not exposed in this session.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796964669.20833,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
- },
- {
   "function": "func_8026BA68",
   "text": "Saved candidate is essentially complete (all arms written; the older \"stub only\" note is stale). Current score 2135 (1835 is historical). Real residue: (1) case 2 loop: target hoists ldc1 $f23 (2^32), mtc1 zero $f22, lwc1 half $f21 in that order; candidate gets zero/half swapped in $f22/$f23. (2) case 29: target has `move $v1,$v0` (cam is a copy of D_8005EA2C loaded for the struct copy). The lui 0x8008 / jtbl rows look like display/relocation differences. Tried: u32 i with natural (f32)i -> 3282 (compiler's own 2^32 constant does not link). Tried extern const f32 D_0020E430 used inside loop with manual conversion -> 2982 (not inspected further). `model.pos = *(Vec3 *)D_8005EA2C;` with cam kept -> unchanged. Next step: for (2) declare `Cam *cam;` and assign `cam = (Cam *)D_8005EA2C;` AFTER `model.pos = *(Vec3 *)D_8005EA2C;` (never judged); for (1) keep half as a local but add `f32 zero; zero = 0.0f;` before `half = F32(0x20E430);` and store v18.x = v18.z = zero.",
   "by": "claude-sonnet-high-1",
@@ -125509,15 +125502,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:07742f3f8fc42ab1255400d7f0a85dc00d62b5fedcd2b634596cd28c6c4bcfd7"
- },
- {
-  "function": "func_802BC4F0",
-  "text": "Rechecked the sound square-root path with plain one-argument sqrtf instead of __builtin_sqrtf. Both produce exactly the same instruction diff at 965 (264 vs 256 instructions): default SN64 adds a NaN test and an out-of-line sqrtf fallback to the target's unguarded sqrt.s. The saved 200-point fabs macro computes the wrong value. The automatic pass restored the diagnostic baseline and ended the lease. Next step: measure the reported-corrected candidate with current flags plus -ffast-math once the diagnostic compiler profile tool is available.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796965658.4228275,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
   "function": "func_8028C94C",
@@ -127234,14 +127218,6 @@
   "created_at": 1797052862.2055583,
   "score_before": 1055,
   "score_after": 155
- },
- {
-  "function": "func_802BC4F0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 13546 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 20971 under its own settings (the saved C: 200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797053210.5598197,
-  "score_before": 200,
-  "score_after": 13546
  },
  {
   "function": "func_80117044",
@@ -130331,15 +130307,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0c452bf46adf578e2d5cbb221ec526b6a988f1b22d77af6435a2a1775ec8d582"
- },
- {
-  "function": "func_802BC4F0",
-  "text": "Best: saved_best rev 43d9b96dfac9fd1a2071 = 200 (one opcode only: target sqrt.s vs our abs.s from fabs macro). Real sqrt (__builtin_sqrtf/sqrtf) = 965, double sqrt 1000, +0.0f 365, dz-after-sqrt 930: GCC schedules sqrt.s high-latency and reschedules 19 rows. Local repairs/families/pragma tried, all worse or rejected. Do not repeat.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797493691.62909,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
   "function": "update_orbiting_motion_event",
@@ -135918,15 +135885,6 @@
   "score_after": 13422
  },
  {
-  "function": "func_802BC4F0",
-  "text": "Saved best rev 57029664c423193f2087 rechecked 7784. Candidate adjusted u8 sp[64] but target frame still -0x68, candidate -0x88 due extra incoming argument locals/spills. sqrtf external remains unresolved; __builtin_sqrtf didn't alter diff or resolve linker diagnostic. Target computes sum of x^2 and z^2 then hardware sqrt.s; source uses temp_fa1=sqrtf(...). Callee func_8011BA20 is matched as s8 *func_8011BA20(s8*,s8,s32) while draft declares M2C_UNK(f32*,M2C_UNK,M2C_UNK); source arg0 should point to sp+0x10, target arg1=0 arg2=0xC. Current context version 26 added f32 __builtin_sqrtf(f32); all prior 1232 matched functions remained matching, though this did not fix candidate.\nRestored saved best, shrank sp local from 104 to 64 bytes (no score change). Replaced sqrtf with __builtin_sqrtf (same score/diff; linker still diagnoses sqrtf). Tried local repairs for verified_caller_prototype, call_arity, float_prototype, stack_array; no untried applicable repairs.\nBest/current score remains 7784 with 174 mismatched rows; candidate frame -0x88 vs target -0x68. Calling func_8011BA20 with (f32*, int, int) disagrees with matched callee s8*(s8*,s8,s32); target assembly sets a0=sp+0x10, a1=0, a2=0xC.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795543479.5173137,
-  "score_before": 7784,
-  "score_after": 7784,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
- },
- {
   "function": "osPfsChecker",
   "text": "Releasing without further compiles: this session's effort budget is low and the function is 1084 bytes with a 0x488 frame, too large to rebuild control flow here. Restore saved_best (score 11361) first, then rebuild the control flow from the target: top loop calling func_80114D60 with arg0+0x5E, out-param at sp 0x218, flags at 0x21C/0x21E. The m2c draft does not compile (undefined block_N labels, invalid assignment in a condition, sp used as an array with macros). Next step: restore saved_best and rewrite the first loop as a plain C loop.",
   "by": "claude-haiku-low-1",
@@ -138908,14 +138866,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a1ebadc20236a7de2dd113daf7513ba93adda3b06a362dc7f455f1a1dd6a7a42"
  },
  {
-  "function": "func_802BC4F0",
-  "text": "Blocked on the draft: it uses raw literal addresses (*(f32 *)0x218030 etc.) that are not valid C, so it can't compile. Next agent: map those to real rodata float constants, declare sqrtf/fabsf per get_context, remove goto/block labels. Tried: compiled saved_best 74bf3a625464b2a20bab, build error only, no diff. Frame known wrong (target -0x68, older candidate -0x88).",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795873120.3312895,
-  "score_before": 6846,
-  "score_after": 6846
- },
- {
   "function": "osPfsChecker",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior agent's saved_best scored 11361 (historical; inputs changed since). The 0x488 frame and nested gotos in the m2c draft are too large to rebuild in one pass. Suggested start: rebuild the top loop (calls func_80114D60 with arg0+0x5E plus a running offset, out-param into sp+0x218) from the target, and get the frame right first.",
   "by": "claude-haiku-low-3",
@@ -140658,14 +140608,6 @@
   "created_at": 1795959057.906589,
   "score_before": 11276,
   "score_after": 11276
- },
- {
-  "function": "func_802BC4F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compiles run this session; released early after reading the brief. The saved best (score 6846) and the m2c draft both use raw absolute float-constant addresses (*(f32 *)0x218030 .. 0x218070) and sqrtf/fabsf calls whose signatures in the saved C are wrong (sqrtf takes one arg). Next step: map the raw addresses to named rodata constants, make the sqrtf/fabsf calls single-argument, then compile the saved best once before any tuning. Frame: target 0x68, candidate's is larger; check locals sp18 (read before set).",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795959118.9145985,
-  "score_before": 6846,
-  "score_after": 6846
  },
  {
   "function": "func_802A17E0",
@@ -147227,14 +147169,6 @@
   "score_after": 5307
  },
  {
-  "function": "func_802BC4F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Draft does not compile as-is: raw float-pool addresses (*(f32 *)0x218030..0x218070), undeclared vars (var_a0_3, var_v0 used before set on one path), and goto/block labels. Not compiled this session; releasing to avoid spending the claim on an unbuildable draft. Next step: map the float pool constants at 0x218030-0x218070 to named rodata f32 values (check the .rodata/.sdata data labels in get_context), declare vars, replace goto block_32/block_33 with an if/else around the second loop, then compile once and read the first diff.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431161.4116464,
-  "score_before": 4163,
-  "score_after": 4163
- },
- {
   "function": "osPfsChecker",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft is not valid C (goto labels across loops, stray `__repair_phase_var_v0`, sentinel_const locals standing in for literals, macros on `sp` as an array). Next step: restore saved_best and rebuild only the first loop (calls func_80114D60 with arg0+0x5E plus a running offset, out-param sp+0x218), compile it alone, then extend.",
   "by": "claude-haiku-low-38",
@@ -147355,15 +147289,6 @@
   "score_after": 5307
  },
  {
-  "function": "func_802BC4F0",
-  "text": "Saved candidate df6fb4ed976331668742 (score 5146) does not compile: undeclared vars (var_a0_3, var_v0 used on one path before assignment), a goto into block_32/block_33, and raw float-pool addresses (*(f32 *)0x218030..0x218070, 0x21804C..0x21806C). Not matched this session. I compiled only a stub I wrote (score 24512, 12 of 256 insns), which says nothing about the saved draft. Prologue: frame 0x68, saves s0-s5, fs0, fs0f, fs1; arg6 is read from the caller's stack at 0x80($sp) and the callee-saved FP set is fs0/fs0f/fs1. Next step: rebuild the saved draft with named f32 file-scope constants (values at 0x218030-0x218070), declare var_a0_3/var_v0, remove the goto by restructuring the two if-arms, and compile it to get a real baseline.\nCompiled a hand stub (revision 22fe68440741d9220ea4, score 24512); it has no loops or calls, so it is not a useful comparison.\nStub is 19366 points worse than the saved best (5146); saved best is unchanged.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432136.372931,
-  "score_before": 24512,
-  "score_after": 24512,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
- },
- {
   "function": "func_802B43A0",
   "text": "Tried moving the spilled locals into one Stk struct (sp18..sp58 at offsets 0x18..0x58). Revision 93abba727eb26829e58a scored 9530, worse than saved best 8093. Frame came out 0xB0 vs target 0xA8, and saves landed at 0x70..0xA8 instead of 0x68..0xA0. Also warns 'incompatible pointer type' on func_80299D50 arg 2 from the (s32 *) cast on &st.sp28. Registers not retried.\n\nNext step: start from saved_best (8093), not the struct variant. Remove 8 bytes of padding from the frame first (drop one pad word or move sp58 under sp50), confirm the first sw is at 0x74($sp) with addiu -0xa8, then look at callee-saved order.",
   "by": "claude-haiku-low-38",
@@ -147438,14 +147363,6 @@
   "created_at": 1796433137.3295708,
   "score_before": 2621,
   "score_after": 2621
- },
- {
-  "function": "func_802BC4F0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by claude-haiku-low-38 to end the session cleanly. The saved m2c draft does not compile: the float-pool constants are raw addresses (*(f32 *)0x218030 and later), var_a0_3 and var_v0 are used before assignment on one path, and there is a goto into block_32/block_33. Next step: replace the raw float-pool addresses with named rodata f32 externs, then fix the goto so block_32 and block_33 fall through correctly, and compile once.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796433141.6584275,
-  "score_before": 4163,
-  "score_after": 4163
  },
  {
   "function": "sweep_test_tris",
@@ -162531,57 +162448,140 @@
   "score_after": 20
  },
  {
-  "function": "update_homing_effect",
-  "text": "Rewrote the m2c draft with plain f32 division (the `(second half of f64)` artifacts were a divide of arg0+0x30 by arg0+0x2C) and used literal f32 constants at 0x2166xx. It compiles and scores 10081 (61% match, 235 of 259 insns). Remaining diffs: stack frame is -0x40 vs target -0x48, the target keeps D_8007DB78 in a register (s2 = D_8007DB78 base, then lwc1 0x14), and the callee-saved register set differs. Next step: fix the frame/register layout first (the target saves s0,s1,s2,ra,f20,f21 with an extra 8-byte slot), then check the float literal loads, before touching the arithmetic.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795545751.0536177,
-  "score_before": 10231,
-  "score_after": 10081,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+  "function": "update_aim_entry",
+  "text": "Hand rewrite of the m2c draft compiles (no goto, no undefined vars) but scores 13041, far worse than saved best 4811, and it dropped the loop/store structure of the draft, so it is not a usable base. Use saved_best (4811) or the m2c draft with the goto replaced by a flag. Still unresolved: the float-pool constants at 0x218030-0x218070 (name them from rodata), the D_80052770 loop bound (target reads it at 0x80052774, not 0x80052770, so the field offset is +4), and the register allocation of the sw $s5/$s4 frame saves. Next step: restore saved_best, fix the D_80052770 field offset to +4 and recheck.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620483.246915,
+  "score_before": 8146,
+  "score_after": 8146,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
-  "function": "update_homing_effect",
-  "text": "Not matched. Measured: candidate rev f0600723fe39eba34f17 scores 20122 (22.3%), 100 of 259 target insns, a stub. Saved best 10081 is from an earlier attempt, so restore it with get_candidate(base=\"saved_best\") before continuing. Changes made: replaced the m2c literal ROM constants with 1.0f placeholders (not real values), and dropped the second mode branch and the `1 == mode` path. Still missing: the mode==1 branch (temp_a0/P(temp_a0,8) path, func_8025D960 call, mul/sub float chain), the func_8022EC3C / func_8029B14C branch on the 0x2166F0/0x2166F4 constants, and the 0x2166DC..0x2166EC constants. Target begins with addiu $sp,-0x48 and uses lui %hi(D_8007DB78) with lwc1 at 0x14 and 0x30 offsets, so the frame and the extra saved regs ($s1, $s2, $ra, $f20) are wrong. Next step: rebuild the frame size to 0x48 and the mode==1 block from the assembly, then compile once before touching registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795545798.4045298,
-  "score_before": 20122,
-  "score_after": 20122,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:3fbcb9a6fe79ad5c274bb2645a6c77846225fe37cdb41f8e0b8bf934ff63baf9:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+  "function": "update_aim_entry",
+  "text": "Measured once: saved candidate rev bcee172e79c5bb75fb77 scores 4811 with 92 differing rows. The first mismatch is at prologue row 9: the ROM loads two stack args (lw $s2,0x78($sp); lw $s3,0x7C($sp); lwc1 $fs1,0x80($sp)) before the func_8011BA20 call, but the candidate does not read them there. The draft's arg list (s32 arg0..arg1, void* arg2..arg5, f32 arg6) likely needs the stack-arg order fixed first. A variant that renamed var_a0_2 to var_a0 (try_local_repairs arm_variable_share) gave the same 4811, so it is not the issue. Dead ends: hand rewrite scored 13041; the goto into block_32/block_33 remains.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796621509.0556421,
+  "score_before": 8146,
+  "score_after": 4811,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
-  "function": "update_homing_effect",
-  "text": "Not matched. Best candidate rev 636e6be4ad9f2c0bc3c2 scores 8931 (65%, 241 vs 259 insns). Frame is -0x40 vs target -0x48, and the target keeps s2 = D_8007DB78+0x? via `lui/addiu` base (lwc1 0x14($s2)), while the candidate reads D_8007DB8C directly. Recompiling the same source is pointless; the judge already flagged it. Next step: rewrite the `D_8007DB78` base as a local pointer `void *base = D_8007DB78;` used for all F(base,0x14) reads so GCC keeps it in $s2 and adds the extra saved-register spills to reach 0x48.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795875608.3696663,
-  "score_before": 8931,
-  "score_after": 8931,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+  "function": "update_aim_entry",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved candidate is an m2c draft with goto/undefined temps, so it does not compile as-is. Next step (untested): measure the saved candidate's first mismatch via get_assembly, then fix the stack-argument prologue (lw 0x78/0x7C, lwc1 0x80 before func_8011BA20) and the float-pool constants at 0x218030-0x218070.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796622443.8069792,
+  "score_before": 4163,
+  "score_after": 4163
  },
  {
-  "function": "update_homing_effect",
-  "text": "Not matched. Saved best 3831 (rev e2860b3c563748408c9c) is still the baseline; my stripped-down rewrite (rev b6c59ff937474c29c62c, score 24503) is a 36-insn stub and is worse, so do not use it. Findings: D_8007DB78 is used as a base with float at +0x14 (lwc1 0x14($s2)); the target keeps it in $s2 via lui/addiu, so write it as a char base from &D_8007DB78, not a bare global. The saved draft's `__repair_rows` label and undeclared `__base_D_8007DB78` break compilation (sn cc1 exit 33); remove them and use a normal for-loop for the 12-word row shift (copy words 2..4 at +8 from row n-1 to row n, n=11..1). Next step: restore saved_best, replace the bare `__base_D_8007DB78` with a local `char *base = (char*)&D_8007DB78;`, and replace the 0x2166xx float literal pointers with real constants before judging register diffs.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795960311.3667474,
-  "score_before": 7131,
-  "score_after": 7131,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+  "function": "update_aim_entry",
+  "text": "Got a clean structured rebuild (revision d41fbf5862a490259e7b) scoring 3874, near the saved best 3688. Key fixes over the draft: use struct entries/Vec3 types, named func_8011B7E0(f32,f32) for the 2-arg sqrtf helper (not __builtin_sqrtf), D_80052774 loop bound, no goto. Remaining: frame -0x70 vs target -0x68; target reads arg4/arg5 from incoming stack slots 0x78/0x7C and arg6 into $fs1 at 0x80 early in the prologue, while the draft-derived code materializes them late and uses $fs2. Target copies sp10[0..2] to the entry with lw/sw integer triples (Vec3 aggregate assignment), not three lwc1/swc1. Next step: declare the function with 7 stack-passed params or read those stack args early, and use a whole Vec3 struct copy for the entry store.\nTyped struct/array rewrite with func_8011B7E0 two-arg sqrt helper and D_80052774 bound; measured 3874 vs inherited 3688.\nFrame and arg placement still differ: target -0x68 with arg4=0x78(sp), arg5=0x7c(sp), arg6=0x80(sp) loaded into s2/s3/fs1 before func_8011BA20; ours -0x70 with late loads/fs2. Entry copy is integer lw/sw triples in target.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796653545.392808,
+  "score_before": 3688,
+  "score_after": 3688
  },
  {
-  "function": "update_homing_effect",
-  "text": "Candidate revision 7f2499ac2a7246891246 remains 2685/3000. Typed D_8007DB78+0x14 as f32; score/diff unchanged and warning reports incompatible pointer type. Tried try_local_repairs variants goto_loop_invariants, direct_compound_store, shared_assignment_inline; all three remain 2685 with zero displayed mismatch rows changed. Next experiment: inspect the first divergent block near row 30 using get_assembly(focus=mismatch), focusing on target c.le.s $f1,$f0 and integer stack load/store at 0x28 versus candidate float stack operations. Change one structural or call signature detail and compile.",
-  "by": "codex-gpt-6-luna-low-21",
-  "created_at": 1796231644.669694,
-  "score_before": 2685,
-  "score_after": 2685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+  "function": "update_aim_entry",
+  "text": "Rechecked baseline 4811 (historical 3688). Draft signature matches target prologue: a0->s5,a1->s0,a2->s4,a3->s1, stack 0x78->s2(arg4), 0x7C->s3(arg5), 0x80->fs1(arg6 f32). First mismatch row9: candidate lacks sw s2/lw s2,0x78($sp) (and s3/fs1 equivalents), frame mismatch. Prior agent had structured rebuild rev d41fbf5862a490259e7b at 3874 using func_8011B7E0(f32,f32) named sqrt helper instead of __builtin_sqrtf and D_80052774 bound - recover that revision if possible. Local repairs (pointer_block_scope, guard_temp_sink, constant_local) all 4811 unchanged.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871510.3248234,
+  "score_before": 4811,
+  "score_after": 4811,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
  },
  {
-  "function": "update_homing_effect",
-  "text": "Verified saved candidate 9de6e5c13a9121c9c069 scores 60. The sole delta is addiu $a0,$a0,-1 moving two instructions too early, before the destination index's sll by 2 and base add. The typed vector assignment, corrected NaN comparison and history cap, and named rate loads recovered all other bytes. Tried a typed row-array for-loop with rows[i] = rows[i-1]; score 2025 as strength reduction changed the induction variable into a pointer. Batch stopped at Max tries and automatically cleared the claim, so the remaining variants were not compiled. Next step: retain the destination address and backedge as-is, and put predecrement inside the source address expression `temp_v0_2 = temp_s1 + (--var_a0_2 * 0xC);`, removing the separate preceding decrement.",
+  "function": "update_aim_entry",
+  "text": "Score 200 (99.2%), only diff: sqrt.s $f14,$f2 (target insn 158) vs abs.s from diagnostic '#define __builtin_sqrtf __builtin_fabsf'. Real __builtin_sqrtf tested: 965 (c.eq.s/bc1t NaN guard + jal sqrtf libcall, +8 insns). Clean rebuild key fixes: direct extern s32 D_80052774 (not struct+4); local a6=arg6 copy forces callee-saved fs1 + frame -0x68; ang.y = expr*scale folded in each arm (no intermediate store); wrap tests spelled ang.y > CONST. Needs compiler profile (e.g. -ffast-math) dropping sqrt NaN guard, same blocker as func_8029EEBC.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796877975.7416651,
+  "score_before": 4512,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "Current profile rechecks the diagnostic abs.so replacement at 200, one opcode. The sound sqrt version is revision dacfff4e7c5c181b2782 (965) and has a NaN guard and runtime fallback. The compiler/profile experiment interface is not exposed in this session.",
   "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796609882.265795,
-  "score_before": 8667,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
+  "created_at": 1796964669.20833,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "Rechecked the sound square-root path with plain one-argument sqrtf instead of __builtin_sqrtf. Both produce exactly the same instruction diff at 965 (264 vs 256 instructions): default SN64 adds a NaN test and an out-of-line sqrtf fallback to the target's unguarded sqrt.s. The saved 200-point fabs macro computes the wrong value. The automatic pass restored the diagnostic baseline and ended the lease. Next step: measure the reported-corrected candidate with current flags plus -ffast-math once the diagnostic compiler profile tool is available.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796965658.4228275,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 13546 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 20971 under its own settings (the saved C: 200); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797053210.5598197,
+  "score_before": 200,
+  "score_after": 13546
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "Best: saved_best rev 43d9b96dfac9fd1a2071 = 200 (one opcode only: target sqrt.s vs our abs.s from fabs macro). Real sqrt (__builtin_sqrtf/sqrtf) = 965, double sqrt 1000, +0.0f 365, dz-after-sqrt 930: GCC schedules sqrt.s high-latency and reschedules 19 rows. Local repairs/families/pragma tried, all worse or rejected. Do not repeat.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797493691.62909,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "Saved best rev 57029664c423193f2087 rechecked 7784. Candidate adjusted u8 sp[64] but target frame still -0x68, candidate -0x88 due extra incoming argument locals/spills. sqrtf external remains unresolved; __builtin_sqrtf didn't alter diff or resolve linker diagnostic. Target computes sum of x^2 and z^2 then hardware sqrt.s; source uses temp_fa1=sqrtf(...). Callee func_8011BA20 is matched as s8 *func_8011BA20(s8*,s8,s32) while draft declares M2C_UNK(f32*,M2C_UNK,M2C_UNK); source arg0 should point to sp+0x10, target arg1=0 arg2=0xC. Current context version 26 added f32 __builtin_sqrtf(f32); all prior 1232 matched functions remained matching, though this did not fix candidate.\nRestored saved best, shrank sp local from 104 to 64 bytes (no score change). Replaced sqrtf with __builtin_sqrtf (same score/diff; linker still diagnoses sqrtf). Tried local repairs for verified_caller_prototype, call_arity, float_prototype, stack_array; no untried applicable repairs.\nBest/current score remains 7784 with 174 mismatched rows; candidate frame -0x88 vs target -0x68. Calling func_8011BA20 with (f32*, int, int) disagrees with matched callee s8*(s8*,s8,s32); target assembly sets a0=sp+0x10, a1=0, a2=0xC.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795543479.5173137,
+  "score_before": 7784,
+  "score_after": 7784,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "Blocked on the draft: it uses raw literal addresses (*(f32 *)0x218030 etc.) that are not valid C, so it can't compile. Next agent: map those to real rodata float constants, declare sqrtf/fabsf per get_context, remove goto/block labels. Tried: compiled saved_best 74bf3a625464b2a20bab, build error only, no diff. Frame known wrong (target -0x68, older candidate -0x88).",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795873120.3312895,
+  "score_before": 6846,
+  "score_after": 6846
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compiles run this session; released early after reading the brief. The saved best (score 6846) and the m2c draft both use raw absolute float-constant addresses (*(f32 *)0x218030 .. 0x218070) and sqrtf/fabsf calls whose signatures in the saved C are wrong (sqrtf takes one arg). Next step: map the raw addresses to named rodata constants, make the sqrtf/fabsf calls single-argument, then compile the saved best once before any tuning. Frame: target 0x68, candidate's is larger; check locals sp18 (read before set).",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795959118.9145985,
+  "score_before": 6846,
+  "score_after": 6846
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Draft does not compile as-is: raw float-pool addresses (*(f32 *)0x218030..0x218070), undeclared vars (var_a0_3, var_v0 used before set on one path), and goto/block labels. Not compiled this session; releasing to avoid spending the claim on an unbuildable draft. Next step: map the float pool constants at 0x218030-0x218070 to named rodata f32 values (check the .rodata/.sdata data labels in get_context), declare vars, replace goto block_32/block_33 with an if/else around the second loop, then compile once and read the first diff.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431161.4116464,
+  "score_before": 4163,
+  "score_after": 4163
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "Saved candidate df6fb4ed976331668742 (score 5146) does not compile: undeclared vars (var_a0_3, var_v0 used on one path before assignment), a goto into block_32/block_33, and raw float-pool addresses (*(f32 *)0x218030..0x218070, 0x21804C..0x21806C). Not matched this session. I compiled only a stub I wrote (score 24512, 12 of 256 insns), which says nothing about the saved draft. Prologue: frame 0x68, saves s0-s5, fs0, fs0f, fs1; arg6 is read from the caller's stack at 0x80($sp) and the callee-saved FP set is fs0/fs0f/fs1. Next step: rebuild the saved draft with named f32 file-scope constants (values at 0x218030-0x218070), declare var_a0_3/var_v0, remove the goto by restructuring the two if-arms, and compile it to get a real baseline.\nCompiled a hand stub (revision 22fe68440741d9220ea4, score 24512); it has no loops or calls, so it is not a useful comparison.\nStub is 19366 points worse than the saved best (5146); saved best is unchanged.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432136.372931,
+  "score_before": 24512,
+  "score_after": 24512,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c2c86125c0f5180fcf55fecda0846f52b9368140681f1cd1c15bc1fb909e311c"
+ },
+ {
+  "function": "update_aim_entry",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by claude-haiku-low-38 to end the session cleanly. The saved m2c draft does not compile: the float-pool constants are raw addresses (*(f32 *)0x218030 and later), var_a0_3 and var_v0 are used before assignment on one path, and there is a goto into block_32/block_33. Next step: replace the raw float-pool addresses with named rodata f32 externs, then fix the goto so block_32 and block_33 fall through correctly, and compile once.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796433141.6584275,
+  "score_before": 4163,
+  "score_after": 4163
  }
 ]

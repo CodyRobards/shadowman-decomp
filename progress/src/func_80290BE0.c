@@ -101,7 +101,7 @@ void func_80274204(s32);
 void force_play_actor_anim(s32, s32);
 u8 func_802757B4(s32, f32);
 void func_8023B094(void *);
-void func_802BC4F0(s32, s32, void *, void *, void *, void *, f32);
+void update_aim_entry(s32, s32, void *, void *, void *, void *, f32);
 
 void func_80290BE0(void) {
     Obj *p8007AFF8;
@@ -307,9 +307,9 @@ L27C:
             func_8026F078(0x16);
             if (func_80272354(7, gWeaponInfo[gActor->f40].f10) == 1) break;
         }
-        func_802BC4F0(7, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B26C);
-        func_802BC4F0(8, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B264);
-        func_802BC4F0(9, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B268);
+        update_aim_entry(7, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B26C);
+        update_aim_entry(8, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B264);
+        update_aim_entry(9, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B268);
         gActor->f54 = 0xA;
         set_state_if_anim_done(6);
         return;

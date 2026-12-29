@@ -17,42 +17,53 @@ typedef struct
   f32 z;
 } ParticlePosition;
 extern ParticlePosition gEffectContactPos;
+/* Passes a pointer through a call so GCC keeps &gSweepState + 0x80 as a runtime offset
+ * instead of folding it into a single address (the ROM loads %hi/%lo then adds 0x80). */
 inline static char *inline_fn(void *arg0)
 {
   return (char *) arg0;
 }
 
-void spawn_contact_effects(void *arg0, s32 arg1, void *arg2)
+/**
+ * Spawn the effects that accompany one collision contact, selected by the contact phase.
+ *
+ * Phase 1 drops impact particles at the recorded contact position, picking the particle from
+ * the surface kind of the object that was hit, and plays the effect sound. Phases 2 and 0
+ * drop their effects at the sweep result position instead: phase 2 first runs the contact's
+ * own callback, phase 0 plays the surface sound once. Every phase clears the owner's effect
+ * timer at +0x30.
+ */
+void spawn_contact_effects(void *owner, s32 phase, void *contact)
 {
-  f32 sp18[3];
-  ParticlePosition sp28;
-  f32 temp_fs0;
-  f32 temp_fs0_10;
-  f32 temp_fs0_2;
-  f32 temp_fs0_3;
-  f32 temp_fs0_4;
-  f32 temp_fs0_5;
-  f32 temp_fs0_6;
-  f32 temp_fs0_7;
-  f32 temp_fs0_8;
-  f32 temp_fs0_9;
-  f32 temp_fs0f;
-  f32 temp_fs0f_2;
-  f32 temp_fs0f_3;
-  f32 temp_fs1;
-  f32 temp_fs1_2;
-  f32 temp_fs1f;
-  f32 temp_fs1f_2;
-  f32 temp_fs2;
-  f32 temp_fs2_2;
-  void *temp_a1;
-  void *temp_s0;
-  if (arg1 == 1)
+  f32 sweepPos[3];
+  ParticlePosition contactPos;
+  f32 jitterA;
+  f32 sizeD2;
+  f32 scaleA;
+  f32 jitterB;
+  f32 sizeB;
+  f32 jitterC;
+  f32 sizeC;
+  f32 sizeC2;
+  f32 jitterD;
+  f32 sizeD;
+  f32 valueA;
+  f32 scaleBaseC;
+  f32 scaleBaseD;
+  f32 scaleSpreadC;
+  f32 scaleSpreadD;
+  f32 baseC;
+  f32 baseD;
+  f32 spreadC;
+  f32 spreadD;
+  void *hitObject;
+  void *hitTarget;
+  if (phase == 1)
   {
-    temp_a1 = *((s32 **) (((char *) arg2) + 8));
-    temp_s0 = *((s32 **) (inline_fn(temp_a1) + 0x6C));
-    record_contact_hit(temp_s0, temp_a1, arg0);
-    if (lookup_effect_kind(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
+    hitObject = *((s32 **) (((char *) contact) + 8));
+    hitTarget = *((s32 **) (inline_fn(hitObject) + 0x6C));
+    record_contact_hit(hitTarget, hitObject, owner);
+    if (lookup_effect_kind(*((u8 *) (((char *) hitTarget) + 0x40))) != 2)
     {
       do
       {
@@ -61,7 +72,7 @@ void spawn_contact_effects(void *arg0, s32 arg1, void *arg2)
           do
           {
             {
-              temp_fs0 = *((f32 *) 0x216868);
+              jitterA = *((f32 *) 0x216868);
             }
           }
           while (0);
@@ -69,71 +80,70 @@ void spawn_contact_effects(void *arg0, s32 arg1, void *arg2)
         while (0);
       }
       while (0);
-      sp28 = gEffectContactPos;
-      sp28.x += randomOffset(temp_fs0);
-      sp28.y += randomOffset(temp_fs0);
-      sp28.z += randomOffset(temp_fs0);
-      temp_fs0f = randomScaled(*((f32 *) 0x21686C)) + (*((f32 *) 0x216870));
-      temp_fs0_2 = *((f32 *) 0x216874);
-      spawn_scaled_particle(&sp28, &D_80036B1C, temp_fs0f, randomScaled(temp_fs0_2) + temp_fs0_2);
+      contactPos = gEffectContactPos;
+      contactPos.x += randomOffset(jitterA);
+      contactPos.y += randomOffset(jitterA);
+      contactPos.z += randomOffset(jitterA);
+      valueA = randomScaled(*((f32 *) 0x21686C)) + (*((f32 *) 0x216870));
+      scaleA = *((f32 *) 0x216874);
+      spawn_scaled_particle(&contactPos, &D_80036B1C, valueA, randomScaled(scaleA) + scaleA);
     }
     else
     {
       do
       {
-        temp_fs0_3 = *((f32 *) 0x216878); sp28 = gEffectContactPos;
+        jitterB = *((f32 *) 0x216878); contactPos = gEffectContactPos;
       }
       while (0);
-      sp28.x += randomOffset(temp_fs0_3);
-      sp28.y += randomOffset(temp_fs0_3);
-      sp28.z += randomOffset(temp_fs0_3);
-      temp_fs0_4 = randomScaled(*((f32 *) 0x21687C)) + (*((f32 *) 0x216880));
-      spawn_effect(0x2D, &sp28, &D_80036B1C, temp_fs0_4, randomScaled(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
+      contactPos.x += randomOffset(jitterB);
+      contactPos.y += randomOffset(jitterB);
+      contactPos.z += randomOffset(jitterB);
+      sizeB = randomScaled(*((f32 *) 0x21687C)) + (*((f32 *) 0x216880));
+      spawn_effect(0x2D, &contactPos, &D_80036B1C, sizeB, randomScaled(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
     }
-    play_effect_sound(arg0, 5);
-    *((s32 *) (inline_fn(arg0) + 0x30)) = 0;
+    play_effect_sound(owner, 5);
+    *((s32 *) (inline_fn(owner) + 0x30)) = 0;
     return;
   }
-  if (arg1 == 2)
+  if (phase == 2)
   {
-    temp_fs0_5 = *((f32 *) 0x21688C);
-    run_contact_callback(arg0, arg2);
-    temp_fs0f = randomOffset(temp_fs0_5);
-    sp18[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + temp_fs0f;
-    sp18[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomOffset(temp_fs0_5);
-    sp18[2] = (*((f32 *) (inline_fn(&gSweepState) + 0x88))) + randomOffset(temp_fs0_5);
-    temp_fs2 = *((f32 *) 0x216890);
-    temp_fs0_6 = randomScaled(temp_fs2) + (temp_fs1f = *((f32 *) 0x216898));
-    temp_fs1 = *((f32 *) 0x216894);
-    spawn_effect(3, sp18, &D_80036DE4, temp_fs0_6, randomScaled(temp_fs1) + (temp_fs0f_2 = *((f32 *) 0x21689C)), 1);
-    temp_fs0_7 = randomScaled(temp_fs2) + temp_fs1f;
+    jitterC = *((f32 *) 0x21688C);
+    run_contact_callback(owner, contact);
+    valueA = randomOffset(jitterC);
+    sweepPos[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + valueA;
+    sweepPos[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomOffset(jitterC);
+    sweepPos[2] = (*((f32 *) (inline_fn(&gSweepState) + 0x88))) + randomOffset(jitterC);
+    spreadC = *((f32 *) 0x216890);
+    sizeC = randomScaled(spreadC) + (baseC = *((f32 *) 0x216898));
+    scaleSpreadC = *((f32 *) 0x216894);
+    spawn_effect(3, sweepPos, &D_80036DE4, sizeC, randomScaled(scaleSpreadC) + (scaleBaseC = *((f32 *) 0x21689C)), 1);
+    sizeC2 = randomScaled(spreadC) + baseC;
     {
-      spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0_7, randomScaled(temp_fs1) + temp_fs0f_2, 3);
+      spawn_effect(0x34, sweepPos, &D_80036DE4, sizeC2, randomScaled(scaleSpreadC) + scaleBaseC, 3);
     }
-    *((s32 *) (((char *) arg0) + 0x30)) = 0;
+    *((s32 *) (inline_fn(owner) + 0x30)) = 0;
     return;
   }
-  if (arg1 == 0)
+  if (phase == 0)
   {
-    temp_fs0_8 = *((f32 *) 0x2168A0);
-    temp_fs0f = randomOffset(temp_fs0_8);
-    sp18[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + temp_fs0f;
-    sp18[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomOffset(temp_fs0_8);
-    sp18[2] = (*((f32 *) (inline_fn(&gSweepState) + 0x88))) + randomOffset(temp_fs0_8);
-    temp_fs2_2 = *((f32 *) 0x2168A4);
-    temp_fs0_9 = randomScaled(temp_fs2_2) + (temp_fs1f_2 = *((f32 *) 0x2168AC));
-    temp_fs1_2 = *((f32 *) 0x2168A8);
-    spawn_effect(3, sp18, &D_80036DE4, temp_fs0_9, randomScaled(temp_fs1_2) + (temp_fs0f_3 = *((f32 *) 0x2168B0)), 1);
-    temp_fs0_10 = randomScaled(temp_fs2_2) + temp_fs1f_2;
+    jitterD = *((f32 *) 0x2168A0);
+    valueA = randomOffset(jitterD);
+    sweepPos[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + valueA;
+    sweepPos[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomOffset(jitterD);
+    sweepPos[2] = (*((f32 *) (inline_fn(&gSweepState) + 0x88))) + randomOffset(jitterD);
+    spreadD = *((f32 *) 0x2168A4);
+    sizeD = randomScaled(spreadD) + (baseD = *((f32 *) 0x2168AC));
+    scaleSpreadD = *((f32 *) 0x2168A8);
+    spawn_effect(3, sweepPos, &D_80036DE4, sizeD, randomScaled(scaleSpreadD) + (scaleBaseD = *((f32 *) 0x2168B0)), 1);
+    sizeD2 = randomScaled(spreadD) + baseD;
     {
-      spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0_10, randomScaled(temp_fs1_2) + temp_fs0f_3, 3);
+      spawn_effect(0x34, sweepPos, &D_80036DE4, sizeD2, randomScaled(scaleSpreadD) + scaleBaseD, 3);
     }
-    if (!((*((u8 *) (inline_fn(arg0) + 0x50))) & 4))
+    if (!((*((u8 *) (inline_fn(owner) + 0x50))) & 4))
     {
-      play_contact_sound(arg0);
-      *((u8 *) (((char *) arg0) + 0x50)) = (u8) ((*((u8 *) (((char *) arg0) + 0x50))) | 4);
+      play_contact_sound(owner);
+      *((u8 *) (((char *) owner) + 0x50)) = (u8) ((*((u8 *) (((char *) owner) + 0x50))) | 4);
     }
-    *((s32 *) (inline_fn(arg0) + 0x30)) = 0;
+    *((s32 *) (inline_fn(owner) + 0x30)) = 0;
   }
 }
-
