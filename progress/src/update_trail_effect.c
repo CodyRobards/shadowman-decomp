@@ -62,7 +62,7 @@ typedef struct {
 typedef struct {
     u32 count[2];      /* 0x00 points currently valid on each of the two edges */
     u8 pad08[0x18];
-    s32 *edges;        /* 0x20 -> two arrays of five ribbon points */
+    uintptr_t *edges;  /* 0x20 -> two arrays of five ribbon points (32-bit game pointers) */
 } Rec_func_802A9950_temp_s4;
 
 /**
