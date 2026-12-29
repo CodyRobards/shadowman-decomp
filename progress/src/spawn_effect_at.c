@@ -90,7 +90,7 @@ static inline SpawnNode *popNode(void) {
     setMem((s8 *) n, 0, 0x9C);
     return n;
 }
-SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags, s32 find, s32 id) {
+SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags, s32 find, s32 id) {
     SpawnDef *info = def;
     SpawnNode *node;
     u32 i;

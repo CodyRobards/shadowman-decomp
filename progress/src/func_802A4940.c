@@ -3,7 +3,7 @@ s32 start_screen_fade(s32, s32, s32, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *func_802A3AD0(s32 *, s32);
-void *func_802A5EC4(s32 *, s32 *, s32 *, s32, s32, s32);
+void *spawn_effect_at(s32 *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
 extern s32 D_80036B1C;
 extern s32 gCamera;
@@ -85,7 +85,7 @@ for (var_s2 = 0; var_s2 < ((u32) var_s1); var_s2 += 1) { temp_fs1 = 30.0f; temp_
           ((T0 *) temp_v0)->m1C = randomScaled(20.0f);
           ((T0 *) temp_v0)->m20 = randomOffset(temp_fs1);
         }
-        temp_v0_2 = func_802A5EC4(&gCamera, &D_80036B1C, &D_21782C, 0, 1, 0);
+        temp_v0_2 = spawn_effect_at(&gCamera, &D_80036B1C, &D_21782C, 0, 1, 0);
         if (temp_v0_2 != 0)
         {
           if (((u32) var_s1) >= 5U)

@@ -44,7 +44,7 @@ void stop_sound(s32);
 f32 math_cos(f32);
 f32 math_sin(f32);
 f32 powf(f32, f32);
-void func_8022B114(s32, f32, f32, f32);
+void queue_camera_command(s32, f32, f32, f32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void anglesToMatrix(Vec3 *, f32 *);
@@ -158,7 +158,7 @@ void func_802AF0B8(Obj *arg0) {
                 sp20[2] = (sp30.z - arg0->pos.z) * 0.15f;
                 func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
             }
-            func_8022B114(1, 90.0f, 15.0f, 20.0f);
+            queue_camera_command(1, 90.0f, 15.0f, 20.0f);
             spawn_effect(0x29, &arg0->pos, &D_80036B1C, 16.0f, randomScaled(0.15f) + 0.15f, 1);
             for (i = 0; i < 6; i++) {
                 sp30 = arg0->pos;

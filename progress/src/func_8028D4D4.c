@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } V3;
 void transformVector(f32, f32, f32, V3 *, void *);
 s32 transform_motion_point();
-s32 func_802A5EC4();
+s32 spawn_effect_at();
 extern s32 D_217BCC;
 extern char *gBody;
 extern char gCamera[];
@@ -31,6 +31,6 @@ void func_8028D4D4(void)
   delta.x = *(f32 *)(base + 0x24) - *(f32 *)(gBody + 0x24);
   delta.y = *(f32 *)(base + 0x28) - *(f32 *)(gBody + 0x28) - k;
   delta.z = *(f32 *)(base + 0x2C) - *(f32 *)(gBody + 0x2C);
-  func_802A5EC4(&res, &delta, &D_217BCC, 0, 1, *(u8 *)(gActor + 0x40));
+  spawn_effect_at(&res, &delta, &D_217BCC, 0, 1, *(u8 *)(gActor + 0x40));
 }
 

@@ -5,7 +5,7 @@ f32 yaw_between_points(V3 *, V3 *);
 void transformVector(f32, f32, f32, V3 *, void *);
 void turn_body_yaw(f32);
 void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
-void func_802A5EC4(V3 *, V3 *, void *, s32, s32, s32);
+void spawn_effect_at(V3 *, V3 *, void *, s32, s32, s32);
 extern char D_217B6C[];
 extern Obj *gBody;
 extern Obj gCamera;
@@ -61,7 +61,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     } else {
         transformVector(0.0f, 0.0f, -200.0f, &out, gBody->rot);
     } } while (0); } while (0);
-    func_802A5EC4(&off, &out, D_217B6C, 0, 1, gActor[0x40]);
+    spawn_effect_at(&off, &out, D_217B6C, 0, 1, gActor[0x40]);
     turn_body_yaw(*(f32 *)0x2144F8);
 }
 

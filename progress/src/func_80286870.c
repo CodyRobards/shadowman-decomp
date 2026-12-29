@@ -26,7 +26,7 @@ typedef struct
 u32 randomNext(void);
 void transformVector(f32, f32, f32, V_6870 *, void *);
 f32 func_802759C4(f32);
-unsigned int func_802A5EC4(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
+unsigned int spawn_effect_at(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
 extern O_6870 *gBody;
 extern G_6870 gCamera;
 extern I_6870 *gActor;
@@ -64,7 +64,7 @@ void func_80286870(void)
   vel.y = (gCamera.pos.y - gBody->pos.y) + temp;
   vel.z = (gCamera.pos.z - gBody->pos.z) - a;
   vel.y = inline_fn(vel.y);
-  func_802A5EC4(&pos, &vel, D_00217C0C, 0, 1, gActor->unk40);
+  spawn_effect_at(&pos, &vel, D_00217C0C, 0, 1, gActor->unk40);
 }
 
 

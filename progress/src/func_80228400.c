@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022B114(s32, s32, s32, s32);          /* extern */
+M2C_UNK queue_camera_command(s32, s32, s32, s32);          /* extern */
 extern M2C_UNK D_80059650;
 
 void func_80228400(void) {
     M2C_UNK *__base_D_80059650;
     __base_D_80059650 = &D_80059650;
-    func_8022B114(M2C_FIELD(__base_D_80059650, s32 *, 8), M2C_FIELD(__base_D_80059650, s32 *, 0xC), M2C_FIELD(__base_D_80059650, s32 *, 0x10), M2C_FIELD(__base_D_80059650, s32 *, 0x14));
+    queue_camera_command(M2C_FIELD(__base_D_80059650, s32 *, 8), M2C_FIELD(__base_D_80059650, s32 *, 0xC), M2C_FIELD(__base_D_80059650, s32 *, 0x10), M2C_FIELD(__base_D_80059650, s32 *, 0x14));
 }
 

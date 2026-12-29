@@ -43,7 +43,7 @@ extern s32 func_80108B30(void);
 extern void func_80109DB4(s32);
 extern s32 randomNext(void);
 extern s8 *setMem(s8 *, s8, s32);
-extern void func_8022B114(s32, f32, f32, f32);
+extern void queue_camera_command(s32, f32, f32, f32);
 extern f32 randomOffset(f32);
 extern f32 randomScaled(f32);
 extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
@@ -52,7 +52,7 @@ extern void get_aim_direction(s32, Vec3f *, Vec3f *);
 extern void offset_in_view_space(Vec3f *, s32);
 extern void *spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
-extern s32 func_802A5EC4(Vec3f *, Vec3f *, void *, s32, s32, s32);
+extern s32 spawn_effect_at(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void play_indexed_sound(void *, s32);
 inline static void transform_effect_direction(Vec3f *out, Vec3f *in, f32 matrix[3][3])
 {
@@ -149,7 +149,7 @@ void spawnEffectBurst(s32 mode)
       position.z = gSweepState.position.z;
     }
   }
-  if (func_802A5EC4(&position, &direction, D_21780C, 0, 0, 0) == 0)
+  if (spawn_effect_at(&position, &direction, D_21780C, 0, 0, 0) == 0)
   {
     if (func_80108B30() == 0)
     {
@@ -221,6 +221,6 @@ void spawnEffectBurst(s32 mode)
       spawnEffect(&position, &velocity, 0.94f, x, y, 0x1C, (f32) (randomNext() % 3), color, color, color, 0);
     }
     while (i < 0x14U);
-    func_8022B114(3, bias, bias, 0.0f);
+    queue_camera_command(3, bias, bias, 0.0f);
   }
 }

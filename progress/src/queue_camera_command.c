@@ -5,7 +5,7 @@ extern Ent D_800596F0[];
 extern u8 D_80059738[];
 extern u16 gCameraMotionMode;
 
-void func_8022B114(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+void queue_camera_command(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     Ent *e;
     s32 *p;
     if (!(gCameraMotionMode & 4)) {

@@ -5,7 +5,7 @@ typedef struct {
 
 u32 randomNext(void);
 f32 func_802759C4(f32);
-void func_802A5EC4(f32 *, f32 *, void *, s32, s32, s32);
+void spawn_effect_at(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_2178AC[];
 extern Obj8027C0EC *gBody;
 extern Obj8027C0EC gCamera;
@@ -34,6 +34,6 @@ void func_8027C0EC(void) {
     dir[1] = gCamera.y - gBody->y - height + b;
     dir[2] = gCamera.z - gBody->z - a;
     dir[1] = func_802759C4(dir[1]);
-    func_802A5EC4(pos, dir, D_2178AC, 0, 1, gActor[0x40]);
+    spawn_effect_at(pos, dir, D_2178AC, 0, 1, gActor[0x40]);
 }
 

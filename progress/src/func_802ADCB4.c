@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x98]; s32 owner; } Q_ADCB4;
 typedef struct { u8 pad0[0xC]; Q_ADCB4 *unkC; } R_ADCB4;
 f32 randomOffset(f32);
 s32 traceLineOfSight(V_ADCB4 *, V_ADCB4 *, f32, s32);
-R_ADCB4 *func_802A5EC4(V_ADCB4 *, V_ADCB4 *, u8 *, s32, s32, s32);
+R_ADCB4 *spawn_effect_at(V_ADCB4 *, V_ADCB4 *, u8 *, s32, s32, s32);
 extern u8 D_00217A0C[];
 extern s32 gTraceMode;
 extern I_ADCB4 *gActor;
@@ -34,7 +34,7 @@ void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
                 vel.x = randomOffset(range);
                 vel.z = randomOffset(range);
                 vel.y = height;
-                obj = func_802A5EC4(&D_8007BD4C->pos, &vel, D_00217A0C, 0, 0, 0);
+                obj = spawn_effect_at(&D_8007BD4C->pos, &vel, D_00217A0C, 0, 0, 0);
                 if (obj != NULL) {
                     if (obj->unkC != NULL) {
                         obj->unkC->owner = arg0;

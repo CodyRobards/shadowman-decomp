@@ -14,7 +14,7 @@ s32 randomNext();
 M2C_UNK transformVector(f32, f32, f32, s32 *, void *);
 M2C_UNK transform_motion_point(s32, s32, s32 *, M2C_UNK *);
 f32 func_802759C4(f32);
-M2C_UNK func_802A5EC4(M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK, s32, s32);
+M2C_UNK spawn_effect_at(M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK, s32, s32);
 extern M2C_UNK D_2178AC;
 extern void *gBody;
 extern M2C_UNK gCamera;
@@ -47,6 +47,6 @@ void func_802798C0(s32 arg0) {
     sp38[1] = temp_fa0_2;
     sp38[2] = (hero[11] - M2C_FIELD(gBody, f32 *, 0x2C)) - temp_fs0_2;
     sp38[1] = func_802759C4(temp_fa0_2);
-    func_802A5EC4(sp18, sp38, &D_2178AC, 0, 1, (s32)M2C_FIELD(gActor, u8 *, 0x40));
+    spawn_effect_at(sp18, sp38, &D_2178AC, 0, 1, (s32)M2C_FIELD(gActor, u8 *, 0x40));
 }
 

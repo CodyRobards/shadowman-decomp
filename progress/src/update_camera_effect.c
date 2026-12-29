@@ -40,7 +40,7 @@ extern s32 play_sound_at(s32, s32, s16);
 extern s16 D_216C08;
 extern void func_80109DB4();
 extern void setMem(void *, s32, s32);
-extern void func_8022B114(s32, f32, f32, f32);
+extern void queue_camera_command(s32, f32, f32, f32);
 extern void func_8023B714(Vec662B4 *, f32 (*)[3], f32 *);
 extern void transform_motion_point(void *, s32, void *, void *);
 extern f32 trace_sweep(void *, void *, f32);
@@ -49,7 +49,7 @@ extern void offset_in_view_space(f32 *, s32);
 extern s32 get_state_value(s32);
 extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
-extern s32 func_802A5EC4(Vec662B4 *, Vec662B4 *, void *, s32, s32, s32);
+extern s32 spawn_effect_at(Vec662B4 *, Vec662B4 *, void *, s32, s32, s32);
 extern void play_indexed_sound(void *, s32);
 extern char D_21798C[];
 extern s32 D_800458F0;
@@ -169,7 +169,7 @@ void update_camera_effect(s32 arg0)
       pos.z = gSweepState.position.z;
     }
   }
-  result = func_802A5EC4(&pos, &vel, D_21798C, 0, 0, 0);
+  result = spawn_effect_at(&pos, &vel, D_21798C, 0, 0, 0);
   if (gEffectState[arg0 + 0x48] == 0)
   {
     play_indexed_sound(gCameraPos, 0x21);
@@ -178,7 +178,7 @@ void update_camera_effect(s32 arg0)
   {
  do { if ((D_80075508[arg0]) == 0) { D_80075508[arg0] = play_sound_at((s32) gCameraPos, 0x7F, D_216C08); } func_8026B618(arg0, 1); } while (0);
     func_8026B718(arg0, -1);
-    func_8022B114(3, 2.0f, 1.0f, 0.0f);
+    queue_camera_command(3, 2.0f, 1.0f, 0.0f);
   }
   if ((get_state_value(7) == 0) && (func_80108B30() == 0))
   {

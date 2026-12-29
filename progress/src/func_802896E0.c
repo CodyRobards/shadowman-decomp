@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x24]; f32 x, y, z; } Cam_802896E0;
 s32 randomNext(void);
 void transformVector(f32, f32, f32, void *, void *);
 void func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
-void func_802A5EC4(void *, void *, void *, s32, s32, s32);
+void spawn_effect_at(void *, void *, void *, s32, s32, s32);
 extern s32 D_217AEC;
 extern u8 *gBody;
 extern Cam_802896E0 gCamera;
@@ -39,5 +39,5 @@ void func_802896E0(void) {
     dir.x = (gCamera.x - *(f32 *)(gBody + 0x24)) + a;
     dir.y = ((gCamera.y - *(f32 *)(gBody + 0x28)) - *(f32 *)0x2151A0) + b;
     dir.z = (gCamera.z - *(f32 *)(gBody + 0x2C)) - a;
-    func_802A5EC4(&pos, &dir, &D_217AEC, 0, 1, gActor[0x40]);
+    spawn_effect_at(&pos, &dir, &D_217AEC, 0, 1, gActor[0x40]);
 }

@@ -72857,14 +72857,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
-  "function": "func_802A5EC4",
-  "text": "Not matched. Best saved candidate (rev d26027c8e2dd11c0fe82, score 7791) is a raw m2c draft with repair scaffolding and a 0xa0 frame vs 0x60 in the ROM. This session's compile of a stub failed (parse error: M2C_UNK not in the compile context, so I used a bad stub, not a real measurement). The draft is not usable as is. Next step: rewrite from get_assembly with a typed struct for the 0x50-stride entry array (fields at 0x0, 0x4C, 0x4E, 0x50-0x74, 0x8, 0xC callback) and use plain s32/u8 types instead of M2C_UNK, then compile once to measure the frame mismatch.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795960342.0257778,
-  "score_before": 7791,
-  "score_after": 7791
- },
- {
   "function": "func_802BB6C4",
   "text": "Not matched. Saved best 6586 is still the baseline; my stub (rev 10c779723a00003c49bd, score 26040, 17 of 264 insns) is worse and should not be used. The m2c draft fails to compile only because D_8002D390 and D_80044EC6 are undeclared in the sn wrapper; declare them as extern (s32 and s16) and it compiles. Findings: 0x70 frame; D_80075568 and D_8006A4FC are struct bases; D_212078 is a 0x6C-stride table indexed by a u8 at +0x40. The stub misses the whole body and the prologue register saves. Next step: restore saved_best, redraft with m2c after the extern fix, then match the prologue (sw $s0..$s5, lui/addiu for D_80075568 into $s0, D_8006A4FC into $s3) before tuning the body.",
   "by": "claude-haiku-low-10",
@@ -107260,15 +107252,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_802A5EC4",
-  "text": "Revision c0ea43900e1df1cff201 verified at 2435 (historical 6091). Typed 0x50 entries and 0x9C nodes, two stack vectors, four three-word vector copies, correct floating call ABI and a bound 2^31 threshold at 0x2162BC recovered the 0x60 frame and removed broken m2c operations. The ROM writes index at the found-entry branch and immediately overwrites it with zero; preserve both stores. Separate-return/do-while rewrite regressed to 3790, scoped failure label and explicit loop hit goto yielded 2645, common done label and inverted hit test yielded 2435. Local matrix temp hoist emitted identical instructions. Remaining: search-loop likely branches/count-vs-cursor regs, saved regs, missing flags move, derived matrix address formed before its base, and conversion/late store scheduling. Next step: split the two transforms' shared offset so the first call uses base and base+0x28 directly, with the matrix pointer for the second call assigned afterward. Check if this makes CSE choose the base symbol D_80075574 before D_8007559C. The tool returned the claim as no longer held after the matrix probe.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796609193.765242,
-  "score_before": 10036,
-  "score_after": 2435,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
- },
- {
   "function": "func_80274124",
   "text": "Residual is divu zero-check (bnez/break 7), profile issue; score 300 ceiling. Next step: search_flags for a no-check divmod profile. Restore saved_best first.",
   "by": "claude-sonnet-5-5-low-1",
@@ -108559,15 +108542,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:063b98317579d8e915f760e87666949dad7cc5a37dbd0fe709c50f773245341b"
  },
  {
-  "function": "func_802A5EC4",
-  "text": "Not matched. Best 2355 (rev 69307c847bae2ae63514): search loop rewritten as do/while with `if (entry->id == id) { index = i; goto found; }`, which improved from 2435. Remaining diffs: save layout (target saves $s1 at 0x3c, $s3 at 0x44; mine saves $s0 at 0x38, $s6 at 0x50); target has `beqz $v0,0xf4` / `beql $v0,$s5,0xf4` and `addiu $s0,$a0,0x28`, mine has an extra `j` and `lui $v0,%hi(D_8005EA0E)` in the found path. Next step: restructure the found/not-found join so no extra `j` is emitted (e.g. put the index-write tail after the loop without a goto), then recheck the save set.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796622891.0899658,
-  "score_before": 2435,
-  "score_after": 2355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
- },
- {
   "function": "draw_sprite_strips",
   "text": "Verified score 2105. Remaining diff dominated by SN64 divmodsi4 zero/overflow trap guards around both signed divisions (accepted game knowledge: compiler flag profile issue, not C spelling); only 30 differing rows total, 200 vs target 182 insns. Rest: f-register allocation on mul/div/lwc1 (target keeps product in $f1 and loads constant into $f0, candidate reverses) and trunc/mfc1 reg choice. try_local_repairs errored on duplicate anchor text (s32 data;), so no local repair trials ran. Next step: restructure division expressions/operand order to move product into $f1, and request compiler profile/flag review for the div traps.\nVerified candidate; remaining diffs are divmod trap guards plus f-register operand order on mul.s/div.s and trunc.w.s reg choice.\nNo local repair trials ran: try_local_repairs errored on duplicate anchor text 's32 data;' found twice.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -108723,14 +108697,6 @@
   "score_before": 15160,
   "score_after": 2260,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:11cb364424182c1645933c12e54972b9ec37daca8741b8a96b17a27c2a596f51"
- },
- {
-  "function": "func_802A5EC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without new compiles. Saved best 2355 (rev 69307c847bae2ae63514) rechecked. Target prologue saves $s1 at 0x3C, $s3 at 0x44, $s5 at 0x4C, $s4 at 0x48, $s6 at 0x50, $s7 at 0x54, $fp at 0x58, $s2 at 0x40, $s0 at 0x38, and $s2 = arg $a2 (def). Saved C saves $s0 at 0x38 and $s6 at 0x50, so the callee-saved set and slot order still differ. Early-exit path is `beqz $v0,.L802A5F54` then `j .L802A62B0` with v0=0, which the saved C does via goto fail/done.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623876.123625,
-  "score_before": 2355,
-  "score_after": 2355
  },
  {
   "function": "update_camera_follow",
@@ -110209,15 +110175,6 @@
   "created_at": 1796660151.943925,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "func_802A5EC4",
-  "text": "Best measured 2355; local variant 1 scored 1960 by removing all three volatile qualifiers: node->index = 0, node->index = i, and if (D_800458F0 == 0 || (s16)subtype != 2). That is the best next continuation despite being released after trial budget. Remaining target details: find loop has beql with store in delay slot; target D_80075574 base vs candidate D_8007559C; target stages D_800458F0 load after unk24 store; target tail uses v0 alias for node.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796660268.1478505,
-  "score_before": 2355,
-  "score_after": 1960,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
  },
  {
   "function": "func_802A12A8",
@@ -119564,15 +119521,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:eefc44a93ec6cb069d87c42f947f3183f89e9e4abc01d2014a9fec6bfc90aaca"
  },
  {
-  "function": "func_802A5EC4",
-  "text": "Best 730 (97.2%), rev 70baf9c65f5c3a7808e0. Structure now matches (verified against target asm): SpawnNode{next,prev,def,unk18@0x18,sound@0x1C,unk24@0x24,unk3C@0x3C,index@0x44,unk4C@0x4C,unk4E@0x4E,flags@0x50,subtype@0x52,pos@0x54,dir@0x6C,size 0x9C}; SpawnEntry stride 0x50 (id,mode,unk08@8,unk10@0x10,minScale@0x1C,maxScale@0x20,flags@0x32,sound38@0x38,sound4C@0x4C); SpawnDef{type,subtype@2,count@4,entries@8,init@0xC}. find-loop is do-while with `if (id) { node->index=i; break; }` then unconditional node->index=0 (beql + delay-slot store). func_8023A0DC 3rd arg passed as raw bits in $a2: target does lw a2,0x20(sp) (projected.z); pass *(s32*)((char*)&projected+8) with prototype (f32,f32,s32,void*,void*) \u2014 matched callers elsewhere emit mfc1 a2,fX with the same integer-typed param. Remaining diff is purely register allocation: target maps pos->s4, dir->s6, def->s7, flags->fp, info(def copy)->s2, find->s3, id->s5, node->s1; candidate maps pos->s5, id->s4, dir->s7, find->s7(shared with dir), flags->s3, info->s2. Next step: reorder C statement/pseudo creation so find/id ranges start before pos/dir copies and flags lands in $fp; consider whether the original declared flags differently (target never sexts a3; andi v0,fp,0xFB).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796868368.957175,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
- },
- {
   "function": "func_8022ECC0",
   "text": "Asking again to release at 40: cannot get closer with faithful spellings found. The $t5/$t6 swap is a GCC global-alloc priority tie (width 0.075 vs hi(D_8005387C) 0.070, greg table on rev d36717ac01b41186df16). Every lever that moves the priority by enough (width load before x/y: 145; a-load after w0/w1: 105; width*2 spelling: 1045) breaks a different row by more than it gains; levers that preserve all other rows (w2 temp, cursor pattern, statement perms, prove_chain) leave the diff byte-identical at 40. Detailed priority analysis and tried list are in the previous note on this function. Best saved remains d36717ac at 40.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -121617,15 +121565,6 @@
   "score_before": 7561,
   "score_after": 2566,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
- },
- {
-  "function": "func_802A5EC4",
-  "text": "Score 690 baseline (rev 70baf9c65f5c3a7808e0), 38 differing rows: mainly callee-saved regalloc permutation. Target: s3=find(stack 0x70), s5=id(0x74), s4=pos(a0), s6=dir(a1), s7=def(a2), fp=flags(a3), s2=info copy, s1=node/global addr, s0=freeNode. Candidate permutes pos/id/def/flags/find among s3-s7/fp. Also: returns should be node (target fail: move $v0,$zero in j delay slot; tail: move $v0,$s1) but candidate returns info; changing fail-path return to node restructured branches and worsened 690->1260, info==NULL return change was neutral. Other diffs: count loop target loads count to $v0, beqz $v0, then move $a1,$v0 (candidate loads straight to $a1); node->unk4C/subtype assignments target loads D_8005EA0E once into $v0 (candidate loads twice into $v1/$v0) - try chained assignment; target has move $v0,$fp before andi $v0,$v0,0xfb for flags mask (candidate andi directly from flags reg); final subtype load target uses $a0 with store in beqz delay slot (candidate $v1, store early). Branch-orientation variants (pos/dir/find inversions) all worse: 1020/980/1150.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796884303.5409756,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
  },
  {
   "function": "func_802BB6C4",
@@ -131142,15 +131081,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  },
  {
-  "function": "func_802A5EC4",
-  "text": "Saved best rev 71d5c5c4e5f930dec11e (score 465, 31 differing rows) is dominated by a 4-variable GPR permutation plus a few structural rows. Target mapping: def->$s7, flags->$fp, find->$s3, id->$s5; candidate: def->$fp, flags->$s5, find->$s7, id->$s3. Structural residuals: target has extra `move $v0,$fp` before `andi $v0,$v0,0xfb` (candidate andis $s5 directly); target shifts subtype store later (`lhu $a0,2($s2); lui D_800458F0; sh $a0,0x52($s1); lw ...`) while candidate stores immediately after lhu; final target `move $v0,$s1` vs candidate `$s2`. Tried: replacing all three `return (SpawnNode *)info` with `return NULL` (rev 8aa3f8b, 865) and with `return node` (rev 070358fa, 865) \u2014 both regressed sharply: branch shape changed from target `beqz $s2` to `bnez $s2` + `j`, introducing 4 branch-target diffs and 1 extra insn (264 vs 263). Keep the saved best's `return info` shape; the zero-delay-slot rows are a secondary effect of allocation, not of the return expression. try_local_repairs compare on the best: branch_orientation variants scored 815/755/885 and inverted the pos/dir/float-conversion conditions; all worse.\nChanged the three return expressions from info to NULL and to node; branch_orientation local repairs\nBoth return variants scored 865 (worse than 465) with bnez+j instead of beqz; branch_orientation variants scored 815/755/885 (all worse); output unchanged for return node vs NULL",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797495633.963203,
-  "score_before": 465,
-  "score_after": 465,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
- },
- {
   "function": "pfs_init_pak",
   "text": "Best revision 7aa3393aa718af63c592, score 1230. Progress: 2900 -> 2455 (scoped fill-loop f0/f1 pointers) -> 1455 (copy from &packet gives sp+0x58 end pointers) -> 1230 (s32 fill=1 fixes a1/a2). Direct global fill indexing is much worse (3595, per-element $at addressing). Remaining ~39 rows: fill0 in s2 vs target s3 and dest in s3 vs target s2 (~26 regalloc rows); missing `move $a1,$s2` x2; fill-loop addu operand order; target `addiu $v1,$zero,0x600; sll $v1,5; or; sh 0x3c($sp)` vs ours `ori 0xc000; sh 4($s2)`. Runtime bank variable for 0x600 fails (adds $s6/stack shift or stays folded). try_local_repairs found no gain.\nfill=1 local best(1230); &packet copy(1455); start/fill0 swap worse(1845); decl swap noop; bank var worse(1456,1320); i[f0] noop\nBest C: scoped f0/f1, s32 fill=1, struct copy from &packet; score 1230 (96%)",
   "by": "opencode-hy4-flash-12",
@@ -134316,15 +134246,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:53ae5d74ff32e3a0dce2dc60c89e7c29d175eb478959c2365d998277ee86c449"
  },
  {
-  "function": "func_802A5EC4",
-  "text": "Focused run verified and saved 245\u2192215 at d6e12127a87f74d2c271 by returning node on success. SN64 existing -O2 profile. Remaining: find/id/dir/flags allocate s6/fp/s5/s3 vs target s3/s5/s6/fp, fail delay slot returns s2 instead of zero, target loop beql branches to zero index store at +0xf4 vs candidate skips it at +0xf8, and target moves flags to v0 before masking. Loop break 2630, direct NULL fail return 780 (tail merged too early), both volatile index writes 1210, volatile zero only 755, argument aliases 255, destructive mask assignment 245, reading node flags 410 (lbu), full-width flags 255, register keywords 215 unchanged. Fixed-register binding rejected by C-only judge. Try preserving the separate failure block through a common result, and experiment with loop shape while watching the zero-store destination.",
-  "by": "codex-gpt-6.2-sol-xhigh-95",
-  "created_at": 1797722852.656903,
-  "score_before": 245,
-  "score_after": 215,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
- },
- {
   "function": "func_80275D50",
   "text": "Saved 823dd847d73a72e10f83 rechecks 270: everything matches except 3 scheduling rows. (1) target saves $s1 earlier \u2014 order is s0 spill, move s0, s1 spill, move s1, then the D_209890/D_80074BB0 address setup; ours emits move s1 after `bne D_209890[D_80074BB0].unk8,1` (i.e. very late). (2) target has `sw $ra,0x18($sp)` at the top and after the bne; ours places it before `lui D_8007AFF8`. (3) target has one extra `lui $a1,0x8008` before the D_8007AFF8 reload at the E20 branch (likely an artifact of the delayed $s1 copy: $a1/$s1 sharing; reordering the prologue likely fixes all three). Tested and neutral/negative: s32 st temp for the unk8 compare (270, same rows), idx temp (290), u8 temp for unk40 (270), u8 a0v/a1v locals (270), s32 a0v/a1v (270), s32 params (1470 + broken refs), clear75D50 wrapper on the 0x10000 test (does not compile). Prologue arg-save placement is not reachable from body spelling so far; the target's register-home saves come from reload/sched2 as already known for this toolchain.",
   "by": "opencode-deepseek-v4.1-flash-16",
@@ -134446,15 +134367,6 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:99064e9d246fc6d78715fac1ddc22717c35b6f17c1ed1e0d92e43e756285bbbd"
- },
- {
-  "function": "func_802A5EC4",
-  "text": "SN64 unchanged. 215\u2192165 by merging flags store after direction copy then masking node->flags, \u2192125 a07fab47767f74677d0e by initializing find/id locals from stack params before def/dir. Target find/id/dir/def/flags s3/s5/s6/s7/fp vs s7/s3/s5/s6/fp. Try varying argument capture order. Failure wrongly returns info instead of NULL (direct NULL merged blocks 780, shared node exit 635, null info goto done + explicit failure NULL 500). Target beql lands on index reset +f4 vs +f8, volatile store break 2420. Flags width neutral.",
-  "by": "codex-gpt-6.3-astra-high-63",
-  "created_at": 1797737607.538831,
-  "score_before": 215,
-  "score_after": 125,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
  },
  {
   "function": "func_8010C35C",
@@ -136709,15 +136621,6 @@
   "score_before": 27446,
   "score_after": 27446,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
- },
- {
-  "function": "func_802A5EC4",
-  "text": "Current best candidate is measured revision 0a7fd9458a751a56770d, score 8706. Frame remains 0xa0 vs target 0x60. Struct vector copies improved score; field-width and branch-orientation variants did not.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544486.7093759,
-  "score_before": 10960,
-  "score_after": 8706,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
  },
  {
   "function": "func_802BB6C4",
@@ -139698,15 +139601,6 @@
   "score_after": 12809
  },
  {
-  "function": "func_802A5EC4",
-  "text": "One bounded try_local_repairs pass on rev 0a7fd9458a751a56770d (6 trials). Best: variant 2 (inferred_record_layout: arg2 accessed through a local struct with field_8 used for the 0x50-stride entry array) scored 8691 -> 7791; saved as revision d26027c8e2dd11c0fe82. Hoisting &D_80036B1C into a local scored 8526; variant 3 scored 8358. Frame still 0xa0 vs target 0x60. Not verified by a separate compile_and_diff pass.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795876180.3152142,
-  "score_before": 8526,
-  "score_after": 7791,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
- },
- {
   "function": "update_ambient_particles",
   "text": "Releasing for budget reasons: the function is 1180 bytes with about 15 unresolved callees and an m2c goto-based draft. The one compile I ran sent a placeholder, so no real mismatch was measured. Next step: replace literal-address derefs (*(f32*)0x216044 etc.) with the real constant-pool/data symbols, convert the goto block_7/block_34 into structured control flow on D_8007BABC (cases 3, 9, 0xA), then compile the full definition once for the first measured diff.",
   "by": "claude-haiku-low-8",
@@ -139729,14 +139623,6 @@
   "created_at": 1795876712.5217996,
   "score_before": 6523,
   "score_after": 6523
- },
- {
-  "function": "func_802A5EC4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Recovered the held claim (score 7791, rev d26027c8e2dd11c0fe82). That revision is a raw m2c draft with repair scaffolding (__repair_vec3, __repair_record_arg2, sp macros, duplicate-return marker) and is far from the ROM. No compile was run this session. Frame is 0xa0 vs ROM 0x60. Next step: rewrite from the assembly with clean struct types instead of local repairs, starting with the three-word struct copies at the top of the function (use whole-struct assignment per the shared SN64 knowledge).",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795877118.0569808,
-  "score_before": 7791,
-  "score_after": 7791
  },
  {
   "function": "update_actor_turning",
@@ -162565,5 +162451,119 @@
   "created_at": 1795875464.629395,
   "score_before": 8078,
   "score_after": 8078
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Not matched. Best saved candidate (rev d26027c8e2dd11c0fe82, score 7791) is a raw m2c draft with repair scaffolding and a 0xa0 frame vs 0x60 in the ROM. This session's compile of a stub failed (parse error: M2C_UNK not in the compile context, so I used a bad stub, not a real measurement). The draft is not usable as is. Next step: rewrite from get_assembly with a typed struct for the 0x50-stride entry array (fields at 0x0, 0x4C, 0x4E, 0x50-0x74, 0x8, 0xC callback) and use plain s32/u8 types instead of M2C_UNK, then compile once to measure the frame mismatch.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795960342.0257778,
+  "score_before": 7791,
+  "score_after": 7791
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Revision c0ea43900e1df1cff201 verified at 2435 (historical 6091). Typed 0x50 entries and 0x9C nodes, two stack vectors, four three-word vector copies, correct floating call ABI and a bound 2^31 threshold at 0x2162BC recovered the 0x60 frame and removed broken m2c operations. The ROM writes index at the found-entry branch and immediately overwrites it with zero; preserve both stores. Separate-return/do-while rewrite regressed to 3790, scoped failure label and explicit loop hit goto yielded 2645, common done label and inverted hit test yielded 2435. Local matrix temp hoist emitted identical instructions. Remaining: search-loop likely branches/count-vs-cursor regs, saved regs, missing flags move, derived matrix address formed before its base, and conversion/late store scheduling. Next step: split the two transforms' shared offset so the first call uses base and base+0x28 directly, with the matrix pointer for the second call assigned afterward. Check if this makes CSE choose the base symbol D_80075574 before D_8007559C. The tool returned the claim as no longer held after the matrix probe.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796609193.765242,
+  "score_before": 10036,
+  "score_after": 2435,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Not matched. Best 2355 (rev 69307c847bae2ae63514): search loop rewritten as do/while with `if (entry->id == id) { index = i; goto found; }`, which improved from 2435. Remaining diffs: save layout (target saves $s1 at 0x3c, $s3 at 0x44; mine saves $s0 at 0x38, $s6 at 0x50); target has `beqz $v0,0xf4` / `beql $v0,$s5,0xf4` and `addiu $s0,$a0,0x28`, mine has an extra `j` and `lui $v0,%hi(D_8005EA0E)` in the found path. Next step: restructure the found/not-found join so no extra `j` is emitted (e.g. put the index-write tail after the loop without a goto), then recheck the save set.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796622891.0899658,
+  "score_before": 2435,
+  "score_after": 2355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; released without new compiles. Saved best 2355 (rev 69307c847bae2ae63514) rechecked. Target prologue saves $s1 at 0x3C, $s3 at 0x44, $s5 at 0x4C, $s4 at 0x48, $s6 at 0x50, $s7 at 0x54, $fp at 0x58, $s2 at 0x40, $s0 at 0x38, and $s2 = arg $a2 (def). Saved C saves $s0 at 0x38 and $s6 at 0x50, so the callee-saved set and slot order still differ. Early-exit path is `beqz $v0,.L802A5F54` then `j .L802A62B0` with v0=0, which the saved C does via goto fail/done.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623876.123625,
+  "score_before": 2355,
+  "score_after": 2355
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Best measured 2355; local variant 1 scored 1960 by removing all three volatile qualifiers: node->index = 0, node->index = i, and if (D_800458F0 == 0 || (s16)subtype != 2). That is the best next continuation despite being released after trial budget. Remaining target details: find loop has beql with store in delay slot; target D_80075574 base vs candidate D_8007559C; target stages D_800458F0 load after unk24 store; target tail uses v0 alias for node.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796660268.1478505,
+  "score_before": 2355,
+  "score_after": 1960,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Best 730 (97.2%), rev 70baf9c65f5c3a7808e0. Structure now matches (verified against target asm): SpawnNode{next,prev,def,unk18@0x18,sound@0x1C,unk24@0x24,unk3C@0x3C,index@0x44,unk4C@0x4C,unk4E@0x4E,flags@0x50,subtype@0x52,pos@0x54,dir@0x6C,size 0x9C}; SpawnEntry stride 0x50 (id,mode,unk08@8,unk10@0x10,minScale@0x1C,maxScale@0x20,flags@0x32,sound38@0x38,sound4C@0x4C); SpawnDef{type,subtype@2,count@4,entries@8,init@0xC}. find-loop is do-while with `if (id) { node->index=i; break; }` then unconditional node->index=0 (beql + delay-slot store). func_8023A0DC 3rd arg passed as raw bits in $a2: target does lw a2,0x20(sp) (projected.z); pass *(s32*)((char*)&projected+8) with prototype (f32,f32,s32,void*,void*) \u2014 matched callers elsewhere emit mfc1 a2,fX with the same integer-typed param. Remaining diff is purely register allocation: target maps pos->s4, dir->s6, def->s7, flags->fp, info(def copy)->s2, find->s3, id->s5, node->s1; candidate maps pos->s5, id->s4, dir->s7, find->s7(shared with dir), flags->s3, info->s2. Next step: reorder C statement/pseudo creation so find/id ranges start before pos/dir copies and flags lands in $fp; consider whether the original declared flags differently (target never sexts a3; andi v0,fp,0xFB).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796868368.957175,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Score 690 baseline (rev 70baf9c65f5c3a7808e0), 38 differing rows: mainly callee-saved regalloc permutation. Target: s3=find(stack 0x70), s5=id(0x74), s4=pos(a0), s6=dir(a1), s7=def(a2), fp=flags(a3), s2=info copy, s1=node/global addr, s0=freeNode. Candidate permutes pos/id/def/flags/find among s3-s7/fp. Also: returns should be node (target fail: move $v0,$zero in j delay slot; tail: move $v0,$s1) but candidate returns info; changing fail-path return to node restructured branches and worsened 690->1260, info==NULL return change was neutral. Other diffs: count loop target loads count to $v0, beqz $v0, then move $a1,$v0 (candidate loads straight to $a1); node->unk4C/subtype assignments target loads D_8005EA0E once into $v0 (candidate loads twice into $v1/$v0) - try chained assignment; target has move $v0,$fp before andi $v0,$v0,0xfb for flags mask (candidate andi directly from flags reg); final subtype load target uses $a0 with store in beqz delay slot (candidate $v1, store early). Branch-orientation variants (pos/dir/find inversions) all worse: 1020/980/1150.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796884303.5409756,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Saved best rev 71d5c5c4e5f930dec11e (score 465, 31 differing rows) is dominated by a 4-variable GPR permutation plus a few structural rows. Target mapping: def->$s7, flags->$fp, find->$s3, id->$s5; candidate: def->$fp, flags->$s5, find->$s7, id->$s3. Structural residuals: target has extra `move $v0,$fp` before `andi $v0,$v0,0xfb` (candidate andis $s5 directly); target shifts subtype store later (`lhu $a0,2($s2); lui D_800458F0; sh $a0,0x52($s1); lw ...`) while candidate stores immediately after lhu; final target `move $v0,$s1` vs candidate `$s2`. Tried: replacing all three `return (SpawnNode *)info` with `return NULL` (rev 8aa3f8b, 865) and with `return node` (rev 070358fa, 865) \u2014 both regressed sharply: branch shape changed from target `beqz $s2` to `bnez $s2` + `j`, introducing 4 branch-target diffs and 1 extra insn (264 vs 263). Keep the saved best's `return info` shape; the zero-delay-slot rows are a secondary effect of allocation, not of the return expression. try_local_repairs compare on the best: branch_orientation variants scored 815/755/885 and inverted the pos/dir/float-conversion conditions; all worse.\nChanged the three return expressions from info to NULL and to node; branch_orientation local repairs\nBoth return variants scored 865 (worse than 465) with bnez+j instead of beqz; branch_orientation variants scored 815/755/885 (all worse); output unchanged for return node vs NULL",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797495633.963203,
+  "score_before": 465,
+  "score_after": 465,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Focused run verified and saved 245\u2192215 at d6e12127a87f74d2c271 by returning node on success. SN64 existing -O2 profile. Remaining: find/id/dir/flags allocate s6/fp/s5/s3 vs target s3/s5/s6/fp, fail delay slot returns s2 instead of zero, target loop beql branches to zero index store at +0xf4 vs candidate skips it at +0xf8, and target moves flags to v0 before masking. Loop break 2630, direct NULL fail return 780 (tail merged too early), both volatile index writes 1210, volatile zero only 755, argument aliases 255, destructive mask assignment 245, reading node flags 410 (lbu), full-width flags 255, register keywords 215 unchanged. Fixed-register binding rejected by C-only judge. Try preserving the separate failure block through a common result, and experiment with loop shape while watching the zero-store destination.",
+  "by": "codex-gpt-6.2-sol-xhigh-95",
+  "created_at": 1797722852.656903,
+  "score_before": 245,
+  "score_after": 215,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "SN64 unchanged. 215\u2192165 by merging flags store after direction copy then masking node->flags, \u2192125 a07fab47767f74677d0e by initializing find/id locals from stack params before def/dir. Target find/id/dir/def/flags s3/s5/s6/s7/fp vs s7/s3/s5/s6/fp. Try varying argument capture order. Failure wrongly returns info instead of NULL (direct NULL merged blocks 780, shared node exit 635, null info goto done + explicit failure NULL 500). Target beql lands on index reset +f4 vs +f8, volatile store break 2420. Flags width neutral.",
+  "by": "codex-gpt-6.3-astra-high-63",
+  "created_at": 1797737607.538831,
+  "score_before": 215,
+  "score_after": 125,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "Current best candidate is measured revision 0a7fd9458a751a56770d, score 8706. Frame remains 0xa0 vs target 0x60. Struct vector copies improved score; field-width and branch-orientation variants did not.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544486.7093759,
+  "score_before": 10960,
+  "score_after": 8706,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "One bounded try_local_repairs pass on rev 0a7fd9458a751a56770d (6 trials). Best: variant 2 (inferred_record_layout: arg2 accessed through a local struct with field_8 used for the 0x50-stride entry array) scored 8691 -> 7791; saved as revision d26027c8e2dd11c0fe82. Hoisting &D_80036B1C into a local scored 8526; variant 3 scored 8358. Frame still 0xa0 vs target 0x60. Not verified by a separate compile_and_diff pass.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795876180.3152142,
+  "score_before": 8526,
+  "score_after": 7791,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
+ },
+ {
+  "function": "spawn_effect_at",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Recovered the held claim (score 7791, rev d26027c8e2dd11c0fe82). That revision is a raw m2c draft with repair scaffolding (__repair_vec3, __repair_record_arg2, sp macros, duplicate-return marker) and is far from the ROM. No compile was run this session. Frame is 0xa0 vs ROM 0x60. Next step: rewrite from the assembly with clean struct types instead of local repairs, starting with the three-word struct copies at the top of the function (use whole-struct assignment per the shared SN64 knowledge).",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795877118.0569808,
+  "score_before": 7791,
+  "score_after": 7791
  }
 ]

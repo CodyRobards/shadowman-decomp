@@ -5,7 +5,7 @@ typedef struct {
     s16 unk4E; u8 unk50; u8 pad51[3]; Vec unk54; Vec unk60;
 } Part;
 extern u32 D_8007BD44;
-Part *func_802A5EC4(s32, Vec *, s32, s32, s32, s32);
+Part *spawn_effect_at(s32, Vec *, s32, s32, s32, s32);
 
 Part *func_802AAD2C(s32 arg0, Vec *arg1, Src *arg2, s32 arg3, s32 arg4) {
     Part *p;
@@ -14,7 +14,7 @@ Part *func_802AAD2C(s32 arg0, Vec *arg1, Src *arg2, s32 arg3, s32 arg4) {
     if (D_8007BD44 >= 5) {
         return NULL;
     }
-    p = func_802A5EC4(arg0, arg1, arg3, arg4, 0, 0);
+    p = spawn_effect_at(arg0, arg1, arg3, arg4, 0, 0);
     if (p != NULL) {
         p->unk4E = 0;
         p->unk10 = arg2;

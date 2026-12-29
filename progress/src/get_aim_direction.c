@@ -12,22 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80234B70();
-extern char D_8007BDE8[];
+s32 normalizeVec();
+extern char gAimTargets[];
 
-void func_802645F0(s32 arg0, void *arg1, void *arg2) {
+void get_aim_direction(s32 arg0, void *arg1, void *arg2) {
     char *__base_D_8007BDE8;
     void **temp_a0;
     void *temp_v0;
 
-    __base_D_8007BDE8 = D_8007BDE8;
+    __base_D_8007BDE8 = gAimTargets;
     temp_a0 = (arg0 * 4) + __base_D_8007BDE8;
     temp_v0 = *temp_a0;
     if (temp_v0 != NULL) {
         M2C_FIELD(arg1, f32 *, 0) = (f32) (M2C_FIELD(temp_v0, f32 *, 0) - M2C_FIELD(arg2, f32 *, 0));
         M2C_FIELD(arg1, f32 *, 4) = (f32) (M2C_FIELD(*temp_a0, f32 *, 4) - M2C_FIELD(arg2, f32 *, 4));
         M2C_FIELD(arg1, f32 *, 8) = (f32) (M2C_FIELD(*temp_a0, f32 *, 8) - M2C_FIELD(arg2, f32 *, 8));
-        func_80234B70(arg1);
+        normalizeVec(arg1);
     }
 }
 

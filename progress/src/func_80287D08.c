@@ -2,7 +2,7 @@ u32 randomNext(void);
 void transformVector(f32, f32, f32, f32 *, void *);
 f32 func_802759C4(f32);
 void func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
-void func_802A5EC4(f32 *, f32 *, void *, s32, s32, s32);
+void spawn_effect_at(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_217AAC[];
 extern u8 *gBody;
 extern u8 *gActor;
@@ -46,6 +46,6 @@ void func_80287D08(void)
     dir.y = (gCamera.pos.y - ((O287D08 *)gBody)->pos.y - *(f32 *)0x215060) + b;
     dir.z = (gCamera.pos.z - ((O287D08 *)gBody)->pos.z) - a;
     dir.y = func_802759C4(dir.y);
-    func_802A5EC4(&pos.x, &dir.x, D_217AAC, 0, 1, gActor[0x40]);
+    spawn_effect_at(&pos.x, &dir.x, D_217AAC, 0, 1, gActor[0x40]);
 }
 

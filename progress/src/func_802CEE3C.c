@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK transform_motion_point(M2C_UNK *, s32, M2C_UNK *, M2C_UNK *); /* extern */
-s32 func_802A5EC4(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
+s32 spawn_effect_at(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK play_indexed_sound(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_21792C;
 extern s32 D_80072BC8;
@@ -26,7 +26,7 @@ void func_802CEE3C(void) {
 
     setMem(sp18, 0, 0xC);
     transform_motion_point(&gCameraMotion, D_80072BC8, sp18, sp28);
-    if (func_802A5EC4(sp28, sp18, &D_21792C, 0, 0, 0) == 0) {
+    if (spawn_effect_at(sp28, sp18, &D_21792C, 0, 0, 0) == 0) {
         play_indexed_sound(sp28, 0x48);
     }
 }

@@ -8,7 +8,7 @@ extern P8028D *gActor;
 extern u8 D_217BEC[];
 extern u8 D_217C4C[];
 void transformVector(f32, f32, f32, V8028D *, void *);
-void func_802A5EC4(V8028D *, V8028D *, void *, s32, s32, s32);
+void spawn_effect_at(V8028D *, V8028D *, void *, s32, s32, s32);
 
 void func_8028D27C(void) {
     V8028D p;
@@ -34,9 +34,9 @@ void func_8028D27C(void) {
     d.y += gCamera.vel.y * scale;
     d.z += gCamera.vel.z * scale;
     if (gActor->unk98 == 0) {
-        func_802A5EC4(&p, &d, D_217BEC, 0, 1, gActor->unk40);
+        spawn_effect_at(&p, &d, D_217BEC, 0, 1, gActor->unk40);
     } else {
-        func_802A5EC4(&p, &d, D_217C4C, 0, 1, gActor->unk40);
+        spawn_effect_at(&p, &d, D_217C4C, 0, 1, gActor->unk40);
     }
 }
 

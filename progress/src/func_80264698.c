@@ -39,7 +39,7 @@ extern void func_80268E6C(s32, s32);
 extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
 extern void spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
-extern s32 func_802A5EC4(Vec3f *, Vec3f *, void *, s32, s32, s32);
+extern s32 spawn_effect_at(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void func_802AAD2C(Vec3f *, Vec3f *, s32, void *, s32);
 
 inline static void transform_effect_direction(Vec3f *out, Vec3f *in, f32 matrix[3][3])
@@ -150,7 +150,7 @@ void func_80264698(s32 mode)
                 position.z = gSweepState.position.z;
             }
         }
-        effect = func_802A5EC4(&position, &direction, D_2177EC, 0, 0, 0);
+        effect = spawn_effect_at(&position, &direction, D_2177EC, 0, 0, 0);
         func_8026B618(mode, 1);
         func_8026B718(mode, 0);
         if (effect != 0) {

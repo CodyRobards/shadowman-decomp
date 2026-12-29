@@ -10,7 +10,7 @@ f64 cos(f64);
 void normalizeVec(Vec *);
 void transform_motion_point(Skeleton *, s32, Muzzle *, Vec *);
 void func_802A1A98(Vec *, Vec *, Vec *, s32, f32, f32, u32);
-void func_802A5EC4(Vec *, Vec *, Weapon *, s32, s32, s32);
+void spawn_effect_at(Vec *, Vec *, Weapon *, s32, s32, s32);
 extern Weapon D_2177EC[];
 extern Camera *gBody;
 extern Player gCamera;
@@ -50,7 +50,7 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
         delta.x += gCamera.dir.x * 20.0f;
         delta.y += gCamera.dir.y * 20.0f;
         delta.z += gCamera.dir.z * 20.0f;
-        func_802A5EC4(&pos, &delta, &D_2177EC[muzzle->weapon], 0, 1, gActor->owner);
+        spawn_effect_at(&pos, &delta, &D_2177EC[muzzle->weapon], 0, 1, gActor->owner);
     } else {
         dir.x = gCamera.pos.x - gBody->pos.x;
         dir.y = gCamera.pos.y - (gBody->pos.y + 100.0f);
@@ -58,6 +58,6 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
         dir.x += gCamera.dir.x * 20.0f;
         dir.y += gCamera.dir.y * 20.0f;
         dir.z += gCamera.dir.z * 20.0f;
-        func_802A5EC4(&pos, &dir, &D_2177EC[muzzle->weapon], 0, 1, gActor->owner);
+        spawn_effect_at(&pos, &dir, &D_2177EC[muzzle->weapon], 0, 1, gActor->owner);
     }
 }

@@ -5,14 +5,14 @@ typedef struct { u8 p0[0x78]; s32 active; u8 p7C[4]; f32 x, y, z; } Cam65F64;
 void setMem(void *, s32, s32);
 s32 func_80108B30(void);
 s32 func_80109DB4(s32);
-s32 func_8022B114(s32, f32, f32, s32);
+s32 queue_camera_command(s32, f32, f32, s32);
 void transform_motion_point(void *, s32, void *, void *);
 void trace_sweep(void *, void *, f32);
 void get_aim_direction(s32, void *, void *);
 void offset_in_view_space(f32 *, s32);
 void func_8026B618(s32, s32);
 void func_8026B718(s32, s32);
-s32 func_802A5EC4(Vec65F64 *, Vec65F64 *, void *, s32, s32, s32);
+s32 spawn_effect_at(Vec65F64 *, Vec65F64 *, void *, s32, s32, s32);
 void play_indexed_sound(void *, s32);
 extern char D_2179AC[];
 extern s8 D_80030E59;
@@ -90,13 +90,13 @@ void func_80265F64(s32 arg0) {
             pos.z = gSweepState.z;
         }
     }
-    if (func_802A5EC4(&pos, &vel, D_2179AC, 0, 0, 0) != 0) {
+    if (spawn_effect_at(&pos, &vel, D_2179AC, 0, 0, 0) != 0) {
         f32 temp;
         func_8026B618(arg0, 1);
         func_8026B718(arg0, 0);
         temp = *(f32 *)0x20DEE0;
         D_80030E59 = 1;
-        func_8022B114(3, temp, temp, 0);
+        queue_camera_command(3, temp, temp, 0);
         return;
     }
     if (func_80108B30() == 0) {
