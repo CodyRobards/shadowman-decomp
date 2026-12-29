@@ -9,7 +9,7 @@ extern PlL *gActor;
 extern s32 D_8007B110;
 s32 randomNext(void);
 void play_actor_anim(s32, s32);
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void playSound(s32, void *, s32);
 void set_actor_state(s32);
 s16 func_802721D8(s32);
@@ -24,7 +24,7 @@ void func_8027F07C(void) {
         gActor->unkA2--;
     }
     if (D_80074BB0 != 0x17 || --D_8007B110 <= 0) {
-        if (func_802701A4(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z,
+        if (distance_within_radius(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z,
                           gBody->pos.x, gBody->pos.y, gBody->pos.z,
                           *(f32 *)0x2148CC) != *(f32 *)0x2148D0) {
             playSound(0x62, &gBody->pos, 0);

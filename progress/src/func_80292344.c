@@ -3,7 +3,7 @@ typedef struct { u32 mask; Vec3 pos; u8 pad10[0x14]; s32 link[4]; } PathNode;
 typedef struct { u8 pad0[0x18]; Vec3 rot; Vec3 pos; } Actor;
 extern PathNode *D_80036944;
 extern Actor *gBody;
-f32 func_80236880(Vec3 *, Vec3 *);
+f32 yaw_between_points(Vec3 *, Vec3 *);
 s32 func_80292588(s32);
 f32 fabsf(f32);
 s32 func_80292344(s32 arg0) {
@@ -20,7 +20,7 @@ s32 func_80292344(s32 arg0) {
             pos.x = D_80036944[n].pos.x;
             pos.y = D_80036944[n].pos.y;
             pos.z = D_80036944[n].pos.z;
-            angle = gBody->rot.y - func_80236880(&gBody->pos, &pos);
+            angle = gBody->rot.y - yaw_between_points(&gBody->pos, &pos);
             if (angle < 0.0f) {
                 angle += 360.0f;
             }

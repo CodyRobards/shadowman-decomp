@@ -31,20 +31,20 @@ typedef struct
 extern Actor *gActor;
 extern Camera *gBody;
 extern f64 fabs(f64);
-f32 func_80236880(Vec *, Vec *);
-f32 func_802368F0(Vec *, Vec *);
+f32 yaw_between_points(Vec *, Vec *);
+f32 pitch_between_points(Vec *, Vec *);
 void set_actor_state(u8);
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
-void func_80270E0C(f32);
+f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
+void turn_body_yaw(f32);
 void play_actor_anim(s32, s32);
-s32 func_80271FAC(s32, s32, s32);
-void func_8027F9B0(void);
+s32 play_body_anim(s32, s32, s32);
+void reset_actor_tracking(void);
 static inline void turn(s32 side, s8 dir)
 {
-  func_80271FAC(side, -1, 50);
+  play_body_anim(side, -1, 50);
   ACT->direction = dir;
 }
-void func_8027F2E0(s32 left, s32 center, s32 right)
+void update_actor_turning(s32 left, s32 center, s32 right)
 {
   f32 yaw;
   f32 pitch;
@@ -54,7 +54,7 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
   Vec target;
   if (ACT->phase == 1)
   {
-    if (func_802701A4(ACT->target.x, ACT->target.y, ACT->target.z, CAM->pos.x, CAM->pos.y, CAM->pos.z, 100.0f) != -1.0f)
+    if (distance_within_radius(ACT->target.x, ACT->target.y, ACT->target.z, CAM->pos.x, CAM->pos.y, CAM->pos.z, 100.0f) != -1.0f)
     {
       set_actor_state(3);
       return;
@@ -74,7 +74,7 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
       CAM->pitch = 0.0f;
       set_actor_state(0x14);
       reset:
-      func_8027F9B0();
+      reset_actor_tracking();
 
     }
   }
@@ -86,8 +86,8 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
     target.x = ACT->target.x;
     target.y = ACT->target.y;
     target.z = ACT->target.z;
-    yaw = func_80236880(&CAM->pos, &target);
-    pitch = func_802368F0(&CAM->pos, &target);
+    yaw = yaw_between_points(&CAM->pos, &target);
+    pitch = pitch_between_points(&CAM->pos, &target);
     if (yaw < 0.0f) {
       yaw += 360.0f;
     }
@@ -114,15 +114,15 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
     }
   } else if (ACT->direction == 1) {
     if (ACT->phase == 1) {
-      func_80270E0C(-2.0f);
+      turn_body_yaw(-2.0f);
     } else {
-      func_80270E0C(-2.5f);
+      turn_body_yaw(-2.5f);
     }
     target.x = ACT->target.x;
     target.y = ACT->target.y;
     target.z = ACT->target.z;
-    yaw = func_80236880(&CAM->pos, &target);
-    pitch = func_802368F0(&CAM->pos, &target);
+    yaw = yaw_between_points(&CAM->pos, &target);
+    pitch = pitch_between_points(&CAM->pos, &target);
     if (yaw < 0.0f) {
       yaw += 360.0f;
     }
@@ -145,15 +145,15 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
     }
   } else if (ACT->direction == 3) {
     if (ACT->phase == 1) {
-      func_80270E0C(2.0f);
+      turn_body_yaw(2.0f);
     } else {
-      func_80270E0C(2.5f);
+      turn_body_yaw(2.5f);
     }
     target.x = ACT->target.x;
     target.y = ACT->target.y;
     target.z = ACT->target.z;
-    yaw = func_80236880(&CAM->pos, &target);
-    CAM->pitch = func_802368F0(&CAM->pos, &target);
+    yaw = yaw_between_points(&CAM->pos, &target);
+    CAM->pitch = pitch_between_points(&CAM->pos, &target);
     if (yaw < 0.0f) {
       yaw += 360.0f;
     }

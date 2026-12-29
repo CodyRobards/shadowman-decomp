@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[4]; f32 pos[3]; u8 pad30[0x3
 typedef struct { u8 pad0[0x14]; f32 unk14; u8 pad18[0x10]; u8 unk28; } A1_4F;
 typedef struct { u8 pad0[8]; S1_4F *unk8; A1_4F *unkC; u8 pad10[4]; s16 unk14; } Arg_4F;
 s32 playSound(s32, void *, s32);
-f32 func_80236880(void *, void *);
+f32 yaw_between_points(void *, void *);
 s32 func_8026E2F4(s32);
 extern s32 D_8005EA0C;
 extern s32 D_80074BB0;
@@ -42,7 +42,7 @@ void func_8024F344(Arg_4F *arg0) {
             }
             playSound(sound, obj->pos, 0);
         }
-        diff = func_80236880(&D_8007558C, obj->pos) - s->base;
+        diff = yaw_between_points(&D_8007558C, obj->pos) - s->base;
         if (diff < 0.0f) {
             diff += *(f32 *)0x2030F4;
         }

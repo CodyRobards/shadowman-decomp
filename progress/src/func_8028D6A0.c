@@ -60,7 +60,7 @@ s32 func_8028DD98(s32, f32);
 void func_8028E114(s32);
 void func_8028E3E8(f32, f32, f32, f32);
 void func_8026F6BC(u8);
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
 s32 func_802745C4(s32, s32, s32, s32);
 void func_8028DEC0(void);
@@ -145,7 +145,7 @@ void func_8028D6A0(void)
         gActor->target.x = gActor->home.x;
         gActor->target.y = gActor->home.y;
         gActor->target.z = gActor->home.z;
-        D_8007B254 = func_802701A4(gActor->home.x, gActor->home.y, gActor->home.z, gBody->pos.x, gBody->pos.y, gBody->pos.z, 300.0f);
+        D_8007B254 = distance_within_radius(gActor->home.x, gActor->home.y, gActor->home.z, gBody->pos.x, gBody->pos.y, gBody->pos.z, 300.0f);
         if (D_8007B254 != -1.0f) {
             gActor->unkD0 = 0.0f;
             gActor->target.x = gCamera.pos.x;

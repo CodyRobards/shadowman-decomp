@@ -38,7 +38,7 @@ typedef struct {
 s32 playSound(s16, Vec3 *, s32);
 s32 randomNext(void);
 void set_actor_state(u8);
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
 void apply_actor_damage(void);
 u8 func_80272144(f32, u8);
@@ -142,7 +142,7 @@ void func_8028FAC0(void)
                 }
             }
         }
-        if (func_802701A4(gActor->home.x, gActor->home.y, gActor->home.z, gBody->pos.x, gBody->pos.y, gBody->pos.z, 200.0f) != -1.0f || gActor->fieldA0 <= 0) {
+        if (distance_within_radius(gActor->home.x, gActor->home.y, gActor->home.z, gBody->pos.x, gBody->pos.y, gBody->pos.z, 200.0f) != -1.0f || gActor->fieldA0 <= 0) {
             gActor->field38 = 0;
             if (gActor->field90 == 0) {
                 func_80290320();

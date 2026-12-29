@@ -2,7 +2,7 @@ extern void *func_80296BC0(void *, s32, void *);
 extern s32 func_8023E724(s32, s32, void *, void *);
 extern u8 D_80036B1C[];
 extern u8 D_80036D68[];
-void *func_802A1FCC(f32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void *spawn_effect_actor(f32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   f64 d;
   u8 *temp_v0;

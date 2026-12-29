@@ -70,7 +70,7 @@ extern C6D gCamera;
 extern u32 gEffectContactCount;
 extern E6D gEffectContacts[];
 s32 func_80241504(V6D *, V6D *, f32, V6D *, f32);
-void func_802A6DF4(A6D *arg0)
+void sweep_effect_contacts(A6D *arg0)
 {
     s16 dead_count_0 = 0;
     s16 dead_count_1 = 0;

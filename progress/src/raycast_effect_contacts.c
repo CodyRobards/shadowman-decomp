@@ -18,7 +18,7 @@ void func_802401D0();
 
 static inline s32 nz73(s32 v) { return v != 0; }
 
-void func_802A73A8(A73 *arg0) {
+void raycast_effect_contacts(A73 *arg0) {
     s32 flags;
     u8 f;
     V73 start;

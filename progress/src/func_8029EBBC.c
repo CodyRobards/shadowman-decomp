@@ -32,14 +32,14 @@ typedef struct
   s8 f73;
 } Obj;
 u32 randomNext(void);
-f32 func_80236880(void *, void *);
+f32 yaw_between_points(void *, void *);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
 s32 func_80296698(s32);
 s32 acquireObject(s32);
 s32 func_802968C0(s32, s32);
-void func_802A1FCC(f32, void *, s32, s32);
+void spawn_effect_actor(f32, void *, s32, s32);
 extern s32 D_2158DC[];
 extern void *gView;
 extern char D_80075518[];
@@ -57,7 +57,7 @@ void func_8029EBBC(Obj *arg0)
   s32 *tbl;
   if (arg0->f73 == 0)
   {
-    arg0->rot.y = func_80236880(arg0, gView);
+    arg0->rot.y = yaw_between_points(arg0, gView);
     cnt = func_80296698(0x1D) - 1;
     arg0->f58 += arg0->f5C * D_8007DB88[1];
     if ((cnt != 0) && (((f32) cnt) < arg0->f58))
@@ -95,7 +95,7 @@ void func_8029EBBC(Obj *arg0)
           add_camera_shake(f, arg0, 3, 0x16);
         }
         tbl = D_2158DC;
-        func_802A1FCC(*((f32 *) 0x215DE0), D_80075518, tbl[((s32) randomNext()) % 4], 0);
+        spawn_effect_actor(*((f32 *) 0x215DE0), D_80075518, tbl[((s32) randomNext()) % 4], 0);
         arg0->fC = *((f32 *) 0x215DE4);
       }
     }

@@ -35,7 +35,7 @@ void func_80109DB4(s32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802401D0(void *, C7ABC_Vec *, f32);
 void func_80268E6C(s32, s32);
-void func_802A1FCC(f32, C7ABC_State *, s32, s32);
+void spawn_effect_actor(f32, C7ABC_State *, s32, s32);
 void func_802A52E4(s32, s32);
 void func_802C77B4(void);
 s32 func_802C7A50(void);
@@ -117,10 +117,10 @@ void func_802C7ABC(void)
                             func_80109DB4(0);
                             func_80268E6C(1, -1000);
                         }
-                        func_802A1FCC(pitch, loopAnim, 9, 0);
-                        func_802A1FCC(pitch, loopAnim, 0xD, 0);
-                        func_802A1FCC(blend, loopAnim, 7, 0);
-                        func_802A1FCC(blend, loopAnim, 0xB, 0);
+                        spawn_effect_actor(pitch, loopAnim, 9, 0);
+                        spawn_effect_actor(pitch, loopAnim, 0xD, 0);
+                        spawn_effect_actor(blend, loopAnim, 7, 0);
+                        spawn_effect_actor(blend, loopAnim, 0xB, 0);
                         func_8023DF7C(gCamera, loopAnim, 0x12, 0xA, 0x28, 2);
                         return;
                     }

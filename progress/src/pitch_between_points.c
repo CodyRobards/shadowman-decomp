@@ -1,4 +1,4 @@
-f32 func_802368F0(f32 *arg0, f32 *arg1) {
+f32 pitch_between_points(f32 *arg0, f32 *arg1) {
     f32 dx;
     f32 dz;
     f32 angle;

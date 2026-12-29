@@ -1,6 +1,6 @@
 extern float D_8007DB88[2];
 extern s32 gView;
-f32 func_80236880(void *, s32);
+f32 yaw_between_points(void *, s32);
 s32 func_8025DCDC();
 s32 func_8025DD7C();
 s32 acquireObject();
@@ -56,7 +56,7 @@ f32 __repair_phase_v;
       { { { sp10.w24 = *((Words3 *) arg0); } } }
       sp10.f20 = zero;
       sp10.f18 = zero;
-      { { { sp10.f1C = func_80236880(arg0, gView); } } }
+      { { { sp10.f1C = yaw_between_points(arg0, gView); } } }
       sp10.x6C = 0;
       sp10.x68 = 0;
       { { { sp10.f30 = *((f32 *) (arg0 + 0x4C)); } } }

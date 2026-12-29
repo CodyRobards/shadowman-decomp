@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80236880(void *, f32 *);                   /* extern */
+f32 yaw_between_points(void *, f32 *);                   /* extern */
 M2C_UNK func_80270E0C(f32);                         /* extern */
 M2C_UNK func_802776D8(u8);                          /* extern */
 extern void *gBody;
@@ -30,7 +30,7 @@ void func_8028D100(void) {
     sp10[1] = M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x74);
     sp10[2] = M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x78);
     __base_D_8006A4FC = &gBody;
-    var_fv0f = (M2C_FIELD((*__base_D_8006A4FC), f32 *, 0x1C) - func_80236880((*__base_D_8006A4FC) + 0x24, sp10)) + *(f32 *)0x215404;
+    var_fv0f = (M2C_FIELD((*__base_D_8006A4FC), f32 *, 0x1C) - yaw_between_points((*__base_D_8006A4FC) + 0x24, sp10)) + *(f32 *)0x215404;
     if (var_fv0f < 0.0f) {
         var_fv0f += *(f32 *)0x215408;
     }

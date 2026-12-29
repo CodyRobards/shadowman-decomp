@@ -160,7 +160,7 @@ void apply_actor_damage(void);
 void func_802D2B40(s32);
 void func_8023B094(Obj *);
 s32 func_8010B5CC(s32, s32);
-f32 func_80236880(Vec3 *, void *);
+f32 yaw_between_points(Vec3 *, void *);
 void func_8010D13C(Ent *, void *, void *);
 s16 func_8010C8C8(Vec3 *, f32);
 void set_actor_state(s32);
@@ -224,7 +224,7 @@ void func_80282AB0(void) {
     D_8007B1A0 = t;
     if (D_8004EC80.m3 == 0) {
         if (D_8004EC26 == -1) {
-            gBody->m1C = func_80236880(&gBody->m24, &D_8007558C);
+            gBody->m1C = yaw_between_points(&gBody->m24, &D_8007558C);
             return;
         }
         t->m128 = 1;

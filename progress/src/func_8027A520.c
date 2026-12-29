@@ -1,4 +1,4 @@
-f32 func_80236880(f32 *, void *);
+f32 yaw_between_points(f32 *, void *);
 f32 func_802712B0(f32, f32);
 extern u8 gWeaponInfo[];
 extern u8 *gBody;
@@ -16,7 +16,7 @@ void func_8027A520(void)
   sp10[0] = *((f32 *) (gActor + 0x70));
   sp10[1] = *((f32 *) (gActor + 0x74));
   sp10[2] = *((f32 *) (gActor + 0x78));
-  temp_fv1 = (s32) func_80236880(sp10, gBody + 0x24);
+  temp_fv1 = (s32) yaw_between_points(sp10, gBody + 0x24);
   temp_fa1 = (f32) (temp_fv1 & 0xFFFF);
   temp_fs0 = *((f32 *) (gBody + 0x1C));
   temp_fs0f = temp_fs0 - temp_fa1;

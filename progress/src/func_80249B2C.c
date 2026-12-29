@@ -24,7 +24,7 @@ extern f32 D_80074BC0;
 extern s32 D_8007558C;
 
 f32 func_802369D8(V3 *, V3 *);
-f32 func_80236880(void *, void *);
+f32 yaw_between_points(void *, void *);
 s32 playSound(s16, s32, s32);
 s32 func_80254840(void *, f32);
 f32 fabsf(f32);
@@ -83,7 +83,7 @@ case0:
         goto sw_end;
     }
     s2 = &s1->unk24;
-    angle = func_80236880(&D_8007558C, s2) - s0->unk4;
+    angle = yaw_between_points(&D_8007558C, s2) - s0->unk4;
     if (angle < 0.0f) {
         angle += K_202DB8;
     }

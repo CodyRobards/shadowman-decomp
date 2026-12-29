@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } V3;
 typedef struct { u8 pad0[0x1C]; f32 f1C; u8 pad20[4]; V3 pos; u8 pad30[4]; u8 rot[4]; } Obj;
 s32 randomNext();
-f32 func_80236880(V3 *, V3 *);
+f32 yaw_between_points(V3 *, V3 *);
 void func_8023A0DC(f32, f32, f32, V3 *, void *);
 void func_80270E0C(f32);
 void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
@@ -42,7 +42,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     pos.z = gCamera.pos.z;
     randomNext();
     randomNext();
-    ang = gBody->f1C - func_80236880(&pos, &gBody->pos);
+    ang = gBody->f1C - yaw_between_points(&pos, &gBody->pos);
     if (ang < zero) {
         ang += *(f32 *)0x2144E4;
     }

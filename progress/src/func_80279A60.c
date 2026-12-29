@@ -80,7 +80,7 @@ void func_802744E8(void);
 void playSound(s32, void *, s32);
 void func_80109A1C(s32, void *);
 u8 func_8026F8FC(void);
-f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
+f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
 void func_8027A428(void);
 void func_8027A7B0(s32, void *);
@@ -254,7 +254,7 @@ void func_80279A60(void) {
         gActor->x70 = gActor->xB0;
         gActor->y74 = gActor->yB4;
         gActor->z78 = gActor->zB8;
-        r = func_802701A4(gActor->xB0, gActor->yB4, gActor->zB8, gBody->x24, gBody->y28, gBody->z2C, *(f32 *)0x214454);
+        r = distance_within_radius(gActor->xB0, gActor->yB4, gActor->zB8, gBody->x24, gBody->y28, gBody->z2C, *(f32 *)0x214454);
         k = *(f32 *)0x214458;
         D_8007B0F4 = r;
         if (r != k) {
