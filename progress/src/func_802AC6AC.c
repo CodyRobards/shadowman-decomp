@@ -31,8 +31,8 @@ typedef struct
   s32 unk0;
   f32 delta;
 } T2AC6AC;
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 void func_80299D50(s32, V2AC6AC *, s32 *, f32, f32, s32);
 R2AC6AC *func_8029B14C(V2AC6AC *, V2AC6AC *, f32, f32, s32);
 void func_802A6448(O2AC6AC *);
@@ -62,7 +62,7 @@ void func_802AC6AC(O2AC6AC *arg0)
   r = func_8029B14C(&arg0->pos, &arg0->vel, 0.9f, 15.0f, 2);
   if (r != NULL)
   {
-    r->unkC = (r->unk4C = func_8022EC3C(40.0f) + (120.0f));
+    r->unkC = (r->unk4C = randomScaled(40.0f) + (120.0f));
   }
   n = arg0->plane;
   if (n != NULL)
@@ -78,7 +78,7 @@ void func_802AC6AC(O2AC6AC *arg0)
       v.z -= 2.0f * arg0->vel.z;
       {
         f32 factor = 0.15f;
-        f32 random = func_8022EC3C(factor);
+        f32 random = randomScaled(factor);
         func_80299D50(0x29, &v, &D_80036B1C, 8.0f, random + factor, 1);
         c = factor;
       }
@@ -86,11 +86,11 @@ void func_802AC6AC(O2AC6AC *arg0)
       for (; i < 3; i++)
       {
         p = v;
-        p.x += func_8022EBE8(a);
-        p.y += func_8022EBE8(a);
-        p.z += func_8022EBE8(a);
-        s = func_8022EC3C(4.0f) + b;
-        func_80299D50(0x29, point, &D_80036B1C, s, func_8022EC3C(0.45f) + c, 1);
+        p.x += randomOffset(a);
+        p.y += randomOffset(a);
+        p.z += randomOffset(a);
+        s = randomScaled(4.0f) + b;
+        func_80299D50(0x29, point, &D_80036B1C, s, randomScaled(0.45f) + c, 1);
       }
 
       if (!(arg0->flags & 4))

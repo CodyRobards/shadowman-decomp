@@ -55,7 +55,7 @@ typedef struct
   f32 step;
 } TrailTime;
 extern TrailTime D_8007DB78;
-f32 func_8022EBE8(f32);
+f32 randomOffset(f32);
 f32 func_8025D960(TrailVec *);
 void func_8023FA1C(TrailVec *, TrailVec *, TrailQuat *);
 void func_8023F818(TrailQuat *, f32);
@@ -75,9 +75,9 @@ void func_802AAFC8(TrailObject *object)
     if (base != NULL)
     {
       s32 i = 9;
-do {base->points[trail][i].x = base->points[trail][i-1].x + func_8022EBE8(8.0f);
-base->points[trail][i].y = base->points[trail][i-1].y + func_8022EBE8(8.0f);
-base->points[trail][i].z = base->points[trail][i-1].z + func_8022EBE8(8.0f);
+do {base->points[trail][i].x = base->points[trail][i-1].x + randomOffset(8.0f);
+base->points[trail][i].y = base->points[trail][i-1].y + randomOffset(8.0f);
+base->points[trail][i].z = base->points[trail][i-1].z + randomOffset(8.0f);
  i--; } while (i != 0);
       base->points[trail][0] = object->position;
       if ((++base->counts[trail]) > 10U)

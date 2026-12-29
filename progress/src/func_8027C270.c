@@ -55,7 +55,7 @@ extern f32 D_8005E9E0;
 extern S_D_80075568_Layout D_80075568;
 extern Rec212 D_212078[];
 
-s32 func_80113AD0(void);
+s32 randomNext(void);
 s32 func_8026F760(f32);
 s32 func_8026FD80(f32, s32);
 void func_80270090(u8);
@@ -116,22 +116,22 @@ void func_8027C270(void) {
                 D_8007AFF8->m9C--;
             } else if (--D_8007AFF8->mA8 <= 0) {
                 D_8007AFF8->mA8 = 150;
-                if ((func_80113AD0() & 0x1F) >= 0x10) {
-                    D_8007AFF8->m9E = (func_80113AD0() & 6) - 3;
-                    D_8007AFF8->mA0 = (func_80113AD0() & 0x14) + 0x14;
+                if ((randomNext() & 0x1F) >= 0x10) {
+                    D_8007AFF8->m9E = (randomNext() & 6) - 3;
+                    D_8007AFF8->mA0 = (randomNext() & 0x14) + 0x14;
                     func_80270090(0x14);
                 } else {
-                    D_8007AFF8->m9E = (func_80113AD0() & 4) - 2;
-                    D_8007AFF8->mA0 = (func_80113AD0() & 0xA) + 0xA;
+                    D_8007AFF8->m9E = (randomNext() & 4) - 2;
+                    D_8007AFF8->mA0 = (randomNext() & 0xA) + 0xA;
                     func_80270090(0x16);
                 }
             }
-            if (func_80113AD0() % 100 < 20) {
+            if (randomNext() % 100 < 20) {
                 D_8007AFF8->mBC = 0;
-                if (func_80113AD0() % 100 < 16) {
+                if (randomNext() % 100 < 16) {
                     D_8007AFF8->mBC = *(f32 *)0x2146AC;
                 }
-                if (func_80113AD0() % 100 < 4) {
+                if (randomNext() % 100 < 4) {
                     D_8007AFF8->mBC = *(f32 *)0x2146B0;
                 }
             }
@@ -148,19 +148,19 @@ void func_8027C270(void) {
         func_80277400(2);
         break;
     case 3:
-        func_80270E0C((f32)(func_80113AD0() & 7));
+        func_80270E0C((f32)(randomNext() & 7));
         D_8007AFF8->m54 = 10;
         func_80270090(2);
         break;
     case 15:
         if (D_8007AFF8->m92 == 0) {
             D_8007AFF8->m92 = 1;
-            if ((func_80113AD0() & 0x3F) >= 0x20) {
+            if ((randomNext() & 0x3F) >= 0x20) {
                 D_8007AFF8->m9E = -10;
             } else {
                 D_8007AFF8->m9E = 10;
             }
-            D_8007AFF8->mA0 = func_80113AD0() % 3 + 15;
+            D_8007AFF8->mA0 = randomNext() % 3 + 15;
         } else if (--D_8007AFF8->mA0 > 0) {
             func_80270E0C(D_8007AFF8->m9E);
         } else {
@@ -181,10 +181,10 @@ void func_8027C270(void) {
     case 21:
         D_8006A4FC->m1C += D_8007AFF8->m9E;
         if (D_8007AFF8->mA0-- <= 0) {
-            s32 r = func_80113AD0();
+            s32 r = randomNext();
             D_8007AFF8->mBC = 0;
             D_8007AFF8->mA2 = r % 25 + 25;
-            D_8007AFF8->mA0 = func_80113AD0() % 10 + 15;
+            D_8007AFF8->mA0 = randomNext() % 10 + 15;
             func_80270090(0x18);
         }
         break;
@@ -192,7 +192,7 @@ void func_8027C270(void) {
         D_8006A4FC->m1C += D_8007AFF8->m9E;
         if (D_8007AFF8->mA0-- <= 0) {
             D_8007AFF8->m9E -= D_8007AFF8->m9E * 2;
-            D_8007AFF8->mA0 = func_80113AD0() % 10 + 15;
+            D_8007AFF8->mA0 = randomNext() % 10 + 15;
             func_80270090(0x15);
         }
         break;
@@ -200,20 +200,20 @@ void func_8027C270(void) {
         D_8006A4FC->m1C += D_8007AFF8->m9E;
         if (D_8007AFF8->mA0-- <= 0) {
             D_8007AFF8->m9E -= D_8007AFF8->m9E * 2;
-            D_8007AFF8->mA0 = func_80113AD0() % 10 + 15;
+            D_8007AFF8->mA0 = randomNext() % 10 + 15;
             func_80270090(2);
         }
         break;
     case 22:
         D_8006A4FC->m1C += D_8007AFF8->m9E;
         if (D_8007AFF8->mA0-- <= 0) {
-            D_8007AFF8->mA0 = func_80113AD0() % 10 + 15;
+            D_8007AFF8->mA0 = randomNext() % 10 + 15;
             func_80270090(2);
         }
         break;
     case 25:
-        D_8007AFF8->m9E = (func_80113AD0() & 0x18) - 12;
-        D_8007AFF8->mA0 = (func_80113AD0() & 0xA) + 10;
+        D_8007AFF8->m9E = (randomNext() & 0x18) - 12;
+        D_8007AFF8->mA0 = (randomNext() & 0xA) + 10;
         func_80272314(0x7F, 0x17);
         break;
     }
@@ -251,7 +251,7 @@ void func_8027C270(void) {
                     D_8007AFF8->mAA = 2;
                 }
                 D_8007AFF8->mAC = 2;
-                if ((func_80113AD0() & 0x3F) >= 0x20) {
+                if ((randomNext() & 0x3F) >= 0x20) {
                     D_8007AFF8->m9E = -30;
                 } else {
                     D_8007AFF8->m9E = 30;

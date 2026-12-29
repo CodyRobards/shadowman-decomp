@@ -44,9 +44,9 @@ extern unsigned char D_8007B370;
 #define D_8007B371 (((u8 *)&D_8007B370)[1])
 s32 func_80109318();
 s32 func_80109A78();
-s32 func_80113AD0();
+s32 randomNext();
 f32 func_80113BE0(f32);                             /* extern */
-s32 func_8011BA20();
+s32 setMem();
 s16 *func_8021E37C();
 s32 func_8021E81C();
 s32 func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
@@ -284,10 +284,10 @@ void func_80293208(void *arg0) {
             temp_fs1_2 = -32.0f;
             temp_fs0f_2 = 32.0f;
             do {
-                ((Rec660 *)D_8007B660)[var_s4_3].a = func_80113AD0() % 64;
-                ((Rec660 *)D_8007B660)[var_s4_3].b = func_80113AD0() % 64;
-                ((Rec660 *)D_8007B660)[var_s4_3].c = func_80113AD0() % 12;
-                ((Rec660 *)D_8007B660)[var_s4_3].d = func_80113AD0() % 2;
+                ((Rec660 *)D_8007B660)[var_s4_3].a = randomNext() % 64;
+                ((Rec660 *)D_8007B660)[var_s4_3].b = randomNext() % 64;
+                ((Rec660 *)D_8007B660)[var_s4_3].c = randomNext() % 12;
+                ((Rec660 *)D_8007B660)[var_s4_3].d = randomNext() % 2;
                 ((Rec660 *)D_8007B660)[var_s4_3].v0.x = ((Rec660 *)D_8007B660)[var_s4_3].v0.y = ((Rec660 *)D_8007B660)[var_s4_3].v2.x = temp_fs1_2;
                 ((Rec660 *)D_8007B660)[var_s4_3].v1.x = ((Rec660 *)D_8007B660)[var_s4_3].v1.y = ((Rec660 *)D_8007B660)[var_s4_3].v2.y = temp_fs0f_2;
                 ((Rec660 *)D_8007B660)[var_s4_3].v3.x = ((Rec660 *)D_8007B660)[var_s4_3].v3.y = ((Rec660 *)D_8007B660)[var_s4_3].v3.z = ((Rec660 *)D_8007B660)[var_s4_3].v0.z = ((Rec660 *)D_8007B660)[var_s4_3].v2.z = 0.0f;
@@ -310,12 +310,12 @@ void func_80293208(void *arg0) {
                     (&D_8007B388)[var_a0_2] = six;
                 }
             }
-            temp_ret_2 = func_80113AD0();
+            temp_ret_2 = randomNext();
             ((S2B0 *)&D_8007B2B0)->b4 = (f32) (temp_ret_2 % 360);
-            temp_v0_2 = func_80113AD0();
+            temp_v0_2 = randomNext();
             ((S2B0 *)&D_8007B2B0)->b8 = 0;
             ((S2B0 *)&D_8007B2B0)->b0 = (f32) (temp_v0_2 % 360);
-            func_8011BA20(&D_8007B930, 0, 0xF0);
+            setMem(&D_8007B930, 0, 0xF0);
             D_8007B2CC = -1;
             D_8007B2D4 = func_80109318(-1, D_8007558C, 0);
             D_8007B2D8 = -1;
@@ -520,11 +520,11 @@ void func_80293208(void *arg0) {
                     temp_fs0_4 = 32.0f;
                     func_8023E724(D_80075518, **(s32 **)((s32 **)D_80036A88 + var_s4_3), D_80036B1C, &vE8);
                     for (var_s6 = 3; var_s6 > 0; var_s6--, temp_v0_4 = (char *)temp_v0_4 + 0x40) {
-                    vC8.z = func_80113AD0() % 360;
+                    vC8.z = randomNext() % 360;
                     func_80239AEC(&vC8, D_8007B310);
-                    tri[0].x = func_80113AD0() % 32 - 16;
-                    tri[0].y = func_80113AD0() % 32 - 32;
-                    tri[0].z = func_80113AD0() % 32 - 32;
+                    tri[0].x = randomNext() % 32 - 16;
+                    tri[0].y = randomNext() % 32 - 32;
+                    tri[0].z = randomNext() % 32 - 32;
                     func_80239F50(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
@@ -589,11 +589,11 @@ void func_80293208(void *arg0) {
                 var_v1 = (char *)&D_8007B370;
                 if (var_s1_4->life == 0) {
                     func_8023E724(D_80075518, *tbl93[var_s4_3 & 7], D_80036B1C, &var_s1_4->pos);
-                    var_s1_4->life = func_80113AD0() % 64 + 1;
+                    var_s1_4->life = randomNext() % 64 + 1;
                     var_s1_4->speed = 4 / var_s1_4->life;
-                    var_s1_4->pos.x += func_80113AD0() % 64 - 32;
-                    var_s1_4->pos.y += func_80113AD0() % 24 - 12;
-                    var_s1_4->pos.z += func_80113AD0() % 64 - 32;
+                    var_s1_4->pos.x += randomNext() % 64 - 32;
+                    var_s1_4->pos.y += randomNext() % 24 - 12;
+                    var_s1_4->pos.z += randomNext() % 64 - 32;
                 }
                 temp_v0_12 = (var_s1_4->life >> 1) + 0x20;
                 ((u8 *)var_v1)[15] = temp_v0_12;

@@ -11,8 +11,8 @@ typedef struct {
 } Overlay;
 f32 func_80113BE0(f32);
 f64 func_8011B910(f64);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 void func_8022EF10(f32, f32, f32, f32, s32, s32, Color *);
 s32 func_80296738(s32);
 extern s32 D_8002C1B0;
@@ -26,8 +26,8 @@ void func_802A0224(Overlay *o) {
     f32 a, w, h, radius, dx, dy, x, y;
     u8 alpha;
 
-    o->x = o->baseX + func_8022EBE8(4.5f);
-    o->y = o->baseY + func_8022EBE8(4.5f);
+    o->x = o->baseX + randomOffset(4.5f);
+    o->y = o->baseY + randomOffset(4.5f);
     o->time -= D_8007DB88[1];
     if (o->time <= 0.0f) {
         o->time = 0.0f;
@@ -56,8 +56,8 @@ void func_802A0224(Overlay *o) {
         func_8022EF10(x, y2, w, h, 0, 0x86, D_8007BB00); }
         D_8007BB00[0].a = D_8007BB00[1].a = D_8007BB00[2].a = D_8007BB00[3].a = 20;
         if (o->time < o->duration) {
-            dx = func_8022EC3C(20.0f);
-            dy = func_8022EC3C(20.0f);
+            dx = randomScaled(20.0f);
+            dy = randomScaled(20.0f);
         } else {
             dx = dy = 0.0f;
         }

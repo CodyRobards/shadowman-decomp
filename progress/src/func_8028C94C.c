@@ -27,7 +27,7 @@ extern Obj *D_8006A4FC;
 extern u16 D_8007B240;
 extern u8 D_8007B242;
 extern u16 D_8007B244;
-extern s32 func_80113AD0(void);
+extern s32 randomNext(void);
 extern void func_8028CD34(void);
 extern s32 func_8028D200(f32);
 extern s32 func_80271F88(s32, s32);
@@ -63,7 +63,7 @@ void func_8028C94C(void) {
             D_8007AFF8->unkA0 = D_8007B244;
         }
         if (D_8007AFF8->unkA0 == 0x62) {
-            D_8007AFF8->unkA0 = func_80113AD0() % 3;
+            D_8007AFF8->unkA0 = randomNext() % 3;
             if (D_8007AFF8->unkA0 >= 3) {
                 D_8007AFF8->unkA0 = 0;
             }
@@ -108,7 +108,7 @@ void func_8028C94C(void) {
             D_8007AFF8->unkA0 = D_8007B242;
         }
         if (D_8007AFF8->unkA0 == 0x62) {
-            D_8007AFF8->unkA0 = func_80113AD0() % 3;
+            D_8007AFF8->unkA0 = randomNext() % 3;
             if (D_8007AFF8->unkA0 >= 3) {
                 D_8007AFF8->unkA0 = 0;
             }

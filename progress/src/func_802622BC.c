@@ -35,8 +35,8 @@ extern u32 D_80074CF0;
 extern EffectColor D_80074E18[];
 extern const Vec3 D_20DCB8;
 void func_802D0B28(s32, s16, s32);
-s8 *func_8011BA20(s8 *, s8, s32);
-f32 func_8022EC3C(f32);
+s8 *setMem(s8 *, s8, s32);
+f32 randomScaled(f32);
 void func_80239C38(Vec3 *, Matrix);
 s32 func_8026E230(s32);
 Effect *func_8029EB04(Vec3 *, f32);
@@ -121,8 +121,8 @@ s32 func_802622BC(EffectInput *input, u32 kind)
     case 8:
     {
       Vec3 v;
-      func_8011BA20((s8 *) (&v), 0, sizeof(v));
-      v.y = func_8022EC3C(6.0f) + (4.0f);
+      setMem((s8 *) (&v), 0, sizeof(v));
+      v.y = randomScaled(6.0f) + (4.0f);
       effect = func_802A07D0(&pos, &v, 7.0f, 60.0f);
       break;
     }
@@ -144,7 +144,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
     {
       Vec3 v;
       Matrix matrix;
-      func_8011BA20((s8 *) (&v), 0, sizeof(v));
+      setMem((s8 *) (&v), 0, sizeof(v));
       func_80239C38(&angles, matrix);
       {
         f32 x = v.x;

@@ -1,4 +1,4 @@
-s32 func_80113AD0();
+s32 randomNext();
 s32 func_8024727C();
 s32 func_8025DCDC();
 s32 func_8025DD44();
@@ -108,13 +108,13 @@ void func_8026B17C(Arg *arg0) {
             obj->rz = 0.0f;
         }
         if (part->spin & 1) {
-            obj->rx = func_80113AD0() % 360;
+            obj->rx = randomNext() % 360;
         }
         if (part->spin & 2) {
-            obj->ry = func_80113AD0() % 360;
+            obj->ry = randomNext() % 360;
         }
         if (part->spin & 4) {
-            obj->rz = func_80113AD0() % 360;
+            obj->rz = randomNext() % 360;
         }
         func_8026B75C(slot, obj, i);
         if (part->type == 3) {

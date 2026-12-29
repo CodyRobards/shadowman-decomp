@@ -14,7 +14,7 @@ typedef struct {
 typedef struct { u8 pad0[8]; DropObj *obj; } DropArg;
 typedef struct { s32 unk0; s32 ticks; } FrameTicks;
 extern FrameTicks D_80052770;
-s32 func_80113AD0(void);
+s32 randomNext(void);
 f32 func_80113BE0(f32);
 f32 func_801132A0(f32);
 s32 func_8026E2F4(s32);
@@ -60,10 +60,10 @@ void func_8025AAE4(DropArg *arg0) {
                     obj->pos.y = 2700.0f;
                     for (i = 10; i != 0;) {
                         i--;
-                        angle = (func_80113AD0() % 360) * 0.017453294f;
+                        angle = (randomNext() % 360) * 0.017453294f;
                         off.x = func_80113BE0(angle) * 32.0f;
                         off.z = func_801132A0(angle) * 32.0f;
-                        func_802A1140(&obj->pos, &off, 0.9f, 48.0f, 60.0f, 0x1C, func_80113AD0() % 3, 0xC4, 0x9E, 0x80, 0);
+                        func_802A1140(&obj->pos, &off, 0.9f, 48.0f, 60.0f, 0x1C, randomNext() % 3, 0xC4, 0x9E, 0x80, 0);
                     }
                     data->state = 3;
                     func_802D2240(25.0f);

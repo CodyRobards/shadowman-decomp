@@ -29,7 +29,7 @@ extern u8 D_2177EC[];
 extern u8 D_21782C[];
 extern WeaponInfo D_209890[];
 extern f32 D_8007559C[3][3];
-extern s8 *func_8011BA20(s8 *, s8, s32);
+extern s8 *setMem(s8 *, s8, s32);
 extern void func_8023B714(Vec3f *, Mtx43 *, Vec3f *);
 extern void func_8023E724(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void func_802401D0(void *, Vec3f *, f32);
@@ -154,7 +154,7 @@ void func_80264698(s32 mode)
         func_8026B618(mode, 1);
         func_8026B718(mode, 0);
         if (effect != 0) {
-            func_8011BA20((s8 *) &result, 0, sizeof(result));
+            setMem((s8 *) &result, 0, sizeof(result));
             switch (mode) {
             case 0:
                 point.x = -26.0f;

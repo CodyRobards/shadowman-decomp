@@ -1,5 +1,5 @@
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 void func_80239AEC(f32 *, f32 *);
 extern s32 D_80036D98;
 
@@ -37,11 +37,11 @@ Rec *func_8029B14C(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
     r = func_80296BC0(arg0, 0, &D_80036D98);
     if (r != 0) {
         r->f6C = 7; r->f50 = r->f54 = 15.0f; r->f58 = 2.0f; r->fC = r->f4C = 48.0f;
-        r->f0 += func_8022EBE8(1.2f);
-        r->f4 += func_8022EBE8(1.2f);
-        r->f8 += func_8022EBE8(1.2f);
-        in[0] = func_8022EBE8(40.0f);
-        in[1] = func_8022EBE8(40.0f);
+        r->f0 += randomOffset(1.2f);
+        r->f4 += randomOffset(1.2f);
+        r->f8 += randomOffset(1.2f);
+        in[0] = randomOffset(40.0f);
+        in[1] = randomOffset(40.0f);
         in[2] = 0;
         func_80239AEC(in, m);
         x = arg1[0];
@@ -50,7 +50,7 @@ Rec *func_8029B14C(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
         out[0] = x * m[0] + y * m[1] + z * m[2];
         out[1] = x * m[3] + y * m[4] + z * m[5];
         out[2] = x * m[6] + y * m[7] + z * m[8];
-        scale = func_8022EC3C(0.2f) + 0.8f;
+        scale = randomScaled(0.2f) + 0.8f;
         r->f18 = out[0] * scale;
         r->f1C = out[1] * scale;
         r->f20 = out[2] * scale;

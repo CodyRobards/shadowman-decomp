@@ -16,8 +16,8 @@ typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
 void *func_8021E37C(s32);
 void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 f32 func_8025D960(Vec3f *);
 s32 func_80296738(s32);
 void func_8029B6C4(Vec3f *, Vec3f *);
@@ -55,12 +55,12 @@ void func_80298AF4(Spark *arg0) {
     arg0->pos.y += arg0->vel.y * D_8007DB78.dt;
     arg0->pos.z += arg0->vel.z * D_8007DB78.dt;
     for (i = 2; i != 0; i--) {
-        vel.x = arg0->vel.x * func_8022EC3C(2.0f) * -0.25f;
-        vel.y = arg0->vel.y * func_8022EC3C(2.0f) * -0.25f;
-        vel.z = arg0->vel.z * func_8022EC3C(2.0f) * -0.25f;
-        pos.x = arg0->pos.x + func_8022EBE8(3.0f);
-        pos.y = arg0->pos.y + func_8022EBE8(3.0f);
-        pos.z = arg0->pos.z + func_8022EBE8(3.0f);
+        vel.x = arg0->vel.x * randomScaled(2.0f) * -0.25f;
+        vel.y = arg0->vel.y * randomScaled(2.0f) * -0.25f;
+        vel.z = arg0->vel.z * randomScaled(2.0f) * -0.25f;
+        pos.x = arg0->pos.x + randomOffset(3.0f);
+        pos.y = arg0->pos.y + randomOffset(3.0f);
+        pos.z = arg0->pos.z + randomOffset(3.0f);
         func_8029B6C4(&pos, &vel);
     }
     arg0->life -= D_8007DB78.dt;
@@ -78,9 +78,9 @@ void func_80298AF4(Spark *arg0) {
             trail->count = 10;
         }
         for (i = trail->count - 1; i > 0; i--) {
-            trail->points[i].x = trail->points[i - 1].x + func_8022EBE8(8.0f);
-            trail->points[i].y = trail->points[i - 1].y + func_8022EBE8(8.0f);
-            trail->points[i].z = trail->points[i - 1].z + func_8022EBE8(8.0f);
+            trail->points[i].x = trail->points[i - 1].x + randomOffset(8.0f);
+            trail->points[i].y = trail->points[i - 1].y + randomOffset(8.0f);
+            trail->points[i].z = trail->points[i - 1].z + randomOffset(8.0f);
         }
         trail->points[0] = arg0->pos;
         if (trail->count >= 2) {

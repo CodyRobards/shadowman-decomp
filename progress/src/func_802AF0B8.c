@@ -45,8 +45,8 @@ f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 f32 func_8011BA50(f32, f32);
 void func_8022B114(s32, f32, f32, f32);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 void func_80239AEC(Vec3 *, f32 *);
 void func_80297254(Part *);
 void func_80299D50(s32, Vec3 *, s32 *, f32, f32, s32);
@@ -159,31 +159,31 @@ void func_802AF0B8(Obj *arg0) {
                 func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
             }
             func_8022B114(1, 90.0f, 15.0f, 20.0f);
-            func_80299D50(0x29, &arg0->pos, &D_80036B1C, 16.0f, func_8022EC3C(0.15f) + 0.15f, 1);
+            func_80299D50(0x29, &arg0->pos, &D_80036B1C, 16.0f, randomScaled(0.15f) + 0.15f, 1);
             for (i = 0; i < 6; i++) {
                 sp30 = arg0->pos;
-                sp30.x += func_8022EBE8(75.0f);
-                sp30.y += func_8022EBE8(75.0f);
-                sp30.z += func_8022EBE8(75.0f);
-                func_80299D50(0x29, &sp30, &D_80036B1C, func_8022EC3C(4.0f) + 8.0f, func_8022EC3C(0.45f) + 0.15f, 1);
+                sp30.x += randomOffset(75.0f);
+                sp30.y += randomOffset(75.0f);
+                sp30.z += randomOffset(75.0f);
+                func_80299D50(0x29, &sp30, &D_80036B1C, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
             }
             func_802A7E94(&arg0->pos, &D_80036B1C, 500.0f, 500, 40, 10, 0);
         }
         break;
     case 3:
         if (arg0->timer > 10.0f) {
-            if (func_8022EC3C(10.0f) > 7.0f) {
+            if (randomScaled(10.0f) > 7.0f) {
                 sp30 = arg0->pos;
-                sp30.x += func_8022EBE8(240.0f);
-                sp30.y += func_8022EBE8(240.0f);
-                sp30.z += func_8022EC3C(140.0f);
-                func_80299D50(0x29, &sp30, &D_80036B1C, 16.0f, func_8022EC3C(0.15f) + 0.15f, 1);
+                sp30.x += randomOffset(240.0f);
+                sp30.y += randomOffset(240.0f);
+                sp30.z += randomScaled(140.0f);
+                func_80299D50(0x29, &sp30, &D_80036B1C, 16.0f, randomScaled(0.15f) + 0.15f, 1);
                 for (i = 0; i < 6; i++) {
                     sp40 = sp30;
-                    sp40.x += func_8022EBE8(75.0f);
-                    sp40.y += func_8022EBE8(75.0f);
-                    sp40.z += func_8022EBE8(75.0f);
-                    func_80299D50(0x29, &sp40, &D_80036B1C, func_8022EC3C(4.0f) + 8.0f, func_8022EC3C(0.45f) + 0.15f, 1);
+                    sp40.x += randomOffset(75.0f);
+                    sp40.y += randomOffset(75.0f);
+                    sp40.z += randomOffset(75.0f);
+                    func_80299D50(0x29, &sp40, &D_80036B1C, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
                 }
             }
         }

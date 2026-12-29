@@ -1,7 +1,7 @@
 void func_8010D6D8(void *, s32 *, u16 *);
 s32 *func_8010D6F8(void *, s32 *, u16);
 s32 func_8010EA2C();
-s32 func_80113AD0();
+s32 randomNext();
 extern s32 D_80033208;
 extern s32 D_80033270;
 extern s32 D_800332F0;
@@ -49,7 +49,7 @@ s32 *func_8028334C(void *arg0) {
     temp_a0_2 = *(u8 *)((s8 *)temp_s1 + 0);
     sep_temp_a0_2 = temp_a0_2 + (*(u8 *)((s8 *)temp_s1 + 1)); temp_a0_2 = sep_temp_a0_2;
     sep_temp_a0_21 = temp_a0_2 + (*(u8 *)((s8 *)temp_s1 + 2)); temp_a0_2 = sep_temp_a0_21;
-    temp_v1 = func_80113AD0() % (s32)temp_a0_2;
+    temp_v1 = randomNext() % (s32)temp_a0_2;
     temp_fv0_2 = D_80075590;
     if (480.00003f <= temp_fv0_2) {
         switch (temp_s2 & 0xFF) {

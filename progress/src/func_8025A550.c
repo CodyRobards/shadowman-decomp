@@ -25,10 +25,10 @@ extern s32 D_80074BB0;
 extern s32 D_80074BF4;
 extern u8 D_8007DB98;
 void *func_80109918(s32, s32, u16);
-u32 func_80113AD0(void);
+u32 randomNext(void);
 void func_8022E848(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 void func_8025B6C0(void);
 void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
@@ -123,11 +123,11 @@ void func_8025A550(ObjectA550 *obj)
           D_80072C50[i] = func_80109918((s32) &D_80072C70[i], 0x7F, 0xE8);
         }
         D_8002C1B0 = D_80036B9C;
-        func_8022E848(&actor->pos, &point, func_8022EBE8(1.5f) + 6.0f, 0, 60, 2, 0, colors);
-        velocity.x = func_8022EBE8(1.0f);
-        velocity.y = func_8022EC3C(0.2f);
-        velocity.z = func_8022EBE8(1.0f);
-        func_802A1140(&point, &velocity, 0.96f, func_8022EC3C(2.0f) + 4.0f, func_8022EC3C(10.0f) + 30.0f, 0x1C, (f32) (((s32) func_80113AD0()) % 3), 200, 0, 255, 0);
+        func_8022E848(&actor->pos, &point, randomOffset(1.5f) + 6.0f, 0, 60, 2, 0, colors);
+        velocity.x = randomOffset(1.0f);
+        velocity.y = randomScaled(0.2f);
+        velocity.z = randomOffset(1.0f);
+        func_802A1140(&point, &velocity, 0.96f, randomScaled(2.0f) + 4.0f, randomScaled(10.0f) + 30.0f, 0x1C, (f32) (((s32) randomNext()) % 3), 200, 0, 255, 0);
       }
       break;
     }

@@ -20,8 +20,8 @@ extern s32 D_8007E068;
 extern int D_8007E06C;
 extern s32 D_8007E070;
 extern f32 D_8004DF10[2];
-extern u32 func_801049E4(u8 *, u32);
-extern void func_802295C0(void *, s32);
+extern u32 computeChecksum(u8 *, u32);
+extern void reportResult(void *, s32);
 extern void *memcpy(void *, const void *, unsigned int);
 void func_802D8C10(void *arg0, u8 *buffer)
 {
@@ -40,7 +40,7 @@ void func_802D8C10(void *arg0, u8 *buffer)
   f32 volumeA;
   f32 volumeB;
   memcpy(&checksum, buffer + 0x48D3, 4);
-  if (checksum != func_801049E4(buffer, 0x48D3))
+  if (checksum != computeChecksum(buffer, 0x48D3))
   {
     result = D_8007E06C;
     goto notify;
@@ -134,7 +134,7 @@ void func_802D8C10(void *arg0, u8 *buffer)
   if (result != 0)
   {
     notify:
-    func_802295C0(arg0, result);
+    reportResult(arg0, result);
 
   }
 }

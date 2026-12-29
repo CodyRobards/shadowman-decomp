@@ -43,7 +43,7 @@ extern f32 D_8007B254;
 extern s16 D_80036410[];
 
 s32 func_80109318(s16, Vec3_D6A0 *, s32);
-s32 func_80113AD0(void);
+s32 randomNext(void);
 void func_8023B094(Actor_D6A0 *);
 s32 func_8026F8FC(void);
 void func_80270090(u8);
@@ -84,7 +84,7 @@ void func_8028D6A0(void)
     }
     D_8007AFF8->timer -= D_80052776;
     if (D_8007AFF8->timer < 0) {
-        D_8007AFF8->timer = func_80113AD0() % 127 + 127;
+        D_8007AFF8->timer = randomNext() % 127 + 127;
         func_80109318(0x34, &D_8006A4FC->pos, 0);
     }
     D_8006A4FC->yaw = D_8007AFF8->yaw;

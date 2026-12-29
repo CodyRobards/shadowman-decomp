@@ -151,7 +151,7 @@ extern u8 D_8007B008;
 extern char D_00214C30[];
 extern char D_00214C4C[];
 
-void func_8011BA20(void *, s32, s32);
+void setMem(void *, s32, s32);
 void func_8010B5DC(void);
 void func_80276050(void);
 void func_802D2180(Obj *);
@@ -171,7 +171,7 @@ void func_8010C0E8(Ent *);
 void func_8010BF6C(Ent *);
 void func_8010B800(Ent *);
 s16 func_8010BABC(u16);
-u32 func_80113AD0(void);
+u32 randomNext(void);
 void func_8010D1A0(Ent *);
 void func_802745C4(s32, s32, s32, s32);
 void func_80271F88(s32, s32);
@@ -196,7 +196,7 @@ void func_80282AB0(void) {
     u8 v;
     Ctl *q;
 
-    func_8011BA20(&buf, 0, 0xC);
+    setMem(&buf, 0, 0xC);
     if (D_8005E9F0->m14->m3E != 2) {
         return;
     }
@@ -258,7 +258,7 @@ void func_80282AB0(void) {
             D_8007B1A0->m13E += D_80052776;
             if (D_8007B1A0->m13E >= 0x3D) {
                 func_80270090(0x15);
-                if ((func_80113AD0() & 1) && D_8007AFF8->m80 > *(f32 *) 0x214C6C) {
+                if ((randomNext() & 1) && D_8007AFF8->m80 > *(f32 *) 0x214C6C) {
                     func_80270090(0x16);
                 }
                 D_8007B1A0->m13C = 0;
@@ -317,7 +317,7 @@ void func_80282AB0(void) {
                 s32 x = D_00209890[D_80074BB0].m8;
                 D_8007AFF8->mA0 = 0;
                 if (x == 0) {
-                    if (func_80113AD0() & 0x10) {
+                    if (randomNext() & 0x10) {
                         func_80229178(0x14, D_00214C30, 1, 0x7F);
                     } else {
                         func_80229178(0x14, D_00214C4C, 1, 0x7F);

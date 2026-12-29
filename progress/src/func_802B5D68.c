@@ -57,7 +57,7 @@ extern TrailVec D_80036E0C;
 extern TrailVec D_80036E18;
 extern TrailVertex *func_8021E37C(s32);
 extern void func_80222D10(TrailVertex *, s32, s32, u8 *, TrailVec *);
-extern f32 func_8022EBE8(f32);
+extern f32 randomOffset(f32);
 extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
 extern void func_80239A94(f32);
 extern void func_8025DD7C(TrailRender *, s32, s32, s32);
@@ -262,10 +262,10 @@ loop1:
     step.z = delta.z * 0.03125f;
     noise = 70.0f;
     sparkBase = obj->end;
-    jitter.x = obj->end.x + func_8022EBE8(noise);
-    jitter.y = obj->end.y + func_8022EBE8(noise);
+    jitter.x = obj->end.x + randomOffset(noise);
+    jitter.y = obj->end.y + randomOffset(noise);
     i = 0;
-    jitter.z = obj->end.z + func_8022EBE8(noise);
+    jitter.z = obj->end.z + randomOffset(noise);
     do {
     left = right = jitter;
     left.x += side[0].x;
@@ -294,9 +294,9 @@ loop3:
       sparkBase.x += step.x;
       sparkBase.y += step.y;
       sparkBase.z += step.z;
-      jitter.x = sparkBase.x + func_8022EBE8(noise);
-      jitter.y = sparkBase.y + func_8022EBE8(noise);
-      jitter.z = sparkBase.z + func_8022EBE8(noise);
+      jitter.x = sparkBase.x + randomOffset(noise);
+      jitter.y = sparkBase.y + randomOffset(noise);
+      jitter.z = sparkBase.z + randomOffset(noise);
       i++;
       count += 4;
       w += 4;

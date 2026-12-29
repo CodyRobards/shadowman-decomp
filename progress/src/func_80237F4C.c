@@ -23,7 +23,7 @@ typedef struct {
 } Room;
 typedef struct { u8 pad0[8]; Room *rooms; u8 padC[0x14]; s16 numRooms; } Level;
 typedef struct { Shade *shade; s32 color; } SavedShade;
-u8 *func_8021E320(s32);
+u8 *allocBuffer(s32);
 void func_8021E3BC(void *);
 s32 func_802D0B28(s32, s32, s32);
 extern Level *D_8005E9F0;
@@ -44,7 +44,7 @@ void func_80237F4C(Spot *spot)
     s32 count;
 
     if (!func_802D0B28(D_8005EA14, D_800755D9, 0)) return;
-    buf = func_8021E320(D_80061A10->numVerts);
+    buf = allocBuffer(D_80061A10->numVerts);
     if (buf == NULL) return;
     room = D_8005E9F0->rooms;
     slope = (spot->outer - spot->inner) / spot->range;

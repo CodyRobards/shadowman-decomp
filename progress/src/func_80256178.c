@@ -16,7 +16,7 @@ f64 sqrt(f64);
 f64 func_8011B5E0(f64);
 f64 func_8011B910(f64);
 f64 func_8011BDB0(f64);
-u32 func_80113AD0(void);
+u32 randomNext(void);
 s32 func_80109318(s32, Vec178 *, s32);
 void func_802A1140(Vec178 *, Vec178 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern const Vec178 D_2035C8;
@@ -55,7 +55,7 @@ void func_80256178(Obj178 *obj) {
         s32 r;
         s32 r2;
         vel = D_2035C8;
-        r = func_80113AD0();
+        r = randomNext();
         if (obj->phase > 1.5707964f && obj->phase < 4.712389f) {
             if (r & 1) {
                 pos.x = obj->unk14->pos.x + 128.0f;
@@ -66,14 +66,14 @@ void func_80256178(Obj178 *obj) {
             }
             pos.y = 640.0f;
             pos.z = obj->unk14->pos.z + (r & 0x1FF) - 256.0f;
-            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) func_80113AD0() % 3, 0xFF, 0xFF, 0xFF, 2);
+            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomNext() % 3, 0xFF, 0xFF, 0xFF, 2);
         } else if (r & 0x400) {
             vel.z = obj->type >= 2 ? 8.0f : -8.0f;
             pos.x = (r & 0x7F) + obj->unk18->pos.x - 64.0f;
             pos.y = 1792.0f;
-            r2 = func_80113AD0() & 0x7F;
+            r2 = randomNext() & 0x7F;
             pos.z = obj->type >= 2 ? r2 - 0x81A : r2 + 0x4E7;
-            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) func_80113AD0() % 3, 0xFF, 0xFF, 0xFF, 2);
+            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomNext() % 3, 0xFF, 0xFF, 0xFF, 2);
         }
         if (obj->phase > 3.1415927f && obj->phase - obj->speed * D_80074BC0 < 3.1415927f) {
             pos.x = obj->unk14->pos.x;

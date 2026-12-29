@@ -14,7 +14,7 @@ extern u32 D_8007E680[];
 void func_80115764(void);
 void func_80114F90(s32, u16);
 s32 __osSiRawStartDma(s32, void *);
-s32 func_80116D80(void *, void *, s32);
+s32 receiveMessage(void *, void *, s32);
 u8 func_80115528(u8 *);
 s32 func_802DCE50(void *, s32);
 void releasePadReadLock(void);
@@ -32,10 +32,10 @@ s32 func_80114D60(void *mq, s32 channel, u16 address, u8 *buffer) {
     D_8004EE30 = 2;
     func_80114F90(channel, address);
     __osSiRawStartDma(1, ptr);
-    func_80116D80(mq, NULL, 1);
+    receiveMessage(mq, NULL, 1);
     do {
         __osSiRawStartDma(0, D_8007E680);
-        func_80116D80(mq, NULL, 1);
+        receiveMessage(mq, NULL, 1);
         ptr = (u8 *)D_8007E680;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {

@@ -44,7 +44,7 @@ extern f32 D_8007B0A4;
 extern f32 D_8007B00C;
 extern f32 D_8007B010;
 
-s32 func_80113AD0(void);
+s32 randomNext(void);
 void func_80273FB8(void);
 void func_80270090(u8);
 s16 func_80274C6C(s16, s16);
@@ -97,7 +97,7 @@ void func_802705B8(s32 arg0) {
         if (D_8007AFF8->unk18 == D_8007B0A2 && D_800311FC == D_8007AFF8->unk18) {
             link = D_8003694C[node];
             if (link == -1) {
-                if (D_8007AFF8->kind == 0x24 && func_80113AD0() % 100 < 50 && (D_8007AFF8->unk48 & 0x1000)) {
+                if (D_8007AFF8->kind == 0x24 && randomNext() % 100 < 50 && (D_8007AFF8->unk48 & 0x1000)) {
                     D_8007AFF8->unk3C = 2;
                     D_8007AFF8->unk22 = link;
                     func_80273FB8();
@@ -195,8 +195,8 @@ void func_802705B8(s32 arg0) {
     if (D_8007B0A4 > 0.0f) {
         D_8007AFF8->unk44 &= ~0x40000000;
         if (func_80276148() != 9 && func_80276148() >= 7 && !(D_8007AFF8->unk48 & 0x800) && D_8007AFF8->unk4F == 0 &&
-            (func_80113AD0() & 0x7F) > 60) {
-            D_8007AFF8->unk4F = (func_80113AD0() & 3) + 2;
+            (randomNext() & 0x7F) > 60) {
+            D_8007AFF8->unk4F = (randomNext() & 3) + 2;
             D_8007AFF8->unk18 = D_8007AFF8->unk22 = D_8007B0A2;
         }
         if (func_80276148() != 9) {

@@ -24,7 +24,7 @@ extern void func_8010798C(DebugStats *);
 extern void func_8011365C(void *, void *);
 extern void func_8011393C(f32 *, s16 *, f32, f32, f32, f32, f32);
 extern void func_80113B7C(void *, f32, f32, f32);
-extern void func_80116D80(void *, s32, s32);
+extern void receiveMessage(void *, s32, s32);
 extern s32 func_801186D0(char *, const char *, ...);
 extern void *func_8021D4C0(void);
 extern void func_8021D4DC(void);
@@ -178,7 +178,7 @@ void func_8021D5A0(void)
         func_8021DFEC();
         func_802226C4(1);
         if (D_8002C1B8 > 0) {
-            func_80116D80(&D_80053860, 0, 1);
+            receiveMessage(&D_80053860, 0, 1);
             D_8002C1B8--;
         }
         if (D_8002C1BC != 0) {

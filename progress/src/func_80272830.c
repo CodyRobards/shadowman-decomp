@@ -81,7 +81,7 @@ typedef struct {
 } Type2830;
 
 void *func_801043F8(s32, s32, s32);
-s32 func_80113AD0(void);
+s32 randomNext(void);
 s32 func_8021DD0C(s32, s16);
 void *func_80239398(s32, void *, s32, void *, s32);
 void *func_8023A1D0(s32, s32);
@@ -241,7 +241,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         D_8007AFB0->unk3C = 3;
     }
     D_8007AFB0->unk51 = 3;
-    D_8007AFB0->unk53 = func_80113AD0() % 10;
+    D_8007AFB0->unk53 = randomNext() % 10;
     D_8007AFB0->unk40 = type;
     D_8007AFB0->unk44 |= 0x8000102;
     D_8007AFB0->unk48 |= 0x40;

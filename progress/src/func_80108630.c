@@ -29,7 +29,7 @@ void func_8010F0E0(void *, s16);
 void alSndpSetVol(void *, s16);
 void alSndpPlay(void *);
 void alSndpStop(void *);
-s32 func_80116D80(void *, void *, s32);
+s32 receiveMessage(void *, void *, s32);
 void func_801085C4(void *);
 void func_8010830C(void *);
 void func_80108568(void *, void *);
@@ -106,7 +106,7 @@ void func_80108630(void) {
             break;
         }
     }
-    while (func_80116D80(D_8004DF20, &msg, 0) != -1) {
+    while (receiveMessage(D_8004DF20, &msg, 0) != -1) {
         switch (*msg) {
         case 0:
             func_801085C4(sndp);

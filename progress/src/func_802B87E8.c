@@ -64,13 +64,13 @@ extern RingActor *D_8007AFF8;
 extern f32 D_8007DB8C;
 extern u8 D_8007DB98;
 
-s32 func_80113AD0(void);
-void func_8011BA20(void *, s32, s32);
+s32 randomNext(void);
+void setMem(void *, s32, s32);
 s32 func_8021E37C(s32);
 void func_8021E81C(s32, s32, s32, s32, s32, s32 *);
 void func_80222BA8(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 void func_80239AEC(Vec3f *, f32 *);
 void func_8023E724(Model *, u32, Vec3f *, Vec3f *);
 void func_80298710(Vec3f *, Vec3f *);
@@ -151,12 +151,12 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       ring->count++;
       for (k = 0; k < 15; k++)
       {
-        ring->rot[k].x = func_80113AD0() % 360;
-        ring->rot[k].y = func_80113AD0() % 360;
-        ring->rot[k].z = func_80113AD0() % 360;
-        ring->vel[k].x = func_8022EBE8(a1) + b1;
-        ring->vel[k].y = func_8022EBE8(a1) + b1;
-        ring->vel[k].z = func_8022EBE8(a1) + b1;
+        ring->rot[k].x = randomNext() % 360;
+        ring->rot[k].y = randomNext() % 360;
+        ring->rot[k].z = randomNext() % 360;
+        ring->vel[k].x = randomOffset(a1) + b1;
+        ring->vel[k].y = randomOffset(a1) + b1;
+        ring->vel[k].z = randomOffset(a1) + b1;
         ring->height[k] = 0;
       }
       if (arg1->kind == 0x19)
@@ -191,7 +191,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       }
       if (arg0->unk15 == 1 && arg0->unk19 == 1 && ring->flags[0] == 0)
       {
-        func_8011BA20(&sp60, 0, 12);
+        setMem(&sp60, 0, 12);
         D_8007AFF8 = arg1;
         arg1->flags |= 0x10;
         ring->flags[0] = 1;
@@ -209,19 +209,19 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           c2 = 0.4f;
           for (i = 0; (f32)i < lim; i++)
           {
-            sp30.x = func_8022EBE8(a2);
-            sp30.y = func_8022EC3C(15.0f) + 5.0f;
-            sp30.z = func_8022EBE8(a2);
-            sp40.x = func_8022EC3C(b2);
-            sp40.y = func_8022EC3C(b2);
-            sp40.z = func_8022EC3C(b2);
-            sp50.x = func_8022EBE8(c2);
-            sp50.y = func_8022EBE8(c2);
-            sp50.z = func_8022EBE8(c2);
-            obj = func_80113AD0();
+            sp30.x = randomOffset(a2);
+            sp30.y = randomScaled(15.0f) + 5.0f;
+            sp30.z = randomOffset(a2);
+            sp40.x = randomScaled(b2);
+            sp40.y = randomScaled(b2);
+            sp40.z = randomScaled(b2);
+            sp50.x = randomOffset(c2);
+            sp50.y = randomOffset(c2);
+            sp50.z = randomOffset(c2);
+            obj = randomNext();
             obj %= 3;
-            t = func_8022EC3C(1.5f) + 0.5f;
-            func_8029ACC8(13, obj, &ring->pos, &sp30, &sp40, &sp50, t, func_80113AD0() % 50 + 100);
+            t = randomScaled(1.5f) + 0.5f;
+            func_8029ACC8(13, obj, &ring->pos, &sp30, &sp40, &sp50, t, randomNext() % 50 + 100);
           }
         }
         else
@@ -252,24 +252,24 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
               for (j = 0; j < n; j++)
               {
                 func_8023E724(model, i, &sp60, &sp70);
-                sp30.x = func_8022EBE8(a3);
-                sp30.y = func_8022EC3C(5.5f) + 2.5f;
-                sp30.z = func_8022EBE8(a3);
-                sp40.x = func_80113AD0() % 360;
-                sp40.y = func_80113AD0() % 360;
-                sp40.z = func_80113AD0() % 360;
-                sp50.x = func_8022EBE8(b3);
-                sp50.y = func_8022EBE8(b3);
-                sp50.z = func_8022EBE8(b3);
-                obj_c = func_80113AD0();
+                sp30.x = randomOffset(a3);
+                sp30.y = randomScaled(5.5f) + 2.5f;
+                sp30.z = randomOffset(a3);
+                sp40.x = randomNext() % 360;
+                sp40.y = randomNext() % 360;
+                sp40.z = randomNext() % 360;
+                sp50.x = randomOffset(b3);
+                sp50.y = randomOffset(b3);
+                sp50.z = randomOffset(b3);
+                obj_c = randomNext();
                 obj_c %= 3;
-                t = func_8022EC3C(1.5f) + 0.5f;
-                func_8029ACC8(13, obj_c, &sp70, &sp30, &sp40, &sp50, t, func_80113AD0() % 50 + 100);
+                t = randomScaled(1.5f) + 0.5f;
+                func_8029ACC8(13, obj_c, &sp70, &sp30, &sp40, &sp50, t, randomNext() % 50 + 100);
               }
               sp30.x = sp30.y = sp30.z = 0.0f;
-              sp30.y = func_8022EC3C(0.6f) + 0.15f;
-              t = func_8022EC3C(4.5f) + 3.0f;
-              func_8029CFA0(&sp70, &sp30, t, func_8022EC3C(200.0f) + 180.0f);
+              sp30.y = randomScaled(0.6f) + 0.15f;
+              t = randomScaled(4.5f) + 3.0f;
+              func_8029CFA0(&sp70, &sp30, t, randomScaled(200.0f) + 180.0f);
               i++;
             }
             while (i < model->count);
@@ -310,7 +310,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           model = arg1->model;
           if (model != NULL)
           {
-            func_8011BA20(&sp178, 0, 12);
+            setMem(&sp178, 0, 12);
             func_8023E724(model, 0, &sp178, &sp120);
           }
           else
@@ -400,12 +400,12 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
         }
         while (ic < ring->count);
       }
-      if (func_80113AD0() % 10 >= 4)
+      if (randomNext() % 10 >= 4)
       {
         a = 6.0f;
-        sp188.x = func_8022EBE8(a);
-        sp188.y = func_8022EBE8(a);
-        sp188.z = func_8022EBE8(a);
+        sp188.x = randomOffset(a);
+        sp188.y = randomOffset(a);
+        sp188.z = randomOffset(a);
         func_80298710(&sp120, &sp188);
       }
     }

@@ -1,4 +1,4 @@
-f32 func_8022EBE8(f32);
+f32 randomOffset(f32);
 void *func_80296BC0(s32, s32, void *);
 void *func_80103878(s32, s32, s32);
 void *func_80299248(f32 *);
@@ -71,9 +71,9 @@ count = count | 0x80000000;
                 do { do { do { zero = 0.0f; } while (0); } while (0); } while (0);
                 offset = *(f32 *)0x215D74;
                 do {
-                    vec[0] = func_8022EBE8(range);
-                    vec[1] = func_8022EBE8(range);
-                    vec[2] = func_8022EBE8(range);
+                    vec[0] = randomOffset(range);
+                    vec[1] = randomOffset(range);
+                    vec[2] = randomOffset(range);
                     if (vec[0] < zero) {
                         vec[0] -= offset;
                     } else {

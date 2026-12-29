@@ -95,7 +95,7 @@ void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32);
 void func_80271370(void);
 void func_80271F04(s32, s32, s32);
-s32 func_80113AD0(void);
+s32 randomNext(void);
 void func_80108AAC(s32, s32, s32);
 void func_80274204(s32);
 void func_8027206C(s32, s32);
@@ -258,7 +258,7 @@ void func_80290BE0(void) {
         func_80271F04(0x11, 0x19, 0xA);
         if (func_80272100(0xD) == 1) {
             if (D_209890[D_80074BB0].f8 == 0) {
-                func_80108AAC((func_80113AD0() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
+                func_80108AAC((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
         }
         break;
@@ -272,7 +272,7 @@ void func_80290BE0(void) {
         func_80277400(0xA);
         if (D_8007AFF8->f3B != 0xA) return;
         {
-            s32 v = func_80113AD0();
+            s32 v = randomNext();
             s32 a;
             if (v % 100 < 50 || !(__builtin_fabs(D_8006A4FC->f28 - D_80075590) < 200.0)) a = 0xD;
             else a = 8;
@@ -329,7 +329,7 @@ L27C:
         func_80277400(0x17);
         if (D_8007AFF8->f3B != 0x17) return;
         func_8027206C(0x20, 0x64);
-        D_8007AFF8->fC4 = (f32)((func_80113AD0() & 0x1FF) + 0x1FF);
+        D_8007AFF8->fC4 = (f32)((randomNext() & 0x1FF) + 0x1FF);
         return;
     case 23:
         func_802917BC();
@@ -345,7 +345,7 @@ L27C:
             }
             if (func_80272100(p->f3B) == 1) {
                 func_80291AC8(-1);
-                r = func_80113AD0() % 100;
+                r = randomNext() % 100;
                 if (r < 0x64) func_8027206C(0xF, 0x64);
                 if (r < 0x46) func_8027206C(0x20, 0x64);
                 if (r < 0x32) func_8027206C(9, 0x64);

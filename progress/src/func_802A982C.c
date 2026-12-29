@@ -27,9 +27,9 @@ typedef struct {
   f32 unk98;
 } Obj982C;
 void func_802A7CD4(Obj982C *);
-s32 func_80113AD0(void);
+s32 randomNext(void);
 void *func_80103878(s32, s32, s32);
-f32 func_8022EC3C(f32);
+f32 randomScaled(f32);
 s32 func_80109918(void *, s32, s16);
 extern const s16 D_216C26;
 extern Data982C D_80075568;
@@ -38,8 +38,8 @@ void func_802A982C(Obj982C *c)
 {
   func_802A7CD4(c);
   c->vel.x = c->unk90 = c->unk98 = 0.0f;
-  c->angle = func_80113AD0() % 360;
-  c->unk94 = func_8022EC3C(32.0f) + 24.0f;
+  c->angle = randomNext() % 360;
+  c->unk94 = randomScaled(32.0f) + 24.0f;
   {
     u8 *cur;
     Node982C *g;

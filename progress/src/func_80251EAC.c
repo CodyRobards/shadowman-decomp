@@ -54,7 +54,7 @@ extern u8 D_8007DC04;
 extern f32 D_80074BC0;
 extern Light51EAC *func_8029F644(Vec51EAC *, f32, u8, u8, u8, s32);
 extern void func_802D2B40(s32);
-extern s32 func_80113AD0(void);
+extern s32 randomNext(void);
 extern void func_802A1140(Vec51EAC *, Vec51EAC *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 void func_80251EAC(Object51EAC *object)
@@ -223,7 +223,7 @@ void func_80251EAC(Object51EAC *object)
     pos.x = actor->pos.x + D_8002DD28[i].x;
     pos.y = actor->pos.y + D_8002DD28[i].y;
     pos.z = actor->pos.z + D_8002DD28[i].z;
-    func_802A1140(&pos, &D_8002DD70[i >> 1], 0.98f, 16.0f, 60.0f, 28, (f32)(func_80113AD0() % 3), 128, 128, 128, 2);
+    func_802A1140(&pos, &D_8002DD70[i >> 1], 0.98f, 16.0f, 60.0f, 28, (f32)(randomNext() % 3), 128, 128, 128, 2);
   }
 
   }

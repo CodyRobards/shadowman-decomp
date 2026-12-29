@@ -47,10 +47,10 @@ typedef struct { u8 pad0[0x52]; s16 mode; } Game;
 typedef struct { s32 pad[2]; s16 unk8; s16 unkA; u8 padC[0x28]; } Ent209890;
 
 s32 func_80109318();
-u32 func_80113AD0();
-void *func_8011BA20();
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+u32 randomNext();
+void *setMem();
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 s32 func_80239AEC();
 Actor *func_8025BA08();
 s32 func_8025BF10();
@@ -102,7 +102,7 @@ void func_80248210(Actor *arg0) {
     n = 0;
     game = D_8007BD48;
     total = 0;
-    func_8011BA20(&rot, 0, 0xC);
+    setMem(&rot, 0, 0xC);
     spawned = NULL;
     if (D_8002DC48 != 0) {
         func_8025BF10(D_80073328);
@@ -164,17 +164,17 @@ dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;out
             if (game != NULL) {
                 if (game->mode == 3) {
                     for (i = 0; i < 8; i++) {
-                        pos.x = obj->center.x + func_8022EBE8(obj->model->radius);
-                        pos.y = obj->center.y + func_8022EBE8(obj->model->radius);
-                        pos.z = obj->center.z + func_8022EBE8(obj->model->radius);
-                        func_80299D50(0xF, &pos, &rot, func_8022EC3C(4.0f) + 3.0f, func_8022EC3C(0.2f) + 0.2f, 1);
+                        pos.x = obj->center.x + randomOffset(obj->model->radius);
+                        pos.y = obj->center.y + randomOffset(obj->model->radius);
+                        pos.z = obj->center.z + randomOffset(obj->model->radius);
+                        func_80299D50(0xF, &pos, &rot, randomScaled(4.0f) + 3.0f, randomScaled(0.2f) + 0.2f, 1);
                     }
                     D_8002DC44 = 2;
                 } else {
                     D_8002DC44 = 0x19;
                 }
             }
-            func_80299D50(3, &obj->center, &rot, func_8022EC3C(16.0f) + 4.0f, func_8022EC3C(0.125f) + 0.1f, 1);
+            func_80299D50(3, &obj->center, &rot, randomScaled(16.0f) + 4.0f, randomScaled(0.125f) + 0.1f, 1);
             mesh = obj->model->meshes;
             for (i = 0; (obj->model->meshCount < 0x80 ? obj->model->meshCount : 0x80) > i; i++, mesh++, outMesh++) {
                 Tri *src;
@@ -188,12 +188,12 @@ dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;out
                     dst[j].index = n;
                     dst[j].unk4 = 0;
                 }
-                D_80072D18[i].x = (s32)func_80113AD0() % D_8002DC44 - D_8002DC44 * 0.5f;
-                D_80072D18[i].y = (s32)func_80113AD0() % D_8002DC44 - D_8002DC44 * 0.25f;
-                D_80072D18[i].z = (s32)func_80113AD0() % D_8002DC44 - D_8002DC44 * 0.5f;
-                rot.x = (s32)func_80113AD0() % D_8002DC46 - D_8002DC46 * 0.5f;
-                rot.y = (s32)func_80113AD0() % D_8002DC46 - D_8002DC46 * 0.5f;
-                rot.z = (s32)func_80113AD0() % D_8002DC46 - D_8002DC46 * 0.5f;
+                D_80072D18[i].x = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.5f;
+                D_80072D18[i].y = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.25f;
+                D_80072D18[i].z = (s32)randomNext() % D_8002DC44 - D_8002DC44 * 0.5f;
+                rot.x = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
+                rot.y = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
+                rot.z = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
                 func_80239AEC(&rot, D_80073390[i]);
             }
 D_80072CB8.m32 = cnt = total < 0x201 ? total : 0x200; D_80072CB8.m36 = cnt; D_80072CB8.m38 = cnt;            D_80072CB8.meshCount = obj->model->meshCount > 0x80 ? 0x80 : obj->model->meshCount;

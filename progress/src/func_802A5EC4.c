@@ -77,8 +77,8 @@ extern SpawnNode *D_8007BD60;
 extern SpawnNode *D_8007BD64;
 s32 func_80109318(s16, s32, s32);
 void *func_80109918(s32, s32, s16);
-s8 *func_8011BA20(s8 *, s8, s32);
-f32 func_8022EC3C(f32);
+s8 *setMem(s8 *, s8, s32);
+f32 randomScaled(f32);
 void func_80239FCC(void *, void *, void *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_8025D960(void *);
@@ -87,7 +87,7 @@ s32 func_802A6650(SpawnDef *);
 static inline SpawnNode *popNode(void) {
     SpawnNode *n = D_8007BD60;
     D_8007BD60 = n->next;
-    func_8011BA20((s8 *) n, 0, 0x9C);
+    setMem((s8 *) n, 0, 0x9C);
     return n;
 }
 SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags, s32 find, s32 id) {
@@ -141,7 +141,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     node->flags &= 0xFB;
     if (info->entries[node->index].flags & 1) {
         func_8025D960(&node->dir);
-        scale = func_8022EC3C(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
+        scale = randomScaled(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
         node->dir.x *= scale;
         node->dir.y *= scale;
         node->dir.z *= scale;

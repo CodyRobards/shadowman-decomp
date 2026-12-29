@@ -26,7 +26,7 @@ void func_80267B80(void *, s32, s32);
 void func_80268390(u32);
 int func_80268AF8(int);
 s32 func_80108B30(void);
-u32 func_80113AD0(void);
+u32 randomNext(void);
 void func_80109318(s32, void *, s32);
 
 void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
@@ -74,7 +74,7 @@ void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             case 0x6F: case 0x70: case 0x71: case 0x72:
                 break;
             default:
-                switch ((s32)func_80113AD0() % 3) {
+                switch ((s32)randomNext() % 3) {
                 case 0:
                     func_8023DF7C(&D_80075568, &D_80075518, 0x6A, 0, 0, 2);
                     break;

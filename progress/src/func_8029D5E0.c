@@ -1,4 +1,4 @@
-f32 func_8022EC3C(f32);
+f32 randomScaled(f32);
 void func_80239C38(void *, void *);
 typedef struct { f32 x, y, z; } V3D5;
 typedef struct {
@@ -47,13 +47,13 @@ void func_8029D5E0(void) {
         arm->angle.y += arm->spin.y;
         arm->angle.z += arm->spin.z;
         func_80239C38(&arm->angle, m);
-        if (func_8022EC3C(10.0f) > 9.9f) {
+        if (randomScaled(10.0f) > 9.9f) {
             arm->spin.x = -arm->spin.x;
         }
-        if (func_8022EC3C(10.0f) > 9.9f) {
+        if (randomScaled(10.0f) > 9.9f) {
             arm->spin.y = -arm->spin.y;
         }
-        if (func_8022EC3C(10.0f) > 9.9f) {
+        if (randomScaled(10.0f) > 9.9f) {
             arm->spin.z = -arm->spin.z;
         }
         if (g == &D_8007BB24->groups[1]) {

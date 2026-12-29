@@ -1,4 +1,4 @@
-u32 func_80113AD0(void);
+u32 randomNext(void);
 void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_8023B714(void *, void *, void *);      /* extern */
 s32 func_802403D4(f32 *, f32 *, f32);           /* extern */
@@ -105,12 +105,12 @@ void func_80271370(void) {
         D_8007AFF8->unk44 = flags;
         temp_f20 = motion->unk1C;
         if (D_8007AFF8->unk51 == 3) {
-            if (!(flags & 0x400000) && (func_80113AD0() & 1)) {
+            if (!(flags & 0x400000) && (randomNext() & 1)) {
                 D_8007AFF8->unk60 = temp_f20;
             } else {
                 temp_f21 = 100.0f;
                 D_8007AFF8->unk60 = (f32) (temp_f20 - temp_f21);
-                if (func_80113AD0() & 1) {
+                if (randomNext() & 1) {
                     D_8007AFF8->unk60 = (f32) (temp_f20 + temp_f21);
                 }
             }

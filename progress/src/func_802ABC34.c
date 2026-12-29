@@ -2,9 +2,9 @@ f32 func_8011B7E0(f32, f32);
 extern f32 sqrtf(f32);
 void *func_80109918(void *, s32, s16);
 void func_80109A1C(void *);
-s32 func_80113AD0(void);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+s32 randomNext(void);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 s32 func_80296698(s32);
 void func_80299D50(s32, void *, void *, f32, f32, s32);
 void func_80299FB0(s32, f32 *, f32 *, f32);
@@ -69,21 +69,21 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
             func_802BA1E4(s4, s5, obj);
             if (!(func_802B6E08() & 0xFF)) {
                 for (i = 0; i < 3; i++) {
-                    pt.x = D_8007BD50.x + func_8022EBE8(30.0f);
-                    pt.y = D_8007BD50.y + func_8022EBE8(30.0f);
-                    pt.z = D_8007BD50.z + func_8022EBE8(30.0f);
-                    func_80299D50(0x24, &D_8007BD50, &D_80036B1C, 4.0f, func_8022EC3C(0.1f) + 0.15f, 3);
+                    pt.x = D_8007BD50.x + randomOffset(30.0f);
+                    pt.y = D_8007BD50.y + randomOffset(30.0f);
+                    pt.z = D_8007BD50.z + randomOffset(30.0f);
+                    func_80299D50(0x24, &D_8007BD50, &D_80036B1C, 4.0f, randomScaled(0.1f) + 0.15f, 3);
                 }
                 pt = D_8007BD50;
                 for (i = 0; i < 0x10; i++) {
-                    dir[0] = func_8022EBE8(10.0f);
-                    dir[1] = func_8022EBE8(10.0f);
-                    dir[2] = func_8022EBE8(10.0f);
-                    r = func_8022EC3C(20.0f) + 30.0f;
-                    func_8029B9F8(&pt.x, dir, 1.0f, r, 32.0f, 0x23, func_8022EC3C(func_80296698(0x23) - 1), 3);
+                    dir[0] = randomOffset(10.0f);
+                    dir[1] = randomOffset(10.0f);
+                    dir[2] = randomOffset(10.0f);
+                    r = randomScaled(20.0f) + 30.0f;
+                    func_8029B9F8(&pt.x, dir, 1.0f, r, 32.0f, 0x23, randomScaled(func_80296698(0x23) - 1), 3);
                 }
             }
-            if ((func_80113AD0() % 10) >= 7) {
+            if ((randomNext() % 10) >= 7) {
                 flag = 1;
             }
             if ((*((u8 *)s4 + 0x3B) == 0xE && *(s16 *)((u8 *)s4 + 0x5A) == 1) || *((u8 *)s4 + 0x40) == 0x19 || flag) {
@@ -114,21 +114,21 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                     }
                     break;
                 default:
-                    d = func_8022EBE8(150.0f);
+                    d = randomOffset(150.0f);
                     if (d < 0.0f) {
                         d -= 70.0f;
                     } else {
                         d += 70.0f;
                     }
                     obj->pos.x = D_8005EA2C->x + d;
-                    d = func_8022EBE8(150.0f);
+                    d = randomOffset(150.0f);
                     if (d < 0.0f) {
                         d -= 70.0f;
                     } else {
                         d += 70.0f;
                     }
                     obj->pos.y = D_8005EA2C->y + d;
-                    d = func_8022EBE8(150.0f);
+                    d = randomOffset(150.0f);
                     if (d < 0.0f) {
                         d -= 70.0f;
                     } else {
@@ -139,21 +139,21 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                     break;
                 }
             } else {
-                d = func_8022EBE8(150.0f);
+                d = randomOffset(150.0f);
                 if (d < 0.0f) {
                     d -= 70.0f;
                 } else {
                     d += 70.0f;
                 }
                 obj->pos.x = D_8005EA2C->x + d;
-                d = func_8022EBE8(150.0f);
+                d = randomOffset(150.0f);
                 if (d < 0.0f) {
                     d -= 70.0f;
                 } else {
                     d += 70.0f;
                 }
                 obj->pos.y = D_8005EA2C->y + d;
-                d = func_8022EBE8(150.0f);
+                d = randomOffset(150.0f);
                 if (d < 0.0f) {
                     d -= 70.0f;
                 } else {

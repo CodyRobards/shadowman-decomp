@@ -63,10 +63,10 @@ extern u8 D_80075568[];
 extern s16 D_216C56;
 
 void *func_8029BF00();
-s32 func_80113AD0();
-void func_8011BA20();
+s32 randomNext();
+void setMem();
 void func_8023E724();
-f32 func_8022EC3C(f32);
+f32 randomScaled(f32);
 void func_80299D50(s32, void *, void *, f32, f32, s32);
 void func_8029FB2C(void *, f32, f32, s32, s32, s32);
 s32 func_80268AF8();
@@ -131,9 +131,9 @@ void func_8026BA68(s32 arg0) {
         if (D_8007DB78.unk48[arg0] != 1) {
             break;
         }
-        if (func_80113AD0() % 10 >= 8) {
+        if (randomNext() % 10 >= 8) {
             f32 a;
-            func_8011BA20(&v28, 0, 0xC);
+            setMem(&v28, 0, 0xC);
             switch (arg0) {
             case 0:
                 func_8023E724(D_80075518, D_80072BC8, &v28, &v38);
@@ -143,14 +143,14 @@ void func_8026BA68(s32 arg0) {
                 break;
             }
             v18.x = v18.z = 0.0f;
-            v18.y = func_8022EC3C(0.5f) + 0.05f;
-            a = func_8022EC3C(3.5f) + 5.0f;
-            func_80299D50(0xD, &v38, &v18, a, func_8022EC3C(0.3f) + 0.05f, 3);
+            v18.y = randomScaled(0.5f) + 0.05f;
+            a = randomScaled(3.5f) + 5.0f;
+            func_80299D50(0xD, &v38, &v18, a, randomScaled(0.3f) + 0.05f, 3);
         }
         if (D_8005276C & 3) {
             break;
         }
-        func_8011BA20(&v48, 0, 0xC);
+        setMem(&v48, 0, 0xC);
         switch (arg0) {
         case 0:
             func_8023E724(D_80075518, D_80072BC8, &v48, &v58);
@@ -166,7 +166,7 @@ void func_8026BA68(s32 arg0) {
             break;
         }
         if (D_8007DB78.unk48[arg0] == 1) {
-            func_8011BA20(&v68, 0, 0xC);
+            setMem(&v68, 0, 0xC);
             if (D_80030F74 < 29) {
                 switch (arg0) {
                 case 0:
@@ -250,9 +250,9 @@ void func_8026BA68(s32 arg0) {
             for (i = 0; (f32)i < D_8007DB78.e[arg0].f6C * 0.125f; i++) {
                 f32 a;
                 v18.x = v18.z = 0.0f;
-                v18.y = func_8022EC3C(0.5f) + 0.05f;
-                a = D_8007DB78.e[arg0].f6C * 0.041666668f + func_8022EC3C(0.2f);
-                func_80299D50(0x2C, &v28, &v18, a, func_8022EC3C(0.5f) + 0.08f, 1);
+                v18.y = randomScaled(0.5f) + 0.05f;
+                a = D_8007DB78.e[arg0].f6C * 0.041666668f + randomScaled(0.2f);
+                func_80299D50(0x2C, &v28, &v18, a, randomScaled(0.5f) + 0.08f, 1);
             }
             if (D_8007DB78.e[arg0].f6C < 48.0f) {
                 D_8007DB78.e[arg0].f6C += D_8007DB78.unk14 * 0.15f;
@@ -283,7 +283,7 @@ void func_8026BA68(s32 arg0) {
         if (D_8007DB78.unk48[arg0] != 2) {
             break;
         }
-        func_8011BA20(mtx, 0, 0x30);
+        setMem(mtx, 0, 0x30);
         {
             u32 c = D_8007DB78.e[arg0].f6C;
             color = c;

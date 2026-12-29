@@ -20,7 +20,7 @@ typedef struct {
     u16 numCorners;
 } Model;
 typedef struct { u8 pad00[0x24]; Vec pos; u8 pad30[4]; Mtx43 m; Model *model; } Instance;
-u8 *func_8021E320(s32);
+u8 *allocBuffer(s32);
 void func_8021E3BC(void *);
 void func_80239FCC(Vec *, Vec *, Mtx43 *);
 void func_8023A048(Vec *, Vec *, Mtx43 *);
@@ -30,7 +30,7 @@ void func_80237B58(Instance *obj, Spot *spot)
     Vec dir, pos, d;
     Model *model = obj->model;
     s32 hits = 0;
-    u8 *buf = func_8021E320(model->numVerts);
+    u8 *buf = allocBuffer(model->numVerts);
     u8 *out = buf;
     f32 t, r, dot, slope, scale, inner, inv;
     SVec *v;

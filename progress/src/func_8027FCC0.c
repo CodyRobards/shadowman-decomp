@@ -23,7 +23,7 @@ void *func_802737A4(void);
 void func_80273E28(void);
 void func_80280478(void);
 s32 func_802745C4(s32, s32, s32, s32);
-s32 func_80113AD0(void);
+s32 randomNext(void);
 void func_80270090(u8);
 void func_80271F88(s32, s32);
 void func_802776D8(s32);
@@ -100,11 +100,11 @@ s32 __repair_result_mode;
         func_802745C4(-1, -1, -1, 0);
         return;
     case 2:
-        D_8007AFF8->cooldown = (f32)((func_80113AD0() & 3) + 3);
+        D_8007AFF8->cooldown = (f32)((randomNext() & 3) + 3);
         if (D_8007B120 == NULL) {
             func_80271F88(0, 0);
         } else if (D_8007AFF8->chaseTicks-- <= 0) {
-            D_8007AFF8->chaseTicks = func_80113AD0() % 10 + 10;
+            D_8007AFF8->chaseTicks = randomNext() % 10 + 10;
             actor_1 = D_8007AFF8;
             player_2 = D_8007B120;
             actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);
@@ -117,27 +117,27 @@ s32 __repair_result_mode;
         }
         if (--D_8007AFF8->idleTicks <= 0) {
             D_8007AFF8->idleTicks = 70;
-            D_8007AFF8->idleTicks += func_80113AD0() & 0x1F;
-            if ((func_80113AD0() & 0x1F) >= 0x10) {
-                D_8007AFF8->turn = func_80113AD0() % 12 - 6;
-                D_8007AFF8->turnTicks = func_80113AD0() % 20 + 10;
+            D_8007AFF8->idleTicks += randomNext() & 0x1F;
+            if ((randomNext() & 0x1F) >= 0x10) {
+                D_8007AFF8->turn = randomNext() % 12 - 6;
+                D_8007AFF8->turnTicks = randomNext() % 20 + 10;
                 func_80270090(0x14);
             } else {
-                D_8007AFF8->turn = func_80113AD0() % 8 - 4;
-                D_8007AFF8->turnTicks = func_80113AD0() % 10 + 10;
+                D_8007AFF8->turn = randomNext() % 8 - 4;
+                D_8007AFF8->turnTicks = randomNext() % 10 + 10;
                 func_80270090(0x16);
             }
         }
-        if (func_80113AD0() % 100 < 20) {
+        if (randomNext() % 100 < 20) {
             D_8007AFF8->movementScale = 0.0f;
-            if (func_80113AD0() % 100 < 16)
+            if (randomNext() % 100 < 16)
                 D_8007AFF8->movementScale = -1.0f;
-            if (func_80113AD0() % 100 < 4)
+            if (randomNext() % 100 < 4)
                 D_8007AFF8->movementScale = 1.0f;
         }
         break;
     case 5:
-        __repair_result_mode = func_80113AD0();
+        __repair_result_mode = randomNext();
         actor_2 = D_8007AFF8;
         actor_2->turn = 0;
         actor_2->turnsLeft = __repair_result_mode % 25 + 25;
@@ -159,7 +159,7 @@ s32 __repair_result_mode;
     case 21:
         M2C_FIELD(D_8006A4FC, f32 *, 0x1C) += (f32)D_8007AFF8->turn;
         if (D_8007AFF8->turnTicks-- <= 0) {
-            D_8007AFF8->pauseTicks = func_80113AD0() % 25 + 25;
+            D_8007AFF8->pauseTicks = randomNext() % 25 + 25;
             D_8007AFF8->movementScale = 0.0f;
             func_80270090(2);
         }
@@ -170,7 +170,7 @@ s32 __repair_result_mode;
         actor_5 = D_8007AFF8;
         if (actor_5->turnTicks-- <= 0) {
             actor_5->turn = actor_5->turn - actor_5->turn * 2;
-            D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;
+            D_8007AFF8->turnTicks = randomNext() % 10 + 15;
             func_80270090(0x15);
         }
         break;
@@ -181,7 +181,7 @@ s32 __repair_result_mode;
         actor_6 = D_8007AFF8;
         if (actor_6->turnTicks-- <= 0) {
             actor_6->turn = actor_6->turn - actor_6->turn * 2;
-            D_8007AFF8->turnTicks = func_80113AD0() % 10 + 15;
+            D_8007AFF8->turnTicks = randomNext() % 10 + 15;
             func_80270090(2);
         }
         break;
@@ -196,8 +196,8 @@ s32 __repair_result_mode;
         else
             func_80270E0C(-1.0f);
         func_80271F88(1, 0);
-        D_8007AFF8->turn = func_80113AD0() % 24 - 12;
-        mode_1 = (func_80113AD0() & 0xF) + 15;
+        D_8007AFF8->turn = randomNext() % 24 - 12;
+        mode_1 = (randomNext() & 0xF) + 15;
         actor_7 = D_8007AFF8;
         actor_7->turnTicks = mode_1;
         if (--actor_7->turnsLeft <= 0)

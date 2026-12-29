@@ -38,7 +38,7 @@ typedef struct {
 } Rec212078_8028C4B0;
 
 s32 func_80109318(s32, s32, s32, s32);
-s32 func_80113AD0(void);
+s32 randomNext(void);
 s32 func_8022DEA0(void);
 s32 func_8023B094(G8028C4B0 *);
 s32 func_8026E2F4(s32);
@@ -84,7 +84,7 @@ void func_8028C4B0(void) {
     }
     D_8007AFF8->mC4 -= (f32)D_80052774;
     if (D_8007AFF8->mC4 < 0.0f) {
-        r = func_80113AD0();
+        r = randomNext();
         D_8007AFF8->mC4 = r % 127 + 127;
         func_80109318(0x12, (s32)D_8006A4FC + 0x24, 0, r / 127);
     }

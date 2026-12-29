@@ -14,7 +14,7 @@ extern Color D_80069730, D_8005E9E4;
 extern f32 D_8002D2C8, D_8002D2CC, D_8002D2D0;
 extern PointLight *D_800698A0;
 extern u32 D_8006973C;
-void *func_8021E320(s32);
+void *allocBuffer(s32);
 
 void func_80238C28(Instance *obj)
 {
@@ -25,7 +25,7 @@ void func_80238C28(Instance *obj)
     u32 i;
 
     D_80069838 = 0;
-    buf = D_80069750 = func_8021E320(0x68);
+    buf = D_80069750 = allocBuffer(0x68);
     if (buf == NULL) return;
     D_80069750->ambient.r = D_80069750->ambient.r2 = D_80069730.r;
     D_80069750->ambient.g = D_80069750->ambient.g2 = D_80069730.g;

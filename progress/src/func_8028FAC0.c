@@ -36,7 +36,7 @@ typedef struct {
 } Obj;
 
 s32 func_80109318(s16, Vec3 *, s32);
-s32 func_80113AD0(void);
+s32 randomNext(void);
 void func_80270090(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
@@ -61,13 +61,13 @@ void func_8028FAC0(void)
     D_8007AFF8->fieldD4 -= 1.0f;
     if (D_8007AFF8->fieldD4 <= 0.0f) {
         if (D_8007AFF8->field38 == 1) {
-            D_8007AFF8->fieldD4 = func_80113AD0() % 63 + 63;
+            D_8007AFF8->fieldD4 = randomNext() % 63 + 63;
         }
         if (D_8007AFF8->fieldD4 > 227.0f || D_8007AFF8->field38 == 1) {
             if (D_8007AFF8->fieldD4 > 227.0f) {
                 func_80109318(0xB1, &D_8006A4FC->pos, 0);
             } else {
-                func_80109318(func_80113AD0() % 3 + 0x8E, &D_8006A4FC->pos, 0);
+                func_80109318(randomNext() % 3 + 0x8E, &D_8006A4FC->pos, 0);
             }
         }
     }
@@ -104,7 +104,7 @@ void func_8028FAC0(void)
         D_8007AFF8->fieldAC = 0x32;
         D_8007AFF8->fieldAA = 0xFA;
         D_8007AFF8->fieldA0 = 0xC8;
-        D_8007AFF8->fieldD4 = func_80113AD0() & 0xF;
+        D_8007AFF8->fieldD4 = randomNext() & 0xF;
         func_80270090(2);
         break;
     case 2:
@@ -126,19 +126,19 @@ void func_8028FAC0(void)
             }
         }
         if (D_8007AFF8->fieldA4 == 0 && D_8007AFF8->fieldA6 == 0) {
-            D_8007AFF8->fieldA6 = D_8007AFF8->fieldA4 = (func_80113AD0() & 0xF) + 0xF;
-            D_8007AFF8->fieldA8 = func_80113AD0() & 0x1E;
+            D_8007AFF8->fieldA6 = D_8007AFF8->fieldA4 = (randomNext() & 0xF) + 0xF;
+            D_8007AFF8->fieldA8 = randomNext() & 0x1E;
         }
         D_8007AFF8->fieldA0--;
         if (D_8007AFF8->fieldAA != 0) {
             D_8007AFF8->fieldAA--;
             if (D_8007AFF8->fieldAA <= 0) {
-                D_8007AFF8->fieldAA = func_80113AD0() & 0x16;
-                D_8007AFF8->fieldAC = func_80113AD0() & 0x16;
-                if (func_80113AD0() % 100 > 50) {
-                    D_8007AFF8->field9C = (func_80113AD0() & 7) + 7;
+                D_8007AFF8->fieldAA = randomNext() & 0x16;
+                D_8007AFF8->fieldAC = randomNext() & 0x16;
+                if (randomNext() % 100 > 50) {
+                    D_8007AFF8->field9C = (randomNext() & 7) + 7;
                 } else {
-                    D_8007AFF8->field9C = -((func_80113AD0() & 7) + 7);
+                    D_8007AFF8->field9C = -((randomNext() & 7) + 7);
                 }
             }
         }

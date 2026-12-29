@@ -26,7 +26,7 @@ extern s32 D_80052770[], D_80074BB0, D_8002C1B0;
 
 void *func_80109918(s32, s32, u16);
 void func_80109A1C(void *);
-u32 func_80113AD0(void);
+u32 randomNext(void);
 void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_80239AEC(f32 *, f32 *);
 void func_802947B4(void);
@@ -83,9 +83,9 @@ void func_80295904(void) {
         i = D_80036960->start;
         if (i < 0x100) {
             do {
-                D_80036960->points[i].x -= D_80036960->points[i].x / (f32)((s32)func_80113AD0() % 32 + 48);
-                D_80036960->points[i].y -= D_80036960->points[i].y / (f32)((s32)func_80113AD0() % 32 + 48);
-                D_80036960->points[i].z -= D_80036960->points[i].z / (f32)((s32)func_80113AD0() % 32 + 48);
+                D_80036960->points[i].x -= D_80036960->points[i].x / (f32)((s32)randomNext() % 32 + 48);
+                D_80036960->points[i].y -= D_80036960->points[i].y / (f32)((s32)randomNext() % 32 + 48);
+                D_80036960->points[i].z -= D_80036960->points[i].z / (f32)((s32)randomNext() % 32 + 48);
                 point = D_80036960->points[i];
                 func_80239AEC(&D_80036960->angles[i].x, m);
                 D_80036960->angles[i].x += 4.0f;

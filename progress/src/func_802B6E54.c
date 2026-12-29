@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x14]; A802B6E54 *unk90; u8 
 extern G802B6E54 D_8006A510;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
-s32 func_80113AD0(void);
+s32 randomNext(void);
 void func_802A6508(void *, s32);
 void func_80109318(s32, void *, s32);
 
@@ -38,7 +38,7 @@ void func_802B6E54(u8 *arg0)
         case 14:
         case 15:
         case 18:
-            func_802A6508(arg0, func_80113AD0() % 6 + 0x37);
+            func_802A6508(arg0, randomNext() % 6 + 0x37);
             break;
         case 2:
         case 17:

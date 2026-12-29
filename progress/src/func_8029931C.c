@@ -65,8 +65,8 @@ void *func_80103878(s32, s32, s32);
 TrailVertex *func_8021E37C(s32);
 void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
 void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
-f32 func_8022EBE8(f32);
-f32 func_8022EC3C(f32);
+f32 randomOffset(f32);
+f32 randomScaled(f32);
 void func_80239C38(void *, void *);
 ParticleTexture *func_80296738(s32);
 void func_8029B6C4(void *, void *);
@@ -138,11 +138,11 @@ void func_8029931C(Particle *p, Particle *parent)
 
         case 1:
           range = 10.0f;
-          jitter = func_8022EBE8(range);
+          jitter = randomOffset(range);
                     p->velocity.x += (D_80075568.position.x + jitter - p->position.x) * (D_8007DB78.dt * 0.012f);
-          jitter = func_8022EBE8(range);
+          jitter = randomOffset(range);
           p->velocity.y += (D_80075568.position.y + 50.0f + jitter - p->position.y) * (D_8007DB78.dt * 0.012f);
-          jitter = func_8022EBE8(range);
+          jitter = randomOffset(range);
           p->velocity.z += (D_80075568.position.z + jitter - p->position.z) * (D_8007DB78.dt * 0.012f);
           p->position.x += p->velocity.x * D_8007DB78.dt;
           p->position.y += p->velocity.y * D_8007DB78.dt;
@@ -172,7 +172,7 @@ void func_8029931C(Particle *p, Particle *parent)
       break;
   }
 
-  if (func_8022EC3C(10.0f) > 7.0f)
+  if (randomScaled(10.0f) > 7.0f)
   {
     direction.x = -p->velocity.x;
     direction.y = -p->velocity.y;

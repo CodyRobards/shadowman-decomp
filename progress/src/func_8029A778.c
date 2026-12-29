@@ -1,5 +1,5 @@
 f32 func_801132A0(f32);
-s32 func_80113AD0(void);
+s32 randomNext(void);
 f32 func_80113BE0(f32);
 s32 func_8021FB8C(s32, s32, s16, s16, s32, s32, s32 *, s32, s32, s32, s32, s32, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
@@ -50,21 +50,21 @@ void func_8029A778(Effect *arg0)
       p->f54 = p->f50 = 70.0f;
       p->rot.x = p->rot.z = 0.0f;
       p->vel.y = 4.0f;
-      p->rot.y = func_80113AD0() % 360;
+      p->rot.y = randomNext() % 360;
       p->flags |= 8;
       p->f4C = 2.0f;
     }
   }
   origin = &D_80075568;
-  pos.x = origin->pos.x + func_80113BE0((f32) (func_80113AD0() % 360) * 0.017453294f) * 200.0f;
-  pos.z = origin->pos.z + -func_801132A0((f32) (func_80113AD0() % 360) * 0.017453294f) * 200.0f;
+  pos.x = origin->pos.x + func_80113BE0((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
+  pos.z = origin->pos.z + -func_801132A0((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
   p = func_80296BC0(&pos, 0, &D_80036D50);
   if (p != NULL) {
     p->vel.y = 0.0f;
     v = p->vel.y;
     p->f54 = p->f50 = 30.0f;
     p->rot.x = p->rot.z = v;
-    p->rot.y = func_80113AD0() % 360;
+    p->rot.y = randomNext() % 360;
     p->spin.y = v;
     p->flags |= 8;
     p->f4C = 2.0f;
