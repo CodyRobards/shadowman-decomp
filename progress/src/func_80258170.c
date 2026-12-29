@@ -41,9 +41,9 @@ typedef struct {
     s16 id;
 } Event258170;
 extern s32 gFrameTicks;
-extern Room258170 *D_8005E9F0;
+extern Room258170 *gCurrentLevel;
 extern s32 gObjectList;
-s32 func_802D0B28(s32, s32, s32);
+s32 set_active_model(s32, s32, s32);
 void func_8026E4CC(Actor258170 *, s32);
 
 void func_80258170(Event258170 *ev) {
@@ -59,12 +59,12 @@ void func_80258170(Event258170 *ev) {
         Box258170 *box;
         lift->state = 1;
         lift->startY = actor->y;
-        old = D_8005E9F0;
-        if (func_802D0B28(gObjectList, actor->room, 0) != 0) {
-box = D_8005E9F0->boxes; i = 0; if (D_8005E9F0->numBoxes > 0) do { if ((*box).type == 2) {
+        old = gCurrentLevel;
+        if (set_active_model(gObjectList, actor->room, 0) != 0) {
+box = gCurrentLevel->boxes; i = 0; if (gCurrentLevel->numBoxes > 0) do { if ((*box).type == 2) {
  f32 dx = (*box).x1 - (*box).x0; f32 dz = (*box).z1 - (*box).z0;
- if (dx > 1000.0f && dz > 1000.0f) { lift->box = &(*box); } }box++; i++; } while (i < D_8005E9F0->numBoxes);
-            D_8005E9F0 = old;
+ if (dx > 1000.0f && dz > 1000.0f) { lift->box = &(*box); } }box++; i++; } while (i < gCurrentLevel->numBoxes);
+            gCurrentLevel = old;
             if (ev->id == 0x15E) {
                 lift->box->y = actor->y + 196.0f;
             }

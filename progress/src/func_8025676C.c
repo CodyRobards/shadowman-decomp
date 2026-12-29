@@ -77,7 +77,7 @@ extern const PuzzleVec D_2036A4;
 extern s32 D_80052770[];
 extern s32 D_8002D2B4, D_8002D4B4, D_8005EA0C, D_80069738;
 extern PuzzleObject ***gObjectListHeads;
-extern PuzzleRoom *D_8005E9F0;
+extern PuzzleRoom *gCurrentLevel;
 extern PuzzleEffect *D_800698A0;
 
 extern s32 func_80237428(void);
@@ -309,7 +309,7 @@ s32 __repair_phase_i;
         return;
     }
     effect = state->effect;
-    if (model->room == D_8002D2B4 && D_800698A0 == D_8005E9F0->effects &&
+    if (model->room == D_8002D2B4 && D_800698A0 == gCurrentLevel->effects &&
         (!effect || effect->owner != object)) {
         slot = func_80237428();
         if (slot != -1) {

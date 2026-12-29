@@ -87,7 +87,7 @@ void multiply_matrix(f32 *, f32 *, f32 *);
 f32 trace_collision(ProjectVec *, ProjectVec *, f32);
 void build_euler_matrix(ProjectVec *, f32 *);
 ProjectTexture *acquireObject(s32);
-s32 func_802D0B28(s32, s8, s32);
+s32 set_active_model(s32, s8, s32);
 
 static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
                                      const ProjectTransform *xf)
@@ -138,7 +138,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     work.end = *point;
     work.start = work.end;
     work.end.y -= distance;
-    if (!func_802D0B28(gObjectList, D_800755D9, 0)) return;
+    if (!set_active_model(gObjectList, D_800755D9, 0)) return;
 
     gTraceMode = arg4;
     hit = trace_collision(&work.start, &work.end, 1.0f);

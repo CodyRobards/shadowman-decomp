@@ -34,7 +34,7 @@ extern Vec3 gEffectPos;
 extern u32 gLightColorCount;
 extern EffectColor gLightColorTable[];
 extern const Vec3 D_20DCB8;
-void func_802D0B28(s32, s16, s32);
+void set_active_model(s32, s16, s32);
 s8 *setMem(s8 *, s8, s32);
 f32 randomScaled(f32);
 void buildRotationMatrix(Vec3 *, Matrix);
@@ -77,7 +77,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
   Effect *effect;
   u32 colorIndex;
   EffectColor *entry;
-  func_802D0B28(gObjectList, input->id, 1);
+  set_active_model(gObjectList, input->id, 1);
   pos.x = input->pos.x;
   pos.y = input->pos.y;
   pos.z = input->pos.z;

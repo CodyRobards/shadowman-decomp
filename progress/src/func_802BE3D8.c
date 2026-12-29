@@ -63,7 +63,7 @@ M2C_UNK func_802C2654();                            /* extern */
 M2C_UNK func_802C296C();                            /* extern */
 M2C_UNK place_player_at_actor();                            /* extern */
 M2C_UNK func_802CC1F0();                            /* extern */
-M2C_UNK func_802D0B28(s32, s8, M2C_UNK);            /* extern */
+M2C_UNK set_active_model(s32, s8, M2C_UNK);            /* extern */
 M2C_UNK func_802D2180(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2BAB1C;
 extern s32 loadedObject;
@@ -375,7 +375,7 @@ void func_802BE3D8(void) {
                 D_80044E8C = 0;
             }
             func_802D2180((M2C_UNK *)&gCamera);
-            func_802D0B28(gObjectList, gCamera.slot, 0);
+            set_active_model(gObjectList, gCamera.slot, 0);
             D_8006A5B8 = 0;
             {
                 s32 *p = (s32 *)&gActorSlots;
@@ -438,7 +438,7 @@ block_19:
                 func_802673F0((M2C_UNK *)&gCamera);
 
             }
-            func_802D0B28(gObjectList, gCamera.slot, 0);
+            set_active_model(gObjectList, gCamera.slot, 0);
             if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
                 temp_f3 = (f32) M2C_FIELD(&D_80052770, s32 *, 4);
                 sp30.step.x = (gCamera.position.x - sp20.x) / temp_f3;
@@ -565,7 +565,7 @@ block_19:
             gQueuedInput = D_8002D426;
         }
         if (D_80074BF4 & 2) {
-            func_802D0B28(gObjectList, gCamera.slot, 0);
+            set_active_model(gObjectList, gCamera.slot, 0);
             gCamera.position.x = (f32) (gCamera.position.x - M2C_FIELD(&gCameraOffset, f32 *, 0));
             gCamera.position.y = (f32) (gCamera.position.y - M2C_FIELD(&gCameraOffset, f32 *, 4));
             gCamera.position.z = (f32) (gCamera.position.z - M2C_FIELD(&gCameraOffset, f32 *, 8));

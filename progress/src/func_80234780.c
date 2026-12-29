@@ -3,7 +3,7 @@ void func_80234A0C(void *, void *, void *, void *);
 void func_8023A154(f32, f32, f32, void *, void *);
 extern s32 D_8002D2B4;
 extern char D_8005E910[];
-extern void *D_8005E9EC;
+extern void *gActiveObject;
 extern s32 gObjectList;
 typedef struct { f32 x, y, z; } V780;
 typedef struct { char pad0[0x24]; V780 pos; } O780;
@@ -27,9 +27,9 @@ void func_80234780(void) {
 
     obj = func_80233CD8(gObjectList, D_8002D2B4);
     s = 1.0f;
-    D_8005E9EC = obj;
+    gActiveObject = obj;
     gView->d.x = gView->pos.x - obj->pos.x;
-    D_8005E9EC = obj;
+    gActiveObject = obj;
     gView->d.y = gView->pos.y - obj->pos.y;
     gView->d.z = gView->pos.z - obj->pos.z;
     t = gView->unkD0 / gView->unkCC;

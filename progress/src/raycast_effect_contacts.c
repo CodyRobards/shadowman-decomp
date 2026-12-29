@@ -13,7 +13,7 @@ extern s32 gTraceMode;
 extern H73 gSweepState;
 extern u32 gEffectContactCount;
 extern E73 gEffectContacts[];
-s32 func_802D0B28();
+s32 set_active_model();
 void func_802401D0();
 
 static inline s32 nz73(s32 v) { return v != 0; }
@@ -38,7 +38,7 @@ void raycast_effect_contacts(A73 *arg0) {
         if (start.x == end.x && start.y == end.y && start.z == end.z) {
             end.y += *(f32 *)0x216304;
         }
-        if (func_802D0B28(gObjectList, D_8002D2B4, 0)) {
+        if (set_active_model(gObjectList, D_8002D2B4, 0)) {
             gTraceMode = flags;
             func_802401D0(&start, &end, gCurEffectClass->items[arg0->id].unk8);
             {

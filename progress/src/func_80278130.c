@@ -104,7 +104,7 @@ void func_8010E7D8();
 void func_8010CDA8();
 
 extern s32 D_800458F0;
-extern void *D_8005E9F0;
+extern void *gCurrentLevel;
 extern void *gBody;
 extern u16 D_800273F2;
 extern u16 D_800273F6;
@@ -156,7 +156,7 @@ void func_80278130(void)
         func_802D2180(gBody);
         return;
     }
-    if (*(u8 *)(*(u8 **)((u8 *)D_8005E9F0 + 0x14) + 0x3E) == 2) {
+    if (*(u8 *)(*(u8 **)((u8 *)gCurrentLevel + 0x14) + 0x3E) == 2) {
         if (flag_is_set(0x6F) != 0) {
             apply_actor_damage();
         }

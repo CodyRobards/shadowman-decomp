@@ -19,7 +19,7 @@ s32 flag_is_set();
 s32 func_80275578();
 s32 func_8029225C();
 s32 func_802D0850();
-s32 func_802D0B28();
+s32 set_active_model();
 s32 func_802D1F54();
 s32 func_802D2C6C();
 void func_802566A8();
@@ -112,7 +112,7 @@ void func_8025BF90(s32 arg0) {
         func_80259A2C();
         break;
     }
-    func_802D0B28(gObjectList, gLevels[arg0].unk4, 1);
+    set_active_model(gObjectList, gLevels[arg0].unk4, 1);
     D_8002D2B4 = gLevels[arg0].unk4;
     func_80109DBC();
     func_802D1F54();

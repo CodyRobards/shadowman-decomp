@@ -17,8 +17,8 @@ typedef struct {
     s32 unk78;
 } State418;
 
-extern Src418 *D_8005E9EC;
-extern s32 D_8005E9F0;
+extern Src418 *gActiveObject;
+extern s32 gCurrentLevel;
 extern Obj418 *gActiveModel;
 extern State418 gSweepState;
 extern s32 gTraceResult;
@@ -35,11 +35,11 @@ s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     Obj418 *obj;
     s32 tmp;
 
-    obj = D_8005E9EC->unk64;
-    tmp = D_8005E9EC->unk6C;
+    obj = gActiveObject->unk64;
+    tmp = gActiveObject->unk6C;
     state->unk78 = 0;
     gActiveModel = obj;
-    D_8005E9F0 = tmp;
+    gCurrentLevel = tmp;
     if (obj == 0) {
         goto fail;
     }

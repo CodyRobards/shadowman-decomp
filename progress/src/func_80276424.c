@@ -40,7 +40,7 @@ M2C_UNK func_80285B4C();                            /* extern */
 M2C_UNK func_8029EEBC(void *);                      /* extern */
 M2C_UNK func_802BA110();              /* extern */
 M2C_UNK func_802BB6C4(void *);
-s32 func_802D0B28(s32, s8, M2C_UNK);                /* extern */
+s32 set_active_model(s32, s8, M2C_UNK);                /* extern */
 typedef struct {
     char pad0[0x60];
     void (*update)(void);
@@ -177,7 +177,7 @@ void func_80276424(Obj *arg0) {
             s2[0x18] = (s32) a->mtx;
         }
         D_8007AFB6 = gActor->m3B;
-        if (func_802D0B28(gObjectList, a->m71, 2) == 0) {
+        if (set_active_model(gObjectList, a->m71, 2) == 0) {
             goto end;
         }
         if (gActiveModel == NULL) {

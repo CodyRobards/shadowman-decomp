@@ -23,7 +23,7 @@ typedef struct Node
   void *record;
 } Node;
 s32 func_80231D44(f32, f32, f32, void *);
-extern Hdr *D_8005E9F0;
+extern Hdr *gCurrentLevel;
 extern f32 D_8005E9E0;
 extern Node *D_8002E0A4;
 s32 func_8023204C(f32 arg0, f32 arg1, f32 arg2)
@@ -32,9 +32,9 @@ s32 func_8023204C(f32 arg0, f32 arg1, f32 arg2)
   s32 i;
   Node *n;
   Rec *r;
-  p = D_8005E9F0->list;
+  p = gCurrentLevel->list;
   i = 0;
-  if (i < D_8005E9F0->count)
+  if (i < gCurrentLevel->count)
   {
   do
   {
@@ -48,7 +48,7 @@ if (0) goto __repair_rows;
   next_p:
     p += 0x1C, i++;
   }
-  while (i < D_8005E9F0->count);
+  while (i < gCurrentLevel->count);
   }
 
   n = D_8002E0A4;

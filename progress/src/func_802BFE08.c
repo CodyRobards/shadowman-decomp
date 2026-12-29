@@ -93,7 +93,7 @@ void func_802BF468(s32);
 void func_802BF8EC(void);
 void func_802BFC3C(void);
 void func_802CC1F0(void);
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 
 void func_802BFE08(void)
 {
@@ -184,7 +184,7 @@ void func_802BFE08(void)
     gCameraMotion.m2 = -1;
     start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0, 2);
     func_8023CEE0(&gCamera, &gCameraMotion);
-    func_802D0B28(gObjectList, gCamera.room, 1);
+    set_active_model(gObjectList, gCamera.room, 1);
     func_802BDFA8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     func_802BE0A8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     if (gEffectState.m23 == 0) {

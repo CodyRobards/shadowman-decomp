@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x10]; s32 unk10; u8 pad14[8]; s16 unk1C; } Music;
 extern s32 gObjectList;
 extern s32 D_8005276C;
 extern Camera gCamera;
-extern Actor *D_8005E9EC;
+extern Actor *gActiveObject;
 extern Vec3 gMode0Camera;
 extern s32 D_8002D2B4;
 extern const Level gLevels[];
@@ -14,23 +14,23 @@ extern s32 gLevelId;
 extern Vec3 D_80074F70;
 extern s32 D_800305F8;
 extern u8 gCameraMotion[];
-extern Music *D_8005E9F0;
+extern Music *gCurrentLevel;
 extern s32 D_800312C0;
 extern s32 D_800698A0;
 extern s32 D_8006973C;
 void waitPiDmaDone(void);
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80237AA8(void);
 void func_80277800(s32 arg0) {
     waitPiDmaDone();
     D_8005276C = 1;
-    func_802D0B28(gObjectList, arg0, 1);
+    set_active_model(gObjectList, arg0, 1);
     gCamera.unk71 = arg0;
     D_8002D2B4 = arg0;
-    D_80074F70.x = gMode0Camera.x = gCamera.pos.x = D_8005E9EC->pos.x;
-    D_80074F70.y = gMode0Camera.y = gCamera.pos.y = D_8005E9EC->pos.y;
-    D_80074F70.z = gMode0Camera.z = gCamera.pos.z = D_8005E9EC->pos.z;
+    D_80074F70.x = gMode0Camera.x = gCamera.pos.x = gActiveObject->pos.x;
+    D_80074F70.y = gMode0Camera.y = gCamera.pos.y = gActiveObject->pos.y;
+    D_80074F70.z = gMode0Camera.z = gCamera.pos.z = gActiveObject->pos.z;
     D_800305F8 = 0;
     gCamera.rot.x = 0.0f;
     gCamera.rot.z = 0.0f;
@@ -42,9 +42,9 @@ void func_80277800(s32 arg0) {
         start_motion(&gCamera, gCameraMotion, 0, 10, 0, 2);
     }
     D_800312C0 = 100;
-    if (D_8005E9F0->unk10 != 0) {
-        D_800698A0 = D_8005E9F0->unk10;
-        D_8006973C = D_8005E9F0->unk1C;
+    if (gCurrentLevel->unk10 != 0) {
+        D_800698A0 = gCurrentLevel->unk10;
+        D_8006973C = gCurrentLevel->unk1C;
         func_80237AA8();
     }
 }

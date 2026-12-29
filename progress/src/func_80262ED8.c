@@ -1,5 +1,5 @@
 extern char D_80030C6C[];
-void func_802D0B28(void *, void *, s32);
+void set_active_model(void *, void *, s32);
 void update_camera_mode0(void *);
 void func_802630C8(void *);
 void func_8026304C(void *);
@@ -27,7 +27,7 @@ void func_80262ED8(void)
   f32 fv;
   s32 mode;
   static void *dummy[] = {&&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7};
-  func_802D0B28(gObjectList, D_8002D2B4, 0);
+  set_active_model(gObjectList, D_8002D2B4, 0);
   fv = *(f32 *)0x0020DD38;
   if (D_80030C74 != 0)
   {

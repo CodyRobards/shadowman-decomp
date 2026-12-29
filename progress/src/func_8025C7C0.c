@@ -5,7 +5,7 @@ s32 func_80237AA8(void *);
 s32 func_8023934C(s32);
 s32 func_80262ED8(void);
 s32 func_802D0850(s32 *);
-s32 func_802D0B28(s32, s8, s32);
+s32 set_active_model(s32, s8, s32);
 extern s32 D_20A068;
 extern s32 D_25D6EC;
 extern s8 D_8002C1BC;
@@ -13,7 +13,7 @@ extern s32 D_800305B0;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern s32 *D_80052778;
-extern void *D_8005E9F0;
+extern void *gCurrentLevel;
 extern s32 gObjectList;
 extern s32 *gView;
 extern s32 D_8006973C;
@@ -33,12 +33,12 @@ void func_8025C7C0(void) {
         func_80107D8C(0, -1, 1, 0x7F);
     }
     D_800305B0 = 0;
-    func_802D0B28(gObjectList, D_800755D9, 1);
-    temp_v1 = *(s32 *)((char *)D_8005E9F0 + 0x10);
+    set_active_model(gObjectList, D_800755D9, 1);
+    temp_v1 = *(s32 *)((char *)gCurrentLevel + 0x10);
     if (temp_v1 != 0) {
         D_800698A0 = temp_v1;
-        D_8006973C = *(s16 *)((char *)D_8005E9F0 + 0x1C);
-        func_80237AA8(D_8005E9F0);
+        D_8006973C = *(s16 *)((char *)gCurrentLevel + 0x1C);
+        func_80237AA8(gCurrentLevel);
     }
     if (D_80030E34 >= 3 && D_80030E3C < 4) {
         D_80030E34 = D_80030E3C;

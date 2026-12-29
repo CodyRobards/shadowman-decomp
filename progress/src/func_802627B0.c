@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80263B5C(f32 *, f32 *, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_802D0B28(s32, s16, M2C_UNK);           /* extern */
+M2C_UNK set_active_model(s32, s16, M2C_UNK);           /* extern */
 extern s32 gObjectList;
 
 s32 func_802627B0(void *arg0, M2C_UNK arg1) {
@@ -26,7 +26,7 @@ s32 func_802627B0(void *arg0, M2C_UNK arg1) {
     sp28[0] = (f32) M2C_FIELD(arg0, s32 *, 0x10);
     sp28[1] = (f32) M2C_FIELD(arg0, s32 *, 0x14);
     sp28[2] = 0;
-    func_802D0B28(gObjectList, M2C_FIELD(arg0, s16 *, 0x24), 1);
+    set_active_model(gObjectList, M2C_FIELD(arg0, s16 *, 0x24), 1);
     func_80263B5C(sp18, sp28, arg1, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C));
     return 1;
 }

@@ -7,8 +7,8 @@ extern s32 loadedObject;
 extern s16 D_8005E904;
 extern s32 D_8005E9B0[];
 extern s32 D_8005E9BC;
-extern void *D_8005E9EC;
-extern s32 D_8005E9F0;
+extern void *gActiveObject;
+extern s32 gCurrentLevel;
 extern void *gView;
 extern s32 D_8005E8F8[];
 extern s32 D_8005EA30[];
@@ -23,9 +23,9 @@ void func_80237884(void);
 void func_80232310(void *arg0) {
     void *temp_a0;
     if (D_8002C0F0 & 8) {
-        D_8005E9EC = arg0;
+        gActiveObject = arg0;
         temp_a0 = ((Arg0 *) arg0)->m64;
-        D_8005E9F0 = ((Arg0 *) arg0)->m6C;
+        gCurrentLevel = ((Arg0 *) arg0)->m6C;
         gActiveModel = temp_a0;
         loadedObject = ((Arg0 *) arg0)->m80;
         if (((TA0 *) temp_a0)->m3E == 2) {

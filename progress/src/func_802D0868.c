@@ -32,31 +32,31 @@ typedef struct
 } G;
 extern s32 D_8002D2B4;
 extern s32 D_8005E9D4;
-extern volatile s32 D_800458D0;
+extern volatile s32 gModelSlot;
 extern volatile s32 D_800458D4;
 extern G gCamera;
-extern E *D_8007BEF0;
+extern E *gModelEntries;
 s32 func_802D0868(void)
 {
   s32 i;
-  D_800458D4 = D_800458D0 ^ 1;
+  D_800458D4 = gModelSlot ^ 1;
   for (i = 0; i <= D_8005E9D4; i++)
   {
-    if ((D_8007BEF0[i].a != 0) && (D_8007BEF0[i].a->unk3E == 1))
+    if ((gModelEntries[i].a != 0) && (gModelEntries[i].a->unk3E == 1))
     {
-      s32 v = D_8007BEF0[i].unk1C;
-      (*(A *volatile *)&D_8007BEF0[i].a)->unk18 = 0;
-      D_8007BEF0[i].a->unk14 = 0;
-      D_8007BEF0[i].a->unk1C = 0;
-      D_8007BEF0[i].a->unk20 = 0;
-      D_8007BEF0[i].a->unk24 = 0;
-      D_8007BEF0[i].a->unk28 = 0;
-      D_8007BEF0[i].b->unk10 = 0;
-      D_8007BEF0[i].b->unk1C = 0;
+      s32 v = gModelEntries[i].unk1C;
+      (*(A *volatile *)&gModelEntries[i].a)->unk18 = 0;
+      gModelEntries[i].a->unk14 = 0;
+      gModelEntries[i].a->unk1C = 0;
+      gModelEntries[i].a->unk20 = 0;
+      gModelEntries[i].a->unk24 = 0;
+      gModelEntries[i].a->unk28 = 0;
+      gModelEntries[i].b->unk10 = 0;
+      gModelEntries[i].b->unk1C = 0;
       D_800458D4 = v;
-      D_8007BEF0[i].a->unk3E = 0;
-      D_8007BEF0[i].unk1C = -1;
-      D_800458D0 = D_800458D4;
+      gModelEntries[i].a->unk3E = 0;
+      gModelEntries[i].unk1C = -1;
+      gModelSlot = D_800458D4;
       return D_800458D4;
     }
   }
@@ -70,21 +70,21 @@ s32 func_802D0868(void)
           {
             for (i_arm = 0; i_arm <= D_8005E9D4; i_arm++)
             {
-              if (((D_8007BEF0[i_arm].a != 0) && ((-1) != D_8007BEF0[i_arm].unk1C)) && (gCamera.unk71 != i_arm))
+              if (((gModelEntries[i_arm].a != 0) && ((-1) != gModelEntries[i_arm].unk1C)) && (gCamera.unk71 != i_arm))
               {
-                s32 v = D_8007BEF0[i_arm].unk1C;
-                (*(A *volatile *)&D_8007BEF0[i_arm].a)->unk18 = 0;
-                D_8007BEF0[i_arm].a->unk14 = 0;
-                D_8007BEF0[i_arm].a->unk1C = 0;
-                D_8007BEF0[i_arm].a->unk20 = 0;
-                D_8007BEF0[i_arm].a->unk24 = 0;
-                D_8007BEF0[i_arm].a->unk28 = 0;
-                D_8007BEF0[i_arm].b->unk10 = 0;
-                D_8007BEF0[i_arm].b->unk1C = 0;
+                s32 v = gModelEntries[i_arm].unk1C;
+                (*(A *volatile *)&gModelEntries[i_arm].a)->unk18 = 0;
+                gModelEntries[i_arm].a->unk14 = 0;
+                gModelEntries[i_arm].a->unk1C = 0;
+                gModelEntries[i_arm].a->unk20 = 0;
+                gModelEntries[i_arm].a->unk24 = 0;
+                gModelEntries[i_arm].a->unk28 = 0;
+                gModelEntries[i_arm].b->unk10 = 0;
+                gModelEntries[i_arm].b->unk1C = 0;
                 D_800458D4 = v;
-                D_8007BEF0[i_arm].a->unk3E = 0;
-                D_8007BEF0[i_arm].unk1C = -1;
-                D_800458D0 = D_800458D4;
+                gModelEntries[i_arm].a->unk3E = 0;
+                gModelEntries[i_arm].unk1C = -1;
+                gModelSlot = D_800458D4;
                 return D_800458D4;
               }
             }
@@ -98,27 +98,27 @@ s32 func_802D0868(void)
   {
     for (i = 0; i <= D_8005E9D4; i++)
     {
-      if (((D_8007BEF0[i].a != 0) && (D_8007BEF0[i].unk1C != (-1))) && (D_8002D2B4 != i))
+      if (((gModelEntries[i].a != 0) && (gModelEntries[i].unk1C != (-1))) && (D_8002D2B4 != i))
       {
-        s32 v = D_8007BEF0[i].unk1C;
-        D_8007BEF0[i].a->unk18 = 0;
-        D_8007BEF0[i].a->unk14 = 0;
-        D_8007BEF0[i].a->unk1C = 0;
-        D_8007BEF0[i].a->unk20 = 0;
-        D_8007BEF0[i].a->unk24 = 0;
-        D_8007BEF0[i].a->unk28 = 0;
-        D_8007BEF0[i].b->unk10 = 0;
-        D_8007BEF0[i].b->unk1C = 0;
+        s32 v = gModelEntries[i].unk1C;
+        gModelEntries[i].a->unk18 = 0;
+        gModelEntries[i].a->unk14 = 0;
+        gModelEntries[i].a->unk1C = 0;
+        gModelEntries[i].a->unk20 = 0;
+        gModelEntries[i].a->unk24 = 0;
+        gModelEntries[i].a->unk28 = 0;
+        gModelEntries[i].b->unk10 = 0;
+        gModelEntries[i].b->unk1C = 0;
         D_800458D4 = v;
-        D_8007BEF0[i].a->unk3E = 0;
-        D_8007BEF0[i].unk1C = -1;
-        D_800458D0 = D_800458D4;
+        gModelEntries[i].a->unk3E = 0;
+        gModelEntries[i].unk1C = -1;
+        gModelSlot = D_800458D4;
         return D_800458D4;
       }
     }
 
   }
-  D_800458D0 = D_800458D4;
+  gModelSlot = D_800458D4;
   for (i = 0; i <= D_8005E9D4; i++)
   {
   }

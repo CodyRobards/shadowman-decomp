@@ -4,7 +4,7 @@ typedef struct { u8 pad0; u8 flags; u8 pad2[6]; u16 plane; Obj4F44 s; } Face4F44
 typedef struct { f32 a, b, c, d; } Plane4F44;
 typedef struct { u8 pad[0x14]; Face4F44 *faces; u8 pad18[4]; Plane4F44 *planes; } Model4F44;
 typedef struct { Model4F44 *model; void *obj; Face4F44 *face; } Hit4F44;
-extern void *D_8005E9EC;
+extern void *gActiveObject;
 extern Hit4F44 D_8005EA80[];
 extern s32 D_8006196C;
 extern Model4F44 *gActiveModel;
@@ -45,7 +45,7 @@ void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
             if (count >= 1000) break;
             hit->model = gActiveModel;
             hit->face = face;
-            hit->obj = D_8005E9EC;
+            hit->obj = gActiveObject;
             hit++;
             count++;
           }

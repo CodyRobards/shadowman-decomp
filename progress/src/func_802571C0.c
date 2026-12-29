@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_80257068(f32, f32, s32);                   /* extern */
 M2C_UNK func_80257138(void *, s32);                 /* extern */
-M2C_UNK func_802D0B28(s32, s32, M2C_UNK);            /* extern */
-extern s32 *D_8005E9F0;
+M2C_UNK set_active_model(s32, s32, M2C_UNK);            /* extern */
+extern s32 *gCurrentLevel;
 extern s32 gObjectList;
 
 void func_802571C0(void *arg0) {
@@ -25,13 +25,13 @@ void func_802571C0(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, void **, 8);
-    temp_s1 = D_8005E9F0;
+    temp_s1 = gCurrentLevel;
     __base_D_8005EA14 = &gObjectList;
-    func_802D0B28((*__base_D_8005EA14), M2C_FIELD(temp_s0, s8 *, 0x71), 1);
+    set_active_model((*__base_D_8005EA14), M2C_FIELD(temp_s0, s8 *, 0x71), 1);
     temp_v0 = func_80257068(M2C_FIELD(temp_s0, f32 *, 0x24), M2C_FIELD(temp_s0, f32 *, 0x28), M2C_FIELD(temp_s0, s32 *, 0x2C));
     if (temp_v0 >= 0) {
         func_80257138(arg0, temp_v0);
     }
-    func_802D0B28((*__base_D_8005EA14), *temp_s1, 1);
+    set_active_model((*__base_D_8005EA14), *temp_s1, 1);
 }
 

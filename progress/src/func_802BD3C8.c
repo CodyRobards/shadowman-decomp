@@ -13,7 +13,7 @@ extern s32 D_80030E3C;
 extern s32 D_8004567C;
 extern s32 D_80045678;
 extern Vec3_3C8 D_80045680;
-extern G_3C8 *D_8005E9F0;
+extern G_3C8 *gCurrentLevel;
 extern s32 D_8005EA0C;
 extern s32 gObjectList;
 extern s32 D_8006973C;
@@ -25,11 +25,11 @@ extern u8 D_2C1034[];
 void playSound(s32, void *, s32);
 void func_80237AA8(void *);
 void func_80266BA4(void *, s32, void *);
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 
 void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
 {
-    func_802D0B28(gObjectList, arg1, 1);
+    set_active_model(gObjectList, arg1, 1);
     D_8002D2B4 = arg1;
     playSound(0x1FB, &D_8007558C, 0);
     D_80030C74 = 5;
@@ -38,10 +38,10 @@ void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
     D_8007BDB8 = *arg0;
     D_8007558C.unk4D = arg1;
     D_80030E34 = D_80030E3C;
-    if (D_8005E9F0->unk10 != 0) {
-        D_800698A0 = D_8005E9F0->unk10;
-        D_8006973C = D_8005E9F0->unk1C;
-        func_80237AA8(D_8005E9F0);
+    if (gCurrentLevel->unk10 != 0) {
+        D_800698A0 = gCurrentLevel->unk10;
+        D_8006973C = gCurrentLevel->unk1C;
+        func_80237AA8(gCurrentLevel);
     }
     D_80074BFC = 1;
     D_80045678 = 0;

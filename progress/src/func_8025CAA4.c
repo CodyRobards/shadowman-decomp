@@ -9,7 +9,7 @@ void func_8026E26C(s32);
 u8 func_8025FEA0(s32);
 void func_8025BF90(s32);
 void func_8025C8FC(void);
-void func_802D0B28(s32, s8, s32);
+void set_active_model(s32, s8, s32);
 extern u8 D_20A0B0[];
 extern s8 gEffectState;
 extern s32 gLevelId;
@@ -17,8 +17,8 @@ extern S_5CAA4 D_80075F20;
 extern O_5CAA4 gCamera;
 extern T_5CAA4 gLevels[];
 extern s32 gObjectList;
-extern P_5CAA4 *D_8005E9F0;
-extern P_5CAA4 *D_8005E9EC;
+extern P_5CAA4 *gCurrentLevel;
+extern P_5CAA4 *gActiveObject;
 extern V_5CAA4 D_80074F70;
 
 void func_8025CAA4(void) {
@@ -76,8 +76,8 @@ void func_8025CAA4(void) {
         P_5CAA4 *p;
         u8 id = gLevels[gLevelId].id;
         gCamera.unk71 = id;
-        func_802D0B28(gObjectList, id, 1);
-        p = D_8005E9F0;
+        set_active_model(gObjectList, id, 1);
+        p = gCurrentLevel;
         gCamera.pos.x = p->pos.x;
         gCamera.pos.y = p->pos.y;
         gCamera.pos.z = p->pos.z;
@@ -85,10 +85,10 @@ void func_8025CAA4(void) {
         gCamera.vx = gCamera.vz = 0.0f;
     } else {
         gCamera.unk71 = D_80075F20.id;
-        func_802D0B28(gObjectList, D_80075F20.id, 1);
-        gCamera.pos.x = D_80075F20.x + D_8005E9EC->pos.x;
-        gCamera.pos.y = D_80075F20.y + D_8005E9EC->pos.y;
-        gCamera.pos.z = D_80075F20.z + D_8005E9EC->pos.z;
+        set_active_model(gObjectList, D_80075F20.id, 1);
+        gCamera.pos.x = D_80075F20.x + gActiveObject->pos.x;
+        gCamera.pos.y = D_80075F20.y + gActiveObject->pos.y;
+        gCamera.pos.z = D_80075F20.z + gActiveObject->pos.z;
         gCamera.vy = D_80075F20.vy;
         gCamera.vx = gCamera.vz = 0.0f;
     }

@@ -6,7 +6,7 @@ typedef struct { Vec3f pos; u8 pad0C[0xC]; Vec3f vel; u8 pad24[0x24]; void *f48;
 void func_80235F38(s32);
 f32 func_802401D0(Vec3f *, Vec3f *, f32);
 s32 func_80296F90(Obj *, s32);
-s32 func_802D0B28(s32, s32, s32);
+s32 set_active_model(s32, s32, s32);
 extern s32 D_8002D2B4;
 extern Vec3f D_80036B1C;
 extern s32 D_80036C90;
@@ -45,7 +45,7 @@ s32 func_802973F4(Obj *arg0, f32 arg1)
         to.x += arg0->vel.x * D_8007DB88.y;
         to.y += arg0->vel.y * D_8007DB88.y;
         to.z += arg0->vel.z * D_8007DB88.y;
-        if (func_802D0B28(gObjectList, D_8002D2B4, 0) == 0) {
+        if (set_active_model(gObjectList, D_8002D2B4, 0) == 0) {
             return;
         }
         gTraceMode = 1;

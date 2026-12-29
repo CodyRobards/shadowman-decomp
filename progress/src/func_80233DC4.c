@@ -1,5 +1,5 @@
 void *func_80233CD8(void *, s32);
-extern void *D_8005E9EC;
+extern void *gActiveObject;
 extern void *gObjectList;
 extern s32 gActiveModel;
 
@@ -18,7 +18,7 @@ void func_80233DC4(void) {
             v = *(s32 *)((s8 *)r + 0x64);
             node = *(s32 **)node;
             cond = *node;
-            D_8005E9EC = r;
+            gActiveObject = r;
             gActiveModel = v;
         } while (cond != 0);
     }

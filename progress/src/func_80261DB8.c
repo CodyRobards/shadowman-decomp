@@ -9,14 +9,14 @@ void *func_80233CD8(s32, s32);
 Obj61DB8 *spawn_object(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
 s32 func_8026D7D0(char *);
 s32 flag_is_set(s32);
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 void func_802D20C0(s32, Obj61DB8 *);
 extern Info61DB8 D_203A10[];
 extern Info61DB8 D_203A3C[];
 extern Row61DB8 gLevels[];
 extern char D_20DC7C[];
 extern char D_20DC88[];
-extern void *D_8005E9EC;
+extern void *gActiveObject;
 extern s32 gObjectList;
 extern Obj61DB8 *D_80072CB0;
 extern s8 D_80073330[];
@@ -52,9 +52,9 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
     if (arg1 == 0x171) {
         if (flag_is_set(0xA0)) return 0;
     }
-    D_8005E9EC = func_80233CD8(gObjectList, arg0->unk24);
-    if (D_8005E9EC == 0) return 0;
-    func_802D0B28(gObjectList, arg0->unk24, 1);
+    gActiveObject = func_80233CD8(gObjectList, arg0->unk24);
+    if (gActiveObject == 0) return 0;
+    set_active_model(gObjectList, arg0->unk24, 1);
     obj = spawn_object(pos, vel, arg1, arg0->unk18, arg0->unk1C, &D_203A10[arg1]);
     if (obj != 0) {
         if (obj->unk16 != 0x10) {

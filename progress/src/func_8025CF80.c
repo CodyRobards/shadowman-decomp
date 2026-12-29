@@ -21,7 +21,7 @@ void func_802534B0();
 void func_8025C2B0();
 void func_802610F4();
 void func_80274CD0(S_D_209890 *);
-void func_802D0B28();
+void set_active_model();
 extern S_D_209890 gLevels[];
 extern s32 D_8002D2B4;
 extern s32 gInputPressed;
@@ -72,7 +72,7 @@ void func_8025CF80(void)
   D_8007B000 = 0;
   D_800305BC = (D_800305BC + 1) % 10;
   D_80074BC8[D_800305BC] = gInputPressed;
- do { update_input_state(&D_80074BC8[D_800305BC]); func_802D0B28(gObjectList, D_8002D2B4, 0); func_80242BDC(); if (((D_800753E4 == 2) || (D_800753E4 == 5)) || (D_800753E4 == 4)) { func_80231DC8(gView->x, gView->y, gView->z); } else { count = gFrameTicks; if (count > 0) { step.x = (gCamera.pos.x - D_8007BDB8.x) / (f32)count; step.y = (gCamera.pos.y - D_8007BDB8.y) / (f32)count; step.z = (gCamera.pos.z - D_8007BDB8.z) / (f32)count; pos = D_8007BDB8; for (i = 0; i < gFrameTicks; i++) { pos.x += step.x; pos.y += step.y; pos.z += step.z; func_80231DC8(pos.x, pos.y, pos.z); } } else { func_80231DC8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z); } } func_802534B0(); if (gLevels[gLevelId].unk18 != 0) { func_80274CD0(gLevels); } func_8010A05C(); func_8025349C(); func_8023934C(D_80074BF0); flags = gContacts; if ((*((s32 *) (flags + 0x108))) != 0) { gCamera.pos.y += *((f32 *) 0x20A198); } func_802610F4(D_8002D2B4); } while (0);
+ do { update_input_state(&D_80074BC8[D_800305BC]); set_active_model(gObjectList, D_8002D2B4, 0); func_80242BDC(); if (((D_800753E4 == 2) || (D_800753E4 == 5)) || (D_800753E4 == 4)) { func_80231DC8(gView->x, gView->y, gView->z); } else { count = gFrameTicks; if (count > 0) { step.x = (gCamera.pos.x - D_8007BDB8.x) / (f32)count; step.y = (gCamera.pos.y - D_8007BDB8.y) / (f32)count; step.z = (gCamera.pos.z - D_8007BDB8.z) / (f32)count; pos = D_8007BDB8; for (i = 0; i < gFrameTicks; i++) { pos.x += step.x; pos.y += step.y; pos.z += step.z; func_80231DC8(pos.x, pos.y, pos.z); } } else { func_80231DC8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z); } } func_802534B0(); if (gLevels[gLevelId].unk18 != 0) { func_80274CD0(gLevels); } func_8010A05C(); func_8025349C(); func_8023934C(D_80074BF0); flags = gContacts; if ((*((s32 *) (flags + 0x108))) != 0) { gCamera.pos.y += *((f32 *) 0x20A198); } func_802610F4(D_8002D2B4); } while (0);
   func_8010BB8C();
   if ((*((s32 *) (flags + 0x108))) != 0)
   {

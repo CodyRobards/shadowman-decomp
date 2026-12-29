@@ -20,7 +20,7 @@ s32 func_8022B588(s32);
 void func_8022B090(void);
 s32 func_80245684(A43B08 *);
 void transformVector(f32, f32, f32, void *, void *);
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 void func_80263020(void *, void *, void *);
 void func_80245614(A43B08 *);
 
@@ -46,7 +46,7 @@ s32 func_80243B08(A43B08 *arg0) {
             D_80070798.z += c->unk58.z;
             D_800753E4 = 3;
             D_8002D2B4 = c->unk71;
-            func_802D0B28(gObjectList, D_8002D2B4, 1);
+            set_active_model(gObjectList, D_8002D2B4, 1);
             func_80263020(D_800751C8, c->unk24, &D_80070798);
             arg0->state = 2;
         } else {

@@ -34,13 +34,13 @@ extern s32 D_8002D2B4;
 extern s32 D_800305A0;
 extern GfxL *D_8005387C;
 extern s32 D_8005E6F0;
-extern LvlL *D_8005E9F0;
+extern LvlL *gCurrentLevel;
 extern s32 gObjectList;
 extern u8 *gView;
 extern CamL D_80075610;
 extern u8 D_8007DB98;
 extern f32 D_20E1D4;
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 unsigned int func_80232908(void *);
 s32 func_80222860(void *, void *);
 void *func_8021D4C0(void);
@@ -56,9 +56,9 @@ void func_802688E8(void)
   void *m;
   if ((D_800305A0 != 0) && (D_8007DB98 == 0))
   {
-    func_802D0B28(gObjectList, D_8002D2B4, 0);
+    set_active_model(gObjectList, D_8002D2B4, 0);
     D_8005E6F0 = func_80232908(gView);
-    if ((D_8005E9F0->bits[D_8005E6F0 >> 3] >> (D_8005E6F0 & 7)) & 1)
+    if ((gCurrentLevel->bits[D_8005E6F0 >> 3] >> (D_8005E6F0 & 7)) & 1)
     {
       if (func_80222860(gView + 0x3C, mf))
       {

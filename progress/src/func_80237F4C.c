@@ -25,8 +25,8 @@ typedef struct { u8 pad0[8]; Room *rooms; u8 padC[0x14]; s16 numRooms; } Level;
 typedef struct { Shade *shade; s32 color; } SavedShade;
 u8 *allocBuffer(s32);
 void func_8021E3BC(void *);
-s32 func_802D0B28(s32, s32, s32);
-extern Level *D_8005E9F0;
+s32 set_active_model(s32, s32, s32);
+extern Level *gCurrentLevel;
 extern Shade *D_8005E9F8;
 extern s32 gObjectList;
 extern Vec D_8005EA30;
@@ -43,10 +43,10 @@ void func_80237F4C(Spot *spot)
     f32 t, r, dot, slope, scale, inner, inv;
     s32 count;
 
-    if (!func_802D0B28(gObjectList, D_800755D9, 0)) return;
+    if (!set_active_model(gObjectList, D_800755D9, 0)) return;
     buf = allocBuffer(gActiveModel->numVerts);
     if (buf == NULL) return;
-    room = D_8005E9F0->rooms;
+    room = gCurrentLevel->rooms;
     slope = (spot->outer - spot->inner) / spot->range;
     r = spot->range;
     scale = spot->intensity * 255.0f;
@@ -58,7 +58,7 @@ void func_80237F4C(Spot *spot)
     pos.x = spot->pos.x - D_8005EA30.x;
     pos.y = spot->pos.y - D_8005EA30.y;
     pos.z = spot->pos.z - D_8005EA30.z;
-    count = D_8005E9F0->numRooms;
+    count = gCurrentLevel->numRooms;
     while (count--) {
         Group *g = &gActiveModel->groups[room->group];
         Corner *c = &gActiveModel->corners[g->firstCorner];

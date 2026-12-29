@@ -14,8 +14,8 @@ void func_80240A80(s32);
 void func_802412CC(void);
 void func_80241838(s32, s32, f32, S_401D0 *);
 void func_80241A24(S_401D0 *);
-extern R_401D0 *D_8005E9EC;
-extern s32 D_8005E9F0;
+extern R_401D0 *gActiveObject;
+extern s32 gCurrentLevel;
 extern T_401D0 *gActiveModel;
 extern S_401D0 gSweepState;
 extern S_401D0 D_8006A5C0;
@@ -26,8 +26,8 @@ extern f32 D_8006A6DC;
 
 f32 func_802401D0(s32 arg0, s32 arg1, f32 arg2) {
     D_8006A5B8++;
-    gActiveModel = D_8005E9EC->unk_64;
-    D_8005E9F0 = D_8005E9EC->unk_6C;
+    gActiveModel = gActiveObject->unk_64;
+    gCurrentLevel = gActiveObject->unk_6C;
     if (gActiveModel == NULL || gActiveModel->unk_3E != 2) {
         gTraceResult = 0;
         return 0.0f;

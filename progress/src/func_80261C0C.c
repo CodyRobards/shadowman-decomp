@@ -3,7 +3,7 @@ void *alloc_object();
 void func_8023C43C();
 s32 func_80261408();
 s32 find_object_spawn_arg();
-s32 func_802D0B28();
+s32 set_active_model();
 extern char D_229320[];
 extern s32 D_8005EA0C;
 extern s32 gObjectList;
@@ -14,7 +14,7 @@ typedef struct { u8 pad0[0xC]; f32 a, b; u8 pad14[0x10]; f32 x, y, z; u8 pad30[0
 s32 func_80261C0C(A *arg0, s32 arg1) {
     B *s0;
     s0 = alloc_object();
-    func_802D0B28(gObjectList, arg0->h24, 1);
+    set_active_model(gObjectList, arg0->h24, 1);
     s0->b71 = *((u8 *)arg0 + 0x25);
     s0->h7C = arg0->h1E;
     s0->x = arg0->x;

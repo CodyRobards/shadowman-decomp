@@ -8,7 +8,7 @@ s32 func_80237428();
 extern s32 D_8002D2B4;
 extern V3 D_8002DFD8[];
 extern char D_8002E008[];
-extern void *D_8005E9F0;
+extern void *gCurrentLevel;
 extern s32 D_80069738;
 extern s32 D_800698A0;
 
@@ -47,7 +47,7 @@ void func_80259F34(Actor *arg0) {
         k = *(f32 *)0x20391C;
         do {
             rec = data->recs[i];
-            if (obj->f71 == D_8002D2B4 && D_800698A0 == *(s32 *)((u8 *)D_8005E9F0 + 0x10)) {
+            if (obj->f71 == D_8002D2B4 && D_800698A0 == *(s32 *)((u8 *)gCurrentLevel + 0x10)) {
                 if (rec == NULL || rec->owner != arg0) {
                     idx = func_80237428();
                     if (idx != -1) {

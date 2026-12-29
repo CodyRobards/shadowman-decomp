@@ -1,6 +1,6 @@
 typedef struct { s16 type; s16 id; f32 x0, x1, y0, y1, z0, z1; } Zone;
 typedef struct { s32 current; u8 p0[8]; Zone *zones; s32 unk10; u8 p1[8]; s16 unk1C; u8 p2[4]; s16 count; } Level;
-extern Level *D_8005E9F0;
+extern Level *gCurrentLevel;
 extern s32 D_8002C0F0;
 extern s32 D_8002D290[];
 extern s32 D_8002D2B4;
@@ -16,16 +16,16 @@ void func_80220F7C(f32, f32, f32, char *);
 s32 func_80231D44(f32, f32, f32, f32 *);
 void func_80234780(void);
 void func_80237AA8(void);
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 void func_802D10F0(s32);
 
 void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
     char buf[0x28];
-    Zone *z = D_8005E9F0->zones;
+    Zone *z = gCurrentLevel->zones;
     s32 i;
 
     i = 0;
-    while (i < D_8005E9F0->count) {
+    while (i < gCurrentLevel->count) {
         if (D_8002C0F0 & 0x200) {
             if ((z->type >= 0 && z->type < 4) || z->type == 6 || z->type == 5) {
                 sprintf(buf, D_2022CC, D_8002D290[z->type]);
@@ -35,13 +35,13 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
         if (func_80231D44(arg0, arg1, arg2, &z->x0)) {
             switch (z->type) {
             case 0:
-                if (D_8005E9F0->current != z->id) {
-                    func_802D0B28(gObjectList, z->id, 1);
+                if (gCurrentLevel->current != z->id) {
+                    set_active_model(gObjectList, z->id, 1);
                     D_8002D2B4 = z->id;
                     func_80234780();
-                    if (D_8005E9F0->unk10 != 0) {
-                        D_800698A0 = D_8005E9F0->unk10;
-                        D_8006973C = D_8005E9F0->unk1C;
+                    if (gCurrentLevel->unk10 != 0) {
+                        D_800698A0 = gCurrentLevel->unk10;
+                        D_8006973C = gCurrentLevel->unk1C;
                         func_80237AA8();
                     }
                     return;

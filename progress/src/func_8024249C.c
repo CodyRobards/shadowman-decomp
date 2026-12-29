@@ -17,7 +17,7 @@ extern f32 D_002027D0;
 extern GfxW *D_8005387C;
 extern GfxW *D_80056998;
 extern GfxW *D_800569A4;
-extern s32 D_8005E9F0;
+extern s32 gCurrentLevel;
 extern f32 *gView;
 extern u8 D_8006A99C[];
 extern s32 D_8006A9A0;
@@ -29,7 +29,7 @@ extern u8 D_8007DB98;
 #define GFX(p, a, b) { GfxW *_g = (p)++; _g->w0 = (a); _g->w1 = (b); }
 
 void func_8024249C(void) {
-    if (D_8005E9F0 == 0) {
+    if (gCurrentLevel == 0) {
         return;
     }
     if (D_80075F50 & 2) {

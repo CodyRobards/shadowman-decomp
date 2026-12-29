@@ -20,7 +20,7 @@ extern s32 D_8002D4B4;
 extern s32 D_8002D2B4;
 extern s32 gObjectListHeads;
 extern char D_80052770[];
-extern void *D_8005E9F0;
+extern void *gCurrentLevel;
 extern s32 D_80069738;
 extern void *D_800698A0;
 
@@ -149,7 +149,7 @@ state3:
     case 3:
     case 4:
         var_s0 = M2C_FIELD(temp_s1, void **, 0x10);
-        if ((M2C_FIELD(temp_s0, s8 *, 0x71) == D_8002D2B4) && (D_800698A0 == M2C_FIELD(D_8005E9F0, s32 *, 0x10)) && ((var_s0 == NULL) || (M2C_FIELD(var_s0, s32 *, 0x2C) != arg0))) {
+        if ((M2C_FIELD(temp_s0, s8 *, 0x71) == D_8002D2B4) && (D_800698A0 == M2C_FIELD(gCurrentLevel, s32 *, 0x10)) && ((var_s0 == NULL) || (M2C_FIELD(var_s0, s32 *, 0x2C) != arg0))) {
             temp_v0 = func_80237428();
             if (temp_v0 != -1) {
                 temp_fv0_2 = *(f32 *)0x203820;

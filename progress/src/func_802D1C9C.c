@@ -13,7 +13,7 @@ void func_8022FE7C(s32);
 void func_8023040C(s32);
 void func_80230A3C();
 void request_actor_scene(s32, s32, s32);
-void func_802D0B28(s32, s8, s32);
+void set_active_model(s32, s8, s32);
 void func_802D1F00(void);
 extern s8 D_8002C1BC;
 extern SC2A0 D_8002C2A0;
@@ -47,7 +47,7 @@ s32 func_802D1C9C(void) {
     D_80075510->unk16 = 2;
     D_80052778 = D_8007BF48.unk0;
     D_800753E4 = D_8007BF48.unk4;
-    func_802D0B28(gObjectList, D_800755C0.unk19, 1);
+    set_active_model(gObjectList, D_800755C0.unk19, 1);
     src = (SBF58 *)&D_8007BF58;
     D_80074F70[0] = src->unk1E8[0];
     D_80074F70[1] = src->unk1E8[1];

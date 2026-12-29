@@ -127,7 +127,7 @@ typedef struct {
     Obj *m4;
 } Pair;
 
-extern Game *D_8005E9F0;
+extern Game *gCurrentLevel;
 extern s32 D_800458F0;
 extern Obj *gBody;
 extern Player *gActor;
@@ -197,7 +197,7 @@ void func_80282AB0(void) {
     Ctl *q;
 
     setMem(&buf, 0, 0xC);
-    if (D_8005E9F0->m14->m3E != 2) {
+    if (gCurrentLevel->m14->m3E != 2) {
         return;
     }
     func_8010B5DC();

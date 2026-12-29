@@ -8,7 +8,7 @@ s32 func_802BDF08(f32, f32, f32, void *, f32);
 extern Node802BE0A8 *D_8002E0A4;
 extern f32 D_8005E6E8;
 extern s32 D_8005E9D8;
-extern Hdr802BE0A8 *D_8005E9F0;
+extern Hdr802BE0A8 *gCurrentLevel;
 extern s32 D_8005E9F4;
 extern Pos802BE0A8 gCamera;
 
@@ -20,8 +20,8 @@ void func_802BE0A8(void) {
 
     D_8005E9F4 = 0;
     D_8005E9D8 = 0;
-    count = D_8005E9F0->count;
-    rec = D_8005E9F0->recs;
+    count = gCurrentLevel->count;
+    rec = gCurrentLevel->recs;
     i = 0;
     if (count > 0) {
         f32 off = *(f32 *)0x218168;

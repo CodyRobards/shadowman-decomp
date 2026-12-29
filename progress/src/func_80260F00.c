@@ -1,9 +1,9 @@
 typedef struct { s16 type; s16 id; f32 box[6]; } E80260F00;
 typedef struct { u8 pad0[0xC]; E80260F00 *entries; u8 pad10[0x12]; s16 count; } H80260F00;
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 s32 func_80231D44(f32, f32, f32, f32 *);
 s32 func_80231C20(f32 *, s32);
-extern H80260F00 *D_8005E9F0;
+extern H80260F00 *gCurrentLevel;
 extern s32 gObjectList;
 extern s32 D_8002D2B4;
 extern f32 *gView;
@@ -16,10 +16,10 @@ void func_80260F00(void) {
     E80260F00 *e;
     f32 box[6];
 
-    func_802D0B28(gObjectList, D_8002D2B4, n);
+    set_active_model(gObjectList, D_8002D2B4, n);
     i = n;
-    e = D_8005E9F0->entries;
-    while (i < D_8005E9F0->count) {
+    e = gCurrentLevel->entries;
+    while (i < gCurrentLevel->count) {
         if (e->type == 5) {
             if (func_80231D44(gView[0], gView[1], gView[2], e->box) != 0) {
                 found = 0;

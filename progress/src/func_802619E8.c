@@ -2,7 +2,7 @@
 
 void *spawn_object();
 s32 activate_shape_entities();
-s32 func_802D0B28();
+s32 set_active_model();
 extern char D_203A10[];
 extern s32 gObjectList;
 
@@ -38,7 +38,7 @@ s32 func_802619E8(void *arg0, s32 arg1) {
             sp28[1] = var_fv0;
         } while (temp_fv0f <= var_fv0);
     }
-    func_802D0B28(gObjectList, ((__repair_record_arg0*)arg0)->field_24, 1);
+    set_active_model(gObjectList, ((__repair_record_arg0*)arg0)->field_24, 1);
     temp_v0 = spawn_object(sp18, sp28, arg1, ((__repair_record_arg0*)arg0)->field_18, ((__repair_record_arg0*)arg0)->field_1C, (arg1 * 0x2C) + D_203A10);
     if (temp_v0 != NULL) {
         activate_shape_entities((*(s32 *)((char *)(temp_v0) + 8)));

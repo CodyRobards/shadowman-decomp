@@ -16,7 +16,7 @@ s32 playSound();
 s32 func_80237428();
 s32 func_8026E4CC();
 extern s32 D_8002D2B4;
-extern void *D_8005E9F0;
+extern void *gCurrentLevel;
 extern s32 D_80069738;
 extern s32 D_800698A0;
 
@@ -39,7 +39,7 @@ void func_802498A0(void *arg0) {
             playSound(-1, temp_s0 + 0x24, 0);
         }
         temp_s1 = (*(void ***)((s8 *)temp_s0 + 0x6C));
-        if (((*(s8 *)((s8 *)temp_s0 + 0x71)) == D_8002D2B4) && (D_800698A0 == (*(s32 *)((s8 *)D_8005E9F0 + 0x10)))) {
+        if (((*(s8 *)((s8 *)temp_s0 + 0x71)) == D_8002D2B4) && (D_800698A0 == (*(s32 *)((s8 *)gCurrentLevel + 0x10)))) {
             var_v1 = *temp_s1;
             if ((var_v1 == NULL) || ((*(s32 *)((s8 *)var_v1 + 0x2C)) != arg0)) {
                 temp_v0 = func_80237428();

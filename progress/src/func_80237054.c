@@ -72,7 +72,7 @@ typedef struct
   u8 padC[0x14];
   s16 groupCount;
 } LitMap;
-extern LitMap *D_8005E9F0;
+extern LitMap *gCurrentLevel;
 extern LitColor *D_8005E9F8;
 extern Vec3f D_8005EA30;
 extern LitWorld *gActiveModel;
@@ -121,8 +121,8 @@ void func_80237054(Light *light)
   pos.x -= D_8005EA30.x;
   pos.y -= D_8005EA30.y;
   pos.z -= D_8005EA30.z;
-  grp = D_8005E9F0->groups;
-  for (i = 0; i < D_8005E9F0->groupCount; i++, grp++)
+  grp = gCurrentLevel->groups;
+  for (i = 0; i < gCurrentLevel->groupCount; i++, grp++)
   {
     f32 rad;
     d.x = grp->x - pos.x;

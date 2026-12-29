@@ -37,7 +37,7 @@ typedef struct {
 } S8005E9F0;
 
 extern s32 D_8002D2B4;
-extern S8005E9F0 *D_8005E9F0;
+extern S8005E9F0 *gCurrentLevel;
 extern s32 D_80069738;
 extern Part80249744 *D_800698A0;
 s32 func_80237428();
@@ -54,7 +54,7 @@ void func_80249744(Arg80249744 *arg0) {
         obj = arg0->obj;
         slot = obj->slot;
         if (obj->unk71 == D_8002D2B4) {
-            if (D_800698A0 == D_8005E9F0->unk10) {
+            if (D_800698A0 == gCurrentLevel->unk10) {
                 p = *slot;
                 if (p == NULL || p->owner != arg0) {
                     idx = func_80237428();

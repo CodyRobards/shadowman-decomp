@@ -6,7 +6,7 @@ void create_task(s32, void *, s32, void *, s32);
 void func_80242ED8(void);
 s32 func_8026D7D0(void *);
 s32 func_8029EB04(void *, f32);
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 extern u8 D_20DD14[];
 extern u8 D_253024[];
 extern s32 D_8002D490;
@@ -21,7 +21,7 @@ s32 func_80262844(O2844 *obj, s32 msg) {
     s32 res;
     M2844 *ev;
 
-    func_802D0B28(gObjectList, obj->f24, 1);
+    set_active_model(gObjectList, obj->f24, 1);
     found = 0;
     cb = 0;
     pos.x = obj->f4;

@@ -13,7 +13,7 @@ extern s32 gObjectList;
 extern T8026EA40 gLevels[];
 extern O8026EA40 gCamera;
 extern U8026EA40 D_8005EA0C;
-extern P8026EA40 *D_8005E9F0;
+extern P8026EA40 *gCurrentLevel;
 extern s32 D_8002D2B4;
 extern u8 gCameraMotion[];
 extern s32 D_80030C74;
@@ -24,7 +24,7 @@ void func_80275FB8(void);
 void func_8025C2B0(void);
 void waitPiDmaDone(void);
 void func_80107D8C(s32, s32, s32, s32);
-void func_802D0B28(s32, s32, s32);
+void set_active_model(s32, s32, s32);
 void func_802D2B40(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
@@ -49,15 +49,15 @@ void func_8026EA40(void) {
         waitPiDmaDone();
         func_80107D8C(0x28, -1, 1, 0x7F);
         D_8005276C = 1;
-        func_802D0B28(gObjectList, gLevels[gLevelId].unk4, 1);
+        set_active_model(gObjectList, gLevels[gLevelId].unk4, 1);
         {
             s32 value;
             gCamera.unk71 = D_8005EA0C.b[3];
             value = *(s32 *)(void *)&D_8005EA0C;
-            gCamera.x = D_8005E9F0->x;
-            gCamera.y = D_8005E9F0->y;
-            gCamera.z = D_8005E9F0->z;
-            gCamera.unk1C = D_8005E9F0->w;
+            gCamera.x = gCurrentLevel->x;
+            gCamera.y = gCurrentLevel->y;
+            gCamera.z = gCurrentLevel->z;
+            gCamera.unk1C = gCurrentLevel->w;
             D_8002D2B4 = value;
             gCamera.unk18 = 0;
         }

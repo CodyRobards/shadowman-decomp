@@ -3,7 +3,7 @@ typedef struct { s16 x, y, z; u8 type; u8 arg; u8 tex; u8 pad; } R8026E;
 typedef struct { u8 b0, b1, b2, b3; } U8026E;
 T8026E *func_80233CD8(s32, s32);
 s32 find_level_spawn_arg(f32 *);
-extern U8026E *D_8005E9F0;
+extern U8026E *gCurrentLevel;
 extern s32 gObjectList;
 extern s32 gLevelId;
 extern u16 D_80075F80;
@@ -14,7 +14,7 @@ void func_8026E4E8(f32 *pos, s32 arg1) {
 
     if (find_level_spawn_arg(pos) == -1) {
         u16 old = D_80075F80++;
-        u8 tex = D_8005E9F0->b3;
+        u8 tex = gCurrentLevel->b3;
         s32 idx = (s16)old;
         T8026E *t = func_80233CD8(gObjectList, tex);
 
