@@ -1,5 +1,5 @@
 extern float D_8005E9B0;
-s32 func_80225E2C();
+s32 collect_region_faces();
 s32 func_80232D34();
 extern s32 D_8002D2B0;
 extern s32 D_8005E9BC;
@@ -28,7 +28,7 @@ void func_80232664(s32 arg0_in) {
         if (bit != 0) {
             temp_s0 = *(s32 *)((s8 *)gCurrentLevel + 8) + (arg0_in * 0x28);
             func_80232D34(temp_s0 + 0xC, arg0_in);
-            func_80225E2C(temp_s0, 0);
+            collect_region_faces(temp_s0, 0);
         }
     } else {
         rec = (s16 *)((s8 *)*(s32 *)((s8 *)gCurrentLevel + 4) + (arg0 * 0x22));

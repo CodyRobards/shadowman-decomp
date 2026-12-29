@@ -70,7 +70,7 @@ static inline void updateFace80225(Face80225 *face, s32 index)
     D_80059200[face->material] = index;
 }
 
-void func_80225E2C(Region80225 *region, u8 checkClip)
+void collect_region_faces(Region80225 *region, u8 checkClip)
 {
     Model80225 *model;
     View80225 *view;

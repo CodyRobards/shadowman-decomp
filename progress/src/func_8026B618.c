@@ -2,7 +2,7 @@ typedef struct { char pad0[8]; f32 unk8; char padC[8]; s32 unk14; s32 unk18; f32
 typedef struct { char pad0[0x30]; s32 unk30[2]; s32 unk38[2]; s32 unk40[2]; s8 unk48[4]; f32 unk4C[2]; f32 unk54[2]; s32 unk5C[2]; s32 unk64[2]; } S8007DB78;
 extern E200E6C *gEffectSets[];
 extern S8007DB78 gEffectState;
-extern int func_8026B72C(int a);
+extern int get_effect_index(int a);
 
 void func_8026B618(s32 arg0, s8 arg1)
 {
@@ -11,7 +11,7 @@ void func_8026B618(s32 arg0, s8 arg1)
     if (gEffectState.unk30[arg0] != -1) {
         gEffectState.unk40[arg0] = 0;
         gEffectState.unk48[arg0] = arg1;
-        e = &gEffectSets[gEffectState.unk30[arg0]][func_8026B72C(arg0)];
+        e = &gEffectSets[gEffectState.unk30[arg0]][get_effect_index(arg0)];
         if (e->unk32 == 1) {
             gEffectState.unk4C[arg0] = e->unk8;
         } else {

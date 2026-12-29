@@ -1,5 +1,5 @@
 extern float D_8005E9B0;
-s32 func_80225E2C();
+s32 collect_region_faces();
 s32 func_80232D34();
 s32 func_802327B4();
 void func_80232664();
@@ -33,9 +33,9 @@ void func_80232414(s32 arg0_in, s32 arg1) {
             if (result != -1) {
                 func_80232D34(temp_s0 + 0xC);
                 if (result) {
-                    func_80225E2C(temp_s0, 1);
+                    collect_region_faces(temp_s0, 1);
                 } else {
-                    func_80225E2C(temp_s0, 0);
+                    collect_region_faces(temp_s0, 0);
                 }
             }
         }

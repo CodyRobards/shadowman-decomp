@@ -4,7 +4,7 @@ extern E200E6C *gEffectSets[];
 extern S8007DB78 gEffectState;
 void func_8026B618(s32, s32);
 void func_8026B718(s32, s32);
-s32 func_8026B72C(s32);
+s32 get_effect_index(s32);
 s32 func_8026B744(s32);
 
 void func_8026AF1C(s32 arg0) {
@@ -48,7 +48,7 @@ v = v | 0x80000000;
         if ((u8)v >= e->unk0) {
             if (e->unk30 != 1 && e->unk31 != 1) {
                 if (func_8026B744(arg0) == -1) {
-                    func_8026B618(arg0, func_8026B72C(arg0));
+                    func_8026B618(arg0, get_effect_index(arg0));
                 } else {
                     func_8026B618(arg0, gEffectState.unk4A[arg0]);
                 }
