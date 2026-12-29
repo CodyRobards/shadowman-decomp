@@ -12,8 +12,14 @@ extern s32 gFrameTicks;
 extern s32 gUnderwater;
 f32 fabsf(f32);
 void setMem(Vec3 *, s32, s32);
-/* The ROM symbol sqrtf is this game's two-float atan2-style helper, not a scalar sqrt. */
+/* The ROM symbol sqrtf is this game's two-float atan2-style helper, not a scalar
+ * sqrt; on PC the port supplies it under the standard atan2f name. */
+#ifdef PORT
+f32 atan2f(f32, f32);
+#define sqrtf atan2f
+#else
 f32 sqrtf(f32, f32);
+#endif
 
 /**
  * Updates one aim entry of an aim state each frame. In release mode (mode 0) it

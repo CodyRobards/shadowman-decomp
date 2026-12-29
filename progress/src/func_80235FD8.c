@@ -4,7 +4,7 @@ typedef struct { u8 pad0; u8 flags; u8 pad2[6]; u16 plane; } Poly5FD8;
 typedef struct { u8 pad0[0x1C]; Plane5FD8 *planes; u8 pad20[0x1C]; u16 flags; } Inst5FD8;
 typedef struct { u8 pad0[0x24]; V5FD8 pos; u8 pad30[4]; f32 m[4][4]; } Obj5FD8;
 typedef struct { Inst5FD8 *inst; Obj5FD8 *obj; Poly5FD8 *poly; } Ent5FD8;
-s32 func_8023A048();
+s32 transform_point_to_local();
 s32 func_80241070(Poly5FD8 *, V5FD8 *, f32);
 extern f32 D_8005EA50;
 extern u16 D_8005EA5C;
@@ -37,8 +37,8 @@ s32 func_80235FD8(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
         if (last != obj) {
             last = obj;
             if (gActiveModel->flags & 2) {
-                func_8023A048(start, &a, obj->m);
-                func_8023A048(end, &b, obj->m);
+                transform_point_to_local(start, &a, obj->m);
+                transform_point_to_local(end, &b, obj->m);
             } else {
                 a.x = start->x - obj->pos.x;
                 a.y = start->y - obj->pos.y;

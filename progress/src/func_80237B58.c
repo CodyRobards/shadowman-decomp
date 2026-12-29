@@ -23,7 +23,7 @@ typedef struct { u8 pad00[0x24]; Vec pos; u8 pad30[4]; Mtx43 m; Model *model; } 
 u8 *allocBuffer(s32);
 void freeBuffer(void *);
 void transform_vec3(Vec *, Vec *, Mtx43 *);
-void func_8023A048(Vec *, Vec *, Mtx43 *);
+void transform_point_to_local(Vec *, Vec *, Mtx43 *);
 
 void func_80237B58(Instance *obj, Spot *spot)
 {
@@ -60,7 +60,7 @@ void func_80237B58(Instance *obj, Spot *spot)
     transform_vec3(&dir, &dir, &obj->m);
     inv = 1.0f / r;
     pos = spot->pos;
-    func_8023A048(&pos, &pos, &obj->m);
+    transform_point_to_local(&pos, &pos, &obj->m);
     n = model->numVerts;
     v = model->verts;
         while (--n != -1) {
