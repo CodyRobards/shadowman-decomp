@@ -1,4 +1,4 @@
-extern s32 D_80036944;
+extern s32 gNodes;
 extern s32 D_8003694C;
 inline static int inline_fn(s32 arg0, s32 arg1)
 {
@@ -13,7 +13,7 @@ s32 func_802922C0(s32 arg0)
   void *temp_v1;
   void *var_a2;
   var_a0 = arg0;
-  temp_v1 = inline_fn(var_a0, D_80036944);
+  temp_v1 = inline_fn(var_a0, gNodes);
   var_a1 = *((s32 *) (((char *) temp_v1) + 0x24));
   var_t0 = 0;
   if (var_a1 != (-1))

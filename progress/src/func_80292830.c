@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80036944;
+extern s32 gNodes;
 
 s32 func_80292830(s32 arg0, s32 arg1) {
 s32 __repair_operand;
@@ -23,7 +23,7 @@ s32 __repair_operand;
 
     var_a3 = 0;
     var_a2 = 0;
-    __repair_operand = D_80036944;
+    __repair_operand = gNodes;
     var_v1 = (arg0 * 0x34) + __repair_operand;
 loop_1:
     if (M2C_FIELD(var_v1, s32 *, 0x24) == arg1) {

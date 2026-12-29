@@ -13,7 +13,7 @@ typedef struct
   u8 pad[0x24];
 } NearObj;
 f32 trace_collision(void *, NVec *, f32);
-extern NearObj *D_80036944;
+extern NearObj *gNodes;
 extern u8 gCameraPos[];
 s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
 {
@@ -40,9 +40,9 @@ s16 func_8010D28C(NVec *pos, s16 *list, s16 count)
     {
       i--;
       p = (s16 *) ((i * 2) + ((s32) list));
-      cur.x = D_80036944[*p].x;
-      cur.y = D_80036944[*p].y;
-      cur.z = D_80036944[*p].z;
+      cur.x = gNodes[*p].x;
+      cur.y = gNodes[*p].y;
+      cur.z = gNodes[*p].z;
       if (__builtin_fabs(src.y - cur.y) < (300.0))
       {
         dx = src.x - cur.x;

@@ -24,7 +24,7 @@ typedef struct
   u8 pad[0x78];
   s32 hit;
 } Col918;
-extern Ent918 *D_80036944;
+extern Ent918 *gNodes;
 extern Obj918 *gBody;
 extern Obj918 gCamera;
 extern Col918 gSweepState;
@@ -57,9 +57,9 @@ void func_802918A0(void)
         player[0] = gBody->x;
         player[1] = gBody->y;
         player[2] = gBody->z;
-        target[0] = D_80036944[id].x;
-        target[1] = D_80036944[id].y + yOff;
-        target[2] = D_80036944[id].z;
+        target[0] = gNodes[id].x;
+        target[1] = gNodes[id].y + yOff;
+        target[2] = gNodes[id].z;
         dist = __builtin_fabsf(player[0] - target[0]) + __builtin_fabsf(player[2] - target[2]);
         if (dist < best)
         {
@@ -72,9 +72,9 @@ void func_802918A0(void)
             if (1)
             {
             }
-            target[0] = D_80036944[id].x;
-            target[1] = D_80036944[id].y + yOff;
-            target[2] = D_80036944[id].z;
+            target[0] = gNodes[id].x;
+            target[1] = gNodes[id].y + yOff;
+            target[2] = gNodes[id].z;
             traceLineOfSight(player, target, radius, 3);
  do { if (gSweepState.hit == 1) { best = dist; gActor->best = id; } } while (0);
           }

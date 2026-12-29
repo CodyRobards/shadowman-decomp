@@ -273,3 +273,11 @@ typedef struct {
     u8 pad0[0x14];
     f32 delta;
 } EffectClock;
+
+/* Node-selection codes: the second word of a gMoveScript step tells
+ * run_actor_move_step which entry of the actor's 4-wide node table to use.
+ * A value below 4 is used directly; these four are resolved at run time. */
+#define NODE_SEL_NEAREST  0x60  /* the node nearest the camera */
+#define NODE_SEL_FURTHEST 0x61  /* the node furthest from the camera */
+#define NODE_SEL_RANDOM   0x62  /* a random entry of the first three */
+#define NODE_SEL_GROUP    0x63  /* the node group picked last */

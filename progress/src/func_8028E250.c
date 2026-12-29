@@ -10,7 +10,7 @@ typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[8]; f32 unk28; } A_8E250;
 void func_8027003C(void *);
 void func_8027006C(void);
 void func_802776D8(s32);
-extern R_8E250 *D_80036944;
+extern R_8E250 *gNodes;
 extern A_8E250 *gBody;
 extern S_8E250 *gActor;
 
@@ -34,9 +34,9 @@ void func_8028E250(void *arg0)
     gActor->unkC0 = gBody->unk1C;
     if (list != NULL) {
         gActor->node = *list;
-        gActor->pos[0] = D_80036944[gActor->node].x;
-        gActor->pos[1] = D_80036944[gActor->node].y;
-        gActor->pos[2] = D_80036944[gActor->node].z;
+        gActor->pos[0] = gNodes[gActor->node].x;
+        gActor->pos[1] = gNodes[gActor->node].y;
+        gActor->pos[2] = gNodes[gActor->node].z;
         gActor->flags &= ~0x40;
         func_802776D8(1);
         gActor->unkC4 = *(f32 *)0x21551C;

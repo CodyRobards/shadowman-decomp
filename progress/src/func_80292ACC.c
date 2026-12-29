@@ -18,7 +18,7 @@ typedef struct
 extern Ctx D_80036920;
 extern s32 *D_80036934;
 extern s32 *D_80036940;
-extern Entry *D_80036944;
+extern Entry *gNodes;
 extern s32 D_80036948;
 extern s32 D_80036950;
 
@@ -27,13 +27,13 @@ static inline s32 isOpen(s32 to, s32 from)
   u32 i;
   s32 id;
   s32 t;
-  for (i = 0; (id = D_80036944[from].linked[i]) != -1; i++)
+  for (i = 0; (id = gNodes[from].linked[i]) != -1; i++)
   {
     if (i >= 4)
       return 0;
     if (id == to)
     {
-      t = D_80036944[from].flags & (1 << i);
+      t = gNodes[from].flags & (1 << i);
       return t == 0;
     }
   }
@@ -58,9 +58,9 @@ s32 func_80292ACC(s32 arg0, s32 arg1)
   s32 c;
   if (isOpen(arg0, arg1) == 1)
   {
-    dx = D_80036944[arg0].x - D_80036944[arg1].x;
-    dy = D_80036944[arg0].y - D_80036944[arg1].y;
-    dz = D_80036944[arg0].z - D_80036944[arg1].z;
+    dx = gNodes[arg0].x - gNodes[arg1].x;
+    dy = gNodes[arg0].y - gNodes[arg1].y;
+    dz = gNodes[arg0].z - gNodes[arg1].z;
     d = (dx * dx + dy * dy + dz * dz) * *(f32 *)0x2157FC;
     lim = *(f32 *)0x215800;
     if (!(lim <= d))

@@ -56,7 +56,7 @@ typedef struct {
 
 extern Obj *gActor;
 extern Cam *gBody;
-extern Node *D_80036944;
+extern Node *gNodes;
 extern S_D_80075568_Layout gCamera;
 extern s32 D_8007B0F8;
 extern f32 D_8007B0F0;
@@ -210,9 +210,9 @@ void func_80279A60(void) {
     case 0:
         if (p->m9A == 0) {
             p->m9A = 1;
-            node[0] = D_80036944[p->node].x;
-            node[1] = D_80036944[p->node].y;
-            node[2] = D_80036944[p->node].z;
+            node[0] = gNodes[p->node].x;
+            node[1] = gNodes[p->node].y;
+            node[2] = gNodes[p->node].z;
             p->vC8 = (node[0] - gBody->x24) * *(f32 *)0x21443C;
             p->vCC = (node[1] - gBody->y28) * *(f32 *)0x21443C;
             p->vD0 = (node[2] - gBody->z2C) * *(f32 *)0x21443C;
@@ -227,7 +227,7 @@ void func_80279A60(void) {
         c->x24 += gActor->vC8;
         c->y28 += gActor->vCC;
         c->z2C += gActor->vD0;
-        t = D_80036944;
+        t = gNodes;
         n = (Node *)(gActor->node * sizeof(Node) + (s32)t);
         dx = n->x - c->x24;
         dy = n->y - c->y28;

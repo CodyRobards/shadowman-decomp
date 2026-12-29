@@ -13,7 +13,7 @@ typedef struct
   s32 ids[4];
 } Ent_925D8;
 extern Hdr_925D8 D_80036920;
-extern Ent_925D8 *D_80036944;
+extern Ent_925D8 *gNodes;
 extern u8 D_002157EC[];
 s32 func_80104C50(s32 *, s32);
 u32 func_80104EC4(void *, s32, u32, s32);
@@ -43,16 +43,16 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
       return 0;
     }
     D_80036920.unk10 = D_80036920.count;
-    D_80036944 = (Ent_925D8 *) memBlockAllocZeroed(D_80036920.count * 0x34, 2, 0);
-    if (func_80104EC4(D_80036944, 0x34, D_80036920.count, file) != D_80036920.count)
+    gNodes = (Ent_925D8 *) memBlockAllocZeroed(D_80036920.count * 0x34, 2, 0);
+    if (func_80104EC4(gNodes, 0x34, D_80036920.count, file) != D_80036920.count)
     {
       do
       {
         func_80104DE0(file);
       }
       while (0);
-      memBlockFree((s32) D_80036944);
-      D_80036944 = NULL;
+      memBlockFree((s32) gNodes);
+      gNodes = NULL;
       return 0;
     }
     func_80104DE0(file);
@@ -60,7 +60,7 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
         u32 i_1;
         for (i_1 = 0; i_1 < D_80036920.count; i_1++)
         {
-          e = &D_80036944[i_1];
+          e = &gNodes[i_1];
           do
           {
             swapped = 0;
@@ -94,9 +94,9 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
     {
       for (j = 0; j < 4; j++)
       {
-        if (D_80036944[i].ids[j] != (-1))
+        if (gNodes[i].ids[j] != (-1))
         {
-          func_80292830(D_80036944[i].ids[j], i);
+          func_80292830(gNodes[i].ids[j], i);
         }
       }
 

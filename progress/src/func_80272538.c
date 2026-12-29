@@ -1,6 +1,6 @@
 f32 distance_within_radius(f32, f32, s32, s32, f32, f32, f32);
 s32 func_8029224C(void);
-extern s32 D_80036944;
+extern s32 gNodes;
 extern void *gBody;
 
 s32 func_80272538(s32 arg0) {
@@ -10,7 +10,7 @@ s32 func_80272538(s32 arg0) {
     u32 idx = (u8)arg0;
     u32 offset;
     func_8029224C();
-    op = D_80036944;
+    op = gNodes;
     offset = idx * 0x34;
     t = (s8 *)(offset + op);
     state = *(base = &gBody);

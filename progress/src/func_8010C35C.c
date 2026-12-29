@@ -8,7 +8,7 @@ typedef struct {
 void func_8010B470(f32);
 s32 func_8010C170(void *, s32);
 s16 func_8010C8C8(Vec3 *, f32);
-extern Node *D_80036944;
+extern Node *gNodes;
 extern Actor *gBody;
 extern Vec3 gCameraPos;
 extern s16 D_8007B0A2;
@@ -32,7 +32,7 @@ s32 func_8010C35C(Walker *r) {
     if (r->cur == r->goal) {
         return 1;
     }
-    node = (Node *)(r->next * sizeof(Node) + (s32)D_80036944);
+    node = (Node *)(r->next * sizeof(Node) + (s32)gNodes);
     dx = node->pos.x - gBody->pos.x;
     dy = node->pos.y - gBody->pos.y;
     dz = node->pos.z - gBody->pos.z;

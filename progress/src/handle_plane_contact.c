@@ -17,7 +17,7 @@ extern D6A510_t gSweepState;
 extern f32 D_80036B1C;
 typedef struct { f32 f[4]; } Vec4;
 
-void func_802A85F4(void *arg0, s32 arg1, void *arg2)
+void handle_plane_contact(void *arg0, s32 arg1, void *arg2)
 {
   Vec3 sp18;
   Vec3 sp28;

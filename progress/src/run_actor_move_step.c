@@ -20,32 +20,32 @@ typedef struct {
 } State;
 
 extern State *gActor;
-extern u16 D_80036270[][3];
+extern u16 gMoveScript[][3];
 extern s32 jtbl_2153C0[];
-extern Node *D_80036944;
+extern Node *gNodes;
 extern Obj *gBody;
 extern u16 D_8007B240;
-extern u8 D_8007B242;
+extern u8 gNodeGroup;
 extern u16 D_8007B244;
 extern s32 randomNext(void);
 extern void func_8028CD34(void);
 extern s32 func_8028D200(f32);
 extern s32 play_actor_anim(s32, s32);
 
-void func_8028C94C(void) {
+void run_actor_move_step(void) {
     u16 temp_v0_2;
     u16 temp_v1;
     s32 temp_a1;
     s16 n;
 
-    temp_v0_2 = D_80036270[gActor->unk9A][0];
+    temp_v0_2 = gMoveScript[gActor->unk9A][0];
     gActor->unk9E = temp_v0_2;
     if ((s16) temp_v0_2 == -1) {
         gActor->unk9A = 0;
-        gActor->unk9E = D_80036270[0][0];
+        gActor->unk9E = gMoveScript[0][0];
     }
-    gActor->unkA0 = D_80036270[gActor->unk9A][1];
-    gActor->unkA2 = D_80036270[gActor->unk9A][2];
+    gActor->unkA0 = gMoveScript[gActor->unk9A][1];
+    gActor->unkA2 = gMoveScript[gActor->unk9A][2];
     temp_a1 = gActor->unk9E;
     gActor->unk9A = gActor->unk9A + 1;
     if ((u32) temp_a1 >= 6U) {
@@ -77,9 +77,9 @@ void func_8028C94C(void) {
             *(volatile u16 *)&state->unk96 = *(volatile u16 *)&state->unkA0;
             n = *indices;
         }
-        gActor->pos.x = D_80036944[n].pos.x;
-        gActor->pos.y = D_80036944[n].pos.y;
-        gActor->pos.z = D_80036944[n].pos.z;
+        gActor->pos.x = gNodes[n].pos.x;
+        gActor->pos.y = gNodes[n].pos.y;
+        gActor->pos.z = gNodes[n].pos.z;
         if (gActor->unkA0 != D_8007B240) {
             break;
         }
@@ -105,7 +105,7 @@ void func_8028C94C(void) {
             gActor->unkA0 = 0x63;
         }
         if (gActor->unkA0 == 0x63) {
-            gActor->unkA0 = D_8007B242;
+            gActor->unkA0 = gNodeGroup;
         }
         if (gActor->unkA0 == 0x62) {
             gActor->unkA0 = randomNext() % 3;
@@ -125,11 +125,11 @@ void func_8028C94C(void) {
         }
         gActor->pos.x = gBody->pos.x;
         gActor->pos.z = gBody->pos.z;
-        gActor->pos.y = D_80036944[n].pos.y;
+        gActor->pos.y = gNodes[n].pos.y;
         {
-            u8 selected = D_8007B242;
+            u8 selected = gNodeGroup;
             if (gActor->unkA0 == selected &&
-                gActor->unk94 == D_8007B242 &&
+                gActor->unk94 == gNodeGroup &&
                 (u8)func_8028D200(*(f32 *)0x2153DC) == 1) {
                 gActor->unk9E = -1;
             } else {

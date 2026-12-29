@@ -34,7 +34,7 @@ typedef struct
 void func_80273FB8(void);
 s16 func_802761B0(s32, f32);
 void func_802776D8(s32);
-extern E277528 *D_80036944;
+extern E277528 *gNodes;
 extern s32 *D_8003694C;
 extern s32 gBody;
 extern S277528 *gActor;
@@ -50,9 +50,9 @@ void func_80277528(s32 arg0)
     {
       gActor->unk24 = idx;
     }
-    gActor->unk70 = D_80036944[idx].unk4;
-    gActor->unk74 = D_80036944[idx].unk8;
-    gActor->unk78 = D_80036944[idx].unkC;
+    gActor->unk70 = gNodes[idx].unk4;
+    gActor->unk74 = gNodes[idx].unk8;
+    gActor->unk78 = gNodes[idx].unkC;
     gActor->unk16 = idx;
     gActor->unk1A = idx;
     if ((gActor->unkC == 0) && (D_8003694C[idx] == (-1)))

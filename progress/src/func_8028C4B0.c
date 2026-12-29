@@ -43,7 +43,7 @@ s32 screen_fade_active(void);
 s32 func_8023B094(G8028C4B0 *);
 s32 flag_is_set(s32);
 void apply_actor_damage(void);
-void func_8028C94C(void);
+void run_actor_move_step(void);
 void set_actor_state(s32);
 void func_8028C79C(void);
 void func_80274A90(s32, void *, s32);
@@ -89,7 +89,7 @@ void func_8028C4B0(void) {
         playSound(0x12, (s32)gBody + 0x24, 0, r / 127);
     }
     if (gActor->m9E == -1) {
-        func_8028C94C();
+        run_actor_move_step();
     }
     if ((s16)gWeaponInfo[gActor->m40].m4 / 2 >= gActor->m5A) {
         gActor->mC0 = 1.0f;

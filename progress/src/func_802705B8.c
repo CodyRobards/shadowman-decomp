@@ -33,7 +33,7 @@ typedef struct { u8 pad[0x18]; s16 unk18; u8 pad1A[0x1A]; } WeaponInfo;
 extern Brain *gActor;
 extern Actor *gBody;
 extern Actor gCamera;
-extern Node *D_80036944;
+extern Node *gNodes;
 extern s32 *D_8003694C;
 extern s32 D_800311FC;
 extern s32 gLevelId;
@@ -61,9 +61,9 @@ s32 func_8026EFD4(void);
 static inline void setDest(s16 node) {
     s32 index = node;
     func_8029224C();
-    gActor->dest.x = D_80036944[index].pos.x;
-    gActor->dest.y = D_80036944[index].pos.y;
-    gActor->dest.z = D_80036944[index].pos.z;
+    gActor->dest.x = gNodes[index].pos.x;
+    gActor->dest.y = gNodes[index].pos.y;
+    gActor->dest.z = gNodes[index].pos.z;
 }
 
 void func_802705B8(s32 arg0) {

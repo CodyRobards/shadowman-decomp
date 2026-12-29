@@ -8,7 +8,7 @@ extern QueueConfig D_80036920;
 extern u32 D_8003692C;
 extern s32 D_80036934;
 extern s32 D_80036940;
-extern s32 D_80036944;
+extern s32 gNodes;
 extern s32 D_80036948;
 extern s32 D_80036950;
 s32 func_8029297C(unsigned int arg0, s32 arg1)
@@ -21,7 +21,7 @@ s32 func_8029297C(unsigned int arg0, s32 arg1)
   s32 bin;
   s32 count;
   void *p0;
-  void *p1; dist = (((((*((f32 *) (((char *) (D_80036944 + (arg0 * 0x34))) + 4))) - (*((f32 *) (((char *) ((arg1 * 0x34) + D_80036944)) + 4)))) * ((*((f32 *) (((char *) (D_80036944 + (arg0 * 0x34))) + 4))) - (*((f32 *) (((char *) ((arg1 * 0x34) + D_80036944)) + 4))))) + (((*((f32 *) (((char *) (D_80036944 + (arg0 * 0x34))) + 8))) - (*((f32 *) (((char *) ((arg1 * 0x34) + D_80036944)) + 8)))) * ((*((f32 *) (((char *) (D_80036944 + (arg0 * 0x34))) + 8))) - (*((f32 *) (((char *) ((arg1 * 0x34) + D_80036944)) + 8)))))) + (((*((f32 *) (((char *) (D_80036944 + (arg0 * 0x34))) + 0xC))) - (*((f32 *) (((char *) ((arg1 * 0x34) + D_80036944)) + 0xC)))) * ((*((f32 *) (((char *) (D_80036944 + (arg0 * 0x34))) + 0xC))) - (*((f32 *) (((char *) ((arg1 * 0x34) + D_80036944)) + 0xC)))))) * (*((f32 *) 0x2157F4)); limit = *((f32 *) 0x2157F8);
+  void *p1; dist = (((((*((f32 *) (((char *) (gNodes + (arg0 * 0x34))) + 4))) - (*((f32 *) (((char *) ((arg1 * 0x34) + gNodes)) + 4)))) * ((*((f32 *) (((char *) (gNodes + (arg0 * 0x34))) + 4))) - (*((f32 *) (((char *) ((arg1 * 0x34) + gNodes)) + 4))))) + (((*((f32 *) (((char *) (gNodes + (arg0 * 0x34))) + 8))) - (*((f32 *) (((char *) ((arg1 * 0x34) + gNodes)) + 8)))) * ((*((f32 *) (((char *) (gNodes + (arg0 * 0x34))) + 8))) - (*((f32 *) (((char *) ((arg1 * 0x34) + gNodes)) + 8)))))) + (((*((f32 *) (((char *) (gNodes + (arg0 * 0x34))) + 0xC))) - (*((f32 *) (((char *) ((arg1 * 0x34) + gNodes)) + 0xC)))) * ((*((f32 *) (((char *) (gNodes + (arg0 * 0x34))) + 0xC))) - (*((f32 *) (((char *) ((arg1 * 0x34) + gNodes)) + 0xC)))))) * (*((f32 *) 0x2157F4)); limit = *((f32 *) 0x2157F8);
   if (!(limit <= dist))
   {
     bin = (s32) dist;
