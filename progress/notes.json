@@ -12192,15 +12192,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:a0e5435887fb6a18967ef630070f93827d338522c7957ac9b117b75d59e08d1f"
  },
  {
-  "function": "func_80245898",
-  "text": "Compiled after fixing the m2c placeholder (f64 split replaced with f32 subtraction, and D_80030C58 / D_80030C5C typed as pointer arrays). Score 4365 (84.5%), not matched. Differences are mostly control flow: target uses `bc1tl` and `beql`/`bnez` (likely `if (cond) goto` with the branch sense inverted), and the first list loop in the draft iterates node->next incorrectly. Next step: rewrite the four list searches as explicit `for (node = head; node; node = node->next)` loops with the same field offsets (+8 item, +0 next) and check the 0x202948/0x20294C/0x202958/0x20295C/0x202960 float constants. Also temp_fv0 is used uninitialised in the 0x2000/0x20000 loop; declare it as a plain local.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795543968.92831,
-  "score_before": 4365,
-  "score_after": 4365,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
- },
- {
   "function": "format_convert",
   "text": "No compiling draft was available: generation failed to infer the jr jump table at +0x14 (target table at 0x801026B8). Compiled empty source (no function) and a void stub; stub scored 28105 with only 2/283 instructions. Prior historical work reported best 13462 but current candidate was blank and could not be recovered. Next step: obtain jump-table data/context for the jr dispatch and reconstruct the switch before tuning.",
   "by": "codex-gpt-6-luna-low-1",
@@ -64237,14 +64228,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:07742f3f8fc42ab1255400d7f0a85dc00d62b5fedcd2b634596cd28c6c4bcfd7"
  },
  {
-  "function": "func_80245898",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not compile it myself. Saved best is 4365 (84.5%). Remaining differences are control flow: bc1tl and beql/bnez branch senses, and the first list loop. The candidate declares D_8002D490, D_8002E0A0 and the other globals, which must be declared before it compiles. Next step: check the branch senses of the four list-search blocks against the assembly, then fix the fabs comparisons.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795873606.3011515,
-  "score_before": 3645,
-  "score_after": 3645
- },
- {
   "function": "func_80267600",
   "text": "Not matched. Best measured score 5701 (79.0%), revision c0e218c91ecf5605f4b7: the m2c draft with its M2C defines removed, types changed to s32, and absolute literal reads kept (*(f32 *)0x20DF30 etc.). Stack frame in the candidate is off: the target has addiu $a2,$sp,0x10 and $a3,$sp,0x20 where the candidate has 0x20/0x30, and the target stores the zero floats via mtc1/swc1 while the candidate uses sw $zero to 0x20/0x24/0x28. Next step: shift the sp locals down by 0x10 (sp10..sp18 region) so the frame base lines up, then recompile; also the 0x80060000 pointer and the D_80075568 field accesses should become a named struct to get the $v0 base right.",
   "by": "claude-haiku-low-3",
@@ -73614,15 +73597,6 @@
   "score_before": 21690,
   "score_after": 21690,
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:3f4449268aefea5509fb79316728f463d2f96c142ff9c3bcb18825129f3b739c"
- },
- {
-  "function": "func_80245898",
-  "text": "Releasing early: this 283-instruction function needs a full control-flow rebuild, and my one compile was a stub I wrote by mistake (score 27575, 12 of 283 insns), so the current revision is worse than saved_best (1485). I am not able to get it closer in this session at this effort level. Handoff: restore saved_best (1485), then fix the first D_8002D494 list loop's branch sense (bc1tl vs beql) before touching registers. Declare D_8002D490 and D_8002E0A0 (both undeclared in the older drafts).\nsingle stub rewrite (abandoned)\nscore 27575, 12 of 283 instructions, no match",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795959499.5944421,
-  "score_before": 2775,
-  "score_after": 2775,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
  },
  {
   "function": "func_802CA45C",
@@ -85414,15 +85388,6 @@
   "created_at": 1796197974.5367951,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_80245898",
-  "text": "Restored saved_best revision 20b77c06e5bc615da1a7 and performed controlled compile. First register mismatch at threshold load was fixed by loading each address-based threshold directly in its loop; score returned to 1485 (same as historical best, not an improvement over verified baseline). Remaining 26 diff rows center on indexed scan loop: target initializes $a3=0, reloads D_8005E9D4 at label 0x9d8, uses bltz target 0xaf4 with delay move t1=a3, then increments a3 at loop tail; candidate uses a C for-loop counter and differs in branch sense/placement and loop backedges. Target assembly lines 79-130 inspected. Avoid repeating address-threshold experiment; next try model outer loop as do/while with a3 accumulator and reload bound as shown.\nDirect threshold load restored current score to 1485; no improvement over current best.\nCandidate uses local threshold variables and corrected first-block register pattern. Remaining mismatch is indexed D_80030C58 scan control flow and D_8005E9D4 reload.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796198047.5413868,
-  "score_before": 1485,
-  "score_after": 1485,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
  },
  {
   "function": "func_802B33D8",
@@ -103958,15 +103923,6 @@
   "score_after": 4909
  },
  {
-  "function": "func_80245898",
-  "text": "Not matched. Candidate revision 6e5197cbacafda699778 is a stub (85 of 283 insns, score 21545); saved_best 1260 is better, so restore it with get_candidate(base=\"saved_best\") before continuing. Structure from target: four list searches over D_8002D494 (tol f32 @0x202948, returns 4), D_8002D498 (tol @0x20294C, returns 5), a loop over D_80030C58[0..D_8005E9D4] with f64 limit @0x202950 and a squared-distance best pick (sets var a3, returns 1), D_80030C5C list (tol @0x202958, returns 2), D_8002D490 list (tol @0x20295C, returns 3), D_8002E0A0 list (tol @0x202960, returns 1). Each list match compares node->+8 position fields at arg0+0x20/0x24/0x28 with fabsf < tol; the 0x20/0x24/0x28 offsets read the 0x24/0x28/0x2C fields of the position in the later lists. Next step: restore saved_best, then write the D_80030C58 loop with explicit f64 comparisons and check the candidate's first mismatch at the D_8002D494 block (lui/lw order and beql delay slots).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432932.6401498,
-  "score_before": 29365,
-  "score_after": 21545,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
- },
- {
   "function": "init_fx",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim is not left held. The saved best (9980) draft has undeclared externs, a switch whose jump table is not in the project, and a float literal pool (0x1021A0..0x1021B8, 0x102198) whose values are unknown. Next step: import the jump table bytes for this unit, fix the declarations (extern s32 for the D_ symbols, plain s32 s1), then match the first half through the arg0[0x14] zeroing before adding the k-loop.",
   "by": "claude-haiku-low-38",
@@ -106356,15 +106312,6 @@
   "score_before": 7824,
   "score_after": 1936,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
- },
- {
-  "function": "func_80245898",
-  "text": "Verified 1260 \u2192 805 with the D_80030C5C lookup indexed by the signed word at arg0+0x2C. Preserve f0d0b2acaee7f1a8dfc7. Tool reported the claim no longer held after saving the improvement. Next step: make the outer iterator point at table entries and load each entry's sentinel before inner iteration. In ROM the two lw at offsets 0x16c/0x170 load the sentinel, then its link. The backedge jumps to 0x170 after processing a node, and the outer backedge jumps to 0x16c. The current while starts directly from *var_t0, puts the link load at the bottom, and branches to the wrong block.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796533139.2792258,
-  "score_before": 1260,
-  "score_after": 805,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
  },
  {
   "function": "func_802841B4",
@@ -109404,15 +109351,6 @@
   "created_at": 1796620880.6992674,
   "score_before": 2765,
   "score_after": 2765
- },
- {
-  "function": "func_80245898",
-  "text": "Restored saved_best (f0d0b2acaee7f1a8dfc7, score 805) and compiled once: still 805, no gain from the local pass. Diff: target has `move $a3,$zero` and `j` into the loop tail at +0x170; candidate uses `bnez $v0` and `lui D_8005E9D4` instead, so the D_80030C58 list-search loop is structured differently from the ROM. Next step: restructure that loop as a for-loop with var_a3 = NULL initialized before it, and check that its exit branch targets the D_8005E9D4 compare block.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796620885.1523995,
-  "score_before": 805,
-  "score_after": 805,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
  },
  {
   "function": "update_actor_beam",
@@ -122190,15 +122128,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
  },
  {
-  "function": "func_80245898",
-  "text": "Best 120 (rev 8b3ec38a86ec9215c007). Only remaining diff: outer-loop tail scheduling around D_8005E9D4 (volatile s32). Target: beql NULL-check delay slot holds `lui $v0,%hi(D_8005E9D4)`; tail is lw; addiu $t1,1; slt; beqz; delay addiu $t0,4. Tried (all worse): pre-increment in condition `while (D_8005E9D4 >= ++var_t1)` (220, extra nop, beqz offset off by 1); non-volatile extern (375, gcc hoists the loaded value out of the loop); post-increment `while (var_t1++ < D_8005E9D4)` (580, bnez+move). Baseline spelling `var_t1 += 1; var_t0 += 1; while (D_8005E9D4 >= var_t1);` keeps addiu in the delay slot and lui at tail. Next step: try spelling where the global load is the FIRST evaluated operand but the increment is a separate statement after, e.g. `s32 lim = D_8005E9D4; var_t0 += 1; while (lim >= ++var_t1);` or reorder via a for-loop condition `var_t1 <= D_8005E9D4; var_t1++`.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796878037.230856,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
- },
- {
   "function": "update_elevator",
   "text": "Best 120 (rev f0de0b6a5a13d4ef12c4, compiles clean). Case-2 sequence otherwise matches. Only diff: target defers D_80075558 address computation (`lui %hi` after add.s of heightState nextHeight, `lw %lo` after both swc1 heightState stores); candidate hoists lui+lw before the stores. Same C statement order (`heightState->height = heightState->nextHeight += delta; D_80075558->height += delta;`). Next step: try splitting heightState into two statements (`heightState->nextHeight += delta; heightState->height = heightState->nextHeight;`) or computing the scene pointer via a local (`Scene80259 *scene = D_80075558;`) after the heightState stores to push the lui later.",
   "by": "opencode-glm-5.3-flash-low-1",
@@ -122906,15 +122835,6 @@
   "score_before": 2660,
   "score_after": 1095,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:3c93e43fcd40725ba922eeee47db5ff7ccbd992858bfb5f79ba9961d9b010c5f"
- },
- {
-  "function": "func_80245898",
-  "text": "Matched by restructuring outer loop tail: replace `i++; p++; } while (BOUND >= i);` with `if (BOUND < ++i) break; p++; } while (1);` inside do-while(1). This makes GCC emit lui BOUND in the inner beql delay slot and addiu i after the bound load at the tail (score 120->0). Simple statement-order swap at tail scored 220.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796883274.4344988,
-  "score_before": 120,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
  },
  {
   "function": "func_80264180",
@@ -162527,5 +162447,85 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:86722b4bf927870ec926bbfa2cb82041e5ca78171cc42dce3bf7169f1e10b574"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "Compiled after fixing the m2c placeholder (f64 split replaced with f32 subtraction, and D_80030C58 / D_80030C5C typed as pointer arrays). Score 4365 (84.5%), not matched. Differences are mostly control flow: target uses `bc1tl` and `beql`/`bnez` (likely `if (cond) goto` with the branch sense inverted), and the first list loop in the draft iterates node->next incorrectly. Next step: rewrite the four list searches as explicit `for (node = head; node; node = node->next)` loops with the same field offsets (+8 item, +0 next) and check the 0x202948/0x20294C/0x202958/0x20295C/0x202960 float constants. Also temp_fv0 is used uninitialised in the 0x2000/0x20000 loop; declare it as a plain local.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795543968.92831,
+  "score_before": 4365,
+  "score_after": 4365,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; I did not compile it myself. Saved best is 4365 (84.5%). Remaining differences are control flow: bc1tl and beql/bnez branch senses, and the first list loop. The candidate declares D_8002D490, D_8002E0A0 and the other globals, which must be declared before it compiles. Next step: check the branch senses of the four list-search blocks against the assembly, then fix the fabs comparisons.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795873606.3011515,
+  "score_before": 3645,
+  "score_after": 3645
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "Releasing early: this 283-instruction function needs a full control-flow rebuild, and my one compile was a stub I wrote by mistake (score 27575, 12 of 283 insns), so the current revision is worse than saved_best (1485). I am not able to get it closer in this session at this effort level. Handoff: restore saved_best (1485), then fix the first D_8002D494 list loop's branch sense (bc1tl vs beql) before touching registers. Declare D_8002D490 and D_8002E0A0 (both undeclared in the older drafts).\nsingle stub rewrite (abandoned)\nscore 27575, 12 of 283 instructions, no match",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795959499.5944421,
+  "score_before": 2775,
+  "score_after": 2775,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "Restored saved_best revision 20b77c06e5bc615da1a7 and performed controlled compile. First register mismatch at threshold load was fixed by loading each address-based threshold directly in its loop; score returned to 1485 (same as historical best, not an improvement over verified baseline). Remaining 26 diff rows center on indexed scan loop: target initializes $a3=0, reloads D_8005E9D4 at label 0x9d8, uses bltz target 0xaf4 with delay move t1=a3, then increments a3 at loop tail; candidate uses a C for-loop counter and differs in branch sense/placement and loop backedges. Target assembly lines 79-130 inspected. Avoid repeating address-threshold experiment; next try model outer loop as do/while with a3 accumulator and reload bound as shown.\nDirect threshold load restored current score to 1485; no improvement over current best.\nCandidate uses local threshold variables and corrected first-block register pattern. Remaining mismatch is indexed D_80030C58 scan control flow and D_8005E9D4 reload.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796198047.5413868,
+  "score_before": 1485,
+  "score_after": 1485,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "Not matched. Candidate revision 6e5197cbacafda699778 is a stub (85 of 283 insns, score 21545); saved_best 1260 is better, so restore it with get_candidate(base=\"saved_best\") before continuing. Structure from target: four list searches over D_8002D494 (tol f32 @0x202948, returns 4), D_8002D498 (tol @0x20294C, returns 5), a loop over D_80030C58[0..D_8005E9D4] with f64 limit @0x202950 and a squared-distance best pick (sets var a3, returns 1), D_80030C5C list (tol @0x202958, returns 2), D_8002D490 list (tol @0x20295C, returns 3), D_8002E0A0 list (tol @0x202960, returns 1). Each list match compares node->+8 position fields at arg0+0x20/0x24/0x28 with fabsf < tol; the 0x20/0x24/0x28 offsets read the 0x24/0x28/0x2C fields of the position in the later lists. Next step: restore saved_best, then write the D_80030C58 loop with explicit f64 comparisons and check the candidate's first mismatch at the D_8002D494 block (lui/lw order and beql delay slots).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432932.6401498,
+  "score_before": 29365,
+  "score_after": 21545,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "Verified 1260 \u2192 805 with the D_80030C5C lookup indexed by the signed word at arg0+0x2C. Preserve f0d0b2acaee7f1a8dfc7. Tool reported the claim no longer held after saving the improvement. Next step: make the outer iterator point at table entries and load each entry's sentinel before inner iteration. In ROM the two lw at offsets 0x16c/0x170 load the sentinel, then its link. The backedge jumps to 0x170 after processing a node, and the outer backedge jumps to 0x16c. The current while starts directly from *var_t0, puts the link load at the bottom, and branches to the wrong block.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796533139.2792258,
+  "score_before": 1260,
+  "score_after": 805,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "Restored saved_best (f0d0b2acaee7f1a8dfc7, score 805) and compiled once: still 805, no gain from the local pass. Diff: target has `move $a3,$zero` and `j` into the loop tail at +0x170; candidate uses `bnez $v0` and `lui D_8005E9D4` instead, so the D_80030C58 list-search loop is structured differently from the ROM. Next step: restructure that loop as a for-loop with var_a3 = NULL initialized before it, and check that its exit branch targets the D_8005E9D4 compare block.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620885.1523995,
+  "score_before": 805,
+  "score_after": 805,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "Best 120 (rev 8b3ec38a86ec9215c007). Only remaining diff: outer-loop tail scheduling around D_8005E9D4 (volatile s32). Target: beql NULL-check delay slot holds `lui $v0,%hi(D_8005E9D4)`; tail is lw; addiu $t1,1; slt; beqz; delay addiu $t0,4. Tried (all worse): pre-increment in condition `while (D_8005E9D4 >= ++var_t1)` (220, extra nop, beqz offset off by 1); non-volatile extern (375, gcc hoists the loaded value out of the loop); post-increment `while (var_t1++ < D_8005E9D4)` (580, bnez+move). Baseline spelling `var_t1 += 1; var_t0 += 1; while (D_8005E9D4 >= var_t1);` keeps addiu in the delay slot and lui at tail. Next step: try spelling where the global load is the FIRST evaluated operand but the increment is a separate statement after, e.g. `s32 lim = D_8005E9D4; var_t0 += 1; while (lim >= ++var_t1);` or reorder via a for-loop condition `var_t1 <= D_8005E9D4; var_t1++`.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796878037.230856,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "Matched by restructuring outer loop tail: replace `i++; p++; } while (BOUND >= i);` with `if (BOUND < ++i) break; p++; } while (1);` inside do-while(1). This makes GCC emit lui BOUND in the inner beql delay slot and addiu i after the bound load at the tail (score 120->0). Simple statement-order swap at tail scored 220.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796883274.4344988,
+  "score_before": 120,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
  }
 ]

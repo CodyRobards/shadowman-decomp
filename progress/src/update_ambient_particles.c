@@ -1,33 +1,39 @@
-typedef struct { f32 x, y, z; } Vec_2A241C;
-typedef struct { u8 pad0[0x54]; f32 unk54; f32 unk58; } Part_2A241C;
-typedef struct { s32 kind; s32 state; u8 pad8[0x10]; f32 amount; } Fx_2A241C;
+typedef struct { f32 x, y, z; } Vec3;
+typedef struct { u8 pad0[0x54]; f32 unk54; f32 unk58; } Particle;
+typedef struct { s32 kind; s32 state; u8 pad8[0x10]; f32 amount; } AmbientFx;
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void transform_motion_point(void *, u32, void *, Vec_2A241C *);
-Part_2A241C *spawn_ambient_particle(Vec_2A241C *, Vec_2A241C *, s32);
-void spawn_effect(s32, Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
-void spawn_scatter_particle(Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
+void transform_motion_point(void *, u32, void *, Vec3 *);
+Particle *spawn_ambient_particle(Vec3 *, Vec3 *, s32);
+void spawn_effect(s32, Vec3 *, Vec3 *, f32, f32, s32);
+void spawn_scatter_particle(Vec3 *, Vec3 *, f32, f32, s32);
 extern u8 D_80036B1C[];
 extern u32 D_80036B2C[];
 extern s32 D_8005E6E8[];
 extern u8 gCameraMotion[];
 extern s16 gMotionFrameCount;
-extern Fx_2A241C gAmbientFx;
+extern AmbientFx gAmbientFx;
 extern s32 gAmbientMode;
 extern f32 gAmbientAmount;
 extern f32 gEffectDelta;
 
+/**
+ * Advances the ambient particle system: in the modes that scatter ambient
+ * particles it drops drifting particles along the camera motion with a random
+ * spread (plus the occasional larger burst), and every frame it ramps the
+ * ambient intensity gAmbientFx.amount towards 100.
+ */
 void update_ambient_particles(void)
 {
-  Vec_2A241C offset;
-  Vec_2A241C origin;
-  Vec_2A241C velocity;
+  Vec3 offset;
+  Vec3 origin;
+  Vec3 velocity;
   u32 count;
   u32 i;
   s32 effect;
-  f32 x;
-  Part_2A241C *part;
+  f32 size;
+  Particle *part;
 
   switch (gAmbientMode)
   {
@@ -51,20 +57,20 @@ void update_ambient_particles(void)
         {
           effect = 0xF;
           if (gAmbientFx.kind == 1) effect = 0x2C;
-          x = randomScaled(4.0f) + 0.2f;
-          spawn_effect(effect, &origin, &velocity, x, randomScaled(0.6f) + 0.2f, 1);
+          size = randomScaled(4.0f) + 0.2f;
+          spawn_effect(effect, &origin, &velocity, size, randomScaled(0.6f) + 0.2f, 1);
         }
         if (randomNext() % 10 >= 9)
         {
           if (gAmbientFx.kind == 1)
           {
-            x = randomScaled(8.0f) + 1.4f;
-            spawn_effect(0x2B, &origin, &velocity, x, randomScaled(0.4f) + 0.1f, 1);
+            size = randomScaled(8.0f) + 1.4f;
+            spawn_effect(0x2B, &origin, &velocity, size, randomScaled(0.4f) + 0.1f, 1);
           }
           else
           {
-            x = randomScaled(8.0f) + 1.4f;
-            spawn_effect(3, &origin, &velocity, x, randomScaled(0.4f) + 0.1f, 1);
+            size = randomScaled(8.0f) + 1.4f;
+            spawn_effect(3, &origin, &velocity, size, randomScaled(0.4f) + 0.1f, 1);
           }
         }
       }
