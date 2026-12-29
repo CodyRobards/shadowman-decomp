@@ -63,9 +63,16 @@ static inline f32 weight(f32 t, f32 decay) {
     return t * (1.0f - decay) / (1.0f - t);
 }
 
+/**
+ * Advances the camera actor's velocity from the current camera-motion entry: the entry's motion is
+ * transformed into world space and blended into the velocity (all axes, XZ only, or a plain per-tick
+ * add, depending on the motion mode), with gravity added when the mode allows and the fall speed
+ * clamped in some levels. It then writes the frame's motion into gCameraSweep - velocity times
+ * gFrameDelta plus the decaying external motion and the one-frame impulse - and clears the impulse.
+ */
 void update_camera_motion(MotionObject *obj) {
-    MotionVec v;
-    MotionVec extra;
+    MotionVec worldMotion;
+    MotionVec worldAccum;
     s32 index;
     MotionEntry *entries;
     f32 x, y, z, decay, amount, len;
@@ -81,14 +88,14 @@ void update_camera_motion(MotionObject *obj) {
     index = gCameraMotion.index;
     entries = gCameraMotion.entries;
     decay = powf(entries[index].factor, gFrameDelta);
-    transformVector(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
+    transformVector(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &worldMotion, obj->matrix);
     len = gCameraOffset.x * gCameraOffset.x + gCameraOffset.y * gCameraOffset.y + gCameraOffset.z * gCameraOffset.z;
     if (gExternalMotionActive || len > 1.0f) {
         external = 1;
     }
     if (!external) {
         if (gCameraMotionMode & 0x10) {
-            v.x = v.z = 0.0f;
+            worldMotion.x = worldMotion.z = 0.0f;
         }
         gMotionAccum.ticks += gFrameTicks;
         if (gCameraMotionMode & 0x20) {
@@ -114,28 +121,28 @@ void update_camera_motion(MotionObject *obj) {
         adjustY = 1;
     }
     if (adjustY) {
-        v.y += -1.0f;
+        worldMotion.y += -1.0f;
         if (external && D_80045418 < 0.8f && D_80045418 > 0.2f) {
-            v.y = v.y + -1.0f - D_80045418;
+            worldMotion.y = worldMotion.y + -1.0f - D_80045418;
         }
     }
-    transformVector(gMotionAccum.motion.x, gMotionAccum.motion.y, gMotionAccum.motion.z, &extra, obj->matrix);
-    v.x += extra.x;
-    v.y += extra.y;
-    v.z += extra.z;
+    transformVector(gMotionAccum.motion.x, gMotionAccum.motion.y, gMotionAccum.motion.z, &worldAccum, obj->matrix);
+    worldMotion.x += worldAccum.x;
+    worldMotion.y += worldAccum.y;
+    worldMotion.z += worldAccum.z;
     amount = weight(entries[index].factor, decay);
     if (adjustAll) {
-        x = x * decay + amount * v.x;
-        y = y * decay + amount * v.y;
-        z = z * decay + amount * v.z;
+        x = x * decay + amount * worldMotion.x;
+        y = y * decay + amount * worldMotion.y;
+        z = z * decay + amount * worldMotion.z;
     } else if (adjustXZ) {
-        x = x * decay + amount * v.x;
-        z = z * decay + amount * v.z;
-        y += gFrameDelta * v.y;
+        x = x * decay + amount * worldMotion.x;
+        z = z * decay + amount * worldMotion.z;
+        y += gFrameDelta * worldMotion.y;
     } else {
-        x += gFrameDelta * v.x;
-        y += gFrameDelta * v.y;
-        z += gFrameDelta * v.z;
+        x += gFrameDelta * worldMotion.x;
+        y += gFrameDelta * worldMotion.y;
+        z += gFrameDelta * worldMotion.z;
     }
     if (gLevelId != 12 && gLevels[gLevelId].enabled == 1) {
         if (y < -30.0f) {
