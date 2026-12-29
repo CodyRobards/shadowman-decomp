@@ -75,10 +75,10 @@ typedef struct {
 extern const PuzzleFlags D_203688;
 extern const PuzzleVec D_2036A4;
 extern s32 D_80052770[];
-extern s32 D_8002D2B4, D_8002D4B4, D_8005EA0C, D_80069738;
+extern s32 D_8002D2B4, D_8002D4B4, D_8005EA0C, gFrameCount;
 extern PuzzleObject ***gObjectListHeads;
 extern PuzzleRoom *gCurrentLevel;
-extern PuzzleEffect *D_800698A0;
+extern PuzzleEffect *gEntityPool;
 
 extern s32 func_80237428(void);
 extern void func_80237470(void *);
@@ -309,7 +309,7 @@ s32 __repair_phase_i;
         return;
     }
     effect = state->effect;
-    if (model->room == D_8002D2B4 && D_800698A0 == gCurrentLevel->effects &&
+    if (model->room == D_8002D2B4 && gEntityPool == gCurrentLevel->effects &&
         (!effect || effect->owner != object)) {
         slot = func_80237428();
         if (slot != -1) {
@@ -317,7 +317,7 @@ s32 __repair_phase_i;
             f32 prevX, prevY, prevZ;
             f32 decay, scale;
             f32 initVal = PUZZLE_FLOAT(0x203738);
-            effect = &D_800698A0[slot];
+            effect = &gEntityPool[slot];
             state->effect = effect;
             prevX = effect->pos.x;
             prevY = effect->pos.y;
@@ -345,7 +345,7 @@ s32 __repair_phase_i;
         }
     }
     if (effect != NULL) {
-        effect->stamp = D_80069738 + 1;
+        effect->stamp = gFrameCount + 1;
         if (state->mode != 3) {
             f32 zeroLimit;
             {

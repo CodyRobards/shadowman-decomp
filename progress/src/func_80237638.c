@@ -1,7 +1,7 @@
 s32 func_80236B20(void *);
 void func_80237054(void *);
 void func_80237470(void);
-extern s32 D_80069738;
+extern s32 gFrameCount;
 extern f32 D_80202418;
 
 void func_80237638(u8 *arg0)
@@ -10,7 +10,7 @@ void func_80237638(u8 *arg0)
   s16 idx;
   u8 *tbl;
 
-  if (*(s32 *)(arg0 + 0x30) != D_80069738) {
+  if (*(s32 *)(arg0 + 0x30) != gFrameCount) {
     func_80237470();
     return;
   }

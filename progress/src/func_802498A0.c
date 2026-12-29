@@ -17,8 +17,8 @@ s32 func_80237428();
 s32 func_8026E4CC();
 extern s32 D_8002D2B4;
 extern void *gCurrentLevel;
-extern s32 D_80069738;
-extern s32 D_800698A0;
+extern s32 gFrameCount;
+extern s32 gEntityPool;
 
 typedef struct { s16 f0; u8 pad_2[0x2]; f32 f4; f32 f8; f32 fC; f32 f10; f32 f14; f32 f18; s8 f1C; u8 f1D; u8 f1E; u8 pad_1F[0x1]; f32 f20; f32 f24; f32 f28; u8 pad_2C[0x4]; s32 f30; u8 pad_34[0x14]; f32 f48; } PtrRec_var_v1;
 void func_802498A0(void *arg0) {
@@ -39,13 +39,13 @@ void func_802498A0(void *arg0) {
             playSound(-1, temp_s0 + 0x24, 0);
         }
         temp_s1 = (*(void ***)((s8 *)temp_s0 + 0x6C));
-        if (((*(s8 *)((s8 *)temp_s0 + 0x71)) == D_8002D2B4) && (D_800698A0 == (*(s32 *)((s8 *)gCurrentLevel + 0x10)))) {
+        if (((*(s8 *)((s8 *)temp_s0 + 0x71)) == D_8002D2B4) && (gEntityPool == (*(s32 *)((s8 *)gCurrentLevel + 0x10)))) {
             var_v1 = *temp_s1;
             if ((var_v1 == NULL) || ((*(s32 *)((s8 *)var_v1 + 0x2C)) != arg0)) {
                 temp_v0 = func_80237428();
                 if (temp_v0 != -1) {
                     temp_fv0 = *(f32 *)0x202D80;
-                    var_v1 = D_800698A0 + (temp_v0 * 0x5C);
+                    var_v1 = gEntityPool + (temp_v0 * 0x5C);
                     *temp_s1 = var_v1;
                     (*(void **)((s8 *)var_v1 + 0x2C)) = arg0;
                     ((PtrRec_var_v1 *) var_v1)->f18 = temp_fv0;
@@ -67,7 +67,7 @@ void func_802498A0(void *arg0) {
                 }
             } else {
 block_10:
-                ((PtrRec_var_v1 *) var_v1)->f30 = (s32) (D_80069738 + 1);
+                ((PtrRec_var_v1 *) var_v1)->f30 = (s32) (gFrameCount + 1);
             }
         }
     }

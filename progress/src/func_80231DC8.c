@@ -7,7 +7,7 @@ extern s32 D_8002D2B4;
 extern s32 D_8005E9CC;
 extern s32 gObjectList;
 extern s32 D_8006973C;
-extern s32 D_800698A0;
+extern s32 gEntityPool;
 extern s32 D_800753E4;
 extern s8 gCamera[];
 extern char D_2022CC[];
@@ -40,7 +40,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                     D_8002D2B4 = z->id;
                     func_80234780();
                     if (gCurrentLevel->unk10 != 0) {
-                        D_800698A0 = gCurrentLevel->unk10;
+                        gEntityPool = gCurrentLevel->unk10;
                         D_8006973C = gCurrentLevel->unk1C;
                         func_80237AA8();
                     }

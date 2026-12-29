@@ -9,8 +9,8 @@ extern s32 D_8002D2B4;
 extern V3 D_8002DFD8[];
 extern char D_8002E008[];
 extern void *gCurrentLevel;
-extern s32 D_80069738;
-extern s32 D_800698A0;
+extern s32 gFrameCount;
+extern s32 gEntityPool;
 
 void func_80259F34(Actor *arg0) {
     Obj *obj = arg0->obj;
@@ -47,11 +47,11 @@ void func_80259F34(Actor *arg0) {
         k = *(f32 *)0x20391C;
         do {
             rec = data->recs[i];
-            if (obj->f71 == D_8002D2B4 && D_800698A0 == *(s32 *)((u8 *)gCurrentLevel + 0x10)) {
+            if (obj->f71 == D_8002D2B4 && gEntityPool == *(s32 *)((u8 *)gCurrentLevel + 0x10)) {
                 if (rec == NULL || rec->owner != arg0) {
                     idx = func_80237428();
                     if (idx != -1) {
-                        rec = (Rec *)(D_800698A0 + idx * 0x5C);
+                        rec = (Rec *)(gEntityPool + idx * 0x5C);
                         data->recs[i] = rec;
                         rec->owner = arg0;
                         rec->f48 = rec->f18 = k;
@@ -73,7 +73,7 @@ void func_80259F34(Actor *arg0) {
                 }
             }
             if (rec != NULL) {
-                rec->f30 = D_80069738 + 1;
+                rec->f30 = gFrameCount + 1;
             }
             i++;
         } while (i < 3);

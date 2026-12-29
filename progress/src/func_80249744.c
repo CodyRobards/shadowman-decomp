@@ -38,8 +38,8 @@ typedef struct {
 
 extern s32 D_8002D2B4;
 extern S8005E9F0 *gCurrentLevel;
-extern s32 D_80069738;
-extern Part80249744 *D_800698A0;
+extern s32 gFrameCount;
+extern Part80249744 *gEntityPool;
 s32 func_80237428();
 s32 flag_is_set(s32);
 
@@ -54,7 +54,7 @@ void func_80249744(Arg80249744 *arg0) {
         obj = arg0->obj;
         slot = obj->slot;
         if (obj->unk71 == D_8002D2B4) {
-            if (D_800698A0 == gCurrentLevel->unk10) {
+            if (gEntityPool == gCurrentLevel->unk10) {
                 p = *slot;
                 if (p == NULL || p->owner != arg0) {
                     idx = func_80237428();
@@ -62,7 +62,7 @@ void func_80249744(Arg80249744 *arg0) {
                         return;
                     }
                     k = *(f32 *)0x202D70;
-                    p = &D_800698A0[idx];
+                    p = &gEntityPool[idx];
                     *slot = p;
                     p->owner = arg0;
                     p->unk48 = p->unk18 = k;
@@ -79,7 +79,7 @@ void func_80249744(Arg80249744 *arg0) {
                     p->unk1D = 0xC4;
                     p->unk1E = 0xFF;
                 }
-                p->unk30 = D_80069738 + 1;
+                p->unk30 = gFrameCount + 1;
             }
         }
     }

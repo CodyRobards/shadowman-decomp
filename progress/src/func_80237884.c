@@ -34,8 +34,8 @@ typedef struct ObjB {
     u8 flags;
 } ObjB;
 s32 func_80237428(void);
-extern s32 D_80069738;
-extern Glow *D_800698A0;
+extern s32 gFrameCount;
+extern Glow *gEntityPool;
 extern ObjB *D_8007BAF4;
 extern ObjA *D_8007BD64;
 
@@ -48,7 +48,7 @@ void func_80237884(void) {
     s32 idx;
   
 
-    D_80069738++;
+    gFrameCount++;
     a = D_8007BD64;
     if (a != NULL) {
         do {
@@ -60,13 +60,13 @@ void func_80237884(void) {
                     if (idx == -1) {
                         return;
                     }
-                    g = &D_800698A0[idx];
+                    g = &gEntityPool[idx];
                     a->glow = g;
                     g->unk20 = 1000000.0f;
                     g->unk24 = 1000000.0f;
                     g->unk28 = 1000000.0f;
                 }
-                g->frame = D_80069738;
+                g->frame = gFrameCount;
                 g->type = 6;
                 g->unk18 = 1.0f;
                 g->x = a->x;
@@ -95,13 +95,13 @@ void func_80237884(void) {
                     if (idx == -1) {
                         return;
                     }
-                    g = &D_800698A0[idx];
+                    g = &gEntityPool[idx];
                     b->glow = g;
                     g->unk20 = 1000000.0f;
                     g->unk24 = 1000000.0f;
                     g->unk28 = 1000000.0f;
                 }
-                g->frame = D_80069738;
+                g->frame = gFrameCount;
                 g->type = 6;
                 g->unk18 = 1.0f;
                 g->x = b->x;

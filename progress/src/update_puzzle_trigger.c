@@ -21,10 +21,10 @@ extern s32 D_8002D2B4;
 extern s32 gObjectListHeads;
 extern char D_80052770[];
 extern void *gCurrentLevel;
-extern s32 D_80069738;
-extern void *D_800698A0;
+extern s32 gFrameCount;
+extern void *gEntityPool;
 
-void func_80258470(void *arg0) {
+void update_puzzle_trigger(void *arg0) {
     u32 var_a2;
     s32 var_a3;
     f32 temp_fv0;
@@ -149,11 +149,11 @@ state3:
     case 3:
     case 4:
         var_s0 = M2C_FIELD(temp_s1, void **, 0x10);
-        if ((M2C_FIELD(temp_s0, s8 *, 0x71) == D_8002D2B4) && (D_800698A0 == M2C_FIELD(gCurrentLevel, s32 *, 0x10)) && ((var_s0 == NULL) || (M2C_FIELD(var_s0, s32 *, 0x2C) != arg0))) {
+        if ((M2C_FIELD(temp_s0, s8 *, 0x71) == D_8002D2B4) && (gEntityPool == M2C_FIELD(gCurrentLevel, s32 *, 0x10)) && ((var_s0 == NULL) || (M2C_FIELD(var_s0, s32 *, 0x2C) != arg0))) {
             temp_v0 = func_80237428();
             if (temp_v0 != -1) {
                 temp_fv0_2 = *(f32 *)0x203820;
-                var_s0 = D_800698A0 + (temp_v0 * 0x5C);
+                var_s0 = gEntityPool + (temp_v0 * 0x5C);
                 M2C_FIELD(temp_s1, void **, 0x10) = var_s0;
                 M2C_FIELD(var_s0, void **, 0x2C) = arg0;
                 M2C_FIELD(var_s0, f32 *, 0x18) = temp_fv0_2;
@@ -176,7 +176,7 @@ state3:
             }
         }
         if (var_s0 != NULL) {
-            M2C_FIELD(var_s0, s32 *, 0x30) = (s32) (D_80069738 + 1);
+            M2C_FIELD(var_s0, s32 *, 0x30) = (s32) (gFrameCount + 1);
             if (M2C_FIELD(temp_s1, s32 *, 0) == 2) {
                 temp_v1_6 = M2C_FIELD(temp_s1, s32 *, 8) + gFrameTicks;
                 M2C_FIELD(temp_s1, s32 *, 8) = temp_v1_6;

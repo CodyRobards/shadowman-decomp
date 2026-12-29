@@ -17,7 +17,7 @@ extern G_3C8 *gCurrentLevel;
 extern s32 D_8005EA0C;
 extern s32 gObjectList;
 extern s32 D_8006973C;
-extern s32 D_800698A0;
+extern s32 gEntityPool;
 extern s32 D_80074BFC;
 extern H_3C8 *D_80075510;
 extern f32 gAimConeHalfAngle;
@@ -39,7 +39,7 @@ void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
     D_8007558C.unk4D = arg1;
     D_80030E34 = D_80030E3C;
     if (gCurrentLevel->unk10 != 0) {
-        D_800698A0 = gCurrentLevel->unk10;
+        gEntityPool = gCurrentLevel->unk10;
         D_8006973C = gCurrentLevel->unk1C;
         func_80237AA8(gCurrentLevel);
     }

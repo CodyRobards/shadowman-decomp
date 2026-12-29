@@ -18,10 +18,10 @@ M2C_UNK func_80236CC8(void *);                      /* extern */
 s32 func_80236FA0(void *);                          /* extern */
 M2C_UNK func_80237054(void *);                      /* extern */
 M2C_UNK func_80237470();                            /* extern */
-extern s32 D_80069738;
+extern s32 gFrameCount;
 
 void func_80237490(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x30) != D_80069738) {
+    if (M2C_FIELD(arg0, s32 *, 0x30) != gFrameCount) {
         func_80237470();
         return;
     }
