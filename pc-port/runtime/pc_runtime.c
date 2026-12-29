@@ -416,6 +416,20 @@ static void pc_fixup_low_tables(void) {
         v = ((unsigned int)p[8] << 24) | ((unsigned int)p[9] << 16) | ((unsigned int)p[10] << 8) | p[11];
         *(unsigned int *)(p + 8) = v;
     }
+    /* Each descriptor points at a big-endian s16 list of model IDs. */
+    for (int i = 0; i < 40; i++) {
+        unsigned char *p = (unsigned char *)0x200468UL + i * 12;
+        unsigned int ptr = *(unsigned int *)p;
+        int cnt = *(short *)(p + 4);
+        if (ptr >= 0x200000u && ptr < 0x2F0000u && cnt > 0 && cnt < 64) {
+            unsigned char *q = (unsigned char *)(uintptr_t)ptr;
+            for (int k = 0; k < cnt; k++) {
+                unsigned short w = (unsigned short)((q[0] << 8) | q[1]);
+                *(unsigned short *)q = w;
+                q += 2;
+            }
+        }
+    }
     /* D_2021A0/D_2021F4: s16 animation seed lists terminated by -1. */
     {
         static const unsigned int lists[2] = { 0x2021A0UL, 0x2021F4UL };
@@ -459,6 +473,83 @@ static void pc_fixup_low_data(void) {
                 unsigned int t = ((unsigned int)r[4] << 24) | ((unsigned int)r[5] << 16) | ((unsigned int)r[6] << 8) | r[7];
                 *(unsigned short *)(r + 0) = w;
                 *(unsigned int *)(r + 4) = t;
+            }
+        }
+    }
+    if (pc_in_fix_range(0x216C5CUL)) {
+        /* 37 low-overlay 0x50-byte records: 12 big-endian u32/float fields each. */
+        for (int i = 0; i < 37; i++) {
+            unsigned char *p = (unsigned char *)(uintptr_t)(0x216C5CUL + (unsigned long)i * 0x50UL);
+            for (int k = 0; k < 12; k++) {
+                unsigned char *q = p + k * 4;
+                unsigned int v = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                                 ((unsigned int)q[2] << 8) | q[3];
+                *(unsigned int *)q = v;
+            }
+        }
+    }
+    if (pc_in_fix_range(0x2177F4UL)) {
+        /* 37 pointer records of 0x20 bytes pointing at the records above. */
+        for (int i = 0; i < 37; i++) {
+            unsigned char *p = (unsigned char *)(uintptr_t)(0x2177F4UL + (unsigned long)i * 0x20UL);
+            for (int k = 0; k < 8; k++) {
+                unsigned char *q = p + k * 4;
+                unsigned int v = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                                 ((unsigned int)q[2] << 8) | q[3];
+                *(unsigned int *)q = v;
+            }
+        }
+    }
+    if (pc_in_fix_range(0x2186F8UL)) {
+        /* 0x2186F8..0x218707: 3-float offset vector followed by a float threshold. */
+        for (int i = 0; i < 4; i++) {
+            unsigned char *q = (unsigned char *)(uintptr_t)(0x2186F8UL + (unsigned long)i * 4UL);
+            *(unsigned int *)q = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                                 ((unsigned int)q[2] << 8) | q[3];
+        }
+    }
+    if (pc_in_fix_range(0x200E6CUL)) {
+        /* D_200E6C: 11 big-endian pointers to E200E6C/Set record groups. */
+        for (int i = 0; i < 11; i++) {
+            unsigned char *q = (unsigned char *)0x200E6CUL + i * 4;
+            unsigned int v = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                             ((unsigned int)q[2] << 8) | q[3];
+            *(unsigned int *)q = v;
+        }
+        static const unsigned int egroups[6][2] = {
+            { 0x200648UL, 4 }, { 0x2007A0UL, 6 }, { 0x20092CUL, 2 },
+            { 0x2009D8UL, 4 }, { 0x200C84UL, 6 }, { 0x200DFCUL, 2 }
+        };
+        static const int eoffs[11] = { 0x04, 0x08, 0x0C, 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C };
+        for (int g = 0; g < 6; g++) {
+            if (!pc_in_fix_range(egroups[g][0])) continue;
+            for (unsigned int r = 0; r < egroups[g][1]; r++) {
+                unsigned char *p = (unsigned char *)(uintptr_t)(egroups[g][0] + r * 0x38UL);
+                for (int k = 0; k < 11; k++) {
+                    unsigned char *q = p + eoffs[k];
+                    unsigned int v = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                                     ((unsigned int)q[2] << 8) | q[3];
+                    *(unsigned int *)q = v;
+                }
+            }
+        }
+    }
+    if (pc_in_fix_range(0x203A10UL)) {
+        /* D_203A10: 549 big-endian SpawnDefinition records of 0x2C bytes. */
+        for (int i = 0; i < 549; i++) {
+            unsigned char *p = (unsigned char *)(uintptr_t)(0x203A10UL + (unsigned long)i * 0x2CUL);
+            static const int offs32[8] = { 0x00, 0x08, 0x0C, 0x10, 0x14, 0x1C, 0x20, 0x24 };
+            for (int k = 0; k < 8; k++) {
+                unsigned char *q = p + offs32[k];
+                unsigned int v = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                                 ((unsigned int)q[2] << 8) | q[3];
+                *(unsigned int *)q = v;
+            }
+            static const int offs16[6] = { 0x04, 0x06, 0x18, 0x1A, 0x28, 0x2A };
+            for (int k = 0; k < 6; k++) {
+                unsigned char *q = p + offs16[k];
+                unsigned short w = (unsigned short)((q[0] << 8) | q[1]);
+                *(unsigned short *)q = w;
             }
         }
     }
@@ -651,9 +742,9 @@ static void pc_seed_initial_data(void) {
     /* Animation/track tables live in the boot-loaded 1MB image at
        RAM addr = ROM offset + 0x7FFFF400, but the host is little-endian. */
     {
-        /* D_800374B4: 189 track records of 0xC bytes (u32 owner, u16 id, u16 slot, u32 ptr). */
+        /* D_800374B4: 798 track records of 0xC bytes (u32 owner, u16 id, u16 slot, u32 ptr). */
         static const unsigned int off32[2] = { 0, 8 };
-        for (int i = 0; i < 189; i++) {
+        for (int i = 0; i < 798; i++) {
             unsigned char *rom = (unsigned char *)(uintptr_t)(0xB00380B4UL + (unsigned int)i * 12);
             unsigned char *dst = (unsigned char *)0x800374B4UL + i * 12;
             for (int k = 0; k < 2; k++) *(unsigned int *)(dst + off32[k]) = pc_be32(rom + off32[k]);
@@ -883,6 +974,24 @@ void pc_frame_tick(void) {
                 btn = 0x1000;
                 if (f == 20) last_press = pc_frames;
             }
+        } else if (getenv("PC_PAD_PLAY_CYCLE")) {
+            unsigned long t = (pc_frames + 240) % 600;
+            signed char sx = 0, sy = 0;
+            if (t < 60) sy = 90;
+            else if (t < 120) sy = -90;
+            else if (t < 160) sx = 90;
+            else if (t < 200) sx = -90;
+            else if (t < 260) { sy = 90; btn = 0x8000; }
+            else if (t < 320) { sy = 90; btn = 0x4000; }
+            else if (t < 380) btn = 0x2000;
+            else if (t < 440) btn = 0x0100;
+            else if (t < 500) btn = 0x0200;
+            else if (t < 560) btn = 0x0001;
+            else btn = 0x0010;
+            *(volatile unsigned short *)(uintptr_t)(0x80058F08UL + 0x2C) = btn;
+            *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2E) = sx;
+            *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2F) = sy;
+            return;
         } else if (f >= 20 && f < 26) btn = 0x1000;
         else if (f >= 60 && f < 66) btn = 0x8000;
         *(volatile unsigned short *)(uintptr_t)(0x80058F08UL + 0x2C) = btn;
