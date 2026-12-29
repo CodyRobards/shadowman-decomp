@@ -1,3 +1,6 @@
+/* Camera object update_camera_mode0 drives: world position, camera-space
+ * velocity, current orientation and target orientation (index 0 = pitch,
+ * 1 = yaw, 2 = roll), then unused space and the matrix transform_vec3() uses. */
 typedef struct {
     f32 pos[3];
     f32 vel[3];
@@ -7,6 +10,7 @@ typedef struct {
     u8 unk6C[1];
 } CamObj;
 
+/* Controller state; the analogue stick bytes sit at the end of it. */
 typedef struct {
     u8 pad[0x190];
     s8 stickX;
@@ -40,18 +44,26 @@ static inline void xform(f32 *dst, f32 *v, f32 *m)
     dst[2] = x * m[6] + y * m[7] + z * m[8];
 }
 
-void update_camera_mode0(void *a0)
+/**
+ * Updates the camera in mode 0. While the orbit camera is running it rotates
+ * the orbit offset around the subject and eases the camera's pitch and yaw
+ * onto the angles to the look-at target; otherwise it turns the D-pad and the
+ * analogue stick into camera velocity and target angles, then integrates
+ * position, drags the velocity down and eases the rotations toward their
+ * targets.
+ */
+void update_camera_mode0(void *obj)
 {
-    CamObj *arg0 = a0;
-    f32 sp10[3];
-    f32 sp20[3];
+    CamObj *cam = obj;
+    f32 moveDelta[3];
+    f32 scratch[3];
     f32 rate;
-    f32 cur;
-    f32 ad;
-    f32 k;
-    f32 v;
-    s32 d;
-    s32 s;
+    f32 curRot;
+    f32 ang;
+    f32 wrap;
+    f32 newRot;
+    s32 diff;
+    s32 stick;
 
     if (gOrbitCamActive != 0) {
         gOrbitCamTimer += (f32)(D_80052770[1] + 1);
@@ -62,97 +74,95 @@ void update_camera_mode0(void *a0)
             return;
         }
         set_matrix_rot_x(gFrameDelta);
-        xform(sp20, gOrbitOffset, gRotMatrix);
-        gOrbitOffset[0] = sp20[0];
-        gOrbitOffset[1] = sp20[1];
-        gOrbitOffset[2] = sp20[2];
-        arg0->pos[0] = gCamera.pos.x + sp20[0];
-        arg0->pos[1] = gCamera.pos.y + sp20[1];
-        arg0->pos[2] = gCamera.pos.z + sp20[2];
-        calcAnglesToTarget(arg0->pos, &gCamera.pos.x, sp20);
-        ad = sp20[0];
-        k = *(f32 *)0x202304;
-        sp20[0] = k - ad;
-        sp20[1] = k - sp20[1];
-        arg0->tgt[0] = sp20[0];
-        arg0->tgt[1] = sp20[1];
+        xform(scratch, gOrbitOffset, gRotMatrix);
+        gOrbitOffset[0] = scratch[0];
+        gOrbitOffset[1] = scratch[1];
+        gOrbitOffset[2] = scratch[2];
+        cam->pos[0] = gCamera.pos.x + scratch[0];
+        cam->pos[1] = gCamera.pos.y + scratch[1];
+        cam->pos[2] = gCamera.pos.z + scratch[2];
+        calcAnglesToTarget(cam->pos, &gCamera.pos.x, scratch);
+        ang = scratch[0];
+        wrap = *(f32 *)0x202304;
+        scratch[0] = wrap - ang;
+        scratch[1] = wrap - scratch[1];
+        cam->tgt[0] = scratch[0];
+        cam->tgt[1] = scratch[1];
 
-        cur = arg0->rot[0];
-        d = arg0->tgt[0] - cur;
-        ad = fabs(d);
-        if (d >= 0) {
-            if (*(f32 *)0x202308 < ad) {
-                arg0->rot[0] = v = cur - (k - ad) / rate;
-                if (v < 0.0f) {
-                    arg0->rot[0] = v + k;
+        curRot = cam->rot[0];
+        diff = cam->tgt[0] - curRot;
+        ang = fabs(diff);
+        if (diff >= 0) {
+            if (*(f32 *)0x202308 < ang) {
+                cam->rot[0] = newRot = curRot - (wrap - ang) / rate;
+                if (newRot < 0.0f) {
+                    cam->rot[0] = newRot + wrap;
                 }
             } else {
-                arg0->rot[0] = cur + ad / rate;
+                cam->rot[0] = curRot + ang / rate;
             }
         } else {
-            if (*(f32 *)0x20230C < ad) {
-                arg0->rot[0] = v = cur + (k - ad) / rate;
-                if (*(f32 *)0x202310 < v) {
-                    arg0->rot[0] = v - k;
+            if (*(f32 *)0x20230C < ang) {
+                cam->rot[0] = newRot = curRot + (wrap - ang) / rate;
+                if (*(f32 *)0x202310 < newRot) {
+                    cam->rot[0] = newRot - wrap;
                 }
             } else {
-                arg0->rot[0] = cur - ad / rate;
+                cam->rot[0] = curRot - ang / rate;
             }
         }
 
-        { f32 delta = arg0->tgt[1]; cur = arg0->rot[1]; delta -= cur; d = delta; }
-        ad = fabs(d);
-        if (d >= 0) {
-            if (*(f32 *)0x202314 < ad) {
-                k = *(f32 *)0x202318;
-                arg0->rot[1] = v = cur - (k - ad) / rate;
-                if (v < 0.0f) {
-                    arg0->rot[1] = v + k;
+        { f32 yawDiff = cam->tgt[1]; curRot = cam->rot[1]; yawDiff -= curRot; diff = yawDiff; }
+        ang = fabs(diff);
+        if (diff >= 0) {
+            if (*(f32 *)0x202314 < ang) {
+                wrap = *(f32 *)0x202318;
+                cam->rot[1] = newRot = curRot - (wrap - ang) / rate;
+                if (newRot < 0.0f) {
+                    cam->rot[1] = newRot + wrap;
                 }
             } else {
-                arg0->rot[1] = cur + ad / rate;
+                cam->rot[1] = curRot + ang / rate;
             }
         } else {
-            if (*(f32 *)0x20231C < ad) {
-                k = *(f32 *)0x202320;
-                arg0->rot[1] = v = cur + (k - ad) / rate;
-                if (*(f32 *)0x202324 < v) {
-                    arg0->rot[1] = v - k;
+            if (*(f32 *)0x20231C < ang) {
+                wrap = *(f32 *)0x202320;
+                cam->rot[1] = newRot = curRot + (wrap - ang) / rate;
+                if (*(f32 *)0x202324 < newRot) {
+                    cam->rot[1] = newRot - wrap;
                 }
             } else {
-                arg0->rot[1] = cur - ad / rate;
+                cam->rot[1] = curRot - ang / rate;
             }
         }
     } else {
         if (gPadButtons & 8) {
-            arg0->vel[2] += gCamAccelTable[gCamTuneIdx] * gFrameDelta;
+            cam->vel[2] += gCamAccelTable[gCamTuneIdx] * gFrameDelta;
         } else if (gPadButtons & 4) {
-            arg0->vel[2] -= gCamAccelTable[gCamTuneIdx] * gFrameDelta;
+            cam->vel[2] -= gCamAccelTable[gCamTuneIdx] * gFrameDelta;
         }
         if (gPadButtons & 2) {
-            arg0->vel[0] -= gCamAccelTable[gCamTuneIdx] * gFrameDelta;
+            cam->vel[0] -= gCamAccelTable[gCamTuneIdx] * gFrameDelta;
         } else if (gPadButtons & 1) {
-            arg0->vel[0] += gCamAccelTable[gCamTuneIdx] * gFrameDelta;
+            cam->vel[0] += gCamAccelTable[gCamTuneIdx] * gFrameDelta;
         }
-        s = gPadState.stickX;
-        if ((s < 0 ? -s : s) >= 31) {
-            arg0->tgt[1] -= s * *(f32 *)0x202328;
+        stick = gPadState.stickX;
+        if ((stick < 0 ? -stick : stick) >= 31) {
+            cam->tgt[1] -= stick * *(f32 *)0x202328;
         }
-        s = gPadState.stickY;
-        if ((s < 0 ? -s : s) >= 31) {
-            arg0->tgt[0] -= s * *(f32 *)0x20232C;
+        stick = gPadState.stickY;
+        if ((stick < 0 ? -stick : stick) >= 31) {
+            cam->tgt[0] -= stick * *(f32 *)0x20232C;
         }
-        transform_vec3(arg0->vel, sp10, arg0->unk6C);
-        arg0->pos[0] += sp10[0];
-        arg0->pos[1] += sp10[1];
-        arg0->pos[2] += sp10[2];
-        arg0->vel[0] -= arg0->vel[0] / gCamDragTable[gCamTuneIdx];
-        arg0->vel[1] -= arg0->vel[1] / gCamDragTable[gCamTuneIdx];
-        arg0->vel[2] -= arg0->vel[2] / gCamDragTable[gCamTuneIdx];
-        arg0->rot[0] += (arg0->tgt[0] - arg0->rot[0]) / gCamEaseTable[gCamTuneIdx];
-        arg0->rot[1] += (arg0->tgt[1] - arg0->rot[1]) / gCamEaseTable[gCamTuneIdx];
-        arg0->rot[2] += (arg0->tgt[2] - arg0->rot[2]) / gCamEaseTable[gCamTuneIdx];
+        transform_vec3(cam->vel, moveDelta, cam->unk6C);
+        cam->pos[0] += moveDelta[0];
+        cam->pos[1] += moveDelta[1];
+        cam->pos[2] += moveDelta[2];
+        cam->vel[0] -= cam->vel[0] / gCamDragTable[gCamTuneIdx];
+        cam->vel[1] -= cam->vel[1] / gCamDragTable[gCamTuneIdx];
+        cam->vel[2] -= cam->vel[2] / gCamDragTable[gCamTuneIdx];
+        cam->rot[0] += (cam->tgt[0] - cam->rot[0]) / gCamEaseTable[gCamTuneIdx];
+        cam->rot[1] += (cam->tgt[1] - cam->rot[1]) / gCamEaseTable[gCamTuneIdx];
+        cam->rot[2] += (cam->tgt[2] - cam->rot[2]) / gCamEaseTable[gCamTuneIdx];
     }
 }
-
-
