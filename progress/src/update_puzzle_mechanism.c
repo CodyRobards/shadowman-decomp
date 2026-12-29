@@ -1,94 +1,102 @@
-typedef struct { f32 x, y, z; } Vec178;
-typedef struct { u8 pad0[0x18]; f32 rot; u8 pad1C[8]; Vec178 pos; } Part178;
+typedef struct { f32 x, y, z; } PuzzleVec;
+typedef struct { u8 pad0[0x18]; f32 rot; u8 pad1C[8]; PuzzleVec pos; } PuzzleModel;
 typedef struct {
     u8 pad0[4];
-    s32 type;
+    s32 index;
     u8 pad8[0xC];
-    Part178 *unk14;
-    Part178 *unk18;
-    Part178 *unk1C;
-    Part178 *unk20;
+    PuzzleModel *platform;
+    PuzzleModel *arm1;
+    PuzzleModel *lever;
+    PuzzleModel *arm2;
     u8 pad24[0x20];
-    f32 phase;
+    f32 angle;
     f32 speed;
-} Obj178;
+} PuzzleState;
 f64 sqrt(f64);
-f64 func_8011B5E0(f64);
-f64 func_8011B910(f64);
-f64 func_8011BDB0(f64);
-u32 func_80113AD0(void);
-s32 func_80109318(s32, Vec178 *, s32);
-void func_802A1140(Vec178 *, Vec178 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-extern const Vec178 D_2035C8;
-extern f32 D_80074BC0;
+f64 asin(f64);
+f64 cos(f64);
+f64 sin(f64);
+u32 randomNext(void);
+s32 playSound(s32, PuzzleVec *, s32);
+void spawnEffect(PuzzleVec *, PuzzleVec *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+extern const PuzzleVec D_2035C8;
+extern f32 gFrameDelta;
 
-void func_80256178(Obj178 *obj) {
-    Part178 *part;
+/**
+ * Animates a puzzle's lift mechanism from the puzzle's current angle. It swings the lever by up to
+ * +/-30 degrees, turns that into radians and works out both arms from the resulting triangle — arm1
+ * on a 1085-unit link, arm2 on a 974-unit link whose tilt is mirrored for puzzle index 2 and up —
+ * then hangs the platform 663 units below arm2. While the angle is in the back half of the cycle it
+ * throws effects past the platform (otherwise, on a random frame, high beside arm1), and it plays a
+ * rumble as the angle passes pi, the wrap at 0, and 3pi/2.
+ */
+void update_puzzle_mechanism(PuzzleState *state) {
+    PuzzleModel *lever;
     f32 ang;
     f32 c;
     f32 s;
     f32 d;
-    f32 rot;
-    Vec178 pos;
-    Vec178 vel;
-    Vec178 pos2;
+    f32 armRot;
+    PuzzleVec pos;
+    PuzzleVec vel;
+    PuzzleVec pos2;
 
-    part = obj->unk1C;
-    part->rot = func_8011BDB0(obj->phase) * 30.0;
-    ang = part->rot * 0.017453294f;
-    c = func_8011B910(ang) * 728.0;
-    s = func_8011BDB0(ang) * -728.0;
+    lever = state->lever;
+    lever->rot = sin(state->angle) * 30.0;
+    ang = lever->rot * 0.017453294f;
+    c = cos(ang) * 728.0;
+    s = sin(ang) * -728.0;
     d = 728.0f;
     d -= c;
-    rot = func_8011B5E0(d * 0.000921659f) * -57.29577791868204;
-    obj->unk18->rot = rot;
-    obj->unk18->pos.y = obj->unk1C->pos.y + s - (f32) sqrt(1177225.0f - (d *= d));
-    c = func_8011B910(ang) * 1016.0;
-    s = func_8011BDB0(ang) * 1016.0;
-    obj->unk20->rot = obj->type >= 2 ? func_8011B5E0((843.0f - c) * 0.0010266941f) * -57.29577791868204
-                                     : func_8011B5E0((843.0f - c) * 0.0010266941f) * 57.29577791868204;
+    armRot = asin(d * 0.000921659f) * -57.29577791868204;
+    state->arm1->rot = armRot;
+    state->arm1->pos.y = state->lever->pos.y + s - (f32) sqrt(1177225.0f - (d *= d));
+    c = cos(ang) * 1016.0;
+    s = sin(ang) * 1016.0;
+    state->arm2->rot = state->index >= 2 ? asin((843.0f - c) * 0.0010266941f) * -57.29577791868204
+                                         : asin((843.0f - c) * 0.0010266941f) * 57.29577791868204;
     c = 1016.0f - c;
     d = -(f32) sqrt(948676.0f - c * c);
-    obj->unk20->pos.y = obj->unk1C->pos.y + s + d;
-    obj->unk14->pos.y = obj->unk20->pos.y - 663.0f;
+    state->arm2->pos.y = state->lever->pos.y + s + d;
+    state->platform->pos.y = state->arm2->pos.y - 663.0f;
     {
-        s32 r;
-        s32 r2;
+        s32 rnd;
+        s32 rnd2;
         vel = D_2035C8;
-        r = func_80113AD0();
-        if (obj->phase > 1.5707964f && obj->phase < 4.712389f) {
-            if (r & 1) {
-                pos.x = obj->unk14->pos.x + 128.0f;
+        rnd = randomNext();
+        if (state->angle > 1.5707964f && state->angle < 4.712389f) {
+            if (rnd & 1) {
+                pos.x = state->platform->pos.x + 128.0f;
                 vel.x = 5.0f;
             } else {
-                pos.x = obj->unk14->pos.x - 128.0f;
+                pos.x = state->platform->pos.x - 128.0f;
                 vel.x = -5.0f;
             }
             pos.y = 640.0f;
-            pos.z = obj->unk14->pos.z + (r & 0x1FF) - 256.0f;
-            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) func_80113AD0() % 3, 0xFF, 0xFF, 0xFF, 2);
-        } else if (r & 0x400) {
-            vel.z = obj->type >= 2 ? 8.0f : -8.0f;
-            pos.x = (r & 0x7F) + obj->unk18->pos.x - 64.0f;
+            pos.z = state->platform->pos.z + (rnd & 0x1FF) - 256.0f;
+            spawnEffect(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomNext() % 3, 0xFF, 0xFF, 0xFF, 2);
+        } else if (rnd & 0x400) {
+            vel.z = state->index >= 2 ? 8.0f : -8.0f;
+            pos.x = (rnd & 0x7F) + state->arm1->pos.x - 64.0f;
             pos.y = 1792.0f;
-            r2 = func_80113AD0() & 0x7F;
-            pos.z = obj->type >= 2 ? r2 - 0x81A : r2 + 0x4E7;
-            func_802A1140(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) func_80113AD0() % 3, 0xFF, 0xFF, 0xFF, 2);
+            rnd2 = randomNext() & 0x7F;
+            pos.z = state->index >= 2 ? rnd2 - 0x81A : rnd2 + 0x4E7;
+            spawnEffect(&pos, &vel, 0.98f, 16.0f, 60.0f, 0x1C, (s32) randomNext() % 3, 0xFF, 0xFF, 0xFF, 2);
         }
-        if (obj->phase > 3.1415927f && obj->phase - obj->speed * D_80074BC0 < 3.1415927f) {
-            pos.x = obj->unk14->pos.x;
+        if (state->angle > 3.1415927f && state->angle - state->speed * gFrameDelta < 3.1415927f) {
+            pos.x = state->platform->pos.x;
             pos.y = 640.0f;
-            pos.z = obj->unk14->pos.z;
-            func_80109318(0x190, &pos, 0);
+            pos.z = state->platform->pos.z;
+            playSound(0x190, &pos, 0);
         }
     }
-    if (obj->phase - obj->speed * D_80074BC0 < 0.0f) {
-        pos2.x = obj->unk18->pos.x;
+    if (state->angle - state->speed * gFrameDelta < 0.0f) {
+        pos2.x = state->arm1->pos.x;
         pos2.y = 1792.0f;
-        pos2.z = obj->type >= 2 ? -2010.0f : 1319.0f;
-        func_80109318(0x190, &pos2, 0);
+        pos2.z = state->index >= 2 ? -2010.0f : 1319.0f;
+        playSound(0x190, &pos2, 0);
     }
-    if (obj->phase > 4.712389f && obj->phase - obj->speed * D_80074BC0 < 4.712389f) {
-        func_80109318(0x1A3, &obj->unk20->pos, 0);
+    if (state->angle > 4.712389f && state->angle - state->speed * gFrameDelta < 4.712389f) {
+        playSound(0x1A3, &state->arm2->pos, 0);
     }
 }

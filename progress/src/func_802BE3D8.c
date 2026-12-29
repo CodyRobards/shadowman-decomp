@@ -46,7 +46,7 @@ M2C_UNK func_802BAF28();                            /* extern */
 M2C_UNK func_802BB408();                            /* extern */
 M2C_UNK func_802BBAE4();                            /* extern */
 M2C_UNK func_802BBAEC();                            /* extern */
-M2C_UNK func_802BBD98();                            /* extern */
+M2C_UNK try_player_approach();                            /* extern */
 M2C_UNK func_802BC2F4();                            /* extern */
 M2C_UNK func_802BC8F0(M2C_UNK);                     /* extern */
 M2C_UNK func_802BCA28();                            /* extern */
@@ -465,7 +465,7 @@ block_19:
             }
             func_802BD2B0();
             func_802BBAEC();
-            func_802BBD98();
+            try_player_approach();
             func_802BE2D0();
             zp = (f32 *)&D_80030E40;
             zp[1] = temp_f20;

@@ -121099,7 +121099,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "[Released without compiling it once; notes not checked by a compile.] Candidate revision 064da997154d13ed56be (historical best ~6817, unverified this session) is a full 343-instruction reconstruction. Known blocker: target emits inlined `cvt.d.s / sqrt.d / cvt.s.d`; candidate uses `__builtin_sqrtd` (not a real builtin -> unresolved call). Accepted game knowledge says double-sqrt inlining needs a compiler/profile flag (e.g. -ffast-math), not C spelling; `__builtin_sqrtf` would emit sqrt.s (wrong opcode). No search_flags/try_compiler tool is available in this CLI, so cannot test profiles here. Also note the handoff claim that separate if/else calls with D_80075518 as the literal arg for all three ini... was untested. Next step: if a flag tool becomes available, test -ffast-math / alternative compiler to inline sqrt.d, then revisit argument spelling.",
   "by": "opencode-hy4-flash-4",
   "created_at": 1796848075.2023852,
@@ -124056,7 +124056,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:1fc4f785bed018b4c0c60ed484099c47cecaa7787ea0c6c7a4a33e7ca28d7a2c"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "Best 6817 rev 064da99 verified. sqrt((f64)..) 7022, __builtin_sqrtf 7117, local repairs worse/equal. Frame 0x88 vs 0x80 from sqrt fallback live range.",
   "by": "opencode-muse-ember-1.1-free-low-1",
   "created_at": 1796872094.7973778,
@@ -125052,7 +125052,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:1fc4f785bed018b4c0c60ed484099c47cecaa7787ea0c6c7a4a33e7ca28d7a2c"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "Best 6817 rev 064da99. Blocker: target inlines sqrt.d, candidate jal __builtin_sqrtd + NaN guard, frame 0x88 vs 0x80, register cascade. Accepted: needs -ffast-math profile. Secondary: slot pointer encoding.",
   "by": "opencode-muse-ember-1.1-free-low-1",
   "created_at": 1796878842.528925,
@@ -131353,7 +131353,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:af358f274fb84d6fb685f9ee8da1cd761f2c0eb5d5df1ce14aac2878b996a829"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "Cannot get closer from C: the only remaining structural difference (NaN guard + fallback sqrt call, which adds an $f22 save, the 0x88 frame and the whole register cascade) is gated in gcc expand_builtin on flag_fast_math. No C spelling suppresses it, and this connection exposes no compiler-profile/flag tool. Same blocker recorded across ~15 sibling functions (func_8029EEBC, func_8023EF3C, func_802BCB58, ...). Behavior-correct candidate: rev 91e7bad128faa22b4ff0 (real sqrt((f64)...), 6837). The 'sqrt is not a known symbol' link note is the fallback call itself and goes away under -ffast-math. Next step: judge that revision with per-function -ffast-math, then fix regalloc.\nreal sqrt((f64)(dx*dx+dy*dy+dz*dz)) under the ordinary profile\n6837: sqrt.d is emitted but with the c.eq.d/fallback jal sqrt, an extra $f22 save, and a 0x88 frame vs 0x80",
   "by": "claude-opus-5-5-high-1",
   "created_at": 1797038792.4060585,
@@ -135782,7 +135782,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e09105962d1f84b8368b5fe0d97a52ef3cf12f14a59d0895ad3c2798c77e102e"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "Target inlines sqrt.d (frame 0x80); all C spellings tried emit a call + NaN guard (frame 0x88, sdc1 $f22). Only matched inliner func_8028D200 uses fabsf (abs.s present there, absent in this target). Needs -ffast-math or a nonneg proof for x*x this GCC lacks. 205 diff rows remain. No compiler-flag tools in this session.\nsqrt ((f64)sum) scored 6837; __builtin_sqrt((f64)sum) scored 6492. Both emit jal + NaN guard, frame 0x88.\nNo spelling inlined sqrt.d. Target has cvt.d.s/sqrt.d/cvt.s.d with no guard and no abs.s; the c.lt.s there is the angle wrap.",
   "by": "opencode-hy4-flash-14",
   "created_at": 1797498375.633569,
@@ -137147,7 +137147,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "Improved 6492 -> 6152 (82.0%) with the pointer_walk_to_index local repair: use `slot[i].active` / `slot[i].actor` and `i++`, removing `slot++` and the `slot = (ActorSlot *)((u8 *)&D_80044EB0 + 0x370)` pointer walk (keep `slot` as that base). Best revision d245304b249e1c3e29ad. Rejected: `s32 i = 0;` + removing `i = 0;` (6672); swapping `flags = 2;` before `duration = 0x19;` (6162, 10 worse; swapped register assignment: target duration->$s5, flags->$s6, that version duration->$s6, flags->$s7); pointer_argument_alias (6622). Unmeasured local repair: outer_cursor_entry_copy (copy `actor` into a local `__repair_entry_actor` before the angle branch and use it for `__repair_entry_actor->yaw`). Hard blocker unchanged: target has `sqrt.d $f0,$f0` with frame -0x80; candidate emits a call + NaN guard (`sdc1 $f22,0x80($sp)`, frame -0x88) because flag_fast_math is off; no C spelling suppresses it and no flag/profile tool is exposed here. Linker diagnostic: `__builtin_sqrtd` is not a known symbol in this project \u2014 resolve against the target relocation before more instruction-sequence changes. Remaining 202 diff rows are mostly register cascade (146 register, 20 operand, 10 opcode).",
   "by": "opencode-hy4-flash-15",
   "created_at": 1797513453.5968003,
@@ -137255,7 +137255,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e4f3f8110f597391355318d2e155d608fe6668fb8547889caf545a5cd5faea87"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 6152 (82%, 205 diff rows) after pointer_walk_to_index local repair (use slot[i].active/slot[i].actor + i++). Blocked by compiler settings: target inlines sqrt.d with no NaN guard (frame 0x80); every C spelling emits jal + guard (frame 0x88, sdc1 $f22). Current `__builtin_sqrtd` is unresolved (jal ?__builtin_sqrtd); `sqrt` scored 6837, `__builtin_sqrt` 6492. Needs -ffast-math/faster-math profile, unavailable here. Best revision d245304b249e1c3e29ad.",
   "by": "opencode-hy4-flash-13",
   "created_at": 1797514990.1052828,
@@ -137335,7 +137335,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:379e5ff4e37243153e634b08a9b3ae1d6f9827d38706855975df49f79702bced"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "[Released without compiling it once; notes not checked by a compile.] Extremely large function; 100 attempts across 10 agents, best 6152. Semantics appear complete; residual is compiler scheduling of grouped Vec3 copies around func_802C8DBC calls and the originalMotion/Position restores. 14+ cached local-repair proposals remain at generation budget (resume on next pass). Read get_function(section=history) before repeating. Prior dead ends: widening ActorSlot alias to player, moving i init across loop, argument-pointer repair variants.",
   "by": "opencode-hy4-flash-16",
   "created_at": 1797516068.1635294,
@@ -141791,7 +141791,7 @@
   "score_after": 11066
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "Candidate can now compile to a partial score after replacing the m2c placeholder with Y-position delta and correcting byte offset for the entity list. Current best score 29409; overall structure remains poor (stack frame -0x68 vs target -0x80). Linker still reports sqrt/__builtin_sqrt unresolved and target uses sqrt.d instruction; check the exact supported intrinsic/math symbol or use assembly relocation evidence. Also fix byte arithmetic for &D_8007558C - 0x24 (target base D_80075568), then inspect real diff. Next step: inspect function tail/assembly and measured C to reconstruct loop and data structure types.\nReplace placeholder with vertical delta; cast entity-list offset to s8*; test builtin sqrt variant.\nVertical delta improved score 29509\u219229409; builtin variant scored worse and remained unresolved at link.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795545850.5463607,
@@ -144838,7 +144838,7 @@
   "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:73b1c2291989261d7f5c3951eb4f9cdd528643fbc08a251624c2cccc3322818d"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "Stalled at low effort. Best compiling candidate is revision cfebbdcf5f0e99940df1 at score 31784 (7.3%, 77 of 343 target insns, a stub). Saved best is 26787, which is better, so restore it with get_candidate(base=\"saved_best\") before continuing. Compile fixes needed: the globals D_80044E90, D_80044EB0, D_80075568, D_8002DBD0 and D_80075518 must be declared extern (done in the candidate). Target frame is -0x80 with sw $ra at 0x6c and saves at 0x50..0x68, and the candidate's frame is -0x40. Next step: rebuild the control flow from the target asm (a 5-iteration loop over 0xC-byte entries at D_80044EB0+0x370, with an early exit when the entry at +0x20 is NULL or its flag at +0x18 has bit 2 clear), then fix the frame size. Do not tune registers until the body exists.",
   "by": "claude-haiku-low-2",
   "created_at": 1795877775.758331,
@@ -153865,7 +153865,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f4468961cff20cfa2a7dcd684affadeed19c2bb02791641d072bfb03c82b6fcd"
  },
  {
-  "function": "func_802BBD98",
+  "function": "try_player_approach",
   "text": "Revision 5a4961e35cb6a39cf57c remains saved (8037). Reusing turn as the displacement-squared local scored 8042 and kept the extra FP save/frame 0x88. SN64 leaves __builtin_sqrtd unresolved while target does cvt.d.s / sqrt.d / cvt.s.d. Next step: test separate if/else calls with D_80075518 as the literal argument for all three initial animation IDs (0x53, 0x55, 0x54), retaining the anim pointer for trailing calls. The target branches to a shared jal with separate addiu $a1,%lo(D_80075518) in each arm. The variant judge released the claim at its attempt limit before this probe ran.",
   "by": "codex-gpt-6.2-sol-high-1",
   "created_at": 1796512155.854634,

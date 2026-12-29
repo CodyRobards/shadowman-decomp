@@ -35,7 +35,7 @@ void func_802C8DBC(void);
 double sqrt(double);
 #define SQ(x) ((x) * (x))
 
-void func_802BBD98(void)
+void try_player_approach(void)
 {
     Vec3_BD98 oldPos;
     Vec3_BD98 testPos;
