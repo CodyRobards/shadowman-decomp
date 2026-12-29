@@ -46,7 +46,7 @@ typedef struct {
 
 extern MotionPlayer D_80075518;
 extern u16 D_80075534, D_8004541C;
-extern s32 D_80052774, D_80074BB0;
+extern s32 D_80052774, gLevelId;
 extern f32 D_80045418;
 extern MotionAccumulator D_80030E40;
 extern MotionVec D_8007BE08, D_8007BE68, D_8007BEB8;
@@ -137,7 +137,7 @@ void func_80266F18(MotionObject *obj) {
         y += D_80074BC0 * v.y;
         z += D_80074BC0 * v.z;
     }
-    if (D_80074BB0 != 12 && D_209890[D_80074BB0].enabled == 1) {
+    if (gLevelId != 12 && D_209890[gLevelId].enabled == 1) {
         if (y < -30.0f) {
             y = -30.0f;
         }

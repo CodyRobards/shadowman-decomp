@@ -47,7 +47,7 @@ s32 randomNext(void);
 void func_8023B094(Actor_D6A0 *);
 s32 func_8026F8FC(void);
 void set_actor_state(u8);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 f32 func_802712B0(f32, f32);
 s32 play_actor_anim(s32, s32);
 s32 force_play_actor_anim(s32, s32);
@@ -102,13 +102,13 @@ void func_8028D6A0(void)
             if (a > 170.0f && a < 190.0f) {
                 gActor->turn *= 0.75f;
             }
-            func_80270E0C(gActor->turn);
+            turn_body_yaw(gActor->turn);
         } else {
             gActor->unkD0 = 5.0f;
             if (gActor->turn != 0) {
                 turn = fabs(gActor->turn);
                 if (turn < func_802712B0(gBody->yaw, gActor->unk2C)) {
-                    func_80270E0C(gActor->turn);
+                    turn_body_yaw(gActor->turn);
                     if (gActor->unk96 == 1) {
                         gActor->unkD0 = 10.0f;
                     } else {

@@ -1,7 +1,7 @@
 struct S { char pad[0x1C]; f32 f; };
 extern struct S *gBody;
 
-void func_80270E0C(f32 arg0) {
+void turn_body_yaw(f32 arg0) {
     struct S *p = gBody;
     f32 v;
     v = p->f;

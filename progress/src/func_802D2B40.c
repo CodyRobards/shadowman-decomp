@@ -7,7 +7,7 @@ s32 func_802D6260();
 extern s32 D_800458F4;
 extern s32 D_80045B64[];
 extern char D_8004AE10[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_8007C2F8;
 extern void *D_8007C324;
 extern s8 D_8007C328;
@@ -28,7 +28,7 @@ void func_802D2B40(s32 arg0) {
     D_8007C328 = 0;
     if (arg0 >= 0) {
         D_8007C2F8 = 1;
-        base = D_80045B64[D_80074BB0];
+        base = D_80045B64[gLevelId];
         e = (s32 *)(arg0 * 0x14 + base);
         cb = (s32 (*)(void *))e[0];
         D_8007C440 = base;

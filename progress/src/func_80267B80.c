@@ -10,7 +10,7 @@ void func_8026B618(s32, s32);
 s32 func_8026E2F4(s32);
 void func_802A2388(s32, s32, s32, s32, s32);
 void func_802D2B40(s32);
-extern s32 D_80030C74, D_80074BB0, gAltViewActive, D_800753E4, D_80075510, D_800755F8;
+extern s32 D_80030C74, gLevelId, gAltViewActive, D_800753E4, D_80075510, D_800755F8;
 extern S75518 D_80075518;
 extern s32 gCamera[], D_8007558C[], D_8007DC30[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
@@ -48,7 +48,7 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
         if (arg1 == 3) {
             func_802A2388(3, arg0, arg2, 0, 0x6E);
         } else {
-            func_802A2388(0xA, arg0, arg2, 0, D_80074BB0 ? 0x32A : 0x6E);
+            func_802A2388(0xA, arg0, arg2, 0, gLevelId ? 0x32A : 0x6E);
         }
         return;
     }

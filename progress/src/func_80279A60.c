@@ -71,7 +71,7 @@ void func_80239A3C(f32);
 void func_80239A94(f32);
 void func_8023A0DC(f32, f32, f32, f32 *, void *);
 void set_actor_state(u8);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 f32 func_802712B0(f32, f32);
 f32 func_80272214(f32);
 f32 func_80272260(void);
@@ -190,7 +190,7 @@ void func_80279A60(void) {
                 gActor->mAC = gActor->mAC * *(f32 *)0x214434;
                 gActor->mAE = gActor->mAE * *(f32 *)0x214434;
             }
-            func_80270E0C(gActor->mAC);
+            turn_body_yaw(gActor->mAC);
         } else if (gActor->mAC != 0) {
             save[0] = gActor->x70;
             save[1] = gActor->y74;
@@ -199,7 +199,7 @@ void func_80279A60(void) {
             gActor->vD0 = *(f32 *)0x214438;
             d = fabs(gActor->mAC);
             if (d < func_802712B0(a, gActor->m2C)) {
-                func_80270E0C(gActor->mAC);
+                turn_body_yaw(gActor->mAC);
                 return;
             }
         }
@@ -219,7 +219,7 @@ void func_80279A60(void) {
             func_80109A1C(p->m108, p);
             func_80274468();
         }
-        func_80270E0C((randomNext() & 0xF) + 0xF);
+        turn_body_yaw((randomNext() & 0xF) + 0xF);
         if (gBody->f18 < *(f32 *)0x214440) {
             gBody->f18 = gBody->f18 + *(f32 *)0x214444;
         }

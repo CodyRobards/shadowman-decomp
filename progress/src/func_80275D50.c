@@ -13,7 +13,7 @@ typedef struct {
 } S75D50;
 extern const E209890 D_209890[];
 extern E212078 gWeaponInfo[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern S75D50 *gActor;
 extern u8 D_80052777;
 extern void func_8026F6BC(s32);
@@ -23,7 +23,7 @@ static inline s32 clear75D50(s32 flags) {
 }
 
 void func_80275D50(u8 arg0, u8 arg1) {
-    if (D_209890[D_80074BB0].unk8 == 1) {
+    if (D_209890[gLevelId].unk8 == 1) {
         if (gActor->unk5A < gWeaponInfo[gActor->unk40].unk6) {
             gActor->unk48 |= 0x28000;
             func_8026F6BC(arg0);

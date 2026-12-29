@@ -5,7 +5,7 @@ extern E212078 gWeaponInfo[];
 extern P6A4FC *gBody;
 extern P7AFF8 *gActor;
 void set_actor_state(s32);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 f32 func_802712B0(f32, f32);
 
 s32 func_80277400(u8 arg0) {
@@ -25,7 +25,7 @@ s32 func_80277400(u8 arg0) {
         gActor->flags &= ~0x400000;
         return 1;
     }
-    func_80270E0C(gActor->s5C);
+    turn_body_yaw(gActor->s5C);
     return 0;
 }
 

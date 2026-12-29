@@ -32,7 +32,7 @@ extern char D_80036AF8[];
 extern s32 D_800458F0;
 extern u32 *D_8005387C;
 extern s32 D_8005EA14;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_80074BF0;
 extern u8 D_8007C2E1;
 
@@ -75,7 +75,7 @@ void func_8025D2AC(void) {
     func_8022DEB0();
     func_80242E68();
     if (D_8007DB78.unk6 == 0 && D_800458F0 == 0) {
-        func_80268F50(D_209890[D_80074BB0].unk8);
+        func_80268F50(D_209890[gLevelId].unk8);
     }
     func_8025D540();
 }

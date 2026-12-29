@@ -22,7 +22,7 @@ extern ParticleState95904 *D_80036960;
 extern ParticleOrigin95904 gCamera;
 extern u8 D_8007B360[4];
 extern u8 D_800369F8[], D_80036A58[];
-extern s32 D_80052770[], D_80074BB0, loadedObject;
+extern s32 D_80052770[], gLevelId, loadedObject;
 
 void *func_80109918(s32, s32, u16);
 void func_80109A1C(void *);
@@ -60,7 +60,7 @@ void func_80295904(void) {
         if (D_80036960->sound == NULL) {
             D_80036960->sound = func_80109918((s32)&gCamera.origin, 0x7F, 0x1AE);
         }
-        if (D_80074BB0 == 0xE) {
+        if (gLevelId == 0xE) {
             updateEffectParticles(D_80036960, D_80036A58, 0xA0, 0x100);
         } else {
             updateEffectParticles(D_80036960, D_800369F8, 0xA0, 0x100);
@@ -74,7 +74,7 @@ void func_80295904(void) {
         }
         break;
     case 1:
-        if (D_80074BB0 == 0xE) {
+        if (gLevelId == 0xE) {
             updateEffectParticles(D_80036960, D_80036A58, 0xA0, 0x100);
         } else {
             updateEffectParticles(D_80036960, D_800369F8, 0xA0, 0x100);

@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x1C]; f32 f1C; u8 pad20[4]; V3 pos; u8 pad30[4]; u8 ro
 s32 randomNext();
 f32 yaw_between_points(V3 *, V3 *);
 void func_8023A0DC(f32, f32, f32, V3 *, void *);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
 void func_802A5EC4(V3 *, V3 *, void *, s32, s32, s32);
 extern char D_217B6C[];
@@ -24,7 +24,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     s32 a;
     s32 b;
 
-    func_80270E0C(*(f32 *)0x2144D8);
+    turn_body_yaw(*(f32 *)0x2144D8);
     *(s32 *)&rot.x = 0;
     *(s32 *)&rot.z = 0;
     rot.y = gBody->f1C - *(f32 *)0x2144DC;
@@ -62,6 +62,6 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
         func_8023A0DC(0.0f, 0.0f, -200.0f, &out, gBody->rot);
     } } while (0); } while (0);
     func_802A5EC4(&off, &out, D_217B6C, 0, 1, gActor[0x40]);
-    func_80270E0C(*(f32 *)0x2144F8);
+    turn_body_yaw(*(f32 *)0x2144F8);
 }
 

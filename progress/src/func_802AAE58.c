@@ -4,7 +4,7 @@ s32 func_80268AF8(s32);
 s32 func_802A6548(void *, s32);
 s32 func_802A7CD4(void *);
 extern s32 D_800458F0;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 
 typedef struct { f32 x, y, z; } Position;
 
@@ -40,7 +40,7 @@ void func_802AAE58(void *arg0) {
     temp_fv0 = (*(f32 *)((u8 *)arg0 + 0x30) * *(f32 *)((u8 *)arg0 + 0x28)) + *(f32 *)0x2164E8;
     *(f32 *)((u8 *)arg0 + 0x30) = temp_fv0;
     *(f32 *)((u8 *)arg0 + 0x2C) = temp_fv0;
-    if ((D_800458F0 == 0) || (D_80074BB0 == 0x11) || (D_80074BB0 == 0x12)) {
+    if ((D_800458F0 == 0) || (gLevelId == 0x11) || (gLevelId == 0x12)) {
         if (*(f32 *)((u8 *)arg0 + 0x28) < *(f32 *)0x2164EC) {
             func_802A6548((u8 *)arg0 + 0x78, 0x1A);
         } else {

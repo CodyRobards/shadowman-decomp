@@ -2,7 +2,7 @@ s32 playSound(s32, void *, s32);
 f32 func_802369D8(void *, void *);
 void func_80254840(void *, f32);
 extern s32 D_80052770[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_8007558C;
 
 typedef struct { s32 state; f32 target; s32 rising; s32 timer; } Rec8024EE04;
@@ -31,7 +31,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
         if (info->kind == 3) {
           playSound(0x14C, pos, 0);
         } else {
-          switch (D_80074BB0) {
+          switch (gLevelId) {
           case 1:
           case 3:
           case 0x11:
@@ -66,7 +66,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
       if (obj->y <= rec->target) {
         obj->y = rec->target;
         rec->state = 0;
-        switch (D_80074BB0) {
+        switch (gLevelId) {
         case 1:
         case 3:
         case 0x11:
@@ -80,7 +80,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
       if (rec->target <= obj->y) {
         obj->y = rec->target;
         rec->state = 0;
-        switch (D_80074BB0) {
+        switch (gLevelId) {
         case 1:
         case 3:
         case 0x11:

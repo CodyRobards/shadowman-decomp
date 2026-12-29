@@ -15,7 +15,7 @@ extern u8 D_8005EA0F;
 extern s32 D_8005EA14;
 extern s32 D_8006973C;
 extern s32 D_800698A0;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern u8 D_80075518[];
 extern u8 gCamera[];
 
@@ -37,7 +37,7 @@ void func_8025C2B0(void) {
     {
         s32 a0 = D_8005EA14;
         e_1 = D_209890;
-        e_2 = e_1 + D_80074BB0 * 0x34;
+        e_2 = e_1 + gLevelId * 0x34;
         func_802D0B28(a0, *(s32 *)(e_2 + 4), 1);
     }
     p = gCamera;

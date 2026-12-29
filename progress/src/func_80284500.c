@@ -5,7 +5,7 @@ extern P45 *gBody;
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 s32 playSound();
 u32 randomNext(void);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 void apply_actor_damage(void);
 s32 func_802745C4(s32, s32, s32, s32);
 void func_80284744(void);
@@ -34,7 +34,7 @@ void func_80284500(void) {
             }
         }
         if (gActor->a4 > 0) {
-            func_80270E0C(gActor->a6);
+            turn_body_yaw(gActor->a6);
             if (--gActor->a4 <= 0) {
                 gActor->a0 = 0;
                 gActor->a2 = (randomNext() & 0x1F) + 0x1F;

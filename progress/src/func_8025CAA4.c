@@ -12,7 +12,7 @@ void func_8025C8FC(void);
 void func_802D0B28(s32, s8, s32);
 extern u8 D_20A0B0[];
 extern s8 D_8007DB78;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern S_5CAA4 D_80075F20;
 extern O_5CAA4 gCamera;
 extern T_5CAA4 D_209890[];
@@ -23,24 +23,24 @@ extern V_5CAA4 D_80074F70;
 
 void func_8025CAA4(void) {
     func_802D0850(D_20A0B0);
-    D_80074BB0 = D_8007DB78;
+    gLevelId = D_8007DB78;
     if (func_8026E2F4(0x20) != 0) {
-        switch (D_80074BB0) {
+        switch (gLevelId) {
         case 1:
-            D_80074BB0 = 0x11;
+            gLevelId = 0x11;
             break;
         case 2:
-            D_80074BB0 = 0x12;
+            gLevelId = 0x12;
             break;
         case 3:
-            D_80074BB0 = 0x13;
+            gLevelId = 0x13;
             break;
         case 0:
-            D_80074BB0 = 0x10;
+            gLevelId = 0x10;
             break;
         }
     }
-    switch (D_80074BB0) {
+    switch (gLevelId) {
     case 1:
     case 2:
     case 3:
@@ -65,16 +65,16 @@ void func_8025CAA4(void) {
         break;
     case 0:
         if (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3) {
-            D_80074BB0 = 0x10;
+            gLevelId = 0x10;
         }
         break;
     case 20:
         break;
     }
-    func_8025BF90(D_80074BB0);
+    func_8025BF90(gLevelId);
     if (D_80075F20.flag == 0) {
         P_5CAA4 *p;
-        u8 id = D_209890[D_80074BB0].id;
+        u8 id = D_209890[gLevelId].id;
         gCamera.unk71 = id;
         func_802D0B28(D_8005EA14, id, 1);
         p = D_8005E9F0;

@@ -39,7 +39,7 @@ s32 playSound(s16, Vec3 *, s32);
 s32 randomNext(void);
 void set_actor_state(u8);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 void apply_actor_damage(void);
 u8 func_80272144(f32, u8);
 void func_802745C4(s32, s32, s32, s32);
@@ -110,7 +110,7 @@ void func_8028FAC0(void)
     case 2:
         if (gActor->fieldAC != 0) {
             gActor->fieldAC--;
-            func_80270E0C((s8)gActor->field9C);
+            turn_body_yaw((s8)gActor->field9C);
         }
         if (gActor->fieldA4 != 0) {
             gActor->fieldA4--;

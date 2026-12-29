@@ -18,7 +18,7 @@ void func_8022ECC0(s32,s32);
 void func_802428D8(void);
 void func_802D5668(void);
 void func_802DA9F0(s32);
-extern char D_101760[];
+extern char statsFont[];
 extern u8 D_8002C1BD;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
@@ -47,7 +47,7 @@ void func_802D65E8(void)
     D_8007DB68.unkC -= D_80052776*2;
     if ((s16)D_8007DB68.unkC < 0) D_8007DB68.unkC += 0xFE;
     v = abs((s16)D_8007DB68.unkC - 0x7F)*2;
-    func_802214F8(D_101760, D_80045F90[D_8007DB78.unk8E], 0xBE, 0xFF, 0xFF, 0xFF, v);
+    func_802214F8(statsFont, D_80045F90[D_8007DB78.unk8E], 0xBE, 0xFF, 0xFF, 0xFF, v);
     if (D_8007DB68.unk4 == 0) D_8007DB68.unk4 = func_80104BF0(D_8004AE08, 0x3B);
     func_8021FB8C((s16)(screenScaleX * *(f32 *)0x21D4A4), (s16)(screenScaleY * *(f32 *)0x21D4A8), (s16)(screenScaleX * *(f32 *)0x21D4AC), (s16)(screenScaleY * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.unk4, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
     func_802DA9F0(0);

@@ -6,7 +6,7 @@ typedef struct { u8 p0[8]; O536 *obj; } A536;
 typedef struct { u8 p0[0x24]; f32 x; f32 y; f32 z; } G536;
 extern G536 gCamera;
 extern void *D_8002E0A4;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_8007558C;
 extern A536 *D_8007BDD4;
 void func_802534E0(A536 *, B536 *);
@@ -30,7 +30,7 @@ void func_802536E8(A536 *arg0) {
         d->state = 1;
         break;
     case 1:
-        if (D_80074BB0 != 0xE) {
+        if (gLevelId != 0xE) {
             d->pos = o->pos;
         }
         {
@@ -45,10 +45,10 @@ void func_802536E8(A536 *arg0) {
             d->t = d->pos.y + (f32)d->offset;
             if (o->pos.y != d->t) {
                 o->flag = 0;
-                if (D_80074BB0 != 0xE) {
+                if (gLevelId != 0xE) {
                     d->pos = o->pos;
                     d->state = (d->t > o->pos.y) ? 3 : 4;
-                    if (D_80074BB0 == 9) {
+                    if (gLevelId == 9) {
                         playSound(0xF0, (s32)&D_8007558C, 0);
                     }
                 } else {

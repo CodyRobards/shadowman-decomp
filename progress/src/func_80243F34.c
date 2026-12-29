@@ -2,7 +2,7 @@ typedef struct { s32 a, b, c, d; } Words4;
 extern s32 D_20289C;
 extern s32 D_8002D4A8;
 extern s32 D_8002D4AC;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 s32 func_80245684(void *);
 void func_80245614(void *);
 void func_80107D8C(s32, s16, s32, s32);
@@ -20,7 +20,7 @@ s32 func_80243F34(void *arg0) {
     s8 *temp;
 
     *(Words4 *)&sp10 = *(Words4 *)&D_20289C;
-    if (D_80074BB0 == 9) {
+    if (gLevelId == 9) {
         var_s0 = &D_8002D4A8;
         var_s1 = 0;
     } else {
@@ -44,7 +44,7 @@ s32 func_80243F34(void *arg0) {
                 }
                 temp = (s8 *)&sp10 + var_a0;
                 func_80107D8C(0, (s16) *(u16 *)(temp + 2), 1, 0x7F);
-                if (D_80074BB0 == 9) {
+                if (gLevelId == 9) {
                     func_802430C4();
                 } else {
                     func_80243130();

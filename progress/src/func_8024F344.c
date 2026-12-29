@@ -6,7 +6,7 @@ s32 playSound(s32, void *, s32);
 f32 yaw_between_points(void *, void *);
 s32 func_8026E2F4(s32);
 extern s32 D_8005EA0C;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_8007558C;
 extern u8 D_8007AFE0;
 
@@ -18,14 +18,14 @@ void func_8024F344(Arg_4F *arg0) {
     f32 diff;
 
     s->angle = (s32)info->unk14;
-    if (s->state == 0 && (!((D_80074BB0 == 0x13 || D_80074BB0 == 3) && D_8005EA0C == 0x10) || D_8007AFE0 == 0)) {
+    if (s->state == 0 && (!((gLevelId == 0x13 || gLevelId == 3) && D_8005EA0C == 0x10) || D_8007AFE0 == 0)) {
         s->base = obj->unk1C;
         s->state = 2;
         if (arg0->unk14 != 0x170) {
             if (info->unk28 == 3) {
                 sound = 0x14C;
             } else {
-                switch (D_80074BB0) {
+                switch (gLevelId) {
                 case 1:
                 case 3:
                 case 0x11:
@@ -58,7 +58,7 @@ void func_8024F344(Arg_4F *arg0) {
         if (diff < 0.0f) {
             s->dir = 1;
         }
-        if (D_80074BB0 == 1 || D_80074BB0 == 0x11) {
+        if (gLevelId == 1 || gLevelId == 0x11) {
             if (s->dir != 0) {
                 s->dir = 0;
             } else {

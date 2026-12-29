@@ -59,7 +59,7 @@ s32 randomNext(void);
 s32 func_8026F760(f32);
 s32 func_8026FD80(f32, s32);
 void set_actor_state(u8);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 s32 play_actor_anim(s32, s32);
 void func_80272314(s16, s32);
 u16 func_80273800(void);
@@ -148,7 +148,7 @@ void func_8027C270(void) {
         func_80277400(2);
         break;
     case 3:
-        func_80270E0C((f32)(randomNext() & 7));
+        turn_body_yaw((f32)(randomNext() & 7));
         gActor->m54 = 10;
         set_actor_state(2);
         break;
@@ -162,7 +162,7 @@ void func_8027C270(void) {
             }
             gActor->mA0 = randomNext() % 3 + 15;
         } else if (--gActor->mA0 > 0) {
-            func_80270E0C(gActor->m9E);
+            turn_body_yaw(gActor->m9E);
         } else {
             gActor->m92 = 0;
             set_actor_state(2);

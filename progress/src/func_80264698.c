@@ -17,7 +17,7 @@ extern s32 D_8006A5B4;
 extern s32 gAltViewActive;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
 extern s32 gAimTargets[];
@@ -111,7 +111,7 @@ void func_80264698(s32 mode)
         transform_direction(&direction, &localDirection, rot);
     }
     D_8007BD90 = 0;
-    if (D_209890[D_80074BB0].kind == 1) {
+    if (D_209890[gLevelId].kind == 1) {
         func_8026B618(mode, 2);
         func_8026B718(mode, 0);
         if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20)) {

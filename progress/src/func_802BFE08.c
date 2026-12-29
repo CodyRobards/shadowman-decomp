@@ -59,7 +59,7 @@ extern Block45930 D_80045930;
 extern s32 D_8005EA14, D_8006196C;
 extern s32 D_80072BC0, D_80072BC4, D_80072BC8, D_80072BCC, D_80072BD0, D_80072BD4, D_80072BD8, D_80072BDC, D_80072BE0, D_80072BE4, D_80072BE8;
 extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, D_80072C18, D_80072C1C;
-extern s32 D_80074BB0, gAltViewActive;
+extern s32 gLevelId, gAltViewActive;
 typedef struct { u8 pad00[8]; Instance *m8; } Node;
 extern Node *D_80075510;
 extern Anim D_80075518;
@@ -101,13 +101,13 @@ void func_802BFE08(void)
     s16 index;
     Slot *slot;
 
-    D_8007BD98 = D_209890[D_80074BB0].kind;
-    if (D_80074BB0 == 8 && D_21A15C[D_800305B8].kind == 0x10) {
+    D_8007BD98 = D_209890[gLevelId].kind;
+    if (gLevelId == 8 && D_21A15C[D_800305B8].kind == 0x10) {
         gCamera.pos.x = 21586.0f;
         gCamera.pos.y = 2763.0f;
         gCamera.pos.z = -2300.0f;
     }
-    if (D_209890[D_80074BB0].kind == 0) D_8004563C = 1;
+    if (D_209890[gLevelId].kind == 0) D_8004563C = 1;
     else D_8004563C = 0;
     D_80045930.m8 = &gCamera;
     D_80045930.mC = &D_80075518;
@@ -122,7 +122,7 @@ void func_802BFE08(void)
     D_80075518.m1E = D_80075518.m20 = D_80075518.m22 = -1;
     func_8023DF7C(&gCamera, &D_80075518, 1, 0xA, 0, 2);
     D_800755F8 = 0;
-    if (D_209890[D_80074BB0].kind == 0) {
+    if (D_209890[gLevelId].kind == 0) {
         D_8007BDF8 = 0;
         index = D_80045640[D_8004563C].index;
         D_80030E40.flags = 0;
@@ -140,7 +140,7 @@ void func_802BFE08(void)
     D_80045438 = gCamera.m34;
     gCamera.m68 = 0;
     gCamera.m30 = 1.0f;
-    if (D_80074BB0 == 0x10 && (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3 || D_8007DC04 == 4)) {
+    if (gLevelId == 0x10 && (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3 || D_8007DC04 == 4)) {
         if (D_8004563C < 2) {
             index = 5;
             D_8007BDF8 = 0;
@@ -151,7 +151,7 @@ void func_802BFE08(void)
     D_80075560 = func_801043F8(0xA28, 2, 0);
     gCamera.m80 = func_8021DD0C(D_8004AE48, index);
     func_802BFC3C();
-    if (D_209890[D_80074BB0].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
+    if (D_209890[gLevelId].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
     D_80075518.count = *D_80075518.m48;
     D_80075518.m40 = func_801043F8(D_80075518.count * 0x40, 2, 0);
     D_80075518.m44 = func_801043F8(D_80075518.count * 0x30, 2, 0);
@@ -191,7 +191,7 @@ void func_802BFE08(void)
         func_80267600();
         func_802CC1F0();
     }
-    if (D_80074BB0 == 0x14 || D_8007DB78.m8D == 0) {
+    if (gLevelId == 0x14 || D_8007DB78.m8D == 0) {
         D_80075F58.m4 = -1;
         D_80075F58.m6 = -1;
         D_80075F58.m8 = -1;
@@ -237,5 +237,5 @@ void func_802BFE08(void)
     D_8007BDF4 = 0;
     gCamera.m78 = (gCamera.m78 & 0xFFF8) | 2;
     D_80075510->m8 = &gCamera;
-    if (D_209890[D_80074BB0].kind == 2) gCamera.room = -1;
+    if (D_209890[gLevelId].kind == 2) gCamera.room = -1;
 }

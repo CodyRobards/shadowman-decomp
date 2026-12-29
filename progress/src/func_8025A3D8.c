@@ -9,7 +9,7 @@ extern s32 D_25A550;
 extern Slot8025A3D8 gActorSlots[];
 extern s32 D_80072C50[];
 extern u8 D_80072D0C;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s16 D_80075F60;
 extern s16 D_80075F62;
 
@@ -28,7 +28,7 @@ void func_8025A3D8(void *arg0) {
         for (i = 0; i < 5; i++) {
             D_80072C50[i] = 0;
         }
-        if (func_8026E2F4(func_8025A390(D_80074BB0)) != 0) {
+        if (func_8026E2F4(func_8025A390(gLevelId)) != 0) {
             obj->unk7E &= ~0x400;
             *state = 2;
         }
@@ -46,7 +46,7 @@ void func_8025A3D8(void *arg0) {
                     func_802601F4(0x14);
                     D_80075F62 = -1;
                 }
-                func_8026E26C(func_8025A390(D_80074BB0));
+                func_8026E26C(func_8025A390(gLevelId));
                 playSound(0xEA, obj->pos, 0);
             }
         }

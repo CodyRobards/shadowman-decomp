@@ -44,7 +44,12 @@ static inline void turn(s32 side, s8 dir)
   play_body_anim(side, -1, 50);
   ACT->direction = dir;
 }
-void update_actor_turning(s32 left, s32 center, s32 right)
+/**
+ * Turns the actor toward its stored target point: aims the body's yaw and pitch at the target, plays
+ * the caller's left/center/right turn animations to step the facing around, and ticks the phase timers
+ * that switch the actor's state when it gets close to the target or a request arrives.
+ */
+void update_actor_turning(s32 leftAnim, s32 centerAnim, s32 rightAnim)
 {
   f32 yaw;
   f32 pitch;
@@ -100,16 +105,16 @@ void update_actor_turning(s32 left, s32 center, s32 right)
     if (magnitude > 180.0) {
       if (360.0 - magnitude > 20.0) {
         if (delta < 0.0f) {
-          turn(left, 1);
+          turn(leftAnim, 1);
         } else {
-          turn(right, 3);
+          turn(rightAnim, 3);
         }
       }
     } else if (magnitude > 20.0) {
       if (delta < 0.0f) {
-        turn(right, 3);
+        turn(rightAnim, 3);
       } else {
-        turn(left, 1);
+        turn(leftAnim, 1);
       }
     }
   } else if (ACT->direction == 1) {
@@ -134,14 +139,14 @@ void update_actor_turning(s32 left, s32 center, s32 right)
     magnitude = fabs(delta);
     if (magnitude > 180.0) {
       if (360.0 - magnitude < 20.0) {
-        turn(center, 2);
+        turn(centerAnim, 2);
       } else if (delta >= 0.0f) {
-        turn(right, 3);
+        turn(rightAnim, 3);
       }
     } else if (magnitude < 20.0) {
-        turn(center, 2);
+        turn(centerAnim, 2);
     } else if (delta < 0.0f) {
-        turn(right, 3);
+        turn(rightAnim, 3);
     }
   } else if (ACT->direction == 3) {
     if (ACT->phase == 1) {
@@ -164,14 +169,14 @@ void update_actor_turning(s32 left, s32 center, s32 right)
     magnitude = fabs(delta);
     if (magnitude > 180.0) {
       if (360.0 - magnitude < 20.0) {
-        turn(center, 2);
+        turn(centerAnim, 2);
       } else if (delta < 0.0f) {
-        turn(left, 1);
+        turn(leftAnim, 1);
       }
     } else if (magnitude < 20.0) {
-        turn(center, 2);
+        turn(centerAnim, 2);
     } else if (delta >= 0.0f) {
-        turn(left, 1);
+        turn(leftAnim, 1);
     }
   }
 }

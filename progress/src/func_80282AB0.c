@@ -145,7 +145,7 @@ extern s32 D_8007558C;
 extern u32 D_80052774;
 extern u16 D_80052776;
 extern f32 D_80075590;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern Room D_00209890[];
 extern u8 D_8007B008;
 extern char D_00214C30[];
@@ -292,7 +292,7 @@ void func_80282AB0(void) {
             D_8007B1A0->m142 = 0;
         }
     }
-    if (!(gActor->m3B == 0xD || gActor->m3B == 0xE) || D_00209890[D_80074BB0].m8 == 1) {
+    if (!(gActor->m3B == 0xD || gActor->m3B == 0xE) || D_00209890[gLevelId].m8 == 1) {
         apply_actor_damage();
     }
     switch (gActor->m3B) {
@@ -314,7 +314,7 @@ void func_80282AB0(void) {
             }
         } else if (q->m4 == 0x12) {
             if (set_state_if_anim_done(0xD) != 0) {
-                s32 x = D_00209890[D_80074BB0].m8;
+                s32 x = D_00209890[gLevelId].m8;
                 gActor->mA0 = 0;
                 if (x == 0) {
                     if (randomNext() & 0x10) {

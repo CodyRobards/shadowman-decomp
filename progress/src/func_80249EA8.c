@@ -6,7 +6,7 @@ extern s32 func_8029F170(void *, f32, f32, f32, s32);
 extern f32 D_8002DC50[];
 extern s32 D_8002DC58;
 extern s32 D_80052768;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_80074BF4;
 
 typedef struct { f32 x, y, z; } V3;
@@ -49,7 +49,7 @@ void func_80249EA8(Arg *arg0) {
             st->base.z = o->p18.z;
             st->init = 1;
         }
-        if ((D_80074BB0 == 9 && o->b71 == 0xC) || (D_80074BB0 == 0xC && o->b71 == 0x14)) {
+        if ((gLevelId == 9 && o->b71 == 0xC) || (gLevelId == 0xC && o->b71 == 0x14)) {
             r = (D_80052768 + o->h7A) % D_8002DC58;
             b_1 = st->base.x;
             b_1 += func_8011BDB0(((f32)r / (f32)D_8002DC58) * *(f32 *)0x202DF4) * D_8002DC50[1];

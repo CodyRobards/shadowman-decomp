@@ -30,7 +30,7 @@ extern u8 D_8004AE08[];
 extern s8 D_8004DF42;
 extern void *D_80052778;
 extern u8 D_80059640;
-extern s32 D_80059644;
+extern s32 gIconIds;
 extern Root8A *D_80059648;
 extern void *D_80059668;
 extern u8 D_800755D9;
@@ -66,8 +66,8 @@ void func_80228A8C(void) {
     }
     func_80229470(D_80059648->mid);
     D_80059640 = D_800755D9;
-    D_80059644 = func_802304E0(func_80104BC0(D_8004AE08, 4));
-    func_8022EFF4(D_8004AE08, 4, D_80059644);
+    gIconIds = func_802304E0(func_80104BC0(D_8004AE08, 4));
+    func_8022EFF4(D_8004AE08, 4, gIconIds);
     if (func_8026E2F4(0xA3) != 0) {
         D_80059648->mid->ent->flags |= 0x80;
     }

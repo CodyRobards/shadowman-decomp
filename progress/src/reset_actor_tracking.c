@@ -5,7 +5,7 @@ s32 func_8023B714(void *, s32 *, void *);
 extern void *gBody;
 extern void *gActor;
 
-void func_8027F9B0(void) {
+void reset_actor_tracking(void) {
     union {
         unsigned char bytes[64];
         struct { s32 value; } view_sp18;

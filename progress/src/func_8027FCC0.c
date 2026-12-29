@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_8023204C(f32, f32, f32);
 void apply_actor_damage(void);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 void *func_802737A4(void);
 void func_80273E28(void);
 void func_80280478(void);
@@ -146,7 +146,7 @@ s32 __repair_result_mode;
     case 3: case 15:
         if (gActor->cooldown-- <= 0.0f)
             set_actor_state(2);
-        func_80270E0C(25.0f);
+        turn_body_yaw(25.0f);
         M2C_FIELD(gBody, f32 *, 0xC) = 0.0f;
         M2C_FIELD(gBody, f32 *, 0x10) = 0.0f;
         M2C_FIELD(gBody, f32 *, 0x14) = 0.0f;
@@ -166,7 +166,7 @@ s32 __repair_result_mode;
         break;
     case 20:
         play_actor_anim(1, 0);
-        func_80270E0C((f32)gActor->turn);
+        turn_body_yaw((f32)gActor->turn);
         actor_5 = gActor;
         if (actor_5->turnTicks-- <= 0) {
             actor_5->turn = actor_5->turn - actor_5->turn * 2;
@@ -177,7 +177,7 @@ s32 __repair_result_mode;
     case 23:
         gActor->chaseTicks = 0;
         play_actor_anim(1, 0);
-        func_80270E0C((f32)gActor->turn);
+        turn_body_yaw((f32)gActor->turn);
         actor_6 = gActor;
         if (actor_6->turnTicks-- <= 0) {
             actor_6->turn = actor_6->turn - actor_6->turn * 2;
@@ -186,15 +186,15 @@ s32 __repair_result_mode;
         }
         break;
     case 22:
-        func_80270E0C((f32)gActor->turn);
+        turn_body_yaw((f32)gActor->turn);
         if (gActor->turnTicks-- <= 0)
             set_actor_state(2);
         break;
     case 25:
         if (gActor->turn > 0)
-            func_80270E0C(1.0f);
+            turn_body_yaw(1.0f);
         else
-            func_80270E0C(-1.0f);
+            turn_body_yaw(-1.0f);
         play_actor_anim(1, 0);
         gActor->turn = randomNext() % 24 - 12;
         mode_1 = (randomNext() & 0xF) + 15;

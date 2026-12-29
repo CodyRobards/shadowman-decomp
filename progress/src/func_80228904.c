@@ -18,7 +18,7 @@ extern s32 gInputPressed;
 extern s32 D_80052778;
 extern Gfx2 *D_8005387C;
 extern u8 D_80059540[];
-extern s32 D_80059644;
+extern s32 gIconIds;
 extern s32 D_80059648;
 extern s32 D_80059668;
 extern u32 D_8007DB68[];
@@ -43,7 +43,7 @@ void func_80228904(void) {
             D_80052778 = D_80059668;
             func_802255C0();
             func_8022AD94(D_80059648);
-            func_8022FE7C(D_80059644);
+            func_8022FE7C(gIconIds);
             func_8023040C(1);
         } else if (func_80229F98() == 0) {
             D_8007DB68[3] = (D_8007DB68[3] & ~0x7F00) | 0x100;

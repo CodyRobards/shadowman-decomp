@@ -9,7 +9,7 @@ void func_8023A0DC(f32, f32, f32, V3 *, void *);
 void func_8026E26C(s32);
 s32 func_8026E2F4(s32);
 void func_8026E4CC(Obj *, s32);
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 
 void func_8024E8D0(Actor *arg0) {
     Obj *obj = arg0->obj;
@@ -23,7 +23,7 @@ void func_8024E8D0(Actor *arg0) {
     obj->f78 = 1;
     data = obj->data;
     obj->f7E &= 0xFFFE;
-    if (data->state == 0 && D_80074BB0 == 4 && func_8026E2F4(0x44) != 0) {
+    if (data->state == 0 && gLevelId == 4 && func_8026E2F4(0x44) != 0) {
         func_8026E4CC(obj, obj->f7A);
         t = obj->info->h12 * 2;
         func_8023A0DC(0.0f, 0.0f, t, &v, obj->rot);
@@ -60,7 +60,7 @@ void func_8024E8D0(Actor *arg0) {
             obj->pos.z += v.z;
             if (++data->count >= 16) {
                 data->state = 2;
-                if (D_80074BB0 == 4) {
+                if (gLevelId == 4) {
                     func_8026E26C(0x44);
                 }
             }

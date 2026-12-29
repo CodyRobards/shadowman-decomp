@@ -3,13 +3,13 @@ typedef struct { s16 x, y, z; u8 type; s8 arg; u8 tex; u8 pad; } R8026E;
 T8026E *func_80233CD8(s32, u8);
 void func_8026E4E8(f32 *, s32);
 extern s32 D_8005EA14;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s16 D_80075F80;
 #define RECS ((R8026E *)&D_80075F80)
 
 void func_8026E82C(f32 *pos, s32 value) {
     s32 v[3];
-    s32 type = D_80074BB0;
+    s32 type = gLevelId;
     s32 count;
     s32 i;
 

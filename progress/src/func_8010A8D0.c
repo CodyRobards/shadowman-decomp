@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_209890[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 
 s16 func_8010A8D0(s16 arg0) {
     char *__base_D_209890;
     __base_D_209890 = D_209890;
-    if (M2C_FIELD(((D_80074BB0 * 0x34) + __base_D_209890), s16 *, 8) == 0) {
+    if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
         return arg0;
     }
     return (s16) (arg0 + 1);

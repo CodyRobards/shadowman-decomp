@@ -8,7 +8,7 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_OVERFLOW(a) (0)
 #endif
 typedef struct { s32 a, b, c; } Words3;
-s32 playSound(); s32 func_80109918(void *, s32, s32); s32 func_8026E26C(s32); s32 func_8026E2F4(s32); extern s32 D_80074BB0;
+s32 playSound(); s32 func_80109918(void *, s32, s32); s32 func_8026E26C(s32); s32 func_8026E2F4(s32); extern s32 gLevelId;
 void func_8024AB78(void *arg0) {
  s32 var_a2; s32 temp_v1; u16 temp_a0; void *temp_s1,*temp_s2,*temp_s3,*var_a0;
  temp_s1=(*(void**)((s8 *)arg0 + 8)); temp_s2=(*(void**)((s8 *)temp_s1 + 0x6C)); temp_v1=(*(s32*)((s8 *)temp_s2 + 0));
@@ -26,7 +26,7 @@ void func_8024AB78(void *arg0) {
    } else {
        if((s16)temp_a0==0x164) { var_a0=temp_s1+0x24; var_a2=0xF4;
        (*(s32*)((s8 *)temp_s2 + 0x1C))=func_80109918(var_a0,0x7F,var_a2);
-         } else if(D_80074BB0==0xE) playSound(-1,temp_s1+0x24,0);
+         } else if(gLevelId==0xE) playSound(-1,temp_s1+0x24,0);
    }
   }
   if((*(u8*)((s8 *)temp_s3 + 0x28))==1)playSound(-1,temp_s1+0x24,0);

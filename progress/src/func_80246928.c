@@ -1,6 +1,6 @@
 extern u8 D_80030630[];
 extern u8 D_00209890[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 void func_802C0C1C(s32 arg0);
 
 f32 func_80246928(f32 arg0)
@@ -27,7 +27,7 @@ f32 func_80246928(f32 arg0)
   else
   {
     __base_D_00209890 = D_00209890;
-    idx = D_80074BB0;
+    idx = gLevelId;
     temp = __base_D_00209890 + (idx * 0x34);
     if ((*((s16 *) (temp + 8))) == 1)
     {

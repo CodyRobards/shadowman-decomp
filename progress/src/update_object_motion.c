@@ -45,7 +45,7 @@ inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
   out->z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
 }
 
-void func_802594A4(Object594A4 *object)
+void update_object_motion(Object594A4 *object)
 {
   Vec594A4 offset;
   Vec594A4 rotated;

@@ -33,12 +33,12 @@ extern u8 D_002117AC[];
 extern u8 D_00211D00[];
 extern u8 D_00211D0C[];
 extern s32 D_80030FC0;
-extern u32 D_80074BB0;
+extern u32 gLevelId;
 extern u8 *D_80075F10;
 extern u8 *D_80075F14;
 
 void func_8026D8E0(void) {
-    switch (D_80074BB0) {
+    switch (gLevelId) {
     case 0:
     case 16:
         D_80075F10 = D_00210B50;

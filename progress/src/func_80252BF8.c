@@ -5,7 +5,7 @@ typedef struct { u8 p0[8]; O252 *obj; } A252;
 typedef struct { s16 a, b, c, d; } S252;
 extern O252 gCamera;
 extern S252 D_8002DD94[];
-extern s32 D_8002D4A8, D_8002D4AC, D_80072C38, D_80074BB0;
+extern s32 D_8002D4A8, D_8002D4AC, D_80072C38, gLevelId;
 extern f32 D_80074BC0;
 s32 playSound(s16 arg0, s32 arg1, s32 arg2);
 void func_80109A78(s32 arg0);
@@ -17,7 +17,7 @@ void func_80252BF8(A252 *arg0) {
     s32 i;
     f32 step;
 
-    if (D_80074BB0 == 9) {
+    if (gLevelId == 9) {
         i = 0;
         speed = &D_8002D4A8;
     } else {

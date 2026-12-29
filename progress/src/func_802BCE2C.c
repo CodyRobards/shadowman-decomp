@@ -19,7 +19,7 @@ extern f32 D_8004543C, D_80045440;
 extern s32 D_8005E9CC;
 extern TransitionCamera *gView;
 extern TransitionPoint *D_800619D8;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s16 D_80075518[];
 extern s32 gCamera;
 extern TransitionMesh *D_800755CC;
@@ -86,13 +86,13 @@ void func_802BCE2C(void) {
         func_8023DF7C(&gCamera, state, 0, 0xA, 0, 2);
         if ((u8)func_8022DEA0() == 0) {
             index = D_8007BE00;
-            if (D_80074BB0 == 2 || D_80074BB0 == 0x12) {
+            if (gLevelId == 2 || gLevelId == 0x12) {
                 index += 7;
             }
-            if (D_80074BB0 == 0x13 || D_80074BB0 == 3) {
+            if (gLevelId == 0x13 || gLevelId == 3) {
                 index = 0xA;
             }
-            if (D_80074BB0 == 1 || D_80074BB0 == 0x11) {
+            if (gLevelId == 1 || gLevelId == 0x11) {
                 index = 6;
             }
             D_8005E9CC = table.entries[index].value;

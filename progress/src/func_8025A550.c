@@ -21,7 +21,7 @@ extern u8 D_80036B9C[];
 extern VecA550 D_8002E04C[];
 extern void *D_80072C50[];
 extern VecA550 D_80072C70[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_80074BF4;
 extern u8 D_8007DB98;
 void *func_80109918(s32, s32, u16);
@@ -79,7 +79,7 @@ void func_8025A550(ObjectA550 *obj)
       u8 colors[8];
       u8 reverse = 0;
       u32 i;
-      if ((D_80074BB0 == 3) || (D_80074BB0 == 0x13))
+      if ((gLevelId == 3) || (gLevelId == 0x13))
       {
         reverse = 1;
       }

@@ -21,7 +21,7 @@ extern s32 D_8005EA14;
 extern Obj61DB8 *D_80072CB0;
 extern s8 D_80073330[];
 extern Obj61DB8 *D_80073360;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 
 static inline Obj61DB8 *spawn61DB8(Src61DB8 *src, f32 *pos, f32 *vel, s32 type) {
     return func_8025BA08(pos, vel, type + 1, src->unk18, src->unk1C, &D_203A3C[type]);
@@ -81,7 +81,7 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
         obj2 = 0;
         if (arg1 == 0x25) {
             obj2 = spawn61DB8(arg0, pos, vel, 0x25);
-        } else if (arg1 == 0x1F7 && D_209890[D_80074BB0].unk8 == 1) {
+        } else if (arg1 == 0x1F7 && D_209890[gLevelId].unk8 == 1) {
             obj2 = spawn61DB8(arg0, pos, vel, 0x1F7);
         }
         if (obj2 != 0) {

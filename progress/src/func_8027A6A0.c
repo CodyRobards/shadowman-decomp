@@ -5,7 +5,7 @@ extern V gCamera[];
 extern Cam *gBody;
 extern St *gActor;
 void func_8023B094(void *);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 void func_8026FCC4(V, V, f32);
 
 f32 func_8027A6A0(void)
@@ -18,7 +18,7 @@ f32 func_8027A6A0(void)
     f32 save = gBody->f1C;
     V a;
     V b;
-    func_80270E0C(*(f32 *)0x21447C);
+    turn_body_yaw(*(f32 *)0x21447C);
     func_8023B094(gBody);
     b.x = gBody->v24.x;
     b.y = gBody->v24.y;

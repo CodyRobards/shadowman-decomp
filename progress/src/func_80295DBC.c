@@ -14,7 +14,7 @@ extern Unk *D_80036964;
 extern Vec3f D_800369F8[];
 extern Vec3f D_80036A28[];
 extern Vec3f D_80036A58[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern Vec3f gCamera[];
 extern Vec3f D_8007B650;
 extern void *func_80103878(s32, s32, s32);
@@ -45,7 +45,7 @@ void func_80295DBC(void) {
         D_80036964->e = gCamera[3];
         D_8007B650 = gCamera[3];
         playSound(0x1AB, &gCamera[3], 0);
-        switch (D_80074BB0) {
+        switch (gLevelId) {
         case 9:
             for (i = 0; i < 4; i++) playSound(0x1AA, &D_800369F8[i], 0);
             break;

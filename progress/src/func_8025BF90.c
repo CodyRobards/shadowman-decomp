@@ -55,13 +55,13 @@ extern s16 D_80052770;
 extern s32 D_8005E90C;
 extern s32 D_8005EA14;
 extern s32 D_80072CB0;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_80074BF0;
 extern char D_80074F70[];
 extern s32 D_80075510;
 
 void func_8025BF90(s32 arg0) {
-    D_80074BB0 = arg0;
+    gLevelId = arg0;
     D_8005E90C = func_8021DD0C(D_209890[arg0].unkC, D_209890[arg0].unk16);
     func_80232DB0(D_209890[arg0].unkC, D_209890[arg0].unk14);
     D_8002D2B4 = 0;
@@ -100,7 +100,7 @@ void func_8025BF90(s32 arg0) {
     if (D_209890[arg0].unk20 != -1) {
         func_802D2C6C(D_209890[arg0].unkC, D_209890[arg0].unk20);
     }
-    switch (D_80074BB0) {
+    switch (gLevelId) {
     case 8:
         func_802566A8();
         break;
@@ -117,7 +117,7 @@ void func_8025BF90(s32 arg0) {
     func_80109DBC();
     func_802D1F54();
     func_80225CD0();
-    switch (D_80074BB0) {
+    switch (gLevelId) {
     case 0xC:
         if (func_8026E2F4(0x63)) {
             func_802422FC();

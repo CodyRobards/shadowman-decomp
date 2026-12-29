@@ -5,7 +5,7 @@ extern s32 menuEntries;
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s32 *D_80052778;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 menuIconPal;
 extern s32 menuPreviewBase;
 extern u32 menuPreviewStep;
@@ -74,12 +74,12 @@ void func_8025FB78(void)
   {
     goto init_entry;
   }
-  if (D_80074BB0 != 0x15)
+  if (gLevelId != 0x15)
   {
-    menuSelection = *((u8 *) (((s8 *) (&D_80074BB0)) + 3));
+    menuSelection = *((u8 *) (((s8 *) (&gLevelId)) + 3));
     if (menuSelection >= 0x10U)
     {
-      menuSelection = (*((u8 *) (((s8 *) (&D_80074BB0)) + 3))) - 0x10;
+      menuSelection = (*((u8 *) (((s8 *) (&gLevelId)) + 3))) - 0x10;
     }
   }
   else

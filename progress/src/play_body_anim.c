@@ -6,7 +6,7 @@ extern void *gBody;
 void func_8023DF7C();
 void func_80109A1C();
 
-s32 func_80271FAC(s32 arg0, s32 arg1, s32 arg2) {
+s32 play_body_anim(s32 arg0, s32 arg1, s32 arg2) {
     Obj *o = gActor;
     if (o->f10c->f4 != arg0) {
         if (o->f3b == D_8007AFB6) {

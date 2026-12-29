@@ -16,7 +16,7 @@ extern Unk_80290098 *gActor;
 u32 randomNext(void);
 void func_8023A0DC(f32, f32, f32, V3_80290098 *, f32 *);
 void func_8023B094(void *);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 void func_802737DC(void);
 void func_80276EC0(f32, f32, f32, s32);
 
@@ -34,7 +34,7 @@ void func_80290098(f32 arg0) {
         if (gActor->unk9A == 1) {
             func_802737DC();
         } else {
-            func_80270E0C((f32)((s8)((s32)randomNext() % 63) + 0x3F));
+            turn_body_yaw((f32)((s8)((s32)randomNext() % 63) + 0x3F));
         }
     }
 }

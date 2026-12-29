@@ -40,7 +40,7 @@ s32 func_80109A1C(s32);
 f32 func_802369D8(void *, Vec *);
 s32 func_80254770(Obj *, f32);
 extern s32 D_8002DC40;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern f32 D_80074BC0;
 extern u8 D_8007558C[];
 inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
@@ -78,7 +78,7 @@ void func_8024ACE0(Arg *a0)
         {
           playSound(0x184, pos, 0);
         }
-        if (D_80074BB0 == 0xE)
+        if (gLevelId == 0xE)
         {
           playSound(-1, pos, 0);
         }
@@ -94,7 +94,7 @@ void func_8024ACE0(Arg *a0)
     {
       s->t = 0.0f;
       s->state = 0;
-      if (D_80074BB0 == 0xE)
+      if (gLevelId == 0xE)
       {
         playSound(0x1CE, &obj->pos, 0);
       }

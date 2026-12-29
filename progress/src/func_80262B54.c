@@ -6,7 +6,7 @@ s32 func_8026E2F4();
 s32 func_802D0B28();
 extern s32 D_8005EA0C;
 extern s32 D_8005EA14;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 
 s32 func_80262B54(void *arg0, s32 arg1) {
     void *temp_s1;
@@ -31,7 +31,7 @@ s32 func_80262B54(void *arg0, s32 arg1) {
     *(u8 *)((u8 *)temp_s1 + 0x71) = *(u8 *)((u8 *)arg0 + 0x25);
     *(s16 *)((u8 *)temp_s1 + 0x7E) = 0;
     *(s16 *)((u8 *)temp_s1 + 0x7A) = 0;
-    switch (D_80074BB0) {
+    switch (gLevelId) {
     case 12:
         if (func_8026E2F4(0x63) != 0) {
             func_80109918((u8 *)temp_s1 + 0x24, 0x7F, 0x10D);

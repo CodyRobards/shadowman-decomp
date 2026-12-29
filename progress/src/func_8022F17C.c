@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x64]; Obj8022F17C *obj; u8 pad2[0x18]; s32 buf; } S8007
 typedef struct { u8 pad[0x30]; u32 flags; } S80075F20;
 extern u8 D_8007DC04;
 extern u8 D_8007BD98;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_8004563C;
 extern s32 D_8002D250;
 extern s32 D_80030E54;
@@ -24,7 +24,7 @@ void func_8022F17C(u8 arg0)
   s32 n2;
   s32 idx;
   if (D_8007DC04 != 5) {
-    switch (D_80074BB0) {
+    switch (gLevelId) {
     case 9:
     case 12:
     case 14:

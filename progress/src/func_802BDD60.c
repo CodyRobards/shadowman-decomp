@@ -5,7 +5,7 @@ s32 func_8029FD28();
 extern u32 D_80030BCC;
 extern char D_80045440[];
 extern s32 D_800458F0;
-extern s32 D_80074BB0[3];
+extern s32 gLevelId[3];
 extern char gCamera[];
 extern char D_80075F20[];
 void func_802BDD60(void)
@@ -23,7 +23,7 @@ void func_802BDD60(void)
   {
     return;
   }
-  var_s1 = D_80074BB0[0];
+  var_s1 = gLevelId[0];
   switch (var_s1)
   {
     case 0x11:

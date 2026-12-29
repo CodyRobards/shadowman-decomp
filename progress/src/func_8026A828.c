@@ -70,7 +70,7 @@ extern s32 loadedObject;
 extern s32 D_8002C684[];
 extern s32 D_8002C7C4[];
 extern s32 D_8002C7D4[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern u16 D_80075B40[];
 typedef struct {
     u8 pad00[0x2C];
@@ -123,7 +123,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         D_8007DB78.active[slot] = 1;
         D_8007DB78.unk48[slot] = 0;
         D_8007DB78.unk4A[slot] = -1;
-        if (D_209890[D_80074BB0].mode == 1) {
+        if (D_209890[gLevelId].mode == 1) {
             D_8007DB78.mode[slot] = 1;
         } else {
             D_8007DB78.mode[slot] = 0;

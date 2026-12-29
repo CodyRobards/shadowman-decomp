@@ -3,7 +3,7 @@ extern u8 D_80075F20[];
 extern s32 D_8004563C;
 extern s16 D_80045640[][3];
 extern u8 D_8004AE48[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern u8 D_80075560[];
 extern s32 D_800755CC[];
 extern u8 D_209890[];
@@ -28,7 +28,7 @@ void func_802BFC3C(void) {
         D_8004563C = 4;
     } else if (D_80075F50 & 0x200) {
         D_8004563C = 6;
-    } else if ((rows = (Row *)D_209890, rows[D_80074BB0].m8) == 0) {
+    } else if ((rows = (Row *)D_209890, rows[gLevelId].m8) == 0) {
         D_8004563C = 1;
     } else {
         D_8004563C = 0;

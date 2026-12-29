@@ -21,7 +21,7 @@ s32 func_8026E2F4(s32);
 void func_802D2B40(s32);
 extern u8 D_21A094[];
 extern s32 D_80045BBC;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 gCamera[];
 extern s8 D_80075F21;
 extern M2C_UNK D_8007C330;
@@ -48,7 +48,7 @@ void func_802D3A80(void) {
         temp_s1 = func_8025FEA0(0x10);
         temp_s0 = func_8025FEA0(0x11);
         temp_s1_2 = (temp_s1 & 0xFF) + (temp_s0 & 0xFF) + (func_8025FEA0(0x1C) & 0xFF);
-        if ((D_80074BB0 == 0x10) && (temp_s1_2 == 3) && (func_8026E2F4(0x20) == 0)) {
+        if ((gLevelId == 0x10) && (temp_s1_2 == 3) && (func_8026E2F4(0x20) == 0)) {
             if (func_8026E2F4(0xE) != 0) {
                 func_802D2B40(6);
             } else {
@@ -59,10 +59,10 @@ void func_802D3A80(void) {
             return;
         }
         if ((D_8007DC05 != 0) || (D_80075F21 != -1)) {
-            { u8 *bp = D_21A094; temp_a0 = bp + D_80074BB0 * 8; }
+            { u8 *bp = D_21A094; temp_a0 = bp + gLevelId * 8; }
             if ((M2C_FIELD(temp_a0, s32 *, 0) != -1) && (func_8026E2F4(M2C_FIELD(temp_a0, s32 *, 4)) == 0)) {
-                func_8026E26C(((struct __rows_D_21A094_8 *)D_21A094)->e[D_80074BB0].m4);
-                func_802D2B40(((struct __rows_D_21A094_8 *)D_21A094)->e[D_80074BB0].m0);
+                func_8026E26C(((struct __rows_D_21A094_8 *)D_21A094)->e[gLevelId].m4);
+                func_802D2B40(((struct __rows_D_21A094_8 *)D_21A094)->e[gLevelId].m0);
                 if (D_8007C33C == 1) {
                     goto block_12;
                 }

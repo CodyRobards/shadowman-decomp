@@ -42,7 +42,7 @@ extern ActivePair D_80044E84;
 extern s32 D_80044E88;
 extern s16 D_80044E9A;
 extern s32 D_800458F0;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern RequestPair D_80075518;
 extern u8 gCamera;
 extern s32 D_800755F8;
@@ -55,7 +55,7 @@ void func_802C17C0(void) {
     RequestPair *requests;
     
     stages = D_209890;
-    index = D_80074BB0;
+    index = gLevelId;
 
     { if (D_209890[index].mode == 1 && func_80268AF8(3)) {
         if (!func_80268AF8(4)) {

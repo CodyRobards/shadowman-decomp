@@ -40,7 +40,7 @@ extern Vec50 D_8002DCC8[];
 extern Entity50 gCamera;
 extern Vec50 D_80074F70;
 extern State50 *D_80072D10;
-extern s32 D_80074BB0, D_800305A4, D_8002D4B0, D_80030C74, D_80030E34, D_80030E3C;
+extern s32 gLevelId, D_800305A4, D_8002D4B0, D_80030C74, D_80030E34, D_80030E3C;
 extern s8 D_80075F21;
 extern struct { s32 mode, area; } D_800458F0;
 extern s32 D_80052774;
@@ -73,7 +73,7 @@ f32 __repair_phase_min;
     f32 radius;
     f64 epsilon;
 
-    switch (D_80074BB0) {
+    switch (gLevelId) {
     case 6: index = 0; break;
     case 7: index = 1; break;
     case 8: index = 2; break;
@@ -160,7 +160,7 @@ f32 __repair_phase_min;
     case 3:
         if (state->timer == 0) {
             func_80250C2C(entity, state);
-            mode = D_80074BB0;
+            mode = gLevelId;
             state->saved = entity->position;
             switch (mode) {
             case 6:

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 yaw_between_points(void *, f32 *);                   /* extern */
-M2C_UNK func_80270E0C(f32);                         /* extern */
+M2C_UNK turn_body_yaw(f32);                         /* extern */
 M2C_UNK func_802776D8(u8);                          /* extern */
 extern void *gBody;
 extern void *gActor;
@@ -40,7 +40,7 @@ void func_8028D100(void) {
     }
     if ((var_fv0f < *(f32 *)0x215410) || (*(f32 *)0x215414 < var_fv0f)) {
         func_802776D8(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B));
-        func_80270E0C((f32) M2C_FIELD((*__base_D_8007AFF8), s8 *, 0x5C));
+        turn_body_yaw((f32) M2C_FIELD((*__base_D_8007AFF8), s8 *, 0x5C));
     }
 }
 

@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x28]; u16 total; } Stats_80260888;
 extern u8 D_8007DC30[];
 extern u16 D_80075534;
 extern Entry_80260888 D_80074C50[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern Count_80260888 entryStats[];
 extern Stats_80260888 D_80075F20;
 extern s32 D_20B410[];
@@ -35,10 +35,10 @@ s32 func_80260888(s32 key) {
         for (i = 0; i < 20; i++) {
             if (D_80074C50[i].key == key) {
                 func_8026E1F0(D_80074C50[i].text);
-                if (D_80074BB0 >= 16) {
-                    entryStats[D_80074BB0 - 16].count++;
+                if (gLevelId >= 16) {
+                    entryStats[gLevelId - 16].count++;
                 } else {
-                    entryStats[D_80074BB0].count++;
+                    entryStats[gLevelId].count++;
                 }
                 break;
             }

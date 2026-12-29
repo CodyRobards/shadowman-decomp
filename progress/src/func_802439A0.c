@@ -1,5 +1,5 @@
 typedef struct { f32 x, y, z; } Vec3f;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern void func_8026E26C(s32);
 extern void func_8026E4E8(Vec3f *v, s32 a);
 extern s32 func_80245684(void *a);
@@ -18,7 +18,7 @@ s32 func_802439A0(char *self) {
     case 0:
         break;
     case 1:
-        if (D_80074BB0 == 0 && *(u8 *)(src + 0x40) == 0x24) {
+        if (gLevelId == 0 && *(u8 *)(src + 0x40) == 0x24) {
             func_8026E26C(0x8C);
         } else {
             tmp = **(Vec3f **)(obj + 0x6C);

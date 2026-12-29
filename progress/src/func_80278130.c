@@ -115,7 +115,7 @@ extern u8 D_80031460[];
 extern Actor *gActor;
 extern ActorObj *D_8007B0C0;
 extern Row209890 D_209890[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern u8 D_80052770[];
 extern u16 D_80052776;
 extern Vec3 D_80031730;
@@ -183,7 +183,7 @@ void func_80278130(void)
         gActor->flags &= ~0x10;
         func_8010B5DC();
         temp_a1 = gActor->mode;
-        if ((((u32)(temp_a1 - 0xD) >= 2) || D_209890[D_80074BB0].field8 == 1) && (temp_a1 != 0x14)) {
+        if ((((u32)(temp_a1 - 0xD) >= 2) || D_209890[gLevelId].field8 == 1) && (temp_a1 != 0x14)) {
             apply_actor_damage();
         }
         if ((func_8026F8FC() & 0xFF) == 0) {
@@ -294,7 +294,7 @@ case1_lbl:
                     if ((set_state_if_anim_done(0xD) & 0xFF) == 0) {
                         goto dispatch_end;
                     }
-                    row8 = D_209890[D_80074BB0].field8;
+                    row8 = D_209890[gLevelId].field8;
                     gActor->fieldA0 = 0;
                     if (row8 != 0) {
                         goto dispatch_end;

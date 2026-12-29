@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x18]; s32 unk18; f32 unk1C; u8 pad20[4]; f32 x, y, z; 
 typedef struct { u8 pad0[0x24]; f32 x, y, z, w; } P8026EA40;
 typedef union { s32 w; u8 b[4]; } U8026EA40;
 extern E8026EA40 D_800311A0[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_8005E9CC;
 extern s8 D_80075F21;
 extern s8 D_80075F20[];
@@ -33,7 +33,7 @@ void func_80251E40(void);
 void func_80250DC4(void);
 
 void func_8026EA40(void) {
-    if (D_800311A0[D_80074BB0].b == 1) {
+    if (D_800311A0[gLevelId].b == 1) {
         if (func_8026E9E0() != 0) {
             func_80268E6C(1, 0x1388);
             D_8005E9CC = 4;
@@ -49,7 +49,7 @@ void func_8026EA40(void) {
         waitPiDmaDone();
         func_80107D8C(0x28, -1, 1, 0x7F);
         D_8005276C = 1;
-        func_802D0B28(D_8005EA14, D_209890[D_80074BB0].unk4, 1);
+        func_802D0B28(D_8005EA14, D_209890[gLevelId].unk4, 1);
         {
             s32 value;
             gCamera.unk71 = D_8005EA0C.b[3];
@@ -70,7 +70,7 @@ void func_8026EA40(void) {
         func_80268E6C(1, 0x1388);
         D_80030C74 = 4;
     }
-    switch (D_80074BB0) {
+    switch (gLevelId) {
     case 10:
         func_8025C8FC();
         func_80251E40();

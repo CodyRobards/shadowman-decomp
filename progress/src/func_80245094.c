@@ -7,7 +7,7 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-M2C_UNK func_80245614(void*); s32 func_80245684(void*); M2C_UNK func_8026E4CC(void*,M2C_UNK); extern s32 D_80074BB0;
+M2C_UNK func_80245614(void*); s32 func_80245684(void*); M2C_UNK func_8026E4CC(void*,M2C_UNK); extern s32 gLevelId;
 typedef struct { unsigned char pad_0[20]; float field_14; unsigned char pad_18[98]; short field_7A; unsigned char pad_7C[12]; void * field_88; } __repair_record_obj;
 s32 func_80245094(void *arg0) {
  s32 state=M2C_FIELD(arg0,s32*,8); void *obj,*child;
@@ -16,7 +16,7 @@ s32 func_80245094(void *arg0) {
  case 1: if(func_80245684(arg0)!=0){
  obj=M2C_FIELD(arg0,void**,0xC);
  ((__repair_record_obj*)obj)->field_7A=(s16)state;
- if(D_80074BB0==6 && M2C_FIELD(((__repair_record_obj*)obj)->field_88,s16*,0x14)==0xE7)func_8026E4CC(obj,1);
+ if(gLevelId==6 && M2C_FIELD(((__repair_record_obj*)obj)->field_88,s16*,0x14)==0xE7)func_8026E4CC(obj,1);
  child=((__repair_record_obj*)obj)->field_88;
  if(child==0)goto block16;
  if(M2C_FIELD(child,s32*,0x18)==0x20000){

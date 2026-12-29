@@ -26,7 +26,7 @@ extern AnimDef D_8002DDAC[];
 extern SlideDef D_8002DF18[];
 extern Clock D_80052770;
 extern s32 D_8005EA0C;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern f32 D_80074BC0;
 extern Vec3f D_8007558C;
 
@@ -91,7 +91,7 @@ void func_802548FC(Actor *arg0) {
         switch (door->state) {
         case 0:
             if (arg0->id == 0x31) {
-                if (func_8026E2F4(func_8025A390(D_80074BB0)) != 0) {
+                if (func_8026E2F4(func_8025A390(gLevelId)) != 0) {
                     obj->m7A |= 2;
                 }
             } else {
@@ -150,7 +150,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         func_8026E9C4(obj, 2);
                         break;
                     case 9:
-                        if (D_80074BB0 == 8 && D_8005EA0C == 0) {
+                        if (gLevelId == 8 && D_8005EA0C == 0) {
                             if (func_8026E2F4(0xA1) != 0) {
                                 break;
                             }

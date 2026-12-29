@@ -41,7 +41,7 @@ extern s32 D_8002D4A8;
 extern s32 D_8002D4AC;
 extern SfxPair D_8002DD94[];
 extern s32 D_80072C34;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern f32 D_80074BC0;
 void func_802528CC(LiftArg *arg0)
 {
@@ -51,7 +51,7 @@ void func_802528CC(LiftArg *arg0)
   s32 *count;
   obj = arg0->obj;
   st = obj->state;
-  if (D_80074BB0 == 9)
+  if (gLevelId == 9)
   {
     idx = 0;
     count = &D_8002D4A8;

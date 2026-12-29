@@ -55,7 +55,7 @@ extern u8 D_25EB34;
 extern u8 *D_80052778;
 extern s32 D_8006A588;
 extern s32 D_80073368;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern s32 D_800753E4;
 extern Transition *D_80075510;
 extern u8 D_800751C8[];
@@ -104,7 +104,7 @@ void func_8024C7BC(Transition *transition)
     }
     D_8007335C = 0;
     D_80073368 = (s16) (*((volatile u16 *) (&D_8004DF18)));
-    switch (D_80074BB0)
+    switch (gLevelId)
     {
       case 1: case 17:
         func_80107D8C(0x14, 0xA, 1, 0x7F);
@@ -179,15 +179,15 @@ void func_8024C7BC(Transition *transition)
 
       case 8:
         func_80109DB4(4);
-        if (D_80074BB0 == 0x12)
+        if (gLevelId == 0x12)
       {
         func_8026E26C(0x82);
       }
-        if (D_80074BB0 == 0x11)
+        if (gLevelId == 0x11)
       {
         func_8026E26C(0x81);
       }
-        if (D_80074BB0 == 0x13)
+        if (gLevelId == 0x13)
       {
         func_8026E26C(0x80);
       }

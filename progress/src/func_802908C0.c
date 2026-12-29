@@ -1,5 +1,5 @@
 void func_8023A0DC(f32, f32, f32, f32 *, void *);
-void func_80270E0C(f32);
+void turn_body_yaw(f32);
 void func_80276EC0(f32, f32, f32, s32);
 extern void *gBody;
 extern void *gActor;
@@ -17,6 +17,6 @@ void func_802908C0(f32 arg0)
     p->x = out[0];
     func_80276EC0(p->x, p->y, p->z = out[2], 0x10);
     if (*(u8 *)((char *)gActor + 0x39)) {
-        func_80270E0C(*(f32 *)0x2156B0);
+        turn_body_yaw(*(f32 *)0x2156B0);
     }
 }

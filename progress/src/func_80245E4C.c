@@ -47,7 +47,7 @@ void func_80104DE0(s32);
 void func_80245D04(void *);
 extern s32 D_8002D484;
 extern s32 D_8002D4CC[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern Record D_8006A9D8[];
 
 void func_80245E4C(Arg0 *arg0) {
@@ -86,7 +86,7 @@ void func_80245E4C(Arg0 *arg0) {
                 D_8006A9D8[i].f30 = 0x1E;
                 D_8006A9D8[i].f34 = 0x1E;
             }
-            if (D_80074BB0 == 0 && D_8006A9D8[i].owner == NULL && D_8006A9D8[i].node != NULL) {
+            if (gLevelId == 0 && D_8006A9D8[i].owner == NULL && D_8006A9D8[i].node != NULL) {
                 D_8006A9D8[i].node->f4 = 0x7F;
             }
             if (D_8006A9D8[i].node != NULL) {

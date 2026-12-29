@@ -6,7 +6,7 @@ s32 func_80231D44(f32, f32, f32, void *);
 s32 func_80108B80(void);
 void func_80107D8C(s32, s32, s32, s32);
 void func_802391FC(void *);
-extern s32 D_80074BF4, D_800458F0, D_80074BB0;
+extern s32 D_80074BF4, D_800458F0, gLevelId;
 extern G D_8007DB78;
 extern volatile s16 D_8004DF18;
 extern s16 D_8004DF40;
@@ -24,7 +24,7 @@ void func_80109AD4(Obj *a) {
         }
         {
             static void *const keepjt[3] = { &&La, &&Lb, &&Ldef };
-            s32 swv = D_80074BB0;
+            s32 swv = gLevelId;
             if ((u32)swv < 0x13) {
                 goto *(void *)jtbl_1006A0[swv];
             }

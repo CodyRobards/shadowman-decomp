@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80271FAC();
+s32 play_body_anim();
 
 s32 play_actor_anim(s32 arg0, s32 arg1) {
-    return func_80271FAC(arg0, 0xA, arg1) & 0xFF;
+    return play_body_anim(arg0, 0xA, arg1) & 0xFF;
 }
 

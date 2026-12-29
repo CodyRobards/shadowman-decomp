@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x24]; V3L pos; } ObjL;
 typedef struct { u8 pad0[4]; s16 unk4; } SubL;
 typedef struct { u8 pad0[0x44]; s32 unk44; u8 pad48[9]; s8 unk51; u8 pad52[0x40]; s16 unk92; u8 pad94[0xE]; s16 unkA2; u8 padA4[0x68]; SubL *unk10C; } PlL;
 extern ObjL *gBody;
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern ObjL gCamera;
 extern PlL *gActor;
 extern s32 D_8007B110;
@@ -23,7 +23,7 @@ void func_8027F07C(void) {
     } else {
         gActor->unkA2--;
     }
-    if (D_80074BB0 != 0x17 || --D_8007B110 <= 0) {
+    if (gLevelId != 0x17 || --D_8007B110 <= 0) {
         if (distance_within_radius(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z,
                           gBody->pos.x, gBody->pos.y, gBody->pos.z,
                           *(f32 *)0x2148CC) != *(f32 *)0x2148D0) {

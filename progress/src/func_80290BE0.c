@@ -55,7 +55,7 @@ extern s32 D_8004EC88[];
 extern s32 gInputHeld;
 extern S108 gWeaponInfo[];
 extern S52 D_209890[];
-extern s32 D_80074BB0;
+extern s32 gLevelId;
 extern f32 D_80075590;
 extern s32 D_8007558C;
 extern char D_80036650[];
@@ -257,7 +257,7 @@ void func_80290BE0(void) {
         }
         func_80271F04(0x11, 0x19, 0xA);
         if (set_state_if_anim_done(0xD) == 1) {
-            if (D_209890[D_80074BB0].f8 == 0) {
+            if (D_209890[gLevelId].f8 == 0) {
                 func_80108AAC((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
         }
