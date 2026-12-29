@@ -52,8 +52,8 @@ extern Info_9CD30 D_8002C63C[];
 void func_802972BC(Obj_9CD30 *);
 s32 acquireObject(s32);
 s32 func_802968C0(s32, s32);
-void func_8025DAB8(Vec_9CD30 *, f32 (*)[3]);
-void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
+void build_euler_matrix(Vec_9CD30 *, f32 (*)[3]);
+void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(Draw_9CD30 *, s32, s32, s32);
 void func_8029CD30(Obj_9CD30 *obj)
@@ -108,7 +108,7 @@ void func_8029CD30(Obj_9CD30 *obj)
       d.alpha = t;
     }
     d.scale = obj->scale;
-    func_8025DAB8(&d.rot, d.mtx); } while (0);
+    build_euler_matrix(&d.rot, d.mtx); } while (0);
     if (obj->state != 2)
     {
       func_8025DD7C(&d, 2, 4, -1);
@@ -123,7 +123,7 @@ void func_8029CD30(Obj_9CD30 *obj)
       m[0][0] = ((obj->life - obj->timer) * (*((f32 *) 0x215C80))) + (*((f32 *) 0x215C84));
       m[1][1] = *((f32 *) 0x215C84);
       m[2][2] = ((obj->life - obj->timer) * (*((f32 *) 0x215C80))) + (*((f32 *) 0x215C84));
-      func_80239974(d.mtx, m, d.mtx);
+      multiply_matrix(d.mtx, m, d.mtx);
       d.mtx[3][0] = (d.mtx[3][1] = (d.mtx[3][2] = 0.0f));
       func_8025DCDC(d.alpha, 0xFF, 0xFF, 0xFF);
       func_8025DD7C(&d, 6, 6, -1);

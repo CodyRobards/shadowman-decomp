@@ -1,7 +1,7 @@
 f32 func_8011B7E0(f32, f32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8025DAB8(f32 *, f32 (*)[3]);
+void build_euler_matrix(f32 *, f32 (*)[3]);
 s32 spawn_effect(s32, f32 *, s32 *, f32, f32, s32);
 s32 func_8029CFA0(f32 *, s32 *, f32, f32);
 s32 func_802A6588(void *, void *);
@@ -91,7 +91,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     sp18[0] = func_8011B7E0(temp_f12, -(*((f32 *) (((char *) temp_s0_2) + 4))));
     sp18[1] = func_8011B7E0(-(*((f32 *) (((char *) temp_s0_2) + 0))), -(*((f32 *) (((char *) temp_s0_2) + 8))));
     sp18[2] = 0;
-    func_8025DAB8(sp18, sp58);
+    build_euler_matrix(sp18, sp58);
     temp_f9 = (*((f32 *) (inline_fn() + 0x80))) - (*((f32 *) (((char *) (&D_8005EA30)) + 0)));
     sp28[0] = *((f32 *) (inline_fn() + 0x80));
     sp28[1] = *((f32 *) (inline_fn() + 0x84));

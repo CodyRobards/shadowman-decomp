@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 f32 sqrtf(f32, f32);              /* extern */
-M2C_UNK func_8025DAB8(f32 *, M2C_UNK *);            /* extern */
+M2C_UNK build_euler_matrix(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8029C7DC(void *, M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK *, f32 *, f32); /* extern */
 M2C_UNK func_802A6508(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802A6588(void *, void *);              /* extern */
@@ -46,7 +46,7 @@ void func_802B0210(void *arg0, s32 arg1, void *arg2) {
         sp30[0] = sqrtf(__builtin_sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -M2C_FIELD(temp_s0, f32 *, 4));
         sp30[1] = sqrtf(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
         sp30[2] = 0;
-        func_8025DAB8(sp30, sp40);
+        build_euler_matrix(sp30, sp40);
         temp_fv0 = *(f32 *)0x216854;
         sp20[0] = temp_fv0;
         sp20[2] = temp_fv0;

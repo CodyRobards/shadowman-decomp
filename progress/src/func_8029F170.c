@@ -83,9 +83,9 @@ extern s8 D_800755D9;
 f32 func_8011B7E0(f32, f32);
 ProjectVertex *alloc_vertices(s32);
 void queue_primitive(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
-void func_80239974(f32 *, f32 *, f32 *);
+void multiply_matrix(f32 *, f32 *, f32 *);
 f32 trace_collision(ProjectVec *, ProjectVec *, f32);
-void func_8025DAB8(ProjectVec *, f32 *);
+void build_euler_matrix(ProjectVec *, f32 *);
 ProjectTexture *acquireObject(s32);
 s32 func_802D0B28(s32, s8, s32);
 
@@ -160,9 +160,9 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     work.angles.x = func_8011B7E0(__builtin_sqrtf((normal->direction.x) * (normal->direction.x) + (normal->direction.z) * (normal->direction.z)), (-normal->direction.y));
     work.angles.y = func_8011B7E0(-normal->direction.x, -normal->direction.z);
     work.angles.z = 0;
-    func_8025DAB8(&work.angles, work.rotation);
+    build_euler_matrix(&work.angles, work.rotation);
     if (result->link && (result->link->flags & 2)) {
-        func_80239974(work.rotation, result->link->frame->matrix, work.rotation);
+        multiply_matrix(work.rotation, result->link->frame->matrix, work.rotation);
     }
 
     { w = halfWidth * scale; }

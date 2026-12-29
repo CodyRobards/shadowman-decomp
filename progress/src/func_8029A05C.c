@@ -40,7 +40,7 @@ extern Vec3 *gView;
 
 Tex *acquireObject(s32);
 Vtx *alloc_vertices(s32);
-void func_8025DAB8(void *, f32 (*)[3]);
+void build_euler_matrix(void *, f32 (*)[3]);
 void queue_primitive(Vtx *, s32, s32, s32, s32, void *);
 
 void func_8029A05C(Arg0 *arg0) {
@@ -71,7 +71,7 @@ void func_8029A05C(Arg0 *arg0) {
     if (v == NULL) {
         return;
     }
-    func_8025DAB8(arg0->rot, m);
+    build_euler_matrix(arg0->rot, m);
     rows[0].z = rows[1].z = -arg0->size;
     rows[2].z = rows[3].z = arg0->size;
     rows[0].x = rows[3].x = -arg0->size;

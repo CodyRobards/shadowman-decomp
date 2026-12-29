@@ -26,7 +26,7 @@ typedef struct {
     Vec3_802AD8A4 rot;
 } Obj_802AD8A4;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
-void func_8025DAB8(void *, void *);
+void build_euler_matrix(void *, void *);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
@@ -64,7 +64,7 @@ void func_802AD8A4(Obj_802AD8A4 *arg0) {
                     draw.unk68 = 0;
                     draw.unk70 = 0xFF;
                     draw.scale = *(f32 *)0x2166A0 - ((arg0->timer / arg0->duration) * *(f32 *)0x2166A0);
-                    func_8025DAB8(&draw.rot, draw.mtx);
+                    build_euler_matrix(&draw.rot, draw.mtx);
                     func_8025DCDC(alpha & 0xFF, alpha & 0xFF, alpha & 0xFF, alpha & 0xFF);
                     func_8025DD7C(&draw, 6, 0x46, -1);
                 }

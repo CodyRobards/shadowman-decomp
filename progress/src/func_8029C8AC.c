@@ -38,8 +38,8 @@ extern void func_802244AC(DrawC8AC *, s32);
 extern void func_802397D0(void *);
 extern void func_8023981C(void *);
 extern void func_802398C8(void *, f32 (*)[3], void *);
-extern void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
-extern void func_8025DAB8(V3C8AC *, f32 (*)[3]);
+extern void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
+extern void build_euler_matrix(V3C8AC *, f32 (*)[3]);
 extern s32 acquireObject(s32);
 extern ModelC8AC *func_802968C0(s32, s32);
 extern s32 loadedObject;
@@ -94,14 +94,14 @@ void func_8029C8AC(ObjC8AC *arg0) {
                 t = (s32)(a - lim) | 0x80000000;
             }
             s.alpha = t;
-            func_8025DAB8(&arg0->rot, s.m);
+            build_euler_matrix(&arg0->rot, s.m);
             for (i = 0, p = (s32 *)sm; i < 12; i++) {
                 *p++ = 0;
             }
             sm[0][0] = part->pos.x;
             sm[1][1] = part->pos.y;
             sm[2][2] = part->pos.z;
-            func_80239974(s.m, sm, s.m);
+            multiply_matrix(s.m, sm, s.m);
             s.m[3][0] = arg0->pos.x;
             s.m[3][1] = arg0->pos.y;
             s.m[3][2] = arg0->pos.z;

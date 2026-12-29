@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0xD8]; f32 y; V29EEBC *dir; } Obj29EEBC;
 f32 func_8011B7E0(f32, f32);
 Vtx29EEBC *alloc_vertices(s32);
 void queue_primitive(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
-void func_8025DAB8(V29EEBC *, f32 (*)[3]);
+void build_euler_matrix(V29EEBC *, f32 (*)[3]);
 Tex29EEBC *acquireObject(s32);
 extern Tex29EEBC *loadedObject;
 extern V29EEBC *gView;
@@ -35,7 +35,7 @@ void func_8029EEBC(Obj29EEBC *arg0) {
                     ang.x = func_8011B7E0(__builtin_sqrtf(dir->x * dir->x + dir->z * dir->z), -dir->y);
                     ang.y = func_8011B7E0(-dir->x, -dir->z);
                     ang.z = 0.0f;
-                    func_8025DAB8(&ang, m);
+                    build_euler_matrix(&ang, m);
                     size = *(f32 *)0x215DE8;
                     c[0].x = -size;
                     c[0].z = -size;

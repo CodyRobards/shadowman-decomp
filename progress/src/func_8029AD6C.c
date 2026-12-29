@@ -1,5 +1,5 @@
 f32 randomScaled(f32);
-s32 func_8025DAB8(void *, void *);
+s32 build_euler_matrix(void *, void *);
 s32 func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 func_802968C0(s32, s32);
@@ -108,7 +108,7 @@ void func_8029AD6C(S8029AD6C *arg0) {
             loc.f78 = 0;
             loc.f40 = arg0->unk4C;
             loc.f80 = 0xFF;
-            func_8025DAB8(&loc.vel, &loc.field44);
+            build_euler_matrix(&loc.vel, &loc.field44);
             var_a2 = 4;
             if (arg0->unk73 == 1) {
                 t = (arg0->unk54 / arg0->unk50) * *(f32 *)0x215B48;

@@ -27,7 +27,7 @@ typedef struct {
 } A_CD90;
 s32 func_802968C0(s32, f32);
 s32 acquireObject(s32);
-void func_8025DAB8(V_CD90 *, f32 (*)[3]);
+void build_euler_matrix(V_CD90 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 f32 func_802A65D0(A_CD90 *, f32, f32);
@@ -64,7 +64,7 @@ void func_802ACD90(A_CD90 *arg0) {
         } else {
             d.scale = *(f32 *)0x216640;
         }
-        func_8025DAB8(&d.rot, d.mtx);
+        build_euler_matrix(&d.rot, d.mtx);
         d.off.x = d.off.y = d.off.z = 0.0f;
         func_8025DCDC(d.alpha, 0xFF, 0xFF, 0xFF);
         func_8025DD7C(&d, 6, 6, -1);

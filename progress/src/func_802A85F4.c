@@ -1,7 +1,7 @@
 f32 sqrtf(f32, f32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8025DAB8(f32 *, f32 (*)[3]);
+void build_euler_matrix(f32 *, f32 (*)[3]);
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 func_8029CFA0(f32 *, f32 *, f32, f32);
 s32 func_802A6588(void *, void *);
@@ -92,7 +92,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp18.x = sqrtf(__builtin_sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -*(f32 *)((char *)temp_s0_2 + 4));
     sp18.y = sqrtf(-*(f32 *)((char *)temp_s0_2 + 0), -*(f32 *)((char *)temp_s0_2 + 8));
     sp18.z = 0;
-    func_8025DAB8(&sp18.x, (f32 (*)[3])sp68);
+    build_euler_matrix(&sp18.x, (f32 (*)[3])sp68);
     d0 = gSweepState.x;
     d1 = gSweepState.y;
     d2 = gSweepState.z;

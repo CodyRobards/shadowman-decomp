@@ -7,7 +7,7 @@ typedef struct { M0AED58 *unk0; M1AED58 *unk4; BAED58 *unk8; } AAED58;
 f32 func_8011B7E0(f32, f32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8025DAB8(f32 *, void *);
+void build_euler_matrix(f32 *, void *);
 void spawn_effect(s32, VAED58 *, void *, f32, f32, s32);
 void func_8029C7DC(VAED58 *, void *, f32 *, void *, void *, void *, f32);
 void func_802A6508(OAED58 *, s32);
@@ -48,7 +48,7 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
         ang[0] = func_8011B7E0(__builtin_sqrtf(n[0] * n[0] + n[2] * n[2]), -n[1]);
         ang[1] = func_8011B7E0(-n[0], -n[2]);
         ang[2] = 0.0f;
-        func_8025DAB8(ang, mtx);
+        build_euler_matrix(ang, mtx);
         func_8029C7DC(&arg0->unk54, D_80036B1C, ang, D_80036B1C, D_80036B1C, D_80036DFC, 16.0f);
     }
     i = 0;

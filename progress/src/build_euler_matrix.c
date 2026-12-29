@@ -1,6 +1,6 @@
 f32 math_cos(f32);
 f32 math_sin(f32);
-void func_8025DAB8(f32 *arg0, f32 (*mf)[3])
+void build_euler_matrix(f32 *arg0, f32 (*mf)[3])
 {
     f32 sx, cx, sy, cy, sz, cz;
     f32 sycz, cycz, sysz, cysz;

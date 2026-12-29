@@ -1,4 +1,4 @@
-void func_8025DAB8(f32 *, f32 (*)[3]);
+void build_euler_matrix(f32 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
@@ -106,13 +106,13 @@ void func_802B471C(void *arg0)
             f.sp90 = acquireObject(D_8002C874);
             k = *(f32 *)0x216A8C;
             f.sp40 = k - ((a->f30 / a->f2C) * k);
-            func_8025DAB8(&f.sp28.x, f.sp44);
+            build_euler_matrix(&f.sp28.x, f.sp44);
             func_8025DCDC(var_s2, var_s2, var_s2, var_s2);
             func_8025DD7C(f.sp10, 6, 0x46, -1);
             f.sp28.x = f.sp28.x + *(f32 *)0x216A90;
             f.sp28.y = f.sp28.y + *(f32 *)0x216A90;
             f.sp28.z = f.sp28.z + *(f32 *)0x216A90;
-            func_8025DAB8(&f.sp28.x, f.sp44);
+            build_euler_matrix(&f.sp28.x, f.sp44);
             func_8025DD7C(f.sp10, 6, 0x46, -1);
         }
     }
