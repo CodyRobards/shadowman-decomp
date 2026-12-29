@@ -42,7 +42,7 @@ typedef struct E
 /* Loads this model's effect records out of the data stream: it drops the
    stream header, clears every table slot, then fills numRecs records with
    their parameters, vertex lists and type-5 strings. */
-void load_effect_records(E *effects, s32 bank, s32 payload, unsigned long targets)
+void load_effect_records(E *effects, s32 bank, unsigned long payload, unsigned long targets)
 {
   u16 __repair_c_u16;
   u32 idx;
