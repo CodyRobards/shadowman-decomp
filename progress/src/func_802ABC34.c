@@ -21,7 +21,7 @@ typedef struct { f32 x, y, z; } Vec3f;
 extern Vec3f *gView;
 typedef struct { u8 pad[0x80]; Vec3f position; void *mesh; void *selection; } PositionSource;
 extern PositionSource D_8006A510;
-extern Vec3f D_8007BD50;
+extern Vec3f gEffectContactPos;
 
 typedef struct { void *a; void *b; s8 c; } Link;
 typedef struct {
@@ -69,12 +69,12 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
             func_802BA1E4(s4, s5, obj);
             if (!(func_802B6E08() & 0xFF)) {
                 for (i = 0; i < 3; i++) {
-                    pt.x = D_8007BD50.x + randomOffset(30.0f);
-                    pt.y = D_8007BD50.y + randomOffset(30.0f);
-                    pt.z = D_8007BD50.z + randomOffset(30.0f);
-                    func_80299D50(0x24, &D_8007BD50, &D_80036B1C, 4.0f, randomScaled(0.1f) + 0.15f, 3);
+                    pt.x = gEffectContactPos.x + randomOffset(30.0f);
+                    pt.y = gEffectContactPos.y + randomOffset(30.0f);
+                    pt.z = gEffectContactPos.z + randomOffset(30.0f);
+                    func_80299D50(0x24, &gEffectContactPos, &D_80036B1C, 4.0f, randomScaled(0.1f) + 0.15f, 3);
                 }
-                pt = D_8007BD50;
+                pt = gEffectContactPos;
                 for (i = 0; i < 0x10; i++) {
                     dir[0] = randomOffset(10.0f);
                     dir[1] = randomOffset(10.0f);

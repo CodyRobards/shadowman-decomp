@@ -36,7 +36,7 @@ extern u8 D_8007BDF8;
 extern s32 D_80052774;
 f32 func_80273A60(s32, s32, s32);
 void func_8023B094(void *);
-void func_80270E5C(void *);
+void apply_actor_damage(void *);
 void func_80274468(void);
 void func_802744E8(void);
 void func_80109A1C(s8 *);
@@ -67,7 +67,7 @@ void func_80281380(void) {
         return;
     }
     o->unkC = 1;
-    func_80270E5C(o);
+    apply_actor_damage(o);
     switch (gActor->unk3B) {
     case 0:
         if (gActor->unk9C == 0) {

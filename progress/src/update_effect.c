@@ -69,29 +69,29 @@ typedef struct
   u8 pad00[0x14];
   f32 step;
 } CollisionClock;
-void func_80239480(void *);
-void func_8023959C(void *);
-f32 func_8025DA38(f32, f32, f32);
-void func_80267F78(f32, void *, s32, s32);
-void *func_802A1FCC(f32, s32, s32, s32);
-void func_802A64B0(void *, s32);
-void func_802A6DF4(void *);
-void func_802A73A8(void *);
-void func_802A75E4(void *, CollisionEntry *);
-void func_802A7A58(void *);
-u8 func_802A7C3C(void *);
+void for_each_object(void *);
+void for_each_flagged_object(void *);
+f32 vec3_length(f32, f32, f32);
+void add_camera_shake(f32, void *, s32, s32);
+void *spawn_effect_actor(f32, s32, s32, s32);
+void play_effect_sound(void *, s32);
+void sweep_effect_contacts(void *);
+void raycast_effect_contacts(void *);
+void resolve_effect_hit(void *, CollisionEntry *);
+void check_effect_camera_contact(void *);
+u8 effect_hit_suppressed(void *);
 extern u8 D_2A706C;
 extern u8 D_2A793C;
 extern u8 D_2A7B60;
 extern u8 D_80075518;
 extern u32 gEffectContactCount;
 extern CollisionEntry gEffectContacts[];
-extern s32 D_8007BD3C;
-extern CollisionOwner *D_8007BD48;
-extern CollisionVec D_8007BD50;
-extern u8 D_8007BD5C;
-extern CollisionOwner *D_8007BD6C;
-extern CollisionClass *D_8007BD70;
+extern s32 gEffectContactIndex;
+extern CollisionOwner *gEffectContactOwner;
+extern CollisionVec gEffectContactPos;
+extern u8 gEffectBounced;
+extern CollisionOwner *gCurEffectOwner;
+extern CollisionClass *gCurEffectClass;
 extern CollisionClock D_8007DB78;
 void update_effect(CollisionOwner *owner)
 {
@@ -106,23 +106,23 @@ void update_effect(CollisionOwner *owner)
   f32 distance;
   s32 scale;
   f64 converted;
-  D_8007BD6C = owner;
-  D_8007BD5C = 0;
+  gCurEffectOwner = owner;
+  gEffectBounced = 0;
   type = owner->type;
   range = *((f32 *) 0x2162CC);
   gEffectContactCount = 0;
-  D_8007BD70 = type;
+  gCurEffectClass = type;
   best = NULL;
   if (type->mode == 4)
   {
-    func_802A7A58(owner);
-    if ((D_8007BD70->states[owner->state].flags & 1) && (owner->id != 0x21))
+    check_effect_camera_contact(owner);
+    if ((gCurEffectClass->states[owner->state].flags & 1) && (owner->id != 0x21))
     {
-      func_80239480(&D_2A793C);
+      for_each_object(&D_2A793C);
     }
-    if (D_8007BD70->states[owner->state].flags & 4)
+    if (gCurEffectClass->states[owner->state].flags & 4)
     {
-      func_8023959C(&D_2A7B60);
+      for_each_flagged_object(&D_2A7B60);
     }
     if (gEffectContactCount != 0)
     {
@@ -132,7 +132,7 @@ void update_effect(CollisionOwner *owner)
         switch (best->kind)
         {
           case 3:
-            if (!func_802A7C3C(owner))
+            if (!effect_hit_suppressed(owner))
           {
             scale = 2 * (owner->scale * 50);
             converted = (f64) scale;
@@ -140,10 +140,10 @@ void update_effect(CollisionOwner *owner)
             {
               converted += *((f64 *) 0x2162D0);
             }
-            func_80267F78((f32) converted, &owner->pos, 5, 0);
+            add_camera_shake((f32) converted, &owner->pos, 5, 0);
           }
-            func_802A64B0(owner, 2);
-            callback = D_8007BD70->callback;
+            play_effect_sound(owner, 2);
+            callback = gCurEffectClass->callback;
             if (callback != NULL)
           {
             callback(owner, 3, NULL);
@@ -151,7 +151,7 @@ void update_effect(CollisionOwner *owner)
             break;
 
           case 1:
-            callback = D_8007BD70->callback;
+            callback = gCurEffectClass->callback;
             if (callback != NULL)
           {
             callback(owner, 2, best->item);
@@ -163,13 +163,13 @@ void update_effect(CollisionOwner *owner)
             itemCallback = item->type->callback;
             if ((item->state != 0x10) && (itemCallback != NULL))
           {
-            D_8007BD48 = owner;
+            gEffectContactOwner = owner;
             itemCallback(best->item);
           }
             break;
 
           case 2:
-            callback = D_8007BD70->callback;
+            callback = gCurEffectClass->callback;
             if (callback != NULL)
           {
             callback(owner, 1, best->item);
@@ -184,18 +184,18 @@ void update_effect(CollisionOwner *owner)
   }
   else
   {
-    func_802A6DF4(owner);
-    if (D_8007BD70->states[owner->state].flags & 1)
+    sweep_effect_contacts(owner);
+    if (gCurEffectClass->states[owner->state].flags & 1)
     {
-      func_80239480(&D_2A706C);
+      for_each_object(&D_2A706C);
     }
-    func_802A73A8(owner);
+    raycast_effect_contacts(owner);
     if (gEffectContactCount != 0)
     {
       for (index = 0; index < gEffectContactCount; index++)
       {
         entry = &gEffectContacts[index];
-        distance = func_8025DA38(owner->pos.x - entry->pos.x, owner->pos.y - entry->pos.y, owner->pos.z - entry->pos.z);
+        distance = vec3_length(owner->pos.x - entry->pos.x, owner->pos.y - entry->pos.y, owner->pos.z - entry->pos.z);
         if (distance < range)
         {
           range = distance;
@@ -208,8 +208,8 @@ void update_effect(CollisionOwner *owner)
         switch (best->kind)
         {
           case 0:
-            func_802A75E4(owner, best);
-            callback = D_8007BD70->callback;
+            resolve_effect_hit(owner, best);
+            callback = gCurEffectClass->callback;
             if (callback != NULL)
           {
             callback(owner, 0, best->data);
@@ -217,8 +217,8 @@ void update_effect(CollisionOwner *owner)
             break;
 
           case 1:
-            func_802A75E4(owner, best);
-            callback = D_8007BD70->callback;
+            resolve_effect_hit(owner, best);
+            callback = gCurEffectClass->callback;
             if (callback != NULL)
           {
             callback(owner, 2, best->item);
@@ -226,9 +226,9 @@ void update_effect(CollisionOwner *owner)
             break;
 
           case 3:
-            if (!func_802A7C3C(owner))
+            if (!effect_hit_suppressed(owner))
           {
-            if (D_8007BD70->mode == 5)
+            if (gCurEffectClass->mode == 5)
             {
               scale = owner->scale * 100;
               converted = (f64) scale;
@@ -236,8 +236,8 @@ void update_effect(CollisionOwner *owner)
               {
                 converted += *((f64 *) 0x2162D8);
               }
-              func_80267F78((f32) converted, &owner->pos, 3, best->id + 0x16);
-              func_802A1FCC(*((f32 *) 0x2162E0), (s32) (&D_80075518), best->id, 0);
+              add_camera_shake((f32) converted, &owner->pos, 3, best->id + 0x16);
+              spawn_effect_actor(*((f32 *) 0x2162E0), (s32) (&D_80075518), best->id, 0);
             }
             else
             {
@@ -247,12 +247,12 @@ void update_effect(CollisionOwner *owner)
               {
                 converted += *((f64 *) 0x2162E8);
               }
-              func_80267F78((f32) converted, &owner->pos, 5, best->id + 0x16);
+              add_camera_shake((f32) converted, &owner->pos, 5, best->id + 0x16);
             }
           }
-            func_802A64B0(owner, 2);
+            play_effect_sound(owner, 2);
             owner->speed = 0.0f;
-            callback = D_8007BD70->callback;
+            callback = gCurEffectClass->callback;
             if (callback != NULL)
           {
             callback(owner, 3, NULL);
@@ -264,11 +264,11 @@ void update_effect(CollisionOwner *owner)
             CollisionCallback notify;
             do
             {
-              D_8007BD50 = best->pos;
+              gEffectContactPos = best->pos;
             }
             while (0);
-            notify = D_8007BD70->callback;
-            D_8007BD3C = best->id;
+            notify = gCurEffectClass->callback;
+            gEffectContactIndex = best->id;
             if (notify != NULL)
             {
               notify(owner, 1, best->item);
@@ -281,7 +281,7 @@ void update_effect(CollisionOwner *owner)
       }
     }
   }
-  if ((owner->speed != 0.0f) && ((!(D_8007BD70->states[owner->state].moveFlags & 2)) || (D_8007BD5C == 0)))
+  if ((owner->speed != 0.0f) && ((!(gCurEffectClass->states[owner->state].moveFlags & 2)) || (gEffectBounced == 0)))
   {
     owner->pos.x += owner->velocity.x * D_8007DB78.step;
     owner->pos.y += owner->velocity.y * D_8007DB78.step;

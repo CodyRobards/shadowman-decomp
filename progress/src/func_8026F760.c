@@ -1,5 +1,5 @@
 f32 func_80272214(void);
-void func_80267F78(f32, s32, s32, s32);
+void add_camera_shake(f32, s32, s32, s32);
 extern u8 gWeaponInfo[];
 extern s32 gBody;
 extern u8 *gActor;
@@ -13,7 +13,7 @@ s32 func_8026F760(void) {
     if (func_80272214() == *(f32 *)0x213F00) {
         ret = 0;
     } else {
-        func_80267F78((f32) temp_s0, gBody + 0x24, 0, -1);
+        add_camera_shake((f32) temp_s0, gBody + 0x24, 0, -1);
         ret = 1;
     }
     return ret;

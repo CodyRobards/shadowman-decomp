@@ -1,9 +1,9 @@
 typedef struct { char pad[0x50]; unsigned char b50; char pad2; short h52; } S;
-extern S *D_8007BD48;
+extern S *gEffectContactOwner;
 void func_8026E4CC(int, int);
 void func_80248210(void *);
 void func_80248C10(int *arg0) {
-    S *p = D_8007BD48;
+    S *p = gEffectContactOwner;
     if (p != 0) {
         switch (p->h52) {
         case 4:

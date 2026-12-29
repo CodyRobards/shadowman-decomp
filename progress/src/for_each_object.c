@@ -2,7 +2,7 @@ extern s32 D_8002D2B4;
 extern s32 *D_80030C54;
 extern void **D_80030C5C;
 
-void func_80239480(void (*arg0)(void *, void *)) {
+void for_each_object(void (*arg0)(void *, void *)) {
     void *p;
     s32 *s;
     void *next;

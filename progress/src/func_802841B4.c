@@ -1,5 +1,5 @@
 void func_8023E724(s32, s32, s32 *, s32 *, f32, f32, s32);
-void func_80267F78(f32, s32, s32, s32);
+void add_camera_shake(f32, s32, s32, s32);
 void func_80298994(s32 *, s32 *);
 extern s32 gWeaponInfo;
 extern s32 D_80033A00;
@@ -24,6 +24,6 @@ void func_802841B4(void)
   temp_fa0 = (f32) (temp_v1[0x24] * 0x64);
   temp_fv0f = (temp_fa0 * (*((f32 *) (temp_v1 + 0x34)))) * (*((f32 *) 0x214D90));
   gActor[0x41] = (unsigned short) ((u8) (gActor[0x41] + (((s32) temp_fv0f) / 100)));
-  func_80267F78(temp_fa0, gBody + 0x24, 4, -1);
+  add_camera_shake(temp_fa0, gBody + 0x24, 4, -1);
 }
 

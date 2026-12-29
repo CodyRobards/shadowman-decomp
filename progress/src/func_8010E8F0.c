@@ -1,5 +1,5 @@
 extern s32 func_80241504(s32, s32, f32, void *, f32);
-extern void func_80267F78(f32, s32, s32, s32);
+extern void add_camera_shake(f32, s32, s32, s32);
 extern char gWeaponInfo[];
 extern s32 gBody;
 extern u8 D_80075518[];
@@ -34,7 +34,7 @@ s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
       {
         s32 idx = gActor[0x40];
         s32 v = table[(idx * 0x6C) + 0x24];
-        func_80267F78((f32) (v * 100), gBody + 0x24, 7, n + 0x16);
+        add_camera_shake((f32) (v * 100), gBody + 0x24, 7, n + 0x16);
         return 1;
       }
       p += 0x40;

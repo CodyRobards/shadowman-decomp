@@ -81,7 +81,7 @@ void playSound(s32, void *, s32);
 void func_80109A1C(s32, void *);
 u8 func_8026F8FC(void);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
-void func_80270E5C(void);
+void apply_actor_damage(void);
 void func_8027A428(void);
 void func_8027A7B0(s32, void *);
 void func_8027AAB0(f32, f32, f32, f32);
@@ -109,7 +109,7 @@ void func_80279A60(void) {
     if (gActor->flags & 0x10000000) {
         return;
     }
-    func_80270E5C();
+    apply_actor_damage();
     D_8007B0F8 = 0;
     if (gActor->mA6 != 0) {
         gActor->mA6--;

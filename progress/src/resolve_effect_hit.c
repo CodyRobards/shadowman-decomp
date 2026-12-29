@@ -9,13 +9,13 @@ extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
 extern s32 D_80061A10;
-extern s8 D_8007BD5C;
-extern EffectBank *D_8007BD70;
+extern s8 gEffectBounced;
+extern EffectBank *gCurEffectClass;
 extern Vec3f D_8007DB88;
-void func_802A64B0(Effect *, s32);
+void play_effect_sound(Effect *, s32);
 void func_80235F38(s32);
 
-void func_802A75E4(Effect *effect, Hit *hit)
+void resolve_effect_hit(Effect *effect, Hit *hit)
 {
     Vec3f from;
     Vec3f to;
@@ -24,11 +24,11 @@ void func_802A75E4(Effect *effect, Hit *hit)
     f32 len, rem, done, bounce;
     f32 x, y, z, a, b, c;
 
-    if (!(D_8007BD70->types[effect->type].flags & 2)) {
+    if (!(gCurEffectClass->types[effect->type].flags & 2)) {
         effect->pos = hit->pos;
         effect->vel = D_80036B1C;
     }
-    if (D_8007BD70->types[effect->type].flags & 2) {
+    if (gCurEffectClass->types[effect->type].flags & 2) {
         to = effect->pos;
         from = to;
         dx = effect->vel.x * D_8007DB88.y;
@@ -43,7 +43,7 @@ void func_802A75E4(Effect *effect, Hit *hit)
         effect->pos.x += dir.x * done;
         effect->pos.y += dir.y * done;
         effect->pos.z += dir.z * done;
-        bounce = D_8007BD70->types[effect->type].bounce;
+        bounce = gCurEffectClass->types[effect->type].bounce;
         rem = len - done;
         D_80061A10 = hit->mesh;
         func_80235F38(hit->face);
@@ -63,8 +63,8 @@ void func_802A75E4(Effect *effect, Hit *hit)
         effect->vel.y = y * len * bounce;
         effect->vel.z = z * len * bounce;
         if (!(effect->flags & 4)) {
-            func_802A64B0(effect, 3);
+            play_effect_sound(effect, 3);
         }
-        D_8007BD5C = 1;
+        gEffectBounced = 1;
     }
 }

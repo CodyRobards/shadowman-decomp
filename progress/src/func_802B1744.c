@@ -18,7 +18,7 @@ void *func_80299D50(s32, s32, s32, f32, f32, s32); /* extern */
 M2C_UNK func_802B6E54(void *);                      /* extern */
 extern M2C_UNK D_80036B1C;
 extern f32 D_8006A510[0xA3];
-extern u8 D_8007BD5C;
+extern u8 gEffectBounced;
 
 void func_802B1744(void *arg0, s32 arg1) {
     f32 sp18[3];
@@ -37,7 +37,7 @@ void func_802B1744(void *arg0, s32 arg1) {
             M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, const u8 *, 0x50) | 4);
         }
     }
-    if (D_8007BD5C == 0) {
+    if (gEffectBounced == 0) {
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
     }
 }

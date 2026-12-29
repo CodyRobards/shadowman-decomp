@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023959C(M2C_UNK *);                   /* extern */
+M2C_UNK for_each_flagged_object(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2A7B60;
-extern void *D_8007BD70;
+extern void *gCurEffectClass;
 
 void func_802B70D8(void *arg0) {
 char *__repair_addr;
 
-__repair_addr = (char *)(((M2C_FIELD(arg0, s32 *, 0x44) * 0x50) + M2C_FIELD(D_8007BD70, s32 *, 8)));
+__repair_addr = (char *)(((M2C_FIELD(arg0, s32 *, 0x44) * 0x50) + M2C_FIELD(gCurEffectClass, s32 *, 8)));
 
     if (M2C_FIELD(__repair_addr, u8 *, 0x30) & 4) {
-        func_8023959C(&D_2A7B60);
+        for_each_flagged_object(&D_2A7B60);
     }
 }
 

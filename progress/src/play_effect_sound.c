@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSound(s16, void *, M2C_UNK);        /* extern */
 
-void func_802A64B0(void *arg0, s32 arg1) {
+void play_effect_sound(void *arg0, s32 arg1) {
     void *temp_a0;
 
     temp_a0 = (M2C_FIELD(arg0, s32 *, 0x44) * 0x50) + M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 8) + (arg1 * 4);

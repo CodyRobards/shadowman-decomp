@@ -9,7 +9,7 @@ s32 func_802B6E54(void *);
 s32 func_802BA1A0(u8);
 s32 func_802BA1E4(void *, void *, void *);
 typedef struct { f32 x, y, z; } Vec3;
-extern Vec3 D_8007BD50;
+extern Vec3 gEffectContactPos;
 typedef struct { f32 a, b, c; } Vec3b;
 extern Vec3b D_8005EA30;
 typedef struct { u8 pad00[0x80]; f32 x, y, z; } D6A510_t;
@@ -57,7 +57,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     temp_a1 = *(void **)((char *)arg2 + 8);
     temp_s0 = *(void **)((char *)temp_a1 + 0x6C);
     func_802BA1E4(temp_s0, temp_a1, arg0);
-    sp98 = D_8007BD50;
+    sp98 = gEffectContactPos;
     if (func_802BA1A0(*(u8 *)((char *)temp_s0 + 0x40)) != 2)
     {
       temp_f20 = *(f32 *)0x216354;

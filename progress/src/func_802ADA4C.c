@@ -16,7 +16,7 @@ typedef struct
 } Obj_ADA4C;
 s32 randomNext(void);
 void func_8022B114(s32, f32, f32, f32);
-void func_80239480(void *);
+void for_each_object(void *);
 void func_80239A3C(f32);
 void func_802A5EC4(Vec_ADA4C *, Vec_ADA4C *, void *, s32, s32, s32);
 void func_802A6508(Obj_ADA4C *, s32);
@@ -49,7 +49,7 @@ void func_802ADA4C(Obj_ADA4C *obj, s32 type, void *msg)
     angle = randomNext() % 360;
     D_8007BD4C = obj;
     D_8007BD68 = 0;
-    func_80239480(D_2ADCB4);
+    for_each_object(D_2ADCB4);
     for (; i < (5 - D_8007BD68); i++)
     {
       func_80239A3C(angle);

@@ -66,7 +66,7 @@ s32 func_80268AF8(s32);
 s32 func_8026E2F4(s32);
 u8 func_8026F8FC(void);
 void set_actor_state(u8);
-void func_80270E5C(void);
+void apply_actor_damage(void);
 void func_80272260(void);
 void func_80273BCC(void);
 void func_80273E28(void);
@@ -129,7 +129,7 @@ void func_80290BE0(void) {
     }
     func_80273BCC();
     if (!func_8026F8FC()) return;
-    func_80270E5C();
+    apply_actor_damage();
     func_80272260();
     f = -90.0f;
     D_8007B264 = f;

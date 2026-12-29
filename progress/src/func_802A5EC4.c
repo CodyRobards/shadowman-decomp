@@ -82,7 +82,7 @@ f32 randomScaled(f32);
 void func_80239FCC(void *, void *, void *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_8025D960(void *);
-void func_802A64B0(void *, s32);
+void play_effect_sound(void *, s32);
 s32 func_802A6650(SpawnDef *);
 static inline SpawnNode *popNode(void) {
     SpawnNode *n = D_8007BD60;
@@ -160,7 +160,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     node->unk24 = info->entries[node->index].unk08;
     node->subtype = info->subtype;
     if (D_800458F0[0] == 0 || (s16) node->subtype != 2) {
-        func_802A64B0(node, 0);
+        play_effect_sound(node, 0);
         if (node->def->entries[node->index].sound38.word != -1) {
             node->sound = func_80109918((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
         }

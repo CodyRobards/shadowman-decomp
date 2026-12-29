@@ -59,7 +59,7 @@ void func_8023B094(Obj *);
 s32 func_8026E2F4(s32);
 u8 func_8026F8FC(void);
 void set_actor_state(u8);
-void func_80270E5C(void);
+void apply_actor_damage(void);
 void play_actor_anim(s32, s32);
 void func_80272260(void);
 void func_802737DC(void);
@@ -132,7 +132,7 @@ void func_802869E0(void)
         D_8007B1E0->field170++;
     }
     if ((gActor->mode != 0xD && gActor->mode != 0xE) || D_209890[D_80074BB0].field8 == 1) {
-        func_80270E5C();
+        apply_actor_damage();
     }
     if (func_8026F8FC() == 0) {
         return;

@@ -65,7 +65,7 @@ void func_80272314(s16, s32);
 u16 func_80273800(void);
 void func_8023204C(f32, f32, f32);
 u8 func_8026F8FC(void);
-void func_80270E5C(void);
+void apply_actor_damage(void);
 void func_80273E28(void);
 void func_8027CBC8(void);
 void func_802745C4(s32, s32, s32, s32);
@@ -91,7 +91,7 @@ void func_8027C270(void) {
     if (gBody->m28 > gActor->mB4) {
         gBody->m28 = gActor->mB4;
     }
-    func_80270E5C();
+    apply_actor_damage();
     switch (gActor->m3B) {
     case 0:
         func_802745C4(-1, -1, -1, 0);

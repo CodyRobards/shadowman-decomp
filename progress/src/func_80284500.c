@@ -6,14 +6,14 @@ f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 s32 playSound();
 u32 randomNext(void);
 void func_80270E0C(f32);
-void func_80270E5C(void);
+void apply_actor_damage(void);
 s32 func_802745C4(s32, s32, s32, s32);
 void func_80284744(void);
 void func_80284A00(void);
 void func_80284B3C(void);
 
 void func_80284500(void) {
-    func_80270E5C();
+    apply_actor_damage();
     switch (gActor->state) {
     case 0:
         func_802745C4(-1, -1, -1, 0);

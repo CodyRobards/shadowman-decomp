@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 extern u32 gEffectContactCount;
 extern M2C_UNK gCamera;
 extern M2C_UNK gEffectContacts;
-extern void *D_8007BD70;
+extern void *gCurEffectClass;
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
-void func_802A7A58(void *arg0) {
+void check_effect_camera_contact(void *arg0) {
     M2C_UNK *__base_D_80075568;
     M2C_UNK *__base_D_8007BBD0;
     f32 temp_fv0, temp_fv0f, temp_fv1, temp_fv1f;
     void *temp_v0;
-    if (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x44) * 5) * 0x10 + M2C_FIELD(D_8007BD70, s32 *, 8)), u8 *, 0x30) & 2) {
+    if (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x44) * 5) * 0x10 + M2C_FIELD(gCurEffectClass, s32 *, 8)), u8 *, 0x30) & 2) {
         __base_D_80075568 = &gCamera;
         temp_fv0f = M2C_FIELD(__base_D_80075568, f32 *, 0x24) - M2C_FIELD(arg0, f32 *, 0x54);
         temp_fv1f = M2C_FIELD(__base_D_80075568, f32 *, 0x28) - M2C_FIELD(arg0, f32 *, 0x58);

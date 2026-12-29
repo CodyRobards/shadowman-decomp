@@ -1,4 +1,4 @@
-s32 func_802A64B0(void *, s32);
+s32 play_effect_sound(void *, s32);
 s32 func_802A6588(void *, void *);
 s32 func_802BA1E4(s32, void *, void *);
 
@@ -9,7 +9,7 @@ void func_802AFCC8(void *arg0, s32 arg1, void *arg2) {
         if (arg1 == 1) {
             temp_a1 = *(void **)((u8 *)arg2 + 8);
             func_802BA1E4(*(s32 *)((u8 *)temp_a1 + 0x6C), temp_a1, arg0);
-            func_802A64B0(arg0, 5);
+            play_effect_sound(arg0, 5);
             return;
         }
         if (arg1 == 2) {

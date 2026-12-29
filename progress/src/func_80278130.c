@@ -72,7 +72,7 @@ void setMem();
 void func_80276050();
 void func_802D2180();
 s32 func_8026E2F4();
-void func_80270E5C(void);
+void apply_actor_damage(void);
 void func_8023B094();
 s32 func_8010B5CC(s32, s32);
 void func_8010D13C();
@@ -158,7 +158,7 @@ void func_80278130(void)
     }
     if (*(u8 *)(*(u8 **)((u8 *)D_8005E9F0 + 0x14) + 0x3E) == 2) {
         if (func_8026E2F4(0x6F) != 0) {
-            func_80270E5C();
+            apply_actor_damage();
         }
         *(s16 *)(*(u8 **)((u8 *)gBody + 0x64) + 0x0C) = 0;
         *(s16 *)(*(u8 **)((u8 *)gBody + 0x64) + 0x0E) = 0;
@@ -184,7 +184,7 @@ void func_80278130(void)
         func_8010B5DC();
         temp_a1 = gActor->mode;
         if ((((u32)(temp_a1 - 0xD) >= 2) || D_209890[D_80074BB0].field8 == 1) && (temp_a1 != 0x14)) {
-            func_80270E5C();
+            apply_actor_damage();
         }
         if ((func_8026F8FC() & 0xFF) == 0) {
             return;

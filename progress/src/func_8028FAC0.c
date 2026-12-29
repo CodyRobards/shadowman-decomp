@@ -40,7 +40,7 @@ s32 randomNext(void);
 void set_actor_state(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
-void func_80270E5C(void);
+void apply_actor_damage(void);
 u8 func_80272144(f32, u8);
 void func_802745C4(s32, s32, s32, s32);
 void func_802776D8(u8);
@@ -74,7 +74,7 @@ void func_8028FAC0(void)
     if (gActor->field98 != 0) {
         gActor->field98--;
     }
-    func_80270E5C();
+    apply_actor_damage();
     switch (gActor->mode) {
     case 0:
         func_802745C4(-1, -1, -1, 0);

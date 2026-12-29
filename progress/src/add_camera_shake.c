@@ -29,7 +29,7 @@ s32 func_80108B30(void);
 u32 randomNext(void);
 void playSound(s32, void *, s32);
 
-void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
+void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
     f32 unused0[4];
     V3f pos;
     f32 unused1[4];

@@ -18,9 +18,9 @@ typedef struct {
 typedef struct { u8 pad0[0x24]; Vec3_793C pos; } Obj793C;
 extern u32 gEffectContactCount;
 extern Elem793C gEffectContacts[];
-extern s32 D_8007BD3C;
-extern Vec3_793C D_8007BD50;
-extern Src793C *D_8007BD6C;
+extern s32 gEffectContactIndex;
+extern Vec3_793C gEffectContactPos;
+extern Src793C *gCurEffectOwner;
 
 void func_802A793C(s32 arg0, Obj793C *arg1)
 {
@@ -28,7 +28,7 @@ void func_802A793C(s32 arg0, Obj793C *arg1)
   f32 dx;
   f32 dy;
   f32 dz;
-  src = D_8007BD6C;
+  src = gCurEffectOwner;
   if (src->active != 0.0f)
   {
     dx = arg1->pos.x - src->pos.x;
@@ -36,8 +36,8 @@ void func_802A793C(s32 arg0, Obj793C *arg1)
     dz = arg1->pos.z - src->pos.z;
     if (dx * dx + dy * dy + dz * dz < src->radius * src->radius)
     {
-      D_8007BD50 = src->pos;
-      D_8007BD3C = 0;
+      gEffectContactPos = src->pos;
+      gEffectContactIndex = 0;
       if (gEffectContactCount < 10)
       {
         gEffectContacts[gEffectContactCount].type = 2;

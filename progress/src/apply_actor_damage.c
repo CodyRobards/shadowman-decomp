@@ -48,7 +48,7 @@ void func_80274A3C(Entity *);
 void func_802753F0(void);
 s32 func_802BA1A0(s32);
 
-void func_80270E5C(void) {
+void apply_actor_damage(void) {
     f32 damage;
     s16 pct; s32 low;
     u32 flags;

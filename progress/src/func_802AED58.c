@@ -15,7 +15,7 @@ void func_802A6588(OAED58 *, AAED58 *);
 void func_802BA1E4(void *, BAED58 *, OAED58 *);
 extern u8 D_80036B1C[];
 extern u8 D_80036DFC[];
-extern u8 D_8007BD5C;
+extern u8 gEffectBounced;
 
 void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
     f32 ang[3];
@@ -29,17 +29,17 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
 
     if (arg1 == 2) {
         func_802A6588(arg0, arg2);
-        if (D_8007BD5C != 1) {
+        if (gEffectBounced != 1) {
             arg0->unk30 = 0.0f;
         }
     } else if (arg1 == 1) {
         func_802BA1E4(arg2->unk8->unk6C, arg2->unk8, arg0);
         func_802A6508(arg0, 6);
-        if (D_8007BD5C != 1) {
+        if (gEffectBounced != 1) {
             arg0->unk30 = arg0->unk2C = 0.0f;
         }
     } else if (arg1 == 0) {
-        if (D_8007BD5C != 1) {
+        if (gEffectBounced != 1) {
             arg0->unk30 = arg0->unk2C = 0.0f;
         }
     }

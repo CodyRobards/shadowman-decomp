@@ -20,7 +20,7 @@ s32 func_80268E6C(s32, s32);
 extern Slot802A7C3C gActorSlots[];
 extern Data802A7C3C D_8007DB78;
 
-s32 func_802A7C3C(void)
+s32 effect_hit_suppressed(void)
 {
     s32 i;
 

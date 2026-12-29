@@ -11,7 +11,7 @@ typedef struct Node {
     s32 flags;
 } Node;
 
-void func_8023959C(void (*arg0)(void *, void *)) {
+void for_each_flagged_object(void (*arg0)(void *, void *)) {
     Node *n;
     Node *next;
     void *info;

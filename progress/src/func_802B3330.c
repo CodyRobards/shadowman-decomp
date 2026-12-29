@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 s32 func_802A6508();
 s32 func_802A6588();
 s32 func_802B5A60();
-extern u8 D_8007BD5C;
+extern u8 gEffectBounced;
 
 void func_802B3330(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 2) {
         func_802A6588(arg0, arg2);
     }
     func_802B5A60(arg0);
-    if (D_8007BD5C == 0) {
+    if (gEffectBounced == 0) {
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
     }
     if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {

@@ -65,7 +65,7 @@ extern Vec D_8007BE08;
 f32 sqrtf(f32, f32);
 void func_80109DB4(s32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
-void func_80267F78(f32, void *, s32, s32);
+void add_camera_shake(f32, void *, s32, s32);
 void func_802A52E4(s32, s32);
 void func_802C0C1C(s32);
 void func_8024CC4C(Object *obj)
@@ -245,7 +245,7 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
     {
       func_80109DB4(0);
       arg = D_8007558C;
-      func_80267F78(1000.0f, arg, 3, 0);
+      add_camera_shake(1000.0f, arg, 3, 0);
       func_8023DF7C(arg - 0x24, anim, 0x90, 0xA, 0, 2);
     }
   }

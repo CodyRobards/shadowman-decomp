@@ -1,6 +1,6 @@
 extern float sqrtf(float);
 
-f32 func_8025DA38(f32 arg0, f32 arg1, f32 arg2) {
+f32 vec3_length(f32 arg0, f32 arg1, f32 arg2) {
     f32 t;
     f32 v;
     t = (arg0 * arg0) + (arg1 * arg1) + (arg2 * arg2);

@@ -17,7 +17,7 @@ void func_802A6508(Obj_A95CC *, s32);
 void func_802A6588(Obj_A95CC *, Msg_A95CC *);
 void func_802BA1E4(s32, Sub_A95CC *, Obj_A95CC *);
 extern u8 D_80036B1C[];
-extern u8 D_8007BD5C;
+extern u8 gEffectBounced;
 
 void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
     u32 i;
@@ -25,24 +25,24 @@ void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
 
     if (type == 2) {
         func_802A6588(obj, msg);
-        if (D_8007BD5C != 1) {
+        if (gEffectBounced != 1) {
             obj->unk30 = 0.0f;
         }
     } else {
         if (type == 1) {
             func_802BA1E4(msg->sub->unk6C, msg->sub, obj);
-            if (D_8007BD5C != 1) {
+            if (gEffectBounced != 1) {
                 obj->unk30 = obj->unk2C = 0.0f;
             }
         } else {
             if (type == 0) {
-                if (D_8007BD5C != 1) {
+                if (gEffectBounced != 1) {
                     obj->unk30 = obj->unk2C = 0.0f;
                 }
             }
         }
     }
-    if (D_8007BD5C == 1) {
+    if (gEffectBounced == 1) {
         f32 t = randomScaled(3.0f);
         f32 k = 0.25f;
         t += 2.0f;

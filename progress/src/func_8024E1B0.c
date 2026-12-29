@@ -1,4 +1,4 @@
-void func_80267F78(float, void *, int, int);
+void add_camera_shake(float, void *, int, int);
 
 void func_8024E1B0(void *arg0) {
     char *a1 = *(char **)((char *)arg0 + 8);
@@ -6,7 +6,7 @@ void func_8024E1B0(void *arg0) {
     if (*a0 == 1) {
         float f = *(float *)0x203080;
         *a0 = 2;
-        func_80267F78(f, a1 + 0x24, 0, -1);
+        add_camera_shake(f, a1 + 0x24, 0, -1);
     }
 }
 

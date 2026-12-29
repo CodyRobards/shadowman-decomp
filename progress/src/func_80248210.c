@@ -76,7 +76,7 @@ extern Model D_80072CB8;
 extern Vec3f D_80072D18[];
 extern Actor *D_80073328;
 extern f32 D_80073390[][12];
-extern Game *D_8007BD48;
+extern Game *gEffectContactOwner;
 extern s32 D_80074BB0;
 extern Ent209890 D_209890[];
 
@@ -100,7 +100,7 @@ void func_80248210(Actor *arg0) {
     s32 cnt;
 
     n = 0;
-    game = D_8007BD48;
+    game = gEffectContactOwner;
     total = 0;
     setMem(&rot, 0, 0xC);
     spawned = NULL;

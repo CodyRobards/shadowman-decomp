@@ -42,7 +42,7 @@ s32 randomNext(void);
 s32 func_8022DEA0(void);
 s32 func_8023B094(G8028C4B0 *);
 s32 func_8026E2F4(s32);
-void func_80270E5C(void);
+void apply_actor_damage(void);
 void func_8028C94C(void);
 void set_actor_state(s32);
 void func_8028C79C(void);
@@ -94,7 +94,7 @@ void func_8028C4B0(void) {
     if ((s16)gWeaponInfo[gActor->m40].m4 / 2 >= gActor->m5A) {
         gActor->mC0 = 1.0f;
     }
-    func_80270E5C();
+    apply_actor_damage();
     gBody->m64->mC = 0;
     gBody->m64->mE = 0;
     gBody->m64->m10 = 0;

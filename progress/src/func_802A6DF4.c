@@ -61,8 +61,8 @@ typedef struct
   u32 index;
   f32 f;
 } E6D;
-extern L6D *D_8007BD70;
-extern A6D *D_8007BD6C;
+extern L6D *gCurEffectClass;
+extern A6D *gCurEffectOwner;
 extern f32 D_8007DB88[];
 extern s32 D_800458F0;
 extern G6D D_80075518;
@@ -79,10 +79,10 @@ void func_802A6DF4(A6D *arg0)
   V6D start;
   V6D end;
   V6D p;
-  A6D *a = D_8007BD6C;
+  A6D *a = gCurEffectOwner;
   C6D *c = &gCamera;
   u32 i;
-  if ((D_8007BD70->items[arg0->id].flags & 2) && ((D_8007BD70->unk0 != 0x1E) || (D_800458F0 == 0)))
+  if ((gCurEffectClass->items[arg0->id].flags & 2) && ((gCurEffectClass->unk0 != 0x1E) || (D_800458F0 == 0)))
   {
     { end = a->pos;
     start = end;

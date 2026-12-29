@@ -65,9 +65,9 @@ extern u32 gEffectContactCount;
 extern S2 *gActor;
 extern Ent gEffectContacts[];
 extern void *D_8007BD38;
-extern s32 D_8007BD3C;
-extern Vec3f D_8007BD50;
-extern Ply *D_8007BD6C;
+extern s32 gEffectContactIndex;
+extern Vec3f gEffectContactPos;
+extern Ply *gCurEffectOwner;
 extern f32 D_8007DB8C;
 s32 func_80241504(Vec3f *, Vec3f *, s32, Vec3f *, f32);
 
@@ -84,7 +84,7 @@ void func_802A706C(s32 arg0, Arg1 *arg1)
     s32 i;
     Ent40 *e;
 
-    pl = D_8007BD6C;
+    pl = gCurEffectOwner;
     s2 = arg1->m6C;
     s4 = pl->m8;
     if (pl->m30 == 0.0f) {
@@ -107,7 +107,7 @@ void func_802A706C(s32 arg0, Arg1 *arg1)
     }
     s22 = s2->m10C;
     if (s22 == NULL) {
-        D_8007BD50 = arg1->pos;
+        gEffectContactPos = arg1->pos;
         D_8007BD38 = NULL;
         if (s4->m1C != NULL) {
             s4->m1C(pl, 1, arg0);
@@ -129,8 +129,8 @@ void func_802A706C(s32 arg0, Arg1 *arg1)
         tmp.y = e->pos.y;
         tmp.z = e->pos.z;
         if (func_80241504(&start, &end, pl->m24, &tmp, fs0) != 0) {
-            D_8007BD50 = tmp;
-            D_8007BD3C = i & 0xFFFF;
+            gEffectContactPos = tmp;
+            gEffectContactIndex = i & 0xFFFF;
             if (gEffectContactCount < 10) {
                 gEffectContacts[gEffectContactCount].used = 2;
                 gEffectContacts[gEffectContactCount].pos = tmp;

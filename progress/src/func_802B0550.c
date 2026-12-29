@@ -2,7 +2,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 func_80299D50(s32, f32 *, s32 *, f32, f32, s32);
 s32 func_8029CFA0(f32 *, s32 *, f32, f32);
-s32 func_802A64B0(void *, s32);
+s32 play_effect_sound(void *, s32);
 s32 func_802A6588(void *, void *);
 s32 func_802B6E54(void *);
 s32 func_802BA1A0(u8);
@@ -16,7 +16,7 @@ typedef struct
   f32 y;
   f32 z;
 } ParticlePosition;
-extern ParticlePosition D_8007BD50;
+extern ParticlePosition gEffectContactPos;
 inline static char *inline_fn(void *arg0)
 {
   return (char *) arg0;
@@ -69,7 +69,7 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
         while (0);
       }
       while (0);
-      sp28 = D_8007BD50;
+      sp28 = gEffectContactPos;
       sp28.x += randomOffset(temp_fs0);
       sp28.y += randomOffset(temp_fs0);
       sp28.z += randomOffset(temp_fs0);
@@ -81,7 +81,7 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
     {
       do
       {
-        temp_fs0_3 = *((f32 *) 0x216878); sp28 = D_8007BD50;
+        temp_fs0_3 = *((f32 *) 0x216878); sp28 = gEffectContactPos;
       }
       while (0);
       sp28.x += randomOffset(temp_fs0_3);
@@ -90,7 +90,7 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
       temp_fs0_4 = randomScaled(*((f32 *) 0x21687C)) + (*((f32 *) 0x216880));
       func_80299D50(0x2D, &sp28, &D_80036B1C, temp_fs0_4, randomScaled(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
     }
-    func_802A64B0(arg0, 5);
+    play_effect_sound(arg0, 5);
     *((s32 *) (inline_fn(arg0) + 0x30)) = 0;
     return;
   }

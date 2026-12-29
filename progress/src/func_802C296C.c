@@ -16,8 +16,8 @@ extern s32 D_800753E4;
 extern s32 D_8007BDF0;
 extern f32 gAimMaxDistSq;
 extern u8 D_8007DB9B;
-void func_8023959C(s32 *);
-void func_80239480(s32 *);
+void for_each_flagged_object(s32 *);
+void for_each_object(s32 *);
 void evaluateTargetCandidate(Obj296C *, s32);
 
 void func_802C296C(void) {
@@ -60,8 +60,8 @@ void func_802C296C(void) {
             evaluateTargetCandidate(obj, obj->unk8);
         }
     }
-    func_8023959C(&D_002C1E7C);
-    func_80239480(&D_002C1E7C);
+    for_each_flagged_object(&D_002C1E7C);
+    for_each_object(&D_002C1E7C);
 }
 
 

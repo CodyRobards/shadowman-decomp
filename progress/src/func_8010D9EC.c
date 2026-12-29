@@ -44,7 +44,7 @@ u8 func_8010C5E8(Actor *, Vec3 *, s32);
 void func_8010CED8(Script *, Actor *, s32);
 void func_8010D1A0(Actor *);
 void func_8010D13C(Actor *, u8 *, s32);
-void func_80267F78(f32, Vec3 *, s32, s32);
+void add_camera_shake(f32, Vec3 *, s32, s32);
 f32 __builtin_fabsf(f32);
 
 s32 func_8010D9EC(Script *s, Actor *a) {
@@ -219,7 +219,7 @@ s32 __repair_phase_t;
                 dz *= dz;
                 dz = __builtin_fabsf(dx + dz);
                 if (dz < n) {
-                    func_80267F78((f32)(gWeaponInfo[gActor->f40].f24 * 100), &gBody->pos, 7, -1);
+                    add_camera_shake((f32)(gWeaponInfo[gActor->f40].f24 * 100), &gBody->pos, 7, -1);
                     s->flag = 1;
                 }
             }

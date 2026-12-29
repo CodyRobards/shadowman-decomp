@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; I73 *items; } L73;
 typedef struct { u8 pad0[0x18]; s32 kind; } T73;
 typedef struct { u8 pad0[0x78]; s32 type; u8 pad7C[4]; f32 a, b, c; s32 d, e; u8 pad94[4]; T73 *obj; f32 f; } H73;
 typedef struct { u8 type; s32 d; s32 e; f32 a, b, c; T73 *obj; s32 pad1C; f32 f; } E73;
-extern L73 *D_8007BD70;
+extern L73 *gCurEffectClass;
 extern f32 D_8007DB88[];
 extern s32 D_8005EA14;
 extern s32 D_8002D2B4;
@@ -24,7 +24,7 @@ void func_802A73A8(A73 *arg0) {
     V73 start;
     V73 end;
 
-    f = D_8007BD70->items[arg0->id].flags;
+    f = gCurEffectClass->items[arg0->id].flags;
     flags = nz73(f & 8);
     if (f & 4) {
         flags |= 2;
@@ -40,7 +40,7 @@ void func_802A73A8(A73 *arg0) {
         }
         if (func_802D0B28(D_8005EA14, D_8002D2B4, 0)) {
             D_8006A5B4 = flags;
-            func_802401D0(&start, &end, D_8007BD70->items[arg0->id].unk8);
+            func_802401D0(&start, &end, gCurEffectClass->items[arg0->id].unk8);
             {
                 H73 *h = &D_8006A510;
                 s32 type = h->type;

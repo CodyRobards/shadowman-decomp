@@ -11,7 +11,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 M2C_UNK func_80299D50(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32);
 M2C_UNK func_8029CFA0(f32 *, M2C_UNK *, f32, f32);
-M2C_UNK func_802A64B0(void *, M2C_UNK);
+M2C_UNK play_effect_sound(void *, M2C_UNK);
 M2C_UNK func_802A6588(void *, void *);
 M2C_UNK func_802B6E54(void *);
 s32 func_802BA1A0(u8);
@@ -19,7 +19,7 @@ M2C_UNK func_802BA1E4(void *, void *, void *);
 extern M2C_UNK D_80036B1C;
 extern M2C_UNK D_80036DE4;
 extern S_D_8006A510 D_8006A510;
-extern M2C_UNK D_8007BD50;
+extern M2C_UNK gEffectContactPos;
 
 void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
     f32 sp18[3];
@@ -37,7 +37,7 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
         temp_a1 = M2C_FIELD(arg2, M2C_UNK **, 8);
         temp_s0 = M2C_FIELD(temp_a1, M2C_UNK **, 0x6C);
         func_802BA1E4(temp_s0, temp_a1, arg0);
-        *(Words3 *)sp28 = *(Words3 *)&D_8007BD50;
+        *(Words3 *)sp28 = *(Words3 *)&gEffectContactPos;
         if (func_802BA1A0(M2C_FIELD(temp_s0, u8 *, 0x40)) != 2) {
             temp_fs0 = *(f32 *)0x216910;
             sp28[0] += randomOffset(temp_fs0);
@@ -54,7 +54,7 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
             temp_fs0 = randomScaled(*(f32 *)0x216924) + *(f32 *)0x216928;
             func_80299D50(0x2D, sp28, &D_80036B1C, temp_fs0, randomScaled(*(f32 *)0x21692C) + *(f32 *)0x216930, 1);
         }
-        func_802A64B0(arg0, 5);
+        play_effect_sound(arg0, 5);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
         return;
     }

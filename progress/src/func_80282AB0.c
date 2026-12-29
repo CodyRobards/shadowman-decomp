@@ -156,7 +156,7 @@ void func_8010B5DC(void);
 void func_80276050(void);
 void func_802D2180(Obj *);
 s32 func_8026E2F4(s32);
-void func_80270E5C(void);
+void apply_actor_damage(void);
 void func_802D2B40(s32);
 void func_8023B094(Obj *);
 s32 func_8010B5CC(s32, s32);
@@ -207,7 +207,7 @@ void func_80282AB0(void) {
         return;
     }
     if (func_8026E2F4(0x71) == 0) {
-        func_80270E5C();
+        apply_actor_damage();
         if (gActor->m48 & 0x10000) {
             func_802D2B40(8);
             D_8004EC26 = 1;
@@ -293,7 +293,7 @@ void func_80282AB0(void) {
         }
     }
     if (!(gActor->m3B == 0xD || gActor->m3B == 0xE) || D_00209890[D_80074BB0].m8 == 1) {
-        func_80270E5C();
+        apply_actor_damage();
     }
     switch (gActor->m3B) {
     case 0:

@@ -16,7 +16,7 @@ extern s32 gCamera[], D_8007558C[], D_8007DC30[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
 typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
-extern Shooter *D_8007BD6C;
+extern Shooter *gCurEffectOwner;
 
 void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
 {
@@ -69,7 +69,7 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
         func_8023DF7C(D_8007558C - 9, p, 0xB1, 0xA, 0x4B, 2);
         return;
     case 5:
-        switch (D_8007BD6C->owner->rows[D_8007BD6C->row].kind) {
+        switch (gCurEffectOwner->owner->rows[gCurEffectOwner->row].kind) {
         case 1:
             func_802A2388(3, arg0, arg2, 1, 0x6E);
             playSound(0xC1, D_8007558C, 0);

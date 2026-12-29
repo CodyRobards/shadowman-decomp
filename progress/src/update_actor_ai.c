@@ -39,7 +39,7 @@ extern u8 D_80052777;
 extern f32 gCamera[];
 extern const EntityType gWeaponInfo[];
 extern u8 D_80034650[];
-void func_80273BCC(void); void func_80273E28(void); void func_80270E5C(void);
+void func_80273BCC(void); void func_80273E28(void); void apply_actor_damage(void);
 u8 func_8026F8FC(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void func_80272260(Entity *);
 void func_80275B84(s32, f32); void func_8023A0DC(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
@@ -68,7 +68,7 @@ void update_actor_ai(void) {
         return;
     }
     func_80273BCC();
-    func_80270E5C();
+    apply_actor_damage();
     if (!func_8026F8FC()) {
         return;
     }
