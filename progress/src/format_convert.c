@@ -3,9 +3,9 @@
 #define LL(p) (*(s64 *)&(p)->unk_00)
 
 /**
- * Renders one printf conversion specifier into vformat's field buffer: it pulls the next vararg for %c
- * %d %x %e %n %p %s and %%, records the sign, digits or string in the field state's three output
- * segments (n0/n1/n2 with their zero pads), and leaves the numeric cases to format_number for
+ * Handles one printf conversion specifier for vformat: it pulls the next vararg for %c %d %x %e %n %p
+ * %s and %%, records the sign, digits or string in the field state's three output segments (n0/n1/n2
+ * together with their zero pads), and leaves the numeric cases to format_number, which applies
  * precision and width padding. vformat calls it with the field state, a pointer to the vararg cursor,
  * the specifier character and the destination buffer.
  */
