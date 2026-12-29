@@ -16,7 +16,7 @@ void func_8022FE7C(s32);
 extern s32 D_2286E8;
 extern u16 gScreenHeight;
 extern s8 D_8002C1BC;
-extern Font *D_8002D180[];
+extern Font *gFonts[];
 extern s32 *D_80052778;
 extern Rec670 D_80059670;
 extern f32 gFrameDelta;
@@ -64,11 +64,11 @@ void func_80228CE0(void)
 parse_line:
             str = func_80228CA0(out, str);
         }
-        func_802214F8((s32)D_8002D180[font], buf, (s16)(s32)y, 0xFF, 0xFF, 0xFF, 0xFF);
-        y += (f32)(D_8002D180[font]->h & 0x7F);
+        func_802214F8((s32)gFonts[font], buf, (s16)(s32)y, 0xFF, 0xFF, 0xFF, 0xFF);
+        y += (f32)(gFonts[font]->h & 0x7F);
         if (y <= 0.0f) {
             do { D_80059670.f4 = str; } while (0);
-            D_80059670.fC += (f32)(D_8002D180[font]->h & 0x7F);
+            D_80059670.fC += (f32)(gFonts[font]->h & 0x7F);
         }
     } while (y < (f32)gScreenHeight);
 }

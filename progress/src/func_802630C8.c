@@ -53,7 +53,7 @@ extern CameraObject *gCameraTargets;
 extern CameraPlayer gCamera;
 extern f32 D_80075580;
 extern f32 D_80075584;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 
 static inline void func_802630C8_xform(CameraVec *in, f32 *out) {
     f32 x = in->x;
@@ -148,7 +148,7 @@ void func_802630C8(Camera *arg0) {
         D_8002DC40 = 0;
         sp40.z *= 0.5f;
     }
-    if ((D_800755F8 != 0) && (D_80030E34 == 0)) {
+    if ((gUnderwater != 0) && (D_80030E34 == 0)) {
         r = D_80075580;
         if (90.0f < r) {
             r = 90.0f;

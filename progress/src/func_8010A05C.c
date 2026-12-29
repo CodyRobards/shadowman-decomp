@@ -20,7 +20,7 @@ extern volatile u16 D_8004DF18;
 extern s16 D_8004DF40, D_8004E050, D_8007336A;
 extern s8 D_8001FDF2, gAreaId;
 extern u8 D_8007AFBC, D_8007B008;
-extern s32 D_800458F0, D_8005E9D8, D_800755F8;
+extern s32 D_800458F0, gWaterFxActive, gUnderwater;
 extern u32 gLevelId;
 extern u8 gCameraPos[];
 
@@ -42,8 +42,8 @@ void func_8010A05C(void)
 {
     static void *keep[] = { &&L0, &&L1, &&L2, &&L3, &&L4, &&L5, &&L6, &&L7, &&L8, &&L19 };
     if (!D_8004DF42.active) {
-        if (D_800755F8) {
-            if (!D_8005E9D8) {
+        if (gUnderwater) {
+            if (!gWaterFxActive) {
                 D_8004DF42.handle = playSound(0x149, (s32)gCameraPos, 1);
             } else {
                 D_8004DF42.handle = playSound(0x141, (s32)gCameraPos, 1);
@@ -52,7 +52,7 @@ void func_8010A05C(void)
                 D_8004DF42.active = 1;
             }
         }
-    } else if (!D_800755F8) {
+    } else if (!gUnderwater) {
         func_80109A78(D_8004DF42.handle);
         D_8004DF42.active = 0;
     }

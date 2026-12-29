@@ -56,7 +56,7 @@ extern s32 gInputHeld;
 extern S108 gWeaponInfo[];
 extern S52 gLevels[];
 extern s32 gLevelId;
-extern f32 D_80075590;
+extern f32 gCameraPosY;
 extern s32 gCameraPos;
 extern char D_80036650[];
 extern char D_80036640[];
@@ -274,7 +274,7 @@ void func_80290BE0(void) {
         {
             s32 v = randomNext();
             s32 a;
-            if (v % 100 < 50 || !(__builtin_fabs(gBody->f28 - D_80075590) < 200.0)) a = 0xD;
+            if (v % 100 < 50 || !(__builtin_fabs(gBody->f28 - gCameraPosY) < 200.0)) a = 0xD;
             else a = 8;
             force_play_actor_anim(a, 0x64);
         }

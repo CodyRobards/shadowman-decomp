@@ -24,22 +24,22 @@ typedef struct TextLine {
     struct TextLine *next;
 } TextLine;
 
-extern u8 *D_8002D180[];
+extern u8 *gFonts[];
 extern u8 gEffectState[];
 extern u8 D_8005E6C0;
 extern u16 gScreenWidth;
-extern char D_201E28[];
-extern char D_201E30[];
+extern char gTextStrFormat[];
+extern char gTextIntFormat[];
 
-char *func_801032F0(f32, s16);
+char *format_float(f32, s16);
 s32 sprintf(char *, const char *, ...);
-s32 func_80221788(u8 *, u8 *);
-void func_80221CE8(u8 *, u8 *, s16, s16, s32, TextColor, f32, f32);
-f32 func_802296C4(TextValue *);
-f32 func_8022A308(void *, s16);
-void func_8022A358(void *, s16, f32 *, f32 *);
+s32 measure_text_width(u8 *, u8 *);
+void draw_text(u8 *, u8 *, s16, s16, s32, TextColor, f32, f32);
+f32 get_text_value(TextValue *);
+f32 get_menu_alpha(void *, s16);
+void get_menu_scale(void *, s16, f32 *, f32 *);
 
-void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected, s32 timer) {
+void draw_menu_text(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected, s32 timer) {
     char buffer[256];
     TextColor color;
     f32 scaleX;
@@ -47,12 +47,12 @@ void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected,
     u16 fade = timer;
     f32 alphaScale;
 
-    func_8022A358(arg0, (s16)timer, &scaleX, &scaleY);
-    alphaScale = func_8022A308(arg0, (s16)timer);
+    get_menu_scale(arg0, (s16)timer, &scaleX, &scaleY);
+    alphaScale = get_menu_alpha(arg0, (s16)timer);
     if (line != NULL) {
         f32 limit = *(f32 *)0x201E38;
         do {
-            u8 *font = D_8002D180[line->font];
+            u8 *font = gFonts[line->font];
             u16 flags = line->flags;
             u16 drawX;
             u16 drawY;
@@ -91,7 +91,7 @@ void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected,
             }
             value = line->value;
             if (value != NULL) {
-                f32 number = func_802296C4(value);
+                f32 number = get_text_value(value);
                 if (value->flags & 4) {
                     f32 low = value->low;
                     number -= low;
@@ -105,19 +105,19 @@ void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected,
                 }
                 if (value->choices != NULL) {
                     if (value->flags & 0x20) {
-                        const char *format = D_201E28;
+                        const char *format = gTextStrFormat;
                         u8 lang = gEffectState[0x8E];
                         sprintf(buffer, format, line->format[lang],
                                       value->choices[(s32)number * 6 + lang]);
                     } else {
                         char *choice = value->choices[(s32)number];
-                        sprintf(buffer, D_201E28, line->format[gEffectState[0x8E]], choice);
+                        sprintf(buffer, gTextStrFormat, line->format[gEffectState[0x8E]], choice);
                     }
                 } else if (value->digits != 0) {
-                    char *formatted = func_801032F0(number, value->digits);
-                    sprintf(buffer, D_201E28, line->format[gEffectState[0x8E]], formatted);
+                    char *formatted = format_float(number, value->digits);
+                    sprintf(buffer, gTextStrFormat, line->format[gEffectState[0x8E]], formatted);
                 } else {
-                    sprintf(buffer, D_201E30, line->format[gEffectState[0x8E]], (s32)number);
+                    sprintf(buffer, gTextIntFormat, line->format[gEffectState[0x8E]], (s32)number);
                 }
                 text = (u8 *)buffer;
             } else {
@@ -127,15 +127,15 @@ void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected,
                 u16 align = line->align;
                 if (align & 4) {
                     if (align & 1) {
-                        s32 width = func_80221788(font, (u8 *)line->format[gEffectState[0x8E]]);
+                        s32 width = measure_text_width(font, (u8 *)line->format[gEffectState[0x8E]]);
                         drawX = (u32)(gScreenWidth - (s16)width) >> 1;
                     } else if (align & 2) {
-                        drawX -= func_80221788(font, (u8 *)line->format[gEffectState[0x8E]]);
+                        drawX -= measure_text_width(font, (u8 *)line->format[gEffectState[0x8E]]);
                     }
-                    func_80221CE8(font, text, (s16)drawX, (s16)drawY, line->align & 0xFFFC,
+                    draw_text(font, text, (s16)drawX, (s16)drawY, line->align & 0xFFFC,
                                   color, scaleX, scaleY);
                 } else {
-                    func_80221CE8(font, text, (s16)drawX, (s16)drawY, line->align,
+                    draw_text(font, text, (s16)drawX, (s16)drawY, line->align,
                                   color, scaleX, scaleY);
                 }
             }

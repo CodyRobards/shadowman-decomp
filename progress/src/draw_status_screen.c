@@ -19,8 +19,8 @@ void sprintf(char *, char *, ...);
 void func_8021F8CC(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80221CE8(void *, char *, s32, s32, s32, Color, f32, f32);
 void set_hud_alpha(u8);
-f32 func_8022A308(void *, s16);
-unsigned char func_8022A358(void *, s16, f32 *, f32 *);
+f32 get_menu_alpha(void *, s16);
+unsigned char get_menu_scale(void *, s16, f32 *, f32 *);
 char *func_8025FD6C(s32);
 extern u8 menuFont[];
 extern u8 statsFont[];
@@ -86,8 +86,8 @@ void draw_status_screen(S_func_80227E00_arg0 *widget)
   {
     icons[count++] = 0;
   }
-  func_8022A358(widget, widget->unk38, &sx, &sy);
-  fade = func_8022A308(widget, widget->unk38) * (*((const f32 *) 0x2013E4));
+  get_menu_scale(widget, widget->unk38, &sx, &sy);
+  fade = get_menu_alpha(widget, widget->unk38) * (*((const f32 *) 0x2013E4));
   limit = *((const f32 *) 0x2013E8);
   {
     u32 t;

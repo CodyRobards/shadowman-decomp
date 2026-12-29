@@ -55,7 +55,7 @@ extern u8 D_80030F9C[];
 extern u8 *gView;
 extern s32 loadedObject;
 extern s32 D_80075580;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern u8 D_80031211;
 extern s32 gNextLevelId;
 extern s32 D_80030C74;
@@ -275,7 +275,7 @@ void func_8026BA68(s32 arg0) {
             gEffectState.e[arg0].f78 = 0.0f;
             func_8026B618(arg0, 2);
             D_80075580 = 0;
-            D_800755F8 = 0;
+            gUnderwater = 0;
             play_indexed_sound(gView + 0x60, 8);
             D_80031211 = 1;
             break;

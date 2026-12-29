@@ -1,5 +1,5 @@
 /* adapted from similar verified C in alSynAllocVoice in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-/* identical to func_8010FE60 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to alSynAllocVoice in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -7184,10 +7184,10 @@ void    alSynDelete(ALSynth *s);
 void    alSynAddPlayer(ALSynth *s, ALPlayer *client);
 void    alSynRemovePlayer(ALSynth *s, ALPlayer *client);
 
-s32     func_8010FE60(ALSynth *s, ALVoice *v, ALVoiceConfig *vc);
+s32     alSynAllocVoice(ALSynth *s, ALVoice *v, ALVoiceConfig *vc);
 void    alSynFreeVoice(ALSynth *s, ALVoice *voice);
 
-void    func_80110390(ALSynth *s, ALVoice *voice, ALWaveTable *w);
+void    alSynStartVoice(ALSynth *s, ALVoice *voice, ALWaveTable *w);
 void    alSynStartVoiceParams(ALSynth *s, ALVoice *voice, ALWaveTable *w,
                               f32 pitch, s16 vol, ALPan pan, u8 fxmix,
                               ALMicroTime t);
@@ -7450,7 +7450,7 @@ typedef struct {
 void            alEvtqNew(ALEventQueue *evtq, ALEventListItem *items,
                           s32 itemCount);
 ALMicroTime     alEvtqNextEvent(ALEventQueue *evtq, ALEvent *evt);
-void            alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt,
+void            func_8010F9A4(ALEventQueue *evtq, ALEvent *evt,
                                 ALMicroTime delta);
 void        	alEvtqFlush(ALEventQueue *evtq);
 void        	alEvtqFlushType(ALEventQueue *evtq, s16 type);
@@ -8112,7 +8112,7 @@ s32 func_8010FF90(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 s32 func_8010FF90(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
-/* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 func_8010FE60(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
+/* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
 {
     PVoice  *pvoice = 0;
     ALFilter *filter;

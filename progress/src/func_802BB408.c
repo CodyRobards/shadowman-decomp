@@ -92,7 +92,7 @@ extern s32 D_80044F60;
 extern S_802BB408_453D8 gCameraSweep;
 extern s32 D_80072C18;
 extern S_802BB408_75568 gCamera;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern f32 D_8007BDDC;
 extern Vec3_802BB408 D_8007BE20;
 extern s32 D_8007BED4;
@@ -146,7 +146,7 @@ void func_802BB408(void)
         q->unk478 = 0;
     }
     D_8007BED4 = 0;
-    if (!((D_800755F8 == 0) && !(p->unk1C & 4))) {
+    if (!((gUnderwater == 0) && !(p->unk1C & 4))) {
         q->unk3C8 = 1;
         temp_v0_2 = (void *)((D_80072C18 << 6) + p->unk40);
         sp10[0] = ((f32 *)temp_v0_2)[9] - gCamera.unk24;

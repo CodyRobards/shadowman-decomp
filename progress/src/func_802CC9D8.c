@@ -6,7 +6,7 @@ void start_motion(void *, void *, int, int, int, int);
 void func_802CC388(int);
 void func_802CC640(void);
 void func_802CC720(f32);
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 
 void func_802CC9D8(void) {
     if (!(gInputHeld & 3)) {
@@ -21,7 +21,7 @@ void func_802CC9D8(void) {
         D_8003AE38 = 0;
     }
     func_802CC720(*(f32 *)0x21874C);
-    if (D_800755F8 == 0) {
+    if (gUnderwater == 0) {
         func_802CC640();
     }
     if (gInputHeld & 0x80) {

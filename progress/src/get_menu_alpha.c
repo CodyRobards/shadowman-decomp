@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_8022A308(void *arg0, s16 arg1) {
+f32 get_menu_alpha(void *arg0, s16 arg1) {
     if ((M2C_FIELD(arg0, u16 *, 0x36) & 0x100)) {
         if ((arg1 != 0)) {
             return *(f32 *)0x201E14 - ((f32) arg1 * *(f32 *)0x201E10);

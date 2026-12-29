@@ -6,7 +6,7 @@ extern u16 D_8007DB74;
 extern T D_8007DB68;
 extern U gEffectState;
 extern void func_8022953C(void);
-extern f32 func_8022A308(S *, s32);
+extern f32 get_menu_alpha(S *, s32);
 void func_802DAA8C(S *a) {
     f32 f;
     if (!(a->flags & 0x100) && gPadButtons == 0) {
@@ -20,7 +20,7 @@ void func_802DAA8C(S *a) {
     } else {
         D_8007DB74 = 0x708;
     }
-    f = func_8022A308(a, a->v38) * *(f32 *)0x2D70D8;
+    f = get_menu_alpha(a, a->v38) * *(f32 *)0x2D70D8;
     {
         T *p = &D_8007DB68;
         f32 limit = *(f32 *)0x2D70DC;

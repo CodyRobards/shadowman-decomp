@@ -15,7 +15,7 @@ extern s32 D_80044FB8;
 extern s32 D_800458F0;
 extern s32 gTraceMode;
 extern s32 gAltViewActive;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern s32 D_8007BD90;
 extern s32 gLevelId;
 extern s32 D_80072BC8;
@@ -100,7 +100,7 @@ void func_80264698(s32 mode)
         direction.x *= scale;
         direction.y *= scale;
         direction.z *= scale;
-    } else if (D_800755F8 == 0) {
+    } else if (gUnderwater == 0) {
         rot = gCameraMatrix;
         transform_effect_direction(&direction, &localDirection, rot);
     } else {

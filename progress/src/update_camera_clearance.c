@@ -28,7 +28,7 @@ extern MotionState gCameraMotion;
 extern u8 gCamera[];
 extern u8 gCameraPos[];
 extern f32 gCameraMatrix[][3];
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 
 s32 func_80108B30(void);
 void func_80109DB4(s32);
@@ -72,7 +72,7 @@ void update_camera_clearance(void)
     if (*(s32 *)(slotFlags + 0x18) != 0)
         vert = 0;
     camBase = gCameraPos - 0x24;
-    if (*(f32 *)(camBase + 0x10) < 0.0f && D_800755F8 != 0)
+    if (*(f32 *)(camBase + 0x10) < 0.0f && gUnderwater != 0)
         start_motion(camBase, &gCameraMotion, 0x2B, 0xA, 0x32, 2);
 
     if (gCameraMotion.duration >= 0x10) {

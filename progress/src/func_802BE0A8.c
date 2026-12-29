@@ -6,10 +6,10 @@ typedef struct { u8 pad0[0x24]; f32 x, y, z; } Pos802BE0A8;
 s32 func_80231D44(f32, f32, f32, void *);
 s32 func_802BDF08(f32, f32, f32, void *, f32);
 extern Node802BE0A8 *D_8002E0A4;
-extern f32 D_8005E6E8;
-extern s32 D_8005E9D8;
+extern f32 gWaterLevel;
+extern s32 gWaterFxActive;
 extern Hdr802BE0A8 *gCurrentLevel;
-extern s32 D_8005E9F4;
+extern s32 gCameraInWater;
 extern Pos802BE0A8 gCamera;
 
 void func_802BE0A8(void) {
@@ -18,8 +18,8 @@ void func_802BE0A8(void) {
     Rec802BE0A8 *rec;
     Node802BE0A8 *node;
 
-    D_8005E9F4 = 0;
-    D_8005E9D8 = 0;
+    gCameraInWater = 0;
+    gWaterFxActive = 0;
     count = gCurrentLevel->count;
     rec = gCurrentLevel->recs;
     i = 0;
@@ -30,23 +30,23 @@ void func_802BE0A8(void) {
             switch (rec->type) {
             case 2:
                 if (func_802BDF08(gCamera.x, gCamera.y - off, gCamera.z, &rec->box, radius)) {
-                    if (D_8005E9F4 == 0) {
-                        D_8005E6E8 = rec->box.maxY;
-                        D_8005E9F4 = 1;
-                    } else if (rec->box.maxY > D_8005E6E8) {
-                        D_8005E6E8 = rec->box.maxY;
+                    if (gCameraInWater == 0) {
+                        gWaterLevel = rec->box.maxY;
+                        gCameraInWater = 1;
+                    } else if (rec->box.maxY > gWaterLevel) {
+                        gWaterLevel = rec->box.maxY;
                     }
                 }
                 break;
             case 6:
                 if (func_802BDF08(gCamera.x, gCamera.y - off, gCamera.z, &rec->box, radius)) {
-                    if (D_8005E9F4 == 0) {
-                        D_8005E9F4 = 1;
-                        D_8005E6E8 = rec->box.maxY;
-                    } else if (rec->box.maxY > D_8005E6E8) {
-                        D_8005E6E8 = rec->box.maxY;
+                    if (gCameraInWater == 0) {
+                        gCameraInWater = 1;
+                        gWaterLevel = rec->box.maxY;
+                    } else if (rec->box.maxY > gWaterLevel) {
+                        gWaterLevel = rec->box.maxY;
                     }
-                    D_8005E9D8 = 1;
+                    gWaterFxActive = 1;
                 }
                 break;
             }
@@ -61,9 +61,9 @@ void func_802BE0A8(void) {
         do {
             Box802BE0A8 *box = node->box;
             if (box != NULL && func_80231D44(pos->x, pos->y - off2, pos->z, box)) {
-                D_8005E6E8 = box->maxY;
-                D_8005E9F4 = 1;
-                D_8005E9D8 = 1;
+                gWaterLevel = box->maxY;
+                gCameraInWater = 1;
+                gWaterFxActive = 1;
             }
             node = node->next;
         } while (node != NULL);

@@ -10,7 +10,7 @@ void spawn_effect(s32, Vec3 *, Vec3 *, f32, f32, s32);
 void spawn_scatter_particle(Vec3 *, Vec3 *, f32, f32, s32);
 extern u8 D_80036B1C[];
 extern u32 D_80036B2C[];
-extern s32 D_8005E6E8[];
+extern s32 gWaterLevel[];
 extern u8 gCameraMotion[];
 extern s16 gMotionFrameCount;
 extern AmbientFx gAmbientFx;
@@ -88,7 +88,7 @@ void update_ambient_particles(void)
           offset.z += randomOffset(15.0f);
           velocity.x = velocity.z = 0.0f;
           velocity.y = randomScaled(2.0f) + 0.5f;
-          part = spawn_ambient_particle(&origin, &velocity, D_8005E6E8[0]);
+          part = spawn_ambient_particle(&origin, &velocity, gWaterLevel[0]);
           if (part != NULL)
           {
             part->unk58 = 0.0f;

@@ -36,7 +36,7 @@ s32 func_80265490();                                /* extern */
 M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK update_camera_motion(M2C_UNK *);                   /* extern */
 M2C_UNK func_802673F0(M2C_UNK *);                   /* extern */
-M2C_UNK func_80267600();                            /* extern */
+M2C_UNK update_water_effects();                            /* extern */
 M2C_UNK func_802683B0();                            /* extern */
 s32 acquireObject(M2C_UNK);                         /* extern */
 void queue_surface_decal(void *, f32, f32, f32, s32); /* extern */
@@ -135,7 +135,7 @@ typedef struct {
 } FrameActor;
 extern FrameActor gCamera;
 extern M2C_UNK D_80075598;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern s32 D_80075F50;
 extern FrameVec D_8007BDA8;
 extern FrameVec D_8007BDB8;
@@ -422,7 +422,7 @@ block_19:
                 D_8007BE80 = temp_v1;
             }
             func_8023B094((M2C_UNK *)&gCamera);
-            if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
+            if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0 = (u8 *)&gCamera + 0x34;
                 func_802398C8(temp_a0, &gYawMatrix, temp_a0);
@@ -460,7 +460,7 @@ block_19:
             func_802BAB68();
             func_802BE0A8(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             if (D_8007DB9B == 0) {
-                func_80267600();
+                update_water_effects();
                 func_802CC1F0();
             }
             func_802BD2B0();
@@ -571,7 +571,7 @@ block_19:
             gCamera.position.z = (f32) (gCamera.position.z - M2C_FIELD(&gCameraOffset, f32 *, 8));
             func_8023AFD0((M2C_UNK *)&gCamera);
             func_8023B094((M2C_UNK *)&gCamera);
-            if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
+            if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0_2 = (u8 *)&gCamera + 0x34;
                 func_802398C8(temp_a0_2, &gYawMatrix, temp_a0_2);
@@ -638,7 +638,7 @@ block_19:
                 func_802A2A78();
             }
             func_8023B094((M2C_UNK *)&gCamera);
-            if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
+            if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0_3 = (u8 *)&gCamera + 0x34;
                 func_802398C8(temp_a0_3, &gYawMatrix, temp_a0_3);

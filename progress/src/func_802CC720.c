@@ -24,7 +24,7 @@ extern f32 gStickYNeg;
 extern s32 gInputHeld;
 extern f32 D_80044E94;
 extern s32 gFrameTicks;
-extern f32 D_8005E6E8;
+extern f32 gWaterLevel;
 extern s32 D_80072BD0;
 extern f32 gFrameDelta;
 extern f32 D_800754F0;
@@ -50,10 +50,10 @@ void func_802CC720(f32 arg0)
   {
     V3 in;
     V3 out;
-    D_800754F0 = (D_8005E6E8 - gCamera.unk28) + (*((f32 *) 0x218720));
+    D_800754F0 = (gWaterLevel - gCamera.unk28) + (*((f32 *) 0x218720));
     in.x = (in.y = (in.z = 0.0f));
     transform_motion_point(gCameraMotion, D_80072BD0, &in, &out);
-    if (out.y < (D_8005E6E8 - (*((f32 *) 0x218724))))
+    if (out.y < (gWaterLevel - (*((f32 *) 0x218724))))
     {
       if (gCamera.unk18 < (*((f32 *) 0x218728)))
       {

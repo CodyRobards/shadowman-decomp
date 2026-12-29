@@ -1,7 +1,7 @@
 typedef struct { int a; unsigned short b; } SA;
 typedef struct { int pad[4]; int x10; int pad2; float x18; } SB;
-extern int D_800755F8;
-extern int D_8005E9D8;
+extern int gUnderwater;
+extern int gWaterFxActive;
 extern float gFrameDelta;
 extern SA gCameraMotion;
 extern SB gCamera;
@@ -13,7 +13,7 @@ void func_802A28B8(void);
 void func_802C2F20(void);
 
 void func_802C2E48(void) {
-    if (D_800755F8 != 0 && D_8005E9D8 != 0) {
+    if (gUnderwater != 0 && gWaterFxActive != 0) {
         if ((unsigned short)(gCameraMotion.b - 0x66) >= 2U) {
             start_motion(&gCamera, &gCameraMotion, 0x67, 0xA, 0x28, 2);
             gCamera.x10 = 0;

@@ -20,13 +20,13 @@ extern s32 gInputHeld;
 extern f32 D_800754F0;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 
 void func_802CCB3C(void) {
     if (!(gInputHeld & 0x80)) {
         start_motion(&gCamera, &gCameraMotion, 0x2A, 0xA, 0x118, 2);
     }
-    if ((D_800755F8 == 0) || (D_800754F0 < *(f32 *)0x218750)) {
+    if ((gUnderwater == 0) || (D_800754F0 < *(f32 *)0x218750)) {
         func_802CC640();
     }
     func_802CC720(*(f32 *)0x218754);

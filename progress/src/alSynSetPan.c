@@ -1,13 +1,13 @@
 /* Partial candidate from function #85899348303 in project #20; rechecked locally. */
 /* adapted from similar verified C in alSynSetPan in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
-/* identical to func_801101B0 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSynSetPan in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 void *__allocParam();
 
 /* Queues a pan change for a voice. If the voice has a handler and a parameter block can be
  * allocated, the block gets type 0xC, the pan value (low byte), a time of the synth's time
  * (+0x1C) plus the voice object's +0xD8 field, and no next link. The voice's object at +0xC
  * then gets it through its handler (msg 3). */
-void func_801101B0(void *synth, void *voice, s32 pan)
+void alSynSetPan(void *synth, void *voice, s32 pan)
 {
   s32 (*handler)(void *, s32, void *);
   s32 time;

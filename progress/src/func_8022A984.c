@@ -10,12 +10,12 @@ typedef struct TextLine {
     struct TextLine *next;
 } TextLine;
 typedef struct { u8 pad[0x8E]; u8 language; } TextSettings;
-extern u8 *D_8002D180[];
+extern u8 *gFonts[];
 extern TextSettings gEffectState;
 void func_80221A50(u8 *, s32, s16, s16, u8, TextColor, f32, f32, s16);
 void func_80221CE8(u8 *, s32, s16, s16, u8, TextColor, f32, f32);
-f32 func_8022A308(void *, s16);
-void func_8022A358(void *, s16, f32 *, f32 *);
+f32 get_menu_alpha(void *, s16);
+void get_menu_scale(void *, s16, f32 *, f32 *);
 
 void func_8022A984(void *arg0, TextLine *line, s16 arg2) {
     TextColor color;
@@ -29,12 +29,12 @@ void func_8022A984(void *arg0, TextLine *line, s16 arg2) {
     u8 **fontTable;
 
     if (line != NULL) {
-        func_8022A358(arg0, arg2, &px, &py);
-        fade = func_8022A308(arg0, arg2);
+        get_menu_scale(arg0, arg2, &px, &py);
+        fade = get_menu_alpha(arg0, arg2);
         x = line->x;
         y = line->y;
         limit = *(f32 *)0x201E44;
-        fontTable = D_8002D180;
+        fontTable = gFonts;
         hiBit = 0x80000000;
         do {
             font = fontTable[line->font];

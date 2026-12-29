@@ -842,7 +842,7 @@ typedef struct {
 void            alEvtqNew(ALEventQueue *evtq, ALEventListItem *items,
                           s32 itemCount);
 ALMicroTime     alEvtqNextEvent(ALEventQueue *evtq, ALEvent *evt);
-void            alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt,
+void            func_8010F9A4(ALEventQueue *evtq, ALEvent *evt,
                                 ALMicroTime delta);
 void        	alEvtqFlush(ALEventQueue *evtq);
 void        	alEvtqFlushType(ALEventQueue *evtq, s16 type);

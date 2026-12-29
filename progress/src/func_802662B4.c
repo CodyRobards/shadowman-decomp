@@ -62,7 +62,7 @@ extern Model662B4 gCameraMotion;
 extern Object662B4 gCamera;
 extern char gCameraPos[];
 extern Matrix662B4 D_80075598;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern Vec662B4 D_8007BB10;
 extern s32 gAimTargets[];
 extern u8 gEffectState[];
@@ -131,7 +131,7 @@ void func_802662B4(s32 arg0)
   else
   {
     op = &origin;
-    if (D_800755F8 == 0)
+    if (gUnderwater == 0)
   {
     Vec662B4 *in = &dir;
     m = D_80075598.matrix;

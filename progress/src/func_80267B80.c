@@ -10,7 +10,7 @@ void func_8026B618(s32, s32);
 s32 flag_is_set(s32);
 void func_802A2388(s32, s32, s32, s32, s32);
 void func_802D2B40(s32);
-extern s32 D_80030C74, gLevelId, gAltViewActive, D_800753E4, D_80075510, D_800755F8;
+extern s32 D_80030C74, gLevelId, gAltViewActive, D_800753E4, D_80075510, gUnderwater;
 extern S75518 gCameraMotion;
 extern s32 gCamera[], gCameraPos[], gSaveMenuState[];
 typedef struct { s32 unk0; s32 kind; u8 pad8[0x48]; } KindRow;
@@ -42,7 +42,7 @@ void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
     func_80268E6C(4, -10000);
     func_8026B618(0, 0);
     func_8026B618(1, 0);
-    if (D_800755F8) {
+    if (gUnderwater) {
         playSound(0xC3, gCameraPos, 0);
         start_motion(gCameraPos - 9, p, 0x67, 0xA, 0x78, 2);
         if (arg1 == 3) {

@@ -65,7 +65,7 @@ extern Node *D_80075510;
 extern Anim gCameraMotion;
 extern void *D_80075560;
 extern Instance gCamera;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern Block75F58 D_80075F58;
 extern u8 D_8007BD98;
 extern Vec D_8007BDA8, D_8007BDB8;
@@ -85,7 +85,7 @@ void func_8023DCBC(void *);
 void start_motion(Instance *, Anim *, s32, s32, s32, s32);
 void func_8023EC64(Model *, Anim *);
 u8 func_8025FEA0(s32);
-void func_80267600(void);
+void update_water_effects(void);
 void func_8026E26C(s32);
 void func_802BDFA8(f32, f32, f32);
 void func_802BE0A8(f32, f32, f32);
@@ -121,7 +121,7 @@ void func_802BFE08(void)
     gCameraMotion.m0 = gCameraMotion.m2 = gCameraMotion.m4 = -1;
     gCameraMotion.m1E = gCameraMotion.m20 = gCameraMotion.m22 = -1;
     start_motion(&gCamera, &gCameraMotion, 1, 0xA, 0, 2);
-    D_800755F8 = 0;
+    gUnderwater = 0;
     if (gLevels[gLevelId].kind == 0) {
         D_8007BDF8 = 0;
         index = D_80045640[D_8004563C].index;
@@ -188,7 +188,7 @@ void func_802BFE08(void)
     func_802BDFA8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     func_802BE0A8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     if (gEffectState.m23 == 0) {
-        func_80267600();
+        update_water_effects();
         func_802CC1F0();
     }
     if (gLevelId == 0x14 || gEffectState.m8D == 0) {

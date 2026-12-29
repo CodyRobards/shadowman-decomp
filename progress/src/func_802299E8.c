@@ -1,4 +1,4 @@
-f32 func_802296C4();
+f32 get_text_value();
 s32 func_80229840(void *, f32);
 inline static int inline_fn(s32 arg0)
 {
@@ -15,7 +15,7 @@ void func_802299E8(void *arg0, f32 arg1)
   s32 var_a1;
   s32 var_v0;
   u16 temp_v1;
-  temp_fv0 = func_802296C4(arg0);
+  temp_fv0 = get_text_value(arg0);
   temp_v1 = *((u16 *) (((char *) arg0) + 8));
   if (temp_v1 & 8)
   {

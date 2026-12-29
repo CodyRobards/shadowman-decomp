@@ -1,7 +1,7 @@
 s32 randomNext();
 f32 func_80271E98(f32, u8);
 extern void *gBody;
-extern f32 D_80075590;
+extern f32 gCameraPosY;
 extern void *gActor;
 void func_8027CBC8(void)
 {
@@ -22,7 +22,7 @@ void func_8027CBC8(void)
     else
     {
       *((u16 *) (((char *) gActor) + 0xa4)) = (randomNext() % 20) + 0x14;
-      if ((*((f32 *) (((char *) gBody) + 0x28))) > D_80075590)
+      if ((*((f32 *) (((char *) gBody) + 0x28))) > gCameraPosY)
       {
         *((f32 *) (((char *) gActor) + 0xbc)) = *((f32 *) 0x2146cc);
       }

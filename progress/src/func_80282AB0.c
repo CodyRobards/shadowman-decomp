@@ -144,7 +144,7 @@ extern s32 D_80033148;
 extern s32 gCameraPos;
 extern u32 gFrameTicks;
 extern u16 D_80052776;
-extern f32 D_80075590;
+extern f32 gCameraPosY;
 extern s32 gLevelId;
 extern Room D_00209890[];
 extern u8 D_8007B008;
@@ -280,7 +280,7 @@ void func_80282AB0(void) {
                 D_8007B1A0->m128 = 1;
             }
         }
-        if (*(f64 *) 0x214C70 < __builtin_fabs(gBody->m24.y - D_80075590)) {
+        if (*(f64 *) 0x214C70 < __builtin_fabs(gBody->m24.y - gCameraPosY)) {
             D_8007B1A0->m140 += D_80052776;
             if (D_8007B1A0->m140 >= 0x29) {
                 D_8007B1A0->m142 = 1;

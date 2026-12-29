@@ -6,7 +6,7 @@ extern u8 gYawMatrix[];
 extern f32 D_80044E94;
 extern u8 gCameraSweep[];
 extern u8 gCamera[];
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 
 void func_802BAB68(void) {
     u8 *src;
@@ -30,7 +30,7 @@ void func_802BAB68(void) {
     *(f32 *)(dst + 0x28) = e;
     *(f32 *)(dst + 0x2C) = g;
     func_8023B094(dst);
-    if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
+    if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
         buildYawMatrix(D_80044E94);
         temp_a0 = dst + 0x34;
         func_802398C8(temp_a0, gYawMatrix, temp_a0);

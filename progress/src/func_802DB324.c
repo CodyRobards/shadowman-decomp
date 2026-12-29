@@ -2,8 +2,8 @@ typedef struct { u8 r, g, b, a; } Color;
 typedef struct { u8 pad00[0x20]; Color color; } Style;
 typedef struct { u8 pad00[0x28]; Style **style; u8 pad2C[0xC]; s16 id; } Item;
 extern void func_80221CE8(void *, s32, s16, s16, s32, Color, f32, f32);
-extern f32 func_8022A308(void *, s16);
-extern void func_8022A358(void *, s16, f32 *, f32 *);
+extern f32 get_menu_alpha(void *, s16);
+extern void get_menu_scale(void *, s16, f32 *, f32 *);
 extern s32 func_802DB2C4(s32);
 extern u8 menuFont[];
 extern s32 D_80046398[][6];
@@ -24,8 +24,8 @@ void func_802DB324(Item *arg0) {
     u16 *p;
 
     color = (*arg0->style)->color;
-    func_8022A358(arg0, arg0->id, &sx, &sy);
-    color.a = (u32)(func_8022A308(arg0, arg0->id) * 255.0f);
+    get_menu_scale(arg0, arg0->id, &sx, &sy);
+    color.a = (u32)(get_menu_alpha(arg0, arg0->id) * 255.0f);
     x = 0x64;
     y = 0x37;
     func_80221CE8(menuFont, D_80046500[gEffectState[0x8E]], x, y, 2, color, sx, sy);

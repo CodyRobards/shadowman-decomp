@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022A358(void *arg0, s16 arg1, f32 *arg2, f32 *arg3) {
+void get_menu_scale(void *arg0, s16 arg1, f32 *arg2, f32 *arg3) {
     f32 temp_fv0;
     f32 temp_fv0f;
 

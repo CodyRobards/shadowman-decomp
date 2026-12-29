@@ -7,7 +7,7 @@ extern s32 D_80045C40;
 extern s32 D_800753E4;
 extern void *D_80075510;
 extern s32 gCameraMotion;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern u8 D_8007DB9B;
 
 s32 func_80243344(void)
@@ -29,7 +29,7 @@ s32 func_80243344(void)
         if (D_8007DB9B != 0) {
             goto done;
         }
-        if (D_800755F8 == 0 && D_800753E4 != 6) {
+        if (gUnderwater == 0 && D_800753E4 != 6) {
             tbl = (u16 *)&gCameraMotion;
             if (!(tbl[0xE] & 4) && D_8002D488 == 0 && !(gInputHeld & 0x8000)
                 && *(s16 *)((s8 *)D_80075510 + 0x16) != r

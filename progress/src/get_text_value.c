@@ -3,7 +3,7 @@ typedef struct {
     u32 type;
 } Val;
 
-f32 func_802296C4(Val *arg0) {
+f32 get_text_value(Val *arg0) {
     switch (arg0->type) {
     case 0:
         return *(u8 *)arg0->ptr;

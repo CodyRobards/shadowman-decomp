@@ -16,7 +16,7 @@ typedef struct {
 typedef struct { u8 pad_00[0x14]; f32 unk_14; } Globals802981B4;
 extern Globals802981B4 gEffectState;
 extern u8 D_80036D80[];
-extern f32 D_8005E6E8;
+extern f32 gWaterLevel;
 extern Vec802981B4 D_80036B1C;
 s32 randomNext(void);
 f32 randomScaled(f32);
@@ -32,7 +32,7 @@ void func_802981B4(Obj802981B4 *obj) {
     obj->vel.y -= gEffectState.unk_14 * *(f32 *)0x215980;
     obj->unk_24 += obj->unk_30;
     obj->unk_30 *= *(f32 *)0x215984;
-    if (obj->pos.y < D_8005E6E8) {
+    if (obj->pos.y < gWaterLevel) {
         spawn = spawn_particle(obj, 0, D_80036D80);
         if (spawn != NULL) {
             spawn->unk_54 = spawn->unk_50 = randomNext() % 40 + 70;

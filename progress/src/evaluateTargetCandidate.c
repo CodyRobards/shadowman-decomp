@@ -27,7 +27,7 @@ extern View1EB4 *gView;
 extern s32 gAltViewActive;
 extern u16 gCameraMotionMode;
 extern Camera1EB4 gCamera;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern Actor1EB4 *gAimTargets[];
 extern s32 gAimCandidateCount;
 extern s32 gAimFallbackPlayerCount;
@@ -100,7 +100,7 @@ void evaluateTargetCandidate(Entry1EB4 *entry, Actor1EB4 *actor) {
         if (gAltViewActive == 0) {
             ang[0] += gCamera.pitch;
             NORM(ang[0])
-            if (D_800755F8 != 0 && (gCameraMotionMode & 0x100)) {
+            if (gUnderwater != 0 && (gCameraMotionMode & 0x100)) {
                 ang[0] -= 90.0f;
                 NORM(ang[0])
                 if (!(ang[0] > 335.0f || ang[0] < 25.0f)) {

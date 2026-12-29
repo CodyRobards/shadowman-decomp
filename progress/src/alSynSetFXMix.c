@@ -1,6 +1,6 @@
 void *__allocParam(void);
 
-void func_80110100(char *arg0, char *arg1, s32 arg2) {
+void alSynSetFXMix(char *arg0, char *arg1, s32 arg2) {
     char *p;
     s32 v;
     s32 c = arg2;

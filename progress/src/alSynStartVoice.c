@@ -1,5 +1,5 @@
 /* adapted from similar verified C in alSynStartVoice in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-/* Layouts used by func_80110390 (audio synth, libaudio). */
+/* Layouts used by alSynStartVoice (audio synth, libaudio). */
 #define AL_EVT_START_VOICE 0xE
 #define AL_EVT_TYPE_ADD    3
 
@@ -14,7 +14,7 @@ void *__allocParam();
 
 /* Queues a start event for a voice on the synth. The event is stamped with the
  * current synth time plus the unit's time offset and handed to the unit's owner. */
-void func_80110390(AlSynth *synth, AlVoice *voice, s32 param) {
+void alSynStartVoice(AlSynth *synth, AlVoice *voice, s32 param) {
     AlEvent *evt;
     AlOwner *owner;
     s32 time;

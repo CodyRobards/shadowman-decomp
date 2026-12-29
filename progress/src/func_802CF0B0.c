@@ -9,7 +9,7 @@ extern void *D_80075510;
 extern char gCameraMotion[];
 extern char gCamera[];
 extern char D_2C1034[];
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern u8 gFreezeUpdates;
 s32 start_motion();
 s32 func_80266BA4();
@@ -19,7 +19,7 @@ void func_802CF0B0(void) {
 
     if ((gInputPressed & 0x200) && (gFreezeUpdates == 0) && (*(s16 *)((p = gCameraMotion) + 4) != 0x82)) {
         D_80045678 = 0;
-        if (D_800755F8 == 0) {
+        if (gUnderwater == 0) {
             D_8004567C = 0x1F7;
             D_80045680.a = 0;
             D_80045680.b = *(f32 *)0x218864;

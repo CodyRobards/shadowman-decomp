@@ -11,7 +11,7 @@ extern Rec30E40 gMotionAccum;
 extern char gCameraMotion[];
 extern char gCamera[];
 extern PtrObj *gActiveModel;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 s32 func_80108B30(void);
 s32 func_80109DB4(s32);
 s32 start_motion(void *, void *, s32, s32, s32, s32);
@@ -30,7 +30,7 @@ s32 func_802C9C58(void)
   f32 px, py, pz;
   Group *g;
 
-  if (D_800755F8 != 0) {
+  if (gUnderwater != 0) {
     return 0;
   }
   if (gContacts[0].n != 0) {

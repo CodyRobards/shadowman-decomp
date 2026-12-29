@@ -1,6 +1,6 @@
 void *__allocParam();
 
-void func_80110240(void *arg0, void *arg1, f32 arg2) {
+void alSynSetPitch(void *arg0, void *arg1, f32 arg2) {
     void *temp_v0;
     void *temp_a0;
     if (*(void **)((char *)arg1 + 8) != NULL) {

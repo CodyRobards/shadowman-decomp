@@ -17,7 +17,7 @@ s32 func_80269DB8();                                /* extern */
 extern s32 D_800458F0;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 
 void func_802683B0(void) {
 char *__repair_addr;
@@ -28,7 +28,7 @@ char *__repair_addr;
 __repair_addr = (char *)(((M2C_UNK *) ((u8 *) &gCamera - 0x50)));
 
         if (!(M2C_FIELD(__repair_addr, u16 *, 0x1C) & 4)) {
-            if (D_800755F8 != 0) {
+            if (gUnderwater != 0) {
                 var_a2 = 0x67;
                 start_motion(((M2C_UNK *) ((u8 *) &gCameraMotion + 0x50)), ((M2C_UNK *) ((u8 *) &gCamera - 0x50)), var_a2, 0xA, 0x78, 2);
             } else {

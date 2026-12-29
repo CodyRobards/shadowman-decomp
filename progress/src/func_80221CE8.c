@@ -1,4 +1,4 @@
-s32 func_80221788();
+s32 measure_text_width();
 s32 func_802217EC(u8 *, s16, s16, u8, f32, f32, f32, f32, s32, s32, s32, s32);
 typedef struct { u8 r, g, b, a; } Col1CE8;
 void func_80221CE8(u8 *arg0, u8 *arg1, s32 x, s16 y, u8 flags, Col1CE8 col, f32 fa, f32 fb)
@@ -8,15 +8,15 @@ void func_80221CE8(u8 *arg0, u8 *arg1, s32 x, s16 y, u8 flags, Col1CE8 col, f32 
   f32 g0;
   f32 g1;
   if (flags & 1) {
-    { s16 w = func_80221788(arg0, arg1); x = (0x140U - w) / 2; }
+    { s16 w = measure_text_width(arg0, arg1); x = (0x140U - w) / 2; }
   } else if (flags & 2) {
-    x -= func_80221788(arg0, arg1);
+    x -= measure_text_width(arg0, arg1);
   }
   c = *arg1++; g0 = 160.0f; g1 = 120.0f; while (c != 0) { if (c == 0xA) {
       if (flags & 1) {
-        { s16 w = func_80221788(arg0, arg1); x = (0x140U - w) / 2; }
+        { s16 w = measure_text_width(arg0, arg1); x = (0x140U - w) / 2; }
       } else if (flags & 2) {
-        x = startX - func_80221788(arg0, arg1);
+        x = startX - measure_text_width(arg0, arg1);
       } else {
         x = startX;
       }

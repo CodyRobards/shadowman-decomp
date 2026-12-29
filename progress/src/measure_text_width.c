@@ -1,4 +1,4 @@
-s32 func_80221788(s32 arg0, u8 *arg1)
+s32 measure_text_width(s32 arg0, u8 *arg1)
 {
   s32 temp_a2;
   s32 temp_v0_2;

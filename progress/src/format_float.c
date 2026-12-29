@@ -9,7 +9,7 @@ inline static char *inline_fn(char (*arg0)[20], s32 arg1)
   return arg0[arg1];
 }
 
-char *func_801032F0(f32 value, s16 digits_in)
+char *format_float(f32 value, s16 digits_in)
 {
   s16 digits;
   char buf[0x20];

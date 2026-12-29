@@ -24,7 +24,7 @@ extern f32 gFrameDelta;
 extern s16 D_8007551C;
 extern u16 gCameraMotionMode;
 extern char gCameraPos[];
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern u8 D_8007DB7F;
 
 void func_802CC1F0(void) {
@@ -36,7 +36,7 @@ void func_802CC1F0(void) {
     s32 temp;
 
     if (!(gCameraMotionMode & 4)) {
-        if (D_800755F8 != 0) {
+        if (gUnderwater != 0) {
             __base_D_209890 = gLevels;
             if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
                 temp_s0 = func_80268E6C(2, (s32) -(gFrameDelta * *(f32 *)0x2186F0));

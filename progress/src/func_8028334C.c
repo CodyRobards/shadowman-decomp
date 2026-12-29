@@ -14,7 +14,7 @@ extern s32 D_800336BC;
 extern s32 D_80033700;
 extern s32 D_80033738;
 extern void *gBody;
-extern f32 D_80075590;
+extern f32 gCameraPosY;
 extern void *D_8007B1A0;
 
 s32 *func_8028334C(void *arg0) {
@@ -34,7 +34,7 @@ s32 *func_8028334C(void *arg0) {
 
     sp60 = 0;
     if ((*(u8 *)((s8 *)arg0 + 1)) == 0) {
-        temp_fv0 = D_80075590;
+        temp_fv0 = gCameraPosY;
         temp_fv0f = 480.00003f;
         if (temp_fv0f <= temp_fv0) {
             return &D_800335DC;
@@ -50,7 +50,7 @@ s32 *func_8028334C(void *arg0) {
     sep_temp_a0_2 = temp_a0_2 + (*(u8 *)((s8 *)temp_s1 + 1)); temp_a0_2 = sep_temp_a0_2;
     sep_temp_a0_21 = temp_a0_2 + (*(u8 *)((s8 *)temp_s1 + 2)); temp_a0_2 = sep_temp_a0_21;
     temp_v1 = randomNext() % (s32)temp_a0_2;
-    temp_fv0_2 = D_80075590;
+    temp_fv0_2 = gCameraPosY;
     if (480.00003f <= temp_fv0_2) {
         switch (temp_s2 & 0xFF) {
         case 0:

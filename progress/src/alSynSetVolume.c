@@ -7,7 +7,7 @@ typedef struct Voice { char pad[8]; PVoice *pvoice; } Voice;
 typedef struct Param { struct Param *next; s32 delta; s16 type; s32 data; s32 moredata; } Param;
 typedef struct Synth { char pad[0x1C]; s32 paramSamples; } Synth;
 
-void func_801102D0(Synth *synth, Voice *v, s16 volume, s32 t)
+void alSynSetVolume(Synth *synth, Voice *v, s16 volume, s32 t)
 {
     Param *update;
     Filter *f;

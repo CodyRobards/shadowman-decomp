@@ -17,7 +17,7 @@ extern u16 gCameraMotionMode;
 extern S75558 *gCameraTargets;
 extern S75568 gCamera;
 extern u8 gCameraPos[];
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern u8 D_8007DB7F;
 extern u8 gFreezeUpdates;
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -45,7 +45,7 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             func_80267B80(arg1, arg2, arg3);
             return;
         }
-        if (D_800755F8 != 0) {
+        if (gUnderwater != 0) {
             if (gCameraMotion.unkA != 0 || gCameraMotion.unk2E < 0x19) {
                 if (gCameraMotion.unk22 == 0x2D) {
                     start_motion(&gCamera, &gCameraMotion, 0x2D, 0, 0x14, 2);

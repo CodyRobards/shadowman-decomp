@@ -5,7 +5,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void transform_motion_point(void *, s32, Vec3f *, Vec3f *);
 void spawn_ambient_particle(Vec3f *, Vec3f *, s32);
-extern s32 D_8005E6E8;
+extern s32 gWaterLevel;
 extern s32 D_80072BD4;
 extern s32 D_80072BD8;
 extern s32 D_80072C18;
@@ -34,7 +34,7 @@ void func_802CC460(u32 count) {
                 vel.x = gCamera.vel.x * randomScaled(1.0f);
                 vel.y = gCamera.vel.y * randomScaled(1.0f);
                 vel.z = gCamera.vel.z * randomScaled(1.0f);
-                spawn_ambient_particle(&pos, &vel, D_8005E6E8);
+                spawn_ambient_particle(&pos, &vel, gWaterLevel);
             }
         }
     }

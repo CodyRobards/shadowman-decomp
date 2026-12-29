@@ -52,7 +52,7 @@ extern s32 D_800458F0;
 extern s32 gLevelId;
 extern RequestPair gCameraMotion;
 extern u8 gCamera;
-extern s32 D_800755F8;
+extern s32 gUnderwater;
 extern s32 D_8007BD90;
 extern u8 gFreezeUpdates;
 
@@ -116,17 +116,17 @@ void update_actor_slot_input(void) {
             }
         }
     }
-    if ((gInputPressed & 0x100) && D_80030E34 < 3 && D_800755F8 == 0) {
+    if ((gInputPressed & 0x100) && D_80030E34 < 3 && gUnderwater == 0) {
         load_first_slot_actor(1);
     }
     if ((gInputPressed & 0x200) && D_80030E34 < 3) {
-        if (D_800755F8 != 0) {
+        if (gUnderwater != 0) {
             goto check_pending;
         }
         load_second_slot_actor(1);
     }
     /* While D-up is not held, each slot asks for its actor's scene. */
-    if (D_800755F8 == 0 && !(gInputHeld & 0x800)) {
+    if (gUnderwater == 0 && !(gInputHeld & 0x800)) {
         if (gActorSlots.first == 6) {
             requests = &gCameraMotion;
             if (requests->request != 0x7F && (gInputPressed & 0x100)) {

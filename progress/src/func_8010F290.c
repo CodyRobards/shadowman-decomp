@@ -43,15 +43,15 @@ typedef struct {
     u8 unityPitch;
 } VoiceConfig;
 
-s32 func_8010FE60(void *, SoundState *, VoiceConfig *);
-void func_80110390(void *, SoundState *, void *);
-void func_801101B0(void *, SoundState *, u8);
-void func_801102D0(void *, SoundState *, s16, s32);
-void func_80110240(void *, SoundState *, f32);
-void func_80110100(void *, SoundState *, u8);
-s32 func_8010F800(s32, f32);
+s32 alSynAllocVoice(void *, SoundState *, VoiceConfig *);
+void alSynStartVoice(void *, SoundState *, void *);
+void alSynSetPan(void *, SoundState *, u8);
+void alSynSetVolume(void *, SoundState *, s16, s32);
+void alSynSetPitch(void *, SoundState *, f32);
+void alSynSetFXMix(void *, SoundState *, u8);
+s32 scale_time_by_pitch(s32, f32);
 void func_8010F9A4(s32 *, s32, s32);
-void func_8010F758(void *, s32);
+void remove_queued_events(void *, s32);
 void alSynStopVoice(void *, SoundState *);
 void alSynFreeVoice(void *, SoundState *);
 
@@ -73,7 +73,7 @@ void func_8010F290(SoundPlayer *player, SoundEvent *event) {
         config.fxBus = 0;
         config.priority = voice->priority;
         config.unityPitch = 0;
-        func_8010FE60(player->synth, voice, &config);
+        alSynAllocVoice(player->synth, voice, &config);
         volume = (sound->envelope->attackVolume * voice->volume) / 127;
         pan = sound->samplePan + (voice->pan - 64);
         if (pan < 0) {
@@ -86,23 +86,23 @@ void func_8010F290(SoundPlayer *player, SoundEvent *event) {
         }
         duration = sound->envelope->attackTime;
         pitch = voice->pitch;
-        func_80110390(player->synth, voice, sound->waveTable);
+        alSynStartVoice(player->synth, voice, sound->waveTable);
         voice->state = 1;
-        func_801101B0(player->synth, voice, level);
-        func_801102D0(player->synth, voice, volume, duration);
-        func_80110240(player->synth, voice, pitch);
-        func_80110100(player->synth, voice, voice->fxMix);
+        alSynSetPan(player->synth, voice, level);
+        alSynSetVolume(player->synth, voice, volume, duration);
+        alSynSetPitch(player->synth, voice, pitch);
+        alSynSetFXMix(player->synth, voice, voice->fxMix);
         next.type = 6;
         next.sound = voice;
-        duration = func_8010F800(sound->envelope->attackTime, voice->pitch);
+        duration = scale_time_by_pitch(sound->envelope->attackTime, voice->pitch);
         func_8010F9A4(player->queue, (s32)&next, duration);
         break;
     case 1:
         if (voice->state != 1 || sound == NULL) {
             break;
         }
-        duration = func_8010F800(sound->envelope->releaseTime, voice->pitch);
-        func_801102D0(player->synth, voice, 0, duration);
+        duration = scale_time_by_pitch(sound->envelope->releaseTime, voice->pitch);
+        alSynSetVolume(player->synth, voice, 0, duration);
         if (duration != 0) {
             next.type = 7;
             next.sound = voice;
@@ -125,7 +125,7 @@ void func_8010F290(SoundPlayer *player, SoundEvent *event) {
         } else {
             level = 127;
         }
-        func_801101B0(player->synth, voice, level);
+        alSynSetPan(player->synth, voice, level);
         break;
     case 4:
         voice->pitch = event->data.pitch;
@@ -133,13 +133,13 @@ void func_8010F290(SoundPlayer *player, SoundEvent *event) {
             voice->pitch = *(const f32 *)0x102124;
         }
         if (voice->state == 1) {
-            func_80110240(player->synth, voice, voice->pitch);
+            alSynSetPitch(player->synth, voice, voice->pitch);
         }
         break;
     case 8:
         voice->fxMix = event->data.value;
         if (voice->state == 1) {
-            func_80110100(player->synth, voice, voice->fxMix);
+            alSynSetFXMix(player->synth, voice, voice->fxMix);
         }
         break;
     case 3:
@@ -148,13 +148,13 @@ void func_8010F290(SoundPlayer *player, SoundEvent *event) {
             break;
         }
         decay = (sound->envelope->decayVolume * voice->volume) / 127;
-        func_801102D0(player->synth, voice, decay, 1000);
+        alSynSetVolume(player->synth, voice, decay, 1000);
         break;
     case 6:
         if (sound->envelope->decayTime != -1) {
             decay = (sound->envelope->decayVolume * voice->volume) / 127;
-            duration = func_8010F800(sound->envelope->decayTime, voice->pitch);
-            func_801102D0(player->synth, voice, decay, duration);
+            duration = scale_time_by_pitch(sound->envelope->decayTime, voice->pitch);
+            alSynSetVolume(player->synth, voice, decay, duration);
             next.type = 1;
             next.sound = voice;
             func_8010F9A4(player->queue, (s32)&next, duration);
@@ -164,7 +164,7 @@ void func_8010F290(SoundPlayer *player, SoundEvent *event) {
     endSound:
         alSynStopVoice(player->synth, voice);
         alSynFreeVoice(player->synth, voice);
-        func_8010F758(player->queue, (s32)voice);
+        remove_queued_events(player->queue, (s32)voice);
         voice->state = 0;
         break;
     }

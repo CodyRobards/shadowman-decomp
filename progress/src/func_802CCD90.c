@@ -31,7 +31,7 @@ extern s32 gInputPressed;
 extern Flags gActorSlots;
 extern s32 D_8002DBD8;
 extern f32 D_8003ACE8;
-extern f32 D_8005E6E8;
+extern f32 gWaterLevel;
 extern Player gSweepState;
 extern Mdl *gActiveModel;
 extern s32 gMotionAccum;
@@ -98,7 +98,7 @@ void func_802CCD90(void) {
     zero = v.x;
     v.z = gCamera.x2C;
     v.x = gCamera.x24;
-    v.y = w.y = D_8005E6E8 + K(0x2187AC);
+    v.y = w.y = gWaterLevel + K(0x2187AC);
     w.x += v.x;
     w.z += v.z;
     trace_line_mode1(&v, &w, rad);
