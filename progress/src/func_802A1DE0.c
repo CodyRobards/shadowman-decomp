@@ -41,11 +41,11 @@ typedef struct {
     f32 unk_4;
 } Time_802A1DE0;
 void buildRotationMatrix(f32 *, f32 *);
-void func_8025DCDC(u8, u8, u8, u8);
+void set_model_color(u8, u8, u8, u8);
 void func_8025DD7C(Rec_802A1DE0 *, s32, s32, s32);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, s32);
-extern Entry_802A1DE0 D_8002C63C[];
+s32 get_model(s32, s32);
+extern Entry_802A1DE0 gModelTable[];
 extern Time_802A1DE0 D_8007DB88;
 
 void func_802A1DE0(Obj_802A1DE0 *obj)
@@ -62,13 +62,13 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;
     }
-    rec.unk_80 = acquireObject(D_8002C63C[obj->unk_6C].unk_8);
+    rec.unk_80 = acquireObject(gModelTable[obj->unk_6C].unk_8);
     if (rec.unk_80 != 0) {
         rec.pos = obj->pos;
         rec.unk_18 = rec.unk_1C = rec.unk_20 = 0.0f;
         rec.unk_30 = obj->unk_4C;
         rec.unk_70 = 0xFF;
-        rec.unk_64 = func_802968C0(obj->unk_6C, obj->unk_58);
+        rec.unk_64 = get_model(obj->unk_6C, obj->unk_58);
         rec.unk_68 = rec.unk_6C = 0;
         {
             u32 first;
@@ -111,7 +111,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
                 }
                 color = t;
             }
-            func_8025DCDC(((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3]);
+            set_model_color(((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3]);
             func_8025DD7C(&rec, 6, 0x46, 0);
         }
     }

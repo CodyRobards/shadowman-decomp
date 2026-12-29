@@ -19,7 +19,7 @@ extern u8 D_8004ADE8[];
 extern u8 D_8004AE18[];
 extern u32 D_80052764;
 extern Slot30698 D_800598A0[];
-s32 func_80104BC0(void *, s16);
+s32 asset_length(void *, s16);
 void *func_80230AA8(s32, u16);
 void func_80230D28(Slot30698 *, void **);
 void func_80104980(s16, void *, void *, void *);
@@ -30,7 +30,7 @@ u32 func_80230698(s16 id, void **out) {
     u32 i;
 
     while (!(D_800598A0[id].flags & 1)) {
-        obj = func_80230AA8(func_80104BC0(D_8004ADE8, id), id);
+        obj = func_80230AA8(asset_length(D_8004ADE8, id), id);
         func_80230D28(&D_800598A0[id], out);
         if (obj != NULL) {
             *out = obj;

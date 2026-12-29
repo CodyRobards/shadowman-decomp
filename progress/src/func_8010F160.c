@@ -34,7 +34,7 @@ typedef struct {
     void *heap;
 } SndConfig;
 
-void *func_8010EED0(s32, s32, void *, s32, s32);
+void *alloc_from_heap(s32, s32, void *, s32, s32);
 void alEvtqNew(void *, void *, s32);
 void alSynAddPlayer(void *, void *);
 void func_8010F9A4(void *, SndEvent *, s32);
@@ -51,12 +51,12 @@ void func_8010F160(SndPlayer *sndp, SndConfig *c) {
     sndp->maxSounds = c->maxSounds;
     sndp->target = -1;
     sndp->frameTime = 16000;
-    state = func_8010EED0(0, 0, c->heap, 1, c->maxSounds * sizeof(SndState));
+    state = alloc_from_heap(0, 0, c->heap, 1, c->maxSounds * sizeof(SndState));
     sndp->sndState = state;
     for (i = 0; i < c->maxSounds; i++) {
         state[i].sound = NULL;
     }
-    ptr = func_8010EED0(0, 0, c->heap, 1, c->maxEvents * 0x1C);
+    ptr = alloc_from_heap(0, 0, c->heap, 1, c->maxEvents * 0x1C);
     alEvtqNew(sndp->evtq, ptr, c->maxEvents);
     sndp->drvr = D_80027410;
     sndp->node.next = NULL;

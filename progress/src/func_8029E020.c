@@ -69,11 +69,11 @@ extern s32 D_8002C704;
 
 void stop_sound(s8 *);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
-void func_8025DCDC(u8, u8, u8, u8);
+void set_model_color(u8, u8, u8, u8);
 void func_8025DD7C(void *, s32, s32, s32);
 u8 func_80260888(void *);
 u8 *acquireObject(s32);
-s32 func_802968C0(s32, s32);
+s32 get_model(s32, s32);
 s32 func_80296A04(s32);
 void func_8029DB24(void *);
 void func_802A6548(void *, s32);
@@ -141,11 +141,11 @@ void func_8029E020(SpiritObject *obj) {
     if (draw.display != NULL) {
         draw.pos = obj->pos;
         draw.angles = obj->angles;
-        draw.anim = func_802968C0(0xC, 0);
+        draw.anim = get_model(0xC, 0);
         draw.extra0 = draw.extra1 = 0;
         draw.scale = obj->scale * 0.005882353f;
         draw.alpha = 255;
-        func_8025DCDC(alpha, 0xFF, 0xFF, 0xFF);
+        set_model_color(alpha, 0xFF, 0xFF, 0xFF);
         func_8025DD7C(&draw, 4, mode, 0);
     }
 }

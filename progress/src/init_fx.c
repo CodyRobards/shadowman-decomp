@@ -4,16 +4,16 @@ typedef struct { u32 input; u32 output; s16 ffcoef; s16 fbcoef; s16 gain; f32 rs
 typedef struct { void *source; void *handler; u8 pad8[0xC]; s16 *base; s16 *input; u32 length; Delay *delay; u8 section_count; void *paramHdl; } Fx;
 typedef struct { u8 pad[0x18]; s32 outputRate; u8 fxType; s32 *params; } SynConfig;
 extern u8 D_112E18[];
-extern u8 D_112530[];
-extern u8 D_1128D4[];
-extern s32 D_80027420[];
-extern s32 D_80027488[];
-extern s32 D_80027510[];
-extern s32 D_80027538[];
-extern s32 D_80027560[];
-extern s32 D_80027588[];
-void func_80112120(void *, void *, void *, s32);
-void *func_8010EED0(void *, s32, void *, s32, s32);
+extern u8 fx_handler[];
+extern u8 fx_param_handler[];
+extern s32 gFxParams1[];
+extern s32 gFxParams2[];
+extern s32 gFxParams5[];
+extern s32 gFxParams3[];
+extern s32 gFxParams4[];
+extern s32 gFxParamsDefault[];
+void init_filter(void *, void *, void *, s32);
+void *alloc_from_heap(void *, s32, void *, s32, s32);
 
 static __inline__ void init_lpfilter(LowPass *lp) {
     s32 i, temp;
@@ -35,28 +35,28 @@ static __inline__ void init_lpfilter(LowPass *lp) {
     }
 }
 
-void func_80110C50(Fx *r, SynConfig *c, void *hp) {
+void init_fx(Fx *r, SynConfig *c, void *hp) {
     u16 i, j, k;
     s32 *param = 0;
     Delay *d;
 
-    func_80112120(r, 0, D_112E18, 5);
-    r->handler = D_112530;
-    r->paramHdl = D_1128D4;
+    init_filter(r, 0, D_112E18, 5);
+    r->handler = fx_handler;
+    r->paramHdl = fx_param_handler;
     switch (c->fxType) {
-    case 1: param = D_80027420; break;
-    case 2: param = D_80027488; break;
-    case 5: param = D_80027510; break;
-    case 3: param = D_80027538; break;
-    case 4: param = D_80027560; break;
+    case 1: param = gFxParams1; break;
+    case 2: param = gFxParams2; break;
+    case 5: param = gFxParams5; break;
+    case 3: param = gFxParams3; break;
+    case 4: param = gFxParams4; break;
     case 6: param = c->params; break;
-    default: param = D_80027588; break;
+    default: param = gFxParamsDefault; break;
     }
     j = 0;
     r->section_count = param[j++];
     r->length = param[j++];
-    r->delay = func_8010EED0(0, 0, hp, r->section_count, sizeof(Delay));
-    r->base = func_8010EED0(0, 0, hp, r->length, sizeof(s16));
+    r->delay = alloc_from_heap(0, 0, hp, r->section_count, sizeof(Delay));
+    r->base = alloc_from_heap(0, 0, hp, r->length, sizeof(s16));
     r->input = r->base;
     for (k = 0; k < r->length; k++) {
         r->base[k] = 0;
@@ -73,8 +73,8 @@ void func_80110C50(Fx *r, SynConfig *c, void *hp) {
             d->rsgain = (((f32) param[j++]) / 173123.404906676f) * (d->output - d->input);
             d->rsval = 1.0;
             d->rsdelta = 0.0;
-            d->rs = func_8010EED0(0, 0, hp, 1, 0x34);
-            d->rs->state = func_8010EED0(0, 0, hp, 1, 0x20);
+            d->rs = alloc_from_heap(0, 0, hp, 1, 0x34);
+            d->rs->state = alloc_from_heap(0, 0, hp, 1, 0x20);
             d->rs->delta = 0.0;
             d->rs->first = 1;
         } else {
@@ -83,8 +83,8 @@ void func_80110C50(Fx *r, SynConfig *c, void *hp) {
             j++;
         }
         if (param[j]) {
-            d->lp = func_8010EED0(0, 0, hp, 1, 0x30);
-            d->lp->fstate = func_8010EED0(0, 0, hp, 1, 8);
+            d->lp = alloc_from_heap(0, 0, hp, 1, 0x30);
+            d->lp->fstate = alloc_from_heap(0, 0, hp, 1, 8);
             d->lp->fc = param[j++];
             init_lpfilter(d->lp);
         } else {

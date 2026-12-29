@@ -6,7 +6,7 @@ s32 func_802398C8();
 s32 func_8023B094();
 s32 func_8026CB44();
 s32 acquireObject();
-void *func_802968C0(s32, f32);
+void *get_model(s32, f32);
 s32 func_802AFE30();
 extern s32 loadedObject;
 extern s32 gView;
@@ -61,7 +61,7 @@ void func_802AF97C(s8 *arg0) {
         st.sp28.m28 = temp;
         st.sp28.m2C = *(f32 *)(arg0 + 0x88);
         st.sp28.m40 = *(f32 *)0x216814;
-        st.sp74 = func_802968C0(0x12, temp);
+        st.sp74 = get_model(0x12, temp);
         st.sp78[1] = 0;
         st.sp78[0] = 0;
         st.sp80 = 0xFF;

@@ -1,9 +1,9 @@
 s32 randomNext();
-s32 func_8024727C();
-s32 func_8025DCDC();
-s32 func_8025DD44();
-s32 func_8026B72C();
-s32 func_8026B75C();
+s32 transform_and_draw_object();
+s32 set_model_color();
+s32 apply_model_color();
+s32 get_effect_index();
+s32 update_effect_part_rotation();
 s32 acquireObject();
 
 typedef struct { u8 type; s32 id; s32 frame; u8 opaque; u8 fixed; u8 alpha; u8 bank; u8 spin; } Part;
@@ -33,12 +33,12 @@ typedef struct {
     s32 alphaPart[2];
 } State;
 typedef struct { s32 pad[2]; s32 tex; s32 padC; } TexRec;
-extern Set *D_200E6C[];
-extern TexRec D_8002C63C[];
+extern Set *gEffectSets[];
+extern TexRec gModelTable[];
 extern State gEffectState;
-Model *func_802968C0(s32, f32);
+Model *get_model(s32, f32);
 
-void func_8026B17C(Arg *arg0) {
+void setup_effect_object(Arg *arg0) {
     s32 slot = arg0->slot;
     Set *set;
     Entry *entry;
@@ -51,7 +51,7 @@ void func_8026B17C(Arg *arg0) {
     if (gEffectState.set[slot] == -1) {
         return;
     }
-    set = &D_200E6C[gEffectState.set[slot]][func_8026B72C(slot)];
+    set = &gEffectSets[gEffectState.set[slot]][get_effect_index(slot)];
     if (set == NULL) {
         return;
     }
@@ -62,8 +62,8 @@ void func_8026B17C(Arg *arg0) {
     for (i = 0; i < entry->count; i++) {
         part = &entry->parts[i];
         obj = arg0->obj;
-        obj->tex = acquireObject(D_8002C63C[part->id].tex);
-        obj->model = func_802968C0(part->id, part->frame);
+        obj->tex = acquireObject(gModelTable[part->id].tex);
+        obj->model = get_model(part->id, part->frame);
         if (obj->tex == 0 || obj->model == NULL) {
             return;
         }
@@ -85,8 +85,8 @@ void func_8026B17C(Arg *arg0) {
             obj->alpha = part->alpha;
         }
         if (part->opaque == 1) {
-            func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
-            func_8025DD44(obj->model);
+            set_model_color(0xFF, 0xFF, 0xFF, 0xFF);
+            apply_model_color(obj->model);
             obj->model->flags &= ~8;
         } else {
             obj->model->flags |= 8;
@@ -116,10 +116,10 @@ void func_8026B17C(Arg *arg0) {
         if (part->spin & 4) {
             obj->rz = randomNext() % 360;
         }
-        func_8026B75C(slot, obj, i);
+        update_effect_part_rotation(slot, obj, i);
         if (part->type == 3) {
             obj->tex += part->bank * 0x10;
         }
-        func_8024727C(obj, arg0->slot);
+        transform_and_draw_object(obj, arg0->slot);
     }
 }

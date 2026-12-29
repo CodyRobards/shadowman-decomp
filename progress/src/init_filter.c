@@ -12,9 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80104A14(s32);                         /* extern */
-
-void func_80104BC0(s32 *arg0, s32 arg1) {
-    func_80104A14(*arg0 + (arg1 * 0xC) + 4);
+void init_filter(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(arg0, s32 *, 0) = 0;
+    M2C_FIELD(arg0, s32 *, 4) = arg1;
+    M2C_FIELD(arg0, s32 *, 8) = arg2;
+    M2C_FIELD(arg0, s16 *, 0xC) = 0;
+    M2C_FIELD(arg0, s16 *, 0xE) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
 }
 

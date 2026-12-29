@@ -31,10 +31,10 @@ typedef struct {
 
 extern s32 D_8002C6C4;
 s32 acquireObject(s32);
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 f32 func_802A65D0(void *, f32, f32);
 void func_802A5D00(void *, void *);
-void func_8025DCDC(s32, s32, s32, s32);
+void set_model_color(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 
 void func_802B0140(Obj802B0140 *arg0) {
@@ -43,7 +43,7 @@ void func_802B0140(Obj802B0140 *arg0) {
     fx.unk80 = acquireObject(D_8002C6C4);
     if (fx.unk80 != 0) {
         fx.unk24 = arg0->pos;
-        fx.unk64 = func_802968C0(8, 1.0f);
+        fx.unk64 = get_model(8, 1.0f);
         fx.unk18 = fx.unk1C = 0.0f;
         fx.unk20 = arg0->unk88;
         fx.unk6C = 0;
@@ -51,7 +51,7 @@ void func_802B0140(Obj802B0140 *arg0) {
         fx.unk70 = 0xFF;
         fx.unk30 = func_802A65D0(arg0, 2.0f, 0.6f);
         func_802A5D00(arg0->unk6C, fx.unk34);
-        func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
+        set_model_color(0xFF, 0xFF, 0xFF, 0xFF);
         func_8025DD7C(&fx, 6, 4, -1);
     }
 }

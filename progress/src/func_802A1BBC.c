@@ -3,10 +3,10 @@ extern float D_8007DB88[2];
 s32 buildRotationMatrix();
 s32 func_8025DD7C();
 s32 acquireObject();
-s32 func_802968C0();
+s32 get_model();
 typedef struct { s32 a, b, c; } Words3;
 typedef struct { s8 p[8]; s32 field; s8 q[4]; } Rec16;
-extern Rec16 D_8002C63C[];
+extern Rec16 gModelTable[];
 typedef struct {
     s8 pad0[0x18];
     f32 f18, f1C, f20;
@@ -31,7 +31,7 @@ void func_802A1BBC(void *arg0) {
     if (temp_fv0 <= 0.0f) {
         *(f32 *)((s8 *)arg0 + 0x54) = 0.0f;
     }
-    temp_v0 = acquireObject(D_8002C63C[*(s32 *)((s8 *)arg0 + 0x6C)].field);
+    temp_v0 = acquireObject(gModelTable[*(s32 *)((s8 *)arg0 + 0x6C)].field);
     sp10.x80 = temp_v0;
     if (temp_v0 != 0) {
         sp10.w24 = *(Words3 *)arg0;
@@ -40,7 +40,7 @@ void func_802A1BBC(void *arg0) {
         sp10.f18 = 0.0f;
         sp10.f30 = *(f32 *)((s8 *)arg0 + 0x4C);
         sp10.x70 = 0xFF;
-        sp10.x64 = func_802968C0(*(s32 *)((s8 *)arg0 + 0x6C), *(s32 *)((s8 *)arg0 + 0x58));
+        sp10.x64 = get_model(*(s32 *)((s8 *)arg0 + 0x6C), *(s32 *)((s8 *)arg0 + 0x58));
         sp10.x6C = 0;
         sp10.x68 = 0;
         buildRotationMatrix((s8 *)arg0 + 0x24, &sp10.x34);

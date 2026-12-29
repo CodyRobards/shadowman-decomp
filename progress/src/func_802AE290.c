@@ -32,10 +32,10 @@ extern s32 loadedObject;
 extern s32 D_8002C754;
 extern u8 D_800619F0[];
 s32 acquireObject(s32);
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 void func_8022E848(void *, void *, f32, s32, s32, s32, s32, void *);
 void build_euler_matrix(f32 *, f32 (*)[3]);
-void func_8025DCDC(s32, s32, s32, s32);
+void set_model_color(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 
 void func_802AE290(Obj_AE290 *arg0)
@@ -74,14 +74,14 @@ void func_802AE290(Obj_AE290 *arg0)
     }
     draw.pos = arg0->pos;
     draw.rot = arg0->rot;
-    draw.unk64 = func_802968C0(0x11, 0.0f);
+    draw.unk64 = get_model(0x11, 0.0f);
     draw.unk6C = 0;
     draw.unk68 = 0;
     draw.unk70 = 0xFF;
     draw.scale = 1.5f - ((arg0->unk30 / arg0->unk2C) * 1.5f);
     build_euler_matrix(&draw.rot.x, draw.mtx);
     dead = ((arg0->unk30 / arg0->unk2C) * 255.0f);
-    func_8025DCDC(draw.unk70, (u8)dead, (u8)dead, (u8)dead);
+    set_model_color(draw.unk70, (u8)dead, (u8)dead, (u8)dead);
     func_8025DD7C(&draw, 6, 0x46, -1);
   }
 }

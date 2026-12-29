@@ -33,8 +33,8 @@ extern Cam_8029D2F8 gCamera;
 extern s32 D_8002C6C4;
 void func_80260AAC();
 s32 acquireObject(s32);
-s32 func_802968C0(s32, f32);
-void func_8025DCDC(u8, s32, s32, s32);
+s32 get_model(s32, f32);
+void set_model_color(u8, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 
 void func_8029D2F8(Obj_8029D2F8 *obj)
@@ -66,7 +66,7 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
 
         rec.pos = obj->pos;
         rec.vel = obj->vel;
-        rec.unk64 = func_802968C0(8, 0.0f);
+        rec.unk64 = get_model(8, 0.0f);
         rec.unk6C = 0;
         rec.unk68 = 0;
         rec.unk30 = obj->unk4C;
@@ -84,7 +84,7 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
             v = 0xFF;
             mode = 4;
         }
-        func_8025DCDC(v, 0xFF, 0xFF, 0xFF);
+        set_model_color(v, 0xFF, 0xFF, 0xFF);
         func_8025DD7C(&rec, 4, mode, 0);
     }
 }

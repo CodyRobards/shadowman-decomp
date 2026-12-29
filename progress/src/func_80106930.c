@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80104A14();
-s32 func_80104BC0();
+s32 asset_length();
 s32 func_8010670C();
 s32 func_80106848();
 s32 func_80118370();
@@ -23,7 +23,7 @@ s32 func_80106930(s32 *arg0, s16 arg1) {
     s32 temp_s2;
     s32 temp_v0;
 
-    temp_s2 = func_80104BC0(arg0, arg1);
+    temp_s2 = asset_length(arg0, arg1);
     temp_s1 = func_80104A14(*arg0 + (arg1 * 0xC)) + *arg0;
     temp_v0 = func_8010670C(temp_s2, 0);
     func_80118370(temp_v0, temp_s2);

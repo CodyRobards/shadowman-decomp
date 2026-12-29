@@ -1,6 +1,6 @@
 typedef struct { u8 unk0; char pad1[0xB]; f32 unkC; f32 unk10; char pad14[0xC]; f32 unk20; f32 unk24; f32 unk28; f32 unk2C; u8 unk30; u8 unk31; u8 unk32; u8 unk33; u8 unk34; u8 unk35; u8 unk36; u8 unk37; } E200E6C;
 typedef struct { char pad0[0x14]; f32 unk14; char pad18[0x18]; s32 unk30[2]; s32 unk38[2]; f32 unk40[2]; u8 unk48[2]; s8 unk4A[2]; f32 unk4C[2]; f32 unk54[2]; } S8007DB78;
-extern E200E6C *D_200E6C[];
+extern E200E6C *gEffectSets[];
 extern S8007DB78 gEffectState;
 void func_8026B618(s32, s32);
 void func_8026B718(s32, s32);
@@ -14,7 +14,7 @@ void func_8026AF1C(s32 arg0) {
 
     v = gEffectState.unk30[arg0];
     if (v != -1) {
-        e = &D_200E6C[v][gEffectState.unk48[arg0]];
+        e = &gEffectSets[v][gEffectState.unk48[arg0]];
         gEffectState.unk40[arg0] += e->unk2C * gEffectState.unk14;
         if (e->unk33) {
             gEffectState.unk4C[arg0] += e->unkC;

@@ -20,7 +20,7 @@ void func_8022B090(void);
 void func_8022B588(s32 *);
 void func_80225570(void);
 s32 func_8022EFF4(s32 *, s32, s32);
-u32 func_80104BC0(s32 *, s32);
+u32 asset_length(s32 *, s32);
 void func_80104980(s32, s32, s32 *, s32 *);
 s32 flag_is_set(s16);
 inline static u8 inline_fn(u8 arg0)
@@ -45,8 +45,8 @@ void func_8025FB78(void)
   one = 1;
   menuPreviewIcon = 0;
   menuPreviewFlip = 0;
-  menuPreviewStep = func_80104BC0(&D_8004AE08, 0x4D);
-  menuPreviewBase = menuIconPal + ((func_80104BC0(&D_8004AE08, 5) >> 2) * 4);
+  menuPreviewStep = asset_length(&D_8004AE08, 0x4D);
+  menuPreviewBase = menuIconPal + ((asset_length(&D_8004AE08, 5) >> 2) * 4);
   func_80104980((var_s4 = 0, 0x4D), menuPreviewBase, &D_8004AE08, &D_8004AE18);
   func_80104980(0x4C, menuAssetBase, &D_8004AE08, &D_8004AE18);
   var_s1 = (s8 *) (&gEffectState);

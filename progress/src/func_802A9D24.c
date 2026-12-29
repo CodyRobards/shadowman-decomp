@@ -31,10 +31,10 @@ typedef struct {
 } Draw;
 void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
-void func_8025DCDC(s32, s32, s32, s32);
+void set_model_color(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 void func_802A5D00(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
 extern Texture *loadedObject;
@@ -67,7 +67,7 @@ void func_802A9D24(Effect *arg0) {
         return;
     }
     draw.origin = arg0->origin;
-    draw.texture = func_802968C0(0x16, 0.0f);
+    draw.texture = get_model(0x16, 0.0f);
     draw.offset.z = 0.0f;
     draw.offset.x = 0.0f;
     draw.offset.y = arg0->height;
@@ -78,7 +78,7 @@ void func_802A9D24(Effect *arg0) {
     func_802A5D00(arg0->rotation, draw.transform);
     alpha = arg0->life / arg0->lifeMax * 230.0f;
     if (alpha != 0) {
-        func_8025DCDC(alpha, alpha, alpha, alpha);
+        set_model_color(alpha, alpha, alpha, alpha);
         func_8025DD7C(&draw, 6, 0x46, -1);
     }
     loadedObject = (Texture *)acquireObject(0xC);

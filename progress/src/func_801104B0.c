@@ -3034,7 +3034,7 @@ typedef struct {
 
 
 void    alHeapInit(ALHeap *hp, u8 *base, s32 len);
-void    *func_8010EED0(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
+void    *alloc_from_heap(u8 *file, s32 line, ALHeap *hp, s32 num, s32 size);
 s32     alHeapCheck(ALHeap *hp);
 
 
@@ -4267,7 +4267,7 @@ void func_801104B0(ALSynth *drvr, ALSynConfig *c)
     drvr->maxOutSamples   = 160 ;
     drvr->dma             = (ALDMANew) c->dmaproc;
 
-    save = func_8010EED0(0, 0,( hp ),(  1 ),(  sizeof(ALSave) )) ;
+    save = alloc_from_heap(0, 0,( hp ),(  1 ),(  sizeof(ALSave) )) ;
     alSaveNew(save);
     drvr->outputFilter = (ALFilter *)save;
 
@@ -4275,16 +4275,16 @@ void func_801104B0(ALSynth *drvr, ALSynConfig *c)
 
 
 
-    drvr->auxBus = func_8010EED0(0, 0,( hp ),(  1 ),(  sizeof(ALAuxBus) )) ;
+    drvr->auxBus = alloc_from_heap(0, 0,( hp ),(  1 ),(  sizeof(ALAuxBus) )) ;
     drvr->maxAuxBusses = 1;
-    sources = func_8010EED0(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
+    sources = alloc_from_heap(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
     alAuxBusNew(drvr->auxBus, sources, c->maxPVoices);
 
      
 
 
-    drvr->mainBus = func_8010EED0(0, 0,( hp ),(  1 ),(  sizeof(ALMainBus) )) ;
-    sources = func_8010EED0(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
+    drvr->mainBus = alloc_from_heap(0, 0,( hp ),(  1 ),(  sizeof(ALMainBus) )) ;
+    sources = alloc_from_heap(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
     alMainBusNew(drvr->mainBus, sources, c->maxPVoices);
 
     if (c->fxType != 0 ){
@@ -4308,7 +4308,7 @@ void func_801104B0(ALSynth *drvr, ALSynConfig *c)
     drvr->pAllocList.next = 0;
     drvr->pAllocList.prev = 0;
 
-    pvoices = func_8010EED0(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(PVoice) )) ;
+    pvoices = alloc_from_heap(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(PVoice) )) ;
     for (i = 0; i < c->maxPVoices; i++) {
         pv = &pvoices[i];
         alLink((ALLink *)pv, &drvr->pFreeList);
@@ -4333,7 +4333,7 @@ void func_801104B0(ALSynth *drvr, ALSynConfig *c)
      
 
 
-    params = func_8010EED0(0, 0,( hp ),(  c->maxUpdates ),(  sizeof(ALParam) )) ;
+    params = alloc_from_heap(0, 0,( hp ),(  c->maxUpdates ),(  sizeof(ALParam) )) ;
     drvr->paramList = 0;
     for (i = 0; i < c->maxUpdates; i++) {
         paramPtr= &params[i];

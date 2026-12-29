@@ -54,7 +54,7 @@ void func_80222C6C(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, 
 void func_80239A94(f32);
 void func_8025DD7C(RibbonDraw *, s32, s32, s32);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 void func_802A5D00(RibbonVec *, RibbonMat *);
 f32 func_802A65D0(Ribbon *, f32, f32);
 
@@ -80,7 +80,7 @@ void func_802B2A48(Ribbon *ribbon)
     draw.material = acquireObject(D_8002C844);
     if (draw.material != 0) {
         draw.position = ribbon->pos;
-        draw.mesh = func_802968C0(0x20, 0.0f);
+        draw.mesh = get_model(0x20, 0.0f);
         draw.rotation.x = 0.0f;
         draw.rotation.y = 180.0f;
         draw.rotation.z = ribbon->angle;

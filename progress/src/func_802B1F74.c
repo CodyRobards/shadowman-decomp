@@ -62,7 +62,7 @@ void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 void func_802A5D00(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
 extern Tex802B *loadedObject;
@@ -95,7 +95,7 @@ void func_802B1F74(Obj802B *arg0)
     if (fx.unk80 != 0) {
         zero = 0.0f;
         fx.unk24 = arg0->pos.i;
-        fx.unk64 = func_802968C0(0x1C, zero);
+        fx.unk64 = get_model(0x1C, zero);
         fx.unk20 = zero;
         fx.unk18 = zero;
         fx.unk6C = 0;

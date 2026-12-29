@@ -1,7 +1,7 @@
 s32 func_802308A4(s16, s32);
 extern char D_00200468[];
-extern char D_8002C63C[];
-s32 func_802968C0(s32 arg0, f32 arg1) {
+extern char gModelTable[];
+s32 get_model(s32 arg0, f32 arg1) {
     f32 threshold;
     s32 tmp;
     s32 idx;
@@ -17,7 +17,7 @@ s32 func_802968C0(s32 arg0, f32 arg1) {
         tmp = (s32)(arg1 - threshold);
         tmp |= 0x80000000;
     }
-    base = (s32 *)D_8002C63C;
+    base = (s32 *)gModelTable;
     rec = (s32 *)((char *)base + (arg0 << 4));
     if (rec[1] > 0) {
         s32 value = tmp;
@@ -32,7 +32,7 @@ s32 func_802968C0(s32 arg0, f32 arg1) {
             if (((u8 *)base)[idx * 16 + 0xC] == 1) flags |= 8;
             *(s16 *)((char *)ptr + 0x3C) = flags;
         }
-        return ((s32 *)*(s32 *)((char *)D_8002C63C + arg0 * 16))[value & 0xFFFF];
+        return ((s32 *)*(s32 *)((char *)gModelTable + arg0 * 16))[value & 0xFFFF];
     }
     return 0;
 }

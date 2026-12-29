@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_8010EED0(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
+u32 alloc_from_heap(s32 arg0, s32 arg1, void *arg2, s32 arg3, s32 arg4) {
     u32 temp_a1;
     u32 temp_v1;
     u32 var_a3;

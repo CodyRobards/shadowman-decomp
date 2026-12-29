@@ -14,7 +14,7 @@ inline static u8 *inline_fn(void *arg0)
   return (u8 *) arg0;
 }
 
-void func_8024727C(void *arg0, s32 arg1)
+void transform_and_draw_object(void *arg0, s32 arg1)
 {
   f32 sp10[4];
   f32 sp20[4];

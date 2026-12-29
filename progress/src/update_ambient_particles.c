@@ -18,7 +18,7 @@ extern s32 D_8007BABC;
 extern f32 D_8007BAD0;
 extern f32 D_8007DB8C;
 
-void func_802A241C(void)
+void update_ambient_particles(void)
 {
   Vec_2A241C offset;
   Vec_2A241C origin;

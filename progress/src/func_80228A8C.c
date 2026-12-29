@@ -3,7 +3,7 @@ typedef struct { s32 pad[3]; s32 w; } DB68;
 typedef struct { u8 pad0[0xD2]; u16 flags; } Ent8A;
 typedef struct { s32 pad; Ent8A *ent; } Mid8A;
 typedef struct { s32 pad; Mid8A *mid; } Root8A;
-s32 func_80104BC0(void *, s32);
+s32 asset_length(void *, s32);
 void waitPiDmaDone(void);
 void func_80225570(void);
 void func_80229470(void *);
@@ -66,7 +66,7 @@ void func_80228A8C(void) {
     }
     func_80229470(D_80059648->mid);
     D_80059640 = D_800755D9;
-    gIconIds = func_802304E0(func_80104BC0(D_8004AE08, 4));
+    gIconIds = func_802304E0(asset_length(D_8004AE08, 4));
     func_8022EFF4(D_8004AE08, 4, gIconIds);
     if (flag_is_set(0xA3) != 0) {
         D_80059648->mid->ent->flags |= 0x80;

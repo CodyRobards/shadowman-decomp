@@ -1,5 +1,5 @@
 extern void func_80104458(void*,s16);
-extern s32 func_80104BC0();
+extern s32 asset_length();
 extern s32 func_802304E0(s32);
 extern void func_80104980(s16,s32,s32,s32);
 extern void func_802D5B40(void);
@@ -16,7 +16,7 @@ s32 func_802D1F64(void *arg0, s16 arg1) {
     u8 *q;
     if (arg1 == -1) return 0;
     func_80104458(arg0, arg1);
-    p = (s32 *)func_802304E0(func_80104BC0(arg0, arg1));
+    p = (s32 *)func_802304E0(asset_length(arg0, arg1));
     func_80104980(arg1, (s32)p, (s32)arg0, (s32)&D_8004AE18);
     q = (u8 *)(p + 4);
     func_802D5B40();

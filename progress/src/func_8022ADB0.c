@@ -1,5 +1,5 @@
 s32 func_80104980(s16, s32, s32, s32 *);
-s32 func_80104BC0(s32, s16);
+s32 asset_length(s32, s16);
 s32 func_802304E0(s32);
 extern s32 D_8004AE18;
 extern s32 D_800596A0;
@@ -36,7 +36,7 @@ void *func_8022ADB0(s32 arg0, s16 arg1, void *arg2)
   {
     return NULL;
   }
-  base = (s8 *) func_802304E0(func_80104BC0(arg0, arg1));
+  base = (s8 *) func_802304E0(asset_length(arg0, arg1));
   func_80104980(arg1, (s32) base, arg0, &D_8004AE18);
   hdr = base;
   e = hdr + 0xC;

@@ -2,7 +2,7 @@
 
 s32 func_80296878();
 extern char D_200468[];
-extern char D_8002C63C[];
+extern char gModelTable[];
 
 void func_80296840(s32 arg0, s32 arg1) {
   char *__repair_entry_var_a2;
@@ -24,7 +24,7 @@ void func_80296840(s32 arg0, s32 arg1) {
     loop_goto_2:
     {
  var_a2 = D_200468;
-    var_a3 = D_8002C63C;
+    var_a3 = gModelTable;
     }
     if (0)
     {

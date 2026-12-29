@@ -55,7 +55,7 @@ typedef struct
   u32 maxACMDSize;
 } amConfigT;
 void alLink(ALLink *, ALLink *);
-void *func_8010EED0(s32, s32, void *, s32, s32);
+void *alloc_from_heap(s32, s32, void *, s32, s32);
 void func_8010EFB0(void *, ALSynConfigT *);
 s32 func_80113D80(u32);
 void func_801069C0(void *, s32, s32, s32);
@@ -113,12 +113,12 @@ void func_8010AB90(ALSynConfigT *c, s32 pri, amConfigT *amc)
     for (i = 0; i < 0x3B; i++)
     {
       alLink(&D_8004E130[i + 1].node, &D_8004E130[i].node);
-      D_8004E130[i].ptr = func_8010EED0(0, 0, c->heap, 1, 0x300);
+      D_8004E130[i].ptr = alloc_from_heap(0, 0, c->heap, 1, 0x300);
     }
 
   }
 if (0) goto __repair_rows;
-  D_8004E130[i].ptr = func_8010EED0(0, 0, c->heap, 1, 0x300); for (i = 0; i < 2; i++) { D_8004E070[0].acmd[i] = func_8010EED0(0, 0, c->heap, 1, amc->maxACMDSize * 8); } D_8004E064 = amc->maxACMDSize; for (i = 0; i < 3; i++) { D_8004E070[i].data = func_8010EED0(0, 0, c->heap, 1, D_8004E060 * 4); D_8004E070[i].mq = D_8004EB10; D_8004E070[i].unk14 = 0; D_8004E070[i].task = func_8010EED0(0, 0, c->heap, 1, 0x40); D_8004E070[i].task->type = 2; D_8004E070[i].task->ucode_boot = D_80046560; D_8004E070[i].task->ucode_boot_size = ((u32) (D_8004E5E0 - 0x7FB0)) - ((u32) D_80046560); D_8004E070[i].task->flags = 0; D_8004E070[i].task->ucode = D_80046630; D_8004E070[i].task->ucode_size = 0x1000; D_8004E070[i].task->ucode_data = D_80049970; D_8004E070[i].task->ucode_data_size = 0x800; D_8004E070[i].task->yield_data_ptr = 0; D_8004E070[i].task->yield_data_size = 0; D_8004E070[i].task->dram_stack = 0; D_8004E070[i].task->dram_stack_size = 0; D_8004E070[i].task->output_buff = 0; D_8004E070[i].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); 
+  D_8004E130[i].ptr = alloc_from_heap(0, 0, c->heap, 1, 0x300); for (i = 0; i < 2; i++) { D_8004E070[0].acmd[i] = alloc_from_heap(0, 0, c->heap, 1, amc->maxACMDSize * 8); } D_8004E064 = amc->maxACMDSize; for (i = 0; i < 3; i++) { D_8004E070[i].data = alloc_from_heap(0, 0, c->heap, 1, D_8004E060 * 4); D_8004E070[i].mq = D_8004EB10; D_8004E070[i].unk14 = 0; D_8004E070[i].task = alloc_from_heap(0, 0, c->heap, 1, 0x40); D_8004E070[i].task->type = 2; D_8004E070[i].task->ucode_boot = D_80046560; D_8004E070[i].task->ucode_boot_size = ((u32) (D_8004E5E0 - 0x7FB0)) - ((u32) D_80046560); D_8004E070[i].task->flags = 0; D_8004E070[i].task->ucode = D_80046630; D_8004E070[i].task->ucode_size = 0x1000; D_8004E070[i].task->ucode_data = D_80049970; D_8004E070[i].task->ucode_data_size = 0x800; D_8004E070[i].task->yield_data_ptr = 0; D_8004E070[i].task->yield_data_size = 0; D_8004E070[i].task->dram_stack = 0; D_8004E070[i].task->dram_stack_size = 0; D_8004E070[i].task->output_buff = 0; D_8004E070[i].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); 
   osCreateMesgQueue(D_8004EB10, D_8004E608, 0xA);
   osCreateMesgQueue(D_8004E630, D_8004EB28, 0x3C);
   func_801069C0(D_10AF18, 0x200, 0x7A, 0xA);

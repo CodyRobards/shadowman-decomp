@@ -1,7 +1,7 @@
 s32 func_8023AFD0(s32);
-s32 func_8024727C(s32, s16);
+s32 transform_and_draw_object(s32, s16);
 s32 func_8026AF1C(volatile short);
-s32 func_8026B17C(void *);
+s32 setup_effect_object(void *);
 s32 func_8026BA68(s16, s32);
 extern f32 D_80045440;
 extern s32 gUpdateFlags;
@@ -32,7 +32,7 @@ void func_802473F0(void *arg0)
     temp_a0 = *((s16 *) (((char *) arg0) + 0x14));
     if (inline_fn(temp_a0))
     {
-      func_8026B17C(arg0);
+      setup_effect_object(arg0);
       func_8026AF1C(*((s16 *) (((char *) arg0) + 0x14)));
       func_8026BA68(*((s16 *) (((char *) arg0) + 0x14)), 0);
       return;
@@ -40,7 +40,7 @@ void func_802473F0(void *arg0)
     func_8026BA68(temp_a0, 0);
     temp_s0 = *((s32 *) (((char *) arg0) + 8));
     func_8023AFD0(temp_s0);
-    func_8024727C(temp_s0, *((s16 *) (((char *) arg0) + 0x14)));
+    transform_and_draw_object(temp_s0, *((s16 *) (((char *) arg0) + 0x14)));
   }
 }
 

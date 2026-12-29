@@ -2,7 +2,7 @@ f32 randomScaled(f32);
 s32 build_euler_matrix(void *, void *);
 s32 func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, s32);
+s32 get_model(s32, s32);
 s32 func_802973F4(void *, f32);
 s32 func_802A6548(void *, s32);
 typedef struct {
@@ -26,7 +26,7 @@ typedef struct { u8 pad00[0x0C]; f32 unk0C; f32 unk10; f32 unk14; u8 pad18[0x0C]
 typedef struct { u8 pad00[8]; s32 unk08; u8 pad0C[4]; } S8002C63C;
 extern S8007DB78 gEffectState;
 extern S80075568 gCamera;
-extern S8002C63C D_8002C63C;
+extern S8002C63C gModelTable;
 typedef struct { f32 x; f32 y; f32 z; } Vec3_8029;
 typedef struct {
     u8 field10[0x18];
@@ -96,9 +96,9 @@ void func_8029AD6C(S8029AD6C *arg0) {
         arg0->unk50 = temp44;
         arg0->unk54 = temp44;
     }
-    temp_v0 = func_802968C0(arg0->unk6C, arg0->unk58);
+    temp_v0 = get_model(arg0->unk6C, arg0->unk58);
     if (temp_v0 != 0) {
-        temp_v0_2 = acquireObject(((S8002C63C *)((u8 *)&D_8002C63C + (arg0->unk6C * 0x10)))->unk08);
+        temp_v0_2 = acquireObject(((S8002C63C *)((u8 *)&gModelTable + (arg0->unk6C * 0x10)))->unk08);
         loc.f90 = temp_v0_2;
         if (temp_v0_2 != 0) {
             *(Vec3_8029 *)loc.pos = *(Vec3_8029 *)arg0->pos;

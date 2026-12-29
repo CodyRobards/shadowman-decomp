@@ -1,10 +1,10 @@
 extern float D_8007DB88[2];
 extern s32 gView;
 f32 yaw_between_points(void *, s32);
-s32 func_8025DCDC();
+s32 set_model_color();
 s32 func_8025DD7C();
 s32 acquireObject();
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 typedef struct 
 {
   s32 a;
@@ -61,9 +61,9 @@ f32 __repair_phase_v;
       sp10.x68 = 0;
       { { { sp10.f30 = *((f32 *) (arg0 + 0x4C)); } } }
       { sp10.x70 = 0xFF; }
-      sp10.x64 = func_802968C0(0x10, zero);
+      sp10.x64 = get_model(0x10, zero);
       t = *((f32 *) (arg0 + 0x58));
-      func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
+      set_model_color(0xFF, 0xFF, 0xFF, 0xFF);
       func_8025DD7C(&sp10, 4, 6, t);
     }
   }

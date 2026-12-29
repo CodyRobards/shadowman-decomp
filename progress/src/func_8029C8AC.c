@@ -41,9 +41,9 @@ extern void func_802398C8(void *, f32 (*)[3], void *);
 extern void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 extern void build_euler_matrix(V3C8AC *, f32 (*)[3]);
 extern s32 acquireObject(s32);
-extern ModelC8AC *func_802968C0(s32, s32);
+extern ModelC8AC *get_model(s32, s32);
 extern s32 loadedObject;
-extern TexEntC8AC D_8002C63C[];
+extern TexEntC8AC gModelTable[];
 extern u8 *gView;
 extern f32 gEffectState[];
 
@@ -70,9 +70,9 @@ void func_8029C8AC(ObjC8AC *arg0) {
     part->pos.x += part->vel.x * gEffectState[5];
     part->pos.y += part->vel.y * gEffectState[5];
     part->pos.z += part->vel.z * gEffectState[5];
-    model = func_802968C0(arg0->index, arg0->unk58);
+    model = get_model(arg0->index, arg0->unk58);
     if (model != NULL) {
-        s.tex = acquireObject(D_8002C63C[arg0->index].tex);
+        s.tex = acquireObject(gModelTable[arg0->index].tex);
         if (s.tex != 0) {
             f32 a;
             f32 lim;

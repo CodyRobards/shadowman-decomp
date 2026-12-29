@@ -32,7 +32,7 @@ extern Time_8029A504 gEffectState;
 f32 randomScaled(f32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 
 void func_8029A504(Obj_8029A504 *obj)
 {
@@ -51,7 +51,7 @@ void func_8029A504(Obj_8029A504 *obj)
     if (obj->unk54 <= 0.0f) {
         obj->unk54 = 0.0f;
     }
-    a = func_802968C0(3, 0.0f);
+    a = get_model(3, 0.0f);
     if (a != 0) {
         rec.pos = obj->pos;
         rec.unk64 = a;

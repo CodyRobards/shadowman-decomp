@@ -93,7 +93,7 @@ s32 create_model_instance(s32);
 SpawnObject *alloc_object(void);
 s32 **func_80261408(void);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot) {
     SpawnObject *obj;
     s32 resource = type;
@@ -116,7 +116,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     switch (type) {
     case 7:
     case 25:
-        obj->model = (SpawnModel *)func_802968C0(4, 0.0f);
+        obj->model = (SpawnModel *)get_model(4, 0.0f);
         obj->resource = acquireObject(D_8002C684[0]);
         resource = 4;
         gEffectState.elapsed[slot] = 0.0f;
@@ -166,7 +166,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk48[slot] = 0;
         gEffectState.unk4A[slot] = -1;
         gEffectState.mode[slot] = 3;
-        obj->model = (SpawnModel *)func_802968C0(7, 0.0f);
+        obj->model = (SpawnModel *)get_model(7, 0.0f);
         resource = -1;
         obj->resource = 0;
         gEffectState.vec[slot][0] = 2.0f;
@@ -214,7 +214,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk48[slot] = 0;
         gEffectState.unk4A[slot] = -1;
         gEffectState.mode[slot] = 9;
-        obj->model = (SpawnModel *)func_802968C0(24, 0.0f);
+        obj->model = (SpawnModel *)get_model(24, 0.0f);
         resource = 24;
         obj->resource = acquireObject(D_8002C7C4[0]);
         break;
@@ -224,7 +224,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk48[slot] = 0;
         gEffectState.unk4A[slot] = -1;
         gEffectState.mode[slot] = 10;
-        obj->model = (SpawnModel *)func_802968C0(25, 0.0f);
+        obj->model = (SpawnModel *)get_model(25, 0.0f);
         resource = 25;
         obj->resource = acquireObject(D_8002C7D4[0]);
         break;

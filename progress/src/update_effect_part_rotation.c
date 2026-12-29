@@ -1,7 +1,7 @@
 extern char gEffectState[];
 extern f32 D_80030F70;
 
-void func_8026B75C(s32 idx, char *p, s32 flag) {
+void update_effect_part_rotation(s32 idx, char *p, s32 flag) {
     char *b0 = gEffectState;
     if (*(s32 *)(b0 + idx * 4 + 0x30) != 3) return;
     switch (idx) {

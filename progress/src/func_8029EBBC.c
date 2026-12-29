@@ -33,12 +33,12 @@ typedef struct
 } Obj;
 u32 randomNext(void);
 f32 yaw_between_points(void *, void *);
-void func_8025DCDC(s32, s32, s32, s32);
+void set_model_color(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
 s32 func_80296698(s32);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, s32);
+s32 get_model(s32, s32);
 void spawn_effect_actor(f32, void *, s32, s32);
 extern s32 D_2158DC[];
 extern void *gView;
@@ -109,12 +109,12 @@ void func_8029EBBC(Obj *arg0)
   {
     b.f24 = arg0->pos;
     b.f18 = arg0->rot;
-    b.f64[0] = func_802968C0(0xB, 0);
+    b.f64[0] = get_model(0xB, 0);
     b.f64[2] = 0;
     b.f64[1] = 0;
     b.f30 = arg0->f4C;
     b.f70 = 0xFF;
-    func_8025DCDC(0xFF, 0xFF, 0xFF, 0xFF);
+    set_model_color(0xFF, 0xFF, 0xFF, 0xFF);
     func_8025DD7C(&b, 4, 6, 0);
   }
 }

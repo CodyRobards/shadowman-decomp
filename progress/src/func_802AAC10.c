@@ -1,7 +1,7 @@
 typedef struct { s32 x, y, z; } V3;
 s32 func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
-s32 func_802968C0(s32, s32);
+s32 get_model(s32, s32);
 extern s32 D_8002C774;
 void func_802AAC10(char *arg0)
 {
@@ -11,7 +11,7 @@ void func_802AAC10(char *arg0)
   {
     L.c = *(V3 *)(arg0 + 0x54);
     L.a = *(V3 *)(arg0 + 0x84);
-    L.r[0] = func_802968C0(0x13, *(s32 *)(arg0 + 0x34));
+    L.r[0] = get_model(0x13, *(s32 *)(arg0 + 0x34));
     L.r[2] = 0;
     L.r[1] = 0;
     L.v = 0xFF;

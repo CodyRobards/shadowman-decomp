@@ -1,4 +1,4 @@
-s32 func_80104BC0(s32, s16);
+s32 asset_length(s32, s16);
 s32 func_8022FCBC(s32, u16);
 void func_80104980(s16, s32, s32, void *);
 void func_80230048(s32, s32);
@@ -14,7 +14,7 @@ void func_8022F7F8(u8 *arg0) {
     u16 flags;
 
     if (!(*(u16 *)(arg0 + 6) & 2)) {
-        temp_v0 = func_80104BC0(*(s32 *)(arg0 + 0), *(s16 *)(arg0 + 4));
+        temp_v0 = asset_length(*(s32 *)(arg0 + 0), *(s16 *)(arg0 + 4));
         temp_v0_2 = func_8022FCBC(temp_v0, *(u16 *)(arg0 + 0x18));
         if (temp_v0_2 == 0) {
             D_8005987C = temp_v0;

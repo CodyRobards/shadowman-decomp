@@ -69,7 +69,7 @@ inline static u8 *inline_fn()
   return &D_25EB34;
 }
 
-void func_8024C7BC(Transition *transition)
+void update_transition(Transition *transition)
 {
   TransitionVector position;
   TransitionVector nearOrigin;

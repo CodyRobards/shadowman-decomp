@@ -8,7 +8,7 @@ extern SB gCamera;
 extern short D_80075546;
 void start_motion(void *, void *, int, int, int, int);
 void func_8026EA40(void);
-void func_802A241C(void);
+void update_ambient_particles(void);
 void func_802A28B8(void);
 void func_802C2F20(void);
 
@@ -27,7 +27,7 @@ void func_802C2E48(void) {
         func_8026EA40();
         func_802A28B8();
     } else {
-        func_802A241C();
+        update_ambient_particles();
     }
 }
 

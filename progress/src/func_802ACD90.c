@@ -25,10 +25,10 @@ typedef struct {
     u8 pad60[0x24];
     V_CD90 rot;
 } A_CD90;
-s32 func_802968C0(s32, f32);
+s32 get_model(s32, f32);
 s32 acquireObject(s32);
 void build_euler_matrix(V_CD90 *, f32 (*)[3]);
-void func_8025DCDC(s32, s32, s32, s32);
+void set_model_color(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 f32 func_802A65D0(A_CD90 *, f32, f32);
 extern s32 D_8002C644;
@@ -38,7 +38,7 @@ void func_802ACD90(A_CD90 *arg0) {
 
     d.pos = arg0->pos;
     d.rot = arg0->rot;
-    d.unk64 = func_802968C0(0, 0.0f);
+    d.unk64 = get_model(0, 0.0f);
     d.unk6C = 0;
     d.unk68 = 0;
     if (arg0->flag == 0) {
@@ -66,7 +66,7 @@ void func_802ACD90(A_CD90 *arg0) {
         }
         build_euler_matrix(&d.rot, d.mtx);
         d.off.x = d.off.y = d.off.z = 0.0f;
-        func_8025DCDC(d.alpha, 0xFF, 0xFF, 0xFF);
+        set_model_color(d.alpha, 0xFF, 0xFF, 0xFF);
         func_8025DD7C(&d, 6, 6, -1);
     }
 }

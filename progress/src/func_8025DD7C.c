@@ -7,7 +7,7 @@ s32 multiply_matrix(void *, s32 *, void *);
 s32 anglesToMatrix(void *, void *);
 s32 buildRotationMatrix(void *, s32 *);
 void func_8025DD0C(s32, u8);
-void func_8025DD44(s32);
+void apply_model_color(s32);
 extern s32 loadedObject;
 extern s32 gView;
 void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
@@ -51,7 +51,7 @@ void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     func_8025DD0C(*((s32 *) (((char *) arg0) + 0x64)), *((u8 *) (((char *) arg0) + 0x70)));
     if (arg1 & 4)
     {
-      func_8025DD44(*((s32 *) (((char *) arg0) + 0x64)));
+      apply_model_color(*((s32 *) (((char *) arg0) + 0x64)));
     }
     if (arg3 > 0)
     {
