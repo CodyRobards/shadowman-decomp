@@ -3,7 +3,7 @@ typedef struct {
     s16 unk2C;
 } S80075518;
 
-s32 func_80268AF8(s32);
+s32 get_state_value(s32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_8026467C(void);
 void func_80268E6C(s32, s32);
@@ -18,7 +18,7 @@ extern u8 D_8007DBC1;
 
 void func_802CDB6C(void) {
     if ((D_80044E98 & 0x200) && !(gInputHeld & 0x200)) {
-        if ((s32) ((*(f32 *)0x218818 - ((f32) func_80268AF8(3) * *(f32 *)0x218814)) + *(f32 *)0x21881C) < D_80075518.unk2C) {
+        if ((s32) ((*(f32 *)0x218818 - ((f32) get_state_value(3) * *(f32 *)0x218814)) + *(f32 *)0x21881C) < D_80075518.unk2C) {
             func_8023DF7C(gCamera, &D_80075518, 0xCE, 0xA, 0, 1);
             func_8026467C();
         } else {
@@ -27,7 +27,7 @@ void func_802CDB6C(void) {
     }
     if (gInputHeld & 0x200) {
         func_802CD7F0(1);
-        if (func_80268AF8(4) > 1000) {
+        if (get_state_value(4) > 1000) {
             func_8023DF7C(gCamera, &D_80075518, 0xD1, 0xA, 0x50, 1);
         }
     } else {

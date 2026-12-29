@@ -55,7 +55,7 @@ s32 anglesToMatrix();
 Actor *func_8025BA08();
 s32 func_8025BF10();
 s32 func_8025FEA0();
-s32 func_80268AF8();
+s32 get_state_value();
 s32 func_8026E4CC();
 s32 func_80299D50(s32, Vec3f *, Vec3f *, f32, f32, s32);
 s32 func_8029D29C();
@@ -78,7 +78,7 @@ extern Actor *D_80073328;
 extern f32 D_80073390[][12];
 extern Game *gEffectContactOwner;
 extern s32 gLevelId;
-extern Ent209890 D_209890[];
+extern Ent209890 gLevels[];
 
 void func_80248210(Actor *arg0) {
     Vec3f pos;
@@ -205,14 +205,14 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
             arg0->kind = (Kind *)D_203A10;
             switch ((s16)(obj->m7A - 2)) {
             case 31:
-                if (func_80268AF8(3) > 0) {
-                    if (D_209890[gLevelId].unk8 == 1) {
+                if (get_state_value(3) > 0) {
+                    if (gLevels[gLevelId].unk8 == 1) {
                         func_8029D29C(&pos);
                     }
                 }
                 break;
             case 30:
-                if (D_209890[gLevelId].unk8 == 1) {
+                if (gLevels[gLevelId].unk8 == 1) {
                     func_8029E4BC(&pos, 10.0f);
                 } else {
                     spawned = func_8025BA08(&obj->pos, &obj->rot, 0xF, 0, 0, D_203CA4);

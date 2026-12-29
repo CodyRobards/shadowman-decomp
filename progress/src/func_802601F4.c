@@ -1,4 +1,4 @@
-extern void func_80246F50(s32, s32);
+extern void set_slot_actor(s32, s32);
 typedef struct { s16 id; u8 unk2; u8 flags; u8 pad[0x1C]; } Entry802601F4;
 extern Entry802601F4 D_80030630[];
 extern s8 D_80074C48[];
@@ -10,11 +10,11 @@ s32 func_802601F4(s32 arg0) {
         if (D_80030630[i].id == arg0 && (D_80030630[i].flags & 0x38)) {
             if (D_80030630[i].flags & 0x10) {
                 D_80030630[i].flags &= ~0x10;
-                func_80246F50(-1, 0);
+                set_slot_actor(-1, 0);
             }
             if (D_80030630[i].flags & 0x20) {
                 D_80030630[i].flags &= ~0x20;
-                func_80246F50(-1, 1);
+                set_slot_actor(-1, 1);
             }
             switch (arg0) {
             case 23:

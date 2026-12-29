@@ -1,5 +1,5 @@
-extern void func_80246F50();
-extern void func_802C074C(s32, s32, s32);
+extern void set_slot_actor();
+extern void request_actor_scene(s32, s32, s32);
 extern void func_8026B618(s32, s32);
 extern void func_80268E6C(s32, s32);
 extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
@@ -12,8 +12,8 @@ typedef struct { s32 a; s32 b; } Pair;
 extern u8 gActorSlots[];
 extern s32 D_80030C74;
 extern s32 D_80031114;
-extern Pair D_80044E84;
-extern s16 D_80044E9A;
+extern Pair gQueuedActors;
+extern s16 gQueuedInput;
 extern s32 *D_80052778;
 extern u8 menuCursorCol;
 extern u8 menuCursorRow;
@@ -49,15 +49,15 @@ void func_8025F250(void)
         D_80031114 = menuSelection;
         {
           u8 *p = gActorSlots;
-          D_80044E84.a = *(s32 *)(p + 4);
-          D_80044E84.b = *(s32 *)(p + 0x14);
+          gQueuedActors.a = *(s32 *)(p + 4);
+          gQueuedActors.b = *(s32 *)(p + 0x14);
         }
-        func_80246F50(-1, 1);
-        func_802C074C(-1, 1, 0);
-        func_80246F50(-1, 0);
-        func_802C074C(-1, 0, 0);
-        func_80246F50(0x1D, 1);
-        func_802C074C(0x1D, 1, 0);
+        set_slot_actor(-1, 1);
+        request_actor_scene(-1, 1, 0);
+        set_slot_actor(-1, 0);
+        request_actor_scene(-1, 0, 0);
+        set_slot_actor(0x1D, 1);
+        request_actor_scene(0x1D, 1, 0);
         D_8007DB78[0x23] = 1;
         D_80075F22 = 0;
         func_8026B618(1, 1);
@@ -67,7 +67,7 @@ void func_8025F250(void)
         D_800753E4 = 0;
         D_80030C74 = 1;
         D_8007DB78[0x20] = 1;
-        D_80044E9A = 0;
+        gQueuedInput = 0;
         gInputPressed = 0;
         func_80268E6C(4, -0x7530);
         D_80074C44 = &D_25D6EC;

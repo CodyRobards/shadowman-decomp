@@ -4,7 +4,7 @@ s32 func_8022B090();
 s32 func_8022B588(s32 *);
 s32 func_80233E50(s32 *, f32, f32, f32, f32, f32, f32);
 s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
-s32 func_80246F50();
+s32 set_slot_actor();
 extern s32 D_2D6340;
 extern s32 D_8002C0F0;
 extern u16 D_8002C110;
@@ -13,7 +13,7 @@ extern s8 D_8002C1BC;
 extern s32 D_8002DBD4;
 extern s32 D_8002DBE4;
 extern s32 D_80030C74;
-extern s32 D_80044E84;
+extern s32 gQueuedActors;
 extern s32 D_80044E88;
 extern s32 D_800458F0;
 extern s8 D_80045C48;
@@ -83,13 +83,13 @@ s32 func_802D1990(void) {
     (*(s32 *)((s8 *)&D_8007BF48 + 0xC)) = (s32)(s16)temp_u16;
     (*(s32 *)((s8 *)&D_8007BF48 + 4)) = a2;
     if ((D_8002DBD4 != -1) && (D_8002DBD4 != 0x1D)) {
-        D_80044E84 = D_8002DBD4;
+        gQueuedActors = D_8002DBD4;
     }
     if ((D_8002DBE4 != -1) && (D_8002DBE4 != 0x1D)) {
         D_80044E88 = D_8002DBE4;
     }
-    func_80246F50(-1, 0);
-    func_80246F50(-1, 1);
+    set_slot_actor(-1, 0);
+    set_slot_actor(-1, 1);
     func_8023DF7C(&gCamera, &D_80075518, -1, 0xA, 0, 0);
     func_8023DF7C(&gCamera, &D_80075518, -1, 0xA, 0, 1);
     func_80233E50(&D_8007C140, 0.0f, 0.0f, (f32) D_8002C110, (f32) D_8002C112, (*(f32 *)((s8 *)&D_8002C0F0 + 4)), *(f32 *)0x218A48);

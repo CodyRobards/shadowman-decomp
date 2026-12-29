@@ -21,7 +21,7 @@ extern Obj5290 D_80075518;
 extern Obj5290 gCamera;
 void func_80239A3C(f32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
-void func_802C0C58(s32);
+void restore_slot_actors(s32);
 s32 func_802C54E4(void);
 
 static inline void rotate5290(Vec5290 *v, f32 *m, Vec5290 *dst) {
@@ -41,7 +41,7 @@ void func_802C5290(void) {
         func_80239A3C(gCamera.angle);
         rotate5290(&v, D_8002D390, &gCamera.vel);
         func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
-        func_802C0C58(1);
+        restore_slot_actors(1);
         D_80075518.unk22 = 0x40;
     } else if (func_802C54E4() != 0) {
         v.x = 0.0f;
@@ -50,7 +50,7 @@ void func_802C5290(void) {
         func_80239A3C(gCamera.angle);
         rotate5290(&v, D_8002D390, &gCamera.vel);
         func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x14, 2);
-        func_802C0C58(1);
+        restore_slot_actors(1);
     }
 }
 

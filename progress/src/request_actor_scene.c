@@ -17,7 +17,7 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 
 #define REQUEST(id, channel) func_8023DF7C(&gCamera, &D_80075518, (id), 10, arg2, (channel))
 
-void func_802C074C(s32 arg0, s32 arg1, s32 arg2)
+void request_actor_scene(s32 arg0, s32 arg1, s32 arg2)
 {
     /* The individual case selectors below are provisional until the ROM table is available. */
     switch (arg0) {

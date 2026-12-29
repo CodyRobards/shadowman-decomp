@@ -1,6 +1,6 @@
 void *func_80103878(s32, s32, s32);
 s32 func_80109918(void *, s32, s16);
-s32 func_80268AF8(s32);
+s32 get_state_value(s32);
 s32 func_802A6548(void *, s32);
 s32 func_802A7CD4(void *);
 extern s32 D_800458F0;
@@ -35,7 +35,7 @@ void func_802AAE58(void *arg0) {
         return;
     }
     *(Position *)((u8 *)arg0 + 0x78) = *(Position *)((u8 *)arg0 + 0x54);
-    *(f32 *)((u8 *)arg0 + 0x28) = (f32)(func_80268AF8(4) / 1000);
+    *(f32 *)((u8 *)arg0 + 0x28) = (f32)(get_state_value(4) / 1000);
     func_802A7CD4(arg0);
     temp_fv0 = (*(f32 *)((u8 *)arg0 + 0x30) * *(f32 *)((u8 *)arg0 + 0x28)) + *(f32 *)0x2164E8;
     *(f32 *)((u8 *)arg0 + 0x30) = temp_fv0;

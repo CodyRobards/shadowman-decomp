@@ -1,9 +1,9 @@
 extern void func_80109A1C(s32);
-extern void func_80246F50(s32, s32);
+extern void set_slot_actor(s32, s32);
 extern void func_80268E6C(s32, s32);
 extern void func_8026B618(s32, s32);
 extern void func_802A6548(void *, s32);
-extern void func_802C074C(s32, s32, s32);
+extern void request_actor_scene(s32, s32, s32);
 typedef struct { s32 a; s32 b; } P2;
 extern P2 D_80075508;
 extern P2 D_80036B10;
@@ -13,7 +13,7 @@ typedef struct { s16 a; s16 b; s16 c; s16 d; s16 e; s16 f; } P4;
 extern P4 D_80075F58;
 extern char D_8007558C;
 
-void func_802C0F54(s16 arg0) {
+void unload_second_slot_actor(s16 arg0) {
     if (D_80075508.b != 0) {
         func_80109A1C(D_80075508.b);
         D_80075508.b = 0;
@@ -31,7 +31,7 @@ void func_802C0F54(s16 arg0) {
         D_80075F58.b = arg0;
         D_80075F58.f = *(u16 *)((char *)&gActorSlots + 0x16);
     }
-    func_80246F50(-1, 1);
-    func_802C074C(-1, 1, 0x50);
+    set_slot_actor(-1, 1);
+    request_actor_scene(-1, 1, 0x50);
 }
 

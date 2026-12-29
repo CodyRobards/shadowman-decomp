@@ -67,7 +67,7 @@ void func_80109DB4(s32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
 void func_802A52E4(s32, s32);
-void func_802C0C1C(s32);
+void clear_slot_actors(s32);
 void func_8024CC4C(Object *obj)
 {
   Vec offset;
@@ -157,7 +157,7 @@ void func_8024CC4C(Object *obj)
     {
       return;
     }
-    func_802C0C1C(1);
+    clear_slot_actors(1);
     func_802A52E4(1, 9);
     func_802A52E4(1, 0xD);
     intDiff = (s32) (cam->yaw - actor->yaw);

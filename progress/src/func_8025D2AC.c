@@ -22,7 +22,7 @@ void func_8029FC10();
 void func_802A6334();
 void func_802B7760();
 void func_802D65E8();
-extern Entry D_209890[];
+extern Entry gLevels[];
 extern s32 D_8002C0F0;
 extern s16 D_8002C110;
 extern s16 D_8002C112;
@@ -75,7 +75,7 @@ void func_8025D2AC(void) {
     func_8022DEB0();
     func_80242E68();
     if (D_8007DB78.unk6 == 0 && D_800458F0 == 0) {
-        func_80268F50(D_209890[gLevelId].unk8);
+        func_80268F50(gLevels[gLevelId].unk8);
     }
     func_8025D540();
 }

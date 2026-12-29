@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C0C58(M2C_UNK);                     /* extern */
+M2C_UNK restore_slot_actors(M2C_UNK);                     /* extern */
 M2C_UNK func_802C8D44();                            /* extern */
 M2C_UNK func_802C8D78();                            /* extern */
 extern s32 D_80030C74;
@@ -24,6 +24,6 @@ void func_802BA5E4(void) {
     D_80030E34 = D_80030E3C;
     func_802C8D44();
     func_802C8D78();
-    func_802C0C58(1);
+    restore_slot_actors(1);
 }
 

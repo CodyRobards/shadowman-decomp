@@ -46,7 +46,7 @@ extern void func_8023E724(void *, s32, void *, void *);
 extern f32 func_802401D0(void *, void *, f32);
 extern void func_802645F0(s32, void *, void *);
 extern void func_80265E80(f32 *, s32);
-extern s32 func_80268AF8(s32);
+extern s32 get_state_value(s32);
 extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
 extern s32 func_802A5EC4(Vec662B4 *, Vec662B4 *, void *, s32, s32, s32);
@@ -180,7 +180,7 @@ void func_802662B4(s32 arg0)
     func_8026B718(arg0, -1);
     func_8022B114(3, 2.0f, 1.0f, 0.0f);
   }
-  if ((func_80268AF8(7) == 0) && (func_80108B30() == 0))
+  if ((get_state_value(7) == 0) && (func_80108B30() == 0))
   {
     func_80109DB4(1);
   }

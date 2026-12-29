@@ -9,7 +9,7 @@ extern Camera gCamera;
 extern Actor *D_8005E9EC;
 extern Vec3 D_800752D8;
 extern s32 D_8002D2B4;
-extern const Level D_209890[];
+extern const Level gLevels[];
 extern s32 gLevelId;
 extern Vec3 D_80074F70;
 extern s32 D_800305F8;
@@ -38,7 +38,7 @@ void func_80277800(s32 arg0) {
     gCamera.vel.y = 0.0f;
     gCamera.vel.z = 0.0f;
     gCamera.unk68 = 0;
-    if (D_209890[gLevelId].unk8 == 1) {
+    if (gLevels[gLevelId].unk8 == 1) {
         func_8023DF7C(&gCamera, D_80075518, 0, 10, 0, 2);
     }
     D_800312C0 = 100;

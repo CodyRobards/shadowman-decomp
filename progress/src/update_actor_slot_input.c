@@ -15,32 +15,32 @@ typedef struct { s32 first, second; } ActivePair;
 typedef struct { s16 first, second, request; } RequestPair;
 
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
-void func_80246F50(s32, s32);
-s32 func_8025FE34(s32);
-s32 func_80268AF8(s32);
-void func_802C074C(s32, s32, s32);
-void func_802C0C1C(s32);
-void func_802C0C58(s32);
-void func_802C0C90(s32, s32);
-void func_802C0D88(s32, s32);
-void func_802C0E80(s32);
-void func_802C0F54(s32);
+void set_slot_actor(s32, s32);
+s32 entity_is_available(s32);
+s32 get_state_value(s32);
+void request_actor_scene(s32, s32, s32);
+void clear_slot_actors(s32);
+void restore_slot_actors(s32);
+void restore_second_slot_actor(s32, s32);
+void restore_first_slot_actor(s32, s32);
+void unload_first_slot_actor(s32);
+void unload_second_slot_actor(s32);
 s32 func_802C13A8(void);
 void load_first_slot_actor(s32);
 void load_second_slot_actor(s32);
 void start_slot_sound(s32);
 void stop_slot_sound(s32);
 
-extern const StageEntry D_209890[];
+extern const StageEntry gLevels[];
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern PendingPair gActorSlots;
 extern s32 D_8002DBE4;
 extern s32 D_8002DBE8;
 extern s32 D_80030E34;
-extern ActivePair D_80044E84;
+extern ActivePair gQueuedActors;
 extern s32 D_80044E88;
-extern s16 D_80044E9A;
+extern s16 gQueuedInput;
 extern s32 D_800458F0;
 extern s32 gLevelId;
 extern RequestPair D_80075518;
@@ -54,11 +54,11 @@ void update_actor_slot_input(void) {
     const StageEntry *stages;
     RequestPair *requests;
     
-    stages = D_209890;
+    stages = gLevels;
     index = gLevelId;
 
-    { if (D_209890[index].mode == 1 && func_80268AF8(3)) {
-        if (!func_80268AF8(4)) {
+    { if (gLevels[index].mode == 1 && get_state_value(3)) {
+        if (!get_state_value(4)) {
             stop_slot_sound(0);
             stop_slot_sound(1);
         }
@@ -81,23 +81,23 @@ void update_actor_slot_input(void) {
         pending = &gActorSlots;
         if (pending->first != 0x1D && pending->second != 0x1D) {
             if (pending->first == -1 && pending->second == pending->first) {
-                if (D_80044E84.first != pending->second) {
-                    if (pending->firstBusy == 0 && func_8025FE34(D_80044E84.first)) {
-                        func_80246F50(D_80044E84.first, 0);
-                        func_802C074C(D_80044E84.first, 0, 0x14);
+                if (gQueuedActors.first != pending->second) {
+                    if (pending->firstBusy == 0 && entity_is_available(gQueuedActors.first)) {
+                        set_slot_actor(gQueuedActors.first, 0);
+                        request_actor_scene(gQueuedActors.first, 0, 0x14);
                     }
-                    D_80044E84.first = -1;
+                    gQueuedActors.first = -1;
                 }
-                if (D_80044E84.second != -1) {
-                    if (D_8002DBE8 == 0 && func_8025FE34(D_80044E84.second)) {
-                        func_80246F50(D_80044E84.second, 1);
-                        func_802C074C(D_80044E84.second, 1, 0x14);
+                if (gQueuedActors.second != -1) {
+                    if (D_8002DBE8 == 0 && entity_is_available(gQueuedActors.second)) {
+                        set_slot_actor(gQueuedActors.second, 1);
+                        request_actor_scene(gQueuedActors.second, 1, 0x14);
                     }
                     D_80044E88 = -1;
                 }
             } else {
-                D_80044E84.second = -1;
-                D_80044E84.first = -1;
+                gQueuedActors.second = -1;
+                gQueuedActors.first = -1;
             }
         }
     }
@@ -137,28 +137,28 @@ void update_actor_slot_input(void) {
         }
     }
 check_pending:
-    if (!((D_80044E9A | gInputPressed) & 0x700) || !func_802C13A8()) {
+    if (!((gQueuedInput | gInputPressed) & 0x700) || !func_802C13A8()) {
         return;
     }
-    if ((u16)D_80044E9A & 0x400) {
+    if ((u16)gQueuedInput & 0x400) {
         PendingPair *pending;
         pending = &gActorSlots;
         if (pending->first != -1 || (stageIdx = pending->second) != pending->first) {
-            func_802C0C1C(0);
+            clear_slot_actors(0);
         } else {
-            func_802C0C58(0);
+            restore_slot_actors(0);
             if (pending->first == stageIdx && pending->second == pending->first) {
-                func_802C0C90(1, 0);
+                restore_second_slot_actor(1, 0);
             }
         }
     }
     if (gInputPressed & 0x200) {
         if (D_8002DBE4 != -1) {
             if (gInputHeld & 0x800) {
-                func_802C0F54(0);
+                unload_second_slot_actor(0);
             }
         } else {
-            func_802C0C90(1, 0);
+            restore_second_slot_actor(1, 0);
             if (!(gInputHeld & 0x800)) {
                 D_8007BD90 = 1;
             }
@@ -167,10 +167,10 @@ check_pending:
     if (gInputPressed & 0x100) {
         if (gActorSlots.first != -1) {
             if (gInputHeld & 0x800) {
-                func_802C0E80(0);
+                unload_first_slot_actor(0);
             }
         } else {
-            func_802C0D88(1, 0);
+            restore_first_slot_actor(1, 0);
             if (!(gInputHeld & 0x800)) {
                 D_8007BD90 = 1;
             }

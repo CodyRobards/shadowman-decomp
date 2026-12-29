@@ -79,7 +79,7 @@ extern M2C_UNK D_8003A4F4;
 extern s32 D_80044E8C;
 extern f32 D_80044E94;
 extern u16 D_80044E98;
-extern u16 D_80044E9A;
+extern u16 gQueuedInput;
 extern M2C_UNK D_80044EB0;
 extern M2C_UNK D_800453D8;
 extern M2C_UNK D_80045438;
@@ -389,7 +389,7 @@ void func_802BE3D8(void) {
             func_802BDD60();
             if (D_80045440 != *(f32 *)0x218180) {
                 D_80044E98 = 0;
-                D_80044E9A = 0;
+                gQueuedInput = 0;
                 gInputHeld = 0;
                 gInputPressed = 0;
             }
@@ -562,7 +562,7 @@ block_19:
             func_802683B0();
             D_8007BDD4 = 0;
             D_80044E98 = D_8002D422;
-            D_80044E9A = D_8002D426;
+            gQueuedInput = D_8002D426;
         }
         if (D_80074BF4 & 2) {
             func_802D0B28(D_8005EA14, gCamera.slot, 0);

@@ -12,13 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80268E6C(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_802C0E80(s32);                         /* extern */
-M2C_UNK func_802C0F54(s32);                         /* extern */
+M2C_UNK restore_second_slot_actor(M2C_UNK, s32);                /* extern */
+M2C_UNK restore_first_slot_actor(M2C_UNK, s32);                /* extern */
 
-void func_802C0C1C(s32 arg0) {
-    func_80268E6C(4, -0x2774);
-    func_802C0E80(arg0);
-    func_802C0F54(arg0);
+void restore_slot_actors(s32 arg0) {
+    restore_second_slot_actor(0, arg0);
+    restore_first_slot_actor(0, arg0);
 }
 

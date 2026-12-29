@@ -31,15 +31,15 @@ extern s32 D_8002DBD4;
 extern s32 D_8002DBE4;
 extern s32 D_80074C3C;
 extern Unk75F58 D_80075F58;
-extern Level D_209890[];
+extern Level gLevels[];
 extern s32 gLevelId;
-extern s16 D_80044E9A;
+extern s16 gQueuedInput;
 extern s32 gInputPressed;
 extern Unk2DBD0 gActorSlots[];
 void func_802255C0(void);
 void func_80268E6C(s32, s32);
-void func_80246F50(s32, s32);
-void func_802C074C(s32, s32, s32);
+void set_slot_actor(s32, s32);
+void request_actor_scene(s32, s32, s32);
 void func_8025E928(void)
 {
     s32 *__base_D_80074C3C;
@@ -53,33 +53,33 @@ void func_8025E928(void)
   {
     if (D_80074C3A[0] == (-1))
     {
-      func_80246F50(-1, 0);
-      func_802C074C(-1, 0, 0);
+      set_slot_actor(-1, 0);
+      request_actor_scene(-1, 0, 0);
     }
     else
     {
-      func_80246F50(D_80030630[D_80074C3A[0]].unk0, 0);
-      func_802C074C(D_80030630[D_80074C3A[0]].unk0, 0, 0);
+      set_slot_actor(D_80030630[D_80074C3A[0]].unk0, 0);
+      request_actor_scene(D_80030630[D_80074C3A[0]].unk0, 0, 0);
     }
   }
   if (D_80030630[D_80074C3A[1]].unk0 != D_8002DBE4)
   {
     if (D_80074C3A[1] == (-1))
     {
-      func_80246F50(-1, 1);
-      func_802C074C(-1, 1, 0);
+      set_slot_actor(-1, 1);
+      request_actor_scene(-1, 1, 0);
     }
     else
     {
-      func_80246F50(D_80030630[D_80074C3A[1]].unk0, 1);
-      func_802C074C(D_80030630[D_80074C3A[1]].unk0, 1, 0);
+      set_slot_actor(D_80030630[D_80074C3A[1]].unk0, 1);
+      request_actor_scene(D_80030630[D_80074C3A[1]].unk0, 1, 0);
     }
   }
   __base_D_80074C3C = &D_80074C3C;
   do { Unk75F58 *reset;
   (*__base_D_80074C3C) = -1;
   reset = &D_80075F58;
-  __base_D_209890 = D_209890;
+  __base_D_209890 = gLevels;
   mode = (__base_D_209890 + gLevelId)->unk8;
   reset->unk8 = -1;
   reset->unkA = -1;
@@ -105,7 +105,7 @@ void func_8025E928(void)
       (*__base_D_80074C3C) = 0x19;
     }
   } } while (0);
-  (*(u16 *)&D_80044E9A) = 0;
+  (*(u16 *)&gQueuedInput) = 0;
   gInputPressed = 0;
   gActorSlots[0].unkC = 0;
   gActorSlots[1].unkC = 0;

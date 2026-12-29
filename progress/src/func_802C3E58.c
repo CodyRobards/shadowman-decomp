@@ -13,7 +13,7 @@ typedef struct {
 void func_8023DF7C(Obj_C3E58 *, void *, s32, s32, s32, s32);
 void func_802A52E4(s32, s32);
 f32 func_802BAAF8(V3_C3E58 *, V3_C3E58 *, f32);
-void func_802C0C1C(s32);
+void clear_slot_actors(s32);
 s32 func_802C3E08(void);
 f32 func_802C880C(void *);
 extern V3_C3E58 D_218414;
@@ -76,7 +76,7 @@ void func_802C3E58(void) {
             }
             if (d < *(f32 *)0x21842C) {
                 v = D_218414;
-                func_802C0C1C(1);
+                clear_slot_actors(1);
                 obj->unk_1C = h;
                 func_8023DF7C(obj, D_80075518, 0x8E, 0xA, 0x1E, 2);
                 obj->unk_10 = old;

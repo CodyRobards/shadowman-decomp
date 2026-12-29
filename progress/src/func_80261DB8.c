@@ -13,7 +13,7 @@ void func_802D0B28(s32, s32, s32);
 void func_802D20C0(s32, Obj61DB8 *);
 extern Info61DB8 D_203A10[];
 extern Info61DB8 D_203A3C[];
-extern Row61DB8 D_209890[];
+extern Row61DB8 gLevels[];
 extern char D_20DC7C[];
 extern char D_20DC88[];
 extern void *D_8005E9EC;
@@ -81,7 +81,7 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
         obj2 = 0;
         if (arg1 == 0x25) {
             obj2 = spawn61DB8(arg0, pos, vel, 0x25);
-        } else if (arg1 == 0x1F7 && D_209890[gLevelId].unk8 == 1) {
+        } else if (arg1 == 0x1F7 && gLevels[gLevelId].unk8 == 1) {
             obj2 = spawn61DB8(arg0, pos, vel, 0x1F7);
         }
         if (obj2 != 0) {

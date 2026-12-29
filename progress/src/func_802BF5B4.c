@@ -22,7 +22,7 @@ void func_8023981C(void *);
 void func_802398C8(void *, void *, void *);
 volatile unsigned int func_8023AFD0(void *arg0);
 void func_8023B094(void *);
-s32 func_80268AF8(s32);
+s32 get_state_value(s32);
 
 void func_802BF5B4(A_802BF5B4 *arg0) {
     u8 sp10[0x130];
@@ -52,7 +52,7 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
             loadedObject = obj->unk80;
             func_802244AC(obj, 1);
             func_8023981C(gView + 0x3C);
-            n = func_80268AF8(3) / 1000;
+            n = get_state_value(3) / 1000;
             if (n != D_8007BE14) {
                 obj->unk80 = func_8022C730(D_80045624[n], obj->unk80, 0);
                 D_8007BE14 = n;

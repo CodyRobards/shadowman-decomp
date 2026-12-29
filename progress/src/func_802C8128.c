@@ -29,7 +29,7 @@ typedef struct {
     s32 second;
 } AnimInput8128;
 
-extern AnimRow8128 D_209890[];
+extern AnimRow8128 gLevels[];
 extern s32 gInputHeld, gInputPressed, D_800458AC, gLevelId;
 extern AnimInput8128 gActorSlots;
 extern AnimState8128 D_80075518, gCamera;
@@ -92,7 +92,7 @@ void func_802C8128(void) {
         func_8023DF7C(&gCamera, &D_80075518, 0xBD, 10, 0, 2);
     }
     if (D_80075518.anim == 0x1B && (gInputHeld & 1) && D_80075518.frame >= 0xAB && func_802C7FF4()) {
-        if (D_209890[gLevelId].field08 == 0) {
+        if (gLevels[gLevelId].field08 == 0) {
             func_8023DF7C(&gCamera, &D_80075518, 0x20, 0x6E, 40, 2);
         } else {
             func_8023DF7C(&gCamera, &D_80075518, 0x1F, 0x6E, 40, 2);
@@ -112,7 +112,7 @@ void func_802C8128(void) {
             func_8023DF7C(&gCamera, &D_80075518, 0x47, 10, 40, 2);
         } else if (D_80075518.anim == 0x42) {
             func_8023DF7C(&gCamera, &D_80075518, 0x48, 10, 40, 2);
-        } else if (D_209890[gLevelId].field08 == 0) {
+        } else if (gLevels[gLevelId].field08 == 0) {
             func_8023DF7C(&gCamera, &D_80075518, 0x20, 10, 40, 2);
         } else {
             func_8023DF7C(&gCamera, &D_80075518, 0x1F, 10, 40, 2);

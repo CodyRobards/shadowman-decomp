@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8023DF7C();
 s32 func_8026B618();
 s32 func_802CE040();
-extern char D_209890[];
+extern char gLevels[];
 extern s32 gLevelId;
 extern char D_80075518[];
 extern char gCamera[];
@@ -26,7 +26,7 @@ void func_802CDFC4(void) {
     if (D_8007BD90 != 0) {
         D_8007BD90 = 0;
         func_8026B618(1, 0);
-        __base_D_209890 = D_209890;
+        __base_D_209890 = gLevels;
         if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
             func_8023DF7C(gCamera, D_80075518, 0xCB, 0xA, 0x28, 1);
         } else {

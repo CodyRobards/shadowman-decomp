@@ -25,15 +25,15 @@ s32 playSound();
 s32 func_8023B094();
 s32 func_8023CEE0();
 s32 func_8023DF7C();
-s32 func_80246F50();
+s32 set_slot_actor();
 s32 *func_8025BA08();
 s32 func_80262ED8();
-s32 func_80268AF8();
+s32 get_state_value();
 s32 func_80268E6C();
 s32 func_8026E26C();
 s32 func_8026E2F4();
 s32 func_802A2C1C();
-s32 func_802C0C1C();
+s32 clear_slot_actors();
 extern u8 D_203AEC[];
 extern s32 gInputPressed;
 extern s32 D_80030C74;
@@ -107,7 +107,7 @@ void func_8024C060(Arg *arg0)
         return;
     }
     if ((gInputPressed & 0x400) && (D_8007DB9B == 0)) {
-        if (func_80268AF8(0) == 0x2710) {
+        if (get_state_value(0) == 0x2710) {
             return;
         }
         temp_a0 = (u16)s1->unk7A;
@@ -117,7 +117,7 @@ void func_8024C060(Arg *arg0)
         if (temp_f20 < K_202ECC) {
             if (func_8026E2F4((s16)temp_a0 + 0x22) != 0) {
                 func_80108AAC(0x55, 0x3F, 0x7FFF);
-            } else if (func_80268AF8(8) >= 0x64) {
+            } else if (get_state_value(8) >= 0x64) {
                 sp38[0] = 0.0f;
                 sp38[1] = 0.0f;
                 sp38[2] = K_202ED0;
@@ -126,7 +126,7 @@ void func_8024C060(Arg *arg0)
                 func_80268E6C(0, 0x3E8);
                 func_80268E6C(1, 0x2710);
                 func_802A2C1C(&s1->unk24);
-                func_802C0C1C(1);
+                clear_slot_actors(1);
                 func_80108AAC(0x54, 0x3F, 0x7FFF);
                 playSound(0x17A, &s2->unk24, 0);
                 D_80030C74 = 1;
@@ -145,7 +145,7 @@ void func_8024C060(Arg *arg0)
                 func_8023CEE0(&gCamera, &D_80075518);
                 func_80262ED8();
                 func_8023DF7C(&gCamera, &D_80075518, 0x7E, 0xA, 0x28, 2);
-                func_80246F50(5, 0);
+                set_slot_actor(5, 0);
             } else {
                 func_80108AAC(0x53, 0x3F, 0x7FFF);
             }

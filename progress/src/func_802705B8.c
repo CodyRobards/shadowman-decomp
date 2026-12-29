@@ -38,7 +38,7 @@ extern s32 *D_8003694C;
 extern s32 D_800311FC;
 extern s32 gLevelId;
 extern KindInfo gWeaponInfo[];
-extern WeaponInfo D_209890[];
+extern WeaponInfo gLevels[];
 extern s16 D_8007B0A2;
 extern f32 D_8007B0A4;
 extern f32 D_8007B00C;
@@ -184,7 +184,7 @@ void func_802705B8(s32 arg0) {
         func_802776D8(5);
         return;
     }
-    if (D_209890[gLevelId].unk18 == 0) {
+    if (gLevels[gLevelId].unk18 == 0) {
         if (D_8007B0A4 > 0.0f) {
             gActor->unk44 &= ~0x40000000;
             func_80273FB8();

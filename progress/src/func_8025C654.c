@@ -6,7 +6,7 @@ extern void func_8026E334(void);
 extern void func_8026E43C(s32);
 extern void func_8025FFF4(void);
 extern s32 D_800305B8;
-extern s32 D_80044E84;
+extern s32 gQueuedActors;
 extern s32 D_80045BBC;
 extern s32 D_80045C38;
 extern s8 D_80075F20;
@@ -27,8 +27,8 @@ void func_8025C654(void) {
         func_8026E334();
         D_8007DB78[0x8C] = 2;
         D_8007DB78[1] = 0;
-        D_80044E84 = -1;
-        *(s32 *)((u8 *)&D_80044E84 + 4) = -1;
+        gQueuedActors = -1;
+        *(s32 *)((u8 *)&gQueuedActors + 4) = -1;
         D_8007DB78[0] = D_80075F20;
         break;
     case 1:

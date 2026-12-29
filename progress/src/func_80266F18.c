@@ -51,7 +51,7 @@ extern f32 D_80045418;
 extern MotionAccumulator D_80030E40;
 extern MotionVec D_8007BE08, D_8007BE68, D_8007BEB8;
 extern MotionOutput D_800453D8;
-extern const MotionMap D_209890[];
+extern const MotionMap gLevels[];
 
 f32 func_8011BA50(f32, f32);
 void func_8023A0DC(f32, f32, f32, MotionVec *, f32 *);
@@ -137,7 +137,7 @@ void func_80266F18(MotionObject *obj) {
         y += D_80074BC0 * v.y;
         z += D_80074BC0 * v.z;
     }
-    if (gLevelId != 12 && D_209890[gLevelId].enabled == 1) {
+    if (gLevelId != 12 && gLevels[gLevelId].enabled == 1) {
         if (y < -30.0f) {
             y = -30.0f;
         }

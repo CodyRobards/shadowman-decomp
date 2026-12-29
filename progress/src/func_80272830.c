@@ -95,7 +95,7 @@ void func_8023DCBC(void *);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_8023E7C4(void *, void *);
 s32 *func_80261418(void);
-u32 func_80268AF8(s32);
+u32 get_state_value(s32);
 void func_8026E0BC(void *, s16, void *, s16, void *);
 s32 func_8026E230(s32);
 s32 func_8026E2F4(s32);
@@ -158,7 +158,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     mask = (flags | arg5) >> 20;
     mask &= 0x7FF;
     if (mask != 0) {
-        n = func_80268AF8(3) / 100;
+        n = get_state_value(3) / 100;
         if (!(mask & (1 << (n / 10))) && !(D_8002C0F0 & 0x1000)) {
             return NULL;
         }

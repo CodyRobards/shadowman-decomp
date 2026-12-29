@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8010B764();
 s32 func_8010B900();
 s32 func_8026F6BC();
-extern char D_209890[];
+extern char gLevels[];
 extern char gWeaponInfo[];
 extern char D_800273F8[];
 extern char D_80027400[];
@@ -34,7 +34,7 @@ void func_8010B800(void *arg0) {
 
     temp_a2 = M2C_FIELD(arg0, u16 *, 0x50);
     if (!(temp_a2 & 2) && (M2C_FIELD(arg0, u16 *, 0x54) != 0)) {
-        char *base = D_209890;
+        char *base = gLevels;
         if (((S_209890 *)(base + gLevelId * 0x34))->val == 1) {
             __base_D_212078 = gWeaponInfo;
             temp_v0 = M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), u16 *, 6);

@@ -70,7 +70,7 @@ void func_80287484(void);
 void func_802D2180(Obj *);
 void func_802D2B40(s32);
 
-extern Row209890 D_209890[];
+extern Row209890 gLevels[];
 extern u8 D_80034754[], D_800347C0[], D_80034858[], D_800349C4[], D_80034A14[], D_80034B38[], D_80034B4C[];
 extern s32 D_800458F0;
 extern u8 D_8004EC85;
@@ -131,7 +131,7 @@ void func_802869E0(void)
         D_8007B1E0->field28 = func_8010C8C8(&gBody->pos, 2000.0f);
         D_8007B1E0->field170++;
     }
-    if ((gActor->mode != 0xD && gActor->mode != 0xE) || D_209890[gLevelId].field8 == 1) {
+    if ((gActor->mode != 0xD && gActor->mode != 0xE) || gLevels[gLevelId].field8 == 1) {
         apply_actor_damage();
     }
     if (func_8026F8FC() == 0) {
@@ -198,7 +198,7 @@ void func_802869E0(void)
         }
         /* fall through */
     case 14:
-        if (D_209890[gLevelId].field8 == 1) {
+        if (gLevels[gLevelId].field8 == 1) {
             gActor->field5A = 1;
             gActor->flags &= ~0x2000;
         }

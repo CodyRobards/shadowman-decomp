@@ -69,7 +69,7 @@ void func_8023E724();
 f32 randomScaled(f32);
 void func_80299D50(s32, void *, void *, f32, f32, s32);
 void func_8029FB2C(void *, f32, f32, s32, s32, s32);
-s32 func_80268AF8();
+s32 get_state_value();
 void func_8026D250();
 s32 func_80268E6C();
 s32 func_80109918();
@@ -93,8 +93,8 @@ void func_8029FD28();
 s32 func_8022DEA0();
 void func_802601CC();
 void func_8023DF7C();
-void func_80246F50();
-void func_802C074C();
+void set_slot_actor();
+void request_actor_scene();
 
 #define F32(a) (*(f32 *)(a))
 #define TOU32(expr, addr) ({ f32 t_ = (expr); u32 w_; if (!(F32(addr) <= t_)) { w_ = (s32)t_; } else { w_ = (s32)(t_ - F32(addr)); w_ |= 0x80000000; } w_; })
@@ -162,7 +162,7 @@ void func_8026BA68(s32 arg0) {
         func_8029FB2C(&v58, 2.0f, 300.0f, 0xFF, 0xFF, 0xFF);
         break;
     case 18:
-        if (func_80268AF8(5) == 0) {
+        if (get_state_value(5) == 0) {
             break;
         }
         if (D_8007DB78.unk48[arg0] == 1) {
@@ -364,8 +364,8 @@ void func_8026BA68(s32 arg0) {
                     D_8007DB78.unk23 = 0;
                     D_8007DB78.unk20 = 0;
                     func_8023DF7C(gCamera, D_80075518, 1, 0xA, 0, 2);
-                    func_80246F50(-1, 1);
-                    func_802C074C(-1, 1, 0);
+                    set_slot_actor(-1, 1);
+                    request_actor_scene(-1, 1, 0);
                     D_80031211 = 0;
                     D_80030C74 = 5;
                 } else {

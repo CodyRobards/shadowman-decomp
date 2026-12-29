@@ -1,7 +1,7 @@
 extern u8 D_80030630[];
 extern u8 D_00209890[];
 extern s32 gLevelId;
-void func_802C0C1C(s32 arg0);
+void clear_slot_actors(s32 arg0);
 
 f32 func_80246928(f32 arg0)
 {
@@ -31,7 +31,7 @@ f32 func_80246928(f32 arg0)
     temp = __base_D_00209890 + (idx * 0x34);
     if ((*((s16 *) (temp + 8))) == 1)
     {
-      func_802C0C1C(0);
+      clear_slot_actors(0);
     }
     D_80030630[0x1A3] &= 0xFD;
     D_80030630[0x263] &= 0xFD;

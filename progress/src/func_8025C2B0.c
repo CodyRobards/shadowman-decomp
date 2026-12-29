@@ -6,7 +6,7 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
 void func_80268E6C(s32, s32);
 void func_802D0B28(s32, s32, s32);
-extern u8 D_209890[];
+extern u8 gLevels[];
 extern s32 D_8002D2B4;
 extern s32 D_800305F8;
 extern s32 D_8005276C;
@@ -36,7 +36,7 @@ void func_8025C2B0(void) {
     }
     {
         s32 a0 = D_8005EA14;
-        e_1 = D_209890;
+        e_1 = gLevels;
         e_2 = e_1 + gLevelId * 0x34;
         func_802D0B28(a0, *(s32 *)(e_2 + 4), 1);
     }

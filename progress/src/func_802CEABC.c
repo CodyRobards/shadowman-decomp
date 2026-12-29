@@ -16,7 +16,7 @@ s32 func_80108B30();                                /* extern */
 M2C_UNK func_80109DB4(M2C_UNK);                     /* extern */
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-s32 func_80268AF8(M2C_UNK);                         /* extern */
+s32 get_state_value(M2C_UNK);                         /* extern */
 M2C_UNK func_802A3588(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern s32 gInputHeld;
 extern u8 D_80030E59;
@@ -30,14 +30,14 @@ extern u8 D_8007DB81;
 void func_802CEABC(void) {
     char sp18[0x10];
 
-    if (!(gInputHeld & 0x200) || ((func_80268AF8(9) == 0) && (D_8007552C >= 0x29) && (D_8007DB81 == 0))) {
+    if (!(gInputHeld & 0x200) || ((get_state_value(9) == 0) && (D_8007552C >= 0x29) && (D_8007DB81 == 0))) {
         setMem(sp18, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E59 != 0)) {
             D_80030E59 = 0;
             func_802A3588(sp18, &D_80030ECC, 0xD);
         }
         func_8023DF7C(&gCamera, &D_80075518, 0xF9, 0xA, 0x46, 1);
-        if ((func_80268AF8(9) == 0) && (func_80108B30() == 0)) {
+        if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {
             func_80109DB4(1);
         }
     }

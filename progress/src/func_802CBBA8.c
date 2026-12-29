@@ -2,8 +2,8 @@
 s32 playSound();
 s32 func_8023DF7C();
 s32 func_80268390();
-s32 func_80268AF8();
-extern char D_209890[];
+s32 get_state_value();
+extern char gLevels[];
 extern s32 gInputHeld;
 extern s32 gLevelId;
 extern char D_80075518[];
@@ -20,12 +20,12 @@ void func_802CBBA8(void) {
 
     if (V < *(f32 *)0x2186CC) {
         var_v0 = D_8007BDA8 + 4;
-        __base_D_209890 = D_209890;
+        __base_D_209890 = gLevels;
         if ((*(s16 *)((s8 *)((gLevelId * 0x34) + __base_D_209890) + 8)) == 0) {
             func_80268390((s32) (fabsf(V + *(f32 *)0x2186D0) * *(f32 *)0x2186D4));
             playSound(0x112, D_8007558C, 0);
             playSound(-1, D_8007558C, 0);
-            if (func_80268AF8(1) <= 0) {
+            if (get_state_value(1) <= 0) {
                 var_a2 = 0x4E;
                 func_8023DF7C(D_8007558C - 0x24, D_80075518, var_a2, 0xA, 0, 2);
             } else {

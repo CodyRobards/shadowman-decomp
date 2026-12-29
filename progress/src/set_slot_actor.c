@@ -10,7 +10,7 @@ inline static char *inline_fn(s32 arg0, int arg1, char *arg2)
   return (arg0 * arg1) + arg2;
 }
 
-void func_80246F50(s32 arg0, s32 arg1)
+void set_slot_actor(s32 arg0, s32 arg1)
 {
   char *__base_D_8007DB78;
   u16 *temp_s0_2;

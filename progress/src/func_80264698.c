@@ -27,7 +27,7 @@ extern CameraInfo gCamera;
 extern u8 D_8007558C[];
 extern u8 D_2177EC[];
 extern u8 D_21782C[];
-extern WeaponInfo D_209890[];
+extern WeaponInfo gLevels[];
 extern f32 D_8007559C[3][3];
 extern s8 *setMem(s8 *, s8, s32);
 extern void func_8023B714(Vec3f *, Mtx43 *, Vec3f *);
@@ -111,7 +111,7 @@ void func_80264698(s32 mode)
         transform_direction(&direction, &localDirection, rot);
     }
     D_8007BD90 = 0;
-    if (D_209890[gLevelId].kind == 1) {
+    if (gLevels[gLevelId].kind == 1) {
         func_8026B618(mode, 2);
         func_8026B718(mode, 0);
         if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20)) {

@@ -69,14 +69,14 @@ void func_8023A0DC(f32, f32, f32, EventVec *, f32 (*)[3]);
 void func_8023DF7C(EventActor *, EventActor *, s32, s32, s32, s32);
 s32 func_80245684(EventState *);
 void func_8025D960(EventVec *);
-s32 func_80268AF8(s32);
+s32 get_state_value(s32);
 void func_80268E6C(s32, s32);
 void func_8026E26C(s32);
 s32 func_8026E2F4(s32);
 void func_8026E4CC(EventActor *, s32);
 void func_80293208(EventState *);
 void *func_8029ACC8(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
-void func_802C0C1C(s32);
+void clear_slot_actors(s32);
 
 s32 func_8024423C(EventState *event)
 {
@@ -107,7 +107,7 @@ s32 func_8024423C(EventState *event)
             func_80293208(event);
             D_8002D488 = 1;
             func_80268E6C(4, -10100);
-            func_802C0C1C(1);
+            clear_slot_actors(1);
             func_8023DF7C(&gCamera, &D_80075518, 0x76, 10, 70, 2);
             timing->span = 3;
             event->ticks = 120;
@@ -144,13 +144,13 @@ s32 func_8024423C(EventState *event)
             }
             if (control->channel == 0) {
                 s32 value;
-                if (func_80268AF8(4) < event->limit) {
-                    value = func_80268AF8(4);
-                    if (value < func_80268AF8(3)) {
+                if (get_state_value(4) < event->limit) {
+                    value = get_state_value(4);
+                    if (value < get_state_value(3)) {
                         goto slow;
                     }
                 }
-                if (func_80268AF8(3) >= event->limit) {
+                if (get_state_value(3) >= event->limit) {
                     EventVec position;
                     EventVec direction;
                     EventVec particle;

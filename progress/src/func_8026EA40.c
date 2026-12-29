@@ -10,7 +10,7 @@ extern s8 D_80075F21;
 extern s8 D_80075F20[];
 extern s32 D_8005276C;
 extern s32 D_8005EA14;
-extern T8026EA40 D_209890[];
+extern T8026EA40 gLevels[];
 extern O8026EA40 gCamera;
 extern U8026EA40 D_8005EA0C;
 extern P8026EA40 *D_8005E9F0;
@@ -49,7 +49,7 @@ void func_8026EA40(void) {
         waitPiDmaDone();
         func_80107D8C(0x28, -1, 1, 0x7F);
         D_8005276C = 1;
-        func_802D0B28(D_8005EA14, D_209890[gLevelId].unk4, 1);
+        func_802D0B28(D_8005EA14, gLevels[gLevelId].unk4, 1);
         {
             s32 value;
             gCamera.unk71 = D_8005EA0C.b[3];

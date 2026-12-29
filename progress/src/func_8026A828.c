@@ -64,7 +64,7 @@ struct SpawnObject
 extern s32 D_8005EA0C;
 extern const SpawnResources D_200468[];
 extern const SpawnDefinition D_203A10[];
-extern const SpawnMode D_209890[];
+extern const SpawnMode gLevels[];
 extern char D_25B6C0[];
 extern s32 loadedObject;
 extern s32 D_8002C684[];
@@ -123,7 +123,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         D_8007DB78.active[slot] = 1;
         D_8007DB78.unk48[slot] = 0;
         D_8007DB78.unk4A[slot] = -1;
-        if (D_209890[gLevelId].mode == 1) {
+        if (gLevels[gLevelId].mode == 1) {
             D_8007DB78.mode[slot] = 1;
         } else {
             D_8007DB78.mode[slot] = 0;

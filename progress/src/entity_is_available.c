@@ -3,7 +3,7 @@ extern Ent D_80030630[];
 extern u8 D_80074C32;
 void func_8025FDC4(s32);
 
-s32 func_8025FE34(s32 arg0) {
+s32 entity_is_available(s32 arg0) {
     s32 i;
     for (i = 0; i < 0x1E; i++) {
         if (D_80030630[i].id == arg0) {

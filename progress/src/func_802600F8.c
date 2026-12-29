@@ -3,7 +3,7 @@ extern s16 D_80030630[][16];
 extern char D_80075518[];
 extern char gCamera[];
 s32 func_8023DF7C();
-s32 func_80246F50();
+s32 set_slot_actor();
 
 void func_802600F8(s32 arg0) {
     s32 i;
@@ -14,7 +14,7 @@ void func_802600F8(s32 arg0) {
             } else if (arg0 == 1 && gActorSlots[1] == 7) {
                 func_8023DF7C(gCamera, D_80075518, -1, 10, 0x28, arg0);
             } else {
-                func_80246F50(7, arg0);
+                set_slot_actor(7, arg0);
             }
             return;
         }

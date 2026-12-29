@@ -45,7 +45,7 @@ typedef struct {
     s16 unk26;
     u8 pad28[0xC];
 } LevelInfo;
-extern const LevelInfo D_209890[];
+extern const LevelInfo gLevels[];
 extern char D_209F38[];
 extern char D_2C0674[];
 extern s32 D_8002C0F0;
@@ -62,43 +62,43 @@ extern s32 D_80075510;
 
 void func_8025BF90(s32 arg0) {
     gLevelId = arg0;
-    D_8005E90C = func_8021DD0C(D_209890[arg0].unkC, D_209890[arg0].unk16);
-    func_80232DB0(D_209890[arg0].unkC, D_209890[arg0].unk14);
+    D_8005E90C = func_8021DD0C(gLevels[arg0].unkC, gLevels[arg0].unk16);
+    func_80232DB0(gLevels[arg0].unkC, gLevels[arg0].unk14);
     D_8002D2B4 = 0;
     func_80262CA0();
     func_80233F78(D_80074F70);
-    if (D_209890[arg0].unk10 == -1) {
+    if (gLevels[arg0].unk10 == -1) {
         D_800305A0 = 0;
     } else {
         D_800305A0 = 1;
-        func_80268840(D_209890[arg0].unkC, D_209890[arg0].unk10, D_209890[arg0].unk12);
+        func_80268840(gLevels[arg0].unkC, gLevels[arg0].unk10, gLevels[arg0].unk12);
     }
     D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
-    func_80268B14(236.0f, 160.0f, 64.0f, D_209890[arg0].unk9);
+    func_80268B14(236.0f, 160.0f, 64.0f, gLevels[arg0].unk9);
     D_80052770 = 2;
-    if (D_209890[arg0].unk18 != -1) {
-        func_8029225C(D_209890[arg0].unkC, D_209890[arg0].unk18);
+    if (gLevels[arg0].unk18 != -1) {
+        func_8029225C(gLevels[arg0].unkC, gLevels[arg0].unk18);
     }
     func_80275578();
     func_8010E86C();
     func_80260E74();
     func_802429C0();
     func_8026D8E0();
-    if (D_209890[arg0].unk1A != -1 && (D_8002C0F0 & 0x20)) {
-        func_80260CA0(D_209890[arg0].unkC, D_209890[arg0].unk1A);
+    if (gLevels[arg0].unk1A != -1 && (D_8002C0F0 & 0x20)) {
+        func_80260CA0(gLevels[arg0].unkC, gLevels[arg0].unk1A);
     }
     func_802D0850(D_209F38);
-    if (D_209890[arg0].unk1C != -1) {
-        func_80242A20(D_209890[arg0].unkC, D_209890[arg0].unk1C, D_209890[arg0].unk1E);
+    if (gLevels[arg0].unk1C != -1) {
+        func_80242A20(gLevels[arg0].unkC, gLevels[arg0].unk1C, gLevels[arg0].unk1E);
     }
-    if (D_209890[arg0].unk22 != -1) {
-        func_80242A20(D_209890[arg0].unkC, D_209890[arg0].unk22, D_209890[arg0].unk24);
+    if (gLevels[arg0].unk22 != -1) {
+        func_80242A20(gLevels[arg0].unkC, gLevels[arg0].unk22, gLevels[arg0].unk24);
     }
-    if (D_209890[arg0].unk26 != -1) {
-        func_80242B40(D_209890[arg0].unkC, D_209890[arg0].unk26);
+    if (gLevels[arg0].unk26 != -1) {
+        func_80242B40(gLevels[arg0].unkC, gLevels[arg0].unk26);
     }
-    if (D_209890[arg0].unk20 != -1) {
-        func_802D2C6C(D_209890[arg0].unkC, D_209890[arg0].unk20);
+    if (gLevels[arg0].unk20 != -1) {
+        func_802D2C6C(gLevels[arg0].unkC, gLevels[arg0].unk20);
     }
     switch (gLevelId) {
     case 8:
@@ -112,8 +112,8 @@ void func_8025BF90(s32 arg0) {
         func_80259A2C();
         break;
     }
-    func_802D0B28(D_8005EA14, D_209890[arg0].unk4, 1);
-    D_8002D2B4 = D_209890[arg0].unk4;
+    func_802D0B28(D_8005EA14, gLevels[arg0].unk4, 1);
+    D_8002D2B4 = gLevels[arg0].unk4;
     func_80109DBC();
     func_802D1F54();
     func_80225CD0();

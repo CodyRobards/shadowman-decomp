@@ -58,7 +58,7 @@ extern s32 D_80061A10;
 extern V3 D_8007BE08;
 f32 sqrtf(f32, f32);
 f32 fabsf(f32);
-void func_802C0C1C(s32);
+void clear_slot_actors(s32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_8024D0B0(Obj *arg0)
 {
@@ -100,7 +100,7 @@ void func_8024D0B0(Obj *arg0)
         }
         if ((diff < RO(0x202FE0)) || (RO(0x202FE4) < diff))
         {
-          func_802C0C1C(1);
+          clear_slot_actors(1);
           diff = fabsf(gCamera.rotY - a->rotY);
           if (full <= diff)
           {

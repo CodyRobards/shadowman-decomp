@@ -15,7 +15,7 @@ typedef struct {
 extern MusicHandleA05C D_8004DF42;
 extern MusicTransitionA05C D_8004E058;
 extern f32 D_8004E05C;
-extern LevelMusicA05C D_209890[];
+extern LevelMusicA05C gLevels[];
 extern volatile u16 D_8004DF18;
 extern s16 D_8004DF40, D_8004E050, D_8007336A;
 extern s8 D_8001FDF2, D_80075F21;
@@ -177,7 +177,7 @@ L4:
     if (!D_8004E050 || func_80108B80()) goto Lend;
     switch (D_8004E050) {
     case 1:
-        func_80107D8C(0x14, D_209890[gLevelId].music, 0, 0x7F);
+        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
         break;
     case 2:
         func_80107D8C(0x14, 0x27, 0, 0x7F);
@@ -187,25 +187,25 @@ L4:
     goto Lend;
 L5:
     if (!D_8004E050 || func_80108B80()) goto Lend;
-    func_80107D8C(0x14, D_209890[gLevelId].music, 0, 0x7F);
+    func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
     D_8004E050 = 0;
     goto Lend;
 L6:
     if (func_80108B80()) goto Lend;
     if (D_8004E050) {
-        func_80107D8C(0x14, D_209890[gLevelId].music, 0, 0x7F);
+        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
         D_8004E050 = 0;
     } else if ((s16)D_8004DF18 == 0x38) {
-        func_80107D8C(0x14, D_209890[gLevelId].music, 0, 0x7F);
+        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
     }
     goto Lend;
 L7:
     if (D_8004E050) {
         if (func_80108B80()) goto Lend;
-        func_80107D8C(0x14, D_209890[gLevelId].music, 0, 0x7F);
+        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
         D_8004E050 = 0;
     } else if (func_8026E2F4(0xA8) && (s16)D_8004DF18 == 0x1F && !func_80108B80()) {
-        func_80107D8C(0x14, D_209890[gLevelId].music, 0, 0x7F);
+        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
     }
     goto Lend;
 L8:

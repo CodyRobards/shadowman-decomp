@@ -30,7 +30,7 @@ typedef struct {
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } E81380;
 extern C81380 *gBody;
 extern P81380 *gActor;
-extern E81380 D_209890[];
+extern E81380 gLevels[];
 extern s32 gLevelId;
 extern u8 D_8007BDF8;
 extern s32 D_80052774;
@@ -62,7 +62,7 @@ void func_80281380(void) {
         xform81380(&gBody->pos, (s16 *)((u8 *)gBody->unk64 + 0xC), gBody->m);
     }
     o = gBody->unk68;
-    if (D_209890[gLevelId].unk8 == 0 || D_8007BDF8 == 0) {
+    if (gLevels[gLevelId].unk8 == 0 || D_8007BDF8 == 0) {
         o->unkC = 0;
         return;
     }

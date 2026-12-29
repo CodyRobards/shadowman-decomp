@@ -53,7 +53,7 @@ s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* ex
 s32 anglesToMatrix();
 s32 func_80239F50();
 s32 func_8023E724();
-s32 func_80268AF8();
+s32 get_state_value();
 s32 func_80293068();
 void *acquireObject();
 extern void *loadedObject;
@@ -323,7 +323,7 @@ void func_80293208(void *arg0) {
         }
         return;
     case 0x2:
-        var_s7 = func_80268AF8(4);
+        var_s7 = get_state_value(4);
         if (var_s7 == 0) {
             return;
         }

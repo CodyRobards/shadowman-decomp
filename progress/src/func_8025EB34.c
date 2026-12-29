@@ -11,10 +11,10 @@ s32 func_8025FEA0(s32);
 s32 func_8025FEE8(s32);
 s32 func_802601F4(s32);
 s32 func_80266BA4(s32, s32, s32 *);
-s32 func_80268AF8(s32);
+s32 get_state_value(s32);
 s32 func_8026E2F4(s32);
 extern s32 D_109620;
-extern u8 D_209890[];
+extern u8 gLevels[];
 extern s32 D_25DF9C;
 extern s32 menuAssetBase;
 extern s8 D_8002C1BC;
@@ -93,7 +93,7 @@ void func_8025EB34(void)
     func_80104980(0x4B, menuAssetBase, &D_8004AE08, &D_8004AE18);
     func_8025FDC4();
     {
-        Entry *e = (Entry *)D_209890;
+        Entry *e = (Entry *)gLevels;
         if (e[gLevelId].value == 0) {
             D_80074C32 = 1;
         } else {
@@ -103,16 +103,16 @@ void func_8025EB34(void)
     if (((u32)(gLevelId - 4)) >= 0xC) {
         D_80074C32 |= 4;
     }
-    if (func_80268AF8(8) != 0) {
+    if (get_state_value(8) != 0) {
         func_8025FEE8(5);
     } else if (func_8025FEA0(5) & 0xFF) {
         func_802601F4(5);
     }
-    func_8025F12C(5, func_80268AF8(8));
-    func_8025F12C(0x1E, func_80268AF8(7));
-    func_8025F12C(0x1A, func_80268AF8(6));
-    func_8025F12C(0xC, func_80268AF8(9));
-    func_8025F12C(0xD, func_80268AF8(9));
+    func_8025F12C(5, get_state_value(8));
+    func_8025F12C(0x1E, get_state_value(7));
+    func_8025F12C(0x1A, get_state_value(6));
+    func_8025F12C(0xC, get_state_value(9));
+    func_8025F12C(0xD, get_state_value(9));
     func_8025F12C(0x17, D_80074C48[1]);
     func_8025F12C(0x14, D_80074C48[0]);
     func_8025F12C(1, D_80074C48[2]);

@@ -15,7 +15,7 @@ extern s8 D_8007DB78;
 extern s32 gLevelId;
 extern S_5CAA4 D_80075F20;
 extern O_5CAA4 gCamera;
-extern T_5CAA4 D_209890[];
+extern T_5CAA4 gLevels[];
 extern s32 D_8005EA14;
 extern P_5CAA4 *D_8005E9F0;
 extern P_5CAA4 *D_8005E9EC;
@@ -74,7 +74,7 @@ void func_8025CAA4(void) {
     func_8025BF90(gLevelId);
     if (D_80075F20.flag == 0) {
         P_5CAA4 *p;
-        u8 id = D_209890[gLevelId].id;
+        u8 id = gLevels[gLevelId].id;
         gCamera.unk71 = id;
         func_802D0B28(D_8005EA14, id, 1);
         p = D_8005E9F0;

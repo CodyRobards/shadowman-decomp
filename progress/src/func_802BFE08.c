@@ -40,7 +40,7 @@ typedef struct { s16 pad00[2]; s16 m4, m6, m8, mA; } Block75F58;
 typedef struct { s32 f00, f04, f08, f0C, f10, f14, f18, f1C; } Block2DBD0;
 typedef struct { s32 x, y, z; } IVec;
 typedef struct { u8 pad00; u8 m1; u8 pad02[0x21]; u8 m23; u8 pad24[0x68]; u8 m8C; u8 m8D; } Save;
-extern SceneEntry D_209890[];
+extern SceneEntry gLevels[];
 extern MapEntry D_21A15C[];
 extern Block2DBD0 gActorSlots;
 extern s32 D_800305B8;
@@ -101,13 +101,13 @@ void func_802BFE08(void)
     s16 index;
     Slot *slot;
 
-    D_8007BD98 = D_209890[gLevelId].kind;
+    D_8007BD98 = gLevels[gLevelId].kind;
     if (gLevelId == 8 && D_21A15C[D_800305B8].kind == 0x10) {
         gCamera.pos.x = 21586.0f;
         gCamera.pos.y = 2763.0f;
         gCamera.pos.z = -2300.0f;
     }
-    if (D_209890[gLevelId].kind == 0) D_8004563C = 1;
+    if (gLevels[gLevelId].kind == 0) D_8004563C = 1;
     else D_8004563C = 0;
     D_80045930.m8 = &gCamera;
     D_80045930.mC = &D_80075518;
@@ -122,7 +122,7 @@ void func_802BFE08(void)
     D_80075518.m1E = D_80075518.m20 = D_80075518.m22 = -1;
     func_8023DF7C(&gCamera, &D_80075518, 1, 0xA, 0, 2);
     D_800755F8 = 0;
-    if (D_209890[gLevelId].kind == 0) {
+    if (gLevels[gLevelId].kind == 0) {
         D_8007BDF8 = 0;
         index = D_80045640[D_8004563C].index;
         D_80030E40.flags = 0;
@@ -151,7 +151,7 @@ void func_802BFE08(void)
     D_80075560 = func_801043F8(0xA28, 2, 0);
     gCamera.m80 = func_8021DD0C(D_8004AE48, index);
     func_802BFC3C();
-    if (D_209890[gLevelId].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
+    if (gLevels[gLevelId].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
     D_80075518.count = *D_80075518.m48;
     D_80075518.m40 = func_801043F8(D_80075518.count * 0x40, 2, 0);
     D_80075518.m44 = func_801043F8(D_80075518.count * 0x30, 2, 0);
@@ -237,5 +237,5 @@ void func_802BFE08(void)
     D_8007BDF4 = 0;
     gCamera.m78 = (gCamera.m78 & 0xFFF8) | 2;
     D_80075510->m8 = &gCamera;
-    if (D_209890[gLevelId].kind == 2) gCamera.room = -1;
+    if (gLevels[gLevelId].kind == 2) gCamera.room = -1;
 }

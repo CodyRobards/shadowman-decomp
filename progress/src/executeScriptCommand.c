@@ -55,14 +55,14 @@ void func_8028AD6C(void);
 void func_8027006C(void);
 void func_80272830(f32 *, f32 *, s32, s32, s32, s32);
 void func_802A47D8(void);
-void func_80246F50(s32, s32);
+void set_slot_actor(s32, s32);
 void func_802A486C(s32);
 void func_802A4C98(s32);
 void func_80228ED0(s32, s16);
 void func_80250370(void);
 void func_802839D4(void);
 void func_80268ED8(s32, s32);
-s32 func_80268AF8(s32);
+s32 get_state_value(s32);
 void func_80107D8C(s32, s16, s32, s32);
 void waitPiDmaDone(void);
 void func_8022F360(void);
@@ -204,7 +204,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_802A47D8();
         return cmd->next;
     case 9: case 24:
-        func_80246F50(7, 1);
+        set_slot_actor(7, 1);
         return cmd->next;
     case 25:
         func_802A486C(0);
@@ -263,7 +263,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         return cmd->next;
     case 37:
         D_80045C48 = 1;
-        D_80045C4C = func_80268AF8(3) * *(f32 *)0x21ac94;
+        D_80045C4C = get_state_value(3) * *(f32 *)0x21ac94;
         break;
     case 41:
         func_80107D8C(0x28, -1, 1, 0x7f);

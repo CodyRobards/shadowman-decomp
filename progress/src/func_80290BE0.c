@@ -54,7 +54,7 @@ extern s32 gActorSlots[];
 extern s32 D_8004EC88[];
 extern s32 gInputHeld;
 extern S108 gWeaponInfo[];
-extern S52 D_209890[];
+extern S52 gLevels[];
 extern s32 gLevelId;
 extern f32 D_80075590;
 extern s32 D_8007558C;
@@ -62,7 +62,7 @@ extern char D_80036650[];
 extern char D_80036640[];
 extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } gCamera;
 
-s32 func_80268AF8(s32);
+s32 get_state_value(s32);
 s32 func_8026E2F4(s32);
 u8 func_8026F8FC(void);
 void set_actor_state(u8);
@@ -163,7 +163,7 @@ void func_80290BE0(void) {
         }
     }
     x = 0;
-    if (func_80268AF8(5)) {
+    if (get_state_value(5)) {
         if (gActorSlots[1] == 10) x = gActorSlots[3] != 0;
         if (gActorSlots[5] == 10) {
             if (gActorSlots[7] != 0) x = 1;
@@ -257,7 +257,7 @@ void func_80290BE0(void) {
         }
         func_80271F04(0x11, 0x19, 0xA);
         if (set_state_if_anim_done(0xD) == 1) {
-            if (D_209890[gLevelId].f8 == 0) {
+            if (gLevels[gLevelId].f8 == 0) {
                 func_80108AAC((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
         }

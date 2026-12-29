@@ -24,7 +24,7 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_80267A40(void);
 void func_80267B80(void *, s32, s32);
 void func_80268390(u32);
-int func_80268AF8(int);
+int get_state_value(int);
 s32 func_80108B30(void);
 u32 randomNext(void);
 void playSound(s32, void *, s32);
@@ -41,7 +41,7 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
         if (D_8007DB7F == 0) {
             func_80268390((u32)({ u32 a; if (!(*(f32 *)0x20DF64 <= argF)) a = (s32)argF; else { a = (s32)(argF - *(f32 *)0x20DF64); a |= 0x80000000; } a; }));
         }
-        if (func_80268AF8(1) <= 0) {
+        if (get_state_value(1) <= 0) {
             func_80267B80(arg1, arg2, arg3);
             return;
         }
@@ -100,8 +100,8 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             }
             if (func_80108B30() == 0) {
                 if (arg2 != 3) {
-                    s32 half = func_80268AF8(1) * 2;
-                    if (func_80268AF8(0) < half) {
+                    s32 half = get_state_value(1) * 2;
+                    if (get_state_value(0) < half) {
                         playSound(0xC6, D_8007558C, 0);
                     } else {
                         playSound(0xCA, D_8007558C, 0);

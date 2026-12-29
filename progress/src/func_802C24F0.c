@@ -1,5 +1,5 @@
 extern s32 gLevelId;
-extern s32 func_80268AF8(s32);
+extern s32 get_state_value(s32);
 typedef struct { u8 pad0[8]; s16 flag; u8 padA[0x2A]; } E802C24F0;
 typedef struct { u8 pad0[0x20]; f32 a; f32 b; } O802C24F0;
 extern E802C24F0 D_00209890[];
@@ -10,7 +10,7 @@ f32 func_802C24F0(s32 arg0) {
     switch (arg0) {
     case 7: case 25:
         if (D_00209890[gLevelId].flag == 0) { extern O802C24F0 *D_002177F4; return D_002177F4->b * D_002177F4->a; }
-        q = func_80268AF8(4) / 1000;
+        q = get_state_value(4) / 1000;
         return (OBJ(0x217834)->b * (f32)q + 40.0f) * OBJ(0x217834)->a;
     case 26: RET(0x217814)
     case 3: RET(0x217914)

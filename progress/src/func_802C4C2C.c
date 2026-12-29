@@ -1,7 +1,7 @@
 s32 func_80108AAC();
 s32 func_80108B30();
 s32 func_8023DF7C();
-s32 func_80268AF8();
+s32 get_state_value();
 s32 func_80268E6C();
 extern char D_80075518[];
 extern char gCamera[];
@@ -9,7 +9,7 @@ extern char gCamera[];
 void func_802C4C2C(void) {
     s32 snd;
     if (func_80108B30() == 0) {
-        switch (func_80268AF8(0)) {
+        switch (get_state_value(0)) {
         case 0x1388:
             snd = 0x56;
             break;

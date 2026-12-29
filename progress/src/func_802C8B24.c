@@ -2,7 +2,7 @@ extern char D_8007559C[];
 extern short D_80075F60;
 extern short D_80075F5C;
 s32 setMem();
-s32 func_80246F50();
+s32 set_slot_actor();
 s32 func_802601F4();
 s32 func_802C8A48();
 extern char D_218584[];
@@ -25,7 +25,7 @@ void func_802C8B24(void)
   setMem(sp20, 0, 0xC);
   D_80030C74 = 2;
   D_80030E34 = D_80030E3C;
-  func_80246F50(-1, 0);
+  set_slot_actor(-1, 0);
   func_802601F4(0x17);
   p = D_80075F58;
   *((s16 *) (p + 8)) = -1;
