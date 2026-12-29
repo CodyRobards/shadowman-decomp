@@ -16,7 +16,7 @@ s32 func_80236B20(void *);                          /* extern */
 M2C_UNK func_80236B64(void *);                      /* extern */
 M2C_UNK func_80236CC8(void *);                      /* extern */
 s32 func_80236FA0(void *);                          /* extern */
-M2C_UNK func_80237054(void *);                      /* extern */
+M2C_UNK accumulate_light_shades(void *);                      /* extern */
 M2C_UNK func_80237470();                            /* extern */
 extern s32 gFrameCount;
 
@@ -31,7 +31,7 @@ void func_80237490(void *arg0) {
             func_80236B64(arg0);
             return;
         }
-        func_80237054(arg0);
+        accumulate_light_shades(arg0);
     }
 }
 

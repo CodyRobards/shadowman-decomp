@@ -88,7 +88,7 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
   return arg0 / arg1;
 }
 
-void func_80237054(Light *light)
+void accumulate_light_shades(Light *light)
 {
   Vec3f pos;
   Vec3f d;

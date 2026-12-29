@@ -25,7 +25,7 @@ typedef struct { u32 w0; u32 w1; } LGfx;
     TILESIZE(p, 0xF2, 0, ((w) - 1) << 2, ((h) - 1) << 2); \
 }
 
-LGfx *func_8021E3F0(LGfx *gfx, u8 size, s32 fmt, void *image, s16 width, s16 height)
+LGfx *load_texture_tile(LGfx *gfx, u8 size, s32 fmt, void *image, s16 width, s16 height)
 {
     switch (size) {
     case 0:

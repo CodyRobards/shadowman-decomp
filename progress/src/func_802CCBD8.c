@@ -1,4 +1,4 @@
-extern void func_80265348();
+extern void update_water_impulse();
 extern f32 gFrameDelta;
 extern struct { f32 pad[6]; f32 x; } gCamera;
 
@@ -9,6 +9,6 @@ void func_802CCBD8(void) {
         } while (gCamera.x < *(f32 *)0x218758);
     }
     gCamera.x = gCamera.x - gCamera.x * (gFrameDelta * *(f32 *)0x218760);
-    func_80265348();
+    update_water_impulse();
 }
 

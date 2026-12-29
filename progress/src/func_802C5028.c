@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK func_802C382C();                            /* extern */
-M2C_UNK func_802C3934(f32);                         /* extern */
+M2C_UNK pan_camera_with_stick(f32);                         /* extern */
 M2C_UNK func_802C49AC();                            /* extern */
 M2C_UNK func_802CC190();                            /* extern */
 extern s32 gInputHeld;
@@ -38,7 +38,7 @@ void func_802C5028(void) {
         start_motion(&gCamera, &gCameraMotion, 0x94, 0xA, 0x2D, 2);
     }
     func_802C49AC();
-    func_802C3934(*(f32 *)0x218480);
+    pan_camera_with_stick(*(f32 *)0x218480);
     update_camera_ground_contact();
     if (D_80075522 == 0) {
         func_802CC190();

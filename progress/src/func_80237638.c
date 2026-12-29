@@ -1,5 +1,5 @@
 s32 func_80236B20(void *);
-void func_80237054(void *);
+void accumulate_light_shades(void *);
 void func_80237470(void);
 extern s32 gFrameCount;
 extern f32 D_80202418;
@@ -27,7 +27,7 @@ void func_80237638(u8 *arg0)
     *(f32 *)(arg0 + 0x18) = (f32)((s32)*(u8 *)(*(u8 **)(arg0 + 0x44) + *(s16 *)(arg0 + 0x40)) - 0x30) * *(f32 *)0x00202418;
   }
   if (func_80236B20(arg0) != 0) {
-    func_80237054(arg0);
+    accumulate_light_shades(arg0);
   }
 }
 

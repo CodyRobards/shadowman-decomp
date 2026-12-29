@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 extern char gActorSlots[];
 extern int D_80075580;
 s32 start_motion();
-s32 func_80265348();
-s32 func_802C3934(f32);
-s32 func_802CC680();
+s32 update_water_impulse();
+s32 pan_camera_with_stick(f32);
+s32 update_underwater_camera_motions();
 s32 func_802CD63C();
 s32 start_motion(void *, char *, s32, s32, s32, s32);
 extern s32 gInputHeld;
@@ -30,7 +30,7 @@ void func_802CD5D8(void) {
     void *temp_s0;
     void *temp_s1;
     f32 temp_f0;
-    func_802CC680();
+    update_underwater_camera_motions();
     temp_s1 = gActorSlots;
     if (M2C_FIELD(temp_s1, s32 *, 8) != 0) {
         if (M2C_FIELD(temp_s1, s32 *, 0x18) != 0) {
@@ -43,10 +43,10 @@ void func_802CD5D8(void) {
     } else {
         temp_f0 = *(f32 *)0x2187F8;
     }
-    func_802C3934(temp_f0);
+    pan_camera_with_stick(temp_f0);
     temp_s0 = gCamera;
     M2C_FIELD(temp_s0, s32 *, 0x18) = 0;
-    func_80265348();
+    update_water_impulse();
     if (gInputHeld & 1) {
         start_motion(temp_s0, gCameraMotion, 0x24, 0xA, 0x50, 2);
         return;

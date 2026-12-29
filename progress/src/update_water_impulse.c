@@ -7,7 +7,7 @@ extern f32 D_80075598[];
 extern s32 D_8007BDD4;
 extern f32 gMotionImpulse[];
 
-void func_80265348(void) {
+void update_water_impulse(void) {
     Words3 w;
     f32 sp20[3];
     f32 *p;

@@ -5,15 +5,15 @@ extern f32 D_8003AD88;
 extern s32 gCameraMotion;
 extern s32 gCamera[];
 s32 start_motion(void *a, void *b, s32 c, s32 d, s32 e, s32 f);
-void func_802CC680(void);
-void func_80265348(void);
+void update_underwater_camera_motions(void);
+void update_water_impulse(void);
 s32 camera_under_water(void);
 
 typedef struct { s32 v; } Field_s32;
 void func_802CD43C(void) {
-    func_802CC680();
+    update_underwater_camera_motions();
     gCamera[6] = 0;
-    func_80265348();
+    update_water_impulse();
     if (gInputHeld & 1) {
         start_motion(gCamera, &gCameraMotion, 0x24, 0xA, 0x8C, 2);
         return;

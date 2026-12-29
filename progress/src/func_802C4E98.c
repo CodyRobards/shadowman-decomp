@@ -6,7 +6,7 @@ typedef struct {
 s32 start_motion();
 void update_camera_ground_contact();
 void func_802C382C();
-void func_802C3934(f32);
+void pan_camera_with_stick(f32);
 void func_802C49AC();
 void func_802CC190();
 extern s32 gInputHeld;
@@ -37,7 +37,7 @@ void func_802C4E98(void) {
     if (gInputPressed & 0x40) {
         start_motion(gCamera, &gCameraMotion, 0x9C, 0xA, 0x2D, 2);
     }
-    func_802C3934(*(f32 *)0x21847C);
+    pan_camera_with_stick(*(f32 *)0x21847C);
     func_802C49AC();
     update_camera_ground_contact();
     if (gCameraMotion.unkA == 0) {

@@ -17,7 +17,7 @@ s32 func_80265464();                                /* extern */
 s32 func_802654BC();                                /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK func_802C37BC();                            /* extern */
-M2C_UNK func_802C3934(f32);                         /* extern */
+M2C_UNK pan_camera_with_stick(f32);                         /* extern */
 M2C_UNK func_802C413C();                            /* extern */
 extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
@@ -38,7 +38,7 @@ void func_802C68D0(void) {
     }
     func_802C413C();
     func_802C37BC();
-    func_802C3934(*(f32 *)0x218504);
+    pan_camera_with_stick(*(f32 *)0x218504);
     update_camera_ground_contact();
 }
 

@@ -15,7 +15,7 @@ extern S_D_80075518 gCameraMotion;
 extern s32 gCamera;
 void func_802C392C(void);
 
-void func_802C3934(f32 arg0) {
+void pan_camera_with_stick(f32 arg0) {
     f32 t, k;
     s32 flags;
     u8 *g;
