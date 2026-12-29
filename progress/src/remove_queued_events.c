@@ -17,7 +17,7 @@ s32 func_80118570(s32);                             /* extern */
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
 
-void remove_queued_events(void *arg0, s32 arg1) {
+void func_8010F758(void *arg0, s32 arg1) {
     s32 temp_s4;
     void *temp_s1;
     void *var_s0;
