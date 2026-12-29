@@ -8,30 +8,31 @@ typedef struct {
     u8 data[32];
     u8 datacrc;
     u8 end;
-} RamFmt114D60;
+} RamFmt115120;
 extern u8 D_8004EE30;
 extern u32 D_8007E680[];
 void func_80115764(void);
-void func_80114F90(s32, u16);
+void func_80115340(s32, u16, u8 *);
 s32 __osSiRawStartDma(s32, void *);
 s32 receiveMessage(void *, void *, s32);
 u8 func_80115528(u8 *);
 s32 func_802DCE50(void *, s32);
 void releasePadReadLock(void);
 
-s32 func_80114D60(void *mq, s32 channel, u16 address, u8 *buffer) {
+s32 pfs_raw_write(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) {
     s32 ret;
     s32 i;
     u8 *ptr;
-    RamFmt114D60 fmt;
-    s32 retry;
+    RamFmt115120 fmt;
+    s32 retry = 2;
 
-    ptr = (u8 *)D_8007E680;
-    retry = 2;
+    if (force != 1 && address < 7 && address != 0) {
+        return 0;
+    }
     func_80115764();
-    D_8004EE30 = 2;
-    func_80114F90(channel, address);
-    __osSiRawStartDma(1, ptr);
+    D_8004EE30 = 3;
+    func_80115340(channel, address, buffer);
+    __osSiRawStartDma(1, D_8007E680);
     receiveMessage(mq, NULL, 1);
     do {
         __osSiRawStartDma(0, D_8007E680);
@@ -42,19 +43,15 @@ s32 func_80114D60(void *mq, s32 channel, u16 address, u8 *buffer) {
                 ptr++;
             }
         }
-        fmt = *(RamFmt114D60 *)ptr;
+        fmt = *(RamFmt115120 *)ptr;
         ret = (fmt.rxsize & 0xC0) >> 4;
         if (ret == 0) {
-            if (func_80115528(fmt.data) != fmt.datacrc) {
+            if (func_80115528(buffer) != fmt.datacrc) {
                 ret = func_802DCE50(mq, channel);
                 if (ret != 0) {
                     break;
                 }
                 ret = 4;
-            } else {
-                for (i = 0; i < 32; i++) {
-                    *buffer++ = fmt.data[i];
-                }
             }
         } else {
             ret = 1;

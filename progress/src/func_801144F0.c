@@ -1,5 +1,5 @@
-extern s32 D_80027700[];
-extern u8 D_8004EF60[];
+extern s32 motorDataReady[];
+extern u8 motorOffPifRam[];
 extern u8 D_8007E680[];
 extern u8 D_8004EE30;
 extern u8 D_8004F060[];
@@ -18,11 +18,11 @@ u32 func_801144F0(s32 *a)
   s32 i;
   u32 r;
 
-  if (D_80027700[a[2]] == 0)
+  if (motorDataReady[a[2]] == 0)
     return 5;
   func_80115764();
   D_8004EE30 = 3;
-  __osSiRawStartDma(1, D_8004EF60 + (a[2] << 6));
+  __osSiRawStartDma(1, motorOffPifRam + (a[2] << 6));
   receiveMessage(a[1], 0, 1);
   __osSiRawStartDma(0, p);
   receiveMessage(a[1], 0, 1);

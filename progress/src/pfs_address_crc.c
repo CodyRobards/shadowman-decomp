@@ -1,4 +1,4 @@
-s32 func_801154E0(u32 arg0) {
+s32 pfs_address_crc(u32 arg0) {
     s32 temp_v0;
     s32 var_a1;
     s32 var_a2;

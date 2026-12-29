@@ -3,7 +3,7 @@ typedef struct {
     u32 pifstatus;
 } PifRam;
 extern PifRam D_8007E680;
-u8 func_801154E0(u16);
+u8 pfs_address_crc(u16);
 
 typedef struct {
     u8 dummy;
@@ -26,7 +26,7 @@ void func_80114F90(s32 channel, u16 address) {
     f.txsize = 3;
     f.rxsize = 0x21;
     f.cmd = 2;
-    f.address = (address << 5) | func_801154E0(address);
+    f.address = (address << 5) | pfs_address_crc(address);
     f.datacrc = 0xFF;
     for (i = 0; i < 32; i++) {
         f.data[i] = 0xFF;

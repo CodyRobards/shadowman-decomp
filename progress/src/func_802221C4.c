@@ -1,6 +1,6 @@
 s32 func_801144F0();
 s32 func_801146B4();
-s32 func_80114878();
+s32 pfs_init_pak();
 s32 func_80222244();
 extern char gPadState[];
 extern char D_80058FB4[];
@@ -11,7 +11,7 @@ void func_802221C4(void *arg0) {
     default:
         return;
     case 0:
-        func_80114878(gPadState, gPadState + 0xAC, *((u8 *)arg0 + 4));
+        pfs_init_pak(gPadState, gPadState + 0xAC, *((u8 *)arg0 + 4));
         return;
     case 1:
         func_801146B4(D_80058FB4, arg0);

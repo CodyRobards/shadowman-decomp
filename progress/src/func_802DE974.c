@@ -13,8 +13,8 @@ typedef struct {
 } A;
 
 s32 func_802DED94(A *);
-s32 func_80114D60(s32, s32, s32, u8 *);
-s32 func_80115120(s32, s32, s32, u8 *, s32);
+s32 pfs_raw_read(s32, s32, s32, u8 *);
+s32 pfs_raw_write(s32, s32, s32, u8 *, s32);
 
 static inline s32 checksum16(u8 *p, s32 n) {
     s32 i, sum;
@@ -46,10 +46,10 @@ s32 func_802DE974(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     for (i = 0; i < 8; i++) {
         p = arg1 + (i << 5);
         if (arg2 == 1) {
-            func_80115120(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, p, 0);
-            r = func_80115120(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, p, 0);
+            pfs_raw_write(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, p, 0);
+            r = pfs_raw_write(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, p, 0);
         } else {
-            r = func_80114D60(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, p);
+            r = pfs_raw_read(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, p);
         }
         if (r != 0) return r;
     }
@@ -67,18 +67,18 @@ s32 func_802DE974(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     }
     if ((sum & 0xFF) != arg1[1]) {
         for (i = 0; i < 8; i++) {
-            func_80114D60(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20);
+            pfs_raw_read(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20);
         }
         if ((sum & 0xFF) != arg1[1]) {
             return 3;
         }
         for (i = 0; i < 8; i++) {
-            func_80115120(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20, 0);
+            pfs_raw_write(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20, 0);
         }
         return 0;
     }
     for (i = 0; i < 8; i++) {
-        func_80115120(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20, 0);
+        pfs_raw_write(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20, 0);
     }
     return 0;
 }

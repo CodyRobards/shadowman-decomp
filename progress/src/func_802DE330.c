@@ -18,8 +18,8 @@ typedef struct {
     u8 activebank;
 } Pfs_DE330;
 
-s32 func_80114D60(void *, s32, u16, u8 *);
-s32 func_80115120(void *, s32, u16, u8 *, s32);
+s32 pfs_raw_read(void *, s32, u16, u8 *);
+s32 pfs_raw_write(void *, s32, u16, u8 *, s32);
 s32 func_802DED94(Pfs_DE330 *);
 u32 osGetCount(void);
 
@@ -65,13 +65,13 @@ s32 func_802DE330(Pfs_DE330 *pfs, Id_DE330 *badid, Id_DE330 *newid) {
     for (j = 0; j < 62; j++) {
         pfs->activebank = j;
         ERRCK(func_802DED94(pfs));
-        ERRCK(func_80114D60(pfs->queue, pfs->channel, 0, temp));
+        ERRCK(pfs_raw_read(pfs->queue, pfs->channel, 0, temp));
         temp[0] = j | 0x80;
         for (i = 1; i < 32; i++) {
             temp[i] = ~temp[i];
         }
-        ERRCK(func_80115120(pfs->queue, pfs->channel, 0, temp, 0));
-        ERRCK(func_80114D60(pfs->queue, pfs->channel, 0, comp));
+        ERRCK(pfs_raw_write(pfs->queue, pfs->channel, 0, temp, 0));
+        ERRCK(pfs_raw_read(pfs->queue, pfs->channel, 0, comp));
         for (i = 0; i < 32; i++) {
             if (comp[i] != temp[i]) {
                 break;
@@ -83,7 +83,7 @@ s32 func_802DE330(Pfs_DE330 *pfs, Id_DE330 *badid, Id_DE330 *newid) {
         if (j > 0) {
             pfs->activebank = 0;
             ERRCK(func_802DED94(pfs));
-            ERRCK(func_80114D60(pfs->queue, pfs->channel, 0, temp));
+            ERRCK(pfs_raw_read(pfs->queue, pfs->channel, 0, temp));
             if (temp[0] != 0x80) {
                 break;
             }
@@ -100,9 +100,9 @@ s32 func_802DE330(Pfs_DE330 *pfs, Id_DE330 *badid, Id_DE330 *newid) {
     index[2] = 4;
     index[3] = 6;
     for (i = 0; i < 4; i++) {
-        ERRCK(func_80115120(pfs->queue, pfs->channel, index[i], (u8 *)newid, 1));
+        ERRCK(pfs_raw_write(pfs->queue, pfs->channel, index[i], (u8 *)newid, 1));
     }
-    ERRCK(func_80114D60(pfs->queue, pfs->channel, 1, temp));
+    ERRCK(pfs_raw_read(pfs->queue, pfs->channel, 1, temp));
     for (i = 0; i < 32; i++) {
         if (temp[i] != ((u8 *)newid)[i]) {
             return 0xA;

@@ -7,7 +7,7 @@ s32 func_802DE1B0(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
 s32 func_802DCD30(OSPfs *, s32 *);
 s32 func_802DE974(OSPfs *, __OSInode *, u8, u8);
 s32 func_802DC3F4(OSPfs *, __OSInode *, s32, s32 *, u8, s32 *, s32 *);
-s32 func_80115120(void *, s32, u16, u8 *, s32);
+s32 pfs_raw_write(void *, s32, u16, u8 *, s32);
 s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 file_size_in_bytes, s32 *file_no) {
     __OSInode inode;
     __OSInode backup_inode;
@@ -106,7 +106,7 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
     for (i = 0; i < 4; i++) {
         dir.ext_name[i] = *ext_name++;
     }
-    if ((ret = func_80115120(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *) &dir, 0)) != 0) {
+    if ((ret = pfs_raw_write(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *) &dir, 0)) != 0) {
         return ret;
     }
     return 0;

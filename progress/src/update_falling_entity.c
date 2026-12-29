@@ -6,6 +6,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 flag_is_set(s32);
 void *spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
+/* Per-variant start delay, one s32 per variant, copied from ROM at D_2039A8. */
 typedef struct 
 {
   s32 values[4];
@@ -27,145 +28,150 @@ inline static s8 *inline_fn(void *arg0)
   return (s8 *) arg0;
 }
 
-void update_falling_entity(void *arg0)
+/**
+ * Updates one of the four falling-entity variants (ids 0xC4..0xC7): after a
+ * per-variant delay from the ROM delay table and once flag 0x8E is set, it
+ * accelerates the entity downward, sways it on a sine path and scatters
+ * particle effects in the air column around it, retiring the entity when its
+ * height passes the variant's floor.
+ */
+void update_falling_entity(void *instance)
 {
   Delays delays;
-  f32 sp28[3];
-  f32 sp38[3];
-  f32 temp_fs0;
-  f32 temp_fs0_2;
-  f32 temp_fs0_3;
-  f32 temp_fs0f;
-  f32 temp_fs1;
-  f32 temp_fv0;
-  f32 temp_fv0_2;
-  f32 temp_fv0f;
-  f32 var_fs0;
-  s32 temp_a0_2;
-  s32 temp_ret;
-  s32 temp_v1;
-  s32 temp_v1_2;
-  s32 temp_v1_3;
-  s32 var_v0;
-  s32 var_v0_2;
-  u16 temp_a0;
-  void *temp_s0;
-  void *temp_s1;
+  f32 vel[3];
+  f32 pos[3];
+  f32 size1;
+  f32 size2;
+  f32 size3;
+  f32 sizeScale;
+  f32 vyScale;
+  f32 speed;
+  f32 minTop;
+  f32 zOff;
+  f32 spawnTop;
+  s32 roll;
+  s32 state;
+  s32 timer;
+  s32 pick;
+  s32 frames;
+  u16 variant;
+  void *fall;
+  void *entity;
   float temp;
-  f32 temp_fs0f2;
+  f32 sway;
   void *temp2;
   {
     delays = D_2039A8;
-    temp2 = *((void **) (((char *) arg0) + 8));
-    temp_s1 = temp2;
-    temp_s0 = *((void **) (((char *) temp_s1) + 0x6C));
-    temp_v1 = *((s32 *) (((char *) temp_s0) + 0));
+    temp2 = *((void **) (((char *) instance) + 8));
+    entity = temp2;
+    fall = *((void **) (((char *) entity) + 0x6C));
+    state = *((s32 *) (((char *) fall) + 0));
   }
-  switch (temp_v1)
+  switch (state)
   {
     case 0:
-      temp_a0 = (u16) (*((s16 *) (((char *) arg0) + 0x14)));
-      if (((u32) (temp_a0 - 0xC4)) >= 4U)
+      variant = (u16) (*((s16 *) (((char *) instance) + 0x14)));
+      if (((u32) (variant - 0xC4)) >= 4U)
     {
-      *((s32 *) (((char *) temp_s0) + 0)) = 3;
+      *((s32 *) (((char *) fall) + 0)) = 3;
       return;
     }
-      *((s32 *) (((char *) temp_s0) + 4)) = *(s32 *)((((s32)(temp_a0 << 16) >> 14) + (u32)delays.values) - 0x310);
-      *((s32 *) (((char *) temp_s0) + 0)) = 1;
+      *((s32 *) (((char *) fall) + 4)) = *(s32 *)((((s32)(variant << 16) >> 14) + (u32)delays.values) - 0x310);
+      *((s32 *) (((char *) fall) + 0)) = 1;
       return;
 
     case 1:
       if (flag_is_set(0x8E) != 0)
     {
-      *((s32 *) (((char *) temp_s0) + 0)) = 2;
-      *((f32 *) (((char *) temp_s0) + 8)) = 0.0f;
-      *((f32 *) (((char *) temp_s0) + 0x18)) = 0.0f;
-      *((__repair_vec3 *) (inline_fn(temp_s0) + 0xC)) = *((__repair_vec3 *) (inline_fn(temp_s1) + 0x24));
+      *((s32 *) (((char *) fall) + 0)) = 2;
+      *((f32 *) (((char *) fall) + 8)) = 0.0f;
+      *((f32 *) (((char *) fall) + 0x18)) = 0.0f;
+      *((__repair_vec3 *) (inline_fn(fall) + 0xC)) = *((__repair_vec3 *) (inline_fn(entity) + 0x24));
       return;
     }
       return;
 
     case 2:
-      temp_v1_2 = *((s32 *) (((char *) temp_s0) + 4));
-      if (temp_v1_2 > 0)
+      timer = *((s32 *) (((char *) fall) + 4));
+      if (timer > 0)
     {
       {
-        *((s32 *) (((char *) temp_s0) + 4)) = (s32) (temp_v1_2 - (*((s32 *) (((char *) (&D_80052770)) + 4))));
+        *((s32 *) (((char *) fall) + 4)) = (s32) (timer - (*((s32 *) (((char *) (&D_80052770)) + 4))));
       }
     }
     else
     {
-      var_v0 = *((s32 *) (((char *) (&D_80052770)) + 4));
-      if (var_v0 != 0)
+      frames = *((s32 *) (((char *) (&D_80052770)) + 4));
+      if (frames != 0)
       {
-        f32 limit = *((f32 *) 0x2039B8);
-        f32 acceleration = *((f32 *) 0x2039BC);
+        f32 speedLimit = *((f32 *) 0x2039B8);
+        f32 accel = *((f32 *) 0x2039BC);
         do
         {
-          temp_fv0 = *((f32 *) (((char *) temp_s0) + 8));
-          if (temp_fv0 < limit)
+          speed = *((f32 *) (((char *) fall) + 8));
+          if (speed < speedLimit)
           {
-            *((f32 *) (((char *) temp_s0) + 8)) = (f32) (temp_fv0 + acceleration);
+            *((f32 *) (((char *) fall) + 8)) = (f32) (speed + accel);
           }
-          var_v0 -= 1;
-          *((f32 *) (((char *) temp_s0) + 0x10)) = (f32) ((*((f32 *) (((char *) temp_s0) + 0x10))) - (*((f32 *) (((char *) temp_s0) + 8))));
+          frames -= 1;
+          *((f32 *) (((char *) fall) + 0x10)) = (f32) ((*((f32 *) (((char *) fall) + 0x10))) - (*((f32 *) (((char *) fall) + 8))));
         }
-        while (var_v0 != 0);
+        while (frames != 0);
       }
     }
-      if ((*((f32 *) (((char *) temp_s0) + 0x10))) < ((f32) (-((0xC7 - (*((s16 *) (((char *) arg0) + 0x14)))) * 0x708))))
+      if ((*((f32 *) (((char *) fall) + 0x10))) < ((f32) (-((0xC7 - (*((s16 *) (((char *) instance) + 0x14)))) * 0x708))))
     {
-      *((s32 *) (((char *) temp_s0) + 0)) = 3;
+      *((s32 *) (((char *) fall) + 0)) = 3;
     }
     {
-      *((f32 *) (((char *) temp_s0) + 0x18)) = (f32) ((*((f32 *) (((char *) temp_s0) + 0x18))) + (*((f32 *) 0x2039C0)));
+      *((f32 *) (((char *) fall) + 0x18)) = (f32) ((*((f32 *) (((char *) fall) + 0x18))) + (*((f32 *) 0x2039C0)));
     }
-      *((__repair_vec3 *) (inline_fn(temp_s1) + 0x24)) = *((__repair_vec3 *) (inline_fn(temp_s0) + 0xC));
-      temp_fs0f2 = *((f32 *) 0x2039C4);
-      *((f32 *) (((char *) temp_s1) + 0x28)) = (f32) ((*((f32 *) (((char *) temp_s1) + 0x28))) + (math_sin(*((f32 *) (((char *) temp_s0) + 0x18))) * temp_fs0f2));
-      *((f32 *) (((char *) temp_s1) + 0x24)) = (f32) ((*((f32 *) (((char *) temp_s1) + 0x24))) + (math_cos((*((f32 *) (((char *) temp_s0) + 0x18))) + (*((f32 *) (((char *) temp_s0) + 0x18)))) * (*((f32 *) 0x2039C8))));
-      if ((((u32) (((u16) (*((s16 *) (((char *) arg0) + 0x14)))) - 0xC4)) < 4U) && ((*inline_fn(((char *) temp_s1) + 0x71)) == 0))
+      *((__repair_vec3 *) (inline_fn(entity) + 0x24)) = *((__repair_vec3 *) (inline_fn(fall) + 0xC));
+      sway = *((f32 *) 0x2039C4);
+      *((f32 *) (((char *) entity) + 0x28)) = (f32) ((*((f32 *) (((char *) entity) + 0x28))) + (math_sin(*((f32 *) (((char *) fall) + 0x18))) * sway));
+      *((f32 *) (((char *) entity) + 0x24)) = (f32) ((*((f32 *) (((char *) entity) + 0x24))) + (math_cos((*((f32 *) (((char *) fall) + 0x18))) + (*((f32 *) (((char *) fall) + 0x18)))) * (*((f32 *) 0x2039C8))));
+      if ((((u32) (((u16) (*((s16 *) (((char *) instance) + 0x14)))) - 0xC4)) < 4U) && ((*inline_fn(((char *) entity) + 0x71)) == 0))
     {
-      setMem(sp28, 0, 0xC);
-      *((F32x3 *) (&sp38[0])) = *((F32x3 *) (((char *) temp_s1) + 0x24));
-      temp_ret = randomNext();
-      sp38[0] += (f32) ((temp_ret % 6000) - 0xBB8);
-      temp_fv0_2 = *((f32 *) 0x2039CC);
-      var_fs0 = (f32) (0x251C - (((*((s16 *) (((char *) arg0) + 0x14))) - 0xC4) * 0x708));
-      if (var_fs0 < temp_fv0_2)
+      setMem(vel, 0, 0xC);
+      *((F32x3 *) (&pos[0])) = *((F32x3 *) (((char *) entity) + 0x24));
+      roll = randomNext();
+      pos[0] += (f32) ((roll % 6000) - 0xBB8);
+      minTop = *((f32 *) 0x2039CC);
+      spawnTop = (f32) (0x251C - (((*((s16 *) (((char *) instance) + 0x14))) - 0xC4) * 0x708));
+      if (spawnTop < minTop)
       {
-        var_fs0 = temp_fv0_2;
+        spawnTop = minTop;
       }
-      sp38[1] = (f32) ((randomNext() % ((s32) (var_fs0 - (*((f32 *) 0x2039D0))))) + 0xBB8);
-      temp_v1_3 = randomNext() % 16;
-      if (temp_v1_3 >= 6)
+      pos[1] = (f32) ((randomNext() % ((s32) (spawnTop - (*((f32 *) 0x2039D0))))) + 0xBB8);
+      pick = randomNext() % 16;
+      if (pick >= 6)
       {
-        if (temp_v1_3 < 0xA)
+        if (pick < 0xA)
         {
-          sp38[0] += randomOffset(temp_fs0f2);
-          temp_fs1 = *((f32 *) 0x2039D4);
-          temp_fv0f = sp38[2] + randomOffset(temp_fs0f2);
-          temp_fs0f = *((f32 *) 0x2039D8);
+          pos[0] += randomOffset(sway);
+          vyScale = *((f32 *) 0x2039D4);
+          zOff = pos[2] + randomOffset(sway);
+          sizeScale = *((f32 *) 0x2039D8);
           temp = 0.0f;
-          sp28[2] = temp;
-          sp28[0] = temp;
-          sp38[2] = temp_fv0f;
-          sp28[1] = randomScaled(temp_fs1);
-          temp_fs0 = randomScaled(temp_fs0f) + (*((f32 *) 0x2039DC));
-          *((s16 *) (((char *) spawn_effect(0x2C, sp38, sp28, temp_fs0, randomScaled(*((f32 *) 0x2039E0)) + (*((f32 *) 0x2039E4)), 1)) + 0x70)) = -1;
-          sp28[1] = randomScaled(temp_fs1);
-          temp_fs0_2 = randomScaled(temp_fs0f) + (*((f32 *) 0x2039E8));
-          *((s16 *) (((char *) spawn_effect(0xF, sp38, sp28, temp_fs0_2, randomScaled(*((f32 *) 0x2039EC)) + (*((f32 *) 0x2039F0)), 1)) + 0x70)) = -1;
+          vel[2] = temp;
+          vel[0] = temp;
+          pos[2] = zOff;
+          vel[1] = randomScaled(vyScale);
+          size1 = randomScaled(sizeScale) + (*((f32 *) 0x2039DC));
+          *((s16 *) (((char *) spawn_effect(0x2C, pos, vel, size1, randomScaled(*((f32 *) 0x2039E0)) + (*((f32 *) 0x2039E4)), 1)) + 0x70)) = -1;
+          vel[1] = randomScaled(vyScale);
+          size2 = randomScaled(sizeScale) + (*((f32 *) 0x2039E8));
+          *((s16 *) (((char *) spawn_effect(0xF, pos, vel, size2, randomScaled(*((f32 *) 0x2039EC)) + (*((f32 *) 0x2039F0)), 1)) + 0x70)) = -1;
           return;
         }
-        if (temp_v1_3 < 0xE)
+        if (pick < 0xE)
         {
           f32 zero = 0.0f;
-          sp28[2] = zero;
-          sp28[1] = zero;
-          sp28[0] = zero;
-          temp_fs0_3 = randomScaled(*((f32 *) 0x2039F4)) + (*((f32 *) 0x2039F8));
-          *((s16 *) (((char *) spawn_effect(0x2D, sp38, sp28, temp_fs0_3, randomScaled(*((f32 *) 0x2039FC)) + (*((f32 *) 0x203A00)), 1)) + 0x70)) = -1;
+          vel[2] = zero;
+          vel[1] = zero;
+          vel[0] = zero;
+          size3 = randomScaled(*((f32 *) 0x2039F4)) + (*((f32 *) 0x2039F8));
+          *((s16 *) (((char *) spawn_effect(0x2D, pos, vel, size3, randomScaled(*((f32 *) 0x2039FC)) + (*((f32 *) 0x203A00)), 1)) + 0x70)) = -1;
         }
       }
     }
@@ -174,5 +180,3 @@ void update_falling_entity(void *arg0)
   }
 
 }
-
-

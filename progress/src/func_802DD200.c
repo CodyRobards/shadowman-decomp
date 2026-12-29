@@ -47,8 +47,8 @@ typedef struct {
 s32 func_802DECCC(Pfs *);
 s32 func_802DE788(Pfs *);
 s32 func_802DD63C(Pfs *, Cache *);
-s32 func_80114D60(s32, s32, s32, u8 *);
-s32 func_80115120(s32, s32, s32, u8 *, s32);
+s32 pfs_raw_read(s32, s32, s32, u8 *);
+s32 pfs_raw_write(s32, s32, s32, u8 *, s32);
 s32 func_802DE974(Pfs *, u8 *, u8, u8);
 s32 func_802DD788(Pfs *, InodeUnit, Cache *);
 s32 func_802DED94(Pfs *);
@@ -84,7 +84,7 @@ s32 func_802DD200(Pfs *pfs)
         return ret;
     }
     for (j = 0; j < pfs->dir_size; j++) {
-        ret = func_80114D60(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
+        ret = pfs_raw_read(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
         if (ret != 0) {
             return ret;
         }
@@ -123,7 +123,7 @@ s32 func_802DD200(Pfs *pfs)
                         return ret;
                     }
                 }
-                ret = func_80115120(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
+                ret = pfs_raw_write(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
                 if (ret != 0) {
                     return ret;
                 }
@@ -143,7 +143,7 @@ s32 func_802DD200(Pfs *pfs)
                         return ret;
                     }
                 }
-                ret = func_80115120(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
+                ret = pfs_raw_write(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
                 if (ret != 0) {
                     return ret;
                 }
@@ -152,7 +152,7 @@ s32 func_802DD200(Pfs *pfs)
         }
     }
     for (j = 0; j < pfs->dir_size; j++) {
-        ret = func_80114D60(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
+        ret = pfs_raw_read(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
         if (ret != 0) {
             return ret;
         }

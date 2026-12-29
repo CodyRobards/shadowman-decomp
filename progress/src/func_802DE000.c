@@ -26,7 +26,7 @@ typedef struct {
     u8 activebank;
 } Pfs_802DE000;
 
-s32 func_80114D60(void *, s32, u16, u8 *);
+s32 pfs_raw_read(void *, s32, u16, u8 *);
 s32 func_802DE330(Pfs_802DE000 *, PackId_802DE000 *, PackId_802DE000 *);
 s32 func_802DE618(Pfs_802DE000 *, PackId_802DE000 *);
 s32 func_802DED94(Pfs_802DE000 *);
@@ -48,7 +48,7 @@ s32 func_802DE000(Pfs_802DE000 *pfs) {
             return ret;
         }
     }
-    ret = func_80114D60(pfs->queue, pfs->channel, 1, temp);
+    ret = pfs_raw_read(pfs->queue, pfs->channel, 1, temp);
     if (ret != 0) {
         return ret;
     }
@@ -86,7 +86,7 @@ s32 func_802DE000(Pfs_802DE000 *pfs) {
     pfs->inode_start_page = pfs->banks * 2 + 3;
     pfs->minode_table = (pfs->banks + 1) * 8;
     pfs->dir_table = pfs->minode_table + pfs->banks * 8;
-    ret = func_80114D60(pfs->queue, pfs->channel, 7, pfs->label);
+    ret = pfs_raw_read(pfs->queue, pfs->channel, 7, pfs->label);
     if (ret != 0) {
         return ret;
     }

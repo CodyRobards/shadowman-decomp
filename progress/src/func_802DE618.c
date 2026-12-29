@@ -1,5 +1,5 @@
-s32 func_80114D60(s32, s32, u16, u16 *);
-s32 func_80115120(s32, s32, u16, u16 *, s32);
+s32 pfs_raw_read(s32, s32, u16, u16 *);
+s32 pfs_raw_write(s32, s32, u16, u16 *, s32);
 s32 func_802DED94(void *);
 
 static inline void checksum_802DE618(u16 *data, u16 *sum, u16 *inv) {
@@ -35,7 +35,7 @@ s32 func_802DE618(u8 *arg0, u16 *arg1) {
     ids[2] = 4;
     ids[3] = 6;
     for (i = 1; i < 4; i++) {
-        r = func_80114D60(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[i], arg1);
+        r = pfs_raw_read(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[i], arg1);
         if (r != 0) {
             return r;
         }
@@ -49,7 +49,7 @@ s32 func_802DE618(u8 *arg0, u16 *arg1) {
     }
     for (j = 0; j < 4; j++) {
         if (j != i) {
-            r = func_80115120(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[j], arg1, 1);
+            r = pfs_raw_write(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[j], arg1, 1);
             if (r != 0) {
                 return r;
             }

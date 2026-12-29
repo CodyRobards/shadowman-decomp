@@ -5,7 +5,7 @@ typedef struct { s32 status; s32 queue; s32 channel; u8 pad0C[0x44]; s32 dir_siz
 typedef struct { u32 file_size; u32 game_code; u16 company_code; u8 ext_name[4]; u8 game_name[16]; } StateCAF0;
 s32 func_802DECCC(PfsCAF0 *);
 s32 func_802DED94(PfsCAF0 *);
-s32 func_80114D60(s32, s32, u16, u8 *);
+s32 pfs_raw_read(s32, s32, u16, u8 *);
 s32 func_802DE974(PfsCAF0 *, InodeCAF0 *, u8, u8);
 
 s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
@@ -34,7 +34,7 @@ s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
             return ret;
         }
     }
-    if ((ret = func_80114D60(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
+    if ((ret = pfs_raw_read(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
         return ret;
     }
     if (dir.company_code == 0 || dir.game_code == 0) {

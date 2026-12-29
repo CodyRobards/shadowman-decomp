@@ -5,10 +5,10 @@ typedef struct { s32 status; s32 queue; s32 channel; u8 pad0C[0x52]; u16 dir_tab
 s32 func_802DECCC(PfsC650 *);
 s32 func_802DED94(PfsC650 *);
 s32 func_802DE1B0(PfsC650 *, u16, u32, u8 *, u8 *, s32 *);
-s32 func_80114D60(s32, s32, u16, u8 *);
+s32 pfs_raw_read(s32, s32, u16, u8 *);
 s32 func_802DE974(PfsC650 *, InodeC650 *, u8, u8);
 s32 func_802DC87C(PfsC650 *, InodeC650 *, u8, u16 *, u8, PageC650 *, s32);
-s32 func_80115120(s32, s32, u16, u8 *, s32);
+s32 pfs_raw_write(s32, s32, u16, u8 *, s32);
 
 s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name)
 {
@@ -43,7 +43,7 @@ s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
     if (file_no == -1) {
         return 5;
     }
-    if ((ret = func_80114D60(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
+    if ((ret = pfs_raw_read(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
         return ret;
     }
     startpage = dir.start_page.b.page;
@@ -77,7 +77,7 @@ s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
         dir.ext_name[i] = 0;
     }
     dir.status = 0;
-    ret = func_80115120(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir, 0);
+    ret = pfs_raw_write(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir, 0);
     return ret;
 }
 

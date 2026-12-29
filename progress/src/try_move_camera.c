@@ -10,14 +10,14 @@ typedef struct {
 void func_80234CDC(void);
 void func_80234CE8(Vec3f *, f32);
 void func_8023567C(Sweep *, f32);
-void func_80239A3C(f32);
+void buildYawMatrix(f32);
 void func_802657F8(void);
-extern f32 D_8002D390[9];
+extern f32 gYawMatrix[9];
 extern AnimInfo D_8003A4F4[];
 extern Sweep D_800453D8;
 extern s16 D_8007551C;
-extern Player D_80075568;
-extern Vec3f D_8007BE08;
+extern Player gCamera;
+extern Vec3f gCameraOffset;
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
 {
@@ -29,26 +29,26 @@ static inline void xform(f32 *dst, f32 *v, f32 *m)
     dst[2] = x * m[6] + y * m[7] + z * m[8];
 }
 
-s32 func_802BAC20(f32 rise, f32 reach)
+s32 try_move_camera(f32 rise, f32 reach)
 {
     Vec3f local;
     Vec3f step;
     Vec3f old;
     f32 dx, dy, dz;
 
-    old = D_80075568.pos;
+    old = gCamera.pos;
     local.x = 0.0f;
     local.y = 0.0f;
     local.z = reach;
     if (D_8003A4F4[D_8007551C].speed < 0.0f) {
         local.z = -reach;
     }
-    func_80239A3C(D_80075568.yaw);
-    xform((f32 *)&step, (f32 *)&local, D_8002D390);
+    buildYawMatrix(gCamera.yaw);
+    xform((f32 *)&step, (f32 *)&local, gYawMatrix);
     step.y = rise;
-    D_800453D8.start.x = D_80075568.pos.x;
-    D_800453D8.start.y = D_80075568.pos.y;
-    D_800453D8.start.z = D_80075568.pos.z;
+    D_800453D8.start.x = gCamera.pos.x;
+    D_800453D8.start.y = gCamera.pos.y;
+    D_800453D8.start.z = gCamera.pos.z;
     D_800453D8.motion.x = -step.x * 0.1f;
     D_800453D8.motion.y = rise;
     D_800453D8.motion.z = -step.z * 0.1f;
@@ -56,15 +56,15 @@ s32 func_802BAC20(f32 rise, f32 reach)
     D_800453D8.direction.y = D_800453D8.motion.y;
     D_800453D8.direction.z = D_800453D8.motion.z;
     func_80234CDC();
-    func_80234CE8(&D_80075568.pos, D_800453D8.radius);
+    func_80234CE8(&gCamera.pos, D_800453D8.radius);
     func_802657F8();
     func_8023567C(&D_800453D8, 0.0f);
-    D_80075568.pos.x = D_800453D8.end.x;
-    D_80075568.pos.y = D_800453D8.end.y;
-    D_80075568.pos.z = D_800453D8.end.z;
-    D_800453D8.start.x = D_80075568.pos.x;
-    D_800453D8.start.y = D_80075568.pos.y;
-    D_800453D8.start.z = D_80075568.pos.z;
+    gCamera.pos.x = D_800453D8.end.x;
+    gCamera.pos.y = D_800453D8.end.y;
+    gCamera.pos.z = D_800453D8.end.z;
+    D_800453D8.start.x = gCamera.pos.x;
+    D_800453D8.start.y = gCamera.pos.y;
+    D_800453D8.start.z = gCamera.pos.z;
     D_800453D8.motion.x = step.x * 1.1f;
     D_800453D8.motion.y = 0.0f;
     D_800453D8.motion.z = step.z * 1.1f;
@@ -72,21 +72,21 @@ s32 func_802BAC20(f32 rise, f32 reach)
     D_800453D8.direction.y = D_800453D8.motion.y;
     D_800453D8.direction.z = D_800453D8.motion.z;
     func_80234CDC();
-    func_80234CE8(&D_80075568.pos, D_800453D8.radius);
+    func_80234CE8(&gCamera.pos, D_800453D8.radius);
     func_802657F8();
     func_8023567C(&D_800453D8, 0.0f);
-    D_80075568.pos.x = D_800453D8.end.x;
-    D_80075568.pos.y = D_800453D8.end.y;
-    D_80075568.pos.z = D_800453D8.end.z;
-    dx = D_80075568.pos.x - old.x;
-    dy = D_80075568.pos.y - old.y;
-    dz = D_80075568.pos.z - old.z;
+    gCamera.pos.x = D_800453D8.end.x;
+    gCamera.pos.y = D_800453D8.end.y;
+    gCamera.pos.z = D_800453D8.end.z;
+    dx = gCamera.pos.x - old.x;
+    dy = gCamera.pos.y - old.y;
+    dz = gCamera.pos.z - old.z;
     if (fabsf(dy - rise) > 20.0f || fabsf(dx - step.x) > 20.0f || fabsf(dz - step.z) > 20.0f) {
-        D_80075568.pos = old;
+        gCamera.pos = old;
         return 0;
     }
-    D_8007BE08.x += dx;
-    D_8007BE08.y += dy;
-    D_8007BE08.z += dz;
+    gCameraOffset.x += dx;
+    gCameraOffset.y += dy;
+    gCameraOffset.z += dz;
     return 1;
 }

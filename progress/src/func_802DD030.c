@@ -26,7 +26,7 @@ typedef struct {
     u16 inverted_checksum;
 } PackId802DD030;
 
-s32 func_80114D60(void *, s32, s32, void *);
+s32 pfs_raw_read(void *, s32, s32, void *);
 void func_80115764(void);
 void releasePadReadLock(void);
 s32 func_802DCE50(void *, s32);
@@ -59,7 +59,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     if (ret != 0) {
         return ret;
     }
-    ret = func_80114D60(pfs->queue, pfs->channel, 1, temp);
+    ret = pfs_raw_read(pfs->queue, pfs->channel, 1, temp);
     if (ret != 0) {
         return ret;
     }
@@ -91,7 +91,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     pfs->inode_start_page = pfs->banks * 2 + 3;
     pfs->minode_table = (pfs->banks + 1) * 8;
     pfs->dir_table = pfs->minode_table + pfs->banks * 8;
-    ret = func_80114D60(pfs->queue, pfs->channel, 7, pfs->label);
+    ret = pfs_raw_read(pfs->queue, pfs->channel, 7, pfs->label);
     if (ret != 0) {
         return ret;
     }

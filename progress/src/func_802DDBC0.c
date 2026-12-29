@@ -20,8 +20,8 @@ typedef struct {
     u8 name[23];
 } PakFileDirectory;
 
-s32 func_80114D60(void *, s32, u16, u8 *);
-s32 func_80115120(void *, s32, u16, u8 *, s32);
+s32 pfs_raw_read(void *, s32, u16, u8 *);
+s32 pfs_raw_write(void *, s32, u16, u8 *, s32);
 s32 func_802DE974(PakFileSystem *, u8 *, u8, u8);
 s32 func_802DECCC(PakFileSystem *);
 s32 func_802DED94(PakFileSystem *);
@@ -70,7 +70,7 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
             return ret;
         }
     }
-    ret = func_80114D60(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir);
+    ret = pfs_raw_read(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir);
     if (ret != 0) {
         return ret;
     }
@@ -119,9 +119,9 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
             }
             address = page.parts.page * 8 + block;
             if (!write) {
-                ret = func_80114D60(pak->queue, pak->channel, address, data);
+                ret = pfs_raw_read(pak->queue, pak->channel, address, data);
             } else {
-                ret = func_80115120(pak->queue, pak->channel, address, data, 0);
+                ret = pfs_raw_write(pak->queue, pak->channel, address, data, 0);
             }
             data += 32;
             if (ret != 0) {
@@ -138,7 +138,7 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
         if (ret != 0) {
             return ret;
         }
-        ret = func_80115120(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir, 0);
+        ret = pfs_raw_write(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir, 0);
         if (ret != 0) {
             return ret;
         }

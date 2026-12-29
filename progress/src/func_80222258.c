@@ -6,7 +6,7 @@ s32 func_80114000();
 s32 func_80114094();
 s32 func_801141E0();
 s32 func_801144F0();
-s32 func_80114878();
+s32 pfs_init_pak();
 s32 receiveMessage();
 s32 sendMessage();
 s32 func_80116FE0();
@@ -31,7 +31,7 @@ void func_80222258(void) {
     temp_s0 = (s32 *)D_80058F34;
     func_80114094(temp_s0);
     temp_s1 = (s32 *)((char *)temp_s0 - 0x2C);
-    func_80114878(temp_s1, (char *)temp_s1 + 0xAC, 0);
+    pfs_init_pak(temp_s1, (char *)temp_s1 + 0xAC, 0);
     temp_s0 = (s32 *)((char *)temp_s1 + 0xAC);
     func_801144F0(temp_s0);
     func_801144F0(temp_s0);
