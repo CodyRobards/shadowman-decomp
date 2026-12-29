@@ -57,7 +57,7 @@ typedef struct S_func_8029706C_arg1 {
 } S_func_8029706C_arg1;
 
 /* printf field state: vformat casts its local `Pft` to this type, and
- * format_convert / format_number read the fields below.
+ * format_convert / func_80119190 read the fields below.
  *   unk_00, unk_04  union { s64 ll; f64 ld; } - the argument value being rendered
  *   unk_08          u8 *  - where the next segment is written (into vformat's field[])
  *   unk_0C          n0    - characters in segment 0 (the sign / prefix)
@@ -92,8 +92,8 @@ typedef struct S_func_80118D24_arg0 {
 } S_func_80118D24_arg0;
 void format_convert(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
 s32 str_len(u8 *);
-void format_number(S_func_80118D24_arg0 *, u8);
-void format_float_stub();
+void func_80119190(S_func_80118D24_arg0 *, u8);
+void func_80119470();
 
 extern void (*jtbl_218A50[])(void *);
 extern void *jtbl_1026B8[];
