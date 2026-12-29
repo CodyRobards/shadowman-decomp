@@ -1,6 +1,6 @@
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
-void anglesToMatrix(f32 *arg0, f32 *arg1) {
+void func_80239AEC(f32 *arg0, f32 *arg1) {
     f32 x0 = arg0[0];
     f32 k = *(f32 *)0x2024A0;
     f32 a0 = func_80113BE0(x0 * k);
