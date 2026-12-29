@@ -42,7 +42,7 @@ void func_80297174(Particle802A12A8 *, f32);
 extern Tex802A12A8 *gLoadedObject;
 extern Clock802A12A8 gEffectState;
 
-void func_802A12A8(Particle802A12A8 *p)
+void update_effect_particle(Particle802A12A8 *p)
 {
     Vtx802A12A8 *v;
     f32 x, y;

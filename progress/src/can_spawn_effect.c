@@ -5,7 +5,7 @@ void play_indexed_sound(void *, s32);
 extern u8 gCameraPos[];
 extern u8 D_8007DB81;
 
-s32 func_802A6650(Obj802A6650 *obj) {
+s32 can_spawn_effect(Obj802A6650 *obj) {
     if (D_8007DB81 != 1) {
         switch (obj->sub->state) {
         case 0:

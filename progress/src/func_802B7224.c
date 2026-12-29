@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK *D_8007BD60;
+extern M2C_UNK *gFreeSpawnNodes;
 
 M2C_UNK *func_802B7224(void) {
     M2C_UNK **__base_D_8007BD60;
     M2C_UNK *temp_a0;
     M2C_UNK *temp_s0;
 
-    __base_D_8007BD60 = &D_8007BD60;
+    __base_D_8007BD60 = &gFreeSpawnNodes;
     temp_s0 = (*__base_D_8007BD60);
     temp_a0 = temp_s0;
     (*__base_D_8007BD60) = *temp_s0;

@@ -39,7 +39,7 @@ M2C_UNK func_80277F10();                            /* extern */
 M2C_UNK func_80285B4C();                            /* extern */
 M2C_UNK func_8029EEBC(void *);                      /* extern */
 M2C_UNK func_802BA110();              /* extern */
-M2C_UNK func_802BB6C4(void *);
+M2C_UNK update_camera_aim(void *);
 s32 set_active_model(s32, s8, M2C_UNK);                /* extern */
 typedef struct {
     char pad0[0x60];
@@ -163,7 +163,7 @@ void func_80276424(Obj *arg0) {
     s6 = D_8005EA0C;
     s2 = NULL;
     if (gUpdateFlags & 1) {
-        func_802BB6C4(arg0);
+        update_camera_aim(arg0);
         if (!(gUpdateFlags & 1)) {
             goto part2;
         }

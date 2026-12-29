@@ -73,8 +73,8 @@ typedef struct
 extern GlobalU16 D_8005EA0E;
 typedef struct { SpawnVec rot; u8 pad0C[0x1C]; f32 m[3][3]; } View;
 extern View D_80075574;
-extern SpawnNode *D_8007BD60;
-extern SpawnNode *D_8007BD64;
+extern SpawnNode *gFreeSpawnNodes;
+extern SpawnNode *gActiveSpawnNodes;
 s32 playSound(s16, s32, s32);
 void *play_sound_at(s32, s32, s16);
 s8 *setMem(s8 *, s8, s32);
@@ -83,10 +83,10 @@ void transform_vec3(void *, void *, void *);
 void transformVector(f32, f32, f32, void *, void *);
 void vec3_normalize(void *);
 void play_effect_sound(void *, s32);
-s32 func_802A6650(SpawnDef *);
+s32 can_spawn_effect(SpawnDef *);
 static inline SpawnNode *popNode(void) {
-    SpawnNode *n = D_8007BD60;
-    D_8007BD60 = n->next;
+    SpawnNode *n = gFreeSpawnNodes;
+    gFreeSpawnNodes = n->next;
     setMem((s8 *) n, 0, 0x9C);
     return n;
 }
@@ -98,13 +98,13 @@ SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flag
     SpawnVec projected;
     SpawnVec offset;
 
-    if (D_8007BD60 == NULL) {
+    if (gFreeSpawnNodes == NULL) {
         return NULL;
     }
     if (info == NULL) {
         return NULL;
     }
-    if (!(u8) func_802A6650(info)) {
+    if (!(u8) can_spawn_effect(info)) {
         if (info->entries[0].sound4C.word != -1) {
             playSound(info->entries[0].sound4C.half.low, (s32) pos, 0);
         }
@@ -165,11 +165,11 @@ SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flag
             node->sound = play_sound_at((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
         }
     }
-    node->next = D_8007BD64;
-    if (D_8007BD64 != NULL) {
-        D_8007BD64->prev = node;
+    node->next = gActiveSpawnNodes;
+    if (gActiveSpawnNodes != NULL) {
+        gActiveSpawnNodes->prev = node;
     }
     node->prev = NULL;
-    D_8007BD64 = node;
+    gActiveSpawnNodes = node;
     return node;
 }

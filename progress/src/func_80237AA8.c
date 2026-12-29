@@ -2,7 +2,7 @@ typedef struct { s16 a; s16 b; u8 pad4[0x28]; s32 c; u8 pad30[4]; s32 d; u8 pad3
 extern u32 D_8006973C;
 extern Ent5C *gEntityPool;
 extern void *D_8007BAF4;
-extern void *D_8007BD64;
+extern void *gActiveSpawnNodes;
 
 void func_80237AA8(void) {
     u32 i;
@@ -24,7 +24,7 @@ void func_80237AA8(void) {
         }
         p = next;
     }
-    p = D_8007BD64;
+    p = gActiveSpawnNodes;
     while (p != NULL) {
         u8 *next = *(u8 **)p;
         if (p[0x50] & 1) {

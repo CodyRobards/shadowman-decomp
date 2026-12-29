@@ -37,7 +37,7 @@ s32 func_80237428(void);
 extern s32 gFrameCount;
 extern Glow *gEntityPool;
 extern ObjB *D_8007BAF4;
-extern ObjA *D_8007BD64;
+extern ObjA *gActiveSpawnNodes;
 
 void func_80237884(void) {
     ObjA *a;
@@ -49,7 +49,7 @@ void func_80237884(void) {
   
 
     gFrameCount++;
-    a = D_8007BD64;
+    a = gActiveSpawnNodes;
     if (a != NULL) {
         do {
             nextA = a->next;

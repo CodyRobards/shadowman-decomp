@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_802329F0(void *, s32, s32);        /* extern */
-extern void *D_8007BD64;
+extern void *gActiveSpawnNodes;
 extern s32 gEffectState;
 
 void func_802A6334(void) {
@@ -12,7 +12,7 @@ void func_802A6334(void) {
     void *temp_s2;
     void *var_s0;
 
-    var_s0 = D_8007BD64;
+    var_s0 = gActiveSpawnNodes;
     if (var_s0 != NULL) {
         do {
             temp_s1 = (*(void **)((char *)(var_s0) + 8));

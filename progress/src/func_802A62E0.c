@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8007BD60;
-extern void *D_8007BD64;
+extern void *gFreeSpawnNodes;
+extern void *gActiveSpawnNodes;
 
 void func_802A62E0(void *arg0) {
     void **temp_v1;
@@ -23,7 +23,7 @@ void func_802A62E0(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, void ***, 4);
     M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) & 0xFE);
     if (temp_v1 == NULL) {
-        D_8007BD64 = M2C_FIELD(arg0, void **, 0);
+        gActiveSpawnNodes = M2C_FIELD(arg0, void **, 0);
     } else {
         *temp_v1 = M2C_FIELD(arg0, void **, 0);
     }
@@ -31,8 +31,8 @@ void func_802A62E0(void *arg0) {
     if (temp_v1_2 != NULL) {
         M2C_FIELD(temp_v1_2, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
     }
-    temp_v1_3 = D_8007BD60;
-    D_8007BD60 = arg0;
+    temp_v1_3 = gFreeSpawnNodes;
+    gFreeSpawnNodes = arg0;
     M2C_FIELD(arg0, void **, 0) = temp_v1_3;
 }
 
