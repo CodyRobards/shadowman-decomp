@@ -54,16 +54,25 @@ typedef struct
   u8 pad_00[0x14];
   f32 step;
 } TrailTime;
-extern TrailTime D_8007DB78;
-f32 func_8022EBE8(f32);
-f32 func_8025D960(TrailVec *);
-void func_8023FA1C(TrailVec *, TrailVec *, TrailQuat *);
-void func_8023F818(TrailQuat *, f32);
-void func_8023F58C(void *, void *, void *);
-void func_802A6808(TrailObject *);
-void func_802AAFC8(TrailObject *object)
+extern TrailTime gEffectState;
+f32 randomOffset(f32);
+f32 vec3_normalize(TrailVec *);
+void quat_from_vectors(TrailVec *, TrailVec *, TrailQuat *);
+void quat_limit_w(TrailQuat *, f32);
+void quat_rotate_vec(void *, void *, void *);
+void update_effect(TrailObject *);
+/**
+ * Updates one trail effect object for a frame: it pushes the object's position onto the front of each
+ * of its five 10-point trail strips (shuffling the older points back with random jitter), then
+ * advances the object. When flag 4 is clear it runs contact processing through update_effect and
+ * applies gravity if the effect entry asks for it; with the flag set it moves toward its target,
+ * turning its velocity onto the target direction with a rotation clamped by quat_limit_w and
+ * multiplying it by 12 (mode 0), or in mode 1 first copying the tracked target from its history and
+ * boosting by 15 when still mo
+ */
+void update_trail_object(TrailObject *object)
 {
-  u32 trail = 0;
+  u32 strip = 0;
   TrailDefinition *definition = object->definition;
   TrailHistory *history = object->history;
   TrailHistory *base = history;
@@ -75,45 +84,45 @@ void func_802AAFC8(TrailObject *object)
     if (base != NULL)
     {
       s32 i = 9;
-do {base->points[trail][i].x = base->points[trail][i-1].x + func_8022EBE8(8.0f);
-base->points[trail][i].y = base->points[trail][i-1].y + func_8022EBE8(8.0f);
-base->points[trail][i].z = base->points[trail][i-1].z + func_8022EBE8(8.0f);
+do {base->points[strip][i].x = base->points[strip][i-1].x + randomOffset(8.0f);
+base->points[strip][i].y = base->points[strip][i-1].y + randomOffset(8.0f);
+base->points[strip][i].z = base->points[strip][i-1].z + randomOffset(8.0f);
  i--; } while (i != 0);
-      base->points[trail][0] = object->position;
-      if ((++base->counts[trail]) > 10U)
+      base->points[strip][0] = object->position;
+      if ((++base->counts[strip]) > 10U)
       {
-        base->counts[trail] = 10;
+        base->counts[strip] = 10;
       }
     }
-    trail++;
+    strip++;
   }
-  while (trail < 5U);
+  while (strip < 5U);
   if (!(object->flags & 4))
   {
-    func_802A6808(object);
+    update_effect(object);
     if (object->definition->entries[object->entry].flags & 1)
     {
-      object->velocity.y -= D_8007DB78.step * 0.9f;
+      object->velocity.y -= gEffectState.step * 0.9f;
     }
   }
   else
     if (object->mode == 0)
   {
-    object->position.x += object->velocity.x * D_8007DB78.step;
-    object->position.y += object->velocity.y * D_8007DB78.step;
-    object->position.z += object->velocity.z * D_8007DB78.step;
+    object->position.x += object->velocity.x * gEffectState.step;
+    object->position.y += object->velocity.y * gEffectState.step;
+    object->position.z += object->velocity.z * gEffectState.step;
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
-    if (50.0f < func_8025D960(&delta))
+    if (50.0f < vec3_normalize(&delta))
     {
       if (object->arrived == 0)
       {
         direction = object->velocity;
-        func_8025D960(&direction);
-        func_8023FA1C(&direction, &delta, &rotation);
-        func_8023F818(&rotation, 0.97814f);
-        func_8023F58C(&rotation, &direction, &object->velocity);
+        vec3_normalize(&direction);
+        quat_from_vectors(&direction, &delta, &rotation);
+        quat_limit_w(&rotation, 0.97814f);
+        quat_rotate_vec(&rotation, &direction, &object->velocity);
         object->velocity.x *= 12.0f;
         object->velocity.y *= 12.0f;
         object->velocity.z *= 12.0f;
@@ -132,25 +141,25 @@ base->points[trail][i].z = base->points[trail][i-1].z + func_8022EBE8(8.0f);
     {
       object->target = *history->target;
     }
-    object->position.x += object->velocity.x * D_8007DB78.step;
-    object->position.y += object->velocity.y * D_8007DB78.step;
-    object->position.z += object->velocity.z * D_8007DB78.step;
+    object->position.x += object->velocity.x * gEffectState.step;
+    object->position.y += object->velocity.y * gEffectState.step;
+    object->position.z += object->velocity.z * gEffectState.step;
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
-    if (100.0f < func_8025D960(&delta))
+    if (100.0f < vec3_normalize(&delta))
     {
       direction = object->velocity;
-      func_8025D960(&direction);
-      func_8023FA1C(&direction, &delta, &rotation);
-      func_8023F818(&rotation, 0.97814f);
-      func_8023F58C(&rotation, &direction, &object->velocity);
+      vec3_normalize(&direction);
+      quat_from_vectors(&direction, &delta, &rotation);
+      quat_limit_w(&rotation, 0.97814f);
+      quat_rotate_vec(&rotation, &direction, &object->velocity);
       object->velocity.x *= 15.0f;
       object->velocity.y *= 15.0f;
       object->velocity.z *= 15.0f;
     }
   }
-  object->lifetime = object->lifetime - D_8007DB78.step;
+  object->lifetime = object->lifetime - gEffectState.step;
   if (object->lifetime <= 0.0f)
   {
     object->lifetime = 0.0f;
