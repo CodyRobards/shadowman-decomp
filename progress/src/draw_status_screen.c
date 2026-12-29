@@ -44,9 +44,15 @@ inline static const f32 inline_fn()
   return *((const f32 *) 0x2013F4);
 }
 
-void draw_status_screen(S_func_80227E00_arg0 *arg0)
+/**
+ * Draws the level status screen: it queues the status icons selected by D_80030E40's flags down the
+ * left column, prints the level's entryStats figures and statValue with their icons on the right, and
+ * draws the level's name (func_8025FD6C) centred at the top. Everything is tinted with the widget's
+ * fade alpha, which set_hud_alpha applies at the end; the stats block is skipped on level 0x15.
+ */
+void draw_status_screen(S_func_80227E00_arg0 *widget)
 {
-  S_D_80030610 *tab1;
+  S_D_80030610 *stats;
   u8 icons[8];
   Color color;
   char buf[256];
@@ -54,12 +60,12 @@ void draw_status_screen(S_func_80227E00_arg0 *arg0)
   f32 sy;
   S_D_80030E40 *state;
   s8 count;
-  s16 x;
-  s16 idx;
+  s16 iconY;
+  s16 statRow;
   S_D_80030610 *entry;
-  f32 f;
-  f32 lim;
-  f32 y;
+  f32 fade;
+  f32 limit;
+  f32 statY;
   state = &D_80030E40;
   color = D_2013D8;
   count = 0;
@@ -80,50 +86,50 @@ void draw_status_screen(S_func_80227E00_arg0 *arg0)
   {
     icons[count++] = 0;
   }
-  func_8022A358(arg0, arg0->unk38, &sx, &sy);
-  f = func_8022A308(arg0, arg0->unk38) * (*((const f32 *) 0x2013E4));
-  lim = *((const f32 *) 0x2013E8);
+  func_8022A358(widget, widget->unk38, &sx, &sy);
+  fade = func_8022A308(widget, widget->unk38) * (*((const f32 *) 0x2013E4));
+  limit = *((const f32 *) 0x2013E8);
   {
     u32 t;
-    if (!(lim <= f))
+    if (!(limit <= fade))
     {
-      t = (s32) f;
+      t = (s32) fade;
     }
     else
     {
-      t = ((s32) (f - lim)) | 0x80000000;
+      t = ((s32) (fade - limit)) | 0x80000000;
     }
     color.a = t;
   }
   if (count != 0)
   {
-    x = 30;
+    iconY = 30;
     for (count--; count >= 0; count--)
     {
-      func_8021F8CC(*((const f32 *) 0x2013EC), x, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[icons[count]] + 32, gIconIds[icons[count]], 0, 0, color.r, color.g, color.b, color.a);
-      x += 36;
+      func_8021F8CC(*((const f32 *) 0x2013EC), iconY, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[icons[count]] + 32, gIconIds[icons[count]], 0, 0, color.r, color.g, color.b, color.a);
+      iconY += 36;
     }
 
   }
   if (gLevelId != 0x15)
   {
-    y = inline_fn();
-    func_8021F8CC(*((const f32 *) 0x2013F0), y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 34, gIconIds[4] + 32, gIconIds[4], 0, 0, color.r, color.g, color.b, color.a);
-    do { idx = ((s16 *) (&gLevelId))[1];
-    if (idx > (16 - 1))
+    statY = inline_fn();
+    func_8021F8CC(*((const f32 *) 0x2013F0), statY, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 34, gIconIds[4] + 32, gIconIds[4], 0, 0, color.r, color.g, color.b, color.a);
+    do { statRow = ((s16 *) (&gLevelId))[1];
+    if (statRow > (16 - 1))
     {
-      idx -= 16;
+      statRow -= 16;
     }
-    tab1 = entryStats;
+    stats = entryStats;
     ;
-    func_801186D0(buf, D_2013DC, (tab1 + idx)->unk1);
+    func_801186D0(buf, D_2013DC, (stats + statRow)->unk1);
     func_80221CE8(statsFont, buf, 155, 50, 0, color, sx, sy);
-    func_8021F8CC(*((const f32 *) 0x2013F8), y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[5] + 32, gIconIds[5], 0, 0, color.r, color.g, color.b, color.a); } while (0);
-    func_801186D0(buf, D_2013DC, (tab1 + idx)->unk0);
+    func_8021F8CC(*((const f32 *) 0x2013F8), statY, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[5] + 32, gIconIds[5], 0, 0, color.r, color.g, color.b, color.a); } while (0);
+    func_801186D0(buf, D_2013DC, (stats + statRow)->unk0);
     func_80221CE8(statsFont, buf, 155, 70, 0, color, sx, sy);
     func_801186D0(buf, D_2013DC, statValue);
     func_80221CE8(statsFont, buf, 185, 50, 0, color, sx, sy);
-    func_8021F8CC(*((const f32 *) 0x2013FC), y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[5] + 32, gIconIds[5], 0, 0, color.r, color.g, color.b, color.a);
+    func_8021F8CC(*((const f32 *) 0x2013FC), statY, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[5] + 32, gIconIds[5], 0, 0, color.r, color.g, color.b, color.a);
     func_80221CE8(statsFont, D_2013E0, 185, 70, 0, color, sx, sy);
   }
   func_80221CE8(menuFont, func_8025FD6C(gLevelId), 160, 20, 1, color, sx, sy);

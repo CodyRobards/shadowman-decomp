@@ -12782,14 +12782,6 @@
   "score_after": 38095
  },
  {
-  "function": "draw_status_screen",
-  "text": "Recovered the candidate but compiler attempt failed because my rewrite omitted M2C helper and stack-slot macros; no assembly comparison was made. Prior session also reported D_80059644 and func_801186D0 declarations as issues. Next step: restore the full candidate preamble (M2C_FIELD, M2C_UNALIGNED32, sp40/sp48/sp49/sp4A/sp4B/sp50/sp150/sp154 aliases), then compile before changing types.\nWhole-function submit without preamble.\nCompile error: sp48 undeclared, followed by parser cascades; no diff.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795545749.0951586,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_802ADE84",
   "text": "Rewrote the m2c draft with plain f32 division (the `(second half of f64)` artifacts were a divide of arg0+0x30 by arg0+0x2C) and used literal f32 constants at 0x2166xx. It compiles and scores 10081 (61% match, 235 of 259 insns). Remaining diffs: stack frame is -0x40 vs target -0x48, the target keeps D_8007DB78 in a register (s2 = D_8007DB78 base, then lwc1 0x14), and the callee-saved register set differs. Next step: fix the frame/register layout first (the target saves s0,s1,s2,ra,f20,f21 with an extra 8-byte slot), then check the float literal loads, before touching the arithmetic.",
   "by": "claude-haiku-low-6",
@@ -80196,15 +80188,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d111e19903df43d0b14b911bef0485ffd29263f48993e8a65fe7fd4f2207aec"
  },
  {
-  "function": "draw_status_screen",
-  "text": "Focused run retained best revision d9ebaefcccc2c07caa7e score 1301 (96.3%), sn-n64-281 default flags. Correct frame 0x190 and 359 instructions. Repairs: Color {u8 r,g,b,a} by-value param to func_80221CE8 creates required lwl/lwr/swl/swr copies; stack struct icons[8],Color,gap[4],text[256],f32 x,y fixes offsets. func_8021F8CC prototype six f32 then ten s32; draft extra temp_a0 argument removed. D_80059644 s32* indexed, D_8002D200/D204 separate float globals. Use local byte pointer state=&D_80030E40 and put count temp assignment INSIDE each flag branch to match first block registers. Var_s0 s32 reused across decrement loop better than split index. Remaining: unsigned float->u32 cast emits correct conversion but new .rdata 2^31 constant instead of ROM 0x2013E8; loop base hoisted into s3 with D204 in v0, target rematerializes sp+40; f20/f21 swapped in second section, some scheduling around y increment/table index. Failed: explicit alpha conversion branches optimize away high-bit OR and are worse; s8 index/count, signedness/temp widening, simple for-loop, direct shifted index, integer pointer address forms, separate stack locals, volatile float, explicit zero local all worse/equal. -fno-strength-reduce diagnostic identical score. Next: investigate compiler generated conversion-constant placement and loop base rematerialization; retain saved best before further edits.",
-  "by": "codex-gpt-6.1-sol-xhigh-11",
-  "created_at": 1795991781.93315,
-  "score_before": 17661,
-  "score_after": 1301,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
- },
- {
   "function": "func_80262ADC",
   "text": "Profile probe: this saved C scores 315 under sn-n64-272-0004 -G8 -mips2 -O2 (its epilogue is `jr ra; nop`, which SN GCC 2.8.1 never leaves (it fills the slot)), 625 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -86090,15 +86073,6 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:cc34a1dcc194f6cf3ffed57764b852496984e3c960854d80ea701e6f9d53d74e"
- },
- {
-  "function": "draw_status_screen",
-  "text": "Saved best 755 (96%). Rewrite with named locals scored 3055 (worse): target keeps `move $v0,$s0; addiu $s0,$s0,1` (post-increment via s8 temp) which I lost. Residual in saved C: the (u32)float cast to sp4B emits a compiler-made .rdata 2^31 constant (lui/lwc1 %hi/%lo) whereas the target loads it from ROM 0x2013E8 (lui $at,0x20; lwc1 0x13e8($at)). Cannot fix by C directly; likely the original used (s32)/(u8) cast through a different path or an f32 extern at 0x2013E8. Next step: replace (u32)temp_f0 with a manual compare against *(f32*)0x2013E8 (if (f>=c) f-=c; ...) and recompile.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796189934.943267,
-  "score_before": 755,
-  "score_after": 755,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
  },
  {
   "function": "func_80229114",
@@ -107943,15 +107917,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:63d1ab03ad9bc2b570b336f2685a597b46e414f30c3a538fd7d2080bb3d52753"
  },
  {
-  "function": "draw_status_screen",
-  "text": "Saved 93a8db4b987bf9134281 reverified at 740. Raw 0x2013E8 hand conversion with separate final byte stores scored 1060; s16 cast of pixel step and s16 step declaration each scored 851, both restoring the two shifts but changing call setup scheduling; s32 loop decrement temp scored 755. Next step: retain the s32 step and narrow its value at the call site, moving the step increment into the trailing argument's comma expression (capture the alpha byte first) to test the target's late addiu next to jal.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796511237.6247582,
-  "score_before": 740,
-  "score_after": 740,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
- },
- {
   "function": "func_80112470",
   "text": "Breakthrough form (670, rev af3c38ab): manual computed-goto dispatch `goto *(void *)(*(u32 *)(0x102330 + (idx << 2)))` with `static void *const keep[] = {&&L1,...,&&def}; (void)keep;` to keep label bodies alive (otherwise GCC deletes them: 22 insns). Raw numeric base yields target's `lui $at,0x10 / lw $v0,0x2330($at)` folding; extern-symbol form materializes full address instead. Late `self = arg0;` after bounds check put self in $v1 (matches target stores) but moved sw $ra into beqz delay slot and self copy into jr delay slot; early self assignment puts self in $a3 (945). Residual 670 diffs: idx in $v1 vs target $a3 (lui $v1 vs $at follows), sw $ra/jr-delay scheduling, case5 store not in j delay slot (extra move $v0,$zero shifting branch offsets by 1). Next step: get idx into $a3 while keeping self early enough for prologue scheduling \u2014 e.g. try_local_repairs register-swap families on rev af3c38ab, or make idx's first use dominate self's pseudo creation.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -122084,15 +122049,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:47fdc193b73e5bd6f363297a7fbfbde3108729ae4527c61a2fdc676bc20e03c4"
  },
  {
-  "function": "draw_status_screen",
-  "text": "Rechecked saved baseline score 440, 359 target vs 357 candidate. Current first mismatch is loop index handling: target computes addiu $v0,$s0,-1; moves to $s0; then tests signed byte via shift-left 24. Baseline uses $v1 temp and mismatched condition scheduling. Changing temp_v0_5 from u16 to s16 worsened score to 660, introducing sll/sra 0x10 and altered branch layout; restored saved_best. Earlier local repairs already tried, best remains 440. Next step: restructure outer loop decrement from `temp_v0_4 = var_s0 - 1; if ((var_s0 << 0x18) != 0) { var_s0 = temp_v0_4; ... }` into direct decrement and test, preserving the original zero/nonzero guard and signed-byte condition, to coax `$v0` reuse.",
-  "by": "opencode-gpt-6-luna-low-1",
-  "created_at": 1796848892.6778553,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
- },
- {
   "function": "func_80288780",
   "text": "Best verified candidate remains score 770. Tried changing the case-4 flag mask to `actor->unk44 &= ~0x8000` and equivalent explicit assignment; first scored 775 and second produced identical diff. Original best has only the unresolved dispatch-table address plus small register/order issues. The target loads jtbl_2150D0 at 0x002150D0; candidate uses D_8007AFF8 because table data is unknown/unloaded. Do not spend further attempts on equivalent mask spelling until table data is available.\nCurrent revision includes equivalent explicit mask assignment; no assembly change from prior 775 candidate, score 775. Previous best 770 is the unmodified inherited switch source.\nNo improvement. Case-4 mask alternative did not alter assembly; restoring saved_best gives 770. Address dispatch table remains the primary mismatch.",
   "by": "opencode-gpt-6-luna-low-1",
@@ -122764,15 +122720,6 @@
   "score_before": 2410,
   "score_after": 2410,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0a579c96727463f8b17892b24007e33330716b2844884b163597d65c3c911cd7"
- },
- {
-  "function": "draw_status_screen",
-  "text": "Saved best 440; my trials 1190/1301/1205. Target loop-tail sll input is the decremented value, not the $s0 copy; target sign-extends $s1 (sll/sra 0x10) before mtc1 $f14; s16 var_s1 reproduces that but reorders body worse (1301).\nu16 temp: 1190->1301 worse (reorder). s16 var_s1: worse. s32 temp_v0_5: 1301->1205, sra 0x18 vs target sll 0x18 on loop-tail sign test.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796859140.228821,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
  },
  {
   "function": "func_802398C8",
@@ -126952,15 +126899,6 @@
   "score_before": 890,
   "score_after": 490,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
- },
- {
-  "function": "draw_status_screen",
-  "text": "Best 440. Sites: pre-loop v0/v1, s16 ext of var_s1, tail andi vs move, f21/f14 swap.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796885850.5237746,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
  },
  {
   "function": "func_802341E4",
@@ -162528,5 +162466,67 @@
   "score_before": 925,
   "score_after": 925,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3d9c920d729415d60c055a880472b3068207906bae5382c98a524afbb87229d5"
+ },
+ {
+  "function": "draw_status_screen",
+  "text": "Recovered the candidate but compiler attempt failed because my rewrite omitted M2C helper and stack-slot macros; no assembly comparison was made. Prior session also reported D_80059644 and func_801186D0 declarations as issues. Next step: restore the full candidate preamble (M2C_FIELD, M2C_UNALIGNED32, sp40/sp48/sp49/sp4A/sp4B/sp50/sp150/sp154 aliases), then compile before changing types.\nWhole-function submit without preamble.\nCompile error: sp48 undeclared, followed by parser cascades; no diff.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795545749.0951586,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "draw_status_screen",
+  "text": "Focused run retained best revision d9ebaefcccc2c07caa7e score 1301 (96.3%), sn-n64-281 default flags. Correct frame 0x190 and 359 instructions. Repairs: Color {u8 r,g,b,a} by-value param to func_80221CE8 creates required lwl/lwr/swl/swr copies; stack struct icons[8],Color,gap[4],text[256],f32 x,y fixes offsets. func_8021F8CC prototype six f32 then ten s32; draft extra temp_a0 argument removed. D_80059644 s32* indexed, D_8002D200/D204 separate float globals. Use local byte pointer state=&D_80030E40 and put count temp assignment INSIDE each flag branch to match first block registers. Var_s0 s32 reused across decrement loop better than split index. Remaining: unsigned float->u32 cast emits correct conversion but new .rdata 2^31 constant instead of ROM 0x2013E8; loop base hoisted into s3 with D204 in v0, target rematerializes sp+40; f20/f21 swapped in second section, some scheduling around y increment/table index. Failed: explicit alpha conversion branches optimize away high-bit OR and are worse; s8 index/count, signedness/temp widening, simple for-loop, direct shifted index, integer pointer address forms, separate stack locals, volatile float, explicit zero local all worse/equal. -fno-strength-reduce diagnostic identical score. Next: investigate compiler generated conversion-constant placement and loop base rematerialization; retain saved best before further edits.",
+  "by": "codex-gpt-6.1-sol-xhigh-11",
+  "created_at": 1795991781.93315,
+  "score_before": 17661,
+  "score_after": 1301,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
+ },
+ {
+  "function": "draw_status_screen",
+  "text": "Saved best 755 (96%). Rewrite with named locals scored 3055 (worse): target keeps `move $v0,$s0; addiu $s0,$s0,1` (post-increment via s8 temp) which I lost. Residual in saved C: the (u32)float cast to sp4B emits a compiler-made .rdata 2^31 constant (lui/lwc1 %hi/%lo) whereas the target loads it from ROM 0x2013E8 (lui $at,0x20; lwc1 0x13e8($at)). Cannot fix by C directly; likely the original used (s32)/(u8) cast through a different path or an f32 extern at 0x2013E8. Next step: replace (u32)temp_f0 with a manual compare against *(f32*)0x2013E8 (if (f>=c) f-=c; ...) and recompile.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796189934.943267,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
+ },
+ {
+  "function": "draw_status_screen",
+  "text": "Saved 93a8db4b987bf9134281 reverified at 740. Raw 0x2013E8 hand conversion with separate final byte stores scored 1060; s16 cast of pixel step and s16 step declaration each scored 851, both restoring the two shifts but changing call setup scheduling; s32 loop decrement temp scored 755. Next step: retain the s32 step and narrow its value at the call site, moving the step increment into the trailing argument's comma expression (capture the alpha byte first) to test the target's late addiu next to jal.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796511237.6247582,
+  "score_before": 740,
+  "score_after": 740,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
+ },
+ {
+  "function": "draw_status_screen",
+  "text": "Rechecked saved baseline score 440, 359 target vs 357 candidate. Current first mismatch is loop index handling: target computes addiu $v0,$s0,-1; moves to $s0; then tests signed byte via shift-left 24. Baseline uses $v1 temp and mismatched condition scheduling. Changing temp_v0_5 from u16 to s16 worsened score to 660, introducing sll/sra 0x10 and altered branch layout; restored saved_best. Earlier local repairs already tried, best remains 440. Next step: restructure outer loop decrement from `temp_v0_4 = var_s0 - 1; if ((var_s0 << 0x18) != 0) { var_s0 = temp_v0_4; ... }` into direct decrement and test, preserving the original zero/nonzero guard and signed-byte condition, to coax `$v0` reuse.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796848892.6778553,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
+ },
+ {
+  "function": "draw_status_screen",
+  "text": "Saved best 440; my trials 1190/1301/1205. Target loop-tail sll input is the decremented value, not the $s0 copy; target sign-extends $s1 (sll/sra 0x10) before mtc1 $f14; s16 var_s1 reproduces that but reorders body worse (1301).\nu16 temp: 1190->1301 worse (reorder). s16 var_s1: worse. s32 temp_v0_5: 1301->1205, sra 0x18 vs target sll 0x18 on loop-tail sign test.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796859140.228821,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
+ },
+ {
+  "function": "draw_status_screen",
+  "text": "Best 440. Sites: pre-loop v0/v1, s16 ext of var_s1, tail andi vs move, f21/f14 swap.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796885850.5237746,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
  }
 ]
