@@ -162300,24 +162300,6 @@
   "handoff_inputs": "94213a1cb5e361a124366655fc2c7712ca8a12339ca8791767c39748cd4f25d0:36433ac30e8027da5f1448d73360a248b7d25b64dcff9fd25f8a431a99bbfe99:c5c5a75da290df3c35f26de51c8da0e44506464a6f00ffd61d9ca7bdd9c66a92"
  },
  {
-  "function": "contacts_clear",
-  "text": "Best 160: compiler rebases loop pointer by +0x24 (offsets -8 / 0) instead of target's base D_80044FB8 with 0x1c/0x24 offsets; extra addiu. Tried do-while/for/while with char*/int*/struct pointer variants. Next step: try indexing array of 12-byte structs by i (e.g. D[i].x) or make the loop a 5-iteration for with separate pointer.\npointer increment loops of several shapes\nalways rebased pointer to +0x24",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795236710.5097642,
-  "score_before": 705,
-  "score_after": 160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1cb98d6efb2739362b56b1d9ee2dbf6b7dc371d85a860eb806110e845910accf"
- },
- {
-  "function": "contacts_clear",
-  "text": "Best score 10 (99.6%), revision 35c170674b8a11dc714b: int i=0; while(i<5){ char *e=D_80044FB8+i*12; if(*(int*)(e+0x1C)==-1) break; if(*(unsigned char**)(e+0x24)==0) break; if((*(unsigned char**)(e+0x24))[1]&0x20) return 0; i++; } return 1; (after the early D_80030E54&1 check). Remaining diff: the two zeroing moves (target addu $a0,$zero / addu $v0,$zero; mine daddu-encoded 0x202d/0x102d) and the base being in $v0 then $v1. Next step: find what makes the compiler emit addu-style zero moves (try i as a long-free counter declared at a different scope, or pass the return through a temp).",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795488539.6714242,
-  "score_before": 600,
-  "score_after": 10,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1cb98d6efb2739362b56b1d9ee2dbf6b7dc371d85a860eb806110e845910accf"
- },
- {
   "function": "trace_horiz_clearance",
   "text": "Two low-effort attempts, both stubs (52 of 161 target insns), no match. The target is a 644-byte body with a 0x78 frame and saved s4-s7 plus ra, calling func_80239A3C and func_802401D0 with float args. The draft's transform_point helper is unnamed at link time: the linker reported transform_point as unknown, so inline the 3x3 multiply instead of using a helper. Next step: write the full body, including the second block under the D_8006A510+0x78 test (the target repeats the transform before the second func_802401D0 call), and only then tune registers.",
   "by": "claude-haiku-low-3",
@@ -162334,51 +162316,6 @@
   "score_before": 3489,
   "score_after": 3489,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:7e852e39eba476d88f9fdac5e876d1fc212dcd78b577ea2868bb0bc50091071f"
- },
- {
-  "function": "contacts_clear",
-  "text": "Tried: indexed for-loop (best, 10), pointer-walk while loops (550-600), char *base local (10), unsigned i / temp / __repair_addr via try_local_repairs (10 or worse). Remaining diff: zero moves encoded as daddu (0x2d) vs addu (0x21); lui/addiu base register $v1 vs target $v0 then $v1; load offsets (-8,0) vs (0x1c,0x24). Next step: check whether the zero-move encoding is driven by type width, via compiler_experiments or search_flags, before more C rewrites.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795547269.7643359,
-  "score_before": 550,
-  "score_after": 10,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
- },
- {
-  "function": "contacts_clear",
-  "text": "Rechecked best score 10. Six independent local repairs: byte table signedness, address temp, temporary hoists tied; unsigned index 210; shared-return 875. Ordinary compile with explicit int casts on return also tied at 10. Exact residual matches target `move $a0,$zero` bytes 00002021 and `move $v0,$zero` bytes 00001021 vs candidate daddu encodings 0000202d and 0000102d. Prior handoff suspects zero-move instruction encoding/type width; explicit int cast didn't change it. Next experiment should change the types/promotions of zero assignments/conditions or use a target-specific expression that emits addu without altering behavior; further correlated diffs are downstream.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795548245.4744155,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
- },
- {
-  "function": "contacts_clear",
-  "text": "Stuck at best 10 (99.6%). Residual is only the zero moves: target `move $a0,$zero` / `move $v0,$zero` encode as addu (00002021/00001021), ours as daddu (0000202d/0000102d). Tried in this session: int i with char *e (10). Earlier attempts: unsigned i (210), pointer walks (550-600), shared return (875). Next step: find what makes the zero-init use 32-bit addu, e.g. the type of the zero source, or a return/temp that is int rather than pointer-width.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795553105.4240375,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
- },
- {
-  "function": "contacts_clear",
-  "text": "Tried: re-compiled saved int-i candidate once, score 10 (unchanged). Residual only the zero moves: target addu (00002021/00001021), ours daddu (0000202d/0000102d). Next step (untested): try a long or intptr-typed loop variable, or a zero-returning temp, so the zero moves encode as addu; then check lui/addiu pair order.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795555031.916719,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
- },
- {
-  "function": "contacts_clear",
-  "text": "Restored saved best and recompiled (10). Added unused int temporary (10); zero-return expression and volatile temporary worsened, restored saved best. Signed int is best; long, unsigned, temps did not fix addu/daddu zero-move encoding.\nScore remains 10/99.6%; residual two 64-bit daddu move encodings and global address materialization register order.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795557999.4446175,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
  },
  {
   "function": "trace_vert_clearance",
@@ -162534,5 +162471,68 @@
   "score_before": 1050,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7e852e39eba476d88f9fdac5e876d1fc212dcd78b577ea2868bb0bc50091071f"
+ },
+ {
+  "function": "contacts_clear",
+  "text": "Best 160: compiler rebases loop pointer by +0x24 (offsets -8 / 0) instead of target's base D_80044FB8 with 0x1c/0x24 offsets; extra addiu. Tried do-while/for/while with char*/int*/struct pointer variants. Next step: try indexing array of 12-byte structs by i (e.g. D[i].x) or make the loop a 5-iteration for with separate pointer.\npointer increment loops of several shapes\nalways rebased pointer to +0x24",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795236710.5097642,
+  "score_before": 705,
+  "score_after": 160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1cb98d6efb2739362b56b1d9ee2dbf6b7dc371d85a860eb806110e845910accf"
+ },
+ {
+  "function": "contacts_clear",
+  "text": "Best score 10 (99.6%), revision 35c170674b8a11dc714b: int i=0; while(i<5){ char *e=D_80044FB8+i*12; if(*(int*)(e+0x1C)==-1) break; if(*(unsigned char**)(e+0x24)==0) break; if((*(unsigned char**)(e+0x24))[1]&0x20) return 0; i++; } return 1; (after the early D_80030E54&1 check). Remaining diff: the two zeroing moves (target addu $a0,$zero / addu $v0,$zero; mine daddu-encoded 0x202d/0x102d) and the base being in $v0 then $v1. Next step: find what makes the compiler emit addu-style zero moves (try i as a long-free counter declared at a different scope, or pass the return through a temp).",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795488539.6714242,
+  "score_before": 600,
+  "score_after": 10,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1cb98d6efb2739362b56b1d9ee2dbf6b7dc371d85a860eb806110e845910accf"
+ },
+ {
+  "function": "contacts_clear",
+  "text": "Tried: indexed for-loop (best, 10), pointer-walk while loops (550-600), char *base local (10), unsigned i / temp / __repair_addr via try_local_repairs (10 or worse). Remaining diff: zero moves encoded as daddu (0x2d) vs addu (0x21); lui/addiu base register $v1 vs target $v0 then $v1; load offsets (-8,0) vs (0x1c,0x24). Next step: check whether the zero-move encoding is driven by type width, via compiler_experiments or search_flags, before more C rewrites.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795547269.7643359,
+  "score_before": 550,
+  "score_after": 10,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
+ },
+ {
+  "function": "contacts_clear",
+  "text": "Rechecked best score 10. Six independent local repairs: byte table signedness, address temp, temporary hoists tied; unsigned index 210; shared-return 875. Ordinary compile with explicit int casts on return also tied at 10. Exact residual matches target `move $a0,$zero` bytes 00002021 and `move $v0,$zero` bytes 00001021 vs candidate daddu encodings 0000202d and 0000102d. Prior handoff suspects zero-move instruction encoding/type width; explicit int cast didn't change it. Next experiment should change the types/promotions of zero assignments/conditions or use a target-specific expression that emits addu without altering behavior; further correlated diffs are downstream.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795548245.4744155,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
+ },
+ {
+  "function": "contacts_clear",
+  "text": "Stuck at best 10 (99.6%). Residual is only the zero moves: target `move $a0,$zero` / `move $v0,$zero` encode as addu (00002021/00001021), ours as daddu (0000202d/0000102d). Tried in this session: int i with char *e (10). Earlier attempts: unsigned i (210), pointer walks (550-600), shared return (875). Next step: find what makes the zero-init use 32-bit addu, e.g. the type of the zero source, or a return/temp that is int rather than pointer-width.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795553105.4240375,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
+ },
+ {
+  "function": "contacts_clear",
+  "text": "Tried: re-compiled saved int-i candidate once, score 10 (unchanged). Residual only the zero moves: target addu (00002021/00001021), ours daddu (0000202d/0000102d). Next step (untested): try a long or intptr-typed loop variable, or a zero-returning temp, so the zero moves encode as addu; then check lui/addiu pair order.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795555031.916719,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
+ },
+ {
+  "function": "contacts_clear",
+  "text": "Restored saved best and recompiled (10). Added unused int temporary (10); zero-return expression and volatile temporary worsened, restored saved best. Signed int is best; long, unsigned, temps did not fix addu/daddu zero-move encoding.\nScore remains 10/99.6%; residual two 64-bit daddu move encodings and global address materialization register order.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795557999.4446175,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:42e93abcbe57a7a04daadd3f70e372cb37fc44e4a11ec7a6355ce569504bfd36"
  }
 ]
