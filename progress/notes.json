@@ -162353,33 +162353,6 @@
   "score_after": 0
  },
  {
-  "function": "render_sprite_queue",
-  "text": "Got first compiling measurement: initial candidate with void *temp_a0 scored 16235 (42.4%). Changing temp_a0 to u8* kept score and produced same broad mismatch. Target frame -0x50, candidate -0x38. Target has repeated move $t3,$v0/addiu $v0,$v0,8 and float conversions/calls absent from candidate, suggesting draft's pointer and float expression structure needs work. A clear address-scale fix was tested: D_80056998 is declared s32* while target advances pointer by 8 bytes; changing to u8* improved score 16235\u219216090 (42.9%), but target next instruction is addiu $v0,$v0,8 while candidate uses $v1. No further edits.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544378.7536528,
-  "score_before": 16235,
-  "score_after": 16090,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "render_sprite_queue",
-  "text": "Stalled this session at low effort. My stub (rev a472c53aac209fb51dd0, score 26476) emitted only 35 of 282 target insns, so it is worse than saved best 15945 (rev 43409ff6953a3b149c33). Do not build on the stub. The target is a display-list builder: it writes F3D/RDP words into the buffer at D_80056998 while walking rows at D_800569C0 with a 0x1C stride. Row fields: next ptr at +0, s16 count at +6, u16 flags at +0xA, u8 at +8/+9 and +0xC..+0xF, s32 at +0 and +4. Target frame is 0x50 with saved s0-s5, ra.\nFull rewrite of the m2c draft as a stub; I did not get far enough to judge the control flow.\nStub scored 26476, worse than saved best 15945.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795875587.7762215,
-  "score_before": 26476,
-  "score_after": 26476,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "render_sprite_queue",
-  "text": "Cannot get closer in this session: my one compile was a stub (score 27241, 12 of 282 instructions), not a real attempt. Saved best 18605 remains the reference. Target is a display-list builder: it writes F3D/RDP word pairs at D_80056998 while walking rows at D_800569C0 (0x1C stride), calling func_80220028, func_802203FC, func_802206D4 and func_8021E344. The machine draft has unresolved placeholders. Next step: restore saved_best, then write the full row loop with the flag branches (row +0xA bits 1 and 2) in one pass, and compile once.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795960169.7677174,
-  "score_before": 18610,
-  "score_after": 18610,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
   "function": "draw_textured_rect",
   "text": "Not matched. Two stub candidates tried this claim: 16 insns (23572) and 63 insns (20872). Both are far from the saved best 5346 and from the 245-insn target. Target needs a full typed rewrite of the RDP display-list builder (16 float->s32 conversions via the 2^31 threshold pattern at 0x2000B4..0x2000F0, 0x58 frame, callee-saved f20-f24 and s0). The F2U macro form reads the right constants but the frame and register saves are wrong. Next step: restore saved_best and write the whole body in one pass with the f2s/F2U conversion, then judge the frame before tuning registers.",
   "by": "claude-haiku-low-38",
@@ -162397,31 +162370,6 @@
   "score_after": 5151
  },
  {
-  "function": "render_sprite_queue",
-  "text": "Recompiled saved best (score 3345, 278 vs 282 insns) with no improvement in 0/4 compiles. Remaining diff: target loads 0xF5000100 via lui $t1,0xf500 / ori $t1,$t1,0x100 and keeps two `move $s3,$zero`; my build lacks these, and register/order rows follow from them. Next step (untested): restructure the tile/load block so a second zeroed counter lives in $s3 and the LUT/tile setup is emitted before the sprite draw calls.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796622435.232195,
-  "score_before": 16235,
-  "score_after": 3345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "render_sprite_queue",
-  "text": "Candidate 0a1efc81784374161fcc rechecked at 3345 (278 vs 282 insns). Not compiled this pass: the proposed next step (second zeroed counter in $s3, hoisting LUT/tile setup before the sprite loop) still needs an assembly-guided rewrite. Next step: read get_assembly for the 0xF5000100 tile block and the two `move $s3,$zero` sites, then compile the restructured block once with compile_and_diff.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623513.7445583,
-  "score_before": 3345,
-  "score_after": 3345
- },
- {
-  "function": "render_sprite_queue",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass beyond reading the handoff. Saved best 3345 (revision 0a1efc81784374161fcc). Next step as in the previous handoff: read get_assembly for the 0xF5000100 tile block and the two `move $s3,$zero` sites, then restructure the tile/LUT setup once and compile with compile_and_diff.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796624426.4906092,
-  "score_before": 3345,
-  "score_after": 3345
- },
- {
   "function": "draw_textured_rect",
   "text": "Corrected signature from caller analysis: func_8021E3F0 takes 6 args (a0-a3 = arg0, (u8)arg1, (u8)arg2, arg3, arg4(s16), arg5) and returns the command pointer used as a0; candidate now 5204 vs saved 4691 but structurally closer: signature/stack-arg copies fixed (delay slot sw $s1,0x14), and f2/f1 regalloc mostly aligned. Remaining: frame -0x60 vs -0x58 because GCC reserves outgoing arg area for our 6-arg prototype; target also saves/restores $s1 and has extra sra of arg5 to s1, with `move a0,v0` after call while we keep `move a3,v0` (call result should be copied to an s32 local/held in a0-like temp, then used directly as pointer); 4 float->u32 conversions produce bc1tl/beql vs target bc1t/beqz (likely needs the exact !(lim <= x) temp form per accepted tip, plus arg11 result masking in branch); D_8002C112 load must use same lui as D_8002C110 (consecutive u16 struct). Next step: model arg4/arg5 as s16 params (lh not sll/sra), use caller-visible pointer temp for func_8021E3F0 result.\n6-arg func_8021E3F0 call and direct arg4/arg5 passing\nscore 5797 -> 5204; stack arg copy and delay slot fixed, frame still -0x60 vs -0x58",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -162429,15 +162377,6 @@
   "score_before": 4691,
   "score_after": 4691,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
- },
- {
-  "function": "render_sprite_queue",
-  "text": "Saved best remains 3345 (rev 0a1efc81784374161fcc); rechecked at 3345. Target 282 insns vs ours 278. Main structural miss: target materializes 0xF5000100 as `lui $t1,0xf500; ori $t1,$t1,0x100` before each tile block and uses $s3 for usePalette, while candidate folds the tile word into a constant and GCC keeps usePalette in $s4. Tried hoisting/renaming tileWord (revs a843805c, dbdc8522, 1c15a762) and full block pointer rewrite (rev 33071977, score 7676); hoisted variable had no assembly effect, rewrite changed scheduling/stack and was much worse. Also target preloads init constants in registers t0/t1/t2 before storing them, and sets list pointer/usePalette before D_80056998 load; candidate ordering differs. Next: on saved_best, restructure only the init prefix to force D_80056998 load after register constant setup, and separately test tile-word generation inside each paletteType arm via a call-like/nonconstant expression to defeat constant folding.\nHoisted tileWord = 0xF5000100 before palette type branch and repeated it in both arms; no emitted instruction change. Full init/tile pointer rewrite scored 7676.\nAll tileWord variants produced identical instruction diff at 3345; target still has two lui/ori pairs missing.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796659478.1911633,
-  "score_before": 3345,
-  "score_after": 3345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
  },
  {
   "function": "draw_textured_rect",
@@ -162458,15 +162397,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
  },
  {
-  "function": "render_sprite_queue",
-  "text": "Improved 2005->1265 (rev e4c2ee20e01ef180f7d2): per-arm local u32 w_f5 assigned 0xF5000100 after tile=dl++ in BOTH paletteType arms, tile->w0=w_f5 after join. Remaining 73 rows mostly caller-saved regalloc cyclic shifts (initial w_* constants and dl++ pointer temps) + usePalette block store ordering. Tried: try_local_repairs flag_web_narrow 1585 / gbi_block_cursor 1605 / cursor_load_modify_store 1265 equal; replacing named w_e200/w_5042/w_e300 locals with literals in stores scored 1325-1355 (worse, keep named locals).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796884146.0016065,
-  "score_before": 2005,
-  "score_after": 1265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
   "function": "draw_textured_rect",
   "text": "Saved 8f52788d0fa5c002868a scored 100, only 20 register rows. Moving just y0/T masks from the assignment into the final word stores fixed cursor-copy delay slots and mask positions (880 \u2192 100, shared proposal #30064771760). Explicit rect/st/step cursor locals scored 1660 or 1625. Replacing all inlined conversion calls with a destination macro scored 10498. Splitting the X0/X1 mask and writing b |= 0xE4000000 before the first word store tied at 100 with different OR registers. Next step: test a conversion macro with its own block-local u32 raw result and a final assignment to the destination at only the first failing call (x1). Keep its existing mask and shift, and measure whether the shared conversion result lands in target v1.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -162483,33 +162413,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
- },
- {
-  "function": "render_sprite_queue",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 17; 23 differing rows (19 register, 1 operand, 1 inserted, 2 deleted; advisory).\nTarget: lui $t2, 0xe200\nCandidate: lui $t1, 0xe200\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $t3, $v0\n  = beqz $t3, 0x440\nr T: lui $t2, 0xe200 | C: lui $t1, 0xe200\nr T: ori $t2, $t2, 0x1c | C: ori $t1, $t1, 0x1c\nr T: lui $t1, 0x50 | C: lui $t0, 0x50\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate revision f0cd1604f5e918b8d284, score 215 (99.2%), 281 insns vs target 282. Remaining 22 diff rows are register-allocation only: (1) setup e200 constant in $t0 but target $t2, e300 in $t2 but target $t0; (2) palette-enable block cmd_2 pointer in $a1 / constant E3001001 in $v0, target swaps them ($v0/$a1); (3) paletteType if/else pointers cmd_2/cmd1/tile currently $a1/$t0/$a0, target $a0/$a1/$t0 (3-cycle). Tried with no gain: moving do{}while(0) from w_e200 to w_e300 (worse 245), swapping init order, restoring cmd_2/cmd1/tile creation order (worse 330), moving cmd_2_a1=dl++ inside do-while (worse 225), prove_chain all families max_judged 2000 from this revision (no improvement), try_local_repairs cursor_load_modify_store/macro_one_shot_unwrap (equal), reloaded_global_array (equal). Productive families earlier: arm_private_rename, entry_web_split, fence_edge_out, block_local_merge, local_weight_ladder, typed_member_slide, identical_statement_comove. Key C shape: function-scope u32 w_e300 reused for setup 0xE3000C00 and lutWord; do{ w_e200 = 0xE200001C; }while(0); block-local aliases cmd2_a1/cmd1_a1/cmd_2_a1 etc.; setup stores cmd_2_entry->w0=w_e300 and cmd2->w0=w_e200 (this swap improved 225->215). Next: try changing constant types/widths or CSE settings; look at compiler_passes greg (pseudo 85 t0 p=0.947, 93 t2 p=0.733) for levers.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797497287.487156,
-  "score_before": 660,
-  "score_after": 215,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "render_sprite_queue",
-  "text": "Best (215, rev f0cd1604f5e918b8d284) is a pure register-allocation diff: 19 reg, 2 operand, 1 deleted rows. Not semantic. Top: target loads w_e200=0xE200001C into $t2 and w_e300=0xE3000C00 into $t0; candidate has them swapped ($t0/$t2). Tail: target has `move $v1,$t3` before final DF store (stored via $v1), candidate stores via $t3 directly. Tried this session: score_permutations on the three init assignments -> 235/245/255 (all worse than 215); compile_patch reusing cmd_1 for the tail store -> 495 (much worse, discarded). saved_best restored. 294 automatic trials / 12 agents have not beaten 215.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797497665.2703629,
-  "score_before": 215,
-  "score_after": 215,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "render_sprite_queue",
-  "text": "Continuation investigation (claim 3ac4944c149f1364034745ca): candidate rev b34e9a3350257b9ecb8e is restored to source literal `w_e200 = 0x0703C000;` and reuses cached score 75. Target asm around branch at 0xC78 has `lui $t2, 0x703` in the jump delay slot (no visible ORI there), but changing literal to 0x07030000 scored 225 and introduced target-vs-candidate jump displacement +0x198 vs +0x194; reverted. Do not treat this as a proven literal fix. Diff rows 45-100 baseline: 7 regalloc + 2 operand; key first mismatch target `move $v0,$t3` vs candidate `move $a1,$t3`, and stored values then cascade. try_local_repairs declined: no supported plain byte-pointer local or standalone narrow-load condition. Compile runs 2/12; no better result.",
-  "by": "codex-gpt-6-luna-low-26",
-  "created_at": 1797774678.731891,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
  },
  {
   "function": "draw_textured_rect",
@@ -162555,24 +162458,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:a846f9eaca0a38bcbba1c21975527525e476cf3e02aceeb9757c2285ad4b2e03"
  },
  {
-  "function": "render_sprite_queue",
-  "text": "Saved 7b3d8a60828bb8ff8a95 (3555, from 4941). Repeated sprite field reads in the scaled draw call now match the target's loads and argument stores. The early captured loads still need width, texWidth, height, texHeight source order. A LUT trial failed at C89 declaration placement, before assembly. Next step: test independent command-pointer handling for the initial packet: capture cmd = D_80056998, delay D_80056998 = cmd + 1 until after advancing dl three times, then write the first command word. This targets the ROM's delayed global store and was not submitted before Max tries reached.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796533761.9272475,
-  "score_before": 4941,
-  "score_after": 3555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "render_sprite_queue",
-  "text": "Verified saved revision 95ce6c133d68ffbc8a7b at score 40 with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Only rows 57\u201369 differ, in the palette-enable block: first sync pointer v0 vs a1, mode word E3001001 a1 vs v0, sync w1 zero store needs to precede mode w0 store across ori v0,zero,0x8000. Moving sync zero directly after sync w0 produced 235 (pointer a0, second pointer a1). Sinking mode store past third allocation produced 640 or 495 depending on order. Capturing mode in a local hoisted it into s6 (941). Reusing cmd_2, volatile on sync zero alone, and moving sync zero before usePalette=1 were neutral. Fixed register declaration rejected by the C judge. Next investigate compiler allocation/scheduler pass dumps around the palette-enable block and alter the short-lived constant/pointer lifetimes together.",
-  "by": "codex-gpt-6.2-sol-high-79",
-  "created_at": 1797995881.0325167,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
   "function": "update_area_transition",
   "text": "Polished (renamed locals: pointCount/collapsed/outside/tableIndex/motion; renamed used symbols func_8022BCE2C->update_area_transition, func_8022DDD0->start_screen_fade, func_8022DEA0->screen_fade_active, D_8004543C->gTransitionDir, D_80045440->gTransitionRadiusSq, D_800619D8->gTransitionPoints, D_800755CC->gTransitionMesh, D_2180B8->gAreaTransitionTable). PC: 0 errors / 0 warnings.\nPointer cast: the call was func_8022B588((s32)gSaveMenuState); fixed by declaring `s32 func_8022B588(void *);` in this file and passing gSaveMenuState directly \u2014 both edits still match byte for byte. NOTE: func_8022B588's own definition still takes `s32 arg0` (it stores it into a message slot p[1]); when that function is worked on, change its parameter to `void *` so the two agree.\nLeft unnamed on purpose: D_8007BE00 (s32[2] right before gCameraOffset, only this and func_8024E434 use it) supplies the base row of the transition table; D_8005E9CC (s32, 11 users) receives table.entries[i].value at the area switch; D_8007BEA8 (12-byte Vec3, 7 users, next to gAimMaxDistSq) is the world point the wipe converges on after transform(). Naming any of them needs a look at their other users.",
   "by": "opencode-mimo-v2.6-flash-14",
@@ -162589,6 +162474,121 @@
   "score_before": 450,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:740debf801482e591ad0269c279eca07c30af80cd35c3bbf4d99c73a367fcf9b:a72a802aef83a694e285530e0a81aad1d3444b95338bddef3b4e2d3f4cc38f8a"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Got first compiling measurement: initial candidate with void *temp_a0 scored 16235 (42.4%). Changing temp_a0 to u8* kept score and produced same broad mismatch. Target frame -0x50, candidate -0x38. Target has repeated move $t3,$v0/addiu $v0,$v0,8 and float conversions/calls absent from candidate, suggesting draft's pointer and float expression structure needs work. A clear address-scale fix was tested: D_80056998 is declared s32* while target advances pointer by 8 bytes; changing to u8* improved score 16235\u219216090 (42.9%), but target next instruction is addiu $v0,$v0,8 while candidate uses $v1. No further edits.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544378.7536528,
+  "score_before": 16235,
+  "score_after": 16090,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Stalled this session at low effort. My stub (rev a472c53aac209fb51dd0, score 26476) emitted only 35 of 282 target insns, so it is worse than saved best 15945 (rev 43409ff6953a3b149c33). Do not build on the stub. The target is a display-list builder: it writes F3D/RDP words into the buffer at D_80056998 while walking rows at D_800569C0 with a 0x1C stride. Row fields: next ptr at +0, s16 count at +6, u16 flags at +0xA, u8 at +8/+9 and +0xC..+0xF, s32 at +0 and +4. Target frame is 0x50 with saved s0-s5, ra.\nFull rewrite of the m2c draft as a stub; I did not get far enough to judge the control flow.\nStub scored 26476, worse than saved best 15945.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795875587.7762215,
+  "score_before": 26476,
+  "score_after": 26476,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Cannot get closer in this session: my one compile was a stub (score 27241, 12 of 282 instructions), not a real attempt. Saved best 18605 remains the reference. Target is a display-list builder: it writes F3D/RDP word pairs at D_80056998 while walking rows at D_800569C0 (0x1C stride), calling func_80220028, func_802203FC, func_802206D4 and func_8021E344. The machine draft has unresolved placeholders. Next step: restore saved_best, then write the full row loop with the flag branches (row +0xA bits 1 and 2) in one pass, and compile once.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795960169.7677174,
+  "score_before": 18610,
+  "score_after": 18610,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Recompiled saved best (score 3345, 278 vs 282 insns) with no improvement in 0/4 compiles. Remaining diff: target loads 0xF5000100 via lui $t1,0xf500 / ori $t1,$t1,0x100 and keeps two `move $s3,$zero`; my build lacks these, and register/order rows follow from them. Next step (untested): restructure the tile/load block so a second zeroed counter lives in $s3 and the LUT/tile setup is emitted before the sprite draw calls.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796622435.232195,
+  "score_before": 16235,
+  "score_after": 3345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Candidate 0a1efc81784374161fcc rechecked at 3345 (278 vs 282 insns). Not compiled this pass: the proposed next step (second zeroed counter in $s3, hoisting LUT/tile setup before the sprite loop) still needs an assembly-guided rewrite. Next step: read get_assembly for the 0xF5000100 tile block and the two `move $s3,$zero` sites, then compile the restructured block once with compile_and_diff.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623513.7445583,
+  "score_before": 3345,
+  "score_after": 3345
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this pass beyond reading the handoff. Saved best 3345 (revision 0a1efc81784374161fcc). Next step as in the previous handoff: read get_assembly for the 0xF5000100 tile block and the two `move $s3,$zero` sites, then restructure the tile/LUT setup once and compile with compile_and_diff.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796624426.4906092,
+  "score_before": 3345,
+  "score_after": 3345
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Saved best remains 3345 (rev 0a1efc81784374161fcc); rechecked at 3345. Target 282 insns vs ours 278. Main structural miss: target materializes 0xF5000100 as `lui $t1,0xf500; ori $t1,$t1,0x100` before each tile block and uses $s3 for usePalette, while candidate folds the tile word into a constant and GCC keeps usePalette in $s4. Tried hoisting/renaming tileWord (revs a843805c, dbdc8522, 1c15a762) and full block pointer rewrite (rev 33071977, score 7676); hoisted variable had no assembly effect, rewrite changed scheduling/stack and was much worse. Also target preloads init constants in registers t0/t1/t2 before storing them, and sets list pointer/usePalette before D_80056998 load; candidate ordering differs. Next: on saved_best, restructure only the init prefix to force D_80056998 load after register constant setup, and separately test tile-word generation inside each paletteType arm via a call-like/nonconstant expression to defeat constant folding.\nHoisted tileWord = 0xF5000100 before palette type branch and repeated it in both arms; no emitted instruction change. Full init/tile pointer rewrite scored 7676.\nAll tileWord variants produced identical instruction diff at 3345; target still has two lui/ori pairs missing.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796659478.1911633,
+  "score_before": 3345,
+  "score_after": 3345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Improved 2005->1265 (rev e4c2ee20e01ef180f7d2): per-arm local u32 w_f5 assigned 0xF5000100 after tile=dl++ in BOTH paletteType arms, tile->w0=w_f5 after join. Remaining 73 rows mostly caller-saved regalloc cyclic shifts (initial w_* constants and dl++ pointer temps) + usePalette block store ordering. Tried: try_local_repairs flag_web_narrow 1585 / gbi_block_cursor 1605 / cursor_load_modify_store 1265 equal; replacing named w_e200/w_5042/w_e300 locals with literals in stores scored 1325-1355 (worse, keep named locals).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796884146.0016065,
+  "score_before": 2005,
+  "score_after": 1265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 17; 23 differing rows (19 register, 1 operand, 1 inserted, 2 deleted; advisory).\nTarget: lui $t2, 0xe200\nCandidate: lui $t1, 0xe200\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $t3, $v0\n  = beqz $t3, 0x440\nr T: lui $t2, 0xe200 | C: lui $t1, 0xe200\nr T: ori $t2, $t2, 0x1c | C: ori $t1, $t1, 0x1c\nr T: lui $t1, 0x50 | C: lui $t0, 0x50\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate revision f0cd1604f5e918b8d284, score 215 (99.2%), 281 insns vs target 282. Remaining 22 diff rows are register-allocation only: (1) setup e200 constant in $t0 but target $t2, e300 in $t2 but target $t0; (2) palette-enable block cmd_2 pointer in $a1 / constant E3001001 in $v0, target swaps them ($v0/$a1); (3) paletteType if/else pointers cmd_2/cmd1/tile currently $a1/$t0/$a0, target $a0/$a1/$t0 (3-cycle). Tried with no gain: moving do{}while(0) from w_e200 to w_e300 (worse 245), swapping init order, restoring cmd_2/cmd1/tile creation order (worse 330), moving cmd_2_a1=dl++ inside do-while (worse 225), prove_chain all families max_judged 2000 from this revision (no improvement), try_local_repairs cursor_load_modify_store/macro_one_shot_unwrap (equal), reloaded_global_array (equal). Productive families earlier: arm_private_rename, entry_web_split, fence_edge_out, block_local_merge, local_weight_ladder, typed_member_slide, identical_statement_comove. Key C shape: function-scope u32 w_e300 reused for setup 0xE3000C00 and lutWord; do{ w_e200 = 0xE200001C; }while(0); block-local aliases cmd2_a1/cmd1_a1/cmd_2_a1 etc.; setup stores cmd_2_entry->w0=w_e300 and cmd2->w0=w_e200 (this swap improved 225->215). Next: try changing constant types/widths or CSE settings; look at compiler_passes greg (pseudo 85 t0 p=0.947, 93 t2 p=0.733) for levers.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797497287.487156,
+  "score_before": 660,
+  "score_after": 215,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Best (215, rev f0cd1604f5e918b8d284) is a pure register-allocation diff: 19 reg, 2 operand, 1 deleted rows. Not semantic. Top: target loads w_e200=0xE200001C into $t2 and w_e300=0xE3000C00 into $t0; candidate has them swapped ($t0/$t2). Tail: target has `move $v1,$t3` before final DF store (stored via $v1), candidate stores via $t3 directly. Tried this session: score_permutations on the three init assignments -> 235/245/255 (all worse than 215); compile_patch reusing cmd_1 for the tail store -> 495 (much worse, discarded). saved_best restored. 294 automatic trials / 12 agents have not beaten 215.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797497665.2703629,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Continuation investigation (claim 3ac4944c149f1364034745ca): candidate rev b34e9a3350257b9ecb8e is restored to source literal `w_e200 = 0x0703C000;` and reuses cached score 75. Target asm around branch at 0xC78 has `lui $t2, 0x703` in the jump delay slot (no visible ORI there), but changing literal to 0x07030000 scored 225 and introduced target-vs-candidate jump displacement +0x198 vs +0x194; reverted. Do not treat this as a proven literal fix. Diff rows 45-100 baseline: 7 regalloc + 2 operand; key first mismatch target `move $v0,$t3` vs candidate `move $a1,$t3`, and stored values then cascade. try_local_repairs declined: no supported plain byte-pointer local or standalone narrow-load condition. Compile runs 2/12; no better result.",
+  "by": "codex-gpt-6-luna-low-26",
+  "created_at": 1797774678.731891,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Saved 7b3d8a60828bb8ff8a95 (3555, from 4941). Repeated sprite field reads in the scaled draw call now match the target's loads and argument stores. The early captured loads still need width, texWidth, height, texHeight source order. A LUT trial failed at C89 declaration placement, before assembly. Next step: test independent command-pointer handling for the initial packet: capture cmd = D_80056998, delay D_80056998 = cmd + 1 until after advancing dl three times, then write the first command word. This targets the ROM's delayed global store and was not submitted before Max tries reached.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796533761.9272475,
+  "score_before": 4941,
+  "score_after": 3555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
+ },
+ {
+  "function": "render_sprite_queue",
+  "text": "Verified saved revision 95ce6c133d68ffbc8a7b at score 40 with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Only rows 57\u201369 differ, in the palette-enable block: first sync pointer v0 vs a1, mode word E3001001 a1 vs v0, sync w1 zero store needs to precede mode w0 store across ori v0,zero,0x8000. Moving sync zero directly after sync w0 produced 235 (pointer a0, second pointer a1). Sinking mode store past third allocation produced 640 or 495 depending on order. Capturing mode in a local hoisted it into s6 (941). Reusing cmd_2, volatile on sync zero alone, and moving sync zero before usePalette=1 were neutral. Fixed register declaration rejected by the C judge. Next investigate compiler allocation/scheduler pass dumps around the palette-enable block and alter the short-lived constant/pointer lifetimes together.",
+  "by": "codex-gpt-6.2-sol-high-79",
+  "created_at": 1797995881.0325167,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
  },
  {
   "function": "render_sprite_queue",
