@@ -8,7 +8,7 @@ typedef struct {
     u8 countB;
     u8 pad0C[0x18];
     u8 countC;
-} Region80225;
+} Region;
 
 typedef struct {
     u8 count;
@@ -19,36 +19,36 @@ typedef struct {
     u16 indexStart;
     u16 plane;
     u8 pad0A[8];
-} Face80225;
+} Face;
 
-typedef struct { u16 vertex; u16 pad02[2]; } Index80225;
-typedef struct { f32 x, y, z, d; } Plane80225;
-typedef struct { u8 pad00[0xC]; s32 flags; } Clip80225;
-typedef struct { u8 type; u8 pad01; u16 previous; u8 pad04[0xC]; } Material80225;
+typedef struct { u16 vertex; u16 pad02[2]; } Index;
+typedef struct { f32 x, y, z, d; } Plane;
+typedef struct { u8 pad00[0xC]; s32 flags; } Clip;
+typedef struct { u8 type; u8 pad01; u16 previous; u8 pad04[0xC]; } Material;
 
 typedef struct {
     u8 pad00[0x14];
-    Face80225 *faces;
+    Face *faces;
     void *vertices;
-    Plane80225 *planes;
-    Index80225 *indices;
-} Model80225;
+    Plane *planes;
+    Index *indices;
+} Model;
 
 typedef struct {
     u8 pad00[0x30];
     f32 x, y, z;
-} View80225;
+} View;
 
-extern Material80225 *loadedObject;
+extern Material *loadedObject;
 extern u16 D_800591F0, D_800591F2, D_800591F4;
 extern u16 D_80059200[];
 extern u16 D_80059400, D_80059402, D_80059404, D_8005941C;
-extern View80225 *gView;
-extern Clip80225 *D_800619D8;
-extern Model80225 *gActiveModel;
-s32 func_80224820(Model80225 *, u16, u16);
+extern View *gView;
+extern Clip *D_800619D8;
+extern Model *gActiveModel;
+s32 func_80224820(Model *, u16, u16);
 
-static inline void updateFace80225(Face80225 *face, s32 index)
+static inline void link_face(Face *face, s32 index)
 {
     face->previous = D_80059200[face->material];
     if ((s16)face->previous == -1) {
@@ -70,20 +70,26 @@ static inline void updateFace80225(Face80225 *face, s32 index)
     D_80059200[face->material] = index;
 }
 
-void collect_region_faces(Region80225 *region, u8 checkClip)
+/**
+ * Walks one region's faces of the active model and collects the visible ones into per-material render
+ * lists. It first charges the region's per-material counts, optionally runs a vertex clip test, then
+ * back-face culls each face against the view plane. Faces that pass are linked into their material's
+ * list (initialising that material on first use) and tallied into a running total.
+ */
+void collect_region_faces(Region *region, u8 checkClip)
 {
-    Model80225 *model;
-    View80225 *view;
+    Model *model;
+    View *view;
     f32 x, y, z;
     s32 clipResult;
     s32 start;
     s32 remaining;
     s32 faceIndex;
     s32 total;
-    Face80225 *face;
-    Plane80225 *plane;
-    Index80225 *entry;
-    Material80225 *material;
+    Face *face;
+    Plane *plane;
+    Index *entry;
+    Material *material;
     s32 count;
     s32 mask;
 
@@ -121,7 +127,7 @@ void collect_region_faces(Region80225 *region, u8 checkClip)
  for (count = face->count; count != 0; count--, entry++) { mask &= D_800619D8[entry->vertex - region->vertexStart].flags; }
  if (mask == 0) {
                             total += face->count;
-                            updateFace80225(face, faceIndex);
+                            link_face(face, faceIndex);
                         }
                     }
                 }
