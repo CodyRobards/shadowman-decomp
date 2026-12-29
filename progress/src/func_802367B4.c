@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801043F8();
+s32 memBlockAllocZeroed();
 extern s32 D_800619D0;
 extern s32 D_800619D4;
 extern s32 D_800619D8;
 
 void func_802367B4(void) {
-    D_800619D8 = func_801043F8(D_800619D0 * 0x10, 2, 0);
-    D_800619D4 = func_801043F8(D_800619D0 * 6, 2, 0, D_800619D0);
+    D_800619D8 = memBlockAllocZeroed(D_800619D0 * 0x10, 2, 0);
+    D_800619D4 = memBlockAllocZeroed(D_800619D0 * 6, 2, 0, D_800619D0);
 }
 

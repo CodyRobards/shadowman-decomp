@@ -1,4 +1,4 @@
-s32 func_80103B98(s32);
+s32 memBlockFree(s32);
 s32 receiveMessage(s32 *, s32 *, s32);
 s32 sendMessage(s32 *, void *, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32);
@@ -14,7 +14,7 @@ void func_801067D4(s32 arg0)
   sp28[2] = (s32) sp10;
   sendMessage(&D_8004B44C, sp28, 1);
   receiveMessage(sp10, &sp38[1], 1);
-  func_80103B98(sp38[1]);
+  memBlockFree(sp38[1]);
 }
 
 

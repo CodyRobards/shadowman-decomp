@@ -1,5 +1,5 @@
 s32 alHeapInit(void *, void *, s32);
-void *func_801043F8(s32, s32, s32);
+void *memBlockAllocZeroed(s32, s32, s32);
 void *func_8010670C(s32, s32);
 void func_80106848(void *, s32);
 void func_8010AB90(void *, s32, void *);
@@ -38,7 +38,7 @@ void func_80107BC0(void) {
     void **p;
     s32 x;
 
-    alHeapInit(&D_8004DA70, func_801043F8(0x16C00, 3, 0), 0x16C00);
+    alHeapInit(&D_8004DA70, memBlockAllocZeroed(0x16C00, 3, 0), 0x16C00);
     osCreateMesgQueue(&D_8004DF20, &D_8004DE90, 0x20);
     D_8004DF18 = -1;
     D_8004DA90.unk0 = 0;

@@ -58,13 +58,13 @@ extern u8 gCameraMotion[], gCamera[], D_8007558C[];
 s32 playSound(s16, s32, s32);
 void func_80109A78(s32);
 void func_80231198(void *, f32, Vec48D18 *);
-void func_80231380(void *, void *);
+void compute_shape_bounds(void *, void *);
 void func_8023B094(Actor48D18 *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
 void func_80248C84(void);
 s32 func_8026E2F4(s32);
-s32 func_8026E698(void *);
+s32 find_level_spawn_arg(void *);
 void func_8026E82C(void *, s32);
 void func_802D1C9C(void);
 void func_802D2B40(s32);
@@ -155,7 +155,7 @@ modeZero:
             state->actors[0] = state->actors[1];
             state->actors[1] = other;
         }
-        if ((u32)(func_8026E698(ACTOR_POS(state->actors[0])) + 1) < 2U) {
+        if ((u32)(find_level_spawn_arg(ACTOR_POS(state->actors[0])) + 1) < 2U) {
             state->selection = 0;
             state->active = 0;
             state->mode = 1;
@@ -172,7 +172,7 @@ modeZero:
             actor->height += player->position.y;
             actor->y += player->position.y;
             func_8023B094(actor);
-            func_80231380(actor->matrix, actor->matrix + 0xC);
+            compute_shape_bounds(actor->matrix, actor->matrix + 0xC);
         }
         D_80073324 = state;
         return;

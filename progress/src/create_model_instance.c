@@ -1,7 +1,7 @@
-s32 func_801043F8(s32, s32, s32);
+s32 memBlockAllocZeroed(s32, s32, s32);
 s32 func_8021DD0C(s32, s16);
 s32 func_80230EC0(s32, s32);
-s32 func_8023A1D0(s32, s16);
+s32 load_shape(s32, s16);
 extern s32 loadedObject;
 
 typedef struct {
@@ -39,20 +39,20 @@ typedef struct {
     s16 unk14;
 } Inst;
 
-Inst *func_8023B104(Src *arg0)
+Inst *create_model_instance(Src *arg0)
 {
     Inst *inst;
     Row10 *rows;
     Row14 *rows2;
     s32 i;
 
-    inst = (Inst *)func_801043F8(0x18, 2, 0);
+    inst = (Inst *)memBlockAllocZeroed(0x18, 2, 0);
     if (arg0->flags & 2) {
         inst->unkC = arg0->unkC;
         rows = arg0->rows;
         for (i = 0; i < arg0->count; i++) {
             loadedObject = rows[i].unkC = func_8021DD0C(rows[i].unk4, rows[i].unkA);
-            rows[i].unk0 = func_8023A1D0(rows[i].unk4, rows[i].unk8);
+            rows[i].unk0 = load_shape(rows[i].unk4, rows[i].unk8);
         }
         inst->unk0 = 0;
         inst->unk4 = 0;

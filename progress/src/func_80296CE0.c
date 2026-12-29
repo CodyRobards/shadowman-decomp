@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801043F8(s32, M2C_UNK, M2C_UNK);         /* extern */
+void *memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
 extern void *D_8007BB28;
 
 void func_80296CE0(s32 arg0) {
@@ -22,7 +22,7 @@ void func_80296CE0(s32 arg0) {
     void *temp_a3;
     void *var_v1;
 
-    var_v1 = func_801043F8(arg0 * 0x74, 2, 0);
+    var_v1 = memBlockAllocZeroed(arg0 * 0x74, 2, 0);
     D_8007BB28 = var_v1;
     if (arg0 != 1) {
         temp_a0 = arg0 - 1;

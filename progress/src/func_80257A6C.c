@@ -16,7 +16,7 @@ M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK func_802398C8(M2C_UNK *, M2C_UNK *, void *); /* extern */
 M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK func_80239A94(f32);                         /* extern */
-M2C_UNK func_8023B630(void *, M2C_UNK *, void *);   /* extern */
+M2C_UNK build_matrix(void *, M2C_UNK *, void *);   /* extern */
 M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
 s32 func_8026E2F4(M2C_UNK);                         /* extern */
 extern M2C_UNK gYawMatrix;
@@ -39,7 +39,7 @@ void func_80257A6C(void *arg0) {
     switch (temp_v1) {                              /* irregular */
     case 0:
         if (((M2C_FIELD(temp_s0, s8 *, 0x71) == 0) && (func_8026E2F4(0x5F) != 0)) || ((M2C_FIELD(temp_s0, s8 *, 0x71) == 6) && (func_8026E2F4(0x60) != 0))) {
-            func_8023B630(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
+            build_matrix(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
             if (M2C_FIELD(temp_s0, f32 *, 0x18) == 0.0f) {
                 func_80239A94(*(f32 *)0x2037AC);
                 func_802398C8(&D_8002D3C0, sp10, temp_s0 + 0x34);
@@ -82,7 +82,7 @@ case1_six:
             M2C_FIELD(temp_s1, f32 *, 8) = temp_fv0f;
             M2C_FIELD(temp_s1, s32 *, 0) = 3;
         }
-        func_8023B630(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
+        build_matrix(temp_s0 + 0x18, sp10, temp_s0 + 0x24);
         if (M2C_FIELD(temp_s0, f32 *, 0x18) == 0.0f) {
             func_80239A94(-M2C_FIELD(temp_s1, f32 *, 8));
             func_802398C8(&D_8002D3C0, sp10, temp_s0 + 0x34);

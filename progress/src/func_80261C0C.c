@@ -1,8 +1,8 @@
-s32 func_80239398();
-void *func_8023C3E0();
+s32 create_task();
+void *alloc_object();
 void func_8023C43C();
 s32 func_80261408();
-s32 func_8026E67C();
+s32 find_object_spawn_arg();
 s32 func_802D0B28();
 extern char D_229320[];
 extern s32 D_8005EA0C;
@@ -13,20 +13,20 @@ typedef struct { u8 pad0[0xC]; f32 a, b; u8 pad14[0x10]; f32 x, y, z; u8 pad30[0
 
 s32 func_80261C0C(A *arg0, s32 arg1) {
     B *s0;
-    s0 = func_8023C3E0();
+    s0 = alloc_object();
     func_802D0B28(D_8005EA14, arg0->h24, 1);
     s0->b71 = *((u8 *)arg0 + 0x25);
     s0->h7C = arg0->h1E;
     s0->x = arg0->x;
     s0->y = arg0->y;
     s0->z = arg0->z;
-    if (func_8026E67C(s0) != -1) {
+    if (find_object_spawn_arg(s0) != -1) {
         func_8023C43C(s0);
         return 0;
     }
     s0->a = *(s32 *)((u8 *)arg0 + 0x18);
     s0->b = *(s32 *)((u8 *)arg0 + 0x18);
-    s0->w88 = func_80239398(*(s32 *)((D_8005EA0C * 4) + func_80261408()), s0, arg1, D_229320, 0x20000);
+    s0->w88 = create_task(*(s32 *)((D_8005EA0C * 4) + func_80261408()), s0, arg1, D_229320, 0x20000);
     return 1;
 }
 

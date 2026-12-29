@@ -12,7 +12,7 @@ extern s32 D_80046394;
 extern u8 D_8004AE08[];
 extern s32 D_800590C0;
 s32 func_80236450(void *, s32);
-void func_80103B98(s32);
+void memBlockFree(s32);
 void func_8022953C(void *);
 void queue_sprite(s16, s16, s16, s16, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
@@ -38,7 +38,7 @@ void func_802DAF40(Obj *obj) {
                       D_2D70B0[D_80046391].w * screenScaleX, D_2D70B0[D_80046391].h * screenScaleY,
                       D_2D70B0[D_80046391].w, D_2D70B0[D_80046391].h, D_80046394, 0, 0, 2, 0xFF, 0xFF, 0xFF, alpha);
         if (D_80046392 >= 240.0f) {
-            func_80103B98(D_80046394);
+            memBlockFree(D_80046394);
             D_80046394 = 0;
             D_80046391++;
             if (D_2D70B0[D_80046391].id == -1) {

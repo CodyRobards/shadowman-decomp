@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80103B98(void *);                      /* extern */
+M2C_UNK memBlockFree(void *);                      /* extern */
 M2C_UNK func_80109A1C(s32);                         /* extern */
 extern void *D_80036964;
 
 void func_802965A0(void) {
     if (D_80036964 != NULL) {
         func_80109A1C(M2C_FIELD(D_80036964, s32 *, 0x200C));
-        func_80103B98(D_80036964);
+        memBlockFree(D_80036964);
         D_80036964 = NULL;
     }
 }

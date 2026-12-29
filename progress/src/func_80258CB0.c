@@ -6,7 +6,7 @@ typedef struct { N_58CB0 *first; } L_58CB0;
 extern L_58CB0 **gObjectListHeads;
 extern s32 D_80052770[];
 void playSound(s32, void *, s32);
-void func_8023B630(void *, void *, void *);
+void build_matrix(void *, void *, void *);
 s32 func_8026E26C(s32);
 s32 func_8026E2F4(s32);
 
@@ -31,7 +31,7 @@ void func_80258CB0(A_58CB0 *arg0) {
             if (func_8026E2F4(0x9A) != 0) {
                 obj->pos = 0.0f;
                 st->state = 4;
-                func_8023B630(&obj->pos, obj->unk34, obj->unk24);
+                build_matrix(&obj->pos, obj->unk34, obj->unk24);
             }
         }
         break;
@@ -61,7 +61,7 @@ void func_80258CB0(A_58CB0 *arg0) {
                 }
             }
         }
-        func_8023B630(&obj->pos, obj->unk34, obj->unk24);
+        build_matrix(&obj->pos, obj->unk34, obj->unk24);
         break;
     case 3:
         n = D_80052770[1];
@@ -79,7 +79,7 @@ void func_80258CB0(A_58CB0 *arg0) {
                 }
             } while (--n != 0);
         }
-        func_8023B630(&obj->pos, obj->unk34, obj->unk24);
+        build_matrix(&obj->pos, obj->unk34, obj->unk24);
         break;
     }
 }

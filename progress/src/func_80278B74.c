@@ -11,7 +11,7 @@ typedef struct { u8 pad0[0x134]; s32 unk134; s32 unk138; } G78B74;
 typedef struct { u8 unk0; u8 unk1; } B78B74;
 void func_8027003C(s32);
 void force_play_actor_anim(s32, s32);
-s32 func_801043F8(s32, s32, s32);
+s32 memBlockAllocZeroed(s32, s32, s32);
 s32 func_8010B5CC(s32, s32);
 void set_actor_state(s32);
 void func_8026F6BC(s32);
@@ -38,7 +38,7 @@ void func_80278B74(s32 arg0) {
     D_8007AFE0.unk1 = 0;
     force_play_actor_anim(0xF, 0);
     gActor->unk44 |= 0x200208A;
-    v = func_801043F8(0x168, 2, 0);
+    v = memBlockAllocZeroed(0x168, 2, 0);
     gActor->unk94 = v;
     gActor->unk92 = v >> 16;
     D_8007B0C0 = o = (O78B74 *)func_8010B5CC(gActor->unk94, gActor->unk92);

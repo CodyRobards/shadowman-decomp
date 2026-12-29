@@ -10,13 +10,13 @@ extern s32 func_80104DE0(s32);
 extern s32 func_80104EB0(s32);
 extern void func_80104EC4(void *, s32, s32, s32);
 extern s32 func_801052C0(void *, s16, s32);
-extern void *func_801043F8(s32, s32, s32);
+extern void *memBlockAllocZeroed(s32, s32, s32);
 extern void *func_80103878(s32, s32, s32);
 extern void *func_802304E0(s32);
 extern void *func_80230AA8(s32, u16);
 extern void setMem(void *, s32, s32);
 extern void func_8022FE7C(void *);
-extern void func_80231380(void *, void *);
+extern void compute_shape_bounds(void *, void *);
 extern void func_80232DD0(void *, u16);
 extern void func_80232E84(void *, u16);
 extern void func_8023301C(void *, u16);
@@ -118,7 +118,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     switch (flags & 7)
     {
       case 0:
-        buffer = func_801043F8(size, 2, 0);
+        buffer = memBlockAllocZeroed(size, 2, 0);
         break;
       case 1:
         buffer = func_80103878(size, 2, 0);
@@ -198,7 +198,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     }
     D_8005E9FC = savedStream;
     func_80104DE0(stream);
-    func_80231380(model, model + 0xC);
+    compute_shape_bounds(model, model + 0xC);
     S16(model, 0x3C) = 11;
   }
   else if (format == 1)
@@ -222,7 +222,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     switch (flags & 7)
     {
       case 0:
-        aux = func_801043F8(size, 2, 0);
+        aux = memBlockAllocZeroed(size, 2, 0);
         break;
       case 1:
         aux = func_80103878(size, 2, 0);
@@ -308,7 +308,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     switch (flags & 7)
     {
       case 0:
-        aux = func_801043F8(skinSize, 2, 0);
+        aux = memBlockAllocZeroed(skinSize, 2, 0);
         break;
       case 1:
         aux = func_80103878(skinSize, 2, 0);

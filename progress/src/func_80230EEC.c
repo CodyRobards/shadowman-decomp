@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801043F8();
+void *memBlockAllocZeroed();
 s32 func_80104C50();
 s32 func_80104DE0();
 s32 func_80104EC4();
@@ -34,15 +34,15 @@ void func_80230EEC(void *arg0) {
     void *temp_v0_2;
 
     
-    temp_s4 = func_801043F8(0xC, 2, 0);
+    temp_s4 = memBlockAllocZeroed(0xC, 2, 0);
     temp_v0 = func_80104C50(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0x14));
     func_802364D0((var_s2 = 0, temp_v0));
     func_80104EC4(&sp10, 2, 1, temp_v0);
     ((__repair_record_temp_s4*)temp_s4)->field_0 = sp10;
     func_80104EC4(&sp12, 2, 1, temp_v0);
     ((__repair_record_temp_s4*)temp_s4)->field_8 = sp12;
-    temp_s0 = func_801043F8(sp10 * 4, 2, 0);
-    temp_v0_2 = func_801043F8(sp10 << 6, 2, 0);
+    temp_s0 = memBlockAllocZeroed(sp10 * 4, 2, 0);
+    temp_v0_2 = memBlockAllocZeroed(sp10 << 6, 2, 0);
     ((__repair_record_temp_s4*)temp_s4)->field_4 = temp_s0;
     if (sp10 != 0) {
         do {

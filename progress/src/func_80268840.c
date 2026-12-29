@@ -5,7 +5,7 @@ extern int D_8007569C;
 extern int loadedObject;
 extern int D_800305A0;
 int func_8021DD0C(void *, s16);
-void *func_8023A1D0(void *, s16);
+void *load_shape(void *, s16);
 
 void func_80268840(int arg0, s16 arg1, s16 arg2) {
     void *v;
@@ -18,7 +18,7 @@ void func_80268840(int arg0, s16 arg1, s16 arg2) {
         D_8007569C = t;
         loadedObject = t;
     }
-    v = func_8023A1D0(D_8004AEA0, arg2);
+    v = load_shape(D_8004AEA0, arg2);
     D_80075610.p64 = v;
     ((unsigned short *)v)[0x3C/2] &= 0xFFF7;
     D_80075610.i68 = 0;

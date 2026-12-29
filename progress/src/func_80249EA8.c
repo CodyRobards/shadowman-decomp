@@ -1,7 +1,7 @@
 extern s32 playSound(s32, void *, s32);
 extern f64 func_8011BDB0(f64);
 extern s32 func_80239C38(void *, void *);
-extern s32 func_8023B630(void *, void *, void *);
+extern s32 build_matrix(void *, void *, void *);
 extern s32 func_8029F170(void *, f32, f32, f32, s32);
 extern f32 D_8002DC50[];
 extern s32 D_8002DC58;
@@ -68,7 +68,7 @@ void func_80249EA8(Arg *arg0) {
                 st->dir = -1;
             }
             o->p18.x = v;
-            func_8023B630(&o->p18, &o->p34, &o->p24);
+            build_matrix(&o->p18, &o->p34, &o->p24);
         } else {
             r = (D_80052768 + o->h7A) % D_8002DC58;
             b_2 = st->base.z;

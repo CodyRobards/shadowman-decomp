@@ -29,7 +29,7 @@ typedef struct {
 
 s32 func_80109918(void *, s32, s32);
 void func_80109A1C(s32);
-void func_8023B630(void *, void *, void *);
+void build_matrix(void *, void *, void *);
 extern f32 gFrameDelta;
 extern S80075510 *D_80075510;
 
@@ -64,7 +64,7 @@ void func_80258994(Arg80258994 *arg0) {
         }
         D_80075510->unk16 = 2;
         obj->unk18 = data->base + data->offset;
-        func_8023B630(&obj->unk18, obj->unk34, obj->unk24);
+        build_matrix(&obj->unk18, obj->unk34, obj->unk24);
         break;
     }
 }

@@ -5,7 +5,7 @@ typedef struct { u8 p0[8]; O524 *obj; } A524;
 typedef struct { s32 a; s32 b; } G524;
 extern G524 D_80052770;
 extern s32 D_8002D4B4;
-s32 func_8026E698(V524 *);
+s32 find_level_spawn_arg(V524 *);
 void func_8026E9C4(O524 *, s32);
 void playSound(s32, V524 *, s32);
 
@@ -17,7 +17,7 @@ void func_80252424(A524 *arg0) {
 
     switch (d->state) {
     case 0:
-        v = func_8026E698(&o->pos);
+        v = find_level_spawn_arg(&o->pos);
         if (v != -1) {
             d->state = v;
             if (v == 1) {

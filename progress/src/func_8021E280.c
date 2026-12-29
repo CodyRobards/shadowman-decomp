@@ -1,4 +1,4 @@
-s32 func_801043F8(s32, s32, s32);
+s32 memBlockAllocZeroed(s32, s32, s32);
 extern s32 D_800569B0;
 
 void func_8021E280(void) {
@@ -6,7 +6,7 @@ void func_8021E280(void) {
     s16 var_v1;
     s32 var_a0;
 
-    var_a0 = func_801043F8(0x44000, 3, 0);
+    var_a0 = memBlockAllocZeroed(0x44000, 3, 0);
     var_v1 = 0;
     do {
         *(s32 *)(((s32) (var_v1 << 0x10) >> 0xE) + (u8 *)&D_800569B0) = var_a0;

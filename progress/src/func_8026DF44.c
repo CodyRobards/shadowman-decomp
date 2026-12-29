@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801043F8(s32, M2C_UNK, M2C_UNK);         /* extern */
+void *memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
 M2C_UNK func_8026DC98(s32, s16, void *);            /* extern */
 
 void func_8026DF44(s32 arg0, s16 arg1, void **arg2) {
     void *temp_a2;
     void *temp_v0;
 
-    temp_v0 = func_801043F8(8, 2, 0);
+    temp_v0 = memBlockAllocZeroed(8, 2, 0);
     *arg2 = temp_v0;
-    temp_a2 = func_801043F8(arg1 * 0xC, 2, 0);
+    temp_a2 = memBlockAllocZeroed(arg1 * 0xC, 2, 0);
     M2C_FIELD(temp_v0, s16 *, 0) = arg1;
     M2C_FIELD(temp_v0, void **, 4) = temp_a2;
     func_8026DC98(arg0, arg1, temp_a2);

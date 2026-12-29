@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801043F8(s32, M2C_UNK, M2C_UNK);           /* extern */
+s32 memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);           /* extern */
 extern void *D_8005E9F0;
 
 void func_8023325C(void) {
@@ -33,7 +33,7 @@ void func_8023325C(void) {
         if (var_a0 < 0) {
             var_a0 = temp_v0 + 0xE;
         }
-        M2C_FIELD(D_8005E9F0, s32 *, 0x18) = func_801043F8(var_a0 >> 3, 2, 0);
+        M2C_FIELD(D_8005E9F0, s32 *, 0x18) = memBlockAllocZeroed(var_a0 >> 3, 2, 0);
         var_a0_2 = 0;
 for (;;)
 {

@@ -6,7 +6,7 @@ void *func_80109918(s32, s32, s32);
 u32 randomNext(void);
 s8 *setMem(s8 *, s8, s32);
 void *func_80233CD8(s32, s32);
-Obj61DB8 *func_8025BA08(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
+Obj61DB8 *spawn_object(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
 s32 func_8026D7D0(char *);
 s32 func_8026E2F4(s32);
 void func_802D0B28(s32, s32, s32);
@@ -24,7 +24,7 @@ extern Obj61DB8 *D_80073360;
 extern s32 gLevelId;
 
 static inline Obj61DB8 *spawn61DB8(Src61DB8 *src, f32 *pos, f32 *vel, s32 type) {
-    return func_8025BA08(pos, vel, type + 1, src->unk18, src->unk1C, &D_203A3C[type]);
+    return spawn_object(pos, vel, type + 1, src->unk18, src->unk1C, &D_203A3C[type]);
 }
 static inline void unused61DB8(void) {
 }
@@ -55,7 +55,7 @@ s32 func_80261DB8(Src61DB8 *arg0, s32 arg1) {
     D_8005E9EC = func_80233CD8(D_8005EA14, arg0->unk24);
     if (D_8005E9EC == 0) return 0;
     func_802D0B28(D_8005EA14, arg0->unk24, 1);
-    obj = func_8025BA08(pos, vel, arg1, arg0->unk18, arg0->unk1C, &D_203A10[arg1]);
+    obj = spawn_object(pos, vel, arg1, arg0->unk18, arg0->unk1C, &D_203A10[arg1]);
     if (obj != 0) {
         if (obj->unk16 != 0x10) {
             func_802D20C0(arg1, obj);

@@ -8,7 +8,7 @@ typedef struct {
     s8 unk56; s8 unk57; u8 pad58[0xD]; s8 unk65; u8 pad66[2]; void *unk68; s32 unk6C; void *unk70; s32 unk74; s32 unk78; s32 unk7C;
     u8 pad80[0x84]; void *unk104; u8 pad108[0x18]; void *unk120; void *unk124; u8 pad128[8]; s32 unk130; s32 unk134;
 } S287258O;
-u32 func_801043F8(s32, s32, s32);
+u32 memBlockAllocZeroed(s32, s32, s32);
 S287258O *func_8010B5CC(u16, u16);
 void normalizeVec(void *, void *);
 void func_8026F6BC(s32);
@@ -40,7 +40,7 @@ void func_80287258(s32 arg0)
     D_80045930.unk70 = gActor->unk10C;
     force_play_actor_anim(5, 0);
     gActor->unk44 |= 0x200208A;
-    v = func_801043F8(0x174, 2, 0);
+    v = memBlockAllocZeroed(0x174, 2, 0);
     gActor->unk94 = v;
     gActor->unk92 = v >> 16;
     D_8007B1E0 = obj = func_8010B5CC(gActor->unk94, gActor->unk92);

@@ -1,5 +1,5 @@
 typedef struct { f32 x, y, z; } Vec3_9DBC;
-Vec3_9DBC *func_801043F8();
+Vec3_9DBC *memBlockAllocZeroed();
 s32 func_80104E4C();
 void func_80109870();
 void func_80109918();
@@ -27,7 +27,7 @@ void func_80109DBC(void) {
         func_802364D0(D_8005E9FC);
         g = &D_8005EA0C;
         saved = ((u8 *)g)[3];
-        p = func_801043F8(n * 12, 2, 0);
+        p = memBlockAllocZeroed(n * 12, 2, 0);
         while (--n != -1) {
             D_8005EA0C = func_8023646C(D_8005E9FC);
             p->x = func_802364D0(D_8005E9FC);

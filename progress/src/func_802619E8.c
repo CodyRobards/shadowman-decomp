@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void *func_8025BA08();
+void *spawn_object();
 s32 func_8026199C();
 s32 func_802D0B28();
 extern char D_203A10[];
@@ -39,7 +39,7 @@ s32 func_802619E8(void *arg0, s32 arg1) {
         } while (temp_fv0f <= var_fv0);
     }
     func_802D0B28(D_8005EA14, ((__repair_record_arg0*)arg0)->field_24, 1);
-    temp_v0 = func_8025BA08(sp18, sp28, arg1, ((__repair_record_arg0*)arg0)->field_18, ((__repair_record_arg0*)arg0)->field_1C, (arg1 * 0x2C) + D_203A10);
+    temp_v0 = spawn_object(sp18, sp28, arg1, ((__repair_record_arg0*)arg0)->field_18, ((__repair_record_arg0*)arg0)->field_1C, (arg1 * 0x2C) + D_203A10);
     if (temp_v0 != NULL) {
         func_8026199C((*(s32 *)((char *)(temp_v0) + 8)));
     }

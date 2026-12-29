@@ -19,8 +19,8 @@ s32 func_80104C50(s32 *, s32);
 u32 func_80104EC4(void *, s32, u32, s32);
 s32 func_8011C020(void *, void *, s32);
 s32 func_80104DE0(s32);
-s32 func_801043F8(s32, s32, s32);
-s32 func_80103B98(s32);
+s32 memBlockAllocZeroed(s32, s32, s32);
+s32 memBlockFree(s32);
 void func_80292830(s32, u32);
 s32 func_802925D8(s32 *arg0, s16 arg1)
 {
@@ -43,7 +43,7 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
       return 0;
     }
     D_80036920.unk10 = D_80036920.count;
-    D_80036944 = (Ent_925D8 *) func_801043F8(D_80036920.count * 0x34, 2, 0);
+    D_80036944 = (Ent_925D8 *) memBlockAllocZeroed(D_80036920.count * 0x34, 2, 0);
     if (func_80104EC4(D_80036944, 0x34, D_80036920.count, file) != D_80036920.count)
     {
       do
@@ -51,7 +51,7 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
         func_80104DE0(file);
       }
       while (0);
-      func_80103B98((s32) D_80036944);
+      memBlockFree((s32) D_80036944);
       D_80036944 = NULL;
       return 0;
     }

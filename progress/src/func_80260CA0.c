@@ -1,4 +1,4 @@
-s16 *func_801043F8(s32, s32, s32);
+s16 *memBlockAllocZeroed(s32, s32, s32);
 s32 func_80104980(s32, void *, s32, s32 *);
 s32 func_80104BC0(s32, s32);
 s32 func_8022FE7C(void *);
@@ -45,7 +45,7 @@ valid:
     src = (u16 *)((u8 *)src + 0x24);
     if (*(s16 *)(record + 0x26) != 0)
     {
-      dst = func_801043F8((*(s16 *)(record + 0x26) + 1) * 2, 2, 0);
+      dst = memBlockAllocZeroed((*(s16 *)(record + 0x26) + 1) * 2, 2, 0);
       *(s16 **)record = dst;
       for (j = 0; j < *(s16 *)(record + 0x26); j++)
         *dst++ = *src++;

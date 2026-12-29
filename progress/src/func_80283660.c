@@ -26,7 +26,7 @@ extern O_80283660 *D_8007B1A0;
 extern char D_28334C[];
 void func_8027003C(void);
 void force_play_actor_anim(s32, s32);
-u32 func_801043F8(s32, s32, s32);
+u32 memBlockAllocZeroed(s32, s32, s32);
 O_80283660 *func_8010B5CC(u16, u16);
 void func_8026F6BC(s32);
 void set_actor_state(s32);
@@ -43,7 +43,7 @@ void func_80283660(s32 arg0) {
     D_8007B008 = 0;
     force_play_actor_anim(0, 0);
     gActor->unk44 = (gActor->unk44 | 0x200208A) & ~0x10;
-    r = func_801043F8(0x150, 2, 0);
+    r = memBlockAllocZeroed(0x150, 2, 0);
     gActor->unk94 = r;
     gActor->unk92 = r >> 16;
     D_8007B1A0 = func_8010B5CC(gActor->unk94, gActor->unk92);

@@ -27,7 +27,7 @@ inline static s8 *inline_fn(void *arg0)
   return (s8 *) arg0;
 }
 
-void func_8025ADD4(void *arg0)
+void update_falling_entity(void *arg0)
 {
   Delays delays;
   f32 sp28[3];

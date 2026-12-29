@@ -80,14 +80,14 @@ typedef struct {
     u8 pad6A[2];
 } Type2830;
 
-void *func_801043F8(s32, s32, s32);
+void *memBlockAllocZeroed(s32, s32, s32);
 s32 randomNext(void);
 s32 func_8021DD0C(s32, s16);
 void *func_80239398(s32, void *, s32, void *, s32);
-void *func_8023A1D0(s32, s32);
+void *load_shape(s32, s32);
 void func_8023B094(void *);
-void *func_8023B104(void *);
-Obj2830 *func_8023C3E0(void);
+void *create_model_instance(void *);
+Obj2830 *alloc_object(void);
 void *func_8023CA10(s32, s32);
 void func_8023CD3C(void *, void *);
 void func_8023CEE0(void *, void *);
@@ -99,7 +99,7 @@ u32 get_state_value(s32);
 void func_8026E0BC(void *, s16, void *, s16, void *);
 s32 func_8026E230(s32);
 s32 func_8026E2F4(s32);
-s32 func_8026E698(Vec3 *);
+s32 find_level_spawn_arg(Vec3 *);
 void *func_8026ED38(void *, s16);
 void func_80274A3C(Ai2830 *);
 void func_802BA2CC(Ai2830 *, Obj2830 *);
@@ -164,7 +164,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         }
     }
     } while (0); } while (0);
-    obj = func_8023C3E0();
+    obj = alloc_object();
     obj->unk84 = 0;
     obj->unk24.x = pos->x;
     obj->unk24.y = pos->y;
@@ -175,7 +175,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     obj->unk18.x = rot->x;
     obj->unk18.y = rot->y;
     obj->unk18.z = rot->z;
-    obj->unk64 = func_8023A1D0(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk50);
+    obj->unk64 = load_shape(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk50);
     obj->unk80 = func_8021DD0C(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk52);
     obj->unk68 = NULL;
     obj->unk6C = NULL;
@@ -186,9 +186,9 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     obj->unk0.x = obj->unk0.y = obj->unk0.z = 0.0f;
     obj->unk72 = D_80030C52;
     if (gWeaponInfo[type].unk54 != NULL) {
-        obj->unk68 = func_8023B104(gWeaponInfo[type].unk54);
+        obj->unk68 = create_model_instance(gWeaponInfo[type].unk54);
     }
-    ai = D_8007AFB0 = func_801043F8(sizeof(Ai2830), 2, 0);
+    ai = D_8007AFB0 = memBlockAllocZeroed(sizeof(Ai2830), 2, 0);
     D_8007AFB0->pos = obj->unk24;
     D_8007AFB0->unk40 = type;
     D_8007AFB0->unk3F = D_8007B0A8;
@@ -209,7 +209,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
             func_8026E0BC(D_8004ADF8, gWeaponInfo[type].unk66, D_8007B018[gWeaponInfo[type].unk68], D_212038[type], model);
         }
         func_8023DCBC(model);
-        anim = D_8007AFB0->unk10C = func_801043F8(sizeof(Anim2830), 2, 0);
+        anim = D_8007AFB0->unk10C = memBlockAllocZeroed(sizeof(Anim2830), 2, 0);
         anim->unk30 = D_8007B018[gWeaponInfo[type].unk68];
         anim->unk34 = model;
         anim->unk0 = anim->unk2 = anim->unk4 = -1;
@@ -218,7 +218,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         anim->unk48 = func_8023CA10(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk64);
         func_8023CD3C(anim->unk48, obj->unk64);
         anim->unk3E = anim->unk48->count;
-        anim->unk40 = func_801043F8(anim->unk3E * 0x40, 2, 0);
+        anim->unk40 = memBlockAllocZeroed(anim->unk3E * 0x40, 2, 0);
         start_motion(obj, anim, 0, 0x14, 0, 2);
         func_8023B094(obj);
         func_8023CEE0(obj, anim);
@@ -287,7 +287,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
     if (gWeaponInfo[type].unk5C != NULL) {
         gWeaponInfo[type].unk5C(obj);
     }
-    if (func_8026E698(pos) == 0x7F) {
+    if (find_level_spawn_arg(pos) == 0x7F) {
         D_8007AFB0 = obj->unk6C;
         func_80274A3C(D_8007AFB0);
     }

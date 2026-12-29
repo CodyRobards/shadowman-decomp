@@ -52,7 +52,7 @@ void *setMem();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 anglesToMatrix();
-Actor *func_8025BA08();
+Actor *spawn_object();
 s32 func_8025BF10();
 s32 func_8025FEA0();
 s32 get_state_value();
@@ -121,7 +121,7 @@ void func_80248210(Actor *arg0) {
         playSound(0xE5, &obj->pos, 0);
         break;
     case 0xE2:
-        spawned = func_8025BA08(&obj->pos, &obj->rot, 0xE1, 0, 0, D_2060BC);
+        spawned = spawn_object(&obj->pos, &obj->rot, 0xE1, 0, 0, D_2060BC);
         playSound(0xD7, &obj->pos, 0);
         break;
     case 0x40:
@@ -215,25 +215,25 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
                 if (gLevels[gLevelId].unk8 == 1) {
                     func_8029E4BC(&pos, 10.0f);
                 } else {
-                    spawned = func_8025BA08(&obj->pos, &obj->rot, 0xF, 0, 0, D_203CA4);
+                    spawned = spawn_object(&obj->pos, &obj->rot, 0xF, 0, 0, D_203CA4);
                 }
                 break;
             case 33:
                 if (func_8025FEA0(0x1A) & 0xFF) {
-                    spawned = func_8025BA08(&obj->pos, &obj->rot, 0x1B, 0, 0, D_203EB4);
+                    spawned = spawn_object(&obj->pos, &obj->rot, 0x1B, 0, 0, D_203EB4);
                 }
                 break;
             case 32:
                 if (func_8025FEA0(0x1E) & 0xFF) {
-                    spawned = func_8025BA08(&obj->pos, &obj->rot, 0x1F, 0, 0, D_203F64);
+                    spawned = spawn_object(&obj->pos, &obj->rot, 0x1F, 0, 0, D_203F64);
                 }
                 break;
             case 0:
-                spawned = func_8025BA08(&obj->pos, &obj->rot, 5, 0, 0, D_203AEC);
+                spawned = spawn_object(&obj->pos, &obj->rot, 5, 0, 0, D_203AEC);
                 break;
             case 34:
                 if ((func_8025FEA0(0xC) & 0xFF) || (func_8025FEA0(0xD) & 0xFF)) {
-                    spawned = func_8025BA08(&obj->pos, &obj->rot, 0x20, 0, 0, D_203F90);
+                    spawned = spawn_object(&obj->pos, &obj->rot, 0x20, 0, 0, D_203F90);
                 }
                 break;
             }

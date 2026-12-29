@@ -17,7 +17,7 @@ typedef struct {
 } ImageEntry;
 
 s32 func_80103878(s32, s32, s32);
-s32 func_801043F8(s32, s32, s32);
+s32 memBlockAllocZeroed(s32, s32, s32);
 s32 func_80104E4C(s32 *, s32, s32);
 s32 func_80104EC4(void *, s32, s32, s32 *);
 s32 func_80104F44(s32 *);
@@ -124,7 +124,7 @@ ImageEntry *func_8022C730(s32 bank, ImageEntry *destination, u8 arena) {
         if (arena == 1) {
             entries = (ImageEntry *)func_80103878(count * 16 + allocSize, 3, 0);
         } else {
-            entries = (ImageEntry *)func_801043F8(count * 16 + allocSize, 3, 0);
+            entries = (ImageEntry *)memBlockAllocZeroed(count * 16 + allocSize, 3, 0);
         }
     } else {
         entries = destination;

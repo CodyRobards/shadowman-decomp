@@ -26,7 +26,7 @@ s32 func_8023B094();
 s32 func_8023CEE0();
 s32 start_motion();
 s32 set_slot_actor();
-s32 *func_8025BA08();
+s32 *spawn_object();
 s32 func_80262ED8();
 s32 get_state_value();
 s32 func_80268E6C();
@@ -94,7 +94,7 @@ void func_8024C060(Arg *arg0)
             sp28[0] = temp_f2 + ((f32 *)s1)[0];
             sp28[1] = temp_f9 + ((f32 *)s1)[1];
             sp28[2] = temp_f3_2 + ((f32 *)s1)[2];
-            *(s32 **)((s8 *)func_8025BA08(sp28, &s1->unk18, 5, 0, 0, D_203AEC) + 0xC) = (s32 *)(D_203AEC - 0xDC);
+            *(s32 **)((s8 *)spawn_object(sp28, &s1->unk18, 5, 0, 0, D_203AEC) + 0xC) = (s32 *)(D_203AEC - 0xDC);
         }
     }
 

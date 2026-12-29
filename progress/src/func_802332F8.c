@@ -1,4 +1,4 @@
-s32 func_801043F8(s32 arg0, s32 arg1, s32 arg2);
+s32 memBlockAllocZeroed(s32 arg0, s32 arg1, s32 arg2);
 extern u8 *D_8005E9F0;
 
 void func_802332F8(void)
@@ -15,7 +15,7 @@ void func_802332F8(void)
         }
     }
     if (total != 0) {
-        p = (u8 *)func_801043F8(total, 2, 0);
+        p = (u8 *)memBlockAllocZeroed(total, 2, 0);
         for (i = 0; i < *(s16 *)(D_8005E9F0 + 0x20); i++) {
             if (*(s32 *)(*(u8 **)(D_8005E9F0 + 8) + i * 0x28 + 0x20) == 0) {
                 *(u8 **)(*(u8 **)(D_8005E9F0 + 8) + i * 0x28 + 0x20) = p;

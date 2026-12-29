@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_80236594();
 extern char D_23A864[];
 
-void *func_8023A1D0(s32 arg0, s32 arg1) {
+void *load_shape(s32 arg0, s32 arg1) {
     void *temp_v0;
     void *temp_v1;
 

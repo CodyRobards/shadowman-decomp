@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801043F8();
+s32 memBlockAllocZeroed();
 s32 func_8023904C();
 extern s32 D_8002D490;
 extern s32 D_8002D494;
@@ -34,7 +34,7 @@ void func_802612A8(void) {
 
     if (gObjectListHeads == 0) {
         temp_s1 = D_8005E9D4 + 1;
-        temp_v0 = func_801043F8(temp_s1 * 4, 2, 0);
+        temp_v0 = memBlockAllocZeroed(temp_s1 * 4, 2, 0);
         gObjectListHeads = temp_v0;
         if (temp_v0 != 0) {
             var_s0 = 0;
@@ -49,7 +49,7 @@ void func_802612A8(void) {
     }
     if (gTeamListHeads == 0) {
         temp_s1_2 = D_8005E9D4 + 1;
-        temp_v0_2 = func_801043F8(temp_s1_2 * 4, 2, 0);
+        temp_v0_2 = memBlockAllocZeroed(temp_s1_2 * 4, 2, 0);
         gTeamListHeads = temp_v0_2;
         if (temp_v0_2 != 0) {
             var_s0_2 = 0;

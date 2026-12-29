@@ -90,7 +90,7 @@ void *func_8010D6F8();
 s32 func_8026F8FC();
 void func_802745C4();
 void func_8023E724();
-void func_8025BA08();
+void spawn_object();
 s32 set_state_if_anim_done();
 s32 randomNext();
 void func_80108AAC();
@@ -265,7 +265,7 @@ case0_lbl:
             }
             if (D_8007B0C0->field5C == 0) {
                 func_8023E724(gActor->field10C, D_8007B0C0->field65, origin, transformed);
-                func_8025BA08(transformed, (u8 *)gBody + 0x18, 0x14, 0, 0, D_203D80);
+                spawn_object(transformed, (u8 *)gBody + 0x18, 0x14, 0, 0, D_203D80);
                 D_8007B0C0->field5C = 1;
             }
             return;

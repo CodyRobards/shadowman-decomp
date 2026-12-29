@@ -16,7 +16,7 @@ s32 func_80254770(Obj *, f32);
 s32 func_8025A390(s32);
 void func_8025BF10(Actor *);
 s32 func_8026E2F4(s32);
-s32 func_8026E698(Vec3f *);
+s32 find_level_spawn_arg(Vec3f *);
 void func_8026E26C(s32);
 void func_8026E82C(Vec3f *, s32);
 void func_8026E9C4(Obj *, s32);
@@ -95,7 +95,7 @@ void func_802548FC(Actor *arg0) {
                     obj->m7A |= 2;
                 }
             } else {
-                t = func_8026E698(&obj->pos);
+                t = find_level_spawn_arg(&obj->pos);
                 if (t >= 0) {
                     obj->m7A = (obj->m7A & 0xFFFC) | t;
                 }
@@ -385,7 +385,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
         switch (door->state) {
         case 0:
             door->pos = obj->pos;
-            t = func_8026E698(&obj->pos);
+            t = find_level_spawn_arg(&obj->pos);
             if (t >= 0) {
                 obj->m7A = (obj->m7A & 0xFFFC) | t;
             }

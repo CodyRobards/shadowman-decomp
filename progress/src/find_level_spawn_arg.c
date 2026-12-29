@@ -7,7 +7,7 @@ extern s32 D_80031110;
 extern s16 D_80075F80;
 #define RECS ((R8026E *)&D_80075F80)
 
-s32 func_8026E698(f32 *pos) {
+s32 find_level_spawn_arg(f32 *pos) {
     s32 v[3];
     s32 type = gLevelId;
     s32 count;

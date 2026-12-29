@@ -27,20 +27,20 @@ typedef struct {
     Task *task;
 } Object;
 
-Object *func_8023C3E0(void);
-s32 func_8026E67C(Object *);
-void func_80103B98(Object *);
+Object *alloc_object(void);
+s32 find_object_spawn_arg(Object *);
+void memBlockFree(Object *);
 u8 func_8025FEA0(s32);
 s32 func_8021DD0C(s32, s32);
-Shape *func_8023A1D0(s32, s32);
-void *func_801043F8(s32, s32, s32);
-void *func_8023B104(Model *);
-void func_80231380(Shape *, SVec *);
-void func_8023B630(Vec *, Matrix *, Vec *);
-Task *func_80239398(s32, Object *, s32, void *, s32);
+Shape *load_shape(s32, s32);
+void *memBlockAllocZeroed(s32, s32, s32);
+void *create_model_instance(Model *);
+void compute_shape_bounds(Shape *, SVec *);
+void build_matrix(Vec *, Matrix *, Vec *);
+Task *create_task(s32, Object *, s32, void *, s32);
 s32 *func_80261408(void);
-void func_80109918(Vec *, s32, s32);
-void func_8026199C(Object *);
+void play_sound_at(Vec *, s32, s32);
+void activate_shape_entities(Object *);
 extern u16 D_80030C52;
 extern u8 D_8007DB7D;
 extern s32 loadedObject;
@@ -56,7 +56,7 @@ static inline void transform(Vec *out, SVec *in, f32 *m) {
     out->z = x * m[6] + y * m[7] + z * m[8] + m[11];
 }
 
-Task *func_8025BA08(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) {
+Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) {
     Object *obj;
     s32 id;
     u8 local;
@@ -88,7 +88,7 @@ Task *func_8025BA08(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def)
             }
         }
     }
-    obj = func_8023C3E0();
+    obj = alloc_object();
     obj->m84 = 0;
     obj->pos.x = pos->x;
     obj->pos.y = pos->y;
@@ -96,12 +96,12 @@ Task *func_8025BA08(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def)
     obj->m72 = D_80030C52;
     local = 0;
     if (def->flags & 0x10) {
-        id = func_8026E67C(obj);
+        id = find_object_spawn_arg(obj);
         if (id != -1) {
             if (id == 0) {
                 owner = 0;
                 if (D_8007DB7D != 0) {
-                    func_80103B98(obj);
+                    memBlockFree(obj);
                     return NULL;
                 }
                 local = 1;
@@ -129,14 +129,14 @@ Task *func_8025BA08(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def)
     obj->m10 = 0;
     obj->m14 = 0;
     loadedObject = obj->m80 = func_8021DD0C(def->m0, def->m6);
-    obj->shape = func_8023A1D0(def->m0, def->m4);
+    obj->shape = load_shape(def->m0, def->m4);
     if (!(def->flags & 0xC)) {
         obj->shape->flags &= 0xFFF7;
     }
     obj->m68 = NULL;
     obj->m6C = NULL;
     if (def->m1A != 0) {
-        obj->m6C = func_801043F8(def->m1A, 2, 0);
+        obj->m6C = memBlockAllocZeroed(def->m1A, 2, 0);
     }
     obj->m30 = 1.0f;
     obj->m71 = D_8005EA0C;
@@ -144,10 +144,10 @@ Task *func_8025BA08(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def)
     obj->m7A = owner;
     obj->m7C = time;
     if (def->model != NULL) {
-        obj->m68 = func_8023B104(def->model);
+        obj->m68 = create_model_instance(def->model);
         if (def->model->flags & 4) {
             Extra *extra = def->model->extra;
-            Timer *timer = func_801043F8(0x34, 2, 0);
+            Timer *timer = memBlockAllocZeroed(0x34, 2, 0);
             obj->m6C = timer;
             timer->m0 = extra->m8;
             timer->m4 = extra->mC;
@@ -155,17 +155,17 @@ Task *func_8025BA08(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def)
             timer->m8 = extra->m10;
         }
     }
-    func_80231380(obj->shape, &obj->shape->centre);
+    compute_shape_bounds(obj->shape, &obj->shape->centre);
     obj->m71 = D_8005EA0C;
-    func_8023B630(&obj->rot, &obj->matrix, &obj->pos);
+    build_matrix(&obj->rot, &obj->matrix, &obj->pos);
     transform(&obj->centre, &obj->shape->centre, (f32 *)&obj->matrix);
     if (def->flags & 0x40) {
-        obj->task = func_80239398(D_8002E0A0, obj, type, D_25B6C0, 2);
+        obj->task = create_task(D_8002E0A0, obj, type, D_25B6C0, 2);
     } else {
-        obj->task = func_80239398(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
+        obj->task = create_task(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
     }
     if (def->sound != -1) {
-        func_80109918(&obj->pos, 0x7F, def->sound);
+        play_sound_at(&obj->pos, 0x7F, def->sound);
     }
     if (type == 0x3D) {
         D_80045930.object = obj;
@@ -173,7 +173,7 @@ Task *func_8025BA08(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def)
     }
     obj->task->def = def;
     if (def->flags & 2) {
-        func_8026199C(obj);
+        activate_shape_entities(obj);
     }
     if (def->flags & 0x80) {
         if (def->init != NULL) {

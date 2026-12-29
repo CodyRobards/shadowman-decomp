@@ -1,6 +1,6 @@
 void func_802316D4(void *);
 
-void func_80231380(void *arg0, void *arg1)
+void compute_shape_bounds(void *arg0, void *arg1)
 {
   f32 temp_ft0f;
   f32 temp_ft1f;

@@ -1,6 +1,6 @@
 void *func_80103878(s32, s32, s32);
-void *func_801043F8(s32, s32, s32);
-void func_80103B98(void *);
+void *memBlockAllocZeroed(s32, s32, s32);
+void memBlockFree(void *);
 void *func_80104C50(s32, s16);
 void func_80104DE0(void *);
 void func_80104EC4(void *, s32, s32, void *);
@@ -47,7 +47,7 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
     if (flag) {
         model = func_80103878(sizeof(Model_8023CA64), 2, 0);
     } else {
-        model = func_801043F8(sizeof(Model_8023CA64), 2, 0);
+        model = memBlockAllocZeroed(sizeof(Model_8023CA64), 2, 0);
     }
     file = func_80104C50(owner->unk10, owner->unk14);
     func_802364D0(file);
@@ -60,7 +60,7 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
     if (flag) {
         p = func_80103878(size, 2, 0);
     } else {
-        p = func_801043F8(size, 2, 0);
+        p = memBlockAllocZeroed(size, 2, 0);
     }
     model->words = (s32 *)p;
     p += model->numVerts * sizeof(s32);
@@ -85,7 +85,7 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
     for (i = 0; i < D_8002D440; i++) {
         model->tris[i] = tmp[model->ids[i]];
     }
-    func_80103B98(tmp);
+    memBlockFree(tmp);
     func_80104DE0(file);
     owner->model = model;
 }

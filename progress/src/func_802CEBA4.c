@@ -1,4 +1,4 @@
-void *func_8025BA08(f32 *, void *, s32, s32, s32, s32 *);
+void *spawn_object(f32 *, void *, s32, s32, s32, s32 *);
 extern s32 D_203AEC;
 extern f32 gCamera[];
 typedef struct { f32 x, y, z; } V3_CEBA4;
@@ -27,7 +27,7 @@ void func_802CEBA4(void *arg0)
             out.x += *(f32 *)obj;
             out.y += *(f32 *)(obj + 4);
             out.z += *(f32 *)(obj + 8);
-            *(void **)((u8 *)func_8025BA08(&out.x, obj + 0x18, 5, 0, 0, &D_203AEC) + 0xC) = (u8 *)&D_203AEC - 0xDC;
+            *(void **)((u8 *)spawn_object(&out.x, obj + 0x18, 5, 0, 0, &D_203AEC) + 0xC) = (u8 *)&D_203AEC - 0xDC;
         }
     }
 }

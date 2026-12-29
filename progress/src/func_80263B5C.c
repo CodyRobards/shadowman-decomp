@@ -23,12 +23,12 @@ typedef struct {
 } Obj;
 extern s32 D_8005EA0C;
 void func_80239398(s32, Obj *, s32, s32, s32);
-void func_8023B630(Vec *, Vec *, Vec *);
-Obj *func_8023C3E0(void);
+void build_matrix(Vec *, Vec *, Vec *);
+Obj *alloc_object(void);
 s32 *func_80261408(void);
 
 void func_80263B5C(Vec *a0, Vec *a1, s32 a2, s16 a3) {
-    Obj *o = func_8023C3E0();
+    Obj *o = alloc_object();
     o->v24.x = a0->x;
     o->v24.y = a0->y;
     o->v24.z = a0->z;
@@ -47,7 +47,7 @@ void func_80263B5C(Vec *a0, Vec *a1, s32 a2, s16 a3) {
     o->unk7E = 0;
     o->unk7A = a3;
     o->unk71 = D_8005EA0C;
-    func_8023B630(&o->v18, &o->v34, &o->v24);
+    build_matrix(&o->v18, &o->v34, &o->v24);
     func_80239398(func_80261408()[D_8005EA0C], o, a2, 0, 0x2000);
 }
 

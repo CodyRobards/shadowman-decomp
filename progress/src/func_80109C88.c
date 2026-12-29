@@ -1,4 +1,4 @@
-void *func_801043F8(s32, s32, s32);
+void *memBlockAllocZeroed(s32, s32, s32);
 void func_80239398(s32 *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
 s32 func_80261408(void);
 extern char D_1006F0[];
@@ -11,7 +11,7 @@ void func_80109C88(void *arg0) {
     void *base;
 
     base = arg0;
-    temp_v0 = func_801043F8(0x24, 2, 0);
+    temp_v0 = memBlockAllocZeroed(0x24, 2, 0);
     (*(s8 *)((char *)(temp_v0) + 0)) = 0;
     (*(s16 *)((char *)(temp_v0) + 2)) = (s16) (s8) *((*(s32 *)((char *)(base) + 0x58)) + D_1006F0);
     (*(u8 *)((char *)(temp_v0) + 4)) = (u8) (*(u8 *)((char *)(base) + 0x57));

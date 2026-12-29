@@ -17,7 +17,7 @@ typedef struct Node802B7270 {
     u8 pad2C[4];
 } Node802B7270;
 
-Node802B7270 *func_801043F8(s32, s32, s32);
+Node802B7270 *memBlockAllocZeroed(s32, s32, s32);
 void func_802BA2D4(void);
 extern Node802B7270 *D_8007BD80;
 extern Node802B7270 *D_8007BD84;
@@ -27,7 +27,7 @@ void func_802B7270(void) {
     u32 i;
 
     D_8007BD88 = 0;
-    D_8007BD80 = D_8007BD84 = func_801043F8(0x960, 2, 0);
+    D_8007BD80 = D_8007BD84 = memBlockAllocZeroed(0x960, 2, 0);
     for (i = 0; i < 0x31; i++) {
         D_8007BD84[i].next = &D_8007BD84[i + 1];
         D_8007BD84[i].unk0 = 0;

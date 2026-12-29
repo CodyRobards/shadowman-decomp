@@ -46,13 +46,13 @@ typedef struct {
 } Holder;
 
 void *func_80103878();
-void *func_801043F8();
+void *memBlockAllocZeroed();
 void func_80104458();
 s32 func_80104C50();
 void func_80104DE0();
 s32 func_80104EB0();
 void func_80104EC4();
-void func_80231380();
+void compute_shape_bounds();
 void func_80232DD0();
 void func_80232E84();
 void func_8023301C();
@@ -153,7 +153,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     if (arg1) {
         mem = func_80103878(total, 2, 0);
     } else {
-        mem = func_801043F8(total, 2, 0);
+        mem = memBlockAllocZeroed(total, 2, 0);
     }
     obj = (Obj *)(mem + size0);
     obj->m14 = mem + 0x54;
@@ -207,11 +207,11 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
             ptr = func_80103878((6 * obj->m32) * obj->parts->count, 2, 0);
         } else {
             cnt = func_8023648C(r);
-            obj->parts = func_801043F8(cnt * 12, 2, 0);
+            obj->parts = memBlockAllocZeroed(cnt * 12, 2, 0);
             obj->parts->count = cnt;
             obj->parts->n1 = func_8023648C(r);
-            obj->parts->p4 = func_801043F8(obj->parts->n1, 2, 0);
-            ptr = func_801043F8((6 * obj->m32) * obj->parts->count, 2, 0);
+            obj->parts->p4 = memBlockAllocZeroed(obj->parts->n1, 2, 0);
+            ptr = memBlockAllocZeroed((6 * obj->m32) * obj->parts->count, 2, 0);
         }
         func_80104EC4(obj->parts->p4, 1, obj->parts->n1, r);
         for (i = 0; i < obj->parts->count; i++) {
@@ -233,7 +233,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     }
     D_8005E9FC = saved;
     func_80104DE0(r);
-    func_80231380(obj, obj->unkC);
+    compute_shape_bounds(obj, obj->unkC);
     arg0->obj = obj;
 }
 

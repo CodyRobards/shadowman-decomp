@@ -1,7 +1,7 @@
 f32 math_cos(f32);
 f32 math_sin(f32);
 
-void func_8023B630(f32 *arg0, f32 *arg1, f32 *arg2) {
+void build_matrix(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 k;
     f32 a, b;
     f32 s0, s0f, c0, c0f, s1, s1f, c1, c1f;

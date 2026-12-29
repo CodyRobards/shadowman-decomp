@@ -1,4 +1,4 @@
-s32 *func_801043F8();
+s32 *memBlockAllocZeroed();
 s32 setMem();
 void *func_80233CD8();
 extern s32 *D_80030C54;
@@ -23,7 +23,7 @@ char *out;
         n = D_8005E9D4 + 1;
         {
             s32 zero = 0;
-            base = (char *)func_801043F8(n << 5, 2, zero);
+            base = (char *)memBlockAllocZeroed(n << 5, 2, zero);
             k = zero;
         }
         D_80030C54 = (s32 *)base;

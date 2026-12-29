@@ -13,7 +13,7 @@ extern s32 D_8007BEF8[],D_8007BF00[],D_8007BF08[],D_8007BF10[],D_8007BF18[],D_80
 Obj *func_80233CD8(s32,s32);
 s32 func_802D0868(void);
 void func_8022265C(void),func_802D1834(void),func_802339EC(void);
-void func_80231380(void *,void *),func_802315A0(void *,void *),func_802D0614(s32,s32,Model *,Dest *);
+void compute_shape_bounds(void *,void *),func_802315A0(void *,void *),func_802D0614(s32,s32,Model *,Dest *);
 s32 func_802D0B28(s32 arg0,s32 arg1,u8 mode) {
  Obj *old = D_8005E9EC;
  s32 idx;
@@ -60,7 +60,7 @@ s32 func_802D0B28(s32 arg0,s32 arg1,u8 mode) {
     D_8005E9DC = gActiveModel->f3A;
     
     if (!gActiveModel->f12) {
-        func_80231380(gActiveModel,(char *)gActiveModel+12);
+        compute_shape_bounds(gActiveModel,(char *)gActiveModel+12);
         func_802315A0(gActiveModel,gActiveModel);
         func_802339EC();
     }
@@ -96,7 +96,7 @@ s32 func_802D0B28(s32 arg0,s32 arg1,u8 mode) {
     D_8005E9DC = gActiveModel->f3A;
     func_802D0614(arg1,idx,gActiveModel,D_8005E9F0); gActiveModel->state = 2;
     if (!gActiveModel->f12) {
-        func_80231380(gActiveModel,(char *)gActiveModel+12);
+        compute_shape_bounds(gActiveModel,(char *)gActiveModel+12);
         func_802315A0(gActiveModel,gActiveModel);
         func_802339EC();
     }
