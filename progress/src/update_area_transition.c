@@ -18,7 +18,7 @@ typedef struct { u8 pad00[0x32]; u16 count; } TransitionMesh;
 
 extern const TransitionTable gAreaTransitionTable;
 extern f32 gTransitionDir, gTransitionRadiusSq;
-extern s32 D_8005E9CC;
+extern s32 gNextLevelId;
 extern TransitionCamera *gView;
 extern TransitionPoint *gTransitionPoints;
 extern s32 gLevelId;
@@ -26,9 +26,9 @@ extern s16 gCameraMotion[];
 extern s32 gCamera;
 extern TransitionMesh *gTransitionMesh;
 extern u8 gAreaId;
-extern s32 D_8007BE00;
+extern s32 gTransitionRowBase;
 typedef struct { f32 x, y, z; } Vec3;
-extern Vec3 D_8007BEA8;
+extern Vec3 gTransitionCenter;
 extern s32 gSaveMenuState[];
 void func_8022B090(void);
 s32 func_8022B588(void *);
@@ -45,12 +45,11 @@ out->y *= *scale; out->x = x;
 }
 
 /**
- * Runs the wipe that changes area.
- * gTransitionRadiusSq grows (or shrinks, while gTransitionDir is -1) and every transition
- * point inside it is dragged onto the centre, until the whole mesh has collapsed; at that
- * point the camera motion starts and the next area is looked up in gAreaTransitionTable
- * from the current gLevelId. Once the wipe has opened again the direction is flipped back
- * so the next transition can close.
+ * Runs the wipe that changes area. gTransitionRadiusSq grows (or shrinks, while gTransitionDir is -1)
+ * and every transition point inside it is dragged onto the centre, until the whole mesh has collapsed;
+ * at that point the camera motion starts and the next area is looked up in gAreaTransitionTable from
+ * the current gLevelId. Once the wipe has opened again the direction is flipped back so the next
+ * transition can close.
  */
 void update_area_transition(void) {
     TransitionTable table = gAreaTransitionTable;
@@ -61,7 +60,7 @@ void update_area_transition(void) {
 
     gTransitionRadiusSq += gTransitionDir * __builtin_sqrtf(gTransitionRadiusSq) * gFrameDelta;
     pointCount = gTransitionMesh->count;
-    transform(&center, &D_8007BEA8, (f32 *)&gView->matrix, &gView->scale);
+    transform(&center, &gTransitionCenter, (f32 *)&gView->matrix, &gView->scale);
     collapsed = 0;
     outside = 0;
     point = gTransitionPoints;
@@ -97,7 +96,7 @@ void update_area_transition(void) {
         start_motion(&gCamera, motion, 0, 0xA, 0, 2);
         if ((u8)screen_fade_active() == 0) {
             /* Every world keeps its own row of the transition table. */
-            tableIndex = D_8007BE00;
+            tableIndex = gTransitionRowBase;
             if (gLevelId == 2 || gLevelId == 0x12) {
                 tableIndex += 7;
             }
@@ -107,7 +106,7 @@ void update_area_transition(void) {
             if (gLevelId == 1 || gLevelId == 0x11) {
                 tableIndex = 6;
             }
-            D_8005E9CC = table.entries[tableIndex].value;
+            gNextLevelId = table.entries[tableIndex].value;
             gAreaId = table.entries[tableIndex].id;
             func_8022B588(gSaveMenuState);
             func_8022B090();
