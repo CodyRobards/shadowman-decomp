@@ -99,7 +99,7 @@ void update_trail_effect(Rec_func_802A9950_arg0 *arg0)
 
     trail = arg0->mC;
     update_effect(arg0);
-    if (M2C_FIELD(((arg0->m44 * 0x50) + M2C_FIELD(arg0->m8, s32 *, 8)), u8 *, 0x33) & 1) {
+    if (M2C_FIELD((void *) ((arg0->m44 * 0x50) + M2C_FIELD(arg0->m8, s32 *, 8)), u8 *, 0x33) & 1) {
         arg0->m70 = (f32) (arg0->m70 - (D_8007DB88.m4 * *(f32 *)0x21643C));
     }
     arg0->m84 = (f32) (arg0->m84 + arg0->m90);
