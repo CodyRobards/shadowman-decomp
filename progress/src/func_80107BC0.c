@@ -1,7 +1,7 @@
 s32 alHeapInit(void *, void *, s32);
 void *memBlockAllocZeroed(s32, s32, s32);
 void *func_8010670C(s32, s32);
-void func_80106848(void *, s32);
+void stream_set_offset(void *, s32);
 void func_8010AB90(void *, s32, void *);
 void func_8010F160(void *);
 void osCreateMesgQueue(void *, void *, s32);
@@ -66,7 +66,7 @@ void func_80107BC0(void) {
     func_8010AB90(&cfg, 0x7A, &out);
     D_8004DAD8 = 0;
     s = func_8010670C(D_8004AE30, 0);
-    func_80106848(s, D_8004AEAC);
+    stream_set_offset(s, D_8004AEAC);
     p = *(void ***)((u8 *)s + 4);
     x = *(s32 *)((u8 *)p[1] + 0xC);
     D_8004DA80 = p;

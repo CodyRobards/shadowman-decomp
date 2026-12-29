@@ -1,4 +1,4 @@
-u32 func_80104A14(s32);
+u32 read_word(s32);
 
 void func_801048A4(s32 arg0, s8 *arg1) {
     u32 temp_v0;
@@ -8,7 +8,7 @@ void func_801048A4(s32 arg0, s8 *arg1) {
     u32 temp_v2;
 
     var_s0 = arg1;
-    temp_v0 = func_80104A14(arg0 + 4);
+    temp_v0 = read_word(arg0 + 4);
     temp_a0 = temp_v0;
     temp_v2 = temp_a0 & 0xFFFF;
     temp_a0 = temp_a0 >> 16;

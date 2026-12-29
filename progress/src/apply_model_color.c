@@ -1,6 +1,6 @@
 extern int D_80074C10;
 typedef struct { char pad[0x28]; int *p; char pad2[0xE]; unsigned short n; } S;
-void func_8025DD44(S *s) {
+void apply_model_color(S *s) {
     unsigned i;
     int *q = s->p;
     for (i = 0; i < s->n; i++) {

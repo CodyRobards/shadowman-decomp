@@ -1,4 +1,4 @@
-void func_80118370(s32, s32);
+void invalidate_dcache(s32, s32);
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern s32 menuAssetBase;
@@ -9,6 +9,6 @@ void func_80225570(void)
     s32 temp_lo;
     D_800591E0 &= ~0x40;
     temp_lo = gScreenWidth * gScreenHeight;
-    func_80118370(menuAssetBase, temp_lo * 2);
+    invalidate_dcache(menuAssetBase, temp_lo * 2);
 }
 

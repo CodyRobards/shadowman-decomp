@@ -8,7 +8,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80104758(s32, s32, s32, s32);
-s32 func_80104A14(s32);
+s32 read_word(s32);
 M2C_UNK receiveMessage(M2C_UNK *, void **, M2C_UNK);
 M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK);
@@ -31,8 +31,8 @@ void func_80104500(void) {
         receiveMessage(&D_8004AD90, &sp10, 1);
         temp_s1 = M2C_FIELD(sp10, s32 **, 0);
         temp_s0 = M2C_FIELD(sp10, s16 *, 0xE) * 0xC;
-        temp_s2 = func_80104A14(*temp_s1 + temp_s0) + *temp_s1;
-        func_80104758(temp_s2, M2C_FIELD(sp10, s32 *, 4), func_80104A14(*temp_s1 + temp_s0 + 8), func_80104A14(*temp_s1 + temp_s0 + 4));
+        temp_s2 = read_word(*temp_s1 + temp_s0) + *temp_s1;
+        func_80104758(temp_s2, M2C_FIELD(sp10, s32 *, 4), read_word(*temp_s1 + temp_s0 + 8), read_word(*temp_s1 + temp_s0 + 4));
         sendMessage(M2C_FIELD(sp10, s32 *, 0x14), magic, 1);
     }
 }

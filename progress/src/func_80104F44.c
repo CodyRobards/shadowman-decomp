@@ -1,6 +1,6 @@
 s32 func_801046A0();
 s32 func_801048A4();
-u32 func_80104A14(s32);
+u32 read_word(s32);
 void func_8010526C(s32,s32,s32);
 typedef struct {
     s32 unk0;
@@ -32,7 +32,7 @@ u8 func_80104F44(Stream44 *arg0) {
             func_8010526C(offset, (s32)arg0->unk20, 0x4000);
         } else if (arg0->unk18 == 0) {
             temp_s1 = arg0->unk14[block];
-            switch (func_80104A14(temp_s1)) {
+            switch (read_word(temp_s1)) {
             case 0x524E5801:
             case 0x524E4301:
                 func_801046A0(temp_s1, arg0->unk1C, arg0->unk20, arg0->unk28);

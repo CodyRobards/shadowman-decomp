@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *func_80106EF0(u32);                           /* extern */
 
-void func_80106848(u32 arg0, s32 arg1) {
+void stream_set_offset(u32 arg0, s32 arg1) {
     M2C_FIELD(func_80106EF0(arg0 >> 0xC), s32 *, 0xC) = arg1;
 }
 

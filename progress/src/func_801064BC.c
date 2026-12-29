@@ -32,7 +32,7 @@ void func_80107120(void);
 void func_801073F4(void *, void *);
 void func_801079E0(s32, s32, s32, s32, s32, s32);
 void sendMessage(void *, void *, s32);
-void func_80118370(u32, u32);
+void invalidate_dcache(u32, u32);
 void func_80118410(u32, u32);
 void osCreateMesgQueue(void *, void *, s32);
 void osWritebackDCacheAll(void);
@@ -73,7 +73,7 @@ void func_801064BC(void) {
         D_8004B420.unk1614 = 1;
     }
     osWritebackDCacheAll();
-    func_80118370(0x80000000, 0x800000);
+    invalidate_dcache(0x80000000, 0x800000);
     func_80118410(0x80000000, 0x800000);
     for (i = 0; i < 8; i++) {
         sendMessage(D_8004B420.q1, &D_8004B420.entries[i], 1);

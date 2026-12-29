@@ -1,6 +1,6 @@
 s32 func_801046A0(s32, s32, s32, s32);
 s32 func_801048A4(s32, s32);
-u32 func_80104A14(s32);
+u32 read_word(s32);
 s32 func_8010526C(s32, s32, u32);
 extern s32 D_8004ADD8;
 extern s32 D_8004ADE4;
@@ -10,7 +10,7 @@ void func_80104758(s32 arg0, s32 arg1) {
     u32 n;
 
     do {
-        v0 = func_80104A14(arg0);
+        v0 = read_word(arg0);
         switch (v0) {
         case 0x524E4301:
         case 0x524E5801:
@@ -23,7 +23,7 @@ void func_80104758(s32 arg0, s32 arg1) {
             arg1 += 0x4000;
             break;
         case 0x52415721:
-            n = func_80104A14(arg0 + 4);
+            n = read_word(arg0 + 4);
             arg0 += 8;
             while (n & 3) n++;
             func_8010526C(arg0, arg1, n);

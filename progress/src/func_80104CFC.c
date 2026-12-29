@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_80103878(M2C_UNK, M2C_UNK, M2C_UNK *);   /* extern */
-s32 func_80104A14(s32);                             /* extern */
+s32 read_word(s32);                             /* extern */
 M2C_UNK func_80105074(s32 *, s32, void *);          /* extern */
 extern M2C_UNK D_100560;
 extern M2C_UNK D_10056C;
@@ -22,7 +22,7 @@ s32 func_80104CFC(s32 *arg0, s32 arg1) {
     void *temp_s0;
 
     temp_s0 = func_80103878(0x2C, 3, NULL);
-    M2C_FIELD(temp_s0, s32 *, 8) = func_80104A14(*arg0 + (arg1 * 0xC) + 4);
+    M2C_FIELD(temp_s0, s32 *, 8) = read_word(*arg0 + (arg1 * 0xC) + 4);
     M2C_FIELD(temp_s0, s32 *, 0xC) = 3;
     M2C_FIELD(temp_s0, s32 *, 4) = 0;
     M2C_FIELD(temp_s0, void **, 0x1C) = func_80103878(0x4200, 5, &D_10056C);

@@ -59,6 +59,12 @@ inline static u16 inline_fn()
   return gMusicState.command->volume;
 }
 
+/**
+ * Drives the music state machine. State 0 loads a queued or commanded track into a stream; state 4
+ * allocates and starts playing it with a pitch and volume for looping or one-shot music; state 1
+ * applies the volume and any fade; state 2 waits for the sound to finish, repeating or stopping it;
+ * state 3 tears the stream down when it goes inactive.
+ */
 void update_music(void)
 {
     s32 carry;

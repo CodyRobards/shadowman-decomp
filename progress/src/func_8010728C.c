@@ -1,7 +1,7 @@
 s32 func_80106240();
 s32 receiveMessage();
 s32 sendMessage();
-s32 func_80118370();
+s32 invalidate_dcache();
 s32 func_80118410();
 s32 osCreateMesgQueue();
 extern char D_8004C680[];
@@ -41,7 +41,7 @@ void func_8010728C(void)
         receiveMessage(sp38_arg, &sp58, 1);
       }
       while (0);
-      func_80118370(((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, 0x1000);
+      invalidate_dcache(((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, 0x1000);
       func_80118410(((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, 0x1000);
     }
     ((__repair_record_sp54*)sp54)->field_0 = 1;

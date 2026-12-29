@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80104A14(s32);                         /* extern */
+M2C_UNK read_word(s32);                         /* extern */
 
 void asset_length(s32 *arg0, s32 arg1) {
-    func_80104A14(*arg0 + (arg1 * 0xC) + 4);
+    read_word(*arg0 + (arg1 * 0xC) + 4);
 }
 

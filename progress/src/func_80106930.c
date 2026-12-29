@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104A14();
+s32 read_word();
 s32 asset_length();
 s32 func_8010670C();
-s32 func_80106848();
-s32 func_80118370();
+s32 stream_set_offset();
+s32 invalidate_dcache();
 
 s32 func_80106930(s32 *arg0, s16 arg1) {
     s32 temp_s1;
@@ -24,10 +24,10 @@ s32 func_80106930(s32 *arg0, s16 arg1) {
     s32 temp_v0;
 
     temp_s2 = asset_length(arg0, arg1);
-    temp_s1 = func_80104A14(*arg0 + (arg1 * 0xC)) + *arg0;
+    temp_s1 = read_word(*arg0 + (arg1 * 0xC)) + *arg0;
     temp_v0 = func_8010670C(temp_s2, 0);
-    func_80118370(temp_v0, temp_s2);
-    func_80106848(temp_v0, temp_s1 + 8);
+    invalidate_dcache(temp_v0, temp_s2);
+    stream_set_offset(temp_v0, temp_s1 + 8);
     return temp_v0;
 }
 
