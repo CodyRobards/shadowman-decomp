@@ -2,7 +2,7 @@ extern s32 playSound(s32, void *, s32);
 extern f64 func_8011BDB0(f64);
 extern s32 buildRotationMatrix(void *, void *);
 extern s32 build_matrix(void *, void *, void *);
-extern s32 func_8029F170(void *, f32, f32, f32, s32);
+extern s32 queue_surface_decal(void *, f32, f32, f32, s32);
 extern f32 D_8002DC50[];
 extern s32 D_8002DC58;
 extern s32 D_80052768;
@@ -100,7 +100,7 @@ void func_80249EA8(Arg *arg0) {
         *(s32 *)&o->p58.x = 0;
         *(s32 *)&o->p58.y = 0;
         *(s32 *)&o->p58.z = 0;
-        func_8029F170(&sp, 400.0f, 300.0f, 500.0f, 1);
+        queue_surface_decal(&sp, 400.0f, 300.0f, 500.0f, 1);
         o->p58.x = o->p24.x;
         o->p58.y = o->p24.y;
         o->p58.z = o->p24.z;

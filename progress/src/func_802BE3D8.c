@@ -39,7 +39,7 @@ M2C_UNK func_802673F0(M2C_UNK *);                   /* extern */
 M2C_UNK func_80267600();                            /* extern */
 M2C_UNK func_802683B0();                            /* extern */
 s32 acquireObject(M2C_UNK);                         /* extern */
-void func_8029F170(void *, f32, f32, f32, s32); /* extern */
+void queue_surface_decal(void *, f32, f32, f32, s32); /* extern */
 M2C_UNK func_802A2A78();                            /* extern */
 M2C_UNK func_802BAB68();                            /* extern */
 M2C_UNK update_camera_follow();                            /* extern */
@@ -673,13 +673,13 @@ block_19:
                     if (D_80045440 < ((temp_f17_10 * temp_f17_10) + (temp_f3_7 * temp_f3_7) + (temp_f0_5 * temp_f0_5))) {
                         if (D_8007DB98 == 0) {
                             temp_f0_6 = *(f32 *)0x2181B0;
-                            func_8029F170((M2C_UNK *)&gCamera, 400.0f, temp_f0_6, temp_f0_6, 3);
+                            queue_surface_decal((M2C_UNK *)&gCamera, 400.0f, temp_f0_6, temp_f0_6, 3);
                         }
                     }
                 } else if (func_80265490() == 0) {
                     if (D_8007DB98 == 0) {
                         temp_f0_7 = *(f32 *)0x2181B4;
-                        func_8029F170((M2C_UNK *)&gCamera, 400.0f, temp_f0_7, temp_f0_7, 3);
+                        queue_surface_decal((M2C_UNK *)&gCamera, 400.0f, temp_f0_7, temp_f0_7, 3);
                     }
                     {
                         u8 *q = (u8 *)&gSweepState;

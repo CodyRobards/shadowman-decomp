@@ -12,179 +12,188 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_80052774;
-s32 func_80109318();
+extern int gFrameTicks;
+s32 playSound();
 s32 func_80237428();
-s32 func_8026E2F4();
+s32 flag_is_set();
 extern s32 D_8002D4B4;
 extern s32 D_8002D2B4;
-extern s32 D_80030C58;
+extern s32 gObjectListHeads;
 extern char D_80052770[];
-extern void *D_8005E9F0;
-extern s32 D_80069738;
-extern void *D_800698A0;
+extern void *gCurrentLevel;
+extern s32 gFrameCount;
+extern void *gEntityPool;
 
-void func_80258470(void *arg0) {
-    u32 var_a2;
-    s32 var_a3;
-    f32 temp_fv0;
-    f32 temp_fv0_4;
-    f32 temp_fv0_5;
-    f32 temp_fv1_3;
-    f32 temp_fv0_2;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 var_fv1f;
-    s16 temp_s2;
-    s16 temp_v1_2;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 temp_v1_3;
-    s32 temp_v1_6;
-    void *temp_s0;
-    void *temp_s1;
-    void *temp_v1_4;
-    void *temp_v1_5;
-    void *var_a0;
-    void *var_a1;
-    void *var_s0;
+/**
+ * State machine driving a puzzle trigger. In state 0 it scans the object list for the nearest shape
+ * that pairs with its own (0x160 with 0x163, or 0x161 with 0x162), latches it as the target, then
+ * reads its saved phase and tests game flags 0x72-0x79 to arm (state 3) or fire (state 4, marking the
+ * target and notifying a linked object). In state 1 it counts activations, playing sound 0x1BF, until
+ * the count reaches 3 and then advances to state 2. In states 2-4 it spawns a type-6 projectile from
+ * the entity pool aimed at the latched target and ages it with the frame timer, moving 2 to 3 once the
+ * timer
+ */
+void update_puzzle_trigger(void *trigger) {
+    u32 shapeB;
+    s32 shapeA;
+    f32 dz;
+    f32 tz;
+    f32 cy;
+    f32 cx;
+    f32 zero;
+    f32 dx;
+    f32 distSq;
+    f32 best;
+    s16 need;
+    s16 myShape;
+    s32 slot;
+    s32 st;
+    s32 phase;
+    s32 timer;
+    void *puzzle;
+    void *state;
+    void *target;
+    void *target2;
+    void *node;
+    void *obj;
+    void *shot;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 8);
-    temp_s1 = M2C_FIELD(temp_s0, void **, 0x6C);
-    temp_v1 = M2C_FIELD(temp_s1, s32 *, 0);
-    var_fv1f = 0.0f;
-    switch (temp_v1) {
+    puzzle = M2C_FIELD(trigger, void **, 8);
+    state = M2C_FIELD(puzzle, void **, 0x6C);
+    st = M2C_FIELD(state, s32 *, 0);
+    best = 0.0f;
+    switch (st) {
     case 0:
-        M2C_FIELD(temp_s1, s32 *, 0xC) = (s32) M2C_FIELD(temp_s0, s16 *, 0x7A);
-        M2C_FIELD(temp_s0, s16 *, 0x7A) = 0;
-        var_a0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s0, s8 *, 0x71) * 4) + D_80030C58);
-        M2C_FIELD(temp_s1, void **, 0x14) = NULL;
-        if (var_a0 != NULL) {
-            var_a3 = 0x161;
-            var_a2 = 0x162;
+        M2C_FIELD(state, s32 *, 0xC) = (s32) M2C_FIELD(puzzle, s16 *, 0x7A);
+        M2C_FIELD(puzzle, s16 *, 0x7A) = 0;
+        node = *(s32 *)*(s32 *)((M2C_FIELD(puzzle, s8 *, 0x71) * 4) + gObjectListHeads);
+        M2C_FIELD(state, void **, 0x14) = NULL;
+        if (node != NULL) {
+            shapeA = 0x161;
+            shapeB = 0x162;
             do {
-                if ((M2C_FIELD(var_a0, s32 *, 0x18) == 2) && (((temp_v1_2 = M2C_FIELD(arg0, s16 *, 0x14), var_a1 = M2C_FIELD(var_a0, void **, 8), (temp_v1_2 == 0x160)) && (M2C_FIELD(var_a0, s16 *, 0x14) == 0x163)) || ((temp_v1_2 == 0x161) && (M2C_FIELD(var_a0, s16 *, 0x14) == 0x162))) && ((temp_fv1 = M2C_FIELD(temp_s0, f32 *, 0x24) - M2C_FIELD(var_a1, f32 *, 0x24), temp_fv0 = M2C_FIELD(temp_s0, f32 *, 0x2C) - M2C_FIELD(var_a1, f32 *, 0x2C), temp_fv1_2 = (temp_fv1 * temp_fv1) + (temp_fv0 * temp_fv0), (M2C_FIELD(temp_s1, void **, 0x14) == NULL)) || (temp_fv1_2 < var_fv1f))) {
-                    M2C_FIELD(temp_s1, void **, 0x14) = var_a1;
-                    var_fv1f = temp_fv1_2;
+                if ((M2C_FIELD(node, s32 *, 0x18) == 2) && (((myShape = M2C_FIELD(trigger, s16 *, 0x14), obj = M2C_FIELD(node, void **, 8), (myShape == 0x160)) && (M2C_FIELD(node, s16 *, 0x14) == 0x163)) || ((myShape == 0x161) && (M2C_FIELD(node, s16 *, 0x14) == 0x162))) && ((dx = M2C_FIELD(puzzle, f32 *, 0x24) - M2C_FIELD(obj, f32 *, 0x24), dz = M2C_FIELD(puzzle, f32 *, 0x2C) - M2C_FIELD(obj, f32 *, 0x2C), distSq = (dx * dx) + (dz * dz), (M2C_FIELD(state, void **, 0x14) == NULL)) || (distSq < best))) {
+                    M2C_FIELD(state, void **, 0x14) = obj;
+                    best = distSq;
                 }
-                var_a0 = M2C_FIELD(var_a0, void **, 0);
-            } while (var_a0 != NULL);
+                node = M2C_FIELD(node, void **, 0);
+            } while (node != NULL);
         }
-        M2C_FIELD(temp_s1, void **, 0x10) = NULL;
-        M2C_FIELD(temp_s1, s32 *, 8) = 0;
-        M2C_FIELD(temp_s1, s32 *, 0) = 1;
-        temp_v1_3 = M2C_FIELD(temp_s1, s32 *, 0xC);
-        M2C_FIELD(temp_s1, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s16 *, 0x14) != 0x160) * 2);
-        switch (temp_v1_3) {                        /* switch 2; irregular */
+        M2C_FIELD(state, void **, 0x10) = NULL;
+        M2C_FIELD(state, s32 *, 8) = 0;
+        M2C_FIELD(state, s32 *, 0) = 1;
+        phase = M2C_FIELD(state, s32 *, 0xC);
+        M2C_FIELD(state, s32 *, 4) = (s32) ((M2C_FIELD(trigger, s16 *, 0x14) != 0x160) * 2);
+        switch (phase) {                        /* switch 2; irregular */
         case 0:                                     /* switch 2 */
-            if (func_8026E2F4(0x76) != 0) {
-                M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (func_8026E2F4(0x77) != 0) {
-                    temp_v1_4 = M2C_FIELD(temp_s1, void **, 0x14);
-                    M2C_FIELD(temp_v1_4, u16 *, 0x7E) |= 0x400;
-                    M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
-                    M2C_FIELD(temp_s1, s32 *, 0) = 4;
-                    M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x68), s32 *, 0xC) = 2;
+            if (flag_is_set(0x76) != 0) {
+                M2C_FIELD(state, s32 *, 8) = 0xFF;
+                if (flag_is_set(0x77) != 0) {
+                    target = M2C_FIELD(state, void **, 0x14);
+                    M2C_FIELD(target, u16 *, 0x7E) |= 0x400;
+                    M2C_FIELD(M2C_FIELD(state, void **, 0x14), s16 *, 0x78) = 1;
+                    M2C_FIELD(state, s32 *, 0) = 4;
+                    M2C_FIELD(M2C_FIELD(puzzle, void **, 0x68), s32 *, 0xC) = 2;
                     return;
                 }
                 goto state3;
             }
             return;
         case 1:
-            if (func_8026E2F4(0x72) != 0) {
-                M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (func_8026E2F4(0x78) != 0) {
-                    temp_v1_5 = M2C_FIELD(temp_s1, void **, 0x14);
-                      M2C_FIELD(temp_v1_5, u16 *, 0x7E) |= 0x400;
-                      M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
-                      M2C_FIELD(temp_s1, s32 *, 0) = 4;
+            if (flag_is_set(0x72) != 0) {
+                M2C_FIELD(state, s32 *, 8) = 0xFF;
+                if (flag_is_set(0x78) != 0) {
+                    target2 = M2C_FIELD(state, void **, 0x14);
+                      M2C_FIELD(target2, u16 *, 0x7E) |= 0x400;
+                      M2C_FIELD(M2C_FIELD(state, void **, 0x14), s16 *, 0x78) = 1;
+                      M2C_FIELD(state, s32 *, 0) = 4;
                       return;
                 }
-                M2C_FIELD(temp_s1, s32 *, 0) = 3;
+                M2C_FIELD(state, s32 *, 0) = 3;
             }
             return;
         case 2:
-            if ((func_8026E2F4(0x73) != 0) && (func_8026E2F4(0x74) != 0) && (func_8026E2F4(0x75) != 0)) {
-                M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (func_8026E2F4(0x79) != 0) {
-                    temp_v1_5 = M2C_FIELD(temp_s1, void **, 0x14);
-                    M2C_FIELD(temp_v1_5, u16 *, 0x7E) |= 0x400;
-                    M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
-                    M2C_FIELD(temp_s1, s32 *, 0) = 4;
+            if ((flag_is_set(0x73) != 0) && (flag_is_set(0x74) != 0) && (flag_is_set(0x75) != 0)) {
+                M2C_FIELD(state, s32 *, 8) = 0xFF;
+                if (flag_is_set(0x79) != 0) {
+                    target2 = M2C_FIELD(state, void **, 0x14);
+                    M2C_FIELD(target2, u16 *, 0x7E) |= 0x400;
+                    M2C_FIELD(M2C_FIELD(state, void **, 0x14), s16 *, 0x78) = 1;
+                    M2C_FIELD(state, s32 *, 0) = 4;
                     return;
                 }
 state3:
-                M2C_FIELD(temp_s1, s32 *, 0) = 3;
+                M2C_FIELD(state, s32 *, 0) = 3;
                 return;
             }
-            if (func_8026E2F4(0x73) != 0) {
-                M2C_FIELD(temp_s1, s32 *, 4) += 1;
+            if (flag_is_set(0x73) != 0) {
+                M2C_FIELD(state, s32 *, 4) += 1;
             }
-            if (func_8026E2F4(0x74) != 0) {
-                M2C_FIELD(temp_s1, s32 *, 4) += 1;
+            if (flag_is_set(0x74) != 0) {
+                M2C_FIELD(state, s32 *, 4) += 1;
             }
-            if (func_8026E2F4(0x75) != 0) {
-                M2C_FIELD(temp_s1, s32 *, 4) += 1;
+            if (flag_is_set(0x75) != 0) {
+                M2C_FIELD(state, s32 *, 4) += 1;
                 return;
             }
             break;
         }
         break;
     case 1:                                         /* switch 1 */
-        temp_s2 = M2C_FIELD(temp_s0, s16 *, 0x7A);
-        if (temp_s2 == 3) {
+        need = M2C_FIELD(puzzle, s16 *, 0x7A);
+        if (need == 3) {
             if ((u32) (D_8002D4B4 - 1) < 3U) {
-                M2C_FIELD(temp_s1, s32 *, 4) += 1;
-                func_80109318(0x1BF, temp_s0 + 0x24, 0);
-                if (M2C_FIELD(temp_s1, s32 *, 4) == temp_s2) {
-                    M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x68), s32 *, 0xC) = 2;
-                    M2C_FIELD(temp_s1, s32 *, 0) = 2;
+                M2C_FIELD(state, s32 *, 4) += 1;
+                playSound(0x1BF, puzzle + 0x24, 0);
+                if (M2C_FIELD(state, s32 *, 4) == need) {
+                    M2C_FIELD(M2C_FIELD(puzzle, void **, 0x68), s32 *, 0xC) = 2;
+                    M2C_FIELD(state, s32 *, 0) = 2;
                 }
             }
-            M2C_FIELD(temp_s0, s16 *, 0x7A) = 0;
+            M2C_FIELD(puzzle, s16 *, 0x7A) = 0;
             return;
         }
         break;
     case 2:
     case 3:
     case 4:
-        var_s0 = M2C_FIELD(temp_s1, void **, 0x10);
-        if ((M2C_FIELD(temp_s0, s8 *, 0x71) == D_8002D2B4) && (D_800698A0 == M2C_FIELD(D_8005E9F0, s32 *, 0x10)) && ((var_s0 == NULL) || (M2C_FIELD(var_s0, s32 *, 0x2C) != arg0))) {
-            temp_v0 = func_80237428();
-            if (temp_v0 != -1) {
-                temp_fv0_2 = *(f32 *)0x203820;
-                var_s0 = D_800698A0 + (temp_v0 * 0x5C);
-                M2C_FIELD(temp_s1, void **, 0x10) = var_s0;
-                M2C_FIELD(var_s0, void **, 0x2C) = arg0;
-                M2C_FIELD(var_s0, f32 *, 0x18) = temp_fv0_2;
-                M2C_FIELD(var_s0, f32 *, 0x48) = temp_fv0_2;
-                M2C_FIELD(var_s0, f32 *, 0x20) = (f32) M2C_FIELD(var_s0, f32 *, 4);
-                M2C_FIELD(var_s0, f32 *, 0x24) = (f32) M2C_FIELD(var_s0, f32 *, 8);
-                M2C_FIELD(var_s0, f32 *, 0x28) = (f32) M2C_FIELD(var_s0, f32 *, 0xC);
-                M2C_FIELD(var_s0, f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), f32 *, 0x24);
-                M2C_FIELD(var_s0, f32 *, 8) = (f32) (M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), f32 *, 0x28) + *(f32 *)0x203824);
-                temp_fv0_5 = *(f32 *)0x203828;
-                temp_fv1_3 = *(f32 *)0x20382C;
-                temp_fv0_4 = (f32) M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), f32 *, 0x2C);
-                M2C_FIELD(var_s0, s16 *, 0) = 6;
-                M2C_FIELD(var_s0, f32 *, 0x10) = temp_fv1_3;
-                M2C_FIELD(var_s0, f32 *, 0x14) = temp_fv0_5;
-                M2C_FIELD(var_s0, s8 *, 0x1C) = 0;
-                M2C_FIELD(var_s0, u8 *, 0x1D) = 0xFF;
-                M2C_FIELD(var_s0, s8 *, 0x1E) = 0;
-                M2C_FIELD(var_s0, f32 *, 0xC) = temp_fv0_4;
+        shot = M2C_FIELD(state, void **, 0x10);
+        if ((M2C_FIELD(puzzle, s8 *, 0x71) == D_8002D2B4) && (gEntityPool == M2C_FIELD(gCurrentLevel, s32 *, 0x10)) && ((shot == NULL) || (M2C_FIELD(shot, s32 *, 0x2C) != trigger))) {
+            slot = func_80237428();
+            if (slot != -1) {
+                zero = *(f32 *)0x203820;
+                shot = gEntityPool + (slot * 0x5C);
+                M2C_FIELD(state, void **, 0x10) = shot;
+                M2C_FIELD(shot, void **, 0x2C) = trigger;
+                M2C_FIELD(shot, f32 *, 0x18) = zero;
+                M2C_FIELD(shot, f32 *, 0x48) = zero;
+                M2C_FIELD(shot, f32 *, 0x20) = (f32) M2C_FIELD(shot, f32 *, 4);
+                M2C_FIELD(shot, f32 *, 0x24) = (f32) M2C_FIELD(shot, f32 *, 8);
+                M2C_FIELD(shot, f32 *, 0x28) = (f32) M2C_FIELD(shot, f32 *, 0xC);
+                M2C_FIELD(shot, f32 *, 4) = (f32) M2C_FIELD(M2C_FIELD(state, void **, 0x14), f32 *, 0x24);
+                M2C_FIELD(shot, f32 *, 8) = (f32) (M2C_FIELD(M2C_FIELD(state, void **, 0x14), f32 *, 0x28) + *(f32 *)0x203824);
+                cy = *(f32 *)0x203828;
+                cx = *(f32 *)0x20382C;
+                tz = (f32) M2C_FIELD(M2C_FIELD(state, void **, 0x14), f32 *, 0x2C);
+                M2C_FIELD(shot, s16 *, 0) = 6;
+                M2C_FIELD(shot, f32 *, 0x10) = cx;
+                M2C_FIELD(shot, f32 *, 0x14) = cy;
+                M2C_FIELD(shot, s8 *, 0x1C) = 0;
+                M2C_FIELD(shot, u8 *, 0x1D) = 0xFF;
+                M2C_FIELD(shot, s8 *, 0x1E) = 0;
+                M2C_FIELD(shot, f32 *, 0xC) = tz;
             }
         }
-        if (var_s0 != NULL) {
-            M2C_FIELD(var_s0, s32 *, 0x30) = (s32) (D_80069738 + 1);
-            if (M2C_FIELD(temp_s1, s32 *, 0) == 2) {
-                temp_v1_6 = M2C_FIELD(temp_s1, s32 *, 8) + D_80052774;
-                M2C_FIELD(temp_s1, s32 *, 8) = temp_v1_6;
-                if (temp_v1_6 >= 0x100) {
-                    M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                    M2C_FIELD(temp_s1, s32 *, 0) = 3;
+        if (shot != NULL) {
+            M2C_FIELD(shot, s32 *, 0x30) = (s32) (gFrameCount + 1);
+            if (M2C_FIELD(state, s32 *, 0) == 2) {
+                timer = M2C_FIELD(state, s32 *, 8) + gFrameTicks;
+                M2C_FIELD(state, s32 *, 8) = timer;
+                if (timer >= 0x100) {
+                    M2C_FIELD(state, s32 *, 8) = 0xFF;
+                    M2C_FIELD(state, s32 *, 0) = 3;
                 }
-                M2C_FIELD(var_s0, u8 *, 0x1D) = (u8) M2C_FIELD(temp_s1, u8 *, 0xB);
+                M2C_FIELD(shot, u8 *, 0x1D) = (u8) M2C_FIELD(state, u8 *, 0xB);
             }
         }
         break;

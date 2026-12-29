@@ -110774,15 +110774,6 @@
   "score_after": 2355
  },
  {
-  "function": "func_8029F170",
-  "text": "Stalled at 5319 (saved best, revision 70a9849fd5aeb4d13a72). Local repairs (nested_and_if, signedness, callee_parameter_width) gave no change. Removing ProjectScratch.unused scored 5475 (worse). Target frame is 0xf8, saved best is 0x100. Next step: start from saved best, not the layout edit. Find which scratch fields the ROM keeps at 0x0-0xf8 and match the call-argument setup (addiu $a0/$s2 offsets) before touching registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623967.652061,
-  "score_before": 17939,
-  "score_after": 5319,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
- },
- {
   "function": "update_camera_follow",
   "text": "Stalled at 2490 (= saved best, revision c18bbc3487d1b087398f, same source as two earlier attempts). First mismatch: the target loads the 0x217F60 float into $f6 at the top and keeps the cursor/owner loop in a different register order. The candidate instead loads it into $f14 and inlines the lui/ori address for 0x217F70 much earlier. Also the target has `move $t4,$zero` and sets up D_80044EB0 before D_80045068 in the other order. Next step: hoist `base` into a named f32 read after the first `group` branch, and try swapping the owner selection so the 0x20-stride pointer (`addiu $t0,$t1,0x20`) matches the target's `lw $v0,0x20($t1)` form.",
   "by": "claude-haiku-low-38",
@@ -112364,14 +112355,6 @@
   "score_before": 830,
   "score_after": 830,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b25dabe56e9ca0e7be1e85cd635e73b13a78e5678ee0489297fafa2dbc1a77de"
- },
- {
-  "function": "func_8029F170",
-  "text": "Rechecked saved candidate at 3976. Two rewrites were worse: direct expansion of project_transform scored 4905; additionally moving to a corner pointer and direct D_8002C1B0 texture references scored 6356. try_local_repairs (6 variants: loop backedge, callee widths, rgba signedness, call arity, temporary hoist, entry scope) found no improvement; best remained 3976. Remaining diff is concentrated in transform scheduling/register allocation plus corner-copy/texture-store ordering; saved source keeps struct temporary at 0x18 and stack rotation at 0x98, while target addresses corner base 0x58 directly and performs two separate width loads before the height loads. Next untested step: keep the saved 3976 source, change only the corner loop to the target's direct-base indexed addressing (target v1=sp+0x58, offsets 0/8), then separately test reordering texture stores to match the two width-load sequence.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796662733.8483016,
-  "score_before": 3976,
-  "score_after": 3976
  },
  {
   "function": "update_actor_slot_input",
@@ -119875,15 +119858,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "func_8029F170",
-  "text": "Progress this lease: definition signature is (void *point, s32 distance, s32 halfWidth, s32 halfHeight, s32 arg4) with float args as bit patterns in $a1-$a3 (target emits bare mtc1, no cvt). In-body transform (y-row computed+stored first via 0x4($s1), then x-row, then z-row interleaved with mtc1 arg conversions) verified better than a helper; a `static void` helper does NOT inline (leaves unresolved project_transform symbol). Pun via *(f32*)&int spills to stack; union-local pun (pun.i=distance; f=pun.f) removed the first spill (7619 -> 7509, rev d86199bd7e024315e5a5 lineage; last compiled rev 98813172359044a471a2). Next step: convert the other two punning sites the same way (fhalfWidth/fhalfHeight), then reconcile the frame (-0xf0 vs target -0xf8; target saves $ra@0xd8, sdc1 f20-f22, no $s4) and the remaining ~120 rows (mostly register/stack). Saved best 4725.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796857323.0399363,
-  "score_before": 6570,
-  "score_after": 6570,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
- },
- {
   "function": "update_smoke_actor",
   "text": "Best revision 36cc7b1d410186cd7d1d, score 200 (99.3% match, 300 insns). What worked: removing the `scale = F(0x21647C)` hoist \u2014 write `actor->angularSpeed.x *= F(0x21647C);` (etc.) inline; expression_order. Remaining 8 diff rows are constant-load scheduling in the first-emission branch: target loads position.y (lwc1 $f0, 0x2c($sp)) BEFORE the 0x6480 const into $f20, and the 0x648c $f12 arg load appears BEFORE `sb started` (right after the add.s). Untested next step: drop spread_1 entirely (use F(0x216480) inline at each site, incl. delay/timer stores) and move `actor->started = 1; actor->delay = F(0x216480); actor->timer = F(0x216480);` to AFTER the func_80299D50 call. Max-tries hit during this edit; untested.",
   "by": "opencode-glm-5.3-flash-low-1",
@@ -122231,15 +122205,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "func_8029F170",
-  "text": "Saved_best 4725 (f32 params, inline helper). Target args: mtc1 $a1/$a2/$a3 (float bits in GPRs), saves f20-f22, frame -0xf8 vs ours -0x100 (4 saved float pairs). s32-bitcast signature scored 5780 (param spills sw $a1,0x104). Removing unused out/corner locals: no change.\ns32 bit-pattern params + *(f32*)&param casts = 5780; removed unused locals = 4725 unchanged; local repairs all worse.\nBit-cast via address-of spills params to stack; target uses bare mtc1. Frame still 8B large, 4 vs 3 callee-saved float pairs.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796871901.4948776,
-  "score_before": 6570,
-  "score_after": 4725,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
- },
- {
   "function": "update_camera_ground_contact",
   "text": "Saved best 3960 rev 5f260c5. Inline delta expr 4185 worse; local repairs 3985/6220/5305 worse.\ninline expanded squared-sum expression\n4185 vs 3960; dy/dz registers swapped, target lui deduped",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -123198,15 +123163,6 @@
   "score_before": 4823,
   "score_after": 4185,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
-  "function": "func_8029F170",
-  "text": "Baseline 4725 (rechecked). Frame -0x100 vs target -0xF8, extra saved f23. Local repairs worse (5752/5084/5030). Target jal sqrtf is 2-arg atan2 helper func_8011B7E0, inline sqrt.s correct.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796878652.5295172,
-  "score_before": 5752,
-  "score_after": 5030,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  },
  {
   "function": "update_camera_ground_contact",
@@ -133673,15 +133629,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f1b89121a7ec707a6e45fe5d6d5ac944d158ee61f486679e155e791ff18d395b"
  },
  {
-  "function": "func_8029F170",
-  "text": "Score 3991 (87%), 309 target vs 317 candidate insns. No twin. First diff at row 12 is FPU regalloc in project_transform (target point x/y/z in $f3/$f6/$f5 vs candidate $f5/$f8/$f7); also sqrt guard c.eq.s present (fast-math profile would score ~3046). Prior 249 attempts + 13 local repairs + 3 patches failed; recompiled current best = 3991. Prototype warning: func_802403D4 caller f32(?,?,f32) vs matched void(void). Needs profile/sqrt fix plus regalloc work before C-level tuning pays off.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797496695.676827,
-  "score_before": 4311,
-  "score_after": 3991,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
- },
- {
   "function": "func_80291F6C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Score 1835 own profile: only diff is 18 inserted divmodsi4 guard insns (bnez/break7/overflow check) around two raw div; with -mno-check-zero-division score 35. Flag tools unavailable in this CLI, and accepted knowledge says guard cannot be removed from C. 15 local repairs + 13 patches all failed. C body is correct; profile blocker.",
   "by": "opencode-hy4-flash-12",
@@ -135005,14 +134952,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "func_8029F170",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Large function, ~306 attempts/8 agents, no match. Two independent blockers: (1) __builtin_fabs on f64 depth emits a NaN guard; a fabsf stand-in removes it but only gains ~75 points; (2) a ~58-register allocation cascade across the whole body. A separate -ffast-math run of this same C scored 3046 vs 3991 on the standard profile (see get_function(section='brief') for that C). depth/scale use f64 constants at 0x215DF0/0x215DF8. At least 151-168 known local-repair proposals already generated; discovery paused at generation budget (cached stages resume, not exhaustion). D_8006A510 result struct layout and ProjectScratch stack frame are established in the current C.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797511978.0218885,
-  "score_before": 3046,
-  "score_after": 3046
- },
- {
   "function": "func_80237054",
   "text": "Cause for release: 19/20 no-improvement compiles; all structural source changes this session scored worse than the clean baseline 10 (associativity 65, dot local 670, assignment-order swap 116, explicit dz2/xy2 locals 270, reversed comparison 270). Two advisory register rows remain (target add.s f3,f3,f0 / c.le.s f1,f3 vs candidate add.s f0,f0,f3 / c.le.s f1,f0). Prior agents hit the same x/y register swap (scores 35, 90, 710), so further expression permutations are low value. Best C rev 7c0eb6281abd82e76e01 restored as current candidate.",
   "by": "opencode-hy4-flash-13",
@@ -135127,15 +135066,6 @@
   "score_before": 2902,
   "score_after": 2902,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:fc60083ebf36b974ea4e8539b9d0211e44ba03fc0e46d6df872be1c603fb1c4d"
- },
- {
-  "function": "func_8029F170",
-  "text": "Large projection/decal builder, baseline 3991 (74 diff rows; 30 register/13 reordered/13 inserted/6 deleted). Best ever 3046 only under -ffast-math (different profile). First diff is float reg swap in scale/width math: target `lwc1 $f3,($t0); lwc1 $f4,0x3c($v0); mul.s $f4,$f3,$f4` vs candidate `$f5`. Deep regalloc issue, not a local fix.\nResumed cached local-repair families; variants: move center.x init after center.y, shrink func_802D0B28 to 1 arg, widen func_8021E81C 4th arg to int, unroll i<4 corner loop, rgba s32->u32, move s32 i decl\nVariant 1 scored 4024 (worse); no variant improved baseline 3991; baseline rechecked unchanged at 3991",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797514436.1307948,
-  "score_before": 3991,
-  "score_after": 3991,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  },
  {
   "function": "sweep_test_tris",
@@ -139482,15 +139412,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
  },
  {
-  "function": "func_8029F170",
-  "text": "The malformed draft was repaired enough to compile and scored 15861 (48.6%, 238 differing rows), but the judge then rejected unresolved sqrtf at link time. Tried rename_symbol sqrtf -> func_8025D960; tool rejected because func_8025D960 is generated and not a naming improvement, so no source/link change was made. Renaming sqrtf directly to the generated helper is also semantically doubtful: the assembly's magnitude helper appears to be func_8025D960, while sqrtf may instead be a compiler/library operation with an unresolved symbol mapping. Frame is 0x140 vs target 0xf8 due to u8 sp[248] plus extra temporaries, and offset pattern cascades. Target begins loading D_8005EA2C into v0 before saving regs; C uses D_8005EA2C + 0x3C causing address/value mismatch. Next step: inspect symbol/address evidence for the square-root call and fix that call/type; then use a real typed stack struct to reduce the 0x140 frame toward target 0xf8.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544959.3217325,
-  "score_before": 15861,
-  "score_after": 15861,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
- },
- {
   "function": "update_camera_ground_contact",
   "text": "Current baseline rechecked 14945 (target 336 instructions); objective is recover frame/stack local. Tested replacing `u8 sp[80]` with `f32 sp[3]`; compiled same score 14945, but frame changed from 0x70 to 0x30 against target 0x50. Removing artificial array entirely failed because source uses raw `sp` macros. The buffer isn't a direct frame-size control; synthetic raw-sp locals and compiler temporaries likely drive the mismatch.\nChanged artificial local `u8 sp[80]` to `f32 sp[3]` to test the large byte buffer as frame culprit.\nCompilation scored 14945 unchanged; emitted frame is 0x30 (target 0x50). Removing array entirely fails due to raw-sp macros.",
   "by": "codex-gpt-6-luna-low-1",
@@ -142495,14 +142416,6 @@
   "score_after": 14679
  },
  {
-  "function": "func_8029F170",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled successfully this session. The inherited m2c draft fails to parse (func.sn.i:230 \"parse error before `half'\") and also references unresolved sqrtf at link time. Its structure is plausible: a 248-byte sp frame, a 4-iteration loop over 0x0C-stride matrix rows writing s16 triples, and a block of zero/flag stores at the end. Expect a large rewrite. Start by fixing the parse error and declaring sqrtf correctly (do not rename it), then compile_and_diff in small pieces.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795876468.7866206,
-  "score_before": 15861,
-  "score_after": 15861
- },
- {
   "function": "update_camera_ground_contact",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and read the work packet only. I did not compile the candidate myself, so no new measurement from me. The 336-instruction target is far from matched (saved score 14945). Frame is 0x70 against the target's 0x50. Prior note: `f32 sp[3]` kept the score but moved the frame to 0x30. Next step: size the stack buffer so the frame lands at 0x50 before touching the body.",
   "by": "claude-haiku-low-1",
@@ -144348,15 +144261,6 @@
   "score_before": 30632,
   "score_after": 30632,
   "handoff_inputs": "1dea127b935c811cd485e8335dfbdea48212be9f38cf264e901f06bf626f31e2:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e3a5a9553caa0d276fe513fee0878cae6ce91655d66813943e19b7fb1edf45cf"
- },
- {
-  "function": "func_8029F170",
-  "text": "Build fixed: the candidate now compiles (rev 78ea796f2f9cf27324ea, score 16837). Saved best is still 15861 (rev 4bff712aafcf6eb67ca2), so restore saved_best if you start from it. Open differences: (1) frame size: target addiu $sp,-0xf8, ours -0x140; ours keeps 5 extra save slots and f20-f22 spills, so the locals in the m2c draft are too many or too wide. Reduce the stack-local set to match the 0xf8 frame before touching anything else. (2) Missing lwc1 $f4,0x3c($v0) + mul.s at the start of the first dot product: the draft uses D_8005EA2C directly for the 0x3C term, and the target loads through v0 (temp_v0 = D_8005EA2C + 0x3C). (3) `fabs` is implicitly declared (warning); declare it as f64 fabs(f64) in the file header. Next step: rewrite only the first dot product block to load `temp_v0` once, then recompile and check the frame size.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795960774.0338905,
-  "score_before": 16837,
-  "score_after": 16837,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  },
  {
   "function": "update_camera_ground_contact",
@@ -151822,15 +151726,6 @@
   "score_before": 8114,
   "score_after": 5627,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c367abb2e9b0ecb987b1c1f4d61150809bc82f6b7a0bd03c082d520001a1365b"
- },
- {
-  "function": "func_8029F170",
-  "text": "Handoff after automatic release. revision: 70a9849fd5aeb4d13a72. tried: correct 0xB0 scratch layout, actual result global and typed vertices, cached xyz plus staged projection; then combined scalar center stores with direct indexed corners/vertices. changed: 10651 historical \u2192 8426 typed baseline \u2192 6906 cached projection \u2192 5319 combined, 309 target vs 320 candidate instructions. Scalar center avoids integer struct copy, but explicitly calculating -normal.y before the float builtin now keeps another saved FP register across its software fallback (frame 0x100 vs target 0xF8). Next step: keep the scalar center and indexed loop, but move -normal->direction.y back into the angle call argument. Then investigate target's bare sqrt.s vs builtin sqrtf emitting a c.eq.s/branch/slow-path jal. Both actual angle calls resolve to the game symbol currently named sqrtf at 0x8011B7E0; use func_8011B7E0(f32,f32) to avoid the shared one-argument prototype conflict.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796530105.77019,
-  "score_before": 8426,
-  "score_after": 5319,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  },
  {
   "function": "set_active_model",
@@ -162516,5 +162411,110 @@
   "score_before": 1735,
   "score_after": 795,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:85ef312086447606b4c46f0c0dd9d8dbea5b11ee721f02ec8c3ee74ee385b935"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Stalled at 5319 (saved best, revision 70a9849fd5aeb4d13a72). Local repairs (nested_and_if, signedness, callee_parameter_width) gave no change. Removing ProjectScratch.unused scored 5475 (worse). Target frame is 0xf8, saved best is 0x100. Next step: start from saved best, not the layout edit. Find which scratch fields the ROM keeps at 0x0-0xf8 and match the call-argument setup (addiu $a0/$s2 offsets) before touching registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623967.652061,
+  "score_before": 17939,
+  "score_after": 5319,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Rechecked saved candidate at 3976. Two rewrites were worse: direct expansion of project_transform scored 4905; additionally moving to a corner pointer and direct D_8002C1B0 texture references scored 6356. try_local_repairs (6 variants: loop backedge, callee widths, rgba signedness, call arity, temporary hoist, entry scope) found no improvement; best remained 3976. Remaining diff is concentrated in transform scheduling/register allocation plus corner-copy/texture-store ordering; saved source keeps struct temporary at 0x18 and stack rotation at 0x98, while target addresses corner base 0x58 directly and performs two separate width loads before the height loads. Next untested step: keep the saved 3976 source, change only the corner loop to the target's direct-base indexed addressing (target v1=sp+0x58, offsets 0/8), then separately test reordering texture stores to match the two width-load sequence.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796662733.8483016,
+  "score_before": 3976,
+  "score_after": 3976
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Progress this lease: definition signature is (void *point, s32 distance, s32 halfWidth, s32 halfHeight, s32 arg4) with float args as bit patterns in $a1-$a3 (target emits bare mtc1, no cvt). In-body transform (y-row computed+stored first via 0x4($s1), then x-row, then z-row interleaved with mtc1 arg conversions) verified better than a helper; a `static void` helper does NOT inline (leaves unresolved project_transform symbol). Pun via *(f32*)&int spills to stack; union-local pun (pun.i=distance; f=pun.f) removed the first spill (7619 -> 7509, rev d86199bd7e024315e5a5 lineage; last compiled rev 98813172359044a471a2). Next step: convert the other two punning sites the same way (fhalfWidth/fhalfHeight), then reconcile the frame (-0xf0 vs target -0xf8; target saves $ra@0xd8, sdc1 f20-f22, no $s4) and the remaining ~120 rows (mostly register/stack). Saved best 4725.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796857323.0399363,
+  "score_before": 6570,
+  "score_after": 6570,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Saved_best 4725 (f32 params, inline helper). Target args: mtc1 $a1/$a2/$a3 (float bits in GPRs), saves f20-f22, frame -0xf8 vs ours -0x100 (4 saved float pairs). s32-bitcast signature scored 5780 (param spills sw $a1,0x104). Removing unused out/corner locals: no change.\ns32 bit-pattern params + *(f32*)&param casts = 5780; removed unused locals = 4725 unchanged; local repairs all worse.\nBit-cast via address-of spills params to stack; target uses bare mtc1. Frame still 8B large, 4 vs 3 callee-saved float pairs.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871901.4948776,
+  "score_before": 6570,
+  "score_after": 4725,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Baseline 4725 (rechecked). Frame -0x100 vs target -0xF8, extra saved f23. Local repairs worse (5752/5084/5030). Target jal sqrtf is 2-arg atan2 helper func_8011B7E0, inline sqrt.s correct.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796878652.5295172,
+  "score_before": 5752,
+  "score_after": 5030,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Score 3991 (87%), 309 target vs 317 candidate insns. No twin. First diff at row 12 is FPU regalloc in project_transform (target point x/y/z in $f3/$f6/$f5 vs candidate $f5/$f8/$f7); also sqrt guard c.eq.s present (fast-math profile would score ~3046). Prior 249 attempts + 13 local repairs + 3 patches failed; recompiled current best = 3991. Prototype warning: func_802403D4 caller f32(?,?,f32) vs matched void(void). Needs profile/sqrt fix plus regalloc work before C-level tuning pays off.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797496695.676827,
+  "score_before": 4311,
+  "score_after": 3991,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Large function, ~306 attempts/8 agents, no match. Two independent blockers: (1) __builtin_fabs on f64 depth emits a NaN guard; a fabsf stand-in removes it but only gains ~75 points; (2) a ~58-register allocation cascade across the whole body. A separate -ffast-math run of this same C scored 3046 vs 3991 on the standard profile (see get_function(section='brief') for that C). depth/scale use f64 constants at 0x215DF0/0x215DF8. At least 151-168 known local-repair proposals already generated; discovery paused at generation budget (cached stages resume, not exhaustion). D_8006A510 result struct layout and ProjectScratch stack frame are established in the current C.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797511978.0218885,
+  "score_before": 3046,
+  "score_after": 3046
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Large projection/decal builder, baseline 3991 (74 diff rows; 30 register/13 reordered/13 inserted/6 deleted). Best ever 3046 only under -ffast-math (different profile). First diff is float reg swap in scale/width math: target `lwc1 $f3,($t0); lwc1 $f4,0x3c($v0); mul.s $f4,$f3,$f4` vs candidate `$f5`. Deep regalloc issue, not a local fix.\nResumed cached local-repair families; variants: move center.x init after center.y, shrink func_802D0B28 to 1 arg, widen func_8021E81C 4th arg to int, unroll i<4 corner loop, rgba s32->u32, move s32 i decl\nVariant 1 scored 4024 (worse); no variant improved baseline 3991; baseline rechecked unchanged at 3991",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797514436.1307948,
+  "score_before": 3991,
+  "score_after": 3991,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "The malformed draft was repaired enough to compile and scored 15861 (48.6%, 238 differing rows), but the judge then rejected unresolved sqrtf at link time. Tried rename_symbol sqrtf -> func_8025D960; tool rejected because func_8025D960 is generated and not a naming improvement, so no source/link change was made. Renaming sqrtf directly to the generated helper is also semantically doubtful: the assembly's magnitude helper appears to be func_8025D960, while sqrtf may instead be a compiler/library operation with an unresolved symbol mapping. Frame is 0x140 vs target 0xf8 due to u8 sp[248] plus extra temporaries, and offset pattern cascades. Target begins loading D_8005EA2C into v0 before saving regs; C uses D_8005EA2C + 0x3C causing address/value mismatch. Next step: inspect symbol/address evidence for the square-root call and fix that call/type; then use a real typed stack struct to reduce the 0x140 frame toward target 0xf8.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544959.3217325,
+  "score_before": 15861,
+  "score_after": 15861,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bb3138a0d5d03feb39fa8d8555b98463ff12ce5569f7e7ba271782aa5031643a:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled successfully this session. The inherited m2c draft fails to parse (func.sn.i:230 \"parse error before `half'\") and also references unresolved sqrtf at link time. Its structure is plausible: a 248-byte sp frame, a 4-iteration loop over 0x0C-stride matrix rows writing s16 triples, and a block of zero/flag stores at the end. Expect a large rewrite. Start by fixing the parse error and declaring sqrtf correctly (do not rename it), then compile_and_diff in small pieces.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795876468.7866206,
+  "score_before": 15861,
+  "score_after": 15861
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Build fixed: the candidate now compiles (rev 78ea796f2f9cf27324ea, score 16837). Saved best is still 15861 (rev 4bff712aafcf6eb67ca2), so restore saved_best if you start from it. Open differences: (1) frame size: target addiu $sp,-0xf8, ours -0x140; ours keeps 5 extra save slots and f20-f22 spills, so the locals in the m2c draft are too many or too wide. Reduce the stack-local set to match the 0xf8 frame before touching anything else. (2) Missing lwc1 $f4,0x3c($v0) + mul.s at the start of the first dot product: the draft uses D_8005EA2C directly for the 0x3C term, and the target loads through v0 (temp_v0 = D_8005EA2C + 0x3C). (3) `fabs` is implicitly declared (warning); declare it as f64 fabs(f64) in the file header. Next step: rewrite only the first dot product block to load `temp_v0` once, then recompile and check the frame size.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795960774.0338905,
+  "score_before": 16837,
+  "score_after": 16837,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
+ },
+ {
+  "function": "queue_surface_decal",
+  "text": "Handoff after automatic release. revision: 70a9849fd5aeb4d13a72. tried: correct 0xB0 scratch layout, actual result global and typed vertices, cached xyz plus staged projection; then combined scalar center stores with direct indexed corners/vertices. changed: 10651 historical \u2192 8426 typed baseline \u2192 6906 cached projection \u2192 5319 combined, 309 target vs 320 candidate instructions. Scalar center avoids integer struct copy, but explicitly calculating -normal.y before the float builtin now keeps another saved FP register across its software fallback (frame 0x100 vs target 0xF8). Next step: keep the scalar center and indexed loop, but move -normal->direction.y back into the angle call argument. Then investigate target's bare sqrt.s vs builtin sqrtf emitting a c.eq.s/branch/slow-path jal. Both actual angle calls resolve to the game symbol currently named sqrtf at 0x8011B7E0; use func_8011B7E0(f32,f32) to avoid the shared one-argument prototype conflict.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796530105.77019,
+  "score_before": 8426,
+  "score_after": 5319,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:84ae3c0389ba4c03bdbc78a9bf78e1306aa542bbb03043015f26b4812560a9de"
  }
 ]

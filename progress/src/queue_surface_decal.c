@@ -113,7 +113,7 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
     return clip;
 }
 
-void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeight, s32 arg4)
+void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeight, s32 arg4)
 {
     ProjectTexture *p8002C1B0;
     ProjectScratch work;

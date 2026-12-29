@@ -9,7 +9,7 @@ f32 math_sin(f32);
 f64 func_8011BDB0(f64);
 void build_matrix(void *, void *, void *);
 void func_8023B714(void *, void *, void *);
-void func_8029F170(V24A *, f32, f32, f32, s32);
+void queue_surface_decal(V24A *, f32, f32, f32, s32);
 
 void func_8024A1C0(A24A *arg0) {
     O24A *o = arg0->obj;
@@ -46,7 +46,7 @@ void func_8024A1C0(A24A *arg0) {
         o->v58.x = 0.0f;
         o->v58.y = 0.0f;
         o->v58.z = 0.0f;
-        func_8029F170(&v, 400.0f, 300.0f, 500.0f, 1);
+        queue_surface_decal(&v, 400.0f, 300.0f, 500.0f, 1);
         o->v58.x = o->v24.x;
         o->v58.y = o->v24.y;
         o->v58.z = o->v24.z;
