@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *gActor;
+extern void *D_8007AFF8;
 
-void set_actor_state(u8 arg0) {
+void func_80270090(u8 arg0) {
     void **__base_D_8007AFF8;
-    __base_D_8007AFF8 = &gActor;
+    __base_D_8007AFF8 = &D_8007AFF8;
     if (!(M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) & 0x10000000)) {
         if (M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B) != (arg0 & 0xFF)) {
             M2C_FIELD((*__base_D_8007AFF8), s8 *, 0x3E) = 0;
