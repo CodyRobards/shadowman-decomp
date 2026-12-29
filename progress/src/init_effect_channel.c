@@ -4,7 +4,7 @@ extern E200E6C *gEffectSets[];
 extern S8007DB78 gEffectState;
 extern int get_effect_index(int a);
 
-void func_8026B618(s32 arg0, s8 arg1)
+void init_effect_channel(s32 arg0, s8 arg1)
 {
     E200E6C *e;
 

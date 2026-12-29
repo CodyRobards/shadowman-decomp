@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 start_motion();
-s32 func_8026B618();
+s32 init_effect_channel();
 s32 func_802CE040();
 extern char gLevels[];
 extern s32 gLevelId;
@@ -25,7 +25,7 @@ void func_802CDFC4(void) {
     char *__base_D_209890;
     if (D_8007BD90 != 0) {
         D_8007BD90 = 0;
-        func_8026B618(1, 0);
+        init_effect_channel(1, 0);
         __base_D_209890 = gLevels;
         if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
             start_motion(gCamera, gCameraMotion, 0xCB, 0xA, 0x28, 1);

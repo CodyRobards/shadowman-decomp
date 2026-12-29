@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026B618(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK init_effect_channel(M2C_UNK, M2C_UNK);            /* extern */
 extern u8 D_8007DBC1;
 
 void func_802CF5F0(void) {
     if (D_8007DBC1 == 0) {
-        func_8026B618(1, 1);
+        init_effect_channel(1, 1);
     }
 }
 

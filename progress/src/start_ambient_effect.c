@@ -3,7 +3,7 @@ s32 start_screen_fade(s32, s32, s32, s32);
 s32 func_8026E9E0();
 extern s32 D_80030E34;
 extern s32 gAmbientFx;
-s32 func_802A2388(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4)
+s32 start_ambient_effect(s32 arg0, const void *arg1, s32 arg2, s32 arg3, s32 arg4)
 {
   s32 pad[2];
   s32 *rec = &gAmbientFx;

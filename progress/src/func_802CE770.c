@@ -7,7 +7,7 @@ extern char gCameraPos[];
 extern u8 D_8007DBC1;
 void stop_sound(int);
 void start_motion();
-void func_8026B618(int, int);
+void init_effect_channel(int, int);
 void play_indexed_sound(char *, int);
 
 void func_802CE770(void) {
@@ -19,7 +19,7 @@ void func_802CE770(void) {
             }
             play_indexed_sound(gCameraPos, 0x23);
         }
-        func_8026B618(1, 0);
+        init_effect_channel(1, 0);
         start_motion(gCamera, gCameraMotion, 0xED, 0xA, 0x46, 1);
     }
 }

@@ -1,6 +1,6 @@
 s32 play_sound_at(s32 *, s32, s16);
 s32 start_motion(void *, void *, s32, s32, s32, s32);
-s32 func_8026B618(s32, s32);
+s32 init_effect_channel(s32, s32);
 extern s32 gInputHeld;
 extern s32 D_80075500;
 extern s32 gCameraMotion;
@@ -14,10 +14,10 @@ void func_802CF268(void) {
     if ((*__base_D_80075500) == 0) {
         (*__base_D_80075500) = play_sound_at(&gCameraPos, 0x7F, D_216C56);
     }
-    func_8026B618(0, 1);
+    init_effect_channel(0, 1);
     if (!(gInputHeld & 0x100)) {
         start_motion(&gCamera, &gCameraMotion, 0x106, 0xA, 0x78, 0);
-        func_8026B618(0, 0);
+        init_effect_channel(0, 0);
     }
 }
 

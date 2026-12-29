@@ -16,7 +16,7 @@ typedef struct { u8 pad0[0x64]; Model *model; } ModelObj;
 f32 math_cos(f32);
 f32 math_sin(f32);
 
-void func_8026CB74(ModelObj *obj, u8 alpha, f32 rot, f32 phase, f32 t)
+void update_model_ripple(ModelObj *obj, u8 alpha, f32 rotation, f32 phase, f32 t)
 {
     Model *model = obj->model;
     ModelVert *v = model->verts;
@@ -37,11 +37,11 @@ void func_8026CB74(ModelObj *obj, u8 alpha, f32 rot, f32 phase, f32 t)
         colors[c].r = t * 5.0f + 250.0f;
         colors[c].g = t * 112.0f + 143.0f;
         colors[c].b = t * 255.0f;
-        a = (phase + rot) * 0.017453294f;
+        a = (phase + rotation) * 0.017453294f;
         s = t + 0.8f;
         ca = math_sin(a) * 0.5f;
         k = s * (ca * (1.0f - t) + 0.2f) * 0.01f;
-        b = (dist + phase + rot) * 0.017453294f;
+        b = (dist + phase + rotation) * 0.017453294f;
         p = x * k;
         u = p + math_sin(b) * 0.5f;
         m = s * (-math_cos(a) * 0.5f + 0.2f) * 0.01f;

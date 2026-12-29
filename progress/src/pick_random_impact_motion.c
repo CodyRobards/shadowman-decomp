@@ -1,6 +1,6 @@
 s32 randomNext(void);
 
-s32 func_80267AF4(void) {
+s32 pick_random_impact_motion(void) {
     s32 r;
     switch (randomNext() % 5) {
     case 0:

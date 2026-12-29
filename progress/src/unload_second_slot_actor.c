@@ -1,7 +1,7 @@
 extern void stop_sound(s32);
 extern void set_slot_actor(s32, s32);
 extern void func_80268E6C(s32, s32);
-extern void func_8026B618(s32, s32);
+extern void init_effect_channel(s32, s32);
 extern void play_indexed_sound(void *, s32);
 extern void request_actor_scene(s32, s32, s32);
 typedef struct { s32 a; s32 b; } P2;
@@ -23,7 +23,7 @@ void unload_second_slot_actor(s16 arg0) {
         stop_sound(gEmitterSounds.b);
         gEmitterSounds.b = 0;
     }
-    func_8026B618(1, 0);
+    init_effect_channel(1, 0);
     if (gActorSlots.b != 7) {
         func_80268E6C(4, -0x2710);
     }

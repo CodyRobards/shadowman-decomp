@@ -1,6 +1,6 @@
 extern s32 stop_sound(s32);
 extern s32 start_motion(void *, void *, s32, s32, s32, s32);
-extern s32 func_8026B618(s32, s32);
+extern s32 init_effect_channel(s32, s32);
 extern s32 gInputHeld;
 extern s32 D_80075500[];
 extern u8 gCameraMotion[];
@@ -14,6 +14,6 @@ void func_802CF56C(void) {
         stop_sound(D_80075500[1]);
         D_80075500[1] = 0;
     }
-    func_8026B618(1, 0);
+    init_effect_channel(1, 0);
 }
 

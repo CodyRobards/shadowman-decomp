@@ -76,7 +76,7 @@ s32 play_sound_at();
 void func_8026B858();
 void stop_sound();
 void func_8026413C();
-void func_8026B618();
+void init_effect_channel();
 void play_indexed_sound();
 void func_8026CF68(void *, f32, u8);
 void func_8026CB44();
@@ -273,7 +273,7 @@ void func_8026BA68(s32 arg0) {
             func_8026413C(2);
             gEffectState.e[arg0].f74 = 0.0f;
             gEffectState.e[arg0].f78 = 0.0f;
-            func_8026B618(arg0, 2);
+            init_effect_channel(arg0, 2);
             D_80075580 = 0;
             gUnderwater = 0;
             play_indexed_sound(gView + 0x60, 8);
@@ -374,7 +374,7 @@ void func_8026BA68(s32 arg0) {
                 }
             }
         }
-        func_8026B618(arg0, 2);
+        init_effect_channel(arg0, 2);
         break;
     }
     if (!(gEffectState.unk2C[arg0] & 1)) {

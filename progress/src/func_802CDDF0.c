@@ -9,12 +9,12 @@ extern char gCamera[];
 #define D_218824 (*(f32 *)0x218824)
 void func_80268E6C(s32, s32);
 s32 get_state_value(s32);
-void func_8026B618(s32, s32);
+void init_effect_channel(s32, s32);
 void start_motion(char *, char *, s32, s32, s32, s32);
 
 void func_802CDDF0(void) {
     func_80268E6C(4, -0x2710);
-    func_8026B618(0, 0);
+    init_effect_channel(0, 0);
     if (gLevels[gLevelId].v == 0) {
         if ((gInputHeld & 0x900) == 0x100) {
             ((T *)((S *)gCameraMotion)->p44)->f = D_218824;

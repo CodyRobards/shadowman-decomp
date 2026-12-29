@@ -7,7 +7,7 @@ typedef struct
 extern s32 transform_motion_point();
 extern void func_802667A4();
 extern void func_802667B8();
-extern void func_8026B618();
+extern void init_effect_channel();
 extern void func_8026B718();
 extern s32 spawn_effect_at();
 extern void play_indexed_sound();
@@ -68,7 +68,7 @@ void func_8026671C(s32 arg0)
   {
     play_indexed_sound(sp28, 0x48);
   }
-  func_8026B618(arg0, 1);
+  init_effect_channel(arg0, 1);
   func_8026B718(arg0, 0);
 }
 

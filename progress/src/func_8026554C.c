@@ -7,7 +7,7 @@ void transform_motion_point(void *, s32, void *, void *);
 void trace_sweep(void *, void *, f32);
 void get_aim_direction(s32, void *, void *);
 void offset_in_view_space(f32 *, s32);
-void func_8026B618(s32, s8);
+void init_effect_channel(s32, s8);
 void func_8026B718(s32, s8);
 void spawn_effect_at(void *, void *, void *, s32, s32, s32);
 extern u8 D_0021790C[];
@@ -91,7 +91,7 @@ void func_8026554C(s32 arg0) {
     }
     spawn_effect_at(&pos, &dir, D_0021790C, 0, 0, 0);
     spawn_effect_at(&pos, &dir, D_0021790C + 0x120, 0, 0, 0);
-    func_8026B618(arg0, 1);
+    init_effect_channel(arg0, 1);
     func_8026B718(arg0, 0);
 }
 

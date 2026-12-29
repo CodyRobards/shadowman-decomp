@@ -8,7 +8,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 void func_8026467C(void);
 void func_80268E6C(s32, s32);
 void func_802CD7F0(s32);
-void func_8026B618(s32, s32);
+void init_effect_channel(s32, s32);
 extern s32 gInputHeld;
 extern u16 D_80044E98;
 extern s32 D_800458CC;
@@ -32,7 +32,7 @@ void func_802CDB6C(void) {
         }
     } else {
         if (D_8007DBC1 != 2) {
-            func_8026B618(1, 0);
+            init_effect_channel(1, 0);
         }
     }
     if (gCameraMotion.unk2C > D_800458CC && !(gInputHeld & 0x200)) {

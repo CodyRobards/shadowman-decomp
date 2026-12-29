@@ -30,7 +30,7 @@ typedef struct
 s8 *setMem(s8 *, s8, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
-void func_8026CB74(Handle *, u8, s32, s32, f32);
+void update_model_ripple(Handle *, u8, s32, s32, f32);
 void func_8026CB44(Handle *, u16);
 void func_802397D0(void *);
 void anglesToMatrix(Work *, Mtx34 *);
@@ -73,7 +73,7 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
     }
     arg8 = get_model(arg0, (f32) d);
   }
-  { s32 a = arg9; s32 b = arg10; f32 f = arg11; work.anim = arg8; func_8026CB74(&handle, arg7, a, b, f); }
+  { s32 a = arg9; s32 b = arg10; f32 f = arg11; work.anim = arg8; update_model_ripple(&handle, arg7, a, b, f); }
   func_8026CB44(&handle, arg3);
   scale.m[0][0] = arg6[0];
   scale.m[1][1] = arg6[1];

@@ -1,6 +1,6 @@
 typedef struct { char pad[8]; s16 x; char pad2[0x2a]; } E;
 s32 start_motion();
-s32 func_8026B618();
+s32 init_effect_channel();
 extern E gLevels[];
 extern s32 gLevelId;
 extern char gCameraMotion[];
@@ -10,7 +10,7 @@ extern s32 D_8007BD90;
 void func_802CE064(void) {
     if (D_8007BD90 != 0) {
         D_8007BD90 = 0;
-        func_8026B618(0, 0);
+        init_effect_channel(0, 0);
         if (gLevels[gLevelId].x == 0) {
             start_motion(gCamera, gCameraMotion, 0xD7, 0xA, 0x28, 0);
         } else {

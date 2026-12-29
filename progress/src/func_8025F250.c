@@ -1,6 +1,6 @@
 extern void set_slot_actor();
 extern void request_actor_scene(s32, s32, s32);
-extern void func_8026B618(s32, s32);
+extern void init_effect_channel(s32, s32);
 extern void func_80268E6C(s32, s32);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern s32 D_25D6EC;
@@ -60,7 +60,7 @@ void func_8025F250(void)
         request_actor_scene(0x1D, 1, 0);
         gEffectState[0x23] = 1;
         D_80075F22 = 0;
-        func_8026B618(1, 1);
+        init_effect_channel(1, 1);
         start_motion(&gCamera, &gCameraMotion, 0x87, 0xA, 0x28, 2);
         D_80030C74 = 4;
         gAltViewActive = 0;

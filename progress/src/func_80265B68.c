@@ -10,7 +10,7 @@ void transform_motion_point(void *, s32, void *, void *);
 void trace_sweep(void *, void *, f32);
 void get_aim_direction(s32, void *, void *);
 void offset_in_view_space(f32 *, s32);
-void func_8026B618(s32, s32);
+void init_effect_channel(s32, s32);
 void func_8026B718(s32, s32);
 s32 spawn_effect_at(Vec65B68 *, Vec65B68 *, void *, s32, s32, s32);
 void play_indexed_sound(void *, s32);
@@ -92,7 +92,7 @@ void func_80265B68(s32 arg0) {
     }
     if (spawn_effect_at(&pos, &vel, D_2179CC, 0, 0, 0) != 0) {
         f32 temp;
-        func_8026B618(arg0, 1);
+        init_effect_channel(arg0, 1);
         func_8026B718(arg0, 0);
         temp = *(f32 *)0x20DECC;
         D_80030E58 = 1;

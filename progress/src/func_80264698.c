@@ -36,7 +36,7 @@ extern void trace_sweep(void *, Vec3f *, f32);
 extern void get_aim_direction(s32, Vec3f *, Vec3f *);
 extern void offset_in_view_space(Vec3f *, s32);
 extern void func_80268E6C(s32, s32);
-extern void func_8026B618(s32, s8);
+extern void init_effect_channel(s32, s8);
 extern void func_8026B718(s32, s8);
 extern void spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 extern s32 spawn_effect_at(Vec3f *, Vec3f *, void *, s32, s32, s32);
@@ -112,7 +112,7 @@ void func_80264698(s32 mode)
     }
     D_8007BD90 = 0;
     if (gLevels[gLevelId].kind == 1) {
-        func_8026B618(mode, 2);
+        init_effect_channel(mode, 2);
         func_8026B718(mode, 0);
         if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
             gTraceMode = 3;
@@ -151,7 +151,7 @@ void func_80264698(s32 mode)
             }
         }
         effect = spawn_effect_at(&position, &direction, D_2177EC, 0, 0, 0);
-        func_8026B618(mode, 1);
+        init_effect_channel(mode, 1);
         func_8026B718(mode, 0);
         if (effect != 0) {
             setMem((s8 *) &result, 0, sizeof(result));
