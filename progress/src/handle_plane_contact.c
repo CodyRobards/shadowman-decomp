@@ -145,7 +145,7 @@ void handle_plane_contact(void *effect, s32 contactType, void *contact)
     temp_f20_5 = *(f32 *)0x216384;
     temp_f21 = randomScaled(temp_f20_5) + *(f32 *)0x216388;
     spawn_effect(3, &point.x, &dir.x, temp_f21, randomScaled(temp_f20_5) + *(f32 *)0x21638C, 1);
-    spawn_effect(5, &point.x, 0, temp_f21_2, *(f32 *)0x216390, 3);
+    spawn_effect(5, &point.x, NULL, temp_f21_2, *(f32 *)0x216390, 3);
     if (!(*(u8 *)((char *)effect + 0x50) & 4))
     {
       play_contact_sound(effect);
