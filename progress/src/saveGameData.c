@@ -64,21 +64,31 @@ inline static u32 inline_fn(u32 arg0)
   return arg0;
 }
 
-void saveGameData(s32 arg0)
+/**
+ * Builds the whole save-game image and writes it to the save service.
+ *
+ * Assembles a 0x4900-byte block in a freshly allocated buffer: a 7-byte header
+ * (build id, option flags and two clamped float settings), a 30-bit unpacking of
+ * the unlock flags, the slot/collectible/effect records, then a byte-sum checksum
+ * over the first 0x48D3 bytes. The block is queued as gSaveRequest command 6, the
+ * reply message is mapped to a result category, and that status code is handed to
+ * reportResult on the task object that initiated the save.
+ */
+void saveGameData(s32 task)
 {
   SaveHeader header;
   volatile unsigned int checksum;
-  volatile unsigned int message;
-  u8 *buffer;
-  u8 *out;
+  volatile unsigned int replyCode;
+  u8 *saveBuffer;
+  u8 *cursor;
   u32 j;
-  s32 i;
-  s32 result;
+  s32 index;
+  s32 status;
   u32 byte;
   D_80075F20[0] = D_80074BB3;
-  buffer = allocBuffer(0x4900);
-  out = buffer + 4;
-  *((s32 *) buffer) = 0x11;
+  saveBuffer = allocBuffer(0x4900);
+  cursor = saveBuffer + 4;
+  *((s32 *) saveBuffer) = 0x11;
   header.bytes[0] = D_80000325;
   header.bytes[1] = D_80075B13;
   {
@@ -101,88 +111,85 @@ void saveGameData(s32 arg0)
   header.bytes[4] = byte;
   header.bytes[5] = D_8000031C[7];
   header.bytes[6] = D_8000031C[0xA];
-  memcpy(out, header.bytes, 7);
-  out += 7;
+  memcpy(cursor, header.bytes, 7);
+  cursor += 7;
   {
     u8 *flagsRecord = D_80030630;
-    i = 0;
+    index = 0;
     do
     {
-      if (0x38 & flagsRecord[(i * 32) + 3])
+      if (0x38 & flagsRecord[(index * 32) + 3])
       {
-        out[i / 8] |= 1 << (i % 8);
+        cursor[index / 8] |= 1 << (index % 8);
       }
       else
       {
-        out[i / 8] &= ~(1 << (i % 8));
+        cursor[index / 8] &= ~(1 << (index % 8));
       }
-      i++;
+      index++;
     }
-    while (i < 0x1E);
+    while (index < 0x1E);
   }
-  out += 4;
-  memcpy(out, D_8004EC20, 12);
-  out += 12;
-  memcpy(out, D_80074C48, 3);
-  out += 3;
+  cursor += 4;
+  memcpy(cursor, D_8004EC20, 12);
+  cursor += 12;
+  memcpy(cursor, D_80074C48, 3);
+  cursor += 3;
   {
     u8 *slotRecord = D_80030610;
-    i = 0;
+    index = 0;
     do
     {
-      *out = slotRecord[(i * 2) + 1];
-      i++;
-      out++;
+      *cursor = slotRecord[(index * 2) + 1];
+      index++;
+      cursor++;
     }
-    while (((u32) i) < 0x10);
+    while (((u32) index) < 0x10);
   }
-  memcpy(out, D_80075F20, 0x34);
-  out += 0x34;
-  memcpy(out, D_80075B14, 0x28);
-  out += 0x28;
-  i = 0;
+  memcpy(cursor, D_80075F20, 0x34);
+  cursor += 0x34;
+  memcpy(cursor, D_80075B14, 0x28);
+  cursor += 0x28;
+  index = 0;
   do
   {
-    memcpy(out, ((char *) D_80075F80) + (i * 10), 9);
-    out = out + 9;
-    i++;
+    memcpy(cursor, ((char *) D_80075F80) + (index * 10), 9);
+    cursor = cursor + 9;
+    index++;
   }
-  while (i < 0x800);
-  memcpy(out, D_80075F68, 0x11);
-  out += 0x11;
-  memcpy(out, D_80075F58, 0x10);
-  memcpy(out + 0x10, D_8004E050, 8);
-  checksum = computeChecksum(buffer, 0x48D3);
-  memcpy(buffer + 0x48D3, &checksum, 4);
+  while (index < 0x800);
+  memcpy(cursor, D_80075F68, 0x11);
+  cursor += 0x11;
+  memcpy(cursor, D_80075F58, 0x10);
+  memcpy(cursor + 0x10, D_8004E050, 8);
+  checksum = computeChecksum(saveBuffer, 0x48D3);
+  memcpy(saveBuffer + 0x48D3, &checksum, 4);
   gSaveRequest.command = 6;
   gSaveRequest.flag = 1;
   gSaveRequest.offset = 0;
   gSaveRequest.size = 0x4900;
-  gSaveRequest.buffer = buffer;
+  gSaveRequest.buffer = saveBuffer;
   sendMessage(D_8005901C, D_80046380, 1);
-  receiveMessage(D_8007DC30, &message, 1);
-  switch (mapSaveReply(message))
+  receiveMessage(D_8007DC30, &replyCode, 1);
+  switch (mapSaveReply(replyCode))
   {
     case 2:
-      result = D_8007E03C;
+      status = D_8007E03C;
       break;
 
     case 3:
-      result = D_8007E050;
+      status = D_8007E050;
       break;
 
     case 4:
-      result = D_8007E064;
+      status = D_8007E064;
       break;
 
     default:
-      result = D_8007E060;
+      status = D_8007E060;
       break;
 
   }
 
-  reportResult(arg0, result);
+  reportResult(task, status);
 }
-
-
-
