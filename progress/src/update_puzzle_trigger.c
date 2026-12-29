@@ -12,19 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int gFrameTicks;
-s32 playSound();
+extern int D_80052774;
+s32 func_80109318();
 s32 func_80237428();
-s32 flag_is_set();
+s32 func_8026E2F4();
 extern s32 D_8002D4B4;
 extern s32 D_8002D2B4;
-extern s32 gObjectListHeads;
+extern s32 D_80030C58;
 extern char D_80052770[];
-extern void *gCurrentLevel;
-extern s32 gFrameCount;
-extern void *gEntityPool;
+extern void *D_8005E9F0;
+extern s32 D_80069738;
+extern void *D_800698A0;
 
-void update_puzzle_trigger(void *arg0) {
+void func_80258470(void *arg0) {
     u32 var_a2;
     s32 var_a3;
     f32 temp_fv0;
@@ -57,7 +57,7 @@ void update_puzzle_trigger(void *arg0) {
     case 0:
         M2C_FIELD(temp_s1, s32 *, 0xC) = (s32) M2C_FIELD(temp_s0, s16 *, 0x7A);
         M2C_FIELD(temp_s0, s16 *, 0x7A) = 0;
-        var_a0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s0, s8 *, 0x71) * 4) + gObjectListHeads);
+        var_a0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s0, s8 *, 0x71) * 4) + D_80030C58);
         M2C_FIELD(temp_s1, void **, 0x14) = NULL;
         if (var_a0 != NULL) {
             var_a3 = 0x161;
@@ -77,9 +77,9 @@ void update_puzzle_trigger(void *arg0) {
         M2C_FIELD(temp_s1, s32 *, 4) = (s32) ((M2C_FIELD(arg0, s16 *, 0x14) != 0x160) * 2);
         switch (temp_v1_3) {                        /* switch 2; irregular */
         case 0:                                     /* switch 2 */
-            if (flag_is_set(0x76) != 0) {
+            if (func_8026E2F4(0x76) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (flag_is_set(0x77) != 0) {
+                if (func_8026E2F4(0x77) != 0) {
                     temp_v1_4 = M2C_FIELD(temp_s1, void **, 0x14);
                     M2C_FIELD(temp_v1_4, u16 *, 0x7E) |= 0x400;
                     M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
@@ -91,9 +91,9 @@ void update_puzzle_trigger(void *arg0) {
             }
             return;
         case 1:
-            if (flag_is_set(0x72) != 0) {
+            if (func_8026E2F4(0x72) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (flag_is_set(0x78) != 0) {
+                if (func_8026E2F4(0x78) != 0) {
                     temp_v1_5 = M2C_FIELD(temp_s1, void **, 0x14);
                       M2C_FIELD(temp_v1_5, u16 *, 0x7E) |= 0x400;
                       M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
@@ -104,9 +104,9 @@ void update_puzzle_trigger(void *arg0) {
             }
             return;
         case 2:
-            if ((flag_is_set(0x73) != 0) && (flag_is_set(0x74) != 0) && (flag_is_set(0x75) != 0)) {
+            if ((func_8026E2F4(0x73) != 0) && (func_8026E2F4(0x74) != 0) && (func_8026E2F4(0x75) != 0)) {
                 M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
-                if (flag_is_set(0x79) != 0) {
+                if (func_8026E2F4(0x79) != 0) {
                     temp_v1_5 = M2C_FIELD(temp_s1, void **, 0x14);
                     M2C_FIELD(temp_v1_5, u16 *, 0x7E) |= 0x400;
                     M2C_FIELD(M2C_FIELD(temp_s1, void **, 0x14), s16 *, 0x78) = 1;
@@ -117,13 +117,13 @@ state3:
                 M2C_FIELD(temp_s1, s32 *, 0) = 3;
                 return;
             }
-            if (flag_is_set(0x73) != 0) {
+            if (func_8026E2F4(0x73) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 4) += 1;
             }
-            if (flag_is_set(0x74) != 0) {
+            if (func_8026E2F4(0x74) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 4) += 1;
             }
-            if (flag_is_set(0x75) != 0) {
+            if (func_8026E2F4(0x75) != 0) {
                 M2C_FIELD(temp_s1, s32 *, 4) += 1;
                 return;
             }
@@ -135,7 +135,7 @@ state3:
         if (temp_s2 == 3) {
             if ((u32) (D_8002D4B4 - 1) < 3U) {
                 M2C_FIELD(temp_s1, s32 *, 4) += 1;
-                playSound(0x1BF, temp_s0 + 0x24, 0);
+                func_80109318(0x1BF, temp_s0 + 0x24, 0);
                 if (M2C_FIELD(temp_s1, s32 *, 4) == temp_s2) {
                     M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x68), s32 *, 0xC) = 2;
                     M2C_FIELD(temp_s1, s32 *, 0) = 2;
@@ -149,11 +149,11 @@ state3:
     case 3:
     case 4:
         var_s0 = M2C_FIELD(temp_s1, void **, 0x10);
-        if ((M2C_FIELD(temp_s0, s8 *, 0x71) == D_8002D2B4) && (gEntityPool == M2C_FIELD(gCurrentLevel, s32 *, 0x10)) && ((var_s0 == NULL) || (M2C_FIELD(var_s0, s32 *, 0x2C) != arg0))) {
+        if ((M2C_FIELD(temp_s0, s8 *, 0x71) == D_8002D2B4) && (D_800698A0 == M2C_FIELD(D_8005E9F0, s32 *, 0x10)) && ((var_s0 == NULL) || (M2C_FIELD(var_s0, s32 *, 0x2C) != arg0))) {
             temp_v0 = func_80237428();
             if (temp_v0 != -1) {
                 temp_fv0_2 = *(f32 *)0x203820;
-                var_s0 = gEntityPool + (temp_v0 * 0x5C);
+                var_s0 = D_800698A0 + (temp_v0 * 0x5C);
                 M2C_FIELD(temp_s1, void **, 0x10) = var_s0;
                 M2C_FIELD(var_s0, void **, 0x2C) = arg0;
                 M2C_FIELD(var_s0, f32 *, 0x18) = temp_fv0_2;
@@ -176,9 +176,9 @@ state3:
             }
         }
         if (var_s0 != NULL) {
-            M2C_FIELD(var_s0, s32 *, 0x30) = (s32) (gFrameCount + 1);
+            M2C_FIELD(var_s0, s32 *, 0x30) = (s32) (D_80069738 + 1);
             if (M2C_FIELD(temp_s1, s32 *, 0) == 2) {
-                temp_v1_6 = M2C_FIELD(temp_s1, s32 *, 8) + gFrameTicks;
+                temp_v1_6 = M2C_FIELD(temp_s1, s32 *, 8) + D_80052774;
                 M2C_FIELD(temp_s1, s32 *, 8) = temp_v1_6;
                 if (temp_v1_6 >= 0x100) {
                     M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;
