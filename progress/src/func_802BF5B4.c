@@ -10,7 +10,7 @@ extern u8 *gView;
 extern s32 D_80072C18;
 extern s32 D_80074BF4;
 extern s32 gAltViewActive;
-extern G_802BF5B4 D_80075518;
+extern G_802BF5B4 gCameraMotion;
 extern u8 D_8007BDF8;
 extern s32 D_8007BE14;
 extern V_802BF5B4 D_8007BE38;
@@ -32,10 +32,10 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
     s32 n;
 
     if (D_80074BF4 & 2) {
-        if (D_80075518.unk4 != 0xB0 && D_8007BDF8 != 0 && gAltViewActive == 0) {
+        if (gCameraMotion.unk4 != 0xB0 && D_8007BDF8 != 0 && gAltViewActive == 0) {
             obj = arg0->unk8;
             if (D_80045440 > 0.0f) {
-                m = (M_802BF5B4 *)((D_80072C18 << 6) + (s32)D_80075518.unk40);
+                m = (M_802BF5B4 *)((D_80072C18 << 6) + (s32)gCameraMotion.unk40);
                 dx = m->pos.x - D_8007BEA8.x;
                 dy = m->pos.y - D_8007BEA8.y;
                 dz = m->pos.z - D_8007BEA8.z;
@@ -47,7 +47,7 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
             func_802397D0(gView + 0x3C);
             func_8023AFD0(obj);
             func_8023B094(obj);
-            func_802398C8(&D_80075518.unk40[D_80072C18], (u8 *)obj + 0x34, sp10);
+            func_802398C8(&gCameraMotion.unk40[D_80072C18], (u8 *)obj + 0x34, sp10);
             func_802398C8(gView + 0x3C, sp10, gView + 0x3C);
             loadedObject = obj->unk80;
             func_802244AC(obj, 1);

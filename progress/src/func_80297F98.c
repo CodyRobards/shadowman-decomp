@@ -16,7 +16,7 @@ typedef struct {
 typedef struct { f32 unk0; f32 unk4; } PTime;
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-PObj *func_80296BC0(PVec *, PVec *, void *);
+PObj *spawn_particle(PVec *, PVec *, void *);
 s32 randomNext(void);
 extern u8 D_80036D90[];
 extern PTime D_8007DB88;
@@ -45,7 +45,7 @@ void func_80297F98(PObj *arg0)
       vel.x = rnd(arg0->unk0C);
       vel.z = rnd(arg0->unk0C);
       vel.y = randomScaled(arg0->unk10) + 5.0f;
-      p = func_80296BC0(&pos, &vel, D_80036D90);
+      p = spawn_particle(&pos, &vel, D_80036D90);
       if (p != NULL) {
         p->unk50 = p->unk54 = 8.0f;
         p->unk4C = 1.0f;

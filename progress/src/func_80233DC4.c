@@ -1,7 +1,7 @@
 void *func_80233CD8(void *, s32);
 extern void *D_8005E9EC;
 extern void *D_8005EA14;
-extern s32 D_80061A10;
+extern s32 gActiveModel;
 
 void func_80233DC4(void) {
     s32 *node;
@@ -19,7 +19,7 @@ void func_80233DC4(void) {
             node = *(s32 **)node;
             cond = *node;
             D_8005E9EC = r;
-            D_80061A10 = v;
+            gActiveModel = v;
         } while (cond != 0);
     }
 }

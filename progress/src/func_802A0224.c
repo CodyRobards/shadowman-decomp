@@ -9,7 +9,7 @@ typedef struct {
     u8 pad58[0x14];
     s32 texture;
 } Overlay;
-f32 func_80113BE0(f32);
+f32 math_sin(f32);
 f64 cos(f64);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -48,7 +48,7 @@ void func_802A0224(Overlay *o) {
         { f32 x; f64 y2;
         a = D_8005276C * 4;
         a *= 0.017453294f;
-        x = o->x - func_80113BE0(a) * radius;
+        x = o->x - math_sin(a) * radius;
         y2 = o->y;
         a = D_8005276C * 4;
         a *= 0.017453294f;
@@ -64,7 +64,7 @@ void func_802A0224(Overlay *o) {
         { f32 x; f64 y2;
         a = D_8005276C * 4;
         a *= 0.017453294f;
-        x = o->x + func_80113BE0(a) * radius;
+        x = o->x + math_sin(a) * radius;
         y2 = o->y;
         a = D_8005276C * 4;
         a *= 0.017453294f;

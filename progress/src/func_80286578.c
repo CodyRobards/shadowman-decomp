@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomNext(void);                          /* extern */
-M2C_UNK func_8023DF7C(s32, void *, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK start_motion(s32, void *, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_80273BCC();                            /* extern */
 extern M2C_UNK D_80034660;
 extern s32 gBody;
@@ -27,6 +27,6 @@ void func_80286578(void) {
     M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 4) = -1;
     M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 2) = -1;
     M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 0) = -1;
-    func_8023DF7C(gBody, M2C_FIELD(gActor, void **, 0x10C), 9, ((randomNext() & 7) + 1) * 0xA, 0xA, 2);
+    start_motion(gBody, M2C_FIELD(gActor, void **, 0x10C), 9, ((randomNext() & 7) + 1) * 0xA, 0xA, 2);
 }
 

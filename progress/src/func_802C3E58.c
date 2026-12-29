@@ -10,9 +10,9 @@ typedef struct {
     f32 m[3][3];
 } Obj_C3E58;
 
-void func_8023DF7C(Obj_C3E58 *, void *, s32, s32, s32, s32);
+void start_motion(Obj_C3E58 *, void *, s32, s32, s32, s32);
 void func_802A52E4(s32, s32);
-f32 func_802BAAF8(V3_C3E58 *, V3_C3E58 *, f32);
+f32 trace_line_mode1(V3_C3E58 *, V3_C3E58 *, f32);
 void clear_slot_actors(s32);
 s32 func_802C3E08(void);
 f32 func_802C880C(void *);
@@ -22,9 +22,9 @@ extern s32 D_80030E54;
 extern u8 *D_80045404;
 typedef struct { u8 pad[0x90]; u8 *unk_90; } G_C3E58;
 extern G_C3E58 D_8006A510;
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern f32 D_80075598[];
-extern V3_C3E58 D_8007BE68;
+extern V3_C3E58 gExternalMotion;
 
 static inline void rotYZ_C3E58(V3_C3E58 *out, V3_C3E58 *in, f32 (*m)[3]) {
     f32 x = in->y * m[0][1] + in->z * m[0][2];
@@ -66,7 +66,7 @@ void func_802C3E58(void) {
         end.z += obj->pos.z;
         {
         f32 old = dir.x;
-        f32 hit = func_802BAAF8(&obj->pos, &end, 1.0f);
+        f32 hit = trace_line_mode1(&obj->pos, &end, 1.0f);
         if (D_8006A510.unk_90 != NULL && hit != old &&
             (D_8006A510.unk_90[1] & 8) && func_802C3E08() != 0) {
             h = func_802C880C(D_8006A510.unk_90);
@@ -78,9 +78,9 @@ void func_802C3E58(void) {
                 v = D_218414;
                 clear_slot_actors(1);
                 obj->unk_1C = h;
-                func_8023DF7C(obj, D_80075518, 0x8E, 0xA, 0x1E, 2);
+                start_motion(obj, gCameraMotion, 0x8E, 0xA, 0x1E, 2);
                 obj->unk_10 = old;
-                rot_C3E58(&D_8007BE68, &v, m);
+                rot_C3E58(&gExternalMotion, &v, m);
                 func_802A52E4(8, 9);
                 func_802A52E4(8, 0xD);
                 func_802A52E4(8, 0x10);

@@ -11,16 +11,16 @@ extern S_D_8006A510 D_8006A510;
 extern s32 gActorSlots[];
 extern s32 D_8002DBE8;
 extern s32 D_80052774;
-extern s32 D_80061A10;
+extern s32 gActiveModel;
 extern s32 gInputHeld;
 extern u8 D_80075598[];
 extern u8 D_8007558C[];
 extern u8 gCamera[];
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 
-void func_8023DF7C();
+void start_motion();
 s32 func_802C9C58();
-f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
+f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 f32 func_802C880C();
 f32 func_802CA45C();
 
@@ -71,9 +71,9 @@ void func_802CA958(void)
     sp28[2] = temp_fv1f_2 + *(f32 *)(temp_s1 + 0x2C);
     *(Vec3 *)sp18 = *(Vec3 *)(temp_v0 - 0x10);
     ((f32 *)sp18)[1] += temp_ft1f;
-    temp_ft0 = func_802BAAF8((Vec3 *)p, (Vec3 *)sp28, 1.0f);
+    temp_ft0 = trace_line_mode1((Vec3 *)p, (Vec3 *)sp28, 1.0f);
     dev = &D_8006A510;
-    D_80061A10 = dev->unk8C;
+    gActiveModel = dev->unk8C;
     if ((dev->unk90 != 0) && (temp_ft0 != temp_fs0)) {
         i = 0;
         if (D_80052774 > 0) {
@@ -98,20 +98,20 @@ void func_802CA958(void)
     }
     s1 = D_8007558C;
     if (func_802CA45C(s1) == 0.0f) {
-        func_8023DF7C(s1 - 0x24, D_80075518, 0x1A, 0xA, 0x28, 2);
+        start_motion(s1 - 0x24, gCameraMotion, 0x1A, 0xA, 0x28, 2);
     }
     if (!(gInputHeld & 4)) {
-        func_8023DF7C(s1 - 0x24, D_80075518, 0x1A, 0xA, 0x28, 2);
+        start_motion(s1 - 0x24, gCameraMotion, 0x1A, 0xA, 0x28, 2);
     }
     db = gActorSlots;
     if (db[2] != 0 && db[6] != 0) {
-        func_8023DF7C(s1 - 0x24, D_80075518, 0x12, 0xA, 0x28, 2);
+        start_motion(s1 - 0x24, gCameraMotion, 0x12, 0xA, 0x28, 2);
     }
     if (db[2] != 0 || D_8002DBE8 != 0) {
-        func_8023DF7C(gCamera, D_80075518, 0x1A, 0xA, 0x28, 2);
+        start_motion(gCamera, gCameraMotion, 0x1A, 0xA, 0x28, 2);
     }
     if (func_802C9C58() == 0) {
-        func_8023DF7C(gCamera, D_80075518, 0x12, 0xA, 0x28, 2);
+        start_motion(gCamera, gCameraMotion, 0x12, 0xA, 0x28, 2);
     }
 }
 

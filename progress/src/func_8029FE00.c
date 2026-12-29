@@ -1,8 +1,8 @@
 extern struct { f32 a; f32 b; } D_8007DB88;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -33,8 +33,8 @@ void func_8029FE00(Obj_9FE00 *o)
       alpha = t * 0.79999995f;
     }
     r = o->left / o->total * 16.0f;
-    x = o->x - func_80113BE0((f32)(D_8005276C * 4) * 0.017453294f) * r;
-    y = o->y + func_801132A0((f32)(D_8005276C * 4) * 0.017453294f) * r;
+    x = o->x - math_sin((f32)(D_8005276C * 4) * 0.017453294f) * r;
+    y = o->y + math_cos((f32)(D_8005276C * 4) * 0.017453294f) * r;
     sx = screenScaleX + (f32)(0xA0 / loadedObject->w);
     sy = screenScaleY + (f32)(0xA0 / loadedObject->h);
     func_8021F8CC(x - (f32)(loadedObject->w >> 1), y - (f32)(loadedObject->h >> 1), x, y, sx, sy, loadedObject->w, loadedObject->h, loadedObject->data, 0, 0, 3, 0xFF, 0xFF, 0xFF, alpha);

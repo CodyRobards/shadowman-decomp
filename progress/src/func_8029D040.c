@@ -14,7 +14,7 @@ typedef struct {
     u8 pad_70[3];
     s8 unk_73;
 } Obj_8029D040;
-extern Timer_8029D040 D_8007DB78;
+extern Timer_8029D040 gEffectState;
 extern s32 loadedObject;
 extern u8 D_8007BAB0[];
 s32 acquireObject(s32);
@@ -34,14 +34,14 @@ void func_8029D040(Obj_8029D040 *obj) {
             obj->unk_73++;
         }
     }
-    obj->unk_54 -= D_8007DB78.dt;
+    obj->unk_54 -= gEffectState.dt;
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;
     }
-    obj->x += obj->vx * D_8007DB78.dt;
-    obj->y += obj->vy * D_8007DB78.dt;
-    obj->z += obj->vz * D_8007DB78.dt;
-    obj->vy -= D_8007DB78.dt * *(f32 *)0x215C90;
+    obj->x += obj->vx * gEffectState.dt;
+    obj->y += obj->vy * gEffectState.dt;
+    obj->z += obj->vz * gEffectState.dt;
+    obj->vy -= gEffectState.dt * *(f32 *)0x215C90;
     obj->unk_4C += *(f32 *)0x215C94;
     loadedObject = acquireObject(obj->unk_6C);
     if (loadedObject != 0) {

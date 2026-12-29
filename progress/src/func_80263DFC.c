@@ -23,7 +23,7 @@ extern s8 D_80059099;
 extern f32 D_800751A4;
 extern s32 gAltViewActive;
 extern s32 D_800753E4;
-extern AnimObj D_80075518;
+extern AnimObj gCameraMotion;
 extern PlayerObj gCamera;
 extern u8 D_8007DB85[];
 #define D_20DDCC (*(f32 *)0x20DDCC)
@@ -67,7 +67,7 @@ void func_80263DFC(CamState *cam) {
     } else {
         cam->unk24 += dx;
     }
-    func_8023E724(&D_80075518, 5, &dir, &out);
+    func_8023E724(&gCameraMotion, 5, &dir, &out);
     out.y -= D_20DDD4;
     buildYawMatrix(gCamera.unk1C);
     dir.y = 0.0f;
@@ -107,7 +107,7 @@ void func_80263DFC(CamState *cam) {
         }
     }
     if (gInputPressed & 0x8000) {
-        if (!(D_80075518.entries[D_80075518.cur].flags & 4)) {
+        if (!(gCameraMotion.entries[gCameraMotion.cur].flags & 4)) {
             gCamera.unk1C = D_800751A4;
         } else {
             gCamera.unk1C = -cam->unk1C;

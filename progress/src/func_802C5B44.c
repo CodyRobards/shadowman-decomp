@@ -11,15 +11,15 @@ typedef struct {
 } Rec_5B44;
 typedef struct { u8 pad0; u8 unk1; } Obj_5B44;
 typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x14]; Obj_5B44 *unk90; } Glob_5B44;
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 s32 func_802C4308(void);
 void func_802C651C(void);
 void func_802C5290(void);
-void func_802BAAF8(Vec3_5B44 *, Vec3_5B44 *, f32);
+void trace_line_mode1(Vec3_5B44 *, Vec3_5B44 *, f32);
 f32 func_802C880C(Obj_5B44 *);
 extern s32 gInputHeld;
 extern Glob_5B44 D_8006A510;
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern Rec_5B44 gCamera;
 
 void func_802C5B44(void) {
@@ -33,7 +33,7 @@ void func_802C5B44(void) {
     f32 x;
 
     if (func_802C4308() != 0 && !(gInputHeld & 1)) {
-    func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);return;}
+    start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);return;}
     {
         func_802C651C();
         func_802C5290();
@@ -53,20 +53,20 @@ void func_802C5B44(void) {
         x = v.x;
         v = rec->pos;
         v.y += k;
-        func_802BAAF8(&v, &out, 5.0f);
+        trace_line_mode1(&v, &out, 5.0f);
         obj = D_8006A510.unk90;
         if (obj == 0 || D_8006A510.unk78 == 0) {
             rec->unkC = x;
             rec->unk10 = x;
             rec->unk14 = x;
-            func_8023DF7C(rec, D_80075518, 0x36, 0xA, 0x1E, 2);
+            start_motion(rec, gCameraMotion, 0x36, 0xA, 0x1E, 2);
             return;
         } else if (obj->unk1 & 8) {
             goto angle;
         }
     }
 normal:
-    func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
+    start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
     return;
 angle:
     rec->unk1C = func_802C880C(obj);

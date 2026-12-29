@@ -8,7 +8,7 @@ extern s32 gLevelId;
 extern Count_80260888 entryStats[];
 extern Stats_80260888 D_80075F20;
 extern s32 D_20B410[];
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern u8 D_8007558C[];
 void func_8022B588(void *);
 void func_8022B090(void);
@@ -17,7 +17,7 @@ s32 get_state_value(s32);
 void func_80268ED8(s32, s32);
 void playSound(s32, void *, s32);
 void func_8026413C(s32);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80108AAC(s32, s32, s32);
 void func_802A376C(s32);
 void func_8026E26C(s32);
@@ -54,13 +54,13 @@ s32 func_80260888(s32 key) {
         if (old != get_state_value(3)) {
             playSound(0xDA, D_8007558C, 0);
             func_8026413C(1);
-            func_8023DF7C(D_8007558C - 0x24, D_80075518, 0x8F, 10, 0, 2);
+            start_motion(D_8007558C - 0x24, gCameraMotion, 0x8F, 10, 0, 2);
             result = 1;
             func_80108AAC(0x6F, 0x3F, 0x7FFF);
         } else {
             playSound(0xD9, D_8007558C, 0);
             func_8026413C(0);
-            func_8023DF7C(D_8007558C - 0x24, D_80075518, 0x39, 10, 0, 2);
+            start_motion(D_8007558C - 0x24, gCameraMotion, 0x39, 10, 0, 2);
             func_80108AAC(0x71, 0x3F, 0x7FFF);
         }
         func_802A376C(result);

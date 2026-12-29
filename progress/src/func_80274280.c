@@ -6,7 +6,7 @@ void transformVector(f32, f32, f32, Vec3 *, f32 *);
 void func_802403D4(Vec3 *, Vec3 *, f32);
 extern TypeInfo gWeaponInfo[];
 extern s32 gTraceActive;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern Cam *gBody;
 extern Obj *gActor;
 
@@ -36,7 +36,7 @@ void func_80274280(void)
     b.z += a.z;
     func_802403D4(&a, &b, r_2);
     gTraceActive = 0;
-    if (D_8006A588 == 1)
+    if (gTraceResult == 1)
       gActor->flags |= 0x04000000;
   }
   if (!(gActor->flags & 0x04000000))

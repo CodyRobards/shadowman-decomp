@@ -4,7 +4,7 @@ s32 func_8025BF10();
 s32 func_8026D780();
 extern volatile long gActorSlots[];
 extern u16 D_80075B40[];
-extern char D_8007DB78[];
+extern char gEffectState[];
 inline static char *inline_fn(s32 arg0, int arg1, char *arg2)
 {
   return (arg0 * arg1) + arg2;
@@ -55,7 +55,7 @@ void set_slot_actor(s32 arg0, s32 arg1)
   }
   *temp_s0_2 = 0xFFFF;
   *((s32 *) (((char *) inline_fn(arg1, 0x10, gActorSlots)) + 4)) = arg0;
-  __base_D_8007DB78 = D_8007DB78;
+  __base_D_8007DB78 = gEffectState;
   *((s32 *) (((char *) inline_fn(arg1, 4, __base_D_8007DB78)) + 0x30)) = arg0;
   *((s8 *) (((char *) (arg1 + __base_D_8007DB78)) + 0x2C)) = 0;
 }

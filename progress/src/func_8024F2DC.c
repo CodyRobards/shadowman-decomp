@@ -1,7 +1,7 @@
 typedef struct { char pad[0x24]; f32 x; f32 y; f32 z; } S1;
 typedef struct { f32 x; f32 y; f32 z; } V;
 extern S1 gCamera;
-extern V D_8007BE68;
+extern V gExternalMotion;
 
 void func_8024F2DC(void *arg0) {
     volatile f32 sp[3];
@@ -14,7 +14,7 @@ void func_8024F2DC(void *arg0) {
     c = *(f32 *)0x2030F0;
     b = gCamera.z - p->z;
     sp[2] = b;
-    D_8007BE68.x = D_8007BE68.x + a * c;
-    D_8007BE68.z = D_8007BE68.z + b * c;
+    gExternalMotion.x = gExternalMotion.x + a * c;
+    gExternalMotion.z = gExternalMotion.z + b * c;
 }
 

@@ -24,7 +24,7 @@ typedef union {
 } SavedStateBF94;
 
 extern SavedStateBF94 D_8005EA0C;
-extern EmitterStateBF94 D_8007DB78;
+extern EmitterStateBF94 gEffectState;
 extern u8 D_80036AF0;
 extern void *D_80036B10[];
 extern s32 gAltViewActive;
@@ -64,7 +64,7 @@ void func_8029BF94(EmitterBF94 *emitter) {
     goto restore;
 
 modeZero:
-    state = &D_8007DB78;
+    state = &gEffectState;
     emitter->timer -= state->step;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;
@@ -127,7 +127,7 @@ modeZero:
 modeOne:
     if (emitter->strength > 0.0f)
         emitter->strength -= *(f32 *)0x215C10;
-    state = &D_8007DB78;
+    state = &gEffectState;
     emitter->timer -= state->step;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;

@@ -1,8 +1,8 @@
 extern s32 gActorSlots[];
 extern s16 D_80030630[][16];
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern char gCamera[];
-s32 func_8023DF7C();
+s32 start_motion();
 s32 set_slot_actor();
 
 void func_802600F8(s32 arg0) {
@@ -10,9 +10,9 @@ void func_802600F8(s32 arg0) {
     for (i = 0; i < 0x1E; i++) {
         if (D_80030630[i][0] == 7) {
             if (arg0 == 0 && gActorSlots[5] == 7) {
-                func_8023DF7C(gCamera, D_80075518, -1, 10, 0x28, 0);
+                start_motion(gCamera, gCameraMotion, -1, 10, 0x28, 0);
             } else if (arg0 == 1 && gActorSlots[1] == 7) {
-                func_8023DF7C(gCamera, D_80075518, -1, 10, 0x28, arg0);
+                start_motion(gCamera, gCameraMotion, -1, 10, 0x28, arg0);
             } else {
                 set_slot_actor(7, arg0);
             }

@@ -19,11 +19,11 @@ extern V3_802A3AD0 D_80036B1C;
 extern char D_80036C08[];
 extern f32 D_8007DB88[];
 
-Rec802A3AD0 *func_80296BC0(s32, s32, void *);
+Rec802A3AD0 *spawn_particle(s32, s32, void *);
 void *func_80103878(s32, s32, s32);
-f32 func_801132A0(f32);
+f32 math_cos(f32);
 s32 randomNext(void);
-f32 func_80113BE0(f32);
+f32 math_sin(f32);
 
 Rec802A3AD0 *func_802A3AD0(s32 arg0)
 {
@@ -31,7 +31,7 @@ Rec802A3AD0 *func_802A3AD0(s32 arg0)
     void *p;
     f32 k, k2, zero, s, a;
 
-    r = func_80296BC0(arg0, 0, D_80036C08);
+    r = spawn_particle(arg0, 0, D_80036C08);
     if (r != NULL) {
         r->unk58 = *(f32 *)0x2160F8;
         r->unk50 = *(f32 *)0x2160FC;
@@ -50,12 +50,12 @@ Rec802A3AD0 *func_802A3AD0(s32 arg0)
         r->pos.y -= *(f32 *)0x216100;
         k = *(f32 *)0x216104;
         r->prev = r->pos;
-        s = func_80113BE0(r->unk28 * k);
+        s = math_sin(r->unk28 * k);
         a = r->unk28 * k;
         k2 = *(f32 *)0x216108;
         r->vel.x += s * k2;
         r->vel.y = zero;
-        r->vel.z -= -func_801132A0(a) * k2;
+        r->vel.z -= -math_cos(a) * k2;
         r->pos.x += r->vel.x;
         r->pos.y += r->vel.y;
         r->pos.z += r->vel.z;

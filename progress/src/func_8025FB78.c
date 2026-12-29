@@ -14,7 +14,7 @@ extern s8 menuPreviewFlip;
 extern s8 menuCursorCol;
 extern s8 menuCursorRow;
 extern u8 menuSelection;
-extern s32 D_8007DB78;
+extern s32 gEffectState;
 extern s32 D_8007DC30;
 void func_8022B090(void);
 void func_8022B588(s32 *);
@@ -49,7 +49,7 @@ void func_8025FB78(void)
   menuPreviewBase = menuIconPal + ((func_80104BC0(&D_8004AE08, 5) >> 2) * 4);
   func_80104980((var_s4 = 0, 0x4D), menuPreviewBase, &D_8004AE08, &D_8004AE18);
   func_80104980(0x4C, menuAssetBase, &D_8004AE08, &D_8004AE18);
-  var_s1 = (s8 *) (&D_8007DB78);
+  var_s1 = (s8 *) (&gEffectState);
   var_s0 = (s8 *) (&menuEntries);
   init_entry:
   if (func_8026E2F4(*((s16 *) var_s0)) != 0)

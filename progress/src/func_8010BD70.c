@@ -5,7 +5,7 @@ typedef struct { u16 unk0; u16 unk2; } AnimEntry;
 typedef struct { u8 pad0[0x66]; u8 unk66; u8 unk67; u8 pad68[8]; AnimEntry *entries; } Actor10BD70;
 u8 func_8010BE98(Actor10BD70 *, s32);
 s32 func_80109A1C();
-s32 func_8023DF7C(s32, AnimState *, s32, s32, s32, s32);
+s32 start_motion(s32, AnimState *, s32, s32, s32, s32);
 extern s32 gBody;
 extern Obj8007AFF8 *gActor;
 
@@ -31,7 +31,7 @@ s32 func_8010BD70(Actor10BD70 *arg0, s32 arg1) {
         func_80109A1C(gActor->unk108);
         gActor->unk108 = 0;
     }
-    func_8023DF7C(gBody, gActor->anim, arg1, 0xA, next, 2);
+    start_motion(gBody, gActor->anim, arg1, 0xA, next, 2);
     gActor->anim->flags &= ~2;
     arg0->unk66 = 0;
     return 1;
@@ -41,7 +41,7 @@ s32 func_8010BD70(Actor10BD70 *arg0, s32 arg1) {
         func_80109A1C(gActor->unk108);
         gActor->unk108 = 0;
     }
-    func_8023DF7C(gBody, gActor->anim, arg1, 0xA, next, 2);
+    start_motion(gBody, gActor->anim, arg1, 0xA, next, 2);
     gActor->anim->flags &= ~2;
     arg0->unk66 = 0;
     return 1;

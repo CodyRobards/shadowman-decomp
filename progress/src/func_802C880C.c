@@ -9,7 +9,7 @@ typedef struct {
     F880C *faces;
 } M880C;
 typedef struct { u8 count; u8 pad1[5]; u16 first; u16 box; } O880C;
-extern M880C *D_80061A10;
+extern M880C *gActiveModel;
 extern M880C *D_8006A59C;
 
 f32 func_802C880C(O880C *obj) {
@@ -28,7 +28,7 @@ f32 func_802C880C(O880C *obj) {
     x = m->boxes[obj->box].x;
     z = m->boxes[obj->box].z;
     if (x == 0.0f && z == 0.0f) {
-        D_80061A10 = m;
+        gActiveModel = m;
         for (i = 0; i < obj->count - 1; i++) {
             s32 ia = m->faces[obj->first + i].v;
             s32 ib;

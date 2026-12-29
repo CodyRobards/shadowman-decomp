@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023DF7C();
+s32 start_motion();
 s32 func_8026B618();
 s32 func_802CE040();
 extern char gLevels[];
 extern s32 gLevelId;
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern char gCamera[];
 extern s32 D_8007BD90;
 
@@ -28,9 +28,9 @@ void func_802CDFC4(void) {
         func_8026B618(1, 0);
         __base_D_209890 = gLevels;
         if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
-            func_8023DF7C(gCamera, D_80075518, 0xCB, 0xA, 0x28, 1);
+            start_motion(gCamera, gCameraMotion, 0xCB, 0xA, 0x28, 1);
         } else {
-            func_8023DF7C(gCamera, D_80075518, 0xD1, 0xA, 0x28, 1);
+            start_motion(gCamera, gCameraMotion, 0xD1, 0xA, 0x28, 1);
         }
     }
 }

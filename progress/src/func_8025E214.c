@@ -39,7 +39,7 @@ extern VideoConfig gActionButtonMap;
 extern s32 *D_80074C20;
 extern u8 D_80074C32, D_80074C33, D_80074C34, D_80074C35, D_80074C36;
 extern u32 D_80074C40;
-extern MenuState D_8007DB78;
+extern MenuState gEffectState;
 extern u8 menuLanguage;
 
 void func_8025E214(void) {
@@ -88,7 +88,7 @@ void func_8025E214(void) {
         case 1:
             switch (D_80030630[D_80074C36].detailType) {
             case 0:
-                sprintf(text, D_20B210, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), D_80030BEC[D_8007DB78.language], func_802DB2C4(gActionButtonMap.values[6]), D_80030C04[D_8007DB78.language]);
+                sprintf(text, D_20B210, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), D_80030BEC[gEffectState.language], func_802DB2C4(gActionButtonMap.values[6]), D_80030C04[gEffectState.language]);
                 textY = 200;
                 break;
             case 1:

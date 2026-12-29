@@ -17,10 +17,10 @@ typedef struct {
 extern State5290 gActorSlots;
 extern f32 gYawMatrix[];
 extern s32 gInputHeld;
-extern Obj5290 D_80075518;
+extern Obj5290 gCameraMotion;
 extern Obj5290 gCamera;
 void buildYawMatrix(f32);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void restore_slot_actors(s32);
 s32 func_802C54E4(void);
 
@@ -40,16 +40,16 @@ void func_802C5290(void) {
         v.z = *(f32 *)0x21848C;
         buildYawMatrix(gCamera.angle);
         rotate5290(&v, gYawMatrix, &gCamera.vel);
-        func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
         restore_slot_actors(1);
-        D_80075518.unk22 = 0x40;
+        gCameraMotion.unk22 = 0x40;
     } else if (func_802C54E4() != 0) {
         v.x = 0.0f;
         v.y = *(f32 *)0x218490;
         v.z = *(f32 *)0x218494;
         buildYawMatrix(gCamera.angle);
         rotate5290(&v, gYawMatrix, &gCamera.vel);
-        func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x14, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x14, 2);
         restore_slot_actors(1);
     }
 }

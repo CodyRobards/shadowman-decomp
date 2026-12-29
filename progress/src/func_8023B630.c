@@ -1,5 +1,5 @@
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 
 void func_8023B630(f32 *arg0, f32 *arg1, f32 *arg2) {
     f32 k;
@@ -11,10 +11,10 @@ void func_8023B630(f32 *arg0, f32 *arg1, f32 *arg2) {
     s0 = a * k;
     b = arg0[1];
     s0f = b * k;
-    c0f = func_80113BE0(s0);
-    s1 = func_801132A0(s0);
-    c1 = func_80113BE0(s0f);
-    s1f = func_801132A0(s0f);
+    c0f = math_sin(s0);
+    s1 = math_cos(s0);
+    c1 = math_sin(s0f);
+    s1f = math_cos(s0f);
     arg1[4] = s1;
     arg1[0] = s1f;
     *(s32 *)&arg1[1] = 0;

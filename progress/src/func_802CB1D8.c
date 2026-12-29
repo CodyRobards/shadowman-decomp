@@ -9,16 +9,16 @@ typedef struct {
 } Player;
 typedef struct { u8 pad[0x8C]; s32 hit; void *object; } Collision;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 pad30; f32 matrix[3][3]; } Model;
-extern s32 gInputHeld, D_800458C8, D_80052774, D_80061A10, D_8006A588, D_8006A5B4;
+extern s32 gInputHeld, D_800458C8, D_80052774, gActiveModel, gTraceResult, D_8006A5B4;
 extern s32 gActorSlots[];
 extern Collision D_8006A510;
-extern Player D_80075518;
+extern Player gCameraMotion;
 extern char gCamera[], D_80075598[];
 extern Vec3 D_8007558C;
 
-void func_8023DF7C(void *, Player *, s32, s32, s32, s32);
+void start_motion(void *, Player *, s32, s32, s32, s32);
 void func_802401D0(Vec3 *, Vec3 *, f32);
-f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
+f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 void func_802C77B4(void);
 s32 func_802C7A50(void);
 s32 func_802C7FF4(void);
@@ -66,8 +66,8 @@ void func_802CB1D8(void) {
         from = *pos;
         from.y += dy;
         D_800458C8 = 0;
-        hit = func_802BAAF8(&from, &to, 1.0f);
-        D_80061A10 = D_8006A510.hit;
+        hit = trace_line_mode1(&from, &to, 1.0f);
+        gActiveModel = D_8006A510.hit;
         object = D_8006A510.object;
         if (object && hit != zero) {
             *(f32 *)((u8 *)model + 0x1C) = func_802C880C(object);
@@ -77,53 +77,53 @@ void func_802CB1D8(void) {
     status = gActorSlots;
     if (status[2]) left = 0;
     if (status[6]) right = 0;
-    player = &D_80075518;
+    player = &gCameraMotion;
     if (player->state == 0x1A) {
-        if (!left) func_8023DF7C(gCamera, player, 0x3F, 0xA, 0x46, 2);
-        if (!right) func_8023DF7C(gCamera, player, 0x3E, 0xA, 0x46, 2);
+        if (!left) start_motion(gCamera, player, 0x3F, 0xA, 0x46, 2);
+        if (!right) start_motion(gCamera, player, 0x3E, 0xA, 0x46, 2);
     } else if (player->state == 0x3E) {
-        if (right && left) func_8023DF7C(gCamera, player, 0xA4, 0xA, 0x14, 2);
+        if (right && left) start_motion(gCamera, player, 0xA4, 0xA, 0x14, 2);
         if (!left) {
             if (func_802CB0EC() != 0.0f) {
-                D_80075518.anim->speed = *(f32 *)0x21868C;
-                func_8023DF7C(gCamera, &D_80075518, 0x40, 0xA, 0x14, 2);
+                gCameraMotion.anim->speed = *(f32 *)0x21868C;
+                start_motion(gCamera, &gCameraMotion, 0x40, 0xA, 0x14, 2);
             } else {
-                D_80075518.anim->speed = *(f32 *)0x218694;
-                func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+                gCameraMotion.anim->speed = *(f32 *)0x218694;
+                start_motion(gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
             }
         }
     } else if (player->state == 0x3F) {
         if (right) {
             if (left) {
                 player->anim->speed = *(f32 *)0x218690;
-                func_8023DF7C(gCamera, player, 0xA5, 0xA, 0x14, 2);
+                start_motion(gCamera, player, 0xA5, 0xA, 0x14, 2);
             }
         } else {
-            D_80075518.anim->speed = *(f32 *)0x218694;
-            func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+            gCameraMotion.anim->speed = *(f32 *)0x218694;
+            start_motion(gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
         }
     }
 
     func_802C77B4();
     if ((!left && !right) || !func_802C9C58()) {
-        D_80075518.anim->speed = *(f32 *)0x218698;
-        func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+        gCameraMotion.anim->speed = *(f32 *)0x218698;
+        start_motion(gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
     }
 
     if (gInputHeld & 2) {
         typeof(player->anim) anim;
         f32 speed;
-        player = &D_80075518;
+        player = &gCameraMotion;
         anim = player->anim;
         speed = *(f32 *)0x21869C;
         anim->speed = speed;
         if (func_802CB0EC() != 0.0f) {
-            if (player->state == 0x3E) func_8023DF7C(gCamera, player, 0x40, 0xA, 0, 2);
-            else if (player->state == 0x3F) func_8023DF7C(gCamera, player, 0x4A, 0xA, 0, 2);
-            else func_8023DF7C(gCamera, player, 0x49, 0xA, 0, 2);
+            if (player->state == 0x3E) start_motion(gCamera, player, 0x40, 0xA, 0, 2);
+            else if (player->state == 0x3F) start_motion(gCamera, player, 0x4A, 0xA, 0, 2);
+            else start_motion(gCamera, player, 0x49, 0xA, 0, 2);
         } else {
             player->anim->speed = speed;
-            func_8023DF7C(gCamera, player, 0x12, 0xA, 0x28, 2);
+            start_motion(gCamera, player, 0x12, 0xA, 0x28, 2);
             player->unk22 = 0x40;
         }
     }
@@ -144,14 +144,14 @@ void func_802CB1D8(void) {
         next.z += model->pos.z;
         D_8006A5B4 = 3;
         func_802401D0(start, &next, 1.0f);
-        if (!D_8006A588) {
+        if (!gTraceResult) {
             if (func_802C7FF4() && func_802C7A50()) {
-                func_8023DF7C(model, &D_80075518, 0x21, 0xA, 0x1E, 2);
+                start_motion(model, &gCameraMotion, 0x21, 0xA, 0x1E, 2);
             }
         } else if (func_802C7A50()) {
-            if (D_80075518.state == 0x3E) func_8023DF7C(model, &D_80075518, 0x4B, 0xA, 0x1E, 2);
-            else if (D_80075518.state == 0x3F) func_8023DF7C(model, &D_80075518, 0x4C, 0xA, 0x1E, 2);
-            else func_8023DF7C(model, &D_80075518, 0x1B, 0xA, 0x1E, 2);
+            if (gCameraMotion.state == 0x3E) start_motion(model, &gCameraMotion, 0x4B, 0xA, 0x1E, 2);
+            else if (gCameraMotion.state == 0x3F) start_motion(model, &gCameraMotion, 0x4C, 0xA, 0x1E, 2);
+            else start_motion(model, &gCameraMotion, 0x1B, 0xA, 0x1E, 2);
         }
     }
 
@@ -159,12 +159,12 @@ void func_802CB1D8(void) {
     if (flags & 4) {
         if (right && left) {
             if (func_802CA45C(&D_8007558C) != 0.0f) {
-                func_8023DF7C((u8 *)&D_8007558C - 0x24, &D_80075518, 0x1C, 0xA, 0x28, 2);
+                start_motion((u8 *)&D_8007558C - 0x24, &gCameraMotion, 0x1C, 0xA, 0x28, 2);
             }
         }
     } else if ((flags & 8) && right && left) {
         if (func_802CA6E0(&D_8007558C) != 0.0f) {
-            func_8023DF7C((u8 *)&D_8007558C - 0x24, &D_80075518, 0x1D, 0xA, 0x28, 2);
+            start_motion((u8 *)&D_8007558C - 0x24, &gCameraMotion, 0x1D, 0xA, 0x28, 2);
         }
     }
 }

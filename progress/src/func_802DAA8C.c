@@ -4,7 +4,7 @@ typedef struct { u8 pad[2]; u8 b2; u8 pad2[7]; u8 bA; u8 pad3[0x81]; u8 b8C; u8 
 extern s32 gPadButtons;
 extern u16 D_8007DB74;
 extern T D_8007DB68;
-extern U D_8007DB78;
+extern U gEffectState;
 extern void func_8022953C(void);
 extern f32 func_8022A308(S *, s32);
 void func_802DAA8C(S *a) {
@@ -12,10 +12,10 @@ void func_802DAA8C(S *a) {
     if (!(a->flags & 0x100) && gPadButtons == 0) {
         if ((s16)--D_8007DB68.timer <= 0) {
             func_8022953C();
-            D_8007DB78.w90 = 1;
-            D_8007DB78.b8C = 5;
-            D_8007DB78.b2 = 1;
-            D_8007DB78.bA = 1;
+            gEffectState.w90 = 1;
+            gEffectState.b8C = 5;
+            gEffectState.b2 = 1;
+            gEffectState.bA = 1;
         }
     } else {
         D_8007DB74 = 0x708;

@@ -50,7 +50,7 @@ typedef struct {
 
 s32 func_8026E2F4(s32);
 void func_8023B094(void *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_8027363C(void *, s32);
 void func_80273BCC(void);
 
@@ -87,7 +87,7 @@ void func_80277BF0(Arg0 *arg0) {
         b_0->f10C->f4 = -1;
         b_0->f10C->f2 = -1;
         b_0->f10C->f0 = -1;
-        func_8023DF7C(D_8007B0B4, b_0->f10C, 0, 10, 10, 2);
+        start_motion(D_8007B0B4, b_0->f10C, 0, 10, 10, 2);
         D_8007B0B0->f90 = 0;
         D_8007B0B0->f10C->f1C &= 0xFFFD;
         child = arg0->f8;
@@ -112,7 +112,7 @@ void func_80277BF0(Arg0 *arg0) {
         b_1->f10C->f4 = -1;
         b_1->f10C->f2 = -1;
         b_1->f10C->f0 = -1;
-        func_8023DF7C(D_8007B0B4, b_1->f10C, 1, 10, 10, 2);
+        start_motion(D_8007B0B4, b_1->f10C, 1, 10, 10, 2);
         D_8007B0B0->f90 = mode;
         D_8007B0B0->f10C->f1C &= 0xFFFD;
         pos = D_2142E8;

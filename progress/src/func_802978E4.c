@@ -9,12 +9,12 @@ typedef struct {
 } Rec;
 extern char D_80036C28[];
 s32 randomNext(void);
-void *func_80296BC0(s32, s32, void *);
+void *spawn_particle(s32, s32, void *);
 
 void *func_802978E4(s32 arg0, s32 arg1, f32 arg2) {
     Rec *r;
     s32 t;
-    r = func_80296BC0(arg0, arg1, D_80036C28);
+    r = spawn_particle(arg0, arg1, D_80036C28);
     if (r != NULL) {
         r->field_50 = *(f32 *)0x21591C;
         r->field_4C = *(f32 *)0x215920;

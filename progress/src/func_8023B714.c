@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_801132A0(f32);                             /* extern */
-f32 func_80113BE0(f32);                             /* extern */
+f32 math_cos(f32);                             /* extern */
+f32 math_sin(f32);                             /* extern */
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x14, 0x18, 0x28, 0x2c, 0x38, 0x3c], gap at: 0x1c. */
@@ -30,10 +30,10 @@ void func_8023B714(void *arg0, void *arg1, void *arg2) {
     temp_fv0 = *(f32 *)0x2024D0;
     temp_fs0 = M2C_FIELD(arg0, f32 *, 0) * (*(f32 *)0x2024D0);
     temp_fs0f = M2C_FIELD(arg0, f32 *, 4) * (*(f32 *)0x2024D0);
-    temp_fs1 = func_80113BE0(temp_fs0);
-    temp_fs1f = func_801132A0(temp_fs0);
-    temp_fs0_2 = func_80113BE0(temp_fs0f);
-    temp_fv0_2 = func_801132A0(temp_fs0f);
+    temp_fs1 = math_sin(temp_fs0);
+    temp_fs1f = math_cos(temp_fs0);
+    temp_fs0_2 = math_sin(temp_fs0f);
+    temp_fv0_2 = math_cos(temp_fs0f);
     M2C_FIELD(arg1, f32 *, 0x10) = temp_fs1f;
     M2C_FIELD(arg1, f32 *, 0) = temp_fv0_2;
     M2C_FIELD(arg1, s32 *, 0xC) = 0;

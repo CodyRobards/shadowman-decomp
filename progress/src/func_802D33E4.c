@@ -14,7 +14,7 @@ extern s32 D_80045C34;
 extern s32 D_80045C38;
 extern s16 D_8007C32A;
 extern u8 D_8007C340[];
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 
 s32 func_802D33E4(void)
 {
@@ -26,14 +26,14 @@ s32 func_802D33E4(void)
     while (*s != '0') {
         s++;
     }
-    if ((u32)(D_8007DB78[0x8C] - 4) < 2U) {
+    if ((u32)(gEffectState[0x8C] - 4) < 2U) {
         idx = D_21A15C[D_800305B8].m10;
         s[0] = D_80045C0C[idx][0];
         s[1] = D_80045C0C[idx][1];
         D_8007C32A = func_80228FE0(D_8007C340, D_219FE0);
         return 1;
     }
-    if (D_8007DB78[0x8D] == 0) {
+    if (gEffectState[0x8D] == 0) {
         s[0] = D_80045C0C[D_80045C34][0];
         s[1] = D_80045C0C[D_80045C34][1];
         D_80045C34++;

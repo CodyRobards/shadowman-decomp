@@ -25,7 +25,7 @@ s32 setMem(void *, s32, s32);
 extern s32 D_800458F0;
 extern s32 D_80052770[];
 extern E2BCB58 *D_8007555C;
-extern W2BCB58 D_80075518;
+extern W2BCB58 gCameraMotion;
 extern P2BCB58 gCamera;
 extern V2BCB58 *D_8007BDF0;
 extern V2BCB58 *D_8007BE2C;
@@ -50,19 +50,19 @@ void func_802BCB58(void)
   i = 5;
   if (((D_8007BDF0 == 0) || (D_8007BDF0 != D_8007BE2C)) || (D_800458F0 != 0))
   {
-    e = inline_fn(&D_80075518.ents[i]);
+    e = inline_fn(&gCameraMotion.ents[i]);
     if (e->f2C != 0.0f)
     {
       e->f2C = e->f2C - (e->f2C * (*((f32 *) 0x218084)));
-      e = inline_fn(&D_80075518.ents[i]);
+      e = inline_fn(&gCameraMotion.ents[i]);
       if (__builtin_fabsf(e->f2C) < (*((f32 *) 0x218088)))
       {
         e->f2C = 0.0f;
-        D_80075518.ents[i].vel.x = 0.0f;
-        D_80075518.ents[i].vel.y = 0.0f;
+        gCameraMotion.ents[i].vel.x = 0.0f;
+        gCameraMotion.ents[i].vel.y = 0.0f;
         do
         {
-          D_80075518.ents[i].vel.z = 0.0f;
+          gCameraMotion.ents[i].vel.z = 0.0f;
         }
         while (0);
         p = D_8007BDF0;
@@ -115,8 +115,8 @@ void func_802BCB58(void)
         f32 factor = *(const f32 *)0x2180B4;
         do
         {
-          f32 f = D_80075518.ents[i].f2C;
-          D_80075518.ents[i].f2C = f + ((target - f) * factor);
+          f32 f = gCameraMotion.ents[i].f2C;
+          gCameraMotion.ents[i].f2C = f + ((target - f) * factor);
           j++;
         }
         while (j < n);

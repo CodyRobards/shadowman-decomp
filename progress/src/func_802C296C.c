@@ -4,7 +4,7 @@ typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0xA]; s16 unk16; } Obj296C;
 typedef struct { u8 pad0[0x88]; Obj296C *unk88; } Ent296C;
 typedef struct { Ent296C *a; Ent296C *b; Ent296C *cur; } Sel296C;
 typedef struct { s32 unk0; s32 unk4; } BE70_296C;
-extern G296C D_80075518;
+extern G296C gCameraMotion;
 extern Sel296C gAimTargets;
 extern BE70_296C D_8007BE70;
 extern s32 D_002C1E7C;
@@ -21,7 +21,7 @@ void for_each_object(s32 *);
 void evaluateTargetCandidate(Obj296C *, s32);
 
 void func_802C296C(void) {
-    G296C *g = &D_80075518;
+    G296C *g = &gCameraMotion;
     Ent296C *ent;
     Obj296C *obj;
 
@@ -29,11 +29,11 @@ void func_802C296C(void) {
         D_8007BDF0 = 0;
         return;
     }
-    if (D_80075518.unk0 != -1 && (D_80075518.items[D_80075518.unk0].flags4 & 2)) {
+    if (gCameraMotion.unk0 != -1 && (gCameraMotion.items[gCameraMotion.unk0].flags4 & 2)) {
         gAimTargets.cur = gAimTargets.a;
         return;
     }
-    if (D_80075518.unk2 != -1 && (D_80075518.items[D_80075518.unk2].flags4 & 2)) {
+    if (gCameraMotion.unk2 != -1 && (gCameraMotion.items[gCameraMotion.unk2].flags4 & 2)) {
         gAimTargets.cur = gAimTargets.b;
         return;
     }

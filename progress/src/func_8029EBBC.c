@@ -42,7 +42,7 @@ s32 func_802968C0(s32, s32);
 void spawn_effect_actor(f32, void *, s32, s32);
 extern s32 D_2158DC[];
 extern void *gView;
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern f32 gCamera[];
 extern f32 D_8007DB88[];
 void func_8029EBBC(Obj *arg0)
@@ -95,7 +95,7 @@ void func_8029EBBC(Obj *arg0)
           add_camera_shake(f, arg0, 3, 0x16);
         }
         tbl = D_2158DC;
-        spawn_effect_actor(*((f32 *) 0x215DE0), D_80075518, tbl[((s32) randomNext()) % 4], 0);
+        spawn_effect_actor(*((f32 *) 0x215DE0), gCameraMotion, tbl[((s32) randomNext()) % 4], 0);
         arg0->fC = *((f32 *) 0x215DE4);
       }
     }

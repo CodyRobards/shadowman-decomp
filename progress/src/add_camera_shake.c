@@ -11,7 +11,7 @@ extern s32 D_800458F0;
 extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern u8 *D_80075510;
-extern S75518 D_80075518;
+extern S75518 gCameraMotion;
 extern s16 D_8007551C;
 extern u16 D_80075534;
 extern S75558 *D_80075558;
@@ -20,7 +20,7 @@ extern u8 D_8007558C[];
 extern s32 D_800755F8;
 extern u8 D_8007DB7F;
 extern u8 D_8007DB98;
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80267A40(void);
 void func_80267B80(void *, s32, s32);
 void func_80268390(u32);
@@ -46,13 +46,13 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
             return;
         }
         if (D_800755F8 != 0) {
-            if (D_80075518.unkA != 0 || D_80075518.unk2E < 0x19) {
-                if (D_80075518.unk22 == 0x2D) {
-                    func_8023DF7C(&gCamera, &D_80075518, 0x2D, 0, 0x14, 2);
-                } else if (D_80075518.unk22 == 0x2E) {
-                    func_8023DF7C(&gCamera, &D_80075518, 0x2E, 0, 0x14, 2);
-                } else if (D_80075518.unk22 == 0x2F) {
-                    func_8023DF7C(&gCamera, &D_80075518, 0x2F, 0, 0x14, 2);
+            if (gCameraMotion.unkA != 0 || gCameraMotion.unk2E < 0x19) {
+                if (gCameraMotion.unk22 == 0x2D) {
+                    start_motion(&gCamera, &gCameraMotion, 0x2D, 0, 0x14, 2);
+                } else if (gCameraMotion.unk22 == 0x2E) {
+                    start_motion(&gCamera, &gCameraMotion, 0x2E, 0, 0x14, 2);
+                } else if (gCameraMotion.unk22 == 0x2F) {
+                    start_motion(&gCamera, &gCameraMotion, 0x2F, 0, 0x14, 2);
                 } else {
                     func_80267A40();
                 }
@@ -63,27 +63,27 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
         } else {
             switch (D_8007551C) {
             case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
-                func_8023DF7C(&gCamera, &D_80075518, 0xB4, 0, 0x14, 2);
+                start_motion(&gCamera, &gCameraMotion, 0xB4, 0, 0x14, 2);
                 break;
             case 0x34: case 0x35: case 0x36: case 0x9F: case 0xA0: case 0xA1:
-                func_8023DF7C(&gCamera, &D_80075518, 0xB3, 0, 0x14, 2);
+                start_motion(&gCamera, &gCameraMotion, 0xB3, 0, 0x14, 2);
                 break;
             case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x4B: case 0x4C:
-                func_8023DF7C(&gCamera, &D_80075518, 0xB7, 0, 0x14, 2);
+                start_motion(&gCamera, &gCameraMotion, 0xB7, 0, 0x14, 2);
                 break;
             case 0x6F: case 0x70: case 0x71: case 0x72:
                 break;
             default:
                 switch ((s32)randomNext() % 3) {
                 case 0:
-                    func_8023DF7C(&gCamera, &D_80075518, 0x6A, 0, 0, 2);
+                    start_motion(&gCamera, &gCameraMotion, 0x6A, 0, 0, 2);
                     break;
                 case 1:
-                    func_8023DF7C(&gCamera, &D_80075518, 0x68, 0, 0, 2);
+                    start_motion(&gCamera, &gCameraMotion, 0x68, 0, 0, 2);
                     break;
                 case 2:
                 default:
-                    func_8023DF7C(&gCamera, &D_80075518, 0x69, 0, 0, 2);
+                    start_motion(&gCamera, &gCameraMotion, 0x69, 0, 0, 2);
                     break;
                 }
                 break;

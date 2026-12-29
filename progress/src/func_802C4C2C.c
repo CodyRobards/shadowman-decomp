@@ -1,9 +1,9 @@
 s32 func_80108AAC();
 s32 func_80108B30();
-s32 func_8023DF7C();
+s32 start_motion();
 s32 get_state_value();
 s32 func_80268E6C();
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern char gCamera[];
 
 void func_802C4C2C(void) {
@@ -30,7 +30,7 @@ void func_802C4C2C(void) {
         }
         func_80108AAC(snd, 0x3F, 0x7FFF);
 tail:
-        func_8023DF7C(gCamera, D_80075518, 0, 0xA, 0x28, 2);
+        start_motion(gCamera, gCameraMotion, 0, 0xA, 0x28, 2);
         func_80268E6C(0, 0x3E8);
     }
 }

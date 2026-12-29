@@ -37,7 +37,7 @@ extern s32 D_80045678;
 extern s32 D_8004567C;
 extern V3 D_80045680;
 extern s8 D_80072D0C;
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern Obj802C1034 gCamera;
 extern f32 D_8007BDA0;
 extern void *D_8007BE78;
@@ -100,7 +100,7 @@ void func_802C1034(Arg802C1034 *arg0) {
             cam->pos.x = o->pos.x + off.x;
             cam->pos.z = o->pos.z + off.z;
             func_8023B094(cam);
-            func_8023CEE0(cam, D_80075518);
+            func_8023CEE0(cam, gCameraMotion);
             D_80030E34 = 8;
         } else {
             if (D_8004567C != 0x206) {
@@ -112,7 +112,7 @@ void func_802C1034(Arg802C1034 *arg0) {
             cam->rotY = func_8011B670(d.x, d.z) * *(f64 *)0x218298;
             cam->rotY = cam->rotY + D_8007BDA0;
             func_8023B094(cam);
-            func_8023CEE0(cam, D_80075518);
+            func_8023CEE0(cam, gCameraMotion);
         }
         func_80262ED8();
     }

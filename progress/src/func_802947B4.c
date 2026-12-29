@@ -14,7 +14,7 @@ u8 image [ 4 ] ;
 u8 width , height ;
 }
 EffectTexture947 ;
-extern u8 D_80075518 [ ] ;
+extern u8 gCameraMotion [ ] ;
 extern s32 * D_80036AA8 [ ] ;
 extern EffectVector947 D_80036B1C ;
 extern u8 effectColor [ ] ;
@@ -58,7 +58,7 @@ float temp ;
 do {
 loadedObject [ 0 ] = acquireObject ( 0x1C ) ;
 if ( loadedObject [ 0 ] != NULL ) {
-func_8023E724 ( D_80075518 , * D_80036AA8 [ part ] , & D_80036B1C , & origin ) ;
+func_8023E724 ( gCameraMotion , * D_80036AA8 [ part ] , & D_80036B1C , & origin ) ;
 count = 2 ;
 do {
 point = origin ;

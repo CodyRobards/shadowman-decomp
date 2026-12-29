@@ -21,8 +21,8 @@ void func_802401D0(void *, void *, f32);
 void func_80266C04(s32, void *);
 s32 acquireObject(s32);
 extern u8 D_2A290C[];
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 extern s32 loadedObject;
 extern u8 D_80036B18;
 extern u8 D_80036BD0[];
@@ -59,8 +59,8 @@ void func_802A2A78(void)
   loadedObject = acquireObject(0x35);
   if (loadedObject != 0)
   {
-    u16 width = D_8002C110;
-    u16 height = D_8002C112;
+    u16 width = gScreenWidth;
+    u16 height = gScreenHeight;
     f32 scale = *((f32 *) 0x216064);
     f32 w = (f32)(width >> 1);
     f32 h = (f32)(height >> 1);

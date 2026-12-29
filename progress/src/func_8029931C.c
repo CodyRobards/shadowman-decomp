@@ -60,7 +60,7 @@ typedef struct
 } ParticleTarget;
 extern ParticleTexture *loadedObject;
 extern ParticleTarget gCamera;
-extern ParticleClock D_8007DB78;
+extern ParticleClock gEffectState;
 void *func_80103878(s32, s32, s32);
 TrailVertex *alloc_vertices(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
@@ -139,22 +139,22 @@ void func_8029931C(Particle *p, Particle *parent)
         case 1:
           range = 10.0f;
           jitter = randomOffset(range);
-                    p->velocity.x += (gCamera.position.x + jitter - p->position.x) * (D_8007DB78.dt * 0.012f);
+                    p->velocity.x += (gCamera.position.x + jitter - p->position.x) * (gEffectState.dt * 0.012f);
           jitter = randomOffset(range);
-          p->velocity.y += (gCamera.position.y + 50.0f + jitter - p->position.y) * (D_8007DB78.dt * 0.012f);
+          p->velocity.y += (gCamera.position.y + 50.0f + jitter - p->position.y) * (gEffectState.dt * 0.012f);
           jitter = randomOffset(range);
-          p->velocity.z += (gCamera.position.z + jitter - p->position.z) * (D_8007DB78.dt * 0.012f);
-          p->position.x += p->velocity.x * D_8007DB78.dt;
-          p->position.y += p->velocity.y * D_8007DB78.dt;
-          p->position.z += p->velocity.z * D_8007DB78.dt;
-          p->remaining -= D_8007DB78.dt;
+          p->velocity.z += (gCamera.position.z + jitter - p->position.z) * (gEffectState.dt * 0.012f);
+          p->position.x += p->velocity.x * gEffectState.dt;
+          p->position.y += p->velocity.y * gEffectState.dt;
+          p->position.z += p->velocity.z * gEffectState.dt;
+          p->remaining -= gEffectState.dt;
           if (p->remaining <= 0.0f)
           {
             p->remaining = 0.0f;
           }
-          p->velocity.x *= 0.85f / D_8007DB78.dt;
-          p->velocity.y *= 0.85f / D_8007DB78.dt;
-          p->velocity.z *= 0.85f / D_8007DB78.dt;
+          p->velocity.x *= 0.85f / gEffectState.dt;
+          p->velocity.y *= 0.85f / gEffectState.dt;
+          p->velocity.z *= 0.85f / gEffectState.dt;
           if (trail != NULL)
           {
             if (trail->index-- == 0)

@@ -33,7 +33,7 @@ extern s32 D_800458F0;
 extern s32 D_8006A5B4;
 extern s32 gAltViewActive;
 extern s32 gAimTargets[];
-extern EffectEntries D_80075518;
+extern EffectEntries gCameraMotion;
 extern EffectState D_8006A510;
 extern u8 gCamera[];
 extern u8 D_8007558C[];
@@ -96,12 +96,12 @@ void spawnEffectBurst(s32 mode)
   {
     case 0:
       scratch = leftOffset;
-      func_8023E724(&D_80075518, 9, &scratch, &position);
+      func_8023E724(&gCameraMotion, 9, &scratch, &position);
       break;
 
     case 1:
       scratch = rightOffset;
-      func_8023E724(&D_80075518, 13, &scratch, &position);
+      func_8023E724(&gCameraMotion, 13, &scratch, &position);
       break;
 
   }
@@ -131,7 +131,7 @@ void spawnEffectBurst(s32 mode)
     f32 (*matrix)[3] = D_8007559C;
     transform_effect_direction(&direction, &scratch, matrix);
   }
-  if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20))
+  if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20))
   {
     D_8006A5B4 = 3;
     if (D_800458F0 != 0)

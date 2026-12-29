@@ -22,7 +22,7 @@ typedef struct
 extern s32 D_8007BDF0;
 extern volatile unsigned int D_8007BE2C;
 extern s32 D_80052774;
-extern Mgr802BCA28 D_80075518;
+extern Mgr802BCA28 gCameraMotion;
 extern Ent802BCA28 *D_8007555C;
 inline static Ent802BCA28 *inline_fn(Ent802BCA28 *arg0)
 {
@@ -36,17 +36,17 @@ void func_802BCA28(void)
   Ent802BCA28 *ent;
   if ((D_8007BDF0 == 0) || (D_8007BDF0 != D_8007BE2C))
   {
-    ent = &D_80075518.unk44->ents[idx];
+    ent = &gCameraMotion.unk44->ents[idx];
     if (ent->unk2C != 0.0f)
     {
       ent->unk2C -= ent->unk2C * (*((f32 *) 0x218074));
-      ent = &D_80075518.unk44->ents[idx];
+      ent = &gCameraMotion.unk44->ents[idx];
       if (__builtin_fabsf(ent->unk2C) < (*((f32 *) 0x218078)))
       {
         ent->unk2C = 0.0f;
-        *((f32 *) (&D_80075518.unk44->ents[idx].pos.x)) = 0.0f;
-        *((f32 *) (&D_80075518.unk44->ents[idx].pos.y)) = 0.0f;
-        *((f32 *) (&D_80075518.unk44->ents[idx].pos.z)) = 0.0f;
+        *((f32 *) (&gCameraMotion.unk44->ents[idx].pos.x)) = 0.0f;
+        *((f32 *) (&gCameraMotion.unk44->ents[idx].pos.y)) = 0.0f;
+        *((f32 *) (&gCameraMotion.unk44->ents[idx].pos.z)) = 0.0f;
       }
     }
   }
@@ -54,7 +54,7 @@ void func_802BCA28(void)
   {
     for (i = 0; i < D_80052774; i++)
     {
-      ent = inline_fn(&D_80075518.unk44->ents[idx]);
+      ent = inline_fn(&gCameraMotion.unk44->ents[idx]);
       ent->unk2C += ((*((f32 *) 0x21807C)) - ent->unk2C) * (*((f32 *) 0x218080));
     }
 

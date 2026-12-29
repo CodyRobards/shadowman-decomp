@@ -1,6 +1,6 @@
-extern s16 D_80075518[];
+extern s16 gCameraMotion[];
 extern s8 gCamera[];
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802C2CC0(void);
 void func_802C2F30(void);
 void update_camera_ground_contact(void);
@@ -10,14 +10,14 @@ s32 func_802C43C0(void);
 void func_802CC190(void);
 
 void func_802C45B8(void) {
-    if (D_80075518[0] != -1 && (((u16 *)((s8 *)*(s32 *)&D_80075518[0x18] + D_80075518[0] * 0x38))[2] & 2)) {
-        func_8023DF7C(gCamera, D_80075518, 0x5E, 0xA, 0x28, 2);
+    if (gCameraMotion[0] != -1 && (((u16 *)((s8 *)*(s32 *)&gCameraMotion[0x18] + gCameraMotion[0] * 0x38))[2] & 2)) {
+        start_motion(gCamera, gCameraMotion, 0x5E, 0xA, 0x28, 2);
     }
-    if (D_80075518[1] != -1 && (((u16 *)((s8 *)*(s32 *)&D_80075518[0x18] + D_80075518[1] * 0x38))[2] & 2)) {
-        func_8023DF7C(gCamera, D_80075518, 0x5E, 0xA, 0x28, 2);
+    if (gCameraMotion[1] != -1 && (((u16 *)((s8 *)*(s32 *)&gCameraMotion[0x18] + gCameraMotion[1] * 0x38))[2] & 2)) {
+        start_motion(gCamera, gCameraMotion, 0x5E, 0xA, 0x28, 2);
     }
-    if (D_80075518[0x17] >= 0xC9 && func_802C43C0() != 0) {
-        func_8023DF7C(gCamera, D_80075518, 1, 0xA, 0x96, 2);
+    if (gCameraMotion[0x17] >= 0xC9 && func_802C43C0() != 0) {
+        start_motion(gCamera, gCameraMotion, 1, 0xA, 0x96, 2);
     }
     func_802C2CC0();
     func_802C3BC0();

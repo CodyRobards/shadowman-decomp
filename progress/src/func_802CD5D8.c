@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 extern char gActorSlots[];
 extern int D_80075580;
-s32 func_8023DF7C();
+s32 start_motion();
 s32 func_80265348();
 s32 func_802C3934(f32);
 s32 func_802CC680();
 s32 func_802CD63C();
-s32 func_8023DF7C(void *, char *, s32, s32, s32, s32);
+s32 start_motion(void *, char *, s32, s32, s32, s32);
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern char gActorSlots[];
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern char gCamera[];
 
 void func_802CD5D8(void) {
@@ -48,30 +48,30 @@ void func_802CD5D8(void) {
     M2C_FIELD(temp_s0, s32 *, 0x18) = 0;
     func_80265348();
     if (gInputHeld & 1) {
-        func_8023DF7C(temp_s0, D_80075518, 0x24, 0xA, 0x50, 2);
+        start_motion(temp_s0, gCameraMotion, 0x24, 0xA, 0x50, 2);
         return;
     } else if (gInputHeld & 2) {
-        func_8023DF7C(gCamera, D_80075518, 0x25, 0xA, 0x50, 2);
+        start_motion(gCamera, gCameraMotion, 0x25, 0xA, 0x50, 2);
         return;
     }
     if ((gInputHeld & 4)) {
         if ((gInputHeld & 0x20)) {
-            func_8023DF7C(gCamera, D_80075518, 0x26, 0xA, 0x50, 2);
+            start_motion(gCamera, gCameraMotion, 0x26, 0xA, 0x50, 2);
         }
     }
     if (gInputHeld & 0x800000) {
-        func_8023DF7C(gCamera, D_80075518, 0x26, 0xA, 0x50, 2);
+        start_motion(gCamera, gCameraMotion, 0x26, 0xA, 0x50, 2);
     }
     if ((gInputHeld & 8)) {
         if ((gInputHeld & 0x20)) {
-            func_8023DF7C(gCamera, D_80075518, 0x27, 0xA, 0x50, 2);
+            start_motion(gCamera, gCameraMotion, 0x27, 0xA, 0x50, 2);
         }
     }
     if (gInputHeld & 0x01000000) {
-        func_8023DF7C(gCamera, D_80075518, 0x27, 0xA, 0x50, 2);
+        start_motion(gCamera, gCameraMotion, 0x27, 0xA, 0x50, 2);
     }
     if (gInputPressed & 0x80) {
-        func_8023DF7C(gCamera, D_80075518, 0x28, 0xA, 0, 2);
+        start_motion(gCamera, gCameraMotion, 0x28, 0xA, 0, 2);
     }
 }
 

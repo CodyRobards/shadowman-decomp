@@ -1,4 +1,4 @@
-extern void func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
+extern void start_motion(s32 *, s32 *, s32, s32, s32, s32);
 void update_camera_ground_contact(void);
 void func_802C382C(void);
 void func_802C3934(f32);
@@ -8,30 +8,30 @@ extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern f32 D_8003AFF8;
 extern s32 D_800458AC;
-extern s32 D_80075518;
+extern s32 gCameraMotion;
 extern s16 D_80075522;
 extern s32 gCamera;
 
 void func_802C4D0C(void) {
     if ((gInputHeld & 0x24) != 0x24) {
         if (!(gInputHeld & 0x800000)) {
-            func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x2D, 2);
+            start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0x2D, 2);
         }
     }
     if (gInputHeld & 1) {
-        func_8023DF7C(&gCamera, &D_80075518, 0x62, 0xA, 0x2D, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x62, 0xA, 0x2D, 2);
     }
     if (gInputHeld & 2) {
         D_8003AFF8 = *(f32 *)0x218470;
     }
     if ((*(volatile s32 *)&gInputHeld & 0x80) && (D_800458AC == 0)) {
         D_800458AC = 1;
-        func_8023DF7C(&gCamera, &D_80075518, 0x94, 0xA, 0x2D, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x94, 0xA, 0x2D, 2);
     }
     func_802C49AC();
     func_802C3934(*(f32 *)0x218474);
     if (gInputPressed & 0x40) {
-        func_8023DF7C(&gCamera, &D_80075518, 0x99, 0xA, 0x2D, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x99, 0xA, 0x2D, 2);
     }
     update_camera_ground_contact();
     if (D_80075522 == 0) {

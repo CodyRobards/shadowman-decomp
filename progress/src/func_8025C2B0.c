@@ -2,7 +2,7 @@
 void func_80107D8C(s32, s32, s32, s32);
 void waitPiDmaDone(void);
 void func_80237AA8(void *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
 void func_80268E6C(s32, s32);
 void func_802D0B28(s32, s32, s32);
@@ -16,7 +16,7 @@ extern s32 D_8005EA14;
 extern s32 D_8006973C;
 extern s32 D_800698A0;
 extern s32 gLevelId;
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern u8 gCamera[];
 
 void func_8025C2B0(void) {
@@ -51,10 +51,10 @@ void func_8025C2B0(void) {
     D_800305F8 = 0;
     func_802600D8(0);
     func_802600D8(1);
-    func_8023DF7C(gCamera, D_80075518, -1, 0xA, 0, 0);
-    func_8023DF7C(gCamera, D_80075518, -1, 0xA, 0, 1);
+    start_motion(gCamera, gCameraMotion, -1, 0xA, 0, 0);
+    start_motion(gCamera, gCameraMotion, -1, 0xA, 0, 1);
     *(s32 *)(p + 0x18) = 0;
     *(s32 *)(p + 0x20) = 0;
-    func_8023DF7C(gCamera, D_80075518, 0, 0xA, 0, 2);
+    start_motion(gCamera, gCameraMotion, 0, 0xA, 0, 2);
     D_8002D2B4 = (s8) p[0x71];
 }

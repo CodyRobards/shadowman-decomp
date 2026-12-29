@@ -48,7 +48,7 @@ extern f32 D_800751A4;
 extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern CameraState *D_80075510;
-extern CameraSubject D_80075518;
+extern CameraSubject gCameraMotion;
 extern CameraObject *D_80075558;
 extern CameraPlayer gCamera;
 extern f32 D_80075580;
@@ -78,12 +78,12 @@ void func_802630C8(Camera *arg0) {
     f32 r;
     f32 d2;
 
-    if (D_80075518.flags & 8) {
+    if (gCameraMotion.flags & 8) {
         return;
     }
-    if ((gInputPressed & 0x8000) && !(gInputHeld & 0x01800020) && !(D_80075518.flags & 0x400) && (D_800458F0 == 0) &&
-        (D_80045440 == -1.0f) && (D_8002D488 == 0) && (D_80075518.id != 0x76) && (D_80075518.id != 0x77) &&
-        (D_80075518.id != 0x78) && (D_80075510->unk16 != 1)) {
+    if ((gInputPressed & 0x8000) && !(gInputHeld & 0x01800020) && !(gCameraMotion.flags & 0x400) && (D_800458F0 == 0) &&
+        (D_80045440 == -1.0f) && (D_8002D488 == 0) && (gCameraMotion.id != 0x76) && (gCameraMotion.id != 0x77) &&
+        (gCameraMotion.id != 0x78) && (D_80075510->unk16 != 1)) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 
         D_800753E4 = 6;
@@ -134,13 +134,13 @@ void func_802630C8(Camera *arg0) {
             buildYawMatrix(D_80075584);
         }
     }
-    if ((D_80044FB8 != 0) || (D_80075518.flags & 0x200) || (D_80075518.mode == 0x40)) {
+    if ((D_80044FB8 != 0) || (gCameraMotion.flags & 0x200) || (gCameraMotion.mode == 0x40)) {
         sp20 = gCamera.pos;
         sp20.y = D_80075558->height;
         D_80030D00->unk10 = 10.0f;
     } else {
         sp20 = gCamera.pos;
-        sp20.y = D_80075518.object->height;
+        sp20.y = gCameraMotion.object->height;
         D_80030D00->unk10 = 24.0f;
     }
     sp40 = D_80030D38[D_80030E34].offset;
@@ -155,15 +155,15 @@ void func_802630C8(Camera *arg0) {
         }
         sp40.z -= r;
     }
-    if ((D_80075518.flags & 0x400) && (D_80030E34 == 2)) {
+    if ((gCameraMotion.flags & 0x400) && (D_80030E34 == 2)) {
         sp40.z -= 50.0f;
         sp40.x -= 50.0f;
     }
-    if ((D_80030E34 == 0) && ((D_80075518.id == 0x14) || (D_80075518.id == 0x64))) {
+    if ((D_80030E34 == 0) && ((gCameraMotion.id == 0x14) || (gCameraMotion.id == 0x64))) {
         sp40.z -= 100.0f;
     }
     func_802630C8_xform(&sp40, sp10);
-    if (D_80075518.flags & 0x400) {
+    if (gCameraMotion.flags & 0x400) {
         sp10[1] = 0.0f;
     }
     func_80234CDC();

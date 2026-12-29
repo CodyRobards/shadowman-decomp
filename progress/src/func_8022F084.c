@@ -6,7 +6,7 @@ extern s32 D_8005276C;
 extern s32 D_80052774;
 extern s32 D_8005277C;
 extern f32 gFrameDelta;
-extern f32 D_8007DB78;
+extern f32 gEffectState;
 
 void func_8022F084(void)
 {
@@ -27,7 +27,7 @@ void func_8022F084(void)
     D_80052774 = a0;
   }
   gFrameDelta = (f32)D_80052774;
-  p = &D_8007DB78;
+  p = &gEffectState;
   p[5] = gFrameDelta;
   if (gFrameDelta < 0.0f) {
     p[5] = *(f32 *)0x202150;

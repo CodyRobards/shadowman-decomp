@@ -37,8 +37,8 @@ M2C_UNK func_80292DC0();                            /* extern */
 extern s8 D_8001FDF2;
 extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 extern s32 D_8002DC88;
 extern s32 D_80030C50;
 extern s8 D_80031211;
@@ -54,8 +54,8 @@ extern f32 D_8007DB90;
 
 void func_8025C440(void) {
     D_8007B0F8 = 0;
-    D_8002C0F8 = (s32) D_8002C110;
-    D_8002C0FC = (s32) D_8002C112;
+    D_8002C0F8 = (s32) gScreenWidth;
+    D_8002C0FC = (s32) gScreenHeight;
     D_8007DB90 = *(f32 *)0x209FA0;
     {
         struct S59848 { u8 pad[0xC]; s32 unk_0C; } *p = (struct S59848 *)&D_80059848;

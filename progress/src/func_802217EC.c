@@ -9,7 +9,7 @@ typedef struct {
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern u8 D_8002C260[];
-void func_8021FB8C(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
+void queue_sprite(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
 
 s32 func_802217EC(Font *font, s16 x, s16 y, u8 ch, f32 sx, f32 sy, f32 ox, f32 oy, u8 r, u8 g, u8 b, u8 a)
 {
@@ -26,7 +26,7 @@ s32 func_802217EC(Font *font, s16 x, s16 y, u8 ch, f32 sx, f32 sy, f32 ox, f32 o
         py = ((f32) y + (f32) font->glyphs[ch].y - oy) * sy + oy;
         px *= screenScaleX;
         py *= screenScaleY;
-        func_8021FB8C((s16) px, (s16) py, (s16) (font->glyphs[ch].w * sx * screenScaleX), (s16) (font->glyphs[ch].h * sy * screenScaleY),
+        queue_sprite((s16) px, (s16) py, (s16) (font->glyphs[ch].w * sx * screenScaleX), (s16) (font->glyphs[ch].h * sy * screenScaleY),
             font->glyphs[ch].w, font->glyphs[ch].h, image, NULL, 3, D_8002C260[font->u.head.is8bit != 0], r, g, b, a);
     }
     return font->u.m.widths[ch] + 1;

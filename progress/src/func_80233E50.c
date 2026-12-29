@@ -1,7 +1,7 @@
 extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 void func_8023988C(void *);
 typedef struct {
   u8 pad_0[0x3C];
@@ -21,8 +21,8 @@ typedef struct {
 } Rec80233E50;
 void func_80233E50(Rec80233E50 *p, f32 ax, f32 ay, f32 bx, f32 by, f32 d, f32 e)
 {
-  f32 sx = (f32) D_8002C0F8 / (f32) D_8002C110;
-  f32 sy = (f32) D_8002C0FC / (f32) D_8002C112;
+  f32 sx = (f32) D_8002C0F8 / (f32) gScreenWidth;
+  f32 sy = (f32) D_8002C0FC / (f32) gScreenHeight;
   p->w = (bx - ax) * sx;
   p->h = (by - ay) * sy;
   p->x = ax * sx + p->w * *(f32 *) 0x2022F0;

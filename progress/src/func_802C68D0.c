@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 func_80265464();                                /* extern */
 s32 func_802654BC();                                /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
@@ -20,21 +20,21 @@ M2C_UNK func_802C37BC();                            /* extern */
 M2C_UNK func_802C3934(f32);                         /* extern */
 M2C_UNK func_802C413C();                            /* extern */
 extern s32 gInputHeld;
-extern M2C_UNK D_80075518;
+extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
 void func_802C68D0(void) {
     if (((gInputHeld & 0x24) == 0x24) || (gInputHeld & 0x800000)) {
-        func_8023DF7C(&gCamera, &D_80075518, 0xA2, 0xA, 0x2D, 2);
+        start_motion(&gCamera, &gCameraMotion, 0xA2, 0xA, 0x2D, 2);
     }
     if (((gInputHeld & 0x28) == 0x28) || (gInputHeld & 0x01000000)) {
-        func_8023DF7C(&gCamera, &D_80075518, 0xA3, 0xA, 0x2D, 2);
+        start_motion(&gCamera, &gCameraMotion, 0xA3, 0xA, 0x2D, 2);
     }
     if (func_80265464() == 0) {
-        func_8023DF7C(&gCamera, &D_80075518, 4, 0xA, 0x2D, 2);
+        start_motion(&gCamera, &gCameraMotion, 4, 0xA, 0x2D, 2);
     }
     if (func_802654BC() != 0) {
-        func_8023DF7C(&gCamera, &D_80075518, 0x25, 0xA, 0x2D, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x25, 0xA, 0x2D, 2);
     }
     func_802C413C();
     func_802C37BC();

@@ -35,7 +35,7 @@ typedef struct {
 
 extern MenuState D_8007DC30;
 extern u8 D_8007DC29;
-extern struct { u8 pad[0x8E]; u8 language; } D_8007DB78;
+extern struct { u8 pad[0x8E]; u8 language; } gEffectState;
 extern MenuList *D_8007E074;
 extern s32 D_800590C0;
 extern char D_2D6E08[], D_2D6E10[], D_2D6E24[], D_2D6E28[];
@@ -140,9 +140,9 @@ void func_802D9924(MenuOwner *owner) {
                 break;
             }
             if (D_8007DC30.rows[selection].used) {
-                sprintf(item->text[D_8007DB78.language], D_2D6E08, selection + 1, D_8007DC30.rows[selection].name);
+                sprintf(item->text[gEffectState.language], D_2D6E08, selection + 1, D_8007DC30.rows[selection].name);
             } else {
-                sprintf(item->text[D_8007DB78.language], D_2D6E10, selection + 1, D_8007DC30.rows[selection].name,
+                sprintf(item->text[gEffectState.language], D_2D6E10, selection + 1, D_8007DC30.rows[selection].name,
                               D_8007DC30.rows[selection].count, D_8007DC30.rows[selection].count == 1 ? D_2D6E24 : D_2D6E28);
             }
             item = item->next;

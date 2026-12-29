@@ -1,4 +1,4 @@
-extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern void func_802C71E4(void);
 extern void func_802CC190(void);
 typedef struct { s32 a; s32 b; f32 c; } S30E40;
@@ -7,20 +7,20 @@ typedef struct { u8 pad[0x2E]; s16 h; } S518;
 extern s32 gInputHeld;
 extern S30E40 D_80030E40;
 extern f32 D_800458A8;
-extern S518 D_80075518;
+extern S518 gCameraMotion;
 extern S568 gCamera;
 
 void func_802C76CC(void) {
-    if (D_80075518.h == 0) {
+    if (gCameraMotion.h == 0) {
         D_80030E40.a = 0;
     }
     if (gCamera.f <= 0.0f) {
-        if (D_80075518.h >= 7) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x97, 0xA, 0x28, 2);
+        if (gCameraMotion.h >= 7) {
+            start_motion(&gCamera, &gCameraMotion, 0x97, 0xA, 0x28, 2);
         }
     }
     if (D_80030E40.a >= 0x19) {
-        func_8023DF7C(&gCamera, &D_80075518, 0x97, 0xA, 0x4B, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x97, 0xA, 0x4B, 2);
     }
     if (gInputHeld & 0x80) {
         D_80030E40.c = D_800458A8;

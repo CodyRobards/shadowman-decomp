@@ -83,7 +83,7 @@ u8 effect_hit_suppressed(void *);
 extern u8 D_2A706C;
 extern u8 D_2A793C;
 extern u8 D_2A7B60;
-extern u8 D_80075518;
+extern u8 gCameraMotion;
 extern u32 gEffectContactCount;
 extern CollisionEntry gEffectContacts[];
 extern s32 gEffectContactIndex;
@@ -92,7 +92,7 @@ extern CollisionVec gEffectContactPos;
 extern u8 gEffectBounced;
 extern CollisionOwner *gCurEffectOwner;
 extern CollisionClass *gCurEffectClass;
-extern CollisionClock D_8007DB78;
+extern CollisionClock gEffectState;
 /**
  * Runs one frame of contact processing for a single effect owner.
  *
@@ -249,7 +249,7 @@ void update_effect(CollisionOwner *owner)
                 magnitude += *((f64 *) 0x2162D8);
               }
               add_camera_shake((f32) magnitude, &owner->pos, 3, best->id + 0x16);
-              spawn_effect_actor(*((f32 *) 0x2162E0), &D_80075518, best->id, 0);
+              spawn_effect_actor(*((f32 *) 0x2162E0), &gCameraMotion, best->id, 0);
             }
             else
             {
@@ -295,8 +295,8 @@ void update_effect(CollisionOwner *owner)
   }
   if ((owner->speed != 0.0f) && ((!(gCurEffectClass->states[owner->state].moveFlags & 2)) || (gEffectBounced == 0)))
   {
-    owner->pos.x += owner->velocity.x * D_8007DB78.step;
-    owner->pos.y += owner->velocity.y * D_8007DB78.step;
-    owner->pos.z += owner->velocity.z * D_8007DB78.step;
+    owner->pos.x += owner->velocity.x * gEffectState.step;
+    owner->pos.y += owner->velocity.y * gEffectState.step;
+    owner->pos.z += owner->velocity.z * gEffectState.step;
   }
 }

@@ -1,6 +1,6 @@
-f32 func_801132A0(f32);
+f32 math_cos(f32);
 s32 randomNext(void);
-f32 func_80113BE0(f32);
+f32 math_sin(f32);
 s32 setMem(f32 *, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -122,8 +122,8 @@ void func_8025ADD4(void *arg0)
     }
       *((__repair_vec3 *) (inline_fn(temp_s1) + 0x24)) = *((__repair_vec3 *) (inline_fn(temp_s0) + 0xC));
       temp_fs0f2 = *((f32 *) 0x2039C4);
-      *((f32 *) (((char *) temp_s1) + 0x28)) = (f32) ((*((f32 *) (((char *) temp_s1) + 0x28))) + (func_80113BE0(*((f32 *) (((char *) temp_s0) + 0x18))) * temp_fs0f2));
-      *((f32 *) (((char *) temp_s1) + 0x24)) = (f32) ((*((f32 *) (((char *) temp_s1) + 0x24))) + (func_801132A0((*((f32 *) (((char *) temp_s0) + 0x18))) + (*((f32 *) (((char *) temp_s0) + 0x18)))) * (*((f32 *) 0x2039C8))));
+      *((f32 *) (((char *) temp_s1) + 0x28)) = (f32) ((*((f32 *) (((char *) temp_s1) + 0x28))) + (math_sin(*((f32 *) (((char *) temp_s0) + 0x18))) * temp_fs0f2));
+      *((f32 *) (((char *) temp_s1) + 0x24)) = (f32) ((*((f32 *) (((char *) temp_s1) + 0x24))) + (math_cos((*((f32 *) (((char *) temp_s0) + 0x18))) + (*((f32 *) (((char *) temp_s0) + 0x18)))) * (*((f32 *) 0x2039C8))));
       if ((((u32) (((u16) (*((s16 *) (((char *) arg0) + 0x14)))) - 0xC4)) < 4U) && ((*inline_fn(((char *) temp_s1) + 0x71)) == 0))
     {
       setMem(sp28, 0, 0xC);

@@ -10,7 +10,7 @@ s32 func_80104BF0(void *, s32);
 void func_8021F16C(s32);
 void func_8021F1E0(void);
 void func_8021F4D0(void);
-void func_8021FB8C(s16,s16,s16,s16,s32,s32,s32,f32,s32,s32,u8,u8,u8,u8);
+void queue_sprite(s16,s16,s16,s16,s32,s32,s32,f32,s32,s32,u8,u8,u8,u8);
 void func_80220A84(void);
 void func_80220B14(void);
 void func_802214F8(void*,s32,s32,u8,u8,u8,u8);
@@ -30,7 +30,7 @@ extern Gfx *D_80056998;
 extern s32 D_800753E4;
 extern s32 D_8007C440;
 extern S68 D_8007DB68;
-extern S78 D_8007DB78;
+extern S78 gEffectState;
 extern u8 D_8007DB7A;
 int abs(int);
 void func_802D65E8(void)
@@ -43,13 +43,13 @@ void func_802D65E8(void)
   gDPSetCombine(D_80056998++,0x119623,0xFF2FFFFF);
   if (D_800753E4==4 && D_8007DB7A==0 && *(u8 *)((char *)(D_800458F4*0x14+D_8007C440)+0x11)) func_8021F16C(0xF);
   func_8021F4D0(); func_80220B14(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); func_802D5668();
-  if (D_8007DB78.unk2) {
+  if (gEffectState.unk2) {
     D_8007DB68.unkC -= D_80052776*2;
     if ((s16)D_8007DB68.unkC < 0) D_8007DB68.unkC += 0xFE;
     v = abs((s16)D_8007DB68.unkC - 0x7F)*2;
-    func_802214F8(statsFont, D_80045F90[D_8007DB78.unk8E], 0xBE, 0xFF, 0xFF, 0xFF, v);
+    func_802214F8(statsFont, D_80045F90[gEffectState.unk8E], 0xBE, 0xFF, 0xFF, 0xFF, v);
     if (D_8007DB68.unk4 == 0) D_8007DB68.unk4 = func_80104BF0(D_8004AE08, 0x3B);
-    func_8021FB8C((s16)(screenScaleX * *(f32 *)0x21D4A4), (s16)(screenScaleY * *(f32 *)0x21D4A8), (s16)(screenScaleX * *(f32 *)0x21D4AC), (s16)(screenScaleY * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.unk4, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
+    queue_sprite((s16)(screenScaleX * *(f32 *)0x21D4A4), (s16)(screenScaleY * *(f32 *)0x21D4A8), (s16)(screenScaleX * *(f32 *)0x21D4AC), (s16)(screenScaleY * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.unk4, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
     func_802DA9F0(0);
   }
 }

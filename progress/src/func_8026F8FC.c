@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK traceLineOfSight(void *, void *, f32, M2C_UNK); /* extern */
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern u16 D_8007AFB4;
 extern void *gActor;
 
@@ -23,7 +23,7 @@ s32 func_8026F8FC(void) {
             D_8007AFB4 -= 1;
             M2C_FIELD(gActor, f32 *, 0x6C) = 0.0f;
             traceLineOfSight(gActor + 0xE4, gActor + 0xF0, (f32) M2C_FIELD(gActor, u8 *, 0x7C), 3);
-            if (D_8006A588 == 1) {
+            if (gTraceResult == 1) {
                 M2C_FIELD(gActor, f32 *, 0x6C) = *(f32 *)(f32 *)0x213F08;
             }
             /* Duplicate return node #7. Try simplifying control flow for better match */

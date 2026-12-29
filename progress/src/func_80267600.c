@@ -15,7 +15,7 @@ extern s32 D_80030E54, D_80030ED8, D_80044FB8;
 extern f32 D_8005E6E8;
 extern s32 D_8005E9D8, D_8005E9F4, D_80072BD0, D_80072C18;
 extern f32 D_800754F0, D_80075590;
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern u16 D_80075534;
 extern WaterObject gCamera;
 extern Vec3f D_8007558C;
@@ -44,7 +44,7 @@ void func_80267600(void) {
             D_800754F0 = (D_8005E6E8 - gCamera.unk04) + (*(const f32 *)0x20DF34);
         }
         origin.x = origin.y = origin.z = 0.0f;
-        func_8023E724(D_80075518, D_80072BD0, &origin, &hit);
+        func_8023E724(gCameraMotion, D_80072BD0, &origin, &hit);
         if (hit.y < D_8005E6E8) {
             if (D_80030ED8 == 0) {
                 if (gCamera.unk10 < (*(const f32 *)0x20DF38)) {
@@ -58,7 +58,7 @@ void func_80267600(void) {
         } else {
             D_80030ED8 = 0;
         }
-        func_8023E724(D_80075518, D_80072C18, &origin, &hit);
+        func_8023E724(gCameraMotion, D_80072C18, &origin, &hit);
         if (hit.y == 0.0f && hit.x == 0.0f && hit.z == 0.0f) {
             D_800755F8 = 0;
         } else if (hit.y < D_8005E6E8 - (*(const f32 *)0x20DF3C)) {

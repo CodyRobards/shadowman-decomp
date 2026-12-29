@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 f32 func_8011B7E0(f32, f32);                      /* extern */
 s32 func_8025D960();
-void *func_80296BC0();
+void *spawn_particle();
 extern char D_80036C68[];
 
 void *func_802A1CA4(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6, f32 arg7, s32 arg8) {
@@ -31,7 +31,7 @@ void *func_802A1CA4(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, f32 ar
     void *temp_v0;
 
     var_f20 = arg6;
-    temp_v0 = func_80296BC0(arg0, 0, D_80036C68);
+    temp_v0 = spawn_particle(arg0, 0, D_80036C68);
     if (temp_v0 != NULL) {
         temp_f0 = *(f32 *)0x215FA0;
         if (var_f20 == temp_f0) {

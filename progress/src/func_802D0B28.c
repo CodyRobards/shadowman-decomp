@@ -4,7 +4,7 @@ typedef struct { u8 pad[100]; Model *model; s32 gap; Dest *dest; } Obj;
 typedef struct { u8 pad[28]; s8 index; u8 gap[3]; Model *model; s32 tail; } Entry;
 extern Entry *D_8007BEF0;
 extern Obj *D_8005E9EC;
-extern Model *D_80061A10;
+extern Model *gActiveModel;
 extern Dest *D_8005E9F0;
 extern volatile s32 D_800458D0;
 extern u16 D_800458E2;
@@ -27,7 +27,7 @@ s32 func_802D0B28(s32 arg0,s32 arg1,u8 mode) {
     D_8005E9EC = func_80233CD8(arg0,arg1);
     if (!D_8005E9EC) { D_8005E9EC = old; return 0; }
     D_8005E9F0 = D_8005E9EC->dest;
-    D_80061A10 = NULL;
+    gActiveModel = NULL;
     D_8005EA0C = arg1;
     D_8005E9C8 = 0;
     D_8005EA08 = 0;
@@ -42,26 +42,26 @@ s32 func_802D0B28(s32 arg0,s32 arg1,u8 mode) {
     if (!D_8005E9EC) { D_8005E9EC = old; return 0; }
     D_8005EA0C = arg1;
     D_8005E9F0 = D_8005E9EC->dest;
-    D_80061A10 = D_8005E9EC->model;
-    D_8005E9F0->model = D_80061A10;
+    gActiveModel = D_8005E9EC->model;
+    D_8005E9F0->model = gActiveModel;
     D_800458D0 = D_8007BEF0[arg1].index;
-    D_80061A10->f18 = D_8007BEF8[D_800458D0];
-    D_80061A10->f14 = D_8007BF00[D_800458D0];
-    D_80061A10->f1C = D_8007BF08[D_800458D0];
-    D_80061A10->f20 = D_8007BF10[D_800458D0];
-    D_80061A10->f24 = D_8007BF28[D_800458D0];
-    D_80061A10->f28 = D_8007BF30[D_800458D0];
+    gActiveModel->f18 = D_8007BEF8[D_800458D0];
+    gActiveModel->f14 = D_8007BF00[D_800458D0];
+    gActiveModel->f1C = D_8007BF08[D_800458D0];
+    gActiveModel->f20 = D_8007BF10[D_800458D0];
+    gActiveModel->f24 = D_8007BF28[D_800458D0];
+    gActiveModel->f28 = D_8007BF30[D_800458D0];
     D_8005E9F0->f10 = D_8007BF18[D_800458D0];
     D_8005E9F0->f1C = D_800458E2;
-    D_80061A10->state = 2;
-    D_8005E9C8 = D_80061A10->f24;
-    D_8005EA08 = D_80061A10->f38;
-    D_8005E9F8 = D_80061A10->f28;
-    D_8005E9DC = D_80061A10->f3A;
+    gActiveModel->state = 2;
+    D_8005E9C8 = gActiveModel->f24;
+    D_8005EA08 = gActiveModel->f38;
+    D_8005E9F8 = gActiveModel->f28;
+    D_8005E9DC = gActiveModel->f3A;
     
-    if (!D_80061A10->f12) {
-        func_80231380(D_80061A10,(char *)D_80061A10+12);
-        func_802315A0(D_80061A10,D_80061A10);
+    if (!gActiveModel->f12) {
+        func_80231380(gActiveModel,(char *)gActiveModel+12);
+        func_802315A0(gActiveModel,gActiveModel);
         func_802339EC();
     }
     return 1;
@@ -78,26 +78,26 @@ s32 func_802D0B28(s32 arg0,s32 arg1,u8 mode) {
     if (!D_8005E9EC) { D_8005E9EC = old; return 0; }
     D_8005EA0C = arg1;
     D_8005E9F0 = D_8005E9EC->dest;
-    D_80061A10 = D_8005E9EC->model;
-    D_8005E9F0->model = D_80061A10;
+    gActiveModel = D_8005E9EC->model;
+    D_8005E9F0->model = gActiveModel;
     idx = func_802D0868();
-    D_80061A10->f18 = D_8007BEF8[idx];
-    D_80061A10->f14 = D_8007BF00[idx];
-    D_80061A10->f1C = D_8007BF08[idx];
-    D_80061A10->f20 = D_8007BF10[idx];
-    D_80061A10->f24 = D_8007BF28[idx];
-    D_80061A10->f28 = D_8007BF30[idx];
+    gActiveModel->f18 = D_8007BEF8[idx];
+    gActiveModel->f14 = D_8007BF00[idx];
+    gActiveModel->f1C = D_8007BF08[idx];
+    gActiveModel->f20 = D_8007BF10[idx];
+    gActiveModel->f24 = D_8007BF28[idx];
+    gActiveModel->f28 = D_8007BF30[idx];
     D_8005E9F0->f10 = D_8007BF18[idx];
     D_8005E9F0->f1C = D_800458E2;
     
-    D_8005E9C8 = D_80061A10->f24;
-    D_8005EA08 = D_80061A10->f38;
-    D_8005E9F8 = D_80061A10->f28;
-    D_8005E9DC = D_80061A10->f3A;
-    func_802D0614(arg1,idx,D_80061A10,D_8005E9F0); D_80061A10->state = 2;
-    if (!D_80061A10->f12) {
-        func_80231380(D_80061A10,(char *)D_80061A10+12);
-        func_802315A0(D_80061A10,D_80061A10);
+    D_8005E9C8 = gActiveModel->f24;
+    D_8005EA08 = gActiveModel->f38;
+    D_8005E9F8 = gActiveModel->f28;
+    D_8005E9DC = gActiveModel->f3A;
+    func_802D0614(arg1,idx,gActiveModel,D_8005E9F0); gActiveModel->state = 2;
+    if (!gActiveModel->f12) {
+        func_80231380(gActiveModel,(char *)gActiveModel+12);
+        func_802315A0(gActiveModel,gActiveModel);
         func_802339EC();
     }
     return 1;

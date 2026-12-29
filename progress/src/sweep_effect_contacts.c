@@ -65,7 +65,7 @@ extern L6D *gCurEffectClass;
 extern A6D *gCurEffectOwner;
 extern f32 D_8007DB88[];
 extern s32 D_800458F0;
-extern G6D D_80075518;
+extern G6D gCameraMotion;
 extern C6D gCamera;
 extern u32 gEffectContactCount;
 extern E6D gEffectContacts[];
@@ -95,9 +95,9 @@ void sweep_effect_contacts(A6D *arg0)
     }
     if (func_80241504(&start, &end, a->radius, &c->pos, c->obj->size))
     {
-      P6D *q = D_80075518.items;
+      P6D *q = gCameraMotion.items;
       i = 0;
-      if (D_80075518.count != 0)
+      if (gCameraMotion.count != 0)
       {
         f32 r = *((f32 *) 0x2162F4);
         do
@@ -120,7 +120,7 @@ void sweep_effect_contacts(A6D *arg0)
           i++;
           q++;
         }
-        while (i < D_80075518.count);
+        while (i < gCameraMotion.count);
       }
     }        dead_count_1++;
         dead_count_2++;

@@ -25,21 +25,21 @@ typedef struct {
     Vec8029A6B8 unk24;
 } Src8029A6B8;
 
-extern Flags8029A6B8 D_8007DB78;
+extern Flags8029A6B8 gEffectState;
 extern char D_80036D58[];
 extern Src8029A6B8 gCamera;
-Obj8029A6B8 *func_80296BC0(s32, s32, void *);
+Obj8029A6B8 *spawn_particle(s32, s32, void *);
 void func_80296CE0(s32);
 
 Obj8029A6B8 *func_8029A6B8(void) {
     Obj8029A6B8 *obj = NULL;
 
-    if (!D_8007DB78.unk21) {
-        D_8007DB78.unk21 = 1;
-        obj = func_80296BC0(0, 0, D_80036D58);
+    if (!gEffectState.unk21) {
+        gEffectState.unk21 = 1;
+        obj = spawn_particle(0, 0, D_80036D58);
         if (obj == NULL) {
             func_80296CE0(1);
-            obj = func_80296BC0(0, 0, D_80036D58);
+            obj = spawn_particle(0, 0, D_80036D58);
         }
         if (obj != NULL) {
             obj->unk28 = 0;

@@ -25,7 +25,7 @@ typedef struct
   u8 pad0[0x14];
   f32 dt;
 } G17;
-extern G17 D_8007DB78;
+extern G17 gEffectState;
 extern s32 loadedObject;
 extern char D_800619F0[];
 s32 randomNext();
@@ -36,14 +36,14 @@ void func_802A17E0(O17 *obj)
 {
   T17 *t = obj->trail;
   V17 v;
-  obj->timer -= D_8007DB78.dt;
+  obj->timer -= gEffectState.dt;
   if (obj->timer <= 0.0f)
   {
     obj->timer = 0.0f;
   }
-  obj->pos.x += obj->vel.x * D_8007DB78.dt;
-  obj->pos.y += obj->vel.y * D_8007DB78.dt;
-  obj->pos.z += obj->vel.z * D_8007DB78.dt;
+  obj->pos.x += obj->vel.x * gEffectState.dt;
+  obj->pos.y += obj->vel.y * gEffectState.dt;
+  obj->pos.z += obj->vel.z * gEffectState.dt;
   v.x = -obj->vel.x;
   v.y = -obj->vel.y;
   v.z = -obj->vel.z;

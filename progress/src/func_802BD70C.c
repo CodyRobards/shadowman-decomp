@@ -33,12 +33,12 @@ extern Vec3f D_8005EA30;
 extern f32 D_8005EA50;
 extern Candidate D_8005EA80[];
 extern s32 D_8006196C;
-extern Model *D_80061A10;
-extern World D_80075518;
+extern Model *gActiveModel;
+extern World gCameraMotion;
 extern Body gCamera;
 extern s32 D_8007BE5C;
 extern Plane *D_8007BE60;
-extern Vec3f D_8007BE68;
+extern Vec3f gExternalMotion;
 
 #define DOT(out, v, p) (*(out) = (v).x * (p)->x + (v).y * (p)->y + (v).z * (p)->z + (p)->d)
 
@@ -79,7 +79,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 if (flags[i] & 0x20) {
                     continue;
                 }
-                D_80061A10 = D_8005EA80[n].model;
+                gActiveModel = D_8005EA80[n].model;
                 local.x = pos[i].x - D_8005EA30.x;
                 local.y = pos[i].y - D_8005EA30.y;
                 local.z = pos[i].z - D_8005EA30.z;
@@ -91,13 +91,13 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 if ((flags[i] & 0x20) && cls->touch != D_247600) {
                     continue;
                 }
-                D_80061A10 = obj->model;
+                gActiveModel = obj->model;
                 local.x = pos[i].x - D_8005EA80[n].object->pos.x;
                 local.y = pos[i].y - D_8005EA80[n].object->pos.y;
                 local.z = pos[i].z - D_8005EA80[n].object->pos.z;
                 transform_vec3(&local, &local, obj->rot);
             }
-            plane = &D_80061A10->planes[D_8005EA80[n].face->plane];
+            plane = &gActiveModel->planes[D_8005EA80[n].face->plane];
             if (!(flags[i] & 1)) {
                 if (obj->actor != NULL) {
                     D_8005EA50 = -plane->y * obj->rot[4];
@@ -108,7 +108,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     continue;
                 }
             }
-            if ((D_80075518.surfaces[D_80075518.index].flags & 0x40) && i != 0 && i != 5) {
+            if ((gCameraMotion.surfaces[gCameraMotion.index].flags & 0x40) && i != 0 && i != 5) {
                 continue;
             }
             if ((flags[i] & 0x10) && !(D_8005EA80[n].face->type & 0x22)) {
@@ -129,9 +129,9 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                             push.x = -plane->x * dist;
                             push.y = -plane->y * dist;
                             push.z = -plane->z * dist;
-                            D_8007BE68.x += 2.0f * push.x;
-                            D_8007BE68.y += 2.0f * push.y;
-                            D_8007BE68.z += 2.0f * push.z;
+                            gExternalMotion.x += 2.0f * push.x;
+                            gExternalMotion.y += 2.0f * push.y;
+                            gExternalMotion.z += 2.0f * push.z;
                         } else {
                             cls = obj->actor->cls;
                             D_8007BE60 = plane;
@@ -149,9 +149,9 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                             move.x = push.x * m[0] + push.y * m[1] + push.z * m[2];
                             move.y = push.x * m[3] + push.y * m[4] + push.z * m[5];
                             move.z = push.x * m[6] + push.y * m[7] + push.z * m[8];
-                            D_8007BE68.x += move.x * 5.0f;
-                            D_8007BE68.y += move.y * 5.0f;
-                            D_8007BE68.z += move.z * 5.0f;
+                            gExternalMotion.x += move.x * 5.0f;
+                            gExternalMotion.y += move.y * 5.0f;
+                            gExternalMotion.z += move.z * 5.0f;
                         }
                     }
                 }

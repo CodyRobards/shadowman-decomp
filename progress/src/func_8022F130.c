@@ -17,7 +17,7 @@ extern s32 D_80059840;
 extern s32 D_80059858;
 extern s32 D_8005985C;
 extern s32 D_80059860;
-extern M2C_UNK D_80075518;
+extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
 void func_8022F130(void) {
@@ -27,7 +27,7 @@ void func_8022F130(void) {
     __base_D_80075568 = &gCamera;
     D_80059858 = M2C_FIELD(__base_D_80075568, s32 *, 0x64);
     D_80059840 = M2C_FIELD(__base_D_80075568, s32 *, 0x80);
-    __base_D_80075518 = &D_80075518;
+    __base_D_80075518 = &gCameraMotion;
     D_8005985C = M2C_FIELD(__base_D_80075518, s32 *, 0x48);
     D_80059860 = M2C_FIELD(__base_D_80075518, s32 *, 0x4C);
 }

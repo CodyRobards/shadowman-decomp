@@ -30,7 +30,7 @@ extern Level *D_8005E9F0;
 extern Shade *D_8005E9F8;
 extern s32 D_8005EA14;
 extern Vec D_8005EA30;
-extern Model *D_80061A10;
+extern Model *gActiveModel;
 extern SavedShade D_80061A20[];
 extern u32 D_80069720;
 extern s8 D_800755D9;
@@ -44,7 +44,7 @@ void func_80237F4C(Spot *spot)
     s32 count;
 
     if (!func_802D0B28(D_8005EA14, D_800755D9, 0)) return;
-    buf = allocBuffer(D_80061A10->numVerts);
+    buf = allocBuffer(gActiveModel->numVerts);
     if (buf == NULL) return;
     room = D_8005E9F0->rooms;
     slope = (spot->outer - spot->inner) / spot->range;
@@ -60,9 +60,9 @@ void func_80237F4C(Spot *spot)
     pos.z = spot->pos.z - D_8005EA30.z;
     count = D_8005E9F0->numRooms;
     while (count--) {
-        Group *g = &D_80061A10->groups[room->group];
-        Corner *c = &D_80061A10->corners[g->firstCorner];
-        SVec *v = &D_80061A10->verts[room->firstVert];
+        Group *g = &gActiveModel->groups[room->group];
+        Corner *c = &gActiveModel->corners[g->firstCorner];
+        SVec *v = &gActiveModel->verts[room->firstVert];
         f32 rad, sum;
         d.x = room->center.x - pos.x;
         d.y = room->center.y - pos.y;

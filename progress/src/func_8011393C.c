@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_801132A0(f32);                             /* extern */
+f32 math_cos(f32);                             /* extern */
 s32 func_8011360C();
-f32 func_80113BE0(f32);                             /* extern */
+f32 math_sin(f32);                             /* extern */
 
 void func_8011393C(f32 *arg0, s16 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
     char *var_s0;
@@ -36,8 +36,8 @@ void func_8011393C(f32 *arg0, s16 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
     var_s1 = arg1;
     func_8011360C(arg0);
     temp_fs0 = arg2 * *(f32 *)0x102488 * *(f32 *)0x10248C;
-    temp_fs0_2 = func_801132A0(temp_fs0);
-    temp_fs0_3 = temp_fs0_2 / func_80113BE0(temp_fs0);
+    temp_fs0_2 = math_cos(temp_fs0);
+    temp_fs0_3 = temp_fs0_2 / math_sin(temp_fs0);
     M2C_FIELD(var_s0, f32 *, 0) = temp_fs0_3 / arg3;
     M2C_FIELD(var_s0, f32 *, 0x14) = temp_fs0_3;
     M2C_FIELD(var_s0, s32 *, 0x3C) = 0;

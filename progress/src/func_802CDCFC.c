@@ -4,10 +4,10 @@ typedef struct { char pad[8]; s16 v; char pad2[0x2A]; } Ent;
 extern Ent gLevels[];
 extern s32 gInputHeld;
 extern s32 gLevelId;
-extern S518 D_80075518;
+extern S518 gCameraMotion;
 extern char gCamera[];
 #define D_218820 (*(f32 *)0x218820)
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 int get_state_value(int);
 void func_80268E6C(s32, s32);
 void func_8026B618(s32, s32);
@@ -17,16 +17,16 @@ void func_802CDCFC(void) {
     func_8026B618(1, 0);
     if (gLevels[gLevelId].v == 0) {
         if ((gInputHeld & 0xA00) == 0x200) {
-            D_80075518.p->f = D_218820;
-            func_8023DF7C(gCamera, &D_80075518, 0xCB, 10, 0, 1);
+            gCameraMotion.p->f = D_218820;
+            start_motion(gCamera, &gCameraMotion, 0xCB, 10, 0, 1);
         }
     } else if (gInputHeld & 0x200) {
         if (get_state_value(3) != 0) {
-            func_8023DF7C(gCamera, &D_80075518, 0xD1, 10, 0, 1);
+            start_motion(gCamera, &gCameraMotion, 0xD1, 10, 0, 1);
             return;
         }
-        D_80075518.p->f = D_218820;
-        func_8023DF7C(gCamera, &D_80075518, 0xD2, 10, 0, 1);
+        gCameraMotion.p->f = D_218820;
+        start_motion(gCamera, &gCameraMotion, 0xD2, 10, 0, 1);
     }
 }
 

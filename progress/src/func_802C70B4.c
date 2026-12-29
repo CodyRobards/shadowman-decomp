@@ -2,9 +2,9 @@ extern f32 gStickXNeg[];
 extern s32 gInputHeld;
 extern s32 gActorSlots[];
 extern f32 gFrameDelta;
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern char gCamera[];
-s32 func_8023DF7C();
+s32 start_motion();
 s32 update_camera_ground_contact();
 s32 func_802C43C0();
 s32 func_802CC190();
@@ -13,9 +13,9 @@ void func_802C70B4(void) {
     char *s;
     if (!(gInputHeld & 0x40)) {
         if (func_802C43C0() == 0) {
-            func_8023DF7C(gCamera, D_80075518, 0xD, 0xA, 0x1E, 2);
+            start_motion(gCamera, gCameraMotion, 0xD, 0xA, 0x1E, 2);
         } else {
-            func_8023DF7C(gCamera, D_80075518, 0xE, 0xA, 0x1E, 2);
+            start_motion(gCamera, gCameraMotion, 0xE, 0xA, 0x1E, 2);
         }
     }
     if (gInputHeld & 4) {
@@ -27,7 +27,7 @@ void func_802C70B4(void) {
     }
     q = (char*)gActorSlots;
     if (*(s32 *)(q + 0xC) == 0 && *(s32 *)(q + 0x1C) == 0) {
-        func_8023DF7C(gCamera, D_80075518, 0xC, 0xA, 0x46, 2);
+        start_motion(gCamera, gCameraMotion, 0xC, 0xA, 0x46, 2);
     }
     update_camera_ground_contact();
     func_802CC190();

@@ -3,7 +3,7 @@ void *func_80103878(s32, s32, s32, s32);
 s32 randomNext();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void *func_80296BC0(void *, f32 *, s32 *);
+void *spawn_particle(void *, f32 *, s32 *);
 extern s32 D_80036CB8;
 extern s32 D_8007DB88;
 
@@ -49,7 +49,7 @@ void func_802A2C6C(void *arg0) {
     if (sp10[2] > 0.0f) {
         sp10[2] += *((f32 *)0x216084);
     }
-    temp_v0 = func_80296BC0(arg0, sp10, &D_80036CB8);
+    temp_v0 = spawn_particle(arg0, sp10, &D_80036CB8);
     if (temp_v0 != NULL) {
         temp_fv0_5 = *((f32 *)0x216088);
         *((f32 *)((char *)temp_v0 + 0x50)) = temp_fv0_5;

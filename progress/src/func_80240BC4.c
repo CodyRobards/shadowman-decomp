@@ -41,7 +41,7 @@ typedef struct {
 } SweepState;
 
 extern s32 gTraceActive;
-extern SweepMesh *D_80061A10;
+extern SweepMesh *gActiveModel;
 extern SweepState D_8006A510;
 extern s32 D_8006A5B0;
 extern s32 D_8006A5B4;
@@ -87,7 +87,7 @@ void func_80240BC4(s32 first, s32 count) {
     if (D_8006A5B4 & 0x10) {
         want = 0x22;
     }
-    tri = &D_80061A10->tris[first];
+    tri = &gActiveModel->tris[first];
     radius = D_8006A510.radius;
     for (count--; count != -1; count--) {
         if (want != 0 && !((tri->flags & 0x7F) & want)) {
@@ -98,7 +98,7 @@ void func_80240BC4(s32 first, s32 count) {
             tri++;
             continue;
         }
-        plane = &D_80061A10->planes[tri->plane];
+        plane = &gActiveModel->planes[tri->plane];
         e[0] = PLANE_DIST(plane, D_8006A510.start);
         if (e[0] > 0.0f) {
             tri++;
@@ -139,7 +139,7 @@ void func_80240BC4(s32 first, s32 count) {
                         D_8006A510.pos[0] = pos[0];
                         D_8006A510.pos[1] = pos[1];
                         D_8006A510.pos[2] = pos[2];
-                        D_8006A510.mesh = D_80061A10;
+                        D_8006A510.mesh = gActiveModel;
                         D_8006A510.t = e[2];
                     }
                 }
@@ -157,7 +157,7 @@ void func_80240BC4(s32 first, s32 count) {
                         D_8006A510.pos[0] = D_8006A510.start[0];
                         D_8006A510.pos[1] = D_8006A510.start[1];
                         D_8006A510.pos[2] = D_8006A510.start[2];
-                        D_8006A510.mesh = D_80061A10;
+                        D_8006A510.mesh = gActiveModel;
                     }
                     return;
                 }

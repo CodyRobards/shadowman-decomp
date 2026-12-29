@@ -28,7 +28,7 @@ extern f32 D_8005E6E8;
 extern s32 D_80072BD0;
 extern f32 gFrameDelta;
 extern f32 D_800754F0;
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern S75568 gCamera;
 void func_802CC720(f32 arg0)
 {
@@ -52,7 +52,7 @@ void func_802CC720(f32 arg0)
     V3 out;
     D_800754F0 = (D_8005E6E8 - gCamera.unk28) + (*((f32 *) 0x218720));
     in.x = (in.y = (in.z = 0.0f));
-    func_8023E724(D_80075518, D_80072BD0, &in, &out);
+    func_8023E724(gCameraMotion, D_80072BD0, &in, &out);
     if (out.y < (D_8005E6E8 - (*((f32 *) 0x218724))))
     {
       if (gCamera.unk18 < (*((f32 *) 0x218728)))

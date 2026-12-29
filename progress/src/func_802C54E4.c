@@ -6,7 +6,7 @@ typedef struct { TestModel *model; TestTransform *object; TestIndex *item; } Tes
 typedef struct { u8 pad[0x16]; s16 active; u8 pad2[4]; TestSlot slots[5]; } TestState;
 typedef struct { f32 x, y, z; } TestVec;
 extern TestState gContacts;
-extern TestModel *D_80061A10;
+extern TestModel *gActiveModel;
 
 s32 func_802C54E4(void)
 {
@@ -27,7 +27,7 @@ s32 func_802C54E4(void)
             item = gContacts.slots[i].item;
             if (!item)
                 return 0;
-            D_80061A10 = model;
+            gActiveModel = model;
             point = &model->points[item->index];
             obj = gContacts.slots[i].object;
             if (obj) {
@@ -37,7 +37,7 @@ s32 func_802C54E4(void)
                 } else {
                     f32 *m;
                     f32 px, py, pz;
-                    point = &(D_80061A10 = gContacts.slots[i].model)->points[item->index];
+                    point = &(gActiveModel = gContacts.slots[i].model)->points[item->index];
                     if (!point)
                         continue;
                     m = gContacts.slots[i].object->matrix;

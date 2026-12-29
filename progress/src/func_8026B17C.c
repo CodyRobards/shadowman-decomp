@@ -35,7 +35,7 @@ typedef struct {
 typedef struct { s32 pad[2]; s32 tex; s32 padC; } TexRec;
 extern Set *D_200E6C[];
 extern TexRec D_8002C63C[];
-extern State D_8007DB78;
+extern State gEffectState;
 Model *func_802968C0(s32, f32);
 
 void func_8026B17C(Arg *arg0) {
@@ -48,14 +48,14 @@ void func_8026B17C(Arg *arg0) {
     s32 j;
     u8 *color;
 
-    if (D_8007DB78.set[slot] == -1) {
+    if (gEffectState.set[slot] == -1) {
         return;
     }
-    set = &D_200E6C[D_8007DB78.set[slot]][func_8026B72C(slot)];
+    set = &D_200E6C[gEffectState.set[slot]][func_8026B72C(slot)];
     if (set == NULL) {
         return;
     }
-    entry = &set->entries[(u32) D_8007DB78.entry[slot]];
+    entry = &set->entries[(u32) gEffectState.entry[slot]];
     if (entry == NULL) {
         return;
     }
@@ -67,17 +67,17 @@ void func_8026B17C(Arg *arg0) {
         if (obj->tex == 0 || obj->model == NULL) {
             return;
         }
-        if (D_8007DB78.scalePart[slot] == -1) {
-            obj->scale = D_8007DB78.scale[slot];
-        } else if (D_8007DB78.scalePart[slot] >= 0 && i == D_8007DB78.scalePart[slot]) {
-            obj->scale = D_8007DB78.scale[slot];
+        if (gEffectState.scalePart[slot] == -1) {
+            obj->scale = gEffectState.scale[slot];
+        } else if (gEffectState.scalePart[slot] >= 0 && i == gEffectState.scalePart[slot]) {
+            obj->scale = gEffectState.scale[slot];
         } else {
             obj->scale = 1.0f;
         }
-        if (D_8007DB78.alphaPart[slot] == -1) {
-            obj->alpha = (u32) D_8007DB78.alpha[slot];
-        } else if (D_8007DB78.alphaPart[slot] >= 0 && i == D_8007DB78.alphaPart[slot]) {
-            obj->alpha = (u32) D_8007DB78.alpha[slot];
+        if (gEffectState.alphaPart[slot] == -1) {
+            obj->alpha = (u32) gEffectState.alpha[slot];
+        } else if (gEffectState.alphaPart[slot] >= 0 && i == gEffectState.alphaPart[slot]) {
+            obj->alpha = (u32) gEffectState.alpha[slot];
         } else {
             obj->alpha = 0xFF;
         }

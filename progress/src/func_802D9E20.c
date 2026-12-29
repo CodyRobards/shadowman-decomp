@@ -1,4 +1,4 @@
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 extern s8 D_8007DC29;
 extern s32 D_8007E014;
 extern u8 D_8007E01D;
@@ -16,10 +16,10 @@ char *__repair_addr;
 
     p = func_80229AD8(D_8007E074, D_8007E01D);
     while (p != 0) {
-__repair_addr = (char *)((u8 *)p + D_8007DB78[0x8E] * 4);
+__repair_addr = (char *)((u8 *)p + gEffectState[0x8E] * 4);
 
         len = str_len(*(s32 *)(__repair_addr));
-        setMem(*(s32 *)((u8 *)p + (D_8007DB78[0x8E] << 2)), 0, len);
+        setMem(*(s32 *)((u8 *)p + (gEffectState[0x8E] << 2)), 0, len);
         p = (s32 *)p[0x34 / 4];
     }
     func_802DA5CC(0);

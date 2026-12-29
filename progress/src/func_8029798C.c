@@ -13,7 +13,7 @@ typedef struct {
 } Obj8029798C;
 typedef struct { u8 pad[0x14]; f32 dt; } Time8029798C;
 typedef struct { u8 r, g, b; } Rgb8029798C;
-extern Time8029798C D_8007DB78;
+extern Time8029798C gEffectState;
 extern Rgb8029798C D_80036B28;
 extern s32 loadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -25,11 +25,11 @@ void func_8029798C(Obj8029798C *obj) {
     f32 max;
     f32 s;
 
-    obj->x += obj->vx * D_8007DB78.dt;
-    obj->y += obj->vy * D_8007DB78.dt;
-    obj->z += obj->vz * D_8007DB78.dt;
-    obj->size += D_8007DB78.dt * *(f32 *)0x215924;
-    obj->vy += D_8007DB78.dt * *(f32 *)0x215928;
+    obj->x += obj->vx * gEffectState.dt;
+    obj->y += obj->vy * gEffectState.dt;
+    obj->z += obj->vz * gEffectState.dt;
+    obj->size += gEffectState.dt * *(f32 *)0x215924;
+    obj->vy += gEffectState.dt * *(f32 *)0x215928;
     max = *(f32 *)0x21592C;
     if (obj->size > max) {
         obj->size = max;

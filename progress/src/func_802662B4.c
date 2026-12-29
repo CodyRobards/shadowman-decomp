@@ -58,14 +58,14 @@ extern Camera662B4 D_8006A510;
 extern s32 D_8006A5B4;
 extern s32 gAltViewActive;
 extern s32 D_80075508[];
-extern Model662B4 D_80075518;
+extern Model662B4 gCameraMotion;
 extern Object662B4 gCamera;
 extern char D_8007558C[];
 extern Matrix662B4 D_80075598;
 extern s32 D_800755F8;
 extern Vec662B4 D_8007BB10;
 extern s32 gAimTargets[];
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 void func_802662B4(s32 arg0)
 {
   Vec662B4 dir;
@@ -86,12 +86,12 @@ void func_802662B4(s32 arg0)
   {
     case 0:
       dir = first;
-      func_8023E724(&D_80075518, 9, &dir, &pos);
+      func_8023E724(&gCameraMotion, 9, &dir, &pos);
       break;
 
     case 1:
       dir = second;
-      func_8023E724(&D_80075518, 13, &dir, &pos);
+      func_8023E724(&gCameraMotion, 13, &dir, &pos);
       break;
 
   }
@@ -151,7 +151,7 @@ void func_802662B4(s32 arg0)
     vel.z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
   }
   }
-  if (!(D_80075518.entries[D_80075518.index].flags & 0x20))
+  if (!(gCameraMotion.entries[gCameraMotion.index].flags & 0x20))
   {
     D_8006A5B4 = 3;
     if (D_800458F0 != 0)
@@ -170,7 +170,7 @@ void func_802662B4(s32 arg0)
     }
   }
   result = func_802A5EC4(&pos, &vel, D_21798C, 0, 0, 0);
-  if (D_8007DB78[arg0 + 0x48] == 0)
+  if (gEffectState[arg0 + 0x48] == 0)
   {
     func_802A6548(D_8007558C, 0x21);
   }

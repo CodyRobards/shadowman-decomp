@@ -1,5 +1,5 @@
 extern u8 D_8000031C[];
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 extern u8 D_80030630[];
 extern u8 entryStats[];
 extern u16 gActionButtonPresets[][15];
@@ -66,7 +66,7 @@ void loadGameData(void *task, u8 *saveImage)
   i = 0;
   flagsRecord = D_80030630;
   systemData = D_8000031C;
-  settings = D_8007DB78;
+  settings = gEffectState;
   actionMap = gActionButtonMap;
   *((s16 *) (systemData + 8)) = header[0];
   D_80075B10 = header[1];

@@ -5,17 +5,17 @@ typedef struct { s32 unk0; u8 pad4[0x12]; s16 unk16; u8 pad18[0x368]; f32 unk380
 extern s32 gInputHeld;
 extern s32 D_800458AC;
 extern Ctl gContacts;
-extern Actor D_80075518;
+extern Actor gCameraMotion;
 extern Body gCamera;
 void func_8023A154(f32, f32, f32, void *, void *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 
 void func_802C413C(void) {
     f32 out[3];
 
     if ((gInputHeld & 0x80) && D_800458AC == 0 && gContacts.unk16 != 0 && gContacts.unk0 != 0) {
-        D_80075518.anim->unk410 = 0;
-        D_80075518.anim->unk40C = 0;
+        gCameraMotion.anim->unk410 = 0;
+        gCameraMotion.anim->unk40C = 0;
         func_8023A154(gCamera.x, gCamera.y, gCamera.z, out, gCamera.m);
         D_800458AC = 1;
         if (gInputHeld & 1) {
@@ -25,19 +25,19 @@ void func_802C413C(void) {
             if (out[2] > *(f32 *)0x218430) {
                 out[2] = *(f32 *)0x218430;
             }
-            D_80075518.anim->unk3A0 = out[2];
-            func_8023DF7C(&gCamera, &D_80075518, 0x22, 0xA, 0xA, 2);
+            gCameraMotion.anim->unk3A0 = out[2];
+            start_motion(&gCamera, &gCameraMotion, 0x22, 0xA, 0xA, 2);
             gContacts.unk380 = *(f32 *)0x218434;
         } else if (gInputHeld & 2) {
             if (out[2] < *(f32 *)0x218438) {
                 out[2] = *(f32 *)0x218438;
             }
-            D_80075518.anim->unk1600 = *(f32 *)0x21843C;
-            func_8023DF7C(&gCamera, &D_80075518, 0x65, 0xA, 0xA, 2);
+            gCameraMotion.anim->unk1600 = *(f32 *)0x21843C;
+            start_motion(&gCamera, &gCameraMotion, 0x65, 0xA, 0xA, 2);
             gContacts.unk380 = *(f32 *)0x218440;
         } else {
-            D_80075518.anim->unk3A0 = 0.0f;
-            func_8023DF7C(&gCamera, &D_80075518, 0xF, 0xA, 0x14, 2);
+            gCameraMotion.anim->unk3A0 = 0.0f;
+            start_motion(&gCamera, &gCameraMotion, 0xF, 0xA, 0x14, 2);
             gContacts.unk380 = *(f32 *)0x218444;
         }
     }

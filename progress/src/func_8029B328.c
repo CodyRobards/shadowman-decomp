@@ -14,7 +14,7 @@ typedef struct {
 } Obj8029B328;
 typedef struct { u8 pad[0x14]; f32 dt; } Time8029B328;
 typedef struct { u8 r, g, b, a; } Rgba8029B328;
-extern Time8029B328 D_8007DB78;
+extern Time8029B328 gEffectState;
 extern Rgba8029B328 D_800619F0;
 extern s32 loadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -26,12 +26,12 @@ void func_8029B328(Obj8029B328 *obj) {
     f32 zero;
     s32 frame;
 
-    obj->x += obj->vx * D_8007DB78.dt;
-    obj->y += obj->vy * D_8007DB78.dt;
-    obj->z += obj->vz * D_8007DB78.dt;
+    obj->x += obj->vx * gEffectState.dt;
+    obj->y += obj->vy * gEffectState.dt;
+    obj->z += obj->vz * gEffectState.dt;
     func_80297174(obj, obj->unk5C);
     obj->size = obj->unk54 / obj->unk50 * obj->unkC;
-    obj->unk54 -= D_8007DB78.dt;
+    obj->unk54 -= gEffectState.dt;
     zero = 0.0f;
     if (obj->unk54 <= zero) {
         obj->unk54 = zero;

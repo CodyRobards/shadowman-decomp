@@ -40,7 +40,7 @@ typedef struct {
     f32 plane_y;
 } S_Hit_2416BC;
 
-extern S_World_2416BC *D_80061A10;
+extern S_World_2416BC *gActiveModel;
 extern S_Hit_2416BC D_8006A510;
 extern s32 D_8006A5B4;
 
@@ -55,7 +55,7 @@ void func_802416BC(s32 arg0, s32 arg1) {
     s32 pi;
     f32 y;
 
-    tri = &D_80061A10->triangles[arg0];
+    tri = &gActiveModel->triangles[arg0];
     i = arg1 - 1;
     if (arg1 != 0) {
         do {
@@ -63,7 +63,7 @@ void func_802416BC(s32 arg0, s32 arg1) {
         if (!f || (D_8006A5B4 & 4)) {
             if (func_80241070((u8 *)tri, &D_8006A510.x, D_8006A510.radius) != 0) {
                 do { pi = tri->plane;
-                     plane = D_80061A10->planes;
+                     plane = gActiveModel->planes;
                      plane += pi;
                      d[0] = D_8006A510.x * plane->nx
                           + D_8006A510.y * plane->ny
@@ -72,14 +72,14 @@ void func_802416BC(s32 arg0, s32 arg1) {
                 if (d[0] < 0.0f) {
                     d[0] = -d[0];
                     if (d[0] < D_8006A510.radius) {
-                        y = D_80061A10->planes[tri->plane].ny;
+                        y = gActiveModel->planes[tri->plane].ny;
                         D_8006A510.hit = 1;
                         D_8006A510.nx = D_8006A510.x;
                         D_8006A510.ny = D_8006A510.y;
                         D_8006A510.nz = D_8006A510.z;
                         D_8006A510.dist = 0.0f;
                         D_8006A510.tri = tri;
-                        D_8006A510.world = D_80061A10;
+                        D_8006A510.world = gActiveModel;
                         D_8006A510.plane_y = y;
                         return;
                     }

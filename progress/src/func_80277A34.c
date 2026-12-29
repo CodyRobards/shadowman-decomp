@@ -11,7 +11,7 @@ extern u8 D_800312D0[];
 extern V3 D_2142E8;
 extern V3 D_2142F4;
 s32 func_8026E2F4(s32);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_8023B094(void *);
 void func_8027363C(s32, s32);
 
@@ -27,7 +27,7 @@ void func_80277A34(void) {
             g->unk10C->anim[2] = -1;
             g->unk10C->anim[1] = -1;
             g->unk10C->anim[0] = -1;
-            func_8023DF7C(D_8007B0B4, g->unk10C, 1, 10, 10, state);
+            start_motion(D_8007B0B4, g->unk10C, 1, 10, 10, state);
             D_8007B0B0->unk90 = 1;
             D_8007B0B0->unk10C->flags &= ~2;
             obj = D_8007B0B4;

@@ -11,7 +11,7 @@ void func_8023E724();
 P_3898 *func_802A3AD0();
 void func_802A5110();
 extern char D_80036B1C[];
-extern S_80075518 D_80075518;
+extern S_80075518 gCameraMotion;
 extern char D_8007558C[];
 
 void func_802A3898(A_3898 *arg0) {
@@ -36,12 +36,12 @@ void func_802A3898(A_3898 *arg0) {
             }
         }
         i = 0;
-        if (D_80075518.count != 0) {
+        if (gCameraMotion.count != 0) {
             f32 a = *(f32 *)0x2160EC;
             f32 b = *(f32 *)0x2160F0;
             do {
                 if ((s32)randomNext() % 10 >= 6) {
-                    func_8023E724(&D_80075518, i, D_80036B1C, &pos);
+                    func_8023E724(&gCameraMotion, i, D_80036B1C, &pos);
                     pos.x += randomOffset(a);
                     pos.y += randomOffset(a);
                     pos.z += randomOffset(a);
@@ -51,7 +51,7 @@ void func_802A3898(A_3898 *arg0) {
                     func_802A5110(&pos, &vel);
                 }
                 i++;
-            } while (i < D_80075518.count);
+            } while (i < gCameraMotion.count);
         }
     }
 }

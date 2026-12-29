@@ -9,14 +9,14 @@ void add_camera_shake(f32, void *, s32, s32);
 extern u8 D_24D44C[];
 extern s32 D_80052768;
 extern s32 D_80072C24;
-extern MgrE094 D_80075518;
+extern MgrE094 gCameraMotion;
 extern s32 D_8007BE5C;
 
 void func_8024E094(ArgE094 *arg0) {
     ObjE094 *obj = arg0->obj;
     s32 n = (s32)randomNext() % 8;
 
-    if ((D_80075518.list[D_80075518.index].flags & 0x40) && D_8007BE5C != 0 && D_8007BE5C != 5) {
+    if ((gCameraMotion.list[gCameraMotion.index].flags & 0x40) && D_8007BE5C != 0 && D_8007BE5C != 5) {
         return;
     }
     if (arg0->info->type == D_24D44C && obj->data->kind < 2 && obj->data->kind >= 0) {

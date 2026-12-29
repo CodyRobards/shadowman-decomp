@@ -5,10 +5,10 @@ typedef struct {
 
 extern s32 gInputHeld, D_800458CC;
 extern u16 D_80044E98;
-extern S80075518 D_80075518;
+extern S80075518 gCameraMotion;
 extern char gCamera[];
 extern u8 D_8007DBC0;
-void func_8023DF7C();
+void start_motion();
 void func_80264660(void);
 s32 get_state_value(s32);
 void func_80268E6C(s32, s32);
@@ -18,8 +18,8 @@ void func_802CD7F0(s32);
 void func_802CD8A8(void) {
     if (D_80044E98 & 0x100) {
         if (!(gInputHeld & 0x100)) {
-            if ((s32)((*(f32 *)0x21880C - get_state_value(3) * *(f32 *)0x218808) + *(f32 *)0x218810) < D_80075518.unk2A) {
-                func_8023DF7C(gCamera, &D_80075518, 0xDA, 0xA, 0, 0);
+            if ((s32)((*(f32 *)0x21880C - get_state_value(3) * *(f32 *)0x218808) + *(f32 *)0x218810) < gCameraMotion.unk2A) {
+                start_motion(gCamera, &gCameraMotion, 0xDA, 0xA, 0, 0);
                 func_80264660();
             } else {
                 func_80268E6C(4, -0x2710);
@@ -29,15 +29,15 @@ void func_802CD8A8(void) {
     if (gInputHeld & 0x100) {
         func_802CD7F0(0);
         if (get_state_value(4) >= 0x3E9) {
-            func_8023DF7C(gCamera, &D_80075518, 0xDD, 0xA, 0x50, 0);
+            start_motion(gCamera, &gCameraMotion, 0xDD, 0xA, 0x50, 0);
         }
     } else {
         if (D_8007DBC0 != 2) {
             func_8026B618(0, 0);
         }
     }
-    if (D_80075518.unk2A > D_800458CC && !(gInputHeld & 0x100)) {
-        func_8023DF7C(gCamera, &D_80075518, 0xD4, 0xA, 0x96, 0);
+    if (gCameraMotion.unk2A > D_800458CC && !(gInputHeld & 0x100)) {
+        start_motion(gCamera, &gCameraMotion, 0xD4, 0xA, 0x96, 0);
     }
 }
 

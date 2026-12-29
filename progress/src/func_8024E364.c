@@ -2,11 +2,11 @@ typedef struct { char pad[0x24]; f32 x; f32 y; f32 z; } P;
 typedef struct { char pad[8]; P *p; } A;
 typedef struct { s32 a, b, c; } V;
 extern P gCamera;
-extern char D_80075518;
+extern char gCameraMotion;
 extern f32 D_80045440;
 extern P D_8007BEA8;
 extern void playSound(s32, void *, s32);
-extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+extern void start_motion(void *, void *, s32, s32, s32, s32);
 
 void func_8024E364(A *arg0) {
     P *p = arg0->p;
@@ -20,6 +20,6 @@ void func_8024E364(A *arg0) {
     }
     *(V *)&D_8007BEA8 = *(V *)&p->x;
     playSound(-1, &gCamera.x, 0);
-    func_8023DF7C(&gCamera, &D_80075518, 0x3A, 10, 0x32, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x3A, 10, 0x32, 2);
 }
 

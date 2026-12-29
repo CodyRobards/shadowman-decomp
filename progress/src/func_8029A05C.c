@@ -34,7 +34,7 @@ typedef struct {
     u8 h;
 } Tex;
 
-extern D_8007DB78_t D_8007DB78;
+extern D_8007DB78_t gEffectState;
 extern Tex *loadedObject;
 extern Vec3 *gView;
 
@@ -53,11 +53,11 @@ void func_8029A05C(Arg0 *arg0) {
     f32 t;
     u32 idx;
 
-    arg0->pos.x += arg0->vel.x * D_8007DB78.dt;
-    arg0->pos.y += arg0->vel.y * D_8007DB78.dt;
-    arg0->pos.z += arg0->vel.z * D_8007DB78.dt;
+    arg0->pos.x += arg0->vel.x * gEffectState.dt;
+    arg0->pos.y += arg0->vel.y * gEffectState.dt;
+    arg0->pos.z += arg0->vel.z * gEffectState.dt;
     arg0->size += *(f32 *)0x215A8C;
-    arg0->frame += arg0->frameSpeed * D_8007DB78.dt;
+    arg0->frame += arg0->frameSpeed * gEffectState.dt;
     t = (s32)arg0->frames - 1;
     if (t < arg0->frame) {
         arg0->frame = t;

@@ -25,9 +25,9 @@ typedef struct TextLine {
 } TextLine;
 
 extern u8 *D_8002D180[];
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 extern u8 D_8005E6C0;
-extern u16 D_8002C110;
+extern u16 gScreenWidth;
 extern char D_201E28[];
 extern char D_201E30[];
 
@@ -106,31 +106,31 @@ void func_8022A3B4(void *arg0, u16 x, u16 y, TextLine *line, TextLine *selected,
                 if (value->choices != NULL) {
                     if (value->flags & 0x20) {
                         const char *format = D_201E28;
-                        u8 lang = D_8007DB78[0x8E];
+                        u8 lang = gEffectState[0x8E];
                         sprintf(buffer, format, line->format[lang],
                                       value->choices[(s32)number * 6 + lang]);
                     } else {
                         char *choice = value->choices[(s32)number];
-                        sprintf(buffer, D_201E28, line->format[D_8007DB78[0x8E]], choice);
+                        sprintf(buffer, D_201E28, line->format[gEffectState[0x8E]], choice);
                     }
                 } else if (value->digits != 0) {
                     char *formatted = func_801032F0(number, value->digits);
-                    sprintf(buffer, D_201E28, line->format[D_8007DB78[0x8E]], formatted);
+                    sprintf(buffer, D_201E28, line->format[gEffectState[0x8E]], formatted);
                 } else {
-                    sprintf(buffer, D_201E30, line->format[D_8007DB78[0x8E]], (s32)number);
+                    sprintf(buffer, D_201E30, line->format[gEffectState[0x8E]], (s32)number);
                 }
                 text = (u8 *)buffer;
             } else {
-                text = (u8 *)line->format[D_8007DB78[0x8E]];
+                text = (u8 *)line->format[gEffectState[0x8E]];
             }
             if (!(line->flags & 0x100) || D_8005E6C0 != 0) {
                 u16 align = line->align;
                 if (align & 4) {
                     if (align & 1) {
-                        s32 width = func_80221788(font, (u8 *)line->format[D_8007DB78[0x8E]]);
-                        drawX = (u32)(D_8002C110 - (s16)width) >> 1;
+                        s32 width = func_80221788(font, (u8 *)line->format[gEffectState[0x8E]]);
+                        drawX = (u32)(gScreenWidth - (s16)width) >> 1;
                     } else if (align & 2) {
-                        drawX -= func_80221788(font, (u8 *)line->format[D_8007DB78[0x8E]]);
+                        drawX -= func_80221788(font, (u8 *)line->format[gEffectState[0x8E]]);
                     }
                     func_80221CE8(font, text, (s16)drawX, (s16)drawY, line->align & 0xFFFC,
                                   color, scaleX, scaleY);

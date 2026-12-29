@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_802401D0();                            /* extern */
 extern s32 D_8006A5B4;
 
-void func_802BAAF8(void) {
+void trace_line_mode1(void) {
     D_8006A5B4 = 1;
     func_802401D0();
 }

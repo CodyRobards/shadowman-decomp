@@ -11,7 +11,7 @@ typedef struct { u8 pad0[4]; u16 unk4; } S31C;
 
 #define GCMD(pkt, a, b) { Gfx7DD0 *_g = (Gfx7DD0 *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 
-void func_8021FB8C(s32, s32, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void queue_sprite(s32, s32, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80230DF8(s32);
 void func_8022F084(void);
 u8 func_8022DEA0(void);
@@ -22,8 +22,8 @@ void func_80107D8C(s32, s32, s32, s32);
 void func_802DA9F0(u8);
 extern u8 D_2D8010[];
 extern S31C D_8000031C;
-extern s16 D_8002C110;
-extern s16 D_8002C112;
+extern s16 gScreenWidth;
+extern s16 gScreenHeight;
 extern s8 D_8002C1BC;
 extern u8 D_80046008[];
 extern u8 *D_80052778;
@@ -42,7 +42,7 @@ void func_802D7DD0(void)
     GCMD(D_80056998++, 0xFC119623, 0xFF2FFFFF);
     GCMD(D_80056998++, 0xE200001C, 0x504240);
     if ((D_8007DB68.u.flags & 0x7F00) != 0x200) {
-        func_8021FB8C(0, 0, D_8002C110, D_8002C112, 0x140, 0xF0, D_8007DB68.unk8 + 0x200, D_8007DB68.unk8, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF);
+        queue_sprite(0, 0, gScreenWidth, gScreenHeight, 0x140, 0xF0, D_8007DB68.unk8 + 0x200, D_8007DB68.unk8, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF);
     }
     D_8007DB68.u.b.cmd = 0;
     if (func_8022DEA0() == 0) {

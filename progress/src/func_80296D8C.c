@@ -26,7 +26,7 @@ extern s32 D_80074CF8[];
 extern s32 D_80075F50;
 extern s32 D_8007BADC;
 extern Obj96D8C *D_8007BAF4;
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 
 void func_80296D8C(void) {
     Obj96D8C *obj;
@@ -55,8 +55,8 @@ void func_80296D8C(void) {
                     }
                 }
             }
-            if (found == 1 && D_8007DB78[0x23] == 0) {
-                if (D_8007DB78[0x20] == 1) {
+            if (found == 1 && gEffectState[0x23] == 0) {
+                if (gEffectState[0x20] == 1) {
                     if (obj->type == &D_80036C00 || obj->type == &D_80036C08 || obj->type == &D_80036C20 ||
                         obj->type == &D_80036C10 || obj->type == &D_80036D50 || obj->type == &D_80036D48 ||
                         obj->type == &D_80036D58) {

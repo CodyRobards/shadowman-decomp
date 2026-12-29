@@ -3,11 +3,11 @@ extern u8 D_80030C60[];
 extern Rec62CA0 D_80030D38[];
 extern u8 D_80074E68[], D_80074F70[], D_80075078[], D_800751C8[], gMode0Camera[], D_800753E8[];
 extern s32 D_800753E4;
-extern u16 D_8002C110, D_8002C112;
+extern u16 gScreenWidth, gScreenHeight;
 extern f32 D_8002C0F4;
 void func_80263C5C(void *);
 void func_80233E50(void *, f32, f32, f32, f32, f32, f32);
-#define DRAW(p) func_80233E50(p, zero, zero, D_8002C110, D_8002C112, D_8002C0F4, k)
+#define DRAW(p) func_80233E50(p, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4, k)
 
 void func_80262CA0(void) {
     f32 zero;
@@ -16,7 +16,7 @@ void func_80262CA0(void) {
 
     func_80263C5C(D_80030C60);
     zero = 0.0f;
-    func_80233E50(D_80074F70, zero, zero, D_8002C110, D_8002C112, D_8002C0F4,
+    func_80233E50(D_80074F70, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4,
                  k = *(const f32 *)0x20DD30);
     DRAW(gMode0Camera);
     DRAW(D_800751C8);

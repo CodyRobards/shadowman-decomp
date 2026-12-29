@@ -1,12 +1,12 @@
 typedef struct { char pad[4]; void *f4; } Ent0;
 void *func_80109918();
 void func_8026B618();
-s32 func_8023DF7C();
+s32 start_motion();
 extern Ent0 D_80075500;
 extern s32 gInputHeld;
 extern char D_8007558C[];
 extern char gCamera[];
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern s16 D_00216C56;
 
 void func_802CF2FC(void) {
@@ -15,7 +15,7 @@ void func_802CF2FC(void) {
     }
     func_8026B618(1, 1);
     if (!(gInputHeld & 0x200)) {
-        func_8023DF7C(gCamera, D_80075518, 0x107, 0xA, 0x78, 1);
+        start_motion(gCamera, gCameraMotion, 0x107, 0xA, 0x78, 1);
         func_8026B618(1, 0);
     }
 }

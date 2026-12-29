@@ -1,19 +1,19 @@
 typedef struct { char pad[0x1C]; u16 flags; } S1;
 typedef struct { char pad[0x18]; s32 v; } S2;
-extern S1 D_80075518;
+extern S1 gCameraMotion;
 extern S2 gCamera;
-s32 func_8023DF7C();
+s32 start_motion();
 extern s32 gInputHeld;
 extern f32 D_80045440;
 
 void func_802C3D10(void) {
-    if ((D_80045440 == *(f32 *)0x21840C) && (D_80075518.flags & 2)) {
+    if ((D_80045440 == *(f32 *)0x21840C) && (gCameraMotion.flags & 2)) {
         if (gInputHeld & 1) {
             gCamera.v = 0;
-            func_8023DF7C(&gCamera, &D_80075518, 4, 0xA, 0x4B, 2);
+            start_motion(&gCamera, &gCameraMotion, 4, 0xA, 0x4B, 2);
         } else {
             gCamera.v = 0;
-            func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x46, 2);
+            start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0x46, 2);
         }
     }
 }

@@ -14,7 +14,7 @@ extern s32 D_800590C0;
 s32 func_80236450(void *, s32);
 void func_80103B98(s32);
 void func_8022953C(void *);
-void func_8021FB8C(s16, s16, s16, s16, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
+void queue_sprite(s16, s16, s16, s16, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
 void func_802DAF40(Obj *obj) {
     u8 alpha;
@@ -34,7 +34,7 @@ void func_802DAF40(Obj *obj) {
             }
             alpha = 0xFF;
         }
-        func_8021FB8C(D_2D70B0[D_80046391].x, D_2D70B0[D_80046391].y,
+        queue_sprite(D_2D70B0[D_80046391].x, D_2D70B0[D_80046391].y,
                       D_2D70B0[D_80046391].w * screenScaleX, D_2D70B0[D_80046391].h * screenScaleY,
                       D_2D70B0[D_80046391].w, D_2D70B0[D_80046391].h, D_80046394, 0, 0, 2, 0xFF, 0xFF, 0xFF, alpha);
         if (D_80046392 >= 240.0f) {

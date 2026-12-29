@@ -14,12 +14,12 @@ s32 randomNext();
 f32 randomScaled(f32);
 M2C_UNK func_8023E724(M2C_UNK *, s32, s32, void *);
 M2C_UNK spawnEffect(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-extern M2C_UNK D_80075518;
+extern M2C_UNK gCameraMotion;
 extern M2C_UNK D_8007DB88;
 void func_802A364C(void *arg0) {
     f32 __repair_fzero = 0.0f;
     f32 sp30[3]; f32 temp_fs0; f32 temp_fv0;
-    func_8023E724(&D_80075518, M2C_FIELD(arg0,s32 *,0x6C), arg0+0xC,arg0);
+    func_8023E724(&gCameraMotion, M2C_FIELD(arg0,s32 *,0x6C), arg0+0xC,arg0);
     sp30[2]=__repair_fzero; sp30[0]=__repair_fzero;
     sp30[1]=randomScaled(*(f32 *)0x2160D0)+*(f32 *)0x2160D4;
     temp_fs0=randomScaled(*(f32 *)0x2160D8)+*(f32 *)0x2160DC;

@@ -4,9 +4,9 @@ extern f32 D_8003A5E8;
 extern s32 D_800458F0;
 extern s32 D_8006A4F8;
 extern s32 D_8006A504;
-extern s16 D_80075518[];
+extern s16 gCameraMotion[];
 extern char gCamera[];
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 #define K0 (*(f32 *)0x2183AC)
 #define K1 (*(f32 *)0x2183B0)
 #define K2 (*(f32 *)0x2183B4)
@@ -16,10 +16,10 @@ void func_802C2FE4(void) {
     f32 f;
     if (!(gInputHeld & 1)) {
         D_8003A5E8 = K0;
-        if (D_80075518[2] == 8) {
-            func_8023DF7C(gCamera, D_80075518, 0, 10, 0x46, 2);
+        if (gCameraMotion[2] == 8) {
+            start_motion(gCamera, gCameraMotion, 0, 10, 0x46, 2);
         } else {
-            func_8023DF7C(gCamera, D_80075518, 5, 10, 0, 2);
+            start_motion(gCamera, gCameraMotion, 5, 10, 0, 2);
         }
     } else {
         f = gStickYPos + K1;

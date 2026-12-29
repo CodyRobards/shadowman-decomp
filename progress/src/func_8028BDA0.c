@@ -24,7 +24,7 @@ s32 traceLineOfSight(VecBDA0 *, VecBDA0 *, f32, s32);
 extern InfoBDA0 gWeaponInfo[];
 extern s32 gTraceActive;
 extern ObjBDA0 *gBody;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern StateBDA0 *gActor;
 extern VecBDA0 D_8007B220;
 
@@ -45,7 +45,7 @@ void func_8028BDA0(void) {
         gTraceActive = 1;
         traceLineOfSight(&start, &end, radius, 3);
         gTraceActive = 0;
-        if (D_8006A588 == 1 || (gActor->flags & 8)) {
+        if (gTraceResult == 1 || (gActor->flags & 8)) {
             gBody->pos = D_8007B220;
         }
     }

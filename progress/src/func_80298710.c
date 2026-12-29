@@ -1,6 +1,6 @@
 s32 randomNext(void);
 f32 randomScaled(f32 a);
-void *func_80296BC0(s32 a, s32 b, void *c);
+void *spawn_particle(s32 a, s32 b, void *c);
 extern char D_80036CD8[];
 
 void *func_80298710(s32 arg0, s32 arg1) {
@@ -12,7 +12,7 @@ void *func_80298710(s32 arg0, s32 arg1) {
     f32 c1;
     f32 c2;
 
-    p = func_80296BC0(arg0, arg1, D_80036CD8);
+    p = spawn_particle(arg0, arg1, D_80036CD8);
     if (p != NULL) {
         angle = randomNext();
         c0 = *(f32 *)0x2159B8;

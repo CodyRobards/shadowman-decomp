@@ -1,8 +1,8 @@
-extern s32 D_8007DB78;
+extern s32 gEffectState;
 void func_802920F0(void);
 
 void func_8022E66C(void) {
-    s8 *p = (s8 *)&D_8007DB78;
+    s8 *p = (s8 *)&gEffectState;
     f32 f = *(f32 *)0x202138;
     p[2] = 0;
     p[3] = 0;

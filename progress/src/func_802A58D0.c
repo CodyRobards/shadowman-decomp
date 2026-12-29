@@ -4,14 +4,14 @@ f32 randomScaled(f32);
 s32 func_8023E724(s32 *, s32, s32 *, void *);
 s32 spawnEffect(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 D_80036B1C;
-extern s32 D_80075518;
+extern s32 gCameraMotion;
 extern s32 D_8007DB88;
 void func_802A58D0(void *arg0)
 {
   f32 sp30[3];
   f32 temp_fs0;
   f32 temp_fv0;
-  func_8023E724(&D_80075518, *((s32 *) (((char *) arg0) + 0x6C)), &D_80036B1C, arg0);
+  func_8023E724(&gCameraMotion, *((s32 *) (((char *) arg0) + 0x6C)), &D_80036B1C, arg0);
   if ((*((s8 *) (((char *) arg0) + 0x73))) == 0)
   {
     u8 *p = arg0;

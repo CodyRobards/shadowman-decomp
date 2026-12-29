@@ -18,7 +18,7 @@ typedef struct {
 
 s32 func_80268E6C(s32, s32);
 extern Slot802A7C3C gActorSlots[];
-extern Data802A7C3C D_8007DB78;
+extern Data802A7C3C gEffectState;
 
 s32 effect_hit_suppressed(void)
 {
@@ -31,9 +31,9 @@ s32 effect_hit_suppressed(void)
     } else {
         return 0;
     }
-    if (D_8007DB78.flags[i] == 1) {
+    if (gEffectState.flags[i] == 1) {
         if (func_80268E6C(5, -0x64) != 0) {
-            D_8007DB78.timers[i].unk_00 = *(f32 *)0x216308;
+            gEffectState.timers[i].unk_00 = *(f32 *)0x216308;
             return 1;
         }
     }

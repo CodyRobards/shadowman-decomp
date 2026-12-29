@@ -5,7 +5,7 @@ typedef struct { V24A p0; u8 pC[0xC]; V24A v18; V24A v24; u8 p30[4]; u8 v34[0x24
 typedef struct { u8 p0[8]; O24A *obj; } A24A;
 extern s32 D_80074BF4, gLevelId, D_80052768, D_8002DC58;
 extern f32 D_8002DC50[];
-f32 func_80113BE0(f32);
+f32 math_sin(f32);
 f64 func_8011BDB0(f64);
 void func_8023B630(void *, void *, void *);
 void func_8023B714(void *, void *, void *);
@@ -28,10 +28,10 @@ void func_8024A1C0(A24A *arg0) {
         }
         if (gLevelId != 0xE) {
             if (o->kind != 0x14) {
-                o->v18.x = d->pos.x + func_80113BE0((f32)((D_80052768 + o->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E00) * D_8002DC50[1];
+                o->v18.x = d->pos.x + math_sin((f32)((D_80052768 + o->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E00) * D_8002DC50[1];
                 func_8023B630(&o->v18, o->v34, &o->v24);
             } else {
-                o->v18.z = d->pos.z + func_80113BE0((f32)((D_80052768 + o->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E04) * D_8002DC50[1];
+                o->v18.z = d->pos.z + math_sin((f32)((D_80052768 + o->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E04) * D_8002DC50[1];
                 func_8023B714(&o->v18, o->v34, &o->v24);
             }
         } else {

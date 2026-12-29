@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80296BC0();
+void *spawn_particle();
 extern char D_80036D30[];
 
 /* Warning: Gap in callee-saved word stack region.
@@ -26,7 +26,7 @@ void *func_8029B9F8(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4_in, s32 arg
   arg4 = arg4_in;
   arg4_in = 0;
 
-    temp_v0 = func_80296BC0(arg0, arg1, D_80036D30);
+    temp_v0 = spawn_particle(arg0, arg1, D_80036D30);
     if (temp_v0 != NULL) {
         (*(s32 *)((s8 *)temp_v0 + 0x6C)) = 7;
         (*(f32 *)((s8 *)temp_v0 + 0x5C)) = arg2;

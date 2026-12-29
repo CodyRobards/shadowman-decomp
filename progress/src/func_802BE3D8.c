@@ -27,7 +27,7 @@ M2C_UNK func_8023AFD0(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023B094(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8023DD00(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8023E2AC(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8023E7C4(M2C_UNK *, f32 *);            /* extern */
 M2C_UNK func_80246720(M2C_UNK *, M2C_UNK *);        /* extern */
@@ -118,7 +118,7 @@ typedef struct {
     u8 pad30[0x14];
     FrameDamping *damping;
 } FrameObject;
-extern FrameObject D_80075518;
+extern FrameObject gCameraMotion;
 extern f32 fabsf(f32);
 extern u16 D_80075534;
 extern s32 D_80075558;
@@ -489,10 +489,10 @@ block_19:
                     }
                 }
                 func_802C8DBC();
-                if (D_80075518.active != 0) {
+                if (gCameraMotion.active != 0) {
                     for (var_s1 = 0; var_s1 < 0xF; var_s1++) {
                         if ((((Rec_func_802BE3D8_var_s0_2 *)&gContacts)[var_s1].m0 != 0) && (((Rec_func_802BE3D8_var_s0_2 *)&gContacts)[var_s1].m16 != 0)) {
-                            func_8023DF7C((M2C_UNK *)&gCamera, (M2C_UNK *)&D_80075518, 0x58, 0xA, 0x28, 2);
+                            start_motion((M2C_UNK *)&gCamera, (M2C_UNK *)&gCameraMotion, 0x58, 0xA, 0x28, 2);
                         }
                     }
                 }
@@ -523,37 +523,37 @@ block_19:
             }
             gInputHeld = temp_s6;
             gInputPressed = temp_s7;
-            func_80246720((M2C_UNK *)&D_80075518, (M2C_UNK *)&gCamera);
+            func_80246720((M2C_UNK *)&gCameraMotion, (M2C_UNK *)&gCamera);
             var_v1 = 0;
             if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
                 temp_f3_2 = *(f32 *)0x218198;
                 temp_f2 = *(f32 *)0x21819C;
                 do {
-                    if (D_80075518.type != 4) {
-                        temp_f17_5 = D_80075518.damping->f108;
-                        D_80075518.damping->f108 = (f32) (temp_f17_5 + (-temp_f17_5 * temp_f3_2));
-                        if (fabsf(D_80075518.damping->f108) < temp_f2) {
-                            D_80075518.damping->f108 = 0.0f;
+                    if (gCameraMotion.type != 4) {
+                        temp_f17_5 = gCameraMotion.damping->f108;
+                        gCameraMotion.damping->f108 = (f32) (temp_f17_5 + (-temp_f17_5 * temp_f3_2));
+                        if (fabsf(gCameraMotion.damping->f108) < temp_f2) {
+                            gCameraMotion.damping->f108 = 0.0f;
                         }
-                        temp_f17_6 = D_80075518.damping->f1C;
-                        D_80075518.damping->f1C = (f32) (temp_f17_6 + (-temp_f17_6 * temp_f3_2));
-                        if (fabsf(D_80075518.damping->f1C) < temp_f2) {
-                            D_80075518.damping->f1C = 0.0f;
+                        temp_f17_6 = gCameraMotion.damping->f1C;
+                        gCameraMotion.damping->f1C = (f32) (temp_f17_6 + (-temp_f17_6 * temp_f3_2));
+                        if (fabsf(gCameraMotion.damping->f1C) < temp_f2) {
+                            gCameraMotion.damping->f1C = 0.0f;
                         }
-                        temp_f17_7 = D_80075518.damping->fA8;
-                        D_80075518.damping->fA8 = (f32) (temp_f17_7 + (-temp_f17_7 * temp_f3_2));
-                        if (fabsf(D_80075518.damping->fA8) < temp_f2) {
-                            D_80075518.damping->fA8 = 0.0f;
+                        temp_f17_7 = gCameraMotion.damping->fA8;
+                        gCameraMotion.damping->fA8 = (f32) (temp_f17_7 + (-temp_f17_7 * temp_f3_2));
+                        if (fabsf(gCameraMotion.damping->fA8) < temp_f2) {
+                            gCameraMotion.damping->fA8 = 0.0f;
                         }
-                        temp_f17_8 = D_80075518.damping->f78;
-                        D_80075518.damping->f78 = (f32) (temp_f17_8 + (-temp_f17_8 * temp_f3_2));
-                        if (fabsf(D_80075518.damping->f78) < temp_f2) {
-                            D_80075518.damping->f78 = 0.0f;
+                        temp_f17_8 = gCameraMotion.damping->f78;
+                        gCameraMotion.damping->f78 = (f32) (temp_f17_8 + (-temp_f17_8 * temp_f3_2));
+                        if (fabsf(gCameraMotion.damping->f78) < temp_f2) {
+                            gCameraMotion.damping->f78 = 0.0f;
                         }
-                        temp_f17_9 = D_80075518.damping->f48;
-                        D_80075518.damping->f48 = (f32) (temp_f17_9 + (-temp_f17_9 * temp_f3_2));
-                        if (fabsf(D_80075518.damping->f48) < temp_f2) {
-                            D_80075518.damping->f48 = 0.0f;
+                        temp_f17_9 = gCameraMotion.damping->f48;
+                        gCameraMotion.damping->f48 = (f32) (temp_f17_9 + (-temp_f17_9 * temp_f3_2));
+                        if (fabsf(gCameraMotion.damping->f48) < temp_f2) {
+                            gCameraMotion.damping->f48 = 0.0f;
                         }
                     }
                     var_v1 += 1;
@@ -633,7 +633,7 @@ block_19:
                     }
                 }
             }
-            func_8023CEE0((M2C_UNK *)&gCamera, (M2C_UNK *)&D_80075518);
+            func_8023CEE0((M2C_UNK *)&gCamera, (M2C_UNK *)&gCameraMotion);
             if (gAltViewActive != 0) {
                 func_802A2A78();
             }
@@ -649,7 +649,7 @@ block_19:
             var_s0_3 = var_s1_2;
             func_802397D0((f32 *)var_s0_3);
             temp_s2 = (f32 *)(var_s0_3 - 0x34);
-            func_8023E7C4((M2C_UNK *)&D_80075518, temp_s2);
+            func_8023E7C4((M2C_UNK *)&gCameraMotion, temp_s2);
             temp_v0_5 = (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m64);
             temp_f2_6 = (f32) (((Rec_func_802BE3D8_temp_v0_5 *) temp_v0_5)->mC);
             temp_v0_6 = temp_v0_5 + 0xC;
@@ -660,9 +660,9 @@ block_19:
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m8) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0x18)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x1C)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x20)) + M2C_FIELD(var_s0_3, f32 *, 0x2C));
             func_802BD554();
             if ((gAltViewActive == 0) && (gView != &D_80075078)) {
-                if (D_80075518.type != 0xB0) {
+                if (gCameraMotion.type != 0xB0) {
                     if (!(D_80075F50 & 8)) {
-                        func_8023E2AC(temp_s2, (M2C_UNK *)&D_80075518);
+                        func_8023E2AC(temp_s2, (M2C_UNK *)&gCameraMotion);
                     }
                 }
                 if (D_80045440 > 0.0f) {

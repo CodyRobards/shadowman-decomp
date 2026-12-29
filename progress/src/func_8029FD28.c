@@ -23,9 +23,9 @@ typedef struct {
 } State8029FD28;
 
 void func_80230A3C(u16);
-Obj8029FD28 *func_80296BC0(void *, s32, void *);
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+Obj8029FD28 *spawn_particle(void *, s32, void *);
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 extern State8029FD28 D_8002C2A0;
 extern u8 D_80036B1C[];
 extern u8 D_80036D40[];
@@ -34,12 +34,12 @@ Obj8029FD28 *func_8029FD28(void)
 {
     Obj8029FD28 *obj;
 
-    obj = func_80296BC0(D_80036B1C, 0, D_80036D40);
+    obj = spawn_particle(D_80036B1C, 0, D_80036D40);
     func_80230A3C(D_8002C2A0.unk_1A2);
     D_8002C2A0.unk_1A2 = 0x3F;
     if (obj != NULL) {
-        obj->pos.x = D_8002C110 >> 1;
-        obj->pos.y = D_8002C112 >> 1;
+        obj->pos.x = gScreenWidth >> 1;
+        obj->pos.y = gScreenHeight >> 1;
         obj->pos.z = *(f32 *)0x215E34;
         obj->prev = obj->pos;
         {

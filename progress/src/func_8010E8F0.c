@@ -2,7 +2,7 @@ extern s32 func_80241504(s32, s32, f32, void *, f32);
 extern void add_camera_shake(f32, s32, s32, s32);
 extern char gWeaponInfo[];
 extern s32 gBody;
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern char D_8007558C[];
 extern u8 *gActor;
 s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
@@ -22,7 +22,7 @@ s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
   }
   if (func_80241504(arg0, arg1, a2, D_8007558C, thr) != 0)
   {
-    base = D_80075518;
+    base = gCameraMotion;
     n = *((s16 *) (base + 0x3E));
     p = *((u8 **) (base + 0x40));
     if ((n--) != 0)

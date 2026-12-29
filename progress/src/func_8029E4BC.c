@@ -1,5 +1,5 @@
 f32 randomOffset(f32);
-void *func_80296BC0(s32, s32, void *);
+void *spawn_particle(s32, s32, void *);
 void *func_80103878(s32, s32, s32);
 void *func_80299248(f32 *);
 extern s32 D_80036CC0;
@@ -39,7 +39,7 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
     f32 offset;
     f32 zero;
 
-    obj = func_80296BC0(arg0, 0, &D_80036CC0);
+    obj = spawn_particle(arg0, 0, &D_80036CC0);
     if (obj != NULL) {
         scale = *(f32 *)0x215D60;
         height = *(f32 *)0x215D64;

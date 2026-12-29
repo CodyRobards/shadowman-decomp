@@ -18,8 +18,8 @@ s32 func_8026E2F4(s32);
 extern Blk5 D_201424;
 extern u8 D_109620[];
 extern u8 D_228904[];
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 extern u16 *D_8002C114[];
 extern u16 *menuAssetBase;
 extern s8 D_8002C1BC;
@@ -53,7 +53,7 @@ void func_80228A8C(void) {
     func_8022B090();
     dst = menuAssetBase;
     src = D_8002C114[(D_8002C240 + 1) % 2];
-    for (i = 0; i < D_8002C110 * D_8002C112; i++) {
+    for (i = 0; i < gScreenWidth * gScreenHeight; i++) {
         *dst++ = *src++ | 1;
     }
     D_8002C1BC = 1;

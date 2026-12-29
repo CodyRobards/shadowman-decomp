@@ -6,7 +6,7 @@ extern Vec3_706C D_80036B84;
 extern Vec3_706C D_80036B90;
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
-extern Obj_706C D_80075518;
+extern Obj_706C gCameraMotion;
 
 static inline void xform_706C(Obj_706C *obj, s32 idx, Vec3_706C *v, Vec3_706C *out) {
     Mtx_706C *m = (Mtx_706C *)(idx * sizeof(Mtx_706C) + (u32)obj->mtx);
@@ -33,6 +33,6 @@ void func_8029706C(s32 which, Vec3_706C *out) {
         v = &D_80036B84;
         idx = D_80072BC8;
     }
-    xform_706C(&D_80075518, idx, v, out);
+    xform_706C(&gCameraMotion, idx, v, out);
 }
 

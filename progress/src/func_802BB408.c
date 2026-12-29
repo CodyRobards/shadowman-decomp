@@ -86,7 +86,7 @@ s32 func_80234CE8(Vec3_802BB408 *, f32);
 s32 func_8023641C(Vec3_802BB408 *, f32);
 void transform_vec3(f32 *, f32 *, void *);
 
-extern S_802BB408_75518 D_80075518;
+extern S_802BB408_75518 gCameraMotion;
 extern S_802BB408_44EB0 gContacts;
 extern s32 D_80044F60;
 extern S_802BB408_453D8 D_800453D8;
@@ -116,14 +116,14 @@ void func_802BB408(void)
     u16 temp_a1;
     void *temp_v0_2;
 
-    temp_a1 = *(u16 *)((D_80075518.unk04 * 0x38) + D_80075518.unk30 + 0x34);
+    temp_a1 = *(u16 *)((gCameraMotion.unk04 * 0x38) + gCameraMotion.unk30 + 0x34);
     gContacts.unk00 = temp_a1 & 1;
     gContacts.unk58 = temp_a1 & 2;
     gContacts.unkB0 = temp_a1 & 4;
-    if ((D_80075518.unk22 == 0x40) || (D_80075518.unk22 == 0x4A) || (D_80075518.unk22 == 0x49)) {
+    if ((gCameraMotion.unk22 == 0x40) || (gCameraMotion.unk22 == 0x4A) || (gCameraMotion.unk22 == 0x49)) {
         D_80044F60 = 0;
     }
-    p = &D_80075518;
+    p = &gCameraMotion;
     if ((u32)((u16)p->unk22 - 0x17) < 3U) {
         D_80044F60 = 0;
     }

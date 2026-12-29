@@ -62,19 +62,19 @@ extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C0
 extern s32 gLevelId, gAltViewActive;
 typedef struct { u8 pad00[8]; Instance *m8; } Node;
 extern Node *D_80075510;
-extern Anim D_80075518;
+extern Anim gCameraMotion;
 extern void *D_80075560;
 extern Instance gCamera;
 extern s32 D_800755F8;
 extern Block75F58 D_80075F58;
 extern u8 D_8007BD98;
 extern Vec D_8007BDA8, D_8007BDB8;
-extern IVec gAimTargets, D_8007BE68, D_8007BEB8;
+extern IVec gAimTargets, gExternalMotion, D_8007BEB8;
 extern s32 D_8007BDF4;
 extern u8 D_8007BDF8;
 extern s32 D_8007BE2C, D_8007BE7C;
 extern struct { s32 x, y; } D_8007BE98;
-extern Save D_8007DB78;
+extern Save gEffectState;
 extern u8 D_8007DB79, gGameMode, D_8007DC05;
 
 void *func_801043F8(s32, s32, s32);
@@ -82,7 +82,7 @@ s32 func_8021DD0C(void *, s16);
 void func_8023B094(Instance *);
 void func_8023CEE0(Instance *, Anim *);
 void func_8023DCBC(void *);
-void func_8023DF7C(Instance *, Anim *, s32, s32, s32, s32);
+void start_motion(Instance *, Anim *, s32, s32, s32, s32);
 void func_8023EC64(Model *, Anim *);
 u8 func_8025FEA0(s32);
 void func_80267600(void);
@@ -110,17 +110,17 @@ void func_802BFE08(void)
     if (gLevels[gLevelId].kind == 0) D_8004563C = 1;
     else D_8004563C = 0;
     D_80045930.m8 = &gCamera;
-    D_80045930.mC = &D_80075518;
+    D_80045930.mC = &gCameraMotion;
     D_80045930.m1C = &gCamera;
-    D_80045930.m20 = &D_80075518;
+    D_80045930.m20 = &gCameraMotion;
     func_8023DCBC(D_800374B4);
     gAltViewActive = 0;
-    gCamera.anim = &D_80075518;
-    D_80075518.m30 = D_8003A4F4;
-    D_80075518.m34 = D_800374B4;
-    D_80075518.m0 = D_80075518.m2 = D_80075518.m4 = -1;
-    D_80075518.m1E = D_80075518.m20 = D_80075518.m22 = -1;
-    func_8023DF7C(&gCamera, &D_80075518, 1, 0xA, 0, 2);
+    gCamera.anim = &gCameraMotion;
+    gCameraMotion.m30 = D_8003A4F4;
+    gCameraMotion.m34 = D_800374B4;
+    gCameraMotion.m0 = gCameraMotion.m2 = gCameraMotion.m4 = -1;
+    gCameraMotion.m1E = gCameraMotion.m20 = gCameraMotion.m22 = -1;
+    start_motion(&gCamera, &gCameraMotion, 1, 0xA, 0, 2);
     D_800755F8 = 0;
     if (gLevels[gLevelId].kind == 0) {
         D_8007BDF8 = 0;
@@ -152,9 +152,9 @@ void func_802BFE08(void)
     gCamera.m80 = func_8021DD0C(D_8004AE48, index);
     func_802BFC3C();
     if (gLevels[gLevelId].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
-    D_80075518.count = *D_80075518.m48;
-    D_80075518.m40 = func_801043F8(D_80075518.count * 0x40, 2, 0);
-    D_80075518.m44 = func_801043F8(D_80075518.count * 0x30, 2, 0);
+    gCameraMotion.count = *gCameraMotion.m48;
+    gCameraMotion.m40 = func_801043F8(gCameraMotion.count * 0x40, 2, 0);
+    gCameraMotion.m44 = func_801043F8(gCameraMotion.count * 0x30, 2, 0);
     D_80072BE4 = 3;
     D_80072BE0 = 2;
     D_80072BDC = 1;
@@ -177,21 +177,21 @@ void func_802BFE08(void)
     D_80072C04 = 0xF;
     D_80072BD0 = 0x10;
     D_80072BC0 = 0x11;
-    func_8023EC64(gCamera.model, &D_80075518);
+    func_8023EC64(gCamera.model, &gCameraMotion);
     gCamera.m7E |= 0xC;
     func_8023B094(&gCamera);
-    D_80075518.m0 = -1;
-    D_80075518.m2 = -1;
-    func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0, 2);
-    func_8023CEE0(&gCamera, &D_80075518);
+    gCameraMotion.m0 = -1;
+    gCameraMotion.m2 = -1;
+    start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0, 2);
+    func_8023CEE0(&gCamera, &gCameraMotion);
     func_802D0B28(D_8005EA14, gCamera.room, 1);
     func_802BDFA8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     func_802BE0A8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
-    if (D_8007DB78.m23 == 0) {
+    if (gEffectState.m23 == 0) {
         func_80267600();
         func_802CC1F0();
     }
-    if (gLevelId == 0x14 || D_8007DB78.m8D == 0) {
+    if (gLevelId == 0x14 || gEffectState.m8D == 0) {
         D_80075F58.m4 = -1;
         D_80075F58.m6 = -1;
         D_80075F58.m8 = -1;
@@ -227,9 +227,9 @@ void func_802BFE08(void)
     }
     if (D_80045440 != -1.0f) D_80044E8C = 1;
     else D_80044E8C = 0;
-    D_8007BE68.x = 0;
-    D_8007BE68.y = 0;
-    D_8007BE68.z = 0;
+    gExternalMotion.x = 0;
+    gExternalMotion.y = 0;
+    gExternalMotion.z = 0;
     D_8007BEB8.x = 0;
     D_8007BEB8.y = 0;
     D_8007BEB8.z = 0;

@@ -19,13 +19,13 @@ typedef struct { u8 pad[0x78]; s32 x78; u8 pad7C[0x10]; Mdl *x8C; Idx *x90; } Pl
 
 void func_80265348(void);
 void func_802CC680(void);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802C3934(f32);
-void func_802BAAF8(V3 *, V3 *, f32);
+void trace_line_mode1(V3 *, V3 *, f32);
 f32 fabsf(f32);
 extern s16 D_80044EC6;
 extern Obj gCamera;
-extern Cam D_80075518;
+extern Cam gCameraMotion;
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern Flags gActorSlots;
@@ -33,9 +33,9 @@ extern s32 D_8002DBD8;
 extern f32 D_8003ACE8;
 extern f32 D_8005E6E8;
 extern Player D_8006A510;
-extern Mdl *D_80061A10;
+extern Mdl *gActiveModel;
 extern s32 D_80030E40;
-extern s32 D_800458B0;
+extern s32 gGroundContactState;
 extern s32 D_80044E90;
 
 static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
@@ -56,7 +56,7 @@ void func_802CCD90(void) {
     gCamera.x18 = 0;
     if (D_80044EC6 == 0) func_80265348();
     func_802CC680();
-    if (!(gInputHeld & 1)) func_8023DF7C(&gCamera, &D_80075518, 0x23, 0xA, 0x8C, 2);
+    if (!(gInputHeld & 1)) start_motion(&gCamera, &gCameraMotion, 0x23, 0xA, 0x8C, 2);
     if (gActorSlots.x8 != 0) {
         if (gActorSlots.x18 != 0) {
             func_802C3934(K(0x218774));
@@ -101,30 +101,30 @@ void func_802CCD90(void) {
     v.y = w.y = D_8005E6E8 + K(0x2187AC);
     w.x += v.x;
     w.z += v.z;
-    func_802BAAF8(&v, &w, rad);
+    trace_line_mode1(&v, &w, rad);
     pl = &D_8006A510;
     if (pl->x78 != 0) {
-        D_80061A10 = pl->x8C;
+        gActiveModel = pl->x8C;
         if (fabsf(((Ent16 *)((u8 *)pl->x8C->x1C + (pl->x90->x8 << 4)))->y) < K(0x2187B0)) {
             w.y += K(0x2187B4);
             v.y += K(0x2187B4);
-            func_802BAAF8(&v, &w, rad);
+            trace_line_mode1(&v, &w, rad);
             if (pl->x78 == 0) {
-                u8 *camera = D_80075518.x30;
+                u8 *camera = gCameraMotion.x30;
                 f32 distance = K(0x2187B8);
                 D_80030E40 = 0;
                 gCamera.xC = zero;
                 gCamera.x10 = zero;
                 gCamera.x14 = zero;
                 *(f32 *)(camera + 0x410) = zero;
-                *(f32 *)(D_80075518.x30 + 0x3D8) = distance;
-                func_8023DF7C(&gCamera, &D_80075518, 0x11, 0xA, 0, 2);
-                D_800458B0 = 0;
+                *(f32 *)(gCameraMotion.x30 + 0x3D8) = distance;
+                start_motion(&gCamera, &gCameraMotion, 0x11, 0xA, 0, 2);
+                gGroundContactState = 0;
                 D_80044E90 = 0;
                 gCamera.x10 *= K(0x2187BC);
             }
         }
     }
-    if (gInputPressed & 0x80) func_8023DF7C(&gCamera, &D_80075518, 0x28, 0xA, 0, 2);
+    if (gInputPressed & 0x80) start_motion(&gCamera, &gCameraMotion, 0x28, 0xA, 0, 2);
 }
 

@@ -23,8 +23,8 @@ s32 acquireObject(s32);
 extern Texture *loadedObject;
 extern Vec3f D_80036B1C;
 extern Texture D_80036B9C;
-extern u8 D_80075518[];
-extern GameState D_8007DB78;
+extern u8 gCameraMotion[];
+extern GameState gEffectState;
 
 void func_802A2E54(Spark *arg0) {
     Vec3f pos;
@@ -45,20 +45,20 @@ void func_802A2E54(Spark *arg0) {
     f32 life;
     f32 alphaStep;
 
-    func_8023E724(D_80075518, arg0->bone, &D_80036B1C, &pos);
-    arg0->vel.x += (pos.x - arg0->pos.x) * 0.012f * D_8007DB78.dt;
-    arg0->vel.y += (pos.y - arg0->pos.y) * 0.012f * D_8007DB78.dt;
-    arg0->vel.z += (pos.z - arg0->pos.z) * 0.012f * D_8007DB78.dt;
-    arg0->pos.x += arg0->vel.x * D_8007DB78.dt;
-    arg0->pos.y += arg0->vel.y * D_8007DB78.dt;
-    arg0->pos.z += arg0->vel.z * D_8007DB78.dt;
-    arg0->life -= D_8007DB78.dt;
+    func_8023E724(gCameraMotion, arg0->bone, &D_80036B1C, &pos);
+    arg0->vel.x += (pos.x - arg0->pos.x) * 0.012f * gEffectState.dt;
+    arg0->vel.y += (pos.y - arg0->pos.y) * 0.012f * gEffectState.dt;
+    arg0->vel.z += (pos.z - arg0->pos.z) * 0.012f * gEffectState.dt;
+    arg0->pos.x += arg0->vel.x * gEffectState.dt;
+    arg0->pos.y += arg0->vel.y * gEffectState.dt;
+    arg0->pos.z += arg0->vel.z * gEffectState.dt;
+    arg0->life -= gEffectState.dt;
     if (arg0->life <= 0.0f) {
         arg0->life = 0.0f;
     }
-    arg0->vel.x *= 0.85f / D_8007DB78.dt;
-    arg0->vel.y *= 0.85f / D_8007DB78.dt;
-    arg0->vel.z *= 0.85f / D_8007DB78.dt;
+    arg0->vel.x *= 0.85f / gEffectState.dt;
+    arg0->vel.y *= 0.85f / gEffectState.dt;
+    arg0->vel.z *= 0.85f / gEffectState.dt;
     tex = (Texture *)acquireObject(0x17);
     loadedObject = tex;
     if (tex != NULL) {

@@ -1,4 +1,4 @@
-extern f32 func_80113BE0(f32);
+extern f32 math_sin(f32);
 extern s32 sendMessage(void *, void *, s32);
 extern u8 D_8002D1B4[];
 extern u8 D_8005901C[];
@@ -19,7 +19,7 @@ void func_8022B274(void *arg0) {
         D_80059738.a = 1;
         D_80059738.f44 = d;
         D_80059738.f48 = d + *(f32 *)0x201E58;
-        D_80059738.b = (s32)(func_80113BE0(D_80059738.f48) * D_80059738.f3c);
+        D_80059738.b = (s32)(math_sin(D_80059738.f48) * D_80059738.f3c);
         sendMessage(D_8005901C, D_8002D1B4, 1);
     }
 }

@@ -1,14 +1,14 @@
 s32 func_80108B30();
 s32 func_80109DB4();
 s32 setMem();
-s32 func_8023DF7C();
+s32 start_motion();
 s32 get_state_value();
 s32 func_802A3588();
 extern s32 gInputHeld;
 extern u8 D_80030E58;
 extern char D_80030EB4[];
 extern s32 gAltViewActive;
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern s16 D_8007552C;
 extern char gCamera[];
 extern u8 D_8007DB81;
@@ -25,7 +25,7 @@ void func_802CE8F4(void) {
         if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {
             func_80109DB4(1);
         }
-        func_8023DF7C(gCamera, D_80075518, 0xF3, 0xA, 0x46, 1);
+        start_motion(gCamera, gCameraMotion, 0xF3, 0xA, 0x46, 1);
     }
 }
 

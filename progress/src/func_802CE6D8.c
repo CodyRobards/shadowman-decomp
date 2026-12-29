@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80109A1C(s32);                         /* extern */
-M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8026B618(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_802A6548(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 gInputHeld;
 extern s32 D_80075508;
-extern M2C_UNK D_80075518;
+extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 extern M2C_UNK D_8007558C;
 extern u8 D_8007DBC0;
@@ -35,7 +35,7 @@ void func_802CE6D8(void) {
             func_802A6548(&D_8007558C, 0x23);
         }
         func_8026B618(0, 0);
-        func_8023DF7C(&gCamera, &D_80075518, 0xEA, 0xA, 0x46, 0);
+        start_motion(&gCamera, &gCameraMotion, 0xEA, 0xA, 0x46, 0);
     }
 }
 

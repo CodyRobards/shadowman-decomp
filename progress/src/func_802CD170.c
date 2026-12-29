@@ -1,7 +1,7 @@
 extern s32 gInputHeld;
 extern s32 gActorSlots[];
 extern f32 D_8003AD20;
-extern s32 D_80075518;
+extern s32 gCameraMotion;
 extern s32 gCamera;
 extern s32 D_80075580;
 extern f32 D_2187C0, D_2187C4, D_2187C8, D_2187CC, D_2187D0, D_2187D4;
@@ -9,7 +9,7 @@ void func_802CC680(void);
 void func_802C3934(f32);
 void func_80265348(void);
 s32 func_802654E8(void);
-void func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
+void start_motion(s32 *, s32 *, s32, s32, s32, s32);
 void func_802CD170(void) {
     f32 f;
     func_802CC680();
@@ -35,7 +35,7 @@ void func_802CD170(void) {
     }
     func_80265348();
     if ((gInputHeld & 2) == 0)
-        func_8023DF7C(&gCamera, &D_80075518, 0x23, 0xA, 0x8C, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x23, 0xA, 0x8C, 2);
     if (func_802654E8() == 0)
-        func_8023DF7C(&gCamera, &D_80075518, 0x31, 0xA, 0x28, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x31, 0xA, 0x28, 2);
 }

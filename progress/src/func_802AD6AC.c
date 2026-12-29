@@ -13,7 +13,7 @@ typedef struct {
     f32 unk14;
 } S_D_8007DB78_func_802AD6AC;
 
-extern S_D_8007DB78_func_802AD6AC D_8007DB78;
+extern S_D_8007DB78_func_802AD6AC gEffectState;
 extern f32 D_8007DB8C;
 
 typedef struct {
@@ -47,11 +47,11 @@ void func_802AD6AC(Rec_func_802AD6AC_arg0 *arg0) {
         }
     }
     if (arg0->m51 != 2) {
-        arg0->m30 -= D_8007DB78.unk14;
+        arg0->m30 -= gEffectState.unk14;
         if (arg0->m30 <= 0.0f) {
             arg0->m30 = 0.0f;
         }
-        arg0->m34 += D_8007DB78.unk14 * *(f32 *)0x216688;
+        arg0->m34 += gEffectState.unk14 * *(f32 *)0x216688;
         if (*(f32 *)0x21668C < arg0->m34) {
             arg0->m34 = 0.0f;
         }

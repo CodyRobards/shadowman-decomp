@@ -49,7 +49,7 @@ extern f32 D_80061960, D_80061964, D_80061968, D_80061970, D_80061974;
 extern s32 D_8006197C;
 extern s32 D_80061980;
 extern u16 D_80061982;
-extern SweepMesh *D_80061A10;
+extern SweepMesh *gActiveModel;
 extern void transformVector(f32, f32, f32, void *, void *);
 extern void func_8023A154(f32, f32, f32, void *, void *);
 extern s32 func_80235FD8(SweepVec *, SweepVec *, s32, s32);
@@ -150,7 +150,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             SweepHit *hit;
             transform = D_8005EA80[D_8006197C].transform;
             hit = D_8005EA80[D_8006197C].hit;
-            D_80061A10 = mesh;
+            gActiveModel = mesh;
             D_8005EA60 = transform;
             if (mesh->flags & 2) {
                 func_8023A154(D_80061960 - transform->origin.x, D_80061964 - transform->origin.y,
@@ -183,7 +183,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             sweep->contactId = D_80061982;
             x = D_80061960 + fx;
             y = D_80061964 + fy;
-            D_8005EA50 = -D_80061A10->planes[hit->plane][1];
+            D_8005EA50 = -gActiveModel->planes[hit->plane][1];
             sweep->planeNormal = D_8005EA50;
             z = D_80061968 + fz;
             func_80235F38(hit);
@@ -212,7 +212,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         vy = my * cosPitch + mz2 * sinPitch;
         vz = mx * -sinYaw + nx2 * cosYaw;
         /*B*/
-        if (D_80061A10->flags & 2) {
+        if (gActiveModel->flags & 2) {
             transformVector(x, y, z, &rotated, D_8005EA60->matrix);
             x = rotated.x + D_8005EA60->origin.x;
             y = rotated.y + D_8005EA60->origin.y;

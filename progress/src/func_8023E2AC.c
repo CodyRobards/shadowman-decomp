@@ -44,7 +44,7 @@ typedef struct {
 
 extern s32 loadedObject;
 extern View8023E2AC *gView;
-extern Model8023E2AC *D_80061A10;
+extern Model8023E2AC *gActiveModel;
 extern u8 gCamera[];
 
 void func_80224240(void *, s32);
@@ -67,7 +67,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
     Child8023E2AC *child;
     u8 *mtx;
 
-    D_80061A10 = arg0->model;
+    gActiveModel = arg0->model;
     info = arg1->info;
     if ((loadedObject = arg0->visible) != 0) {
         func_802397D0(gView->mtx);
@@ -99,9 +99,9 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
                 mask &= 0xFFFD;
             }
             if (arg1->extra != 0) {
-                func_8023EB4C(D_80061A10, arg1);
+                func_8023EB4C(gActiveModel, arg1);
             }
-            if (D_80061A10->flags & 8) {
+            if (gActiveModel->flags & 8) {
                 func_802383C0((u8 *) arg0);
             }
             func_80224240(arg0, (mask >> 1) & 1);

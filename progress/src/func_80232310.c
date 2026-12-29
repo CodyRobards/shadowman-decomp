@@ -12,7 +12,7 @@ extern s32 D_8005E9F0;
 extern void *gView;
 extern s32 D_8005E8F8[];
 extern s32 D_8005EA30[];
-extern void *D_80061A10;
+extern void *gActiveModel;
 void func_80225D28(void);
 void func_80226BCC(void);
 void func_80232414(s32, s32);
@@ -26,13 +26,13 @@ void func_80232310(void *arg0) {
         D_8005E9EC = arg0;
         temp_a0 = ((Arg0 *) arg0)->m64;
         D_8005E9F0 = ((Arg0 *) arg0)->m6C;
-        D_80061A10 = temp_a0;
+        gActiveModel = temp_a0;
         loadedObject = ((Arg0 *) arg0)->m80;
         if (((TA0 *) temp_a0)->m3E == 2) {
             func_80237884();
             func_80237750();
             *(Words3 *)D_8005E9B0 = *(Words3 *)((s8 *)gView + 0x30);
-            D_8005E9BC = ((Rec3 *) D_80061A10)->m1C;
+            D_8005E9BC = ((Rec3 *) gActiveModel)->m1C;
             func_80225D28();
             D_8005E904 = 0;
             *(Words3 *)D_8005E8F8 = *(Words3 *)D_8005EA30;

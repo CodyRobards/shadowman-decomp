@@ -7,8 +7,8 @@ typedef struct {
     u8 r, g, b, alpha;
 } Rec8021F8CC;
 Rec8021F8CC *func_8021F804(void);
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 extern s32 D_800569CC;
 extern f32 D_800569E0[];
 
@@ -23,7 +23,7 @@ void func_8021F8CC(f32 x, f32 y, f32 cx, f32 cy, f32 sx, f32 sy, s16 w, s16 h, s
         ny = (y - cy) * sy + cy;
         nw = w * sx;
         nh = h * sy;
-        if (nw > 0 && nh > 0 && nx < D_8002C110 && nx + nw >= 0 && ny < D_8002C112 && ny + nh >= 0) {
+        if (nw > 0 && nh > 0 && nx < gScreenWidth && nx + nw >= 0 && ny < gScreenHeight && ny + nh >= 0) {
             rec = func_8021F804();
             if (rec != 0) {
                 rec->x = nx;

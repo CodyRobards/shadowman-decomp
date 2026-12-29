@@ -4,7 +4,7 @@ typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; u8 cn[4]; } VtxB808;
 typedef struct { u8 pad0[0x10]; } TexB808;
 typedef struct { u8 pad0[0x3C]; f32 mtx[9]; } CamB808;
 
-f32 func_80113BE0(f32);
+f32 math_sin(f32);
 VtxB808 *alloc_vertices(s32);
 void func_80222C6C(VtxB808 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, TexB808 *);
 void func_80222D10(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
@@ -15,7 +15,7 @@ TexB808 *acquireObject(s32);
 extern TexB808 *loadedObject;
 extern f32 D_8002D330[];
 extern CamB808 *gView;
-extern State D_8007DB78;
+extern State gEffectState;
 extern f32 D_8007E080[4][32];
 extern f32 D_8007E280[4][32];
 extern f32 D_8007E480[4][32];
@@ -55,14 +55,14 @@ void func_802DB808(u8 alpha)
         for (i = 0; i < 32; i++) {
             f32 old = D_8007E080[row][i];
 
-            D_8007E080[row][i] = func_80113BE0(D_8007E280[row][i] * 0.017453294f) * 4.0f;
+            D_8007E080[row][i] = math_sin(D_8007E280[row][i] * 0.017453294f) * 4.0f;
             if (i > 0) {
                 D_8007E080[row][i] += D_8007E080[row][i - 1] * 0.45f;
             }
             if (i < 31) {
                 D_8007E080[row][i] += D_8007E080[row][i + 1] * 0.45f;
             }
-            D_8007E280[row][i] += D_8007E480[row][i] * D_8007DB78.unk14;
+            D_8007E280[row][i] += D_8007E480[row][i] * gEffectState.unk14;
         }
         width = span / n * 1.45f;
         v = 0.0f;

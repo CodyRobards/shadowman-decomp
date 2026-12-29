@@ -1,12 +1,12 @@
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 void *alloc_vertices(s32);
 void func_8022E6D0(void *, s32, s32, void *);
 s32 func_80296698(s32);
 s32 acquireObject(s32);
 extern u8 *loadedObject;
 typedef struct { u8 pad00[0x14]; f32 unk14; } S_D_8007DB78;
-extern S_D_8007DB78 D_8007DB78;
+extern S_D_8007DB78 gEffectState;
 void func_8029842C(void *arg0)
 {
   f32 temp_fs0;
@@ -26,18 +26,18 @@ void func_8029842C(void *arg0)
   u8 var_s2;
   void *temp_a2;
   void *temp_v0_2;
-  *((f32 *) (((s8 *) arg0) + 0x2C)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0x2C))) + ((D_8007DB78.unk14) * (*((f32 *) 0x2159A8))));
-  *((f32 *) (((s8 *) arg0) + 0)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0))) + ((*((f32 *) (((s8 *) arg0) + 0x18))) * (D_8007DB78.unk14)));
-  *((f32 *) (((s8 *) arg0) + 4)) = (f32) ((*((f32 *) (((s8 *) arg0) + 4))) + ((*((f32 *) (((s8 *) arg0) + 0x1C))) * (D_8007DB78.unk14)));
-  *((f32 *) (((s8 *) arg0) + 8)) = (f32) ((*((f32 *) (((s8 *) arg0) + 8))) + ((*((f32 *) (((s8 *) arg0) + 0x20))) * (D_8007DB78.unk14)));
-  temp_fv0 = (*((f32 *) (((s8 *) arg0) + 0x54))) - (D_8007DB78.unk14);
+  *((f32 *) (((s8 *) arg0) + 0x2C)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0x2C))) + ((gEffectState.unk14) * (*((f32 *) 0x2159A8))));
+  *((f32 *) (((s8 *) arg0) + 0)) = (f32) ((*((f32 *) (((s8 *) arg0) + 0))) + ((*((f32 *) (((s8 *) arg0) + 0x18))) * (gEffectState.unk14)));
+  *((f32 *) (((s8 *) arg0) + 4)) = (f32) ((*((f32 *) (((s8 *) arg0) + 4))) + ((*((f32 *) (((s8 *) arg0) + 0x1C))) * (gEffectState.unk14)));
+  *((f32 *) (((s8 *) arg0) + 8)) = (f32) ((*((f32 *) (((s8 *) arg0) + 8))) + ((*((f32 *) (((s8 *) arg0) + 0x20))) * (gEffectState.unk14)));
+  temp_fv0 = (*((f32 *) (((s8 *) arg0) + 0x54))) - (gEffectState.unk14);
   *((f32 *) (((s8 *) arg0) + 0x54)) = temp_fv0;
   if (temp_fv0 <= 0.0f)
   {
     *((f32 *) (((s8 *) arg0) + 0x54)) = 0.0f;
   }
   temp_v1 = func_80296698(*((s32 *) (((s8 *) arg0) + 0x6C))) - 1;
-  temp_fv0f = (*((f32 *) (((s8 *) arg0) + 0x58))) + ((*((f32 *) (((s8 *) arg0) + 0x5C))) * (D_8007DB78.unk14));
+  temp_fv0f = (*((f32 *) (((s8 *) arg0) + 0x58))) + ((*((f32 *) (((s8 *) arg0) + 0x5C))) * (gEffectState.unk14));
   *((f32 *) (((s8 *) arg0) + 0x58)) = temp_fv0f;
   if ((temp_v1 != 0) && (((f32) temp_v1) < temp_fv0f))
   {
@@ -70,10 +70,10 @@ void func_8029842C(void *arg0)
         f32 angle = *((f32 *) (((s8 *) arg0) + 0x2C));
         f32 scale;
         temp_fs0 = *((f32 *) 0x2159B4);
-        sine = func_801132A0(angle * temp_fs0);
+        sine = math_cos(angle * temp_fs0);
         angle = *((f32 *) (((s8 *) arg0) + 0x2C)) * temp_fs0;
         temp_fs0_2 = (*((f32 *) (((s8 *) arg0) + 0x4C))) * sine;
-        temp_fv0_3 = func_80113BE0(angle);
+        temp_fv0_3 = math_sin(angle);
         scale = *((f32 *) (((s8 *) arg0) + 0x4C));
         *((s16 *) (((s8 *) temp_v0_2) + 4)) = 0;
         *((s16 *) (((s8 *) temp_v0_2) + 0x14)) = 0;

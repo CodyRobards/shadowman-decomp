@@ -1,14 +1,14 @@
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 void anglesToMatrix(f32 *arg0, f32 *arg1) {
     f32 x0 = arg0[0];
     f32 k = *(f32 *)0x2024A0;
-    f32 a0 = func_80113BE0(x0 * k);
-    f32 b0 = func_801132A0(arg0[0] * k);
-    f32 a1 = func_80113BE0(arg0[1] * k);
-    f32 b1 = func_801132A0(arg0[1] * k);
-    f32 a2 = func_80113BE0(arg0[2] * k);
-    f32 b2 = func_801132A0(arg0[2] * k);
+    f32 a0 = math_sin(x0 * k);
+    f32 b0 = math_cos(arg0[0] * k);
+    f32 a1 = math_sin(arg0[1] * k);
+    f32 b1 = math_cos(arg0[1] * k);
+    f32 a2 = math_sin(arg0[2] * k);
+    f32 b2 = math_cos(arg0[2] * k);
     f32 n = -b0;
     f32 t1 = n * a2;
     f32 t2 = b0 * b2;

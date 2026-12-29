@@ -15,9 +15,9 @@ typedef struct
 s32 playSound(s32, void *, s32);
 s32 randomNext();
 s32 buildYawMatrix(f32);
-s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
-f32 func_802403D4(Vec3 *, Vec3 *, f32);
-f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
+s32 start_motion(void *, void *, s32, s32, s32, s32);
+f32 trace_line_mode3(Vec3 *, Vec3 *, f32);
+f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 extern f32 gYawMatrix[3][3];
 extern s32 gInputHeld;
 extern s32 gInputPressed;
@@ -25,7 +25,7 @@ extern s32 gActorSlots[];
 extern s32 D_80052770[];
 extern s32 D_8006A5B4;
 extern f32 gFrameDelta;
-extern s32 D_80075518;
+extern s32 gCameraMotion;
 extern Obj93 gCamera;
 extern s32 D_8007558C;
 extern s32 D_8007BD90;
@@ -54,18 +54,18 @@ void func_802C93DC(void)
   t.x += gCamera.pos.x;
   t.y += gCamera.pos.y;
   t.z += gCamera.pos.z;
-  if (func_802BAAF8(&gCamera.pos, &t, r) != 0.0f)
+  if (trace_line_mode1(&gCamera.pos, &t, r) != 0.0f)
   {
-    func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
   v = gCamera.pos;
   D_8006A5B4 = 3;
   v.y += *((f32 *) 0x2185B4);
   v.z += r;
   v.x += r;
-  if (func_802403D4(&gCamera.pos, &v, 5.0f) == 0.0f)
+  if (trace_line_mode3(&gCamera.pos, &v, 5.0f) == 0.0f)
   {
-    func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
   {
     f32 d;
@@ -82,19 +82,19 @@ void func_802C93DC(void)
   }
   if (gInputPressed & 0x80)
   {
-    func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
   if (!(gInputHeld & 2))
   {
-    func_8023DF7C(&gCamera, &D_80075518, 0x37, 0xA, 0x28, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x37, 0xA, 0x28, 2);
   }
   if (gActorSlots[6] != 0)
   {
-    func_8023DF7C(&gCamera, &D_80075518, 0x56, 0xA, 0x28, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x56, 0xA, 0x28, 2);
   }
   if (gActorSlots[2] != 0)
   {
-    func_8023DF7C(&gCamera, &D_80075518, 0x57, 0xA, 0x28, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x57, 0xA, 0x28, 2);
   }
   if ((((u32) (s3[0x28] - 2)) >= 2) && ((randomNext() & 0x1F) <= D_80052770[1]))
   {

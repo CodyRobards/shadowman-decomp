@@ -32,10 +32,10 @@ typedef struct {
 extern AnimRow8128 gLevels[];
 extern s32 gInputHeld, gInputPressed, D_800458AC, gLevelId;
 extern AnimInput8128 gActorSlots;
-extern AnimState8128 D_80075518, gCamera;
+extern AnimState8128 gCameraMotion, gCamera;
 extern u8 D_8007558C[];
 
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 s32 func_802C4308(void);
 s32 func_802C7FF4(void);
 f32 func_802C9F60(void *);
@@ -53,82 +53,82 @@ void func_802C8128(void) {
 
     if ((gInputHeld & 0x80) && D_800458AC == 0) {
         D_800458AC = 1;
-        if (D_80075518.anim == 0x43) {
-            func_8023DF7C((u8 *)D_8007558C - 0x24, &D_80075518, 0x5C, 10, 0, 2);
-        } else if (D_80075518.anim == 0x42) {
-            func_8023DF7C(D_8007558C - 0x24, &D_80075518, 0x5D, 10, 0, 2);
+        if (gCameraMotion.anim == 0x43) {
+            start_motion((u8 *)D_8007558C - 0x24, &gCameraMotion, 0x5C, 10, 0, 2);
+        } else if (gCameraMotion.anim == 0x42) {
+            start_motion(D_8007558C - 0x24, &gCameraMotion, 0x5D, 10, 0, 2);
         } else {
-            func_8023DF7C(D_8007558C - 0x24, &D_80075518, 0x5B, 10, 0, 2);
+            start_motion(D_8007558C - 0x24, &gCameraMotion, 0x5B, 10, 0, 2);
         }
     }
-    if ((u32)((u16)D_80075518.anim - 0x42) < 2U) {
+    if ((u32)((u16)gCameraMotion.anim - 0x42) < 2U) {
         if (second != 0 && first != 0) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x41, 10, 40, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x41, 10, 40, 2);
         }
-        if (D_80075518.anim == 0x43 && second != 0 && first == 0) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x42, 10, 20, 2);
+        if (gCameraMotion.anim == 0x43 && second != 0 && first == 0) {
+            start_motion(&gCamera, &gCameraMotion, 0x42, 10, 20, 2);
         }
-        if (D_80075518.anim == 0x42 && first != 0 && second == 0) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x43, 10, 20, 2);
+        if (gCameraMotion.anim == 0x42 && first != 0 && second == 0) {
+            start_motion(&gCamera, &gCameraMotion, 0x43, 10, 20, 2);
         }
     }
-    if (D_80075518.anim == 0x41) {
+    if (gCameraMotion.anim == 0x41) {
         if (second == 0) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x43, 10, 40, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x43, 10, 40, 2);
         } else if (first == 0) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x42, 10, 40, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x42, 10, 40, 2);
         }
     }
-    if (D_80075518.anim == 0x43 && D_80075518.index1 != -1 && (D_80075518.entries[D_80075518.index1].flags & 2)) {
-        func_8023DF7C(&gCamera, &D_80075518, 0xBC, 10, 0, 2);
+    if (gCameraMotion.anim == 0x43 && gCameraMotion.index1 != -1 && (gCameraMotion.entries[gCameraMotion.index1].flags & 2)) {
+        start_motion(&gCamera, &gCameraMotion, 0xBC, 10, 0, 2);
     }
-    if (D_80075518.anim == 0x42 && D_80075518.index0 != -1 && (D_80075518.entries[D_80075518.index0].flags & 2)) {
-        func_8023DF7C(&gCamera, &D_80075518, 0xBE, 10, 0, 2);
+    if (gCameraMotion.anim == 0x42 && gCameraMotion.index0 != -1 && (gCameraMotion.entries[gCameraMotion.index0].flags & 2)) {
+        start_motion(&gCamera, &gCameraMotion, 0xBE, 10, 0, 2);
     }
-    if (D_80075518.anim == 0xBE && (D_80075518.index0 == -1 || !(D_80075518.entries[D_80075518.index0].flags & 2))) {
-        func_8023DF7C(&gCamera, &D_80075518, 0xBF, 10, 0, 2);
+    if (gCameraMotion.anim == 0xBE && (gCameraMotion.index0 == -1 || !(gCameraMotion.entries[gCameraMotion.index0].flags & 2))) {
+        start_motion(&gCamera, &gCameraMotion, 0xBF, 10, 0, 2);
     }
-    if (D_80075518.anim == 0xBC && (D_80075518.index1 == -1 || !(D_80075518.entries[D_80075518.index1].flags & 2))) {
-        func_8023DF7C(&gCamera, &D_80075518, 0xBD, 10, 0, 2);
+    if (gCameraMotion.anim == 0xBC && (gCameraMotion.index1 == -1 || !(gCameraMotion.entries[gCameraMotion.index1].flags & 2))) {
+        start_motion(&gCamera, &gCameraMotion, 0xBD, 10, 0, 2);
     }
-    if (D_80075518.anim == 0x1B && (gInputHeld & 1) && D_80075518.frame >= 0xAB && func_802C7FF4()) {
+    if (gCameraMotion.anim == 0x1B && (gInputHeld & 1) && gCameraMotion.frame >= 0xAB && func_802C7FF4()) {
         if (gLevels[gLevelId].field08 == 0) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x20, 0x6E, 40, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x20, 0x6E, 40, 2);
         } else {
-            func_8023DF7C(&gCamera, &D_80075518, 0x1F, 0x6E, 40, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x1F, 0x6E, 40, 2);
         }
         return;
     }
-    if (D_80075518.anim == 0x4B && (gInputHeld & 1) && D_80075518.frame >= 0xAB && func_802C7FF4()) {
-        func_8023DF7C(&gCamera, &D_80075518, 0x47, 0x82, 40, 2);
+    if (gCameraMotion.anim == 0x4B && (gInputHeld & 1) && gCameraMotion.frame >= 0xAB && func_802C7FF4()) {
+        start_motion(&gCamera, &gCameraMotion, 0x47, 0x82, 40, 2);
         return;
     }
-    if (D_80075518.anim == 0x4C && (gInputHeld & 1) && D_80075518.frame >= 0x5B && func_802C7FF4()) {
-        func_8023DF7C(&gCamera, &D_80075518, 0x48, 0x82, 40, 2);
+    if (gCameraMotion.anim == 0x4C && (gInputHeld & 1) && gCameraMotion.frame >= 0x5B && func_802C7FF4()) {
+        start_motion(&gCamera, &gCameraMotion, 0x48, 0x82, 40, 2);
         return;
     }
     if (((gInputPressed & 1) || (func_802C4308() && (gInputHeld & 1))) && func_802C7FF4()) {
-        if (D_80075518.anim == 0x43) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x47, 10, 40, 2);
-        } else if (D_80075518.anim == 0x42) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x48, 10, 40, 2);
+        if (gCameraMotion.anim == 0x43) {
+            start_motion(&gCamera, &gCameraMotion, 0x47, 10, 40, 2);
+        } else if (gCameraMotion.anim == 0x42) {
+            start_motion(&gCamera, &gCameraMotion, 0x48, 10, 40, 2);
         } else if (gLevels[gLevelId].field08 == 0) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x20, 10, 40, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x20, 10, 40, 2);
         } else {
-            func_8023DF7C(&gCamera, &D_80075518, 0x1F, 10, 40, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x1F, 10, 40, 2);
         }
     }
     if (first == 0 && second == 0) {
-        func_8023DF7C(&gCamera, &D_80075518, 0x12, 10, 40, 2);
-        D_80075518.unk22 = 0x40;
+        start_motion(&gCamera, &gCameraMotion, 0x12, 10, 40, 2);
+        gCameraMotion.unk22 = 0x40;
     }
     if (gInputPressed & 2) {
-        if (D_80075518.anim == 0x41) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x44, 10, 0, 2);
-        } else if (D_80075518.anim == 0x43) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x45, 10, 0, 2);
-        } else if (D_80075518.anim == 0x42) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x46, 10, 0, 2);
+        if (gCameraMotion.anim == 0x41) {
+            start_motion(&gCamera, &gCameraMotion, 0x44, 10, 0, 2);
+        } else if (gCameraMotion.anim == 0x43) {
+            start_motion(&gCamera, &gCameraMotion, 0x45, 10, 0, 2);
+        } else if (gCameraMotion.anim == 0x42) {
+            start_motion(&gCamera, &gCameraMotion, 0x46, 10, 0, 2);
         }
     }
 }

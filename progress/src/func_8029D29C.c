@@ -1,5 +1,5 @@
 extern char D_80036D70[];
-void *func_80296BC0(s32, s32, void *);
+void *spawn_particle(s32, s32, void *);
 
 void func_8029D29C(s32 arg0) {
     char *rec;
@@ -7,7 +7,7 @@ void func_8029D29C(s32 arg0) {
     f32 a;
     f32 b;
 
-    rec = func_80296BC0(arg0, 0, D_80036D70);
+    rec = spawn_particle(arg0, 0, D_80036D70);
     if (rec != NULL) {
         a = *(f32 *)0x215CAC;
         b = *(f32 *)0x215CB0;

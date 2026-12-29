@@ -57,14 +57,14 @@ typedef struct
 extern Control gContacts;
 extern Entry D_8005EA80[];
 extern s32 D_80030E54;
-extern s32 D_80061A10;
-extern Animation D_80075518;
+extern s32 gActiveModel;
+extern Animation gCameraMotion;
 extern Camera gCamera;
 extern u8 D_8007558C[];
 extern Vec D_8007BE08;
 f32 sqrtf(f32, f32);
 void func_80109DB4(s32);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
 void func_802A52E4(s32, s32);
 void clear_slot_actors(s32);
@@ -124,7 +124,7 @@ void func_8024CC4C(Object *obj)
   entry = entries + control->index;
   id = entry->id;
   selected = entry->actor;
-  D_80061A10 = id;
+  gActiveModel = id;
   if (selected != actor)
   {
     return;
@@ -196,7 +196,7 @@ void func_8024CC4C(Object *obj)
       if ((diff < 200.0f) && (160.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-func_8023DF7C(&gCamera, &D_80075518, 0x50, 0xA, 0, 2);
+start_motion(&gCamera, &gCameraMotion, 0x50, 0xA, 0, 2);
 do {
 cam = &gCamera;
 cam->yaw = actor->yaw - 180.0f;
@@ -217,7 +217,7 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 } else if ((diff < 20.0f) || (340.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-func_8023DF7C(&gCamera, &D_80075518, 0x50, 0xA, 0, 2);
+start_motion(&gCamera, &gCameraMotion, 0x50, 0xA, 0, 2);
 cam = &gCamera;
 do {
 cam->yaw = actor->yaw;
@@ -240,13 +240,13 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
   }
   else
   {
-    anim = &D_80075518;
+    anim = &gCameraMotion;
     if (anim->anim != 0x90)
     {
       func_80109DB4(0);
       arg = D_8007558C;
       add_camera_shake(1000.0f, arg, 3, 0);
-      func_8023DF7C(arg - 0x24, anim, 0x90, 0xA, 0, 2);
+      start_motion(arg - 0x24, anim, 0x90, 0xA, 0, 2);
     }
   }
 }

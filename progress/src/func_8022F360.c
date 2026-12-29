@@ -6,7 +6,7 @@ extern void *D_80059840;
 extern void *D_80059858;
 extern void *D_8005985C;
 extern void *D_80059860;
-extern Rec518 D_80075518;
+extern Rec518 gCameraMotion;
 extern Rec568 gCamera;
 
 void func_8022F360(void)
@@ -14,8 +14,8 @@ void func_8022F360(void)
   s16 *temp;
     if (D_8002D250 != 0) {
         func_8022FE7C(gCamera.field_64);
-        func_8022FE7C(D_80075518.field_48);
-        func_8022FE7C(D_80075518.field_4C);
+        func_8022FE7C(gCameraMotion.field_48);
+        func_8022FE7C(gCameraMotion.field_4C);
         func_8022FE7C(gCamera.field_80);
         D_8002D250 = 0;
         temp = (s16 *)((char *)gCamera.field_64 + 80);
@@ -24,7 +24,7 @@ void func_8022F360(void)
     }
     gCamera.field_64 = D_80059858;
     gCamera.field_80 = D_80059840;
-    D_80075518.field_48 = D_8005985C;
-    D_80075518.field_4C = D_80059860;
+    gCameraMotion.field_48 = D_8005985C;
+    gCameraMotion.field_4C = D_80059860;
 }
 

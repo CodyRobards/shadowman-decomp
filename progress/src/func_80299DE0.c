@@ -1,5 +1,5 @@
 typedef struct { f32 unk_00[5]; f32 dt; } Time99DE0;
-extern Time99DE0 D_8007DB78;
+extern Time99DE0 gEffectState;
 extern u8 *loadedObject;
 extern u8 D_80036B28[];
 u8 *acquireObject(s32);
@@ -26,13 +26,13 @@ void func_80299DE0(P99DE0 *p) {
     s32 size;
     f32 max;
 
-    p->x += p->vx * D_8007DB78.dt;
-    p->y += p->vy * D_8007DB78.dt;
-    p->z += p->vz * D_8007DB78.dt;
+    p->x += p->vx * gEffectState.dt;
+    p->y += p->vy * gEffectState.dt;
+    p->z += p->vz * gEffectState.dt;
     if (!(p->unk_72 & 1)) {
-        p->vy -= D_8007DB78.dt * *(f32 *)0x215A7C;
+        p->vy -= gEffectState.dt * *(f32 *)0x215A7C;
     }
-    p->unk_58 += p->unk_5C * D_8007DB78.dt;
+    p->unk_58 += p->unk_5C * gEffectState.dt;
     max = (s32)p->unk_50 - 1;
     if (max < p->unk_58) {
         p->unk_58 = max;

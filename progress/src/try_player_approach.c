@@ -23,13 +23,13 @@ extern World_BD98 gContacts;
 extern s32 D_80044E90;
 extern Mode_BD98 gActorSlots;
 extern Trace_BD98 D_8006A510;
-extern Anim_BD98 D_80075518;
+extern Anim_BD98 gCameraMotion;
 extern Actor_BD98 gCamera;
 extern f32 D_8007BD94;
 extern Vec3_BD98 D_8007BE08;
 extern s32 D_8007BE30;
 extern Actor_BD98 *D_8007BE7C;
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802403D4(Vec3_BD98 *, Vec3_BD98 *, f32);
 void func_802C8DBC(void);
 double sqrt(double);
@@ -69,12 +69,12 @@ void try_player_approach(void)
             player->motion.z = 0;
             if (gActorSlots.unk8 == 0) {
                 if (gActorSlots.unk18 == 0) {
-                    func_8023DF7C(player, &D_80075518, 0x53, 0xA, 0x19, 2);
+                    start_motion(player, &gCameraMotion, 0x53, 0xA, 0x19, 2);
                 } else {
-                    func_8023DF7C(player, &D_80075518, 0x55, 0xA, 0x19, 2);
+                    start_motion(player, &gCameraMotion, 0x55, 0xA, 0x19, 2);
                 }
             } else if (gActorSlots.unk18 == 0) {
-                func_8023DF7C(player, &D_80075518, 0x54, 0xA, 0x19, 2);
+                start_motion(player, &gCameraMotion, 0x54, 0xA, 0x19, 2);
             }
             dist = sqrt(SQ(player->position.x - actor->position.x) + SQ(player->position.y - actor->position.y) + SQ(player->position.z - actor->position.z));
             yaw = actor->yaw;
@@ -117,8 +117,8 @@ void try_player_approach(void)
                 }
                 if (SQ(D_8007BE08.x) + SQ(D_8007BE08.z) > 250000.0f) {
                     D_8007BE7C = NULL;
-                    func_8023DF7C(player, &D_80075518, 0x12, 0xA, 0x19, 2);
-                    D_80075518.unk22 = 0x4A;
+                    start_motion(player, &gCameraMotion, 0x12, 0xA, 0x19, 2);
+                    gCameraMotion.unk22 = 0x4A;
                     player->position = oldPos;
                     player->motion = oldMotion;
                     return;
@@ -127,8 +127,8 @@ void try_player_approach(void)
             func_802403D4(&oldPos, &gCamera.position, 1.0f);
             if (D_8006A510.hit) {
                 D_8007BE7C = NULL;
-                func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x19, 2);
-                D_80075518.unk22 = 0x4A;
+                start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x19, 2);
+                gCameraMotion.unk22 = 0x4A;
                 gCamera.position = oldPos;
                 return;
             }
@@ -137,8 +137,8 @@ void try_player_approach(void)
             func_802403D4(&gCamera.position, &testPos, 5.0f);
             if (!D_8006A510.hit || D_8006A510.model != D_8007BE7C->model) {
                 D_8007BE7C = NULL;
-                func_8023DF7C(player, &D_80075518, 0x12, 0xA, 0x19, 2);
-                D_80075518.unk22 = 0x4A;
+                start_motion(player, &gCameraMotion, 0x12, 0xA, 0x19, 2);
+                gCameraMotion.unk22 = 0x4A;
                 gCamera.position = oldPos;
             }
             return;

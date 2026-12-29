@@ -8,7 +8,7 @@ extern f32 D_8005EA40;
 extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
-extern s32 D_80061A10;
+extern s32 gActiveModel;
 extern s8 gEffectBounced;
 extern EffectBank *gCurEffectClass;
 extern Vec3f D_8007DB88;
@@ -45,7 +45,7 @@ void resolve_effect_hit(Effect *effect, Hit *hit)
         effect->pos.z += dir.z * done;
         bounce = gCurEffectClass->types[effect->type].bounce;
         rem = len - done;
-        D_80061A10 = hit->mesh;
+        gActiveModel = hit->mesh;
         func_80235F38(hit->face);
         x = dir.x; y = dir.y; z = dir.z;
  a = x*D_8005EA44 + z*-D_8005EA4C;

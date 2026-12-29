@@ -1,8 +1,8 @@
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Entry;
 typedef struct { u8 pad0[6]; u8 unk6; u8 pad7[0x19]; u8 unk20; } State;
 extern u8 D_8007DB98;
-extern State D_8007DB78;
-void func_8021FB8C();
+extern State gEffectState;
+void queue_sprite();
 s32 func_80233CD8();
 void func_80232310();
 void func_802387D0();
@@ -24,8 +24,8 @@ void func_802B7760();
 void func_802D65E8();
 extern Entry gLevels[];
 extern s32 D_8002C0F0;
-extern s16 D_8002C110;
-extern s16 D_8002C112;
+extern s16 gScreenWidth;
+extern s16 gScreenHeight;
 extern u8 D_8002C1BD;
 extern s32 D_8002D2B4;
 extern char D_80036AF8[];
@@ -57,16 +57,16 @@ void func_8025D2AC(void) {
     func_80273634();
     func_802B7760();
     if (D_800458F0 != 0 && D_8007C2E1 != 0) {
-        func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
+        queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
     }
     func_8023934C(D_80074BF0);
     func_802610F4(D_8002D2B4);
     func_80296D8C();
     func_802A6334();
-    if (D_8007DB78.unk6 != 0) {
+    if (gEffectState.unk6 != 0) {
         func_80228CE0();
     }
-    if (D_8007DB78.unk20 == 0) {
+    if (gEffectState.unk20 == 0) {
         func_8029FC10();
     }
     if (D_800458F0 != 0) {
@@ -74,7 +74,7 @@ void func_8025D2AC(void) {
     }
     func_8022DEB0();
     func_80242E68();
-    if (D_8007DB78.unk6 == 0 && D_800458F0 == 0) {
+    if (gEffectState.unk6 == 0 && D_800458F0 == 0) {
         func_80268F50(gLevels[gLevelId].unk8);
     }
     func_8025D540();

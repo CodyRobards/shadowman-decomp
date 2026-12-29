@@ -45,7 +45,7 @@ typedef struct {
 
 extern CollEntry D_8005EA80[1000];
 extern s32 D_8006196C;
-extern void *D_80061A10;
+extern void *gActiveModel;
 
 extern float sqrtf(float);
 
@@ -122,7 +122,7 @@ s16 *__repair_phase_src;
         lz = loc[2];
         rad = sa[3];
         col = b->coll;
-        D_80061A10 = col;
+        gActiveModel = col;
         rec = (CollRecord *)col->records + start;
         planes = col->planes;
         for (; count != -1; count--) {
@@ -141,7 +141,7 @@ s16 *__repair_phase_src;
                         if (D_8006196C >= 1000) {
                             return;
                         }
-                        D_8005EA80[D_8006196C].obj = D_80061A10;
+                        D_8005EA80[D_8006196C].obj = gActiveModel;
                         D_8005EA80[D_8006196C].record = rec;
                         D_8005EA80[D_8006196C].owner = b;
                         D_8006196C++;

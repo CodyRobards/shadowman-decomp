@@ -7,12 +7,12 @@ typedef struct {
     u8 m18, m19, m1A, m1B;
 } Rec8021FB8C;
 extern Rec8021FB8C *func_8021F804(s32, s32);
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 extern s32 D_800569CC;
 extern f32 D_800569E0[];
 
-void func_8021FB8C(s16 x, s16 y, s16 w, s16 h, s16 w2, s16 h2, s32 a6, s32 a7, u16 a8, u16 a9, u8 a10, u8 a11, u8 a12, u8 a13)
+void queue_sprite(s16 x, s16 y, s16 w, s16 h, s16 w2, s16 h2, s32 a6, s32 a7, u16 a8, u16 a9, u8 a10, u8 a11, u8 a12, u8 a13)
 {
     Rec8021FB8C *r;
     s32 lim;
@@ -22,9 +22,9 @@ void func_8021FB8C(s16 x, s16 y, s16 w, s16 h, s16 w2, s16 h2, s32 a6, s32 a7, u
     if (a13 == 0) return;
     if (w <= 0) return;
     if (h <= 0) return;
-    if (x >= D_8002C110) return;
+    if (x >= gScreenWidth) return;
     if (x + w < 0) return;
-    if (y >= D_8002C112) return;
+    if (y >= gScreenHeight) return;
     if (y + h < 0) return;
     r = func_8021F804(w, h);
     if (r == NULL) return;

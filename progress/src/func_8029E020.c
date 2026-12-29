@@ -60,7 +60,7 @@ typedef struct {
 } SpiritMeshes;
 
 extern SpiritPlayer gCamera;
-extern SpiritTime D_8007DB78;
+extern SpiritTime gEffectState;
 extern SpiritColor D_8007BB00[4];
 extern SpiritMeshes *D_8007BB24;
 extern u16 D_80075534[];
@@ -89,7 +89,7 @@ void func_8029E020(SpiritObject *obj) {
     delta.y = obj->pos.y - gCamera.pos.y;
     delta.z = obj->pos.z - gCamera.pos.z;
     if (obj->active == 0) {
-        obj->angles.y += D_8007DB78.dt * 2.5f;
+        obj->angles.y += gEffectState.dt * 2.5f;
         if (!(D_80075534[0] & 4) &&
             delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < 6400.0f) {
             if (attachment != NULL && attachment->effect != NULL) {
@@ -108,17 +108,17 @@ void func_8029E020(SpiritObject *obj) {
         obj->pos.x -= delta.x * 0.25f;
         obj->pos.y -= delta.y * 0.25f;
         obj->pos.z -= delta.z * 0.25f;
-        obj->angles.y += D_8007DB78.dt * 8.5f;
-        obj->remaining -= D_8007DB78.dt;
+        obj->angles.y += gEffectState.dt * 8.5f;
+        obj->remaining -= gEffectState.dt;
         if (obj->remaining <= 0.0f) {
             obj->remaining = 0.0f;
         }
     }
-    obj->frame += D_8007DB78.dt;
+    obj->frame += gEffectState.dt;
     if (func_80296A04(0xC) < (s32)obj->frame) {
         obj->frame = 0.0f;
     }
-    if (D_8007DB78.disabled != 0 && obj->active == 0) {
+    if (gEffectState.disabled != 0 && obj->active == 0) {
         return;
     }
     func_8029DB24(obj);

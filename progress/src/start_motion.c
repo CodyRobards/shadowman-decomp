@@ -9,7 +9,7 @@ void transformVector(f32, f32, f32, void *, void *);
 #define sp28 (*(f32 *)(sp + 0x10))
 #define sp2C (*(f32 *)(sp + 0x14))
 #define sp30 (*(f32 *)(sp + 0x18))
-void func_8023DF7C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void start_motion(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
     u8 sp[32];
     M2C_UNK (*temp_v0_2)(u16, s32);
     f32 temp_fa0, temp_fa1, temp_fv1, temp_fv1_2, temp_fv1f;

@@ -3,14 +3,14 @@ typedef struct { char pad[0x3B]; u8 f3b; char pad2[4]; u8 f40; char pad3[0x108-0
 extern Obj *gActor;
 extern u16 D_8007AFB6;
 extern void *gBody;
-void func_8023DF7C();
+void start_motion();
 void func_80109A1C();
 
 s32 play_body_anim(s32 arg0, s32 arg1, s32 arg2) {
     Obj *o = gActor;
     if (o->f10c->f4 != arg0) {
         if (o->f3b == D_8007AFB6) {
-            func_8023DF7C(gBody, o->f10c, arg0, arg1, arg2, 2);
+            start_motion(gBody, o->f10c, arg0, arg1, arg2, 2);
             gActor->f10c->f1c &= 0xFFFD;
             o = gActor;
             if (o->f40 != 0x20) {

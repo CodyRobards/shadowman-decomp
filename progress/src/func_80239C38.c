@@ -1,5 +1,5 @@
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 void func_80239C38(void *arg0, void *arg1)
 {
   f32 temp_fs0;
@@ -23,12 +23,12 @@ void func_80239C38(void *arg0, void *arg1)
   temp_fs0 = (*((f32 *) (((char *) arg0) + 0))) * (*((f32 *) 0x2024A4));
   temp_fs0f = (*((f32 *) (((char *) arg0) + 4))) * (*((f32 *) 0x2024A4));
   temp_fs1 = (*((f32 *) (((char *) arg0) + 8))) * (*((f32 *) 0x2024A4));
-  temp_fs2f = func_80113BE0(temp_fs0);
-  temp_fs2 = func_801132A0(temp_fs0);
-  temp_fs1f = func_80113BE0(temp_fs0f);
-  temp_fs0f_2 = func_801132A0(temp_fs0f);
-  temp_fs0_2 = func_80113BE0(temp_fs1);
-  temp_fv0_2 = func_801132A0(temp_fs1);
+  temp_fs2f = math_sin(temp_fs0);
+  temp_fs2 = math_cos(temp_fs0);
+  temp_fs1f = math_sin(temp_fs0f);
+  temp_fs0f_2 = math_cos(temp_fs0f);
+  temp_fs0_2 = math_sin(temp_fs1);
+  temp_fv0_2 = math_cos(temp_fs1);
   temp_ft2f = temp_fs0f_2 * temp_fv0_2;
   temp_fv1 = temp_fs2f * temp_fs1f;
   ;

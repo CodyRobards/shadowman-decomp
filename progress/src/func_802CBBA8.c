@@ -1,12 +1,12 @@
 #define V (*(f32 *)(D_8007BDA8 + 4))
 s32 playSound();
-s32 func_8023DF7C();
+s32 start_motion();
 s32 func_80268390();
 s32 get_state_value();
 extern char gLevels[];
 extern s32 gInputHeld;
 extern s32 gLevelId;
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern char gCamera[];
 extern char D_8007558C[];
 extern char D_8007BDA8[];
@@ -27,10 +27,10 @@ void func_802CBBA8(void) {
             playSound(-1, D_8007558C, 0);
             if (get_state_value(1) <= 0) {
                 var_a2 = 0x4E;
-                func_8023DF7C(D_8007558C - 0x24, D_80075518, var_a2, 0xA, 0, 2);
+                start_motion(D_8007558C - 0x24, gCameraMotion, var_a2, 0xA, 0, 2);
             } else {
                 var_a2 = 0x4D;
-                func_8023DF7C(D_8007558C - 0x24, D_80075518, var_a2, 0xA, 0, 2);
+                start_motion(D_8007558C - 0x24, gCameraMotion, var_a2, 0xA, 0, 2);
             }
             return;
         }
@@ -42,9 +42,9 @@ void func_802CBBA8(void) {
         playSound(var_a0, D_8007558C, 0);
     }
     if (gInputHeld & 1) {
-        func_8023DF7C(gCamera, D_80075518, 0x1E, 0xA, 0, 2);
+        start_motion(gCamera, gCameraMotion, 0x1E, 0xA, 0, 2);
     } else {
-        func_8023DF7C(gCamera, D_80075518, 0x13, 0xA, 0, 2);
+        start_motion(gCamera, gCameraMotion, 0x13, 0xA, 0, 2);
     }
     if (V < *(f32 *)0x2186E0) {
         playSound(0x112, D_8007558C, 0);

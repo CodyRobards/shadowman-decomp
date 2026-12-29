@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_801132A0(f32);                             /* extern */
-f32 func_80113BE0(f32);                             /* extern */
+f32 math_cos(f32);                             /* extern */
+f32 math_sin(f32);                             /* extern */
 extern M2C_UNK D_8002D3C0;
 
 void func_80239A94(f32 arg0) {
@@ -22,8 +22,8 @@ void func_80239A94(f32 arg0) {
     f32 temp_fv0;
 
     temp_fs0 = arg0 * *(f32 *)0x20249C;
-    temp_fs0_2 = func_80113BE0(temp_fs0);
-    temp_fv0 = func_801132A0(temp_fs0);
+    temp_fs0_2 = math_sin(temp_fs0);
+    temp_fv0 = math_cos(temp_fs0);
     M2C_FIELD(&D_8002D3C0, f32 *, 0) = temp_fv0;
     M2C_FIELD(&D_8002D3C0, f32 *, 4) = (f32) -temp_fs0_2;
     M2C_FIELD(&D_8002D3C0, f32 *, 0xC) = temp_fs0_2;

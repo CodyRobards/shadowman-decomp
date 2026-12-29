@@ -111,7 +111,7 @@ extern u8 D_80031211;
 extern u8 D_80052777;
 extern s32 D_8005EA0C;
 extern s32 D_8005EA14;
-extern Cam *D_80061A10;
+extern Cam *gActiveModel;
 extern Actor *gBody;
 extern s32 D_80074BF4;
 extern s8 D_800755D9;
@@ -180,10 +180,10 @@ void func_80276424(Obj *arg0) {
         if (func_802D0B28(D_8005EA14, a->m71, 2) == 0) {
             goto end;
         }
-        if (D_80061A10 == NULL) {
+        if (gActiveModel == NULL) {
             gActor->mE2 = 1;
         } else {
-            gActor->mE2 = D_80061A10->m3E != 2;
+            gActor->mE2 = gActiveModel->m3E != 2;
         }
         func_8027368C(arg0);
         D_8007AFAC = arg0;

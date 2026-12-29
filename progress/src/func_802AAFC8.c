@@ -54,7 +54,7 @@ typedef struct
   u8 pad_00[0x14];
   f32 step;
 } TrailTime;
-extern TrailTime D_8007DB78;
+extern TrailTime gEffectState;
 f32 randomOffset(f32);
 f32 func_8025D960(TrailVec *);
 void func_8023FA1C(TrailVec *, TrailVec *, TrailQuat *);
@@ -93,15 +93,15 @@ base->points[trail][i].z = base->points[trail][i-1].z + randomOffset(8.0f);
     update_effect(object);
     if (object->definition->entries[object->entry].flags & 1)
     {
-      object->velocity.y -= D_8007DB78.step * 0.9f;
+      object->velocity.y -= gEffectState.step * 0.9f;
     }
   }
   else
     if (object->mode == 0)
   {
-    object->position.x += object->velocity.x * D_8007DB78.step;
-    object->position.y += object->velocity.y * D_8007DB78.step;
-    object->position.z += object->velocity.z * D_8007DB78.step;
+    object->position.x += object->velocity.x * gEffectState.step;
+    object->position.y += object->velocity.y * gEffectState.step;
+    object->position.z += object->velocity.z * gEffectState.step;
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
@@ -132,9 +132,9 @@ base->points[trail][i].z = base->points[trail][i-1].z + randomOffset(8.0f);
     {
       object->target = *history->target;
     }
-    object->position.x += object->velocity.x * D_8007DB78.step;
-    object->position.y += object->velocity.y * D_8007DB78.step;
-    object->position.z += object->velocity.z * D_8007DB78.step;
+    object->position.x += object->velocity.x * gEffectState.step;
+    object->position.y += object->velocity.y * gEffectState.step;
+    object->position.z += object->velocity.z * gEffectState.step;
     delta.x = object->target.x - object->position.x;
     delta.y = object->target.y - object->position.y;
     delta.z = object->target.z - object->position.z;
@@ -150,7 +150,7 @@ base->points[trail][i].z = base->points[trail][i-1].z + randomOffset(8.0f);
       object->velocity.z *= 15.0f;
     }
   }
-  object->lifetime = object->lifetime - D_8007DB78.step;
+  object->lifetime = object->lifetime - gEffectState.step;
   if (object->lifetime <= 0.0f)
   {
     object->lifetime = 0.0f;

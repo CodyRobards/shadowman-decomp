@@ -6,8 +6,8 @@ typedef struct {
 } FftTables;
 extern FftTables D_800286B0;
 extern const f32 D_00102870;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 
 FftTables *func_8011AA2C(s32 n) {
     FftTables *t;
@@ -34,8 +34,8 @@ FftTables *func_8011AA2C(s32 n) {
             count = (f32)n;
             do {
                 angle = (f32)i * circle / count;
-                t->cosTable[i] = func_801132A0(angle);
-                t->sinTable[i] = -func_80113BE0(angle);
+                t->cosTable[i] = math_cos(angle);
+                t->sinTable[i] = -math_sin(angle);
                 i++;
             } while (i < half);
         }

@@ -4,8 +4,8 @@ typedef struct
   u32 w1;
 } GfxWords;
 GfxWords *func_8021E3F0(GfxWords *gdl, u8 siz, s32 fmt, void *img, s16 width, s16 height);
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 inline static u32 f2u(f32 f, f32 lim)
 {
   u32 r;
@@ -45,13 +45,13 @@ u32 __repair_phase_b2;
     y0 = 0.0f;
     t = ((f32) ((s16) height)) * r;
   }
-  if (D_8002C110 < x1)
+  if (gScreenWidth < x1)
   {
-    x1 = D_8002C110;
+    x1 = gScreenWidth;
   }
-  if (D_8002C112 < y1)
+  if (gScreenHeight < y1)
   {
-    y1 = D_8002C112;
+    y1 = gScreenHeight;
   }
   {
     GfxWords *_g = gdl++;

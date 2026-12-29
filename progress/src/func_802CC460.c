@@ -10,7 +10,7 @@ extern s32 D_80072BD4;
 extern s32 D_80072BD8;
 extern s32 D_80072C18;
 extern f32 D_800754F0;
-extern s32 D_80075518;
+extern s32 gCameraMotion;
 extern Player gCamera;
 
 void func_802CC460(u32 count) {
@@ -25,7 +25,7 @@ void func_802CC460(u32 count) {
 
     for (i = 0; i < n; i++) {
         offset.x = offset.y = offset.z = 0.0f;
-        func_8023E724(&D_80075518, bones[i], &offset, &joint);
+        func_8023E724(&gCameraMotion, bones[i], &offset, &joint);
         if (D_800754F0 + (gCamera.pos.y - joint.y) - 93.0f > 0.0f) {
             for (j = 0; j < each; j++) {
                 pos.x = joint.x + randomOffset(0.64f);

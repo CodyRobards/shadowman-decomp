@@ -1,6 +1,6 @@
 extern f64 D_1023F0[];
 
-f32 func_801132A0(f32 x) {
+f32 math_cos(f32 x) {
     f32 absx;
     f64 dx;
     f64 xsq;

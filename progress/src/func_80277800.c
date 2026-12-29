@@ -13,14 +13,14 @@ extern const Level gLevels[];
 extern s32 gLevelId;
 extern Vec3 D_80074F70;
 extern s32 D_800305F8;
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern Music *D_8005E9F0;
 extern s32 D_800312C0;
 extern s32 D_800698A0;
 extern s32 D_8006973C;
 void waitPiDmaDone(void);
 void func_802D0B28(s32, s32, s32);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80237AA8(void);
 void func_80277800(s32 arg0) {
     waitPiDmaDone();
@@ -39,7 +39,7 @@ void func_80277800(s32 arg0) {
     gCamera.vel.z = 0.0f;
     gCamera.unk68 = 0;
     if (gLevels[gLevelId].unk8 == 1) {
-        func_8023DF7C(&gCamera, D_80075518, 0, 10, 0, 2);
+        start_motion(&gCamera, gCameraMotion, 0, 10, 0, 2);
     }
     D_800312C0 = 100;
     if (D_8005E9F0->unk10 != 0) {

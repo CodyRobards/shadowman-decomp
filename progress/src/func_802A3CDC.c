@@ -18,13 +18,13 @@ typedef struct {
 } Obj;
 typedef struct { u8 pad0[0x14]; f32 unk14; u8 pad18[0x80]; } State;
 
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void *acquireObject(s32);
 extern u8 *loadedObject;
-extern State D_8007DB78;
+extern State gEffectState;
 #define TEX ((Tex *) loadedObject)
 
 void func_802A3CDC(Obj *arg0)
@@ -46,23 +46,23 @@ void func_802A3CDC(Obj *arg0)
     arg0->pos.y += arg0->vel.y;
     arg0->pos.z += arg0->vel.z;
     trail = arg0->trail;
-    arg0->unk54 -= D_8007DB78.unk14;
+    arg0->unk54 -= gEffectState.unk14;
     if (arg0->unk54 <= 0.0f) {
         arg0->unk54 = 0.0f;
     }
-    pos[0] = arg0->prev.x + func_80113BE0(arg0->unk28 * 0.017453294f) * arg0->unk4C;
+    pos[0] = arg0->prev.x + math_sin(arg0->unk28 * 0.017453294f) * arg0->unk4C;
     pos[1] = arg0->prev.y;
-    pos[2] = arg0->prev.z - func_801132A0(arg0->unk28 * 0.017453294f) * arg0->unk4C;
+    pos[2] = arg0->prev.z - math_cos(arg0->unk28 * 0.017453294f) * arg0->unk4C;
     arg0->vel.x = pos[0] - arg0->pos.x;
     arg0->vel.y = pos[1] - arg0->pos.y;
     arg0->vel.z = pos[2] - arg0->pos.z;
     if (arg0->unk72 == 1) {
-        arg0->unk28 -= D_8007DB78.unk14 * 8.0f;
+        arg0->unk28 -= gEffectState.unk14 * 8.0f;
     } else {
-        arg0->unk28 += D_8007DB78.unk14 * 8.0f;
+        arg0->unk28 += gEffectState.unk14 * 8.0f;
     }
-    arg0->prev.y += D_8007DB78.unk14 * 12.0f;
-    arg0->unk4C += D_8007DB78.unk14 * 4.0f;
+    arg0->prev.y += gEffectState.unk14 * 12.0f;
+    arg0->unk4C += gEffectState.unk14 * 4.0f;
     loadedObject = acquireObject(0xC);
     if (loadedObject != NULL && trail != NULL) {
         if (trail->start-- == 0) {

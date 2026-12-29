@@ -17,7 +17,7 @@ typedef struct {
 } P_BCE4;
 typedef struct { u8 pad0[0x14]; f32 dt; } T_BCE4;
 typedef struct { u8 b[0x10]; } E_BCE4;
-extern T_BCE4 D_8007DB78;
+extern T_BCE4 gEffectState;
 extern E_BCE4 *loadedObject;
 E_BCE4 *acquireObject(s32);
 void func_80297174(void *, s32);
@@ -51,15 +51,15 @@ void func_8029BCE4(P_BCE4 *p) {
     u32 a;
     u32 frame;
 
-    p->x += p->vx * D_8007DB78.dt;
-    p->y += p->vy * D_8007DB78.dt;
-    p->z += p->vz * D_8007DB78.dt;
+    p->x += p->vx * gEffectState.dt;
+    p->y += p->vy * gEffectState.dt;
+    p->z += p->vz * gEffectState.dt;
     func_80297174(p, p->unk5C);
     if (!(p->flags & 1)) {
-        p->vy -= D_8007DB78.dt * *(f32 *)0x215BC8;
+        p->vy -= gEffectState.dt * *(f32 *)0x215BC8;
     }
     p->size = p->life / p->maxLife * p->unk0C;
-    p->life -= D_8007DB78.dt;
+    p->life -= gEffectState.dt;
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }

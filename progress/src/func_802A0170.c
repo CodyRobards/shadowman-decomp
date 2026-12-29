@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80296BC0(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+void *spawn_particle(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 extern M2C_UNK D_80036B1C;
 extern M2C_UNK D_80036BF8;
 
@@ -24,10 +24,10 @@ void *func_802A0170(void) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(&D_80036B1C, 0, &D_80036BF8);
+    temp_v0 = spawn_particle(&D_80036B1C, 0, &D_80036BF8);
     if (temp_v0 != NULL) {
-        ((__repair_record_temp_v0*)temp_v0)->field_0 = (f32) ((u16) D_8002C110 >> 1);
-        ((__repair_record_temp_v0*)temp_v0)->field_4 = (f32) ((u16) D_8002C112 >> 1);
+        ((__repair_record_temp_v0*)temp_v0)->field_0 = (f32) ((u16) gScreenWidth >> 1);
+        ((__repair_record_temp_v0*)temp_v0)->field_4 = (f32) ((u16) gScreenHeight >> 1);
         temp_fv0 = *(f32 *)0x215E70;
         ((__repair_record_temp_v0*)temp_v0)->field_8 = (f32) *(f32 *)0x215E6C;
         (*(__repair_vec3 *) ((s8 *) (temp_v0) + 0xC)) = (*(__repair_vec3 *) ((s8 *) (temp_v0) + 0));

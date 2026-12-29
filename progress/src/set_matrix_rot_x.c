@@ -1,5 +1,5 @@
-extern f32 func_801132A0(f32);
-extern f32 func_80113BE0(f32);
+extern f32 math_cos(f32);
+extern f32 math_sin(f32);
 extern f32 gRotMatrix[];
 
 void set_matrix_rot_x(f32 arg0) {
@@ -8,8 +8,8 @@ void set_matrix_rot_x(f32 arg0) {
     f32 c;
 
     a = arg0 * *(f32 *)0x202494;
-    s = func_80113BE0(a);
-    c = func_801132A0(a);
+    s = math_sin(a);
+    c = math_cos(a);
     gRotMatrix[4] = c;
     gRotMatrix[5] = -s;
     gRotMatrix[7] = s;

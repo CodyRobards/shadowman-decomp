@@ -21,7 +21,7 @@ typedef struct { s32 first, second; } ActivePair;
 /* Scene request ids pending on channel 0, channel 1 and the shared channel. */
 typedef struct { s16 first, second, request; } RequestPair;
 
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void set_slot_actor(s32, s32);
 s32 entity_is_available(s32);
 s32 get_state_value(s32);
@@ -50,7 +50,7 @@ extern s32 D_80044E88;
 extern s16 gQueuedInput;
 extern s32 D_800458F0;
 extern s32 gLevelId;
-extern RequestPair D_80075518;
+extern RequestPair gCameraMotion;
 extern u8 gCamera;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
@@ -128,27 +128,27 @@ void update_actor_slot_input(void) {
     /* While D-up is not held, each slot asks for its actor's scene. */
     if (D_800755F8 == 0 && !(gInputHeld & 0x800)) {
         if (gActorSlots.first == 6) {
-            requests = &D_80075518;
+            requests = &gCameraMotion;
             if (requests->request != 0x7F && (gInputPressed & 0x100)) {
-                func_8023DF7C(&gCamera, requests, 0x7F, 0xA, 0x28, 2);
-                func_8023DF7C(&gCamera, requests, -1, 0xA, 0x28, 0);
+                start_motion(&gCamera, requests, 0x7F, 0xA, 0x28, 2);
+                start_motion(&gCamera, requests, -1, 0xA, 0x28, 0);
             }
         }
         if (D_8002DBE4 == 6) {
-            requests = &D_80075518;
+            requests = &gCameraMotion;
             if (requests->request != 0x80 && (gInputPressed & 0x200)) {
-                func_8023DF7C(&gCamera, requests, 0x80, 0xA, 0x28, 2);
-                func_8023DF7C(&gCamera, requests, -1, 0xA, 0x28, 1);
+                start_motion(&gCamera, requests, 0x80, 0xA, 0x28, 2);
+                start_motion(&gCamera, requests, -1, 0xA, 0x28, 1);
             }
         }
-        if (gActorSlots.first == 3 && D_80075518.first == -1) {
-            if (D_80075518.request != 0x81) {
-                func_8023DF7C(&gCamera, &D_80075518, 0x100, 0xA, 0x28, 0);
+        if (gActorSlots.first == 3 && gCameraMotion.first == -1) {
+            if (gCameraMotion.request != 0x81) {
+                start_motion(&gCamera, &gCameraMotion, 0x100, 0xA, 0x28, 0);
             }
         }
-        if (D_8002DBE4 == 3 && D_80075518.second == -1) {
-            if (D_80075518.request != 0x82) {
-                func_8023DF7C(&gCamera, &D_80075518, 0x101, 0xA, 0x28, 1);
+        if (D_8002DBE4 == 3 && gCameraMotion.second == -1) {
+            if (gCameraMotion.request != 0x82) {
+                start_motion(&gCamera, &gCameraMotion, 0x101, 0xA, 0x28, 1);
             }
         }
     }

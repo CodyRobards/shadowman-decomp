@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80296BC0();
+void *spawn_particle();
 extern char D_80036D88[];
 
 /* Warning: Gap in callee-saved word stack region.
@@ -22,7 +22,7 @@ void func_80297F20(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(arg0, 0, D_80036D88);
+    temp_v0 = spawn_particle(arg0, 0, D_80036D88);
     if (temp_v0 != NULL) {
         ((__repair_record_temp_v0*)temp_v0)->field_C = arg1;
         ((__repair_record_temp_v0*)temp_v0)->field_10 = arg2;

@@ -10,8 +10,8 @@ void receiveMessage(void *, M8022B5F0 **, s32);
 void sendMessage(void *, void *, s32);
 void func_8022B090(void);
 extern S8022B5F0 D_80059738;
-extern A8022B5F0 D_8007DB78;
-extern B8022B5F0 D_80075518;
+extern A8022B5F0 gEffectState;
+extern B8022B5F0 gCameraMotion;
 extern s32 D_800458F0;
 extern u8 D_8005901C[];
 extern u8 D_8002D1C0[];
@@ -31,7 +31,7 @@ void func_8022B5F0(void)
     for (;;) {
         receiveMessage(&D_80059738, &msg, 1);
         if (msg == (M8022B5F0 *)2) {
-            if (D_8007DB78.unk5 == 0 || D_800458F0 != 0 || (D_80075518.unk1C & 4)) {
+            if (gEffectState.unk5 == 0 || D_800458F0 != 0 || (gCameraMotion.unk1C & 4)) {
                 func_8022B090();
             }
             if (D_8002D1E0[D_80059738.unk34]()) {

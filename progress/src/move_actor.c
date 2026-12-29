@@ -16,7 +16,7 @@ extern CameraProfile gWeaponInfo[];
 extern s32 gTraceActive;
 extern void *gBody;
 extern M2C_UNK D_8006A510;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern f32 gStepHeight;
 extern void *gActor;
 extern u16 D_8007B0A2;
@@ -112,7 +112,7 @@ block_28: {
         traceEnd[2] += traceStart[2];
         traceLineOfSight(traceStart, traceEnd, reach, 1);
         gTraceActive = 0;
-        hit = D_8006A588;
+        hit = gTraceResult;
         if ((hit == 1) && (M2C_FIELD(gActor, u8 *, 0x40) != 0x24)) {
             if (M2C_FIELD(gActor, u8 *, 0x38) != 0xB) {
                 M2C_FIELD(gActor, s8 *, 0x39) = (s8) hit;

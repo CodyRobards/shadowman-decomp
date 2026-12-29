@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 s32 func_80108B30();                                /* extern */
 M2C_UNK func_80109DB4(M2C_UNK);                     /* extern */
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 get_state_value(M2C_UNK);                         /* extern */
 M2C_UNK func_802A3588(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern s32 gInputHeld;
 extern u8 D_80030E59;
 extern M2C_UNK D_80030ECC;
 extern s32 gAltViewActive;
-extern M2C_UNK D_80075518;
+extern M2C_UNK gCameraMotion;
 extern s16 D_8007552C;
 extern M2C_UNK gCamera;
 extern u8 D_8007DB81;
@@ -36,7 +36,7 @@ void func_802CEABC(void) {
             D_80030E59 = 0;
             func_802A3588(sp18, &D_80030ECC, 0xD);
         }
-        func_8023DF7C(&gCamera, &D_80075518, 0xF9, 0xA, 0x46, 1);
+        start_motion(&gCamera, &gCameraMotion, 0xF9, 0xA, 0x46, 1);
         if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {
             func_80109DB4(1);
         }

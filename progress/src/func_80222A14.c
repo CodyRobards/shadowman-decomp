@@ -1,7 +1,7 @@
 typedef struct { u32 w0; u32 w1; } Gwords;
 typedef union { Gwords words; long long force; } Gfx;
-extern u16 D_8002C110;
-extern u16 D_8002C112;
+extern u16 gScreenWidth;
+extern u16 gScreenHeight;
 extern Gfx *D_8005387C;
 extern s32 D_800591E0;
 
@@ -15,14 +15,14 @@ void func_80222A14(void)
     if (D_800591E0 & 0x40) {
         gCmd(D_8005387C++, 0xFE000000, 0x02000000);
         gCmd(D_8005387C++, 0xF7000000, 0xFFFCFFFC);
-        gDPSetCImg(D_8005387C++, D_8002C110, 0x02000000);
-        gDPFillRect(D_8005387C++, 0, 0, D_8002C110 - 1, D_8002C112 - 1);
+        gDPSetCImg(D_8005387C++, gScreenWidth, 0x02000000);
+        gDPFillRect(D_8005387C++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);
         gCmd(D_8005387C++, 0xE7000000, 0);
     }
-    gDPSetCImg(D_8005387C++, D_8002C110, 0x01000000);
+    gDPSetCImg(D_8005387C++, gScreenWidth, 0x01000000);
     if (!(D_800591E0 & 0x80)) {
         gCmd(D_8005387C++, 0xF7000000, 0x10001);
-        gDPFillRect(D_8005387C++, 0, 0, D_8002C110 - 1, D_8002C112 - 1);
+        gDPFillRect(D_8005387C++, 0, 0, gScreenWidth - 1, gScreenHeight - 1);
     }
     gCmd(D_8005387C++, 0xE7000000, 0);
 }

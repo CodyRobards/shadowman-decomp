@@ -38,11 +38,11 @@ typedef struct {
 } Model;
 
 extern S2DBD0 gActorSlots[];
-extern S7DB78 D_8007DB78;
+extern S7DB78 gEffectState;
 extern u8 D_80030EA4[];
 extern s32 D_80075500[];
 extern u8 D_8007558C[];
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
 extern s32 D_8005276C;
@@ -92,7 +92,7 @@ void func_8022DDD0();
 void func_8029FD28();
 s32 func_8022DEA0();
 void func_802601CC();
-void func_8023DF7C();
+void start_motion();
 void set_slot_actor();
 void request_actor_scene();
 
@@ -112,10 +112,10 @@ void func_8026BA68(s32 arg0) {
 
     switch (gActorSlots[arg0].unk4) {
     case 11:
-        if (D_8007DB78.unk48[arg0] == 0 && D_8007DB78.unk38[arg0] == NULL) {
-            D_8007DB78.unk38[arg0] = func_8029BF00(arg0);
-        } else if (D_8007DB78.unk48[arg0] == 1 && D_8007DB78.unk40[arg0] == 0.0f) {
-            Obj38 *p = D_8007DB78.unk38[arg0];
+        if (gEffectState.unk48[arg0] == 0 && gEffectState.unk38[arg0] == NULL) {
+            gEffectState.unk38[arg0] = func_8029BF00(arg0);
+        } else if (gEffectState.unk48[arg0] == 1 && gEffectState.unk40[arg0] == 0.0f) {
+            Obj38 *p = gEffectState.unk38[arg0];
             if (p != NULL && p->unk73 == 0) {
                 if (D_80030EA4[arg0] == 0) {
                     p->unk54 = 1.0f;
@@ -128,7 +128,7 @@ void func_8026BA68(s32 arg0) {
         }
         break;
     case 30:
-        if (D_8007DB78.unk48[arg0] != 1) {
+        if (gEffectState.unk48[arg0] != 1) {
             break;
         }
         if (randomNext() % 10 >= 8) {
@@ -136,10 +136,10 @@ void func_8026BA68(s32 arg0) {
             setMem(&v28, 0, 0xC);
             switch (arg0) {
             case 0:
-                func_8023E724(D_80075518, D_80072BC8, &v28, &v38);
+                func_8023E724(gCameraMotion, D_80072BC8, &v28, &v38);
                 break;
             case 1:
-                func_8023E724(D_80075518, D_80072BCC, &v28, &v38);
+                func_8023E724(gCameraMotion, D_80072BCC, &v28, &v38);
                 break;
             }
             v18.x = v18.z = 0.0f;
@@ -153,10 +153,10 @@ void func_8026BA68(s32 arg0) {
         setMem(&v48, 0, 0xC);
         switch (arg0) {
         case 0:
-            func_8023E724(D_80075518, D_80072BC8, &v48, &v58);
+            func_8023E724(gCameraMotion, D_80072BC8, &v48, &v58);
             break;
         case 1:
-            func_8023E724(D_80075518, D_80072BCC, &v48, &v58);
+            func_8023E724(gCameraMotion, D_80072BCC, &v48, &v58);
             break;
         }
         func_8029FB2C(&v58, 2.0f, 300.0f, 0xFF, 0xFF, 0xFF);
@@ -165,23 +165,23 @@ void func_8026BA68(s32 arg0) {
         if (get_state_value(5) == 0) {
             break;
         }
-        if (D_8007DB78.unk48[arg0] == 1) {
+        if (gEffectState.unk48[arg0] == 1) {
             setMem(&v68, 0, 0xC);
             if (gMarkCount < 29) {
                 switch (arg0) {
                 case 0:
                     v28 = D_80030F78;
-                    func_8023E724(D_80075518, 9, &v28, &v38);
+                    func_8023E724(gCameraMotion, 9, &v28, &v38);
                     v28 = D_80030F78;
                     v28.z -= 30.0f;
-                    func_8023E724(D_80075518, 9, &v28, &v48);
+                    func_8023E724(gCameraMotion, 9, &v28, &v48);
                     break;
                 case 1:
                     v28 = D_80030F84;
-                    func_8023E724(D_80075518, 0xD, &v28, &v38);
+                    func_8023E724(gCameraMotion, 0xD, &v28, &v38);
                     v28 = D_80030F84;
                     v28.z -= 30.0f;
-                    func_8023E724(D_80075518, 0xD, &v28, &v48);
+                    func_8023E724(gCameraMotion, 0xD, &v28, &v48);
                     break;
                 }
                 gMarks[0][gMarkCount].p = v38;
@@ -195,84 +195,84 @@ void func_8026BA68(s32 arg0) {
         break;
     case 10: {
         s32 r = 0;
-        if (D_8007DB78.unk48[arg0] == 1) {
+        if (gEffectState.unk48[arg0] == 1) {
             r = func_80268E6C(5, -6);
         }
-        if (r == -6 || D_8007DB78.unk9 == 1) {
+        if (r == -6 || gEffectState.unk9 == 1) {
             if (D_80075500[arg0] == 0) {
                 D_80075500[arg0] = func_80109918(D_8007558C, 0x7F, D_216C56);
             }
             func_8026B858(arg0);
-            if (D_8007DB78.unk48[arg0] == 1) {
-                func_8029FB2C(D_8007558C, 2.0f, D_8007DB78.e[arg0].f6C * 300.0f, (u32)(D_8007DB78.e[arg0].f6C * 250.0f) & 0xFF,
-                              (u32)(D_8007DB78.e[arg0].f6C * 143.0f) & 0xFF, 0);
+            if (gEffectState.unk48[arg0] == 1) {
+                func_8029FB2C(D_8007558C, 2.0f, gEffectState.e[arg0].f6C * 300.0f, (u32)(gEffectState.e[arg0].f6C * 250.0f) & 0xFF,
+                              (u32)(gEffectState.e[arg0].f6C * 143.0f) & 0xFF, 0);
                 {
                 f32 f;
-                if (D_8007DB78.e[arg0].f6C < 1.0f) {
-                    D_8007DB78.e[arg0].f6C += D_8007DB78.unk14 * 0.0065f;
-                    if (1.0f < D_8007DB78.e[arg0].f6C) {
-                        D_8007DB78.e[arg0].f6C = 1.0f;
+                if (gEffectState.e[arg0].f6C < 1.0f) {
+                    gEffectState.e[arg0].f6C += gEffectState.unk14 * 0.0065f;
+                    if (1.0f < gEffectState.e[arg0].f6C) {
+                        gEffectState.e[arg0].f6C = 1.0f;
                     }
                 } else {
-                    D_8007DB78.e[arg0].f6C = 1.0f;
+                    gEffectState.e[arg0].f6C = 1.0f;
                 }
                 }
             } else {
-                D_8007DB78.e[arg0].f6C -= D_8007DB78.e[arg0].f6C * 0.15f;
+                gEffectState.e[arg0].f6C -= gEffectState.e[arg0].f6C * 0.15f;
             }
-            if (0.0f < D_8007DB78.e[arg0].f78) {
-                D_8007DB78.e[arg0].f78 -= D_8007DB78.e[arg0].f78 * 0.05f;
+            if (0.0f < gEffectState.e[arg0].f78) {
+                gEffectState.e[arg0].f78 -= gEffectState.e[arg0].f78 * 0.05f;
             } else {
-                D_8007DB78.e[arg0].f78 = 0.0f;
+                gEffectState.e[arg0].f78 = 0.0f;
             }
-            D_8007DB78.e[arg0].f70 += D_8007DB78.e[arg0].f6C * (D_8007DB78.unk14 * 0.5f);
+            gEffectState.e[arg0].f70 += gEffectState.e[arg0].f6C * (gEffectState.unk14 * 0.5f);
         } else {
             if (D_80075500[arg0] != 0) {
                 func_80109A1C(D_80075500[arg0]);
                 D_80075500[arg0] = 0;
             }
-            D_8007DB78.e[arg0].f6C -= D_8007DB78.e[arg0].f6C * 0.25f;
+            gEffectState.e[arg0].f6C -= gEffectState.e[arg0].f6C * 0.25f;
             func_8026B858(arg0);
         }
         break;
     }
     case 2:
-        if (D_8007DB78.unk48[arg0] == 1) {
+        if (gEffectState.unk48[arg0] == 1) {
             u32 i;
             switch (arg0) {
             case 0:
-                func_8023E724(D_80075518, D_80072BC8, D_80030F90, &v28);
+                func_8023E724(gCameraMotion, D_80072BC8, D_80030F90, &v28);
                 break;
             case 1:
-                func_8023E724(D_80075518, D_80072BCC, D_80030F9C, &v28);
+                func_8023E724(gCameraMotion, D_80072BCC, D_80030F9C, &v28);
                 break;
             }
-            for (i = 0; (f32)i < D_8007DB78.e[arg0].f6C * 0.125f; i++) {
+            for (i = 0; (f32)i < gEffectState.e[arg0].f6C * 0.125f; i++) {
                 f32 a;
                 v18.x = v18.z = 0.0f;
                 v18.y = randomScaled(0.5f) + 0.05f;
-                a = D_8007DB78.e[arg0].f6C * 0.041666668f + randomScaled(0.2f);
+                a = gEffectState.e[arg0].f6C * 0.041666668f + randomScaled(0.2f);
                 func_80299D50(0x2C, &v28, &v18, a, randomScaled(0.5f) + 0.08f, 1);
             }
-            if (D_8007DB78.e[arg0].f6C < 48.0f) {
-                D_8007DB78.e[arg0].f6C += D_8007DB78.unk14 * 0.15f;
+            if (gEffectState.e[arg0].f6C < 48.0f) {
+                gEffectState.e[arg0].f6C += gEffectState.unk14 * 0.15f;
             } else {
-                D_8007DB78.e[arg0].f6C = 48.0f;
+                gEffectState.e[arg0].f6C = 48.0f;
             }
         } else {
-            D_8007DB78.e[arg0].f6C -= D_8007DB78.unk14 * 0.5f;
-            if (D_8007DB78.e[arg0].f6C < 0.0f) {
-                D_8007DB78.e[arg0].f6C = 0.0f;
+            gEffectState.e[arg0].f6C -= gEffectState.unk14 * 0.5f;
+            if (gEffectState.e[arg0].f6C < 0.0f) {
+                gEffectState.e[arg0].f6C = 0.0f;
             }
         }
         break;
     case 29:
-        if (D_8007DB78.unk48[arg0] == 1) {
-            D_8007DB78.unk20 = 1;
-            D_8007DB78.unk23 = 1;
+        if (gEffectState.unk48[arg0] == 1) {
+            gEffectState.unk20 = 1;
+            gEffectState.unk23 = 1;
             func_8026413C(2);
-            D_8007DB78.e[arg0].f74 = 0.0f;
-            D_8007DB78.e[arg0].f78 = 0.0f;
+            gEffectState.e[arg0].f74 = 0.0f;
+            gEffectState.e[arg0].f78 = 0.0f;
             func_8026B618(arg0, 2);
             D_80075580 = 0;
             D_800755F8 = 0;
@@ -280,15 +280,15 @@ void func_8026BA68(s32 arg0) {
             D_80031211 = 1;
             break;
         }
-        if (D_8007DB78.unk48[arg0] != 2) {
+        if (gEffectState.unk48[arg0] != 2) {
             break;
         }
         setMem(mtx, 0, 0x30);
         {
-            u32 c = D_8007DB78.e[arg0].f6C;
+            u32 c = gEffectState.e[arg0].f6C;
             color = c;
         }
-        if (D_8007DB78.e[arg0].f78 < 2.0f) {
+        if (gEffectState.e[arg0].f78 < 2.0f) {
             model.pos = *(Vec3 *)gView;
             model.rx = 90.0f - ((Cam *)gView)->r[0];
             model.ry = -((Cam *)gView)->r[1];
@@ -339,45 +339,45 @@ void func_8026BA68(s32 arg0) {
             loadedObject = model.unk80;
             func_802244AC(&model, 1);
             func_8023981C(gView + 0x3C);
-            if (D_8007DB78.e[arg0].f6C < 255.0f) {
-                D_8007DB78.e[arg0].f6C += 0.8f;
+            if (gEffectState.e[arg0].f6C < 255.0f) {
+                gEffectState.e[arg0].f6C += 0.8f;
             } else {
-                D_8007DB78.e[arg0].f6C = 255.0f;
+                gEffectState.e[arg0].f6C = 255.0f;
             }
-            if (D_8007DB78.e[arg0].f70 < 255.0f) {
-                D_8007DB78.e[arg0].f70 += 0.15f;
+            if (gEffectState.e[arg0].f70 < 255.0f) {
+                gEffectState.e[arg0].f70 += 0.15f;
             } else {
-                D_8007DB78.e[arg0].f70 = 255.0f;
+                gEffectState.e[arg0].f70 = 255.0f;
             }
         }
-        D_8007DB78.e[arg0].f74 += D_8007DB78.unk14 * 0.5f;
-        if (200.0f < D_8007DB78.e[arg0].f74 && D_8007DB78.e[arg0].f78 == 0.0f) {
+        gEffectState.e[arg0].f74 += gEffectState.unk14 * 0.5f;
+        if (200.0f < gEffectState.e[arg0].f74 && gEffectState.e[arg0].f78 == 0.0f) {
             func_8022DDD0(4, 0x32, 0, 0, 0);
-            D_8007DB78.e[arg0].f78 = 1.0f;
+            gEffectState.e[arg0].f78 = 1.0f;
             func_8029FD28();
         }
-        if (D_8007DB78.e[arg0].f78 == 1.0f) {
+        if (gEffectState.e[arg0].f78 == 1.0f) {
             if (!(func_8022DEA0() & 0xFF)) {
                 func_802601CC();
                 if (D_8005E9CC == -1) {
                     func_8022DDD0(5, 0x32, 0, 0, 0);
-                    D_8007DB78.unk23 = 0;
-                    D_8007DB78.unk20 = 0;
-                    func_8023DF7C(gCamera, D_80075518, 1, 0xA, 0, 2);
+                    gEffectState.unk23 = 0;
+                    gEffectState.unk20 = 0;
+                    start_motion(gCamera, gCameraMotion, 1, 0xA, 0, 2);
                     set_slot_actor(-1, 1);
                     request_actor_scene(-1, 1, 0);
                     D_80031211 = 0;
                     D_80030C74 = 5;
                 } else {
                     D_80031211 = 1;
-                    D_8007DB78.unk23 = 1;
+                    gEffectState.unk23 = 1;
                 }
             }
         }
         func_8026B618(arg0, 2);
         break;
     }
-    if (!(D_8007DB78.unk2C[arg0] & 1)) {
-        D_8007DB78.unk40[arg0] += D_8007DB78.unk14;
+    if (!(gEffectState.unk2C[arg0] & 1)) {
+        gEffectState.unk40[arg0] += gEffectState.unk14;
     }
 }

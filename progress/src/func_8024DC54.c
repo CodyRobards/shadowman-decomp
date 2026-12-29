@@ -4,8 +4,8 @@ typedef struct { u8 pad00[0x18]; Vec pos; Vec snd; u8 pad30[0x3C]; Motion *motio
 typedef struct { u8 pad00[0xC]; Vec vel; } Setup;
 typedef struct { u8 pad00[8]; Actor *actor; Setup *setup; } Event;
 extern s32 D_80052774;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 void func_8024DC54(Event *event) {
     Actor *a = event->actor;
     Motion *m = a->motion;
@@ -29,8 +29,8 @@ void func_8024DC54(Event *event) {
             m->phase = 3;
             m->vel = m->full;
         }
-        c = func_801132A0(a->pos.y * 0.017453294f);
-        s = func_80113BE0(a->pos.y * 0.017453294f);
+        c = math_cos(a->pos.y * 0.017453294f);
+        s = math_sin(a->pos.y * 0.017453294f);
         m->org.x = a->snd.x - c * 256.0f;
         m->org.z = a->snd.z + s * 256.0f;
         m->rad.x = c * 256.0f;
@@ -86,7 +86,7 @@ void func_8024DC54(Event *event) {
             a->pos.z += m->vel.z;
         }
     orbit:
-        c = func_801132A0((a->pos.y - m->yaw) * 0.017453294f);
+        c = math_cos((a->pos.y - m->yaw) * 0.017453294f);
         a->snd.x = m->org.x + m->rad.x * c;
         a->snd.z = m->org.z + m->rad.z * c;
         break;

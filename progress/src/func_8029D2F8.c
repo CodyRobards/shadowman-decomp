@@ -27,7 +27,7 @@ typedef struct {
 typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029D2F8;
 typedef struct { s32 pad; f32 step; } Step_8029D2F8;
 typedef struct { u8 pad[0x24]; Vec3_8029D2F8 pos; } Cam_8029D2F8;
-extern Time_8029D2F8 D_8007DB78;
+extern Time_8029D2F8 gEffectState;
 extern Step_8029D2F8 D_8007DB88;
 extern Cam_8029D2F8 gCamera;
 extern s32 D_8002C6C4;
@@ -52,9 +52,9 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
             obj->state++;
         }
     } else {
-        obj->vel.y += D_8007DB78.unk14 * *(f32 *)0x215CBC;
-        obj->unk4C += D_8007DB78.unk14 * *(f32 *)0x215CC0;
-        obj->unk54 -= D_8007DB78.unk14;
+        obj->vel.y += gEffectState.unk14 * *(f32 *)0x215CBC;
+        obj->unk4C += gEffectState.unk14 * *(f32 *)0x215CC0;
+        obj->unk54 -= gEffectState.unk14;
         if (obj->unk54 <= 0.0f) {
             obj->unk54 = 0.0f;
         }

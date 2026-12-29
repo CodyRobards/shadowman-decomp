@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80296BC0();
+void *spawn_particle();
 extern char D_80036CB0[];
 
 void *func_802A2C1C(s32 arg0) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(arg0, 0, D_80036CB0);
+    temp_v0 = spawn_particle(arg0, 0, D_80036CB0);
     if (temp_v0 != NULL) {
         temp_fv0 = *(f32 *)0x216068;
         M2C_FIELD(temp_v0, u8 *, 0x72) |= 8;

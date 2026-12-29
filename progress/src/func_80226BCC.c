@@ -20,14 +20,14 @@ extern s16 D_80059404;
 extern V80226BCC D_80059410;
 extern s16 D_8005941C;
 extern O80226BCC *gView;
-extern s32 D_80061A10;
+extern s32 gActiveModel;
 
 #define CMD(pkt, a, b) { Gfx80226BCC *_g = (Gfx80226BCC *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
 void func_80226BCC(void)
 {
     f32 mf[4][4];
-    s32 arg = D_80061A10;
+    s32 arg = gActiveModel;
     void *mtx;
     s32 s;
     Gfx80226BCC *dl;

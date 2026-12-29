@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-extern M2C_UNK D_80075518;
+M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
 void func_802CEDC8(void) {
-    func_8023DF7C(&gCamera, &D_80075518, -1, 0xA, 0, 0);
+    start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 0);
 }
 

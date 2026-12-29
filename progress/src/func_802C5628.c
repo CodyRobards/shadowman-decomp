@@ -17,13 +17,13 @@ typedef struct {
 extern State5628 D_8006A510;
 extern s32 gInputHeld;
 extern Obj5628 gCamera;
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 s32 func_802C4308(void);
 void func_802C5290(void);
 void func_802C651C(void);
-void func_802BAAF8(Vec5628 *, Vec5628 *, f32);
+void trace_line_mode1(Vec5628 *, Vec5628 *, f32);
 f32 func_802C880C(Target5628 *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 
 static inline void rotate(Vec5628 *out, Vec5628 *in, f32 m[3][3]) {
     out->x = in->x * m[0][0] + in->y * m[0][1] + in->z * m[0][2];
@@ -33,7 +33,7 @@ static inline void rotate(Vec5628 *out, Vec5628 *in, f32 m[3][3]) {
 
 void func_802C5628(void) {
     if (func_802C4308() != 0 && !(gInputHeld & 4)) {
-        func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
+        start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
         return;
     }
     {
@@ -57,9 +57,9 @@ void func_802C5628(void) {
         end.x += gCamera.pos.x;
         end.y += gCamera.pos.y;
         end.z += gCamera.pos.z;
-        func_802BAAF8(&start, &end, 1.0f);
+        trace_line_mode1(&start, &end, 1.0f);
         if (D_8006A510.target == 0 || D_8006A510.unk78 == 0 || !(D_8006A510.target->flags & 8)) {
-    func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
+    start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
             return;
         }
         {
@@ -75,5 +75,5 @@ void func_802C5628(void) {
             }
         }
     }
-    func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
+    start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
 }

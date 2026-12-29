@@ -8,10 +8,10 @@ extern s32 D_80074BF4;
 extern s32 gAltViewActive;
 extern s32 D_80075558;
 extern s32 D_8007BEA8;
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 inline static int inline_fn(s16 arg0)
 {
-  return D_8007DB78[arg0 + 0x2C] & 1;
+  return gEffectState[arg0 + 0x2C] & 1;
 }
 
 void func_802473F0(void *arg0)

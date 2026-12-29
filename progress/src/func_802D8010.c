@@ -7,7 +7,7 @@ extern s8 D_8002C1BC;
 extern char *D_80052778;
 extern s32 D_800591E0;
 extern s16 D_8007DB74;
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 void func_8022AD94(s32);
 void func_80103B98(s32);
 void func_8022AD04(void *, s32);
@@ -32,8 +32,8 @@ void func_802D8010(void) {
         D_8002C1BC = 1;
         D_80052778 = D_25C440;
     }
-    if (D_8007DB78[2] == 0 && D_8007DB78[0x8C] != 5) {
-        D_8007DB78[4] = 0;
+    if (gEffectState[2] == 0 && gEffectState[0x8C] != 5) {
+        gEffectState[4] = 0;
     }
     D_8007DB74 = 0;
 }

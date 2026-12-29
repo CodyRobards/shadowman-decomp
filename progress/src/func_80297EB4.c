@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80296BC0();
+void *spawn_particle();
 extern char D_80036D88[];
 
 typedef struct { unsigned char pad_0[12]; float field_C; float field_10; float field_14; unsigned char pad_18[52]; float field_4C; float field_50; float field_54; } __repair_record_temp_v0;
@@ -20,7 +20,7 @@ void func_80297EB4(s32 arg0) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = func_80296BC0(arg0, 0, D_80036D88);
+    temp_v0 = spawn_particle(arg0, 0, D_80036D88);
     if (temp_v0 != NULL) {
         temp_fv0 = *(f32 *)0x21594C;
         ((__repair_record_temp_v0*)temp_v0)->field_4C = (f32) *(f32 *)0x215948;

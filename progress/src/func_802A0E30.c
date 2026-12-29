@@ -6,13 +6,13 @@ typedef struct {
     Vec3f pos; f32 mC; f32 m10; f32 m14; Vec3f vel; u8 pad24[8]; f32 angle; u8 pad30[8]; f32 spin; u8 pad3C[0x10];
     f32 size; f32 maxLife; f32 life; f32 frame; f32 rate; u8 pad60[0x12]; u8 flags;
 } Particle;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 Vert *alloc_vertices(s32);
 void func_8022E6D0(Vert *, s32, s32, Particle *);
 Frame *acquireObject(s32);
 extern Frame *loadedObject;
-extern Timer D_8007DB78;
+extern Timer gEffectState;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
 
 void func_802A0E30(Particle *p) {
@@ -22,13 +22,13 @@ void func_802A0E30(Particle *p) {
     u32 a;
     u32 color;
 
-    p->pos.x += p->vel.x * D_8007DB78.step;
-    p->pos.y += p->vel.y * D_8007DB78.step;
-    p->pos.z += p->vel.z * D_8007DB78.step;
+    p->pos.x += p->vel.x * gEffectState.step;
+    p->pos.y += p->vel.y * gEffectState.step;
+    p->pos.z += p->vel.z * gEffectState.step;
     p->vel.y *= 0.98f;
     p->angle += p->spin;
     p->size = p->frame / p->maxLife * p->mC + 6.5f;
-    p->frame += p->rate * D_8007DB78.step;
+    p->frame += p->rate * gEffectState.step;
     if (p->frame > (s32) (p->maxLife - 1.0f)) {
         p->frame = (s32) (p->maxLife - 1.0f);
         p->life = 0.0f;
@@ -38,8 +38,8 @@ void func_802A0E30(Particle *p) {
         v = alloc_vertices(4);
         if (v != NULL) {
             frame = p->frame;
-            x = p->size * (func_801132A0(p->angle * 0.017453294f) * 4.0f);
-            y = p->size * (func_80113BE0(p->angle * 0.017453294f) * 4.0f);
+            x = p->size * (math_cos(p->angle * 0.017453294f) * 4.0f);
+            y = p->size * (math_sin(p->angle * 0.017453294f) * 4.0f);
             v[0].z = 0;
             v[1].z = 0;
             v[2].z = 0;

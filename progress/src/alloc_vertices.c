@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8021E344(s32);                         /* extern */
 extern s32 D_800569B8;
 
-void func_8021E37C(s32 arg0) {
+void alloc_vertices(s32 arg0) {
     if (D_800569B8 & 0xF) {
         func_8021E344(1);
     }

@@ -1,7 +1,7 @@
-f32 func_801132A0(f32);
+f32 math_cos(f32);
 s32 randomNext(void);
-f32 func_80113BE0(f32);
-s32 func_8021FB8C(s32, s32, s16, s16, s32, s32, s32 *, s32, s32, s32, s32, s32, s32, s32);
+f32 math_sin(f32);
+s32 queue_sprite(s32, s32, s16, s16, s32, s32, s32 *, s32, s32, s32, s32, s32, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
   u8 pad0[0x18];
@@ -15,19 +15,19 @@ typedef struct {
   u8 pad58[0x1A];
   u8 flags;
 } Particle;
-Particle *func_80296BC0(Vec3 *, s32, s32 *);
-extern s16 D_8002C110;
-extern s16 D_8002C112;
+Particle *spawn_particle(Vec3 *, s32, s32 *);
+extern s16 gScreenWidth;
+extern s16 gScreenHeight;
 extern s32 D_80036AF8;
 extern s32 D_80036D48;
 extern s32 D_80036D50;
 typedef struct { u8 pad[0x24]; Vec3 pos; } CameraOrigin;
 extern CameraOrigin gCamera;
 typedef struct { u8 pad[0x14]; f32 dt; u8 pad18[8]; u8 active; } EffectState;
-extern EffectState D_8007DB78;
+extern EffectState gEffectState;
 typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Effect;
 
-void func_8029A778(Effect *arg0)
+void update_ring_effect(Effect *arg0)
 {
   Vec3 pos;
   Particle *p;
@@ -43,9 +43,9 @@ void func_8029A778(Effect *arg0)
   else radius = arg0->f54 * 2.0f + 32.0f;
   pos.y = gCamera.pos.y - 150.0f;
   for (i = 0; i < 2; i++) {
-    pos.x = gCamera.pos.x + func_80113BE0((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
-    pos.z = gCamera.pos.z + -func_801132A0((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
-    p = func_80296BC0(&pos, 0, &D_80036D48);
+    pos.x = gCamera.pos.x + math_sin((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
+    pos.z = gCamera.pos.z + -math_cos((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
+    p = spawn_particle(&pos, 0, &D_80036D48);
     if (p != NULL) {
       p->f54 = p->f50 = 70.0f;
       p->rot.x = p->rot.z = 0.0f;
@@ -56,9 +56,9 @@ void func_8029A778(Effect *arg0)
     }
   }
   origin = &gCamera;
-  pos.x = origin->pos.x + func_80113BE0((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
-  pos.z = origin->pos.z + -func_801132A0((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
-  p = func_80296BC0(&pos, 0, &D_80036D50);
+  pos.x = origin->pos.x + math_sin((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
+  pos.z = origin->pos.z + -math_cos((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
+  p = spawn_particle(&pos, 0, &D_80036D50);
   if (p != NULL) {
     p->vel.y = 0.0f;
     v = p->vel.y;
@@ -71,21 +71,21 @@ void func_8029A778(Effect *arg0)
   }
   arg0->f28 += 8.0f;
   t = arg0->f54;
-  arg0->f54 = t - D_8007DB78.dt;
+  arg0->f54 = t - gEffectState.dt;
   if (arg0->f54 <= 0.0f) arg0->f54 = 0.0f;
   if (t >= 90.0f) {
     t = 10.0f - (t - 90.0f);
-    if (arg0->f54 < 90.0f) D_8007DB78.active = 1;
+    if (arg0->f54 < 90.0f) gEffectState.active = 1;
   } else if (t >= 80.0f) {
     t = t - 80.0f;
   } else if (t >= 20.0f) {
     return;
   } else if (t >= 10.0f) {
     t = 10.0f - (t - 10.0f);
-    if (arg0->f54 < 10.0f) D_8007DB78.active = 0;
+    if (arg0->f54 < 10.0f) gEffectState.active = 0;
   }
   alpha = t * 25.5f;
   if (((u8 *) &alpha)[3]) {
-    func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, &D_80036AF8, 0, 0, 3, 0xFF, 0xFF, 0xFF, ((u8 *) &alpha)[3]);
+    queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, &D_80036AF8, 0, 0, 3, 0xFF, 0xFF, 0xFF, ((u8 *) &alpha)[3]);
   }
 }

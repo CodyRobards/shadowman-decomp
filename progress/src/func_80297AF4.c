@@ -4,7 +4,7 @@ extern int D_80036B24;
 extern char D_80036D80[];
 u32 randomNext(void);
 f32 randomScaled(f32);
-void *func_80296BC0(s32, int *, char *);
+void *spawn_particle(s32, int *, char *);
 
 typedef struct {
     u8 pad_00[0x4C];
@@ -24,7 +24,7 @@ void *func_80297AF4(s32 arg0) {
     f32 offset;
     S_func_80297AF4_result *result;
 
-    result = func_80296BC0(arg0, &D_80036B1C, D_80036D80);
+    result = spawn_particle(arg0, &D_80036B1C, D_80036D80);
     if (result != NULL) {
         random = randomNext();
         scale = *(f32 *)0x215934;

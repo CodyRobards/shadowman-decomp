@@ -28,7 +28,7 @@ typedef struct
   u8 b;
   u8 a;
 } Rgba802987DC;
-extern Time802987DC D_8007DB78;
+extern Time802987DC gEffectState;
 extern Rgba802987DC D_80061A04;
 extern s32 loadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -48,18 +48,18 @@ void func_802987DC(Obj802987DC *obj)
 {
   s32 n;
   f32 s;
-  obj->unk2C += D_8007DB78.dt * (*((f32 *) 0x2159CC));
+  obj->unk2C += gEffectState.dt * (*((f32 *) 0x2159CC));
   obj->size *= *((f32 *) 0x2159D0);
-  obj->x += obj->vx * D_8007DB78.dt;
-  obj->y += obj->vy * D_8007DB78.dt;
-  obj->z += obj->vz * D_8007DB78.dt;
-  obj->unk54 -= D_8007DB78.dt;
+  obj->x += obj->vx * gEffectState.dt;
+  obj->y += obj->vy * gEffectState.dt;
+  obj->z += obj->vz * gEffectState.dt;
+  obj->unk54 -= gEffectState.dt;
   if (obj->unk54 <= 0.0f)
   {
     obj->unk54 = 0.0f;
   }
   n = func_80296698(2) - 1;
-  obj->frame += obj->unk5C * D_8007DB78.dt;
+  obj->frame += obj->unk5C * gEffectState.dt;
   if ((n != 0) && (obj->frame > n))
   {
     obj->frame = ((s32) obj->frame) % n;

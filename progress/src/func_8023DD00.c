@@ -20,7 +20,7 @@ extern u8 gCamera[];
 void func_8022F9D8(Seq *);
 void anglesToMatrix(f32 *, f32 *);
 void func_8023B094(void *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80246720(Obj *, u8 *);
 
 void func_8023DD00(u8 *arg0, Obj *obj) {
@@ -59,7 +59,7 @@ void func_8023DD00(u8 *arg0, Obj *obj) {
                                 obj->flags[i] |= 2;
                                 obj->times[i] = *len;
                                 if (link != 0 && link->anim >= 0) {
-                                    func_8023DF7C(arg0, obj, link->anim, 10, link->blend, i);
+                                    start_motion(arg0, obj, link->anim, 10, link->blend, i);
                                 }
                                 break;
                             }

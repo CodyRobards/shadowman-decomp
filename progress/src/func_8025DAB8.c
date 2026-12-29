@@ -1,16 +1,16 @@
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 void func_8025DAB8(f32 *arg0, f32 (*mf)[3])
 {
     f32 sx, cx, sy, cy, sz, cz;
     f32 sycz, cycz, sysz, cysz;
 
-    sx = func_80113BE0(arg0[0]);
-    cx = func_801132A0(arg0[0]);
-    sy = func_80113BE0(arg0[1]);
-    cy = func_801132A0(arg0[1]);
-    sz = func_80113BE0(arg0[2]);
-    cz = func_801132A0(arg0[2]);
+    sx = math_sin(arg0[0]);
+    cx = math_cos(arg0[0]);
+    sy = math_sin(arg0[1]);
+    cy = math_cos(arg0[1]);
+    sz = math_sin(arg0[2]);
+    cz = math_cos(arg0[2]);
 
     sycz = sy * cz;
     cycz = cy * cz;

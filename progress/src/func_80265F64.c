@@ -23,7 +23,7 @@ extern Vec65F64 *gView;
 extern Cam65F64 D_8006A510;
 extern s32 D_8006A5B4;
 extern s32 gAltViewActive;
-extern Hdr65F64 D_80075518;
+extern Hdr65F64 gCameraMotion;
 extern char gCamera[];
 extern char D_8007558C[];
 extern f32 D_8007559C[3][3];
@@ -52,11 +52,11 @@ void func_80265F64(s32 arg0) {
     switch (arg0) {
     case 0:
         dir = first;
-        func_8023E724(&D_80075518, 9, D_80030EC0, &pos);
+        func_8023E724(&gCameraMotion, 9, D_80030EC0, &pos);
         break;
     case 1:
         dir = second;
-        func_8023E724(&D_80075518, 0xD, D_80030ECC, &pos);
+        func_8023E724(&gCameraMotion, 0xD, D_80030ECC, &pos);
         break;
     }
     speed = *(f32 *)0x20DEDC;
@@ -77,7 +77,7 @@ void func_80265F64(s32 arg0) {
     } else {
         rot65F64(&vel, D_8007559C, &dir);
     }
-    if (!(D_80075518.table[D_80075518.idx].flags & 0x20)) {
+    if (!(gCameraMotion.table[gCameraMotion.idx].flags & 0x20)) {
         D_8006A5B4 = 3;
         if (D_800458F0 != 0) {
             func_802401D0(gCamera, &pos, 1.0f);

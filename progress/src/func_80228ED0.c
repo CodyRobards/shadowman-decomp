@@ -7,7 +7,7 @@ typedef struct {
 } Rec670;
 
 extern s32 D_80059670;
-extern u16 D_8002C112;
+extern u16 gScreenHeight;
 extern s32 D_8002D18C;
 extern s32 D_8004AE18;
 extern s8 D_8007DB7E;
@@ -33,7 +33,7 @@ void func_80228ED0(s32 arg0, s16 arg1)
     base->f10 = 0;
     base->f4 = temp_v0;
     base->fC = 0;
-    val = D_8002C112;
+    val = gScreenHeight;
     D_8007DB7E = 1;
     base->f8 = (f32)val;
     D_8002D18C = func_80221E98(0x35, val);

@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0xB]; u8 paused; u8 padC[8]; f32 dt; } State_D250;
 extern u8 *loadedObject;
 extern u32 gMarkCount;
 extern Mark_D250 gMarks[2][30];
-extern State_D250 D_8007DB78;
+extern State_D250 gEffectState;
 u8 *alloc_vertices(s32);
 void queue_primitive(u8 *, s32, s32, u8, u8, u8 *);
 void set_vertex(u8 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
@@ -14,14 +14,13 @@ u8 *acquireObject(s32);
 
 /**
  * Draws the fading ribbon trail: for each pair of consecutive marks it emits one textured quad whose
- * corners are the two mark rows, colours it with the orange-to-yellow gradient running along the
- * trail, and sets its alpha from the mark's remaining life. Each quad goes into a fresh vertex buffer
- * that is queued for rendering, then both marks' life decays by half the frame delta while the game is
- * not paused.
+ * corners are the two mark rows, colours it with the orange-to-yellow gradient running along the trail,
+ * and sets its alpha from the mark's remaining life. Each quad goes into a fresh vertex buffer that is
+ * queued for rendering, then both marks' life decays by half the frame delta while the game is not paused.
  */
 void draw_mark_ribbon(void)
 {
-    struct { u32 color; u32 pad[3]; } c;
+    struct { u32 color; u32 pad[3]; } alpha;
     Vec3_D250 points[4];
     Color_D250 colors[4];
     f32 u[4];
@@ -76,30 +75,33 @@ void draw_mark_ribbon(void)
         colors[0].r = ((u8 *)&r)[3];
         colors[0].g = ((u8 *)&g)[3];
         colors[0].b = ((u8 *)&b)[3];
-red = nextRed; r = nextRed; green = nextGreen; g = nextGreen; blue = nextBlue; b = nextBlue;
+        red = nextRed; r = nextRed;
+        green = nextGreen; g = nextGreen;
+        blue = nextBlue; b = nextBlue;
         colors[3].r = ((u8 *)&r)[3];
         colors[3].g = ((u8 *)&g)[3];
         colors[3].b = ((u8 *)&b)[3];
         tex = nextTex;
         colors[1] = colors[0];
         colors[2] = colors[3];
-        c.color = w * 10.2f;
+        /* Alpha of this segment: life runs 0..25, so 10.2 scales it to 0..255. */
+        alpha.color = w * 10.2f;
         vtx = alloc_vertices(4);
         if (vtx == NULL) {
             return;
         }
         for (j = 0; j < 4; j++) {
-            set_vertex(vtx + j * 0x10, points[j].x, points[j].y, points[j].z, 0, u[j], v[j], colors[j].r, colors[j].g, colors[j].b, ((u8 *)&c.color)[3], loadedObject + 0x10);
+            set_vertex(vtx + j * 0x10, points[j].x, points[j].y, points[j].z, 0, u[j], v[j], colors[j].r, colors[j].g, colors[j].b, ((u8 *)&alpha.color)[3], loadedObject + 0x10);
         }
         if (loadedObject != NULL) {
             queue_primitive(vtx, 0, 0, 4, 0, loadedObject + 0x10);
         }
-        if (D_8007DB78.paused == 0) {
+        if (gEffectState.paused == 0) {
             if (gMarks[0][i].w > 0.0f) {
-                gMarks[0][i].w -= D_8007DB78.dt * 0.5f;
+                gMarks[0][i].w -= gEffectState.dt * 0.5f;
             }
             if (gMarks[1][i].w > 0.0f) {
-                gMarks[1][i].w -= D_8007DB78.dt * 0.5f;
+                gMarks[1][i].w -= gEffectState.dt * 0.5f;
             }
             if (gMarks[0][i].w < 0.0f) {
                 gMarks[0][i].w = 0.0f;

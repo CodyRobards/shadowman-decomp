@@ -8,7 +8,7 @@ extern s32 D_80044E90;
 extern Base gContacts;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
-extern Dat *D_80061A10;
+extern Dat *gActiveModel;
 void func_80239F50(void *, f32 *, void *);
 
 s32 func_80108EEC(void) {
@@ -36,8 +36,8 @@ s32 func_80108EEC(void) {
         if (c == NULL) {
             break;
         }
-        D_80061A10 = gContacts.ent[i].unk0;
-        a = D_80061A10->unk1C + c->unk8 * 16;
+        gActiveModel = gContacts.ent[i].unk0;
+        a = gActiveModel->unk1C + c->unk8 * 16;
         if (a != NULL) {
             b = gContacts.ent[i].unk4;
             if (b != NULL) {

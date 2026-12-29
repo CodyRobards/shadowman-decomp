@@ -92,16 +92,16 @@ typedef struct
 extern GroupState *D_80045404;
 extern S_D_80044EB0 gContacts;
 extern S_D_80044EB0 D_80045068;
-extern SceneState D_80075518;
+extern SceneState gCameraMotion;
 extern ViewState gCamera;
 extern Vec3 D_8007BDA8;
 extern Vec3 D_8007BE08;
-extern Mesh *D_80061A10;
+extern Mesh *gActiveModel;
 extern f32 D_8005EA30[];
 extern s16 D_80075546;
 extern u32 gInputHeld;
 void normalizeVec(Vec3 *);
-f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
+f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 void func_802BAC20(f32, f32);
 inline static void transform(Vec3 *out, const Vec3 *in, f32 matrix[3][3])
 {
@@ -129,7 +129,7 @@ void func_802BAF28(void)
   f32 movement;
   f32 direction;
   f32 limit;
-  if ((((state->loaded == 0) || (state->active == 0)) || (!(D_80075518.scenes[D_80075518.index].flags & 1))) || ((state->otherLoaded != 0) && (state->otherActive != 0)))
+  if ((((state->loaded == 0) || (state->active == 0)) || (!(gCameraMotion.scenes[gCameraMotion.index].flags & 1))) || ((state->otherLoaded != 0) && (state->otherActive != 0)))
   {
     return;
     if (1)
@@ -170,7 +170,7 @@ void func_802BAF28(void)
       {
         break;
       }
-      D_80061A10 = mesh;
+      gActiveModel = mesh;
       vertex = &mesh->vertices[region->vertex];
       if (vertex == NULL)
       {
@@ -206,8 +206,8 @@ void func_802BAF28(void)
       {
         goto next_entry;
       }
-      faces = &D_80061A10->faces[region->firstFace];
-      heights = D_80061A10->heights;
+      faces = &gActiveModel->faces[region->firstFace];
+      heights = gActiveModel->heights;
       j = 1;
       top = heights[faces->index].height;
       count = region->count;
@@ -286,7 +286,7 @@ void func_802BAF28(void)
     end.x += pos.x;
     end.y += pos.y;
     end.z += pos.z;
-    if (func_802BAAF8(&pos, &end, distance) != 0.0f)
+    if (trace_line_mode1(&pos, &end, distance) != 0.0f)
     {
       return;
     }

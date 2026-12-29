@@ -25,7 +25,7 @@ typedef struct {
 s32 func_80108AAC(s32, s32, s32);
 s32 func_80108B30(void);
 s32 randomNext(void);
-s32 func_8023DF7C(void *, s32, s32, s32, s32, s32);
+s32 start_motion(void *, s32, s32, s32, s32, s32);
 s32 func_802D3708(void);
 extern s32 D_80032700;
 extern s32 D_800458F0;
@@ -57,7 +57,7 @@ void func_80282740(void) {
         } else if (dist < 2250000.0f && (gActor->unk48 & 2)) {
             if (func_802D3708() == 1 && func_80108B30() == 0) {
                 gActor->unk9C = 500;
-                func_8023DF7C(gBody, gActor->unk10C, 1, 0, 0, 2);
+                start_motion(gBody, gActor->unk10C, 1, 0, 0, 2);
                 switch (randomNext() % 6) {
                 case 1:
                     func_80108AAC(0x36, 0x3F, 0x7FFF);
@@ -85,7 +85,7 @@ void func_80282740(void) {
         if (gActor->unk1C != 0) {
             gActor->unk1C = 0;
             if (func_80108B30() == 0) {
-                func_8023DF7C(gBody, gActor->unk10C, 3, 0, 0, 2);
+                start_motion(gBody, gActor->unk10C, 3, 0, 0, 2);
                 switch (randomNext() % 4) {
                 case 0:
                     snd = 0x3B;

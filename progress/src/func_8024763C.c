@@ -1,9 +1,9 @@
 typedef struct { f32 x, y, z; } Vec3_8024763C;
 typedef struct { u8 pad_0[0x24]; Vec3_8024763C pos; } Obj_80075568;
 typedef struct { s32 active; u8 pad_4[0x24]; Vec3_8024763C vel; } Shot_8024763C;
-extern void func_802BAAF8(f32 *, f32 *, f32);
+extern void trace_line_mode1(f32 *, f32 *, f32);
 extern s32 D_8002DC4C;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern u16 D_8003A4F4[];
 extern u8 gCamera[];
 
@@ -29,8 +29,8 @@ void func_8024763C(void *arg0) {
             end.x = obj->pos.x + shot->vel.x * D_8002DC4C;
             end.y = obj->pos.y + shot->vel.y * D_8002DC4C - *(f32 *)0x202C70;
             end.z = obj->pos.z + shot->vel.z * D_8002DC4C;
-            func_802BAAF8(&start.x, &end.x, 10.0f);
-            if (D_8006A588 == 0) {
+            trace_line_mode1(&start.x, &end.x, 10.0f);
+            if (gTraceResult == 0) {
                 obj->pos.x += shot->vel.x * D_8002DC4C;
                 obj->pos.y += shot->vel.y * D_8002DC4C;
                 obj->pos.z += shot->vel.z * D_8002DC4C;

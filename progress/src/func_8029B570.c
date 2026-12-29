@@ -35,7 +35,7 @@ Frame8029B570 *acquireObject(s32);
 void func_802973F4(void *, f32);
 extern Frame8029B570 *loadedObject;
 extern Col8029B570 D_800619F0;
-extern Time8029B570 D_8007DB78;
+extern Time8029B570 gEffectState;
 inline static s32 isBefore(s32 frame, s32 count)
 {
   return frame < count;
@@ -46,10 +46,10 @@ void func_8029B570(Obj8029B570 *arg0)
   f32 step;
   s32 frame;
   func_802973F4(arg0, 0.4f);
-  step = D_8007DB78.unk14 * (*((f32 *) 0x215B80));
+  step = gEffectState.unk14 * (*((f32 *) 0x215B80));
   arg0->unk4C = (arg0->unk54 / arg0->unk50) * (*((f32 *) 0x215B84));
   arg0->unk1C -= step;
-  arg0->unk54 -= D_8007DB78.unk14;
+  arg0->unk54 -= gEffectState.unk14;
   if (arg0->unk54 <= 0.0f)
   {
     arg0->unk54 = 0.0f;

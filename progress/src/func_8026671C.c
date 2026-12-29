@@ -14,7 +14,7 @@ extern void func_802A6548();
 extern s32 D_2178CC[];
 extern Triple D_80030F78;
 extern Triple D_80030F84;
-extern s32 D_80075518[];
+extern s32 gCameraMotion[];
 extern s32 D_80075598[];
 extern f32 D_0020DEEC;
 inline static float inline_fn(Triple *arg0, f32 *arg1)
@@ -45,12 +45,12 @@ void func_8026671C(s32 arg0)
   {
     case 0:
       t = D_80030F78;
-      func_8023E724(D_80075518, 9, (s32 *) (&t), sp28);
+      func_8023E724(gCameraMotion, 9, (s32 *) (&t), sp28);
       break;
 
     case 1:
       t = D_80030F84;
-      func_8023E724(D_80075518, 0xD, (s32 *) (&t), sp28);
+      func_8023E724(gCameraMotion, 0xD, (s32 *) (&t), sp28);
       break;
 
   }

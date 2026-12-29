@@ -25,8 +25,8 @@ extern struct {
 extern s32 D_80052774;
 extern f32 D_80030C70;
 extern s32 D_80072C1C, D_80074E60, D_800751A8;
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 void calcAnglesToTarget(f32 *, f32 *, f32 *);
 
 static inline void transform64180(Vec64180 *out, const Vec64180 *in, f32 m[3][3]) {
@@ -47,14 +47,14 @@ void func_80264180(Camera64180 *camera) {
 
     switch (D_800751A8) {
     case 0:
-        amplitude = func_801132A0((f32)(D_80074E60 + 30) * 0.008726647f) * 75.0f + 125.0f;
-        desired.x = player64180()->target.x + amplitude * func_80113BE0((f32)(D_80074E60 + 180) * 0.017453294f);
+        amplitude = math_cos((f32)(D_80074E60 + 30) * 0.008726647f) * 75.0f + 125.0f;
+        desired.x = player64180()->target.x + amplitude * math_sin((f32)(D_80074E60 + 180) * 0.017453294f);
         y = player64180()->target.y;
         if (D_80074E60 < 300) {
             y += (f32)(300 - D_80074E60);
         }
         desired.y = y;
-        desired.z = player64180()->target.z + amplitude * func_801132A0((f32)(D_80074E60 + 180) * 0.017453294f);
+        desired.z = player64180()->target.z + amplitude * math_cos((f32)(D_80074E60 + 180) * 0.017453294f);
         {
 CameraTarget64180 *t = D_80075558;
         target.x = t[D_80072C1C].target.x;
@@ -63,15 +63,15 @@ CameraTarget64180 *t = D_80075558;
         }
         break;
     case 1:
-        amplitude = func_801132A0((f32)(D_80074E60 + 30) * 0.008726647f) * 75.0f + 175.0f;
-        phase = func_80113BE0((f32)D_80074E60 * 0.017453294f) * 360.0f;
-        desired.x = player64180()->target.x + amplitude * func_80113BE0(phase * 0.017453294f);
+        amplitude = math_cos((f32)(D_80074E60 + 30) * 0.008726647f) * 75.0f + 175.0f;
+        phase = math_sin((f32)D_80074E60 * 0.017453294f) * 360.0f;
+        desired.x = player64180()->target.x + amplitude * math_sin(phase * 0.017453294f);
         y = player64180()->target.y;
         if (D_80074E60 < 200) {
             y += (f32)(50 - D_80074E60 / 4);
         }
         desired.y = y;
-        desired.z = player64180()->target.z + amplitude * func_801132A0(phase * 0.017453294f);
+        desired.z = player64180()->target.z + amplitude * math_cos(phase * 0.017453294f);
         {
 CameraTarget64180 *t = D_80075558;
         target.x = t[D_80072C1C].target.x;

@@ -9,7 +9,7 @@ typedef struct {
     f32 unk_54;
     f32 unk_58;
 } Obj_8029C5E4;
-extern Timer_8029C5E4 D_8007DB78;
+extern Timer_8029C5E4 gEffectState;
 extern s32 loadedObject;
 extern u8 D_8007BAB4[];
 s32 acquireObject(s32);
@@ -19,12 +19,12 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_8029C5E4(Obj_8029C5E4 *obj) {
     u32 alpha;
 
-    obj->x += obj->vx * D_8007DB78.dt;
-    obj->y += obj->vy * D_8007DB78.dt;
-    obj->z += obj->vz * D_8007DB78.dt;
-    obj->vy -= D_8007DB78.dt * *(f32 *)0x215C34;
+    obj->x += obj->vx * gEffectState.dt;
+    obj->y += obj->vy * gEffectState.dt;
+    obj->z += obj->vz * gEffectState.dt;
+    obj->vy -= gEffectState.dt * *(f32 *)0x215C34;
     func_80297174(obj, 0.89f);
-    obj->unk_54 -= D_8007DB78.dt;
+    obj->unk_54 -= gEffectState.dt;
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;
     }

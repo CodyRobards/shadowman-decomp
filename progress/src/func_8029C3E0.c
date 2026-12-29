@@ -1,7 +1,7 @@
 s32 func_80109A1C(s32);
 void func_80297254(void *);
 extern s32 D_80036B10[];
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 
 void func_8029C3E0(void *arg0) {
     s32 temp_a0;
@@ -13,7 +13,7 @@ void func_8029C3E0(void *arg0) {
             func_80109A1C(temp_a0);
             D_80036B10[*(u8 *)((u8 *)arg0 + 0x72)] = 0;
         }
-        base = D_8007DB78;
+        base = gEffectState;
         base[*(u8 *)((u8 *)arg0 + 0x72) + 0x48] = 0;
         *(s32 *)(base + *(u8 *)((u8 *)arg0 + 0x72) * 4 + 0x38) = 0;
         *(f32 *)((u8 *)arg0 + 0x50) = 0.0f;

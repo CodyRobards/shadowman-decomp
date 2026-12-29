@@ -31,7 +31,7 @@ extern s32 D_800753E4;
 extern SBF58 D_8007BF58;
 extern u8 D_8007C328;
 extern E14 *D_8007C440;
-extern SDB78 D_8007DB78;
+extern SDB78 gEffectState;
 extern u8 D_8007DB7A;
 
 void func_802D6340(void) {
@@ -57,9 +57,9 @@ void func_802D6340(void) {
     }
     if (D_8007BF58.unk370 >= *D_8007BF58.unk4) {
         if (func_802D688C() != 0) {
-            if ((u32)(D_8007DB78.unk8C - 4) < 2U) {
+            if ((u32)(gEffectState.unk8C - 4) < 2U) {
                 if (D_80045F88 == -1) {
-                    D_8007DB78.unk90 = 2;
+                    gEffectState.unk90 = 2;
                 }
                 waitPiDmaDone();
                 func_802D1C9C();

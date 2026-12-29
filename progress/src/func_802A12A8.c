@@ -33,14 +33,14 @@ typedef struct {
 } Particle802A12A8;
 typedef struct { u8 pad0[0x14]; f32 delta; } Clock802A12A8;
 
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 Vtx802A12A8 *alloc_vertices(s32);
 void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
 Tex802A12A8 *acquireObject(s32);
 void func_80297174(Particle802A12A8 *, f32);
 extern Tex802A12A8 *loadedObject;
-extern Clock802A12A8 D_8007DB78;
+extern Clock802A12A8 gEffectState;
 
 void func_802A12A8(Particle802A12A8 *p)
 {
@@ -59,19 +59,19 @@ void func_802A12A8(Particle802A12A8 *p)
             p->state++;
         }
     }
-    p->life -= D_8007DB78.delta;
+    p->life -= gEffectState.delta;
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    p->x += p->velX * D_8007DB78.delta;
-    p->y += p->velY * D_8007DB78.delta;
-    p->z += p->velZ * D_8007DB78.delta;
+    p->x += p->velX * gEffectState.delta;
+    p->y += p->velY * gEffectState.delta;
+    p->z += p->velZ * gEffectState.delta;
     if (!(p->flags & 1)) {
-        p->velY -= D_8007DB78.delta * -0.16f;
+        p->velY -= gEffectState.delta * -0.16f;
     }
-    p->rotX += p->spinX * D_8007DB78.delta;
-    p->rotY += p->spinY * D_8007DB78.delta;
-    p->rotZ += p->spinZ * D_8007DB78.delta;
+    p->rotX += p->spinX * gEffectState.delta;
+    p->rotY += p->spinY * gEffectState.delta;
+    p->rotZ += p->spinZ * gEffectState.delta;
     p->spinX *= 0.98f;
     func_80297174(p, p->drag);
     p->scale = p->size - p->life / p->duration * p->size;
@@ -83,8 +83,8 @@ void func_802A12A8(Particle802A12A8 *p)
         if (fadeAlpha != 0) {
             v = alloc_vertices(4);
             if (v != NULL) {
-                x = p->scale * (func_801132A0(p->rotX * 0.017453294f) * 16.0f);
-                y = p->scale * (func_80113BE0(p->rotX * 0.017453294f) * 16.0f);
+                x = p->scale * (math_cos(p->rotX * 0.017453294f) * 16.0f);
+                y = p->scale * (math_sin(p->rotX * 0.017453294f) * 16.0f);
                 v[0].z = 0;
                 v[1].z = 0;
                 v[2].z = 0;

@@ -19,9 +19,9 @@ typedef struct {
 
 extern Src418 *D_8005E9EC;
 extern s32 D_8005E9F0;
-extern Obj418 *D_80061A10;
+extern Obj418 *gActiveModel;
 extern State418 D_8006A510;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern s32 D_8006A5B0;
 extern s32 D_8006A5B4;
 void func_8024059C(s32, s32, f32, State418 *);
@@ -38,7 +38,7 @@ s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     obj = D_8005E9EC->unk64;
     tmp = D_8005E9EC->unk6C;
     state->unk78 = 0;
-    D_80061A10 = obj;
+    gActiveModel = obj;
     D_8005E9F0 = tmp;
     if (obj == 0) {
         goto fail;
@@ -70,6 +70,6 @@ fail:
         D_8006A5B0 = 1;
         func_802412CC();
     }
-    return D_8006A588;
+    return gTraceResult;
 }
 

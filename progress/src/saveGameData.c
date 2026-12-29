@@ -2,7 +2,7 @@ extern u8 D_8000031C[];
 extern u8 D_80000325;
 extern u8 D_80075B13;
 extern u8 D_80074BB3;
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 extern u8 D_80030630[];
 extern u8 entryStats[];
 extern u8 D_80075F20[];
@@ -92,7 +92,7 @@ void saveGameData(s32 task)
   header.bytes[0] = D_80000325;
   header.bytes[1] = D_80075B13;
   {
-    u8 *settings = D_8007DB78;
+    u8 *settings = gEffectState;
     header.bits.enabledA = settings[0xC] != 0;
     header.bits.enabledB = settings[0xD] != 0;
   }

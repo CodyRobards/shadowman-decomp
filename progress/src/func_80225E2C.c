@@ -45,7 +45,7 @@ extern u16 D_80059200[];
 extern u16 D_80059400, D_80059402, D_80059404, D_8005941C;
 extern View80225 *gView;
 extern Clip80225 *D_800619D8;
-extern Model80225 *D_80061A10;
+extern Model80225 *gActiveModel;
 s32 func_80224820(Model80225 *, u16, u16);
 
 static inline void updateFace80225(Face80225 *face, s32 index)
@@ -91,7 +91,7 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
     D_800591F2 += region->countB;
     D_800591F4 += region->countC;
 
-    model = D_80061A10;
+    model = gActiveModel;
     view = gView;
     x = view->x;
     y = view->y;

@@ -1,7 +1,7 @@
 extern f64 func_8011BDB0(f64);
 extern f32 randomScaled(f32);
 extern s32 D_8005276C;
-extern f32 D_8007DB78[];
+extern f32 gEffectState[];
 
 void func_80297748(f32 *arg0, f32 arg1)
 {
@@ -20,13 +20,13 @@ void func_80297748(f32 *arg0, f32 arg1)
     phase = arg1;
     z = func_8011BDB0(phase);
     z *= scale;
-    z *= D_8007DB78[5];
+    z *= gEffectState[5];
     arg0[0] = x + z;
     {
         f64 y = arg0[2];
         f64 w = func_8011BDB0(phase);
         w *= scale;
-        w *= D_8007DB78[5];
+        w *= gEffectState[5];
         arg0[2] = y + w;
     }
 }

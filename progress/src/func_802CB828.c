@@ -39,11 +39,11 @@ typedef struct
   f32 rotY;
 } Cam802CB828;
 extern f32 sqrtf(f32, f32);
-extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern Tbl802CB828 gContacts;
-extern s32 D_800458B0;
-extern void *D_80061A10;
-extern u8 D_80075518[];
+extern s32 gGroundContactState;
+extern void *gActiveModel;
+extern u8 gCameraMotion[];
 extern Cam802CB828 gCamera;
 s32 func_802CB828(void)
 {
@@ -85,7 +85,7 @@ s32 func_802CB828(void)
     if (gContacts.e[i].obj->m88 == 0)
     {
       p = &gContacts.e[i].mdl->pts[gContacts.e[i].node->idx];
-      D_80061A10 = gContacts.e[i].mdl;
+      gActiveModel = gContacts.e[i].mdl;
       if (p->y < lo)
       {
         return 0;
@@ -124,7 +124,7 @@ s32 func_802CB828(void)
     else
     {
       p = &gContacts.e[i].mdl->pts[gContacts.e[i].node->idx];
-      D_80061A10 = gContacts.e[i].mdl;
+      gActiveModel = gContacts.e[i].mdl;
       if (p == NULL)
       {
         continue;
@@ -143,14 +143,14 @@ s32 func_802CB828(void)
 
   if (snd != (-1))
   {
-    if (D_800458B0 == 0)
+    if (gGroundContactState == 0)
     {
-      func_8023DF7C(&gCamera, D_80075518, snd, 10, 50, 2);
-      D_800458B0 = 1;
+      start_motion(&gCamera, gCameraMotion, snd, 10, 50, 2);
+      gGroundContactState = 1;
     }
     return 1;
   }
-  D_800458B0 = 0;
+  gGroundContactState = 0;
   return 0;
 }
 

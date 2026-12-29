@@ -24,7 +24,7 @@ typedef struct {
 typedef struct { u8 pad00[0x14]; f32 unk14; } S8007DB78;
 typedef struct { u8 pad00[0x0C]; f32 unk0C; f32 unk10; f32 unk14; u8 pad18[0x0C]; f32 unk24; f32 unk28; f32 unk2C; } S80075568;
 typedef struct { u8 pad00[8]; s32 unk08; u8 pad0C[4]; } S8002C63C;
-extern S8007DB78 D_8007DB78;
+extern S8007DB78 gEffectState;
 extern S80075568 gCamera;
 extern S8002C63C D_8002C63C;
 typedef struct { f32 x; f32 y; f32 z; } Vec3_8029;
@@ -62,17 +62,17 @@ void func_8029AD6C(S8029AD6C *arg0) {
     arg0->unk30[0] = arg0->unk30[0] * *(f32 *)0x215B20;
     arg0->unk30[1] = arg0->unk30[1] * *(f32 *)0x215B20;
     arg0->unk30[2] = arg0->unk30[2] * *(f32 *)0x215B20;
-    temp = arg0->unk54 - D_8007DB78.unk14;
+    temp = arg0->unk54 - gEffectState.unk14;
     arg0->unk54 = temp;
     if (temp <= 0.0f) {
         arg0->unk54 = 0.0f;
     }
-    arg0->unk24[0] = arg0->unk24[0] + (arg0->unk30[0] * D_8007DB78.unk14);
-    arg0->unk24[1] = arg0->unk24[1] + (arg0->unk30[1] * D_8007DB78.unk14);
-    arg0->unk24[2] = arg0->unk24[2] + (arg0->unk30[2] * D_8007DB78.unk14);
+    arg0->unk24[0] = arg0->unk24[0] + (arg0->unk30[0] * gEffectState.unk14);
+    arg0->unk24[1] = arg0->unk24[1] + (arg0->unk30[1] * gEffectState.unk14);
+    arg0->unk24[2] = arg0->unk24[2] + (arg0->unk30[2] * gEffectState.unk14);
     if (arg0->unk6C == 0x1A) {
         if (func_802973F4(arg0, 0.57f) & 0xFF) {
-            arg0->unk18[1] = arg0->unk18[1] - (D_8007DB78.unk14 * *(f32 *)0x215B24);
+            arg0->unk18[1] = arg0->unk18[1] - (gEffectState.unk14 * *(f32 *)0x215B24);
         }
         dx = arg0->pos[0] - gCamera.unk24;
         loc.vecA0[0] = dx;
@@ -88,7 +88,7 @@ void func_8029AD6C(S8029AD6C *arg0) {
             func_802A6548(arg0, 0x28);
         }
     } else if (func_802973F4(arg0, 0.4f) & 0xFF) {
-        arg0->unk18[1] = arg0->unk18[1] - (D_8007DB78.unk14 * *(f32 *)0x215B3C);
+        arg0->unk18[1] = arg0->unk18[1] - (gEffectState.unk14 * *(f32 *)0x215B3C);
     }
     if ((arg0->unk73 == 0) && (arg0->unk54 <= *(f32 *)0x215B40)) {
         temp44 = *(f32 *)0x215B44;

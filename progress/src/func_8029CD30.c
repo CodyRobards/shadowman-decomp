@@ -47,7 +47,7 @@ typedef struct
   s32 tex;
   s32 d;
 } Info_9CD30;
-extern Timer_9CD30 D_8007DB78;
+extern Timer_9CD30 gEffectState;
 extern Info_9CD30 D_8002C63C[];
 void func_802972BC(Obj_9CD30 *);
 s32 acquireObject(s32);
@@ -61,7 +61,7 @@ void func_8029CD30(Obj_9CD30 *obj)
   Draw_9CD30 d;
   f32 m[4][3];
   u32 i; 
-  obj->timer -= D_8007DB78.dt;
+  obj->timer -= gEffectState.dt;
   if (obj->timer <= 0.0f)
   {
     obj->timer = 0.0f;
@@ -69,7 +69,7 @@ void func_8029CD30(Obj_9CD30 *obj)
   if (obj->state == 0)
   {
     func_802972BC(obj);
-    obj->vy -= D_8007DB78.dt * (*((f32 *) 0x215C70));
+    obj->vy -= gEffectState.dt * (*((f32 *) 0x215C70));
   }
   else
     if (obj->state == 1)

@@ -8,13 +8,13 @@ typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad00[0x14]; s32 f14; } Rec30E40;
 extern Group gContacts[2];
 extern Rec30E40 D_80030E40;
-extern char D_80075518[];
+extern char gCameraMotion[];
 extern char gCamera[];
-extern PtrObj *D_80061A10;
+extern PtrObj *gActiveModel;
 extern s32 D_800755F8;
 s32 func_80108B30(void);
 s32 func_80109DB4(s32);
-s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
+s32 start_motion(void *, void *, s32, s32, s32, s32);
 void func_80268E6C(s32, s32);
 s32 spawn_effect_actor(f32, void *, s32, s32);
 s32 func_802A52E4(s32, s32);
@@ -42,16 +42,16 @@ s32 func_802C9C58(void)
       if (info == NULL) {
         break;
       }
-      D_80061A10 = gContacts[0].s[i].p;
-      q = &D_80061A10->f1C[info->index];
+      gActiveModel = gContacts[0].s[i].p;
+      q = &gActiveModel->f1C[info->index];
       if (gContacts[0].s[i].obj != NULL) {
         if (gContacts[0].s[i].obj->f88 == 0) {
           if (q->y < -0.8f) {
             return 0;
           }
         } else {
-          D_80061A10 = gContacts[0].s[i].p;
-          q = &D_80061A10->f1C[info->index];
+          gActiveModel = gContacts[0].s[i].p;
+          q = &gActiveModel->f1C[info->index];
           if (q != NULL) {
             px = q->x;
             py = q->y;
@@ -90,11 +90,11 @@ s32 func_802C9C58(void)
             func_80268E6C(1, -1000);
             func_80109DB4(0);
           }
-          spawn_effect_actor(30.0f, D_80075518, 9, 0);
-          spawn_effect_actor(30.0f, D_80075518, 0xD, 0);
-          spawn_effect_actor(15.0f, D_80075518, 7, 0);
-          spawn_effect_actor(15.0f, D_80075518, 0xB, 0);
-          func_8023DF7C(gCamera, D_80075518, 0x12, 0xA, 0x28, 2);
+          spawn_effect_actor(30.0f, gCameraMotion, 9, 0);
+          spawn_effect_actor(30.0f, gCameraMotion, 0xD, 0);
+          spawn_effect_actor(15.0f, gCameraMotion, 7, 0);
+          spawn_effect_actor(15.0f, gCameraMotion, 0xB, 0);
+          start_motion(gCamera, gCameraMotion, 0x12, 0xA, 0x28, 2);
           return 1;
         }
       }

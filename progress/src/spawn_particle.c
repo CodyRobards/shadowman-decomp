@@ -16,7 +16,7 @@ extern void *D_8007BAF4;
 extern void *D_8007BB28;
 
 typedef struct { s32 w[3]; } __repair_words3;
-void *func_80296BC0(void *arg0, void *arg1, s32 arg2) {
+void *spawn_particle(void *arg0, void *arg1, s32 arg2) {
     void *temp_a3;
 
     temp_a3 = D_8007BB28;

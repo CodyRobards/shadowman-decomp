@@ -30,7 +30,7 @@ extern u8 *D_80045BC0[];
 extern s32 D_80045C08;
 extern s16 D_8007C32A;
 extern u8 D_8007C340[];
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 s32 func_802D2FC0(void)
 {
   u8 *s2;
@@ -48,7 +48,7 @@ s32 __repair_phase_a;
     s2++;
   }
 
-  if ((u32)(D_8007DB78[0x8C] - 4) < 2U)
+  if ((u32)(gEffectState[0x8C] - 4) < 2U)
   {
     idx = D_21A15C[D_800305B8].m10;
     s2[2] = D_80045BC0[idx][0];
@@ -57,7 +57,7 @@ s32 __repair_phase_a;
     return 1;
   }
   else
-    if (D_8007DB78[0x8D] == 0)
+    if (gEffectState[0x8D] == 0)
   {
     s2[2] = D_80045BC0[D_80045C08][0];
     s2[3] = D_80045BC0[D_80045C08][1];

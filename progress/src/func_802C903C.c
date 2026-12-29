@@ -1,18 +1,18 @@
 s32 playSound(s32, void *, s32);
 s32 randomNext();
 s32 buildYawMatrix(f32);
-s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
+s32 start_motion(s32 *, s32 *, s32, s32, s32, s32);
 s32 func_802401D0(void *, f32 *, f32);
-f32 func_802BAAF8(void *, f32 *, f32);
+f32 trace_line_mode1(void *, f32 *, f32);
 extern s32 gYawMatrix;
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 gActorSlots;
 extern s32 D_800458AC;
 extern s32 D_80052770;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern s32 D_8006A5B4;
-extern s32 D_80075518;
+extern s32 gCameraMotion;
 extern s32 gCamera;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
@@ -69,9 +69,9 @@ void func_802C903C(void)
   sp28.v[0] = temp_fv1f + (*((f32 *) (((s8 *) (&gCamera)) + 0x24)));
   sp28.v[1] = temp_fv0f + (*((f32 *) (((s8 *) inline_fn()) + 0x28)));
   sp28.v[2] = temp_fv1 + (*((f32 *) (((s8 *) inline_fn()) + 0x2C)));
-  if (func_802BAAF8(temp_s2, sp28.v, temp_fs0) != 0.0f)
+  if (trace_line_mode1(temp_s2, sp28.v, temp_fs0) != 0.0f)
   {
-    func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
   sp18 = *((Vec3 *) (((s8 *) (&gCamera)) + 0x24));
   D_8006A5B4 = 3;
@@ -79,9 +79,9 @@ void func_802C903C(void)
   sp18.v[2] += temp_fs0;
   sp18.v[0] += temp_fs0;
   func_802401D0(temp_s2, sp18.v, 5.0f);
-  if (D_8006A588 == 0)
+  if (gTraceResult == 0)
   {
-    func_8023DF7C(inline_fn(), &D_80075518, 0x12, 0xA, 0x28, 2);
+    start_motion(inline_fn(), &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
   if ((((u32) ((*((u8 *) (((s8 *) temp_s3) + 0x28))) - 2)) >= 2U) && ((*((s32 *) (((s8 *) (&D_80052770)) + 4))) >= (randomNext() & 0x1F)))
   {
@@ -105,21 +105,21 @@ void func_802C903C(void)
   {
     if (D_800458AC == 0)
     {
-      func_8023DF7C(inline_fn(), &D_80075518, 0x12, 0xA, 0x28, 2);
+      start_motion(inline_fn(), &gCameraMotion, 0x12, 0xA, 0x28, 2);
     }
   }
   if (!(gInputHeld & 1))
   {
-    func_8023DF7C(inline_fn(), &D_80075518, 0x37, 0xA, 0x28, 2);
+    start_motion(inline_fn(), &gCameraMotion, 0x37, 0xA, 0x28, 2);
   }
   __base_D_8002DBD0 = &gActorSlots;
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 0x18))) != 0)
   {
-    func_8023DF7C(&gCamera, &D_80075518, 0x56, 0xA, 0x28, 2);
+    start_motion(&gCamera, &gCameraMotion, 0x56, 0xA, 0x28, 2);
   }
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 8))) != 0)
   {
-    func_8023DF7C(inline_fn(), &D_80075518, 0x57, 0xA, 0x28, 2);
+    start_motion(inline_fn(), &gCameraMotion, 0x57, 0xA, 0x28, 2);
   }
 }
 

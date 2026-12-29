@@ -53,14 +53,14 @@ extern u8 D_8002DC50, D_8007DB98;
 extern u32 D_8002D4B0;
 extern void *volatile D_8003001C, *volatile D_80030030;
 extern s32 D_80072C20;
-extern u8 D_80075518[], gCamera[], D_8007558C[];
+extern u8 gCameraMotion[], gCamera[], D_8007558C[];
 
 s32 playSound(s16, s32, s32);
 void func_80109A78(s32);
 void func_80231198(void *, f32, Vec48D18 *);
 void func_80231380(void *, void *);
 void func_8023B094(Actor48D18 *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
 void func_80248C84(void);
 s32 func_8026E2F4(s32);
@@ -260,7 +260,7 @@ modeTwo:
             if ((u32)(other_2->player->mode - 1) < 2U) {
                 other_2->player->mode = 3;
                 playSound(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
-                func_8023DF7C(gCamera, D_80075518, 0, 10, 40, 2);
+                start_motion(gCamera, gCameraMotion, 0, 10, 40, 2);
             }
         }
         if (endTime48D18() <= player->time) {

@@ -3,7 +3,7 @@ typedef s32 M2C_UNK;
 M2C_UNK traceLineOfSight(Vec3I *, Vec3I *, M2C_UNK, M2C_UNK);
 extern u8 D_80052770[];
 extern void *gBody;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern struct { u8 pad[0x24]; Vec3I vec; } gCamera;
 extern void *gActor;
 void func_8010BF6C(u8 *arg0) {
@@ -14,7 +14,7 @@ void func_8010BF6C(u8 *arg0) {
     b.y += *(f32 *)0x101f6c;
     traceLineOfSight(&a, &b, 0x41200000, 3);
     v = 2;
-    if (D_8006A588 == 1) {
+    if (gTraceResult == 1) {
         if (arg0[1] != 0) {
             if ((s32)(arg0[1] - *(s32 *)(D_80052770 + 4)) < 0) arg0[1] = 0;
             else { v = arg0[1] - D_80052770[7]; arg0[1] = v; }

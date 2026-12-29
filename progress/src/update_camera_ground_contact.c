@@ -43,22 +43,22 @@ typedef struct {
     Vec802C3274 eye;
 } Actor802C3274;
 
-void func_8023DF7C(Actor802C3274 *, Anim802C3274 *, s32, s32, s32, s32);
-s32 func_802403D4(Vec802C3274 *, Vec802C3274 *, f32);
-s32 func_802BAAF8(Vec802C3274 *, Vec802C3274 *, f32);
+void start_motion(Actor802C3274 *, Anim802C3274 *, s32, s32, s32, s32);
+s32 trace_line_mode3(Vec802C3274 *, Vec802C3274 *, f32);
+s32 trace_line_mode1(Vec802C3274 *, Vec802C3274 *, f32);
 extern Contact802C3274 gContacts;
 extern u16 D_8004541C;
-extern s32 D_800458B0;
-extern s32 D_800458B4;
-extern s32 D_800458B8;
+extern s32 gGroundContactState;
+extern s32 gGroundContactTicks;
+extern s32 gAirborneTicks;
 extern s32 D_80052770[];
-extern Model802C3274 *D_80061A10;
-extern s32 D_8006A588;
-extern Anim802C3274 D_80075518;
-extern State802C3274 *D_80075548;
+extern Model802C3274 *gActiveModel;
+extern s32 gTraceResult;
+extern Anim802C3274 gCameraMotion;
+extern State802C3274 *gCameraMotionEntries;
 extern Actor802C3274 gCamera;
-extern Vec802C3274 D_8007BE68;
-extern Vec802C3274 D_8007BED8;
+extern Vec802C3274 gExternalMotion;
+extern Vec802C3274 gGroundContactPos;
 
 static inline void rotate802C3274(Vec802C3274 *out, Vec802C3274 *v, Mtx802C3274 *m)
 {
@@ -80,49 +80,49 @@ void update_camera_ground_contact(void)
     Face802C3274 *face;
     s32 i;
 
-    if (D_800458B0 == 2) {
-        f32 dx = gCamera.eye.x - D_8007BED8.x;
-        f32 dy = gCamera.eye.y - D_8007BED8.y;
-        f32 dz = gCamera.eye.z - D_8007BED8.z;
+    if (gGroundContactState == 2) {
+        f32 dx = gCamera.eye.x - gGroundContactPos.x;
+        f32 dy = gCamera.eye.y - gGroundContactPos.y;
+        f32 dz = gCamera.eye.z - gGroundContactPos.z;
 
         if (dx * dx + dy * dy + dz * dz > 10000.0f) {
-            D_800458B0 = 0;
+            gGroundContactState = 0;
         }
     }
     if (gContacts.count == 0) {
-        D_800458B4 = 0;
+        gGroundContactTicks = 0;
         if (D_8004541C == 0) {
             if (gCamera.velocity <= -3.0f) {
                 start = gCamera.position;
                 end = gCamera.position;
                 end.y -= 120.00001f;
-                func_802403D4(&start, &end, 1.0f);
-                if (D_8006A588 == 0) {
-                    D_80075518.state->unk410 = 0;
-                    D_80075518.state->unk40C = 0;
-                    func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+                trace_line_mode3(&start, &end, 1.0f);
+                if (gTraceResult == 0) {
+                    gCameraMotion.state->unk410 = 0;
+                    gCameraMotion.state->unk40C = 0;
+                    start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
                 }
             }
-        } else if (D_8007BE68.x * D_8007BE68.x + D_8007BE68.y * D_8007BE68.y + D_8007BE68.z * D_8007BE68.z < 4.5f) {
+        } else if (gExternalMotion.x * gExternalMotion.x + gExternalMotion.y * gExternalMotion.y + gExternalMotion.z * gExternalMotion.z < 4.5f) {
             if (gCamera.velocity < -3.0f) {
                 start = gCamera.position;
                 end = gCamera.position;
                 end.y -= 120.00001f;
-                func_802BAAF8(&start, &end, 1.0f);
-                if (D_8006A588 == 0) {
-                    if (++D_800458B8 > 6) {
-                        D_80075548->unk410 = 0;
+                trace_line_mode1(&start, &end, 1.0f);
+                if (gTraceResult == 0) {
+                    if (++gAirborneTicks > 6) {
+                        gCameraMotionEntries->unk410 = 0;
                     }
-                    D_80075518.state->unk40C = 0;
-                    func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+                    gCameraMotion.state->unk40C = 0;
+                    start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
                 }
             }
         } else {
-            D_800458B8 = 0;
+            gAirborneTicks = 0;
         }
     } else {
-        D_800458B8 = 0;
-        if (D_8007BE68.x * D_8007BE68.x + D_8007BE68.y * D_8007BE68.y + D_8007BE68.z * D_8007BE68.z < 100.0f) {
+        gAirborneTicks = 0;
+        if (gExternalMotion.x * gExternalMotion.x + gExternalMotion.y * gExternalMotion.y + gExternalMotion.z * gExternalMotion.z < 100.0f) {
             for (i = 0; i < 5; i++) {
                 if (gContacts.hits[i].model == (Model802C3274 *)-1) {
                     break;
@@ -133,33 +133,33 @@ void update_camera_ground_contact(void)
                 }
                 if (gContacts.hits[i].object != NULL) {
                     if (gContacts.hits[i].object->unk88 == 0) {
-                        D_80061A10 = gContacts.hits[i].model;
-                        plane = &D_80061A10->planes[face->plane];
-                        if (D_80061A10->planes != NULL) {
+                        gActiveModel = gContacts.hits[i].model;
+                        plane = &gActiveModel->planes[face->plane];
+                        if (gActiveModel->planes != NULL) {
                             if (plane->y < -0.8f) {
-                                D_800458B0 = 0;
-                                D_800458B4 = 0;
+                                gGroundContactState = 0;
+                                gGroundContactTicks = 0;
                                 return;
                             }
                         }
                     } else {
-                        D_80061A10 = gContacts.hits[i].model;
-                        plane = &D_80061A10->planes[face->plane];
+                        gActiveModel = gContacts.hits[i].model;
+                        plane = &gActiveModel->planes[face->plane];
                         if (plane != NULL) {
                             rotate802C3274(&normal, (Vec802C3274 *)plane, &gContacts.hits[i].object->mtx);
                             if (normal.y < -0.8f) {
-                                D_800458B4 = 0;
-                                D_800458B0 = 0;
+                                gGroundContactTicks = 0;
+                                gGroundContactState = 0;
                                 return;
                             }
                         } else {
-                            D_80061A10 = gContacts.hits[i].model;
-                            plane = &D_80061A10->planes[face->plane];
+                            gActiveModel = gContacts.hits[i].model;
+                            plane = &gActiveModel->planes[face->plane];
                             if (plane != NULL) {
                                 rotate802C3274(&normal, (Vec802C3274 *)plane, &gContacts.hits[i].object->mtx);
                                 if (normal.y < -0.8f) {
-                                    D_800458B0 = 0;
-                                    D_800458B4 = 0;
+                                    gGroundContactState = 0;
+                                    gGroundContactTicks = 0;
                                     return;
                                 }
                             }
@@ -167,10 +167,10 @@ void update_camera_ground_contact(void)
                     }
                 }
             }
-            D_800458B4 += D_80052770[1];
-            if (D_800458B4 >= 16 && D_800458B0 < 2) {
-                func_8023DF7C(&gCamera, &D_80075518, 0x6B, 0xA, 0x4B, 2);
-                D_800458B4 = 0;
+            gGroundContactTicks += D_80052770[1];
+            if (gGroundContactTicks >= 16 && gGroundContactState < 2) {
+                start_motion(&gCamera, &gCameraMotion, 0x6B, 0xA, 0x4B, 2);
+                gGroundContactTicks = 0;
             }
         }
     }

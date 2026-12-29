@@ -20,7 +20,7 @@ extern s32 D_8005E9CC;
 extern TransitionCamera *gView;
 extern TransitionPoint *D_800619D8;
 extern s32 gLevelId;
-extern s16 D_80075518[];
+extern s16 gCameraMotion[];
 extern s32 gCamera;
 extern TransitionMesh *D_800755CC;
 extern u8 gAreaId;
@@ -32,7 +32,7 @@ void func_8022B090(void);
 s32 func_8022B588(s32);
 void func_8022DDD0(s32, s16, s8, s8, s8);
 s32 func_8022DEA0(void);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 
 static inline void transform(TransitionPoint *out, Vec3 *in, f32 *m, f32 *scale) {
 f32 x = in->x * m[0] + in->y * m[1] + in->z * m[2] + m[9];
@@ -79,11 +79,11 @@ void func_802BCE2C(void) {
 
     if ((D_80045440 > 300000.0f || moved == count) &&
         D_8004543C == 1.0f) {
-        s16 *state = D_80075518;
+        s16 *state = gCameraMotion;
         if (state[2] == 0x3A) {
             func_8022DDD0(4, 0x32, 0, 0, 0);
         }
-        func_8023DF7C(&gCamera, state, 0, 0xA, 0, 2);
+        start_motion(&gCamera, state, 0, 0xA, 0, 2);
         if ((u8)func_8022DEA0() == 0) {
             index = D_8007BE00;
             if (gLevelId == 2 || gLevelId == 0x12) {
@@ -105,7 +105,7 @@ void func_802BCE2C(void) {
         if (D_8004543C == -1.0f) {
             D_8004543C = 1.0f;
             D_80045440 = -1.0f;
-            func_8023DF7C(&gCamera, D_80075518, 0, 0xA, 0, 2);
+            start_motion(&gCamera, gCameraMotion, 0, 0xA, 0, 2);
         }
     }
 }

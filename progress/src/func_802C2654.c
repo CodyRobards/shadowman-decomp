@@ -1,7 +1,7 @@
 extern s32 D_80045894;
 extern s32 D_80045890;
 extern s32 gAltViewActive;
-extern s16 D_80075518;
+extern s16 gCameraMotion;
 extern s16 D_8007551A;
 extern s32 gAimSlot;
 extern s32 gAimBestScore;
@@ -52,7 +52,7 @@ void func_802C2654(void) {
     gAimTargets[0] = NULL;
     gAimTargets[1] = NULL;
     if (gAltViewActive == 0) {
-        if ((D_80075518 != -1) && (gAimSlot = 0, gAimBestScore = 0, temp_fv0 = func_802C24F0(D_8002DBD4), temp_fv0_2 = temp_fv0 * temp_fv0, gAimMaxDistSq = temp_fv0_2, (temp_fv0_2 > 0.0f))) {
+        if ((gCameraMotion != -1) && (gAimSlot = 0, gAimBestScore = 0, temp_fv0 = func_802C24F0(D_8002DBD4), temp_fv0_2 = temp_fv0 * temp_fv0, gAimMaxDistSq = temp_fv0_2, (temp_fv0_2 > 0.0f))) {
             gAimConeHalfAngle = *(f32 *)0x218378;
             if (D_8007BE98[0] != NULL) {
                 temp_a0 = ((void **)D_8007BE98[0])[0x88 / 4];

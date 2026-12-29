@@ -11,7 +11,7 @@ extern s32 D_8002D2B4;
 extern Vec3f D_80036B1C;
 extern s32 D_80036C90;
 extern s32 D_8005EA14;
-extern s32 D_80061A10;
+extern s32 gActiveModel;
 extern s32 D_8006A5B4;
 extern f32 D_8005EA40;
 extern f32 D_8005EA44;
@@ -19,7 +19,7 @@ extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
 extern Vec3f D_8007DB88;
 extern T_8006A510 D_8006A510;
-extern T_8007DB78 D_8007DB78;
+extern T_8007DB78 gEffectState;
 
 static inline u8 nonzero(Vec3f *v) {
     u8 r = 1;
@@ -58,7 +58,7 @@ s32 func_802973F4(Obj *arg0, f32 arg1)
                 arg0->vel = D_80036B1C;
                 return 0;
             }
-            D_80061A10 = D_8006A510.f8C;
+            gActiveModel = D_8006A510.f8C;
             func_80235F38(D_8006A510.f90);
             c = D_8005EA44;
             v = arg0->vel;
@@ -82,7 +82,7 @@ s32 func_802973F4(Obj *arg0, f32 arg1)
     if (arg0->f54 != 0.0f) {
         arg0->pos.x += arg0->vel.x * D_8007DB88.y;
     }
-    arg0->pos.y += arg0->vel.y * D_8007DB78.f14;
-    arg0->pos.z += arg0->vel.z * D_8007DB78.f14;
+    arg0->pos.y += arg0->vel.y * gEffectState.f14;
+    arg0->pos.z += arg0->vel.z * gEffectState.f14;
     return moving;
 }

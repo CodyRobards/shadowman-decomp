@@ -11,7 +11,7 @@ void func_8025BF90(s32);
 void func_8025C8FC(void);
 void func_802D0B28(s32, s8, s32);
 extern u8 D_20A0B0[];
-extern s8 D_8007DB78;
+extern s8 gEffectState;
 extern s32 gLevelId;
 extern S_5CAA4 D_80075F20;
 extern O_5CAA4 gCamera;
@@ -23,7 +23,7 @@ extern V_5CAA4 D_80074F70;
 
 void func_8025CAA4(void) {
     func_802D0850(D_20A0B0);
-    gLevelId = D_8007DB78;
+    gLevelId = gEffectState;
     if (func_8026E2F4(0x20) != 0) {
         switch (gLevelId) {
         case 1:

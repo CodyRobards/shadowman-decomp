@@ -3,14 +3,14 @@ typedef struct { u16 a, b, c; } Idx_80241120;
 typedef struct { f32 x, y, z, w; } Plane_80241120;
 typedef struct { u8 pad0[0x18]; Vert_80241120 *verts; Plane_80241120 *planes; Idx_80241120 *indices; } Data_80241120;
 typedef struct { u8 count; u8 pad1[5]; u16 first; u16 plane; } Face_80241120;
-extern Data_80241120 *D_80061A10;
+extern Data_80241120 *gActiveModel;
 
 s32 func_80241120(Face_80241120 *face, f32 *point, f32 radius) {
-    Idx_80241120 *cur = &D_80061A10->indices[face->first];
+    Idx_80241120 *cur = &gActiveModel->indices[face->first];
     s32 n = face->count;
     Idx_80241120 *prev = &cur[n - 1];
-    Vert_80241120 *verts = D_80061A10->verts;
-    Plane_80241120 *plane = (Plane_80241120 *)(face->plane * 16 + (s32)D_80061A10->planes);
+    Vert_80241120 *verts = gActiveModel->verts;
+    Plane_80241120 *plane = (Plane_80241120 *)(face->plane * 16 + (s32)gActiveModel->planes);
     f32 nx = plane->x;
     f32 ny = plane->y;
     f32 nz = plane->z;

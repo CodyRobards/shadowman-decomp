@@ -11,7 +11,7 @@ void func_8029B14C(Vec_2A241C *, Vec_2A241C *, f32, f32, s32);
 extern u8 D_80036B1C[];
 extern u32 D_80036B2C[];
 extern s32 D_8005E6E8[];
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern s16 D_80075556;
 extern Fx_2A241C D_8007BAB8;
 extern s32 D_8007BABC;
@@ -36,7 +36,7 @@ void func_802A241C(void)
       count = D_8007BAD0 * 0.22f;
       for (i = 0; i < count; i++)
       {
-        func_8023E724(D_80075518, D_80036B2C[i], D_80036B1C, &origin);
+        func_8023E724(gCameraMotion, D_80036B2C[i], D_80036B1C, &origin);
         offset = origin;
         offset.x += randomOffset(15.0f);
         offset.y += randomOffset(15.0f);
@@ -75,7 +75,7 @@ void func_802A241C(void)
       {
         if (randomScaled(10.0f) > 9.0f)
         {
-          func_8023E724(D_80075518, i, D_80036B1C, &origin);
+          func_8023E724(gCameraMotion, i, D_80036B1C, &origin);
           offset = origin;
           offset.x += randomOffset(15.0f);
           offset.y += randomOffset(15.0f);

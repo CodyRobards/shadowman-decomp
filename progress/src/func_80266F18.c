@@ -44,12 +44,12 @@ typedef struct {
     u8 pad0A[0x2A];
 } MotionMap;
 
-extern MotionPlayer D_80075518;
+extern MotionPlayer gCameraMotion;
 extern u16 D_80075534, D_8004541C;
 extern s32 D_80052774, gLevelId;
 extern f32 D_80045418;
 extern MotionAccumulator D_80030E40;
-extern MotionVec D_8007BE08, D_8007BE68, D_8007BEB8;
+extern MotionVec D_8007BE08, gExternalMotion, D_8007BEB8;
 extern MotionOutput D_800453D8;
 extern const MotionMap gLevels[];
 
@@ -78,8 +78,8 @@ void func_80266F18(MotionObject *obj) {
     x = obj->velocity.x;
     y = obj->velocity.y;
     z = obj->velocity.z;
-    index = D_80075518.index;
-    entries = D_80075518.entries;
+    index = gCameraMotion.index;
+    entries = gCameraMotion.entries;
     decay = func_8011BA50(entries[index].factor, gFrameDelta);
     transformVector(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
     len = D_8007BE08.x * D_8007BE08.x + D_8007BE08.y * D_8007BE08.y + D_8007BE08.z * D_8007BE08.z;
@@ -98,13 +98,13 @@ void func_80266F18(MotionObject *obj) {
  }
     } else {
         D_80030E40.ticks = 0;
-        if (D_80075518.threshold <= D_80052774) {
-            if (!(D_80075518.mode & 1)) {
+        if (gCameraMotion.threshold <= D_80052774) {
+            if (!(gCameraMotion.mode & 1)) {
                 adjustAll = 1;
             } else {
  adjustAll = 0;
  }
-        } else if (!(D_80075518.mode & 1)) {
+        } else if (!(gCameraMotion.mode & 1)) {
             adjustAll = 1;
         } else {
             adjustXZ = 1;
@@ -148,13 +148,13 @@ void func_80266F18(MotionObject *obj) {
     D_800453D8.velocity.x = obj->velocity.x * gFrameDelta;
     D_800453D8.velocity.y = obj->velocity.y * gFrameDelta;
     D_800453D8.velocity.z = obj->velocity.z * gFrameDelta;
-    D_800453D8.velocity.x += D_8007BE68.x * gFrameDelta;
-    D_800453D8.velocity.y += D_8007BE68.y * gFrameDelta;
-    D_800453D8.velocity.z += D_8007BE68.z * gFrameDelta;
+    D_800453D8.velocity.x += gExternalMotion.x * gFrameDelta;
+    D_800453D8.velocity.y += gExternalMotion.y * gFrameDelta;
+    D_800453D8.velocity.z += gExternalMotion.z * gFrameDelta;
     for (i = 0; i < D_80052774; i++) {
-        D_8007BE68.x *= 0.8f;
-        D_8007BE68.y *= 0.8f;
-        D_8007BE68.z *= 0.8f;
+        gExternalMotion.x *= 0.8f;
+        gExternalMotion.y *= 0.8f;
+        gExternalMotion.z *= 0.8f;
     }
     D_800453D8.velocity.x += D_8007BEB8.x;
     D_800453D8.velocity.y += D_8007BEB8.y;

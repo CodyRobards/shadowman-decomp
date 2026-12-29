@@ -1,8 +1,8 @@
 extern int gInputHeld;
 extern int gContacts;
 extern short D_80044EB0_16[];
-extern char D_80075518[], gCamera[];
-void func_8023DF7C(void *, void *, int, int, int, int);
+extern char gCameraMotion[], gCamera[];
+void start_motion(void *, void *, int, int, int, int);
 void func_802C71E4(void);
 void func_802CBBA8(void);
 void func_802CC190(void);
@@ -11,11 +11,11 @@ void func_802C7524(void) {
     if (gContacts != 0 && *(short *)((char *)&gContacts + 0x16) != 0) {
         func_802CBBA8();
         if ((gInputHeld & 0x28) == 0x28) {
-            func_8023DF7C(gCamera, D_80075518, 0x95, 10, 20, 2);
+            start_motion(gCamera, gCameraMotion, 0x95, 10, 20, 2);
         } else if (gInputHeld & 0x01000000) {
-            func_8023DF7C(gCamera, D_80075518, 0x95, 10, 20, 2);
+            start_motion(gCamera, gCameraMotion, 0x95, 10, 20, 2);
         } else {
-            func_8023DF7C(gCamera, D_80075518, 0xBB, 10, 20, 2);
+            start_motion(gCamera, gCameraMotion, 0xBB, 10, 20, 2);
         }
     }
     func_802C71E4();

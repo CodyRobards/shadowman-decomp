@@ -45,7 +45,7 @@ extern ModelC8AC *func_802968C0(s32, s32);
 extern s32 loadedObject;
 extern TexEntC8AC D_8002C63C[];
 extern u8 *gView;
-extern f32 D_8007DB78[];
+extern f32 gEffectState[];
 
 void func_8029C8AC(ObjC8AC *arg0) {
     DrawC8AC s;
@@ -54,10 +54,10 @@ void func_8029C8AC(ObjC8AC *arg0) {
     ModelC8AC *model;
     u32 i;
 
-    arg0->pos.x += arg0->vel.x * D_8007DB78[5];
-    arg0->pos.y += arg0->vel.y * D_8007DB78[5];
-    arg0->pos.z += arg0->vel.z * D_8007DB78[5];
-    arg0->time -= D_8007DB78[5];
+    arg0->pos.x += arg0->vel.x * gEffectState[5];
+    arg0->pos.y += arg0->vel.y * gEffectState[5];
+    arg0->pos.z += arg0->vel.z * gEffectState[5];
+    arg0->time -= gEffectState[5];
     part = arg0->part;
     if (arg0->time <= 0.0f) {
         arg0->time = 0.0f;
@@ -67,9 +67,9 @@ void func_8029C8AC(ObjC8AC *arg0) {
         part->vel.y *= *(f32 *)0x215C50;
         part->vel.z *= *(f32 *)0x215C50;
     }
-    part->pos.x += part->vel.x * D_8007DB78[5];
-    part->pos.y += part->vel.y * D_8007DB78[5];
-    part->pos.z += part->vel.z * D_8007DB78[5];
+    part->pos.x += part->vel.x * gEffectState[5];
+    part->pos.y += part->vel.y * gEffectState[5];
+    part->pos.z += part->vel.z * gEffectState[5];
     model = func_802968C0(arg0->index, arg0->unk58);
     if (model != NULL) {
         s.tex = acquireObject(D_8002C63C[arg0->index].tex);

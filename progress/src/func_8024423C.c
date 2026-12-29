@@ -49,9 +49,9 @@ typedef struct {
 } EventFlag;
 
 extern s32 D_800753E4;
-extern EventActor D_80075518, gCamera;
+extern EventActor gCameraMotion, gCamera;
 extern EventFlag *D_80075510;
-extern s16 D_8002C110, D_8002C112;
+extern s16 gScreenWidth, gScreenHeight;
 extern s32 D_8002D488, D_8002D48C, D_8002D554[];
 extern char D_80036AF8[];
 extern s32 D_80052774;
@@ -62,11 +62,11 @@ void func_80108AAC(s16, s32, s32);
 s32 playSound(s16, EventVec *, s32);
 void func_80109A78(s32);
 u32 randomNext(void);
-void func_8021FB8C();
+void queue_sprite();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void transformVector(f32, f32, f32, EventVec *, f32 (*)[3]);
-void func_8023DF7C(EventActor *, EventActor *, s32, s32, s32, s32);
+void start_motion(EventActor *, EventActor *, s32, s32, s32, s32);
 s32 func_80245684(EventState *);
 void func_8025D960(EventVec *);
 s32 get_state_value(s32);
@@ -89,7 +89,7 @@ s32 func_8024423C(EventState *event)
         if (D_800753E4 == 0) {
             return 0;
         }
-        if (D_80075518.flags & 4) {
+        if (gCameraMotion.flags & 4) {
             D_8002D488 = 0;
             event->state = 0;
             D_80075510->state = 2;
@@ -108,7 +108,7 @@ s32 func_8024423C(EventState *event)
             D_8002D488 = 1;
             func_80268E6C(4, -10100);
             clear_slot_actors(1);
-            func_8023DF7C(&gCamera, &D_80075518, 0x76, 10, 70, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x76, 10, 70, 2);
             timing->span = 3;
             event->ticks = 120;
             D_8006A9C0 = 0;
@@ -166,7 +166,7 @@ s32 func_8024423C(EventState *event)
                     flags[0] &= ~0x20;
                     flags[0] &= ~0x80;
                     func_80108AAC(0x70, 0x3F, 0x7FFF);
-                    func_8023DF7C(&gCamera, &D_80075518, 0x78, 10, 30, 2);
+                    start_motion(&gCamera, &gCameraMotion, 0x78, 10, 30, 2);
                     actor->phase = 1;
                     timing->span = 2;
                     control->mode = 2;
@@ -199,7 +199,7 @@ s32 func_8024423C(EventState *event)
                     }
                     goto penalty;
                 } else {
-                    func_8023DF7C(&gCamera, &D_80075518, 0x77, 10, 30, 2);
+                    start_motion(&gCamera, &gCameraMotion, 0x77, 10, 30, 2);
                     playSound(0xCE, &gCamera.origin, 0);
                     control->mode = 0;
                     event->state = 0;
@@ -217,7 +217,7 @@ s32 func_8024423C(EventState *event)
             func_80268E6C(4, 50);
         } else {
             if (D_8006A9C4 != 0) {
-                func_8021FB8C(0, 0, D_8002C110, D_8002C112, 2, 2, D_80036AF8, NULL,
+                queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, NULL,
                               0, 3, ((u8 *)&D_8006A9C4)[3], ((u8 *)&D_8006A9C4)[3],
                               ((u8 *)&D_8006A9C4)[3], ((u8 *)&D_8006A9C4)[3]);
             }

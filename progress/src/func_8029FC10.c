@@ -4,7 +4,7 @@ extern char D_80036BE8[];
 extern s32 D_80074CF8[];
 extern void *D_8007BAF4[];
 extern s32 D_8007BB20;
-extern u8 D_8007DB78[];
+extern u8 gEffectState[];
 static inline s32 isListed(s16 id)
 {
   s32 i;
@@ -34,7 +34,7 @@ void func_8029FC10(void)
     next = *(char **)(obj + 0x3C);
     if (*(void **)(obj + 0x48) != 0 && *(void **)(obj + 0x48) == D_80036BE8)
     {
-      if (isListed(*(s16 *)(obj + 0x70)) == 1 && D_8007DB78[0x23] == 0 && D_8007DB78[0xB] == 0)
+      if (isListed(*(s16 *)(obj + 0x70)) == 1 && gEffectState[0x23] == 0 && gEffectState[0xB] == 0)
       {
         func_8029F6F8(obj);
       }

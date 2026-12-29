@@ -16,20 +16,20 @@ void func_80241838(s32, s32, f32, S_401D0 *);
 void func_80241A24(S_401D0 *);
 extern R_401D0 *D_8005E9EC;
 extern s32 D_8005E9F0;
-extern T_401D0 *D_80061A10;
+extern T_401D0 *gActiveModel;
 extern S_401D0 D_8006A510;
 extern S_401D0 D_8006A5C0;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern s32 D_8006A5B4;
 extern s32 D_8006A5B8;
 extern f32 D_8006A6DC;
 
 f32 func_802401D0(s32 arg0, s32 arg1, f32 arg2) {
     D_8006A5B8++;
-    D_80061A10 = D_8005E9EC->unk_64;
+    gActiveModel = D_8005E9EC->unk_64;
     D_8005E9F0 = D_8005E9EC->unk_6C;
-    if (D_80061A10 == NULL || D_80061A10->unk_3E != 2) {
-        D_8006A588 = 0;
+    if (gActiveModel == NULL || gActiveModel->unk_3E != 2) {
+        gTraceResult = 0;
         return 0.0f;
     }
     if (D_8006A5B4 & 1) {

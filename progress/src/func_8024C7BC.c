@@ -29,14 +29,14 @@ extern void func_8022B090(void);
 extern void func_8022B588(void *);
 extern void transformVector(f32, f32, f32, void *, void *);
 extern f32 func_8023B800(void *, void *);
-extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern void func_8024C030(void *);
 extern void func_8025F15C(s16);
 extern void func_80263020(void *, void *, void *);
 extern void func_80268E6C(s32, s32);
 extern void func_8026E26C(s32);
 extern void func_8026E4CC(void *, unsigned short);
-extern void func_802BAAF8(void *, void *, f32);
+extern void trace_line_mode1(void *, void *, f32);
 extern void func_802BF468(s32);
 extern s8 D_8001FDF2;
 extern s8 D_8002C1BC;
@@ -53,13 +53,13 @@ extern u16 D_8004DF18;
 extern s32 D_80052770[];
 extern u8 D_25EB34;
 extern u8 *D_80052778;
-extern s32 D_8006A588;
+extern s32 gTraceResult;
 extern s32 D_80073368;
 extern s32 gLevelId;
 extern s32 D_800753E4;
 extern Transition *D_80075510;
 extern u8 D_800751C8[];
-extern u8 D_80075518[];
+extern u8 gCameraMotion[];
 extern u8 gCamera[];
 extern u8 D_80075598[];
 extern u8 D_8007DC30[];
@@ -97,8 +97,8 @@ void func_8024C7BC(Transition *transition)
     }
     nearOrigin = data->origin;
     nearOrigin.y += *((f32 *) 0x202EF0);
-    func_802BAAF8(&nearOrigin, reference, 1.0f);
-    if (D_8006A588 != 0)
+    trace_line_mode1(&nearOrigin, reference, 1.0f);
+    if (gTraceResult != 0)
     {
       return;
     }
@@ -195,7 +195,7 @@ void func_8024C7BC(Transition *transition)
 
     }
 
-    func_8023DF7C(gCamera, D_80075518, 0, 0xA, 0, 2);
+    start_motion(gCamera, gCameraMotion, 0, 0xA, 0, 2);
     D_80045C40 = 0;
     D_80075510->state = 1;
     gInputPressed.value = 0;

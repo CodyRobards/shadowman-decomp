@@ -1,5 +1,5 @@
 typedef struct { u8 pad[0x3E]; s16 count; } S5A30;
-extern S5A30 D_80075518;
+extern S5A30 gCameraMotion;
 extern char D_80036B1C[];
 s32 randomNext(void);
 f32 randomScaled(f32);
@@ -15,11 +15,11 @@ void func_802A5A30(void) {
     f32 zero;
 
     i = 0;
-    if (Count5A30(&D_80075518) > 0) {
+    if (Count5A30(&gCameraMotion) > 0) {
         do {
             s32 r = randomNext();
             if ((r % 10) >= 5) {
-                func_8023E724(&D_80075518, i, D_80036B1C, sp18);
+                func_8023E724(&gCameraMotion, i, D_80036B1C, sp18);
                 zero = 0.0f;
                 sp28[2] = zero;
                 sp28[0] = zero;
@@ -34,6 +34,6 @@ void func_802A5A30(void) {
                 }
             }
             i++;
-        } while (i < Count5A30(&D_80075518));
+        } while (i < Count5A30(&gCameraMotion));
     }
 }

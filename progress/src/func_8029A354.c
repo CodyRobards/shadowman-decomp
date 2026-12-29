@@ -26,7 +26,7 @@ typedef struct {
 } Rec_8029A354;
 typedef union { u32 w; u8 b[4]; } Col_8029A354;
 typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029A354;
-extern Time_8029A354 D_8007DB78;
+extern Time_8029A354 gEffectState;
 f32 randomScaled(f32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
@@ -39,12 +39,12 @@ void func_8029A354(Obj_8029A354 *obj)
     s32 a;
 
     obj->pos.y += obj->unk1C;
-    obj->unk1C += (randomScaled(*(f32 *)0x215A94) + *(f32 *)0x215A98) * D_8007DB78.unk14;
-    obj->vel.y += D_8007DB78.unk14 * *(f32 *)0x215A9C;
+    obj->unk1C += (randomScaled(*(f32 *)0x215A94) + *(f32 *)0x215A98) * gEffectState.unk14;
+    obj->vel.y += gEffectState.unk14 * *(f32 *)0x215A9C;
     if (obj->unk4C > 0.0f) {
-        obj->unk4C -= D_8007DB78.unk14 * *(f32 *)0x215AA0;
+        obj->unk4C -= gEffectState.unk14 * *(f32 *)0x215AA0;
     }
-    obj->unk54 -= D_8007DB78.unk14;
+    obj->unk54 -= gEffectState.unk14;
     if (obj->unk54 <= 0.0f) {
         obj->unk54 = 0.0f;
     }

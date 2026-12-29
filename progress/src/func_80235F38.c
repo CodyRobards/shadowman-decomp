@@ -3,7 +3,7 @@ extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
 extern f32 D_8005EA50;
-extern void *D_80061A10;
+extern void *gActiveModel;
 
 void func_80235F38(void *arg0) {
     f32 *p;
@@ -14,7 +14,7 @@ void func_80235F38(void *arg0) {
     f32 nx;
     f32 nz;
 
-    p = (f32 *)((*(u16 *)((u8 *)arg0 + 8) * 0x10) + *(s32 *)((u8 *)D_80061A10 + 0x1C));
+    p = (f32 *)((*(u16 *)((u8 *)arg0 + 8) * 0x10) + *(s32 *)((u8 *)gActiveModel + 0x1C));
     x = -p[0];
     y = -p[1];
     z = -p[2];

@@ -23,7 +23,7 @@ s32 acquireObject(s32);
 void func_8029B6C4(Vec3f *, Vec3f *);
 extern Texture *loadedObject;
 extern Vec3f *gView;
-extern GameState D_8007DB78;
+extern GameState gEffectState;
 
 void func_80298AF4(Spark *arg0) {
     Vec3f delta;
@@ -51,9 +51,9 @@ void func_80298AF4(Spark *arg0) {
         arg0->vel.y = arg0->target.y - arg0->pos.y;
         arg0->vel.z = arg0->target.z - arg0->pos.z;
     }
-    arg0->pos.x += arg0->vel.x * D_8007DB78.dt;
-    arg0->pos.y += arg0->vel.y * D_8007DB78.dt;
-    arg0->pos.z += arg0->vel.z * D_8007DB78.dt;
+    arg0->pos.x += arg0->vel.x * gEffectState.dt;
+    arg0->pos.y += arg0->vel.y * gEffectState.dt;
+    arg0->pos.z += arg0->vel.z * gEffectState.dt;
     for (i = 2; i != 0; i--) {
         vel.x = arg0->vel.x * randomScaled(2.0f) * -0.25f;
         vel.y = arg0->vel.y * randomScaled(2.0f) * -0.25f;
@@ -63,7 +63,7 @@ void func_80298AF4(Spark *arg0) {
         pos.z = arg0->pos.z + randomOffset(3.0f);
         func_8029B6C4(&pos, &vel);
     }
-    arg0->life -= D_8007DB78.dt;
+    arg0->life -= gEffectState.dt;
     if (arg0->life <= 0.0f) {
         arg0->life = 0.0f;
     }

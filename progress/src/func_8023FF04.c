@@ -1,5 +1,5 @@
-f32 func_801132A0(f32);
-f32 func_80113BE0(f32);
+f32 math_cos(f32);
+f32 math_sin(f32);
 
 typedef struct { f32 w, x, y, z; } Quat_8023FF04;
 
@@ -52,12 +52,12 @@ void func_8023FF04(f32 *angles, Quat_8023FF04 *out, s32 order) {
         out->z = 0.0f;
         return;
     }
-    c1 = func_80113BE0(a);
-    s1 = func_801132A0(a);
-    c2 = func_80113BE0(b);
-    s2 = func_801132A0(b);
-    c3 = func_80113BE0(c);
-    s3 = func_801132A0(c);
+    c1 = math_sin(a);
+    s1 = math_cos(a);
+    c2 = math_sin(b);
+    s2 = math_cos(b);
+    c3 = math_sin(c);
+    s3 = math_cos(c);
     ss = s1 * s2;
     cs = c1 * s2;
     sc = s1 * c2;

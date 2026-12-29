@@ -18,7 +18,7 @@ extern Vec65858 *gView;
 extern Cam65858 D_8006A510;
 extern s32 D_8006A5B4;
 extern s32 gAltViewActive;
-extern Hdr65858 D_80075518;
+extern Hdr65858 gCameraMotion;
 extern char gCamera[];
 extern char D_8007558C[];
 extern f32 D_8007559C[3][3];
@@ -43,11 +43,11 @@ void func_80265858(s32 arg0) {
     switch (arg0) {
     case 0:
         dir = D_80036B84;
-        func_8023E724(&D_80075518, 9, &dir, &pos);
+        func_8023E724(&gCameraMotion, 9, &dir, &pos);
         break;
     case 1:
         dir = D_80036B90;
-        func_8023E724(&D_80075518, 0xD, &dir, &pos);
+        func_8023E724(&gCameraMotion, 0xD, &dir, &pos);
         break;
     }
     speed = *(f32 *)0x20DEC4;
@@ -68,7 +68,7 @@ void func_80265858(s32 arg0) {
     } else {
         rot65858(&vel, D_8007559C, &dir);
     }
-    if (!(D_80075518.table[D_80075518.idx].flags & 0x20)) {
+    if (!(gCameraMotion.table[gCameraMotion.idx].flags & 0x20)) {
         D_8006A5B4 = 3;
         if (D_800458F0 != 0) {
             func_802401D0(gCamera, &pos, 1.0f);

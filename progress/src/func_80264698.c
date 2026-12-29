@@ -21,7 +21,7 @@ extern s32 gLevelId;
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
 extern s32 gAimTargets[];
-extern EffectEntries D_80075518;
+extern EffectEntries gCameraMotion;
 extern EffectState D_8006A510;
 extern CameraInfo gCamera;
 extern u8 D_8007558C[];
@@ -76,10 +76,10 @@ void func_80264698(s32 mode)
     localDirection.z = D_80030E5C[mode].z;
     switch (mode) {
     case 0:
-        func_8023E724(&D_80075518, 9, &localDirection, &position);
+        func_8023E724(&gCameraMotion, 9, &localDirection, &position);
         break;
     case 1:
-        func_8023E724(&D_80075518, 13, &localDirection, &position);
+        func_8023E724(&gCameraMotion, 13, &localDirection, &position);
         break;
     }
     if (D_80044FB8 != 0) {
@@ -114,7 +114,7 @@ void func_80264698(s32 mode)
     if (gLevels[gLevelId].kind == 1) {
         func_8026B618(mode, 2);
         func_8026B718(mode, 0);
-        if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20)) {
+        if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
             D_8006A5B4 = 3;
             if (D_800458F0 != 0) {
                 func_802401D0(&gCamera, &position, 1.0f);
@@ -137,7 +137,7 @@ void func_80264698(s32 mode)
         }
         func_80268E6C(4, -10000);
     } else {
-        if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20)) {
+        if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
             D_8006A5B4 = 3;
             if (D_800458F0 != 0) {
                 func_802401D0(&gCamera, &position, 1.0f);
@@ -169,15 +169,15 @@ void func_80264698(s32 mode)
             }
             switch (mode) {
             case 0:
-                func_8023E724(&D_80075518, D_80072BC8, &point, &result);
+                func_8023E724(&gCameraMotion, D_80072BC8, &point, &result);
                 for (i = 0; i < 12; i++) {
-                    params.m[i] = D_80075518.matrices[D_80072BC8].m[i];
+                    params.m[i] = gCameraMotion.matrices[D_80072BC8].m[i];
                 }
                 break;
             case 1:
-                func_8023E724(&D_80075518, D_80072BCC, &point, &result);
+                func_8023E724(&gCameraMotion, D_80072BCC, &point, &result);
                 for (i = 0; i < 12; i++) {
-                    params.m[i] = D_80075518.matrices[D_80072BCC].m[i];
+                    params.m[i] = gCameraMotion.matrices[D_80072BCC].m[i];
                 }
                 break;
             }

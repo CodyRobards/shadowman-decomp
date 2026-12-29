@@ -9,14 +9,14 @@ typedef struct { u8 pad[0x10C]; f32 a, b; s32 c; f32 e; } Cfg_77B4;
 typedef struct { u8 pad[0x78]; s32 flag; } St_77B4;
 
 void transformVector(f32, f32, s32, V3_77B4 *, void *);
-s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
+s32 start_motion(void *, void *, s32, s32, s32, s32);
 void func_802401D0(V3_77B4 *, V3_77B4 *, f32);
 extern V3_77B4 D_218548;
 extern Cfg_77B4 gContacts;
 extern St_77B4 D_8006A510;
 extern u8 *D_8006A5A0;
 extern s32 D_8006A5B4;
-extern s32 D_80075518;
+extern s32 gCameraMotion;
 extern Obj_77B4 gCamera;
 
 void func_802C77B4(void)
@@ -55,11 +55,11 @@ void func_802C77B4(void)
         func_802401D0(&a, &b, r);
     }
     if (st->flag == 0) {
-        func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+        start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
     }
     if (st->flag != 0) {
         if (!(D_8006A5A0[1] & 0x22)) {
-            func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
         }
     }
 }

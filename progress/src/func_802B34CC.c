@@ -22,7 +22,7 @@ void spawnEffect(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802A6448(void *);
 void update_effect(void *);
 extern u8 D_80036B1C[];
-extern G34CC D_8007DB78;
+extern G34CC gEffectState;
 extern G34CC D_8007DB88;
 
 void func_802B34CC(O34CC *arg0) {
@@ -72,8 +72,8 @@ void func_802B34CC(O34CC *arg0) {
             pos.z += step.z;
         }
     }
-    arg0->unk8C += arg0->unk98 * D_8007DB78.unk14;
-    arg0->unk68 += 2.0f * D_8007DB78.unk14;
+    arg0->unk8C += arg0->unk98 * gEffectState.unk14;
+    arg0->unk68 += 2.0f * gEffectState.unk14;
     if (arg0->unk30 <= 0.0f) {
         func_802A6448(arg0);
     }

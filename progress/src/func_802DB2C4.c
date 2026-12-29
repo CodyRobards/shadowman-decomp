@@ -1,4 +1,4 @@
-extern char D_8007DB78[];
+extern char gEffectState[];
 extern char D_2D7100[];
 
 s32 func_802DB2C4(s32 arg0) {
@@ -9,7 +9,7 @@ s32 func_802DB2C4(s32 arg0) {
     char *q;
     arg0 &= 0xFFFF;
     base = D_2D7100;
-    q = D_8007DB78;
+    q = gEffectState;
     p = base;
     off = i;
     for (; i < 0xD; i++) {

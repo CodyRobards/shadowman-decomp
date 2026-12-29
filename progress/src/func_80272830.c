@@ -92,7 +92,7 @@ void *func_8023CA10(s32, s32);
 void func_8023CD3C(void *, void *);
 void func_8023CEE0(void *, void *);
 void func_8023DCBC(void *);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
 void func_8023E7C4(void *, void *);
 s32 *func_80261418(void);
 u32 get_state_value(s32);
@@ -219,7 +219,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         func_8023CD3C(anim->unk48, obj->unk64);
         anim->unk3E = anim->unk48->count;
         anim->unk40 = func_801043F8(anim->unk3E * 0x40, 2, 0);
-        func_8023DF7C(obj, anim, 0, 0x14, 0, 2);
+        start_motion(obj, anim, 0, 0x14, 0, 2);
         func_8023B094(obj);
         func_8023CEE0(obj, anim);
         func_8023E7C4(anim, obj);

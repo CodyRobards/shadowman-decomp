@@ -15,7 +15,7 @@ extern S59738 D_80059738;
 extern u8 D_8005901C[];
 extern u8 D_8002D1B4[];
 extern u8 D_8002D1C0[];
-f32 func_80113BE0(f32);
+f32 math_sin(f32);
 s32 sendMessage();
 
 s32 func_8022B388(void) {
@@ -24,14 +24,14 @@ s32 func_8022B388(void) {
     if (s->state) {
         if (s->timer-- <= 0) {
             s->state = 0;
-            s->timer = s->offTime - func_80113BE0(s->phase) * s->offTime;
+            s->timer = s->offTime - math_sin(s->phase) * s->offTime;
             sendMessage(D_8005901C, D_8002D1C0, 1);
             s->phase += s->step;
         }
     } else {
         if (s->timer-- <= 0) {
             s->state = 1;
-            s->timer = func_80113BE0(s->phase) * s->onTime;
+            s->timer = math_sin(s->phase) * s->onTime;
             sendMessage(D_8005901C, D_8002D1B4, 1);
             s->phase += s->step;
         }
@@ -43,11 +43,11 @@ s32 func_8022B388(void) {
         if (!s->state) {
             s->state = 1;
             sendMessage(D_8005901C, D_8002D1B4, 1);
-            s->timer = func_80113BE0(s->phase) * s->onTime;
+            s->timer = math_sin(s->phase) * s->onTime;
         } else {
             s->state = 0;
             sendMessage(D_8005901C, D_8002D1C0, 1);
-            s->timer = s->offTime - func_80113BE0(s->phase) * s->offTime;
+            s->timer = s->offTime - math_sin(s->phase) * s->offTime;
         }
     }
     if (D_80059738.phase >= *(f32 *)0x201E60 || D_80059738.phase <= 0.0f) {
