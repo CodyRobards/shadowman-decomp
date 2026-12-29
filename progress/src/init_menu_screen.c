@@ -5,7 +5,7 @@ s32 func_80225570();
 s32 func_8022B090();
 s32 func_8022B588(s32 *);
 s32 func_8022EFF4(s32 *, s32, s32);
-void func_8025F12C(s32, s32);
+void set_menu_entry_count(s32, s32);
 s32 func_8025FDC4();
 s32 func_8025FEA0(s32);
 s32 func_8025FEE8(s32);
@@ -40,7 +40,7 @@ extern s32 D_80075F4C;
 extern s32 gSaveMenuState;
 typedef struct { u8 pad[8]; s16 value; u8 rest[0x2A]; } Entry;
 typedef struct { s16 id; u8 pad; u8 flags; u8 rest[0x1C]; } Rec;
-void func_8025EB34(void)
+void init_menu_screen(void)
 {
     Rec *r;
     s32 *d;
@@ -108,14 +108,14 @@ void func_8025EB34(void)
     } else if (func_8025FEA0(5) & 0xFF) {
         func_802601F4(5);
     }
-    func_8025F12C(5, get_state_value(8));
-    func_8025F12C(0x1E, get_state_value(7));
-    func_8025F12C(0x1A, get_state_value(6));
-    func_8025F12C(0xC, get_state_value(9));
-    func_8025F12C(0xD, get_state_value(9));
-    func_8025F12C(0x17, D_80074C48[1]);
-    func_8025F12C(0x14, D_80074C48[0]);
-    func_8025F12C(1, D_80074C48[2]);
+    set_menu_entry_count(5, get_state_value(8));
+    set_menu_entry_count(0x1E, get_state_value(7));
+    set_menu_entry_count(0x1A, get_state_value(6));
+    set_menu_entry_count(0xC, get_state_value(9));
+    set_menu_entry_count(0xD, get_state_value(9));
+    set_menu_entry_count(0x17, D_80074C48[1]);
+    set_menu_entry_count(0x14, D_80074C48[0]);
+    set_menu_entry_count(1, D_80074C48[2]);
     i = 0;
     r = (Rec *)D_80030630;
     d = &gActorSlots;
