@@ -343,7 +343,15 @@ static void *pc_vi_timer_thread(void *arg) {
         int active = 0;
         for (PcThread *p = pc_threads; p; p = p->next) if (p->state != T_DONE) active++;
         pthread_mutex_unlock(&pc_lock);
-        if (active) pc_post_event(7);
+        if (active) {
+            pc_post_event(7);
+            unsigned int vc = *(volatile unsigned int *)(uintptr_t)0x80027784U;
+            if (vc > 0x100000u && vc < 0x81000000u) {
+                void *mq = (void *)(uintptr_t)*(volatile unsigned int *)(uintptr_t)(vc + 0x10u);
+                uintptr_t msg = (uintptr_t)*(volatile unsigned int *)(uintptr_t)(vc + 0x14u);
+                if (mq && mq != MAP_FAILED) pc_send_mesg(mq, msg, 0, 0);
+            }
+        }
     }
     return NULL;
 }
@@ -427,6 +435,13 @@ static void pc_fixup_low_data(void) {
     /* Convert selected low-RAM data blocks from the raw big-endian ROM copy
        into the native little-endian values expected by the compiled C. */
     pc_fixup_low_tables();
+    if (pc_in_fix_range(0x201424UL)) {
+        for (int i = 0; i < 5; i++) {
+            unsigned char *p = (unsigned char *)0x201424UL + i * 4;
+            unsigned int v = ((unsigned int)p[0] << 24) | ((unsigned int)p[1] << 16) | ((unsigned int)p[2] << 8) | p[3];
+            *(unsigned int *)p = v;
+        }
+    }
     if (pc_in_fix_range(0x2025F0UL)) {
         for (int i = 0; i < 3; i++) {
             unsigned char *p = (unsigned char *)0x2025F0UL + i * 4;
@@ -434,14 +449,17 @@ static void pc_fixup_low_data(void) {
             *(unsigned int *)p = v;
         }
     }
-    if (pc_in_fix_range(0x101760UL)) {
-        /* D_101760 font descriptor: 128 glyph records at +0xE0 (s16 width, u8 y, u8 h, u32 texture). */
-        for (int i = 0; i < 128; i++) {
-            unsigned char *r = (unsigned char *)0x101760UL + 0xE0 + i * 8;
-            unsigned short w = (unsigned short)((r[0] << 8) | r[1]);
-            unsigned int t = ((unsigned int)r[4] << 24) | ((unsigned int)r[5] << 16) | ((unsigned int)r[6] << 8) | r[7];
-            *(unsigned short *)(r + 0) = w;
-            *(unsigned int *)(r + 4) = t;
+    {
+        static const unsigned int font_bases[3] = { 0x1007A0UL, 0x100F80UL, 0x101760UL };
+        for (int f = 0; f < 3; f++) {
+            if (!pc_in_fix_range(font_bases[f])) continue;
+            for (int i = 0; i < 128; i++) {
+                unsigned char *r = (unsigned char *)(uintptr_t)font_bases[f] + 0xE0 + i * 8;
+                unsigned short w = (unsigned short)((r[0] << 8) | r[1]);
+                unsigned int t = ((unsigned int)r[4] << 24) | ((unsigned int)r[5] << 16) | ((unsigned int)r[6] << 8) | r[7];
+                *(unsigned short *)(r + 0) = w;
+                *(unsigned int *)(r + 4) = t;
+            }
         }
     }
     if (pc_in_fix_range(0x2D6D80UL)) {
@@ -558,10 +576,44 @@ static void pc_seed_probes(void) {
 }
 
 static void pc_seed_raw_image(void) {
-    /* D_101760 glyph bitmaps: pointer targets 0x80024e60..0x80026220 (ROM 0x25A60..). */
-    memcpy((void *)0x80024e00UL, (const void *)(0xB0000000UL + 0x25A00UL), 0x2200UL);
+    /* Low-overlay font glyph bitmaps: pointer targets 0x8001fe10..0x80026220 (ROM 0x20A10..). */
+    memcpy((void *)0x8001FE00UL, (const void *)(0xB0000000UL + 0x20A00UL), 0x6600UL);
     /* D_8002D444 animation channel-order enable bytes (ROM 0x2E044). */
     memcpy((void *)0x8002D444UL, (const void *)(0xB0000000UL + 0x2E044UL), 0x20UL);
+}
+
+static void pc_seed_ui_tables(void) {
+    /* D_8002CAF8: 49 0x20-byte UI/script descriptor records (ROM 0x2D6F8). */
+    for (int i = 0; i < 49 * 8; i++) {
+        const unsigned char *rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x2D6F8UL + (unsigned int)i * 4);
+        *(unsigned int *)(0x8002CAF8UL + (unsigned int)i * 4) = pc_be32(rom);
+    }
+    /* D_8002D118: 21 low-address UI function pointer table entries (ROM 0x2DD18). */
+    for (int i = 0; i < 21; i++) {
+        const unsigned char *rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x2DD18UL + (unsigned int)i * 4);
+        *(unsigned int *)(0x8002D118UL + (unsigned int)i * 4) = pc_be32(rom);
+    }
+    /* D_800309F0: 17 localized level-name records (7 words: id + 6 language names), ROM 0x315F0. */
+    for (int i = 0; i < 17 * 7; i++) {
+        const unsigned char *rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x315F0UL + (unsigned int)i * 4);
+        *(unsigned int *)(0x800309F0UL + (unsigned int)i * 4) = pc_be32(rom);
+    }
+    /* D_8001E5B0: 0x1FF sound/callback table records (3 words each), ROM 0x1F1B0. */
+    for (int i = 0; i < 0x1FF * 3; i++) {
+        const unsigned char *rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x1F1B0UL + (unsigned int)i * 4);
+        *(unsigned int *)(0x8001E5B0UL + (unsigned int)i * 4) = pc_be32(rom);
+    }
+    /* D_8002C260: 2-byte font bit-depth selector (0=4bpp/IA4, 1=8bpp/IA8), ROM 0x2CE60. */
+    {
+        const unsigned char *p = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x2CE60UL);
+        *(unsigned char *)0x8002C260UL = p[0];
+        *(unsigned char *)0x8002C261UL = p[1];
+    }
+    /* D_8002D180: 3 low-overlay font descriptor pointers + terminator (ROM 0x2DD80). */
+    for (int i = 0; i < 4; i++) {
+        const unsigned char *rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x2DD80UL + (unsigned int)i * 4);
+        *(unsigned int *)(0x8002D180UL + (unsigned int)i * 4) = pc_be32(rom);
+    }
 }
 
 static void pc_seed_initial_data(void) {
@@ -588,6 +640,7 @@ static void pc_seed_initial_data(void) {
             *(unsigned int *)((unsigned char *)0x80045B64UL + i * 4) = pc_be32(rom);
         }
         pc_seed_probes();
+        pc_seed_ui_tables();
         /* D_80045404 points at the first object group state (D_80044EB0). */
         *(unsigned int *)0x80045400UL = pc_be32((unsigned char *)(uintptr_t)0xB0046000UL);
         *(unsigned int *)0x80045404UL = pc_be32((unsigned char *)(uintptr_t)0xB0046004UL);
@@ -710,14 +763,66 @@ void pc_frame_tick(void) {
     if (getenv("PC_PAD_TEST")) {
         unsigned short btn = 0;
         unsigned long f = pc_frames % 120;
-        if (f >= 20 && f < 26) btn = 0x1000;
+        if (getenv("PC_PAD_MENU_HOLD")) {
+            static unsigned long last_press;
+            const volatile unsigned int *mgr = (const volatile unsigned int *)(uintptr_t)0x800596B0UL;
+            unsigned int cur = mgr[0x28 / 4];
+            unsigned int flags = (mgr[0x36 / 4] >> 16) & 0xffffu;
+            if (cur == 0 && flags != 0 && (last_press == 0 || pc_frames >= last_press + 300) && f >= 20 && f < 26) {
+                btn = 0x1000;
+                if (f == 20) last_press = pc_frames;
+            }
+        } else if (f >= 20 && f < 26) btn = 0x1000;
         else if (f >= 60 && f < 66) btn = 0x8000;
-        *(volatile unsigned short *)(uintptr_t)(0x80058F08UL + 0x28) = btn;
-        *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2A) = 0;
-        *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2B) = 0;
+        *(volatile unsigned short *)(uintptr_t)(0x80058F08UL + 0x2C) = btn;
+        *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2E) = 0;
+        *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2F) = 0;
     }
 }
 void pc_log(const char *s) { (void)s; }
+static void pc_unswap_word_bytes(const unsigned char *src, unsigned char *dst) {
+    dst[0] = src[3]; dst[1] = src[2]; dst[2] = src[1]; dst[3] = src[0];
+}
+void pc_fixup_ui_page_record(void *p) {
+    unsigned char *b = (unsigned char *)p;
+    if (!b) return;
+    /* e+0x10: s16 x, s16 y (32-bit swapped as one word -> swap 16-bit halves). */
+    unsigned char t0 = b[0x10], t1 = b[0x11];
+    b[0x10] = b[0x12]; b[0x11] = b[0x13];
+    b[0x12] = t0; b[0x13] = t1;
+    /* e+0x14..0x17: byte/layout fields restore original big-endian byte order. */
+    unsigned char a = b[0x14], c = b[0x15], d = b[0x16], e = b[0x17];
+    b[0x14] = e; b[0x15] = d; b[0x16] = c; b[0x17] = a;
+}
+void pc_fixup_ui_text_node(void *p) {
+    unsigned char *b = (unsigned char *)p;
+    unsigned char o[16];
+    if (!b) return;
+    for (int w = 0; w < 4; w++) pc_unswap_word_bytes(b + 0x18 + w * 4, o + w * 4);
+    unsigned x = ((unsigned)o[0] << 8) | o[1];
+    unsigned y = ((unsigned)o[2] << 8) | o[3];
+    unsigned align = ((unsigned)o[4] << 8) | o[5];
+    unsigned flags = ((unsigned)o[6] << 8) | o[7];
+    short font = (short)(((unsigned)o[8] << 8) | o[9]);
+    b[0x18] = (unsigned char)x; b[0x19] = (unsigned char)(x >> 8);
+    b[0x1a] = (unsigned char)y; b[0x1b] = (unsigned char)(y >> 8);
+    b[0x1c] = (unsigned char)align; b[0x1d] = (unsigned char)(align >> 8);
+    b[0x1e] = (unsigned char)flags; b[0x1f] = (unsigned char)(flags >> 8);
+    *(short *)(b + 0x20) = font;
+    b[0x22] = o[10]; b[0x23] = o[11]; b[0x24] = o[12];
+    b[0x25] = o[13]; b[0x26] = o[14]; b[0x27] = o[15];
+}
+void pc_fixup_ui_image_node(void *p) {
+    unsigned char *b = (unsigned char *)p;
+    unsigned char o[12];
+    if (!b) return;
+    for (int w = 0; w < 3; w++) pc_unswap_word_bytes(b + 0x18 + w * 4, o + w * 4);
+    b[0x18] = o[1]; b[0x19] = o[0];
+    b[0x1a] = o[3]; b[0x1b] = o[2];
+    b[0x1c] = o[4]; b[0x1d] = o[5];
+    b[0x1e] = o[7]; b[0x1f] = o[6];
+    b[0x20] = o[8]; b[0x21] = o[9]; b[0x22] = o[10]; b[0x23] = o[11];
+}
 void pc_fixup_words(void *base, unsigned int size) {
     unsigned char *b = (unsigned char *)base;
     if (!b) return;
@@ -1012,57 +1117,130 @@ static void pc_rdp_fill_rect(unsigned int w0, unsigned int w1) {
 static int pc_tex_check(unsigned int addr, unsigned int len) {
     return pc_addr_plausible(addr, len);
 }
-static unsigned int pc_rdp_sample_texel(int u, int v) {
-    unsigned int siz = pc_rdp.timg_siz;
-    unsigned int W = pc_rdp.timg_width;
+static int pc_rdp_sample_rgba(int u, int v, int *out_r, int *out_g, int *out_b, int *out_a) {
+    unsigned int ti = 0;
+    unsigned int fmt = pc_gfx.tile[ti].fmt;
+    unsigned int siz = pc_gfx.tile[ti].siz;
+    unsigned int W = pc_gfx.tile[ti].w ? pc_gfx.tile[ti].w : pc_rdp.timg_width;
+    unsigned int H = pc_gfx.tile[ti].h ? pc_gfx.tile[ti].h : pc_rdp.tile_h;
     if (!W || !pc_rdp.timg_addr) return 0;
-    if ((unsigned)u < (unsigned)pc_rdp.tile_w) { } else if (pc_rdp.tile_w) u %= (int)pc_rdp.tile_w;
-    if ((unsigned)v < (unsigned)pc_rdp.tile_h) { } else if (pc_rdp.tile_h) v %= (int)pc_rdp.tile_h;
+    if (H) {
+        if ((unsigned)v >= H) v %= (int)H;
+    } else if (pc_rdp.tile_h) {
+        if ((unsigned)v >= (unsigned)pc_rdp.tile_h) v %= (int)pc_rdp.tile_h;
+    }
+    if ((unsigned)u >= W) u %= (int)W;
     if (u < 0) u = 0;
     if (v < 0) v = 0;
+    unsigned int stride = pc_gfx.tile[ti].line * 8u;
+    if (!stride) {
+        if (siz == 0) stride = (((W + 1u) / 2u) + 7u) & ~7u;
+        else if (siz == 1) stride = (W + 7u) & ~7u;
+        else if (siz == 2) stride = (W * 2u + 7u) & ~7u;
+        else stride = (W * 4u + 7u) & ~7u;
+    }
+    unsigned int addr = pc_rdp.timg_addr;
+    unsigned int bytev = 0, nib = 0, raw16 = 0;
+    const unsigned char *p3 = NULL;
     if (siz <= 1) {
-        unsigned int idx;
+        unsigned long long a;
         if (siz == 1) {
-            unsigned int stride = (W + 7u) & ~7u;
-            unsigned long long a = (unsigned long long)pc_rdp.timg_addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u;
+            a = (unsigned long long)addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u;
             if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 1)) return 0;
-            idx = *(unsigned char *)(uintptr_t)(unsigned int)a;
+            bytev = *(const unsigned char *)(uintptr_t)(unsigned int)a;
         } else {
-            unsigned int stride = (((W + 1u) / 2u) + 7u) & ~7u;
-            unsigned long long a = (unsigned long long)pc_rdp.timg_addr + (unsigned long long)(unsigned int)v * stride + ((unsigned int)u >> 1);
+            a = (unsigned long long)addr + (unsigned long long)(unsigned int)v * stride + ((unsigned int)u >> 1);
             if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 1)) return 0;
-            unsigned char b = *(unsigned char *)(uintptr_t)(unsigned int)a;
-            idx = (u & 1) ? (b & 0x0Fu) : (b >> 4);
+            unsigned char bv = *(const unsigned char *)(uintptr_t)(unsigned int)a;
+            nib = (u & 1) ? (bv & 0x0Fu) : (bv >> 4);
         }
-        if (pc_rdp.tlut_addr) {
-            unsigned long long ta = (unsigned long long)pc_rdp.tlut_addr + (unsigned long long)idx * 2u;
-            if (ta > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)ta, 2)) return 0;
-            unsigned char *p = (unsigned char *)(uintptr_t)(unsigned int)ta;
-            return ((unsigned int)p[0] << 8) | p[1];
-        }
-        unsigned int g = (idx & 0xFFu);
-        return pc_rgba5551_from_rgb(g, g, g, 1);
-    }
-    if (siz == 2) {
-        unsigned int stride = (W * 2u + 7u) & ~7u;
-        unsigned long long a = (unsigned long long)pc_rdp.timg_addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u * 2u;
+    } else if (siz == 2) {
+        unsigned long long a = (unsigned long long)addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u * 2u;
         if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 2)) return 0;
-        unsigned char *p = (unsigned char *)(uintptr_t)(unsigned int)a;
-        return ((unsigned int)p[0] << 8) | p[1];
-    }
-    if (siz == 3) {
-        unsigned int stride = (W * 4u + 7u) & ~7u;
-        unsigned long long a = (unsigned long long)pc_rdp.timg_addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u * 4u;
+        const unsigned char *p = (const unsigned char *)(uintptr_t)(unsigned int)a;
+        raw16 = ((unsigned int)p[0] << 8) | p[1];
+    } else {
+        unsigned long long a = (unsigned long long)addr + (unsigned long long)(unsigned int)v * stride + (unsigned int)u * 4u;
         if (a > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)a, 4)) return 0;
-        unsigned char *p = (unsigned char *)(uintptr_t)(unsigned int)a;
-        return pc_rgba5551_from_rgb(p[0], p[1], p[2], p[3]);
+        p3 = (const unsigned char *)(uintptr_t)(unsigned int)a;
     }
-    return 0;
+    if ((fmt == 2 || fmt == 0) && siz <= 1 &&
+        pc_rdp.tlut_addr && (pc_gfx.othermode_h & 0xC000u)) {
+        /* CI4/CI8 palette lookup (the game also encodes paletted sprites as fmt=0). */
+        if (!pc_rdp.tlut_addr) return 0;
+        unsigned int idx = (siz == 1) ? bytev : nib;
+        unsigned long long ta = (unsigned long long)pc_rdp.tlut_addr + (unsigned long long)idx * 2u;
+        if (ta > 0xFFFFFFFFULL || !pc_tex_check((unsigned int)ta, 2)) return 0;
+        const unsigned char *p = (const unsigned char *)(uintptr_t)(unsigned int)ta;
+        unsigned int c = ((unsigned int)p[0] << 8) | p[1];
+        *out_r = (int)(((c >> 11) & 31u) * 255u / 31u);
+        *out_g = (int)(((c >> 6) & 31u) * 255u / 31u);
+        *out_b = (int)(((c >> 1) & 31u) * 255u / 31u);
+        *out_a = (c & 1u) ? 255 : 0;
+        return 1;
+    }
+    if (fmt == 3) { /* IA: intensity + alpha */
+        if (siz == 0) {
+            int ii = (int)(nib >> 1);
+            int aa = (int)(nib & 1u);
+            int vv = ii * 255 / 7;
+            *out_r = *out_g = *out_b = vv;
+            *out_a = aa ? 255 : 0;
+            return 1;
+        }
+        if (siz == 1) {
+            int ii = (int)(bytev >> 4);
+            int aa = (int)(bytev & 0x0Fu);
+            *out_r = *out_g = *out_b = ii * 17;
+            *out_a = aa * 17;
+            return 1;
+        }
+        if (siz == 2) {
+            *out_r = *out_g = *out_b = (int)((raw16 >> 8) & 0xFFu);
+            *out_a = (int)(raw16 & 0xFFu);
+            return 1;
+        }
+        return 0;
+    }
+    if (fmt == 4) { /* I: intensity only */
+        int ii = 255;
+        if (siz == 0) ii = (int)nib * 17;
+        else if (siz == 1) ii = (int)bytev;
+        else if (siz == 2) ii = (int)((raw16 >> 8) & 0xFFu);
+        else if (p3) ii = p3[0];
+        *out_r = *out_g = *out_b = ii;
+        *out_a = 255;
+        return 1;
+    }
+    if (fmt == 0) { /* RGBA */
+        if (siz == 2) {
+            *out_r = (int)(((raw16 >> 11) & 31u) * 255u / 31u);
+            *out_g = (int)(((raw16 >> 6) & 31u) * 255u / 31u);
+            *out_b = (int)(((raw16 >> 1) & 31u) * 255u / 31u);
+            *out_a = (raw16 & 1u) ? 255 : 0;
+            return 1;
+        }
+        if (siz == 3 && p3) {
+            *out_r = p3[0]; *out_g = p3[1]; *out_b = p3[2]; *out_a = p3[3];
+            return 1;
+        }
+    }
+    /* Fallback: opaque grayscale intensity */
+    {
+        int ii = 255;
+        if (siz == 0) ii = (int)nib * 17;
+        else if (siz == 1) ii = (int)bytev;
+        else if (siz == 2) ii = (int)((raw16 >> 8) & 0xFFu);
+        else if (p3) ii = p3[0];
+        *out_r = *out_g = *out_b = ii;
+        *out_a = 255;
+        return 1;
+    }
 }
 
 static void pc_rdp_draw_texrect(void) {
     if (pc_rdp.cimg_siz != 2 || !pc_rdp.cimg_addr || !pc_rdp.cimg_width) return;
-        int x0 = (int)((pc_rdp.tr_w1 >> 12) & 0xFFFu);
+    int x0 = (int)((pc_rdp.tr_w1 >> 12) & 0xFFFu);
     int y0 = (int)(pc_rdp.tr_w1 & 0xFFFu);
     int x1 = (int)((pc_rdp.tr_w0 >> 12) & 0xFFFu);
     int y1 = (int)(pc_rdp.tr_w0 & 0xFFFu);
@@ -1081,6 +1259,12 @@ static void pc_rdp_draw_texrect(void) {
     if (pc_rdp.scissor_y1 && py1 > (int)pc_rdp.scissor_y1) py1 = (int)pc_rdp.scissor_y1;
     if (px1 <= px0 || py1 <= py0) return;
     unsigned short *fb = (unsigned short *)(uintptr_t)pc_rdp.cimg_addr;
+    unsigned int prim = pc_gfx.prim;
+    int pr = (int)((prim >> 24) & 0xFFu);
+    int pg = (int)((prim >> 16) & 0xFFu);
+    int pb = (int)((prim >> 8) & 0xFFu);
+    int pa = (int)(prim & 0xFFu);
+    int any = 0;
     for (int y = py0; y < py1; y++) {
         int dy4 = y * 4 + 2 - y0;
         long long tn = (long long)pc_rdp.tr_t0 * 128LL + (long long)dy4 * (long long)pc_rdp.tr_dtdy;
@@ -1089,11 +1273,28 @@ static void pc_rdp_draw_texrect(void) {
             int dx4 = x * 4 + 2 - x0;
             long long sn = (long long)pc_rdp.tr_s0 * 128LL + (long long)dx4 * (long long)pc_rdp.tr_dsdx;
             int u = (int)(sn / 4096LL);
-            unsigned int c = pc_rdp_sample_texel(u, v);
-            fb[y * (int)W + x] = (unsigned short)c;
+            int sr, sg, sb, sa;
+            if (!pc_rdp_sample_rgba(u, v, &sr, &sg, &sb, &sa)) continue;
+            int r = sr * pr / 255;
+            int g = sg * pg / 255;
+            int b = sb * pb / 255;
+            int a = sa * pa / 255;
+            if (a <= 0) continue;
+            unsigned short *dst = &fb[y * (int)W + x];
+            if (a < 255) {
+                unsigned short dc = *dst;
+                int dr = (int)(((dc >> 11) & 31u) * 255u / 31u);
+                int dg = (int)(((dc >> 6) & 31u) * 255u / 31u);
+                int db = (int)(((dc >> 1) & 31u) * 255u / 31u);
+                r = (r * a + dr * (255 - a)) / 255;
+                g = (g * a + dg * (255 - a)) / 255;
+                b = (b * a + db * (255 - a)) / 255;
+            }
+            *dst = (unsigned short)(((r >> 3) << 11) | ((g >> 3) << 6) | ((b >> 3) << 1) | 1u);
+            any = 1;
         }
     }
-    pc_last_render_fb = pc_rdp.cimg_addr;
+    if (any) pc_last_render_fb = pc_rdp.cimg_addr;
 }
 
 static void pc_gfx_ident(float m[4][4]) {
@@ -1480,6 +1681,7 @@ static void pc_render_dl(unsigned int addr, int depth) {
             pc_rdp.tr_dtdy = w1 & 0xFFFFu;
         } else if (op == 0xE0) {
             pc_rdp_draw_texrect();
+            if (pc_rdp.cimg_addr) pc_last_render_fb = pc_rdp.cimg_addr;
         }
     }
 }

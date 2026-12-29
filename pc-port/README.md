@@ -66,10 +66,21 @@ objects live under `generated/` and are ignored by Git.
   `TEXRECT` and scissored fills, palette/TLUT and RGBA16/32 texture sampling.
   The frame dump path reports real geometry (`~101k` triangles and `~27k`
   texrects in a 5 s run) and a 320x240 PPM with all 76,800 pixels written.
-- Font/sprite data: the low-alias font descriptor at `D_101760` is byte-swapped
-  in place and its glyph bitmap pages (`0x80024e60..0x80026220`) are copied from
-  the ROM initial image; the channel-order table at `0x2025F0` is converted.
-  Menu text/sprites now render with valid texture pointers.
+- Font/sprite data: the low-alias font descriptors at `D_1007A0`, `D_100F80`
+  and `D_101760` have their glyph records byte-swapped in place and glyph bitmap
+  pages (`0x8001fe00..0x80026400`) copied from the ROM initial image; the
+  channel-order table at `0x2025F0`, font descriptor pointers at `D_8002D180`
+  and the 4bpp/8bpp selector at `D_8002C260` are seeded. The LP64 glyph layout
+  and big-endian header sign-bit check in `func_802217EC`/`func_80221614` are
+  corrected, so menu text renders with readable font0/font1 glyphs.
+- Pause/UI path: seeded the UI descriptor tables (`D_8002CAF8`, `D_8002D118`),
+  localized level-name table (`D_800309F0`) and callback table (`D_8001E5B0`);
+  fixed mixed-width endian conversion for UI page/text/image records, the
+  low-half aliases `D_80052776`/`D_80052777` of big-endian `D_80052774`, and
+  the framebuffer-snapshot copy's 16-bit byte order. The HLE texrect sampler
+  now decodes IA4/IA8 glyphs, paletted CI4/CI8 sprite textures, modulates by
+  PRIM color and blends alpha. VI retrace messages from `osViSetEvent` are
+  delivered to the registered queue so frame deltas and menu fades advance.
 - 32-bit pointer layouts and ABI fixes are handled for many generated patterns:
   N64 pointer-slot loads/stores, pointer casts, pointer globals, `M2C_FIELD`
   pointer-to-pointer accesses, Pfs/controller-pak `queue` fields, sprite-list
@@ -97,12 +108,15 @@ With `baserom.z64` present and the build helpers run from WSL Ubuntu:
 [pc] done waiting
 ```
 
-A 5 s run dumps a 320x240 frame (`nonzero=76800`) showing textured 3D terrain in
-the gameplay view; a 12 s run completed 5,722 frames without a crash. Set
-`PC_FRAME_OUT=/tmp/frame.ppm` when launching `shadowman-pc` to dump the last
+An 8 s no-input run completed 3,544 frames and a 12 s `PC_PAD_TEST=1` run
+completed 2,539 frames without a crash. Pause-menu smoke testing with
+`PC_PAD_TEST=1 PC_PAD_MENU_HOLD=1` opens the pause overlay and renders the
+dimmed gameplay snapshot, level title, menu options and colored status icons.
+Set `PC_FRAME_OUT=/tmp/frame.ppm` when launching `shadowman-pc` to dump the last
 rendered framebuffer as a PPM and print pixel checksum stats. `PC_RUN_SECONDS`
 controls the smoke duration. `PC_PAD_TEST` injects a small synthetic button
-pattern for input-loop testing.
+pattern for input-loop testing; `PC_PAD_MENU_HOLD` presses Start only after
+gameplay is ready and keeps the pause menu open.
 
 ## What is still missing
 
