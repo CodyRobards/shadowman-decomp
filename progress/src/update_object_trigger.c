@@ -51,13 +51,11 @@ extern u8 D_8007DB9B;
 #define K_202ED4 (*(f32 *)0x202ED4)
 
 /**
- * Per-object behaviour function: on its first update it spawns a type-5 companion object above the
- * actor if the actor's activation flag is already set. Every frame it measures the squared distance
- * from the actor to the camera, and while the player presses the action button in range it either
- * reports the actor's status as text or, when the actor is not yet activated and state value 8 is at
- * least 100, runs the scripted event: set the activation flag, adjust state, burst a particle at the
- * actor, show text and a sound, snap the camera to the actor's facing and start camera motion 0x7E.
- * Merely standi
+ * Object behaviour: on the first update it spawns a type-5 companion object above the actor when its
+ * activation flag is set. Each frame it measures the squared distance to the camera, and while the
+ * player presses the action button in range it shows status text, or - when the actor is unactivated
+ * and state value 8 is at least 100 - runs the scripted event: set the flag, adjust state, burst a
+ * particle, play text and sound, move the camera to the actor's facing and start camera motion 0x7E.
  */
 void update_object_trigger(Arg *ctx)
 {
