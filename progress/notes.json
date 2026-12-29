@@ -159593,15 +159593,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:68fb93bbd2aff2b23227108e7c9629496b2e8bd04693e25459f790df9fbcda76"
  },
  {
-  "function": "draw_trail",
-  "text": "Bounded try_local_repairs pass on rev 3b49742a45741a2b8d8c (6 variants: staged narrow store, signedness, declaration order, address temp, constant local, sum shape): all scored 3348, no change. Frame is still 0x98 vs target 0x50. The repair scaffolding (__repair_rows goto, sp18/unksp1B macros, __repair_phase_ var) has not been removed. Next step: hand-write a clean version with a 0x50 frame, not another local repair.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796430595.0590866,
-  "score_before": 3348,
-  "score_after": 3348,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
   "function": "update_area_transition",
   "text": "Saved candidate revision 1b757749cdf5eaa98dec rechecked at 4810 (82.5%); a verbatim recompile with no edits gave the same score, so no progress was made this session. Main diff: the target has no inline sqrt path (lui $v1 for D_80045440, no c.eq.s/bc1t NaN guard or jal sqrtf) while ours emits the guard and sqrtf call; the regalloc swaps ($v0/$a0/$a1/$v1 in the table copy and the 0x10 pointer step) follow from that. Next step: check whether the ROM computes radius*sqrt with a bare sqrt.s (the -ffast-math range from proposal #30064771677), then fix the struct-copy regalloc (table base in $a0 vs $v0).",
   "by": "claude-haiku-low-38",
@@ -159609,24 +159600,6 @@
   "score_before": 15803,
   "score_after": 4810,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
-  "function": "draw_trail",
-  "text": "Best is 3331 (rev ae53e4127517bee99293): restore saved best 3b49742a45741a2b8d8c and change only `u8 sp[80]` to `u8 sp[8]`, which reaches target 0x50 frame (saved score 3348 -> 3331). A clean rewrite without the repair scaffolding scored 10865/12565, so retain scaffolding for now. Remaining diffs: prologue sw ra placement/order, first float clamp scheduling and constants 0x215CFC/0x215D00, first conversion uses plain bc1f/c.lt instead of target bc1tl/c.le, later register/scheduler differences in row loop. Next step: patch best candidate ae53e4127517bee99293, starting with the float clamp expression and compare scheduling before addressing register allocation.\nSaved-best structural retention with only sp[80] -> sp[8] improved 3348 to 3331; separate clean rewrites and changing clamp/branch spelling were worse (10865, 12565, 3717).\nFrame and most stack slots now align. Remaining first mismatch is prologue/float-clamp scheduling, then signed conversion branch-likely and register allocation in the row loop.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796651889.4759765,
-  "score_before": 7205,
-  "score_after": 3331,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "draw_trail",
-  "text": "Best saved: rev ae53e4127517bee99293 (3331, 86.3%). Remaining 87 diff rows are almost all regalloc; no structural gap at best: target hoists 0x1E into $s5 (var_t1==0x1E) and hi(D_8002C1B0) into $s6 before the outer loop; mine materializes immediates per iteration. Four float-compare blocks in target use mov.s f2=f0 + c.le f1,f2 pairing; mine pairs f0/f1 with no mov. Prologue save order differs (target sw ra 0x3C after s4). Tried and reverted: D00-load reorder (3687), goto-loop to do-while (11285); local repairs 7 trials no change.\ndo-while conversion (11285) and D00-load reorder (3687), both worse than goto scaffold (3331)\nboth regressed badly; goto scaffold and original load order are correct",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796849616.1718576,
-  "score_before": 3331,
-  "score_after": 3331,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
   "function": "update_area_transition",
@@ -159638,15 +159611,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "draw_trail",
-  "text": "Score 4656. Target saves s6 (lui hi D_8002C1B0, used at func_80222D10 call) and materializes s5=0x1E before loop; candidate lacks s6, compares 0x1E immediate. Clamp reorder patch scored 4792, worse.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796871309.4421778,
-  "score_before": 3331,
-  "score_after": 3331,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
   "function": "update_area_transition",
   "text": "Saved_best 4160 (struct-assign copy + __builtin_sqrtf). Plain sqrtf gave identical output (4160, 0 rows). Explicit s32* pointer loop copy scored 7500 (worse). Roots: sqrt guard+jal vs target inline sqrt.s; copy regs $v0/$v1 vs target $a0/$a1.\nExplicit pointer-loop copy 7500; plain sqrtf identical 4160; uninitialized table 6635.\nExplicit loop regressed; sqrt spelling neutral. Remaining: table copy in $a0/$a1, inline sqrt.s with no NaN guard.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -159654,15 +159618,6 @@
   "score_before": 4160,
   "score_after": 4160,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
-  "function": "draw_trail",
-  "text": "Best 3595 (rev b869968afddb1ee1b61d): m2c base + var_s5=0x1E hoisted before outer loop (4656->4165), branch_orientation flip on second float clamp (4165->3730), fixed missing temp_a3+8 zero store (3730->3630), cfg_integer_lifetimes: reuse temp_s0 for var_a1 conversion+sp18 (3630->3595). Clean struct rewrite scored 10571 (worse). Explicit var_s6=&D_8002C1B0 pointer used as *var_s6 in call scored 3950 (full lui+addiu in s5 vs target lui-only s6) - do not retry that spelling. Remaining diffs are regalloc/order: first clamp mov.s f2=f0/c.le/bc1tl, lui 0x6415 before cvt, lbu 0x1B(sp) vs lw sp slot, f-reg numbering in inner loop.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796877439.7476666,
-  "score_before": 10571,
-  "score_after": 3595,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
   "function": "update_area_transition",
@@ -159674,57 +159629,12 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "draw_trail",
-  "text": "Auto-release saved da943b73eee5d0dfdd91 (3595\u21923390). Inherited sp macros used out-of-bounds offsets and an unaligned lw; source-local word offset 0 and byte offset 3 restore target sw sp+0x18/lbu sp+0x1B. Plain union variant 3857, volatile union 3585. Separate y capture fixes an inherited semantic bug (second vertex y should use raw y minus spread), but scored 3600 alone pre-stack fix. Clamp old-value copy/update and later limit load scored 3410. Next experiment: replace u8 sp[8] with aligned s32 sp[2], index word 0, and read `((u8 *)sp)[3]` to preserve byte access and alignment. Retain independent y capture in eventual matching C.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796966349.250851,
-  "score_before": 3857,
-  "score_after": 3390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "draw_trail",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 3390); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797053736.7893567,
-  "score_before": 3390,
-  "score_after": 7207,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "draw_trail",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 3331); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1797129947.6715844,
-  "score_before": 3331,
-  "score_after": 7207,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "draw_trail",
-  "text": "Best score 2987 (revision afcd5c162414781a6850), stuck ~100 compiles/11 agents; move-on reached 3/4. Dominant diff is register allocation, not arithmetic: target prologue saves $s0,$s5,$s6,$ra (sw $ra,0x3c; sw $s6,0x38; sw $s5,0x34; sw $s0,0x20) plus sdc1 fs0f,0x48 and fs0,0x40; candidate saves only $ra (+different FPU regs). Both frames 0x50. Other surviving non-register diffs: target has `lui $a0,0x6415` and `mov.s $f2,$f0` x4; pointer selection of D_8002C1B0 vs D_80036B9C differs in registers. Tried & judged worse: saved-best uses `if (fv0f_2 > fv0_2)` branch form (2987); flipping to `<=` with branch-likely orientation = 3422; assign-then-override = 3337; plain `<=` = 3621; local repair explicit_loop_backedge = 3288; u8 unksp1B is required (s32 version worse). Measured address_param_copy & chain_tail_hoist families: 0 improvements. The C is an uncleaned m2c draft (do{}while(0) wrappers, ~15 artificial temps, raw pointer casts) giving different live ranges than the original.\ntweak saved-best C: branch orientation (<= / assign-then-override) and local repair families explicit_loop_backedge; flip to branch-likely orientation\nno improvement; 2987 remains best; <= branch-likely 3422, assign-then-override 3337, plain <= 3621, explicit_loop_backedge 3288",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797493053.9624493,
-  "score_before": 2987,
-  "score_after": 2987,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
   "function": "update_area_transition",
   "text": "Score 3375 of 271 attempts. Blocker: target has bare sqrt.s (fast-math profile); sn-n64-281 emits NaN guard + sqrtf fallback; cascades into 107 diff rows. Flags/profile tools unavailable this session; context.h sqrtf is atan2 routine, not scalar sqrt. Need -fno-math-errno profile before regalloc tuning.",
   "by": "opencode-hy4-flash-12",
   "created_at": 1797496275.2950375,
   "score_before": 3375,
   "score_after": 3375
- },
- {
-  "function": "draw_trail",
-  "text": "Best 3390 (86.1%, 244 target insns). First diff is regalloc (lwc1 $f0/$f1 swap at row 16); deeper diffs: target has mov.s $f2,$f0 x4, c.le.s $f1,$f2, bc1tl, lui $a0,0x6415, move $s1,$a2; candidate has c.lt.s, bc1fl, addiu $a0,$s2,1. Tried: late-load 0x215D00 (3450), inline const in if (3450), <= arm swap (3825, but surfaced target's bc1tl/lui-or pattern differently), 6 paired_integer_lifetime repairs (3460-3475). Local repair families pointer_integer_phase_union/split_integer_lifetime still untried at current best.\n<= arm swap at second clamp\nscore 3825; branch became bc1f and target lui/or arm at rows 43-54 appeared but out of order",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797510176.247766,
-  "score_before": 2987,
-  "score_after": 2987,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
   "function": "update_area_transition",
@@ -159745,23 +159655,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "draw_trail",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2917); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1798015172.173006,
-  "score_before": 2917,
-  "score_after": 7207
- },
- {
-  "function": "draw_trail",
-  "text": "Stub baseline was 24260; restored saved candidate d6902aa2fe42019880da and rechecked to 5470. const_read attempt unchanged. Candidate uses a 0x90 frame vs target 0x50 and has 132 advisory mismatch rows; no source improvement.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795543267.9097364,
-  "score_before": 24260,
-  "score_after": 5470,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
   "function": "update_area_transition",
   "text": "The saved full candidate score 18464 is historical/unverified. Stub produced 2 instructions; a shortened row-copy test emitted 27 and performed worse (28686), including wrong address because D_2180B8 is a scalar symbol, not the intended raw address. No verified source improvements. Restore saved best and rework complete body, starting with accurate 0xA0 frame and actual five 0x10 row copies from global D_002180B8 to stack at 0x18, then inspect full assembly before further edits.",
   "by": "codex-gpt-6-luna-low-4",
@@ -159769,15 +159662,6 @@
   "score_before": 27360,
   "score_after": 27360,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
-  "function": "draw_trail",
-  "text": "Session compiled a stub by mistake (score 24260, revision 44d5c88ee88c4f0aca4e); the saved best 5470 (eed0f77692d893783cc2) is unchanged. Next step: restore saved_best via get_candidate(base=\"saved_best\") and rewrite the outer 10-iteration loop as a plain for-loop, fixing the 0x50 frame first.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795873041.15925,
-  "score_before": 24260,
-  "score_after": 24260,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
   "function": "update_area_transition",
@@ -159789,15 +159673,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "draw_trail",
-  "text": "Measured score 10670 (56.2%), 244 target insns vs 232 mine. Not matched. The first mismatch is the frame: target is addiu $sp,-0x50 with saves at 0x20..0x4c, mine is -0x90. The local u8 sp[80] is far too big. Shrink it or drop it; sp18/unksp1B only need an 8-byte slot near 0x18. Next step: shrink the frame to 0x50 and recheck the stack rows before touching registers. Also, the outer loop should be a plain for over var_s3<10. Those are the only changes I checked.\nfull m2c-draft cleanup with sp18/unksp1B macros over u8 sp[80]\nscore unchanged at 10670; frame still -0x90 vs target -0x50",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795959051.8185456,
-  "score_before": 12260,
-  "score_after": 10670,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
   "function": "update_area_transition",
   "text": "Auto-released at claim limit. revision 1b757749cdf5eaa98dec saved at 4810 (283 vs 275 instructions). Tried: pass the table value as explicit $a1 to func_8022B588 (6225 alone), then typed TransitionPoint field accesses via point/pos (6025 with scalar struct trial). Changed: point/pos restores the two pointer increments and Y at -4($v1); refine removed the D_80045438 struct relocation and captured the tail reload and table/address arguments. The callee uses only its first argument but this caller explicitly produces $a1. Next step: check -fno-math-errno or -ffast-math against this exact revision when compiler diagnostic tooling is available. Current builtin sqrtf emits sqrt.s plus a NaN test and jal fallback; ROM has a single sqrt.s. This changes $s0 lifetime and shifts the copy tail and matrix scheduling.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -159807,30 +159682,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
-  "function": "draw_trail",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2672); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772991-lane-0",
-  "created_at": 1797855974.7251809,
-  "score_before": 2672,
-  "score_after": 7207
- },
- {
-  "function": "draw_trail",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2606); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772991-lane-0",
-  "created_at": 1797857997.9004052,
-  "score_before": 2606,
-  "score_after": 7207
- },
- {
-  "function": "draw_trail",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2506); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772991-lane-0",
-  "created_at": 1797859624.0601993,
-  "score_before": 2506,
-  "score_after": 7207
- },
- {
   "function": "update_area_transition",
   "text": "Focused run: verified current source with effective sn-n64-281 -ffast-math. Residual at rows 33-40 is radius sum/store scheduled 5 instructions too early, ahead of two tail words copied from D_2180B8. Tried `D_80045440 = radius;` -> `D_80045440 += step;`: score remained 730, same diff (known duplicate). Tried swapping addition operands `D_80045440 + step` -> `step + D_80045440`: score 870, worse; add.s operand order reversed and still early. Best remains revision 0709dfddf77baa2450c8 score 730. Next hypothesis: alter source scheduling/lifetime around the local TransitionTable initialization and radius computation, while preserving D_80045440 + step operand order.",
   "by": "codex-gpt-6-luna-low-52",
@@ -159838,22 +159689,6 @@
   "score_before": 730,
   "score_after": 730,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
-  "function": "draw_trail",
-  "text": "Profile probe: this saved C scores 2086 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (75 functions of this project were built with it), 3390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772991",
-  "created_at": 1797952758.2102582,
-  "score_before": 3390,
-  "score_after": 2086
- },
- {
-  "function": "draw_trail",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2026); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064772991",
-  "created_at": 1798006696.718848,
-  "score_before": 2026,
-  "score_after": 7207
  },
  {
   "function": "update_contact_camera",
@@ -162653,5 +162488,170 @@
   "score_before": 19540,
   "score_after": 19540,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Bounded try_local_repairs pass on rev 3b49742a45741a2b8d8c (6 variants: staged narrow store, signedness, declaration order, address temp, constant local, sum shape): all scored 3348, no change. Frame is still 0x98 vs target 0x50. The repair scaffolding (__repair_rows goto, sp18/unksp1B macros, __repair_phase_ var) has not been removed. Next step: hand-write a clean version with a 0x50 frame, not another local repair.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796430595.0590866,
+  "score_before": 3348,
+  "score_after": 3348,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Best is 3331 (rev ae53e4127517bee99293): restore saved best 3b49742a45741a2b8d8c and change only `u8 sp[80]` to `u8 sp[8]`, which reaches target 0x50 frame (saved score 3348 -> 3331). A clean rewrite without the repair scaffolding scored 10865/12565, so retain scaffolding for now. Remaining diffs: prologue sw ra placement/order, first float clamp scheduling and constants 0x215CFC/0x215D00, first conversion uses plain bc1f/c.lt instead of target bc1tl/c.le, later register/scheduler differences in row loop. Next step: patch best candidate ae53e4127517bee99293, starting with the float clamp expression and compare scheduling before addressing register allocation.\nSaved-best structural retention with only sp[80] -> sp[8] improved 3348 to 3331; separate clean rewrites and changing clamp/branch spelling were worse (10865, 12565, 3717).\nFrame and most stack slots now align. Remaining first mismatch is prologue/float-clamp scheduling, then signed conversion branch-likely and register allocation in the row loop.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796651889.4759765,
+  "score_before": 7205,
+  "score_after": 3331,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Best saved: rev ae53e4127517bee99293 (3331, 86.3%). Remaining 87 diff rows are almost all regalloc; no structural gap at best: target hoists 0x1E into $s5 (var_t1==0x1E) and hi(D_8002C1B0) into $s6 before the outer loop; mine materializes immediates per iteration. Four float-compare blocks in target use mov.s f2=f0 + c.le f1,f2 pairing; mine pairs f0/f1 with no mov. Prologue save order differs (target sw ra 0x3C after s4). Tried and reverted: D00-load reorder (3687), goto-loop to do-while (11285); local repairs 7 trials no change.\ndo-while conversion (11285) and D00-load reorder (3687), both worse than goto scaffold (3331)\nboth regressed badly; goto scaffold and original load order are correct",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796849616.1718576,
+  "score_before": 3331,
+  "score_after": 3331,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Score 4656. Target saves s6 (lui hi D_8002C1B0, used at func_80222D10 call) and materializes s5=0x1E before loop; candidate lacks s6, compares 0x1E immediate. Clamp reorder patch scored 4792, worse.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871309.4421778,
+  "score_before": 3331,
+  "score_after": 3331,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Best 3595 (rev b869968afddb1ee1b61d): m2c base + var_s5=0x1E hoisted before outer loop (4656->4165), branch_orientation flip on second float clamp (4165->3730), fixed missing temp_a3+8 zero store (3730->3630), cfg_integer_lifetimes: reuse temp_s0 for var_a1 conversion+sp18 (3630->3595). Clean struct rewrite scored 10571 (worse). Explicit var_s6=&D_8002C1B0 pointer used as *var_s6 in call scored 3950 (full lui+addiu in s5 vs target lui-only s6) - do not retry that spelling. Remaining diffs are regalloc/order: first clamp mov.s f2=f0/c.le/bc1tl, lui 0x6415 before cvt, lbu 0x1B(sp) vs lw sp slot, f-reg numbering in inner loop.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796877439.7476666,
+  "score_before": 10571,
+  "score_after": 3595,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Auto-release saved da943b73eee5d0dfdd91 (3595\u21923390). Inherited sp macros used out-of-bounds offsets and an unaligned lw; source-local word offset 0 and byte offset 3 restore target sw sp+0x18/lbu sp+0x1B. Plain union variant 3857, volatile union 3585. Separate y capture fixes an inherited semantic bug (second vertex y should use raw y minus spread), but scored 3600 alone pre-stack fix. Clamp old-value copy/update and later limit load scored 3410. Next experiment: replace u8 sp[8] with aligned s32 sp[2], index word 0, and read `((u8 *)sp)[3]` to preserve byte access and alignment. Retain independent y capture in eventual matching C.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796966349.250851,
+  "score_before": 3857,
+  "score_after": 3390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 3390); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797053736.7893567,
+  "score_before": 3390,
+  "score_after": 7207,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 3331); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1797129947.6715844,
+  "score_before": 3331,
+  "score_after": 7207,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Best score 2987 (revision afcd5c162414781a6850), stuck ~100 compiles/11 agents; move-on reached 3/4. Dominant diff is register allocation, not arithmetic: target prologue saves $s0,$s5,$s6,$ra (sw $ra,0x3c; sw $s6,0x38; sw $s5,0x34; sw $s0,0x20) plus sdc1 fs0f,0x48 and fs0,0x40; candidate saves only $ra (+different FPU regs). Both frames 0x50. Other surviving non-register diffs: target has `lui $a0,0x6415` and `mov.s $f2,$f0` x4; pointer selection of D_8002C1B0 vs D_80036B9C differs in registers. Tried & judged worse: saved-best uses `if (fv0f_2 > fv0_2)` branch form (2987); flipping to `<=` with branch-likely orientation = 3422; assign-then-override = 3337; plain `<=` = 3621; local repair explicit_loop_backedge = 3288; u8 unksp1B is required (s32 version worse). Measured address_param_copy & chain_tail_hoist families: 0 improvements. The C is an uncleaned m2c draft (do{}while(0) wrappers, ~15 artificial temps, raw pointer casts) giving different live ranges than the original.\ntweak saved-best C: branch orientation (<= / assign-then-override) and local repair families explicit_loop_backedge; flip to branch-likely orientation\nno improvement; 2987 remains best; <= branch-likely 3422, assign-then-override 3337, plain <= 3621, explicit_loop_backedge 3288",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797493053.9624493,
+  "score_before": 2987,
+  "score_after": 2987,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Best 3390 (86.1%, 244 target insns). First diff is regalloc (lwc1 $f0/$f1 swap at row 16); deeper diffs: target has mov.s $f2,$f0 x4, c.le.s $f1,$f2, bc1tl, lui $a0,0x6415, move $s1,$a2; candidate has c.lt.s, bc1fl, addiu $a0,$s2,1. Tried: late-load 0x215D00 (3450), inline const in if (3450), <= arm swap (3825, but surfaced target's bc1tl/lui-or pattern differently), 6 paired_integer_lifetime repairs (3460-3475). Local repair families pointer_integer_phase_union/split_integer_lifetime still untried at current best.\n<= arm swap at second clamp\nscore 3825; branch became bc1f and target lui/or arm at rows 43-54 appeared but out of order",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797510176.247766,
+  "score_before": 2987,
+  "score_after": 2987,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2917); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1798015172.173006,
+  "score_before": 2917,
+  "score_after": 7207
+ },
+ {
+  "function": "draw_trail",
+  "text": "Stub baseline was 24260; restored saved candidate d6902aa2fe42019880da and rechecked to 5470. const_read attempt unchanged. Candidate uses a 0x90 frame vs target 0x50 and has 132 advisory mismatch rows; no source improvement.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795543267.9097364,
+  "score_before": 24260,
+  "score_after": 5470,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Session compiled a stub by mistake (score 24260, revision 44d5c88ee88c4f0aca4e); the saved best 5470 (eed0f77692d893783cc2) is unchanged. Next step: restore saved_best via get_candidate(base=\"saved_best\") and rewrite the outer 10-iteration loop as a plain for-loop, fixing the 0x50 frame first.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795873041.15925,
+  "score_before": 24260,
+  "score_after": 24260,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Measured score 10670 (56.2%), 244 target insns vs 232 mine. Not matched. The first mismatch is the frame: target is addiu $sp,-0x50 with saves at 0x20..0x4c, mine is -0x90. The local u8 sp[80] is far too big. Shrink it or drop it; sp18/unksp1B only need an 8-byte slot near 0x18. Next step: shrink the frame to 0x50 and recheck the stack rows before touching registers. Also, the outer loop should be a plain for over var_s3<10. Those are the only changes I checked.\nfull m2c-draft cleanup with sp18/unksp1B macros over u8 sp[80]\nscore unchanged at 10670; frame still -0x90 vs target -0x50",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795959051.8185456,
+  "score_before": 12260,
+  "score_after": 10670,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
+ },
+ {
+  "function": "draw_trail",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2672); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772991-lane-0",
+  "created_at": 1797855974.7251809,
+  "score_before": 2672,
+  "score_after": 7207
+ },
+ {
+  "function": "draw_trail",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2606); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772991-lane-0",
+  "created_at": 1797857997.9004052,
+  "score_before": 2606,
+  "score_after": 7207
+ },
+ {
+  "function": "draw_trail",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2506); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772991-lane-0",
+  "created_at": 1797859624.0601993,
+  "score_before": 2506,
+  "score_after": 7207
+ },
+ {
+  "function": "draw_trail",
+  "text": "Profile probe: this saved C scores 2086 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (75 functions of this project were built with it), 3390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772991",
+  "created_at": 1797952758.2102582,
+  "score_before": 3390,
+  "score_after": 2086
+ },
+ {
+  "function": "draw_trail",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 7207 under sn-n64-281 -G0 -mips3 -O1 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (another optimisation level of its compiler), 12071 under its own settings (the saved C: 2026); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064772991",
+  "created_at": 1798006696.718848,
+  "score_before": 2026,
+  "score_after": 7207
  }
 ]

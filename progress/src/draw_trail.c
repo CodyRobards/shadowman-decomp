@@ -44,7 +44,7 @@ static inline void setRest(TrailVtx *v, u32 color)
 void draw_trail(TrailObj *obj)
 {
     Trail *trail;
-    TrailVtx *vtx;
+    TrailVtx *verts;
     TrailArm *arm;
     u32 m, n, i, j, count;
     s32 cur;
@@ -79,8 +79,8 @@ void draw_trail(TrailObj *obj)
     size = (trail->size + 6.0f) * obj->scale * 0.01f;
     step = size / (n + 1);
     for (i = 0, arm = trail->arms; i < 10; i++, arm++) {
-        vtx = alloc_vertices(n * 4);
-        if (vtx == NULL) {
+        verts = alloc_vertices(n * 4);
+        if (verts == NULL) {
             return;
         }
         w = size;
@@ -96,8 +96,8 @@ void draw_trail(TrailObj *obj)
         if (n != 0) {
  m = n;
  do {
-            setPos(&vtx[count], bx, by, bz);
-            setPos(&vtx[count + 1], ax, ay, az);
+            setPos(&verts[count], bx, by, bz);
+            setPos(&verts[count + 1], ax, ay, az);
             cur++;
             if (cur == 30) {
                 cur = 0;
@@ -115,15 +115,15 @@ void draw_trail(TrailObj *obj)
             ax -= w;
             ay -= w;
             az -= w;
-            setPos(&vtx[count + 2], ax, ay, az);
-            setPos(&vtx[count + 3], bx, by, bz);
-            setRest(&vtx[count], color);
-            setRest(&vtx[count + 1], color);
-            setRest(&vtx[count + 2], color);
-            setRest(&vtx[count + 3], color);
+            setPos(&verts[count + 2], ax, ay, az);
+            setPos(&verts[count + 3], bx, by, bz);
+            setRest(&verts[count], color);
+            setRest(&verts[count + 1], color);
+            setRest(&verts[count + 2], color);
+            setRest(&verts[count + 3], color);
  j++; count += 4;
  } while (j < m);
  }
-        func_80222D10(vtx, count, 4, gLoadedObject, obj);
+        func_80222D10(verts, count, 4, gLoadedObject, obj);
     }
 }
