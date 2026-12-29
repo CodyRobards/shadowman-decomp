@@ -53,7 +53,7 @@ extern Mark gMarks[2][30];
 extern u8 D_80030F90[];
 extern u8 D_80030F9C[];
 extern u8 *gView;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 D_80075580;
 extern s32 gUnderwater;
 extern u8 D_80031211;
@@ -309,7 +309,7 @@ void func_8026BA68(s32 arg0) {
             func_802398C8(model.mtx, mtx, model.mtx);
             func_802398C8(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
-            loadedObject = model.unk80;
+            gLoadedObject = model.unk80;
             func_802244AC(&model, 1);
             func_8023981C(gView + 0x3C);
             mtx[0] = 1.4f;
@@ -322,7 +322,7 @@ void func_8026BA68(s32 arg0) {
             func_802398C8(model.mtx, mtx, model.mtx);
             func_802398C8(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
-            loadedObject = model.unk80;
+            gLoadedObject = model.unk80;
             func_802244AC(&model, 1);
             func_8023981C(gView + 0x3C);
             mtx[0] = 1.2f;
@@ -336,7 +336,7 @@ void func_8026BA68(s32 arg0) {
             func_802398C8(model.mtx, mtx, model.mtx);
             func_802398C8(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
-            loadedObject = model.unk80;
+            gLoadedObject = model.unk80;
             func_802244AC(&model, 1);
             func_8023981C(gView + 0x3C);
             if (gEffectState.e[arg0].f6C < 255.0f) {

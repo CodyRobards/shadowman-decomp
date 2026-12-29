@@ -4,7 +4,7 @@ s32 func_802397D0(s32);
 s32 func_8023981C(s32);
 s32 func_802398C8(s32, void *, s32);
 s32 func_8023B83C(void *);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 gView;
 
 void func_8023AF20(void *arg0) {
@@ -22,7 +22,7 @@ void func_8023AF20(void *arg0) {
     func_8023B83C(arg0);
     flag = *(u16 *)((char *)arg0 + 0x78) & 2;
     temp_a0 = *(s32 *)((char *)arg0 + 0x80);
-    loadedObject = temp_a0;
+    gLoadedObject = temp_a0;
     if (flag) {
         func_802244AC(arg0, 1);
     } else {

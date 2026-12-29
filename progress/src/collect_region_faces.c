@@ -39,7 +39,7 @@ typedef struct {
     f32 x, y, z;
 } View;
 
-extern Material *loadedObject;
+extern Material *gLoadedObject;
 extern u16 D_800591F0, D_800591F2, D_800591F4;
 extern u16 D_80059200[];
 extern u16 D_80059400, D_80059402, D_80059404, D_8005941C;
@@ -52,17 +52,17 @@ static inline void link_face(Face *face, s32 index)
 {
     face->previous = D_80059200[face->material];
     if ((s16)face->previous == -1) {
-        switch (loadedObject[face->material].type) {
+        switch (gLoadedObject[face->material].type) {
         case 0:
-            loadedObject[face->material].previous = D_80059400;
+            gLoadedObject[face->material].previous = D_80059400;
             D_80059400 = face->material; D_800591F0 += 13;
             break;
         case 1:
-            loadedObject[face->material].previous = D_80059402;
+            gLoadedObject[face->material].previous = D_80059402;
             D_80059402 = face->material; D_800591F2 += 7;
             break;
         case 2:
-            loadedObject[face->material].previous = D_80059404;
+            gLoadedObject[face->material].previous = D_80059404;
             D_80059404 = face->material; D_800591F4 += 13;
             break;
         }
@@ -155,23 +155,23 @@ void collect_region_faces(Region *region, u8 checkClip)
                             face->previous = prev;
                             total += faceCount;
                             if ((s16)prev == -1) {
-                                switch (loadedObject[face->material].type) {
+                                switch (gLoadedObject[face->material].type) {
                                 case 0:
-                                    loadedObject[face->material].previous = D_80059400;
+                                    gLoadedObject[face->material].previous = D_80059400;
                                     nextCount_2 = D_800591F0;
                                     materialIndex = face->material;
                                     D_800591F0 = nextCount_2 + 13;
                                     D_80059400 = materialIndex;
                                     break;
                                 case 1:
-                                    loadedObject[face->material].previous = D_80059402;
+                                    gLoadedObject[face->material].previous = D_80059402;
                                     nextCount_3 = D_800591F2;
                                     materialIndex = face->material;
                                     D_800591F2 = nextCount_3 + 7;
                                     D_80059402 = materialIndex;
                                     break;
                                 case 2:
-                                    loadedObject[face->material].previous = D_80059404;
+                                    gLoadedObject[face->material].previous = D_80059404;
                                     nextCount_4 = D_800591F4;
                                     materialIndex = face->material;
                                     D_800591F4 = nextCount_4 + 13;

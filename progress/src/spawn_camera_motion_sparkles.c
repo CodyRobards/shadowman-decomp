@@ -18,7 +18,7 @@ extern u8 gCameraMotion [ ] ;
 extern s32 * D_80036AA8 [ ] ;
 extern EffectVector947 D_80036B1C ;
 extern u8 effectColor [ ] ;
-extern EffectTexture947 * loadedObject [ ] ;
+extern EffectTexture947 * gLoadedObject [ ] ;
 extern EffectVector947 * gView ;
 s32 randomNext ( void ) ;
 EffectVertex947 * alloc_vertices ( s32 ) ;
@@ -56,8 +56,8 @@ volatile f32 framePad ;
 s32 count ;
 float temp ;
 do {
-loadedObject [ 0 ] = acquireObject ( 0x1C ) ;
-if ( loadedObject [ 0 ] != NULL ) {
+gLoadedObject [ 0 ] = acquireObject ( 0x1C ) ;
+if ( gLoadedObject [ 0 ] != NULL ) {
 transform_motion_point ( gCameraMotion , * D_80036AA8 [ part ] , & D_80036B1C , & origin ) ;
 count = 2 ;
 do {
@@ -65,15 +65,15 @@ point = origin ;
 point . x += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
 point . y += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
 point . z += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
-texture_1 = loadedObject [ 0 ] ;
+texture_1 = gLoadedObject [ 0 ] ;
 if ( texture_1 != NULL ) {
 spawnSprite ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , effectColor [ 0 ] , effectColor [ 1 ] , effectColor [ 2 ] , effectColor [ 3 ] , texture_1 ) ;
 }
 }
 while ( -- count > 0 ) ;
 }
-loadedObject [ 0 ] = acquireObject ( 2 ) ;
-if ( loadedObject [ 0 ] == NULL ) return ;
+gLoadedObject [ 0 ] = acquireObject ( 2 ) ;
+if ( gLoadedObject [ 0 ] == NULL ) return ;
 vertex = alloc_vertices ( 12 ) ;
 count = 3 ;
 if ( vertex == NULL ) return ;
@@ -115,7 +115,7 @@ end -> x = ( s32 ) ( rotated . x - camera -> x ) ;
 end -> y = ( s32 ) ( rotated . y - camera -> y ) ;
 z = rotated . z ;
 camera_z = camera -> z ;
-texture_2 = loadedObject [ 0 ] ;
+texture_2 = gLoadedObject [ 0 ] ;
 z -= camera_z ;
 end -> z = ( s32 ) z ;
 }

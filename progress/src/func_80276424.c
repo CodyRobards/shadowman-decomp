@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 u16 func_80231A5C(void *);                          /* extern */
 s32 func_802329F0(void *, f32, M2C_UNK);            /* extern */
-s32 func_80232BD8(void *, f32, M2C_UNK);            /* extern */
+s32 point_hits_box_list(void *, f32, M2C_UNK);            /* extern */
 M2C_UNK func_80234CDC();                            /* extern */
 M2C_UNK func_80234CE8(void *, s32);                 /* extern */
 M2C_UNK func_802397D0(void *);              /* extern */
@@ -271,7 +271,7 @@ part2:
                 || gActor->m40 == 0x3B)) {
             D_8007B09C = func_802329F0(a, a->model->m12, 5);
         } else {
-            D_8007B09C = func_80232BD8(a, a->model->m12, 5);
+            D_8007B09C = point_hits_box_list(a, a->model->m12, 5);
         }
         a->m78 = func_80231A5C(a);
         if (a->pos[0] + a->pos[1] + a->pos[2] == 0.0f) {

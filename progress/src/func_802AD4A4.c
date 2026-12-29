@@ -1,13 +1,13 @@
 extern void spawnSprite(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
 extern s32 acquireObject(s32);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 D_800619F0;
 
 void func_802AD4A4(void *arg0)
 {
     s8 *obj = arg0;
     s32 result = acquireObject(*(s32 *)(obj + 0x40));
-    s32 *p = &loadedObject;
+    s32 *p = &gLoadedObject;
     *p = result;
     if (result != 0) {
         u8 *b = (u8 *)&D_800619F0;

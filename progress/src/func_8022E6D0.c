@@ -21,7 +21,7 @@ typedef struct {
     u8 pad6[10];
 } Vtx_8022E6D0;
 
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern u8 D_80058E68[];
 extern Cam_8022E6D0 *gView;
 
@@ -52,7 +52,7 @@ void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
     s16 off[3];
     s32 i;
 
-    if (loadedObject != 0) {
+    if (gLoadedObject != 0) {
         transform_8022E6D0(&gView->mtx, pos, &out);
         out.y *= gView->scaleY;
         off[0] = out.x;
@@ -63,7 +63,7 @@ void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
             vtx[i].ob[1] += off[1];
             vtx[i].ob[2] += off[2];
         }
-        queue_primitive(vtx, 0, D_80058E68, 4, 2, loadedObject + arg1 * 16);
+        queue_primitive(vtx, 0, D_80058E68, 4, 2, gLoadedObject + arg1 * 16);
     }
 }
 

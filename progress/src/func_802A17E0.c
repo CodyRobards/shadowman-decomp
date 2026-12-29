@@ -26,7 +26,7 @@ typedef struct
   f32 dt;
 } G17;
 extern G17 gEffectState;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern char D_800619F0[];
 s32 randomNext();
 s32 acquireObject();
@@ -53,7 +53,7 @@ void func_802A17E0(O17 *obj)
     if ((t->head--) == 0)
     {
       t->head = 11;
- } do { t->pts[t->head] = obj->pos; if ((++t->count) > 12) { t->count = 12; } } while (0); if ((loadedObject = acquireObject(0x26)) != 0) { s32 idx = t->head; u32 i; i = 0;
+ } do { t->pts[t->head] = obj->pos; if ((++t->count) > 12) { t->count = 12; } } while (0); if ((gLoadedObject = acquireObject(0x26)) != 0) { s32 idx = t->head; u32 i; i = 0;
 if (i < (t->count - 1)) {
 do { s32 type = 0; V17 *p; s32 n; f64 d; if (i != 0) { type = 3; if (i != (t->count - 1)) { type = (randomNext() % 2) + 1; } } p = &t->pts[idx]; if ((++idx) == 12) { idx = 0; } n = 0x30 - ((i * 0x30) / t->count); d = n; if (n < 0) { d += *((f64 *) 0x215F90);
         }

@@ -2,7 +2,7 @@ extern ParticleEffectState *gBurstEffect;
 extern S_D_80075568_Layout gCamera;
 extern u8 gBurstColor[4];
 extern EffectVec gBurstLines[4], gBurstLinesLevel14[4];
-extern s32 gFrameTicks, gLevelId, loadedObject;
+extern s32 gFrameTicks, gLevelId, gLoadedObject;
 
 void *play_sound_at(s32, s32, u16);
 void stop_sound(void *);
@@ -38,7 +38,7 @@ void spawn_particle_burst(void) {
     if (gBurstEffect == NULL) {
         return;
     }
-    if ((loadedObject = acquireObject(0x17)) == 0) {
+    if ((gLoadedObject = acquireObject(0x17)) == 0) {
         return;
     }
 
@@ -85,10 +85,10 @@ void spawn_particle_burst(void) {
                 pos.x += gCamera.pos.x;
                 pos.y += gCamera.pos.y + 48.0f;
                 pos.z += gCamera.pos.z;
-                if (loadedObject != 0) {
+                if (gLoadedObject != 0) {
                     spawnSprite(pos.x, pos.y, pos.z, 8.0f, 8.0f, 1.0f,
                                   gBurstColor[0], gBurstColor[1], gBurstColor[2], gBurstColor[3],
-                                  loadedObject);
+                                  gLoadedObject);
                 }
                 index++;
             } while (index < 0x100);

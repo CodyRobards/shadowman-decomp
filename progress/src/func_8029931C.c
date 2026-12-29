@@ -58,7 +58,7 @@ typedef struct
   u8 pad[0x24];
   ParticleVec position;
 } ParticleTarget;
-extern ParticleTexture *loadedObject;
+extern ParticleTexture *gLoadedObject;
 extern ParticleTarget gCamera;
 extern ParticleClock gEffectState;
 void *func_80103878(s32, s32, s32);
@@ -206,7 +206,7 @@ void func_8029931C(Particle *p, Particle *parent)
   }
 
   texture = acquireObject(0x17);
-  loadedObject = texture;
+  gLoadedObject = texture;
   if (texture != NULL)
   {
     spawnSprite(position.x, position.y, position.z, scale, scale, 1.0f,
@@ -230,8 +230,8 @@ void func_8029931C(Particle *p, Particle *parent)
       lower.x -= spread;
       lower.y -= spread;
       lower.z -= spread;
-      loadedObject = acquireObject(0x18);
-      if (loadedObject != NULL)
+      gLoadedObject = acquireObject(0x18);
+      if (gLoadedObject != NULL)
       {
         vertexCount = 0;
         for (i = 0; i < trail->count - 1; i++, vertexCount += 4)
@@ -276,22 +276,22 @@ void func_8029931C(Particle *p, Particle *parent)
           vertices[i].s = 0;
           vertices[i].rgba = rgba;
           vertices[i + 1].flag = 0;
-          vertices[i + 1].s = loadedObject->width << 6;
+          vertices[i + 1].s = gLoadedObject->width << 6;
           vertices[i + 1].t = 0;
           vertices[i + 1].rgba = rgba;
           vertices[i + 2].flag = 0;
-          vertices[i + 2].s = loadedObject->width << 6;
-          vertices[i + 2].t = loadedObject->height << 6;
+          vertices[i + 2].s = gLoadedObject->width << 6;
+          vertices[i + 2].t = gLoadedObject->height << 6;
           vertices[i + 2].rgba = rgba;
           vertices[i + 3].flag = 0;
           vertices[i + 3].s = 0;
-          vertices[i + 3].t = loadedObject->height << 6;
+          vertices[i + 3].t = gLoadedObject->height << 6;
           vertices[i + 3].rgba = rgba;
           shade = (u32) fade;
           fade -= fadeStep;
         }
 
-        func_80222D10(vertices, vertexCount, 4, loadedObject, p);
+        func_80222D10(vertices, vertexCount, 4, gLoadedObject, p);
       }
     }
   }

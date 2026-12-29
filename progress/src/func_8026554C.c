@@ -5,8 +5,8 @@ typedef struct { u8 pad0[4]; f32 m[3][3]; } Mtx_6554C;
 typedef struct { u8 pad0[0x78]; s32 active; u8 pad7C[4]; Vec3_6554C pos; } Ovr_6554C;
 void transform_motion_point(void *, s32, void *, void *);
 void trace_sweep(void *, void *, f32);
-void func_802645F0(s32, void *, void *);
-void func_80265E80(f32 *, s32);
+void get_aim_direction(s32, void *, void *);
+void offset_in_view_space(f32 *, s32);
 void func_8026B618(s32, s8);
 void func_8026B718(s32, s8);
 void func_802A5EC4(void *, void *, void *, s32, s32, s32);
@@ -55,12 +55,12 @@ void func_8026554C(s32 arg0) {
     vel.z = speed;
     if (gAltViewActive != 0) {
         pos = *gView;
-        func_80265E80(&pos.x, arg0);
+        offset_in_view_space(&pos.x, arg0);
         dir.x = D_8007BB10.x - pos.x;
         dir.y = D_8007BB10.y - pos.y;
         dir.z = D_8007BB10.z - pos.z;
     } else if (gAimTargets[arg0] != 0) {
-        func_802645F0(arg0, &dir, &pos);
+        get_aim_direction(arg0, &dir, &pos);
         dir.x *= speed;
         dir.y *= speed;
         dir.z *= speed;

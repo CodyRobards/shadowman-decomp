@@ -18,7 +18,7 @@ typedef struct { u8 pad0[0x14]; f32 dt; } T_BA98;
 typedef struct { u8 b[0x10]; } E_BA98;
 extern T_BA98 gEffectState;
 extern u8 D_800619F0[];
-extern E_BA98 *loadedObject;
+extern E_BA98 *gLoadedObject;
 s32 func_80296698(s32);
 E_BA98 *acquireObject(s32);
 void func_80297174(void *, s32);
@@ -39,18 +39,18 @@ void func_8029BA98(P_BA98 *p) {
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    loadedObject = acquireObject(p->type);
-    if (loadedObject != NULL) {
+    gLoadedObject = acquireObject(p->type);
+    if (gLoadedObject != NULL) {
         (void)&frame;
         frame = p->frame;
         if (frame >= func_80296698(p->type)) {
             p->life = 0.0f;
             return;
         }
-        if (loadedObject != NULL) {
+        if (gLoadedObject != NULL) {
             spawnSprite(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BBC,
                           D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3],
-                          &loadedObject[frame]);
+                          &gLoadedObject[frame]);
         }
     }
 }

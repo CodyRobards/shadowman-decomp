@@ -34,7 +34,7 @@ VtxS *alloc_vertices(s32);
 s32 queue_primitive(void *, s32, s32, s32, s32, void *);
 s32 buildYawMatrix(f32);
 u8 *acquireObject(s32);
-extern u8 *loadedObject;
+extern u8 *gLoadedObject;
 extern f32 gYawMatrix[3][3];
 extern Vec3F *gView;
 extern f32 D_8007DB88[];
@@ -74,8 +74,8 @@ void func_80297BDC(Obj97BDC *arg0)
   {
     return;
   }
-  loadedObject = acquireObject(0x15);
-  if (loadedObject == NULL)
+  gLoadedObject = acquireObject(0x15);
+  if (gLoadedObject == NULL)
   {
     return;
   }
@@ -107,7 +107,7 @@ void func_80297BDC(Obj97BDC *arg0)
     vtx[i].z = (tmp.z + arg0->pos.z) - gView->z;
   }
 
-  p = loadedObject;
+  p = gLoadedObject;
   vtx[0].f6 = 0;
   vtx[0].t = 0;
   vtx[0].s = 0;

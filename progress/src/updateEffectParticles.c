@@ -12,7 +12,7 @@ typedef struct {
     s32 count;
 } EffectState;
 typedef struct { u8 pad00[0x24]; Vec pos; } Instance;
-extern void *loadedObject;
+extern void *gLoadedObject;
 extern Color effectColor;
 extern Instance gCamera;
 void *acquireObject(s32);
@@ -36,8 +36,8 @@ void updateEffectParticles(EffectState *state, Vec *positions, s32 maxAge, s32 c
     Mtx43 matrix;
     s32 i, k;
 
-    loadedObject = acquireObject(0x17);
-    if (loadedObject == 0) return;
+    gLoadedObject = acquireObject(0x17);
+    if (gLoadedObject == 0) return;
     if (state->age < maxAge) {
         for (k = 0; k < 4; k++) {
             delta.x = (state->origin.x - positions[k].x) * 0.001953125f;
@@ -54,8 +54,8 @@ void updateEffectParticles(EffectState *state, Vec *positions, s32 maxAge, s32 c
                 point.y += delta.y * state->phase[i] - offset.y;
                 point.z += delta.z * state->phase[i] - offset.z;
                 state->phase[i] = (state->phase[i] + state->speed[i]) & 0x1FF;
-                if (loadedObject != 0)
-                    spawnSprite(point.x, point.y, point.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, loadedObject);
+                if (gLoadedObject != 0)
+                    spawnSprite(point.x, point.y, point.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, gLoadedObject);
             }
         }
     } else if (state->count > 192) {
@@ -74,8 +74,8 @@ void updateEffectParticles(EffectState *state, Vec *positions, s32 maxAge, s32 c
                 point.y = positions[k].y + delta.y * state->phase[i] - offset.y;
                 point.z = positions[k].z + delta.z * state->phase[i] - offset.z;
                 state->phase[i] = (state->phase[i] + state->speed[i]) & 0x1FF;
-                if (loadedObject != 0)
-                    spawnSprite(point.x, point.y, point.z, size, size, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, loadedObject);
+                if (gLoadedObject != 0)
+                    spawnSprite(point.x, point.y, point.z, size, size, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, gLoadedObject);
             }
         }
     }
@@ -94,7 +94,7 @@ void updateEffectParticles(EffectState *state, Vec *positions, s32 maxAge, s32 c
         point.x += gCamera.pos.x;
         point.y += gCamera.pos.y + 48.0f;
         point.z += gCamera.pos.z;
-        if (loadedObject != 0)
-            spawnSprite(point.x, point.y, point.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, loadedObject);
+        if (gLoadedObject != 0)
+            spawnSprite(point.x, point.y, point.z, 32.0f, 32.0f, 1.0f, effectColor.r, effectColor.g, effectColor.b, effectColor.a, gLoadedObject);
     }
 }

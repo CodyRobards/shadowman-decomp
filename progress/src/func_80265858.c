@@ -4,8 +4,8 @@ typedef struct { u8 p0[4]; s16 idx; u8 p6[0x2A]; Ent65858 *table; } Hdr65858;
 typedef struct { u8 p0[0x78]; s32 active; u8 p7C[4]; f32 x, y, z; } Cam65858;
 void transform_motion_point(void *, s32, void *, void *);
 void trace_sweep(void *, void *, f32);
-void func_802645F0(s32, void *, void *);
-void func_80265E80(f32 *, s32);
+void get_aim_direction(s32, void *, void *);
+void offset_in_view_space(f32 *, s32);
 void func_8026B618(s32, s8);
 s32 func_802A5EC4(Vec65858 *, Vec65858 *, void *, s32, s32, s32);
 void play_indexed_sound(Vec65858 *, s32);
@@ -56,12 +56,12 @@ void func_80265858(s32 arg0) {
     dir.z = speed;
     if (gAltViewActive != 0) {
         pos = *gView;
-        func_80265E80(&pos.x, arg0);
+        offset_in_view_space(&pos.x, arg0);
         vel.x = D_8007BB10.x - pos.x;
         vel.y = D_8007BB10.y - pos.y;
         vel.z = D_8007BB10.z - pos.z;
     } else if (gAimTargets[arg0] != 0) {
-        func_802645F0(arg0, &vel, &pos);
+        get_aim_direction(arg0, &vel, &pos);
         vel.x *= speed;
         vel.y *= speed;
         vel.z *= speed;

@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x24]; V_802BF5B4 pos; u8 pad30[0x10]; } M_802BF5B4;
 typedef struct { u8 pad0[4]; s16 unk4; u8 pad6[0x3A]; M_802BF5B4 *unk40; } G_802BF5B4;
 typedef struct { u8 pad0[0x24]; V_802BF5B4 unk24; u8 pad30[0x50]; s32 unk80; } O_802BF5B4;
 typedef struct { u8 pad0[8]; O_802BF5B4 *unk8; } A_802BF5B4;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern f32 gTransitionRadiusSq;
 extern s16 D_80045624[];
 extern u8 *gView;
@@ -49,7 +49,7 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
             func_8023B094(obj);
             func_802398C8(&gCameraMotion.unk40[D_80072C18], (u8 *)obj + 0x34, sp10);
             func_802398C8(gView + 0x3C, sp10, gView + 0x3C);
-            loadedObject = obj->unk80;
+            gLoadedObject = obj->unk80;
             func_802244AC(obj, 1);
             func_8023981C(gView + 0x3C);
             n = get_state_value(3) / 1000;

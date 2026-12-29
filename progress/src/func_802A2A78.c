@@ -23,7 +23,7 @@ s32 acquireObject(s32);
 extern u8 D_2A290C[];
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern u8 D_80036B18;
 extern u8 D_80036BD0[];
 extern C_2A78 *gView;
@@ -56,8 +56,8 @@ void func_802A2A78(void)
   D_8007BB10.y = gSweepState.unk80.y;
   D_8007BB10.z = gSweepState.unk80.z;
   func_80266C04(1, D_2A290C);
-  loadedObject = acquireObject(0x35);
-  if (loadedObject != 0)
+  gLoadedObject = acquireObject(0x35);
+  if (gLoadedObject != 0)
   {
     u16 width = gScreenWidth;
     u16 height = gScreenHeight;

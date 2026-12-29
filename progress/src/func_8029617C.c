@@ -25,7 +25,7 @@ extern ParticleOrigin9617C gCamera;
 extern u8 gBurstColor[4];
 extern u8 gBurstLines2[];
 extern s32 D_80052770[];
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 void *play_sound_at(s32, s32, u16);
 void stop_sound(void *);
 u32 randomNext(void);
@@ -48,7 +48,7 @@ void func_8029617C(void)
   s32 i;
   Vec9617C point;
   f32 m[12];
-  loadedObject = acquireObject(0x17);
+  gLoadedObject = acquireObject(0x17);
   if (gBurstEffect2 == NULL)
   {
     return;
@@ -94,10 +94,10 @@ void func_8029617C(void)
                 point.x += gCamera.origin.x;
                 point.y += gCamera.origin.y + 48.0f;
                 point.z += gCamera.origin.z;
-                if (loadedObject != 0) {
+                if (gLoadedObject != 0) {
                     spawnSprite(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
                                   gBurstColor[0], gBurstColor[1], gBurstColor[2], gBurstColor[3],
-                                  loadedObject);
+                                  gLoadedObject);
                 }
                 i++;
             } while (i < 0x100);

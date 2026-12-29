@@ -2,7 +2,7 @@ typedef struct { unsigned char pad_0[24]; int field_18; int field_1C; int field_
 extern void *D_8007B0B8;
 extern s32 gView;
 extern s32 gBody;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern void *D_80045A40;
 s32 func_802244AC(void *, s32);
 s32 func_802383C0(void *);
@@ -42,7 +42,7 @@ void func_80277F10(void) {
         func_802397D0(gView + 0x3C);
         a0 = (f32 *)(gView + 0x3C);
         func_802398C8(a0, s2, a0);
-        loadedObject = s1->field_80;
+        gLoadedObject = s1->field_80;
         func_802244AC(s1, 1);
         func_8023981C(gView + 0x3C);
     }

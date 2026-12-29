@@ -11,7 +11,7 @@ f32 math_sin(f32);
 Vert *alloc_vertices(s32);
 void func_8022E6D0(Vert *, s32, s32, Particle *);
 Frame *acquireObject(s32);
-extern Frame *loadedObject;
+extern Frame *gLoadedObject;
 extern Timer gEffectState;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
 
@@ -33,8 +33,8 @@ void func_802A0E30(Particle *p) {
         p->frame = (s32) (p->maxLife - 1.0f);
         p->life = 0.0f;
     }
-    loadedObject = acquireObject(0x2D);
-    if (loadedObject != NULL) {
+    gLoadedObject = acquireObject(0x2D);
+    if (gLoadedObject != NULL) {
         v = alloc_vertices(4);
         if (v != NULL) {
             frame = p->frame;
@@ -60,16 +60,16 @@ void func_802A0E30(Particle *p) {
                 color = PACK(a, a, a, a);
             }
             v[0].flag = 0;
-            v[0].s = loadedObject[frame].w << 6;
+            v[0].s = gLoadedObject[frame].w << 6;
             v[0].t = 0;
             v[0].color = color;
             v[1].flag = 0;
-            v[1].s = loadedObject[frame].w << 6;
-            v[1].t = loadedObject[frame].h << 6;
+            v[1].s = gLoadedObject[frame].w << 6;
+            v[1].t = gLoadedObject[frame].h << 6;
             v[1].color = color;
             v[2].flag = 0;
             v[2].s = 0;
-            v[2].t = loadedObject[frame].h << 6;
+            v[2].t = gLoadedObject[frame].h << 6;
             v[2].color = color;
             v[3].flag = 0;
             v[3].t = 0;

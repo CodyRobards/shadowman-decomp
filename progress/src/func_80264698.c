@@ -33,8 +33,8 @@ extern s8 *setMem(s8 *, s8, s32);
 extern void func_8023B714(Vec3f *, Mtx43 *, Vec3f *);
 extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void trace_sweep(void *, Vec3f *, f32);
-extern void func_802645F0(s32, Vec3f *, Vec3f *);
-extern void func_80265E80(Vec3f *, s32);
+extern void get_aim_direction(s32, Vec3f *, Vec3f *);
+extern void offset_in_view_space(Vec3f *, s32);
 extern void func_80268E6C(s32, s32);
 extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
@@ -91,12 +91,12 @@ void func_80264698(s32 mode)
     localDirection.z = scale;
     if (gAltViewActive != 0) {
         position = *gView;
-        func_80265E80(&position, mode);
+        offset_in_view_space(&position, mode);
         direction.x = D_8007BB10.x - position.x;
         direction.y = D_8007BB10.y - position.y;
         direction.z = D_8007BB10.z - position.z;
     } else if (gAimTargets[mode] != 0) {
-        func_802645F0(mode, &direction, &position);
+        get_aim_direction(mode, &direction, &position);
         direction.x *= scale;
         direction.y *= scale;
         direction.z *= scale;

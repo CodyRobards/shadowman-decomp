@@ -2,7 +2,7 @@ extern float gEffectDelta;
 s32 playSound();
 s32 randomNext();
 f32 randomScaled(f32);
-s32 func_80232BD8(s32, f32, s32);
+s32 point_hits_box_list(s32, f32, s32);
 f32 func_8023B800();
 s32 add_camera_shake(f32, void *, s32, s32);
 s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
@@ -50,7 +50,7 @@ void func_802A088C(void *arg0)
     }
     else
     {
-      if ((!(randomNext() & 1)) && (func_80232BD8(arg0, 100.0f, 0) != 0))
+      if ((!(randomNext() & 1)) && (point_hits_box_list(arg0, 100.0f, 0) != 0))
       {
         spawnEffect(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (randomNext() % 3), 0xFF, 0xFF, 0xFF, 2);
       }

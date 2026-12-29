@@ -64,7 +64,7 @@ extern SpiritTime gEffectState;
 extern SpiritColor gEffectColors[4];
 extern SpiritMeshes *gTrailSet;
 extern u16 gCameraMotionMode[];
-extern u8 *loadedObject;
+extern u8 *gLoadedObject;
 extern s32 gSpiritObjectId;
 
 void stop_sound(s8 *);
@@ -137,12 +137,12 @@ void update_spirit(SpiritObject *obj) {
         mode = 4;
         alpha = 255;
     }
-    loadedObject = acquireObject(0x16);
-    if (loadedObject != NULL) {
+    gLoadedObject = acquireObject(0x16);
+    if (gLoadedObject != NULL) {
         gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = (u32)(obj->remaining / obj->duration * 255.0f);
-        if (loadedObject != NULL) {
+        if (gLoadedObject != NULL) {
             spawnSprite(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, 1.0f,
-                          gEffectColors[0].r, gEffectColors[0].g, gEffectColors[0].b, gEffectColors[0].a, loadedObject);
+                          gEffectColors[0].r, gEffectColors[0].g, gEffectColors[0].b, gEffectColors[0].a, gLoadedObject);
         }
     }
     draw.display = acquireObject(gSpiritObjectId);

@@ -4,7 +4,7 @@ s32 func_802397D0(s32);
 s32 func_8023981C(s32);
 s32 func_802398C8(f32 *, f32 *, f32 *);
 s32 anglesToMatrix(void *, f32 *);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 gView;
 extern s32 gUpdateFlags;
 extern s32 gAltViewActive;
@@ -60,7 +60,7 @@ void func_802C2B4C(void *arg0)
     func_802398C8((f32 *) (gView + 0x3C), (f32 *) (temp_s1 + 0x34), (f32 *) (gView + 0x3C));
     {
       s32 v80 = ((__repair_record_temp_s1 *) temp_s1)->field_80;
-      loadedObject = v80;
+      gLoadedObject = v80;
       func_802244AC(temp_s1, 1);
     }
     func_8023981C(gView + 0x3C);

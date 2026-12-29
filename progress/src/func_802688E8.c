@@ -29,7 +29,7 @@ typedef struct
   u8 pad0[0x18];
   u8 *bits;
 } LvlL;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 D_8002D2B4;
 extern s32 D_800305A0;
 extern GfxL *D_8005387C;
@@ -75,7 +75,7 @@ void func_802688E8(void)
           func_8023B094(&D_80075610);
           func_802397D0(gView + 0x3C);
           func_802398C8(gView + 0x3C, D_80075610.unk34, gView + 0x3C);
-          loadedObject = D_80075610.unk80;
+          gLoadedObject = D_80075610.unk80;
           func_80223F4C(&D_80075610, 1);
           func_8023981C(gView + 0x3C);
           GCMD(0xE7000000, 0);

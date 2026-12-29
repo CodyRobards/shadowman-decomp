@@ -8,7 +8,7 @@ s32 func_8026CB44();
 s32 acquireObject();
 void *get_model(s32, f32);
 s32 func_802AFE30();
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 gView;
 
 typedef struct { s32 x, y, z; } Vec3i;
@@ -113,7 +113,7 @@ void func_802AF97C(s8 *arg0) {
         func_802398C8(st.sp44, st.spA0, st.spD0);
         func_802398C8(gView + 0x3C, st.spD0, gView + 0x3C);
         func_802383C0(st.sp10);
-        loadedObject = st.sp90;
+        gLoadedObject = st.sp90;
         func_802244AC(st.sp10, 1);
         func_8023981C(gView + 0x3C);
         st.sp28.m2C = -*(f32 *)(arg0 + 0x88) * *(f32 *)0x216828;
@@ -126,7 +126,7 @@ void func_802AF97C(s8 *arg0) {
         func_802398C8(st.sp44, st.spA0, st.spD0);
         func_802398C8(gView + 0x3C, st.spD0, gView + 0x3C);
         func_802383C0(st.sp10);
-        loadedObject = st.sp90;
+        gLoadedObject = st.sp90;
         func_802244AC(st.sp10, 1);
         func_8023981C(gView + 0x3C);
     }

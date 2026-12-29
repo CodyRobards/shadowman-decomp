@@ -1,7 +1,7 @@
 extern void transform_vec3(f32 *, f32 *, s32);
 extern s32 gView;
 
-void func_80265E80(f32 *arg0, s32 arg1) {
+void offset_in_view_space(f32 *arg0, s32 arg1) {
     f32 in[3];
     f32 out[3];
 

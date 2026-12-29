@@ -31,7 +31,7 @@ void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 D_8002C754;
 extern u8 D_800619F0[];
 
@@ -43,7 +43,7 @@ void func_802AD8A4(Obj_802AD8A4 *arg0) {
     switch (arg0->state) {
         case 0:
             ent = acquireObject(0x26);
-            loadedObject = ent;
+            gLoadedObject = ent;
             if (ent != 0) {
                 spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3], ent);
             }

@@ -8,7 +8,7 @@ s32 anglesToMatrix(void *, void *);
 s32 buildRotationMatrix(void *, s32 *);
 void func_8025DD0C(s32, u8);
 void apply_model_color(s32);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 gView;
 void draw_object(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -57,11 +57,11 @@ void draw_object(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       temp_v0 = (*((s32 *) (((char *) arg0) + 0x80))) + (arg3 * 0x10);
       *((s32 *) (((char *) arg0) + 0x80)) = temp_v0;
-      loadedObject = temp_v0;
+      gLoadedObject = temp_v0;
     }
     else
     {
-      loadedObject = *((s32 *) (((char *) arg0) + 0x80));
+      gLoadedObject = *((s32 *) (((char *) arg0) + 0x80));
     }
     func_802397D0((f32 *) (gView + 0x3C));
     temp_a0_2 = (void *) (gView + 0x3C);

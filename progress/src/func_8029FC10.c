@@ -1,9 +1,9 @@
-extern s32 func_8029F6F8();
+extern s32 update_flare_source();
 extern s32 D_8002D2B4;
 extern char D_80036BE8[];
 extern s32 D_80074CF8[];
 extern void *D_8007BAF4[];
-extern s32 D_8007BB20;
+extern s32 gFlareCount;
 extern u8 gEffectState[];
 static inline s32 isListed(s16 id)
 {
@@ -28,7 +28,7 @@ void func_8029FC10(void)
   char *obj;
   char *next;
   obj = D_8007BAF4[0];
-  D_8007BB20 = 0;
+  gFlareCount = 0;
   while (obj != NULL)
   {
     next = *(char **)(obj + 0x3C);
@@ -36,7 +36,7 @@ void func_8029FC10(void)
     {
       if (isListed(*(s16 *)(obj + 0x70)) == 1 && gEffectState[0x23] == 0 && gEffectState[0xB] == 0)
       {
-        func_8029F6F8(obj);
+        update_flare_source(obj);
       }
     }
     obj = next;

@@ -56,7 +56,7 @@ s32 transform_motion_point();
 s32 get_state_value();
 s32 func_80293068();
 void *acquireObject();
-extern void *loadedObject;
+extern void *gLoadedObject;
 extern s32 gObjectListHeads;
 extern f32 D_80036968;
 extern f32 D_80036980;
@@ -343,10 +343,10 @@ void func_80293208(void *arg0) {
             ((S2B0 *)&D_8007B2B0)->b0 = temp_fv0f_2 - temp_fv1f;
         }
         anglesToMatrix(&D_8007B2B0, D_8007B2E0);
-        loadedObject = acquireObject(0x14);
-        if (loadedObject != NULL) {
+        gLoadedObject = acquireObject(0x14);
+        if (gLoadedObject != NULL) {
             for (var_s6 = 0; var_s6 < var_s7; var_s6++) {
-                if (loadedObject == NULL) {
+                if (gLoadedObject == NULL) {
                     return;
                 }
                 temp_s1 = &((Rec660 *)D_8007B660)[var_s6];
@@ -403,11 +403,11 @@ void func_80293208(void *arg0) {
                             ((Vtx16 *)temp_v0_4)[7].y = (s16) (s32) ((var_s2[var_s4_3].y - temp_fs0_2) - ((Vec93208 *)gView)->y);
                             ((Vtx16 *)temp_v0_4)[7].z = (s16) (s32) (var_s2[var_s4_3].z - ((Vec93208 *)gView)->z);
                             ((Vtx16 *)temp_v0_4)[0].f = 0;
-                            ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)loadedObject)->w << 6);
+                            ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)gLoadedObject)->w << 6);
                             ((Vtx16 *)temp_v0_4)[0].t = 0;
                             ((Vtx16 *)temp_v0_4)[0].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[4].f = 0;
-                            ((Vtx16 *)temp_v0_4)[4].s = (s16) (((Tex93208 *)loadedObject)->w << 6);
+                            ((Vtx16 *)temp_v0_4)[4].s = (s16) (((Tex93208 *)gLoadedObject)->w << 6);
                             ((Vtx16 *)temp_v0_4)[4].t = 0;
                             ((Vtx16 *)temp_v0_4)[4].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[1].f = 0;
@@ -420,24 +420,24 @@ void func_80293208(void *arg0) {
                             ((Vtx16 *)temp_v0_4)[5].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[2].f = 0;
                             ((Vtx16 *)temp_v0_4)[2].s = 0;
-                            ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)loadedObject)->h << 6);
+                            ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)gLoadedObject)->h << 6);
                             ((Vtx16 *)temp_v0_4)[2].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[6].f = 0;
                             ((Vtx16 *)temp_v0_4)[6].s = 0;
-                            ((Vtx16 *)temp_v0_4)[6].t = (s16) (((Tex93208 *)loadedObject)->h << 6);
+                            ((Vtx16 *)temp_v0_4)[6].t = (s16) (((Tex93208 *)gLoadedObject)->h << 6);
                             ((Vtx16 *)temp_v0_4)[6].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[3].f = 0;
-                            ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)loadedObject)->w << 6);
-                            ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)loadedObject)->h << 6);
+                            ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)gLoadedObject)->w << 6);
+                            ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)gLoadedObject)->h << 6);
                             ((Vtx16 *)temp_v0_4)[3].c = -0xE0;
                             ((Vtx16 *)temp_v0_4)[7].f = 0;
-                            ((Vtx16 *)temp_v0_4)[7].s = (s16) (((Tex93208 *)loadedObject)->w << 6);
-                            ((Vtx16 *)temp_v0_4)[7].t = (s16) (((Tex93208 *)loadedObject)->h << 6);
+                            ((Vtx16 *)temp_v0_4)[7].s = (s16) (((Tex93208 *)gLoadedObject)->w << 6);
+                            ((Vtx16 *)temp_v0_4)[7].t = (s16) (((Tex93208 *)gLoadedObject)->h << 6);
                             ((Vtx16 *)temp_v0_4)[7].c = -0xE0;
-                            if (loadedObject != NULL) {
-                                queue_primitive(temp_v0_4, 0, 0, 4, 0, loadedObject + 0x10);
-                                if (loadedObject != NULL) {
-                                    queue_primitive((s8 *) temp_v0_4 + 0x40, 0, 0, 4, 0, loadedObject + 0x10);
+                            if (gLoadedObject != NULL) {
+                                queue_primitive(temp_v0_4, 0, 0, 4, 0, gLoadedObject + 0x10);
+                                if (gLoadedObject != NULL) {
+                                    queue_primitive((s8 *) temp_v0_4 + 0x40, 0, 0, 4, 0, gLoadedObject + 0x10);
                                 }
                             }
                         }
@@ -484,22 +484,22 @@ void func_80293208(void *arg0) {
                     tri[2].x += temp_s1->v2.x + ((Vec93208 *)&D_8007B3C0)[var_s0_5].x;
                     tri[2].y += temp_s1->v2.y + ((Vec93208 *)&D_8007B3C0)[var_s0_5].y;
                     tri[2].z += temp_s1->v2.z + ((Vec93208 *)&D_8007B3C0)[var_s0_5].z;
-                    if (loadedObject != NULL) {
+                    if (gLoadedObject != NULL) {
                         temp_fs0_3 = 8.0f;
                         temp_fs0f_3 = 1.0f;
-                        spawnSprite(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], loadedObject);
-                        if (loadedObject != NULL) {
-                            spawnSprite(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], loadedObject);
-                            if (loadedObject != NULL) {
-                                spawnSprite(tri[2].x, tri[2].y, tri[2].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], loadedObject);
+                        spawnSprite(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], gLoadedObject);
+                        if (gLoadedObject != NULL) {
+                            spawnSprite(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], gLoadedObject);
+                            if (gLoadedObject != NULL) {
+                                spawnSprite(tri[2].x, tri[2].y, tri[2].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], gLoadedObject);
                             }
                         }
                     }
                     if (temp_s1->flag != 0) {
                         temp_a3 = temp_s1->cnt << 5;
-                        if (loadedObject != NULL) {
+                        if (gLoadedObject != NULL) {
                             temp_fv0_5 = temp_a3;
-                            spawnSprite(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], (char *)loadedObject + temp_s1->cnt * 0x10);
+                            spawnSprite(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], (char *)gLoadedObject + temp_s1->cnt * 0x10);
                         }
                         temp_s1->cnt++;
                         if (temp_s1->cnt == 8) {
@@ -508,11 +508,11 @@ void func_80293208(void *arg0) {
                     }
             }
         }
-        loadedObject = acquireObject(2);
-        if (loadedObject != NULL) {
+        gLoadedObject = acquireObject(2);
+        if (gLoadedObject != NULL) {
             vC8.y = vC8.x = 0.0f;
             for (var_s4_3 = 5; var_s4_3 >= 0; var_s4_3--) {
-                if (loadedObject == NULL) {
+                if (gLoadedObject == NULL) {
                     return;
                 }
                 temp_v0_4 = alloc_vertices(0xC);
@@ -558,7 +558,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[3].y = vD8.y - ((Vec93208 *)gView)->y;
                     ((Vtx16 *)temp_v0_4)[3].z = vD8.z - ((Vec93208 *)gView)->z;
                     ((Vtx16 *)temp_v0_4)[0].f = 0;
-                    ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)loadedObject)->w << 6);
+                    ((Vtx16 *)temp_v0_4)[0].s = (s16) (((Tex93208 *)gLoadedObject)->w << 6);
                     ((Vtx16 *)temp_v0_4)[0].t = 0;
                     ((Vtx16 *)temp_v0_4)[0].c = -0x80;
                     ((Vtx16 *)temp_v0_4)[1].f = 0;
@@ -567,21 +567,21 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[1].c = -0x80;
                     ((Vtx16 *)temp_v0_4)[2].f = 0;
                     ((Vtx16 *)temp_v0_4)[2].s = 0;
-                    ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)loadedObject)->h << 6);
+                    ((Vtx16 *)temp_v0_4)[2].t = (s16) (((Tex93208 *)gLoadedObject)->h << 6);
                     ((Vtx16 *)temp_v0_4)[2].c = -0x80;
                     ((Vtx16 *)temp_v0_4)[3].f = 0;
-                    ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)loadedObject)->w << 6);
-                    ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)loadedObject)->h << 6);
+                    ((Vtx16 *)temp_v0_4)[3].s = (s16) (((Tex93208 *)gLoadedObject)->w << 6);
+                    ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)gLoadedObject)->h << 6);
                     ((Vtx16 *)temp_v0_4)[3].c = -0x80;
-                    if (loadedObject != NULL) {
-                        queue_primitive(temp_v0_4, 0, 0, 4, 0, (char *)loadedObject + 0x10);
+                    if (gLoadedObject != NULL) {
+                        queue_primitive(temp_v0_4, 0, 0, 4, 0, (char *)gLoadedObject + 0x10);
                     }
                     }
                 }
             }
         }
-        loadedObject = acquireObject(0x1C);
-        if (loadedObject != NULL) {
+        gLoadedObject = acquireObject(0x1C);
+        if (gLoadedObject != NULL) {
             var_s4_3 = 12;
             var_s1_4 = (Part93208 *)&D_8007B930;
             tbl93 = (s32 **)D_80036A88;
@@ -602,8 +602,8 @@ void func_80293208(void *arg0) {
                 ((u8 *)var_v1)[3] = temp_v0_12;
                 var_s1_4->pos.y += var_s1_4->speed;
                 var_s1_4->life--;
-                if (loadedObject != NULL) {
-                    spawnSprite(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&D_8007B370)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], loadedObject);
+                if (gLoadedObject != NULL) {
+                    spawnSprite(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&D_8007B370)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], gLoadedObject);
                 }
             }
         }

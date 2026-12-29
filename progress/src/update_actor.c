@@ -38,7 +38,7 @@ typedef struct {
 } Actor;
 
 u16 func_80231A5C(GameObj *);
-s32 func_80232BD8(GameObj *, f32, s32);
+s32 point_hits_box_list(GameObj *, f32, s32);
 void buildRotationMatrix(f32 *, f32 (*)[3]);
 void func_8023AF20(GameObj *);
 void func_8023AFD0(GameObj *);
@@ -123,7 +123,7 @@ void update_actor(Actor *actor) {
         r = func_80231A5C(obj);
         obj->unk78 = r;
         if (!(r & 1)) {
-            if (((s16)obj->flags & 0x8000) || func_80232BD8(obj, obj->model->unk12, 5) != 0) {
+            if (((s16)obj->flags & 0x8000) || point_hits_box_list(obj, obj->model->unk12, 5) != 0) {
                 if ((u32)(type - 0xB0) < 0xB) {
                     func_8025B40C(actor);
                 }

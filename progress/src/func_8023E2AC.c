@@ -42,7 +42,7 @@ typedef struct {
     f32 mtx[12];
 } View8023E2AC;
 
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern View8023E2AC *gView;
 extern Model8023E2AC *gActiveModel;
 extern u8 gCamera[];
@@ -69,7 +69,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
 
     gActiveModel = arg0->model;
     info = arg1->info;
-    if ((loadedObject = arg0->visible) != 0) {
+    if ((gLoadedObject = arg0->visible) != 0) {
         func_802397D0(gView->mtx);
         for (i = 0; i < 12; i++) {
             gView->mtx[i] *= *(f32 *) 0x202628;

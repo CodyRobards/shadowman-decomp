@@ -42,7 +42,7 @@ extern void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 extern void build_euler_matrix(V3C8AC *, f32 (*)[3]);
 extern s32 acquireObject(s32);
 extern ModelC8AC *get_model(s32, s32);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern TexEntC8AC gModelTable[];
 extern u8 *gView;
 extern f32 gEffectState[];
@@ -113,7 +113,7 @@ void func_8029C8AC(ObjC8AC *arg0) {
                 v[4] = v[5] = v[6] = v[7] = s.alpha;
                 v += 8;
             }
-            loadedObject = s.tex;
+            gLoadedObject = s.tex;
             func_802244AC(&s, 1);
             func_8023981C(gView + 0x3C);
         }

@@ -2,7 +2,7 @@ extern f32 D_8005E8F8[];
 extern void *D_8005E6F8[];
 extern s16 D_8005E904;
 
-s32 func_80232BD8(f32 *arg0, f32 arg1) {
+s32 point_hits_box_list(f32 *arg0, f32 arg1) {
     s32 xmin, xmax, ymin, ymax, zmin, zmax;
     f32 x, y, z;
     s16 n;

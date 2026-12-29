@@ -8,8 +8,8 @@ s32 func_80109DB4(s32);
 s32 func_8022B114(s32, f32, f32, s32);
 void transform_motion_point(void *, s32, void *, void *);
 void trace_sweep(void *, void *, f32);
-void func_802645F0(s32, void *, void *);
-void func_80265E80(f32 *, s32);
+void get_aim_direction(s32, void *, void *);
+void offset_in_view_space(f32 *, s32);
 void func_8026B618(s32, s32);
 void func_8026B718(s32, s32);
 s32 func_802A5EC4(Vec65B68 *, Vec65B68 *, void *, s32, s32, s32);
@@ -65,12 +65,12 @@ void func_80265B68(s32 arg0) {
     dir.z = speed;
     if (gAltViewActive != 0) {
         pos = *gView;
-        func_80265E80(&pos.x, arg0);
+        offset_in_view_space(&pos.x, arg0);
         vel.x = D_8007BB10.x - pos.x;
         vel.y = D_8007BB10.y - pos.y;
         vel.z = D_8007BB10.z - pos.z;
     } else if (gAimTargets[arg0] != 0) {
-        func_802645F0(arg0, &vel, &pos);
+        get_aim_direction(arg0, &vel, &pos);
         vel.x *= speed;
         vel.y *= speed;
         vel.z *= speed;

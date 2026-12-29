@@ -23,9 +23,9 @@ f32 math_sin(f32);
 void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void *acquireObject(s32);
-extern u8 *loadedObject;
+extern u8 *gLoadedObject;
 extern State gEffectState;
-#define TEX ((Tex *) loadedObject)
+#define TEX ((Tex *) gLoadedObject)
 
 void func_802A3CDC(Obj *arg0)
 {
@@ -63,8 +63,8 @@ void func_802A3CDC(Obj *arg0)
     }
     arg0->prev.y += gEffectState.unk14 * 12.0f;
     arg0->unk4C += gEffectState.unk14 * 4.0f;
-    loadedObject = acquireObject(0xC);
-    if (loadedObject != NULL && trail != NULL) {
+    gLoadedObject = acquireObject(0xC);
+    if (gLoadedObject != NULL && trail != NULL) {
         if (trail->start-- == 0) {
             trail->start = 11;
         }
@@ -183,7 +183,7 @@ void func_802A3CDC(Obj *arg0)
                             verts[nv + 3].cn[3] = a;
                         }
                     }
-                    func_80222D10(verts, nv, 4, loadedObject + 0x30, arg0);
+                    func_80222D10(verts, nv, 4, gLoadedObject + 0x30, arg0);
                 }
             }
         }

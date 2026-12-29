@@ -48,8 +48,8 @@ extern f32 randomOffset(f32);
 extern f32 randomScaled(f32);
 extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void trace_sweep(void *, Vec3f *, f32);
-extern void func_802645F0(s32, Vec3f *, Vec3f *);
-extern void func_80265E80(Vec3f *, s32);
+extern void get_aim_direction(s32, Vec3f *, Vec3f *);
+extern void offset_in_view_space(Vec3f *, s32);
 extern void *spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
 extern s32 func_802A5EC4(Vec3f *, Vec3f *, void *, s32, s32, s32);
@@ -113,7 +113,7 @@ void spawnEffectBurst(s32 mode)
   if (gAltViewActive != 0)
   {
     position = *gView;
-    func_80265E80(&position, mode);
+    offset_in_view_space(&position, mode);
     direction.x = D_8007BB10.x - position.x;
     direction.y = D_8007BB10.y - position.y;
     direction.z = D_8007BB10.z - position.z;
@@ -121,7 +121,7 @@ void spawnEffectBurst(s32 mode)
   else
     if (gAimTargets[mode] != 0)
   {
-    func_802645F0(mode, &direction, &position);
+    get_aim_direction(mode, &direction, &position);
     direction.x *= scale;
     direction.y *= scale;
     direction.z *= scale;

@@ -44,8 +44,8 @@ extern void func_8022B114(s32, f32, f32, f32);
 extern void func_8023B714(Vec662B4 *, f32 (*)[3], f32 *);
 extern void transform_motion_point(void *, s32, void *, void *);
 extern f32 trace_sweep(void *, void *, f32);
-extern void func_802645F0(s32, void *, void *);
-extern void func_80265E80(f32 *, s32);
+extern void get_aim_direction(s32, void *, void *);
+extern void offset_in_view_space(f32 *, s32);
 extern s32 get_state_value(s32);
 extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
@@ -66,7 +66,7 @@ extern s32 gUnderwater;
 extern Vec662B4 D_8007BB10;
 extern s32 gAimTargets[];
 extern u8 gEffectState[];
-void func_802662B4(s32 arg0)
+void update_camera_effect(s32 arg0)
 {
   Vec662B4 dir;
   Vec662B4 pos;
@@ -106,7 +106,7 @@ void func_802662B4(s32 arg0)
     f32 y;
     f32 z;
     pos = *gView;
-    func_80265E80(&pos.x, arg0);
+    offset_in_view_space(&pos.x, arg0);
     x = D_8007BB10.x - pos.x;
     y = D_8007BB10.y - pos.y;
     z = D_8007BB10.z - pos.z;
@@ -120,7 +120,7 @@ void func_802662B4(s32 arg0)
     f32 x;
     f32 y;
     f32 z;
-    func_802645F0(arg0, &vel, &pos);
+    get_aim_direction(arg0, &vel, &pos);
     x = vel.x * speed;
     y = vel.y * speed;
     z = vel.z * speed;

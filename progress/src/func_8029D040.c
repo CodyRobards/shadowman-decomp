@@ -15,7 +15,7 @@ typedef struct {
     s8 unk_73;
 } Obj_8029D040;
 extern Timer_8029D040 gEffectState;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern u8 D_8007BAB0[];
 s32 acquireObject(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
@@ -43,8 +43,8 @@ void func_8029D040(Obj_8029D040 *obj) {
     obj->z += obj->vz * gEffectState.dt;
     obj->vy -= gEffectState.dt * *(f32 *)0x215C90;
     obj->unk_4C += *(f32 *)0x215C94;
-    loadedObject = acquireObject(obj->unk_6C);
-    if (loadedObject != 0) {
+    gLoadedObject = acquireObject(obj->unk_6C);
+    if (gLoadedObject != 0) {
         {
             f32 x = obj->unk_54 / obj->unk_50 * *(f32 *)0x215C98;
             f32 limit = *(f32 *)0x215C9C;
@@ -57,11 +57,11 @@ void func_8029D040(Obj_8029D040 *obj) {
             alpha = t;
         }
         D_8007BAB0[3] = ((u8 *)&alpha)[3];
-        if (loadedObject != 0) {
+        if (gLoadedObject != 0) {
             spawnSprite(obj->x, obj->y, obj->z, obj->unk_4C * *(f32 *)0x215CA8,
                           obj->unk_4C * *(f32 *)0x215CA8, *(f32 *)0x215CA0,
                           D_8007BAB0[0], D_8007BAB0[1], D_8007BAB0[2], D_8007BAB0[3],
-                          loadedObject + ({
+                          gLoadedObject + ({
                               f32 y = obj->unk_58;
                               f32 lim = *(f32 *)0x215CA4;
                               u32 u;

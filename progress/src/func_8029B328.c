@@ -16,7 +16,7 @@ typedef struct { u8 pad[0x14]; f32 dt; } Time8029B328;
 typedef struct { u8 r, g, b, a; } Rgba8029B328;
 extern Time8029B328 gEffectState;
 extern Rgba8029B328 D_800619F0;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 func_80296698(s32);
 s32 acquireObject(s32);
@@ -36,16 +36,16 @@ void func_8029B328(Obj8029B328 *obj) {
     if (obj->unk54 <= zero) {
         obj->unk54 = zero;
     }
-    loadedObject = acquireObject(obj->type);
-    if (loadedObject != 0) {
+    gLoadedObject = acquireObject(obj->type);
+    if (gLoadedObject != 0) {
         (void)&frame;
         frame = obj->frame;
         if (frame >= func_80296698(obj->type)) {
             obj->unk54 = zero;
             return;
         }
-        if (loadedObject != 0) {
-            spawnSprite(obj->x, obj->y, obj->z, obj->size, obj->size, *(f32 *)0x215B6C, D_800619F0.r, D_800619F0.g, D_800619F0.b, D_800619F0.a, loadedObject + frame * 0x10);
+        if (gLoadedObject != 0) {
+            spawnSprite(obj->x, obj->y, obj->z, obj->size, obj->size, *(f32 *)0x215B6C, D_800619F0.r, D_800619F0.g, D_800619F0.b, D_800619F0.a, gLoadedObject + frame * 0x10);
         }
     }
 }

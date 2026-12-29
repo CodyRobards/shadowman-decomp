@@ -18,7 +18,7 @@ typedef struct {
 typedef struct { u8 pad0[0x14]; f32 dt; } T_BCE4;
 typedef struct { u8 b[0x10]; } E_BCE4;
 extern T_BCE4 gEffectState;
-extern E_BCE4 *loadedObject;
+extern E_BCE4 *gLoadedObject;
 E_BCE4 *acquireObject(s32);
 void func_80297174(void *, s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
@@ -63,17 +63,17 @@ void func_8029BCE4(P_BCE4 *p) {
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    loadedObject = acquireObject(p->type);
-    if (loadedObject != NULL) {
+    gLoadedObject = acquireObject(p->type);
+    if (gLoadedObject != NULL) {
         a = ftou_a(p->life / p->maxLife * p->unk10);
         for (i = 0; i < 4; i++) {
             color[i][0] = color[i][1] = color[i][2] = color[i][3] = a;
         }
         frame = ftou_b(p->frame);
-        if (loadedObject != NULL) {
+        if (gLoadedObject != NULL) {
             spawnSprite(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BD4,
                           color[0][0], color[0][1], color[0][2], color[0][3],
-                          &loadedObject[frame]);
+                          &gLoadedObject[frame]);
         }
     }
 }

@@ -38,11 +38,11 @@ typedef struct {
 
 extern s32 D_80052770[];
 extern FlareCamera *gView;
-extern s32 loadedObject;
-extern u32 D_8007BB20;
-extern FlareEntry *D_8007BAFC;
+extern s32 gLoadedObject;
+extern u32 gFlareCount;
+extern FlareEntry *gFlareEntries;
 
-s32 func_80232BD8(FlareVec3 *, f32, s32);
+s32 point_hits_box_list(FlareVec3 *, f32, s32);
 s32 acquireObject(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
@@ -62,18 +62,18 @@ out[2] = s;
 static inline void copy(f32 *out, f32 *in) { out[0] = in[0]; out[1] = in[1]; out[2] = in[2]; }
 static inline f32 lengthSq(f32 *v) { return v[0] * v[0] + v[1] * v[1] + v[2] * v[2]; }
 static inline void add(f32 *v, f32 *s, FlareSource *source) {
-    D_8007BAFC[D_8007BB20].view.x = v[0];
-    D_8007BAFC[D_8007BB20].view.y = v[1];
-    D_8007BAFC[D_8007BB20].view.z = v[2];
-    D_8007BAFC[D_8007BB20].distanceSq = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
-    D_8007BAFC[D_8007BB20].screen.x = s[0];
-    D_8007BAFC[D_8007BB20].screen.y = s[1];
-    D_8007BAFC[D_8007BB20].screen.z = s[2];
-    D_8007BAFC[D_8007BB20].weight = 1.0f;
-    D_8007BAFC[D_8007BB20].source = source;
-    D_8007BB20++;
+    gFlareEntries[gFlareCount].view.x = v[0];
+    gFlareEntries[gFlareCount].view.y = v[1];
+    gFlareEntries[gFlareCount].view.z = v[2];
+    gFlareEntries[gFlareCount].distanceSq = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    gFlareEntries[gFlareCount].screen.x = s[0];
+    gFlareEntries[gFlareCount].screen.y = s[1];
+    gFlareEntries[gFlareCount].screen.z = s[2];
+    gFlareEntries[gFlareCount].weight = 1.0f;
+    gFlareEntries[gFlareCount].source = source;
+    gFlareCount++;
 }
-void func_8029F6F8(FlareSource *source) {
+void update_flare_source(FlareSource *source) {
     FlareVec3 pos;
     FlareVec3 cameraPos;
     FlareVec3 viewPos;
@@ -85,10 +85,10 @@ void func_8029F6F8(FlareSource *source) {
     pos = source->pos;
     cameraPos = gView->pos;
     source->timer -= 1.0f;
-    if (D_8007BB20 < 50) {
+    if (gFlareCount < 50) {
         if (source->timer <= 0.0f) {
             source->timer = 8.0f;
-            source->visible = func_80232BD8(&pos, 170.0f, 7) != 0;
+            source->visible = point_hits_box_list(&pos, 170.0f, 7) != 0;
         }
         if (source->brightness != 0.0f || source->visible != 0) {
             transform(&viewPos.x, &source->pos.x, gView->view);
@@ -111,8 +111,8 @@ void func_8029F6F8(FlareSource *source) {
         }
     }
     if (source->visible != 0 || source->brightness != 0.0f) {
-        loadedObject = acquireObject(7);
-        if (loadedObject != 0) {
+        gLoadedObject = acquireObject(7);
+        if (gLoadedObject != 0) {
             pos.x -= gView->pos.x;
             pos.y -= gView->pos.y;
             pos.z -= gView->pos.z;
@@ -127,7 +127,7 @@ void func_8029F6F8(FlareSource *source) {
                 spawnSprite(source->pos.x, source->pos.y, source->pos.z, 1.0f, 1.0f,
                               source->size * source->brightness * 0.25f,
                               source->red, source->green, source->blue,
-                              alpha & 0xFF, loadedObject);
+                              alpha & 0xFF, gLoadedObject);
             }
         }
     }

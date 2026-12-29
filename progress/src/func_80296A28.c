@@ -18,10 +18,10 @@ extern Color80296A28 D_8007BAD8;
 extern s32 D_8007BAE0;
 extern s32 D_8007BAE4;
 extern s32 D_8007BAF4;
-extern void *D_8007BAFC;
+extern void *gFlareEntries;
 extern Color80296A28 gEffectColors[];
 extern Node80296A28 *D_8007BB1C;
-extern s32 D_8007BB20;
+extern s32 gFlareCount;
 extern Node80296A28 *D_8007BB28;
 extern u8 D_8007BB30[];
 
@@ -32,8 +32,8 @@ void func_80296A28(void) {
 
     func_8029D51C();
     D_8007BAE0 = 0;
-    D_8007BB20 = 0;
-    D_8007BAFC = memBlockAllocZeroed(0x708, 2, 0);
+    gFlareCount = 0;
+    gFlareEntries = memBlockAllocZeroed(0x708, 2, 0);
     pool = memBlockAllocZeroed(0xB540, 2, 0);
     D_8007BB1C = pool;
     D_8007BB28 = pool;

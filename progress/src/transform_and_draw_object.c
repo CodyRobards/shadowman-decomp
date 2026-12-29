@@ -5,7 +5,7 @@ extern void func_8023981C(f32 *);
 extern void func_802398C8(f32 *, f32 *, f32 *);
 extern void anglesToMatrix(void *, f32 *);
 extern void func_8023B714(void *, void *, void *);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern s32 gActorSlots[];
 extern s32 gView;
 extern s32 gCameraTargets;
@@ -58,7 +58,7 @@ void transform_and_draw_object(void *arg0, s32 arg1)
   }
   func_802397D0((f32 *) (gView + 0x3C));
   func_802398C8((f32 *) (gView + 0x3C), (f32 *) (inline_fn(arg0) + 0x34), (f32 *) (gView + 0x3C));
-  loadedObject = *((s32 *) (inline_fn(arg0) + 0x80));
+  gLoadedObject = *((s32 *) (inline_fn(arg0) + 0x80));
   func_802244AC(arg0, 1);
   func_8023981C((f32 *) (gView + 0x3C));
 }

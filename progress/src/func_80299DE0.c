@@ -1,6 +1,6 @@
 typedef struct { f32 unk_00[5]; f32 dt; } Time99DE0;
 extern Time99DE0 gEffectState;
-extern u8 *loadedObject;
+extern u8 *gLoadedObject;
 extern u8 D_80036B28[];
 u8 *acquireObject(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
@@ -38,8 +38,8 @@ void func_80299DE0(P99DE0 *p) {
         p->unk_58 = max;
         p->unk_54 = 0.0f;
     }
-    loadedObject = acquireObject(p->unk_6C);
-    if (loadedObject != 0) {
+    gLoadedObject = acquireObject(p->unk_6C);
+    if (gLoadedObject != 0) {
         if (p->unk_72 & 2) {
             *(s32 *)&alpha.w = (p->unk_54 / p->unk_50) * *(f32 *)0x215A80;
         } else {
@@ -51,10 +51,10 @@ void func_80299DE0(P99DE0 *p) {
         } else {
             size = 16;
         }
-        if (loadedObject != 0) {
+        if (gLoadedObject != 0) {
             spawnSprite(p->x, p->y, p->z, size, *(f32 *)0x215A84, p->unk_4C,
                           D_80036B28[0], D_80036B28[1], D_80036B28[2], alpha.b[3],
-                          loadedObject + (idx << 4));
+                          gLoadedObject + (idx << 4));
         }
     }
 }

@@ -74,7 +74,7 @@ typedef struct {
     ProjectVec tail;
 } ProjectScratch;
 
-extern ProjectTexture *loadedObject;
+extern ProjectTexture *gLoadedObject;
 extern s32 gObjectList, gTraceMode;
 extern ProjectCamera *gView;
 extern ProjectResult gSweepState;
@@ -150,8 +150,8 @@ void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 hal
 
     gTraceMode = traceMode;
     hit = trace_collision(&scratch.start, &scratch.end, 1.0f);
-    loadedObject = acquireObject(0x1A);
-    if (!loadedObject) return;
+    gLoadedObject = acquireObject(0x1A);
+    if (!gLoadedObject) return;
 
     result = &gSweepState;
     if (result->type != 1) return;
@@ -201,7 +201,7 @@ void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 hal
 
     {
         s32 texCoord;
-        texture = loadedObject;
+        texture = gLoadedObject;
         vertices[0].flag = 0;
         vertices[0].t = 0;
         vertices[0].s = 0;

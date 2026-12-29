@@ -19,7 +19,7 @@ typedef struct
 u8 *alloc_vertices(s32);
 void queue_primitive(u8 *, s32, u8 *, u8, u8, u8 *);
 void func_80222C6C(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
-extern u8 *loadedObject;
+extern u8 *gLoadedObject;
 extern u8 D_80058E68[];
 extern Cam_8022E848 *gView;
 s32 draw_line(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 *arg7) {
@@ -59,9 +59,9 @@ s32 draw_line(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg
     y *= inv;
     x *= arg2;
     y *= arg2;
-    func_80222C6C(vtx, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, loadedObject + arg3 * 0x10);
-    func_80222C6C(vtx + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, loadedObject + arg3 * 0x10);
-    func_80222C6C(vtx + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, loadedObject + arg3 * 0x10);
-    func_80222C6C(vtx + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, loadedObject + arg3 * 0x10);
-    queue_primitive(vtx, 0, D_80058E68, 4, 2, loadedObject + arg3 * 0x10);
+    func_80222C6C(vtx, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    func_80222C6C(vtx + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    func_80222C6C(vtx + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    func_80222C6C(vtx + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    queue_primitive(vtx, 0, D_80058E68, 4, 2, gLoadedObject + arg3 * 0x10);
 }

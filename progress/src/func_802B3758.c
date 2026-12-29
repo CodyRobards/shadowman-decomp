@@ -60,7 +60,7 @@ s32 get_model(s32, f32);
 void func_802A5D00(void *, f32 *);
 f32 func_802A65D0(void *, f32, f32);
 extern Vec D_2169F0;
-extern Tex *loadedObject;
+extern Tex *gLoadedObject;
 extern s32 D_8002C844;
 extern f32 D_8002D3C0[9];
 extern Tex D_80036B9C;
@@ -190,7 +190,7 @@ void func_802B3758(Arg *arg0)
   F.y = E.y / d;
   F.z = E.z / d;
   angStep = (arg0->unk8C - (arg0->unk8C - (arg0->unk98 * (arg0->unk68 * 3.0f)))) / d;
-  loadedObject = &D_80036B9C;
+  gLoadedObject = &D_80036B9C;
   outer = 0.0f;
   step = (f32) count;
   for (i = 0; i < n; i++)
@@ -258,27 +258,27 @@ void func_802B3758(Arg *arg0)
       verts[nverts].flag = 0;
       verts[nverts].tc[0] = 0;
       c = (colorAcc & 0xFF) + 0xA013FF00;
-      verts[nverts].tc[1] = (s32) (uv * loadedObject->w) << 6;
+      verts[nverts].tc[1] = (s32) (uv * gLoadedObject->w) << 6;
       verts[nverts].cn = c;
       verts[nverts + 1].flag = 0;
-      verts[nverts + 1].tc[0] = loadedObject->h << 6;
-      verts[nverts + 1].tc[1] = (s32) (uv * loadedObject->w) << 6;
+      verts[nverts + 1].tc[0] = gLoadedObject->h << 6;
+      verts[nverts + 1].tc[1] = (s32) (uv * gLoadedObject->w) << 6;
       verts[nverts + 1].cn = c;
       verts[nverts + 2].flag = 0;
       uv += uvStep;
-      verts[nverts + 2].tc[0] = loadedObject->h << 6;
+      verts[nverts + 2].tc[0] = gLoadedObject->h << 6;
       colorAcc += colorStep;
       c = (colorAcc & 0xFF) + 0xA013FF00;
-      verts[nverts + 2].tc[1] = (s32) (uv * loadedObject->w) << 6;
+      verts[nverts + 2].tc[1] = (s32) (uv * gLoadedObject->w) << 6;
       verts[nverts + 2].cn = c;
       verts[nverts + 3].flag = 0;
       verts[nverts + 3].tc[0] = 0;
-      verts[nverts + 3].tc[1] = (s32) (uv * loadedObject->w) << 6;
+      verts[nverts + 3].tc[1] = (s32) (uv * gLoadedObject->w) << 6;
       verts[nverts + 3].cn = c;
     }
     if (nverts > 0)
     {
-      func_80222D10(verts, nverts, 4, loadedObject, &arg0->unk54);
+      func_80222D10(verts, nverts, 4, gLoadedObject, &arg0->unk54);
     }
     outer += step;
   }

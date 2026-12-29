@@ -39,7 +39,7 @@ Vtx802A12A8 *alloc_vertices(s32);
 void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
 Tex802A12A8 *acquireObject(s32);
 void func_80297174(Particle802A12A8 *, f32);
-extern Tex802A12A8 *loadedObject;
+extern Tex802A12A8 *gLoadedObject;
 extern Clock802A12A8 gEffectState;
 
 void func_802A12A8(Particle802A12A8 *p)
@@ -75,8 +75,8 @@ void func_802A12A8(Particle802A12A8 *p)
     p->spinX *= 0.98f;
     func_80297174(p, p->drag);
     p->scale = p->size - p->life / p->duration * p->size;
-    loadedObject = acquireObject(p->texture);
-    if (loadedObject != NULL) {
+    gLoadedObject = acquireObject(p->texture);
+    if (gLoadedObject != NULL) {
         u32 fadeAlpha = p->life / p->duration * 130.0f;
 
         alpha = fadeAlpha;
@@ -110,16 +110,16 @@ void func_802A12A8(Particle802A12A8 *p)
                 frame = p->frame;
                 color = (r << 24) + (g << 16) + (b << 8) + (u8)*&alpha;
                 v[0].flag = 0;
-                v[0].s = loadedObject[frame].width << 6;
+                v[0].s = gLoadedObject[frame].width << 6;
                 v[0].t = 0;
                 v[0].color = color;
                 v[1].flag = 0;
-                v[1].s = loadedObject[frame].width << 6;
-                v[1].t = loadedObject[frame].height << 6;
+                v[1].s = gLoadedObject[frame].width << 6;
+                v[1].t = gLoadedObject[frame].height << 6;
                 v[1].color = color;
                 v[2].flag = 0;
                 v[2].s = 0;
-                v[2].t = loadedObject[frame].height << 6;
+                v[2].t = gLoadedObject[frame].height << 6;
                 v[2].color = color;
                 v[3].flag = 0;
                 v[3].t = 0;

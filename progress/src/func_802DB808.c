@@ -12,7 +12,7 @@ void func_802397D0(f32 *);
 void func_8023981C(f32 *);
 void func_80239864(f32 *, f32 *);
 TexB808 *acquireObject(s32);
-extern TexB808 *loadedObject;
+extern TexB808 *gLoadedObject;
 extern f32 D_8002D330[];
 extern CamB808 *gView;
 extern State gEffectState;
@@ -44,7 +44,7 @@ void func_802DB808(u8 alpha)
     f32 span = 255.0f;
     f32 h = 24.0f;
 
-    loadedObject = acquireObject(0x4A);
+    gLoadedObject = acquireObject(0x4A);
     func_802397D0(gView->mtx);
     func_80239864(D_8002D330, gView->mtx);
     shade = shadeStep = alpha >> 2;
@@ -88,11 +88,11 @@ void func_802DB808(u8 alpha)
         bot1.x = next.x;
         bot1.y = next.y - h;
         bot1.z = next.z;
-        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 0.0f, 0.9375f, shade, shade, shade, shade, loadedObject + 4);
-        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 1.0f, 0.9375f, shade, shade, shade, shade, loadedObject + 4);
-        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 1.0f, 0.1f, shade, shade, shade, shade, loadedObject + 4);
-        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 0.0f, 0.1f, shade, shade, shade, shade, loadedObject + 4);
-        func_80222D10(verts, 4, 4, loadedObject + 4, &origin);
+        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 0.0f, 0.9375f, shade, shade, shade, shade, gLoadedObject + 4);
+        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 1.0f, 0.9375f, shade, shade, shade, shade, gLoadedObject + 4);
+        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 1.0f, 0.1f, shade, shade, shade, shade, gLoadedObject + 4);
+        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 0.0f, 0.1f, shade, shade, shade, shade, gLoadedObject + 4);
+        func_80222D10(verts, 4, 4, gLoadedObject + 4, &origin);
 
         nv = 0;
         last = next.x;
@@ -132,13 +132,13 @@ void func_802DB808(u8 alpha)
                 cur.x = next.x;
             }
             v1 = v + step;
-            func_80222C6C(&verts[nv++], top0.x, top0.y, top0.z, 0, 0.0f, v, shade, shade, shade, shade, loadedObject + 3);
-            func_80222C6C(&verts[nv++], bot0.x, bot0.y, bot0.z, 0, 1.0f, v, shade, shade, shade, shade, loadedObject + 3);
+            func_80222C6C(&verts[nv++], top0.x, top0.y, top0.z, 0, 0.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
+            func_80222C6C(&verts[nv++], bot0.x, bot0.y, bot0.z, 0, 1.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
             v = v1;
-            func_80222C6C(&verts[nv++], bot1.x, bot1.y, bot1.z, 0, 1.0f, v, shade, shade, shade, shade, loadedObject + 3);
-            func_80222C6C(&verts[nv++], top1.x, top1.y, top1.z, 0, 0.0f, v, shade, shade, shade, shade, loadedObject + 3);
+            func_80222C6C(&verts[nv++], bot1.x, bot1.y, bot1.z, 0, 1.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
+            func_80222C6C(&verts[nv++], top1.x, top1.y, top1.z, 0, 0.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
         }
-        func_80222D10(verts, nv, 4, loadedObject + 3, &origin);
+        func_80222D10(verts, nv, 4, gLoadedObject + 3, &origin);
 
         verts = alloc_vertices(4);
         if (verts == NULL) {
@@ -162,11 +162,11 @@ void func_802DB808(u8 alpha)
         bot1.x = next.x;
         bot1.y = -h;
         bot1.z = next.z;
-        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 1.0f, 0.09375f, shade, shade, shade, shade, loadedObject + 4);
-        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 0.0f, 0.09375f, shade, shade, shade, shade, loadedObject + 4);
-        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 0.0f, 0.9f, shade, shade, shade, shade, loadedObject + 4);
-        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, loadedObject + 4);
-        func_80222D10(verts, 4, 4, loadedObject + 4, &origin);
+        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 1.0f, 0.09375f, shade, shade, shade, shade, gLoadedObject + 4);
+        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 0.0f, 0.09375f, shade, shade, shade, shade, gLoadedObject + 4);
+        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 0.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
+        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
+        func_80222D10(verts, 4, 4, gLoadedObject + 4, &origin);
     }
     func_8023981C(gView->mtx);
 }

@@ -57,7 +57,7 @@ typedef struct {
 } KindInfo;
 
 extern KindInfo D_00212078[];
-extern s32 *loadedObject;
+extern s32 *gLoadedObject;
 extern s32 D_80036B9C[];
 extern f32 D_800373B8[];
 extern RingActor *gActor;
@@ -293,7 +293,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
     }
     if (ring->count != 0 && gFreezeUpdates == 0)
     {
-      loadedObject = D_80036B9C;
+      gLoadedObject = D_80036B9C;
       spA0[1].x = 0.0f;
       spA0[3].x = 0.0f;
       cc = 5.0f;
@@ -383,11 +383,11 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             p->x += sp120.x;
             p->y += sp120.y;
             p->z += sp120.z;
-            set_vertex(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], loadedObject);
+            set_vertex(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], gLoadedObject);
           }
-          if (loadedObject != NULL)
+          if (gLoadedObject != NULL)
           {
-            queue_primitive(dl, 0, 0, 5, 0, loadedObject);
+            queue_primitive(dl, 0, 0, 5, 0, gLoadedObject);
           }
           if (ring->height[ic] < (D_800373B8[(ic + 1) % 3]))
           {

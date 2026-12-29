@@ -3,7 +3,7 @@ typedef struct { Vec3_D250 p; f32 w; } Mark_D250;
 typedef struct { u8 r, g, b, a; } Color_D250;
 typedef struct { u8 pad0[0xB]; u8 paused; u8 padC[8]; f32 dt; } State_D250;
 
-extern u8 *loadedObject;
+extern u8 *gLoadedObject;
 extern u32 gMarkCount;
 extern Mark_D250 gMarks[2][30];
 extern State_D250 gEffectState;
@@ -43,7 +43,7 @@ void draw_mark_ribbon(void)
     if (gMarkCount == 0) {
         return;
     }
-    loadedObject = acquireObject(12);
+    gLoadedObject = acquireObject(12);
     du = 0.06666667f;
     dr = (end.r - start.r) * 0.033333335f;
     dg = (end.g - start.g) * 0.033333335f;
@@ -91,10 +91,10 @@ void draw_mark_ribbon(void)
             return;
         }
         for (j = 0; j < 4; j++) {
-            set_vertex(vtx + j * 0x10, points[j].x, points[j].y, points[j].z, 0, u[j], v[j], colors[j].r, colors[j].g, colors[j].b, ((u8 *)&alpha.color)[3], loadedObject + 0x10);
+            set_vertex(vtx + j * 0x10, points[j].x, points[j].y, points[j].z, 0, u[j], v[j], colors[j].r, colors[j].g, colors[j].b, ((u8 *)&alpha.color)[3], gLoadedObject + 0x10);
         }
-        if (loadedObject != NULL) {
-            queue_primitive(vtx, 0, 0, 4, 0, loadedObject + 0x10);
+        if (gLoadedObject != NULL) {
+            queue_primitive(vtx, 0, 0, 4, 0, gLoadedObject + 0x10);
         }
         if (gEffectState.paused == 0) {
             if (gMarks[0][i].w > 0.0f) {

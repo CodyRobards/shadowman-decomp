@@ -2,7 +2,7 @@ s32 memBlockAllocZeroed(s32, s32, s32);
 s32 func_8021DD0C(s32, s16);
 s32 func_80230EC0(s32, s32);
 s32 load_shape(s32, s16);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 
 typedef struct {
     s32 unk0;
@@ -51,7 +51,7 @@ Inst *create_model_instance(Src *arg0)
         inst->unkC = arg0->unkC;
         rows = arg0->rows;
         for (i = 0; i < arg0->count; i++) {
-            loadedObject = rows[i].unkC = func_8021DD0C(rows[i].unk4, rows[i].unkA);
+            gLoadedObject = rows[i].unkC = func_8021DD0C(rows[i].unk4, rows[i].unkA);
             rows[i].unk0 = load_shape(rows[i].unk4, rows[i].unk8);
         }
         inst->unk0 = 0;

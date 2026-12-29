@@ -1,7 +1,7 @@
 extern char gEffectDelta[];
 #define arg0 p
 s32 playSound(s32, void *, s32);
-s32 func_80232BD8(void *, s32, s32);
+s32 point_hits_box_list(void *, s32, s32);
 f32 func_8023B800(void *, s32 *);
 s32 add_camera_shake(f32, void *, s32, s32);
 s32 func_802A0D54(void *);
@@ -42,7 +42,7 @@ void func_802A0B68(u8 *p)
   }
   else
   {
-    if (func_80232BD8(arg0, 0x42C80000, 0) != 0)
+    if (point_hits_box_list(arg0, 0x42C80000, 0) != 0)
     {
       func_802A0D54(arg0);
     }

@@ -1,6 +1,6 @@
 s32 playSound(s32, void *, s32);
 f32 randomScaled(f32);
-s32 func_80232BD8(void *, f32, s32);
+s32 point_hits_box_list(void *, f32, s32);
 void *spawn_particle(void *, s32, s32 *);
 extern s32 D_80036D10;
 extern f32 D_8007DB88[];
@@ -13,7 +13,7 @@ void func_802A05C8(TimerActor *actor) {
     SpawnActor *spawn;
 
     if (timer <= step) {
-        if (func_80232BD8(actor, 100.0f, 0)) {
+        if (point_hits_box_list(actor, 100.0f, 0)) {
             playSound(0x10E, actor, 0);
             spawn = spawn_particle(actor, 0, &D_80036D10);
             if (spawn) {

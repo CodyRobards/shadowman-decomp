@@ -66,7 +66,7 @@ M2C_UNK func_802CC1F0();                            /* extern */
 M2C_UNK set_active_model(s32, s8, M2C_UNK);            /* extern */
 M2C_UNK func_802D2180(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2BAB1C;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern M2C_UNK gYawMatrix;
 extern s32 gInputHeld;
 extern u16 D_8002D422;
@@ -580,7 +580,7 @@ block_19:
             }
             if (gInputHeld & 0x01800020) {
                 if (!(gInputHeld & 0x8000)) {
-                    loadedObject = acquireObject(0x35);
+                    gLoadedObject = acquireObject(0x35);
                     if (gAimTargets != NULL) {
                         if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m88), s32 *, 0x18) == 1) {
                             for (var_a0 = 0; var_a0 < 4; var_a0++) {

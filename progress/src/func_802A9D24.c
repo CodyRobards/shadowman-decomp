@@ -37,7 +37,7 @@ s32 acquireObject(s32);
 s32 get_model(s32, f32);
 void func_802A5D00(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
-extern Texture *loadedObject;
+extern Texture *gLoadedObject;
 extern s32 D_8002C7A4;
 
 void func_802A9D24(Effect *arg0) {
@@ -81,8 +81,8 @@ void func_802A9D24(Effect *arg0) {
         set_model_color(alpha, alpha, alpha, alpha);
         draw_object(&draw, 6, 0x46, -1);
     }
-    loadedObject = (Texture *)acquireObject(0xC);
-    if (loadedObject == NULL) {
+    gLoadedObject = (Texture *)acquireObject(0xC);
+    if (gLoadedObject == NULL) {
         return;
     }
     trail = arg0->trail;
@@ -141,14 +141,14 @@ void func_802A9D24(Effect *arg0) {
         }
         verts[i].flag = 0;
         verts[i].s = 0;
-        verts[i].t = (s32)(t * loadedObject->height) << 6;
+        verts[i].t = (s32)(t * gLoadedObject->height) << 6;
         verts[i].r = 0;
         verts[i].g = r0;
         verts[i].b = g0;
         verts[i].a = b1;
         verts[i + 1].flag = 0;
-        verts[i + 1].s = loadedObject->width << 6;
-        verts[i + 1].t = (s32)(t * loadedObject->height) << 6;
+        verts[i + 1].s = gLoadedObject->width << 6;
+        verts[i + 1].t = (s32)(t * gLoadedObject->height) << 6;
         verts[i + 1].r = 0;
         verts[i + 1].g = r0;
         verts[i + 1].b = g0;
@@ -160,15 +160,15 @@ void func_802A9D24(Effect *arg0) {
             b1 = 0;
         }
         verts[i + 2].flag = 0;
-        verts[i + 2].s = loadedObject->width << 6;
-        verts[i + 2].t = (s32)(t * loadedObject->height) << 6;
+        verts[i + 2].s = gLoadedObject->width << 6;
+        verts[i + 2].t = (s32)(t * gLoadedObject->height) << 6;
         verts[i + 2].r = 0;
         verts[i + 2].g = r1;
         verts[i + 2].b = g1;
         verts[i + 2].a = b1;
         verts[i + 3].flag = 0;
         verts[i + 3].s = 0;
-        verts[i + 3].t = (s32)(t * loadedObject->height) << 6;
+        verts[i + 3].t = (s32)(t * gLoadedObject->height) << 6;
         verts[i + 3].r = 0;
         verts[i + 3].g = r1;
         verts[i + 3].b = g1;
@@ -177,5 +177,5 @@ void func_802A9D24(Effect *arg0) {
         g -= dg;
         b -= db;
     }
-    func_80222D10(verts, count, 4, &loadedObject->image, &arg0->origin);
+    func_80222D10(verts, count, 4, &gLoadedObject->image, &arg0->origin);
 }

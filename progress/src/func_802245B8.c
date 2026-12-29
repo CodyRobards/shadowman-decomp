@@ -9,7 +9,7 @@ typedef struct {
 } Obj_802245B8;
 extern s32 gView;
 extern s32 D_80069838;
-extern u32 loadedObject;
+extern u32 gLoadedObject;
 extern Gfx_802245B8 *D_8005387C;
 extern Gfx_802245B8 *gDisplayListPos;
 extern Gfx_802245B8 *D_800569A4;
@@ -65,7 +65,7 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
     }
     CMD(gfx++, 0xDB060004, obj->seg4C);
     if (obj->flags.word & 0x80) {
-        CMD(gfx++, 0xDB060008, loadedObject);
+        CMD(gfx++, 0xDB060008, gLoadedObject);
     }
     CMD(gfx++, 0xDA380000, m);
     CMD(gfx++, 0xDF000000, 0);

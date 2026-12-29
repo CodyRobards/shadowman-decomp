@@ -20,7 +20,7 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void transform_motion_point(void *, s32, Vec3f *, Vec3f *);
 s32 acquireObject(s32);
-extern Texture *loadedObject;
+extern Texture *gLoadedObject;
 extern Vec3f D_80036B1C;
 extern Texture D_80036B9C;
 extern u8 gCameraMotion[];
@@ -60,11 +60,11 @@ void func_802A2E54(Spark *arg0) {
     arg0->vel.y *= 0.85f / gEffectState.dt;
     arg0->vel.z *= 0.85f / gEffectState.dt;
     tex = (Texture *)acquireObject(0x17);
-    loadedObject = tex;
+    gLoadedObject = tex;
     if (tex != NULL) {
         spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
     }
-    loadedObject = &D_80036B9C;
+    gLoadedObject = &D_80036B9C;
     trail = arg0->trail;
     if (trail != NULL) {
         if (trail->head-- == 0) {
@@ -76,8 +76,8 @@ void func_802A2E54(Spark *arg0) {
             trail->count = 15;
         }
         if (trail->count >= 2) {
-            loadedObject = (Texture *)acquireObject(0x18);
-            if (loadedObject != NULL) {
+            gLoadedObject = (Texture *)acquireObject(0x18);
+            if (gLoadedObject != NULL) {
                 verts = alloc_vertices(trail->count * 4);
                 if (verts != NULL) {
                     size = 6.0f;
@@ -140,22 +140,22 @@ for (i = 0; i < trail->count - 1; i++, count += 4) {
                         verts[count].b = 0x93;
                         verts[count].a = alpha0;
                         verts[count + 1].flag = 0;
-                        verts[count + 1].s = loadedObject->width << 6;
+                        verts[count + 1].s = gLoadedObject->width << 6;
                         verts[count + 1].t = 0;
                         verts[count + 1].r = 0xE3;
                         verts[count + 1].g = 0x96;
                         verts[count + 1].b = 0x93;
                         verts[count + 1].a = alpha0;
                         verts[count + 2].flag = 0;
-                        verts[count + 2].s = loadedObject->width << 6;
-                        verts[count + 2].t = loadedObject->height << 6;
+                        verts[count + 2].s = gLoadedObject->width << 6;
+                        verts[count + 2].t = gLoadedObject->height << 6;
                         verts[count + 2].r = 0xE3;
                         verts[count + 2].g = 0x96;
                         verts[count + 2].b = 0x93;
                         verts[count + 2].a = alpha1;
                         verts[count + 3].flag = 0;
                         verts[count + 3].s = 0;
-                        verts[count + 3].t = loadedObject->height << 6;
+                        verts[count + 3].t = gLoadedObject->height << 6;
                         verts[count + 3].r = 0xE3;
                         verts[count + 3].g = 0x96;
                         verts[count + 3].b = 0x93;
@@ -164,7 +164,7 @@ for (i = 0; i < trail->count - 1; i++, count += 4) {
                         alpha -= alphaStep;
                         alpha1 = alpha;
                     }
-                    func_80222D10(verts, count, 4, loadedObject, &arg0->pos);
+                    func_80222D10(verts, count, 4, gLoadedObject, &arg0->pos);
                 }
             }
         }

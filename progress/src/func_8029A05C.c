@@ -35,7 +35,7 @@ typedef struct {
 } Tex;
 
 extern D_8007DB78_t gEffectState;
-extern Tex *loadedObject;
+extern Tex *gLoadedObject;
 extern Vec3 *gView;
 
 Tex *acquireObject(s32);
@@ -63,8 +63,8 @@ void func_8029A05C(Arg0 *arg0) {
         arg0->frame = t;
         arg0->f54 = 0;
     }
-    loadedObject = acquireObject(arg0->texId);
-    if (loadedObject == NULL) {
+    gLoadedObject = acquireObject(arg0->texId);
+    if (gLoadedObject == NULL) {
         return;
     }
     v = alloc_vertices(4);
@@ -90,23 +90,23 @@ void func_8029A05C(Arg0 *arg0) {
     v[0].tc[0] = 0;
     v[0].color = -0x80;
     v[1].flag = 0;
-    v[1].tc[0] = loadedObject->w << 6;
+    v[1].tc[0] = gLoadedObject->w << 6;
     v[1].tc[1] = 0;
     v[1].color = -0x80;
     v[2].flag = 0;
-    v[2].tc[0] = loadedObject->w << 6;
-    v[2].tc[1] = loadedObject->h << 6;
+    v[2].tc[0] = gLoadedObject->w << 6;
+    v[2].tc[1] = gLoadedObject->h << 6;
     v[2].color = -0x80;
     v[3].flag = 0;
     v[3].tc[0] = 0;
-    v[3].tc[1] = loadedObject->h << 6;
+    v[3].tc[1] = gLoadedObject->h << 6;
     v[3].color = -0x80;
     if (!(*(f32 *)0x215A90 <= arg0->frame)) {
         idx = (s32)arg0->frame;
     } else {
         idx = (s32)(arg0->frame - *(f32 *)0x215A90) | 0x80000000;
     }
-    if (loadedObject != NULL) {
-        queue_primitive(v, 0, 0, 4, 0, (u8 *)loadedObject + idx * 16);
+    if (gLoadedObject != NULL) {
+        queue_primitive(v, 0, 0, 4, 0, (u8 *)gLoadedObject + idx * 16);
     }
 }

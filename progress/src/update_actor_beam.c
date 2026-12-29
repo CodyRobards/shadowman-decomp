@@ -16,7 +16,7 @@ typedef struct
   u8 pad00[8];
   ActorA550 *actor;
 } ObjectA550;
-extern void *loadedObject;
+extern void *gLoadedObject;
 extern u8 D_80036B9C[];
 extern VecA550 gBeamOffsets[];
 extern void *gBeamSounds[];
@@ -60,7 +60,7 @@ void update_actor_beam(ObjectA550 *obj)
       u8 colors[8];
       upper = actor->pos;
       upper.y += 400.0f;
-      loadedObject = D_80036B9C;
+      gLoadedObject = D_80036B9C;
       lower = actor->pos;
       colors[0] = 255;
       colors[1] = 255;
@@ -91,7 +91,7 @@ void update_actor_beam(ObjectA550 *obj)
       }
       upper = actor->pos;
       upper.y += 400.0f;
-      loadedObject = D_80036B9C;
+      gLoadedObject = D_80036B9C;
       lower = actor->pos;
       colors[0] = 255;
       colors[1] = 255;
@@ -128,7 +128,7 @@ void update_actor_beam(ObjectA550 *obj)
           gBeamSoundPos[i] = point;
           gBeamSounds[i] = play_sound_at(&gBeamSoundPos[i], 0x7F, 0xE8);
         }
-        loadedObject = D_80036B9C;
+        gLoadedObject = D_80036B9C;
         draw_line(&actor->pos, &point, randomOffset(1.5f) + 6.0f, 0, 60, 2, 0, colors);
         velocity.x = randomOffset(1.0f);
         velocity.y = randomScaled(0.2f);

@@ -33,7 +33,7 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Frame8029B570
 s32 func_80296698(s32);
 Frame8029B570 *acquireObject(s32);
 void func_802973F4(void *, f32);
-extern Frame8029B570 *loadedObject;
+extern Frame8029B570 *gLoadedObject;
 extern Col8029B570 D_800619F0;
 extern Time8029B570 gEffectState;
 inline static s32 isBefore(s32 frame, s32 count)
@@ -54,8 +54,8 @@ void func_8029B570(Obj8029B570 *arg0)
   {
     arg0->unk54 = 0.0f;
   }
-  loadedObject = acquireObject(arg0->unk6C);
-  if (loadedObject != 0)
+  gLoadedObject = acquireObject(arg0->unk6C);
+  if (gLoadedObject != 0)
   {
     (void)&frame;
     frame = arg0->unk58;
@@ -64,9 +64,9 @@ void func_8029B570(Obj8029B570 *arg0)
       arg0->unk54 = 0.0f;
       return;
     }
-    if (loadedObject != 0)
+    if (gLoadedObject != 0)
     {
-      spawnSprite(arg0->x, arg0->y, arg0->z, arg0->unk4C, arg0->unk4C, *((f32 *) 0x215B88), D_800619F0.r, D_800619F0.g, D_800619F0.b, D_800619F0.a, &loadedObject[frame]);
+      spawnSprite(arg0->x, arg0->y, arg0->z, arg0->unk4C, arg0->unk4C, *((f32 *) 0x215B88), D_800619F0.r, D_800619F0.g, D_800619F0.b, D_800619F0.a, &gLoadedObject[frame]);
     }
   }
 }

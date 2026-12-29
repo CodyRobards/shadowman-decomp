@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 normalizeVec();
 extern char gAimTargets[];
 
-void func_802645F0(s32 arg0, void *arg1, void *arg2) {
+void get_aim_direction(s32 arg0, void *arg1, void *arg2) {
     char *__base_D_8007BDE8;
     void **temp_a0;
     void *temp_v0;

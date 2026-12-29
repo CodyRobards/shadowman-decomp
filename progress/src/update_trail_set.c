@@ -21,7 +21,7 @@ static inline void rotate(V3D5 *out, f32 *m, V3D5 *in) {
     out->z = x * m[6] + y * m[7] + z * m[8];
 }
 
-void func_8029D5E0(void) {
+void update_trail_set(void) {
     f32 m[12];
     GroupD5 *g;
     ArmD5 *arm;

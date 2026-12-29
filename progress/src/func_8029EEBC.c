@@ -7,7 +7,7 @@ Vtx29EEBC *alloc_vertices(s32);
 void queue_primitive(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
 void build_euler_matrix(V29EEBC *, f32 (*)[3]);
 Tex29EEBC *acquireObject(s32);
-extern Tex29EEBC *loadedObject;
+extern Tex29EEBC *gLoadedObject;
 extern V29EEBC *gView;
 extern V29EEBC *gBody;
 
@@ -30,8 +30,8 @@ void func_8029EEBC(Obj29EEBC *arg0) {
             v = alloc_vertices(4);
             if (v != NULL) {
                 pos.y = arg0->y;
-                loadedObject = acquireObject(0x1A);
-                if (loadedObject != NULL) {
+                gLoadedObject = acquireObject(0x1A);
+                if (gLoadedObject != NULL) {
                     ang.x = func_8011B7E0(__builtin_sqrtf(dir->x * dir->x + dir->z * dir->z), -dir->y);
                     ang.y = func_8011B7E0(-dir->x, -dir->z);
                     ang.z = 0.0f;
@@ -61,19 +61,19 @@ void func_8029EEBC(Obj29EEBC *arg0) {
                     v[0].s = 0;
                     v[0].color = -0x80;
                     v[1].flag = 0;
-                    v[1].s = loadedObject->w << 6;
+                    v[1].s = gLoadedObject->w << 6;
                     v[1].t = 0;
                     v[1].color = -0x80;
                     v[2].flag = 0;
-                    v[2].s = loadedObject->w << 6;
-                    v[2].t = loadedObject->h << 6;
+                    v[2].s = gLoadedObject->w << 6;
+                    v[2].t = gLoadedObject->h << 6;
                     v[2].color = -0x80;
                     v[3].flag = 0;
                     v[3].s = 0;
-                    v[3].t = loadedObject->h << 6;
+                    v[3].t = gLoadedObject->h << 6;
                     v[3].color = -0x80;
-                    if (loadedObject != NULL) {
-                        queue_primitive(v, 0, 0, 4, 0, loadedObject);
+                    if (gLoadedObject != NULL) {
+                        queue_primitive(v, 0, 0, 4, 0, gLoadedObject);
                     }
                 }
             }

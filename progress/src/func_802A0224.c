@@ -15,7 +15,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8022EF10(f32, f32, f32, f32, s32, s32, Color *);
 s32 acquireObject(s32);
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern s32 D_8005276C;
@@ -32,8 +32,8 @@ void func_802A0224(Overlay *o) {
     if (o->time <= 0.0f) {
         o->time = 0.0f;
     }
-    loadedObject = acquireObject(o->texture);
-    if (loadedObject) {
+    gLoadedObject = acquireObject(o->texture);
+    if (gLoadedObject) {
         w = screenScaleX * 160.0f;
         h = screenScaleY * 160.0f;
         if (o->time < 100.0f) {

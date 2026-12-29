@@ -15,7 +15,7 @@ typedef struct { u8 pad[0x14]; f32 dt; } Time8029798C;
 typedef struct { u8 r, g, b; } Rgb8029798C;
 extern Time8029798C gEffectState;
 extern Rgb8029798C D_80036B28;
-extern s32 loadedObject;
+extern s32 gLoadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 acquireObject(s32);
 void func_80297748(void *, f32);
@@ -41,10 +41,10 @@ void func_8029798C(Obj8029798C *obj) {
         obj->unk54 = zero;
         spawn_droplet_particle(obj);
     }
-    loadedObject = acquireObject(0x1B);
-    if (loadedObject != 0) {
+    gLoadedObject = acquireObject(0x1B);
+    if (gLoadedObject != 0) {
         s = *(f32 *)0x215930;
-        spawnSprite(obj->x, obj->y, obj->z, s, s, obj->size, D_80036B28.r, D_80036B28.g, D_80036B28.b, 0xFF, loadedObject);
+        spawnSprite(obj->x, obj->y, obj->z, s, s, obj->size, D_80036B28.r, D_80036B28.g, D_80036B28.b, 0xFF, gLoadedObject);
     }
 }
 

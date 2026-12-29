@@ -21,7 +21,7 @@ f32 randomScaled(f32);
 f32 vec3_normalize(Vec3f *);
 s32 acquireObject(s32);
 void func_8029B6C4(Vec3f *, Vec3f *);
-extern Texture *loadedObject;
+extern Texture *gLoadedObject;
 extern Vec3f *gView;
 extern GameState gEffectState;
 
@@ -68,7 +68,7 @@ void func_80298AF4(Spark *arg0) {
         arg0->life = 0.0f;
     }
     tex = (Texture *)acquireObject(0x17);
-    loadedObject = tex;
+    gLoadedObject = tex;
     if (tex != NULL) {
         spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
     }
@@ -84,8 +84,8 @@ void func_80298AF4(Spark *arg0) {
         }
         trail->points[0] = arg0->pos;
         if (trail->count >= 2) {
-            loadedObject = (Texture *)acquireObject(0x18);
-            if (loadedObject != NULL) {
+            gLoadedObject = (Texture *)acquireObject(0x18);
+            if (gLoadedObject != NULL) {
                 verts = alloc_vertices((trail->count - 1) * 4);
                 if (verts != NULL) {
                     p0 = p1 = trail->points[0];
@@ -123,19 +123,19 @@ void func_80298AF4(Spark *arg0) {
                         verts[i].t = 0;
                         verts[i].color = 0xE39693FF;
                         verts[i + 1].flag = 0;
-                        verts[i + 1].s = (s32)(f32)loadedObject->width << 6;
+                        verts[i + 1].s = (s32)(f32)gLoadedObject->width << 6;
                         verts[i + 1].t = 0;
                         verts[i + 1].color = 0xE39693FF;
                         verts[i + 2].flag = 0;
-                        verts[i + 2].s = (s32)(f32)loadedObject->width << 6;
-                        verts[i + 2].t = (s32)(f32)loadedObject->height << 6;
+                        verts[i + 2].s = (s32)(f32)gLoadedObject->width << 6;
+                        verts[i + 2].t = (s32)(f32)gLoadedObject->height << 6;
                         verts[i + 2].color = 0xE39693FF;
                         verts[i + 3].flag = 0;
                         verts[i + 3].s = 0;
-                        verts[i + 3].t = (s32)(f32)loadedObject->height << 6;
+                        verts[i + 3].t = (s32)(f32)gLoadedObject->height << 6;
                         verts[i + 3].color = 0xE39693FF;
                     }
-                    func_80222D10(verts, count, 4, loadedObject, NULL);
+                    func_80222D10(verts, count, 4, gLoadedObject, NULL);
                 }
             }
         }
