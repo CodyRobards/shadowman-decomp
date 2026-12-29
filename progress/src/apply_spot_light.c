@@ -1,9 +1,17 @@
+/* 3D vector used for light and room geometry. */
 typedef struct { f32 x, y, z; } Vec;
+/* Model vertex position stored as 16-bit coordinates. */
 typedef struct { s16 x, y, z; } SVec;
+/* A cone spotlight: world position, range, outer/inner cone angles, peak intensity
+ * and a rotation matrix whose third row is the direction the light points in. */
 typedef struct { Vec pos; f32 range, outer, inner, intensity; f32 m[3][3]; } Spot;
+/* One corner of a model group: v indexes the room's vertices, c the shade table. */
 typedef struct { u16 v, st, c; } Corner;
+/* A palette shade entry: lit records that it has been saved for restoring later. */
 typedef struct { u8 pad0[3]; u8 lit; u8 r, g, b, a; } Shade;
+/* A run of corners inside a model, starting at firstCorner. */
 typedef struct { u16 pad0[3]; u16 firstCorner; u16 pad8[5]; } Group;
+/* Static level geometry: the groups of corners, the vertices and the vertex count. */
 typedef struct {
     u8 pad00[0x14];
     Group *groups;
@@ -13,6 +21,8 @@ typedef struct {
     u8 pad24[0xE];
     u16 numVerts;
 } Model;
+/* One room of the level: the group it lights, its vertex/corner range, and the
+ * bounding sphere (center, radius) used to reject rooms outside the light. */
 typedef struct {
     u16 group, pad2;
     u16 firstVert, numVerts, numCorners;
@@ -21,7 +31,9 @@ typedef struct {
     u16 radius;
     u8 pad20[8];
 } Room;
+/* The current level: its rooms and how many there are. */
 typedef struct { u8 pad0[8]; Room *rooms; u8 padC[0x14]; s16 numRooms; } Level;
+/* A shade brightened by the light, saved with its original colour so it can be restored. */
 typedef struct { Shade *shade; s32 color; } SavedShade;
 u8 *allocBuffer(s32);
 void freeBuffer(void *);
@@ -35,22 +47,30 @@ extern SavedShade gSavedShades[];
 extern u32 gSavedShadeCount;
 extern s8 gSceneObjectId;
 
+/**
+ * Lights the level's geometry with a cone spotlight.
+ * Activates the scene object's model, then for every room inside the light's range it works
+ * out a per-vertex brightness (cone falloff scaled to 0..255) into a scratch buffer and adds
+ * those amounts to each corner's shade colour, saving a shade the first time it is touched so
+ * its original colour can be restored later. Rooms outside the range or behind the light are
+ * skipped, and the scratch buffer is released before returning.
+ */
 void apply_spot_light(Spot *spot)
 {
     Vec dir, pos, d;
     Room *room;
     u8 *buf;
-    f32 t, r, dot, slope, scale, inner, inv;
-    s32 count;
+    f32 distSq, range, dot, slope, maxLight, inner, invRange;
+    s32 roomsLeft;
 
     if (!set_active_model(gObjectList, gSceneObjectId, 0)) return;
     buf = allocBuffer(gActiveModel->numVerts);
     if (buf == NULL) return;
     room = gCurrentLevel->rooms;
     slope = (spot->outer - spot->inner) / spot->range;
-    r = spot->range;
-    scale = spot->intensity * 255.0f;
-    inv = 1.0f / r;
+    range = spot->range;
+    maxLight = spot->intensity * 255.0f;
+    invRange = 1.0f / range;
     inner = spot->inner;
     dir.x = spot->m[0][2];
     dir.y = spot->m[1][2];
@@ -58,79 +78,79 @@ void apply_spot_light(Spot *spot)
     pos.x = spot->pos.x - gLevelOrigin.x;
     pos.y = spot->pos.y - gLevelOrigin.y;
     pos.z = spot->pos.z - gLevelOrigin.z;
-    count = gCurrentLevel->numRooms;
-    while (count--) {
-        Group *g = &gActiveModel->groups[room->group];
-        Corner *c = &gActiveModel->corners[g->firstCorner];
-        SVec *v = &gActiveModel->verts[room->firstVert];
-        f32 rad, sum;
+    roomsLeft = gCurrentLevel->numRooms;
+    while (roomsLeft--) {
+        Group *group = &gActiveModel->groups[room->group];
+        Corner *corner = &gActiveModel->corners[group->firstCorner];
+        SVec *vert = &gActiveModel->verts[room->firstVert];
+        f32 roomRadius, limitSq;
         d.x = room->center.x - pos.x;
         d.y = room->center.y - pos.y;
         d.z = room->center.z - pos.z;
         dot = dir.x * d.x + dir.y * d.y + dir.z * d.z;
-        rad = room->radius;
-        sum = rad + r;
-        sum *= sum;
-        t = d.x * d.x + d.y * d.y + d.z * d.z;
-        if (t > sum) goto next;
+        roomRadius = room->radius;
+        limitSq = roomRadius + range;
+        limitSq *= limitSq;
+        distSq = d.x * d.x + d.y * d.y + d.z * d.z;
+        if (distSq > limitSq) goto next;
         if (dot < 0.0f) {
-            t = dot * dot;
-            sum = rad * rad;
-            if (t > sum) goto next;
+            distSq = dot * dot;
+            limitSq = roomRadius * roomRadius;
+            if (distSq > limitSq) goto next;
         }
         {
-            u8 *out = buf + room->firstVert;
-            s32 n = room->numVerts;
-            s32 hits = 0;
-            while (--n != -1) {
-                s32 a;
-                d.x = v->x - pos.x;
-                d.y = v->y - pos.y;
-                d.z = v->z - pos.z;
+            u8 *lightBuf = buf + room->firstVert;
+            s32 vertsLeft = room->numVerts;
+            s32 litCount = 0;
+            while (--vertsLeft != -1) {
+                s32 amount;
+                d.x = vert->x - pos.x;
+                d.y = vert->y - pos.y;
+                d.z = vert->z - pos.z;
                 dot = dir.x * d.x + dir.y * d.y + dir.z * d.z;
-                a = 0;
-                if (dot > 0.0f && dot < r) {
-                    f32 dist, w, k;
-                    dist = d.x * d.x + d.y * d.y + d.z * d.z - dot * dot;
-                    if (dist < 0.0f) dist = 0.0f;
-                    w = inner + dot * slope;
-                    if (dist < w * w) {
-                        k = 1.0f - sqrtf(dist) / w;
-                        k *= k;
-                        k *= 1.0f - dot * inv;
-                        k *= scale;
-                        a = k;
-                        if (a) hits++;
+                amount = 0;
+                if (dot > 0.0f && dot < range) {
+                    f32 perpDist2, coneRadius, falloff;
+                    perpDist2 = d.x * d.x + d.y * d.y + d.z * d.z - dot * dot;
+                    if (perpDist2 < 0.0f) perpDist2 = 0.0f;
+                    coneRadius = inner + dot * slope;
+                    if (perpDist2 < coneRadius * coneRadius) {
+                        falloff = 1.0f - sqrtf(perpDist2) / coneRadius;
+                        falloff *= falloff;
+                        falloff *= 1.0f - dot * invRange;
+                        falloff *= maxLight;
+                        amount = falloff;
+                        if (amount) litCount++;
                     }
                 }
-                *out++ = a;
-                v++;
+                *lightBuf++ = amount;
+                vert++;
             }
-            if (hits) {
-                s32 k = room->numCorners;
-                while (k--) {
-                    s32 a = buf[c->v];
-                    if (a) {
-                        Shade *s = &gShadeTable[c->c];
-                        s32 t;
+            if (litCount) {
+                s32 cornersLeft = room->numCorners;
+                while (cornersLeft--) {
+                    s32 amount = buf[corner->v];
+                    if (amount) {
+                        Shade *shade = &gShadeTable[corner->c];
+                        s32 total;
                         if (gSavedShadeCount >= 4000) return;
-                        if (!s->lit) {
-                            gSavedShades[gSavedShadeCount].shade = s;
-                            gSavedShades[gSavedShadeCount].color = *(s32 *)&s->r;
+                        if (!shade->lit) {
+                            gSavedShades[gSavedShadeCount].shade = shade;
+                            gSavedShades[gSavedShadeCount].color = *(s32 *)&shade->r;
                             gSavedShadeCount++;
-                            s->lit = 1;
+                            shade->lit = 1;
                         }
-                        t = s->r + a;
-                        if (t > 255) t = 255;
-                        s->r = t;
-                        t = s->g + a;
-                        if (t > 255) t = 255;
-                        s->g = t;
-                        t = s->b + a;
-                        if (t > 255) t = 255;
-                        s->b = t;
+                        total = shade->r + amount;
+                        if (total > 255) total = 255;
+                        shade->r = total;
+                        total = shade->g + amount;
+                        if (total > 255) total = 255;
+                        shade->g = total;
+                        total = shade->b + amount;
+                        if (total > 255) total = 255;
+                        shade->b = total;
                     }
-                    c++;
+                    corner++;
                 }
             }
         }
