@@ -12,6 +12,13 @@ void queue_primitive(u8 *, s32, s32, u8, u8, u8 *);
 void set_vertex(u8 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
 u8 *acquireObject(s32);
 
+/**
+ * Draws the fading ribbon trail: for each pair of consecutive marks it emits one textured quad whose
+ * corners are the two mark rows, colours it with the orange-to-yellow gradient running along the
+ * trail, and sets its alpha from the mark's remaining life. Each quad goes into a fresh vertex buffer
+ * that is queued for rendering, then both marks' life decays by half the frame delta while the game is
+ * not paused.
+ */
 void draw_mark_ribbon(void)
 {
     struct { u32 color; u32 pad[3]; } c;
