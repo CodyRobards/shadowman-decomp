@@ -56,6 +56,22 @@ typedef struct S_func_8029706C_arg1 {
     s8 unk_73;
 } S_func_8029706C_arg1;
 
+/* printf field state: vformat casts its local `Pft` to this type, and
+ * format_convert / format_number read the fields below.
+ *   unk_00, unk_04  union { s64 ll; f64 ld; } - the argument value being rendered
+ *   unk_08          u8 *  - where the next segment is written (into vformat's field[])
+ *   unk_0C          n0    - characters in segment 0 (the sign / prefix)
+ *   unk_10          nz0   - zeros padded in front of segment 1
+ *   unk_14          n1    - length of segment 1 (the digits, or the %s string)
+ *   unk_18          nz1   - zeros padded after segment 1
+ *   unk_1C          n2    - characters in segment 2 (the suffix)
+ *   unk_20          nz2   - zeros padded after segment 2
+ *   unk_24          prec  - precision ('.' value, -1 when none was given)
+ *   unk_28          width - field width
+ *   unk_2C          nchar - characters written so far; %n stores this
+ *   unk_30          flags - 0x01 ' ', 0x02 '+', 0x04 '-', 0x08 '#', 0x10 '0'
+ *   unk_34          qual  - length qualifier: 0, 'h', 'l' or 'L'
+ */
 typedef struct S_func_80118D24_arg0 {
     s32 unk_00;
     s32 unk_04;
@@ -76,8 +92,8 @@ typedef struct S_func_80118D24_arg0 {
 } S_func_80118D24_arg0;
 void format_convert(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
 s32 str_len(u8 *);
-void func_80119190(S_func_80118D24_arg0 *, u8);
-void func_80119470();
+void format_number(S_func_80118D24_arg0 *, u8);
+void format_float_stub();
 
 extern void (*jtbl_218A50[])(void *);
 extern void *jtbl_1026B8[];

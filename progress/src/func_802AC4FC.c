@@ -28,7 +28,7 @@ typedef struct {
     f32 unk84;
 } O4FC;
 extern H4FC gSweepState;
-extern V4FC D_8005EA30;
+extern V4FC gLevelOrigin;
 extern s32 gTraceMode;
 extern s16 D_216C2C;
 void func_802A7CD4(void *);
@@ -59,7 +59,7 @@ void func_802AC4FC(O4FC *arg0) {
     if (gSweepState.hit == 1) {
         plane = &gSweepState.mesh->planes[gSweepState.tri->idx];
         arg0->plane = plane;
-        arg0->unk84 = -(plane->x * D_8005EA30.x - plane->d + plane->y * D_8005EA30.y + plane->z * D_8005EA30.z);
+        arg0->unk84 = -(plane->x * gLevelOrigin.x - plane->d + plane->y * gLevelOrigin.y + plane->z * gLevelOrigin.z);
         arg0->hitPos.x = gSweepState.x;
         arg0->hitPos.y = gSweepState.y;
         arg0->hitPos.z = gSweepState.z;

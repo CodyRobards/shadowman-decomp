@@ -26,7 +26,7 @@ typedef struct {
 } Tree_80232908;
 
 extern Tree_80232908 *gCurrentLevel;
-extern Vec_80232908 D_8005EA30;
+extern Vec_80232908 gLevelOrigin;
 
 s32 func_80232908(Vec_80232908 *point) {
     Vec_80232908 delta;
@@ -36,9 +36,9 @@ s32 func_80232908(Vec_80232908 *point) {
     Plane_80232908 *planes;
     Plane_80232908 *plane;
 
-    delta.x = point->x - D_8005EA30.x;
-    delta.y = point->y - D_8005EA30.y;
-    delta.z = point->z - D_8005EA30.z;
+    delta.x = point->x - gLevelOrigin.x;
+    delta.y = point->y - gLevelOrigin.y;
+    delta.z = point->z - gLevelOrigin.z;
     index = 0;
     if (gCurrentLevel == NULL) {
         return index;

@@ -27,15 +27,15 @@ u8 *allocBuffer(s32);
 void func_8021E3BC(void *);
 s32 set_active_model(s32, s32, s32);
 extern Level *gCurrentLevel;
-extern Shade *D_8005E9F8;
+extern Shade *gShadeTable;
 extern s32 gObjectList;
-extern Vec D_8005EA30;
+extern Vec gLevelOrigin;
 extern Model *gActiveModel;
-extern SavedShade D_80061A20[];
-extern u32 D_80069720;
+extern SavedShade gSavedShades[];
+extern u32 gSavedShadeCount;
 extern s8 D_800755D9;
 
-void func_80237F4C(Spot *spot)
+void apply_spot_light(Spot *spot)
 {
     Vec dir, pos, d;
     Room *room;
@@ -55,9 +55,9 @@ void func_80237F4C(Spot *spot)
     dir.x = spot->m[0][2];
     dir.y = spot->m[1][2];
     dir.z = spot->m[2][2];
-    pos.x = spot->pos.x - D_8005EA30.x;
-    pos.y = spot->pos.y - D_8005EA30.y;
-    pos.z = spot->pos.z - D_8005EA30.z;
+    pos.x = spot->pos.x - gLevelOrigin.x;
+    pos.y = spot->pos.y - gLevelOrigin.y;
+    pos.z = spot->pos.z - gLevelOrigin.z;
     count = gCurrentLevel->numRooms;
     while (count--) {
         Group *g = &gActiveModel->groups[room->group];
@@ -111,13 +111,13 @@ void func_80237F4C(Spot *spot)
                 while (k--) {
                     s32 a = buf[c->v];
                     if (a) {
-                        Shade *s = &D_8005E9F8[c->c];
+                        Shade *s = &gShadeTable[c->c];
                         s32 t;
-                        if (D_80069720 >= 4000) return;
+                        if (gSavedShadeCount >= 4000) return;
                         if (!s->lit) {
-                            D_80061A20[D_80069720].shade = s;
-                            D_80061A20[D_80069720].color = *(s32 *)&s->r;
-                            D_80069720++;
+                            gSavedShades[gSavedShadeCount].shade = s;
+                            gSavedShades[gSavedShadeCount].color = *(s32 *)&s->r;
+                            gSavedShadeCount++;
                             s->lit = 1;
                         }
                         t = s->r + a;

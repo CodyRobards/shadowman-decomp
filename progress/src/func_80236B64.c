@@ -27,8 +27,8 @@ typedef struct {
     s32 color;
 } Save_80236B64;
 
-extern Save_80236B64 D_80061A20[];
-extern u32 D_80069720;
+extern Save_80236B64 gSavedShades[];
+extern u32 gSavedShadeCount;
 
 void func_80236B64(Light_80236B64 *light) {
     Entry_80236B64 *e;
@@ -44,13 +44,13 @@ void func_80236B64(Light_80236B64 *light) {
             r = w * light->r;
             g = w * light->g;
             b = w * light->b;
-            if (D_80069720 >= 4000) {
+            if (gSavedShadeCount >= 4000) {
                 break;
             }
             if (e->vtx->saved == 0) {
-                D_80061A20[D_80069720].vtx = e->vtx;
-                D_80061A20[D_80069720].color = e->vtx->color.word;
-                D_80069720++;
+                gSavedShades[gSavedShadeCount].vtx = e->vtx;
+                gSavedShades[gSavedShadeCount].color = e->vtx->color.word;
+                gSavedShadeCount++;
                 e->vtx->saved = 1;
             }
             r += e->vtx->color.c[0];

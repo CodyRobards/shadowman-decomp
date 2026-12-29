@@ -8,7 +8,7 @@ extern Model *gActiveModel;
 extern Dest *gCurrentLevel;
 extern volatile s32 gModelSlot;
 extern u16 D_800458E2;
-extern s32 D_8005EA0C,D_8005E9C8,D_8005EA08,D_8005E9F8,D_8005E9DC;
+extern s32 D_8005EA0C,D_8005E9C8,D_8005EA08,gShadeTable,D_8005E9DC;
 extern s32 D_8007BEF8[],D_8007BF00[],D_8007BF08[],D_8007BF10[],D_8007BF18[],D_8007BF28[],D_8007BF30[];
 Obj *func_80233CD8(s32,s32);
 s32 func_802D0868(void);
@@ -39,7 +39,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     D_8005EA0C = objectId;
     D_8005E9C8 = 0;
     D_8005EA08 = 0;
-    D_8005E9F8 = 0;
+    gShadeTable = 0;
     D_8005E9DC = 0;
     return 1;
  case 0:
@@ -64,7 +64,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     gActiveModel->state = 2;
     D_8005E9C8 = gActiveModel->f24;
     D_8005EA08 = gActiveModel->f38;
-    D_8005E9F8 = gActiveModel->f28;
+    gShadeTable = gActiveModel->f28;
     D_8005E9DC = gActiveModel->f3A;
     
     if (!gActiveModel->f12) {
@@ -100,7 +100,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     
     D_8005E9C8 = gActiveModel->f24;
     D_8005EA08 = gActiveModel->f38;
-    D_8005E9F8 = gActiveModel->f28;
+    gShadeTable = gActiveModel->f28;
     D_8005E9DC = gActiveModel->f3A;
     func_802D0614(objectId,idx,gActiveModel,gCurrentLevel); gActiveModel->state = 2;
     if (!gActiveModel->f12) {

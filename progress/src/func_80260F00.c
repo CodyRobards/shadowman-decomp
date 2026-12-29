@@ -7,7 +7,7 @@ extern H80260F00 *gCurrentLevel;
 extern s32 gObjectList;
 extern s32 D_8002D2B4;
 extern f32 *gView;
-extern f32 D_8005EA30[3];
+extern f32 gLevelOrigin[3];
 extern s32 D_80074CF8[];
 
 void func_80260F00(void) {
@@ -32,12 +32,12 @@ void func_80260F00(void) {
                     D_80074CF8[n++] = e->id;
                 }
             } else {
-                box[0] = e->box[0] - D_8005EA30[0];
-                box[1] = e->box[1] - D_8005EA30[0];
-                box[2] = e->box[2] - D_8005EA30[1];
-                box[3] = e->box[3] - D_8005EA30[1];
-                box[4] = e->box[4] - D_8005EA30[2];
-                box[5] = e->box[5] - D_8005EA30[2];
+                box[0] = e->box[0] - gLevelOrigin[0];
+                box[1] = e->box[1] - gLevelOrigin[0];
+                box[2] = e->box[2] - gLevelOrigin[1];
+                box[3] = e->box[3] - gLevelOrigin[1];
+                box[4] = e->box[4] - gLevelOrigin[2];
+                box[5] = e->box[5] - gLevelOrigin[2];
                 if (func_80231C20(box, 0xF) != -1) {
                     found = 0;
                     for (j = 0; j < n; j++) {

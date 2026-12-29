@@ -1,6 +1,6 @@
 extern s32 gEntityPool;
 extern s32 D_8006973C;
-extern s32 D_80069720;
+extern s32 gSavedShadeCount;
 extern void func_80236E38(s32);
 extern void func_80236E74(s32);
 extern void func_80236EB0(s32);
@@ -15,7 +15,7 @@ void func_80237750(void) {
     u8 *p = (u8 *)gEntityPool;
     s32 count;
     u32 i = 0;
-    D_80069720 = 0;
+    gSavedShadeCount = 0;
     if (D_8006973C != 0) {
         do {
             s32 type = (s16)(*(u16 *)p - 2);

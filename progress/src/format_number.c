@@ -13,7 +13,7 @@ typedef struct {
 
 #define LL(p) (*(s64 *)&(p)->unk_00)
 
-void func_80119190(S_func_80118D24_arg0 *px, u8 code)
+void format_number(S_func_80118D24_arg0 *px, u8 code)
 {
     u8 ac[0x18];
     u8 *digs;

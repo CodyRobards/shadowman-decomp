@@ -29,7 +29,7 @@ s32 func_802BA800(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
 extern Sphere gContacts[];
 extern ColliderSet gCameraSweep;
-extern Vec3f D_8005EA30;
+extern Vec3f gLevelOrigin;
 extern f32 D_8005EA50;
 extern Candidate D_8005EA80[];
 extern s32 D_8006196C;
@@ -80,9 +80,9 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     continue;
                 }
                 gActiveModel = D_8005EA80[n].model;
-                local.x = pos[i].x - D_8005EA30.x;
-                local.y = pos[i].y - D_8005EA30.y;
-                local.z = pos[i].z - D_8005EA30.z;
+                local.x = pos[i].x - gLevelOrigin.x;
+                local.y = pos[i].y - gLevelOrigin.y;
+                local.z = pos[i].z - gLevelOrigin.z;
             } else {
                 cls = obj->actor->cls;
                 if (cls->touch == NULL && !(obj->flags & 0x800)) {

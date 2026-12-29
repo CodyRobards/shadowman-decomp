@@ -8,7 +8,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80119470",
+  "function": "format_float_stub",
   "text": "Autopilot matched from MIPS leaf template",
   "by": "autopilot",
   "created_at": 1795122930.4967208,
@@ -11042,7 +11042,7 @@
   "score_after": 9635
  },
  {
-  "function": "func_80119190",
+  "function": "format_number",
   "text": "Rechecked inherited saved best at 10592. Multiple rewrites based on an incorrect conversion model failed (scores 12669/10502; full rewrite still 75 instructions). Target shows early digit generation with func_8011DB50 returning a u64 where V1 indexes digit table; then func_8011D5C0 result as v0/v1 stored to state. Main loop at 0x192A8 uses func_8011CA50 and func_8011D040, persists returned pair, digit by low returned v1. My latest further rewrite failed compilation due declarations after statements unsupported by SN64 C dialect. Next step: retain saved_best and rebuild whole routine using old-style declarations at function top; model DB50 result by V1 remainder lookup, D5C0 and D040 return 64-bit pairs, then implement remainder loop and tail buffer/padding from assembly.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795538233.0490425,
@@ -12260,15 +12260,6 @@
   "score_before": 26548,
   "score_after": 26548,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
- },
- {
-  "function": "func_80237F4C",
-  "text": "Baseline compile measured 22649 (19.6%; target 282 insns vs 306; frame -0x48 vs candidate -0xb0). Linker flagged unresolved sqrtf. Target assembly proves this is a hardware `sqrt.s $fv0,$fv1` instruction around instruction 261, not a jal. Tested changing sqrtf to __builtin_sqrtf (no diff, same unresolved sqrtf) and __builtin_sqrt (worse 22424; emits jal ?__builtin_sqrt and extra conversion instructions). Restore best source before continuing. Many warnings from inferred pointer types; stack/register mismatch is substantial. No exact match.\nBaseline; replaced sqrtf with __builtin_sqrtf (same diff), then __builtin_sqrt (worse 22424).\nTarget uses hardware sqrt.s; both builtin spellings left unresolved calls. Candidate frame is -0xb0 vs target -0x48, target uses $s0/$f regs; candidate uses extra callee saved regs/double FP spills.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544437.4317212,
-  "score_before": 22649,
-  "score_after": 22424,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
  },
  {
   "function": "init_fx",
@@ -63279,7 +63270,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:52decacf1b805eec4c7aa196d918983c232569b20b66cc8a73df2a53554b0574"
  },
  {
-  "function": "func_80119190",
+  "function": "format_number",
   "text": "Compiled the m2c draft (fixed to plain C, no m2c macros). Two attempts: 5999 (sp[256] buffer, frame 0x148) and 5994 (sp10[24], frame 0x58). Saved best 5472 is still better, so it is kept. Target frame is 0x60 with saves s5/s7/ra/s6/s4/s3/s2/s1/s0. Remaining diff: loop structure and arg/temp order. Next step: restore saved_best and get the frame to 0x60 by enlarging the byte buffer by 8, then check the function-pointer argument order (`move $s5,$a0` x6 implies arg0 is kept in s5 across calls).",
   "by": "claude-haiku-low-1",
   "created_at": 1795857708.1358173,
@@ -64353,14 +64344,6 @@
   "score_before": 25465,
   "score_after": 25465,
   "handoff_inputs": "506d11c9334f7ddf2f2bf2255fb30d5165f5d120cb9d031384b3a06712b763f9:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:808c3d717d791cfcfc2ac1d9bc632ea7d846f11abfc9b1ad213189d20dd07c3e"
- },
- {
-  "function": "func_80237F4C",
-  "text": "No measured mismatch yet. My one compile failed on my own error: I dropped the M2C_UNK typedef/macro header, so the parse errors are not from the function. Saved best (22424, 282 vs 306 insns, frame -0x48 vs candidate -0xb0) is from a prior agent. The draft uses goto and raw literal float addresses (0x202460, 0x202464). Next step: start from saved best, add the M2C header, and resolve sqrtf: the target uses the hardware sqrt.s instruction (around insn 261), so try a form the SN64 compiler emits as sqrt.s rather than a call.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795875243.3747714,
-  "score_before": 11270,
-  "score_after": 11270
  },
  {
   "function": "collect_region_faces",
@@ -71110,7 +71093,7 @@
   "handoff_inputs": "ff7ad38a7f767ee193679db5748201f227f720070917c26b4c7d48a2b3d6b49a:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:414ba3a7b04bd8709e004c2f61877aba6af682bf73f416093d7faad0512f1ff0"
  },
  {
-  "function": "func_80119190",
+  "function": "format_number",
   "text": "Clean rewrite (switch-free base selection, while-loop digit generation, buf[0x18] + pos index) scored 7500, worse than saved 4815. Its frame is 0x48 vs target 0x60, and the target saves s1-s7 plus ra, so the target has more live locals than this draft. Next step: add a 4-word local array (sp28-like, 0x10 bytes) and a second 8-byte temp so the frame reaches 0x60, then keep the saved draft's do/while structure and fix the register order from there.",
   "by": "claude-haiku-low-2",
   "created_at": 1795947831.8209758,
@@ -73697,15 +73680,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:6e163d5f21f5be37c92587d6c9c32bc5363ff759a617f4927d4738683e7d20c7"
  },
  {
-  "function": "func_80237F4C",
-  "text": "Not matched. Two compiles so far: the first failed on a missing M2C header. The second compiled, but I elided the loop body, so it is a 53-instruction stub scoring 24445, worse than the saved best of 11270. The real work is rebuilding the loops in the draft. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then rebuild the outer loop (the if/else around var_t2 and var_t3) from the target assembly. Keep the M2C_FIELD header. Replace the raw f32 literals at 0x202460 and 0x202464 with their data symbols. Declare every local at the top of its block (C89).",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795960219.9545057,
-  "score_before": 11550,
-  "score_after": 11550,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
- },
- {
   "function": "collect_region_faces",
   "text": "Not matched. Candidate rev 3bb99ec6a6a28132cada (score 26258) is a stub: 31 of 286 target insns. Target frame 0x40 saves s0-s3, ra, f20-f22; candidate frame 0x18. Rebuilding the loop, the three u16 accumulators (D_800591F0/F2/F4 from arg0[0xA], [0xB], [0x24]), the func_80224820(D_80061A10, u16 arg0[4], u16 arg0[6]) call, and the f32 reads from D_8005EA2C+0x30/0x34/0x38 is a substantial reconstruction. Tuning registers on the stub cannot get closer, so I am releasing for a fuller session.\nNext step: rebuild the loop and call structure from get_assembly pages 1-3, then tune registers.",
   "by": "claude-haiku-low-9",
@@ -76036,7 +76010,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f1d4c4af961258af43acfb2307ecc6461dc614159877de5f53587536dda58510"
  },
  {
-  "function": "func_80119190",
+  "function": "format_number",
   "text": "Target uses sp+0x10 staging and s0 digit buffer; candidate emits sp+0x28 and stack sb. memcpy prototype warning likely corrupts call matching.\nu8[256] to u8[264], then 0x18 array plus pad[0x108]\nBoth compiled 4815 with no improvement",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795967510.4430146,
@@ -106323,15 +106297,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0af40199680d8ec1fb3d69e36fb04c283c9d75b7fe3eda888cd4296ab631a7a3"
  },
  {
-  "function": "func_80237F4C",
-  "text": "The saved 1bec5fccde00f00cd403 rechecks at 16692. Corrected exploratory 15548 retained as an attempt: matched callee func_8021E3BC is void(s32) and takes the allocation in $a0; RGB saturation requires an s32 sum and byte accesses at offsets 4\u20136; queue indexing takes a byte stride of 8 with the original color loaded before publishing the incremented count. The frame remains 0xb8 vs 0x48 because __builtin_sqrtf emits sqrt.s followed by a NaN test and jal sqrtf with active flags. Redeclaring the builtin const produced identical instructions; ordinary sp30 improved over volatile. Next step: diagnose the corrected 15548 source with -ffast-math (used by neighbour func_80237B58) via compiler_experiments when available, verifying the sqrt fallback and saved-register frame disappear. The session exposed no compiler profile trial tool.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796533833.587302,
-  "score_before": 16478,
-  "score_after": 15548,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
- },
- {
   "function": "func_802A06B8",
   "text": "Best remains score 20 (only rows 6-9: target A in $f1, B in $f0, mul $f1,$f1,$f0, C in $f0; candidate swaps $f0/$f1). New measured results: reversing the sum to C + (A*B) scores 55 \u2014 A/B allocation unchanged ($f0/$f1), but v merges with C in $f1 so lim load, c.lt operands, both stores, the 0x54 reload and c.le all follow v into $f1 (11 rows). Named rate loaded first (rate=D[1]; v=A*rate+C) scores 280, load order breaks. Untested next steps: (1) named first load `a=*(arg0+0x5C); v=a*D[1]+C;` (batch never ran it), (2) delta=A*B then v=C; v+=delta, (3) direct field update `*(f32*)(arg0+0x58) = C + A*B; if (lim < *(f32*)(arg0+0x58))` with no v variable for the first block. Greg on baseline: pseudo 83 (v, merged with A/product) gets $f0 preference priority 1.429; target needs v merged with C/B in $f0 and product/A in $f1.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -109612,14 +109577,6 @@
   "score_after": 4163
  },
  {
-  "function": "func_80237F4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The saved candidate is an m2c draft with goto and a __repair_pin placeholder, so it is not a usable base; start from the saved best (15548 corrected attempt, per earlier handoff) and measure the first mismatch with get_assembly before editing. Stopping here: this session made no matches and I am ending early to release the claim.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796622448.3083453,
-  "score_before": 10475,
-  "score_after": 10475
- },
- {
   "function": "update_motion_event",
   "text": "Blocked: jump table at 0x203008 (D_00203008 in the candidate, jtbl_203008 in the assembly) is not in imported data, so the switch cannot link. Assembly: s2=*(arg0+8), s1=*(s2+0x6C), state=*(s1+0), cases 0..4 via table. Earlier duplicate jtbl_203008 declarations conflict; keep only one. The simplified rewrite used D_00203008 as an array, which the target does not use as a scan table, so do not reuse the scan loop without checking the assembly.\nSimplified switch rewrite with case bodies cut down (no table-scan sound lookup, no wrap-up block). Compiled once: score 13132, worse than saved best 1120 on 9801cc96399d5f05f689.\nFrame is -0x18 vs target -0x20; target saves s2, s1, ra and reads through s2=*(arg0+8). The simplified cases dropped about 95 instructions, so the switch body is the missing part, not registers.",
   "by": "claude-haiku-low-38",
@@ -109810,14 +109767,6 @@
   "score_before": 2965,
   "score_after": 2965,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
- },
- {
-  "function": "func_80237F4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released before any compile. The saved draft is an m2c output with goto labels and a __repair_pin placeholder, so it is not a usable base. Start from the saved best (about 15.5k\u201322k in earlier handoffs) and measure the first mismatch with get_assembly before editing. Next step: rebuild the C from the saved best with the M2C header, then compile once.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623584.448354,
-  "score_before": 10475,
-  "score_after": 10475
  },
  {
   "function": "func_8023FC14",
@@ -111392,15 +111341,6 @@
   "score_before": 3345,
   "score_after": 3345,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
- },
- {
-  "function": "func_80237F4C",
-  "text": "Current saved candidate 1bec5fccde00f00cd403 rechecks at 16692 (not historical 10490); target frame 0x48/282 insns vs candidate 0xb0/306. Local repair variant typing M2C_UNK func_8021E3BC/D_8005EA30/D_80061A20 improved to 13564; other variants unchanged. Corrected exploratory source 15548 exists but was not selectable while claim expired. Major blocker: target has inline sqrt.s and only $s0 saved, candidate __builtin_sqrtf emits sqrt.s plus NaN test and out-of-line sqrtf fallback causing many live ranges/frame growth. Next step: recover corrected source, test the neighbor func_80237B58 profile (-ffast-math -fno-strength-reduce) or compiler flags with a sqrtf builtin, then remeasure; do not repeat plain sqrtf/__builtin_sqrt spelling.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796659735.2147515,
-  "score_before": 17327,
-  "score_after": 13564,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
  },
  {
   "function": "func_802B0550",
@@ -121061,15 +121001,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:0670b1d904ff2a5dce1ea2191d96f3bc36224dad8eb1328588ff8e68c6061af2"
  },
  {
-  "function": "func_80237F4C",
-  "text": "Structure matches; only regalloc/frame differs (0xc8 vs 0x48). Verified: outer skip = (r*r<sumsq)||(dot>=0)||(ft2*ft2<t*t); inner compute iff et>0 && et>=f0C; value=(c1-sqrtf(d)/r2)^2*(c1-et*fa0f)*ft3f, c1=*(f32*)0x202460, fa0f=c1/f0C, ft3f=f18**(f32*)0x202464; func_8021E3BC(t6) 1 arg; Grid.u32f@0x32, Cam.count@0x20, recs@8; rec stride 0x28 fields +0,+4,+6,+8,+0x18..+0x1E; slot flag@3, u32@4 doubles as u8 counters 4,5,6; D_80069720>=0xFA0 returns without the E3BC call.\ndual-pointer vertex walk worse (21940); single-vp corrected-offsets rewrite 15351\ncorrected-offset rewrite scored 15351 (saved best 10490); structure matches, frame spills to callee-saved fp",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796870311.36288,
-  "score_before": 16221,
-  "score_after": 15351,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
- },
- {
   "function": "func_802206D4",
   "text": "2645 baseline retained (saved_best rev 7d647e56...). Tried: mul operand swap in first branch ((f32)field8 * D_800569E0[i]) = 2660 worse; var_a2 declaration moved first = identical 2645 diff; local repairs compare_sides/constant_local equal, disjoint_local_merge 3155 worse. Residual: 53 register rows starting row18 (arg0 copy $a2 target vs $a1 ours; $s2/$s1 and $s3/$s2 shifts), 25 reordered. Clean typed rewrite known worse (3695+). Next step: retype arg1 +0xA/+4/+6/+8 fields and fix func_80220028 arg order/types so arg0-copy pseudo gets $a2, on the messy goto draft (not clean rewrite).\nmul operand swap first branch (2660), var_a2 decl-first (2645 identical), try_local_repairs compare_sides/constant_local/disjoint_merge (2645/2645/3155)\nno improvement; 2645 retained",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -121265,15 +121196,6 @@
   "score_before": 6551,
   "score_after": 6551,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:bac58a43a3113fd586f7dd69243ac5e32961961630f693dba7d7f6137f71d012"
- },
- {
-  "function": "func_80237F4C",
-  "text": "14324 current (historical best 10490 different inputs). Frame -0xb0 vs target -0x48; m2c temp declarations spill. Prior verified structure: outer skip iff (r*r<sumsq)||(dot>=0)||(ft2*ft2<t*t); inner iff et>0 && et<f0C; value=(c1-sqrtf(d)/r2)^2*(c1-et*fa0f)*ft3f, c1=*(f32*)0x202460, fa0f=c1/f0C, ft3f=f18**(f32*)0x202464; Grid.u32f@0x32, Cam.count@0x20, recs@8 stride 0x28.\nlocal repairs: global_field_load_stage best 14324 (from 16692), callee_arity_trim 16582\nimproved but far from target frame",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796871737.6807685,
-  "score_before": 15351,
-  "score_after": 14324,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
  },
  {
   "function": "func_8029F6F8",
@@ -122207,15 +122129,6 @@
   "score_before": 6551,
   "score_after": 6551,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:bac58a43a3113fd586f7dd69243ac5e32961961630f693dba7d7f6137f71d012"
- },
- {
-  "function": "func_80237F4C",
-  "text": "m2c draft unusable as base: frame -0xa8 vs target -0x48, 283 diff rows, __repair_pin placeholder, goto loops. Local repairs: callee_arity_trim 16582 (selected, rev 021a1a8b), loop_weight_scope 17529, loop_goto_form 16692 unchanged. Rechecked baseline 16692 vs historical best 10490 (different source). Needs clean typed rewrite from assembly (282 insns): three nested loops over s16 vertex/material arrays with sphere-cone test (sqrtf call site inside), stack vec3 locals sp10/sp20/sp30 only.\ntry_local_repairs compare: arity_trim 16582, loop_weight 17529, loop_goto 16692\nArity trim marginally better; baseline otherwise retained",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796878447.1674685,
-  "score_before": 16582,
-  "score_after": 16582,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
  },
  {
   "function": "func_802A12A8",
@@ -132540,15 +132453,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:208581572536ba269d870a06f29ae557281f172a272b0b6711bfe7bf3e5c17bf"
  },
  {
-  "function": "func_80237F4C",
-  "text": "Target 282 insns, frame -0x48, only s0 and ra saved. m2c draft compiles to 315 insns, frame -0xb0, saves s0-s7+fp and spills sdc1 $f26 at 0xa8 seven times: far too many live locals across func_802D0B28/func_8021E320. Saved best (9985) is historical with different inputs; same m2c source rechecks to ~16692 now. __repair_pin_0 -> literal 0.0f gave 16937 (worse); restore saved_best 1bec5fccde00f00cd403. Twin func_80237B58 (62% similar, best 4067) has a cleaner hand-adapted C but differs structurally: it calls func_80239FCC/8023A048 and reads arg0+0x64; this function inlines the transforms and reads arg0 offsets directly. Its best C is a good style model for reducing live locals. Float constants at 0x20245C/0x202460/0x202464 must be absolute-address reads.\nCompiled m2c draft (16692) and a variant replacing __repair_pin_0 with literal 0.0f (16937); checked twin func_80237B58 (best 4067)\nBoth rechecks far above saved best 9985; frame stayed -0xb0 vs target -0x48. Frame cause: ~10 pointer/float locals live across the two calls (sdc1 $f26 spills, s0-s7+fp saved). Twin's cleaner C style did not transfer.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797495173.4789844,
-  "score_before": 16572,
-  "score_after": 16572,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
- },
- {
   "function": "collect_region_faces",
   "text": "Best 2566 (91%, 286 vs 288 insns). Extra $s4 spill (frame 0x48 vs 0x40): &D_80059200 base held in $s0 across clip loop; target uses temp $t5 and keeps $s0=checkClip. Target hoists all six lui at simple-loop setup but loads per case at clip setup; ours hoists 59400/402/404 at clip setup.",
   "by": "opencode-hy4-flash-14",
@@ -133898,15 +133802,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a72a802aef83a694e285530e0a81aad1d3444b95338bddef3b4e2d3f4cc38f8a"
  },
  {
-  "function": "func_80237F4C",
-  "text": "Blocked under fixed sn-n64-281 profile (no -ffast-math/-fno-math-errno). Target inner loop: bare `sqrt.s` then `div.s`, no call. C's `sqrtf`/`__builtin_sqrtf` emits `sqrt.s; c.eq.s; bc1tl; jal sqrtf`, forcing frame -0xb0 with s0-s7/fp saved + 7 sdc1 $f26 spills; target frame -0x48 saves only s0/ra. Tried: baseline 16692 (historical 9985); builtin unchanged; fabs variant 16792 worse. m2c arithmetic/loop structure otherwise matches. Twin func_80237B58 has same blocker (best 4067 after 173 tries). Category: compiler_settings.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797511256.5243807,
-  "score_before": 16572,
-  "score_after": 16572,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
- },
- {
   "function": "create_effect",
   "text": "Near-match 820. Only case5 tail differs. f32 local spills 64.0f to .rdata; u32 union keeps it inline but shifts regalloc. Jump table D_0020DCC8 bytes also differ.\nbest 820; unified call->1825 rdata spill; union u32 bits->1445 regalloc shift\ntarget cross-jumps 2 case5 calls into one jal at func_8026245C; candidate has 2 calls (318 vs 317)",
   "by": "opencode-hy4-flash-15",
@@ -133977,14 +133872,6 @@
   "score_before": 2728,
   "score_after": 2728,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0bf56631b053961a9725c455c30940924ef20156a1b648ced43cd13b859374a4"
- },
- {
-  "function": "func_80237F4C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by compiler settings, not C shape: target inner loop has bare `sqrt.s` then `div.s` at 0x8023826C with no errno guard and no `jal sqrtf`; frame -0x48 saving only s0/ra (282 insns). Under this claim's fixed sn-n64-281 profile (no -ffast-math/-fno-math-errno) every spelling (`sqrtf`, `__builtin_sqrtf`, builtin+fabs) emits `sqrt.s; c.eq.s; bc1tl; jal sqrtf`, forcing frame -0xb0 with s0-s7/fp saved and seven `sdc1 $f26` spills (315 insns). Prior scores: baseline 16692 rechecked (historical 9985/16572), sqrtf 16692, __builtin_sqrtf 16692, builtin+fabs 16792; `__repair_pin_0` -> literal 0.0f gave 16937. `__builtin_sqrtf` does produce bare sqrt.s in matched func_8023F818, but that function's address range is an explicit -ffast-math -fno-strength-reduce range in project_info detail; 0x80237F4C is not. project_info(detail=true) confirms no -ffast-math range covers 0x80237F4C, and this session has no compiler-profile tool (search_flags/try_compiler/suggest are disabled). Needs a per-function -ffast-math/-fno-math-errno profile, then regalloc from saved best revision 1bec5fccde00f00cd403.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797512367.8388822,
-  "score_before": 9985,
-  "score_after": 9985
  },
  {
   "function": "spawn_object",
@@ -135509,15 +135396,6 @@
   "score_before": 10058,
   "score_after": 8929,
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0d849a4d34b581ffb788c4dda43948bd000cde08c24b805a1fda877741f82452"
- },
- {
-  "function": "func_80237F4C",
-  "text": "Run baseline 10574 used unset_v0 and incorrect word access to the first RGB byte; corrected allocation capture, D_8005EA30 address, byte saturation, capacity return, and hoisted slope/inverse-length/intensity scored 8630. Literal point stride 6 and early link index scored 6660. Nonvolatile arrays with sp30 write/read and shared postdecrement counters scored 5990 (75137ec8bcfece3bdc48). Effective sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math emits bare sqrt.s. Early zero local caused a callee-saved FP spill (7992). Remaining diff is principally register allocation and instruction order, with unfinished loop branches and bookkeeping address hoists.",
-  "by": "codex-gpt-6.2-sol-high-54",
-  "created_at": 1797641508.4174504,
-  "score_before": 10574,
-  "score_after": 2430,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
  },
  {
   "function": "func_80222D10",
@@ -154126,15 +154004,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:6bf79e3be4f19db2b8bf556da836d7112c7f336f1239b270ce585189b82010a5"
  },
  {
-  "function": "func_80237F4C",
-  "text": "Tried changing `s32 var_v1` to `u32 var_v1` from revision cfae14b36e1035e60fea. Ordinary judge remained 1275/95.4% (1/12 focused tries); first mismatch unchanged at initial float load/register allocation. Unsigned loop-counter hypothesis rejected. Current continuation revision: 14949cc13f4ba725700d. Full judge says target has 282 instructions vs draft 281 and target-only mov.s $f10,$f3; investigate the initial float capture/load order next, especially startRadius/length aliasing. Existing residual T $t0 vs C $t1 also not fixed.\n\nVerified improvement: starting from regional alternative, the direct capture `len = arg0->length` combined with changing `slope = (endRadius - temp_ft0) / temp_fv1f;` to divide by `len` scored 1185 (best; 95.7%, 280 candidate insns vs target 282). Revision at that point: 3ab9e1007e9f52764b6f. Reverting to `temp_fv1f = arg0->length` regressed to 1802 and added an FPR spill; keep direct `len` capture. Earlier `u32 var_v1` did not improve the 1275 baseline. Current focused use 8/12; active revision is a worse exploratory branch f1c41f5741ee5d72be83, so restore saved_best before further experiments. Remaining early mismatch has FPR load order around startRadius/length and target `mov.s $f10,$f3`; target frame is -0x48. Historical unguarded unsigned-conversion objective still needs its block located.",
-  "by": "codex-gpt-6-luna-low-53",
-  "created_at": 1797944844.158554,
-  "score_before": 1275,
-  "score_after": 1185,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
- },
- {
   "function": "sweep_test_tris",
   "text": "Saved 2435 has uninitialized var_s1 when s7==0 and overwrites loop mask. Attempt 30064952618 revision 25f230127f117164fe60 scores 2470 with both fixed. ScanRec typed parallel cursor recovers +14 bias, sp30[4] and distinct sp40 recover spill, local out pointer for m4/m8 and call fixes stack stores. Remaining issue D_8006A52C hoisted to fp displaces s4 base. Volatile mask and raw byte cursor worse.",
   "by": "codex-gpt-6.3-astra-high-182",
@@ -162527,5 +162396,145 @@
   "score_before": 120,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "find_nearest_object",
+  "text": "PC port notes: two pointer-size warnings are inherent to the matching C. (1) `listIndex = (s32)best;` \u2014 m2c scaffolding seeding the list counter from a pointer local that is always NULL there; a port can replace it with `listIndex = 0;`. (2) `((void ***)gTeamListHeads)[team][0]` \u2014 gTeamListHeads is really an array of list-head pointers declared s32; a port should retype it as `void ***gTeamListHeads` (or u8*) and index accordingly. Neither can change without breaking the byte match.",
+  "by": "opencode-mimo-v2.6-flash-14",
+  "created_at": 1798575999.1520271,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7fc0eca0ce9784a8b32c2b81c4ecbd2249166e5e8d376e9359ae7454c9aaf40b:6f8abea8dbf10f850bb8588eef06cbbb4b918d80aae24867f8764fa09e811c7e"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "Baseline compile measured 22649 (19.6%; target 282 insns vs 306; frame -0x48 vs candidate -0xb0). Linker flagged unresolved sqrtf. Target assembly proves this is a hardware `sqrt.s $fv0,$fv1` instruction around instruction 261, not a jal. Tested changing sqrtf to __builtin_sqrtf (no diff, same unresolved sqrtf) and __builtin_sqrt (worse 22424; emits jal ?__builtin_sqrt and extra conversion instructions). Restore best source before continuing. Many warnings from inferred pointer types; stack/register mismatch is substantial. No exact match.\nBaseline; replaced sqrtf with __builtin_sqrtf (same diff), then __builtin_sqrt (worse 22424).\nTarget uses hardware sqrt.s; both builtin spellings left unresolved calls. Candidate frame is -0xb0 vs target -0x48, target uses $s0/$f regs; candidate uses extra callee saved regs/double FP spills.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544437.4317212,
+  "score_before": 22649,
+  "score_after": 22424,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "No measured mismatch yet. My one compile failed on my own error: I dropped the M2C_UNK typedef/macro header, so the parse errors are not from the function. Saved best (22424, 282 vs 306 insns, frame -0x48 vs candidate -0xb0) is from a prior agent. The draft uses goto and raw literal float addresses (0x202460, 0x202464). Next step: start from saved best, add the M2C header, and resolve sqrtf: the target uses the hardware sqrt.s instruction (around insn 261), so try a form the SN64 compiler emits as sqrt.s rather than a call.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795875243.3747714,
+  "score_before": 11270,
+  "score_after": 11270
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "Not matched. Two compiles so far: the first failed on a missing M2C header. The second compiled, but I elided the loop body, so it is a 53-instruction stub scoring 24445, worse than the saved best of 11270. The real work is rebuilding the loops in the draft. Next step: restore the saved best with get_candidate(base=\"saved_best\"), then rebuild the outer loop (the if/else around var_t2 and var_t3) from the target assembly. Keep the M2C_FIELD header. Replace the raw f32 literals at 0x202460 and 0x202464 with their data symbols. Declare every local at the top of its block (C89).",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795960219.9545057,
+  "score_before": 11550,
+  "score_after": 11550,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "The saved 1bec5fccde00f00cd403 rechecks at 16692. Corrected exploratory 15548 retained as an attempt: matched callee func_8021E3BC is void(s32) and takes the allocation in $a0; RGB saturation requires an s32 sum and byte accesses at offsets 4\u20136; queue indexing takes a byte stride of 8 with the original color loaded before publishing the incremented count. The frame remains 0xb8 vs 0x48 because __builtin_sqrtf emits sqrt.s followed by a NaN test and jal sqrtf with active flags. Redeclaring the builtin const produced identical instructions; ordinary sp30 improved over volatile. Next step: diagnose the corrected 15548 source with -ffast-math (used by neighbour func_80237B58) via compiler_experiments when available, verifying the sqrt fallback and saved-register frame disappear. The session exposed no compiler profile trial tool.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796533833.587302,
+  "score_before": 16478,
+  "score_after": 15548,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The saved candidate is an m2c draft with goto and a __repair_pin placeholder, so it is not a usable base; start from the saved best (15548 corrected attempt, per earlier handoff) and measure the first mismatch with get_assembly before editing. Stopping here: this session made no matches and I am ending early to release the claim.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796622448.3083453,
+  "score_before": 10475,
+  "score_after": 10475
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released before any compile. The saved draft is an m2c output with goto labels and a __repair_pin placeholder, so it is not a usable base. Start from the saved best (about 15.5k\u201322k in earlier handoffs) and measure the first mismatch with get_assembly before editing. Next step: rebuild the C from the saved best with the M2C header, then compile once.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623584.448354,
+  "score_before": 10475,
+  "score_after": 10475
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "Current saved candidate 1bec5fccde00f00cd403 rechecks at 16692 (not historical 10490); target frame 0x48/282 insns vs candidate 0xb0/306. Local repair variant typing M2C_UNK func_8021E3BC/D_8005EA30/D_80061A20 improved to 13564; other variants unchanged. Corrected exploratory source 15548 exists but was not selectable while claim expired. Major blocker: target has inline sqrt.s and only $s0 saved, candidate __builtin_sqrtf emits sqrt.s plus NaN test and out-of-line sqrtf fallback causing many live ranges/frame growth. Next step: recover corrected source, test the neighbor func_80237B58 profile (-ffast-math -fno-strength-reduce) or compiler flags with a sqrtf builtin, then remeasure; do not repeat plain sqrtf/__builtin_sqrt spelling.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796659735.2147515,
+  "score_before": 17327,
+  "score_after": 13564,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "Structure matches; only regalloc/frame differs (0xc8 vs 0x48). Verified: outer skip = (r*r<sumsq)||(dot>=0)||(ft2*ft2<t*t); inner compute iff et>0 && et>=f0C; value=(c1-sqrtf(d)/r2)^2*(c1-et*fa0f)*ft3f, c1=*(f32*)0x202460, fa0f=c1/f0C, ft3f=f18**(f32*)0x202464; func_8021E3BC(t6) 1 arg; Grid.u32f@0x32, Cam.count@0x20, recs@8; rec stride 0x28 fields +0,+4,+6,+8,+0x18..+0x1E; slot flag@3, u32@4 doubles as u8 counters 4,5,6; D_80069720>=0xFA0 returns without the E3BC call.\ndual-pointer vertex walk worse (21940); single-vp corrected-offsets rewrite 15351\ncorrected-offset rewrite scored 15351 (saved best 10490); structure matches, frame spills to callee-saved fp",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796870311.36288,
+  "score_before": 16221,
+  "score_after": 15351,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "14324 current (historical best 10490 different inputs). Frame -0xb0 vs target -0x48; m2c temp declarations spill. Prior verified structure: outer skip iff (r*r<sumsq)||(dot>=0)||(ft2*ft2<t*t); inner iff et>0 && et<f0C; value=(c1-sqrtf(d)/r2)^2*(c1-et*fa0f)*ft3f, c1=*(f32*)0x202460, fa0f=c1/f0C, ft3f=f18**(f32*)0x202464; Grid.u32f@0x32, Cam.count@0x20, recs@8 stride 0x28.\nlocal repairs: global_field_load_stage best 14324 (from 16692), callee_arity_trim 16582\nimproved but far from target frame",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871737.6807685,
+  "score_before": 15351,
+  "score_after": 14324,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "m2c draft unusable as base: frame -0xa8 vs target -0x48, 283 diff rows, __repair_pin placeholder, goto loops. Local repairs: callee_arity_trim 16582 (selected, rev 021a1a8b), loop_weight_scope 17529, loop_goto_form 16692 unchanged. Rechecked baseline 16692 vs historical best 10490 (different source). Needs clean typed rewrite from assembly (282 insns): three nested loops over s16 vertex/material arrays with sphere-cone test (sqrtf call site inside), stack vec3 locals sp10/sp20/sp30 only.\ntry_local_repairs compare: arity_trim 16582, loop_weight 17529, loop_goto 16692\nArity trim marginally better; baseline otherwise retained",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796878447.1674685,
+  "score_before": 16582,
+  "score_after": 16582,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "Target 282 insns, frame -0x48, only s0 and ra saved. m2c draft compiles to 315 insns, frame -0xb0, saves s0-s7+fp and spills sdc1 $f26 at 0xa8 seven times: far too many live locals across func_802D0B28/func_8021E320. Saved best (9985) is historical with different inputs; same m2c source rechecks to ~16692 now. __repair_pin_0 -> literal 0.0f gave 16937 (worse); restore saved_best 1bec5fccde00f00cd403. Twin func_80237B58 (62% similar, best 4067) has a cleaner hand-adapted C but differs structurally: it calls func_80239FCC/8023A048 and reads arg0+0x64; this function inlines the transforms and reads arg0 offsets directly. Its best C is a good style model for reducing live locals. Float constants at 0x20245C/0x202460/0x202464 must be absolute-address reads.\nCompiled m2c draft (16692) and a variant replacing __repair_pin_0 with literal 0.0f (16937); checked twin func_80237B58 (best 4067)\nBoth rechecks far above saved best 9985; frame stayed -0xb0 vs target -0x48. Frame cause: ~10 pointer/float locals live across the two calls (sdc1 $f26 spills, s0-s7+fp saved). Twin's cleaner C style did not transfer.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797495173.4789844,
+  "score_before": 16572,
+  "score_after": 16572,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "Blocked under fixed sn-n64-281 profile (no -ffast-math/-fno-math-errno). Target inner loop: bare `sqrt.s` then `div.s`, no call. C's `sqrtf`/`__builtin_sqrtf` emits `sqrt.s; c.eq.s; bc1tl; jal sqrtf`, forcing frame -0xb0 with s0-s7/fp saved + 7 sdc1 $f26 spills; target frame -0x48 saves only s0/ra. Tried: baseline 16692 (historical 9985); builtin unchanged; fabs variant 16792 worse. m2c arithmetic/loop structure otherwise matches. Twin func_80237B58 has same blocker (best 4067 after 173 tries). Category: compiler_settings.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797511256.5243807,
+  "score_before": 16572,
+  "score_after": 16572,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by compiler settings, not C shape: target inner loop has bare `sqrt.s` then `div.s` at 0x8023826C with no errno guard and no `jal sqrtf`; frame -0x48 saving only s0/ra (282 insns). Under this claim's fixed sn-n64-281 profile (no -ffast-math/-fno-math-errno) every spelling (`sqrtf`, `__builtin_sqrtf`, builtin+fabs) emits `sqrt.s; c.eq.s; bc1tl; jal sqrtf`, forcing frame -0xb0 with s0-s7/fp saved and seven `sdc1 $f26` spills (315 insns). Prior scores: baseline 16692 rechecked (historical 9985/16572), sqrtf 16692, __builtin_sqrtf 16692, builtin+fabs 16792; `__repair_pin_0` -> literal 0.0f gave 16937. `__builtin_sqrtf` does produce bare sqrt.s in matched func_8023F818, but that function's address range is an explicit -ffast-math -fno-strength-reduce range in project_info detail; 0x80237F4C is not. project_info(detail=true) confirms no -ffast-math range covers 0x80237F4C, and this session has no compiler-profile tool (search_flags/try_compiler/suggest are disabled). Needs a per-function -ffast-math/-fno-math-errno profile, then regalloc from saved best revision 1bec5fccde00f00cd403.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797512367.8388822,
+  "score_before": 9985,
+  "score_after": 9985
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "Run baseline 10574 used unset_v0 and incorrect word access to the first RGB byte; corrected allocation capture, D_8005EA30 address, byte saturation, capacity return, and hoisted slope/inverse-length/intensity scored 8630. Literal point stride 6 and early link index scored 6660. Nonvolatile arrays with sp30 write/read and shared postdecrement counters scored 5990 (75137ec8bcfece3bdc48). Effective sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math emits bare sqrt.s. Early zero local caused a callee-saved FP spill (7992). Remaining diff is principally register allocation and instruction order, with unfinished loop branches and bookkeeping address hoists.",
+  "by": "codex-gpt-6.2-sol-high-54",
+  "created_at": 1797641508.4174504,
+  "score_before": 10574,
+  "score_after": 2430,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
+ },
+ {
+  "function": "apply_spot_light",
+  "text": "Tried changing `s32 var_v1` to `u32 var_v1` from revision cfae14b36e1035e60fea. Ordinary judge remained 1275/95.4% (1/12 focused tries); first mismatch unchanged at initial float load/register allocation. Unsigned loop-counter hypothesis rejected. Current continuation revision: 14949cc13f4ba725700d. Full judge says target has 282 instructions vs draft 281 and target-only mov.s $f10,$f3; investigate the initial float capture/load order next, especially startRadius/length aliasing. Existing residual T $t0 vs C $t1 also not fixed.\n\nVerified improvement: starting from regional alternative, the direct capture `len = arg0->length` combined with changing `slope = (endRadius - temp_ft0) / temp_fv1f;` to divide by `len` scored 1185 (best; 95.7%, 280 candidate insns vs target 282). Revision at that point: 3ab9e1007e9f52764b6f. Reverting to `temp_fv1f = arg0->length` regressed to 1802 and added an FPR spill; keep direct `len` capture. Earlier `u32 var_v1` did not improve the 1275 baseline. Current focused use 8/12; active revision is a worse exploratory branch f1c41f5741ee5d72be83, so restore saved_best before further experiments. Remaining early mismatch has FPR load order around startRadius/length and target `mov.s $f10,$f3`; target frame is -0x48. Historical unguarded unsigned-conversion objective still needs its block located.",
+  "by": "codex-gpt-6-luna-low-53",
+  "created_at": 1797944844.158554,
+  "score_before": 1275,
+  "score_after": 1185,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
  }
 ]

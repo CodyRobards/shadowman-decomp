@@ -12,18 +12,18 @@ struct Link33 {
     Object33 *object;
 };
 extern Link33 **gObjectList;
-extern Position33 D_8005EA30;
+extern Position33 gLevelOrigin;
 
 void *func_80233CD8(s32 unused, s32 id)
 {
     Link33 *link = *gObjectList;
     Object33 *object;
-    Position33 *destination = &D_8005EA30;
+    Position33 *destination = &gLevelOrigin;
     if (link->next) {
         do {
             object = link->object;
             if (*object->id == id) {
-                D_8005EA30 = object->position;
+                gLevelOrigin = object->position;
                 return object;
             }
             link = link->next;

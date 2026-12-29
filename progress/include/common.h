@@ -84,8 +84,8 @@ typedef struct S_func_80118D24_arg0 {
 } S_func_80118D24_arg0;
 void format_convert(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
 s32 str_len(u8 *);
-void func_80119190(S_func_80118D24_arg0 *, u8);
-void func_80119470();
+void format_number(S_func_80118D24_arg0 *, u8);
+void format_float_stub();
 
 extern void (*jtbl_218A50[])(void *);
 extern void *jtbl_102378[];

@@ -11,7 +11,7 @@ extern void *gActiveObject;
 extern s32 gCurrentLevel;
 extern void *gView;
 extern s32 D_8005E8F8[];
-extern s32 D_8005EA30[];
+extern s32 gLevelOrigin[];
 extern void *gActiveModel;
 void func_80225D28(void);
 void func_80226BCC(void);
@@ -35,7 +35,7 @@ void func_80232310(void *arg0) {
             D_8005E9BC = ((Rec3 *) gActiveModel)->m1C;
             func_80225D28();
             D_8005E904 = 0;
-            *(Words3 *)D_8005E8F8 = *(Words3 *)D_8005EA30;
+            *(Words3 *)D_8005E8F8 = *(Words3 *)gLevelOrigin;
             func_80232414(0, 0xF);
             func_80226BCC();
             func_80237708();

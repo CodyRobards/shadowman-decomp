@@ -97,7 +97,7 @@ extern ViewState gCamera;
 extern Vec3 D_8007BDA8;
 extern Vec3 gCameraOffset;
 extern Mesh *gActiveModel;
-extern f32 D_8005EA30[];
+extern f32 gLevelOrigin[];
 extern s16 D_80075546;
 extern u32 gInputHeld;
 void normalizeVec(Vec3 *);
@@ -247,7 +247,7 @@ void update_camera_follow(void)
       }
       else
       {
-        relative += D_8005EA30[1];
+        relative += gLevelOrigin[1];
       }
       if (relative < F32_AT(0x217F74))
       {

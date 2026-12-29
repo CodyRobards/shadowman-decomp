@@ -36,7 +36,7 @@ extern s32 D_80061988;
 extern s32 D_80061978;
 extern s32 D_8006196C;
 extern Pos_80234CE8 D_8005EA70;
-extern Vec_80234CE8 D_8005EA30;
+extern Vec_80234CE8 gLevelOrigin;
 extern Row_80234CE8 D_8005EA80[];
 void func_80234DC8(s32);
 
@@ -49,9 +49,9 @@ s32 func_80234CE8(Vec_80234CE8 *arg0, s32 arg1) {
     D_8005EA70.z = arg0->z;
     D_8005EA70.unk_0C = arg1;
     if (gActiveModel->unk_3E == 2) {
-        D_8005EA70.x -= D_8005EA30.x;
-        D_8005EA70.y -= D_8005EA30.y;
-        D_8005EA70.z -= D_8005EA30.z;
+        D_8005EA70.x -= gLevelOrigin.x;
+        D_8005EA70.y -= gLevelOrigin.y;
+        D_8005EA70.z -= gLevelOrigin.z;
         func_80234DC8(0);
         D_8005EA80[D_8006196C].unk_00 = -1;
     }
