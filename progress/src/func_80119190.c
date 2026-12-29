@@ -1,7 +1,7 @@
 extern u8 D_80028670[];
 extern u8 D_80028684[];
 u64 func_8011DB50(u64, u64);
-u64 func_8011D5C0(u64, u64);
+u64 divide64(u64, u64);
 s64 func_8011CA50(s64, s64);
 s64 func_8011D040(s64, s64);
 void *memcpy(void *, const void *, unsigned int);
@@ -33,7 +33,7 @@ void func_80119190(S_func_80118D24_arg0 *px, u8 code)
 
         *p = digs[ulval % base];
     }
-    LL(px) = func_8011D5C0(ulval, base);
+    LL(px) = divide64(ulval, base);
     while (0 < LL(px) && 0 < i) {
         LLDiv qr;
         s64 denom = base;

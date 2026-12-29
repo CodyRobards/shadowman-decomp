@@ -1,4 +1,4 @@
-extern unsigned char D_102E00[];
+extern unsigned char clzTable[];
 
 #define CLZ(count, x) do { \
     u32 __xr = (u32)(x); \
@@ -9,7 +9,7 @@ extern unsigned char D_102E00[];
         if (!(0xffffffU < __xr)) __a = 16; \
         else __a = 24; \
     } \
-    (count) = 32 - (D_102E00[__xr >> __a] + __a); \
+    (count) = 32 - (clzTable[__xr >> __a] + __a); \
 } while (0)
 
 #define UDIV(q, r, n1, n0, d) { \
@@ -44,7 +44,12 @@ extern unsigned char D_102E00[];
 
 typedef union { u64 ll; struct { u32 high; u32 low; } s; } DIu;
 
-s64 func_8011D5C0(u64 n, u64 d) {
+/**
+ * Software 64-bit division (the compiler's divdi3 runtime helper): normalises the divisor with a
+ * leading-zero count from clzTable, runs two 32-bit divisions through UDIV, and corrects the high
+ * quotient with a 64-bit multiply.
+ */
+s64 divide64(u64 n, u64 d) {
     DIu nn, dd;
     u32 d1, d0, n1, n0;
     u32 q0, q1, b, bm;
