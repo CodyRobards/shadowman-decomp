@@ -1,47 +1,42 @@
-typedef struct { f32 x, y, z; } Vec3f;
-typedef struct {
-    s32 a[256];
-    s32 b[256];
-    Vec3f c[256];
-    Vec3f d[256];
-    Vec3f e;
-    s32 pad[2];
-    s32 f;
-    s32 g;
-} Unk;
-extern Unk *gBurstEffect;
-extern Vec3f gBurstLines[];
-extern Vec3f gBurstLines2[];
-extern Vec3f gBurstLinesLevel14[];
+extern ParticleEffectState *gBurstEffect;
+extern EffectVec gBurstLines[];
+extern EffectVec gBurstLines2[];
+extern EffectVec gBurstLinesLevel14[];
 extern s32 gLevelId;
-extern Vec3f gCamera[];
-extern Vec3f D_8007B650;
+extern EffectVec gCamera[];
+extern EffectVec D_8007B650;
 extern void *allocZeroedBlock(s32, s32, s32);
 extern void setMem(void *, s32, s32);
 extern s32 randomNext(void);
 extern void normalizeVec(void *);
 extern void playSound(s32, void *, s32);
 
+/**
+ * First-use setup of the shared camera particle-burst state (gBurstEffect). It allocates and zeroes
+ * the 0x201C-byte block, gives each of the 256 particles a random phase, a speed of 1 or 2, a random
+ * unit direction and a random spin angle, records the camera position as the burst origin, and starts
+ * the burst's sounds - plus the four line-position sounds used by levels 9, 12 and 14.
+ */
 void init_burst_effect(void) {
     s32 i;
     if (gBurstEffect == NULL) {
         gBurstEffect = allocZeroedBlock(0x201C, 2, 0);
         setMem(gBurstEffect, 0, 0x201C);
-        gBurstEffect->f = 0x100;
+        gBurstEffect->count = 0x100;
         for (i = 0; i < 256; i++) {
-            gBurstEffect->a[i] = randomNext() % 511;
-            gBurstEffect->b[i] = randomNext() % 2 + 1;
+            gBurstEffect->phase[i] = randomNext() % 511;
+            gBurstEffect->speed[i] = randomNext() % 2 + 1;
         }
         for (i = 0; i < 256; i++) {
-            gBurstEffect->c[i].x = randomNext() % 320 - 160;
-            gBurstEffect->c[i].y = randomNext() % 320 - 160;
-            gBurstEffect->c[i].z = randomNext() % 320 - 160;
-            normalizeVec(&gBurstEffect->c[i]);
-            gBurstEffect->d[i].x = randomNext() % 320;
-            gBurstEffect->d[i].y = randomNext() % 320;
-            gBurstEffect->d[i].z = randomNext() % 320;
+            gBurstEffect->velocity[i].x = randomNext() % 320 - 160;
+            gBurstEffect->velocity[i].y = randomNext() % 320 - 160;
+            gBurstEffect->velocity[i].z = randomNext() % 320 - 160;
+            normalizeVec(&gBurstEffect->velocity[i]);
+            gBurstEffect->rotation[i].x = randomNext() % 320;
+            gBurstEffect->rotation[i].y = randomNext() % 320;
+            gBurstEffect->rotation[i].z = randomNext() % 320;
         }
-        gBurstEffect->e = gCamera[3];
+        gBurstEffect->origin = gCamera[3];
         D_8007B650 = gCamera[3];
         playSound(0x1AB, &gCamera[3], 0);
         switch (gLevelId) {
@@ -57,4 +52,3 @@ void init_burst_effect(void) {
         }
     }
 }
-
