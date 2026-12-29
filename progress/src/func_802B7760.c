@@ -20,7 +20,7 @@ void func_802B79C0(Rec *);
 void func_802B798C(Rec *);
 void func_802B79FC(Rec *);
 void func_802B87E8(Rec *, s32, s32);
-void func_802B83F4(Rec *, s32, s32);
+void spawn_effect_particles(Rec *, s32, s32);
 void func_802B9B60(Rec *, s32, s32);
 void func_802B9794(Rec *, s32, s32);
 void func_802B7394(Rec *, s32);
@@ -66,7 +66,7 @@ void func_802B7760(void) {
                 goto a_end;
             a_2:
                 if (s0->f20 == NULL) func_802B798C(s0);
-                func_802B83F4(s0, s0->f00, s0->f08);
+                spawn_effect_particles(s0, s0->f00, s0->f08);
                 *((u8 *)s0 + 0x16) = one;
                 goto a_end;
             a_3:
