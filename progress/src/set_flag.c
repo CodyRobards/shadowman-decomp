@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern char D_80075F30[];
 
-void set_flag(s32 arg0) {
+void func_8026E26C(s32 arg0) {
     s32 *temp_a1;
     s32 temp_a0;
     s32 temp_v1;
