@@ -35,46 +35,52 @@ static __inline__ void init_lpfilter(LowPass *lp) {
     }
 }
 
-void init_fx(Fx *r, SynConfig *c, void *hp) {
+/**
+ * Initialises the delay/reverb audio effect for the synthesiser: it picks the parameter table matching
+ * the config's fx type, allocates the delay buffer and one Delay section per tap from the heap, clears
+ * the buffer, then fills each section's delay taps and sets up its optional resampler and low-pass
+ * filter from the table.
+ */
+void init_fx(Fx *fx, SynConfig *cfg, void *heap) {
     u16 i, j, k;
     s32 *param = 0;
     Delay *d;
 
-    init_filter(r, 0, D_112E18, 5);
-    r->handler = fx_handler;
-    r->paramHdl = fx_param_handler;
-    switch (c->fxType) {
+    init_filter(fx, 0, D_112E18, 5);
+    fx->handler = fx_handler;
+    fx->paramHdl = fx_param_handler;
+    switch (cfg->fxType) {
     case 1: param = gFxParams1; break;
     case 2: param = gFxParams2; break;
     case 5: param = gFxParams5; break;
     case 3: param = gFxParams3; break;
     case 4: param = gFxParams4; break;
-    case 6: param = c->params; break;
+    case 6: param = cfg->params; break;
     default: param = gFxParamsDefault; break;
     }
     j = 0;
-    r->section_count = param[j++];
-    r->length = param[j++];
-    r->delay = alloc_from_heap(0, 0, hp, r->section_count, sizeof(Delay));
-    r->base = alloc_from_heap(0, 0, hp, r->length, sizeof(s16));
-    r->input = r->base;
-    for (k = 0; k < r->length; k++) {
-        r->base[k] = 0;
+    fx->section_count = param[j++];
+    fx->length = param[j++];
+    fx->delay = alloc_from_heap(0, 0, heap, fx->section_count, sizeof(Delay));
+    fx->base = alloc_from_heap(0, 0, heap, fx->length, sizeof(s16));
+    fx->input = fx->base;
+    for (k = 0; k < fx->length; k++) {
+        fx->base[k] = 0;
     }
-    for (i = 0; i < r->section_count; i++) {
-        d = &r->delay[i];
+    for (i = 0; i < fx->section_count; i++) {
+        d = &fx->delay[i];
         d->input = param[j++];
         d->output = param[j++];
         d->fbcoef = param[j++];
         d->ffcoef = param[j++];
         d->gain = param[j++];
         if (param[j]) {
-            d->rsinc = ((((f32) param[j++]) / 1000) * 2.0f) / c->outputRate;
+            d->rsinc = ((((f32) param[j++]) / 1000) * 2.0f) / cfg->outputRate;
             d->rsgain = (((f32) param[j++]) / 173123.404906676f) * (d->output - d->input);
             d->rsval = 1.0;
             d->rsdelta = 0.0;
-            d->rs = alloc_from_heap(0, 0, hp, 1, 0x34);
-            d->rs->state = alloc_from_heap(0, 0, hp, 1, 0x20);
+            d->rs = alloc_from_heap(0, 0, heap, 1, 0x34);
+            d->rs->state = alloc_from_heap(0, 0, heap, 1, 0x20);
             d->rs->delta = 0.0;
             d->rs->first = 1;
         } else {
@@ -83,8 +89,8 @@ void init_fx(Fx *r, SynConfig *c, void *hp) {
             j++;
         }
         if (param[j]) {
-            d->lp = alloc_from_heap(0, 0, hp, 1, 0x30);
-            d->lp->fstate = alloc_from_heap(0, 0, hp, 1, 8);
+            d->lp = alloc_from_heap(0, 0, heap, 1, 0x30);
+            d->lp->fstate = alloc_from_heap(0, 0, heap, 1, 8);
             d->lp->fc = param[j++];
             init_lpfilter(d->lp);
         } else {
