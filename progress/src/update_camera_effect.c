@@ -184,7 +184,7 @@ void update_camera_effect(s32 slot)
   }
   if (spawned != 0)
   {
- do { if ((gCameraEffectSounds[slot]) == 0) { gCameraEffectSounds[slot] = play_sound_at((s32) gCameraPos, 0x7F, D_216C08); } func_8026B618(slot, 1); } while (0);
+ do { if ((gCameraEffectSounds[slot]) == 0) { gCameraEffectSounds[slot] = play_sound_at((s32)(uintptr_t) gCameraPos, 0x7F, D_216C08); } func_8026B618(slot, 1); } while (0);
     func_8026B718(slot, -1);
     queue_camera_command(3, 2.0f, 1.0f, 0.0f);
   }
