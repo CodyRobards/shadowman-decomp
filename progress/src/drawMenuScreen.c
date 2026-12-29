@@ -41,39 +41,45 @@ s32 func_801186D0(u8 *, u8 *, ...);
 void func_80221CE8(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
 void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
+/**
+ * Draws the item-select menu screen: the full-screen background, the highlighted entry's localized
+ * name and stat lines, the grid of unlocked item icons, the highlighted item's preview panel and the
+ * selection cursor. Runs once per frame after the menu input handler has moved the cursor and updated
+ * menuSelection.
+ */
 void drawMenuScreen(void)
 {
-  u8 buf[256];
-  MenuColor color = menuTextColor;
-  s32 item;
+  u8 text[256];
+  MenuColor textColor = menuTextColor;
+  s32 entry;
   s32 row;
   s32 col;
-  s32 icon;
+  s32 iconIndex;
   func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 320, 240, menuAssetBase + 0x200, menuAssetBase, 0, 1, 255, 255, 255, 255);
   if (menuSelection < 17) {
     if (menuEntries[menuSelection].enabled) {
-      func_80221CE8(menuFont, menuEntries[menuSelection].labels[menuLanguage], 160, 194, 2, color, 1.0f, 1.0f);
-      func_801186D0(buf, entryStatFormat, entryStats[menuEntries[menuSelection].statsIndex][1]);
-      func_80221CE8(menuFont, buf, 207, 188, 2, color, 1.0f, 1.0f);
-      func_801186D0(buf, entryStatFormat, entryStats[menuEntries[menuSelection].statsIndex][0]);
-      func_80221CE8(menuFont, buf, 220, 210, 2, color, 1.0f, 1.0f);
+      func_80221CE8(menuFont, menuEntries[menuSelection].labels[menuLanguage], 160, 194, 2, textColor, 1.0f, 1.0f);
+      func_801186D0(text, entryStatFormat, entryStats[menuEntries[menuSelection].statsIndex][1]);
+      func_80221CE8(menuFont, text, 207, 188, 2, textColor, 1.0f, 1.0f);
+      func_801186D0(text, entryStatFormat, entryStats[menuEntries[menuSelection].statsIndex][0]);
+      func_80221CE8(menuFont, text, 220, 210, 2, textColor, 1.0f, 1.0f);
     }
   } else if (menuSelection == 19) {
-    func_80221CE8(menuFont, menuExitLabels[menuLanguage], 160, 194, 2, color, 1.0f, 1.0f);
+    func_80221CE8(menuFont, menuExitLabels[menuLanguage], 160, 194, 2, textColor, 1.0f, 1.0f);
   }
-  func_801186D0(buf, statValueFormat, statValue);
-  func_80221CE8(menuFont, buf, 233, 188, 0, color, 1.0f, 1.0f);
-  func_80221CE8(menuFont, statSuffix, 246, 210, 0, color, 1.0f, 1.0f);
-  item = 0;
+  func_801186D0(text, statValueFormat, statValue);
+  func_80221CE8(menuFont, text, 233, 188, 0, textColor, 1.0f, 1.0f);
+  func_80221CE8(menuFont, statSuffix, 246, 210, 0, textColor, 1.0f, 1.0f);
+  entry = 0;
   for (row = 0; row < 5; row++) {
-    for (col = 0; col < 4; col++, item++) {
-      if ((u32) item >= 17) goto draw_cursor;
-      if (menuEntries[item].enabled) {
-        icon = item;
-        if (item == 0 && menuEntry0Alt) icon = 17;
-        if (item == menuSelection) {
-          if (icon != menuPreviewIcon) {
-            menuPreviewIcon = icon;
+    for (col = 0; col < 4; col++, entry++) {
+      if ((u32) entry >= 17) goto draw_cursor;
+      if (menuEntries[entry].enabled) {
+        iconIndex = entry;
+        if (entry == 0 && menuEntry0Alt) iconIndex = 17;
+        if (entry == menuSelection) {
+          if (iconIndex != menuPreviewIcon) {
+            menuPreviewIcon = iconIndex;
             if (menuPreviewFlip) menuPreviewBase -= menuPreviewStep;
             else menuPreviewBase += menuPreviewStep;
             menuPreviewFlip ^= 1;
@@ -81,7 +87,7 @@ void drawMenuScreen(void)
           }
           func_8021F8CC(184.0f, 108.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 104, 70, menuPreviewBase + 0x200, menuPreviewBase, 0, 1, 255, 255, 255, 255);
         }
-        func_8021F8CC(col * 28 + 180, row * 17 + 19, 0.0f, 0.0f, screenScaleX, screenScaleY, 24, 18, menuIconPal[icon] + 0x200, menuIconPal[icon], 0, 1, 255, 255, 255, 255);
+        func_8021F8CC(col * 28 + 180, row * 17 + 19, 0.0f, 0.0f, screenScaleX, screenScaleY, 24, 18, menuIconPal[iconIndex] + 0x200, menuIconPal[iconIndex], 0, 1, 255, 255, 255, 255);
       }
     }
   }

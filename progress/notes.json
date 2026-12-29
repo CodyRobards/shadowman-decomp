@@ -12855,14 +12855,6 @@
   "score_after": null
  },
  {
-  "function": "drawMenuScreen",
-  "text": "Prior attempt candidate was empty and did not compile. No source or useful diff recovered; historical score is unverified. Next step: reclaim this function later with assembly and a fresh machine draft.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795545289.214043,
-  "score_before": 29796,
-  "score_after": 29796
- },
- {
   "function": "func_8011D040",
   "text": "Replaced unresolved MULTU_HI with ((u64)x*y)>>32; score improved 10445 to 9419, compiling. Still major stack/regalloc divergence: target frame 0x18 and s0-s2; candidate 0x28 and temps assigned caller regs. Target first block performs signed 64-bit absolute normalization directly in a0/a1; candidate's temporaries disrupt register allocation. Next step: rewrite initial sign normalization in-place with s32 arguments and reduce unnecessary temp locals; compile and compare first 20 instructions.",
   "by": "codex-gpt-6-luna-low-4",
@@ -66909,14 +66901,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:110543fc5b42b3083d343be595928920e168fbd23eb43c1cb14509eca587ec02"
  },
  {
-  "function": "drawMenuScreen",
-  "text": "No match this session. Attempts: the saved m2c draft (score unverified) does not compile because D_80074C37/D_80074C38 are undeclared, M2C_UNALIGNED32 is unresolved, and sp40/sp140/sp148 are read before init. A stripped-down compile also failed because D_20B328, D_8002C11C, D_8002D200, D_8002D204 are undeclared in this context. Next step: pull declarations via get_function(section=\"declarations\") for those four symbols, replace M2C_UNALIGNED32 with a real unaligned read, then compile the full draft once to get a measured diff before restructuring the loops.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795877357.6401558,
-  "score_before": 26421,
-  "score_after": 26421
- },
- {
   "function": "func_80111470",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Blocker: the jump table bytes at 0x1021F0 are not in the project, so the switch cases can't be drafted. Import the table data (memory_regions) and regenerate the draft before compiling. Prior handoff best: 26408.",
   "by": "claude-haiku-low-6",
@@ -108961,15 +108945,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b0749927756d90dcd10e097f1fe1951129ea61987d97afd7ad2ee29ad8dca417"
  },
  {
-  "function": "drawMenuScreen",
-  "text": "Saved best ffd030e132b891705b0b, score 1505 (historical stub 23816). Reconstructed all call arguments and loop exits from assembly. The 4-byte MenuColor passed by value reproduces every lwl/lwr/swl/swr; scope one local per text branch and reuse the later text scale local for zero in the draw loop (1897 \u2192 1505). Widening item/icon to u32 (2967) or s32 with unsigned bound (2952) removed masks but strength-reduced the row-start item * 28 and worsened allocation. Tool released at 5/5 compiles. Next step: from saved best, introduce `u8 lang = D_8007DC06;` before `f32 scale = *(f32 *)0x20b3c8` and use `labels[lang]` in the enabled branch. It was queued as variant 3 but never compiled; target reads the language byte before loading scale.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796510503.1651883,
-  "score_before": 1912,
-  "score_after": 1505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
- },
- {
   "function": "func_8011CA50",
   "text": "Compiler runtime signed quotient helper; set_aside_sdk proposal filed with evidence. Same-game unsigned sibling func_8011D5C0 supplied the normalizing quotient macro; two s64 inputs, sign correction and the target's D_00102C00 table reduced the score from 12910 to 4225. First mismatch is in-place negation vs target's temporary high/low plus writeback. Also check duplicate entry 0x8011CA54, the first instruction's delay slot.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -123360,15 +123335,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:e4f3f8110f597391355318d2e155d608fe6668fb8547889caf545a5cd5faea87"
  },
  {
-  "function": "drawMenuScreen",
-  "text": "Close but stalled at score 890 (best C saved). Only ~2-3 real mismatch clusters remain: (1) D_8007DC06 lbu scheduled before the lwc1 of *(f32*)0x20B3C8 in the first label call; (2) u8 `item` makes GCC emit 4x `andi $v1,$s1,0xff` per inner iteration where ROM uses $s1 directly; (3) some constant loads (y=19 into $s7, 0xff into $s2, mtc1 zero into $f20) are hoisted/scheduled differently.\nTRIED: `u8 item`->`s32 item` + `short icon`->`s32 icon` (kept original block structure) = 2175, much worse: s32 item makes GCC strength-reduce `&D_800309F0[item]` into $s7 and delete the row-start `sll 3/subu/sll 2` recompute; also changes sltiu->slti and swaps $s7/$fp. `u8 item` is needed to block that strength reduction (ROM recomputes entry ptr at each row start, then only increments $s4 by 0x1c inside the inner loop). `s32 item` alone (icon still short) = 2680 in a variant probe. Splitting the scale block into two separate f32 locals inflated the frame from 0x180 to 0x188 with an sdc1 spill (2552).\nNEXT STEP: keep u8 item but eliminate the redundant `andi $v1,$s1,0xff`: try declaring item as `u8` while expressing the row-start pointer as a separate s32 index copied once per row, or try `(u8)` cast placement / `volatile` on item to stop GCC re-truncating after `item++`. Also try reordering so D_8007DC06 is read before `scale` (load D_8007DC06 into a local before computing scale).",
-  "by": "opencode-hy4-flash-2",
-  "created_at": 1796848052.8302374,
-  "score_before": 890,
-  "score_after": 890,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
- },
- {
   "function": "func_802BBD98",
   "text": "[Released without compiling it once; notes not checked by a compile.] Candidate revision 064da997154d13ed56be (historical best ~6817, unverified this session) is a full 343-instruction reconstruction. Known blocker: target emits inlined `cvt.d.s / sqrt.d / cvt.s.d`; candidate uses `__builtin_sqrtd` (not a real builtin -> unresolved call). Accepted game knowledge says double-sqrt inlining needs a compiler/profile flag (e.g. -ffast-math), not C spelling; `__builtin_sqrtf` would emit sqrt.s (wrong opcode). No search_flags/try_compiler tool is available in this CLI, so cannot test profiles here. Also note the handoff claim that separate if/else calls with D_80075518 as the literal arg for all three ini... was untested. Next step: if a flag tool becomes available, test -ffast-math / alternative compiler to inline sqrt.d, then revisit argument spelling.",
   "by": "opencode-hy4-flash-4",
@@ -123465,15 +123431,6 @@
   "score_before": 870,
   "score_after": 750,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:73b1c2291989261d7f5c3951eb4f9cdd528643fbc08a251624c2cccc3322818d"
- },
- {
-  "function": "drawMenuScreen",
-  "text": "Inherited candidate rechecked at 890, 97.5% match. One full compile rewrite only reached 920; changing `u8 item` to `s32 item` worsened to 2680 due changed loop/index code. Best source should remain the inherited saved candidate. Original handoff idea remains untested: use a separate s32 row-start index/local for table addressing while keeping `u8 item`, or experiment with cast placement/volatile to remove redundant `andi $v1,$s1,0xff`; also try loading D_8007DC06 before computing scale as target loads it earlier. Main persistent mismatch starts at D_8007DC06 load order; remaining differences mainly register allocation and loop arithmetic.\nFull recompile of unchanged source measured 920; changing item from u8 to s32 scored 2680 and altered loop/index code; neither improved on saved 890.\nTarget uses move $s0,$s1 and avoids repeated andi $v1,$s1,0xff; there are also ordering differences around D_8007DC06 and register allocation. Saved best is still 890.",
-  "by": "opencode-gpt-6-luna-low-1",
-  "created_at": 1796849086.8712013,
-  "score_before": 890,
-  "score_after": 890,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
  },
  {
   "function": "func_802947B4",
@@ -124282,15 +124239,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a617d3061a8bf747fbe85f4092180de82f46d93861d57b12bdf4bc3d07e4fcb0"
- },
- {
-  "function": "drawMenuScreen",
-  "text": "Stalled at 890; best source is the inherited saved candidate (u8 item, short icon). All type flips measured worse against baseline 890: s32 item+s32 icon \u2192 2680; icon\u2192s32 only \u2192 1385; icon\u2192u8 \u2192 905. Target has NO andi truncations (item/icon live as exact s32 regs in $s1/$s0, `move $s0,$s1`), so the original likely used s32 item+icon but with a loop shape different from all tried spellings (flat single loop instead of nested row/col do-while is the untested candidate). Other remaining 890 diffs: target loads D_8007DC06 earlier (row 63 vs 66), and schedules s7=0x13, s2=0xff, fp=1, mtc1 f20 in a different order. Next step: restructure the draw loop as one flat `for (item=0; item<20; item++)` with x/y computed from item (x=180+(item%4)*28, y=19+(item/4)*17) and s32 item/icon.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796859649.0351806,
-  "score_before": 890,
-  "score_after": 890,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
  },
  {
   "function": "func_802B33D8",
@@ -128334,15 +128282,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:319b5acbd0f797b0aa57d3c6c3fee88fc4d56ea95ebe21b0bf63fc05d6a089c1"
- },
- {
-  "function": "drawMenuScreen",
-  "text": "Best 490 rev 6e186ce97305f3b7a600. Wins: s32 item/icon, (u32) cast for sltiu. Rest is scheduling + reg swap.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796885744.97412,
-  "score_before": 890,
-  "score_after": 490,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
  },
  {
   "function": "func_80227E00",
@@ -138469,15 +138408,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:1fc4f785bed018b4c0c60ed484099c47cecaa7787ea0c6c7a4a33e7ca28d7a2c"
  },
  {
-  "function": "drawMenuScreen",
-  "text": "Scheduling-only mismatch at score 180 (same instruction multiset, different order). First divergence: target instruction 64 lbu D_8007DC06 placed immediately after addiu $a2,$zero,0xa0; candidate schedules it later. Extensive prior search (100 attempts, 14 agents) never improved past 180. Untried next step: introduce `u8 lang = D_8007DC06;` captured right after the enabled check and index labels[lang], or a separate local for the 0x20b3c8 scale load, to change GCC load scheduling.\ntry_local_repairs(compare=true) with one_shot_scope/call_one_shot_scope (variants 1-3) and explicit narrow_load_subtraction family on revision 7634c6204b7732cab45a\nVariant 1 (do{x=180}->{x=180}) unchanged score 180/same multiset; variant 2 (wrap labels call in do/while) regressed to 660; variant 3 (do{x+=28}->{x+=28}) regressed to 350; narrow_load_subtraction had no applicable repairs. No family moved the D_8007DC06 lbu earlier.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797498114.680741,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
- },
- {
   "function": "func_80272F38",
   "text": "Best f9cc2ce7e67307c298ac = 525, 8 diff rows: $s5 base hoisted to top (target places it in if-body), extra $a0 base at first check, addu operand swap, missing mtc1 $zero,$f21. Failed: no pointer (folds +0x28 into symbol lo, 1861); second pointer (CSE into one reg, 970); zero=0.0f (840/795/700); zero literals (800). Pointer keeps +0x28 as load offset. Twin func_80276424 (matched) has real structs.",
   "by": "opencode-hy4-flash-13",
@@ -139843,15 +139773,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:699c4e9d5da57e96a1e3c9df694f800a8a82e1ce8f00626b673faa984553d7aa"
  },
  {
-  "function": "drawMenuScreen",
-  "text": "Best rev f1d0a023e47b438c06aa score 180 (scheduling-only, 5 reordered rows). Tried and failed: `u8 lang = D_8007DC06` captured before scale (no change); extracting `u8 *label = entry->labels[lang]` (score 620 \u2014 changes target `sllv $v0,$v0,$s3` into `sll $v0,$v0,2` and reorders call args); swapping `scale = 0.0f` before `x = 180` (no change). try_local_repairs one_shot_scope/call_one_shot_scope: 180/240/350/865, none better. Target order at [62-66]: `lui $v0,%hi(D_8007DC06); lbu $v0,%lo; lui $at,0x21; lwc1 $fs0,-0x4c38($at)`; candidate puts lwc1 before lbu. Target uses `sllv $v0,$v0,$s3` with $s3=2 (call arg) for the pointer-array index; do NOT extract a label pointer local. No matched twin (find_similar empty).\n\nScheduling-only mismatch at 180: target `lbu D_8007DC06` at row 63 before `lwc1 $fs0,-0x4c38($at)`; candidate at row 66 after it. Target index uses `sllv $v0,$v0,$s3` with $s3=2 (call arg); a label pointer local changes this to `sll` (620). Next step: try `volatile u8 lang` or `u8 *pLang = &D_8007DC06; u8 lang = *pLang;` to force the load earlier, or inspect compiler_passes sched for why the constant lwc1 hoists. 100+ prior attempts by 14 agents never beat 180.\nlang local, label pointer local, scale/x statement swap, one_shot_scope repairs\nno improvement over 180; label local regressed to 620",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797512819.5742314,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
- },
- {
   "function": "func_801187E0",
   "text": "Verified baseline 2294 (93.1%, 333 vs 337 insns). Strong profile lead: same C scores 1445 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O2 (get_function(section='brief') has that C); try_compiler/suggest tools are unavailable in this CLI, so it cannot be applied here. Main gaps: frame -0x80 target vs -0x88 candidate (candidate saves s5/s6 holding D_80028620/D_80028644 bases; target rematerializes each into $a1 with lui/addiu immediately before each pfn call). Target rematerializes D_00102690 into $s0 and D_00102698 into $s1 with `lui $sN,%hi; addiu $sN,$sN,%lo` (3x/2x); candidate uses `lui $v0; addiu $sN,$v0,%lo`. Target flag-scan loop uses `beql $v0,$zero,0x154` and `lbu $v1,($s2)`/`addiu $s2,$s2,1`; candidate `beqz $v0,0x15c` with $a0. Tried and rejected: replacing pad globals with literal casts `(u8*)0x80028620`/`(u8*)0x80028644` plus removing __base_D_102690 local \u2192 2800 (regressed; emits `lui $a1,0x8002; ori $a1,0x8644`, wrong opcode). Removing `do { PUT(fmt, s-fmt); } while(0)` wrapper \u2192 same 2294 (neutral). try_local_repairs families spill_normalization/stack_padding found nothing applicable. The candidate with no-op wrappers still scores 2294 at revision c7111c47c64ae332c476; original saved best be025aa072f2786102ca.\nliteral pad addresses (2800, rejected); removing do-while wrapper (2294, neutral); spill_normalization/stack_padding repairs (none applicable)\nno improvement over 2294",
   "by": "opencode-hy4-flash-15",
@@ -140572,15 +140493,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2b65fb8ce8042e361373d92eaed103158ecd7354c0fa65fe332964ee1c53eb5e"
- },
- {
-  "function": "drawMenuScreen",
-  "text": "Menu-draw function, 393 target insns. Improved saved best 180 -> 120 this session (first improvement over 100+ prior attempts by 14 agents). Winning change: `u8 lang = *(volatile u8 *)&D_8007DC06;` used as `D_800309F0[...].labels[lang]` inside `if (D_80074C39 < 17)`, pinning the byte load before the hoisted constant float load. Remaining 3 reordered rows only: after the second `jal func_80221CE8` / `swc1 $f20,0x1c($sp)`, target emits `addu $s5,$zero,$zero` (item=0) then `mtc1 $zero,$fs0` (scale=0.0f); candidate emits them in reverse. Source order is already item=0 before scale=0.0f \u2014 pure scheduler priority. Move-on at 9/4. Tried and failed: statement permutations of col=0/x=180/entry=/scale=0.0f (23 candidates, best 120), try_local_repairs call_one_shot_scope (180/985), declaration swap row/item (120 neutral), `item = row` (120 neutral), moving item=0 before the preceding func_801186D0 call (380 worse), `volatile s32 item` (3543 worse), volatile float scale read (785 worse). Do NOT retry these.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797521292.442548,
-  "score_before": 180,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
  },
  {
   "function": "func_802AB484",
@@ -162526,5 +162438,93 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e74ef132727d8d9165f1e62975aa51b3171ae74e0725fb0d96b91e522ad277a6"
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Prior attempt candidate was empty and did not compile. No source or useful diff recovered; historical score is unverified. Next step: reclaim this function later with assembly and a fresh machine draft.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795545289.214043,
+  "score_before": 29796,
+  "score_after": 29796
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "No match this session. Attempts: the saved m2c draft (score unverified) does not compile because D_80074C37/D_80074C38 are undeclared, M2C_UNALIGNED32 is unresolved, and sp40/sp140/sp148 are read before init. A stripped-down compile also failed because D_20B328, D_8002C11C, D_8002D200, D_8002D204 are undeclared in this context. Next step: pull declarations via get_function(section=\"declarations\") for those four symbols, replace M2C_UNALIGNED32 with a real unaligned read, then compile the full draft once to get a measured diff before restructuring the loops.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795877357.6401558,
+  "score_before": 26421,
+  "score_after": 26421
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Saved best ffd030e132b891705b0b, score 1505 (historical stub 23816). Reconstructed all call arguments and loop exits from assembly. The 4-byte MenuColor passed by value reproduces every lwl/lwr/swl/swr; scope one local per text branch and reuse the later text scale local for zero in the draw loop (1897 \u2192 1505). Widening item/icon to u32 (2967) or s32 with unsigned bound (2952) removed masks but strength-reduced the row-start item * 28 and worsened allocation. Tool released at 5/5 compiles. Next step: from saved best, introduce `u8 lang = D_8007DC06;` before `f32 scale = *(f32 *)0x20b3c8` and use `labels[lang]` in the enabled branch. It was queued as variant 3 but never compiled; target reads the language byte before loading scale.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796510503.1651883,
+  "score_before": 1912,
+  "score_after": 1505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Close but stalled at score 890 (best C saved). Only ~2-3 real mismatch clusters remain: (1) D_8007DC06 lbu scheduled before the lwc1 of *(f32*)0x20B3C8 in the first label call; (2) u8 `item` makes GCC emit 4x `andi $v1,$s1,0xff` per inner iteration where ROM uses $s1 directly; (3) some constant loads (y=19 into $s7, 0xff into $s2, mtc1 zero into $f20) are hoisted/scheduled differently.\nTRIED: `u8 item`->`s32 item` + `short icon`->`s32 icon` (kept original block structure) = 2175, much worse: s32 item makes GCC strength-reduce `&D_800309F0[item]` into $s7 and delete the row-start `sll 3/subu/sll 2` recompute; also changes sltiu->slti and swaps $s7/$fp. `u8 item` is needed to block that strength reduction (ROM recomputes entry ptr at each row start, then only increments $s4 by 0x1c inside the inner loop). `s32 item` alone (icon still short) = 2680 in a variant probe. Splitting the scale block into two separate f32 locals inflated the frame from 0x180 to 0x188 with an sdc1 spill (2552).\nNEXT STEP: keep u8 item but eliminate the redundant `andi $v1,$s1,0xff`: try declaring item as `u8` while expressing the row-start pointer as a separate s32 index copied once per row, or try `(u8)` cast placement / `volatile` on item to stop GCC re-truncating after `item++`. Also try reordering so D_8007DC06 is read before `scale` (load D_8007DC06 into a local before computing scale).",
+  "by": "opencode-hy4-flash-2",
+  "created_at": 1796848052.8302374,
+  "score_before": 890,
+  "score_after": 890,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Inherited candidate rechecked at 890, 97.5% match. One full compile rewrite only reached 920; changing `u8 item` to `s32 item` worsened to 2680 due changed loop/index code. Best source should remain the inherited saved candidate. Original handoff idea remains untested: use a separate s32 row-start index/local for table addressing while keeping `u8 item`, or experiment with cast placement/volatile to remove redundant `andi $v1,$s1,0xff`; also try loading D_8007DC06 before computing scale as target loads it earlier. Main persistent mismatch starts at D_8007DC06 load order; remaining differences mainly register allocation and loop arithmetic.\nFull recompile of unchanged source measured 920; changing item from u8 to s32 scored 2680 and altered loop/index code; neither improved on saved 890.\nTarget uses move $s0,$s1 and avoids repeated andi $v1,$s1,0xff; there are also ordering differences around D_8007DC06 and register allocation. Saved best is still 890.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796849086.8712013,
+  "score_before": 890,
+  "score_after": 890,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Stalled at 890; best source is the inherited saved candidate (u8 item, short icon). All type flips measured worse against baseline 890: s32 item+s32 icon \u2192 2680; icon\u2192s32 only \u2192 1385; icon\u2192u8 \u2192 905. Target has NO andi truncations (item/icon live as exact s32 regs in $s1/$s0, `move $s0,$s1`), so the original likely used s32 item+icon but with a loop shape different from all tried spellings (flat single loop instead of nested row/col do-while is the untested candidate). Other remaining 890 diffs: target loads D_8007DC06 earlier (row 63 vs 66), and schedules s7=0x13, s2=0xff, fp=1, mtc1 f20 in a different order. Next step: restructure the draw loop as one flat `for (item=0; item<20; item++)` with x/y computed from item (x=180+(item%4)*28, y=19+(item/4)*17) and s32 item/icon.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796859649.0351806,
+  "score_before": 890,
+  "score_after": 890,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Best 490 rev 6e186ce97305f3b7a600. Wins: s32 item/icon, (u32) cast for sltiu. Rest is scheduling + reg swap.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796885744.97412,
+  "score_before": 890,
+  "score_after": 490,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Scheduling-only mismatch at score 180 (same instruction multiset, different order). First divergence: target instruction 64 lbu D_8007DC06 placed immediately after addiu $a2,$zero,0xa0; candidate schedules it later. Extensive prior search (100 attempts, 14 agents) never improved past 180. Untried next step: introduce `u8 lang = D_8007DC06;` captured right after the enabled check and index labels[lang], or a separate local for the 0x20b3c8 scale load, to change GCC load scheduling.\ntry_local_repairs(compare=true) with one_shot_scope/call_one_shot_scope (variants 1-3) and explicit narrow_load_subtraction family on revision 7634c6204b7732cab45a\nVariant 1 (do{x=180}->{x=180}) unchanged score 180/same multiset; variant 2 (wrap labels call in do/while) regressed to 660; variant 3 (do{x+=28}->{x+=28}) regressed to 350; narrow_load_subtraction had no applicable repairs. No family moved the D_8007DC06 lbu earlier.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797498114.680741,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Best rev f1d0a023e47b438c06aa score 180 (scheduling-only, 5 reordered rows). Tried and failed: `u8 lang = D_8007DC06` captured before scale (no change); extracting `u8 *label = entry->labels[lang]` (score 620 \u2014 changes target `sllv $v0,$v0,$s3` into `sll $v0,$v0,2` and reorders call args); swapping `scale = 0.0f` before `x = 180` (no change). try_local_repairs one_shot_scope/call_one_shot_scope: 180/240/350/865, none better. Target order at [62-66]: `lui $v0,%hi(D_8007DC06); lbu $v0,%lo; lui $at,0x21; lwc1 $fs0,-0x4c38($at)`; candidate puts lwc1 before lbu. Target uses `sllv $v0,$v0,$s3` with $s3=2 (call arg) for the pointer-array index; do NOT extract a label pointer local. No matched twin (find_similar empty).\n\nScheduling-only mismatch at 180: target `lbu D_8007DC06` at row 63 before `lwc1 $fs0,-0x4c38($at)`; candidate at row 66 after it. Target index uses `sllv $v0,$v0,$s3` with $s3=2 (call arg); a label pointer local changes this to `sll` (620). Next step: try `volatile u8 lang` or `u8 *pLang = &D_8007DC06; u8 lang = *pLang;` to force the load earlier, or inspect compiler_passes sched for why the constant lwc1 hoists. 100+ prior attempts by 14 agents never beat 180.\nlang local, label pointer local, scale/x statement swap, one_shot_scope repairs\nno improvement over 180; label local regressed to 620",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797512819.5742314,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
+ },
+ {
+  "function": "drawMenuScreen",
+  "text": "Menu-draw function, 393 target insns. Improved saved best 180 -> 120 this session (first improvement over 100+ prior attempts by 14 agents). Winning change: `u8 lang = *(volatile u8 *)&D_8007DC06;` used as `D_800309F0[...].labels[lang]` inside `if (D_80074C39 < 17)`, pinning the byte load before the hoisted constant float load. Remaining 3 reordered rows only: after the second `jal func_80221CE8` / `swc1 $f20,0x1c($sp)`, target emits `addu $s5,$zero,$zero` (item=0) then `mtc1 $zero,$fs0` (scale=0.0f); candidate emits them in reverse. Source order is already item=0 before scale=0.0f \u2014 pure scheduler priority. Move-on at 9/4. Tried and failed: statement permutations of col=0/x=180/entry=/scale=0.0f (23 candidates, best 120), try_local_repairs call_one_shot_scope (180/985), declaration swap row/item (120 neutral), `item = row` (120 neutral), moving item=0 before the preceding func_801186D0 call (380 worse), `volatile s32 item` (3543 worse), volatile float scale read (785 worse). Do NOT retry these.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797521292.442548,
+  "score_before": 180,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:51c09ab07425213cbc56722b971cbb72bd6a115fe4d8666fc27772461bf26919"
  }
 ]
