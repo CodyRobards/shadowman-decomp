@@ -1,7 +1,7 @@
 f32 func_8011BBC0(f32);
 f32 func_8011BCC0(f32);
 
-f32 powf(f32 x, f32 y) {
+f32 func_8011BA50(f32 x, f32 y) {
     s32 n = (s32)y;
     f32 z;
 
