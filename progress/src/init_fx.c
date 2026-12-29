@@ -44,7 +44,7 @@ static __inline__ void init_lpfilter(LowPass *lp) {
 void init_fx(Fx *fx, SynConfig *cfg, void *heap) {
     u16 i, j, k;
     s32 *param = 0;
-    Delay *d;
+    Delay *line;
 
     init_filter(fx, 0, D_112E18, 5);
     fx->handler = fx_handler;
@@ -68,33 +68,33 @@ void init_fx(Fx *fx, SynConfig *cfg, void *heap) {
         fx->base[k] = 0;
     }
     for (i = 0; i < fx->section_count; i++) {
-        d = &fx->delay[i];
-        d->input = param[j++];
-        d->output = param[j++];
-        d->fbcoef = param[j++];
-        d->ffcoef = param[j++];
-        d->gain = param[j++];
+        line = &fx->delay[i];
+        line->input = param[j++];
+        line->output = param[j++];
+        line->fbcoef = param[j++];
+        line->ffcoef = param[j++];
+        line->gain = param[j++];
         if (param[j]) {
-            d->rsinc = ((((f32) param[j++]) / 1000) * 2.0f) / cfg->outputRate;
-            d->rsgain = (((f32) param[j++]) / 173123.404906676f) * (d->output - d->input);
-            d->rsval = 1.0;
-            d->rsdelta = 0.0;
-            d->rs = alloc_from_heap(0, 0, heap, 1, 0x34);
-            d->rs->state = alloc_from_heap(0, 0, heap, 1, 0x20);
-            d->rs->delta = 0.0;
-            d->rs->first = 1;
+            line->rsinc = ((((f32) param[j++]) / 1000) * 2.0f) / cfg->outputRate;
+            line->rsgain = (((f32) param[j++]) / 173123.404906676f) * (line->output - line->input);
+            line->rsval = 1.0;
+            line->rsdelta = 0.0;
+            line->rs = alloc_from_heap(0, 0, heap, 1, 0x34);
+            line->rs->state = alloc_from_heap(0, 0, heap, 1, 0x20);
+            line->rs->delta = 0.0;
+            line->rs->first = 1;
         } else {
-            d->rs = 0;
+            line->rs = 0;
             j++;
             j++;
         }
         if (param[j]) {
-            d->lp = alloc_from_heap(0, 0, heap, 1, 0x30);
-            d->lp->fstate = alloc_from_heap(0, 0, heap, 1, 8);
-            d->lp->fc = param[j++];
-            init_lpfilter(d->lp);
+            line->lp = alloc_from_heap(0, 0, heap, 1, 0x30);
+            line->lp->fstate = alloc_from_heap(0, 0, heap, 1, 8);
+            line->lp->fc = param[j++];
+            init_lpfilter(line->lp);
         } else {
-            d->lp = 0;
+            line->lp = 0;
             j++;
         }
     }
