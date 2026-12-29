@@ -9,9 +9,9 @@ typedef struct {
     u8 bits[0x100];
 } B;
 
-s32 __osPfsRWInode(A *, u8 *, u8, u8);
+s32 func_802DE974(A *, u8 *, u8, u8);
 
-s32 pfsBuildInodeCache(A *arg0, B *arg1) {
+s32 func_802DD63C(A *arg0, B *arg1) {
     u16 buf[128];
     s32 i;
     s32 r;
@@ -34,7 +34,7 @@ s32 pfsBuildInodeCache(A *arg0, B *arg1) {
         if (bank == 0) {
             start = arg0->f60;
         }
-        r = __osPfsRWInode(arg0, (u8 *)buf, 0, bank);
+        r = func_802DE974(arg0, (u8 *)buf, 0, bank);
         if (r != 0 && r != 3) {
             return r;
         }
