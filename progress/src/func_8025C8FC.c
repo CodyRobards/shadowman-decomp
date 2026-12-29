@@ -6,7 +6,7 @@ extern u8 D_800305F4[];
 extern s32 D_8002D2B4;
 extern s32 gObjectList;
 extern s32 gLevelId;
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 extern s8 gAreaId;
 s32 set_active_model();
 
@@ -37,7 +37,7 @@ void func_8025C8FC(void) {
         }
         break;
     }
-    D_8002D2B4 = D_800755D9;
-    set_active_model(gObjectList, D_800755D9, 1);
+    D_8002D2B4 = gSceneObjectId;
+    set_active_model(gObjectList, gSceneObjectId, 1);
 }
 

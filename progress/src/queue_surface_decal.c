@@ -78,7 +78,7 @@ extern ProjectTexture *loadedObject;
 extern s32 gObjectList, gTraceMode;
 extern ProjectCamera *gView;
 extern ProjectResult gSweepState;
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 
 f32 func_8011B7E0(f32, f32);
 ProjectVertex *alloc_vertices(s32);
@@ -146,7 +146,7 @@ void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 hal
     scratch.end = *point;
     scratch.start = scratch.end;
     scratch.end.y -= distance;
-    if (!set_active_model(gObjectList, D_800755D9, 0)) return;
+    if (!set_active_model(gObjectList, gSceneObjectId, 0)) return;
 
     gTraceMode = traceMode;
     hit = trace_collision(&scratch.start, &scratch.end, 1.0f);

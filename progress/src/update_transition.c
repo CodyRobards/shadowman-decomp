@@ -40,7 +40,7 @@ extern void trace_line_mode1(void *, void *, f32);
 extern void func_802BF468(s32);
 extern s8 D_8001FDF2;
 extern s8 D_8002C1BC;
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 extern u8 D_8007335C;
 extern u8 gFreezeUpdates;
 extern s32 D_8002D2B4;
@@ -213,7 +213,7 @@ void update_transition(Transition *transition)
   {
     D_800753E4 = 0;
     D_80030C74 = 1;
-    D_8002D2B4 = D_800755D9;
+    D_8002D2B4 = gSceneObjectId;
     D_80075510->state = 2;
     func_8026E4CC(data, 0);
     if (D_8007335C != 0)
@@ -231,7 +231,7 @@ void update_transition(Transition *transition)
     D_800753E4 = 0;
     D_80030C74 = 1;
     gInputPressed.value = 0;
-    D_8002D2B4 = D_800755D9;
+    D_8002D2B4 = gSceneObjectId;
     D_80075510->state = 2;
     if (D_8007335C != 0)
     {

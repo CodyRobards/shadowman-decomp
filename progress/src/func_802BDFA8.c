@@ -1,4 +1,4 @@
-extern unsigned char D_800755D9;
+extern unsigned char gSceneObjectId;
 volatile long func_80231D44(f32, f32, f32, s32);
 s32 set_active_model();
 extern void *gCurrentLevel;

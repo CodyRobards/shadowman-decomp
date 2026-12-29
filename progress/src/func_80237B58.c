@@ -21,7 +21,7 @@ typedef struct {
 } Model;
 typedef struct { u8 pad00[0x24]; Vec pos; u8 pad30[4]; Mtx43 m; Model *model; } Instance;
 u8 *allocBuffer(s32);
-void func_8021E3BC(void *);
+void freeBuffer(void *);
 void transform_vec3(Vec *, Vec *, Mtx43 *);
 void func_8023A048(Vec *, Vec *, Mtx43 *);
 
@@ -108,6 +108,6 @@ void func_80237B58(Instance *obj, Spot *spot)
             }
             c++;
         }
-        func_8021E3BC(buf);
+        freeBuffer(buf);
     }
 }

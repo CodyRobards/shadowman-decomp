@@ -28,7 +28,7 @@ extern s32 D_800753E4;
 extern void *D_80075510;
 extern s32 gCameraMotion;
 extern s32 gCamera;
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 extern s32 gCameraOffset;
 extern s32 gExternalMotion;
 extern s32 gMotionImpulse;
@@ -77,7 +77,7 @@ s32 func_802D1990(void) {
     v0 = D_80052778;
     a2 = *(volatile s32 *)&D_800753E4;
     (*(s32 **)((s8 *)&D_8007BF48 + 0)) = v0;
-    a0 = *(s8 *)&D_800755D9;
+    a0 = *(s8 *)&gSceneObjectId;
     (*(s32 *)((s8 *)&D_8007BF48 + 8)) = a0;
     temp_u16 = *(volatile u16 *)&D_8004DF18;
     (*(s32 *)((s8 *)&D_8007BF48 + 0xC)) = (s32)(s16)temp_u16;

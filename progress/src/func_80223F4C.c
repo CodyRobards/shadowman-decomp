@@ -68,7 +68,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
   }
   m = func_8021D4C0();
   if (m == 0) {
-    func_8021E3BC(data);
+    freeBuffer(data);
     return;
   }
   func_8011365C(mf, m);

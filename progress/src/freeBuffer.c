@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 D_8002C250;
 extern s32 D_800569B8;
 
-void func_8021E3BC(s32 arg0) {
+void freeBuffer(s32 arg0) {
     s32 temp_v1;
 
     temp_v1 = D_800569B8;

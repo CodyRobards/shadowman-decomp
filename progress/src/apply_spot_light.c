@@ -24,7 +24,7 @@ typedef struct {
 typedef struct { u8 pad0[8]; Room *rooms; u8 padC[0x14]; s16 numRooms; } Level;
 typedef struct { Shade *shade; s32 color; } SavedShade;
 u8 *allocBuffer(s32);
-void func_8021E3BC(void *);
+void freeBuffer(void *);
 s32 set_active_model(s32, s32, s32);
 extern Level *gCurrentLevel;
 extern Shade *gShadeTable;
@@ -33,7 +33,7 @@ extern Vec gLevelOrigin;
 extern Model *gActiveModel;
 extern SavedShade gSavedShades[];
 extern u32 gSavedShadeCount;
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 
 void apply_spot_light(Spot *spot)
 {
@@ -43,7 +43,7 @@ void apply_spot_light(Spot *spot)
     f32 t, r, dot, slope, scale, inner, inv;
     s32 count;
 
-    if (!set_active_model(gObjectList, D_800755D9, 0)) return;
+    if (!set_active_model(gObjectList, gSceneObjectId, 0)) return;
     buf = allocBuffer(gActiveModel->numVerts);
     if (buf == NULL) return;
     room = gCurrentLevel->rooms;
@@ -137,5 +137,5 @@ void apply_spot_light(Spot *spot)
     next:
         room++;
     }
-    func_8021E3BC(buf);
+    freeBuffer(buf);
 }

@@ -43,14 +43,20 @@ s32 camera_path_clear(void);
 f32 trace_horiz_clearance(void *);
 f32 trace_vert_clearance(void *);
 
+/**
+ * Keeps the camera motion in step with its surroundings: horizontal and vertical clearance probes
+ * restart blocked pan motions, an active contact slot spawns its effects and restarts the motion, and
+ * a held input button sweeps forward to start an exit motion when both the camera path and the
+ * contacts are clear.
+ */
 void update_camera_clearance(void)
 {
     s32 horiz, vert, i;
     s16 state;
-    u8 *actor;
+    u8 *camActor;
     u8 *inputFlags, *loopFlags, *exitFlags;
-    u8 *entryTable;
-    u8 *initialActor;
+    u8 *contactTable;
+    u8 *camBase;
     C7ABC_State *earlyAnim, *loopAnim, *exitAnim;
     u8 *entry;
     C7ABC_Vec input, output;
@@ -65,9 +71,9 @@ void update_camera_clearance(void)
         horiz = 0;
     if (*(s32 *)(inputFlags + 0x18) != 0)
         vert = 0;
-    initialActor = gCameraPos - 0x24;
-    if (*(f32 *)(initialActor + 0x10) < 0.0f && D_800755F8 != 0)
-        start_motion(initialActor, &gCameraMotion, 0x2B, 0xA, 0x32, 2);
+    camBase = gCameraPos - 0x24;
+    if (*(f32 *)(camBase + 0x10) < 0.0f && D_800755F8 != 0)
+        start_motion(camBase, &gCameraMotion, 0x2B, 0xA, 0x32, 2);
 
     if (gCameraMotion.duration >= 0x10) {
         if (horiz == 0 && vert == 0) {
@@ -93,12 +99,12 @@ void update_camera_clearance(void)
             }
         }
         sweep_camera_floor();
-        entryTable = gContacts;
-        if (*(s16 *)(entryTable + 0x11E) != 0) {
+        contactTable = gContacts;
+        if (*(s16 *)(contactTable + 0x11E) != 0) {
             i = 0;
             loopFlags = gMotionAccum;
             loopAnim = &gCameraMotion;
-            entry = entryTable + 0x108;
+            entry = contactTable + 0x108;
             pitch = 30.0f;
             blend = 15.0f;
             loop_goto_1:
@@ -149,23 +155,23 @@ void update_camera_clearance(void)
             output.x = y * matrix[0][1] + z * matrix[0][2];
             output.y = y * matrix[1][1] + z * matrix[1][2];
             output.z = y * matrix[2][1] + z * matrix[2][2];
-            actor = (u8 *)matrix - 0x34;
+            camActor = (u8 *)matrix - 0x34;
             gTraceMode = 3;
-            output.x += *(f32 *)(actor + 0x24);
-            output.y += *(f32 *)(actor + 0x28);
-            output.z += *(f32 *)(actor + 0x2C);
+            output.x += *(f32 *)(camActor + 0x24);
+            output.y += *(f32 *)(camActor + 0x28);
+            output.z += *(f32 *)(camActor + 0x2C);
             trace_sweep((u8 *)matrix - 0x10, &output, 1.0f);
             if (gTraceResult == 0) {
                 if (camera_path_clear() && contacts_clear())
-                    start_motion(actor, exitAnim, 0x21, 0xA, 0x1E, 2);
+                    start_motion(camActor, exitAnim, 0x21, 0xA, 0x1E, 2);
             } else if (camera_path_clear() && contacts_clear()) {
                 exitFlags = gActorSlots;
                 if (*(s32 *)(exitFlags + 8) != 0)
-                    start_motion(actor, exitAnim, 0x4C, 0xA, 0x1E, 2);
+                    start_motion(camActor, exitAnim, 0x4C, 0xA, 0x1E, 2);
                 else if (*(s32 *)(exitFlags + 0x18) != 0)
-                    start_motion(actor, exitAnim, 0x4B, 0xA, 0x1E, 2);
+                    start_motion(camActor, exitAnim, 0x4B, 0xA, 0x1E, 2);
                 else
-                    start_motion(actor, exitAnim, 0x1B, 0xA, 0x1E, 2);
+                    start_motion(camActor, exitAnim, 0x1B, 0xA, 0x1E, 2);
             }
         }
     }

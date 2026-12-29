@@ -33,7 +33,7 @@ extern u8 D_80059640;
 extern s32 gIconIds;
 extern Root8A *D_80059648;
 extern void *D_80059668;
-extern u8 D_800755D9;
+extern u8 gSceneObjectId;
 extern DB68 D_8007DB68;
 extern u8 gSaveMenuState[];
 
@@ -65,7 +65,7 @@ void func_80228A8C(void) {
         D_80052778 = D_80059668;
     }
     func_80229470(D_80059648->mid);
-    D_80059640 = D_800755D9;
+    D_80059640 = gSceneObjectId;
     gIconIds = func_802304E0(asset_length(D_8004AE08, 4));
     func_8022EFF4(D_8004AE08, 4, gIconIds);
     if (flag_is_set(0xA3) != 0) {

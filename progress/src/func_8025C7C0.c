@@ -20,7 +20,7 @@ extern s32 D_8006973C;
 extern s32 gEntityPool;
 extern s32 D_80074BF0;
 extern s32 D_80074F70;
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 extern s8 D_8007DB7D;
 extern u8 gGameMode;
 
@@ -33,7 +33,7 @@ void func_8025C7C0(void) {
         func_80107D8C(0, -1, 1, 0x7F);
     }
     D_800305B0 = 0;
-    set_active_model(gObjectList, D_800755D9, 1);
+    set_active_model(gObjectList, gSceneObjectId, 1);
     temp_v1 = *(s32 *)((char *)gCurrentLevel + 0x10);
     if (temp_v1 != 0) {
         gEntityPool = temp_v1;

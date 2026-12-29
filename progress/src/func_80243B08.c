@@ -13,7 +13,7 @@ extern s32 D_8002D2B4;
 extern u8 D_800751C8[];
 extern s32 D_8002D488;
 extern s32 gFrameTicks;
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 extern s32 D_80075B20;
 extern s32 D_8002D48C;
 s32 func_8022B588(s32);
@@ -64,7 +64,7 @@ s32 func_80243B08(A43B08 *arg0) {
             {
                 s32 next;
                 do {
-                    next = D_800755D9;
+                    next = gSceneObjectId;
                     arg0->state = 3;
                 } while (0);
                 D_8002D2B4 = next;

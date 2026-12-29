@@ -33,7 +33,7 @@ extern LCam *gView;
 void func_8011365C(f32 (*)[4], void *);
 void *func_8021D4C0(void);
 void *func_8021E344(s32);
-void func_8021E3BC(void *);
+void freeBuffer(void *);
 s32 func_802228F0(f32 *, f32 (*)[4]);
 void func_80225910(s32);
 void func_802259B0(s32);
@@ -85,7 +85,7 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
     }
     mtx = func_8021D4C0();
     if (mtx == NULL) {
-        func_8021E3BC(dl);
+        freeBuffer(dl);
         return;
     }
     if (offset != NULL) {

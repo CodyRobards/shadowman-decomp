@@ -114,7 +114,7 @@ extern s32 gObjectList;
 extern Cam *gActiveModel;
 extern Actor *gBody;
 extern s32 gUpdateFlags;
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 extern Link *D_8007AF84;
 extern f32 D_8007AFA8;
 extern Obj *D_8007AFAC;
@@ -206,7 +206,7 @@ void func_80276424(Obj *arg0) {
                         gStepHeight = *(f32 *)0x2142A8;
                     }
                     gActor->m48 &= ~0x100000;
-                    if (a->m71 == D_800755D9 || (a->m78 |= 8) != 0
+                    if (a->m71 == gSceneObjectId || (a->m78 |= 8) != 0
                         || (gActor->m48 |= 0x100000, func_80276148() == 9)) {
                         fn();
                     }

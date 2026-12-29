@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800755D9;
+extern u8 gSceneObjectId;
 extern s32 D_8007C298;
 
 void *func_802D42B0(void *arg0) {
     D_8007C298 = M2C_FIELD(arg0, s32 *, 4);
-    D_800755D9 = M2C_FIELD(arg0, u8 *, 7);
+    gSceneObjectId = M2C_FIELD(arg0, u8 *, 7);
     return arg0 + 8;
 }
 

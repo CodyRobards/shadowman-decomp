@@ -5,7 +5,7 @@ extern s32 *gTeamListHeads;
 extern s32 D_8005EA0C;
 extern s32 gObjectList;
 extern s32 D_80074CF8[];
-extern s8 D_800755D9;
+extern s8 gSceneObjectId;
 void func_8023934C(s32);
 void func_80239774(s32);
 void func_80260F00(void);
@@ -31,7 +31,7 @@ void func_802610F4(s32 arg0) {
             }
         }
         if (set_active_model(gObjectList, prev, 0) == 0) {
-            set_active_model(gObjectList, D_800755D9, 0);
+            set_active_model(gObjectList, gSceneObjectId, 0);
         }
     }
 }
