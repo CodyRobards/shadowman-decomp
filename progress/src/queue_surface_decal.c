@@ -115,7 +115,7 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
 
 void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeight, s32 traceMode)
 {
-    ProjectTexture *p8002C1B0;
+    ProjectTexture *texture;
     ProjectScratch scratch;
     ProjectResult *result;
     ProjectNormal *normal;
@@ -193,29 +193,29 @@ void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 hal
 
     {
         s32 texCoord;
-        p8002C1B0 = loadedObject;
+        texture = loadedObject;
         vertices[0].flag = 0;
         vertices[0].t = 0;
         vertices[0].s = 0;
         vertices[0].rgba = -0x80;
         vertices[1].flag = 0;
-        texCoord = p8002C1B0->width;
+        texCoord = texture->width;
         vertices[1].t = 0;
         vertices[1].rgba = -0x80;
         vertices[2].flag = 0;
         vertices[1].s = texCoord << 6;
-        vertices[2].s = p8002C1B0->width << 6;
-        texCoord = p8002C1B0->height;
+        vertices[2].s = texture->width << 6;
+        texCoord = texture->height;
         vertices[2].rgba = -0x80;
         vertices[3].flag = 0;
         vertices[3].s = 0;
         vertices[2].t = texCoord << 6;
-        texCoord = p8002C1B0->height;
+        texCoord = texture->height;
         vertices[3].rgba = -0x80;
         vertices[3].t = texCoord << 6;
     }
-    if (p8002C1B0) {
-        queue_primitive(vertices, 0, 0, 4, 0, p8002C1B0);
+    if (texture) {
+        queue_primitive(vertices, 0, 0, 4, 0, texture);
     }
 }
 
