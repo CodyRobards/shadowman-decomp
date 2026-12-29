@@ -3,7 +3,7 @@ void *memBlockAllocZeroed(s32, s32, s32);
 void memBlockFree(void *);
 void *func_80104C50(s32, s16);
 void func_80104DE0(void *);
-void func_80104EC4(void *, s32, s32, void *);
+void read_stream_bytes(void *, s32, s32, void *);
 u16 func_8023648C(void *);
 s32 func_802364D0(void *);
 extern u16 D_8002D440;
@@ -69,19 +69,19 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
     model->parts = (Part_8023CA64 *)p;
     model->ids = func_80103878(model->numIds * sizeof(u16), 2, 0);
     model->tris = func_80103878(D_8002D440 * sizeof(Tri_8023CA64), 2, 0);
-    func_80104EC4(model->words, 4, model->numVerts, file);
-    func_80104EC4(model->verts, 0xC, model->numVerts, file);
+    read_stream_bytes(model->words, 4, model->numVerts, file);
+    read_stream_bytes(model->verts, 0xC, model->numVerts, file);
     part = model->parts;
     for (i = 0; i < model->numParts; i++, part++) {
         part->unk0 = func_802364D0(file);
         part->unk4 = func_8023648C(file);
         part->unk6 = func_8023648C(file);
         part->unk8 = func_8023648C(file);
-        func_80104EC4(part->unkC, 4, 0xC, file);
+        read_stream_bytes(part->unkC, 4, 0xC, file);
     }
-    func_80104EC4(model->ids, 2, model->numIds, file);
+    read_stream_bytes(model->ids, 2, model->numIds, file);
     tmp = func_80103878(D_8002D440 * sizeof(Tri_8023CA64), 2, 0);
-    func_80104EC4(tmp, 6, D_8002D440, file);
+    read_stream_bytes(tmp, 6, D_8002D440, file);
     for (i = 0; i < D_8002D440; i++) {
         model->tris[i] = tmp[model->ids[i]];
     }

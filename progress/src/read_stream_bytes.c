@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104EC4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 read_stream_bytes(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u32 temp_lo;
     u32 var_s0;
 

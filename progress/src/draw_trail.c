@@ -35,6 +35,12 @@ static inline void setRest(TrailVtx *v, u32 color)
     v->color = color;
 }
 
+/**
+ * Builds and submits one frame of ribbon geometry for a trail emitter: it walks the ring buffer of
+ * saved positions for each of the trail's ten arms and writes a quad strip of vertices whose width
+ * tapers along the trail, then hands those vertices to the textured-strip display list builder.
+ * Returns early when the trail is unset, too short, or has no life left.
+ */
 void draw_trail(TrailObj *obj)
 {
     Trail *trail;

@@ -51,7 +51,7 @@ void func_80104458();
 s32 func_80104C50();
 void func_80104DE0();
 s32 func_80104EB0();
-void func_80104EC4();
+void read_stream_bytes();
 void compute_shape_bounds();
 void func_80232DD0();
 void func_80232E84();
@@ -213,7 +213,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
             obj->parts->p4 = memBlockAllocZeroed(obj->parts->n1, 2, 0);
             ptr = memBlockAllocZeroed((6 * obj->m32) * obj->parts->count, 2, 0);
         }
-        func_80104EC4(obj->parts->p4, 1, obj->parts->n1, r);
+        read_stream_bytes(obj->parts->p4, 1, obj->parts->n1, r);
         for (i = 0; i < obj->parts->count; i++) {
             obj->parts[i].flags = func_8023646C(r);
         }

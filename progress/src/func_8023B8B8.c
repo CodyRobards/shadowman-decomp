@@ -8,7 +8,7 @@ extern void func_80104458(void *, s16);
 extern s32 func_80104C50(void *, s16);
 extern s32 func_80104DE0(s32);
 extern s32 func_80104EB0(s32);
-extern void func_80104EC4(void *, s32, s32, s32);
+extern void read_stream_bytes(void *, s32, s32, s32);
 extern s32 func_801052C0(void *, s16, s32);
 extern void *memBlockAllocZeroed(s32, s32, s32);
 extern void *func_80103878(s32, s32, s32);
@@ -274,8 +274,8 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     packed = func_8023646C(stream);
     I32(model, 0x3C) = (((I32(model, 0x3C) & (~0x80)) | (packed & 0x80)) & (~0x7F)) | (packed & 0x7F);
     func_8023646C(stream);
-    func_80104EC4(start, (format + n1) + n2u, 1, stream);
-    func_80104EC4(PTR(model, 0x4C), (u16) n3, 1, stream);
+    read_stream_bytes(start, (format + n1) + n2u, 1, stream);
+    read_stream_bytes(PTR(model, 0x4C), (u16) n3, 1, stream);
     func_80104DE0(stream);
   }
   *modelOut = model;
@@ -341,8 +341,8 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     PTR(skin, 0xC) = aux;
     PTR(skin, 0x10) = func_802304E0(U16(skin, 4) * 2);
     PTR(skin, 0x14) = func_802304E0(cnt * 6);
-    func_80104EC4(PTR(skin, 0x18), 4, U16(skin, 0), stream);
-    func_80104EC4(PTR(skin, 8), 12, U16(skin, 0), stream);
+    read_stream_bytes(PTR(skin, 0x18), 4, U16(skin, 0), stream);
+    read_stream_bytes(PTR(skin, 8), 12, U16(skin, 0), stream);
     records = PTR(skin, 0xC);
     if (U16(skin, 2) != 0)
     {
@@ -352,13 +352,13 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         records->unk04 = func_8023648C(stream);
         records->unk06 = func_8023648C(stream);
         records->unk08 = func_8023648C(stream);
-        func_80104EC4(records->payload, 4, 12, stream);
+        read_stream_bytes(records->payload, 4, 12, stream);
         i++, records++;
       } while (i < U16(skin, 2));
     }
-    func_80104EC4(PTR(skin, 0x10), 2, U16(skin, 4), stream);
+    read_stream_bytes(PTR(skin, 0x10), 2, U16(skin, 4), stream);
     triples = func_802304E0(cnt * 6);
-    func_80104EC4(triples, 6, cnt, stream);
+    read_stream_bytes(triples, 6, cnt, stream);
     for (i = 0; i < ((u32) cnt); i++)
     {
       ((ModelIndexTriple *) PTR(skin, 0x14))[i] = triples[((u16 *) PTR(skin, 0x10))[i]];

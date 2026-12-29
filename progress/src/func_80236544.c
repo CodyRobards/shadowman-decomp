@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80104EC4(f32 *, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK read_stream_bytes(f32 *, M2C_UNK, M2C_UNK, s32); /* extern */
 
 f32 func_80236544(s32 arg0) {
     f32 sp10;
 
-    func_80104EC4(&sp10, 4, 1, arg0);
+    read_stream_bytes(&sp10, 4, 1, arg0);
     return sp10;
 }
 

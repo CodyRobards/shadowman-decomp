@@ -16,7 +16,7 @@ extern Hdr_925D8 D_80036920;
 extern Ent_925D8 *gNodes;
 extern u8 D_002157EC[];
 s32 func_80104C50(s32 *, s32);
-u32 func_80104EC4(void *, s32, u32, s32);
+u32 read_stream_bytes(void *, s32, u32, s32);
 s32 func_8011C020(void *, void *, s32);
 s32 func_80104DE0(s32);
 s32 memBlockAllocZeroed(s32, s32, s32);
@@ -36,7 +36,7 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
     return 0;
   }
   {
-    j = func_80104EC4(&D_80036920, 0x14, 1, file);
+    j = read_stream_bytes(&D_80036920, 0x14, 1, file);
     if (((j != 1) || (func_8011C020(&D_80036920, D_002157EC, 4) != 0)) || (D_80036920.version != 1))
     {
       func_80104DE0(file);
@@ -44,7 +44,7 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
     }
     D_80036920.unk10 = D_80036920.count;
     gNodes = (Ent_925D8 *) memBlockAllocZeroed(D_80036920.count * 0x34, 2, 0);
-    if (func_80104EC4(gNodes, 0x34, D_80036920.count, file) != D_80036920.count)
+    if (read_stream_bytes(gNodes, 0x34, D_80036920.count, file) != D_80036920.count)
     {
       do
       {

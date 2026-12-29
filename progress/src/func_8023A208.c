@@ -75,7 +75,7 @@ extern TextureA208 *gLoadedObject;
 PackageA208 *memBlockAllocZeroed(s32, s32, s32);
 void func_80104DE0(s32);
 s32 func_80104EA4(s32);
-void func_80104EC4(void *, s32, s32, s32);
+void read_stream_bytes(void *, s32, s32, s32);
 s32 func_8023646C(s32);
 s32 func_8023648C(s32);
 void func_802364D0(s32);
@@ -135,10 +135,10 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     pkg->unk3C.word = (((pkg->unk3C.word & ~0x80) | (x & 0x80)) & ~0x7F) | (x & 0x7F);
     count = (u8)func_8023646C(handle);
     base = func_80104EA4(handle);
-    func_80104EC4(texels, size1 + size2 + size3, 1, handle);
-    func_80104EC4(pkg->unk4C, size4, 1, handle);
+    read_stream_bytes(texels, size1 + size2 + size3, 1, handle);
+    read_stream_bytes(pkg->unk4C, size4, 1, handle);
     while (count--) {
-        func_80104EC4(&patch, 4, 1, handle);
+        read_stream_bytes(&patch, 4, 1, handle);
 patch.offset -= base; gfx = &((Gfx *)texels)[patch.offset / 8];
         tex = &gLoadedObject[patch.index];
         switch (patch.kind) {
