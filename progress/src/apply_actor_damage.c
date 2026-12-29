@@ -27,6 +27,8 @@ struct Entity {
     Entity *linked;
 };
 
+/* Per-kind weapon data: the kind's health, the damage it takes to stagger it and
+ * how much of an incoming hit it resists. */
 typedef struct {
     u8 unk00[4];
     u16 health;
@@ -48,11 +50,19 @@ void func_80274A3C(Entity *);
 void func_802753F0(void);
 s32 func_802BA1A0(s32);
 
+/**
+ * Applies the hit the actor is currently holding (gActor->effect) to its health.
+ * The damage is scaled by the resistance of the actor's kind and taken off its health;
+ * a surviving actor is knocked into flinch state 0xC (unless its reaction handling
+ * declines), a dead one goes to death state 0xE or, failing that, is cleaned up with
+ * state 0. With no reaction type at all nothing is subtracted - the reaction is simply
+ * started (and a linked partner flagged). gActor->effect is always cleared on the way
+ * out, and an immune actor (flags & 0x10000) is left alone.
+ */
 void apply_actor_damage(void) {
     f32 damage;
-    s16 pct; s32 low;
-    u32 flags;
-    s32 threshold; f32 fthr;
+    s16 healthPct;
+    f32 resistScale;
 
     gActor->flags48 &= ~0x10000;
     if (gActor->effect == 0) {
@@ -66,22 +76,26 @@ void apply_actor_damage(void) {
             func_802753F0();
         }
         if (gActor->reaction == 0) {
+            /* Nothing to subtract: just get the reaction going. */
             if (gActor->linked == NULL || (gActor->linked->effect &= 2) != 0) {
                 start_actor_reaction(-1);
             }
         } else {
-fthr = 100 - gWeaponInfo[gActor->kind].resistance; damage = gActor->effect * fthr * 0.01f; damage *= 0.8f;
+            resistScale = 100 - gWeaponInfo[gActor->kind].resistance;
+            damage = gActor->effect * resistScale * 0.01f;
+            damage *= 0.8f;
             if (gActor->reaction == 0xE && !(gActor->flags & 0x2000)) {
                 damage = gActor->health;
             }
             if (D_8007DB80 == 1) {
+                /* This global makes every hit lethal. */
                 damage = gActor->health;
             }
             gActor->health -= damage;
             gActor->flags48 |= 0x10000;
             if (gActor->flags48 & 0x800) {
-                pct = (s16)gWeaponInfo[gActor->kind].health / 100;
-                if (gActor->health <= pct * 20) {
+                healthPct = (s16)gWeaponInfo[gActor->kind].health / 100;
+                if (gActor->health <= healthPct * 20) {
                     gActor->flags48 &= ~0x800;
                 }
             }
