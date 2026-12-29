@@ -1,7 +1,7 @@
 extern char D_8005EA54[];
 void func_80235470(s32, s32, void *);
 extern s32 D_8002D320;
-extern s32 D_8005EA50;
+extern s32 gPlaneNormalY;
 extern s32 D_8005EA58;
 extern s32 gContactEntries;
 extern s32 gContactEntryCount;

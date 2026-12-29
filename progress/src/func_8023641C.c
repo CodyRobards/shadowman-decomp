@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK for_each_flagged_object(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2363A0;
-extern M2C_UNK D_8005EA50;
+extern M2C_UNK gPlaneNormalY;
 extern s32 D_8005EA58;
 
 s32 func_8023641C(s32 arg0, s32 arg1) {
     D_8005EA58 = arg0;
-    M2C_FIELD(&D_8005EA50, s32 *, 4) = arg1;
+    M2C_FIELD(&gPlaneNormalY, s32 *, 4) = arg1;
     for_each_flagged_object(&D_2363A0);
     return 1;
 }

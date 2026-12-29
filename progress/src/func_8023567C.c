@@ -40,14 +40,14 @@ typedef struct {
     f32 (*matrix)[3];
 } Sweep;
 extern Sweep gCameraSweep;
-extern f32 D_8005EA40, D_8005EA44, D_8005EA48, D_8005EA4C, D_8005EA50;
-extern u16 D_8005EA5C;
+extern f32 D_8005EA40, D_8005EA44, D_8005EA48, D_8005EA4C, gPlaneNormalY;
+extern u16 gSweepProbeFlags;
 extern SweepTransform *D_8005EA60;
 extern f32 D_8005EA64, D_8005EA68, D_8005EA6C;
 extern SweepContact gContactEntries[];
-extern f32 D_80061960, D_80061964, D_80061968, gSweepHitT, D_80061974;
-extern s32 D_8006197C;
-extern s32 D_80061980;
+extern f32 D_80061960, D_80061964, D_80061968, gSweepHitT, gSweepClosestT;
+extern s32 gSweepHitIndex;
+extern s32 gSweepContactId;
 extern u16 D_80061982;
 extern SweepMesh *gActiveModel;
 extern void transformVector(f32, f32, f32, void *, void *);
@@ -64,7 +64,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
     f32 vx = sweep->direction.x, vy = sweep->direction.y, vz = sweep->direction.z;
     f32 x, y, z;
     SweepProbe *probe = sweep->probes;
-    D_80061980 = -1;
+    gSweepContactId = -1;
     sweep->collided = 0;
     D_80061960 = sweep->start.x;
     D_80061964 = sweep->start.y;
@@ -94,8 +94,8 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         z = D_8005EA6C;
         probe = sweep->probes;
         i = 0;
-        D_8006197C = -1;
-        D_80061974 = *(f32 *)0x2023B0;
+        gSweepHitIndex = -1;
+        gSweepClosestT = *(f32 *)0x2023B0;
         if (sweep->count > 0) {
             do {
                 if (probe->active) {
@@ -103,7 +103,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                     f32 oy = probe->offset.y;
                     f32 oz = probe->offset.z;
                     SweepVec start, end;
-                    s32 previous = D_8006197C;
+                    s32 previous = gSweepHitIndex;
                     s16 flags;
                     if (ox != 0.0f || oz != 0.0f) {
                         transformVector(ox, oy, oz, &turned, sweep->matrix);
@@ -111,7 +111,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                         oy = turned.y;
                         oz = turned.z;
                     }
-                    D_8005EA5C = probe->flags;
+                    gSweepProbeFlags = probe->flags;
                     start.x = D_80061960 + ox;
                     start.y = D_80061964 + oy;
                     start.z = D_80061968 + oz;
@@ -122,17 +122,17 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                     flags |= probe->result;
                     probe->result = flags;
                     if (flags) {
-                        s32 index = D_8006197C;
+                        s32 index = gSweepHitIndex;
                         if (index != -1) {
-                            probe->surface = ((u16 *)&D_8006197C)[1];
+                            probe->surface = ((u16 *)&gSweepHitIndex)[1];
                             probe->contacts[pass] = gContactEntries[index];
                         } else {
                             probe->contacts[pass].mesh = 0;
                             probe->contacts[pass].transform = 0;
                             probe->contacts[pass].hit = 0;
                         }
-                        if (D_8005EA5C & 8) {
-                            D_8006197C = previous;
+                        if (gSweepProbeFlags & 8) {
+                            gSweepHitIndex = previous;
                         }
                     } else {
                         probe->contacts[pass].mesh = (SweepMesh *)-1;
@@ -142,14 +142,14 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                 i++;
             } while (i < sweep->count);
         }
-        if (D_8006197C == -1) {
+        if (gSweepHitIndex == -1) {
             break;
         }
         {
-            SweepMesh *mesh = gContactEntries[D_8006197C].mesh;
+            SweepMesh *mesh = gContactEntries[gSweepHitIndex].mesh;
             SweepHit *hit;
-            transform = gContactEntries[D_8006197C].transform;
-            hit = gContactEntries[D_8006197C].hit;
+            transform = gContactEntries[gSweepHitIndex].transform;
+            hit = gContactEntries[gSweepHitIndex].hit;
             gActiveModel = mesh;
             D_8005EA60 = transform;
             if (mesh->flags & 2) {
@@ -183,8 +183,8 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             sweep->contactId = D_80061982;
             x = D_80061960 + fx;
             y = D_80061964 + fy;
-            D_8005EA50 = -gActiveModel->planes[hit->plane][1];
-            sweep->planeNormal = D_8005EA50;
+            gPlaneNormalY = -gActiveModel->planes[hit->plane][1];
+            sweep->planeNormal = gPlaneNormalY;
             z = D_80061968 + fz;
             func_80235F38(hit);
         }

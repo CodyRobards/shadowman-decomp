@@ -44,7 +44,7 @@ extern S_World_2416BC *gActiveModel;
 extern S_Hit_2416BC gSweepState;
 extern s32 gTraceMode;
 
-s32 func_80241070(u8 *arg0, f32 *arg1, f32 arg2);
+s32 sphere_hits_face(u8 *arg0, f32 *arg1, f32 arg2);
 
 void sweep_test_start(s32 arg0, s32 arg1) {
     S_Tri_2416BC *tri;
@@ -61,7 +61,7 @@ void sweep_test_start(s32 arg0, s32 arg1) {
         do {
         do { f = tri->flags & 1; } while (0);
         if (!f || (gTraceMode & 4)) {
-            if (func_80241070((u8 *)tri, &gSweepState.x, gSweepState.radius) != 0) {
+            if (sphere_hits_face((u8 *)tri, &gSweepState.x, gSweepState.radius) != 0) {
                 do { pi = tri->plane;
                      plane = gActiveModel->planes;
                      plane += pi;

@@ -1,7 +1,7 @@
 s32 func_80241114();
 s32 sphere_hits_tri();
 
-s32 func_80241070(u8 *arg0, f32 *arg1, f32 arg2) {
+s32 sphere_hits_face(u8 *arg0, f32 *arg1, f32 arg2) {
     f32 d[3];
     f32 e[2];
     f32 t;

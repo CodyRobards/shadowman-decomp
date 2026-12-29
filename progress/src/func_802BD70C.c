@@ -30,7 +30,7 @@ extern void D_247600(Actor *, s32);
 extern Sphere gContacts[];
 extern ColliderSet gCameraSweep;
 extern Vec3f gLevelOrigin;
-extern f32 D_8005EA50;
+extern f32 gPlaneNormalY;
 extern Candidate gContactEntries[];
 extern s32 gContactEntryCount;
 extern Model *gActiveModel;
@@ -100,11 +100,11 @@ void func_802BD70C(s32 arg0, s32 arg1) {
             plane = &gActiveModel->planes[gContactEntries[n].face->plane];
             if (!(flags[i] & 1)) {
                 if (obj->actor != NULL) {
-                    D_8005EA50 = -plane->y * obj->rot[4];
+                    gPlaneNormalY = -plane->y * obj->rot[4];
                 } else {
-                    D_8005EA50 = -plane->y;
+                    gPlaneNormalY = -plane->y;
                 }
-                if ((flags[i] & 4) && 0.7f < D_8005EA50) {
+                if ((flags[i] & 4) && 0.7f < gPlaneNormalY) {
                     continue;
                 }
             }
