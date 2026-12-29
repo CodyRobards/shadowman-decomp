@@ -11,7 +11,7 @@ typedef struct { s32 m0; s32 ticks; } Clock;
 s32 playSound(s32, Vec3f *, s32);
 f32 func_802369D8(void *, void *);
 f32 func_8023B800(void *, void *);
-s32 func_802546D0(Obj *, f32);
+s32 flagged_actor_within_dist(Obj *, f32);
 s32 func_80254770(Obj *, f32);
 s32 func_8025A390(s32);
 void retire_actor(Actor *);
@@ -72,14 +72,14 @@ void func_802548FC(Actor *arg0) {
         if (door->state == 1 || door->state == 3 || door->state == 4) {
             if (door->flags & 0x10) {
                 if (door->state == 1) {
-                    func_802546D0(obj, 40000.0f);
+                    flagged_actor_within_dist(obj, 40000.0f);
                     near = 0;
                 } else {
                     func_80254770(obj, 40000.0f);
                     near = 0;
                 }
             } else {
-                near = func_802546D0(obj, 40000.0f);
+                near = flagged_actor_within_dist(obj, 40000.0f);
             }
         }
     }

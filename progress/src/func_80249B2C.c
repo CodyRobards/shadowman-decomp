@@ -26,7 +26,7 @@ extern s32 gCameraPos;
 f32 func_802369D8(V3 *, V3 *);
 f32 yaw_between_points(void *, void *);
 s32 playSound(s16, s32, s32);
-s32 func_80254840(void *, f32);
+s32 send_nearby_actors_to_node(void *, f32);
 f32 fabsf(f32);
 
 #define K_202DB4 (*(f32 *)0x202DB4)
@@ -164,7 +164,7 @@ case4:
 
 sw_end:
     if (s0->state != 0) {
-        return func_80254840(s1, 40000.0f);
+        return send_nearby_actors_to_node(s1, 40000.0f);
     }
 done:
     ;

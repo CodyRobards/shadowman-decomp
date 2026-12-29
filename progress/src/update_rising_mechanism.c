@@ -1,7 +1,14 @@
 typedef struct { f32 x, y, z; } Vec;
+/* spawn/info record read through obj->info: x,y,z placement and h = height */
 typedef struct { u8 p0[0xC]; s16 x, y, z; u16 h; } Info;
 typedef struct { u8 p0[8]; s32 count; } Anim;
+/* child animation: frame counter, playback mode, anim table */
 typedef struct { s32 frame; u8 p4[8]; s32 mode; Anim *anim; } Child;
+/*
+ * Per-object machine state: pos = fixed world position (spawn point transformed
+ * through obj->unk34 plus vel), a = top anchor (home.y + h/2 * RO), b = rest
+ * anchor (home.y), down/up = travel factors applied to home.y each frame.
+ */
 typedef struct { s32 state; Vec pos; Vec a; Vec b; s32 down; s32 up; } State;
 typedef struct {
     u8 p0[0x24];
@@ -15,21 +22,34 @@ typedef struct {
     u8 p70[0xA];
     s16 unk7A;
 } Obj;
+/* per-update argument: obj at +8, type id at +0x14 (0xF1 gets sounds/wider alert) */
 typedef struct { u8 p0[8]; Obj *obj; u8 pC[8]; s16 unk14; } Arg;
 
 void transformVector(f32, f32, f32, Vec *, void *);
 f32 func_802369D8(void *, Vec *);
-void func_80254840(Obj *, f32);
-u8 func_802546D0(Obj *, f32);
+void send_nearby_actors_to_node(Obj *, f32);
+u8 flagged_actor_within_dist(Obj *, f32);
 void func_8025A340(Arg *);
 void func_8026E4CC(Obj *, s32);
 void playSound(s32, Vec *, s32);
 extern char gCameraPos[];
 extern f32 gFrameDelta;
 
+/* f32 constant stored in ROM (travel rates and camera range thresholds) */
 #define RO(addr) (*(f32 *)(addr))
 
-void func_80250834(Arg *arg0)
+/*
+ * Raise/lower mechanism driven by camera proximity. State 0 seeds pos and the
+ * anchor pair from the spawn info and velocity; 1-2 run the intro animation
+ * (unk7A == 1 fires func_8026E4CC, frame 0 sets mode 2); 3 waits until the
+ * camera is within RO(0x203210) of pos and plays sound 0x180 (type 0xF1 only);
+ * 4 raises home.y to a.y; 5 waits for the camera to back off past RO(0x203214);
+ * 6 lowers home.y to b.y, playing sound 0x17F on touchdown and returning to 3,
+ * but resuming the rise if the camera or a flagged teammate comes close.
+ * While moving (states 4-6) and in any state outside 1-3, teammates within
+ * 40000 (90000 for type 0xF1 while moving) are sent to the object's node.
+ */
+void update_rising_mechanism(Arg *arg0)
 {
     Obj *obj = arg0->obj;
     State *s = obj->state;
@@ -38,9 +58,9 @@ void func_80250834(Arg *arg0)
 
     if (s->state >= 4 && s->state <= 6) {
         if (arg0->unk14 == 0xF1) {
-            func_80254840(obj, 90000.0f);
+            send_nearby_actors_to_node(obj, 90000.0f);
         } else {
-            func_80254840(obj, 40000.0f);
+            send_nearby_actors_to_node(obj, 40000.0f);
         }
     }
     switch (s->state) {
@@ -96,7 +116,7 @@ void func_80250834(Arg *arg0)
         }
         break;
     case 6:
-        if (RO(0x203218) < func_802369D8(gCameraPos, &s->pos) && !func_802546D0(obj, 90000.0f)) {
+        if (RO(0x203218) < func_802369D8(gCameraPos, &s->pos) && !flagged_actor_within_dist(obj, 90000.0f)) {
             obj->home.y -= s->up * gFrameDelta;
             if (obj->home.y <= s->b.y) {
                 if (arg0->unk14 == 0xF1) {
@@ -111,6 +131,6 @@ void func_80250834(Arg *arg0)
         break;
     }
     if (s->state < 1 || s->state > 3) {
-        func_80254840(obj, 40000.0f);
+        send_nearby_actors_to_node(obj, 40000.0f);
     }
 }

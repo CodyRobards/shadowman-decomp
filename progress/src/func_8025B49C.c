@@ -1,7 +1,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void playSound(s32, void *, s32);
 void transformVector(f32, f32, f32, f32 *, void *);
-void func_80254840(void *, f32);
+void send_nearby_actors_to_node(void *, f32);
 void func_8026E4CC(void *, s32);
 extern s32 gFrameTicks;
 void func_8025B49C(void *arg0) {
@@ -14,7 +14,7 @@ void func_8025B49C(void *arg0) {
 
     temp_s0 = M2C_FIELD(arg0, void **, 8);
     temp_s1 = M2C_FIELD(temp_s0, void **, 0x6C);
-    if (M2C_FIELD(temp_s1, s32 *, 0) != 1) func_80254840(temp_s0, 40000.0f);
+    if (M2C_FIELD(temp_s1, s32 *, 0) != 1) send_nearby_actors_to_node(temp_s0, 40000.0f);
     temp_v1 = M2C_FIELD(temp_s1, s32 *, 0);
     switch ((u32)temp_v1) {
     case 0:

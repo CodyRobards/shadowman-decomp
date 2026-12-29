@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x12]; u16 unk12; } Info8024FB70;
 typedef struct { s32 state; u8 pad4[0x18]; s32 timer; s32 limit; } St8024FB70;
 typedef struct { u8 pad0[0x24]; Vec8024FB70 pos; u8 pad30[4]; u8 mtx[0x30]; Info8024FB70 *info; u8 pad68[4]; St8024FB70 *st; } Obj8024FB70;
 typedef struct { u8 pad0[8]; Obj8024FB70 *obj; } Arg8024FB70;
-s32 func_80254840(void *, f32);
+s32 send_nearby_actors_to_node(void *, f32);
 s32 flag_is_set(s32);
 f32 func_802369D8(void *, void *);
 s32 playSound(s16, s32, s32);
@@ -17,7 +17,7 @@ void func_8024FB70(Arg8024FB70 *arg0) {
     s32 step;
 
     if (st->state != 1 && st->state != 3) {
-        func_80254840(obj, 40000.0f);
+        send_nearby_actors_to_node(obj, 40000.0f);
     }
     switch ((u32)st->state) {
     case 0:

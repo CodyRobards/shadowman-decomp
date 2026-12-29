@@ -1,6 +1,6 @@
 s32 playSound(s32, void *, s32);
 f32 func_802369D8(void *, void *);
-void func_80254840(void *, f32);
+void send_nearby_actors_to_node(void *, f32);
 extern s32 D_80052770[];
 extern s32 gLevelId;
 extern s32 gCameraPos;
@@ -93,6 +93,6 @@ void func_8024EE04(Arg8024EE04 *arg0)
     break;
   }
   if (rec->state != 0) {
-    func_80254840(obj, 40000.0f);
+    send_nearby_actors_to_node(obj, 40000.0f);
   }
 }

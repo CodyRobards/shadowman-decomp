@@ -71,7 +71,7 @@ void buildRotationMatrix(void *, void *);
 ParticleTexture *acquireObject(s32);
 void func_8029B6C4(void *, void *);
 
-void func_8029931C(Particle *p, Particle *parent)
+void update_effect_child_particle(Particle *p, Particle *parent)
 {
   ParticleColor colors[4];
   ParticleVec position;

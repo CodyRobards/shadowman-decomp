@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x24]; Vec pos; u8 pad30[4]; f32 m[3][3]; u8 pad58[0x14
 typedef struct { s32 state; u8 pad4[8]; Vec pos; f32 t; } State;
 typedef struct { u8 pad0[0xC]; Vec off; } Info;
 typedef struct { u8 pad0[8]; Obj *obj; Info *info; } Arg;
-extern void func_80254840(Obj *, f32);
+extern void send_nearby_actors_to_node(Obj *, f32);
 extern f32 func_802369D8(void *, Vec *);
 extern f32 gFrameDelta;
 extern u8 gCameraPos[];
@@ -22,7 +22,7 @@ void func_80251BD4(Arg *a0) {
     Vec out;
 
     if ((u32)(s->state - 1) >= 2) {
-        func_80254840(obj, 40000.0f);
+        send_nearby_actors_to_node(obj, 40000.0f);
     }
     switch (s->state) {
         case 0:
