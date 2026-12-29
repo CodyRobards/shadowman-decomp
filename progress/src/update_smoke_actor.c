@@ -55,7 +55,14 @@ extern void func_802A7E94(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
 
 #define F(addr) (*(f32 *)(addr))
 
-void func_802AA760(SmokeActor *actor) {
+/**
+ * Updates a smoke emitter actor each frame: it ticks the timer down, runs the shared effect update,
+ * applies gravity and damped rotation when the current frame asks for it, and spawns the effect's
+ * particles. Before it has started it lays down a first puff plus three scattered particles while
+ * emission time remains; afterwards it puffs again at random and calls the info's expire callback once
+ * the timer runs out.
+ */
+void update_smoke_actor(SmokeActor *actor) {
     SmokeVec position;
     SmokeVec velocity;
     SmokeVec *origin;
@@ -63,13 +70,13 @@ void func_802AA760(SmokeActor *actor) {
     SmokeClock *clock = &gEffectState;
     SmokeInfo *info = actor->info;
     f32 scale;
-    f32 spread_1;
-    f32 spread_2;
+    f32 puffDelay;
+    f32 scatterRadius;
 f32 __repair_phase_spread;
     f32 randomA;
 f32 __repair_phase_randomA;
     f32 randomB;
-    f32 early;
+    f32 sizeRand;
     s32 random;
     u32 i;
 
@@ -93,27 +100,27 @@ f32 __repair_phase_randomA;
             origin = &actor->position;
             do { do { do { do { position = actor->position; } while (0); } while (0); } while (0); } while (0);
             position.y += F(0x216480);
-            spread_1 = F(0x216480);
+            puffDelay = F(0x216480);
             velocity.x = velocity.z = 0.0f;
             velocity.y = randomScaled(F(0x216484)) + F(0x216488);
-            early = F(0x21648C);
+            sizeRand = F(0x21648C);
             actor->started = 1;
-            actor->delay = spread_1;
-            actor->timer = spread_1;
-            spawn_effect(0x2D, &position, &velocity, randomScaled(early) + F(0x216490), F(0x216494), 1);
+            actor->delay = puffDelay;
+            actor->timer = puffDelay;
+            spawn_effect(0x2D, &position, &velocity, randomScaled(sizeRand) + F(0x216490), F(0x216494), 1);
             func_802A7E94(origin, &D_80036B1C, 150.0f, 0x14, 1, 0x13, 0);
             func_802A6508(actor, 0x41);
         }
         i = 0;
         if (actor->emissionTime > 0.0f) {
-            spread_2 = F(0x216498);
+            scatterRadius = F(0x216498);
             point = &position;
             velocity.x = velocity.z = 0.0f;
             do {
                 position = actor->position;
-                position.x += randomOffset(spread_2);
-                position.y += randomOffset(spread_2);
-                position.z += randomOffset(spread_2);
+                position.x += randomOffset(scatterRadius);
+                position.y += randomOffset(scatterRadius);
+                position.z += randomOffset(scatterRadius);
                 velocity.y = randomScaled(F(0x21649C)) + F(0x2164A0);
                 randomA = randomScaled(F(0x2164A4)) + F(0x2164A8);
                 randomB = randomScaled(F(0x2164AC)) + F(0x2164B0);
