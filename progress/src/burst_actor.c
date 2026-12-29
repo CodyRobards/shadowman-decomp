@@ -16,7 +16,7 @@ inline static s32 inline_fn()
   return randomNext();
 }
 
-void func_80247F98(void *arg0)
+void burst_actor(void *arg0)
 {
   f32 sp20[3];
   f32 sp30[3];

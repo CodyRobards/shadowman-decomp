@@ -16,47 +16,55 @@ typedef struct { u8 pad0[0x64]; Model *model; } ModelObj;
 f32 math_cos(f32);
 f32 math_sin(f32);
 
+/**
+ * Animates one frame of a radial ripple over a model: every vertex's texture
+ * coordinates are pushed along a sine wave radiating from the model's centre,
+ * and its colour is painted from the effect's progress t. alpha is the base
+ * opacity and fades with distance from the centre, rotation and phase are
+ * angles in degrees, and the vertices within one unit of the centre are
+ * flashed solid white.
+ */
 void update_model_ripple(ModelObj *obj, u8 alpha, f32 rotation, f32 phase, f32 t)
 {
     Model *model = obj->model;
-    ModelVert *v = model->verts;
-    u32 n = model->count;
+    ModelVert *vert = model->verts;
+    u32 vertCount = model->count;
     ModelPos *pos = model->pos;
     ModelUv *uvs = model->uvs;
     ModelColor *colors = model->colors;
     u32 i;
-    f32 x, z, dist, a, b, s, u, w, ca, cb, k, m, p, q;
-    u32 uv, c;
+    f32 x, z, dist, baseAngle, waveAngle, ampScale, offU, offV, baseSin, waveSin, ampX, ampZ, pushX, pushZ;
+    u32 uvIdx, colorIdx;
 
-    for (i = 0; i < n; v++, i++) {
-        x = pos[v->pos].x;
-        z = pos[v->pos].z;
-        c = v->color;
-        uv = v->uv;
+    for (i = 0; i < vertCount; vert++, i++) {
+        x = pos[vert->pos].x;
+        z = pos[vert->pos].z;
+        colorIdx = vert->color;
+        uvIdx = vert->uv;
         dist = -sqrtf(x * x + z * z);
-        colors[c].r = t * 5.0f + 250.0f;
-        colors[c].g = t * 112.0f + 143.0f;
-        colors[c].b = t * 255.0f;
-        a = (phase + rotation) * 0.017453294f;
-        s = t + 0.8f;
-        ca = math_sin(a) * 0.5f;
-        k = s * (ca * (1.0f - t) + 0.2f) * 0.01f;
-        b = (dist + phase + rotation) * 0.017453294f;
-        p = x * k;
-        u = p + math_sin(b) * 0.5f;
-        m = s * (-math_cos(a) * 0.5f + 0.2f) * 0.01f;
-        q = z * m;
-        cb = math_sin(b) * 0.5f;
-        w = q + cb * (1.0f - t);
-        uvs[uv].u = u * 1024.0f;
-        uvs[uv].v = w * 1024.0f;
+        colors[colorIdx].r = t * 5.0f + 250.0f;
+        colors[colorIdx].g = t * 112.0f + 143.0f;
+        colors[colorIdx].b = t * 255.0f;
+        baseAngle = (phase + rotation) * 0.017453294f;
+        ampScale = t + 0.8f;
+        baseSin = math_sin(baseAngle) * 0.5f;
+        ampX = ampScale * (baseSin * (1.0f - t) + 0.2f) * 0.01f;
+        waveAngle = (dist + phase + rotation) * 0.017453294f;
+        pushX = x * ampX;
+        offU = pushX + math_sin(waveAngle) * 0.5f;
+        ampZ = ampScale * (-math_cos(baseAngle) * 0.5f + 0.2f) * 0.01f;
+        pushZ = z * ampZ;
+        waveSin = math_sin(waveAngle) * 0.5f;
+        offV = pushZ + waveSin * (1.0f - t);
+        uvs[uvIdx].u = offU * 1024.0f;
+        uvs[uvIdx].v = offV * 1024.0f;
         if (dist > -1.0f && dist < 1.0f) {
-            colors[c].a = alpha;
-            colors[c].r = 0xFF;
-            colors[c].g = 0xFF;
-            colors[c].b = 0xFF;
+            colors[colorIdx].a = alpha;
+            colors[colorIdx].r = 0xFF;
+            colors[colorIdx].g = 0xFF;
+            colors[colorIdx].b = 0xFF;
         } else {
-            colors[c].a = (f32) alpha - -dist * (f32) alpha * 0.01f;
+            colors[colorIdx].a = (f32) alpha - -dist * (f32) alpha * 0.01f;
         }
     }
 }

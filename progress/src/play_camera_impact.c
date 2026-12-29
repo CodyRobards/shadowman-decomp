@@ -3,7 +3,7 @@ void playSound(s32, void *, s32);
 void func_8022B090(void);
 void func_8022B588(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_80247F98(s32);
+void burst_actor(s32);
 s32 pick_random_impact_motion();
 void func_80268E6C(s32, s32);
 void init_effect_channel(s32, s32);
@@ -56,7 +56,7 @@ void play_camera_impact(s32 arg0, s32 arg1, s32 arg2)
     case 8:
         start_ambient_effect(8, arg0, arg2, 0, 0x6E);
         start_motion(gCamera, p, 0xB0, 0xA, 0x4B, 2);
-        func_80247F98(D_80075510);
+        burst_actor(D_80075510);
         return;
     case 9:
         playSound(0xC2, gCameraPos, 0);
