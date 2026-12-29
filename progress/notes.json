@@ -63628,15 +63628,6 @@
   "score_after": 13862
  },
  {
-  "function": "update_camera_aim",
-  "text": "Stalled, no match. Target is 264 insns with a 0x70 frame; the machine draft (m2c) fails to compile (undeclared D_8002D390 / D_80044EC6 in the sn wrapper). My one attempt was a truncated stub (20 insns), which scored 25299, worse than the saved best 6586. Saved best is the one to start from. Next step: restore saved_best, redraft with m2c after declaring the extern symbols, and rebuild the full control flow (the sqrt-style FP min/max block at 0x217FA8..0x217FD8 constants and the func_8023xxxx calls) before tuning registers.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795875779.6348994,
-  "score_before": 25299,
-  "score_after": 25299,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
- },
- {
   "function": "update_particle_burst",
   "text": "Not worked on this session. The reduced stub I compiled (switch on D_80036964+0x2018 with two calls) emits 19 of 265 instructions, score 24824; the saved best (11664) is the full machine-draft translation and should stay the base. The m2c draft is not compilable as written: void* arithmetic on D_80036964, sp30..sp60 macros over a u8 sp[152] that does not match the 0x98 target frame, an undeclared temp_v0_6, and an irregular switch with goto. Next step: rebuild case 1's loop as a typed f32 loop over a struct at D_80036964 (row stride 0xC, floats at +0x800/+0x804/+0x808 and +0x1400/+0x1404/+0x1408), set the frame to 0x98 from the target, then compile. Saved best is historical; recheck before relying on it.",
   "by": "claude-haiku-low-6",
@@ -72855,15 +72846,6 @@
   "score_before": 7131,
   "score_after": 7131,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
- },
- {
-  "function": "update_camera_aim",
-  "text": "Not matched. Saved best 6586 is still the baseline; my stub (rev 10c779723a00003c49bd, score 26040, 17 of 264 insns) is worse and should not be used. The m2c draft fails to compile only because D_8002D390 and D_80044EC6 are undeclared in the sn wrapper; declare them as extern (s32 and s16) and it compiles. Findings: 0x70 frame; D_80075568 and D_8006A4FC are struct bases; D_212078 is a 0x6C-stride table indexed by a u8 at +0x40. The stub misses the whole body and the prologue register saves. Next step: restore saved_best, redraft with m2c after the extern fix, then match the prologue (sw $s0..$s5, lui/addiu for D_80075568 into $s0, D_8006A4FC into $s3) before tuning the body.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795960348.695856,
-  "score_before": 10219,
-  "score_after": 10219,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
  },
  {
   "function": "update_particle_burst",
@@ -107209,15 +107191,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
  },
  {
-  "function": "update_camera_aim",
-  "text": "Claim automatically ended at max tries. Saved revision fb6690785cc03eca2cfb (760). Tried: use matched f32 prototypes for rotation calls, f32 sp[12] with corrected slot indices and f32 comparison, byte-scaled first record lookup, single joined angle store; 3084 -> 1190, fixed frame and argument ABI. Volatile-qualified accesses at the joined angle store and call-argument reload restored target swc1/lwc1/jal/nop, 1190 -> 925. Hoisted second D_8006A4FC pointer before squared-distance store and squared components directly, 925 -> 760; still 265 vs 264 due to scheduling around the second table index. Nested-and split was identical at 3084. Next step: rewrite both nearly identical distance expansions with explicitly named dx, dz, dy (scalar X/Y/Z operand loads separate where needed) and identical register lifetimes, keeping first target offsets 0x24/0x2c and second 0/8. Angle arms still differ only in f1/f2/f3 allocation. End compare loads 0x217FDC before sp30 instead of after.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796608607.9935305,
-  "score_before": 8206,
-  "score_after": 760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
- },
- {
   "function": "func_8027C03C",
   "text": "Still 240 (8-row scratch/addiu flip around %127); 75+ trials. Swapping flags|= before s9c store scored 750 (worse). Untested: hoist p->b4 variant via compile_patch.",
   "by": "claude-sonnet-5-5-low-1",
@@ -108569,15 +108542,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:930e23a7ddb1a1cab8f217e5618e42eeecc2bbecb4064a92bbf49fa44c00f24c"
  },
  {
-  "function": "update_camera_aim",
-  "text": "Compiled once: 475, not a match. Machine draft did not build (undeclared D_8002D390 / D_80044EC6 in the draft); the current candidate declares them and compiles. Untested: whether the 8($a0) operand at row 62 means the target reads arg0 directly instead of through base_D_80075568.\nFresh-claimed revision e21e4fd53a096435d640 compiled as-is (declared externs, sp[12] macros), one compile.\nScored 475 (265 vs 264 insns). First mismatch row 15: target loads 0x24 into $f1 but candidate uses $f2; the register chain for the dx/dy/dz deltas shifts from there. Only register and order differences remain; no operand or opcode mismatch except row 62 (lwc1 from 0x2c($s0) vs 8($a0)).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623161.6125371,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
- },
- {
   "function": "sweep_test_tris",
   "text": "Three claims done this session. func_8029D5E0: released with move-on; best re-measured at 1405 (saved historical 1315 not re-verified). func_802BB6C4: released at 475 (first mismatch: register chain of 0x24/0x2c float loads). func_80240BC4: released at 10040 vs saved 2998. Machine draft fails to compile for all three.\nCompiled the saved-best candidate with fabsf replaced by __builtin_fabsf and the record-loop rewritten as a single for(;;) with a break, dropping the gotos; one compile.\nScored 10040 (246 vs 299 insns), worse than the rechecked saved best 2998. First mismatch row 26: target keeps `andi $v1,$v0,4` then `sltiu` into a stack slot 0x40($sp) and reuses $v1; candidate keeps it in $s3. The loop body is missing about 50 instructions (the second record branch and the func_80241120 call path).",
   "by": "claude-haiku-low-38",
@@ -108714,15 +108678,6 @@
   "created_at": 1796624013.7909327,
   "score_before": 4490,
   "score_after": 4490
- },
- {
-  "function": "update_camera_aim",
-  "text": "Saved candidate rev e21e4fd53a096435d640 (475, not a match). Tried: no-op patch (475); swapping the temp = base+0x24 load with temp_s2 load (rev 89de080f111fd50d2610, still 475, same instructions). The first mismatch is float register allocation: target lwc1 $f1,0x24($s0), ours $f2, and 39 register rows follow from that. Untested next step: change which float is computed first, e.g. compute temp_fv0f before temp, or give temp a different float type.\nstatement reorder of temp_s2 and temp loads; no-op patch\nunchanged 475 in both",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796624110.2482796,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
  },
  {
   "function": "update_actor_slot_input",
@@ -121567,15 +121522,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:b22a3fffc3c51e1661cafb790001a8c565e404f788b62451297c015167ff002a"
  },
  {
-  "function": "update_camera_aim",
-  "text": "475 baseline rev e21e4fd53a096435d640. Float regalloc perm: target dx $f1->$f2, dy $f1, dy2 $f3, dz $f0; cand dx $f2, dy $f3, dz $f4. Merged/distinct dx: 750 (breaks lw $a1 D_8006A4FC). Interleaved squaring: 480. local_web_split: 490.\nmerged dx (750), distinct dx (750 same asm), interleaved dx*=dx (480)\nnone better than 475",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796884399.941952,
-  "score_before": 475,
-  "score_after": 475,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
- },
- {
   "function": "update_particle_burst",
   "text": "Score 60 baseline rev a3e9ff31b4a328af2c4f: only diff is addiu $s2,$sp,0x30 at target row72 (right after move $s3,$s0, before lui $at for step const) vs ours row75 (after lui/lwc1 $f20 and lui $v0). Staging mp=&m[0][0] before step load: neutral (dead/CSE, identical asm). Using mp as call arg: 650 - mp becomes $s7-resident var, frame grows 0x98->0xa0, extra move $a1,$s7 at call. Scheduler hoists &m from call site but issues lui/lwc1 chain first by latency.\nmp=&m[0][0] staged before step (neutral 60); mp used as func_80239AEC arg (650, frame/register cascade)\nno improvement over 60",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -131090,15 +131036,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
  },
  {
-  "function": "update_camera_aim",
-  "text": "Saved best rev e4b17f51d678d0ebc39f = 285 (98.8%+), residual is entirely FPU GPR allocation/ordering (27 register + 2 operand + 2 reordered rows), no semantic differences. Target first block loads base.x into $f1, other.x into $f0, computes dx into $f2; candidate loads base.x into $f2 and coalesces dx into it. Target reuses the load registers across components; candidate keeps three distinct live ranges. Tried from best: (a) calling the previously-unused inline_fn helper for the second-block dz (rev 227b9ce, score 315): it DID change allocation there but swapped $f0/$f1 on the 0x2C/0x8 loads and reordered the 0x28 loads \u2014 worse; (b) a single `f32 raw` scratch reused for all three first-block base loads (rev e8ada52, score 810): it fixed the first row (`lwc1 $f1,0x24($s0)` now matches) but moved other->x to $f3, duplicated squarings and introduced 8 new diffs. So the raw-load/delta split is the right lever, but reusing the scratch across ALL components is too broad. try_local_repairs: loop_address_hoist/branch_choice_ternary (equal/worse), pointer_byte_offset (435); named families scratch_role_reuse/parameter_carriers/dead_copy_source declined (volatile guard).\ninline_fn in second block dz; scratch raw reused for all three first-block base component loads\ninline_fn: 285 -> 315 (swapped $f0/$f1 on second-block loads); full scratch raw: 285 -> 810 (fixed first load register but scrambled scheduling, 8 new diffs)",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797495927.0857153,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
- },
- {
   "function": "setup_effect_object",
   "text": "Score 20: only 4 register rows differ (late -1 constants use $t0 instead of target $v0); 291 forms identical. Named -1 local -> 35; split reused local -> 25; all local repairs and literal spells unchanged.\nnamed neg1, split local, memory-reload null check, local repairs\nregressed or unchanged at 20",
   "by": "opencode-hy4-flash-13",
@@ -136621,14 +136558,6 @@
   "score_before": 27446,
   "score_after": 27446,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:f8d5c9f8108d58577e2ebe21d810f5dec4490efdf11a3de707c297e472aa87d6"
- },
- {
-  "function": "update_camera_aim",
-  "text": "The prior candidate was empty and the only compile failed, so no source or measured mismatch exists. Need a fresh claim draft/assembly before attempting a meaningful compile.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544517.2856417,
-  "score_before": 6586,
-  "score_after": 6586
  },
  {
   "function": "update_effect_particle",
@@ -162574,5 +162503,76 @@
   "score_before": 3300,
   "score_after": 3300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:740debf801482e591ad0269c279eca07c30af80cd35c3bbf4d99c73a367fcf9b:73839a838ca4dc33420f2402362566b4faa3f87e408ff3a5c9ee7ca11af55c6a"
+ },
+ {
+  "function": "update_camera_aim",
+  "text": "Stalled, no match. Target is 264 insns with a 0x70 frame; the machine draft (m2c) fails to compile (undeclared D_8002D390 / D_80044EC6 in the sn wrapper). My one attempt was a truncated stub (20 insns), which scored 25299, worse than the saved best 6586. Saved best is the one to start from. Next step: restore saved_best, redraft with m2c after declaring the extern symbols, and rebuild the full control flow (the sqrt-style FP min/max block at 0x217FA8..0x217FD8 constants and the func_8023xxxx calls) before tuning registers.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795875779.6348994,
+  "score_before": 25299,
+  "score_after": 25299,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
+ },
+ {
+  "function": "update_camera_aim",
+  "text": "Not matched. Saved best 6586 is still the baseline; my stub (rev 10c779723a00003c49bd, score 26040, 17 of 264 insns) is worse and should not be used. The m2c draft fails to compile only because D_8002D390 and D_80044EC6 are undeclared in the sn wrapper; declare them as extern (s32 and s16) and it compiles. Findings: 0x70 frame; D_80075568 and D_8006A4FC are struct bases; D_212078 is a 0x6C-stride table indexed by a u8 at +0x40. The stub misses the whole body and the prologue register saves. Next step: restore saved_best, redraft with m2c after the extern fix, then match the prologue (sw $s0..$s5, lui/addiu for D_80075568 into $s0, D_8006A4FC into $s3) before tuning the body.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795960348.695856,
+  "score_before": 10219,
+  "score_after": 10219,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
+ },
+ {
+  "function": "update_camera_aim",
+  "text": "Claim automatically ended at max tries. Saved revision fb6690785cc03eca2cfb (760). Tried: use matched f32 prototypes for rotation calls, f32 sp[12] with corrected slot indices and f32 comparison, byte-scaled first record lookup, single joined angle store; 3084 -> 1190, fixed frame and argument ABI. Volatile-qualified accesses at the joined angle store and call-argument reload restored target swc1/lwc1/jal/nop, 1190 -> 925. Hoisted second D_8006A4FC pointer before squared-distance store and squared components directly, 925 -> 760; still 265 vs 264 due to scheduling around the second table index. Nested-and split was identical at 3084. Next step: rewrite both nearly identical distance expansions with explicitly named dx, dz, dy (scalar X/Y/Z operand loads separate where needed) and identical register lifetimes, keeping first target offsets 0x24/0x2c and second 0/8. Angle arms still differ only in f1/f2/f3 allocation. End compare loads 0x217FDC before sp30 instead of after.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796608607.9935305,
+  "score_before": 8206,
+  "score_after": 760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
+ },
+ {
+  "function": "update_camera_aim",
+  "text": "Compiled once: 475, not a match. Machine draft did not build (undeclared D_8002D390 / D_80044EC6 in the draft); the current candidate declares them and compiles. Untested: whether the 8($a0) operand at row 62 means the target reads arg0 directly instead of through base_D_80075568.\nFresh-claimed revision e21e4fd53a096435d640 compiled as-is (declared externs, sp[12] macros), one compile.\nScored 475 (265 vs 264 insns). First mismatch row 15: target loads 0x24 into $f1 but candidate uses $f2; the register chain for the dx/dy/dz deltas shifts from there. Only register and order differences remain; no operand or opcode mismatch except row 62 (lwc1 from 0x2c($s0) vs 8($a0)).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623161.6125371,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
+ },
+ {
+  "function": "update_camera_aim",
+  "text": "Saved candidate rev e21e4fd53a096435d640 (475, not a match). Tried: no-op patch (475); swapping the temp = base+0x24 load with temp_s2 load (rev 89de080f111fd50d2610, still 475, same instructions). The first mismatch is float register allocation: target lwc1 $f1,0x24($s0), ours $f2, and 39 register rows follow from that. Untested next step: change which float is computed first, e.g. compute temp_fv0f before temp, or give temp a different float type.\nstatement reorder of temp_s2 and temp loads; no-op patch\nunchanged 475 in both",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796624110.2482796,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
+ },
+ {
+  "function": "update_camera_aim",
+  "text": "475 baseline rev e21e4fd53a096435d640. Float regalloc perm: target dx $f1->$f2, dy $f1, dy2 $f3, dz $f0; cand dx $f2, dy $f3, dz $f4. Merged/distinct dx: 750 (breaks lw $a1 D_8006A4FC). Interleaved squaring: 480. local_web_split: 490.\nmerged dx (750), distinct dx (750 same asm), interleaved dx*=dx (480)\nnone better than 475",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796884399.941952,
+  "score_before": 475,
+  "score_after": 475,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
+ },
+ {
+  "function": "update_camera_aim",
+  "text": "Saved best rev e4b17f51d678d0ebc39f = 285 (98.8%+), residual is entirely FPU GPR allocation/ordering (27 register + 2 operand + 2 reordered rows), no semantic differences. Target first block loads base.x into $f1, other.x into $f0, computes dx into $f2; candidate loads base.x into $f2 and coalesces dx into it. Target reuses the load registers across components; candidate keeps three distinct live ranges. Tried from best: (a) calling the previously-unused inline_fn helper for the second-block dz (rev 227b9ce, score 315): it DID change allocation there but swapped $f0/$f1 on the 0x2C/0x8 loads and reordered the 0x28 loads \u2014 worse; (b) a single `f32 raw` scratch reused for all three first-block base loads (rev e8ada52, score 810): it fixed the first row (`lwc1 $f1,0x24($s0)` now matches) but moved other->x to $f3, duplicated squarings and introduced 8 new diffs. So the raw-load/delta split is the right lever, but reusing the scratch across ALL components is too broad. try_local_repairs: loop_address_hoist/branch_choice_ternary (equal/worse), pointer_byte_offset (435); named families scratch_role_reuse/parameter_carriers/dead_copy_source declined (volatile guard).\ninline_fn in second block dz; scratch raw reused for all three first-block base component loads\ninline_fn: 285 -> 315 (swapped $f0/$f1 on second-block loads); full scratch raw: 285 -> 810 (fixed first load register but scrambled scheduling, 8 new diffs)",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797495927.0857153,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:accf4cd798ba2c996b4db09f9fc7de4575e778ef7f2ecd9ea9f46d7e9a18f727"
+ },
+ {
+  "function": "update_camera_aim",
+  "text": "The prior candidate was empty and the only compile failed, so no source or measured mismatch exists. Need a fresh claim draft/assembly before attempting a meaningful compile.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544517.2856417,
+  "score_before": 6586,
+  "score_after": 6586
  }
 ]
