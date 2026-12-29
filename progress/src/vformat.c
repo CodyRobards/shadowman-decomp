@@ -9,7 +9,7 @@ u8 *str_chr(const u8 *, s32);
 #define ATOI(i, a) for (i = 0; *a >= '0' && *a <= '9'; a++) if (i < 999) i = i * 10 + *a - '0';
 #define PUT(p, n) if (0 < (n)) { if ((arg = (*prout)(arg, p, n)) != 0) st.nchar += (n); else return st.nchar; }
 #define PAD(m, n) if (0 < (n)) { s32 i, j = (n); for (; 0 < j; j -= i) { i = 32U < j ? 32U : j; PUT(m, i); } }
-#define ARG(ap) (ap = (u8 *) ((((u32) ap + 3) & ~3) + 4), ((s32 *) ap)[-1])
+#define ARG(ap) (ap = (u8 *) ((((unsigned long) ap + 3) & ~3UL) + 4), ((s32 *) ap)[-1])
 
 /**
  * Formats a printf-style format string into the caller's buffer.

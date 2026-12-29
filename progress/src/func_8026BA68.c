@@ -46,10 +46,10 @@ extern u8 D_80075518[];
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
 extern s32 D_8005276C;
-extern u32 D_80030F74;
+extern u32 gMarkCount;
 extern Vec3 D_80030F78;
 extern Vec3 D_80030F84;
-extern Mark D_80075B48[2][30];
+extern Mark gMarks[2][30];
 extern u8 D_80030F90[];
 extern u8 D_80030F9C[];
 extern u8 *gView;
@@ -70,7 +70,7 @@ f32 randomScaled(f32);
 void func_80299D50(s32, void *, void *, f32, f32, s32);
 void func_8029FB2C(void *, f32, f32, s32, s32, s32);
 s32 get_state_value();
-void func_8026D250();
+void draw_mark_ribbon();
 s32 func_80268E6C();
 s32 func_80109918();
 void func_8026B858();
@@ -167,7 +167,7 @@ void func_8026BA68(s32 arg0) {
         }
         if (D_8007DB78.unk48[arg0] == 1) {
             setMem(&v68, 0, 0xC);
-            if (D_80030F74 < 29) {
+            if (gMarkCount < 29) {
                 switch (arg0) {
                 case 0:
                     v28 = D_80030F78;
@@ -184,14 +184,14 @@ void func_8026BA68(s32 arg0) {
                     func_8023E724(D_80075518, 0xD, &v28, &v48);
                     break;
                 }
-                D_80075B48[0][D_80030F74].p = v38;
-                D_80075B48[0][D_80030F74].w = 25.0f;
-                D_80075B48[1][D_80030F74].p = v48;
-                D_80075B48[1][D_80030F74].w = 25.0f;
-                D_80030F74++;
+                gMarks[0][gMarkCount].p = v38;
+                gMarks[0][gMarkCount].w = 25.0f;
+                gMarks[1][gMarkCount].p = v48;
+                gMarks[1][gMarkCount].w = 25.0f;
+                gMarkCount++;
             }
         }
-        func_8026D250();
+        draw_mark_ribbon();
         break;
     case 10: {
         s32 r = 0;

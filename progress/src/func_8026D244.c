@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80030F74;
+extern s32 gMarkCount;
 
 void func_8026D244(void) {
-    D_80030F74 = 0;
+    gMarkCount = 0;
 }
 
