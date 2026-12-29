@@ -162253,24 +162253,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
  },
  {
-  "function": "updateEffectParticles",
-  "text": "Current candidate was compiled after correcting the malformed draft into compilable C; score 4357 (398 vs 397 instructions), worse than the historical saved score 1814 and not a fresh comparison. Current first mismatch is frame 0xD0 vs target 0xD8; target saves $s4 at 0xB0 and moves $a0 to $s4 before assigning $fp=$a1, while candidate saves $s4 at 0xA8 and uses a different save/register layout. Several following mismatches are dependent register/stack/order differences. Restored saved_best revision 8001ca4252ee3863559f but did not recompile it. Previous experiments note 9020 and 4796 were worse. Header/compiler inputs changed across historical attempts, so recheck current baseline. Next step: compile restored saved_best on current inputs, then test the brief's result-preserving final scalar guard/partial-return hypothesis and separately a scalar lifetime change; avoid introducing dummy uses.",
-  "by": "opencode-gpt-6-luna-low-1",
-  "created_at": 1796849316.0966172,
-  "score_before": 1814,
-  "score_after": 1814,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
- },
- {
-  "function": "updateEffectParticles",
-  "text": "Best now 1785 (revision 71a770e20f4b4ffaf8f5 = saved_best + `volatile f64 pad;` last declaration). That pad recovered the frame: target 0xD8, saves all shifted +8, extra 8-byte region at end of locals is unused in target. Remaining ~70 rows are regalloc/order: candidate keeps %hi(D_8002C1B0) in $s7 (extra `move $s7,$v1` after the count guard) while target reloads `lui $v1,%hi(D_8002C1B0)` inline each site; inlining packet_* locals into `if (D_8002C1B0 != 0) func_8021E990(..., D_8002C1B0)` compiled identical (GCC already CSEs) \u2014 no change. Also target's `bltz $s1` branch offset 0x43 vs ours 0x42 (one extra insn inside the taken path \u2014 likely tied to the s7/s2 moves). Next step: find which early source value occupies $s7 in the candidate (the address-probe origin) and remove it so GCC frees s7, or restructure so D_8002C1B0 is read once into a plain local that dies before the loops.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796859780.7681918,
-  "score_before": 1814,
-  "score_after": 1785,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
- },
- {
   "function": "spawnSprite",
   "text": "Best 615 (rev 79d451330c65e8d7f328, dz computed right after wc==0 check). Remaining 47 rows mostly FP regalloc: target z in $f6, sizeX $f10, trunc temp $f11; ours $f4/$f11/$f13. Target computes dz and inv divs paired after sy; ours schedules dz div into bnez delay slot. Moving dz after sy (635) and inv-first swap (635) both worse. try_local_repairs compare variants were worse/equal.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -162278,15 +162260,6 @@
   "score_before": 635,
   "score_after": 615,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
- },
- {
-  "function": "updateEffectParticles",
-  "text": "Baseline 68a39998 = 1370, 56 diff rows. Row25: candidate hoists %hi(D_8002C1B0) into $s7 (extra move $s7,$v1) and moves $s2,$fp early; target reloads lui $v1 per packet use. addu operand order differs ($s0,$v0,$s4 vs $s4,$v0). Removing packet_2/3 stores: 2710/2004 worse. Local repair families all worse (11490/2480/1570).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796886655.9565275,
-  "score_before": 1370,
-  "score_after": 1370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
  },
  {
   "function": "spawnSprite",
@@ -162307,32 +162280,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
  },
  {
-  "function": "updateEffectParticles",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Deferred without compiling: inherited best 1370 after prior trials; main diff is candidate hoists %hi(D_8002C1B0) into $s7 (extra move) while target reloads lui per packet use, plus addu operand order. Releasing to pursue lower-score functions.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797498549.3182857,
-  "score_before": 1115,
-  "score_after": 1115
- },
- {
-  "function": "updateEffectParticles",
-  "text": "Best 1115; 407-row diff, mostly reorder/regalloc. First divergence insn 25: candidate inserts early `move $s2,$fp`; target delays it past D_8007B340 setup. $s2 likely holds a frame-derived address (&offset for func_80234B70 or &matrix[0][0] for func_80239AEC). Try a distinct named stack-address pointer initialized at first use, or reorder declarations. Whole-function structure likely correct; only scheduling/lifetime differs.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797515632.2491813,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
- },
- {
-  "function": "updateEffectParticles",
-  "text": "Released unmatched. Measured: the m2c draft's control flow is invalid C, and my stub compile scores 39142 (11 of 397 instructions emitted). The saved best is 20673; restore it with get_candidate(base=\"saved_best\") before continuing. The target has a 0xd8-byte frame with s0-s5/fp saved at 0xb0\u20130xd4 and an outer loop over arg3 with 12-byte rows (0xC stride). Next step: rebuild the outer row loop and the arg0->0x2010 branch from the target assembly, using a single f32 local array for the frame instead of the union, and compile only the first branch.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795546227.3103366,
-  "score_before": 39142,
-  "score_after": 39142,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
- },
- {
   "function": "spawnSprite",
   "text": "Build fixed: prototype of func_8021E744 changed from M2C_UNK to s32, added extern f32 fabsf(f32). Revision d7ba822a1e12cd5528d8 scores 7180 (same as best). Remaining diff is mostly register allocation and store order in the prologue (target stores $fp at 0x38/0x58, loads $t1 from 0x5c, uses $f6/$f10 for mtc1 of $a2/$a3). Next step: restructure the arg-spill order (sw of sp10/sp14 and the 0x60/0x68 loads) before tuning the float registers.",
   "by": "claude-haiku-low-11",
@@ -162340,15 +162287,6 @@
   "score_before": 7180,
   "score_after": 7180,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:a4dd16ec6f50197a8ee265446aa01c8e42d1c9440b75e35c45936a164932356a"
- },
- {
-  "function": "updateEffectParticles",
-  "text": "Unmatched. This session's compiles were only stubs (score 39322, 7 of 397 instructions), so nothing was learned beyond the earlier handoffs. The m2c draft is still not valid C: it jumps into a loop with goto and keeps a leftover __repair_home3. Target frame is 0xd8 (ra/fp/s0-s5 saved at 0xa0-0xd4, gap at 0xc8). Next step: restore the saved best with get_candidate(base=\"saved_best\") (score 18286), then rewrite the three loops (the 0x2010 scale loop, the 0xC1 variant, and the 0x2014 transform loop) as plain while/do-while C with the sp* locals as f32 temporaries, and only then tune the frame.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795878515.6563728,
-  "score_before": 24767,
-  "score_after": 24767,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
  },
  {
   "function": "spawnSprite",
@@ -162374,24 +162312,6 @@
   "created_at": 1796427150.7156906,
   "score_before": 5335,
   "score_after": 5335
- },
- {
-  "function": "updateEffectParticles",
-  "text": "Revision b5309d3410a55fdb0ab3 scored 9020, down from rechecked 18292. Typed EffectVec copies and corrected func_8021E990 ABI (six floats, four color words, packet pointer) recovered much of the body; signed pointer comparisons recovered both slt opcodes. Frame remains 0xE0 vs 0xD8, positions lives in an incoming stack home vs $fp, and commoned global bases are loaded in the wrong scopes. Tried short-lived packet/local color bases, but both variants hit a C89 declaration-after-statement error. Next step: declare a separate packet at the head of each inner do-block and the final do-block, then assign it just before the guard to avoid reusing the initial call result's pseudo across all loops. Judge against 9020.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796509783.0247285,
-  "score_before": 18292,
-  "score_after": 9020,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
- },
- {
-  "function": "updateEffectParticles",
-  "text": "Focused run: tested sharing the mutually exclusive `position`/`position_1` pointer via macro alias; compile succeeded but regressed score 230\u2192280 and duplicated the first-loop pointer in $s2. Restored saved_best. Reversed declaration order to `position_1` then `position`; score remains 230, but judge reports 10 target mismatch sites removed, 0 introduced, 26 remaining (22 regalloc, 4 reordered); the early `move $s2,$fp` mismatch remains. Current candidate revision ceb29bfdfa96bff65d4e, score 230, best 230. Next investigate declaration/lifetime effects that shift the allocation for later `position` to $s3 while preserving first branch and delaying the initial move. Claim held.",
-  "by": "codex-gpt-6-luna-low-136",
-  "created_at": 1798038881.343211,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
  },
  {
   "function": "spawnEffectBurst",
@@ -162526,5 +162446,85 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5d4450952bd7cfcff70302e9472858d687e257c7873623897b98fab5bd5e5de7"
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "Current candidate was compiled after correcting the malformed draft into compilable C; score 4357 (398 vs 397 instructions), worse than the historical saved score 1814 and not a fresh comparison. Current first mismatch is frame 0xD0 vs target 0xD8; target saves $s4 at 0xB0 and moves $a0 to $s4 before assigning $fp=$a1, while candidate saves $s4 at 0xA8 and uses a different save/register layout. Several following mismatches are dependent register/stack/order differences. Restored saved_best revision 8001ca4252ee3863559f but did not recompile it. Previous experiments note 9020 and 4796 were worse. Header/compiler inputs changed across historical attempts, so recheck current baseline. Next step: compile restored saved_best on current inputs, then test the brief's result-preserving final scalar guard/partial-return hypothesis and separately a scalar lifetime change; avoid introducing dummy uses.",
+  "by": "opencode-gpt-6-luna-low-1",
+  "created_at": 1796849316.0966172,
+  "score_before": 1814,
+  "score_after": 1814,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "Best now 1785 (revision 71a770e20f4b4ffaf8f5 = saved_best + `volatile f64 pad;` last declaration). That pad recovered the frame: target 0xD8, saves all shifted +8, extra 8-byte region at end of locals is unused in target. Remaining ~70 rows are regalloc/order: candidate keeps %hi(D_8002C1B0) in $s7 (extra `move $s7,$v1` after the count guard) while target reloads `lui $v1,%hi(D_8002C1B0)` inline each site; inlining packet_* locals into `if (D_8002C1B0 != 0) func_8021E990(..., D_8002C1B0)` compiled identical (GCC already CSEs) \u2014 no change. Also target's `bltz $s1` branch offset 0x43 vs ours 0x42 (one extra insn inside the taken path \u2014 likely tied to the s7/s2 moves). Next step: find which early source value occupies $s7 in the candidate (the address-probe origin) and remove it so GCC frees s7, or restructure so D_8002C1B0 is read once into a plain local that dies before the loops.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796859780.7681918,
+  "score_before": 1814,
+  "score_after": 1785,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "Baseline 68a39998 = 1370, 56 diff rows. Row25: candidate hoists %hi(D_8002C1B0) into $s7 (extra move $s7,$v1) and moves $s2,$fp early; target reloads lui $v1 per packet use. addu operand order differs ($s0,$v0,$s4 vs $s4,$v0). Removing packet_2/3 stores: 2710/2004 worse. Local repair families all worse (11490/2480/1570).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796886655.9565275,
+  "score_before": 1370,
+  "score_after": 1370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Deferred without compiling: inherited best 1370 after prior trials; main diff is candidate hoists %hi(D_8002C1B0) into $s7 (extra move) while target reloads lui per packet use, plus addu operand order. Releasing to pursue lower-score functions.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797498549.3182857,
+  "score_before": 1115,
+  "score_after": 1115
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "Best 1115; 407-row diff, mostly reorder/regalloc. First divergence insn 25: candidate inserts early `move $s2,$fp`; target delays it past D_8007B340 setup. $s2 likely holds a frame-derived address (&offset for func_80234B70 or &matrix[0][0] for func_80239AEC). Try a distinct named stack-address pointer initialized at first use, or reorder declarations. Whole-function structure likely correct; only scheduling/lifetime differs.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797515632.2491813,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "Released unmatched. Measured: the m2c draft's control flow is invalid C, and my stub compile scores 39142 (11 of 397 instructions emitted). The saved best is 20673; restore it with get_candidate(base=\"saved_best\") before continuing. The target has a 0xd8-byte frame with s0-s5/fp saved at 0xb0\u20130xd4 and an outer loop over arg3 with 12-byte rows (0xC stride). Next step: rebuild the outer row loop and the arg0->0x2010 branch from the target assembly, using a single f32 local array for the frame instead of the union, and compile only the first branch.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795546227.3103366,
+  "score_before": 39142,
+  "score_after": 39142,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "Unmatched. This session's compiles were only stubs (score 39322, 7 of 397 instructions), so nothing was learned beyond the earlier handoffs. The m2c draft is still not valid C: it jumps into a loop with goto and keeps a leftover __repair_home3. Target frame is 0xd8 (ra/fp/s0-s5 saved at 0xa0-0xd4, gap at 0xc8). Next step: restore the saved best with get_candidate(base=\"saved_best\") (score 18286), then rewrite the three loops (the 0x2010 scale loop, the 0xC1 variant, and the 0x2014 transform loop) as plain while/do-while C with the sp* locals as f32 temporaries, and only then tune the frame.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795878515.6563728,
+  "score_before": 24767,
+  "score_after": 24767,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "Revision b5309d3410a55fdb0ab3 scored 9020, down from rechecked 18292. Typed EffectVec copies and corrected func_8021E990 ABI (six floats, four color words, packet pointer) recovered much of the body; signed pointer comparisons recovered both slt opcodes. Frame remains 0xE0 vs 0xD8, positions lives in an incoming stack home vs $fp, and commoned global bases are loaded in the wrong scopes. Tried short-lived packet/local color bases, but both variants hit a C89 declaration-after-statement error. Next step: declare a separate packet at the head of each inner do-block and the final do-block, then assign it just before the guard to avoid reusing the initial call result's pseudo across all loops. Judge against 9020.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796509783.0247285,
+  "score_before": 18292,
+  "score_after": 9020,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
+ },
+ {
+  "function": "updateEffectParticles",
+  "text": "Focused run: tested sharing the mutually exclusive `position`/`position_1` pointer via macro alias; compile succeeded but regressed score 230\u2192280 and duplicated the first-loop pointer in $s2. Restored saved_best. Reversed declaration order to `position_1` then `position`; score remains 230, but judge reports 10 target mismatch sites removed, 0 introduced, 26 remaining (22 regalloc, 4 reordered); the early `move $s2,$fp` mismatch remains. Current candidate revision ceb29bfdfa96bff65d4e, score 230, best 230. Next investigate declaration/lifetime effects that shift the allocation for later `position` to $s3 while preserving first branch and delaying the initial move. Claim held.",
+  "by": "codex-gpt-6-luna-low-136",
+  "created_at": 1798038881.343211,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8964c66ab05338261747875f645b4b2d57b7a27a50258b5b4abae0b31fe01cb2"
  }
 ]

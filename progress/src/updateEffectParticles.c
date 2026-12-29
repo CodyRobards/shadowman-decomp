@@ -20,7 +20,14 @@ void normalizeVec(Vec *);
 void anglesToMatrix(Vec *, Mtx43 *);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *);
 
-void updateEffectParticles(EffectState *state, Vec *positions, s32 limit, s32 count)
+/**
+ * Advances the particle effect one frame: while the effect is still growing (state->age below maxAge)
+ * it draws sprites along four lines running from positions[] toward state->origin, and once grown it
+ * keeps drawing them at a size that shrinks as state->count counts down. It then draws the rotating
+ * burst of particles that orbit the camera. Returns without drawing anything if the sprite object
+ * (0x17) is not loaded.
+ */
+void updateEffectParticles(EffectState *state, Vec *positions, s32 maxAge, s32 count)
 {
     Vec offset;
     Vec delta;
@@ -31,7 +38,7 @@ void updateEffectParticles(EffectState *state, Vec *positions, s32 limit, s32 co
 
     loadedObject = acquireObject(0x17);
     if (loadedObject == 0) return;
-    if (state->age < limit) {
+    if (state->age < maxAge) {
         for (k = 0; k < 4; k++) {
             delta.x = (state->origin.x - positions[k].x) * 0.001953125f;
             delta.y = (state->origin.y - positions[k].y) * 0.001953125f;
