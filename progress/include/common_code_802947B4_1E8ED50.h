@@ -11,6 +11,8 @@ typedef signed long long s64;
 typedef unsigned long long u64;
 typedef float f32;
 typedef double f64;
+typedef unsigned long uintptr_t;
+typedef long intptr_t;
 typedef volatile u8 vu8;
 typedef volatile u16 vu16;
 typedef volatile u32 vu32;
@@ -38,8 +40,13 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
+#ifdef PORT
+void *memcpy(void *, const void *, unsigned long);
+double fabs(double);
+float fabsf(float);
+#endif
 f64 sqrt(f64);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 typedef struct S_func_8029706C_arg1 {
     f32 unk_00;
@@ -75,7 +82,7 @@ typedef struct S_func_80118D24_arg0 {
     u8 pad_35[1];
     u16 unk_36;
 } S_func_80118D24_arg0;
-void func_80118D24(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
+void format_convert(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
 s32 str_len(u8 *);
 void func_80119190(S_func_80118D24_arg0 *, u8);
 void func_80119470();
@@ -92,7 +99,7 @@ extern f32 D_202E94;
 typedef struct S_D_80058F4C { s32 unk_00; s32 unk_04; s32 unk_08; s8 unk_0C; u8 unk_0D[0x3F]; s32 unk_4C; s32 unk_50; s32 unk_54; s32 unk_58; s32 unk_5C; s32 unk_60; u8 unk_64; u8 unk_65; } S_D_80058F4C;
 
 extern s32 D_8006A5B0;
-void func_802341E4(void *);
+void update_camera_mode0(void *);
 
 extern f32 D_80077CD0[];
 extern f32 D_001020E0;

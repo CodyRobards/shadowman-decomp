@@ -74,20 +74,20 @@ typedef struct {
     ProjectVec tail;
 } ProjectScratch;
 
-extern ProjectTexture *D_8002C1B0;
-extern s32 D_8005EA14, D_8006A5B4;
-extern ProjectCamera *D_8005EA2C;
-extern ProjectResult D_8006A510;
+extern ProjectTexture *loadedObject;
+extern s32 gObjectList, gTraceMode;
+extern ProjectCamera *gView;
+extern ProjectResult gSweepState;
 extern s8 D_800755D9;
 
 f32 func_8011B7E0(f32, f32);
-ProjectVertex *func_8021E37C(s32);
-void func_8021E81C(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
-void func_80239974(f32 *, f32 *, f32 *);
-f32 func_802403D4(ProjectVec *, ProjectVec *, f32);
-void func_8025DAB8(ProjectVec *, f32 *);
-ProjectTexture *func_80296738(s32);
-s32 func_802D0B28(s32, s8, s32);
+ProjectVertex *alloc_vertices(s32);
+void queue_primitive(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
+void multiply_matrix(f32 *, f32 *, f32 *);
+f32 trace_collision(ProjectVec *, ProjectVec *, f32);
+void build_euler_matrix(ProjectVec *, f32 *);
+ProjectTexture *acquireObject(s32);
+s32 set_active_model(s32, s8, s32);
 
 static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
                                      const ProjectTransform *xf)
@@ -113,10 +113,10 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
     return clip;
 }
 
-void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeight, s32 arg4)
+void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeight, s32 traceMode)
 {
     ProjectTexture *p8002C1B0;
-    ProjectScratch work;
+    ProjectScratch scratch;
     ProjectResult *result;
     ProjectNormal *normal;
     ProjectVertex *vertices;
@@ -129,71 +129,71 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     f64 depth;
     s32 clip;
     s32 i;
-    s32 temp;
+    s32 offscreen;
 
-    clip = project_transform(&work.start, point, &D_8005EA2C->view);
-    temp = clip & ~8;
-    if (temp) return;
+    clip = project_transform(&scratch.start, point, &gView->view);
+    offscreen = clip & ~8;
+    if (offscreen) return;
 
-    work.end = *point;
-    work.start = work.end;
-    work.end.y -= distance;
-    if (!func_802D0B28(D_8005EA14, D_800755D9, 0)) return;
+    scratch.end = *point;
+    scratch.start = scratch.end;
+    scratch.end.y -= distance;
+    if (!set_active_model(gObjectList, D_800755D9, 0)) return;
 
-    D_8006A5B4 = arg4;
-    hit = func_802403D4(&work.start, &work.end, 1.0f);
-    D_8002C1B0 = func_80296738(0x1A);
-    if (!D_8002C1B0) return;
+    gTraceMode = traceMode;
+    hit = trace_collision(&scratch.start, &scratch.end, 1.0f);
+    loadedObject = acquireObject(0x1A);
+    if (!loadedObject) return;
 
-    result = &D_8006A510;
+    result = &gSweepState;
     if (result->type != 1) return;
     normal = result->collision->normals + result->hit->normal;
     if (!normal) return;
-    vertices = func_8021E37C(4);
+    vertices = alloc_vertices(4);
     if (!vertices) return;
 
     depth = __builtin_fabs((f64)hit) * *(f64 *)0x215DF0;
-    work.center.x = result->origin.x;
-    work.center.y = result->origin.y;
-    work.center.z = result->origin.z;
+    scratch.center.x = result->origin.x;
+    scratch.center.y = result->origin.y;
+    scratch.center.z = result->origin.z;
     scale = *(f64 *)0x215DF8 - depth;
-    work.angles.x = func_8011B7E0(__builtin_sqrtf((normal->direction.x) * (normal->direction.x) + (normal->direction.z) * (normal->direction.z)), (-normal->direction.y));
-    work.angles.y = func_8011B7E0(-normal->direction.x, -normal->direction.z);
-    work.angles.z = 0;
-    func_8025DAB8(&work.angles, work.rotation);
+    scratch.angles.x = func_8011B7E0(__builtin_sqrtf((normal->direction.x) * (normal->direction.x) + (normal->direction.z) * (normal->direction.z)), (-normal->direction.y));
+    scratch.angles.y = func_8011B7E0(-normal->direction.x, -normal->direction.z);
+    scratch.angles.z = 0;
+    build_euler_matrix(&scratch.angles, scratch.rotation);
     if (result->link && (result->link->flags & 2)) {
-        func_80239974(work.rotation, result->link->frame->matrix, work.rotation);
+        multiply_matrix(scratch.rotation, result->link->frame->matrix, scratch.rotation);
     }
 
     { w = halfWidth * scale; }
     { { h = halfHeight * scale; } }
-    work.corners[0].x = -w;
-    work.corners[0].z = -h;
-    work.corners[1].x = w;
-    work.corners[1].z = -h;
-    work.corners[2].x = w;
-    work.corners[2].z = h;
-    work.corners[3].x = -w;
-    work.corners[3].z = h;
+    scratch.corners[0].x = -w;
+    scratch.corners[0].z = -h;
+    scratch.corners[1].x = w;
+    scratch.corners[1].z = -h;
+    scratch.corners[2].x = w;
+    scratch.corners[2].z = h;
+    scratch.corners[3].x = -w;
+    scratch.corners[3].z = h;
 
-    work.center.x -= normal->direction.x * (*(f32 *)0x215E00);
-    work.center.y -= normal->direction.y * (*(f32 *)0x215E00);
-    work.center.z -= normal->direction.z * (*(f32 *)0x215E00);
+    scratch.center.x -= normal->direction.x * (*(f32 *)0x215E00);
+    scratch.center.y -= normal->direction.y * (*(f32 *)0x215E00);
+    scratch.center.z -= normal->direction.z * (*(f32 *)0x215E00);
 
-    corner = work.corners;
+    corner = scratch.corners;
     i = 0;
     for (; i < 4; i++) {
-        work.projected.x = corner[i].x * work.rotation[0] + corner[i].z * work.rotation[2] + work.center.x;
-        work.projected.y = corner[i].x * work.rotation[3] + corner[i].z * work.rotation[5] + work.center.y;
-        work.projected.z = corner[i].x * work.rotation[6] + corner[i].z * work.rotation[8] + work.center.z;
-        vertices[i].x = (s32)(work.projected.x - D_8005EA2C->origin.x);
-        vertices[i].y = (s32)(work.projected.y - D_8005EA2C->origin.y);
-        vertices[i].z = (s32)(work.projected.z - D_8005EA2C->origin.z);
+        scratch.projected.x = corner[i].x * scratch.rotation[0] + corner[i].z * scratch.rotation[2] + scratch.center.x;
+        scratch.projected.y = corner[i].x * scratch.rotation[3] + corner[i].z * scratch.rotation[5] + scratch.center.y;
+        scratch.projected.z = corner[i].x * scratch.rotation[6] + corner[i].z * scratch.rotation[8] + scratch.center.z;
+        vertices[i].x = (s32)(scratch.projected.x - gView->origin.x);
+        vertices[i].y = (s32)(scratch.projected.y - gView->origin.y);
+        vertices[i].z = (s32)(scratch.projected.z - gView->origin.z);
     }
 
     {
         s32 texCoord;
-        p8002C1B0 = D_8002C1B0;
+        p8002C1B0 = loadedObject;
         vertices[0].flag = 0;
         vertices[0].t = 0;
         vertices[0].s = 0;
@@ -215,7 +215,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
         vertices[3].t = texCoord << 6;
     }
     if (p8002C1B0) {
-        func_8021E81C(vertices, 0, 0, 4, 0, p8002C1B0);
+        queue_primitive(vertices, 0, 0, 4, 0, p8002C1B0);
     }
 }
 
