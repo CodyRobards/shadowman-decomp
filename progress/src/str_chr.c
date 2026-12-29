@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *str_chr(u8 *arg0, s32 arg1) {
+u8 *func_80118778(u8 *arg0, s32 arg1) {
     s32 temp_a1;
     u8 *var_v0;
     u8 var_v1;
