@@ -43,8 +43,15 @@ static inline void mul(Vec95904 *out, Vec95904 *in, f32 *m) {
     out->z = x * m[6] + y * m[7] + z * m[8];
 }
 
+/**
+ * Advances the camera particle-burst effect one frame while sprite object 0x17 is loaded: phase 0
+ * grows the burst's scale over a looping sound, then phase 1 spins and damps each still-alive
+ * particle, scales it by that grown scale and spawns an 8x8 sprite at the camera origin while start
+ * counts the particles down to zero. It finishes by drawing the camera-motion sparkles shared with the
+ * other effect ticks.
+ */
 void spawn_particle_burst(void) {
-    s32 i;
+    s32 index;
     Vec95904 point;
     f32 m[12];
 
@@ -80,17 +87,17 @@ void spawn_particle_burst(void) {
             updateEffectParticles(gBurstEffect, gBurstLines, 0xA0, 0x100);
         }
 
-        i = gBurstEffect->start;
-        if (i < 0x100) {
+        index = gBurstEffect->start;
+        if (index < 0x100) {
             do {
-                gBurstEffect->points[i].x -= gBurstEffect->points[i].x / (f32)((s32)randomNext() % 32 + 48);
-                gBurstEffect->points[i].y -= gBurstEffect->points[i].y / (f32)((s32)randomNext() % 32 + 48);
-                gBurstEffect->points[i].z -= gBurstEffect->points[i].z / (f32)((s32)randomNext() % 32 + 48);
-                point = gBurstEffect->points[i];
-                anglesToMatrix(&gBurstEffect->angles[i].x, m);
-                gBurstEffect->angles[i].x += 4.0f;
-                gBurstEffect->angles[i].y += 16.0f;
-                gBurstEffect->angles[i].z += 8.0f;
+                gBurstEffect->points[index].x -= gBurstEffect->points[index].x / (f32)((s32)randomNext() % 32 + 48);
+                gBurstEffect->points[index].y -= gBurstEffect->points[index].y / (f32)((s32)randomNext() % 32 + 48);
+                gBurstEffect->points[index].z -= gBurstEffect->points[index].z / (f32)((s32)randomNext() % 32 + 48);
+                point = gBurstEffect->points[index];
+                anglesToMatrix(&gBurstEffect->angles[index].x, m);
+                gBurstEffect->angles[index].x += 4.0f;
+                gBurstEffect->angles[index].y += 16.0f;
+                gBurstEffect->angles[index].z += 8.0f;
                 point.x *= (f32)gBurstEffect->scale;
                 point.y *= (f32)gBurstEffect->scale;
                 point.z *= (f32)gBurstEffect->scale;
@@ -103,8 +110,8 @@ void spawn_particle_burst(void) {
                                   gBurstColor[0], gBurstColor[1], gBurstColor[2], gBurstColor[3],
                                   loadedObject);
                 }
-                i++;
-            } while (i < 0x100);
+                index++;
+            } while (index < 0x100);
         }
         if (gBurstEffect->start > 0) {
             gBurstEffect->start -= 2;
