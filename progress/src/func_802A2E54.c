@@ -15,7 +15,7 @@ typedef struct {
     s32 bone;
 } Spark;
 typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
-void *func_8021E37C(s32);
+void *alloc_vertices(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void func_8023E724(void *, s32, Vec3f *, Vec3f *);
@@ -78,7 +78,7 @@ void func_802A2E54(Spark *arg0) {
         if (trail->count >= 2) {
             loadedObject = (Texture *)acquireObject(0x18);
             if (loadedObject != NULL) {
-                verts = func_8021E37C(trail->count * 4);
+                verts = alloc_vertices(trail->count * 4);
                 if (verts != NULL) {
                     size = 6.0f;
                     sizeStep = 6.0f / trail->count * 2.0f;

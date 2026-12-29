@@ -55,7 +55,7 @@ extern s32 D_8002C844;
 extern f32 D_8002D3C0[3][4];
 extern TrailVec D_80036E0C;
 extern TrailVec D_80036E18;
-extern TrailVertex *func_8021E37C(s32);
+extern TrailVertex *alloc_vertices(s32);
 extern void func_80222D10(TrailVertex *, s32, s32, u8 *, TrailVec *);
 extern f32 randomOffset(f32);
 extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
@@ -136,7 +136,7 @@ void func_802B5D68(TrailObject *obj)
   {
     return;
   }
-  vertices = func_8021E37C(0x190);
+  vertices = alloc_vertices(0x190);
   if (vertices == NULL)
   {
     return;
@@ -252,7 +252,7 @@ loop1:
   side[1].z -= obj->start.z;
   for (pass = 0; pass < 2; pass++)
   {
-    vertices = func_8021E37C(0x60);
+    vertices = alloc_vertices(0x60);
     if (vertices == NULL)
     {
       return;

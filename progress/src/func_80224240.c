@@ -13,7 +13,7 @@ typedef struct {
 } Rec224;
 typedef struct { u8 pad0[0x64]; Rec224 *rec; } Obj224;
 Gfx224 *func_8021E344(u16);
-s32 func_8021E37C(s32);
+s32 alloc_vertices(s32);
 s32 func_802234F4(void *, s32, void *, void *, s32, s32, s32);
 s32 func_80224CFC(void *, void *, u16, s16, s32);
 void func_80225910(s32);
@@ -43,7 +43,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
     if (id == 0) {
         return;
     }
-    r = func_8021E37C(id);
+    r = alloc_vertices(id);
     if (r == 0) {
         return;
     }

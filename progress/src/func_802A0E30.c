@@ -8,7 +8,7 @@ typedef struct {
 } Particle;
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
-Vert *func_8021E37C(s32);
+Vert *alloc_vertices(s32);
 void func_8022E6D0(Vert *, s32, s32, Particle *);
 Frame *acquireObject(s32);
 extern Frame *loadedObject;
@@ -35,7 +35,7 @@ void func_802A0E30(Particle *p) {
     }
     loadedObject = acquireObject(0x2D);
     if (loadedObject != NULL) {
-        v = func_8021E37C(4);
+        v = alloc_vertices(4);
         if (v != NULL) {
             frame = p->frame;
             x = p->size * (func_801132A0(p->angle * 0.017453294f) * 4.0f);

@@ -19,7 +19,7 @@ typedef struct {
 extern TrailSet *D_8007BB24;
 extern s32 *loadedObject;
 extern s32 D_80036B9C;
-void *func_8021E37C(s32);
+void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, s32 *, void *);
 
 static inline void setPos(TrailVtx *v, f32 x, f32 y, f32 z)
@@ -73,7 +73,7 @@ void func_8029DB24(TrailObj *obj)
     size = (trail->size + 6.0f) * obj->scale * 0.01f;
     step = size / (n + 1);
     for (i = 0, arm = trail->arms; i < 10; i++, arm++) {
-        vtx = func_8021E37C(n * 4);
+        vtx = alloc_vertices(n * 4);
         if (vtx == NULL) {
             return;
         }

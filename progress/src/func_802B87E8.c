@@ -66,9 +66,9 @@ extern u8 D_8007DB98;
 
 s32 randomNext(void);
 void setMem(void *, s32, s32);
-s32 func_8021E37C(s32);
-void func_8021E81C(s32, s32, s32, s32, s32, s32 *);
-void func_80222BA8(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
+s32 alloc_vertices(s32);
+void queue_primitive(s32, s32, s32, s32, s32, s32 *);
+void set_vertex(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void anglesToMatrix(Vec3f *, f32 *);
@@ -302,7 +302,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       {
         do
         {
-          dl = func_8021E37C(5);
+          dl = alloc_vertices(5);
           if (dl == 0)
           {
             break;
@@ -383,11 +383,11 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             p->x += sp120.x;
             p->y += sp120.y;
             p->z += sp120.z;
-            func_80222BA8(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], loadedObject);
+            set_vertex(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], loadedObject);
           }
           if (loadedObject != NULL)
           {
-            func_8021E81C(dl, 0, 0, 5, 0, loadedObject);
+            queue_primitive(dl, 0, 0, 5, 0, loadedObject);
           }
           if (ring->height[ic] < (D_800373B8[(ic + 1) % 3]))
           {

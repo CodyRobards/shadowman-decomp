@@ -1,4 +1,4 @@
-extern s32 func_8021E81C();
+extern s32 queue_primitive();
 
 typedef struct {
     f32 x, y, z;
@@ -63,7 +63,7 @@ void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
             vtx[i].ob[1] += off[1];
             vtx[i].ob[2] += off[2];
         }
-        func_8021E81C(vtx, 0, D_80058E68, 4, 2, loadedObject + arg1 * 16);
+        queue_primitive(vtx, 0, D_80058E68, 4, 2, loadedObject + arg1 * 16);
     }
 }
 

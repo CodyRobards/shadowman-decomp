@@ -3,8 +3,8 @@ typedef struct { s16 x, y, z, flag, s, t; s32 color; } Vtx29EEBC;
 typedef struct { u8 pad0[4]; u8 w; u8 h; } Tex29EEBC;
 typedef struct { u8 pad0[0xD8]; f32 y; V29EEBC *dir; } Obj29EEBC;
 f32 func_8011B7E0(f32, f32);
-Vtx29EEBC *func_8021E37C(s32);
-void func_8021E81C(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
+Vtx29EEBC *alloc_vertices(s32);
+void queue_primitive(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
 void func_8025DAB8(V29EEBC *, f32 (*)[3]);
 Tex29EEBC *acquireObject(s32);
 extern Tex29EEBC *loadedObject;
@@ -27,7 +27,7 @@ void func_8029EEBC(Obj29EEBC *arg0) {
     if (arg0 != NULL) {
         dir = arg0->dir;
         if (dir != NULL) {
-            v = func_8021E37C(4);
+            v = alloc_vertices(4);
             if (v != NULL) {
                 pos.y = arg0->y;
                 loadedObject = acquireObject(0x1A);
@@ -73,7 +73,7 @@ void func_8029EEBC(Obj29EEBC *arg0) {
                     v[3].t = loadedObject->h << 6;
                     v[3].color = -0x80;
                     if (loadedObject != NULL) {
-                        func_8021E81C(v, 0, 0, 4, 0, loadedObject);
+                        queue_primitive(v, 0, 0, 4, 0, loadedObject);
                     }
                 }
             }

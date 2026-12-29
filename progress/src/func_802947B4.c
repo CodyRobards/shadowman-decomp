@@ -21,8 +21,8 @@ extern u8 effectColor [ ] ;
 extern EffectTexture947 * loadedObject [ ] ;
 extern EffectVector947 * gView ;
 s32 randomNext ( void ) ;
-EffectVertex947 * func_8021E37C ( s32 ) ;
-void func_8021E81C ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
+EffectVertex947 * alloc_vertices ( s32 ) ;
+void queue_primitive ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
 void spawnSprite ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
 void anglesToMatrix ( f32 * , f32 * ) ;
 void func_8023E724 ( void * , s32 , EffectVector947 * , EffectVector947 * ) ;
@@ -74,7 +74,7 @@ while ( -- count > 0 ) ;
 }
 loadedObject [ 0 ] = acquireObject ( 2 ) ;
 if ( loadedObject [ 0 ] == NULL ) return ;
-vertex = func_8021E37C ( 12 ) ;
+vertex = alloc_vertices ( 12 ) ;
 count = 3 ;
 if ( vertex == NULL ) return ;
 temp = 0.0f ;
@@ -148,7 +148,7 @@ end [ 0 ] . s = texture_2 -> width << 6 ;
 end [ 0 ] . t = texture_2 -> height << 6 ;
 end [ 0 ] . color = 0xFFFFFF80 ;
 if ( texture_2 != NULL ) {
-func_8021E81C ( vertex , 0 , 0 , 4 , 0 , texture_2 -> image ) ;
+queue_primitive ( vertex , 0 , 0 , 4 , 0 , texture_2 -> image ) ;
 }
 count -- ;
 vertex += 4 ;

@@ -1,6 +1,6 @@
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
-void *func_8021E37C(s32);
+void *alloc_vertices(s32);
 void func_8022E6D0(void *, s32, s32, void *);
 s32 func_80296698(s32);
 s32 acquireObject(s32);
@@ -63,7 +63,7 @@ void func_8029842C(void *arg0)
     }
     if (var_s2 != 0)
     {
-      temp_v0_2 = func_8021E37C(4);
+      temp_v0_2 = alloc_vertices(4);
       if (temp_v0_2 != NULL)
       {
         f32 sine;

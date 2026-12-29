@@ -13,7 +13,7 @@ typedef struct {
     f32 life;
 } Spark;
 typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
-void *func_8021E37C(s32);
+void *alloc_vertices(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 f32 randomOffset(f32);
@@ -86,7 +86,7 @@ void func_80298AF4(Spark *arg0) {
         if (trail->count >= 2) {
             loadedObject = (Texture *)acquireObject(0x18);
             if (loadedObject != NULL) {
-                verts = func_8021E37C((trail->count - 1) * 4);
+                verts = alloc_vertices((trail->count - 1) * 4);
                 if (verts != NULL) {
                     p0 = p1 = trail->points[0];
                     p0.x += 20.0f;

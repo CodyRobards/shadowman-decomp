@@ -16,8 +16,8 @@ typedef struct
   u8 pad6C[0x98];
   f32 scaleY;
 } Cam_8022E848;
-u8 *func_8021E37C(s32);
-void func_8021E81C(u8 *, s32, u8 *, u8, u8, u8 *);
+u8 *alloc_vertices(s32);
+void queue_primitive(u8 *, s32, u8 *, u8, u8, u8 *);
 void func_80222C6C(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
 extern u8 *loadedObject;
 extern u8 D_80058E68[];
@@ -30,7 +30,7 @@ s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8
     f32 x1, y1, z1;
     f32 inv;
 
-    vtx = func_8021E37C(4);
+    vtx = alloc_vertices(4);
     if (vtx == NULL) {
         return;
     }
@@ -63,5 +63,5 @@ s32 func_8022E848(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8
     func_80222C6C(vtx + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, loadedObject + arg3 * 0x10);
     func_80222C6C(vtx + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, loadedObject + arg3 * 0x10);
     func_80222C6C(vtx + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, loadedObject + arg3 * 0x10);
-    func_8021E81C(vtx, 0, D_80058E68, 4, 2, loadedObject + arg3 * 0x10);
+    queue_primitive(vtx, 0, D_80058E68, 4, 2, loadedObject + arg3 * 0x10);
 }

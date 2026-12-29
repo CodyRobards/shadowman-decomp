@@ -51,7 +51,7 @@ typedef struct
   u8 h;
   u8 w;
 } Tex;
-void *func_8021E37C(s32);
+void *alloc_vertices(s32);
 void func_80222D10(void *, s32, s32, void *, void *);
 void func_80239A94(f32);
 void func_8025DD7C(void *, s32, s32, s32);
@@ -195,7 +195,7 @@ void func_802B3758(Arg *arg0)
   step = (f32) count;
   for (i = 0; i < n; i++)
   {
-    verts = func_8021E37C((s32) ((d - 1.0f) * 4.0f));
+    verts = alloc_vertices((s32) ((d - 1.0f) * 4.0f));
     if (verts == 0)
     {
       return;

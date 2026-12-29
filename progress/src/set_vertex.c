@@ -4,7 +4,7 @@ typedef struct {
   signed char field_C; signed char field_D; signed char field_E; signed char field_F;
 } rec_t;
 extern f32 *gView;
-void func_80222BA8(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, f32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, u8 *arg11) {
+void set_vertex(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, f32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, u8 *arg11) {
     rec_t *r = (rec_t *)arg0;
     r->field_0 = (s16)((s32)(arg1 - gView[0]));
     r->field_2 = (s16)((s32)(arg2 - gView[1]));

@@ -35,7 +35,7 @@ typedef struct { u8 pad0[0x14]; f32 delta; } Clock802A12A8;
 
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
-Vtx802A12A8 *func_8021E37C(s32);
+Vtx802A12A8 *alloc_vertices(s32);
 void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
 Tex802A12A8 *acquireObject(s32);
 void func_80297174(Particle802A12A8 *, f32);
@@ -81,7 +81,7 @@ void func_802A12A8(Particle802A12A8 *p)
 
         alpha = fadeAlpha;
         if (fadeAlpha != 0) {
-            v = func_8021E37C(4);
+            v = alloc_vertices(4);
             if (v != NULL) {
                 x = p->scale * (func_801132A0(p->rotX * 0.017453294f) * 16.0f);
                 y = p->scale * (func_80113BE0(p->rotX * 0.017453294f) * 16.0f);

@@ -49,7 +49,7 @@ extern RibbonMat D_8002D3C0;
 extern RibbonTexture *loadedObject;
 extern RibbonTexture D_80036B9C;
 extern s32 D_8002C844;
-RibbonVertex *func_8021E37C(s32);
+RibbonVertex *alloc_vertices(s32);
 void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void func_80239A94(f32);
 void func_8025DD7C(RibbonDraw *, s32, s32, s32);
@@ -97,7 +97,7 @@ void func_802B50D0(Ribbon *ribbon)
 
     if (ribbon->length <= 0.0f)
         return;
-    vertices = func_8021E37C(0x190);
+    vertices = alloc_vertices(0x190);
     if (vertices == NULL)
         return;
     data = ribbon->data;

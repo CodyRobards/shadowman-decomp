@@ -62,7 +62,7 @@ extern ParticleTexture *loadedObject;
 extern ParticleTarget gCamera;
 extern ParticleClock D_8007DB78;
 void *func_80103878(s32, s32, s32);
-TrailVertex *func_8021E37C(s32);
+TrailVertex *alloc_vertices(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
 void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
 f32 randomOffset(f32);
@@ -214,7 +214,7 @@ void func_8029931C(Particle *p, Particle *parent)
   }
   if (trail != NULL && trail->count >= 2)
   {
-    vertices = func_8021E37C((trail->count - 1) * 4);
+    vertices = alloc_vertices((trail->count - 1) * 4);
     if (vertices != NULL)
     {
       spread = 6.0f;

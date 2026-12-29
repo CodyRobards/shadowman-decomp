@@ -58,7 +58,7 @@ typedef struct {
     u8 unk6C[4];
 } Obj802B;
 
-void *func_8021E37C(s32);
+void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 acquireObject(s32);
@@ -109,7 +109,7 @@ void func_802B1F74(Obj802B *arg0)
     trail = arg0->trail;
     if (trail != NULL && trail->count >= 2) {
         loadedObject = &D_80036B9C;
-        verts = func_8021E37C((trail->count - 1) * 4);
+        verts = alloc_vertices((trail->count - 1) * 4);
         if (verts != NULL) {
             idx = trail->start;
             top[0] = bot[0] = trail->pts[idx].x - arg0->pos.f.x;

@@ -29,7 +29,7 @@ typedef struct {
     s32 displayList;
     u8 pad84[8];
 } Draw;
-void *func_8021E37C(s32);
+void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
@@ -62,7 +62,7 @@ void func_802A9D24(Effect *arg0) {
     if (draw.displayList == 0) {
         return;
     }
-    verts = func_8021E37C(0x258);
+    verts = alloc_vertices(0x258);
     if (verts == NULL) {
         return;
     }

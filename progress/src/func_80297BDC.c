@@ -30,8 +30,8 @@ typedef struct
   Vec3F v[4];
   s32 n;
 } Quad97BDC;
-VtxS *func_8021E37C(s32);
-s32 func_8021E81C(void *, s32, s32, s32, s32, void *);
+VtxS *alloc_vertices(s32);
+s32 queue_primitive(void *, s32, s32, s32, s32, void *);
 s32 buildYawMatrix(f32);
 u8 *acquireObject(s32);
 extern u8 *loadedObject;
@@ -69,7 +69,7 @@ void func_80297BDC(Obj97BDC *arg0)
   {
     arg0->f54 = 0.0f;
   }
-  vtx = func_8021E37C(4);
+  vtx = alloc_vertices(4);
   if (vtx == NULL)
   {
     return;
@@ -126,7 +126,7 @@ void func_80297BDC(Obj97BDC *arg0)
   vtx[3].c = c;
   if (p != NULL)
   {
-    func_8021E81C(vtx, 0, 0, 4, 0, p);
+    queue_primitive(vtx, 0, 0, 4, 0, p);
   }
 }
 

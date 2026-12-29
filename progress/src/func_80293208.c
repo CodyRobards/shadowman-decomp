@@ -47,8 +47,8 @@ s32 func_80109A78();
 s32 randomNext();
 f32 func_80113BE0(f32);                             /* extern */
 s32 setMem();
-s16 *func_8021E37C();
-s32 func_8021E81C();
+s16 *alloc_vertices();
+s32 queue_primitive();
 s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
 s32 anglesToMatrix();
 s32 func_80239F50();
@@ -376,7 +376,7 @@ void func_80293208(void *arg0) {
                 var_s4_3 = 0;
                 var_s2 = (Vec93208 *)D_8007B3CC;
                     do {
-                        temp_v0_4 = func_8021E37C(8);
+                        temp_v0_4 = alloc_vertices(8);
                         if (temp_v0_4 != NULL) {
                             ((Vtx16 *)temp_v0_4)[0].x = (s16) (s32) ((((Vec93208 *)&D_8007B3C0)[var_s4_3].x - temp_fs0_2) - ((Vec93208 *)gView)->x);
                             ((Vtx16 *)temp_v0_4)[0].y = (s16) (s32) (((Vec93208 *)&D_8007B3C0)[var_s4_3].y - ((Vec93208 *)gView)->y);
@@ -435,9 +435,9 @@ void func_80293208(void *arg0) {
                             ((Vtx16 *)temp_v0_4)[7].t = (s16) (((Tex93208 *)loadedObject)->h << 6);
                             ((Vtx16 *)temp_v0_4)[7].c = -0xE0;
                             if (loadedObject != NULL) {
-                                func_8021E81C(temp_v0_4, 0, 0, 4, 0, loadedObject + 0x10);
+                                queue_primitive(temp_v0_4, 0, 0, 4, 0, loadedObject + 0x10);
                                 if (loadedObject != NULL) {
-                                    func_8021E81C((s8 *) temp_v0_4 + 0x40, 0, 0, 4, 0, loadedObject + 0x10);
+                                    queue_primitive((s8 *) temp_v0_4 + 0x40, 0, 0, 4, 0, loadedObject + 0x10);
                                 }
                             }
                         }
@@ -515,7 +515,7 @@ void func_80293208(void *arg0) {
                 if (loadedObject == NULL) {
                     return;
                 }
-                temp_v0_4 = func_8021E37C(0xC);
+                temp_v0_4 = alloc_vertices(0xC);
                 if (temp_v0_4 != NULL) {
                     temp_fs0_4 = 32.0f;
                     func_8023E724(D_80075518, **(s32 **)((s32 **)D_80036A88 + var_s4_3), D_80036B1C, &vE8);
@@ -574,7 +574,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[3].t = (s16) (((Tex93208 *)loadedObject)->h << 6);
                     ((Vtx16 *)temp_v0_4)[3].c = -0x80;
                     if (loadedObject != NULL) {
-                        func_8021E81C(temp_v0_4, 0, 0, 4, 0, (char *)loadedObject + 0x10);
+                        queue_primitive(temp_v0_4, 0, 0, 4, 0, (char *)loadedObject + 0x10);
                     }
                     }
                 }

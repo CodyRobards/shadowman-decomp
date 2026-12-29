@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x10]; } TexB808;
 typedef struct { u8 pad0[0x3C]; f32 mtx[9]; } CamB808;
 
 f32 func_80113BE0(f32);
-VtxB808 *func_8021E37C(s32);
+VtxB808 *alloc_vertices(s32);
 void func_80222C6C(VtxB808 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, TexB808 *);
 void func_80222D10(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
 void func_802397D0(f32 *);
@@ -66,7 +66,7 @@ void func_802DB808(u8 alpha)
         }
         width = span / n * 1.45f;
         v = 0.0f;
-        verts = func_8021E37C(4);
+        verts = alloc_vertices(4);
         if (verts == NULL) {
             break;
         }
@@ -96,7 +96,7 @@ void func_802DB808(u8 alpha)
 
         nv = 0;
         last = next.x;
-        verts = func_8021E37C((n - 2) * 4);
+        verts = alloc_vertices((n - 2) * 4);
         if (verts == NULL) {
             break;
         }
@@ -140,7 +140,7 @@ void func_802DB808(u8 alpha)
         }
         func_80222D10(verts, nv, 4, loadedObject + 3, &origin);
 
-        verts = func_8021E37C(4);
+        verts = alloc_vertices(4);
         if (verts == NULL) {
             break;
         }

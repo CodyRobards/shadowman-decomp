@@ -39,9 +39,9 @@ extern Tex *loadedObject;
 extern Vec3 *gView;
 
 Tex *acquireObject(s32);
-Vtx *func_8021E37C(s32);
+Vtx *alloc_vertices(s32);
 void func_8025DAB8(void *, f32 (*)[3]);
-void func_8021E81C(Vtx *, s32, s32, s32, s32, void *);
+void queue_primitive(Vtx *, s32, s32, s32, s32, void *);
 
 void func_8029A05C(Arg0 *arg0) {
     Vec3 rows[4];
@@ -67,7 +67,7 @@ void func_8029A05C(Arg0 *arg0) {
     if (loadedObject == NULL) {
         return;
     }
-    v = func_8021E37C(4);
+    v = alloc_vertices(4);
     if (v == NULL) {
         return;
     }
@@ -107,6 +107,6 @@ void func_8029A05C(Arg0 *arg0) {
         idx = (s32)(arg0->frame - *(f32 *)0x215A90) | 0x80000000;
     }
     if (loadedObject != NULL) {
-        func_8021E81C(v, 0, 0, 4, 0, (u8 *)loadedObject + idx * 16);
+        queue_primitive(v, 0, 0, 4, 0, (u8 *)loadedObject + idx * 16);
     }
 }

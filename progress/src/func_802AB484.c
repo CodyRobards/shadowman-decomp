@@ -37,7 +37,7 @@ extern Vec D_80036B1C;
 extern Vec *gView;
 extern Texture *loadedObject;
 extern Texture *D_8005E90C;
-Vertex *func_8021E37C(s32);
+Vertex *alloc_vertices(s32);
 void func_80222D10(Vertex *, u32, s32, Texture *, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 Texture *acquireObject(s32);
@@ -122,7 +122,7 @@ void func_802AB484(Effect *effect) {
     }
     for (i = 0; i < 5; i++) {
         if (trails->counts[i] < 2) continue;
-        verts = func_8021E37C((trails->counts[i] - 1) * 4);
+        verts = alloc_vertices((trails->counts[i] - 1) * 4);
         if (verts == 0) return;
         low = trails->points[i][0];
         high = low;

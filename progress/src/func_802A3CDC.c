@@ -20,7 +20,7 @@ typedef struct { u8 pad0[0x14]; f32 unk14; u8 pad18[0x80]; } State;
 
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
-void *func_8021E37C(s32);
+void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void *acquireObject(s32);
 extern u8 *loadedObject;
@@ -75,7 +75,7 @@ void func_802A3CDC(Obj *arg0)
         if (trail->count >= 2) {
             a = arg0->unk54 / arg0->unk50 * 140.0f;
             if (a != 0) {
-                verts = func_8021E37C((trail->count - 1) * 4);
+                verts = alloc_vertices((trail->count - 1) * 4);
                 if (verts != NULL) {
                     if (arg0->unk72 == 0) {
                         r = arg0->unk54 / arg0->unk50 * 108.0f;

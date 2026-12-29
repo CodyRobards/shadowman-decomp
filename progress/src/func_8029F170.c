@@ -81,8 +81,8 @@ extern ProjectResult D_8006A510;
 extern s8 D_800755D9;
 
 f32 func_8011B7E0(f32, f32);
-ProjectVertex *func_8021E37C(s32);
-void func_8021E81C(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
+ProjectVertex *alloc_vertices(s32);
+void queue_primitive(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
 void func_80239974(f32 *, f32 *, f32 *);
 f32 func_802403D4(ProjectVec *, ProjectVec *, f32);
 void func_8025DAB8(ProjectVec *, f32 *);
@@ -149,7 +149,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     if (result->type != 1) return;
     normal = result->collision->normals + result->hit->normal;
     if (!normal) return;
-    vertices = func_8021E37C(4);
+    vertices = alloc_vertices(4);
     if (!vertices) return;
 
     depth = __builtin_fabs((f64)hit) * *(f64 *)0x215DF0;
@@ -215,7 +215,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
         vertices[3].t = texCoord << 6;
     }
     if (p8002C1B0) {
-        func_8021E81C(vertices, 0, 0, 4, 0, p8002C1B0);
+        queue_primitive(vertices, 0, 0, 4, 0, p8002C1B0);
     }
 }
 

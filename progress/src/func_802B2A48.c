@@ -48,7 +48,7 @@ extern RibbonMat D_8002D3C0;
 extern RibbonTexture *loadedObject;
 extern RibbonTexture D_80036B9C[];
 extern s32 D_8002C844;
-RibbonVertex *func_8021E37C(s32);
+RibbonVertex *alloc_vertices(s32);
 void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void func_80222C6C(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
 void func_80239A94(f32);
@@ -118,7 +118,7 @@ void func_802B2A48(Ribbon *ribbon)
         return;
 
     for (pass = 0; pass < passes; pass++) {
-        vertices = func_8021E37C(0x190);
+        vertices = alloc_vertices(0x190);
         if (vertices == NULL)
             return;
         alpha = draw.alpha;
