@@ -72,23 +72,33 @@ typedef struct
   u8 padC[0x14];
   s16 groupCount;
 } LitMap;
-extern LitMap *D_8005E9F0;
-extern LitColor *D_8005E9F8;
-extern Vec3f D_8005EA30;
-extern LitWorld *D_80061A10;
-extern LitSave D_80061A20[];
-extern u32 D_80069720;
-inline static float inline_fn(f32 arg0, f32 arg1)
+extern LitMap *gCurrentLevel;
+extern LitColor *gShadeTable;
+extern Vec3f gLevelOrigin;
+extern LitWorld *gActiveModel;
+extern LitSave gSavedShades[];
+extern u32 gSavedShadeCount;
+/* Kept as helpers so the shade math groups exactly as the target does. */
+inline static float fmul(f32 a, f32 b)
 {
-  return arg0 * arg1;
+  return a * b;
 }
 
-inline static float inline_fn2(f32 arg0, f32 arg1)
+inline static float fdiv(f32 a, f32 b)
 {
-  return arg0 / arg1;
+  return a / b;
 }
 
-void func_80237054(Light *light)
+/**
+ * Bakes one light into the level's vertex shade table. It walks every lit group of the current
+ * level, skips groups outside lightRadius + group radius, and for each polygon vertex inside the
+ * light's range adds the light's colour (scaled by the diffuse term of the vertex normal times the
+ * distance falloff) to gShadeTable[poly->color], clamping each channel to 255. The shade's original
+ * RGBA is copied into gSavedShades once per colour - up to 4000 entries, which also ends the pass -
+ * so the level lighting can be restored afterwards. The light's position is remembered in
+ * light->lastPos and rebased onto gLevelOrigin first.
+ */
+void accumulate_light_shades(Light *light)
 {
   Vec3f pos;
   Vec3f d;
@@ -118,11 +128,11 @@ void func_80237054(Light *light)
   light->lastPos.y = pos.y;
   pos.z = light->pos.z;
   light->lastPos.z = pos.z;
-  pos.x -= D_8005EA30.x;
-  pos.y -= D_8005EA30.y;
-  pos.z -= D_8005EA30.z;
-  grp = D_8005E9F0->groups;
-  for (i = 0; i < D_8005E9F0->groupCount; i++, grp++)
+  pos.x -= gLevelOrigin.x;
+  pos.y -= gLevelOrigin.y;
+  pos.z -= gLevelOrigin.z;
+  grp = gCurrentLevel->groups;
+  for (i = 0; i < gCurrentLevel->groupCount; i++, grp++)
   {
     f32 rad;
     d.x = grp->x - pos.x;
@@ -139,14 +149,14 @@ void func_80237054(Light *light)
         LitWorld *world;
         u16 areaIndex;
         LitArea *areaPtr;
-        world = D_80061A10;
+        world = gActiveModel;
         areaIndex = grp->area;
         areaPtr = &world->areas[areaIndex];
         poly = &world->polys[areaPtr->firstPoly];
     }
     for (j = 0; j < grp->polyCount; j++, poly++)
     {
-      v = &D_80061A10->verts[poly->vtx * 3];
+      v = &gActiveModel->verts[poly->vtx * 3];
       d.x = v[0] - pos.x;
       d.y = v[1] - pos.y;
       d.z = v[2] - pos.z;
@@ -155,7 +165,7 @@ void func_80237054(Light *light)
       {
         continue;
       }
-      c = &D_8005E9F8[poly->color];
+      c = &gShadeTable[poly->color];
       {
         f32 *out = &dot;
         *out = c->nx * d.x;
@@ -166,25 +176,25 @@ void func_80237054(Light *light)
       {
         continue;
       }
-      dot = inline_fn(dot, dot);
+      dot = fmul(dot, dot);
       if (dist != 0.0f)
       {
-        dot = inline_fn2(dot, dist);
+        dot = fdiv(dot, dist);
       }
-      f = 1.0f - inline_fn2(dist, range);
-      f = inline_fn(inline_fn(f, f), dot);
-      r = inline_fn(f, light->r);
-      g = inline_fn(f, light->g);
-      b = inline_fn(f, light->b);
-      if (D_80069720 >= 4000)
+      f = 1.0f - fdiv(dist, range);
+      f = fmul(fmul(f, f), dot);
+      r = fmul(f, light->r);
+      g = fmul(f, light->g);
+      b = fmul(f, light->b);
+      if (gSavedShadeCount >= 4000)
       {
         return;
       }
       if (c->used == 0)
       {
-        D_80061A20[D_80069720].color = c;
-        D_80061A20[D_80069720].saved = *((s32 *) (&c->r));
-        D_80069720++;
+        gSavedShades[gSavedShadeCount].color = c;
+        gSavedShades[gSavedShadeCount].saved = *((s32 *) (&c->r));
+        gSavedShadeCount++;
         c->used = 1;
       }
       r += c->r;
