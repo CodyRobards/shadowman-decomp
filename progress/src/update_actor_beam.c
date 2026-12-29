@@ -24,7 +24,7 @@ extern VecA550 gBeamSoundPos[];
 extern s32 gLevelId;
 extern s32 gUpdateFlags;
 extern u8 gFreezeUpdates;
-void *play_sound_at(s32, s32, u16);
+void *play_sound_at(void *, s32, u16);
 u32 randomNext(void);
 void draw_line(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
 f32 randomOffset(f32);
@@ -33,10 +33,10 @@ void update_actor(void);
 void spawnEffect(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 /**
- * Per-frame behavior for the beam actor: runs the generic actor update, then mode 1 draws a white
- * vertical beam above the actor, while mode 2 adds five purple spokes to fixed points around it,
- * starts a looping sound at each point that has none yet, and spawns purple particle bursts there (the
- * point ring is mirrored in levels 3 and 19).
+ * Per-frame behavior for the beam actor: runs the generic actor update, then mode 1 draws a
+ * white vertical beam above the actor, while mode 2 adds five purple spokes to fixed points
+ * around it, starts a looping sound at each point that has none yet, and spawns purple particle
+ * bursts there (the point ring is mirrored in levels 3 and 19).
  */
 void update_actor_beam(ObjectA550 *obj)
 {
@@ -126,7 +126,7 @@ void update_actor_beam(ObjectA550 *obj)
         if (gBeamSounds[i] == NULL)
         {
           gBeamSoundPos[i] = point;
-          gBeamSounds[i] = play_sound_at((s32) &gBeamSoundPos[i], 0x7F, 0xE8);
+          gBeamSounds[i] = play_sound_at(&gBeamSoundPos[i], 0x7F, 0xE8);
         }
         loadedObject = D_80036B9C;
         draw_line(&actor->pos, &point, randomOffset(1.5f) + 6.0f, 0, 60, 2, 0, colors);

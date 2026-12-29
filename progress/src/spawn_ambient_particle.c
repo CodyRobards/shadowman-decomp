@@ -11,7 +11,7 @@ extern char D_80036C28[];
 s32 randomNext(void);
 void *spawn_particle(s32, s32, void *);
 
-void *func_802978E4(s32 arg0, s32 arg1, f32 arg2) {
+void *spawn_ambient_particle(s32 arg0, s32 arg1, f32 arg2) {
     Rec *r;
     s32 t;
     r = spawn_particle(arg0, arg1, D_80036C28);
