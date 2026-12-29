@@ -111,6 +111,8 @@ static inline SpawnNode *popNode(void) {
  * quota check), picks the entry to use, fills position, direction and flags,
  * applies the optional random-scale and view-space direction offsets, runs the
  * definition's init hook, and links the node into the active list.
+ * The odd `*&find` spelling is load-bearing: it changes how the parameters
+ * are allocated to registers and must stay for the byte match.
  */
 SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags, s32 find, s32 id) {
     SpawnDef *info = def;
