@@ -69,6 +69,12 @@ inline static u8 *inline_fn()
   return &D_25EB34;
 }
 
+/**
+ * Updates a level transition trigger. In state 0 it checks the player is near the transition origin
+ * with clear line-of-sight, plays a level-specific sound, positions the transition, starts camera
+ * motion and advances to state 1. In later states it counts a timer down (or waits for input) to
+ * finish the transition, restoring the spawn type and notifying the linked transition object.
+ */
 void update_transition(Transition *transition)
 {
   TransitionVector position;
