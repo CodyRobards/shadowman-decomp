@@ -249,7 +249,7 @@ void update_effect(CollisionOwner *owner)
                 magnitude += *((f64 *) 0x2162D8);
               }
               add_camera_shake((f32) magnitude, &owner->pos, 3, best->id + 0x16);
-              spawn_effect_actor(*((f32 *) 0x2162E0), (s32) (&D_80075518), best->id, 0);
+              spawn_effect_actor(*((f32 *) 0x2162E0), &D_80075518, best->id, 0);
             }
             else
             {
