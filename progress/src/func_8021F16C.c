@@ -3,7 +3,7 @@ inline static int __repair_inline(s32 a, s32 b)
   return a > b;
 }
 
-extern float D_8002D204;
+extern float screenScaleY;
 extern char D_80056A00[];
 extern s32 D_80058E08;
 void func_8021F16C(s32 arg0)
@@ -16,7 +16,7 @@ void func_8021F16C(s32 arg0)
   s32 key;
   f32 temp;
   temp = (f32) (((s32) (arg0 << 0x10)) >> 0xF);
-  delta = (s32) (temp * D_8002D204);
+  delta = (s32) (temp * screenScaleY);
   n = D_80058E08;
   var_a0 = D_80056A00;
   var_a1 = 0;

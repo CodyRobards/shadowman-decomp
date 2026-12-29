@@ -3,7 +3,7 @@ typedef struct { GfxCmd main[0x200]; GfxCmd second[0x80]; GfxCmd third[0x80]; u8
 extern FrameLists D_80053910[];
 extern s32 D_8002C240;
 extern u32 D_8002C114[];
-extern u32 D_8002C11C;
+extern u32 menuAssetBase;
 extern s32 D_800591E0;
 extern GfxCmd *D_80053878;
 extern GfxCmd *D_8005387C;
@@ -37,7 +37,7 @@ void func_8021DDE8(void)
     D_800569A0 = r + 0x80;
     GCMD(D_8005387C++, 0xDB060000, 0);
     GCMD(D_8005387C++, 0xDB060004, D_8002C114[i]);
-    GCMD(D_8005387C++, 0xDB060008, D_8002C11C);
+    GCMD(D_8005387C++, 0xDB060008, menuAssetBase);
     GCMD(D_8005387C++, 0xE7000000, 0);
     GCMD(D_80056998++, 0xE7000000, 0);
     GCMD(D_80056998++, 0xE3001001, 0);

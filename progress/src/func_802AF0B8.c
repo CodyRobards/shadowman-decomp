@@ -47,7 +47,7 @@ f32 func_8011BA50(f32, f32);
 void func_8022B114(s32, f32, f32, f32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_80239AEC(Vec3 *, f32 *);
+void anglesToMatrix(Vec3 *, f32 *);
 void func_80297254(Part *);
 void func_80299D50(s32, Vec3 *, s32 *, f32, f32, s32);
 void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
@@ -101,7 +101,7 @@ void func_802AF0B8(Obj *arg0) {
                     sp50.y *= f;
                     sp50.z *= f;
                 }
-                func_80239AEC(&p->rot, sp60);
+                anglesToMatrix(&p->rot, sp60);
                 x = sp50.x;
                 y = sp50.y;
                 z = sp50.z;

@@ -50,7 +50,7 @@ s32 setMem();
 s16 *func_8021E37C();
 s32 func_8021E81C();
 s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
-s32 func_80239AEC();
+s32 anglesToMatrix();
 s32 func_80239F50();
 s32 func_8023E724();
 s32 func_80268AF8();
@@ -342,7 +342,7 @@ void func_80293208(void *arg0) {
         if (temp_fv1f < temp_fv0f_2) {
             ((S2B0 *)&D_8007B2B0)->b0 = temp_fv0f_2 - temp_fv1f;
         }
-        func_80239AEC(&D_8007B2B0, D_8007B2E0);
+        anglesToMatrix(&D_8007B2B0, D_8007B2E0);
         loadedObject = acquireObject(0x14);
         if (loadedObject != NULL) {
             for (var_s6 = 0; var_s6 < var_s7; var_s6++) {
@@ -521,7 +521,7 @@ void func_80293208(void *arg0) {
                     func_8023E724(D_80075518, **(s32 **)((s32 **)D_80036A88 + var_s4_3), D_80036B1C, &vE8);
                     for (var_s6 = 3; var_s6 > 0; var_s6--, temp_v0_4 = (char *)temp_v0_4 + 0x40) {
                     vC8.z = randomNext() % 360;
-                    func_80239AEC(&vC8, D_8007B310);
+                    anglesToMatrix(&vC8, D_8007B310);
                     tri[0].x = randomNext() % 32 - 16;
                     tri[0].y = randomNext() % 32 - 32;
                     tri[0].z = randomNext() % 32 - 32;

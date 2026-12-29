@@ -27,10 +27,10 @@ extern void func_8021F8CC(f32, f32, f32, f32, f32, f32,
                          s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void func_80221CE8(const void *, char *, s32, s32, s32, Color, f32, f32);
 extern const char *func_802DB2C4(u16);
-extern const u8 D_100F80[];
+extern const u8 menuFont[];
 extern const char D_20B078[], D_20B210[], D_20B280[];
-extern s32 D_8002C11C;
-extern f32 D_8002D200, D_8002D204;
+extern s32 menuAssetBase;
+extern f32 screenScaleX, screenScaleY;
 extern MenuEntry D_80030630[];
 extern const char *D_80030BD4[], *D_80030BEC[], *D_80030C04[], *D_80030C1C[];
 extern u32 D_80052774;
@@ -40,7 +40,7 @@ extern s32 *D_80074C20;
 extern u8 D_80074C32, D_80074C33, D_80074C34, D_80074C35, D_80074C36;
 extern u32 D_80074C40;
 extern MenuState D_8007DB78;
-extern u8 D_8007DC06;
+extern u8 menuLanguage;
 
 void func_8025E214(void) {
     Color color;
@@ -52,7 +52,7 @@ void func_8025E214(void) {
     s32 col;
     s32 i;
 
-    func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, D_8002D200, D_8002D204, 320, 240, D_8002C11C + 0x200, D_8002C11C, 0, 1, 255, 255, 255, 255);
+    func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 320, 240, menuAssetBase + 0x200, menuAssetBase, 0, 1, 255, 255, 255, 255);
     if (++D_80074C33 >= 12) {
         D_80074C33 = 0;
     }
@@ -65,7 +65,7 @@ void func_8025E214(void) {
         color.r = 255;
         color.g = color.b = 0;
     }
-    func_8021F8CC(x, y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
+    func_8021F8CC(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
 
     if ((D_80030630[D_80074C36].flags & 8) && (D_80030630[D_80074C36].flags & D_80074C32)) {
         textY = 0;
@@ -81,8 +81,8 @@ void func_8025E214(void) {
         switch (D_80074C40 / 180) {
         case 0:
             if (D_80030630[D_80074C36].count != -1) {
-                func_801186D0(text, D_20B078, D_80030630[D_80074C36].names[D_8007DC06], D_80030630[D_80074C36].count);
-} else if (D_80030630[D_80074C36].id == 7) { if (D_80074C32 == 2) { func_8011BFB0(text, D_80030BD4[D_8007DC06]); } else { func_8011BFB0(text, D_80030630[D_80074C36].names[D_8007DC06]); } } else { func_8011BFB0(text, D_80030630[D_80074C36].names[D_8007DC06]); }
+                func_801186D0(text, D_20B078, D_80030630[D_80074C36].names[menuLanguage], D_80030630[D_80074C36].count);
+} else if (D_80030630[D_80074C36].id == 7) { if (D_80074C32 == 2) { func_8011BFB0(text, D_80030BD4[menuLanguage]); } else { func_8011BFB0(text, D_80030630[D_80074C36].names[menuLanguage]); } } else { func_8011BFB0(text, D_80030630[D_80074C36].names[menuLanguage]); }
             textY = 205;
             break;
         case 1:
@@ -92,13 +92,13 @@ void func_8025E214(void) {
                 textY = 200;
                 break;
             case 1:
-                func_801186D0(text, D_20B280, func_802DB2C4(D_8006A4D0.values[8]), func_802DB2C4(D_8006A4D0.values[9]), func_802DB2C4(D_8006A4D0.values[6]), D_80030C1C[D_8007DC06]);
+                func_801186D0(text, D_20B280, func_802DB2C4(D_8006A4D0.values[8]), func_802DB2C4(D_8006A4D0.values[9]), func_802DB2C4(D_8006A4D0.values[6]), D_80030C1C[menuLanguage]);
                 textY = 205;
                 break;
             }
             break;
         }
-        func_80221CE8(D_100F80, text, 0, textY, 1, color, 1.0f, 1.0f);
+        func_80221CE8(menuFont, text, 0, textY, 1, color, 1.0f, 1.0f);
     }
 
     i = 0;
@@ -126,7 +126,7 @@ void func_8025E214(void) {
                         color.a = 128;
                     }
                 }
-                func_8021F8CC(x, y, 0.0f, 0.0f, D_8002D200, D_8002D204, 32, 24, D_80074C20[D_80030630[i].icon] + 32, D_80074C20[D_80030630[i].icon], 0, 0, color.r, color.g, color.b, color.a);
+                func_8021F8CC(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[D_80030630[i].icon] + 32, D_80074C20[D_80030630[i].icon], 0, 0, color.r, color.g, color.b, color.a);
             }
         }
     }

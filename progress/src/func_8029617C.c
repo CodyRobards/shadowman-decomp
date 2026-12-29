@@ -30,7 +30,7 @@ void *func_80109918(s32, s32, u16);
 void func_80109A1C(void *);
 u32 randomNext(void);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
-void func_80239AEC(f32 *, f32 *);
+void anglesToMatrix(f32 *, f32 *);
 void func_802947B4(void);
 void updateEffectParticles(ParticleState9617C *, u8 *, s32, s32);
 s32 acquireObject(s32);
@@ -83,7 +83,7 @@ void func_8029617C(void)
                 D_80036964->points[i].y -= D_80036964->points[i].y / (f32)((s32)randomNext() % 32 + 48);
                 D_80036964->points[i].z -= D_80036964->points[i].z / (f32)((s32)randomNext() % 32 + 48);
                 point = D_80036964->points[i];
-                func_80239AEC(&D_80036964->angles[i].x, m);
+                anglesToMatrix(&D_80036964->angles[i].x, m);
                 D_80036964->angles[i].x += 4.0f;
                 D_80036964->angles[i].y += 16.0f;
                 D_80036964->angles[i].z += 8.0f;

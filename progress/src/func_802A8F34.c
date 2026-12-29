@@ -3,7 +3,7 @@ typedef struct {
 } Vec_func_802A8F34;
 
 s32 randomNext(void);
-void func_80239AEC(Vec_func_802A8F34 *, f32 (*)[3]);
+void anglesToMatrix(Vec_func_802A8F34 *, f32 (*)[3]);
 void func_8029B4A0(s32, Vec_func_802A8F34 *, f32, s32);
 extern Vec_func_802A8F34 D_80036DB4;
 
@@ -25,7 +25,7 @@ void func_802A8F34(s32 arg0) {
         angles.x = randomNext() % 360;
         angles.y = randomNext() % 360;
         angles.z = randomNext() % 360;
-        func_80239AEC(&angles, m);
+        anglesToMatrix(&angles, m);
         rotate_func_802A8F34(&D_80036DB4, m, &out);
         out.x *= scale;
         out.y *= scale;

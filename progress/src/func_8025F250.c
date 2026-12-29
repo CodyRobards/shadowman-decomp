@@ -15,9 +15,9 @@ extern s32 D_80031114;
 extern Pair D_80044E84;
 extern s16 D_80044E9A;
 extern s32 *D_80052778;
-extern u8 D_80074C37;
-extern u8 D_80074C38;
-extern u8 D_80074C39;
+extern u8 menuCursorCol;
+extern u8 menuCursorRow;
+extern u8 menuSelection;
 extern s32 *D_80074C44;
 extern s32 gAltViewActive;
 extern s32 D_800753E4;
@@ -26,27 +26,27 @@ extern s32 gCamera;
 extern s8 D_80075F22;
 extern u8 D_8007DB78[];
 typedef struct { u8 pad[2]; u8 flag; u8 rest[25]; } Ent;
-extern Ent D_800309F0[];
+extern Ent menuEntries[];
 void func_8025F250(void)
 {
   if (D_8002D424 & 4) {
-    if (D_80074C37 != 0) { D_80074C37 -= 1; D_80074C39 -= 1; }
-    else { D_80074C37 = 3; D_80074C39 += 3; }
+    if (menuCursorCol != 0) { menuCursorCol -= 1; menuSelection -= 1; }
+    else { menuCursorCol = 3; menuSelection += 3; }
   } else if (D_8002D424 & 8) {
-    if (D_80074C37 < 3U) { D_80074C37 += 1; D_80074C39 += 1; }
-    else { D_80074C37 = 0; D_80074C39 -= 3; }
+    if (menuCursorCol < 3U) { menuCursorCol += 1; menuSelection += 1; }
+    else { menuCursorCol = 0; menuSelection -= 3; }
   }
   if (D_8002D424 & 1) {
-    if (D_80074C38 != 0) { D_80074C38 -= 1; D_80074C39 -= 4; }
-    else { D_80074C38 = 4; D_80074C39 += 0x10; }
+    if (menuCursorRow != 0) { menuCursorRow -= 1; menuSelection -= 4; }
+    else { menuCursorRow = 4; menuSelection += 0x10; }
   } else if (D_8002D424 & 2) {
-    if (D_80074C38 < 4U) { D_80074C38 += 1; D_80074C39 += 4; }
-    else { D_80074C38 = 0; D_80074C39 -= 0x10; }
+    if (menuCursorRow < 4U) { menuCursorRow += 1; menuSelection += 4; }
+    else { menuCursorRow = 0; menuSelection -= 0x10; }
   }
   if (D_8002D424 & 0x700) {
-    if (D_80074C39 < 0x11U) {
-      if (D_800309F0[D_80074C39].flag != 0) {
-        D_80031114 = D_80074C39;
+    if (menuSelection < 0x11U) {
+      if (menuEntries[menuSelection].flag != 0) {
+        D_80031114 = menuSelection;
         {
           u8 *p = gActorSlots;
           D_80044E84.a = *(s32 *)(p + 4);
@@ -74,7 +74,7 @@ void func_8025F250(void)
         D_8002C1BC = 1;
         D_80052778 = &D_25FB40;
       }
-    } else if (D_80074C39 == 0x13) {
+    } else if (menuSelection == 0x13) {
       D_80074C44 = &D_25EB34;
       D_8002C1BC = 1;
       D_80052778 = &D_25FB40;

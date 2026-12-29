@@ -5,7 +5,7 @@ extern u8 D_8007DC30[];
 extern u16 D_80075534;
 extern Entry_80260888 D_80074C50[];
 extern s32 D_80074BB0;
-extern Count_80260888 D_80030610[];
+extern Count_80260888 entryStats[];
 extern Stats_80260888 D_80075F20;
 extern s32 D_20B410[];
 extern u8 D_80075518[];
@@ -36,9 +36,9 @@ s32 func_80260888(s32 key) {
             if (D_80074C50[i].key == key) {
                 func_8026E1F0(D_80074C50[i].text);
                 if (D_80074BB0 >= 16) {
-                    D_80030610[D_80074BB0 - 16].count++;
+                    entryStats[D_80074BB0 - 16].count++;
                 } else {
-                    D_80030610[D_80074BB0].count++;
+                    entryStats[D_80074BB0].count++;
                 }
                 break;
             }

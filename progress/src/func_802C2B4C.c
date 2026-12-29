@@ -3,7 +3,7 @@ s32 func_802383C0(void *);
 s32 func_802397D0(s32);
 s32 func_8023981C(s32);
 s32 func_802398C8(f32 *, f32 *, f32 *);
-s32 func_80239AEC(void *, f32 *);
+s32 anglesToMatrix(void *, f32 *);
 extern s32 loadedObject;
 extern s32 gView;
 extern s32 D_80074BF4;
@@ -37,7 +37,7 @@ void func_802C2B4C(void *arg0)
     ((__repair_record_temp_s1 *) temp_s1)->field_18 = 0;
     ((__repair_record_temp_s1 *) temp_s1)->field_1C = *((f32 *) 0x218388);
     ((__repair_record_temp_s1 *) temp_s1)->field_20 = *((f32 *) 0x21838C);
-    func_80239AEC(temp_s1 + 0x18, sp10);
+    anglesToMatrix(temp_s1 + 0x18, sp10);
     ((__repair_record_temp_s1 *) temp_s1)->field_24 = 0;
     ((__repair_record_temp_s1 *) temp_s1)->field_28 = *((f32 *) 0x218390);
     ((__repair_record_temp_s1 *) temp_s1)->field_2C = *((f32 *) 0x218394);

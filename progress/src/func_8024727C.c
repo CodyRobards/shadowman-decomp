@@ -3,7 +3,7 @@ extern s32 func_802383C0(void *);
 extern void func_802397D0(f32 *);
 extern void func_8023981C(f32 *);
 extern void func_802398C8(f32 *, f32 *, f32 *);
-extern void func_80239AEC(void *, f32 *);
+extern void anglesToMatrix(void *, f32 *);
 extern void func_8023B714(void *, void *, void *);
 extern s32 loadedObject;
 extern s32 gActorSlots[];
@@ -25,7 +25,7 @@ void func_8024727C(void *arg0, s32 arg1)
     *((f32 *) (inline_fn(arg0) + 0x18)) = *((f32 *) 0x202C68);
     *((s32 *) (inline_fn(arg0) + 0x20)) = 0;
     *((f32 *) (inline_fn(arg0) + 0x1C)) = *((f32 *) 0x202C68);
-    func_80239AEC(inline_fn(arg0) + 0x18, &sp10[0]);
+    anglesToMatrix(inline_fn(arg0) + 0x18, &sp10[0]);
     sp30[1] = *((f32 *) (inline_fn(arg0) + 0x24));
     sp30[2] = *((f32 *) (inline_fn(arg0) + 0x28));
     sp30[3] = *((f32 *) (inline_fn(arg0) + 0x2C));

@@ -18,7 +18,7 @@ extern s32 D_8006A4FC;
 extern s32 D_8006A504;
 extern u8 gCamera[];
 void func_8022F9D8(Seq *);
-void func_80239AEC(f32 *, f32 *);
+void anglesToMatrix(f32 *, f32 *);
 void func_8023B094(void *);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_80246720(Obj *, u8 *);
@@ -27,7 +27,7 @@ void func_8023DD00(u8 *arg0, Obj *obj) {
     s32 i;
 
     D_8006A4FC = (s32)arg0;
-    func_80239AEC((f32 *)(arg0 + 0x18), (f32 *)(arg0 + 0x34));
+    anglesToMatrix((f32 *)(arg0 + 0x18), (f32 *)(arg0 + 0x34));
     if (arg0 == gCamera) {
         func_8023B094(arg0);
     }

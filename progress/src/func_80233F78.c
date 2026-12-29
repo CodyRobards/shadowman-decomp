@@ -16,7 +16,7 @@ typedef struct {
     f32 invAspect;
 } Camera;
 void func_80234780(void);
-void func_80239AEC(f32 *, f32 *);
+void anglesToMatrix(f32 *, f32 *);
 void func_80239D9C(f32 *, f32 *);
 extern Camera *gView;
 
@@ -48,7 +48,7 @@ void func_80233F78(Camera *cam)
     cam->invAspect = 1.0f / cam->aspect;
     gView = cam;
     func_80239D9C(cam->angles, cam->view);
-    func_80239AEC(cam->angles, cam->inverse);
+    anglesToMatrix(cam->angles, cam->inverse);
     xform((f32 *)&work, (f32 *)&cam->pos, cam->view);
     cam->viewPos.x = -work.x;
     cam->viewPos.y = -work.y;

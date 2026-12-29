@@ -1,19 +1,19 @@
 extern s32 D_25F1E8;
-extern s32 D_8002C11C;
+extern s32 menuAssetBase;
 extern s8 D_8002C1BC;
-extern s32 D_800309F0;
+extern s32 menuEntries;
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s32 *D_80052778;
 extern s32 D_80074BB0;
-extern s32 D_80074C24;
-extern s32 D_80074C28;
-extern u32 D_80074C2C;
-extern s8 D_80074C30;
-extern s8 D_80074C31;
-extern s8 D_80074C37;
-extern s8 D_80074C38;
-extern u8 D_80074C39;
+extern s32 menuIconPal;
+extern s32 menuPreviewBase;
+extern u32 menuPreviewStep;
+extern s8 menuPreviewIcon;
+extern s8 menuPreviewFlip;
+extern s8 menuCursorCol;
+extern s8 menuCursorRow;
+extern u8 menuSelection;
 extern s32 D_8007DB78;
 extern s32 D_8007DC30;
 void func_8022B090(void);
@@ -40,17 +40,17 @@ void func_8025FB78(void)
   D_8002C1BC = 1;
   D_80052778 = &D_25F1E8;
   func_80225570();
-  D_80074C24 = func_8022EFF4(&D_8004AE08, 5, D_8002C11C + 0x12E00);
+  menuIconPal = func_8022EFF4(&D_8004AE08, 5, menuAssetBase + 0x12E00);
   var_s4 = 0;
   one = 1;
-  D_80074C30 = 0;
-  D_80074C31 = 0;
-  D_80074C2C = func_80104BC0(&D_8004AE08, 0x4D);
-  D_80074C28 = D_80074C24 + ((func_80104BC0(&D_8004AE08, 5) >> 2) * 4);
-  func_80104980((var_s4 = 0, 0x4D), D_80074C28, &D_8004AE08, &D_8004AE18);
-  func_80104980(0x4C, D_8002C11C, &D_8004AE08, &D_8004AE18);
+  menuPreviewIcon = 0;
+  menuPreviewFlip = 0;
+  menuPreviewStep = func_80104BC0(&D_8004AE08, 0x4D);
+  menuPreviewBase = menuIconPal + ((func_80104BC0(&D_8004AE08, 5) >> 2) * 4);
+  func_80104980((var_s4 = 0, 0x4D), menuPreviewBase, &D_8004AE08, &D_8004AE18);
+  func_80104980(0x4C, menuAssetBase, &D_8004AE08, &D_8004AE18);
   var_s1 = (s8 *) (&D_8007DB78);
-  var_s0 = (s8 *) (&D_800309F0);
+  var_s0 = (s8 *) (&menuEntries);
   init_entry:
   if (func_8026E2F4(*((s16 *) var_s0)) != 0)
   {
@@ -76,23 +76,23 @@ void func_8025FB78(void)
   }
   if (D_80074BB0 != 0x15)
   {
-    D_80074C39 = *((u8 *) (((s8 *) (&D_80074BB0)) + 3));
-    if (D_80074C39 >= 0x10U)
+    menuSelection = *((u8 *) (((s8 *) (&D_80074BB0)) + 3));
+    if (menuSelection >= 0x10U)
     {
-      D_80074C39 = (*((u8 *) (((s8 *) (&D_80074BB0)) + 3))) - 0x10;
+      menuSelection = (*((u8 *) (((s8 *) (&D_80074BB0)) + 3))) - 0x10;
     }
   }
   else
   {
-    D_80074C39 = 0;
+    menuSelection = 0;
   }
-  entries = (struct Entry *) &D_800309F0;
+  entries = (struct Entry *) &menuEntries;
   var_s4 = 0;
   while (1)
   {
-    if (entries[var_s4].key == D_80074C39)
+    if (entries[var_s4].key == menuSelection)
     {
-      D_80074C39 = var_s4;
+      menuSelection = var_s4;
       break;
     }
     var_s4++;
@@ -102,8 +102,8 @@ void func_8025FB78(void)
     }
   }
 
-  D_80074C37 = inline_fn(D_80074C39) & 3;
-  D_80074C38 = (s8) (((u8) D_80074C39) >> 2);
+  menuCursorCol = inline_fn(menuSelection) & 3;
+  menuCursorRow = (s8) (((u8) menuSelection) >> 2);
 }
 
 

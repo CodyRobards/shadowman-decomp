@@ -24,7 +24,7 @@ s32 randomNext ( void ) ;
 EffectVertex947 * func_8021E37C ( s32 ) ;
 void func_8021E81C ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
 void spawnSprite ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
-void func_80239AEC ( f32 * , f32 * ) ;
+void anglesToMatrix ( f32 * , f32 * ) ;
 void func_8023E724 ( void * , s32 , EffectVector947 * , EffectVector947 * ) ;
 EffectTexture947 * acquireObject ( s32 ) ;
 static inline void rotate_effect_point ( EffectVector947 * out , const EffectVector947 * point , f32 matrix [ 3 ] [ 3 ] , f32 m00, f32 px ) {
@@ -86,7 +86,7 @@ const EffectVector947 * camera ;
 EffectVertex947 * end = vertex + 3 ;
 f32 m00, px ;
 angles . z = ( f32 ) ( angle % 360 ) ;
-func_80239AEC ( & angles . x , & matrix [ 0 ] [ 0 ] ) ;
+anglesToMatrix ( & angles . x , & matrix [ 0 ] [ 0 ] ) ;
 point . x = ( f32 ) ( randomNext ( ) % 32 - 24 ) ;
 point . y = ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
 point . z = ( f32 ) ( randomNext ( ) % 32 - 24 ) ;

@@ -1,6 +1,6 @@
 typedef struct { char pad0[3]; unsigned char b3; char rest[0x20 - 4]; } Ent;
 extern Ent D_80030630[30];
-extern signed char D_80030BD0;
+extern signed char menuEntry0Alt;
 extern signed char D_80074C34;
 extern signed char D_80074C35;
 extern signed char D_80074C36;
@@ -17,5 +17,5 @@ void func_8025DF30(void) {
     D_80074C34 = 0;
     D_80074C35 = 0;
     D_80074C36 = 0;
-    D_80030BD0 = 0;
+    menuEntry0Alt = 0;
 }

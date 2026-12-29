@@ -22,8 +22,8 @@ typedef struct SprNode
   SprImg *img;
   struct SprNode *next;
 } SprNode;
-extern f32 D_8002D200;
-extern f32 D_8002D204;
+extern f32 screenScaleX;
+extern f32 screenScaleY;
 void func_8021FB8C(s16, s16, s16, s16, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32);
 void func_8022A7EC(s32 arg0, SprNode *node, short fade)
 {
@@ -59,7 +59,7 @@ void func_8022A7EC(s32 arg0, SprNode *node, short fade)
             alpha = 0;
           }
         }
-        func_8021FB8C((s16) (x * D_8002D200), (s16) (y * D_8002D204), (s16) (img->w * D_8002D200), (s16) (img->h * D_8002D204), img->w, img->h, img->data, (img->flags & 1) ? (img->pal) : (NULL), img->sw, img->sh, node->r, node->g, node->b, alpha);
+        func_8021FB8C((s16) (x * screenScaleX), (s16) (y * screenScaleY), (s16) (img->w * screenScaleX), (s16) (img->h * screenScaleY), img->w, img->h, img->data, (img->flags & 1) ? (img->pal) : (NULL), img->sw, img->sh, node->r, node->g, node->b, alpha);
       }
       node = node->next;
     }

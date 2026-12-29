@@ -1,6 +1,6 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_80239AEC(f32 *, f32 *);
+s32 anglesToMatrix(f32 *, f32 *);
 void *func_80296BC0(void *, s32, s32 *);
 extern s32 D_80036DA8;
 
@@ -25,7 +25,7 @@ void *func_8029B6C4(void *arg0, f32 *arg1) {
         in[0] = randomOffset(fs);
         in[1] = randomOffset(fs);
         in[2] = 0;
-        func_80239AEC(in, m);
+        anglesToMatrix(in, m);
         x = arg1[0];
         y = arg1[1];
         z = arg1[2];

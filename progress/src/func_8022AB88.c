@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80104980(s16, s32, s32, M2C_UNK *);    /* extern */
 s32 func_80104BC0(s32, s16);                        /* extern */
 s32 func_802304E0(s32);                             /* extern */
-extern s32 D_8002C11C;
+extern s32 menuAssetBase;
 extern M2C_UNK D_8004AE18;
 
 void func_8022AB88(void *arg0) {
@@ -34,7 +34,7 @@ void func_8022AB88(void *arg0) {
                 temp_v1 = M2C_FIELD(temp_s1, u16 *, 0xE);
                 temp = temp_v1 & 4;
                 if (temp) {
-                    var_s0 = D_8002C11C;
+                    var_s0 = menuAssetBase;
                     var_a1 = var_s0;
                 } else if (temp_v1 & 8) {
                     var_s0 = 0;

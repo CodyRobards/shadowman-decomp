@@ -1,7 +1,7 @@
 extern u8 D_8000031C[];
 extern u8 D_8007DB78[];
 extern u8 D_80030630[];
-extern u8 D_80030610[];
+extern u8 entryStats[];
 extern u16 D_202520[][15];
 extern u16 D_8006A4D0[];
 extern u8 D_80075F20[];
@@ -92,7 +92,7 @@ void func_802D8C10(void *arg0, u8 *buffer)
   memcpy(D_80074C48, buffer, 3);
   buffer += 3;
   i = 0;
-  slotRecord = D_80030610;
+  slotRecord = entryStats;
   do
   {
     slotRecord[1] = *buffer;

@@ -71,7 +71,7 @@ void func_8021E81C(s32, s32, s32, s32, s32, s32 *);
 void func_80222BA8(s32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32 *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_80239AEC(Vec3f *, f32 *);
+void anglesToMatrix(Vec3f *, f32 *);
 void func_8023E724(Model *, u32, Vec3f *, Vec3f *);
 void func_80298710(Vec3f *, Vec3f *);
 void func_8029ACC8(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
@@ -375,7 +375,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
           spA0[3].y -= sp90.y * 0.2f;
           spA0[4] = sp80;
           spA0[4].x += cc;
-          func_80239AEC(&ring->rot[ic], sp130);
+          anglesToMatrix(&ring->rot[ic], sp130);
           for (j = 0; j < 5; j++)
           {
             xform(&spA0[j], &spE0[j], sp130);

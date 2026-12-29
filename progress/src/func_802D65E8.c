@@ -20,8 +20,8 @@ void func_802D5668(void);
 void func_802DA9F0(s32);
 extern char D_101760[];
 extern u8 D_8002C1BD;
-extern f32 D_8002D200;
-extern f32 D_8002D204;
+extern f32 screenScaleX;
+extern f32 screenScaleY;
 extern s32 D_800458F4;
 extern s32 D_80045F90[];
 extern char D_8004AE08[];
@@ -49,7 +49,7 @@ void func_802D65E8(void)
     v = abs((s16)D_8007DB68.unkC - 0x7F)*2;
     func_802214F8(D_101760, D_80045F90[D_8007DB78.unk8E], 0xBE, 0xFF, 0xFF, 0xFF, v);
     if (D_8007DB68.unk4 == 0) D_8007DB68.unk4 = func_80104BF0(D_8004AE08, 0x3B);
-    func_8021FB8C((s16)(D_8002D200 * *(f32 *)0x21D4A4), (s16)(D_8002D204 * *(f32 *)0x21D4A8), (s16)(D_8002D200 * *(f32 *)0x21D4AC), (s16)(D_8002D204 * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.unk4, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
+    func_8021FB8C((s16)(screenScaleX * *(f32 *)0x21D4A4), (s16)(screenScaleY * *(f32 *)0x21D4A8), (s16)(screenScaleX * *(f32 *)0x21D4AC), (s16)(screenScaleY * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.unk4, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
     func_802DA9F0(0);
   }
 }

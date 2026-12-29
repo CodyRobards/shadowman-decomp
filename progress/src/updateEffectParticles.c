@@ -17,7 +17,7 @@ extern Color effectColor;
 extern Instance gCamera;
 void *acquireObject(s32);
 void normalizeVec(Vec *);
-void func_80239AEC(Vec *, Mtx43 *);
+void anglesToMatrix(Vec *, Mtx43 *);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *);
 
 void updateEffectParticles(EffectState *state, Vec *positions, s32 limit, s32 count)
@@ -73,7 +73,7 @@ void updateEffectParticles(EffectState *state, Vec *positions, s32 limit, s32 co
         }
     }
     for (i = 0; i < state->count; i++) {
-        func_80239AEC(&state->rotation[i], &matrix);
+        anglesToMatrix(&state->rotation[i], &matrix);
         state->rotation[i].x += 2.0f;
         state->rotation[i].y += 8.0f;
         state->rotation[i].z += 4.0f;

@@ -4,7 +4,7 @@ void func_802397D0(f32 *);
 void func_8023981C(f32 *);
 s32 func_802398C8(s32, void *, s32);
 s32 func_80239974(void *, s32 *, void *);
-s32 func_80239AEC(void *, void *);
+s32 anglesToMatrix(void *, void *);
 s32 func_80239C38(void *, s32 *);
 void func_8025DD0C(s32, u8);
 void func_8025DD44(s32);
@@ -32,7 +32,7 @@ void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     else
     {
-      func_80239AEC(temp_a0, arg0 + 0x34);
+      anglesToMatrix(temp_a0, arg0 + 0x34);
     }
     temp_s1 = arg0 + 0x34;
     *((f32 *) (((char *) temp_s1) + 0x24)) = *((f32 *) (((char *) arg0) + 0x24));

@@ -4,7 +4,7 @@ extern u8 D_80075B13;
 extern u8 D_80074BB3;
 extern u8 D_8007DB78[];
 extern u8 D_80030630[];
-extern u8 D_80030610[];
+extern u8 entryStats[];
 extern u8 D_80075F20[];
 extern u8 D_80075B14[];
 extern u8 D_80075F80[];
@@ -136,7 +136,7 @@ void saveGameData(s32 task)
   memcpy(cursor, D_80074C48, 3);
   cursor += 3;
   {
-    u8 *slotRecord = D_80030610;
+    u8 *slotRecord = entryStats;
     index = 0;
     do
     {

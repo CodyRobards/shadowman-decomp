@@ -21,7 +21,7 @@ extern u8 D_228904[];
 extern u16 D_8002C110;
 extern u16 D_8002C112;
 extern u16 *D_8002C114[];
-extern u16 *D_8002C11C;
+extern u16 *menuAssetBase;
 extern s8 D_8002C1BC;
 extern s32 D_8002C240;
 extern s32 D_8002E0A0;
@@ -51,7 +51,7 @@ void func_80228A8C(void) {
     D_8004DF42 = 0;
     func_8022B588(D_8007DC30);
     func_8022B090();
-    dst = D_8002C11C;
+    dst = menuAssetBase;
     src = D_8002C114[(D_8002C240 + 1) % 2];
     for (i = 0; i < D_8002C110 * D_8002C112; i++) {
         *dst++ = *src++ | 1;

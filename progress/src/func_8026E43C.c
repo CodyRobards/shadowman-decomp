@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8025DF30();                            /* extern */
 M2C_UNK func_80268E9C();                            /* extern */
-extern M2C_UNK D_80030610;
+extern M2C_UNK entryStats;
 extern M2C_UNK D_80075F20;
 extern s8 D_80075F21;
 extern M2C_UNK D_80075F68;
@@ -29,7 +29,7 @@ void func_8026E43C(s32 arg0) {
     func_8025DF30();
     setMem(&D_80075F20, 0, 0x34);
     var_v1 = 0xF;
-    __base_D_80030610 = &D_80030610;
+    __base_D_80030610 = &entryStats;
     var_v0 = (void *) ((0x1E) + (s32) __base_D_80030610);
     do {
         M2C_FIELD(var_v0, s8 *, 1) = 0;

@@ -3,7 +3,7 @@ typedef struct { s16 vscale[4]; s16 vtrans[4]; } ViewportData;
 extern GfxCmd *D_8005387C;
 extern GfxCmd *D_80056998;
 extern GfxCmd *D_800569A4;
-extern f32 D_8002D204;
+extern f32 screenScaleY;
 extern u16 D_8002C110;
 extern u16 D_8002C112;
 extern s32 D_8002C240;
@@ -22,7 +22,7 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
     s32 width, height;
     ViewportData *tab;
 
-    x = arg0 * D_8002D204; y = arg1 * D_8002D204; width = D_8002C110; height = D_8002C112; top = x - y; bottom = height - (x + y);
+    x = arg0 * screenScaleY; y = arg1 * screenScaleY; width = D_8002C110; height = D_8002C112; top = x - y; bottom = height - (x + y);
     gDPSetScissor(D_8005387C++, 0, 0, top, width, bottom);
     gDPSetScissor(D_80056998++, 0, 0, top, width, bottom);
     gDPSetScissor(D_800569A4++, 0, 0, top, width, bottom);

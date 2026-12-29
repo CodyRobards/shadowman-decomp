@@ -34,7 +34,7 @@ extern s32 D_8007C8FC;
 extern s32 D_80052774;
 extern State802D5668 D_8007BF58;
 extern u8 D_8007DB78[];
-extern u8 D_100F80[];
+extern u8 menuFont[];
 
 void func_802D5668(void) {
     s32 i;
@@ -61,8 +61,8 @@ void func_802D5668(void) {
             info = e->unk4->unkC;
             D_8007C8FC = info->unk8;
             if (D_8007DB78[2] == 0) {
-                func_8022117C(D_100F80, e->unk8, e->unk0,
-                              (s16)((((D_100F80[0] & 0x7F) - 2) * i) + *(f32 *)0x21B194),
+                func_8022117C(menuFont, e->unk8, e->unk0,
+                              (s16)((((menuFont[0] & 0x7F) - 2) * i) + *(f32 *)0x21B194),
                               info->unk11, info->unk12, info->unk13, 0xFF);
             }
         }

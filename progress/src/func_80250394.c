@@ -9,7 +9,7 @@ extern u8 D_8004AEA0[];
 s32 func_80230EC0(void *, s32);
 void func_80263D48(Emit_80250394 *);
 void calcAnglesToTarget(Emit_80250394 *, Emit_80250394 *, Vec_80250394 *);
-void func_80239AEC(Vec_80250394 *, Mtx_80250394 *);
+void anglesToMatrix(Vec_80250394 *, Mtx_80250394 *);
 void func_8029FB2C(Vec_80250394 *, f32, f32, s32, s32, s32);
 
 static inline void Column_80250394(Vec_80250394 *out, Mtx_80250394 *mtx, f32 k) {
@@ -46,7 +46,7 @@ void func_80250394(Task_80250394 *task) {
         calcAnglesToTarget(&D_8002DC8C, &D_8002DCA4, &obj->rot);
         obj->rot.y -= *(f32 *)0x2031CC;
         rot = obj->rot;
-        func_80239AEC(&rot, &mtx);
+        anglesToMatrix(&rot, &mtx);
         k = *(f32 *)0x2031D0;
         dir.x = dir.y = 0.0f;
         dir.z = k;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8023C450();                            /* extern */
 M2C_UNK func_8025F250();                            /* extern */
-M2C_UNK func_8025F550();                            /* extern */
+M2C_UNK drawMenuScreen();                            /* extern */
 extern M2C_UNK D_25EB34;
 extern M2C_UNK D_25FB40;
 extern s8 D_8002C1BC;
@@ -25,7 +25,7 @@ extern M2C_UNK *D_80074C44;
 void func_8025F1E8(void) {
     func_8023C450();
     func_8025F250();
-    func_8025F550();
+    drawMenuScreen();
     if (D_8002D424 & 0x2000) {
         D_80074C44 = &D_25EB34;
         D_8002C1BC = 1;

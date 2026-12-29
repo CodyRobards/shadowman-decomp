@@ -1,8 +1,8 @@
 typedef struct { s16 id; s16 w; u8 h; u8 x; u8 y; u8 pad; } Entry;
 typedef struct { u8 pad0[0x36]; u16 flags; } Obj;
 extern const Entry D_2D70B0[];
-extern f32 D_8002D200;
-extern f32 D_8002D204;
+extern f32 screenScaleX;
+extern f32 screenScaleY;
 extern s32 D_8000030C;
 extern u32 D_80000318;
 extern s8 D_80046390;
@@ -35,7 +35,7 @@ void func_802DAF40(Obj *obj) {
             alpha = 0xFF;
         }
         func_8021FB8C(D_2D70B0[D_80046391].x, D_2D70B0[D_80046391].y,
-                      D_2D70B0[D_80046391].w * D_8002D200, D_2D70B0[D_80046391].h * D_8002D204,
+                      D_2D70B0[D_80046391].w * screenScaleX, D_2D70B0[D_80046391].h * screenScaleY,
                       D_2D70B0[D_80046391].w, D_2D70B0[D_80046391].h, D_80046394, 0, 0, 2, 0xFF, 0xFF, 0xFF, alpha);
         if (D_80046392 >= 240.0f) {
             func_80103B98(D_80046394);

@@ -1,6 +1,6 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_80239AEC(f32 *, f32 *);
+void anglesToMatrix(f32 *, f32 *);
 extern s32 D_80036D98;
 
 typedef struct {
@@ -43,7 +43,7 @@ Rec *func_8029B14C(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
         in[0] = randomOffset(40.0f);
         in[1] = randomOffset(40.0f);
         in[2] = 0;
-        func_80239AEC(in, m);
+        anglesToMatrix(in, m);
         x = arg1[0];
         y = arg1[1];
         z = arg1[2];

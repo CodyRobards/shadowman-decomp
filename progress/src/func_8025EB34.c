@@ -16,12 +16,12 @@ s32 func_8026E2F4(s32);
 extern s32 D_109620;
 extern u8 D_209890[];
 extern s32 D_25DF9C;
-extern s32 D_8002C11C;
+extern s32 menuAssetBase;
 extern s8 D_8002C1BC;
 extern s32 gActorSlots;
 extern s32 D_8002E0A0;
 extern u8 D_80030630[];
-extern s8 D_80030BD0;
+extern s8 menuEntry0Alt;
 extern s32 D_80036B10;
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
@@ -82,15 +82,15 @@ void func_8025EB34(void)
         *(s32 *)((char *)&D_80075500 + 4) = 0;
     }
     if (func_8026E2F4(0x20) != 0) {
-        D_80030BD0 = 1;
+        menuEntry0Alt = 1;
     } else {
-        D_80030BD0 = 0;
+        menuEntry0Alt = 0;
     }
     D_8002C1BC = 1;
     D_80052778 = &D_25DF9C;
     func_80225570();
-    D_80074C20 = func_8022EFF4(&D_8004AE08, 1, D_8002C11C + 0x12E00);
-    func_80104980(0x4B, D_8002C11C, &D_8004AE08, &D_8004AE18);
+    D_80074C20 = func_8022EFF4(&D_8004AE08, 1, menuAssetBase + 0x12E00);
+    func_80104980(0x4B, menuAssetBase, &D_8004AE08, &D_8004AE18);
     func_8025FDC4();
     {
         Entry *e = (Entry *)D_209890;

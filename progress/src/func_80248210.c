@@ -51,7 +51,7 @@ u32 randomNext();
 void *setMem();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_80239AEC();
+s32 anglesToMatrix();
 Actor *func_8025BA08();
 s32 func_8025BF10();
 s32 func_8025FEA0();
@@ -194,7 +194,7 @@ dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;out
                 rot.x = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
                 rot.y = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
                 rot.z = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
-                func_80239AEC(&rot, D_80073390[i]);
+                anglesToMatrix(&rot, D_80073390[i]);
             }
 D_80072CB8.m32 = cnt = total < 0x201 ? total : 0x200; D_80072CB8.m36 = cnt; D_80072CB8.m38 = cnt;            D_80072CB8.meshCount = obj->model->meshCount > 0x80 ? 0x80 : obj->model->meshCount;
             D_80072CB8.m1C = obj->model->m1C;
