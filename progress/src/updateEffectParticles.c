@@ -15,7 +15,7 @@ typedef struct { u8 pad00[0x24]; Vec pos; } Instance;
 extern void *loadedObject;
 extern Color effectColor;
 extern Instance gCamera;
-void *func_80296738(s32);
+void *acquireObject(s32);
 void normalizeVec(Vec *);
 void func_80239AEC(Vec *, Mtx43 *);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *);
@@ -29,7 +29,7 @@ void updateEffectParticles(EffectState *state, Vec *positions, s32 limit, s32 co
     Mtx43 matrix;
     s32 i, k;
 
-    loadedObject = func_80296738(0x17);
+    loadedObject = acquireObject(0x17);
     if (loadedObject == 0) return;
     if (state->age < limit) {
         for (k = 0; k < 4; k++) {

@@ -2,7 +2,7 @@ extern float D_8007DB88[2];
 #define D_8007DB8C D_8007DB88[1]
 s32 func_80239C38();
 s32 func_8025DD7C();
-s32 func_80296738();
+s32 acquireObject();
 s32 func_802968C0();
 typedef struct { s32 a, b, c; } Words3;
 typedef struct { s8 p[8]; s32 field; s8 q[4]; } Rec16;
@@ -31,7 +31,7 @@ void func_802A1BBC(void *arg0) {
     if (temp_fv0 <= 0.0f) {
         *(f32 *)((s8 *)arg0 + 0x54) = 0.0f;
     }
-    temp_v0 = func_80296738(D_8002C63C[*(s32 *)((s8 *)arg0 + 0x6C)].field);
+    temp_v0 = acquireObject(D_8002C63C[*(s32 *)((s8 *)arg0 + 0x6C)].field);
     sp10.x80 = temp_v0;
     if (temp_v0 != 0) {
         sp10.w24 = *(Words3 *)arg0;

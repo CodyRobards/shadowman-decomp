@@ -3,7 +3,7 @@ extern s32 gView;
 f32 func_80236880(void *, s32);
 s32 func_8025DCDC();
 s32 func_8025DD7C();
-s32 func_80296738();
+s32 acquireObject();
 s32 func_802968C0(s32, f32);
 typedef struct 
 {
@@ -50,7 +50,7 @@ f32 __repair_phase_v;
   zero = 0.0f;
   if (!(__repair_phase_v <= zero))
   {
-    sp10.x80 = func_80296738(0x25);
+    sp10.x80 = acquireObject(0x25);
     if (sp10.x80 != 0)
     {
       { { { sp10.w24 = *((Words3 *) arg0); } } }

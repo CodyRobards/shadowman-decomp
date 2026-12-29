@@ -37,7 +37,7 @@ void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 void func_80267F78(f32, void *, s32, s32);
 s32 func_80296698(s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, s32);
 void func_802A1FCC(f32, void *, s32, s32);
 extern s32 D_2158DC[];
@@ -104,7 +104,7 @@ void func_8029EBBC(Obj *arg0)
       arg0->fC -= D_8007DB88[1];
     }
   }
-  b.f80 = func_80296738(0x1D) + (((s32) arg0->f58) * 0x10);
+  b.f80 = acquireObject(0x1D) + (((s32) arg0->f58) * 0x10);
   if (b.f80 != 0)
   {
     b.f24 = arg0->pos;

@@ -72,7 +72,7 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
 void func_8025DCDC(u8, u8, u8, u8);
 void func_8025DD7C(void *, s32, s32, s32);
 u8 func_80260888(void *);
-u8 *func_80296738(s32);
+u8 *acquireObject(s32);
 s32 func_802968C0(s32, s32);
 s32 func_80296A04(s32);
 void func_8029DB24(void *);
@@ -129,7 +129,7 @@ void func_8029E020(SpiritObject *obj) {
         mode = 4;
         alpha = 255;
     }
-    loadedObject = func_80296738(0x16);
+    loadedObject = acquireObject(0x16);
     if (loadedObject != NULL) {
         D_8007BB00[0].a = D_8007BB00[1].a = D_8007BB00[2].a = D_8007BB00[3].a = (u32)(obj->remaining / obj->duration * 255.0f);
         if (loadedObject != NULL) {
@@ -137,7 +137,7 @@ void func_8029E020(SpiritObject *obj) {
                           D_8007BB00[0].r, D_8007BB00[0].g, D_8007BB00[0].b, D_8007BB00[0].a, loadedObject);
         }
     }
-    draw.display = func_80296738(D_8002C704);
+    draw.display = acquireObject(D_8002C704);
     if (draw.display != NULL) {
         draw.pos = obj->pos;
         draw.angles = obj->angles;

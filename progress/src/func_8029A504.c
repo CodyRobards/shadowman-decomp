@@ -31,7 +31,7 @@ typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029A504;
 extern Time_8029A504 D_8007DB78;
 f32 randomScaled(f32);
 void func_8025DD7C(void *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 
 void func_8029A504(Obj_8029A504 *obj)
@@ -71,7 +71,7 @@ void func_8029A504(Obj_8029A504 *obj)
             col.w = v;
         }
         rec.unk70 = ((u8 *)&col.w)[3];
-        rec.unk80 = func_80296738(8) + 0x10;
+        rec.unk80 = acquireObject(8) + 0x10;
         func_8025DD7C(&rec, 0, 6, 0);
     }
 }

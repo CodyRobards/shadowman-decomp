@@ -53,7 +53,7 @@ RibbonVertex *func_8021E37C(s32);
 void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void func_80239A94(f32);
 void func_8025DD7C(RibbonDraw *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 void func_802A5D00(RibbonVec *, RibbonMat *);
 f32 func_802A65D0(Ribbon *, f32, f32);
@@ -88,7 +88,7 @@ void func_802B50D0(Ribbon *ribbon)
     draw.unk68 = 0;
     draw.alpha = (u32)(ribbon->length * 255.0f / ribbon->extent);
     texHeight = 1.0f;
-    draw.material = func_80296738(D_8002C844);
+    draw.material = acquireObject(D_8002C844);
     draw.scale = func_802A65D0(ribbon, texHeight, 0.95f);
     func_802A5D00(&ribbon->rotation, &draw.matrix);
     func_8025DD7C(&draw, 2, 6, -1);

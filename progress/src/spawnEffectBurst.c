@@ -66,43 +66,50 @@ inline static f32 inline_fn(f32 arg0)
   return randomScaled(arg0);
 }
 
+/**
+ * Spawns the effect burst for one side of the actor (side 0 = left, 1 = right): transforms the side
+ * offset into world space for the origin, derives the direction from the actor's override position,
+ * the per-side look-at target or the actor matrix, applies the effect-state position override, then
+ * spawns the effect entity and - when that succeeds - sprays randomised particles around it and queues
+ * the accompanying sound.
+ */
 void spawnEffectBurst(s32 mode)
 {
-  Vec3f localDirection;
+  Vec3f scratch;
   Vec3f position;
   Vec3f direction;
   Vec3f velocity;
-  Vec3f left;
-  Vec3f right;
+  Vec3f leftOffset;
+  Vec3f rightOffset;
   Vec3f effectDirection;
   f32 scale;
   u32 i;
-  setMem((s8 *) (&left), 0, sizeof(left));
-  setMem((s8 *) (&right), 0, sizeof(right));
-  left.x = D_80030E74.x;
-  left.y = D_80030E74.y;
-  left.z = D_80030E74.z;
-  right.x = D_80030E80.x;
-  right.y = D_80030E80.y;
-  right.z = D_80030E80.z;
+  setMem((s8 *) (&leftOffset), 0, sizeof(leftOffset));
+  setMem((s8 *) (&rightOffset), 0, sizeof(rightOffset));
+  leftOffset.x = D_80030E74.x;
+  leftOffset.y = D_80030E74.y;
+  leftOffset.z = D_80030E74.z;
+  rightOffset.x = D_80030E80.x;
+  rightOffset.y = D_80030E80.y;
+  rightOffset.z = D_80030E80.z;
   switch (mode)
   {
     case 0:
-      localDirection = left;
-      func_8023E724(&D_80075518, 9, &localDirection, &position);
+      scratch = leftOffset;
+      func_8023E724(&D_80075518, 9, &scratch, &position);
       break;
 
     case 1:
-      localDirection = right;
-      func_8023E724(&D_80075518, 13, &localDirection, &position);
+      scratch = rightOffset;
+      func_8023E724(&D_80075518, 13, &scratch, &position);
       break;
 
   }
 
   scale = *((f32 *) 0x20DE5C);
-  localDirection.x = 0.0f;
-  localDirection.y = 0.0f;
-  localDirection.z = scale;
+  scratch.x = 0.0f;
+  scratch.y = 0.0f;
+  scratch.z = scale;
   if (gAltViewActive != 0)
   {
     position = *gView;
@@ -122,7 +129,7 @@ void spawnEffectBurst(s32 mode)
   else
   {
     f32 (*matrix)[3] = D_8007559C;
-    transform_effect_direction(&direction, &localDirection, matrix);
+    transform_effect_direction(&direction, &scratch, matrix);
   }
   if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20))
   {
@@ -197,17 +204,17 @@ void spawnEffectBurst(s32 mode)
     spread = *((f32 *) 0x20DE90);
     do
     {
-      f32 r;
-      f32 offset;
-      r = inline_fn(drift);
-      offset = randomOffset(bias);
-      velocity.x = (direction.x * (r + spread)) + offset;
-      r = randomOffset(drift);
-      offset = randomOffset(bias);
-      velocity.y = (direction.y * (r + spread)) + offset;
-      r = inline_fn(drift);
-      offset = randomOffset(bias);
-      velocity.z = (direction.z * (r + spread)) + offset;
+      f32 rnd;
+      f32 jitter;
+      rnd = inline_fn(drift);
+      jitter = randomOffset(bias);
+      velocity.x = (direction.x * (rnd + spread)) + jitter;
+      rnd = randomOffset(drift);
+      jitter = randomOffset(bias);
+      velocity.y = (direction.y * (rnd + spread)) + jitter;
+      rnd = inline_fn(drift);
+      jitter = randomOffset(bias);
+      velocity.z = (direction.z * (rnd + spread)) + jitter;
       x = inline_fn(*((f32 *) 0x20DE94)) + (*((f32 *) 0x20DE98));
       y = inline_fn(*((f32 *) 0x20DE9C)) + (*((f32 *) 0x20DEA0));
       i++;

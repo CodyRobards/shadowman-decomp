@@ -43,7 +43,7 @@ extern u32 D_8007BB20;
 extern FlareEntry *D_8007BAFC;
 
 s32 func_80232BD8(FlareVec3 *, f32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
 static inline void transform(f32 *out, f32 *in, f32 *m) {
@@ -111,7 +111,7 @@ void func_8029F6F8(FlareSource *source) {
         }
     }
     if (source->visible != 0 || source->brightness != 0.0f) {
-        loadedObject = func_80296738(7);
+        loadedObject = acquireObject(7);
         if (loadedObject != 0) {
             pos.x -= gView->pos.x;
             pos.y -= gView->pos.y;

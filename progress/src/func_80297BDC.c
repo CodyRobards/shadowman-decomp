@@ -33,7 +33,7 @@ typedef struct
 VtxS *func_8021E37C(s32);
 s32 func_8021E81C(void *, s32, s32, s32, s32, void *);
 s32 func_80239A3C(f32);
-u8 *func_80296738(s32);
+u8 *acquireObject(s32);
 extern u8 *loadedObject;
 extern f32 D_8002D390[3][3];
 extern Vec3F *gView;
@@ -74,7 +74,7 @@ void func_80297BDC(Obj97BDC *arg0)
   {
     return;
   }
-  loadedObject = func_80296738(0x15);
+  loadedObject = acquireObject(0x15);
   if (loadedObject == NULL)
   {
     return;

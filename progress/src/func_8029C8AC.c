@@ -40,7 +40,7 @@ extern void func_8023981C(void *);
 extern void func_802398C8(void *, f32 (*)[3], void *);
 extern void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 extern void func_8025DAB8(V3C8AC *, f32 (*)[3]);
-extern s32 func_80296738(s32);
+extern s32 acquireObject(s32);
 extern ModelC8AC *func_802968C0(s32, s32);
 extern s32 loadedObject;
 extern TexEntC8AC D_8002C63C[];
@@ -72,7 +72,7 @@ void func_8029C8AC(ObjC8AC *arg0) {
     part->pos.z += part->vel.z * D_8007DB78[5];
     model = func_802968C0(arg0->index, arg0->unk58);
     if (model != NULL) {
-        s.tex = func_80296738(D_8002C63C[arg0->index].tex);
+        s.tex = acquireObject(D_8002C63C[arg0->index].tex);
         if (s.tex != 0) {
             f32 a;
             f32 lim;

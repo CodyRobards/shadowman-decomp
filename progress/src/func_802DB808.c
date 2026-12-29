@@ -11,7 +11,7 @@ void func_80222D10(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
 void func_802397D0(f32 *);
 void func_8023981C(f32 *);
 void func_80239864(f32 *, f32 *);
-TexB808 *func_80296738(s32);
+TexB808 *acquireObject(s32);
 extern TexB808 *loadedObject;
 extern f32 D_8002D330[];
 extern CamB808 *gView;
@@ -44,7 +44,7 @@ void func_802DB808(u8 alpha)
     f32 span = 255.0f;
     f32 h = 24.0f;
 
-    loadedObject = func_80296738(0x4A);
+    loadedObject = acquireObject(0x4A);
     func_802397D0(gView->mtx);
     func_80239864(D_8002D330, gView->mtx);
     shade = shadeStep = alpha >> 2;

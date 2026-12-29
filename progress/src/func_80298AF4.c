@@ -19,7 +19,7 @@ s32 func_80222D10(void *, u32, s32, void *, void *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 f32 func_8025D960(Vec3f *);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 void func_8029B6C4(Vec3f *, Vec3f *);
 extern Texture *loadedObject;
 extern Vec3f *gView;
@@ -67,7 +67,7 @@ void func_80298AF4(Spark *arg0) {
     if (arg0->life <= 0.0f) {
         arg0->life = 0.0f;
     }
-    tex = (Texture *)func_80296738(0x17);
+    tex = (Texture *)acquireObject(0x17);
     loadedObject = tex;
     if (tex != NULL) {
         spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
@@ -84,7 +84,7 @@ void func_80298AF4(Spark *arg0) {
         }
         trail->points[0] = arg0->pos;
         if (trail->count >= 2) {
-            loadedObject = (Texture *)func_80296738(0x18);
+            loadedObject = (Texture *)acquireObject(0x18);
             if (loadedObject != NULL) {
                 verts = func_8021E37C((trail->count - 1) * 4);
                 if (verts != NULL) {

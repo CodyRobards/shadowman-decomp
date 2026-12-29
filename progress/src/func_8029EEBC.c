@@ -6,7 +6,7 @@ f32 func_8011B7E0(f32, f32);
 Vtx29EEBC *func_8021E37C(s32);
 void func_8021E81C(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
 void func_8025DAB8(V29EEBC *, f32 (*)[3]);
-Tex29EEBC *func_80296738(s32);
+Tex29EEBC *acquireObject(s32);
 extern Tex29EEBC *loadedObject;
 extern V29EEBC *gView;
 extern V29EEBC *D_8006A4FC;
@@ -30,7 +30,7 @@ void func_8029EEBC(Obj29EEBC *arg0) {
             v = func_8021E37C(4);
             if (v != NULL) {
                 pos.y = arg0->y;
-                loadedObject = func_80296738(0x1A);
+                loadedObject = acquireObject(0x1A);
                 if (loadedObject != NULL) {
                     ang.x = func_8011B7E0(__builtin_sqrtf(dir->x * dir->x + dir->z * dir->z), -dir->y);
                     ang.y = func_8011B7E0(-dir->x, -dir->z);

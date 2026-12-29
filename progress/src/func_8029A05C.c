@@ -38,7 +38,7 @@ extern D_8007DB78_t D_8007DB78;
 extern Tex *loadedObject;
 extern Vec3 *gView;
 
-Tex *func_80296738(s32);
+Tex *acquireObject(s32);
 Vtx *func_8021E37C(s32);
 void func_8025DAB8(void *, f32 (*)[3]);
 void func_8021E81C(Vtx *, s32, s32, s32, s32, void *);
@@ -63,7 +63,7 @@ void func_8029A05C(Arg0 *arg0) {
         arg0->frame = t;
         arg0->f54 = 0;
     }
-    loadedObject = func_80296738(arg0->texId);
+    loadedObject = acquireObject(arg0->texId);
     if (loadedObject == NULL) {
         return;
     }

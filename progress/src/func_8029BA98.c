@@ -20,7 +20,7 @@ extern T_BA98 D_8007DB78;
 extern u8 D_800619F0[];
 extern E_BA98 *loadedObject;
 s32 func_80296698(s32);
-E_BA98 *func_80296738(s32);
+E_BA98 *acquireObject(s32);
 void func_80297174(void *, s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
@@ -39,7 +39,7 @@ void func_8029BA98(P_BA98 *p) {
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    loadedObject = func_80296738(p->type);
+    loadedObject = acquireObject(p->type);
     if (loadedObject != NULL) {
         (void)&frame;
         frame = p->frame;

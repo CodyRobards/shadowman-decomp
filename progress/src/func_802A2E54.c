@@ -19,7 +19,7 @@ void *func_8021E37C(s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void func_8023E724(void *, s32, Vec3f *, Vec3f *);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 extern Texture *loadedObject;
 extern Vec3f D_80036B1C;
 extern Texture D_80036B9C;
@@ -59,7 +59,7 @@ void func_802A2E54(Spark *arg0) {
     arg0->vel.x *= 0.85f / D_8007DB78.dt;
     arg0->vel.y *= 0.85f / D_8007DB78.dt;
     arg0->vel.z *= 0.85f / D_8007DB78.dt;
-    tex = (Texture *)func_80296738(0x17);
+    tex = (Texture *)acquireObject(0x17);
     loadedObject = tex;
     if (tex != NULL) {
         spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
@@ -76,7 +76,7 @@ void func_802A2E54(Spark *arg0) {
             trail->count = 15;
         }
         if (trail->count >= 2) {
-            loadedObject = (Texture *)func_80296738(0x18);
+            loadedObject = (Texture *)acquireObject(0x18);
             if (loadedObject != NULL) {
                 verts = func_8021E37C(trail->count * 4);
                 if (verts != NULL) {

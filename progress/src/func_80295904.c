@@ -31,7 +31,7 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_80239AEC(f32 *, f32 *);
 void func_802947B4(void);
 void updateEffectParticles(ParticleState95904 *, u8 *, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 
 
 static inline void mul(Vec95904 *out, Vec95904 *in, f32 *m) {
@@ -51,7 +51,7 @@ void func_80295904(void) {
     if (D_80036960 == NULL) {
         return;
     }
-    if ((loadedObject = func_80296738(0x17)) == 0) {
+    if ((loadedObject = acquireObject(0x17)) == 0) {
         return;
     }
 

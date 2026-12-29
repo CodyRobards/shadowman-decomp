@@ -61,7 +61,7 @@ extern f32 randomOffset(f32);
 extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
 extern void func_80239A94(f32);
 extern void func_8025DD7C(TrailRender *, s32, s32, s32);
-extern u8 *func_80296738(s32);
+extern u8 *acquireObject(s32);
 extern s32 func_802968C0(s32, s32);
 extern void func_802A5D00(TrailVec *, TrailMatrix *);
 extern f32 func_802A65D0(TrailObject *, f32, f32);
@@ -121,7 +121,7 @@ void func_802B5D68(TrailObject *obj)
   render.alpha = (u32)((obj->progress / obj->duration) * 255.0f);
   render.opacity = func_802A65D0(obj, 1.0f, 0.95f);
   func_802A5D00(&obj->direction, &render.basis);
-  render.resource = func_80296738(D_8002C844);
+  render.resource = acquireObject(D_8002C844);
   if (render.resource != NULL && obj->flag51 == 0)
   {
     render.renderMode = func_802968C0(0x20, 0);
@@ -131,7 +131,7 @@ void func_802B5D68(TrailObject *obj)
   {
     render.offset.x = render.offset.y = render.offset.z = 0.0f;
   }
-  loadedObject = func_80296738(12);
+  loadedObject = acquireObject(12);
   if (loadedObject == NULL)
   {
     return;

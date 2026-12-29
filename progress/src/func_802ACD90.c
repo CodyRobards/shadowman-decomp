@@ -26,7 +26,7 @@ typedef struct {
     V_CD90 rot;
 } A_CD90;
 s32 func_802968C0(s32, f32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 void func_8025DAB8(V_CD90 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
@@ -57,7 +57,7 @@ void func_802ACD90(A_CD90 *arg0) {
             return;
         }
     }
-    d.tex = func_80296738(D_8002C644);
+    d.tex = acquireObject(D_8002C644);
     if (d.tex != 0) {
         if (arg0->flag == 0) {
             d.scale = func_802A65D0(arg0, 0.35f, 0.9f);

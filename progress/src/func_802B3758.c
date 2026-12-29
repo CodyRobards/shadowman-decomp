@@ -55,7 +55,7 @@ void *func_8021E37C(s32);
 void func_80222D10(void *, s32, s32, void *, void *);
 void func_80239A94(f32);
 void func_8025DD7C(void *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 void func_802A5D00(void *, f32 *);
 f32 func_802A65D0(void *, f32, f32);
@@ -129,7 +129,7 @@ void func_802B3758(Arg *arg0)
     l1.f70 = (u32) ((arg0->unk30 * 255.0f) / arg0->unk2C);
   }
   l1.f30 = func_802A65D0(arg0, 1.0f, 0.95f);
-  l1.f80 = func_80296738(D_8002C844);
+  l1.f80 = acquireObject(D_8002C844);
   if (arg0->unk51 == 0)
   {
     func_802A5D00(&arg0->unk6C, l1.m34);

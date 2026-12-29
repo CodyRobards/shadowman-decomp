@@ -38,7 +38,7 @@ M2C_UNK func_80266F18(M2C_UNK *);                   /* extern */
 M2C_UNK func_802673F0(M2C_UNK *);                   /* extern */
 M2C_UNK func_80267600();                            /* extern */
 M2C_UNK func_802683B0();                            /* extern */
-s32 func_80296738(M2C_UNK);                         /* extern */
+s32 acquireObject(M2C_UNK);                         /* extern */
 void func_8029F170(void *, f32, f32, f32, s32); /* extern */
 M2C_UNK func_802A2A78();                            /* extern */
 M2C_UNK func_802BAB68();                            /* extern */
@@ -580,7 +580,7 @@ block_19:
             }
             if (D_8002D420 & 0x01800020) {
                 if (!(D_8002D420 & 0x8000)) {
-                    loadedObject = func_80296738(0x35);
+                    loadedObject = acquireObject(0x35);
                     if (gAimTargets != NULL) {
                         if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m88), s32 *, 0x18) == 1) {
                             for (var_a0 = 0; var_a0 < 4; var_a0++) {

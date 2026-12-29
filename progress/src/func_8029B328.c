@@ -19,7 +19,7 @@ extern Rgba8029B328 D_800619F0;
 extern s32 loadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 func_80296698(s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 void func_80297174(void *, s32);
 
 void func_8029B328(Obj8029B328 *obj) {
@@ -36,7 +36,7 @@ void func_8029B328(Obj8029B328 *obj) {
     if (obj->unk54 <= zero) {
         obj->unk54 = zero;
     }
-    loadedObject = func_80296738(obj->type);
+    loadedObject = acquireObject(obj->type);
     if (loadedObject != 0) {
         (void)&frame;
         frame = obj->frame;

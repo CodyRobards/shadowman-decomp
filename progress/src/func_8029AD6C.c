@@ -1,7 +1,7 @@
 f32 randomScaled(f32);
 s32 func_8025DAB8(void *, void *);
 s32 func_8025DD7C(void *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, s32);
 s32 func_802973F4(void *, f32);
 s32 func_802A6548(void *, s32);
@@ -98,7 +98,7 @@ void func_8029AD6C(S8029AD6C *arg0) {
     }
     temp_v0 = func_802968C0(arg0->unk6C, arg0->unk58);
     if (temp_v0 != 0) {
-        temp_v0_2 = func_80296738(((S8002C63C *)((u8 *)&D_8002C63C + (arg0->unk6C * 0x10)))->unk08);
+        temp_v0_2 = acquireObject(((S8002C63C *)((u8 *)&D_8002C63C + (arg0->unk6C * 0x10)))->unk08);
         loc.f90 = temp_v0_2;
         if (temp_v0_2 != 0) {
             *(Vec3_8029 *)loc.pos = *(Vec3_8029 *)arg0->pos;

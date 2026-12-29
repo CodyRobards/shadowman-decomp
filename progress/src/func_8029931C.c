@@ -68,7 +68,7 @@ void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_80239C38(void *, void *);
-ParticleTexture *func_80296738(s32);
+ParticleTexture *acquireObject(s32);
 void func_8029B6C4(void *, void *);
 
 void func_8029931C(Particle *p, Particle *parent)
@@ -205,7 +205,7 @@ void func_8029931C(Particle *p, Particle *parent)
     colors[i].a = ((u8 *) &alpha)[3];
   }
 
-  texture = func_80296738(0x17);
+  texture = acquireObject(0x17);
   loadedObject = texture;
   if (texture != NULL)
   {
@@ -230,7 +230,7 @@ void func_8029931C(Particle *p, Particle *parent)
       lower.x -= spread;
       lower.y -= spread;
       lower.z -= spread;
-      loadedObject = func_80296738(0x18);
+      loadedObject = acquireObject(0x18);
       if (loadedObject != NULL)
       {
         vertexCount = 0;

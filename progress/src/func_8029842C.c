@@ -3,7 +3,7 @@ f32 func_80113BE0(f32);
 void *func_8021E37C(s32);
 void func_8022E6D0(void *, s32, s32, void *);
 s32 func_80296698(s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 extern u8 *loadedObject;
 typedef struct { u8 pad00[0x14]; f32 unk14; } S_D_8007DB78;
 extern S_D_8007DB78 D_8007DB78;
@@ -43,7 +43,7 @@ void func_8029842C(void *arg0)
   {
     *((f32 *) (((s8 *) arg0) + 0x58)) = (f32) (((s32) temp_fv0f) % temp_v1);
   }
-  temp_v0 = func_80296738(*((s32 *) (((s8 *) arg0) + 0x6C)));
+  temp_v0 = acquireObject(*((s32 *) (((s8 *) arg0) + 0x6C)));
   loadedObject = (u8 *)temp_v0;
   if (temp_v0 != 0)
   {

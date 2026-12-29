@@ -4,7 +4,7 @@ s32 func_8025DCDC();
 s32 func_8025DD44();
 s32 func_8026B72C();
 s32 func_8026B75C();
-s32 func_80296738();
+s32 acquireObject();
 
 typedef struct { u8 type; s32 id; s32 frame; u8 opaque; u8 fixed; u8 alpha; u8 bank; u8 spin; } Part;
 typedef struct { u8 count; Part *parts; } Entry;
@@ -62,7 +62,7 @@ void func_8026B17C(Arg *arg0) {
     for (i = 0; i < entry->count; i++) {
         part = &entry->parts[i];
         obj = arg0->obj;
-        obj->tex = func_80296738(D_8002C63C[part->id].tex);
+        obj->tex = acquireObject(D_8002C63C[part->id].tex);
         obj->model = func_802968C0(part->id, part->frame);
         if (obj->tex == 0 || obj->model == NULL) {
             return;

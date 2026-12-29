@@ -20,7 +20,7 @@ typedef struct
   f32 unk34;
 } Rec_func_802AEB60;
 void func_8022E848(Vec_func_802AEB60 *, Vec_func_802AEB60 *, f32, s32, s32, s32, s32, u8 *);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 extern s32 loadedObject;
 void func_802AEB60(Rec_func_802AEB60 *arg0)
 {
@@ -37,7 +37,7 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
     if (list == NULL) {
         return;
     }
-    loadedObject = func_80296738(0x26);
+    loadedObject = acquireObject(0x26);
     if (loadedObject == 0 || list->count == 0) {
         return;
     }

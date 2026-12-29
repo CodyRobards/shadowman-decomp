@@ -86,7 +86,7 @@ void func_8021E81C(ProjectVertex *, s32, s32, u8, u8, ProjectTexture *);
 void func_80239974(f32 *, f32 *, f32 *);
 f32 func_802403D4(ProjectVec *, ProjectVec *, f32);
 void func_8025DAB8(ProjectVec *, f32 *);
-ProjectTexture *func_80296738(s32);
+ProjectTexture *acquireObject(s32);
 s32 func_802D0B28(s32, s8, s32);
 
 static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
@@ -142,7 +142,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
 
     D_8006A5B4 = arg4;
     hit = func_802403D4(&work.start, &work.end, 1.0f);
-    loadedObject = func_80296738(0x1A);
+    loadedObject = acquireObject(0x1A);
     if (!loadedObject) return;
 
     result = &D_8006A510;

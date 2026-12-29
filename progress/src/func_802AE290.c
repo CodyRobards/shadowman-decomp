@@ -31,7 +31,7 @@ typedef struct {
 extern s32 loadedObject;
 extern s32 D_8002C754;
 extern u8 D_800619F0[];
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 void func_8022E848(void *, void *, f32, s32, s32, s32, s32, void *);
 void func_8025DAB8(f32 *, f32 (*)[3]);
@@ -48,7 +48,7 @@ void func_802AE290(Obj_AE290 *arg0)
   u8 dead;
 
   path = arg0->path;
-  loadedObject = func_80296738(0x26);
+  loadedObject = acquireObject(0x26);
   if (loadedObject == 0) {
     return;
   }
@@ -68,7 +68,7 @@ void func_802AE290(Obj_AE290 *arg0)
       func_8022E848(&path->pts[i], &path->pts[i + 1], 0x20 - ((i << 5) / path->count), type, 0xFF, 0x46, 0, D_800619F0);
     }
   } else {
-    draw.unk80 = func_80296738(D_8002C754);
+    draw.unk80 = acquireObject(D_8002C754);
     if (draw.unk80 == 0) {
       return;
     }

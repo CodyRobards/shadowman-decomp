@@ -50,7 +50,7 @@ typedef struct
 extern Timer_9CD30 D_8007DB78;
 extern Info_9CD30 D_8002C63C[];
 void func_802972BC(Obj_9CD30 *);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, s32);
 void func_8025DAB8(Vec_9CD30 *, f32 (*)[3]);
 void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
@@ -80,7 +80,7 @@ void func_8029CD30(Obj_9CD30 *obj)
       obj->state++;
     }
   }
-  d.tex = func_80296738(D_8002C63C[obj->type].tex);
+  d.tex = acquireObject(D_8002C63C[obj->type].tex);
   if (d.tex != 0)
   {
     do { d.pos = obj->pos;

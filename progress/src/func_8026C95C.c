@@ -28,7 +28,7 @@ typedef struct
   u8 pad6C[0xC];
 } Work;
 s8 *setMem(s8 *, s8, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 void func_8026CB74(Handle *, u8, s32, s32, f32);
 void func_8026CB44(Handle *, u16);
@@ -57,7 +57,7 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
   work.unk54 = 0;
   work.scale = *((f32 *) 0x20E490);
   work.unk58 = arg7;
-  work.prev = func_80296738(arg2);
+  work.prev = acquireObject(arg2);
   {
     f64 d = (s32) arg1;
     loop_goto_1:

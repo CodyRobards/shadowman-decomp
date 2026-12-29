@@ -40,7 +40,7 @@ extern Texture *D_8005E90C;
 Vertex *func_8021E37C(s32);
 void func_80222D10(Vertex *, u32, s32, Texture *, s32);
 void func_8025DD7C(void *, s32, s32, s32);
-Texture *func_80296738(s32);
+Texture *acquireObject(s32);
 s32 func_802968C0(s32, f32);
 void func_802A5D00(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
@@ -89,7 +89,7 @@ void func_802AB484(Effect *effect) {
                 render.image = func_802968C0(2, 3.0f);
                 break;
             }
-            render.texture = func_80296738(6);
+            render.texture = acquireObject(6);
             if (render.texture != 0) {
                 render.pos = effect->pos;
                 render.axis = D_80036B1C;
@@ -109,7 +109,7 @@ void func_802AB484(Effect *effect) {
         }
     }
     if (trails == 0) return;
-    loadedObject = func_80296738(0x18);
+    loadedObject = acquireObject(0x18);
     if (loadedObject == 0) return;
     if (func_802B6E08() == 1) {
         red = 0x4A;

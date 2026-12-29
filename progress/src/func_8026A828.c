@@ -92,7 +92,7 @@ void func_8023B094(SpawnObject *);
 s32 func_8023B104(s32);
 SpawnObject *func_8023C3E0(void);
 s32 **func_80261408(void);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot) {
     SpawnObject *obj;
@@ -117,7 +117,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     case 7:
     case 25:
         obj->model = (SpawnModel *)func_802968C0(4, 0.0f);
-        obj->resource = func_80296738(D_8002C684[0]);
+        obj->resource = acquireObject(D_8002C684[0]);
         resource = 4;
         D_8007DB78.elapsed[slot] = 0.0f;
         D_8007DB78.active[slot] = 1;
@@ -216,7 +216,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         D_8007DB78.mode[slot] = 9;
         obj->model = (SpawnModel *)func_802968C0(24, 0.0f);
         resource = 24;
-        obj->resource = func_80296738(D_8002C7C4[0]);
+        obj->resource = acquireObject(D_8002C7C4[0]);
         break;
     case 13:
         D_8007DB78.elapsed[slot] = 0.0f;
@@ -226,7 +226,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         D_8007DB78.mode[slot] = 10;
         obj->model = (SpawnModel *)func_802968C0(25, 0.0f);
         resource = 25;
-        obj->resource = func_80296738(D_8002C7D4[0]);
+        obj->resource = acquireObject(D_8002C7D4[0]);
         break;
     default:
         resource = -1;

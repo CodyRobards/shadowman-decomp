@@ -12,7 +12,7 @@ typedef struct {
 extern Timer_8029C5E4 D_8007DB78;
 extern s32 loadedObject;
 extern u8 D_8007BAB4[];
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 void func_80297174(void *, f32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
@@ -28,7 +28,7 @@ void func_8029C5E4(Obj_8029C5E4 *obj) {
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;
     }
-    loadedObject = func_80296738(7);
+    loadedObject = acquireObject(7);
     {
         f32 x = obj->unk_54 / obj->unk_50 * *(f32 *)0x215C38;
         f32 limit = *(f32 *)0x215C3C;

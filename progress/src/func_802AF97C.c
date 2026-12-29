@@ -5,7 +5,7 @@ s32 func_8023981C();
 s32 func_802398C8();
 s32 func_8023B094();
 s32 func_8026CB44();
-s32 func_80296738();
+s32 acquireObject();
 void *func_802968C0(s32, f32);
 s32 func_802AFE30();
 extern s32 loadedObject;
@@ -51,7 +51,7 @@ void func_802AF97C(s8 *arg0) {
     float temp;
 
     if (arg0[0x51] == 3) {
-        st.sp90 = func_80296738(0x28);
+        st.sp90 = acquireObject(0x28);
         if (st.sp90 == 0) {
             return;
         }
@@ -104,7 +104,7 @@ void func_802AF97C(s8 *arg0) {
         st.spA0[5] = st.spA0[6] = st.spA0[7] = 0.0f;
         st.spA0[9] = st.spA0[10] = st.spA0[11] = 0.0f;
         st.spA0[0] = st.spA0[4] = st.spA0[8] = *(f32 *)(arg0 + 0x20);
-        st.sp90 = func_80296738(0x28);
+        st.sp90 = acquireObject(0x28);
         if (st.sp90 == 0) {
             return;
         }

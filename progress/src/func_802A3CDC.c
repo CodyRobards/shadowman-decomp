@@ -22,7 +22,7 @@ f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 void *func_8021E37C(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
-void *func_80296738(s32);
+void *acquireObject(s32);
 extern u8 *loadedObject;
 extern State D_8007DB78;
 #define TEX ((Tex *) loadedObject)
@@ -63,7 +63,7 @@ void func_802A3CDC(Obj *arg0)
     }
     arg0->prev.y += D_8007DB78.unk14 * 12.0f;
     arg0->unk4C += D_8007DB78.unk14 * 4.0f;
-    loadedObject = func_80296738(0xC);
+    loadedObject = acquireObject(0xC);
     if (loadedObject != NULL && trail != NULL) {
         if (trail->start-- == 0) {
             trail->start = 11;

@@ -33,7 +33,7 @@ extern Rgba802987DC D_80061A04;
 extern s32 loadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 func_80296698(s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 inline static f32 inline_fn(Obj802987DC *arg0)
 {
   return arg0->z;
@@ -64,7 +64,7 @@ void func_802987DC(Obj802987DC *obj)
   {
     obj->frame = ((s32) obj->frame) % n;
   }
-  loadedObject = func_80296738(2);
+  loadedObject = acquireObject(2);
   if (loadedObject != 0)
   {
     spawnSprite(obj->x, obj->y, (obj->z), obj->size * (*((f32 *) 0x2159D8)), obj->size * (*((f32 *) 0x2159D8)), *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, loadedObject + (((s32) inline_fn2(obj)) * 0x10));

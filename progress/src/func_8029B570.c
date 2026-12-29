@@ -31,7 +31,7 @@ typedef struct
 } Frame8029B570;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Frame8029B570 *);
 s32 func_80296698(s32);
-Frame8029B570 *func_80296738(s32);
+Frame8029B570 *acquireObject(s32);
 void func_802973F4(void *, f32);
 extern Frame8029B570 *loadedObject;
 extern Col8029B570 D_800619F0;
@@ -54,7 +54,7 @@ void func_8029B570(Obj8029B570 *arg0)
   {
     arg0->unk54 = 0.0f;
   }
-  loadedObject = func_80296738(arg0->unk6C);
+  loadedObject = acquireObject(arg0->unk6C);
   if (loadedObject != 0)
   {
     (void)&frame;

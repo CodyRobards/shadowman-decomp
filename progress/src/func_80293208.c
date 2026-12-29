@@ -55,7 +55,7 @@ s32 func_80239F50();
 s32 func_8023E724();
 s32 func_80268AF8();
 s32 func_80293068();
-void *func_80296738();
+void *acquireObject();
 extern void *loadedObject;
 extern s32 D_80030C58;
 extern f32 D_80036968;
@@ -343,7 +343,7 @@ void func_80293208(void *arg0) {
             ((S2B0 *)&D_8007B2B0)->b0 = temp_fv0f_2 - temp_fv1f;
         }
         func_80239AEC(&D_8007B2B0, D_8007B2E0);
-        loadedObject = func_80296738(0x14);
+        loadedObject = acquireObject(0x14);
         if (loadedObject != NULL) {
             for (var_s6 = 0; var_s6 < var_s7; var_s6++) {
                 if (loadedObject == NULL) {
@@ -508,7 +508,7 @@ void func_80293208(void *arg0) {
                     }
             }
         }
-        loadedObject = func_80296738(2);
+        loadedObject = acquireObject(2);
         if (loadedObject != NULL) {
             vC8.y = vC8.x = 0.0f;
             for (var_s4_3 = 5; var_s4_3 >= 0; var_s4_3--) {
@@ -580,7 +580,7 @@ void func_80293208(void *arg0) {
                 }
             }
         }
-        loadedObject = func_80296738(0x1C);
+        loadedObject = acquireObject(0x1C);
         if (loadedObject != NULL) {
             var_s4_3 = 12;
             var_s1_4 = (Part93208 *)&D_8007B930;

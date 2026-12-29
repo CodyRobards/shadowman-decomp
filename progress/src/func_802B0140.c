@@ -30,7 +30,7 @@ typedef struct {
 } Fx802B0140;
 
 extern s32 D_8002C6C4;
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 f32 func_802A65D0(void *, f32, f32);
 void func_802A5D00(void *, void *);
@@ -40,7 +40,7 @@ void func_8025DD7C(void *, s32, s32, s32);
 void func_802B0140(Obj802B0140 *arg0) {
     Fx802B0140 fx;
 
-    fx.unk80 = func_80296738(D_8002C6C4);
+    fx.unk80 = acquireObject(D_8002C6C4);
     if (fx.unk80 != 0) {
         fx.unk24 = arg0->pos;
         fx.unk64 = func_802968C0(8, 1.0f);

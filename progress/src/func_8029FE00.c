@@ -7,7 +7,7 @@ void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 typedef struct { u8 pad0[4]; u8 w; u8 h; u8 pad6[6]; s32 data; } Tex_9FE00;
-Tex_9FE00 *func_80296738(s32);
+Tex_9FE00 *acquireObject(s32);
 extern Tex_9FE00 *loadedObject;
 extern s32 D_8005276C;
 typedef struct { f32 x, y; u8 pad8[4]; f32 cx, cy; u8 pad14[0x3C]; f32 total; f32 left; u8 pad58[0x14]; s32 tex; } Obj_9FE00;
@@ -23,7 +23,7 @@ void func_8029FE00(Obj_9FE00 *o)
   if (o->left <= 0.0f) {
     o->left = 0.0f;
   }
-  loadedObject = func_80296738(o->tex);
+  loadedObject = acquireObject(o->tex);
   if (loadedObject != NULL) {
     t = o->left;
     if (t > 100.0f) {

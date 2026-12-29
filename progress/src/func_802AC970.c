@@ -1,5 +1,5 @@
 s32 spawnSprite(f32,f32,s32,s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 extern s32 loadedObject;
 extern s32 D_800619F0;
 void func_802AC970(void *arg0) {
@@ -9,7 +9,7 @@ void func_802AC970(void *arg0) {
  f32 temp2;
  struct { f32 f0,f1; s32 b0,b1,b2,b3,entry; } local;
  temp=(s32 *)((s8 *)arg0+0x40);
- temp_v0=func_80296738(*temp);
+ temp_v0=acquireObject(*temp);
  p=&loadedObject; *p=temp_v0;
  if(temp_v0!=0) {
   local.f0=*(f32 *)((s8 *)arg0+0x20);

@@ -1,6 +1,6 @@
 extern s32 loadedObject;
 extern u8 D_800619F0[];
-extern s32 func_80296738(s32);
+extern s32 acquireObject(s32);
 extern void spawnSprite(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
 
 void func_802AFE30(void *arg0, void *arg1) {
@@ -8,7 +8,7 @@ void func_802AFE30(void *arg0, void *arg1) {
     s32 temp;
     s32 idx;
 
-    temp = func_80296738(*(s32 *)((u8 *)arg0 + 0x6C));
+    temp = acquireObject(*(s32 *)((u8 *)arg0 + 0x6C));
     loadedObject = temp;
     if (temp != 0) {
         sp30[0] = *(f32 *)((u8 *)arg0 + 0x0) + *(f32 *)((u8 *)arg1 + 0x54);

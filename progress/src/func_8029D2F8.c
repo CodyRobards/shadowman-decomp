@@ -32,7 +32,7 @@ extern Step_8029D2F8 D_8007DB88;
 extern Cam_8029D2F8 gCamera;
 extern s32 D_8002C6C4;
 void func_80260AAC();
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 void func_8025DCDC(u8, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
@@ -59,7 +59,7 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
             obj->unk54 = 0.0f;
         }
     }
-    rec.unk80 = func_80296738(D_8002C6C4);
+    rec.unk80 = acquireObject(D_8002C6C4);
     if (rec.unk80 != 0) {
         u32 v;
         s32 mode;

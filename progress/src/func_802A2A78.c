@@ -19,7 +19,7 @@ void func_8022EF10(f32, f32, f32, f32, u8, s32, void *);
 void func_80239FCC(void *, void *, void *);
 void func_802401D0(void *, void *, f32);
 void func_80266C04(s32, void *);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 extern u8 D_2A290C[];
 extern u16 D_8002C110;
 extern u16 D_8002C112;
@@ -56,7 +56,7 @@ void func_802A2A78(void)
   D_8007BB10.y = D_8006A510.unk80.y;
   D_8007BB10.z = D_8006A510.unk80.z;
   func_80266C04(1, D_2A290C);
-  loadedObject = func_80296738(0x35);
+  loadedObject = acquireObject(0x35);
   if (loadedObject != 0)
   {
     u16 width = D_8002C110;

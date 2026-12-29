@@ -29,7 +29,7 @@ typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029A354;
 extern Time_8029A354 D_8007DB78;
 f32 randomScaled(f32);
 void func_8025DD7C(void *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 
 void func_8029A354(Obj_8029A354 *obj)
@@ -50,7 +50,7 @@ void func_8029A354(Obj_8029A354 *obj)
     }
     a = func_802968C0(3, 0.0f);
     if (a != 0) {
-        rec.unk80 = func_80296738(8);
+        rec.unk80 = acquireObject(8);
         if (rec.unk80 != 0) {
             rec.pos = obj->pos;
             rec.unk64 = a;

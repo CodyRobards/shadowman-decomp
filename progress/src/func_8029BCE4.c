@@ -19,7 +19,7 @@ typedef struct { u8 pad0[0x14]; f32 dt; } T_BCE4;
 typedef struct { u8 b[0x10]; } E_BCE4;
 extern T_BCE4 D_8007DB78;
 extern E_BCE4 *loadedObject;
-E_BCE4 *func_80296738(s32);
+E_BCE4 *acquireObject(s32);
 void func_80297174(void *, s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
@@ -63,7 +63,7 @@ void func_8029BCE4(P_BCE4 *p) {
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    loadedObject = func_80296738(p->type);
+    loadedObject = acquireObject(p->type);
     if (loadedObject != NULL) {
         a = ftou_a(p->life / p->maxLife * p->unk10);
         for (i = 0; i < 4; i++) {

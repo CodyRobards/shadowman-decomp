@@ -1,7 +1,7 @@
 void func_8025DAB8(f32 *, f32 (*)[3]);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, s32);
 s32 func_802A5D00(void *, f32 (*)[3]);
 f32 func_802A65D0(void *, f32, f32);
@@ -57,7 +57,7 @@ void func_802B471C(void *arg0)
         f.sp7C = 0;
         f.sp78 = 0;
         f.sp80 = 0xFF;
-        f.sp90 = func_80296738(D_8002C884);
+        f.sp90 = acquireObject(D_8002C884);
         f.sp40 = func_802A65D0(a, 1.0f, 0.95f);
         func_802A5D00(&a->v6C, f.sp44);
         if (f.sp90 != 0) {
@@ -103,7 +103,7 @@ void func_802B471C(void *arg0)
             f.sp7C = 0;
             f.sp78 = 0;
             f.sp80 = 0xFF;
-            f.sp90 = func_80296738(D_8002C874);
+            f.sp90 = acquireObject(D_8002C874);
             k = *(f32 *)0x216A8C;
             f.sp40 = k - ((a->f30 / a->f2C) * k);
             func_8025DAB8(&f.sp28.x, f.sp44);

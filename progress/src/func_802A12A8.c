@@ -37,7 +37,7 @@ f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 Vtx802A12A8 *func_8021E37C(s32);
 void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
-Tex802A12A8 *func_80296738(s32);
+Tex802A12A8 *acquireObject(s32);
 void func_80297174(Particle802A12A8 *, f32);
 extern Tex802A12A8 *loadedObject;
 extern Clock802A12A8 D_8007DB78;
@@ -75,7 +75,7 @@ void func_802A12A8(Particle802A12A8 *p)
     p->spinX *= 0.98f;
     func_80297174(p, p->drag);
     p->scale = p->size - p->life / p->duration * p->size;
-    loadedObject = func_80296738(p->texture);
+    loadedObject = acquireObject(p->texture);
     if (loadedObject != NULL) {
         u32 fadeAlpha = p->life / p->duration * 130.0f;
 

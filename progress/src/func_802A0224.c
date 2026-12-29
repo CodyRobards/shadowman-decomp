@@ -14,7 +14,7 @@ f64 func_8011B910(f64);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8022EF10(f32, f32, f32, f32, s32, s32, Color *);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 extern s32 loadedObject;
 extern f32 D_8002D200;
 extern f32 D_8002D204;
@@ -32,7 +32,7 @@ void func_802A0224(Overlay *o) {
     if (o->time <= 0.0f) {
         o->time = 0.0f;
     }
-    loadedObject = func_80296738(o->texture);
+    loadedObject = acquireObject(o->texture);
     if (loadedObject) {
         w = D_8002D200 * 160.0f;
         h = D_8002D204 * 160.0f;

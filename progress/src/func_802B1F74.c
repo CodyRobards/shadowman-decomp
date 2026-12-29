@@ -61,7 +61,7 @@ typedef struct {
 void *func_8021E37C(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void func_8025DD7C(void *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 void func_802A5D00(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
@@ -91,7 +91,7 @@ void func_802B1F74(Obj802B *arg0)
     s32 intensity;
 
     intensity = (s32)arg0->m60 * 16;
-    fx.unk80 = func_80296738(D_8002C804) + intensity;
+    fx.unk80 = acquireObject(D_8002C804) + intensity;
     if (fx.unk80 != 0) {
         zero = 0.0f;
         fx.unk24 = arg0->pos.i;

@@ -86,7 +86,7 @@ void func_802398C8();
 void func_802383C0();
 void func_802244AC();
 void func_8023981C();
-s32 func_80296738();
+s32 acquireObject();
 void *func_802968C0();
 void func_8022DDD0();
 void func_8029FD28();
@@ -300,7 +300,7 @@ void func_8026BA68(s32 arg0) {
             mtx[0] = 1.0f;
             mtx[4] = 1.0f;
             mtx[8] = 1.0f;
-            model.unk80 = func_80296738(0x13);
+            model.unk80 = acquireObject(0x13);
             model.unk64 = func_802968C0(0xA, 0);
             func_8026CF68(&model, (f32)D_8005276C, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
@@ -329,7 +329,7 @@ void func_8026BA68(s32 arg0) {
             mtx[4] = 1.2f;
             mtx[8] = 1.2f;
             func_8026CF68(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
-            model.unk80 = func_80296738(7);
+            model.unk80 = acquireObject(7);
             func_8026CB44(&model, 2);
             func_802397D0(gView + 0x3C);
             func_8023B094(&model);

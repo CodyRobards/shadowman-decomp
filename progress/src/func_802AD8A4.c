@@ -29,7 +29,7 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_8025DAB8(void *, void *);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 s32 func_802968C0(s32, f32);
 extern s32 loadedObject;
 extern s32 D_8002C754;
@@ -42,7 +42,7 @@ void func_802AD8A4(Obj_802AD8A4 *arg0) {
 
     switch (arg0->state) {
         case 0:
-            ent = func_80296738(0x26);
+            ent = acquireObject(0x26);
             loadedObject = ent;
             if (ent != 0) {
                 spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3], ent);
@@ -50,7 +50,7 @@ void func_802AD8A4(Obj_802AD8A4 *arg0) {
             break;
         case 1:
         case 2:
-            draw.ent = func_80296738(D_8002C754);
+            draw.ent = acquireObject(D_8002C754);
             if (draw.ent != 0) {
                 alpha = (s32)((arg0->timer / arg0->duration) * *(f32 *)0x21669C);
                 if (alpha > 0) {

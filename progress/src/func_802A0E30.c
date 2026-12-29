@@ -10,7 +10,7 @@ f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 Vert *func_8021E37C(s32);
 void func_8022E6D0(Vert *, s32, s32, Particle *);
-Frame *func_80296738(s32);
+Frame *acquireObject(s32);
 extern Frame *loadedObject;
 extern Timer D_8007DB78;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
@@ -33,7 +33,7 @@ void func_802A0E30(Particle *p) {
         p->frame = (s32) (p->maxLife - 1.0f);
         p->life = 0.0f;
     }
-    loadedObject = func_80296738(0x2D);
+    loadedObject = acquireObject(0x2D);
     if (loadedObject != NULL) {
         v = func_8021E37C(4);
         if (v != NULL) {

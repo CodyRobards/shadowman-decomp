@@ -22,7 +22,7 @@ extern Actor_E6A8 gCamera;
 extern s32 loadedObject;
 s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_80260AF0(Obj_E6A8 *, s32);
-s32 func_80296738(s32);
+s32 acquireObject(s32);
 void func_8029931C(void *, Obj_E6A8 *);
 
 void func_8029E6A8(Obj_E6A8 *obj)
@@ -67,7 +67,7 @@ void func_8029E6A8(Obj_E6A8 *obj)
             }
         }
     }
-    loadedObject = func_80296738(0x17);
+    loadedObject = acquireObject(0x17);
     if (loadedObject != 0) {
         if (obj->state == 0) {
             alpha = (u32) (obj->time / obj->life * 255.0f);
