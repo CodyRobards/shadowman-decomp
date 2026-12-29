@@ -162331,24 +162331,6 @@
   "score_after": 10684
  },
  {
-  "function": "pfs_raw_read",
-  "text": "Saved best revision 19d6876bdca18e69b6b4 rechecked at score 9183, target 140 instructions vs candidate 182. Aggregate Blk assignment before manual copy loops helped from 9643 to 9183 but left unresolved M2C_UNALIGNED32 placeholders in the manual loops. Explicitly assigning var_v1_2 to &sp10 scored 9643; moving loop counter initialization before the if scored 10168; duplicating aggregate assignment in aligned/unaligned branch scored 14138. Restoring saved best returns 9183. No verified repair; residual mismatch includes wrong 0x68 candidate frame vs target 0x60 and pointer staging ($s0 vs target $a1, stack destination $s1 vs $v1). Next step: resolve copy loops as a single 0x28-byte aggregate assignment (matched neighbors use Blk{u8 b[0x28];}) or model aligned/unaligned branches without M2C_UNALIGNED32.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795803581.7681406,
-  "score_before": 9453,
-  "score_after": 9183,
-  "handoff_inputs": "6a1b3eddb84543005d92700efe55e3444e84db1571b6d2ba69c6e0bd69cfcdda:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
- },
- {
-  "function": "pfs_raw_read",
-  "text": "Candidate is still an empty stub (compiled: score 13860, 2 of 140 insns emitted), so no body exists yet. Target (560 bytes, ~140 insns) is a frame of 0x60 that saves $s0-$s7 and $ra, calls func_80115764, func_80114F90, __osSiRawStartDma (twice) and func_80116D80 (twice, $a2=1), then a loop around D_8004EE30 with a 4-byte alignment check on $s1. Saved best is 300 (historical, from a different source), so recover it with get_candidate(base=\"saved_best\") before editing. Next step: write the prologue and the two SI DMA call sequences from get_assembly(start=0..52), then add the loop and compile before tuning registers.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795857209.2165012,
-  "score_before": 13860,
-  "score_after": 13860,
-  "handoff_inputs": "6a1b3eddb84543005d92700efe55e3444e84db1571b6d2ba69c6e0bd69cfcdda:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
- },
- {
   "function": "pfs_raw_write",
   "text": "Best saved score 5730 (revision d14a0cfe4bd03c25417a), down from 7443. Cleaned the m2c draft: removed M2C_UNALIGNED32 (plain word copies), declared D_8007E680 extern, copies a 0x20-byte block in a 4-word loop into a 40-byte frame. Remaining diff: target saves $s1/$s2 etc. in a different order (sw $s1 at 0x3c, sw $s2 at 0x40 comes after), argument registers are swapped (target keeps arg1 in $s1, arg3 in $s5, arg2 in $s0), and the copy uses lwl/lwr unaligned loads on the target, which the plain-word version does not reproduce. Next step: try the unaligned-copy form (lwl/lwr pair via a memcpy-style byte loop or an unaligned typedef) and fix the saved register assignment to match before attempting the control-flow rewrite.",
   "by": "claude-haiku-low-11",
@@ -162375,14 +162357,6 @@
   "score_after": 4790
  },
  {
-  "function": "pfs_raw_read",
-  "text": "Not matched this session. The inherited m2c draft does not compile: it uses M2C_UNALIGNED32, which is undefined, and it has no real function body. A probe I ran used a mistaken placeholder source, so it tells us nothing about the code. Next step: write a clean C body by hand. Start with the 0x60 frame (saves s0-s7 and ra), the calls to func_80115764, func_80114F90(arg1, arg2 & 0xFFFF), __osSiRawStartDma(1/0, &D_8007E680), and func_80116D80(arg0, 0, 1). Then do the 32-byte copy loop gated on the 4-byte alignment check of $s1, and the final 0x20-byte copy into arg3 when func_80115528 returns a matching byte.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795947786.663913,
-  "score_before": 300,
-  "score_after": 300
- },
- {
   "function": "pfs_raw_write",
   "text": "No match. Baseline saved score 4790, 87 advisory diff rows. Trials in this lease did not improve. Unaligned copy path structure remains primary gap.",
   "by": "codex-gpt-6-luna-low-7",
@@ -162390,15 +162364,6 @@
   "score_before": 4790,
   "score_after": 4790,
   "handoff_inputs": "cfc2f939ebdc7270cfc7989d7c5c7a6f80af4f990686c16ca7713895114e760d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7b27daacfb8e87f797983cb3871fd6a566592a663f927abbd2d569bb2abe534f"
- },
- {
-  "function": "pfs_raw_read",
-  "text": "Function no longer empty stub; typed implementation score 8328 best. Avoid packed dst pointer edit (compile fails).",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795967200.7545621,
-  "score_before": 8979,
-  "score_after": 8328,
-  "handoff_inputs": "6a1b3eddb84543005d92700efe55e3444e84db1571b6d2ba69c6e0bd69cfcdda:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
  },
  {
   "function": "pfs_raw_write",
@@ -162410,30 +162375,12 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7b27daacfb8e87f797983cb3871fd6a566592a663f927abbd2d569bb2abe534f"
  },
  {
-  "function": "pfs_raw_read",
-  "text": "Not matched. My clean rewrite (rev 13daf8b821738afeb954) compiles but scores 8349, worse than the saved best 7041. Target frame is 0x60 and saves s0-s7 and ra; my draft uses 0x58 and the wrong saved-register mapping (arg0 to s7, arg2 to s0, arg3 to s2, arg1 to s4 in the target). The frame copy in the target is an unrolled lwl/lwr sequence of 40 bytes, which my simple loop does not reproduce. Next step: restore saved_best (7041), change the frame copy to explicit 4-word struct assignment, and fix the frame size to 0x60 before retrying.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796289112.45975,
-  "score_before": 7041,
-  "score_after": 7041,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
- },
- {
   "function": "pfs_raw_write",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-claimed at the end of the previous session and released without any compile. No work done here. Next step: compile the candidate once, then check whether the unaligned lwl/lwr copy and the frame size (-0x58) are the first mismatch.",
   "by": "claude-haiku-low-38",
   "created_at": 1796296564.8955615,
   "score_before": 4790,
   "score_after": 4790
- },
- {
-  "function": "pfs_raw_read",
-  "text": "Stalled across several sessions. Saved best is 7041 (rev 6b4bea21af096dd40d3e). My unrolled-copy rewrite (rev 592b0a0f6a4a6b2c244a) scored 8474, worse. Target frame is 0x60 and saves s0-s7 and ra; the target's 40-byte copy is an lwl/lwr sequence from the source pointer, and register mapping is s7=arg0, s0=arg2, s2=arg3, s4=arg1. Next step: start from the saved best, change only the frame size to 0x60 and the saved-register assignment, and leave the copy loop until those match.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796296647.6642303,
-  "score_before": 7041,
-  "score_after": 7041,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
  },
  {
   "function": "pfs_raw_write",
@@ -162452,24 +162399,6 @@
   "score_before": 8019,
   "score_after": 7614,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7b27daacfb8e87f797983cb3871fd6a566592a663f927abbd2d569bb2abe534f"
- },
- {
-  "function": "pfs_raw_read",
-  "text": "Saved best remains revision 6b4bea21af096dd40d3e, rechecked score 7041. Target frame is 0x60 and register map is s7=a0, s4=a1, s0=a2, s2=a3; copies 40 bytes with lwl/lwr from source. Minimal variants that changed the offset loop counter or key local did not beat the baseline (best exploratory score 7346, 4 compiles total before move-on). The first measured mismatch in the baseline is saved-register allocation and then missing lwl/lwr copy pattern. Earlier full unrolled-copy rewrite scored 8474, so avoid that exact approach.\nLoop counter moved to pifStatus and key sourced directly from arg0_in; neither beat baseline.\nNo edits to the saved best.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796310247.1828752,
-  "score_before": 7041,
-  "score_after": 7041,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
- },
- {
-  "function": "pfs_raw_read",
-  "text": "Saved/rechecked best revision 6b4bea21af096dd40d3e score 7041. try_local_repairs(compare=true): matched_integer_prototype tied (7041); outer_cursor_entry_copy worsened (7632); sentinel_constant_split not submitted because max tries reached. Target prologue uses frame -0x60 with s7=a0 at 0x54, s4=a1 at 0x48; candidate allocates a different register map despite same frame. Prior session noted source copies 40 bytes with lwl/lwr and caller arg maps. Next step: examine assembly/copy loop and express the byte/word copy using the exact SDK-style source-destination pointer progression.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796313926.627159,
-  "score_before": 7041,
-  "score_after": 7041,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
  },
  {
   "function": "pfs_raw_write",
@@ -162496,6 +162425,77 @@
   "score_before": 8019,
   "score_after": 8019,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:7b27daacfb8e87f797983cb3871fd6a566592a663f927abbd2d569bb2abe534f"
+ },
+ {
+  "function": "pfs_raw_read",
+  "text": "Saved best revision 19d6876bdca18e69b6b4 rechecked at score 9183, target 140 instructions vs candidate 182. Aggregate Blk assignment before manual copy loops helped from 9643 to 9183 but left unresolved M2C_UNALIGNED32 placeholders in the manual loops. Explicitly assigning var_v1_2 to &sp10 scored 9643; moving loop counter initialization before the if scored 10168; duplicating aggregate assignment in aligned/unaligned branch scored 14138. Restoring saved best returns 9183. No verified repair; residual mismatch includes wrong 0x68 candidate frame vs target 0x60 and pointer staging ($s0 vs target $a1, stack destination $s1 vs $v1). Next step: resolve copy loops as a single 0x28-byte aggregate assignment (matched neighbors use Blk{u8 b[0x28];}) or model aligned/unaligned branches without M2C_UNALIGNED32.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795803581.7681406,
+  "score_before": 9453,
+  "score_after": 9183,
+  "handoff_inputs": "6a1b3eddb84543005d92700efe55e3444e84db1571b6d2ba69c6e0bd69cfcdda:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
+ },
+ {
+  "function": "pfs_raw_read",
+  "text": "Candidate is still an empty stub (compiled: score 13860, 2 of 140 insns emitted), so no body exists yet. Target (560 bytes, ~140 insns) is a frame of 0x60 that saves $s0-$s7 and $ra, calls func_80115764, func_80114F90, __osSiRawStartDma (twice) and func_80116D80 (twice, $a2=1), then a loop around D_8004EE30 with a 4-byte alignment check on $s1. Saved best is 300 (historical, from a different source), so recover it with get_candidate(base=\"saved_best\") before editing. Next step: write the prologue and the two SI DMA call sequences from get_assembly(start=0..52), then add the loop and compile before tuning registers.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795857209.2165012,
+  "score_before": 13860,
+  "score_after": 13860,
+  "handoff_inputs": "6a1b3eddb84543005d92700efe55e3444e84db1571b6d2ba69c6e0bd69cfcdda:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
+ },
+ {
+  "function": "pfs_raw_read",
+  "text": "Not matched this session. The inherited m2c draft does not compile: it uses M2C_UNALIGNED32, which is undefined, and it has no real function body. A probe I ran used a mistaken placeholder source, so it tells us nothing about the code. Next step: write a clean C body by hand. Start with the 0x60 frame (saves s0-s7 and ra), the calls to func_80115764, func_80114F90(arg1, arg2 & 0xFFFF), __osSiRawStartDma(1/0, &D_8007E680), and func_80116D80(arg0, 0, 1). Then do the 32-byte copy loop gated on the 4-byte alignment check of $s1, and the final 0x20-byte copy into arg3 when func_80115528 returns a matching byte.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795947786.663913,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "pfs_raw_read",
+  "text": "Function no longer empty stub; typed implementation score 8328 best. Avoid packed dst pointer edit (compile fails).",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795967200.7545621,
+  "score_before": 8979,
+  "score_after": 8328,
+  "handoff_inputs": "6a1b3eddb84543005d92700efe55e3444e84db1571b6d2ba69c6e0bd69cfcdda:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
+ },
+ {
+  "function": "pfs_raw_read",
+  "text": "Not matched. My clean rewrite (rev 13daf8b821738afeb954) compiles but scores 8349, worse than the saved best 7041. Target frame is 0x60 and saves s0-s7 and ra; my draft uses 0x58 and the wrong saved-register mapping (arg0 to s7, arg2 to s0, arg3 to s2, arg1 to s4 in the target). The frame copy in the target is an unrolled lwl/lwr sequence of 40 bytes, which my simple loop does not reproduce. Next step: restore saved_best (7041), change the frame copy to explicit 4-word struct assignment, and fix the frame size to 0x60 before retrying.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796289112.45975,
+  "score_before": 7041,
+  "score_after": 7041,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
+ },
+ {
+  "function": "pfs_raw_read",
+  "text": "Stalled across several sessions. Saved best is 7041 (rev 6b4bea21af096dd40d3e). My unrolled-copy rewrite (rev 592b0a0f6a4a6b2c244a) scored 8474, worse. Target frame is 0x60 and saves s0-s7 and ra; the target's 40-byte copy is an lwl/lwr sequence from the source pointer, and register mapping is s7=arg0, s0=arg2, s2=arg3, s4=arg1. Next step: start from the saved best, change only the frame size to 0x60 and the saved-register assignment, and leave the copy loop until those match.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796296647.6642303,
+  "score_before": 7041,
+  "score_after": 7041,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
+ },
+ {
+  "function": "pfs_raw_read",
+  "text": "Saved best remains revision 6b4bea21af096dd40d3e, rechecked score 7041. Target frame is 0x60 and register map is s7=a0, s4=a1, s0=a2, s2=a3; copies 40 bytes with lwl/lwr from source. Minimal variants that changed the offset loop counter or key local did not beat the baseline (best exploratory score 7346, 4 compiles total before move-on). The first measured mismatch in the baseline is saved-register allocation and then missing lwl/lwr copy pattern. Earlier full unrolled-copy rewrite scored 8474, so avoid that exact approach.\nLoop counter moved to pifStatus and key sourced directly from arg0_in; neither beat baseline.\nNo edits to the saved best.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796310247.1828752,
+  "score_before": 7041,
+  "score_after": 7041,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
+ },
+ {
+  "function": "pfs_raw_read",
+  "text": "Saved/rechecked best revision 6b4bea21af096dd40d3e score 7041. try_local_repairs(compare=true): matched_integer_prototype tied (7041); outer_cursor_entry_copy worsened (7632); sentinel_constant_split not submitted because max tries reached. Target prologue uses frame -0x60 with s7=a0 at 0x54, s4=a1 at 0x48; candidate allocates a different register map despite same frame. Prior session noted source copies 40 bytes with lwl/lwr and caller arg maps. Next step: examine assembly/copy loop and express the byte/word copy using the exact SDK-style source-destination pointer progression.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796313926.627159,
+  "score_before": 7041,
+  "score_after": 7041,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
  },
  {
   "function": "pfs_raw_read",
