@@ -4,7 +4,7 @@ typedef s8 M2C_UNK8;
 M2C_UNK func_80109A78(s32);
 M2C_UNK func_802391FC(void *);
 
-void stop_sound(s8 *arg0) {
+void func_80109A1C(s8 *arg0) {
     s8 *temp_a0;
 
     if (arg0 != NULL) {
