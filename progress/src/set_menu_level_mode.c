@@ -3,7 +3,7 @@ extern struct E gLevels[];
 extern s32 gLevelId;
 extern u8 D_80074C32;
 
-void func_8025FDC4(void) {
+void set_menu_level_mode(void) {
     if (gLevels[gLevelId].h == 0) {
         D_80074C32 = 1;
     } else {

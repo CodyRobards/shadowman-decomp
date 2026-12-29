@@ -11,7 +11,7 @@ extern u8 D_8002DB80[];
 extern u8 D_8002DB90[];
 extern u8 D_8002DBA0[];
 extern u8 D_8002DBB0[];
-extern s8 D_80074C3A[];
+extern s8 menuActorEntry[];
 void func_80246DA8(void *);
 void func_8025EEF4(s32);
 void func_8025EF64(s32 arg0)
@@ -44,7 +44,7 @@ void func_8025EF64(s32 arg0)
       func_8025EEF4(arg0);
       if (D_80030630[D_80074C36].flags & D_80074C32)
       {
-        D_80074C3A[arg0] = D_80074C36;
+        menuActorEntry[arg0] = D_80074C36;
         D_80030630[D_80074C36].flags &= 0xF7;
         D_80030630[D_80074C36].flags |= mode;
       }

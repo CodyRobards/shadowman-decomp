@@ -3,7 +3,7 @@ typedef s32 M2C_UNK;
 extern s32 gInputPressed;
 extern Entry D_80030630[];
 extern u8 D_80074C34, D_80074C35, D_80074C36;
-extern s8 D_80074C3A[];
+extern s8 menuActorEntry[];
 void func_8025EEF4(s32);
 void func_8025EF64(s32);
 void clear_slot_actors(s32);
@@ -13,7 +13,7 @@ void func_8025E00C(void) {
  else if(gInputPressed&8){if(D_80074C34<4){D_80074C34++;D_80074C36++;}else{D_80074C34=0;D_80074C36-=4;}}
  if(gInputPressed&1){if(D_80074C35){D_80074C35--;D_80074C36-=5;}else{D_80074C35=5;D_80074C36+=0x19;}}
  else if(gInputPressed&2){if(D_80074C35<5){D_80074C35++;D_80074C36+=5;}else{D_80074C35=0;D_80074C36-=0x19;}}
- if(gInputPressed&0x400){temp_v1=D_80030630[D_80074C36].id;if(temp_v1==0||temp_v1==0x16||temp_v1==0x18||temp_v1==0x1D||temp_v1==4){func_8025EF64(0);var_v0=(s32*)0x80030000;}else if(D_80074C3A[0]!=-1||(D_80074C3A[1]!=D_80074C3A[0])){clear_slot_actors(0);func_8025EEF4(0);func_8025EEF4(1);goto block_27;}else{var_v0=(s32*)&gInputPressed;}}
+ if(gInputPressed&0x400){temp_v1=D_80030630[D_80074C36].id;if(temp_v1==0||temp_v1==0x16||temp_v1==0x18||temp_v1==0x1D||temp_v1==4){func_8025EF64(0);var_v0=(s32*)0x80030000;}else if(menuActorEntry[0]!=-1||(menuActorEntry[1]!=menuActorEntry[0])){clear_slot_actors(0);func_8025EEF4(0);func_8025EEF4(1);goto block_27;}else{var_v0=(s32*)&gInputPressed;}}
  else {block_27:var_v0=(s32*)&gInputPressed;}
  temp_v1_2=gInputPressed;var_a0=0;if((temp_v1_2&0x100)||(var_a0=1,(temp_v1_2&0x200)!=0))func_8025EF64(var_a0);
 }

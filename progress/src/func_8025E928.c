@@ -23,7 +23,7 @@ typedef struct
   s32 unkC;
 } Unk2DBD0;
 extern Rec D_80030630[];
-extern s8 D_80074C3A[];
+extern s8 menuActorEntry[];
 extern u8 D_8002C1BC;
 extern s32 D_80074C44;
 extern s32 D_80052778;
@@ -49,30 +49,30 @@ void func_8025E928(void)
   D_8002C1BC = 1;
   D_80052778 = D_80074C44;
   func_80268E6C(4, -0x7530);
-  if (D_80030630[D_80074C3A[0]].unk0 != D_8002DBD4)
+  if (D_80030630[menuActorEntry[0]].unk0 != D_8002DBD4)
   {
-    if (D_80074C3A[0] == (-1))
+    if (menuActorEntry[0] == (-1))
     {
       set_slot_actor(-1, 0);
       request_actor_scene(-1, 0, 0);
     }
     else
     {
-      set_slot_actor(D_80030630[D_80074C3A[0]].unk0, 0);
-      request_actor_scene(D_80030630[D_80074C3A[0]].unk0, 0, 0);
+      set_slot_actor(D_80030630[menuActorEntry[0]].unk0, 0);
+      request_actor_scene(D_80030630[menuActorEntry[0]].unk0, 0, 0);
     }
   }
-  if (D_80030630[D_80074C3A[1]].unk0 != D_8002DBE4)
+  if (D_80030630[menuActorEntry[1]].unk0 != D_8002DBE4)
   {
-    if (D_80074C3A[1] == (-1))
+    if (menuActorEntry[1] == (-1))
     {
       set_slot_actor(-1, 1);
       request_actor_scene(-1, 1, 0);
     }
     else
     {
-      set_slot_actor(D_80030630[D_80074C3A[1]].unk0, 1);
-      request_actor_scene(D_80030630[D_80074C3A[1]].unk0, 1, 0);
+      set_slot_actor(D_80030630[menuActorEntry[1]].unk0, 1);
+      request_actor_scene(D_80030630[menuActorEntry[1]].unk0, 1, 0);
     }
   }
   __base_D_80074C3C = &D_80074C3C;
@@ -85,22 +85,22 @@ void func_8025E928(void)
   reset->unkA = -1;
   if (mode == 0)
   {
-    if (D_80030630[D_80074C3A[0]].unk0 == 7)
+    if (D_80030630[menuActorEntry[0]].unk0 == 7)
     {
       (*__base_D_80074C3C) = 7;
     }
-    if (D_80030630[D_80074C3A[1]].unk0 == 7)
+    if (D_80030630[menuActorEntry[1]].unk0 == 7)
     {
       (*__base_D_80074C3C) = 7;
     }
   }
   else
   {
-    if (D_80030630[D_80074C3A[0]].unk0 == 0x19)
+    if (D_80030630[menuActorEntry[0]].unk0 == 0x19)
     {
       (*__base_D_80074C3C) = 0x19;
     }
-    if (D_80030630[D_80074C3A[1]].unk0 == 0x19)
+    if (D_80030630[menuActorEntry[1]].unk0 == 0x19)
     {
       (*__base_D_80074C3C) = 0x19;
     }

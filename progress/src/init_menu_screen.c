@@ -6,7 +6,7 @@ s32 func_8022B090();
 s32 func_8022B588(s32 *);
 s32 func_8022EFF4(s32 *, s32, s32);
 void set_menu_entry_count(s32, s32);
-s32 func_8025FDC4();
+s32 set_menu_level_mode();
 s32 func_8025FEA0(s32);
 s32 func_8025FEE8(s32);
 s32 func_802601F4(s32);
@@ -22,7 +22,7 @@ extern s32 gActorSlots;
 extern s32 D_8002E0A0;
 extern u8 D_80030630[];
 extern s8 menuEntry0Alt;
-extern s32 gEmitterSounds;
+extern s32 gEmitterSounds[2];
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s8 D_8004DF42;
@@ -31,55 +31,76 @@ extern s32 gLevelId;
 extern s32 D_80074C20;
 extern u8 D_80074C32;
 extern s8 D_80074C33;
-extern s8 D_80074C3A[2];
+extern s8 menuActorEntry[2];
 extern s32 D_80074C40;
 extern s8 D_80074C48[3];
-extern s32 D_80075500;
-extern s32 gCameraEffectSounds;
+extern s32 D_80075500[2];
+extern s32 gCameraEffectSounds[2];
 extern s32 D_80075F4C;
 extern s32 gSaveMenuState;
-typedef struct { u8 pad[8]; s16 value; u8 rest[0x2A]; } Entry;
-typedef struct { s16 id; u8 pad; u8 flags; u8 rest[0x1C]; } Rec;
+/* One row of the level table gLevels (0x34 bytes); value at +8 selects the
+ * menu's level mode, as set by set_menu_level_mode. */
+typedef struct { u8 pad[8]; s16 value; u8 rest[0x2A]; } LevelRow;
+/* One 32-byte record of the menu entry table at D_80030630: id identifies the
+ * entry (matched against gActorSlots below), flags carries the selection marks
+ * this function maintains - 0x10/0x20 for the two matched entries, 0x08 when
+ * neither applies - and count is filled from game state by set_menu_entry_count.
+ * The rest of the record (icon, detailType, per-language labels) is used by the
+ * menu drawing code. */
+typedef struct { s16 id; u8 icon; u8 flags; s16 detailType; s16 count; const char *labels[6]; } MenuEntry;
+/**
+ * Prepares the menu screen when it opens: it runs func_80266BA4 over the
+ * flagged node list and waits for the PI DMA, sends the save-menu messages
+ * (func_8022B588 plus func_8022B090), stops the three sound-id pairs
+ * (gEmitterSounds, gCameraEffectSounds and D_80075500), and requests the
+ * menu's assets. It then refreshes menu state for the current level: the level
+ * mode via set_menu_level_mode, entry counts from the game state via
+ * set_menu_entry_count, and the two entry records whose id matches
+ * gActorSlots[1] and gActorSlots[5], which get the 0x10/0x20 selection marks
+ * after any older marks are folded back to flag 8. Returns nothing; the menu's
+ * draw and update code reads everything set up here.
+ */
 void init_menu_screen(void)
 {
-    Rec *r;
-    s32 *d;
+    MenuEntry *entry;
+    s32 *slots;
     s32 i;
-    u8 v;
+    u8 flags;
     D_80074C40 = 0;
     func_80266BA4(D_8002E0A0, 0x10, &D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
     func_8022B588(&gSaveMenuState);
     func_8022B090();
+    /* record 3's flags byte */
     if (D_80075F4C != 0) {
         D_80030630[0x63] |= 8;
     } else {
         D_80030630[0x63] &= 0xF7;
     }
-    if (*(s32 *)((char *)&gEmitterSounds + 0) != 0) {
-        stop_sound(*(s32 *)((char *)&gEmitterSounds + 0));
-        *(s32 *)((char *)&gEmitterSounds + 0) = 0;
+    if (gEmitterSounds[0] != 0) {
+        stop_sound(gEmitterSounds[0]);
+        gEmitterSounds[0] = 0;
     }
-    if (*(s32 *)((char *)&gEmitterSounds + 4) != 0) {
-        stop_sound(*(s32 *)((char *)&gEmitterSounds + 4));
-        *(s32 *)((char *)&gEmitterSounds + 4) = 0;
+    if (gEmitterSounds[1] != 0) {
+        stop_sound(gEmitterSounds[1]);
+        gEmitterSounds[1] = 0;
     }
-    if (*(s32 *)((char *)&gCameraEffectSounds + 0) != 0) {
-        stop_sound(*(s32 *)((char *)&gCameraEffectSounds + 0));
-        *(s32 *)((char *)&gCameraEffectSounds + 0) = 0;
+    if (gCameraEffectSounds[0] != 0) {
+        stop_sound(gCameraEffectSounds[0]);
+        gCameraEffectSounds[0] = 0;
     }
-    if (*(s32 *)((char *)&gCameraEffectSounds + 4) != 0) {
-        stop_sound(*(s32 *)((char *)&gCameraEffectSounds + 4));
-        *(s32 *)((char *)&gCameraEffectSounds + 4) = 0;
+    if (gCameraEffectSounds[1] != 0) {
+        stop_sound(gCameraEffectSounds[1]);
+        gCameraEffectSounds[1] = 0;
     }
-    if (*(s32 *)((char *)&D_80075500 + 0) != 0) {
-        stop_sound(*(s32 *)((char *)&D_80075500 + 0));
-        *(s32 *)((char *)&D_80075500 + 0) = 0;
+    if (D_80075500[0] != 0) {
+        stop_sound(D_80075500[0]);
+        D_80075500[0] = 0;
     }
-    if (*(s32 *)((char *)&D_80075500 + 4) != 0) {
-        stop_sound(*(s32 *)((char *)&D_80075500 + 4));
-        *(s32 *)((char *)&D_80075500 + 4) = 0;
+    if (D_80075500[1] != 0) {
+        stop_sound(D_80075500[1]);
+        D_80075500[1] = 0;
     }
     if (flag_is_set(0x20) != 0) {
         menuEntry0Alt = 1;
@@ -91,10 +112,10 @@ void init_menu_screen(void)
     func_80225570();
     D_80074C20 = func_8022EFF4(&D_8004AE08, 1, menuAssetBase + 0x12E00);
     func_80104980(0x4B, menuAssetBase, &D_8004AE08, &D_8004AE18);
-    func_8025FDC4();
+    set_menu_level_mode();
     {
-        Entry *e = (Entry *)gLevels;
-        if (e[gLevelId].value == 0) {
+        LevelRow *row = (LevelRow *)gLevels;
+        if (row[gLevelId].value == 0) {
             D_80074C32 = 1;
         } else {
             D_80074C32 = 2;
@@ -117,24 +138,23 @@ void init_menu_screen(void)
     set_menu_entry_count(0x14, D_80074C48[0]);
     set_menu_entry_count(1, D_80074C48[2]);
     i = 0;
-    r = (Rec *)D_80030630;
-    d = &gActorSlots;
-    D_80074C3A[1] = -1;
-    D_80074C3A[0] = -1;
+    entry = (MenuEntry *)D_80030630;
+    slots = &gActorSlots;
+    menuActorEntry[1] = -1;
+    menuActorEntry[0] = -1;
     D_80074C33 = 0;
     do {
-        v = r[i].flags;
-        if (v & 0x30) {
-            r[i].flags = (v & 0xCF) | 8;
+        flags = entry[i].flags;
+        if (flags & 0x30) {
+            entry[i].flags = (flags & 0xCF) | 8;
         }
-        if (r[i].id == d[1] && D_80074C3A[0] == -1) {
-            D_80074C3A[0] = i;
-            r[i].flags = (r[i].flags & 0xF7) | 0x10;
-        } else if (r[i].id == d[5] && D_80074C3A[1] == -1) {
-            D_80074C3A[1] = i;
-            r[i].flags = (r[i].flags & 0xF7) | 0x20;
+        if (entry[i].id == slots[1] && menuActorEntry[0] == -1) {
+            menuActorEntry[0] = i;
+            entry[i].flags = (entry[i].flags & 0xF7) | 0x10;
+        } else if (entry[i].id == slots[5] && menuActorEntry[1] == -1) {
+            menuActorEntry[1] = i;
+            entry[i].flags = (entry[i].flags & 0xF7) | 0x20;
         }
         i++;
     } while (i < 0x1E);
 }
-
