@@ -109,7 +109,7 @@ void update_area_transition(void) {
             }
             D_8005E9CC = table.entries[tableIndex].value;
             gAreaId = table.entries[tableIndex].id;
-            func_8022B588((s32)gSaveMenuState);
+            func_8022B588(gSaveMenuState);
             func_8022B090();
         }
     }
