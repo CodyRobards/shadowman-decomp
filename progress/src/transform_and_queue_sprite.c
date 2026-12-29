@@ -47,7 +47,7 @@ static inline void transform_8022E6D0(Mtx_8022E6D0 *m, Vec_8022E6D0 *v, Vec_8022
     out->z = tz; }
 }
 
-void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
+void transform_and_queue_sprite(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
     Vec_8022E6D0 out;
     s16 off[3];
     s32 i;

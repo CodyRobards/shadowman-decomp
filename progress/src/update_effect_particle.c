@@ -36,9 +36,9 @@ typedef struct { u8 pad0[0x14]; f32 delta; } Clock802A12A8;
 f32 math_cos(f32);
 f32 math_sin(f32);
 Vtx802A12A8 *alloc_vertices(s32);
-void func_8022E6D0(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
+void transform_and_queue_sprite(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
 Tex802A12A8 *acquireObject(s32);
-void func_80297174(Particle802A12A8 *, f32);
+void apply_drag(Particle802A12A8 *, f32);
 extern Tex802A12A8 *gLoadedObject;
 extern Clock802A12A8 gEffectState;
 
@@ -73,7 +73,7 @@ void update_effect_particle(Particle802A12A8 *p)
     p->rotY += p->spinY * gEffectState.delta;
     p->rotZ += p->spinZ * gEffectState.delta;
     p->spinX *= 0.98f;
-    func_80297174(p, p->drag);
+    apply_drag(p, p->drag);
     p->scale = p->size - p->life / p->duration * p->size;
     gLoadedObject = acquireObject(p->texture);
     if (gLoadedObject != NULL) {
@@ -125,7 +125,7 @@ void update_effect_particle(Particle802A12A8 *p)
                 v[3].t = 0;
                 v[3].s = 0;
                 v[3].color = color;
-                func_8022E6D0(v, frame, 6, p);
+                transform_and_queue_sprite(v, frame, 6, p);
             }
         }
     }

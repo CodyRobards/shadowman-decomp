@@ -20,7 +20,7 @@ typedef struct { u8 b[0x10]; } E_BCE4;
 extern T_BCE4 gEffectState;
 extern E_BCE4 *gLoadedObject;
 E_BCE4 *acquireObject(s32);
-void func_80297174(void *, s32);
+void apply_drag(void *, s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
 static inline u32 ftou_a(f32 f)
@@ -54,7 +54,7 @@ void func_8029BCE4(P_BCE4 *p) {
     p->x += p->vx * gEffectState.dt;
     p->y += p->vy * gEffectState.dt;
     p->z += p->vz * gEffectState.dt;
-    func_80297174(p, p->unk5C);
+    apply_drag(p, p->unk5C);
     if (!(p->flags & 1)) {
         p->vy -= gEffectState.dt * *(f32 *)0x215BC8;
     }

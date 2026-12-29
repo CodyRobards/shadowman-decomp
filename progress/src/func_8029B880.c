@@ -20,7 +20,7 @@ extern s32 gLoadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 func_80296698(s32);
 s32 acquireObject(s32);
-void func_80297174(void *, s32);
+void apply_drag(void *, s32);
 
 void func_8029B880(Obj8029B880 *obj) {
     f32 zero;
@@ -29,7 +29,7 @@ void func_8029B880(Obj8029B880 *obj) {
     obj->x += obj->vx * gEffectState.dt;
     obj->y += obj->vy * gEffectState.dt;
     obj->z += obj->vz * gEffectState.dt;
-    func_80297174(obj, obj->unk5C);
+    apply_drag(obj, obj->unk5C);
     obj->size = obj->unk54 / obj->unk50 * obj->unkC;
     obj->unk54 -= gEffectState.dt;
     (void)&zero;

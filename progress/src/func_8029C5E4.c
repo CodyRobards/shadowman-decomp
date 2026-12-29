@@ -13,7 +13,7 @@ extern Timer_8029C5E4 gEffectState;
 extern s32 gLoadedObject;
 extern u8 D_8007BAB4[];
 s32 acquireObject(s32);
-void func_80297174(void *, f32);
+void apply_drag(void *, f32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
 void func_8029C5E4(Obj_8029C5E4 *obj) {
@@ -23,7 +23,7 @@ void func_8029C5E4(Obj_8029C5E4 *obj) {
     obj->y += obj->vy * gEffectState.dt;
     obj->z += obj->vz * gEffectState.dt;
     obj->vy -= gEffectState.dt * *(f32 *)0x215C34;
-    func_80297174(obj, 0.89f);
+    apply_drag(obj, 0.89f);
     obj->unk_54 -= gEffectState.dt;
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;

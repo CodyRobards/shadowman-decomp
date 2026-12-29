@@ -9,7 +9,7 @@ typedef struct {
 f32 math_cos(f32);
 f32 math_sin(f32);
 Vert *alloc_vertices(s32);
-void func_8022E6D0(Vert *, s32, s32, Particle *);
+void transform_and_queue_sprite(Vert *, s32, s32, Particle *);
 Frame *acquireObject(s32);
 extern Frame *gLoadedObject;
 extern Timer gEffectState;
@@ -75,7 +75,7 @@ void func_802A0E30(Particle *p) {
             v[3].t = 0;
             v[3].s = 0;
             v[3].color = color;
-            func_8022E6D0(v, frame, (p->flags & 2) ? 6 : 0x46, p);
+            transform_and_queue_sprite(v, frame, (p->flags & 2) ? 6 : 0x46, p);
         }
     }
 }

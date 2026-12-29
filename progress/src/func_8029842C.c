@@ -1,7 +1,7 @@
 f32 math_cos(f32);
 f32 math_sin(f32);
 void *alloc_vertices(s32);
-void func_8022E6D0(void *, s32, s32, void *);
+void transform_and_queue_sprite(void *, s32, s32, void *);
 s32 func_80296698(s32);
 s32 acquireObject(s32);
 extern u8 *gLoadedObject;
@@ -110,7 +110,7 @@ void func_8029842C(void *arg0)
         *((s16 *) (((s8 *) temp_v0_2) + 0x3A)) = 0;
         *((s16 *) (((s8 *) temp_v0_2) + 0x38)) = 0;
         *((s32 *) (((s8 *) temp_v0_2) + 0x3C)) = ((u32)var_s2 << 24) + ((u32)var_s2 << 16) + ((u32)var_s2 << 8) + (u32)var_s2;
-        func_8022E6D0(temp_v0_2, temp_fv1f_5, 0x46, arg0);
+        transform_and_queue_sprite(temp_v0_2, temp_fv1f_5, 0x46, arg0);
       }
     }
   }

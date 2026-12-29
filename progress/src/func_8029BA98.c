@@ -21,7 +21,7 @@ extern u8 D_800619F0[];
 extern E_BA98 *gLoadedObject;
 s32 func_80296698(s32);
 E_BA98 *acquireObject(s32);
-void func_80297174(void *, s32);
+void apply_drag(void *, s32);
 void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
 void func_8029BA98(P_BA98 *p) {
@@ -30,7 +30,7 @@ void func_8029BA98(P_BA98 *p) {
     p->x += p->vx * gEffectState.dt;
     p->y += p->vy * gEffectState.dt;
     p->z += p->vz * gEffectState.dt;
-    func_80297174(p, p->unk5C);
+    apply_drag(p, p->unk5C);
     if (!(p->flags & 1)) {
         p->vy -= gEffectState.dt * *(f32 *)0x215BB8;
     }
