@@ -5,8 +5,8 @@ typedef struct { void *loop; ALADPCMBook *book; } ALADPCMWaveInfo;
 typedef struct { u8 *base; s32 len; u8 type; u8 flags; union { ALADPCMWaveInfo adpcmWave; } waveInfo; } ALWaveTable;
 typedef struct { void *source; void *handler; void *setParam; s16 inp; s16 outp; s32 type; } ALFilter;
 typedef struct { ALFilter filter; void *state; void *lstate; ALRawLoop loop; ALWaveTable *table; s32 bookSize; void *dma; void *dmaState; s32 sample; s32 lastsam; s32 first; s32 memin; } ALLoadFilter;
-Acmd *load_adpcm_chunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
-Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+Acmd *func_80119FE4(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *func_80119480(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
     Acmd        *ptr = p;
     s16         inp;
@@ -27,7 +27,7 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
         return ptr;
     inp = 0 ;
     {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 11  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   f->bookSize  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)  
-               cache_adpcm_book(f->table->waveInfo.adpcmWave.book->book, f->bookSize)  ; } ;
+               func_80108BB4(f->table->waveInfo.adpcmWave.book->book, f->bookSize)  ; } ;
     looped = (outCount + f->sample > f->loop.end) && (f->loop.count != 0);
     if (looped)
         nSam = f->loop.end - f->sample;
@@ -42,7 +42,7 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
     nframes = (tsam+ 16 -1)>> 4 ;
     nbytes =  nframes* 9 ;
     if (looped){
-        ptr = load_adpcm_chunk(ptr, f, tsam, nbytes, *outp, inp, f->first);
+        ptr = func_80119FE4(ptr, f, tsam, nbytes, *outp, inp, f->first);
         if (f->lastsam)
             *outp += (f->lastsam<<1);
         else
@@ -63,7 +63,7 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
             if (tsam<0) tsam = 0;
             nframes = (tsam+ 16 -1)>> 4 ;
             nbytes =  nframes* 9 ;
-            ptr = load_adpcm_chunk(ptr, f, tsam, nbytes, op, inp, f->first | 0x02 );
+            ptr = func_80119FE4(ptr, f, tsam, nbytes, op, inp, f->first | 0x02 );
             {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   op+(f->lastsam<<1)  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   bEnd  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nSam<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
         }
         f->lastsam = (outCount + f->lastsam) & 0xf;
@@ -81,7 +81,7 @@ Acmd *alAdpcmPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd 
     nbytes -= overFlow;
     if ((nOver - (nOver & 0xf))< outCount){
         decoded = 1;
-        ptr = load_adpcm_chunk(ptr, f, nSam - nOver, nbytes, *outp, inp, f->first);
+        ptr = func_80119FE4(ptr, f, nSam - nOver, nbytes, *outp, inp, f->first);
         if (f->lastsam)
             *outp += (f->lastsam<<1);
         else
