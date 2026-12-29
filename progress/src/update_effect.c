@@ -93,27 +93,39 @@ extern u8 gEffectBounced;
 extern CollisionOwner *gCurEffectOwner;
 extern CollisionClass *gCurEffectClass;
 extern CollisionClock D_8007DB78;
+/**
+ * Runs one frame of contact processing for a single effect owner.
+ *
+ * Publishes the owner to gCurEffectOwner/gCurEffectClass, resets the contact
+ * list, then runs the probes the owner's class mode asks for: a camera-overlap
+ * test plus the per-object proximity sweeps in mode 4, or a swept motion test
+ * and a level raycast otherwise. The contacts they record are then dispatched
+ * through the class callback (and, for a type-1 contact, through the hit
+ * item's own callback), with a hit sound and a camera shake when the impact is
+ * strong enough. Finally the owner's position is integrated along its
+ * velocity and the frame step, unless a bounce this frame stopped it.
+ */
 void update_effect(CollisionOwner *owner)
 {
-  CollisionClass *type;
+  CollisionClass *effectClass;
   CollisionEntry *best;
   CollisionEntry *entry;
   CollisionCallback callback;
   CollisionItem *item;
   ItemCallback itemCallback;
   u32 index;
-  f32 range;
+  f32 closestDist;
   f32 distance;
-  s32 scale;
-  f64 converted;
+  s32 shake;
+  f64 magnitude;
   gCurEffectOwner = owner;
   gEffectBounced = 0;
-  type = owner->type;
-  range = *((f32 *) 0x2162CC);
+  effectClass = owner->type;
+  closestDist = *((f32 *) 0x2162CC);
   gEffectContactCount = 0;
-  gCurEffectClass = type;
+  gCurEffectClass = effectClass;
   best = NULL;
-  if (type->mode == 4)
+  if (effectClass->mode == 4)
   {
     check_effect_camera_contact(owner);
     if ((gCurEffectClass->states[owner->state].flags & 1) && (owner->id != 0x21))
@@ -134,13 +146,13 @@ void update_effect(CollisionOwner *owner)
           case 3:
             if (!effect_hit_suppressed(owner))
           {
-            scale = 2 * (owner->scale * 50);
-            converted = (f64) scale;
-            if (scale < 0)
+            shake = 2 * (owner->scale * 50);
+            magnitude = (f64) shake;
+            if (shake < 0)
             {
-              converted += *((f64 *) 0x2162D0);
+              magnitude += *((f64 *) 0x2162D0);
             }
-            add_camera_shake((f32) converted, &owner->pos, 5, 0);
+            add_camera_shake((f32) magnitude, &owner->pos, 5, 0);
           }
             play_effect_sound(owner, 2);
             callback = gCurEffectClass->callback;
@@ -158,8 +170,8 @@ void update_effect(CollisionOwner *owner)
           }
             item = best->item;
             if (0)
-          {
-          }
+            {
+            }
             itemCallback = item->type->callback;
             if ((item->state != 0x10) && (itemCallback != NULL))
           {
@@ -196,9 +208,9 @@ void update_effect(CollisionOwner *owner)
       {
         entry = &gEffectContacts[index];
         distance = vec3_length(owner->pos.x - entry->pos.x, owner->pos.y - entry->pos.y, owner->pos.z - entry->pos.z);
-        if (distance < range)
+        if (distance < closestDist)
         {
-          range = distance;
+          closestDist = distance;
           best = entry;
         }
       }
@@ -230,24 +242,24 @@ void update_effect(CollisionOwner *owner)
           {
             if (gCurEffectClass->mode == 5)
             {
-              scale = owner->scale * 100;
-              converted = (f64) scale;
-              if (scale < 0)
+              shake = owner->scale * 100;
+              magnitude = (f64) shake;
+              if (shake < 0)
               {
-                converted += *((f64 *) 0x2162D8);
+                magnitude += *((f64 *) 0x2162D8);
               }
-              add_camera_shake((f32) converted, &owner->pos, 3, best->id + 0x16);
+              add_camera_shake((f32) magnitude, &owner->pos, 3, best->id + 0x16);
               spawn_effect_actor(*((f32 *) 0x2162E0), (s32) (&D_80075518), best->id, 0);
             }
             else
             {
-              scale = owner->scale * 100;
-              converted = (f64) scale;
-              if (scale < 0)
+              shake = owner->scale * 100;
+              magnitude = (f64) shake;
+              if (shake < 0)
               {
-                converted += *((f64 *) 0x2162E8);
+                magnitude += *((f64 *) 0x2162E8);
               }
-              add_camera_shake((f32) converted, &owner->pos, 5, best->id + 0x16);
+              add_camera_shake((f32) magnitude, &owner->pos, 5, best->id + 0x16);
             }
           }
             play_effect_sound(owner, 2);
