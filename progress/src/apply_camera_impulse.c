@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80268E6C(M2C_UNK, s32);                /* extern */
 
-void func_80268390(s32 arg0) {
+void apply_camera_impulse(s32 arg0) {
     func_80268E6C(1, -arg0);
 }
 

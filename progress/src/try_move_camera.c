@@ -15,7 +15,7 @@ void func_802657F8(void);
 extern f32 gYawMatrix[9];
 extern AnimInfo D_8003A4F4[];
 extern Sweep gCameraSweep;
-extern s16 D_8007551C;
+extern s16 gCameraMotionId;
 extern Player gCamera;
 extern Vec3f gCameraOffset;
 
@@ -40,7 +40,7 @@ s32 try_move_camera(f32 rise, f32 reach)
     local.x = 0.0f;
     local.y = 0.0f;
     local.z = reach;
-    if (D_8003A4F4[D_8007551C].speed < 0.0f) {
+    if (D_8003A4F4[gCameraMotionId].speed < 0.0f) {
         local.z = -reach;
     }
     buildYawMatrix(gCamera.yaw);

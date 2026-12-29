@@ -18,7 +18,7 @@ typedef struct { u8 pad0[8]; KindRow *rows; } RowOwner;
 typedef struct { u8 pad0[8]; RowOwner *owner; u8 padC[0x38]; s32 row; } Shooter;
 extern Shooter *gCurEffectOwner;
 
-void func_80267B80(s32 arg0, s32 arg1, s32 arg2)
+void play_camera_impact(s32 arg0, s32 arg1, s32 arg2)
 {
     S75518 *p;
 

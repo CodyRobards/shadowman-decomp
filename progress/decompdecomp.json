@@ -1,7 +1,7 @@
 {
  "format": 3,
- "saved_at": 1798581451.2707906,
- "revision": 54795,
+ "saved_at": 1798581543.8611193,
+ "revision": 54801,
  "title": "Shadowman",
  "platform": "n64",
  "game": {
@@ -1769,7 +1769,7 @@
   },
   "31817584:2150007696": {
    "vram": 2150007696,
-   "function": "func_80268390",
+   "function": "apply_camera_impulse",
    "toolchain": "gcc-2.8.1-pm",
    "flags": [
     "-G0",
@@ -10840,22 +10840,6 @@
     "-mfp64",
     "-mno-split-addresses"
    ]
-  },
-  "32158372:2150348484": {
-   "toolchain": "sn-n64-281",
-   "flags": [
-    "-G0",
-    "-mips3",
-    "-O2",
-    "-mgas",
-    "-meb",
-    "-mcpu=VR4300",
-    "-mhard-float",
-    "-mfp64"
-   ],
-   "timeout": 20,
-   "function": "update_camera_aim",
-   "vram": 2150348484
   }
  },
  "instructions": "Compiler profiles are correct for the remaining bare-sqrt and unguarded-div functions; they use per-function overrides (-ffast-math or -mno-check-zero-division). Do not change or remove a function's compiler profile without an exact match or comparison evidence; \u201cprofile blocker\u201d is no longer a valid reason to stop on these. Boundary or missing jump-table functions: release with boundary/data evidence instead of burning C compiles. Do not propose setting aside a function just because its best score is high.",
@@ -19586,7 +19570,7 @@
    "matched_by": "codex-gpt-6.2-sol-high-1",
    "readable": true
   },
-  "func_80267A40": {
+  "start_random_underwater_motion": {
    "vram": 2150005312,
    "matched_by": "opencode-hy4-flash-free-12",
    "readable": false
@@ -19596,7 +19580,7 @@
    "matched_by": "api-claude-sonnet-5-5-3",
    "readable": false
   },
-  "func_80267B80": {
+  "play_camera_impact": {
    "vram": 2150005632,
    "matched_by": "manual-2f10ff3c70054919",
    "readable": false
@@ -19604,9 +19588,9 @@
   "add_camera_shake": {
    "vram": 2150006648,
    "matched_by": "manual-c7e797dc1f3e4f5c",
-   "readable": false
+   "readable": true
   },
-  "func_80268390": {
+  "apply_camera_impulse": {
    "vram": 2150007696,
    "matched_by": "autopilot",
    "readable": false
@@ -34676,7 +34660,7 @@
    "status": "open"
   },
   {
-   "name": "func_80267A40",
+   "name": "start_random_underwater_motion",
    "vram": 2150005312,
    "size": 180,
    "status": "open"
@@ -34688,7 +34672,7 @@
    "status": "open"
   },
   {
-   "name": "func_80267B80",
+   "name": "play_camera_impact",
    "vram": 2150005632,
    "size": 1016,
    "status": "open"
@@ -34700,7 +34684,7 @@
    "status": "open"
   },
   {
-   "name": "func_80268390",
+   "name": "apply_camera_impulse",
    "vram": 2150007696,
    "size": 32,
    "status": "open"
@@ -43017,7 +43001,7 @@
   {
    "name": "gTransitionRadiusSq",
    "address": 2147767360,
-   "size": 0,
+   "size": 4,
    "kind": "data"
   },
   {
@@ -43432,6 +43416,12 @@
    "name": "gCameraMotion",
    "address": 2147964184,
    "size": 0,
+   "kind": "data"
+  },
+  {
+   "name": "gCameraMotionId",
+   "address": 2147964188,
+   "size": 2,
    "kind": "data"
   },
   {
@@ -45073,9 +45063,27 @@
    "kind": "func"
   },
   {
+   "name": "start_random_underwater_motion",
+   "address": 2150005312,
+   "size": 180,
+   "kind": "func"
+  },
+  {
+   "name": "play_camera_impact",
+   "address": 2150005632,
+   "size": 1016,
+   "kind": "func"
+  },
+  {
    "name": "add_camera_shake",
    "address": 2150006648,
    "size": 1048,
+   "kind": "func"
+  },
+  {
+   "name": "apply_camera_impulse",
+   "address": 2150007696,
+   "size": 32,
    "kind": "func"
   },
   {
@@ -46133,7 +46141,7 @@
   },
   {
    "address": 2147765936,
-   "type": "Control",
+   "type": "ContactEntry[]",
    "source": "match"
   },
   {
@@ -46149,6 +46157,11 @@
   {
    "address": 2147767300,
    "type": "GroupState *",
+   "source": "match"
+  },
+  {
+   "address": 2147767360,
+   "type": "f32",
    "source": "match"
   },
   {
@@ -46448,7 +46461,12 @@
   },
   {
    "address": 2147964184,
-   "type": "u8[]",
+   "type": "CameraMotionState",
+   "source": "match"
+  },
+  {
+   "address": 2147964188,
+   "type": "s16",
    "source": "match"
   },
   {
@@ -46468,17 +46486,17 @@
   },
   {
    "address": 2147964248,
-   "type": "CameraTarget64180 *",
+   "type": "CameraTarget *",
    "source": "match"
   },
   {
    "address": 2147964264,
-   "type": "ActB",
+   "type": "CameraObject",
    "source": "match"
   },
   {
    "address": 2147964300,
-   "type": "Vec3f",
+   "type": "u8[]",
    "source": "match"
   },
   {
@@ -46763,6 +46781,7 @@
   "update_actor_turning": "actor",
   "update_ambient_particles": "effects",
   "update_area_transition": "effects",
+  "update_camera_aim": "aim",
   "update_camera_clearance": "actor",
   "update_camera_mode0": "runtime",
   "update_contact_camera": "actor",

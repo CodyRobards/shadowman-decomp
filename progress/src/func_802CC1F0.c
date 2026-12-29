@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 s32 func_80108AAC();
 s32 func_80108B30();
 s32 randomNext();
-s32 func_80267B80();
+s32 play_camera_impact();
 s32 get_state_value();
 s32 func_80268E6C();
 extern char gLevels[];
 extern s32 gLevelId;
 extern f32 gFrameDelta;
-extern s16 D_8007551C;
+extern s16 gCameraMotionId;
 extern u16 gCameraMotionMode;
 extern char gCameraPos[];
 extern s32 gUnderwater;
@@ -66,8 +66,8 @@ block_15:
                         func_80108AAC(var_a0, 0x3F, 0x7FFF);
                     }
                 }
-                if ((temp_s0 == 0) && (D_8007DB7F == 0) && (D_8007551C != 0x66)) {
-                    func_80267B80(gCameraPos, 0xA, -1);
+                if ((temp_s0 == 0) && (D_8007DB7F == 0) && (gCameraMotionId != 0x66)) {
+                    play_camera_impact(gCameraPos, 0xA, -1);
                 }
             }
         } else {

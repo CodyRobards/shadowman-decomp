@@ -1,67 +1,82 @@
 typedef struct { f32 x; f32 y; f32 z; } V3f;
-typedef struct { char pad0[0xA]; s16 unkA; char padC[0x16]; s16 unk22; char pad24[0xA]; s16 unk2E; } S75518;
-typedef struct { char pad0[8]; f32 unk8; char padC[0x4C]; } S44EB0;
-typedef struct { char pad0[0x24]; V3f unk24; char pad30[0x10]; } S75558;
-typedef struct { char pad0[0x24]; V3f unk24; } S75568;
+/* Camera motion controller at gCameraMotion (0x80075518). The fields named here live on
+ * camera track 2 (start_motion's track argument 2), whose slots start 4 bytes into it. */
+typedef struct { char pad0[0xA]; s16 duration; char padC[0x16]; s16 prevMotionId; char pad24[0xA]; s16 motionCounter; } CameraMotionState;
+/* One collision contact; the float at +8 is added to the shake focus height. */
+typedef struct { char pad0[8]; f32 yOffset; char padC[0x4C]; } ContactEntry;
+/* A camera focus target: object header, then its world position at +0x24. */
+typedef struct { char pad0[0x24]; V3f pos; char pad30[0x10]; } CameraTarget;
+/* The camera itself: same header-plus-position layout as a focus target. */
+typedef struct { char pad0[0x24]; V3f pos; } CameraObject;
 extern s32 D_80030E34;
 extern s32 gCameraEventFlags;
-extern S44EB0 gContacts[];
+extern ContactEntry gContacts[];
 extern f32 gTransitionRadiusSq;
 extern s32 D_800458F0;
 extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern u8 *D_80075510;
-extern S75518 gCameraMotion;
-extern s16 D_8007551C;
+extern CameraMotionState gCameraMotion;
+extern s16 gCameraMotionId;
 extern u16 gCameraMotionMode;
-extern S75558 *gCameraTargets;
-extern S75568 gCamera;
+extern CameraTarget *gCameraTargets;
+extern CameraObject gCamera;
 extern u8 gCameraPos[];
 extern s32 gUnderwater;
 extern u8 D_8007DB7F;
 extern u8 gFreezeUpdates;
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_80267A40(void);
-void func_80267B80(void *, s32, s32);
-void func_80268390(u32);
+void start_random_underwater_motion(void);
+void play_camera_impact(void *, s32, s32);
+void apply_camera_impulse(u32);
 int get_state_value(int);
 s32 func_80108B30(void);
 u32 randomNext(void);
 void playSound(s32, void *, s32);
 
-void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
+/**
+ * Shake the camera when something hits, explodes or otherwise jolts it.
+ *
+ * Once the camera is known to be free to react, the shake strength is reported as a camera
+ * impulse and the camera motion is picked: play_camera_impact takes over when the motion
+ * budget (get_state_value(1)) is spent, an underwater motion is restarted while submerged,
+ * and otherwise the motion matching the running gCameraMotionId is restarted or a random one
+ * is chosen. The shake focus then moves onto a camera target or a contact, and the matching
+ * impact sound is played. Returns without doing anything while the camera is busy.
+ */
+void add_camera_shake(f32 strength, void *impactPos, s32 kind, s32 focusIndex) {
     f32 unused0[4];
-    V3f pos;
+    V3f focusPos;
     f32 unused1[4];
-    S75568 *obj = &gCamera;
+    CameraObject *cam = &gCamera;
 
-    pos = obj->unk24;
-    if ((gAltViewActive != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(gTransitionRadiusSq > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && gFreezeUpdates == 0))
-        && (arg2 != 3 || !(gCameraEventFlags & 4)) && !(gCameraMotionMode & 4)) {
+    focusPos = cam->pos;
+    if ((gAltViewActive != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && gCameraMotionId != 0x76 && !(gTransitionRadiusSq > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && gFreezeUpdates == 0))
+        && (kind != 3 || !(gCameraEventFlags & 4)) && !(gCameraMotionMode & 4)) {
         if (D_8007DB7F == 0) {
-            func_80268390((u32)({ u32 a; if (!(*(f32 *)0x20DF64 <= argF)) a = (s32)argF; else { a = (s32)(argF - *(f32 *)0x20DF64); a |= 0x80000000; } a; }));
+            apply_camera_impulse((u32)({ u32 bits; if (!(*(f32 *)0x20DF64 <= strength)) bits = (s32)strength; else { bits = (s32)(strength - *(f32 *)0x20DF64); bits |= 0x80000000; } bits; }));
         }
         if (get_state_value(1) <= 0) {
-            func_80267B80(arg1, arg2, arg3);
+            play_camera_impact(impactPos, kind, focusIndex);
             return;
         }
         if (gUnderwater != 0) {
-            if (gCameraMotion.unkA != 0 || gCameraMotion.unk2E < 0x19) {
-                if (gCameraMotion.unk22 == 0x2D) {
+            if (gCameraMotion.duration != 0 || gCameraMotion.motionCounter < 0x19) {
+                if (gCameraMotion.prevMotionId == 0x2D) {
                     start_motion(&gCamera, &gCameraMotion, 0x2D, 0, 0x14, 2);
-                } else if (gCameraMotion.unk22 == 0x2E) {
+                } else if (gCameraMotion.prevMotionId == 0x2E) {
                     start_motion(&gCamera, &gCameraMotion, 0x2E, 0, 0x14, 2);
-                } else if (gCameraMotion.unk22 == 0x2F) {
+                } else if (gCameraMotion.prevMotionId == 0x2F) {
                     start_motion(&gCamera, &gCameraMotion, 0x2F, 0, 0x14, 2);
                 } else {
-                    func_80267A40();
+                    start_random_underwater_motion();
                 }
             } else {
-                func_80267A40();
+                start_random_underwater_motion();
             }
             playSound(0xC6, gCameraPos, 0);
         } else {
-            switch (D_8007551C) {
+            switch (gCameraMotionId) {
             case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
                 start_motion(&gCamera, &gCameraMotion, 0xB4, 0, 0x14, 2);
                 break;
@@ -88,20 +103,21 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
                 }
                 break;
             }
-            if (arg3 >= 0x16) {
-                arg3 -= 0x16;
-                if (arg3 < 0x10) {
-                    pos.y += gContacts[arg3].unk8;
+            /* Focus indices 0..0x15 are camera targets; 0x16 and up are contacts. */
+            if (focusIndex >= 0x16) {
+                focusIndex -= 0x16;
+                if (focusIndex < 0x10) {
+                    focusPos.y += gContacts[focusIndex].yOffset;
                 }
-            } else if (arg3 >= 0) {
-                pos.x = gCameraTargets[arg3].unk24.x;
-                pos.y = gCameraTargets[arg3].unk24.y;
-                pos.z = gCameraTargets[arg3].unk24.z;
+            } else if (focusIndex >= 0) {
+                focusPos.x = gCameraTargets[focusIndex].pos.x;
+                focusPos.y = gCameraTargets[focusIndex].pos.y;
+                focusPos.z = gCameraTargets[focusIndex].pos.z;
             }
             if (func_80108B30() == 0) {
-                if (arg2 != 3) {
-                    s32 half = get_state_value(1) * 2;
-                    if (get_state_value(0) < half) {
+                if (kind != 3) {
+                    s32 soundThreshold = get_state_value(1) * 2;
+                    if (get_state_value(0) < soundThreshold) {
                         playSound(0xC6, gCameraPos, 0);
                     } else {
                         playSound(0xCA, gCameraPos, 0);

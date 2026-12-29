@@ -7,7 +7,7 @@ inline static int inline_fn(int arg0)
   return arg0;
 }
 
-void func_80267A40(void)
+void start_random_underwater_motion(void)
 {
   s32 r = inline_fn(randomNext() % 3);
   switch (r) {

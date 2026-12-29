@@ -1,7 +1,7 @@
 #define V (*(f32 *)(D_8007BDA8 + 4))
 s32 playSound();
 s32 start_motion();
-s32 func_80268390();
+s32 apply_camera_impulse();
 s32 get_state_value();
 extern char gLevels[];
 extern s32 gInputHeld;
@@ -22,7 +22,7 @@ void func_802CBBA8(void) {
         var_v0 = D_8007BDA8 + 4;
         __base_D_209890 = gLevels;
         if ((*(s16 *)((s8 *)((gLevelId * 0x34) + __base_D_209890) + 8)) == 0) {
-            func_80268390((s32) (fabsf(V + *(f32 *)0x2186D0) * *(f32 *)0x2186D4));
+            apply_camera_impulse((s32) (fabsf(V + *(f32 *)0x2186D0) * *(f32 *)0x2186D4));
             playSound(0x112, gCameraPos, 0);
             playSound(-1, gCameraPos, 0);
             if (get_state_value(1) <= 0) {
