@@ -101753,15 +101753,6 @@
   "score_after": 3945
  },
  {
-  "function": "sweep_sphere_contacts",
-  "text": "Candidate compiles (the earlier failure came from the machine draft). Measured score 4250 (82.4%), target 242 insns vs 243 mine. Remaining diff: FP spill layout (target sdc1 $f22 at 0x80($sp), mine $f21 at 0x78) and load order: target reads the D_8005EA80 entry fields ($s2/$a1) before storing D_80061A10; mine stores D_80061A10 first. One compile this session, no better score. Next step: read the entry struct fields into locals before assigning D_80061A10, and keep only sp10/sp20/sp30 FP-live across the loop to get a 0x88 frame.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796427463.578158,
-  "score_before": 4250,
-  "score_after": 4250,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
- },
- {
   "function": "func_802C1034",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Saved draft (rev 4becef060e48325ff0a5) does not compile: it has placeholder float constants *(f32 *)0x218288/0x21828C/0x218290/0x218294 and *(f64 *)0x218298 that must be real pool values, goto/if(0) repair hacks, and func_8023CEE0 arg 2 type mismatch (&D_80075518 vs declared s32). Next step: replace the placeholder constants with the real .rodata values from the ROM, then compile once to measure the first mismatch.",
   "by": "claude-haiku-low-38",
@@ -108858,14 +108849,6 @@
   "score_before": 9846,
   "score_after": 1545,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
- },
- {
-  "function": "sweep_sphere_contacts",
-  "text": "Near-match ~1205. Remaining diff: loop is structured with loop-back but target uses lui+0x374 continue path (lui $v0,%hi(D_8006196C) before continue), target for-loop increments s3 at loop head via lui; FP spill slots shifted 8 bytes and frame 0x88 vs 0x90 (extra sw zero 0x48 from temp_fv0f), bc1t/beqz vs bc1tl/beql (likely fixable by making condition continue/goto rather than nested ifs). Rewrite to use goto continue with temp_fv0f local.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796646493.474725,
-  "score_before": 1205,
-  "score_after": 1205
  },
  {
   "function": "func_8028334C",
@@ -119739,15 +119722,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:5c45bc6c10db2221d49ec232b815028e7991e8764da19582ea8001ba36fcfe48"
  },
  {
-  "function": "sweep_sphere_contacts",
-  "text": "Best 345 (rev 5bea8cf20df8f0709927, with if(1)/do-while scaffolds). Only 9 diff rows remain, all in one cluster around the D_80061974 update block: target uses bc1tl (likely form) for the skip branch to the loop-increment label with `lui $v0,%hi(D_8006196C)` in its delay slot; candidate emits plain bc1t. Target also holds the 61974 address in $v0 (freed after the func_80241070 beqz), candidate in $t0; target stores swc1 $fs0 to 0x61974 immediately after the branch, candidate 7 insns later; target lhu $t0 0x46($sp) vs candidate $t1; target defers `lw $s0, 4($s4)` (temp_s0) until after the D_8005EA5C lhu. Tried with byte-identical output: (1) rewriting the store block as `if (D_80061974 <= var_fs0) continue;` plus straight-line stores, (2) hoisting D_8005EA5C into a u16 local read ahead of the temp_s0 load. Next step: restructure the for-loop so the continue path's lui(D_8006196C) can be scheduled into the bc1t delay slot (e.g. compare var_s3 against a count local loaded per iteration) to coax the likely-branch form; or adjust var_fs0/sp46 lifetimes so the post-branch register allocation matches.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796876928.3245127,
-  "score_before": 480,
-  "score_after": 480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
- },
- {
   "function": "func_8028334C",
   "text": "Rechecked saved best 3255 (clean rewrite 4600, signed-total variant 3655, function-wide u16* p60=&sp60 pointer 4377 - grows frame with $s4). Remaining diffs: (1) div vs divu+bnez/break7 (known SN64 profile issue; signed spelling only swaps divu for div+extra traps, worse); (2) target keeps &sp60 in a callee-saved reg ($s0/$s1, reused dead regs) across D6D8 calls in branch scopes, ours recomputes addiu $a2,$sp,0x60; (3) tail-call sharing of final D6D8 call differs.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -120338,15 +120312,6 @@
   "created_at": 1796881077.9703014,
   "score_before": 1470,
   "score_after": 1470
- },
- {
-  "function": "sweep_sphere_contacts",
-  "text": "Best 285 (rev e4a81494d76fd4c15eae): restructured tail to `if (D_80061974 <= var_fs0) continue;` + do{store}while(0) for D_80061974 gave 345->285. Remaining 8 rows: (1) bc1tl vs bc1t at D_80061974 test - target likely-branch with lui hi(D_8006196C) in delay slot; continue form still emits bc1t. (2) lui $v0 vs $t0 for that load, lhu $t0 vs $t1 for sp46. (3) lw $s0,4($s4) reordered: target loads it after lhu D_8005EA5C. Swapping temp_s0/temp_s1 assignment order, adding flags local (declared/assigned/used in first condition) all produced identical assembly. Next step idea: make loop a goto/do-while tail so the <= test branches to loop tail as likely branch, or use try_local_repairs memory-access-order family on the load block.\ncontinue restructure (480 alone, 285 with do{}while(0) store), temp_s0/temp_s1 swap (identical), flags local declared/assigned/used (identical)\n345->285 with continue+do-store; flags-cache and load-order swaps identical output",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796881219.6742625,
-  "score_before": 345,
-  "score_after": 285,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
  },
  {
   "function": "decode_texture",
@@ -125251,15 +125216,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b5fdc4214c21f81357cf3c5a84e30038150761e42c21800d07a2212b7a1bf4d4"
  },
  {
-  "function": "sweep_sphere_contacts",
-  "text": "Saved revision f68e93b856cad2632e68, score 60. A scoped f32 *closest = &D_80061974 for compare/store removed all tail diffs (285 -> 60); a compact goto-to-tail variant also scored 60. Full do-while with early return scored 1545. Only residual: target reads D_8005EA5C before lw $s0,4($s4); candidate reads them in reverse. Explicit local flags read via volatile u16 before temp_s0 yielded identical 60. Max tries automatically released. Next step: combine the early volatile flags read with a volatile-qualified read of just the second entry member (e.g. *(s32 *volatile *)(var_s4 + 4)) and check that both accesses retain their order and no other load moves.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796966541.7571251,
-  "score_before": 285,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
- },
- {
   "function": "func_8029E6A8",
   "text": "At ctx116, current verified baseline 3205. Absolute 0x215DA4 staged beside 0x215DA8 before loop gave 3095 (linked). Two real (u32) casts then gave 2705, rev 0c810dc7eb08c19ae0d6: they fix the pair of bc1tl/sub delay slots, but introduce unresolved .rdata at both 2^31 loads (thus not linkable). Two volatile global reloads made 3765 by folding D_8007DB78+0x14 to D_8007DB8C. RGBA struct p->b/g/r/a loop with a shared color temp gave 3080 on the linked source, kept induction pointer split. Next step: on the 3095 linked source (rev ce97fb48e69b51dd9bd6), express both manual alpha conversions with a separate conditional mutation of the f32 value followed by conversion/OR in each arm; preserve the absolute 0x215D90 and 0x215D9C loads while targeting bc1tl with sub.s in its delay slot. Session auto-released at 5 tries.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -129671,15 +129627,6 @@
   "score_before": 15,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:0f88a6469894f3a5018ba83bfc30f5b27d89c7812cf3bf70375fc08f8391492f"
- },
- {
-  "function": "sweep_sphere_contacts",
-  "text": "Best 60, only diff is one reorder: target lhu $a0,D_8005EA5C before lw $s0,4($s4); candidate reversed. Tried: moving temp_s0 into if body; hoisted flags into plain/volatile/pointer-cast u16 local; comma expression forcing flags read first; all 24 permutations of the 4 loop-top loads (3 score 60 with byte-identical output, others 80/210/220); try_local_repairs had no applicable families. Reorder seems scheduler-fixed; 262 prior attempts also stalled at 60. Saved best f68e93b856cad2632e68 equivalent.\nAll 24 permutations of the 4 loop-top loads; plain/volatile/pointer flags locals; comma expression; temp_s0 into if body\nAll score-60 variants byte-identical; same 2-row s0/flags reorder remains; worse orders 80/210/220",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797490763.209131,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
  },
  {
   "function": "select_transition_faces",
@@ -135274,15 +135221,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ee0bf60353f4197e88bbdf067be27d0d86adf802d6e7e0dae1bcb862164f7340"
  },
  {
-  "function": "sweep_sphere_contacts",
-  "text": "Best retained candidate score 10020 (58.5%). Verified callees: func_8023A048 is void transform writing three floats into output buffer; func_80241070 takes object, float[3], f32. Tried inferred record layouts (neutral), typed f32 parameter (neutral), s32 parameter (worse 12865), unused f32 local (neutral), and swapping radius subtraction argument (neutral). Target frame -0x88, input arg2 saved in $fs1 at 0x80, callee-save slots 0x48\u20130x6c; draft frame -0x80 and different reg allocation. Most useful next: find actual local causing extra 8-byte frame and align f32 temporary layout; investigate mismatched constant addresses 0x8005EA50 vs hardcoded 0x2023C4 and shifted record table addresses.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795542541.1357114,
-  "score_before": 10020,
-  "score_after": 10020,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
- },
- {
   "function": "decode_texture",
   "text": "Machine draft compiled after changing `char *var_a0_2` to `u16 *var_a0_2` (candidate 5ecba44ff8ba773027cf, score 15312, 37%; saved best 15162 remains). Remaining diffs are mostly register allocation and stack layout: target saves $s2/$s3/$s4 at 0x20/0x24/0x28 with ra at 0x28; candidate has a different frame. Draft's loop structure is a rough guess (three format-conversion loops over sp10/sp12 modes, 16-bit texel unpack to 3 bytes). Next step: rewrite the sp12==0/1/2 branches as separate loops with explicit u8 indexing and check the frame size before tuning registers.",
   "by": "claude-haiku-low-2",
@@ -138167,15 +138105,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:68e2610d4b0d5712d1599f8ab4c213f247b02439d78668b29b475558be63b0b2"
  },
  {
-  "function": "sweep_sphere_contacts",
-  "text": "Stalled at score 5511 (77.2%). Low-effort session; the remaining diff is frame layout (target frame 0x88 with f20-f27 spills, candidate 0x98 with f26-f28 spills) plus register/order differences in the loop. Next step: rewrite the loop's float locals so only sp10/sp20/sp30 are FP-live across the loop, remove the extra ft/fv temps, and recheck that the frame size becomes 0x88. The goto-based control flow is an m2c artifact; rewrite as nested if/else with the same behaviour.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795870324.4578736,
-  "score_before": 5511,
-  "score_after": 5511,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
- },
- {
   "function": "decode_texture",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released with no changes. The saved m2c draft (revision 4396f32e122e7a50486f) has a recorded compile failure (undeclared D_800597A0 in an earlier variant, cc1n64 exit 33) and a deeply tangled loop structure with many temp_s1_N chains. Saved best is 15162; the draft variant with u16 *var_a0_2 scores 15312. Next step: first rebuild a clean version with the three loops (two 3-byte-stride RGB expansions and one 2-byte walk) as separate small loops, confirm it compiles, then compare the frame layout (target saves $s2/$s3/$s4 at 0x20/0x24/0x28 with ra at 0x28).",
   "by": "claude-haiku-low-6",
@@ -139902,15 +139831,6 @@
   "created_at": 1795957970.7528493,
   "score_before": 6080,
   "score_after": 6080
- },
- {
-  "function": "sweep_sphere_contacts",
-  "text": "This session compiled the current revision once: score 4761 (80.3%), worse than the saved best 4516. Source was the saved draft with the cast/field-access cleanups; the draft passes the compile step (one warning, line 184 pointer from integer). Remaining diff: target frame is 0x88 with sdc1 $f22/$f21 spills at 0x80/0x78; candidate frame is 0x98 with $f28/$f26 spills at 0x90/0x88, plus $s7/$s3/$s4 ordering differences around the loop start (move $s7,$zero vs $fp; sw $s3/$s4 slots swapped). Next step: restore saved_best (4516) and try reducing the float locals that are live across the loop so the frame shrinks to 0x88; the loop-invariant D_8006196C load should be hoisted ahead of the arg-pointer setup as in the target (lui/lw at the top).",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795958022.8504255,
-  "score_before": 5511,
-  "score_after": 4761,
-  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
  },
  {
   "function": "decode_texture",
@@ -146326,14 +146246,6 @@
   "created_at": 1796428920.9216812,
   "score_before": 11438,
   "score_after": 11438
- },
- {
-  "function": "sweep_sphere_contacts",
-  "text": "Restored saved_best (revision d17298ecf496, historical 4250) and did not recompile. Current candidate 03b074ec79f8 (4450) is worse; left unchanged. Remaining diff: FP spill slot (target sdc1 $f22 at 0x80($sp), ours $f21 at 0x78) and branch shape (bc1t/beqz vs bc1tl/beql). Moving the D_80061A10 store was already tried (worse). Next step: try reading the D_8005EA80 entry fields into locals before the loop body, and check whether the extra FP save changes the frame size to 0x88.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429005.232008,
-  "score_before": 4250,
-  "score_after": 4250
  },
  {
   "function": "decode_texture",
@@ -162662,5 +162574,93 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:97ccec19dc0bd1ac1048fd998f63de73c8550669a69de87e99dad79cfa991dc4"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Candidate compiles (the earlier failure came from the machine draft). Measured score 4250 (82.4%), target 242 insns vs 243 mine. Remaining diff: FP spill layout (target sdc1 $f22 at 0x80($sp), mine $f21 at 0x78) and load order: target reads the D_8005EA80 entry fields ($s2/$a1) before storing D_80061A10; mine stores D_80061A10 first. One compile this session, no better score. Next step: read the entry struct fields into locals before assigning D_80061A10, and keep only sp10/sp20/sp30 FP-live across the loop to get a 0x88 frame.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796427463.578158,
+  "score_before": 4250,
+  "score_after": 4250,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Near-match ~1205. Remaining diff: loop is structured with loop-back but target uses lui+0x374 continue path (lui $v0,%hi(D_8006196C) before continue), target for-loop increments s3 at loop head via lui; FP spill slots shifted 8 bytes and frame 0x88 vs 0x90 (extra sw zero 0x48 from temp_fv0f), bc1t/beqz vs bc1tl/beql (likely fixable by making condition continue/goto rather than nested ifs). Rewrite to use goto continue with temp_fv0f local.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796646493.474725,
+  "score_before": 1205,
+  "score_after": 1205
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Best 345 (rev 5bea8cf20df8f0709927, with if(1)/do-while scaffolds). Only 9 diff rows remain, all in one cluster around the D_80061974 update block: target uses bc1tl (likely form) for the skip branch to the loop-increment label with `lui $v0,%hi(D_8006196C)` in its delay slot; candidate emits plain bc1t. Target also holds the 61974 address in $v0 (freed after the func_80241070 beqz), candidate in $t0; target stores swc1 $fs0 to 0x61974 immediately after the branch, candidate 7 insns later; target lhu $t0 0x46($sp) vs candidate $t1; target defers `lw $s0, 4($s4)` (temp_s0) until after the D_8005EA5C lhu. Tried with byte-identical output: (1) rewriting the store block as `if (D_80061974 <= var_fs0) continue;` plus straight-line stores, (2) hoisting D_8005EA5C into a u16 local read ahead of the temp_s0 load. Next step: restructure the for-loop so the continue path's lui(D_8006196C) can be scheduled into the bc1t delay slot (e.g. compare var_s3 against a count local loaded per iteration) to coax the likely-branch form; or adjust var_fs0/sp46 lifetimes so the post-branch register allocation matches.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796876928.3245127,
+  "score_before": 480,
+  "score_after": 480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Best 285 (rev e4a81494d76fd4c15eae): restructured tail to `if (D_80061974 <= var_fs0) continue;` + do{store}while(0) for D_80061974 gave 345->285. Remaining 8 rows: (1) bc1tl vs bc1t at D_80061974 test - target likely-branch with lui hi(D_8006196C) in delay slot; continue form still emits bc1t. (2) lui $v0 vs $t0 for that load, lhu $t0 vs $t1 for sp46. (3) lw $s0,4($s4) reordered: target loads it after lhu D_8005EA5C. Swapping temp_s0/temp_s1 assignment order, adding flags local (declared/assigned/used in first condition) all produced identical assembly. Next step idea: make loop a goto/do-while tail so the <= test branches to loop tail as likely branch, or use try_local_repairs memory-access-order family on the load block.\ncontinue restructure (480 alone, 285 with do{}while(0) store), temp_s0/temp_s1 swap (identical), flags local declared/assigned/used (identical)\n345->285 with continue+do-store; flags-cache and load-order swaps identical output",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796881219.6742625,
+  "score_before": 345,
+  "score_after": 285,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Saved revision f68e93b856cad2632e68, score 60. A scoped f32 *closest = &D_80061974 for compare/store removed all tail diffs (285 -> 60); a compact goto-to-tail variant also scored 60. Full do-while with early return scored 1545. Only residual: target reads D_8005EA5C before lw $s0,4($s4); candidate reads them in reverse. Explicit local flags read via volatile u16 before temp_s0 yielded identical 60. Max tries automatically released. Next step: combine the early volatile flags read with a volatile-qualified read of just the second entry member (e.g. *(s32 *volatile *)(var_s4 + 4)) and check that both accesses retain their order and no other load moves.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796966541.7571251,
+  "score_before": 285,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Best 60, only diff is one reorder: target lhu $a0,D_8005EA5C before lw $s0,4($s4); candidate reversed. Tried: moving temp_s0 into if body; hoisted flags into plain/volatile/pointer-cast u16 local; comma expression forcing flags read first; all 24 permutations of the 4 loop-top loads (3 score 60 with byte-identical output, others 80/210/220); try_local_repairs had no applicable families. Reorder seems scheduler-fixed; 262 prior attempts also stalled at 60. Saved best f68e93b856cad2632e68 equivalent.\nAll 24 permutations of the 4 loop-top loads; plain/volatile/pointer flags locals; comma expression; temp_s0 into if body\nAll score-60 variants byte-identical; same 2-row s0/flags reorder remains; worse orders 80/210/220",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797490763.209131,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Best retained candidate score 10020 (58.5%). Verified callees: func_8023A048 is void transform writing three floats into output buffer; func_80241070 takes object, float[3], f32. Tried inferred record layouts (neutral), typed f32 parameter (neutral), s32 parameter (worse 12865), unused f32 local (neutral), and swapping radius subtraction argument (neutral). Target frame -0x88, input arg2 saved in $fs1 at 0x80, callee-save slots 0x48\u20130x6c; draft frame -0x80 and different reg allocation. Most useful next: find actual local causing extra 8-byte frame and align f32 temporary layout; investigate mismatched constant addresses 0x8005EA50 vs hardcoded 0x2023C4 and shifted record table addresses.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795542541.1357114,
+  "score_before": 10020,
+  "score_after": 10020,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Stalled at score 5511 (77.2%). Low-effort session; the remaining diff is frame layout (target frame 0x88 with f20-f27 spills, candidate 0x98 with f26-f28 spills) plus register/order differences in the loop. Next step: rewrite the loop's float locals so only sp10/sp20/sp30 are FP-live across the loop, remove the extra ft/fv temps, and recheck that the frame size becomes 0x88. The goto-based control flow is an m2c artifact; rewrite as nested if/else with the same behaviour.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795870324.4578736,
+  "score_before": 5511,
+  "score_after": 5511,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "This session compiled the current revision once: score 4761 (80.3%), worse than the saved best 4516. Source was the saved draft with the cast/field-access cleanups; the draft passes the compile step (one warning, line 184 pointer from integer). Remaining diff: target frame is 0x88 with sdc1 $f22/$f21 spills at 0x80/0x78; candidate frame is 0x98 with $f28/$f26 spills at 0x90/0x88, plus $s7/$s3/$s4 ordering differences around the loop start (move $s7,$zero vs $fp; sw $s3/$s4 slots swapped). Next step: restore saved_best (4516) and try reducing the float locals that are live across the loop so the frame shrinks to 0x88; the loop-invariant D_8006196C load should be hoisted ahead of the arg-pointer setup as in the target (lui/lw at the top).",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795958022.8504255,
+  "score_before": 5511,
+  "score_after": 4761,
+  "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee146ccff42d5172e1d5a2b448af93d0818ac35bad413249424eca35003112d2"
+ },
+ {
+  "function": "sweep_sphere_contacts",
+  "text": "Restored saved_best (revision d17298ecf496, historical 4250) and did not recompile. Current candidate 03b074ec79f8 (4450) is worse; left unchanged. Remaining diff: FP spill slot (target sdc1 $f22 at 0x80($sp), ours $f21 at 0x78) and branch shape (bc1t/beqz vs bc1tl/beql). Moving the D_80061A10 store was already tried (worse). Next step: try reading the D_8005EA80 entry fields into locals before the loop body, and check whether the extra FP save changes the frame size to 0x88.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429005.232008,
+  "score_before": 4250,
+  "score_after": 4250
  }
 ]

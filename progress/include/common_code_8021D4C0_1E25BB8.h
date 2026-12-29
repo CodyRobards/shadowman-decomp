@@ -1,0 +1,283 @@
+/* context.h for Shadowman: shared by every function. Agents grow it with edit_context:
+ * add a prototype or struct the moment you work one out, so the next function benefits. */
+
+typedef signed char s8;
+typedef unsigned char u8;
+typedef signed short s16;
+typedef unsigned short u16;
+typedef signed int s32;
+typedef unsigned int u32;
+typedef signed long long s64;
+typedef unsigned long long u64;
+typedef float f32;
+typedef double f64;
+typedef unsigned long uintptr_t;
+typedef long intptr_t;
+typedef volatile u8 vu8;
+typedef volatile u16 vu16;
+typedef volatile u32 vu32;
+typedef volatile s32 vs32;
+typedef int s32_bool;
+
+#define NULL ((void *)0)
+#define TRUE 1
+#define FALSE 0
+#define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+typedef struct {
+    f32 unk_00;
+    u8 pad_04[0x10];
+    f32 unk_14;
+    u8 pad_18[0x10];
+    f32 unk_28;
+    f32 unk_2C;
+    u8 pad_30[8];
+    f32 unk_38;
+    s32 unk_3C;
+} S_func_8011393C_arg0;
+
+typedef s16 S_func_8011393C_arg1;
+
+typedef struct S_D_80044EB0 S_D_80044EB0;
+f32 sqrtf(f32);
+#ifdef PORT
+void *memcpy(void *, const void *, unsigned long);
+double fabs(double);
+float fabsf(float);
+#endif
+f64 sqrt(f64);
+extern f32 gFrameDelta;
+
+typedef struct S_func_8029706C_arg1 {
+    f32 unk_00;
+    f32 unk_04;
+    f32 unk_08;
+    u8 unk_0C[0x40];
+    f32 unk_4C;
+    f32 unk_50;
+    f32 unk_54;
+    f32 unk_58;
+    u8 unk_5C[0x10];
+    s32 unk_6C;
+    s16 unk_70;
+    u8 unk_72;
+    s8 unk_73;
+} S_func_8029706C_arg1;
+
+typedef struct S_func_80118D24_arg0 {
+    s32 unk_00;
+    s32 unk_04;
+    u8 *unk_08;
+    s32 unk_0C;
+    s32 unk_10;
+    s32 unk_14;
+    s32 unk_18;
+    s32 unk_1C;
+    s32 unk_20;
+    s32 unk_24;
+    s32 unk_28;
+    s32 unk_2C;
+    s32 unk_30;
+    u8 unk_34;
+    u8 pad_35[1];
+    u16 unk_36;
+} S_func_80118D24_arg0;
+void format_convert(S_func_80118D24_arg0 *, s32 *, u8, u8 *);
+s32 str_len(u8 *);
+void format_number(S_func_80118D24_arg0 *, u8);
+void format_float_stub();
+
+extern void (*jtbl_218A50[])(void *);
+extern void *jtbl_102378[];
+extern void *jtbl_1026B8[];
+extern const f32 D_0021428C;
+extern f32 D_202E88;
+extern f32 D_202E8C;
+extern f32 D_202E90;
+extern f32 D_202E94;
+
+typedef struct S_D_80058F4C { s32 unk_00; s32 unk_04; s32 unk_08; s8 unk_0C; u8 unk_0D[0x3F]; s32 unk_4C; s32 unk_50; s32 unk_54; s32 unk_58; s32 unk_5C; s32 unk_60; u8 unk_64; u8 unk_65; } S_D_80058F4C;
+
+extern s32 D_8006A5B0;
+void update_camera_mode0(void *);
+
+extern f32 D_80077CD0[];
+extern f32 D_001020E0;
+extern f32 D_00102458;
+
+extern s32 D_001005F0[];
+
+extern s32 jtbl_1006A0[];
+extern void (*jtbl_202420[])(void *);
+
+typedef struct S_func_8024727C_arg0 {
+    u8 unk_00[0x18];
+    f32 unk_18;
+    f32 unk_1C;
+    f32 unk_20;
+    f32 unk_24;
+    f32 unk_28;
+    f32 unk_2C;
+    f32 unk_30;
+    u8 unk_34[0x30];
+    void *unk_64;
+    u8 unk_68[0x18];
+    void *unk_80;
+} S_func_8024727C_arg0;
+
+extern s32 jtbl_202E18[];
+
+extern s16 D_80044EB0_unk_16;
+
+extern f32 D_1005E0;
+extern f32 D_1005E4;
+extern f32 D_1005E8;
+f32 func_8023F2B0(f32, f32);
+
+extern void (*jtbl_203008[])(void *);
+
+/* Screen transition state at D_80059848. */
+typedef struct {
+    u8 mode, requestedMode;
+    u8 red, green, blue;
+    s8 hold, trigger;
+    u8 unk07;
+    s16 remaining, duration;
+    u8 *image;
+} ScreenFadeState;
+
+typedef struct {
+    f32 x, y, z;
+} S_D_80075568_Position;
+
+typedef struct {
+    u8 pad00[4];
+    f32 unk04;
+    u8 pad08[8];
+    f32 unk10;
+    u8 pad14[0x10];
+    S_D_80075568_Position pos;
+} S_D_80075568_Layout;
+
+extern void *jtbl_202100[];
+
+extern f32 D_216354;
+extern f32 D_216358;
+extern f32 D_21635C;
+extern f32 D_216360;
+extern f32 D_216364;
+extern f32 D_216368;
+extern f32 D_21636C;
+extern f32 D_216370;
+extern f32 D_216374;
+extern f32 D_216378;
+extern f32 D_21637C;
+extern f32 D_216380;
+extern f32 D_216384;
+extern f32 D_216388;
+extern f32 D_21638C;
+extern f32 D_216390;
+
+
+extern f32 D_202410;
+extern f32 D_202414;
+
+/* A 3-float vector: effect particle positions, velocities and spin angles. */
+typedef struct {
+    f32 x, y, z;
+} EffectVec;
+
+/* State of a camera particle-burst effect (0x201C bytes), worked out from
+ * updateEffectParticles' EffectState and spawn_particle_burst's accesses:
+ *   0x0000 phase[256] / 0x0400 speed[256]  per-particle phase along the four lines
+ *   0x0800 velocity[256]                   burst velocity per particle
+ *   0x1400 rotation[256]                   spin angles turned into a matrix per particle
+ *   0x2000 origin                          point the lines run toward
+ *   0x200C sound, 0x2010 age, 0x2014 count, 0x2018 stage
+ */
+typedef struct {
+    s32 phase[256];
+    s32 speed[256];
+    EffectVec velocity[256];
+    EffectVec rotation[256];
+    EffectVec origin;
+    void *sound;
+    s32 age;
+    s32 count;
+    s32 stage;
+} ParticleEffectState;
+
+/* Effect emitter record (0x78 bytes), spawned by func_8029BF00 and driven each
+ * frame by update_effect_emitter:
+ *   0x00 f32 pos[3]  world position, refreshed from the camera-motion anchor
+ *   0x4C f32 strength  ramps up while the sound runs, decays while winding down
+ *   0x54 f32 timer     seconds left before the next sound/particle decision
+ *   0x72 u8  slot      emitter slot index (0/1): selects sound handle + state
+ *   0x73 s8  mode      0 = running (loops sound, throws particles), 1 = winding down
+ * gEffectState fields the emitter reads: 0x09 force-active flag, 0x14 frame
+ * delta, 0x48 per-slot active flag. */
+
+/* ---- effect system -------------------------------------------------- */
+
+/* One 16-byte frame record of an acquired object (gLoadedObject[f]): the
+ * frame's texel width/height at +4/+5, shifted into quad texture coords. */
+typedef struct {
+    u8 pad0[4];
+    u8 width;
+    u8 height;
+    u8 pad6[10];
+} EffectFrame;
+
+/* Quad vertex as the effect drawers build it (N64 Vtx layout): position,
+ * flags, texture coords and packed RGBA color. */
+typedef struct {
+    s16 x, y, z;
+    u16 flag;
+    s16 s, t;
+    u32 color;
+} EffectVertex;
+
+/* Effect particle (0x74 bytes), created by spawnEffect and stepped by
+ * update_effect_particle:
+ *   0x00 f32 pos[3]     0x0C f32 size       0x18 f32 vel[3]
+ *   0x24 f32 rot[3]     0x30 f32 spin[3]    0x4C f32 scale
+ *   0x50 f32 duration   0x54 f32 life       0x58 f32 frame
+ *   0x5C f32 drag       0x68 u8 r,g,b       0x6C s32 object id
+ *   0x72 u8 flags (bit0: no gravity, bit1: keep base RGB)  0x73 s8 state
+ */
+typedef struct {
+    f32 x, y, z;
+    f32 size;
+    u8 pad10[8];
+    f32 velX, velY, velZ;
+    f32 rotX, rotY, rotZ;
+    f32 spinX, spinY, spinZ;
+    u8 pad3C[0x10];
+    f32 scale;
+    f32 duration;
+    f32 life;
+    f32 frame;
+    f32 drag;
+    u8 pad60[8];
+    u8 r, g, b;
+    u8 pad6B;
+    s32 texture;
+    u8 pad70[2];
+    u8 flags;
+    s8 state;
+} EffectParticle;
+
+/* gEffectState: the effect system's clock; delta (+0x14) is the frame's
+ * timestep in seconds. Declare `extern EffectClock gEffectState;` locally. */
+typedef struct {
+    u8 pad0[0x14];
+    f32 delta;
+} EffectClock;
+
+/* Node-selection codes: the second word of a gMoveScript step tells
+ * run_actor_move_step which entry of the actor's 4-wide node table to use.
+ * A value below 4 is used directly; these four are resolved at run time. */
+#define NODE_SEL_NEAREST  0x60  /* the node nearest the camera */
+#define NODE_SEL_FURTHEST 0x61  /* the node furthest from the camera */
+#define NODE_SEL_RANDOM   0x62  /* a random entry of the first three */
+#define NODE_SEL_GROUP    0x63  /* the node group picked last */
