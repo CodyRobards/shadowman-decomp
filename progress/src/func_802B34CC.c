@@ -20,7 +20,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_802A1140(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802A6448(void *);
-void func_802A6808(void *);
+void update_effect(void *);
 extern u8 D_80036B1C[];
 extern G34CC D_8007DB78;
 extern G34CC D_8007DB88;
@@ -40,7 +40,7 @@ void func_802B34CC(O34CC *arg0) {
         arg0->unk30 = 0.0f;
     }
     if (arg0->unk51 == 0) {
-        func_802A6808(arg0);
+        update_effect(arg0);
         step = arg0->unk6C;
         step.x *= *(f32 *)0x216A18;
         step.y *= *(f32 *)0x216A18;

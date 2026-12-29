@@ -37,7 +37,7 @@ typedef struct {
 
 s32 playSound(s16, Vec3 *, s32);
 s32 randomNext(void);
-void func_80270090(u8);
+void set_actor_state(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
 void func_80270E5C(void);
@@ -49,113 +49,113 @@ void func_80290098(f32);
 void func_80290320(void);
 void func_8029045C(void);
 
-extern Player *D_8007AFF8;
-extern Obj *D_8006A4FC;
+extern Player *gActor;
+extern Obj *gBody;
 extern Obj gCamera;
 
 void func_8028FAC0(void)
 {
     f32 angle;
 
-    D_8006A4FC->speed = 0.0f;
-    D_8007AFF8->fieldD4 -= 1.0f;
-    if (D_8007AFF8->fieldD4 <= 0.0f) {
-        if (D_8007AFF8->field38 == 1) {
-            D_8007AFF8->fieldD4 = randomNext() % 63 + 63;
+    gBody->speed = 0.0f;
+    gActor->fieldD4 -= 1.0f;
+    if (gActor->fieldD4 <= 0.0f) {
+        if (gActor->field38 == 1) {
+            gActor->fieldD4 = randomNext() % 63 + 63;
         }
-        if (D_8007AFF8->fieldD4 > 227.0f || D_8007AFF8->field38 == 1) {
-            if (D_8007AFF8->fieldD4 > 227.0f) {
-                playSound(0xB1, &D_8006A4FC->pos, 0);
+        if (gActor->fieldD4 > 227.0f || gActor->field38 == 1) {
+            if (gActor->fieldD4 > 227.0f) {
+                playSound(0xB1, &gBody->pos, 0);
             } else {
-                playSound(randomNext() % 3 + 0x8E, &D_8006A4FC->pos, 0);
+                playSound(randomNext() % 3 + 0x8E, &gBody->pos, 0);
             }
         }
     }
-    if (D_8007AFF8->field98 != 0) {
-        D_8007AFF8->field98--;
+    if (gActor->field98 != 0) {
+        gActor->field98--;
     }
     func_80270E5C();
-    switch (D_8007AFF8->mode) {
+    switch (gActor->mode) {
     case 0:
         func_802745C4(-1, -1, -1, 0);
         break;
     case 1:
-        if (D_8007AFF8->field38 == 1) {
+        if (gActor->field38 == 1) {
             if (func_80272144(1000.0f, 1) != 0 && func_8029001C() == 0) {
-                func_80270090(0x14);
+                set_actor_state(0x14);
             }
         } else {
-            func_80270090(2);
+            set_actor_state(2);
         }
         break;
     case 0x14:
-        D_8007AFF8->pos.x = gCamera.pos.x;
-        D_8007AFF8->pos.y = gCamera.pos.y;
-        D_8007AFF8->pos.z = gCamera.pos.z;
-        angle = D_8007AFF8->angle + 180.0f;
+        gActor->pos.x = gCamera.pos.x;
+        gActor->pos.y = gCamera.pos.y;
+        gActor->pos.z = gCamera.pos.z;
+        angle = gActor->angle + 180.0f;
         if (angle < 0.0f) {
             angle += 360.0f;
         }
         if (angle > 360.0f) {
             angle -= 360.0f;
         }
-        D_8006A4FC->angle = angle;
-        func_802776D8(D_8007AFF8->mode);
-        D_8007AFF8->fieldAC = 0x32;
-        D_8007AFF8->fieldAA = 0xFA;
-        D_8007AFF8->fieldA0 = 0xC8;
-        D_8007AFF8->fieldD4 = randomNext() & 0xF;
-        func_80270090(2);
+        gBody->angle = angle;
+        func_802776D8(gActor->mode);
+        gActor->fieldAC = 0x32;
+        gActor->fieldAA = 0xFA;
+        gActor->fieldA0 = 0xC8;
+        gActor->fieldD4 = randomNext() & 0xF;
+        set_actor_state(2);
         break;
     case 2:
-        if (D_8007AFF8->fieldAC != 0) {
-            D_8007AFF8->fieldAC--;
-            func_80270E0C((s8)D_8007AFF8->field9C);
+        if (gActor->fieldAC != 0) {
+            gActor->fieldAC--;
+            func_80270E0C((s8)gActor->field9C);
         }
-        if (D_8007AFF8->fieldA4 != 0) {
-            D_8007AFF8->fieldA4--;
-            D_8006A4FC->speed = 9.75f;
+        if (gActor->fieldA4 != 0) {
+            gActor->fieldA4--;
+            gBody->speed = 9.75f;
         } else {
-            D_8006A4FC->speed = 0.0f;
-            if (D_8007AFF8->fieldA6 != 0) {
-                D_8007AFF8->fieldA8--;
-                if (D_8007AFF8->fieldA8 < 0) {
-                    D_8007AFF8->fieldA6--;
-                    D_8006A4FC->speed = -9.75f;
+            gBody->speed = 0.0f;
+            if (gActor->fieldA6 != 0) {
+                gActor->fieldA8--;
+                if (gActor->fieldA8 < 0) {
+                    gActor->fieldA6--;
+                    gBody->speed = -9.75f;
                 }
             }
         }
-        if (D_8007AFF8->fieldA4 == 0 && D_8007AFF8->fieldA6 == 0) {
-            D_8007AFF8->fieldA6 = D_8007AFF8->fieldA4 = (randomNext() & 0xF) + 0xF;
-            D_8007AFF8->fieldA8 = randomNext() & 0x1E;
+        if (gActor->fieldA4 == 0 && gActor->fieldA6 == 0) {
+            gActor->fieldA6 = gActor->fieldA4 = (randomNext() & 0xF) + 0xF;
+            gActor->fieldA8 = randomNext() & 0x1E;
         }
-        D_8007AFF8->fieldA0--;
-        if (D_8007AFF8->fieldAA != 0) {
-            D_8007AFF8->fieldAA--;
-            if (D_8007AFF8->fieldAA <= 0) {
-                D_8007AFF8->fieldAA = randomNext() & 0x16;
-                D_8007AFF8->fieldAC = randomNext() & 0x16;
+        gActor->fieldA0--;
+        if (gActor->fieldAA != 0) {
+            gActor->fieldAA--;
+            if (gActor->fieldAA <= 0) {
+                gActor->fieldAA = randomNext() & 0x16;
+                gActor->fieldAC = randomNext() & 0x16;
                 if (randomNext() % 100 > 50) {
-                    D_8007AFF8->field9C = (randomNext() & 7) + 7;
+                    gActor->field9C = (randomNext() & 7) + 7;
                 } else {
-                    D_8007AFF8->field9C = -((randomNext() & 7) + 7);
+                    gActor->field9C = -((randomNext() & 7) + 7);
                 }
             }
         }
-        if (func_802701A4(D_8007AFF8->home.x, D_8007AFF8->home.y, D_8007AFF8->home.z, D_8006A4FC->pos.x, D_8006A4FC->pos.y, D_8006A4FC->pos.z, 200.0f) != -1.0f || D_8007AFF8->fieldA0 <= 0) {
-            D_8007AFF8->field38 = 0;
-            if (D_8007AFF8->field90 == 0) {
+        if (func_802701A4(gActor->home.x, gActor->home.y, gActor->home.z, gBody->pos.x, gBody->pos.y, gBody->pos.z, 200.0f) != -1.0f || gActor->fieldA0 <= 0) {
+            gActor->field38 = 0;
+            if (gActor->field90 == 0) {
                 func_80290320();
             } else {
                 func_8029045C();
             }
         }
-        if (D_8007AFF8->field38 == 1) {
+        if (gActor->field38 == 1) {
             func_80290098(25.0f);
         } else {
             func_80290098(17.0f);
         }
-        D_8007AFF8->field9A = 0;
+        gActor->field9A = 0;
         break;
     }
 }

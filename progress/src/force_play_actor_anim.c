@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80109A1C(s32);                         /* extern */
 M2C_UNK func_8023DF7C(s32, void *, s32, M2C_UNK, s32, s32); /* extern */
-extern s32 D_8006A4FC;
-extern void *D_8007AFF8;
+extern s32 gBody;
+extern void *gActor;
 
-s32 func_8027206C(s32 arg0, s32 arg1) {
+s32 force_play_actor_anim(s32 arg0, s32 arg1) {
     void **__base_D_8007AFF8;
     s32 temp_a0;
     u8 temp_v1_2;
     void *temp_v1;
 
-    __base_D_8007AFF8 = &D_8007AFF8;
-    func_8023DF7C(D_8006A4FC, M2C_FIELD((*__base_D_8007AFF8), void **, 0x10C), arg0, 0xA, arg1, 2);
+    __base_D_8007AFF8 = &gActor;
+    func_8023DF7C(gBody, M2C_FIELD((*__base_D_8007AFF8), void **, 0x10C), arg0, 0xA, arg1, 2);
     temp_v1 = M2C_FIELD((*__base_D_8007AFF8), void **, 0x10C);
     M2C_FIELD(temp_v1, u16 *, 0x1C) = (u16) (M2C_FIELD(temp_v1, u16 *, 0x1C) & 0xFFFD);
     temp_v1_2 = M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x40);

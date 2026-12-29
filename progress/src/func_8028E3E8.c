@@ -10,7 +10,7 @@ void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_8023B094(void *);
 void func_80276EC0(f32, f32, f32, s32);
 extern s32 D_80052774;
-extern Obj_8028E3E8 *D_8006A4FC;
+extern Obj_8028E3E8 *gBody;
 
 void func_8028E3E8(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 vx, vy, vz;
@@ -20,11 +20,11 @@ void func_8028E3E8(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 i;
     f32 temp;
 
-    vx = D_8006A4FC->vx;
-    vy = D_8006A4FC->vy;
-    vz = D_8006A4FC->vz;
-    func_8023B094(D_8006A4FC);
-    func_8023A0DC(arg0, arg1, arg2, &accel, D_8006A4FC->mtx);
+    vx = gBody->vx;
+    vy = gBody->vy;
+    vz = gBody->vz;
+    func_8023B094(gBody);
+    func_8023A0DC(arg0, arg1, arg2, &accel, gBody->mtx);
     sumZ = sumX = sumY = 0.0f;
     frames = D_80052774;
     for (i = 0.0f; i < frames; i += 1.0f) {
@@ -38,9 +38,9 @@ void func_8028E3E8(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
         sumY += vy;
         sumZ += vz;
     }
-    D_8006A4FC->vx = vx;
-    D_8006A4FC->vy = vy;
-    D_8006A4FC->vz = vz;
+    gBody->vx = vx;
+    gBody->vy = vy;
+    gBody->vz = vz;
     func_80276EC0(sumX, sumY, sumZ, 0x60);
 }
 

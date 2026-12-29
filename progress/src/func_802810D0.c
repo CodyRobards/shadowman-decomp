@@ -23,12 +23,12 @@ typedef struct
   u8 pad0[0x1C];
   f32 y;
 } O_810D0;
-extern P_810D0 *D_8007AFF8;
+extern P_810D0 *gActor;
 extern u16 D_80052776;
-extern O_810D0 *D_8006A4FC;
+extern O_810D0 *gBody;
 extern T_810D0 gWeaponInfo[];
 f32 func_80271DE0(f32, f32, f32);
-void func_80270090(s32);
+void set_actor_state(s32);
 void func_80280FB4(s32);
 inline static float inline_fn(float arg0)
 {
@@ -47,10 +47,10 @@ void func_802810D0(void)
   f32 dist;
   f32 temp;
   f32 temp2;
-  D_8007AFF8->timer -= D_80052776;
-  if (((s16) D_8007AFF8->timer) <= 0)
+  gActor->timer -= D_80052776;
+  if (((s16) gActor->timer) <= 0)
   {
-    P_810D0 *q = D_8007AFF8;
+    P_810D0 *q = gActor;
     range = *((f32 *) 0x214ADC);
     offset_1 = *((f32 *) 0x214AE0);
     temp = gWeaponInfo[q->type].height + offset_1;
@@ -60,7 +60,7 @@ void func_802810D0(void)
     {
       a = *((f32 *) 0x214AE4);
     }
-    offset_2 = inline_fn(gWeaponInfo[D_8007AFF8->type].height + offset_1);
+    offset_2 = inline_fn(gWeaponInfo[gActor->type].height + offset_1);
     limit = *((f32 *) 0x214AE8);
     b = func_80271DE0(limit, offset_2, range);
     do { if (b == 0.0f)
@@ -75,24 +75,24 @@ void func_802810D0(void)
       {
         if (a < b)
         {
-          if (D_8007AFF8->vel != (*((f32 *) 0x214AEC)))
+          if (gActor->vel != (*((f32 *) 0x214AEC)))
           {
-            D_8007AFF8->unk92--;
+            gActor->unk92--;
           }
-          D_8007AFF8->vel = *((f32 *) 0x214AF0);
+          gActor->vel = *((f32 *) 0x214AF0);
         }
         else
         {
-          if (D_8007AFF8->vel != (*((f32 *) 0x214AF4)))
+          if (gActor->vel != (*((f32 *) 0x214AF4)))
           {
-            D_8007AFF8->unk92--;
+            gActor->unk92--;
           }
-          D_8007AFF8->vel = *((f32 *) 0x214AF8);
+          gActor->vel = *((f32 *) 0x214AF8);
         }
       }
       if (dist < (*((f32 *) 0x214AFC)))
       {
-        P_810D0 *p = D_8007AFF8;
+        P_810D0 *p = gActor;
         f32 x = p->target[0];
         f32 y = p->target[1];
         f32 z = p->target[2];
@@ -103,8 +103,8 @@ void func_802810D0(void)
       }
       else
       {
-        D_8006A4FC->y += D_8007AFF8->vel;
-        func_80270090(2);
+        gBody->y += gActor->vel;
+        set_actor_state(2);
       }
     }
   }

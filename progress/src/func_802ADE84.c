@@ -2,7 +2,7 @@ f32 randomScaled(f32);
 s32 func_8025D960(f32 *);
 s32 func_8029B14C(void *, f32 *, f32, f32, s32);
 s32 func_8029FB2C(void *, f32, f32, s32, s32, s32);
-s32 func_802A6808(void *);
+s32 update_effect(void *);
 s32 func_802AE7D0(void *);
 extern struct 
 {
@@ -101,7 +101,7 @@ void func_802ADE84(void *arg0)
   if (temp_v1 == 0)
   {
     f32 rate;
-    func_802A6808(arg0);
+    update_effect(arg0);
     rate = *((f32 *) 0x2166C8);
     ((Rec_func_802ADE84_arg0 *) arg0)->velocity.y -= ((Rec_func_802ADE84___base_D_8007DB78 *) __base_D_8007DB78)->m14 * rate;
     if (((Rec_func_802ADE84_arg0 *) arg0)->m30 <= (*((f32 *) 0x2166CC)))
@@ -139,7 +139,7 @@ void func_802ADE84(void *arg0)
         ((Rec_func_802ADE84_arg0 *) arg0)->velocity.y -= ((Rec_func_802ADE84___base_D_8007DB78 *) __base_D_8007DB78)->m14 * rate;
       }
     }
-    func_802A6808(arg0);
+    update_effect(arg0);
   }
   if (!(((Rec_func_802ADE84_arg0 *) arg0)->m51 != 2))
   {

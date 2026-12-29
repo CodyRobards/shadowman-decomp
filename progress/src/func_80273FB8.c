@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80270090(M2C_UNK);                     /* extern */
-extern void *D_8007AFF8;
+M2C_UNK set_actor_state(M2C_UNK);                     /* extern */
+extern void *gActor;
 
 void func_80273FB8(void) {
-    M2C_FIELD(D_8007AFF8, s8 *, 0x51) = 3;
-    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) & ~1);
-    func_80270090(3);
+    M2C_FIELD(gActor, s8 *, 0x51) = 3;
+    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) & ~1);
+    set_actor_state(3);
 }
 

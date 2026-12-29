@@ -76,7 +76,7 @@ void func_80270E5C(void);
 void func_8023B094();
 s32 func_8010B5CC(s32, s32);
 void func_8010D13C();
-void func_80270090();
+void set_actor_state();
 s32 func_8010C8C8(void *, f32);
 void func_8010B5DC(void);
 void func_80272260();
@@ -91,10 +91,10 @@ s32 func_8026F8FC();
 void func_802745C4();
 void func_8023E724();
 void func_8025BA08();
-s32 func_80272100();
+s32 set_state_if_anim_done();
 s32 randomNext();
 void func_80108AAC();
-void func_80271F88();
+void play_actor_anim();
 void func_80274204();
 void func_8010D9EC();
 void func_80274A90();
@@ -105,14 +105,14 @@ void func_8010CDA8();
 
 extern s32 D_800458F0;
 extern void *D_8005E9F0;
-extern void *D_8006A4FC;
+extern void *gBody;
 extern u16 D_800273F2;
 extern u16 D_800273F6;
 extern u8 D_8004EC80[];
 extern s16 D_8004EC28;
 extern void *D_8004EC88[];
 extern u8 D_80031460[];
-extern Actor *D_8007AFF8;
+extern Actor *gActor;
 extern ActorObj *D_8007B0C0;
 extern Row209890 D_209890[];
 extern s32 D_80074BB0;
@@ -150,21 +150,21 @@ void func_80278130(void)
     setMem(origin, 0, 0xC);
     sp88 = 0;
     if (D_800458F0 == 1) {
-        actor_1 = D_8007AFF8;
+        actor_1 = gActor;
         actor_1->flags &= ~0x10;
         func_80276050();
-        func_802D2180(D_8006A4FC);
+        func_802D2180(gBody);
         return;
     }
     if (*(u8 *)(*(u8 **)((u8 *)D_8005E9F0 + 0x14) + 0x3E) == 2) {
         if (func_8026E2F4(0x6F) != 0) {
             func_80270E5C();
         }
-        *(s16 *)(*(u8 **)((u8 *)D_8006A4FC + 0x64) + 0x0C) = 0;
-        *(s16 *)(*(u8 **)((u8 *)D_8006A4FC + 0x64) + 0x0E) = 0;
-        *(s16 *)(*(u8 **)((u8 *)D_8006A4FC + 0x64) + 0x10) = 0;
-        func_8023B094(D_8006A4FC);
-        temp_v0 = (void *)func_8010B5CC(D_8007AFF8->field94, D_8007AFF8->field92);
+        *(s16 *)(*(u8 **)((u8 *)gBody + 0x64) + 0x0C) = 0;
+        *(s16 *)(*(u8 **)((u8 *)gBody + 0x64) + 0x0E) = 0;
+        *(s16 *)(*(u8 **)((u8 *)gBody + 0x64) + 0x10) = 0;
+        func_8023B094(gBody);
+        temp_v0 = (void *)func_8010B5CC(gActor->field94, gActor->field92);
         ((ActorObj *)temp_v0)->field40 = D_800273F2;
         ((ActorObj *)temp_v0)->field48 = D_800273F6;
         *(f32 *)((u8 *)temp_v0 + 0x20) = *(f32 *)0x214310;
@@ -175,14 +175,14 @@ void func_80278130(void)
             }
             D_8004EC80[4] = 1;
             func_8010D13C(temp_v0, (u8 *)temp_v0 + 0x74, D_80031460);
-            D_8007AFF8->flags &= ~0x10;
-            D_8007AFF8->flags &= 0xFFFBFFFF;
-            func_80270090(2);
-            D_8007B0C0->field28 = func_8010C8C8((u8 *)D_8006A4FC + 0x24, 2000.0f);
+            gActor->flags &= ~0x10;
+            gActor->flags &= 0xFFFBFFFF;
+            set_actor_state(2);
+            D_8007B0C0->field28 = func_8010C8C8((u8 *)gBody + 0x24, 2000.0f);
         }
-        D_8007AFF8->flags &= ~0x10;
+        gActor->flags &= ~0x10;
         func_8010B5DC();
-        temp_a1 = D_8007AFF8->mode;
+        temp_a1 = gActor->mode;
         if ((((u32)(temp_a1 - 0xD) >= 2) || D_209890[D_80074BB0].field8 == 1) && (temp_a1 != 0x14)) {
             func_80270E5C();
         }
@@ -190,12 +190,12 @@ void func_80278130(void)
             return;
         }
         func_80272260();
-        if (D_8007AFF8->mode != 1) {
+        if (gActor->mode != 1) {
             func_8010C0E8(D_8007B0C0);
             func_8010BF6C(D_8007B0C0);
         }
         func_8010B800(D_8007B0C0);
-        temp_a1 = D_8007AFF8->mode;
+        temp_a1 = gActor->mode;
         if (temp_a1 == 0 || temp_a1 == 0xE) {
             goto dispatch;
         }
@@ -203,10 +203,10 @@ void func_80278130(void)
             goto dispatch;
         }
         temp_v0_2 = func_8010BABC(4);
-        if ((temp_v0_2 & 0xFFFF) != 0xFFFF && D_8007AFF8->mode != 0x14) {
+        if ((temp_v0_2 & 0xFFFF) != 0xFFFF && gActor->mode != 0x14) {
             D_8007B0C0->field2C = temp_v0_2;
             D_8007B0C0->field140 = 0;
-            func_80270090(0x14);
+            set_actor_state(0x14);
         }
         if (D_8007B0C0->field138 != 0) {
             temp_a1_2 = D_8007B0C0->field104;
@@ -225,14 +225,14 @@ void func_80278130(void)
                 D_8007B0C0->field128 = 1;
             }
         }
-        if (D_8004EC88[0] == D_8006A4FC || D_8004EC88[1] == D_8006A4FC) {
+        if (D_8004EC88[0] == gBody || D_8004EC88[1] == gBody) {
             if (D_8007B0C0->field104 != (void *)((u8 *)D_8007B0C0 + 0x74)) {
                 temp_v1_3 = D_8007B0C0->field13E + D_80052776;
                 D_8007B0C0->field13E = temp_v1_3;
                 if ((temp_v1_3 & 0xFFFF) >= 0x29) {
                     var_a1 = &D_80031730;
                     sp88 = 0;
-                    if (D_80031730.y * D_80031730.y < D_8007AFF8->field80) {
+                    if (D_80031730.y * D_80031730.y < gActor->field80) {
                         func_8010D6D8(sp38, var_a1, &sp88);
                     } else {
                         func_8010D6D8(sp38, D_80031544, &sp88);
@@ -254,7 +254,7 @@ void func_80278130(void)
         }
 
 dispatch:
-        temp_v1 = D_8007AFF8->mode;
+        temp_v1 = gActor->mode;
         if (temp_v1 < 0x15) {
             void **jtbl = jtbl_214318;
             goto *jtbl[temp_v1];
@@ -264,8 +264,8 @@ case0_lbl:
                 return;
             }
             if (D_8007B0C0->field5C == 0) {
-                func_8023E724(D_8007AFF8->field10C, D_8007B0C0->field65, origin, transformed);
-                func_8025BA08(transformed, (u8 *)D_8006A4FC + 0x18, 0x14, 0, 0, D_203D80);
+                func_8023E724(gActor->field10C, D_8007B0C0->field65, origin, transformed);
+                func_8025BA08(transformed, (u8 *)gBody + 0x18, 0x14, 0, 0, D_203D80);
                 D_8007B0C0->field5C = 1;
             }
             return;
@@ -274,7 +274,7 @@ case1_lbl:
                 void *animation;
                 s16 animationId;
 
-                actor_2 = D_8007AFF8;
+                actor_2 = gActor;
                 animation = actor_2->field10C;
                 animationId = *(s16 *)((u8 *)animation + 4);
                 if (animationId == 0xB) {
@@ -288,32 +288,32 @@ case1_lbl:
                     if ((s16)actor_2->fieldA0 < 0x79) {
                         goto dispatch_end;
                     }
-                    func_80271F88(0x10, 10);
+                    play_actor_anim(0x10, 10);
                 } else if (animationId == 0x10) {
                     s32 row8;
-                    if ((func_80272100(0xD) & 0xFF) == 0) {
+                    if ((set_state_if_anim_done(0xD) & 0xFF) == 0) {
                         goto dispatch_end;
                     }
                     row8 = D_209890[D_80074BB0].field8;
-                    D_8007AFF8->fieldA0 = 0;
+                    gActor->fieldA0 = 0;
                     if (row8 != 0) {
                         goto dispatch_end;
                     }
                     func_80108AAC((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
                 } else {
-                    func_80271F88(0xB, 10);
+                    play_actor_anim(0xB, 10);
                 }
             }
             goto dispatch_end;
 case2_lbl:
-            func_80271F88(0xD, 75);
+            play_actor_anim(0xD, 75);
             func_80274204(2);
             goto dispatch_end;
 case3_lbl:
-            func_80271F88(0xC, 100);
+            play_actor_anim(0xC, 100);
             return;
 case4_lbl:
-            D_8007AFF8->flags &= ~0x8000;
+            gActor->flags &= ~0x8000;
             func_8010D9EC(D_8007B0C0->field104, D_8007B0C0);
             goto dispatch_end;
 case5_lbl:
@@ -341,21 +341,21 @@ case6_lbl:
                 if (D_8007B0C0->field01 == 0) {
                     func_8010BD70(D_8007B0C0, 8);
                 } else {
-                    func_80270090(2);
+                    set_actor_state(2);
                 }
                 break;
             }
-            func_80270090(2);
+            set_actor_state(2);
             goto dispatch_end;
 default_lbl:
-            func_80270090(2);
+            set_actor_state(2);
             goto dispatch_end;
         } else {
-            func_80270090(2);
+            set_actor_state(2);
         }
 dispatch_end:
         func_8010E7D8(D_8007B0C0, D_8003188C);
-        func_8010CDA8(D_8007AFF8, D_8007B0C0);
+        func_8010CDA8(gActor, D_8007B0C0);
         D_8004EC88[0] = 0;
         D_8004EC88[1] = 0;
     }

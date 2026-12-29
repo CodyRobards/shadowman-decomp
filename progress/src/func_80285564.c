@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802776D8(s32);                         /* extern */
-extern void *D_8007AFF8;
+extern void *gActor;
 
 void func_80285564(s32 arg0) {
-    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x40);
+    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x40);
     func_802776D8(arg0 & 0xFF);
 }
 

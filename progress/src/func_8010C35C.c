@@ -9,7 +9,7 @@ void func_8010B470(f32);
 s32 func_8010C170(void *, s32);
 s16 func_8010C8C8(Vec3 *, f32);
 extern Node *D_80036944;
-extern Actor *D_8006A4FC;
+extern Actor *gBody;
 extern Vec3 D_8007558C;
 extern s16 D_8007B0A2;
 
@@ -33,9 +33,9 @@ s32 func_8010C35C(Walker *r) {
         return 1;
     }
     node = (Node *)(r->next * sizeof(Node) + (s32)D_80036944);
-    dx = node->pos.x - D_8006A4FC->pos.x;
-    dy = node->pos.y - D_8006A4FC->pos.y;
-    dz = node->pos.z - D_8006A4FC->pos.z;
+    dx = node->pos.x - gBody->pos.x;
+    dy = node->pos.y - gBody->pos.y;
+    dz = node->pos.z - gBody->pos.z;
     if (dx * dx + dy * dy + dz * dz < 13225.0f) {
         if (r->next == r->goal) {
             return 1;
@@ -43,9 +43,9 @@ s32 func_8010C35C(Walker *r) {
         r->cur = r->next;
         func_8010C170(r, r->goal);
     }
-    d.x = r->dest.x - D_8006A4FC->pos.x;
+    d.x = r->dest.x - gBody->pos.x;
     d.y = 0.0f;
-    d.z = r->dest.z - D_8006A4FC->pos.z;
+    d.z = r->dest.z - gBody->pos.z;
     dot = d.x * d.x + d.z * d.z;
     if (dot != 0.0f) {
         dot = 1.0 / sqrt(dot);

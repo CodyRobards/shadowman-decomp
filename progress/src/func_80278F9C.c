@@ -1,7 +1,7 @@
 typedef struct { s32 x, y, z; } V3;
 s32 func_8010E8F0(V3 *, void *, float);
 s32 func_8023E724(s32, s32, s32 *, V3 *);
-extern u8 *D_8007AFF8;
+extern u8 *gActor;
 extern u8 *D_8007B0C0;
 
 void func_80278F9C(void) {
@@ -11,7 +11,7 @@ void func_80278F9C(void) {
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = 0;
-    func_8023E724(*(s32 *)(D_8007AFF8 + 0x10C), 0x17, sp10, &sp20);
+    func_8023E724(*(s32 *)(gActor + 0x10C), 0x17, sp10, &sp20);
     if (D_8007B0C0[0x66] == 0) {
         if (func_8010E8F0(&sp20, D_8007B0C0 + 0x15C, 15.000001f) & 0xFF) {
             D_8007B0C0[0x66] = 1;

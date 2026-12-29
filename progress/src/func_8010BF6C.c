@@ -2,15 +2,15 @@ typedef struct { s32 x; f32 y; s32 z; } Vec3I;
 typedef s32 M2C_UNK;
 M2C_UNK traceLineOfSight(Vec3I *, Vec3I *, M2C_UNK, M2C_UNK);
 extern u8 D_80052770[];
-extern void *D_8006A4FC;
+extern void *gBody;
 extern s32 D_8006A588;
 extern struct { u8 pad[0x24]; Vec3I vec; } gCamera;
-extern void *D_8007AFF8;
+extern void *gActor;
 void func_8010BF6C(u8 *arg0) {
     Vec3I a; Vec3I b; f32 t; f32 f; f32 lower; f32 cur; u8 v;
     a = gCamera.vec;
     a.y += *(f32 *)0x101f68;
-    *(Vec3I *)&b = *(Vec3I *)((u8 *)D_8006A4FC + 0x24);
+    *(Vec3I *)&b = *(Vec3I *)((u8 *)gBody + 0x24);
     b.y += *(f32 *)0x101f6c;
     traceLineOfSight(&a, &b, 0x41200000, 3);
     v = 2;
@@ -21,7 +21,7 @@ void func_8010BF6C(u8 *arg0) {
         }
     } else arg0[1] = v;
     lower = *(f32 *)0x101f70;
-    f = (*(f32 *)((u8 *)D_8006A4FC + 0x1c) - *(f32 *)((u8 *)D_8007AFF8 + 0x84)) + lower;
+    f = (*(f32 *)((u8 *)gBody + 0x1c) - *(f32 *)((u8 *)gActor + 0x84)) + lower;
     *(f32 *)(arg0 + 0x1c) = f;
     if (f < 0.0f) *(f32 *)(arg0 + 0x1c) = f + *(f32 *)0x101f74;
     cur = *(f32 *)(arg0 + 0x1c);

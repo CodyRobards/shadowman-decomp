@@ -1,8 +1,8 @@
-s32 func_80270090(s32);
+s32 set_actor_state(s32);
 f32 func_80272260(void);
 s32 func_802722BC();
 extern s32 D_80075518;
-extern void *D_8007AFF8;
+extern void *gActor;
 extern volatile unsigned char jtbl_213E60;
 s32 func_8026EE9C(s32 arg0)
 {
@@ -22,15 +22,15 @@ s32 func_8026EE9C(s32 arg0)
   {
     var_a2 = *((u16 *) (((char *) (((*((s16 *) (((char *) (&D_80075518)) + 2))) * 0x38) + (*((s32 *) (((char *) (&D_80075518)) + 0x30))))) + 4));
   }
-  p8007AFF8 = D_8007AFF8;
+  p8007AFF8 = gActor;
   temp_a0 = (u8) (*((s8 *) (((char *) p8007AFF8) + 0x52)));
-  if ((*((s8 *) (((char *) D_8007AFF8) + 0x52))) != 0)
+  if ((*((s8 *) (((char *) gActor) + 0x52))) != 0)
   {
-    p8007AFF8 = D_8007AFF8;
+    p8007AFF8 = gActor;
     *((s8 *) (((char *) p8007AFF8) + 0x52)) = (s8) (temp_a0 - 1);
     return 0;
   }
-  p8007AFF8 = D_8007AFF8;
+  p8007AFF8 = gActor;
   temp_v1 = *((u8 *) (((char *) p8007AFF8) + 0x3B));
   if (temp_v1 < 0x12U)
   {
@@ -44,9 +44,9 @@ s32 func_8026EE9C(s32 arg0)
   if (((*((f32 *) 0x213EA8)) < temp_fv0) && (temp_fv0 < (*((f32 *) 0x213EAC))))
   {
     func_802722BC();
-    p8007AFF8 = D_8007AFF8;
+    p8007AFF8 = gActor;
     *((s8 *) (((char *) p8007AFF8) + 0x52)) = 0x19;
-    func_80270090(arg0 & 0xFF);
+    set_actor_state(arg0 & 0xFF);
     return 1;
   }
   return 0;

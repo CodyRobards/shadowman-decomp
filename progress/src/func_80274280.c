@@ -7,8 +7,8 @@ void func_802403D4(Vec3 *, Vec3 *, f32);
 extern TypeInfo gWeaponInfo[];
 extern s32 D_800311F0;
 extern s32 D_8006A588;
-extern Cam *D_8006A4FC;
-extern Obj *D_8007AFF8;
+extern Cam *gBody;
+extern Obj *gActor;
 
 void func_80274280(void)
 {
@@ -17,19 +17,19 @@ void func_80274280(void)
   f32 r_1;
   f32 r_2;
   f32 zero;
-  s32 flags = D_8007AFF8->flags;
+  s32 flags = gActor->flags;
 
   if (!(flags & 0x100000)) {
     if (flags & 0x04000000)
       goto clear;
     r_1 = 0.0f;
-    func_8023A0DC(r_1, r_1, r_1, &a, D_8006A4FC->mtx);
-    a.x += D_8006A4FC->pos.x;
-    a.z += D_8006A4FC->pos.z;
-    a.y = (a.y) + ((D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->type].height));
+    func_8023A0DC(r_1, r_1, r_1, &a, gBody->mtx);
+    a.x += gBody->pos.x;
+    a.z += gBody->pos.z;
+    a.y = (a.y) + ((gBody->pos.y + gWeaponInfo[gActor->type].height));
     zero = r_1;
-    r_2 = gWeaponInfo[D_8007AFF8->type].size;
-    func_8023A0DC(zero, zero, r_2, &b, D_8006A4FC->mtx);
+    r_2 = gWeaponInfo[gActor->type].size;
+    func_8023A0DC(zero, zero, r_2, &b, gBody->mtx);
     D_800311F0 = 1;
     b.x += a.x;
     b.y += a.y;
@@ -37,12 +37,12 @@ void func_80274280(void)
     func_802403D4(&a, &b, r_2);
     D_800311F0 = 0;
     if (D_8006A588 == 1)
-      D_8007AFF8->flags |= 0x04000000;
+      gActor->flags |= 0x04000000;
   }
-  if (!(D_8007AFF8->flags & 0x04000000))
+  if (!(gActor->flags & 0x04000000))
     return;
 clear:
-  if (D_8007AFF8->flags & 0x100)
-    D_8007AFF8->flags &= ~0x100;
+  if (gActor->flags & 0x100)
+    gActor->flags &= ~0x100;
 }
 

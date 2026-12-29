@@ -7,8 +7,8 @@ typedef struct { s32 unk0; s32 unk4; } T8010CDA8;
 void func_8010CACC(s32, A8010CDA8 *, f32 *);
 void func_8023A0DC(f32, f32, s32, f32 *, u8 *);
 extern T8010CDA8 D_80052770;
-extern C8010CDA8 *D_8006A4FC;
-extern G8010CDA8 *D_8007AFF8;
+extern C8010CDA8 *gBody;
+extern G8010CDA8 *gActor;
 
 void func_8010CDA8(s32 arg0, A8010CDA8 *arg1) {
     f32 sp18[3];
@@ -17,18 +17,18 @@ void func_8010CDA8(s32 arg0, A8010CDA8 *arg1) {
     O8010CDA8 *obj;
     E8010CDA8 *e;
 
-    obj = D_8007AFF8->unk10C;
+    obj = gActor->unk10C;
     e = (E8010CDA8 *)(obj->unk4 * sizeof(E8010CDA8) + (u32)obj->unk30);
     scale = e->unk24;
-    func_8023A0DC(e->unkC, e->unk10, e->unk14, sp18, D_8006A4FC->unk34);
+    func_8023A0DC(e->unkC, e->unk10, e->unk14, sp18, gBody->unk34);
     t = D_80052770.unk4;
-    D_8006A4FC->pos[0] += sp18[0] * t;
-    D_8006A4FC->pos[1] += sp18[1] * t;
-    D_8006A4FC->pos[2] += sp18[2] * t;
-    D_8006A4FC->pos[0] *= arg1->unk20;
-    D_8006A4FC->pos[2] *= arg1->unk20;
-    if (D_8007AFF8->unk10C->unk1C & 0x20) {
-        D_8006A4FC->pos[1] *= scale;
+    gBody->pos[0] += sp18[0] * t;
+    gBody->pos[1] += sp18[1] * t;
+    gBody->pos[2] += sp18[2] * t;
+    gBody->pos[0] *= arg1->unk20;
+    gBody->pos[2] *= arg1->unk20;
+    if (gActor->unk10C->unk1C & 0x20) {
+        gBody->pos[1] *= scale;
     }
-    func_8010CACC(arg0, arg1, D_8006A4FC->pos);
+    func_8010CACC(arg0, arg1, gBody->pos);
 }

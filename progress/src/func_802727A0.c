@@ -1,5 +1,5 @@
 extern u16 func_80273800(void);
-extern void *D_8007AFF8;
+extern void *gActor;
 
 void func_802727A0(void) {
     u32 value;
@@ -13,5 +13,5 @@ void func_802727A0(void) {
     case 8: value = 0x14; break;
     case 9: value = 0x0A; break;
     }
-    *((u8 *)D_8007AFF8 + 0x14) = value;
+    *((u8 *)gActor + 0x14) = value;
 }

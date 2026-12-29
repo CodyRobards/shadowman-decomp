@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8026F6BC(u8);                          /* extern */
 M2C_UNK func_8027003C();                            /* extern */
 M2C_UNK func_8027006C();                            /* extern */
-M2C_UNK func_8027206C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK force_play_actor_anim(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8027DA08();                            /* extern */
 extern s32 D_80074BB0;
-extern void *D_8007AFF8;
+extern void *gActor;
 extern s8 D_8007B100;
 
 void func_8027DA98(void) {
@@ -30,10 +30,10 @@ void func_8027DA98(void) {
     if (D_80074BB0 != 0) {
         (*__base_D_8007B100) = 1;
     }
-    __base_D_8007AFF8 = &D_8007AFF8;
+    __base_D_8007AFF8 = &gActor;
     M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) | 0x20080);
     M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) & ~0x40);
-    func_8027206C(0x12, 0);
+    force_play_actor_anim(0x12, 0);
     func_8027DA08();
     if (M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x38) == 0xB) {
         M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) | 0x1000);

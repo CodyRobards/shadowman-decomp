@@ -58,8 +58,8 @@ extern Vec3 D_2142E8;
 extern Vec3 D_2142F4;
 extern s32 D_8002D4B4;
 extern s32 D_800312D0;
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+extern void *gBody;
+extern void *gActor;
 extern Base *D_8007B0B0;
 extern Dst *D_8007B0B4;
 
@@ -95,8 +95,8 @@ void func_80277BF0(Arg0 *arg0) {
         D_8007B0B4->f0 = child->f24;
         D_8007B0B4->f18 = child->f18;
         func_8023B094(D_8007B0B4);
-        D_8006A4FC = D_8007B0B4;
-        D_8007AFF8 = D_8007B0B0;
+        gBody = D_8007B0B4;
+        gActor = D_8007B0B0;
         func_80273BCC();
         d = D_8007B0B4;
         d->f64->fC = 0;
@@ -123,9 +123,9 @@ void func_80277BF0(Arg0 *arg0) {
         func_8023B094(D_8007B0B4);
         d = D_8007B0B4;
         d->f64->fC = 0;
-        D_8006A4FC = d;
+        gBody = d;
         d->f64->fE = 0;
-        D_8007AFF8 = D_8007B0B0;
+        gActor = D_8007B0B0;
         d->f64->f10 = 0;
         func_8023B094(d);
         D_8007B0B0->fA6 = 0x8C;

@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSound();
-extern s32 D_8006A4FC;
-extern void *D_8007AFF8;
+extern s32 gBody;
+extern void *gActor;
 
 void func_80275B84(s32 arg0, f32 arg1) {
     s16 temp_a0;
@@ -22,17 +22,17 @@ void func_80275B84(s32 arg0, f32 arg1) {
     void *temp_v0;
     void *temp_v0_2;
 
-    if (!(M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x10000000) && (arg1 == 0.0f)) {
-        temp_v1 = M2C_FIELD(D_8007AFF8, s32 *, 0x48);
+    if (!(M2C_FIELD(gActor, s32 *, 0x44) & 0x10000000) && (arg1 == 0.0f)) {
+        temp_v1 = M2C_FIELD(gActor, s32 *, 0x48);
         if (!(temp_v1 & 0x400)) {
-            M2C_FIELD(D_8007AFF8, s32 *, 0x48) = (s32) (temp_v1 | 0x400);
-            temp_v0 = *(s32 *)(((arg0 & 0xFFFF) * 0x38) + M2C_FIELD(M2C_FIELD(D_8007AFF8, void **, 0x10C), s32 *, 0x30));
+            M2C_FIELD(gActor, s32 *, 0x48) = (s32) (temp_v1 | 0x400);
+            temp_v0 = *(s32 *)(((arg0 & 0xFFFF) * 0x38) + M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s32 *, 0x30));
             if (temp_v0 != NULL) {
                 temp_v0_2 = M2C_FIELD(temp_v0, void **, 4);
                 if (temp_v0_2 != NULL) {
                     temp_a0 = M2C_FIELD(temp_v0_2, s16 *, 2);
                     if (temp_a0 != -1) {
-                        playSound(temp_a0, D_8006A4FC + 0x24, 0);
+                        playSound(temp_a0, gBody + 0x24, 0);
                     }
                 }
             }

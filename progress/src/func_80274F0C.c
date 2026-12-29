@@ -35,39 +35,39 @@ extern void func_802776D8();
 extern void func_802753F0(void);
 extern void func_8026FCC4(Vec80274F0C, Vec80274F0C, f32);
 extern Weapon80274F0C gWeaponInfo[];
-extern Camera80274F0C *D_8006A4FC;
+extern Camera80274F0C *gBody;
 extern Vec80274F0C gCamera[];
 extern Vec80274F0C D_8007AFC0;
 extern Vec80274F0C D_8007AFD0;
-extern Actor80274F0C *D_8007AFF8;
+extern Actor80274F0C *gActor;
 extern f32 D_8007B0A4;
 
 s32 func_80274F0C(s32 arg0, f32 arg1) {
     f32 y;
 
-    if (D_8007AFF8->unk20 == -1 && D_8007AFF8->unk4F < 2) {
+    if (gActor->unk20 == -1 && gActor->unk4F < 2) {
         if (arg1 == 0.0f) {
-            D_8007AFF8->unk4F = 0;
-            D_8007AFF8->unk70.x = gCamera[3].x;
-            D_8007AFF8->unk70.y = gCamera[3].y;
-            D_8007AFF8->unk70.z = gCamera[3].z;
-            D_8007AFF8->unk44 |= 0x40;
-            D_8007AFF8->unk3C = 2;
+            gActor->unk4F = 0;
+            gActor->unk70.x = gCamera[3].x;
+            gActor->unk70.y = gCamera[3].y;
+            gActor->unk70.z = gCamera[3].z;
+            gActor->unk44 |= 0x40;
+            gActor->unk3C = 2;
             func_802776D8(arg0 & 0xFF);
             func_802753F0();
             return 1;
         }
-        D_8007B0A4 = D_8007AFF8->unk6C;
-        if (D_8007AFF8->unk6C != *(f32 *)0x214240) {
-            D_8007AFF8->unk6C = *(f32 *)0x214240;
-            D_8007AFF8->unk44 &= ~0x400;
+        D_8007B0A4 = gActor->unk6C;
+        if (gActor->unk6C != *(f32 *)0x214240) {
+            gActor->unk6C = *(f32 *)0x214240;
+            gActor->unk44 &= ~0x400;
         }
         D_8007AFD0.x = gCamera[3].x;
         D_8007AFD0.y = gCamera[3].y + *(f32 *)0x214244;
         D_8007AFD0.z = gCamera[3].z;
-        D_8007AFC0.x = D_8006A4FC->pos.x;
-        D_8007AFC0.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->unk40].unk30 + *(f32 *)0x214248;
-        D_8007AFC0.z = D_8006A4FC->pos.z;
+        D_8007AFC0.x = gBody->pos.x;
+        D_8007AFC0.y = gBody->pos.y + gWeaponInfo[gActor->unk40].unk30 + *(f32 *)0x214248;
+        D_8007AFC0.z = gBody->pos.z;
         func_8026FCC4(D_8007AFC0, D_8007AFD0, *(f32 *)0x21424C);
     }
     return 0;

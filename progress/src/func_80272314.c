@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80270090(s32);                         /* extern */
+M2C_UNK set_actor_state(s32);                         /* extern */
 s32 func_802721D8(s16);                             /* extern */
 
 void func_80272314(s16 arg0, s32 arg1) {
     if ((func_802721D8(arg0) << 0x10) == 0) {
-        func_80270090(arg1 & 0xFF);
+        set_actor_state(arg1 & 0xFF);
     }
 }
 

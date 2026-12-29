@@ -13,8 +13,8 @@ typedef struct {
     f32 mtx[3][3];
 } Cam802842C8;
 
-extern Obj802842C8 *D_8007AFF8;
-extern Cam802842C8 *D_8006A4FC;
+extern Obj802842C8 *gActor;
+extern Cam802842C8 *gBody;
 extern s32 D_80033A00;
 extern f32 D_80033A04[3];
 extern u8 D_80033A10[];
@@ -38,12 +38,12 @@ static inline void mtxMul802842C8(f32 *v, f32 m[3][3], Vec802842C8 *out) {
 
 void func_802842C8(s32 arg0) {
     f64 d;
-    if ((s16)--D_8007AFF8->unk9E <= 0) {
-        D_8007AFF8->unk9E = 2;
-        D_8007AFF8->unk94 = (D_8007AFF8->unk94 + 1) & 3;
+    if ((s16)--gActor->unk9E <= 0) {
+        gActor->unk9E = 2;
+        gActor->unk94 = (gActor->unk94 + 1) & 3;
     }
     func_8023E724(D_8007AF84, D_80033A00, D_80033A1C, D_8007B1C0);
-    mtxMul802842C8(D_80033A04, D_8006A4FC->mtx, D_8007B1B0);
-    func_802A1CA4(D_8007B1C0, D_8007B1B0, D_80033A10, 0x1B, D_8007AFF8->unk94, D_8007AFF8->unkB4, ({ d = arg0; if (arg0 < 0) { d += *(f64 *)0x214D98; } (f32)d; }), D_8007AFF8->unkB0, 0);
+    mtxMul802842C8(D_80033A04, gBody->mtx, D_8007B1B0);
+    func_802A1CA4(D_8007B1C0, D_8007B1B0, D_80033A10, 0x1B, gActor->unk94, gActor->unkB4, ({ d = arg0; if (arg0 < 0) { d += *(f64 *)0x214D98; } (f32)d; }), gActor->unkB0, 0);
 }
 

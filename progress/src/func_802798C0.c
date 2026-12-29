@@ -16,10 +16,10 @@ M2C_UNK func_8023E724(s32, s32, s32 *, M2C_UNK *);
 f32 func_802759C4(f32);
 M2C_UNK func_802A5EC4(M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK, s32, s32);
 extern M2C_UNK D_2178AC;
-extern void *D_8006A4FC;
+extern void *gBody;
 extern M2C_UNK gCamera;
 extern s32 D_8007AF84;
-extern void *D_8007AFF8;
+extern void *gActor;
 void func_802798C0(s32 arg0) {
     char sp18[0x10];
     s32 sp28[3];
@@ -34,19 +34,19 @@ void func_802798C0(s32 arg0) {
     sp28[2] = 0;
     func_8023E724(D_8007AF84, arg0, sp28, sp18);
     temp_fa0 = *(f32 *)0x2143E0;
-    func_8023A0DC(temp_fa0, temp_fa0, 6.0f, sp28, D_8006A4FC + 0x34);
+    func_8023A0DC(temp_fa0, temp_fa0, 6.0f, sp28, gBody + 0x34);
     divisor = 60;
     temp_fs0 = (f32)((s32)(randomNext() % divisor) + 1);
     arg0 = (s32)(randomNext() % divisor);
     temp_fv1 = *(f32 *)0x2143E4;
     temp_fs0_2 = temp_fs0 - temp_fv1;
     hero = (f32 *)&gCamera;
-    sp38[0] = (hero[9] - M2C_FIELD(D_8006A4FC, f32 *, 0x24)) + temp_fs0_2;
+    sp38[0] = (hero[9] - M2C_FIELD(gBody, f32 *, 0x24)) + temp_fs0_2;
     temp = (f32)(arg0 + 1) - temp_fv1;
-    temp_fa0_2 = ((hero[10] - M2C_FIELD(D_8006A4FC, f32 *, 0x28)) - *(f32 *)0x2143E8) + temp;
+    temp_fa0_2 = ((hero[10] - M2C_FIELD(gBody, f32 *, 0x28)) - *(f32 *)0x2143E8) + temp;
     sp38[1] = temp_fa0_2;
-    sp38[2] = (hero[11] - M2C_FIELD(D_8006A4FC, f32 *, 0x2C)) - temp_fs0_2;
+    sp38[2] = (hero[11] - M2C_FIELD(gBody, f32 *, 0x2C)) - temp_fs0_2;
     sp38[1] = func_802759C4(temp_fa0_2);
-    func_802A5EC4(sp18, sp38, &D_2178AC, 0, 1, (s32)M2C_FIELD(D_8007AFF8, u8 *, 0x40));
+    func_802A5EC4(sp18, sp38, &D_2178AC, 0, 1, (s32)M2C_FIELD(gActor, u8 *, 0x40));
 }
 

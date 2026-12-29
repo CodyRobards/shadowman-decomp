@@ -1,6 +1,6 @@
 s32 func_8010E590(s32 *, void *);
 extern s32 D_8003374C;
-extern void *D_8006A4FC;
+extern void *gBody;
 extern u8 gCamera[];
 
 typedef struct { s32 a, b, c; } Words3;
@@ -11,7 +11,7 @@ void func_80283B74(void)
     u8 *p;
     u8 *q;
 
-    p = (u8 *)D_8006A4FC;
+    p = (u8 *)gBody;
     q = gCamera;
     if (*((s8 *)(p + 0x71)) == *((s8 *)(q + 0x71))) {
         *(Words3 *)&fr = *(Words3 *)(q + 0x24);

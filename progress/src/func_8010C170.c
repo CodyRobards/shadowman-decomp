@@ -2,7 +2,7 @@ s16 func_8010C8C8();
 extern s32 D_800311FC;
 extern s32 D_80031200;
 extern s32 D_80036944;
-extern s32 D_8006A4FC;
+extern s32 gBody;
 typedef struct 
 {
   char pad0[0x28];
@@ -23,7 +23,7 @@ s32 func_8010C170(void *arg0, s32 arg1)
   {
     if (r->m28 == (-3))
     {
-      t = func_8010C8C8(D_8006A4FC + 0x24, 0x44FA0000);
+      t = func_8010C8C8(gBody + 0x24, 0x44FA0000);
       r->m28 = t;
       r->m2A = t;
       {

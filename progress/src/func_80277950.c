@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x9A]; u16 state; u8 pad1[0xA6-0x9C]; s16 timer; } A;
 typedef struct { u8 pad0[0x28]; f32 f; u8 pad1[0x71-0x2C]; s8 mode; u8 pad2[0x88-0x72]; void *p; } B;
 extern s32 D_800458F0;
 extern u16 D_80052776;
-extern void *D_8006A4FC;
+extern void *gBody;
 extern A *D_8007B0B0;
 extern B *D_8007B0B4;
 extern f32 D_802142E0;
@@ -13,7 +13,7 @@ void func_80273E28(void);
 
 void func_80277950(void) {
     if (D_800458F0 != 0) {
-        func_802D2180(D_8006A4FC);
+        func_802D2180(gBody);
     } else {
         switch (D_8007B0B0->state) {
         case 0:

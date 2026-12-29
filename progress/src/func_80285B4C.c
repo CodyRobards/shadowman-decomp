@@ -21,7 +21,7 @@ M2C_UNK func_8023B714(s32, f32 *, s32);             /* extern */
 extern s32 loadedObject;
 extern void *D_80045978;
 extern s32 gView;
-extern s32 D_8006A4FC;
+extern s32 gBody;
 extern void *D_8007B1D0;
 
 typedef struct { unsigned char pad_0[24]; int field_18; int field_1C; float field_20; float field_24; float field_28; float field_2C; float field_30; unsigned char pad_34[48]; void * field_64; unsigned char pad_68[24]; int field_80; } __repair_record_temp_s1;
@@ -43,7 +43,7 @@ void func_80285B4C(void) {
         ((__repair_record_temp_s1*)temp_s1)->field_18 = 0;
         ((__repair_record_temp_s1*)temp_s1)->field_1C = 0;
         ((__repair_record_temp_s1*)temp_s1)->field_20 = (f32) *(f32 *)0x214ED4;
-        func_8023B714(temp_s1 + 0x18, &sp10, D_8006A4FC + 0x24);
+        func_8023B714(temp_s1 + 0x18, &sp10, gBody + 0x24);
         ((__repair_record_temp_s1*)temp_s1)->field_24 = (f32) *(f32 *)0x214ED8;
         ((__repair_record_temp_s1*)temp_s1)->field_28 = (f32) *(f32 *)0x214EE0;
         ((__repair_record_temp_s1*)temp_s1)->field_2C = (f32) *(f32 *)0x214EDC;

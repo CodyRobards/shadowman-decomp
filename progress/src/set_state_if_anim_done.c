@@ -1,19 +1,19 @@
-s32 func_80270090(s32);
-extern void *D_8007AFF8;
+s32 set_actor_state(s32);
+extern void *gActor;
 inline static s16 inline_fn(void *arg0)
 {
   return *((s16 *) (((char *) arg0) + 0x1C));
 }
 
-s32 func_80272100(s32 arg0)
+s32 set_state_if_anim_done(s32 arg0)
 {
   void *temp_v0;
-  temp_v0 = *((void **) (((char *) D_8007AFF8) + 0x10C));
+  temp_v0 = *((void **) (((char *) gActor) + 0x10C));
   if (temp_v0 != NULL)
   {
     if (inline_fn(temp_v0) & 2)
     {
-      func_80270090(arg0 & 0xFF);
+      set_actor_state(arg0 & 0xFF);
       goto block_3;
     }
   }

@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802A6448(void *);                      /* extern */
-M2C_UNK func_802A6808();                            /* extern */
+M2C_UNK update_effect();                            /* extern */
 extern M2C_UNK D_8007DB88;
 
 void func_802A7F2C(void *arg0) {
     f32 temp_fv0;
 
-    func_802A6808();
+    update_effect();
     temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&D_8007DB88, f32 *, 4);
     M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
     if (temp_fv0 <= 0.0f) {

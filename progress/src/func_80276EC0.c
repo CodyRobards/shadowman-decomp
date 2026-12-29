@@ -14,11 +14,11 @@ M2C_UNK func_80273FB8(void);
 s32 func_80276148();
 extern CameraProfile gWeaponInfo[];
 extern s32 D_800311F0;
-extern void *D_8006A4FC;
+extern void *gBody;
 extern M2C_UNK D_8006A510;
 extern s32 D_8006A588;
 extern f32 D_8007AFE4;
-extern void *D_8007AFF8;
+extern void *gActor;
 extern u16 D_8007B0A2;
 
 typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; CameraVec pos; } PtrRec_D_8006A4FC;
@@ -32,58 +32,58 @@ void func_80276EC0(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
     f32 temp_fv1f;
     void *temp_a1;
 
-    M2C_FIELD(D_8007AFF8, s8 *, 0x39) = 0;
-    M2C_FIELD(D_8007AFF8, s32 *, 0x48) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x48) & ~8);
-    if ((M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x20000000) || (arg3 & 0x20)) {
+    M2C_FIELD(gActor, s8 *, 0x39) = 0;
+    M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) & ~8);
+    if ((M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000) || (arg3 & 0x20)) {
         func_80273868();
     }
-    ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.x = (f32) (((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.x + arg0);
-    ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.z = (f32) (((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.z + arg2);
+    ((PtrRec_D_8006A4FC *) gBody)->pos.x = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.x + arg0);
+    ((PtrRec_D_8006A4FC *) gBody)->pos.z = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.z + arg2);
     if (arg3 & 0x20) {
-        ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.y = (f32) (((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.y + arg1);
+        ((PtrRec_D_8006A4FC *) gBody)->pos.y = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.y + arg1);
         goto block_28;
     }
-    if (!(M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x20000000)) {
-        if ((f32) M2C_FIELD(D_8007AFF8, u8 *, 0x3E) != *(f32 *)0x2142AC) {
-            M2C_FIELD(D_8007AFF8, u8 *, 0x3E) = 0x14;
+    if (!(M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000)) {
+        if ((f32) M2C_FIELD(gActor, u8 *, 0x3E) != *(f32 *)0x2142AC) {
+            M2C_FIELD(gActor, u8 *, 0x3E) = 0x14;
         } else {
-            M2C_FIELD(D_8007AFF8, u8 *, 0x3E) = 0x28;
+            M2C_FIELD(gActor, u8 *, 0x3E) = 0x28;
         }
-        temp_fv1f = func_802738C8(((PtrRec_D_8006A4FC *) D_8006A4FC)->pos, arg0, arg2);
+        temp_fv1f = func_802738C8(((PtrRec_D_8006A4FC *) gBody)->pos, arg0, arg2);
         __base_D_8006A510 = &D_8006A510;
         if (M2C_FIELD(__base_D_8006A510, s32 *, 0x78) == 1) {
-            if ((f32) M2C_FIELD(D_8007AFF8, u8 *, 0x3E) == *(f32 *)0x2142B0) {
-                M2C_FIELD(D_8007AFF8, f32 *, 0xD8) = (f32) M2C_FIELD(__base_D_8006A510, f32 *, 0x84);
-                M2C_FIELD(D_8007AFF8, s32 *, 0xDC) = (s32) (M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x8C), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x90), u16 *, 8) * 0x10));
-                M2C_FIELD(D_8007AFF8, s16 *, 0xE0) = (s16) M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x90), u8 *, 2);
+            if ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142B0) {
+                M2C_FIELD(gActor, f32 *, 0xD8) = (f32) M2C_FIELD(__base_D_8006A510, f32 *, 0x84);
+                M2C_FIELD(gActor, s32 *, 0xDC) = (s32) (M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x8C), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x90), u16 *, 8) * 0x10));
+                M2C_FIELD(gActor, s16 *, 0xE0) = (s16) M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x90), u8 *, 2);
             }
         } else {
-            M2C_FIELD(D_8007AFF8, s32 *, 0xDC) = 0;
+            M2C_FIELD(gActor, s32 *, 0xDC) = 0;
         }
-        temp_fa1 = ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.y + arg1;
-        ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.y = temp_fa1;
-        if ((f32) M2C_FIELD(D_8007AFF8, u8 *, 0x3E) == *(f32 *)0x2142B4) {
+        temp_fa1 = ((PtrRec_D_8006A4FC *) gBody)->pos.y + arg1;
+        ((PtrRec_D_8006A4FC *) gBody)->pos.y = temp_fa1;
+        if ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142B4) {
             temp_fv1 = fabsf(temp_fa1 - temp_fv1f);
             if (temp_fv1 != 0.0f) {
                 if (temp_fv1 <= D_8007AFE4) {
-                    ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.y = temp_fv1f;
+                    ((PtrRec_D_8006A4FC *) gBody)->pos.y = temp_fv1f;
                 }
             }
         }
-        if ((fabs((f64) (((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.y - temp_fv1f)) > (f64) D_8007AFE4) || (M2C_FIELD(D_8007AFF8, f32 *, 0x8C) < *(f32 *)0x2142B8)) {
-            M2C_FIELD(D_8007AFF8, s8 *, 0x39) = 1;
+        if ((fabs((f64) (((PtrRec_D_8006A4FC *) gBody)->pos.y - temp_fv1f)) > (f64) D_8007AFE4) || (M2C_FIELD(gActor, f32 *, 0x8C) < *(f32 *)0x2142B8)) {
+            M2C_FIELD(gActor, s8 *, 0x39) = 1;
             func_80273898();
-            ((PtrRec_D_8006A4FC *) D_8006A4FC)->fC = 0;
-            ((PtrRec_D_8006A4FC *) D_8006A4FC)->f14 = 0;
-            ((PtrRec_D_8006A4FC *) D_8006A4FC)->f10 = 0;
-            if ((M2C_FIELD(D_8007AFF8, s16 *, 0x5A) > 0) && (M2C_FIELD(D_8007AFF8, s8 *, 0x4C) == 0) && (M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x20000)) {
+            ((PtrRec_D_8006A4FC *) gBody)->fC = 0;
+            ((PtrRec_D_8006A4FC *) gBody)->f14 = 0;
+            ((PtrRec_D_8006A4FC *) gBody)->f10 = 0;
+            if ((M2C_FIELD(gActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gActor, s32 *, 0x44) & 0x20000)) {
                 if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
-                    M2C_FIELD(D_8007AFF8, u16 *, 0x22) = (u16) D_8007B0A2;
-                    M2C_FIELD(D_8007AFF8, u16 *, 0x18) = (u16) D_8007B0A2;
-                    M2C_FIELD(D_8007AFF8, s8 *, 0x4F) = 4;
+                    M2C_FIELD(gActor, u16 *, 0x22) = (u16) D_8007B0A2;
+                    M2C_FIELD(gActor, u16 *, 0x18) = (u16) D_8007B0A2;
+                    M2C_FIELD(gActor, s8 *, 0x4F) = 4;
                 }
-                M2C_FIELD(D_8007AFF8, s32 *, 0x48) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x48) | 8);
-                M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x400000);
+                M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) | 8);
+                M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x400000);
                 func_80273FB8();
             }
         } else {
@@ -93,12 +93,12 @@ void func_80276EC0(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
 block_28: {
         f32 zero;
         s32 hit;
-        sp18[0] = ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.x;
-        sp18[2] = ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.z;
-        sp18[1] = ((PtrRec_D_8006A4FC *) D_8006A4FC)->pos.y + gWeaponInfo[M2C_FIELD(D_8007AFF8, u8 *, 0x40)].height;
+        sp18[0] = ((PtrRec_D_8006A4FC *) gBody)->pos.x;
+        sp18[2] = ((PtrRec_D_8006A4FC *) gBody)->pos.z;
+        sp18[1] = ((PtrRec_D_8006A4FC *) gBody)->pos.y + gWeaponInfo[M2C_FIELD(gActor, u8 *, 0x40)].height;
         zero = 0.0f;
-        temp_fs0 = (f32) gWeaponInfo[M2C_FIELD(D_8007AFF8, u8 *, 0x40)].distance;
-        temp_a1 = D_8006A4FC + 0x34;
+        temp_fs0 = (f32) gWeaponInfo[M2C_FIELD(gActor, u8 *, 0x40)].distance;
+        temp_a1 = gBody + 0x34;
         func_8023A0DC(zero, zero, temp_fs0, sp28, temp_a1);
         D_800311F0 = 1;
         sp28[0] += sp18[0];
@@ -107,21 +107,21 @@ block_28: {
         traceLineOfSight(sp18, sp28, temp_fs0, 1);
         D_800311F0 = 0;
         hit = D_8006A588;
-        if ((hit == 1) && (M2C_FIELD(D_8007AFF8, u8 *, 0x40) != 0x24)) {
-            if (M2C_FIELD(D_8007AFF8, u8 *, 0x38) != 0xB) {
-                M2C_FIELD(D_8007AFF8, s8 *, 0x39) = (s8) hit;
+        if ((hit == 1) && (M2C_FIELD(gActor, u8 *, 0x40) != 0x24)) {
+            if (M2C_FIELD(gActor, u8 *, 0x38) != 0xB) {
+                M2C_FIELD(gActor, s8 *, 0x39) = (s8) hit;
                 func_80273898();
-                ((PtrRec_D_8006A4FC *) D_8006A4FC)->fC = zero;
-                ((PtrRec_D_8006A4FC *) D_8006A4FC)->f14 = zero;
-                ((PtrRec_D_8006A4FC *) D_8006A4FC)->f10 = zero;
-                if ((M2C_FIELD(D_8007AFF8, s16 *, 0x5A) > 0) && (M2C_FIELD(D_8007AFF8, s8 *, 0x4C) == 0) && (M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x20000)) {
+                ((PtrRec_D_8006A4FC *) gBody)->fC = zero;
+                ((PtrRec_D_8006A4FC *) gBody)->f14 = zero;
+                ((PtrRec_D_8006A4FC *) gBody)->f10 = zero;
+                if ((M2C_FIELD(gActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gActor, s32 *, 0x44) & 0x20000)) {
                     if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
-                        M2C_FIELD(D_8007AFF8, u16 *, 0x22) = (u16) D_8007B0A2;
-                        M2C_FIELD(D_8007AFF8, u16 *, 0x18) = (u16) D_8007B0A2;
-                        M2C_FIELD(D_8007AFF8, s8 *, 0x4F) = 4;
+                        M2C_FIELD(gActor, u16 *, 0x22) = (u16) D_8007B0A2;
+                        M2C_FIELD(gActor, u16 *, 0x18) = (u16) D_8007B0A2;
+                        M2C_FIELD(gActor, s8 *, 0x4F) = 4;
                     }
-                    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x400000);
-                    M2C_FIELD(D_8007AFF8, s8 *, 0x4C) = 5;
+                    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x400000);
+                    M2C_FIELD(gActor, s8 *, 0x4C) = 5;
                     func_80273FB8();
                 }
             } else {
@@ -129,7 +129,7 @@ block_28: {
             }
         } else {
 block_39:
-            if (!(M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x20000000) && !(arg3 & 0x20) && ((f32) M2C_FIELD(D_8007AFF8, u8 *, 0x3E) == *(f32 *)0x2142BC)) {
+            if (!(M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000) && !(arg3 & 0x20) && ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142BC)) {
                 func_80273868();
             }
         }

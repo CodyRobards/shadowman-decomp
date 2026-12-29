@@ -1,4 +1,4 @@
-extern void *D_8006A4FC;
+extern void *gBody;
 extern void playSound(s16, void *, s32, s32);
 
 typedef struct { u8 pad[0x14]; s16 idx; } S80246834_A;
@@ -10,7 +10,7 @@ void func_80246834(void *arg0, void *arg1) {
     s32 val;
     char *ent;
     if (sub != 0) {
-        D_8006A4FC = arg1;
+        gBody = arg1;
         idx = ((S80246834_A *)arg0)->idx;
         ent = (char *)((S80246834_B *)sub)->arr + idx * 12;
         if (**(u32 **)((char *)arg0 + 0x10) & 4) {

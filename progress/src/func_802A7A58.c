@@ -10,9 +10,9 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern u32 D_80036E08;
+extern u32 gEffectContactCount;
 extern M2C_UNK gCamera;
-extern M2C_UNK D_8007BBD0;
+extern M2C_UNK gEffectContacts;
 extern void *D_8007BD70;
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
 void func_802A7A58(void *arg0) {
@@ -26,13 +26,13 @@ void func_802A7A58(void *arg0) {
         temp_fv1f = M2C_FIELD(__base_D_80075568, f32 *, 0x28) - M2C_FIELD(arg0, f32 *, 0x58);
         temp_fv1 = M2C_FIELD(__base_D_80075568, f32 *, 0x2C) - M2C_FIELD(arg0, f32 *, 0x5C);
         temp_fv0 = M2C_FIELD(arg0, f32 *, 0x24);
-        if ((((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f) + (temp_fv1 * temp_fv1)) < (temp_fv0 * temp_fv0)) && ((u32) D_80036E08 < 0xAU)) {
-            __base_D_8007BBD0 = &D_8007BBD0;
-            M2C_FIELD((D_80036E08 * 9) + __base_D_8007BBD0, u8 *, 0) = 3;
-            temp_v0 = (void *)((D_80036E08 * 9) * 4); temp_v0 = (void *)((char *)temp_v0 + (s32)(__base_D_8007BBD0));
+        if ((((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f) + (temp_fv1 * temp_fv1)) < (temp_fv0 * temp_fv0)) && ((u32) gEffectContactCount < 0xAU)) {
+            __base_D_8007BBD0 = &gEffectContacts;
+            M2C_FIELD((gEffectContactCount * 9) + __base_D_8007BBD0, u8 *, 0) = 3;
+            temp_v0 = (void *)((gEffectContactCount * 9) * 4); temp_v0 = (void *)((char *)temp_v0 + (s32)(__base_D_8007BBD0));
             (*(__repair_vec3 *) ((s8 *) (temp_v0) + 0xC)) = (*(__repair_vec3 *) ((s8 *) (arg0) + 0x54));
-            M2C_FIELD(((D_80036E08 * 9) + __base_D_8007BBD0), s32 *, 0x1C) = 0;
-            D_80036E08 += 1;
+            M2C_FIELD(((gEffectContactCount * 9) + __base_D_8007BBD0), s32 *, 0x1C) = 0;
+            gEffectContactCount += 1;
         }
     }
 }

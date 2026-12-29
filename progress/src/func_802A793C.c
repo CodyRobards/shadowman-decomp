@@ -16,8 +16,8 @@ typedef struct {
   s32 unk20;
 } Elem793C;
 typedef struct { u8 pad0[0x24]; Vec3_793C pos; } Obj793C;
-extern u32 D_80036E08;
-extern Elem793C D_8007BBD0[];
+extern u32 gEffectContactCount;
+extern Elem793C gEffectContacts[];
 extern s32 D_8007BD3C;
 extern Vec3_793C D_8007BD50;
 extern Src793C *D_8007BD6C;
@@ -38,13 +38,13 @@ void func_802A793C(s32 arg0, Obj793C *arg1)
     {
       D_8007BD50 = src->pos;
       D_8007BD3C = 0;
-      if (D_80036E08 < 10)
+      if (gEffectContactCount < 10)
       {
-        D_8007BBD0[D_80036E08].type = 2;
-        D_8007BBD0[D_80036E08].pos = src->pos;
-        D_8007BBD0[D_80036E08].unk1C = 0;
-        D_8007BBD0[D_80036E08].owner = arg0;
-        D_80036E08++;
+        gEffectContacts[gEffectContactCount].type = 2;
+        gEffectContacts[gEffectContactCount].pos = src->pos;
+        gEffectContacts[gEffectContactCount].unk1C = 0;
+        gEffectContacts[gEffectContactCount].owner = arg0;
+        gEffectContactCount++;
       }
     }
   }

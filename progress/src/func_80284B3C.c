@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 s32 randomNext();                                /* extern */
 M2C_UNK func_802776D8(u8);                          /* extern */
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+extern void *gBody;
+extern void *gActor;
 
 void func_80284B3C(void) {
     void **__base_D_8007AFF8;
-    __base_D_8007AFF8 = &D_8007AFF8;
+    __base_D_8007AFF8 = &gActor;
     M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x90) = 0;
     M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x70) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB0);
     M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x74) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB4);
     M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x78) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB8);
     M2C_FIELD((*__base_D_8007AFF8), s16 *, 0xA0) = (s16) ((randomNext() & 0x3F) + 0xF);
     func_802776D8(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B));
-    M2C_FIELD(D_8006A4FC, f32 *, 0x1C) = (f32) M2C_FIELD((*__base_D_8007AFF8), u16 *, 0x2C);
+    M2C_FIELD(gBody, f32 *, 0x1C) = (f32) M2C_FIELD((*__base_D_8007AFF8), u16 *, 0x2C);
 }
 

@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8026F6BC(M2C_UNK);                     /* extern */
-extern void *D_8007AFF8;
+extern void *gActor;
 
 void func_80288F24(void) {
-    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0xFFFEFFFF);
+    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) & 0xFFFEFFFF);
     func_8026F6BC(0x20);
-    M2C_FIELD(D_8007AFF8, s16 *, 0x90) = 0;
+    M2C_FIELD(gActor, s16 *, 0x90) = 0;
 }
 

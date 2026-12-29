@@ -18,12 +18,12 @@ extern f32 m2c_fbits;
 
 void func_8027003C(char *); /* matched callee */
 void func_8027006C(void); /* matched callee */
-s32 func_8027206C(s32, s32); /* matched callee */
-extern void *D_8007AFF8;
+s32 force_play_actor_anim(s32, s32); /* matched callee */
+extern void *gActor;
 
 void func_80289624(s8 *arg0) {
     func_8027003C(arg0);
-    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x22088);
-    func_8027206C(0, 0x4B);
+    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x22088);
+    force_play_actor_anim(0, 0x4B);
     func_8027006C();
 }

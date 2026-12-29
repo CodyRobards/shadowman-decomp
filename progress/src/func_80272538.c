@@ -1,7 +1,7 @@
 f32 func_802701A4(f32, f32, s32, s32, f32, f32, f32);
 s32 func_8029224C(void);
 extern s32 D_80036944;
-extern void *D_8006A4FC;
+extern void *gBody;
 
 s32 func_80272538(s32 arg0) {
     s32 op;
@@ -13,7 +13,7 @@ s32 func_80272538(s32 arg0) {
     op = D_80036944;
     offset = idx * 0x34;
     t = (s8 *)(offset + op);
-    state = *(base = &D_8006A4FC);
+    state = *(base = &gBody);
     {
     f32 y = *(f32 *)(state + 0x28);
     f32 w = *(f32 *)(t + 0x10);

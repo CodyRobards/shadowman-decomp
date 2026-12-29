@@ -22,11 +22,11 @@ typedef struct {
     s32 unk2C;
 } S8006A4FC;
 extern S80045930 D_80045930;
-extern Obj8028D5F0 *D_8007AFF8;
-extern S8006A4FC *D_8006A4FC;
+extern Obj8028D5F0 *gActor;
+extern S8006A4FC *gBody;
 void func_8027003C(s32);
 void func_8027006C(void);
-void func_8027206C(s32, s32);
+void force_play_actor_anim(s32, s32);
 void func_802749F8(Obj8028D5F0 *);
 
 void func_8028D5F0(s32 arg0) {
@@ -34,17 +34,17 @@ void func_8028D5F0(s32 arg0) {
 
     func_8027003C(arg0);
     D_80045930.unk184 = arg0;
-    D_80045930.unk188 = D_8007AFF8->unk10C;
-    D_8007AFF8->unkB0 = *(f32 *)0x21542C;
-    D_8007AFF8->unkB4 = *(f32 *)0x215430;
-    D_8007AFF8->unk9E = -1;
-    func_8027206C(5, 0);
-    D_8007AFF8->unk48 |= 0x1000;
-    func_802749F8(D_8007AFF8);
-    D_8007AFF8->unk44 |= 0x10;
-    D_8006A4FC->unk24 = 0;
-    D_8006A4FC->unk28 = 0;
-    D_8006A4FC->unk2C = 0;
+    D_80045930.unk188 = gActor->unk10C;
+    gActor->unkB0 = *(f32 *)0x21542C;
+    gActor->unkB4 = *(f32 *)0x215430;
+    gActor->unk9E = -1;
+    force_play_actor_anim(5, 0);
+    gActor->unk48 |= 0x1000;
+    func_802749F8(gActor);
+    gActor->unk44 |= 0x10;
+    gBody->unk24 = 0;
+    gBody->unk28 = 0;
+    gBody->unk2C = 0;
     func_8027006C();
 }
 

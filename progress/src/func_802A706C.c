@@ -61,9 +61,9 @@ typedef struct {
     s32 m1C;
     s32 pad20;
 } Ent;
-extern u32 D_80036E08;
-extern S2 *D_8007AFF8;
-extern Ent D_8007BBD0[];
+extern u32 gEffectContactCount;
+extern S2 *gActor;
+extern Ent gEffectContacts[];
 extern void *D_8007BD38;
 extern s32 D_8007BD3C;
 extern Vec3f D_8007BD50;
@@ -95,11 +95,11 @@ void func_802A706C(s32 arg0, Arg1 *arg1)
     end.x = end.x + pl->m6C * D_8007DB8C;
     end.y = end.y + pl->m70 * D_8007DB8C;
     end.z = end.z + pl->m74 * D_8007DB8C;
-    D_8007AFF8 = s2;
+    gActor = s2;
     if (end.x == start.x && end.x == start.y && end.z == start.z) {
         end.y = end.y + *(f32 *)0x2162F8;
     }
-    if (!(D_8007AFF8->m44 & 0x08000000)) {
+    if (!(gActor->m44 & 0x08000000)) {
         return;
     }
     if (func_80241504(&start, &end, ((Ent50 *)s4->m8)[pl->m44].m8, arg1, (f32)arg1->m64->m12) == 0) {
@@ -116,7 +116,7 @@ void func_802A706C(s32 arg0, Arg1 *arg1)
     }
     D_8007BD38 = s22;
     fs0 = *(f32 *)0x2162FC;
-    if (D_8007AFF8->m40 == 0x38) {
+    if (gActor->m40 == 0x38) {
         fs0 = *(f32 *)0x216300;
     }
     e = (Ent40 *)s22->m40;
@@ -131,12 +131,12 @@ void func_802A706C(s32 arg0, Arg1 *arg1)
         if (func_80241504(&start, &end, pl->m24, &tmp, fs0) != 0) {
             D_8007BD50 = tmp;
             D_8007BD3C = i & 0xFFFF;
-            if (D_80036E08 < 10) {
-                D_8007BBD0[D_80036E08].used = 2;
-                D_8007BBD0[D_80036E08].pos = tmp;
-                D_8007BBD0[D_80036E08].m1C = i & 0xFFFF;
-                D_8007BBD0[D_80036E08].arg = arg0;
-                D_80036E08 = D_80036E08 + 1;
+            if (gEffectContactCount < 10) {
+                gEffectContacts[gEffectContactCount].used = 2;
+                gEffectContacts[gEffectContactCount].pos = tmp;
+                gEffectContacts[gEffectContactCount].m1C = i & 0xFFFF;
+                gEffectContacts[gEffectContactCount].arg = arg0;
+                gEffectContactCount = gEffectContactCount + 1;
             }
             return;
         }

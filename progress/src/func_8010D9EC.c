@@ -25,9 +25,9 @@ typedef struct { u8 p0[0x10]; s32 f10; u8 p14[0x10]; u8 f24; u8 p25[0x13]; f32 f
 extern Tbl gWeaponInfo[];
 extern s32 D_80052770[];
 extern u16 D_80052776;
-extern Player *D_8006A4FC;
+extern Player *gBody;
 extern Player gCamera;
-extern Glob *D_8007AFF8;
+extern Glob *gActor;
 
 s32 func_8010BCF4(Actor *);
 void func_8010BD70(Actor *, s32);
@@ -112,7 +112,7 @@ s32 __repair_phase_t;
             func_8010D1A0(a);
         }
     }
-    if (s->obj->f8 * s->obj->f8 < D_8007AFF8->f80 && (s->flags & 0x10) && s->f0 != 0) {
+    if (s->obj->f8 * s->obj->f8 < gActor->f80 && (s->flags & 0x10) && s->f0 != 0) {
         a->f67 = 1;
         func_8010D1A0(a);
     }
@@ -143,7 +143,7 @@ s32 __repair_phase_t;
             case 0: {
                 f32 r1;
                 f32 r2;
-                b2 = D_8006A4FC->pos;
+                b2 = gBody->pos;
                 b1 = b2;
                 b1.x += -a->vx * k0;
                 b1.y += -a->vy * k0 + k1;
@@ -195,7 +195,7 @@ s32 __repair_phase_t;
             switch (s->state) {
             case 0:
                 a->f28 = -3;
-                a->f2C = func_8010D490(&D_8006A4FC->pos, a->f44, a->f48);
+                a->f2C = func_8010D490(&gBody->pos, a->f44, a->f48);
                 if (a->f2C == -1) s->flag = 1;
                 s->state++;
                 break;
@@ -213,21 +213,21 @@ s32 __repair_phase_t;
             func_8010B470(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
-                f32 dx = gCamera.pos.x - D_8006A4FC->pos.x;
-                f32 dz = gCamera.pos.z - D_8006A4FC->pos.z;
+                f32 dx = gCamera.pos.x - gBody->pos.x;
+                f32 dz = gCamera.pos.z - gBody->pos.z;
                 dx *= dx;
                 dz *= dz;
                 dz = __builtin_fabsf(dx + dz);
                 if (dz < n) {
-                    func_80267F78((f32)(gWeaponInfo[D_8007AFF8->f40].f24 * 100), &D_8006A4FC->pos, 7, -1);
+                    func_80267F78((f32)(gWeaponInfo[gActor->f40].f24 * 100), &gBody->pos, 7, -1);
                     s->flag = 1;
                 }
             }
-            g1 = D_8006A4FC->pos;
-            g1.y += gWeaponInfo[D_8007AFF8->f40].f38;
-            g2.x = g1.x + D_8006A4FC->v0 * k2;
-            g2.y = g1.y + D_8006A4FC->v1 * k2;
-            g2.z = g1.z + D_8006A4FC->v2 * k2;
+            g1 = gBody->pos;
+            g1.y += gWeaponInfo[gActor->f40].f38;
+            g2.x = g1.x + gBody->v0 * k2;
+            g2.y = g1.y + gBody->v1 * k2;
+            g2.z = g1.z + gBody->v2 * k2;
             if (func_802403D4(&g1, &g2, 30.0f) != 0.0f) s->flag = 1;
             break;
         }
@@ -273,7 +273,7 @@ s32 __repair_phase_t;
             switch (s->state) {
             case 0:
                 a->f28 = -3;
-                a->f2C = func_8010D28C(&D_8006A4FC->pos, a->f3C, a->f40);
+                a->f2C = func_8010D28C(&gBody->pos, a->f3C, a->f40);
                 if (a->f2C == -1) s->flag = 1;
                 s->state++;
                 break;
@@ -324,7 +324,7 @@ s32 __repair_phase_t;
             break;
         case 25:
             func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &gCamera.pos, gWeaponInfo[D_8007AFF8->f40].f10)) s->flag = 1;
+            if (func_8010C5E8(a, &gCamera.pos, gWeaponInfo[gActor->f40].f10)) s->flag = 1;
             break;
         case 26: {
             s32 arg = s->cur->arg;
@@ -333,15 +333,15 @@ s32 __repair_phase_t;
             break;
         }
         case 27:
-            D_8007AFF8->f3B = 1;
+            gActor->f3B = 1;
             s->cur->dur = 1;
             break;
         default:
             break;
         }
         do { do { do { if (s->cur->type != 0x11 && s->f40 != 0.0f) {
-            f32 dx = gCamera.pos.x - D_8006A4FC->pos.x;
-            f32 dz = gCamera.pos.z - D_8006A4FC->pos.z;
+            f32 dx = gCamera.pos.x - gBody->pos.x;
+            f32 dz = gCamera.pos.z - gBody->pos.z;
             if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
                 s->flag = 1;
                 s->f40 = 0.0f;

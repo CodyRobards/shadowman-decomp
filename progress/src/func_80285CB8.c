@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8027003C();                            /* extern */
 M2C_UNK func_8027006C(void *);                      /* extern */
 extern M2C_UNK D_80045930;
-extern void *D_8007AFF8;
+extern void *gActor;
 extern s32 D_8007B1D0;
 
 void func_80285CB8(s32 arg0) {
@@ -23,9 +23,9 @@ void func_80285CB8(s32 arg0) {
     do { func_8027003C(); } while (0);
     __base_D_80045930 = &D_80045930;
     M2C_FIELD(__base_D_80045930, s32 *, 0x44) = arg0;
-    M2C_FIELD(__base_D_80045930, s32 *, 0x48) = (s32) M2C_FIELD(D_8007AFF8, s32 *, 0x10C);
-    M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x80);
-    func_8027006C(D_8007AFF8);
+    M2C_FIELD(__base_D_80045930, s32 *, 0x48) = (s32) M2C_FIELD(gActor, s32 *, 0x10C);
+    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x80);
+    func_8027006C(gActor);
     D_8007B1D0 = 0;
 }
 

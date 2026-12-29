@@ -16,17 +16,17 @@ s32 randomNext(void);                          /* extern */
 M2C_UNK func_8023DF7C(s32, void *, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_80273BCC();                            /* extern */
 extern M2C_UNK D_80034660;
-extern s32 D_8006A4FC;
-extern void *D_8007AFF8;
+extern s32 gBody;
+extern void *gActor;
 
 void func_80286578(void) {
     void **__base_D_8007AFF8;
     func_80273BCC();
-    __base_D_8007AFF8 = &D_8007AFF8;
-    M2C_FIELD(M2C_FIELD(D_8007AFF8, void **, 0x10C), M2C_UNK **, 0x34) = &D_80034660;
-    M2C_FIELD(M2C_FIELD(D_8007AFF8, void **, 0x10C), s16 *, 4) = -1;
-    M2C_FIELD(M2C_FIELD(D_8007AFF8, void **, 0x10C), s16 *, 2) = -1;
-    M2C_FIELD(M2C_FIELD(D_8007AFF8, void **, 0x10C), s16 *, 0) = -1;
-    func_8023DF7C(D_8006A4FC, M2C_FIELD(D_8007AFF8, void **, 0x10C), 9, ((randomNext() & 7) + 1) * 0xA, 0xA, 2);
+    __base_D_8007AFF8 = &gActor;
+    M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), M2C_UNK **, 0x34) = &D_80034660;
+    M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 4) = -1;
+    M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 2) = -1;
+    M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 0) = -1;
+    func_8023DF7C(gBody, M2C_FIELD(gActor, void **, 0x10C), 9, ((randomNext() & 7) + 1) * 0xA, 0xA, 2);
 }
 

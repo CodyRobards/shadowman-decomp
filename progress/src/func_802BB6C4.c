@@ -14,7 +14,7 @@ extern s32 D_8002D390;
 extern s32 D_8002D420;
 extern s16 D_80044EC6;
 extern s32 D_800458F0;
-extern CamB *D_8006A4FC;
+extern CamB *gBody;
 extern ActB gCamera;
 
 void func_802BB6C4(ObjB *arg0)
@@ -33,19 +33,19 @@ void func_802BB6C4(ObjB *arg0)
 
   actor = arg0->actor;
   path = actor->path;
-  dx = gCamera.pos.x - D_8006A4FC->pos.x;
-  dz = gCamera.pos.z - D_8006A4FC->pos.z;
-  dy = gCamera.pos.y - (D_8006A4FC->pos.y + gWeaponInfo[path->kind].height);
+  dx = gCamera.pos.x - gBody->pos.x;
+  dz = gCamera.pos.z - gBody->pos.z;
+  dy = gCamera.pos.y - (gBody->pos.y + gWeaponInfo[path->kind].height);
   dist = dx * dx + dz * dz + dy * dy;
   if (!(path->f48 & 0x80)) {
     calcAnglesToTarget(&gCamera.pos, (u8 *)actor + 0x24, (f32 *)&rot);
     path->yaw = rot.y;
     if (dist != 0.0f) {
       path->dist = dist;
-      dx = gCamera.pos.x - D_8006A4FC->pos0.x;
-      dz = gCamera.pos.z - D_8006A4FC->pos0.z;
+      dx = gCamera.pos.x - gBody->pos0.x;
+      dz = gCamera.pos.z - gBody->pos0.z;
       kind = &gWeaponInfo[path->kind];
-      dy = gCamera.pos.y - (D_8006A4FC->pos.y + kind->height);
+      dy = gCamera.pos.y - (gBody->pos.y + kind->height);
       dist = dx * dx + dz * dz + dy * dy;
       if (dist < kind->range * kind->range && (path->f44 & 2)) {
         if (dist < kind->near10 * kind->near10) {

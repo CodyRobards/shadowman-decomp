@@ -7,10 +7,10 @@ typedef struct
 } MenuColor;
 typedef struct 
 {
-  u8 unk00[2];
-  u8 enabled;
-  u8 statsIndex;
-  u8 *labels[6];
+  s16 id;            /* unlock flag id checked with func_8026E2F4 when the menu is built */
+  u8 enabled;        /* only drawn, and only selectable, while this is non-zero */
+  u8 statsIndex;     /* row of entryStats shown beside the name */
+  u8 *labels[6];     /* localized name, one per language */
 } MenuEntry;
 extern MenuColor menuTextColor;
 extern u8 menuFont[];
@@ -36,7 +36,7 @@ extern s32 menuPreviewBase;
 extern s32 menuPreviewStep;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
-void func_80104980(s32, s32, s32, s32);
+void func_80104980(s32, s32, u8 *, u8 *);
 s32 func_801186D0(u8 *, u8 *, ...);
 void func_80221CE8(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
 void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
@@ -83,7 +83,7 @@ void drawMenuScreen(void)
             if (menuPreviewFlip) menuPreviewBase -= menuPreviewStep;
             else menuPreviewBase += menuPreviewStep;
             menuPreviewFlip ^= 1;
-            func_80104980(menuPreviewIcon + 0x4d, menuPreviewBase, (s32) D_8004AE08, (s32) D_8004AE18);
+            func_80104980(menuPreviewIcon + 0x4d, menuPreviewBase, D_8004AE08, D_8004AE18);
           }
           func_8021F8CC(184.0f, 108.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 104, 70, menuPreviewBase + 0x200, menuPreviewBase, 0, 1, 255, 255, 255, 255);
         }

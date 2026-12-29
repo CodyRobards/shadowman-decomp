@@ -40,38 +40,38 @@ extern void func_802776D8();
 extern void func_802753F0(void);
 extern void func_8026FCC4(Vec802757B4, Vec802757B4, f32);
 extern Weapon802757B4 gWeaponInfo[];
-extern Camera802757B4 *D_8006A4FC;
+extern Camera802757B4 *gBody;
 extern Vec802757B4 gCamera[];
 extern Vec802757B4 D_8007AFC0;
 extern Vec802757B4 D_8007AFD0;
-extern Actor802757B4 *D_8007AFF8;
+extern Actor802757B4 *gActor;
 extern f32 D_8007B0A4;
 
 s32 func_802757B4(s32 arg0, f32 arg1) {
-    if (D_8007AFF8->unk20 == -1 && D_8007AFF8->unk14 <= 0 && D_8007AFF8->unk4F < 2) {
-        if (gWeaponInfo[D_8007AFF8->unk40].unk14 * gWeaponInfo[D_8007AFF8->unk40].unk14 < D_8007AFF8->unk80
-            && D_8007AFF8->unk80 < gWeaponInfo[D_8007AFF8->unk40].unk18 * gWeaponInfo[D_8007AFF8->unk40].unk18) {
+    if (gActor->unk20 == -1 && gActor->unk14 <= 0 && gActor->unk4F < 2) {
+        if (gWeaponInfo[gActor->unk40].unk14 * gWeaponInfo[gActor->unk40].unk14 < gActor->unk80
+            && gActor->unk80 < gWeaponInfo[gActor->unk40].unk18 * gWeaponInfo[gActor->unk40].unk18) {
             if (arg1 == 0.0f) {
-                D_8007AFF8->unk4F = 0;
-                D_8007AFF8->unk70.x = gCamera[3].x;
-                D_8007AFF8->unk70.y = gCamera[3].y;
-                D_8007AFF8->unk70.z = gCamera[3].z;
-                D_8007AFF8->unk44 |= 0x40;
+                gActor->unk4F = 0;
+                gActor->unk70.x = gCamera[3].x;
+                gActor->unk70.y = gCamera[3].y;
+                gActor->unk70.z = gCamera[3].z;
+                gActor->unk44 |= 0x40;
                 func_802776D8(arg0 & 0xFF);
                 func_802753F0();
                 return 1;
             }
-            D_8007B0A4 = D_8007AFF8->unk6C;
-            if (D_8007AFF8->unk6C != *(f32 *)0x214278) {
-                D_8007AFF8->unk6C = *(f32 *)0x214278;
-                D_8007AFF8->unk44 &= ~0x400;
+            D_8007B0A4 = gActor->unk6C;
+            if (gActor->unk6C != *(f32 *)0x214278) {
+                gActor->unk6C = *(f32 *)0x214278;
+                gActor->unk44 &= ~0x400;
             }
             D_8007AFD0.x = gCamera[3].x;
             D_8007AFD0.y = gCamera[3].y + *(f32 *)0x21427C;
             D_8007AFD0.z = gCamera[3].z;
-            D_8007AFC0.x = D_8006A4FC->pos.x;
-            D_8007AFC0.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->unk40].unk30 + *(f32 *)0x214280;
-            D_8007AFC0.z = D_8006A4FC->pos.z;
+            D_8007AFC0.x = gBody->pos.x;
+            D_8007AFC0.y = gBody->pos.y + gWeaponInfo[gActor->unk40].unk30 + *(f32 *)0x214280;
+            D_8007AFC0.z = gBody->pos.z;
             func_8026FCC4(D_8007AFC0, D_8007AFD0, *(f32 *)0x214284);
         }
     }

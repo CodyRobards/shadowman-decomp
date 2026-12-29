@@ -3,7 +3,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void func_802A6448(void *);
-void func_802A6808(void *);
+void update_effect(void *);
 extern f32 D_8007DB8C;
 typedef struct { f32 x, y, z; } Vec3_ACB44;
 typedef struct {
@@ -33,7 +33,7 @@ void func_802ACB44(Obj_ACB44 *arg0)
   }
   if (arg0->field_51 == 0) {
     if (!(arg0->field_50 & 4)) {
-      func_802A6808(arg0);
+      update_effect(arg0);
     }
     i = 0;
     fs1f = *(f32 *)0x216628;

@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #endif
 s32 func_80272144(f32, s32);
 extern u8 gWeaponInfo[];
-extern void *D_8007AFF8;
+extern void *gActor;
 s32 func_80285510(void) {
     u8 *__base_D_212078;
     s32 result;
     __base_D_212078 = gWeaponInfo;
-    result = func_80272144(M2C_FIELD(((M2C_FIELD(D_8007AFF8, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10), 26);
+    result = func_80272144(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10), 26);
     return (result & 0xFF) != 0;
 }

@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8006A4FC;
+extern s32 gBody;
 extern s32 D_8007AFB0;
-extern s32 D_8007AFF8;
+extern s32 gActor;
 extern s32 D_8007B0AC;
 
 void func_8027006C(void) {
-    D_8006A4FC = D_8007B0AC;
-    D_8007AFF8 = D_8007AFB0;
+    gBody = D_8007B0AC;
+    gActor = D_8007AFB0;
 }
 

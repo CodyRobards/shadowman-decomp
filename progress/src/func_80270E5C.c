@@ -37,11 +37,11 @@ typedef struct {
     u8 unk26[0x46];
 } EntityType;
 
-extern Entity *D_8007AFF8;
+extern Entity *gActor;
 extern const EntityType gWeaponInfo[];
 extern u8 D_8007DB80;
 
-void func_80270090(u8);
+void set_actor_state(u8);
 void func_80274468(void);
 void func_80274574(s32);
 void func_80274A3C(Entity *);
@@ -54,78 +54,78 @@ void func_80270E5C(void) {
     u32 flags;
     s32 threshold; f32 fthr;
 
-    D_8007AFF8->flags48 &= ~0x10000;
-    if (D_8007AFF8->effect == 0) {
+    gActor->flags48 &= ~0x10000;
+    if (gActor->effect == 0) {
         return;
     }
-    if (D_8007AFF8->kind == 0x26 && D_8007AFF8->unk38 == 2 && (D_8007AFF8->flags & 0x10000000)) {
-        func_80274A3C(D_8007AFF8);
+    if (gActor->kind == 0x26 && gActor->unk38 == 2 && (gActor->flags & 0x10000000)) {
+        func_80274A3C(gActor);
     }
-    if (!(D_8007AFF8->flags & 0x10000)) {
-        if (D_8007AFF8->kind != 8 && D_8007AFF8->kind != 0x33) {
+    if (!(gActor->flags & 0x10000)) {
+        if (gActor->kind != 8 && gActor->kind != 0x33) {
             func_802753F0();
         }
-        if (D_8007AFF8->reaction == 0) {
-            if (D_8007AFF8->linked == NULL || (D_8007AFF8->linked->effect &= 2) != 0) {
+        if (gActor->reaction == 0) {
+            if (gActor->linked == NULL || (gActor->linked->effect &= 2) != 0) {
                 func_80274574(-1);
             }
         } else {
-fthr = 100 - gWeaponInfo[D_8007AFF8->kind].resistance; damage = D_8007AFF8->effect * fthr * 0.01f; damage *= 0.8f;
-            if (D_8007AFF8->reaction == 0xE && !(D_8007AFF8->flags & 0x2000)) {
-                damage = D_8007AFF8->health;
+fthr = 100 - gWeaponInfo[gActor->kind].resistance; damage = gActor->effect * fthr * 0.01f; damage *= 0.8f;
+            if (gActor->reaction == 0xE && !(gActor->flags & 0x2000)) {
+                damage = gActor->health;
             }
             if (D_8007DB80 == 1) {
-                damage = D_8007AFF8->health;
+                damage = gActor->health;
             }
-            D_8007AFF8->health -= damage;
-            D_8007AFF8->flags48 |= 0x10000;
-            if (D_8007AFF8->flags48 & 0x800) {
-                pct = (s16)gWeaponInfo[D_8007AFF8->kind].health / 100;
-                if (D_8007AFF8->health <= pct * 20) {
-                    D_8007AFF8->flags48 &= ~0x800;
+            gActor->health -= damage;
+            gActor->flags48 |= 0x10000;
+            if (gActor->flags48 & 0x800) {
+                pct = (s16)gWeaponInfo[gActor->kind].health / 100;
+                if (gActor->health <= pct * 20) {
+                    gActor->flags48 &= ~0x800;
                 }
             }
-            if (D_8007AFF8->kind == 0x21) {
-                D_8007AFF8->unk18 = -1;
-                D_8007AFF8->unk22 = -1;
-                D_8007AFF8->unk4F = 0;
+            if (gActor->kind == 0x21) {
+                gActor->unk18 = -1;
+                gActor->unk22 = -1;
+                gActor->unk4F = 0;
             }
-            if (D_8007AFF8->health > 0) {
-                if (!(D_8007AFF8->flags & 0x4000)) {
-                    D_8007AFF8->flags &= ~1;
-                    D_8007AFF8->flags &= ~0x80000;
-                    if (gWeaponInfo[D_8007AFF8->kind].threshold <= damage) {
-                        D_8007AFF8->flags |= 0x80000;
-                        D_8007AFF8->flags48 &= ~0x4000;
+            if (gActor->health > 0) {
+                if (!(gActor->flags & 0x4000)) {
+                    gActor->flags &= ~1;
+                    gActor->flags &= ~0x80000;
+                    if (gWeaponInfo[gActor->kind].threshold <= damage) {
+                        gActor->flags |= 0x80000;
+                        gActor->flags48 &= ~0x4000;
                     } else { damage = 0.0f; }
-                    if (!(D_8007AFF8->flags & 0x80000) && D_8007AFF8->reaction == 0x13) {
-                        D_8007AFF8->effect = 0;
+                    if (!(gActor->flags & 0x80000) && gActor->reaction == 0x13) {
+                        gActor->effect = 0;
                         return;
                     }
-                    if (D_8007AFF8->flags48 & 0x4000) {
-                        D_8007AFF8->effect = 0;
+                    if (gActor->flags48 & 0x4000) {
+                        gActor->effect = 0;
                         return;
                     }
-                    D_8007AFF8->unk54 = 0;
-                    func_80270090(0xC);
+                    gActor->unk54 = 0;
+                    set_actor_state(0xC);
                 }
             } else {
-                if (func_802BA1A0(D_8007AFF8->kind) == 1 && D_8007AFF8->unk56 != 2) {
-                    D_8007AFF8->flags |= 0x2000;
+                if (func_802BA1A0(gActor->kind) == 1 && gActor->unk56 != 2) {
+                    gActor->flags |= 0x2000;
                 }
-                if ((D_8007AFF8->flags & 0x2000) && (D_8007AFF8->unk56 != 3 || func_802BA1A0(D_8007AFF8->kind) == 1)) {
-                    D_8007AFF8->flags48 &= ~0x4000;
-                    D_8007AFF8->flags &= ~1;
-                    func_80270090(0xE);
+                if ((gActor->flags & 0x2000) && (gActor->unk56 != 3 || func_802BA1A0(gActor->kind) == 1)) {
+                    gActor->flags48 &= ~0x4000;
+                    gActor->flags &= ~1;
+                    set_actor_state(0xE);
                 } else {
-                    D_8007AFF8->unk54 = 0;
-                    func_80270090(0);
-                    D_8007AFF8->flags &= ~2;
+                    gActor->unk54 = 0;
+                    set_actor_state(0);
+                    gActor->flags &= ~2;
                     func_80274468();
                 }
-                D_8007AFF8->health = 0;
+                gActor->health = 0;
             }
         }
     }
-    D_8007AFF8->effect = 0;
+    gActor->effect = 0;
 }

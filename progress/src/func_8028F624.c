@@ -48,8 +48,8 @@ typedef struct
   M_73A60 *mesh;
   T_73A60 *tri;
 } H_73A60;
-extern P_73A60 *D_8006A4FC;
-extern G_73A60 *D_8007AFF8;
+extern P_73A60 *gBody;
+extern G_73A60 *gActor;
 extern E_73A60 gWeaponInfo[];
 extern H_73A60 D_8006A510;
 extern void func_802403D4(V3_73A60 *, V3_73A60 *, f32);
@@ -62,8 +62,8 @@ void func_8028F624(V3_73A60 pos)
 {
   V3_73A60 start;
   V3_73A60 end;
-  start = D_8006A4FC->pos;
-  start.y += gWeaponInfo[D_8007AFF8->type].f38;
+  start = gBody->pos;
+  start.y += gWeaponInfo[gActor->type].f38;
   end.x = start.x;
   end.y = pos.y - (*((f32 *) 0x2155F4));
   end.z = start.z;
@@ -72,7 +72,7 @@ void func_8028F624(V3_73A60 pos)
   {
     f32 v;
     T_73A60 *tri = D_8006A510.tri;
-    G_73A60 *state = D_8007AFF8;
+    G_73A60 *state = gActor;
     u16 index = tri->idx;
     M_73A60 *mesh = D_8006A510.mesh;
     f32 y = inline_fn();
@@ -81,11 +81,11 @@ void func_8028F624(V3_73A60 pos)
     v = gWeaponInfo[state->type].f30;
     v = y - v;
     state->kind = D_8006A510.tri->kind;
-    D_8006A4FC->pos.y = v;
+    gBody->pos.y = v;
   }
   else
   {
-    D_8007AFF8->surf = 0;
-    D_8007AFF8->floorY = *((f32 *) 0x2155F8);
+    gActor->surf = 0;
+    gActor->floorY = *((f32 *) 0x2155F8);
   }
 }

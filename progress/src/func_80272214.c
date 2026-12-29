@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8007AFF8;
+extern void *gActor;
 
 f32 func_80272214(f32 arg0) {
     f32 temp_fv1;
@@ -20,7 +20,7 @@ f32 func_80272214(f32 arg0) {
     f32 var_fv0;
 
     temp_fv1 = *(f32 *)0x213FD4;
-    temp_fv1f = M2C_FIELD(D_8007AFF8, f32 *, 0x80);
+    temp_fv1f = M2C_FIELD(gActor, f32 *, 0x80);
     var_fv0 = arg0;
     if (temp_fv1f != temp_fv1) {
         if (!(temp_fv1f < (var_fv0 * var_fv0))) {

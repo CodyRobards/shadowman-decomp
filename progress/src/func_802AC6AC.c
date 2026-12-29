@@ -37,7 +37,7 @@ void func_80299D50(s32, V2AC6AC *, s32 *, f32, f32, s32);
 R2AC6AC *func_8029B14C(V2AC6AC *, V2AC6AC *, f32, f32, s32);
 void func_802A6448(O2AC6AC *);
 void func_802A6508(O2AC6AC *, s32);
-void func_802A6808(O2AC6AC *);
+void update_effect(O2AC6AC *);
 extern s32 D_80036B1C;
 extern T2AC6AC D_8007DB88;
 void func_802AC6AC(O2AC6AC *arg0)
@@ -53,7 +53,7 @@ void func_802AC6AC(O2AC6AC *arg0)
   f32 s;
   f32 adjusted;
   u32 i;
-  func_802A6808(arg0);
+  update_effect(arg0);
   arg0->timer -= D_8007DB88.delta;
   if (arg0->timer <= 0.0f)
   {

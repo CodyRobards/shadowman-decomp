@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8007AFF8;
+extern void *gActor;
 
 void func_80272810_18ed586ae75370f8(void) {
     s32 unset_v1;
-    M2C_FIELD(D_8007AFF8, s8 *, 0x14) = (s8) unset_v1;
+    M2C_FIELD(gActor, s8 *, 0x14) = (s8) unset_v1;
 }

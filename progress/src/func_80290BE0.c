@@ -44,8 +44,8 @@ typedef struct Pl {
 typedef struct S108 { u8 pad[0x10]; s32 f10; u8 pad14[0x58]; } S108;
 typedef struct S52 { u8 pad[8]; s16 f8; u8 pad0A[0x2A]; } S52;
 
-extern Obj *D_8007AFF8;
-extern Pl *D_8006A4FC;
+extern Obj *gActor;
+extern Pl *gBody;
 extern s32 D_800458F0;
 extern s8 D_8007AFBC;
 extern f32 D_8007B264, D_8007B268, D_8007B26C;
@@ -65,7 +65,7 @@ extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } gCamera;
 s32 func_80268AF8(s32);
 s32 func_8026E2F4(s32);
 u8 func_8026F8FC(void);
-void func_80270090(u8);
+void set_actor_state(u8);
 void func_80270E5C(void);
 void func_80272260(void);
 void func_80273BCC(void);
@@ -82,12 +82,12 @@ void func_802918A0(void);
 void func_80291AC8(s32);
 u8 func_80272354(s32, s32);
 u8 func_802725CC(s32);
-void func_80271F88(s32, s32);
+void play_actor_anim(s32, s32);
 void func_80270430(s32);
 void func_802776D8(s32);
 void func_802747B0(void *, s32);
 u8 func_8026F078(s32);
-u8 func_80272100(s32);
+u8 set_state_if_anim_done(s32);
 void func_802705B8(s32);
 void func_80277528(s32);
 void func_80274A90(s32, void *, s32);
@@ -98,7 +98,7 @@ void func_80271F04(s32, s32, s32);
 s32 randomNext(void);
 void func_80108AAC(s32, s32, s32);
 void func_80274204(s32);
-void func_8027206C(s32, s32);
+void force_play_actor_anim(s32, s32);
 u8 func_802757B4(s32, f32);
 void func_8023B094(void *);
 void func_802BC4F0(s32, s32, void *, void *, void *, void *, f32);
@@ -115,14 +115,14 @@ void func_80290BE0(void) {
     D_8007AFBC = 0;
     if (D_800458F0 == 1) {
         func_80276050();
-        func_802D2180(D_8006A4FC);
+        func_802D2180(gBody);
         return;
     }
-    if (!(D_8007AFF8->f44 & 0x10000000) && func_8026E2F4(0x8B) == 0) {
+    if (!(gActor->f44 & 0x10000000) && func_8026E2F4(0x8B) == 0) {
         Obj *p8007AFF8_a1;
         func_802D2B40(9);
         do {
-            p8007AFF8_a1 = D_8007AFF8;
+            p8007AFF8_a1 = gActor;
             p8007AFF8_a1->f44 &= ~0x10;
         } while (0);
         return;
@@ -136,7 +136,7 @@ void func_80290BE0(void) {
     D_8007B268 = f;
     D_8007B26C = f;
     {
-        Obj *p = D_8007AFF8;
+        Obj *p = gActor;
         f32 cc = p->fCC;
         sv = p->f6C;
         p->f48 |= 0x4000;
@@ -149,12 +149,12 @@ void func_80290BE0(void) {
             default: {
                 s = func_80275C80(1);
                 if ((s & 0xFFFF) != 0xFFFF) {
-                    Obj *q = D_8007AFF8;
+                    Obj *q = gActor;
                     q->f94 = 1;
                     q->f92 = s;
                     q->f20 = s;
                     q->fCC = 300.0f;
-                    func_80270090(0xB);
+                    set_actor_state(0xB);
                 }
             }
             }
@@ -170,36 +170,36 @@ void func_80290BE0(void) {
         }
     }
     func_80275D50(0x30, 0x3D);
-    switch (D_8007AFF8->f3B) {
+    switch (gActor->f3B) {
     case 0:
         func_802745C4(10, 10, 10, 0x4B);
         D_8007AFBC = 1;
         return;
     case 1:
-        func_80270090(0xB);
-        D_8007AFF8->f4F = 5;
+        set_actor_state(0xB);
+        gActor->f4F = 5;
         return;
     case 2:
         func_802916D8();
-        p8007AFF8 = D_8007AFF8;
+        p8007AFF8 = gActor;
         p8007AFF8->f44 &= 0xFFFF7FFF;
         if (!(u8)x) {
-            if (func_80272354(7, gWeaponInfo[D_8007AFF8->f40].f10) == 1) break;
+            if (func_80272354(7, gWeaponInfo[gActor->f40].f10) == 1) break;
         }
-        if (D_8007AFF8->f3C != 2 && !(u8)x && D_8007AFF8->f4F == 0) {
-            s = (u16)D_8007AFF8->f20;
-            D_8007AFF8->f20 = -1;
+        if (gActor->f3C != 2 && !(u8)x && gActor->f4F == 0) {
+            s = (u16)gActor->f20;
+            gActor->f20 = -1;
             if (func_802725CC(6) == 1) {
-                if (D_8007AFF8->f3C != 3) break;
+                if (gActor->f3C != 3) break;
                 func_80291AC8(-1);
                 break;
             }
-            D_8007AFF8->f20 = s;
+            gActor->f20 = s;
         }
-        func_80271F88(0x18, 0x7D);
+        play_actor_anim(0x18, 0x7D);
         func_80270430(4);
         {
-            Obj *p = D_8007AFF8;
+            Obj *p = gActor;
             if (p->f94 == 0) break;
             if (p->f20 != -1) break;
             p->f70 = gCamera.f24;
@@ -215,15 +215,15 @@ void func_80290BE0(void) {
         break;
     case 9:
         if (func_8026F078(4) == 1) {
-            func_80270090(2);
+            set_actor_state(2);
             return;
         }
-        func_80272100(7);
+        set_state_if_anim_done(7);
         break;
     case 4:
         func_802705B8(5);
-        if (D_8007AFF8->f3B == 5) {
-            if (D_8007AFF8->f3C == 4) {
+        if (gActor->f3B == 5) {
+            if (gActor->f3C == 4) {
                 if (x == 1) goto L27C;
             }
         }
@@ -238,118 +238,118 @@ void func_80290BE0(void) {
     case 5:
         func_80275B40(0x18, 0x18, 0x18, 0x4B);
         func_80277400(2);
-        if (D_8007AFF8->f3C == 3) return;
+        if (gActor->f3C == 3) return;
         break;
     case 16:
-        func_80270090(2);
+        set_actor_state(2);
         break;
     case 3:
         func_80271370();
         return;
     case 15:
-        func_80271F88(0x1F, 0x64);
+        play_actor_anim(0x1F, 0x64);
         func_80277400(2);
         return;
     case 14:
-        if (D_8007AFF8->f10C[2] == 0x19) {
-            D_8007AFF8->f5A = 1;
-            D_8007AFF8->f44 &= ~0x2000;
+        if (gActor->f10C[2] == 0x19) {
+            gActor->f5A = 1;
+            gActor->f44 &= ~0x2000;
         }
         func_80271F04(0x11, 0x19, 0xA);
-        if (func_80272100(0xD) == 1) {
+        if (set_state_if_anim_done(0xD) == 1) {
             if (D_209890[D_80074BB0].f8 == 0) {
                 func_80108AAC((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
         }
         break;
     case 13:
-        func_80271F88(0x14, 0x4B);
+        play_actor_anim(0x14, 0x4B);
         func_80274204(2);
         break;
     case 6:
         func_802916D8();
         func_80275B40(0x18, 0x18, 0x18, 0x4B);
         func_80277400(0xA);
-        if (D_8007AFF8->f3B != 0xA) return;
+        if (gActor->f3B != 0xA) return;
         {
             s32 v = randomNext();
             s32 a;
-            if (v % 100 < 50 || !(__builtin_fabs(D_8006A4FC->f28 - D_80075590) < 200.0)) a = 0xD;
+            if (v % 100 < 50 || !(__builtin_fabs(gBody->f28 - D_80075590) < 200.0)) a = 0xD;
             else a = 8;
-            func_8027206C(a, 0x64);
+            force_play_actor_anim(a, 0x64);
         }
         return;
     case 10:
         func_802917BC();
         if (x == 1) {
 L27C:
-            func_80270090(0x16);
+            set_actor_state(0x16);
             break;
         }
-        if ((D_8004EC88[0] == (s32)D_8006A4FC || D_8004EC88[1] == (s32)D_8006A4FC)
-            && D_8007AFF8->f80 < 422500.0f
+        if ((D_8004EC88[0] == (s32)gBody || D_8004EC88[1] == (s32)gBody)
+            && gActor->f80 < 422500.0f
             && (D_8002D420 & 0x1800020)) {
-            Obj *p = D_8007AFF8;
+            Obj *p = gActor;
             p->fC8 = p->fC8 + (f32)D_80052770[1];
             if (60.0f < p->fC8) {
                 f32 g = p->f84;
                 g += 180.0f;
                 if (g < 0.0f) g += 360.0f;
                 if (360.0f < g) g -= 360.0f;
-                D_8006A4FC->f1C = g;
-                D_8007AFF8->f2C = (u32)g;
-                func_8023B094(D_8006A4FC);
+                gBody->f1C = g;
+                gActor->f2C = (u32)g;
+                func_8023B094(gBody);
             }
         } else {
-            D_8007AFF8->fC8 = 0;
+            gActor->fC8 = 0;
         }
-        if (D_8007AFF8->fC8 < 60.0f) {
+        if (gActor->fC8 < 60.0f) {
             func_8026F078(0x16);
-            if (func_80272354(7, gWeaponInfo[D_8007AFF8->f40].f10) == 1) break;
+            if (func_80272354(7, gWeaponInfo[gActor->f40].f10) == 1) break;
         }
-        func_802BC4F0(7, 1, D_8007AFF8->f10C, &D_8007558C, (char *)D_8006A4FC + 0x18, (char *)D_8006A4FC + 0x24, D_8007B26C);
-        func_802BC4F0(8, 1, D_8007AFF8->f10C, &D_8007558C, (char *)D_8006A4FC + 0x18, (char *)D_8006A4FC + 0x24, D_8007B264);
-        func_802BC4F0(9, 1, D_8007AFF8->f10C, &D_8007558C, (char *)D_8006A4FC + 0x18, (char *)D_8006A4FC + 0x24, D_8007B268);
-        D_8007AFF8->f54 = 0xA;
-        func_80272100(6);
+        func_802BC4F0(7, 1, gActor->f10C, &D_8007558C, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B26C);
+        func_802BC4F0(8, 1, gActor->f10C, &D_8007558C, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B264);
+        func_802BC4F0(9, 1, gActor->f10C, &D_8007558C, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B268);
+        gActor->f54 = 0xA;
+        set_state_if_anim_done(6);
         return;
     case 22:
         func_802916D8();
         func_802918A0();
         {
-            Obj *p = D_8007AFF8;
+            Obj *p = gActor;
             u16 a = p->f92;
             p->f94 = 1;
             p->f20 = a;
-            func_80270090(0xB);
+            set_actor_state(0xB);
         }
         break;
     case 24:
         func_80275B40(0x18, 0x18, 0x18, 0x4B);
         func_80277400(0x17);
-        if (D_8007AFF8->f3B != 0x17) return;
-        func_8027206C(0x20, 0x64);
-        D_8007AFF8->fC4 = (f32)((randomNext() & 0x1FF) + 0x1FF);
+        if (gActor->f3B != 0x17) return;
+        force_play_actor_anim(0x20, 0x64);
+        gActor->fC4 = (f32)((randomNext() & 0x1FF) + 0x1FF);
         return;
     case 23:
         func_802917BC();
-        D_8007AFF8->f94 = 0;
+        gActor->f94 = 0;
         if (func_802757B4(6, sv) == 1) func_80291AC8(-1);
         {
-            Obj *p = D_8007AFF8;
+            Obj *p = gActor;
             p->fC4 = p->fC4 - (f32)D_80052770[1];
             if (p->fC4 < 0.0f) {
                 p->f20 = -1;
-                func_80270090(0xB);
+                set_actor_state(0xB);
                 break;
             }
-            if (func_80272100(p->f3B) == 1) {
+            if (set_state_if_anim_done(p->f3B) == 1) {
                 func_80291AC8(-1);
                 r = randomNext() % 100;
-                if (r < 0x64) func_8027206C(0xF, 0x64);
-                if (r < 0x46) func_8027206C(0x20, 0x64);
-                if (r < 0x32) func_8027206C(9, 0x64);
-                if (r < 0x19) func_8027206C(7, 0x64);
+                if (r < 0x64) force_play_actor_anim(0xF, 0x64);
+                if (r < 0x46) force_play_actor_anim(0x20, 0x64);
+                if (r < 0x32) force_play_actor_anim(9, 0x64);
+                if (r < 0x19) force_play_actor_anim(7, 0x64);
             }
         }
         break;

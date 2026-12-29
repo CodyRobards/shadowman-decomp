@@ -1,9 +1,9 @@
-extern void *D_8007AFF8;
+extern void *gActor;
 
 void func_8010BCF4(void *arg0) {
     char *temp_a1;
 
-    temp_a1 = *(char **)((char *)D_8007AFF8 + 0x10C);
+    temp_a1 = *(char **)((char *)gActor + 0x10C);
     if (*(s16 *)((char *)(*(void **)(temp_a1 + 0x30)) + (*(s16 *)(temp_a1 + 4)) * 0x38 + 0x2E) == 1) {
         if (*(s16 *)(temp_a1 + 0x16) < *(s32 *)((char *)arg0 + 0x60)) {
             *(s8 *)((char *)arg0 + 0x64) = 1;
@@ -15,5 +15,5 @@ void func_8010BCF4(void *arg0) {
     } else {
         *(s8 *)((char *)arg0 + 0x64) = 0;
     }
-    *(s32 *)((char *)arg0 + 0x60) = *(s16 *)(*(char **)((char *)D_8007AFF8 + 0x10C) + 0x16);
+    *(s32 *)((char *)arg0 + 0x60) = *(s16 *)(*(char **)((char *)gActor + 0x10C) + 0x16);
 }

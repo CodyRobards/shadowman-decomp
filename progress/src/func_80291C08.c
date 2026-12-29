@@ -12,9 +12,9 @@ void func_8023E724(Skeleton *, s32, Muzzle *, Vec *);
 void func_802A1A98(Vec *, Vec *, Vec *, s32, f32, f32, u32);
 void func_802A5EC4(Vec *, Vec *, Weapon *, s32, s32, s32);
 extern Weapon D_2177EC[];
-extern Camera *D_8006A4FC;
+extern Camera *gBody;
 extern Player gCamera;
-extern Actor *D_8007AFF8;
+extern Actor *gActor;
 
 static inline void rotate(f32 *out, f32 *in, f32 *m) {
     f32 x = in[0], y = in[1], z = in[2];
@@ -30,8 +30,8 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
     Vec delta;
     f32 limit;
 
-    func_8023E724(D_8007AFF8->skeleton, muzzle->bone, muzzle, &pos);
-    rotate(&dir.x, &muzzle->dir.x, D_8007AFF8->skeleton->matrices[muzzle->bone]);
+    func_8023E724(gActor->skeleton, muzzle->bone, muzzle, &pos);
+    rotate(&dir.x, &muzzle->dir.x, gActor->skeleton->matrices[muzzle->bone]);
     delta.x = target->x - pos.x;
     delta.y = target->y - pos.y;
     delta.z = target->z - pos.z;
@@ -44,20 +44,20 @@ void func_80291C08(Muzzle *muzzle, Vec *target) {
         func_802A1A98(&pos, &dir, &spin, muzzle->effect, muzzle->m2C, muzzle->m30, muzzle->m34);
     }
     if (fabs(delta.x * dir.x + delta.y * dir.y + delta.z * dir.z) >= limit) {
-        delta.x = gCamera.pos.x - D_8006A4FC->pos.x;
-        delta.y = gCamera.pos.y - (D_8006A4FC->pos.y + 100.0f);
-        delta.z = gCamera.pos.z - D_8006A4FC->pos.z;
+        delta.x = gCamera.pos.x - gBody->pos.x;
+        delta.y = gCamera.pos.y - (gBody->pos.y + 100.0f);
+        delta.z = gCamera.pos.z - gBody->pos.z;
         delta.x += gCamera.dir.x * 20.0f;
         delta.y += gCamera.dir.y * 20.0f;
         delta.z += gCamera.dir.z * 20.0f;
-        func_802A5EC4(&pos, &delta, &D_2177EC[muzzle->weapon], 0, 1, D_8007AFF8->owner);
+        func_802A5EC4(&pos, &delta, &D_2177EC[muzzle->weapon], 0, 1, gActor->owner);
     } else {
-        dir.x = gCamera.pos.x - D_8006A4FC->pos.x;
-        dir.y = gCamera.pos.y - (D_8006A4FC->pos.y + 100.0f);
-        dir.z = gCamera.pos.z - D_8006A4FC->pos.z;
+        dir.x = gCamera.pos.x - gBody->pos.x;
+        dir.y = gCamera.pos.y - (gBody->pos.y + 100.0f);
+        dir.z = gCamera.pos.z - gBody->pos.z;
         dir.x += gCamera.dir.x * 20.0f;
         dir.y += gCamera.dir.y * 20.0f;
         dir.z += gCamera.dir.z * 20.0f;
-        func_802A5EC4(&pos, &dir, &D_2177EC[muzzle->weapon], 0, 1, D_8007AFF8->owner);
+        func_802A5EC4(&pos, &dir, &D_2177EC[muzzle->weapon], 0, 1, gActor->owner);
     }
 }

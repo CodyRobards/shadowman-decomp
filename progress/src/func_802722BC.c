@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8006A4FC;
+extern void *gBody;
 extern f32 D_80075584;
 
 f32 func_802722BC(void) {
     f32 temp_fv0;
     f32 var_fv0f;
 
-    var_fv0f = M2C_FIELD(D_8006A4FC, f32 *, 0x1C) - D_80075584;
+    var_fv0f = M2C_FIELD(gBody, f32 *, 0x1C) - D_80075584;
     if (var_fv0f < 0.0f) {
         var_fv0f += *(f32 *)0x213FE0;
     }

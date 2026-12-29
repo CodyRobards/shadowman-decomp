@@ -30,34 +30,34 @@ s32 func_802D3708(void);
 extern s32 D_80032700;
 extern s32 D_800458F0;
 extern u16 D_80052776;
-extern Obj_8006A4FC *D_8006A4FC;
+extern Obj_8006A4FC *gBody;
 extern S_D_80075568_Position gCamera;
-extern Ent_8007AFF8 *D_8007AFF8;
+extern Ent_8007AFF8 *gActor;
 
 void func_80282740(void) {
     f32 dx, dy, dz, dist;
     s32 snd;
 
-    dx = gCamera.x - D_8006A4FC->x;
-    dy = gCamera.y - D_8006A4FC->y;
-    dz = gCamera.z - D_8006A4FC->z;
+    dx = gCamera.x - gBody->x;
+    dy = gCamera.y - gBody->y;
+    dz = gCamera.z - gBody->z;
     dist = dx * dx + dy * dy + dz * dz;
 
     if (D_800458F0 == 0) {
         if (D_80032700 != 0) {
-            D_8006A4FC->unk64->unkC = 0;
-            D_8006A4FC->unk64->unkE = 0;
+            gBody->unk64->unkC = 0;
+            gBody->unk64->unkE = 0;
             D_80032700 = 0;
-            D_8006A4FC->unk64->unk10 = 0;
+            gBody->unk64->unk10 = 0;
         }
-        if (D_8007AFF8->unk9C > 0) {
+        if (gActor->unk9C > 0) {
             if (func_80108B30() == 0) {
-                D_8007AFF8->unk9C -= D_80052776;
+                gActor->unk9C -= D_80052776;
             }
-        } else if (dist < 2250000.0f && (D_8007AFF8->unk48 & 2)) {
+        } else if (dist < 2250000.0f && (gActor->unk48 & 2)) {
             if (func_802D3708() == 1 && func_80108B30() == 0) {
-                D_8007AFF8->unk9C = 500;
-                func_8023DF7C(D_8006A4FC, D_8007AFF8->unk10C, 1, 0, 0, 2);
+                gActor->unk9C = 500;
+                func_8023DF7C(gBody, gActor->unk10C, 1, 0, 0, 2);
                 switch (randomNext() % 6) {
                 case 1:
                     func_80108AAC(0x36, 0x3F, 0x7FFF);
@@ -79,13 +79,13 @@ void func_80282740(void) {
                 }
             }
         } else if (6250000.0f < dist) {
-            D_8007AFF8->unk9C = 0;
+            gActor->unk9C = 0;
         }
 
-        if (D_8007AFF8->unk1C != 0) {
-            D_8007AFF8->unk1C = 0;
+        if (gActor->unk1C != 0) {
+            gActor->unk1C = 0;
             if (func_80108B30() == 0) {
-                func_8023DF7C(D_8006A4FC, D_8007AFF8->unk10C, 3, 0, 0, 2);
+                func_8023DF7C(gBody, gActor->unk10C, 3, 0, 0, 2);
                 switch (randomNext() % 4) {
                 case 0:
                     snd = 0x3B;
@@ -105,6 +105,6 @@ void func_80282740(void) {
         }
     } else {
         D_80032700 = 1;
-        D_8007AFF8->unk9C = 2000;
+        gActor->unk9C = 2000;
     }
 }

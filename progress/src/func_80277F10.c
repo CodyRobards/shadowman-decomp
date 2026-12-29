@@ -1,7 +1,7 @@
 typedef struct { unsigned char pad_0[24]; int field_18; int field_1C; int field_20; float field_24; float field_28; float field_2C; float field_30; unsigned char pad_34[48]; void * field_64; unsigned char pad_68[24]; int field_80; } Rec;
 extern void *D_8007B0B8;
 extern s32 gView;
-extern s32 D_8006A4FC;
+extern s32 gBody;
 extern s32 loadedObject;
 extern void *D_80045A40;
 s32 func_802244AC(void *, s32);
@@ -22,7 +22,7 @@ void func_80277F10(void) {
         s1->field_18 = 0;
         s1->field_1C = 0;
         s1->field_20 = 0;
-        func_8023B714((s32)s1 + 0x18, v, D_8006A4FC + 0x24);
+        func_8023B714((s32)s1 + 0x18, v, gBody + 0x24);
         s1->field_24 = *(f32 *)0x214300;
         s1->field_28 = *(f32 *)0x214308;
         s1->field_2C = *(f32 *)0x214304;

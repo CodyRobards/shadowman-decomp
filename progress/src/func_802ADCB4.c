@@ -9,7 +9,7 @@ s32 traceLineOfSight(V_ADCB4 *, V_ADCB4 *, f32, s32);
 R_ADCB4 *func_802A5EC4(V_ADCB4 *, V_ADCB4 *, u8 *, s32, s32, s32);
 extern u8 D_00217A0C[];
 extern s32 D_8006A5B4;
-extern I_ADCB4 *D_8007AFF8;
+extern I_ADCB4 *gActor;
 extern P_ADCB4 *D_8007BD4C;
 extern u32 D_8007BD68;
 
@@ -22,8 +22,8 @@ void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
     f32 range;
 
     if (D_8007BD68 < 5) {
-        D_8007AFF8 = arg1->info;
-        if ((D_8007AFF8->flags & 0x08000000) && D_8007AFF8->unk80 < *(f32 *)0x2166B0) {
+        gActor = arg1->info;
+        if ((gActor->flags & 0x08000000) && gActor->unk80 < *(f32 *)0x2166B0) {
             height = *(f32 *)0x2166B4;
             start = D_8007BD4C->pos;
             start.y += height;

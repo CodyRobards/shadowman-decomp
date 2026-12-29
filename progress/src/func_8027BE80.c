@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 s32 randomNext();                                /* extern */
 M2C_UNK func_802776D8(u8, void *);                  /* extern */
 extern u16 D_80052776;
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+extern void *gBody;
+extern void *gActor;
 
 void func_8027BE80(void) {
     void **__base_D_8007AFF8;
     u16 temp_v1;
 
-    __base_D_8007AFF8 = &D_8007AFF8;
+    __base_D_8007AFF8 = &gActor;
     temp_v1 = M2C_FIELD((*__base_D_8007AFF8), u16 *, 0xA0) - D_80052776;
     M2C_FIELD((*__base_D_8007AFF8), u16 *, 0xA0) = temp_v1;
     if ((temp_v1 << 0x10) <= 0) {
@@ -32,10 +32,10 @@ void func_8027BE80(void) {
         func_802776D8(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B), (*__base_D_8007AFF8));
         M2C_FIELD((*__base_D_8007AFF8), u16 *, 0xA0) = 0xFU;
         M2C_FIELD((*__base_D_8007AFF8), u16 *, 0xA0) = (u16) (M2C_FIELD((*__base_D_8007AFF8), u16 *, 0xA0) + (randomNext() % 31));
-        M2C_FIELD(D_8006A4FC, f32 *, 0x10) = (f32) *(f32 *)0x214614;
+        M2C_FIELD(gBody, f32 *, 0x10) = (f32) *(f32 *)0x214614;
     }
-    if ((M2C_FIELD(D_8006A4FC, f32 *, 0x28) - *(f32 *)0x214618) < M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB4)) {
-        M2C_FIELD(D_8006A4FC, f32 *, 0x10) = (f32) *(f32 *)0x21461C;
+    if ((M2C_FIELD(gBody, f32 *, 0x28) - *(f32 *)0x214618) < M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB4)) {
+        M2C_FIELD(gBody, f32 *, 0x10) = (f32) *(f32 *)0x21461C;
     }
 }
 

@@ -16,7 +16,7 @@ typedef struct
   V a;
   V b;
 } T;
-extern T *D_8007AFF8;
+extern T *gActor;
 
 inline static T *inline_fn(T *arg0)
 {
@@ -37,7 +37,7 @@ inline static u32 f2u(f32 f)
 
 void func_8026FCC4(V a, V b, f32 a6)
 {
-  T *t = D_8007AFF8;
+  T *t = gActor;
   if (!(t->flags & 0x400))
   {
     do
@@ -51,7 +51,7 @@ void func_8026FCC4(V a, V b, f32 a6)
     while (0);
     t->b.z = b.z;
     inline_fn(t)->b7C = f2u(a6);
-    t = D_8007AFF8;
+    t = gActor;
     t->b53 = 0;
     t->flags |= 0x400;
   }

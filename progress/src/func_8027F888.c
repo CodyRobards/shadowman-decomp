@@ -7,8 +7,8 @@ typedef struct {
   char pad0[0x90]; s16 unk90; char pad92[0xC]; s16 unk9E; s16 unkA0; char padA2[0x1A];
   Vec3 base; Vec3 pos; f32 angle;
 } Obj;
-extern Cam *D_8006A4FC;
-extern Obj *D_8007AFF8;
+extern Cam *gBody;
+extern Obj *gActor;
 
 void func_8027F888(void)
 {
@@ -18,23 +18,23 @@ void func_8027F888(void)
   f32 zero;
   f32 a;
 
-  cam = D_8006A4FC;
+  cam = gBody;
   cam->rot.x = 0.0f;
-  a = D_8007AFF8->angle + *(f32 *)0x214970;
+  a = gActor->angle + *(f32 *)0x214970;
   zero = cam->rot.x;
   if (a < zero)
     a += *(f32 *)0x214974;
   if (*(f32 *)0x214978 < a)
     a -= *(f32 *)0x214978;
-  D_8007AFF8->angle = a;
+  gActor->angle = a;
   cam->rot.y = a;
   cam->rot.z = zero;
   func_8023B714(&cam->rot, mtx, &cam->out);
-  func_8023A0DC(zero, zero, (f32)(randomNext() % D_8007AFF8->unk9E), &v, mtx);
-  D_8007AFF8->pos.x = D_8007AFF8->base.x + v.x;
-  D_8007AFF8->pos.y = D_8007AFF8->base.y + v.y;
-  D_8007AFF8->pos.z = D_8007AFF8->base.z + v.z;
-  D_8007AFF8->unk90 = 1;
-  D_8007AFF8->unkA0 = (randomNext() & 0xFF) + 0x7F;
+  func_8023A0DC(zero, zero, (f32)(randomNext() % gActor->unk9E), &v, mtx);
+  gActor->pos.x = gActor->base.x + v.x;
+  gActor->pos.y = gActor->base.y + v.y;
+  gActor->pos.z = gActor->base.z + v.z;
+  gActor->unk90 = 1;
+  gActor->unkA0 = (randomNext() & 0xFF) + 0x7F;
 }
 

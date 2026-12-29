@@ -9,10 +9,10 @@ typedef struct { char pad0[0x28]; f32 unk28; } Q738C8;
 void normalizeVec(f32 *);
 void func_802403F8(f32 *, f32 *, s32, s32);
 extern K738C8 gWeaponInfo[];
-extern Q738C8 *D_8006A4FC;
+extern Q738C8 *gBody;
 extern C738C8 D_8006A510;
 extern f32 D_8007AFE4;
-extern P738C8 *D_8007AFF8;
+extern P738C8 *gActor;
 
 f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
 {
@@ -24,25 +24,25 @@ f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
     start[1] = 0.0f;
     start[2] = dz;
     normalizeVec(start);
-    start[0] *= D_8007AFF8->unk3E;
-    start[2] *= D_8007AFF8->unk3E;
+    start[0] *= gActor->unk3E;
+    start[2] *= gActor->unk3E;
     start[0] += pos.x;
     start[1] += pos.y + D_8007AFE4;
     start[2] += pos.z;
     end[0] = start[0];
     end[1] = pos.y - *(f32 *)0x21412C;
     end[2] = start[2];
-    if (D_8007AFF8->unk48 & 0x40000) {
+    if (gActor->unk48 & 0x40000) {
         func_802403F8(start, end, 0x40A00000, 7);
     } else {
         func_802403F8(start, end, 0x40A00000, 3);
     }
-    D_8007AFF8->unk8C = *(f32 *)0x214130;
+    gActor->unk8C = *(f32 *)0x214130;
     c = &D_8006A510;
     if (c->type == 1 && c->unk98 == 0) {
-        D_8007AFF8->unk8C = -c->unk8C->unk1C[c->unk90->unk8].b;
-        return c->pos[1] - gWeaponInfo[D_8007AFF8->unk40].unk30;
+        gActor->unk8C = -c->unk8C->unk1C[c->unk90->unk8].b;
+        return c->pos[1] - gWeaponInfo[gActor->unk40].unk30;
     }
-    return D_8006A4FC->unk28 - *(f32 *)0x214134;
+    return gBody->unk28 - *(f32 *)0x214134;
 }
 

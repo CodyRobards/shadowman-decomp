@@ -2,7 +2,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *func_80299D50(s32, s32, s32, f32, f32, s32);
 void func_802A6448(void *);
-void func_802A6808(void);
+void update_effect(void);
 
 typedef struct {
     f32 x, y, z;
@@ -34,7 +34,7 @@ void func_802AD6AC(Rec_func_802AD6AC_arg0 *arg0) {
     u32 i;
 
     if (arg0->m51 == 0) {
-        func_802A6808();
+        update_effect();
         range = *(f32 *)0x216678;
         base = *(f32 *)0x21667C;
         vel.x = vel.z = 0.0f;

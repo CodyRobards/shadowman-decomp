@@ -60,7 +60,7 @@ f32 func_8025D960(TrailVec *);
 void func_8023FA1C(TrailVec *, TrailVec *, TrailQuat *);
 void func_8023F818(TrailQuat *, f32);
 void func_8023F58C(void *, void *, void *);
-void func_802A6808(TrailObject *);
+void update_effect(TrailObject *);
 void func_802AAFC8(TrailObject *object)
 {
   u32 trail = 0;
@@ -90,7 +90,7 @@ base->points[trail][i].z = base->points[trail][i-1].z + randomOffset(8.0f);
   while (trail < 5U);
   if (!(object->flags & 4))
   {
-    func_802A6808(object);
+    update_effect(object);
     if (object->definition->entries[object->entry].flags & 1)
     {
       object->velocity.y -= D_8007DB78.step * 0.9f;

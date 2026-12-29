@@ -40,7 +40,7 @@ typedef struct {
     u8 pad30[0x3C];
 } ActorTuning;
 
-extern ActorState *D_8007AFF8;
+extern ActorState *gActor;
 extern ActorTuning D_00212078[];
 extern u8 D_80035400[], D_80035408[];
 
@@ -51,9 +51,9 @@ s32 func_8026F8FC(void);
 f32 func_80272260(void);
 void func_80275B84(s32, f32);
 void func_802745C4(s32, s32, s32, s32);
-void func_80270090(u8);
-s32 func_80271F88(s32, s32);
-s32 func_8027206C(s32, s32);
+void set_actor_state(u8);
+s32 play_actor_anim(s32, s32);
+s32 force_play_actor_anim(s32, s32);
 s32 func_8026FDD8(f32, s32);
 s32 func_80272354(s32, s32);
 s32 func_802725CC(s32);
@@ -68,7 +68,7 @@ void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32);
 void func_802747B0(void *, s32);
 s32 func_8026F480(u8, f32);
-s32 func_80272100(s32);
+s32 set_state_if_anim_done(s32);
 void func_80275274(s32, s32, s32);
 s32 func_802757B4(s32, f32);
 void func_80271370(void);
@@ -88,44 +88,44 @@ void func_80288F70(void) {
 
     func_80273BCC();
     func_80270E5C();
-    if (D_8007AFF8->unk3B != 0x17) {
+    if (gActor->unk3B != 0x17) {
         func_8026EE9C(0x17);
     }
     if (!(u8)func_8026F8FC()) {
         return;
     }
     func_80272260();
-    speed = D_8007AFF8->unk6C;
+    speed = gActor->unk6C;
     func_80275B84(0x12, speed);
 
-    switch (D_8007AFF8->unk3B) {
+    switch (gActor->unk3B) {
     case 0:
         func_802745C4(0x18, 0x1A, 0x19, 0x4B);
         return;
     case 1:
-        if (D_8007AFF8->unk0C) {
-            func_80270090(4);
+        if (gActor->unk0C) {
+            set_actor_state(4);
             break;
         }
-        if (D_8007AFF8->unk38 == 4) {
-            func_80271F88(0x1F, 0x4B);
+        if (gActor->unk38 == 4) {
+            play_actor_anim(0x1F, 0x4B);
         } else {
-            func_80271F88(3, 0x4B);
-            action = D_8007AFF8->unk10C;
+            play_actor_anim(3, 0x4B);
+            action = gActor->unk10C;
             action->unk1C &= 2;
             if (action->unk1C) {
-                func_8027206C(6, 0x4B);
+                force_play_actor_anim(6, 0x4B);
             }
         }
-        if ((u8)func_8026FDD8(D_00212078[D_8007AFF8->unk40].unk2C, 0x12) == 1 &&
-            D_8007AFF8->unk38) {
-            func_8027206C(0x12, 0x64);
-            D_8007AFF8->unk3C = 2;
-            func_80270090(0x10);
+        if ((u8)func_8026FDD8(D_00212078[gActor->unk40].unk2C, 0x12) == 1 &&
+            gActor->unk38) {
+            force_play_actor_anim(0x12, 0x64);
+            gActor->unk3C = 2;
+            set_actor_state(0x10);
         }
         return;
     case 2: {
-        ActorState *actor = D_8007AFF8;
+        ActorState *actor = gActor;
         s32 arg1 = 7;
         s32 arg2;
         u32 flags;
@@ -144,19 +144,19 @@ void func_80288F70(void) {
             return;
         }
         func_80270430(4);
-        if (D_8007AFF8->unk3C == 3) {
-            if (D_8007AFF8->unk10) {
-                func_80271F88(4, 0x7D);
+        if (gActor->unk3C == 3) {
+            if (gActor->unk10) {
+                play_actor_anim(4, 0x7D);
                 func_80274F0C(0x12, speed);
                 break;
             }
-            func_80271F88(0x13, 0x7D);
+            play_actor_anim(0x13, 0x7D);
             func_80274F0C(4, speed);
             break;
         }
-        func_80271F88(4, 0x7D);
+        play_actor_anim(4, 0x7D);
         tab2 = D_00212078;
-        tuning = tab2 + (D_8007AFF8->unk40);
+        tuning = tab2 + (gActor->unk40);
         func_80274000(tuning->unk1C, tuning->unk20, 0x15);
         break;
     }
@@ -172,7 +172,7 @@ void func_80288F70(void) {
     case 5:
         func_80275B40(4, 0x13, 0x13, 0x4B);
         func_80277400(2);
-        if (D_8007AFF8->unk3C == 3) {
+        if (gActor->unk3C == 3) {
             return;
         }
         break;
@@ -180,46 +180,46 @@ void func_80288F70(void) {
         func_802747B0(D_80035408, 4);
         break;
     case 9:
-        if ((u8)func_8026F480(2, D_00212078[D_8007AFF8->unk40].unk10) == 1) {
+        if ((u8)func_8026F480(2, D_00212078[gActor->unk40].unk10) == 1) {
             return;
         }
-        func_80272100(7);
+        set_state_if_anim_done(7);
         break;
     case 18:
         func_80275274(0x12, 0x4B, 2);
         break;
     case 16:
-        D_8007AFF8->unk54 = 0x1E;
-        func_80271F88(9, 0x64);
+        gActor->unk54 = 0x1E;
+        play_actor_anim(9, 0x64);
         if ((u8)func_802757B4(6, speed) == 1) {
-            func_8027206C(0x13, 0x7D);
+            force_play_actor_anim(0x13, 0x7D);
             return;
         }
-        if (D_8007AFF8->unk3C == 3) {
-            if ((u8)func_80272100(4) == 1) {
-                func_8027206C(0x13, 0x7D);
+        if (gActor->unk3C == 3) {
+            if ((u8)set_state_if_anim_done(4) == 1) {
+                force_play_actor_anim(0x13, 0x7D);
             }
-        } else if ((u8)func_80272100(2) == 1) {
-            func_8027206C(0x13, 0x7D);
+        } else if ((u8)set_state_if_anim_done(2) == 1) {
+            force_play_actor_anim(0x13, 0x7D);
         }
         break;
     case 3:
         func_80271370();
         return;
     case 15:
-        func_80271F88(5, 0x64);
+        play_actor_anim(5, 0x64);
         func_80277400(2);
         return;
     case 14:
-        if (D_8007AFF8->unk10C->unk04 == 0x1C) {
-            D_8007AFF8->unk5A = 1;
-            D_8007AFF8->unk44 &= ~0x2000;
+        if (gActor->unk10C->unk04 == 0x1C) {
+            gActor->unk5A = 1;
+            gActor->unk44 &= ~0x2000;
         }
         func_80271F04(0x1E, 0x1C, 0xA);
-        func_80272100(0xD);
+        set_state_if_anim_done(0xD);
         break;
     case 13:
-        func_80271F88(0x1B, 0x4B);
+        play_actor_anim(0x1B, 0x4B);
         func_80274204(2);
         break;
     case 21:
@@ -230,38 +230,38 @@ void func_80288F70(void) {
         func_80277400(0xA);
         break;
     case 10:
-        D_8007AFF8->unk54 = 0xA;
+        gActor->unk54 = 0xA;
         func_8026F288(2, speed);
-        func_80271F88(0xD, 0x64);
-        func_80272100(2);
-        if (D_8007AFF8->unk3B == 2) {
-            func_8027206C(4, 0x4B);
+        play_actor_anim(0xD, 0x64);
+        set_state_if_anim_done(2);
+        if (gActor->unk3B == 2) {
+            force_play_actor_anim(4, 0x4B);
         }
         return;
     case 19:
-        D_8007AFF8->unk3C = 4;
+        gActor->unk3C = 4;
         if ((u8)func_8026F288(2, speed) == 1 ||
             (u8)func_802725CC(6) == 1) {
             break;
         }
-        ((s32 (*)(s32, f32))func_80272354)(7, D_00212078[D_8007AFF8->unk40].unk10);
-        func_80271F88(0x13, 0x7D);
+        ((s32 (*)(s32, f32))func_80272354)(7, D_00212078[gActor->unk40].unk10);
+        play_actor_anim(0x13, 0x7D);
         func_802754B0();
         break;
     case 23:
-        D_8007AFF8->unk48 |= 0x4000;
+        gActor->unk48 |= 0x4000;
         if ((u8)func_8026F288(2, speed) == 1) {
             break;
         }
-        func_80271F88(0xA, 0x19);
-        D_8007AFF8->unk54 = 0xA;
-        func_80272100(2);
-        if (D_8007AFF8->unk3B == 2) {
+        play_actor_anim(0xA, 0x19);
+        gActor->unk54 = 0xA;
+        set_state_if_anim_done(2);
+        if (gActor->unk3B == 2) {
             actionId = 4;
             actionFrames = 0x4B;
-            D_8007AFF8->unk48 &= ~0x4000;
+            gActor->unk48 &= ~0x4000;
 change_action:
-            func_8027206C(actionId, actionFrames);
+            force_play_actor_anim(actionId, actionFrames);
         }
         break;
     }

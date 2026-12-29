@@ -8,9 +8,9 @@ extern void func_8023A0DC(f32, f32, f32, Vec *, void *);
 extern void func_80273C5C(void);
 extern void func_80276EC0(f32, f32, f32, s16);
 extern s32 D_80052770[];
-extern Camera *D_8006A4FC;
+extern Camera *gBody;
 extern Out *D_8007AFDC;
-extern Actor *D_8007AFF8;
+extern Actor *gActor;
 
 void func_80273E28(void) {
     Vec accel;
@@ -22,12 +22,12 @@ void func_80273E28(void) {
     Entry *e;
     Camera *cam;
 
-    if (!(D_8007AFF8->unk44 & 0x10000000)) {
+    if (!(gActor->unk44 & 0x10000000)) {
         sumY = 0.0f;
         sumX = sumY;
         sumZ = sumY;
-        cam = D_8006A4FC;
-        anim = D_8007AFF8->unk10C;
+        cam = gBody;
+        anim = gActor->unk10C;
         x = cam->vel.x;
         y = cam->vel.y;
         z = cam->vel.z;
@@ -39,18 +39,18 @@ void func_80273E28(void) {
             z += accel.z;
             x *= damp;
             z *= damp;
-            if (D_8007AFF8->unk10C->unk1C & 0x20) {
+            if (gActor->unk10C->unk1C & 0x20) {
                 y *= damp;
             }
             sumX += x;
             sumY += y;
             sumZ += z;
         }
-        D_8006A4FC->vel.x = x;
-        D_8006A4FC->vel.y = y;
-        D_8006A4FC->vel.z = z;
-        if (!(D_8007AFF8->unk44 & 0x100000)) {
-            func_80276EC0(sumX, sumY, sumZ, D_8007AFF8->unk10C->unk1C);
+        gBody->vel.x = x;
+        gBody->vel.y = y;
+        gBody->vel.z = z;
+        if (!(gActor->unk44 & 0x100000)) {
+            func_80276EC0(sumX, sumY, sumZ, gActor->unk10C->unk1C);
         } else {
             D_8007AFDC->unk1C.x = sumX;
             D_8007AFDC->unk1C.y = sumY;

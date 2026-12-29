@@ -10,21 +10,21 @@ typedef struct { u8 pad0[0x18]; V78B74 unk18; V78B74 unk24; } Q78B74;
 typedef struct { u8 pad0[0x134]; s32 unk134; s32 unk138; } G78B74;
 typedef struct { u8 unk0; u8 unk1; } B78B74;
 void func_8027003C(s32);
-void func_8027206C(s32, s32);
+void force_play_actor_anim(s32, s32);
 s32 func_801043F8(s32, s32, s32);
 s32 func_8010B5CC(s32, s32);
-void func_80270090(s32);
+void set_actor_state(s32);
 void func_8026F6BC(s32);
 void func_8027006C(void);
 extern G78B74 D_80045930;
-extern P78B74 *D_8007AFF8;
+extern P78B74 *gActor;
 extern B78B74 D_8007AFE0;
 extern O78B74 *D_8007B0C0;
 extern s16 D_8004EC28;
 extern u8 D_8004EC84;
 extern s32 D_8007B018[];
 extern u8 D_800313F8[], D_8003188C[], D_800318E4[], D_8004ED60[], D_8004ECB8[], D_278900[];
-extern Q78B74 *D_8006A4FC;
+extern Q78B74 *gBody;
 extern V78B74 D_8007B0C8;
 extern V78B74 D_8007B0D8;
 
@@ -34,18 +34,18 @@ void func_80278B74(s32 arg0) {
 
     func_8027003C(arg0);
     D_80045930.unk134 = arg0;
-    D_80045930.unk138 = D_8007AFF8->unk10C;
+    D_80045930.unk138 = gActor->unk10C;
     D_8007AFE0.unk1 = 0;
-    func_8027206C(0xF, 0);
-    D_8007AFF8->unk44 |= 0x200208A;
+    force_play_actor_anim(0xF, 0);
+    gActor->unk44 |= 0x200208A;
     v = func_801043F8(0x168, 2, 0);
-    D_8007AFF8->unk94 = v;
-    D_8007AFF8->unk92 = v >> 16;
-    D_8007B0C0 = o = (O78B74 *)func_8010B5CC(D_8007AFF8->unk94, D_8007AFF8->unk92);
+    gActor->unk94 = v;
+    gActor->unk92 = v >> 16;
+    D_8007B0C0 = o = (O78B74 *)func_8010B5CC(gActor->unk94, gActor->unk92);
     o->unk0 = 4;
     D_8004EC28 = -1;
     D_8004EC84 = 0;
-    func_80270090(2);
+    set_actor_state(2);
     func_8026F6BC(0x2E);
     do { func_8026F6BC(7); } while (0);
     {
@@ -53,7 +53,7 @@ void func_80278B74(s32 arg0) {
     f32 x = *(f32 *)0x21436C;
     f32 y = *(f32 *)0x214370;
     f32 z = *(f32 *)0x214374;
-    D_8007AFF8->unk9E = D_8007AFF8->unk5A;
+    gActor->unk9E = gActor->unk5A;
     o->unk28 = -3;
     o->unk104 = o->unk74;
     o->unk56 = 7;
@@ -74,12 +74,12 @@ void func_80278B74(s32 arg0) {
     o->unk4C = 0x11;
     o->unk120 = D_800318E4;
     o->unk134 = 0;
-    D_8006A4FC->unk24.x = x;
-    D_8006A4FC->unk24.y = y;
-    D_8006A4FC->unk24.z = z;
+    gBody->unk24.x = x;
+    gBody->unk24.y = y;
+    gBody->unk24.z = z;
     }
-    D_8007B0C8 = D_8006A4FC->unk24;
-    D_8007B0D8 = D_8006A4FC->unk18;
+    D_8007B0C8 = gBody->unk24;
+    D_8007B0D8 = gBody->unk18;
     o->unk124 = D_278900;
     func_8027006C();
 }

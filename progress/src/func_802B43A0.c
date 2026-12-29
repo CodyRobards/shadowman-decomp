@@ -7,7 +7,7 @@ s32 func_8025D960(void *);
 s32 func_80299D50(s32, s32, s32, f32, f32, s32);
 s32 func_802A6448(void *);
 s32 func_802A6508(void *, s32);
-s32 func_802A6808();
+s32 update_effect();
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { f32 w, x, y, z; } Quat;
 typedef struct { char pad0[0x24]; Vec3 v24; } D75568_t;
@@ -39,7 +39,7 @@ void func_802B43A0(Rec *r) {
     u32 i;
 
     if (r->m51 == 0) {
-        func_802A6808();
+        update_effect();
         r->v84.x += r->v90.x;
         r->v84.y += r->v90.y;
         r->v84.z += r->v90.z;

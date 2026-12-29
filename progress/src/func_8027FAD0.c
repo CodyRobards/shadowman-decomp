@@ -18,15 +18,15 @@ typedef struct {
     void *unk114;
 } S7FAD0;
 extern u8 D_800321A8[];
-extern O7FAD0 *D_8006A4FC;
-extern S7FAD0 *D_8007AFF8;
+extern O7FAD0 *gBody;
+extern S7FAD0 *gActor;
 extern s32 D_8007B110;
 extern s32 randomNext(void);
 extern void func_8023A0DC(f32, f32, f32, void *, void *);
 extern void func_8023B714(void *, void *, void *);
 extern void func_8027003C(void);
 extern void func_8027006C(void);
-extern void func_8027206C(s32, s32);
+extern void force_play_actor_anim(s32, s32);
 
 void func_8027FAD0(void) {
     f32 sp18[12];
@@ -34,31 +34,31 @@ void func_8027FAD0(void) {
 
     D_8007B110 = 0x4B0;
     func_8027003C();
-    D_8007AFF8->unk114 = D_800321A8;
-    D_8007AFF8->unk44 |= 4;
-    D_8007AFF8->unkB0.x = D_8006A4FC->unk24.x;
-    D_8007AFF8->unkB0.y = D_8006A4FC->unk24.y;
-    D_8007AFF8->unkB0.z = D_8006A4FC->unk24.z;
-    D_8007AFF8->unk9C = 0x12C;
-    D_8007AFF8->unkBC.x = D_8006A4FC->unk24.x;
+    gActor->unk114 = D_800321A8;
+    gActor->unk44 |= 4;
+    gActor->unkB0.x = gBody->unk24.x;
+    gActor->unkB0.y = gBody->unk24.y;
+    gActor->unkB0.z = gBody->unk24.z;
+    gActor->unk9C = 0x12C;
+    gActor->unkBC.x = gBody->unk24.x;
     {
-        D_8007AFF8->unkBC.y = D_8006A4FC->unk24.y + *(f32 *)0x21497C;
+        gActor->unkBC.y = gBody->unk24.y + *(f32 *)0x21497C;
     }
-    D_8007AFF8->unkBC.z = D_8006A4FC->unk24.z;
-    D_8007AFF8->unk9E = 0x320;
-    D_8007AFF8->unk48 &= ~0x40;
-    D_8006A4FC->unk18.x = 0.0f;
+    gActor->unkBC.z = gBody->unk24.z;
+    gActor->unk9E = 0x320;
+    gActor->unk48 &= ~0x40;
+    gBody->unk18.x = 0.0f;
     {
         s32 r = randomNext();
-        D_8006A4FC->unk18.z = 0.0f;
-        D_8006A4FC->unk18.y = r % 360;
+        gBody->unk18.z = 0.0f;
+        gBody->unk18.y = r % 360;
     }
-    func_8023B714(&D_8006A4FC->unk18, sp18, &D_8006A4FC->unk24);
-    func_8023A0DC(0.0f, 0.0f, randomNext() % D_8007AFF8->unk9C, sp48, sp18);
-    D_8007AFF8->unkA2 = (randomNext() & 0x3F) + 0x3F;
-    D_8006A4FC->unk18.y = randomNext() % 360;
-    D_8007AFF8->unk90 = 0;
-    func_8027206C(0, 0);
-    D_8007AFF8->unk44 = (D_8007AFF8->unk44 & ~2) | 0x100000;
+    func_8023B714(&gBody->unk18, sp18, &gBody->unk24);
+    func_8023A0DC(0.0f, 0.0f, randomNext() % gActor->unk9C, sp48, sp18);
+    gActor->unkA2 = (randomNext() & 0x3F) + 0x3F;
+    gBody->unk18.y = randomNext() % 360;
+    gActor->unk90 = 0;
+    force_play_actor_anim(0, 0);
+    gActor->unk44 = (gActor->unk44 & ~2) | 0x100000;
     func_8027006C();
 }

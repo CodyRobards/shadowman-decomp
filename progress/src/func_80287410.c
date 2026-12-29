@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_802D2180(s32);                         /* extern */
 extern s32 D_800458F0;
-extern s32 D_8006A4FC;
+extern s32 gBody;
 
 void func_80287410(void) {
     if (D_800458F0 != 0) {
-        func_802D2180(D_8006A4FC);
+        func_802D2180(gBody);
     }
 }
 

@@ -3,7 +3,7 @@ typedef struct { char pad[4]; f32 x; f32 y; f32 z; char pad2[0x34-0x10]; } V;
 typedef struct { char p0[0xC]; u16 *list; char p1[0x92-0x10]; u16 cur; char p2[0xA8-0x94]; s16 a8; char p3[0xB0-0xAA]; f32 bx, by, bz; char p4[4]; s32 c0; } S;
 extern P gCamera;
 extern V *D_80036944;
-extern S *D_8007AFF8;
+extern S *gActor;
 extern u16 D_8007B0FC;
 extern f32 fabsf(f32);
 
@@ -16,7 +16,7 @@ void func_8027A428(void) {
     V *v;
     V *row;
 
-    l = D_8007AFF8->list;
+    l = gActor->list;
     best = *l++;
     i = 0;
     row = D_80036944;
@@ -26,17 +26,17 @@ void func_8027A428(void) {
         d = fabsf(gCamera.x - v->x) + fabsf(gCamera.z - v->z);
         l++;
         if (max < d) {
-            D_8007AFF8->bx = v->x;
+            gActor->bx = v->x;
             max = d;
-            D_8007AFF8->by = v->y;
+            gActor->by = v->y;
             best = D_8007B0FC;
-            D_8007AFF8->bz = v->z;
+            gActor->bz = v->z;
         }
         i++;
     } while (i < 2);
-    if ((s16)best != D_8007AFF8->cur) {
-        D_8007AFF8->c0 = 0;
-        D_8007AFF8->a8 = 0;
-        D_8007AFF8->cur = best;
+    if ((s16)best != gActor->cur) {
+        gActor->c0 = 0;
+        gActor->a8 = 0;
+        gActor->cur = best;
     }
 }

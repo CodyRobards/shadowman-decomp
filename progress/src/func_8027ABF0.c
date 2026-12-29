@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 randomNext();                                /* extern */
 f32 func_80272260();                                /* extern */
-extern void *D_8007AFF8;
+extern void *gActor;
 
 void func_8027ABF0(void) {
     void **__base_D_8007AFF8;
     f32 temp_fv0;
     f32 var_fv0f;
 
-    __base_D_8007AFF8 = &D_8007AFF8;
+    __base_D_8007AFF8 = &gActor;
     if ((M2C_FIELD((*__base_D_8007AFF8), u16 *, 0x96) == 0) && (M2C_FIELD((*__base_D_8007AFF8), s16 *, 0xA4) == 0)) {
         var_fv0f = func_80272260() + *(f32 *)0x2144C4;
         if (var_fv0f < 0.0f) {

@@ -4,7 +4,7 @@ s32 randomNext();                                /* extern */
 f32 randomOffset(f32);                             /* extern */
 s32 func_8029B14C(void *, f32 *, f32, f32, s32); /* extern */
 s32 func_802A6448(void *);                      /* extern */
-s32 func_802A6808();                            /* extern */
+s32 update_effect();                            /* extern */
 extern s32 D_8007DB88;
 
 void func_802AD310(void *arg0) {
@@ -15,7 +15,7 @@ void func_802AD310(void *arg0) {
     unsigned var_s0_2;
     void *temp_v0;
 
-    func_802A6808();
+    update_effect();
     temp_fv0 = (*(f32 *)((char *)(arg0) + 0x30)) - (*(f32 *)((char *)(&D_8007DB88) + 4));
     (*(f32 *)((char *)(arg0) + 0x30)) = temp_fv0;
     if (temp_fv0 <= 0.0f) {

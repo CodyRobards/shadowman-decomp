@@ -27,9 +27,9 @@ u32 randomNext(void);
 void func_8023A0DC(f32, f32, f32, V_6870 *, void *);
 f32 func_802759C4(f32);
 unsigned int func_802A5EC4(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
-extern O_6870 *D_8006A4FC;
+extern O_6870 *gBody;
 extern G_6870 gCamera;
-extern I_6870 *D_8007AFF8;
+extern I_6870 *gActor;
 extern u8 D_00217C0C[];
 inline static s32 Rand_6870(s32 n)
 {
@@ -50,21 +50,21 @@ void func_80286870(void)
   s32 b;
   f32 temp;
   off.x = 0.0f;
-  off.y = D_8006A4FC->height - (*((f32 *) 0x214F88));
+  off.y = gBody->height - (*((f32 *) 0x214F88));
   off.z = 0.0f;
-  func_8023A0DC(*((f32 *) 0x214F84), (short) ((unsigned int) off.x), 90.0f, &pos, (*D_8006A4FC).mtx);
-  pos.x += D_8006A4FC->pos.x;
-  pos.y += D_8006A4FC->pos.y;
-  pos.z += D_8006A4FC->pos.z;
+  func_8023A0DC(*((f32 *) 0x214F84), (short) ((unsigned int) off.x), 90.0f, &pos, (*gBody).mtx);
+  pos.x += gBody->pos.x;
+  pos.y += gBody->pos.y;
+  pos.z += gBody->pos.z;
   a = Rand_6870(60) + 1;
   b = Rand_6870(60) + 1;
   a -= *((f32 *) 0x214F8C);
-  vel.x = (gCamera.pos.x - D_8006A4FC->pos.x) + a;
+  vel.x = (gCamera.pos.x - gBody->pos.x) + a;
   temp = b - (*((f32 *) 0x214F8C));
-  vel.y = (gCamera.pos.y - D_8006A4FC->pos.y) + temp;
-  vel.z = (gCamera.pos.z - D_8006A4FC->pos.z) - a;
+  vel.y = (gCamera.pos.y - gBody->pos.y) + temp;
+  vel.z = (gCamera.pos.z - gBody->pos.z) - a;
   vel.y = inline_fn(vel.y);
-  func_802A5EC4(&pos, &vel, D_00217C0C, 0, 1, D_8007AFF8->unk40);
+  func_802A5EC4(&pos, &vel, D_00217C0C, 0, 1, gActor->unk40);
 }
 
 

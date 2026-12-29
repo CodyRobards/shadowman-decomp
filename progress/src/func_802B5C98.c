@@ -1,7 +1,7 @@
 extern f32 D_8007DB88[];
 s32 func_802A6448();
 s32 func_802A6508();
-s32 func_802A6808();
+s32 update_effect();
 
 typedef struct {
   char pad0[0x30]; f32 f30; char pad34[0x1D]; s8 f51; char pad52[0x32]; f32 f84; f32 f88; f32 f8C; f32 f90; f32 f94; f32 f98;
@@ -9,7 +9,7 @@ typedef struct {
 
 void func_802B5C98(Obj *o) {
   if (o->f51 == 0) {
-    func_802A6808();
+    update_effect();
     o->f84 += o->f90;
     o->f88 += o->f94;
     o->f8C += o->f98;

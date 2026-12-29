@@ -1,10 +1,10 @@
 extern s32 func_80241504(s32, s32, f32, void *, f32);
 extern void func_80267F78(f32, s32, s32, s32);
 extern char gWeaponInfo[];
-extern s32 D_8006A4FC;
+extern s32 gBody;
 extern u8 D_80075518[];
 extern char D_8007558C[];
-extern u8 *D_8007AFF8;
+extern u8 *gActor;
 s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
 {
   f32 a2;
@@ -32,9 +32,9 @@ s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
       char *table = gWeaponInfo;
       if (func_80241504(arg0, arg1, a2, p + 0x24, y) != 0)
       {
-        s32 idx = D_8007AFF8[0x40];
+        s32 idx = gActor[0x40];
         s32 v = table[(idx * 0x6C) + 0x24];
-        func_80267F78((f32) (v * 100), D_8006A4FC + 0x24, 7, n + 0x16);
+        func_80267F78((f32) (v * 100), gBody + 0x24, 7, n + 0x16);
         return 1;
       }
       p += 0x40;

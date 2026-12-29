@@ -15,8 +15,8 @@ void func_8023A0DC(f32, f32, f32, f32 *, void *);
 extern Type_272F38 gWeaponInfo[];
 extern u8 D_8002D390[];
 extern Node_272F38 ***D_80030C5C;
-extern Obj_272F38 *D_8006A4FC;
-extern State_272F38 *D_8007AFF8;
+extern Obj_272F38 *gBody;
+extern State_272F38 *gActor;
 
 void func_80272F38(void)
 {
@@ -37,32 +37,32 @@ void func_80272F38(void)
   f32 t;
 f32 __repair_phase_t;
 
-  a = D_8006A4FC->state;
+  a = gBody->state;
   if (a->mode == 3 || a->mode == 0xF || a->mode == 0) return;
   if (!(a->flags2 & 0x2000)) {
     if (!(a->flags & 0x80) || (a->flags2 & 0x80) || a->mode == 0x10 || a->mode == 6 || a->mode == 0xE || a->mode == 0xD || a->mode == 9 || gWeaponInfo[a->type].radius == 0.0f) return;
   }
-  for (node = *D_80030C5C[D_8006A4FC->team]; node != NULL; node = node->next) {
+  for (node = *D_80030C5C[gBody->team]; node != NULL; node = node->next) {
     if (node->next == NULL) break;
     obj = node->obj;
     other = obj->state;
-    if (obj == D_8006A4FC) continue;
+    if (obj == gBody) continue;
     if (other->mode == 0 || other->mode == 3) continue;
     if (!(other->flags & 0x80) || (other->flags2 & 0x80)) continue;
     r = gWeaponInfo[other->type].radius;
     if (!(r > 0.0f)) continue;
     r *= 2.0f;
     r2 = r * r;
-    dx = obj->pos.x - D_8006A4FC->pos.x;
-    dy = obj->pos.y - D_8006A4FC->pos.y;
-    dz = obj->pos.z - D_8006A4FC->pos.z;
+    dx = obj->pos.x - gBody->pos.x;
+    dy = obj->pos.y - gBody->pos.y;
+    dz = obj->pos.z - gBody->pos.z;
     d = dx * dx + dy * dy + dz * dz;
     if (other->flags2 & 0x2000) r2 *= 1.5f;
     if (d <= r2) {
       b = other;
       if (b->unk3C != 3 && a->unk80 > b->unk80) {
         a = b;
-        b = D_8006A4FC->state;
+        b = gBody->state;
       }
       if (b->mode == 3 || b->mode == 0xF || b->mode == 0 || b->mode == 0xE || b->mode == 0xD) return;
       if (!(b->flags2 & 0x2000) && (b->mode == 9 || b->mode == 6)) return;
@@ -72,8 +72,8 @@ f32 __repair_phase_t;
       if (d < r * r) {
         b->unk4E++;
         b->flags |= 0x20;
-        calcAnglesToTarget(&D_8006A4FC->pos, &obj->pos, ang);
-        t = D_8006A4FC->rot.y - ang[1];
+        calcAnglesToTarget(&gBody->pos, &obj->pos, ang);
+        t = gBody->rot.y - ang[1];
         t += 180.0f;
         if (t < 0.0f) t += 360.0f;
         if (t > 360.0f) t -= 360.0f;
@@ -83,18 +83,18 @@ f32 __repair_phase_t;
         }
         func_80239A3C(ang[1]);
         func_8023A0DC(0.0f, 0.0f, -4.0f, v, D_8002D390);
-        D_8006A4FC->vel.x = v[0];
-        D_8006A4FC->vel.y = v[1];
-        D_8006A4FC->vel.z = v[2];
+        gBody->vel.x = v[0];
+        gBody->vel.y = v[1];
+        gBody->vel.z = v[2];
         if ((b->flags & 8) && b->unk4E > 0x32 && b->unk4C == 0) {
           b->unk4C = 0x4B;
           __repair_phase_t = obj->rot.y;
           if (__repair_phase_t - ang[1] + 180.0f > 180.0f) {
             __repair_phase_t += 90.0f;
-            b->unk5C = gWeaponInfo[D_8007AFF8->type].unkD;
+            b->unk5C = gWeaponInfo[gActor->type].unkD;
           } else {
             __repair_phase_t -= 90.0f;
-            b->unk5C = -gWeaponInfo[D_8007AFF8->type].unkD;
+            b->unk5C = -gWeaponInfo[gActor->type].unkD;
           }
           if (__repair_phase_t < 0.0f) __repair_phase_t += 360.0f;
           if (__repair_phase_t > 360.0f) __repair_phase_t -= 360.0f;

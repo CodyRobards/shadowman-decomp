@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+extern void *gBody;
+extern void *gActor;
 
 s32 func_8028D200(f32 arg0) {
     f32 temp_fv0;
@@ -21,9 +21,9 @@ s32 func_8028D200(f32 arg0) {
     f32 temp_fv1;
     s32 var_v0;
 
-    temp_fv0 = fabsf(M2C_FIELD(D_8006A4FC, f32 *, 0x24) - M2C_FIELD(D_8007AFF8, f32 *, 0x70));
-    temp_fv1 = fabsf(M2C_FIELD(D_8006A4FC, f32 *, 0x2C) - M2C_FIELD(D_8007AFF8, f32 *, 0x78));
-    temp_fv0f = fabsf(M2C_FIELD(D_8006A4FC, f32 *, 0x28) - M2C_FIELD(D_8007AFF8, f32 *, 0x74));
+    temp_fv0 = fabsf(M2C_FIELD(gBody, f32 *, 0x24) - M2C_FIELD(gActor, f32 *, 0x70));
+    temp_fv1 = fabsf(M2C_FIELD(gBody, f32 *, 0x2C) - M2C_FIELD(gActor, f32 *, 0x78));
+    temp_fv0f = fabsf(M2C_FIELD(gBody, f32 *, 0x28) - M2C_FIELD(gActor, f32 *, 0x74));
     var_v0 = 1;
     if (!((f32) sqrt((f64) ((temp_fv0 * temp_fv0) + (temp_fv1 * temp_fv1) + (temp_fv0f * temp_fv0f))) < arg0)) {
         var_v0 = 0;

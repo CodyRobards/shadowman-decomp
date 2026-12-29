@@ -1,10 +1,10 @@
 typedef struct { s32 pad0[3]; s16 *start; s16 *cur; s16 pad14[2]; s16 x18; s16 pad1a[4]; s16 x22; s32 pad24[8]; u32 flags; } P;
-extern P *D_8007AFF8;
+extern P *gActor;
 extern u16 D_8007B0A2;
 void func_802753F0(void);
-void func_80270090(int);
+void set_actor_state(int);
 void func_8026F800(void) {
-    P *p = D_8007AFF8;
+    P *p = gActor;
     s16 *c;
     s16 *s;
     s32 v;
@@ -17,23 +17,23 @@ void func_8026F800(void) {
             v = *c;
             if (p->x18 != v) {
                 func_802753F0();
-                D_8007AFF8->x22 = D_8007B0A2;
-                D_8007AFF8->x18 = D_8007B0A2;
-                func_80270090(4);
+                gActor->x22 = D_8007B0A2;
+                gActor->x18 = D_8007B0A2;
+                set_actor_state(4);
                 return;
             }
             p->cur = s + 1;
             c = s + 1;
         }
-        p = D_8007AFF8;
+        p = gActor;
         v = *c;
         if (p->x18 == v) {
             p->flags &= 0xFFFF7FFF;
-            func_80270090(0x10);
+            set_actor_state(0x10);
         }
-        D_8007AFF8->x22 = v;
-        D_8007AFF8->x18 = v;
-        D_8007AFF8->cur = D_8007AFF8->cur + 1;
+        gActor->x22 = v;
+        gActor->x18 = v;
+        gActor->cur = gActor->cur + 1;
     }
 }
 

@@ -4,8 +4,8 @@ f32 func_802759C4(f32);
 void func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
 void func_802A5EC4(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_217AAC[];
-extern u8 *D_8006A4FC;
-extern u8 *D_8007AFF8;
+extern u8 *gBody;
+extern u8 *gActor;
 
 typedef struct { f32 x, y, z; } V287D08;
 typedef struct { u8 pad[0x24]; V287D08 pos; } O287D08;
@@ -28,12 +28,12 @@ void func_80287D08(void)
 
     off.x = 0.0f;
     zero = off.x;
-    off.y = *(f32 *)(D_8006A4FC + 0x1C) - *(f32 *)0x215050;
+    off.y = *(f32 *)(gBody + 0x1C) - *(f32 *)0x215050;
     *(s32 *)&off.z = 0;
-    func_8023A0DC(zero, zero, 110.0f, &pos.x, D_8006A4FC + 0x34);
-    pos.x += *(f32 *)(D_8006A4FC + 0x24);
-    pos.y += *(f32 *)(D_8006A4FC + 0x28) + *(f32 *)0x215054;
-    pos.z += *(f32 *)(D_8006A4FC + 0x2C);
+    func_8023A0DC(zero, zero, 110.0f, &pos.x, gBody + 0x34);
+    pos.x += *(f32 *)(gBody + 0x24);
+    pos.y += *(f32 *)(gBody + 0x28) + *(f32 *)0x215054;
+    pos.z += *(f32 *)(gBody + 0x2C);
     vel.x = zero;
     vel.y = zero;
     vel.z = zero;
@@ -42,10 +42,10 @@ void func_80287D08(void)
     b = rnd287D08(60);
     a -= *(f32 *)0x21505C;
     b -= *(f32 *)0x21505C;
-    dir.x = (gCamera.pos.x - ((O287D08 *)D_8006A4FC)->pos.x) + a;
-    dir.y = (gCamera.pos.y - ((O287D08 *)D_8006A4FC)->pos.y - *(f32 *)0x215060) + b;
-    dir.z = (gCamera.pos.z - ((O287D08 *)D_8006A4FC)->pos.z) - a;
+    dir.x = (gCamera.pos.x - ((O287D08 *)gBody)->pos.x) + a;
+    dir.y = (gCamera.pos.y - ((O287D08 *)gBody)->pos.y - *(f32 *)0x215060) + b;
+    dir.z = (gCamera.pos.z - ((O287D08 *)gBody)->pos.z) - a;
     dir.y = func_802759C4(dir.y);
-    func_802A5EC4(&pos.x, &dir.x, D_217AAC, 0, 1, D_8007AFF8[0x40]);
+    func_802A5EC4(&pos.x, &dir.x, D_217AAC, 0, 1, gActor[0x40]);
 }
 

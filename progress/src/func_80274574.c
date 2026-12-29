@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80272100(u8);                              /* extern */
+s32 set_state_if_anim_done(u8);                              /* extern */
 M2C_UNK func_802744E8();                            /* extern */
-extern void *D_8007AFF8;
+extern void *gActor;
 
 void func_80274574(s32 arg0) {
-    if ((arg0 == -1) || ((func_80272100(M2C_FIELD(D_8007AFF8, u8 *, 0x3B)) & 0xFF) == 1)) {
+    if ((arg0 == -1) || ((set_state_if_anim_done(M2C_FIELD(gActor, u8 *, 0x3B)) & 0xFF) == 1)) {
         func_802744E8();
     }
 }

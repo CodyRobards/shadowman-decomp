@@ -1,8 +1,8 @@
 extern u32 randomNext(void);
-extern void func_80270090(u8);
+extern void set_actor_state(u8);
 extern void playSound(s32, s32, s32);
-extern void func_80271F88(s32);
-extern u8 func_80272100(u8);
+extern void play_actor_anim(s32);
+extern u8 set_state_if_anim_done(u8);
 extern void func_802753F0(void);
 
 typedef struct {
@@ -43,41 +43,41 @@ typedef struct {
 } Weapon80275274;
 
 extern Weapon80275274 gWeaponInfo[];
-extern s32 D_8006A4FC;
-extern Actor80275274 *D_8007AFF8;
+extern s32 gBody;
+extern Actor80275274 *gActor;
 
 s32 func_80275274(s32 arg0, s32 arg1, s32 arg2) {
     u32 roll;
     Anim80275274 *anim;
     Sound80275274 *sound;
 
-    D_8007AFF8->unk54 = 0xA;
-    if (!(D_8007AFF8->unk44 & 0x1000)) {
-        D_8007AFF8->unk44 |= 0x1000;
+    gActor->unk54 = 0xA;
+    if (!(gActor->unk44 & 0x1000)) {
+        gActor->unk44 |= 0x1000;
         roll = (s32) randomNext() % 100;
-        if (gWeaponInfo[D_8007AFF8->unk40].unkF < roll) {
-            func_80270090(arg2);
-            anim = D_8007AFF8->unk10C->unk30[arg0].unk0;
+        if (gWeaponInfo[gActor->unk40].unkF < roll) {
+            set_actor_state(arg2);
+            anim = gActor->unk10C->unk30[arg0].unk0;
             if (anim != 0) {
                 sound = anim->unk4;
                 if (sound != 0) {
                     if (sound->unk2 == -1) {
                         goto fail;
                     }
-                    playSound(sound->unk2, D_8006A4FC + 0x24, 0);
+                    playSound(sound->unk2, gBody + 0x24, 0);
                 }
             }
         }
         return 0;
     }
-    D_8007AFF8->unk44 |= 0x1000;
-    func_80271F88(arg0);
-    if (func_80272100(arg2) != 1) {
+    gActor->unk44 |= 0x1000;
+    play_actor_anim(arg0);
+    if (set_state_if_anim_done(arg2) != 1) {
 fail:
         return 0;
     }
     func_802753F0();
-    D_8007AFF8->unk44 |= 0x40;
+    gActor->unk44 |= 0x40;
     return 1;
 }
 

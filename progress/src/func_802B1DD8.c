@@ -1,5 +1,5 @@
 extern f32 D_8007DB8C;
-s32 func_802A6808();
+s32 update_effect();
 s32 func_802B275C();
 
 typedef struct { u32 count; s32 idx; struct { f32 a, b, c; } e[12]; } Hist;
@@ -22,7 +22,7 @@ void func_802B1DD8(Obj *arg0) {
     f32 t;
     f32 t2;
 
-    func_802A6808();
+    update_effect();
     if (*(u8 *)(*(s32 *)(arg0->field_8 + 8) + arg0->field_44 * 0x50 + 0x33) & 1) {
         arg0->field_70 = arg0->field_70 - D_8007DB8C * *(f32 *)0x2169A8;
     }

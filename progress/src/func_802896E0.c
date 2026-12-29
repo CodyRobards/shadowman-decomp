@@ -5,9 +5,9 @@ void func_8023A0DC(f32, f32, f32, void *, void *);
 void func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
 void func_802A5EC4(void *, void *, void *, s32, s32, s32);
 extern s32 D_217AEC;
-extern u8 *D_8006A4FC;
+extern u8 *gBody;
 extern Cam_802896E0 gCamera;
-extern u8 *D_8007AFF8;
+extern u8 *gActor;
 
 static inline s32 rnd_802896E0(u16 n) {
     return randomNext() % n + 1;
@@ -22,12 +22,12 @@ void func_802896E0(void) {
     f32 b;
 
     rot.x = 0.0f;
-    rot.y = *(f32 *)(D_8006A4FC + 0x1C) - *(f32 *)0x215190;
+    rot.y = *(f32 *)(gBody + 0x1C) - *(f32 *)0x215190;
     rot.z = 0.0f;
-    func_8023A0DC(0.0f, 0.0f, 110.0f, &pos, D_8006A4FC + 0x34);
-    pos.x += *(f32 *)(D_8006A4FC + 0x24);
-    pos.y += *(f32 *)(D_8006A4FC + 0x28) + *(f32 *)0x215194;
-    pos.z += *(f32 *)(D_8006A4FC + 0x2C);
+    func_8023A0DC(0.0f, 0.0f, 110.0f, &pos, gBody + 0x34);
+    pos.x += *(f32 *)(gBody + 0x24);
+    pos.y += *(f32 *)(gBody + 0x28) + *(f32 *)0x215194;
+    pos.z += *(f32 *)(gBody + 0x2C);
     vel.x = 0.0f;
     vel.y = 0.0f;
     vel.z = 0.0f;
@@ -36,8 +36,8 @@ void func_802896E0(void) {
     b = rnd_802896E0(60);
     a -= *(f32 *)0x21519C;
     b -= *(f32 *)0x21519C;
-    dir.x = (gCamera.x - *(f32 *)(D_8006A4FC + 0x24)) + a;
-    dir.y = ((gCamera.y - *(f32 *)(D_8006A4FC + 0x28)) - *(f32 *)0x2151A0) + b;
-    dir.z = (gCamera.z - *(f32 *)(D_8006A4FC + 0x2C)) - a;
-    func_802A5EC4(&pos, &dir, &D_217AEC, 0, 1, D_8007AFF8[0x40]);
+    dir.x = (gCamera.x - *(f32 *)(gBody + 0x24)) + a;
+    dir.y = ((gCamera.y - *(f32 *)(gBody + 0x28)) - *(f32 *)0x2151A0) + b;
+    dir.z = (gCamera.z - *(f32 *)(gBody + 0x2C)) - a;
+    func_802A5EC4(&pos, &dir, &D_217AEC, 0, 1, gActor[0x40]);
 }

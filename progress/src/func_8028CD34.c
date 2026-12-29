@@ -4,7 +4,7 @@ typedef struct { s32 unk0; CDVec pos; u8 pad10[0x24]; } CDNode;
 typedef struct { u8 pad0[0xC]; u16 *list; u8 pad10[0x86]; u16 unk96; u8 pad98[8]; s16 unkA0; } CDPath;
 extern CDObj gCamera;
 extern CDNode *D_80036944;
-extern CDPath *D_8007AFF8;
+extern CDPath *gActor;
 extern s16 D_8007B240;
 extern u8 D_8007B242;
 extern s16 D_8007B244;
@@ -20,9 +20,9 @@ void func_8028CD34(void)
   f32 tz;
   CDNode *nodes = D_80036944;
 
-  p = D_8007AFF8->list;
-  p += D_8007AFF8->unkA0;
-  D_8007AFF8->unk96 = D_8007AFF8->unkA0;
+  p = gActor->list;
+  p += gActor->unkA0;
+  gActor->unk96 = gActor->unkA0;
   best = *(f32 *)0x2153E0;
   for (i = 0; i < 11; i++) {
     n = *p++;
@@ -33,7 +33,7 @@ void func_8028CD34(void)
   }
 
   best = *(f32 *)0x2153E4;
-  p = D_8007AFF8->list;
+  p = gActor->list;
   p += D_8007B242 * 4;
   for (i = 0; i < 4; i++) {
     n = *p++;
@@ -47,7 +47,7 @@ void func_8028CD34(void)
   }
 
   best = *(f32 *)0x2153E8;
-  p = D_8007AFF8->list;
+  p = gActor->list;
   p += D_8007B242 * 4;
   for (i = 0; i < 4; i++) {
     n = *p++;

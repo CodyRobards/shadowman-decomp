@@ -7,11 +7,11 @@ extern s32 func_8021DD0C(s32, s16);
 extern s32 func_8023CA10(s32, s32);
 extern void func_8023CD3C(s32, void *);
 extern const Weapon gWeaponInfo[];
-extern Obj *D_8006A4FC;
-extern Actor *D_8007AFF8;
+extern Obj *gBody;
+extern Actor *gActor;
 void func_8026F6BC(u8 arg0) {
     s32 v;
-    D_8006A4FC->unk64 = func_8023A1D0(gWeaponInfo[arg0].file, gWeaponInfo[arg0].anim);
-    D_8006A4FC->unk80 = func_8021DD0C(gWeaponInfo[arg0].file, gWeaponInfo[arg0].model);
-    { Sub *s = D_8007AFF8->unk10C; s->unk48 = func_8023CA10(gWeaponInfo[arg0].file, gWeaponInfo[arg0].unk64); func_8023CD3C(s->unk48, D_8006A4FC->unk64); }
+    gBody->unk64 = func_8023A1D0(gWeaponInfo[arg0].file, gWeaponInfo[arg0].anim);
+    gBody->unk80 = func_8021DD0C(gWeaponInfo[arg0].file, gWeaponInfo[arg0].model);
+    { Sub *s = gActor->unk10C; s->unk48 = func_8023CA10(gWeaponInfo[arg0].file, gWeaponInfo[arg0].unk64); func_8023CD3C(s->unk48, gBody->unk64); }
 }

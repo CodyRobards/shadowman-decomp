@@ -50,7 +50,7 @@ extern f32 randomScaled(f32);
 extern void *func_80299D50(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
 extern void func_8029BC3C(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
 extern void func_802A6508(SmokeActor *, s32);
-extern void func_802A6808(SmokeActor *);
+extern void update_effect(SmokeActor *);
 extern void func_802A7E94(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
 
 #define F(addr) (*(f32 *)(addr))
@@ -77,7 +77,7 @@ f32 __repair_phase_randomA;
     if (actor->timer <= 0.0f) {
         actor->timer = 0.0f;
     }
-    func_802A6808(actor);
+    update_effect(actor);
     if (actor->info->frames[actor->frame].flags & 1) {
         actor->verticalSpeed -= clock->delta * F(0x216478);
     }

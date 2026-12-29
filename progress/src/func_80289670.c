@@ -1,14 +1,14 @@
 /* adapted from similar verified C in func_80288710 in Shadowman (matched), with its names changed by decompdecomp */
 extern char gWeaponInfo[];
-extern s32 D_8006A4FC;
-extern void *D_8007AFF8;
+extern s32 gBody;
+extern void *gActor;
 s32 func_8026F760(f32);
 void playSound();
 
 void func_80289670(void) {
     u8 *__base_D_212078;
     __base_D_212078 = gWeaponInfo;
-    if ((func_8026F760(*(f32 *)((((u8 *)D_8007AFF8)[0x40] * 0x6C) + __base_D_212078 + 0x10)) & 0xFF) == 1) {
-        playSound(67, D_8006A4FC + 0x24, 0);
+    if ((func_8026F760(*(f32 *)((((u8 *)gActor)[0x40] * 0x6C) + __base_D_212078 + 0x10)) & 0xFF) == 1) {
+        playSound(67, gBody + 0x24, 0);
     }
 }

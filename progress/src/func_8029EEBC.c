@@ -9,7 +9,7 @@ void func_8025DAB8(V29EEBC *, f32 (*)[3]);
 Tex29EEBC *acquireObject(s32);
 extern Tex29EEBC *loadedObject;
 extern V29EEBC *gView;
-extern V29EEBC *D_8006A4FC;
+extern V29EEBC *gBody;
 
 void func_8029EEBC(Obj29EEBC *arg0) {
     V29EEBC pos;
@@ -22,8 +22,8 @@ void func_8029EEBC(Obj29EEBC *arg0) {
     f32 size;
     s32 i;
 
-    pos.x = D_8006A4FC->x;
-    pos.z = D_8006A4FC->z;
+    pos.x = gBody->x;
+    pos.z = gBody->z;
     if (arg0 != NULL) {
         dir = arg0->dir;
         if (dir != NULL) {

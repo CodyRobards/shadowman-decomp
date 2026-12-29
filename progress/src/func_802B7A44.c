@@ -10,7 +10,7 @@ s32 func_802A6548();
 s32 func_802B7394();
 s32 func_802BA2B0();
 extern char gWeaponInfo[];
-extern void *D_8007AFF8;
+extern void *gActor;
 typedef struct 
 {
   s32 m0;
@@ -236,7 +236,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
     if ((((Rec_func_802B7A44_temp_v0 *) temp_v0)->m0 == 1) && (((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4 < (*((f32 *) 0x217D84))))
     {
       ((Rec_func_802B7A44_arg1 *) arg1)->m44 |= 0x10;
-      D_8007AFF8 = arg1;
+      gActor = arg1;
       ((Rec_func_802B7A44_temp_v0 *) temp_v0)->m0 += 1;
     }
     if (((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4 <= 0.0f)

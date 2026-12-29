@@ -67,8 +67,8 @@ extern f32 D_8007DB88[];
 extern s32 D_800458F0;
 extern G6D D_80075518;
 extern C6D gCamera;
-extern u32 D_80036E08;
-extern E6D D_8007BBD0[];
+extern u32 gEffectContactCount;
+extern E6D gEffectContacts[];
 s32 func_80241504(V6D *, V6D *, f32, V6D *, f32);
 void func_802A6DF4(A6D *arg0)
 {
@@ -107,12 +107,12 @@ void func_802A6DF4(A6D *arg0)
           p.z = q->pos.z;
           if (func_80241504(&start, &end, a->radius, &p, r))
           {
-            if (D_80036E08 < 10)
+            if (gEffectContactCount < 10)
             {
-              { D_8007BBD0[D_80036E08].type = 3; }
-              D_8007BBD0[D_80036E08].pos = end;
-              D_8007BBD0[D_80036E08].index = i;
-              D_80036E08++;
+              { gEffectContacts[gEffectContactCount].type = 3; }
+              gEffectContacts[gEffectContactCount].pos = end;
+              gEffectContacts[gEffectContactCount].index = i;
+              gEffectContactCount++;
             } else {
                 dead_count_0++;
             }

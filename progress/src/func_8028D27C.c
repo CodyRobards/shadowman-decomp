@@ -2,9 +2,9 @@ typedef struct { f32 x, y, z; } V8028D;
 typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[4]; V8028D pos; u8 pad30[4]; u8 mtx[4]; } O8028D;
 typedef struct { u8 pad0[0xC]; V8028D vel; u8 pad18[0xC]; V8028D pos; } G8028D;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0x57]; u16 unk98; } P8028D;
-extern O8028D *D_8006A4FC;
+extern O8028D *gBody;
 extern G8028D gCamera;
-extern P8028D *D_8007AFF8;
+extern P8028D *gActor;
 extern u8 D_217BEC[];
 extern u8 D_217C4C[];
 void func_8023A0DC(f32, f32, f32, V8028D *, void *);
@@ -19,24 +19,24 @@ void func_8028D27C(void) {
     f32 z;
 
     in.x = 0.0f;
-    in.y = D_8006A4FC->unk1C - shift;
+    in.y = gBody->unk1C - shift;
     in.z = 0.0f;
     z = in.x;
-    func_8023A0DC(z, z, 250.0f, &p, D_8006A4FC->mtx);
-    p.x += D_8006A4FC->pos.x;
-    p.y += D_8006A4FC->pos.y;
-    p.z += D_8006A4FC->pos.z;
+    func_8023A0DC(z, z, 250.0f, &p, gBody->mtx);
+    p.x += gBody->pos.x;
+    p.y += gBody->pos.y;
+    p.z += gBody->pos.z;
     scale = *(f32 *)0x21541C;
-    d.x = gCamera.pos.x - D_8006A4FC->pos.x;
-    d.y = gCamera.pos.y - (D_8006A4FC->pos.y + shift);
-    d.z = gCamera.pos.z - D_8006A4FC->pos.z;
+    d.x = gCamera.pos.x - gBody->pos.x;
+    d.y = gCamera.pos.y - (gBody->pos.y + shift);
+    d.z = gCamera.pos.z - gBody->pos.z;
     d.x += gCamera.vel.x * scale;
     d.y += gCamera.vel.y * scale;
     d.z += gCamera.vel.z * scale;
-    if (D_8007AFF8->unk98 == 0) {
-        func_802A5EC4(&p, &d, D_217BEC, 0, 1, D_8007AFF8->unk40);
+    if (gActor->unk98 == 0) {
+        func_802A5EC4(&p, &d, D_217BEC, 0, 1, gActor->unk40);
     } else {
-        func_802A5EC4(&p, &d, D_217C4C, 0, 1, D_8007AFF8->unk40);
+        func_802A5EC4(&p, &d, D_217C4C, 0, 1, gActor->unk40);
     }
 }
 

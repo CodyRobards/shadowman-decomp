@@ -18,7 +18,7 @@ f32 randomOffset(f32);                             /* extern */
 f32 randomScaled(f32);                             /* extern */
 M2C_UNK func_8029ACC8(M2C_UNK, M2C_UNK, f32 *, f32 *, s32 *, f32 *, f32, f32); /* extern */
 M2C_UNK func_802A6548(f32 *, M2C_UNK);              /* extern */
-extern void *D_8006A4FC;
+extern void *gBody;
 
 void func_802825E4(void) {
     f32 sp20[3];
@@ -30,10 +30,10 @@ void func_802825E4(void) {
     f32 temp_fs0_2;
 
     setMem(sp60, 0, 0xC);
-    sp20[0] = M2C_FIELD(D_8006A4FC, f32 *, 0x24);
+    sp20[0] = M2C_FIELD(gBody, f32 *, 0x24);
     temp_fs0 = *(f32 *)0x214BE4;
-    sp20[1] = M2C_FIELD(D_8006A4FC, f32 *, 0x28) + *(f32 *)0x214BE0;
-    sp20[2] = M2C_FIELD(D_8006A4FC, f32 *, 0x2C);
+    sp20[1] = M2C_FIELD(gBody, f32 *, 0x28) + *(f32 *)0x214BE0;
+    sp20[2] = M2C_FIELD(gBody, f32 *, 0x2C);
     sp30[0] = randomOffset(temp_fs0);
     sp30[1] = randomScaled(*(f32 *)0x214BE8) + *(f32 *)0x214BEC;
     temp_fs0_2 = *(f32 *)0x214BF0;

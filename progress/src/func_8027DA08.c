@@ -12,10 +12,10 @@ typedef struct {
     s16 unkAA;
 } Obj8027;
 
-extern Obj8027 *D_8007AFF8;
+extern Obj8027 *gActor;
 
 void func_8027DA08(void) {
-    Obj8027 *p = D_8007AFF8;
+    Obj8027 *p = gActor;
     s32 v;
 
     if (p->unk38 == 0xB) {

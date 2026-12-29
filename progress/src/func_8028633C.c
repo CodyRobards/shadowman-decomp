@@ -5,21 +5,21 @@ void func_802403F8(void *, void *, f32, s32);
 void func_8026F8E8(Vec3_8028633C, Vec3_8028633C, s32, s32, s32);
 void func_80273FB8(void);
 void func_802776D8(s32);
-extern u8 *D_8006A4FC;
+extern u8 *gBody;
 extern s32 D_8006A588;
 extern Obj_8028633C gCamera;
-extern u8 *D_8007AFF8;
+extern u8 *gActor;
 
 s32 func_8028633C(f32 arg0) {
     Vec3_8028633C sp28;
     Vec3_8028633C sp38;
     s32 mode;
 
-    func_8023A0DC(0.0f, 0.0f, 0.0f, &sp28, D_8006A4FC + 0x34);
-    sp28.x += *(f32 *)(D_8006A4FC + 0x24);
-    sp28.z += *(f32 *)(D_8006A4FC + 0x2C);
-    sp28.y += *(f32 *)(D_8006A4FC + 0x28) + *(f32 *)0x214F5C;
-    func_8023A0DC(0.0f, 0.0f, 175.0f, &sp38, D_8006A4FC + 0x34);
+    func_8023A0DC(0.0f, 0.0f, 0.0f, &sp28, gBody + 0x34);
+    sp28.x += *(f32 *)(gBody + 0x24);
+    sp28.z += *(f32 *)(gBody + 0x2C);
+    sp28.y += *(f32 *)(gBody + 0x28) + *(f32 *)0x214F5C;
+    func_8023A0DC(0.0f, 0.0f, 175.0f, &sp38, gBody + 0x34);
     sp38.x += sp28.x;
     sp38.y += sp28.y;
     sp38.z += sp28.z;
@@ -27,12 +27,12 @@ s32 func_8028633C(f32 arg0) {
     func_8026F8E8(sp28, sp38, 0xFF, 0, 0xFF);
     mode = D_8006A588;
     if (mode == 1) {
-        *(s16 *)(D_8007AFF8 + 0x94) = mode;
+        *(s16 *)(gActor + 0x94) = mode;
         if (arg0 == 0.0f) {
-            *(s32 *)(D_8007AFF8 + 0x44) |= 0x40;
-            *(f32 *)(D_8007AFF8 + 0x70) = gCamera.x;
-            *(f32 *)(D_8007AFF8 + 0x74) = gCamera.y;
-            *(f32 *)(D_8007AFF8 + 0x78) = gCamera.z;
+            *(s32 *)(gActor + 0x44) |= 0x40;
+            *(f32 *)(gActor + 0x70) = gCamera.x;
+            *(f32 *)(gActor + 0x74) = gCamera.y;
+            *(f32 *)(gActor + 0x78) = gCamera.z;
             func_802776D8(6);
             return 1;
         }

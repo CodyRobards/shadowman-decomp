@@ -11,38 +11,38 @@ void func_8027003C(void *);
 void func_8027006C(void);
 void func_802776D8(s32);
 extern R_8E250 *D_80036944;
-extern A_8E250 *D_8006A4FC;
-extern S_8E250 *D_8007AFF8;
+extern A_8E250 *gBody;
+extern S_8E250 *gActor;
 
 void func_8028E250(void *arg0)
 {
     s16 *list;
 
     func_8027003C(arg0);
-    list = D_8007AFF8->list;
-    D_8007AFF8->unkD0 = *(f32 *)0x215518;
-    D_8007AFF8->flags &= ~2;
-    D_8007AFF8->flags2 |= 0x1000;
-    D_8007AFF8->flags |= 0x10080;
-    D_8007AFF8->flags &= ~0x08000000;
-    D_8007AFF8->flags2 |= 0x2000;
-    D_8007AFF8->unkD4 = D_8006A4FC->unk28;
-    D_8007AFF8->unkC4 = 0.0f;
-    D_8007AFF8->mode = 4;
-    D_8007AFF8->count = 0;
-    D_8007AFF8->flags |= 4;
-    D_8007AFF8->unkC0 = D_8006A4FC->unk1C;
+    list = gActor->list;
+    gActor->unkD0 = *(f32 *)0x215518;
+    gActor->flags &= ~2;
+    gActor->flags2 |= 0x1000;
+    gActor->flags |= 0x10080;
+    gActor->flags &= ~0x08000000;
+    gActor->flags2 |= 0x2000;
+    gActor->unkD4 = gBody->unk28;
+    gActor->unkC4 = 0.0f;
+    gActor->mode = 4;
+    gActor->count = 0;
+    gActor->flags |= 4;
+    gActor->unkC0 = gBody->unk1C;
     if (list != NULL) {
-        D_8007AFF8->node = *list;
-        D_8007AFF8->pos[0] = D_80036944[D_8007AFF8->node].x;
-        D_8007AFF8->pos[1] = D_80036944[D_8007AFF8->node].y;
-        D_8007AFF8->pos[2] = D_80036944[D_8007AFF8->node].z;
-        D_8007AFF8->flags &= ~0x40;
+        gActor->node = *list;
+        gActor->pos[0] = D_80036944[gActor->node].x;
+        gActor->pos[1] = D_80036944[gActor->node].y;
+        gActor->pos[2] = D_80036944[gActor->node].z;
+        gActor->flags &= ~0x40;
         func_802776D8(1);
-        D_8007AFF8->unkC4 = *(f32 *)0x21551C;
+        gActor->unkC4 = *(f32 *)0x21551C;
         list++;
         while (*list != -1) {
-            D_8007AFF8->count++;
+            gActor->count++;
             list++;
         }
     }

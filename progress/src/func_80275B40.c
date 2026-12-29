@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80271F88();
-extern void *D_8007AFF8;
+s32 play_actor_anim();
+extern void *gActor;
 
 void func_80275B40(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s16 temp_v0;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(D_8007AFF8, void **, 0x10C), s16 *, 4);
+    temp_v0 = M2C_FIELD(M2C_FIELD(gActor, void **, 0x10C), s16 *, 4);
     if ((temp_v0 != arg0) && (temp_v0 != arg1) && (temp_v0 != arg2)) {
-        func_80271F88(arg0, arg3);
+        play_actor_anim(arg0, arg3);
     }
 }
 

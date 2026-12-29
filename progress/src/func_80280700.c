@@ -14,12 +14,12 @@ typedef struct {
     u8 padB4[8];
     f32 unkBC;
 } State0700;
-extern Obj0700 *D_8006A4FC;
-extern State0700 *D_8007AFF8;
+extern Obj0700 *gBody;
+extern State0700 *gActor;
 void func_8027003C(void);
-void func_8027206C(s32, s32);
+void force_play_actor_anim(s32, s32);
 s32 randomNext(void);
-void func_80270090(s32);
+void set_actor_state(s32);
 void func_802700F8(f32, f32, f32, s32, s32);
 void func_8027006C(void);
 
@@ -29,33 +29,33 @@ void func_80280700(void) {
     u32 i;
 
     func_8027003C();
-    func_8027206C(0, 0);
+    force_play_actor_anim(0, 0);
     {
         f32 angle = randomNext() % 360;
         f32 a = *(f32 *)0x214A2C;
         f32 b = *(f32 *)0x214A30;
-        D_8006A4FC->angle = angle;
-        D_8007AFF8->unkB0 = a;
-        D_8007AFF8->unkBC = b;
-        D_8007AFF8->timer = 0xC;
+        gBody->angle = angle;
+        gActor->unkB0 = a;
+        gActor->unkBC = b;
+        gActor->timer = 0xC;
     }
-    D_8007AFF8->unk90 = 0;
-    D_8007AFF8->flags &= ~2;
-    D_8007AFF8->flags2 &= ~0x40;
-    D_8007AFF8->flags |= 0x20004;
-    func_80270090(2);
-    D_8007AFF8->flags &= ~0x08000000;
-    if (D_8007AFF8->count != 0) {
-        state = D_8007AFF8;
-        obj = D_8006A4FC;
+    gActor->unk90 = 0;
+    gActor->flags &= ~2;
+    gActor->flags2 &= ~0x40;
+    gActor->flags |= 0x20004;
+    set_actor_state(2);
+    gActor->flags &= ~0x08000000;
+    if (gActor->count != 0) {
+        state = gActor;
+        obj = gBody;
         i = 0;
         do {
             func_802700F8(0.0f, 0.0f, 0.0f, 1, 0);
             i++;
-        } while (D_8007AFF8->count >= i);
-        D_8007AFF8->count = 1;
-        D_8006A4FC = obj;
-        D_8007AFF8 = state;
+        } while (gActor->count >= i);
+        gActor->count = 1;
+        gBody = obj;
+        gActor = state;
     }
     func_8027006C();
 }

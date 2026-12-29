@@ -1,5 +1,5 @@
 extern s32 D_80045930;
-extern void *D_8007AFF8;
+extern void *gActor;
 s32 func_8027003C(void);
 s32 func_8027006C(void *);
 
@@ -10,7 +10,7 @@ void func_80282A24(u8 *arg0) {
 
     func_8027003C();
     g = (u8 *)&D_80045930;
-    p = D_8007AFF8;
+    p = gActor;
     a = *(f32 *)0x214C24;
     b = *(f32 *)0x214C28;
     c = *(f32 *)0x214C2C;

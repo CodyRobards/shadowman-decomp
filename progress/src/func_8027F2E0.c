@@ -1,7 +1,7 @@
 #define CF(addr) (*(f32 *)(addr))
 #define CD(addr) (*(f64 *)(addr))
-#define ACT D_8007AFF8
-#define CAM D_8006A4FC
+#define ACT gActor
+#define CAM gBody
 typedef struct 
 {
   f32 x;
@@ -28,15 +28,15 @@ typedef struct
   u8 pad20[4];
   Vec pos;
 } Camera;
-extern Actor *D_8007AFF8;
-extern Camera *D_8006A4FC;
+extern Actor *gActor;
+extern Camera *gBody;
 extern f64 fabs(f64);
 f32 func_80236880(Vec *, Vec *);
 f32 func_802368F0(Vec *, Vec *);
-void func_80270090(u8);
+void set_actor_state(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
 void func_80270E0C(f32);
-void func_80271F88(s32, s32);
+void play_actor_anim(s32, s32);
 s32 func_80271FAC(s32, s32, s32);
 void func_8027F9B0(void);
 static inline void turn(s32 side, s8 dir)
@@ -56,7 +56,7 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
   {
     if (func_802701A4(ACT->target.x, ACT->target.y, ACT->target.z, CAM->pos.x, CAM->pos.y, CAM->pos.z, 100.0f) != -1.0f)
     {
-      func_80270090(3);
+      set_actor_state(3);
       return;
     }
     if ((--ACT->timer) <= 0)
@@ -70,9 +70,9 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
   {
     if ((--ACT->timer) <= 0)
     {
-      func_80271F88(4, 0x96);
+      play_actor_anim(4, 0x96);
       CAM->pitch = 0.0f;
-      func_80270090(0x14);
+      set_actor_state(0x14);
       reset:
       func_8027F9B0();
 
@@ -80,7 +80,7 @@ void func_8027F2E0(s32 left, s32 center, s32 right)
   }
   if (ACT->request)
   {
-    func_80270090(3);
+    set_actor_state(3);
   }
   if (ACT->direction == 2) {
     target.x = ACT->target.x;

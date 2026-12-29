@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80109DB4(M2C_UNK);                     /* extern */
 M2C_UNK func_802BA2B0(M2C_UNK, void *, s32);        /* extern */
-extern s32 D_8006A4FC;
-extern void *D_8007AFF8;
+extern s32 gBody;
+extern void *gActor;
 
 void func_802744E8(void) {
-    if (!(M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x200)) {
-        if ((M2C_FIELD(D_8007AFF8, s16 *, 0x5A) <= 0) && (M2C_FIELD(D_8007AFF8, s32 *, 0x48) & 2)) {
+    if (!(M2C_FIELD(gActor, s32 *, 0x44) & 0x200)) {
+        if ((M2C_FIELD(gActor, s16 *, 0x5A) <= 0) && (M2C_FIELD(gActor, s32 *, 0x48) & 2)) {
             func_80109DB4(3);
         }
-        if (M2C_FIELD(D_8007AFF8, u8 *, 0x40) != 0x38) {
-            func_802BA2B0(2, D_8007AFF8, D_8006A4FC);
+        if (M2C_FIELD(gActor, u8 *, 0x40) != 0x38) {
+            func_802BA2B0(2, gActor, gBody);
         }
-        M2C_FIELD(D_8007AFF8, s32 *, 0x44) = (s32) (M2C_FIELD(D_8007AFF8, s32 *, 0x44) | 0x200);
+        M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x200);
     }
 }
 

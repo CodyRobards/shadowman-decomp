@@ -84,8 +84,8 @@ extern u8 D_2A706C;
 extern u8 D_2A793C;
 extern u8 D_2A7B60;
 extern u8 D_80075518;
-extern u32 D_80036E08;
-extern CollisionEntry D_8007BBD0[];
+extern u32 gEffectContactCount;
+extern CollisionEntry gEffectContacts[];
 extern s32 D_8007BD3C;
 extern CollisionOwner *D_8007BD48;
 extern CollisionVec D_8007BD50;
@@ -93,7 +93,7 @@ extern u8 D_8007BD5C;
 extern CollisionOwner *D_8007BD6C;
 extern CollisionClass *D_8007BD70;
 extern CollisionClock D_8007DB78;
-void func_802A6808(CollisionOwner *owner)
+void update_effect(CollisionOwner *owner)
 {
   CollisionClass *type;
   CollisionEntry *best;
@@ -110,7 +110,7 @@ void func_802A6808(CollisionOwner *owner)
   D_8007BD5C = 0;
   type = owner->type;
   range = *((f32 *) 0x2162CC);
-  D_80036E08 = 0;
+  gEffectContactCount = 0;
   D_8007BD70 = type;
   best = NULL;
   if (type->mode == 4)
@@ -124,11 +124,11 @@ void func_802A6808(CollisionOwner *owner)
     {
       func_8023959C(&D_2A7B60);
     }
-    if (D_80036E08 != 0)
+    if (gEffectContactCount != 0)
     {
-      for (index = 0; index < D_80036E08; index++)
+      for (index = 0; index < gEffectContactCount; index++)
       {
-        best = &D_8007BBD0[index];
+        best = &gEffectContacts[index];
         switch (best->kind)
         {
           case 3:
@@ -190,11 +190,11 @@ void func_802A6808(CollisionOwner *owner)
       func_80239480(&D_2A706C);
     }
     func_802A73A8(owner);
-    if (D_80036E08 != 0)
+    if (gEffectContactCount != 0)
     {
-      for (index = 0; index < D_80036E08; index++)
+      for (index = 0; index < gEffectContactCount; index++)
       {
-        entry = &D_8007BBD0[index];
+        entry = &gEffectContacts[index];
         distance = func_8025DA38(owner->pos.x - entry->pos.x, owner->pos.y - entry->pos.y, owner->pos.z - entry->pos.z);
         if (distance < range)
         {

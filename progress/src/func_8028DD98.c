@@ -4,9 +4,9 @@ typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
 typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad34[0x38]; } Weapon;
 extern void func_8026FCC4(Vec, Vec, f32);
 extern Weapon gWeaponInfo[];
-extern Camera *D_8006A4FC;
+extern Camera *gBody;
 extern Vec gCamera[];
-extern Actor *D_8007AFF8;
+extern Actor *gActor;
 
 s32 func_8028DD98(s32 arg0, f32 arg1) {
     Vec b;
@@ -15,16 +15,16 @@ s32 func_8028DD98(s32 arg0, f32 arg1) {
     if (arg1 == 0.0f) {
         return 1;
     }
-    if (D_8007AFF8->unk6C != *(f32 *)0x2154E4) {
-        D_8007AFF8->unk6C = *(f32 *)0x2154E4;
-        D_8007AFF8->unk44 &= ~0x400;
+    if (gActor->unk6C != *(f32 *)0x2154E4) {
+        gActor->unk6C = *(f32 *)0x2154E4;
+        gActor->unk44 &= ~0x400;
     }
     a.x = gCamera[3].x;
     a.y = gCamera[3].y + *(f32 *)0x2154E8;
     a.z = gCamera[3].z;
-    b.x = D_8006A4FC->pos.x;
-    b.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->unk40].unk30 + *(f32 *)0x2154EC;
-    b.z = D_8006A4FC->pos.z;
+    b.x = gBody->pos.x;
+    b.y = gBody->pos.y + gWeaponInfo[gActor->unk40].unk30 + *(f32 *)0x2154EC;
+    b.z = gBody->pos.z;
     func_8026FCC4(a, b, *(f32 *)0x2154F0);
     return 0;
 }

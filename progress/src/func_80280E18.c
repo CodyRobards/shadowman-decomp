@@ -2,43 +2,43 @@ typedef struct { f32 x, y, z; } VecR;
 typedef struct { u8 pad0[0x24]; VecR pos; } CamR;
 typedef struct { u8 pad0[0x5C]; s8 b5C; u8 pad5D[0x13]; VecR v; u8 pad7C[0x1B]; s8 b97; } PathR;
 extern s32 randomNext(void);
-extern s32 func_80270090(s32);
-extern s32 func_8027206C(s32, s32);
+extern s32 set_actor_state(s32);
+extern s32 force_play_actor_anim(s32, s32);
 extern f32 func_80272260(void);
 extern s32 func_80280FB4(s32);
 extern s32 func_80285564(s32);
 extern CamR gCamera;
-extern PathR *D_8007AFF8;
+extern PathR *gActor;
 
 void func_80280E18(void) {
     f32 t;
     u32 r;
 
     t = func_80272260();
-    D_8007AFF8->v.x = gCamera.pos.x;
-    D_8007AFF8->v.y = gCamera.pos.y;
-    D_8007AFF8->v.z = gCamera.pos.z;
+    gActor->v.x = gCamera.pos.x;
+    gActor->v.y = gCamera.pos.y;
+    gActor->v.z = gCamera.pos.z;
     if (t > 150.0f && t < 210.0f) {
         r = randomNext() % 100;
         if (r < 50) {
-            func_8027206C(0xB, 0x1E);
+            force_play_actor_anim(0xB, 0x1E);
             if (r < 25) {
-                func_8027206C(0xD, 0x1E);
+                force_play_actor_anim(0xD, 0x1E);
             }
-            func_80270090(0x15);
+            set_actor_state(0x15);
         } else {
-            func_8027206C(6, 0x1E);
+            force_play_actor_anim(6, 0x1E);
             if (r < 75) {
-                func_8027206C(7, 0x1E);
+                force_play_actor_anim(7, 0x1E);
                 func_80280FB4(0x17);
             }
             func_80280FB4(0x17);
         }
     } else {
         if (t < 150.0f) {
-            func_8027206C(6, 0x1E);
+            force_play_actor_anim(6, 0x1E);
         } else {
-            func_8027206C(7, 0x1E);
+            force_play_actor_anim(7, 0x1E);
         }
         func_80280FB4(0x17);
     }

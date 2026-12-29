@@ -1,9 +1,9 @@
 extern s32 gCamera;
-extern char *D_8007AFF8;
+extern char *gActor;
 extern void func_802776D8(s32, void *);
 
 s32 func_80275688(s32 arg0) {
-    char *p = D_8007AFF8;
+    char *p = gActor;
     char *q;
     if (*(s32 *)(p + 0x44) & 0x40000000) {
         if (*(s8 *)(p + 0x4C) != 0) {

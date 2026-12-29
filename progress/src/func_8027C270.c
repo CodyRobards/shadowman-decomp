@@ -49,8 +49,8 @@ typedef struct {
     u8 pad30[0x3C];
 } Rec212;
 
-extern Actor *D_8007AFF8;
-extern Cam *D_8006A4FC;
+extern Actor *gActor;
+extern Cam *gBody;
 extern f32 D_8005E9E0;
 extern S_D_80075568_Layout gCamera;
 extern Rec212 gWeaponInfo[];
@@ -58,9 +58,9 @@ extern Rec212 gWeaponInfo[];
 s32 randomNext(void);
 s32 func_8026F760(f32);
 s32 func_8026FD80(f32, s32);
-void func_80270090(u8);
+void set_actor_state(u8);
 void func_80270E0C(f32);
-s32 func_80271F88(s32, s32);
+s32 play_actor_anim(s32, s32);
 void func_80272314(s16, s32);
 u16 func_80273800(void);
 void func_8023204C(f32, f32, f32);
@@ -79,191 +79,191 @@ void func_8027C270(void) {
     s32 kind;
     s16 v;
 
-    if (D_8007AFF8->mAE-- <= 0) {
-        D_8007AFF8->mAE = 20;
-        func_8023204C(D_8006A4FC->m24, D_8006A4FC->m28, D_8006A4FC->m2C);
-        D_8007AFF8->mB4 = D_8005E9E0 - *(f32 *)0x214630;
+    if (gActor->mAE-- <= 0) {
+        gActor->mAE = 20;
+        func_8023204C(gBody->m24, gBody->m28, gBody->m2C);
+        gActor->mB4 = D_8005E9E0 - *(f32 *)0x214630;
         return;
     }
     if (func_8026F8FC() == 0) {
         return;
     }
-    if (D_8006A4FC->m28 > D_8007AFF8->mB4) {
-        D_8006A4FC->m28 = D_8007AFF8->mB4;
+    if (gBody->m28 > gActor->mB4) {
+        gBody->m28 = gActor->mB4;
     }
     func_80270E5C();
-    switch (D_8007AFF8->m3B) {
+    switch (gActor->m3B) {
     case 0:
         func_802745C4(-1, -1, -1, 0);
         return;
     case 1:
-        func_8026FD80(gWeaponInfo[D_8007AFF8->m40].m2C, 2);
+        func_8026FD80(gWeaponInfo[gActor->m40].m2C, 2);
         return;
     case 2:
-        func_80271F88(0, 0);
-        if (D_8007AFF8->m3C == 4) {
-            c = D_8006A4FC;
+        play_actor_anim(0, 0);
+        if (gActor->m3C == 4) {
+            c = gBody;
             b = &gCamera;
             if (*(f32 *)0x2146A0 < __builtin_fabsf(c->m28 - b->pos.y)) {
-                D_8007AFF8->mBC = *(f32 *)0x2146A4;
+                gActor->mBC = *(f32 *)0x2146A4;
                 if (c->m28 > b->pos.y) {
-                    D_8007AFF8->mBC = *(f32 *)0x2146A8;
+                    gActor->mBC = *(f32 *)0x2146A8;
                 }
             }
         }
-        if (D_8007AFF8->m3C == 2) {
-            if (D_8007AFF8->m9C != 0) {
-                D_8007AFF8->m9C--;
-            } else if (--D_8007AFF8->mA8 <= 0) {
-                D_8007AFF8->mA8 = 150;
+        if (gActor->m3C == 2) {
+            if (gActor->m9C != 0) {
+                gActor->m9C--;
+            } else if (--gActor->mA8 <= 0) {
+                gActor->mA8 = 150;
                 if ((randomNext() & 0x1F) >= 0x10) {
-                    D_8007AFF8->m9E = (randomNext() & 6) - 3;
-                    D_8007AFF8->mA0 = (randomNext() & 0x14) + 0x14;
-                    func_80270090(0x14);
+                    gActor->m9E = (randomNext() & 6) - 3;
+                    gActor->mA0 = (randomNext() & 0x14) + 0x14;
+                    set_actor_state(0x14);
                 } else {
-                    D_8007AFF8->m9E = (randomNext() & 4) - 2;
-                    D_8007AFF8->mA0 = (randomNext() & 0xA) + 0xA;
-                    func_80270090(0x16);
+                    gActor->m9E = (randomNext() & 4) - 2;
+                    gActor->mA0 = (randomNext() & 0xA) + 0xA;
+                    set_actor_state(0x16);
                 }
             }
             if (randomNext() % 100 < 20) {
-                D_8007AFF8->mBC = 0;
+                gActor->mBC = 0;
                 if (randomNext() % 100 < 16) {
-                    D_8007AFF8->mBC = *(f32 *)0x2146AC;
+                    gActor->mBC = *(f32 *)0x2146AC;
                 }
                 if (randomNext() % 100 < 4) {
-                    D_8007AFF8->mBC = *(f32 *)0x2146B0;
+                    gActor->mBC = *(f32 *)0x2146B0;
                 }
             }
         }
-        if (D_8007AFF8->m54-- <= 0) {
-            func_80270090(4);
+        if (gActor->m54-- <= 0) {
+            set_actor_state(4);
         }
         break;
     case 4:
         func_802705B8(5);
-        D_8007AFF8->m54 = 10;
+        gActor->m54 = 10;
         break;
     case 5:
         func_80277400(2);
         break;
     case 3:
         func_80270E0C((f32)(randomNext() & 7));
-        D_8007AFF8->m54 = 10;
-        func_80270090(2);
+        gActor->m54 = 10;
+        set_actor_state(2);
         break;
     case 15:
-        if (D_8007AFF8->m92 == 0) {
-            D_8007AFF8->m92 = 1;
+        if (gActor->m92 == 0) {
+            gActor->m92 = 1;
             if ((randomNext() & 0x3F) >= 0x20) {
-                D_8007AFF8->m9E = -10;
+                gActor->m9E = -10;
             } else {
-                D_8007AFF8->m9E = 10;
+                gActor->m9E = 10;
             }
-            D_8007AFF8->mA0 = randomNext() % 3 + 15;
-        } else if (--D_8007AFF8->mA0 > 0) {
-            func_80270E0C(D_8007AFF8->m9E);
+            gActor->mA0 = randomNext() % 3 + 15;
+        } else if (--gActor->mA0 > 0) {
+            func_80270E0C(gActor->m9E);
         } else {
-            D_8007AFF8->m92 = 0;
-            func_80270090(2);
+            gActor->m92 = 0;
+            set_actor_state(2);
         }
-        D_8006A4FC->mC = 0;
-        D_8006A4FC->m10 = 0;
-        D_8006A4FC->m14 = 0;
-        D_8007AFF8->m54 = 20;
+        gBody->mC = 0;
+        gBody->m10 = 0;
+        gBody->m14 = 0;
+        gActor->m54 = 20;
         return;
     case 24:
-        if (D_8007AFF8->mA2-- <= 0) {
-            D_8007AFF8->m54 = 0;
-            func_80270090(2);
+        if (gActor->mA2-- <= 0) {
+            gActor->m54 = 0;
+            set_actor_state(2);
         }
         break;
     case 21:
-        D_8006A4FC->m1C += D_8007AFF8->m9E;
-        if (D_8007AFF8->mA0-- <= 0) {
+        gBody->m1C += gActor->m9E;
+        if (gActor->mA0-- <= 0) {
             s32 r = randomNext();
-            D_8007AFF8->mBC = 0;
-            D_8007AFF8->mA2 = r % 25 + 25;
-            D_8007AFF8->mA0 = randomNext() % 10 + 15;
-            func_80270090(0x18);
+            gActor->mBC = 0;
+            gActor->mA2 = r % 25 + 25;
+            gActor->mA0 = randomNext() % 10 + 15;
+            set_actor_state(0x18);
         }
         break;
     case 20:
-        D_8006A4FC->m1C += D_8007AFF8->m9E;
-        if (D_8007AFF8->mA0-- <= 0) {
-            D_8007AFF8->m9E -= D_8007AFF8->m9E * 2;
-            D_8007AFF8->mA0 = randomNext() % 10 + 15;
-            func_80270090(0x15);
+        gBody->m1C += gActor->m9E;
+        if (gActor->mA0-- <= 0) {
+            gActor->m9E -= gActor->m9E * 2;
+            gActor->mA0 = randomNext() % 10 + 15;
+            set_actor_state(0x15);
         }
         break;
     case 23:
-        D_8006A4FC->m1C += D_8007AFF8->m9E;
-        if (D_8007AFF8->mA0-- <= 0) {
-            D_8007AFF8->m9E -= D_8007AFF8->m9E * 2;
-            D_8007AFF8->mA0 = randomNext() % 10 + 15;
-            func_80270090(2);
+        gBody->m1C += gActor->m9E;
+        if (gActor->mA0-- <= 0) {
+            gActor->m9E -= gActor->m9E * 2;
+            gActor->mA0 = randomNext() % 10 + 15;
+            set_actor_state(2);
         }
         break;
     case 22:
-        D_8006A4FC->m1C += D_8007AFF8->m9E;
-        if (D_8007AFF8->mA0-- <= 0) {
-            D_8007AFF8->mA0 = randomNext() % 10 + 15;
-            func_80270090(2);
+        gBody->m1C += gActor->m9E;
+        if (gActor->mA0-- <= 0) {
+            gActor->mA0 = randomNext() % 10 + 15;
+            set_actor_state(2);
         }
         break;
     case 25:
-        D_8007AFF8->m9E = (randomNext() & 0x18) - 12;
-        D_8007AFF8->mA0 = (randomNext() & 0xA) + 10;
+        gActor->m9E = (randomNext() & 0x18) - 12;
+        gActor->mA0 = (randomNext() & 0xA) + 10;
         func_80272314(0x7F, 0x17);
         break;
     }
-    if (D_8007AFF8->mAA != 0) {
-        D_8007AFF8->mAA--;
+    if (gActor->mAA != 0) {
+        gActor->mAA--;
     } else {
         kind = func_80273800();
-        if (kind != 0 && fabs(D_8006A4FC->m28 - gCamera.pos.y) < *(f64 *)0x2146B8) {
-            if ((u8)func_8026F760(gWeaponInfo[D_8007AFF8->m40].m10) == 1) {
+        if (kind != 0 && fabs(gBody->m28 - gCamera.pos.y) < *(f64 *)0x2146B8) {
+            if ((u8)func_8026F760(gWeaponInfo[gActor->m40].m10) == 1) {
                 if (kind == 1) {
-                    D_8007AFF8->mAA = 60;
+                    gActor->mAA = 60;
                 }
                 if (kind == 2) {
-                    D_8007AFF8->mAA = 50;
+                    gActor->mAA = 50;
                 }
                 if (kind == 3) {
-                    D_8007AFF8->mAA = 40;
+                    gActor->mAA = 40;
                 }
                 if (kind == 4) {
-                    D_8007AFF8->mAA = 30;
+                    gActor->mAA = 30;
                 }
                 if (kind == 5) {
-                    D_8007AFF8->mAA = 20;
+                    gActor->mAA = 20;
                 }
                 if (kind == 6) {
-                    D_8007AFF8->mAA = 15;
+                    gActor->mAA = 15;
                 }
                 if (kind == 7) {
-                    D_8007AFF8->mAA = 10;
+                    gActor->mAA = 10;
                 }
                 if (kind == 8) {
-                    D_8007AFF8->mAA = 5;
+                    gActor->mAA = 5;
                 }
                 if (kind == 9) {
-                    D_8007AFF8->mAA = 2;
+                    gActor->mAA = 2;
                 }
-                D_8007AFF8->mAC = 2;
+                gActor->mAC = 2;
                 if ((randomNext() & 0x3F) >= 0x20) {
-                    D_8007AFF8->m9E = -30;
+                    gActor->m9E = -30;
                 } else {
-                    D_8007AFF8->m9E = 30;
+                    gActor->m9E = 30;
                 }
             }
         }
-        D_8007AFF8->m9C = 50;
+        gActor->m9C = 50;
     }
-    D_8007AFF8->m10C[0xE] |= 0x60;
+    gActor->m10C[0xE] |= 0x60;
     func_80273E28();
     func_8027CBC8();
-    if (D_8007AFF8->m39 != 0) {
-        func_80270090(0xF);
+    if (gActor->m39 != 0) {
+        set_actor_state(0xF);
     }
 }

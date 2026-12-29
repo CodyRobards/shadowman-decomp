@@ -30,8 +30,8 @@ typedef struct { s32 kind; Vec pos; u8 pad[0x24]; } Node;
 typedef struct { u8 pad[0x30]; f32 height; u8 pad34[0x38]; } KindInfo;
 typedef struct { u8 pad[0x18]; s16 unk18; u8 pad1A[0x1A]; } WeaponInfo;
 
-extern Brain *D_8007AFF8;
-extern Actor *D_8006A4FC;
+extern Brain *gActor;
+extern Actor *gBody;
 extern Actor gCamera;
 extern Node *D_80036944;
 extern s32 *D_8003694C;
@@ -46,7 +46,7 @@ extern f32 D_8007B010;
 
 s32 randomNext(void);
 void func_80273FB8(void);
-void func_80270090(u8);
+void set_actor_state(u8);
 s16 func_80274C6C(s16, s16);
 s16 func_80292344(s16);
 s32 func_8029224C(void);
@@ -61,9 +61,9 @@ s32 func_8026EFD4(void);
 static inline void setDest(s16 node) {
     s32 index = node;
     func_8029224C();
-    D_8007AFF8->dest.x = D_80036944[index].pos.x;
-    D_8007AFF8->dest.y = D_80036944[index].pos.y;
-    D_8007AFF8->dest.z = D_80036944[index].pos.z;
+    gActor->dest.x = D_80036944[index].pos.x;
+    gActor->dest.y = D_80036944[index].pos.y;
+    gActor->dest.z = D_80036944[index].pos.z;
 }
 
 void func_802705B8(s32 arg0) {
@@ -75,143 +75,143 @@ void func_802705B8(s32 arg0) {
     s32 link;
     s16 state;
     f32 angle;
-    s32 mode = D_8007AFF8->unk3C;
+    s32 mode = gActor->unk3C;
 
-    if (D_8007AFF8->unk20 != -1) {
-        D_8007AFF8->unk18 = D_8007AFF8->unk22 = D_8007AFF8->unk20;
+    if (gActor->unk20 != -1) {
+        gActor->unk18 = gActor->unk22 = gActor->unk20;
     }
-    if (D_8007AFF8->unk22 == -1) {
-        if (D_8007AFF8->unk4F != 0) {
-            D_8007AFF8->unk22 = D_8007AFF8->unk18;
+    if (gActor->unk22 == -1) {
+        if (gActor->unk4F != 0) {
+            gActor->unk22 = gActor->unk18;
         }
     }
-    if (D_8007AFF8->unk22 != -1) {
+    if (gActor->unk22 != -1) {
         if (mode != 3) {
-            func_80270090(0xB);
+            set_actor_state(0xB);
             return;
         }
-        if (D_8007AFF8->unk22 == -2) {
-            D_8007AFF8->unk18 = D_8007B0A2;
+        if (gActor->unk22 == -2) {
+            gActor->unk18 = D_8007B0A2;
         }
-        node = D_8007AFF8->node;
-        if (D_8007AFF8->unk18 == D_8007B0A2 && D_800311FC == D_8007AFF8->unk18) {
+        node = gActor->node;
+        if (gActor->unk18 == D_8007B0A2 && D_800311FC == gActor->unk18) {
             link = D_8003694C[node];
             if (link == -1) {
-                if (D_8007AFF8->kind == 0x24 && randomNext() % 100 < 50 && (D_8007AFF8->unk48 & 0x1000)) {
-                    D_8007AFF8->unk3C = 2;
-                    D_8007AFF8->unk22 = link;
+                if (gActor->kind == 0x24 && randomNext() % 100 < 50 && (gActor->unk48 & 0x1000)) {
+                    gActor->unk3C = 2;
+                    gActor->unk22 = link;
                     func_80273FB8();
                     return;
                 }
-                D_8007AFF8->unk44 &= ~0x8000;
-                D_8007AFF8->unk4F = 0;
-                D_8007AFF8->unk3C = 2;
-                func_80270090(0x10);
+                gActor->unk44 &= ~0x8000;
+                gActor->unk4F = 0;
+                gActor->unk3C = 2;
+                set_actor_state(0x10);
                 return;
             }
         }
-        next = func_80274C6C(D_8007AFF8->node, D_8007AFF8->unk18);
-        D_8007AFF8->unk1E = node;
+        next = func_80274C6C(gActor->node, gActor->unk18);
+        gActor->unk1E = node;
         if (next == -1) return;
-        if (next == node && D_8007AFF8->unkC == 0 && D_8007AFF8->unk4F == 0) {
-            D_8007AFF8->unk22 = -1;
+        if (next == node && gActor->unkC == 0 && gActor->unk4F == 0) {
+            gActor->unk22 = -1;
             func_80273FB8();
             return;
         }
-        if (D_8007AFF8->unk4F != 0) {
-            if (--D_8007AFF8->unk4F <= 0) {
-                D_8007AFF8->unk22 = -1;
+        if (gActor->unk4F != 0) {
+            if (--gActor->unk4F <= 0) {
+                gActor->unk22 = -1;
             }
         }
         node = next;
-        D_8007AFF8->unk1A = node;
+        gActor->unk1A = node;
         setDest(node);
-        D_8007AFF8->unk3C = 3;
-        D_8007AFF8->unk44 |= 0x40;
+        gActor->unk3C = 3;
+        gActor->unk44 |= 0x40;
         func_802776D8(5);
         return;
     }
-    D_8007AFF8->unk22 = -1;
-    D_8007AFF8->unk44 &= ~0x40000000;
-    if (D_8007AFF8->unkC != 0) {
-        if (D_8007AFF8->unk10 == 0) {
-            D_8007AFF8->unk10 = D_8007AFF8->unkC;
+    gActor->unk22 = -1;
+    gActor->unk44 &= ~0x40000000;
+    if (gActor->unkC != 0) {
+        if (gActor->unk10 == 0) {
+            gActor->unk10 = gActor->unkC;
         }
-        D_8007AFF8->unk44 |= 0x40;
-        func_8026F800(D_8007AFF8->unk3B);
+        gActor->unk44 |= 0x40;
+        func_8026F800(gActor->unk3B);
         return;
     }
-    D_8007AFF8->dest.x = gCamera.pos.x;
-    D_8007AFF8->dest.y = gCamera.pos.y;
-    D_8007AFF8->dest.z = gCamera.pos.z;
+    gActor->dest.x = gCamera.pos.x;
+    gActor->dest.y = gCamera.pos.y;
+    gActor->dest.z = gCamera.pos.z;
     to.x = gCamera.pos.x;
     to.y = gCamera.pos.y + -70.0f;
     to.z = gCamera.pos.z;
-    from.x = D_8006A4FC->pos.x;
-    from.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->kind].height + 60.000004f;
-    if (D_8007AFF8->kind == 0x1F) {
+    from.x = gBody->pos.x;
+    from.y = gBody->pos.y + gWeaponInfo[gActor->kind].height + 60.000004f;
+    if (gActor->kind == 0x1F) {
         to.y += 100.0f;
     }
-    from.z = D_8006A4FC->pos.z;
-    D_8007B0A4 = D_8007AFF8->unk6C;
+    from.z = gBody->pos.z;
+    D_8007B0A4 = gActor->unk6C;
     if (D_8007B0A4 == -1.0f) {
         func_8026FCC4(from, to, 1.0f);
         return;
     }
-    D_8007AFF8->unk6C = -1.0f;
-    D_8007AFF8->unk44 &= ~0x400;
-    if (D_8007AFF8->unk48 & 0x1000) {
+    gActor->unk6C = -1.0f;
+    gActor->unk44 &= ~0x400;
+    if (gActor->unk48 & 0x1000) {
         D_8007B0A4 = 1.0f;
     }
     if (D_8007B0A4 == 0.0f) {
-        D_8007AFF8->unk44 |= 0x40000000;
+        gActor->unk44 |= 0x40000000;
     }
     if (func_80276148() == 0) {
         func_80273FB8();
         return;
     }
-    if (D_8007AFF8->unk44 & 0x1000000) {
+    if (gActor->unk44 & 0x1000000) {
         state = mode;
         if (state != 3) {
-            func_80270090(0xB);
+            set_actor_state(0xB);
             return;
         }
-        near = func_80292344(D_8007AFF8->node);
+        near = func_80292344(gActor->node);
         setDest(near);
-        D_8007AFF8->unk18 = D_8007AFF8->unk1A = near;
-        D_8007AFF8->unk3C = 3;
-        D_8007AFF8->unk44 |= 0x40;
+        gActor->unk18 = gActor->unk1A = near;
+        gActor->unk3C = 3;
+        gActor->unk44 |= 0x40;
         func_802776D8(5);
         return;
     }
     if (D_209890[D_80074BB0].unk18 == 0) {
         if (D_8007B0A4 > 0.0f) {
-            D_8007AFF8->unk44 &= ~0x40000000;
+            gActor->unk44 &= ~0x40000000;
             func_80273FB8();
             return;
         }
         D_8007B0A4 = 0.0f;
     }
     if (D_8007B0A4 > 0.0f) {
-        D_8007AFF8->unk44 &= ~0x40000000;
-        if (func_80276148() != 9 && func_80276148() >= 7 && !(D_8007AFF8->unk48 & 0x800) && D_8007AFF8->unk4F == 0 &&
+        gActor->unk44 &= ~0x40000000;
+        if (func_80276148() != 9 && func_80276148() >= 7 && !(gActor->unk48 & 0x800) && gActor->unk4F == 0 &&
             (randomNext() & 0x7F) > 60) {
-            D_8007AFF8->unk4F = (randomNext() & 3) + 2;
-            D_8007AFF8->unk18 = D_8007AFF8->unk22 = D_8007B0A2;
+            gActor->unk4F = (randomNext() & 3) + 2;
+            gActor->unk18 = gActor->unk22 = D_8007B0A2;
         }
         if (func_80276148() != 9) {
-            if (D_8007AFF8->unkC != 0) {
-                D_8007AFF8->unk10 = D_8007AFF8->unkC;
+            if (gActor->unkC != 0) {
+                gActor->unk10 = gActor->unkC;
                 return;
             }
             func_80273FB8();
             return;
         }
-        D_8007AFF8->unk18 = D_8007AFF8->unk22 = D_8007B0A2;
+        gActor->unk18 = gActor->unk22 = D_8007B0A2;
         return;
     }
-    D_8007AFF8->unk44 &= ~0x40;
-    D_8007AFF8->unk3C = 4;
+    gActor->unk44 &= ~0x40;
+    gActor->unk3C = 4;
     if (func_80276148() == 1) {
         angle = func_80272260();
         if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
@@ -238,7 +238,7 @@ void func_802705B8(s32 arg0) {
             return;
         }
     }
-    D_8007AFF8->unk4F = 0;
+    gActor->unk4F = 0;
     func_802776D8((u8)arg0);
     func_8026EFD4();
 }

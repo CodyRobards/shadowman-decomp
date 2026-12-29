@@ -14,7 +14,7 @@ typedef struct {
     s16 next[3];
 } Obj;
 extern s32 D_80052774;
-extern s32 D_8006A4FC;
+extern s32 gBody;
 extern s32 D_8006A504;
 extern u8 gCamera[];
 void func_8022F9D8(Seq *);
@@ -26,7 +26,7 @@ void func_80246720(Obj *, u8 *);
 void func_8023DD00(u8 *arg0, Obj *obj) {
     s32 i;
 
-    D_8006A4FC = (s32)arg0;
+    gBody = (s32)arg0;
     anglesToMatrix((f32 *)(arg0 + 0x18), (f32 *)(arg0 + 0x34));
     if (arg0 == gCamera) {
         func_8023B094(arg0);

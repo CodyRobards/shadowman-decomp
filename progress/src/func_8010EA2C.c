@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char gWeaponInfo[];
-extern void *D_8007AFF8;
+extern void *gActor;
 
 s32 func_8010EA2C(void) {
     char *__base_D_212078;
@@ -21,9 +21,9 @@ s32 func_8010EA2C(void) {
     s32 var_v0;
 
     __base_D_212078 = gWeaponInfo;
-    temp_fv0 = M2C_FIELD(((M2C_FIELD(D_8007AFF8, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x14);
+    temp_fv0 = M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x14);
     var_v0 = 0;
-    if (!(M2C_FIELD(D_8007AFF8, f32 *, 0x80) < (temp_fv0 * temp_fv0))) {
+    if (!(M2C_FIELD(gActor, f32 *, 0x80) < (temp_fv0 * temp_fv0))) {
         var_v0 = 1;
     }
     return var_v0;

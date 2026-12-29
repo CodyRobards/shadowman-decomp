@@ -23,9 +23,9 @@ void func_8023A0DC(f32, f32, f32, VecBDA0 *, f32 *);
 s32 traceLineOfSight(VecBDA0 *, VecBDA0 *, f32, s32);
 extern InfoBDA0 gWeaponInfo[];
 extern s32 D_800311F0;
-extern ObjBDA0 *D_8006A4FC;
+extern ObjBDA0 *gBody;
 extern s32 D_8006A588;
-extern StateBDA0 *D_8007AFF8;
+extern StateBDA0 *gActor;
 extern VecBDA0 D_8007B220;
 
 void func_8028BDA0(void) {
@@ -33,20 +33,20 @@ void func_8028BDA0(void) {
     VecBDA0 end;
     f32 radius;
 
-    if (D_8007AFF8->unk90 != 0) {
-        start.x = D_8006A4FC->pos.x;
-        start.z = D_8006A4FC->pos.z;
-        start.y = D_8006A4FC->pos.y + gWeaponInfo[D_8007AFF8->type].height;
-        radius = gWeaponInfo[D_8007AFF8->type].radius;
-        func_8023A0DC(0.0f, 0.0f, radius, &end, D_8006A4FC->mtx);
+    if (gActor->unk90 != 0) {
+        start.x = gBody->pos.x;
+        start.z = gBody->pos.z;
+        start.y = gBody->pos.y + gWeaponInfo[gActor->type].height;
+        radius = gWeaponInfo[gActor->type].radius;
+        func_8023A0DC(0.0f, 0.0f, radius, &end, gBody->mtx);
         end.x += start.x;
         end.y += start.y;
         end.z += start.z;
         D_800311F0 = 1;
         traceLineOfSight(&start, &end, radius, 3);
         D_800311F0 = 0;
-        if (D_8006A588 == 1 || (D_8007AFF8->flags & 8)) {
-            D_8006A4FC->pos = D_8007B220;
+        if (D_8006A588 == 1 || (gActor->flags & 8)) {
+            gBody->pos = D_8007B220;
         }
     }
 }

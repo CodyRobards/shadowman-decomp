@@ -13,13 +13,13 @@ typedef struct Obj {
 typedef struct Glob { u8 pad[0x15C]; s32 f15C; void *f160; } Glob;
 extern Glob D_80045930;
 extern s8 D_8007AFBC;
-extern Obj *D_8007AFF8;
+extern Obj *gActor;
 extern u16 D_8007B270[];
 s32 func_801043F8(s32, s32, s32);
 void func_8026F6BC(s32);
 void func_8027003C(void);
 void func_8027006C(void);
-void func_8027206C(s32, s32);
+void force_play_actor_anim(s32, s32);
 
 void func_80291AD0(s32 arg0) {
     s16 *p;
@@ -28,28 +28,28 @@ void func_80291AD0(s32 arg0) {
     func_8027003C();
     D_80045930.f15C = arg0;
     D_8007AFBC = 0;
-    D_80045930.f160 = D_8007AFF8->f10C;
-    D_8007AFF8->f48 |= 0x4000;
-    D_8007AFF8->f44 |= 0x22088;
-    func_8027206C(0x13, 0x4B);
-    D_8007AFF8->f44 |= 0x10;
+    D_80045930.f160 = gActor->f10C;
+    gActor->f48 |= 0x4000;
+    gActor->f44 |= 0x22088;
+    force_play_actor_anim(0x13, 0x4B);
+    gActor->f44 |= 0x10;
     func_8026F6BC(0x30);
     func_8026F6BC(0x3D);
-    p = D_8007AFF8->fC;
+    p = gActor->fC;
     D_8007AFBC = 0;
     if (p != 0) {
         p++;
         v = *p;
         if (*p != -1) {
             do {
-                D_8007B270[D_8007AFF8->f90] = v;
+                D_8007B270[gActor->f90] = v;
                 p++;
-                D_8007AFF8->f90++;
+                gActor->f90++;
                 v = *p;
             } while (*p != -1);
         }
     }
-    D_8007AFF8->f10C->f44 = func_801043F8(D_8007AFF8->f10C->f3E * 0x30, 2, 0);
+    gActor->f10C->f44 = func_801043F8(gActor->f10C->f3E * 0x30, 2, 0);
     func_8027006C();
 }
 

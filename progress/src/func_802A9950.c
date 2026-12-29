@@ -7,7 +7,7 @@ M2C_UNK func_8023F818(M2C_UNK *, f32);
 M2C_UNK func_8023FA1C(f32 *, f32 *, M2C_UNK *);
 M2C_UNK func_8025D960(f32 *);
 M2C_UNK func_802A5D00(void *, f32 *);
-void func_802A6808(void *);
+void update_effect(void *);
 void func_802AA3E0(void *);
 extern M2C_UNK D_80036DCC;
 typedef struct { f32 x, y, z; } F32x3;
@@ -88,7 +88,7 @@ void func_802A9950(void *arg0) {
     void *temp;
     void *temp2;
     temp_s4 = (((Rec_func_802A9950_arg0 *) arg0)->mC);
-    func_802A6808(arg0);
+    update_effect(arg0);
     if (M2C_FIELD((((((Rec_func_802A9950_arg0 *) arg0)->m44) * 0x50) + M2C_FIELD((((Rec_func_802A9950_arg0 *) arg0)->m8), s32 *, 8)), u8 *, 0x33) & 1) {
         (((Rec_func_802A9950_arg0 *) arg0)->m70) = (f32) ((((Rec_func_802A9950_arg0 *) arg0)->m70) - (D_8007DB88.m4 * *(f32 *)0x21643C));
     }

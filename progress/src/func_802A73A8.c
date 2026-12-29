@@ -11,8 +11,8 @@ extern s32 D_8005EA14;
 extern s32 D_8002D2B4;
 extern s32 D_8006A5B4;
 extern H73 D_8006A510;
-extern u32 D_80036E08;
-extern E73 D_8007BBD0[];
+extern u32 gEffectContactCount;
+extern E73 gEffectContacts[];
 s32 func_802D0B28();
 void func_802401D0();
 
@@ -44,11 +44,11 @@ void func_802A73A8(A73 *arg0) {
             {
                 H73 *h = &D_8006A510;
                 s32 type = h->type;
-                if (type == 1 && D_80036E08 < 10) {
+                if (type == 1 && gEffectContactCount < 10) {
                     E73 *e;
                     T73 *o;
-                    D_8007BBD0[D_80036E08].type = 0;
-                    e = &D_8007BBD0[D_80036E08];
+                    gEffectContacts[gEffectContactCount].type = 0;
+                    e = &gEffectContacts[gEffectContactCount];
                     e->d = h->d;
                     e->e = h->e;
                     e->a = h->a;
@@ -58,9 +58,9 @@ void func_802A73A8(A73 *arg0) {
                     o = h->obj;
                     if (o != NULL && o->kind == 2) {
                         e->type = type;
-                        D_8007BBD0[D_80036E08].obj = o;
+                        gEffectContacts[gEffectContactCount].obj = o;
                     }
-                    D_80036E08++;
+                    gEffectContactCount++;
                 }
             }
         }

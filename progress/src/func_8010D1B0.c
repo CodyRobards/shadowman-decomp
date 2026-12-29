@@ -1,6 +1,6 @@
 void func_8010B470(f32);
 void normalizeVec(f32 *);
-extern void *D_8006A4FC;
+extern void *gBody;
 
 s32 func_8010D1B0(u8 *arg0, f32 arg1) {
     f32 vec[3];
@@ -9,10 +9,10 @@ s32 func_8010D1B0(u8 *arg0, f32 arg1) {
     f32 dot;
     f32 v;
 
-    dx = *(f32 *)(arg0 + 0x30) - *(f32 *)((u8 *)D_8006A4FC + 0x24);
+    dx = *(f32 *)(arg0 + 0x30) - *(f32 *)((u8 *)gBody + 0x24);
     vec[1] = 0.0f;
     vec[0] = dx;
-    dz = *(f32 *)(arg0 + 0x38) - *(f32 *)((u8 *)D_8006A4FC + 0x2C);
+    dz = *(f32 *)(arg0 + 0x38) - *(f32 *)((u8 *)gBody + 0x2C);
     vec[2] = dz;
     if ((dx * dx + dz * dz) < arg1) {
         return 1;

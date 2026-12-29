@@ -21,9 +21,9 @@ s32 func_802727A0();
 s32 func_80273800();
 s32 func_802776D8();
 extern char gWeaponInfo[];
-extern void *D_8006A4FC;
+extern void *gBody;
 extern char gCamera[];
-extern void *D_8007AFF8;
+extern void *gActor;
 extern f32 D_8007B0A4;
 
 s32 func_802725CC(s32 arg0) {
@@ -41,34 +41,34 @@ char *__repair_addr;
     f32 temp_fv0f;
     void *temp_v0;
 
-    if (M2C_FIELD(D_8007AFF8, u8 *, 0xE2) != 1) {
-        if ((M2C_FIELD(D_8007AFF8, s16 *, 0x20) == -1) && (M2C_FIELD(D_8007AFF8, s8 *, 0x14) <= 0) && !(M2C_FIELD(D_8007AFF8, s32 *, 0x44) & 0x01000000)) {
-            if (func_80273800(D_8007AFF8) & 0xFFFF) {
+    if (M2C_FIELD(gActor, u8 *, 0xE2) != 1) {
+        if ((M2C_FIELD(gActor, s16 *, 0x20) == -1) && (M2C_FIELD(gActor, s8 *, 0x14) <= 0) && !(M2C_FIELD(gActor, s32 *, 0x44) & 0x01000000)) {
+            if (func_80273800(gActor) & 0xFFFF) {
                 __base_D_212078 = gWeaponInfo;
-                temp_v0 = (M2C_FIELD(D_8007AFF8, u8 *, 0x40) * 0x6C) + __base_D_212078;
+                temp_v0 = (M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078;
                 temp_fv0 = M2C_FIELD(temp_v0, f32 *, 0x14);
-                temp_fv0f = M2C_FIELD(D_8007AFF8, f32 *, 0x80);
+                temp_fv0f = M2C_FIELD(gActor, f32 *, 0x80);
                 if ((temp_fv0 * temp_fv0) < temp_fv0f) {
                     temp_fv0_2 = M2C_FIELD(temp_v0, f32 *, 0x18);
                     if (temp_fv0f < (temp_fv0_2 * temp_fv0_2)) {
-                        func_802727A0(D_8007AFF8);
+                        func_802727A0(gActor);
                         hoist_D_80075568 = gCamera;
                         sp10[0] = M2C_FIELD(hoist_D_80075568, f32 *, 0x24);
                         sp10[1] = M2C_FIELD(hoist_D_80075568, f32 *, 0x28) + *(f32 *)0x213FE8;
                         sp10[2] = M2C_FIELD(hoist_D_80075568, f32 *, 0x2C);
-                        p8006A4FC = D_8006A4FC;
+                        p8006A4FC = gBody;
                         sp20[0] = M2C_FIELD(p8006A4FC, f32 *, 0x24);
-                        __repair_addr = (char *)(((M2C_FIELD(D_8007AFF8, u8 *, 0x40) * 0x6C) + __base_D_212078));
+                        __repair_addr = (char *)(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078));
                         sp20[1] = M2C_FIELD(p8006A4FC, f32 *, 0x28) + M2C_FIELD(__repair_addr, f32 *, 0x30) + *(f32 *)0x213FEC;
                         sp20[2] = M2C_FIELD(p8006A4FC, f32 *, 0x2C);
                         temp_fv0_3 = func_802403D4(sp10, sp20, 1.0f);
                         D_8007B0A4 = temp_fv0_3;
                         if (temp_fv0_3 == 0.0f) {
-                            M2C_FIELD(D_8007AFF8, f32 *, 0x70) = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x24);
-                            M2C_FIELD(D_8007AFF8, f32 *, 0x74) = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x28);
+                            M2C_FIELD(gActor, f32 *, 0x70) = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x24);
+                            M2C_FIELD(gActor, f32 *, 0x74) = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x28);
                             temp_copy = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x2C);
-                            M2C_FIELD(D_8007AFF8, s32 *, 0x44) |= 0x40;
-                            M2C_FIELD(D_8007AFF8, f32 *, 0x78) = temp_copy;
+                            M2C_FIELD(gActor, s32 *, 0x44) |= 0x40;
+                            M2C_FIELD(gActor, f32 *, 0x78) = temp_copy;
                             func_802776D8(arg0 & 0xFF);
                             return 1;
                         }

@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_8023567C(void *, M2C_UNK);             /* extern */
-extern void *D_8006A4FC;
+extern void *gBody;
 extern void *D_8007AF98;
 extern f32 D_8007AFEC;
 extern f32 D_8007AFF0;
 extern f32 D_8007AFF4;
-extern void *D_8007AFF8;
+extern void *gActor;
 
 typedef struct {
     char pad0[0x39];
@@ -88,47 +88,47 @@ void func_80273C5C(void) {
     void *temp_a0_2;
     void *temp_s1;
 
-    temp_a0 = (((Rec_func_80273C5C_D_8007AFF8 *) D_8007AFF8)->m10C);
+    temp_a0 = (((Rec_func_80273C5C_D_8007AFF8 *) gActor)->m10C);
     temp_a1 = (((Rec_func_80273C5C_temp_a0 *) temp_a0)->m1C);
     if (!(temp_a1 & 0x80)) {
-        temp_s1 = (((Rec_func_80273C5C_D_8007AFF8 *) D_8007AFF8)->m114);
+        temp_s1 = (((Rec_func_80273C5C_D_8007AFF8 *) gActor)->m114);
         temp_a0_2 = (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m2C);
         D_8007AF98 = temp_a0_2;
         if ((((Rec_func_80273C5C_temp_s1 *) temp_s1)->m28) >= 2) {
             D_8007AF98 = temp_a0_2 + 0x58;
             (((Rec_func_80273C5C_temp_a0_2 *) temp_a0_2)->m58) = 1;
-            if ((((Rec_func_80273C5C_D_8007AFF8 *) D_8007AFF8)->m3C) == 3) {
+            if ((((Rec_func_80273C5C_D_8007AFF8 *) gActor)->m3C) == 3) {
                 (((Rec_func_80273C5C_temp_a0_2 *) temp_a0_2)->m58) = 0;
             }
         }
-        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m4) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m24);
-        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m8) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m28);
-        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->mC) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m2C);
-        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m10) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->mC);
-        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m14) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m10);
-        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m18) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m14);
+        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m4) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m24);
+        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m8) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m28);
+        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->mC) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m2C);
+        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m10) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gBody)->mC);
+        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m14) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m10);
+        (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m18) = (f32) (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m14);
         func_8023567C(temp_s1, 0);
         D_8007AFEC = (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m54);
         D_8007AFF0 = (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m58);
         D_8007AFF4 = (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m5C);
-        (((Rec_func_80273C5C_D_8007AFF8 *) D_8007AFF8)->m39) = (u8) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m45);
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->mC) = (f32) D_8007AFEC;
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m10) = (f32) D_8007AFF0;
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m14) = (f32) D_8007AFF4;
-        (((Rec_func_80273C5C_D_8007AFF8 *) D_8007AFF8)->m3A) = (s8) (s32) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m40);
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m24) = (f32) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m48);
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m28) = (f32) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m4C);
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m2C) = (f32) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m50);
+        (((Rec_func_80273C5C_D_8007AFF8 *) gActor)->m39) = (u8) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m45);
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->mC) = (f32) D_8007AFEC;
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m10) = (f32) D_8007AFF0;
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m14) = (f32) D_8007AFF4;
+        (((Rec_func_80273C5C_D_8007AFF8 *) gActor)->m3A) = (s8) (s32) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m40);
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m24) = (f32) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m48);
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m28) = (f32) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m4C);
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m2C) = (f32) (((Rec_func_80273C5C_temp_s1 *) temp_s1)->m50);
         return;
     }
     temp_f9 = M2C_FIELD((((((Rec_func_80273C5C_temp_a0 *) temp_a0)->m4) * 0x38) + (((Rec_func_80273C5C_temp_a0 *) temp_a0)->m30)), f32 *, 0x24);
     if (temp_a1 & 0x20) {
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->mC) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->mC) * temp_f9);
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m10) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m10) * temp_f9);
-        (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m14) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m14) * temp_f9);
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->mC) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) gBody)->mC) * temp_f9);
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m10) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) gBody)->m10) * temp_f9);
+        (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m14) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) gBody)->m14) * temp_f9);
     }
-    (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m24) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m24) + (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->mC));
-    (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m28) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m28) + (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m10));
-    (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m2C) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m2C) + (((Rec_func_80273C5C_D_8006A4FC *) D_8006A4FC)->m14));
+    (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m24) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) gBody)->m24) + (((Rec_func_80273C5C_D_8006A4FC *) gBody)->mC));
+    (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m28) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) gBody)->m28) + (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m10));
+    (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m2C) = (f32) ((((Rec_func_80273C5C_D_8006A4FC *) gBody)->m2C) + (((Rec_func_80273C5C_D_8006A4FC *) gBody)->m14));
 }
 

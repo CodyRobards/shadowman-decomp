@@ -28,8 +28,8 @@ typedef struct {
     s8 *unk108;
 } P81380;
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } E81380;
-extern C81380 *D_8006A4FC;
-extern P81380 *D_8007AFF8;
+extern C81380 *gBody;
+extern P81380 *gActor;
 extern E81380 D_209890[];
 extern s32 D_80074BB0;
 extern u8 D_8007BDF8;
@@ -41,7 +41,7 @@ void func_80274468(void);
 void func_802744E8(void);
 void func_80109A1C(s8 *);
 s32 playSound(s16, s32, s32);
-void func_80270090(u8);
+void set_actor_state(u8);
 
 static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
     f32 x = in[0];
@@ -56,46 +56,46 @@ void func_80281380(void) {
     O81380 *o;
     s32 *p;
 
-    if (D_8007AFF8->unk38 == 0x62) {
-        *(f32 *)&D_8006A4FC->unk28f = func_80273A60(D_8006A4FC->unk24, D_8006A4FC->unk28f, D_8006A4FC->unk2C) + *(f32 *)0x214B00;
-        func_8023B094(D_8006A4FC);
-        xform81380(&D_8006A4FC->pos, (s16 *)((u8 *)D_8006A4FC->unk64 + 0xC), D_8006A4FC->m);
+    if (gActor->unk38 == 0x62) {
+        *(f32 *)&gBody->unk28f = func_80273A60(gBody->unk24, gBody->unk28f, gBody->unk2C) + *(f32 *)0x214B00;
+        func_8023B094(gBody);
+        xform81380(&gBody->pos, (s16 *)((u8 *)gBody->unk64 + 0xC), gBody->m);
     }
-    o = D_8006A4FC->unk68;
+    o = gBody->unk68;
     if (D_209890[D_80074BB0].unk8 == 0 || D_8007BDF8 == 0) {
         o->unkC = 0;
         return;
     }
     o->unkC = 1;
     func_80270E5C(o);
-    switch (D_8007AFF8->unk3B) {
+    switch (gActor->unk3B) {
     case 0:
-        if (D_8007AFF8->unk9C == 0) {
-            D_8007AFF8->unk9C = 1;
-            D_8007AFF8->unk44 |= 0x10000;
+        if (gActor->unk9C == 0) {
+            gActor->unk9C = 1;
+            gActor->unk44 |= 0x10000;
             func_80274468();
-            func_80109A1C(D_8007AFF8->unk108);
-            D_8007AFF8->unk108 = 0;
-            playSound(0xEE, (s32)&D_8006A4FC->unk24, 0);
+            func_80109A1C(gActor->unk108);
+            gActor->unk108 = 0;
+            playSound(0xEE, (s32)&gBody->unk24, 0);
         }
-        if (D_8007AFF8->unkA0 != 0) {
-            if (D_80052774 >= D_8007AFF8->unkA0) {
-                D_8007AFF8->unkA0 = 0;
+        if (gActor->unkA0 != 0) {
+            if (D_80052774 >= gActor->unkA0) {
+                gActor->unkA0 = 0;
                 func_802744E8();
             } else {
-                D_8007AFF8->unkA0 -= D_80052774;
+                gActor->unkA0 -= D_80052774;
             }
         }
         break;
     case 2:
         break;
     case 0xE:
-        D_8007AFF8->unk5A = 1;
-        D_8007AFF8->unk44 &= ~0x2000;
-        func_80270090(2);
+        gActor->unk5A = 1;
+        gActor->unk44 &= ~0x2000;
+        set_actor_state(2);
         break;
     }
-    p = &D_8006A4FC->unk68->unk0;
+    p = &gBody->unk68->unk0;
     if (*p == 8) {
         *p = 0;
     }

@@ -5,7 +5,7 @@ s32 func_8029CBA4();
 s32 func_802B7394();
 extern char D_217EB8[];
 extern char D_2B9FBC[];
-extern void *D_8007AFF8;
+extern void *gActor;
 typedef struct { s32 w[3]; } Words3;
 typedef struct { char pad0[0x24]; f32 m24; f32 m28; f32 m2C; } Rec_arg2;
 typedef struct { char pad0[0x44]; s32 m44; } Rec_arg1;
@@ -38,7 +38,7 @@ void func_802B9E10(s32 arg0, void *arg1, void *arg2)
     func_8029CBA4(arg2 + 0x24, sp28, D_2B9FBC);
   }
   while (i < 6U);
-  D_8007AFF8 = arg1;
+  gActor = arg1;
   ((Rec_arg1 *) arg1)->m44 |= 0x10;
   func_802B7394(arg0, 0);
 }

@@ -60,7 +60,7 @@ extern KindInfo D_00212078[];
 extern s32 *loadedObject;
 extern s32 D_80036B9C[];
 extern f32 D_800373B8[];
-extern RingActor *D_8007AFF8;
+extern RingActor *gActor;
 extern f32 D_8007DB8C;
 extern u8 D_8007DB98;
 
@@ -192,7 +192,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       if (arg0->unk15 == 1 && arg0->unk19 == 1 && ring->flags[0] == 0)
       {
         setMem(&sp60, 0, 12);
-        D_8007AFF8 = arg1;
+        gActor = arg1;
         arg1->flags |= 0x10;
         ring->flags[0] = 1;
         model = arg1->model;

@@ -1,0 +1,209 @@
+typedef struct { u8 pad0[4]; s16 id; } Anim;
+typedef struct {
+    u8 pad0[0x16];
+    s16 unk16;
+    u8 pad18[0x20];
+    u8 unk38;
+    u8 pad39[2];
+    u8 state;
+    u8 unk3C;
+    u8 pad3D[3];
+    u8 kind;
+    u8 pad41[3];
+    u32 flags;
+    u32 flags48;
+    u8 pad4C[8];
+    s8 timer;
+    u8 pad55[5];
+    s16 health;
+    u8 pad5C[0x10];
+    f32 dist;
+    f32 unk70;
+    f32 unk74;
+    f32 unk78;
+    u8 pad7C[0x14];
+    u16 unk90;
+    u16 unk92;
+    u16 unk94;
+    u8 pad96[0x76];
+    Anim *anim;
+} Entity;
+typedef struct { u8 pad00[0x10]; s32 unk10; u8 pad14[0x58]; } EntityType;
+typedef struct { u8 pad0[0x24]; f32 x; f32 y; f32 z; u8 pad30[4]; s32 rot; } Body;
+extern s32 D_800458F0;
+extern Body *gBody;
+extern Entity *gActor;
+extern u8 D_8007DC04;
+extern s16 D_8007B0A2;
+extern u8 D_80052777;
+extern f32 gCamera[];
+extern const EntityType gWeaponInfo[];
+extern u8 D_80034650[];
+void func_80273BCC(void); void func_80273E28(void); void func_80270E5C(void);
+u8 func_8026F8FC(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void func_80272260(Entity *);
+void func_80275B84(s32, f32); void func_8023A0DC(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
+void play_actor_anim(s32, s32); void set_actor_state(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
+void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
+void func_80277400(s32); void func_802776D8(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
+u8 func_8026F480(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
+void func_8026F288(s32, f32); u8 func_8028633C(f32);
+
+/**
+ * Runs one frame of the current actor's AI. While updates are suspended it skips the state machine,
+ * only refreshing the actor and resetting its height if it fell out of the level; otherwise it waits
+ * for the update gate and the animation guard, then switches on the actor's state to play animations,
+ * move the body, tick timers and change state, finishing with the actor's animation update unless the
+ * actor reports it is done.
+ */
+void update_actor_ai(void) {
+    f32 dist;
+    f32 dir[3];
+
+    if (D_800458F0 != 0 && D_8007DC04 != 5) {
+        func_80273BCC();
+        func_80273E28();
+        if (gBody->z < -9800.0f) {
+            gBody->z = -6900.0f;
+        }
+        return;
+    }
+    func_80273BCC();
+    func_80270E5C();
+    if (!func_8026F8FC()) {
+        return;
+    }
+    if (gActor->unk38 == 0xFF) {
+        if (set_state_if_anim_done(gActor->state) == 1) {
+            force_play_actor_anim(13, 100);
+        }
+        return;
+    }
+    func_80272260(gActor);
+    dist = gActor->dist;
+    func_80275B84(17, dist);
+    switch (gActor->state) {
+    case 0:
+        if (set_state_if_anim_done(gActor->state) == 1) {
+            func_8023A0DC(0.0f, 0.0f, 200.0f, dir, &gBody->rot);
+            gBody->x += dir[0];
+            gBody->y -= 100.0f;
+            gBody->z += dir[2];
+        }
+        func_802745C4(-1, -1, 10, 75);
+        return;
+    case 1:
+        play_actor_anim(13, 100);
+        set_actor_state(18);
+        return;
+    case 2:
+        gActor->flags &= ~0x8000;
+        play_actor_anim(9, 75);
+        if (func_802725CC(6) != 1 && func_80272354(7, gWeaponInfo[gActor->kind].unk10) != 1) {
+            func_80270430(4);
+        }
+        break;
+    case 16:
+        if (!(gActor->flags & 0x8000)) {
+            force_play_actor_anim(13, 100);
+            gActor->flags |= 0x8000;
+        }
+        set_state_if_anim_done(2);
+        break;
+    case 4:
+        func_802705B8(5);
+        break;
+    case 11:
+        func_80277528(5);
+        return;
+    case 5:
+        func_80275B40(9, 9, 9, 75);
+        func_80277400(2);
+        if (gActor->state == 2) {
+            gActor->unk94 = 0;
+            if (gActor->unk16 == D_8007B0A2) {
+                gActor->unk70 = gCamera[9];
+                gActor->unk74 = gCamera[10];
+                gActor->unk78 = gCamera[11];
+                gActor->flags |= 0x40;
+                func_802776D8(22);
+                return;
+            }
+        }
+        if (gActor->unk94 == 1 || gActor->unk3C == 3) {
+            return;
+        }
+        break;
+    case 7:
+        func_802747B0(D_80034650, 3);
+        break;
+    case 22:
+        func_80277400(23);
+        break;
+    case 23:
+        play_actor_anim(5, 0);
+        set_state_if_anim_done(4);
+        break;
+    case 18:
+        func_80275274(17, 75, 21);
+        break;
+    case 21:
+        if (gActor->flags & 0x20000) {
+            gActor->flags &= ~0x20000;
+            gActor->timer = 75;
+        }
+        play_actor_anim(9, 75);
+        gActor->timer -= D_80052777;
+        if (gActor->timer < 0) {
+            gActor->unk92 = 1;
+            set_actor_state(2);
+        }
+        break;
+    case 9:
+        gActor->flags48 &= ~0x1000;
+        gActor->unk90 = func_8026F480(9, gWeaponInfo[gActor->kind].unk10);
+        gActor->flags48 |= 0x1000;
+        if (set_state_if_anim_done(7) == 1 && gActor->unk90 == 1) {
+            gActor->timer = 10;
+            set_actor_state(2);
+        }
+        break;
+    case 12:
+        set_actor_state(2);
+        break;
+    case 14:
+        if (gActor->anim->id == 18) {
+            gActor->health = 1;
+            gActor->flags &= ~0x2000;
+        }
+        func_80271F04(14, 18, 10);
+        set_state_if_anim_done(13);
+        break;
+    case 13:
+        play_actor_anim(16, 75);
+        func_80274204(2);
+        break;
+    case 3:
+        func_80271370();
+        return;
+    case 15:
+        play_actor_anim(9, 0);
+        gActor->timer = 40;
+        func_80277400(2);
+        return;
+    case 6:
+        func_80277400(10);
+        return;
+    case 10:
+        func_8026F288(2, dist);
+        play_actor_anim(11, 100);
+        set_state_if_anim_done(2);
+        if (gActor->state != 2) {
+            return;
+        }
+        force_play_actor_anim(9, 75);
+        break;
+    }
+    if (gActor->unk92 != 1 || func_8028633C(dist) != 1) {
+        func_80273E28();
+    }
+}

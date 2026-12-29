@@ -13,7 +13,7 @@ extern s32 D_800336A8;
 extern s32 D_800336BC;
 extern s32 D_80033700;
 extern s32 D_80033738;
-extern void *D_8006A4FC;
+extern void *gBody;
 extern f32 D_80075590;
 extern void *D_8007B1A0;
 
@@ -39,7 +39,7 @@ s32 *func_8028334C(void *arg0) {
         if (temp_fv0f <= temp_fv0) {
             return &D_800335DC;
         }
-        if (temp_fv0f <= (*(f32 *)((s8 *)D_8006A4FC + 0x28))) {
+        if (temp_fv0f <= (*(f32 *)((s8 *)gBody + 0x28))) {
             return &D_800335DC;
         }
         return &D_800336BC;

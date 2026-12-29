@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 f32 func_80236880(void *, f32 *);                   /* extern */
 M2C_UNK func_80270E0C(f32);                         /* extern */
 M2C_UNK func_802776D8(u8);                          /* extern */
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+extern void *gBody;
+extern void *gActor;
 
 void func_8028D100(void) {
     void **__base_D_8007AFF8;
@@ -25,11 +25,11 @@ void func_8028D100(void) {
     f32 temp_fv0;
     f32 var_fv0f;
 
-    __base_D_8007AFF8 = &D_8007AFF8;
+    __base_D_8007AFF8 = &gActor;
     sp10[0] = M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x70);
     sp10[1] = M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x74);
     sp10[2] = M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x78);
-    __base_D_8006A4FC = &D_8006A4FC;
+    __base_D_8006A4FC = &gBody;
     var_fv0f = (M2C_FIELD((*__base_D_8006A4FC), f32 *, 0x1C) - func_80236880((*__base_D_8006A4FC) + 0x24, sp10)) + *(f32 *)0x215404;
     if (var_fv0f < 0.0f) {
         var_fv0f += *(f32 *)0x215408;

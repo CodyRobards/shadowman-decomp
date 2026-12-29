@@ -14,16 +14,16 @@ typedef struct {
   char padA2[0x66];
   s32 result;
 } State;
-extern Position *D_8006A4FC;
-extern State *D_8007AFF8;
+extern Position *gBody;
+extern State *gActor;
 void func_8028160C(void)
 {
   func_8027003C();
-  D_8006A4FC->y -= *(f32 *)0x214B04;
-  D_8007AFF8->flags44 |= 0x4080;
-  D_8007AFF8->value = (s16)gWeaponInfo[D_8007AFF8->index].f;
-  D_8007AFF8->flags48 &= ~0x40;
-  D_8007AFF8->result = func_80109918(&D_8006A4FC->x, 0x7F, 0xE1);
+  gBody->y -= *(f32 *)0x214B04;
+  gActor->flags44 |= 0x4080;
+  gActor->value = (s16)gWeaponInfo[gActor->index].f;
+  gActor->flags48 &= ~0x40;
+  gActor->result = func_80109918(&gBody->x, 0x7F, 0xE1);
   func_8027006C();
 }
 

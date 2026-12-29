@@ -24,8 +24,8 @@ typedef struct { u8 pad0[0x24]; Vec3 pos; u8 pad30[4]; u8 list[4]; } Actor;
 typedef struct { u8 pad0[0x3C]; u8 radius; u8 pad3D[0x2F]; } Row;
 typedef struct { u8 pad0[0x40]; u8 type; } Ent;
 typedef struct { u8 pad0[0x138]; s8 timer; } Act;
-extern Actor *D_8006A4FC;
-extern Ent *D_8007AFF8;
+extern Actor *gBody;
+extern Ent *gActor;
 extern const Row gWeaponInfo[];
 extern s32 D_80052774;
 void func_8023988C(void *);
@@ -43,15 +43,15 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
     Vec3 end;
     f32 radius;
 
-    old = D_8006A4FC->pos;
+    old = gBody->pos;
     func_8023988C(mtx);
     step.x = vel->x * 0.5f;
     step.y = vel->y * 0.5f;
     step.z = vel->z * 0.5f;
-    end.x = D_8006A4FC->pos.x + step.x;
-    end.y = D_8006A4FC->pos.y + step.y;
-    end.z = D_8006A4FC->pos.z + step.z;
-    tr.radius = gWeaponInfo[D_8007AFF8->type].radius;
+    end.x = gBody->pos.x + step.x;
+    end.y = gBody->pos.y + step.y;
+    end.z = gBody->pos.z + step.z;
+    tr.radius = gWeaponInfo[gActor->type].radius;
     tr.start.x = old.x;
     tr.start.y = old.y;
     tr.start.z = old.z;
@@ -64,22 +64,22 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
     radius = sqrt(step.x * step.x + step.y * step.y + step.z * step.z) + 225.0;
     tr.unk28 = 1;
     pm.unk0 = 1;
-    tr.list = D_8006A4FC->list;
+    tr.list = gBody->list;
     tr.hit = 0;
     pm.off.x = 0.0f;
     pm.off.y = 140.0f;
     pm.off.z = 0.0f;
-    pm.radius = gWeaponInfo[D_8007AFF8->type].radius;
+    pm.radius = gWeaponInfo[gActor->type].radius;
     pm.unk14 = 4;
     tr.params = &pm;
-    func_80234CDC(D_8006A4FC->list);
+    func_80234CDC(gBody->list);
     func_80234CE8(&end, radius);
     func_8023641C(&end, radius);
     func_8023567C(&tr, 1.0f);
     if (tr.hit == 0) {
-        D_8006A4FC->pos.x += vel->x;
-        D_8006A4FC->pos.y += vel->y;
-        D_8006A4FC->pos.z += vel->z;
+        gBody->pos.x += vel->x;
+        gBody->pos.y += vel->y;
+        gBody->pos.z += vel->z;
         if (act->timer - D_80052774 < 0) {
             act->timer = 0;
         } else {
@@ -88,9 +88,9 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
     } else {
         vel->x = tr.out.x;
         vel->z = tr.out.z;
-        D_8006A4FC->pos.x = tr.pos.x;
-        D_8006A4FC->pos.y += vel->y;
-        D_8006A4FC->pos.z = tr.pos.z;
+        gBody->pos.x = tr.pos.x;
+        gBody->pos.y += vel->y;
+        gBody->pos.z = tr.pos.z;
         act->timer += D_80052774;
     }
     return 0;

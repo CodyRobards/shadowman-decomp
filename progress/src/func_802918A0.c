@@ -25,10 +25,10 @@ typedef struct
   s32 hit;
 } Col918;
 extern Ent918 *D_80036944;
-extern Obj918 *D_8006A4FC;
+extern Obj918 *gBody;
 extern Obj918 gCamera;
 extern Col918 D_8006A510;
-extern State918 *D_8007AFF8;
+extern State918 *gActor;
 extern s16 D_8007B270[];
 s32 traceLineOfSight(f32 *, f32 *, f32, s32);
 void func_802918A0(void)
@@ -43,9 +43,9 @@ void func_802918A0(void)
   s16 id;
   u16 key;
   best = *((f32 *) 0x2157A4);
-  key = D_8007AFF8->best;
+  key = gActor->best;
   i = 0;
-  if (D_8007AFF8->count >= i)
+  if (gActor->count >= i)
   {
     yOff = *((f32 *) 0x2157A8);
     radius = *((f32 *) 0x2157AC);
@@ -54,9 +54,9 @@ void func_802918A0(void)
       id = D_8007B270[i];
       if (id != ((s16) key))
       {
-        player[0] = D_8006A4FC->x;
-        player[1] = D_8006A4FC->y;
-        player[2] = D_8006A4FC->z;
+        player[0] = gBody->x;
+        player[1] = gBody->y;
+        player[2] = gBody->z;
         target[0] = D_80036944[id].x;
         target[1] = D_80036944[id].y + yOff;
         target[2] = D_80036944[id].z;
@@ -76,7 +76,7 @@ void func_802918A0(void)
             target[1] = D_80036944[id].y + yOff;
             target[2] = D_80036944[id].z;
             traceLineOfSight(player, target, radius, 3);
- do { if (D_8006A510.hit == 1) { best = dist; D_8007AFF8->best = id; } } while (0);
+ do { if (D_8006A510.hit == 1) { best = dist; gActor->best = id; } } while (0);
           }
         }
         do
@@ -89,7 +89,7 @@ void func_802918A0(void)
       }
       i++;
     }
-    while (D_8007AFF8->count >= i);
+    while (gActor->count >= i);
   }
 }
 

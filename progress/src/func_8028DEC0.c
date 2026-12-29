@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0xC]; s16 *list; u8 pad10[0x2B]; u8 id; u8 pad3C[8]; s3
 s32 randomNext(void);
 s32 func_802776D8();
 extern Entry *D_80036944;
-extern Obj *D_8007AFF8;
+extern Obj *gActor;
 void func_8028DEC0(void) {
   s16 *list;
   Entry *e;
@@ -12,11 +12,11 @@ void func_8028DEC0(void) {
   s32 id;
   f32 x, y, z;
   u16 c;
-  list = D_8007AFF8->list;
-  D_8007AFF8->f96 = 1;
+  list = gActor->list;
+  gActor->f96 = 1;
   if (list != NULL) {
-    list += (s16)(randomNext() % D_8007AFF8->n);
-    o = D_8007AFF8;
+    list += (s16)(randomNext() % gActor->n);
+    o = gActor;
     id = *list;
     x = D_80036944[id].pos.x;
     c = *list;
@@ -35,6 +35,6 @@ void func_8028DEC0(void) {
     o->pos.x = o->fB0.x;
     o->flags &= ~0x40;
     func_802776D8(o->id, o);
-    D_8007AFF8->f9E = 1;
+    gActor->f9E = 1;
   }
 }

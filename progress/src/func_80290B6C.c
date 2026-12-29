@@ -15,22 +15,22 @@ typedef s32 M2C_UNK32;
 s32 func_80109918(s32, M2C_UNK, M2C_UNK);           /* extern */
 M2C_UNK func_8027003C();                            /* extern */
 M2C_UNK func_8027006C();                            /* extern */
-extern s32 D_8006A4FC;
-extern void *D_8007AFF8;
+extern s32 gBody;
+extern void *gActor;
 
 void func_80290B6C(void) {
     void **__base_D_8007AFF8;
     s32 temp_v1;
 
     func_8027003C();
-    __base_D_8007AFF8 = &D_8007AFF8;
+    __base_D_8007AFF8 = &gActor;
     M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x90) = 0;
     M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) | 0x20088);
     temp_v1 = M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x38);
     if (temp_v1 == 1) {
         M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x90) = (s16) temp_v1;
     }
-    M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x108) = func_80109918(D_8006A4FC + 0x24, 0x7F, -1);
+    M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x108) = func_80109918(gBody + 0x24, 0x7F, -1);
     func_8027006C();
 }
 

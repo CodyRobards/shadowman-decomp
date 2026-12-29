@@ -22,7 +22,7 @@ f32 randomScaled(f32);                        /* extern */
 M2C_UNK func_80299D50(M2C_UNK, f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK func_8029B14C(f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK func_802A6448(void *);                      /* extern */
-M2C_UNK func_802A6808();                            /* extern */
+M2C_UNK update_effect();                            /* extern */
 extern M2C_UNK D_8007DB88;
 
 /* Warning: Gap in callee-saved word stack region.
@@ -39,7 +39,7 @@ void func_802AFF78(void *arg0) {
     s32 temp_ret;
     u32 var_s1;
 
-    func_802A6808();
+    update_effect();
     temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&D_8007DB88, f32 *, 4);
     do { do { do { M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0; } while (0); } while (0); } while (0);
     if (temp_fv0 <= 0.0f) {

@@ -36,30 +36,30 @@ s16 func_802761B0(s32, f32);
 void func_802776D8(s32);
 extern E277528 *D_80036944;
 extern s32 *D_8003694C;
-extern s32 D_8006A4FC;
-extern S277528 *D_8007AFF8;
+extern s32 gBody;
+extern S277528 *gActor;
 void func_80277528(s32 arg0)
 {
   s16 idx;
   s32 temp;
   s32 temp2;
-  idx = func_802761B0(D_8006A4FC + 0x24, 2000.0f);
+  idx = func_802761B0(gBody + 0x24, 2000.0f);
   if (idx >= 0)
   {
-    if (D_8007AFF8->unk24 < 0)
+    if (gActor->unk24 < 0)
     {
-      D_8007AFF8->unk24 = idx;
+      gActor->unk24 = idx;
     }
-    D_8007AFF8->unk70 = D_80036944[idx].unk4;
-    D_8007AFF8->unk74 = D_80036944[idx].unk8;
-    D_8007AFF8->unk78 = D_80036944[idx].unkC;
-    D_8007AFF8->unk16 = idx;
-    D_8007AFF8->unk1A = idx;
-    if ((D_8007AFF8->unkC == 0) && (D_8003694C[idx] == (-1)))
+    gActor->unk70 = D_80036944[idx].unk4;
+    gActor->unk74 = D_80036944[idx].unk8;
+    gActor->unk78 = D_80036944[idx].unkC;
+    gActor->unk16 = idx;
+    gActor->unk1A = idx;
+    if ((gActor->unkC == 0) && (D_8003694C[idx] == (-1)))
     {
-      if (D_8007AFF8->unk40 != 0x21)
+      if (gActor->unk40 != 0x21)
       {
-        S277528 *obj = D_8007AFF8;
+        S277528 *obj = gActor;
         s32 t = obj->flags;
         f32 speed = *((f32 *) 0x2142C0);
         obj->unk22 = -1;
@@ -82,31 +82,31 @@ void func_80277528(s32 arg0)
         func_80273FB8();
         return;
       }
-      D_8007AFF8->unk22 = (D_8007AFF8->unk18 = D_8007AFF8->unk24);
-      D_8007AFF8->unk4F = 6;
+      gActor->unk22 = (gActor->unk18 = gActor->unk24);
+      gActor->unk4F = 6;
     }
     {
       f32 speed;
       do {
-        S277528 *obj = D_8007AFF8;
+        S277528 *obj = gActor;
         speed = *((f32 *) 0x2142C4);
         obj->unk3C = 3;
       } while (0);
-      D_8007AFF8->unk6C = speed;
+      gActor->unk6C = speed;
     }
-    temp = D_8007AFF8->flags & (~0x800);
+    temp = gActor->flags & (~0x800);
     temp &= ~0x400;
-    *(volatile s32 *) &D_8007AFF8->flags = temp;
-    D_8007AFF8->flags = temp | 0x40;
+    *(volatile s32 *) &gActor->flags = temp;
+    gActor->flags = temp | 0x40;
     func_802776D8(arg0 & 0xFF);
   }
   else
   {
-    D_8007AFF8->unk22 = -1;
-    D_8007AFF8->unk6C = *((f32 *) 0x2142C8);
-    temp2 = D_8007AFF8->flags & (~0x800);
-    D_8007AFF8->flags = temp2 & (~0x400);
-    D_8007AFF8->unk4F = 0;
+    gActor->unk22 = -1;
+    gActor->unk6C = *((f32 *) 0x2142C8);
+    temp2 = gActor->flags & (~0x800);
+    gActor->flags = temp2 & (~0x400);
+    gActor->unk4F = 0;
     func_80273FB8();
   }
 }

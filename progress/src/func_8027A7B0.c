@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomNext();                                /* extern */
-M2C_UNK func_80270090(s32);                         /* extern */
+M2C_UNK set_actor_state(s32);                         /* extern */
 f32 func_80272260();                                /* extern */
 M2C_UNK func_8027A520();                            /* extern */
 M2C_UNK func_8027ABF0();                            /* extern */
-extern void *D_8006A4FC;
-extern void *D_8007AFF8;
+extern void *gBody;
+extern void *gActor;
 
 void func_8027A7B0(s32 arg0) {
     f32 temp_fv0;
@@ -28,28 +28,28 @@ void func_8027A7B0(s32 arg0) {
     f32 var_fv0f;
     u16 temp_v0;
 
-    temp_fv0f = M2C_FIELD(D_8007AFF8, f32 *, 0xC0);
+    temp_fv0f = M2C_FIELD(gActor, f32 *, 0xC0);
     if (temp_fv0f <= 0.0f) {
-        if (M2C_FIELD(D_8007AFF8, s16 *, 0xA6) < 0x33) {
-            temp_v0 = M2C_FIELD(D_8007AFF8, u16 *, 0x9E) - 1;
-            M2C_FIELD(D_8007AFF8, u16 *, 0x9E) = temp_v0;
+        if (M2C_FIELD(gActor, s16 *, 0xA6) < 0x33) {
+            temp_v0 = M2C_FIELD(gActor, u16 *, 0x9E) - 1;
+            M2C_FIELD(gActor, u16 *, 0x9E) = temp_v0;
             if ((temp_v0 << 0x10) <= 0) {
                 func_8027ABF0();
             }
         }
-        M2C_FIELD(D_8007AFF8, f32 *, 0xBC) = *(f32 *)(f32 *)0x214484;
-        M2C_FIELD(D_8007AFF8, f32 *, 0xC0) = (f32) M2C_FIELD(D_8007AFF8, f32 *, 0xC4);
+        M2C_FIELD(gActor, f32 *, 0xBC) = *(f32 *)(f32 *)0x214484;
+        M2C_FIELD(gActor, f32 *, 0xC0) = (f32) M2C_FIELD(gActor, f32 *, 0xC4);
         if ((randomNext() & 0x3F) >= 0x20) {
-            M2C_FIELD(D_8007AFF8, f32 *, 0xBC) = *(f32 *)(f32 *)0x214488;
+            M2C_FIELD(gActor, f32 *, 0xBC) = *(f32 *)(f32 *)0x214488;
         }
-        M2C_FIELD(D_8007AFF8, f32 *, 0xCC) = *(f32 *)(f32 *)0x21448C;
-        temp_fv1 = M2C_FIELD(D_8006A4FC, f32 *, 0x28);
-        if (((M2C_FIELD(D_8007AFF8, f32 *, 0xB4) < temp_fv1) || ((u32) (M2C_FIELD(D_8007AFF8, u16 *, 0x94) - 1) < 2U)) && ((M2C_FIELD(D_8007AFF8, f32 *, 0xD4) - *(f32 *)0x214490) < temp_fv1)) {
-            M2C_FIELD(D_8007AFF8, f32 *, 0xCC) = *(f32 *)(f32 *)0x214494;
+        M2C_FIELD(gActor, f32 *, 0xCC) = *(f32 *)(f32 *)0x21448C;
+        temp_fv1 = M2C_FIELD(gBody, f32 *, 0x28);
+        if (((M2C_FIELD(gActor, f32 *, 0xB4) < temp_fv1) || ((u32) (M2C_FIELD(gActor, u16 *, 0x94) - 1) < 2U)) && ((M2C_FIELD(gActor, f32 *, 0xD4) - *(f32 *)0x214490) < temp_fv1)) {
+            M2C_FIELD(gActor, f32 *, 0xCC) = *(f32 *)(f32 *)0x214494;
         }
-        if (M2C_FIELD(D_8007AFF8, u16 *, 0x94) != 0) {
-            M2C_FIELD(D_8007AFF8, s16 *, 0xA8) = 0;
-            M2C_FIELD(D_8007AFF8, s16 *, 0xAE) = 0;
+        if (M2C_FIELD(gActor, u16 *, 0x94) != 0) {
+            M2C_FIELD(gActor, s16 *, 0xA8) = 0;
+            M2C_FIELD(gActor, s16 *, 0xAE) = 0;
             var_fv0f = func_80272260() + *(f32 *)0x214498;
             if (var_fv0f < 0.0f) {
                 var_fv0f += *(f32 *)0x21449C;
@@ -61,29 +61,29 @@ void func_8027A7B0(s32 arg0) {
             if (!(var_fv0f < *(f32 *)0x2144A4)) {
                 if (*(f32 *)0x2144A8 < var_fv0f) {
                     func_8027A520();
-                    M2C_FIELD(D_8007AFF8, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(D_8007AFF8, u8 *, 0x5C);
+                    M2C_FIELD(gActor, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(gActor, u8 *, 0x5C);
                 }
             } else {
                 func_8027A520();
-                M2C_FIELD(D_8007AFF8, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(D_8007AFF8, u8 *, 0x5C);
+                M2C_FIELD(gActor, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(gActor, u8 *, 0x5C);
             }
-        } else if (M2C_FIELD(D_8007AFF8, s16 *, 0xA8) == 0) {
-            M2C_FIELD(D_8007AFF8, s16 *, 0xA8) = 1;
-            M2C_FIELD(D_8007AFF8, s16 *, 0xAE) = 0;
+        } else if (M2C_FIELD(gActor, s16 *, 0xA8) == 0) {
+            M2C_FIELD(gActor, s16 *, 0xA8) = 1;
+            M2C_FIELD(gActor, s16 *, 0xAE) = 0;
             func_8027A520();
-            M2C_FIELD(D_8007AFF8, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(D_8007AFF8, u8 *, 0x5C);
+            M2C_FIELD(gActor, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(gActor, u8 *, 0x5C);
         }
-        if (M2C_FIELD(D_8007AFF8, u16 *, 0x94) != 0) {
-            M2C_FIELD(D_8007AFF8, f32 *, 0xC8) = *(f32 *)(f32 *)0x2144AC;
+        if (M2C_FIELD(gActor, u16 *, 0x94) != 0) {
+            M2C_FIELD(gActor, f32 *, 0xC8) = *(f32 *)(f32 *)0x2144AC;
             if ((randomNext() & 0x3F) >= 0x20) {
-                M2C_FIELD(D_8007AFF8, f32 *, 0xC8) = *(f32 *)(f32 *)0x2144B0;
+                M2C_FIELD(gActor, f32 *, 0xC8) = *(f32 *)(f32 *)0x2144B0;
             }
         }
     } else {
         temp_fv0_2 = temp_fv0f - *(f32 *)0x2144B4;
-        M2C_FIELD(D_8007AFF8, f32 *, 0xC0) = temp_fv0_2;
+        M2C_FIELD(gActor, f32 *, 0xC0) = temp_fv0_2;
         if (temp_fv0_2 == 0.0f) {
-            func_80270090(arg0 & 0xFF);
+            set_actor_state(arg0 & 0xFF);
         }
     }
 }

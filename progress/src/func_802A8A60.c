@@ -6,7 +6,7 @@ f32 randomScaled(f32);
 s32 func_8029B14C(s32, s32, f32, f32, s32);
 void func_802A6448(void *);
 s32 func_802A6508(void *, s32);
-s32 func_802A6808(void);
+s32 update_effect(void);
 typedef struct {
     f32 x;
     f32 y;
@@ -23,7 +23,7 @@ void func_802A8A60(void *arg0)
     s32 temp_a0;
     u32 var_s0;
 
-    func_802A6808();
+    update_effect();
     if (!((*((u8 *) (((char *) arg0) + 0x50))) & 4)) {
         if ((*((u8 *) (((char *) (((*((s32 *) (((char *) arg0) + 0x44))) * 0x50) + (*((s32 *) (((char *) (*((s32 **) (((char *) arg0) + 8)))) + 8))))) + 0x33))) & 1) {
             *((f32 *) (((char *) arg0) + 0x70)) -= D_8007DB8C * (*((f32 *) 0x2163A0));
