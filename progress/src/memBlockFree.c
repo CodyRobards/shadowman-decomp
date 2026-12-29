@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80103AFC();                                /* extern */
 M2C_UNK func_80103BD8();                            /* extern */
 
-s32 memBlockFree(s32 arg0) {
+s32 func_80103B98(s32 arg0) {
     if (arg0 != 0) {
         if (func_80103AFC() != -1) {
             func_80103BD8();
