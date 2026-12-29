@@ -22,25 +22,31 @@ extern void *gActor;
 extern u16 D_8007B0A2;
 
 typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; CameraVec pos; } PtrRec_D_8006A4FC;
-void move_actor(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
-    M2C_UNK *__base_D_8006A510;
-    f32 sp18[3];
-    f32 sp28[3];
-    f32 temp_fa1;
-    f32 temp_fs0;
-    f32 temp_fv1;
-    f32 temp_fv1f;
-    void *temp_a1;
+/**
+ * Moves the actor body by this frame's displacement (dx, dy, dz) and resolves collisions: snaps to the
+ * ground found by raycast while within gStepHeight, and on a fall or a wall hit in the weapon's
+ * line-of-sight trace it restores the saved position, zeroes the body's velocity and enters actor
+ * state 3. Called by the physics integrator with the animation's flags in animFlags.
+ */
+void move_actor(f32 dx, f32 dy, f32 dz, s32 animFlags) {
+    M2C_UNK *ctx;
+    f32 traceStart[3];
+    f32 traceEnd[3];
+    f32 newY;
+    f32 reach;
+    f32 drop;
+    f32 groundY;
+    void *matrix;
 
     M2C_FIELD(gActor, s8 *, 0x39) = 0;
     M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) & ~8);
-    if ((M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000) || (arg3 & 0x20)) {
+    if ((M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000) || (animFlags & 0x20)) {
         func_80273868();
     }
-    ((PtrRec_D_8006A4FC *) gBody)->pos.x = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.x + arg0);
-    ((PtrRec_D_8006A4FC *) gBody)->pos.z = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.z + arg2);
-    if (arg3 & 0x20) {
-        ((PtrRec_D_8006A4FC *) gBody)->pos.y = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.y + arg1);
+    ((PtrRec_D_8006A4FC *) gBody)->pos.x = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.x + dx);
+    ((PtrRec_D_8006A4FC *) gBody)->pos.z = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.z + dz);
+    if (animFlags & 0x20) {
+        ((PtrRec_D_8006A4FC *) gBody)->pos.y = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.y + dy);
         goto block_28;
     }
     if (!(M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000)) {
@@ -49,28 +55,28 @@ void move_actor(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
         } else {
             M2C_FIELD(gActor, u8 *, 0x3E) = 0x28;
         }
-        temp_fv1f = func_802738C8(((PtrRec_D_8006A4FC *) gBody)->pos, arg0, arg2);
-        __base_D_8006A510 = &D_8006A510;
-        if (M2C_FIELD(__base_D_8006A510, s32 *, 0x78) == 1) {
+        groundY = func_802738C8(((PtrRec_D_8006A4FC *) gBody)->pos, dx, dz);
+        ctx = &D_8006A510;
+        if (M2C_FIELD(ctx, s32 *, 0x78) == 1) {
             if ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142B0) {
-                M2C_FIELD(gActor, f32 *, 0xD8) = (f32) M2C_FIELD(__base_D_8006A510, f32 *, 0x84);
-                M2C_FIELD(gActor, s32 *, 0xDC) = (s32) (M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x8C), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x90), u16 *, 8) * 0x10));
-                M2C_FIELD(gActor, s16 *, 0xE0) = (s16) M2C_FIELD(M2C_FIELD(__base_D_8006A510, void **, 0x90), u8 *, 2);
+                M2C_FIELD(gActor, f32 *, 0xD8) = (f32) M2C_FIELD(ctx, f32 *, 0x84);
+                M2C_FIELD(gActor, s32 *, 0xDC) = (s32) (M2C_FIELD(M2C_FIELD(ctx, void **, 0x8C), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(ctx, void **, 0x90), u16 *, 8) * 0x10));
+                M2C_FIELD(gActor, s16 *, 0xE0) = (s16) M2C_FIELD(M2C_FIELD(ctx, void **, 0x90), u8 *, 2);
             }
         } else {
             M2C_FIELD(gActor, s32 *, 0xDC) = 0;
         }
-        temp_fa1 = ((PtrRec_D_8006A4FC *) gBody)->pos.y + arg1;
-        ((PtrRec_D_8006A4FC *) gBody)->pos.y = temp_fa1;
+        newY = ((PtrRec_D_8006A4FC *) gBody)->pos.y + dy;
+        ((PtrRec_D_8006A4FC *) gBody)->pos.y = newY;
         if ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142B4) {
-            temp_fv1 = fabsf(temp_fa1 - temp_fv1f);
-            if (temp_fv1 != 0.0f) {
-                if (temp_fv1 <= gStepHeight) {
-                    ((PtrRec_D_8006A4FC *) gBody)->pos.y = temp_fv1f;
+            drop = fabsf(newY - groundY);
+            if (drop != 0.0f) {
+                if (drop <= gStepHeight) {
+                    ((PtrRec_D_8006A4FC *) gBody)->pos.y = groundY;
                 }
             }
         }
-        if ((fabs((f64) (((PtrRec_D_8006A4FC *) gBody)->pos.y - temp_fv1f)) > (f64) gStepHeight) || (M2C_FIELD(gActor, f32 *, 0x8C) < *(f32 *)0x2142B8)) {
+        if ((fabs((f64) (((PtrRec_D_8006A4FC *) gBody)->pos.y - groundY)) > (f64) gStepHeight) || (M2C_FIELD(gActor, f32 *, 0x8C) < *(f32 *)0x2142B8)) {
             M2C_FIELD(gActor, s8 *, 0x39) = 1;
             func_80273898();
             ((PtrRec_D_8006A4FC *) gBody)->fC = 0;
@@ -93,18 +99,18 @@ void move_actor(f32 arg0, f32 arg1, f32 arg2, s32 arg3) {
 block_28: {
         f32 zero;
         s32 hit;
-        sp18[0] = ((PtrRec_D_8006A4FC *) gBody)->pos.x;
-        sp18[2] = ((PtrRec_D_8006A4FC *) gBody)->pos.z;
-        sp18[1] = ((PtrRec_D_8006A4FC *) gBody)->pos.y + gWeaponInfo[M2C_FIELD(gActor, u8 *, 0x40)].height;
+        traceStart[0] = ((PtrRec_D_8006A4FC *) gBody)->pos.x;
+        traceStart[2] = ((PtrRec_D_8006A4FC *) gBody)->pos.z;
+        traceStart[1] = ((PtrRec_D_8006A4FC *) gBody)->pos.y + gWeaponInfo[M2C_FIELD(gActor, u8 *, 0x40)].height;
         zero = 0.0f;
-        temp_fs0 = (f32) gWeaponInfo[M2C_FIELD(gActor, u8 *, 0x40)].distance;
-        temp_a1 = gBody + 0x34;
-        transformVector(zero, zero, temp_fs0, sp28, temp_a1);
+        reach = (f32) gWeaponInfo[M2C_FIELD(gActor, u8 *, 0x40)].distance;
+        matrix = gBody + 0x34;
+        transformVector(zero, zero, reach, traceEnd, matrix);
         gTraceActive = 1;
-        sp28[0] += sp18[0];
-        sp28[1] += sp18[1];
-        sp28[2] += sp18[2];
-        traceLineOfSight(sp18, sp28, temp_fs0, 1);
+        traceEnd[0] += traceStart[0];
+        traceEnd[1] += traceStart[1];
+        traceEnd[2] += traceStart[2];
+        traceLineOfSight(traceStart, traceEnd, reach, 1);
         gTraceActive = 0;
         hit = D_8006A588;
         if ((hit == 1) && (M2C_FIELD(gActor, u8 *, 0x40) != 0x24)) {
@@ -129,7 +135,7 @@ block_28: {
             }
         } else {
 block_39:
-            if (!(M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000) && !(arg3 & 0x20) && ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142BC)) {
+            if (!(M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000) && !(animFlags & 0x20) && ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142BC)) {
                 func_80273868();
             }
         }
