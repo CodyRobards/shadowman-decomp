@@ -3,7 +3,7 @@ extern Ent D_8002C2A0[];
 extern s32 D_8007BAA0;
 s32 func_80230834(s16);
 s32 func_802967CC(s32, Ent *);
-s32 acquireObject(s32 arg0)
+s32 func_80296738(s32 arg0)
 {
   Ent *base;
   Ent *e;
