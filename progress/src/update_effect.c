@@ -73,7 +73,7 @@ void for_each_object(void *);
 void for_each_flagged_object(void *);
 f32 vec3_length(f32, f32, f32);
 void add_camera_shake(f32, void *, s32, s32);
-void *spawn_effect_actor(f32, s32, s32, s32);
+void *spawn_effect_actor(f32, void *, s32, s32);
 void play_effect_sound(void *, s32);
 void sweep_effect_contacts(void *);
 void raycast_effect_contacts(void *);
