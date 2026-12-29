@@ -25,10 +25,10 @@ extern ActorState *gActor;
  * two states so the one with the larger float at 0x80 takes the hit (unless the other actor is in
  * state 3), checks that state can be struck, and inside the actual reach records the hit (bumps its
  * hit counter and sets its hit flag) while kicking the body with a four-unit velocity impulse built
- * from the yaw to the other actor, turned 90 degrees sideways when the body is facing it. Once a
- * flagged victim has taken more than 50 hits and its reaction cooldown is clear, that state is also
- * dropped into mode 5 with a 75-tick cooldown, a yaw of the other actor's facing plus or minus 90
- * degrees, a signed speed from the body's entity type, and a cleared hit counter.
+ * from the yaw to the other actor, turned 90 degrees sideways when the target sits behind the body.
+ * Once a flagged victim has taken more than 50 hits and its reaction cooldown is clear, that state
+ * is also dropped into mode 5 with a 75-tick cooldown, a yaw of the other actor's facing plus or
+ * minus 90 degrees, a signed speed from the body's entity type, and a cleared hit counter.
  */
 void resolve_melee_hits(void)
 {
