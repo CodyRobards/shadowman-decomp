@@ -20,7 +20,7 @@ inline static u32 f2u(f32 f, f32 lim)
   return r;
 }
 
-GfxWords *func_80220028(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16 height, f32 x0, f32 y0, f32 x1, f32 y1, f32 dsdx, f32 dtdy)
+GfxWords *draw_textured_rect(GfxWords *gdl, u8 siz, u8 fmt, void *img, s16 width, s16 height, f32 x0, f32 y0, f32 x1, f32 y1, f32 dsdx, f32 dtdy)
 {
   f32 s = 0.0f;
   f32 t = 0.0f;

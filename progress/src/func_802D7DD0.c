@@ -14,7 +14,7 @@ typedef struct { u8 pad0[4]; u16 unk4; } S31C;
 void queue_sprite(s32, s32, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_80230DF8(s32);
 void func_8022F084(void);
-u8 func_8022DEA0(void);
+u8 screen_fade_active(void);
 void func_8022DEB0(void);
 s32 func_80229F98(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
@@ -27,7 +27,7 @@ extern s16 gScreenHeight;
 extern s8 D_8002C1BC;
 extern u8 D_80046008[];
 extern u8 *D_80052778;
-extern Gfx7DD0 *D_80056998;
+extern Gfx7DD0 *gDisplayListPos;
 extern S7DB68 D_8007DB68;
 extern u8 gGameMode;
 
@@ -35,17 +35,17 @@ void func_802D7DD0(void)
 {
     func_80230DF8(1);
     func_8022F084();
-    GCMD(D_80056998++, 0xE7000000, 0);
-    GCMD(D_80056998++, 0xD9FFFFFF, 0x200004);
-    GCMD(D_80056998++, 0xE2001D00, 4);
-    GCMD(D_80056998++, 0xE3000C00, 0x80000);
-    GCMD(D_80056998++, 0xFC119623, 0xFF2FFFFF);
-    GCMD(D_80056998++, 0xE200001C, 0x504240);
+    GCMD(gDisplayListPos++, 0xE7000000, 0);
+    GCMD(gDisplayListPos++, 0xD9FFFFFF, 0x200004);
+    GCMD(gDisplayListPos++, 0xE2001D00, 4);
+    GCMD(gDisplayListPos++, 0xE3000C00, 0x80000);
+    GCMD(gDisplayListPos++, 0xFC119623, 0xFF2FFFFF);
+    GCMD(gDisplayListPos++, 0xE200001C, 0x504240);
     if ((D_8007DB68.u.flags & 0x7F00) != 0x200) {
         queue_sprite(0, 0, gScreenWidth, gScreenHeight, 0x140, 0xF0, D_8007DB68.unk8 + 0x200, D_8007DB68.unk8, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF);
     }
     D_8007DB68.u.b.cmd = 0;
-    if (func_8022DEA0() == 0) {
+    if (screen_fade_active() == 0) {
         if (D_8007DB68.u.flags & 0x7F00) {
             D_8000031C.unk4 = D_80046008[D_8000031C.unk4];
             D_8002C1BC = 1;

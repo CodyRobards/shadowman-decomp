@@ -1,8 +1,8 @@
 extern u16 gScreenWidth; extern u16 gScreenHeight;
-extern s32 D_800569C0,D_800569C4,D_800569C8,D_800569CC,D_800569D0,D_800569E0;
+extern s32 gSpriteListHead,D_800569C4,D_800569C8,gSpriteDlWords,D_800569D0,D_800569E0;
 extern s16 D_800569F0,D_800569F2;
 void func_80220A84(void) {
- D_800569C8=0; D_800569C4=0; D_800569C0=0; D_800569D0=0; D_800569CC=4;
+ D_800569C8=0; D_800569C4=0; gSpriteListHead=0; D_800569D0=0; gSpriteDlWords=4;
  D_800569F0=gScreenHeight*4; D_800569F2=gScreenWidth*4;
  *(f32 *)((s8 *)&D_800569E0)=*(f32 *)0x200118;
  *(f32 *)((s8 *)&D_800569E0+4)=*(f32 *)0x200124;

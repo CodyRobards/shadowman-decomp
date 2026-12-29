@@ -9,7 +9,7 @@ extern GfxCmd *D_80053878;
 extern GfxCmd *D_8005387C;
 extern GfxCmd *D_80053880;
 extern GfxCmd *D_80053884;
-extern GfxCmd *D_80056998;
+extern GfxCmd *gDisplayListPos;
 extern GfxCmd *D_8005699C;
 extern GfxCmd *D_800569A0;
 extern GfxCmd *D_800569A4;
@@ -31,7 +31,7 @@ void func_8021DDE8(void)
     D_80053878 = D_8005387C + 0x200;
     D_8005699C = q;
     D_80053884 = q + 0x80;
-    D_80056998 = q;
+    gDisplayListPos = q;
     D_800569A4 = (r = D_80053910[i].third);
     D_800569A8 = r;
     D_800569A0 = r + 0x80;
@@ -39,10 +39,10 @@ void func_8021DDE8(void)
     GCMD(D_8005387C++, 0xDB060004, D_8002C114[i]);
     GCMD(D_8005387C++, 0xDB060008, menuAssetBase);
     GCMD(D_8005387C++, 0xE7000000, 0);
-    GCMD(D_80056998++, 0xE7000000, 0);
-    GCMD(D_80056998++, 0xE3001001, 0);
-    RMODE(D_80056998++, 0x504A50, 0x504240);
-    GCMD(D_80056998++, 0xE3001801, 0x80);
+    GCMD(gDisplayListPos++, 0xE7000000, 0);
+    GCMD(gDisplayListPos++, 0xE3001001, 0);
+    RMODE(gDisplayListPos++, 0x504A50, 0x504240);
+    GCMD(gDisplayListPos++, 0xE3001801, 0x80);
     GCMD(D_800569A4++, 0xE7000000, 0);
     RMODE(D_800569A4++, 0x553078, 0x553048);
 }

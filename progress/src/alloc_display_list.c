@@ -12,9 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_8005984D;
+extern s32 D_8002C250;
+extern s32 D_800569B8;
 
-s32 func_8022DEA0(void) {
-    return D_8005984D > 0;
+s32 alloc_display_list(s32 arg0) {
+    s32 *__base_D_800569B8;
+    s32 temp_a2;
+    s32 var_a1;
+
+    temp_a2 = D_8002C250 - arg0;
+    var_a1 = 0;
+    if (temp_a2 >= 2) {
+        __base_D_800569B8 = &D_800569B8;
+        var_a1 = (*__base_D_800569B8);
+        D_8002C250 = temp_a2;
+        (*__base_D_800569B8) = var_a1 + (arg0 * 8);
+    }
+    return var_a1;
 }
 

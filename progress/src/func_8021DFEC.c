@@ -11,7 +11,7 @@ typedef struct {
 } Task_21DFEC;
 extern Gfx *D_800569A4;
 extern Gfx *D_8005387C;
-extern Gfx *D_80056998;
+extern Gfx *gDisplayListPos;
 extern u32 D_800569A8;
 extern u32 D_8005699C;
 extern s32 D_8002C0F0;
@@ -28,7 +28,7 @@ extern u8 D_8005281F[];
 extern u8 D_8005342F[];
 extern u32 D_80053880;
 extern u8 D_80053910[][0x1888];
-s32 func_8021E344(s32);
+s32 alloc_display_list(s32);
 #define DL(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 void func_8021DFEC(void)
 {
@@ -36,11 +36,11 @@ void func_8021DFEC(void)
   Task_21DFEC *t;
   DL(D_800569A4++, 0xDF000000, 0);
   DL(D_8005387C++, 0xDE000000, D_800569A8);
-  DL(D_80056998++, 0xDF000000, 0);
+  DL(gDisplayListPos++, 0xDF000000, 0);
   DL(D_8005387C++, 0xDE000000, D_8005699C);
   DL(D_8005387C++, 0xE9000000, 0);
   DL(D_8005387C++, 0xDF000000, 0);
-  func_8021E344(1);
+  alloc_display_list(1);
   tab1 = D_8002C1C0;
   t = tab1 + D_8002C240;
   t->dram_stack = ((u32)D_8005342F >> 4) << 4;

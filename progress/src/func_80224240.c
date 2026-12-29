@@ -12,7 +12,7 @@ typedef struct {
     u16 counts[3];
 } Rec224;
 typedef struct { u8 pad0[0x64]; Rec224 *rec; } Obj224;
-Gfx224 *func_8021E344(u16);
+Gfx224 *alloc_display_list(u16);
 s32 alloc_vertices(s32);
 s32 func_802234F4(void *, s32, void *, void *, s32, s32, s32);
 s32 func_80224CFC(void *, void *, u16, s16, s32);
@@ -22,7 +22,7 @@ void func_80225A50(s32);
 void func_802387D8(void *);
 extern s32 D_8002C0F0;
 extern Gfx224 *D_8005387C;
-extern Gfx224 *D_80056998;
+extern Gfx224 *gDisplayListPos;
 extern Gfx224 *D_800569A4;
 extern s32 D_800591A0;
 #define PKT(pkt, a, b) { Gfx224 *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
@@ -52,7 +52,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
     }
     if (rec->lists[0] != 0) {
         Gfx224 *dl;
-        dl = func_8021E344(rec->lists[0]);
+        dl = alloc_display_list(rec->lists[0]);
         g = dl;
         if (dl == NULL) {
             return;
@@ -65,20 +65,20 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
     }
     if (rec->lists[1] != 0) {
         Gfx224 *dl;
-        dl = func_8021E344(rec->lists[1]);
+        dl = alloc_display_list(rec->lists[1]);
         g = dl;
         if (dl == NULL) {
             return;
         }
         func_802259B0(0x3F);
-        PKT(D_80056998++, 0xDE000000, dl);
+        PKT(gDisplayListPos++, 0xDE000000, dl);
         PKT(g++, 0xDA380002, &D_800591A0);
         r = func_802234F4(g, r, rec, verts, rec->counts[1], 1, 0);
         verts += rec->counts[1];
     }
     if (rec->lists[2] != 0) {
         Gfx224 *dl;
-        dl = func_8021E344(rec->lists[2]);
+        dl = alloc_display_list(rec->lists[2]);
         g = dl;
         if (dl == NULL) {
             return;

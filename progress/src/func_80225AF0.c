@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *D_8005387C;
-extern void *D_80056998;
+extern void *gDisplayListPos;
 extern void *D_800569A4;
 extern s32 D_800591E0;
 
@@ -56,7 +56,7 @@ void func_80225AF0(s32 arg0) {
             D_800591E0 &= ~0x10;
         }
         if (var_a2_2 != 0) {
-            __base_D_80056998 = &D_80056998;
+            __base_D_80056998 = &gDisplayListPos;
             temp_a0_2 = (*(struct Packet { s32 w[2]; } *volatile *)__base_D_80056998)++;
             M2C_FIELD(temp_a0_2, s32 *, 0) = (s32) ((~var_a2_2 & 0xFFFFFF) | 0xD9000000);
             M2C_FIELD(temp_a0_2, s32 *, 4) = 0;

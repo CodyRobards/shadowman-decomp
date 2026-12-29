@@ -2,7 +2,7 @@ s32 func_8021FDEC(s32, s32, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_802255C0(void);
 s32 func_80229F98(void);
 void func_8022AD94(s32);
-s32 func_8022DEA0(void);
+s32 screen_fade_active(void);
 void func_8022DEB0(void);
 void func_8022F084(void);
 void func_8022FE7C(s32);
@@ -35,7 +35,7 @@ void func_80228904(void) {
     temp_v0->w0 = 0xE200001C;
     temp_v0->w1 = 0x0F0A4000;
     func_8021FDEC(0, 0, gScreenWidth, gScreenHeight, menuAssetBase, 0, 0, 2, D_80059540[0x50], D_80059540[0x50], D_80059540[0x50], 0xFF);
-    if (!(func_8022DEA0() & 0xFF)) {
+    if (!(screen_fade_active() & 0xFF)) {
         if (D_8007DB68[3] & 0x7F00) {
             gInputHeld = -1;
             gInputPressed = 0;

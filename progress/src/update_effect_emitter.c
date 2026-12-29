@@ -5,32 +5,32 @@ typedef struct {
     u8 pad50[4];
     f32 timer;
     u8 pad58[0x1A];
-    u8 index;
+    u8 slot;
     s8 mode;
-} EmitterBF94;
+} EffectEmitter;
 
 typedef struct {
     u8 pad00[9];
-    u8 active;
+    u8 forceActive;
     u8 pad0A[0xA];
-    f32 step;
+    f32 frameDelta;
     u8 pad18[0x30];
-    u8 activeByIndex[1];
-} EmitterStateBF94;
+    u8 slotActive[4];
+} EffectState;
 
 typedef union {
     s32 word;
     u16 half[2];
-} SavedStateBF94;
+} SavedWord;
 
-extern SavedStateBF94 D_8005EA0C;
-extern EmitterStateBF94 gEffectState;
+extern SavedWord D_8005EA0C;
+extern EffectState gEffectState;
 extern u8 gEmitterSoundActive;
 extern void *gEmitterSounds[];
 extern s32 gAltViewActive;
 extern s16 D_216BDC[];
 
-void *play_sound_at(EmitterBF94 *, s32, s16);
+void *play_sound_at(EffectEmitter *, s32, s16);
 void stop_sound(void *);
 s32 randomNext(void);
 f32 randomOffset(f32);
@@ -38,24 +38,34 @@ f32 randomScaled(f32);
 s32 func_80268E6C(s32, s32);
 void place_at_camera_anchor(s32, f32 *);
 void spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
-void *spawn_glow_particle(EmitterBF94 *, f32, f32, u8, u8, u8);
+void *spawn_glow_particle(EffectEmitter *, f32, f32, u8, u8, u8);
 
-void update_effect_emitter(EmitterBF94 *emitter) {
+/**
+ * Runs one frame of an effect emitter: the particle-and-sound object that
+ * func_8029BF00 creates and keeps in gEffectState's per-slot emitter pointer.
+ * Its position is re-seated on the camera-motion anchor for its slot, then mode 0
+ * keeps a positional loop sound alive and sprays scatter particles plus a glow
+ * while ramping strength up, and mode 1 fades strength, silences the sound and
+ * drops back to mode 0 once the timer runs out.
+ * The scratch word D_8005EA0C is parked at -1 for the duration of the update and
+ * its low half is restored on the way out.
+ */
+void update_effect_emitter(EffectEmitter *emitter) {
     f32 velocity[3];
-    f32 pos[3];
-    EmitterStateBF94 *state;
+    f32 burstPos[3];
+    EffectState *state;
     void **sounds;
     void *sound;
-    f32 input;
-    f32 limit;
-    f32 stopLimit;
+    f32 speed;
+    f32 wakeAt;
+    f32 stopAt;
     f32 timer;
     s32 mode;
     u32 i;
     u16 saved = D_8005EA0C.half[1];
 
     D_8005EA0C.word = -1;
-    place_at_camera_anchor(emitter->index, emitter->pos);
+    place_at_camera_anchor(emitter->slot, emitter->pos);
     mode = emitter->mode;
     if (mode == 0)
         goto modeZero;
@@ -65,29 +75,29 @@ void update_effect_emitter(EmitterBF94 *emitter) {
 
 modeZero:
     state = &gEffectState;
-    emitter->timer -= state->step;
+    emitter->timer -= state->frameDelta;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;
     timer = emitter->timer;
-    limit = *(f32 *)0x215BE4;
-    if (timer <= limit) {
-        if (func_80268E6C(5, -100) == -100 || state->active == 1) {
+    wakeAt = *(f32 *)0x215BE4;
+    if (timer <= wakeAt) {
+        if (func_80268E6C(5, -100) == -100 || state->forceActive == 1) {
             gEmitterSoundActive = 1;
             sounds = gEmitterSounds;
-            if (sounds[emitter->index] == NULL) {
-                sounds[emitter->index] = play_sound_at(emitter, 127, D_216BDC[0]);
+            if (sounds[emitter->slot] == NULL) {
+                sounds[emitter->slot] = play_sound_at(emitter, 127, D_216BDC[0]);
             }
-            emitter->timer = *(f32 *)0x215BE8;
+            emitter->timer = *(f32 *)0x215BE8; /* seconds until the sound is re-checked */
         } else {
             gEmitterSoundActive = 0;
             sounds = gEmitterSounds;
-            sound = sounds[emitter->index];
+            sound = sounds[emitter->slot];
             if (sound != NULL) {
                 stop_sound(sound);
-                sounds[emitter->index] = NULL;
+                sounds[emitter->slot] = NULL;
             }
-            state->activeByIndex[emitter->index] = 0;
-            emitter->timer = limit;
+            state->slotActive[emitter->slot] = 0;
+            emitter->timer = wakeAt;
         }
     }
     if (gEmitterSoundActive == 0)
@@ -95,29 +105,29 @@ modeZero:
     if (gAltViewActive == 0) {
         if (emitter->strength < *(f32 *)0x215BEC) {
             emitter->strength += *(f32 *)0x215BF0;
-            input = randomScaled(*(f32 *)0x215BF4) + emitter->strength * *(f32 *)0x215BF8;
-            velocity[0] = randomOffset(input);
-            velocity[1] = randomOffset(input);
-            velocity[2] = randomOffset(input);
+            speed = randomScaled(*(f32 *)0x215BF4) + emitter->strength * *(f32 *)0x215BF8;
+            velocity[0] = randomOffset(speed);
+            velocity[1] = randomOffset(speed);
+            velocity[2] = randomOffset(speed);
             spawn_scatter_particle(emitter->pos, velocity, 0.99f, 5.0f, 2);
         } else {
-            input = *(f32 *)0x215BFC;
+            speed = *(f32 *)0x215BFC;
             i = 0;
             do {
-                velocity[0] = randomOffset(input);
-                velocity[1] = randomOffset(input);
-                velocity[2] = randomOffset(input);
+                velocity[0] = randomOffset(speed);
+                velocity[1] = randomOffset(speed);
+                velocity[2] = randomOffset(speed);
                 spawn_scatter_particle(emitter->pos, velocity, 0.9f, 15.0f, 2);
                 i++;
             } while (i < 3);
             if (randomNext() % 10 >= 8) {
                 velocity[0] = velocity[2] = 0.0f;
                 velocity[1] = randomScaled(*(f32 *)0x215C00) + *(f32 *)0x215C04;
-                input = *(f32 *)0x215C08;
-                pos[0] = emitter->pos[0] + randomOffset(input);
-                pos[1] = emitter->pos[1];
-                pos[2] = emitter->pos[2] + randomOffset(input);
-                spawn_scatter_particle(pos, velocity, 0.9f, 15.0f, 2);
+                speed = *(f32 *)0x215C08;
+                burstPos[0] = emitter->pos[0] + randomOffset(speed);
+                burstPos[1] = emitter->pos[1];
+                burstPos[2] = emitter->pos[2] + randomOffset(speed);
+                spawn_scatter_particle(burstPos, velocity, 0.9f, 15.0f, 2);
             }
         }
     }
@@ -128,24 +138,23 @@ modeOne:
     if (emitter->strength > 0.0f)
         emitter->strength -= *(f32 *)0x215C10;
     state = &gEffectState;
-    emitter->timer -= state->step;
+    emitter->timer -= state->frameDelta;
     if (emitter->timer <= 0.0f)
         emitter->timer = 0.0f;
     sounds = gEmitterSounds;
-    sound = sounds[emitter->index];
+    sound = sounds[emitter->slot];
     if (sound != NULL) {
         stop_sound(sound);
-        sounds[emitter->index] = NULL;
+        sounds[emitter->slot] = NULL;
     }
     timer = emitter->timer;
-    stopLimit = *(f32 *)0x215C14;
-    if (timer <= stopLimit) {
-        state->activeByIndex[emitter->index] = 0;
-        emitter->timer = stopLimit;
+    stopAt = *(f32 *)0x215C14;
+    if (timer <= stopAt) {
+        state->slotActive[emitter->slot] = 0;
+        emitter->timer = stopAt;
         emitter->mode = 0;
     }
 
 restore:
     D_8005EA0C.word = (s16)saved;
 }
-

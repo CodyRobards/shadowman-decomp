@@ -16,11 +16,11 @@ typedef struct Node_8021F4D0
 } Node_8021F4D0;
 void func_8011365C(s32 *, s32);
 s32 func_8021D4C0(void);
-GfxF1FC *func_8021E344(s32);
+GfxF1FC *alloc_display_list(s32);
 GfxF1FC *func_8021E3F0(GfxF1FC *, s32, s32, s32, s32, s32);
 GfxF1FC *func_8021F1FC(GfxF1FC *, Node_8021F4D0 *);
 GfxF1FC *func_8021F43C(GfxF1FC *, Node_8021F4D0 *);
-extern GfxF1FC *D_80056998;
+extern GfxF1FC *gDisplayListPos;
 extern Node_8021F4D0 *D_80058E04;
 extern s32 D_80058E08;
 extern s32 D_80058E0C;
@@ -47,12 +47,12 @@ void func_8021F4D0(void)
   {
     return;
   }
-  gdl = func_8021E344(inline_fn(4));
+  gdl = alloc_display_list(inline_fn(4));
   if (gdl == NULL)
   {
     return;
   }
-  GCMD(D_80056998++, 0xDE000000, (u32) gdl);
+  GCMD(gDisplayListPos++, 0xDE000000, (u32) gdl);
   GCMD(gdl++, 0xE200001C, 0x504A50);
   func_8011365C(&D_80058EA8, mtx);
   mode = 2;

@@ -16,14 +16,14 @@ typedef struct SpriteList20B14 {
     Sprite20B14 sprites[1];
 } SpriteList20B14;
 
-extern SpriteList20B14 *D_800569C0;
-extern Gfx20B14 *D_80056998;
-extern s32 D_800569CC;
+extern SpriteList20B14 *gSpriteListHead;
+extern Gfx20B14 *gDisplayListPos;
+extern s32 gSpriteDlWords;
 
-Gfx20B14 *func_8021E344(s32);
+Gfx20B14 *alloc_display_list(s32);
 Gfx20B14 *func_802203FC(Gfx20B14 *, Sprite20B14 *);
 Gfx20B14 *func_802206D4(Gfx20B14 *, Sprite20B14 *);
-Gfx20B14 *func_80220028(Gfx20B14 *, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+Gfx20B14 *draw_textured_rect(Gfx20B14 *, s32, s32, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 
 #define PKT(pkt, a, b) { Gfx20B14 *_g = (pkt); _g->w0 = (a); _g->w1 = (b); }
 #define LOADTLUT(cnt, img) { \
@@ -35,26 +35,26 @@ Gfx20B14 *func_80220028(Gfx20B14 *, s32, s32, s32, s32, s32, f32, f32, f32, f32,
     PKT(dl++, 0xE7000000, 0); }
 #define TLUTMODE(m) { PKT(dl++, 0xE7000000, 0); PKT(dl++, 0xE3001001, m); PKT(dl++, 0xE7000000, 0); }
 
-void func_80220B14(void) {
+void render_sprite_queue(void) {
     Gfx20B14 *dl;
     SpriteList20B14 *list;
     Sprite20B14 *sprite;
     s32 usePalette;
     s32 i;
 
-    if (D_800569C0 == NULL) {
+    if (gSpriteListHead == NULL) {
         return;
     }
-    dl = func_8021E344(D_800569CC);
+    dl = alloc_display_list(gSpriteDlWords);
     if (dl == NULL) {
         return;
     }
-    PKT(D_80056998++, 0xDE000000, (u32)dl);
+    PKT(gDisplayListPos++, 0xDE000000, (u32)dl);
     PKT(dl++, 0xE7000000, 0);
     PKT(dl++, 0xE200001C, 0x504240);
     PKT(dl++, 0xE3000C00, 0);
     usePalette = 0;
-    for (list = D_800569C0; list != NULL; list = list->next) {
+    for (list = gSpriteListHead; list != NULL; list = list->next) {
         sprite = list->sprites;
         for (i = 0; i < list->count; i++, sprite++) {
             if (sprite->palette != 0) {
@@ -83,12 +83,12 @@ void func_80220B14(void) {
                 s32 texWidth = sprite->texWidth;
                 s32 height = sprite->height;
                 s32 texHeight = sprite->texHeight;
-                dl = func_80220028(dl, sprite->paletteType, sprite->format, sprite->texture,
+                dl = draw_textured_rect(dl, sprite->paletteType, sprite->format, sprite->texture,
                                    width, sprite->height, sprite->x, sprite->y,
                                    sprite->x + sprite->texWidth, sprite->y + sprite->texHeight,
                                    (f32)width / texWidth, (f32)height / texHeight);
             } else {
-                dl = func_80220028(dl, sprite->paletteType, sprite->format, sprite->texture,
+                dl = draw_textured_rect(dl, sprite->paletteType, sprite->format, sprite->texture,
                                    sprite->width, sprite->height, sprite->x, sprite->y,
                                    sprite->x + sprite->width, sprite->y + sprite->height, 1.0f, 1.0f);
             }

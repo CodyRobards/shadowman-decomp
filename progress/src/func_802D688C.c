@@ -1,4 +1,4 @@
-extern s32 func_8022DEA0(void);
+extern s32 screen_fade_active(void);
 extern s32 func_802D5E30(void);
 extern s32 func_802D5E88(void);
 extern void func_802D6990(void);
@@ -12,7 +12,7 @@ s32 func_802D688C(void) {
     b = D_8007C2A0;
     func_802D69E0();
     func_802D6990();
-    if (b[5] == 1 && !(func_8022DEA0() & 0xFF)) {
+    if (b[5] == 1 && !(screen_fade_active() & 0xFF)) {
         b[5] = 0;
     }
     if (b[6] == 1 && func_802D5E30() != 0) {

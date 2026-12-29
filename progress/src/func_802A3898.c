@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x18]; Vec3_3898 vel; } P_3898;
 typedef struct { u8 pad0[0x72]; u8 unk72; s8 unk73; } A_3898;
 u32 randomNext(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
-s32 func_8022DEA0(void);
+s32 screen_fade_active(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void transform_motion_point();
@@ -20,7 +20,7 @@ void func_802A3898(A_3898 *arg0) {
     u32 i;
     P_3898 *p;
 
-    if (arg0->unk73 == 0 && !(func_8022DEA0() & 0xFF)) {
+    if (arg0->unk73 == 0 && !(screen_fade_active() & 0xFF)) {
         start_screen_fade(1, 0xA, 0xFF, 0xFF, 0xFF);
         arg0->unk73 = 1;
     }

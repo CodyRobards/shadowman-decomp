@@ -6,7 +6,7 @@ typedef struct {
     u8 pal;
     u8 fmt;
 } Sprite;
-s32 func_80220028(s32, u8, u8, u8 *, s32, s32, f32, f32, f32, f32, f32, f32);
+s32 draw_textured_rect(s32, u8, u8, u8 *, s32, s32, f32, f32, f32, f32, f32, f32);
 extern u16 gScreenHeight;
 extern f32 D_800569E0[];
 
@@ -41,14 +41,14 @@ s32 func_802206D4(s32 gfx, Sprite *s) {
         }
         bottom = y + scrRows;
         if (bottom > 0) {
-            gfx = func_80220028(gfx, s->fmt, s->pal, data, s->texW, texRows, s->x, y, s->x + s->w, bottom, sx, sy);
+            gfx = draw_textured_rect(gfx, s->fmt, s->pal, data, s->texW, texRows, s->x, y, s->x + s->w, bottom, sx, sy);
         }
         left -= texRows;
         data += step;
         y += scrRows;
     }
     if (left > 0 && y < gScreenHeight) {
-        gfx = func_80220028(gfx, s->fmt, s->pal, data, s->texW, left, s->x, y, s->x + s->w, y + (s16)((f32)scrRows / texRows * left), sx, sy);
+        gfx = draw_textured_rect(gfx, s->fmt, s->pal, data, s->texW, left, s->x, y, s->x + s->w, y + (s16)((f32)scrRows / texRows * left), sx, sy);
     }
     return gfx;
 }

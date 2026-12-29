@@ -10,7 +10,7 @@ typedef struct { u8 h; } Font;
 void func_802214F8(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);
 u8 *func_80228CA0(u8 *arg0, u8 *arg1);
 void start_screen_fade(s32 arg0, s16 arg1, s8 arg2, s8 arg3, s8 arg4);
-s32 func_8022DEA0(void);
+s32 screen_fade_active(void);
 void func_8022F360(void);
 void func_8022FE7C(s32);
 extern s32 D_2286E8;
@@ -34,7 +34,7 @@ void func_80228CE0(void)
     y = D_80059670.f8 + D_80059670.fC;
     if (*str == 0) {
         if (D_80059670.f10 != 0) {
-            if (!(func_8022DEA0() & 0xFF)) {
+            if (!(screen_fade_active() & 0xFF)) {
                 func_8022F360();
                 if (D_8007BF58 != 0) {
                     func_8022FE7C(D_8007BF58);

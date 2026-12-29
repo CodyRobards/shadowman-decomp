@@ -36,7 +36,7 @@ extern void func_8021E2EC(void);
 extern void func_8021F1E0(void);
 extern void func_8021F4D0(void);
 extern void func_80220A84(void);
-extern void func_80220B14(void);
+extern void render_sprite_queue(void);
 extern void func_802213DC(void *, char *, s32, s32, s32, s32, s32, s32);
 extern void func_802214F8(void *, char *, s32, s32, s32, s32, s32);
 extern void func_80221EF0(void);
@@ -65,7 +65,7 @@ extern s32 D_80052760, gFrameTicks;
 extern void (*D_80052778)(void);
 extern f32 D_80052780[16], D_800527C0, D_800527C4;
 extern s32 D_80053860;
-extern Gfx *D_8005387C, *D_80056998;
+extern Gfx *D_8005387C, *gDisplayListPos;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
 extern s32 D_800591E0;
 extern Vec3f *gView;
@@ -169,12 +169,12 @@ void func_8021D5A0(void)
         if (D_8002C1BD != 0) {
             func_802428D8();
         }
-        gCmd(D_80056998++, 0xE7000000, 0);
-        gCmd(D_80056998++, 0xE3000C00, 0);
-        gCmd(D_80056998++, 0xE2001D00, 4);
-        gCmd(D_80056998++, 0xFC119623, 0xFF2FFFFF);
+        gCmd(gDisplayListPos++, 0xE7000000, 0);
+        gCmd(gDisplayListPos++, 0xE3000C00, 0);
+        gCmd(gDisplayListPos++, 0xE2001D00, 4);
+        gCmd(gDisplayListPos++, 0xFC119623, 0xFF2FFFFF);
         func_8021F4D0();
-        func_80220B14();
+        render_sprite_queue();
         func_8021DFEC();
         func_802226C4(1);
         if (D_8002C1B8 > 0) {

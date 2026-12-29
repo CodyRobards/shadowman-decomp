@@ -39,7 +39,7 @@ typedef struct {
 
 s32 playSound(s32, s32, s32, s32);
 s32 randomNext(void);
-s32 func_8022DEA0(void);
+s32 screen_fade_active(void);
 s32 func_8023B094(G8028C4B0 *);
 s32 flag_is_set(s32);
 void apply_actor_damage(void);
@@ -72,7 +72,7 @@ void func_8028C4B0(void) {
         if (gActor->m3B != 0) {
             return;
         }
-        if (func_8022DEA0() != 0) {
+        if (screen_fade_active() != 0) {
             return;
         }
         gActor->m44 |= 0x10;

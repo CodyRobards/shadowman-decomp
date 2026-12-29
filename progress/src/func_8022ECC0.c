@@ -1,7 +1,7 @@
 typedef struct { u32 w0; u32 w1; } GfxCmd;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } ViewportData;
 extern GfxCmd *D_8005387C;
-extern GfxCmd *D_80056998;
+extern GfxCmd *gDisplayListPos;
 extern GfxCmd *D_800569A4;
 extern f32 screenScaleY;
 extern u16 gScreenWidth;
@@ -24,11 +24,11 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
 
     x = arg0 * screenScaleY; y = arg1 * screenScaleY; width = gScreenWidth; height = gScreenHeight; top = x - y; bottom = height - (x + y);
     gDPSetScissor(D_8005387C++, 0, 0, top, width, bottom);
-    gDPSetScissor(D_80056998++, 0, 0, top, width, bottom);
+    gDPSetScissor(gDisplayListPos++, 0, 0, top, width, bottom);
     gDPSetScissor(D_800569A4++, 0, 0, top, width, bottom);
     if (x == 0) {
         gSPViewport(D_8005387C++, &D_8002C100);
-        gSPViewport(D_80056998++, &D_8002C100);
+        gSPViewport(gDisplayListPos++, &D_8002C100);
         gSPViewport(D_800569A4++, &D_8002C100);
     } else {
         tab = D_80059820; vp = &tab[D_8002C240];
@@ -41,7 +41,7 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
         vp->vscale[1] = height * 2;
         vp->vtrans[1] = height * 2 + y * -2;
         gSPViewport(D_8005387C++, vp);
-        gSPViewport(D_80056998++, vp);
+        gSPViewport(gDisplayListPos++, vp);
         gSPViewport(D_800569A4++, vp);
     }
 }

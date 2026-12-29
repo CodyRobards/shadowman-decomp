@@ -3,13 +3,13 @@ typedef struct { f32 x, y, z; } V80226BCC;
 typedef struct { u8 pad0[0x3C]; u8 unk3C[0x24]; V80226BCC vel; } O80226BCC;
 void func_8011365C(f32 (*)[4], void *);
 void *func_8021D4C0();
-Gfx80226BCC *func_8021E344(s32);
+Gfx80226BCC *alloc_display_list(s32);
 s32 alloc_vertices(s16);
 s32 func_802228F0(void *, f32 (*)[4]);
 s32 func_802262A4(Gfx80226BCC *, s32, s32, s16);
 void func_80226B74();
 extern Gfx80226BCC *D_8005387C;
-extern Gfx80226BCC *D_80056998;
+extern Gfx80226BCC *gDisplayListPos;
 extern Gfx80226BCC *D_800569A4;
 extern u16 D_800591F0;
 extern u16 D_800591F2;
@@ -43,7 +43,7 @@ void func_80226BCC(void)
         return;
     }
     if (D_800591F0 != 0) {
-        dl = start = func_8021E344(D_800591F0 + 3);
+        dl = start = alloc_display_list(D_800591F0 + 3);
         if (start == NULL) {
             return;
         }
@@ -52,16 +52,16 @@ void func_80226BCC(void)
         s = func_802262A4(dl, s, arg, D_80059400);
     }
     if (D_800591F2 != 0) {
-        dl = start = func_8021E344(D_800591F2 + 3);
+        dl = start = alloc_display_list(D_800591F2 + 3);
         if (start == NULL) {
             return;
         }
-        CMD(D_80056998++, 0xDE000000, start);
+        CMD(gDisplayListPos++, 0xDE000000, start);
         CMD(dl++, 0xDA380000, mtx);
         s = func_802262A4(dl, s, arg, D_80059402);
     }
     if (D_800591F4 != 0) {
-        dl = start = func_8021E344(D_800591F4 + 3);
+        dl = start = alloc_display_list(D_800591F4 + 3);
         if (start == NULL) {
             return;
         }

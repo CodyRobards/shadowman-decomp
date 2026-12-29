@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8021E344(s32);                         /* extern */
+M2C_UNK alloc_display_list(s32);                         /* extern */
 
 void allocBuffer(s32 arg0) {
-    func_8021E344(((u32) (arg0 + 0xF) >> 4) * 2);
+    alloc_display_list(((u32) (arg0 + 0xF) >> 4) * 2);
 }
 

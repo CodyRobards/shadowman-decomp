@@ -11,12 +11,12 @@ extern s32 gView;
 extern s32 D_80069838;
 extern u32 loadedObject;
 extern Gfx_802245B8 *D_8005387C;
-extern Gfx_802245B8 *D_80056998;
+extern Gfx_802245B8 *gDisplayListPos;
 extern Gfx_802245B8 *D_800569A4;
 s32 func_802228F0(s32, f32 *);
 void *func_8021D4C0(void);
 void func_8011365C(f32 *, void *);
-Gfx_802245B8 *func_8021E344(s32);
+Gfx_802245B8 *alloc_display_list(s32);
 Gfx_802245B8 *func_80238A54(Gfx_802245B8 *, f32 *);
 void func_802255D4(u16);
 void func_80225660(u16);
@@ -44,14 +44,14 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
     }
     func_8011365C(mtx, m);
     if ((obj->flags.half & 8) && D_80069838 != 0) {
-        dl = func_8021E344(D_80069838 + 6);
+        dl = alloc_display_list(D_80069838 + 6);
         if (dl == 0) {
             return;
         }
         gfx = func_80238A54(dl, mtx);
         a = 0x38;
     } else {
-        dl = func_8021E344(4);
+        dl = alloc_display_list(4);
         if (dl == 0) {
             return;
         }
@@ -79,8 +79,8 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
         if (obj->dl44 != 0) {
             func_80225660(a);
             func_802259B0(b);
-            CMD(D_80056998++, 0xDE000000, dl);
-            CMD(D_80056998++, 0xDE000000, obj->dl44);
+            CMD(gDisplayListPos++, 0xDE000000, dl);
+            CMD(gDisplayListPos++, 0xDE000000, obj->dl44);
         }
         if (obj->dl48 != 0) {
             func_802256EC(a);

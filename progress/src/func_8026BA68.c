@@ -90,7 +90,7 @@ s32 acquireObject();
 void *get_model();
 void start_screen_fade();
 void func_8029FD28();
-s32 func_8022DEA0();
+s32 screen_fade_active();
 void func_802601CC();
 void start_motion();
 void set_slot_actor();
@@ -357,7 +357,7 @@ void func_8026BA68(s32 arg0) {
             func_8029FD28();
         }
         if (gEffectState.e[arg0].f78 == 1.0f) {
-            if (!(func_8022DEA0() & 0xFF)) {
+            if (!(screen_fade_active() & 0xFF)) {
                 func_802601CC();
                 if (D_8005E9CC == -1) {
                     start_screen_fade(5, 0x32, 0, 0, 0);

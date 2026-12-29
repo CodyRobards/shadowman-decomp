@@ -1,4 +1,4 @@
-s32 func_80220028(s32, u8, u8, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+s32 draw_textured_rect(s32, u8, u8, s32, s32, s32, f32, f32, f32, f32, f32, f32);
 extern u16 gScreenHeight;
 extern f32 D_800569E0[];
 typedef struct {
@@ -42,7 +42,7 @@ s32 func_802203FC(s32 dl, Rec *rec)
         return dl;
       }
       if (y + rowH > 0) {
-        dl = func_80220028(dl, rec->type, rec->fmt, data, rec->w, rowH, rec->x, y, rec->x + rec->w, y + rowH, 1.0f, 1.0f);
+        dl = draw_textured_rect(dl, rec->type, rec->fmt, data, rec->w, rowH, rec->x, y, rec->x + rec->w, y + rowH, 1.0f, 1.0f);
       }
       data += step;
       y += rowH;
@@ -50,7 +50,7 @@ s32 func_802203FC(s32 dl, Rec *rec)
   }
   rest = rec->h + rec->y - y;
   if (rest > 0 && y < gScreenHeight) {
-    dl = func_80220028(dl, rec->type, rec->fmt, data, rec->w, rest, rec->x, y, rec->x + rec->w, y + rest, 1.0f, 1.0f);
+    dl = draw_textured_rect(dl, rec->type, rec->fmt, data, rec->w, rest, rec->x, y, rec->x + rec->w, y + rest, 1.0f, 1.0f);
   }
   return dl;
 }

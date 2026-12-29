@@ -26,13 +26,13 @@ typedef struct { u8 pad0[0x3C]; f32 rot[9]; LVec pos; } LCam;
 typedef struct { u8 b[16]; } LVtx;
 
 extern LGfx *D_8005387C;
-extern LGfx *D_80056998;
+extern LGfx *gDisplayListPos;
 extern LGfx *D_800569A4;
 extern f32 D_80058EA8[4][4];
 extern LCam *gView;
 void func_8011365C(f32 (*)[4], void *);
 void *func_8021D4C0(void);
-void *func_8021E344(s32);
+void *alloc_display_list(s32);
 void freeBuffer(void *);
 s32 func_802228F0(f32 *, f32 (*)[4]);
 void func_80225910(s32);
@@ -78,7 +78,7 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
     if (sides & 1) {
         cmds += polys;
     }
-    gfx = func_8021E344((u16) cmds);
+    gfx = alloc_display_list((u16) cmds);
     dl = gfx;
     if (gfx == NULL) {
         return;
@@ -156,7 +156,7 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
         break;
     case 1:
         func_802259B0(0x12);
-        PKT(D_80056998++, 0xDE000000, dl);
+        PKT(gDisplayListPos++, 0xDE000000, dl);
         break;
     case 2:
         func_80225A50(0x24);

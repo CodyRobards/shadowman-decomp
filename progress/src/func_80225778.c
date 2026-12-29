@@ -9,7 +9,7 @@ typedef struct
   s32 w0;
   s32 w1;
 } CursorRec8_;
-extern CursorRec8_ *D_80056998;
+extern CursorRec8_ *gDisplayListPos;
 typedef struct { s32 w0; s32 w1; } CursorRec8__;
 extern CursorRec8__ *D_800569A4;
 extern s32 D_800591E0;
@@ -80,7 +80,7 @@ short func_80225778(s32 arg0)
     }
     if (var_a2_2 != 0)
     {
-      temp_v1_2 = D_80056998++;
+      temp_v1_2 = gDisplayListPos++;
       temp_v1_2->w0 = 0xD9FFFFFF;
       temp_v1_2->w1 = var_a2_2;
     }
