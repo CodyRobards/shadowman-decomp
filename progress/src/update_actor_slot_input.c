@@ -26,10 +26,10 @@ void func_802C0D88(s32, s32);
 void func_802C0E80(s32);
 void func_802C0F54(s32);
 s32 func_802C13A8(void);
-void func_802C147C(s32);
-void func_802C15D4(s32);
-void func_802C1730(s32);
-void func_802C1780(s32);
+void load_first_slot_actor(s32);
+void load_second_slot_actor(s32);
+void start_slot_sound(s32);
+void stop_slot_sound(s32);
 
 extern const StageEntry D_209890[];
 extern s32 gInputHeld;
@@ -49,7 +49,7 @@ extern s32 D_800755F8;
 extern s32 D_8007BD90;
 extern u8 D_8007DB98;
 
-void func_802C17C0(void) {
+void update_actor_slot_input(void) {
     s32 stageIdx, index;
     const StageEntry *stages;
     RequestPair *requests;
@@ -59,18 +59,18 @@ void func_802C17C0(void) {
 
     { if (D_209890[index].mode == 1 && func_80268AF8(3)) {
         if (!func_80268AF8(4)) {
-            func_802C1780(0);
-            func_802C1780(1);
+            stop_slot_sound(0);
+            stop_slot_sound(1);
         }
         if ((gInputHeld & 0x200) && D_8002DBE4 == 7) {
-            func_802C1730(1);
+            start_slot_sound(1);
         } else {
-            func_802C1780(1);
+            stop_slot_sound(1);
         }
         if ((gInputHeld & 0x100) && gActorSlots.first == 7) {
-            func_802C1730(0);
+            start_slot_sound(0);
         } else {
-            func_802C1780(0);
+            stop_slot_sound(0);
         }
     }
     if (D_800458F0 != 0) {
@@ -102,13 +102,13 @@ void func_802C17C0(void) {
         }
     }
     if ((gInputPressed & 0x100) && D_80030E34 < 3 && D_800755F8 == 0) {
-        func_802C147C(1);
+        load_first_slot_actor(1);
     }
     if ((gInputPressed & 0x200) && D_80030E34 < 3) {
         if (D_800755F8 != 0) {
             goto check_pending;
         }
-        func_802C15D4(1);
+        load_second_slot_actor(1);
     }
     if (D_800755F8 == 0 && !(gInputHeld & 0x800)) {
         if (gActorSlots.first == 6) {

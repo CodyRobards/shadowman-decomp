@@ -12,16 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80109A78();
-extern char D_80045884[];
+s32 playSound();
+extern char gSlotSoundHandles[];
+extern char D_8007558C[];
 
-void func_802C1780(s32 arg0) {
+void start_slot_sound(s32 arg0) {
     char *__base_D_80045884;
     s32 *temp_s0;
 
-    __base_D_80045884 = D_80045884;
+    __base_D_80045884 = gSlotSoundHandles;
     temp_s0 = (arg0 * 4) + __base_D_80045884;
-    func_80109A78(*temp_s0);
-    *temp_s0 = -1;
+    if (*temp_s0 == -1) {
+        *temp_s0 = playSound(0x1DF, D_8007558C, 0);
+    }
 }
 

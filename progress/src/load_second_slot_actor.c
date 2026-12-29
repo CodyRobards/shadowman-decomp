@@ -13,7 +13,7 @@ extern f32 D_8007BDA0;
 extern u8 D_2C1034[];
 void func_80266BA4(s32, s32, void *);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
-void func_802C15D4(s32 arg0) {
+void load_second_slot_actor(s32 arg0) {
     u32 i;
     Rec *rec;
 
