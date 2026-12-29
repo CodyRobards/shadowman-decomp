@@ -75,22 +75,22 @@ typedef struct { SpawnVec rot; u8 pad0C[0x1C]; f32 m[3][3]; } View;
 extern View D_80075574;
 extern SpawnNode *D_8007BD60;
 extern SpawnNode *D_8007BD64;
-s32 playSound(s16, s32, s32);
-void *play_sound_at(s32, s32, s16);
-s8 *setMem(s8 *, s8, s32);
-f32 randomScaled(f32);
-void transform_vec3(void *, void *, void *);
-void transformVector(f32, f32, f32, void *, void *);
-void vec3_normalize(void *);
-void play_effect_sound(void *, s32);
+s32 func_80109318(s16, s32, s32);
+void *func_80109918(s32, s32, s16);
+s8 *func_8011BA20(s8 *, s8, s32);
+f32 func_8022EC3C(f32);
+void func_80239FCC(void *, void *, void *);
+void func_8023A0DC(f32, f32, f32, void *, void *);
+void func_8025D960(void *);
+void func_802A64B0(void *, s32);
 s32 func_802A6650(SpawnDef *);
 static inline SpawnNode *popNode(void) {
     SpawnNode *n = D_8007BD60;
     D_8007BD60 = n->next;
-    setMem((s8 *) n, 0, 0x9C);
+    func_8011BA20((s8 *) n, 0, 0x9C);
     return n;
 }
-SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags, s32 find, s32 id) {
+SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags, s32 find, s32 id) {
     SpawnDef *info = def;
     SpawnNode *node;
     u32 i;
@@ -106,7 +106,7 @@ SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flag
     }
     if (!(u8) func_802A6650(info)) {
         if (info->entries[0].sound4C.word != -1) {
-            playSound(info->entries[0].sound4C.half.low, (s32) pos, 0);
+            func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0);
         }
         return NULL;
     }
@@ -140,15 +140,15 @@ SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flag
     node->unk18 = 0;
     node->flags &= 0xFB;
     if (info->entries[node->index].flags & 1) {
-        vec3_normalize(&node->dir);
-        scale = randomScaled(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
+        func_8025D960(&node->dir);
+        scale = func_8022EC3C(info->entries[node->index].maxScale - info->entries[node->index].minScale) + info->entries[node->index].minScale;
         node->dir.x *= scale;
         node->dir.y *= scale;
         node->dir.z *= scale;
     }
     if (info->entries[node->index].flags & 2) {
-        transform_vec3(&D_80075574, &projected, D_80075574.m);
-        transformVector(0.0f, 0.0f, projected.z, &offset, D_80075574.m);
+        func_80239FCC(&D_80075574, &projected, D_80075574.m);
+        func_8023A0DC(0.0f, 0.0f, projected.z, &offset, D_80075574.m);
         node->dir.x += offset.x;
         node->dir.y += offset.y;
         node->dir.z += offset.z;
@@ -160,9 +160,9 @@ SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flag
     node->unk24 = info->entries[node->index].unk08;
     node->subtype = info->subtype;
     if (D_800458F0[0] == 0 || (s16) node->subtype != 2) {
-        play_effect_sound(node, 0);
+        func_802A64B0(node, 0);
         if (node->def->entries[node->index].sound38.word != -1) {
-            node->sound = play_sound_at((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
+            node->sound = func_80109918((s32) &node->pos, 0x7F, node->def->entries[node->index].sound38.half.low);
         }
     }
     node->next = D_8007BD64;
