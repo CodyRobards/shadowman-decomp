@@ -3,12 +3,12 @@ typedef struct { PageC650 page[128]; } InodeC650;
 typedef struct { u32 game_code; u16 company_code; PageC650 start_page; u8 status; s8 reserved; u16 data_sum; u8 ext_name[4]; u8 game_name[16]; } DirC650;
 typedef struct { s32 status; s32 queue; s32 channel; u8 pad0C[0x52]; u16 dir_table; u8 pad60[4]; u8 banks; u8 activebank; } PfsC650;
 s32 __osCheckId(PfsC650 *);
-s32 func_802DED94(PfsC650 *);
+s32 __osPfsSelectBank(PfsC650 *);
 s32 func_802DE1B0(PfsC650 *, u16, u32, u8 *, u8 *, s32 *);
-s32 pfs_raw_read(s32, s32, u16, u8 *);
-s32 pfsReadWriteInodeBank(PfsC650 *, InodeC650 *, u8, u8);
+s32 osPfsRawRead(s32, s32, u16, u8 *);
+s32 __osPfsRWInode(PfsC650 *, InodeC650 *, u8, u8);
 s32 func_802DC87C(PfsC650 *, InodeC650 *, u8, u16 *, u8, PageC650 *, s32);
-s32 pfs_raw_write(s32, s32, u16, u8 *, s32);
+s32 osPfsRawWrite(s32, s32, u16, u8 *, s32);
 
 s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name)
 {
@@ -33,7 +33,7 @@ s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
     }
     if (pfs->activebank != 0) {
         pfs->activebank = 0;
-        if ((ret = func_802DED94(pfs)) != 0) {
+        if ((ret = __osPfsSelectBank(pfs)) != 0) {
             return ret;
         }
     }
@@ -43,18 +43,18 @@ s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
     if (file_no == -1) {
         return 5;
     }
-    if ((ret = pfs_raw_read(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
+    if ((ret = osPfsRawRead(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
         return ret;
     }
     startpage = dir.start_page.b.page;
     for (bank = dir.start_page.b.bank; bank < pfs->banks;) {
-        if ((ret = pfsReadWriteInodeBank(pfs, &inode, 0, bank)) != 0) {
+        if ((ret = __osPfsRWInode(pfs, &inode, 0, bank)) != 0) {
             return ret;
         }
         if ((ret = func_802DC87C(pfs, &inode, startpage, &sum, bank, &last_page, 1)) != 0) {
             return ret;
         }
-        if ((ret = pfsReadWriteInodeBank(pfs, &inode, 1, bank)) != 0) {
+        if ((ret = __osPfsRWInode(pfs, &inode, 1, bank)) != 0) {
             return ret;
         }
         if (last_page.ipage == 1) {
@@ -77,7 +77,7 @@ s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
         dir.ext_name[i] = 0;
     }
     dir.status = 0;
-    ret = pfs_raw_write(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir, 0);
+    ret = osPfsRawWrite(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir, 0);
     return ret;
 }
 

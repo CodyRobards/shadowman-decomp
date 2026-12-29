@@ -26,7 +26,7 @@ typedef struct {
     u16 inverted_checksum;
 } PackId802DD030;
 
-s32 pfs_raw_read(void *, s32, s32, void *);
+s32 osPfsRawRead(void *, s32, s32, void *);
 void func_80115764(void);
 void releasePadReadLock(void);
 s32 func_802DCE50(void *, s32);
@@ -34,7 +34,7 @@ s32 osPfsChecker(Pfs802DD030 *);
 s32 func_802DE330(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
 s32 func_802DE618(Pfs802DD030 *, PackId802DD030 *);
 void func_802DEC84(u16 *, u16 *, u16 *);
-s32 func_802DED94(Pfs802DD030 *);
+s32 __osPfsSelectBank(Pfs802DD030 *);
 
 s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     s32 k;
@@ -55,11 +55,11 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     pfs->channel = channel;
     pfs->status = 0;
     pfs->activebank = 0;
-    ret = func_802DED94(pfs);
+    ret = __osPfsSelectBank(pfs);
     if (ret != 0) {
         return ret;
     }
-    ret = pfs_raw_read(pfs->queue, pfs->channel, 1, temp);
+    ret = osPfsRawRead(pfs->queue, pfs->channel, 1, temp);
     if (ret != 0) {
         return ret;
     }
@@ -91,7 +91,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     pfs->inode_start_page = pfs->banks * 2 + 3;
     pfs->minode_table = (pfs->banks + 1) * 8;
     pfs->dir_table = pfs->minode_table + pfs->banks * 8;
-    ret = pfs_raw_read(pfs->queue, pfs->channel, 7, pfs->label);
+    ret = osPfsRawRead(pfs->queue, pfs->channel, 7, pfs->label);
     if (ret != 0) {
         return ret;
     }

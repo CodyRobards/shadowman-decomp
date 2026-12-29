@@ -5326,7 +5326,7 @@ s32 __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);
 s32 __osCheckPackId(OSPfs *pfs, __OSPackId *temp);
 s32 __osGetId(OSPfs *pfs);
 s32 __osCheckId(OSPfs *pfs);
-s32 pfsReadWriteInodeBank(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
+s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 
 s32 __osPfsSelectBank(OSPfs *pfs);
 
@@ -5408,7 +5408,7 @@ s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
 
         if (bank == fpage.inode_t.bank || cache->map[cacheSlot] & (1 << (bank % 8 ))) {
             if (bank != cache->bank) {
-                ret = pfsReadWriteInodeBank(pfs, &cache->inode, 0, bank);
+                ret = __osPfsRWInode(pfs, &cache->inode, 0, bank);
 
                 if (ret != 0 && ret != 3 ) {
                     return ret;

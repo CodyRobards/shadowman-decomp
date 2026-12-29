@@ -47,9 +47,9 @@ typedef struct {
 s32 __osCheckId(Pfs *);
 s32 __osGetId(Pfs *);
 s32 pfsBuildInodeCache(Pfs *, Cache *);
-s32 pfs_raw_read(s32, s32, s32, u8 *);
-s32 pfs_raw_write(s32, s32, s32, u8 *, s32);
-s32 pfsReadWriteInodeBank(Pfs *, u8 *, u8, u8);
+s32 osPfsRawRead(s32, s32, s32, u8 *);
+s32 osPfsRawWrite(s32, s32, s32, u8 *, s32);
+s32 __osPfsRWInode(Pfs *, u8 *, u8, u8);
 s32 pfsCountInodePageHits(Pfs *, InodeUnit, Cache *);
 s32 __osPfsSelectBank(Pfs *);
 
@@ -84,7 +84,7 @@ s32 osPfsChecker(Pfs *pfs)
         return ret;
     }
     for (j = 0; j < pfs->dir_size; j++) {
-        ret = pfs_raw_read(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
+        ret = osPfsRawRead(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
         if (ret != 0) {
             return ret;
         }
@@ -98,7 +98,7 @@ s32 osPfsChecker(Pfs *pfs)
                    next_page.inode_t.page < 0x80) {
                 if (bank != next_page.inode_t.bank) {
                     bank = next_page.inode_t.bank;
-                    ret = pfsReadWriteInodeBank(pfs, (u8 *)&tmp_inode, 0, bank);
+                    ret = __osPfsRWInode(pfs, (u8 *)&tmp_inode, 0, bank);
                     if (ret != 0 && ret != 3) {
                         return ret;
                     }
@@ -123,7 +123,7 @@ s32 osPfsChecker(Pfs *pfs)
                         return ret;
                     }
                 }
-                ret = pfs_raw_write(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
+                ret = osPfsRawWrite(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
                 if (ret != 0) {
                     return ret;
                 }
@@ -143,7 +143,7 @@ s32 osPfsChecker(Pfs *pfs)
                         return ret;
                     }
                 }
-                ret = pfs_raw_write(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
+                ret = osPfsRawWrite(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir, 0);
                 if (ret != 0) {
                     return ret;
                 }
@@ -152,7 +152,7 @@ s32 osPfsChecker(Pfs *pfs)
         }
     }
     for (j = 0; j < pfs->dir_size; j++) {
-        ret = pfs_raw_read(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
+        ret = osPfsRawRead(pfs->queue, pfs->channel, (pfs->dir_table + j) & 0xFFFF, (u8 *)&tmp_dir);
         if (ret != 0) {
             return ret;
         }
@@ -164,7 +164,7 @@ s32 osPfsChecker(Pfs *pfs)
         }
     }
     for (bank = 0; bank < pfs->banks; bank++) {
-        ret = pfsReadWriteInodeBank(pfs, (u8 *)&tmp_inode, 0, bank);
+        ret = __osPfsRWInode(pfs, (u8 *)&tmp_inode, 0, bank);
         if (ret != 0 && ret != 3) {
             return ret;
         }
@@ -182,7 +182,7 @@ s32 osPfsChecker(Pfs *pfs)
                 file_next_node[j] = checked_inode.inode_page[pp] = tmp_inode.inode_page[pp];
             }
         }
-        ret = pfsReadWriteInodeBank(pfs, (u8 *)&checked_inode, 1, bank);
+        ret = __osPfsRWInode(pfs, (u8 *)&checked_inode, 1, bank);
         if (ret != 0) {
             return ret;
         }

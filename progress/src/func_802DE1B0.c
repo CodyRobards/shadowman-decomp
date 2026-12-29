@@ -18,7 +18,7 @@ typedef struct {
     s32 minode_table;
     s32 dir_table;
 } PfsE1B0;
-s32 pfs_raw_read();
+s32 osPfsRawRead();
 s32 __osCheckId();
 s32 func_802DE1B0(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 *file_no)
 {
@@ -32,7 +32,7 @@ s32 func_802DE1B0(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
         return 2;
     }
     for (j = 0; j < pfs->dir_size; j++) {
-        ret = pfs_raw_read(pfs->queue, pfs->channel, (u16)(pfs->dir_table + j), (u8 *)&dir);
+        ret = osPfsRawRead(pfs->queue, pfs->channel, (u16)(pfs->dir_table + j), (u8 *)&dir);
         if (ret != 0) {
             return ret;
         }

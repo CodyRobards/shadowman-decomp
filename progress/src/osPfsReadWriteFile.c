@@ -20,22 +20,24 @@ typedef struct {
     u8 name[23];
 } PakFileDirectory;
 
-s32 pfs_raw_read(void *, s32, u16, u8 *);
-s32 pfs_raw_write(void *, s32, u16, u8 *, s32);
-s32 pfsReadWriteInodeBank(PakFileSystem *, u8 *, u8, u8);
+s32 osPfsRawRead(void *, s32, u16, u8 *);
+s32 osPfsRawWrite(void *, s32, u16, u8 *, s32);
+s32 __osPfsRWInode(PakFileSystem *, u8 *, u8, u8);
 s32 __osCheckId(PakFileSystem *);
-s32 func_802DED94(PakFileSystem *);
+s32 __osPfsSelectBank(PakFileSystem *);
 
+/* Follows a file's page chain to the next 32-byte sector group: loads the new
+ * bank's inode table when the bank changes, then decodes the next page pointer. */
 static inline s32 pakNextPage(PakFileSystem *pak, u8 *lastBank, u16 *inode, PakFilePage *page) {
     s32 ret;
     if (page->parts.bank != *lastBank) {
         *lastBank = page->parts.bank;
-        ret = pfsReadWriteInodeBank(pak, (u8 *)inode, 0, *lastBank);
+        ret = __osPfsRWInode(pak, (u8 *)inode, 0, *lastBank);
         if (ret != 0) {
             return ret;
         }
     }
-    page->value = *(u16 *)((u32)inode + ((u32)page->parts.page << 1));
+    page->value = *(u16 *)((u8 *)inode + ((u32)page->parts.page << 1));
     if (page->value < pak->inodeStart || page->parts.bank >= pak->banks ||
         page->parts.page == 0 || (s8)page->parts.page < 0) {
         if (page->value == 1) {
@@ -46,7 +48,12 @@ static inline s32 pakNextPage(PakFileSystem *pak, u8 *lastBank, u16 *inode, PakF
     return 0;
 }
 
-s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length, u8 *buffer) {
+/* Reads or writes a run of 32-byte-aligned blocks of a Controller Pak file.
+ * Validates the request and the file's directory entry, walks the file's page
+ * chain from its first page (loading inode tables and switching pak banks as
+ * needed), transfers the blocks with osPfsRawRead/osPfsRawWrite, and after the
+ * first write marks the directory entry as used. */
+s32 osPfsReadWriteFile(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length, u8 *buffer) {
     PakFileDirectory dir;
     u16 inode[128];
     u8 lastBank;
@@ -65,12 +72,12 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
     }
     if (pak->activeBank != 0) {
         pak->activeBank = 0;
-        ret = func_802DED94(pak);
+        ret = __osPfsSelectBank(pak);
         if (ret != 0) {
             return ret;
         }
     }
-    ret = pfs_raw_read(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir);
+    ret = osPfsRawRead(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir);
     if (ret != 0) {
         return ret;
     }
@@ -112,16 +119,16 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
             }
             if (pak->activeBank != page.parts.bank) {
                 pak->activeBank = page.parts.bank;
-                ret = func_802DED94(pak);
+                ret = __osPfsSelectBank(pak);
                 if (ret != 0) {
                     return ret;
                 }
             }
             address = page.parts.page * 8 + block;
             if (!write) {
-                ret = pfs_raw_read(pak->queue, pak->channel, address, data);
+                ret = osPfsRawRead(pak->queue, pak->channel, address, data);
             } else {
-                ret = pfs_raw_write(pak->queue, pak->channel, address, data, 0);
+                ret = osPfsRawWrite(pak->queue, pak->channel, address, data, 0);
             }
             data += 32;
             if (ret != 0) {
@@ -134,11 +141,11 @@ s32 func_802DDBC0(PakFileSystem *pak, s32 file, u8 write, s32 offset, s32 length
     if (write == 1 && !(dir.status & 2)) {
         dir.status |= 2;
         pak->activeBank = 0;
-        ret = func_802DED94(pak);
+        ret = __osPfsSelectBank(pak);
         if (ret != 0) {
             return ret;
         }
-        ret = pfs_raw_write(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir, 0);
+        ret = osPfsRawWrite(pak->queue, pak->channel, (u16)pak->directory + file, (u8 *)&dir, 0);
         if (ret != 0) {
             return ret;
         }

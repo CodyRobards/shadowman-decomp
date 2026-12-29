@@ -12,9 +12,9 @@ typedef struct {
     u8 f65;
 } A;
 
-s32 func_802DED94(A *);
-s32 pfs_raw_read(s32, s32, s32, u8 *);
-s32 pfs_raw_write(s32, s32, s32, u8 *, s32);
+s32 __osPfsSelectBank(A *);
+s32 osPfsRawRead(s32, s32, s32, u8 *);
+s32 osPfsRawWrite(s32, s32, s32, u8 *, s32);
 
 static inline s32 checksum16(u8 *p, s32 n) {
     s32 i, sum;
@@ -25,7 +25,7 @@ static inline s32 checksum16(u8 *p, s32 n) {
     return sum;
 }
 
-s32 pfsReadWriteInodeBank(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
+s32 __osPfsRWInode(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     s32 i;
     s32 start;
     s32 r;
@@ -34,7 +34,7 @@ s32 pfsReadWriteInodeBank(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
 
     if (arg0->f65 != 0) {
         arg0->f65 = 0;
-        r = func_802DED94(arg0);
+        r = __osPfsSelectBank(arg0);
         if (r != 0) return r;
     }
     start = 1;
@@ -46,10 +46,10 @@ s32 pfsReadWriteInodeBank(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     for (i = 0; i < 8; i++) {
         p = arg1 + (i << 5);
         if (arg2 == 1) {
-            pfs_raw_write(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, p, 0);
-            r = pfs_raw_write(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, p, 0);
+            osPfsRawWrite(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, p, 0);
+            r = osPfsRawWrite(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, p, 0);
         } else {
-            r = pfs_raw_read(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, p);
+            r = osPfsRawRead(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, p);
         }
         if (r != 0) return r;
     }
@@ -67,18 +67,18 @@ s32 pfsReadWriteInodeBank(A *arg0, u8 *arg1, u8 arg2, u8 arg3) {
     }
     if ((sum & 0xFF) != arg1[1]) {
         for (i = 0; i < 8; i++) {
-            pfs_raw_read(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20);
+            osPfsRawRead(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20);
         }
         if ((sum & 0xFF) != arg1[1]) {
             return 3;
         }
         for (i = 0; i < 8; i++) {
-            pfs_raw_write(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20, 0);
+            osPfsRawWrite(arg0->f4, arg0->f8, (arg0->f56 + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20, 0);
         }
         return 0;
     }
     for (i = 0; i < 8; i++) {
-        pfs_raw_write(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20, 0);
+        osPfsRawWrite(arg0->f4, arg0->f8, (arg0->f5A + arg3 * 8 + i) & 0xFFFF, arg1 + i * 0x20, 0);
     }
     return 0;
 }

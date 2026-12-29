@@ -4,9 +4,9 @@ typedef struct { u32 game_code; u16 company_code; PageCAF0 start_page; u8 status
 typedef struct { s32 status; s32 queue; s32 channel; u8 pad0C[0x44]; s32 dir_size; u8 pad54[0xA]; u16 dir_table; s32 inode_start_page; u8 banks; u8 activebank; } PfsCAF0;
 typedef struct { u32 file_size; u32 game_code; u16 company_code; u8 ext_name[4]; u8 game_name[16]; } StateCAF0;
 s32 __osCheckId(PfsCAF0 *);
-s32 func_802DED94(PfsCAF0 *);
-s32 pfs_raw_read(s32, s32, u16, u8 *);
-s32 pfsReadWriteInodeBank(PfsCAF0 *, InodeCAF0 *, u8, u8);
+s32 __osPfsSelectBank(PfsCAF0 *);
+s32 osPfsRawRead(s32, s32, u16, u8 *);
+s32 __osPfsRWInode(PfsCAF0 *, InodeCAF0 *, u8, u8);
 
 s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
 {
@@ -30,11 +30,11 @@ s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
     }
     if (pfs->activebank != 0) {
         pfs->activebank = 0;
-        if ((ret = func_802DED94(pfs)) != 0) {
+        if ((ret = __osPfsSelectBank(pfs)) != 0) {
             return ret;
         }
     }
-    if ((ret = pfs_raw_read(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
+    if ((ret = osPfsRawRead(pfs->queue, pfs->channel, pfs->dir_table + file_no, (u8 *)&dir)) != 0) {
         return ret;
     }
     if (dir.company_code == 0 || dir.game_code == 0) {
@@ -47,7 +47,7 @@ s32 func_802DCAF0(PfsCAF0 *pfs, s32 file_no, StateCAF0 *state)
     bank = dir.start_page.b.bank;
     pages = 0;
     while (bank < pfs->banks) {
-        if ((ret = pfsReadWriteInodeBank(pfs, &inode, 0, bank)) != 0) {
+        if ((ret = __osPfsRWInode(pfs, &inode, 0, bank)) != 0) {
             return ret;
         }
         next = inode.page[page];

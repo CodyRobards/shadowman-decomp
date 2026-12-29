@@ -7,8 +7,8 @@ extern PifRam motorOnPifRam[4];
 extern u8 motorOnData[32];
 extern u8 motorOffData[32];
 u8 pfs_address_crc(u16);
-s32 pfs_raw_write(void *, s32, u16, u8 *, s32);
-s32 pfs_raw_read(void *, s32, u16, u8 *);
+s32 osPfsRawWrite(void *, s32, u16, u8 *, s32);
+s32 osPfsRawRead(void *, s32, u16, u8 *);
 
 static __inline__ void makeMotorData(s32 channel, u16 address, u8 *buffer, PifRam *mdata) {
     u8 *ptr = (u8 *) mdata->ramarray;
@@ -56,14 +56,14 @@ s32 pfs_init_pak(void *mq, Pfs *pfs, s32 channel) {
     for (i = 0; i < 32; i++) {
         testBuf[i] = 254;
     }
-    ret = pfs_raw_write(mq, channel, 0x400, testBuf, 0);
+    ret = osPfsRawWrite(mq, channel, 0x400, testBuf, 0);
     if (ret == 2) {
-        ret = pfs_raw_write(mq, channel, 0x400, testBuf, 0);
+        ret = osPfsRawWrite(mq, channel, 0x400, testBuf, 0);
     }
     if (ret != 0) {
         return ret;
     }
-    ret = pfs_raw_read(mq, channel, 0x400, testBuf);
+    ret = osPfsRawRead(mq, channel, 0x400, testBuf);
     if (ret == 2) {
         ret = 4;
     }
@@ -76,14 +76,14 @@ s32 pfs_init_pak(void *mq, Pfs *pfs, s32 channel) {
     for (i = 0; i < 32; i++) {
         testBuf[i] = 128;
     }
-    ret = pfs_raw_write(mq, channel, 0x400, testBuf, 0);
+    ret = osPfsRawWrite(mq, channel, 0x400, testBuf, 0);
     if (ret == 2) {
-        ret = pfs_raw_write(mq, channel, 0x400, testBuf, 0);
+        ret = osPfsRawWrite(mq, channel, 0x400, testBuf, 0);
     }
     if (ret != 0) {
         return ret;
     }
-    ret = pfs_raw_read(mq, channel, 0x400, testBuf);
+    ret = osPfsRawRead(mq, channel, 0x400, testBuf);
     if (ret == 2) {
         ret = 4;
     }

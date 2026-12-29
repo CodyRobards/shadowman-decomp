@@ -5,9 +5,9 @@ typedef struct { s32 status; void *queue; s32 channel; u8 id[32]; u8 label[32]; 
 s32 __osCheckId(OSPfs *);
 s32 func_802DE1B0(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
 s32 func_802DCD30(OSPfs *, s32 *);
-s32 pfsReadWriteInodeBank(OSPfs *, __OSInode *, u8, u8);
+s32 __osPfsRWInode(OSPfs *, __OSInode *, u8, u8);
 s32 func_802DC3F4(OSPfs *, __OSInode *, s32, s32 *, u8, s32 *, s32 *);
-s32 pfs_raw_write(void *, s32, u16, u8 *, s32);
+s32 osPfsRawWrite(void *, s32, u16, u8 *, s32);
 s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 file_size_in_bytes, s32 *file_no) {
     __OSInode inode;
     __OSInode backup_inode;
@@ -57,7 +57,7 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
         return 8;
     }
     for (bank = 0; bank < pfs->banks; bank++) {
-        if ((ret = pfsReadWriteInodeBank(pfs, &inode, 0, bank)) != 0) {
+        if ((ret = __osPfsRWInode(pfs, &inode, 0, bank)) != 0) {
             return ret;
         }
         if ((ret = func_802DC3F4(pfs, &inode, file_size_in_pages, &start_page, bank, &decleared, &last_page)) != 0) {
@@ -70,7 +70,7 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
             } else {
                 backup_inode.inode_page[old_last_page].inode_t.bank = bank;
                 backup_inode.inode_page[old_last_page].inode_t.page = start_page;
-                if ((ret = pfsReadWriteInodeBank(pfs, &backup_inode, 1, old_bank)) != 0) {
+                if ((ret = __osPfsRWInode(pfs, &backup_inode, 1, old_bank)) != 0) {
                     return ret;
                 }
             }
@@ -93,7 +93,7 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
     }
     backup_inode.inode_page[old_last_page].inode_t.bank = bank;
     backup_inode.inode_page[old_last_page].inode_t.page = start_page;
-    if ((ret = pfsReadWriteInodeBank(pfs, &backup_inode, 1, old_bank)) != 0) {
+    if ((ret = __osPfsRWInode(pfs, &backup_inode, 1, old_bank)) != 0) {
         return ret;
     }
     dir.start_page = fpage;
@@ -106,7 +106,7 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
     for (i = 0; i < 4; i++) {
         dir.ext_name[i] = *ext_name++;
     }
-    if ((ret = pfs_raw_write(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *) &dir, 0)) != 0) {
+    if ((ret = osPfsRawWrite(pfs->queue, pfs->channel, pfs->dir_table + *file_no, (u8 *) &dir, 0)) != 0) {
         return ret;
     }
     return 0;

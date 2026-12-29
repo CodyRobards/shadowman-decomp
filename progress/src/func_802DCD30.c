@@ -1,4 +1,4 @@
-s32 pfsReadWriteInodeBank(void *, u16 (*)[], s32, s32);
+s32 __osPfsRWInode(void *, u16 (*)[], s32, s32);
 s32 __osCheckId();
 s32 func_802DCD30(void *arg0, s32 *arg1) {
     u16 buf[128];
@@ -10,7 +10,7 @@ s32 func_802DCD30(void *arg0, s32 *arg1) {
     s1 = 0;
     if ((u32)s2 < *(u8 *)((u8 *)arg0 + 0x64)) {
         do {
-            r = pfsReadWriteInodeBank(arg0, (u16 (*)[])buf, 0, s1 & 0xFF);
+            r = __osPfsRWInode(arg0, (u16 (*)[])buf, 0, s1 & 0xFF);
             if (r != 0) return r;
             {
                 s32 t = (s1 & 0xFF) == 0 ? *(s32 *)((u8 *)arg0 + 0x60) : 1;
