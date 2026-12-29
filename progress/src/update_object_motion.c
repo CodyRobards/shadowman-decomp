@@ -3,54 +3,60 @@ typedef struct
   f32 x;
   f32 y;
   f32 z;
-} Vec594A4;
+} Vec3;
 typedef struct 
 {
   s32 state;
   f32 travel;
   s32 direction;
-  Vec594A4 pos;
+  Vec3 pos;
   f32 velocity;
   f32 height;
   s8 *effect;
-} Motion594A4;
+} ObjectMotion;
 typedef struct 
 {
   u8 pad00[0x1C];
   f32 angle;
   u8 pad20[4];
-  Vec594A4 pos;
+  Vec3 pos;
   u8 pad30[0x3C];
-  Motion594A4 *motion;
+  ObjectMotion *motion;
   u8 pad70[0xA];
   s16 reset;
-} Actor594A4;
+} MotionActor;
 typedef struct 
 {
   u8 pad00[8];
-  Actor594A4 *actor;
-} Object594A4;
+  MotionActor *actor;
+} MotionObject;
 extern f32 D_8002D390[3][3];
 extern s32 D_80052774;
 extern void func_80239A3C(f32);
-extern f32 func_802403D4(Vec594A4 *, Vec594A4 *, f32);
-extern void func_8026E4CC(Actor594A4 *, s32);
+extern f32 func_802403D4(Vec3 *, Vec3 *, f32);
+extern void func_8026E4CC(MotionActor *, s32);
 extern void func_80109A1C(s8 *);
-extern s8 *func_80109918(Vec594A4 *, s32, u16);
-extern s32 playSound(s16, Vec594A4 *, s32);
-inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
+extern s8 *func_80109918(Vec3 *, s32, u16);
+extern s32 playSound(s16, Vec3 *, s32);
+inline static void rotate_vec3(Vec3 *out, Vec3 *in, f32 m[3][3])
 {
   out->x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
   out->y = ((in->x * m[1][0]) + (in->y * m[1][1])) + (in->z * m[1][2]);
   out->z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
 }
 
-void update_object_motion(Object594A4 *object)
+/**
+ * Updates one frame of a scripted object's motion. On a reset request it snaps the object
+ * back to its start position and down to the ground, then runs the motion state machine:
+ * waiting, sliding along the object's facing direction while its trail effect is up, and
+ * finally falling under gravity and bouncing until it comes to rest.
+ */
+void update_object_motion(MotionObject *object)
 {
-  Vec594A4 offset;
-  Vec594A4 rotated;
-  Motion594A4 *motion;
-  Actor594A4 *actor;
+  Vec3 offset;
+  Vec3 rotated;
+  ObjectMotion *motion;
+  MotionActor *actor;
   f32 height;
   s32 frames;
   actor = object->actor;
@@ -73,7 +79,7 @@ void update_object_motion(Object594A4 *object)
     offset.y = 0.0f;
     offset.z = -((motion->travel - (*((f32 *) 0x2038A8))) * ((f32) motion->direction));
     func_80239A3C(actor->angle);
-    rotate594A4(&rotated, &offset, D_8002D390);
+    rotate_vec3(&rotated, &offset, D_8002D390);
     actor->pos.x = rotated.x + motion->pos.x;
     actor->pos.y = rotated.y + motion->pos.y;
     actor->pos.z = rotated.z + motion->pos.z;
@@ -120,7 +126,7 @@ void update_object_motion(Object594A4 *object)
       offset.y = 0.0f;
       offset.z = -((motion->travel - (*((f32 *) 0x2038D0))) * ((f32) motion->direction));
       func_80239A3C(actor->angle);
-      rotate594A4(&rotated, &offset, D_8002D390);
+      rotate_vec3(&rotated, &offset, D_8002D390);
       actor->pos.x = rotated.x + motion->pos.x;
       actor->pos.y = rotated.y + motion->pos.y;
       actor->pos.z = rotated.z + motion->pos.z;

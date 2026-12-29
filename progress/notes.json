@@ -161958,14 +161958,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:09b1699023470ba23ca3a3d53dc9701a9faf874376cb79b560eb79d339d1fe27"
  },
  {
-  "function": "update_object_motion",
-  "text": "No candidate C: decompiler reports jr at func_802594A4.s line 134 but no corresponding jump-table bytes imported. No draft can be produced until table bytes are added to project memory_regions.json/overlay. Next step: include the table in imported overlay data, then regenerate/decompile or hand-write the switch based on its dispatch.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795545211.9050124,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "reset_actor_tracking",
   "text": "Recompiled inherited candidate: 2915, same historical best, 86 instructions vs target 72; incorrect 0x68 frame, extra saves and compiler-generated div/mod path. Do not repeat historical modulo/locals repairs. Target frame is 0x60, only saves s0/ra, and computes quotient/remainder for 360 via multiply magic 0xB60B60B7; current expression generates mfhi+mflo and sign adjust. Target later has signed remainder of random call divided by signed halfword field +0x9C; current `%` compiles to unsupported/general divide sequence. Main mismatches arise from type of func_8023B714 (target does not use return), typed arithmetic/mod path and frame layout. Next step: declare func_8023B714 as void (history notes it exact-matches void) and restructure first 360 remainder using explicit compiler-recognizable division by 360? Then retest with locals/frame preserved.",
   "by": "codex-gpt-6-luna-low-1",
@@ -162009,15 +162001,6 @@
   "score_before": 2791,
   "score_after": 2791,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:09b1699023470ba23ca3a3d53dc9701a9faf874376cb79b560eb79d339d1fe27"
- },
- {
-  "function": "update_object_motion",
-  "text": "Blocked. Best compile score 26738 (24.4%): the candidate emits 131 of 354 target instructions, so the control flow is incomplete. The target frame is 0x70 (saves ra, s0-s5, and f20), while my draft uses 0x40. The switch tail needs table bytes for `jtbl_2038B0` (cases 0..5), which are not in the project, so that part cannot be verified. Next step: import the jump table into the overlay's memory_regions.json, then redraft from the machine draft with the func_80239A3C call fixed (check its prototype first), and recompile before tuning registers.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795877313.394444,
-  "score_before": 26738,
-  "score_after": 26738,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:110543fc5b42b3083d343be595928920e168fbd23eb43c1cb14509eca587ec02"
  },
  {
   "function": "reset_actor_tracking",
@@ -162072,15 +162055,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:09b1699023470ba23ca3a3d53dc9701a9faf874376cb79b560eb79d339d1fe27"
  },
  {
-  "function": "update_object_motion",
-  "text": "Saved best score rechecked at 25598. Initial target assembly confirms whole function target spans 369 lines; candidate is severely incomplete (135/354 insns). `func_80239A3C` is two-argument in this candidate context. Key observed early sequence: target copies s2 offsets 0x24/0x28/0x2c with lw/sw into s0 offsets 0xc/0x10/0x14, then writes six and float constant. Current candidate uses f32 accesses, causing premature f loads/stores; frame size/register save set also far off. Local repair proposal search timed out without variants.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796232072.9691656,
-  "score_before": 25598,
-  "score_after": 25598,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:110543fc5b42b3083d343be595928920e168fbd23eb43c1cb14509eca587ec02"
- },
- {
   "function": "reset_actor_tracking",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled: unguarded signed div blocker unchanged (see earlier notes); needs a compiler-setting decision.",
   "by": "claude-sonnet-5-5-low-1",
@@ -162132,15 +162106,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:09b1699023470ba23ca3a3d53dc9701a9faf874376cb79b560eb79d339d1fe27"
- },
- {
-  "function": "update_object_motion",
-  "text": "Saved best 01dab0ca94d7c22a0d14 (335) reconstructs the full switch and matches 345/354 instruction rows. Remaining: generated .rdata jump table is relocated to 0x8002D390 instead of 0x002038B0, and loop zero/bounce factor swap f20 and f21. Case 1 scalar height comparison produced identical output, reversing its zero test scored 715. No live claim after automatic five-compile limit. Next step: check how the judge maps the generated 24-byte jump table to 0x2038B0; the bytes are absent from the project data, and primary ROM switch arm order is inferred. For the FP swap, compare an in-loop const-qualified bounce load with current explicit preload. Allocation priorities (greg): bounce pseudo 279 at .312, zero pseudo 278 at .212 with 66 live insns.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796511484.4662905,
-  "score_before": 1620,
-  "score_after": 335,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:110543fc5b42b3083d343be595928920e168fbd23eb43c1cb14509eca587ec02"
  },
  {
   "function": "reset_actor_tracking",
@@ -162528,5 +162493,40 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
+ },
+ {
+  "function": "update_object_motion",
+  "text": "No candidate C: decompiler reports jr at func_802594A4.s line 134 but no corresponding jump-table bytes imported. No draft can be produced until table bytes are added to project memory_regions.json/overlay. Next step: include the table in imported overlay data, then regenerate/decompile or hand-write the switch based on its dispatch.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795545211.9050124,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "update_object_motion",
+  "text": "Blocked. Best compile score 26738 (24.4%): the candidate emits 131 of 354 target instructions, so the control flow is incomplete. The target frame is 0x70 (saves ra, s0-s5, and f20), while my draft uses 0x40. The switch tail needs table bytes for `jtbl_2038B0` (cases 0..5), which are not in the project, so that part cannot be verified. Next step: import the jump table into the overlay's memory_regions.json, then redraft from the machine draft with the func_80239A3C call fixed (check its prototype first), and recompile before tuning registers.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795877313.394444,
+  "score_before": 26738,
+  "score_after": 26738,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:110543fc5b42b3083d343be595928920e168fbd23eb43c1cb14509eca587ec02"
+ },
+ {
+  "function": "update_object_motion",
+  "text": "Saved best score rechecked at 25598. Initial target assembly confirms whole function target spans 369 lines; candidate is severely incomplete (135/354 insns). `func_80239A3C` is two-argument in this candidate context. Key observed early sequence: target copies s2 offsets 0x24/0x28/0x2c with lw/sw into s0 offsets 0xc/0x10/0x14, then writes six and float constant. Current candidate uses f32 accesses, causing premature f loads/stores; frame size/register save set also far off. Local repair proposal search timed out without variants.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796232072.9691656,
+  "score_before": 25598,
+  "score_after": 25598,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:110543fc5b42b3083d343be595928920e168fbd23eb43c1cb14509eca587ec02"
+ },
+ {
+  "function": "update_object_motion",
+  "text": "Saved best 01dab0ca94d7c22a0d14 (335) reconstructs the full switch and matches 345/354 instruction rows. Remaining: generated .rdata jump table is relocated to 0x8002D390 instead of 0x002038B0, and loop zero/bounce factor swap f20 and f21. Case 1 scalar height comparison produced identical output, reversing its zero test scored 715. No live claim after automatic five-compile limit. Next step: check how the judge maps the generated 24-byte jump table to 0x2038B0; the bytes are absent from the project data, and primary ROM switch arm order is inferred. For the FP swap, compare an in-loop const-qualified bounce load with current explicit preload. Allocation priorities (greg): bounce pseudo 279 at .312, zero pseudo 278 at .212 with 66 live insns.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796511484.4662905,
+  "score_before": 1620,
+  "score_after": 335,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:110543fc5b42b3083d343be595928920e168fbd23eb43c1cb14509eca587ec02"
  }
 ]
