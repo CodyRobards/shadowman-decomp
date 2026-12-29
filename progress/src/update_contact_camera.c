@@ -55,8 +55,8 @@ typedef struct
   s16 anim;
 } Animation;
 extern Control gContacts;
-extern Entry D_8005EA80[];
-extern s32 D_80030E54;
+extern Entry gContactEntries[];
+extern s32 gCameraEventFlags;
 extern s32 gActiveModel;
 extern Animation gCameraMotion;
 extern Camera gCamera;
@@ -68,7 +68,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
 void spawn_effect_once(s32, s32);
 void clear_slot_actors(s32);
-void func_8024CC4C(Object *obj)
+void update_contact_camera(Object *obj)
 {
   Vec offset;
   Vec result;
@@ -120,7 +120,7 @@ void func_8024CC4C(Object *obj)
   {
     return;
   }
-  entries = D_8005EA80;
+  entries = gContactEntries;
   entry = entries + control->index;
   id = entry->id;
   selected = entry->actor;
@@ -129,7 +129,7 @@ void func_8024CC4C(Object *obj)
   {
     return;
   }
-  if (D_80030E54 & 1)
+  if (gCameraEventFlags & 1)
   {
     cam = &gCamera;
     x = actor->pos.x - cam->pos.x;

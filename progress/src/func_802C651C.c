@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK spawn_effect_once(M2C_UNK, M2C_UNK);            /* extern */
 s32 func_802C3E08();                                /* extern */
-extern s32 D_80030E54;
+extern s32 gCameraEventFlags;
 
 void func_802C651C(void) {
-    if ((D_80030E54 & 8) && (func_802C3E08() != 0)) {
+    if ((gCameraEventFlags & 8) && (func_802C3E08() != 0)) {
         spawn_effect_once(8, 9);
         spawn_effect_once(8, 0xD);
         spawn_effect_once(8, 0x10);

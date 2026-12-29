@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0xC]; Sph47 s; Node47 *nodes; u8 pad18[4]; Pln47 *plane
 typedef struct { u8 pad0[0x34]; s32 m34; u8 pad38[0x2C]; Obj47 *obj; } Owner47;
 typedef struct { Obj47 *obj; void *owner; Node47 *node; } Hit47;
 void func_8023A048(s32, Vec47 *, void *);
-extern Hit47 D_8005EA80[];
+extern Hit47 gContactEntries[];
 extern s32 D_8006196C;
 extern Obj47 *gActiveModel;
 
@@ -29,7 +29,7 @@ void func_80235470(s32 arg0, f32 radius, Owner47 *owner) {
     if (dist < rr + ext) {
         f32 rad = radius;
         s32 num = D_8006196C;
-        Hit47 *out = &D_8005EA80[num];
+        Hit47 *out = &gContactEntries[num];
         Node47 *node;
         Pln47 *planes;
         s32 n;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *memBlockAllocZeroed(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
 f32 randomOffset(f32);                             /* extern */
-extern void *D_8007BB24;
+extern void *gTrailSet;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x14, 0x18, 0x28, 0x2c], gap at: 0x1c. */
@@ -30,7 +30,7 @@ void func_8029D51C(void) {
     var_s0 = temp_v0 + 0x2E0;
     temp_fs0f = *(f32 *)0x215CCC;
     temp_fs0 = *(f32 *)0x215CD0;
-    D_8007BB24 = temp_v0;
+    gTrailSet = temp_v0;
     M2C_FIELD(temp_v0, s32 *, 0) = 0;
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
     __repair_rows: {

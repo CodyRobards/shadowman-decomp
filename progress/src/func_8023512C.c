@@ -43,7 +43,7 @@ typedef struct {
     CollisionData *coll;
 } Actor;
 
-extern CollEntry D_8005EA80[1000];
+extern CollEntry gContactEntries[1000];
 extern s32 D_8006196C;
 extern void *gActiveModel;
 
@@ -141,9 +141,9 @@ s16 *__repair_phase_src;
                         if (D_8006196C >= 1000) {
                             return;
                         }
-                        D_8005EA80[D_8006196C].obj = gActiveModel;
-                        D_8005EA80[D_8006196C].record = rec;
-                        D_8005EA80[D_8006196C].owner = b;
+                        gContactEntries[D_8006196C].obj = gActiveModel;
+                        gContactEntries[D_8006196C].record = rec;
+                        gContactEntries[D_8006196C].owner = b;
                         D_8006196C++;
                     } else {
                         dead_count_0++;

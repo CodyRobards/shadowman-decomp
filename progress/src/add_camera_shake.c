@@ -4,7 +4,7 @@ typedef struct { char pad0[8]; f32 unk8; char padC[0x4C]; } S44EB0;
 typedef struct { char pad0[0x24]; V3f unk24; char pad30[0x10]; } S75558;
 typedef struct { char pad0[0x24]; V3f unk24; } S75568;
 extern s32 D_80030E34;
-extern s32 D_80030E54;
+extern s32 gCameraEventFlags;
 extern S44EB0 gContacts[];
 extern f32 D_80045440;
 extern s32 D_800458F0;
@@ -37,7 +37,7 @@ void add_camera_shake(f32 argF, void *arg1, s32 arg2, s32 arg3) {
 
     pos = obj->unk24;
     if ((gAltViewActive != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && gFreezeUpdates == 0))
-        && (arg2 != 3 || !(D_80030E54 & 4)) && !(gCameraMotionMode & 4)) {
+        && (arg2 != 3 || !(gCameraEventFlags & 4)) && !(gCameraMotionMode & 4)) {
         if (D_8007DB7F == 0) {
             func_80268390((u32)({ u32 a; if (!(*(f32 *)0x20DF64 <= argF)) a = (s32)argF; else { a = (s32)(argF - *(f32 *)0x20DF64); a |= 0x80000000; } a; }));
         }

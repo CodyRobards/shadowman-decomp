@@ -43,7 +43,7 @@ extern u8 D_8007DB80;
 
 void set_actor_state(u8);
 void func_80274468(void);
-void func_80274574(s32);
+void start_actor_reaction(s32);
 void func_80274A3C(Entity *);
 void func_802753F0(void);
 s32 func_802BA1A0(s32);
@@ -67,7 +67,7 @@ void apply_actor_damage(void) {
         }
         if (gActor->reaction == 0) {
             if (gActor->linked == NULL || (gActor->linked->effect &= 2) != 0) {
-                func_80274574(-1);
+                start_actor_reaction(-1);
             }
         } else {
 fthr = 100 - gWeaponInfo[gActor->kind].resistance; damage = gActor->effect * fthr * 0.01f; damage *= 0.8f;

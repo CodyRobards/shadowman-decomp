@@ -1,6 +1,6 @@
 typedef struct { s16 unk0; s16 unk2; s16 unk4; } E45640;
 typedef struct { u8 pad[0x80]; s32 unk80; } S75568;
-extern s32 D_80030E54;
+extern s32 gCameraEventFlags;
 extern s32 D_8004563C;
 extern E45640 D_80045640[];
 extern u8 D_8004566C[];
@@ -25,7 +25,7 @@ void func_802BF468(u8 arg0) {
     if (flag_is_set(0x43)) {
         flags |= 8;
     }
-    if (arg0 || (flags != D_80030E54 && D_80045640[D_8004563C].unk4 == -1)) {
+    if (arg0 || (flags != gCameraEventFlags && D_80045640[D_8004563C].unk4 == -1)) {
         for (i = 0; i < 8; i++) {
             if (D_8004566C[(s16)i] == flags) {
                 break;
@@ -33,7 +33,7 @@ void func_802BF468(u8 arg0) {
         }
         gCamera.unk80 = func_8022C730(D_80044EA0[(s16)i], gCamera.unk80, 0);
     }
-    D_80030E54 = flags;
+    gCameraEventFlags = flags;
     func_802965A0();
     func_80295D78();
 }

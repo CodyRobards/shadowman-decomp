@@ -16,7 +16,7 @@ typedef struct {
     u8 pad5C[0x17];
     s8 index;
 } TrailObj;
-extern TrailSet *D_8007BB24;
+extern TrailSet *gTrailSet;
 extern s32 *loadedObject;
 extern s32 D_80036B9C;
 void *alloc_vertices(s32);
@@ -47,10 +47,10 @@ void func_8029DB24(TrailObj *obj)
     f32 alpha, size, step, w;
     f32 ax, ay, az, bx, by, bz;
 
-    if (D_8007BB24 == NULL) {
+    if (gTrailSet == NULL) {
         return;
     }
-    trail = &D_8007BB24->trails[obj->index];
+    trail = &gTrailSet->trails[obj->index];
     if (obj->count++ >= 30.0f) {
         obj->count = 30.0f;
     }
@@ -78,7 +78,7 @@ void func_8029DB24(TrailObj *obj)
             return;
         }
         w = size;
-        cur = D_8007BB24->cur;
+        cur = gTrailSet->cur;
         j = 0;
         count = 0;
         bx = arm->trail[cur].x;

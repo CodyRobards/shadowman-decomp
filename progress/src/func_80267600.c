@@ -11,7 +11,7 @@ typedef struct {
     Vec3f pos;
 } WaterObject;
 
-extern s32 D_80030E54, D_80030ED8, D_80044FB8;
+extern s32 gCameraEventFlags, D_80030ED8, D_80044FB8;
 extern f32 D_8005E6E8;
 extern s32 D_8005E9D8, D_8005E9F4, D_80072BD0, D_80072C18;
 extern f32 D_800754F0, D_80075590;
@@ -87,7 +87,7 @@ void func_80267600(void) {
         D_800755F8 = 0;
     }
     if (D_8005E9D8 != 0) {
-        if (!(D_80030E54 & 4)) {
+        if (!(gCameraEventFlags & 4)) {
             if (!(gCameraMotionMode & 4)) {
                 add_camera_shake((*(const f32 *)0x20DF48), &gCameraPos, 9, 0);
                 playSound(0xC2, (s32)&gCameraPos, 0);

@@ -16,7 +16,7 @@ s32 set_state_if_anim_done(u8);                              /* extern */
 M2C_UNK func_802744E8();                            /* extern */
 extern void *gActor;
 
-void func_80274574(s32 arg0) {
+void start_actor_reaction(s32 arg0) {
     if ((arg0 == -1) || ((set_state_if_anim_done(M2C_FIELD(gActor, u8 *, 0x3B)) & 0xFF) == 1)) {
         func_802744E8();
     }

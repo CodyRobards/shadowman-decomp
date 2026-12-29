@@ -1,9 +1,9 @@
-extern int D_80030E54;
+extern int gCameraEventFlags;
 extern char D_80044FB8[];
 
 int contacts_clear(void) {
     int i;
-    if (D_80030E54 & 1) return 1;
+    if (gCameraEventFlags & 1) return 1;
     for (i = 0; i < 5; i++) {
         char *e = D_80044FB8 + i * 12;
         if (*(int *)(e + 0x1C) == -1) break;

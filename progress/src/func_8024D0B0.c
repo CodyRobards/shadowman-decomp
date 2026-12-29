@@ -53,7 +53,7 @@ typedef struct
 extern Cam gCamera;
 extern s32 gCameraMotion;
 extern Game gContacts;
-extern Entry D_8005EA80[];
+extern Entry gContactEntries[];
 extern s32 gActiveModel;
 extern V3 gCameraOffset;
 f32 sqrtf(f32, f32);
@@ -86,8 +86,8 @@ void func_8024D0B0(Obj *arg0)
     dz = a->pos.z - gCamera.pos.z;
     if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (gContacts.unk160 != 0)) && (gContacts.unk176 != 0))
     {
-      gActiveModel = D_8005EA80[gContacts.unk178].a;
-      if (D_8005EA80[gContacts.unk178].actor == a)
+      gActiveModel = gContactEntries[gContacts.unk178].a;
+      if (gContactEntries[gContacts.unk178].actor == a)
       {
         delta.x = a->pos.x - gCamera.pos.x;
         delta.z = a->pos.z - gCamera.pos.z;

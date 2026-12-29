@@ -18,7 +18,7 @@ s32 func_802C3E08(void);
 f32 func_802C880C(void *);
 extern V3_C3E58 D_218414;
 extern s32 gInputHeld;
-extern s32 D_80030E54;
+extern s32 gCameraEventFlags;
 extern u8 *gContactGroupState;
 typedef struct { u8 pad[0x90]; u8 *unk_90; } G_C3E58;
 extern G_C3E58 gSweepState;
@@ -51,7 +51,7 @@ void func_802C3E58(void) {
     f32 h;
     f32 d;
 
-    if ((D_80030E54 & 8) && (gInputHeld & 1) &&
+    if ((gCameraEventFlags & 8) && (gInputHeld & 1) &&
         ((*(s16 *)(gContactGroupState + 0x176) != 0 && *(s32 *)(gContactGroupState + 0x160) != 0) ||
          (*(s16 *)(gContactGroupState + 0x1CE) != 0 && *(s32 *)(gContactGroupState + 0x1B8) != 0))) {
         __repair_rows: { V3_C3E58 *pdir = &dir;

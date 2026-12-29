@@ -37,7 +37,7 @@ extern s32 D_80061978;
 extern s32 D_8006196C;
 extern Pos_80234CE8 D_8005EA70;
 extern Vec_80234CE8 gLevelOrigin;
-extern Row_80234CE8 D_8005EA80[];
+extern Row_80234CE8 gContactEntries[];
 void func_80234DC8(s32);
 
 s32 func_80234CE8(Vec_80234CE8 *arg0, s32 arg1) {
@@ -53,7 +53,7 @@ s32 func_80234CE8(Vec_80234CE8 *arg0, s32 arg1) {
         D_8005EA70.y -= gLevelOrigin.y;
         D_8005EA70.z -= gLevelOrigin.z;
         func_80234DC8(0);
-        D_8005EA80[D_8006196C].unk_00 = -1;
+        gContactEntries[D_8006196C].unk_00 = -1;
     }
     return D_8006196C;
 }

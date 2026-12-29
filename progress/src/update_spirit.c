@@ -61,8 +61,8 @@ typedef struct {
 
 extern SpiritPlayer gCamera;
 extern SpiritTime gEffectState;
-extern SpiritColor D_8007BB00[4];
-extern SpiritMeshes *D_8007BB24;
+extern SpiritColor gEffectColors[4];
+extern SpiritMeshes *gTrailSet;
 extern u16 gCameraMotionMode[];
 extern u8 *loadedObject;
 extern s32 D_8002C704;
@@ -78,7 +78,7 @@ s32 func_80296A04(s32);
 void func_8029DB24(void *);
 void func_802A6548(void *, s32);
 
-void func_8029E020(SpiritObject *obj) {
+void update_spirit(SpiritObject *obj) {
     SpiritVec delta;
     SpiritDraw draw;
     SpiritAttachment *attachment = obj->attachment;
@@ -102,7 +102,7 @@ void func_8029E020(SpiritObject *obj) {
             }
             obj->active = 1;
             obj->remaining = obj->duration = 200.0f;
-            D_8007BB24->copy = D_8007BB24->source;
+            gTrailSet->copy = gTrailSet->source;
         }
     } else {
         obj->pos.x -= delta.x * 0.25f;
@@ -131,10 +131,10 @@ void func_8029E020(SpiritObject *obj) {
     }
     loadedObject = acquireObject(0x16);
     if (loadedObject != NULL) {
-        D_8007BB00[0].a = D_8007BB00[1].a = D_8007BB00[2].a = D_8007BB00[3].a = (u32)(obj->remaining / obj->duration * 255.0f);
+        gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = (u32)(obj->remaining / obj->duration * 255.0f);
         if (loadedObject != NULL) {
             spawnSprite(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, 1.0f,
-                          D_8007BB00[0].r, D_8007BB00[0].g, D_8007BB00[0].b, D_8007BB00[0].a, loadedObject);
+                          gEffectColors[0].r, gEffectColors[0].g, gEffectColors[0].b, gEffectColors[0].a, loadedObject);
         }
     }
     draw.display = acquireObject(D_8002C704);

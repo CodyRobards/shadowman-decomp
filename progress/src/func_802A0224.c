@@ -19,7 +19,7 @@ extern s32 loadedObject;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern s32 D_8005276C;
-extern Color D_8007BB00[4];
+extern Color gEffectColors[4];
 extern f32 D_8007DB88[2];
 
 void func_802A0224(Overlay *o) {
@@ -44,7 +44,7 @@ void func_802A0224(Overlay *o) {
             alpha = 80;
         }
         radius = o->time / o->duration * 16.0f;
-        D_8007BB00[0].a = D_8007BB00[1].a = D_8007BB00[2].a = D_8007BB00[3].a = alpha;
+        gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = alpha;
         { f32 x; f64 y2;
         a = D_8005276C * 4;
         a *= 0.017453294f;
@@ -53,8 +53,8 @@ void func_802A0224(Overlay *o) {
         a = D_8005276C * 4;
         a *= 0.017453294f;
         y2 = y2 + cos(a) * radius;
-        func_8022EF10(x, y2, w, h, 0, 0x86, D_8007BB00); }
-        D_8007BB00[0].a = D_8007BB00[1].a = D_8007BB00[2].a = D_8007BB00[3].a = 20;
+        func_8022EF10(x, y2, w, h, 0, 0x86, gEffectColors); }
+        gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = 20;
         if (o->time < o->duration) {
             dx = randomScaled(20.0f);
             dy = randomScaled(20.0f);
@@ -69,6 +69,6 @@ void func_802A0224(Overlay *o) {
         a = D_8005276C * 4;
         a *= 0.017453294f;
         y2 = y2 - cos(a) * radius;
-        func_8022EF10(x, y2, w + dx, h + dy, 0, 6, D_8007BB00); }
+        func_8022EF10(x, y2, w + dx, h + dy, 0, 6, gEffectColors); }
     }
 }

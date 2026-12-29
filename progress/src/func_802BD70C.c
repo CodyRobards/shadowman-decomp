@@ -31,7 +31,7 @@ extern Sphere gContacts[];
 extern ColliderSet gCameraSweep;
 extern Vec3f gLevelOrigin;
 extern f32 D_8005EA50;
-extern Candidate D_8005EA80[];
+extern Candidate gContactEntries[];
 extern s32 D_8006196C;
 extern Model *gActiveModel;
 extern World gCameraMotion;
@@ -70,7 +70,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
         }
     }
     for (n = 0; n < D_8006196C; n++) {
-        obj = D_8005EA80[n].object;
+        obj = gContactEntries[n].object;
         for (i = 0; i < 15; i++) {
             if (flags[i] == 0) {
                 continue;
@@ -79,7 +79,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 if (flags[i] & 0x20) {
                     continue;
                 }
-                gActiveModel = D_8005EA80[n].model;
+                gActiveModel = gContactEntries[n].model;
                 local.x = pos[i].x - gLevelOrigin.x;
                 local.y = pos[i].y - gLevelOrigin.y;
                 local.z = pos[i].z - gLevelOrigin.z;
@@ -92,12 +92,12 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     continue;
                 }
                 gActiveModel = obj->model;
-                local.x = pos[i].x - D_8005EA80[n].object->pos.x;
-                local.y = pos[i].y - D_8005EA80[n].object->pos.y;
-                local.z = pos[i].z - D_8005EA80[n].object->pos.z;
+                local.x = pos[i].x - gContactEntries[n].object->pos.x;
+                local.y = pos[i].y - gContactEntries[n].object->pos.y;
+                local.z = pos[i].z - gContactEntries[n].object->pos.z;
                 transform_vec3(&local, &local, obj->rot);
             }
-            plane = &gActiveModel->planes[D_8005EA80[n].face->plane];
+            plane = &gActiveModel->planes[gContactEntries[n].face->plane];
             if (!(flags[i] & 1)) {
                 if (obj->actor != NULL) {
                     D_8005EA50 = -plane->y * obj->rot[4];
@@ -111,7 +111,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
             if ((gCameraMotion.surfaces[gCameraMotion.index].flags & 0x40) && i != 0 && i != 5) {
                 continue;
             }
-            if ((flags[i] & 0x10) && !(D_8005EA80[n].face->type & 0x22)) {
+            if ((flags[i] & 0x10) && !(gContactEntries[n].face->type & 0x22)) {
                 continue;
             }
             dist = local.x * plane->x + local.y * plane->y + local.z * plane->z + plane->d;
@@ -120,7 +120,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 hit.x = local.x + dist * plane->x;
                 hit.y = local.y + dist * plane->y;
                 hit.z = local.z + dist * plane->z;
-                if (func_802BA800(hit.x, hit.y, hit.z, D_8005EA80[n].face)) {
+                if (func_802BA800(hit.x, hit.y, hit.z, gContactEntries[n].face)) {
                     DOT(side, local, plane);
                     if (side[0] < 0.0f) {
                         if (obj->actor == NULL) {

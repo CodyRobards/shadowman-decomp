@@ -2,7 +2,7 @@ typedef struct { u8 pad0[4]; s16 unk4; } Weapon;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; s32 unk48; u8 pad4C[9]; s8 unk55; s8 unk56; u8 pad57[0xB5]; Weapon *unk10C; } Actor;
 extern Actor *gActor;
 s32 force_play_actor_anim(s32, s32);
-void func_80274574(s32);
+void start_actor_reaction(s32);
 void func_802744E8(void);
 void func_802745BC(void);
 s32 func_802BA118(s32, u32);
@@ -44,7 +44,7 @@ s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (arg1 != -1 && gActor->unk10C->unk4 != arg1) {
             force_play_actor_anim(arg1, arg3);
         } else {
-            func_80274574(arg1);
+            start_actor_reaction(arg1);
         }
         return 1;
     case 2:
@@ -52,7 +52,7 @@ s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (arg2 != -1 && gActor->unk10C->unk4 != arg2) {
             force_play_actor_anim(arg2, arg3);
         } else {
-            func_80274574(arg2);
+            start_actor_reaction(arg2);
         }
         switch (func_802BA118(gActor->unk40, gActor->unk56)) {
         case 5:

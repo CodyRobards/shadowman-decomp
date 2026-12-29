@@ -5,7 +5,7 @@ typedef struct { f32 a, b, c, d; } Plane4F44;
 typedef struct { u8 pad[0x14]; Face4F44 *faces; u8 pad18[4]; Plane4F44 *planes; } Model4F44;
 typedef struct { Model4F44 *model; void *obj; Face4F44 *face; } Hit4F44;
 extern void *gActiveObject;
-extern Hit4F44 D_8005EA80[];
+extern Hit4F44 gContactEntries[];
 extern s32 D_8006196C;
 extern Model4F44 *gActiveModel;
 //INL
@@ -25,7 +25,7 @@ void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
   {
     f32 rad = radius;
     s32 count = D_8006196C;
-    Hit4F44 *hit = &D_8005EA80[count];
+    Hit4F44 *hit = &gContactEntries[count];
     
     Face4F44 *face = gActiveModel->faces + first;
     Plane4F44 *planes = gActiveModel->planes;

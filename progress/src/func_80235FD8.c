@@ -8,7 +8,7 @@ s32 func_8023A048();
 s32 func_80241070(Poly5FD8 *, V5FD8 *, f32);
 extern f32 D_8005EA50;
 extern u16 D_8005EA5C;
-extern Ent5FD8 D_8005EA80[];
+extern Ent5FD8 gContactEntries[];
 extern s32 D_8006196C;
 extern f32 D_80061970;
 extern f32 D_80061974;
@@ -25,7 +25,7 @@ s32 func_80235FD8(V5FD8 *start, V5FD8 *end, f32 radius, u16 id) {
 
     found = 0; last = NULL;
     for (i = 0; i < D_8006196C; i++) {
-        poly = D_8005EA80[i].poly; obj = D_8005EA80[i].obj; gActiveModel = D_8005EA80[i].inst; plane = &gActiveModel->planes[poly->plane];
+        poly = gContactEntries[i].poly; obj = gContactEntries[i].obj; gActiveModel = gContactEntries[i].inst; plane = &gActiveModel->planes[poly->plane];
         if ((D_8005EA5C & 0x10) && !(poly->flags & 0x22)) continue;
         if ((D_8005EA5C & 0x20) && !(poly->flags & 0x10)) continue;
         if (gActiveModel->flags & 2) {

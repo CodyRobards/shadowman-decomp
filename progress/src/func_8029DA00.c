@@ -10,7 +10,7 @@ typedef struct {
   u8 pad8[0x2FC - 8];
   EntB_DA00 ent[10];
 } Head_DA00;
-extern Head_DA00 *D_8007BB24;
+extern Head_DA00 *gTrailSet;
 f32 randomOffset(f32);
 
 void func_8029DA00(s32 arg0, f32 arg1)
@@ -20,7 +20,7 @@ void func_8029DA00(s32 arg0, f32 arg1)
   s32 i;
   f32 range;
   f32 base;
-  h = D_8007BB24;
+  h = gTrailSet;
   if (arg1 != h->unk4)
   {
     range = arg1 * *(f32 *)0x215CF4;

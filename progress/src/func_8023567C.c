@@ -44,7 +44,7 @@ extern f32 D_8005EA40, D_8005EA44, D_8005EA48, D_8005EA4C, D_8005EA50;
 extern u16 D_8005EA5C;
 extern SweepTransform *D_8005EA60;
 extern f32 D_8005EA64, D_8005EA68, D_8005EA6C;
-extern SweepContact D_8005EA80[];
+extern SweepContact gContactEntries[];
 extern f32 D_80061960, D_80061964, D_80061968, D_80061970, D_80061974;
 extern s32 D_8006197C;
 extern s32 D_80061980;
@@ -125,7 +125,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                         s32 index = D_8006197C;
                         if (index != -1) {
                             probe->surface = ((u16 *)&D_8006197C)[1];
-                            probe->contacts[pass] = D_8005EA80[index];
+                            probe->contacts[pass] = gContactEntries[index];
                         } else {
                             probe->contacts[pass].mesh = 0;
                             probe->contacts[pass].transform = 0;
@@ -146,10 +146,10 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             break;
         }
         {
-            SweepMesh *mesh = D_8005EA80[D_8006197C].mesh;
+            SweepMesh *mesh = gContactEntries[D_8006197C].mesh;
             SweepHit *hit;
-            transform = D_8005EA80[D_8006197C].transform;
-            hit = D_8005EA80[D_8006197C].hit;
+            transform = gContactEntries[D_8006197C].transform;
+            hit = gContactEntries[D_8006197C].hit;
             gActiveModel = mesh;
             D_8005EA60 = transform;
             if (mesh->flags & 2) {

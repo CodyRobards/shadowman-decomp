@@ -6,7 +6,7 @@ extern u8 D_8007BD98;
 extern s32 gLevelId;
 extern s32 D_8004563C;
 extern s32 D_8002D250;
-extern s32 D_80030E54;
+extern s32 gCameraEventFlags;
 extern s32 D_8004AE38;
 extern s32 D_80075560[];
 extern S80075568 gCamera;
@@ -39,7 +39,7 @@ void func_8022F17C(u8 arg0)
             n = 0x84; idx = 0x17; n2 = 0x85;
           } else {
             n = 0x86; idx = 0x18; n2 = 0x87;
-            switch (D_80030E54) {
+            switch (gCameraEventFlags) {
             case 1: idx = 0x19; break;
             case 3: idx = 0x1A; break;
             case 7: idx = 0x1B; break;

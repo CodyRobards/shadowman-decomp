@@ -19,7 +19,7 @@ extern s32 D_8007BAE0;
 extern s32 D_8007BAE4;
 extern s32 D_8007BAF4;
 extern void *D_8007BAFC;
-extern Color80296A28 D_8007BB00[];
+extern Color80296A28 gEffectColors[];
 extern Node80296A28 *D_8007BB1C;
 extern s32 D_8007BB20;
 extern Node80296A28 *D_8007BB28;
@@ -66,10 +66,10 @@ void func_80296A28(void) {
     D_8007BAB0.g = 0;
     D_8007BAB0.b = 0;
     for (i = 0; i < 4; i++) {
-        D_8007BB00[i].a = 0xFF;
-        D_8007BB00[i].b = 0xFF;
-        D_8007BB00[i].r = 0xFF;
-        D_8007BB00[i].g = 0xFF;
+        gEffectColors[i].a = 0xFF;
+        gEffectColors[i].b = 0xFF;
+        gEffectColors[i].r = 0xFF;
+        gEffectColors[i].g = 0xFF;
     }
 }
 
