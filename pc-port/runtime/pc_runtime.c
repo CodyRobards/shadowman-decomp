@@ -974,6 +974,27 @@ void pc_frame_tick(void) {
                 btn = 0x1000;
                 if (f == 20) last_press = pc_frames;
             }
+        } else if (getenv("PC_PAD_ROAM")) {
+            unsigned long ph = (pc_frames / 180) % 12;
+            signed char sx = 0, sy = 100;
+            if (ph == 1) sx = 100;
+            else if (ph == 2) { sx = 100; sy = 0; }
+            else if (ph == 3) { sx = 100; sy = -100; }
+            else if (ph == 4) sy = -100;
+            else if (ph == 5) { sx = -100; sy = -100; }
+            else if (ph == 6) { sx = -100; sy = 0; }
+            else if (ph == 7) { sx = -100; sy = 100; }
+            else if (ph == 8) { sx = 0; sy = 0; }
+            else if (ph == 9) { sx = 70; sy = 70; }
+            else if (ph == 10) { sx = -70; sy = 70; }
+            if ((pc_frames % 53) >= 48) btn |= 0x8000;
+            if ((pc_frames % 97) >= 91) btn |= 0x2000;
+            if ((pc_frames % 149) >= 143) btn |= 0x0100;
+            if ((pc_frames % 211) >= 204) btn |= 0x4000;
+            *(volatile unsigned short *)(uintptr_t)(0x80058F08UL + 0x2C) = btn;
+            *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2E) = sx;
+            *(volatile signed char *)(uintptr_t)(0x80058F08UL + 0x2F) = sy;
+            return;
         } else if (getenv("PC_PAD_PLAY_CYCLE")) {
             unsigned long t = (pc_frames + 240) % 600;
             signed char sx = 0, sy = 0;

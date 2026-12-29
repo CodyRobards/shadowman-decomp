@@ -2198,6 +2198,22 @@ void func_80232E84(u8 *arg0, s32 arg1) {
                             '#define OBJ(x) ((O802C24F0 *)(unsigned long)(*(u32 *)(unsigned long)(x)))')
         text = text.replace('if (D_00209890[D_80074BB0].flag == 0) { extern O802C24F0 *D_002177F4; return D_002177F4->b * D_002177F4->a; }',
                             'if ((s16)((*(u8 *)((u8 *)D_00209890 + D_80074BB0 * 0x34 + 8) << 8) | *(u8 *)((u8 *)D_00209890 + D_80074BB0 * 0x34 + 9)) == 0) { extern u32 D_002177F4; return ((O802C24F0 *)(unsigned long)D_002177F4)->b * ((O802C24F0 *)(unsigned long)D_002177F4)->a; }')
+    if name == 'func_802D9924':
+        text = text.replace('    MenuItem *next;\n    MenuItem *previous;',
+                            '    u32 next;\n    u32 previous;')
+        text = text.replace('typedef struct { s32 pad[2]; MenuItem *selected; } MenuList;',
+                            'typedef struct { s32 pad[2]; u32 selected; } MenuList;')
+        text = text.replace('typedef struct { u8 pad00[0x28]; MenuList *menu; u8 pad2C[0xA]; u16 flags; } MenuOwner;',
+                            'typedef struct { u8 pad00[0x28]; u32 menu; u8 pad2C[0xA]; u16 flags; } MenuOwner;')
+        text = text.replace('owner->menu == NULL', 'owner->menu == 0')
+        text = text.replace('func_80229AAC(owner->menu)', 'func_80229AAC((MenuList *)(unsigned long)owner->menu)')
+        text = text.replace('func_80229AD8(owner->menu,', 'func_80229AD8((MenuList *)(unsigned long)owner->menu,')
+        text = text.replace('owner->menu->selected->next',
+                            '((MenuItem *)(unsigned long)((MenuList *)(unsigned long)owner->menu)->selected)->next')
+        text = text.replace('owner->menu->selected->previous',
+                            '((MenuItem *)(unsigned long)((MenuList *)(unsigned long)owner->menu)->selected)->previous')
+        text = text.replace('owner->menu->selected', '((MenuList *)(unsigned long)owner->menu)->selected')
+        text = text.replace('item = item->next;', 'item = (MenuItem *)(unsigned long)item->next;')
     if name == 'func_802C1DA0':
         text = text.replace('    Ent *ents;\n', '    u32 ents;\n')
         text = text.replace('D_80075518.ents[', '((Ent *)(unsigned long)D_80075518.ents)[')

@@ -100,6 +100,10 @@ objects live under `generated/` and are ignored by Git.
   `func_802234F4` is ported as an extra object for old-format mesh geometry,
   packed `D_209890` s16 fields are read big-endian, and the PI/DMA thread
   entry is present.
+- The save/restore menu path now uses N64 pointer layouts for `MenuItem`,
+  `MenuList`, and `MenuOwner` (`func_802D9924`), fixing deep
+  Save/Restore-screen traversal crashes; the option/controller-config pages and
+  submenus were exercised with longer left/right/up/down sequences.
 - 32-bit pointer layouts and ABI fixes are handled for many generated patterns:
   N64 pointer-slot loads/stores, pointer casts, pointer globals, `M2C_FIELD`
   pointer-to-pointer accesses, Pfs/controller-pak `queue` fields, sprite-list
@@ -143,6 +147,8 @@ gameplay is ready and keeps the pause menu open. `PC_PAD_MENU_NAV=1` with
 (`down/up/left/right/cr/cl/a/b/z/start/l/r` tokens).
 `PC_PAD_PLAY_CYCLE=1` drives a repeating synthetic gameplay input cycle (stick
 movement, running, A/B/Z/L/R/C-button actions) for crash and animation testing.
+`PC_PAD_ROAM=1` walks a longer multiphase route with jumps/actions for level
+and animation stress testing.
 
 ## What is still missing
 
