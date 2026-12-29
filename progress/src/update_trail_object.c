@@ -62,13 +62,11 @@ void quat_limit_w(TrailQuat *, f32);
 void quat_rotate_vec(void *, void *, void *);
 void update_effect(TrailObject *);
 /**
- * Updates one trail effect object for a frame: it pushes the object's position onto the front of each
- * of its five 10-point trail strips (shuffling the older points back with random jitter), then
- * advances the object. When flag 4 is clear it runs contact processing through update_effect and
- * applies gravity if the effect entry asks for it; with the flag set it moves toward its target,
- * turning its velocity onto the target direction with a rotation clamped by quat_limit_w and
- * multiplying it by 12 (mode 0), or in mode 1 first copying the tracked target from its history and
- * boosting by 15 when still mo
+ * Updates one trail effect object for a frame: it pushes the position onto the front of each of its
+ * five 10-point trail strips (jittering the older points), then advances the object - contact
+ * processing and gravity when flag 4 is clear, otherwise homing toward its target with a clamped turn
+ * and a speed boost. It then counts lifetime down to zero and fires the definition's onExpire callback
+ * when the object dies.
  */
 void update_trail_object(TrailObject *object)
 {
