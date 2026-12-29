@@ -66,12 +66,11 @@ typedef struct {
 } Rec_func_802A9950_temp_s4;
 
 /**
- * Per-frame update of a trail/ribbon effect. It runs the shared effect update, applies gravity to the
- * velocity when the class state asks for it, steers the velocity toward the anchor's last motion and
- * damps it, then rebuilds an orientation basis from the velocity and projects the two fixed edge
- * offsets into it to place the ribbon's newest points. The five-point history of each edge is shifted
- * along, the points age, three ramp values advance, and the effect's speed decays; once it reaches
- * zero the effect retires and its trail buffer is freed.
+ * Per-frame update of a trail/ribbon effect: runs the shared effect update, applies gravity and damps
+ * the velocity, rebuilds an orientation basis from it and projects the two fixed edge offsets into
+ * that basis to place the ribbon's newest points, shifts each edge's five-point history and ages them,
+ * advances three ramp values, and decays the effect's speed - retiring the effect and freeing its
+ * trail buffer once the speed reaches zero.
  */
 void update_trail_effect(Rec_func_802A9950_arg0 *arg0)
 {
