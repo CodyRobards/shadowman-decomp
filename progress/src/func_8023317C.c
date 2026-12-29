@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8023648C(s32);
+s16 stream_read_s16(s32);
 extern s32 D_8005E9FC;
 typedef struct { f32 x[3]; f32 y; } Row;
 
@@ -24,10 +24,10 @@ void func_8023317C(Row *arg0, s32 arg1) {
     do {
         n -= 1;
         __base_D_8005E9FC = &D_8005E9FC;
-        p->x[0] = (f32)func_8023648C(*__base_D_8005E9FC) * scale;
-        p->x[1] = (f32)func_8023648C(*__base_D_8005E9FC) * scale;
-        p->x[2] = (f32)func_8023648C(*__base_D_8005E9FC) * scale;
-        p->y = (f32)func_8023648C(*__base_D_8005E9FC);
+        p->x[0] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;
+        p->x[1] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;
+        p->x[2] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;
+        p->y = (f32)stream_read_s16(*__base_D_8005E9FC);
         do { p++; } while (0);
     } while (n != 0);
 }

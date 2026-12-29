@@ -76,9 +76,9 @@ PackageA208 *memBlockAllocZeroed(s32, s32, s32);
 void func_80104DE0(s32);
 s32 func_80104EA4(s32);
 void read_stream_bytes(void *, s32, s32, s32);
-s32 func_8023646C(s32);
-s32 func_8023648C(s32);
-void func_802364D0(s32);
+s32 stream_read_u8(s32);
+s32 stream_read_s16(s32);
+void stream_read_u32(s32);
 
 void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     PatchA208 patch;
@@ -99,15 +99,15 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     TextureA208 *tex;
     PackageA208 *pkg;
 
-    func_802364D0(handle);
-    size1 = (u16)func_8023648C(handle);
+    stream_read_u32(handle);
+    size1 = (u16)stream_read_s16(handle);
     total = size1 + 0x58;
-    size2 = (u16)func_8023648C(handle);
+    size2 = (u16)stream_read_s16(handle);
     total += size2;
-    size3 = (u16)func_8023648C(handle);
+    size3 = (u16)stream_read_s16(handle);
     total += size3;
     total = (total + 0xF) & ~0xF;
-    size4 = (u16)func_8023648C(handle);
+    size4 = (u16)stream_read_s16(handle);
     mask = ~7;
     pkg = memBlockAllocZeroed(total + size4, 3, 0);
     texels = (u8 *)(((u32)pkg + 0x5B) & mask);
@@ -124,16 +124,16 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
         pkg->unk48 = ptr;
         ptr += size3;
     }
-    pkg->unkC = func_8023648C(handle);
-    pkg->unkE = func_8023648C(handle);
-    pkg->unk10 = func_8023648C(handle);
-    pkg->unk12 = func_8023648C(handle);
+    pkg->unkC = stream_read_s16(handle);
+    pkg->unkE = stream_read_s16(handle);
+    pkg->unk10 = stream_read_s16(handle);
+    pkg->unk12 = stream_read_s16(handle);
     ptr = (u8 *)(((u32)ptr + 0xF) & ~0xF);
     pkg->unk4C = ptr;
     pkg->unk3C.half = 0xF;
-    x = func_8023646C(handle);
+    x = stream_read_u8(handle);
     pkg->unk3C.word = (((pkg->unk3C.word & ~0x80) | (x & 0x80)) & ~0x7F) | (x & 0x7F);
-    count = (u8)func_8023646C(handle);
+    count = (u8)stream_read_u8(handle);
     base = func_80104EA4(handle);
     read_stream_bytes(texels, size1 + size2 + size3, 1, handle);
     read_stream_bytes(pkg->unk4C, size4, 1, handle);

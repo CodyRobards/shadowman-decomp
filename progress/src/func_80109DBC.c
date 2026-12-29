@@ -4,9 +4,9 @@ s32 func_80104E4C();
 void func_80109870();
 void play_sound_at();
 u32 randomNext(void);
-s32 func_8023646C();
-s16 func_8023648C();
-s32 func_802364D0();
+s32 stream_read_u8();
+s16 stream_read_s16();
+s32 stream_read_u32();
 extern u32 D_8005EA0C;
 extern s32 D_8004DF44;
 extern s32 D_8005E9FC;
@@ -23,30 +23,30 @@ void func_80109DBC(void) {
 
     if (D_8004DF44 != -1) {
         func_80104E4C(D_8005E9FC, D_8004DF44, 0);
-        n = func_802364D0(D_8005E9FC);
-        func_802364D0(D_8005E9FC);
+        n = stream_read_u32(D_8005E9FC);
+        stream_read_u32(D_8005E9FC);
         g = &D_8005EA0C;
         saved = ((u8 *)g)[3];
         p = memBlockAllocZeroed(n * 12, 2, 0);
         while (--n != -1) {
-            D_8005EA0C = func_8023646C(D_8005E9FC);
-            p->x = func_802364D0(D_8005E9FC);
-            p->y = func_802364D0(D_8005E9FC);
-            p->z = func_802364D0(D_8005E9FC);
-            switch (func_8023646C(D_8005E9FC)) {
+            D_8005EA0C = stream_read_u8(D_8005E9FC);
+            p->x = stream_read_u32(D_8005E9FC);
+            p->y = stream_read_u32(D_8005E9FC);
+            p->z = stream_read_u32(D_8005E9FC);
+            switch (stream_read_u8(D_8005E9FC)) {
             case 0:
-                play_sound_at(p, 0x7F, func_8023648C(D_8005E9FC));
+                play_sound_at(p, 0x7F, stream_read_s16(D_8005E9FC));
                 break;
             case 1:
-                count = func_8023646C(D_8005E9FC);
-                a = func_8023648C(D_8005E9FC);
-                b = func_8023646C(D_8005E9FC);
+                count = stream_read_u8(D_8005E9FC);
+                a = stream_read_s16(D_8005E9FC);
+                b = stream_read_u8(D_8005E9FC);
                 r = (s32)randomNext() % count;
                 while (--count != 0xFF) {
                     if (count == r) {
-                        func_80109870(p, func_8023648C(D_8005E9FC), a, b);
+                        func_80109870(p, stream_read_s16(D_8005E9FC), a, b);
                     } else {
-                        func_8023648C(D_8005E9FC);
+                        stream_read_s16(D_8005E9FC);
                     }
                 }
                 break;

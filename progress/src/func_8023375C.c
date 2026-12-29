@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 void *func_80233CD8(s32, s32);                      /* extern */
-s32 func_80233D40(s32);                             /* extern */
-s16 func_8023648C(s32);                             /* extern */
+s32 stream_read_color24(s32);                             /* extern */
+s16 stream_read_s16(s32);                             /* extern */
 extern M2C_UNK D_8002C0F0;
 extern f32 D_8002D2C0;
 extern f32 D_8002D2C4;
@@ -51,25 +51,25 @@ void func_8023375C(s32 arg0) {
     void *temp_s1;
 
     temp_s1 = M2C_FIELD(func_80233CD8(gObjectList, arg0), M2C_UNK **, 0x6C);
-    D_8002D2C0 = (f32) func_8023648C(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E4);
-    D_8002D2C4 = (f32) func_8023648C(D_8005E9FC) * temp_fs0;
-    gLightDirX = -((f32) func_8023648C(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E8));
-    gLightDirY = -((f32) func_8023648C(D_8005E9FC) * temp_fs0);
-    gLightDirZ = -((f32) func_8023648C(D_8005E9FC) * temp_fs0);
-    gDirectionalLightColor = func_80233D40(D_8005E9FC);
-    gAmbientColor = func_80233D40(D_8005E9FC);
-    D_8005EA10 = func_80233D40(D_8005E9FC);
-    M2C_FIELD(&D_8002C0F0, f32 *, 4) = (f32) func_8023648C(D_8005E9FC);
-    D_8006A9A0 = (s32) func_8023648C(D_8005E9FC);
-    D_8002D470 = func_80233D40(D_8005E9FC);
-    D_8002D460 = (f32) func_8023648C(D_8005E9FC);
-    D_8002D464 = (f32) func_8023648C(D_8005E9FC);
-    D_8002D474 = func_80233D40(D_8005E9FC);
-    D_8002D468 = (f32) func_8023648C(D_8005E9FC);
-    D_8002D46C = (f32) func_8023648C(D_8005E9FC);
-    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m24) = (f32) func_8023648C(D_8005E9FC);
-    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m28) = (f32) func_8023648C(D_8005E9FC);
-    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m2C) = (f32) func_8023648C(D_8005E9FC);
-    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m30) = (f32) func_8023648C(D_8005E9FC);
+    D_8002D2C0 = (f32) stream_read_s16(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E4);
+    D_8002D2C4 = (f32) stream_read_s16(D_8005E9FC) * temp_fs0;
+    gLightDirX = -((f32) stream_read_s16(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E8));
+    gLightDirY = -((f32) stream_read_s16(D_8005E9FC) * temp_fs0);
+    gLightDirZ = -((f32) stream_read_s16(D_8005E9FC) * temp_fs0);
+    gDirectionalLightColor = stream_read_color24(D_8005E9FC);
+    gAmbientColor = stream_read_color24(D_8005E9FC);
+    D_8005EA10 = stream_read_color24(D_8005E9FC);
+    M2C_FIELD(&D_8002C0F0, f32 *, 4) = (f32) stream_read_s16(D_8005E9FC);
+    D_8006A9A0 = (s32) stream_read_s16(D_8005E9FC);
+    D_8002D470 = stream_read_color24(D_8005E9FC);
+    D_8002D460 = (f32) stream_read_s16(D_8005E9FC);
+    D_8002D464 = (f32) stream_read_s16(D_8005E9FC);
+    D_8002D474 = stream_read_color24(D_8005E9FC);
+    D_8002D468 = (f32) stream_read_s16(D_8005E9FC);
+    D_8002D46C = (f32) stream_read_s16(D_8005E9FC);
+    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m24) = (f32) stream_read_s16(D_8005E9FC);
+    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m28) = (f32) stream_read_s16(D_8005E9FC);
+    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m2C) = (f32) stream_read_s16(D_8005E9FC);
+    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m30) = (f32) stream_read_s16(D_8005E9FC);
 }
 

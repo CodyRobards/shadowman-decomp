@@ -23,9 +23,9 @@ extern void func_8023301C(void *, u16);
 extern void func_80233094(void *, u16);
 extern void func_802330F0(void *, u16);
 extern void func_8023317C(void *, u16);
-extern s32 func_8023646C(s32);
-extern s32 func_8023648C(s32);
-extern s32 func_802364D0(s32);
+extern s32 stream_read_u8(s32);
+extern s32 stream_read_s16(s32);
+extern s32 stream_read_u32(s32);
 extern void *memcpy(void *, const void *, u32);
 extern const s32 D_8002D400;
 extern const s32 D_8002D404;
@@ -73,7 +73,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
   }
   func_80104458(archive, modelId);
   stream = func_80104C50(archive, modelId);
-  magic = func_802364D0(stream);
+  magic = stream_read_u32(stream);
   if (magic != 0x454D7063)
   {
     if (magic == 0x454D7368)
@@ -98,13 +98,13 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     s32 o28;
     s32 o1C;
     s32 savedStream;
-    func_802364D0(stream);
-    n0 = (s16) func_8023648C(stream);
-    cnt = (s16) func_8023648C(stream);
-    n2 = (s16) func_8023648C(stream);
-    n3 = (s16) func_8023648C(stream);
-    n4 = (s16) func_8023648C(stream);
-    n5 = (s16) func_8023648C(stream);
+    stream_read_u32(stream);
+    n0 = (s16) stream_read_s16(stream);
+    cnt = (s16) stream_read_s16(stream);
+    n2 = (s16) stream_read_s16(stream);
+    n3 = (s16) stream_read_s16(stream);
+    n4 = (s16) stream_read_s16(stream);
+    n5 = (s16) stream_read_s16(stream);
     if ((D_800619D0 < cnt) && (D_8007DB7D == 0))
     {
       D_800619D0 = cnt;
@@ -161,12 +161,12 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     I32(model, 0x2C) = 0;
     D_8002D400++;
     D_8002D404 += size;
-    S16(model, 0x46) = func_8023648C(stream);
-    S16(model, 0x48) = func_8023648C(stream);
-    S16(model, 0x4A) = func_8023648C(stream);
-    S16(model, 0x40) = func_8023648C(stream);
-    S16(model, 0x42) = func_8023648C(stream);
-    S16(model, 0x44) = func_8023648C(stream);
+    S16(model, 0x46) = stream_read_s16(stream);
+    S16(model, 0x48) = stream_read_s16(stream);
+    S16(model, 0x4A) = stream_read_s16(stream);
+    S16(model, 0x40) = stream_read_s16(stream);
+    S16(model, 0x42) = stream_read_s16(stream);
+    S16(model, 0x44) = stream_read_s16(stream);
     if (U16(model, 0x44) != 0)
     {
       U16(model, 0x44) += 2;
@@ -191,10 +191,10 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     func_802330F0(PTR(model, 0x28), U16(model, 0x3A));
     func_80233094(PTR(model, 0x24), U16(model, 0x38));
     func_80232DD0(PTR(model, 0x18), U16(model, 0x32));
-    if ((func_80104EB0(stream) == 0) && (func_802364D0(stream) == 0x41544558))
+    if ((func_80104EB0(stream) == 0) && (stream_read_u32(stream) == 0x41544558))
     {
-      S16(model, 0x50) = func_8023648C(stream);
-      S16(model, 0x52) = func_8023648C(stream);
+      S16(model, 0x50) = stream_read_s16(stream);
+      S16(model, 0x52) = stream_read_s16(stream);
     }
     D_8005E9FC = savedStream;
     func_80104DE0(stream);
@@ -209,15 +209,15 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     s32 n1;
     s32 n2;
     s32 n3;
-    func_802364D0(stream);
-    format = func_8023648C(stream);
+    stream_read_u32(stream);
+    format = stream_read_s16(stream);
     size = ((u16) format) + 0x58;
-    n1 = func_8023648C(stream);
+    n1 = stream_read_s16(stream);
     size += (u16) n1;
-    n2 = func_8023648C(stream);
+    n2 = stream_read_s16(stream);
     size += (u16) n2;
     size = ALIGNED(size, 16);
-    n3 = func_8023648C(stream);
+    n3 = stream_read_s16(stream);
     size += (u16) n3;
     switch (flags & 7)
     {
@@ -264,16 +264,16 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       PTR(model, 0x48) = aux;
       aux += n2u;
     }
-    S16(model, 0xC) = func_8023648C(stream);
-    S16(model, 0xE) = func_8023648C(stream);
-    S16(model, 0x10) = func_8023648C(stream);
-    S16(model, 0x12) = func_8023648C(stream);
+    S16(model, 0xC) = stream_read_s16(stream);
+    S16(model, 0xE) = stream_read_s16(stream);
+    S16(model, 0x10) = stream_read_s16(stream);
+    S16(model, 0x12) = stream_read_s16(stream);
     aux = (u8 *) ALIGNED((u32) aux, 16);
     PTR(model, 0x4C) = aux;
     S16(model, 0x3C) = 15;
-    packed = func_8023646C(stream);
+    packed = stream_read_u8(stream);
     I32(model, 0x3C) = (((I32(model, 0x3C) & (~0x80)) | (packed & 0x80)) & (~0x7F)) | (packed & 0x7F);
-    func_8023646C(stream);
+    stream_read_u8(stream);
     read_stream_bytes(start, (format + n1) + n2u, 1, stream);
     read_stream_bytes(PTR(model, 0x4C), (u16) n3, 1, stream);
     func_80104DE0(stream);
@@ -297,10 +297,10 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     }
     func_80104458(archive, auxId);
     stream = func_801052C0(archive, auxId, 0x4E534B32);
-    n0 = func_8023648C(stream);
-    n1 = func_8023648C(stream);
-    n2 = func_8023648C(stream);
-    cnt = (s16) func_8023648C(stream);
+    n0 = stream_read_s16(stream);
+    n1 = stream_read_s16(stream);
+    n2 = stream_read_s16(stream);
+    cnt = (s16) stream_read_s16(stream);
     skinSize = 0x1C;
     skinSize += ((u16) n0) * 4;
     skinSize += ((u16) n0) * 12;
@@ -348,10 +348,10 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     {
       do
       {
-        records->unk00 = func_802364D0(stream);
-        records->unk04 = func_8023648C(stream);
-        records->unk06 = func_8023648C(stream);
-        records->unk08 = func_8023648C(stream);
+        records->unk00 = stream_read_u32(stream);
+        records->unk04 = stream_read_s16(stream);
+        records->unk06 = stream_read_s16(stream);
+        records->unk08 = stream_read_s16(stream);
         read_stream_bytes(records->payload, 4, 12, stream);
         i++, records++;
       } while (i < U16(skin, 2));

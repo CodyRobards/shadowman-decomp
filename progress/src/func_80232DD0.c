@@ -1,4 +1,4 @@
-s32 func_8023648C(s32);
+s32 stream_read_s16(s32);
 extern s32 D_8005E9FC;
 
 typedef struct {
@@ -13,9 +13,9 @@ void func_80232DD0(Vec80232DD0 *v, s32 count) {
     x = y = z = 0;
     do {
         count--;
-        v->x = x + func_8023648C(D_8005E9FC);
-        v->y = y + func_8023648C(D_8005E9FC);
-        v->z = z + func_8023648C(D_8005E9FC);
+        v->x = x + stream_read_s16(D_8005E9FC);
+        v->y = y + stream_read_s16(D_8005E9FC);
+        v->z = z + stream_read_s16(D_8005E9FC);
         x = v->x;
         y = v->y;
         z = v->z;

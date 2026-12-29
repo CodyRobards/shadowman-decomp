@@ -43,7 +43,7 @@ s32 func_8023301C();
 s32 func_80233094();
 s32 func_802330F0();
 s32 func_8023317C();
-s32 func_8023648C();
+s32 stream_read_s16();
 s32 func_802D1180();
 s32 func_802D175C();
 extern s32 *D_8005E9FC;
@@ -60,7 +60,7 @@ void func_802D0614(s32 arg0, s32 arg1, Obj802D0614 *arg2, Arg802D0614 *arg3)
         func_802D1180(arg3->unk10, arg3->unk1C, D_8007BF20[arg1], D_8007BF30[arg1]);
     }
     func_80104E4C(D_8005E9FC, gModelEntries[arg0].unk4, 0);
-    func_8023648C(D_8005E9FC);
+    stream_read_s16(D_8005E9FC);
     func_8023317C(arg2->unk1C, arg2->unk34);
     func_80104E4C(D_8005E9FC, gModelEntries[arg0].unk0, 0);
     if (gModelEntries[arg0].unk1D == 1) {

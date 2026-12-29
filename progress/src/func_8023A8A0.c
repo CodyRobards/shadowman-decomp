@@ -59,9 +59,9 @@ void func_8023301C();
 void func_80233094();
 void func_802330F0();
 void func_8023317C();
-s8 func_8023646C();
-s16 func_8023648C();
-s32 func_802364D0();
+s8 stream_read_u8();
+s16 stream_read_s16();
+s32 stream_read_u32();
 void func_8023A208();
 extern s32 D_8002D400;
 extern s32 D_8002D404;
@@ -104,7 +104,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     }
     func_80104458(arg0->m10, arg0->m14);
     r = func_80104C50(arg0->m10, arg0->m14);
-    tag = func_802364D0(r);
+    tag = stream_read_u32(r);
     if (tag == 0x454D7063) {
         func_8023A208(arg0, r);
         return;
@@ -119,18 +119,18 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     }
     switch (flag) {
     case 0:
-        func_802364D0(r);
+        stream_read_u32(r);
         break;
     case 1:
-        func_802364D0(r);
+        stream_read_u32(r);
         break;
     }
-    a = func_8023648C(r);
-    b = func_8023648C(r);
-    c = func_8023648C(r);
-    d = func_8023648C(r);
-    e = func_8023648C(r);
-    f = func_8023648C(r);
+    a = stream_read_s16(r);
+    b = stream_read_s16(r);
+    c = stream_read_s16(r);
+    d = stream_read_s16(r);
+    e = stream_read_s16(r);
+    f = stream_read_s16(r);
     if (D_800619D0 < b && D_8007DB7D == 0) {
         D_800619D0 = b;
     }
@@ -171,12 +171,12 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     obj->m3C = 15;
     D_8002D400++;
     D_8002D404 += total;
-    obj->m46 = func_8023648C(r);
-    obj->m48 = func_8023648C(r);
-    obj->m4A = func_8023648C(r);
-    obj->m40 = func_8023648C(r);
-    obj->m42 = func_8023648C(r);
-    obj->m44 = func_8023648C(r);
+    obj->m46 = stream_read_s16(r);
+    obj->m48 = stream_read_s16(r);
+    obj->m4A = stream_read_s16(r);
+    obj->m40 = stream_read_s16(r);
+    obj->m42 = stream_read_s16(r);
+    obj->m44 = stream_read_s16(r);
     if (obj->m44 != 0) {
         obj->m44 += 2;
     }
@@ -197,25 +197,25 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         obj->parts = NULL;
         func_80232DD0(obj->m18, obj->m32);
     } else {
-        func_802364D0(r);
+        stream_read_u32(r);
         if (arg1) {
-            cnt = func_8023648C(r);
+            cnt = stream_read_s16(r);
             obj->parts = func_80103878(cnt * 12, 2, 0);
             obj->parts->count = cnt;
-            obj->parts->n1 = func_8023648C(r);
+            obj->parts->n1 = stream_read_s16(r);
             obj->parts->p4 = func_80103878(obj->parts->n1, 2, 0);
             ptr = func_80103878((6 * obj->m32) * obj->parts->count, 2, 0);
         } else {
-            cnt = func_8023648C(r);
+            cnt = stream_read_s16(r);
             obj->parts = memBlockAllocZeroed(cnt * 12, 2, 0);
             obj->parts->count = cnt;
-            obj->parts->n1 = func_8023648C(r);
+            obj->parts->n1 = stream_read_s16(r);
             obj->parts->p4 = memBlockAllocZeroed(obj->parts->n1, 2, 0);
             ptr = memBlockAllocZeroed((6 * obj->m32) * obj->parts->count, 2, 0);
         }
         read_stream_bytes(obj->parts->p4, 1, obj->parts->n1, r);
         for (i = 0; i < obj->parts->count; i++) {
-            obj->parts[i].flags = func_8023646C(r);
+            obj->parts[i].flags = stream_read_u8(r);
         }
         for (i = 0; i < obj->parts->count; i++) {
             obj->parts[i].count = obj->parts->count;
@@ -227,9 +227,9 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         }
         obj->m18 = obj->parts->p8;
     }
-    if (func_80104EB0(r) == 0 && func_802364D0(r) == 0x41544558) {
-        obj->m50 = func_8023648C(r);
-        obj->m52 = func_8023648C(r);
+    if (func_80104EB0(r) == 0 && stream_read_u32(r) == 0x41544558) {
+        obj->m50 = stream_read_s16(r);
+        obj->m52 = stream_read_s16(r);
     }
     D_8005E9FC = saved;
     func_80104DE0(r);

@@ -4,8 +4,8 @@ void memBlockFree(void *);
 void *func_80104C50(s32, s16);
 void func_80104DE0(void *);
 void read_stream_bytes(void *, s32, s32, void *);
-u16 func_8023648C(void *);
-s32 func_802364D0(void *);
+u16 stream_read_s16(void *);
+s32 stream_read_u32(void *);
 extern u16 D_8002D440;
 
 typedef struct { s16 x, y, z; } Tri_8023CA64;
@@ -50,11 +50,11 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
         model = memBlockAllocZeroed(sizeof(Model_8023CA64), 2, 0);
     }
     file = func_80104C50(owner->unk10, owner->unk14);
-    func_802364D0(file);
-    model->numVerts = func_8023648C(file);
-    model->numParts = func_8023648C(file);
-    model->numIds = func_8023648C(file);
-    D_8002D440 = func_8023648C(file);
+    stream_read_u32(file);
+    model->numVerts = stream_read_s16(file);
+    model->numParts = stream_read_s16(file);
+    model->numIds = stream_read_s16(file);
+    D_8002D440 = stream_read_s16(file);
     size = model->numVerts * 0x10;
     size += model->numParts * sizeof(Part_8023CA64);
     if (flag) {
@@ -73,10 +73,10 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
     read_stream_bytes(model->verts, 0xC, model->numVerts, file);
     part = model->parts;
     for (i = 0; i < model->numParts; i++, part++) {
-        part->unk0 = func_802364D0(file);
-        part->unk4 = func_8023648C(file);
-        part->unk6 = func_8023648C(file);
-        part->unk8 = func_8023648C(file);
+        part->unk0 = stream_read_u32(file);
+        part->unk4 = stream_read_s16(file);
+        part->unk6 = stream_read_s16(file);
+        part->unk8 = stream_read_s16(file);
         read_stream_bytes(part->unkC, 4, 0xC, file);
     }
     read_stream_bytes(model->ids, 2, model->numIds, file);

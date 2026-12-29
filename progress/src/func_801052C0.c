@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80104C50(s32, M2C_UNK);                    /* extern */
 M2C_UNK func_80104DE0(s32);                         /* extern */
-s32 func_802364D0(s32);                             /* extern */
+s32 stream_read_u32(s32);                             /* extern */
 
 s32 func_801052C0(s32 arg0, M2C_UNK arg1, s32 arg2) {
     u32 i = 1;
@@ -22,7 +22,7 @@ s32 func_801052C0(s32 arg0, M2C_UNK arg1, s32 arg2) {
 
     for (;;) {
         v = func_80104C50(arg0, arg1);
-        if (func_802364D0(v) == arg2) {
+        if (stream_read_u32(v) == arg2) {
             return v;
         }
         func_80104DE0(v);

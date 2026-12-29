@@ -1,9 +1,9 @@
 s32 memBlockAllocZeroed();
 s32 func_80104C50();
 s32 func_80104DE0();
-s32 func_8023646C();
-s16 func_8023648C();
-f32 func_80236544();
+s32 stream_read_u8();
+s16 stream_read_s16();
+f32 stream_read_f32();
 extern s32 D_800312B4[];
 
 typedef struct {
@@ -34,25 +34,25 @@ Entry8026ED38 *func_8026ED38(s32 arg0, s16 arg1) {
 
     if (arg0 != 0 && arg1 != -1) {
         p = func_80104C50(arg0, arg1);
-        n = func_8023646C(p) & 0xFF;
+        n = stream_read_u8(p) & 0xFF;
         buf = (Entry8026ED38 *) memBlockAllocZeroed(n * sizeof(Entry8026ED38), 2, 0);
         e = buf;
         while (n--) {
-            id = func_8023646C(p) & 0xFF;
+            id = stream_read_u8(p) & 0xFF;
             if (id) {
                 e->unk8 = D_800312B4[id - 1];
             }
-            e->unkC = func_80236544(p);
-            e->unk10 = func_80236544(p);
-            e->unk14 = func_80236544(p);
-            e->unk18 = func_80236544(p);
-            e->unk1C = func_80236544(p);
-            e->unk20 = func_80236544(p);
-            e->unk24 = func_80236544(p);
-            e->unk2C = func_8023648C(p);
-            e->unk2E = func_8023648C(p);
-            e->unk30 = func_8023648C(p);
-            e->unk34 = func_8023648C(p);
+            e->unkC = stream_read_f32(p);
+            e->unk10 = stream_read_f32(p);
+            e->unk14 = stream_read_f32(p);
+            e->unk18 = stream_read_f32(p);
+            e->unk1C = stream_read_f32(p);
+            e->unk20 = stream_read_f32(p);
+            e->unk24 = stream_read_f32(p);
+            e->unk2C = stream_read_s16(p);
+            e->unk2E = stream_read_s16(p);
+            e->unk30 = stream_read_s16(p);
+            e->unk34 = stream_read_s16(p);
             e++;
         }
         func_80104DE0(p);

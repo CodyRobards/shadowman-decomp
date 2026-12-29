@@ -1,6 +1,6 @@
 typedef struct { char pad[0x30]; u8 flag; char pad2[3]; } E34;
 typedef struct { s16 x; s16 y; s16 z; } S3;
-s16 func_8023648C(s32);
+s16 stream_read_s16(s32);
 extern E34 gLevels[];
 extern s32 D_8005E9FC;
 extern s32 gLevelId;
@@ -10,10 +10,10 @@ void func_802D175C(S3 *arg0, s32 arg1) {
     s16 temp_v0;
 
     do {
-        arg0->x = func_8023648C(D_8005E9FC);
-        arg0->y = func_8023648C(D_8005E9FC);
-        temp_s2 = func_8023648C(D_8005E9FC);
-        temp_v0 = func_8023648C(D_8005E9FC);
+        arg0->x = stream_read_s16(D_8005E9FC);
+        arg0->y = stream_read_s16(D_8005E9FC);
+        temp_s2 = stream_read_s16(D_8005E9FC);
+        temp_v0 = stream_read_s16(D_8005E9FC);
         if (gLevels[gLevelId].flag & 1) {
             arg0->z = temp_v0;
         } else {

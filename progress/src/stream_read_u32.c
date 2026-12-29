@@ -14,10 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_80104F44();
 
-s16 func_8023648C(s32 arg0) {
+s32 stream_read_u32(s32 arg0) {
     s32 temp_s0;
+    s32 temp_s1;
+    s32 temp_s2;
 
+    temp_s2 = func_80104F44() & 0xFF;
+    temp_s1 = func_80104F44(arg0) & 0xFF;
     temp_s0 = func_80104F44(arg0) & 0xFF;
-    return (s16) ((func_80104F44(arg0) & 0xFF) + (temp_s0 << 8));
+    return (func_80104F44(arg0) & 0xFF) + (temp_s0 << 8) + (temp_s1 << 0x10) + (temp_s2 << 0x18);
 }
 

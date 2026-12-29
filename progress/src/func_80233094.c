@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8023648C(s32);                             /* extern */
+s16 stream_read_s16(s32);                             /* extern */
 extern s32 D_8005E9FC;
 
 typedef struct { short field_0; short field_2; } __repair_record_var_s0;
@@ -26,8 +26,8 @@ void func_80233094(void *arg0, s32 arg1) {
     do {
         var_s1 -= 1;
         __base_D_8005E9FC = &D_8005E9FC;
-        ((__repair_record_var_s0*)var_s0)->field_0 = func_8023648C((*__base_D_8005E9FC));
-        ((__repair_record_var_s0*)var_s0)->field_2 = func_8023648C((*__base_D_8005E9FC));
+        ((__repair_record_var_s0*)var_s0)->field_0 = stream_read_s16((*__base_D_8005E9FC));
+        ((__repair_record_var_s0*)var_s0)->field_2 = stream_read_s16((*__base_D_8005E9FC));
         var_s0 += 4;
     } while (var_s1 != 0);
 }

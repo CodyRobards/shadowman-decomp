@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80104C50();
 s32 func_80104DE0();
-s32 func_802364D0();
+s32 stream_read_u32();
 
 s32 func_8024659C(s32 arg0, s16 arg1) {
     s32 temp_v0;
@@ -22,7 +22,7 @@ s32 func_8024659C(s32 arg0, s16 arg1) {
 
     temp_v0 = func_80104C50(arg0, arg1);
     var_v0 = temp_v0;
-    if ((temp_v0 != 0) && ((func_802364D0(temp_v0) != 0x4565326F) || (var_v0 = temp_v0, (func_802364D0(temp_v0) != 0x76303034)))) {
+    if ((temp_v0 != 0) && ((stream_read_u32(temp_v0) != 0x4565326F) || (var_v0 = temp_v0, (stream_read_u32(temp_v0) != 0x76303034)))) {
         func_80104DE0(temp_v0);
         var_v0 = 0;
     }

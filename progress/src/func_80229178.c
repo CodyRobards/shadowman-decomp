@@ -6,7 +6,7 @@ s32 func_80108AAC(s16, s32, s32);
 s32 func_8011BFE0();
 s16 func_80228FA0();
 s16 func_80228FE0();
-u32 func_802364D0();
+u32 stream_read_u32();
 s32 func_8026D7D0();
 extern char D_201450[];
 extern u32 D_8002D170;
@@ -32,21 +32,21 @@ void func_80229178(s32 arg0, void *arg1)
   if (temp_a1 != 0xFFFF)
   {
     temp_v0_2 = func_80104C50(D_8004AE40, temp_a1);
-    if (func_802364D0(temp_v0_2) == 0x46464952)
+    if (stream_read_u32(temp_v0_2) == 0x46464952)
     {
-      temp_s5 = func_802364D0(temp_v0_2);
-      func_802364D0(temp_v0_2);
+      temp_s5 = stream_read_u32(temp_v0_2);
+      stream_read_u32(temp_v0_2);
       do
       {
         loop_3:
         if (func_80104EA4(temp_v0_2) < temp_s5)
         {
           u32 magic = 0x454D4954;
-          temp_s0 = func_802364D0(temp_v0_2);
-          temp_v0_3 = func_802364D0(temp_v0_2);
+          temp_s0 = stream_read_u32(temp_v0_2);
+          temp_v0_3 = stream_read_u32(temp_v0_2);
           if (temp_s0 == magic)
           {
-            var_s3 = func_802364D0(temp_v0_2);
+            var_s3 = stream_read_u32(temp_v0_2);
           }
           else
           {

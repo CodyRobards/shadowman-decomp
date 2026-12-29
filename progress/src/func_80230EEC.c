@@ -16,7 +16,7 @@ void *memBlockAllocZeroed();
 s32 func_80104C50();
 s32 func_80104DE0();
 s32 read_stream_bytes();
-s32 func_802364D0();
+s32 stream_read_u32();
 
 typedef struct { unsigned short field_0; unsigned char pad_2[2]; void * field_4; unsigned short field_8; } __repair_record_temp_s4;
 void func_80230EEC(void *arg0) {
@@ -36,7 +36,7 @@ void func_80230EEC(void *arg0) {
     
     temp_s4 = memBlockAllocZeroed(0xC, 2, 0);
     temp_v0 = func_80104C50(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0x14));
-    func_802364D0((var_s2 = 0, temp_v0));
+    stream_read_u32((var_s2 = 0, temp_v0));
     read_stream_bytes(&sp10, 2, 1, temp_v0);
     ((__repair_record_temp_s4*)temp_s4)->field_0 = sp10;
     read_stream_bytes(&sp12, 2, 1, temp_v0);
