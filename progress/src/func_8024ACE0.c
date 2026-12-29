@@ -41,7 +41,7 @@ f32 func_802369D8(void *, Vec *);
 s32 func_80254770(Obj *, f32);
 extern s32 D_8002DC40;
 extern s32 gLevelId;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern u8 D_8007558C[];
 inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
 {
@@ -89,7 +89,7 @@ void func_8024ACE0(Arg *a0)
     case 2:
         old = s->t;
         D_8002DC40 = 1;
-        s->t -= D_80074BC0 * (*((f32 *) 0x202E34));
+        s->t -= gFrameDelta * (*((f32 *) 0x202E34));
         if (s->t <= 0.0f)
     {
       s->t = 0.0f;
@@ -120,7 +120,7 @@ void func_8024ACE0(Arg *a0)
         break;
 
     case 1:
-        s->t += D_80074BC0 * (*((f32 *) 0x202E3C));
+        s->t += gFrameDelta * (*((f32 *) 0x202E3C));
         D_8002DC40 = 1;
         if ((*((f32 *) 0x202E40)) <= s->t)
     {

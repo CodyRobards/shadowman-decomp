@@ -20,7 +20,7 @@ typedef struct {
 } SndInfo;
 
 extern SndSlot D_8004DB48[];
-extern f32 D_8004DF10;
+extern f32 gAudioVolumes;
 s16 func_8010F020(void *, void *);
 void func_8010FD60(void *, s16);
 void alSndpSetPitch(void *, s32);
@@ -48,7 +48,7 @@ s32 func_8010836C(void *sndp, SndInfo *info, s32 index, s8 arg3) {
         alSndpSetPitch(sndp, info->unk10);
         alSndpSetFXMix(sndp, info->unk9);
         alSndpSetPan(sndp, info->unkA);
-        alSndpSetVol(sndp, (s16)(info->unkE * D_8004DF10));
+        alSndpSetVol(sndp, (s16)(info->unkE * gAudioVolumes));
         alSndpPlay(sndp);
     }
     index++;

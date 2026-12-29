@@ -3,7 +3,7 @@ typedef struct { s32 state; N_58CB0 *target; f32 unk8; s32 unkC; f32 vel; } St_5
 typedef struct O_58CB0 { u8 pad0[0x18]; f32 pos; u8 pad1C[8]; f32 unk24[4]; f32 unk34[14]; St_58CB0 *st; u8 pad70; s8 idx; u8 pad72[8]; s16 unk7A; } O_58CB0;
 typedef struct { u8 pad0[8]; O_58CB0 *obj; } A_58CB0;
 typedef struct { N_58CB0 *first; } L_58CB0;
-extern L_58CB0 **D_80030C58;
+extern L_58CB0 **gObjectListHeads;
 extern s32 D_80052770[];
 void playSound(s32, void *, s32);
 void func_8023B630(void *, void *, void *);
@@ -18,7 +18,7 @@ void func_80258CB0(A_58CB0 *arg0) {
 
     switch (st->state) {
     case 0:
-        node = D_80030C58[obj->idx]->first;
+        node = gObjectListHeads[obj->idx]->first;
         while (node != 0 && st->target == 0) {
             if (node->type == 0x216) {
                 st->target = node;

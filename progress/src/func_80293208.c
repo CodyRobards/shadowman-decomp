@@ -57,7 +57,7 @@ s32 get_state_value();
 s32 func_80293068();
 void *acquireObject();
 extern void *loadedObject;
-extern s32 D_80030C58;
+extern s32 gObjectListHeads;
 extern f32 D_80036968;
 extern f32 D_80036980;
 extern char D_80036A88[];
@@ -237,7 +237,7 @@ void func_80293208(void *arg0) {
     switch (temp_v1) {                              /* irregular */
     case 0x1:
         temp_s3 = M2C_FIELD(arg0, void **, 0xC);
-        var_a0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s3, s8 *, 0x71) * 4) + D_80030C58);
+        var_a0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s3, s8 *, 0x71) * 4) + gObjectListHeads);
         D_8007B2D0 = NULL;
         if (var_a0 != NULL) {
             do {

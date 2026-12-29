@@ -1,6 +1,6 @@
 s32 func_80109918(void *, s32, s32);
 s32 func_8026E4CC(void *, s32);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 typedef struct {
     u32 state;
@@ -66,15 +66,15 @@ void func_80251754(Arg_51754 *arg0) {
         break;
     case 2:
         if (ctl->speed < *(f32 *)0x203288) {
-            ctl->speed += D_80074BC0 * *(f32 *)0x20328C;
+            ctl->speed += gFrameDelta * *(f32 *)0x20328C;
         }
         if (ctl->dir) {
             speed = ctl->speed;
-            speed *= D_80074BC0;
+            speed *= gFrameDelta;
             obj->angle += speed;
         } else {
             speed = ctl->speed;
-            speed *= D_80074BC0;
+            speed *= gFrameDelta;
             obj->angle -= speed;
         }
         {

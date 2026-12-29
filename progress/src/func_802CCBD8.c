@@ -1,5 +1,5 @@
 extern void func_80265348();
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern struct { f32 pad[6]; f32 x; } gCamera;
 
 void func_802CCBD8(void) {
@@ -8,7 +8,7 @@ void func_802CCBD8(void) {
             gCamera.x += *(f32 *)0x21875C;
         } while (gCamera.x < *(f32 *)0x218758);
     }
-    gCamera.x = gCamera.x - gCamera.x * (D_80074BC0 * *(f32 *)0x218760);
+    gCamera.x = gCamera.x - gCamera.x * (gFrameDelta * *(f32 *)0x218760);
     func_80265348();
 }
 

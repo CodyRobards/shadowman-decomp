@@ -14,13 +14,13 @@ void func_802CC190(void);
 void func_802C6C1C(void) {
     switch (D_80075518.state) {
     case 6:
-        gCamera.unk1C -= D_80074BC0 * (gStickXNeg[0] * *(const f32 *)0x21850C);
+        gCamera.unk1C -= gFrameDelta * (gStickXNeg[0] * *(const f32 *)0x21850C);
         if (!(gInputHeld & 4)) {
             func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x4B, 2);
         }
         break;
     case 7:
-        gCamera.unk1C += D_80074BC0 * (gStickXNeg[1] * *(const f32 *)0x218510);
+        gCamera.unk1C += gFrameDelta * (gStickXNeg[1] * *(const f32 *)0x218510);
         if (!(gInputHeld & 8)) {
             func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x4B, 2);
         }

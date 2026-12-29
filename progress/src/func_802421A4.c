@@ -13,7 +13,7 @@ f32 func_80113BE0(f32);
 extern State_421A4 D_8006A710;
 extern s32 D_80052774;
 extern s16 D_8002C290, D_8002C292;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_802421A4(u8 arg0, Param_421A4 *arg1) {
     switch (D_8006A710.mode[arg0]) {
@@ -30,6 +30,6 @@ void func_802421A4(u8 arg0, Param_421A4 *arg1) {
     if (D_8006A710.angle < 0) {
         D_8006A710.angle += 0x1000;
     }
-    D_8006A710.phaseX += D_80074BC0 * *(f32 *)0x2027BC;
-    D_8006A710.phaseY += D_80074BC0 * *(f32 *)0x2027C0;
+    D_8006A710.phaseX += gFrameDelta * *(f32 *)0x2027BC;
+    D_8006A710.phaseY += gFrameDelta * *(f32 *)0x2027C0;
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern M2C_UNK D_8007BEB8;
 
 void func_8025368C(void *arg0) {
@@ -22,10 +22,10 @@ void func_8025368C(void *arg0) {
         temp_v1 = *M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 **, 0x6C);
         switch (temp_v1) {                          /* irregular */
         case 3:
-            M2C_FIELD(&D_8007BEB8, f32 *, 4) = (f32) D_80074BC0;
+            M2C_FIELD(&D_8007BEB8, f32 *, 4) = (f32) gFrameDelta;
             return;
         case 4:
-            M2C_FIELD(&D_8007BEB8, f32 *, 4) = (f32) -D_80074BC0;
+            M2C_FIELD(&D_8007BEB8, f32 *, 4) = (f32) -gFrameDelta;
             break;
         }
     }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80239FCC(void *arg0, void *arg1, void *arg2) {
+void transform_vec3(void *arg0, void *arg1, void *arg2) {
     f32 temp_ft0;
     f32 temp_ft0f;
     f32 temp_fv1f;

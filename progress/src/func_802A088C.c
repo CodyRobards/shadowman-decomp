@@ -5,7 +5,7 @@ f32 randomScaled(f32);
 s32 func_80232BD8(s32, f32, s32);
 f32 func_8023B800();
 s32 add_camera_shake(f32, void *, s32, s32);
-s32 func_802A1140(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char D_8007558C[];
 extern char D_8007DB88[];
 inline static float inline_fn(f32 arg0, f32 arg1)
@@ -52,7 +52,7 @@ void func_802A088C(void *arg0)
     {
       if ((!(randomNext() & 1)) && (func_80232BD8(arg0, 100.0f, 0) != 0))
       {
-        func_802A1140(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (randomNext() % 3), 0xFF, 0xFF, 0xFF, 2);
+        spawnEffect(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (randomNext() % 3), 0xFF, 0xFF, 0xFF, 2);
       }
       if (func_8023B800(D_8007558C, arg0) < (*((f32 *) 0x215EE0)))
       {

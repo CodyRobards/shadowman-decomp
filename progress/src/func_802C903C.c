@@ -17,7 +17,7 @@ extern s32 gCamera;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
 extern void *D_8007BE7C;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 typedef struct 
 {
   f32 v[3];
@@ -93,12 +93,12 @@ void func_802C903C(void)
   }
   if (D_8007BE30 == (-1))
   {
-    var_fv0 = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) - (D_80074BC0 * (*((f32 *) 0x2185A0)));
+    var_fv0 = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) - (gFrameDelta * (*((f32 *) 0x2185A0)));
     *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = var_fv0;
   }
   else
   {
-    var_fv0 = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) + (D_80074BC0 * (*((f32 *) 0x2185A4)));
+    var_fv0 = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) + (gFrameDelta * (*((f32 *) 0x2185A4)));
     *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = var_fv0;
   }
   if (gInputPressed & 0x80)

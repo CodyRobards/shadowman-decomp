@@ -38,7 +38,7 @@ typedef s16 S_func_8011393C_arg1;
 
 typedef struct S_D_80044EB0 S_D_80044EB0;
 f32 sqrtf(f32);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 typedef struct S_func_8029706C_arg1 {
     f32 unk_00;
@@ -90,7 +90,7 @@ extern f32 D_202E94;
 typedef struct S_D_80058F4C { s32 unk_00; s32 unk_04; s32 unk_08; s8 unk_0C; u8 unk_0D[0x3F]; s32 unk_4C; s32 unk_50; s32 unk_54; s32 unk_58; s32 unk_5C; s32 unk_60; u8 unk_64; u8 unk_65; } S_D_80058F4C;
 
 extern s32 D_8006A5B0;
-void func_802341E4(void *);
+void update_camera_mode0(void *);
 
 extern f32 D_001020E0;
 

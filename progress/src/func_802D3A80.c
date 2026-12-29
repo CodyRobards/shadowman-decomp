@@ -23,10 +23,10 @@ extern u8 D_21A094[];
 extern s32 D_80045BBC;
 extern s32 gLevelId;
 extern s32 gCamera[];
-extern s8 D_80075F21;
+extern s8 gAreaId;
 extern M2C_UNK D_8007C330;
 extern s32 D_8007C33C;
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 extern u8 D_8007DC05;
 
 typedef struct { s32 m0; s32 m1; s32 m2; } Words3;
@@ -41,7 +41,7 @@ void func_802D3A80(void) {
     s32 var_a0;
     void *temp_a0;
 
-    if ((u32) (D_8007DC04 - 4) >= 2U) {
+    if ((u32) (gGameMode - 4) >= 2U) {
         dst = (Words3 *)&D_8007C330;
         src = (Words3 *)&gCamera[0];
         *dst = *(Words3 *)((s32 *)src + 9);
@@ -58,7 +58,7 @@ void func_802D3A80(void) {
             D_80045BBC = 1;
             return;
         }
-        if ((D_8007DC05 != 0) || (D_80075F21 != -1)) {
+        if ((D_8007DC05 != 0) || (gAreaId != -1)) {
             { u8 *bp = D_21A094; temp_a0 = bp + gLevelId * 8; }
             if ((M2C_FIELD(temp_a0, s32 *, 0) != -1) && (func_8026E2F4(M2C_FIELD(temp_a0, s32 *, 4)) == 0)) {
                 func_8026E26C(((struct __rows_D_21A094_8 *)D_21A094)->e[gLevelId].m4);
@@ -73,6 +73,6 @@ void func_802D3A80(void) {
     } else {
 block_12:
 block_13:
-        func_802D2B40((s32) D_80075F21);
+        func_802D2B40((s32) gAreaId);
     }
 }

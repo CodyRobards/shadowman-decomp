@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_80236CC8(void *arg0) {
     f32 temp_fv0;
@@ -21,7 +21,7 @@ void func_80236CC8(void *arg0) {
     f32 temp_fv0f_2;
 
     if (M2C_FIELD(arg0, s16 *, 0x40) == 0) {
-        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x18) + (M2C_FIELD(arg0, f32 *, 0x3C) * D_80074BC0);
+        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x18) + (M2C_FIELD(arg0, f32 *, 0x3C) * gFrameDelta);
         temp_fv0f = M2C_FIELD(arg0, f32 *, 0x48);
         M2C_FIELD(arg0, f32 *, 0x18) = temp_fv0;
         if (temp_fv0f < temp_fv0) {
@@ -29,7 +29,7 @@ void func_80236CC8(void *arg0) {
             M2C_FIELD(arg0, s16 *, 0x40) = 1;
         }
     } else {
-        temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x18) - (M2C_FIELD(arg0, f32 *, 0x38) * D_80074BC0);
+        temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x18) - (M2C_FIELD(arg0, f32 *, 0x38) * gFrameDelta);
         temp_fv0f_2 = M2C_FIELD(arg0, f32 *, 0x4C);
         M2C_FIELD(arg0, f32 *, 0x18) = temp_fv0_2;
         if (temp_fv0_2 < temp_fv0f_2) {

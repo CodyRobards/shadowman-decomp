@@ -1,4 +1,4 @@
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 typedef struct {
     f32 x, y, z;
 } MotionVec;
@@ -80,7 +80,7 @@ void func_80266F18(MotionObject *obj) {
     z = obj->velocity.z;
     index = D_80075518.index;
     entries = D_80075518.entries;
-    decay = func_8011BA50(entries[index].factor, D_80074BC0);
+    decay = func_8011BA50(entries[index].factor, gFrameDelta);
     func_8023A0DC(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
     len = D_8007BE08.x * D_8007BE08.x + D_8007BE08.y * D_8007BE08.y + D_8007BE08.z * D_8007BE08.z;
     if (D_8004541C || len > 1.0f) {
@@ -131,11 +131,11 @@ void func_80266F18(MotionObject *obj) {
     } else if (adjustXZ) {
         x = x * decay + amount * v.x;
         z = z * decay + amount * v.z;
-        y += D_80074BC0 * v.y;
+        y += gFrameDelta * v.y;
     } else {
-        x += D_80074BC0 * v.x;
-        y += D_80074BC0 * v.y;
-        z += D_80074BC0 * v.z;
+        x += gFrameDelta * v.x;
+        y += gFrameDelta * v.y;
+        z += gFrameDelta * v.z;
     }
     if (gLevelId != 12 && gLevels[gLevelId].enabled == 1) {
         if (y < -30.0f) {
@@ -145,12 +145,12 @@ void func_80266F18(MotionObject *obj) {
     obj->velocity.x = x;
     obj->velocity.y = y;
     obj->velocity.z = z;
-    D_800453D8.velocity.x = obj->velocity.x * D_80074BC0;
-    D_800453D8.velocity.y = obj->velocity.y * D_80074BC0;
-    D_800453D8.velocity.z = obj->velocity.z * D_80074BC0;
-    D_800453D8.velocity.x += D_8007BE68.x * D_80074BC0;
-    D_800453D8.velocity.y += D_8007BE68.y * D_80074BC0;
-    D_800453D8.velocity.z += D_8007BE68.z * D_80074BC0;
+    D_800453D8.velocity.x = obj->velocity.x * gFrameDelta;
+    D_800453D8.velocity.y = obj->velocity.y * gFrameDelta;
+    D_800453D8.velocity.z = obj->velocity.z * gFrameDelta;
+    D_800453D8.velocity.x += D_8007BE68.x * gFrameDelta;
+    D_800453D8.velocity.y += D_8007BE68.y * gFrameDelta;
+    D_800453D8.velocity.z += D_8007BE68.z * gFrameDelta;
     for (i = 0; i < D_80052774; i++) {
         D_8007BE68.x *= 0.8f;
         D_8007BE68.y *= 0.8f;

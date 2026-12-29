@@ -48,7 +48,7 @@ typedef struct {
 
 extern State48D18 D_80073330;
 extern State48D18 *D_80073324;
-extern Entry48D18 ***D_80030C58;
+extern Entry48D18 ***gObjectListHeads;
 extern u8 D_8002DC50, D_8007DB98;
 extern u32 D_8002D4B0;
 extern void *volatile D_8003001C, *volatile D_80030030;
@@ -135,7 +135,7 @@ u8 *__repair_phase_position;
     if (mode == 2) goto modeTwo;
     return;
 modeZero:
-        entry = *D_80030C58[actor->listIndex];
+        entry = *gObjectListHeads[actor->listIndex];
         __repair_phase_i = 0;
         while (entry != NULL) {
             if (__repair_phase_i >= 2) {

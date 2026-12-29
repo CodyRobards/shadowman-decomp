@@ -42,7 +42,7 @@ s32 func_8026E230(s32);
 Effect *func_8029EB04(Vec3 *, f32);
 Effect *func_8029D29C(Vec3 *);
 Effect *func_802A0AA8(Vec3 *, Vec3 *);
-Effect *func_8029F644(Vec3 *, f32, u8, u8, u8, s32);
+Effect *spawnLight(Vec3 *, f32, u8, u8, u8, s32);
 Effect *func_802A0548(Vec3 *);
 Effect *func_802A07D0(Vec3 *, Vec3 *, f32, f32);
 Effect *func_8029DEF4(Vec3 *, f32, s32);
@@ -106,7 +106,7 @@ s32 func_802622BC(EffectInput *input, u32 kind)
 
     case 5:
     {
-{ Effect *e2; index = input->color % 10; if (index >= D_80074CF0) { e2 = func_8029F644(&pos, 64.0f, 255, 255, 255, 0); } else { tab1 = D_80074E18; color = tab1 + index; e2 = func_8029F644(&pos, color->size, color->r, color->g, color->b, 0);} effect = e2; }
+{ Effect *e2; index = input->color % 10; if (index >= D_80074CF0) { e2 = spawnLight(&pos, 64.0f, 255, 255, 255, 0); } else { tab1 = D_80074E18; color = tab1 + index; e2 = spawnLight(&pos, color->size, color->r, color->g, color->b, 0);} effect = e2; }
       break;
     }
 

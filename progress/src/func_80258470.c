@@ -18,7 +18,7 @@ s32 func_80237428();
 s32 func_8026E2F4();
 extern s32 D_8002D4B4;
 extern s32 D_8002D2B4;
-extern s32 D_80030C58;
+extern s32 gObjectListHeads;
 extern char D_80052770[];
 extern void *D_8005E9F0;
 extern s32 D_80069738;
@@ -57,7 +57,7 @@ void func_80258470(void *arg0) {
     case 0:
         M2C_FIELD(temp_s1, s32 *, 0xC) = (s32) M2C_FIELD(temp_s0, s16 *, 0x7A);
         M2C_FIELD(temp_s0, s16 *, 0x7A) = 0;
-        var_a0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s0, s8 *, 0x71) * 4) + D_80030C58);
+        var_a0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s0, s8 *, 0x71) * 4) + gObjectListHeads);
         M2C_FIELD(temp_s1, void **, 0x14) = NULL;
         if (var_a0 != NULL) {
             var_a3 = 0x161;

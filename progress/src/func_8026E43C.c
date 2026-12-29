@@ -17,7 +17,7 @@ M2C_UNK func_8025DF30();                            /* extern */
 M2C_UNK func_80268E9C();                            /* extern */
 extern M2C_UNK entryStats;
 extern M2C_UNK D_80075F20;
-extern s8 D_80075F21;
+extern s8 gAreaId;
 extern M2C_UNK D_80075F68;
 extern s16 D_80075F80;
 
@@ -37,7 +37,7 @@ void func_8026E43C(s32 arg0) {
         var_v0 -= 2;
     } while (var_v1 >= 0);
     setMem(&D_80075F68, 0, 0x11);
-    D_80075F21 = -1;
+    gAreaId = -1;
     if (arg0 != 0) {
         func_80268E9C();
     }

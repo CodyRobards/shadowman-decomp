@@ -52,13 +52,13 @@ case_b:
         f32 ax, ay, az;
         f32 bx, by, bz;
 
-        obj->px += obj->vx * D_80074BC0;
-        obj->py += obj->vy * D_80074BC0;
-        obj->pz += obj->vz * D_80074BC0;
-        obj->rx += D_8002DC7C * D_80074BC0;
-        obj->ry += D_8002DC80 * D_80074BC0;
-        obj->rz += D_8002DC84 * D_80074BC0;
-        obj->vy -= D_80074BC0;
+        obj->px += obj->vx * gFrameDelta;
+        obj->py += obj->vy * gFrameDelta;
+        obj->pz += obj->vz * gFrameDelta;
+        obj->rx += D_8002DC7C * gFrameDelta;
+        obj->ry += D_8002DC80 * gFrameDelta;
+        obj->rz += D_8002DC84 * gFrameDelta;
+        obj->vy -= gFrameDelta;
         if (obj->py <= *(f32 *)0x203188) {
             obj->py = *(f32 *)0x203188;
             D_8002DC88++;

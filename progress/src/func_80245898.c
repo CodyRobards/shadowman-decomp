@@ -2,8 +2,8 @@ extern void **D_8002D490;
 extern void **D_8002D494;
 extern void **D_8002D498;
 extern void *D_8002E0A0;
-extern void ***D_80030C58;
-extern s32 D_80030C5C;
+extern void ***gObjectListHeads;
+extern s32 gTeamListHeads;
 extern volatile s32 D_8005E9D4;
 
 s32 func_80245898(void *arg0, void **arg1) {
@@ -73,7 +73,7 @@ do {
     var_t1 = (s32)var_a3;
     if (D_8005E9D4 >= 0) {
         temp_ft0f = *(f64 *)0x202950;
-        var_t0 = (void **)D_80030C58;
+        var_t0 = (void **)gObjectListHeads;
         do {
             var_v0 = *var_t0;
             do {
@@ -101,7 +101,7 @@ do {
         *arg1 = var_a3;
         return 1;
     }
-    var_v0 = ((void ***)D_80030C5C)[*(s32 *)((s8 *)arg0 + 0x2C)][0];
+    var_v0 = ((void ***)gTeamListHeads)[*(s32 *)((s8 *)arg0 + 0x2C)][0];
     if (var_v0 != NULL) {
         temp_fv1_4 = *(f32 *)0x202958;
 do {

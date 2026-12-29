@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
 s32 func_8026E2F4(M2C_UNK);                         /* extern */
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_80257C9C(void *arg0) {
     f32 temp_fv0;
@@ -48,7 +48,7 @@ void func_80257C9C(void *arg0) {
         }
         return;
     case 2:
-        temp_fv0 = M2C_FIELD(temp_s0, f32 *, 8) + (D_80074BC0 * *(f32 *)0x2037C0);
+        temp_fv0 = M2C_FIELD(temp_s0, f32 *, 8) + (gFrameDelta * *(f32 *)0x2037C0);
         temp_fv0f = *(f32 *)0x2037C4;
         M2C_FIELD(temp_s0, f32 *, 8) = temp_fv0;
         if (temp_fv0f < temp_fv0) {

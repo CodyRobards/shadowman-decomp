@@ -6,7 +6,7 @@ extern s32 D_20DCA8;
 extern s32 D_8005EA14;
 extern s32 gLevelId;
 extern s32 D_80075F10;
-extern s8 D_80075F21;
+extern s8 gAreaId;
 s32 func_80262088(void *arg0, s32 arg1)
 {
   f32 sp18[3];
@@ -22,7 +22,7 @@ s32 func_80262088(void *arg0, s32 arg1)
   sp28[0] = (f32) (*((s32 *) (((char *) arg0) + 0x10)));
   sp28[1] = (f32) (*((s32 *) (((char *) arg0) + 0x14)));
   sp28[2] = 0;
-  if (D_80075F21 == 0x17)
+  if (gAreaId == 0x17)
   {
     if ((gLevelId == 4) && ((func_8026D7D0(&D_20DC98) == (*((s32 *) (((char *) arg0) + 0x20)))) || (func_8026D7D0(&D_20DCA8) == (*((s32 *) (((char *) arg0) + 0x20))))))
     {

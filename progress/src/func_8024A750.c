@@ -24,7 +24,7 @@ typedef struct { u8 pad0[8]; Obj *obj; } Arg;
 s32 playSound(s32, Vec *, s32);
 void func_80109A78(s32);
 f32 func_8023B800(Vec *, Vec *);
-extern Node ***D_80030C58;
+extern Node ***gObjectListHeads;
 
 void func_8024A750(Arg *arg0) {
     Obj *obj = arg0->obj;
@@ -35,7 +35,7 @@ void func_8024A750(Arg *arg0) {
     switch (data->state) {
     case 0: {
         Node *node;
-        for (node = *D_80030C58[obj->unk71]; node != NULL; node = node->next) {
+        for (node = *gObjectListHeads[obj->unk71]; node != NULL; node = node->next) {
             if (node->type == 2 && node->id == 0x151) {
                 f32 d;
                 found = node->obj;

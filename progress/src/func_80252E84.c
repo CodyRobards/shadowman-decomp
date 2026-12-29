@@ -28,7 +28,7 @@ void func_80252E84(A252 *arg0) {
             }
             break;
         case 2:
-            step = D_80074BC0 * *(f32 *)0x203348;
+            step = gFrameDelta * *(f32 *)0x203348;
             o->pos.y += step;
             gCamera.pos.y += step;
             if (o->pos.y > d->t) {
@@ -38,7 +38,7 @@ void func_80252E84(A252 *arg0) {
             }
             break;
         case 5:
-            d->t -= D_80074BC0;
+            d->t -= gFrameDelta;
             if (d->t < 0.0f) {
                 d->state = 1;
                 func_80295DBC();

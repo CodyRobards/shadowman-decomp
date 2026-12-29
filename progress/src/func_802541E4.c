@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSound(M2C_UNK, void *, M2C_UNK);        /* extern */
 M2C_UNK func_80109A78(s32);                         /* extern */
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 typedef struct { int field_0; float field_4; int field_8; int field_C; float field_10; int field_14; int field_18; } __repair_record_temp_s0;
 typedef struct { s32 w[3]; } __repair_words3;
@@ -45,7 +45,7 @@ void func_802541E4(void *arg0) {
     case 1:
         temp_fv0f = M2C_FIELD(temp_s1, f32 *, 0x28);
         if (temp_fv0f < ((__repair_record_temp_s0*)temp_s0)->field_4) {
-            temp_fv0 = temp_fv0f + D_80074BC0;
+            temp_fv0 = temp_fv0f + gFrameDelta;
             M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0;
             temp_fv0f_2 = ((__repair_record_temp_s0*)temp_s0)->field_4;
             if (temp_fv0f_2 < temp_fv0) {
@@ -67,7 +67,7 @@ void func_802541E4(void *arg0) {
     case 2:
         temp_fv0f_3 = M2C_FIELD(temp_s1, f32 *, 0x28);
         if (((__repair_record_temp_s0*)temp_s0)->field_10 < temp_fv0f_3) {
-            temp_fv0_2 = temp_fv0f_3 - D_80074BC0;
+            temp_fv0_2 = temp_fv0f_3 - gFrameDelta;
             M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0_2;
             temp_fv0f_4 = ((__repair_record_temp_s0*)temp_s0)->field_10;
             if (temp_fv0_2 < temp_fv0f_4) {

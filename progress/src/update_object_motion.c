@@ -116,7 +116,7 @@ void update_object_motion(MotionObject *object)
         motion->effect = func_80109918(&actor->pos, 0x7F, 0xED);
         motion->state = 3;
       }
-      motion->travel += D_80074BC0 + D_80074BC0;
+      motion->travel += gFrameDelta + gFrameDelta;
       if ((*((f32 *) 0x2038CC)) < motion->travel)
       {
         motion->state = 1;
@@ -133,7 +133,7 @@ void update_object_motion(MotionObject *object)
     }
     else
     {
-      motion->travel += D_80074BC0;
+      motion->travel += gFrameDelta;
     }
       break;
 

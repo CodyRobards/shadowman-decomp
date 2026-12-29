@@ -18,7 +18,7 @@ typedef struct { f32 unk0[5]; f32 unk14; } G34CC;
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_802A1140(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawnEffect(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802A6448(void *);
 void update_effect(void *);
 extern u8 D_80036B1C[];
@@ -66,7 +66,7 @@ void func_802B34CC(O34CC *arg0) {
             }
             x = randomScaled(k) + k;
             y = randomOffset(*(f32 *)0x216A20) + *(f32 *)0x216A24;
-            func_802A1140(&pos, D_80036B1C, 0.95f, x, y, 0x1C, (f32)(randomNext() % 3), a, b, 0xFF, 1);
+            spawnEffect(&pos, D_80036B1C, 0.95f, x, y, 0x1C, (f32)(randomNext() % 3), a, b, 0xFF, 1);
             pos.x += step.x;
             pos.y += step.y;
             pos.z += step.z;

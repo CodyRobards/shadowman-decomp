@@ -18,7 +18,7 @@ s32 randomNext(void);
 f32 func_80113BE0(f32);
 f32 func_801132A0(f32);
 s32 func_8026E2F4(s32);
-void func_802A1140(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawnEffect(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802D2240(f32);
 s32 playSound(s32, Vec3 *, s32);
 
@@ -63,7 +63,7 @@ void func_8025AAE4(DropArg *arg0) {
                         angle = (randomNext() % 360) * 0.017453294f;
                         off.x = func_80113BE0(angle) * 32.0f;
                         off.z = func_801132A0(angle) * 32.0f;
-                        func_802A1140(&obj->pos, &off, 0.9f, 48.0f, 60.0f, 0x1C, randomNext() % 3, 0xC4, 0x9E, 0x80, 0);
+                        spawnEffect(&obj->pos, &off, 0.9f, 48.0f, 60.0f, 0x1C, randomNext() % 3, 0xC4, 0x9E, 0x80, 0);
                     }
                     data->state = 3;
                     func_802D2240(25.0f);

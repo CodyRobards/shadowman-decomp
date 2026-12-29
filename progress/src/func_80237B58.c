@@ -22,7 +22,7 @@ typedef struct {
 typedef struct { u8 pad00[0x24]; Vec pos; u8 pad30[4]; Mtx43 m; Model *model; } Instance;
 u8 *allocBuffer(s32);
 void func_8021E3BC(void *);
-void func_80239FCC(Vec *, Vec *, Mtx43 *);
+void transform_vec3(Vec *, Vec *, Mtx43 *);
 void func_8023A048(Vec *, Vec *, Mtx43 *);
 
 void func_80237B58(Instance *obj, Spot *spot)
@@ -57,7 +57,7 @@ void func_80237B58(Instance *obj, Spot *spot)
     slope = (spot->outer - spot->inner) / r;
     inner = spot->inner;
     scale = spot->intensity * 255.0f;
-    func_80239FCC(&dir, &dir, &obj->m);
+    transform_vec3(&dir, &dir, &obj->m);
     inv = 1.0f / r;
     pos = spot->pos;
     func_8023A048(&pos, &pos, &obj->m);

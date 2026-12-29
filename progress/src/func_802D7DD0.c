@@ -29,7 +29,7 @@ extern u8 D_80046008[];
 extern u8 *D_80052778;
 extern Gfx7DD0 *D_80056998;
 extern S7DB68 D_8007DB68;
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 
 void func_802D7DD0(void)
 {
@@ -52,7 +52,7 @@ void func_802D7DD0(void)
             D_80052778 = D_2D8010;
         } else if (func_80229F98() == 0) {
             func_8022DDD0(4, 0x3C, 0, 0, 0);
-            if (D_8007DC04 != 5) {
+            if (gGameMode != 5) {
                 func_80107D8C(0x3C, -1, 0, 0);
             }
             D_8007DB68.u.flags = (D_8007DB68.u.flags & ~0x7F00) | 0x100;

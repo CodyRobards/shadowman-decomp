@@ -42,17 +42,17 @@ typedef struct
   u8 pad[0x10];
   f32 dt;
 } S74BB0_673F0;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern S75518_673F0 D_80075518;
 extern S75568_673F0 gCamera;
 extern S453D8_673F0 D_800453D8;
 extern Vec3_673F0 D_8007BE68;
 extern Vec3_673F0 D_8007BEB8;
 extern f32 D_8002D390[];
-extern f32 D_8002D360[];
+extern f32 gRotMatrix[];
 extern struct { s32 value; } D_80030E40;
 f32 func_8011BA50(f32, f32);
-void func_802399E4(f32);
+void set_matrix_rot_x(f32);
 void func_80239A3C(f32);
 void func_802398C8(f32 *, f32 *, f32 *);
 void func_8023A0DC(f32, f32, f32, Vec3_673F0 *, f32 *);
@@ -93,10 +93,10 @@ void func_802673F0(Obj_673F0 *obj)
   z = obj->vel.z;
   row = (Row_673F0 *)(D_80075518.unk4 * sizeof(Row_673F0) + (s32)D_80075518.unk30);
 
-  decay = func_8011BA50(row->unk24, D_80074BC0);
-  func_802399E4(gCamera.unk18);
+  decay = func_8011BA50(row->unk24, gFrameDelta);
+  set_matrix_rot_x(gCamera.unk18);
   func_80239A3C(gCamera.unk1C);
-  func_802398C8(D_8002D390, D_8002D360, mtx);
+  func_802398C8(D_8002D390, gRotMatrix, mtx);
   func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
   s = weight673F0(row->unk24, decay);
   x = x * decay + s * dir.x;
@@ -106,9 +106,9 @@ void func_802673F0(Obj_673F0 *obj)
   obj->vel.x = x;
   obj->vel.y = y;
   obj->vel.z = z;
-  D_800453D8.unk1C.x = obj->vel.x * D_80074BC0;
-  D_800453D8.unk1C.y = obj->vel.y * D_80074BC0;
-  D_800453D8.unk1C.z = obj->vel.z * D_80074BC0;
+  D_800453D8.unk1C.x = obj->vel.x * gFrameDelta;
+  D_800453D8.unk1C.y = obj->vel.y * gFrameDelta;
+  D_800453D8.unk1C.z = obj->vel.z * gFrameDelta;
   D_8007BE68.x *= 0.8f;
   D_8007BE68.y *= 0.8f;
   D_8007BE68.z *= 0.8f;

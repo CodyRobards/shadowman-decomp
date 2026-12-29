@@ -41,7 +41,7 @@ extern s32 D_8007C308;
 extern s32 D_8007C30C;
 extern s32 D_8007C310;
 extern s32 D_8007C314;
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 extern s32 D_8007DC30;
 
 s32 func_802D1990(void) {
@@ -110,7 +110,7 @@ s32 func_802D1990(void) {
     (*(s32 *)((s8 *)temp_s0 + 0x36C)) = (s32) ((*(s32 *)((s8 *)temp_s0 + 4)) + 4);
     waitPiDmaDone();
     temp = (s16) *(volatile u16 *) &D_8004DF18;
-    if ((temp != 0xF) && ((s16) *(volatile u16 *) &D_8004DF18 != 0x10) && (D_8007DC04 != 5)) {
+    if ((temp != 0xF) && ((s16) *(volatile u16 *) &D_8004DF18 != 0x10) && (gGameMode != 5)) {
         func_80107D8C(0x28, -1, 1, 0x7F);
     }
     D_80045C48 = 0;

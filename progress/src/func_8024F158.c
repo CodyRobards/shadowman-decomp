@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x10]; f32 velY; u8 pad14[0x10]; VecF158 pos; u8 pad30[
 typedef struct { u8 pad0[8]; BodyF158 *body; u8 padC[8]; s16 type; } ObjF158;
 f32 func_802403D4(VecF158 *, VecF158 *, f32);
 void func_80266D74(s32, void *);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern s32 D_8006A588;
 extern u8 D_24F0E4[];
 
@@ -25,7 +25,7 @@ void func_8024F158(ObjF158 *obj) {
         oldFlags = body->flags;
         body->flags &= ~1;
         {
-            f32 g = D_80074BC0;
+            f32 g = gFrameDelta;
             body->velY = body->velY - g;
         }
         to = body->pos;

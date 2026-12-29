@@ -40,7 +40,7 @@ void func_80258F60(Arg58F60 *arg0) {
         }
         break;
     case 2:
-        data->angle += D_80074BC0 * *(f32 *)0x20387C;
+        data->angle += gFrameDelta * *(f32 *)0x20387C;
         if (*(f32 *)0x203880 < data->angle) {
             data->angle = *(f32 *)0x203880;
             data->state = 3;
@@ -52,7 +52,7 @@ void func_80258F60(Arg58F60 *arg0) {
         obj->pos.z = data->pos.z + out.z;
         break;
     case 3:
-        data->angle -= D_80074BC0 * *(f32 *)0x203884;
+        data->angle -= gFrameDelta * *(f32 *)0x203884;
         if (data->angle < 0.0f) {
             data->angle = 0.0f;
             data->state = 2;

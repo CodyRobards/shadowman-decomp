@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_80266BA4();
 extern s32 *D_8002E0A0;
-extern s32 D_80030C58;
-extern s32 D_80030C5C;
+extern s32 gObjectListHeads;
+extern s32 gTeamListHeads;
 extern s32 D_8005E9D4;
 
 void func_80266E0C(s32 arg0, s32 arg1) {
@@ -26,10 +26,10 @@ void func_80266E0C(s32 arg0, s32 arg1) {
     if ((D_8005E9D4 + 1) > 0) {
         do {
             if (arg0 & 1) {
-                func_80266BA4(*(s32 *)*(s32 *)((var_s1 * 4) + D_80030C5C), arg0, arg1);
+                func_80266BA4(*(s32 *)*(s32 *)((var_s1 * 4) + gTeamListHeads), arg0, arg1);
             }
             if (arg0 & ~1) {
-                func_80266BA4(*(s32 *)*(s32 *)((var_s1 * 4) + D_80030C58), arg0, arg1);
+                func_80266BA4(*(s32 *)*(s32 *)((var_s1 * 4) + gObjectListHeads), arg0, arg1);
             }
             var_s1 += 1;
         } while (var_s1 < (D_8005E9D4 + 1));

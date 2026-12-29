@@ -16,7 +16,7 @@ typedef struct
   V3_2A78 unk80;
 } G_2A78;
 void func_8022EF10(f32, f32, f32, f32, u8, s32, void *);
-void func_80239FCC(void *, void *, void *);
+void transform_vec3(void *, void *, void *);
 void func_802401D0(void *, void *, f32);
 void func_80266C04(s32, void *);
 s32 acquireObject(s32);
@@ -43,7 +43,7 @@ void func_802A2A78(void)
   V3_2A78 start;
   V3_2A78 end;
   start = gView->pos;
-  func_80239FCC(D_80036BD0, &end, gView->unk3C);
+  transform_vec3(D_80036BD0, &end, gView->unk3C);
   D_8006A5B4 = 3;
   end.x += start.x;
   end.y += start.y;

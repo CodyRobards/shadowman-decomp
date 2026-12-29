@@ -49,11 +49,11 @@ void func_8024EE04(Arg8024EE04 *arg0)
     rec->timer -= D_80052770[1];
     if (rec->rising != 0) {
       if (obj->y - rec->target < KF(0x2030CC)) {
-        obj->y += D_80074BC0 * KF(0x2030D0);
+        obj->y += gFrameDelta * KF(0x2030D0);
       }
     } else {
       if (KF(0x2030D4) < obj->y - rec->target) {
-        obj->y -= D_80074BC0 * KF(0x2030D8);
+        obj->y -= gFrameDelta * KF(0x2030D8);
       }
     }
     break;
@@ -62,7 +62,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
       rec->state = 2;
     }
     if (obj->y > rec->target) {
-      obj->y -= D_80074BC0 * KF(0x2030DC);
+      obj->y -= gFrameDelta * KF(0x2030DC);
       if (obj->y <= rec->target) {
         obj->y = rec->target;
         rec->state = 0;
@@ -76,7 +76,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
         }
       }
     } else if (obj->y <= rec->target) {
-      obj->y += D_80074BC0 * KF(0x2030E0);
+      obj->y += gFrameDelta * KF(0x2030E0);
       if (rec->target <= obj->y) {
         obj->y = rec->target;
         rec->state = 0;

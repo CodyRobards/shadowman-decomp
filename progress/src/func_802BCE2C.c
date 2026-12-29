@@ -23,7 +23,7 @@ extern s32 gLevelId;
 extern s16 D_80075518[];
 extern s32 gCamera;
 extern TransitionMesh *D_800755CC;
-extern u8 D_80075F21;
+extern u8 gAreaId;
 extern s32 D_8007BE00;
 typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 D_8007BEA8;
@@ -48,7 +48,7 @@ void func_802BCE2C(void) {
     TransitionPoint *point;
     s32 i, untouched, moved, count, index;
 
-    D_80045440 += D_8004543C * __builtin_sqrtf(D_80045440) * D_80074BC0;
+    D_80045440 += D_8004543C * __builtin_sqrtf(D_80045440) * gFrameDelta;
     count = D_800755CC->count;
     transform(&center, &D_8007BEA8, (f32 *)&gView->matrix, &gView->scale);
     moved = 0;
@@ -96,7 +96,7 @@ void func_802BCE2C(void) {
                 index = 6;
             }
             D_8005E9CC = table.entries[index].value;
-            D_80075F21 = table.entries[index].id;
+            gAreaId = table.entries[index].id;
             func_8022B588((s32)D_8007DC30);
             func_8022B090();
         }

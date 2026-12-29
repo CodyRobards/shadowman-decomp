@@ -26,7 +26,7 @@ extern f32 D_80044E94;
 extern s32 D_80052774;
 extern f32 D_8005E6E8;
 extern s32 D_80072BD0;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern f32 D_800754F0;
 extern u8 D_80075518[];
 extern S75568 gCamera;
@@ -37,14 +37,14 @@ void func_802CC720(f32 arg0)
   if (gInputHeld & 4)
   {
     len = sqrtf(((gCamera.unkC * gCamera.unkC) + (gCamera.unk10 * gCamera.unk10)) + (gCamera.unk14 * gCamera.unk14));
-    gCamera.unk1C -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218718)))) * gStickXNeg;
-    D_80044E94 += ((len * D_80074BC0) * arg0) * gStickXPos;
+    gCamera.unk1C -= (gFrameDelta * (arg0 * (*((f32 *) 0x218718)))) * gStickXNeg;
+    D_80044E94 += ((len * gFrameDelta) * arg0) * gStickXPos;
   }
   if (gInputHeld & 8)
   {
     len = sqrtf(((gCamera.unkC * gCamera.unkC) + (gCamera.unk10 * gCamera.unk10)) + (gCamera.unk14 * gCamera.unk14));
-    gCamera.unk1C += (D_80074BC0 * (arg0 * (*((f32 *) 0x21871C)))) * gStickXPos;
-    D_80044E94 -= ((len * D_80074BC0) * arg0) * gStickXPos;
+    gCamera.unk1C += (gFrameDelta * (arg0 * (*((f32 *) 0x21871C)))) * gStickXPos;
+    D_80044E94 -= ((len * gFrameDelta) * arg0) * gStickXPos;
   }
   if (gInputHeld & 1)
   {
@@ -57,7 +57,7 @@ void func_802CC720(f32 arg0)
     {
       if (gCamera.unk18 < (*((f32 *) 0x218728)))
       {
-        gCamera.unk18 += (D_80074BC0 * (arg0 * (*((f32 *) 0x21872C)))) * gStickYPos;
+        gCamera.unk18 += (gFrameDelta * (arg0 * (*((f32 *) 0x21872C)))) * gStickYPos;
       }
     }
   }
@@ -65,7 +65,7 @@ void func_802CC720(f32 arg0)
   {
     if (gCamera.unk18 > (*((f32 *) 0x218730)))
     {
-      gCamera.unk18 -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218734)))) * gStickYNeg;
+      gCamera.unk18 -= (gFrameDelta * (arg0 * (*((f32 *) 0x218734)))) * gStickYNeg;
     }
   }
   for (i = 0; i < D_80052774; i++)

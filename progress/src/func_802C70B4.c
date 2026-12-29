@@ -1,7 +1,7 @@
 extern f32 gStickXNeg[];
 extern s32 gInputHeld;
 extern s32 gActorSlots[];
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern char D_80075518[];
 extern char gCamera[];
 s32 func_8023DF7C();
@@ -20,10 +20,10 @@ void func_802C70B4(void) {
     }
     if (gInputHeld & 4) {
         s = gCamera;
-        *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) - D_80074BC0 * gStickXNeg[0];
+        *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) - gFrameDelta * gStickXNeg[0];
     } else if (gInputHeld & 8) {
         s = gCamera;
-        *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) + D_80074BC0 * gStickXNeg[1];
+        *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) + gFrameDelta * gStickXNeg[1];
     }
     q = (char*)gActorSlots;
     if (*(s32 *)(q + 0xC) == 0 && *(s32 *)(q + 0x1C) == 0) {

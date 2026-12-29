@@ -2,7 +2,7 @@ s32 playSound(s32, void *, s32);
 s32 func_80109A78(s32);
 s32 func_8026E2F4(s32);
 void func_8026E26C(s32);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_80253BA0(void *arg0) {
     f32 step;
@@ -36,7 +36,7 @@ void func_80253BA0(void *arg0) {
         *(s32 *)(data + 8) = 3;
         return;
     case 3:
-        step = D_80074BC0 * *(f32 *)0x2033C0;
+        step = gFrameDelta * *(f32 *)0x2033C0;
         *(f32 *)(entity + 0x1C) = *(f32 *)(entity + 0x1C) - step;
         value = *(f32 *)(data + 0) + step;
         limit = *(f32 *)0x2033C4;

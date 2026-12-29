@@ -19,7 +19,7 @@ typedef struct {
 
 void playSound(s32, void *, s32);
 extern s32 D_8002D4B4;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_8025B2F0(Arg8025B2F0 *arg0) {
     Obj8025B2F0 *obj = arg0->obj;
@@ -54,7 +54,7 @@ void func_8025B2F0(Arg8025B2F0 *arg0) {
                 data->state = 1;
             }
         } else {
-            data->timer -= D_80074BC0;
+            data->timer -= gFrameDelta;
             if (data->timer < 0.0f) {
                 playSound(0x1D2, obj->pos, 0);
                 data->state = 0;

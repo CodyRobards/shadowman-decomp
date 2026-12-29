@@ -30,7 +30,7 @@ typedef struct {
 s32 func_80109918(void *, s32, s32);
 void func_80109A1C(s32);
 void func_8023B630(void *, void *, void *);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern S80075510 *D_80075510;
 
 void func_80258994(Arg80258994 *arg0) {
@@ -56,7 +56,7 @@ void func_80258994(Arg80258994 *arg0) {
         }
         break;
     case 2:
-        data->offset += D_80074BC0 * *(f32 *)0x203830;
+        data->offset += gFrameDelta * *(f32 *)0x203830;
         if (*(f32 *)0x203834 <= data->offset) {
             data->offset = *(f32 *)0x203834;
             data->state = 0;

@@ -187,9 +187,9 @@ void func_802630C8(Camera *arg0) {
     arg0->target.z = D_80030CD4.out.z;
     if (D_80030C74 != 0) {
         posRate = rotRate = 1.0f;
-    } else if (D_80074BC0 != 0.0f) {
-        posRate = D_80030C70 / D_80074BC0;
-        rotRate = D_80030C6C / D_80074BC0;
+    } else if (gFrameDelta != 0.0f) {
+        posRate = D_80030C70 / gFrameDelta;
+        rotRate = D_80030C6C / gFrameDelta;
     } else {
         posRate = D_80030C70;
         rotRate = D_80030C6C;

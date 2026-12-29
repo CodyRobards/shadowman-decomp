@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 playSound();
 s32 func_80255F0C();
 s32 func_8025B644();
-extern s32 D_80030C58;
+extern s32 gObjectListHeads;
 
 void func_802527F4(void *arg0) {
     f32 temp_fs0;
@@ -25,7 +25,7 @@ void func_802527F4(void *arg0) {
 
     func_8025B644();
     temp_s1 = M2C_FIELD(arg0, void **, 8);
-    var_s0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s1, s8 *, 0x71) * 4) + D_80030C58);
+    var_s0 = *(s32 *)*(s32 *)((M2C_FIELD(temp_s1, s8 *, 0x71) * 4) + gObjectListHeads);
     if (var_s0 != NULL) {
         temp_fs0 = *(f32 *)0x203318;
         do {

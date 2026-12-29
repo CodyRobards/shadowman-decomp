@@ -1,7 +1,7 @@
 typedef struct { u8 pad[0x28]; u8 *rows; u8 pad2[0xE]; u16 count; } Obj8022F17C;
 typedef struct { u8 pad[0x64]; Obj8022F17C *obj; u8 pad2[0x18]; s32 buf; } S80075568;
 typedef struct { u8 pad[0x30]; u32 flags; } S80075F20;
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 extern u8 D_8007BD98;
 extern s32 gLevelId;
 extern s32 D_8004563C;
@@ -23,7 +23,7 @@ void func_8022F17C(u8 arg0)
   s32 n;
   s32 n2;
   s32 idx;
-  if (D_8007DC04 != 5) {
+  if (gGameMode != 5) {
     switch (gLevelId) {
     case 9:
     case 12:

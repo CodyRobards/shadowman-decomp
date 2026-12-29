@@ -11,7 +11,7 @@ extern f32 D_8007BD94;
 extern s32 D_80044E90;
 extern Actor *D_8007BE7C;
 extern s32 D_24D44C;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern Camera gCamera;
 extern f32 D_8007BED0;
 extern View D_800453D8;
@@ -33,12 +33,12 @@ void func_802C8DBC(void) {
     D_80044E90 = 1;
     anim = D_8007BE7C->track->anim;
     if (anim->kind == &D_24D44C) {
-        D_8007BED0 += anim->move.y * D_80074BC0;
-        gCamera.rot.y += anim->move.y * D_80074BC0;
+        D_8007BED0 += anim->move.y * gFrameDelta;
+        gCamera.rot.y += anim->move.y * gFrameDelta;
         rot = D_8007BE7C->rot;
-        rot.x += anim->move.x * D_80074BC0;
-        rot.y += anim->move.y * D_80074BC0;
-        rot.z += anim->move.z * D_80074BC0;
+        rot.x += anim->move.x * gFrameDelta;
+        rot.y += anim->move.y * gFrameDelta;
+        rot.z += anim->move.z * gFrameDelta;
         func_80239C38(&rot, &mtx.r);
         dir.z = D_8007BD94;
         mulVec(&out, &mtx.r, &dir);

@@ -33,7 +33,7 @@ typedef struct { u8 pad0[0x24]; f32 x; f32 y; f32 z; u8 pad30[4]; s32 rot; } Bod
 extern s32 D_800458F0;
 extern Body *gBody;
 extern Entity *gActor;
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 extern s16 D_8007B0A2;
 extern u8 D_80052777;
 extern f32 gCamera[];
@@ -59,7 +59,7 @@ void update_actor_ai(void) {
     f32 dist;
     f32 dir[3];
 
-    if (D_800458F0 != 0 && D_8007DC04 != 5) {
+    if (D_800458F0 != 0 && gGameMode != 5) {
         func_80273BCC();
         func_80273E28();
         if (gBody->z < -9800.0f) {

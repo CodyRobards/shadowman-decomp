@@ -20,7 +20,7 @@ typedef struct {
     u8 unk28;
 } S3;
 
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern s32 D_8007558C;
 
 f32 func_802369D8(V3 *, V3 *);
@@ -113,13 +113,13 @@ case1:
                 do { do { playSound(0x164, (s32)&s1->unk24, 0); } while (0); } while (0);
                 s0->state = 1;
             }
-            s1->unk1C = s1->unk1C + D_80074BC0 * K_202DD0;
+            s1->unk1C = s1->unk1C + gFrameDelta * K_202DD0;
             goto sw_end;
         }
     } else {
         delta_2 = s1->unk1C - s0->unk4;
         if (K_202DD4 < delta_2) {
-            s1->unk1C = s1->unk1C - D_80074BC0 * K_202DD8;
+            s1->unk1C = s1->unk1C - gFrameDelta * K_202DD8;
             goto sw_end;
         }
     }
@@ -148,9 +148,9 @@ case3:
         goto sw_end;
     }
     if (0.0f < delta_3) {
-        s1->unk1C = s1->unk1C - D_80074BC0 * K_202DE4;
+        s1->unk1C = s1->unk1C - gFrameDelta * K_202DE4;
     } else {
-        s1->unk1C = s1->unk1C + D_80074BC0 * K_202DE8;
+        s1->unk1C = s1->unk1C + gFrameDelta * K_202DE8;
     }
     goto sw_end;
 

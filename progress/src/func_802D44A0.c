@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_8005E9CC;
-extern u8 D_80075F21;
+extern u8 gAreaId;
 
 void *func_802D44A0(void *arg0) {
     D_8005E9CC = M2C_FIELD(arg0, s32 *, 4);
-    D_80075F21 = M2C_FIELD(arg0, u8 *, 0xB);
+    gAreaId = M2C_FIELD(arg0, u8 *, 0xB);
     return arg0 + 0xC;
 }
 

@@ -3,7 +3,7 @@ M2C_UNK receiveMessage(M2C_UNK *, s32 *, M2C_UNK);
 M2C_UNK sendMessage(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 allocBuffer(M2C_UNK);
 M2C_UNK reportResult(s32, s32);
-M2C_UNK func_802D8C10(s32, s32);
+M2C_UNK loadGameData(s32, s32);
 u32 mapSaveReply(s32);
 extern M2C_UNK D_80046380;
 extern M2C_UNK D_8005901C;
@@ -38,7 +38,7 @@ void func_802D9180(s32 arg0) {
             reportResult(arg0, D_8007E06C);
             return;
         default:
-            func_802D8C10(arg0, temp_v0);
+            loadGameData(arg0, temp_v0);
             return;
     }
 }

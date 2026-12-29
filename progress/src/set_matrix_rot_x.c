@@ -1,8 +1,8 @@
 extern f32 func_801132A0(f32);
 extern f32 func_80113BE0(f32);
-extern f32 D_8002D360[];
+extern f32 gRotMatrix[];
 
-void func_802399E4(f32 arg0) {
+void set_matrix_rot_x(f32 arg0) {
     f32 a;
     f32 s;
     f32 c;
@@ -10,9 +10,9 @@ void func_802399E4(f32 arg0) {
     a = arg0 * *(f32 *)0x202494;
     s = func_80113BE0(a);
     c = func_801132A0(a);
-    D_8002D360[4] = c;
-    D_8002D360[5] = -s;
-    D_8002D360[7] = s;
-    D_8002D360[8] = c;
+    gRotMatrix[4] = c;
+    gRotMatrix[5] = -s;
+    gRotMatrix[7] = s;
+    gRotMatrix[8] = c;
 }
 

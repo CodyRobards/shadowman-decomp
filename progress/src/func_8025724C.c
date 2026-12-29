@@ -52,7 +52,7 @@ extern RoomList5724C D_20375C;
 extern s32 D_8002D2B4, D_800753E4, D_80052774;
 extern u32 D_8002D4B4;
 extern Vec5724C D_8002DFA8[];
-extern Node5724C **D_80030C58;
+extern Node5724C **gObjectListHeads;
 extern Node5724C *D_80075510;
 extern Instance5724C gCamera;
 extern Positions5724C D_80074F70;
@@ -91,7 +91,7 @@ void func_8025724C(Node5724C *self)
         startZ = obj->pos.z;
         state->startZ = 0.0f;
         state->originZ = startZ;
-        node = D_80030C58[obj->room]->next;
+        node = gObjectListHeads[obj->room]->next;
         if (node != NULL && state->partnerInstance == NULL) {
             f64 tolerance;
             (void)&tolerance;

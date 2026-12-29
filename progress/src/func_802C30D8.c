@@ -7,7 +7,7 @@ extern s16 D_80044EC6;
 extern f32 D_80045418;
 extern u16 D_8004541C;
 extern s32 D_800458B0;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern Rec18_30D8 D_80075518;
 extern Rec68_30D8 gCamera;
 extern Vec3_30D8 D_8007BDB8;
@@ -31,7 +31,7 @@ void func_802C30D8(void) {
         dx = D_8007BDB8.x - gCamera.pos.x;
         dy = D_8007BDB8.y - gCamera.pos.y;
         dz = D_8007BDB8.z - gCamera.pos.z;
-        if (dx * dx + dy * dy + dz * dz < D_80074BC0 * *(f32 *)0x2183C4) {
+        if (dx * dx + dy * dy + dz * dz < gFrameDelta * *(f32 *)0x2183C4) {
             func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x28, 2);
             D_800458B0 = 2;
             D_8007BED8 = gCamera.pos;

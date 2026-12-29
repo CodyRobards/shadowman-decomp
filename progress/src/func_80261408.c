@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80030C58;
+extern s32 gObjectListHeads;
 
 s32 func_80261408(void) {
-    return D_80030C58;
+    return gObjectListHeads;
 }
 

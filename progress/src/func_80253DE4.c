@@ -2,7 +2,7 @@ s32 playSound(s32, void *, s32);
 s32 func_80109A78(s32);
 s32 func_8026E26C(s32);
 s32 func_8026E2F4(s32);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_80253DE4(void *arg0) {
     f32 t;
@@ -45,7 +45,7 @@ void func_80253DE4(void *arg0) {
     case 2:
         t2 = *(f32 *)((s8 *)s0 + 0x28);
         if (*(f32 *)((s8 *)s1 + 8) < t2) {
-            t = t2 - D_80074BC0;
+            t = t2 - gFrameDelta;
             *(f32 *)((s8 *)s0 + 0x28) = t;
             t2 = *(f32 *)((s8 *)s1 + 8);
             if (t < t2) {

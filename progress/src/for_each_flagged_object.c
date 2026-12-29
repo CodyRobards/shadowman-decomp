@@ -1,7 +1,7 @@
 extern s32 D_8002D2B4;
 extern void **D_8002E0A0;
 extern s32 *D_80030C54;
-extern void **D_80030C58;
+extern void **gObjectListHeads;
 
 typedef struct Node {
     struct Node *next;
@@ -17,7 +17,7 @@ void for_each_flagged_object(void (*arg0)(void *, void *)) {
     void *info;
     s32 *s;
 
-    n = *(Node **)((void **)D_80030C58)[D_8002D2B4];
+    n = *(Node **)((void **)gObjectListHeads)[D_8002D2B4];
     while (n != NULL) {
         next = n->next;
         if (n->flags & 2) {
@@ -33,7 +33,7 @@ void for_each_flagged_object(void (*arg0)(void *, void *)) {
         s32 i;
         s = D_80030C54 + (D_8002D2B4 << 3);
         for (i = 0; s[i] != -1; i++) {
-            n = *(Node **)((void **)D_80030C58)[s[i]];
+            n = *(Node **)((void **)gObjectListHeads)[s[i]];
             while (n != NULL) {
                 next = n->next;
                 if (n->flags & 2) {

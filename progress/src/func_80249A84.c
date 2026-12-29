@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 typedef struct { unsigned char pad_0[24]; float field_18; unsigned char pad_1C[80]; void * field_6C; } __repair_record_temp_a0;
 void func_80249A84(void *arg0) {
@@ -27,7 +27,7 @@ void func_80249A84(void *arg0) {
     temp_v1 = *temp_a1;
     switch (temp_v1) {                              /* irregular */
     case 3:
-        temp_fv0 = ((__repair_record_temp_a0*)temp_a0)->field_18 + (D_80074BC0 * *(f32 *)0x202D90);
+        temp_fv0 = ((__repair_record_temp_a0*)temp_a0)->field_18 + (gFrameDelta * *(f32 *)0x202D90);
         ((__repair_record_temp_a0*)temp_a0)->field_18 = temp_fv0;
         if (*(f32 *)0x202D94 < temp_fv0) {
             *temp_a1 = 1;
@@ -35,7 +35,7 @@ void func_80249A84(void *arg0) {
         }
         return;
     case 4:
-        temp_fv0_2 = ((__repair_record_temp_a0*)temp_a0)->field_18 - (D_80074BC0 * *(f32 *)0x202D98);
+        temp_fv0_2 = ((__repair_record_temp_a0*)temp_a0)->field_18 - (gFrameDelta * *(f32 *)0x202D98);
         ((__repair_record_temp_a0*)temp_a0)->field_18 = temp_fv0_2;
         if (temp_fv0_2 < *(f32 *)0x202D9C) {
             *temp_a1 = 2;

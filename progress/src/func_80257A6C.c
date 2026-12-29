@@ -21,7 +21,7 @@ M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
 s32 func_8026E2F4(M2C_UNK);                         /* extern */
 extern M2C_UNK D_8002D390;
 extern M2C_UNK D_8002D3C0;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_80257A6C(void *arg0) {
     char sp10[0x30];
@@ -75,7 +75,7 @@ case1_six:
         M2C_FIELD(temp_s1, s32 *, 0) = 2;
         return;
     case 2:
-        temp_fv0 = M2C_FIELD(temp_s1, f32 *, 8) - (D_80074BC0 * *(f32 *)0x2037B4);
+        temp_fv0 = M2C_FIELD(temp_s1, f32 *, 8) - (gFrameDelta * *(f32 *)0x2037B4);
         temp_fv0f = *(f32 *)0x2037B8;
         M2C_FIELD(temp_s1, f32 *, 8) = temp_fv0;
         if (temp_fv0 < temp_fv0f) {

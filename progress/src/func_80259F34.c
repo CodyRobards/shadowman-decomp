@@ -34,7 +34,7 @@ void func_80259F34(Actor *arg0) {
         }
         break;
     case 2:
-        obj->pos.z += D_80074BC0 * *(f32 *)0x203914;
+        obj->pos.z += gFrameDelta * *(f32 *)0x203914;
         if (*(f32 *)0x203918 < obj->pos.z - data->saved.z) {
             obj->f7A = 0;
             data->state = 1;

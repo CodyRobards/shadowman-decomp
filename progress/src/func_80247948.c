@@ -2,7 +2,7 @@ typedef struct { char pad[0x24]; f32 x, y, z; } S;
 extern S gCamera;
 extern s32 D_800755F8;
 extern s32 D_8007BE5C;
-void func_80239FCC(void *, void *, void *);
+void transform_vec3(void *, void *, void *);
 void func_802478C0(void *, void *);
 void func_8024E094(void);
 
@@ -18,7 +18,7 @@ void func_80247948(void *arg0) {
         v[0] = gCamera.x - *(f32 *)(s0 + 0x24);
         v[1] = gCamera.y - *(f32 *)(s0 + 0x28);
         v[2] = gCamera.z - *(f32 *)(s0 + 0x2C);
-        func_80239FCC(v, w, s0 + 0x34);
+        transform_vec3(v, w, s0 + 0x34);
         if (!(w[0] > *(f32 *)0x202C78) || !(w[2] < 0.0f)) return;
     }
     func_802478C0((char *)s1 + 4, s0 + 0x24);

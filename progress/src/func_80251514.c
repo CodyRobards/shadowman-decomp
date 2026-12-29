@@ -13,7 +13,7 @@ typedef struct
   s32 c;
 } Words3;
 extern s32 D_8002D4A4;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 void playSound(s32, void *, s32);
 s32 func_80109918(void *, s32, s32);
 void func_80109A1C(s32);
@@ -49,7 +49,7 @@ void func_80251514(void *arg0)
       break;
 
     case 2:
-      *((f32 *) (d + 0x28)) = (*((f32 *) (d + 0x28))) + (D_80074BC0 * (*((f32 *) 0x20327C)));
+      *((f32 *) (d + 0x28)) = (*((f32 *) (d + 0x28))) + (gFrameDelta * (*((f32 *) 0x20327C)));
       if (r->f8 <= (*((f32 *) (d + 0x28))))
     {
       *((Words3 *) (d + 0x24)) = *((Words3 *) (&r->f4));

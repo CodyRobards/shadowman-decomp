@@ -84,7 +84,7 @@ extern s32 *D_80052778;
 extern u8 D_80059084;
 extern s32 D_80059818;
 extern u8 *gView;
-extern u8 D_800752D8[];
+extern u8 gMode0Camera[];
 extern s32 D_80075F50;
 extern s32 D_8007DAC0[];
 extern Global D_8007DB68;
@@ -129,8 +129,8 @@ void func_802D810C(void)
 
   func_80236750();
   func_80262CA0();
-  gView = D_800752D8;
-  *((f32 *) (D_800752D8 + 0x104)) = *((f32 *) 0x2D6D98);
+  gView = gMode0Camera;
+  *((f32 *) (gMode0Camera + 0x104)) = *((f32 *) 0x2D6D98);
   func_80296640();
   D_8007DB68.unk8 = func_80104BF0(&D_8004AE08, 0x36);
   switch ((u32) D_8007DB78.f90)

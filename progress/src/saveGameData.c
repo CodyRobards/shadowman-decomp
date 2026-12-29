@@ -20,7 +20,7 @@ extern s32 D_8007E03C;
 extern s32 D_8007E050;
 extern s32 D_8007E060;
 extern s32 D_8007E064;
-extern f32 D_8004DF10[2];
+extern f32 gAudioVolumes[2];
 extern u8 *allocBuffer(s32);
 extern u32 computeChecksum(u8 *, u32);
 extern s32 sendMessage(void *, void *, s32);
@@ -96,10 +96,10 @@ void saveGameData(s32 task)
     header.bits.enabledA = settings[0xC] != 0;
     header.bits.enabledB = settings[0xD] != 0;
   }
-  byte = inline_fn(save_byte_from_float(D_8004DF10[0] * (*((f32 *) 0x2D6DA0)), *((f32 *) 0x2D6DA4)));
+  byte = inline_fn(save_byte_from_float(gAudioVolumes[0] * (*((f32 *) 0x2D6DA0)), *((f32 *) 0x2D6DA4)));
   header.bytes[3] = byte;
   {
-    f32 value = D_8004DF10[1] * *(f32 *)0x2D6DA8;
+    f32 value = gAudioVolumes[1] * *(f32 *)0x2D6DA8;
     f32 limit = *(f32 *)0x2D6DAC;
     if (!(limit <= value)) {
       byte = (s32)value;

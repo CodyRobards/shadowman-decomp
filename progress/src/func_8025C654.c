@@ -11,7 +11,7 @@ extern s32 D_80045BBC;
 extern s32 D_80045C38;
 extern s8 D_80075F20;
 extern s8 D_8007DB78[];
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 extern u8 D_80000320;
 extern u8 D_80000321;
 extern u8 D_20A020[];
@@ -19,7 +19,7 @@ void func_8025C654(void) {
     u32 mode;
     func_802D0850(D_20A020);
     D_80045C38 = -1;
-    mode = D_8007DC04;
+    mode = gGameMode;
     switch (mode) {
     case 0:
         D_8007DB78[1] = 0;

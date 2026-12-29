@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80255FC0(void *);                      /* extern */
 M2C_UNK func_8025676C(void *);                      /* extern */
-extern void *D_80030C58;
+extern void *gObjectListHeads;
 
 void func_802566A8(void) {
     void *var_s0;
     void *var_s0_2;
 
-    var_s0 = *M2C_FIELD(D_80030C58, void ***, 0x18);
+    var_s0 = *M2C_FIELD(gObjectListHeads, void ***, 0x18);
     if (var_s0 != NULL) {
         do {
             if ((M2C_FIELD(var_s0, s32 *, 0x18) == 2) && (M2C_FIELD(var_s0, s16 *, 0x14) == 0x130)) {
@@ -29,7 +29,7 @@ void func_802566A8(void) {
             var_s0 = M2C_FIELD(var_s0, void **, 0);
         } while (var_s0 != NULL);
     }
-    var_s0_2 = *M2C_FIELD(D_80030C58, void ***, 0x18);
+    var_s0_2 = *M2C_FIELD(gObjectListHeads, void ***, 0x18);
     if (var_s0_2 != NULL) {
         do {
             if ((M2C_FIELD(var_s0_2, s32 *, 0x18) == 2) && (M2C_FIELD(var_s0_2, s16 *, 0x14) == 0x131)) {

@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80231198(void *, f32, void *);         /* extern */
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_80263D48(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv0f;
     void *temp_a0;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0xC) + (M2C_FIELD(arg0, f32 *, 0x10) * D_80074BC0);
+    temp_fv0 = M2C_FIELD(arg0, f32 *, 0xC) + (M2C_FIELD(arg0, f32 *, 0x10) * gFrameDelta);
     temp_a0 = M2C_FIELD(arg0, void **, 0x14);
     M2C_FIELD(arg0, f32 *, 0xC) = temp_fv0;
     temp_fv0f = (f32) (M2C_FIELD(temp_a0, u16 *, 8) - 0x14);

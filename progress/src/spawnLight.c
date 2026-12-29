@@ -2,7 +2,7 @@ extern s32 D_80036BDC;
 extern char D_80036BE8[];
 void *func_80296BC0(s32, s32, char *);
 
-void *func_8029F644(s32 arg0, f32 arg1, s8 arg2, s8 arg3, s8 arg4) {
+void *spawnLight(s32 arg0, f32 arg1, s8 arg2, s8 arg3, s8 arg4) {
     s32 temp_a1;
     s32 var_a2;
     void *temp_v0;

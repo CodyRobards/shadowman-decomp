@@ -50,7 +50,7 @@ extern void func_8023E724(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void func_802401D0(void *, Vec3f *, f32);
 extern void func_802645F0(s32, Vec3f *, Vec3f *);
 extern void func_80265E80(Vec3f *, s32);
-extern void *func_802A1140(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+extern void *spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
 extern s32 func_802A5EC4(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void func_802A6548(void *, s32);
@@ -194,7 +194,7 @@ void spawnEffectBurst(s32 mode)
       x = inline_fn(*((f32 *) 0x20DE78)) + (*((f32 *) 0x20DE7C));
       y = randomScaled(*((f32 *) 0x20DE80)) + (*((f32 *) 0x20DE84));
       i++;
-      func_802A1140(&position, &velocity, 0.96f, x, y, 0x1C, (f32) (randomNext() % 3), color, color, color, 0);
+      spawnEffect(&position, &velocity, 0.96f, x, y, 0x1C, (f32) (randomNext() % 3), color, color, color, 0);
     }
     while (i < 4U);
     i = 0;
@@ -218,7 +218,7 @@ void spawnEffectBurst(s32 mode)
       x = inline_fn(*((f32 *) 0x20DE94)) + (*((f32 *) 0x20DE98));
       y = inline_fn(*((f32 *) 0x20DE9C)) + (*((f32 *) 0x20DEA0));
       i++;
-      func_802A1140(&position, &velocity, 0.94f, x, y, 0x1C, (f32) (randomNext() % 3), color, color, color, 0);
+      spawnEffect(&position, &velocity, 0.94f, x, y, 0x1C, (f32) (randomNext() % 3), color, color, color, 0);
     }
     while (i < 0x14U);
     func_8022B114(3, bias, bias, 0.0f);

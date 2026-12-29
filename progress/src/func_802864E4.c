@@ -18,7 +18,7 @@ M2C_UNK force_play_actor_anim(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80286578(void *);                      /* extern */
 extern s32 D_800458F0;
 extern void *gActor;
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 
 void func_802864E4(void) {
     void **__base_D_8007AFF8;
@@ -28,7 +28,7 @@ void func_802864E4(void) {
     force_play_actor_anim(0xD, 0x64);
     M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) | 0x80);
     M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) | 0x1000);
-    if ((D_800458F0 != 0) && (D_8007DC04 != 5)) {
+    if ((D_800458F0 != 0) && (gGameMode != 5)) {
         func_80286578((*__base_D_8007AFF8));
     }
     func_8027006C();

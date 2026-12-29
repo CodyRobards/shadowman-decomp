@@ -33,7 +33,7 @@ extern void *D_80045930[], *D_80045938, *D_80045A78;
 extern u8 *D_80045AB4;
 extern void *D_8007BF58;
 extern u8 D_8005E9E4[3], D_80069730[3];
-extern u8 D_8007C2E1, D_8007DB7E, D_8007DC04, D_80045C48, D_80045C50, D_8002C1BC;
+extern u8 D_8007C2E1, D_8007DB7E, gGameMode, D_80045C48, D_80045C50, D_8002C1BC;
 extern f32 D_80045C4C;
 extern s16 D_8004E050;
 extern s32 D_8007DC08;
@@ -254,7 +254,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_8027006C();
         return cmd->next;
     case 35:
-        if (D_8007DC04 == 4) {
+        if (gGameMode == 4) {
             func_80268ED8(3, 9000);
         }
         return cmd->next;

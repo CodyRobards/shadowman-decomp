@@ -6,7 +6,7 @@ extern void func_801186D0(void *, void *, s16);
 extern void func_80229178(s32, void *, s32, s32);
 extern void func_8026E4E8(void *, s32);
 extern s32 abs(s32);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern s32 D_80074BF4;
 extern s32 D_80052768;
 extern s32 D_80059690;
@@ -20,7 +20,7 @@ void func_80229320(Rec0 *arg0) {
     if (D_80074BF4 & 1) {
         o = (Obj *)arg0->obj;
         if (o->s_7A == 1) {
-            o->f_10 = o->f_10 - D_80074BC0;
+            o->f_10 = o->f_10 - gFrameDelta;
             o->s_7A = 0;
             D_80059690 = D_80052768;
             if (o->f_10 <= 0.0f) {

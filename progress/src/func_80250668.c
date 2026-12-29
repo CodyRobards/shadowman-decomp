@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK func_80254840(void *, f32);             /* extern */
 M2C_UNK func_8026E4CC(void *, M2C_UNK);             /* extern */
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 typedef struct { s32 w[3]; } __repair_words3;
 typedef struct { s32 f0; s32 f4; u8 pad_8[0x4]; s32 fC; s32 f10; u8 pad_14[0x4]; s32 f18; s32 f1C; } PtrRec_temp_s1;
@@ -62,7 +62,7 @@ state1:
     }
     return;
 state2:
-    __repair_temp_fv1_1 = M2C_FIELD(temp_s0, f32 *, 0x28) + ((f32) ((PtrRec_temp_s1 *) temp_s1)->f1C * D_80074BC0);
+    __repair_temp_fv1_1 = M2C_FIELD(temp_s0, f32 *, 0x28) + ((f32) ((PtrRec_temp_s1 *) temp_s1)->f1C * gFrameDelta);
     M2C_FIELD(temp_s0, f32 *, 0x28) = __repair_temp_fv1_1;
     temp_fv0 = M2C_FIELD(temp_s1, f32 *, 8);
     if (temp_fv0 <= __repair_temp_fv1_1) {

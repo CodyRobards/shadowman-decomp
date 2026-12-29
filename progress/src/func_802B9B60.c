@@ -9,7 +9,7 @@ s32 randomNext();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
-void func_802A1140(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawnEffect(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802B9B60(s32 arg0, unsigned short arg1, void *arg2)
 {
   f32 sp30[3];
@@ -55,7 +55,7 @@ void func_802B9B60(s32 arg0, unsigned short arg1, void *arg2)
       sp40.z = randomOffset(temp_fs1f);
       temp_fs0_2 = randomScaled(*((f32 *) 0x217EDC)) + (*((f32 *) 0x217EE0));
       temp_fs0f_2 = randomOffset(temp_fs1_2) + (*((f32 *) 0x217EE4));
-      func_802A1140(sp30, &sp40.x, 0.95f, temp_fs0_2, temp_fs0f_2, 0x1C, (f32) (randomNext() % 3), 0, 0, 0, 1);
+      spawnEffect(sp30, &sp40.x, 0.95f, temp_fs0_2, temp_fs0f_2, 0x1C, (f32) (randomNext() % 3), 0, 0, 0, 1);
     }
     var_s0_2 += 1;
   }

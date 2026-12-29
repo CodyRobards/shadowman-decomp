@@ -30,7 +30,7 @@ void func_8022E848(VecA550 *, VecA550 *, f32, s32, s32, s32, s32, u8 *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8025B6C0(void);
-void func_802A1140(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+void spawnEffect(VecA550 *, VecA550 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
 void func_8025A550(ObjectA550 *obj)
 {
@@ -127,7 +127,7 @@ void func_8025A550(ObjectA550 *obj)
         velocity.x = randomOffset(1.0f);
         velocity.y = randomScaled(0.2f);
         velocity.z = randomOffset(1.0f);
-        func_802A1140(&point, &velocity, 0.96f, randomScaled(2.0f) + 4.0f, randomScaled(10.0f) + 30.0f, 0x1C, (f32) (((s32) randomNext()) % 3), 200, 0, 255, 0);
+        spawnEffect(&point, &velocity, 0.96f, randomScaled(2.0f) + 4.0f, randomScaled(10.0f) + 30.0f, 0x1C, (f32) (((s32) randomNext()) % 3), 200, 0, 255, 0);
       }
       break;
     }

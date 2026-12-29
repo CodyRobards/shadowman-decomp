@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0xC]; VecB pos0C; u8 pad18[0x54]; PathB *path; } TgtB;
 typedef struct { u8 pad0[8]; TgtB *actor; } ObjB;
 void calcAnglesToTarget(void *, void *, f32 *);
 void func_80239A3C(f32);
-void func_80239FCC(void *, void *, void *);
+void transform_vec3(void *, void *, void *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
 extern KindB gWeaponInfo[];
 extern s32 D_8002D390;
@@ -69,7 +69,7 @@ void func_802BB6C4(ObjB *arg0)
           }
           func_80239A3C(rot.y);
           if (D_800458F0 == 0) {
-            func_80239FCC(&gCamera.pos0C, &m28, &D_8002D390);
+            transform_vec3(&gCamera.pos0C, &m28, &D_8002D390);
             func_8023A0DC(0.0f, 0.0f, -4.0f, &move, &D_8002D390);
             gCamera.pos0C.x += move.x;
             gCamera.pos0C.z += move.z;
@@ -80,7 +80,7 @@ void func_802BB6C4(ObjB *arg0)
             }
             if (path->b3C != 3) {
               func_80239A3C(rot.y + 180.0f);
-              func_80239FCC(&actor->pos0C, &m28, &D_8002D390);
+              transform_vec3(&actor->pos0C, &m28, &D_8002D390);
               if (m28.z > 0.5f) {
                 func_8023A0DC(0.0f, 0.0f, -5.0f, &move, &D_8002D390);
                 actor->pos0C.x += move.x;

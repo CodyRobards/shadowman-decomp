@@ -10,7 +10,7 @@ extern u8 D_8007BE64[];
 extern u8 D_8007BE80[];
 extern u8 D_8007BD98[];
 extern f32 D_8007BE90;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 s32 traceLineOfSight(void *, f32 *, f32, s32);
 void func_802BD554(void) {
@@ -33,7 +33,7 @@ void func_802BD554(void) {
     D_8007BE64[1] = D_8005E9E4[1];
     D_8007BE64[2] = D_8005E9E4[2];
     sp10[0] = (D_8002D2C8 * temp_fv1f) + *(f32 *)(base + 0x24);
-    temp_fs0 = D_80074BC0 * 0.09f;
+    temp_fs0 = gFrameDelta * 0.09f;
     sp10[1] = (D_8002D2CC * temp_fv1f) + *(f32 *)(base + 0x28);
     sp10[2] = (D_8002D2D0 * temp_fv1f) + *(f32 *)(base + 0x2C);
     if (traceLineOfSight(base + 0x24, sp10, 8.0f, 1) != 0) {

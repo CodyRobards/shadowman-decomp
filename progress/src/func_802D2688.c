@@ -1,4 +1,4 @@
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern f32 D_8007DB8C;
 extern char D_8007C1AC[];
 extern s32 D_8007C300;
@@ -25,21 +25,21 @@ void func_802D2688(s32 arg0, s32 arg1) {
     p[0x1F8 / 4] += vec[1] * scale;
     p[0x1FC / 4] += vec[2] * scale;
     if (D_8007C300 > 0) {
-        D_8007C300 = (s32)((f32)D_8007C300 - D_80074BC0);
+        D_8007C300 = (s32)((f32)D_8007C300 - gFrameDelta);
         if (D_8007C300 <= 0) {
             D_8007C30C = 0.0f;
             D_8007C300 = 0;
         }
     }
     if (D_8007C304 > 0) {
-        D_8007C304 = (s32)((f32)D_8007C304 - D_80074BC0);
+        D_8007C304 = (s32)((f32)D_8007C304 - gFrameDelta);
         if (D_8007C304 <= 0) {
             D_8007C310 = 0.0f;
             D_8007C304 = 0;
         }
     }
     if (D_8007C308 > 0) {
-        D_8007C308 = (s32)((f32)D_8007C308 - D_80074BC0);
+        D_8007C308 = (s32)((f32)D_8007C308 - gFrameDelta);
         if (D_8007C308 <= 0) {
             D_8007C314 = 0.0f;
             D_8007C308 = 0;

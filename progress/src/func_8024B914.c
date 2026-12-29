@@ -40,7 +40,7 @@ void func_8024B914(A8024B914 *arg0) {
         }
         break;
     case 2:
-        obj->f1C += D_80074BC0;
+        obj->f1C += gFrameDelta;
         if (data->fC + *(f32 *)0x202E78 <= obj->f1C) {
             data->state = 1;
             obj->f1C = data->fC + *(f32 *)0x202E78;

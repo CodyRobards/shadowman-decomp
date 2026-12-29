@@ -42,7 +42,7 @@ extern s32 D_8002D4AC;
 extern SfxPair D_8002DD94[];
 extern s32 D_80072C34;
 extern s32 gLevelId;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 void func_802528CC(LiftArg *arg0)
 {
   LiftObj *obj;
@@ -86,7 +86,7 @@ void func_802528CC(LiftArg *arg0)
         break;
 
       case 2:
-        obj->pos.y -= D_80074BC0 * (*((f32 *) 0x203324));
+        obj->pos.y -= gFrameDelta * (*((f32 *) 0x203324));
         if (obj->pos.y < st->target)
       {
         obj->pos.y = st->target;
@@ -113,7 +113,7 @@ void func_802528CC(LiftArg *arg0)
         break;
 
       case 2:
-        obj->pos.y += D_80074BC0 * (*((f32 *) 0x203328));
+        obj->pos.y += gFrameDelta * (*((f32 *) 0x203328));
         if (st->target < obj->pos.y)
       {
         obj->pos.y = st->target;
@@ -125,7 +125,7 @@ void func_802528CC(LiftArg *arg0)
         break;
 
       case 4:
-        obj->pos.y -= D_80074BC0 * (*((f32 *) 0x20332C));
+        obj->pos.y -= gFrameDelta * (*((f32 *) 0x20332C));
         if (obj->pos.y < st->target)
       {
         obj->pos.y = st->target;

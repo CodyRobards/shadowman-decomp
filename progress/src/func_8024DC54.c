@@ -61,9 +61,9 @@ void func_8024DC54(Event *event) {
         }
         goto orbit;
     case 3:
-        a->pos.x += D_80074BC0 * m->vel.x;
-        a->pos.y += D_80074BC0 * m->vel.y;
-        a->pos.z += D_80074BC0 * m->vel.z;
+        a->pos.x += gFrameDelta * m->vel.x;
+        a->pos.y += gFrameDelta * m->vel.y;
+        a->pos.z += gFrameDelta * m->vel.z;
         if (a->trigger == 1) {
             m->phase = 4;
             m->ramp = 300;

@@ -1,6 +1,6 @@
 f32 func_8023B800();
 s32 func_802759FC();
-extern s32 D_80030C5C;
+extern s32 gTeamListHeads;
 
 s32 func_80254840(void *arg0, f32 arg1) {
     void *temp_s2;
@@ -8,7 +8,7 @@ s32 func_80254840(void *arg0, f32 arg1) {
     void *var_s0;
     void *temp_s1;
 
-    var_s0 = *(s32 *)*(s32 *)(((*(s8 *)((char *)(arg0) + 0x71)) * 4) + D_80030C5C);
+    var_s0 = *(s32 *)*(s32 *)(((*(s8 *)((char *)(arg0) + 0x71)) * 4) + gTeamListHeads);
     var_s3 = 0;
     if (var_s0 != NULL) {
         temp_s2 = (void *)((char *)arg0 + 0x24);

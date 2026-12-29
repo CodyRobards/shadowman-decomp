@@ -34,7 +34,7 @@ extern f32 screenScaleX, screenScaleY;
 extern MenuEntry D_80030630[];
 extern const char *D_80030BD4[], *D_80030BEC[], *D_80030C04[], *D_80030C1C[];
 extern u32 D_80052774;
-extern s32 D_800590B0;
+extern s32 gPadButtons;
 extern VideoConfig gActionButtonMap;
 extern s32 *D_80074C20;
 extern u8 D_80074C32, D_80074C33, D_80074C34, D_80074C35, D_80074C36;
@@ -70,7 +70,7 @@ void func_8025E214(void) {
     if ((D_80030630[D_80074C36].flags & 8) && (D_80030630[D_80074C36].flags & D_80074C32)) {
         textY = 0;
         color.r = color.g = color.b = color.a = 255;
-        if (D_800590B0 == 0 && D_80030630[D_80074C36].detailType != 2) {
+        if (gPadButtons == 0 && D_80030630[D_80074C36].detailType != 2) {
             D_80074C40 += D_80052774;
             if (D_80074C40 >= 360.0f) {
                 D_80074C40 -= 360.0f;

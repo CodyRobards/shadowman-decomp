@@ -6,7 +6,7 @@ typedef struct { s16 a, b, c, d; } S252;
 extern O252 gCamera;
 extern S252 D_8002DD94[];
 extern s32 D_8002D4A8, D_8002D4AC, D_80072C38, gLevelId;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 s32 playSound(s16 arg0, s32 arg1, s32 arg2);
 void func_80109A78(s32 arg0);
 
@@ -43,7 +43,7 @@ void func_80252BF8(A252 *arg0) {
             }
             break;
         case 2:
-            step = D_80074BC0 * *(f32 *)0x203338;
+            step = gFrameDelta * *(f32 *)0x203338;
             o->pos.y += step;
             gCamera.pos.y += step;
             if (o->pos.y > d->t) {
@@ -54,7 +54,7 @@ void func_80252BF8(A252 *arg0) {
             }
             break;
         case 4:
-            o->pos.y -= D_80074BC0 * *(f32 *)0x20333C;
+            o->pos.y -= gFrameDelta * *(f32 *)0x20333C;
             if (o->pos.y < d->t) {
                 o->pos.y = d->t;
                 d->state = 3;

@@ -75,7 +75,7 @@ extern u8 D_8007BDF8;
 extern s32 D_8007BE2C, D_8007BE7C;
 extern struct { s32 x, y; } D_8007BE98;
 extern Save D_8007DB78;
-extern u8 D_8007DB79, D_8007DC04, D_8007DC05;
+extern u8 D_8007DB79, gGameMode, D_8007DC05;
 
 void *func_801043F8(s32, s32, s32);
 s32 func_8021DD0C(void *, s16);
@@ -140,7 +140,7 @@ void func_802BFE08(void)
     D_80045438 = gCamera.m34;
     gCamera.m68 = 0;
     gCamera.m30 = 1.0f;
-    if (gLevelId == 0x10 && (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3 || D_8007DC04 == 4)) {
+    if (gLevelId == 0x10 && (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3 || gGameMode == 4)) {
         if (D_8004563C < 2) {
             index = 5;
             D_8007BDF8 = 0;

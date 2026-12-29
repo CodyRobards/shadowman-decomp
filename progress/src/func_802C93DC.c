@@ -24,7 +24,7 @@ extern s32 gInputPressed;
 extern s32 gActorSlots[];
 extern s32 D_80052770[];
 extern s32 D_8006A5B4;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern s32 D_80075518;
 extern Obj93 gCamera;
 extern s32 D_8007558C;
@@ -71,12 +71,12 @@ void func_802C93DC(void)
     f32 d;
     if (D_8007BE30 == -1)
     {
-      d = *(f32 *)((s8 *)&D_8007BD94) + D_80074BC0 * *(f32 *)0x2185B8;
+      d = *(f32 *)((s8 *)&D_8007BD94) + gFrameDelta * *(f32 *)0x2185B8;
       *(f32 *)((s8 *)&D_8007BD94) = d;
     }
     else
     {
-      d = *(f32 *)((s8 *)&D_8007BD94) - D_80074BC0 * *(f32 *)0x2185BC;
+      d = *(f32 *)((s8 *)&D_8007BD94) - gFrameDelta * *(f32 *)0x2185BC;
       *(f32 *)((s8 *)&D_8007BD94) = d;
     }
   }

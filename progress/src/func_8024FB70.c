@@ -38,7 +38,7 @@ void func_8024FB70(Arg8024FB70 *arg0) {
         }
         break;
     case 4:
-        step = -(D_80074BC0 * *(f32 *)0x203160);
+        step = -(gFrameDelta * *(f32 *)0x203160);
         st->timer -= step;
         if (st->timer >= st->limit) {
             step += st->timer - st->limit;
@@ -57,7 +57,7 @@ void func_8024FB70(Arg8024FB70 *arg0) {
         }
         break;
     case 6:
-        step = -(D_80074BC0 * 2.0f);
+        step = -(gFrameDelta * 2.0f);
         st->timer -= step;
         if (st->timer >= st->limit) {
             step += st->timer - st->limit;

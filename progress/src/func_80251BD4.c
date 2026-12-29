@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0xC]; Vec off; } Info;
 typedef struct { u8 pad0[8]; Obj *obj; Info *info; } Arg;
 extern void func_80254840(Obj *, f32);
 extern f32 func_802369D8(void *, Vec *);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern u8 D_8007558C[];
 
 static __inline__ void rotate(Vec *out, Vec *in, f32 (*m)[3]) {
@@ -46,7 +46,7 @@ void func_80251BD4(Arg *a0) {
             }
             break;
         case 4:
-            s->t -= D_80074BC0 * *(f32 *)0x2032CC;
+            s->t -= gFrameDelta * *(f32 *)0x2032CC;
             if (s->t <= 0.0f) {
                 s->t = 0.0f;
                 s->state = 2;
@@ -62,7 +62,7 @@ void func_80251BD4(Arg *a0) {
             obj->pos.z = s->pos.z + out.z;
             break;
         case 3:
-            s->t += D_80074BC0 * *(f32 *)0x2032D0;
+            s->t += gFrameDelta * *(f32 *)0x2032D0;
             if (*(f32 *)0x2032D4 <= s->t) {
                 s->t = *(f32 *)0x2032D4;
                 s->state = 5;

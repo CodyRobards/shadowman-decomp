@@ -17,12 +17,12 @@ M2C_UNK func_80268E6C(M2C_UNK, s32);                /* extern */
 M2C_UNK func_8026B618(s32, M2C_UNK);                /* extern */
 M2C_UNK func_8026B718(s32, M2C_UNK);                /* extern */
 s32 func_8026B72C(s32);                             /* extern */
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_802CD7F0(s32 arg0) {
     f32 temp_fs0;
 
-    temp_fs0 = D_80074BC0 * ((f32) get_state_value(3) * *(f32 *)0x2187FC) * *(f32 *)0x218800;
+    temp_fs0 = gFrameDelta * ((f32) get_state_value(3) * *(f32 *)0x2187FC) * *(f32 *)0x218800;
     if ((*(f32 *)0x218804 <= (f32) get_state_value(4)) && (func_8026B72C(arg0) <= 0)) {
         func_8026B618(arg0, 1);
         func_8026B718(arg0, -1);

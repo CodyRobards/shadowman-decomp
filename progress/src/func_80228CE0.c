@@ -19,7 +19,7 @@ extern s8 D_8002C1BC;
 extern Font *D_8002D180[];
 extern s32 *D_80052778;
 extern Rec670 D_80059670;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern s32 D_8007BF58;
 
 void func_80228CE0(void)
@@ -30,7 +30,7 @@ void func_80228CE0(void)
     s32 font;
 
     str = D_80059670.f4;
-    D_80059670.f8 -= D_80074BC0 * *(f32 *)0x201440;
+    D_80059670.f8 -= gFrameDelta * *(f32 *)0x201440;
     y = D_80059670.f8 + D_80059670.fC;
     if (*str == 0) {
         if (D_80059670.f10 != 0) {

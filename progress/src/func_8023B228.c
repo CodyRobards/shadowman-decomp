@@ -78,9 +78,9 @@ void func_8023B228(AnimEntity *entity) {
     f32 end;
 
     if (config->flags & 1) {
-        entity->drift.x += config->drift.x * D_80074BC0;
-        entity->drift.y += config->drift.y * D_80074BC0;
-        entity->drift.z += config->drift.z * D_80074BC0;
+        entity->drift.x += config->drift.x * gFrameDelta;
+        entity->drift.y += config->drift.y * gFrameDelta;
+        entity->drift.z += config->drift.z * gFrameDelta;
     }
     if (config->flags & 2) {
         if (state->frameMode != 0) {
@@ -146,7 +146,7 @@ void func_8023B228(AnimEntity *entity) {
                 motion->delta.z = 0.0f;
                 break;
             case 2:
-                motion->time += D_80074BC0 * motion->speed;
+                motion->time += gFrameDelta * motion->speed;
                 end = (f32)((s32)entry->limit->end - 10);
                 if (end <= motion->time) {
                     motion->time = end;
@@ -155,7 +155,7 @@ void func_8023B228(AnimEntity *entity) {
                 }
                 goto sample;
             case 1:
-                motion->time += D_80074BC0 * motion->speed;
+                motion->time += gFrameDelta * motion->speed;
                 end = (f32)((s32)entry->limit->end - 10);
                 if (end < motion->time) {
                     motion->time = 0.0f;

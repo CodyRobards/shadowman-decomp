@@ -35,7 +35,7 @@ extern MusicState D_8004DA90;
 extern MusicStream D_8004DAC0;
 extern u8 D_8004DAEC[];
 extern s32 D_8004AE90;
-extern f32 D_8004DF10[];
+extern f32 gAudioVolumes[];
 extern s32 *D_8001E598;
 s32 func_80104A14(s32);
 s32 func_80104BC0(s32 *, s32);
@@ -127,7 +127,7 @@ void func_80107E64(void)
     }
       if (D_8004DA90.loop)
     {
-      length = (s32) (D_8004DA90.requestedVolume * D_8004DF10[1]);
+      length = (s32) (D_8004DA90.requestedVolume * gAudioVolumes[1]);
       fadeTime = D_8004DA90.fadeTime;
       if (fadeTime != (-1))
       {
@@ -149,7 +149,7 @@ void func_80107E64(void)
     }
     else
     {
-      length = (s32) (D_8004DA90.requestedVolume * D_8004DF10[0]);
+      length = (s32) (D_8004DA90.requestedVolume * gAudioVolumes[0]);
     }
       if (length != D_8004DA90.volume)
     {
@@ -224,12 +224,12 @@ void func_80107E64(void)
       if (D_8004DA90.loop)
       {
         alSndpSetPitch(player, 0.5f);
-        D_8004DA90.volume = (s16) (D_8004DA90.requestedVolume * D_8004DF10[1]);
+        D_8004DA90.volume = (s16) (D_8004DA90.requestedVolume * gAudioVolumes[1]);
       }
       else
       {
         alSndpSetPitch(player, 0.3535567820072174f);
-        D_8004DA90.volume = (s16) (D_8004DA90.requestedVolume * D_8004DF10[0]);
+        D_8004DA90.volume = (s16) (D_8004DA90.requestedVolume * gAudioVolumes[0]);
       }
       alSndpSetVol(player, D_8004DA90.volume);
       alSndpSetPan(player, 63);

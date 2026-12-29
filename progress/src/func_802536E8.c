@@ -62,8 +62,8 @@ void func_802536E8(A536 *arg0) {
         }
         break;
     case 3:
-        o->pos.y += D_80074BC0;
-        d->box.maxY += D_80074BC0;
+        o->pos.y += gFrameDelta;
+        d->box.maxY += gFrameDelta;
         if (o->pos.y > d->t) {
             o->pos.y = d->t;
             d->state = 1;
@@ -74,8 +74,8 @@ void func_802536E8(A536 *arg0) {
         }
         break;
     case 4:
-        o->pos.y -= D_80074BC0;
-        d->box.maxY -= D_80074BC0;
+        o->pos.y -= gFrameDelta;
+        d->box.maxY -= gFrameDelta;
         if (o->pos.y < d->t) {
             o->pos.y = d->t;
             d->state = 1;

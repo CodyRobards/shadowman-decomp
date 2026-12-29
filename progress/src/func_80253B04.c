@@ -1,4 +1,4 @@
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 typedef struct { f32 a; f32 b; s32 st; } S1;
 typedef struct { char pad0[0x1C]; f32 f; char pad1[0x4C]; s32 p; s32 pad2; } S0;
 
@@ -18,7 +18,7 @@ void func_80253B04(void *arg0) {
         }
         return;
     case 1:
-        t = D_80074BC0 * *(f32 *)0x2033A0;
+        t = gFrameDelta * *(f32 *)0x2033A0;
         *(f32 *)(a0 + 0x1C) = *(f32 *)(a0 + 0x1C) + t;
         v1->a += t;
         if (*(f32 *)0x2033A4 <= v1->a) {

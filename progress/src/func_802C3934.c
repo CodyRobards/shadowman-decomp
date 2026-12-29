@@ -10,7 +10,7 @@ typedef struct {
 extern s32 gInputHeld;
 extern f32 gStickXNeg;
 extern f32 gStickXPos;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern S_D_80075518 D_80075518;
 extern s32 gCamera;
 void func_802C392C(void);
@@ -27,7 +27,7 @@ void func_802C3934(f32 arg0) {
     }
     if (flags & 4) {
         g = (u8 *)&gCamera;
-        FLD(g, 0x1C) -= ((2.0f * D_80074BC0) * arg0) * gStickXNeg;
+        FLD(g, 0x1C) -= ((2.0f * gFrameDelta) * arg0) * gStickXNeg;
         if (D_80075518.mode == 4) {
             t = *(f32 *)0x2183EC;
             FLD(D_80075518.obj, 0x1C) += (*(f32 *)0x2183E8 - FLD(D_80075518.obj, 0x1C)) * t;
@@ -41,7 +41,7 @@ void func_802C3934(f32 arg0) {
         }
     } else if (flags & 8) {
         g = (u8 *)&gCamera;
-        FLD(g, 0x1C) += ((2.0f * D_80074BC0) * arg0) * gStickXPos;
+        FLD(g, 0x1C) += ((2.0f * gFrameDelta) * arg0) * gStickXPos;
         if (D_80075518.mode == 4) {
             t = *(f32 *)0x2183FC;
             FLD(D_80075518.obj, 0x1C) += (*(f32 *)0x2183F8 - FLD(D_80075518.obj, 0x1C)) * t;

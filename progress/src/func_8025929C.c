@@ -23,7 +23,7 @@ void func_8025929C(void *arg0) {
         func_80109918((s8 *)temp_s1 + 0x24, 0x7F, -1);
         return;
     case 1:
-        temp_fv0 = *(f32 *)((s8 *)temp_s0 + 16) + (D_80074BC0 * *(f32 *)0x203890);
+        temp_fv0 = *(f32 *)((s8 *)temp_s0 + 16) + (gFrameDelta * *(f32 *)0x203890);
         temp_fs0 = *(f32 *)0x203894;
         *(f32 *)((s8 *)temp_s0 + 16) = temp_fv0;
         if (temp_fs0 < temp_fv0) {
@@ -34,7 +34,7 @@ void func_8025929C(void *arg0) {
         *(f32 *)((s8 *)temp_s1 + 0x24) = *(f32 *)((s8 *)temp_s0 + 4) + *(f32 *)((s8 *)temp_s0 + 16);
         return;
     case 2:
-        temp_fv0_2 = *(f32 *)((s8 *)temp_s0 + 16) - (D_80074BC0 * *(f32 *)0x203898);
+        temp_fv0_2 = *(f32 *)((s8 *)temp_s0 + 16) - (gFrameDelta * *(f32 *)0x203898);
         *(f32 *)((s8 *)temp_s0 + 16) = temp_fv0_2;
         if (temp_fv0_2 < 0.0f) {
             playSound(0x1D2, (s8 *)temp_s1 + 0x24, 0);

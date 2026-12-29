@@ -90,7 +90,7 @@ void func_8024C440(void *arg0)
           *((s32 *) (inline_fn(temp_s0) + 0x20)) = func_80109918(temp_s1 + 0x24, 0x7F, 0xF4);
         }
       }
-      temp_fv0f_3 = (*((f32 *) (inline_fn(temp_s0) + 4))) + (2.0f * D_80074BC0);
+      temp_fv0f_3 = (*((f32 *) (inline_fn(temp_s0) + 4))) + (2.0f * gFrameDelta);
       temp_fs0 = *((f32 *) 0x202EE4);
       *((f32 *) (inline_fn(temp_s0) + 4)) = temp_fv0f_3;
       if (temp_fs0 < temp_fv0f_3)
@@ -126,6 +126,6 @@ void func_8024C440(void *arg0)
       *((f32 *) (inline_fn(temp_s1) + 0x2C)) = (f32) (sp20[2] + (*((f32 *) (inline_fn(temp_s0) + 0x14))));
       return;
     }
-    *((f32 *) (inline_fn(temp_s0) + 4)) = (f32) (temp_fv0f_2 + D_80074BC0);
+    *((f32 *) (inline_fn(temp_s0) + 4)) = (f32) (temp_fv0f_2 + gFrameDelta);
   }
 }

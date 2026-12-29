@@ -1,17 +1,24 @@
+/* Per-level record in gLevels[]: the stage mode the current level runs under. */
 typedef struct {
     u8 pad00[8];
     const s16 mode;
     u8 pad0A[0x2A];
 } StageEntry;
+
+/* The two actor slots the player swaps between: the actor object each slot
+ * spawned, the actor type id assigned to it, and a flag raised while the slot
+ * is mid-swap. */
 typedef struct {
     s32 unk00;
-    s32 first;
-    s32 firstBusy;
+    s32 first;         /* actor type id in slot 0 */
+    s32 firstBusy;     /* slot 0 is mid-swap */
     u8 pad0C[8];
-    s32 second;
-    s32 secondBusy;
-} PendingPair;
+    s32 second;        /* actor type id in slot 1 */
+    s32 secondBusy;    /* slot 1 is mid-swap */
+} ActorSlots;
+/* Actor type ids waiting to be spawned into slot 0 / slot 1. */
 typedef struct { s32 first, second; } ActivePair;
+/* Scene request ids pending on channel 0, channel 1 and the shared channel. */
 typedef struct { s16 first, second, request; } RequestPair;
 
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
@@ -34,7 +41,7 @@ void stop_slot_sound(s32);
 extern const StageEntry gLevels[];
 extern s32 gInputHeld;
 extern s32 gInputPressed;
-extern PendingPair gActorSlots;
+extern ActorSlots gActorSlots;
 extern s32 D_8002DBE4;
 extern s32 D_8002DBE8;
 extern s32 D_80030E34;
@@ -49,15 +56,21 @@ extern s32 D_800755F8;
 extern s32 D_8007BD90;
 extern u8 D_8007DB98;
 
+/**
+ * Runs the controller handling for the game's two actor slots each frame:
+ * keeps the per-slot sounds in sync, spawns actors that were queued while both
+ * slots were empty, issues scene requests for the actors sitting in the slots,
+ * and turns D-pad presses into loading, restoring or unloading a slot's actor.
+ */
 void update_actor_slot_input(void) {
-    s32 stageIdx, index;
+    s32 secondId, levelIdx;
     const StageEntry *stages;
     RequestPair *requests;
     
     stages = gLevels;
-    index = gLevelId;
+    levelIdx = gLevelId;
 
-    { if (gLevels[index].mode == 1 && get_state_value(3)) {
+    { if (gLevels[levelIdx].mode == 1 && get_state_value(3)) {
         if (!get_state_value(4)) {
             stop_slot_sound(0);
             stop_slot_sound(1);
@@ -77,9 +90,10 @@ void update_actor_slot_input(void) {
         return;
     } }
     if (D_8007DB98 == 0) {
-        PendingPair *pending;
+        ActorSlots *pending;
         pending = &gActorSlots;
         if (pending->first != 0x1D && pending->second != 0x1D) {
+            /* Both slots are free: spawn whatever was queued into them. */
             if (pending->first == -1 && pending->second == pending->first) {
                 if (gQueuedActors.first != pending->second) {
                     if (pending->firstBusy == 0 && entity_is_available(gQueuedActors.first)) {
@@ -96,6 +110,7 @@ void update_actor_slot_input(void) {
                     D_80044E88 = -1;
                 }
             } else {
+                /* Something is already in a slot: drop the queued actor ids. */
                 gQueuedActors.second = -1;
                 gQueuedActors.first = -1;
             }
@@ -110,6 +125,7 @@ void update_actor_slot_input(void) {
         }
         load_second_slot_actor(1);
     }
+    /* While D-up is not held, each slot asks for its actor's scene. */
     if (D_800755F8 == 0 && !(gInputHeld & 0x800)) {
         if (gActorSlots.first == 6) {
             requests = &D_80075518;
@@ -137,17 +153,18 @@ void update_actor_slot_input(void) {
         }
     }
 check_pending:
+    /* Only act on a fresh D-pad press when the game is ready for one. */
     if (!((gQueuedInput | gInputPressed) & 0x700) || !func_802C13A8()) {
         return;
     }
     if ((u16)gQueuedInput & 0x400) {
-        PendingPair *pending;
+        ActorSlots *pending;
         pending = &gActorSlots;
-        if (pending->first != -1 || (stageIdx = pending->second) != pending->first) {
+        if (pending->first != -1 || (secondId = pending->second) != pending->first) {
             clear_slot_actors(0);
         } else {
             restore_slot_actors(0);
-            if (pending->first == stageIdx && pending->second == pending->first) {
+            if (pending->first == secondId && pending->second == pending->first) {
                 restore_second_slot_actor(1, 0);
             }
         }
@@ -177,5 +194,3 @@ check_pending:
         }
     }
 }
-
-

@@ -26,7 +26,7 @@ extern s32 D_80045F88;
 extern S52770 D_80052770;
 extern s32 *D_80052778;
 extern s32 D_800590C0;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern s32 D_800753E4;
 extern SBF58 D_8007BF58;
 extern u8 D_8007C328;
@@ -71,7 +71,7 @@ void func_802D6340(void) {
         }
     }
     if (D_80045C48 != 0) {
-        D_80045C4C -= D_80074BC0 * *(f32 *)0x21D410;
+        D_80045C4C -= gFrameDelta * *(f32 *)0x21D410;
         if (D_80045C4C < 0.0f) {
             D_80045C4C = 0.0f;
             D_80045C48 = 0;

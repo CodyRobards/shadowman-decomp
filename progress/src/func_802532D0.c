@@ -17,7 +17,7 @@ void func_8023A0DC(f32, f32, f32, void *, void *);
 M2C_UNK func_80254840(void *, f32);
 extern s32 D_8002DDA4;
 extern void *gView;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 #define sp18 (*(f32 *)(sp + 0x0))
 #define sp1C (*(f32 *)(sp + 0x4))
@@ -58,7 +58,7 @@ void func_802532D0(void *arg0) {
         return;
     case 4:
         temp_a0 = M2C_FIELD(temp_s0, s32 *, 0x20);
-        var_s2 = (s32) -(D_80074BC0 * *(f32 *)0x20337C);
+        var_s2 = (s32) -(gFrameDelta * *(f32 *)0x20337C);
         temp_v1_2 = M2C_FIELD(temp_s0, s32 *, 0x1C) - var_s2;
         M2C_FIELD(temp_s0, s32 *, 0x1C) = temp_v1_2;
         if (temp_v1_2 >= temp_a0) {

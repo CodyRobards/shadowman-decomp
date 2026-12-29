@@ -3,7 +3,7 @@ s32 setMem(void *, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 func_80299D50(s32, s32, void *, f32, f32, s32);
-s32 func_802A1140(s32, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawnEffect(s32, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802B9FBC(s32 arg0) {
     char sp30[16];
     f32 temp_fs0, temp_fs0_2, temp_fs0f;
@@ -15,7 +15,7 @@ void func_802B9FBC(s32 arg0) {
     if (!(randomNext() & 1)) {
         temp_fs0_2 = randomScaled(*(f32 *)0x217F1C) + *(f32 *)0x217F20;
         temp_fs0f = randomOffset(*(f32 *)0x217F20) + *(f32 *)0x217F24;
-        func_802A1140(arg0, sp30, 0.95f, temp_fs0_2, temp_fs0f, 0x1C, (f32)(randomNext() % 3), 0, 0, 0, 1);
+        spawnEffect(arg0, sp30, 0.95f, temp_fs0_2, temp_fs0f, 0x1C, (f32)(randomNext() % 3), 0, 0, 0, 1);
     }
 }
 

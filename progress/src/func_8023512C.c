@@ -50,7 +50,7 @@ extern void *D_80061A10;
 extern float sqrtf(float);
 
 void func_8023A0DC(f32, f32, f32, void *, void *);
-void func_80239FCC(void *, void *, void *);
+void transform_vec3(void *, void *, void *);
 
 void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
 {
@@ -97,7 +97,7 @@ s16 *__repair_phase_src;
     rel[0] = (rel[0] + a->posX) - b->posX;
     rel[1] = (rel[1] + a->posY) - b->posY;
     rel[2] = (rel[2] + a->posZ) - b->posZ;
-    func_80239FCC(relPtr, loc, b->mtx);
+    transform_vec3(relPtr, loc, b->mtx);
 
     tmp = sb[3];
     rb = tmp * tmp;

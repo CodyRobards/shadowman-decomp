@@ -24,7 +24,7 @@ extern s8 D_8004DAD4;
 extern s32 D_8004DAD8;
 extern G07BC0 D_8004DAE0;
 extern s32 D_8004DE90;
-extern F07BC0 D_8004DF10;
+extern F07BC0 gAudioVolumes;
 extern s16 D_8004DF18;
 extern s32 D_8004DF20;
 
@@ -46,8 +46,8 @@ void func_80107BC0(void) {
     D_8004DA90.unk8 = 0;
     D_8004DA90.unk18 = -1;
     v = *(f32 *)0x100580;
-    D_8004DF10.a = v;
-    D_8004DF10.b = v;
+    gAudioVolumes.a = v;
+    gAudioVolumes.b = v;
     for (i = 15; i >= 0; i--) {
         D_8004DAE0.a[i].unk0 = 0;
     }

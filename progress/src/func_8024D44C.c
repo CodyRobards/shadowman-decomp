@@ -42,7 +42,7 @@ typedef struct {
 extern MotionSound D_8002DC64[];
 extern s32 D_80052768;
 extern s32 D_80052774;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 s32 playSound(s16, void *, s32);
 void *func_80109918(void *, s32, s16);
 void func_80109A1C(void *);
@@ -117,9 +117,9 @@ void func_8024D44C(MotionEvent *event)
         }
         break;
     case 3:
-        actor->position.x += D_80074BC0 * motion->velocity.x;
-        actor->position.y += D_80074BC0 * motion->velocity.y;
-        actor->position.z += D_80074BC0 * motion->velocity.z;
+        actor->position.x += gFrameDelta * motion->velocity.x;
+        actor->position.y += gFrameDelta * motion->velocity.y;
+        actor->position.z += gFrameDelta * motion->velocity.z;
         if (actor->trigger == 1) {
             motion->phase = 4;
             motion->ramp = 300;

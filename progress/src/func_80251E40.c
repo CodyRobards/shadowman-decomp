@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *D_80073360;
-extern s8 D_80075F21;
+extern s8 gAreaId;
 
 void func_80251E40(void) {
     void *temp_a1;
 
     temp_a1 = M2C_FIELD(M2C_FIELD(D_80073360, void **, 8), void **, 0x6C);
-    if ((D_80075F21 == 3) || (D_80075F21 < 0)) {
+    if ((gAreaId == 3) || (gAreaId < 0)) {
         *M2C_FIELD(temp_a1, s32 **, 8) = 0xE;
         *M2C_FIELD(temp_a1, s32 **, 0xC) = 0xF;
         M2C_FIELD(temp_a1, s32 *, 4) = 0;

@@ -19,7 +19,7 @@ extern PalCycle D_8006A920[8];
 extern u8 D_8006A820[];
 extern s32 D_80052774;
 extern D_8006A710_t D_8006A710;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_80241EF8(void) {
     s32 i, n, j, range, v;
@@ -55,6 +55,6 @@ void func_80241EF8(void) {
     }
     D_8006A710.a -= D_80052774 * 8;
     if (D_8006A710.a < 0) D_8006A710.a += 0x1000;
-    D_8006A710.b += D_80074BC0 * *(f32 *)0x2027B0;
-    D_8006A710.c += D_80074BC0 * *(f32 *)0x2027B4;
+    D_8006A710.b += gFrameDelta * *(f32 *)0x2027B0;
+    D_8006A710.c += gFrameDelta * *(f32 *)0x2027B4;
 }

@@ -76,7 +76,7 @@ extern const PuzzleFlags D_203688;
 extern const PuzzleVec D_2036A4;
 extern s32 D_80052770[];
 extern s32 D_8002D2B4, D_8002D4B4, D_8005EA0C, D_80069738;
-extern PuzzleObject ***D_80030C58;
+extern PuzzleObject ***gObjectListHeads;
 extern PuzzleRoom *D_8005E9F0;
 extern PuzzleEffect *D_800698A0;
 
@@ -140,7 +140,7 @@ s32 __repair_phase_i;
         state->speed = PUZZLE_FLOAT(0x2036D0); }
         break;
     case 1:
-        node = *D_80030C58[model->room];
+        node = *gObjectListHeads[model->room];
         room = D_8005EA0C;
         i = 0;
         while (node != NULL) {
@@ -237,14 +237,14 @@ s32 __repair_phase_i;
             limit2 = state->speed;
             initial = PUZZLE_FLOAT(0x20371C);
             if (limit2 < initial) {
-                newSpeed = limit2 + D_80074BC0 * PUZZLE_FLOAT(0x203720);
+                newSpeed = limit2 + gFrameDelta * PUZZLE_FLOAT(0x203720);
                 state->speed = newSpeed;
                 if (initial < newSpeed) {
                     state->speed = initial;
                 }
             }
         }
-        state->angle += state->speed * D_80074BC0;
+        state->angle += state->speed * gFrameDelta;
         if (PUZZLE_FLOAT(0x203724) <= state->angle) {
             state->angle -= PUZZLE_FLOAT(0x203724);
         }

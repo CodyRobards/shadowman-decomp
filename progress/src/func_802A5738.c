@@ -3,7 +3,7 @@ s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 func_8023E724(void *, s32, void *, void *);
-s32 func_802A1140(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char D_80036B1C[];
 extern char D_80075518[];
 extern char D_8007DB88[];
@@ -53,7 +53,7 @@ void func_802A5738(void *arg0)
     sp30[1] = randomScaled(*((f32 *) 0x216264)) + (*((f32 *) 0x216268));
     c1.u = 0x3F733333;
     c2.u = 0x40C00000;
-    func_802A1140(arg0, sp30, c1.f, c2.f, *((f32 *) 0x21626C), 0x1C, (f32) (randomNext() % 3), 0xFF, 0, 0, 2);
+    spawnEffect(arg0, sp30, c1.f, c2.f, *((f32 *) 0x21626C), 0x1C, (f32) (randomNext() % 3), 0xFF, 0, 0, 2);
   }
   fv0 = (*((f32 *) (((char *) arg0) + 0x54))) - (*var_v0);
   *((f32 *) (((char *) arg0) + 0x54)) = fv0;

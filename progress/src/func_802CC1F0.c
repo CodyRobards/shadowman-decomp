@@ -20,7 +20,7 @@ s32 get_state_value();
 s32 func_80268E6C();
 extern char gLevels[];
 extern s32 gLevelId;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern s16 D_8007551C;
 extern u16 D_80075534;
 extern char D_8007558C[];
@@ -39,7 +39,7 @@ void func_802CC1F0(void) {
         if (D_800755F8 != 0) {
             __base_D_209890 = gLevels;
             if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
-                temp_s0 = func_80268E6C(2, (s32) -(D_80074BC0 * *(f32 *)0x2186F0));
+                temp_s0 = func_80268E6C(2, (s32) -(gFrameDelta * *(f32 *)0x2186F0));
                 if ((func_80108B30() == 0) && (get_state_value(2) < 0x1388) && (get_state_value(2) >= 0xFA1)) {
                     temp_ret = randomNext();
                     temp_v1 = temp_ret % 3;
@@ -71,7 +71,7 @@ block_15:
                 }
             }
         } else {
-            func_80268E6C(2, (s32) (D_80074BC0 * *(f32 *)0x2186F4));
+            func_80268E6C(2, (s32) (gFrameDelta * *(f32 *)0x2186F4));
         }
     }
 }

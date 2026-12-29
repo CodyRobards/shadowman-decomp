@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x1C]; f32 angle; u8 pad20[4]; u8 pos[0x48]; Spin_80251
 typedef struct { u8 pad0[8]; Obj_80251958 *obj; } Task_80251958;
 void *func_80109918(void *, s32, s32);
 void func_80109A1C(void *);
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_80251958(Task_80251958 *task) {
     Obj_80251958 *obj;
@@ -30,9 +30,9 @@ f32 __repair_phase_full;
         spin->sound = func_80109918(obj->pos, 0x7F, 0x192);
     case 2:
         if (spin->dir) {
-            obj->angle += spin->speed * D_80074BC0;
+            obj->angle += spin->speed * gFrameDelta;
         } else {
-            obj->angle -= spin->speed * D_80074BC0;
+            obj->angle -= spin->speed * gFrameDelta;
         }
         angle = obj->angle;
         full = *(f32 *)0x20329C;
@@ -49,9 +49,9 @@ f32 __repair_phase_full;
         break;
     case 3:
         if (spin->dir) {
-            obj->angle += spin->speed * D_80074BC0;
+            obj->angle += spin->speed * gFrameDelta;
         } else {
-            obj->angle -= spin->speed * D_80074BC0;
+            obj->angle -= spin->speed * gFrameDelta;
         }
         angle = obj->angle;
         __repair_phase_full = *(f32 *)0x2032A0;

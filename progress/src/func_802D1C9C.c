@@ -35,7 +35,7 @@ extern s32 D_8007BF54;
 extern s16 D_8007BF56;
 extern s32 D_8007BF58;
 extern SC440 *D_8007C440;
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 
 s32 func_802D1C9C(void) {
     SBF58 *src;
@@ -85,7 +85,7 @@ s32 func_802D1C9C(void) {
         cb = D_8007C440[D_800458F4].unk8;
         if (cb != NULL) {
             cb(D_800458F4);
-            if (D_8007BF58 != 0 && (u32)(D_8007DC04 - 4) < 2) {
+            if (D_8007BF58 != 0 && (u32)(gGameMode - 4) < 2) {
                 func_8022FE7C(D_8007BF58);
                 D_8007BF58 = 0;
             }

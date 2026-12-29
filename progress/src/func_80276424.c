@@ -30,7 +30,7 @@ M2C_UNK func_8023E2AC(void *, void *);              /* extern */
 M2C_UNK func_8023E7C4(void *, void *);              /* extern */
 M2C_UNK func_80246720(void *, void *);              /* extern */
 s32 set_state_if_anim_done(u8);                              /* extern */
-M2C_UNK func_80272F38(void *);                      /* extern */
+M2C_UNK resolve_melee_hits(void *);                      /* extern */
 s32 func_802734B0(void *);                          /* extern */
 M2C_UNK func_8027368C(void *);                      /* extern */
 u16 func_80276148(void);                             /* extern */
@@ -188,7 +188,7 @@ void func_80276424(Obj *arg0) {
         func_8027368C(arg0);
         D_8007AFAC = arg0;
         gActor->m44 &= ~0x20;
-        func_80272F38(gActor);
+        resolve_melee_hits(gActor);
         if (gActor->m44 & 0x100000) {
             func_80234CDC();
             func_80234CE8(a->pos, *s2);

@@ -9,7 +9,7 @@ extern s32 D_24AB48;
 extern s32 D_80052770;
 extern f32 D_8005E9E0;
 extern s32 D_8007338C;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 void func_8024E1F8(void *arg0) {
     char *s0;
     char *s1;
@@ -30,7 +30,7 @@ void func_8024E1F8(void *arg0) {
             func_80266D74(2, &D_24AB48);
         }
         {
-        f32 g = D_80074BC0;
+        f32 g = gFrameDelta;
         f32 o = *(f32 *)(s0 + 0x28);
         fv0 = *(f32 *)(s0 + 0x10) - g;
         fa1 = o + fv0;

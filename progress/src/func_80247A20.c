@@ -7,7 +7,7 @@ typedef struct { u8 pad[8]; FragModel *model; } FragObject;
 typedef struct { f32 x, y, z; } FragVec;
 typedef struct { f32 m[3][3]; u8 pad[12]; } FragRotation;
 extern s32 D_80052774; extern s32 D_8002DC48, D_80052770[], D_80074BF4;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern FragVec D_80072D18[];
 extern FragRotation D_80073390[];
 void func_8025B6C0(void *);
@@ -30,9 +30,9 @@ void func_80247A20(FragObject *obj) {
             index = &model->mesh->indices[face->index];
             for (j = 0; j < face->count; j++) {
                 if (i < 128) {
-                    verts[index[j].vertex].x += D_80072D18[i].x * D_80074BC0;
-                    verts[index[j].vertex].y += D_80072D18[i].y * D_80074BC0;
-                    verts[index[j].vertex].z += D_80072D18[i].z * D_80074BC0;
+                    verts[index[j].vertex].x += D_80072D18[i].x * gFrameDelta;
+                    verts[index[j].vertex].y += D_80072D18[i].y * gFrameDelta;
+                    verts[index[j].vertex].z += D_80072D18[i].z * gFrameDelta;
                 }
             }
             if (i < 128) {

@@ -27,7 +27,7 @@ extern SlideDef D_8002DF18[];
 extern Clock D_80052770;
 extern s32 D_8005EA0C;
 extern s32 gLevelId;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern Vec3f D_8007558C;
 
 static inline void xform(Vec3f *in, Vec3f *out, f32 *m) {
@@ -464,7 +464,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             SOUND(SDEF->m6);
             break;
         case 2:
-            door->t += D_80074BC0 * 0.01f;
+            door->t += gFrameDelta * 0.01f;
             if (door->t >= 1.0f) {
                 door->t = 1.0f;
                 door->state = 3;
@@ -504,7 +504,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             }
             break;
         case 10:
-            door->t += D_80074BC0 * 0.01f;
+            door->t += gFrameDelta * 0.01f;
             MOVE();
             if (door->t >= 1.0f) {
                 door->state = 11;
@@ -519,7 +519,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             }
             break;
         case 12:
-            door->t -= D_80074BC0 * 0.01f;
+            door->t -= gFrameDelta * 0.01f;
             MOVE();
             if (door->t <= 0.0f) {
                 door->state = 1;

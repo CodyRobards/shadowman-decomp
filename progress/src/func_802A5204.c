@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomNext();                                /* extern */
-M2C_UNK func_802A1140(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32); /* extern */
+M2C_UNK spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32); /* extern */
 extern M2C_UNK D_8007DB88;
 
 void func_802A5204(void *arg0) {
@@ -25,7 +25,7 @@ void func_802A5204(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
     }
     if (!(randomNext() & 1)) {
-        func_802A1140(arg0, arg0 + 0x18, 0.98f, 16.0f, *(f32 *)0x216224, 0x1C, (f32) (randomNext() % 3), (s32) M2C_FIELD(arg0, u8 *, 0x68), (s32) M2C_FIELD(arg0, u8 *, 0x69), (s32) M2C_FIELD(arg0, u8 *, 0x6A), 2);
+        spawnEffect(arg0, arg0 + 0x18, 0.98f, 16.0f, *(f32 *)0x216224, 0x1C, (f32) (randomNext() % 3), (s32) M2C_FIELD(arg0, u8 *, 0x68), (s32) M2C_FIELD(arg0, u8 *, 0x69), (s32) M2C_FIELD(arg0, u8 *, 0x6A), 2);
     }
 }
 

@@ -20,7 +20,7 @@ typedef struct {
 extern SndState D_8004DAEC;
 extern SndGlob D_8004DA90;
 extern volatile u8 D_8004DAD4;
-extern f32 D_8004DF10;
+extern f32 gAudioVolumes;
 extern u8 D_8004DF20[];
 void func_80107E64(void);
 void func_8010FD60(void *, s16);
@@ -64,7 +64,7 @@ void func_80108630(void) {
         case 6:
             slot->active = 1;
             func_8010FD60(sndp, slot->id);
-            alSndpSetVol(sndp, (s16)(slot->unkA * D_8004DF10));
+            alSndpSetVol(sndp, (s16)(slot->unkA * gAudioVolumes));
             /* fall through */
         case 1:
             func_8010FD60(sndp, slot->id);

@@ -5,7 +5,7 @@ extern s32 D_80052764;
 extern s32 D_8005276C;
 extern s32 D_80052774;
 extern s32 D_8005277C;
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 extern f32 D_8007DB78;
 
 void func_8022F084(void)
@@ -26,10 +26,10 @@ void func_8022F084(void)
   if (D_800458F0 != 0) {
     D_80052774 = a0;
   }
-  D_80074BC0 = (f32)D_80052774;
+  gFrameDelta = (f32)D_80052774;
   p = &D_8007DB78;
-  p[5] = D_80074BC0;
-  if (D_80074BC0 < 0.0f) {
+  p[5] = gFrameDelta;
+  if (gFrameDelta < 0.0f) {
     p[5] = *(f32 *)0x202150;
   }
 }

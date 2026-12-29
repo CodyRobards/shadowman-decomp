@@ -7,31 +7,31 @@ extern s32 D_8002D2B4;
 extern s32 D_8005EA14;
 extern s32 gLevelId;
 extern s8 D_800755D9;
-extern s8 D_80075F21;
+extern s8 gAreaId;
 s32 func_802D0B28();
 
 void func_8025C8FC(void) {
     switch (gLevelId) {
     case 6:
-        if (D_80075F21 == 1) {
+        if (gAreaId == 1) {
             gCamera.unk24 = D_800305C4[0];
             gCamera.unk71 = D_800305F4[0];
         }
         break;
     case 7:
-        if (D_80075F21 == 1) {
+        if (gAreaId == 1) {
             gCamera.unk24 = D_800305C4[1];
             gCamera.unk71 = D_800305F4[1];
         }
         break;
     case 8:
-        if (D_80075F21 == 1) {
+        if (gAreaId == 1) {
             gCamera.unk24 = D_800305C4[2];
             gCamera.unk71 = D_800305F4[2];
         }
         break;
     case 10:
-        if (D_80075F21 == 1) {
+        if (gAreaId == 1) {
             gCamera.unk24 = D_800305C4[3];
             gCamera.unk71 = D_800305F4[3];
         }

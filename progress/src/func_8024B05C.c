@@ -142,7 +142,7 @@ f32 __repair_phase_temp_ft0;
       break;
 
     case 2:
-      temp_fv0f = (*((f32 *) (inline_fn(temp_s1) + 0x18))) - (D_80074BC0 * (*((f32 *) 0x202E50)));
+      temp_fv0f = (*((f32 *) (inline_fn(temp_s1) + 0x18))) - (gFrameDelta * (*((f32 *) 0x202E50)));
       D_8002DC40 = 1;
       *((f32 *) (inline_fn(temp_s1) + 0x18)) = temp_fv0f;
       if (temp_fv0f <= 0.0f)

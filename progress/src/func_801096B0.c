@@ -6,7 +6,7 @@ s32 func_80109A78();
 s32 func_802393D4();
 extern char D_8001E5B0[];
 extern s32 D_8002E0A0;
-extern s32 D_80030C58;
+extern s32 gObjectListHeads;
 extern s32 D_800458F0;
 extern s32 D_80074BF4;
 inline static s32 inline_fn(void *arg0)
@@ -56,7 +56,7 @@ void func_801096B0(void *arg0)
         *((s32 *) (((char *) temp_s0) + 4)) = temp_a0;
         if ((temp_a0 & 0x7F0000) != 0x7F0000)
         {
-          var_a1 = *((s32 *) (((2 * (((s32) (temp_a0 << 9)) >> 0x19)) * 2) + D_80030C58));
+          var_a1 = *((s32 *) (((2 * (((s32) (temp_a0 << 9)) >> 0x19)) * 2) + gObjectListHeads));
           func_802393D4(arg0, var_a1);
         }
       }

@@ -45,19 +45,19 @@ typedef struct Object51EAC
   u8 pad16[2];
   s32 type;
 } Object51EAC;
-extern Object51EAC **D_80030C58;
-extern Vec51EAC D_8002DCF8[];
-extern Vec51EAC D_8002DD28[];
-extern Vec51EAC D_8002DD70[];
-extern s8 D_80075F21;
-extern u8 D_8007DC04;
-extern f32 D_80074BC0;
-extern Light51EAC *func_8029F644(Vec51EAC *, f32, u8, u8, u8, s32);
+extern Object51EAC **gObjectListHeads;
+extern Vec51EAC lightOffsets[];
+extern Vec51EAC effectOffsets[];
+extern Vec51EAC effectDirections[];
+extern s8 gAreaId;
+extern u8 gGameMode;
+extern f32 gFrameDelta;
+extern Light51EAC *spawnLight(Vec51EAC *, f32, u8, u8, u8, s32);
 extern void func_802D2B40(s32);
 extern s32 randomNext(void);
-extern void func_802A1140(Vec51EAC *, Vec51EAC *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+extern void spawnEffect(Vec51EAC *, Vec51EAC *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
-void func_80251EAC(Object51EAC *object)
+void update_switch_actor(Object51EAC *object)
 {
   s32 groups[2] = {1, 4};
   Vec51EAC pos;
@@ -77,7 +77,7 @@ void func_80251EAC(Object51EAC *object)
   case 0:
   case 3:
   state->origin = actor->pos;
-  heads = D_80030C58;
+  heads = gObjectListHeads;
   for (i = 0; i < 2; i++)
   {
     node = heads[groups[i]]->next;
@@ -109,7 +109,7 @@ void func_80251EAC(Object51EAC *object)
         state->switches[1]->enabled = 0;
       }
     }
-    else if ((D_80075F21 == 3) || (D_80075F21 < 0))
+    else if ((gAreaId == 3) || (gAreaId < 0))
     {
       state->switches[0]->enabled = 0;
       state->switches[1]->enabled = 1;
@@ -121,14 +121,14 @@ void func_80251EAC(Object51EAC *object)
       state->switches[1]->enabled = 0;
       state->selected = 1;
     }
-    if ((u32)(D_8007DC04 - 4) < 2U)
+    if ((u32)(gGameMode - 4) < 2U)
     {
       for (i = 0; i < 4; i++)
       {
-        pos.x = actor->pos.x + D_8002DCF8[i].x;
-        pos.y = actor->pos.y + D_8002DCF8[i].y;
-        pos.z = actor->pos.z + D_8002DCF8[i].z;
-        light = func_8029F644(&pos, 750.0f, 255, 255, 255, 0);
+        pos.x = actor->pos.x + lightOffsets[i].x;
+        pos.y = actor->pos.y + lightOffsets[i].y;
+        pos.z = actor->pos.z + lightOffsets[i].z;
+        light = spawnLight(&pos, 750.0f, 255, 255, 255, 0);
         state->lights[i] = light;
         if (light != NULL)
         {
@@ -148,10 +148,10 @@ void func_80251EAC(Object51EAC *object)
   case 4:
   for (i = 0; i < 4; i++)
   {
-    pos.x = actor->pos.x + D_8002DCF8[i].x;
-    pos.y = actor->pos.y + D_8002DCF8[i].y;
-    pos.z = actor->pos.z + D_8002DCF8[i].z;
-    light = func_8029F644(&pos, 750.0f, 255, 255, 255, 0);
+    pos.x = actor->pos.x + lightOffsets[i].x;
+    pos.y = actor->pos.y + lightOffsets[i].y;
+    pos.z = actor->pos.z + lightOffsets[i].z;
+    light = spawnLight(&pos, 750.0f, 255, 255, 255, 0);
     state->lights[i] = light;
     if (light != NULL)
     {
@@ -187,7 +187,7 @@ void func_80251EAC(Object51EAC *object)
   break;
 
   case 2:
-  actor->pos.z += D_80074BC0 * 20.0f;
+  actor->pos.z += gFrameDelta * 20.0f;
   break;
 
   case 4:
@@ -206,24 +206,24 @@ void func_80251EAC(Object51EAC *object)
   break;
 
   case 7:
-  actor->pos.z += D_80074BC0 * 30.0f;
+  actor->pos.z += gFrameDelta * 30.0f;
 
   }
   for (i = 0; i < 4; i++)
   {
     if (state->lights[i] != NULL)
     {
-      state->lights[i]->pos.x = actor->pos.x + D_8002DCF8[i].x;
-      state->lights[i]->pos.y = actor->pos.y + D_8002DCF8[i].y;
-      state->lights[i]->pos.z = actor->pos.z + D_8002DCF8[i].z;
+      state->lights[i]->pos.x = actor->pos.x + lightOffsets[i].x;
+      state->lights[i]->pos.y = actor->pos.y + lightOffsets[i].y;
+      state->lights[i]->pos.z = actor->pos.z + lightOffsets[i].z;
     }
   }
   for (i = 0; i < 6; i++)
   {
-    pos.x = actor->pos.x + D_8002DD28[i].x;
-    pos.y = actor->pos.y + D_8002DD28[i].y;
-    pos.z = actor->pos.z + D_8002DD28[i].z;
-    func_802A1140(&pos, &D_8002DD70[i >> 1], 0.98f, 16.0f, 60.0f, 28, (f32)(randomNext() % 3), 128, 128, 128, 2);
+    pos.x = actor->pos.x + effectOffsets[i].x;
+    pos.y = actor->pos.y + effectOffsets[i].y;
+    pos.z = actor->pos.z + effectOffsets[i].z;
+    spawnEffect(&pos, &effectDirections[i >> 1], 0.98f, 16.0f, 60.0f, 28, (f32)(randomNext() % 3), 128, 128, 128, 2);
   }
 
   }

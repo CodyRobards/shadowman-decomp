@@ -22,14 +22,14 @@ extern s32 D_80074BF0;
 extern s32 D_80074F70;
 extern s8 D_800755D9;
 extern s8 D_8007DB7D;
-extern u8 D_8007DC04;
+extern u8 gGameMode;
 
 void func_8025C7C0(void) {
     s32 temp_v1;
 
     func_802D0850(&D_20A068);
     func_80109D80();
-    if (D_8007DC04 != 5) {
+    if (gGameMode != 5) {
         func_80107D8C(0, -1, 1, 0x7F);
     }
     D_800305B0 = 0;

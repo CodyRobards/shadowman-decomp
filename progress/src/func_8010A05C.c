@@ -18,7 +18,7 @@ extern f32 D_8004E05C;
 extern LevelMusicA05C gLevels[];
 extern volatile u16 D_8004DF18;
 extern s16 D_8004DF40, D_8004E050, D_8007336A;
-extern s8 D_8001FDF2, D_80075F21;
+extern s8 D_8001FDF2, gAreaId;
 extern u8 D_8007AFBC, D_8007B008;
 extern s32 D_800458F0, D_8005E9D8, D_800755F8;
 extern u32 gLevelId;
@@ -80,7 +80,7 @@ L1:
     if (!func_80108B80()) {
         if (++D_8004E058.frames < 11) goto Lend;
         D_8004E058.frames = 0;
-        if (D_80075F21 == 3) {
+        if (gAreaId == 3) {
             func_80107D8C(0x14, 0xF, 0, 0x50);
         } else {
             func_80107D8C(0x14, 0xD, 0, 0x7F);

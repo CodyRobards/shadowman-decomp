@@ -10,16 +10,16 @@ extern s32 D_8002E0A0;
 extern s32 D_8002E0A4;
 extern s32 D_80030C50;
 extern s32 D_80030C54;
-extern s32 D_80030C58;
-extern s32 D_80030C5C;
+extern s32 gObjectListHeads;
+extern s32 gTeamListHeads;
 
 s32 func_80260E74(void) {
     s32 var_v0;
 
     D_80030C50 = 0;
     D_80030C54 = 0;
-    D_80030C58 = 0;
-    D_80030C5C = 0;
+    gObjectListHeads = 0;
+    gTeamListHeads = 0;
     D_8002D490 = 0;
     D_8002D494 = 0;
     D_8002D498 = 0;

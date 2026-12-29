@@ -13,7 +13,7 @@ void func_8024FFAC(void *arg0)
     temp_fv1 = *((f32 *) (((char *) temp_s0) + 0x1C));
     if (temp_fv1 < ((*((f32 *) (((char *) temp_s1) + 4))) + (*((f32 *) 0x203198))))
     {
-      *((f32 *) (((char *) temp_s0) + 0x1C)) = (f32) (temp_fv1 + (D_80074BC0 * (*((f32 *) 0x20319C))));
+      *((f32 *) (((char *) temp_s0) + 0x1C)) = (f32) (temp_fv1 + (gFrameDelta * (*((f32 *) 0x20319C))));
     }
   }
   else

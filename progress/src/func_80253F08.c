@@ -54,7 +54,7 @@ void func_80253F08(Arg53F08 *arg0) {
         }
         break;
     case 4:
-        obj->home.y -= s->down * D_80074BC0;
+        obj->home.y -= s->down * gFrameDelta;
         if (obj->home.y <= s->a.y) {
             obj->home.y = s->a.y;
             s->state = 5;
@@ -67,7 +67,7 @@ void func_80253F08(Arg53F08 *arg0) {
         break;
     case 6:
         if (func_802369D8(D_8007558C, &s->pos) > *(f32 *)0x203400) {
-            obj->home.y += s->up * D_80074BC0;
+            obj->home.y += s->up * gFrameDelta;
             if (s->b.y <= obj->home.y) {
                 obj->home.y = s->b.y;
                 s->state = 3;

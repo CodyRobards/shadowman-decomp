@@ -36,7 +36,7 @@ s32 func_8026E26C(s32);
 s32 func_8026E2F4(s32);
 extern s32 D_80052768;
 extern s32 D_80052770[];
-extern f32 D_80074BC0;
+extern f32 gFrameDelta;
 
 void func_8024D8FC(Arg_D8FC *arg0) {
     Obj_D8FC *obj = arg0->obj;
@@ -114,9 +114,9 @@ void func_8024D8FC(Arg_D8FC *arg0) {
         }
         break;
     case 3:
-        obj->pos.x += D_80074BC0 * st->vel.x;
-        obj->pos.y += D_80074BC0 * st->vel.y;
-        obj->pos.z += D_80074BC0 * st->vel.z;
+        obj->pos.x += gFrameDelta * st->vel.x;
+        obj->pos.y += gFrameDelta * st->vel.y;
+        obj->pos.z += gFrameDelta * st->vel.z;
         break;
     }
     v = obj->pos.x;

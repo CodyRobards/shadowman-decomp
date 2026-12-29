@@ -1,6 +1,6 @@
 extern char D_80030C6C[];
 void func_802D0B28(void *, void *, s32);
-void func_802341E4(void *);
+void update_camera_mode0(void *);
 void func_802630C8(void *);
 void func_8026304C(void *);
 void func_802D2254(void);
@@ -16,7 +16,7 @@ extern s32 D_80030C74;
 extern char D_80030C68[];
 extern void *D_0020DD40[];
 extern volatile s32 D_800753E4;
-extern void *D_800752D8;
+extern void *gMode0Camera;
 extern void *D_80074F70;
 extern void *D_800751C8;
 extern void *D_800753E8;
@@ -42,8 +42,8 @@ void func_80262ED8(void)
   }
   goto Lskip;
 Lcase0:
-  func_802341E4(&D_800752D8);
-  func_80233F78(&D_800752D8);
+  update_camera_mode0(&gMode0Camera);
+  func_80233F78(&gMode0Camera);
   goto Lskip;
 Lcase1:
   func_802630C8(&D_80074F70);
