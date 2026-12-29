@@ -40,10 +40,11 @@ objects live under `generated/` and are ignored by Git.
   helpers in `extra/`. Level package parsing runs through chunk headers,
   model/motion/box tables, script command buffers, resource-pool allocation and
   script execution in the main loop.
-- Cooperative OS threads/message queues/events run 10 of 11 game threads.
-  The remaining `func_8010635C` PI/DMA manager thread entry (priority 125) is
-  still unresolved; audio command-queue traffic to `D_8004DF20` is discarded
-  instead of blocking until the CPU mixer is wired.
+- Cooperative OS threads/message queues/events run all 11 game threads.
+  `func_8010635C` now owns its PI/DMA queue thread and blocks idle while DMA is
+  serviced synchronously by the runtime replacement; audio command-queue
+  traffic to `D_8004DF20` is discarded instead of blocking until the CPU mixer
+  is wired.
 - Collision sweep probes: the 15 `SweepProbe` records at `D_80044EB0` plus the
   `D_800453D8` sweep header (count/probes pointer) are seeded from the ROM
   initial image. Player sweeps now generate contacts, resolve terrain hits and
@@ -95,7 +96,10 @@ objects live under `generated/` and are ignored by Git.
   `0x203A10`, `0x216C5C` and `0x2177F4`; LP64 pointer-layout fixes were added
   for `func_802393D4`, `func_8026A828`, `func_8026B618`, `func_8026AF1C`,
   `func_8026B17C`, `func_802470A0`, `func_802C1DA0`, `func_802C24F0`,
-  `func_802C4700` and `func_802C6C1C`.
+  `func_802C4700` and `func_802C6C1C`. The legacy mesh display-list builder
+  `func_802234F4` is ported as an extra object for old-format mesh geometry,
+  packed `D_209890` s16 fields are read big-endian, and the PI/DMA thread
+  entry is present.
 - 32-bit pointer layouts and ABI fixes are handled for many generated patterns:
   N64 pointer-slot loads/stores, pointer casts, pointer globals, `M2C_FIELD`
   pointer-to-pointer accesses, Pfs/controller-pak `queue` fields, sprite-list
@@ -145,9 +149,8 @@ movement, running, A/B/Z/L/R/C-button actions) for crash and animation testing.
 - Full hardware-exact RSP/RDP microcode: the HLE renderer is an approximation
   (simplified combiner/blender/lighting and rasterizer edge rules), not cycle-
   or bit-accurate N64 output.
-- Remaining unresolved libultra/asm functions and the PI/DMA manager thread
-  entry `func_8010635C`; some in-build asm geometry/helper functions are still
-  weak stubs.
+- Remaining unresolved libultra/asm helper functions are still weak stubs
+  (audio, TLB, and some in-build asm geometry helpers).
 - Broader initialized static data seeding: many tables in the initial ROM image
   are still zero-filled or need per-table endian conversion/fixups (only the
   tables exercised by the boot/menu/level paths so far are converted).

@@ -3217,6 +3217,10 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
                             'actor = (Actor_BD98 *)(unsigned long)list->slots[i].actor;')
         text = text.replace('if (actor->model->info->flags & 2) {',
                             'if (((ModelInfo_BD98 *)(unsigned long)((Model_BD98 *)(unsigned long)actor->model)->info)->flags & 2) {')
+    if 'D_209890' in text:
+        text = re.sub(r'D_209890\[([^\]]+)\]\.(?:unk8|mode|flag)\b',
+                      r'((s16)(((u32)*(u8 *)((u8 *)D_209890 + (\1) * 0x34UL + 8) << 8) | (u32)*(u8 *)((u8 *)D_209890 + (\1) * 0x34UL + 9)))',
+                      text)
     text = transform_n64_ptrs(text)
     text = transform_ptr_casts(text)
     text = transform_ptr_globals(text)
