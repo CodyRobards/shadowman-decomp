@@ -52,7 +52,7 @@ extern s32 D_8002C844;
 RibbonVertex *alloc_vertices(s32);
 void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void func_80239A94(f32);
-void func_8025DD7C(RibbonDraw *, s32, s32, s32);
+void draw_object(RibbonDraw *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 void func_802A5D00(RibbonVec *, RibbonMat *);
@@ -91,7 +91,7 @@ void func_802B50D0(Ribbon *ribbon)
     draw.material = acquireObject(D_8002C844);
     draw.scale = func_802A65D0(ribbon, texHeight, 0.95f);
     func_802A5D00(&ribbon->rotation, &draw.matrix);
-    func_8025DD7C(&draw, 2, 6, -1);
+    draw_object(&draw, 2, 6, -1);
     draw.rotation.z = 0.0f;
     func_802A5D00(&ribbon->rotation, &draw.matrix);
 

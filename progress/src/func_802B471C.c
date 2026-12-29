@@ -1,6 +1,6 @@
 void build_euler_matrix(f32 *, f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
 s32 func_802A5D00(void *, f32 (*)[3]);
@@ -61,7 +61,7 @@ void func_802B471C(void *arg0)
         f.sp40 = func_802A65D0(a, 1.0f, 0.95f);
         func_802A5D00(&a->v6C, f.sp44);
         if (f.sp90 != 0) {
-            func_8025DD7C(f.sp10, 2, 6, -1);
+            draw_object(f.sp10, 2, 6, -1);
             f.spA0.x = a->v54.x - (2.0f * a->v6C.x);
             f.spA0.y = a->v54.y - (2.0f * a->v6C.y);
             f.spA0.z = a->v54.z - (2.0f * a->v6C.z);
@@ -83,7 +83,7 @@ void func_802B471C(void *arg0)
                     f.sp28 = f.spB0;
                     f.sp80 = (u8) (level - step);
                     level = level - step;
-                    func_8025DD7C(f.sp10, 2, 6, -1);
+                    draw_object(f.sp10, 2, 6, -1);
                 }
             }
         }
@@ -108,12 +108,12 @@ void func_802B471C(void *arg0)
             f.sp40 = k - ((a->f30 / a->f2C) * k);
             build_euler_matrix(&f.sp28.x, f.sp44);
             set_model_color(var_s2, var_s2, var_s2, var_s2);
-            func_8025DD7C(f.sp10, 6, 0x46, -1);
+            draw_object(f.sp10, 6, 0x46, -1);
             f.sp28.x = f.sp28.x + *(f32 *)0x216A90;
             f.sp28.y = f.sp28.y + *(f32 *)0x216A90;
             f.sp28.z = f.sp28.z + *(f32 *)0x216A90;
             build_euler_matrix(&f.sp28.x, f.sp44);
-            func_8025DD7C(f.sp10, 6, 0x46, -1);
+            draw_object(f.sp10, 6, 0x46, -1);
         }
     }
 }

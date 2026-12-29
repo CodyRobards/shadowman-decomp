@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK stop_sound(s32);                         /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8026B618(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_802A6548(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK play_indexed_sound(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 gInputHeld;
 extern s32 D_80075508;
 extern M2C_UNK gCameraMotion;
@@ -32,7 +32,7 @@ void func_802CE6D8(void) {
                 stop_sound((*__base_D_80075508));
                 (*__base_D_80075508) = 0;
             }
-            func_802A6548(&gCameraPos, 0x23);
+            play_indexed_sound(&gCameraPos, 0x23);
         }
         func_8026B618(0, 0);
         start_motion(&gCamera, &gCameraMotion, 0xEA, 0xA, 0x46, 0);

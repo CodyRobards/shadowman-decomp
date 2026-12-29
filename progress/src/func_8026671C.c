@@ -10,7 +10,7 @@ extern void func_802667B8();
 extern void func_8026B618();
 extern void func_8026B718();
 extern s32 func_802A5EC4();
-extern void func_802A6548();
+extern void play_indexed_sound();
 extern s32 D_2178CC[];
 extern Triple D_80030F78;
 extern Triple D_80030F84;
@@ -66,7 +66,7 @@ void func_8026671C(s32 arg0)
   sp38[2] = inline_fn2((temp4 = inline_fn23(&t))[1], m[7]) + inline_fn2(temp4[2], m[8]);
   if (func_802A5EC4(sp28, sp38, D_2178CC, 0, 0, 0) == 0)
   {
-    func_802A6548(sp28, 0x48);
+    play_indexed_sound(sp28, 0x48);
   }
   func_8026B618(arg0, 1);
   func_8026B718(arg0, 0);

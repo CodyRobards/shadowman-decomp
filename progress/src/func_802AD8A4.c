@@ -28,7 +28,7 @@ typedef struct {
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void build_euler_matrix(void *, void *);
 void set_model_color(s32, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 extern s32 loadedObject;
@@ -66,7 +66,7 @@ void func_802AD8A4(Obj_802AD8A4 *arg0) {
                     draw.scale = *(f32 *)0x2166A0 - ((arg0->timer / arg0->duration) * *(f32 *)0x2166A0);
                     build_euler_matrix(&draw.rot, draw.mtx);
                     set_model_color(alpha & 0xFF, alpha & 0xFF, alpha & 0xFF, alpha & 0xFF);
-                    func_8025DD7C(&draw, 6, 0x46, -1);
+                    draw_object(&draw, 6, 0x46, -1);
                 }
             }
             break;

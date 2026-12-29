@@ -10,7 +10,7 @@ void func_8025DD0C(s32, u8);
 void apply_model_color(s32);
 extern s32 loadedObject;
 extern s32 gView;
-void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+void draw_object(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 sp10[4];
   s32 scratch[8];

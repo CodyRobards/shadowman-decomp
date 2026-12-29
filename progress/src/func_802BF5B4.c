@@ -4,7 +4,7 @@ typedef struct { u8 pad0[4]; s16 unk4; u8 pad6[0x3A]; M_802BF5B4 *unk40; } G_802
 typedef struct { u8 pad0[0x24]; V_802BF5B4 unk24; u8 pad30[0x50]; s32 unk80; } O_802BF5B4;
 typedef struct { u8 pad0[8]; O_802BF5B4 *unk8; } A_802BF5B4;
 extern s32 loadedObject;
-extern f32 D_80045440;
+extern f32 gTransitionRadiusSq;
 extern s16 D_80045624[];
 extern u8 *gView;
 extern s32 D_80072C18;
@@ -34,12 +34,12 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
     if (gUpdateFlags & 2) {
         if (gCameraMotion.unk4 != 0xB0 && D_8007BDF8 != 0 && gAltViewActive == 0) {
             obj = arg0->unk8;
-            if (D_80045440 > 0.0f) {
+            if (gTransitionRadiusSq > 0.0f) {
                 m = (M_802BF5B4 *)((D_80072C18 << 6) + (s32)gCameraMotion.unk40);
                 dx = m->pos.x - D_8007BEA8.x;
                 dy = m->pos.y - D_8007BEA8.y;
                 dz = m->pos.z - D_8007BEA8.z;
-                if (dx * dx + dy * dy + dz * dz < D_80045440) {
+                if (dx * dx + dy * dy + dz * dz < gTransitionRadiusSq) {
                     return;
                 }
             }

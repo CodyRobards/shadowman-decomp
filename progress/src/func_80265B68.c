@@ -13,7 +13,7 @@ void func_80265E80(f32 *, s32);
 void func_8026B618(s32, s32);
 void func_8026B718(s32, s32);
 s32 func_802A5EC4(Vec65B68 *, Vec65B68 *, void *, s32, s32, s32);
-void func_802A6548(void *, s32);
+void play_indexed_sound(void *, s32);
 extern char D_2179CC[];
 extern s8 D_80030E58;
 extern char D_80030EA8[];
@@ -102,5 +102,5 @@ void func_80265B68(s32 arg0) {
     if (func_80108B30() == 0) {
         func_80109DB4(1);
     }
-    func_802A6548(gCameraPos, 0x44);
+    play_indexed_sound(gCameraPos, 0x44);
 }

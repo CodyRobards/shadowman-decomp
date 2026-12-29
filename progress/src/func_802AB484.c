@@ -39,7 +39,7 @@ extern Texture *loadedObject;
 extern Texture *D_8005E90C;
 Vertex *alloc_vertices(s32);
 void func_80222D10(Vertex *, u32, s32, Texture *, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 Texture *acquireObject(s32);
 s32 get_model(s32, f32);
 void func_802A5D00(void *, void *);
@@ -104,7 +104,7 @@ void func_802AB484(Effect *effect) {
                     render.alpha = 254;
                 }
                 func_802A5D00(effect->transform, render.matrix);
-                func_8025DD7C(&render, 2, 6, -1);
+                draw_object(&render, 2, 6, -1);
             }
         }
     }

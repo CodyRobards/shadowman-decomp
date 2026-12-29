@@ -2,7 +2,7 @@ f32 func_8011B7E0(f32, f32);
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_80296A04(s32);
+s32 get_model_frame_count(s32);
 void func_8029B9F8(void *, f32 *, f32, f32, f32, s32, f32, s32);
 void func_8029CCB0(void *, f32 *);
 void play_effect_sound(void *, s32);
@@ -65,7 +65,7 @@ void func_802ACF00(u8 *arg0, s32 arg1, void **arg2) {
         *(f32 *)(arg0 + 0x88) = func_8011B7E0(-s0[0], -s0[2]);
         *(s32 *)(arg0 + 0x8C) = 0;
         arg0[0x50] |= 4;
-        fa = (f32)(func_80296A04(0) - 2);
+        fa = (f32)(get_model_frame_count(0) - 2);
         *(f32 *)(arg0 + 0x2C) = fa;
         *(f32 *)(arg0 + 0x30) = fa;
         *(F32x3 *)(arg0 + 0x6C) = D_80036B1C;

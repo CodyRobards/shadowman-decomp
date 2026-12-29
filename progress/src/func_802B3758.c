@@ -54,7 +54,7 @@ typedef struct
 void *alloc_vertices(s32);
 void func_80222D10(void *, s32, s32, void *, void *);
 void func_80239A94(f32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 void func_802A5D00(void *, f32 *);
@@ -135,7 +135,7 @@ void func_802B3758(Arg *arg0)
     func_802A5D00(&arg0->unk6C, l1.m34);
     if (l1.f80 != 0)
     {
-      func_8025DD7C(&l1, 2, 6, -1);
+      draw_object(&l1, 2, 6, -1);
     }
   }
   l1.v18.z = 0.0f;

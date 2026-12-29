@@ -15,7 +15,7 @@ typedef struct {
 typedef struct { u8 pad00[0x32]; u16 count; } TransitionMesh;
 
 extern const TransitionTable D_2180B8;
-extern f32 D_8004543C, D_80045440;
+extern f32 gTransitionDir, gTransitionRadiusSq;
 extern s32 D_8005E9CC;
 extern TransitionCamera *gView;
 extern TransitionPoint *D_800619D8;
@@ -30,8 +30,8 @@ extern Vec3 D_8007BEA8;
 extern s32 gSaveMenuState[];
 void func_8022B090(void);
 s32 func_8022B588(s32);
-void func_8022DDD0(s32, s16, s8, s8, s8);
-s32 func_8022DEA0(void);
+void start_screen_fade(s32, s16, s8, s8, s8);
+s32 screen_fade_active(void);
 void start_motion(void *, void *, s32, s32, s32, s32);
 
 static inline void transform(TransitionPoint *out, Vec3 *in, f32 *m, f32 *scale) {
@@ -41,14 +41,14 @@ out->z = in->x * m[6] + in->y * m[7] + in->z * m[8] + m[11];
 out->y *= *scale; out->x = x;
 }
 
-void func_802BCE2C(void) {
+void update_area_transition(void) {
     TransitionTable table = D_2180B8;
     TransitionPoint center;
     TransitionPoint delta;
     TransitionPoint *point;
     s32 i, untouched, moved, count, index;
 
-    D_80045440 += D_8004543C * __builtin_sqrtf(D_80045440) * gFrameDelta;
+    gTransitionRadiusSq += gTransitionDir * __builtin_sqrtf(gTransitionRadiusSq) * gFrameDelta;
     count = D_800755CC->count;
     transform(&center, &D_8007BEA8, (f32 *)&gView->matrix, &gView->scale);
     moved = 0;
@@ -60,14 +60,14 @@ void func_802BCE2C(void) {
         delta.y = (point->y - center.y) * 0.25f;
         delta.z = (point->z - center.z) * 0.25f;
         distance = delta.x * delta.x + delta.z * delta.z;
-        if (distance < D_80045440) {
-            if (distance < D_80045440 - 10000.0f) {
+        if (distance < gTransitionRadiusSq) {
+            if (distance < gTransitionRadiusSq - 10000.0f) {
                 point->x = center.x;
                 point->y = center.y;
                 point->z = center.z;
                 moved++;
             } else {
-                factor = (1.0f - (D_80045440 - distance) * 0.0001f) * 4.0f;
+                factor = (1.0f - (gTransitionRadiusSq - distance) * 0.0001f) * 4.0f;
                 point->x = center.x + factor * delta.x;
                 point->y = center.y + factor * delta.y;
                 point->z = center.z + factor * delta.z;
@@ -77,14 +77,14 @@ void func_802BCE2C(void) {
         }
     }
 
-    if ((D_80045440 > 300000.0f || moved == count) &&
-        D_8004543C == 1.0f) {
+    if ((gTransitionRadiusSq > 300000.0f || moved == count) &&
+        gTransitionDir == 1.0f) {
         s16 *state = gCameraMotion;
         if (state[2] == 0x3A) {
-            func_8022DDD0(4, 0x32, 0, 0, 0);
+            start_screen_fade(4, 0x32, 0, 0, 0);
         }
         start_motion(&gCamera, state, 0, 0xA, 0, 2);
-        if ((u8)func_8022DEA0() == 0) {
+        if ((u8)screen_fade_active() == 0) {
             index = D_8007BE00;
             if (gLevelId == 2 || gLevelId == 0x12) {
                 index += 7;
@@ -101,10 +101,10 @@ void func_802BCE2C(void) {
             func_8022B090();
         }
     }
-    if (D_80045440 <= 1.0f || untouched == count) {
-        if (D_8004543C == -1.0f) {
-            D_8004543C = 1.0f;
-            D_80045440 = -1.0f;
+    if (gTransitionRadiusSq <= 1.0f || untouched == count) {
+        if (gTransitionDir == -1.0f) {
+            gTransitionDir = 1.0f;
+            gTransitionRadiusSq = -1.0f;
             start_motion(&gCamera, gCameraMotion, 0, 0xA, 0, 2);
         }
     }

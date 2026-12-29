@@ -35,7 +35,7 @@ static inline void setRest(TrailVtx *v, u32 color)
     v->color = color;
 }
 
-void func_8029DB24(TrailObj *obj)
+void draw_trail(TrailObj *obj)
 {
     Trail *trail;
     TrailVtx *vtx;

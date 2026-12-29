@@ -3,7 +3,7 @@ extern u8 gCameraMotion[];
 extern u8 gCameraPos[];
 void func_8026B618(s32, s32);
 void func_8026D244(void);
-void func_802A6548(void *, s32);
+void play_indexed_sound(void *, s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 
 typedef struct { u8 pad[4]; u16 flags; u8 pad2[0x32]; } Ent;
@@ -14,7 +14,7 @@ void func_802CE37C(void) {
     if (gInputPressed & 0x200) {
         func_8026B618(1, 1);
         func_8026D244();
-        func_802A6548(gCameraPos, 4);
+        play_indexed_sound(gCameraPos, 4);
         if (((Obj *)gCameraMotion)->ents[((Obj *)gCameraMotion)->idx].flags & 4) {
             start_motion(gCameraPos - 0x24, gCameraMotion, 0xC7, 0xA, 0, 1);
         } else {

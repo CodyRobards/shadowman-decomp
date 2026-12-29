@@ -4,10 +4,10 @@ extern S1 gCameraMotion;
 extern S2 gCamera;
 s32 start_motion();
 extern s32 gInputHeld;
-extern f32 D_80045440;
+extern f32 gTransitionRadiusSq;
 
 void func_802C3D10(void) {
-    if ((D_80045440 == *(f32 *)0x21840C) && (gCameraMotion.flags & 2)) {
+    if ((gTransitionRadiusSq == *(f32 *)0x21840C) && (gCameraMotion.flags & 2)) {
         if (gInputHeld & 1) {
             gCamera.v = 0;
             start_motion(&gCamera, &gCameraMotion, 4, 0xA, 0x4B, 2);

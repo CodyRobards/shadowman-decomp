@@ -30,7 +30,7 @@ typedef union { u32 w; u8 b[4]; } Col_8029A504;
 typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029A504;
 extern Time_8029A504 gEffectState;
 f32 randomScaled(f32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 
@@ -72,7 +72,7 @@ void func_8029A504(Obj_8029A504 *obj)
         }
         rec.unk70 = ((u8 *)&col.w)[3];
         rec.unk80 = acquireObject(8) + 0x10;
-        func_8025DD7C(&rec, 0, 6, 0);
+        draw_object(&rec, 0, 6, 0);
     }
 }
 

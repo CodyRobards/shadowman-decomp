@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802BCE2C();                            /* extern */
-extern f32 D_80045440;
+M2C_UNK update_area_transition();                            /* extern */
+extern f32 gTransitionRadiusSq;
 
 void func_802BD278(void) {
-    if (D_80045440 != *(f32 *)0x218134) {
-        func_802BCE2C();
+    if (gTransitionRadiusSq != *(f32 *)0x218134) {
+        update_area_transition();
     }
 }
 

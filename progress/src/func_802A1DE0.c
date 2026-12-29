@@ -42,7 +42,7 @@ typedef struct {
 } Time_802A1DE0;
 void buildRotationMatrix(f32 *, f32 *);
 void set_model_color(u8, u8, u8, u8);
-void func_8025DD7C(Rec_802A1DE0 *, s32, s32, s32);
+void draw_object(Rec_802A1DE0 *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
 extern Entry_802A1DE0 gModelTable[];
@@ -96,7 +96,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
                 alpha = t;
             }
             rec.unk_70 = ((u8 *)&alpha)[3];
-            func_8025DD7C(&rec, 2, 6, 0);
+            draw_object(&rec, 2, 6, 0);
         } else {
             u32 color;
             x_3 = obj->unk_0C;
@@ -112,7 +112,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
                 color = t;
             }
             set_model_color(((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3], ((u8 *)&color)[3]);
-            func_8025DD7C(&rec, 6, 0x46, 0);
+            draw_object(&rec, 6, 0x46, 0);
         }
     }
 }

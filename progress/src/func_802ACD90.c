@@ -29,7 +29,7 @@ s32 get_model(s32, f32);
 s32 acquireObject(s32);
 void build_euler_matrix(V_CD90 *, f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 f32 func_802A65D0(A_CD90 *, f32, f32);
 extern s32 D_8002C644;
 
@@ -67,7 +67,7 @@ void func_802ACD90(A_CD90 *arg0) {
         build_euler_matrix(&d.rot, d.mtx);
         d.off.x = d.off.y = d.off.z = 0.0f;
         set_model_color(d.alpha, 0xFF, 0xFF, 0xFF);
-        func_8025DD7C(&d, 6, 6, -1);
+        draw_object(&d, 6, 6, -1);
     }
 }
 

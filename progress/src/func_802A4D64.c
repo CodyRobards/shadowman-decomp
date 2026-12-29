@@ -21,7 +21,7 @@ typedef struct {
 } Emitter;
 typedef struct { s32 field_0; f32 dt; } FrameTime;
 s32 randomNext(void);
-void func_8022DDD0(s32, s32, s32, s32, s32);
+void start_screen_fade(s32, s32, s32, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 Puff *func_802A3AD0(void *, s32);
@@ -106,7 +106,7 @@ void func_802A4D64(Emitter *arg0) {
     }
     arg0->time += D_8007DB88.dt;
     if (arg0->state == 2) {
-        func_8022DDD0(1, 5, 0xFF, 0xFF, 0xFF);
+        start_screen_fade(1, 5, 0xFF, 0xFF, 0xFF);
         arg0->field_50 = arg0->time = 0.0f;
     }
 }

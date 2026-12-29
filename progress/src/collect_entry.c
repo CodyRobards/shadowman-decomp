@@ -22,7 +22,7 @@ void func_80108AAC(s32, s32, s32);
 void func_802A376C(s32);
 void func_8026E26C(s32);
 
-s32 func_80260888(s32 key) {
+s32 collect_entry(s32 key) {
     s32 level = 0;
     s32 result;
     s32 i;

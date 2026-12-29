@@ -55,7 +55,7 @@ s32 get_model(s32, s32);
 void build_euler_matrix(Vec_9CD30 *, f32 (*)[3]);
 void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
-void func_8025DD7C(Draw_9CD30 *, s32, s32, s32);
+void draw_object(Draw_9CD30 *, s32, s32, s32);
 void func_8029CD30(Obj_9CD30 *obj)
 {
   Draw_9CD30 d;
@@ -111,7 +111,7 @@ void func_8029CD30(Obj_9CD30 *obj)
     build_euler_matrix(&d.rot, d.mtx); } while (0);
     if (obj->state != 2)
     {
-      func_8025DD7C(&d, 2, 4, -1);
+      draw_object(&d, 2, 4, -1);
     }
     else
     {
@@ -126,7 +126,7 @@ void func_8029CD30(Obj_9CD30 *obj)
       multiply_matrix(d.mtx, m, d.mtx);
       d.mtx[3][0] = (d.mtx[3][1] = (d.mtx[3][2] = 0.0f));
       set_model_color(d.alpha, 0xFF, 0xFF, 0xFF);
-      func_8025DD7C(&d, 6, 6, -1);
+      draw_object(&d, 6, 6, -1);
     }
   }
 }

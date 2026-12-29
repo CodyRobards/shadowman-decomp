@@ -1,6 +1,6 @@
 f32 func_8011B7E0(f32, f32);
 s32 vec3_normalize();
-s32 func_80296A04();
+s32 get_model_frame_count();
 void *spawn_particle();
 f32 sqrtf(f32);
 extern char D_80036C70[];
@@ -19,7 +19,7 @@ void *func_802A1A98(s32 arg0, void *arg1, void *arg2, s32 arg3, f32 arg4, f32 ar
         *(f32 *)((s8 *)temp_v0 + 0x5C) = arg5;
         *(s8 *)((s8 *)temp_v0 + 0x73) = 0;
         *(s32 *)((s8 *)temp_v0 + 0x58) = 0;
-        temp_fv0 = (f32) func_80296A04(arg3);
+        temp_fv0 = (f32) get_model_frame_count(arg3);
         *(f32 *)((s8 *)temp_v0 + 0x50) = temp_fv0;
         *(f32 *)((s8 *)temp_v0 + 0x54) = temp_fv0;
         *(f32 *)((s8 *)temp_v0 + 0x4C) = arg4;

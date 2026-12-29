@@ -77,7 +77,7 @@ void func_8026B858();
 void stop_sound();
 void func_8026413C();
 void func_8026B618();
-void func_802A6548();
+void play_indexed_sound();
 void func_8026CF68(void *, f32, u8);
 void func_8026CB44();
 void func_802397D0();
@@ -88,7 +88,7 @@ void func_802244AC();
 void func_8023981C();
 s32 acquireObject();
 void *get_model();
-void func_8022DDD0();
+void start_screen_fade();
 void func_8029FD28();
 s32 func_8022DEA0();
 void func_802601CC();
@@ -276,7 +276,7 @@ void func_8026BA68(s32 arg0) {
             func_8026B618(arg0, 2);
             D_80075580 = 0;
             D_800755F8 = 0;
-            func_802A6548(gView + 0x60, 8);
+            play_indexed_sound(gView + 0x60, 8);
             D_80031211 = 1;
             break;
         }
@@ -352,7 +352,7 @@ void func_8026BA68(s32 arg0) {
         }
         gEffectState.e[arg0].f74 += gEffectState.unk14 * 0.5f;
         if (200.0f < gEffectState.e[arg0].f74 && gEffectState.e[arg0].f78 == 0.0f) {
-            func_8022DDD0(4, 0x32, 0, 0, 0);
+            start_screen_fade(4, 0x32, 0, 0, 0);
             gEffectState.e[arg0].f78 = 1.0f;
             func_8029FD28();
         }
@@ -360,7 +360,7 @@ void func_8026BA68(s32 arg0) {
             if (!(func_8022DEA0() & 0xFF)) {
                 func_802601CC();
                 if (D_8005E9CC == -1) {
-                    func_8022DDD0(5, 0x32, 0, 0, 0);
+                    start_screen_fade(5, 0x32, 0, 0, 0);
                     gEffectState.unk23 = 0;
                     gEffectState.unk20 = 0;
                     start_motion(gCamera, gCameraMotion, 1, 0xA, 0, 2);

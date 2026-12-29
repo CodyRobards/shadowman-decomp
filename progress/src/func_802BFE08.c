@@ -51,7 +51,7 @@ extern s16 D_80044EA0[];
 extern Slot gContacts[];
 extern struct { s16 m0; } gExternalMotionActive;
 extern void *D_80045438;
-extern f32 D_80045440;
+extern f32 gTransitionRadiusSq;
 extern s32 D_8004563C;
 extern SceneIndex D_80045640[];
 extern u8 D_8004566C[];
@@ -225,7 +225,7 @@ void func_802BFE08(void)
             slot->m16 = 0;
         }
     }
-    if (D_80045440 != -1.0f) D_80044E8C = 1;
+    if (gTransitionRadiusSq != -1.0f) D_80044E8C = 1;
     else D_80044E8C = 0;
     gExternalMotion.x = 0;
     gExternalMotion.y = 0;

@@ -41,7 +41,7 @@ extern CameraMode D_80030D38[];
 extern s32 D_80030E34;
 extern s32 D_80030E38;
 extern s32 D_80044FB8;
-extern f32 D_80045440;
+extern f32 gTransitionRadiusSq;
 extern s32 D_800458F0;
 extern Camera D_80075078;
 extern f32 D_800751A4;
@@ -82,7 +82,7 @@ void func_802630C8(Camera *arg0) {
         return;
     }
     if ((gInputPressed & 0x8000) && !(gInputHeld & 0x01800020) && !(gCameraMotion.flags & 0x400) && (D_800458F0 == 0) &&
-        (D_80045440 == -1.0f) && (D_8002D488 == 0) && (gCameraMotion.id != 0x76) && (gCameraMotion.id != 0x77) &&
+        (gTransitionRadiusSq == -1.0f) && (D_8002D488 == 0) && (gCameraMotion.id != 0x76) && (gCameraMotion.id != 0x77) &&
         (gCameraMotion.id != 0x78) && (D_80075510->unk16 != 1)) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 

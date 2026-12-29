@@ -1,5 +1,5 @@
 typedef struct { s32 x, y, z; } V3;
-s32 func_8025DD7C(void *, s32, s32, s32);
+s32 draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
 extern s32 D_8002C774;
@@ -16,6 +16,6 @@ void func_802AAC10(char *arg0)
     L.r[1] = 0;
     L.v = 0xFF;
     L.f = *(f32 *)0x2164DC;
-    func_8025DD7C(L.b, 0, 6, -1);
+    draw_object(L.b, 0, 6, -1);
   }
 }

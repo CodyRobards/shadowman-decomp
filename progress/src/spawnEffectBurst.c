@@ -53,7 +53,7 @@ extern void func_80265E80(Vec3f *, s32);
 extern void *spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
 extern s32 func_802A5EC4(Vec3f *, Vec3f *, void *, s32, s32, s32);
-extern void func_802A6548(void *, s32);
+extern void play_indexed_sound(void *, s32);
 inline static void transform_effect_direction(Vec3f *out, Vec3f *in, f32 matrix[3][3])
 {
   out->x = (in->y * matrix[0][1]) + (in->z * matrix[0][2]);
@@ -184,7 +184,7 @@ void spawnEffectBurst(s32 mode)
     bias = *((f32 *) 0x20DE6C);
     color = 0x50;
     func_802A1A98(&position, &direction, &effectDirection, 0x14, *((f32 *) 0x20DE70), *((f32 *) 0x20DE74), 0);
-    func_802A6548(gCameraPos, 0x17);
+    play_indexed_sound(gCameraPos, 0x17);
     i = 0;
     do
     {

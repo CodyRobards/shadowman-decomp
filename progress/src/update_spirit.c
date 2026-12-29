@@ -65,19 +65,27 @@ extern SpiritColor gEffectColors[4];
 extern SpiritMeshes *gTrailSet;
 extern u16 gCameraMotionMode[];
 extern u8 *loadedObject;
-extern s32 D_8002C704;
+extern s32 gSpiritObjectId;
 
 void stop_sound(s8 *);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
 void set_model_color(u8, u8, u8, u8);
-void func_8025DD7C(void *, s32, s32, s32);
-u8 func_80260888(void *);
+void draw_object(void *, s32, s32, s32);
+u8 collect_entry(void *);
 u8 *acquireObject(s32);
 s32 get_model(s32, s32);
-s32 func_80296A04(s32);
-void func_8029DB24(void *);
-void func_802A6548(void *, s32);
+s32 get_model_frame_count(s32);
+void draw_trail(void *);
+void play_indexed_sound(void *, s32);
 
+/**
+ * Updates one spirit effect each frame: while dormant it spins in place and, when the camera gets
+ * within 80 units (and camera-motion flag 4 is clear), it is collected (message shown, sound played)
+ * and starts its 200-unit life while copying the source trail mesh. Once active it drifts toward the
+ * camera, spins faster, decays its remaining life and fades its color/alpha; it then advances the
+ * model animation frame, draws the trail ribbon, spawns a glow sprite and submits the spirit's model
+ * for rendering.
+ */
 void update_spirit(SpiritObject *obj) {
     SpiritVec delta;
     SpiritDraw draw;
@@ -95,10 +103,10 @@ void update_spirit(SpiritObject *obj) {
             if (attachment != NULL && attachment->effect != NULL) {
                 stop_sound(attachment->effect);
             }
-            if (func_80260888(obj) == 1) {
-                func_802A6548(obj, 0x30);
+            if (collect_entry(obj) == 1) {
+                play_indexed_sound(obj, 0x30);
             } else {
-                func_802A6548(obj, 0x2F);
+                play_indexed_sound(obj, 0x2F);
             }
             obj->active = 1;
             obj->remaining = obj->duration = 200.0f;
@@ -115,13 +123,13 @@ void update_spirit(SpiritObject *obj) {
         }
     }
     obj->frame += gEffectState.dt;
-    if (func_80296A04(0xC) < (s32)obj->frame) {
+    if (get_model_frame_count(0xC) < (s32)obj->frame) {
         obj->frame = 0.0f;
     }
     if (gEffectState.disabled != 0 && obj->active == 0) {
         return;
     }
-    func_8029DB24(obj);
+    draw_trail(obj);
     if (obj->active != 0) {
         mode = 6;
         alpha = (u32)(obj->remaining / obj->duration * 255.0f);
@@ -137,7 +145,7 @@ void update_spirit(SpiritObject *obj) {
                           gEffectColors[0].r, gEffectColors[0].g, gEffectColors[0].b, gEffectColors[0].a, loadedObject);
         }
     }
-    draw.display = acquireObject(D_8002C704);
+    draw.display = acquireObject(gSpiritObjectId);
     if (draw.display != NULL) {
         draw.pos = obj->pos;
         draw.angles = obj->angles;
@@ -146,6 +154,6 @@ void update_spirit(SpiritObject *obj) {
         draw.scale = obj->scale * 0.005882353f;
         draw.alpha = 255;
         set_model_color(alpha, 0xFF, 0xFF, 0xFF);
-        func_8025DD7C(&draw, 4, mode, 0);
+        draw_object(&draw, 4, mode, 0);
     }
 }

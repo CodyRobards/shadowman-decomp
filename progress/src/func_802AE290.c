@@ -36,7 +36,7 @@ s32 get_model(s32, f32);
 void draw_line(void *, void *, f32, s32, s32, s32, s32, void *);
 void build_euler_matrix(f32 *, f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 
 void func_802AE290(Obj_AE290 *arg0)
 {
@@ -82,6 +82,6 @@ void func_802AE290(Obj_AE290 *arg0)
     build_euler_matrix(&draw.rot.x, draw.mtx);
     dead = ((arg0->unk30 / arg0->unk2C) * 255.0f);
     set_model_color(draw.unk70, (u8)dead, (u8)dead, (u8)dead);
-    func_8025DD7C(&draw, 6, 0x46, -1);
+    draw_object(&draw, 6, 0x46, -1);
   }
 }

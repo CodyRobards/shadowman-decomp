@@ -32,7 +32,7 @@ typedef struct {
 void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void set_model_color(s32, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 void func_802A5D00(void *, void *);
@@ -79,7 +79,7 @@ void func_802A9D24(Effect *arg0) {
     alpha = arg0->life / arg0->lifeMax * 230.0f;
     if (alpha != 0) {
         set_model_color(alpha, alpha, alpha, alpha);
-        func_8025DD7C(&draw, 6, 0x46, -1);
+        draw_object(&draw, 6, 0x46, -1);
     }
     loadedObject = (Texture *)acquireObject(0xC);
     if (loadedObject == NULL) {

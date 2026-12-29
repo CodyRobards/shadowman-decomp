@@ -50,7 +50,7 @@ extern s32 get_state_value(s32);
 extern void func_8026B618(s32, s8);
 extern void func_8026B718(s32, s8);
 extern s32 func_802A5EC4(Vec662B4 *, Vec662B4 *, void *, s32, s32, s32);
-extern void func_802A6548(void *, s32);
+extern void play_indexed_sound(void *, s32);
 extern char D_21798C[];
 extern s32 D_800458F0;
 extern Vec662B4 *gView;
@@ -172,7 +172,7 @@ void func_802662B4(s32 arg0)
   result = func_802A5EC4(&pos, &vel, D_21798C, 0, 0, 0);
   if (gEffectState[arg0 + 0x48] == 0)
   {
-    func_802A6548(gCameraPos, 0x21);
+    play_indexed_sound(gCameraPos, 0x21);
   }
   if (result != 0)
   {

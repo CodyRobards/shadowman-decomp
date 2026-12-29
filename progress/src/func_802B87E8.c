@@ -78,7 +78,7 @@ void func_8029ACC8(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
 void func_8029CFA0(Vec3f *, Vec3f *, f32, f32);
 void func_8029DEF4(Vec3f *, f32, s32);
 void func_8029E4BC(Vec3f *, f32);
-void func_802A6548(Vec3f *, s32);
+void play_indexed_sound(Vec3f *, s32);
 void func_802B7394(RingObj *, s32);
 void func_802BA2B0(s32, s32, s32);
 
@@ -161,7 +161,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
       }
       if (arg1->kind == 0x19)
       {
-        func_802A6548(&arg2->unk24, 0x4A);
+        play_indexed_sound(&arg2->unk24, 0x4A);
       }
     }
     ring->pos = arg2->unk24;
@@ -275,7 +275,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             while (i < model->count);
           }
         }
-        func_802A6548(&arg2->unk24, 0x28);
+        play_indexed_sound(&arg2->unk24, 0x28);
         switch (arg0->unkC)
         {
           case 5:

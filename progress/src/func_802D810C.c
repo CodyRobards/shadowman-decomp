@@ -51,7 +51,7 @@ typedef struct
 Obj *func_8022ADB0(s32 *, s32, s32 *);
 s32 func_8022D430();
 s32 func_8022DAF0(u16);
-void func_8022DDD0(s32, s32, s32, s32, s32);
+void start_screen_fade(s32, s32, s32, s32, s32);
 void func_8022E66C(void);
 void func_80236750(void);
 void func_80262CA0(void);
@@ -137,7 +137,7 @@ void func_802D810C(void)
   {
     case 0:
       func_80107D8C(0, 0x4B, 0, 0x7F);
-      func_8022DDD0(1, 0x1E, 0, 0, 0);
+      start_screen_fade(1, 0x1E, 0, 0, 0);
       D_80000322 = 0;
       gEffectState.f90 = 1;
       gEffectState.f2 = 1;
@@ -168,7 +168,7 @@ void func_802D810C(void)
       gEffectState.f2 = 1;
       gEffectState.fA = 1;
       D_8007DB68.unkC.b8 = 2;
-      func_8022DDD0(4, 0x3C, 0, 0, 0);
+      start_screen_fade(4, 0x3C, 0, 0, 0);
       D_8002C1BC = 1;
       D_80052778 = &D_2D7DD0;
       break;
@@ -178,7 +178,7 @@ void func_802D810C(void)
     {
       func_80107D8C(0, 0x4B, 0, 0x7F);
     }
-      func_8022DDD0(1, 0x1E, 0, 0, 0);
+      start_screen_fade(1, 0x1E, 0, 0, 0);
       D_8002C1BC = 1;
       D_80052778 = &D_2D7DD0;
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8 + 0x28;

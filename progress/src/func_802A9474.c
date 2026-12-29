@@ -5,7 +5,7 @@ s32 get_model(s32 arg0, f32 arg1);
 f32 func_802A65D0(void *arg0, f32 arg1, f32 arg2);
 s32 func_802A5D00(void *arg0, void *arg1);
 void set_model_color(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void draw_object(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
 typedef struct {
     u8 pad0[0x18];
@@ -46,7 +46,7 @@ void func_802A9474(void *arg0) {
             fx.scale = func_802A65D0(arg0, 1.0f, 0.95f);
             func_802A5D00((u8 *)arg0 + 0x6C, fx.matrix);
             set_model_color(var_s1, var_s1, var_s1, var_s1);
-            func_8025DD7C(&fx, 6, 0x46, -1);
+            draw_object(&fx, 6, 0x46, -1);
         }
     }
 }

@@ -1,4 +1,4 @@
-s32 func_8022DDD0(s32, s32, s32, s32, s32);
+s32 start_screen_fade(s32, s32, s32, s32, s32);
 void *spawn_particle(s32 *, s32, s32 *);
 extern s32 D_80036B1C;
 extern s32 D_80036C00;
@@ -24,7 +24,7 @@ void func_802A376C(s8 arg0) {
         *(f32 *)(rec + 0x54) = f;
         *(f32 *)(rec + 0x50) = f;
         gFreezeUpdates = 1;
-        func_8022DDD0(0, 10, 0xFF, 0xFF, 0xFF);
+        start_screen_fade(0, 10, 0xFF, 0xFF, 0xFF);
     }
 }
 

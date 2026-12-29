@@ -60,7 +60,7 @@ extern void func_80222D10(TrailVertex *, s32, s32, u8 *, TrailVec *);
 extern f32 randomOffset(f32);
 extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
 extern void func_80239A94(f32);
-extern void func_8025DD7C(TrailRender *, s32, s32, s32);
+extern void draw_object(TrailRender *, s32, s32, s32);
 extern u8 *acquireObject(s32);
 extern s32 get_model(s32, s32);
 extern void func_802A5D00(TrailVec *, TrailMatrix *);
@@ -125,7 +125,7 @@ void func_802B5D68(TrailObject *obj)
   if (render.resource != NULL && obj->flag51 == 0)
   {
     render.renderMode = get_model(0x20, 0);
-    func_8025DD7C(&render, 2, 0x46, -1);
+    draw_object(&render, 2, 0x46, -1);
   }
   else
   {

@@ -6,7 +6,7 @@ f32 randomScaled(f32);
 s32 transform_motion_point();
 s32 func_8029ACC8(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
 s32 func_8029CFA0(s32 *, f32 *, f32, f32);
-s32 func_802A6548();
+s32 play_indexed_sound();
 s32 func_802B7394();
 s32 func_802BA2B0();
 extern char gWeaponInfo[];
@@ -230,7 +230,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
           do { func_8029ACC8(0xE, 0, sp40, sp20, sp50, sp60, temp_f21_2, (f32) ((((s32)randomNext()) % 50) + 0x64)); } while (0);
         }
       }
-      func_802A6548((s32 *) ((u8 *) arg2 + 0x24), 0x28);
+      play_indexed_sound((s32 *) ((u8 *) arg2 + 0x24), 0x28);
       ((Rec_func_802B7A44_temp_v0 *) temp_v0)->m0 += 1;
     }
     if ((((Rec_func_802B7A44_temp_v0 *) temp_v0)->m0 == 1) && (((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4 < (*((f32 *) 0x217D84))))

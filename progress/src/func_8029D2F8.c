@@ -35,7 +35,7 @@ void func_80260AAC();
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 void set_model_color(u8, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 
 void func_8029D2F8(Obj_8029D2F8 *obj)
 {
@@ -85,7 +85,7 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
             mode = 4;
         }
         set_model_color(v, 0xFF, 0xFF, 0xFF);
-        func_8025DD7C(&rec, 4, mode, 0);
+        draw_object(&rec, 4, mode, 0);
     }
 }
 

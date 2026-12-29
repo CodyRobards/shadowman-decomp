@@ -19,7 +19,7 @@ extern u8 gCameraMotion[];
 extern s32 D_80030C74;
 s32 func_8026E9E0(void);
 void func_80268E6C(s32, s32);
-void func_8022DDD0(s32, s32, s32, s32, s32);
+void start_screen_fade(s32, s32, s32, s32, s32);
 void func_80275FB8(void);
 void func_8025C2B0(void);
 void waitPiDmaDone(void);
@@ -40,7 +40,7 @@ void func_8026EA40(void) {
             gAreaId = 0x13;
             return;
         }
-        func_8022DDD0(1, 0x1E, 0, 0, 0);
+        start_screen_fade(1, 0x1E, 0, 0, 0);
         func_80275FB8();
         if (D_80075F20[1] == -1) {
             func_8025C2B0();

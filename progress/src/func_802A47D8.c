@@ -1,4 +1,4 @@
-s32 func_8022DDD0(s32, s32, s32, s32, s32);
+s32 start_screen_fade(s32, s32, s32, s32, s32);
 s32 func_802A5EC4(void *, f32 *, void *, s32, s32, s32);
 extern void *D_217BEC;
 extern void *D_8004599C;
@@ -14,6 +14,6 @@ void func_802A47D8(void)
     sp18[1] = p[10] - gCamera[1];
     sp18[2] = p[11] - gCamera[2];
     func_802A5EC4(D_8004599C, sp18, &D_217BEC, 0, 1, 0);
-    func_8022DDD0(1, 0xA, 0xFF, 0xFF, 0xFF);
+    start_screen_fade(1, 0xA, 0xFF, 0xFF, 0xFF);
   }
 }

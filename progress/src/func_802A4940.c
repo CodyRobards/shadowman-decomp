@@ -1,5 +1,5 @@
 s32 randomNext();
-s32 func_8022DDD0(s32, s32, s32, s32, s32);
+s32 start_screen_fade(s32, s32, s32, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *func_802A3AD0(s32 *, s32);
@@ -161,7 +161,7 @@ for (var_s2 = 0; var_s2 < ((u32) var_s1); var_s2 += 1) { temp_fs1 = 30.0f; temp_
   ((Arg0 *) arg0)->m54 = ((Arg0 *) arg0)->m54 + (*((f32 *) (((s8 *) (&D_8007DB88)) + 4)));
   if (((Arg0 *) arg0)->m73 == 2)
   {
-    func_8022DDD0(1, 5, 0xFF, 0xFF, 0xFF);
+    start_screen_fade(1, 5, 0xFF, 0xFF, 0xFF);
     var_fz = 0.0f;
     ((Arg0 *) arg0)->m54 = var_fz;
     ((Arg0 *) arg0)->m50 = var_fz;

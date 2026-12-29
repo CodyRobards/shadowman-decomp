@@ -1,7 +1,7 @@
 void *func_80103878(s32, s32, s32);
 s32 play_sound_at(void *, s32, s16);
 s32 get_state_value(s32);
-s32 func_802A6548(void *, s32);
+s32 play_indexed_sound(void *, s32);
 s32 func_802A7CD4(void *);
 extern s32 D_800458F0;
 extern s32 gLevelId;
@@ -42,9 +42,9 @@ void func_802AAE58(void *arg0) {
     *(f32 *)((u8 *)arg0 + 0x2C) = temp_fv0;
     if ((D_800458F0 == 0) || (gLevelId == 0x11) || (gLevelId == 0x12)) {
         if (*(f32 *)((u8 *)arg0 + 0x28) < *(f32 *)0x2164EC) {
-            func_802A6548((u8 *)arg0 + 0x78, 0x1A);
+            play_indexed_sound((u8 *)arg0 + 0x78, 0x1A);
         } else {
-            func_802A6548((u8 *)arg0 + 0x78, 0x1B);
+            play_indexed_sound((u8 *)arg0 + 0x78, 0x1B);
         }
         if (*(f32 *)((u8 *)arg0 + 0x28) == *(f32 *)0x2164F0) {
             { extern s16 D_216C00; *(s32 *)((u8 *)arg0 + 0x1C) = play_sound_at((u8 *)arg0 + 0x54, 0x7F, D_216C00); }

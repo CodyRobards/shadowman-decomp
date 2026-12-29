@@ -1,10 +1,10 @@
 f32 randomScaled(f32);
 s32 build_euler_matrix(void *, void *);
-s32 func_8025DD7C(void *, s32, s32, s32);
+s32 draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
 s32 func_802973F4(void *, f32);
-s32 func_802A6548(void *, s32);
+s32 play_indexed_sound(void *, s32);
 typedef struct {
     f32 pos[3];
     u8 pad0C[0xC];
@@ -85,7 +85,7 @@ void func_8029AD6C(S8029AD6C *arg0) {
             arg0->unk18[0] = arg0->unk18[0] + (gCamera.unk0C * (randomScaled(c30) + c30));
             arg0->unk18[1] = arg0->unk18[1] + (randomScaled(*(f32 *)0x215B34) + *(f32 *)0x215B38);
             arg0->unk18[2] = arg0->unk18[2] + (gCamera.unk14 * (randomScaled(c30) + c30));
-            func_802A6548(arg0, 0x28);
+            play_indexed_sound(arg0, 0x28);
         }
     } else if (func_802973F4(arg0, 0.4f) & 0xFF) {
         arg0->unk18[1] = arg0->unk18[1] - (gEffectState.unk14 * *(f32 *)0x215B3C);
@@ -121,7 +121,7 @@ void func_8029AD6C(S8029AD6C *arg0) {
                 loc.f80 = ((u8 *)&loc.fB0)[3];
                 var_a2 = 6;
             }
-            func_8025DD7C(loc.field10, 2, var_a2, -1);
+            draw_object(loc.field10, 2, var_a2, -1);
         }
     }
 }

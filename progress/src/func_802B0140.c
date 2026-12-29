@@ -35,7 +35,7 @@ s32 get_model(s32, f32);
 f32 func_802A65D0(void *, f32, f32);
 void func_802A5D00(void *, void *);
 void set_model_color(s32, s32, s32, s32);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 
 void func_802B0140(Obj802B0140 *arg0) {
     Fx802B0140 fx;
@@ -52,7 +52,7 @@ void func_802B0140(Obj802B0140 *arg0) {
         fx.unk30 = func_802A65D0(arg0, 2.0f, 0.6f);
         func_802A5D00(arg0->unk6C, fx.unk34);
         set_model_color(0xFF, 0xFF, 0xFF, 0xFF);
-        func_8025DD7C(&fx, 6, 4, -1);
+        draw_object(&fx, 6, 4, -1);
     }
 }
 

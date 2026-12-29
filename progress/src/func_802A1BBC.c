@@ -1,7 +1,7 @@
 extern float D_8007DB88[2];
 #define gEffectDelta D_8007DB88[1]
 s32 buildRotationMatrix();
-s32 func_8025DD7C();
+s32 draw_object();
 s32 acquireObject();
 s32 get_model();
 typedef struct { s32 a, b, c; } Words3;
@@ -44,7 +44,7 @@ void func_802A1BBC(void *arg0) {
         sp10.x6C = 0;
         sp10.x68 = 0;
         buildRotationMatrix((s8 *)arg0 + 0x24, &sp10.x34);
-        func_8025DD7C(&sp10, 2, 6, 0);
+        draw_object(&sp10, 2, 6, 0);
     }
 }
 

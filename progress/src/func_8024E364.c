@@ -3,7 +3,7 @@ typedef struct { char pad[8]; P *p; } A;
 typedef struct { s32 a, b, c; } V;
 extern P gCamera;
 extern char gCameraMotion;
-extern f32 D_80045440;
+extern f32 gTransitionRadiusSq;
 extern P D_8007BEA8;
 extern void playSound(s32, void *, s32);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
@@ -14,9 +14,9 @@ void func_8024E364(A *arg0) {
     f32 dz = p->z - gCamera.z;
     f32 d = dx * dx + dz * dz - *(f32 *)0x203084;
     f32 c = *(f32 *)0x203088;
-    D_80045440 = d;
+    gTransitionRadiusSq = d;
     if (d < c) {
-        D_80045440 = c;
+        gTransitionRadiusSq = c;
     }
     *(V *)&D_8007BEA8 = *(V *)&p->x;
     playSound(-1, &gCamera.x, 0);

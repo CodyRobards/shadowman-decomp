@@ -2,7 +2,7 @@ extern void stop_sound(s32);
 extern void set_slot_actor(s32, s32);
 extern void func_80268E6C(s32, s32);
 extern void func_8026B618(s32, s32);
-extern void func_802A6548(void *, s32);
+extern void play_indexed_sound(void *, s32);
 extern void request_actor_scene(s32, s32, s32);
 extern s32 gActorSlots[];
 extern s32 D_80036B10;
@@ -14,7 +14,7 @@ void unload_first_slot_actor(s16 arg0) {
     if (D_80075508 != 0) {
         stop_sound(D_80075508);
         D_80075508 = 0;
-        func_802A6548(gCameraPos, 0x23);
+        play_indexed_sound(gCameraPos, 0x23);
     }
     if (D_80036B10 != 0) {
         stop_sound(D_80036B10);

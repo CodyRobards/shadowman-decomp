@@ -83,7 +83,7 @@ extern u16 gQueuedInput;
 extern M2C_UNK gContacts;
 extern M2C_UNK gCameraSweep;
 extern M2C_UNK D_80045438;
-extern f32 D_80045440;
+extern f32 gTransitionRadiusSq;
 extern s32 D_800458AC;
 extern M2C_UNK D_80052770;
 extern M2C_UNK D_8005E9E4;
@@ -368,7 +368,7 @@ void func_802BE3D8(void) {
                 if (temp_f0_6 == temp_f20) {
                     temp_f17 = M2C_FIELD(&D_8007BEA8, f32 *, 0) - gCamera.position.x;
                     temp_f0 = M2C_FIELD(&D_8007BEA8, f32 *, 8) - gCamera.position.z;
-                    D_80045440 = (temp_f17 * temp_f17) + (temp_f0 * temp_f0) + *(f32 *)0x21817C;
+                    gTransitionRadiusSq = (temp_f17 * temp_f17) + (temp_f0 * temp_f0) + *(f32 *)0x21817C;
                     playSound(-1, (s32)((u8 *)&gCamera + 0x24), 0);
                 }
                 M2C_FIELD(&D_80045438, f32 *, 4) = temp_f20;
@@ -387,7 +387,7 @@ void func_802BE3D8(void) {
             temp_s6 = ((struct { s32 a; } *)&gInputHeld)->a;
             temp_s7 = ((struct { s32 a; } *)&gInputPressed)->a;
             func_802BDD60();
-            if (D_80045440 != *(f32 *)0x218180) {
+            if (gTransitionRadiusSq != *(f32 *)0x218180) {
                 D_80044E98 = 0;
                 gQueuedInput = 0;
                 gInputHeld = 0;
@@ -665,12 +665,12 @@ block_19:
                         func_8023E2AC(temp_s2, (M2C_UNK *)&gCameraMotion);
                     }
                 }
-                if (D_80045440 > 0.0f) {
+                if (gTransitionRadiusSq > 0.0f) {
                     { s32 b = gCameraTargets; temp_v0_7 = (D_80072C18 << 6) + b; }
                     temp_f17_10 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m24) - M2C_FIELD(&D_8007BEA8, f32 *, 0);
                     temp_f3_7 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m28) - M2C_FIELD(&D_8007BEA8, f32 *, 4);
                     temp_f0_5 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m2C) - M2C_FIELD(&D_8007BEA8, f32 *, 8);
-                    if (D_80045440 < ((temp_f17_10 * temp_f17_10) + (temp_f3_7 * temp_f3_7) + (temp_f0_5 * temp_f0_5))) {
+                    if (gTransitionRadiusSq < ((temp_f17_10 * temp_f17_10) + (temp_f3_7 * temp_f3_7) + (temp_f0_5 * temp_f0_5))) {
                         if (gFreezeUpdates == 0) {
                             temp_f0_6 = *(f32 *)0x2181B0;
                             queue_surface_decal((M2C_UNK *)&gCamera, 400.0f, temp_f0_6, temp_f0_6, 3);

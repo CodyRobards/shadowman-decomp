@@ -60,7 +60,7 @@ typedef struct {
 
 void *alloc_vertices(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
-void func_8025DD7C(void *, s32, s32, s32);
+void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 void func_802A5D00(void *, void *);
@@ -104,7 +104,7 @@ void func_802B1F74(Obj802B *arg0)
         fx.unk1C = *(f32 *)0x2169B0;
         fx.unk30 = func_802A65D0(arg0, 1.0f, 0.95f);
         func_802A5D00(arg0->unk6C, fx.unk34);
-        func_8025DD7C(&fx, 2, 0x46, -1);
+        draw_object(&fx, 2, 0x46, -1);
     }
     trail = arg0->trail;
     if (trail != NULL && trail->count >= 2) {

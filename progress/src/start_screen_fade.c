@@ -6,7 +6,7 @@ extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s32 D_80059848;
 
-void func_8022DDD0(s32 arg0, s16 arg1, s8 arg2, s8 arg3, s8 arg4) {
+void start_screen_fade(s32 arg0, s16 arg1, s8 arg2, s8 arg3, s8 arg4) {
     s8 v;
     if (arg0 < 7U) {
         (*(u8 *)((s8 *)&D_80059848 + 0)) = arg0;
