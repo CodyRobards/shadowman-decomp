@@ -1,6 +1,6 @@
 extern s32 D_8004B44C;
-s32 receiveMessage(s32 *, void **, s32);
-s32 sendMessage(s32 *, s16 *, s32);
+s32 func_80116D80(s32 *, void **, s32);
+s32 func_80116EB0(s32 *, s16 *, s32);
 void osCreateMesgQueue(s32 *, s32 *, s32);
 
 typedef struct {
@@ -19,7 +19,7 @@ typedef struct {
     s32 c;
 } Msg2;
 
-s32 stream_create(s32 arg0) {
+s32 func_80106874(s32 arg0) {
     s32 queue[6];
     Msg1 m1;
     Msg2 m2;
@@ -31,14 +31,14 @@ s32 stream_create(s32 arg0) {
     m1.type = 2;
     m1.a = arg0;
     m1.b = (s32)queue;
-    sendMessage(&D_8004B44C, (s16 *)&m1, 1);
-    receiveMessage(queue, &resp1, 1);
+    func_80116EB0(&D_8004B44C, (s16 *)&m1, 1);
+    func_80116D80(queue, &resp1, 1);
     m2.type = 3;
     m2.a = (s32)((u16 *)resp1)[3] << 12;
     m2.c = (s32)queue;
     m2.b = (s32)resp1;
     ((s32 *)resp1)[2] = 0;
-    sendMessage(&D_8004B44C, (s16 *)&m2, 1);
-    receiveMessage(queue, &resp2, 1);
+    func_80116EB0(&D_8004B44C, (s16 *)&m2, 1);
+    func_80116D80(queue, &resp2, 1);
     return (s32)resp2;
 }
