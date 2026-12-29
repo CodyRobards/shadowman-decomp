@@ -5,18 +5,18 @@ typedef struct {
     s16 frame;
     u8 pad18[0x16];
     s16 duration;
-} C7ABC_State;
+} MotionState;
 
 typedef struct {
     u8 pad0[0x1C];
     s32 id;
     u8 pad20[4];
     u8 *object;
-} C7ABC_Entry;
+} ContactSlot;
 
 typedef struct {
     f32 x, y, z;
-} C7ABC_Vec;
+} Vec3;
 
 extern s32 gInputHeld;
 extern u8 gActorSlots[];
@@ -24,7 +24,7 @@ extern u8 gMotionAccum[];
 extern u8 gContacts[];
 extern s32 gTraceResult;
 extern s32 gTraceMode;
-extern C7ABC_State gCameraMotion;
+extern MotionState gCameraMotion;
 extern u8 gCamera[];
 extern u8 gCameraPos[];
 extern f32 gCameraMatrix[][3];
@@ -33,9 +33,9 @@ extern s32 D_800755F8;
 s32 func_80108B30(void);
 void func_80109DB4(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void trace_sweep(void *, C7ABC_Vec *, f32);
+void trace_sweep(void *, Vec3 *, f32);
 void func_80268E6C(s32, s32);
-void spawn_effect_actor(f32, C7ABC_State *, s32, s32);
+void spawn_effect_actor(f32, MotionState *, s32, s32);
 void spawn_effect_once(s32, s32);
 void sweep_camera_floor(void);
 s32 contacts_clear(void);
@@ -54,22 +54,22 @@ void update_camera_clearance(void)
     s32 horiz, vert, i;
     s16 state;
     u8 *camActor;
-    u8 *inputFlags, *loopFlags, *exitFlags;
+    u8 *slotFlags, *accumFlags, *exitFlags;
     u8 *contactTable;
     u8 *camBase;
-    C7ABC_State *earlyAnim, *loopAnim, *exitAnim;
+    MotionState *loopAnim, *exitAnim;
     u8 *entry;
-    C7ABC_Vec input, output;
+    Vec3 input, output;
     f32 (*matrix)[3];
     f32 y, z;
-    f32 pitch, blend;
+    f32 longLife, shortLife;
 
     horiz = (s32)trace_horiz_clearance(gCameraPos);
     vert = (s32)trace_vert_clearance(gCameraPos);
-    inputFlags = gActorSlots;
-    if (*(s32 *)(inputFlags + 8) != 0)
+    slotFlags = gActorSlots;
+    if (*(s32 *)(slotFlags + 8) != 0)
         horiz = 0;
-    if (*(s32 *)(inputFlags + 0x18) != 0)
+    if (*(s32 *)(slotFlags + 0x18) != 0)
         vert = 0;
     camBase = gCameraPos - 0x24;
     if (*(f32 *)(camBase + 0x10) < 0.0f && D_800755F8 != 0)
@@ -102,18 +102,18 @@ void update_camera_clearance(void)
         contactTable = gContacts;
         if (*(s16 *)(contactTable + 0x11E) != 0) {
             i = 0;
-            loopFlags = gMotionAccum;
+            accumFlags = gMotionAccum;
             loopAnim = &gCameraMotion;
             entry = contactTable + 0x108;
-            pitch = 30.0f;
-            blend = 15.0f;
+            longLife = 30.0f;
+            shortLife = 15.0f;
             loop_goto_1:
             {
-                C7ABC_Entry *slot = (C7ABC_Entry *)entry;
+                ContactSlot *slot = (ContactSlot *)entry;
                 if (slot->id == -1 || slot->object == NULL)
                     goto loop_goto_end_1;
                 if (slot->object[1] & 0x20) {
-                    if (*(s32 *)(loopFlags + 0x14) & 1) {
+                    if (*(s32 *)(accumFlags + 0x14) & 1) {
                         spawn_effect_once(1, 9);
                         spawn_effect_once(1, 0xD);
                         spawn_effect_once(1, 7);
@@ -123,10 +123,10 @@ void update_camera_clearance(void)
                             func_80109DB4(0);
                             func_80268E6C(1, -1000);
                         }
-                        spawn_effect_actor(pitch, loopAnim, 9, 0);
-                        spawn_effect_actor(pitch, loopAnim, 0xD, 0);
-                        spawn_effect_actor(blend, loopAnim, 7, 0);
-                        spawn_effect_actor(blend, loopAnim, 0xB, 0);
+                        spawn_effect_actor(longLife, loopAnim, 9, 0);
+                        spawn_effect_actor(longLife, loopAnim, 0xD, 0);
+                        spawn_effect_actor(shortLife, loopAnim, 7, 0);
+                        spawn_effect_actor(shortLife, loopAnim, 0xB, 0);
                         start_motion(gCamera, loopAnim, 0x12, 0xA, 0x28, 2);
                         return;
                     }
@@ -145,7 +145,7 @@ void update_camera_clearance(void)
     if (gInputHeld & 1) {
         exitAnim = &gCameraMotion;
         if (exitAnim->duration >= 2) {
-            C7ABC_Vec *v = &input;
+            Vec3 *v = &input;
             matrix = gCameraMatrix;
             input.x = 0.0f;
             input.y = 0.0f;
