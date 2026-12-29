@@ -18,7 +18,7 @@ extern s32 D_80030C74;
 extern s8 D_80030E58;
 extern s8 D_80030E59;
 extern s32 D_8005276C;
-extern s32 D_8005E9CC;
+extern s32 gNextLevelId;
 extern s32 D_80074BF8;
 extern s8 D_80074C00;
 extern M2C_UNK D_80075508;
@@ -30,7 +30,7 @@ void func_8025CE04(void) {
     D_80030C74 = 5;
     D_80074BF8 = 0x20;
     D_80074C00 = 0;
-    D_8005E9CC = -1;
+    gNextLevelId = -1;
     D_8007DB7B = 0;
     M2C_FIELD(&D_80075508, s32 *, 0) = 0;
     M2C_FIELD(&D_80075508, s32 *, 4) = 0;

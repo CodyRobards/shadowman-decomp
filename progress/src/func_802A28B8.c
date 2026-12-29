@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_80030E34;
-extern s32 D_8005E9CC;
+extern s32 gNextLevelId;
 extern M2C_UNK gAmbientFx;
 
 void func_802A28B8(void) {
@@ -22,7 +22,7 @@ void func_802A28B8(void) {
     __base_D_8007BAB8 = &gAmbientFx;
     M2C_FIELD(__base_D_8007BAB8, s32 *, 4) = 0;
     D_80030E34 = M2C_FIELD(__base_D_8007BAB8, s32 *, 0x1C);
-    if (D_8005E9CC == 1) {
+    if (gNextLevelId == 1) {
         start_screen_fade(1, 0x32, 0, 0, 0);
     }
 }

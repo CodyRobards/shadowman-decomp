@@ -57,7 +57,7 @@ extern s32 loadedObject;
 extern s32 D_80075580;
 extern s32 D_800755F8;
 extern u8 D_80031211;
-extern s32 D_8005E9CC;
+extern s32 gNextLevelId;
 extern s32 D_80030C74;
 extern u8 gCamera[];
 extern s16 D_216C56;
@@ -359,7 +359,7 @@ void func_8026BA68(s32 arg0) {
         if (gEffectState.e[arg0].f78 == 1.0f) {
             if (!(screen_fade_active() & 0xFF)) {
                 func_802601CC();
-                if (D_8005E9CC == -1) {
+                if (gNextLevelId == -1) {
                     start_screen_fade(5, 0x32, 0, 0, 0);
                     gEffectState.unk23 = 0;
                     gEffectState.unk20 = 0;

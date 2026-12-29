@@ -153,7 +153,7 @@ extern s32 D_8007BE5C;
 extern M2C_UNK D_8007BE64;
 extern void *gApproachActor;
 extern s32 D_8007BE80;
-extern M2C_UNK D_8007BEA8;
+extern M2C_UNK gTransitionCenter;
 extern u8 gFreezeUpdates;
 extern u8 D_8007DB9B;
 
@@ -366,8 +366,8 @@ void func_802BE3D8(void) {
                 temp_f0_6 = M2C_FIELD(&D_80045438, f32 *, 4);
                 temp_f20 = *(f32 *)0x218178;
                 if (temp_f0_6 == temp_f20) {
-                    temp_f17 = M2C_FIELD(&D_8007BEA8, f32 *, 0) - gCamera.position.x;
-                    temp_f0 = M2C_FIELD(&D_8007BEA8, f32 *, 8) - gCamera.position.z;
+                    temp_f17 = M2C_FIELD(&gTransitionCenter, f32 *, 0) - gCamera.position.x;
+                    temp_f0 = M2C_FIELD(&gTransitionCenter, f32 *, 8) - gCamera.position.z;
                     gTransitionRadiusSq = (temp_f17 * temp_f17) + (temp_f0 * temp_f0) + *(f32 *)0x21817C;
                     playSound(-1, (s32)((u8 *)&gCamera + 0x24), 0);
                 }
@@ -667,9 +667,9 @@ block_19:
                 }
                 if (gTransitionRadiusSq > 0.0f) {
                     { s32 b = gCameraTargets; temp_v0_7 = (D_80072C18 << 6) + b; }
-                    temp_f17_10 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m24) - M2C_FIELD(&D_8007BEA8, f32 *, 0);
-                    temp_f3_7 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m28) - M2C_FIELD(&D_8007BEA8, f32 *, 4);
-                    temp_f0_5 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m2C) - M2C_FIELD(&D_8007BEA8, f32 *, 8);
+                    temp_f17_10 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m24) - M2C_FIELD(&gTransitionCenter, f32 *, 0);
+                    temp_f3_7 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m28) - M2C_FIELD(&gTransitionCenter, f32 *, 4);
+                    temp_f0_5 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m2C) - M2C_FIELD(&gTransitionCenter, f32 *, 8);
                     if (gTransitionRadiusSq < ((temp_f17_10 * temp_f17_10) + (temp_f3_7 * temp_f3_7) + (temp_f0_5 * temp_f0_5))) {
                         if (gFreezeUpdates == 0) {
                             temp_f0_6 = *(f32 *)0x2181B0;

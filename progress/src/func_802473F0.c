@@ -7,7 +7,7 @@ extern f32 gTransitionRadiusSq;
 extern s32 gUpdateFlags;
 extern s32 gAltViewActive;
 extern s32 gCameraTargets;
-extern s32 D_8007BEA8;
+extern s32 gTransitionCenter;
 extern u8 gEffectState[];
 inline static int inline_fn(s16 arg0)
 {
@@ -27,7 +27,7 @@ void func_802473F0(void *arg0)
     func_8026BA68(*((s16 *) (((char *) arg0) + 0x14)), 0);
     return;
   }
-  if ((gUpdateFlags & 2) && ((!(gTransitionRadiusSq > 0.0f)) || ((temp_v0 = ((*((s16 *) (((char *) arg0) + 0x14))) << 6) + gCameraTargets, temp_fv0f = (*((f32 *) (((char *) temp_v0) + 0x24))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 0))), temp_fv1f = (*((f32 *) (((char *) temp_v0) + 0x28))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 4))), temp_fv0 = (*((f32 *) (((char *) temp_v0) + 0x2C))) - (*((f32 *) (((char *) (&D_8007BEA8)) + 8))), !((((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f)) + (temp_fv0 * temp_fv0)) < gTransitionRadiusSq)))))
+  if ((gUpdateFlags & 2) && ((!(gTransitionRadiusSq > 0.0f)) || ((temp_v0 = ((*((s16 *) (((char *) arg0) + 0x14))) << 6) + gCameraTargets, temp_fv0f = (*((f32 *) (((char *) temp_v0) + 0x24))) - (*((f32 *) (((char *) (&gTransitionCenter)) + 0))), temp_fv1f = (*((f32 *) (((char *) temp_v0) + 0x28))) - (*((f32 *) (((char *) (&gTransitionCenter)) + 4))), temp_fv0 = (*((f32 *) (((char *) temp_v0) + 0x2C))) - (*((f32 *) (((char *) (&gTransitionCenter)) + 8))), !((((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f)) + (temp_fv0 * temp_fv0)) < gTransitionRadiusSq)))))
   {
     temp_a0 = *((s16 *) (((char *) arg0) + 0x14));
     if (inline_fn(temp_a0))

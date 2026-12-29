@@ -9,7 +9,7 @@ extern s32 gInputPressed;
 extern f32 gTransitionRadiusSq;
 extern s32 gAltViewActive;
 extern Cam_4E gCamera;
-extern s32 D_8007BE00;
+extern s32 gTransitionRowBase;
 extern u8 D_8007DB9B;
 
 static __inline__ void rotate_4E(V3_4E *out, V3_4E *in, f32 (*m)[3]) {
@@ -46,7 +46,7 @@ void func_8024E434(A_4E *arg0) {
                         func_8024E364(arg0, d);
                     }
                 }
-                D_8007BE00 = p->unk7A;
+                gTransitionRowBase = p->unk7A;
             }
         }
     }

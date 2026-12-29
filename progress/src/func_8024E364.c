@@ -4,7 +4,7 @@ typedef struct { s32 a, b, c; } V;
 extern P gCamera;
 extern char gCameraMotion;
 extern f32 gTransitionRadiusSq;
-extern P D_8007BEA8;
+extern P gTransitionCenter;
 extern void playSound(s32, void *, s32);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 
@@ -18,7 +18,7 @@ void func_8024E364(A *arg0) {
     if (d < c) {
         gTransitionRadiusSq = c;
     }
-    *(V *)&D_8007BEA8 = *(V *)&p->x;
+    *(V *)&gTransitionCenter = *(V *)&p->x;
     playSound(-1, &gCamera.x, 0);
     start_motion(&gCamera, &gCameraMotion, 0x3A, 10, 0x32, 2);
 }

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8005E9CC;
+extern s32 gNextLevelId;
 
 void *func_802D448C(void *arg0) {
-    D_8005E9CC = M2C_FIELD(arg0, s32 *, 4);
+    gNextLevelId = M2C_FIELD(arg0, s32 *, 4);
     return arg0 + 8;
 }
 

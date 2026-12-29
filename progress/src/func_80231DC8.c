@@ -4,7 +4,7 @@ extern Level *gCurrentLevel;
 extern s32 D_8002C0F0;
 extern s32 D_8002D290[];
 extern s32 D_8002D2B4;
-extern s32 D_8005E9CC;
+extern s32 gNextLevelId;
 extern s32 gObjectList;
 extern s32 D_8006973C;
 extern s32 gEntityPool;
@@ -56,7 +56,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                 }
                 break;
             case 3:
-D_8005E9CC = z->id; D_8005E9CC = 0;
+gNextLevelId = z->id; gNextLevelId = 0;
                 break;
             }
         }

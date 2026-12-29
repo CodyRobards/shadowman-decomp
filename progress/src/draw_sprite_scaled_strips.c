@@ -10,7 +10,7 @@ s32 draw_textured_rect(s32, u8, u8, u8 *, s32, s32, f32, f32, f32, f32, f32, f32
 extern u16 gScreenHeight;
 extern f32 D_800569E0[];
 
-s32 func_802206D4(s32 gfx, Sprite *s) {
+s32 draw_sprite_scaled_strips(s32 gfx, Sprite *s) {
     s16 rows, texRows, scrRows, left, y;
     s16 step;
     u8 *data;

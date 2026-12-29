@@ -14,7 +14,7 @@ extern G_802BF5B4 gCameraMotion;
 extern u8 D_8007BDF8;
 extern s32 D_8007BE14;
 extern V_802BF5B4 D_8007BE38;
-extern V_802BF5B4 D_8007BEA8;
+extern V_802BF5B4 gTransitionCenter;
 void func_802244AC(void *, s32);
 s32 func_8022C730(s16, s32, s32);
 void func_802397D0(void *);
@@ -36,9 +36,9 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
             obj = arg0->unk8;
             if (gTransitionRadiusSq > 0.0f) {
                 m = (M_802BF5B4 *)((D_80072C18 << 6) + (s32)gCameraMotion.unk40);
-                dx = m->pos.x - D_8007BEA8.x;
-                dy = m->pos.y - D_8007BEA8.y;
-                dz = m->pos.z - D_8007BEA8.z;
+                dx = m->pos.x - gTransitionCenter.x;
+                dy = m->pos.y - gTransitionCenter.y;
+                dz = m->pos.z - gTransitionCenter.z;
                 if (dx * dx + dy * dy + dz * dz < gTransitionRadiusSq) {
                     return;
                 }

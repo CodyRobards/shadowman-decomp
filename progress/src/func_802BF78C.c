@@ -26,7 +26,7 @@ extern s32 gUpdateFlags;
 extern s32 gAltViewActive;
 extern s32 gCameraMotion;
 extern u8 D_8007BDF8;
-extern s32 D_8007BEA8;
+extern s32 gTransitionCenter;
 
 void func_802BF78C(void *arg0) {
     s32 *__base_D_80075518;
@@ -41,7 +41,7 @@ void func_802BF78C(void *arg0) {
     void *temp_s1;
     void *temp_v0;
 
-    if ((gUpdateFlags & 2) && ((*(s16 *)((s8 *)(__base_D_80075518 = &gCameraMotion) + 4)) != 0xB0) && (D_8007BDF8 != 0) && (gAltViewActive == 0) && ((temp_s1 = (__repair_hoisted = (*(void **)((s8 *)arg0 + 8))), !(gTransitionRadiusSq > 0.0f)) || (temp_v0 = (D_80072BE4 << 6) + (*(s32 *)((s8 *)__base_D_80075518 + 0x40)), temp_fv0f = (*(f32 *)((s8 *)temp_v0 + 0x24)) - (*(f32 *)((s8 *)&D_8007BEA8 + 0)), temp_fv1f = (*(f32 *)((s8 *)temp_v0 + 0x28)) - (*(f32 *)((s8 *)&D_8007BEA8 + 4)), temp_fv0 = (*(f32 *)((s8 *)temp_v0 + 0x2C)) - (*(f32 *)((s8 *)&D_8007BEA8 + 8)), !(((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f) + (temp_fv0 * temp_fv0)) < gTransitionRadiusSq)))) {
+    if ((gUpdateFlags & 2) && ((*(s16 *)((s8 *)(__base_D_80075518 = &gCameraMotion) + 4)) != 0xB0) && (D_8007BDF8 != 0) && (gAltViewActive == 0) && ((temp_s1 = (__repair_hoisted = (*(void **)((s8 *)arg0 + 8))), !(gTransitionRadiusSq > 0.0f)) || (temp_v0 = (D_80072BE4 << 6) + (*(s32 *)((s8 *)__base_D_80075518 + 0x40)), temp_fv0f = (*(f32 *)((s8 *)temp_v0 + 0x24)) - (*(f32 *)((s8 *)&gTransitionCenter + 0)), temp_fv1f = (*(f32 *)((s8 *)temp_v0 + 0x28)) - (*(f32 *)((s8 *)&gTransitionCenter + 4)), temp_fv0 = (*(f32 *)((s8 *)temp_v0 + 0x2C)) - (*(f32 *)((s8 *)&gTransitionCenter + 8)), !(((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f) + (temp_fv0 * temp_fv0)) < gTransitionRadiusSq)))) {
         __base_D_8005EA2C = &gView;
         func_802397D0((*__base_D_8005EA2C) + 0x3C);
         func_8023AFD0(temp_s1);

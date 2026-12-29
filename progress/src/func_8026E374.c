@@ -4,7 +4,7 @@ extern T D_80031118[];
 extern struct { u8 v; } gAreaId;
 #define gAreaId gAreaId.v
 extern s32 gLevelId;
-extern s32 D_8005E9CC;
+extern s32 gNextLevelId;
 extern void func_80109D80(s32);
 extern void func_80275FB8(void);
 extern void func_80251E40(void);
@@ -32,7 +32,7 @@ void func_8026E374(s32 arg0)
             D_80031114 = -1;
             func_802D2B40(t->b);
         } else {
-            D_8005E9CC = t->a;
+            gNextLevelId = t->a;
             D_80031114 = -1;
         }
     }

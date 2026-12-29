@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x24]; f32 x, y, z, w; } P8026EA40;
 typedef union { s32 w; u8 b[4]; } U8026EA40;
 extern E8026EA40 D_800311A0[];
 extern s32 gLevelId;
-extern s32 D_8005E9CC;
+extern s32 gNextLevelId;
 extern s8 gAreaId;
 extern s8 D_80075F20[];
 extern s32 D_8005276C;
@@ -36,7 +36,7 @@ void func_8026EA40(void) {
     if (D_800311A0[gLevelId].b == 1) {
         if (func_8026E9E0() != 0) {
             func_80268E6C(1, 0x1388);
-            D_8005E9CC = 4;
+            gNextLevelId = 4;
             gAreaId = 0x13;
             return;
         }
