@@ -27,6 +27,12 @@ typedef struct { u8 pad[0x14]; f32 dt; u8 pad18[8]; u8 active; } EffectState;
 extern EffectState gEffectState;
 typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Effect;
 
+/**
+ * Per-frame update for a ring effect: it keeps the effect anchored to the camera, emits two particles
+ * on opposite sides of an expanding circle plus one random puff, ticks the effect's lifetime down, and
+ * from the remaining lifetime drives the global effect state's active flag and the alpha of a
+ * full-screen white overlay.
+ */
 void update_ring_effect(Effect *arg0)
 {
   Vec3 pos;
