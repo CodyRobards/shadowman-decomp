@@ -50,24 +50,31 @@ void alSynSetVolume(void *, SoundState *, s16, s32);
 void alSynSetPitch(void *, SoundState *, f32);
 void alSynSetFXMix(void *, SoundState *, u8);
 s32 scale_time_by_pitch(s32, f32);
-void queue_timed_event(s32 *, s32, s32);
-void remove_queued_events(void *, s32);
+void queue_timed_event(void *, void *, s32);
+void remove_queued_events(void *, void *);
 void alSynStopVoice(void *, SoundState *);
 void alSynFreeVoice(void *, SoundState *);
 
+/**
+ * Handles one sound event pulled from the player's event queue: starts a sound
+ * (allocates a voice, applies its volume/pan/pitch/fx and schedules the decay),
+ * releases or ends it, and forwards live pan/volume/pitch/fx changes to the
+ * synth. Events it cannot use are ignored, and the end event stops, frees and
+ * unqueues the voice.
+ */
 void handle_sound_event(SoundPlayer *player, SoundEvent *event) {
     SoundState *voice = event->sound;
     SoundSample *sound = voice->sound;
     VoiceConfig config;
     SoundEvent next;
-    s16 volume, pan, level;
-    s32 decay;
+    s16 volume, pan, clampedPan;
+    s32 scaledVolume;
     s32 duration;
     f32 pitch;
 
     switch (event->type) {
-    case 0:
-        if (voice->state != 0 || sound == NULL) {
+    case SOUND_EVENT_START:
+        if (voice->state != SOUND_VOICE_IDLE || sound == NULL) {
             break;
         }
         config.fxBus = 0;
@@ -80,40 +87,40 @@ void handle_sound_event(SoundPlayer *player, SoundEvent *event) {
             pan = 0;
         }
         if (pan < 127) {
-            level = pan;
+            clampedPan = pan;
         } else {
-            level = 127;
+            clampedPan = 127;
         }
         duration = sound->envelope->attackTime;
         pitch = voice->pitch;
         alSynStartVoice(player->synth, voice, sound->waveTable);
-        voice->state = 1;
-        alSynSetPan(player->synth, voice, level);
+        voice->state = SOUND_VOICE_PLAYING;
+        alSynSetPan(player->synth, voice, clampedPan);
         alSynSetVolume(player->synth, voice, volume, duration);
         alSynSetPitch(player->synth, voice, pitch);
         alSynSetFXMix(player->synth, voice, voice->fxMix);
-        next.type = 6;
+        next.type = SOUND_EVENT_DECAY;
         next.sound = voice;
         duration = scale_time_by_pitch(sound->envelope->attackTime, voice->pitch);
-        queue_timed_event(player->queue, (s32)&next, duration);
+        queue_timed_event(player->queue, &next, duration);
         break;
-    case 1:
-        if (voice->state != 1 || sound == NULL) {
+    case SOUND_EVENT_RELEASE:
+        if (voice->state != SOUND_VOICE_PLAYING || sound == NULL) {
             break;
         }
         duration = scale_time_by_pitch(sound->envelope->releaseTime, voice->pitch);
         alSynSetVolume(player->synth, voice, 0, duration);
         if (duration != 0) {
-            next.type = 7;
+            next.type = SOUND_EVENT_END;
             next.sound = voice;
-            queue_timed_event(player->queue, (s32)&next, duration);
-            voice->state = 2;
+            queue_timed_event(player->queue, &next, duration);
+            voice->state = SOUND_VOICE_RELEASING;
             break;
         }
         goto endSound;
-    case 2:
+    case SOUND_EVENT_PAN:
         voice->pan = event->data.value;
-        if (voice->state != 1 || sound == NULL) {
+        if (voice->state != SOUND_VOICE_PLAYING || sound == NULL) {
             break;
         }
         pan = sound->samplePan + (voice->pan - 64);
@@ -121,51 +128,51 @@ void handle_sound_event(SoundPlayer *player, SoundEvent *event) {
             pan = 0;
         }
         if (pan < 127) {
-            level = pan;
+            clampedPan = pan;
         } else {
-            level = 127;
+            clampedPan = 127;
         }
-        alSynSetPan(player->synth, voice, level);
+        alSynSetPan(player->synth, voice, clampedPan);
         break;
-    case 4:
+    case SOUND_EVENT_PITCH:
         voice->pitch = event->data.pitch;
         if (voice->pitch < *(const f32 *)0x102124) {
             voice->pitch = *(const f32 *)0x102124;
         }
-        if (voice->state == 1) {
+        if (voice->state == SOUND_VOICE_PLAYING) {
             alSynSetPitch(player->synth, voice, voice->pitch);
         }
         break;
-    case 8:
+    case SOUND_EVENT_FX_MIX:
         voice->fxMix = event->data.value;
-        if (voice->state == 1) {
+        if (voice->state == SOUND_VOICE_PLAYING) {
             alSynSetFXMix(player->synth, voice, voice->fxMix);
         }
         break;
-    case 3:
+    case SOUND_EVENT_VOLUME:
         voice->volume = event->data.volume;
-        if (voice->state != 1 || sound == NULL) {
+        if (voice->state != SOUND_VOICE_PLAYING || sound == NULL) {
             break;
         }
-        decay = (sound->envelope->decayVolume * voice->volume) / 127;
-        alSynSetVolume(player->synth, voice, decay, 1000);
+        scaledVolume = (sound->envelope->decayVolume * voice->volume) / 127;
+        alSynSetVolume(player->synth, voice, scaledVolume, 1000);
         break;
-    case 6:
+    case SOUND_EVENT_DECAY:
         if (sound->envelope->decayTime != -1) {
-            decay = (sound->envelope->decayVolume * voice->volume) / 127;
+            scaledVolume = (sound->envelope->decayVolume * voice->volume) / 127;
             duration = scale_time_by_pitch(sound->envelope->decayTime, voice->pitch);
-            alSynSetVolume(player->synth, voice, decay, duration);
-            next.type = 1;
+            alSynSetVolume(player->synth, voice, scaledVolume, duration);
+            next.type = SOUND_EVENT_RELEASE;
             next.sound = voice;
-            queue_timed_event(player->queue, (s32)&next, duration);
+            queue_timed_event(player->queue, &next, duration);
         }
         break;
-    case 7:
+    case SOUND_EVENT_END:
     endSound:
         alSynStopVoice(player->synth, voice);
         alSynFreeVoice(player->synth, voice);
-        remove_queued_events(player->queue, (s32)voice);
-        voice->state = 0;
+        remove_queued_events(player->queue, voice);
+        voice->state = SOUND_VOICE_IDLE;
         break;
     }
 }
