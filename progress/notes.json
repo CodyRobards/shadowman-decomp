@@ -161889,14 +161889,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:68fb93bbd2aff2b23227108e7c9629496b2e8bd04693e25459f790df9fbcda76"
  },
  {
-  "function": "update_area_transition",
-  "text": "Releasing now: this low-effort session cannot get closer. My only compile was a truncated stub that failed on the missing M2C_UNK typedef, so there is no real verdict. Earlier agents' full attempts all scored worse than the saved best (11326). Open issues: target frame 0xa0 vs draft 0x68; row-copy grouping; float block at 0x218110-0x218130. Next step: get_context for the M2C header, compile the full saved best f85edf088d4c8e3f2f63, then fix the frame size before touching the copy loop.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795960566.9009016,
-  "score_before": 11326,
-  "score_after": 11326
- },
- {
   "function": "collect_entry",
   "text": "Fixed two missing declarations by adding extern char D_8007558C[] and D_80075518[] to saved draft. Compiles at 2295 (83.2%), 137 target vs 135 candidate. Best is this compiling source, not the uncompiled saved draft. Local repair trials join_tail_arm_split, sum_shape, loop_counter_reassign/merge/swap, store_tail_into_arms did not improve; two arms splitting worsened to 3255. Main residual: target saves arg in s4 at sp+0x28, candidate s0 at sp+0x18; target move s4,a0 and loop base/registers continue accordingly. Target table loop uses D_80074BB0/global D_80030610 addressing; candidate confuses base in s0 and emits lhu D_80075F48 etc. Earlier structured loop rewrite scored 3425. Next try isolate ABI/register allocation via pointer variable lifetimes while retaining original loop and fixed globals. Warning: compiler emits incompatible pointer assignment in loop.",
   "by": "codex-gpt-6-luna-low-7",
@@ -161977,15 +161969,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
-  "function": "update_area_transition",
-  "text": "Saved candidate revision 1b757749cdf5eaa98dec rechecked at 4810 (82.5%); a verbatim recompile with no edits gave the same score, so no progress was made this session. Main diff: the target has no inline sqrt path (lui $v1 for D_80045440, no c.eq.s/bc1t NaN guard or jal sqrtf) while ours emits the guard and sqrtf call; the regalloc swaps ($v0/$a0/$a1/$v1 in the table copy and the 0x10 pointer step) follow from that. Next step: check whether the ROM computes radius*sqrt with a bare sqrt.s (the -ffast-math range from proposal #30064771677), then fix the struct-copy regalloc (table base in $a0 vs $v0).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623707.7327807,
-  "score_before": 15803,
-  "score_after": 4810,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
   "function": "draw_trail",
   "text": "Best is 3331 (rev ae53e4127517bee99293): restore saved best 3b49742a45741a2b8d8c and change only `u8 sp[80]` to `u8 sp[8]`, which reaches target 0x50 frame (saved score 3348 -> 3331). A clean rewrite without the repair scaffolding scored 10865/12565, so retain scaffolding for now. Remaining diffs: prologue sw ra placement/order, first float clamp scheduling and constants 0x215CFC/0x215D00, first conversion uses plain bc1f/c.lt instead of target bc1tl/c.le, later register/scheduler differences in row loop. Next step: patch best candidate ae53e4127517bee99293, starting with the float clamp expression and compare scheduling before addressing register allocation.\nSaved-best structural retention with only sp[80] -> sp[8] improved 3348 to 3331; separate clean rewrites and changing clamp/branch spelling were worse (10865, 12565, 3717).\nFrame and most stack slots now align. Remaining first mismatch is prologue/float-clamp scheduling, then signed conversion branch-likely and register allocation in the row loop.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -162004,15 +161987,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
-  "function": "update_area_transition",
-  "text": "Baseline verified at 4160 (282 vs 275 insns, rev f4121d25aa1c4d5db98d; adds `extern f32 D_80074BC0;`). Two structural residuals: (1) target's opening table copy runs in $a0/$a1 (addiu $a1,$sp,0x18 first, src base +0x50, 0x10-stride block move) while the struct-assignment spelling yields $v0/$v1 \u2014 try spelling the copy so GCC treats it as a memcpy-style call (e.g. copy through pointers in argument order, or assign via a TransitionTable* local). (2) sqrt: target has NO NaN guard and no jal sqrtf \u2014 it inlines cvt.d.s/sqrt.d/cvt.s.d (fast-math profile); ordinary-profile __builtin_sqrtf always emits guard+call, so C spelling alone cannot remove it (see shared knowledge on SN64 sqrt inlining). Tried: volatile removal on D_80074BB0, switch re-spell of mode chain, x1/dx fusion, D_80045440 store move \u2014 all 4160 or worse (variant 4 = 4445).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796857080.6294196,
-  "score_before": 4160,
-  "score_after": 4160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
   "function": "draw_trail",
   "text": "Score 4656. Target saves s6 (lui hi D_8002C1B0, used at func_80222D10 call) and materializes s5=0x1E before loop; candidate lacks s6, compares 0x1E immediate. Clamp reorder patch scored 4792, worse.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -162022,15 +161996,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
-  "function": "update_area_transition",
-  "text": "Saved_best 4160 (struct-assign copy + __builtin_sqrtf). Plain sqrtf gave identical output (4160, 0 rows). Explicit s32* pointer loop copy scored 7500 (worse). Roots: sqrt guard+jal vs target inline sqrt.s; copy regs $v0/$v1 vs target $a0/$a1.\nExplicit pointer-loop copy 7500; plain sqrtf identical 4160; uninitialized table 6635.\nExplicit loop regressed; sqrt spelling neutral. Remaining: table copy in $a0/$a1, inline sqrt.s with no NaN guard.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796871852.7658334,
-  "score_before": 4160,
-  "score_after": 4160,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
   "function": "draw_trail",
   "text": "Best 3595 (rev b869968afddb1ee1b61d): m2c base + var_s5=0x1E hoisted before outer loop (4656->4165), branch_orientation flip on second float clamp (4165->3730), fixed missing temp_a3+8 zero store (3730->3630), cfg_integer_lifetimes: reuse temp_s0 for var_a1 conversion+sp18 (3630->3595). Clean struct rewrite scored 10571 (worse). Explicit var_s6=&D_8002C1B0 pointer used as *var_s6 in call scored 3950 (full lui+addiu in s5 vs target lui-only s6) - do not retry that spelling. Remaining diffs are regalloc/order: first clamp mov.s f2=f0/c.le/bc1tl, lui 0x6415 before cvt, lbu 0x1B(sp) vs lw sp slot, f-reg numbering in inner loop.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -162038,15 +162003,6 @@
   "score_before": 10571,
   "score_after": 3595,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "update_area_transition",
-  "text": "Baseline 4160. sqrt guard/jal vs inline sqrt.s; copy regs $a0/$a1 vs $v0/$v1. Local repairs all worse.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796878605.898183,
-  "score_before": 4823,
-  "score_after": 4185,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
   "function": "draw_trail",
@@ -162085,14 +162041,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
-  "function": "update_area_transition",
-  "text": "Score 3375 of 271 attempts. Blocker: target has bare sqrt.s (fast-math profile); sn-n64-281 emits NaN guard + sqrtf fallback; cascades into 107 diff rows. Flags/profile tools unavailable this session; context.h sqrtf is atan2 routine, not scalar sqrt. Need -fno-math-errno profile before regalloc tuning.",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797496275.2950375,
-  "score_before": 3375,
-  "score_after": 3375
- },
- {
   "function": "draw_trail",
   "text": "Best 3390 (86.1%, 244 target insns). First diff is regalloc (lwc1 $f0/$f1 swap at row 16); deeper diffs: target has mov.s $f2,$f0 x4, c.le.s $f1,$f2, bc1tl, lui $a0,0x6415, move $s1,$a2; candidate has c.lt.s, bc1fl, addiu $a0,$s2,1. Tried: late-load 0x215D00 (3450), inline const in if (3450), <= arm swap (3825, but surfaced target's bc1tl/lui-or pattern differently), 6 paired_integer_lifetime repairs (3460-3475). Local repair families pointer_integer_phase_union/split_integer_lifetime still untried at current best.\n<= arm swap at second clamp\nscore 3825; branch became bc1f and target lui/or arm at rows 43-54 appeared but out of order",
   "by": "opencode-hy4-flash-13",
@@ -162100,24 +162048,6 @@
   "score_before": 2987,
   "score_after": 2987,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "update_area_transition",
-  "text": "Compiler-profile blocked: target bare sqrt.s, default emits NaN guard. abs.s stand-in gains only 75 (3300). Large register cascade (58 rows) remains; prologue table copy pointers dest/src in wrong GPRs. Known blocker class; do not retry sqrt spellings under default profile.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797511851.1741412,
-  "score_before": 3375,
-  "score_after": 3300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
-  "function": "update_area_transition",
-  "text": "Profile-blocked: target has bare sqrt.s; default sn-n64-281 emits NaN guard + libcall. Best 3300 uses __builtin_fabsf. Large register cascade from prologue copy-pointer allocation. Needs per-function -ffast-math (no flag tools in this CLI). Do not retry sqrt spellings.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797513936.9008837,
-  "score_before": 3300,
-  "score_after": 3300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
   "function": "draw_trail",
@@ -162137,15 +162067,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
-  "function": "update_area_transition",
-  "text": "The saved full candidate score 18464 is historical/unverified. Stub produced 2 instructions; a shortened row-copy test emitted 27 and performed worse (28686), including wrong address because D_2180B8 is a scalar symbol, not the intended raw address. No verified source improvements. Restore saved best and rework complete body, starting with accurate 0xA0 frame and actual five 0x10 row copies from global D_002180B8 to stack at 0x18, then inspect full assembly before further edits.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544677.9123995,
-  "score_before": 27360,
-  "score_after": 27360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
   "function": "draw_trail",
   "text": "Session compiled a stub by mistake (score 24260, revision 44d5c88ee88c4f0aca4e); the saved best 5470 (eed0f77692d893783cc2) is unchanged. Next step: restore saved_best via get_candidate(base=\"saved_best\") and rewrite the outer 10-iteration loop as a plain for-loop, fixing the 0x50 frame first.",
   "by": "claude-haiku-low-2",
@@ -162155,15 +162076,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
  },
  {
-  "function": "update_area_transition",
-  "text": "Low-effort pass. Rewrote m2c draft with a 4-word row-copy loop, a float block and a dispatch on D_80074BB0. Scored 11670, worse than saved best 11326. Main gap: target frame is 0xa0 (saves ra/s0-s2 at 0x90..0x9c, a local array around sp+0x18), mine is 0x68. Fix the frame and local array size first, then the copy loop should match the target's lw/sw grouping. Next step: restore saved_best and only change the local array size/saves; the row-copy loop wants a struct of four words, see the grouped-copy knowledge.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795875941.189979,
-  "score_before": 11326,
-  "score_after": 11326,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
- },
- {
   "function": "draw_trail",
   "text": "Measured score 10670 (56.2%), 244 target insns vs 232 mine. Not matched. The first mismatch is the frame: target is addiu $sp,-0x50 with saves at 0x20..0x4c, mine is -0x90. The local u8 sp[80] is far too big. Shrink it or drop it; sp18/unksp1B only need an 8-byte slot near 0x18. Next step: shrink the frame to 0x50 and recheck the stack rows before touching registers. Also, the outer loop should be a plain for over var_s3<10. Those are the only changes I checked.\nfull m2c-draft cleanup with sp18/unksp1B macros over u8 sp[80]\nscore unchanged at 10670; frame still -0x90 vs target -0x50",
   "by": "claude-haiku-low-9",
@@ -162171,15 +162083,6 @@
   "score_before": 12260,
   "score_after": 10670,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8637a9a09660bb6ca8b9705e08a2f6d33a8d07cbaee1071c6d8bf2ae07299a8d"
- },
- {
-  "function": "update_area_transition",
-  "text": "Auto-released at claim limit. revision 1b757749cdf5eaa98dec saved at 4810 (283 vs 275 instructions). Tried: pass the table value as explicit $a1 to func_8022B588 (6225 alone), then typed TransitionPoint field accesses via point/pos (6025 with scalar struct trial). Changed: point/pos restores the two pointer increments and Y at -4($v1); refine removed the D_80045438 struct relocation and captured the tail reload and table/address arguments. The callee uses only its first argument but this caller explicitly produces $a1. Next step: check -fno-math-errno or -ffast-math against this exact revision when compiler diagnostic tooling is available. Current builtin sqrtf emits sqrt.s plus a NaN test and jal fallback; ROM has a single sqrt.s. This changes $s0 lifetime and shifts the copy tail and matrix scheduling.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796534804.3899481,
-  "score_before": 5520,
-  "score_after": 4810,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
   "function": "draw_trail",
@@ -162204,15 +162107,6 @@
   "created_at": 1797859624.0601993,
   "score_before": 2506,
   "score_after": 7207
- },
- {
-  "function": "update_area_transition",
-  "text": "Focused run: verified current source with effective sn-n64-281 -ffast-math. Residual at rows 33-40 is radius sum/store scheduled 5 instructions too early, ahead of two tail words copied from D_2180B8. Tried `D_80045440 = radius;` -> `D_80045440 += step;`: score remained 730, same diff (known duplicate). Tried swapping addition operands `D_80045440 + step` -> `step + D_80045440`: score 870, worse; add.s operand order reversed and still early. Best remains revision 0709dfddf77baa2450c8 score 730. Next hypothesis: alter source scheduling/lifetime around the local TransitionTable initialization and radius computation, while preserving D_80045440 + step operand order.",
-  "by": "codex-gpt-6-luna-low-52",
-  "created_at": 1797942188.8940744,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  },
  {
   "function": "draw_trail",
@@ -162571,5 +162465,111 @@
   "score_before": 2436,
   "score_after": 2241,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:a72a802aef83a694e285530e0a81aad1d3444b95338bddef3b4e2d3f4cc38f8a"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Releasing now: this low-effort session cannot get closer. My only compile was a truncated stub that failed on the missing M2C_UNK typedef, so there is no real verdict. Earlier agents' full attempts all scored worse than the saved best (11326). Open issues: target frame 0xa0 vs draft 0x68; row-copy grouping; float block at 0x218110-0x218130. Next step: get_context for the M2C header, compile the full saved best f85edf088d4c8e3f2f63, then fix the frame size before touching the copy loop.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795960566.9009016,
+  "score_before": 11326,
+  "score_after": 11326
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Saved candidate revision 1b757749cdf5eaa98dec rechecked at 4810 (82.5%); a verbatim recompile with no edits gave the same score, so no progress was made this session. Main diff: the target has no inline sqrt path (lui $v1 for D_80045440, no c.eq.s/bc1t NaN guard or jal sqrtf) while ours emits the guard and sqrtf call; the regalloc swaps ($v0/$a0/$a1/$v1 in the table copy and the 0x10 pointer step) follow from that. Next step: check whether the ROM computes radius*sqrt with a bare sqrt.s (the -ffast-math range from proposal #30064771677), then fix the struct-copy regalloc (table base in $a0 vs $v0).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623707.7327807,
+  "score_before": 15803,
+  "score_after": 4810,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Baseline verified at 4160 (282 vs 275 insns, rev f4121d25aa1c4d5db98d; adds `extern f32 D_80074BC0;`). Two structural residuals: (1) target's opening table copy runs in $a0/$a1 (addiu $a1,$sp,0x18 first, src base +0x50, 0x10-stride block move) while the struct-assignment spelling yields $v0/$v1 \u2014 try spelling the copy so GCC treats it as a memcpy-style call (e.g. copy through pointers in argument order, or assign via a TransitionTable* local). (2) sqrt: target has NO NaN guard and no jal sqrtf \u2014 it inlines cvt.d.s/sqrt.d/cvt.s.d (fast-math profile); ordinary-profile __builtin_sqrtf always emits guard+call, so C spelling alone cannot remove it (see shared knowledge on SN64 sqrt inlining). Tried: volatile removal on D_80074BB0, switch re-spell of mode chain, x1/dx fusion, D_80045440 store move \u2014 all 4160 or worse (variant 4 = 4445).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796857080.6294196,
+  "score_before": 4160,
+  "score_after": 4160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Saved_best 4160 (struct-assign copy + __builtin_sqrtf). Plain sqrtf gave identical output (4160, 0 rows). Explicit s32* pointer loop copy scored 7500 (worse). Roots: sqrt guard+jal vs target inline sqrt.s; copy regs $v0/$v1 vs target $a0/$a1.\nExplicit pointer-loop copy 7500; plain sqrtf identical 4160; uninitialized table 6635.\nExplicit loop regressed; sqrt spelling neutral. Remaining: table copy in $a0/$a1, inline sqrt.s with no NaN guard.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871852.7658334,
+  "score_before": 4160,
+  "score_after": 4160,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Baseline 4160. sqrt guard/jal vs inline sqrt.s; copy regs $a0/$a1 vs $v0/$v1. Local repairs all worse.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796878605.898183,
+  "score_before": 4823,
+  "score_after": 4185,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Score 3375 of 271 attempts. Blocker: target has bare sqrt.s (fast-math profile); sn-n64-281 emits NaN guard + sqrtf fallback; cascades into 107 diff rows. Flags/profile tools unavailable this session; context.h sqrtf is atan2 routine, not scalar sqrt. Need -fno-math-errno profile before regalloc tuning.",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797496275.2950375,
+  "score_before": 3375,
+  "score_after": 3375
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Compiler-profile blocked: target bare sqrt.s, default emits NaN guard. abs.s stand-in gains only 75 (3300). Large register cascade (58 rows) remains; prologue table copy pointers dest/src in wrong GPRs. Known blocker class; do not retry sqrt spellings under default profile.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797511851.1741412,
+  "score_before": 3375,
+  "score_after": 3300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Profile-blocked: target has bare sqrt.s; default sn-n64-281 emits NaN guard + libcall. Best 3300 uses __builtin_fabsf. Large register cascade from prologue copy-pointer allocation. Needs per-function -ffast-math (no flag tools in this CLI). Do not retry sqrt spellings.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797513936.9008837,
+  "score_before": 3300,
+  "score_after": 3300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "The saved full candidate score 18464 is historical/unverified. Stub produced 2 instructions; a shortened row-copy test emitted 27 and performed worse (28686), including wrong address because D_2180B8 is a scalar symbol, not the intended raw address. No verified source improvements. Restore saved best and rework complete body, starting with accurate 0xA0 frame and actual five 0x10 row copies from global D_002180B8 to stack at 0x18, then inspect full assembly before further edits.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544677.9123995,
+  "score_before": 27360,
+  "score_after": 27360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Low-effort pass. Rewrote m2c draft with a 4-word row-copy loop, a float block and a dispatch on D_80074BB0. Scored 11670, worse than saved best 11326. Main gap: target frame is 0xa0 (saves ra/s0-s2 at 0x90..0x9c, a local array around sp+0x18), mine is 0x68. Fix the frame and local array size first, then the copy loop should match the target's lw/sw grouping. Next step: restore saved_best and only change the local array size/saves; the row-copy loop wants a struct of four words, see the grouped-copy knowledge.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795875941.189979,
+  "score_before": 11326,
+  "score_after": 11326,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Auto-released at claim limit. revision 1b757749cdf5eaa98dec saved at 4810 (283 vs 275 instructions). Tried: pass the table value as explicit $a1 to func_8022B588 (6225 alone), then typed TransitionPoint field accesses via point/pos (6025 with scalar struct trial). Changed: point/pos restores the two pointer increments and Y at -4($v1); refine removed the D_80045438 struct relocation and captured the tail reload and table/address arguments. The callee uses only its first argument but this caller explicitly produces $a1. Next step: check -fno-math-errno or -ffast-math against this exact revision when compiler diagnostic tooling is available. Current builtin sqrtf emits sqrt.s plus a NaN test and jal fallback; ROM has a single sqrt.s. This changes $s0 lifetime and shifts the copy tail and matrix scheduling.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796534804.3899481,
+  "score_before": 5520,
+  "score_after": 4810,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
+ },
+ {
+  "function": "update_area_transition",
+  "text": "Focused run: verified current source with effective sn-n64-281 -ffast-math. Residual at rows 33-40 is radius sum/store scheduled 5 instructions too early, ahead of two tail words copied from D_2180B8. Tried `D_80045440 = radius;` -> `D_80045440 += step;`: score remained 730, same diff (known duplicate). Tried swapping addition operands `D_80045440 + step` -> `step + D_80045440`: score 870, worse; add.s operand order reversed and still early. Best remains revision 0709dfddf77baa2450c8 score 730. Next hypothesis: alter source scheduling/lifetime around the local TransitionTable initialization and radius computation, while preserving D_80045440 + step operand order.",
+  "by": "codex-gpt-6-luna-low-52",
+  "created_at": 1797942188.8940744,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:b659a652fe2aba121b779eb6d0879423f3e8c39e56a3f3af563472c21af4929f"
  }
 ]

@@ -31,7 +31,7 @@ typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 D_8007BEA8;
 extern s32 gSaveMenuState[];
 void func_8022B090(void);
-s32 func_8022B588(s32);
+s32 func_8022B588(void *);
 void start_screen_fade(s32, s16, s8, s8, s8);
 s32 screen_fade_active(void);
 void start_motion(void *, void *, s32, s32, s32, s32);
