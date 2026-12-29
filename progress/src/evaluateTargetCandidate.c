@@ -21,24 +21,24 @@ typedef struct { u8 pad0[0xA]; s8 unkA; u8 padB[5]; f32 range; u8 pad14[0x58]; }
 typedef struct { u8 pad0[0x18]; f32 pitch; f32 yaw; u8 pad20[4]; Vec1EB4 pos; } Camera1EB4;
 typedef struct { u8 pad0[0x18]; f32 pitch; } View1EB4;
 extern Weapon1EB4 D_212078[];
-extern f32 D_80044E9C;
-extern s32 D_8004588C;
-extern View1EB4 *D_8005EA2C;
-extern s32 D_800752D0;
+extern f32 gAimConeHalfAngle;
+extern s32 gAimSlot;
+extern View1EB4 *gView;
+extern s32 gAltViewActive;
 extern u16 D_80075534;
-extern Camera1EB4 D_80075568;
+extern Camera1EB4 gCamera;
 extern s32 D_800755F8;
-extern Actor1EB4 *D_8007BDE8[];
-extern s32 D_8007BDFC;
-extern s32 D_8007BE18;
-extern f32 D_8007BE74;
-extern f32 D_8007BEB4;
-s32 func_80232B4C(Actor1EB4 *);
-void func_80236A18(Vec1EB4 *, Actor1EB4 *, f32 *);
-s32 func_80240418(Vec1EB4 *, Actor1EB4 *, f32, s32);
+extern Actor1EB4 *gAimTargets[];
+extern s32 gAimCandidateCount;
+extern s32 gAimFallbackPlayerCount;
+extern f32 gAimBestScore;
+extern f32 gAimMaxDistSq;
+s32 isActorVisible(Actor1EB4 *);
+void calcAnglesToTarget(Vec1EB4 *, Actor1EB4 *, f32 *);
+s32 traceLineOfSight(Vec1EB4 *, Actor1EB4 *, f32, s32);
 #define NORM(a) while ((a) < 0.0f) (a) += 360.0f; while ((a) > 360.0f) (a) -= 360.0f;
 
-void func_802C1EB4(Entry1EB4 *entry, Actor1EB4 *actor) {
+void evaluateTargetCandidate(Entry1EB4 *entry, Actor1EB4 *actor) {
     f32 ang[3];
     f32 weight;
     f32 dist;
@@ -48,7 +48,7 @@ void func_802C1EB4(Entry1EB4 *entry, Actor1EB4 *actor) {
 
     if (entry->type == 1) {
         Player1EB4 *player = actor->player;
-        if (player->unk3B == 0 && D_8004588C != 2) {
+        if (player->unk3B == 0 && gAimSlot != 2) {
             return;
         }
         if (!(player->flags & 0x8000000)) {
@@ -59,7 +59,7 @@ void func_802C1EB4(Entry1EB4 *entry, Actor1EB4 *actor) {
             weight = 1.0f;
         }
         dist = player->dist;
-        if (dist == -1.0f || dist > D_8007BEB4) {
+        if (dist == -1.0f || dist > gAimMaxDistSq) {
             return;
         }
         ang[1] = player->yaw;
@@ -69,30 +69,30 @@ void func_802C1EB4(Entry1EB4 *entry, Actor1EB4 *actor) {
     } else if (entry->type == 2) {
         f32 dx, dy, dz;
         Info1EB4 *info = entry->info;
-        if (D_8004588C == 2) {
+        if (gAimSlot == 2) {
             if (info->unk20 == 0 && info->unk24 == 0) {
                 return;
             }
         } else if (info->unk20 == 0) {
             return;
         }
-        dx = D_80075568.pos.x - actor->pos.x;
-        dy = D_80075568.pos.y - actor->pos.y;
-        dz = D_80075568.pos.z - actor->pos.z;
+        dx = gCamera.pos.x - actor->pos.x;
+        dy = gCamera.pos.y - actor->pos.y;
+        dz = gCamera.pos.z - actor->pos.z;
         dist = dx * dx + dy * dy + dz * dz;
-        if (dist > D_8007BEB4) {
+        if (dist > gAimMaxDistSq) {
             return;
         }
         weight = 1.0f;
     } else {
         return;
     }
-    func_80236A18(&D_80075568.pos, actor, ang);
-    yaw = ang[1] - D_80075568.yaw;
+    calcAnglesToTarget(&gCamera.pos, actor, ang);
+    yaw = ang[1] - gCamera.yaw;
     NORM(yaw)
-    if (yaw > 360.0f - D_80044E9C || yaw < D_80044E9C) {
-        if (D_800752D0 == 0) {
-            ang[0] += D_80075568.pitch;
+    if (yaw > 360.0f - gAimConeHalfAngle || yaw < gAimConeHalfAngle) {
+        if (gAltViewActive == 0) {
+            ang[0] += gCamera.pitch;
             NORM(ang[0])
             if (D_800755F8 != 0 && (D_80075534 & 0x100)) {
                 ang[0] -= 90.0f;
@@ -104,40 +104,40 @@ void func_802C1EB4(Entry1EB4 *entry, Actor1EB4 *actor) {
                 return;
             }
         } else {
-            pitch = ang[0] + D_8005EA2C->pitch;
+            pitch = ang[0] + gView->pitch;
             NORM(pitch)
             if (!(pitch > 340.0f || pitch < 20.0f)) {
                 return;
             }
         }
-        if (dist != 0.0f && func_80232B4C(actor) != 0) {
+        if (dist != 0.0f && isActorVisible(actor) != 0) {
             if (yaw > 180.0f) {
                 yaw -= 360.0f;
             }
             yaw = fabsf(yaw);
-            score = fabsf((D_80044E9C - yaw) / D_80044E9C);
+            score = fabsf((gAimConeHalfAngle - yaw) / gAimConeHalfAngle);
             score = (score + 5.0f) * 0.16666667f;
-            dist = 1.0f - dist / D_8007BEB4;
+            dist = 1.0f - dist / gAimMaxDistSq;
             dist *= (weight * score);
-            if (actor == D_8007BDE8[0] || actor == D_8007BDE8[1]) {
+            if (actor == gAimTargets[0] || actor == gAimTargets[1]) {
                 dist *= 0.5f;
             }
-            if (dist > D_8007BE74) {
+            if (dist > gAimBestScore) {
                 if (entry->type == 1) {
-                    if (D_8004588C != 2) {
-                        D_8007BDFC++;
+                    if (gAimSlot != 2) {
+                        gAimCandidateCount++;
                     } else {
-                        D_8007BE18++;
+                        gAimFallbackPlayerCount++;
                     }
-                    if (func_80240418(&D_80075568.pos, actor, 1.0f, 1) == 0) {
-                        D_8007BE74 = dist;
-                        D_8007BDE8[D_8004588C] = actor;
+                    if (traceLineOfSight(&gCamera.pos, actor, 1.0f, 1) == 0) {
+                        gAimBestScore = dist;
+                        gAimTargets[gAimSlot] = actor;
                     }
                 } else {
-                    D_8007BDFC++;
-                    if (func_80240418(&D_80075568.pos, actor, 1.0f, 1) == 0) {
-                        D_8007BE74 = dist;
-                        D_8007BDE8[D_8004588C] = actor;
+                    gAimCandidateCount++;
+                    if (traceLineOfSight(&gCamera.pos, actor, 1.0f, 1) == 0) {
+                        gAimBestScore = dist;
+                        gAimTargets[gAimSlot] = actor;
                     }
                 }
             }

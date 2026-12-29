@@ -27,7 +27,7 @@ typedef struct {
 Node80250C2C *func_80239730(s32, s32, s32);
 extern s32 *D_80030C58;
 extern Actor80250C2C *D_80072CAC;
-extern Actor80250C2C D_80075568;
+extern Actor80250C2C gCamera;
 
 void func_80250C2C(Actor80250C2C *self, Out80250C2C *out) {
     Actor80250C2C *found;
@@ -35,12 +35,12 @@ void func_80250C2C(Actor80250C2C *self, Out80250C2C *out) {
     Data80250C2C *data;
     s32 i;
 
-    out->actors[0] = &D_80075568;
-    out->deltas[0].x = D_80075568.pos.x - self->pos.x;
-    out->deltas[0].y = D_80075568.pos.y - self->pos.y;
+    out->actors[0] = &gCamera;
+    out->deltas[0].x = gCamera.pos.x - self->pos.x;
+    out->deltas[0].y = gCamera.pos.y - self->pos.y;
     {
         s32 *table = D_80030C58;
-        out->deltas[0].z = D_80075568.pos.z - self->pos.z;
+        out->deltas[0].z = gCamera.pos.z - self->pos.z;
         found = 0;
         i = 1;
         node = func_80239730(table[self->unk71], 2, 0x21F);

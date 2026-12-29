@@ -12,10 +12,10 @@ typedef struct {
 
 extern s32 D_80044FB8;
 extern TransitionRequest D_80075518;
-extern u8 D_80075568;
+extern u8 gCamera;
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 
-#define REQUEST(id, channel) func_8023DF7C(&D_80075568, &D_80075518, (id), 10, arg2, (channel))
+#define REQUEST(id, channel) func_8023DF7C(&gCamera, &D_80075518, (id), 10, arg2, (channel))
 
 void func_802C074C(s32 arg0, s32 arg1, s32 arg2)
 {

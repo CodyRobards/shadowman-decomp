@@ -84,7 +84,7 @@ extern s32 func_80237428(void);
 extern void func_80237470(void *);
 extern void func_80256178(void *);
 extern void func_8023B094(void *);
-extern s32 func_80109318(s16, s32, s32);
+extern s32 playSound(s16, s32, s32);
 extern s8 *func_80109918(s32, s32, u16);
 extern void func_80109A1C(s8 *);
 extern s32 func_8026E2F4(s32);
@@ -253,8 +253,8 @@ s32 __repair_phase_i;
             ((PuzzlePart *)state->parts[1]->state)->ready &&
             ((PuzzlePart *)state->parts[2]->state)->ready) {
             state->mode = 4;
-            func_80109318(-1, (s32)&state->arm1->pos, 0);
-            func_80109318(0x1A5, (s32)&state->arm1->pos, 0);
+            playSound(-1, (s32)&state->arm1->pos, 0);
+            playSound(0x1A5, (s32)&state->arm1->pos, 0);
             func_80109A1C(state->sound1);
             func_80109A1C(state->sound2);
             func_8026E26C(flags.flag[state->index]);

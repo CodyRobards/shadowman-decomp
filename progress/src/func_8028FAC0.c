@@ -35,7 +35,7 @@ typedef struct {
     Vec3 pos;
 } Obj;
 
-s32 func_80109318(s16, Vec3 *, s32);
+s32 playSound(s16, Vec3 *, s32);
 s32 randomNext(void);
 void func_80270090(u8);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
@@ -51,7 +51,7 @@ void func_8029045C(void);
 
 extern Player *D_8007AFF8;
 extern Obj *D_8006A4FC;
-extern Obj D_80075568;
+extern Obj gCamera;
 
 void func_8028FAC0(void)
 {
@@ -65,9 +65,9 @@ void func_8028FAC0(void)
         }
         if (D_8007AFF8->fieldD4 > 227.0f || D_8007AFF8->field38 == 1) {
             if (D_8007AFF8->fieldD4 > 227.0f) {
-                func_80109318(0xB1, &D_8006A4FC->pos, 0);
+                playSound(0xB1, &D_8006A4FC->pos, 0);
             } else {
-                func_80109318(randomNext() % 3 + 0x8E, &D_8006A4FC->pos, 0);
+                playSound(randomNext() % 3 + 0x8E, &D_8006A4FC->pos, 0);
             }
         }
     }
@@ -89,9 +89,9 @@ void func_8028FAC0(void)
         }
         break;
     case 0x14:
-        D_8007AFF8->pos.x = D_80075568.pos.x;
-        D_8007AFF8->pos.y = D_80075568.pos.y;
-        D_8007AFF8->pos.z = D_80075568.pos.z;
+        D_8007AFF8->pos.x = gCamera.pos.x;
+        D_8007AFF8->pos.y = gCamera.pos.y;
+        D_8007AFF8->pos.z = gCamera.pos.z;
         angle = D_8007AFF8->angle + 180.0f;
         if (angle < 0.0f) {
             angle += 360.0f;

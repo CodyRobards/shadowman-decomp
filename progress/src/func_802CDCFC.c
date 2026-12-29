@@ -5,7 +5,7 @@ extern Ent D_209890[];
 extern s32 D_8002D420;
 extern s32 D_80074BB0;
 extern S518 D_80075518;
-extern char D_80075568[];
+extern char gCamera[];
 #define D_218820 (*(f32 *)0x218820)
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 int func_80268AF8(int);
@@ -18,15 +18,15 @@ void func_802CDCFC(void) {
     if (D_209890[D_80074BB0].v == 0) {
         if ((D_8002D420 & 0xA00) == 0x200) {
             D_80075518.p->f = D_218820;
-            func_8023DF7C(D_80075568, &D_80075518, 0xCB, 10, 0, 1);
+            func_8023DF7C(gCamera, &D_80075518, 0xCB, 10, 0, 1);
         }
     } else if (D_8002D420 & 0x200) {
         if (func_80268AF8(3) != 0) {
-            func_8023DF7C(D_80075568, &D_80075518, 0xD1, 10, 0, 1);
+            func_8023DF7C(gCamera, &D_80075518, 0xD1, 10, 0, 1);
             return;
         }
         D_80075518.p->f = D_218820;
-        func_8023DF7C(D_80075568, &D_80075518, 0xD2, 10, 0, 1);
+        func_8023DF7C(gCamera, &D_80075518, 0xD2, 10, 0, 1);
     }
 }
 

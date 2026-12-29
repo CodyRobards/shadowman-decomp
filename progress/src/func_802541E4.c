@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80109318(M2C_UNK, void *, M2C_UNK);        /* extern */
+s32 playSound(M2C_UNK, void *, M2C_UNK);        /* extern */
 M2C_UNK func_80109A78(s32);                         /* extern */
 extern f32 D_80074BC0;
 
@@ -57,7 +57,7 @@ void func_802541E4(void *arg0) {
                     return;
                 }
             } else if (((__repair_record_temp_s0*)temp_s0)->field_18 == -1) {
-                ((__repair_record_temp_s0*)temp_s0)->field_18 = func_80109318(0x1C9, temp_s1 + 0x24, 1);
+                ((__repair_record_temp_s0*)temp_s0)->field_18 = playSound(0x1C9, temp_s1 + 0x24, 1);
                 return;
             }
         } else {
@@ -78,7 +78,7 @@ void func_802541E4(void *arg0) {
                     ((__repair_record_temp_s0*)temp_s0)->field_18 = -1;
                 }
             } else if (((__repair_record_temp_s0*)temp_s0)->field_18 == -1) {
-                ((__repair_record_temp_s0*)temp_s0)->field_18 = func_80109318(0x1C9, temp_s1 + 0x24, 1);
+                ((__repair_record_temp_s0*)temp_s0)->field_18 = playSound(0x1C9, temp_s1 + 0x24, 1);
             }
         }
         M2C_FIELD(temp_s1, s16 *, 0x7A) = 1;

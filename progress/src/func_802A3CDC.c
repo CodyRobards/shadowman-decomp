@@ -23,9 +23,9 @@ f32 func_80113BE0(f32);
 void *func_8021E37C(s32);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void *func_80296738(s32);
-extern u8 *D_8002C1B0;
+extern u8 *loadedObject;
 extern State D_8007DB78;
-#define TEX ((Tex *) D_8002C1B0)
+#define TEX ((Tex *) loadedObject)
 
 void func_802A3CDC(Obj *arg0)
 {
@@ -63,8 +63,8 @@ void func_802A3CDC(Obj *arg0)
     }
     arg0->prev.y += D_8007DB78.unk14 * 12.0f;
     arg0->unk4C += D_8007DB78.unk14 * 4.0f;
-    D_8002C1B0 = func_80296738(0xC);
-    if (D_8002C1B0 != NULL && trail != NULL) {
+    loadedObject = func_80296738(0xC);
+    if (loadedObject != NULL && trail != NULL) {
         if (trail->start-- == 0) {
             trail->start = 11;
         }
@@ -183,7 +183,7 @@ void func_802A3CDC(Obj *arg0)
                             verts[nv + 3].cn[3] = a;
                         }
                     }
-                    func_80222D10(verts, nv, 4, D_8002C1B0 + 0x30, arg0);
+                    func_80222D10(verts, nv, 4, loadedObject + 0x30, arg0);
                 }
             }
         }

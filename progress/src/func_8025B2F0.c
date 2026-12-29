@@ -17,7 +17,7 @@ typedef struct {
     Obj8025B2F0 *obj;
 } Arg8025B2F0;
 
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 extern s32 D_8002D4B4;
 extern f32 D_80074BC0;
 
@@ -32,7 +32,7 @@ void func_8025B2F0(Arg8025B2F0 *arg0) {
         if (obj->unk7A == 3) {
             obj->unk7A = 0;
             if (D_8002D4B4 == 1) {
-                func_80109318(-1, obj->pos, 0);
+                playSound(-1, obj->pos, 0);
                 data->state = 1;
             }
         }
@@ -56,7 +56,7 @@ void func_8025B2F0(Arg8025B2F0 *arg0) {
         } else {
             data->timer -= D_80074BC0;
             if (data->timer < 0.0f) {
-                func_80109318(0x1D2, obj->pos, 0);
+                playSound(0x1D2, obj->pos, 0);
                 data->state = 0;
             }
         }

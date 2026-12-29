@@ -21,10 +21,10 @@ typedef struct { f32 x, y; } Pair_BD98;
 
 extern World_BD98 D_80044EB0;
 extern s32 D_80044E90;
-extern Mode_BD98 D_8002DBD0;
+extern Mode_BD98 gActorSlots;
 extern Trace_BD98 D_8006A510;
 extern Anim_BD98 D_80075518;
-extern Actor_BD98 D_80075568;
+extern Actor_BD98 gCamera;
 extern f32 D_8007BD94;
 extern Vec3_BD98 D_8007BE08;
 extern s32 D_8007BE30;
@@ -52,7 +52,7 @@ void func_802BBD98(void)
     if (!D_80044EB0.list.enabled || !D_80044EB0.list.count || D_80044E90) {
         return;
     }
-    player = &D_80075568;
+    player = &gCamera;
     list = &D_80044EB0.list;
     for (i = 0; i < 5; i++) {
         if (!list->slots[i].active) {
@@ -67,13 +67,13 @@ void func_802BBD98(void)
             player->motion.x = 0;
             player->motion.y = 0;
             player->motion.z = 0;
-            if (D_8002DBD0.unk8 == 0) {
-                if (D_8002DBD0.unk18 == 0) {
+            if (gActorSlots.unk8 == 0) {
+                if (gActorSlots.unk18 == 0) {
                     func_8023DF7C(player, &D_80075518, 0x53, 0xA, 0x19, 2);
                 } else {
                     func_8023DF7C(player, &D_80075518, 0x55, 0xA, 0x19, 2);
                 }
-            } else if (D_8002DBD0.unk18 == 0) {
+            } else if (gActorSlots.unk18 == 0) {
                 func_8023DF7C(player, &D_80075518, 0x54, 0xA, 0x19, 2);
             }
             dist = sqrt(SQ(player->position.x - actor->position.x) + SQ(player->position.y - actor->position.y) + SQ(player->position.z - actor->position.z));
@@ -124,22 +124,22 @@ void func_802BBD98(void)
                     return;
                 }
             }
-            func_802403D4(&oldPos, &D_80075568.position, 1.0f);
+            func_802403D4(&oldPos, &gCamera.position, 1.0f);
             if (D_8006A510.hit) {
                 D_8007BE7C = NULL;
-                func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x19, 2);
+                func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x19, 2);
                 D_80075518.unk22 = 0x4A;
-                D_80075568.position = oldPos;
+                gCamera.position = oldPos;
                 return;
             }
-            testPos = D_80075568.position;
+            testPos = gCamera.position;
 { f32 y = testPos.y + 127.0f; testPos.x += 2.0f; testPos.z += 2.0f; testPos.y = y + 150.0f; }
-            func_802403D4(&D_80075568.position, &testPos, 5.0f);
+            func_802403D4(&gCamera.position, &testPos, 5.0f);
             if (!D_8006A510.hit || D_8006A510.model != D_8007BE7C->model) {
                 D_8007BE7C = NULL;
                 func_8023DF7C(player, &D_80075518, 0x12, 0xA, 0x19, 2);
                 D_80075518.unk22 = 0x4A;
-                D_80075568.position = oldPos;
+                gCamera.position = oldPos;
             }
             return;
         }

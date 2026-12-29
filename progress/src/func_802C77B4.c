@@ -17,7 +17,7 @@ extern St_77B4 D_8006A510;
 extern u8 *D_8006A5A0;
 extern s32 D_8006A5B4;
 extern s32 D_80075518;
-extern Obj_77B4 D_80075568;
+extern Obj_77B4 gCamera;
 
 void func_802C77B4(void)
 {
@@ -28,12 +28,12 @@ void func_802C77B4(void)
     f32 r;
     Cfg_77B4 *cfg = &D_80044EB0;
     St_77B4 *st;
-    f32 (*mat)[3] = D_80075568.m;
+    f32 (*mat)[3] = gCamera.m;
 
     func_8023A0DC(cfg->a, cfg->b, cfg->c, &a, mat);
-    a.x += D_80075568.pos.x;
-    a.y += D_80075568.pos.y;
-    a.z += D_80075568.pos.z;
+    a.x += gCamera.pos.x;
+    a.y += gCamera.pos.y;
+    a.z += gCamera.pos.z;
     b = a;
     b.y -= cfg->e + *(f32 *)0x218554;
     r = *(f32 *)0x218558;
@@ -55,11 +55,11 @@ void func_802C77B4(void)
         func_802401D0(&a, &b, r);
     }
     if (st->flag == 0) {
-        func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
     }
     if (st->flag != 0) {
         if (!(D_8006A5A0[1] & 0x22)) {
-            func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+            func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
         }
     }
 }

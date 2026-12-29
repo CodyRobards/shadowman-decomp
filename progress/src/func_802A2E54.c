@@ -16,11 +16,11 @@ typedef struct {
 } Spark;
 typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
 void *func_8021E37C(s32);
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 void func_8023E724(void *, s32, Vec3f *, Vec3f *);
 s32 func_80296738(s32);
-extern Texture *D_8002C1B0;
+extern Texture *loadedObject;
 extern Vec3f D_80036B1C;
 extern Texture D_80036B9C;
 extern u8 D_80075518[];
@@ -60,11 +60,11 @@ void func_802A2E54(Spark *arg0) {
     arg0->vel.y *= 0.85f / D_8007DB78.dt;
     arg0->vel.z *= 0.85f / D_8007DB78.dt;
     tex = (Texture *)func_80296738(0x17);
-    D_8002C1B0 = tex;
+    loadedObject = tex;
     if (tex != NULL) {
-        func_8021E990(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
+        spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
     }
-    D_8002C1B0 = &D_80036B9C;
+    loadedObject = &D_80036B9C;
     trail = arg0->trail;
     if (trail != NULL) {
         if (trail->head-- == 0) {
@@ -76,8 +76,8 @@ void func_802A2E54(Spark *arg0) {
             trail->count = 15;
         }
         if (trail->count >= 2) {
-            D_8002C1B0 = (Texture *)func_80296738(0x18);
-            if (D_8002C1B0 != NULL) {
+            loadedObject = (Texture *)func_80296738(0x18);
+            if (loadedObject != NULL) {
                 verts = func_8021E37C(trail->count * 4);
                 if (verts != NULL) {
                     size = 6.0f;
@@ -140,22 +140,22 @@ for (i = 0; i < trail->count - 1; i++, count += 4) {
                         verts[count].b = 0x93;
                         verts[count].a = alpha0;
                         verts[count + 1].flag = 0;
-                        verts[count + 1].s = D_8002C1B0->width << 6;
+                        verts[count + 1].s = loadedObject->width << 6;
                         verts[count + 1].t = 0;
                         verts[count + 1].r = 0xE3;
                         verts[count + 1].g = 0x96;
                         verts[count + 1].b = 0x93;
                         verts[count + 1].a = alpha0;
                         verts[count + 2].flag = 0;
-                        verts[count + 2].s = D_8002C1B0->width << 6;
-                        verts[count + 2].t = D_8002C1B0->height << 6;
+                        verts[count + 2].s = loadedObject->width << 6;
+                        verts[count + 2].t = loadedObject->height << 6;
                         verts[count + 2].r = 0xE3;
                         verts[count + 2].g = 0x96;
                         verts[count + 2].b = 0x93;
                         verts[count + 2].a = alpha1;
                         verts[count + 3].flag = 0;
                         verts[count + 3].s = 0;
-                        verts[count + 3].t = D_8002C1B0->height << 6;
+                        verts[count + 3].t = loadedObject->height << 6;
                         verts[count + 3].r = 0xE3;
                         verts[count + 3].g = 0x96;
                         verts[count + 3].b = 0x93;
@@ -164,7 +164,7 @@ for (i = 0; i < trail->count - 1; i++, count += 4) {
                         alpha -= alphaStep;
                         alpha1 = alpha;
                     }
-                    func_80222D10(verts, count, 4, D_8002C1B0, &arg0->pos);
+                    func_80222D10(verts, count, 4, loadedObject, &arg0->pos);
                 }
             }
         }

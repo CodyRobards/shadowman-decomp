@@ -18,11 +18,11 @@ typedef struct { u8 pad0[0x14]; f32 dt; } T_BA98;
 typedef struct { u8 b[0x10]; } E_BA98;
 extern T_BA98 D_8007DB78;
 extern u8 D_800619F0[];
-extern E_BA98 *D_8002C1B0;
+extern E_BA98 *loadedObject;
 s32 func_80296698(s32);
 E_BA98 *func_80296738(s32);
 void func_80297174(void *, s32);
-void func_8021E990(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
+void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
 void func_8029BA98(P_BA98 *p) {
     s32 frame;
@@ -39,18 +39,18 @@ void func_8029BA98(P_BA98 *p) {
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    D_8002C1B0 = func_80296738(p->type);
-    if (D_8002C1B0 != NULL) {
+    loadedObject = func_80296738(p->type);
+    if (loadedObject != NULL) {
         (void)&frame;
         frame = p->frame;
         if (frame >= func_80296698(p->type)) {
             p->life = 0.0f;
             return;
         }
-        if (D_8002C1B0 != NULL) {
-            func_8021E990(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BBC,
+        if (loadedObject != NULL) {
+            spawnSprite(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BBC,
                           D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3],
-                          &D_8002C1B0[frame]);
+                          &loadedObject[frame]);
         }
     }
 }

@@ -25,13 +25,13 @@ typedef struct {
     u8 pad60[0x24];
     Vec3_802AD8A4 rot;
 } Obj_802AD8A4;
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_8025DAB8(void *, void *);
 void func_8025DCDC(s32, s32, s32, s32);
 void func_8025DD7C(void *, s32, s32, s32);
 s32 func_80296738(s32);
 s32 func_802968C0(s32, f32);
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern s32 D_8002C754;
 extern u8 D_800619F0[];
 
@@ -43,9 +43,9 @@ void func_802AD8A4(Obj_802AD8A4 *arg0) {
     switch (arg0->state) {
         case 0:
             ent = func_80296738(0x26);
-            D_8002C1B0 = ent;
+            loadedObject = ent;
             if (ent != 0) {
-                func_8021E990(arg0->pos.x, arg0->pos.y, arg0->pos.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3], ent);
+                spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3], ent);
             }
             break;
         case 1:

@@ -42,9 +42,9 @@ extern void func_80239974(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 extern void func_8025DAB8(V3C8AC *, f32 (*)[3]);
 extern s32 func_80296738(s32);
 extern ModelC8AC *func_802968C0(s32, s32);
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern TexEntC8AC D_8002C63C[];
-extern u8 *D_8005EA2C;
+extern u8 *gView;
 extern f32 D_8007DB78[];
 
 void func_8029C8AC(ObjC8AC *arg0) {
@@ -105,17 +105,17 @@ void func_8029C8AC(ObjC8AC *arg0) {
             s.m[3][0] = arg0->pos.x;
             s.m[3][1] = arg0->pos.y;
             s.m[3][2] = arg0->pos.z;
-            func_802397D0(D_8005EA2C + 0x3C);
-            func_802398C8(D_8005EA2C + 0x3C, s.m, D_8005EA2C + 0x3C);
+            func_802397D0(gView + 0x3C);
+            func_802398C8(gView + 0x3C, s.m, gView + 0x3C);
             n = model->count;
             v = model->verts;
             for (i = 0; i < n; i++) {
                 v[4] = v[5] = v[6] = v[7] = s.alpha;
                 v += 8;
             }
-            D_8002C1B0 = s.tex;
+            loadedObject = s.tex;
             func_802244AC(&s, 1);
-            func_8023981C(D_8005EA2C + 0x3C);
+            func_8023981C(gView + 0x3C);
         }
     }
 }

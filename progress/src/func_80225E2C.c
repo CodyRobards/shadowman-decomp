@@ -39,11 +39,11 @@ typedef struct {
     f32 x, y, z;
 } View80225;
 
-extern Material80225 *D_8002C1B0;
+extern Material80225 *loadedObject;
 extern u16 D_800591F0, D_800591F2, D_800591F4;
 extern u16 D_80059200[];
 extern u16 D_80059400, D_80059402, D_80059404, D_8005941C;
-extern View80225 *D_8005EA2C;
+extern View80225 *gView;
 extern Clip80225 *D_800619D8;
 extern Model80225 *D_80061A10;
 s32 func_80224820(Model80225 *, u16, u16);
@@ -52,17 +52,17 @@ static inline void updateFace80225(Face80225 *face, s32 index)
 {
     face->previous = D_80059200[face->material];
     if ((s16)face->previous == -1) {
-        switch (D_8002C1B0[face->material].type) {
+        switch (loadedObject[face->material].type) {
         case 0:
-            D_8002C1B0[face->material].previous = D_80059400;
+            loadedObject[face->material].previous = D_80059400;
             D_80059400 = face->material; D_800591F0 += 13;
             break;
         case 1:
-            D_8002C1B0[face->material].previous = D_80059402;
+            loadedObject[face->material].previous = D_80059402;
             D_80059402 = face->material; D_800591F2 += 7;
             break;
         case 2:
-            D_8002C1B0[face->material].previous = D_80059404;
+            loadedObject[face->material].previous = D_80059404;
             D_80059404 = face->material; D_800591F4 += 13;
             break;
         }
@@ -92,7 +92,7 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
     D_800591F4 += region->countC;
 
     model = D_80061A10;
-    view = D_8005EA2C;
+    view = gView;
     x = view->x;
     y = view->y;
     z = view->z;
@@ -149,23 +149,23 @@ void func_80225E2C(Region80225 *region, u8 checkClip)
                             face->previous = prev;
                             total += faceCount;
                             if ((s16)prev == -1) {
-                                switch (D_8002C1B0[face->material].type) {
+                                switch (loadedObject[face->material].type) {
                                 case 0:
-                                    D_8002C1B0[face->material].previous = D_80059400;
+                                    loadedObject[face->material].previous = D_80059400;
                                     nextCount_2 = D_800591F0;
                                     materialIndex = face->material;
                                     D_800591F0 = nextCount_2 + 13;
                                     D_80059400 = materialIndex;
                                     break;
                                 case 1:
-                                    D_8002C1B0[face->material].previous = D_80059402;
+                                    loadedObject[face->material].previous = D_80059402;
                                     nextCount_3 = D_800591F2;
                                     materialIndex = face->material;
                                     D_800591F2 = nextCount_3 + 7;
                                     D_80059402 = materialIndex;
                                     break;
                                 case 2:
-                                    D_8002C1B0[face->material].previous = D_80059404;
+                                    loadedObject[face->material].previous = D_80059404;
                                     nextCount_4 = D_800591F4;
                                     materialIndex = face->material;
                                     D_800591F4 = nextCount_4 + 13;

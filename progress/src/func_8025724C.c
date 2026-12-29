@@ -54,11 +54,11 @@ extern u32 D_8002D4B4;
 extern Vec5724C D_8002DFA8[];
 extern Node5724C **D_80030C58;
 extern Node5724C *D_80075510;
-extern Instance5724C D_80075568;
+extern Instance5724C gCamera;
 extern Positions5724C D_80074F70;
 extern Vec5724C D_800751C8, D_8007558C;
 
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 s32 func_80109918(Vec5724C *, s32, s32);
 void func_80109A1C(s32);
 void func_80257138(Node5724C *, s32);
@@ -181,7 +181,7 @@ set_destination:
             break;
         }
         if (state->phase == 3) {
-            func_80109318(0x1BB, (s32)&obj->pos, 0);
+            playSound(0x1BB, (s32)&obj->pos, 0);
             state->sound = func_80109918(&obj->pos, 0x7F, -1);
         }
         obj->command = 0;
@@ -275,7 +275,7 @@ set_destination:
                     other->active = 0;
                     if (state->changeRoom == 1) {
                         D_800753E4 = 0;
-                        D_80074F70.current = D_80075568.pos;
+                        D_80074F70.current = gCamera.pos;
                         D_80074F70.previous = D_80074F70.current;
                         D_80075510->status = 2;
                         obj->command = 0;
@@ -286,7 +286,7 @@ set_destination:
                         D_80075510->status = 2;
                     }
                     func_80109A1C(state->sound);
-                    func_80109318(0x1BB, (s32)&obj->pos, 0);
+                    playSound(0x1BB, (s32)&obj->pos, 0);
                 }
                 state->partnerInstance->pos.z = obj->pos.z + state->partnerOffset;
                 obj->renderZ = obj->pos.z;
@@ -300,8 +300,8 @@ set_destination:
     case 4:
         other = state->partnerInstance->state;
         D_80075510->status = 2;
-        if (__builtin_fabsf(D_80075568.pos.x - obj->pos.x) > 200.0f ||
-            __builtin_fabsf(D_80075568.pos.z - obj->pos.z) > 200.0f) {
+        if (__builtin_fabsf(gCamera.pos.x - obj->pos.x) > 200.0f ||
+            __builtin_fabsf(gCamera.pos.z - obj->pos.z) > 200.0f) {
             if (other->phase == 1) {
                 f32 origin, offset;
                 other->active = 1;

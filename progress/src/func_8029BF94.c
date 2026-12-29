@@ -27,7 +27,7 @@ extern SavedStateBF94 D_8005EA0C;
 extern EmitterStateBF94 D_8007DB78;
 extern u8 D_80036AF0;
 extern void *D_80036B10[];
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s16 D_216BDC[];
 
 void *func_80109918(EmitterBF94 *, s32, s16);
@@ -92,7 +92,7 @@ modeZero:
     }
     if (D_80036AF0 == 0)
         goto restore;
-    if (D_800752D0 == 0) {
+    if (gAltViewActive == 0) {
         if (emitter->strength < *(f32 *)0x215BEC) {
             emitter->strength += *(f32 *)0x215BF0;
             input = randomScaled(*(f32 *)0x215BF4) + emitter->strength * *(f32 *)0x215BF8;

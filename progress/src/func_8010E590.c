@@ -15,7 +15,7 @@ typedef struct { f32 m[3][3]; u8 pad24[0x1C]; } Bone;
 typedef struct { u8 pad0[0x40]; Bone *bones; } Model;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0xCB]; Model *model; } Player;
 f64 func_8011B910(f64);
-void func_80234B70(Vec3 *);
+void normalizeVec(Vec3 *);
 void func_8023E724(Model *, s32, Vec3 *, Vec3 *);
 void func_802A1A98(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
 void func_802A5EC4(Vec3 *, Vec3 *, void *, s32, s32, s32);
@@ -42,7 +42,7 @@ void func_8010E590(Emitter *e, Vec3 *target) {
     d.y = target->y - pos.y;
     d.z = target->z - pos.z;
     axis.x = p + y * b + z * c;
-    func_80234B70(&d);
+    normalizeVec(&d);
     if ((f32)func_8011B910(e->angle * 0.017453294f) <= fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
         func_802A5EC4(&pos, &d, D_2177EC[e->type], 0, 1, D_8007AFF8->unk40);
     } else {

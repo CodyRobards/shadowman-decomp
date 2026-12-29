@@ -18,7 +18,7 @@ s32 func_802CE040();
 extern char D_209890[];
 extern s32 D_80074BB0;
 extern char D_80075518[];
-extern char D_80075568[];
+extern char gCamera[];
 extern s32 D_8007BD90;
 
 void func_802CDFC4(void) {
@@ -28,9 +28,9 @@ void func_802CDFC4(void) {
         func_8026B618(1, 0);
         __base_D_209890 = D_209890;
         if (M2C_FIELD(((D_80074BB0 * 0x34) + __base_D_209890), s16 *, 8) == 0) {
-            func_8023DF7C(D_80075568, D_80075518, 0xCB, 0xA, 0x28, 1);
+            func_8023DF7C(gCamera, D_80075518, 0xCB, 0xA, 0x28, 1);
         } else {
-            func_8023DF7C(D_80075568, D_80075518, 0xD1, 0xA, 0x28, 1);
+            func_8023DF7C(gCamera, D_80075518, 0xD1, 0xA, 0x28, 1);
         }
     }
 }

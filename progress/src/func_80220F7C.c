@@ -3,7 +3,7 @@ extern s32 D_1007A0;
 extern u16 D_8002C110;
 extern u16 D_8002C112;
 extern f32 D_80058E20[16];
-extern f32 *D_8005EA2C;
+extern f32 *gView;
 extern f32 fabsf(f32);
 inline static float inline_fn(f32 arg0)
 {
@@ -35,7 +35,7 @@ void func_80220F7C(f32 arg0, f32 arg1, s32 arg2, s32 arg3)
   bits.i = arg2;
   w = bits.f;
   {
-    f32 *cam = D_8005EA2C;
+    f32 *cam = gView;
     if (arg3 != 0)
     {
       t2 = (D_80058E20[2] * arg0) + (D_80058E20[6] * arg1) + (D_80058E20[10] * w) + D_80058E20[14];

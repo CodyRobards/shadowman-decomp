@@ -7,7 +7,7 @@ extern f32 func_80272260(Actor *);
 extern void func_8026FCC4(Vec, Vec, f32);
 extern Weapon D_212078[];
 extern Camera *D_8006A4FC;
-extern Vec D_80075568[];
+extern Vec gCamera[];
 extern Vec D_8007AFC0;
 extern Vec D_8007AFD0;
 extern Actor *D_8007AFF8;
@@ -30,9 +30,9 @@ s32 func_8026F288(s8 arg0, f32 arg1) {
         D_8007AFF8->unk6C = *(f32 *)0x213ED8;
         D_8007AFF8->unk44 &= ~0x400;
     }
-    D_8007AFD0.x = D_80075568[3].x;
-    D_8007AFD0.y = D_80075568[3].y + *(f32 *)0x213EDC;
-    D_8007AFD0.z = D_80075568[3].z;
+    D_8007AFD0.x = gCamera[3].x;
+    D_8007AFD0.y = gCamera[3].y + *(f32 *)0x213EDC;
+    D_8007AFD0.z = gCamera[3].z;
     D_8007AFC0.x = D_8006A4FC->pos.x;
     D_8007AFC0.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->unk40].unk30 + *(f32 *)0x213EE0;
     D_8007AFC0.z = D_8006A4FC->pos.z;

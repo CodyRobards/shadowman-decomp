@@ -1,5 +1,5 @@
 extern char D_80036664[];
-extern char D_80075568[];
+extern char gCamera[];
 u32 randomNext(void);
 void func_80291C08(char *, void *);
 typedef struct { f32 x, y, z; } Vec3;
@@ -10,7 +10,7 @@ void func_80291F6C(void) {
     f32 x;
     f32 z;
     f32 center;
-    char *base = D_80075568;
+    char *base = gCamera;
     s32 zRemainder;
 
     v = *(Vec3 *)(base + 0x24);

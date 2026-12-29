@@ -34,8 +34,8 @@ typedef struct {
 typedef struct { s16 x, y, z, flag, s, t; u8 r, g, b, a; } Vertex;
 
 extern Vec D_80036B1C;
-extern Vec *D_8005EA2C;
-extern Texture *D_8002C1B0;
+extern Vec *gView;
+extern Texture *loadedObject;
 extern Texture *D_8005E90C;
 Vertex *func_8021E37C(s32);
 void func_80222D10(Vertex *, u32, s32, Texture *, s32);
@@ -66,8 +66,8 @@ void func_802AB484(Effect *effect) {
     u32 alpha0, alpha1;
 
     if (!func_802B6E08()) {
-        D_8002C1B0 = D_8005E90C;
-        if (D_8002C1B0 != 0) {
+        loadedObject = D_8005E90C;
+        if (loadedObject != 0) {
             switch ((u32)effect->frame) {
             case 0:
                 render.image = func_802968C0(2, 0.0f);
@@ -109,8 +109,8 @@ void func_802AB484(Effect *effect) {
         }
     }
     if (trails == 0) return;
-    D_8002C1B0 = func_80296738(0x18);
-    if (D_8002C1B0 == 0) return;
+    loadedObject = func_80296738(0x18);
+    if (loadedObject == 0) return;
     if (func_802B6E08() == 1) {
         red = 0x4A;
         green = 0xF;
@@ -134,12 +134,12 @@ void func_802AB484(Effect *effect) {
         low.z -= 5.0f;
         n = 0;
         for (j = 0; j < trails->counts[i] - 1; j++) {
-            verts[n].x = high.x - D_8005EA2C->x;
-            verts[n].y = high.y - D_8005EA2C->y;
-            verts[n].z = high.z - D_8005EA2C->z;
-            verts[n + 1].x = low.x - D_8005EA2C->x;
-            verts[n + 1].y = low.y - D_8005EA2C->y;
-            verts[n + 1].z = low.z - D_8005EA2C->z;
+            verts[n].x = high.x - gView->x;
+            verts[n].y = high.y - gView->y;
+            verts[n].z = high.z - gView->z;
+            verts[n + 1].x = low.x - gView->x;
+            verts[n + 1].y = low.y - gView->y;
+            verts[n + 1].z = low.z - gView->z;
             low = trails->points[i][j + 1];
             high = low;
             high.x += 5.0f;
@@ -148,12 +148,12 @@ void func_802AB484(Effect *effect) {
             low.x -= 5.0f;
             low.y -= 5.0f;
             low.z -= 5.0f;
-            verts[n + 2].x = low.x - D_8005EA2C->x;
-            verts[n + 2].y = low.y - D_8005EA2C->y;
-            verts[n + 2].z = low.z - D_8005EA2C->z;
-            verts[n + 3].x = high.x - D_8005EA2C->x;
-            verts[n + 3].y = high.y - D_8005EA2C->y;
-            verts[n + 3].z = high.z - D_8005EA2C->z;
+            verts[n + 2].x = low.x - gView->x;
+            verts[n + 2].y = low.y - gView->y;
+            verts[n + 2].z = low.z - gView->z;
+            verts[n + 3].x = high.x - gView->x;
+            verts[n + 3].y = high.y - gView->y;
+            verts[n + 3].z = high.z - gView->z;
             n += 4;
         }
         intensity = effect->elapsed / effect->length * 255.0f;
@@ -169,22 +169,22 @@ void func_802AB484(Effect *effect) {
             verts[j].b = blue;
             verts[j].a = alpha0;
             verts[j + 1].flag = 0;
-            verts[j + 1].s = D_8002C1B0->w << 6;
+            verts[j + 1].s = loadedObject->w << 6;
             verts[j + 1].t = 0;
             verts[j + 1].r = red;
             verts[j + 1].g = green;
             verts[j + 1].b = blue;
             verts[j + 1].a = alpha0;
             verts[j + 2].flag = 0;
-            verts[j + 2].s = D_8002C1B0->w << 6;
-            verts[j + 2].t = D_8002C1B0->h << 6;
+            verts[j + 2].s = loadedObject->w << 6;
+            verts[j + 2].t = loadedObject->h << 6;
             verts[j + 2].r = red;
             verts[j + 2].g = green;
             verts[j + 2].b = blue;
             verts[j + 2].a = alpha1;
             verts[j + 3].flag = 0;
             verts[j + 3].s = 0;
-            verts[j + 3].t = D_8002C1B0->h << 6;
+            verts[j + 3].t = loadedObject->h << 6;
             verts[j + 3].r = red;
             verts[j + 3].g = green;
             verts[j + 3].b = blue;
@@ -193,6 +193,6 @@ void func_802AB484(Effect *effect) {
             intensity -= step;
             alpha1 = (u32)intensity;
         }
-        func_80222D10(verts, n, 4, D_8002C1B0, 0);
+        func_80222D10(verts, n, 4, loadedObject, 0);
     }
 }

@@ -9,7 +9,7 @@ extern u8 *D_8007AFF8;
 
 typedef struct { f32 x, y, z; } V2866B0;
 typedef struct { u8 pad[0x24]; V2866B0 pos; } G2866B0;
-extern G2866B0 D_80075568;
+extern G2866B0 gCamera;
 
 static inline s32 rand2866B0(u16 n) {
     return (s32)randomNext() % n;
@@ -40,10 +40,10 @@ void func_802866B0(f32 x, f32 height) {
     rx = rand2866B0(60) + 1;
     ry = rand2866B0(60);
     rx -= *(f32 *)0x214F7C;
-    dir.x = (D_80075568.pos.x - *(f32 *)(D_8006A4FC + 0x24)) + rx;
+    dir.x = (gCamera.pos.x - *(f32 *)(D_8006A4FC + 0x24)) + rx;
     temp = (f32)(ry + 1) - *(f32 *)0x214F7C;
-    dir.y = (D_80075568.pos.y - *(f32 *)(D_8006A4FC + 0x28) - *(f32 *)0x214F80) + temp;
-    dir.z = D_80075568.pos.z - *(f32 *)(D_8006A4FC + 0x2C) - rx;
+    dir.y = (gCamera.pos.y - *(f32 *)(D_8006A4FC + 0x28) - *(f32 *)0x214F80) + temp;
+    dir.z = gCamera.pos.z - *(f32 *)(D_8006A4FC + 0x2C) - rx;
     dir.y = func_802759C4(dir.y);
     func_802A5EC4(&pos.x, &dir.x, D_00217BAC, 0, 1, D_8007AFF8[0x40]);
 }

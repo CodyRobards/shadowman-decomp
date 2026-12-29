@@ -43,7 +43,7 @@ extern MotionSound D_8002DC64[];
 extern s32 D_80052768;
 extern s32 D_80052774;
 extern f32 D_80074BC0;
-s32 func_80109318(s16, void *, s32);
+s32 playSound(s16, void *, s32);
 void *func_80109918(void *, s32, s16);
 void func_80109A1C(void *);
 void func_8026E4CC(void *, s32);
@@ -90,7 +90,7 @@ void func_8024D44C(MotionEvent *event)
             actor->trigger = 0;
             if (event->id == 0x168) {
                 if (D_80052768 >= 0x1F) {
-                    func_80109318(0x1CB, actor->soundSource, 0);
+                    playSound(0x1CB, actor->soundSource, 0);
                 }
                 func_80109918(actor->soundSource, 0x7F, 0x1CA);
                 func_80109918(actor->soundSource, 0x7F, -1);

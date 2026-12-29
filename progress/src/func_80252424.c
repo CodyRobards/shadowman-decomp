@@ -7,7 +7,7 @@ extern G524 D_80052770;
 extern s32 D_8002D4B4;
 s32 func_8026E698(V524 *);
 void func_8026E9C4(O524 *, s32);
-void func_80109318(s32, V524 *, s32);
+void playSound(s32, V524 *, s32);
 
 void func_80252424(A524 *arg0) {
     O524 *o = arg0->obj;
@@ -42,7 +42,7 @@ void func_80252424(A524 *arg0) {
             d->state = 2;
             o->type = 0;
             *out = 0;
-            func_80109318(0x1BC, &o->pos, 0);
+            playSound(0x1BC, &o->pos, 0);
             func_8026E9C4(o, d->state);
         } else if (o->type == 3) {
             if ((u32)(D_8002D4B4 - 1) < 2) {
@@ -50,7 +50,7 @@ void func_80252424(A524 *arg0) {
                 d->timer = 0x28;
                 *out = 0;
                 o->type = 0;
-                func_80109318(0x1BC, &o->pos, 0);
+                playSound(0x1BC, &o->pos, 0);
                 func_8026E9C4(o, d->state);
             }
         }
@@ -60,7 +60,7 @@ void func_80252424(A524 *arg0) {
             d->state = 1;
             o->type = 0;
             *out = 2;
-            func_80109318(-1, &o->pos, 0);
+            playSound(-1, &o->pos, 0);
             func_8026E9C4(o, d->state);
         }
         break;
@@ -70,7 +70,7 @@ void func_80252424(A524 *arg0) {
             d->state = 1;
             o->type = 0;
             *out = 2;
-            func_80109318(-1, &o->pos, 0);
+            playSound(-1, &o->pos, 0);
             func_8026E9C4(o, d->state);
         }
         break;

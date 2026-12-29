@@ -5,7 +5,7 @@ s32 func_8026B17C(void *);
 s32 func_8026BA68(s16, s32);
 extern f32 D_80045440;
 extern s32 D_80074BF4;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_80075558;
 extern s32 D_8007BEA8;
 extern u8 D_8007DB78[];
@@ -22,7 +22,7 @@ void func_802473F0(void *arg0)
   s16 temp_a0;
   s32 temp_s0;
   void *temp_v0;
-  if (D_800752D0 != 0)
+  if (gAltViewActive != 0)
   {
     func_8026BA68(*((s16 *) (((char *) arg0) + 0x14)), 0);
     return;

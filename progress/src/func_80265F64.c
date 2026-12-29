@@ -19,16 +19,16 @@ extern s8 D_80030E59;
 extern char D_80030EC0[];
 extern char D_80030ECC[];
 extern s32 D_800458F0;
-extern Vec65F64 *D_8005EA2C;
+extern Vec65F64 *gView;
 extern Cam65F64 D_8006A510;
 extern s32 D_8006A5B4;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern Hdr65F64 D_80075518;
-extern char D_80075568[];
+extern char gCamera[];
 extern char D_8007558C[];
 extern f32 D_8007559C[3][3];
 extern Vec65F64 D_8007BB10;
-extern s32 D_8007BDE8[];
+extern s32 gAimTargets[];
 
 static inline void rot65F64(Vec65F64 *out, f32 (*m)[3], Vec65F64 *in) {
     f32 x = in->y * m[0][1] + in->z * m[0][2];
@@ -63,13 +63,13 @@ void func_80265F64(s32 arg0) {
     dir.x = 0.0f;
     dir.y = 0.0f;
     dir.z = speed;
-    if (D_800752D0 != 0) {
-        pos = *D_8005EA2C;
+    if (gAltViewActive != 0) {
+        pos = *gView;
         func_80265E80(&pos.x, arg0);
         vel.x = D_8007BB10.x - pos.x;
         vel.y = D_8007BB10.y - pos.y;
         vel.z = D_8007BB10.z - pos.z;
-    } else if (D_8007BDE8[arg0] != 0) {
+    } else if (gAimTargets[arg0] != 0) {
         func_802645F0(arg0, &vel, &pos);
         vel.x *= speed;
         vel.y *= speed;
@@ -80,7 +80,7 @@ void func_80265F64(s32 arg0) {
     if (!(D_80075518.table[D_80075518.idx].flags & 0x20)) {
         D_8006A5B4 = 3;
         if (D_800458F0 != 0) {
-            func_802401D0(D_80075568, &pos, 1.0f);
+            func_802401D0(gCamera, &pos, 1.0f);
         } else {
             func_802401D0(D_8007558C, &pos, 1.0f);
         }

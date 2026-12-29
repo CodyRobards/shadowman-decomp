@@ -1,4 +1,4 @@
-extern s32 func_80109318(s32, void *, s32);
+extern s32 playSound(s32, void *, s32);
 extern f64 func_8011BDB0(f64);
 extern s32 func_80239C38(void *, void *);
 extern s32 func_8023B630(void *, void *, void *);
@@ -56,14 +56,14 @@ void func_80249EA8(Arg *arg0) {
             v = b_1;
             if (o->p18.x < v) {
                 if (st->dir == -1) {
-                    func_80109318(0x1B1, &o->p24, 0);
+                    playSound(0x1B1, &o->p24, 0);
                     st->init = 1;
                 }
                 st->dir = 1;
             } else {
                 if (st->dir == 1) {
                     st->init = 1;
-                    func_80109318(0x1B1, &o->p24, 0);
+                    playSound(0x1B1, &o->p24, 0);
                 }
                 st->dir = -1;
             }
@@ -77,13 +77,13 @@ void func_80249EA8(Arg *arg0) {
             if (o->p18.z < v) {
                 if (st->dir == -1) {
                     st->init = 1;
-                    func_80109318(0x1B1, &o->p24, 0);
+                    playSound(0x1B1, &o->p24, 0);
                 }
                 st->dir = 1;
             } else {
                 if (st->dir == 1) {
                     st->init = 1;
-                    func_80109318(0x1B1, &o->p24, 0);
+                    playSound(0x1B1, &o->p24, 0);
                 }
                 st->dir = -1;
             }

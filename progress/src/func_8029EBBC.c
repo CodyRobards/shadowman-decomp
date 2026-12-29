@@ -41,9 +41,9 @@ s32 func_80296738(s32);
 s32 func_802968C0(s32, s32);
 void func_802A1FCC(f32, void *, s32, s32);
 extern s32 D_2158DC[];
-extern void *D_8005EA2C;
+extern void *gView;
 extern char D_80075518[];
-extern f32 D_80075568[];
+extern f32 gCamera[];
 extern f32 D_8007DB88[];
 void func_8029EBBC(Obj *arg0)
 {
@@ -57,7 +57,7 @@ void func_8029EBBC(Obj *arg0)
   s32 *tbl;
   if (arg0->f73 == 0)
   {
-    arg0->rot.y = func_80236880(arg0, D_8005EA2C);
+    arg0->rot.y = func_80236880(arg0, gView);
     cnt = func_80296698(0x1D) - 1;
     arg0->f58 += arg0->f5C * D_8007DB88[1];
     if ((cnt != 0) && (((f32) cnt) < arg0->f58))
@@ -66,9 +66,9 @@ void func_8029EBBC(Obj *arg0)
     }
     if (arg0->fC <= 0.0f)
     {
-      d.x = arg0->pos.x - D_80075568[9];
-      d.y = (arg0->pos.y - D_80075568[10]) + (*((f32 *) 0x215DBC));
-      d.z = arg0->pos.z - D_80075568[11];
+      d.x = arg0->pos.x - gCamera[9];
+      d.y = (arg0->pos.y - gCamera[10]) + (*((f32 *) 0x215DBC));
+      d.z = arg0->pos.z - gCamera[11];
       dist = ((d.x * d.x) + (d.y * d.y)) + (d.z * d.z);
       if (arg0->f4C == (*((f32 *) 0x215DC0)))
       {

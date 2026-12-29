@@ -1,6 +1,6 @@
 extern char D_80052774[];
 typedef struct { u32 a, b, c; } V3;
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 func_8023204C(f32, f32, s32);
 s32 func_8025BF10(void *);
 s32 func_80266D74(s32, void *);
@@ -40,7 +40,7 @@ void func_8024E1F8(void *arg0) {
         if ((func_8023204C(*(f32 *)(s0 + 0x24), fa1, *(s32 *)(s0 + 0x2C)) != 0) && (*(f32 *)(s0 + 0x28) < D_8005E9E0)) {
             *(V3 *)(s0 + 0x24) = *(V3 *)(s1 + 4);
             func_8026E4CC(s0, 0);
-            func_80109318(0x151, s0 + 0x24, 0);
+            playSound(0x151, s0 + 0x24, 0);
             func_8025BF10(arg0);
         }
     }

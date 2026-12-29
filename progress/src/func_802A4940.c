@@ -6,7 +6,7 @@ void *func_802A3AD0(s32 *, s32);
 void *func_802A5EC4(s32 *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
 extern s32 D_80036B1C;
-extern s32 D_80075568;
+extern s32 gCamera;
 extern s32 D_8007DB88;
 typedef struct 
 {
@@ -78,14 +78,14 @@ void func_802A4940(void *arg0)
       
 for (var_s2 = 0; var_s2 < ((u32) var_s1); var_s2 += 1) { temp_fs1 = 30.0f; temp_fs0f = 3.25f; temp_fs2 = 60.0f; temp_fs0 = 1.25f;
 
-        temp_v0 = func_802A3AD0(&D_80075568, randomNext() % 2);
+        temp_v0 = func_802A3AD0(&gCamera, randomNext() % 2);
         if (temp_v0 != 0)
         {
           ((T0 *) temp_v0)->m18 = randomOffset(temp_fs1);
           ((T0 *) temp_v0)->m1C = randomScaled(20.0f);
           ((T0 *) temp_v0)->m20 = randomOffset(temp_fs1);
         }
-        temp_v0_2 = func_802A5EC4(&D_80075568, &D_80036B1C, &D_21782C, 0, 1, 0);
+        temp_v0_2 = func_802A5EC4(&gCamera, &D_80036B1C, &D_21782C, 0, 1, 0);
         if (temp_v0_2 != 0)
         {
           if (((u32) var_s1) >= 5U)

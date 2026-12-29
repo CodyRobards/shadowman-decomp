@@ -33,7 +33,7 @@ typedef struct
   u8 pad0[0x18];
   SVtx *verts;
 } XModel;
-extern XView *D_8005EA2C;
+extern XView *gView;
 extern SVtx *D_800619D4;
 extern XVtx *D_800619D8;
 extern XModel *D_80061A10;
@@ -93,7 +93,7 @@ s16 func_8023E4F8(s32 arg0, XMtx *m, s32 count, u16 *arg3)
       out->flags = f;
       andF &= out->flags;
       orF |= out->flags;
-      vp = D_8005EA2C;
+      vp = gView;
       out->y *= vp->aspect;
       s = 0.0f;
       if (!(out->z < k))

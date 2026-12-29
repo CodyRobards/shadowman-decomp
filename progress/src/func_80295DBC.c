@@ -15,13 +15,13 @@ extern Vec3f D_800369F8[];
 extern Vec3f D_80036A28[];
 extern Vec3f D_80036A58[];
 extern s32 D_80074BB0;
-extern Vec3f D_80075568[];
+extern Vec3f gCamera[];
 extern Vec3f D_8007B650;
 extern void *func_80103878(s32, s32, s32);
 extern void setMem(void *, s32, s32);
 extern s32 randomNext(void);
-extern void func_80234B70(void *);
-extern void func_80109318(s32, void *, s32);
+extern void normalizeVec(void *);
+extern void playSound(s32, void *, s32);
 
 void func_80295DBC(void) {
     s32 i;
@@ -37,23 +37,23 @@ void func_80295DBC(void) {
             D_80036964->c[i].x = randomNext() % 320 - 160;
             D_80036964->c[i].y = randomNext() % 320 - 160;
             D_80036964->c[i].z = randomNext() % 320 - 160;
-            func_80234B70(&D_80036964->c[i]);
+            normalizeVec(&D_80036964->c[i]);
             D_80036964->d[i].x = randomNext() % 320;
             D_80036964->d[i].y = randomNext() % 320;
             D_80036964->d[i].z = randomNext() % 320;
         }
-        D_80036964->e = D_80075568[3];
-        D_8007B650 = D_80075568[3];
-        func_80109318(0x1AB, &D_80075568[3], 0);
+        D_80036964->e = gCamera[3];
+        D_8007B650 = gCamera[3];
+        playSound(0x1AB, &gCamera[3], 0);
         switch (D_80074BB0) {
         case 9:
-            for (i = 0; i < 4; i++) func_80109318(0x1AA, &D_800369F8[i], 0);
+            for (i = 0; i < 4; i++) playSound(0x1AA, &D_800369F8[i], 0);
             break;
         case 12:
-            for (i = 0; i < 4; i++) func_80109318(0x1AA, &D_80036A28[i], 0);
+            for (i = 0; i < 4; i++) playSound(0x1AA, &D_80036A28[i], 0);
             break;
         case 14:
-            for (i = 0; i < 4; i++) func_80109318(0x1AA, &D_80036A58[i], 0);
+            for (i = 0; i < 4; i++) playSound(0x1AA, &D_80036A58[i], 0);
             break;
         }
     }

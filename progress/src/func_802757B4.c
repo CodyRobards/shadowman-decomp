@@ -41,7 +41,7 @@ extern void func_802753F0(void);
 extern void func_8026FCC4(Vec802757B4, Vec802757B4, f32);
 extern Weapon802757B4 D_212078[];
 extern Camera802757B4 *D_8006A4FC;
-extern Vec802757B4 D_80075568[];
+extern Vec802757B4 gCamera[];
 extern Vec802757B4 D_8007AFC0;
 extern Vec802757B4 D_8007AFD0;
 extern Actor802757B4 *D_8007AFF8;
@@ -53,9 +53,9 @@ s32 func_802757B4(s32 arg0, f32 arg1) {
             && D_8007AFF8->unk80 < D_212078[D_8007AFF8->unk40].unk18 * D_212078[D_8007AFF8->unk40].unk18) {
             if (arg1 == 0.0f) {
                 D_8007AFF8->unk4F = 0;
-                D_8007AFF8->unk70.x = D_80075568[3].x;
-                D_8007AFF8->unk70.y = D_80075568[3].y;
-                D_8007AFF8->unk70.z = D_80075568[3].z;
+                D_8007AFF8->unk70.x = gCamera[3].x;
+                D_8007AFF8->unk70.y = gCamera[3].y;
+                D_8007AFF8->unk70.z = gCamera[3].z;
                 D_8007AFF8->unk44 |= 0x40;
                 func_802776D8(arg0 & 0xFF);
                 func_802753F0();
@@ -66,9 +66,9 @@ s32 func_802757B4(s32 arg0, f32 arg1) {
                 D_8007AFF8->unk6C = *(f32 *)0x214278;
                 D_8007AFF8->unk44 &= ~0x400;
             }
-            D_8007AFD0.x = D_80075568[3].x;
-            D_8007AFD0.y = D_80075568[3].y + *(f32 *)0x21427C;
-            D_8007AFD0.z = D_80075568[3].z;
+            D_8007AFD0.x = gCamera[3].x;
+            D_8007AFD0.y = gCamera[3].y + *(f32 *)0x21427C;
+            D_8007AFD0.z = gCamera[3].z;
             D_8007AFC0.x = D_8006A4FC->pos.x;
             D_8007AFC0.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->unk40].unk30 + *(f32 *)0x214280;
             D_8007AFC0.z = D_8006A4FC->pos.z;

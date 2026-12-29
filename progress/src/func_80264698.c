@@ -10,20 +10,20 @@ typedef struct { Vec3f pos; u8 pad0C[0xC]; Vec3f angle; Vec3f eye; } CameraInfo;
 extern Vec3f D_80030E5C[];
 extern Vec3f D_8007BB10;
 extern Vec3f D_20DE20;
-extern Vec3f *D_8005EA2C;
+extern Vec3f *gView;
 extern s32 D_80044FB8;
 extern s32 D_800458F0;
 extern s32 D_8006A5B4;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
 extern s32 D_80074BB0;
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
-extern s32 D_8007BDE8[];
+extern s32 gAimTargets[];
 extern EffectEntries D_80075518;
 extern EffectState D_8006A510;
-extern CameraInfo D_80075568;
+extern CameraInfo gCamera;
 extern u8 D_8007558C[];
 extern u8 D_2177EC[];
 extern u8 D_21782C[];
@@ -89,13 +89,13 @@ void func_80264698(s32 mode)
     localDirection.x = 0.0f;
     localDirection.y = 0.0f;
     localDirection.z = scale;
-    if (D_800752D0 != 0) {
-        position = *D_8005EA2C;
+    if (gAltViewActive != 0) {
+        position = *gView;
         func_80265E80(&position, mode);
         direction.x = D_8007BB10.x - position.x;
         direction.y = D_8007BB10.y - position.y;
         direction.z = D_8007BB10.z - position.z;
-    } else if (D_8007BDE8[mode] != 0) {
+    } else if (gAimTargets[mode] != 0) {
         func_802645F0(mode, &direction, &position);
         direction.x *= scale;
         direction.y *= scale;
@@ -104,9 +104,9 @@ void func_80264698(s32 mode)
         rot = D_8007559C;
         transform_effect_direction(&direction, &localDirection, rot);
     } else {
-        point = D_80075568.angle;
+        point = gCamera.angle;
         point.x -= 90.0f;
-        func_8023B714(&point, &matrix, &D_80075568.eye);
+        func_8023B714(&point, &matrix, &gCamera.eye);
         rot = matrix.rot;
         transform_direction(&direction, &localDirection, rot);
     }
@@ -117,7 +117,7 @@ void func_80264698(s32 mode)
         if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20)) {
             D_8006A5B4 = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&D_80075568, &position, 1.0f);
+                func_802401D0(&gCamera, &position, 1.0f);
             } else {
                 func_802401D0(D_8007558C, &position, 1.0f);
             }
@@ -129,10 +129,10 @@ void func_80264698(s32 mode)
         }
         switch (mode) {
         case 0:
-            func_802AAD2C(&position, &direction, D_8007BDE8[0], D_21782C, 0);
+            func_802AAD2C(&position, &direction, gAimTargets[0], D_21782C, 0);
             break;
         case 1:
-            func_802AAD2C(&position, &direction, D_8007BDE8[1], D_21782C, 0);
+            func_802AAD2C(&position, &direction, gAimTargets[1], D_21782C, 0);
             break;
         }
         func_80268E6C(4, -10000);
@@ -140,7 +140,7 @@ void func_80264698(s32 mode)
         if (!(D_80075518.entries[D_80075518.entryIndex].flags & 0x20)) {
             D_8006A5B4 = 3;
             if (D_800458F0 != 0) {
-                func_802401D0(&D_80075568, &position, 1.0f);
+                func_802401D0(&gCamera, &position, 1.0f);
             } else {
                 func_802401D0(D_8007558C, &position, 1.0f);
             }

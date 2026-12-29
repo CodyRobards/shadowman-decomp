@@ -36,13 +36,13 @@ typedef struct { u8 pad0[0x1C]; f32 yaw; u8 pad20[4]; Vec3_D6A0 pos; } Actor_D6A
 
 extern Brain_D6A0 *D_8007AFF8;
 extern Actor_D6A0 *D_8006A4FC;
-extern Actor_D6A0 D_80075568;
+extern Actor_D6A0 gCamera;
 extern u16 D_80052776;
 extern f32 D_8007B250;
 extern f32 D_8007B254;
 extern s16 D_80036410[];
 
-s32 func_80109318(s16, Vec3_D6A0 *, s32);
+s32 playSound(s16, Vec3_D6A0 *, s32);
 s32 randomNext(void);
 void func_8023B094(Actor_D6A0 *);
 s32 func_8026F8FC(void);
@@ -85,7 +85,7 @@ void func_8028D6A0(void)
     D_8007AFF8->timer -= D_80052776;
     if (D_8007AFF8->timer < 0) {
         D_8007AFF8->timer = randomNext() % 127 + 127;
-        func_80109318(0x34, &D_8006A4FC->pos, 0);
+        playSound(0x34, &D_8006A4FC->pos, 0);
     }
     D_8006A4FC->yaw = D_8007AFF8->yaw;
     func_8023B094(D_8006A4FC);
@@ -148,18 +148,18 @@ void func_8028D6A0(void)
         D_8007B254 = func_802701A4(D_8007AFF8->home.x, D_8007AFF8->home.y, D_8007AFF8->home.z, D_8006A4FC->pos.x, D_8006A4FC->pos.y, D_8006A4FC->pos.z, 300.0f);
         if (D_8007B254 != -1.0f) {
             D_8007AFF8->unkD0 = 0.0f;
-            D_8007AFF8->target.x = D_80075568.pos.x;
-            D_8007AFF8->target.y = D_80075568.pos.y;
-            D_8007AFF8->target.z = D_80075568.pos.z;
+            D_8007AFF8->target.x = gCamera.pos.x;
+            D_8007AFF8->target.y = gCamera.pos.y;
+            D_8007AFF8->target.z = gCamera.pos.z;
             D_8007AFF8->unk92 = 2;
         }
         if (D_8007AFF8->unk92 != 0) {
             if (D_8007B250 != -1.0f) {
                 D_8007AFF8->unk92 = 1;
                 D_8007AFF8->unkD0 = 0.0f;
-                D_8007AFF8->target.x = D_80075568.pos.x;
-                D_8007AFF8->target.y = D_80075568.pos.y;
-                D_8007AFF8->target.z = D_80075568.pos.z;
+                D_8007AFF8->target.x = gCamera.pos.x;
+                D_8007AFF8->target.y = gCamera.pos.y;
+                D_8007AFF8->target.z = gCamera.pos.z;
                 D_8007AFF8->unk9C = 4;
             }
             if (D_8007B254 == -1.0f || D_8007B250 == -1.0f) {

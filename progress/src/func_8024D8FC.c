@@ -30,7 +30,7 @@ typedef struct {
     s16 m14;
 } Arg_D8FC;
 
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 func_80109918(void *, s32, s32);
 s32 func_8026E26C(s32);
 s32 func_8026E2F4(s32);
@@ -82,7 +82,7 @@ void func_8024D8FC(Arg_D8FC *arg0) {
         sound:
             if (arg0->m14 == 0x168) {
                 if (D_80052768 >= 0x1F) {
-                    func_80109318(0x1CB, &obj->m24, 0);
+                    playSound(0x1CB, &obj->m24, 0);
                 }
                 func_80109918(&obj->m24, 0x7F, 0x1CA);
                 func_80109918(&obj->m24, 0x7F, -1);

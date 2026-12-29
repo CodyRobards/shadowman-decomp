@@ -1,5 +1,5 @@
 void func_8010B470(f32);
-void func_80234B70(f32 *);
+void normalizeVec(f32 *);
 extern void *D_8006A4FC;
 
 s32 func_8010D1B0(u8 *arg0, f32 arg1) {
@@ -17,7 +17,7 @@ s32 func_8010D1B0(u8 *arg0, f32 arg1) {
     if ((dx * dx + dz * dz) < arg1) {
         return 1;
     }
-    func_80234B70(vec);
+    normalizeVec(vec);
     dot = *(f32 *)(arg0 + 0x10) * vec[0] + *(f32 *)(arg0 + 0x18) * vec[2];
     v = *(f32 *)0x102000;
     if (*(f32 *)0x101FFC < dot) {

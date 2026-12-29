@@ -17,7 +17,7 @@ void func_802D0B28(s32, s8, s32);
 void func_802D1F00(void);
 extern s8 D_8002C1BC;
 extern SC2A0 D_8002C2A0;
-extern SDBD0 D_8002DBD0;
+extern SDBD0 gActorSlots;
 extern s32 D_8002DBD4;
 extern s32 D_800458F0;
 extern s32 D_800458F4;
@@ -61,10 +61,10 @@ s32 func_802D1C9C(void) {
     D_80074F70[9] = src->unk1E8[9];
     D_80074F70[10] = src->unk1E8[10];
     D_80074F70[11] = src->unk1E8[11];
-    func_802C074C(D_8002DBD0.unk4, 0, 0);
-    func_802C074C(D_8002DBD0.unk14, 1, 0);
+    func_802C074C(gActorSlots.unk4, 0, 0);
+    func_802C074C(gActorSlots.unk14, 1, 0);
     waitPiDmaDone();
-    if (D_8002DBD0.unk14 != -1 && D_80075F58.unk8 == D_8002DBD0.unk14) {
+    if (gActorSlots.unk14 != -1 && D_80075F58.unk8 == gActorSlots.unk14) {
         D_80075F58.unk8 = -1;
     }
     if (D_8002DBD4 != -1 && D_80075F58.unkA == D_8002DBD4) {

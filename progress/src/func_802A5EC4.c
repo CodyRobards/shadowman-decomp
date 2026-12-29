@@ -75,7 +75,7 @@ typedef struct { SpawnVec rot; u8 pad0C[0x1C]; f32 m[3][3]; } View;
 extern View D_80075574;
 extern SpawnNode *D_8007BD60;
 extern SpawnNode *D_8007BD64;
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 void *func_80109918(s32, s32, s16);
 s8 *setMem(s8 *, s8, s32);
 f32 randomScaled(f32);
@@ -106,7 +106,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     }
     if (!(u8) func_802A6650(info)) {
         if (info->entries[0].sound4C.word != -1) {
-            func_80109318(info->entries[0].sound4C.half.low, (s32) pos, 0);
+            playSound(info->entries[0].sound4C.half.low, (s32) pos, 0);
         }
         return NULL;
     }

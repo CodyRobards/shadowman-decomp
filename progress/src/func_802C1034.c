@@ -32,13 +32,13 @@ extern void func_80262ED8(void);
 extern s32 D_80030C74;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
-extern f32 D_80044E9C;
+extern f32 gAimConeHalfAngle;
 extern s32 D_80045678;
 extern s32 D_8004567C;
 extern V3 D_80045680;
 extern s8 D_80072D0C;
 extern u8 D_80075518[];
-extern Obj802C1034 D_80075568;
+extern Obj802C1034 gCamera;
 extern f32 D_8007BDA0;
 extern void *D_8007BE78;
 extern u8 D_8007DC30[];
@@ -68,7 +68,7 @@ void func_802C1034(Arg802C1034 *arg0) {
     if (id == 0x27 && (o->flags & 0x1000)) return;
     __base_D_80045680 = &D_80045680;
     mtxmul(&off, o->mtx, __base_D_80045680);
-    cam = &D_80075568;
+    cam = &gCamera;
     d.x = o->pos.x + off.x - cam->pos.x;
     d.y = o->pos.y + off.y - cam->pos.y;
     d.z = o->pos.z + off.z - cam->pos.z;
@@ -79,7 +79,7 @@ void func_802C1034(Arg802C1034 *arg0) {
     diff = fabsf(cam->rotY - r.y);
     lim = *(f32 *)0x218290;
     if (lim < diff) diff -= lim;
-    if (diff < D_80044E9C || lim - D_80044E9C < diff) {
+    if (diff < gAimConeHalfAngle || lim - gAimConeHalfAngle < diff) {
         D_80045678 = 1;
         D_8007BE78 = arg0;
         func_8022B588(D_8007DC30);

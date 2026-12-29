@@ -46,7 +46,7 @@ typedef struct { u8 pad0[8]; Obj *obj; Kind *kind; void *func; s16 id; } Actor;
 typedef struct { u8 pad0[0x52]; s16 mode; } Game;
 typedef struct { s32 pad[2]; s16 unk8; s16 unkA; u8 padC[0x28]; } Ent209890;
 
-s32 func_80109318();
+s32 playSound();
 u32 randomNext();
 void *setMem();
 f32 randomOffset(f32);
@@ -118,34 +118,34 @@ void func_80248210(Actor *arg0) {
     switch (arg0->id) {
     case 0x29:
     case 0x2B:
-        func_80109318(0xE5, &obj->pos, 0);
+        playSound(0xE5, &obj->pos, 0);
         break;
     case 0xE2:
         spawned = func_8025BA08(&obj->pos, &obj->rot, 0xE1, 0, 0, D_2060BC);
-        func_80109318(0xD7, &obj->pos, 0);
+        playSound(0xD7, &obj->pos, 0);
         break;
     case 0x40:
     case 0x17A:
     case 0x1CE ... 0x1CF:
-        func_80109318(0x150, &obj->pos, 0);
+        playSound(0x150, &obj->pos, 0);
         break;
     case 0x17C:
-        func_80109318(0x173, &obj->pos, 0);
+        playSound(0x173, &obj->pos, 0);
         break;
     case 0x6B ... 0x6C:
     case 0x17B:
     case 0x1C1:
     case 0x1CD:
-        func_80109318(0xD7, &obj->pos, 0);
+        playSound(0xD7, &obj->pos, 0);
         break;
     case 0x34:
     case 0x71:
     case 0x171:
     case 0x1C5:
-        func_80109318(-1, &obj->pos, 0);
+        playSound(-1, &obj->pos, 0);
         break;
     default:
-        func_80109318(0xD2, &obj->pos, 0);
+        playSound(0xD2, &obj->pos, 0);
         break;
     }
     if (obj->m80 != NULL) {

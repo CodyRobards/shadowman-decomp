@@ -3,7 +3,7 @@ typedef struct { u8 pad0[8]; s32 state; B_44924 *b; u8 pad10[8]; s32 lim; u8 pad
 extern s32 D_80052774;
 extern s32 func_80245684(A_44924 *);
 extern void func_80245614(A_44924 *);
-extern void func_80109318(s32, void *, s32);
+extern void playSound(s32, void *, s32);
 extern void func_8023A0DC(f32, f32, f32, f32 *, void *);
 s32 func_80244924(A_44924 *a) {
     B_44924 *b = a->b;
@@ -11,7 +11,7 @@ s32 func_80244924(A_44924 *a) {
     case 1:
         if (b->flag == 0) {
             if (func_80245684(a)) {
-                func_80109318(0x170, &b->x, 0);
+                playSound(0x170, &b->x, 0);
                 a->acc = 0;
                 a->state = 2;
             }

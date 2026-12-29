@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80109318(s16, s32, s32);    /* extern */
+s32 playSound(s16, s32, s32);    /* extern */
 void func_8022EF10(f32, f32, f32, f32, u8, s32, void *); /* extern */
 M2C_UNK func_8023567C(M2C_UNK *, f32);          /* extern */
 M2C_UNK func_802397D0(f32 *);                       /* extern */
@@ -66,13 +66,13 @@ M2C_UNK func_802CC1F0();                            /* extern */
 M2C_UNK func_802D0B28(s32, s8, M2C_UNK);            /* extern */
 M2C_UNK func_802D2180(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2BAB1C;
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern M2C_UNK D_8002D390;
 extern s32 D_8002D420;
 extern u16 D_8002D422;
 extern s32 D_8002D424;
 extern u16 D_8002D426;
-extern M2C_UNK D_8002DBD0;
+extern M2C_UNK gActorSlots;
 extern s32 D_80030E34;
 extern M2C_UNK D_80030E40;
 extern M2C_UNK D_8003A4F4;
@@ -88,7 +88,7 @@ extern s32 D_800458AC;
 extern M2C_UNK D_80052770;
 extern M2C_UNK D_8005E9E4;
 extern s32 D_8005EA14;
-extern void *D_8005EA2C;
+extern void *gView;
 extern M2C_UNK D_8006A4F0;
 extern s32 D_8006A504;
 extern M2C_UNK D_8006A510;
@@ -96,7 +96,7 @@ extern s32 D_8006A5B8;
 extern s32 D_80072C18;
 extern s32 D_80074BF4;
 extern M2C_UNK D_80075078;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_800753E4;
 typedef struct {
     u8 pad0[0x1C];
@@ -133,7 +133,7 @@ typedef struct {
     u8 pad70;
     s8 slot;
 } FrameActor;
-extern FrameActor D_80075568;
+extern FrameActor gCamera;
 extern M2C_UNK D_80075598;
 extern s32 D_800755F8;
 extern s32 D_80075F50;
@@ -141,12 +141,12 @@ extern FrameVec D_8007BDA8;
 extern FrameVec D_8007BDB8;
 extern FrameVec D_8007BDC8;
 extern s32 D_8007BDD4;
-extern void *D_8007BDE8;
+extern void *gAimTargets;
 extern void *D_8007BDEC;
 extern s32 D_8007BDF4;
-extern s32 D_8007BDFC;
+extern s32 gAimCandidateCount;
 extern M2C_UNK D_8007BE08;
-extern s32 D_8007BE18;
+extern s32 gAimFallbackPlayerCount;
 extern s32 D_8007BE44;
 extern M2C_UNK D_8007BE50;
 extern s32 D_8007BE5C;
@@ -354,7 +354,7 @@ void func_802BE3D8(void) {
     void *temp_v0_7;
     void *var_s0_4;
 
-    if (D_80075568.slot != -1) {
+    if (gCamera.slot != -1) {
         if (D_80074BF4 & 1) {
             {
                 s32 *p = (s32 *)&D_8003A4F4;
@@ -366,19 +366,19 @@ void func_802BE3D8(void) {
                 temp_f0_6 = M2C_FIELD(&D_80045438, f32 *, 4);
                 temp_f20 = *(f32 *)0x218178;
                 if (temp_f0_6 == temp_f20) {
-                    temp_f17 = M2C_FIELD(&D_8007BEA8, f32 *, 0) - D_80075568.position.x;
-                    temp_f0 = M2C_FIELD(&D_8007BEA8, f32 *, 8) - D_80075568.position.z;
+                    temp_f17 = M2C_FIELD(&D_8007BEA8, f32 *, 0) - gCamera.position.x;
+                    temp_f0 = M2C_FIELD(&D_8007BEA8, f32 *, 8) - gCamera.position.z;
                     D_80045440 = (temp_f17 * temp_f17) + (temp_f0 * temp_f0) + *(f32 *)0x21817C;
-                    func_80109318(-1, (s32)((u8 *)&D_80075568 + 0x24), 0);
+                    playSound(-1, (s32)((u8 *)&gCamera + 0x24), 0);
                 }
                 M2C_FIELD(&D_80045438, f32 *, 4) = temp_f20;
                 D_80044E8C = 0;
             }
-            func_802D2180((M2C_UNK *)&D_80075568);
-            func_802D0B28(D_8005EA14, D_80075568.slot, 0);
+            func_802D2180((M2C_UNK *)&gCamera);
+            func_802D0B28(D_8005EA14, gCamera.slot, 0);
             D_8006A5B8 = 0;
             {
-                s32 *p = (s32 *)&D_8002DBD0;
+                s32 *p = (s32 *)&gActorSlots;
                 p[3] = 0;
                 p[7] = 0;
             }
@@ -393,11 +393,11 @@ void func_802BE3D8(void) {
                 D_8002D420 = 0;
                 D_8002D424 = 0;
             }
-            if (D_800752D0 != 0) {
+            if (gAltViewActive != 0) {
                 D_8002D420 &= 0xFE7FFF50;
                 D_8002D424 &= 0xFE7FFF50;
             }
-            if ((D_8002D420 & 0x1000) && (D_800752D0 == 0)) {
+            if ((D_8002D420 & 0x1000) && (gAltViewActive == 0)) {
                 D_8002D420 &= 0xFE7FFFF0;
                 D_8002D424 &= 0xFE7FFFF0;
             }
@@ -410,21 +410,21 @@ block_19:
                 D_8002D420 &= ~0x300;
                 D_8002D424 &= ~0x300;
             }
-            func_8023DD00((M2C_UNK *)&D_80075568, D_80075568.state);
-            D_8007BDA8 = D_80075568.previous;
+            func_8023DD00((M2C_UNK *)&gCamera, gCamera.state);
+            D_8007BDA8 = gCamera.previous;
             sp20 = D_8007BDB8;
-            D_8007BDB8 = D_80075568.position;
-            D_8007BDC8 = D_80075568.rotation;
+            D_8007BDB8 = gCamera.position;
+            D_8007BDC8 = gCamera.rotation;
             if (M2C_FIELD(&D_80052770, s32 *, 4) != 0) {
                 temp_v1 = D_8007BDF4;
                 D_8007BDF4 = 0;
                 D_8007BE44 = 0;
                 D_8007BE80 = temp_v1;
             }
-            func_8023B094((M2C_UNK *)&D_80075568);
+            func_8023B094((M2C_UNK *)&gCamera);
             if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
                 func_80239A3C(D_80044E94);
-                temp_a0 = (u8 *)&D_80075568 + 0x34;
+                temp_a0 = (u8 *)&gCamera + 0x34;
                 func_802398C8(temp_a0, &D_8002D390, temp_a0);
 
             } else {
@@ -432,18 +432,18 @@ block_19:
 
             }
             if (!(D_80075534 & 0x100)) {
-                func_80266F18((M2C_UNK *)&D_80075568);
+                func_80266F18((M2C_UNK *)&gCamera);
 
             } else {
-                func_802673F0((M2C_UNK *)&D_80075568);
+                func_802673F0((M2C_UNK *)&gCamera);
 
             }
-            func_802D0B28(D_8005EA14, D_80075568.slot, 0);
+            func_802D0B28(D_8005EA14, gCamera.slot, 0);
             if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
                 temp_f3 = (f32) M2C_FIELD(&D_80052770, s32 *, 4);
-                sp30.step.x = (D_80075568.position.x - sp20.x) / temp_f3;
-                sp30.step.y = (D_80075568.position.y - sp20.y) / temp_f3;
-                sp30.step.z = (D_80075568.position.z - sp20.z) / temp_f3;
+                sp30.step.x = (gCamera.position.x - sp20.x) / temp_f3;
+                sp30.step.y = (gCamera.position.y - sp20.y) / temp_f3;
+                sp30.step.z = (gCamera.position.z - sp20.z) / temp_f3;
                 sp40 = sp20;
                 for (var_s0 = 0; var_s0 < M2C_FIELD(&D_80052770, s32 *, 4); var_s0++) {
                     sp40.x += sp30.step.x;
@@ -452,13 +452,13 @@ block_19:
                     func_802BDFA8(sp40.x, sp40.y, sp40.z);
                 }
             } else {
-                func_802BDFA8(D_80075568.position.x, D_80075568.position.y, D_80075568.position.z);
+                func_802BDFA8(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             }
             func_802BB408();
             temp_f20 = 0.0f;
             func_8023567C(&D_800453D8, temp_f20);
             func_802BAB68();
-            func_802BE0A8(D_80075568.position.x, D_80075568.position.y, D_80075568.position.z);
+            func_802BE0A8(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             if (D_8007DB9B == 0) {
                 func_80267600();
                 func_802CC1F0();
@@ -492,15 +492,15 @@ block_19:
                 if (D_80075518.active != 0) {
                     for (var_s1 = 0; var_s1 < 0xF; var_s1++) {
                         if ((((Rec_func_802BE3D8_var_s0_2 *)&D_80044EB0)[var_s1].m0 != 0) && (((Rec_func_802BE3D8_var_s0_2 *)&D_80044EB0)[var_s1].m16 != 0)) {
-                            func_8023DF7C((M2C_UNK *)&D_80075568, (M2C_UNK *)&D_80075518, 0x58, 0xA, 0x28, 2);
+                            func_8023DF7C((M2C_UNK *)&gCamera, (M2C_UNK *)&D_80075518, 0x58, 0xA, 0x28, 2);
                         }
                     }
                 }
             }
             func_802C1DA0();
             func_802BBAE4();
-            D_8007BE18 = 0;
-            D_8007BDFC = 0;
+            gAimFallbackPlayerCount = 0;
+            gAimCandidateCount = 0;
             func_802C2654();
             func_802C296C();
             func_802BCB58();
@@ -515,15 +515,15 @@ block_19:
             } else {
                 D_800458AC = 0;
             }
-            while (D_80075568.rotation.y > *(f32 *)0x218188) {
-                D_80075568.rotation.y -= *(f32 *)0x21818C;
+            while (gCamera.rotation.y > *(f32 *)0x218188) {
+                gCamera.rotation.y -= *(f32 *)0x21818C;
             }
-            while (D_80075568.rotation.y < *(f32 *)0x218190) {
-                D_80075568.rotation.y += *(f32 *)0x218194;
+            while (gCamera.rotation.y < *(f32 *)0x218190) {
+                gCamera.rotation.y += *(f32 *)0x218194;
             }
             D_8002D420 = temp_s6;
             D_8002D424 = temp_s7;
-            func_80246720((M2C_UNK *)&D_80075518, (M2C_UNK *)&D_80075568);
+            func_80246720((M2C_UNK *)&D_80075518, (M2C_UNK *)&gCamera);
             var_v1 = 0;
             if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
                 temp_f3_2 = *(f32 *)0x218198;
@@ -565,35 +565,35 @@ block_19:
             D_80044E9A = D_8002D426;
         }
         if (D_80074BF4 & 2) {
-            func_802D0B28(D_8005EA14, D_80075568.slot, 0);
-            D_80075568.position.x = (f32) (D_80075568.position.x - M2C_FIELD(&D_8007BE08, f32 *, 0));
-            D_80075568.position.y = (f32) (D_80075568.position.y - M2C_FIELD(&D_8007BE08, f32 *, 4));
-            D_80075568.position.z = (f32) (D_80075568.position.z - M2C_FIELD(&D_8007BE08, f32 *, 8));
-            func_8023AFD0((M2C_UNK *)&D_80075568);
-            func_8023B094((M2C_UNK *)&D_80075568);
+            func_802D0B28(D_8005EA14, gCamera.slot, 0);
+            gCamera.position.x = (f32) (gCamera.position.x - M2C_FIELD(&D_8007BE08, f32 *, 0));
+            gCamera.position.y = (f32) (gCamera.position.y - M2C_FIELD(&D_8007BE08, f32 *, 4));
+            gCamera.position.z = (f32) (gCamera.position.z - M2C_FIELD(&D_8007BE08, f32 *, 8));
+            func_8023AFD0((M2C_UNK *)&gCamera);
+            func_8023B094((M2C_UNK *)&gCamera);
             if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
                 func_80239A3C(D_80044E94);
-                temp_a0_2 = (u8 *)&D_80075568 + 0x34;
+                temp_a0_2 = (u8 *)&gCamera + 0x34;
                 func_802398C8(temp_a0_2, &D_8002D390, temp_a0_2);
             } else {
                 D_80044E94 = 0.0f;
             }
             if (D_8002D420 & 0x01800020) {
                 if (!(D_8002D420 & 0x8000)) {
-                    D_8002C1B0 = func_80296738(0x35);
-                    if (D_8007BDE8 != NULL) {
-                        if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDE8 *) D_8007BDE8)->m88), s32 *, 0x18) == 1) {
+                    loadedObject = func_80296738(0x35);
+                    if (gAimTargets != NULL) {
+                        if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m88), s32 *, 0x18) == 1) {
                             for (var_a0 = 0; var_a0 < 4; var_a0++) {
                                 sp30.rgba[var_a0].m0 = 0xFF;
                                 sp30.rgba[var_a0].m1 = 0x32;
                                 sp30.rgba[var_a0].m2 = 0x37;
                                 sp30.rgba[var_a0].m3 = 0x80;
                             }
-                            temp_f3_3 = ((Rec_func_802BE3D8_D_8007BDE8 *) D_8007BDE8)->m0;
-                            mtx1 = (f32 *)((u8 *)D_8005EA2C + 0x3C);
-                            temp_f6 = ((Rec_func_802BE3D8_D_8007BDE8 *) D_8007BDE8)->m4;
-                            temp_f5 = ((Rec_func_802BE3D8_D_8007BDE8 *) D_8007BDE8)->m8;
-                            temp_f4 = temp_f3_3 * ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->m3C + temp_f6 * mtx1[1] + temp_f5 * mtx1[2] + mtx1[9];
+                            temp_f3_3 = ((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m0;
+                            mtx1 = (f32 *)((u8 *)gView + 0x3C);
+                            temp_f6 = ((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m4;
+                            temp_f5 = ((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m8;
+                            temp_f4 = temp_f3_3 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->m3C + temp_f6 * mtx1[1] + temp_f5 * mtx1[2] + mtx1[9];
                             temp_f8 = temp_f3_3 * mtx1[3] + temp_f6 * mtx1[4] + temp_f5 * mtx1[5] + mtx1[10];
                             sp50[1] = temp_f8;
                             temp_f3_4 = temp_f3_3 * mtx1[6] + temp_f6 * mtx1[7] + temp_f5 * mtx1[8] + mtx1[11];
@@ -602,7 +602,7 @@ block_19:
                             if (temp_f3_4 > 0.0f) {
                                 temp_f2_2 = *(f32 *)0x2181A0 / temp_f3_4;
                                 temp_f2_3 = *(f32 *)0x2181A4;
-                                ix = (s32) (temp_f4 * ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->mE0); iy = (s32) (temp_f8 * ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->mE4); func_8022EF10((f32) ix, (f32) iy, temp_f2_3, temp_f2_3, 2, 0x46, sp30.colors);
+                                ix = (s32) (temp_f4 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); func_8022EF10((f32) ix, (f32) iy, temp_f2_3, temp_f2_3, 2, 0x46, sp30.colors);
                             }
                         }
                     }
@@ -615,10 +615,10 @@ block_19:
                                 sp30.rgba[var_a0_2].m3 = 0x80;
                             }
                             temp_f3_5 = ((Rec_func_802BE3D8_D_8007BDEC *) D_8007BDEC)->m0;
-                            mtx2 = (f32 *)((u8 *)D_8005EA2C + 0x3C);
+                            mtx2 = (f32 *)((u8 *)gView + 0x3C);
                             temp_f6_2 = ((Rec_func_802BE3D8_D_8007BDEC *) D_8007BDEC)->m4;
                             temp_f5_2 = ((Rec_func_802BE3D8_D_8007BDEC *) D_8007BDEC)->m8;
-                            temp_f4_2 = temp_f3_5 * ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->m3C + temp_f6_2 * mtx2[1] + temp_f5_2 * mtx2[2] + mtx2[9];
+                            temp_f4_2 = temp_f3_5 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->m3C + temp_f6_2 * mtx2[1] + temp_f5_2 * mtx2[2] + mtx2[9];
                             temp_f8_2 = temp_f3_5 * mtx2[3] + temp_f6_2 * mtx2[4] + temp_f5_2 * mtx2[5] + mtx2[10];
                             sp50[1] = temp_f8_2;
                             temp_f3_6 = temp_f3_5 * mtx2[6] + temp_f6_2 * mtx2[7] + temp_f5_2 * mtx2[8] + mtx2[11];
@@ -627,20 +627,20 @@ block_19:
                             if (temp_f3_6 > 0.0f) {
                                 temp_f2_2 = *(f32 *)0x2181A8 / temp_f3_6;
                                 temp_f2_5 = *(f32 *)0x2181AC;
-                                ix = (s32) (temp_f4_2 * ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->mE0); iy = (s32) (temp_f8_2 * ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) D_8005EA2C)->mE4); func_8022EF10((f32) ix, (f32) iy, temp_f2_5, temp_f2_5, 2, 0x46, sp30.colors);
+                                ix = (s32) (temp_f4_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); func_8022EF10((f32) ix, (f32) iy, temp_f2_5, temp_f2_5, 2, 0x46, sp30.colors);
                             }
                         }
                     }
                 }
             }
-            func_8023CEE0((M2C_UNK *)&D_80075568, (M2C_UNK *)&D_80075518);
-            if (D_800752D0 != 0) {
+            func_8023CEE0((M2C_UNK *)&gCamera, (M2C_UNK *)&D_80075518);
+            if (gAltViewActive != 0) {
                 func_802A2A78();
             }
-            func_8023B094((M2C_UNK *)&D_80075568);
+            func_8023B094((M2C_UNK *)&gCamera);
             if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
                 func_80239A3C(D_80044E94);
-                temp_a0_3 = (u8 *)&D_80075568 + 0x34;
+                temp_a0_3 = (u8 *)&gCamera + 0x34;
                 func_802398C8(temp_a0_3, &D_8002D390, temp_a0_3);
             } else {
                 D_80044E94 = 0.0f;
@@ -659,7 +659,7 @@ block_19:
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m4) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0xC)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x10)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x14)) + M2C_FIELD(var_s0_3, f32 *, 0x28));
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m8) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0x18)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x1C)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x20)) + M2C_FIELD(var_s0_3, f32 *, 0x2C));
             func_802BD554();
-            if ((D_800752D0 == 0) && (D_8005EA2C != &D_80075078)) {
+            if ((gAltViewActive == 0) && (gView != &D_80075078)) {
                 if (D_80075518.type != 0xB0) {
                     if (!(D_80075F50 & 8)) {
                         func_8023E2AC(temp_s2, (M2C_UNK *)&D_80075518);
@@ -673,13 +673,13 @@ block_19:
                     if (D_80045440 < ((temp_f17_10 * temp_f17_10) + (temp_f3_7 * temp_f3_7) + (temp_f0_5 * temp_f0_5))) {
                         if (D_8007DB98 == 0) {
                             temp_f0_6 = *(f32 *)0x2181B0;
-                            func_8029F170((M2C_UNK *)&D_80075568, 400.0f, temp_f0_6, temp_f0_6, 3);
+                            func_8029F170((M2C_UNK *)&gCamera, 400.0f, temp_f0_6, temp_f0_6, 3);
                         }
                     }
                 } else if (func_80265490() == 0) {
                     if (D_8007DB98 == 0) {
                         temp_f0_7 = *(f32 *)0x2181B4;
-                        func_8029F170((M2C_UNK *)&D_80075568, 400.0f, temp_f0_7, temp_f0_7, 3);
+                        func_8029F170((M2C_UNK *)&gCamera, 400.0f, temp_f0_7, temp_f0_7, 3);
                     }
                     {
                         u8 *q = (u8 *)&D_8006A510;

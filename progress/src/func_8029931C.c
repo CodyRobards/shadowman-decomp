@@ -58,12 +58,12 @@ typedef struct
   u8 pad[0x24];
   ParticleVec position;
 } ParticleTarget;
-extern ParticleTexture *D_8002C1B0;
-extern ParticleTarget D_80075568;
+extern ParticleTexture *loadedObject;
+extern ParticleTarget gCamera;
 extern ParticleClock D_8007DB78;
 void *func_80103878(s32, s32, s32);
 TrailVertex *func_8021E37C(s32);
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTexture *);
 void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -139,11 +139,11 @@ void func_8029931C(Particle *p, Particle *parent)
         case 1:
           range = 10.0f;
           jitter = randomOffset(range);
-                    p->velocity.x += (D_80075568.position.x + jitter - p->position.x) * (D_8007DB78.dt * 0.012f);
+                    p->velocity.x += (gCamera.position.x + jitter - p->position.x) * (D_8007DB78.dt * 0.012f);
           jitter = randomOffset(range);
-          p->velocity.y += (D_80075568.position.y + 50.0f + jitter - p->position.y) * (D_8007DB78.dt * 0.012f);
+          p->velocity.y += (gCamera.position.y + 50.0f + jitter - p->position.y) * (D_8007DB78.dt * 0.012f);
           jitter = randomOffset(range);
-          p->velocity.z += (D_80075568.position.z + jitter - p->position.z) * (D_8007DB78.dt * 0.012f);
+          p->velocity.z += (gCamera.position.z + jitter - p->position.z) * (D_8007DB78.dt * 0.012f);
           p->position.x += p->velocity.x * D_8007DB78.dt;
           p->position.y += p->velocity.y * D_8007DB78.dt;
           p->position.z += p->velocity.z * D_8007DB78.dt;
@@ -206,10 +206,10 @@ void func_8029931C(Particle *p, Particle *parent)
   }
 
   texture = func_80296738(0x17);
-  D_8002C1B0 = texture;
+  loadedObject = texture;
   if (texture != NULL)
   {
-    func_8021E990(position.x, position.y, position.z, scale, scale, 1.0f,
+    spawnSprite(position.x, position.y, position.z, scale, scale, 1.0f,
                   colors[0].r, colors[0].g, colors[0].b, colors[0].a, texture);
   }
   if (trail != NULL && trail->count >= 2)
@@ -230,8 +230,8 @@ void func_8029931C(Particle *p, Particle *parent)
       lower.x -= spread;
       lower.y -= spread;
       lower.z -= spread;
-      D_8002C1B0 = func_80296738(0x18);
-      if (D_8002C1B0 != NULL)
+      loadedObject = func_80296738(0x18);
+      if (loadedObject != NULL)
       {
         vertexCount = 0;
         for (i = 0; i < trail->count - 1; i++, vertexCount += 4)
@@ -276,22 +276,22 @@ void func_8029931C(Particle *p, Particle *parent)
           vertices[i].s = 0;
           vertices[i].rgba = rgba;
           vertices[i + 1].flag = 0;
-          vertices[i + 1].s = D_8002C1B0->width << 6;
+          vertices[i + 1].s = loadedObject->width << 6;
           vertices[i + 1].t = 0;
           vertices[i + 1].rgba = rgba;
           vertices[i + 2].flag = 0;
-          vertices[i + 2].s = D_8002C1B0->width << 6;
-          vertices[i + 2].t = D_8002C1B0->height << 6;
+          vertices[i + 2].s = loadedObject->width << 6;
+          vertices[i + 2].t = loadedObject->height << 6;
           vertices[i + 2].rgba = rgba;
           vertices[i + 3].flag = 0;
           vertices[i + 3].s = 0;
-          vertices[i + 3].t = D_8002C1B0->height << 6;
+          vertices[i + 3].t = loadedObject->height << 6;
           vertices[i + 3].rgba = rgba;
           shade = (u32) fade;
           fade -= fadeStep;
         }
 
-        func_80222D10(vertices, vertexCount, 4, D_8002C1B0, p);
+        func_80222D10(vertices, vertexCount, 4, loadedObject, p);
       }
     }
   }

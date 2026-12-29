@@ -1,4 +1,4 @@
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 f32 func_802369D8(void *, void *);
 void func_80254840(void *, f32);
 extern s32 D_80052770[];
@@ -29,7 +29,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
         rec->timer = 0;
         rec->state = 3;
         if (info->kind == 3) {
-          func_80109318(0x14C, pos, 0);
+          playSound(0x14C, pos, 0);
         } else {
           switch (D_80074BB0) {
           case 1:
@@ -38,7 +38,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
           case 0x13:
             break;
           default:
-            func_80109318(0x154, obj->pos, 0);
+            playSound(0x154, obj->pos, 0);
             break;
           }
         }
@@ -71,7 +71,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
         case 3:
         case 0x11:
         case 0x13:
-          func_80109318(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
+          playSound(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
           break;
         }
       }
@@ -85,7 +85,7 @@ void func_8024EE04(Arg8024EE04 *arg0)
         case 3:
         case 0x11:
         case 0x13:
-          func_80109318(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
+          playSound(info->kind != 2 ? 0x167 : 0x1C3, obj->pos, 0);
           break;
         }
       }

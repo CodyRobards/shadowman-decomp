@@ -30,7 +30,7 @@ void func_802412CC(void);
 void func_80241838(s32, s32, f32, State418 *);
 void func_80241A24(State418 *);
 
-s32 func_80240418(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
+s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     State418 *state = &D_8006A510;
     Obj418 *obj;
     s32 tmp;

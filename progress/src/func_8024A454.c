@@ -1,4 +1,4 @@
-extern void func_80109318(s32, void *, s32);
+extern void playSound(s32, void *, s32);
 extern f32 func_80113BE0(f32);
 typedef struct { s32 a; f32 b; } S8002DC50_A454;
 extern S8002DC50_A454 D_8002DC50;
@@ -22,10 +22,10 @@ void func_8024A454(u8 *arg0) {
         y = st->y + func_80113BE0((f32)((D_80052768 + obj->phase) % d) / (f32)d * *(f32 *)0x202E14) * (f32)obj->phase;
     }
     if (obj->y < y) {
-        if (st->dir == -1) func_80109318(0x18E, obj->pos, 0);
+        if (st->dir == -1) playSound(0x18E, obj->pos, 0);
         st->dir = 1;
     } else {
-        if (st->dir == 1) func_80109318(0x18E, obj->pos, 0);
+        if (st->dir == 1) playSound(0x18E, obj->pos, 0);
         st->dir = -1;
     }
     obj->y = y;

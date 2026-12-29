@@ -37,7 +37,7 @@ extern f32 func_802403D4(Vec594A4 *, Vec594A4 *, f32);
 extern void func_8026E4CC(Actor594A4 *, s32);
 extern void func_80109A1C(s8 *);
 extern s8 *func_80109918(Vec594A4 *, s32, u16);
-extern s32 func_80109318(s16, Vec594A4 *, s32);
+extern s32 playSound(s16, Vec594A4 *, s32);
 inline static void rotate594A4(Vec594A4 *out, Vec594A4 *in, f32 m[3][3])
 {
   out->x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
@@ -170,7 +170,7 @@ void func_802594A4(Object594A4 *object)
         {
           if (motion->state == 4)
           {
-            func_80109318(0x1C8, &actor->pos, 0);
+            playSound(0x1C8, &actor->pos, 0);
             motion->state = 5;
           }
           motion->height = -(motion->height * bounce);

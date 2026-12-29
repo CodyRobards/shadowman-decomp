@@ -15,7 +15,7 @@ extern f32 D_8002DC7C;
 extern f32 D_8002DC80;
 extern f32 D_8002DC84;
 extern void *jtbl_203168[];
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 void func_8026E4CC(Obj *, s32);
 
 void func_8024FDB0(Arg *arg0) {
@@ -39,7 +39,7 @@ case_a:
         obj->vy = y;
         obj->vz = z;
         if (obj->unk_7A == 0) {
-            func_80109318(-1, &obj->px, 0);
+            playSound(-1, &obj->px, 0);
             func_8026E4CC(obj, 1);
         }
         obj->unk_7A = 0;

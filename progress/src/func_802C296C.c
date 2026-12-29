@@ -5,20 +5,20 @@ typedef struct { u8 pad0[0x88]; Obj296C *unk88; } Ent296C;
 typedef struct { Ent296C *a; Ent296C *b; Ent296C *cur; } Sel296C;
 typedef struct { s32 unk0; s32 unk4; } BE70_296C;
 extern G296C D_80075518;
-extern Sel296C D_8007BDE8;
+extern Sel296C gAimTargets;
 extern BE70_296C D_8007BE70;
 extern s32 D_002C1E7C;
 extern s32 D_80030E34;
-extern f32 D_80044E9C;
-extern s32 D_8004588C;
+extern f32 gAimConeHalfAngle;
+extern s32 gAimSlot;
 extern s32 D_800458F0;
 extern s32 D_800753E4;
 extern s32 D_8007BDF0;
-extern f32 D_8007BEB4;
+extern f32 gAimMaxDistSq;
 extern u8 D_8007DB9B;
 void func_8023959C(s32 *);
 void func_80239480(s32 *);
-void func_802C1EB4(Obj296C *, s32);
+void evaluateTargetCandidate(Obj296C *, s32);
 
 void func_802C296C(void) {
     G296C *g = &D_80075518;
@@ -30,34 +30,34 @@ void func_802C296C(void) {
         return;
     }
     if (D_80075518.unk0 != -1 && (D_80075518.items[D_80075518.unk0].flags4 & 2)) {
-        D_8007BDE8.cur = D_8007BDE8.a;
+        gAimTargets.cur = gAimTargets.a;
         return;
     }
     if (D_80075518.unk2 != -1 && (D_80075518.items[D_80075518.unk2].flags4 & 2)) {
-        D_8007BDE8.cur = D_8007BDE8.b;
+        gAimTargets.cur = gAimTargets.b;
         return;
     }
-    if (D_8007BDE8.a != NULL) {
-        D_8007BDE8.cur = D_8007BDE8.a;
+    if (gAimTargets.a != NULL) {
+        gAimTargets.cur = gAimTargets.a;
         return;
     }
-    if (D_8007BDE8.b != NULL) {
-        D_8007BDE8.cur = D_8007BDE8.b;
+    if (gAimTargets.b != NULL) {
+        gAimTargets.cur = gAimTargets.b;
         return;
     }
      { f32 value = *(f32 *)0x218380;
-    ent = ((volatile Sel296C *)&D_8007BDE8)->cur;
-    *(volatile s32 *)&D_8004588C = 2;
+    ent = ((volatile Sel296C *)&gAimTargets)->cur;
+    *(volatile s32 *)&gAimSlot = 2;
     D_8007BE70.unk4 = 0;
-    D_8007BEB4 = value;
+    gAimMaxDistSq = value;
     value = *(f32 *)0x218384;
-    D_80044E9C = value; }
+    gAimConeHalfAngle = value; }
     if (ent != NULL) {
         ent = (Ent296C *)ent->unk88;
         obj = (Obj296C *)ent;
-        D_8007BDE8.cur = NULL;
+        gAimTargets.cur = NULL;
         if (obj->unk16 != 0x10) {
-            func_802C1EB4(obj, obj->unk8);
+            evaluateTargetCandidate(obj, obj->unk8);
         }
     }
     func_8023959C(&D_002C1E7C);

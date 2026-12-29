@@ -19,7 +19,7 @@ M2C_UNK func_802A6548(M2C_UNK *, M2C_UNK);          /* extern */
 extern s32 D_8002D420;
 extern s32 D_80075508;
 extern M2C_UNK D_80075518;
-extern M2C_UNK D_80075568;
+extern M2C_UNK gCamera;
 extern M2C_UNK D_8007558C;
 extern u8 D_8007DBC0;
 
@@ -35,7 +35,7 @@ void func_802CE6D8(void) {
             func_802A6548(&D_8007558C, 0x23);
         }
         func_8026B618(0, 0);
-        func_8023DF7C(&D_80075568, &D_80075518, 0xEA, 0xA, 0x46, 0);
+        func_8023DF7C(&gCamera, &D_80075518, 0xEA, 0xA, 0x46, 0);
     }
 }
 

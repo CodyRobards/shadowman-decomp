@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x1C]; f32 unk1C; } Body;
 extern f32 D_8002D410[];
 extern s32 D_8002D420;
 extern Actor D_80075518;
-extern Body D_80075568;
+extern Body gCamera;
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802C413C(void);
 void func_802C2CC0(void);
@@ -14,23 +14,23 @@ void func_802CC190(void);
 void func_802C6C1C(void) {
     switch (D_80075518.state) {
     case 6:
-        D_80075568.unk1C -= D_80074BC0 * (D_8002D410[0] * *(const f32 *)0x21850C);
+        gCamera.unk1C -= D_80074BC0 * (D_8002D410[0] * *(const f32 *)0x21850C);
         if (!(D_8002D420 & 4)) {
-            func_8023DF7C(&D_80075568, &D_80075518, 0, 0xA, 0x4B, 2);
+            func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x4B, 2);
         }
         break;
     case 7:
-        D_80075568.unk1C += D_80074BC0 * (D_8002D410[1] * *(const f32 *)0x218510);
+        gCamera.unk1C += D_80074BC0 * (D_8002D410[1] * *(const f32 *)0x218510);
         if (!(D_8002D420 & 8)) {
-            func_8023DF7C(&D_80075568, &D_80075518, 0, 0xA, 0x4B, 2);
+            func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x4B, 2);
         }
         break;
     }
 
     if ((D_8002D420 & 0x24) == 0x24 || (D_8002D420 & 0x800000)) {
-        func_8023DF7C(&D_80075568, &D_80075518, 0xA6, 0xA, 0x3C, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0xA6, 0xA, 0x3C, 2);
     } else if ((D_8002D420 & 0x28) == 0x28) {
-        func_8023DF7C(&D_80075568, &D_80075518, 0xA7, 0xA, 0x3C, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0xA7, 0xA, 0x3C, 2);
     }
 
     if (D_8002D420 & 4) {

@@ -16,9 +16,9 @@ typedef struct {
 } Obj;
 typedef struct { u8 pad0[0x24]; V3 pos; } G75568;
 typedef struct { s32 unk0; s32 unk4; } G52770;
-extern G75568 D_80075568;
+extern G75568 gCamera;
 extern G52770 D_80052770;
-extern s32 func_80109318(s32, void *, s32);
+extern s32 playSound(s32, void *, s32);
 extern f32 func_8023B800(V3 *, V3 *);
 void func_80268678(void *arg0)
 {
@@ -35,9 +35,9 @@ void func_80268678(void *arg0)
     if (state->timer == 0.0f)
     {
       if (*(s16 *)((char *)arg0 + 0x14) == 0x211) {
-        func_80109318(0x1d1, &obj->pos, 0);
+        playSound(0x1d1, &obj->pos, 0);
       } else {
-        func_80109318(0x12e, &obj->pos, 0);
+        playSound(0x12e, &obj->pos, 0);
       }
     }
     step = D_80052770.unk4;
@@ -48,7 +48,7 @@ void func_80268678(void *arg0)
   }
   else
   {
-    from = D_80075568.pos;
+    from = gCamera.pos;
     to = obj->pos;
     from.y = 0;
     to.y = 0;

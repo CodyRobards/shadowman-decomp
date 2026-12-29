@@ -1,8 +1,8 @@
 typedef struct { unsigned char pad_0[24]; int field_18; int field_1C; int field_20; float field_24; float field_28; float field_2C; float field_30; unsigned char pad_34[48]; void * field_64; unsigned char pad_68[24]; int field_80; } Rec;
 extern void *D_8007B0B8;
-extern s32 D_8005EA2C;
+extern s32 gView;
 extern s32 D_8006A4FC;
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern void *D_80045A40;
 s32 func_802244AC(void *, s32);
 s32 func_802383C0(void *);
@@ -39,12 +39,12 @@ void func_80277F10(void) {
         if (*(u16 *)((s8 *)s1->field_64 + 0x3C) & 8) {
             func_802383C0(s1);
         }
-        func_802397D0(D_8005EA2C + 0x3C);
-        a0 = (f32 *)(D_8005EA2C + 0x3C);
+        func_802397D0(gView + 0x3C);
+        a0 = (f32 *)(gView + 0x3C);
         func_802398C8(a0, s2, a0);
-        D_8002C1B0 = s1->field_80;
+        loadedObject = s1->field_80;
         func_802244AC(s1, 1);
-        func_8023981C(D_8005EA2C + 0x3C);
+        func_8023981C(gView + 0x3C);
     }
 }
 

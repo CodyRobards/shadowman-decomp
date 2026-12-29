@@ -3,7 +3,7 @@ typedef struct B { char pad[0x14]; short f14; } B;
 typedef struct S { char pad[8]; int state; A *f0C; } S;
 int func_80245684(S *);
 void func_80245614(S *);
-void func_80109318(int, void *, int);
+void playSound(int, void *, int);
 
 int func_80244D18(S *arg0) {
     A *a;
@@ -15,8 +15,8 @@ int func_80244D18(S *arg0) {
             *a->f6C = 1;
             arg0->state = 3;
             if (a->f88->f14 >= 0x14A && (a->f88->f14 < 0x14D || a->f88->f14 == 0x14E)) {
-                func_80109318(0x1BA, &a->f24, 1);
-                func_80109318(0x1BB, &a->f24, 0);
+                playSound(0x1BA, &a->f24, 1);
+                playSound(0x1BB, &a->f24, 0);
             }
         }
         break;

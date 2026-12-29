@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[4]; f32 mtx[9]; V3 origin; Def8
 typedef struct { u8 pad[8]; Obj8024B4B0 *obj; } Arg8024B4B0;
 extern s32 D_80052774;
 extern V3 D_8007558C;
-void func_80109318(s16, s32, s32);
+void playSound(s16, s32, s32);
 f32 func_802369D8(V3 *, V3 *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
 
@@ -30,7 +30,7 @@ void func_8024B4B0(Arg8024B4B0 *arg0) {
         if (dist < obj->def->range * *(f32 *)0x202E60) {
             st->state = 1;
             st->timer = 0;
-            func_80109318(0x136, (s32)&obj->pos, 0);
+            playSound(0x136, (s32)&obj->pos, 0);
         }
         break;
     case 1:
@@ -53,7 +53,7 @@ void func_8024B4B0(Arg8024B4B0 *arg0) {
         if (obj->def->range * *(f32 *)0x202E68 < dist) {
             st->state = 3;
             st->timer = 0;
-            func_80109318(0x137, (s32)&obj->pos, 0);
+            playSound(0x137, (s32)&obj->pos, 0);
         }
         break;
     case 3:

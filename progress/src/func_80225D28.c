@@ -22,7 +22,7 @@ extern s16 D_80059404;
 extern M2C_UNK D_80059410;
 extern s16 D_8005941C;
 extern void *D_8005E9EC;
-extern void *D_8005EA2C;
+extern void *gView;
 
 void func_80225D28(void) {
     f32 temp_ft0;
@@ -41,15 +41,15 @@ void func_80225D28(void) {
     D_8005941C = 0;
     temp_fv1f = M2C_FIELD_PTR(D_8005E9EC, f32 *, 0x24);
     temp_v0 = D_8005E9EC + 0x24;
-    temp_v1 = D_8005EA2C + 0x3C;
+    temp_v1 = gView + 0x3C;
     temp_ft1 = M2C_FIELD(temp_v0, f32 *, 4);
     temp_ft0f = M2C_FIELD(temp_v0, f32 *, 8);
-    temp_ft0 = (temp_fv1f * M2C_FIELD(D_8005EA2C, f32 *, 0x3C)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 4)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 8));
+    temp_ft0 = (temp_fv1f * M2C_FIELD(gView, f32 *, 0x3C)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 4)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 8));
     M2C_FIELD(&D_80059410, f32 *, 0) = temp_ft0;
     M2C_FIELD(&D_80059410, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(temp_v1, f32 *, 0xC)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 0x10)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 0x14)));
     M2C_FIELD(&D_80059410, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(temp_v1, f32 *, 0x18)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 0x1C)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 0x20)));
-    M2C_FIELD(D_8005EA2C, f32 *, 0x60) = (f32) (M2C_FIELD(D_8005EA2C, f32 *, 0x60) + temp_ft0);
-    M2C_FIELD(D_8005EA2C, f32 *, 0x64) = (f32) (M2C_FIELD(D_8005EA2C, f32 *, 0x64) + M2C_FIELD(&D_80059410, f32 *, 4));
-    M2C_FIELD(D_8005EA2C, f32 *, 0x68) = (f32) (M2C_FIELD(D_8005EA2C, f32 *, 0x68) + M2C_FIELD(&D_80059410, f32 *, 8));
+    M2C_FIELD(gView, f32 *, 0x60) = (f32) (M2C_FIELD(gView, f32 *, 0x60) + temp_ft0);
+    M2C_FIELD(gView, f32 *, 0x64) = (f32) (M2C_FIELD(gView, f32 *, 0x64) + M2C_FIELD(&D_80059410, f32 *, 4));
+    M2C_FIELD(gView, f32 *, 0x68) = (f32) (M2C_FIELD(gView, f32 *, 0x68) + M2C_FIELD(&D_80059410, f32 *, 8));
 }
 

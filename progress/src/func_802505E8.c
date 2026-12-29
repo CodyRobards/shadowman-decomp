@@ -1,4 +1,4 @@
-extern void func_80109318(int, void *, int);
+extern void playSound(int, void *, int);
 
 void func_802505E8(void *arg0) {
     char *a1 = *(char **)((char *)arg0 + 8);
@@ -12,7 +12,7 @@ void func_802505E8(void *arg0) {
         v0[3] = 1;
         if (v1 == 0x14) {
             if (s0[2] != 0) {
-                func_80109318(0x191, a1 + 0x24, 0);
+                playSound(0x191, a1 + 0x24, 0);
                 s0[2] = 0;
             }
         } else if (v1 == 0xE) {

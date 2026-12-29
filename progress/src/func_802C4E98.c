@@ -14,16 +14,16 @@ extern s32 D_8002D424;
 extern f32 D_8003B030;
 extern s32 D_800458AC;
 extern S80075518 D_80075518;
-extern char D_80075568[];
+extern char gCamera[];
 
 void func_802C4E98(void) {
     s32 flags = D_8002D420;
 
     if ((flags & 0x28) != 0x28 && !(flags & 0x01000000)) {
-        func_8023DF7C(D_80075568, &D_80075518, 0, 0xA, 0x2D, 2);
+        func_8023DF7C(gCamera, &D_80075518, 0, 0xA, 0x2D, 2);
     }
     if (*(volatile s32 *)&D_8002D420 & 1) {
-        func_8023DF7C(D_80075568, &D_80075518, 0x63, 0xA, 0x2D, 2);
+        func_8023DF7C(gCamera, &D_80075518, 0x63, 0xA, 0x2D, 2);
     }
     if (*(volatile s32 *)&D_8002D420 & 2) {
         D_8003B030 = *(f32 *)0x218478;
@@ -31,11 +31,11 @@ void func_802C4E98(void) {
     if (*(volatile s32 *)&D_8002D420 & 0x80) {
         if (D_800458AC == 0) {
             D_800458AC = 1;
-            func_8023DF7C(D_80075568, &D_80075518, 0x98, 0xA, 0x2D, 2);
+            func_8023DF7C(gCamera, &D_80075518, 0x98, 0xA, 0x2D, 2);
         }
     }
     if (D_8002D424 & 0x40) {
-        func_8023DF7C(D_80075568, &D_80075518, 0x9C, 0xA, 0x2D, 2);
+        func_8023DF7C(gCamera, &D_80075518, 0x9C, 0xA, 0x2D, 2);
     }
     func_802C3934(*(f32 *)0x21847C);
     func_802C49AC();

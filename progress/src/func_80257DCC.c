@@ -1,6 +1,6 @@
 void func_8026E26C(s32);
 s32 func_8026E2F4(s32);
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 typedef struct { f32 v[4]; } Quad57DCC;
 extern Quad57DCC D_2037C8;
 extern s32 D_80052774;
@@ -41,8 +41,8 @@ void func_80257DCC(void *arg0) {
         if (*(f32 *)(temp_s0 + 8) < 0.0f) {
             *(s32 *)(temp_s0 + 0) = 3;
             *(f32 *)(temp_s0 + 8) = 0.0f;
-            func_80109318(0x1C6, (s32)(temp_s1 + 0x24), 0);
-            func_80109318(*(u16 *)(temp_s0 + 6) + 0x1C5, (s32)(temp_s1 + 0x24), 0);
+            playSound(0x1C6, (s32)(temp_s1 + 0x24), 0);
+            playSound(*(u16 *)(temp_s0 + 6) + 0x1C5, (s32)(temp_s1 + 0x24), 0);
         }
         return;
     case 3:
@@ -66,7 +66,7 @@ void func_80257DCC(void *arg0) {
         if (*(f32 *)(temp_s0 + 0xC) > *(f32 *)0x2037EC) {
             *(f32 *)(temp_s0 + 0xC) = *(f32 *)0x2037EC;
             *(s32 *)(temp_s0 + 0) = 4;
-            func_80109318(0x1C7, (s32)(temp_s1 + 0x24), 0);
+            playSound(0x1C7, (s32)(temp_s1 + 0x24), 0);
         }
         *(f32 *)(temp_s1 + 0x28) = *(f32 *)(temp_s0 + 0x10) + *(f32 *)(temp_s0 + 0xC);
         break;

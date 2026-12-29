@@ -19,18 +19,18 @@ typedef struct {
 } ParticleOrigin95904;
 
 extern ParticleState95904 *D_80036960;
-extern ParticleOrigin95904 D_80075568;
+extern ParticleOrigin95904 gCamera;
 extern u8 D_8007B360[4];
 extern u8 D_800369F8[], D_80036A58[];
-extern s32 D_80052770[], D_80074BB0, D_8002C1B0;
+extern s32 D_80052770[], D_80074BB0, loadedObject;
 
 void *func_80109918(s32, s32, u16);
 void func_80109A1C(void *);
 u32 randomNext(void);
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void func_80239AEC(f32 *, f32 *);
 void func_802947B4(void);
-void func_80294F10(ParticleState95904 *, u8 *, s32, s32);
+void updateEffectParticles(ParticleState95904 *, u8 *, s32, s32);
 s32 func_80296738(s32);
 
 
@@ -51,33 +51,33 @@ void func_80295904(void) {
     if (D_80036960 == NULL) {
         return;
     }
-    if ((D_8002C1B0 = func_80296738(0x17)) == 0) {
+    if ((loadedObject = func_80296738(0x17)) == 0) {
         return;
     }
 
     switch (D_80036960->phase) {
     case 0:
         if (D_80036960->sound == NULL) {
-            D_80036960->sound = func_80109918((s32)&D_80075568.origin, 0x7F, 0x1AE);
+            D_80036960->sound = func_80109918((s32)&gCamera.origin, 0x7F, 0x1AE);
         }
         if (D_80074BB0 == 0xE) {
-            func_80294F10(D_80036960, D_80036A58, 0xA0, 0x100);
+            updateEffectParticles(D_80036960, D_80036A58, 0xA0, 0x100);
         } else {
-            func_80294F10(D_80036960, D_800369F8, 0xA0, 0x100);
+            updateEffectParticles(D_80036960, D_800369F8, 0xA0, 0x100);
         }
         if (D_80036960->scale < 0xA0) {
             D_80036960->scale += D_80052770[1];
         } else {
             func_80109A1C(D_80036960->sound);
-            D_80036960->sound = func_80109918((s32)&D_80075568.origin, 0x7F, 0x1AD);
+            D_80036960->sound = func_80109918((s32)&gCamera.origin, 0x7F, 0x1AD);
             D_80036960->phase++;
         }
         break;
     case 1:
         if (D_80074BB0 == 0xE) {
-            func_80294F10(D_80036960, D_80036A58, 0xA0, 0x100);
+            updateEffectParticles(D_80036960, D_80036A58, 0xA0, 0x100);
         } else {
-            func_80294F10(D_80036960, D_800369F8, 0xA0, 0x100);
+            updateEffectParticles(D_80036960, D_800369F8, 0xA0, 0x100);
         }
 
         i = D_80036960->start;
@@ -95,13 +95,13 @@ void func_80295904(void) {
                 point.y *= (f32)D_80036960->scale;
                 point.z *= (f32)D_80036960->scale;
                 mul(&point, &point, m);
-                point.x += D_80075568.origin.x;
-                point.y += D_80075568.origin.y + 48.0f;
-                point.z += D_80075568.origin.z;
-                if (D_8002C1B0 != 0) {
-                    func_8021E990(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
+                point.x += gCamera.origin.x;
+                point.y += gCamera.origin.y + 48.0f;
+                point.z += gCamera.origin.z;
+                if (loadedObject != 0) {
+                    spawnSprite(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
                                   D_8007B360[0], D_8007B360[1], D_8007B360[2], D_8007B360[3],
-                                  D_8002C1B0);
+                                  loadedObject);
                 }
                 i++;
             } while (i < 0x100);

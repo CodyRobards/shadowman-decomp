@@ -28,7 +28,7 @@ void func_8023A0DC(f32, f32, f32, V_6870 *, void *);
 f32 func_802759C4(f32);
 unsigned int func_802A5EC4(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
 extern O_6870 *D_8006A4FC;
-extern G_6870 D_80075568;
+extern G_6870 gCamera;
 extern I_6870 *D_8007AFF8;
 extern u8 D_00217C0C[];
 inline static s32 Rand_6870(s32 n)
@@ -59,10 +59,10 @@ void func_80286870(void)
   a = Rand_6870(60) + 1;
   b = Rand_6870(60) + 1;
   a -= *((f32 *) 0x214F8C);
-  vel.x = (D_80075568.pos.x - D_8006A4FC->pos.x) + a;
+  vel.x = (gCamera.pos.x - D_8006A4FC->pos.x) + a;
   temp = b - (*((f32 *) 0x214F8C));
-  vel.y = (D_80075568.pos.y - D_8006A4FC->pos.y) + temp;
-  vel.z = (D_80075568.pos.z - D_8006A4FC->pos.z) - a;
+  vel.y = (gCamera.pos.y - D_8006A4FC->pos.y) + temp;
+  vel.z = (gCamera.pos.z - D_8006A4FC->pos.z) - a;
   vel.y = inline_fn(vel.y);
   func_802A5EC4(&pos, &vel, D_00217C0C, 0, 1, D_8007AFF8->unk40);
 }

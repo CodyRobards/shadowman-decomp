@@ -8,14 +8,14 @@ typedef struct {
 } S_D_8006A510;
 
 extern S_D_8006A510 D_8006A510;
-extern s32 D_8002DBD0[];
+extern s32 gActorSlots[];
 extern s32 D_8002DBE8;
 extern s32 D_80052774;
 extern s32 D_80061A10;
 extern s32 D_8002D420;
 extern u8 D_80075598[];
 extern u8 D_8007558C[];
-extern u8 D_80075568[];
+extern u8 gCamera[];
 extern u8 D_80075518[];
 
 void func_8023DF7C();
@@ -103,14 +103,14 @@ void func_802CAC7C(void)
     if (!(D_8002D420 & 8)) {
         func_8023DF7C(s1 - 0x24, D_80075518, 0x1A, 0xA, 0x28, 2);
     }
-    db = D_8002DBD0;
+    db = gActorSlots;
     if (db[2] != 0 && db[6] != 0) {
         func_8023DF7C(s1 - 0x24, D_80075518, 0x12, 0xA, 0x28, 2);
     }
     if (db[2] != 0 || D_8002DBE8 != 0) {
-        func_8023DF7C(D_80075568, D_80075518, 0x1A, 0xA, 0x28, 2);
+        func_8023DF7C(gCamera, D_80075518, 0x1A, 0xA, 0x28, 2);
     }
     if (func_802C9C58() == 0) {
-        func_8023DF7C(D_80075568, D_80075518, 0x12, 0xA, 0x28, 2);
+        func_8023DF7C(gCamera, D_80075518, 0x12, 0xA, 0x28, 2);
     }
 }

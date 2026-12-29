@@ -91,12 +91,12 @@ extern S_802BB408_44EB0 D_80044EB0;
 extern s32 D_80044F60;
 extern S_802BB408_453D8 D_800453D8;
 extern s32 D_80072C18;
-extern S_802BB408_75568 D_80075568;
+extern S_802BB408_75568 gCamera;
 extern s32 D_800755F8;
 extern f32 D_8007BDDC;
 extern Vec3_802BB408 D_8007BE20;
 extern s32 D_8007BED4;
-extern S_802BB408_2DBD0 D_8002DBD0;
+extern S_802BB408_2DBD0 gActorSlots;
 
 void func_802BB408(void)
 {
@@ -149,23 +149,23 @@ void func_802BB408(void)
     if (!((D_800755F8 == 0) && !(p->unk1C & 4))) {
         q->unk3C8 = 1;
         temp_v0_2 = (void *)((D_80072C18 << 6) + p->unk40);
-        sp10[0] = ((f32 *)temp_v0_2)[9] - D_80075568.unk24;
-        sp10[1] = ((f32 *)temp_v0_2)[10] - D_80075568.unk28;
-        sp10[2] = ((f32 *)temp_v0_2)[11] - D_80075568.unk2C;
-        func_80239FCC(sp10, sp20, &D_80075568.unk34);
+        sp10[0] = ((f32 *)temp_v0_2)[9] - gCamera.unk24;
+        sp10[1] = ((f32 *)temp_v0_2)[10] - gCamera.unk28;
+        sp10[2] = ((f32 *)temp_v0_2)[11] - gCamera.unk2C;
+        func_80239FCC(sp10, sp20, &gCamera.unk34);
         q->unk3CC = sp20[0];
         q->unk3D0 = sp20[1];
         q->unk3D4 = sp20[2];
     } else {
         q->unk3C8 = 0;
     }
-    if ((D_8002DBD0.unk08 != 0) && (D_8002DBD0.unk18 != 0)) {
+    if ((gActorSlots.unk08 != 0) && (gActorSlots.unk18 != 0)) {
         D_80044EB0.unkB0 = 0;
         D_80044EB0.unk370 = 0;
     }
     func_80234CDC();
     s = &D_800453D8;
-    r = &D_80075568;
+    r = &gCamera;
     b = &D_8007BE20;
     temp_fv0f = s->unk1C * *(f32 *)0x217FA0;
     d.x = temp_fv0f;

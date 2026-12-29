@@ -21,7 +21,7 @@ typedef struct
 } Rec_func_802AEB60;
 void func_8022E848(Vec_func_802AEB60 *, Vec_func_802AEB60 *, f32, s32, s32, s32, s32, u8 *);
 s32 func_80296738(s32);
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 void func_802AEB60(Rec_func_802AEB60 *arg0)
 {
     u8 dead_count_0 = 0;
@@ -37,8 +37,8 @@ void func_802AEB60(Rec_func_802AEB60 *arg0)
     if (list == NULL) {
         return;
     }
-    D_8002C1B0 = func_80296738(0x26);
-    if (D_8002C1B0 == 0 || list->count == 0) {
+    loadedObject = func_80296738(0x26);
+    if (loadedObject == 0 || list->count == 0) {
         return;
     }
     temp = arg0->unk2C;

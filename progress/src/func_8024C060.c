@@ -21,7 +21,7 @@ typedef struct {
 
 s32 func_80108AAC();
 s32 func_80108B30();
-s32 func_80109318();
+s32 playSound();
 s32 func_8023B094();
 s32 func_8023CEE0();
 s32 func_8023DF7C();
@@ -40,7 +40,7 @@ extern s32 D_80030C74;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern Actor D_80075518;
-extern Actor D_80075568;
+extern Actor gCamera;
 extern s32 D_80075AA4;
 extern u8 D_8007DB9B;
 
@@ -98,7 +98,7 @@ void func_8024C060(Arg *arg0)
         }
     }
 
-    s2 = &D_80075568;
+    s2 = &gCamera;
     temp_f9_2 = s1->unk24 - s2->unk24;
     temp_f3_3 = s1->unk28 - s2->unk28;
     temp_f0 = s1->unk2C - s2->unk2C;
@@ -128,7 +128,7 @@ void func_8024C060(Arg *arg0)
                 func_802A2C1C(&s1->unk24);
                 func_802C0C1C(1);
                 func_80108AAC(0x54, 0x3F, 0x7FFF);
-                func_80109318(0x17A, &s2->unk24, 0);
+                playSound(0x17A, &s2->unk24, 0);
                 D_80030C74 = 1;
                 D_80030E3C = D_80030E34;
                 D_80030E34 = 5;
@@ -141,10 +141,10 @@ void func_8024C060(Arg *arg0)
                 s2->unk24 = s1->unk24 + temp_f4_2;
                 s2->unk2C = s1->unk2C + sp18[2];
                 s2->unk1C = s1->unk1C;
-                func_8023B094(&D_80075568);
-                func_8023CEE0(&D_80075568, &D_80075518);
+                func_8023B094(&gCamera);
+                func_8023CEE0(&gCamera, &D_80075518);
                 func_80262ED8();
-                func_8023DF7C(&D_80075568, &D_80075518, 0x7E, 0xA, 0x28, 2);
+                func_8023DF7C(&gCamera, &D_80075518, 0x7E, 0xA, 0x28, 2);
                 func_80246F50(5, 0);
             } else {
                 func_80108AAC(0x53, 0x3F, 0x7FFF);

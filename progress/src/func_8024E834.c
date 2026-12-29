@@ -1,6 +1,6 @@
 extern s32 D_8007BE5C;
 void func_8026E4CC(void *, s32);
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 
 void func_8024E834(void *arg0) {
     char *s0;
@@ -19,7 +19,7 @@ void func_8024E834(void *arg0) {
         } else {
             id = 0x146;
         }
-        func_80109318(id, s0 + 0x24, 0);
+        playSound(id, s0 + 0x24, 0);
         *s2 += 1;
     }
 }

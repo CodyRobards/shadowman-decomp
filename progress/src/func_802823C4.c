@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x1C]; f32 height; u8 pad20[4]; V823 pos; u8 pad30[4]; 
 typedef struct { u8 pad0[0x24]; V823 pos; } P823;
 extern s32 D_217B6C;
 extern O823 *D_8006A4FC;
-extern P823 D_80075568;
+extern P823 gCamera;
 extern u8 *D_8007AFF8;
 static inline s32 rnd823(u16 n) { return (s32)randomNext() % n; }
 void func_802823C4(f32 arg0, f32 arg1, f32 arg2) {
@@ -30,9 +30,9 @@ void func_802823C4(f32 arg0, f32 arg1, f32 arg2) {
         b = rnd823(60);
         half = *(f32 *)0x214BD8;
         a -= half;
-        dir.x = (D_80075568.pos.x - D_8006A4FC->pos.x) + a;
-        { f32 bf; bf = (f32)(b + 1) - half; dir.y = (D_80075568.pos.y - D_8006A4FC->pos.y - *(f32 *)0x214BDC) + bf; }
-        dir.z = (D_80075568.pos.z - D_8006A4FC->pos.z) - a;
+        dir.x = (gCamera.pos.x - D_8006A4FC->pos.x) + a;
+        { f32 bf; bf = (f32)(b + 1) - half; dir.y = (gCamera.pos.y - D_8006A4FC->pos.y - *(f32 *)0x214BDC) + bf; }
+        dir.z = (gCamera.pos.z - D_8006A4FC->pos.z) - a;
     } else {
         func_8023A0DC(arg0, 0.0f, arg2, &dir, D_8006A4FC->mtx);
     }

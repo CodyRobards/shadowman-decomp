@@ -22,7 +22,7 @@ void func_802D2B40(s32);
 extern u8 D_21A094[];
 extern s32 D_80045BBC;
 extern s32 D_80074BB0;
-extern s32 D_80075568[];
+extern s32 gCamera[];
 extern s8 D_80075F21;
 extern M2C_UNK D_8007C330;
 extern s32 D_8007C33C;
@@ -43,7 +43,7 @@ void func_802D3A80(void) {
 
     if ((u32) (D_8007DC04 - 4) >= 2U) {
         dst = (Words3 *)&D_8007C330;
-        src = (Words3 *)&D_80075568[0];
+        src = (Words3 *)&gCamera[0];
         *dst = *(Words3 *)((s32 *)src + 9);
         temp_s1 = func_8025FEA0(0x10);
         temp_s0 = func_8025FEA0(0x11);

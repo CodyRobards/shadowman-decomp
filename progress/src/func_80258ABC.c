@@ -1,6 +1,6 @@
 s32 func_8026E2F4(s32);
 void func_8023B630(f32 *,f32 *,f32 *);
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 typedef struct { s32 state; unsigned char pad_4[8]; f32 vel; } S80258ABC;
 typedef struct { u8 pad0[0x18]; f32 pos; u8 pad1C[8]; f32 v24[4]; f32 v34[4]; u8 pad44[0x28]; S80258ABC *data; u8 pad70[0xA]; s16 unk7A; } O80258ABC;
 typedef struct { u8 pad0[8]; O80258ABC *obj; } A80258ABC;
@@ -25,7 +25,7 @@ void func_80258ABC(A80258ABC *arg0) {
         break;
     case 1:
         if (obj->unk7A == 1) {
-            func_80109318(0x1CF, obj->v24, 0);
+            playSound(0x1CF, obj->v24, 0);
             data->state = 2;
             data->vel = *(f32 *)0x20383C;
         }
@@ -47,7 +47,7 @@ void func_80258ABC(A80258ABC *arg0) {
                 obj->pos = old + data->vel;
                 if (k1 < old && obj->pos <= k1) {
                     do { if (data->state == two) {
-                        func_80109318(0x1D0, obj->v24, 0);
+                        playSound(0x1D0, obj->v24, 0);
                         data->state = value;
                     } } while (0);
                     obj->pos = -obj->pos - k2 + k1;

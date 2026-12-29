@@ -5,7 +5,7 @@ extern s32 D_800458F0;
 extern s32 D_8006A4F8;
 extern s32 D_8006A504;
 extern s16 D_80075518[];
-extern char D_80075568[];
+extern char gCamera[];
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 #define K0 (*(f32 *)0x2183AC)
 #define K1 (*(f32 *)0x2183B0)
@@ -17,9 +17,9 @@ void func_802C2FE4(void) {
     if (!(D_8002D420 & 1)) {
         D_8003A5E8 = K0;
         if (D_80075518[2] == 8) {
-            func_8023DF7C(D_80075568, D_80075518, 0, 10, 0x46, 2);
+            func_8023DF7C(gCamera, D_80075518, 0, 10, 0x46, 2);
         } else {
-            func_8023DF7C(D_80075568, D_80075518, 5, 10, 0, 2);
+            func_8023DF7C(gCamera, D_80075518, 5, 10, 0, 2);
         }
     } else {
         f = D_8002D418 + K1;

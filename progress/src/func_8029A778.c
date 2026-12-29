@@ -22,7 +22,7 @@ extern s32 D_80036AF8;
 extern s32 D_80036D48;
 extern s32 D_80036D50;
 typedef struct { u8 pad[0x24]; Vec3 pos; } CameraOrigin;
-extern CameraOrigin D_80075568;
+extern CameraOrigin gCamera;
 typedef struct { u8 pad[0x14]; f32 dt; u8 pad18[8]; u8 active; } EffectState;
 extern EffectState D_8007DB78;
 typedef struct { Vec3 pos; u8 padC[0x1C]; f32 f28; u8 pad2C[0x28]; f32 f54; } Effect;
@@ -38,13 +38,13 @@ void func_8029A778(Effect *arg0)
   CameraOrigin *origin;
   f32 v;
 
-  arg0->pos = D_80075568.pos;
+  arg0->pos = gCamera.pos;
   if (arg0->f54 >= 50.0f) radius = (100.0f - arg0->f54) * 2.0f + 32.0f;
   else radius = arg0->f54 * 2.0f + 32.0f;
-  pos.y = D_80075568.pos.y - 150.0f;
+  pos.y = gCamera.pos.y - 150.0f;
   for (i = 0; i < 2; i++) {
-    pos.x = D_80075568.pos.x + func_80113BE0((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
-    pos.z = D_80075568.pos.z + -func_801132A0((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
+    pos.x = gCamera.pos.x + func_80113BE0((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
+    pos.z = gCamera.pos.z + -func_801132A0((arg0->f28 + (f32) (i * 180)) * 0.017453294f) * radius;
     p = func_80296BC0(&pos, 0, &D_80036D48);
     if (p != NULL) {
       p->f54 = p->f50 = 70.0f;
@@ -55,7 +55,7 @@ void func_8029A778(Effect *arg0)
       p->f4C = 2.0f;
     }
   }
-  origin = &D_80075568;
+  origin = &gCamera;
   pos.x = origin->pos.x + func_80113BE0((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
   pos.z = origin->pos.z + -func_801132A0((f32) (randomNext() % 360) * 0.017453294f) * 200.0f;
   p = func_80296BC0(&pos, 0, &D_80036D50);

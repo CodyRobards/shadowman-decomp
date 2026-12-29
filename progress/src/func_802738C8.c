@@ -6,7 +6,7 @@ typedef struct { char pad0[8]; u16 unk8; } T738C8;
 typedef struct { char pad0[0x78]; s32 type; f32 dist; f32 pos[3]; M738C8 *unk8C; T738C8 *unk90; s32 unk94; s32 unk98; } C738C8;
 typedef struct { char pad0[0x30]; f32 unk30; char pad34[0x38]; } K738C8;
 typedef struct { char pad0[0x28]; f32 unk28; } Q738C8;
-void func_80234B70(f32 *);
+void normalizeVec(f32 *);
 void func_802403F8(f32 *, f32 *, s32, s32);
 extern K738C8 D_212078[];
 extern Q738C8 *D_8006A4FC;
@@ -23,7 +23,7 @@ f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
     start[0] = dx;
     start[1] = 0.0f;
     start[2] = dz;
-    func_80234B70(start);
+    normalizeVec(start);
     start[0] *= D_8007AFF8->unk3E;
     start[2] *= D_8007AFF8->unk3E;
     start[0] += pos.x;

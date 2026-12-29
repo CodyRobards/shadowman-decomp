@@ -6,7 +6,7 @@ typedef s32 M2C_UNK32;
 typedef struct { f32 x, y, z; } CameraVec;
 typedef struct { u8 pad[0x38]; f32 height; u8 distance; u8 rest[0x2F]; } CameraProfile;
 void func_8023A0DC(f32, f32, f32, void *, void *);
-M2C_UNK func_80240418(f32 *, f32 *, f32, M2C_UNK);
+M2C_UNK traceLineOfSight(f32 *, f32 *, f32, M2C_UNK);
 M2C_UNK func_80273868();
 M2C_UNK func_80273898();
 f32 func_802738C8(CameraVec, f32, f32);
@@ -104,7 +104,7 @@ block_28: {
         sp28[0] += sp18[0];
         sp28[1] += sp18[1];
         sp28[2] += sp18[2];
-        func_80240418(sp18, sp28, temp_fs0, 1);
+        traceLineOfSight(sp18, sp28, temp_fs0, 1);
         D_800311F0 = 0;
         hit = D_8006A588;
         if ((hit == 1) && (M2C_FIELD(D_8007AFF8, u8 *, 0x40) != 0x24)) {

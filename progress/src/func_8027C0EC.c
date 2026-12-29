@@ -8,7 +8,7 @@ f32 func_802759C4(f32);
 void func_802A5EC4(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_2178AC[];
 extern Obj8027C0EC *D_8006A4FC;
-extern Obj8027C0EC D_80075568;
+extern Obj8027C0EC gCamera;
 extern u8 *D_8007AFF8;
 
 static inline s32 rand8027C0EC(u16 min, s32 max) {
@@ -30,9 +30,9 @@ void func_8027C0EC(void) {
     b = rand8027C0EC(1, 30);
     a -= *(f32 *)0x214624;
     b -= *(f32 *)0x214624;
-    dir[0] = D_80075568.x - D_8006A4FC->x + a;
-    dir[1] = D_80075568.y - D_8006A4FC->y - height + b;
-    dir[2] = D_80075568.z - D_8006A4FC->z - a;
+    dir[0] = gCamera.x - D_8006A4FC->x + a;
+    dir[1] = gCamera.y - D_8006A4FC->y - height + b;
+    dir[2] = gCamera.z - D_8006A4FC->z - a;
     dir[1] = func_802759C4(dir[1]);
     func_802A5EC4(pos, dir, D_2178AC, 0, 1, D_8007AFF8[0x40]);
 }

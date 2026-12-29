@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_80052774;
-s32 func_80109318();
+s32 playSound();
 s32 func_80237428();
 s32 func_8026E2F4();
 extern s32 D_8002D4B4;
@@ -135,7 +135,7 @@ state3:
         if (temp_s2 == 3) {
             if ((u32) (D_8002D4B4 - 1) < 3U) {
                 M2C_FIELD(temp_s1, s32 *, 4) += 1;
-                func_80109318(0x1BF, temp_s0 + 0x24, 0);
+                playSound(0x1BF, temp_s0 + 0x24, 0);
                 if (M2C_FIELD(temp_s1, s32 *, 4) == temp_s2) {
                     M2C_FIELD(M2C_FIELD(temp_s0, void **, 0x68), s32 *, 0xC) = 2;
                     M2C_FIELD(temp_s1, s32 *, 0) = 2;

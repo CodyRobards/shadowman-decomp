@@ -9,7 +9,7 @@ typedef struct { u8 pad00[0x14]; s32 f14; } Rec30E40;
 extern Group D_80044EB0[2];
 extern Rec30E40 D_80030E40;
 extern char D_80075518[];
-extern char D_80075568[];
+extern char gCamera[];
 extern PtrObj *D_80061A10;
 extern s32 D_800755F8;
 s32 func_80108B30(void);
@@ -94,7 +94,7 @@ s32 func_802C9C58(void)
           func_802A1FCC(30.0f, D_80075518, 0xD, 0);
           func_802A1FCC(15.0f, D_80075518, 7, 0);
           func_802A1FCC(15.0f, D_80075518, 0xB, 0);
-          func_8023DF7C(D_80075568, D_80075518, 0x12, 0xA, 0x28, 2);
+          func_8023DF7C(gCamera, D_80075518, 0x12, 0xA, 0x28, 2);
           return 1;
         }
       }

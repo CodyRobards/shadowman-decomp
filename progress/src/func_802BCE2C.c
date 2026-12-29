@@ -17,11 +17,11 @@ typedef struct { u8 pad00[0x32]; u16 count; } TransitionMesh;
 extern const TransitionTable D_2180B8;
 extern f32 D_8004543C, D_80045440;
 extern s32 D_8005E9CC;
-extern TransitionCamera *D_8005EA2C;
+extern TransitionCamera *gView;
 extern TransitionPoint *D_800619D8;
 extern s32 D_80074BB0;
 extern s16 D_80075518[];
-extern s32 D_80075568;
+extern s32 gCamera;
 extern TransitionMesh *D_800755CC;
 extern u8 D_80075F21;
 extern s32 D_8007BE00;
@@ -50,7 +50,7 @@ void func_802BCE2C(void) {
 
     D_80045440 += D_8004543C * __builtin_sqrtf(D_80045440) * D_80074BC0;
     count = D_800755CC->count;
-    transform(&center, &D_8007BEA8, (f32 *)&D_8005EA2C->matrix, &D_8005EA2C->scale);
+    transform(&center, &D_8007BEA8, (f32 *)&gView->matrix, &gView->scale);
     moved = 0;
     untouched = 0;
     point = D_800619D8;
@@ -83,7 +83,7 @@ void func_802BCE2C(void) {
         if (state[2] == 0x3A) {
             func_8022DDD0(4, 0x32, 0, 0, 0);
         }
-        func_8023DF7C(&D_80075568, state, 0, 0xA, 0, 2);
+        func_8023DF7C(&gCamera, state, 0, 0xA, 0, 2);
         if ((u8)func_8022DEA0() == 0) {
             index = D_8007BE00;
             if (D_80074BB0 == 2 || D_80074BB0 == 0x12) {
@@ -105,7 +105,7 @@ void func_802BCE2C(void) {
         if (D_8004543C == -1.0f) {
             D_8004543C = 1.0f;
             D_80045440 = -1.0f;
-            func_8023DF7C(&D_80075568, D_80075518, 0, 0xA, 0, 2);
+            func_8023DF7C(&gCamera, D_80075518, 0, 0xA, 0, 2);
         }
     }
 }

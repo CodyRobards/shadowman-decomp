@@ -26,7 +26,7 @@ extern s32 D_800458F0;
 extern s32 D_80052770[];
 extern E2BCB58 *D_8007555C;
 extern W2BCB58 D_80075518;
-extern P2BCB58 D_80075568;
+extern P2BCB58 gCamera;
 extern V2BCB58 *D_8007BDF0;
 extern V2BCB58 *D_8007BE2C;
 inline static E2BCB58 *inline_fn(E2BCB58 *arg0)
@@ -82,9 +82,9 @@ void func_802BCB58(void)
   }
   else
   {
-    do { do { d.x = D_8007BDF0->x - D_80075568.pos.x;
-    d.y = D_8007BDF0->y - D_80075568.pos.y;
-    d.z = D_8007BDF0->z - D_80075568.pos.z;
+    do { do { d.x = D_8007BDF0->x - gCamera.pos.x;
+    d.y = D_8007BDF0->y - gCamera.pos.y;
+    d.z = D_8007BDF0->z - gCamera.pos.z;
     t = __builtin_sqrtf((d.x * d.x) + (d.z * d.z));
     limit = 0.0f; } while (0); } while (0);
     if (t != limit)

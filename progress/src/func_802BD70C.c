@@ -35,7 +35,7 @@ extern Candidate D_8005EA80[];
 extern s32 D_8006196C;
 extern Model *D_80061A10;
 extern World D_80075518;
-extern Body D_80075568;
+extern Body gCamera;
 extern s32 D_8007BE5C;
 extern Plane *D_8007BE60;
 extern Vec3f D_8007BE68;
@@ -60,10 +60,10 @@ void func_802BD70C(s32 arg0, s32 arg1) {
 
     for (i = 0; i < 15; i++) {
         if (D_800453D8.entries[i].active != NULL) {
-            func_8023A0DC(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], D_80075568.rot);
-            pos[i].x += D_80075568.pos.x;
-            pos[i].y += D_80075568.pos.y;
-            pos[i].z += D_80075568.pos.z;
+            func_8023A0DC(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], gCamera.rot);
+            pos[i].x += gCamera.pos.x;
+            pos[i].y += gCamera.pos.y;
+            pos[i].z += gCamera.pos.z;
             flags[i] = D_800453D8.entries[i].flags;
         } else {
             flags[i] = 0;

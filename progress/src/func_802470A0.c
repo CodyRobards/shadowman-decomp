@@ -6,7 +6,7 @@ typedef struct { u8 pad0[8]; Ent *ent; u8 padC[4]; void *func; s16 id; } Obj;
 typedef struct { Obj *obj; s32 id; s32 unk8; s32 unkC; } Rec;
 typedef struct { u8 pad0[0xC]; f32 x, y, z; u8 pad18[0x14]; } Info;
 typedef struct { u8 pad0[0x2C]; u8 flags[4]; } S8007DB78;
-extern Rec D_8002DBD0[];
+extern Rec gActorSlots[];
 extern const Info D_00203A10[];
 extern u8 D_002473F0[];
 extern void **D_80075510;
@@ -21,12 +21,12 @@ void func_802470A0(s32 arg0, s32 arg1) {
     Ent *ent;
     f32 r;
 
-    D_8002DBD0[arg1].obj = func_8026A828(D_8007558C, D_8007558C - 0xC, arg0, 0, arg1);
-    func_802393D4(D_8002DBD0[arg1].obj, D_80075510);
-    D_8002DBD0[arg1].obj->func = D_002473F0;
-    D_8002DBD0[arg1].obj->id = arg1;
-    D_8002DBD0[arg1].id = arg0;
-    ent = D_8002DBD0[arg1].obj->ent;
+    gActorSlots[arg1].obj = func_8026A828(D_8007558C, D_8007558C - 0xC, arg0, 0, arg1);
+    func_802393D4(gActorSlots[arg1].obj, D_80075510);
+    gActorSlots[arg1].obj->func = D_002473F0;
+    gActorSlots[arg1].obj->id = arg1;
+    gActorSlots[arg1].id = arg0;
+    ent = gActorSlots[arg1].obj->ent;
     ent->model->flags &= ~4;
     if (arg1 == 1) {
         ent->rot.x = 180.0f; ent->rot.y = 0.0f; ent->rot.z = 0.0f; ent->pos.x = D_00203A10[arg0].x; ent->pos.y = -D_00203A10[arg0].y; ent->pos.z = -D_00203A10[arg0].z;

@@ -29,43 +29,43 @@ extern s32 D_80072BD0;
 extern f32 D_80074BC0;
 extern f32 D_800754F0;
 extern u8 D_80075518[];
-extern S75568 D_80075568;
+extern S75568 gCamera;
 void func_802CC720(f32 arg0)
 {
   s32 i;
     f32 len;
   if (D_8002D420 & 4)
   {
-    len = sqrtf(((D_80075568.unkC * D_80075568.unkC) + (D_80075568.unk10 * D_80075568.unk10)) + (D_80075568.unk14 * D_80075568.unk14));
-    D_80075568.unk1C -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218718)))) * D_8002D410;
+    len = sqrtf(((gCamera.unkC * gCamera.unkC) + (gCamera.unk10 * gCamera.unk10)) + (gCamera.unk14 * gCamera.unk14));
+    gCamera.unk1C -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218718)))) * D_8002D410;
     D_80044E94 += ((len * D_80074BC0) * arg0) * D_8002D414;
   }
   if (D_8002D420 & 8)
   {
-    len = sqrtf(((D_80075568.unkC * D_80075568.unkC) + (D_80075568.unk10 * D_80075568.unk10)) + (D_80075568.unk14 * D_80075568.unk14));
-    D_80075568.unk1C += (D_80074BC0 * (arg0 * (*((f32 *) 0x21871C)))) * D_8002D414;
+    len = sqrtf(((gCamera.unkC * gCamera.unkC) + (gCamera.unk10 * gCamera.unk10)) + (gCamera.unk14 * gCamera.unk14));
+    gCamera.unk1C += (D_80074BC0 * (arg0 * (*((f32 *) 0x21871C)))) * D_8002D414;
     D_80044E94 -= ((len * D_80074BC0) * arg0) * D_8002D414;
   }
   if (D_8002D420 & 1)
   {
     V3 in;
     V3 out;
-    D_800754F0 = (D_8005E6E8 - D_80075568.unk28) + (*((f32 *) 0x218720));
+    D_800754F0 = (D_8005E6E8 - gCamera.unk28) + (*((f32 *) 0x218720));
     in.x = (in.y = (in.z = 0.0f));
     func_8023E724(D_80075518, D_80072BD0, &in, &out);
     if (out.y < (D_8005E6E8 - (*((f32 *) 0x218724))))
     {
-      if (D_80075568.unk18 < (*((f32 *) 0x218728)))
+      if (gCamera.unk18 < (*((f32 *) 0x218728)))
       {
-        D_80075568.unk18 += (D_80074BC0 * (arg0 * (*((f32 *) 0x21872C)))) * D_8002D418;
+        gCamera.unk18 += (D_80074BC0 * (arg0 * (*((f32 *) 0x21872C)))) * D_8002D418;
       }
     }
   }
   if (D_8002D420 & 2)
   {
-    if (D_80075568.unk18 > (*((f32 *) 0x218730)))
+    if (gCamera.unk18 > (*((f32 *) 0x218730)))
     {
-      D_80075568.unk18 -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218734)))) * D_8002D41C;
+      gCamera.unk18 -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218734)))) * D_8002D41C;
     }
   }
   for (i = 0; i < D_80052774; i++)

@@ -21,9 +21,9 @@ typedef struct {
     u8 pad6[10];
 } Vtx_8022E6D0;
 
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern u8 D_80058E68[];
-extern Cam_8022E6D0 *D_8005EA2C;
+extern Cam_8022E6D0 *gView;
 
 static inline void transform_8022E6D0(Mtx_8022E6D0 *m, Vec_8022E6D0 *v, Vec_8022E6D0 *out) {
     f32 x = v->x;
@@ -52,9 +52,9 @@ void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
     s16 off[3];
     s32 i;
 
-    if (D_8002C1B0 != 0) {
-        transform_8022E6D0(&D_8005EA2C->mtx, pos, &out);
-        out.y *= D_8005EA2C->scaleY;
+    if (loadedObject != 0) {
+        transform_8022E6D0(&gView->mtx, pos, &out);
+        out.y *= gView->scaleY;
         off[0] = out.x;
         off[2] = out.z;
         off[1] = out.y;
@@ -63,7 +63,7 @@ void func_8022E6D0(Vtx_8022E6D0 *vtx, s32 arg1, s32 arg2, Vec_8022E6D0 *pos) {
             vtx[i].ob[1] += off[1];
             vtx[i].ob[2] += off[2];
         }
-        func_8021E81C(vtx, 0, D_80058E68, 4, 2, D_8002C1B0 + arg1 * 16);
+        func_8021E81C(vtx, 0, D_80058E68, 4, 2, loadedObject + arg1 * 16);
     }
 }
 

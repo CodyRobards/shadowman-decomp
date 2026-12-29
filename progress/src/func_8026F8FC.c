@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80240418(void *, void *, f32, M2C_UNK); /* extern */
+M2C_UNK traceLineOfSight(void *, void *, f32, M2C_UNK); /* extern */
 extern s32 D_8006A588;
 extern u16 D_8007AFB4;
 extern void *D_8007AFF8;
@@ -22,7 +22,7 @@ s32 func_8026F8FC(void) {
         if (D_8007AFB4 != 0) {
             D_8007AFB4 -= 1;
             M2C_FIELD(D_8007AFF8, f32 *, 0x6C) = 0.0f;
-            func_80240418(D_8007AFF8 + 0xE4, D_8007AFF8 + 0xF0, (f32) M2C_FIELD(D_8007AFF8, u8 *, 0x7C), 3);
+            traceLineOfSight(D_8007AFF8 + 0xE4, D_8007AFF8 + 0xF0, (f32) M2C_FIELD(D_8007AFF8, u8 *, 0x7C), 3);
             if (D_8006A588 == 1) {
                 M2C_FIELD(D_8007AFF8, f32 *, 0x6C) = *(f32 *)(f32 *)0x213F08;
             }

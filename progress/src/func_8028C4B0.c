@@ -37,7 +37,7 @@ typedef struct {
     u8 pad6[0x66];
 } Rec212078_8028C4B0;
 
-s32 func_80109318(s32, s32, s32, s32);
+s32 playSound(s32, s32, s32, s32);
 s32 randomNext(void);
 s32 func_8022DEA0(void);
 s32 func_8023B094(G8028C4B0 *);
@@ -86,7 +86,7 @@ void func_8028C4B0(void) {
     if (D_8007AFF8->mC4 < 0.0f) {
         r = randomNext();
         D_8007AFF8->mC4 = r % 127 + 127;
-        func_80109318(0x12, (s32)D_8006A4FC + 0x24, 0, r / 127);
+        playSound(0x12, (s32)D_8006A4FC + 0x24, 0, r / 127);
     }
     if (D_8007AFF8->m9E == -1) {
         func_8028C94C();

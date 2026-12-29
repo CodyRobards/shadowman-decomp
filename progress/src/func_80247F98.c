@@ -1,4 +1,4 @@
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 randomNext();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -44,7 +44,7 @@ void func_80247F98(void *arg0)
   {
     var_s2 = 4;
   }
-  func_80109318(0xDF, temp_s3 + 0x24, 0);
+  playSound(0xDF, temp_s3 + 0x24, 0);
   var_s1 = 0;
   late_zero = 0;
   if (var_s2 > late_zero)

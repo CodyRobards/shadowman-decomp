@@ -20,7 +20,7 @@ extern M2C_UNK D_80036B1C;
 extern M2C_UNK D_80036BB8;
 extern M2C_UNK D_80036BC4;
 extern M2C_UNK D_80036D00;
-extern M2C_UNK D_80075568;
+extern M2C_UNK gCamera;
 
 void func_802A44F4(void) {
     char sp20[0x30];
@@ -28,8 +28,8 @@ void func_802A44F4(void) {
     void *temp_v0;
 
     func_8025DAB8(&D_80036B1C, sp20);
-    func_8029C7DC(&D_80075568, &D_80036B1C, &D_80036B1C, &D_80036BB8, &D_80036B1C, &D_80036BC4, *(f32 *)0x216150);
-    temp_v0 = func_80296BC0(&D_80075568, 0, &D_80036D00);
+    func_8029C7DC(&gCamera, &D_80036B1C, &D_80036B1C, &D_80036BB8, &D_80036B1C, &D_80036BC4, *(f32 *)0x216150);
+    temp_v0 = func_80296BC0(&gCamera, 0, &D_80036D00);
     if (temp_v0 != NULL) {
         func_8022DDD0(1, 0x46, 0xFF, 0xFF, 0xFF);
         temp_fv0 = *(f32 *)0x216154;

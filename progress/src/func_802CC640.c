@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_80075518;
-extern M2C_UNK D_80075568;
+extern M2C_UNK gCamera;
 
 void func_802CC640(void) {
-    func_8023DF7C(&D_80075568, &D_80075518, 0x2C, 0xA, 0x4B, 2);
+    func_8023DF7C(&gCamera, &D_80075518, 0x2C, 0xA, 0x4B, 2);
 }
 

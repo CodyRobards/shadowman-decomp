@@ -8,8 +8,8 @@ s32 func_8026CB44();
 s32 func_80296738();
 void *func_802968C0(s32, f32);
 s32 func_802AFE30();
-extern s32 D_8002C1B0;
-extern s32 D_8005EA2C;
+extern s32 loadedObject;
+extern s32 gView;
 
 typedef struct { s32 x, y, z; } Vec3i;
 typedef struct {
@@ -108,27 +108,27 @@ void func_802AF97C(s8 *arg0) {
         if (st.sp90 == 0) {
             return;
         }
-        func_802397D0(D_8005EA2C + 0x3C);
+        func_802397D0(gView + 0x3C);
         func_8023B094(st.sp10);
         func_802398C8(st.sp44, st.spA0, st.spD0);
-        func_802398C8(D_8005EA2C + 0x3C, st.spD0, D_8005EA2C + 0x3C);
+        func_802398C8(gView + 0x3C, st.spD0, gView + 0x3C);
         func_802383C0(st.sp10);
-        D_8002C1B0 = st.sp90;
+        loadedObject = st.sp90;
         func_802244AC(st.sp10, 1);
-        func_8023981C(D_8005EA2C + 0x3C);
+        func_8023981C(gView + 0x3C);
         st.sp28.m2C = -*(f32 *)(arg0 + 0x88) * *(f32 *)0x216828;
         scale_2 = *(f32 *)0x21682C;
         st.spA0[0] = *(f32 *)(arg0 + 0x20) * scale_2;
         st.spA0[4] = *(f32 *)(arg0 + 0x20) * scale_2;
         st.spA0[8] = *(f32 *)(arg0 + 0x20) * scale_2;
-        func_802397D0(D_8005EA2C + 0x3C);
+        func_802397D0(gView + 0x3C);
         func_8023B094(st.sp10);
         func_802398C8(st.sp44, st.spA0, st.spD0);
-        func_802398C8(D_8005EA2C + 0x3C, st.spD0, D_8005EA2C + 0x3C);
+        func_802398C8(gView + 0x3C, st.spD0, gView + 0x3C);
         func_802383C0(st.sp10);
-        D_8002C1B0 = st.sp90;
+        loadedObject = st.sp90;
         func_802244AC(st.sp10, 1);
-        func_8023981C(D_8005EA2C + 0x3C);
+        func_8023981C(gView + 0x3C);
     }
     list = *(s32 **)(arg0 + 0xC);
     if (list != NULL) {

@@ -30,7 +30,7 @@ u32 func_801043F8(s32, s32, s32);
 O_80283660 *func_8010B5CC(u16, u16);
 void func_8026F6BC(s32);
 void func_80270090(s32);
-void func_80234B70();
+void normalizeVec();
 void func_8027006C(void);
 
 void func_80283660(s32 arg0) {
@@ -76,8 +76,8 @@ void func_80283660(s32 arg0) {
     o->unk4B = 0x1E;
     o->unk134 = 0;
     o->unk4C = 0xC;
-    func_80234B70(D_80033758);
-    func_80234B70(D_80033790);
+    normalizeVec(D_80033758);
+    normalizeVec(D_80033790);
     o->unk124 = D_28334C;
     func_8027006C();
 }

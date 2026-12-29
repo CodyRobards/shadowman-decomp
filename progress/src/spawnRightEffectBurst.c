@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80264D30(M2C_UNK);                     /* extern */
+M2C_UNK spawnEffectBurst(M2C_UNK);                     /* extern */
 
-void func_80264D14(void) {
-    func_80264D30(1);
+void spawnRightEffectBurst(void) {
+    spawnEffectBurst(1);
 }
 

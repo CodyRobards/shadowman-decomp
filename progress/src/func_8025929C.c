@@ -27,7 +27,7 @@ void func_8025929C(void *arg0) {
         temp_fs0 = *(f32 *)0x203894;
         *(f32 *)((s8 *)temp_s0 + 16) = temp_fv0;
         if (temp_fs0 < temp_fv0) {
-            func_80109318(0x1D2, (s8 *)temp_s1 + 0x24, 0);
+            playSound(0x1D2, (s8 *)temp_s1 + 0x24, 0);
             *(f32 *)((s8 *)temp_s0 + 16) = temp_fs0;
             *(s32 *)temp_s0 = 2;
         }
@@ -37,7 +37,7 @@ void func_8025929C(void *arg0) {
         temp_fv0_2 = *(f32 *)((s8 *)temp_s0 + 16) - (D_80074BC0 * *(f32 *)0x203898);
         *(f32 *)((s8 *)temp_s0 + 16) = temp_fv0_2;
         if (temp_fv0_2 < 0.0f) {
-            func_80109318(0x1D2, (s8 *)temp_s1 + 0x24, 0);
+            playSound(0x1D2, (s8 *)temp_s1 + 0x24, 0);
             *(f32 *)((s8 *)temp_s0 + 16) = 0.0f;
             *(s32 *)temp_s0 = 1;
         }

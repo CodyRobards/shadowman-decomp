@@ -1,6 +1,6 @@
 static __inline__ u16 __repair_inline(u16 a) { return a; }
 extern s32 randomNext(u16);
-extern void func_80109318(s16, s32, s32);
+extern void playSound(s16, s32, s32);
 extern u16 D_80052776;
 extern s32 D_80074BF4;
 
@@ -17,7 +17,7 @@ void func_8010954C(void *arg0) {
             *(s16 *)(temp_s0 + 4) = 0;
             temp_ret = randomNext(temp_a0);
             if ((s32) temp_s0[0xE] >= (temp_ret % 255)) {
-                func_80109318(*(s16 *)(temp_s0 + 0xC), *(s32 *)((u8 *)arg0 + 8), 0);
+                playSound(*(s16 *)(temp_s0 + 0xC), *(s32 *)((u8 *)arg0 + 8), 0);
             }
         } else {
             temp_v0 = temp_a0 + D_80052776;

@@ -15,8 +15,8 @@ typedef struct { u8 pad[0x14]; f32 dt; } Time8029798C;
 typedef struct { u8 r, g, b; } Rgb8029798C;
 extern Time8029798C D_8007DB78;
 extern Rgb8029798C D_80036B28;
-extern s32 D_8002C1B0;
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+extern s32 loadedObject;
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 func_80296738(s32);
 void func_80297748(void *, f32);
 void func_80297AF4(void *);
@@ -41,10 +41,10 @@ void func_8029798C(Obj8029798C *obj) {
         obj->unk54 = zero;
         func_80297AF4(obj);
     }
-    D_8002C1B0 = func_80296738(0x1B);
-    if (D_8002C1B0 != 0) {
+    loadedObject = func_80296738(0x1B);
+    if (loadedObject != 0) {
         s = *(f32 *)0x215930;
-        func_8021E990(obj->x, obj->y, obj->z, s, s, obj->size, D_80036B28.r, D_80036B28.g, D_80036B28.b, 0xFF, D_8002C1B0);
+        spawnSprite(obj->x, obj->y, obj->z, s, s, obj->size, D_80036B28.r, D_80036B28.g, D_80036B28.b, 0xFF, loadedObject);
     }
 }
 

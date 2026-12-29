@@ -16,7 +16,7 @@ typedef struct {
 } State5628;
 extern State5628 D_8006A510;
 extern s32 D_8002D420;
-extern Obj5628 D_80075568;
+extern Obj5628 gCamera;
 extern u8 D_80075518[];
 s32 func_802C4308(void);
 void func_802C5290(void);
@@ -33,7 +33,7 @@ static inline void rotate(Vec5628 *out, Vec5628 *in, f32 m[3][3]) {
 
 void func_802C5628(void) {
     if (func_802C4308() != 0 && !(D_8002D420 & 4)) {
-        func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+        func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
         return;
     }
     {
@@ -46,34 +46,34 @@ void func_802C5628(void) {
         v.x = -64.0f;
         v.y = 0.0f;
         v.z = 0.0f;
-        rotate(&start, &v, D_80075568.matrix);
-        start.x += D_80075568.pos.x;
-        start.y += D_80075568.pos.y;
-        start.z += D_80075568.pos.z;
+        rotate(&start, &v, gCamera.matrix);
+        start.x += gCamera.pos.x;
+        start.y += gCamera.pos.y;
+        start.z += gCamera.pos.z;
         v.x = -64.0f;
         v.y = 0.0f;
         v.z = 80.0f;
-        rotate(&end, &v, D_80075568.matrix);
-        end.x += D_80075568.pos.x;
-        end.y += D_80075568.pos.y;
-        end.z += D_80075568.pos.z;
+        rotate(&end, &v, gCamera.matrix);
+        end.x += gCamera.pos.x;
+        end.y += gCamera.pos.y;
+        end.z += gCamera.pos.z;
         func_802BAAF8(&start, &end, 1.0f);
         if (D_8006A510.target == 0 || D_8006A510.unk78 == 0 || !(D_8006A510.target->flags & 8)) {
-    func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+    func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
             return;
         }
         {
             f32 angle = func_802C880C(D_8006A510.target);
-            f32 diff = fabsf(angle - D_80075568.angle);
+            f32 diff = fabsf(angle - gCamera.angle);
 
             if (diff > 360.0f) {
                 diff -= 360.0f;
             }
             if (diff < 10.0f || diff > 350.0f) {
-                D_80075568.angle = angle;
+                gCamera.angle = angle;
                 return;
             }
         }
     }
-    func_8023DF7C(&D_80075568, D_80075518, 0x35, 0xA, 0x1E, 2);
+    func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
 }

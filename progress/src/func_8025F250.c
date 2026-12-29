@@ -9,7 +9,7 @@ extern s32 D_25FB40;
 extern s8 D_8002C1BC;
 extern s32 D_8002D424;
 typedef struct { s32 a; s32 b; } Pair;
-extern u8 D_8002DBD0[];
+extern u8 gActorSlots[];
 extern s32 D_80030C74;
 extern s32 D_80031114;
 extern Pair D_80044E84;
@@ -19,10 +19,10 @@ extern u8 D_80074C37;
 extern u8 D_80074C38;
 extern u8 D_80074C39;
 extern s32 *D_80074C44;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern s32 D_80075518;
-extern s32 D_80075568;
+extern s32 gCamera;
 extern s8 D_80075F22;
 extern u8 D_8007DB78[];
 typedef struct { u8 pad[2]; u8 flag; u8 rest[25]; } Ent;
@@ -48,7 +48,7 @@ void func_8025F250(void)
       if (D_800309F0[D_80074C39].flag != 0) {
         D_80031114 = D_80074C39;
         {
-          u8 *p = D_8002DBD0;
+          u8 *p = gActorSlots;
           D_80044E84.a = *(s32 *)(p + 4);
           D_80044E84.b = *(s32 *)(p + 0x14);
         }
@@ -61,9 +61,9 @@ void func_8025F250(void)
         D_8007DB78[0x23] = 1;
         D_80075F22 = 0;
         func_8026B618(1, 1);
-        func_8023DF7C(&D_80075568, &D_80075518, 0x87, 0xA, 0x28, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0x87, 0xA, 0x28, 2);
         D_80030C74 = 4;
-        D_800752D0 = 0;
+        gAltViewActive = 0;
         D_800753E4 = 0;
         D_80030C74 = 1;
         D_8007DB78[0x20] = 1;

@@ -5,7 +5,7 @@ extern s32 D_8002D2B4;
 extern s32 D_8005E9F0;
 extern s32 D_8005EA14;
 
-s32 func_80232B4C(s32 arg0) {
+s32 isActorVisible(s32 arg0) {
     s32 temp_v0;
     s32 v;
 

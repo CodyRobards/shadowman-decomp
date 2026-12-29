@@ -1,6 +1,6 @@
 extern u32 randomNext(void);
 extern void func_80270090(u8);
-extern void func_80109318(s32, s32, s32);
+extern void playSound(s32, s32, s32);
 extern void func_80271F88(s32);
 extern u8 func_80272100(u8);
 extern void func_802753F0(void);
@@ -64,7 +64,7 @@ s32 func_80275274(s32 arg0, s32 arg1, s32 arg2) {
                     if (sound->unk2 == -1) {
                         goto fail;
                     }
-                    func_80109318(sound->unk2, D_8006A4FC + 0x24, 0);
+                    playSound(sound->unk2, D_8006A4FC + 0x24, 0);
                 }
             }
         }

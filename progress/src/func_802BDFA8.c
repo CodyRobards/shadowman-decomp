@@ -3,7 +3,7 @@ volatile long func_80231D44(f32, f32, f32, s32);
 s32 func_802D0B28();
 extern void *D_8005E9F0;
 extern s32 D_8005EA14;
-extern unsigned char D_80075568[];
+extern unsigned char gCamera[];
 void func_802BDFA8(f32 arg0, f32 arg1, f32 arg2)
 {
   char *var_s1;
@@ -23,7 +23,7 @@ void func_802BDFA8(f32 arg0, f32 arg1, f32 arg2)
         if ((*((s32 *) (((char *) D_8005E9F0) + 0))) != temp_a1)
         {
           func_802D0B28(D_8005EA14, temp_a1, 1);
-          D_80075568[0x71] = *((u8 *) (var_s1 + 3));
+          gCamera[0x71] = *((u8 *) (var_s1 + 3));
         }
       }
       var_s1 += 0x1C;

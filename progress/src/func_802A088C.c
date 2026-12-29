@@ -1,5 +1,5 @@
 extern float D_8007DB8C;
-s32 func_80109318();
+s32 playSound();
 s32 randomNext();
 f32 randomScaled(f32);
 s32 func_80232BD8(s32, f32, s32);
@@ -31,7 +31,7 @@ void func_802A088C(void *arg0)
   {
     if ((*((f32 *) (((s8 *) arg0) + 0x54))) <= (*((f32 *) 0x215ECC)))
     {
-      func_80109318(0x190, arg0, 0);
+      playSound(0x190, arg0, 0);
       *((s8 *) (((s8 *) arg0) + 0x73)) = 1;
       *((f32 *) (((s8 *) arg0) + 0x54)) = (f32) (*((f32 *) (((s8 *) arg0) + 0xC)));
     }

@@ -7,8 +7,8 @@ extern V3_4E D_20308C;
 extern u8 D_24E640[];
 extern s32 D_8002D424;
 extern f32 D_80045440;
-extern s32 D_800752D0;
-extern Cam_4E D_80075568;
+extern s32 gAltViewActive;
+extern Cam_4E gCamera;
 extern s32 D_8007BE00;
 extern u8 D_8007DB9B;
 
@@ -23,15 +23,15 @@ static __inline__ void rotate_4E(V3_4E *out, V3_4E *in, f32 (*m)[3]) {
 
 void func_8024E434(A_4E *arg0) {
     if (D_8002D424 & 0x400) {
-        if (D_8007DB9B == 0 && D_800752D0 == 0) {
+        if (D_8007DB9B == 0 && gAltViewActive == 0) {
             V3_4E v = D_20308C;
             V3_4E r;
 
             if (D_80045440 == *(f32 *)0x203098) {
                 P_4E *p = arg0->p;
-                f32 dx = p->world.x - D_80075568.pos.x;
-                f32 dy = p->world.y - D_80075568.pos.y;
-                f32 dz = p->world.z - D_80075568.pos.z;
+                f32 dx = p->world.x - gCamera.pos.x;
+                f32 dy = p->world.y - gCamera.pos.y;
+                f32 dz = p->world.z - gCamera.pos.z;
                 f32 d = dx * dx + dy * dy + dz * dz;
 
                 if (d < *(f32 *)0x20309C) {
@@ -39,9 +39,9 @@ void func_8024E434(A_4E *arg0) {
                     v.x = p->pos.x + r.x;
                     v.y = p->pos.y + r.y;
                     v.z = p->pos.z + r.z;
-                    v.x = p->pos.x + r.x - D_80075568.pos.x;
-                    v.y = p->pos.y + r.y - D_80075568.pos.y;
-                    v.z = p->pos.z + r.z - D_80075568.pos.z;
+                    v.x = p->pos.x + r.x - gCamera.pos.x;
+                    v.y = p->pos.y + r.y - gCamera.pos.y;
+                    v.z = p->pos.z + r.z - gCamera.pos.z;
                     if (v.x * v.x + v.y * v.y + v.z * v.z <= *(f32 *)0x2030A0) {
                         func_8024E364(arg0, d);
                     }

@@ -37,14 +37,14 @@ typedef struct {
 } FlareEntry;
 
 extern s32 D_80052770[];
-extern FlareCamera *D_8005EA2C;
-extern s32 D_8002C1B0;
+extern FlareCamera *gView;
+extern s32 loadedObject;
 extern u32 D_8007BB20;
 extern FlareEntry *D_8007BAFC;
 
 s32 func_80232BD8(FlareVec3 *, f32, s32);
 s32 func_80296738(s32);
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 
 static inline void transform(f32 *out, f32 *in, f32 *m) {
     f32 x = in[0], y = in[1], z = in[2];
@@ -55,8 +55,8 @@ static inline void transform(f32 *out, f32 *in, f32 *m) {
 static inline void project(f32 *out, f32 *in) {
     f32 s;
     if (in[2] <= 0.0f) s = 1.0f; else s = 1.0f / in[2];
-out[0] = in[0] * D_8005EA2C->scaleX * s + D_8005EA2C->centerX;
-out[1] = in[1] * D_8005EA2C->scaleY * s + D_8005EA2C->centerY;
+out[0] = in[0] * gView->scaleX * s + gView->centerX;
+out[1] = in[1] * gView->scaleY * s + gView->centerY;
 out[2] = s;
 }
 static inline void copy(f32 *out, f32 *in) { out[0] = in[0]; out[1] = in[1]; out[2] = in[2]; }
@@ -83,7 +83,7 @@ void func_8029F6F8(FlareSource *source) {
     u32 alpha;
 
     pos = source->pos;
-    cameraPos = D_8005EA2C->pos;
+    cameraPos = gView->pos;
     source->timer -= 1.0f;
     if (D_8007BB20 < 50) {
         if (source->timer <= 0.0f) {
@@ -91,7 +91,7 @@ void func_8029F6F8(FlareSource *source) {
             source->visible = func_80232BD8(&pos, 170.0f, 7) != 0;
         }
         if (source->brightness != 0.0f || source->visible != 0) {
-            transform(&viewPos.x, &source->pos.x, D_8005EA2C->view);
+            transform(&viewPos.x, &source->pos.x, gView->view);
             project(&screen.x, &viewPos.x);
             add(&viewPos.x, &screen.x, source);
         }
@@ -111,11 +111,11 @@ void func_8029F6F8(FlareSource *source) {
         }
     }
     if (source->visible != 0 || source->brightness != 0.0f) {
-        D_8002C1B0 = func_80296738(7);
-        if (D_8002C1B0 != 0) {
-            pos.x -= D_8005EA2C->pos.x;
-            pos.y -= D_8005EA2C->pos.y;
-            pos.z -= D_8005EA2C->pos.z;
+        loadedObject = func_80296738(7);
+        if (loadedObject != 0) {
+            pos.x -= gView->pos.x;
+            pos.y -= gView->pos.y;
+            pos.z -= gView->pos.z;
             dist = pos.x * pos.x + pos.y * pos.y + pos.z * pos.z;
             if (!(dist < 40000.0f)) {
                 if (dist > 640000.0f) {
@@ -124,10 +124,10 @@ void func_8029F6F8(FlareSource *source) {
                 dist -= 40000.0f;
                 dist *= 1.6666667e-06f;
                 alpha = dist * 255.0f;
-                func_8021E990(source->pos.x, source->pos.y, source->pos.z, 1.0f, 1.0f,
+                spawnSprite(source->pos.x, source->pos.y, source->pos.z, 1.0f, 1.0f,
                               source->size * source->brightness * 0.25f,
                               source->red, source->green, source->blue,
-                              alpha & 0xFF, D_8002C1B0);
+                              alpha & 0xFF, loadedObject);
             }
         }
     }

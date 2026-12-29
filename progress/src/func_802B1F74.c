@@ -65,10 +65,10 @@ s32 func_80296738(s32);
 s32 func_802968C0(s32, f32);
 void func_802A5D00(void *, void *);
 f32 func_802A65D0(void *, f32, f32);
-extern Tex802B *D_8002C1B0;
+extern Tex802B *loadedObject;
 extern s32 D_8002C804;
 extern Tex802B D_80036B9C;
-extern Vec3f_802B *D_8005EA2C;
+extern Vec3f_802B *gView;
 
 void func_802B1F74(Obj802B *arg0)
 {
@@ -108,7 +108,7 @@ void func_802B1F74(Obj802B *arg0)
     }
     trail = arg0->trail;
     if (trail != NULL && trail->count >= 2) {
-        D_8002C1B0 = &D_80036B9C;
+        loadedObject = &D_80036B9C;
         verts = func_8021E37C((trail->count - 1) * 4);
         if (verts != NULL) {
             idx = trail->start;
@@ -121,12 +121,12 @@ void func_802B1F74(Obj802B *arg0)
             bot[1] -= k;
             nv = 0;
             for (i = 0; i < trail->count - 1;) {
-                verts[nv + 0].ob[0] = top[0] - D_8005EA2C->x;
-                verts[nv + 0].ob[1] = top[1] - D_8005EA2C->y;
-                verts[nv + 0].ob[2] = top[2] - D_8005EA2C->z;
-                verts[nv + 1].ob[0] = bot[0] - D_8005EA2C->x;
-                verts[nv + 1].ob[1] = bot[1] - D_8005EA2C->y;
-                verts[nv + 1].ob[2] = bot[2] - D_8005EA2C->z;
+                verts[nv + 0].ob[0] = top[0] - gView->x;
+                verts[nv + 0].ob[1] = top[1] - gView->y;
+                verts[nv + 0].ob[2] = top[2] - gView->z;
+                verts[nv + 1].ob[0] = bot[0] - gView->x;
+                verts[nv + 1].ob[1] = bot[1] - gView->y;
+                verts[nv + 1].ob[2] = bot[2] - gView->z;
                 idx++;
                 if (idx == 12) {
                     idx = 0;
@@ -136,12 +136,12 @@ void func_802B1F74(Obj802B *arg0)
                 top[2] = bot[2] = trail->pts[idx].z - arg0->pos.f.z;
                 top[1] += k;
                 bot[1] -= k;
-                verts[nv + 2].ob[0] = bot[0] - D_8005EA2C->x;
-                verts[nv + 2].ob[1] = bot[1] - D_8005EA2C->y;
-                verts[nv + 2].ob[2] = bot[2] - D_8005EA2C->z;
-                verts[nv + 3].ob[0] = top[0] - D_8005EA2C->x;
-                verts[nv + 3].ob[1] = top[1] - D_8005EA2C->y;
-                verts[nv + 3].ob[2] = top[2] - D_8005EA2C->z;
+                verts[nv + 2].ob[0] = bot[0] - gView->x;
+                verts[nv + 2].ob[1] = bot[1] - gView->y;
+                verts[nv + 2].ob[2] = bot[2] - gView->z;
+                verts[nv + 3].ob[0] = top[0] - gView->x;
+                verts[nv + 3].ob[1] = top[1] - gView->y;
+                verts[nv + 3].ob[2] = top[2] - gView->z;
                 i++;
                 nv += 4;
             }
@@ -190,7 +190,7 @@ void func_802B1F74(Obj802B *arg0)
                 if (i == 0) {
                     verts[0].flag = 0;
                     verts[0].tc[0] = 0;
-                    verts[0].tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    verts[0].tc[1] = (s32)(f * loadedObject->m35) << 6;
                     verts[0].cn[0] = 0;
                     verts[0].cn[1] = 0;
                     verts[0].cn[2] = 0;
@@ -198,8 +198,8 @@ void func_802B1F74(Obj802B *arg0)
                     {
                     Vtx802B *second = verts + 1;
                     second->flag = 0;
-                    second->tc[0] = D_8002C1B0->m34 << 6;
-                    second->tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    second->tc[0] = loadedObject->m34 << 6;
+                    second->tc[1] = (s32)(f * loadedObject->m35) << 6;
                     second->cn[0] = 0;
                     second->cn[1] = 0;
                     second->cn[2] = 0;
@@ -208,14 +208,14 @@ void func_802B1F74(Obj802B *arg0)
                 } else {
                     verts[i].flag = 0;
                     verts[i].tc[0] = 0;
-                    verts[i].tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    verts[i].tc[1] = (s32)(f * loadedObject->m35) << 6;
                     verts[i].cn[0] = 0;
                     verts[i].cn[1] = r;
                     verts[i].cn[2] = g;
                     verts[i].cn[3] = b;
                     verts[i + 1].flag = 0;
-                    verts[i + 1].tc[0] = D_8002C1B0->m34 << 6;
-                    verts[i + 1].tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    verts[i + 1].tc[0] = loadedObject->m34 << 6;
+                    verts[i + 1].tc[1] = (s32)(f * loadedObject->m35) << 6;
                     verts[i + 1].cn[0] = 0;
                     verts[i + 1].cn[1] = r;
                     verts[i + 1].cn[2] = g;
@@ -223,30 +223,30 @@ void func_802B1F74(Obj802B *arg0)
                 }
                 if (i == trail->count - 2) {
                     verts[i + 2].flag = 0;
-                    verts[i + 2].tc[0] = D_8002C1B0->m34 << 6;
-                    verts[i + 2].tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    verts[i + 2].tc[0] = loadedObject->m34 << 6;
+                    verts[i + 2].tc[1] = (s32)(f * loadedObject->m35) << 6;
                     verts[i + 2].cn[0] = 0;
                     verts[i + 2].cn[1] = 0;
                     verts[i + 2].cn[2] = 0;
                     verts[i + 2].cn[3] = b;
                     verts[i + 3].flag = 0;
                     verts[i + 3].tc[0] = 0;
-                    verts[i + 3].tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    verts[i + 3].tc[1] = (s32)(f * loadedObject->m35) << 6;
                     verts[i + 3].cn[0] = 0;
                     verts[i + 3].cn[1] = 0;
                     verts[i + 3].cn[2] = 0;
                     verts[i + 3].cn[3] = b;
                 } else {
                     verts[i + 2].flag = 0;
-                    verts[i + 2].tc[0] = D_8002C1B0->m34 << 6;
-                    verts[i + 2].tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    verts[i + 2].tc[0] = loadedObject->m34 << 6;
+                    verts[i + 2].tc[1] = (s32)(f * loadedObject->m35) << 6;
                     verts[i + 2].cn[0] = 0;
                     verts[i + 2].cn[1] = r;
                     verts[i + 2].cn[2] = g;
                     verts[i + 2].cn[3] = b;
                     verts[i + 3].flag = 0;
                     verts[i + 3].tc[0] = 0;
-                    verts[i + 3].tc[1] = (s32)(f * D_8002C1B0->m35) << 6;
+                    verts[i + 3].tc[1] = (s32)(f * loadedObject->m35) << 6;
                     verts[i + 3].cn[0] = 0;
                     verts[i + 3].cn[1] = r;
                     verts[i + 3].cn[2] = g;
@@ -257,7 +257,7 @@ void func_802B1F74(Obj802B *arg0)
                 f += step;
             }
             }
-            func_80222D10(verts, nv, 4, D_8002C1B0, &arg0->pos);
+            func_80222D10(verts, nv, 4, loadedObject, &arg0->pos);
         }
     }
 }

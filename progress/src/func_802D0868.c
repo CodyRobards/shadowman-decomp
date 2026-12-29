@@ -34,7 +34,7 @@ extern s32 D_8002D2B4;
 extern s32 D_8005E9D4;
 extern volatile s32 D_800458D0;
 extern volatile s32 D_800458D4;
-extern G D_80075568;
+extern G gCamera;
 extern E *D_8007BEF0;
 s32 func_802D0868(void)
 {
@@ -61,7 +61,7 @@ s32 func_802D0868(void)
     }
   }
 
-  if (D_80075568.unk71 != (-1))
+  if (gCamera.unk71 != (-1))
   {
     s32 i_arm;
     {
@@ -70,7 +70,7 @@ s32 func_802D0868(void)
           {
             for (i_arm = 0; i_arm <= D_8005E9D4; i_arm++)
             {
-              if (((D_8007BEF0[i_arm].a != 0) && ((-1) != D_8007BEF0[i_arm].unk1C)) && (D_80075568.unk71 != i_arm))
+              if (((D_8007BEF0[i_arm].a != 0) && ((-1) != D_8007BEF0[i_arm].unk1C)) && (gCamera.unk71 != i_arm))
               {
                 s32 v = D_8007BEF0[i_arm].unk1C;
                 (*(A *volatile *)&D_8007BEF0[i_arm].a)->unk18 = 0;

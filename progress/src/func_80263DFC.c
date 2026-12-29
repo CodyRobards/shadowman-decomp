@@ -21,10 +21,10 @@ extern s32 D_80030C74;
 extern s8 D_80059098;
 extern s8 D_80059099;
 extern f32 D_800751A4;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern AnimObj D_80075518;
-extern PlayerObj D_80075568;
+extern PlayerObj gCamera;
 extern u8 D_8007DB85[];
 #define D_20DDCC (*(f32 *)0x20DDCC)
 #define D_20DDD0 (*(f32 *)0x20DDD0)
@@ -69,7 +69,7 @@ void func_80263DFC(CamState *cam) {
     }
     func_8023E724(&D_80075518, 5, &dir, &out);
     out.y -= D_20DDD4;
-    func_80239A3C(D_80075568.unk1C);
+    func_80239A3C(gCamera.unk1C);
     dir.y = 0.0f;
     dir.z = D_20DDD8;
     dir.x = 0.0f;
@@ -77,8 +77,8 @@ void func_80263DFC(CamState *cam) {
     r.x = d->y * D_8002D390[0][1] + d->z * D_8002D390[0][2];
     r.y = d->y * D_8002D390[1][1] + d->z * D_8002D390[1][2];
     r.z = d->y * D_8002D390[2][1] + d->z * D_8002D390[2][2];
-    cam->at = D_80075568.pos;
-    cam->at.y += out.y - D_80075568.unk04;
+    cam->at = gCamera.pos;
+    cam->at.y += out.y - gCamera.unk04;
     cam->at.x += r.x;
     cam->at.y += r.y;
     cam->at.z += r.z;
@@ -108,12 +108,12 @@ void func_80263DFC(CamState *cam) {
     }
     if (D_8002D424 & 0x8000) {
         if (!(D_80075518.entries[D_80075518.cur].flags & 4)) {
-            D_80075568.unk1C = D_800751A4;
+            gCamera.unk1C = D_800751A4;
         } else {
-            D_80075568.unk1C = -cam->unk1C;
+            gCamera.unk1C = -cam->unk1C;
         }
         D_80030C74 = 3;
-        D_800752D0 = 0;
+        gAltViewActive = 0;
         D_800753E4 = 0;
     }
 }

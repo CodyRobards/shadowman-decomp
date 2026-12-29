@@ -27,7 +27,7 @@ extern s32 D_80052770[];
 extern CtlState D_80058F08;
 extern s32 D_800590B0;
 extern f32 D_8005EA20[3];
-extern S_D_80075568_Layout D_80075568;
+extern S_D_80075568_Layout gCamera;
 extern f64 fabs(f64);
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
@@ -66,10 +66,10 @@ void func_802341E4(void *a0)
         D_8005EA20[0] = sp20[0];
         D_8005EA20[1] = sp20[1];
         D_8005EA20[2] = sp20[2];
-        arg0->pos[0] = D_80075568.pos.x + sp20[0];
-        arg0->pos[1] = D_80075568.pos.y + sp20[1];
-        arg0->pos[2] = D_80075568.pos.z + sp20[2];
-        func_80236A18(arg0->pos, &D_80075568.pos.x, sp20);
+        arg0->pos[0] = gCamera.pos.x + sp20[0];
+        arg0->pos[1] = gCamera.pos.y + sp20[1];
+        arg0->pos[2] = gCamera.pos.z + sp20[2];
+        func_80236A18(arg0->pos, &gCamera.pos.x, sp20);
         ad = sp20[0];
         k = *(f32 *)0x202304;
         sp20[0] = k - ad;

@@ -1,5 +1,5 @@
 s32 func_80107D8C(s32, s32, s32, s32);
-s32 func_80109318(s32, s32 *, s32);
+s32 playSound(s32, s32 *, s32);
 s32 func_80109918(void *, s32, s32);
 s32 func_80266BA4(s32, s32, s32 *);
 s32 func_8026E26C(s32);
@@ -24,7 +24,7 @@ void func_8024BC48(void *arg0) {
         __base_D_8002DC5C = &D_8002DC5C;
         if ((*__base_D_8002DC5C) == 0) {
             func_80107D8C(0x1E, 0x1D, 1, 0x7F);
-            func_80109318(0xF5, &D_8007558C, 0);
+            playSound(0xF5, &D_8007558C, 0);
             func_80109918(temp_s0 + 0x24, 0x7F, 0x17C);
             (*__base_D_8002DC5C) = 1;
             func_80266BA4(((struct { u8 pad[0x10]; struct { s32 unk0; } *unk10; } *)D_80030C58)->unk10->unk0, 2, &D_24BC14);

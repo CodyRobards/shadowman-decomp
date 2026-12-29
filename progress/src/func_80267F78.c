@@ -8,14 +8,14 @@ extern s32 D_80030E54;
 extern S44EB0 D_80044EB0[];
 extern f32 D_80045440;
 extern s32 D_800458F0;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern u8 *D_80075510;
 extern S75518 D_80075518;
 extern s16 D_8007551C;
 extern u16 D_80075534;
 extern S75558 *D_80075558;
-extern S75568 D_80075568;
+extern S75568 gCamera;
 extern u8 D_8007558C[];
 extern s32 D_800755F8;
 extern u8 D_8007DB7F;
@@ -27,16 +27,16 @@ void func_80268390(u32);
 int func_80268AF8(int);
 s32 func_80108B30(void);
 u32 randomNext(void);
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 
 void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
     f32 unused0[4];
     V3f pos;
     f32 unused1[4];
-    S75568 *obj = &D_80075568;
+    S75568 *obj = &gCamera;
 
     pos = obj->unk24;
-    if ((D_800752D0 != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && D_8007DB98 == 0))
+    if ((gAltViewActive != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && D_8007551C != 0x76 && !(D_80045440 > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && D_8007DB98 == 0))
         && (arg2 != 3 || !(D_80030E54 & 4)) && !(D_80075534 & 4)) {
         if (D_8007DB7F == 0) {
             func_80268390((u32)({ u32 a; if (!(*(f32 *)0x20DF64 <= argF)) a = (s32)argF; else { a = (s32)(argF - *(f32 *)0x20DF64); a |= 0x80000000; } a; }));
@@ -48,42 +48,42 @@ void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
         if (D_800755F8 != 0) {
             if (D_80075518.unkA != 0 || D_80075518.unk2E < 0x19) {
                 if (D_80075518.unk22 == 0x2D) {
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x2D, 0, 0x14, 2);
+                    func_8023DF7C(&gCamera, &D_80075518, 0x2D, 0, 0x14, 2);
                 } else if (D_80075518.unk22 == 0x2E) {
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x2E, 0, 0x14, 2);
+                    func_8023DF7C(&gCamera, &D_80075518, 0x2E, 0, 0x14, 2);
                 } else if (D_80075518.unk22 == 0x2F) {
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x2F, 0, 0x14, 2);
+                    func_8023DF7C(&gCamera, &D_80075518, 0x2F, 0, 0x14, 2);
                 } else {
                     func_80267A40();
                 }
             } else {
                 func_80267A40();
             }
-            func_80109318(0xC6, D_8007558C, 0);
+            playSound(0xC6, D_8007558C, 0);
         } else {
             switch (D_8007551C) {
             case 0x1A: case 0x1B: case 0x1C: case 0x1D: case 0x3E: case 0x3F: case 0xA4: case 0xA5:
-                func_8023DF7C(&D_80075568, &D_80075518, 0xB4, 0, 0x14, 2);
+                func_8023DF7C(&gCamera, &D_80075518, 0xB4, 0, 0x14, 2);
                 break;
             case 0x34: case 0x35: case 0x36: case 0x9F: case 0xA0: case 0xA1:
-                func_8023DF7C(&D_80075568, &D_80075518, 0xB3, 0, 0x14, 2);
+                func_8023DF7C(&gCamera, &D_80075518, 0xB3, 0, 0x14, 2);
                 break;
             case 0x41: case 0x42: case 0x43: case 0x44: case 0x45: case 0x46: case 0x4B: case 0x4C:
-                func_8023DF7C(&D_80075568, &D_80075518, 0xB7, 0, 0x14, 2);
+                func_8023DF7C(&gCamera, &D_80075518, 0xB7, 0, 0x14, 2);
                 break;
             case 0x6F: case 0x70: case 0x71: case 0x72:
                 break;
             default:
                 switch ((s32)randomNext() % 3) {
                 case 0:
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x6A, 0, 0, 2);
+                    func_8023DF7C(&gCamera, &D_80075518, 0x6A, 0, 0, 2);
                     break;
                 case 1:
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x68, 0, 0, 2);
+                    func_8023DF7C(&gCamera, &D_80075518, 0x68, 0, 0, 2);
                     break;
                 case 2:
                 default:
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x69, 0, 0, 2);
+                    func_8023DF7C(&gCamera, &D_80075518, 0x69, 0, 0, 2);
                     break;
                 }
                 break;
@@ -102,12 +102,12 @@ void func_80267F78(f32 argF, void *arg1, s32 arg2, s32 arg3) {
                 if (arg2 != 3) {
                     s32 half = func_80268AF8(1) * 2;
                     if (func_80268AF8(0) < half) {
-                        func_80109318(0xC6, D_8007558C, 0);
+                        playSound(0xC6, D_8007558C, 0);
                     } else {
-                        func_80109318(0xCA, D_8007558C, 0);
+                        playSound(0xCA, D_8007558C, 0);
                     }
                 } else {
-                    func_80109318(0xBF, D_8007558C, 0);
+                    playSound(0xBF, D_8007558C, 0);
                 }
             }
         }

@@ -1,7 +1,7 @@
 f32 func_801132A0(f32);
 f32 func_80113BE0(f32);
 typedef struct { u8 pad0[0xDC]; f32 mDC; u8 padE0[0x18]; f32 mF8; } S9D9C;
-extern S9D9C *D_8005EA2C;
+extern S9D9C *gView;
 void func_80239D9C(f32 *arg0, f32 *arg1) {
     f32 x0 = arg0[0];
     f32 k = *(f32 *)0x2024A8;
@@ -33,11 +33,11 @@ void func_80239D9C(f32 *arg0, f32 *arg1) {
     arg1[3] = r12;
     arg1[5] = r14;
     arg1[0] = r0;
-    arg1[6] /= D_8005EA2C->mF8;
-    arg1[7] /= D_8005EA2C->mF8;
-    arg1[8] /= D_8005EA2C->mF8;
-    arg1[3] *= D_8005EA2C->mDC;
-    arg1[4] *= D_8005EA2C->mDC;
-    arg1[5] *= D_8005EA2C->mDC;
+    arg1[6] /= gView->mF8;
+    arg1[7] /= gView->mF8;
+    arg1[8] /= gView->mF8;
+    arg1[3] *= gView->mDC;
+    arg1[4] *= gView->mDC;
+    arg1[5] *= gView->mDC;
 }
 

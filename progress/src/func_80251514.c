@@ -14,7 +14,7 @@ typedef struct
 } Words3;
 extern s32 D_8002D4A4;
 extern f32 D_80074BC0;
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 s32 func_80109918(void *, s32, s32);
 void func_80109A1C(s32);
 void func_80107D8C(s32, s32, s32, s32);
@@ -56,7 +56,7 @@ void func_80251514(void *arg0)
       r->f0 = 3;
       func_80109A1C(r->f10);
       r->f10 = 0;
-      func_80109318(0x1B4, d + 0x24, 0);
+      playSound(0x1B4, d + 0x24, 0);
       return;
     }
       break;

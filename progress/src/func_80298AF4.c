@@ -14,15 +14,15 @@ typedef struct {
 } Spark;
 typedef struct { u8 pad0[0x14]; f32 dt; } GameState;
 void *func_8021E37C(s32);
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Texture *);
 s32 func_80222D10(void *, u32, s32, void *, void *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 f32 func_8025D960(Vec3f *);
 s32 func_80296738(s32);
 void func_8029B6C4(Vec3f *, Vec3f *);
-extern Texture *D_8002C1B0;
-extern Vec3f *D_8005EA2C;
+extern Texture *loadedObject;
+extern Vec3f *gView;
 extern GameState D_8007DB78;
 
 void func_80298AF4(Spark *arg0) {
@@ -68,9 +68,9 @@ void func_80298AF4(Spark *arg0) {
         arg0->life = 0.0f;
     }
     tex = (Texture *)func_80296738(0x17);
-    D_8002C1B0 = tex;
+    loadedObject = tex;
     if (tex != NULL) {
-        func_8021E990(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
+        spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 2.0f, 2.0f, 8.0f, 0xFF, 0xFF, 0xFF, 0xFF, tex);
     }
     if (trail != NULL) {
         trail->count++;
@@ -84,8 +84,8 @@ void func_80298AF4(Spark *arg0) {
         }
         trail->points[0] = arg0->pos;
         if (trail->count >= 2) {
-            D_8002C1B0 = (Texture *)func_80296738(0x18);
-            if (D_8002C1B0 != NULL) {
+            loadedObject = (Texture *)func_80296738(0x18);
+            if (loadedObject != NULL) {
                 verts = func_8021E37C((trail->count - 1) * 4);
                 if (verts != NULL) {
                     p0 = p1 = trail->points[0];
@@ -97,12 +97,12 @@ void func_80298AF4(Spark *arg0) {
                     p1.z -= 20.0f;
                     count = 0;
                     for (i = 1; i < trail->count; i++, count += 4) {
-                        verts[count].x = p0.x - D_8005EA2C->x;
-                        verts[count].y = p0.y - D_8005EA2C->y;
-                        verts[count].z = p0.z - D_8005EA2C->z;
-                        verts[count + 1].x = p1.x - D_8005EA2C->x;
-                        verts[count + 1].y = p1.y - D_8005EA2C->y;
-                        verts[count + 1].z = p1.z - D_8005EA2C->z;
+                        verts[count].x = p0.x - gView->x;
+                        verts[count].y = p0.y - gView->y;
+                        verts[count].z = p0.z - gView->z;
+                        verts[count + 1].x = p1.x - gView->x;
+                        verts[count + 1].y = p1.y - gView->y;
+                        verts[count + 1].z = p1.z - gView->z;
                         p0 = p1 = trail->points[i];
                         p0.x += 20.0f;
                         p0.y += 20.0f;
@@ -110,12 +110,12 @@ void func_80298AF4(Spark *arg0) {
                         p1.x -= 20.0f;
                         p1.y -= 20.0f;
                         p1.z -= 20.0f;
-                        verts[count + 2].x = p1.x - D_8005EA2C->x;
-                        verts[count + 2].y = p1.y - D_8005EA2C->y;
-                        verts[count + 2].z = p1.z - D_8005EA2C->z;
-                        verts[count + 3].x = p0.x - D_8005EA2C->x;
-                        verts[count + 3].y = p0.y - D_8005EA2C->y;
-                        verts[count + 3].z = p0.z - D_8005EA2C->z;
+                        verts[count + 2].x = p1.x - gView->x;
+                        verts[count + 2].y = p1.y - gView->y;
+                        verts[count + 2].z = p1.z - gView->z;
+                        verts[count + 3].x = p0.x - gView->x;
+                        verts[count + 3].y = p0.y - gView->y;
+                        verts[count + 3].z = p0.z - gView->z;
                     }
                     for (i = 0; i < count; i += 4) {
                         verts[i].flag = 0;
@@ -123,19 +123,19 @@ void func_80298AF4(Spark *arg0) {
                         verts[i].t = 0;
                         verts[i].color = 0xE39693FF;
                         verts[i + 1].flag = 0;
-                        verts[i + 1].s = (s32)(f32)D_8002C1B0->width << 6;
+                        verts[i + 1].s = (s32)(f32)loadedObject->width << 6;
                         verts[i + 1].t = 0;
                         verts[i + 1].color = 0xE39693FF;
                         verts[i + 2].flag = 0;
-                        verts[i + 2].s = (s32)(f32)D_8002C1B0->width << 6;
-                        verts[i + 2].t = (s32)(f32)D_8002C1B0->height << 6;
+                        verts[i + 2].s = (s32)(f32)loadedObject->width << 6;
+                        verts[i + 2].t = (s32)(f32)loadedObject->height << 6;
                         verts[i + 2].color = 0xE39693FF;
                         verts[i + 3].flag = 0;
                         verts[i + 3].s = 0;
-                        verts[i + 3].t = (s32)(f32)D_8002C1B0->height << 6;
+                        verts[i + 3].t = (s32)(f32)loadedObject->height << 6;
                         verts[i + 3].color = 0xE39693FF;
                     }
-                    func_80222D10(verts, count, 4, D_8002C1B0, NULL);
+                    func_80222D10(verts, count, 4, loadedObject, NULL);
                 }
             }
         }

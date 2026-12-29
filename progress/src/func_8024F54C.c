@@ -27,7 +27,7 @@ joined:
             func_8026E4E8(var_a0, 0);
             flags = (s32 *)&D_80075F20;
             flags[11] = flags[11] | (1 << var_s0);
-            func_80109318(8, 0, 0);
+            playSound(8, 0, 0);
             func_802A0170();
             tbl = (s16 *)&D_8002C2A0;
             func_80230A3C(tbl[0xD1]);

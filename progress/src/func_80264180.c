@@ -16,7 +16,7 @@ typedef struct {
 } CameraTarget64180;
 
 typedef struct { u8 pad00[0x24]; Vec64180 target; f32 unk30; f32 matrix[3][3]; } Player64180;
-extern Player64180 D_80075568;
+extern Player64180 gCamera;
 extern CameraTarget64180 *D_80075558;
 extern struct {
     f32 unused;
@@ -35,7 +35,7 @@ static inline void transform64180(Vec64180 *out, const Vec64180 *in, f32 m[3][3]
     out->z = in->x * m[2][0] + in->y * m[2][1] + in->z * m[2][2];
 }
 
-static inline Player64180 *player64180(void) { return &D_80075568; }
+static inline Player64180 *player64180(void) { return &gCamera; }
 void func_80264180(Camera64180 *camera) {
     Vec64180 desired;
     Vec64180 target;
@@ -83,13 +83,13 @@ CameraTarget64180 *t = D_80075558;
         amplitude = (f32)D_80074E60 * 0.4f;
         weights.x = weights.z = amplitude + 80.0f;
         weights.y = 20.0f - amplitude;
-        transform64180(&desired, &weights, D_80075568.matrix);
-        desired.x += D_80075568.target.x;
-        desired.y += D_80075568.target.y;
-        desired.z += D_80075568.target.z;
-        target.x = D_80075568.target.x;
-        target.y = D_80075568.target.y + 40.0f;
-        target.z = D_80075568.target.z;
+        transform64180(&desired, &weights, gCamera.matrix);
+        desired.x += gCamera.target.x;
+        desired.y += gCamera.target.y;
+        desired.z += gCamera.target.z;
+        target.x = gCamera.target.x;
+        target.y = gCamera.target.y + 40.0f;
+        target.z = gCamera.target.z;
         break;
     }
     camera->desired = desired;

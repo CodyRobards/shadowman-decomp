@@ -5,7 +5,7 @@ f32 func_80108D1C(void *, s32);
 void func_80108DA8(void *, s32);
 extern E80109318 D_8001E5B0[];
 
-s32 func_80109318(s16 arg0, s32 arg1, s32 arg2) {
+s32 playSound(s16 arg0, s32 arg1, s32 arg2) {
     u8 sp18[16];
     E80109318 *e;
     s32 len;

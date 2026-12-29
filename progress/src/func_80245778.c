@@ -1,11 +1,11 @@
 typedef struct { int a; int key; int c; int val; } Ent;
 extern int D_8002D56C[];
-extern Ent D_8002DBD0[];
+extern Ent gActorSlots[];
 
 int func_80245778(int arg0) {
     int r = 0;
     int i = 0;
-    Ent *base = D_8002DBD0;
+    Ent *base = gActorSlots;
     int *p = D_8002D56C;
     do {
         Ent *e = (Ent *)((*p << 4) + (int)base);

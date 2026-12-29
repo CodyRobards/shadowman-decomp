@@ -17,7 +17,7 @@ typedef struct Obj {
 } Obj;
 void func_8026E82C(void *, s32);
 void func_8026E9C4(void *, s32);
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 
 void func_80255F0C(Obj *arg0) {
     Mid *m = arg0->mid;
@@ -34,7 +34,7 @@ void func_80255F0C(Obj *arg0) {
             func_8026E9C4(m, 2);
         }
         if (arg0->f14 == 0xF7) {
-            func_80109318(0x18A, (u8 *)m + 0x24, 0);
+            playSound(0x18A, (u8 *)m + 0x24, 0);
         }
     }
 }

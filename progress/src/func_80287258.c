@@ -10,7 +10,7 @@ typedef struct {
 } S287258O;
 u32 func_801043F8(s32, s32, s32);
 S287258O *func_8010B5CC(u16, u16);
-void func_80234B70(void *, void *);
+void normalizeVec(void *, void *);
 void func_8026F6BC(s32);
 void func_8027003C();
 void func_8027006C();
@@ -65,7 +65,7 @@ void func_80287258(s32 arg0)
     obj->unk130 = -1;
     obj->unk134 = 0;
     obj->unk3C = 0;
-    func_80234B70(&D_80034B84, D_8007B018);
+    normalizeVec(&D_80034B84, D_8007B018);
     obj->unk120 = &D_80034BB0;
     obj->unk124 = &D_28702C;
     obj->unk4A = 8;

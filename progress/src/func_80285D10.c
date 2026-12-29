@@ -36,7 +36,7 @@ extern Entity *D_8007AFF8;
 extern u8 D_8007DC04;
 extern s16 D_8007B0A2;
 extern u8 D_80052777;
-extern f32 D_80075568[];
+extern f32 gCamera[];
 extern const EntityType D_212078[];
 extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void func_80270E5C(void);
@@ -114,9 +114,9 @@ void func_80285D10(void) {
         if (D_8007AFF8->state == 2) {
             D_8007AFF8->unk94 = 0;
             if (D_8007AFF8->unk16 == D_8007B0A2) {
-                D_8007AFF8->unk70 = D_80075568[9];
-                D_8007AFF8->unk74 = D_80075568[10];
-                D_8007AFF8->unk78 = D_80075568[11];
+                D_8007AFF8->unk70 = gCamera[9];
+                D_8007AFF8->unk74 = gCamera[10];
+                D_8007AFF8->unk78 = gCamera[11];
                 D_8007AFF8->flags |= 0x40;
                 func_802776D8(22);
                 return;

@@ -2,7 +2,7 @@
 #define W(p, off) (*(s32 *)((u8 *)(p) + (off)))
 #define H(p, off) (*(s16 *)((u8 *)(p) + (off)))
 
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 func_80109450(s16, s32, void *);
 void func_80109A78(s32);
 void func_8026E26C(s32);
@@ -63,7 +63,7 @@ void func_802530D0(void *arg0) {
             F(s1, 0x1C) = F(s0, 4);
             func_8026E26C(0x2D);
             func_80109A78(W(s0, 0xC));
-            func_80109318(0x178, s1 + 0x24, 0);
+            playSound(0x178, s1 + 0x24, 0);
             return;
         }
         F(s1, 0x1C) = F(s1, 0x1C) + F(s0, 8);

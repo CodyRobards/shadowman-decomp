@@ -6,7 +6,7 @@ void func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
 void func_802A5EC4(void *, void *, void *, s32, s32, s32);
 extern s32 D_217AEC;
 extern u8 *D_8006A4FC;
-extern Cam_802896E0 D_80075568;
+extern Cam_802896E0 gCamera;
 extern u8 *D_8007AFF8;
 
 static inline s32 rnd_802896E0(u16 n) {
@@ -36,8 +36,8 @@ void func_802896E0(void) {
     b = rnd_802896E0(60);
     a -= *(f32 *)0x21519C;
     b -= *(f32 *)0x21519C;
-    dir.x = (D_80075568.x - *(f32 *)(D_8006A4FC + 0x24)) + a;
-    dir.y = ((D_80075568.y - *(f32 *)(D_8006A4FC + 0x28)) - *(f32 *)0x2151A0) + b;
-    dir.z = (D_80075568.z - *(f32 *)(D_8006A4FC + 0x2C)) - a;
+    dir.x = (gCamera.x - *(f32 *)(D_8006A4FC + 0x24)) + a;
+    dir.y = ((gCamera.y - *(f32 *)(D_8006A4FC + 0x28)) - *(f32 *)0x2151A0) + b;
+    dir.z = (gCamera.z - *(f32 *)(D_8006A4FC + 0x2C)) - a;
     func_802A5EC4(&pos, &dir, &D_217AEC, 0, 1, D_8007AFF8[0x40]);
 }

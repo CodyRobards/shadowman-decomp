@@ -19,7 +19,7 @@ s32 func_8023A0DC(f32,f32,f32,s32*,void*);
 s32 func_8023E724();
 f32 func_802759C4(f32);
 s32 func_802A5EC4();
-extern char D_2178AC[]; extern void *D_8006A4FC; extern char D_80075568[]; extern s32 D_8007AF84; extern void *D_8007AFF8;
+extern char D_2178AC[]; extern void *D_8006A4FC; extern char gCamera[]; extern s32 D_8007AF84; extern void *D_8007AFF8;
 void func_8027ED5C(void) {
  char sp18[0x10]; s32 sp28[3]; f32 sp38[3];
  f32 temp_fa0,temp_fa0_2,temp_fs0,temp_fs0_2,temp_fv1;
@@ -34,7 +34,7 @@ void func_8027ED5C(void) {
  temp_v1=(s32)(randomNext()%divisor);
  temp_fv1=*(f32*)0x214860;
  temp_fs0_2=temp_fs0-temp_fv1;
- hero=(f32*)&D_80075568;
+ hero=(f32*)&gCamera;
  sp38[0]=(hero[9]-(*(f32*)((s8 *)D_8006A4FC + 0x24)))+temp_fs0_2;
  temp = (f32)(temp_v1+1)-temp_fv1;
  temp_fa0_2=((hero[10]-(*(f32*)((s8 *)D_8006A4FC + 0x28)))-*(f32*)0x214864)+temp;

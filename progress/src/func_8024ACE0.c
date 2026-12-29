@@ -34,7 +34,7 @@ typedef struct
   u8 pad10[4];
   s16 id;
 } Arg;
-s32 func_80109318(s32, Vec *, s32);
+s32 playSound(s32, Vec *, s32);
 s32 func_80109918(Vec *, s32, s32);
 s32 func_80109A1C(s32);
 f32 func_802369D8(void *, Vec *);
@@ -76,11 +76,11 @@ void func_8024ACE0(Arg *a0)
         s->state = 2;
         if (a0->id == 0x21F)
         {
-          func_80109318(0x184, pos, 0);
+          playSound(0x184, pos, 0);
         }
         if (D_80074BB0 == 0xE)
         {
-          func_80109318(-1, pos, 0);
+          playSound(-1, pos, 0);
         }
       }
     }
@@ -96,7 +96,7 @@ void func_8024ACE0(Arg *a0)
       s->state = 0;
       if (D_80074BB0 == 0xE)
       {
-        func_80109318(0x1CE, &obj->pos, 0);
+        playSound(0x1CE, &obj->pos, 0);
       }
       obj->pos = s->pos;
       if (a0->id == 0x164)
@@ -108,7 +108,7 @@ void func_8024ACE0(Arg *a0)
     }
         if (((a0->id == 0x21F) && ((*((f32 *) 0x202E38)) < old)) && (s->t <= (*((f32 *) 0x202E38))))
     {
-      func_80109318(0x182, &obj->pos, 0);
+      playSound(0x182, &obj->pos, 0);
     }
         v.x = s->t * info->off.x;
         v.y = s->t * info->off.y;
@@ -128,7 +128,7 @@ void func_8024ACE0(Arg *a0)
       s->state = 3;
       if (a0->id == 0x21F)
       {
-        func_80109318(0x183, &obj->pos, 0);
+        playSound(0x183, &obj->pos, 0);
       }
       if (a0->id == 0x164)
       {

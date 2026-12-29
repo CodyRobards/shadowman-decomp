@@ -6,7 +6,7 @@ extern s32 D_8002D2B4;
 extern f32 D_8002D2BC;
 extern s32 D_8005E9F0;
 extern s32 D_8005EA14;
-extern f32 *D_8005EA2C;
+extern f32 *gView;
 
 s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
     f32 sp10[4];
@@ -16,9 +16,9 @@ s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
 
     if (arg2 & 1) {
         r = arg1 * D_8002D2BC;
-        dx = arg0[0] - D_8005EA2C[0];
-        dy = arg0[1] - D_8005EA2C[1];
-        dz = arg0[2] - D_8005EA2C[2];
+        dx = arg0[0] - gView[0];
+        dy = arg0[1] - gView[1];
+        dz = arg0[2] - gView[2];
         if (r * r < dx * dx + dy * dy + dz * dz) {
             return 0;
         }

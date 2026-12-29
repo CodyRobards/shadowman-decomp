@@ -15,7 +15,7 @@ extern s32 D_8002D420;
 extern s16 D_80044EC6;
 extern s32 D_800458F0;
 extern CamB *D_8006A4FC;
-extern ActB D_80075568;
+extern ActB gCamera;
 
 void func_802BB6C4(ObjB *arg0)
 {
@@ -33,19 +33,19 @@ void func_802BB6C4(ObjB *arg0)
 
   actor = arg0->actor;
   path = actor->path;
-  dx = D_80075568.pos.x - D_8006A4FC->pos.x;
-  dz = D_80075568.pos.z - D_8006A4FC->pos.z;
-  dy = D_80075568.pos.y - (D_8006A4FC->pos.y + D_212078[path->kind].height);
+  dx = gCamera.pos.x - D_8006A4FC->pos.x;
+  dz = gCamera.pos.z - D_8006A4FC->pos.z;
+  dy = gCamera.pos.y - (D_8006A4FC->pos.y + D_212078[path->kind].height);
   dist = dx * dx + dz * dz + dy * dy;
   if (!(path->f48 & 0x80)) {
-    func_80236A18(&D_80075568.pos, (u8 *)actor + 0x24, (f32 *)&rot);
+    func_80236A18(&gCamera.pos, (u8 *)actor + 0x24, (f32 *)&rot);
     path->yaw = rot.y;
     if (dist != 0.0f) {
       path->dist = dist;
-      dx = D_80075568.pos.x - D_8006A4FC->pos0.x;
-      dz = D_80075568.pos.z - D_8006A4FC->pos0.z;
+      dx = gCamera.pos.x - D_8006A4FC->pos0.x;
+      dz = gCamera.pos.z - D_8006A4FC->pos0.z;
       kind = &D_212078[path->kind];
-      dy = D_80075568.pos.y - (D_8006A4FC->pos.y + kind->height);
+      dy = gCamera.pos.y - (D_8006A4FC->pos.y + kind->height);
       dist = dx * dx + dz * dz + dy * dy;
       if (dist < kind->range * kind->range && (path->f44 & 2)) {
         if (dist < kind->near10 * kind->near10) {
@@ -53,14 +53,14 @@ void func_802BB6C4(ObjB *arg0)
         }
         if (path->f44 & 0x80) {
           if (D_8002D420 & 2) {
-            a = D_80075568.yaw + 180.0f - rot.y;
+            a = gCamera.yaw + 180.0f - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;
             if (a > 360.0f) a -= 360.0f;
             if (a > 190.0f) rot.y -= 60.0f;
             else rot.y += 60.0f;
           } else {
-            a = D_80075568.yaw - rot.y;
+            a = gCamera.yaw - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;
             if (a > 360.0f) a -= 360.0f;
@@ -69,14 +69,14 @@ void func_802BB6C4(ObjB *arg0)
           }
           func_80239A3C(rot.y);
           if (D_800458F0 == 0) {
-            func_80239FCC(&D_80075568.pos0C, &m28, &D_8002D390);
+            func_80239FCC(&gCamera.pos0C, &m28, &D_8002D390);
             func_8023A0DC(0.0f, 0.0f, -4.0f, &move, &D_8002D390);
-            D_80075568.pos0C.x += move.x;
-            D_80075568.pos0C.z += move.z;
-            if (D_80075568.pos0C.y > 0.0f) D_80075568.pos0C.y = 0.0f;
+            gCamera.pos0C.x += move.x;
+            gCamera.pos0C.z += move.z;
+            if (gCamera.pos0C.y > 0.0f) gCamera.pos0C.y = 0.0f;
             if (D_80044EC6 == 0) {
-              D_80075568.pos0C.z = 0.0f;
-              D_80075568.pos0C.x = 0.0f;
+              gCamera.pos0C.z = 0.0f;
+              gCamera.pos0C.x = 0.0f;
             }
             if (path->b3C != 3) {
               func_80239A3C(rot.y + 180.0f);

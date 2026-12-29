@@ -19,13 +19,13 @@ typedef struct {
 } C7ABC_Vec;
 
 extern s32 D_8002D420;
-extern u8 D_8002DBD0[];
+extern u8 gActorSlots[];
 extern u8 D_80030E40[];
 extern u8 D_80044EB0[];
 extern s32 D_8006A588;
 extern s32 D_8006A5B4;
 extern C7ABC_State D_80075518;
-extern u8 D_80075568[];
+extern u8 gCamera[];
 extern u8 D_8007558C[];
 extern f32 D_8007559C[][3];
 extern s32 D_800755F8;
@@ -60,7 +60,7 @@ void func_802C7ABC(void)
 
     horiz = (s32)func_802C9F60(D_8007558C);
     vert = (s32)func_802CA1E4(D_8007558C);
-    inputFlags = D_8002DBD0;
+    inputFlags = gActorSlots;
     if (*(s32 *)(inputFlags + 8) != 0)
         horiz = 0;
     if (*(s32 *)(inputFlags + 0x18) != 0)
@@ -71,24 +71,24 @@ void func_802C7ABC(void)
 
     if (D_80075518.duration >= 0x10) {
         if (horiz == 0 && vert == 0) {
-            func_8023DF7C(D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+            func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
             return;
         }
         state = D_80075518.state;
         if (state == 0x17) {
             if (horiz == 0) {
-                func_8023DF7C(D_80075568, &D_80075518, 0x19, D_80075518.frame, 0x28, 2);
+                func_8023DF7C(gCamera, &D_80075518, 0x19, D_80075518.frame, 0x28, 2);
             } else if (vert == 0) {
-                func_8023DF7C(D_80075568, &D_80075518, 0x18, D_80075518.frame, 0x28, 2);
+                func_8023DF7C(gCamera, &D_80075518, 0x18, D_80075518.frame, 0x28, 2);
             }
         } else if (state == 0x18) {
             if (horiz == 0) {
-                func_8023DF7C(D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+                func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
                 return;
             }
         } else if (state == 0x19) {
             if (vert == 0) {
-                func_8023DF7C(D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+                func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
                 return;
             }
         }
@@ -121,7 +121,7 @@ void func_802C7ABC(void)
                         func_802A1FCC(pitch, loopAnim, 0xD, 0);
                         func_802A1FCC(blend, loopAnim, 7, 0);
                         func_802A1FCC(blend, loopAnim, 0xB, 0);
-                        func_8023DF7C(D_80075568, loopAnim, 0x12, 0xA, 0x28, 2);
+                        func_8023DF7C(gCamera, loopAnim, 0x12, 0xA, 0x28, 2);
                         return;
                     }
                 }
@@ -159,7 +159,7 @@ void func_802C7ABC(void)
                 if (func_802C7FF4() && func_802C7A50())
                     func_8023DF7C(actor, exitAnim, 0x21, 0xA, 0x1E, 2);
             } else if (func_802C7FF4() && func_802C7A50()) {
-                exitFlags = D_8002DBD0;
+                exitFlags = gActorSlots;
                 if (*(s32 *)(exitFlags + 8) != 0)
                     func_8023DF7C(actor, exitAnim, 0x4C, 0xA, 0x1E, 2);
                 else if (*(s32 *)(exitFlags + 0x18) != 0)

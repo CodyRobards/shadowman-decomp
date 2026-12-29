@@ -18,7 +18,7 @@ extern s32 D_80036B1C;
 extern s32 D_800458F0;
 extern s16 D_00216BFE;
 typedef struct { f32 x, y, z; } Vec3f;
-extern Vec3f *D_8005EA2C;
+extern Vec3f *gView;
 typedef struct { u8 pad[0x80]; Vec3f position; void *mesh; void *selection; } PositionSource;
 extern PositionSource D_8006A510;
 extern Vec3f D_8007BD50;
@@ -109,7 +109,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                             obj->sound = func_80109918(obj->f54, 0x7F, D_00216BFE);
                         }
                     } else {
-                        obj->pos = *D_8005EA2C;
+                        obj->pos = *gView;
                         obj->f30 = obj->f2C = 80.0f;
                     }
                     break;
@@ -120,21 +120,21 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                     } else {
                         d += 70.0f;
                     }
-                    obj->pos.x = D_8005EA2C->x + d;
+                    obj->pos.x = gView->x + d;
                     d = randomOffset(150.0f);
                     if (d < 0.0f) {
                         d -= 70.0f;
                     } else {
                         d += 70.0f;
                     }
-                    obj->pos.y = D_8005EA2C->y + d;
+                    obj->pos.y = gView->y + d;
                     d = randomOffset(150.0f);
                     if (d < 0.0f) {
                         d -= 70.0f;
                     } else {
                         d += 70.0f;
                     }
-                    obj->pos.z = D_8005EA2C->z + d;
+                    obj->pos.z = gView->z + d;
                     obj->f30 = obj->f2C = 80.0f;
                     break;
                 }
@@ -145,21 +145,21 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                 } else {
                     d += 70.0f;
                 }
-                obj->pos.x = D_8005EA2C->x + d;
+                obj->pos.x = gView->x + d;
                 d = randomOffset(150.0f);
                 if (d < 0.0f) {
                     d -= 70.0f;
                 } else {
                     d += 70.0f;
                 }
-                obj->pos.y = D_8005EA2C->y + d;
+                obj->pos.y = gView->y + d;
                 d = randomOffset(150.0f);
                 if (d < 0.0f) {
                     d -= 70.0f;
                 } else {
                     d += 70.0f;
                 }
-                obj->pos.z = D_8005EA2C->z + d;
+                obj->pos.z = gView->z + d;
                 obj->f30 = obj->f2C = 80.0f;
             }
             obj->flags |= 4;

@@ -7,8 +7,8 @@ Vtx29EEBC *func_8021E37C(s32);
 void func_8021E81C(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
 void func_8025DAB8(V29EEBC *, f32 (*)[3]);
 Tex29EEBC *func_80296738(s32);
-extern Tex29EEBC *D_8002C1B0;
-extern V29EEBC *D_8005EA2C;
+extern Tex29EEBC *loadedObject;
+extern V29EEBC *gView;
 extern V29EEBC *D_8006A4FC;
 
 void func_8029EEBC(Obj29EEBC *arg0) {
@@ -30,8 +30,8 @@ void func_8029EEBC(Obj29EEBC *arg0) {
             v = func_8021E37C(4);
             if (v != NULL) {
                 pos.y = arg0->y;
-                D_8002C1B0 = func_80296738(0x1A);
-                if (D_8002C1B0 != NULL) {
+                loadedObject = func_80296738(0x1A);
+                if (loadedObject != NULL) {
                     ang.x = func_8011B7E0(__builtin_sqrtf(dir->x * dir->x + dir->z * dir->z), -dir->y);
                     ang.y = func_8011B7E0(-dir->x, -dir->z);
                     ang.z = 0.0f;
@@ -52,28 +52,28 @@ void func_8029EEBC(Obj29EEBC *arg0) {
                         out.x = c[i].x * m[0][0] + c[i].z * m[0][2] + pos.x;
                         out.y = c[i].x * m[1][0] + c[i].z * m[1][2] + pos.y;
                         out.z = c[i].x * m[2][0] + c[i].z * m[2][2] + pos.z;
-                        v[i].x = out.x - D_8005EA2C->x;
-                        v[i].y = out.y - D_8005EA2C->y;
-                        v[i].z = out.z - D_8005EA2C->z;
+                        v[i].x = out.x - gView->x;
+                        v[i].y = out.y - gView->y;
+                        v[i].z = out.z - gView->z;
                     }
                     v[0].flag = 0;
                     v[0].t = 0;
                     v[0].s = 0;
                     v[0].color = -0x80;
                     v[1].flag = 0;
-                    v[1].s = D_8002C1B0->w << 6;
+                    v[1].s = loadedObject->w << 6;
                     v[1].t = 0;
                     v[1].color = -0x80;
                     v[2].flag = 0;
-                    v[2].s = D_8002C1B0->w << 6;
-                    v[2].t = D_8002C1B0->h << 6;
+                    v[2].s = loadedObject->w << 6;
+                    v[2].t = loadedObject->h << 6;
                     v[2].color = -0x80;
                     v[3].flag = 0;
                     v[3].s = 0;
-                    v[3].t = D_8002C1B0->h << 6;
+                    v[3].t = loadedObject->h << 6;
                     v[3].color = -0x80;
-                    if (D_8002C1B0 != NULL) {
-                        func_8021E81C(v, 0, 0, 4, 0, D_8002C1B0);
+                    if (loadedObject != NULL) {
+                        func_8021E81C(v, 0, 0, 4, 0, loadedObject);
                     }
                 }
             }

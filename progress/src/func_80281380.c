@@ -40,7 +40,7 @@ void func_80270E5C(void *);
 void func_80274468(void);
 void func_802744E8(void);
 void func_80109A1C(s8 *);
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 void func_80270090(u8);
 
 static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
@@ -76,7 +76,7 @@ void func_80281380(void) {
             func_80274468();
             func_80109A1C(D_8007AFF8->unk108);
             D_8007AFF8->unk108 = 0;
-            func_80109318(0xEE, (s32)&D_8006A4FC->unk24, 0);
+            playSound(0xEE, (s32)&D_8006A4FC->unk24, 0);
         }
         if (D_8007AFF8->unkA0 != 0) {
             if (D_80052774 >= D_8007AFF8->unkA0) {

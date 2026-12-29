@@ -1,4 +1,4 @@
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 randomNext();
 s32 func_80239A3C(f32);
 s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
@@ -7,13 +7,13 @@ f32 func_802BAAF8(void *, f32 *, f32);
 extern s32 D_8002D390;
 extern s32 D_8002D420;
 extern s32 D_8002D424;
-extern s32 D_8002DBD0;
+extern s32 gActorSlots;
 extern s32 D_800458AC;
 extern s32 D_80052770;
 extern s32 D_8006A588;
 extern s32 D_8006A5B4;
 extern s32 D_80075518;
-extern s32 D_80075568;
+extern s32 gCamera;
 extern s32 D_8007BD90;
 extern s32 D_8007BE30;
 extern void *D_8007BE7C;
@@ -24,7 +24,7 @@ typedef struct
 } Vec3;
 inline static s32 *inline_fn()
 {
-  return &D_80075568;
+  return &gCamera;
 }
 
 inline static char *inline_fn2(s32 *arg0)
@@ -57,7 +57,7 @@ void func_802C903C(void)
   temp2 = (s8 *) sp18.v;
   temp_ft1f = *((f32 *) (temp2 + 4));
   temp_ft2 = *((f32 *) (temp2 + 8));
-  temp_1 = (void *) (&D_80075568); temp_2 = (void *) inline_fn2(temp_1);
+  temp_1 = (void *) (&gCamera); temp_2 = (void *) inline_fn2(temp_1);
   temp_s2 = temp_2;
   temp_fv1f = ((sp18.v[0] * (*((f32 *) (((s8 *) (&D_8002D390)) + 0)))) + (temp_ft1f * (*((f32 *) (((s8 *) (&D_8002D390)) + 4))))) + (temp_ft2 * (*((f32 *) (((s8 *) (&D_8002D390)) + 8))));
   temp_fs0 = *((f32 *) 0x218598);
@@ -66,14 +66,14 @@ void func_802C903C(void)
   sp28.v[0] = temp_fv1f;
   sp28.v[1] = temp_fv0f;
   sp28.v[2] = temp_fv1;
-  sp28.v[0] = temp_fv1f + (*((f32 *) (((s8 *) (&D_80075568)) + 0x24)));
+  sp28.v[0] = temp_fv1f + (*((f32 *) (((s8 *) (&gCamera)) + 0x24)));
   sp28.v[1] = temp_fv0f + (*((f32 *) (((s8 *) inline_fn()) + 0x28)));
   sp28.v[2] = temp_fv1 + (*((f32 *) (((s8 *) inline_fn()) + 0x2C)));
   if (func_802BAAF8(temp_s2, sp28.v, temp_fs0) != 0.0f)
   {
-    func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+    func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
   }
-  sp18 = *((Vec3 *) (((s8 *) (&D_80075568)) + 0x24));
+  sp18 = *((Vec3 *) (((s8 *) (&gCamera)) + 0x24));
   D_8006A5B4 = 3;
   sp18.v[1] += *((f32 *) 0x21859C);
   sp18.v[2] += temp_fs0;
@@ -87,7 +87,7 @@ void func_802C903C(void)
   {
     do
     {
-      func_80109318(0x130, temp_s2, 0);
+      playSound(0x130, temp_s2, 0);
     }
     while (0);
   }
@@ -112,10 +112,10 @@ void func_802C903C(void)
   {
     func_8023DF7C(inline_fn(), &D_80075518, 0x37, 0xA, 0x28, 2);
   }
-  __base_D_8002DBD0 = &D_8002DBD0;
+  __base_D_8002DBD0 = &gActorSlots;
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 0x18))) != 0)
   {
-    func_8023DF7C(&D_80075568, &D_80075518, 0x56, 0xA, 0x28, 2);
+    func_8023DF7C(&gCamera, &D_80075518, 0x56, 0xA, 0x28, 2);
   }
   if ((*((s32 *) (((s8 *) __base_D_8002DBD0) + 8))) != 0)
   {

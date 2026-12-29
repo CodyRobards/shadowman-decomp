@@ -28,14 +28,14 @@ extern Vec3f D_80030E74;
 extern Vec3f D_80030E80;
 extern Vec3f D_8007BB10;
 extern Vec3f D_20DE50;
-extern Vec3f *D_8005EA2C;
+extern Vec3f *gView;
 extern s32 D_800458F0;
 extern s32 D_8006A5B4;
-extern s32 D_800752D0;
-extern s32 D_8007BDE8[];
+extern s32 gAltViewActive;
+extern s32 gAimTargets[];
 extern EffectEntries D_80075518;
 extern EffectState D_8006A510;
-extern u8 D_80075568[];
+extern u8 gCamera[];
 extern u8 D_8007558C[];
 extern u8 D_21780C[];
 extern f32 D_8007559C[3][3];
@@ -103,16 +103,16 @@ void spawnEffectBurst(s32 mode)
   localDirection.x = 0.0f;
   localDirection.y = 0.0f;
   localDirection.z = scale;
-  if (D_800752D0 != 0)
+  if (gAltViewActive != 0)
   {
-    position = *D_8005EA2C;
+    position = *gView;
     func_80265E80(&position, mode);
     direction.x = D_8007BB10.x - position.x;
     direction.y = D_8007BB10.y - position.y;
     direction.z = D_8007BB10.z - position.z;
   }
   else
-    if (D_8007BDE8[mode] != 0)
+    if (gAimTargets[mode] != 0)
   {
     func_802645F0(mode, &direction, &position);
     direction.x *= scale;
@@ -129,7 +129,7 @@ void spawnEffectBurst(s32 mode)
     D_8006A5B4 = 3;
     if (D_800458F0 != 0)
     {
-      func_802401D0(D_80075568, &position, 1.0f);
+      func_802401D0(gCamera, &position, 1.0f);
     }
     else
     {

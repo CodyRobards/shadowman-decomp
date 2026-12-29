@@ -21,7 +21,7 @@ typedef struct Node {
     s32 type;
 } Node;
 typedef struct { u8 pad0[8]; Obj *obj; } Arg;
-s32 func_80109318(s32, Vec *, s32);
+s32 playSound(s32, Vec *, s32);
 void func_80109A78(s32);
 f32 func_8023B800(Vec *, Vec *);
 extern Node ***D_80030C58;
@@ -59,18 +59,18 @@ void func_8024A750(Arg *arg0) {
         if (obj->unk7A == 1) {
             switch (data->mode) {
             case 0:
-                func_80109318(0xDB, &obj->pos, 0);
-                data->handle = func_80109318(0xE3, &obj->pos, 1);
+                playSound(0xDB, &obj->pos, 0);
+                data->handle = playSound(0xE3, &obj->pos, 1);
                 data->state = 2;
                 break;
             case 1:
-                func_80109318(-1, &obj->pos, 0);
-                data->handle = func_80109318(-1, &obj->pos, 1);
+                playSound(-1, &obj->pos, 0);
+                data->handle = playSound(-1, &obj->pos, 1);
                 data->state = 2;
                 break;
             case 2:
-                func_80109318(-1, &obj->pos, 0);
-                data->handle = func_80109318(-1, &obj->pos, 1);
+                playSound(-1, &obj->pos, 0);
+                data->handle = playSound(-1, &obj->pos, 1);
                 data->state = 2;
                 break;
             }

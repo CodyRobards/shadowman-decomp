@@ -11,7 +11,7 @@ s32 func_802A6808();
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { f32 w, x, y, z; } Quat;
 typedef struct { char pad0[0x24]; Vec3 v24; } D75568_t;
-extern D75568_t D_80075568;
+extern D75568_t gCamera;
 extern Vec3 D_80036B1C;
 extern f32 D_8007DB8C;
 typedef struct {
@@ -44,9 +44,9 @@ void func_802B43A0(Rec *r) {
         r->v84.y += r->v90.y;
         r->v84.z += r->v90.z;
         if (r->m50 & 2) {
-            sp38.x = D_80075568.v24.x - r->v54.x;
-            sp38.y = D_80075568.v24.y - r->v54.y;
-            sp38.z = D_80075568.v24.z - r->v54.z;
+            sp38.x = gCamera.v24.x - r->v54.x;
+            sp38.y = gCamera.v24.y - r->v54.y;
+            sp38.z = gCamera.v24.z - r->v54.z;
             sp48 = r->v6C;
             func_8025D960(&sp48);
             func_8023FA1C(&sp48, &sp38, &sp58);

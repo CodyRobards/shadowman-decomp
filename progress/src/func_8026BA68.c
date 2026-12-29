@@ -37,7 +37,7 @@ typedef struct {
     u8 pad84[0xC];
 } Model;
 
-extern S2DBD0 D_8002DBD0[];
+extern S2DBD0 gActorSlots[];
 extern S7DB78 D_8007DB78;
 extern u8 D_80030EA4[];
 extern s32 D_80075500[];
@@ -52,14 +52,14 @@ extern Vec3 D_80030F84;
 extern Mark D_80075B48[2][30];
 extern u8 D_80030F90[];
 extern u8 D_80030F9C[];
-extern u8 *D_8005EA2C;
-extern s32 D_8002C1B0;
+extern u8 *gView;
+extern s32 loadedObject;
 extern s32 D_80075580;
 extern s32 D_800755F8;
 extern u8 D_80031211;
 extern s32 D_8005E9CC;
 extern s32 D_80030C74;
-extern u8 D_80075568[];
+extern u8 gCamera[];
 extern s16 D_216C56;
 
 void *func_8029BF00();
@@ -110,7 +110,7 @@ void func_8026BA68(s32 arg0) {
     f32 mtx[12];
     u32 color;
 
-    switch (D_8002DBD0[arg0].unk4) {
+    switch (gActorSlots[arg0].unk4) {
     case 11:
         if (D_8007DB78.unk48[arg0] == 0 && D_8007DB78.unk38[arg0] == NULL) {
             D_8007DB78.unk38[arg0] = func_8029BF00(arg0);
@@ -276,7 +276,7 @@ void func_8026BA68(s32 arg0) {
             func_8026B618(arg0, 2);
             D_80075580 = 0;
             D_800755F8 = 0;
-            func_802A6548(D_8005EA2C + 0x60, 8);
+            func_802A6548(gView + 0x60, 8);
             D_80031211 = 1;
             break;
         }
@@ -289,10 +289,10 @@ void func_8026BA68(s32 arg0) {
             color = c;
         }
         if (D_8007DB78.e[arg0].f78 < 2.0f) {
-            model.pos = *(Vec3 *)D_8005EA2C;
-            model.rx = 90.0f - ((Cam *)D_8005EA2C)->r[0];
-            model.ry = -((Cam *)D_8005EA2C)->r[1];
-            model.rz = -((Cam *)D_8005EA2C)->r[2];
+            model.pos = *(Vec3 *)gView;
+            model.rx = 90.0f - ((Cam *)gView)->r[0];
+            model.ry = -((Cam *)gView)->r[1];
+            model.rz = -((Cam *)gView)->r[2];
             model.scale = 1.0f;
             model.unk68 = 0;
             model.unk6C = 0;
@@ -304,41 +304,41 @@ void func_8026BA68(s32 arg0) {
             model.unk64 = func_802968C0(0xA, 0);
             func_8026CF68(&model, (f32)D_8005276C, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
-            func_802397D0(D_8005EA2C + 0x3C);
+            func_802397D0(gView + 0x3C);
             func_8023B094(&model);
             func_802398C8(model.mtx, mtx, model.mtx);
-            func_802398C8(D_8005EA2C + 0x3C, model.mtx, D_8005EA2C + 0x3C);
+            func_802398C8(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
-            D_8002C1B0 = model.unk80;
+            loadedObject = model.unk80;
             func_802244AC(&model, 1);
-            func_8023981C(D_8005EA2C + 0x3C);
+            func_8023981C(gView + 0x3C);
             mtx[0] = 1.4f;
             mtx[4] = 1.4f;
             mtx[8] = 1.4f;
             func_8026CF68(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
-            func_802397D0(D_8005EA2C + 0x3C);
+            func_802397D0(gView + 0x3C);
             func_8023B094(&model);
             func_802398C8(model.mtx, mtx, model.mtx);
-            func_802398C8(D_8005EA2C + 0x3C, model.mtx, D_8005EA2C + 0x3C);
+            func_802398C8(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
-            D_8002C1B0 = model.unk80;
+            loadedObject = model.unk80;
             func_802244AC(&model, 1);
-            func_8023981C(D_8005EA2C + 0x3C);
+            func_8023981C(gView + 0x3C);
             mtx[0] = 1.2f;
             mtx[4] = 1.2f;
             mtx[8] = 1.2f;
             func_8026CF68(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
             model.unk80 = func_80296738(7);
             func_8026CB44(&model, 2);
-            func_802397D0(D_8005EA2C + 0x3C);
+            func_802397D0(gView + 0x3C);
             func_8023B094(&model);
             func_802398C8(model.mtx, mtx, model.mtx);
-            func_802398C8(D_8005EA2C + 0x3C, model.mtx, D_8005EA2C + 0x3C);
+            func_802398C8(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
-            D_8002C1B0 = model.unk80;
+            loadedObject = model.unk80;
             func_802244AC(&model, 1);
-            func_8023981C(D_8005EA2C + 0x3C);
+            func_8023981C(gView + 0x3C);
             if (D_8007DB78.e[arg0].f6C < 255.0f) {
                 D_8007DB78.e[arg0].f6C += 0.8f;
             } else {
@@ -363,7 +363,7 @@ void func_8026BA68(s32 arg0) {
                     func_8022DDD0(5, 0x32, 0, 0, 0);
                     D_8007DB78.unk23 = 0;
                     D_8007DB78.unk20 = 0;
-                    func_8023DF7C(D_80075568, D_80075518, 1, 0xA, 0, 2);
+                    func_8023DF7C(gCamera, D_80075518, 1, 0xA, 0, 2);
                     func_80246F50(-1, 1);
                     func_802C074C(-1, 1, 0);
                     D_80031211 = 0;

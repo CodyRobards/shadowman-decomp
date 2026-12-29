@@ -53,9 +53,9 @@ extern u8 D_8002DC50, D_8007DB98;
 extern u32 D_8002D4B0;
 extern void *volatile D_8003001C, *volatile D_80030030;
 extern s32 D_80072C20;
-extern u8 D_80075518[], D_80075568[], D_8007558C[];
+extern u8 D_80075518[], gCamera[], D_8007558C[];
 
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 void func_80109A78(s32);
 void func_80231198(void *, f32, Vec48D18 *);
 void func_80231380(void *, void *);
@@ -122,7 +122,7 @@ u8 *__repair_phase_position;
                 func_802D1C9C();
                 D_8002DC50 = 0;
             }
-            func_80109318(0x163, (s32)ACTOR_POS(actor), 0);
+            playSound(0x163, (s32)ACTOR_POS(actor), 0);
             func_80109A78(D_80072C20);
         }
         return;
@@ -184,7 +184,7 @@ modeOne:
         }
         if (func_8026E2F4(0xA7) == 0) {
             if (D_8002D4B0 - 1 < 2U) {
-                func_80109318(0x156, (s32)D_8007558C, 0);
+                playSound(0x156, (s32)D_8007558C, 0);
             }
             func_80248C84();
             actor->trigger = 0;
@@ -192,12 +192,12 @@ modeOne:
         }
         switch (D_8002D4B0) {
         case 1:
-            func_80109318(0x156, (s32)D_8007558C, 0);
+            playSound(0x156, (s32)D_8007558C, 0);
             if (state->active == trigger) {
                 startTrack48D18(state, player, 0, D_80030030, object);
                 position_1 = ACTOR_POS(actor);
-                func_80109318(0x162, (s32)position_1, 0);
-            handle = func_80109318(0x160, (s32)position_1, 1);
+                playSound(0x162, (s32)position_1, 0);
+            handle = playSound(0x160, (s32)position_1, 1);
             selection = 0; 
             D_80072C20 = handle;
             func_8026E82C(ACTOR_POS(state->actors[0]), selection);
@@ -205,17 +205,17 @@ modeOne:
             }
             if (state->actors[0]->player->mode == 0) {
                 state->actors[0]->player->mode = trigger;
-                func_80109318(0x15E, (s32)ACTOR_POS(state->actors[0]), 0);
+                playSound(0x15E, (s32)ACTOR_POS(state->actors[0]), 0);
             }
             break;
 
         case 2:
-            func_80109318(0x156, (s32)D_8007558C, 0);
+            playSound(0x156, (s32)D_8007558C, 0);
             if (state->active == 0) {
                 startTrack48D18(state, player, trigger, D_8003001C, object);
                 position_2 = ACTOR_POS(actor);
-                func_80109318(0x162, (s32)position_2, 0);
-                handle = func_80109318(0x160, (s32)position_2, 1);
+                playSound(0x162, (s32)position_2, 0);
+                handle = playSound(0x160, (s32)position_2, 1);
                 selection = 1;
                 D_80072C20 = handle;
             func_8026E82C(ACTOR_POS(state->actors[0]), selection);
@@ -223,7 +223,7 @@ modeOne:
             }
             if (state->actors[1]->player->mode == 0) {
                 state->actors[1]->player->mode = trigger;
-                func_80109318(0x15E, (s32)ACTOR_POS(state->actors[1]), 0);
+                playSound(0x15E, (s32)ACTOR_POS(state->actors[1]), 0);
             }
             break;
 
@@ -232,8 +232,8 @@ modeOne:
             func_802D2B40(5);
             position_3 = ACTOR_POS(actor);
             D_8002DC50 = trigger;
-            func_80109318(0x162, (s32)position_3, 0);
-            handle = func_80109318(0x160, (s32)position_3, 1);
+            playSound(0x162, (s32)position_3, 0);
+            handle = playSound(0x160, (s32)position_3, 1);
             selection = 1;
             D_80072C20 = handle;
             func_8026E82C(ACTOR_POS(state->actors[0]), selection);
@@ -244,8 +244,8 @@ modeOne:
             func_802D2B40(6);
             __repair_phase_position = ACTOR_POS(actor);
             D_8002DC50 = trigger; 
-            func_80109318(0x162, (s32)__repair_phase_position, 0);
-            handle = func_80109318(0x160, (s32)__repair_phase_position, 1);
+            playSound(0x162, (s32)__repair_phase_position, 0);
+            handle = playSound(0x160, (s32)__repair_phase_position, 1);
             selection = 0; 
             D_80072C20 = handle;
             func_8026E82C(ACTOR_POS(state->actors[0]), selection);
@@ -259,8 +259,8 @@ modeTwo:
             other_2 = *((state->actors) + i);
             if ((u32)(other_2->player->mode - 1) < 2U) {
                 other_2->player->mode = 3;
-                func_80109318(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
-                func_8023DF7C(D_80075568, D_80075518, 0, 10, 40, 2);
+                playSound(0x15D, (s32)ACTOR_POS(*((state->actors) + i)), 0);
+                func_8023DF7C(gCamera, D_80075518, 0, 10, 40, 2);
             }
         }
         if (endTime48D18() <= player->time) {
@@ -272,7 +272,7 @@ finish:
                 func_802D1C9C();
                 D_8002DC50 = 0;
             }
-            func_80109318(0x163, (s32)ACTOR_POS(actor), 0);
+            playSound(0x163, (s32)ACTOR_POS(actor), 0);
             func_80109A78(D_80072C20);
         }
 }

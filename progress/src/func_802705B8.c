@@ -32,7 +32,7 @@ typedef struct { u8 pad[0x18]; s16 unk18; u8 pad1A[0x1A]; } WeaponInfo;
 
 extern Brain *D_8007AFF8;
 extern Actor *D_8006A4FC;
-extern Actor D_80075568;
+extern Actor gCamera;
 extern Node *D_80036944;
 extern s32 *D_8003694C;
 extern s32 D_800311FC;
@@ -141,12 +141,12 @@ void func_802705B8(s32 arg0) {
         func_8026F800(D_8007AFF8->unk3B);
         return;
     }
-    D_8007AFF8->dest.x = D_80075568.pos.x;
-    D_8007AFF8->dest.y = D_80075568.pos.y;
-    D_8007AFF8->dest.z = D_80075568.pos.z;
-    to.x = D_80075568.pos.x;
-    to.y = D_80075568.pos.y + -70.0f;
-    to.z = D_80075568.pos.z;
+    D_8007AFF8->dest.x = gCamera.pos.x;
+    D_8007AFF8->dest.y = gCamera.pos.y;
+    D_8007AFF8->dest.z = gCamera.pos.z;
+    to.x = gCamera.pos.x;
+    to.y = gCamera.pos.y + -70.0f;
+    to.z = gCamera.pos.z;
     from.x = D_8006A4FC->pos.x;
     from.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->kind].height + 60.000004f;
     if (D_8007AFF8->kind == 0x1F) {

@@ -57,7 +57,7 @@ typedef struct {
 } KindInfo;
 
 extern KindInfo D_00212078[];
-extern s32 *D_8002C1B0;
+extern s32 *loadedObject;
 extern s32 D_80036B9C[];
 extern f32 D_800373B8[];
 extern RingActor *D_8007AFF8;
@@ -293,7 +293,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
     }
     if (ring->count != 0 && D_8007DB98 == 0)
     {
-      D_8002C1B0 = D_80036B9C;
+      loadedObject = D_80036B9C;
       spA0[1].x = 0.0f;
       spA0[3].x = 0.0f;
       cc = 5.0f;
@@ -383,11 +383,11 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
             p->x += sp120.x;
             p->y += sp120.y;
             p->z += sp120.z;
-            func_80222BA8(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], D_8002C1B0);
+            func_80222BA8(dl + j * 16, p->x, p->y, p->z, 0, 0, 0, sp160[j][0], sp160[j][1], sp160[j][2], sp160[j][3], loadedObject);
           }
-          if (D_8002C1B0 != NULL)
+          if (loadedObject != NULL)
           {
-            func_8021E81C(dl, 0, 0, 5, 0, D_8002C1B0);
+            func_8021E81C(dl, 0, 0, 5, 0, loadedObject);
           }
           if (ring->height[ic] < (D_800373B8[(ic + 1) % 3]))
           {

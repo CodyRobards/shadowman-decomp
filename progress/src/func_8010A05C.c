@@ -26,7 +26,7 @@ extern u8 D_8007558C[];
 
 void func_80107D8C(s32, s16, s32, s32);
 s32 func_80108B80(void);
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 void func_80109A78(s32);
 s32 func_8026E2F4(s32);
 
@@ -44,9 +44,9 @@ void func_8010A05C(void)
     if (!D_8004DF42.active) {
         if (D_800755F8) {
             if (!D_8005E9D8) {
-                D_8004DF42.handle = func_80109318(0x149, (s32)D_8007558C, 1);
+                D_8004DF42.handle = playSound(0x149, (s32)D_8007558C, 1);
             } else {
-                D_8004DF42.handle = func_80109318(0x141, (s32)D_8007558C, 1);
+                D_8004DF42.handle = playSound(0x141, (s32)D_8007558C, 1);
             }
             if (D_8004DF42.handle != -1) {
                 D_8004DF42.active = 1;

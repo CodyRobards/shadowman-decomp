@@ -10,14 +10,14 @@ extern s32 D_80074BF4, D_800458F0, D_80074BB0;
 extern G D_8007DB78;
 extern volatile s16 D_8004DF18;
 extern s16 D_8004DF40;
-extern P *D_8005EA2C;
+extern P *gView;
 
 void func_80109AD4(Obj *a) {
     S *s = a->p;
 
     if ((D_80074BF4 & 1) && D_800458F0 == 0 && D_8007DB78.unk6 != 1 && D_8007DB78.unk8C != 5 &&
         s != 0 && s->state != 2 && s->id != D_8004DF18 &&
-        func_80231D44(D_8005EA2C->x, D_8005EA2C->y, D_8005EA2C->z, s->box)) {
+        func_80231D44(gView->x, gView->y, gView->z, s->box)) {
         if (s->state == 1) {
             s->state = 2;
             return;

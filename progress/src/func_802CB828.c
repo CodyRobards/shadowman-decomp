@@ -44,7 +44,7 @@ extern Tbl802CB828 D_80044EB0;
 extern s32 D_800458B0;
 extern void *D_80061A10;
 extern u8 D_80075518[];
-extern Cam802CB828 D_80075568;
+extern Cam802CB828 gCamera;
 s32 func_802CB828(void)
 {
   f32 lo;
@@ -93,7 +93,7 @@ s32 func_802CB828(void)
       if ((p->y < hi) && (lo < p->y))
       {
         a = sqrtf(p->x, p->z) * scale;
-        a -= D_80075568.rotY;
+        a -= gCamera.rotY;
         { f32 z = zero; while (a < z) { a += full; } }
 
         while (full < a)
@@ -136,7 +136,7 @@ s32 func_802CB828(void)
       }
       if ((y < hi) && (lo < y))
       {
- do { a = sqrtf(p->x, p->z) * scale; a -= D_80075568.rotY; { f32 z = zero; while (a < z) { a += full; } } while (full < a) { a -= full; } if (((*((f32 *) 0x2186C4)) < a) && (a < q1)) { snd = 0x6D; } else if ((q1 <= a) && (a < q2)) { snd = 0x6E; } else if ((q2 <= a) && (a < (*((f32 *) 0x2186C8)))) { snd = 0x6C; } else { snd = 0x6B; } } while (0);
+ do { a = sqrtf(p->x, p->z) * scale; a -= gCamera.rotY; { f32 z = zero; while (a < z) { a += full; } } while (full < a) { a -= full; } if (((*((f32 *) 0x2186C4)) < a) && (a < q1)) { snd = 0x6D; } else if ((q1 <= a) && (a < q2)) { snd = 0x6E; } else if ((q2 <= a) && (a < (*((f32 *) 0x2186C8)))) { snd = 0x6C; } else { snd = 0x6B; } } while (0);
       }
     }
   }
@@ -145,7 +145,7 @@ s32 func_802CB828(void)
   {
     if (D_800458B0 == 0)
     {
-      func_8023DF7C(&D_80075568, D_80075518, snd, 10, 50, 2);
+      func_8023DF7C(&gCamera, D_80075518, snd, 10, 50, 2);
       D_800458B0 = 1;
     }
     return 1;

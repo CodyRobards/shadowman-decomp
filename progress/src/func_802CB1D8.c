@@ -10,10 +10,10 @@ typedef struct {
 typedef struct { u8 pad[0x8C]; s32 hit; void *object; } Collision;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 pad30; f32 matrix[3][3]; } Model;
 extern s32 D_8002D420, D_800458C8, D_80052774, D_80061A10, D_8006A588, D_8006A5B4;
-extern s32 D_8002DBD0[];
+extern s32 gActorSlots[];
 extern Collision D_8006A510;
 extern Player D_80075518;
-extern char D_80075568[], D_80075598[];
+extern char gCamera[], D_80075598[];
 extern Vec3 D_8007558C;
 
 void func_8023DF7C(void *, Player *, s32, s32, s32, s32);
@@ -74,40 +74,40 @@ void func_802CB1D8(void) {
         }
     }
 
-    status = D_8002DBD0;
+    status = gActorSlots;
     if (status[2]) left = 0;
     if (status[6]) right = 0;
     player = &D_80075518;
     if (player->state == 0x1A) {
-        if (!left) func_8023DF7C(D_80075568, player, 0x3F, 0xA, 0x46, 2);
-        if (!right) func_8023DF7C(D_80075568, player, 0x3E, 0xA, 0x46, 2);
+        if (!left) func_8023DF7C(gCamera, player, 0x3F, 0xA, 0x46, 2);
+        if (!right) func_8023DF7C(gCamera, player, 0x3E, 0xA, 0x46, 2);
     } else if (player->state == 0x3E) {
-        if (right && left) func_8023DF7C(D_80075568, player, 0xA4, 0xA, 0x14, 2);
+        if (right && left) func_8023DF7C(gCamera, player, 0xA4, 0xA, 0x14, 2);
         if (!left) {
             if (func_802CB0EC() != 0.0f) {
                 D_80075518.anim->speed = *(f32 *)0x21868C;
-                func_8023DF7C(D_80075568, &D_80075518, 0x40, 0xA, 0x14, 2);
+                func_8023DF7C(gCamera, &D_80075518, 0x40, 0xA, 0x14, 2);
             } else {
                 D_80075518.anim->speed = *(f32 *)0x218694;
-                func_8023DF7C(D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+                func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
             }
         }
     } else if (player->state == 0x3F) {
         if (right) {
             if (left) {
                 player->anim->speed = *(f32 *)0x218690;
-                func_8023DF7C(D_80075568, player, 0xA5, 0xA, 0x14, 2);
+                func_8023DF7C(gCamera, player, 0xA5, 0xA, 0x14, 2);
             }
         } else {
             D_80075518.anim->speed = *(f32 *)0x218694;
-            func_8023DF7C(D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+            func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
         }
     }
 
     func_802C77B4();
     if ((!left && !right) || !func_802C9C58()) {
         D_80075518.anim->speed = *(f32 *)0x218698;
-        func_8023DF7C(D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+        func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
     }
 
     if (D_8002D420 & 2) {
@@ -118,12 +118,12 @@ void func_802CB1D8(void) {
         speed = *(f32 *)0x21869C;
         anim->speed = speed;
         if (func_802CB0EC() != 0.0f) {
-            if (player->state == 0x3E) func_8023DF7C(D_80075568, player, 0x40, 0xA, 0, 2);
-            else if (player->state == 0x3F) func_8023DF7C(D_80075568, player, 0x4A, 0xA, 0, 2);
-            else func_8023DF7C(D_80075568, player, 0x49, 0xA, 0, 2);
+            if (player->state == 0x3E) func_8023DF7C(gCamera, player, 0x40, 0xA, 0, 2);
+            else if (player->state == 0x3F) func_8023DF7C(gCamera, player, 0x4A, 0xA, 0, 2);
+            else func_8023DF7C(gCamera, player, 0x49, 0xA, 0, 2);
         } else {
             player->anim->speed = speed;
-            func_8023DF7C(D_80075568, player, 0x12, 0xA, 0x28, 2);
+            func_8023DF7C(gCamera, player, 0x12, 0xA, 0x28, 2);
             player->unk22 = 0x40;
         }
     }

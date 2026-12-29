@@ -34,9 +34,9 @@ VtxS *func_8021E37C(s32);
 s32 func_8021E81C(void *, s32, s32, s32, s32, void *);
 s32 func_80239A3C(f32);
 u8 *func_80296738(s32);
-extern u8 *D_8002C1B0;
+extern u8 *loadedObject;
 extern f32 D_8002D390[3][3];
-extern Vec3F *D_8005EA2C;
+extern Vec3F *gView;
 extern f32 D_8007DB88[];
 inline static void mtxVec(f32 m00, f32 (*m)[3], Vec3F *out, Vec3F *in)
 {
@@ -74,8 +74,8 @@ void func_80297BDC(Obj97BDC *arg0)
   {
     return;
   }
-  D_8002C1B0 = func_80296738(0x15);
-  if (D_8002C1B0 == NULL)
+  loadedObject = func_80296738(0x15);
+  if (loadedObject == NULL)
   {
     return;
   }
@@ -102,12 +102,12 @@ void func_80297BDC(Obj97BDC *arg0)
   for (i = 3; i != (-1); i--)
   {
     mtxVec(m00, D_8002D390, &tmp, &q.v[i]);
-    vtx[i].x = (tmp.x + arg0->pos.x) - D_8005EA2C->x;
-    vtx[i].y = (tmp.y + arg0->pos.y) - D_8005EA2C->y;
-    vtx[i].z = (tmp.z + arg0->pos.z) - D_8005EA2C->z;
+    vtx[i].x = (tmp.x + arg0->pos.x) - gView->x;
+    vtx[i].y = (tmp.y + arg0->pos.y) - gView->y;
+    vtx[i].z = (tmp.z + arg0->pos.z) - gView->z;
   }
 
-  p = D_8002C1B0;
+  p = loadedObject;
   vtx[0].f6 = 0;
   vtx[0].t = 0;
   vtx[0].s = 0;

@@ -1,4 +1,4 @@
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 f32 randomScaled(f32);
 s32 func_80232BD8(void *, f32, s32);
 void *func_80296BC0(void *, s32, s32 *);
@@ -14,7 +14,7 @@ void func_802A05C8(TimerActor *actor) {
 
     if (timer <= step) {
         if (func_80232BD8(actor, 100.0f, 0)) {
-            func_80109318(0x10E, actor, 0);
+            playSound(0x10E, actor, 0);
             spawn = func_80296BC0(actor, 0, &D_80036D10);
             if (spawn) {
                 f32 random = randomScaled(*(f32 *)0x215EA4);

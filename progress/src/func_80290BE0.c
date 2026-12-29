@@ -50,7 +50,7 @@ extern s32 D_800458F0;
 extern s8 D_8007AFBC;
 extern f32 D_8007B264, D_8007B268, D_8007B26C;
 extern s32 D_80052770[];
-extern s32 D_8002DBD0[];
+extern s32 gActorSlots[];
 extern s32 D_8004EC88[];
 extern s32 D_8002D420;
 extern S108 D_212078[];
@@ -60,7 +60,7 @@ extern f32 D_80075590;
 extern s32 D_8007558C;
 extern char D_80036650[];
 extern char D_80036640[];
-extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } D_80075568;
+extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } gCamera;
 
 s32 func_80268AF8(s32);
 s32 func_8026E2F4(s32);
@@ -164,9 +164,9 @@ void func_80290BE0(void) {
     }
     x = 0;
     if (func_80268AF8(5)) {
-        if (D_8002DBD0[1] == 10) x = D_8002DBD0[3] != 0;
-        if (D_8002DBD0[5] == 10) {
-            if (D_8002DBD0[7] != 0) x = 1;
+        if (gActorSlots[1] == 10) x = gActorSlots[3] != 0;
+        if (gActorSlots[5] == 10) {
+            if (gActorSlots[7] != 0) x = 1;
         }
     }
     func_80275D50(0x30, 0x3D);
@@ -202,9 +202,9 @@ void func_80290BE0(void) {
             Obj *p = D_8007AFF8;
             if (p->f94 == 0) break;
             if (p->f20 != -1) break;
-            p->f70 = D_80075568.f24;
-            p->f74 = D_80075568.f28;
-            p->f78 = D_80075568.f2C;
+            p->f70 = gCamera.f24;
+            p->f74 = gCamera.f28;
+            p->f78 = gCamera.f2C;
             p->f44 |= 0x40;
             func_802776D8(0x18);
         }

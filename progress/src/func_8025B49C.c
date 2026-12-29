@@ -1,5 +1,5 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 void func_8023A0DC(f32, f32, f32, f32 *, void *);
 void func_80254840(void *, f32);
 void func_8026E4CC(void *, s32);
@@ -33,7 +33,7 @@ void func_8025B49C(void *arg0) {
         if (M2C_FIELD(temp_s0, s16 *, 0x7A) == 1) {
             M2C_FIELD(temp_s1, s32 *, 0) = 2;
             M2C_FIELD(temp_s1, s32 *, 4) = M2C_FIELD(temp_s0, s16 *, 0x7C);
-            func_80109318(0x170, (u8 *)temp_s0 + 0x24, 0);
+            playSound(0x170, (u8 *)temp_s0 + 0x24, 0);
             func_8026E4CC(temp_s0, 0x7F);
             return;
         }

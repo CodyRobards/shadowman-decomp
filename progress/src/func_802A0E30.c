@@ -11,7 +11,7 @@ f32 func_80113BE0(f32);
 Vert *func_8021E37C(s32);
 void func_8022E6D0(Vert *, s32, s32, Particle *);
 Frame *func_80296738(s32);
-extern Frame *D_8002C1B0;
+extern Frame *loadedObject;
 extern Timer D_8007DB78;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
 
@@ -33,8 +33,8 @@ void func_802A0E30(Particle *p) {
         p->frame = (s32) (p->maxLife - 1.0f);
         p->life = 0.0f;
     }
-    D_8002C1B0 = func_80296738(0x2D);
-    if (D_8002C1B0 != NULL) {
+    loadedObject = func_80296738(0x2D);
+    if (loadedObject != NULL) {
         v = func_8021E37C(4);
         if (v != NULL) {
             frame = p->frame;
@@ -60,16 +60,16 @@ void func_802A0E30(Particle *p) {
                 color = PACK(a, a, a, a);
             }
             v[0].flag = 0;
-            v[0].s = D_8002C1B0[frame].w << 6;
+            v[0].s = loadedObject[frame].w << 6;
             v[0].t = 0;
             v[0].color = color;
             v[1].flag = 0;
-            v[1].s = D_8002C1B0[frame].w << 6;
-            v[1].t = D_8002C1B0[frame].h << 6;
+            v[1].s = loadedObject[frame].w << 6;
+            v[1].t = loadedObject[frame].h << 6;
             v[1].color = color;
             v[2].flag = 0;
             v[2].s = 0;
-            v[2].t = D_8002C1B0[frame].h << 6;
+            v[2].t = loadedObject[frame].h << 6;
             v[2].color = color;
             v[3].flag = 0;
             v[3].t = 0;

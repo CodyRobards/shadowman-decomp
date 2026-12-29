@@ -8,7 +8,7 @@ extern void func_802776D8();
 extern void func_8026FCC4(Vec, Vec, f32);
 extern Weapon D_212078[];
 extern Camera *D_8006A4FC;
-extern Vec D_80075568[];
+extern Vec gCamera[];
 extern Vec D_8007AFC0;
 extern Vec D_8007AFD0;
 extern Actor *D_8007AFF8;
@@ -37,9 +37,9 @@ s32 func_8026FDD8(f32 arg0, s32 arg1) {
                     return 0;
                 }
             }
-            D_8007AFD0.x = D_80075568[3].x;
-            D_8007AFD0.y = D_80075568[3].y + *(f32 *)0x213F34;
-            D_8007AFD0.z = D_80075568[3].z;
+            D_8007AFD0.x = gCamera[3].x;
+            D_8007AFD0.y = gCamera[3].y + *(f32 *)0x213F34;
+            D_8007AFD0.z = gCamera[3].z;
             D_8007AFC0.x = D_8006A4FC->pos.x;
             D_8007AFC0.y = D_8006A4FC->pos.y + D_212078[D_8007AFF8->unk40].unk30 + *(f32 *)0x213F38;
             D_8007AFC0.z = D_8006A4FC->pos.z;
@@ -49,9 +49,9 @@ s32 func_8026FDD8(f32 arg0, s32 arg1) {
             }
         } else {
             if ((D_8007AFF8->unk54 -= 1) <= 0) {
-                D_8007AFF8->unk70.x = D_80075568[3].x;
-                D_8007AFF8->unk70.y = D_80075568[3].y;
-                D_8007AFF8->unk70.z = D_80075568[3].z;
+                D_8007AFF8->unk70.x = gCamera[3].x;
+                D_8007AFF8->unk70.y = gCamera[3].y;
+                D_8007AFF8->unk70.z = gCamera[3].z;
                 func_802776D8(arg1 & 0xFF);
                 D_8007AFF8->unk6C = k;
                 D_8007AFF8->unk44 &= ~0x400;

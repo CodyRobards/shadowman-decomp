@@ -28,7 +28,7 @@ typedef struct {
   u8 pad60[0x24];
   Vec3_AE290 rot;
 } Obj_AE290;
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern s32 D_8002C754;
 extern u8 D_800619F0[];
 s32 func_80296738(s32);
@@ -48,8 +48,8 @@ void func_802AE290(Obj_AE290 *arg0)
   u8 dead;
 
   path = arg0->path;
-  D_8002C1B0 = func_80296738(0x26);
-  if (D_8002C1B0 == 0) {
+  loadedObject = func_80296738(0x26);
+  if (loadedObject == 0) {
     return;
   }
   if (arg0->unk51 != 2) {

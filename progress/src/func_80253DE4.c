@@ -1,4 +1,4 @@
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 func_80109A78(s32);
 s32 func_8026E26C(s32);
 s32 func_8026E2F4(s32);
@@ -33,7 +33,7 @@ void func_80253DE4(void *arg0) {
     case 1:
         if (*(s16 *)((s8 *)s0 + 0x7A) == st) {
             if (func_8026E2F4(0x65) != 0) {
-                *(s32 *)((s8 *)s1 + 0xC) = func_80109318(-1, (u8 *)s0 + 0x24, 1);
+                *(s32 *)((s8 *)s1 + 0xC) = playSound(-1, (u8 *)s0 + 0x24, 1);
                 func_8026E26C(0x9E);
                 *(s32 *)((s8 *)s1 + 0) = 2;
                 return;

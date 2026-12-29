@@ -29,7 +29,7 @@ typedef struct { s32 pad; f32 step; } Step_8029D2F8;
 typedef struct { u8 pad[0x24]; Vec3_8029D2F8 pos; } Cam_8029D2F8;
 extern Time_8029D2F8 D_8007DB78;
 extern Step_8029D2F8 D_8007DB88;
-extern Cam_8029D2F8 D_80075568;
+extern Cam_8029D2F8 gCamera;
 extern s32 D_8002C6C4;
 void func_80260AAC();
 s32 func_80296738(s32);
@@ -44,9 +44,9 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
 
     if (obj->state == 0) {
         obj->vel.y += D_8007DB88.step * *(f32 *)0x215CB4;
-        d.x = obj->pos.x - D_80075568.pos.x;
-        d.y = obj->pos.y - D_80075568.pos.y;
-        d.z = obj->pos.z - D_80075568.pos.z;
+        d.x = obj->pos.x - gCamera.pos.x;
+        d.y = obj->pos.y - gCamera.pos.y;
+        d.z = obj->pos.z - gCamera.pos.z;
         if (d.x * d.x + d.y * d.y + d.z * d.z < *(f32 *)0x215CB8) {
             func_80260AAC();
             obj->state++;

@@ -1,4 +1,4 @@
-extern s32 D_8002DBD0[];
+extern s32 gActorSlots[];
 s32 func_8023B714();
 s32 func_802601F4();
 s32 func_8026E26C();
@@ -34,10 +34,10 @@ void func_8025A9C0(void *arg0) {
             *(u16 *)((s8 *)temp_s0 + 0x7E) &= 0xFBFF;
             *(s32 *)temp_s1 = 2;
             *(s16 *)((s8 *)temp_s0 + 0x7A) = 0;
-            if (D_8002DBD0[1] == temp_a0) {
+            if (gActorSlots[1] == temp_a0) {
                 func_802601F4(1);
                 D_80075F60 = -1;
-            } else if (D_8002DBD0[5] == temp_a0) {
+            } else if (gActorSlots[5] == temp_a0) {
                 func_802601F4(1);
                 D_80075F62 = -1;
             }

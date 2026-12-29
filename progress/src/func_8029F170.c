@@ -74,9 +74,9 @@ typedef struct {
     ProjectVec tail;
 } ProjectScratch;
 
-extern ProjectTexture *D_8002C1B0;
+extern ProjectTexture *loadedObject;
 extern s32 D_8005EA14, D_8006A5B4;
-extern ProjectCamera *D_8005EA2C;
+extern ProjectCamera *gView;
 extern ProjectResult D_8006A510;
 extern s8 D_800755D9;
 
@@ -131,7 +131,7 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
     s32 i;
     s32 temp;
 
-    clip = project_transform(&work.start, point, &D_8005EA2C->view);
+    clip = project_transform(&work.start, point, &gView->view);
     temp = clip & ~8;
     if (temp) return;
 
@@ -142,8 +142,8 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
 
     D_8006A5B4 = arg4;
     hit = func_802403D4(&work.start, &work.end, 1.0f);
-    D_8002C1B0 = func_80296738(0x1A);
-    if (!D_8002C1B0) return;
+    loadedObject = func_80296738(0x1A);
+    if (!loadedObject) return;
 
     result = &D_8006A510;
     if (result->type != 1) return;
@@ -186,14 +186,14 @@ void func_8029F170(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeigh
         work.projected.x = corner[i].x * work.rotation[0] + corner[i].z * work.rotation[2] + work.center.x;
         work.projected.y = corner[i].x * work.rotation[3] + corner[i].z * work.rotation[5] + work.center.y;
         work.projected.z = corner[i].x * work.rotation[6] + corner[i].z * work.rotation[8] + work.center.z;
-        vertices[i].x = (s32)(work.projected.x - D_8005EA2C->origin.x);
-        vertices[i].y = (s32)(work.projected.y - D_8005EA2C->origin.y);
-        vertices[i].z = (s32)(work.projected.z - D_8005EA2C->origin.z);
+        vertices[i].x = (s32)(work.projected.x - gView->origin.x);
+        vertices[i].y = (s32)(work.projected.y - gView->origin.y);
+        vertices[i].z = (s32)(work.projected.z - gView->origin.z);
     }
 
     {
         s32 texCoord;
-        p8002C1B0 = D_8002C1B0;
+        p8002C1B0 = loadedObject;
         vertices[0].flag = 0;
         vertices[0].t = 0;
         vertices[0].s = 0;

@@ -23,7 +23,7 @@ typedef struct
   f32 offX;
   f32 offY;
 } SpriteCam;
-extern SpriteCam *D_8005EA2C;
+extern SpriteCam *gView;
 extern f32 D_80058E20[4][4];
 extern s32 D_80058E08;
 extern s32 D_80058E0C;
@@ -31,10 +31,10 @@ extern s16 D_800569F0;
 extern s16 D_800569F2;
 extern SpriteEntry D_80056A00[];
 void func_8021E744(u32 *);
-void func_8021E990(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 *arg10)
+void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 *arg10)
 {
     s32 *__base_D_80058E08;
-  SpriteCam *cam = D_8005EA2C;
+  SpriteCam *cam = gView;
   f32 zc;
   f32 wc;
   f32 inv;

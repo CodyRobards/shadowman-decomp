@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80075568;
+extern M2C_UNK gCamera;
 
 void func_802BA388(void) {
     M2C_UNK *__base_D_80075568;
-    __base_D_80075568 = &D_80075568;
+    __base_D_80075568 = &gCamera;
     M2C_FIELD(__base_D_80075568, f32 *, 0x18) = (f32) (M2C_FIELD(__base_D_80075568, f32 *, 0x18) + *(f32 *)0x217F30);
 }
 

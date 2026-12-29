@@ -11,7 +11,7 @@ extern s32 D_80072BD8;
 extern s32 D_80072C18;
 extern f32 D_800754F0;
 extern s32 D_80075518;
-extern Player D_80075568;
+extern Player gCamera;
 
 void func_802CC460(u32 count) {
     Vec3f pos;
@@ -26,14 +26,14 @@ void func_802CC460(u32 count) {
     for (i = 0; i < n; i++) {
         offset.x = offset.y = offset.z = 0.0f;
         func_8023E724(&D_80075518, bones[i], &offset, &joint);
-        if (D_800754F0 + (D_80075568.pos.y - joint.y) - 93.0f > 0.0f) {
+        if (D_800754F0 + (gCamera.pos.y - joint.y) - 93.0f > 0.0f) {
             for (j = 0; j < each; j++) {
                 pos.x = joint.x + randomOffset(0.64f);
                 pos.y = joint.y + randomOffset(0.64f);
                 pos.z = joint.z + randomOffset(0.64f);
-                vel.x = D_80075568.vel.x * randomScaled(1.0f);
-                vel.y = D_80075568.vel.y * randomScaled(1.0f);
-                vel.z = D_80075568.vel.z * randomScaled(1.0f);
+                vel.x = gCamera.vel.x * randomScaled(1.0f);
+                vel.y = gCamera.vel.y * randomScaled(1.0f);
+                vel.z = gCamera.vel.z * randomScaled(1.0f);
                 func_802978E4(&pos, &vel, D_8005E6E8);
             }
         }

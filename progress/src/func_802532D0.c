@@ -11,12 +11,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80109318(M2C_UNK, void *, M2C_UNK);
+s32 playSound(M2C_UNK, void *, M2C_UNK);
 M2C_UNK func_80109A78(s32);
 void func_8023A0DC(f32, f32, f32, void *, void *);
 M2C_UNK func_80254840(void *, f32);
 extern s32 D_8002DDA4;
-extern void *D_8005EA2C;
+extern void *gView;
 extern f32 D_80074BC0;
 
 #define sp18 (*(f32 *)(sp + 0x0))
@@ -51,8 +51,8 @@ void func_802532D0(void *arg0) {
     case 3:
         if (M2C_FIELD(temp_s1, s16 *, 0x7A) == 1) {
             ((__repair_field_0 *)temp_s0)->value = 4U;
-            func_80109318(0xF0, D_8005EA2C, 0);
-            D_8002DDA4 = func_80109318(-1, temp_s1 + 0x24, 1);
+            playSound(0xF0, gView, 0);
+            D_8002DDA4 = playSound(-1, temp_s1 + 0x24, 1);
             return;
         }
         return;

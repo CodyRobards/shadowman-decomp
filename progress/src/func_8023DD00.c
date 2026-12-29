@@ -16,7 +16,7 @@ typedef struct {
 extern s32 D_80052774;
 extern s32 D_8006A4FC;
 extern s32 D_8006A504;
-extern u8 D_80075568[];
+extern u8 gCamera[];
 void func_8022F9D8(Seq *);
 void func_80239AEC(f32 *, f32 *);
 void func_8023B094(void *);
@@ -28,7 +28,7 @@ void func_8023DD00(u8 *arg0, Obj *obj) {
 
     D_8006A4FC = (s32)arg0;
     func_80239AEC((f32 *)(arg0 + 0x18), (f32 *)(arg0 + 0x34));
-    if (arg0 == D_80075568) {
+    if (arg0 == gCamera) {
         func_8023B094(arg0);
     }
     for (i = 0; i < 3; i++) {

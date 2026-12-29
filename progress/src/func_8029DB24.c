@@ -17,7 +17,7 @@ typedef struct {
     s8 index;
 } TrailObj;
 extern TrailSet *D_8007BB24;
-extern s32 *D_8002C1B0;
+extern s32 *loadedObject;
 extern s32 D_80036B9C;
 void *func_8021E37C(s32);
 s32 func_80222D10(void *, u32, s32, s32 *, void *);
@@ -66,7 +66,7 @@ void func_8029DB24(TrailObj *obj)
     } else {
         alpha = 200.0f;
     }
-    D_8002C1B0 = &D_80036B9C;
+    loadedObject = &D_80036B9C;
     b = alpha;
     a = b;
     color = ((u8 *) &a)[3] + 0x6415DA00;
@@ -118,6 +118,6 @@ void func_8029DB24(TrailObj *obj)
  j++; count += 4;
  } while (j < m);
  }
-        func_80222D10(vtx, count, 4, D_8002C1B0, obj);
+        func_80222D10(vtx, count, 4, loadedObject, obj);
     }
 }

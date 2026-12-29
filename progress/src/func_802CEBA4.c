@@ -1,6 +1,6 @@
 void *func_8025BA08(f32 *, void *, s32, s32, s32, s32 *);
 extern s32 D_203AEC;
-extern f32 D_80075568[];
+extern f32 gCamera[];
 typedef struct { f32 x, y, z; } V3_CEBA4;
 void func_802CEBA4(void *arg0)
 {
@@ -12,9 +12,9 @@ void func_802CEBA4(void *arg0)
     f32 x, y, z;
     if (*(s16 *)((u8 *)arg0 + 0x14) == 0x24) {
         obj = *(u8 **)((u8 *)arg0 + 8);
-        x = *(f32 *)(obj + 0x24) - D_80075568[9];
-        y = *(f32 *)(obj + 0x28) - D_80075568[10];
-        z = *(f32 *)(obj + 0x2C) - D_80075568[11];
+        x = *(f32 *)(obj + 0x24) - gCamera[9];
+        y = *(f32 *)(obj + 0x28) - gCamera[10];
+        z = *(f32 *)(obj + 0x2C) - gCamera[11];
         if (x * x + y * y + z * z < *(f32 *)0x218848) {
             m = (f32 *)(obj + 0x34);
             in.x = 0.0f;

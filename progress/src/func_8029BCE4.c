@@ -18,10 +18,10 @@ typedef struct {
 typedef struct { u8 pad0[0x14]; f32 dt; } T_BCE4;
 typedef struct { u8 b[0x10]; } E_BCE4;
 extern T_BCE4 D_8007DB78;
-extern E_BCE4 *D_8002C1B0;
+extern E_BCE4 *loadedObject;
 E_BCE4 *func_80296738(s32);
 void func_80297174(void *, s32);
-void func_8021E990(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
+void spawnSprite(f32, f32, f32, f32, f32, f32, u8, u8, u8, u8, void *);
 
 static inline u32 ftou_a(f32 f)
 {
@@ -63,17 +63,17 @@ void func_8029BCE4(P_BCE4 *p) {
     if (p->life <= 0.0f) {
         p->life = 0.0f;
     }
-    D_8002C1B0 = func_80296738(p->type);
-    if (D_8002C1B0 != NULL) {
+    loadedObject = func_80296738(p->type);
+    if (loadedObject != NULL) {
         a = ftou_a(p->life / p->maxLife * p->unk10);
         for (i = 0; i < 4; i++) {
             color[i][0] = color[i][1] = color[i][2] = color[i][3] = a;
         }
         frame = ftou_b(p->frame);
-        if (D_8002C1B0 != NULL) {
-            func_8021E990(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BD4,
+        if (loadedObject != NULL) {
+            spawnSprite(p->x, p->y, p->z, p->size, p->size, *(f32 *)0x215BD4,
                           color[0][0], color[0][1], color[0][2], color[0][3],
-                          &D_8002C1B0[frame]);
+                          &loadedObject[frame]);
         }
     }
 }

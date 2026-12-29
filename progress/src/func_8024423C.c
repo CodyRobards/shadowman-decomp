@@ -49,7 +49,7 @@ typedef struct {
 } EventFlag;
 
 extern s32 D_800753E4;
-extern EventActor D_80075518, D_80075568;
+extern EventActor D_80075518, gCamera;
 extern EventFlag *D_80075510;
 extern s16 D_8002C110, D_8002C112;
 extern s32 D_8002D488, D_8002D48C, D_8002D554[];
@@ -59,7 +59,7 @@ extern u32 D_8006A9C0;
 extern s32 D_8006A9C4, D_8006A9C8, D_8006A9CC, D_8006A9D0;
 
 void func_80108AAC(s16, s32, s32);
-s32 func_80109318(s16, EventVec *, s32);
+s32 playSound(s16, EventVec *, s32);
 void func_80109A78(s32);
 u32 randomNext(void);
 void func_8021FB8C();
@@ -102,13 +102,13 @@ s32 func_8024423C(EventState *event)
             break;
         }
         if (func_80245684(event)) {
-            D_8006A9C8 = func_80109318(0xD6, &actor->origin, 1);
+            D_8006A9C8 = playSound(0xD6, &actor->origin, 1);
             D_8006A9D0 = 0;
             func_80293208(event);
             D_8002D488 = 1;
             func_80268E6C(4, -10100);
             func_802C0C1C(1);
-            func_8023DF7C(&D_80075568, &D_80075518, 0x76, 10, 70, 2);
+            func_8023DF7C(&gCamera, &D_80075518, 0x76, 10, 70, 2);
             timing->span = 3;
             event->ticks = 120;
             D_8006A9C0 = 0;
@@ -116,7 +116,7 @@ s32 func_8024423C(EventState *event)
             event->state = 2;
             event->limit = event->scale * 100;
             D_8002D48C = event->limit;
-            D_8006A9CC = func_80109318(0xD5, &D_80075568.origin, 1);
+            D_8006A9CC = playSound(0xD5, &gCamera.origin, 1);
             D_8006A9C4 = 255;
             D_80075510->state = 1;
         }
@@ -166,21 +166,21 @@ s32 func_8024423C(EventState *event)
                     flags[0] &= ~0x20;
                     flags[0] &= ~0x80;
                     func_80108AAC(0x70, 0x3F, 0x7FFF);
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x78, 10, 30, 2);
+                    func_8023DF7C(&gCamera, &D_80075518, 0x78, 10, 30, 2);
                     actor->phase = 1;
                     timing->span = 2;
                     control->mode = 2;
                     func_80109A78(D_8006A9C8);
                     func_80109A78(D_8006A9CC);
-                    func_80109318(0xD4, &actor->origin, 0);
+                    playSound(0xD4, &actor->origin, 0);
                     coord = actor->coord;
                     func_8023A0DC(coord->x, coord->y, coord->z, &position, actor->matrix);
                     position.x += actor->translation.x;
                     position.y += actor->translation.y;
                     position.z += actor->translation.z;
-                    direction.x = D_80075568.origin.x - position.x;
-                    direction.y = (D_80075568.origin.y + *(f32 *)0x2028C4) - position.y;
-                    direction.z = D_80075568.origin.z - position.z;
+                    direction.x = gCamera.origin.x - position.x;
+                    direction.y = (gCamera.origin.y + *(f32 *)0x2028C4) - position.y;
+                    direction.z = gCamera.origin.z - position.z;
                     spread = *(f32 *)0x2028C8;
                     func_8025D960(&direction);
                     for (i = 25; i >= 0; i--) {
@@ -199,8 +199,8 @@ s32 func_8024423C(EventState *event)
                     }
                     goto penalty;
                 } else {
-                    func_8023DF7C(&D_80075568, &D_80075518, 0x77, 10, 30, 2);
-                    func_80109318(0xCE, &D_80075568.origin, 0);
+                    func_8023DF7C(&gCamera, &D_80075518, 0x77, 10, 30, 2);
+                    playSound(0xCE, &gCamera.origin, 0);
                     control->mode = 0;
                     event->state = 0;
                     D_8002D488 = 0;

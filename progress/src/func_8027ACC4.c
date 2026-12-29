@@ -8,7 +8,7 @@ void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
 void func_802A5EC4(V3 *, V3 *, void *, s32, s32, s32);
 extern char D_217B6C[];
 extern Obj *D_8006A4FC;
-extern Obj D_80075568;
+extern Obj gCamera;
 extern u8 *D_8007AFF8;
 
 void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
@@ -37,9 +37,9 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     zv.y = zero;
     zv.z = zero;
     func_802A1A98(&off, &zv, &rot, 0x14, *(f32 *)0x2144E0, *(f32 *)0x2144E0, 0);
-    pos.x = D_80075568.pos.x;
-    pos.y = D_80075568.pos.y;
-    pos.z = D_80075568.pos.z;
+    pos.x = gCamera.pos.x;
+    pos.y = gCamera.pos.y;
+    pos.z = gCamera.pos.z;
     randomNext();
     randomNext();
     ang = D_8006A4FC->f1C - func_80236880(&pos, &D_8006A4FC->pos);
@@ -55,9 +55,9 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
         t = a;
         b = (s32)randomNext() % n + 1;
         t -= *(f32 *)0x2144F4;
-        out.x = D_80075568.pos.x - D_8006A4FC->pos.x + t;
-        { f32 bf; bf = (f32)b - *(f32 *)0x2144F4; out.y = (D_80075568.pos.y - D_8006A4FC->pos.y) + bf; }
-        out.z = D_80075568.pos.z - D_8006A4FC->pos.z - t;
+        out.x = gCamera.pos.x - D_8006A4FC->pos.x + t;
+        { f32 bf; bf = (f32)b - *(f32 *)0x2144F4; out.y = (gCamera.pos.y - D_8006A4FC->pos.y) + bf; }
+        out.z = gCamera.pos.z - D_8006A4FC->pos.z - t;
     } else {
         func_8023A0DC(0.0f, 0.0f, -200.0f, &out, D_8006A4FC->rot);
     } } while (0); } while (0);

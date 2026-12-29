@@ -14,7 +14,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 f32 randomOffset(f32); s32 func_802A6448(void*); s32 func_802A6808(); s32 func_802A7E94(void*,s32*,f32,s32,s32,s32,s32);
-extern s32 D_80036B1C; extern void *D_8005EA2C; extern s32 D_8007DB88;
+extern s32 D_80036B1C; extern void *gView; extern s32 D_8007DB88;
 typedef struct {f32 x,y,z;} R;
 void func_802B4E28(void *arg0) {
 s32 *base; f32 temp_f0,temp_f20,temp_f21,temp_f22,temp_f22_2,temp_f2,temp_f5; void *temp_v0; f32 temp;
@@ -24,9 +24,9 @@ temp_f20=*(f32*)0x216AB8;
 temp_v0=*(void* volatile*)((s8*)temp_v0+0x7c14);
 temp_f22=*(f32*)((s8*)temp_v0+0x10); temp_f21=*(f32*)((s8*)temp_v0+8);
 
-((R*)D_8005EA2C)->x += randomOffset(temp_f20);
-((R*)D_8005EA2C)->y += randomOffset(temp_f20);
-((R*)D_8005EA2C)->z += randomOffset(temp_f20);
+((R*)gView)->x += randomOffset(temp_f20);
+((R*)gView)->y += randomOffset(temp_f20);
+((R*)gView)->z += randomOffset(temp_f20);
 temp=*(f32*)((s8*)arg0+0x30);
 temp_f5=*(f32*)((s8*)arg0+0x2c);
 temp_f2=*(f32*)0x216ABC;

@@ -8,7 +8,7 @@ extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
 s32 randomNext(void);
 void func_802A6508(void *, s32);
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 
 void func_802B6E54(u8 *arg0)
 {
@@ -42,7 +42,7 @@ void func_802B6E54(u8 *arg0)
             break;
         case 2:
         case 17:
-            func_80109318(-1, arg0 + 0x54, 0);
+            playSound(-1, arg0 + 0x54, 0);
             break;
     }
 }

@@ -3,7 +3,7 @@ f32 func_802401D0(f32 *, f32 *, s32);
 extern s32 D_8002D390;
 extern s32 D_8006A510;
 extern s32 D_8006A5B4;
-extern s32 D_80075568;
+extern s32 gCamera;
 typedef struct 
 {
   float field_0;
@@ -46,7 +46,7 @@ f32 func_802C9F60(void *arg0_in)
   f32 var_fv0;
   s8 *temp2;
 
-  __base_D_80075568 = &D_80075568;
+  __base_D_80075568 = &gCamera;
   arg0 = arg0_in;
   func_80239A3C(*((f32 *) (((s8 *) __base_D_80075568) + 0x1C)));
   temp_fs0f = *((f32 *) 0x2185DC);

@@ -1,4 +1,4 @@
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 void func_802A5EC4(void *, void *, void *, s32, s32, s32);
 extern s32 D_21788C;
 extern s32 D_80052774;
@@ -78,7 +78,7 @@ void func_8024B914(A8024B914 *arg0) {
             data->f18 = 0;
             data->state = 2;
             data->timer = 0;
-            func_80109318(0x1B2, &obj->pos, 0);
+            playSound(0x1B2, &obj->pos, 0);
             if (data->f8 > *(f32 *)0x202E84 && data->fC > *(f32 *)0x202E84) {
                 data->f8 -= *(f32 *)0x202E84;
                 data->fC -= *(f32 *)0x202E84;

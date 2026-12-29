@@ -17,13 +17,13 @@ EffectTexture947 ;
 extern u8 D_80075518 [ ] ;
 extern s32 * D_80036AA8 [ ] ;
 extern EffectVector947 D_80036B1C ;
-extern u8 D_8007B340 [ ] ;
-extern EffectTexture947 * D_8002C1B0 [ ] ;
-extern EffectVector947 * D_8005EA2C ;
+extern u8 effectColor [ ] ;
+extern EffectTexture947 * loadedObject [ ] ;
+extern EffectVector947 * gView ;
 s32 randomNext ( void ) ;
 EffectVertex947 * func_8021E37C ( s32 ) ;
 void func_8021E81C ( EffectVertex947 * , s32 , s32 , s32 , s32 , u8 * ) ;
-void func_8021E990 ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
+void spawnSprite ( f32 , f32 , f32 , f32 , f32 , f32 , s32 , s32 , s32 , s32 , EffectTexture947 * ) ;
 void func_80239AEC ( f32 * , f32 * ) ;
 void func_8023E724 ( void * , s32 , EffectVector947 * , EffectVector947 * ) ;
 EffectTexture947 * func_80296738 ( s32 ) ;
@@ -56,8 +56,8 @@ volatile f32 framePad ;
 s32 count ;
 float temp ;
 do {
-D_8002C1B0 [ 0 ] = func_80296738 ( 0x1C ) ;
-if ( D_8002C1B0 [ 0 ] != NULL ) {
+loadedObject [ 0 ] = func_80296738 ( 0x1C ) ;
+if ( loadedObject [ 0 ] != NULL ) {
 func_8023E724 ( D_80075518 , * D_80036AA8 [ part ] , & D_80036B1C , & origin ) ;
 count = 2 ;
 do {
@@ -65,15 +65,15 @@ point = origin ;
 point . x += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
 point . y += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
 point . z += ( f32 ) ( randomNext ( ) % 32 - 16 ) ;
-texture_1 = D_8002C1B0 [ 0 ] ;
+texture_1 = loadedObject [ 0 ] ;
 if ( texture_1 != NULL ) {
-func_8021E990 ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , D_8007B340 [ 0 ] , D_8007B340 [ 1 ] , D_8007B340 [ 2 ] , D_8007B340 [ 3 ] , texture_1 ) ;
+spawnSprite ( point . x , point . y , point . z , size , size , * ( f32 * ) 0x215858 , effectColor [ 0 ] , effectColor [ 1 ] , effectColor [ 2 ] , effectColor [ 3 ] , texture_1 ) ;
 }
 }
 while ( -- count > 0 ) ;
 }
-D_8002C1B0 [ 0 ] = func_80296738 ( 2 ) ;
-if ( D_8002C1B0 [ 0 ] == NULL ) return ;
+loadedObject [ 0 ] = func_80296738 ( 2 ) ;
+if ( loadedObject [ 0 ] == NULL ) return ;
 vertex = func_8021E37C ( 12 ) ;
 count = 3 ;
 if ( vertex == NULL ) return ;
@@ -93,7 +93,7 @@ point . z = ( f32 ) ( randomNext ( ) % 32 - 24 ) ;
 px = *(volatile f32 *)&point . x ;
 m00 = *(volatile f32 *)&matrix [ 0 ] [ 0 ] ;
 rotate_effect_point ( & rotated , & point , matrix , m00 , px ) ;
-camera = D_8005EA2C ;
+camera = gView ;
 translate_effect_point ( & rotated , & origin ) ;
 set_effect_vertex ( vertex , & rotated , camera ) ;
 point . y += span ;
@@ -115,7 +115,7 @@ end -> x = ( s32 ) ( rotated . x - camera -> x ) ;
 end -> y = ( s32 ) ( rotated . y - camera -> y ) ;
 z = rotated . z ;
 camera_z = camera -> z ;
-texture_2 = D_8002C1B0 [ 0 ] ;
+texture_2 = loadedObject [ 0 ] ;
 z -= camera_z ;
 end -> z = ( s32 ) z ;
 }

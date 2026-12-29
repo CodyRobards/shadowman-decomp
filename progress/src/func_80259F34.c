@@ -3,7 +3,7 @@ typedef struct { s16 f0; u8 pad_2[2]; f32 px, py, pz; f32 f10; f32 f14; f32 f18;
 typedef struct { s32 state; u8 pad4[0xC]; V3 saved; u8 pad1C[0x10]; Rec *recs[3]; } Data;
 typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[0x3C]; Data *data; u8 pad70; s8 f71; u8 pad72[8]; s16 f7A; } Obj;
 typedef struct { u8 pad0[8]; Obj *obj; } Actor;
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 func_80237428();
 extern s32 D_8002D2B4;
 extern V3 D_8002DFD8[];
@@ -30,7 +30,7 @@ void func_80259F34(Actor *arg0) {
         if (obj->f7A == 1) {
             obj->pos = data->saved;
             data->state = 2;
-            func_80109318(0x174, D_8002E008, 0);
+            playSound(0x174, D_8002E008, 0);
         }
         break;
     case 2:

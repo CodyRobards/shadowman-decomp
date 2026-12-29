@@ -12,7 +12,7 @@ extern f32 D_8002D410;
 extern f32 D_8002D414;
 extern f32 D_80074BC0;
 extern S_D_80075518 D_80075518;
-extern s32 D_80075568;
+extern s32 gCamera;
 void func_802C392C(void);
 
 void func_802C3934(f32 arg0) {
@@ -26,7 +26,7 @@ void func_802C3934(f32 arg0) {
         return;
     }
     if (flags & 4) {
-        g = (u8 *)&D_80075568;
+        g = (u8 *)&gCamera;
         FLD(g, 0x1C) -= ((2.0f * D_80074BC0) * arg0) * D_8002D410;
         if (D_80075518.mode == 4) {
             t = *(f32 *)0x2183EC;
@@ -40,7 +40,7 @@ void func_802C3934(f32 arg0) {
             FLD(D_80075518.obj, 0x108) += (*(f32 *)0x2183F4 - FLD(D_80075518.obj, 0x108)) * t;
         }
     } else if (flags & 8) {
-        g = (u8 *)&D_80075568;
+        g = (u8 *)&gCamera;
         FLD(g, 0x1C) += ((2.0f * D_80074BC0) * arg0) * D_8002D414;
         if (D_80075518.mode == 4) {
             t = *(f32 *)0x2183FC;

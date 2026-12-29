@@ -1,6 +1,6 @@
 extern char D_8007DB8C[];
 #define arg0 p
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 func_80232BD8(void *, s32, s32);
 f32 func_8023B800(void *, s32 *);
 s32 func_80267F78(f32, void *, s32, s32);
@@ -29,7 +29,7 @@ void func_802A0B68(u8 *p)
   {
     if ((*((f32 *) (p + 0x54))) <= (*((f32 *) 0x215EFC)))
     {
-      func_80109318(0x18B, arg0, 0);
+      playSound(0x18B, arg0, 0);
       *((s8 *) (p + 0x73)) = 1;
       *((f32 *) (p + 0x54)) = (f32) (*((f32 *) (p + 0xC)));
     }

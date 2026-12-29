@@ -3,13 +3,13 @@ typedef struct { u8 pad0[0x24]; V_802BF5B4 pos; u8 pad30[0x10]; } M_802BF5B4;
 typedef struct { u8 pad0[4]; s16 unk4; u8 pad6[0x3A]; M_802BF5B4 *unk40; } G_802BF5B4;
 typedef struct { u8 pad0[0x24]; V_802BF5B4 unk24; u8 pad30[0x50]; s32 unk80; } O_802BF5B4;
 typedef struct { u8 pad0[8]; O_802BF5B4 *unk8; } A_802BF5B4;
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern f32 D_80045440;
 extern s16 D_80045624[];
-extern u8 *D_8005EA2C;
+extern u8 *gView;
 extern s32 D_80072C18;
 extern s32 D_80074BF4;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern G_802BF5B4 D_80075518;
 extern u8 D_8007BDF8;
 extern s32 D_8007BE14;
@@ -32,7 +32,7 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
     s32 n;
 
     if (D_80074BF4 & 2) {
-        if (D_80075518.unk4 != 0xB0 && D_8007BDF8 != 0 && D_800752D0 == 0) {
+        if (D_80075518.unk4 != 0xB0 && D_8007BDF8 != 0 && gAltViewActive == 0) {
             obj = arg0->unk8;
             if (D_80045440 > 0.0f) {
                 m = (M_802BF5B4 *)((D_80072C18 << 6) + (s32)D_80075518.unk40);
@@ -44,14 +44,14 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
                 }
             }
             obj->unk24 = D_8007BE38;
-            func_802397D0(D_8005EA2C + 0x3C);
+            func_802397D0(gView + 0x3C);
             func_8023AFD0(obj);
             func_8023B094(obj);
             func_802398C8(&D_80075518.unk40[D_80072C18], (u8 *)obj + 0x34, sp10);
-            func_802398C8(D_8005EA2C + 0x3C, sp10, D_8005EA2C + 0x3C);
-            D_8002C1B0 = obj->unk80;
+            func_802398C8(gView + 0x3C, sp10, gView + 0x3C);
+            loadedObject = obj->unk80;
             func_802244AC(obj, 1);
-            func_8023981C(D_8005EA2C + 0x3C);
+            func_8023981C(gView + 0x3C);
             n = func_80268AF8(3) / 1000;
             if (n != D_8007BE14) {
                 obj->unk80 = func_8022C730(D_80045624[n], obj->unk80, 0);

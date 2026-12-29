@@ -68,9 +68,9 @@ extern s32 D_80053860;
 extern Gfx *D_8005387C, *D_80056998;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
 extern s32 D_800591E0;
-extern Vec3f *D_8005EA2C;
+extern Vec3f *gView;
 extern s32 D_800753E4;
-extern DebugPlayer D_80075568;
+extern DebugPlayer gCamera;
 
 #define gCmd(pkt, a, b) { Gfx *cmd = (pkt); cmd->words.w0 = (a); cmd->words.w1 = (b); }
 
@@ -143,14 +143,14 @@ void func_8021D5A0(void)
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
                 func_801186D0(debug.position, D_200000,
-                             (s32)D_8005EA2C->x, (s32)D_8005EA2C->y, (s32)D_8005EA2C->z,
+                             (s32)gView->x, (s32)gView->y, (s32)gView->z,
                              time, rate, D_8002D2B4, D_80052774);
             } else {
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
                 func_801186D0(debug.position, D_200000,
-                             (s32)D_80075568.pos.x, (s32)D_80075568.pos.y, (s32)D_80075568.pos.z,
-                             time, rate, D_80075568.mode, D_80052774);
+                             (s32)gCamera.pos.x, (s32)gCamera.pos.y, (s32)gCamera.pos.z,
+                             time, rate, gCamera.mode, D_80052774);
             }
             if (D_8002C270 != 0) {
                 func_801186D0(debug.position, D_20002C, debug.position);

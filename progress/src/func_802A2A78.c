@@ -23,10 +23,10 @@ s32 func_80296738(s32);
 extern u8 D_2A290C[];
 extern u16 D_8002C110;
 extern u16 D_8002C112;
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern u8 D_80036B18;
 extern u8 D_80036BD0[];
-extern C_2A78 *D_8005EA2C;
+extern C_2A78 *gView;
 extern G_2A78 D_8006A510;
 extern s32 D_8006A5B4;
 extern u8 D_8007BAD8[];
@@ -42,8 +42,8 @@ void func_802A2A78(void)
 {
   V3_2A78 start;
   V3_2A78 end;
-  start = D_8005EA2C->pos;
-  func_80239FCC(D_80036BD0, &end, D_8005EA2C->unk3C);
+  start = gView->pos;
+  func_80239FCC(D_80036BD0, &end, gView->unk3C);
   D_8006A5B4 = 3;
   end.x += start.x;
   end.y += start.y;
@@ -56,8 +56,8 @@ void func_802A2A78(void)
   D_8007BB10.y = D_8006A510.unk80.y;
   D_8007BB10.z = D_8006A510.unk80.z;
   func_80266C04(1, D_2A290C);
-  D_8002C1B0 = func_80296738(0x35);
-  if (D_8002C1B0 != 0)
+  loadedObject = func_80296738(0x35);
+  if (loadedObject != 0)
   {
     u16 width = D_8002C110;
     u16 height = D_8002C112;

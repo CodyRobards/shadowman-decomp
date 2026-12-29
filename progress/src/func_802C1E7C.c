@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C1EB4();                            /* extern */
+M2C_UNK evaluateTargetCandidate();                            /* extern */
 extern s32 D_80045890;
 
 void func_802C1E7C(void) {
@@ -22,7 +22,7 @@ void func_802C1E7C(void) {
     D_80045890 = temp_v0;
     if (temp_v0 >= 5) {
         D_80045890 = 0;
-        func_802C1EB4();
+        evaluateTargetCandidate();
     }
 }
 

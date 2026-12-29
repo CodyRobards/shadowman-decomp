@@ -2,14 +2,14 @@ typedef struct { unsigned char pad0[8]; s32 state; void *b; unsigned char pad10[
 extern s32 D_80052774;
 extern s32 func_80245684(A *);
 extern void func_80245614(A *);
-extern void func_80109318(s32,void *,s32);
+extern void playSound(s32,void *,s32);
 extern void func_8023A0DC(f32,f32,f32,void *,void *);
 s32 func_80243D30(A *a) {
 void *b=a->b; s32 mode=a->state;
 switch(mode) {
 case 1:
 if(*(s16*)((char*)b+0x7A)==1) {
-if(func_80245684(a)) { func_80109318(0x170,(char*)b+0x24,0); a->acc=0; a->state=2; }
+if(func_80245684(a)) { playSound(0x170,(char*)b+0x24,0); a->acc=0; a->state=2; }
 } else a->state=0;
 break;
 case 0: break;

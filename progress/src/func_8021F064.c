@@ -14,7 +14,7 @@ extern s32 D_80058E10;
 extern char D_80058E20[];
 extern char D_80058E68[];
 extern char D_80058EA8[];
-extern u8 *D_8005EA2C;
+extern u8 *gView;
 
 typedef struct S_func_8021F064_arg0 {
     char unk_00[0x28];
@@ -33,11 +33,11 @@ void func_8021F064(void) {
     func_8011360C(&sp10);
     sp10.unk_28 = *(f32 *)0x2000B0;
     func_8011365C(&sp10, D_80058E68);
-    func_80222860(D_8005EA2C + 0x3C, &sp10);
+    func_80222860(gView + 0x3C, &sp10);
     func_80103480(D_80058EA8, &sp10, 0x40);
-    sp10.unk_30[0] = *(f32 *)(D_8005EA2C + 0x60);
-    sp10.unk_30[1] = *(f32 *)(D_8005EA2C + 0x64) * *(f32 *)(D_8005EA2C + 0x104);
-    sp10.unk_30[2] = *(f32 *)(D_8005EA2C + 0x68);
+    sp10.unk_30[0] = *(f32 *)(gView + 0x60);
+    sp10.unk_30[1] = *(f32 *)(gView + 0x64) * *(f32 *)(gView + 0x104);
+    sp10.unk_30[2] = *(f32 *)(gView + 0x68);
     func_801133B0(&sp10, D_80052780, &sp10);
     func_801133B0(&sp10, (char *)((D_8002C240 * 0x1888) + D_800538C8), D_80058E20);
     D_80058E00 = 0;

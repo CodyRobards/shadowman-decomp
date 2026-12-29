@@ -43,7 +43,7 @@ void func_80109918(Vec *, s32, s32);
 void func_8026199C(Object *);
 extern u16 D_80030C52;
 extern u8 D_8007DB7D;
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern s32 D_8002E0A0;
 extern s32 D_8005EA0C;
 extern char D_25B6C0[];
@@ -128,7 +128,7 @@ Task *func_8025BA08(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def)
     obj->mC = 0;
     obj->m10 = 0;
     obj->m14 = 0;
-    D_8002C1B0 = obj->m80 = func_8021DD0C(def->m0, def->m6);
+    loadedObject = obj->m80 = func_8021DD0C(def->m0, def->m6);
     obj->shape = func_8023A1D0(def->m0, def->m4);
     if (!(def->flags & 0xC)) {
         obj->shape->flags &= 0xFFF7;

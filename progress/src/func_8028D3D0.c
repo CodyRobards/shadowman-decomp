@@ -3,7 +3,7 @@ void func_8023A0DC(f32, f32, f32, V3 *, void *);
 s32 func_802A5EC4();
 extern s32 D_217C2C;
 extern char *D_8006A4FC;
-extern char D_80075568[];
+extern char gCamera[];
 extern char *D_8007AFF8;
 void func_8028D3D0(void)
 {
@@ -22,7 +22,7 @@ void func_8028D3D0(void)
     out.x += *(f32 *)(D_8006A4FC + 0x24);
     out.y += *(f32 *)(D_8006A4FC + 0x28);
     out.z += *(f32 *)(D_8006A4FC + 0x2C);
-    base = D_80075568;
+    base = gCamera;
     delta.x = *(f32 *)(base + 0x24) - *(f32 *)(D_8006A4FC + 0x24);
     delta.y = *(f32 *)(base + 0x28) - (*(f32 *)(D_8006A4FC + 0x28) - k);
     delta.z = *(f32 *)(base + 0x2C) - *(f32 *)(D_8006A4FC + 0x2C);

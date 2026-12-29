@@ -50,7 +50,7 @@ typedef struct
   s16 unk176;
   s16 unk178;
 } Game;
-extern Cam D_80075568;
+extern Cam gCamera;
 extern s32 D_80075518;
 extern Game D_80044EB0;
 extern Entry D_8005EA80[];
@@ -81,19 +81,19 @@ void func_8024D0B0(Obj *arg0)
   Cam *cam;
   if ((s->state == 0) || (s->state == 7))
   {
-    dx = a->pos.x - D_80075568.pos.x;
-    dy = a->pos.y - D_80075568.pos.y;
-    dz = a->pos.z - D_80075568.pos.z;
+    dx = a->pos.x - gCamera.pos.x;
+    dy = a->pos.y - gCamera.pos.y;
+    dz = a->pos.z - gCamera.pos.z;
     if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
     {
       D_80061A10 = D_8005EA80[D_80044EB0.unk178].a;
       if (D_8005EA80[D_80044EB0.unk178].actor == a)
       {
-        delta.x = a->pos.x - D_80075568.pos.x;
-        delta.z = a->pos.z - D_80075568.pos.z;
+        delta.x = a->pos.x - gCamera.pos.x;
+        delta.z = a->pos.z - gCamera.pos.z;
         rot.y = sqrtf(delta.x, delta.z) * RO(0x202FD8);
         full = RO(0x202FDC);
-        diff = fabsf(D_80075568.rotY - rot.y);
+        diff = fabsf(gCamera.rotY - rot.y);
         if (full < diff)
         {
           diff -= full;
@@ -101,7 +101,7 @@ void func_8024D0B0(Obj *arg0)
         if ((diff < RO(0x202FE0)) || (RO(0x202FE4) < diff))
         {
           func_802C0C1C(1);
-          diff = fabsf(D_80075568.rotY - a->rotY);
+          diff = fabsf(gCamera.rotY - a->rotY);
           if (full <= diff)
           {
             f32 f = full;
@@ -120,10 +120,10 @@ void func_8024D0B0(Obj *arg0)
           {
             s->state = 2;
             s->target = a->unk24;
-            func_8023DF7C(&D_80075568, &D_80075518, 0x50, 10, 0, 2);
+            func_8023DF7C(&gCamera, &D_80075518, 0x50, 10, 0, 2);
             do
             {
- do { (cam = &D_80075568)->rotY = a->rotY - RO(0x202FF4); } while (0);
+ do { (cam = &gCamera)->rotY = a->rotY - RO(0x202FF4); } while (0);
               speed = RO(0x202FF8);
             }
             while (0);
@@ -136,12 +136,12 @@ void func_8024D0B0(Obj *arg0)
             {
               s->state = 2;
               s->target = a->unk24;
-              func_8023DF7C(&D_80075568, &D_80075518, 0x50, 10, 0, 2);
+              func_8023DF7C(&gCamera, &D_80075518, 0x50, 10, 0, 2);
             }
             while (0);
             do
             {
-              (cam = &D_80075568)->rotY = a->rotY;
+              (cam = &gCamera)->rotY = a->rotY;
             }
             while (0);
             speed = RO(0x203004);

@@ -1,4 +1,4 @@
-extern void *D_8005EA2C;
+extern void *gView;
 
 typedef struct { f32 v; } Field_f32;
 typedef struct { s32 v; } Field_s32;
@@ -10,7 +10,7 @@ s32 func_802228F0(void *arg0, void *arg1) {
     f32 temp_fv0f;
     void **__base_D_8005EA2C;
 
-    __base_D_8005EA2C = &D_8005EA2C;
+    __base_D_8005EA2C = &gView;
 
     {
         ((((Field_f32 *) ((char *)(arg1) + 0))->v)) = (f32) ((((Field_f32 *) ((char *)(arg0) + 0))->v));

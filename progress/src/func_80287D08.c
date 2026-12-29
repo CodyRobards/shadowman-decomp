@@ -9,7 +9,7 @@ extern u8 *D_8007AFF8;
 
 typedef struct { f32 x, y, z; } V287D08;
 typedef struct { u8 pad[0x24]; V287D08 pos; } O287D08;
-extern O287D08 D_80075568;
+extern O287D08 gCamera;
 
 static inline s32 rnd287D08(u16 n)
 {
@@ -42,9 +42,9 @@ void func_80287D08(void)
     b = rnd287D08(60);
     a -= *(f32 *)0x21505C;
     b -= *(f32 *)0x21505C;
-    dir.x = (D_80075568.pos.x - ((O287D08 *)D_8006A4FC)->pos.x) + a;
-    dir.y = (D_80075568.pos.y - ((O287D08 *)D_8006A4FC)->pos.y - *(f32 *)0x215060) + b;
-    dir.z = (D_80075568.pos.z - ((O287D08 *)D_8006A4FC)->pos.z) - a;
+    dir.x = (gCamera.pos.x - ((O287D08 *)D_8006A4FC)->pos.x) + a;
+    dir.y = (gCamera.pos.y - ((O287D08 *)D_8006A4FC)->pos.y - *(f32 *)0x215060) + b;
+    dir.z = (gCamera.pos.z - ((O287D08 *)D_8006A4FC)->pos.z) - a;
     dir.y = func_802759C4(dir.y);
     func_802A5EC4(&pos.x, &dir.x, D_217AAC, 0, 1, D_8007AFF8[0x40]);
 }

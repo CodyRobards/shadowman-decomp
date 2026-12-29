@@ -20,7 +20,7 @@ typedef struct {
     u8 pad3D[0x2F];
 } InfoBDA0;
 void func_8023A0DC(f32, f32, f32, VecBDA0 *, f32 *);
-s32 func_80240418(VecBDA0 *, VecBDA0 *, f32, s32);
+s32 traceLineOfSight(VecBDA0 *, VecBDA0 *, f32, s32);
 extern InfoBDA0 D_212078[];
 extern s32 D_800311F0;
 extern ObjBDA0 *D_8006A4FC;
@@ -43,7 +43,7 @@ void func_8028BDA0(void) {
         end.y += start.y;
         end.z += start.z;
         D_800311F0 = 1;
-        func_80240418(&start, &end, radius, 3);
+        traceLineOfSight(&start, &end, radius, 3);
         D_800311F0 = 0;
         if (D_8006A588 == 1 || (D_8007AFF8->flags & 8)) {
             D_8006A4FC->pos = D_8007B220;

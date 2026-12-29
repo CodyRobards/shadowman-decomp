@@ -32,7 +32,7 @@ typedef struct
   u8 pad0[0x8];
   LiftObj *obj;
 } LiftArg;
-s32 func_80109318(s32, Vec3f *, s32);
+s32 playSound(s32, Vec3f *, s32);
 s32 func_80109918(Vec3f *, s32, s32);
 void func_80109A1C(s32);
 void func_80109A78(s32);
@@ -81,7 +81,7 @@ void func_802528CC(LiftArg *arg0)
         if (obj->pos.y != st->target)
       {
         st->state = 2;
-        D_80072C34 = func_80109318(D_8002DD94[idx].m2, &obj->pos, 1);
+        D_80072C34 = playSound(D_8002DD94[idx].m2, &obj->pos, 1);
       }
         break;
 
@@ -92,7 +92,7 @@ void func_802528CC(LiftArg *arg0)
         obj->pos.y = st->target;
         st->state = 1;
         func_80109A78(D_80072C34);
-        func_80109318(D_8002DD94[idx].m6, &obj->pos, 0);
+        playSound(D_8002DD94[idx].m6, &obj->pos, 0);
       }
         break;
 
@@ -119,7 +119,7 @@ void func_802528CC(LiftArg *arg0)
         obj->pos.y = st->target;
         st->state = 1;
         func_80295544();
-        func_80109318(0x1B4, &obj->pos, 0);
+        playSound(0x1B4, &obj->pos, 0);
         func_80109A1C(st->handle);
       }
         break;

@@ -93,14 +93,14 @@ extern GroupState *D_80045404;
 extern S_D_80044EB0 D_80044EB0;
 extern S_D_80044EB0 D_80045068;
 extern SceneState D_80075518;
-extern ViewState D_80075568;
+extern ViewState gCamera;
 extern Vec3 D_8007BDA8;
 extern Vec3 D_8007BE08;
 extern Mesh *D_80061A10;
 extern f32 D_8005EA30[];
 extern s16 D_80075546;
 extern u32 D_8002D420;
-void func_80234B70(Vec3 *);
+void normalizeVec(Vec3 *);
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
 void func_802BAC20(f32, f32);
 inline static void transform(Vec3 *out, const Vec3 *in, f32 matrix[3][3])
@@ -232,7 +232,7 @@ void func_802BAF28(void)
         }
         while (0);
       }
-      relative = top - (inline_fn(D_80075568.pos.y) - F32_AT(0x217F70));
+      relative = top - (inline_fn(gCamera.pos.y) - F32_AT(0x217F70));
       object = owner->entries[i].object;
       if (object->type != NULL)
       {
@@ -261,7 +261,7 @@ void func_802BAF28(void)
     return;
   }
   movement = (D_8007BDA8.x * D_8007BDA8.x) + (D_8007BDA8.z * D_8007BDA8.z);
-  direction = (D_80075568.direction.x * D_80075568.direction.x) + (D_80075568.direction.z * D_80075568.direction.z);
+  direction = (gCamera.direction.x * gCamera.direction.x) + (gCamera.direction.z * gCamera.direction.z);
   if (!(((direction * F32_AT(0x217F80)) < movement) || (movement < F32_AT(0x217F84))))
   {
     return;
@@ -271,11 +271,11 @@ void func_802BAF28(void)
   {
     return;
   }
-  pos.x = D_80075568.pos.x;
-  pos.z = D_80075568.pos.z;
-  pos.y = D_80075568.pos.y - F32_AT(0x217F90);
-  end = D_80075568.direction;
-  func_80234B70(&end);
+  pos.x = gCamera.pos.x;
+  pos.z = gCamera.pos.z;
+  pos.y = gCamera.pos.y - F32_AT(0x217F90);
+  end = gCamera.direction;
+  normalizeVec(&end);
   {
     f32 x = *(volatile f32 *)&end.x;
     f32 scale = F32_AT(0x217F94);

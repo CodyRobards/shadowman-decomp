@@ -31,16 +31,16 @@ extern s32 D_80032700;
 extern s32 D_800458F0;
 extern u16 D_80052776;
 extern Obj_8006A4FC *D_8006A4FC;
-extern S_D_80075568_Position D_80075568;
+extern S_D_80075568_Position gCamera;
 extern Ent_8007AFF8 *D_8007AFF8;
 
 void func_80282740(void) {
     f32 dx, dy, dz, dist;
     s32 snd;
 
-    dx = D_80075568.x - D_8006A4FC->x;
-    dy = D_80075568.y - D_8006A4FC->y;
-    dz = D_80075568.z - D_8006A4FC->z;
+    dx = gCamera.x - D_8006A4FC->x;
+    dy = gCamera.y - D_8006A4FC->y;
+    dz = gCamera.z - D_8006A4FC->z;
     dist = dx * dx + dy * dy + dz * dz;
 
     if (D_800458F0 == 0) {

@@ -7,7 +7,7 @@ void func_80273FB8(void);
 void func_802776D8(s32);
 extern u8 *D_8006A4FC;
 extern s32 D_8006A588;
-extern Obj_8028633C D_80075568;
+extern Obj_8028633C gCamera;
 extern u8 *D_8007AFF8;
 
 s32 func_8028633C(f32 arg0) {
@@ -30,9 +30,9 @@ s32 func_8028633C(f32 arg0) {
         *(s16 *)(D_8007AFF8 + 0x94) = mode;
         if (arg0 == 0.0f) {
             *(s32 *)(D_8007AFF8 + 0x44) |= 0x40;
-            *(f32 *)(D_8007AFF8 + 0x70) = D_80075568.x;
-            *(f32 *)(D_8007AFF8 + 0x74) = D_80075568.y;
-            *(f32 *)(D_8007AFF8 + 0x78) = D_80075568.z;
+            *(f32 *)(D_8007AFF8 + 0x70) = gCamera.x;
+            *(f32 *)(D_8007AFF8 + 0x74) = gCamera.y;
+            *(f32 *)(D_8007AFF8 + 0x78) = gCamera.z;
             func_802776D8(6);
             return 1;
         }

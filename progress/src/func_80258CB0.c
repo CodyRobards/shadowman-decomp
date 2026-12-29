@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; O_58CB0 *obj; } A_58CB0;
 typedef struct { N_58CB0 *first; } L_58CB0;
 extern L_58CB0 **D_80030C58;
 extern s32 D_80052770[];
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 void func_8023B630(void *, void *, void *);
 s32 func_8026E26C(s32);
 s32 func_8026E2F4(s32);
@@ -39,7 +39,7 @@ void func_80258CB0(A_58CB0 *arg0) {
         if (obj->unk7A == 1) {
             st->state = 2;
             st->vel = 0.0f;
-            func_80109318(0x1CC, obj->unk24, 0);
+            playSound(0x1CC, obj->unk24, 0);
         }
         break;
     case 2:

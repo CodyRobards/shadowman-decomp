@@ -25,7 +25,7 @@ extern s32 D_8007558C;
 
 f32 func_802369D8(V3 *, V3 *);
 f32 func_80236880(void *, void *);
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 s32 func_80254840(void *, f32);
 f32 fabsf(f32);
 
@@ -95,7 +95,7 @@ case0:
         goto sw_end;
     }
     s0->state = 2;
-    do { func_80109318(
+    do { playSound(
         ((s3->unk28 == 3) ? 0x14C : ((arg0->unk14 == 0x1A6) ? 0x164 : 0x155)),
         (s32)s2,
         0); } while (0);
@@ -110,7 +110,7 @@ case1:
         delta_1 = s1->unk1C - s0->unk4;
         if (delta_1 < K_202DC8) {
             if (arg0->unk14 == 0x1A6 && K_202DCC < delta_1 && s0->state == 2) {
-                do { do { func_80109318(0x164, (s32)&s1->unk24, 0); } while (0); } while (0);
+                do { do { playSound(0x164, (s32)&s1->unk24, 0); } while (0); } while (0);
                 s0->state = 1;
             }
             s1->unk1C = s1->unk1C + D_80074BC0 * K_202DD0;
@@ -131,9 +131,9 @@ case2:
         }
         s0->state = 3;
         if (!(s3->unk28 == 3)) {
-            func_80109318(0x154, (s32)&s1->unk24, 0);
+            playSound(0x154, (s32)&s1->unk24, 0);
         } else {
-            func_80109318(0x14C, (s32)&s1->unk24, 0);
+            playSound(0x14C, (s32)&s1->unk24, 0);
         }
     }
     else {

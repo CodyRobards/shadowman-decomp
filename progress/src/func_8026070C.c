@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80109318(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK playSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK func_80268E6C(M2C_UNK, M2C_UNK);            /* extern */
 extern M2C_UNK D_8007558C;
 
 void func_8026070C(void) {
-    func_80109318(0xD0, &D_8007558C, 0);
+    playSound(0xD0, &D_8007558C, 0);
     func_80268E6C(7, 0x3E7);
 }
 

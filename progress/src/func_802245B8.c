@@ -7,9 +7,9 @@ typedef struct {
     u32 dl48;
     u32 seg4C;
 } Obj_802245B8;
-extern s32 D_8005EA2C;
+extern s32 gView;
 extern s32 D_80069838;
-extern u32 D_8002C1B0;
+extern u32 loadedObject;
 extern Gfx_802245B8 *D_8005387C;
 extern Gfx_802245B8 *D_80056998;
 extern Gfx_802245B8 *D_800569A4;
@@ -35,7 +35,7 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
     Gfx_802245B8 *dl;
     Gfx_802245B8 *gfx;
 
-    if (func_802228F0(D_8005EA2C + 0x3C, mtx) == 0) {
+    if (func_802228F0(gView + 0x3C, mtx) == 0) {
         return;
     }
     m = func_8021D4C0();
@@ -65,7 +65,7 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
     }
     CMD(gfx++, 0xDB060004, obj->seg4C);
     if (obj->flags.word & 0x80) {
-        CMD(gfx++, 0xDB060008, D_8002C1B0);
+        CMD(gfx++, 0xDB060008, loadedObject);
     }
     CMD(gfx++, 0xDA380000, m);
     CMD(gfx++, 0xDF000000, 0);

@@ -1,4 +1,4 @@
-s32 func_80109318(s32, void *, s32);
+s32 playSound(s32, void *, s32);
 s32 func_80109A78(s32);
 s32 func_8026E2F4(s32);
 void func_8026E26C(s32);
@@ -31,7 +31,7 @@ void func_80253BA0(void *arg0) {
     case 2:
         *(s32 *)(data + 0) = 0;
         *(f32 *)(data + 4) = *(f32 *)(entity + 0x1C);
-        *(s32 *)(data + 0xC) = func_80109318(-1, entity + 0x24, 1);
+        *(s32 *)(data + 0xC) = playSound(-1, entity + 0x24, 1);
         func_8026E26C(0x65);
         *(s32 *)(data + 8) = 3;
         return;

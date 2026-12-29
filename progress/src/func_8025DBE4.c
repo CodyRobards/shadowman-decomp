@@ -1,8 +1,8 @@
 typedef struct { char pad0[0x3C]; f32 m0; char pad[0xCC-0x40]; f32 sx; f32 sy; char padD4[0xE0-0xD4]; f32 ox; f32 oy; } Cam;
-extern Cam *D_8005EA2C;
+extern Cam *gView;
 
 s32 func_8025DBE4(f32 *arg0, f32 *arg1) {
-    Cam *c = D_8005EA2C;
+    Cam *c = gView;
     f32 *m;
     f32 x = arg0[0];
     f32 y = arg0[1];

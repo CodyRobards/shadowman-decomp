@@ -4,10 +4,10 @@ s32 func_802397D0(s32);
 s32 func_8023981C(s32);
 s32 func_802398C8(f32 *, f32 *, f32 *);
 s32 func_80239AEC(void *, f32 *);
-extern s32 D_8002C1B0;
-extern s32 D_8005EA2C;
+extern s32 loadedObject;
+extern s32 gView;
 extern s32 D_80074BF4;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_80075558;
 typedef struct
 {
@@ -31,7 +31,7 @@ void func_802C2B4C(void *arg0)
   f32 sp30[4];
   f32 *temp_s2;
   void *temp_s1;
-  if ((D_800752D0 == 0) && (D_80074BF4 & 2))
+  if ((gAltViewActive == 0) && (D_80074BF4 & 2))
   {
     temp_s1 = *((void **) (((char *) arg0) + 8));
     ((__repair_record_temp_s1 *) temp_s1)->field_18 = 0;
@@ -56,13 +56,13 @@ void func_802C2B4C(void *arg0)
     {
       func_802383C0(temp_s1);
     }
-    func_802397D0(D_8005EA2C + 0x3C);
-    func_802398C8((f32 *) (D_8005EA2C + 0x3C), (f32 *) (temp_s1 + 0x34), (f32 *) (D_8005EA2C + 0x3C));
+    func_802397D0(gView + 0x3C);
+    func_802398C8((f32 *) (gView + 0x3C), (f32 *) (temp_s1 + 0x34), (f32 *) (gView + 0x3C));
     {
       s32 v80 = ((__repair_record_temp_s1 *) temp_s1)->field_80;
-      D_8002C1B0 = v80;
+      loadedObject = v80;
       func_802244AC(temp_s1, 1);
     }
-    func_8023981C(D_8005EA2C + 0x3C);
+    func_8023981C(gView + 0x3C);
   }
 }

@@ -45,12 +45,12 @@ extern f32 D_80045440;
 extern s32 D_800458F0;
 extern Camera D_80075078;
 extern f32 D_800751A4;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern CameraState *D_80075510;
 extern CameraSubject D_80075518;
 extern CameraObject *D_80075558;
-extern CameraPlayer D_80075568;
+extern CameraPlayer gCamera;
 extern f32 D_80075580;
 extern f32 D_80075584;
 extern s32 D_800755F8;
@@ -87,21 +87,21 @@ void func_802630C8(Camera *arg0) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 
         D_800753E4 = 6;
-        D_800752D0 = 1;
-        D_800751A4 = D_80075568.angle;
+        gAltViewActive = 1;
+        D_800751A4 = gCamera.angle;
         func_80239A3C(D_800751A4);
         func_802630C8_xform(&sp50.in, &sp50.out.x);
-        D_80075078.pos.y = D_80075568.pos.y + 50.0f;
-        D_80075078.pos.x = D_80075568.pos.x + sp50.out.x * 30.0f;
-        D_80075078.pos.z = D_80075568.pos.z + sp50.out.z * 30.0f;
+        D_80075078.pos.y = gCamera.pos.y + 50.0f;
+        D_80075078.pos.x = gCamera.pos.x + sp50.out.x * 30.0f;
+        D_80075078.pos.z = gCamera.pos.z + sp50.out.z * 30.0f;
         D_80075078.rot.x = D_80075078.rot.z = 0.0f;
-        D_80075078.rot.y = -D_80075568.angle;
+        D_80075078.rot.y = -gCamera.angle;
         D_80075078.target.z = D_80075078.target.y = D_80075078.target.x = 0.0f;
         D_80075078.rot2.x = 0.0f;
-        D_80075078.rot2.y = -D_80075568.angle;
+        D_80075078.rot2.y = -gCamera.angle;
         D_80075078.rot2.z = 0.0f;
     }
-    if (D_800752D0 == 0) {
+    if (gAltViewActive == 0) {
         if (D_80030E34 == 3) {
             D_80030E34 = D_80030E38;
         }
@@ -135,11 +135,11 @@ void func_802630C8(Camera *arg0) {
         }
     }
     if ((D_80044FB8 != 0) || (D_80075518.flags & 0x200) || (D_80075518.mode == 0x40)) {
-        sp20 = D_80075568.pos;
+        sp20 = gCamera.pos;
         sp20.y = D_80075558->height;
         D_80030D00->unk10 = 10.0f;
     } else {
-        sp20 = D_80075568.pos;
+        sp20 = gCamera.pos;
         sp20.y = D_80075518.object->height;
         D_80030D00->unk10 = 24.0f;
     }
@@ -246,9 +246,9 @@ void func_802630C8(Camera *arg0) {
             arg0->rot.y = arg0->rot.y - ad / rotRate;
         }
     }
-    if ((D_80030E34 == 3) && (D_800752D0 == 0) &&
+    if ((D_80030E34 == 3) && (gAltViewActive == 0) &&
         (fabsf(arg0->pos.x - arg0->target.x) + fabsf(arg0->pos.y - arg0->target.y) + fabsf(arg0->pos.z - arg0->target.z) < 75.0f)) {
-        D_800752D0 = 1;
+        gAltViewActive = 1;
     }
 }
 

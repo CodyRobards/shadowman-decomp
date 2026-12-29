@@ -19,7 +19,7 @@ extern s16 D_80059402;
 extern s16 D_80059404;
 extern V80226BCC D_80059410;
 extern s16 D_8005941C;
-extern O80226BCC *D_8005EA2C;
+extern O80226BCC *gView;
 extern s32 D_80061A10;
 
 #define CMD(pkt, a, b) { Gfx80226BCC *_g = (Gfx80226BCC *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
@@ -33,7 +33,7 @@ void func_80226BCC(void)
     Gfx80226BCC *dl;
     Gfx80226BCC *start;
 
-    if (!func_802228F0(D_8005EA2C->unk3C, mf) || !(mtx = func_8021D4C0())) {
+    if (!func_802228F0(gView->unk3C, mf) || !(mtx = func_8021D4C0())) {
         func_80226B74();
         return;
     }
@@ -70,7 +70,7 @@ void func_80226BCC(void)
         func_802262A4(dl, s, arg, D_80059404);
     }
     {
-        O80226BCC *o = D_8005EA2C;
+        O80226BCC *o = gView;
         o->vel.x -= D_80059410.x;
         o->vel.y -= D_80059410.y;
         o->vel.z -= D_80059410.z;

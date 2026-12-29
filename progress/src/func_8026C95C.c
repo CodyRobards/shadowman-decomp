@@ -38,8 +38,8 @@ void func_802398C8(void *, void *, void *);
 void func_802383C0(Handle *);
 void func_802244AC(Handle *, s32);
 void func_8023981C(void *);
-extern s32 D_8002C1B0;
-extern u8 *D_8005EA2C;
+extern s32 loadedObject;
+extern u8 *gView;
 extern u8 *D_80075558;
 void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5, f32 *arg6, unsigned char arg7, s32 arg8, volatile s32 arg9, volatile s32 arg10, volatile f32 arg11)
 {
@@ -78,19 +78,19 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
   scale.m[0][0] = arg6[0];
   scale.m[1][1] = arg6[1];
   scale.m[2][2] = arg6[2];
-  func_802397D0(D_8005EA2C + 0x3C);
+  func_802397D0(gView + 0x3C);
   func_80239AEC(&work, &work.mtx);
   work.mtx.t.x = work.rot.x;
   work.mtx.t.y = work.rot.y;
   work.mtx.t.z = work.rot.z;
   func_802398C8(D_80075558 + (arg4 << 6), &work.mtx, &tmp);
   func_802398C8(&tmp, &scale, &tmp);
-  p = D_8005EA2C + 0x3C;
+  p = gView + 0x3C;
   func_802398C8(p, &tmp, p);
   func_802383C0(&handle);
-  D_8002C1B0 = work.prev;
+  loadedObject = work.prev;
   func_802244AC(&handle, 1);
-  func_8023981C(D_8005EA2C + 0x3C);
+  func_8023981C(gView + 0x3C);
 }
 
 

@@ -19,12 +19,12 @@ M2C_UNK func_802CC720(f32);                         /* extern */
 extern s32 D_8002D420;
 extern f32 D_800754F0;
 extern M2C_UNK D_80075518;
-extern M2C_UNK D_80075568;
+extern M2C_UNK gCamera;
 extern s32 D_800755F8;
 
 void func_802CCB3C(void) {
     if (!(D_8002D420 & 0x80)) {
-        func_8023DF7C(&D_80075568, &D_80075518, 0x2A, 0xA, 0x118, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0x2A, 0xA, 0x118, 2);
     }
     if ((D_800755F8 == 0) || (D_800754F0 < *(f32 *)0x218750)) {
         func_802CC640();

@@ -3,7 +3,7 @@ typedef struct { char pad[0x6C]; s32 *p; } O;
 extern G *D_80073324;
 extern s32 func_8026E2F4(s32);
 extern void func_80248C84(void);
-extern void func_80109318(s32, void *, s32);
+extern void playSound(s32, void *, s32);
 
 void func_8024938C(s32 *arg0) {
     G *g;
@@ -19,12 +19,12 @@ void func_8024938C(s32 *arg0) {
     if ((s32)o == g->d) {
         if (g->a == 1 && g->b == 0 && *q == 0) {
             *q = g->a;
-            func_80109318(0x15E, (char *)o + 0x24, 0);
+            playSound(0x15E, (char *)o + 0x24, 0);
         }
     } else if ((s32)o == g->e) {
         if (g->a == 1 && g->b == g->a && *q == 0) {
             *q = g->b;
-            func_80109318(0x15E, (char *)o + 0x24, 0);
+            playSound(0x15E, (char *)o + 0x24, 0);
         }
     }
 }

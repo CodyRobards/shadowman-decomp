@@ -60,7 +60,7 @@ extern s32 D_800753E4;
 extern Transition *D_80075510;
 extern u8 D_800751C8[];
 extern u8 D_80075518[];
-extern u8 D_80075568[];
+extern u8 gCamera[];
 extern u8 D_80075598[];
 extern u8 D_8007DC30[];
 extern TransitionVector D_8007558C;
@@ -195,7 +195,7 @@ void func_8024C7BC(Transition *transition)
 
     }
 
-    func_8023DF7C(D_80075568, D_80075518, 0, 0xA, 0, 2);
+    func_8023DF7C(gCamera, D_80075518, 0, 0xA, 0, 2);
     D_80045C40 = 0;
     D_80075510->state = 1;
     D_8002D424.value = 0;

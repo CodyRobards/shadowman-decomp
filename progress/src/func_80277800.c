@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Level;
 typedef struct { u8 pad0[0x10]; s32 unk10; u8 pad14[8]; s16 unk1C; } Music;
 extern s32 D_8005EA14;
 extern s32 D_8005276C;
-extern Camera D_80075568;
+extern Camera gCamera;
 extern Actor *D_8005E9EC;
 extern Vec3 D_800752D8;
 extern s32 D_8002D2B4;
@@ -26,20 +26,20 @@ void func_80277800(s32 arg0) {
     waitPiDmaDone();
     D_8005276C = 1;
     func_802D0B28(D_8005EA14, arg0, 1);
-    D_80075568.unk71 = arg0;
+    gCamera.unk71 = arg0;
     D_8002D2B4 = arg0;
-    D_80074F70.x = D_800752D8.x = D_80075568.pos.x = D_8005E9EC->pos.x;
-    D_80074F70.y = D_800752D8.y = D_80075568.pos.y = D_8005E9EC->pos.y;
-    D_80074F70.z = D_800752D8.z = D_80075568.pos.z = D_8005E9EC->pos.z;
+    D_80074F70.x = D_800752D8.x = gCamera.pos.x = D_8005E9EC->pos.x;
+    D_80074F70.y = D_800752D8.y = gCamera.pos.y = D_8005E9EC->pos.y;
+    D_80074F70.z = D_800752D8.z = gCamera.pos.z = D_8005E9EC->pos.z;
     D_800305F8 = 0;
-    D_80075568.rot.x = 0.0f;
-    D_80075568.rot.z = 0.0f;
-    D_80075568.vel.x = 0.0f;
-    D_80075568.vel.y = 0.0f;
-    D_80075568.vel.z = 0.0f;
-    D_80075568.unk68 = 0;
+    gCamera.rot.x = 0.0f;
+    gCamera.rot.z = 0.0f;
+    gCamera.vel.x = 0.0f;
+    gCamera.vel.y = 0.0f;
+    gCamera.vel.z = 0.0f;
+    gCamera.unk68 = 0;
     if (D_209890[D_80074BB0].unk8 == 1) {
-        func_8023DF7C(&D_80075568, D_80075518, 0, 10, 0, 2);
+        func_8023DF7C(&gCamera, D_80075518, 0, 10, 0, 2);
     }
     D_800312C0 = 100;
     if (D_8005E9F0->unk10 != 0) {

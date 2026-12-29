@@ -4,7 +4,7 @@ void *func_8021E37C(s32);
 void func_8022E6D0(void *, s32, s32, void *);
 s32 func_80296698(s32);
 s32 func_80296738(s32);
-extern u8 *D_8002C1B0;
+extern u8 *loadedObject;
 typedef struct { u8 pad00[0x14]; f32 unk14; } S_D_8007DB78;
 extern S_D_8007DB78 D_8007DB78;
 void func_8029842C(void *arg0)
@@ -44,7 +44,7 @@ void func_8029842C(void *arg0)
     *((f32 *) (((s8 *) arg0) + 0x58)) = (f32) (((s32) temp_fv0f) % temp_v1);
   }
   temp_v0 = func_80296738(*((s32 *) (((s8 *) arg0) + 0x6C)));
-  D_8002C1B0 = (u8 *)temp_v0;
+  loadedObject = (u8 *)temp_v0;
   if (temp_v0 != 0)
   {
     temp_fv0_2 = (((*((f32 *) (((s8 *) arg0) + 0x54))) / (*((f32 *) (((s8 *) arg0) + 0x50))))) * (*((f32 *) 0x2159AC));
@@ -93,7 +93,7 @@ void func_8029842C(void *arg0)
         *((s16 *) (((s8 *) temp_v0_2) + 0x22)) = (s16) temp_fv1f_4;
         *((s16 *) (((s8 *) temp_v0_2) + 0x30)) = (s16) temp_fv1f_4;
         temp_fv1f_5 = (s32) (*((f32 *) (((s8 *) arg0) + 0x58)));
-        temp_a2 = (void *)((temp_fv1f_5 * 0x10)); temp_a2 = (void *)((char *)temp_a2 + (s32)(D_8002C1B0));
+        temp_a2 = (void *)((temp_fv1f_5 * 0x10)); temp_a2 = (void *)((char *)temp_a2 + (s32)(loadedObject));
         *((s16 *) (((s8 *) temp_v0_2) + 6)) = 0;
         *((s16 *) (((s8 *) temp_v0_2) + 8)) = (s16) ((*((u8 *) (((s8 *) temp_a2) + 4))) << 6);
         *((s16 *) (((s8 *) temp_v0_2) + 0xA)) = 0;

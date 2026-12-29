@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x24]; f32 pos[3]; } P45;
 extern G45 *D_8007AFF8;
 extern P45 *D_8006A4FC;
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
-s32 func_80109318();
+s32 playSound();
 u32 randomNext(void);
 void func_80270E0C(f32);
 void func_80270E5C(void);
@@ -25,7 +25,7 @@ void func_80284500(void) {
                 return;
             }
             if (--D_8007AFF8->a2 <= 0) {
-                func_80109318(0x7F, D_8006A4FC->pos, 0);
+                playSound(0x7F, D_8006A4FC->pos, 0);
                 D_8007AFF8->a4 = (s32)randomNext() % 360 / 6;
                 D_8007AFF8->a6 = -6;
                 if (randomNext() & 1) {

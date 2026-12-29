@@ -7,7 +7,7 @@ extern s32 func_8027206C(s32, s32);
 extern f32 func_80272260(void);
 extern s32 func_80280FB4(s32);
 extern s32 func_80285564(s32);
-extern CamR D_80075568;
+extern CamR gCamera;
 extern PathR *D_8007AFF8;
 
 void func_80280E18(void) {
@@ -15,9 +15,9 @@ void func_80280E18(void) {
     u32 r;
 
     t = func_80272260();
-    D_8007AFF8->v.x = D_80075568.pos.x;
-    D_8007AFF8->v.y = D_80075568.pos.y;
-    D_8007AFF8->v.z = D_80075568.pos.z;
+    D_8007AFF8->v.x = gCamera.pos.x;
+    D_8007AFF8->v.y = gCamera.pos.y;
+    D_8007AFF8->v.z = gCamera.pos.z;
     if (t > 150.0f && t < 210.0f) {
         r = randomNext() % 100;
         if (r < 50) {

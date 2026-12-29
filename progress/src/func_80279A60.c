@@ -57,7 +57,7 @@ typedef struct {
 extern Obj *D_8007AFF8;
 extern Cam *D_8006A4FC;
 extern Node *D_80036944;
-extern S_D_80075568_Layout D_80075568;
+extern S_D_80075568_Layout gCamera;
 extern s32 D_8007B0F8;
 extern f32 D_8007B0F0;
 extern f32 D_8007B0F4;
@@ -77,7 +77,7 @@ f32 func_80272214(f32);
 f32 func_80272260(void);
 void func_80274468(void);
 void func_802744E8(void);
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 void func_80109A1C(s32, void *);
 u8 func_8026F8FC(void);
 f32 func_802701A4(f32, f32, f32, f32, f32, f32, f32);
@@ -128,7 +128,7 @@ void func_80279A60(void) {
     }
     if (D_8007AFF8->m90 == 0) {
         D_8007AFF8->m90 = 1;
-        func_80109318(-1, &D_8006A4FC->x24, 0);
+        playSound(-1, &D_8006A4FC->x24, 0);
     }
     if (D_8007AFF8->kind == 0x33) {
         D_8007B0F8 = 1;
@@ -147,7 +147,7 @@ void func_80279A60(void) {
         if (D_8007AFF8->mA6 < 0x33) {
             if (D_8007AFF8->mA4 != 0) {
                 D_8007AFF8->mA4 = 0;
-                func_80109318(-1, &D_8006A4FC->x24, 0);
+                playSound(-1, &D_8006A4FC->x24, 0);
                 D_8007AFF8->m96 += 0x28;
             }
             if (D_8007AFF8->m96 != 0) {
@@ -233,7 +233,7 @@ void func_80279A60(void) {
         dy = n->y - c->y28;
         dz = n->z - c->z2C;
         if (fabsf(dx) + fabsf(dz) + fabsf(dy) < *(f32 *)0x214448 || c->y28 < n->y) {
-            func_80109318(0x52, &c->x24, 0);
+            playSound(0x52, &c->x24, 0);
             func_802744E8();
             func_80270090(1);
         }
@@ -260,9 +260,9 @@ void func_80279A60(void) {
         if (r != k) {
                 D_8007AFF8->vD0 = 0.0f;
             D_8007AFF8->vC8 = 0.0f;
-            D_8007AFF8->x70 = D_80075568.pos.x;
-            D_8007AFF8->y74 = D_80075568.pos.y;
-            D_8007AFF8->z78 = D_80075568.pos.z;
+            D_8007AFF8->x70 = gCamera.pos.x;
+            D_8007AFF8->y74 = gCamera.pos.y;
+            D_8007AFF8->z78 = gCamera.pos.z;
             D_8007AFF8->m94 = 2;
             D_8007AFF8->mA0 = 6;
         }
@@ -270,9 +270,9 @@ void func_80279A60(void) {
             if (D_8007AFF8->mA6 != 0 || D_8007B0F0 != k) {
                 D_8007AFF8->m94 = 1;
                 D_8007AFF8->vD0 = 0.0f;
-                D_8007AFF8->x70 = D_80075568.pos.x;
-                D_8007AFF8->y74 = D_80075568.pos.y;
-                D_8007AFF8->z78 = D_80075568.pos.z;
+                D_8007AFF8->x70 = gCamera.pos.x;
+                D_8007AFF8->y74 = gCamera.pos.y;
+                D_8007AFF8->z78 = gCamera.pos.z;
                 D_8007AFF8->mA0 = 2;
             }
                 if (D_8007AFF8->mA6 == 0 && (D_8007B0F4 == *(f32 *)0x21445C || D_8007B0F0 == *(f32 *)0x21445C)) {

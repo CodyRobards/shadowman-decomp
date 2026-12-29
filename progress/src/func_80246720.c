@@ -8,7 +8,7 @@ typedef struct {
   s16 next[3];
 } Obj;
 extern Ent *D_80072BA0;
-void func_80109318(s32, void *, s32);
+void playSound(s32, void *, s32);
 
 void func_80246720(Obj *obj, u8 *arg1) {
   s32 i;
@@ -23,7 +23,7 @@ void func_80246720(Obj *obj, u8 *arg1) {
         if (less && t >= ent->time) {
           D_80072BA0 = ent;
           if (ent->sound != -1) {
-            func_80109318(ent->sound, arg1 + 0x24, 0);
+            playSound(ent->sound, arg1 + 0x24, 0);
           }
           if (ent->fn != 0) {
             ent->fn();

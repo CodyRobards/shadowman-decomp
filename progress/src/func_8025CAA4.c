@@ -14,7 +14,7 @@ extern u8 D_20A0B0[];
 extern s8 D_8007DB78;
 extern s32 D_80074BB0;
 extern S_5CAA4 D_80075F20;
-extern O_5CAA4 D_80075568;
+extern O_5CAA4 gCamera;
 extern T_5CAA4 D_209890[];
 extern s32 D_8005EA14;
 extern P_5CAA4 *D_8005E9F0;
@@ -75,25 +75,25 @@ void func_8025CAA4(void) {
     if (D_80075F20.flag == 0) {
         P_5CAA4 *p;
         u8 id = D_209890[D_80074BB0].id;
-        D_80075568.unk71 = id;
+        gCamera.unk71 = id;
         func_802D0B28(D_8005EA14, id, 1);
         p = D_8005E9F0;
-        D_80075568.pos.x = p->pos.x;
-        D_80075568.pos.y = p->pos.y;
-        D_80075568.pos.z = p->pos.z;
-        D_80075568.vy = p->unk30;
-        D_80075568.vx = D_80075568.vz = 0.0f;
+        gCamera.pos.x = p->pos.x;
+        gCamera.pos.y = p->pos.y;
+        gCamera.pos.z = p->pos.z;
+        gCamera.vy = p->unk30;
+        gCamera.vx = gCamera.vz = 0.0f;
     } else {
-        D_80075568.unk71 = D_80075F20.id;
+        gCamera.unk71 = D_80075F20.id;
         func_802D0B28(D_8005EA14, D_80075F20.id, 1);
-        D_80075568.pos.x = D_80075F20.x + D_8005E9EC->pos.x;
-        D_80075568.pos.y = D_80075F20.y + D_8005E9EC->pos.y;
-        D_80075568.pos.z = D_80075F20.z + D_8005E9EC->pos.z;
-        D_80075568.vy = D_80075F20.vy;
-        D_80075568.vx = D_80075568.vz = 0.0f;
+        gCamera.pos.x = D_80075F20.x + D_8005E9EC->pos.x;
+        gCamera.pos.y = D_80075F20.y + D_8005E9EC->pos.y;
+        gCamera.pos.z = D_80075F20.z + D_8005E9EC->pos.z;
+        gCamera.vy = D_80075F20.vy;
+        gCamera.vx = gCamera.vz = 0.0f;
     }
     func_8025C8FC();
-    D_80074F70.x = D_80075568.pos.x;
-    D_80074F70.y = D_80075568.pos.y;
-    D_80074F70.z = D_80075568.pos.z;
+    D_80074F70.x = gCamera.pos.x;
+    D_80074F70.y = gCamera.pos.y;
+    D_80074F70.z = gCamera.pos.z;
 }

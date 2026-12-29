@@ -1,5 +1,5 @@
 extern u8 *D_8006A4FC;
-extern u8 D_80075568[];
+extern u8 gCamera[];
 extern u8 *D_8007AFF8;
 extern s32 D_217B0C;
 s32 randomNext(void);
@@ -27,7 +27,7 @@ void func_8028E528(void) {
     temp_v1 = randomNext() % sixty;
     temp_fv1 = *(f32 *)0x21552C;
     temp_fs0_2 = temp_fs0 - temp_fv1;
-    __base_D_80075568 = D_80075568;
+    __base_D_80075568 = gCamera;
     sp28[0] = (*(f32 *)(__base_D_80075568 + 0x24) - *(f32 *)(D_8006A4FC + 0x24)) + temp_fs0_2;
     temp = (f32)(temp_v1 + 1) - temp_fv1;
     sp28[1] = ((*(f32 *)(__base_D_80075568 + 0x28) - *(f32 *)(D_8006A4FC + 0x28)) - *(f32 *)0x215530) + temp;

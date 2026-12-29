@@ -2,7 +2,7 @@ extern int func_80245684(void *);
 extern void func_80245614(void *);
 extern void func_8026E4CC(void *, int);
 extern void func_80107D8C(int, int, int, int);
-extern void func_80109318(int, void *, int);
+extern void playSound(int, void *, int);
 extern void func_8023AFD0(void *);
 
 int func_802434E0(void *arg0) {
@@ -19,11 +19,11 @@ int func_802434E0(void *arg0) {
             }
             switch (*(short *)(*(char **)(obj + 0x88) + 0x14)) {
             case 0x174:
-                func_80109318(-1, obj + 0x24, 0);
+                playSound(-1, obj + 0x24, 0);
                 break;
             case 0x1AB:
                 func_80107D8C(0, 0xB, 1, 0x7F);
-                func_80109318(0x15A, obj + 0x24, 0);
+                playSound(0x15A, obj + 0x24, 0);
                 break;
             case 428:
                 break;

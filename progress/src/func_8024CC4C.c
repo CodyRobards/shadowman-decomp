@@ -59,7 +59,7 @@ extern Entry D_8005EA80[];
 extern s32 D_80030E54;
 extern s32 D_80061A10;
 extern Animation D_80075518;
-extern Camera D_80075568;
+extern Camera gCamera;
 extern u8 D_8007558C[];
 extern Vec D_8007BE08;
 f32 sqrtf(f32, f32);
@@ -131,7 +131,7 @@ void func_8024CC4C(Object *obj)
   }
   if (D_80030E54 & 1)
   {
-    cam = &D_80075568;
+    cam = &gCamera;
     x = actor->pos.x - cam->pos.x;
     y = actor->pos.y - cam->pos.y;
     z = actor->pos.z - cam->pos.z;
@@ -196,9 +196,9 @@ void func_8024CC4C(Object *obj)
       if ((diff < 200.0f) && (160.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
+func_8023DF7C(&gCamera, &D_80075518, 0x50, 0xA, 0, 2);
 do {
-cam = &D_80075568;
+cam = &gCamera;
 cam->yaw = actor->yaw - 180.0f;
 } while (0);
 state->direction = 1;
@@ -217,8 +217,8 @@ result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 } else if ((diff < 20.0f) || (340.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
 state->mode = 2;
 state->origin = actor->anchor;
-func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
-cam = &D_80075568;
+func_8023DF7C(&gCamera, &D_80075518, 0x50, 0xA, 0, 2);
+cam = &gCamera;
 do {
 cam->yaw = actor->yaw;
 state->direction = -1;

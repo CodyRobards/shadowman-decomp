@@ -29,14 +29,14 @@ typedef struct
   u8 pad0[0x18];
   u8 *bits;
 } LvlL;
-extern s32 D_8002C1B0;
+extern s32 loadedObject;
 extern s32 D_8002D2B4;
 extern s32 D_800305A0;
 extern GfxL *D_8005387C;
 extern s32 D_8005E6F0;
 extern LvlL *D_8005E9F0;
 extern s32 D_8005EA14;
-extern u8 *D_8005EA2C;
+extern u8 *gView;
 extern CamL D_80075610;
 extern u8 D_8007DB98;
 extern f32 D_20E1D4;
@@ -57,10 +57,10 @@ void func_802688E8(void)
   if ((D_800305A0 != 0) && (D_8007DB98 == 0))
   {
     func_802D0B28(D_8005EA14, D_8002D2B4, 0);
-    D_8005E6F0 = func_80232908(D_8005EA2C);
+    D_8005E6F0 = func_80232908(gView);
     if ((D_8005E9F0->bits[D_8005E6F0 >> 3] >> (D_8005E6F0 & 7)) & 1)
     {
-      if (func_80222860(D_8005EA2C + 0x3C, mf))
+      if (func_80222860(gView + 0x3C, mf))
       {
         m = func_8021D4C0();
         if (m != 0)
@@ -68,16 +68,16 @@ void func_802688E8(void)
           func_8011365C(mf, m);
           GCMD(0xD9FFFFFF, 0x200004);
           GCMD(0xE200001C, 0x0F0A4000);
-          D_80075610.x = ((ActL *) D_8005EA2C)->x;
-          D_80075610.y = ((ActL *) D_8005EA2C)->y;
-          D_80075610.z = ((ActL *) D_8005EA2C)->z;
+          D_80075610.x = ((ActL *) gView)->x;
+          D_80075610.y = ((ActL *) gView)->y;
+          D_80075610.z = ((ActL *) gView)->z;
           D_80075610.unk1C += *((f32 *) 0x20E1D4);
           func_8023B094(&D_80075610);
-          func_802397D0(D_8005EA2C + 0x3C);
-          func_802398C8(D_8005EA2C + 0x3C, D_80075610.unk34, D_8005EA2C + 0x3C);
-          D_8002C1B0 = D_80075610.unk80;
+          func_802397D0(gView + 0x3C);
+          func_802398C8(gView + 0x3C, D_80075610.unk34, gView + 0x3C);
+          loadedObject = D_80075610.unk80;
           func_80223F4C(&D_80075610, 1);
-          func_8023981C(D_8005EA2C + 0x3C);
+          func_8023981C(gView + 0x3C);
           GCMD(0xE7000000, 0);
           GCMD(0xD9FFFFFF, 1);
         }

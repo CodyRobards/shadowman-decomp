@@ -2,8 +2,8 @@ void func_80223F4C();
 void func_80224240();
 void func_802245B8();
 s32 func_802249B0();
-extern s32 D_8002C1B0;
-extern u8 *D_8005EA2C;
+extern s32 loadedObject;
+extern u8 *gView;
 
 typedef struct {
     char pad0[0x32];
@@ -23,7 +23,7 @@ void func_802244AC(Obj *arg0, s32 arg1) {
     s32 res;
     f32 *p;
 
-    if (D_8002C1B0 != 0) {
+    if (loadedObject != 0) {
         if (r->m3C & 0x7F) {
             func_802245B8(arg0, r);
             return;
@@ -33,7 +33,7 @@ void func_802244AC(Obj *arg0, s32 arg1) {
             return;
         }
         for (i = 0; i < 0xC; i++) {
-            p = (f32 *)(D_8005EA2C + i * 4);
+            p = (f32 *)(gView + i * 4);
             p[0xF] = p[0xF] * *(f32 *)0x200190;
         }
         res = func_802249B0(r, 0, arg0->m64->m32, arg1 & 0xFF);

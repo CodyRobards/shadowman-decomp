@@ -18,14 +18,14 @@ extern f32 D_80069890;
 extern f32 D_80069894;
 extern f32 D_80069898;
 extern s32 D_8006989C;
-extern s32 D_80075568;
+extern s32 gCamera;
 
 void func_802383C0(u8 *arg0) {
     if ((*(s32 *)(*(u8 **)(arg0 + 0x64) + 0x3C) & 0x7F) == 1) {
         func_80238C28();
         return;
     }
-    if (arg0 != (u8 *)&D_80075568) {
+    if (arg0 != (u8 *)&gCamera) {
         func_80239C38(arg0 + 0x18, &D_80069848);
     } else {
         func_80239864(&D_8002D330, &D_80069848);

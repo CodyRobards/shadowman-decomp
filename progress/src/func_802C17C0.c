@@ -34,7 +34,7 @@ void func_802C1780(s32);
 extern const StageEntry D_209890[];
 extern s32 D_8002D420;
 extern s32 D_8002D424;
-extern PendingPair D_8002DBD0;
+extern PendingPair gActorSlots;
 extern s32 D_8002DBE4;
 extern s32 D_8002DBE8;
 extern s32 D_80030E34;
@@ -44,7 +44,7 @@ extern s16 D_80044E9A;
 extern s32 D_800458F0;
 extern s32 D_80074BB0;
 extern RequestPair D_80075518;
-extern u8 D_80075568;
+extern u8 gCamera;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
 extern u8 D_8007DB98;
@@ -67,7 +67,7 @@ void func_802C17C0(void) {
         } else {
             func_802C1780(1);
         }
-        if ((D_8002D420 & 0x100) && D_8002DBD0.first == 7) {
+        if ((D_8002D420 & 0x100) && gActorSlots.first == 7) {
             func_802C1730(0);
         } else {
             func_802C1780(0);
@@ -78,7 +78,7 @@ void func_802C17C0(void) {
     } }
     if (D_8007DB98 == 0) {
         PendingPair *pending;
-        pending = &D_8002DBD0;
+        pending = &gActorSlots;
         if (pending->first != 0x1D && pending->second != 0x1D) {
             if (pending->first == -1 && pending->second == pending->first) {
                 if (D_80044E84.first != pending->second) {
@@ -111,28 +111,28 @@ void func_802C17C0(void) {
         func_802C15D4(1);
     }
     if (D_800755F8 == 0 && !(D_8002D420 & 0x800)) {
-        if (D_8002DBD0.first == 6) {
+        if (gActorSlots.first == 6) {
             requests = &D_80075518;
             if (requests->request != 0x7F && (D_8002D424 & 0x100)) {
-                func_8023DF7C(&D_80075568, requests, 0x7F, 0xA, 0x28, 2);
-                func_8023DF7C(&D_80075568, requests, -1, 0xA, 0x28, 0);
+                func_8023DF7C(&gCamera, requests, 0x7F, 0xA, 0x28, 2);
+                func_8023DF7C(&gCamera, requests, -1, 0xA, 0x28, 0);
             }
         }
         if (D_8002DBE4 == 6) {
             requests = &D_80075518;
             if (requests->request != 0x80 && (D_8002D424 & 0x200)) {
-                func_8023DF7C(&D_80075568, requests, 0x80, 0xA, 0x28, 2);
-                func_8023DF7C(&D_80075568, requests, -1, 0xA, 0x28, 1);
+                func_8023DF7C(&gCamera, requests, 0x80, 0xA, 0x28, 2);
+                func_8023DF7C(&gCamera, requests, -1, 0xA, 0x28, 1);
             }
         }
-        if (D_8002DBD0.first == 3 && D_80075518.first == -1) {
+        if (gActorSlots.first == 3 && D_80075518.first == -1) {
             if (D_80075518.request != 0x81) {
-                func_8023DF7C(&D_80075568, &D_80075518, 0x100, 0xA, 0x28, 0);
+                func_8023DF7C(&gCamera, &D_80075518, 0x100, 0xA, 0x28, 0);
             }
         }
         if (D_8002DBE4 == 3 && D_80075518.second == -1) {
             if (D_80075518.request != 0x82) {
-                func_8023DF7C(&D_80075568, &D_80075518, 0x101, 0xA, 0x28, 1);
+                func_8023DF7C(&gCamera, &D_80075518, 0x101, 0xA, 0x28, 1);
             }
         }
     }
@@ -142,7 +142,7 @@ check_pending:
     }
     if ((u16)D_80044E9A & 0x400) {
         PendingPair *pending;
-        pending = &D_8002DBD0;
+        pending = &gActorSlots;
         if (pending->first != -1 || (stageIdx = pending->second) != pending->first) {
             func_802C0C1C(0);
         } else {
@@ -165,7 +165,7 @@ check_pending:
         }
     }
     if (D_8002D424 & 0x100) {
-        if (D_8002DBD0.first != -1) {
+        if (gActorSlots.first != -1) {
             if (D_8002D420 & 0x800) {
                 func_802C0E80(0);
             }

@@ -4,7 +4,7 @@ typedef struct { u8 p[8]; s32 count; } A;
 typedef struct { s32 a, timer; } D;
 typedef struct { u8 p[0x24]; V pos; u8 q[0x38]; S *state; D *data; u8 r[0xc]; s16 delay; } O;
 typedef struct { u8 p[8]; O *obj; u8 q[0xa]; s16 started; } Arg;
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 u32 randomNext(void);
 f32 func_802369D8(V *, V *);
 void func_80267F78(f32, void *, s32, s32);
@@ -28,7 +28,7 @@ void func_8024BF14(Arg *a) {
             s->frame = 12;
             func_80267F78(*(f32 *)0x202EC0, o, 1, 0x16);
         }
-        if (s->frame == 2) func_80109318(0x17E, (s32)&o->pos, 0);
+        if (s->frame == 2) playSound(0x17E, (s32)&o->pos, 0);
         if (s->frame == 0x15) d->timer = o->delay;
     }
 }

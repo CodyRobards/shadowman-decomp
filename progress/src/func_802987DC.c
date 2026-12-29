@@ -30,8 +30,8 @@ typedef struct
 } Rgba802987DC;
 extern Time802987DC D_8007DB78;
 extern Rgba802987DC D_80061A04;
-extern s32 D_8002C1B0;
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
+extern s32 loadedObject;
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 func_80296698(s32);
 s32 func_80296738(s32);
 inline static f32 inline_fn(Obj802987DC *arg0)
@@ -64,9 +64,9 @@ void func_802987DC(Obj802987DC *obj)
   {
     obj->frame = ((s32) obj->frame) % n;
   }
-  D_8002C1B0 = func_80296738(2);
-  if (D_8002C1B0 != 0)
+  loadedObject = func_80296738(2);
+  if (loadedObject != 0)
   {
-    func_8021E990(obj->x, obj->y, (obj->z), obj->size * (*((f32 *) 0x2159D8)), obj->size * (*((f32 *) 0x2159D8)), *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, D_8002C1B0 + (((s32) inline_fn2(obj)) * 0x10));
+    spawnSprite(obj->x, obj->y, (obj->z), obj->size * (*((f32 *) 0x2159D8)), obj->size * (*((f32 *) 0x2159D8)), *((f32 *) 0x2159D4), D_80061A04.r, D_80061A04.g, D_80061A04.b, D_80061A04.a, loadedObject + (((s32) inline_fn2(obj)) * 0x10));
   }
 }

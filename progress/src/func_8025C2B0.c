@@ -17,7 +17,7 @@ extern s32 D_8006973C;
 extern s32 D_800698A0;
 extern s32 D_80074BB0;
 extern u8 D_80075518[];
-extern u8 D_80075568[];
+extern u8 gCamera[];
 
 void func_8025C2B0(void) {
     s32 temp_v1;
@@ -40,7 +40,7 @@ void func_8025C2B0(void) {
         e_2 = e_1 + D_80074BB0 * 0x34;
         func_802D0B28(a0, *(s32 *)(e_2 + 4), 1);
     }
-    p = D_80075568;
+    p = gCamera;
     p[0x71] = D_8005EA0F;
     *(f32 *)(p + 0x24) = M2C_FIELD(D_8005E9F0, f32 *, 0x24);
     *(f32 *)(p + 0x28) = M2C_FIELD(D_8005E9F0, f32 *, 0x28);
@@ -51,10 +51,10 @@ void func_8025C2B0(void) {
     D_800305F8 = 0;
     func_802600D8(0);
     func_802600D8(1);
-    func_8023DF7C(D_80075568, D_80075518, -1, 0xA, 0, 0);
-    func_8023DF7C(D_80075568, D_80075518, -1, 0xA, 0, 1);
+    func_8023DF7C(gCamera, D_80075518, -1, 0xA, 0, 0);
+    func_8023DF7C(gCamera, D_80075518, -1, 0xA, 0, 1);
     *(s32 *)(p + 0x18) = 0;
     *(s32 *)(p + 0x20) = 0;
-    func_8023DF7C(D_80075568, D_80075518, 0, 0xA, 0, 2);
+    func_8023DF7C(gCamera, D_80075518, 0, 0xA, 0, 2);
     D_8002D2B4 = (s8) p[0x71];
 }

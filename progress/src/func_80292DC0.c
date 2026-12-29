@@ -1,7 +1,7 @@
 void func_80296A28(void);
 void func_802A5E30(void);
 void func_802B7270(void);
-extern u8 D_8007B340[];
+extern u8 effectColor[];
 extern u8 D_8007B350[];
 extern u8 D_8007B360[];
 extern u8 D_8007B370[];
@@ -20,7 +20,7 @@ void func_80292DC0(void)
   D_8007B350[3] = 0x40;
   for (i = 0; i < 4; i++)
   {
-    p_1 = &D_8007B340[i * 4];
+    p_1 = &effectColor[i * 4];
     p_1[0] = 0xFF;
     p_1[2] = 0xC8;
     p_1[1] = 0xC8;

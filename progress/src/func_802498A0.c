@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80109318();
+s32 playSound();
 s32 func_80237428();
 s32 func_8026E4CC();
 extern s32 D_8002D2B4;
@@ -36,7 +36,7 @@ void func_802498A0(void *arg0) {
         if (temp_v1 != 0x7F) {
             func_8026E4CC(temp_s0, 0x7F);
             (*(s16 *)((s8 *)temp_s0 + 0x7A)) = 0x7F;
-            func_80109318(-1, temp_s0 + 0x24, 0);
+            playSound(-1, temp_s0 + 0x24, 0);
         }
         temp_s1 = (*(void ***)((s8 *)temp_s0 + 0x6C));
         if (((*(s8 *)((s8 *)temp_s0 + 0x71)) == D_8002D2B4) && (D_800698A0 == (*(s32 *)((s8 *)D_8005E9F0 + 0x10)))) {

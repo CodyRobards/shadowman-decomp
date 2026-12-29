@@ -52,7 +52,7 @@ typedef struct {
 extern Actor *D_8007AFF8;
 extern Cam *D_8006A4FC;
 extern f32 D_8005E9E0;
-extern S_D_80075568_Layout D_80075568;
+extern S_D_80075568_Layout gCamera;
 extern Rec212 D_212078[];
 
 s32 randomNext(void);
@@ -103,7 +103,7 @@ void func_8027C270(void) {
         func_80271F88(0, 0);
         if (D_8007AFF8->m3C == 4) {
             c = D_8006A4FC;
-            b = &D_80075568;
+            b = &gCamera;
             if (*(f32 *)0x2146A0 < __builtin_fabsf(c->m28 - b->pos.y)) {
                 D_8007AFF8->mBC = *(f32 *)0x2146A4;
                 if (c->m28 > b->pos.y) {
@@ -221,7 +221,7 @@ void func_8027C270(void) {
         D_8007AFF8->mAA--;
     } else {
         kind = func_80273800();
-        if (kind != 0 && fabs(D_8006A4FC->m28 - D_80075568.pos.y) < *(f64 *)0x2146B8) {
+        if (kind != 0 && fabs(D_8006A4FC->m28 - gCamera.pos.y) < *(f64 *)0x2146B8) {
             if ((u8)func_8026F760(D_212078[D_8007AFF8->m40].m10) == 1) {
                 if (kind == 1) {
                     D_8007AFF8->mAA = 60;

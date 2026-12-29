@@ -42,10 +42,10 @@ typedef struct {
     f32 mtx[12];
 } View8023E2AC;
 
-extern s32 D_8002C1B0;
-extern View8023E2AC *D_8005EA2C;
+extern s32 loadedObject;
+extern View8023E2AC *gView;
 extern Model8023E2AC *D_80061A10;
-extern u8 D_80075568[];
+extern u8 gCamera[];
 
 void func_80224240(void *, s32);
 void func_802383C0(u8 *);
@@ -69,30 +69,30 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
 
     D_80061A10 = arg0->model;
     info = arg1->info;
-    if ((D_8002C1B0 = arg0->visible) != 0) {
-        func_802397D0(D_8005EA2C->mtx);
+    if ((loadedObject = arg0->visible) != 0) {
+        func_802397D0(gView->mtx);
         for (i = 0; i < 12; i++) {
-            D_8005EA2C->mtx[i] *= *(f32 *) 0x202628;
+            gView->mtx[i] *= *(f32 *) 0x202628;
         }
         part = info->parts;
         mask = 0xFF;
         mtx = arg1->matrices;
         flag = 0;
         for (i = 0; i < info->count; i++, part++, mtx += 0x40) {
-            do { func_802398C8(D_8005EA2C->mtx, mtx, buf);
+            do { func_802398C8(gView->mtx, mtx, buf);
             mask &= func_8023E4F8(part->verts, buf, part->num, &flag);
             if (part->childCount != 0) {
                 child = &info->children[part->childStart];
                 for (j = 0; j < part->childCount; j++, child++) {
-                    func_802398C8(D_8005EA2C->mtx, child->mtx, buf);
+                    func_802398C8(gView->mtx, child->mtx, buf);
                     mask &= func_8023E4F8(child->verts, buf, child->num, &flag);
                 }
             } } while (0);
         }
-        if (arg0 == (Obj8023E2AC *) D_80075568) {
+        if (arg0 == (Obj8023E2AC *) gCamera) {
             func_802BD278();
         }
-        func_8023981C(D_8005EA2C->mtx);
+        func_8023981C(gView->mtx);
         if (mask == 0) {
             mask = arg0->flags;
             if (flag == 0 && (mask & 2)) {

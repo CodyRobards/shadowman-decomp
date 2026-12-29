@@ -53,7 +53,7 @@ typedef struct
   u8 pad00[0x30];
   Vec3f pos;
 } FaceCam;
-extern FaceCam *D_8005EA2C;
+extern FaceCam *gView;
 extern ClipVtx *D_800619D8;
 void func_8023A048(void *, Vec3f *, void *);
 inline static s32 facing(FacePlane *p, Vec3f *v)
@@ -78,11 +78,11 @@ s32 func_802250C4(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u
   {
     if (flags & 2)
     {
-      func_8023A048(D_8005EA2C, &eye, obj + 0x34);
+      func_8023A048(gView, &eye, obj + 0x34);
     }
     else
     {
-      eye = D_8005EA2C->pos;
+      eye = gView->pos;
     }
     if (checkVerts)
     {

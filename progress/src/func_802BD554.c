@@ -4,7 +4,7 @@ extern f32 D_8002D2C8;
 extern f32 D_8002D2CC;
 extern f32 D_8002D2D0;
 extern u8 D_8005E9E4[];
-extern u8 D_80075568[];
+extern u8 gCamera[];
 extern f32 D_8007BDE0;
 extern u8 D_8007BE64[];
 extern u8 D_8007BE80[];
@@ -12,7 +12,7 @@ extern u8 D_8007BD98[];
 extern f32 D_8007BE90;
 extern f32 D_80074BC0;
 
-s32 func_80240418(void *, f32 *, f32, s32);
+s32 traceLineOfSight(void *, f32 *, f32, s32);
 void func_802BD554(void) {
     u8 __repair_narrow_0;
     u8 __repair_narrow_1;
@@ -27,7 +27,7 @@ void func_802BD554(void) {
     f32 var_fv0f;
     u8 *base;
 
-    base = D_80075568;
+    base = gCamera;
     temp_fv1f = 2000.0f;
     D_8007BE64[0] = D_8005E9E4[0];
     D_8007BE64[1] = D_8005E9E4[1];
@@ -36,7 +36,7 @@ void func_802BD554(void) {
     temp_fs0 = D_80074BC0 * 0.09f;
     sp10[1] = (D_8002D2CC * temp_fv1f) + *(f32 *)(base + 0x28);
     sp10[2] = (D_8002D2D0 * temp_fv1f) + *(f32 *)(base + 0x2C);
-    if (func_80240418(base + 0x24, sp10, 8.0f, 1) != 0) {
+    if (traceLineOfSight(base + 0x24, sp10, 8.0f, 1) != 0) {
         var_fv0f = __repair_fzero;
         if (D_8007BE90 > 0.0f) {
             D_8007BE90 -= temp_fs0;

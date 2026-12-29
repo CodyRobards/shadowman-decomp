@@ -18,13 +18,13 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802403D4(Vec3_BAEC *, Vec3_BAEC *, f32);
 f32 func_802C880C(void *);
 extern A_BAEC D_80044EB0;
-extern B_BAEC D_8002DBD0;
+extern B_BAEC gActorSlots;
 extern s32 D_80061A10;
 extern Glob_BAEC D_8006A510;
 extern s32 D_8006A5B4;
 extern char D_80075518[];
 extern s16 D_8007553A;
-extern Rec_BAEC D_80075568;
+extern Rec_BAEC gCamera;
 
 void func_802BBAEC(void) {
     Vec3_BAEC v;
@@ -37,8 +37,8 @@ void func_802BBAEC(void) {
     f32 x;
     f32 f;
 
-    if (D_80044EB0.unkB0 != 0 && D_80044EB0.unkC6 != 0 && (D_8002DBD0.unk18 == 0 || D_8002DBD0.unk8 == 0)) {
-        rec = &D_80075568;
+    if (D_80044EB0.unkB0 != 0 && D_80044EB0.unkC6 != 0 && (gActorSlots.unk18 == 0 || gActorSlots.unk8 == 0)) {
+        rec = &gCamera;
         v = rec->pos;
         v.y += *(f32 *)0x217FE4;
         v.z += *(f32 *)0x217FE8;
@@ -71,14 +71,14 @@ void func_802BBAEC(void) {
                 if (D_8006A510.unk98 != 0 && D_8006A510.unk98->unk18 == 2) {
                     rec->unk1C = f + D_8006A510.unk98->unk8->unk1C;
                 }
-                if (D_8002DBD0.unk8 == 0) {
-                    if (D_8002DBD0.unk18 == 0) {
-                        func_8023DF7C(&D_80075568, D_80075518, 0x17, 0xA, 0x28, 2);
+                if (gActorSlots.unk8 == 0) {
+                    if (gActorSlots.unk18 == 0) {
+                        func_8023DF7C(&gCamera, D_80075518, 0x17, 0xA, 0x28, 2);
                     } else {
-                        func_8023DF7C(&D_80075568, D_80075518, 0x18, 0xA, 0x28, 2);
+                        func_8023DF7C(&gCamera, D_80075518, 0x18, 0xA, 0x28, 2);
                     }
-                } else if (D_8002DBD0.unk18 == 0) {
-                    func_8023DF7C(&D_80075568, D_80075518, 0x19, 0xA, 0x28, 2);
+                } else if (gActorSlots.unk18 == 0) {
+                    func_8023DF7C(&gCamera, D_80075518, 0x19, 0xA, 0x28, 2);
                 }
                 return;
             }

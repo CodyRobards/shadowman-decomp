@@ -21,7 +21,7 @@ extern s32 D_8002D484;
 extern s32 D_8005EA0C;
 extern O80242BDC D_8006A9D8[];
 extern R80242BDC D_800707A8[];
-extern P80242BDC D_80075568;
+extern P80242BDC gCamera;
 extern u8 D_8007558C[];
 s32 func_80231D44(f32, f32, f32, void *);
 f32 func_80236970(void *, V3_80242BDC *, s32);
@@ -66,7 +66,7 @@ void func_80242BDC(void) {
             pos.z = e->pos.z;
             inside = func_80236970(D_8007558C, &pos, e->unk34);
         } else {
-            inside = func_80231D44(D_80075568.pos.x, D_80075568.pos.y - *(f32 *)0x2027F0, D_80075568.pos.z, e->box);
+            inside = func_80231D44(gCamera.pos.x, gCamera.pos.y - *(f32 *)0x2027F0, gCamera.pos.z, e->box);
         }
         switch (e->state) {
         case 0:

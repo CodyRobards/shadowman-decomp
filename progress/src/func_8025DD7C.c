@@ -8,8 +8,8 @@ s32 func_80239AEC(void *, void *);
 s32 func_80239C38(void *, s32 *);
 void func_8025DD0C(s32, u8);
 void func_8025DD44(s32);
-extern s32 D_8002C1B0;
-extern s32 D_8005EA2C;
+extern s32 loadedObject;
+extern s32 gView;
 void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 sp10[4];
@@ -57,17 +57,17 @@ void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     {
       temp_v0 = (*((s32 *) (((char *) arg0) + 0x80))) + (arg3 * 0x10);
       *((s32 *) (((char *) arg0) + 0x80)) = temp_v0;
-      D_8002C1B0 = temp_v0;
+      loadedObject = temp_v0;
     }
     else
     {
-      D_8002C1B0 = *((s32 *) (((char *) arg0) + 0x80));
+      loadedObject = *((s32 *) (((char *) arg0) + 0x80));
     }
-    func_802397D0((f32 *) (D_8005EA2C + 0x3C));
-    temp_a0_2 = (void *) (D_8005EA2C + 0x3C);
-    func_802398C8(D_8005EA2C + 0x3C, temp_s1, D_8005EA2C + 0x3C);
+    func_802397D0((f32 *) (gView + 0x3C));
+    temp_a0_2 = (void *) (gView + 0x3C);
+    func_802398C8(gView + 0x3C, temp_s1, gView + 0x3C);
     func_802244AC(arg0, 1);
-    func_8023981C((f32 *) (D_8005EA2C + 0x3C));
+    func_8023981C((f32 *) (gView + 0x3C));
   }
 }
 

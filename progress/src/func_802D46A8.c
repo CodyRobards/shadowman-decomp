@@ -16,8 +16,8 @@ M2C_UNK func_802244AC(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802397D0(s32);                         /* extern */
 M2C_UNK func_8023981C(s32);                         /* extern */
 M2C_UNK func_802398C8(s32, s32, s32);               /* extern */
-extern s32 D_8002C1B0;
-extern s32 D_8005EA2C;
+extern s32 loadedObject;
+extern s32 gView;
 extern s32 D_80074BF4;
 
 void func_802D46A8(void *arg0) {
@@ -26,12 +26,12 @@ void func_802D46A8(void *arg0) {
 
     if (D_80074BF4 & 2) {
         temp_s1 = M2C_FIELD(arg0, void **, 8);
-        func_802397D0(D_8005EA2C + 0x3C);
-        temp_a0 = D_8005EA2C + 0x3C;
+        func_802397D0(gView + 0x3C);
+        temp_a0 = gView + 0x3C;
         func_802398C8(temp_a0, temp_s1 + 0x34, temp_a0);
-        D_8002C1B0 = M2C_FIELD(temp_s1, s32 *, 0x80);
+        loadedObject = M2C_FIELD(temp_s1, s32 *, 0x80);
         func_802244AC(temp_s1, 1);
-        func_8023981C(D_8005EA2C + 0x3C);
+        func_8023981C(gView + 0x3C);
     }
 }
 

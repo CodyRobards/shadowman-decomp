@@ -23,11 +23,11 @@ extern s32 D_8004AEB4;
 extern u16 D_8004DF18;
 extern s32 *D_80052778;
 extern s32 D_8006A504;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_800753E4;
 extern void *D_80075510;
 extern s32 D_80075518;
-extern s32 D_80075568;
+extern s32 gCamera;
 extern s8 D_800755D9;
 extern s32 D_8007BE08;
 extern s32 D_8007BE68;
@@ -52,8 +52,8 @@ s32 func_802D1990(void) {
     u32 a0;
     s32 a2;
 
-    if (D_800752D0 != 0) {
-        D_800752D0 = 0;
+    if (gAltViewActive != 0) {
+        gAltViewActive = 0;
         D_800753E4 = 0;
         D_80030C74 = 1;
     }
@@ -90,8 +90,8 @@ s32 func_802D1990(void) {
     }
     func_80246F50(-1, 0);
     func_80246F50(-1, 1);
-    func_8023DF7C(&D_80075568, &D_80075518, -1, 0xA, 0, 0);
-    func_8023DF7C(&D_80075568, &D_80075518, -1, 0xA, 0, 1);
+    func_8023DF7C(&gCamera, &D_80075518, -1, 0xA, 0, 0);
+    func_8023DF7C(&gCamera, &D_80075518, -1, 0xA, 0, 1);
     func_80233E50(&D_8007C140, 0.0f, 0.0f, (f32) D_8002C110, (f32) D_8002C112, (*(f32 *)((s8 *)&D_8002C0F0 + 4)), *(f32 *)0x218A48);
     temp_s0 = (void *)((s8 *)&D_8007C140 - 0x1E8);
     (*(s16 *)((s8 *)D_80075510 + 0x16)) = 1;

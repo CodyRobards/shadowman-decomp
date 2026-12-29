@@ -14,11 +14,11 @@ typedef struct {
     u8 padC[0xC];
     s32 unk18;
 } State5290;
-extern State5290 D_8002DBD0;
+extern State5290 gActorSlots;
 extern f32 D_8002D390[];
 extern s32 D_8002D420;
 extern Obj5290 D_80075518;
-extern Obj5290 D_80075568;
+extern Obj5290 gCamera;
 void func_80239A3C(f32);
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802C0C58(s32);
@@ -34,22 +34,22 @@ static inline void rotate5290(Vec5290 *v, f32 *m, Vec5290 *dst) {
 
 void func_802C5290(void) {
     Vec5290 v;
-    if (D_8002DBD0.unk8 != 0 || D_8002DBD0.unk18 != 0 || (D_8002D420 & 0x80)) {
+    if (gActorSlots.unk8 != 0 || gActorSlots.unk18 != 0 || (D_8002D420 & 0x80)) {
         v.x = 0.0f;
         v.y = *(f32 *)0x218488;
         v.z = *(f32 *)0x21848C;
-        func_80239A3C(D_80075568.angle);
-        rotate5290(&v, D_8002D390, &D_80075568.vel);
-        func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
+        func_80239A3C(gCamera.angle);
+        rotate5290(&v, D_8002D390, &gCamera.vel);
+        func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
         func_802C0C58(1);
         D_80075518.unk22 = 0x40;
     } else if (func_802C54E4() != 0) {
         v.x = 0.0f;
         v.y = *(f32 *)0x218490;
         v.z = *(f32 *)0x218494;
-        func_80239A3C(D_80075568.angle);
-        rotate5290(&v, D_8002D390, &D_80075568.vel);
-        func_8023DF7C(&D_80075568, &D_80075518, 0x12, 0xA, 0x14, 2);
+        func_80239A3C(gCamera.angle);
+        rotate5290(&v, D_8002D390, &gCamera.vel);
+        func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x14, 2);
         func_802C0C58(1);
     }
 }

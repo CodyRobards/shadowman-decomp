@@ -21,25 +21,25 @@ M2C_UNK func_802C3E58();                            /* extern */
 M2C_UNK func_802C413C();                            /* extern */
 extern s32 D_8002D420;
 extern M2C_UNK D_80075518;
-extern M2C_UNK D_80075568;
+extern M2C_UNK gCamera;
 
 void func_802C6748(void) {
     if (((D_8002D420 & 0x24) == 0x24) || (D_8002D420 & 0x800000)) {
-        func_8023DF7C(&D_80075568, &D_80075518, 0xAB, 0xA, 0x2D, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0xAB, 0xA, 0x2D, 2);
     }
     if (((D_8002D420 & 0x28) == 0x28) || (D_8002D420 & 0x01000000)) {
-        func_8023DF7C(&D_80075568, &D_80075518, 0xAA, 0xA, 0x2D, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0xAA, 0xA, 0x2D, 2);
     }
     if (func_80265464() == 0) {
-        func_8023DF7C(&D_80075568, &D_80075518, 4, 0xA, 0x2D, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 4, 0xA, 0x2D, 2);
     }
     if (func_802654BC() != 0) {
-        func_8023DF7C(&D_80075568, &D_80075518, 0x23, 0xA, 0x2D, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0x23, 0xA, 0x2D, 2);
     }
     func_802C3E58();
     func_802C413C();
     if (!(D_8002D420 & 1)) {
-        func_8023DF7C(&D_80075568, &D_80075518, 0, 0xA, 0x28, 2);
+        func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x28, 2);
     }
     func_802C3934(*(f32 *)0x218500);
     func_802C3274();

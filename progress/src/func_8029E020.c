@@ -59,16 +59,16 @@ typedef struct {
     SpiritMesh copy;
 } SpiritMeshes;
 
-extern SpiritPlayer D_80075568;
+extern SpiritPlayer gCamera;
 extern SpiritTime D_8007DB78;
 extern SpiritColor D_8007BB00[4];
 extern SpiritMeshes *D_8007BB24;
 extern u16 D_80075534[];
-extern u8 *D_8002C1B0;
+extern u8 *loadedObject;
 extern s32 D_8002C704;
 
 void func_80109A1C(s8 *);
-void func_8021E990(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
+void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, u8 *);
 void func_8025DCDC(u8, u8, u8, u8);
 void func_8025DD7C(void *, s32, s32, s32);
 u8 func_80260888(void *);
@@ -85,9 +85,9 @@ void func_8029E020(SpiritObject *obj) {
     s32 mode;
     u8 alpha;
 
-    delta.x = obj->pos.x - D_80075568.pos.x;
-    delta.y = obj->pos.y - D_80075568.pos.y;
-    delta.z = obj->pos.z - D_80075568.pos.z;
+    delta.x = obj->pos.x - gCamera.pos.x;
+    delta.y = obj->pos.y - gCamera.pos.y;
+    delta.z = obj->pos.z - gCamera.pos.z;
     if (obj->active == 0) {
         obj->angles.y += D_8007DB78.dt * 2.5f;
         if (!(D_80075534[0] & 4) &&
@@ -129,12 +129,12 @@ void func_8029E020(SpiritObject *obj) {
         mode = 4;
         alpha = 255;
     }
-    D_8002C1B0 = func_80296738(0x16);
-    if (D_8002C1B0 != NULL) {
+    loadedObject = func_80296738(0x16);
+    if (loadedObject != NULL) {
         D_8007BB00[0].a = D_8007BB00[1].a = D_8007BB00[2].a = D_8007BB00[3].a = (u32)(obj->remaining / obj->duration * 255.0f);
-        if (D_8002C1B0 != NULL) {
-            func_8021E990(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, 1.0f,
-                          D_8007BB00[0].r, D_8007BB00[0].g, D_8007BB00[0].b, D_8007BB00[0].a, D_8002C1B0);
+        if (loadedObject != NULL) {
+            spawnSprite(obj->pos.x, obj->pos.y, obj->pos.z, obj->scale, obj->scale, 1.0f,
+                          D_8007BB00[0].r, D_8007BB00[0].g, D_8007BB00[0].b, D_8007BB00[0].a, loadedObject);
         }
     }
     draw.display = func_80296738(D_8002C704);

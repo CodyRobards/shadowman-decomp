@@ -23,7 +23,7 @@ void func_80254840(Obj *, f32);
 u8 func_802546D0(Obj *, f32);
 void func_8025A340(Arg *);
 void func_8026E4CC(Obj *, s32);
-void func_80109318(s32, Vec *, s32);
+void playSound(s32, Vec *, s32);
 extern char D_8007558C[];
 extern f32 D_80074BC0;
 
@@ -78,7 +78,7 @@ void func_80250834(Arg *arg0)
     case 3:
         if (func_802369D8(D_8007558C, &s->pos) < RO(0x203210)) {
             if (arg0->unk14 == 0xF1) {
-                func_80109318(0x180, &obj->home, 0);
+                playSound(0x180, &obj->home, 0);
             }
             s->state = 4;
         }
@@ -100,7 +100,7 @@ void func_80250834(Arg *arg0)
             obj->home.y -= s->up * D_80074BC0;
             if (obj->home.y <= s->b.y) {
                 if (arg0->unk14 == 0xF1) {
-                    func_80109318(0x17F, &obj->home, 0);
+                    playSound(0x17F, &obj->home, 0);
                 }
                 obj->home.y = s->b.y;
                 s->state = 3;

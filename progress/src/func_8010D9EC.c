@@ -26,7 +26,7 @@ extern Tbl D_212078[];
 extern s32 D_80052770[];
 extern u16 D_80052776;
 extern Player *D_8006A4FC;
-extern Player D_80075568;
+extern Player gCamera;
 extern Glob *D_8007AFF8;
 
 s32 func_8010BCF4(Actor *);
@@ -151,8 +151,8 @@ s32 __repair_phase_t;
                 b2.x += a->vx * k0;
                 b2.y += a->vy * k0 + k1;
                 b2.z += a->vz * k0;
-                r1 = func_802403D4(&D_80075568.pos, &b1, k2);
-                r2 = func_802403D4(&D_80075568.pos, &b2, k2);
+                r1 = func_802403D4(&gCamera.pos, &b1, k2);
+                r2 = func_802403D4(&gCamera.pos, &b2, k2);
                 if (r2 == 0.0f) r2 = ((volatile DistancePage *)0x100000)->distance;
                 if (r1 == 0.0f) r1 = ((volatile DistancePage *)0x100000)->distance;
                 if (r2 < r1) {
@@ -213,8 +213,8 @@ s32 __repair_phase_t;
             func_8010B470(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
-                f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
-                f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
+                f32 dx = gCamera.pos.x - D_8006A4FC->pos.x;
+                f32 dz = gCamera.pos.z - D_8006A4FC->pos.z;
                 dx *= dx;
                 dz *= dz;
                 dz = __builtin_fabsf(dx + dz);
@@ -324,7 +324,7 @@ s32 __repair_phase_t;
             break;
         case 25:
             func_8010BD70(a, a->f68->b);
-            if (func_8010C5E8(a, &D_80075568.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
+            if (func_8010C5E8(a, &gCamera.pos, D_212078[D_8007AFF8->f40].f10)) s->flag = 1;
             break;
         case 26: {
             s32 arg = s->cur->arg;
@@ -340,8 +340,8 @@ s32 __repair_phase_t;
             break;
         }
         do { do { do { if (s->cur->type != 0x11 && s->f40 != 0.0f) {
-            f32 dx = D_80075568.pos.x - D_8006A4FC->pos.x;
-            f32 dz = D_80075568.pos.z - D_8006A4FC->pos.z;
+            f32 dx = gCamera.pos.x - D_8006A4FC->pos.x;
+            f32 dz = gCamera.pos.z - D_8006A4FC->pos.z;
             if (__builtin_fabsf(dx * dx + dz * dz) < s->f40 * s->f40) {
                 s->flag = 1;
                 s->f40 = 0.0f;

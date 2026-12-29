@@ -53,18 +53,18 @@ extern s32 func_802A5EC4(Vec662B4 *, Vec662B4 *, void *, s32, s32, s32);
 extern void func_802A6548(void *, s32);
 extern char D_21798C[];
 extern s32 D_800458F0;
-extern Vec662B4 *D_8005EA2C;
+extern Vec662B4 *gView;
 extern Camera662B4 D_8006A510;
 extern s32 D_8006A5B4;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern s32 D_80075508[];
 extern Model662B4 D_80075518;
-extern Object662B4 D_80075568;
+extern Object662B4 gCamera;
 extern char D_8007558C[];
 extern Matrix662B4 D_80075598;
 extern s32 D_800755F8;
 extern Vec662B4 D_8007BB10;
-extern s32 D_8007BDE8[];
+extern s32 gAimTargets[];
 extern u8 D_8007DB78[];
 void func_802662B4(s32 arg0)
 {
@@ -100,12 +100,12 @@ void func_802662B4(s32 arg0)
   dir.x = 0.0f;
   dir.y = 0.0f;
   dir.z = speed;
-  if (D_800752D0 != 0)
+  if (gAltViewActive != 0)
   {
     f32 x;
     f32 y;
     f32 z;
-    pos = *D_8005EA2C;
+    pos = *gView;
     func_80265E80(&pos.x, arg0);
     x = D_8007BB10.x - pos.x;
     y = D_8007BB10.y - pos.y;
@@ -115,7 +115,7 @@ void func_802662B4(s32 arg0)
     vel.z = z;
   }
   else
-    if (D_8007BDE8[arg0] != 0)
+    if (gAimTargets[arg0] != 0)
   {
     f32 x;
     f32 y;
@@ -142,10 +142,10 @@ void func_802662B4(s32 arg0)
   else
   {
     Vec662B4 *in = &dir;
-    origin = D_80075568.position;
+    origin = gCamera.position;
     origin.x -= *((f32 *) 0x20DEE8);
     m = matrix;
-    func_8023B714(op, m, D_80075568.rotation);
+    func_8023B714(op, m, gCamera.rotation);
     vel.x = ((in->x * m[0][0]) + (in->y * m[0][1])) + (in->z * m[0][2]);
     vel.y = ((in->x * m[1][0]) + (in->y * m[1][1])) + (in->z * m[1][2]);
     vel.z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
@@ -156,7 +156,7 @@ void func_802662B4(s32 arg0)
     D_8006A5B4 = 3;
     if (D_800458F0 != 0)
     {
-      func_802401D0(&D_80075568, &pos, 1.0f);
+      func_802401D0(&gCamera, &pos, 1.0f);
     }
     else
     {

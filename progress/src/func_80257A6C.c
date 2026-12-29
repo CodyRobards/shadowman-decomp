@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80109318(M2C_UNK, void *, M2C_UNK);    /* extern */
+M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK func_802398C8(M2C_UNK *, M2C_UNK *, void *); /* extern */
 M2C_UNK func_80239A3C(f32);                         /* extern */
 M2C_UNK func_80239A94(f32);                         /* extern */
@@ -63,13 +63,13 @@ void func_80257A6C(void *arg0) {
         M2C_FIELD(temp_s1, s32 *, 0) = 2;
         return;
 case1_zero:
-        func_80109318(0x1C2, temp_s0 + 0x24, 0);
+        playSound(0x1C2, temp_s0 + 0x24, 0);
         func_8026E26C(0x5F);
         M2C_FIELD(temp_s1, f32 *, 8) = 0.0f;
         M2C_FIELD(temp_s1, s32 *, 0) = 2;
         return;
 case1_six:
-        func_80109318(0x1C1, temp_s0 + 0x24, 0);
+        playSound(0x1C1, temp_s0 + 0x24, 0);
         func_8026E26C(0x60);
         M2C_FIELD(temp_s1, f32 *, 8) = 0.0f;
         M2C_FIELD(temp_s1, s32 *, 0) = 2;

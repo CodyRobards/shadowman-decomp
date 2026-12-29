@@ -6,7 +6,7 @@ s32 func_80231C20(f32 *, s32);
 extern H80260F00 *D_8005E9F0;
 extern s32 D_8005EA14;
 extern s32 D_8002D2B4;
-extern f32 *D_8005EA2C;
+extern f32 *gView;
 extern f32 D_8005EA30[3];
 extern s32 D_80074CF8[];
 
@@ -21,7 +21,7 @@ void func_80260F00(void) {
     e = D_8005E9F0->entries;
     while (i < D_8005E9F0->count) {
         if (e->type == 5) {
-            if (func_80231D44(D_8005EA2C[0], D_8005EA2C[1], D_8005EA2C[2], e->box) != 0) {
+            if (func_80231D44(gView[0], gView[1], gView[2], e->box) != 0) {
                 found = 0;
                 for (j = 0; j < n; j++) {
                     if (D_80074CF8[j] == e->id) {

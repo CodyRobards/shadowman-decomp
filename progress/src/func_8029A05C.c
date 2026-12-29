@@ -35,8 +35,8 @@ typedef struct {
 } Tex;
 
 extern D_8007DB78_t D_8007DB78;
-extern Tex *D_8002C1B0;
-extern Vec3 *D_8005EA2C;
+extern Tex *loadedObject;
+extern Vec3 *gView;
 
 Tex *func_80296738(s32);
 Vtx *func_8021E37C(s32);
@@ -63,8 +63,8 @@ void func_8029A05C(Arg0 *arg0) {
         arg0->frame = t;
         arg0->f54 = 0;
     }
-    D_8002C1B0 = func_80296738(arg0->texId);
-    if (D_8002C1B0 == NULL) {
+    loadedObject = func_80296738(arg0->texId);
+    if (loadedObject == NULL) {
         return;
     }
     v = func_8021E37C(4);
@@ -76,7 +76,7 @@ void func_8029A05C(Arg0 *arg0) {
     rows[2].z = rows[3].z = arg0->size;
     rows[0].x = rows[3].x = -arg0->size;
     rows[1].x = rows[2].x = arg0->size;
-    org = D_8005EA2C;
+    org = gView;
     for (i = 0; i < 4; i++) {
         tmp.x = rows[i].x * m[0][0] + rows[i].z * m[0][2] + arg0->pos.x;
         tmp.y = rows[i].x * m[1][0] + rows[i].z * m[1][2] + arg0->pos.y;
@@ -90,23 +90,23 @@ void func_8029A05C(Arg0 *arg0) {
     v[0].tc[0] = 0;
     v[0].color = -0x80;
     v[1].flag = 0;
-    v[1].tc[0] = D_8002C1B0->w << 6;
+    v[1].tc[0] = loadedObject->w << 6;
     v[1].tc[1] = 0;
     v[1].color = -0x80;
     v[2].flag = 0;
-    v[2].tc[0] = D_8002C1B0->w << 6;
-    v[2].tc[1] = D_8002C1B0->h << 6;
+    v[2].tc[0] = loadedObject->w << 6;
+    v[2].tc[1] = loadedObject->h << 6;
     v[2].color = -0x80;
     v[3].flag = 0;
     v[3].tc[0] = 0;
-    v[3].tc[1] = D_8002C1B0->h << 6;
+    v[3].tc[1] = loadedObject->h << 6;
     v[3].color = -0x80;
     if (!(*(f32 *)0x215A90 <= arg0->frame)) {
         idx = (s32)arg0->frame;
     } else {
         idx = (s32)(arg0->frame - *(f32 *)0x215A90) | 0x80000000;
     }
-    if (D_8002C1B0 != NULL) {
-        func_8021E81C(v, 0, 0, 4, 0, (u8 *)D_8002C1B0 + idx * 16);
+    if (loadedObject != NULL) {
+        func_8021E81C(v, 0, 0, 4, 0, (u8 *)loadedObject + idx * 16);
     }
 }

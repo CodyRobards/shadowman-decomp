@@ -4,7 +4,7 @@ s32 func_8023E724();
 s32 func_802A5EC4();
 extern s32 D_217BCC;
 extern char *D_8006A4FC;
-extern char D_80075568[];
+extern char gCamera[];
 extern s32 D_8007AF84;
 extern char *D_8007AFF8;
 void func_8028D4D4(void)
@@ -27,7 +27,7 @@ void func_8028D4D4(void)
     k = *(f32 *)0x215428;
     func_8023A0DC(z, z, k, &out, D_8006A4FC + 0x34);
   }
-  base = D_80075568;
+  base = gCamera;
   delta.x = *(f32 *)(base + 0x24) - *(f32 *)(D_8006A4FC + 0x24);
   delta.y = *(f32 *)(base + 0x28) - *(f32 *)(D_8006A4FC + 0x28) - k;
   delta.z = *(f32 *)(base + 0x2C) - *(f32 *)(D_8006A4FC + 0x2C);

@@ -4,7 +4,7 @@ s32 func_8023DF7C();
 s32 func_80268AF8();
 s32 func_80268E6C();
 extern char D_80075518[];
-extern char D_80075568[];
+extern char gCamera[];
 
 void func_802C4C2C(void) {
     s32 snd;
@@ -30,7 +30,7 @@ void func_802C4C2C(void) {
         }
         func_80108AAC(snd, 0x3F, 0x7FFF);
 tail:
-        func_8023DF7C(D_80075568, D_80075518, 0, 0xA, 0x28, 2);
+        func_8023DF7C(gCamera, D_80075518, 0, 0xA, 0x28, 2);
         func_80268E6C(0, 0x3E8);
     }
 }

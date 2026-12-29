@@ -17,7 +17,7 @@ f64 func_8011B5E0(f64);
 f64 func_8011B910(f64);
 f64 func_8011BDB0(f64);
 u32 randomNext(void);
-s32 func_80109318(s32, Vec178 *, s32);
+s32 playSound(s32, Vec178 *, s32);
 void func_802A1140(Vec178 *, Vec178 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern const Vec178 D_2035C8;
 extern f32 D_80074BC0;
@@ -79,16 +79,16 @@ void func_80256178(Obj178 *obj) {
             pos.x = obj->unk14->pos.x;
             pos.y = 640.0f;
             pos.z = obj->unk14->pos.z;
-            func_80109318(0x190, &pos, 0);
+            playSound(0x190, &pos, 0);
         }
     }
     if (obj->phase - obj->speed * D_80074BC0 < 0.0f) {
         pos2.x = obj->unk18->pos.x;
         pos2.y = 1792.0f;
         pos2.z = obj->type >= 2 ? -2010.0f : 1319.0f;
-        func_80109318(0x190, &pos2, 0);
+        playSound(0x190, &pos2, 0);
     }
     if (obj->phase > 4.712389f && obj->phase - obj->speed * D_80074BC0 < 4.712389f) {
-        func_80109318(0x1A3, &obj->unk20->pos, 0);
+        playSound(0x1A3, &obj->unk20->pos, 0);
     }
 }

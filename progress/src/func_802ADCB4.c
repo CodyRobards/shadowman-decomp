@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x54]; V_ADCB4 pos; } P_ADCB4;
 typedef struct { u8 pad0[0x98]; s32 owner; } Q_ADCB4;
 typedef struct { u8 pad0[0xC]; Q_ADCB4 *unkC; } R_ADCB4;
 f32 randomOffset(f32);
-s32 func_80240418(V_ADCB4 *, V_ADCB4 *, f32, s32);
+s32 traceLineOfSight(V_ADCB4 *, V_ADCB4 *, f32, s32);
 R_ADCB4 *func_802A5EC4(V_ADCB4 *, V_ADCB4 *, u8 *, s32, s32, s32);
 extern u8 D_00217A0C[];
 extern s32 D_8006A5B4;
@@ -29,7 +29,7 @@ void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
             start.y += height;
             D_8006A5B4 = 3;
             end = arg1->pos;
-            if (func_80240418(&start, &end, 1.0f, 3) == 0) {
+            if (traceLineOfSight(&start, &end, 1.0f, 3) == 0) {
                 range = *(f32 *)0x2166B8;
                 vel.x = randomOffset(range);
                 vel.z = randomOffset(range);

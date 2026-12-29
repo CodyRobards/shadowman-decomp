@@ -45,14 +45,14 @@ extern HeightTable80259 D_2038E4;
 extern SurfaceTable80259 D_2038FC;
 extern u32 D_8002D4B4;
 extern s32 D_80052774;
-extern HeightState80259 *D_8005EA2C;
+extern HeightState80259 *gView;
 extern s32 D_80072C3C;
 extern Scene80259 *D_80075558[];
-extern Actor80259 D_80075568;
+extern Actor80259 gCamera;
 extern Position80259 D_8007558C;
 extern Position80259 D_8007BDB8;
 
-s32 func_80109318(s16, s32, s32);
+s32 playSound(s16, s32, s32);
 void func_80109A78(s32);
 void func_8023B094(void *);
 void func_8025D79C(s32);
@@ -122,13 +122,13 @@ void func_80259AB8(Node80259 *node)
     case 3:
         state->column = phase;
         state->phase = 2;
-        func_80109318(0x15D, (s32)&D_8007558C, 0);
+        playSound(0x15D, (s32)&D_8007558C, 0);
         break;
 
     case 4:
         state->column = 0;
         state->phase = 2;
-        func_80109318(0x15D, (s32)&D_8007558C, 0);
+        playSound(0x15D, (s32)&D_8007558C, 0);
         break;
 
 }
@@ -142,14 +142,14 @@ void func_80259AB8(Node80259 *node)
             *delay = ticks - 1;
             break;
         }
-        player = &D_80075568;
+        player = &gCamera;
         oldHeight = actor->pos.y;
         newHeight = heights.value[state->row][state->column];
         actor->pos.y = newHeight;
         delta = newHeight - oldHeight;
         player->pos.y += delta;
         D_8007BDB8 = player->pos;
-        heightState = D_8005EA2C;
+        heightState = gView;
         heightState->height = heightState->nextHeight += delta;
         D_80075558[0]->height += delta;
         state->phase = 3;
@@ -157,8 +157,8 @@ void func_80259AB8(Node80259 *node)
         player->surface = surfaces.value[state->row][state->column];
         actor->surface = surfaces.value[state->row][state->column];
         func_8025D79C(surfaces.value[state->row][state->column]);
-        func_80109318(0x162, (s32)&player->pos, 0);
-        D_80072C3C = func_80109318(0x160, (s32)&player->pos, 1);
+        playSound(0x162, (s32)&player->pos, 0);
+        D_80072C3C = playSound(0x160, (s32)&player->pos, 1);
         break;
 
     case 3:
@@ -168,9 +168,9 @@ void func_80259AB8(Node80259 *node)
             state->timer = remaining;
             if (ticks_3 >= 0x15 && remaining < 0x15) {
                 func_80109A78(D_80072C3C);
-                func_80109318(0x163, (s32)&D_8007558C, 0);
+                playSound(0x163, (s32)&D_8007558C, 0);
             } else if (D_80072C3C == 0) {
-                D_80072C3C = func_80109318(0x160, (s32)&D_8007558C, 1);
+                D_80072C3C = playSound(0x160, (s32)&D_8007558C, 1);
             }
         } else {
             state->phase = 4;
@@ -184,7 +184,7 @@ void func_80259AB8(Node80259 *node)
         } else {
             actor->event = 0;
             state->phase = 1;
-            func_80109318(0x161, (s32)&D_8007558C, 0);
+            playSound(0x161, (s32)&D_8007558C, 0);
         }
         break;
     }

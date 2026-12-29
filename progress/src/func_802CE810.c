@@ -21,10 +21,10 @@ M2C_UNK func_802A3588(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern s32 D_8002D420;
 extern u8 D_80030E58;
 extern M2C_UNK D_80030EA8;
-extern s32 D_800752D0;
+extern s32 gAltViewActive;
 extern M2C_UNK D_80075518;
 extern s16 D_8007552A;
-extern M2C_UNK D_80075568;
+extern M2C_UNK gCamera;
 extern u8 D_8007DB81;
 
 void func_802CE810(void) {
@@ -32,11 +32,11 @@ void func_802CE810(void) {
 
     if (!(D_8002D420 & 0x100) || ((func_80268AF8(9) == 0) && (D_8007552A >= 0x29) && (D_8007DB81 == 0))) {
         setMem(sp18, 0, 0xC);
-        if ((D_800752D0 == 0) && (D_80030E58 != 0)) {
+        if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;
             func_802A3588(sp18, &D_80030EA8, 9);
         }
-        func_8023DF7C(&D_80075568, &D_80075518, 0xF0, 0xA, 0x46, 0);
+        func_8023DF7C(&gCamera, &D_80075518, 0xF0, 0xA, 0x46, 0);
         if ((func_80268AF8(9) == 0) && (func_80108B30() == 0)) {
             func_80109DB4(1);
         }
