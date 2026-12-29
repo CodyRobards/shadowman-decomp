@@ -35,7 +35,7 @@ extern MenuEntry D_80030630[];
 extern const char *D_80030BD4[], *D_80030BEC[], *D_80030C04[], *D_80030C1C[];
 extern u32 D_80052774;
 extern s32 D_800590B0;
-extern VideoConfig D_8006A4D0;
+extern VideoConfig gActionButtonMap;
 extern s32 *D_80074C20;
 extern u8 D_80074C32, D_80074C33, D_80074C34, D_80074C35, D_80074C36;
 extern u32 D_80074C40;
@@ -88,11 +88,11 @@ void func_8025E214(void) {
         case 1:
             switch (D_80030630[D_80074C36].detailType) {
             case 0:
-                func_801186D0(text, D_20B210, func_802DB2C4(D_8006A4D0.values[8]), func_802DB2C4(D_8006A4D0.values[9]), D_80030BEC[D_8007DB78.language], func_802DB2C4(D_8006A4D0.values[6]), D_80030C04[D_8007DB78.language]);
+                func_801186D0(text, D_20B210, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), D_80030BEC[D_8007DB78.language], func_802DB2C4(gActionButtonMap.values[6]), D_80030C04[D_8007DB78.language]);
                 textY = 200;
                 break;
             case 1:
-                func_801186D0(text, D_20B280, func_802DB2C4(D_8006A4D0.values[8]), func_802DB2C4(D_8006A4D0.values[9]), func_802DB2C4(D_8006A4D0.values[6]), D_80030C1C[menuLanguage]);
+                func_801186D0(text, D_20B280, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), func_802DB2C4(gActionButtonMap.values[6]), D_80030C1C[menuLanguage]);
                 textY = 205;
                 break;
             }

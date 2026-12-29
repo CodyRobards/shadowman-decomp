@@ -1,6 +1,6 @@
 s32 func_8024319C(void);
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputHeld;
+extern s32 gInputPressed;
 extern s32 D_8002D488;
 extern s32 D_800458F0;
 extern s32 D_80045C40;
@@ -31,9 +31,9 @@ s32 func_80243344(void)
         }
         if (D_800755F8 == 0 && D_800753E4 != 6) {
             tbl = (u16 *)&D_80075518;
-            if (!(tbl[0xE] & 4) && D_8002D488 == 0 && !(D_8002D420 & 0x8000)
+            if (!(tbl[0xE] & 4) && D_8002D488 == 0 && !(gInputHeld & 0x8000)
                 && *(s16 *)((s8 *)D_80075510 + 0x16) != r
-                && (D_8002D424 & 0x400)
+                && (gInputPressed & 0x400)
                 && (u32)(tbl[2] - 0x76) >= 3U) {
                 ret = 1;
             }

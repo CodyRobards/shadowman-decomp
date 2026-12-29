@@ -20,7 +20,7 @@ void *func_80229F2C(void *, void *);
 s32 func_8022A3B4(s32 *, s16, s16, s32, void *, s32);
 s32 func_8022A7EC(s32 *, s32, s16);
 s32 func_8022A984(s32 *, s32, s16);
-extern s32 D_80058F08;
+extern s32 gPadState;
 extern s32 D_800590C0;
 extern s32 D_800596B0;
 
@@ -64,12 +64,12 @@ void *func_80229F98(void) {
                         if (temp_a0 != NULL) {
                             u8 *g58;
                             if ((*(u16 *)((s8 *)temp_a0 + 8)) & 0x10) {
-                                g58 = (u8 *) &D_80058F08;
+                                g58 = (u8 *) &gPadState;
                                 if ((*(s32 *)((s8 *)g58 + 0x1A8)) & 0x10200) func_802299E8(temp_a0, -(*(f32 *)((s8 *)temp_a0 + 0xC)));
                                 var_v0_2 = 0x20100 & (*(s32 *)((s8 *)g58 + 0x1A8));
                             } else {
                                 u8 *g58_else;
-                                g58_else = (u8 *) &D_80058F08;
+                                g58_else = (u8 *) &gPadState;
                                 if ((*(s32 *)((s8 *)g58_else + 0x1B8)) & 0x10200) func_802299E8(temp_a0, -(*(f32 *)((s8 *)temp_a0 + 0xC)));
                                 var_v0_2 = 0x20100 & (*(s32 *)((s8 *)g58_else + 0x1B8));
                             }

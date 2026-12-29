@@ -12,7 +12,7 @@ extern s32 gActorSlots[];
 extern s32 D_8002DBE8;
 extern s32 D_80052774;
 extern s32 D_80061A10;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern u8 D_80075598[];
 extern u8 D_8007558C[];
 extern u8 gCamera[];
@@ -100,7 +100,7 @@ void func_802CAC7C(void)
     if (func_802CA6E0(s1) == 0.0f) {
         func_8023DF7C(s1 - 0x24, D_80075518, 0x1A, 0xA, 0x28, 2);
     }
-    if (!(D_8002D420 & 8)) {
+    if (!(gInputHeld & 8)) {
         func_8023DF7C(s1 - 0x24, D_80075518, 0x1A, 0xA, 0x28, 2);
     }
     db = gActorSlots;

@@ -10,7 +10,7 @@ typedef struct {
     s32 pressed[4];
 } ContState;
 
-extern ContState D_80058F08;
+extern ContState gPadState;
 extern u8 D_80058EF0[];
 extern u8 D_8005901C[];
 s32 func_80118570(s32);
@@ -22,24 +22,24 @@ void func_80221EF0(void) {
     s32 buttons;
 
     mask = func_80118570(1);
-    *(struct Sa { ContStat s[4]; } *)D_80058F08.cur.status = *(struct Sa *)D_80058F08.next.status;
-    *(struct Pa { ContPad p[4]; } *)D_80058F08.cur.pad = *(struct Pa *)D_80058F08.next.pad;
+    *(struct Sa { ContStat s[4]; } *)gPadState.cur.status = *(struct Sa *)gPadState.next.status;
+    *(struct Pa { ContPad p[4]; } *)gPadState.cur.pad = *(struct Pa *)gPadState.next.pad;
     func_80118570(mask);
 
     for (i = 0; i < 4; i++) {
-        buttons = D_80058F08.cur.pad[i].button;
-        if (D_80058F08.cur.pad[i].stick_x >= 0x1F) {
+        buttons = gPadState.cur.pad[i].button;
+        if (gPadState.cur.pad[i].stick_x >= 0x1F) {
             buttons |= 0x20000;
-        } else if (D_80058F08.cur.pad[i].stick_x < -0x1E) {
+        } else if (gPadState.cur.pad[i].stick_x < -0x1E) {
             buttons |= 0x10000;
         }
-        if (D_80058F08.cur.pad[i].stick_y >= 0x1F) {
+        if (gPadState.cur.pad[i].stick_y >= 0x1F) {
             buttons |= 0x40000;
-        } else if (D_80058F08.cur.pad[i].stick_y < -0x1E) {
+        } else if (gPadState.cur.pad[i].stick_y < -0x1E) {
             buttons |= 0x80000;
         }
-        D_80058F08.pressed[i] = buttons & ~D_80058F08.held[i];
-        D_80058F08.held[i] = buttons;
+        gPadState.pressed[i] = buttons & ~gPadState.held[i];
+        gPadState.held[i] = buttons;
     }
     sendMessage(D_8005901C, D_80058EF0, 1);
     sendMessage(D_8005901C, D_80058EF0 + 0xC, 1);

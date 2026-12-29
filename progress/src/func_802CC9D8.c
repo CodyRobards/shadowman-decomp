@@ -1,4 +1,4 @@
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s32 D_8003AE38;
 extern char D_80075518[];
 extern struct { char pad[0x18]; f32 f18; } gCamera;
@@ -9,7 +9,7 @@ void func_802CC720(f32);
 extern s32 D_800755F8;
 
 void func_802CC9D8(void) {
-    if (!(D_8002D420 & 3)) {
+    if (!(gInputHeld & 3)) {
         s32 t = (s32)(gCamera.f18 - *(f32 *)0x21873C);
         if (t >= 4) {
             gCamera.f18 = gCamera.f18 - *(f32 *)0x218740;
@@ -24,7 +24,7 @@ void func_802CC9D8(void) {
     if (D_800755F8 == 0) {
         func_802CC640();
     }
-    if (D_8002D420 & 0x80) {
+    if (gInputHeld & 0x80) {
         func_8023DF7C(&gCamera, D_80075518, 0x2B, 0xA, 0x28, 2);
     }
     func_802CC388(0x10);

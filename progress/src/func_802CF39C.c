@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80109A1C(s32);                         /* extern */
 M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8026B618(M2C_UNK, M2C_UNK);            /* extern */
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s32 D_80075500;
 extern M2C_UNK D_80075518;
 extern M2C_UNK gCamera;
 
 void func_802CF39C(void) {
     s32 *__base_D_80075500;
-    if (D_8002D420 & 0x100) {
+    if (gInputHeld & 0x100) {
         func_8023DF7C(&gCamera, &D_80075518, 0x104, 0xA, 0x1E, 0);
     }
     __base_D_80075500 = &D_80075500;

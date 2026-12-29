@@ -16,7 +16,7 @@ void setMem(void *, s32, s32);
 void func_80239A3C(f32);
 void func_8023E724(AnimObj *, s32, Vec3f *, Vec3f *);
 extern f32 D_8002D390[3][3];
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 extern s32 D_80030C74;
 extern s8 D_80059098;
 extern s8 D_80059099;
@@ -106,7 +106,7 @@ void func_80263DFC(CamState *cam) {
             cam->unk18 = lo;
         }
     }
-    if (D_8002D424 & 0x8000) {
+    if (gInputPressed & 0x8000) {
         if (!(D_80075518.entries[D_80075518.cur].flags & 4)) {
             gCamera.unk1C = D_800751A4;
         } else {

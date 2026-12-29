@@ -24,7 +24,7 @@ extern f32 D_8002D314;
 extern s32 D_8002D318;
 extern f32 D_8002D360[9];
 extern s32 D_80052770[];
-extern CtlState D_80058F08;
+extern CtlState gPadState;
 extern s32 D_800590B0;
 extern f32 D_8005EA20[3];
 extern S_D_80075568_Layout gCamera;
@@ -134,11 +134,11 @@ void func_802341E4(void *a0)
         } else if (D_800590B0 & 1) {
             arg0->vel[0] += D_8002D300[D_8002D310] * D_80074BC0;
         }
-        s = D_80058F08.stickX;
+        s = gPadState.stickX;
         if ((s < 0 ? -s : s) >= 31) {
             arg0->tgt[1] -= s * *(f32 *)0x202328;
         }
-        s = D_80058F08.stickY;
+        s = gPadState.stickY;
         if ((s < 0 ? -s : s) >= 31) {
             arg0->tgt[0] -= s * *(f32 *)0x20232C;
         }

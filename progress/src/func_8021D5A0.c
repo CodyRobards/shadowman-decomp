@@ -51,7 +51,7 @@ extern void func_80246710(void);
 
 extern s32 D_1007A0;
 extern const char D_200000[], D_20002C[], D_200038[];
-extern VideoConfig D_202520[], D_8006A4D0;
+extern VideoConfig D_202520[], gActionButtonMap;
 extern u8 D_80000326;
 extern s32 D_8002C0F0;
 extern s32 D_8002C100, D_8002C120;
@@ -84,7 +84,7 @@ void func_8021D5A0(void)
 
     D_800527C4 = 15.0f;
     D_800527C0 = 20000.0f;
-    D_8006A4D0 = D_202520[D_80000326];
+    gActionButtonMap = D_202520[D_80000326];
     func_8021D53C();
     func_8022D5A0();
     func_801041C4();

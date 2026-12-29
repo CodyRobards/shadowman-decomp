@@ -27,8 +27,8 @@ void calcAnglesToTarget(f32 *, f32 *, f32 *);
 void func_80239A3C(f32);
 extern s32 D_8002D320;
 extern f32 D_8002D390[9];
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputHeld;
+extern s32 gInputPressed;
 extern s32 D_8002D488;
 extern s32 D_8002DC40;
 extern f32 D_80030C6C;
@@ -81,7 +81,7 @@ void func_802630C8(Camera *arg0) {
     if (D_80075518.flags & 8) {
         return;
     }
-    if ((D_8002D424 & 0x8000) && !(D_8002D420 & 0x01800020) && !(D_80075518.flags & 0x400) && (D_800458F0 == 0) &&
+    if ((gInputPressed & 0x8000) && !(gInputHeld & 0x01800020) && !(D_80075518.flags & 0x400) && (D_800458F0 == 0) &&
         (D_80045440 == -1.0f) && (D_8002D488 == 0) && (D_80075518.id != 0x76) && (D_80075518.id != 0x77) &&
         (D_80075518.id != 0x78) && (D_80075510->unk16 != 1)) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
@@ -106,25 +106,25 @@ void func_802630C8(Camera *arg0) {
             D_80030E34 = D_80030E38;
         }
         D_80030E38 = D_80030E34;
-        if (D_8002D424 & 0x40000) {
+        if (gInputPressed & 0x40000) {
             D_80030C78++;
             if (D_80030C78 >= 6) {
                 D_80030C78 = 0;
             }
         }
-        if (D_8002D424 & 0x80000) {
+        if (gInputPressed & 0x80000) {
             D_80030C78--;
             if (D_80030C78 < 0) {
                 D_80030C78 = 5;
             }
         }
-        if ((D_8002D424 & 0x10000) && (D_80030E34 > 0)) {
+        if ((gInputPressed & 0x10000) && (D_80030E34 > 0)) {
             D_80030E34--;
         }
-        if ((D_8002D424 & 0x20000) && (D_80030E34 < 2)) {
+        if ((gInputPressed & 0x20000) && (D_80030E34 < 2)) {
             D_80030E34++;
         }
-        if (D_8002D424 & 0x100000) {
+        if (gInputPressed & 0x100000) {
             D_80030C78 = 0;
             D_80030E34 = 1;
         }

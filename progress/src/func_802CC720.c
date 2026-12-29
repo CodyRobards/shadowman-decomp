@@ -17,11 +17,11 @@ typedef struct
   f32 unk28;
 } S75568;
 void func_8023E724(void *, s32, V3 *, V3 *);
-extern f32 D_8002D410;
-extern f32 D_8002D414;
-extern f32 D_8002D418;
-extern f32 D_8002D41C;
-extern s32 D_8002D420;
+extern f32 gStickXNeg;
+extern f32 gStickXPos;
+extern f32 gStickYPos;
+extern f32 gStickYNeg;
+extern s32 gInputHeld;
 extern f32 D_80044E94;
 extern s32 D_80052774;
 extern f32 D_8005E6E8;
@@ -34,19 +34,19 @@ void func_802CC720(f32 arg0)
 {
   s32 i;
     f32 len;
-  if (D_8002D420 & 4)
+  if (gInputHeld & 4)
   {
     len = sqrtf(((gCamera.unkC * gCamera.unkC) + (gCamera.unk10 * gCamera.unk10)) + (gCamera.unk14 * gCamera.unk14));
-    gCamera.unk1C -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218718)))) * D_8002D410;
-    D_80044E94 += ((len * D_80074BC0) * arg0) * D_8002D414;
+    gCamera.unk1C -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218718)))) * gStickXNeg;
+    D_80044E94 += ((len * D_80074BC0) * arg0) * gStickXPos;
   }
-  if (D_8002D420 & 8)
+  if (gInputHeld & 8)
   {
     len = sqrtf(((gCamera.unkC * gCamera.unkC) + (gCamera.unk10 * gCamera.unk10)) + (gCamera.unk14 * gCamera.unk14));
-    gCamera.unk1C += (D_80074BC0 * (arg0 * (*((f32 *) 0x21871C)))) * D_8002D414;
-    D_80044E94 -= ((len * D_80074BC0) * arg0) * D_8002D414;
+    gCamera.unk1C += (D_80074BC0 * (arg0 * (*((f32 *) 0x21871C)))) * gStickXPos;
+    D_80044E94 -= ((len * D_80074BC0) * arg0) * gStickXPos;
   }
-  if (D_8002D420 & 1)
+  if (gInputHeld & 1)
   {
     V3 in;
     V3 out;
@@ -57,15 +57,15 @@ void func_802CC720(f32 arg0)
     {
       if (gCamera.unk18 < (*((f32 *) 0x218728)))
       {
-        gCamera.unk18 += (D_80074BC0 * (arg0 * (*((f32 *) 0x21872C)))) * D_8002D418;
+        gCamera.unk18 += (D_80074BC0 * (arg0 * (*((f32 *) 0x21872C)))) * gStickYPos;
       }
     }
   }
-  if (D_8002D420 & 2)
+  if (gInputHeld & 2)
   {
     if (gCamera.unk18 > (*((f32 *) 0x218730)))
     {
-      gCamera.unk18 -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218734)))) * D_8002D41C;
+      gCamera.unk18 -= (D_80074BC0 * (arg0 * (*((f32 *) 0x218734)))) * gStickYNeg;
     }
   }
   for (i = 0; i < D_80052774; i++)

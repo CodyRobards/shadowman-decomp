@@ -1,7 +1,7 @@
 s32 func_80109918(s32 *, s32, s16);
 s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
 s32 func_8026B618(s32, s32);
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s32 D_80075500;
 extern s32 D_80075518;
 extern s32 gCamera;
@@ -15,7 +15,7 @@ void func_802CF268(void) {
         (*__base_D_80075500) = func_80109918(&D_8007558C, 0x7F, D_216C56);
     }
     func_8026B618(0, 1);
-    if (!(D_8002D420 & 0x100)) {
+    if (!(gInputHeld & 0x100)) {
         func_8023DF7C(&gCamera, &D_80075518, 0x106, 0xA, 0x78, 0);
         func_8026B618(0, 0);
     }

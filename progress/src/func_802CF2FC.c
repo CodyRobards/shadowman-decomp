@@ -3,7 +3,7 @@ void *func_80109918();
 void func_8026B618();
 s32 func_8023DF7C();
 extern Ent0 D_80075500;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern char D_8007558C[];
 extern char gCamera[];
 extern char D_80075518[];
@@ -14,7 +14,7 @@ void func_802CF2FC(void) {
         D_80075500.f4 = func_80109918(D_8007558C, 0x7F, D_00216C56);
     }
     func_8026B618(1, 1);
-    if (!(D_8002D420 & 0x200)) {
+    if (!(gInputHeld & 0x200)) {
         func_8023DF7C(gCamera, D_80075518, 0x107, 0xA, 0x78, 1);
         func_8026B618(1, 0);
     }

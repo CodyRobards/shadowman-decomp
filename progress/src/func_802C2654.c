@@ -7,7 +7,7 @@ extern s32 gAimSlot;
 extern s32 gAimBestScore;
 extern s32 D_8002DBD4;
 extern s32 D_8002DBE4;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern f32 gAimConeHalfAngle;
 extern f32 gAimMaxDistSq;
 extern void *D_8007BE98[];
@@ -58,7 +58,7 @@ void func_802C2654(void) {
                 temp_a0 = ((void **)D_8007BE98[0])[0x88 / 4];
                 evaluateTargetCandidate(temp_a0, ((s32 *)temp_a0)[2]);
             }
-            if (!(D_8002D420 & 0x01800020) || (gAimTargets[0] == NULL)) {
+            if (!(gInputHeld & 0x01800020) || (gAimTargets[0] == NULL)) {
                 for_each_flagged_object(D_2C1E7C);
                 for_each_object(D_2C1E7C);
             }
@@ -68,7 +68,7 @@ void func_802C2654(void) {
                 temp_a0_2 = ((void **)D_8007BE9C)[0x88 / 4];
                 evaluateTargetCandidate(temp_a0_2, ((s32 *)temp_a0_2)[2]);
             }
-            if (!(D_8002D420 & 0x01800020) || (gAimTargets[1] == NULL) || (gAimTargets[0] == gAimTargets[1])) {
+            if (!(gInputHeld & 0x01800020) || (gAimTargets[1] == NULL) || (gAimTargets[0] == gAimTargets[1])) {
                 for_each_flagged_object(D_2C1E7C);
                 for_each_object(D_2C1E7C);
             }

@@ -1,4 +1,4 @@
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 extern s32 D_80030C58;
 extern s32 D_80045678;
 extern s32 D_8004567C;
@@ -17,7 +17,7 @@ s32 func_80266BA4();
 void func_802CF0B0(void) {
     char *p;
 
-    if ((D_8002D424 & 0x200) && (D_8007DB98 == 0) && (*(s16 *)((p = D_80075518) + 4) != 0x82)) {
+    if ((gInputPressed & 0x200) && (D_8007DB98 == 0) && (*(s16 *)((p = D_80075518) + 4) != 0x82)) {
         D_80045678 = 0;
         if (D_800755F8 == 0) {
             D_8004567C = 0x1F7;

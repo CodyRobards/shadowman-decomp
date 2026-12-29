@@ -18,7 +18,7 @@ M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK func_8023DF7C(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 func_80268AF8(M2C_UNK);                         /* extern */
 M2C_UNK func_802A3588(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern u8 D_80030E58;
 extern M2C_UNK D_80030EA8;
 extern s32 gAltViewActive;
@@ -30,7 +30,7 @@ extern u8 D_8007DB81;
 void func_802CE810(void) {
     char sp18[0x10];
 
-    if (!(D_8002D420 & 0x100) || ((func_80268AF8(9) == 0) && (D_8007552A >= 0x29) && (D_8007DB81 == 0))) {
+    if (!(gInputHeld & 0x100) || ((func_80268AF8(9) == 0) && (D_8007552A >= 0x29) && (D_8007DB81 == 0))) {
         setMem(sp18, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;

@@ -11,7 +11,7 @@ void func_80239FCC(void *, void *, void *);
 void func_8023A0DC(f32, f32, f32, void *, void *);
 extern KindB gWeaponInfo[];
 extern s32 D_8002D390;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s16 D_80044EC6;
 extern s32 D_800458F0;
 extern CamB *gBody;
@@ -52,7 +52,7 @@ void func_802BB6C4(ObjB *arg0)
           path->f44 |= 0x800000;
         }
         if (path->f44 & 0x80) {
-          if (D_8002D420 & 2) {
+          if (gInputHeld & 2) {
             a = gCamera.yaw + 180.0f - rot.y;
             a += 180.0f;
             if (a < 0.0f) a += 360.0f;

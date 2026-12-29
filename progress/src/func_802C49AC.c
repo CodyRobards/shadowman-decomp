@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } V3_C49AC;
 typedef struct { u8 pad[0x18]; s32 unk18; } Sub_C49AC;
 typedef struct { V3_C49AC pos; u8 pad[0x7C]; Sub_C49AC *unk88; } Obj_C49AC;
 typedef struct { u8 pad[0x24]; V3_C49AC cam; f32 pad30[0]; } S75568_C49AC;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern Obj_C49AC *D_8004EC88[2];
 extern Obj_C49AC *gAimTargets[2];
 extern S75568_C49AC gCamera;
@@ -23,7 +23,7 @@ void func_802C49AC(void) {
     Obj_C49AC *o;
     f32 angle;
 
-    if (D_8002D420 & 0x8000) {
+    if (gInputHeld & 0x8000) {
         return;
     }
     o = gAimTargets[0];

@@ -15,7 +15,7 @@ typedef struct {
     Target587C *target;
 } State587C;
 extern State587C D_8006A510;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern Obj587C gCamera;
 extern u8 D_80075518[];
 s32 func_802C4308(void);
@@ -32,7 +32,7 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
 }
 
 void func_802C587C(void) {
-    if (func_802C4308() != 0 && !(D_8002D420 & 8)) {
+    if (func_802C4308() != 0 && !(gInputHeld & 8)) {
         func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
         return;
     }

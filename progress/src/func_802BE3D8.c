@@ -68,9 +68,9 @@ M2C_UNK func_802D2180(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2BAB1C;
 extern s32 loadedObject;
 extern M2C_UNK D_8002D390;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern u16 D_8002D422;
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 extern u16 D_8002D426;
 extern M2C_UNK gActorSlots;
 extern s32 D_80030E34;
@@ -384,22 +384,22 @@ void func_802BE3D8(void) {
             }
             temp_a1_q = (s32 *)&D_8006A4F0;
             temp_a1_q[0] = temp_a1_q[1] = temp_a1_q[2] = D_8006A504 + 5;
-            temp_s6 = ((struct { s32 a; } *)&D_8002D420)->a;
-            temp_s7 = ((struct { s32 a; } *)&D_8002D424)->a;
+            temp_s6 = ((struct { s32 a; } *)&gInputHeld)->a;
+            temp_s7 = ((struct { s32 a; } *)&gInputPressed)->a;
             func_802BDD60();
             if (D_80045440 != *(f32 *)0x218180) {
                 D_80044E98 = 0;
                 D_80044E9A = 0;
-                D_8002D420 = 0;
-                D_8002D424 = 0;
+                gInputHeld = 0;
+                gInputPressed = 0;
             }
             if (gAltViewActive != 0) {
-                D_8002D420 &= 0xFE7FFF50;
-                D_8002D424 &= 0xFE7FFF50;
+                gInputHeld &= 0xFE7FFF50;
+                gInputPressed &= 0xFE7FFF50;
             }
-            if ((D_8002D420 & 0x1000) && (gAltViewActive == 0)) {
-                D_8002D420 &= 0xFE7FFFF0;
-                D_8002D424 &= 0xFE7FFFF0;
+            if ((gInputHeld & 0x1000) && (gAltViewActive == 0)) {
+                gInputHeld &= 0xFE7FFFF0;
+                gInputPressed &= 0xFE7FFFF0;
             }
             if (((D_800753E4 == 0) || (D_800753E4 == 6) || (D_800753E4 == 2)) && (D_8007DB9B == 0)) {
                 if (D_80030E34 >= 3) {
@@ -407,8 +407,8 @@ void func_802BE3D8(void) {
                 }
             } else {
 block_19:
-                D_8002D420 &= ~0x300;
-                D_8002D424 &= ~0x300;
+                gInputHeld &= ~0x300;
+                gInputPressed &= ~0x300;
             }
             func_8023DD00((M2C_UNK *)&gCamera, gCamera.state);
             D_8007BDA8 = gCamera.previous;
@@ -508,7 +508,7 @@ block_19:
             func_802BC2F4();
             func_802BC8F0(0);
             func_802BC8F0(1);
-            if (D_8002D420 & 0x80) {
+            if (gInputHeld & 0x80) {
                 M2C_FIELD(&D_8007BE08, f32 *, 0) = 0.0f;
                 M2C_FIELD(&D_8007BE08, f32 *, 4) = 0.0f;
                 M2C_FIELD(&D_8007BE08, f32 *, 8) = 0.0f;
@@ -521,8 +521,8 @@ block_19:
             while (gCamera.rotation.y < *(f32 *)0x218190) {
                 gCamera.rotation.y += *(f32 *)0x218194;
             }
-            D_8002D420 = temp_s6;
-            D_8002D424 = temp_s7;
+            gInputHeld = temp_s6;
+            gInputPressed = temp_s7;
             func_80246720((M2C_UNK *)&D_80075518, (M2C_UNK *)&gCamera);
             var_v1 = 0;
             if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
@@ -578,8 +578,8 @@ block_19:
             } else {
                 D_80044E94 = 0.0f;
             }
-            if (D_8002D420 & 0x01800020) {
-                if (!(D_8002D420 & 0x8000)) {
+            if (gInputHeld & 0x01800020) {
+                if (!(gInputHeld & 0x8000)) {
                     loadedObject = acquireObject(0x35);
                     if (gAimTargets != NULL) {
                         if (M2C_FIELD((((Rec_func_802BE3D8_D_8007BDE8 *) gAimTargets)->m88), s32 *, 0x18) == 1) {

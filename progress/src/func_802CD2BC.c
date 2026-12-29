@@ -1,4 +1,4 @@
-extern s32 D_8002D420, D_8002D424, gActorSlots[];
+extern s32 gInputHeld, gInputPressed, gActorSlots[];
 extern f32 D_8003AD50;
 extern s32 D_80075518;
 typedef struct { s32 pad[6]; s32 value; } Obj;
@@ -14,15 +14,15 @@ void func_802CD2BC(void) {
     func_802CC680();
     gCamera.value = 0;
     func_80265348();
-    if (D_8002D420 & 1) {
+    if (gInputHeld & 1) {
         func_8023DF7C(&gCamera, &D_80075518, 0x24, 0xA, 0x8C, 2);
         return;
     }
-    if (D_8002D424 & 0x80)
+    if (gInputPressed & 0x80)
         func_8023DF7C(&gCamera, &D_80075518, 0x28, 0xA, 0x1E, 2);
     if (func_802654E8() == 0)
         func_8023DF7C(&gCamera, &D_80075518, 0, 0xA, 0x28, 2);
-    if ((D_8002D420 & 0x24) != 0x24 && !(D_8002D420 & 0x800000))
+    if ((gInputHeld & 0x24) != 0x24 && !(gInputHeld & 0x800000))
         func_8023DF7C(&gCamera, &D_80075518, 0x23, 0xA, 0x8C, 2);
     if (gActorSlots[2]) {
         if (gActorSlots[6]) {

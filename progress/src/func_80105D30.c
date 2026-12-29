@@ -1,4 +1,4 @@
-extern u8 D_80058F08[];
+extern u8 gPadState[];
 s32 func_80103170(void);
 s32 func_80105C44(s32, s32);
 s32 func_801144F0(void *);
@@ -10,7 +10,7 @@ void func_80105D30(void) {
 
     func_80103170();
     func_80105C44(2, 3);
-    base = D_80058F08;
+    base = gPadState;
     if (base[0x17D] != 0) {
         s0 = base + 0xAC;
         func_80114878(base, s0, 0);

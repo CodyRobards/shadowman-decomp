@@ -26,8 +26,8 @@ f32 fabsf(f32);
 extern s16 D_80044EC6;
 extern Obj gCamera;
 extern Cam D_80075518;
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputHeld;
+extern s32 gInputPressed;
 extern Flags gActorSlots;
 extern s32 D_8002DBD8;
 extern f32 D_8003ACE8;
@@ -56,7 +56,7 @@ void func_802CCD90(void) {
     gCamera.x18 = 0;
     if (D_80044EC6 == 0) func_80265348();
     func_802CC680();
-    if (!(D_8002D420 & 1)) func_8023DF7C(&gCamera, &D_80075518, 0x23, 0xA, 0x8C, 2);
+    if (!(gInputHeld & 1)) func_8023DF7C(&gCamera, &D_80075518, 0x23, 0xA, 0x8C, 2);
     if (gActorSlots.x8 != 0) {
         if (gActorSlots.x18 != 0) {
             func_802C3934(K(0x218774));
@@ -66,22 +66,22 @@ void func_802CCD90(void) {
         }
     } else if (gActorSlots.x18 != 0) {
     common:
-        fl = D_8002D420;
+        fl = gInputHeld;
         if (D_8002DBD8 != 0) {
             if (!(fl & 4)) {
-                if (!(fl & 8)) D_8002D420 = fl | 4;
+                if (!(fl & 8)) gInputHeld = fl | 4;
                 func_802C3934(K(0x21877C));
                 D_8003ACE8 = K(0x218780);
-                D_8002D420 = fl;
+                gInputHeld = fl;
             } else {
                 func_802C3934(K(0x218784));
                 D_8003ACE8 = K(0x218788);
             }
         } else if (!(fl & 8)) {
-            if (!(fl & 4)) D_8002D420 = fl | 8;
+            if (!(fl & 4)) gInputHeld = fl | 8;
             func_802C3934(K(0x21878C));
             D_8003ACE8 = K(0x218790);
-            D_8002D420 = fl;
+            gInputHeld = fl;
         } else {
             func_802C3934(K(0x218794));
             D_8003ACE8 = K(0x218798);
@@ -125,6 +125,6 @@ void func_802CCD90(void) {
             }
         }
     }
-    if (D_8002D424 & 0x80) func_8023DF7C(&gCamera, &D_80075518, 0x28, 0xA, 0, 2);
+    if (gInputPressed & 0x80) func_8023DF7C(&gCamera, &D_80075518, 0x28, 0xA, 0, 2);
 }
 

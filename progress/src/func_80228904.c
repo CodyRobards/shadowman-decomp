@@ -13,8 +13,8 @@ extern s16 D_8002C110;
 extern s16 D_8002C112;
 extern s32 menuAssetBase;
 extern s8 D_8002C1BC;
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputHeld;
+extern s32 gInputPressed;
 extern s32 D_80052778;
 extern Gfx2 *D_8005387C;
 extern u8 D_80059540[];
@@ -37,8 +37,8 @@ void func_80228904(void) {
     func_8021FDEC(0, 0, D_8002C110, D_8002C112, menuAssetBase, 0, 0, 2, D_80059540[0x50], D_80059540[0x50], D_80059540[0x50], 0xFF);
     if (!(func_8022DEA0() & 0xFF)) {
         if (D_8007DB68[3] & 0x7F00) {
-            D_8002D420 = -1;
-            D_8002D424 = 0;
+            gInputHeld = -1;
+            gInputPressed = 0;
             D_8002C1BC = 1;
             D_80052778 = D_80059668;
             func_802255C0();

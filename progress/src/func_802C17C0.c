@@ -32,8 +32,8 @@ void func_802C1730(s32);
 void func_802C1780(s32);
 
 extern const StageEntry D_209890[];
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputHeld;
+extern s32 gInputPressed;
 extern PendingPair gActorSlots;
 extern s32 D_8002DBE4;
 extern s32 D_8002DBE8;
@@ -62,12 +62,12 @@ void func_802C17C0(void) {
             func_802C1780(0);
             func_802C1780(1);
         }
-        if ((D_8002D420 & 0x200) && D_8002DBE4 == 7) {
+        if ((gInputHeld & 0x200) && D_8002DBE4 == 7) {
             func_802C1730(1);
         } else {
             func_802C1780(1);
         }
-        if ((D_8002D420 & 0x100) && gActorSlots.first == 7) {
+        if ((gInputHeld & 0x100) && gActorSlots.first == 7) {
             func_802C1730(0);
         } else {
             func_802C1780(0);
@@ -101,26 +101,26 @@ void func_802C17C0(void) {
             }
         }
     }
-    if ((D_8002D424 & 0x100) && D_80030E34 < 3 && D_800755F8 == 0) {
+    if ((gInputPressed & 0x100) && D_80030E34 < 3 && D_800755F8 == 0) {
         func_802C147C(1);
     }
-    if ((D_8002D424 & 0x200) && D_80030E34 < 3) {
+    if ((gInputPressed & 0x200) && D_80030E34 < 3) {
         if (D_800755F8 != 0) {
             goto check_pending;
         }
         func_802C15D4(1);
     }
-    if (D_800755F8 == 0 && !(D_8002D420 & 0x800)) {
+    if (D_800755F8 == 0 && !(gInputHeld & 0x800)) {
         if (gActorSlots.first == 6) {
             requests = &D_80075518;
-            if (requests->request != 0x7F && (D_8002D424 & 0x100)) {
+            if (requests->request != 0x7F && (gInputPressed & 0x100)) {
                 func_8023DF7C(&gCamera, requests, 0x7F, 0xA, 0x28, 2);
                 func_8023DF7C(&gCamera, requests, -1, 0xA, 0x28, 0);
             }
         }
         if (D_8002DBE4 == 6) {
             requests = &D_80075518;
-            if (requests->request != 0x80 && (D_8002D424 & 0x200)) {
+            if (requests->request != 0x80 && (gInputPressed & 0x200)) {
                 func_8023DF7C(&gCamera, requests, 0x80, 0xA, 0x28, 2);
                 func_8023DF7C(&gCamera, requests, -1, 0xA, 0x28, 1);
             }
@@ -137,7 +137,7 @@ void func_802C17C0(void) {
         }
     }
 check_pending:
-    if (!((D_80044E9A | D_8002D424) & 0x700) || !func_802C13A8()) {
+    if (!((D_80044E9A | gInputPressed) & 0x700) || !func_802C13A8()) {
         return;
     }
     if ((u16)D_80044E9A & 0x400) {
@@ -152,26 +152,26 @@ check_pending:
             }
         }
     }
-    if (D_8002D424 & 0x200) {
+    if (gInputPressed & 0x200) {
         if (D_8002DBE4 != -1) {
-            if (D_8002D420 & 0x800) {
+            if (gInputHeld & 0x800) {
                 func_802C0F54(0);
             }
         } else {
             func_802C0C90(1, 0);
-            if (!(D_8002D420 & 0x800)) {
+            if (!(gInputHeld & 0x800)) {
                 D_8007BD90 = 1;
             }
         }
     }
-    if (D_8002D424 & 0x100) {
+    if (gInputPressed & 0x100) {
         if (gActorSlots.first != -1) {
-            if (D_8002D420 & 0x800) {
+            if (gInputHeld & 0x800) {
                 func_802C0E80(0);
             }
         } else {
             func_802C0D88(1, 0);
-            if (!(D_8002D420 & 0x800)) {
+            if (!(gInputHeld & 0x800)) {
                 D_8007BD90 = 1;
             }
         }

@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x24]; V3_4E pos; } Cam_4E;
 void func_8024E364(A_4E *, f32);
 extern V3_4E D_20308C;
 extern u8 D_24E640[];
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 extern f32 D_80045440;
 extern s32 gAltViewActive;
 extern Cam_4E gCamera;
@@ -22,7 +22,7 @@ static __inline__ void rotate_4E(V3_4E *out, V3_4E *in, f32 (*m)[3]) {
 }
 
 void func_8024E434(A_4E *arg0) {
-    if (D_8002D424 & 0x400) {
+    if (gInputPressed & 0x400) {
         if (D_8007DB9B == 0 && gAltViewActive == 0) {
             V3_4E v = D_20308C;
             V3_4E r;

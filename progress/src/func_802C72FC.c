@@ -1,4 +1,4 @@
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s32 D_80030E40;
 extern f32 D_80030E48;
 extern f32 D_800458A8;
@@ -29,7 +29,7 @@ void func_802C72FC(void) {
         if (*(f32 *)(b+0x10) > 0.0f) *(f32 *)(b+0x10)=0.0f;
         func_8023DF7C(gCamera,D_80075518,0x12,0xA,0x4B,2);
     }
-    if (D_8002D420 & 0x80) {
+    if (gInputHeld & 0x80) {
         if (D_80052774 >= 3)
             D_80030E48 = D_800458A8 * *(f32 *)0x218544;
         else

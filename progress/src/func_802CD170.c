@@ -1,4 +1,4 @@
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s32 gActorSlots[];
 extern f32 D_8003AD20;
 extern s32 D_80075518;
@@ -34,7 +34,7 @@ void func_802CD170(void) {
         D_8003AD20 = f_a2;
     }
     func_80265348();
-    if ((D_8002D420 & 2) == 0)
+    if ((gInputHeld & 2) == 0)
         func_8023DF7C(&gCamera, &D_80075518, 0x23, 0xA, 0x8C, 2);
     if (func_802654E8() == 0)
         func_8023DF7C(&gCamera, &D_80075518, 0x31, 0xA, 0x28, 2);

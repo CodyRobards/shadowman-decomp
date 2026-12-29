@@ -12,21 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023C450();                            /* extern */
+M2C_UNK update_input_state();                            /* extern */
 M2C_UNK func_8025F250();                            /* extern */
 M2C_UNK drawMenuScreen();                            /* extern */
 extern M2C_UNK D_25EB34;
 extern M2C_UNK D_25FB40;
 extern s8 D_8002C1BC;
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 extern M2C_UNK *D_80052778;
 extern M2C_UNK *D_80074C44;
 
 void func_8025F1E8(void) {
-    func_8023C450();
+    update_input_state();
     func_8025F250();
     drawMenuScreen();
-    if (D_8002D424 & 0x2000) {
+    if (gInputPressed & 0x2000) {
         D_80074C44 = &D_25EB34;
         D_8002C1BC = 1;
         D_80052778 = &D_25FB40;

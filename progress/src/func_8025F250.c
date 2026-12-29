@@ -7,7 +7,7 @@ extern s32 D_25D6EC;
 extern s32 D_25EB34;
 extern s32 D_25FB40;
 extern s8 D_8002C1BC;
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 typedef struct { s32 a; s32 b; } Pair;
 extern u8 gActorSlots[];
 extern s32 D_80030C74;
@@ -29,21 +29,21 @@ typedef struct { u8 pad[2]; u8 flag; u8 rest[25]; } Ent;
 extern Ent menuEntries[];
 void func_8025F250(void)
 {
-  if (D_8002D424 & 4) {
+  if (gInputPressed & 4) {
     if (menuCursorCol != 0) { menuCursorCol -= 1; menuSelection -= 1; }
     else { menuCursorCol = 3; menuSelection += 3; }
-  } else if (D_8002D424 & 8) {
+  } else if (gInputPressed & 8) {
     if (menuCursorCol < 3U) { menuCursorCol += 1; menuSelection += 1; }
     else { menuCursorCol = 0; menuSelection -= 3; }
   }
-  if (D_8002D424 & 1) {
+  if (gInputPressed & 1) {
     if (menuCursorRow != 0) { menuCursorRow -= 1; menuSelection -= 4; }
     else { menuCursorRow = 4; menuSelection += 0x10; }
-  } else if (D_8002D424 & 2) {
+  } else if (gInputPressed & 2) {
     if (menuCursorRow < 4U) { menuCursorRow += 1; menuSelection += 4; }
     else { menuCursorRow = 0; menuSelection -= 0x10; }
   }
-  if (D_8002D424 & 0x700) {
+  if (gInputPressed & 0x700) {
     if (menuSelection < 0x11U) {
       if (menuEntries[menuSelection].flag != 0) {
         D_80031114 = menuSelection;
@@ -68,7 +68,7 @@ void func_8025F250(void)
         D_80030C74 = 1;
         D_8007DB78[0x20] = 1;
         D_80044E9A = 0;
-        D_8002D424 = 0;
+        gInputPressed = 0;
         func_80268E6C(4, -0x7530);
         D_80074C44 = &D_25D6EC;
         D_8002C1BC = 1;

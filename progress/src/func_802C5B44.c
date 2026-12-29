@@ -17,7 +17,7 @@ void func_802C651C(void);
 void func_802C5290(void);
 void func_802BAAF8(Vec3_5B44 *, Vec3_5B44 *, f32);
 f32 func_802C880C(Obj_5B44 *);
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern Glob_5B44 D_8006A510;
 extern char D_80075518[];
 extern Rec_5B44 gCamera;
@@ -32,7 +32,7 @@ void func_802C5B44(void) {
     f32 k;
     f32 x;
 
-    if (func_802C4308() != 0 && !(D_8002D420 & 1)) {
+    if (func_802C4308() != 0 && !(gInputHeld & 1)) {
     func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);return;}
     {
         func_802C651C();

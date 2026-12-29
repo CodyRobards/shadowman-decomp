@@ -1,7 +1,7 @@
 s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
 s32 func_802401D0(void *, f32 *, f32);
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputHeld;
+extern s32 gInputPressed;
 extern s32 gActorSlots;
 extern s32 D_8006A588;
 extern s32 D_8006A5B4;
@@ -27,25 +27,25 @@ void func_802C9830(void)
   {
     func_8023DF7C(__base_D_80075568, &D_80075518, 0x12, 0xA, 0x28, 2);
   }
-  if (D_8002D424 & 0x80)
+  if (gInputPressed & 0x80)
   {
     func_8023DF7C(__base_D_80075568, &D_80075518, 0x58, 0xA, 0x28, 2);
   }
-  if (D_8002D420 & 1)
+  if (gInputHeld & 1)
   {
     func_8023DF7C(__base_D_80075568, &D_80075518, 0x3C, 0xA, 0x28, 2);
   }
-  if (D_8002D420 & 2)
+  if (gInputHeld & 2)
   {
     func_8023DF7C(__base_D_80075568, &D_80075518, 0x3D, 0xA, 0x28, 2);
   }
-  if (D_8002D424 & 4)
+  if (gInputPressed & 4)
   {
     D_8007BE30 = -D_8007BE30;
     D_8007BED0 = (*((f32 *) (((char *) __base_D_80075568) + 0x1C))) + (*((f32 *) 0x2185C8));
     func_8023DF7C(__base_D_80075568, &D_80075518, 0x51, 0xA, 0x28, 2);
   }
-  if (D_8002D424 & 8)
+  if (gInputPressed & 8)
   {
     D_8007BE30 = -D_8007BE30;
     D_8007BED0 = (*((f32 *) (((char *) __base_D_80075568) + 0x1C))) + (*((f32 *) 0x2185CC));

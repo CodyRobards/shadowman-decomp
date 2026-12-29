@@ -1,4 +1,4 @@
-extern char D_80058F08[];
+extern char gPadState[];
 extern char D_80058F34[];
 s32 func_80113F50();
 s32 func_80113FD8();
@@ -22,12 +22,12 @@ void func_80222258(void) {
     u32 var_s0;
     s32 *temp_s0;
 
-    osCreateMesgQueue(D_80058F08, D_80058F08 + 0x18, 1);
-    func_80116FE0(5, D_80058F08, 0);
-    func_801141E0(D_80058F08, D_80058F08 + 0x17C, D_80058F08 + 0x1C);
-    func_80114000(D_80058F08);
+    osCreateMesgQueue(gPadState, gPadState + 0x18, 1);
+    func_80116FE0(5, gPadState, 0);
+    func_801141E0(gPadState, gPadState + 0x17C, gPadState + 0x1C);
+    func_80114000(gPadState);
     do {
-    } while (receiveMessage(D_80058F08, NULL, 0) == -1);
+    } while (receiveMessage(gPadState, NULL, 0) == -1);
     temp_s0 = (s32 *)D_80058F34;
     func_80114094(temp_s0);
     temp_s1 = (s32 *)((char *)temp_s0 - 0x2C);

@@ -35,7 +35,7 @@ s32 func_8026E2F4();
 s32 func_802A2C1C();
 s32 func_802C0C1C();
 extern u8 D_203AEC[];
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 extern s32 D_80030C74;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
@@ -106,7 +106,7 @@ void func_8024C060(Arg *arg0)
     if (func_80108B30() != 0) {
         return;
     }
-    if ((D_8002D424 & 0x400) && (D_8007DB9B == 0)) {
+    if ((gInputPressed & 0x400) && (D_8007DB9B == 0)) {
         if (func_80268AF8(0) == 0x2710) {
             return;
         }

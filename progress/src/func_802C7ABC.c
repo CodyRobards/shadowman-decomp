@@ -18,7 +18,7 @@ typedef struct {
     f32 x, y, z;
 } C7ABC_Vec;
 
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern u8 gActorSlots[];
 extern u8 D_80030E40[];
 extern u8 D_80044EB0[];
@@ -136,7 +136,7 @@ void func_802C7ABC(void)
         }
     }
 
-    if (D_8002D420 & 1) {
+    if (gInputHeld & 1) {
         exitAnim = &D_80075518;
         if (exitAnim->duration >= 2) {
             C7ABC_Vec *v = &input;

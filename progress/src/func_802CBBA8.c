@@ -4,7 +4,7 @@ s32 func_8023DF7C();
 s32 func_80268390();
 s32 func_80268AF8();
 extern char D_209890[];
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s32 D_80074BB0;
 extern char D_80075518[];
 extern char gCamera[];
@@ -41,7 +41,7 @@ void func_802CBBA8(void) {
     if ((temp_fv0f < *(f32 *)0x2186D8) || (var_a0 = 0xC5, (temp_fv0f < *(f32 *)0x2186DC))) {
         playSound(var_a0, D_8007558C, 0);
     }
-    if (D_8002D420 & 1) {
+    if (gInputHeld & 1) {
         func_8023DF7C(gCamera, D_80075518, 0x1E, 0xA, 0, 2);
     } else {
         func_8023DF7C(gCamera, D_80075518, 0x13, 0xA, 0, 2);

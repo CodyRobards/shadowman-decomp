@@ -17,7 +17,7 @@ s32 func_802D688C(void);
 extern CmdEntry D_2188A0[];
 extern s32 D_2286E8;
 extern u8 D_8002C1BC;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s32 D_800458F4;
 extern u8 D_80045C48;
 extern f32 D_80045C4C;
@@ -46,7 +46,7 @@ void func_802D6340(void) {
     }
     func_8025D6EC();
     func_802D5DF0();
-    if (D_80045F88 != -1 && ((D_800590C0 & 0x1000) || (D_8002D420 & 0x400))) {
+    if (D_80045F88 != -1 && ((D_800590C0 & 0x1000) || (gInputHeld & 0x400))) {
         D_8007BF58.unk350 = 0;
         D_8007BF58.unk358 = 0;
         D_8007BF58.unk360 = 0;

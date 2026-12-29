@@ -34,7 +34,7 @@ extern Unk75F58 D_80075F58;
 extern Level D_209890[];
 extern s32 D_80074BB0;
 extern s16 D_80044E9A;
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 extern Unk2DBD0 gActorSlots[];
 void func_802255C0(void);
 void func_80268E6C(s32, s32);
@@ -106,7 +106,7 @@ void func_8025E928(void)
     }
   } } while (0);
   (*(u16 *)&D_80044E9A) = 0;
-  D_8002D424 = 0;
+  gInputPressed = 0;
   gActorSlots[0].unkC = 0;
   gActorSlots[1].unkC = 0;
 }

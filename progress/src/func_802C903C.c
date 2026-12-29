@@ -5,8 +5,8 @@ s32 func_8023DF7C(s32 *, s32 *, s32, s32, s32, s32);
 s32 func_802401D0(void *, f32 *, f32);
 f32 func_802BAAF8(void *, f32 *, f32);
 extern s32 D_8002D390;
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputHeld;
+extern s32 gInputPressed;
 extern s32 gActorSlots;
 extern s32 D_800458AC;
 extern s32 D_80052770;
@@ -101,14 +101,14 @@ void func_802C903C(void)
     var_fv0 = (*((f32 *) (((s8 *) (&D_8007BD90)) + 4))) + (D_80074BC0 * (*((f32 *) 0x2185A4)));
     *((f32 *) (((s8 *) (&D_8007BD90)) + 4)) = var_fv0;
   }
-  if (D_8002D424 & 0x80)
+  if (gInputPressed & 0x80)
   {
     if (D_800458AC == 0)
     {
       func_8023DF7C(inline_fn(), &D_80075518, 0x12, 0xA, 0x28, 2);
     }
   }
-  if (!(D_8002D420 & 1))
+  if (!(gInputHeld & 1))
   {
     func_8023DF7C(inline_fn(), &D_80075518, 0x37, 0xA, 0x28, 2);
   }

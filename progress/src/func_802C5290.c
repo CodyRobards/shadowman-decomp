@@ -16,7 +16,7 @@ typedef struct {
 } State5290;
 extern State5290 gActorSlots;
 extern f32 D_8002D390[];
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern Obj5290 D_80075518;
 extern Obj5290 gCamera;
 void func_80239A3C(f32);
@@ -34,7 +34,7 @@ static inline void rotate5290(Vec5290 *v, f32 *m, Vec5290 *dst) {
 
 void func_802C5290(void) {
     Vec5290 v;
-    if (gActorSlots.unk8 != 0 || gActorSlots.unk18 != 0 || (D_8002D420 & 0x80)) {
+    if (gActorSlots.unk8 != 0 || gActorSlots.unk18 != 0 || (gInputHeld & 0x80)) {
         v.x = 0.0f;
         v.y = *(f32 *)0x218488;
         v.z = *(f32 *)0x21848C;

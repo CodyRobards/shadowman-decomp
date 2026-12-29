@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x3A0]; f32 unk3A0; u8 pad3A4[0x68]; s32 unk40C; s32 un
 typedef struct { u8 pad0[0x30]; Anim *anim; } Actor;
 typedef struct { u8 pad0[0xC]; f32 x, y, z; u8 pad18[0x1C]; f32 m[9]; } Body;
 typedef struct { s32 unk0; u8 pad4[0x12]; s16 unk16; u8 pad18[0x368]; f32 unk380; } Ctl;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern s32 D_800458AC;
 extern Ctl D_80044EB0;
 extern Actor D_80075518;
@@ -13,12 +13,12 @@ void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802C413C(void) {
     f32 out[3];
 
-    if ((D_8002D420 & 0x80) && D_800458AC == 0 && D_80044EB0.unk16 != 0 && D_80044EB0.unk0 != 0) {
+    if ((gInputHeld & 0x80) && D_800458AC == 0 && D_80044EB0.unk16 != 0 && D_80044EB0.unk0 != 0) {
         D_80075518.anim->unk410 = 0;
         D_80075518.anim->unk40C = 0;
         func_8023A154(gCamera.x, gCamera.y, gCamera.z, out, gCamera.m);
         D_800458AC = 1;
-        if (D_8002D420 & 1) {
+        if (gInputHeld & 1) {
             gCamera.x = 0;
             gCamera.y = 0;
             gCamera.z = 0;
@@ -28,7 +28,7 @@ void func_802C413C(void) {
             D_80075518.anim->unk3A0 = out[2];
             func_8023DF7C(&gCamera, &D_80075518, 0x22, 0xA, 0xA, 2);
             D_80044EB0.unk380 = *(f32 *)0x218434;
-        } else if (D_8002D420 & 2) {
+        } else if (gInputHeld & 2) {
             if (out[2] < *(f32 *)0x218438) {
                 out[2] = *(f32 *)0x218438;
             }

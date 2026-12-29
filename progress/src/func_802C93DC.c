@@ -19,8 +19,8 @@ s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
 f32 func_802403D4(Vec3 *, Vec3 *, f32);
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
 extern f32 D_8002D390[3][3];
-extern s32 D_8002D420;
-extern s32 D_8002D424;
+extern s32 gInputHeld;
+extern s32 gInputPressed;
 extern s32 gActorSlots[];
 extern s32 D_80052770[];
 extern s32 D_8006A5B4;
@@ -80,11 +80,11 @@ void func_802C93DC(void)
       *(f32 *)((s8 *)&D_8007BD94) = d;
     }
   }
-  if (D_8002D424 & 0x80)
+  if (gInputPressed & 0x80)
   {
     func_8023DF7C(&gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
   }
-  if (!(D_8002D420 & 2))
+  if (!(gInputHeld & 2))
   {
     func_8023DF7C(&gCamera, &D_80075518, 0x37, 0xA, 0x28, 2);
   }

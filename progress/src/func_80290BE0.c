@@ -52,7 +52,7 @@ extern f32 D_8007B264, D_8007B268, D_8007B26C;
 extern s32 D_80052770[];
 extern s32 gActorSlots[];
 extern s32 D_8004EC88[];
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern S108 gWeaponInfo[];
 extern S52 D_209890[];
 extern s32 D_80074BB0;
@@ -288,7 +288,7 @@ L27C:
         }
         if ((D_8004EC88[0] == (s32)gBody || D_8004EC88[1] == (s32)gBody)
             && gActor->f80 < 422500.0f
-            && (D_8002D420 & 0x1800020)) {
+            && (gInputHeld & 0x1800020)) {
             Obj *p = gActor;
             p->fC8 = p->fC8 + (f32)D_80052770[1];
             if (60.0f < p->fC8) {

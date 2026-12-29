@@ -3,7 +3,7 @@ extern u8 D_8007DB78[];
 extern u8 D_80030630[];
 extern u8 entryStats[];
 extern u16 D_202520[][15];
-extern u16 D_8006A4D0[];
+extern u16 gActionButtonMap[];
 extern u8 D_80075F20[];
 extern u8 D_80075B14[];
 extern u8 D_80075F80[];
@@ -60,7 +60,7 @@ void func_802D8C10(void *arg0, u8 *buffer)
   flagsRecord = D_80030630;
   hardware = D_8000031C;
   settings = D_8007DB78;
-  memcpyDest = D_8006A4D0;
+  memcpyDest = gActionButtonMap;
   *((s16 *) (hardware + 8)) = header[0];
   D_80075B10 = header[1];
   bits = header[2];

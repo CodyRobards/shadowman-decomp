@@ -21,7 +21,7 @@ extern SwingActor gCamera;
 extern u8 D_80075518[];
 extern f32 D_8007559C[3][3];
 extern SwingState D_8006A510;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 
 void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802BAAF8(SwingVec *, SwingVec *, f32);
@@ -61,7 +61,7 @@ void func_802C5D04(void) {
     gCamera.velocity.x = 0.0f;
     gCamera.velocity.y = 0.0f;
     gCamera.velocity.z = 0.0f;
-    if (D_8002D420 & 1) {
+    if (gInputHeld & 1) {
         height = 85.99999f;
         v.x = 0.0f;
         v.y = height;
@@ -76,7 +76,7 @@ void func_802C5D04(void) {
             func_8023DF7C(&gCamera, D_80075518, 0x34, 0xA, 0x1E, 2);
         }
     } else {
-        if (D_8002D420 & 4) {
+        if (gInputHeld & 4) {
             v.x = -64.0f;
             v.y = 0.0f;
             v.z = 0.0f;
@@ -100,7 +100,7 @@ void func_802C5D04(void) {
                 }
             }
         }
-        if (D_8002D420 & 8) {
+        if (gInputHeld & 8) {
 v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, gCamera.matrix);swingOffset(&start, &gCamera);v.x = 64.0f;v.y = 0.0f;v.z = 80.0f;swingRotate(&end, &v, gCamera.matrix);swingOffset(&end, &gCamera);
             func_802BAAF8(&start, &end, 1.0f);
             target_3 = D_8006A510.target;
@@ -116,7 +116,7 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, gCamera.matrix);swingO
                 }
             }
         }
-        if (D_8002D420 & 2) {
+        if (gInputHeld & 2) {
             func_8023DF7C(&gCamera, D_80075518, 0xA1, 0xA, 0x1E, 2);
         }
         v.x = 0.0f;

@@ -15,7 +15,7 @@ typedef struct {
     Target5628 *target;
 } State5628;
 extern State5628 D_8006A510;
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern Obj5628 gCamera;
 extern u8 D_80075518[];
 s32 func_802C4308(void);
@@ -32,7 +32,7 @@ static inline void rotate(Vec5628 *out, Vec5628 *in, f32 m[3][3]) {
 }
 
 void func_802C5628(void) {
-    if (func_802C4308() != 0 && !(D_8002D420 & 4)) {
+    if (func_802C4308() != 0 && !(gInputHeld & 4)) {
         func_8023DF7C(&gCamera, D_80075518, 0x35, 0xA, 0x1E, 2);
         return;
     }

@@ -4,7 +4,7 @@ s32 setMem();
 s32 func_8023DF7C();
 s32 func_80268AF8();
 s32 func_802A3588();
-extern s32 D_8002D420;
+extern s32 gInputHeld;
 extern u8 D_80030E58;
 extern char D_80030EB4[];
 extern s32 gAltViewActive;
@@ -16,7 +16,7 @@ extern u8 D_8007DB81;
 void func_802CE8F4(void) {
     char sp18[0x10];
 
-    if (!(D_8002D420 & 0x200) || ((func_80268AF8(9) == 0) && (D_8007552C >= 0x29) && (D_8007DB81 == 0))) {
+    if (!(gInputHeld & 0x200) || ((func_80268AF8(9) == 0) && (D_8007552C >= 0x29) && (D_8007DB81 == 0))) {
         setMem(sp18, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;

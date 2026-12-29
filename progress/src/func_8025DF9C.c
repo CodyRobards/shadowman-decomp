@@ -13,22 +13,22 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8022F084();                            /* extern */
-M2C_UNK func_8023C450();                            /* extern */
+M2C_UNK update_input_state();                            /* extern */
 M2C_UNK func_8025E00C();                            /* extern */
 M2C_UNK func_8025E214();                            /* extern */
 extern M2C_UNK D_25D6EC;
 extern M2C_UNK D_25E928;
 extern s8 D_8002C1BC;
-extern s32 D_8002D424;
+extern s32 gInputPressed;
 extern M2C_UNK *D_80052778;
 extern M2C_UNK *D_80074C44;
 
 void func_8025DF9C(void) {
-    func_8023C450();
+    update_input_state();
     func_8022F084();
     func_8025E00C();
     func_8025E214();
-    if (D_8002D424 & 0x2000) {
+    if (gInputPressed & 0x2000) {
         D_80074C44 = &D_25D6EC;
         D_8002C1BC = 1;
         D_80052778 = &D_25E928;

@@ -9,7 +9,7 @@ typedef struct {
 } Player;
 typedef struct { u8 pad[0x8C]; s32 hit; void *object; } Collision;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 pad30; f32 matrix[3][3]; } Model;
-extern s32 D_8002D420, D_800458C8, D_80052774, D_80061A10, D_8006A588, D_8006A5B4;
+extern s32 gInputHeld, D_800458C8, D_80052774, D_80061A10, D_8006A588, D_8006A5B4;
 extern s32 gActorSlots[];
 extern Collision D_8006A510;
 extern Player D_80075518;
@@ -110,7 +110,7 @@ void func_802CB1D8(void) {
         func_8023DF7C(gCamera, &D_80075518, 0x12, 0xA, 0x28, 2);
     }
 
-    if (D_8002D420 & 2) {
+    if (gInputHeld & 2) {
         typeof(player->anim) anim;
         f32 speed;
         player = &D_80075518;
@@ -128,7 +128,7 @@ void func_802CB1D8(void) {
         }
     }
 
-    if (D_8002D420 & 1) {
+    if (gInputHeld & 1) {
         f32 (*matrix)[3] = (f32 (*)[3])(D_80075598 + 4);
         Vec3 *start = (Vec3 *)((u8 *)matrix - 0x10);
         Model *model = (Model *)((u8 *)matrix - 0x34);
@@ -155,7 +155,7 @@ void func_802CB1D8(void) {
         }
     }
 
-    flags = D_8002D420;
+    flags = gInputHeld;
     if (flags & 4) {
         if (right && left) {
             if (func_802CA45C(&D_8007558C) != 0.0f) {

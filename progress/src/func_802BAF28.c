@@ -99,7 +99,7 @@ extern Vec3 D_8007BE08;
 extern Mesh *D_80061A10;
 extern f32 D_8005EA30[];
 extern s16 D_80075546;
-extern u32 D_8002D420;
+extern u32 gInputHeld;
 void normalizeVec(Vec3 *);
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
 void func_802BAC20(f32, f32);
@@ -256,7 +256,7 @@ void func_802BAF28(void)
     while (i < 5);
   }
   while ((++group) < 2);
-  if (D_8002D420 & 2)
+  if (gInputHeld & 2)
   {
     return;
   }

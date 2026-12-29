@@ -30,7 +30,7 @@ typedef struct {
 } AnimInput8128;
 
 extern AnimRow8128 D_209890[];
-extern s32 D_8002D420, D_8002D424, D_800458AC, D_80074BB0;
+extern s32 gInputHeld, gInputPressed, D_800458AC, D_80074BB0;
 extern AnimInput8128 gActorSlots;
 extern AnimState8128 D_80075518, gCamera;
 extern u8 D_8007558C[];
@@ -51,7 +51,7 @@ void func_802C8128(void) {
         second = 0;
     }
 
-    if ((D_8002D420 & 0x80) && D_800458AC == 0) {
+    if ((gInputHeld & 0x80) && D_800458AC == 0) {
         D_800458AC = 1;
         if (D_80075518.anim == 0x43) {
             func_8023DF7C((u8 *)D_8007558C - 0x24, &D_80075518, 0x5C, 10, 0, 2);
@@ -91,7 +91,7 @@ void func_802C8128(void) {
     if (D_80075518.anim == 0xBC && (D_80075518.index1 == -1 || !(D_80075518.entries[D_80075518.index1].flags & 2))) {
         func_8023DF7C(&gCamera, &D_80075518, 0xBD, 10, 0, 2);
     }
-    if (D_80075518.anim == 0x1B && (D_8002D420 & 1) && D_80075518.frame >= 0xAB && func_802C7FF4()) {
+    if (D_80075518.anim == 0x1B && (gInputHeld & 1) && D_80075518.frame >= 0xAB && func_802C7FF4()) {
         if (D_209890[D_80074BB0].field08 == 0) {
             func_8023DF7C(&gCamera, &D_80075518, 0x20, 0x6E, 40, 2);
         } else {
@@ -99,15 +99,15 @@ void func_802C8128(void) {
         }
         return;
     }
-    if (D_80075518.anim == 0x4B && (D_8002D420 & 1) && D_80075518.frame >= 0xAB && func_802C7FF4()) {
+    if (D_80075518.anim == 0x4B && (gInputHeld & 1) && D_80075518.frame >= 0xAB && func_802C7FF4()) {
         func_8023DF7C(&gCamera, &D_80075518, 0x47, 0x82, 40, 2);
         return;
     }
-    if (D_80075518.anim == 0x4C && (D_8002D420 & 1) && D_80075518.frame >= 0x5B && func_802C7FF4()) {
+    if (D_80075518.anim == 0x4C && (gInputHeld & 1) && D_80075518.frame >= 0x5B && func_802C7FF4()) {
         func_8023DF7C(&gCamera, &D_80075518, 0x48, 0x82, 40, 2);
         return;
     }
-    if (((D_8002D424 & 1) || (func_802C4308() && (D_8002D420 & 1))) && func_802C7FF4()) {
+    if (((gInputPressed & 1) || (func_802C4308() && (gInputHeld & 1))) && func_802C7FF4()) {
         if (D_80075518.anim == 0x43) {
             func_8023DF7C(&gCamera, &D_80075518, 0x47, 10, 40, 2);
         } else if (D_80075518.anim == 0x42) {
@@ -122,7 +122,7 @@ void func_802C8128(void) {
         func_8023DF7C(&gCamera, &D_80075518, 0x12, 10, 40, 2);
         D_80075518.unk22 = 0x40;
     }
-    if (D_8002D424 & 2) {
+    if (gInputPressed & 2) {
         if (D_80075518.anim == 0x41) {
             func_8023DF7C(&gCamera, &D_80075518, 0x44, 10, 0, 2);
         } else if (D_80075518.anim == 0x43) {
