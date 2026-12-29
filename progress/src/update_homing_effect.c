@@ -4,215 +4,237 @@ s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32);
 s32 spawn_glow_particle(void *, f32, f32, s32, s32, s32);
 s32 update_effect(void *);
 s32 free_effect(void *);
-extern struct 
+extern struct
 {
   char pad[0x14];
   f32 m14;
 } gEffectState;
-typedef struct 
+typedef struct
 {
   s32 w[3];
 } __repair_words3;
-typedef struct 
+typedef struct
 {
   f32 x;
   f32 y;
   f32 z;
 } Vec802ADE84;
-typedef struct 
+
+/* The effect entity itself. */
+typedef struct
 {
   char pad0[0xC];
-  void *mC;
+  void *trail;            /* 0xC trail block, released by free_effect */
   char pad10[0x1C];
-  f32 m2C;
-  f32 m30;
-  f32 m34;
+  f32 lifeTotal;          /* 0x2C life the timer was loaded with */
+  f32 lifeLeft;           /* 0x30 counts down by the frame delta */
+  f32 age;                /* 0x34 accumulates the frame delta */
   char pad38[0x19];
-  s8 m51;
+  s8 phase;               /* 0x51 0 falling, 1 seeking, 2 glowing */
   char pad52[0x2];
-  f32 m54;
-  f32 m58;
-  f32 m5C;
+  f32 posX;               /* 0x54 world position */
+  f32 posY;
+  f32 posZ;
   char pad60[0xC];
-  Vec802ADE84 velocity;
-} Rec_func_802ADE84_arg0;
-typedef struct 
+  Vec802ADE84 velocity;   /* 0x6C */
+} EffectEnt;
+
+/* View of gEffectState through the cached base register. */
+typedef struct
 {
-  char pad0[0x14];
-  f32 m14;
-} Rec_func_802ADE84___base_D_8007DB78;
-typedef struct 
+  char pad[0x14];
+  f32 frameDelta;         /* seconds since the previous frame */
+} EffectStateRef;
+
+/* The effect's trail block: a newest-first stack of 12 past positions plus the
+ * object whose actor the effect seeks. */
+typedef struct
 {
-  u32 m0;
-  char pad4[0x4];
-  f32 m8;
-  f32 mC;
-  f32 m10;
-  char pad14[0x84];
-  void *m98;
-} Rec_func_802ADE84_temp_s1;
-typedef struct 
+  u32 count;              /* 0x0 valid rows, capped at 12 */
+  char pad4[4];
+  f32 row0x;              /* 0x8 newest row, written after the shift */
+  f32 row0y;
+  f32 row0z;
+  char rows[0x84];        /* 0x14..0x98 the older rows, shifted up by the repair loop */
+  void *owner;            /* 0x98 object whose actor this effect seeks */
+} EffectTrail;
+
+/* The object that owns the effect; its actor is the seek target. */
+typedef struct
 {
   char pad0[0x8];
-  void *m8;
-} Rec_func_802ADE84_temp_a0;
-typedef struct 
+  void *actor;            /* 0x8 */
+} EffectOwner;
+
+/* World position of the actor being sought, at offset 0x24 of the actor. */
+typedef struct
 {
   char pad0[0x24];
-  f32 m24;
-  f32 m28;
-  f32 m2C;
-} Rec_func_802ADE84_temp_v0;
-void update_homing_effect(void *arg0)
+  f32 x;
+  f32 y;
+  f32 z;
+} ActorPos;
+
+/**
+ * Updates one homing effect entity each frame: it counts the life timer down by
+ * the frame delta, runs the entity's phase - falling under gravity, then seeking
+ * its owner's actor, with the glow colour taken from the remaining life once the
+ * phase reaches 2 - and keeps a twelve-point trail of past positions behind it.
+ * Each frame it emits a glow particle and, at random, a scatter spark travelling
+ * against its velocity. When the life timer runs out it releases the entity
+ * through free_effect.
+ */
+void update_homing_effect(void *effect)
 {
   s32 *__base_D_8007DB78;
-  f32 sp18[3];
-  Vec802ADE84 sp28;
-  f32 temp_f0;
-  f32 temp_f0_2;
-  f32 temp_f0_3;
-  f32 temp_f2;
-  f32 temp_f5;
-  f32 temp_f5_2;
-  f32 temp_f5_3;
-  f32 var_a2;
-  s32 var_a0_2;
-  s32 var_a3;
-  s32 var_a3_2;
-  s32 var_v1;
-  s32 temp_v1;
-  void *temp_a0;
-  void *temp_s1;
-  void *temp_v0;
-  void *temp_v0_2;
-  void *temp_v1_2;
-  void *var_a0;
-  temp_s1 = ((Rec_func_802ADE84_arg0 *) arg0)->mC;
+  f32 scatterVel[3];
+  Vec802ADE84 dir;
+  f32 newLife;
+  f32 redScale;
+  f32 greenScale;
+  f32 seekScale;
+  f32 remaining;
+  f32 redLimit;
+  f32 greenLimit;
+  f32 glowLife;
+  s32 row;
+  s32 red;
+  s32 redRaw;
+  s32 green;
+  s32 phase;
+  void *owner;
+  void *trail;
+  void *target;
+  void *rowSrc;
+  void *rowDst;
+  void *pos;
+
+  trail = ((EffectEnt *) effect)->trail;
   __base_D_8007DB78 = &gEffectState;
-  temp_f5 = ((Rec_func_802ADE84_arg0 *) arg0)->m30 - ((Rec_func_802ADE84___base_D_8007DB78 *) __base_D_8007DB78)->m14;
-  temp_a0 = ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m98;
-  ((Rec_func_802ADE84_arg0 *) arg0)->m30 = temp_f5;
-  if (temp_f5 <= 0.0f)
+  remaining = ((EffectEnt *) effect)->lifeLeft - ((EffectStateRef *) __base_D_8007DB78)->frameDelta;
+  owner = ((EffectTrail *) trail)->owner;
+  ((EffectEnt *) effect)->lifeLeft = remaining;
+  if (remaining <= 0.0f)
   {
-    ((Rec_func_802ADE84_arg0 *) arg0)->m30 = 0.0f;
+    ((EffectEnt *) effect)->lifeLeft = 0.0f;
   }
-  temp_v1 = ((Rec_func_802ADE84_arg0 *) arg0)->m51;
-  ((Rec_func_802ADE84_arg0 *) arg0)->m34 = (f32) (((Rec_func_802ADE84_arg0 *) arg0)->m34 + (((Rec_func_802ADE84___base_D_8007DB78 *) __base_D_8007DB78)->m14 * (*((f32 *) 0x2166C4))));
-  if (temp_v1 == 0)
+  phase = ((EffectEnt *) effect)->phase;
+  ((EffectEnt *) effect)->age = (f32) (((EffectEnt *) effect)->age + (((EffectStateRef *) __base_D_8007DB78)->frameDelta * (*((f32 *) 0x2166C4))));
+  if (phase == 0)
   {
     f32 rate;
-    update_effect(arg0);
+    update_effect(effect);
     rate = *((f32 *) 0x2166C8);
-    ((Rec_func_802ADE84_arg0 *) arg0)->velocity.y -= ((Rec_func_802ADE84___base_D_8007DB78 *) __base_D_8007DB78)->m14 * rate;
-    if (((Rec_func_802ADE84_arg0 *) arg0)->m30 <= (*((f32 *) 0x2166CC)))
+    ((EffectEnt *) effect)->velocity.y -= ((EffectStateRef *) __base_D_8007DB78)->frameDelta * rate;
+    if (((EffectEnt *) effect)->lifeLeft <= (*((f32 *) 0x2166CC)))
     {
-      temp_f0 = *((f32 *) 0x2166D0);
-      ((Rec_func_802ADE84_arg0 *) arg0)->m2C = temp_f0;
-      ((Rec_func_802ADE84_arg0 *) arg0)->m30 = temp_f0;
-      ((Rec_func_802ADE84_arg0 *) arg0)->m51 = (s8) (((u8) ((Rec_func_802ADE84_arg0 *) arg0)->m51) + 1);
+      newLife = *((f32 *) 0x2166D0);
+      ((EffectEnt *) effect)->lifeTotal = newLife;
+      ((EffectEnt *) effect)->lifeLeft = newLife;
+      ((EffectEnt *) effect)->phase = (s8) (((u8) ((EffectEnt *) effect)->phase) + 1);
     }
   }
   else
-    if (temp_v1 == 1)
+    if (phase == 1)
   {
-    if (temp_s1 != NULL)
+    if (trail != NULL)
     {
-      if (temp_a0 != NULL)
+      if (owner != NULL)
       {
-        temp_v0 = ((Rec_func_802ADE84_temp_a0 *) temp_a0)->m8;
-        if (temp_v0 != NULL)
+        target = ((EffectOwner *) owner)->actor;
+        if (target != NULL)
         {
-          sp28.x = ((Rec_func_802ADE84_temp_v0 *) temp_v0)->m24 - ((Rec_func_802ADE84_arg0 *) arg0)->m54;
-          sp28.y = ((Rec_func_802ADE84_temp_v0 *) temp_v0)->m28 - ((Rec_func_802ADE84_arg0 *) arg0)->m58;
-          sp28.z = ((Rec_func_802ADE84_temp_v0 *) temp_v0)->m2C - ((Rec_func_802ADE84_arg0 *) arg0)->m5C;
-          vec3_normalize(&sp28.x);
-          temp_f2 = *((f32 *) 0x2166D4);
-          sp28.x *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
-          sp28.y *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
-          sp28.z *= temp_f2 - ((((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * temp_f2);
-          ((Rec_func_802ADE84_arg0 *) arg0)->velocity = sp28;
+          dir.x = ((ActorPos *) target)->x - ((EffectEnt *) effect)->posX;
+          dir.y = ((ActorPos *) target)->y - ((EffectEnt *) effect)->posY;
+          dir.z = ((ActorPos *) target)->z - ((EffectEnt *) effect)->posZ;
+          vec3_normalize(&dir.x);
+          seekScale = *((f32 *) 0x2166D4);
+          dir.x *= seekScale - ((((EffectEnt *) effect)->lifeLeft / ((EffectEnt *) effect)->lifeTotal) * seekScale);
+          dir.y *= seekScale - ((((EffectEnt *) effect)->lifeLeft / ((EffectEnt *) effect)->lifeTotal) * seekScale);
+          dir.z *= seekScale - ((((EffectEnt *) effect)->lifeLeft / ((EffectEnt *) effect)->lifeTotal) * seekScale);
+          ((EffectEnt *) effect)->velocity = dir;
         }
       }
       else
       {
         f32 rate = *((f32 *) 0x2166D8);
-        ((Rec_func_802ADE84_arg0 *) arg0)->velocity.y -= ((Rec_func_802ADE84___base_D_8007DB78 *) __base_D_8007DB78)->m14 * rate;
+        ((EffectEnt *) effect)->velocity.y -= ((EffectStateRef *) __base_D_8007DB78)->frameDelta * rate;
       }
     }
-    update_effect(arg0);
+    update_effect(effect);
   }
-  if (!(((Rec_func_802ADE84_arg0 *) arg0)->m51 != 2))
+  if (!(((EffectEnt *) effect)->phase != 2))
   {
-    temp_f0_2 = (((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * (*((f32 *) 0x2166DC));
-    temp_f5_2 = *((f32 *) 0x2166E0);
-    if (!(temp_f5_2 <= temp_f0_2))
+    /* Float to u32 conversion, split at the 2^31 pool constant. */
+    redScale = (((EffectEnt *) effect)->lifeLeft / ((EffectEnt *) effect)->lifeTotal) * (*((f32 *) 0x2166DC));
+    redLimit = *((f32 *) 0x2166E0);
+    if (!(redLimit <= redScale))
     {
-      var_a3_2 = (s32) temp_f0_2;
+      redRaw = (s32) redScale;
     }
     else
     {
-      var_a3_2 = (s32) (temp_f0_2 - temp_f5_2); var_a3_2 = var_a3_2 | 0x80000000;
+      redRaw = (s32) (redScale - redLimit); redRaw = redRaw | 0x80000000;
     }
-    temp_f0_3 = (((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * (*((f32 *) 0x2166E4));
-    temp_f5_3 = *((f32 *) 0x2166E8);
-    if (!(temp_f5_3 <= temp_f0_3))
+    greenScale = (((EffectEnt *) effect)->lifeLeft / ((EffectEnt *) effect)->lifeTotal) * (*((f32 *) 0x2166E4));
+    greenLimit = *((f32 *) 0x2166E8);
+    if (!(greenLimit <= greenScale))
     {
-      var_v1 = (s32) temp_f0_3;
+      green = (s32) greenScale;
     }
     else
     {
-      var_v1 = (s32) (temp_f0_3 - temp_f5_3); var_v1 = var_v1 | 0x80000000;
+      green = (s32) (greenScale - greenLimit); green = green | 0x80000000;
     }
-    var_a0 = arg0 + 0x54;
-    var_a3 = var_a3_2 & 0xFF;
-    var_a2 = (((Rec_func_802ADE84_arg0 *) arg0)->m30 / ((Rec_func_802ADE84_arg0 *) arg0)->m2C) * (*((f32 *) 0x2166EC));
+    pos = effect + 0x54;
+    red = redRaw & 0xFF;
+    glowLife = (((EffectEnt *) effect)->lifeLeft / ((EffectEnt *) effect)->lifeTotal) * (*((f32 *) 0x2166EC));
     ;
-    spawn_glow_particle(var_a0, 2.0f, var_a2, var_a3, var_v1 & 0xFF, 0);
+    spawn_glow_particle(pos, 2.0f, glowLife, red, green & 0xFF, 0);
   }
   else
   {
-    var_a0 = arg0 + 0x54;
-    var_a3 = 0xFF;
-    var_a2 = 500.0f;
+    pos = effect + 0x54;
+    red = 0xFF;
+    glowLife = 500.0f;
     do
     {
       {
-        spawn_glow_particle(var_a0, 2.0f, var_a2, var_a3, 0xF7, 0);
+        spawn_glow_particle(pos, 2.0f, glowLife, red, 0xF7, 0);
       }
     }
     while (0);
   }
   if ((*((f32 *) 0x2166F4)) < randomScaled(*((f32 *) 0x2166F0)))
   {
-    sp18[0] = -((Rec_func_802ADE84_arg0 *) arg0)->velocity.x;
-    sp18[1] = -((Rec_func_802ADE84_arg0 *) arg0)->velocity.y;
-    sp18[2] = -((Rec_func_802ADE84_arg0 *) arg0)->velocity.z;
-    spawn_scatter_particle(arg0 + 0x54, sp18, 0.8f, 30.0f, 2);
+    scatterVel[0] = -((EffectEnt *) effect)->velocity.x;
+    scatterVel[1] = -((EffectEnt *) effect)->velocity.y;
+    scatterVel[2] = -((EffectEnt *) effect)->velocity.z;
+    spawn_scatter_particle(effect + 0x54, scatterVel, 0.8f, 30.0f, 2);
   }
-  if (temp_s1 != NULL)
+  if (trail != NULL)
   {
-    var_a0_2 = 0xB;
+    row = 0xB;
     __repair_rows:
     {
-      temp_v1_2 = temp_s1 + (var_a0_2 * 0xC);
- do { var_a0_2 -= 1; temp_v0_2 = temp_s1 + (var_a0_2 * 0xC); *((__repair_words3 *) (((char *) temp_v1_2) + 0x8)) = *((__repair_words3 *) (((s8 *) temp_v0_2) + 0x8)); } while (0);
+      rowDst = trail + (row * 0xC);
+      do { row -= 1; rowSrc = trail + (row * 0xC); *((__repair_words3 *) (((char *) rowDst) + 0x8)) = *((__repair_words3 *) (((s8 *) rowSrc) + 0x8)); } while (0);
     }
 
-    if (var_a0_2 != 0)
+    if (row != 0)
     {
       goto __repair_rows;
     }
-    ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m8 = (f32) (((Rec_func_802ADE84_arg0 *) arg0)->m54 - ((Rec_func_802ADE84_arg0 *) arg0)->velocity.x);
-    ((Rec_func_802ADE84_temp_s1 *) temp_s1)->mC = (f32) (((Rec_func_802ADE84_arg0 *) arg0)->m58 - ((Rec_func_802ADE84_arg0 *) arg0)->velocity.y);
-    ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m10 = ((Rec_func_802ADE84_arg0 *) arg0)->m5C - ((Rec_func_802ADE84_arg0 *) arg0)->velocity.z;
-    if ((++((Rec_func_802ADE84_temp_s1 *) temp_s1)->m0) > 12U)
+    ((EffectTrail *) trail)->row0x = (f32) (((EffectEnt *) effect)->posX - ((EffectEnt *) effect)->velocity.x);
+    ((EffectTrail *) trail)->row0y = (f32) (((EffectEnt *) effect)->posY - ((EffectEnt *) effect)->velocity.y);
+    ((EffectTrail *) trail)->row0z = ((EffectEnt *) effect)->posZ - ((EffectEnt *) effect)->velocity.z;
+    if ((++((EffectTrail *) trail)->count) > 12U)
     {
-      ((Rec_func_802ADE84_temp_s1 *) temp_s1)->m0 = 12U;
+      ((EffectTrail *) trail)->count = 12U;
     }
   }
-  if (((Rec_func_802ADE84_arg0 *) arg0)->m30 <= 0.0f)
+  if (((EffectEnt *) effect)->lifeLeft <= 0.0f)
   {
-    free_effect(arg0);
+    free_effect(effect);
   }
 }
-
