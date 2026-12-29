@@ -462,6 +462,26 @@ static void pc_fixup_low_data(void) {
             }
         }
     }
+    if (pc_in_fix_range(0x202520UL)) {
+        /* D_202520: 4 VideoConfig records of 15 big-endian u16 key bindings. */
+        for (int i = 0; i < 4 * 15; i++) {
+            unsigned char *q = (unsigned char *)(uintptr_t)(0x202520UL + (unsigned long)i * 2UL);
+            *(unsigned short *)q = (unsigned short)((q[0] << 8) | q[1]);
+        }
+    }
+    if (pc_in_fix_range(0x2D7100UL)) {
+        /* D_2D7100: 13 rows of {u16 key, u16 pad, 6 language string pointers}. */
+        for (int i = 0; i < 13; i++) {
+            unsigned char *r = (unsigned char *)(uintptr_t)(0x2D7100UL + (unsigned long)i * 0x1CUL);
+            *(unsigned short *)(r + 0) = (unsigned short)((r[0] << 8) | r[1]);
+            *(unsigned short *)(r + 2) = (unsigned short)((r[2] << 8) | r[3]);
+            for (int k = 0; k < 6; k++) {
+                unsigned char *q = r + 4 + k * 4;
+                *(unsigned int *)q = ((unsigned int)q[0] << 24) | ((unsigned int)q[1] << 16) |
+                                     ((unsigned int)q[2] << 8) | q[3];
+            }
+        }
+    }
     if (pc_in_fix_range(0x2D6D80UL)) {
         for (int i = 0; i < 13; i++) {
             unsigned char *p = (unsigned char *)0x2D6D80UL + i * 4;
@@ -583,10 +603,21 @@ static void pc_seed_raw_image(void) {
 }
 
 static void pc_seed_ui_tables(void) {
-    /* D_8002CAF8: 49 0x20-byte UI/script descriptor records (ROM 0x2D6F8). */
-    for (int i = 0; i < 49 * 8; i++) {
-        const unsigned char *rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x2D6F8UL + (unsigned int)i * 4);
-        *(unsigned int *)(0x8002CAF8UL + (unsigned int)i * 4) = pc_be32(rom);
+    /* D_8002CAF8: 49 0x20-byte TextValue records (ROM 0x2D6F8):
+       {u32 ptr, u32 type, u16 flags, s16 digits, f32 mask, f32 high,
+        f32 low, u32 choices, u32 callback}. */
+    for (int i = 0; i < 49; i++) {
+        const unsigned char *rom = (const unsigned char *)(uintptr_t)(0xB0000000UL + 0x2D6F8UL + (unsigned int)i * 0x20);
+        unsigned char *dst = (unsigned char *)(0x8002CAF8UL + (unsigned long)i * 0x20UL);
+        *(unsigned int *)(dst + 0x00) = pc_be32(rom + 0x00);
+        *(unsigned int *)(dst + 0x04) = pc_be32(rom + 0x04);
+        *(unsigned short *)(dst + 0x08) = pc_be16(rom + 0x08);
+        *(unsigned short *)(dst + 0x0A) = pc_be16(rom + 0x0A);
+        *(unsigned int *)(dst + 0x0C) = pc_be32(rom + 0x0C);
+        *(unsigned int *)(dst + 0x10) = pc_be32(rom + 0x10);
+        *(unsigned int *)(dst + 0x14) = pc_be32(rom + 0x14);
+        *(unsigned int *)(dst + 0x18) = pc_be32(rom + 0x18);
+        *(unsigned int *)(dst + 0x1C) = pc_be32(rom + 0x1C);
     }
     /* D_8002D118: 21 low-address UI function pointer table entries (ROM 0x2DD18). */
     for (int i = 0; i < 21; i++) {
@@ -705,6 +736,9 @@ static void pc_seed_static_45e00(void) {
     for (int k = 4; k < 0x10; k += 2) *(unsigned short *)(dst + k) = pc_be16(rom + k);
     *(unsigned int *)(dst + 0x10) = pc_be32(rom + 0x10);
     *(unsigned int *)(dst + 0x14) = pc_be32(rom + 0x14);
+    /* 0x80046380 data block and 0x80046398..0x80046560 menu label pointer tables. */
+    pc_seed_rom_words(0x80046380u, 0x80046398u);
+    pc_seed_rom_words(0x80046398u, 0x80046560u);
 }
 
 static void pc_seed_n64_static(void) {
@@ -719,6 +753,8 @@ static void pc_seed_n64_static(void) {
        four 1.0f input defaults at 0x8002D410. */
     pc_seed_rom_words(0x8002D360u, 0x8002D3F0u);
     pc_seed_rom_words(0x8002D410u, 0x8002D420u);
+    /* D_8002D428: 4 controller-style choice string pointers (ROM 0x2E028). */
+    pc_seed_rom_words(0x8002D428u, 0x8002D438u);
     /* Viewport (8 s16) and the static RDP setup display list at 0x8002C120. */
     for (unsigned int a = 0x8002C100u; a < 0x8002C110u; a += 2) {
         const unsigned char *s = (const unsigned char *)(uintptr_t)(0xB0000000UL + (a - 0x7FFFF400UL));
@@ -763,11 +799,86 @@ void pc_frame_tick(void) {
     if (getenv("PC_PAD_TEST")) {
         unsigned short btn = 0;
         unsigned long f = pc_frames % 120;
-        if (getenv("PC_PAD_MENU_HOLD")) {
+        const volatile unsigned int *mgr = (const volatile unsigned int *)(uintptr_t)0x800596B0UL;
+        unsigned int cur = mgr[0x28 / 4];
+        unsigned int flags = (mgr[0x36 / 4] >> 16) & 0xffffu;
+        if (getenv("PC_PAD_MENU_NAV")) {
+            static int stage, downs, target = -1, press_kind;
+            static unsigned long t0, press_start, last_press;
+            static unsigned short press_btn;
+            static const char *seq;
+            static int seq_loaded, seq_idx;
+            if (target < 0) {
+                const char *e = getenv("PC_PAD_NAV_DOWNS");
+                target = e ? atoi(e) : 1;
+            }
+            if (!seq_loaded) {
+                seq = getenv("PC_PAD_NAV_SEQ");
+                seq_loaded = 1;
+            }
+            if (press_btn) {
+                if (pc_frames < press_start + 4) {
+                    btn = press_btn;
+                } else {
+                    press_btn = 0;
+                    t0 = pc_frames;
+                    if (press_kind == 1) stage = 1;
+                    else if (press_kind == 2) stage = 3;
+                }
+            } else if (stage == 0) {
+                if (cur != 0 && flags == 0) {
+                    stage = 1;
+                    t0 = pc_frames;
+                } else if (cur == 0 && flags != 0 &&
+                           (last_press == 0 || pc_frames >= last_press + 300) &&
+                           f >= 20 && f < 26) {
+                    btn = 0x1000;
+                    if (f == 20) last_press = pc_frames;
+                }
+            } else if (stage == 1) {
+                if (pc_frames >= t0 + 40) {
+                    if (seq != 0) {
+                        if (seq[seq_idx] == 0) {
+                            stage = 3;
+                        } else {
+                            char tok[16];
+                            int j = 0;
+                            while (seq[seq_idx] && seq[seq_idx] != ',' && j < 15) tok[j++] = seq[seq_idx++];
+                            tok[j] = 0;
+                            if (seq[seq_idx] == ',') seq_idx++;
+                            unsigned short key = 0;
+                            if (strcmp(tok, "down") == 0) key = 0x0400;
+                            else if (strcmp(tok, "up") == 0) key = 0x0800;
+                            else if (strcmp(tok, "left") == 0) key = 0x0200;
+                            else if (strcmp(tok, "right") == 0) key = 0x0100;
+                            else if (strcmp(tok, "cr") == 0) key = 0x0001;
+                            else if (strcmp(tok, "cl") == 0) key = 0x0002;
+                            else if (strcmp(tok, "a") == 0) key = 0x8000;
+                            else if (strcmp(tok, "b") == 0) key = 0x4000;
+                            else if (strcmp(tok, "z") == 0) key = 0x2000;
+                            else if (strcmp(tok, "start") == 0) key = 0x1000;
+                            else if (strcmp(tok, "l") == 0) key = 0x0020;
+                            else if (strcmp(tok, "r") == 0) key = 0x0010;
+                            if (key) {
+                                press_btn = key;
+                                press_kind = 1;
+                                press_start = pc_frames;
+                            }
+                        }
+                    } else if (downs < target) {
+                        press_btn = 0x0400;
+                        press_kind = 1;
+                        press_start = pc_frames;
+                        downs++;
+                    } else {
+                        press_btn = 0x8000;
+                        press_kind = 2;
+                        press_start = pc_frames;
+                    }
+                }
+            }
+        } else if (getenv("PC_PAD_MENU_HOLD")) {
             static unsigned long last_press;
-            const volatile unsigned int *mgr = (const volatile unsigned int *)(uintptr_t)0x800596B0UL;
-            unsigned int cur = mgr[0x28 / 4];
-            unsigned int flags = (mgr[0x36 / 4] >> 16) & 0xffffu;
             if (cur == 0 && flags != 0 && (last_press == 0 || pc_frames >= last_press + 300) && f >= 20 && f < 26) {
                 btn = 0x1000;
                 if (f == 20) last_press = pc_frames;

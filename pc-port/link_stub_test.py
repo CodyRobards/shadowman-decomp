@@ -62,7 +62,7 @@ for line in (REPO/'build'/'game.ld').read_text(errors='replace').splitlines():
     if m: early_sym_addr[m.group(1)]=int(m.group(2),16)
 low_abs={n: early_sym_addr[n] for n in data_names if early_sym_addr.get(n) is not None and early_sym_addr[n] < 0x80000000}
 data_names=[n for n in data_names if n not in low_abs]
-func_names=[n for n in missing if n not in data_names and n not in low_abs and n not in ('memcpy','sqrt','sqrtf','str_len','_GLOBAL_OFFSET_TABLE_')]
+func_names=[n for n in missing if n not in data_names and n not in low_abs and n not in ('memcpy','sqrt','sqrtf','str_len','vsprintf','vsnprintf','_GLOBAL_OFFSET_TABLE_')]
 print('data',len(data_names),'funcs',len(func_names),'abs',len(abs_data),'lowabs',len(low_abs))
 # absolute hardware/ROM address symbols
 if abs_data or low_abs:

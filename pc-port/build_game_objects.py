@@ -2030,6 +2030,19 @@ def transform_ptr_globals(text: str) -> str:
     return text
 
 def transform_source(name: str, text: str) -> str:
+    if name == 'func_801186D0':
+        return '''/* PC host variadic sprintf (matches func_801186D0 sysv varargs). */
+#include <stdarg.h>
+#include <stdio.h>
+int func_801186D0(char *dst, const char *fmt, ...) {
+    va_list ap;
+    int n;
+    va_start(ap, fmt);
+    n = vsprintf(dst, fmt, ap);
+    va_end(ap);
+    return n;
+}
+'''
     if name == 'func_80232E84':
         return r'''typedef signed int s32; typedef unsigned char u8; typedef signed short s16;
 s32 func_8023646C(s32);
@@ -2881,6 +2894,37 @@ static s32 pc66d_head(unsigned int base, s32 idx) {
     if name == 'func_80221614':
         text = text.replace('D_8002C260[*(s32 *)arg0 < zero_cmp]',
                             'D_8002C260[(((*(u8 *)arg0) & 0x80) != 0)]')
+    if name == 'func_80229840':
+        text = text.replace('    void *unk_00;\n    u32 unk_04;\n    u8 unk_08[0x14];\n    f32 (*unk_1C)(f32);',
+                            '    u32 unk_00;\n    u32 unk_04;\n    u8 unk_08[0x14];\n    u32 unk_1C;')
+        text = text.replace('if (arg0->unk_1C != NULL) value = arg0->unk_1C(value);',
+                            'if (arg0->unk_1C != 0) value = ((f32 (*)(f32))(unsigned long)arg0->unk_1C)(value);')
+        text = text.replace('*(u8 *)arg0->unk_00', '*(u8 *)(unsigned long)arg0->unk_00')
+        text = text.replace('*(s8 *)arg0->unk_00', '*(s8 *)(unsigned long)arg0->unk_00')
+        text = text.replace('*(u16 *)arg0->unk_00', '*(u16 *)(unsigned long)arg0->unk_00')
+        text = text.replace('*(s16 *)arg0->unk_00', '*(s16 *)(unsigned long)arg0->unk_00')
+        text = text.replace('*(u32 *)arg0->unk_00', '*(u32 *)(unsigned long)arg0->unk_00')
+        text = text.replace('*(s32 *)arg0->unk_00', '*(s32 *)(unsigned long)arg0->unk_00')
+        text = text.replace('*(u64 *)arg0->unk_00', '*(u64 *)(unsigned long)arg0->unk_00')
+        text = text.replace('*(s64 *)arg0->unk_00', '*(s64 *)(unsigned long)arg0->unk_00')
+        text = text.replace('*(f32 *)arg0->unk_00', '*(f32 *)(unsigned long)arg0->unk_00')
+    if name == 'func_80229F98':
+        text = text.replace('temp_v0 = (*(s32 (**)(s32 *))((s8 *)temp_s0 + 0x18));',
+                            'temp_v0 = (s32 (*)(s32 *))(unsigned long)*(u32 *)((s8 *)temp_s0 + 0x18);')
+        text = text.replace('temp_v0_2 = (*(s32 (**)(s32 *))((s8 *)temp_s0_2 + 0x18));',
+                            'temp_v0_2 = (s32 (*)(s32 *))(unsigned long)*(u32 *)((s8 *)temp_s0_2 + 0x18);')
+    if name == 'func_802DB324':
+        text = text.replace('typedef struct { u8 pad00[0x28]; Style **style; u8 pad2C[0xC]; s16 id; } Item;',
+                            'typedef struct { u8 pad00[0x28]; u32 style; u8 pad2C[0xC]; s16 id; } Item;')
+        text = text.replace('color = (*arg0->style)->color;',
+                            'color = ((Style *)(unsigned long)*(u32 *)(unsigned long)arg0->style)->color;')
+    if name == 'func_80229AAC':
+        text = text.replace('typedef struct N { char pad[0x34]; struct N *next; } N;',
+                            'typedef struct N { char pad[0x34]; u32 next; } N;')
+        text = text.replace('typedef struct H { int pad; N *head; N *tail; } H;',
+                            'typedef struct H { int pad; u32 head; u32 tail; } H;')
+        text = text.replace('for (p = a->head; p != 0 && p != a->tail; p = p->next) {',
+                            'for (p = (N *)(unsigned long)a->head; p != 0 && (u32)(unsigned long)p != a->tail; p = (N *)(unsigned long)p->next) {')
     if name == 'func_802D3F68':
         text = text.replace('O *o; s32 p3,p4;', 'u32 o; s32 p3,p4;')
         text = text.replace('o=D_80045930[arg0_in_in->idx].o;',

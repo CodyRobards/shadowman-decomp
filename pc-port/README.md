@@ -77,10 +77,18 @@ objects live under `generated/` and are ignored by Git.
   localized level-name table (`D_800309F0`) and callback table (`D_8001E5B0`);
   fixed mixed-width endian conversion for UI page/text/image records, the
   low-half aliases `D_80052776`/`D_80052777` of big-endian `D_80052774`, and
-  the framebuffer-snapshot copy's 16-bit byte order. The HLE texrect sampler
-  now decodes IA4/IA8 glyphs, paletted CI4/CI8 sprite textures, modulates by
-  PRIM color and blends alpha. VI retrace messages from `osViSetEvent` are
-  delivered to the registered queue so frame deltas and menu fades advance.
+  the framebuffer-snapshot copy's 16-bit byte order. Mixed-field UI data
+  (`D_8002CAF8` TextValue records, controller/menu label pointer tables at
+  `0x80046398..0x80046560`, key-name table `D_2D7100`, `VideoConfig` rows at
+  `D_202520`, controller-style choices at `D_8002D428`) is converted/seeded.
+  The HLE texrect sampler decodes IA4/IA8 glyphs, paletted CI4/CI8 sprite
+  textures, modulates by PRIM color and blends alpha. VI retrace messages from
+  `osViSetEvent` are delivered to the registered queue so frame deltas and menu
+  fades advance. `func_801186D0` (sprintf wrapper) uses host variadic
+  `vsprintf`, and LP64 layout/function-pointer issues in `func_80229840`,
+  `func_802DB324`, `func_80229AAC` and `func_80229F98` are fixed. All pause
+  menu pages (In-Game Options, Controller Configuration, Save/Restore
+  Adventure, Quit/Back navigation) now run without crashing.
 - 32-bit pointer layouts and ABI fixes are handled for many generated patterns:
   N64 pointer-slot loads/stores, pointer casts, pointer globals, `M2C_FIELD`
   pointer-to-pointer accesses, Pfs/controller-pak `queue` fields, sprite-list
@@ -108,15 +116,18 @@ With `baserom.z64` present and the build helpers run from WSL Ubuntu:
 [pc] done waiting
 ```
 
-An 8 s no-input run completed 3,544 frames and a 12 s `PC_PAD_TEST=1` run
-completed 2,539 frames without a crash. Pause-menu smoke testing with
-`PC_PAD_TEST=1 PC_PAD_MENU_HOLD=1` opens the pause overlay and renders the
-dimmed gameplay snapshot, level title, menu options and colored status icons.
-Set `PC_FRAME_OUT=/tmp/frame.ppm` when launching `shadowman-pc` to dump the last
+Recent runs completed an 8 s no-input smoke, a 12 s `PC_PAD_TEST=1` input
+cycle, and scripted pause-menu navigation across In-Game Options, Controller
+Configuration, Save/Restore Adventure and Quit without a crash. The pause
+overlay renders the dimmed gameplay snapshot, level title, menu options,
+colored status icons and controller-configuration key labels. Set
+`PC_FRAME_OUT=/tmp/frame.ppm` when launching `shadowman-pc` to dump the last
 rendered framebuffer as a PPM and print pixel checksum stats. `PC_RUN_SECONDS`
 controls the smoke duration. `PC_PAD_TEST` injects a small synthetic button
 pattern for input-loop testing; `PC_PAD_MENU_HOLD` presses Start only after
-gameplay is ready and keeps the pause menu open.
+gameplay is ready and keeps the pause menu open. `PC_PAD_MENU_NAV=1` with
+`PC_PAD_NAV_SEQ=down,a,cr,cr,...` drives scripted menu navigation/option edits
+(`down/up/left/right/cr/cl/a/b/z/start/l/r` tokens).
 
 ## What is still missing
 
