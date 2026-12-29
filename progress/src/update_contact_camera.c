@@ -1,78 +1,102 @@
-typedef struct 
+typedef struct
 {
   f32 x;
   f32 y;
   f32 z;
-} Vec;
-typedef struct 
+} Vec; /* a plain 3-float vector */
+
+/* Per-object script state driven by the contact update. */
+typedef struct
 {
-  s32 mode;
+  s32 mode;       /* 0 idle, 2 camera framing in progress */
   s32 unk04;
-  s32 direction;
+  s32 direction;  /* which side the camera was placed on */
   Vec origin;
 } State;
-typedef struct 
+
+/* The world object this update runs for. */
+typedef struct
 {
   Vec pos;
   u8 unk0C[0x10];
   f32 yaw;
   u8 unk20[4];
-  Vec anchor;
+  Vec anchor;     /* point the camera framing is anchored to */
   u8 unk30[4];
-  f32 basis[3][3];
+  f32 basis[3][3]; /* orientation matrix the offsets are transformed by */
   u8 unk58[0x14];
   State *state;
 } Actor;
-typedef struct 
+
+typedef struct
 {
   u8 unk00[8];
   Actor *actor;
 } Object;
-typedef struct 
+
+/* The contact/trigger controller: which registered contact is active. */
+typedef struct
 {
   u8 unk00[0x160];
   s32 active;
   u8 unk164[0x12];
   s16 enabled;
-  s16 index;
+  s16 index;      /* index into gContactEntries */
 } Control;
-typedef struct 
+
+/* One entry of the contact table: the id it carries and its actor. */
+typedef struct
 {
   s32 id;
   Actor *actor;
   s32 unk08;
 } Entry;
-typedef struct 
+
+typedef struct
 {
   u8 unk00[0x1C];
   f32 yaw;
   u8 unk20[4];
   Vec pos;
 } Camera;
-typedef struct 
+
+/* Camera motion slot: the motion id currently playing (0x90 = shake). */
+typedef struct
 {
   u8 unk00[4];
   s16 anim;
 } Animation;
-extern Control D_80044EB0;
-extern Entry D_8005EA80[];
-extern s32 D_80030E54;
-extern s32 D_80061A10;
-extern Animation D_80075518;
-extern Camera D_80075568;
-extern u8 D_8007558C[];
-extern Vec D_8007BE08;
+extern Control gContacts;
+extern Entry gContactEntries[];
+extern s32 gCameraEventFlags;
+extern s32 gActiveModel;
+extern Animation gCameraMotion;
+extern Camera gCamera;
+extern u8 gCameraPos[];
+extern Vec gCameraOffset;
 f32 sqrtf(f32, f32);
 void func_80109DB4(s32);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
-void func_80267F78(f32, void *, s32, s32);
-void func_802A52E4(s32, s32);
-void func_802C0C1C(s32);
-void func_8024CC4C(Object *obj)
+void start_motion(void *, void *, s32, s32, s32, s32);
+void add_camera_shake(f32, void *, s32, s32);
+void spawn_effect_once(s32, s32);
+void clear_slot_actors(s32);
+/**
+ * Runs this object's contact camera event.
+ *
+ * When this object's actor is the contact currently selected in gContacts and
+ * camera events are enabled (gCameraEventFlags & 1), and the actor lies within
+ * 30 degrees of the view direction and 172 units of the camera, it cuts to a
+ * framing shot: clears the slot, bursts two effects, starts camera motion 0x50
+ * and drops the camera 190 units in front of or behind the actor (yaw offset by
+ * 180 degrees when approaching from behind), recording the move in
+ * gCameraOffset. Otherwise it starts the 0x90 camera motion if it is not
+ * already playing.
+ */
+void update_contact_camera(Object *obj)
 {
   Vec offset;
   Vec result;
-  struct 
+  struct
   {
     f32 unk38;
     f32 angle;
@@ -100,7 +124,7 @@ void func_8024CC4C(Object *obj)
   s32 intDiff;
   f32 step;
   s32 direction;
-  f32(*basis)[3];
+  f32 (*basis)[3];
   f32 oy;
   f32 oz;
   f32 newX;
@@ -111,27 +135,28 @@ void func_8024CC4C(Object *obj)
   Animation *anim;
   u8 *arg;
   f32 fz;
+
   if (state->mode != 0)
   {
     return;
   }
-  control = &D_80044EB0;
+  control = &gContacts;
   if ((!control->active) || (!control->enabled))
   {
     return;
   }
-  entries = D_8005EA80;
+  entries = gContactEntries;
   entry = entries + control->index;
   id = entry->id;
   selected = entry->actor;
-  D_80061A10 = id;
+  gActiveModel = id;
   if (selected != actor)
   {
     return;
   }
-  if (D_80030E54 & 1)
+  if (gCameraEventFlags & 1)
   {
-    cam = &D_80075568;
+    cam = &gCamera;
     x = actor->pos.x - cam->pos.x;
     y = actor->pos.y - cam->pos.y;
     z = actor->pos.z - cam->pos.z;
@@ -140,6 +165,7 @@ void func_8024CC4C(Object *obj)
     scratch.dz = zAngle;
     dist = ((x * x) + (y * y)) + (z * z);
     {
+      /* angle from the camera to the actor, in degrees */
       f32 a = sqrtf(x, zAngle) * 57.295776f;
       turn = 360.0f;
       diff = __builtin_fabsf(cam->yaw - a);
@@ -157,9 +183,9 @@ void func_8024CC4C(Object *obj)
     {
       return;
     }
-    func_802C0C1C(1);
-    func_802A52E4(1, 9);
-    func_802A52E4(1, 0xD);
+    clear_slot_actors(1);
+    spawn_effect_once(1, 9);
+    spawn_effect_once(1, 0xD);
     intDiff = (s32) (cam->yaw - actor->yaw);
     if (intDiff < 0)
     {
@@ -193,61 +219,103 @@ void func_8024CC4C(Object *obj)
       while (0);
     }
     {
-      if ((diff < 200.0f) && (160.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
-state->mode = 2;
-state->origin = actor->anchor;
-func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
-do {
-cam = &D_80075568;
-cam->yaw = actor->yaw - 180.0f;
-} while (0);
-state->direction = 1;
-offset.x = 0.0f; offset.y = 0.0f; offset.z = 190.0f;
-offsetPtr = &offset;
-basis = actor->basis; oy = offsetPtr->y; oz = offsetPtr->z;
-result.x = (oy * basis[0][1]) + (oz * basis[0][2]);
-result.y = (oy * basis[1][1]) + (oz * basis[1][2]);
-result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
+      if ((diff < 200.0f) && (160.0f < diff))
+      {
+        Vec *offsetPtr;
+        f32 oy;
+        f32 oz;
+        f32 (*basis)[3];
+        f32 newX;
+        f32 newY;
+        f32 newZ;
+        f32 fz;
 
-        result.x += actor->pos.x; result.y += actor->pos.y; fz = result.z + actor->pos.z;
-        newX = result.x - cam->pos.x; newY = result.y - cam->pos.y;
-        D_8007BE08.x = newX; newZ = fz - cam->pos.z; D_8007BE08.y = newY; result.z = fz;
+        state->mode = 2;
+        state->origin = actor->anchor;
+        start_motion(&gCamera, &gCameraMotion, 0x50, 0xA, 0, 2);
+        do
+        {
+          cam = &gCamera;
+          cam->yaw = actor->yaw - 180.0f;
+        } while (0);
+        state->direction = 1;
+        offset.x = 0.0f;
+        offset.y = 0.0f;
+        offset.z = 190.0f;
+        offsetPtr = &offset;
+        basis = actor->basis;
+        oy = offsetPtr->y;
+        oz = offsetPtr->z;
+        result.x = (oy * basis[0][1]) + (oz * basis[0][2]);
+        result.y = (oy * basis[1][1]) + (oz * basis[1][2]);
+        result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
+
+        result.x += actor->pos.x;
+        result.y += actor->pos.y;
+        fz = result.z + actor->pos.z;
+        newX = result.x - cam->pos.x;
+        newY = result.y - cam->pos.y;
+        gCameraOffset.x = newX;
+        newZ = fz - cam->pos.z;
+        gCameraOffset.y = newY;
+        result.z = fz;
         cam->pos = result;
-        D_8007BE08.z = newZ;
-} else if ((diff < 20.0f) || (340.0f < diff)) { Vec *offsetPtr; f32 oy; f32 oz; f32 (*basis)[3]; f32 newX; f32 newY; f32 newZ; f32 fz; 
-state->mode = 2;
-state->origin = actor->anchor;
-func_8023DF7C(&D_80075568, &D_80075518, 0x50, 0xA, 0, 2);
-cam = &D_80075568;
-do {
-cam->yaw = actor->yaw;
-state->direction = -1;
-offset.x = 0.0f; offset.y = 0.0f; offset.z = -190.0f;
-offsetPtr = &offset;
-basis = actor->basis; oy = offsetPtr->y; oz = offsetPtr->z;
-result.x = (oy * basis[0][1]) + (oz * basis[0][2]);
-result.y = (oy * basis[1][1]) + (oz * basis[1][2]);
-result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
+        gCameraOffset.z = newZ;
+      }
+      else if ((diff < 20.0f) || (340.0f < diff))
+      {
+        Vec *offsetPtr;
+        f32 oy;
+        f32 oz;
+        f32 (*basis)[3];
+        f32 newX;
+        f32 newY;
+        f32 newZ;
+        f32 fz;
 
-        result.x += actor->pos.x; result.y += actor->pos.y; fz = result.z + actor->pos.z;
-        newX = result.x - cam->pos.x; newY = result.y - cam->pos.y;
-        D_8007BE08.x = newX; newZ = fz - cam->pos.z; D_8007BE08.y = newY; result.z = fz;
-        cam->pos = result;
-        D_8007BE08.z = newZ;
+        state->mode = 2;
+        state->origin = actor->anchor;
+        start_motion(&gCamera, &gCameraMotion, 0x50, 0xA, 0, 2);
+        cam = &gCamera;
+        do
+        {
+          cam->yaw = actor->yaw;
+          state->direction = -1;
+          offset.x = 0.0f;
+          offset.y = 0.0f;
+          offset.z = -190.0f;
+          offsetPtr = &offset;
+          basis = actor->basis;
+          oy = offsetPtr->y;
+          oz = offsetPtr->z;
+          result.x = (oy * basis[0][1]) + (oz * basis[0][2]);
+          result.y = (oy * basis[1][1]) + (oz * basis[1][2]);
+          result.z = (oy * basis[2][1]) + (oz * basis[2][2]);
 
-} while (0);}
+          result.x += actor->pos.x;
+          result.y += actor->pos.y;
+          fz = result.z + actor->pos.z;
+          newX = result.x - cam->pos.x;
+          newY = result.y - cam->pos.y;
+          gCameraOffset.x = newX;
+          newZ = fz - cam->pos.z;
+          gCameraOffset.y = newY;
+          result.z = fz;
+          cam->pos = result;
+          gCameraOffset.z = newZ;
+        } while (0);
+      }
     }
   }
   else
   {
-    anim = &D_80075518;
+    anim = &gCameraMotion;
     if (anim->anim != 0x90)
     {
       func_80109DB4(0);
-      arg = D_8007558C;
-      func_80267F78(1000.0f, arg, 3, 0);
-      func_8023DF7C(arg - 0x24, anim, 0x90, 0xA, 0, 2);
+      arg = gCameraPos;
+      add_camera_shake(1000.0f, arg, 3, 0);
+      start_motion(arg - 0x24, anim, 0x90, 0xA, 0, 2);
     }
   }
 }
-

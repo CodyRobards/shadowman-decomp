@@ -162342,6 +162342,105 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:b0c926ec7e35a4eea74a271bd3b668dce5d83519707a97e665a0efdc05ee1bff:572d8523ee2e680c4350bbf3b0641c36289624bf11aa0e6a3a9ef1f4c35e6227"
  },
  {
+  "function": "apply_actor_damage",
+  "text": "Cannot get closer this session: the 277-instruction target needs its full control flow rebuilt from the tangled m2c draft, and my single stub compile (8/277 insns, score 27545) is worse than saved best 6920. Next step: get_candidate(base=\"saved_best\"), then rebuild control flow block by block from get_assembly, starting with the branch on field 0x44 & 0x10000 and the func_80274A3C call guarded by 0x40==0x26, 0x38==2, 0x44 & 0x10000000.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795873662.318344,
+  "score_before": 27545,
+  "score_after": 27545,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Best saved score 6920 (revision 1bfd207162a9a184dc95, m2c draft). Not re-compiled as the draft this session: my only compile was an empty stub by mistake (27560), which is not a real attempt. Target is 277 insns. Control flow in the draft is tangled (goto block_48/block_49, early returns inside a nested if). Next step: compile the saved draft unchanged to get a real mismatch, then rebuild the top-level if chain to follow the target's branch order (.L80270ECC, .L80270F04/.L80270F08, .L80271298) before touching field types. Ignore the goto structure.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795959460.6468177,
+  "score_before": 7370,
+  "score_after": 7370,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Inherited saved_best bde61af5f33dbf421b3c had historical score 4635 but was not reverified this session. I accidentally submitted the placeholder twice: first failed to compile because it contained no function; second emitted a 2-instruction stub and scored 27560, no improvement. Function body is substantial (277 target instructions), so the stub provides no useful semantic evidence.\nRechecked inherited candidate failed due to placeholder submission; stub scored 27560 (2/277 instructions).\nNo useful source correction; saved best remains historical 4635.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796197782.5789967,
+  "score_before": 6920,
+  "score_after": 6920,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Rewrote the m2c draft with a single `obj = D_8007AFF8` local and plain field offsets. Compiles, score 11519 (worse than saved best 4635). Target uses 0x20-free frame of -0x18 and reloads D_8007AFF8 via lui/lw per access; mine keeps the pointer in $s0 with a -0x20 frame. Unfinished: the 0x80080000 sentinel stores and the `var_v0` block_49 pointer juggling from the draft were dropped; the target's tail re-reads the global each time. Next step: restore saved_best (4635) and keep the draft's block_48/block_49 structure, but re-read D_8007AFF8 at each access (no cached local) to match the lui/lw pattern.\nsingle cached obj local with block_49 re-reading the global\nscore 11519, frame -0x20 vs target -0x18, $s0 pointer vs target reloading via lui/lw",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432879.1065333,
+  "score_before": 11519,
+  "score_after": 11519,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Best verified: rev 2d992b045ac6e6b95ee4, score 1860 (277 target / 274 candidate). Changing threshold local to s32 fixed target lh at D_212078+8 and removed sign-extension pair (2270\u21921860). Two isolated flags-mask rewrites (combined expression and separate &=) worsened to 2005/2050; restore saved_best. Remaining mismatches: target keeps p in $a1/$a3 while candidate reallocates $a2; tail at 0x80271148-0x802711B0 has target fresh lui/lw of D_8007AFF8, branch to 0x802712A0 via effect store, and shared clear path; candidate reuses s0 pointer and branches to 0x80271298/0x802712A0. Also tail 0x80271228: target preloads $a0=0xE before clearing flags, candidate emits addiu immediately before jal. Next step: restructure the two early-return blocks after threshold test so effect=0 clears and returns without sharing clearEffect label, then compare tail.\ns32 threshold plus separate tail-mask expression rewrites.\ns32 threshold improved 2270\u21921860; mask rewrites regressed 2005/2050. Best remaining diff is control-flow tail and register allocation.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796655446.0594356,
+  "score_before": 2270,
+  "score_after": 1860,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Saved best rev d020d2f81bc238d2babf = 1580 (94.2%). Remaining 69 rows are mostly one global regalloc shift: target loads D_8007AFF8's value into $a1 at prologue (mask 0xfffeffff already computed in $a0 first: `lui $a0,0xfffe; lui $v0,%hi(D); lw $a1,%lo(D)($v0); ori $a0,$a0,0xffff; sw $ra,0x14($sp)`), then uses $a1 for all early entity accesses incl. `move $a0,$a1` before func_80274A3C; our candidate uses $a3 (or $a2 without the volatile health store). Tried: mask-as-local computed before pointer load (no effect), volatile health store removal (2505, worse), linked-via-temp (compile error), late_zero health compare (no effect). Other target traits: `lui $v0,0x8008` x3 + `sh $v0,0x1c($v1)` (0x80080000-related constants \u2014 likely a `D_8007AFF8->flags48 &= ~0x...`-style mask or the kind==0x21 block storing via a combined 0x8008xxxx address), `lh $v0,0x5a($a1)` (health reload at 0x5a), `bne $a2,$v0,0x170`, `j func_80270E5C+0x444`. Next step: determine what makes GCC pick $a1 for the first pointer range (try making the first block use the pointer only via a helper/inline that takes it as an arg, or copy the pointer into a second local before use).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796877751.1691048,
+  "score_before": 2505,
+  "score_after": 1580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Best 1580. Distinct-pointer rewrite fixed early $a1 alloc (first diff row 28) but regressed elsewhere; keep saved_best temps/forms, only split pointer lifetimes.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796883163.0851765,
+  "score_before": 1580,
+  "score_after": 1580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Improved inherited 1510 -> 1360 (95.0%, target 277 insns / candidate 276). Two real fixes: (1) removed the m2c pointer local `p = D_8007AFF8;` and used direct `D_8007AFF8->field` accesses everywhere \u2014 this lets each global reload allocate to a different arg register instead of one $a3 pseudo (1510 -> 1465). (2) linked-effect block: target tests `(linked->effect & 2)==0` and branches to the SHARED clearEffect epilogue; candidate had stored unconditionally and returned inline. Correct form is `if (!(linked->effect & 2)) goto clearEffect; linked->effect &= 2; func_80274574(-1);` (1465 -> 1360). Removing the separate `current` pointer regressed to 1535. Swapping damage/resistance declarations, resist-first operand order, k1/k2 float temps, `(x&2)==0` spelling, and a pointer local in the else branch were all neutral or worse. Residual 16 rows: `beql` vs `beqz` in the linked block (candidate hoists lui into delay slot), FPU accumulator in $f0 vs $f1 for the damage multiply chain, `addiu $a1,-2/and` scheduling, and one `lw ...,$s0` vs `lui $v0` late reload. 386 prior trials/13 agents; best historical was 1510 before this session.\ncompile_variants: resist-first operand order (1380, worse); k1/k2 float temps (neutral); declaration swap (neutral, identical output); if((x&2)==0) spelling (neutral); else-branch pointer local (2035, much worse)\nno further improvement; move-on budget exhausted at 1360",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797494279.6114,
+  "score_before": 1510,
+  "score_after": 1360,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Not matched. The m2c draft (1108 bytes, 277 insns) is a large control-flow tangle with goto block_48/block_49, and f32 math on fields at 0x5A/0x6C tables. My compiled partial (prologue plus first block) scored 25281, worse than saved best 7370, and emits only 26 of 277 instructions. Next step: restore saved_best (get_candidate base=saved_best), then rewrite from the target's frame: the target saves ra at 0x14 and s0 at 0x10, so it has a larger frame than the draft. Model D_8007AFF8 as a pointer loaded once per block (the target reloads it via lui/lw at each use), and replace the goto block_49 with a shared tail that clears the 0x1C halfword.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795543815.9975224,
+  "score_before": 25281,
+  "score_after": 25281,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Auto-released at the lease cap before a structured release was possible. revision=d94b38f31009304aa455; tried=make health store volatile and comparison load ordinary; changed=3350 \u2192 2890. Independent direct (f32)D_212078[p->kind].threshold after clearing/storing flags scored 2920, and using current for the kind==0x21 writes scored 3315. Next step: apply the direct threshold change on top of d94b38f31009304aa455 to test complementary gains. The first mismatch is lbu reaction into $a0 instead of $a2; the target holds the table base in $a0. The nested reaction==0x13 early exit still needs its own jump with a halfword store in the delay slot.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796534330.642774,
+  "score_before": 3350,
+  "score_after": 2890,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
+  "function": "apply_actor_damage",
+  "text": "Baseline 2355e4dee62de7927eee reverified 470 default SN64. Rows 191-192 need lui v0 then lw a0,-0x5008(v0). Named current (also volatile named, block extern, explicit threshold goto) reuses s0, 555. Raw without &current, split 0x80080000 base[-0x1402] including &base, reused threshold high all 470 lui a0. Volatile raw forces ori 850. Reversing raw/named globally 7810. Next investigate earlier s0 lifetime and CSE across health/threshold blocks.",
+  "by": "codex-gpt-6.3-astra-high-165",
+  "created_at": 1797943481.2876198,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
+ },
+ {
   "function": "update_contact_camera",
   "text": "Released unmatched at low effort. The held draft does not build as is: it reads float constants as raw literal addresses (`*(f32 *)0x202F9C` through `0x202FD0`), uses a `goto block_23`, and has mismatched sqrtf/fabsf prototypes. Target: 281 instructions, 0x78 frame, saved $f20/$f21 and $s0-$s2. My one compile_and_diff used a placeholder source, not the draft, so it has no measured mismatch. Next step: get_assembly, map the literal float addresses to real rodata constants, then compile the full draft once. Restore saved_best (score 12389) before testing; the stub (score 27148) is worse.",
   "by": "claude-haiku-low-30",
@@ -162455,104 +162554,5 @@
   "score_before": 3105,
   "score_after": 2125,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:3c93e43fcd40725ba922eeee47db5ff7ccbd992858bfb5f79ba9961d9b010c5f"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Cannot get closer this session: the 277-instruction target needs its full control flow rebuilt from the tangled m2c draft, and my single stub compile (8/277 insns, score 27545) is worse than saved best 6920. Next step: get_candidate(base=\"saved_best\"), then rebuild control flow block by block from get_assembly, starting with the branch on field 0x44 & 0x10000 and the func_80274A3C call guarded by 0x40==0x26, 0x38==2, 0x44 & 0x10000000.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795873662.318344,
-  "score_before": 27545,
-  "score_after": 27545,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Best saved score 6920 (revision 1bfd207162a9a184dc95, m2c draft). Not re-compiled as the draft this session: my only compile was an empty stub by mistake (27560), which is not a real attempt. Target is 277 insns. Control flow in the draft is tangled (goto block_48/block_49, early returns inside a nested if). Next step: compile the saved draft unchanged to get a real mismatch, then rebuild the top-level if chain to follow the target's branch order (.L80270ECC, .L80270F04/.L80270F08, .L80271298) before touching field types. Ignore the goto structure.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795959460.6468177,
-  "score_before": 7370,
-  "score_after": 7370,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Inherited saved_best bde61af5f33dbf421b3c had historical score 4635 but was not reverified this session. I accidentally submitted the placeholder twice: first failed to compile because it contained no function; second emitted a 2-instruction stub and scored 27560, no improvement. Function body is substantial (277 target instructions), so the stub provides no useful semantic evidence.\nRechecked inherited candidate failed due to placeholder submission; stub scored 27560 (2/277 instructions).\nNo useful source correction; saved best remains historical 4635.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796197782.5789967,
-  "score_before": 6920,
-  "score_after": 6920,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Rewrote the m2c draft with a single `obj = D_8007AFF8` local and plain field offsets. Compiles, score 11519 (worse than saved best 4635). Target uses 0x20-free frame of -0x18 and reloads D_8007AFF8 via lui/lw per access; mine keeps the pointer in $s0 with a -0x20 frame. Unfinished: the 0x80080000 sentinel stores and the `var_v0` block_49 pointer juggling from the draft were dropped; the target's tail re-reads the global each time. Next step: restore saved_best (4635) and keep the draft's block_48/block_49 structure, but re-read D_8007AFF8 at each access (no cached local) to match the lui/lw pattern.\nsingle cached obj local with block_49 re-reading the global\nscore 11519, frame -0x20 vs target -0x18, $s0 pointer vs target reloading via lui/lw",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432879.1065333,
-  "score_before": 11519,
-  "score_after": 11519,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Best verified: rev 2d992b045ac6e6b95ee4, score 1860 (277 target / 274 candidate). Changing threshold local to s32 fixed target lh at D_212078+8 and removed sign-extension pair (2270\u21921860). Two isolated flags-mask rewrites (combined expression and separate &=) worsened to 2005/2050; restore saved_best. Remaining mismatches: target keeps p in $a1/$a3 while candidate reallocates $a2; tail at 0x80271148-0x802711B0 has target fresh lui/lw of D_8007AFF8, branch to 0x802712A0 via effect store, and shared clear path; candidate reuses s0 pointer and branches to 0x80271298/0x802712A0. Also tail 0x80271228: target preloads $a0=0xE before clearing flags, candidate emits addiu immediately before jal. Next step: restructure the two early-return blocks after threshold test so effect=0 clears and returns without sharing clearEffect label, then compare tail.\ns32 threshold plus separate tail-mask expression rewrites.\ns32 threshold improved 2270\u21921860; mask rewrites regressed 2005/2050. Best remaining diff is control-flow tail and register allocation.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796655446.0594356,
-  "score_before": 2270,
-  "score_after": 1860,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Saved best rev d020d2f81bc238d2babf = 1580 (94.2%). Remaining 69 rows are mostly one global regalloc shift: target loads D_8007AFF8's value into $a1 at prologue (mask 0xfffeffff already computed in $a0 first: `lui $a0,0xfffe; lui $v0,%hi(D); lw $a1,%lo(D)($v0); ori $a0,$a0,0xffff; sw $ra,0x14($sp)`), then uses $a1 for all early entity accesses incl. `move $a0,$a1` before func_80274A3C; our candidate uses $a3 (or $a2 without the volatile health store). Tried: mask-as-local computed before pointer load (no effect), volatile health store removal (2505, worse), linked-via-temp (compile error), late_zero health compare (no effect). Other target traits: `lui $v0,0x8008` x3 + `sh $v0,0x1c($v1)` (0x80080000-related constants \u2014 likely a `D_8007AFF8->flags48 &= ~0x...`-style mask or the kind==0x21 block storing via a combined 0x8008xxxx address), `lh $v0,0x5a($a1)` (health reload at 0x5a), `bne $a2,$v0,0x170`, `j func_80270E5C+0x444`. Next step: determine what makes GCC pick $a1 for the first pointer range (try making the first block use the pointer only via a helper/inline that takes it as an arg, or copy the pointer into a second local before use).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796877751.1691048,
-  "score_before": 2505,
-  "score_after": 1580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Best 1580. Distinct-pointer rewrite fixed early $a1 alloc (first diff row 28) but regressed elsewhere; keep saved_best temps/forms, only split pointer lifetimes.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796883163.0851765,
-  "score_before": 1580,
-  "score_after": 1580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Improved inherited 1510 -> 1360 (95.0%, target 277 insns / candidate 276). Two real fixes: (1) removed the m2c pointer local `p = D_8007AFF8;` and used direct `D_8007AFF8->field` accesses everywhere \u2014 this lets each global reload allocate to a different arg register instead of one $a3 pseudo (1510 -> 1465). (2) linked-effect block: target tests `(linked->effect & 2)==0` and branches to the SHARED clearEffect epilogue; candidate had stored unconditionally and returned inline. Correct form is `if (!(linked->effect & 2)) goto clearEffect; linked->effect &= 2; func_80274574(-1);` (1465 -> 1360). Removing the separate `current` pointer regressed to 1535. Swapping damage/resistance declarations, resist-first operand order, k1/k2 float temps, `(x&2)==0` spelling, and a pointer local in the else branch were all neutral or worse. Residual 16 rows: `beql` vs `beqz` in the linked block (candidate hoists lui into delay slot), FPU accumulator in $f0 vs $f1 for the damage multiply chain, `addiu $a1,-2/and` scheduling, and one `lw ...,$s0` vs `lui $v0` late reload. 386 prior trials/13 agents; best historical was 1510 before this session.\ncompile_variants: resist-first operand order (1380, worse); k1/k2 float temps (neutral); declaration swap (neutral, identical output); if((x&2)==0) spelling (neutral); else-branch pointer local (2035, much worse)\nno further improvement; move-on budget exhausted at 1360",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797494279.6114,
-  "score_before": 1510,
-  "score_after": 1360,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Not matched. The m2c draft (1108 bytes, 277 insns) is a large control-flow tangle with goto block_48/block_49, and f32 math on fields at 0x5A/0x6C tables. My compiled partial (prologue plus first block) scored 25281, worse than saved best 7370, and emits only 26 of 277 instructions. Next step: restore saved_best (get_candidate base=saved_best), then rewrite from the target's frame: the target saves ra at 0x14 and s0 at 0x10, so it has a larger frame than the draft. Model D_8007AFF8 as a pointer loaded once per block (the target reloads it via lui/lw at each use), and replace the goto block_49 with a shared tail that clears the 0x1C halfword.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795543815.9975224,
-  "score_before": 25281,
-  "score_after": 25281,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Auto-released at the lease cap before a structured release was possible. revision=d94b38f31009304aa455; tried=make health store volatile and comparison load ordinary; changed=3350 \u2192 2890. Independent direct (f32)D_212078[p->kind].threshold after clearing/storing flags scored 2920, and using current for the kind==0x21 writes scored 3315. Next step: apply the direct threshold change on top of d94b38f31009304aa455 to test complementary gains. The first mismatch is lbu reaction into $a0 instead of $a2; the target holds the table base in $a0. The nested reaction==0x13 early exit still needs its own jump with a halfword store in the delay slot.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796534330.642774,
-  "score_before": 3350,
-  "score_after": 2890,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
- },
- {
-  "function": "apply_actor_damage",
-  "text": "Baseline 2355e4dee62de7927eee reverified 470 default SN64. Rows 191-192 need lui v0 then lw a0,-0x5008(v0). Named current (also volatile named, block extern, explicit threshold goto) reuses s0, 555. Raw without &current, split 0x80080000 base[-0x1402] including &base, reused threshold high all 470 lui a0. Volatile raw forces ori 850. Reversing raw/named globally 7810. Next investigate earlier s0 lifetime and CSE across health/threshold blocks.",
-  "by": "codex-gpt-6.3-astra-high-165",
-  "created_at": 1797943481.2876198,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:7fc2340f4735b39acdffd0fcb419d247fb0856eed9dd2b41d1c0d7253e5561f2"
  }
 ]
