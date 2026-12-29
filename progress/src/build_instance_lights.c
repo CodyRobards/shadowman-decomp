@@ -16,9 +16,19 @@ extern PointLight *gEntityPool;
 extern u32 gEntityPoolCount;
 void *allocBuffer(s32);
 
+/**
+ * Rebuilds the frame's dynamic light list for one instance.
+ *
+ * Resets gLightCount and allocates the Lights buffer, copying the global
+ * ambient color into it. When instance flag 8 is set it appends the global
+ * directional light; when flag 4 is set it transforms the model's center to
+ * world space and appends every point light in gEntityPool whose range covers
+ * that position, fading color by distance and pointing the light direction at
+ * the instance, until six lights are in use.
+ */
 void build_instance_lights(Instance *obj)
 {
-    Vec d, pos;
+    Vec delta, pos;
     Lights *buf;
     Light *light;
     PointLight *pt;
@@ -42,33 +52,33 @@ void build_instance_lights(Instance *obj)
         gLightCount++;
     }
     if (obj->flags & 4) {
-        SVec *c = &obj->model->center;
-        Mtx43 *m = &obj->m;
+        SVec *center = &obj->model->center;
+        Mtx43 *mtx = &obj->m;
         f32 vx, vy, vz;
 {f32 x,z;
-vx = c->x; vy = c->y; vz = c->z;
-x = vx * m->m[0][0] + vy * m->m[0][1] + vz * m->m[0][2] + m->t.x;
-pos.y = vx * m->m[1][0] + vy * m->m[1][1] + vz * m->m[1][2] + m->t.y;
-z = vx * m->m[2][0] + vy * m->m[2][1] + vz * m->m[2][2] + m->t.z;
+vx = center->x; vy = center->y; vz = center->z;
+x = vx * mtx->m[0][0] + vy * mtx->m[0][1] + vz * mtx->m[0][2] + mtx->t.x;
+pos.y = vx * mtx->m[1][0] + vy * mtx->m[1][1] + vz * mtx->m[1][2] + mtx->t.y;
+z = vx * mtx->m[2][0] + vy * mtx->m[2][1] + vz * mtx->m[2][2] + mtx->t.z;
 pos.x = x; pos.z = z;}
         pt = gEntityPool;
         for (i = 0; i < gEntityPoolCount; i++, pt++) {
-            f32 dist, k;
+            f32 dist, fade;
             if (pt->id == -1) continue;
-            d.x = pos.x - pt->pos.x;
-            d.y = pos.y - pt->pos.y;
-            d.z = pos.z - pt->pos.z;
-            dist = d.x * d.x + d.y * d.y + d.z * d.z;
+            delta.x = pos.x - pt->pos.x;
+            delta.y = pos.y - pt->pos.y;
+            delta.z = pos.z - pt->pos.z;
+            dist = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
             if (dist < pt->range) {
-                k = 1.0f - dist / pt->range;
-                light->r = light->r2 = (u32)(pt->r * k);
-                light->g = light->g2 = (u32)(pt->g * k);
-                light->b = light->b2 = (u32)(pt->b * k);
+                fade = 1.0f - dist / pt->range;
+                light->r = light->r2 = (u32)(pt->r * fade);
+                light->g = light->g2 = (u32)(pt->g * fade);
+                light->b = light->b2 = (u32)(pt->b * fade);
                 if (dist != 0.0f) dist = 16129.0f / dist;
                 else dist = 127.0f;
-                light->x = d.x * dist;
-                light->y = d.y * dist;
-                light->z = d.z * dist;
+                light->x = delta.x * dist;
+                light->y = delta.y * dist;
+                light->z = delta.z * dist;
                 light++;
                 gLightCount++;
                 if (gLightCount >= 6) break;
