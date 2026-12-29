@@ -82,7 +82,7 @@ extern PuzzleEffect *D_800698A0;
 
 extern s32 func_80237428(void);
 extern void func_80237470(void *);
-extern void func_80256178(void *);
+extern void update_puzzle_mechanism(void *);
 extern void func_8023B094(void *);
 extern s32 playSound(s16, s32, s32);
 extern s8 *func_80109918(s32, s32, u16);
@@ -218,7 +218,7 @@ s32 __repair_phase_i;
             func_80109A1C(state->sound1);
             func_80109A1C(state->sound2);
             *state->platform->platformState = 1;
-            func_80256178(state);
+            update_puzzle_mechanism(state);
             func_8023B094(state->platform);
         } else {
             state->mode = 3;
@@ -248,7 +248,7 @@ s32 __repair_phase_i;
         if (PUZZLE_FLOAT(0x203724) <= state->angle) {
             state->angle -= PUZZLE_FLOAT(0x203724);
         }
-        func_80256178(state);
+        update_puzzle_mechanism(state);
         if (((PuzzlePart *)state->parts[0]->state)->ready &&
             ((PuzzlePart *)state->parts[1]->state)->ready &&
             ((PuzzlePart *)state->parts[2]->state)->ready) {
@@ -297,7 +297,7 @@ s32 __repair_phase_i;
                 }
             } while (--ticks != 0);
         }
-        func_80256178(state);
+        update_puzzle_mechanism(state);
         break;
     case 2:
     case 5:

@@ -22,7 +22,7 @@ void spawnEffect(Vec178 *, Vec178 *, f32, f32, f32, s32, f32, s32, s32, s32, s32
 extern const Vec178 D_2035C8;
 extern f32 gFrameDelta;
 
-void func_80256178(Obj178 *obj) {
+void update_puzzle_mechanism(Obj178 *obj) {
     Part178 *part;
     f32 ang;
     f32 c;
