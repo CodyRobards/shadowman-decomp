@@ -20,7 +20,7 @@ void func_8026413C(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80108AAC(s32, s32, s32);
 void func_802A376C(s32);
-void func_8026E26C(s32);
+void set_flag(s32);
 
 s32 collect_entry(s32 key) {
     s32 level = 0;
@@ -64,9 +64,9 @@ s32 collect_entry(s32 key) {
             func_80108AAC(0x71, 0x3F, 0x7FFF);
         }
         func_802A376C(result);
-        func_8026E26C(9);
+        set_flag(9);
         if (level >= 2) {
-            func_8026E26C(0x16);
+            set_flag(0x16);
         }
     }
     return result;

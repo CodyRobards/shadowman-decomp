@@ -86,7 +86,7 @@ void start_motion(Instance *, Anim *, s32, s32, s32, s32);
 void func_8023EC64(Model *, Anim *);
 u8 func_8025FEA0(s32);
 void update_water_effects(void);
-void func_8026E26C(s32);
+void set_flag(s32);
 void func_802BDFA8(f32, f32, f32);
 void func_802BE0A8(f32, f32, f32);
 void func_802BF468(s32);
@@ -132,10 +132,10 @@ void func_802BFE08(void)
         if (D_80045640[D_8004563C].index != -1) index = D_80045640[D_8004563C].index;
         else index = D_80044EA0[D_8007DB79];
         gMotionAccum.flags = D_8004566C[D_8007DB79];
-        if (gMotionAccum.flags & 1) func_8026E26C(0x40);
-        if (gMotionAccum.flags & 2) func_8026E26C(0x41);
-        if (gMotionAccum.flags & 4) func_8026E26C(0x42);
-        if (gMotionAccum.flags & 8) func_8026E26C(0x43);
+        if (gMotionAccum.flags & 1) set_flag(0x40);
+        if (gMotionAccum.flags & 2) set_flag(0x41);
+        if (gMotionAccum.flags & 4) set_flag(0x42);
+        if (gMotionAccum.flags & 8) set_flag(0x43);
     }
     D_80045438 = gCamera.m34;
     gCamera.m68 = 0;

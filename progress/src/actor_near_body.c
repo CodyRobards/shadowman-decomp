@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern void *gBody;
 extern void *gActor;
 
-s32 func_8028D200(f32 arg0) {
+s32 actor_near_body(f32 arg0) {
     f32 temp_fv0;
     f32 temp_fv0f;
     f32 temp_fv1;

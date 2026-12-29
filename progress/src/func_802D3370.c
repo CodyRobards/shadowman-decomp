@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK set_flag(M2C_UNK);                     /* extern */
 
 void func_802D3370(void) {
-    func_8026E26C(0x1A);
+    set_flag(0x1A);
 }
 

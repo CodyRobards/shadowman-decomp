@@ -17,7 +17,7 @@ s32 func_8025A390(s32);
 void retire_actor(Actor *);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3f *);
-void func_8026E26C(s32);
+void set_flag(s32);
 void func_8026E82C(Vec3f *, s32);
 void func_8026E9C4(Obj *, s32);
 extern u32 D_8002D4B4;
@@ -154,7 +154,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                             if (flag_is_set(0xA1) != 0) {
                                 break;
                             }
-                            func_8026E26C(0xA1);
+                            set_flag(0xA1);
                         }
                         SOUND(ADEF->m16);
                         door->state = 10;

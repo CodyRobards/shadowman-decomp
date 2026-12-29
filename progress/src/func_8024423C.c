@@ -71,7 +71,7 @@ s32 func_80245684(EventState *);
 void vec3_normalize(EventVec *);
 s32 get_state_value(s32);
 void func_80268E6C(s32, s32);
-void func_8026E26C(s32);
+void set_flag(s32);
 s32 flag_is_set(s32);
 void func_8026E4CC(EventActor *, s32);
 void func_80293208(EventState *);
@@ -160,7 +160,7 @@ s32 func_8024423C(EventState *event)
 
                     D_8006A9C4 -= gFrameTicks + 1;
                     if (flag_is_set(8) == 0) {
-                        func_8026E26C(8);
+                        set_flag(8);
                     }
                     func_8026E4CC(actor, 0);
                     flags[0] &= ~0x20;

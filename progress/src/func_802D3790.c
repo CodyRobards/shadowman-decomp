@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80107D8C(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
 s32 func_802D3790(void) {
     if (flag_is_set(0xA8) == 0) {
-        func_8026E26C(0xA8);
+        set_flag(0xA8);
         func_80107D8C(0xA, 0x1F, 1, 0x7F);
     }
     return 0;

@@ -17,7 +17,7 @@ typedef struct
 } Ent12;
 s16 func_80228FE0();
 s32 func_8025FEA0();
-void func_8026E26C(s32);
+void set_flag(s32);
 s32 flag_is_set();
 s32 func_802D2E34();
 extern Ent12 D_218F8C[];
@@ -78,28 +78,28 @@ s32 __repair_phase_a;
     D_80045BBC = 1;
     if (flag_is_set(0xE) != 0)
     {
-      func_8026E26C(0xC);
-      func_8026E26C(0xD);
+      set_flag(0xC);
+      set_flag(0xD);
     }
     else
       if (flag_is_set(0xD) != 0)
     {
-      func_8026E26C(0xC);
+      set_flag(0xC);
     }
     __repair_phase_a = func_8025FEA0(0x10);
     __repair_result_a = func_8025FEA0(0x11);
     sum = ((__repair_phase_a & 0xFF) + (__repair_result_a & 0xFF)) + (func_8025FEA0(0x1C) & 0xFF);
     if (sum > 0)
     {
-      func_8026E26C(0x13);
+      set_flag(0x13);
     }
     if (sum >= 2)
     {
-      func_8026E26C(0x14);
+      set_flag(0x14);
     }
     if (sum >= 3)
     {
-      func_8026E26C(0x15);
+      set_flag(0x15);
     }
     a = idx;
     while (D_218F8C[a].list != 0)
@@ -109,7 +109,7 @@ s32 __repair_phase_a;
       {
         if (e->code != 0)
         {
-          func_8026E26C(e->code);
+          set_flag(e->code);
         }
         {
           u8 first = e->b8;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 extern f32 gTransitionRadiusSq;
 
@@ -20,7 +20,7 @@ s32 func_802D39F8(void) {
 
     if (flag_is_set(0x8B) == 0) {
         if (gTransitionRadiusSq == *(f32 *)0x21A090) {
-            func_8026E26C(0x8B);
+            set_flag(0x8B);
             return 1;
         }
     }

@@ -28,8 +28,8 @@ extern u16 gFurthestIdx;
 extern u8 gNodeGroup;
 extern u16 gNearestIdx;
 extern s32 randomNext(void);
-extern void func_8028CD34(void);
-extern s32 func_8028D200(f32);
+extern void pick_camera_node_targets(void);
+extern s32 actor_near_body(f32);
 extern s32 play_actor_anim(s32, s32);
 
 /**
@@ -96,7 +96,7 @@ void run_actor_move_step(void) {
         if (gActor->nodeCol != gNearestIdx) {
             break;
         }
-        if ((u8) func_8028D200(*(f32 *) 0x2153D8) == 1) {
+        if ((u8) actor_near_body(*(f32 *) 0x2153D8) == 1) {
             gActor->command = -1; break;
         }
         break;
@@ -108,7 +108,7 @@ void run_actor_move_step(void) {
     case 1:
     case 2:
     case 3:
-        func_8028CD34();
+        pick_camera_node_targets();
         break;
     case 4:
         if (gActor->fleeing != 0.0f) {
@@ -123,7 +123,7 @@ void run_actor_move_step(void) {
                 gActor->target = 0;
             }
         }
-        func_8028CD34();
+        pick_camera_node_targets();
         {
             State *state = gActor;
             s16 *tbl = *(s16 *volatile *)&state->nodeGrid;
@@ -140,7 +140,7 @@ void run_actor_move_step(void) {
             u8 group = gNodeGroup;
             if (gActor->target == group &&
                 gActor->nodeRow == gNodeGroup &&
-                (u8)func_8028D200(*(f32 *)0x2153DC) == 1) {
+                (u8)actor_near_body(*(f32 *)0x2153DC) == 1) {
                 gActor->command = -1;
             } else {
                 play_actor_anim(5, 100);

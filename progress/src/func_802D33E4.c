@@ -2,7 +2,7 @@ typedef struct { u8 b[0x2F]; } Str47;
 typedef struct { u8 pad[0x10]; s32 m10; } Row20;
 typedef struct { s32 f0; s32 f4; u8 b8; u8 b9; u8 pad[2]; } Ent12;
 s16 func_80228FE0(u8 *, s8 *);
-void func_8026E26C(s32);
+void set_flag(s32);
 s32 func_802D2E34(s32);
 extern Ent12 D_218D74[];
 extern s8 D_219FE0[];
@@ -50,7 +50,7 @@ s32 func_802D33E4(void)
             }
             D_80045C38 = idx;
             if (D_218D74[idx].f4 != 0) {
-                func_8026E26C(D_218D74[idx].f4);
+                set_flag(D_218D74[idx].f4);
             }
             {
                 u8 c0 = D_218D74[idx].b8;

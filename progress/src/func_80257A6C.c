@@ -17,7 +17,7 @@ M2C_UNK func_802398C8(M2C_UNK *, M2C_UNK *, void *); /* extern */
 M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK func_80239A94(f32);                         /* extern */
 M2C_UNK build_matrix(void *, M2C_UNK *, void *);   /* extern */
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 extern M2C_UNK gYawMatrix;
 extern M2C_UNK D_8002D3C0;
@@ -64,13 +64,13 @@ void func_80257A6C(void *arg0) {
         return;
 case1_zero:
         playSound(0x1C2, temp_s0 + 0x24, 0);
-        func_8026E26C(0x5F);
+        set_flag(0x5F);
         M2C_FIELD(temp_s1, f32 *, 8) = 0.0f;
         M2C_FIELD(temp_s1, s32 *, 0) = 2;
         return;
 case1_six:
         playSound(0x1C1, temp_s0 + 0x24, 0);
-        func_8026E26C(0x60);
+        set_flag(0x60);
         M2C_FIELD(temp_s1, f32 *, 8) = 0.0f;
         M2C_FIELD(temp_s1, s32 *, 0) = 2;
         return;

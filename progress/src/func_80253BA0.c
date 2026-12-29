@@ -1,7 +1,7 @@
 s32 playSound(s32, void *, s32);
 s32 func_80109A78(s32);
 s32 flag_is_set(s32);
-void func_8026E26C(s32);
+void set_flag(s32);
 extern f32 gFrameDelta;
 
 void func_80253BA0(void *arg0) {
@@ -32,7 +32,7 @@ void func_80253BA0(void *arg0) {
         *(s32 *)(data + 0) = 0;
         *(f32 *)(data + 4) = *(f32 *)(entity + 0x1C);
         *(s32 *)(data + 0xC) = playSound(-1, entity + 0x24, 1);
-        func_8026E26C(0x65);
+        set_flag(0x65);
         *(s32 *)(data + 8) = 3;
         return;
     case 3:

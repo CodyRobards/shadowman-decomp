@@ -6,7 +6,7 @@ typedef struct { u8 pad0[8]; Obj *obj; } Actor;
 s32 playSound(s32, V3 *, s32);
 s16 func_80231A5C(Obj *);
 void transformVector(f32, f32, f32, V3 *, void *);
-void func_8026E26C(s32);
+void set_flag(s32);
 s32 flag_is_set(s32);
 void func_8026E4CC(Obj *, s32);
 extern s32 gLevelId;
@@ -61,7 +61,7 @@ void func_8024E8D0(Actor *arg0) {
             if (++data->count >= 16) {
                 data->state = 2;
                 if (gLevelId == 4) {
-                    func_8026E26C(0x44);
+                    set_flag(0x44);
                 }
             }
         }

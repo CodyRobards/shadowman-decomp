@@ -14,7 +14,7 @@ extern State_8028C79C *gActor;
 void func_8023B094(void *);
 s32 play_actor_anim(s32, s32);
 s32 set_state_if_anim_done(s32);
-s32 func_8028D200(f32);
+s32 actor_near_body(f32);
 void func_8028D100(void);
 void func_8028CF48(void);
 
@@ -55,7 +55,7 @@ void func_8028C79C(void) {
         play_actor_anim(5, 100);
         /* fallthrough */
     case 4:
-        if ((u8)func_8028D200(*(f32 *)0x2153B8) == 1) {
+        if ((u8)actor_near_body(*(f32 *)0x2153B8) == 1) {
             gActor->unk9E = -1;
         } else {
             func_8028D100();

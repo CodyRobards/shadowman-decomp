@@ -5,11 +5,11 @@ typedef struct { u8 pad0[0xC]; u16 *list; u8 pad10[0x86]; u16 unk96; u8 pad98[8]
 extern CDObj gCamera;
 extern CDNode *gNodes;
 extern CDPath *gActor;
-extern s16 D_8007B240;
+extern s16 gFurthestIdx;
 extern u8 gNodeGroup;
-extern s16 D_8007B244;
+extern s16 gNearestIdx;
 
-void func_8028CD34(void)
+void pick_camera_node_targets(void)
 {
   u8 i;
   u16 *p;
@@ -42,7 +42,7 @@ void func_8028CD34(void)
     d = tx + tz;
     if (best < d) {
       best = d;
-      D_8007B240 = i;
+      gFurthestIdx = i;
     }
   }
 
@@ -56,7 +56,7 @@ void func_8028CD34(void)
     d = tx + tz;
     if (d < best) {
       best = d;
-      D_8007B244 = i;
+      gNearestIdx = i;
     }
   }
 }

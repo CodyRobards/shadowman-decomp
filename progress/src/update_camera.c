@@ -44,7 +44,7 @@ static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
     out->z = in->y * m[2][1] + in->z * m[2][2];
 }
 
-void func_802CCD90(void) {
+void update_camera(void) {
     Player *pl;
     V3 v;
     V3 w;

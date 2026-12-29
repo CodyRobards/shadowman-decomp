@@ -32,7 +32,7 @@ typedef struct {
 
 s32 playSound(s32, void *, s32);
 s32 play_sound_at(void *, s32, s32);
-s32 func_8026E26C(s32);
+s32 set_flag(s32);
 s32 flag_is_set(s32);
 extern s32 D_80052768;
 extern s32 D_80052770[];
@@ -78,7 +78,7 @@ void func_8024D8FC(Arg_D8FC *arg0) {
             st->state = 2;
             st->timer = 0;
             obj->m7A = 0;
-            func_8026E26C(0x8F);
+            set_flag(0x8F);
         sound:
             if (arg0->m14 == 0x168) {
                 if (D_80052768 >= 0x1F) {

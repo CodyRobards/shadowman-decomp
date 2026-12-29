@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } Vec3f;
 extern s32 gLevelId;
-extern void func_8026E26C(s32);
+extern void set_flag(s32);
 extern void func_8026E4E8(Vec3f *v, s32 a);
 extern s32 func_80245684(void *a);
 extern void func_80245614(void *a);
@@ -19,7 +19,7 @@ s32 func_802439A0(char *self) {
         break;
     case 1:
         if (gLevelId == 0 && *(u8 *)(src + 0x40) == 0x24) {
-            func_8026E26C(0x8C);
+            set_flag(0x8C);
         } else {
             tmp = **(Vec3f **)(obj + 0x6C);
             func_8026E4E8(&tmp, 0x7F);

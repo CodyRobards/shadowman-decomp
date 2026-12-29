@@ -34,7 +34,7 @@ extern void func_8024C030(void *);
 extern void func_8025F15C(s16);
 extern void func_80263020(void *, void *, void *);
 extern void func_80268E6C(s32, s32);
-extern void func_8026E26C(s32);
+extern void set_flag(s32);
 extern void func_8026E4CC(void *, unsigned short);
 extern void trace_line_mode1(void *, void *, f32);
 extern void func_802BF468(s32);
@@ -156,7 +156,7 @@ void update_transition(Transition *transition)
     switch ((s16) (transition->type - 0xC))
     {
       case 7:
-        func_8026E26C(0x43);
+        set_flag(0x43);
         func_802BF468(0);
         goto defaultAction;
 
@@ -187,15 +187,15 @@ void update_transition(Transition *transition)
         func_80109DB4(4);
         if (gLevelId == 0x12)
       {
-        func_8026E26C(0x82);
+        set_flag(0x82);
       }
         if (gLevelId == 0x11)
       {
-        func_8026E26C(0x81);
+        set_flag(0x81);
       }
         if (gLevelId == 0x13)
       {
-        func_8026E26C(0x80);
+        set_flag(0x80);
       }
         break;
 

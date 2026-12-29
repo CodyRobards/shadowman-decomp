@@ -2,7 +2,7 @@ s32 func_80107D8C(s32, s32, s32, s32);
 s32 playSound(s32, s32 *, s32);
 s32 play_sound_at(void *, s32, s32);
 s32 func_80266BA4(s32, s32, s32 *);
-s32 func_8026E26C(s32);
+s32 set_flag(s32);
 s32 flag_is_set(s32);
 extern s32 D_24BC14;
 extern s32 D_8002DC5C;
@@ -20,7 +20,7 @@ void func_8024BC48(void *arg0) {
     void *temp_v0;
     temp_s0 = (*(void **)((char *)(arg0) + 8));
     if (((((__repair_record_temp_s0*)temp_s0)->field_7A) == 1) || (flag_is_set(0xA4) != 0)) {
-        func_8026E26C(0xA4);
+        set_flag(0xA4);
         __base_D_8002DC5C = &D_8002DC5C;
         if ((*__base_D_8002DC5C) == 0) {
             func_80107D8C(0x1E, 0x1D, 1, 0x7F);

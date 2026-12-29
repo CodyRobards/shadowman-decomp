@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x24]; V_5CAA4 pos; f32 unk30; } P_5CAA4;
 typedef struct { u8 pad0[7]; u8 id; u8 pad8[0x2C]; } T_5CAA4;
 void func_802D0850(void *);
 s32 flag_is_set(s32);
-void func_8026E26C(s32);
+void set_flag(s32);
 u8 func_8025FEA0(s32);
 void func_8025BF90(s32);
 void func_8025C8FC(void);
@@ -48,11 +48,11 @@ void func_8025CAA4(void) {
     case 17:
     case 18:
     case 19:
-        func_8026E26C(0x11);
+        set_flag(0x11);
         break;
     case 4:
     case 5:
-        func_8026E26C(0x10);
+        set_flag(0x10);
         break;
     case 6:
     case 7:
@@ -61,7 +61,7 @@ void func_8025CAA4(void) {
     case 11:
     case 13:
     case 15:
-        func_8026E26C(0x12);
+        set_flag(0x12);
         break;
     case 0:
         if (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3) {

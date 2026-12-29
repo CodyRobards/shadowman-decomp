@@ -1,4 +1,4 @@
-void func_8026E26C(s32);
+void set_flag(s32);
 s32 flag_is_set(s32);
 extern s32 gFrameTicks;
 void func_80258000(void *arg0) {
@@ -27,7 +27,7 @@ void func_80258000(void *arg0) {
         return;
     case 1:
         if (*(s16 *)(temp_s1 + 0x7A) == temp_v1) {
-            func_8026E26C(0x62);
+            set_flag(0x62);
             *(s32 *)(temp_s0 + 0) = 2;
             {
                 f32 z = 0.0f;

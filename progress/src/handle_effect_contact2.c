@@ -21,7 +21,7 @@ extern M2C_UNK D_80036DE4;
 extern S_D_8006A510 gSweepState;
 extern M2C_UNK gEffectContactPos;
 
-void func_802B0B20(void *arg0, s32 arg1, void *arg2) {
+void handle_effect_contact2(void *arg0, s32 arg1, void *arg2) {
     f32 sp18[3];
     f32 sp28[3];
     f32 temp_fs0;

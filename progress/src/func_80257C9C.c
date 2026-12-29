@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
-M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
+M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 extern f32 gFrameDelta;
 
@@ -40,7 +40,7 @@ void func_80257C9C(void *arg0) {
         return;
     case 1:
         if (M2C_FIELD(temp_s1, s16 *, 0x7A) == temp_v1) {
-            func_8026E26C(0x61);
+            set_flag(0x61);
             M2C_FIELD(temp_s0, f32 *, 8) = 0.0f;
             M2C_FIELD(temp_s0, s32 *, 0) = 2;
             playSound(0x1C1, temp_s1 + 0x24, 0);

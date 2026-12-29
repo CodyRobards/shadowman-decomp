@@ -88,7 +88,7 @@ extern s32 playSound(s16, s32, s32);
 extern s8 *play_sound_at(s32, s32, u16);
 extern void stop_sound(s8 *);
 extern s32 flag_is_set(s32);
-extern void func_8026E26C(s32);
+extern void set_flag(s32);
 
 #define PUZZLE_FLOAT(addr) (*(const f32 *)(addr))
 
@@ -257,7 +257,7 @@ s32 __repair_phase_i;
             playSound(0x1A5, (s32)&state->arm1->pos, 0);
             stop_sound(state->sound1);
             stop_sound(state->sound2);
-            func_8026E26C(flags.flag[state->index]);
+            set_flag(flags.flag[state->index]);
         }
         break;
     case 4:

@@ -7,7 +7,7 @@ extern L_58CB0 **gObjectListHeads;
 extern s32 D_80052770[];
 void playSound(s32, void *, s32);
 void build_matrix(void *, void *, void *);
-s32 func_8026E26C(s32);
+s32 set_flag(s32);
 s32 flag_is_set(s32);
 
 void func_80258CB0(A_58CB0 *arg0) {
@@ -57,7 +57,7 @@ void func_80258CB0(A_58CB0 *arg0) {
                     st->target->obj8->unk7A = 1;
                     st->state = 3;
                     st->vel = -(st->vel * k3);
-                    func_8026E26C(0x9A);
+                    set_flag(0x9A);
                 }
             }
         }

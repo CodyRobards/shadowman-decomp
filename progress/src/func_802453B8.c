@@ -1,5 +1,5 @@
 extern s32 func_80245684();
-extern void func_8026E26C(s32);
+extern void set_flag(s32);
 extern void func_802422FC(void);
 extern void func_80266E0C(s32, void *);
 extern char D_25B474[];
@@ -11,11 +11,11 @@ s32 func_802453B8(s32 *arg0) {
         D_8006A9D4 = 0;
         switch (gLevelId) {
         case 0xC:
-            func_8026E26C(0x63);
+            set_flag(0x63);
             func_802422FC();
             break;
         case 0xE:
-            func_8026E26C(0x64);
+            set_flag(0x64);
             func_802422FC();
             break;
         }

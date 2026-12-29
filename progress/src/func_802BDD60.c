@@ -1,5 +1,5 @@
 s32 playSound();
-s32 func_8026E26C();
+s32 set_flag();
 s32 flag_is_set();
 s32 func_8029FD28();
 extern u32 D_80030BCC;
@@ -54,7 +54,7 @@ void func_802BDD60(void)
   var_s0 = ((u8 *) gTransitionRadiusSq) + 4;
   __repair_rows:
   {
- do { if ((*((s32 *) (((char *) var_s0) + 0xC))) == var_s1) { var_fv1f = (*((f32 *) (((char *) var_v0) + 0x28))) - (*((f32 *) (((char *) var_s0) + 4))); temp_ft0 = (*((f32 *) (((char *) var_v0) + 0x24))) - (*((f32 *) (((char *) var_s0) + 0))); temp_fv1 = (*((f32 *) (((char *) var_v0) + 0x2C))) - (*((f32 *) (((char *) var_s0) + 8))); if (var_s1 == 0xB) { var_fv1f *= 2.0f; } if (var_s1 == 2) { var_fv1f *= *((f32 *) 0x218164); } if ((((temp_ft0 * temp_ft0) + (var_fv1f * var_fv1f)) + (temp_fv1 * temp_fv1)) < (*((f32 *) (((char *) var_s0) + 0x14)))) { if (flag_is_set(*((s32 *) (((char *) var_s0) + 0x10))) == 0) { func_8026E26C(*((s32 *) (((char *) var_s0) + 0x10))); func_8029FD28(); playSound(0xF1, ((s8 *) var_v0) + 0x24, 0); *((u8 *) (((char *) var_s4) + 1)) = (u8) (*((u8 *) (((char *) var_s0) + 0x1F))); } D_80030BCC = var_s2; } } do { var_s2 += 1; var_s0 += 0x20; } while (0); } while (0);
+ do { if ((*((s32 *) (((char *) var_s0) + 0xC))) == var_s1) { var_fv1f = (*((f32 *) (((char *) var_v0) + 0x28))) - (*((f32 *) (((char *) var_s0) + 4))); temp_ft0 = (*((f32 *) (((char *) var_v0) + 0x24))) - (*((f32 *) (((char *) var_s0) + 0))); temp_fv1 = (*((f32 *) (((char *) var_v0) + 0x2C))) - (*((f32 *) (((char *) var_s0) + 8))); if (var_s1 == 0xB) { var_fv1f *= 2.0f; } if (var_s1 == 2) { var_fv1f *= *((f32 *) 0x218164); } if ((((temp_ft0 * temp_ft0) + (var_fv1f * var_fv1f)) + (temp_fv1 * temp_fv1)) < (*((f32 *) (((char *) var_s0) + 0x14)))) { if (flag_is_set(*((s32 *) (((char *) var_s0) + 0x10))) == 0) { set_flag(*((s32 *) (((char *) var_s0) + 0x10))); func_8029FD28(); playSound(0xF1, ((s8 *) var_v0) + 0x24, 0); *((u8 *) (((char *) var_s4) + 1)) = (u8) (*((u8 *) (((char *) var_s0) + 0x1F))); } D_80030BCC = var_s2; } } do { var_s2 += 1; var_s0 += 0x20; } while (0); } while (0);
   }
 
   if (var_s2 < 0xFU)

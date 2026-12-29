@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_8025FEA0();
-void func_8026E26C(s32);
+void set_flag(s32);
 s32 flag_is_set(s32);
 void func_802D2B40(s32);
 extern u8 D_21A094[];
@@ -54,14 +54,14 @@ void func_802D3A80(void) {
             } else {
                 func_802D2B40(7);
             }
-            func_8026E26C(0xF);
+            set_flag(0xF);
             D_80045BBC = 1;
             return;
         }
         if ((D_8007DC05 != 0) || (gAreaId != -1)) {
             { u8 *bp = D_21A094; temp_a0 = bp + gLevelId * 8; }
             if ((M2C_FIELD(temp_a0, s32 *, 0) != -1) && (flag_is_set(M2C_FIELD(temp_a0, s32 *, 4)) == 0)) {
-                func_8026E26C(((struct __rows_D_21A094_8 *)D_21A094)->e[gLevelId].m4);
+                set_flag(((struct __rows_D_21A094_8 *)D_21A094)->e[gLevelId].m4);
                 func_802D2B40(((struct __rows_D_21A094_8 *)D_21A094)->e[gLevelId].m0);
                 if (D_8007C33C == 1) {
                     goto block_12;

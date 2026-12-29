@@ -1,6 +1,6 @@
 void func_8025FEE8(s32);
 void func_8026070C(void);
-void func_8026E26C(s32);
+void set_flag(s32);
 
 void func_8025890C(void *arg0) {
     void *temp_s0;
@@ -13,7 +13,7 @@ void func_8025890C(void *arg0) {
         } else {
             func_8026070C();
         }
-        func_8026E26C(*(s32 *)((char *)temp_s0 + 0xC) + 0x77);
+        set_flag(*(s32 *)((char *)temp_s0 + 0xC) + 0x77);
         temp_v1 = *(void **)((char *)temp_s0 + 0x14);
         *(u16 *)((char *)temp_v1 + 0x7E) |= 0x400;
         *(s16 *)(*(char **)((char *)temp_s0 + 0x14) + 0x78) = 1;
