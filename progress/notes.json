@@ -162352,6 +162352,111 @@
   "score_after": 20
  },
  {
+  "function": "spawn_contact_effects",
+  "text": "PC/matching note: `inline_fn(&gSweepState) + 0x80` must stay. A plain `(char *)&gSweepState + 0x80` is constant-folded by SN64 GCC into one address (`lui %hi(D_8006A590)` + `lwc1 %lo(...)`), but the ROM does `lui %hi(gSweepState); addiu %lo(gSweepState); lwc1 0x80($s0)`. The identity helper keeps the offset a runtime add. Do not \"clean up\" inline_fn here.",
+  "by": "opencode-mimo-v2.6-flash-12",
+  "created_at": 1798582630.9823577,
+  "score_before": 1600,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:740debf801482e591ad0269c279eca07c30af80cd35c3bbf4d99c73a367fcf9b:bc043768247a0912e7fcc06c686918985a96b00580449c9ea8504c730b8ecf0b"
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Target: three saturation blocks with branch-likely bc1tl, (x-ft0) in the delay slot, trunc/mfc1 then `or $v0,$v0,$t0` ($t0 hoisted before loop); shared tail via j + delay-slot sb. Keeps malloc result in $a1, arg0 in $s1, D_80069838 addr in $s2, reloads D_80069750 via lw before second store group. Best 5846 rev 45a2744fb6bbb6e4ca9b (third block unsaturated); 8101 rev 0c66179d951a9b8e3825. Untested: local `zero = 0.0f;` after k84 load for the mtc1 $zero,$ft1 compare.\nPer-arm s8 temp spelling and a zero-float local for the mtc1 $zero compare.\nAdding the third saturation block's if/else improved 5846->8101, so target saturates block 3 too.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796856737.505009,
+  "score_before": 8901,
+  "score_after": 8101,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Baseline saved_best 5846 rechecked (local repairs tied). Third-block saturation per-arm s8 stores: 6006 (target windows improved, score worse). u32-temp-store-once form for third block: 6121 worse. Remaining diffs are mostly register allocation: target s1=arg0, s2=&D_80069838 base, malloc result in $a1, reloads D_80069750 via lw $a0 before 2nd/3rd store groups (candidate keeps temp_v0 in a register). Also target $t0=0x80000000 hoisted before loop; candidate materializes lui 0x8000 inline.\nThird saturation block: (a) per-arm s8 temp stores mirroring blocks 1-2 =6006; (b) u32 temp assigned in both arms, stored once after =6121. Both worse than 5846 baseline with unsaturated third block.\n6006/6121 vs 5846 baseline; do not retry third-block saturation alone.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796870696.216753,
+  "score_before": 8101,
+  "score_after": 5846,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Target: s1=arg0 s2=counter s0=buffer-global, malloc in $a1, lw reloads only before 2nd/3rd ambient stores, loop idx $a1 entry $a0 list $a3 out+10 $v1. Color channels store 1st dest per arm, 2nd after join; 3rd also saturates. Candidate stores both per arm, extra .rdata 0.0f, mask lui in loop.\nYXZ order helped 5846->5800; global D_80069750 stores, p9750 removal, store-once color channels, decl reorder\n5800 best; global-store variants 6326-6636, store-once channels 6050-6075, all worse",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796876741.1922343,
+  "score_before": 6636,
+  "score_after": 5800,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Best 48bd1f342426672ec9f5 score 4549 vs 5800 at entry. Corrected the position offset to 0xC bytes (was s32 pointer + 0xC) and reproduced both RGB branch/store shapes with u32 temps and !(limit <= v), reaching 4835. Capturing the reload of D_80069750 once per green/blue pair and spelling the matrix products in target order scored 4775. Loop-invariant named mask/sentinel/zero/count pointer together scored 4549 but the count pointer added saved s3 and changed frame 0x40\u21920x48. Next step: in 48bd1f342426672ec9f5 remove only lightCount and use direct D_80069838 for its read/write, retaining the other loop locals. Allocator call is value-returning here: target uses $v0 and the allocator's underlying func_8021E344 ends with `move $v0,$a1`; the matched wrapper's void spelling is not ABI evidence to the contrary.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796964847.4495614,
+  "score_before": 5800,
+  "score_after": 4549,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Large lighting function, 255 insns. Best 3005 (88.2%); historical best 2740 across 3 agents/246+ trials. Whole diff is a global register-allocation permutation; first mismatch row 73 (matrix block). Target map: $v1=var_a2 output, $a0=var_a0 light, $a1=var_a1 index, $t0=topBit, $t1=&D_80069838, $v0=matrix base. Float-to-u32 narrowing already lowers correctly. No find_similar twin. Regression old: `do { do { mode = D_8006973C; } while (0); } while (0);` -> `mode = *(u32 *)(void *)&D_8006973C;`. Saved_best restored to 0e5d81a369b08cad5367.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797491138.210133,
+  "score_before": 4549,
+  "score_after": 3005,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Best 2580 (89.8%), improved from inherited 3005; frame stays -0x40. Diff is a global regalloc permutation: first row 73 target `lw $v0,0x64($s1); addiu $a0,$v0,0xc; lh $v0,0xc($v0); lwc1 $f4,0x34($s1)` vs ours `lw $a0,...; lwc1 $f0; lh; addiu`. Nested do/while for D_8006973C is load-bearing: typed load regressed to 4359 and frame -0x48. No twin. Need externs for D_8002D2C8/CC/D0, D_800698A0, D_8006973C.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797509235.7866175,
+  "score_before": 3005,
+  "score_after": 2580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Allocator declaration is confirmed void by exact-matched func_8021E320, but the current draft treats its result as the allocated pointer, so changing only the prototype fails to compile. No target-internal calls exist; symbols func_80238EF4 etc. are local branch labels misresolved by get_function. Target frame is 0x40 and saves s0-s2; inherited draft yields 0x20 and s0 only. Tried a prototype-only patch; compile error confirms pointer result is consumed. Next step: rewrite allocation using the actual allocator side effect/global destination, then compile against assembly.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795542646.3896344,
+  "score_before": 14564,
+  "score_after": 14564
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Compiled the m2c draft rewritten without goto (do/while + break) at revision 956292126791e88b0e9e: score 10737, worse than saved best 8572 (use get_candidate(base=\"saved_best\")). Measured first mismatch: frame. Target saves s0-s2 and ra at 0x30/0x34/0x38/0x3c; candidate saves only s0/s1 and ra at 0x38, and it uses $a2 for D_80069750 where the target keeps the address in $s0. Target also has an extra `lui $s2,%hi(D_80069838)` pinned early. Next step: add a local to hold &D_80069838 and &D_80069750 so the target keeps three callee-saved regs (s0-s2) and the frame reaches 0x40, then recompile before touching the sp10/sp20 vector block.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795870883.7846258,
+  "score_before": 10737,
+  "score_after": 10737,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Inherited draft (rev d964b44f786933a83961) is an m2c mess: prior saved best 8572, handoffs report frame mismatch (target saves s0-s2 + ra, frame 0x40; drafts save only s0/s1). Next step: rewrite the loop cleanly (no goto, one pass over the 0x5C-stride table with the sp10/sp20 vectors as locals), then compare frame size first.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795958121.62759,
+  "score_before": 8572,
+  "score_after": 8572
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried: reviewed saved m2c-derived candidate (score 7338, still has __repair_store_* locals and goto block_27 scaffolding) and first 52 target instructions. No rewrite compiled this session due to low effort budget. Next step: remove the __repair_store_* locals and block_27 goto, rewrite the loop as a plain for over the 6-entry table with the first-slot check, and get the frame to 0x40 with s0-s2 saved.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796429511.0357182,
+  "score_before": 7338,
+  "score_after": 7338
+ },
+ {
+  "function": "build_instance_lights",
+  "text": "Focused run verified score 1270 with the configured sn-n64-281 profile, then saved 865 (named loop sentinel and zero after threshold), 845 (signed rawY and isolated xy product), and 760 (reuse position-link temporary for matrix base, 255/255 instructions). Best revision at try 9 is 87cb67613bfdaf79b7d7. Direct object offsets for every matrix load, structured bottom loop, volatile rawY, carrying a full light-count pointer, and moving the counter/zero earlier in source were worse. Remaining: matrix base/position registers and scheduling, and loop inlet wants move $t1,$s2 for the relocated count access rather than a fresh lui at the count update. Compare the saved best's matrix setup before altering the loop.",
+  "by": "codex-gpt-6.2-sol-xhigh-203",
+  "created_at": 1797906386.3407342,
+  "score_before": 1270,
+  "score_after": 760,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
   "function": "update_aim_entry",
   "text": "Hand rewrite of the m2c draft compiles (no goto, no undefined vars) but scores 13041, far worse than saved best 4811, and it dropped the loop/store structure of the draft, so it is not a usable base. Use saved_best (4811) or the m2c draft with the goto replaced by a flag. Still unresolved: the float-pool constants at 0x218030-0x218070 (name them from rodata), the D_80052770 loop bound (target reads it at 0x80052774, not 0x80052770, so the field offset is +4), and the register allocation of the sw $s5/$s4 frame saves. Next step: restore saved_best, fix the D_80052770 field offset to +4 and recheck.",
   "by": "claude-haiku-low-38",
@@ -162487,111 +162592,6 @@
   "created_at": 1796433141.6584275,
   "score_before": 4163,
   "score_after": 4163
- },
- {
-  "function": "spawn_contact_effects",
-  "text": "PC/matching note: `inline_fn(&gSweepState) + 0x80` must stay. A plain `(char *)&gSweepState + 0x80` is constant-folded by SN64 GCC into one address (`lui %hi(D_8006A590)` + `lwc1 %lo(...)`), but the ROM does `lui %hi(gSweepState); addiu %lo(gSweepState); lwc1 0x80($s0)`. The identity helper keeps the offset a runtime add. Do not \"clean up\" inline_fn here.",
-  "by": "opencode-mimo-v2.6-flash-12",
-  "created_at": 1798582630.9823577,
-  "score_before": 1600,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:740debf801482e591ad0269c279eca07c30af80cd35c3bbf4d99c73a367fcf9b:bc043768247a0912e7fcc06c686918985a96b00580449c9ea8504c730b8ecf0b"
- },
- {
-  "function": "build_instance_lights",
-  "text": "Target: three saturation blocks with branch-likely bc1tl, (x-ft0) in the delay slot, trunc/mfc1 then `or $v0,$v0,$t0` ($t0 hoisted before loop); shared tail via j + delay-slot sb. Keeps malloc result in $a1, arg0 in $s1, D_80069838 addr in $s2, reloads D_80069750 via lw before second store group. Best 5846 rev 45a2744fb6bbb6e4ca9b (third block unsaturated); 8101 rev 0c66179d951a9b8e3825. Untested: local `zero = 0.0f;` after k84 load for the mtc1 $zero,$ft1 compare.\nPer-arm s8 temp spelling and a zero-float local for the mtc1 $zero compare.\nAdding the third saturation block's if/else improved 5846->8101, so target saturates block 3 too.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796856737.505009,
-  "score_before": 8901,
-  "score_after": 8101,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
- },
- {
-  "function": "build_instance_lights",
-  "text": "Baseline saved_best 5846 rechecked (local repairs tied). Third-block saturation per-arm s8 stores: 6006 (target windows improved, score worse). u32-temp-store-once form for third block: 6121 worse. Remaining diffs are mostly register allocation: target s1=arg0, s2=&D_80069838 base, malloc result in $a1, reloads D_80069750 via lw $a0 before 2nd/3rd store groups (candidate keeps temp_v0 in a register). Also target $t0=0x80000000 hoisted before loop; candidate materializes lui 0x8000 inline.\nThird saturation block: (a) per-arm s8 temp stores mirroring blocks 1-2 =6006; (b) u32 temp assigned in both arms, stored once after =6121. Both worse than 5846 baseline with unsaturated third block.\n6006/6121 vs 5846 baseline; do not retry third-block saturation alone.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796870696.216753,
-  "score_before": 8101,
-  "score_after": 5846,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
- },
- {
-  "function": "build_instance_lights",
-  "text": "Target: s1=arg0 s2=counter s0=buffer-global, malloc in $a1, lw reloads only before 2nd/3rd ambient stores, loop idx $a1 entry $a0 list $a3 out+10 $v1. Color channels store 1st dest per arm, 2nd after join; 3rd also saturates. Candidate stores both per arm, extra .rdata 0.0f, mask lui in loop.\nYXZ order helped 5846->5800; global D_80069750 stores, p9750 removal, store-once color channels, decl reorder\n5800 best; global-store variants 6326-6636, store-once channels 6050-6075, all worse",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796876741.1922343,
-  "score_before": 6636,
-  "score_after": 5800,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
- },
- {
-  "function": "build_instance_lights",
-  "text": "Best 48bd1f342426672ec9f5 score 4549 vs 5800 at entry. Corrected the position offset to 0xC bytes (was s32 pointer + 0xC) and reproduced both RGB branch/store shapes with u32 temps and !(limit <= v), reaching 4835. Capturing the reload of D_80069750 once per green/blue pair and spelling the matrix products in target order scored 4775. Loop-invariant named mask/sentinel/zero/count pointer together scored 4549 but the count pointer added saved s3 and changed frame 0x40\u21920x48. Next step: in 48bd1f342426672ec9f5 remove only lightCount and use direct D_80069838 for its read/write, retaining the other loop locals. Allocator call is value-returning here: target uses $v0 and the allocator's underlying func_8021E344 ends with `move $v0,$a1`; the matched wrapper's void spelling is not ABI evidence to the contrary.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796964847.4495614,
-  "score_before": 5800,
-  "score_after": 4549,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
- },
- {
-  "function": "build_instance_lights",
-  "text": "Large lighting function, 255 insns. Best 3005 (88.2%); historical best 2740 across 3 agents/246+ trials. Whole diff is a global register-allocation permutation; first mismatch row 73 (matrix block). Target map: $v1=var_a2 output, $a0=var_a0 light, $a1=var_a1 index, $t0=topBit, $t1=&D_80069838, $v0=matrix base. Float-to-u32 narrowing already lowers correctly. No find_similar twin. Regression old: `do { do { mode = D_8006973C; } while (0); } while (0);` -> `mode = *(u32 *)(void *)&D_8006973C;`. Saved_best restored to 0e5d81a369b08cad5367.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797491138.210133,
-  "score_before": 4549,
-  "score_after": 3005,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
- },
- {
-  "function": "build_instance_lights",
-  "text": "Best 2580 (89.8%), improved from inherited 3005; frame stays -0x40. Diff is a global regalloc permutation: first row 73 target `lw $v0,0x64($s1); addiu $a0,$v0,0xc; lh $v0,0xc($v0); lwc1 $f4,0x34($s1)` vs ours `lw $a0,...; lwc1 $f0; lh; addiu`. Nested do/while for D_8006973C is load-bearing: typed load regressed to 4359 and frame -0x48. No twin. Need externs for D_8002D2C8/CC/D0, D_800698A0, D_8006973C.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797509235.7866175,
-  "score_before": 3005,
-  "score_after": 2580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
- },
- {
-  "function": "build_instance_lights",
-  "text": "Allocator declaration is confirmed void by exact-matched func_8021E320, but the current draft treats its result as the allocated pointer, so changing only the prototype fails to compile. No target-internal calls exist; symbols func_80238EF4 etc. are local branch labels misresolved by get_function. Target frame is 0x40 and saves s0-s2; inherited draft yields 0x20 and s0 only. Tried a prototype-only patch; compile error confirms pointer result is consumed. Next step: rewrite allocation using the actual allocator side effect/global destination, then compile against assembly.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795542646.3896344,
-  "score_before": 14564,
-  "score_after": 14564
- },
- {
-  "function": "build_instance_lights",
-  "text": "Compiled the m2c draft rewritten without goto (do/while + break) at revision 956292126791e88b0e9e: score 10737, worse than saved best 8572 (use get_candidate(base=\"saved_best\")). Measured first mismatch: frame. Target saves s0-s2 and ra at 0x30/0x34/0x38/0x3c; candidate saves only s0/s1 and ra at 0x38, and it uses $a2 for D_80069750 where the target keeps the address in $s0. Target also has an extra `lui $s2,%hi(D_80069838)` pinned early. Next step: add a local to hold &D_80069838 and &D_80069750 so the target keeps three callee-saved regs (s0-s2) and the frame reaches 0x40, then recompile before touching the sp10/sp20 vector block.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795870883.7846258,
-  "score_before": 10737,
-  "score_after": 10737,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
- },
- {
-  "function": "build_instance_lights",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session. Inherited draft (rev d964b44f786933a83961) is an m2c mess: prior saved best 8572, handoffs report frame mismatch (target saves s0-s2 + ra, frame 0x40; drafts save only s0/s1). Next step: rewrite the loop cleanly (no goto, one pass over the 0x5C-stride table with the sp10/sp20 vectors as locals), then compare frame size first.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795958121.62759,
-  "score_before": 8572,
-  "score_after": 8572
- },
- {
-  "function": "build_instance_lights",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Tried: reviewed saved m2c-derived candidate (score 7338, still has __repair_store_* locals and goto block_27 scaffolding) and first 52 target instructions. No rewrite compiled this session due to low effort budget. Next step: remove the __repair_store_* locals and block_27 goto, rewrite the loop as a plain for over the 6-entry table with the first-slot check, and get the frame to 0x40 with s0-s2 saved.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796429511.0357182,
-  "score_before": 7338,
-  "score_after": 7338
- },
- {
-  "function": "build_instance_lights",
-  "text": "Focused run verified score 1270 with the configured sn-n64-281 profile, then saved 865 (named loop sentinel and zero after threshold), 845 (signed rawY and isolated xy product), and 760 (reuse position-link temporary for matrix base, 255/255 instructions). Best revision at try 9 is 87cb67613bfdaf79b7d7. Direct object offsets for every matrix load, structured bottom loop, volatile rawY, carrying a full light-count pointer, and moving the counter/zero earlier in source were worse. Remaining: matrix base/position registers and scheduling, and loop inlet wants move $t1,$s2 for the relocated count access rather than a fresh lui at the count update. Compare the saved best's matrix setup before altering the loop.",
-  "by": "codex-gpt-6.2-sol-xhigh-203",
-  "created_at": 1797906386.3407342,
-  "score_before": 1270,
-  "score_after": 760,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
  },
  {
   "function": "update_aim_entry",
