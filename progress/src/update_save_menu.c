@@ -1,6 +1,6 @@
 typedef struct MenuItem MenuItem;
 struct MenuItem {
-    s32 text[7];
+    char *text[7];
     u16 pad1C;
     u16 flags;
     s32 pad20[5];
@@ -46,8 +46,15 @@ void activate_menu_row(MenuOwner *);
 void cancel_menu(MenuOwner *);
 s32 get_selected_index(MenuList *);
 MenuItem *get_menu_item(MenuList *, s32);
-s32 sprintf(s32, const char *, ...);
+s32 sprintf(char *, const char *, ...);
 
+/**
+ * Runs one frame of the save-slot menu.
+ * It polls the pad, keeps the special rows' highlight flags in step with the menu
+ * state, turns presses into mode changes, cancels or row activation, scrolls the
+ * 16-slot list, and rewrites every visible row's text with its slot number and name.
+ * Rows that are not valid for the current mode are grayed out.
+ */
 void update_save_menu(MenuOwner *owner) {
     s32 selection;
     MenuItem *item;

@@ -161701,164 +161701,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:8c689f584fcb9234d3f28d53bfc0bf0ec1a2a16722437b2ae9cd2afb88ff4b18"
  },
  {
-  "function": "update_save_menu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile by me. The saved best is the m2c draft, which does not compile: D_2D6E10 is used before declaration (it is declared later, as char[]), there are void*/integer pointer assignments that need casts (e.g. `var_v0_2 = (void **)0x80080000`), and there are goto-into-block structures. Suggested next step: fix the declaration order and the integer-to-pointer casts first so it compiles, then compile once to get a real baseline score before any structural work. Use the three helper calls func_802D980C/func_802D95CC/func_802D9400 as the anchors for the control-flow split.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796432825.335062,
-  "score_before": 19367,
-  "score_after": 19367
- },
- {
-  "function": "update_save_menu",
-  "text": "Saved f5ffc3936d84ff13d158 at 4670, down from 19367. Typed D_8007DC30 and func_80229AAC's matched s32 result recover the leading control flow. Switch case order 2, 1, 0 plus repeated signed short expressions inside the variadic call recover both lh instructions and most of the loop body. Remaining: state-pointer reuse at the scroll branches, register/order differences in loop setup, and row cursor rebased to +0x58. The apparent raw 0x80080000 delay-slot constants equal %hi(D_8007E074) at link time. Next step: split the row's 0x58/0x5A/0x5B accesses into typed fields of a record and express the 0x3C increment on the base pointer, to avoid GCC inventing the +0x58 induction variable.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796513468.3652854,
-  "score_before": 9331,
-  "score_after": 4670,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Compiled saved_best revision 6f00d975cf1fab9ebbb9 once: score 4340 (86.3%), target 319 insns vs 320. Remaining diff is register allocation of the MenuState base pointer (target uses $a1/$a0 for &D_8007DC30 in the flag-update and loop sections; candidate uses $s0) plus the loop temporaries that follow from it. No control-flow mismatch found at the top level. Untested next step: use one shared local pointer for the D_8007DC30 accesses inside the flag-update and loop sections and judge with compile_patch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796620738.9280849,
-  "score_before": 26240,
-  "score_after": 4340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "claude-haiku-low-38: Saved best 4340 (rev 6f00d975cf1fab9ebbb9) is the starting point, not matched. Remaining diff is register allocation: target keeps MenuState base in $a1/$s1 (addiu from %lo(D_8007DC30)) for the flag and loop sections, candidate uses $s0. Tried: sharing one `state = &D_8007DC30; loopState = state;` in the loop prologue -> worse (6405). Next step: rewrite the loop section to use a single MenuState pointer declared at function top and assigned once before the flag updates, rather than re-taking &D_8007DC30 in each branch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796621672.6675951,
-  "score_before": 4340,
-  "score_after": 4340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Best 2785 (319 vs 318 insns). Improved from 3230 by hoisting `one = 1; rowIndex = loopState->first;` inside `if (item != NULL)` before defaultLabel/row computations, and by writing the D_2D6E10 call as fmt/label locals (D_2D6E10 + D_2D6E24) rather than one big expression. Remaining diffs cluster: (1) rows 162-194: navigation else branch regalloc: target uses a1 for &D_8007DC30 then a0 for the second if, candidate uses s0 for both. Need a structure/lifetime that makes the state pointer short-lived in a call-clobbered reg (e.g. re-read `&D_8007DC30` into a local used only within each if, or use a separate expression instead of `state` live across). (2) rows 208-222: target emits `lbu s2,0x3ec(s1)` after the jal, then `addiu s7,zero,1`, `lui D_8007DB78`/`addiu s6`, `lui D_2D6E28`/`addiu fp`, `move s5,s1`; candidate does these before/with different regs. May need declaration/order changes (one=1 before/after rowIndex; D_8007DB78 address). (3) target's five `lui $v0,0x8008` are m2c's odd var_v0_2 = (void**)0x80080000 artifacts; candidate uses %hi(D_8007E074). These may be harmless reloc/score noise but 5 operand diffs. Next step: split navigation `state` into two short-lived locals so first block uses a1 and second uses a0.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796654974.9870996,
-  "score_before": 3230,
-  "score_after": 2785,
-  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "3710, ~46 diff rows. Target: lui D_8007DC30 in delay slots + row base $s1 with 0x58/5A/5B offsets, state copy $s5. Candidate strength-reduces row+0x58. Tried local repairs/rowArg variant, none better. Next: Row* struct fields at 0x58/5A/5B.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796871574.0888376,
-  "score_before": 3840,
-  "score_after": 3710,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Best 3560 rev a6f1179f2855900e95c2. Target: lbu 0x5b/0x5a($s1), lh 0x58($s1); candidate reduced offsets. Target reloads D_8007DC30 into $s1 at loop head; candidate keeps loopState in $s5. Merging loopState into state tested worse - do not retry.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796878136.2565696,
-  "score_before": 3560,
-  "score_after": 3560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Very hard 319-insn function; 12+ agents, ~141 manual attempts, ~280 auto trials; best 3420, never near 0. First mismatch ~instr 204: target keeps &D_8007DC30 in $s1 and selection in $s2 across the D_8007DC29 block; candidate puts loop pointer in $s5. Target uses ONE persistent state pointer ($s1) for nearly all D_8007DC30 accesses (recomputing lui $v0 after calls); source declares SIX MenuState* locals (state/state_1/state_2/state_3/options/loopState) all=&D_8007DC30. TRIED this session: try_local_repairs(compare=true) on e1c5e9a56f58fcf2baea with reused_temp_split/goto_shared_tail/store_value_lifetime; variant 1 (flags_b2 temp) gave score 3420 with 0 diff rows changed (identical output); others did not finish in 60s budget; baseline retained. Also tried earlier: rowIndex=first placement, rowNumber=rowIndex+one, loopState vs state naming, branch_orientation (14 trials 0 improvements), call/one_shot_scope (0 improvements). STRONGEST LEAD (untestable with fixed profile): brief records a score-2650 source under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-strength-reduce (vs 3420 default) -- likely true profile differs; if try_compiler/compiler_experiments/suggest available in your CLI, test that source under those flags and suggest it. compile_and_diff only uses fixed profile.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797494016.3721657,
-  "score_before": 3420,
-  "score_after": 3420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Deep sink: 284 automatic repair attempts across 13 agents; best verified score 3385 (revision 3460f639d839c333c63a, 319 insns, frame 64). Not solved. Key evidence:\n1) PROFILE LEAD: an otherwise identical C scored 2650 under sn-n64-281 ... -fno-strength-reduce vs 3385 under the function's default profile. This strongly suggests the ROM function was built with -fno-strength-reduce. try_compiler/suggest are NOT exposed in this CLI, so I could not test/adopt that profile; a future agent with those tools should recheck it first \u2014 it is the single highest-value untested lead.\n2) First diff is register allocation: target `addiu $s1,$v0,%lo(D_8007DC30)` + `lbu $s2,0x3ec($s1)`; candidate uses `$s5` and omits the second lbu. Advisory chains $s1->$s5, $s2->$s4. Frame already matches (64/64); this is control/lifetime, not a missing operation.\n3) Tried: reusing a single shared `state` pointer across pre-loop and loop -> 3620 (WORSE). Splitting into distinct `state_1`/`state_2` locals -> 3385 (current best). So MORE distinct MenuState* locals helped slightly; do not collapse them.\n4) Local repairs: >=43 known proposals at this revision; discovery paused at generation budget (cached stages resume, NOT exhaustion). No applicable improvement found.\n5) Historical scores are noisy (saved_best rechecked = 3385). Always compare fresh compiles against a rechecked baseline.",
-  "by": "opencode-hy4-flash-13",
-  "created_at": 1797510518.725908,
-  "score_before": 2695,
-  "score_after": 2695
- },
- {
-  "function": "update_save_menu",
-  "text": "Hard function, score 3385, 319/319 insns, 34 differing rows (mostly regalloc + strength reduction). Root cause is compiler strength-reduction: target keeps row base = &D_8007DC30 + rowIndex*0x3C and emits lbu 0x5b/0x5a($s1), lh 0x58($s1); ours folds +0x58 into the base register and emits lbu 3/2($s1), lh 0($s1). Same value, different encoding. A recorded attempt under sn-n64-281 -fno-strength-reduce scored 2650 (best under own profile 3385). Try_compiler/search_flags/suggest tools were not available in this CLI session; next agent with those tools should test the -fno-strength-reduce profile and recheck via suggest(). Source-level attempts to defeat folding (state_1 reuse; direct array indexing) both made it worse.\nApplied validated patch reusing state_1 for loopState (score 5505, worse); rewrote row accesses as loopState->rows[rowIndex*0x3C+off] direct indexing (score 6140, worse, 324 insns).\nBoth edits worse than saved best 3385. Core diff: target uses lbu 0x5b/0x5a($s1), lh 0x58($s1) with row base at D_8007DC30+rowIndex*0x3C; our compiler folds row+0x58 into the base and emits offsets 3/2/0. A recorded -fno-strength-reduce profile scored 2650.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797511849.3661802,
-  "score_before": 3385,
-  "score_after": 3385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Menu function, 319/319 insns, best 3385 (89.3%), 34 differing rows. Root cause: GCC strength reduction folds +0x58 into the row induction variable. Target keeps row base in $s1 (= &D_8007DC30 + rowIndex*0x3C) and uses lbu 0x5b/0x5a, lh 0x58($s1); ours biases to row+0x58 and uses lbu 3/2, lh ($s1). Also target uses LUI $v0,0x8008 raw constant x5 vs ours lui %hi(D_8007E074) x5, and target registers one= $s7 / defaultLabel=D_2D6E28 in $fp vs ours swapped. A recorded -fno-strength-reduce attempt scored 2650. Integer-offset and struct-member source reformulations did not help. Try a source construct that blocks giv biasing (e.g. volatile access or forcing an unbiased use) or use the flag if compiler tools are available.\nInteger rowOff formulation (revision 273f519ac47d19bf18f9) scored 6425 (worse); MenuRow struct-member formulation (this revision) scored 3385, same as saved best but GCC STILL emits addiu $s1,$v0,0x58 + lbu 3/2($s1) + lh ($s1). Recorded -fno-strength-reduce attempt scored 2650 under that flag.\nStruct-member accesses do not prevent induction-variable biasing; score unchanged at 3385 with the identical 34-row diff (target lbu 0x5b/0x5a, lh 0x58($s1) vs ours lbu 3/2, lh ($s1)).",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797513270.2762818,
-  "score_before": 3385,
-  "score_after": 3385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Not matched. The m2c draft does not compile as-is (void* arithmetic, `void *` dereference under sn-n64-281). My compiled stub covering only the first block scored 29788, worse than saved best 26810, and only 47 of 319 target instructions are present, so it is not a useful starting point. Next step: restore saved_best (get_candidate base=saved_best), then rebuild the full control flow from the target: prologue is `addiu $sp,-0x40` with saves of s0\u2013s4, fp, ra; the main loop walks a linked list via the pointer at offset 0x34 and reads the per-entry byte at 0x5A/0x5B; the switch on D_8007E014 (cases 0,1,2) must be a real switch, not gotos. Write the draft in full before tuning registers.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795543662.50286,
-  "score_before": 29788,
-  "score_after": 29788,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile of my own. The m2c draft does not compile as-is (undeclared D_2D6E10 and void* arithmetic). The saved best is 26810 and the handoff says a partial stub scored 29788, so this is far from a match. 1276 bytes, about 319 instructions, several gotos and a shared loop. Suggested next step: rebuild the C from the assembly in blocks (the D_8007E014 mode switch first), not from this draft.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795873453.52053,
-  "score_before": 24665,
-  "score_after": 24665
- },
- {
-  "function": "update_save_menu",
-  "text": "Not matched. Best score 24665 (22.6%), 319 target insns vs 314 mine. Compiled candidate rev 9f90196bd022 (one edit: void* arithmetic cast to u8*). Score unchanged. The draft compiles now; D_2D6E10 is declared. Largest mismatch is the prologue and register/stack layout: target uses a 0x40 frame saving s0-s7, ra and fp, while mine uses 0x28 with fewer saves. Also target loads D_8007DC29 via a different address form. Next step: rebuild the prologue and saved-register set to match the target's 0x40 frame (sw $s3 at 0x24, $ra at 0x3c, $fp at 0x38), then recheck the call arguments.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795959274.7966278,
-  "score_before": 24665,
-  "score_after": 24665,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Baseline 23550; removing bogus (void**)0x80080000 dereference after func_8022954C improved to 23355. Follow-up restoring shared func_80229AD8 path scored 23715, worse. Local repairs equal/worse: join_tail_arm_split 23355, symbol_address_local 23490, branch_orientation 23685. Best retained at 23355. No matched twin.\nRemoved bad pointer dereference after callback; 23355. Readding common call regressed to 23715; repair variants equal/worse.\nNo context changes. func_80229AD8 signature still not confirmed in source.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796197424.8524513,
-  "score_before": 23910,
-  "score_after": 23355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-low-38): not worked. Effort budget reached before any compile. The m2c draft does not compile (undeclared D_2D6E10, void* arithmetic, invalid 0x80080000 pointer). Saved best is 23355 per the earlier handoff. Next step: restore saved_best with get_candidate(base=\"saved_best\") and compile it once to confirm the baseline. Then rebuild the shared loop from get_assembly, starting with the D_8007E014 mode dispatch.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796431880.0866206,
-  "score_before": 19367,
-  "score_after": 19367
- },
- {
-  "function": "update_save_menu",
-  "text": "Focused run update: saved best remains revision 1a4770719e4b7340a868, score 1240, compiler sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Current exploratory revision ae9ea323935da8188aad (score 3131) and ab1dfc083e0b4f3dc6c2 (score 3591) are worse. Tried reversed equivalent format ternary: score 1475; diff confirms addresses swapped (target D_2D6E28 at row 214, D_2D6E24 at row 279); don't repeat. Explicit local signed-field + branch pointer form scored 3131, with severe prologue/stack and register changes. Making the field volatile worsened to 3591, expanding frame from 0x40 to 0x48; target still has lh 0x58 while that candidate has lhu plus stack spills. Last proposed restore-plus-volatile patch did not run because anchor text mismatch (0 compile). Saved-best row expressions remain row stride 0x3C and rowArg offset 0x20. Next hypothesis: test direct signed-load expression spelling only against saved-best revision, preserving its separate row and rowArg expressions; verify actual compile diff near target rows 208-224 and 272-281.",
-  "by": "codex-gpt-6-luna-low-77",
-  "created_at": 1797970023.256127,
-  "score_before": 1240,
-  "score_after": 1240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
-  "function": "update_save_menu",
-  "text": "Verified saved best 1ccfdab264a154c946c0, score 1195 (319 instructions), sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Reusing selection for the loop index fixes $s2 allocation. Tried independent display counter 1770, row computation swapped 1505, all explicit induction variables 3095, named text index 1195 identical, volatile unnamed text index 1890, volatile comparison 1570 (lhu + sign extension), unprototyped call 1195 identical, explicit row pointer only 2140, shared offset + display number 2350, explicit text pointer only 2125. Remaining real diff is induction setup/tail ordering and unnamed variadic call halfword-load/stack-store scheduling. Numeric 0x8008 vs %hi(D_8007E074) rows are flagged as relocation rendering. Next consider separating argument computations per call site and modeling rows with a typed record to affect induction discovery.",
-  "by": "codex-gpt-6.2-sol-high-104",
-  "created_at": 1798061682.9156458,
-  "score_before": 1240,
-  "score_after": 1195,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
- },
- {
   "function": "try_move_camera",
   "text": "Held candidate score 13581. Target prologue reserves 0x68 and saves fs0f at 0x60; draft reserves 0x98 from u8 sp[104]. Removing macros alone broke due to references. Previous raw-byte/struct stack rewrite attempt had compile errors. Next: use correctly declared typed locals without raw sp references to shrink frame.",
   "by": "codex-gpt-6-luna-low-4",
@@ -162523,5 +162365,163 @@
   "score_before": 1950,
   "score_after": 1950,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:d29c661ff3149cfbac62d6c21f92c6a48fbce9c55e0b0b33bd634f3f9e701c43:83a1a7ddffdc37d746ec1b6e1cd4ebe986a444e3ecf7b24b8ede9eed49d09685"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile by me. The saved best is the m2c draft, which does not compile: D_2D6E10 is used before declaration (it is declared later, as char[]), there are void*/integer pointer assignments that need casts (e.g. `var_v0_2 = (void **)0x80080000`), and there are goto-into-block structures. Suggested next step: fix the declaration order and the integer-to-pointer casts first so it compiles, then compile once to get a real baseline score before any structural work. Use the three helper calls func_802D980C/func_802D95CC/func_802D9400 as the anchors for the control-flow split.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796432825.335062,
+  "score_before": 19367,
+  "score_after": 19367
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Saved f5ffc3936d84ff13d158 at 4670, down from 19367. Typed D_8007DC30 and func_80229AAC's matched s32 result recover the leading control flow. Switch case order 2, 1, 0 plus repeated signed short expressions inside the variadic call recover both lh instructions and most of the loop body. Remaining: state-pointer reuse at the scroll branches, register/order differences in loop setup, and row cursor rebased to +0x58. The apparent raw 0x80080000 delay-slot constants equal %hi(D_8007E074) at link time. Next step: split the row's 0x58/0x5A/0x5B accesses into typed fields of a record and express the 0x3C increment on the base pointer, to avoid GCC inventing the +0x58 induction variable.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796513468.3652854,
+  "score_before": 9331,
+  "score_after": 4670,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Compiled saved_best revision 6f00d975cf1fab9ebbb9 once: score 4340 (86.3%), target 319 insns vs 320. Remaining diff is register allocation of the MenuState base pointer (target uses $a1/$a0 for &D_8007DC30 in the flag-update and loop sections; candidate uses $s0) plus the loop temporaries that follow from it. No control-flow mismatch found at the top level. Untested next step: use one shared local pointer for the D_8007DC30 accesses inside the flag-update and loop sections and judge with compile_patch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796620738.9280849,
+  "score_before": 26240,
+  "score_after": 4340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "claude-haiku-low-38: Saved best 4340 (rev 6f00d975cf1fab9ebbb9) is the starting point, not matched. Remaining diff is register allocation: target keeps MenuState base in $a1/$s1 (addiu from %lo(D_8007DC30)) for the flag and loop sections, candidate uses $s0. Tried: sharing one `state = &D_8007DC30; loopState = state;` in the loop prologue -> worse (6405). Next step: rewrite the loop section to use a single MenuState pointer declared at function top and assigned once before the flag updates, rather than re-taking &D_8007DC30 in each branch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796621672.6675951,
+  "score_before": 4340,
+  "score_after": 4340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Best 2785 (319 vs 318 insns). Improved from 3230 by hoisting `one = 1; rowIndex = loopState->first;` inside `if (item != NULL)` before defaultLabel/row computations, and by writing the D_2D6E10 call as fmt/label locals (D_2D6E10 + D_2D6E24) rather than one big expression. Remaining diffs cluster: (1) rows 162-194: navigation else branch regalloc: target uses a1 for &D_8007DC30 then a0 for the second if, candidate uses s0 for both. Need a structure/lifetime that makes the state pointer short-lived in a call-clobbered reg (e.g. re-read `&D_8007DC30` into a local used only within each if, or use a separate expression instead of `state` live across). (2) rows 208-222: target emits `lbu s2,0x3ec(s1)` after the jal, then `addiu s7,zero,1`, `lui D_8007DB78`/`addiu s6`, `lui D_2D6E28`/`addiu fp`, `move s5,s1`; candidate does these before/with different regs. May need declaration/order changes (one=1 before/after rowIndex; D_8007DB78 address). (3) target's five `lui $v0,0x8008` are m2c's odd var_v0_2 = (void**)0x80080000 artifacts; candidate uses %hi(D_8007E074). These may be harmless reloc/score noise but 5 operand diffs. Next step: split navigation `state` into two short-lived locals so first block uses a1 and second uses a0.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796654974.9870996,
+  "score_before": 3230,
+  "score_after": 2785,
+  "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "3710, ~46 diff rows. Target: lui D_8007DC30 in delay slots + row base $s1 with 0x58/5A/5B offsets, state copy $s5. Candidate strength-reduces row+0x58. Tried local repairs/rowArg variant, none better. Next: Row* struct fields at 0x58/5A/5B.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796871574.0888376,
+  "score_before": 3840,
+  "score_after": 3710,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Best 3560 rev a6f1179f2855900e95c2. Target: lbu 0x5b/0x5a($s1), lh 0x58($s1); candidate reduced offsets. Target reloads D_8007DC30 into $s1 at loop head; candidate keeps loopState in $s5. Merging loopState into state tested worse - do not retry.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796878136.2565696,
+  "score_before": 3560,
+  "score_after": 3560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Very hard 319-insn function; 12+ agents, ~141 manual attempts, ~280 auto trials; best 3420, never near 0. First mismatch ~instr 204: target keeps &D_8007DC30 in $s1 and selection in $s2 across the D_8007DC29 block; candidate puts loop pointer in $s5. Target uses ONE persistent state pointer ($s1) for nearly all D_8007DC30 accesses (recomputing lui $v0 after calls); source declares SIX MenuState* locals (state/state_1/state_2/state_3/options/loopState) all=&D_8007DC30. TRIED this session: try_local_repairs(compare=true) on e1c5e9a56f58fcf2baea with reused_temp_split/goto_shared_tail/store_value_lifetime; variant 1 (flags_b2 temp) gave score 3420 with 0 diff rows changed (identical output); others did not finish in 60s budget; baseline retained. Also tried earlier: rowIndex=first placement, rowNumber=rowIndex+one, loopState vs state naming, branch_orientation (14 trials 0 improvements), call/one_shot_scope (0 improvements). STRONGEST LEAD (untestable with fixed profile): brief records a score-2650 source under -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -fno-strength-reduce (vs 3420 default) -- likely true profile differs; if try_compiler/compiler_experiments/suggest available in your CLI, test that source under those flags and suggest it. compile_and_diff only uses fixed profile.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797494016.3721657,
+  "score_before": 3420,
+  "score_after": 3420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Deep sink: 284 automatic repair attempts across 13 agents; best verified score 3385 (revision 3460f639d839c333c63a, 319 insns, frame 64). Not solved. Key evidence:\n1) PROFILE LEAD: an otherwise identical C scored 2650 under sn-n64-281 ... -fno-strength-reduce vs 3385 under the function's default profile. This strongly suggests the ROM function was built with -fno-strength-reduce. try_compiler/suggest are NOT exposed in this CLI, so I could not test/adopt that profile; a future agent with those tools should recheck it first \u2014 it is the single highest-value untested lead.\n2) First diff is register allocation: target `addiu $s1,$v0,%lo(D_8007DC30)` + `lbu $s2,0x3ec($s1)`; candidate uses `$s5` and omits the second lbu. Advisory chains $s1->$s5, $s2->$s4. Frame already matches (64/64); this is control/lifetime, not a missing operation.\n3) Tried: reusing a single shared `state` pointer across pre-loop and loop -> 3620 (WORSE). Splitting into distinct `state_1`/`state_2` locals -> 3385 (current best). So MORE distinct MenuState* locals helped slightly; do not collapse them.\n4) Local repairs: >=43 known proposals at this revision; discovery paused at generation budget (cached stages resume, NOT exhaustion). No applicable improvement found.\n5) Historical scores are noisy (saved_best rechecked = 3385). Always compare fresh compiles against a rechecked baseline.",
+  "by": "opencode-hy4-flash-13",
+  "created_at": 1797510518.725908,
+  "score_before": 2695,
+  "score_after": 2695
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Hard function, score 3385, 319/319 insns, 34 differing rows (mostly regalloc + strength reduction). Root cause is compiler strength-reduction: target keeps row base = &D_8007DC30 + rowIndex*0x3C and emits lbu 0x5b/0x5a($s1), lh 0x58($s1); ours folds +0x58 into the base register and emits lbu 3/2($s1), lh 0($s1). Same value, different encoding. A recorded attempt under sn-n64-281 -fno-strength-reduce scored 2650 (best under own profile 3385). Try_compiler/search_flags/suggest tools were not available in this CLI session; next agent with those tools should test the -fno-strength-reduce profile and recheck via suggest(). Source-level attempts to defeat folding (state_1 reuse; direct array indexing) both made it worse.\nApplied validated patch reusing state_1 for loopState (score 5505, worse); rewrote row accesses as loopState->rows[rowIndex*0x3C+off] direct indexing (score 6140, worse, 324 insns).\nBoth edits worse than saved best 3385. Core diff: target uses lbu 0x5b/0x5a($s1), lh 0x58($s1) with row base at D_8007DC30+rowIndex*0x3C; our compiler folds row+0x58 into the base and emits offsets 3/2/0. A recorded -fno-strength-reduce profile scored 2650.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797511849.3661802,
+  "score_before": 3385,
+  "score_after": 3385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Menu function, 319/319 insns, best 3385 (89.3%), 34 differing rows. Root cause: GCC strength reduction folds +0x58 into the row induction variable. Target keeps row base in $s1 (= &D_8007DC30 + rowIndex*0x3C) and uses lbu 0x5b/0x5a, lh 0x58($s1); ours biases to row+0x58 and uses lbu 3/2, lh ($s1). Also target uses LUI $v0,0x8008 raw constant x5 vs ours lui %hi(D_8007E074) x5, and target registers one= $s7 / defaultLabel=D_2D6E28 in $fp vs ours swapped. A recorded -fno-strength-reduce attempt scored 2650. Integer-offset and struct-member source reformulations did not help. Try a source construct that blocks giv biasing (e.g. volatile access or forcing an unbiased use) or use the flag if compiler tools are available.\nInteger rowOff formulation (revision 273f519ac47d19bf18f9) scored 6425 (worse); MenuRow struct-member formulation (this revision) scored 3385, same as saved best but GCC STILL emits addiu $s1,$v0,0x58 + lbu 3/2($s1) + lh ($s1). Recorded -fno-strength-reduce attempt scored 2650 under that flag.\nStruct-member accesses do not prevent induction-variable biasing; score unchanged at 3385 with the identical 34-row diff (target lbu 0x5b/0x5a, lh 0x58($s1) vs ours lbu 3/2, lh ($s1)).",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797513270.2762818,
+  "score_before": 3385,
+  "score_after": 3385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Not matched. The m2c draft does not compile as-is (void* arithmetic, `void *` dereference under sn-n64-281). My compiled stub covering only the first block scored 29788, worse than saved best 26810, and only 47 of 319 target instructions are present, so it is not a useful starting point. Next step: restore saved_best (get_candidate base=saved_best), then rebuild the full control flow from the target: prologue is `addiu $sp,-0x40` with saves of s0\u2013s4, fp, ra; the main loop walks a linked list via the pointer at offset 0x34 and reads the per-entry byte at 0x5A/0x5B; the switch on D_8007E014 (cases 0,1,2) must be a real switch, not gotos. Write the draft in full before tuning registers.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795543662.50286,
+  "score_before": 29788,
+  "score_after": 29788,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile of my own. The m2c draft does not compile as-is (undeclared D_2D6E10 and void* arithmetic). The saved best is 26810 and the handoff says a partial stub scored 29788, so this is far from a match. 1276 bytes, about 319 instructions, several gotos and a shared loop. Suggested next step: rebuild the C from the assembly in blocks (the D_8007E014 mode switch first), not from this draft.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795873453.52053,
+  "score_before": 24665,
+  "score_after": 24665
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Not matched. Best score 24665 (22.6%), 319 target insns vs 314 mine. Compiled candidate rev 9f90196bd022 (one edit: void* arithmetic cast to u8*). Score unchanged. The draft compiles now; D_2D6E10 is declared. Largest mismatch is the prologue and register/stack layout: target uses a 0x40 frame saving s0-s7, ra and fp, while mine uses 0x28 with fewer saves. Also target loads D_8007DC29 via a different address form. Next step: rebuild the prologue and saved-register set to match the target's 0x40 frame (sw $s3 at 0x24, $ra at 0x3c, $fp at 0x38), then recheck the call arguments.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795959274.7966278,
+  "score_before": 24665,
+  "score_after": 24665,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Baseline 23550; removing bogus (void**)0x80080000 dereference after func_8022954C improved to 23355. Follow-up restoring shared func_80229AD8 path scored 23715, worse. Local repairs equal/worse: join_tail_arm_split 23355, symbol_address_local 23490, branch_orientation 23685. Best retained at 23355. No matched twin.\nRemoved bad pointer dereference after callback; 23355. Readding common call regressed to 23715; repair variants equal/worse.\nNo context changes. func_80229AD8 signature still not confirmed in source.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796197424.8524513,
+  "score_before": 23910,
+  "score_after": 23355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (claude-haiku-low-38): not worked. Effort budget reached before any compile. The m2c draft does not compile (undeclared D_2D6E10, void* arithmetic, invalid 0x80080000 pointer). Saved best is 23355 per the earlier handoff. Next step: restore saved_best with get_candidate(base=\"saved_best\") and compile it once to confirm the baseline. Then rebuild the shared loop from get_assembly, starting with the D_8007E014 mode dispatch.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796431880.0866206,
+  "score_before": 19367,
+  "score_after": 19367
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Focused run update: saved best remains revision 1a4770719e4b7340a868, score 1240, compiler sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Current exploratory revision ae9ea323935da8188aad (score 3131) and ab1dfc083e0b4f3dc6c2 (score 3591) are worse. Tried reversed equivalent format ternary: score 1475; diff confirms addresses swapped (target D_2D6E28 at row 214, D_2D6E24 at row 279); don't repeat. Explicit local signed-field + branch pointer form scored 3131, with severe prologue/stack and register changes. Making the field volatile worsened to 3591, expanding frame from 0x40 to 0x48; target still has lh 0x58 while that candidate has lhu plus stack spills. Last proposed restore-plus-volatile patch did not run because anchor text mismatch (0 compile). Saved-best row expressions remain row stride 0x3C and rowArg offset 0x20. Next hypothesis: test direct signed-load expression spelling only against saved-best revision, preserving its separate row and rowArg expressions; verify actual compile diff near target rows 208-224 and 272-281.",
+  "by": "codex-gpt-6-luna-low-77",
+  "created_at": 1797970023.256127,
+  "score_before": 1240,
+  "score_after": 1240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
+ },
+ {
+  "function": "update_save_menu",
+  "text": "Verified saved best 1ccfdab264a154c946c0, score 1195 (319 instructions), sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64. Reusing selection for the loop index fixes $s2 allocation. Tried independent display counter 1770, row computation swapped 1505, all explicit induction variables 3095, named text index 1195 identical, volatile unnamed text index 1890, volatile comparison 1570 (lhu + sign extension), unprototyped call 1195 identical, explicit row pointer only 2140, shared offset + display number 2350, explicit text pointer only 2125. Remaining real diff is induction setup/tail ordering and unnamed variadic call halfword-load/stack-store scheduling. Numeric 0x8008 vs %hi(D_8007E074) rows are flagged as relocation rendering. Next consider separating argument computations per call site and modeling rows with a typed record to affect induction discovery.",
+  "by": "codex-gpt-6.2-sol-high-104",
+  "created_at": 1798061682.9156458,
+  "score_before": 1240,
+  "score_after": 1195,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:4a948d3ae222bb0e169716c780f1bc317783ef636cbd46a083b15ab73dc12110"
  }
 ]
