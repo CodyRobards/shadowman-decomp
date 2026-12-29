@@ -72,12 +72,12 @@ typedef struct
   u8 padC[0x14];
   s16 groupCount;
 } LitMap;
-extern LitMap *gCurrentLevel;
-extern LitColor *gShadeTable;
-extern Vec3f gLevelOrigin;
-extern LitWorld *gActiveModel;
-extern LitSave gSavedShades[];
-extern u32 gSavedShadeCount;
+extern LitMap *D_8005E9F0;
+extern LitColor *D_8005E9F8;
+extern Vec3f D_8005EA30;
+extern LitWorld *D_80061A10;
+extern LitSave D_80061A20[];
+extern u32 D_80069720;
 inline static float inline_fn(f32 arg0, f32 arg1)
 {
   return arg0 * arg1;
@@ -88,7 +88,7 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
   return arg0 / arg1;
 }
 
-void accumulate_light_shades(Light *light)
+void func_80237054(Light *light)
 {
   Vec3f pos;
   Vec3f d;
@@ -118,11 +118,11 @@ void accumulate_light_shades(Light *light)
   light->lastPos.y = pos.y;
   pos.z = light->pos.z;
   light->lastPos.z = pos.z;
-  pos.x -= gLevelOrigin.x;
-  pos.y -= gLevelOrigin.y;
-  pos.z -= gLevelOrigin.z;
-  grp = gCurrentLevel->groups;
-  for (i = 0; i < gCurrentLevel->groupCount; i++, grp++)
+  pos.x -= D_8005EA30.x;
+  pos.y -= D_8005EA30.y;
+  pos.z -= D_8005EA30.z;
+  grp = D_8005E9F0->groups;
+  for (i = 0; i < D_8005E9F0->groupCount; i++, grp++)
   {
     f32 rad;
     d.x = grp->x - pos.x;
@@ -139,14 +139,14 @@ void accumulate_light_shades(Light *light)
         LitWorld *world;
         u16 areaIndex;
         LitArea *areaPtr;
-        world = gActiveModel;
+        world = D_80061A10;
         areaIndex = grp->area;
         areaPtr = &world->areas[areaIndex];
         poly = &world->polys[areaPtr->firstPoly];
     }
     for (j = 0; j < grp->polyCount; j++, poly++)
     {
-      v = &gActiveModel->verts[poly->vtx * 3];
+      v = &D_80061A10->verts[poly->vtx * 3];
       d.x = v[0] - pos.x;
       d.y = v[1] - pos.y;
       d.z = v[2] - pos.z;
@@ -155,7 +155,7 @@ void accumulate_light_shades(Light *light)
       {
         continue;
       }
-      c = &gShadeTable[poly->color];
+      c = &D_8005E9F8[poly->color];
       {
         f32 *out = &dot;
         *out = c->nx * d.x;
@@ -176,15 +176,15 @@ void accumulate_light_shades(Light *light)
       r = inline_fn(f, light->r);
       g = inline_fn(f, light->g);
       b = inline_fn(f, light->b);
-      if (gSavedShadeCount >= 4000)
+      if (D_80069720 >= 4000)
       {
         return;
       }
       if (c->used == 0)
       {
-        gSavedShades[gSavedShadeCount].color = c;
-        gSavedShades[gSavedShadeCount].saved = *((s32 *) (&c->r));
-        gSavedShadeCount++;
+        D_80061A20[D_80069720].color = c;
+        D_80061A20[D_80069720].saved = *((s32 *) (&c->r));
+        D_80069720++;
         c->used = 1;
       }
       r += c->r;
