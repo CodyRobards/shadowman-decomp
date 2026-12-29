@@ -3,7 +3,7 @@ void playSound(s32, void *, s32);
 void transformVector(f32, f32, f32, f32 *, void *);
 void func_80254840(void *, f32);
 void func_8026E4CC(void *, s32);
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 void func_8025B49C(void *arg0) {
     f32 sp[3];
     s32 temp_v1;
@@ -39,7 +39,7 @@ void func_8025B49C(void *arg0) {
         }
         break;
     case 2:
-        var_a2 = D_80052774 * 2;
+        var_a2 = gFrameTicks * 2;
         temp_v1_2 = M2C_FIELD(temp_s1, s32 *, 4) - var_a2;
         M2C_FIELD(temp_s1, s32 *, 4) = temp_v1_2;
         if (temp_v1_2 < 0) {

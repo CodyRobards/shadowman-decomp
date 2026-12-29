@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8007BEB8;
+extern M2C_UNK gMotionImpulse;
 
 void func_802525C8(void *arg0) {
     void *temp_a0;
@@ -20,8 +20,8 @@ void func_802525C8(void *arg0) {
 
     temp_v1 = M2C_FIELD(arg0, void **, 8);
     temp_a0 = M2C_FIELD(temp_v1, void **, 0x6C);
-    M2C_FIELD(&D_8007BEB8, f32 *, 0) = (f32) (M2C_FIELD(temp_v1, f32 *, 0x24) - M2C_FIELD(temp_a0, f32 *, 0x10));
-    M2C_FIELD(&D_8007BEB8, f32 *, 4) = (f32) (M2C_FIELD(temp_v1, f32 *, 0x28) - M2C_FIELD(temp_a0, f32 *, 0x14));
-    M2C_FIELD(&D_8007BEB8, f32 *, 8) = (f32) (M2C_FIELD(temp_v1, f32 *, 0x2C) - M2C_FIELD(temp_a0, f32 *, 0x18));
+    M2C_FIELD(&gMotionImpulse, f32 *, 0) = (f32) (M2C_FIELD(temp_v1, f32 *, 0x24) - M2C_FIELD(temp_a0, f32 *, 0x10));
+    M2C_FIELD(&gMotionImpulse, f32 *, 4) = (f32) (M2C_FIELD(temp_v1, f32 *, 0x28) - M2C_FIELD(temp_a0, f32 *, 0x14));
+    M2C_FIELD(&gMotionImpulse, f32 *, 8) = (f32) (M2C_FIELD(temp_v1, f32 *, 0x2C) - M2C_FIELD(temp_a0, f32 *, 0x18));
 }
 

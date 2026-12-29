@@ -1,7 +1,7 @@
 void func_80238548(void *);
 void func_80238C28(void);
 void func_80239864(void *, void *);
-void func_80239C38(void *, void *);
+void buildRotationMatrix(void *, void *);
 void func_8023A154(f32, f32, f32, void *, void *);
 extern f32 D_8002D2C8;
 extern f32 D_8002D2CC;
@@ -26,7 +26,7 @@ void func_802383C0(u8 *arg0) {
         return;
     }
     if (arg0 != (u8 *)&gCamera) {
-        func_80239C38(arg0 + 0x18, &D_80069848);
+        buildRotationMatrix(arg0 + 0x18, &D_80069848);
     } else {
         func_80239864(&D_8002D330, &D_80069848);
     }

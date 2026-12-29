@@ -1,6 +1,6 @@
 extern int flag_is_set(int);
 extern void func_802D2B40(int);
-extern int D_80052774;
+extern int gFrameTicks;
 
 void func_8025A1D0(void *arg0) {
     char *s2 = *(char **)((char *)arg0 + 8);
@@ -34,7 +34,7 @@ void func_8025A1D0(void *arg0) {
         }
         return;
     case 2:
-        n = D_80052774;
+        n = gFrameTicks;
         if (n > 0) {
             c = *(float *)0x20392C;
             i = 0;

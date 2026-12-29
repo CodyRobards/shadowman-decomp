@@ -22,7 +22,7 @@ extern struct {
     f32 unused;
     f32 matrix[3][3];
 } D_80075598;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern f32 D_80030C70;
 extern s32 D_80072C1C, D_80074E60, D_800751A8;
 f32 math_cos(f32);
@@ -96,7 +96,7 @@ CameraTarget64180 *t = D_80075558;
     if (D_80074E60 == 0) {
         camera->current = camera->desired;
     } else {
-        for (i = 0; i < (D_80052774 > 0 ? D_80052774 : 1); i++) {
+        for (i = 0; i < (gFrameTicks > 0 ? gFrameTicks : 1); i++) {
             camera->current.x += (camera->desired.x - camera->current.x) / D_80030C70;
             camera->current.y += (camera->desired.y - camera->current.y) / D_80030C70;
             camera->current.z += (camera->desired.z - camera->current.z) / D_80030C70;
@@ -106,5 +106,5 @@ CameraTarget64180 *t = D_80075558;
     camera->angles.x = -camera->angles.x;
     camera->angles.y = -camera->angles.y;
     camera->output = camera->angles;
-    D_80074E60 += D_80052774;
+    D_80074E60 += gFrameTicks;
 }

@@ -1,4 +1,4 @@
-extern char D_80052774[];
+extern char gFrameTicks[];
 typedef struct Q { char pad[0x1C]; f32 f1C; } Q;
 typedef struct P { char pad[0x10]; Q *q; } P;
 typedef struct O2 {
@@ -42,7 +42,7 @@ void func_8024EB78(A *arg0) {
         break;
     }
     case 1:
-        r[1] -= *(s32 *)((s8 *)&D_80052774);
+        r[1] -= *(s32 *)((s8 *)&gFrameTicks);
         if (r[1] < 0) {
             q->f1C = 0;
             r[0] = 2;

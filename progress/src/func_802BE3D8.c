@@ -34,7 +34,7 @@ M2C_UNK func_80246720(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_802477A0();                   /* extern */
 s32 func_80265490();                                /* extern */
 M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
-M2C_UNK func_80266F18(M2C_UNK *);                   /* extern */
+M2C_UNK update_camera_motion(M2C_UNK *);                   /* extern */
 M2C_UNK func_802673F0(M2C_UNK *);                   /* extern */
 M2C_UNK func_80267600();                            /* extern */
 M2C_UNK func_802683B0();                            /* extern */
@@ -74,14 +74,14 @@ extern s32 gInputPressed;
 extern u16 D_8002D426;
 extern M2C_UNK gActorSlots;
 extern s32 D_80030E34;
-extern M2C_UNK D_80030E40;
+extern M2C_UNK gMotionAccum;
 extern M2C_UNK D_8003A4F4;
 extern s32 D_80044E8C;
 extern f32 D_80044E94;
 extern u16 D_80044E98;
 extern u16 gQueuedInput;
 extern M2C_UNK gContacts;
-extern M2C_UNK D_800453D8;
+extern M2C_UNK gCameraSweep;
 extern M2C_UNK D_80045438;
 extern f32 D_80045440;
 extern s32 D_800458AC;
@@ -120,7 +120,7 @@ typedef struct {
 } FrameObject;
 extern FrameObject gCameraMotion;
 extern f32 fabsf(f32);
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 extern s32 D_80075558;
 typedef struct { f32 x, y, z; } FrameVec;
 typedef struct {
@@ -431,8 +431,8 @@ block_19:
                 D_80044E94 = 0.0f;
 
             }
-            if (!(D_80075534 & 0x100)) {
-                func_80266F18((M2C_UNK *)&gCamera);
+            if (!(gCameraMotionMode & 0x100)) {
+                update_camera_motion((M2C_UNK *)&gCamera);
 
             } else {
                 func_802673F0((M2C_UNK *)&gCamera);
@@ -456,7 +456,7 @@ block_19:
             }
             func_802BB408();
             temp_f20 = 0.0f;
-            func_8023567C(&D_800453D8, temp_f20);
+            func_8023567C(&gCameraSweep, temp_f20);
             func_802BAB68();
             func_802BE0A8(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             if (D_8007DB9B == 0) {
@@ -467,7 +467,7 @@ block_19:
             func_802BBAEC();
             try_player_approach();
             func_802BE2D0();
-            zp = (f32 *)&D_80030E40;
+            zp = (f32 *)&gMotionAccum;
             zp[1] = temp_f20;
             zp[2] = temp_f20;
             zp[3] = temp_f20;
@@ -477,7 +477,7 @@ block_19:
             func_802477A0();
             update_camera_follow();
             func_802BD70C();
-            if (D_80075534 & 0x400) {
+            if (gCameraMotionMode & 0x400) {
                 if (gApproachActor != NULL) {
                     temp_v0_2 = (((Rec_func_802BE3D8_D_8007BE7C *) gApproachActor)->m88);
                     if (temp_v0_2 != NULL) {

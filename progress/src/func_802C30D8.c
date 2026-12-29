@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x2E]; s16 unk2E; Sub_30D8 *unk30; } Rec18_30D8;
 void start_motion(void *, void *, s32, s32, s32, s32);
 extern s16 D_80044EC6;
 extern f32 D_80045418;
-extern u16 D_8004541C;
+extern u16 gExternalMotionActive;
 extern s32 gGroundContactState;
 extern f32 gFrameDelta;
 extern Rec18_30D8 gCameraMotion;
@@ -22,7 +22,7 @@ void func_802C30D8(void) {
             gCameraMotion.unk30->unk40C = 0;
             start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
         }
-        if (D_8004541C != 0 && gCameraMotion.unk2E >= 0x29) {
+        if (gExternalMotionActive != 0 && gCameraMotion.unk2E >= 0x29) {
             start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0x28, 2);
             gGroundContactState = 2;
             gGroundContactPos = gCamera.pos;

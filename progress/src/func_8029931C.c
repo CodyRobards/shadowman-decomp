@@ -67,7 +67,7 @@ void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, ParticleTextu
 void func_80222D10(TrailVertex *, u32, s32, ParticleTexture *, void *);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_80239C38(void *, void *);
+void buildRotationMatrix(void *, void *);
 ParticleTexture *acquireObject(s32);
 void func_8029B6C4(void *, void *);
 
@@ -105,7 +105,7 @@ void func_8029931C(Particle *p, Particle *parent)
       p->angles.x += p->angularVelocity.x;
       p->angles.y += p->angularVelocity.y;
       p->angles.z += p->angularVelocity.z;
-      func_80239C38(&p->angles, matrix);
+      buildRotationMatrix(&p->angles, matrix);
       {
         ParticleVec *local = &p->local;
         f32 x = local->x;

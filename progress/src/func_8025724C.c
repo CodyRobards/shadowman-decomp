@@ -49,7 +49,7 @@ typedef struct {
 
 extern Vec5724C D_203750;
 extern RoomList5724C D_20375C;
-extern s32 D_8002D2B4, D_800753E4, D_80052774;
+extern s32 D_8002D2B4, D_800753E4, gFrameTicks;
 extern u32 D_8002D4B4;
 extern Vec5724C D_8002DFA8[];
 extern Node5724C **gObjectListHeads;
@@ -254,7 +254,7 @@ set_destination:
 
         {
             s32 i;
-            for (i = 0; i < D_80052774; i++) {
+            for (i = 0; i < gFrameTicks; i++) {
                 f32 speed;
                 speed = (state->targetZ - obj->pos.z) * 0.015625f;
                 if (0.0f < speed) {

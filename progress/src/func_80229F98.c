@@ -21,7 +21,7 @@ s32 func_8022A3B4(s32 *, s16, s16, s32, void *, s32);
 s32 func_8022A7EC(s32 *, s32, s16);
 s32 func_8022A984(s32 *, s32, s16);
 extern s32 gPadState;
-extern s32 D_800590C0;
+extern s32 gPadPressed;
 extern s32 D_800596B0;
 
 void *func_80229F98(void) {
@@ -54,12 +54,12 @@ void *func_80229F98(void) {
             if ((*(s32 *)((s8 *)temp_s0 + 4)) != 0) {
                 var_s1 = (*(void **)((s8 *)temp_s0 + 8));
                 if (!((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x80)) {
-                    if (D_800590C0 & 0x40800) var_s1 = func_80229F2C(temp_s0, var_s1);
-                    else if (D_800590C0 & 0x80400) var_s1 = func_80229EDC(temp_s0, var_s1);
+                    if (gPadPressed & 0x40800) var_s1 = func_80229F2C(temp_s0, var_s1);
+                    else if (gPadPressed & 0x80400) var_s1 = func_80229EDC(temp_s0, var_s1);
                     (*(void **)((s8 *)temp_s0 + 8)) = var_s1;
-                    if ((D_800590C0 & 0x4000) && !((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x80) && !((*(u8 *)((s8 *)temp_s0 + 0x14)) & 1)) cancel_menu(hoist_D_800596B0);
+                    if ((gPadPressed & 0x4000) && !((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x80) && !((*(u8 *)((s8 *)temp_s0 + 0x14)) & 1)) cancel_menu(hoist_D_800596B0);
                     if (!((*(u16 *)((s8 *)var_s1 + 0x1E)) & 0x80)) {
-                        if ((D_800590C0 & 0x9000) && !((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x80)) do { func_8022961C(hoist_D_800596B0, var_s1); } while (0);
+                        if ((gPadPressed & 0x9000) && !((*(u16 *)((s8 *)hoist_D_800596B0 + 0x36)) & 0x80)) do { func_8022961C(hoist_D_800596B0, var_s1); } while (0);
                         temp_a0 = (*(void **)((s8 *)var_s1 + 0x28));
                         if (temp_a0 != NULL) {
                             u8 *g58;
@@ -77,10 +77,10 @@ void *func_80229F98(void) {
                                 temp_a0_2 = (*(void **)((s8 *)var_s1 + 0x28));
                                 func_802299E8(temp_a0_2, (*(f32 *)((s8 *)temp_a0_2 + 0xC)));
                             }
-                            if (D_800590C0 & 1) {
+                            if (gPadPressed & 1) {
                                 var_a1 = (*(f32 *)((s8 *)(*(void **)((s8 *)var_s1 + 0x28)) + 0xC));
                                 func_802299E8((*(void **)((s8 *)var_s1 + 0x28)), var_a1);
-                            } else if (D_800590C0 & 2) {
+                            } else if (gPadPressed & 2) {
                                 var_a1 = -(*(f32 *)((s8 *)(*(void **)((s8 *)var_s1 + 0x28)) + 0xC));
                                 func_802299E8((*(void **)((s8 *)var_s1 + 0x28)), var_a1);
                             }

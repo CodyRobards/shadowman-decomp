@@ -1,6 +1,6 @@
 void func_8026E26C(s32);
 s32 flag_is_set(s32);
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 void func_80258000(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv0f;
@@ -37,7 +37,7 @@ void func_80258000(void *arg0) {
         }
         return;
     case 2:
-        var_v0 = *(s32 *)((u8 *)&D_80052774);
+        var_v0 = *(s32 *)((u8 *)&gFrameTicks);
         if (var_v0 != 0) {
             f32 c0 = *(f32 *)0x2037F4;
             f32 c1 = *(f32 *)0x2037F8;

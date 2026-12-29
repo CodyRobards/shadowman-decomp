@@ -4,7 +4,7 @@ extern void func_8023B094(void *);
 extern void func_802685F4(void);
 extern u8 gYawMatrix[];
 extern f32 D_80044E94;
-extern u8 D_800453D8[];
+extern u8 gCameraSweep[];
 extern u8 gCamera[];
 extern s32 D_800755F8;
 
@@ -15,7 +15,7 @@ void func_802BAB68(void) {
     f32 a, b, c, d, e, g;
 
     func_802685F4();
-    src = D_800453D8;
+    src = gCameraSweep;
     dst = gCamera;
     a = *(f32 *)(src + 0x54);
     b = *(f32 *)(src + 0x58);

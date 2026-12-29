@@ -2,7 +2,7 @@ extern s32 motorDataReady[];
 extern u8 motorOffPifRam[];
 extern u8 D_8007E680[];
 extern u8 D_8004EE30;
-extern u8 D_8004F060[];
+extern u8 motorOffData[];
 void receiveMessage(s32, s32, s32);
 u8 func_80115528(void *);
 void func_80115764(void);
@@ -33,7 +33,7 @@ u32 func_801144F0(s32 *a)
   }
   sp10 = *(Blk *)p;
   r = (sp10.b[2] & 0xC0) >> 4;
-  if (r == 0 && func_80115528(D_8004F060) != sp10.b[0x26])
+  if (r == 0 && func_80115528(motorOffData) != sp10.b[0x26])
     r = 4;
   releasePadReadLock();
   return r;

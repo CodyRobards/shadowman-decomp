@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern f32 gFrameDelta;
 extern s32 D_8007BE5C;
-extern f32 D_8007BEB8;
+extern f32 gMotionImpulse;
 
 void func_8025941C(void *arg0) {
     s32 temp_v1;
@@ -23,10 +23,10 @@ void func_8025941C(void *arg0) {
         temp_v1 = *M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 **, 0x6C);
         switch (temp_v1) {                          /* irregular */
         case 1:
-            D_8007BEB8 += gFrameDelta * *(f32 *)0x20389C;
+            gMotionImpulse += gFrameDelta * *(f32 *)0x20389C;
             return;
         case 2:
-            D_8007BEB8 -= gFrameDelta * *(f32 *)0x2038A0;
+            gMotionImpulse -= gFrameDelta * *(f32 *)0x2038A0;
             break;
         }
     }

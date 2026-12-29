@@ -1,6 +1,6 @@
 f32 math_cos(f32);
 f32 math_sin(f32);
-void func_80239C38(void *arg0, void *arg1)
+void buildRotationMatrix(void *arg0, void *arg1)
 {
   f32 temp_fs0;
   f32 temp_fs0_2;

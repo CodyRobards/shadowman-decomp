@@ -1,7 +1,7 @@
 void playSound(s32, void *, s32);
 void func_802A5EC4(void *, void *, void *, s32, s32, s32);
 extern s32 D_21788C;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 typedef struct { f32 x, y, z; } V8024B914;
 typedef struct { s32 unk0; s32 timer; f32 f8; f32 fC; s32 state; s32 f14; s32 f18; } D8024B914;
 typedef struct {
@@ -48,7 +48,7 @@ void func_8024B914(A8024B914 *arg0) {
         }
         break;
     case 1:
-        data->timer += D_80052774;
+        data->timer += gFrameTicks;
         if (data->f18 == 0 && data->f14 / 2 < data->timer) {
             f32 (*m)[3] = obj->mtx;
             data->f18 = 1;

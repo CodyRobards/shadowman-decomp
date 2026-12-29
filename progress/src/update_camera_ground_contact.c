@@ -47,7 +47,7 @@ void start_motion(Actor *, CameraMotion *, s32, s32, s32, s32);
 s32 trace_collision(Vec3 *, Vec3 *, f32);
 s32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 extern ContactList gContacts;
-extern u16 D_8004541C;
+extern u16 gExternalMotionActive;
 extern s32 gGroundContactState;
 extern s32 gGroundContactTicks;
 extern s32 gAirborneTicks;
@@ -99,7 +99,7 @@ void update_camera_ground_contact(void)
     }
     if (gContacts.count == 0) {
         gGroundContactTicks = 0;
-        if (D_8004541C == 0) {
+        if (gExternalMotionActive == 0) {
             if (gCamera.velocity <= -3.0f) {
                 start = gCamera.position;
                 end = gCamera.position;

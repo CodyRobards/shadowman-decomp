@@ -75,7 +75,7 @@ extern u8 D_80034754[], D_800347C0[], D_80034858[], D_800349C4[], D_80034A14[], 
 extern s32 D_800458F0;
 extern u8 D_8004EC85;
 extern Obj *D_8004EC88[];
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern u16 D_80052776;
 extern Obj *gBody;
 extern s32 gLevelId;
@@ -154,7 +154,7 @@ void func_802869E0(void)
         }
         if (D_8007B1E0->field128 == 0) {
             if (D_8007B1E0->field12C < 0x4B0) {
-                D_8007B1E0->field12C += D_80052774;
+                D_8007B1E0->field12C += gFrameTicks;
             } else {
                 D_8007B1E0->field128 = 1;
             }

@@ -142,7 +142,7 @@ extern s32 D_80033620;
 extern s32 D_800337F4;
 extern s32 D_80033148;
 extern s32 D_8007558C;
-extern u32 D_80052774;
+extern u32 gFrameTicks;
 extern u16 D_80052776;
 extern f32 D_80075590;
 extern s32 gLevelId;
@@ -275,7 +275,7 @@ void func_80282AB0(void) {
         }
         if (D_8007B1A0->m128 == 0) {
             if (D_8007B1A0->m12C < 1200) {
-                D_8007B1A0->m12C += D_80052774;
+                D_8007B1A0->m12C += gFrameTicks;
             } else {
                 D_8007B1A0->m128 = 1;
             }

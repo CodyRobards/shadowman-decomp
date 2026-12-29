@@ -37,7 +37,7 @@ extern MenuState gSaveMenuState;
 extern u8 gSaveMenuActive;
 extern struct { u8 pad[0x8E]; u8 language; } gEffectState;
 extern MenuList *gSaveMenuList;
-extern s32 D_800590C0;
+extern s32 gPadPressed;
 extern char str_fmt_used_slot[], str_fmt_free_slot[], str_suffix_one[], str_suffix_many[];
 
 void poll_save_menu_status(MenuOwner *);
@@ -78,7 +78,7 @@ void update_save_menu(MenuOwner *owner) {
                 item->flags |= 0x80;
             }
         }
-        if ((D_800590C0 & 0x9000) && !(owner->flags & 0x80)) {
+        if ((gPadPressed & 0x9000) && !(owner->flags & 0x80)) {
             if (selection == gSaveMenuState.option0) {
                 if (!(get_menu_item(owner->menu, selection)->flags & 0x80)) {
                     gSaveMenuState.selected = selection;
@@ -99,7 +99,7 @@ void update_save_menu(MenuOwner *owner) {
             } else if (selection >= gSaveMenuState.start) {
                 activate_menu_row(owner);
             }
-        } else if ((D_800590C0 & 0x4000) && !(owner->flags & 0x80)) {
+        } else if ((gPadPressed & 0x4000) && !(owner->flags & 0x80)) {
             if (selection >= gSaveMenuState.start) {
                 owner->menu->selected = get_menu_item(owner->menu, gSaveMenuState.selected);
                 gSaveMenuState.mode = 3;

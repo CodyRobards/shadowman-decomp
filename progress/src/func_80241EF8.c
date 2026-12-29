@@ -17,7 +17,7 @@ typedef struct {
 
 extern PalCycle D_8006A920[8];
 extern u8 D_8006A820[];
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern D_8006A710_t D_8006A710;
 extern f32 gFrameDelta;
 
@@ -26,7 +26,7 @@ void func_80241EF8(void) {
     PalCycle *p = D_8006A920;
 
     for (i = 0; i < 8; p++, i++) {
-        for (n = D_80052774; n != 0; n--) {
+        for (n = gFrameTicks; n != 0; n--) {
             if (!p->active) continue;
             if (p->timer-- >= 0) continue;
             p->timer = p->rate;
@@ -53,7 +53,7 @@ void func_80241EF8(void) {
             }
         }
     }
-    D_8006A710.a -= D_80052774 * 8;
+    D_8006A710.a -= gFrameTicks * 8;
     if (D_8006A710.a < 0) D_8006A710.a += 0x1000;
     D_8006A710.b += gFrameDelta * *(f32 *)0x2027B0;
     D_8006A710.c += gFrameDelta * *(f32 *)0x2027B4;

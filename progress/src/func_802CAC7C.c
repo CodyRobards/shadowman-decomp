@@ -10,7 +10,7 @@ typedef struct {
 extern S_D_8006A510 D_8006A510;
 extern s32 gActorSlots[];
 extern s32 D_8002DBE8;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern s32 gActiveModel;
 extern s32 gInputHeld;
 extern u8 D_80075598[];
@@ -76,7 +76,7 @@ void func_802CAC7C(void)
     gActiveModel = dev->unk8C;
     if ((dev->unk90 != 0) && (temp_ft0 != temp_fs0)) {
         i = 0;
-        if (D_80052774 > 0) {
+        if (gFrameTicks > 0) {
             fs1f = *(f32 *)0x21866C;
             fs0 = *(f32 *)0x218670;
             fs1 = *(f32 *)0x218674;
@@ -93,7 +93,7 @@ void func_802CAC7C(void)
                 }
                 i++;
                 *(f32 *)(temp_s1 + 0x1C) = cur + tmp * fs0f;
-            } while (i < D_80052774);
+            } while (i < gFrameTicks);
         }
     }
     s1 = D_8007558C;

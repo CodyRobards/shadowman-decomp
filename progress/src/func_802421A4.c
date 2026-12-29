@@ -11,7 +11,7 @@ typedef struct {
 } Param_421A4;
 f32 math_sin(f32);
 extern State_421A4 D_8006A710;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern s16 D_8002C290, D_8002C292;
 extern f32 gFrameDelta;
 
@@ -26,7 +26,7 @@ void func_802421A4(u8 arg0, Param_421A4 *arg1) {
         D_8002C292 = D_8006A710.angle * *(f32 *)0x2027B8 * arg1->ampY;
         break;
     }
-    D_8006A710.angle -= D_80052774 * 8;
+    D_8006A710.angle -= gFrameTicks * 8;
     if (D_8006A710.angle < 0) {
         D_8006A710.angle += 0x1000;
     }

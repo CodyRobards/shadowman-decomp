@@ -44,7 +44,7 @@ typedef struct {
 extern HeightTable80259 D_2038E4;
 extern SurfaceTable80259 D_2038FC;
 extern u32 D_8002D4B4;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern HeightState80259 *gView;
 extern s32 D_80072C3C;
 extern Scene80259 *D_80075558[];
@@ -164,7 +164,7 @@ void func_80259AB8(Node80259 *node)
     case 3:
         ticks_3 = state->timer;
         if (ticks_3 > 0) {
-            remaining = ticks_3 - D_80052774;
+            remaining = ticks_3 - gFrameTicks;
             state->timer = remaining;
             if (ticks_3 >= 0x15 && remaining < 0x15) {
                 func_80109A78(D_80072C3C);

@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } V2F4;
 typedef struct { u8 pad0[0x20]; V2F4 col; f32 alpha; } E2F4;
 typedef struct { u8 pad0[0x1C]; u16 flags; u8 pad1E[0x26]; E2F4 *entries; } G2F4;
 typedef struct { u8 pad0[0x110]; V2F4 col; } C2F4;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern G2F4 gCameraMotion;
 extern C2F4 *D_8007555C;
 extern s32 D_800755F8;
@@ -16,7 +16,7 @@ void func_802BC2F4(void) {
 
     if (D_800755F8 != 0 || D_8007BDF0 == 0 || D_8007BDF0 != D_8007BE2C || (gCameraMotion.flags & 0x400)) {
         if (gCameraMotion.entries[idx].alpha != 0.0f) {
-            for (i = 0; i < D_80052774; i++) {
+            for (i = 0; i < gFrameTicks; i++) {
                 gCameraMotion.entries[idx].alpha -= gCameraMotion.entries[idx].alpha * *(f32 *)0x218018;
             }
             if (fabs(gCameraMotion.entries[idx].alpha) < *(f64 *)0x218020) {
@@ -27,7 +27,7 @@ void func_802BC2F4(void) {
             }
         }
     } else {
-        for (i = 0; i < D_80052774; i++) {
+        for (i = 0; i < gFrameTicks; i++) {
             gCameraMotion.entries[idx].alpha += (*(f32 *)0x218028 - gCameraMotion.entries[idx].alpha) * *(f32 *)0x21802C;
         }
         ((E2F4 *)D_8007555C)[idx].col = ((E2F4 *)D_8007555C)[5].col;

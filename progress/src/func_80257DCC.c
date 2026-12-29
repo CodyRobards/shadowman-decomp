@@ -3,7 +3,7 @@ s32 flag_is_set(s32);
 s32 playSound(s16, s32, s32);
 typedef struct { f32 v[4]; } Quad57DCC;
 extern Quad57DCC D_2037C8;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 void func_80257DCC(void *arg0) {
     f32 temp_fv0f;
     f32 temp_fv0f_2;
@@ -46,7 +46,7 @@ void func_80257DCC(void *arg0) {
         }
         return;
     case 3:
-        var_v0 = *(s32 *)((u8 *)&D_80052774);
+        var_v0 = *(s32 *)((u8 *)&gFrameTicks);
         if (var_v0 != 0) {
             f32 c0 = *(f32 *)0x2037E0;
             f32 c1 = *(f32 *)0x2037E4;

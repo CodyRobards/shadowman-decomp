@@ -4,7 +4,7 @@ typedef struct O2 { char pad[0x20]; f32 f20; char pad2[0x44]; P *p; s32 *r; char
 typedef struct A { char pad[8]; O2 *o; } A;
 extern s32 D_80072C2C;
 extern s32 D_8005276C;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 void func_8026E4CC(O2 *, s32);
 void func_8024EC7C(A *arg0) {
     O2 *o;
@@ -31,7 +31,7 @@ void func_8024EC7C(A *arg0) {
             q->f1C = f;}
             break;
         case 1:
-            r[1] -= D_80052774;
+            r[1] -= gFrameTicks;
             if (r[1] < 0) {
                 q->f1C = 0;
                 r[0] = 2;

@@ -8,7 +8,7 @@ typedef struct {
 } FadeStateDEB0;
 extern FadeStateDEB0 D_80059848;
 extern s16 gScreenWidth, gScreenHeight;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern u8 D_80059540[256];
 extern u8 D_80036AF8[], gSaveMenuState[];
 extern void *jtbl_202100[];
@@ -41,61 +41,61 @@ case0:
             queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, NULL, 0, 3, D_80059848.red, D_80059848.green, D_80059848.blue, FADE_U8(opacity, 0x202120));
         }
         FADE_TRIGGER(&D_80059848)
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= gFrameTicks) {
             s8 temp;
             D_80059848.remaining = 0;
             temp = D_80059848.hold;
             if (temp != 0) { D_80059848.hold--; }
-        } else { D_80059848.remaining -= D_80052774; }
+        } else { D_80059848.remaining -= gFrameTicks; }
         goto end;
 case1:
         opacity = (D_80059848.remaining * 255) / D_80059848.duration;
         if (FADE_U8(opacity, 0x202124) != 0) {
             queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, NULL, 0, 3, D_80059848.red, D_80059848.green, D_80059848.blue, FADE_U8(opacity, 0x202128));
         }
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= gFrameTicks) {
             D_80059848.remaining = 0;
             if (D_80059848.hold != 0) { D_80059848.hold--; } else { D_80059848.mode = 2; }
-        } else { D_80059848.remaining -= D_80052774; }
+        } else { D_80059848.remaining -= gFrameTicks; }
         goto end;
 case3:
         FADE_TRIGGER(&D_80059848)
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= gFrameTicks) {
             D_80059848.remaining = 0;
             if (D_80059848.hold != 0) { D_80059848.hold--; } else { D_80059848.mode = 2; }
-        } else { D_80059848.remaining -= D_80052774; }
+        } else { D_80059848.remaining -= gFrameTicks; }
         goto end;
 case4:
         opacity = 255 - (D_80059848.remaining * 255) / D_80059848.duration;
         queue_sprite(0, 0, gScreenWidth, gScreenHeight, 320, 240, D_80059848.image + 0x20, D_80059848.image, 0, 0, 255, 255, 255, FADE_U8(opacity, 0x20212C));
         FADE_TRIGGER(&D_80059848)
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= gFrameTicks) {
             D_80059848.remaining = 0;
             if (D_80059848.hold == 1) { D_80059848.hold = 0; } else { D_80059848.hold--; }
-        } else { D_80059848.remaining -= D_80052774; }
+        } else { D_80059848.remaining -= gFrameTicks; }
         goto end;
 case5:
         opacity = (D_80059848.remaining * 255) / D_80059848.duration;
         queue_sprite(0, 0, gScreenWidth, gScreenHeight, 320, 240, D_80059848.image + 0x20, D_80059848.image, 0, 0, 255, 255, 255, FADE_U8(opacity, 0x202130));
-        if (D_80059848.remaining <= D_80052774) {
+        if (D_80059848.remaining <= gFrameTicks) {
             D_80059848.remaining = 0;
             if (D_80059848.hold == 0) { func_8022FE7C(D_80059848.image); D_80059848.image = NULL; D_80059848.mode = 2; } else { D_80059848.hold--; }
-        } else { D_80059848.remaining -= D_80052774; }
+        } else { D_80059848.remaining -= gFrameTicks; }
         goto end;
 case6: {
         
         f32 unsignedThreshold;
         s32 amount;
-        amount = D_80052774 * 2;
-        if (D_80059848.remaining <= (D_80052774 * 2)) {
-            opacity = (D_80052774 * 2);
+        amount = gFrameTicks * 2;
+        if (D_80059848.remaining <= (gFrameTicks * 2)) {
+            opacity = (gFrameTicks * 2);
             D_80059848.remaining = 0;
             D_80059848.hold = 0;
             D_80059848.mode = 2;
         } else {
             s16 remaining;
-            remaining = D_80059848.remaining - (D_80052774 * 2);
-            opacity = (D_80052774 * 2);
+            remaining = D_80059848.remaining - (gFrameTicks * 2);
+            opacity = (gFrameTicks * 2);
             D_80059848.remaining = remaining;
         }
         (void)&unsignedThreshold;

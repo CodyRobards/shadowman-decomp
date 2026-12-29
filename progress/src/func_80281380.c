@@ -33,7 +33,7 @@ extern P81380 *gActor;
 extern E81380 gLevels[];
 extern s32 gLevelId;
 extern u8 D_8007BDF8;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 f32 func_80273A60(s32, s32, s32);
 void func_8023B094(void *);
 void apply_actor_damage(void *);
@@ -79,11 +79,11 @@ void func_80281380(void) {
             playSound(0xEE, (s32)&gBody->unk24, 0);
         }
         if (gActor->unkA0 != 0) {
-            if (D_80052774 >= gActor->unkA0) {
+            if (gFrameTicks >= gActor->unkA0) {
                 gActor->unkA0 = 0;
                 func_802744E8();
             } else {
-                gActor->unkA0 -= D_80052774;
+                gActor->unkA0 -= gFrameTicks;
             }
         }
         break;

@@ -2,7 +2,7 @@ typedef struct { s32 text; s32 key; } Entry_80260888;
 typedef struct { u8 unk0; u8 count; } Count_80260888;
 typedef struct { u8 pad0[0x28]; u16 total; } Stats_80260888;
 extern u8 gSaveMenuState[];
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 extern Entry_80260888 D_80074C50[];
 extern s32 gLevelId;
 extern Count_80260888 entryStats[];
@@ -31,7 +31,7 @@ s32 func_80260888(s32 key) {
     func_8022B588(gSaveMenuState);
     func_8022B090();
     result = 0;
-    if (!(D_80075534 & 4)) {
+    if (!(gCameraMotionMode & 4)) {
         for (i = 0; i < 20; i++) {
             if (D_80074C50[i].key == key) {
                 func_8026E1F0(D_80074C50[i].text);

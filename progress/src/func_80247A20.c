@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x64]; FragMesh *mesh; } FragModel;
 typedef struct { u8 pad[8]; FragModel *model; } FragObject;
 typedef struct { f32 x, y, z; } FragVec;
 typedef struct { f32 m[3][3]; u8 pad[12]; } FragRotation;
-extern s32 D_80052774; extern s32 D_8002DC48, D_80052770[], D_80074BF4;
+extern s32 gFrameTicks; extern s32 D_8002DC48, D_80052770[], D_80074BF4;
 extern f32 gFrameDelta;
 extern FragVec D_80072D18[];
 extern FragRotation D_80073390[];
@@ -59,7 +59,7 @@ void func_80247A20(FragObject *obj) {
                     verts[index[j].vertex].y = rotated.y + center.y;
                     verts[index[j].vertex].z = rotated.z + center.z;
                 }
-for (k = 0; k < D_80052774; k++) {
+for (k = 0; k < gFrameTicks; k++) {
 D_80072D18[i].x *= 0.95f;
 D_80072D18[i].z *= 0.95f;
 D_80072D18[i].y -= 0.5f;

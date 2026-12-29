@@ -14,7 +14,7 @@ typedef struct A80244A58 {
     u8 unk_1C[0x1C];
     s32 unk_38;
 } A80244A58;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 s32 func_80245684(A80244A58 *);
 void func_80245614(A80244A58 *);
 void transformVector(f32, f32, f32, f32 *, void *);
@@ -38,12 +38,12 @@ s32 func_80244A58(A80244A58 *a) {
     case 0:
         break;
     case 2:
-        a->unk_38 += D_80052774 * 3;
+        a->unk_38 += gFrameTicks * 3;
         if (a->unk_18 < a->unk_38) {
             b->unk_7A = 1;
             a->unk_08 = 3;
         }
-        transformVector(0.0f, D_80052774 * 3, 0.0f, vec, b->unk_34);
+        transformVector(0.0f, gFrameTicks * 3, 0.0f, vec, b->unk_34);
         b->pos[0] += vec[0];
         b->pos[1] += vec[1];
         b->pos[2] += vec[2];

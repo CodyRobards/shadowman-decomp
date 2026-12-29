@@ -31,7 +31,7 @@ extern Entry802D5668 D_8007C8B0[];
 extern s32 D_8007C8F0;
 extern s32 D_8007C8F8;
 extern s32 D_8007C8FC;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern State802D5668 D_8007BF58;
 extern u8 gEffectState[];
 extern u8 menuFont[];
@@ -42,7 +42,7 @@ void func_802D5668(void) {
     Info802D5668 *info;
 
     if (D_8007C8B0[D_8007C8F8].unk0 != 0) {
-        for (i = 0; i < D_80052774 * 2; i++) {
+        for (i = 0; i < gFrameTicks * 2; i++) {
 #define CUR D_8007C8B0[D_8007C8F8]
             CUR.unk8 = CUR.unkC;
             if (CUR.unk8 >= CUR.unkC) {

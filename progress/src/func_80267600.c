@@ -16,7 +16,7 @@ extern f32 D_8005E6E8;
 extern s32 D_8005E9D8, D_8005E9F4, D_80072BD0, D_80072C18;
 extern f32 D_800754F0, D_80075590;
 extern u8 gCameraMotion[];
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 extern WaterObject gCamera;
 extern Vec3f D_8007558C;
 extern s32 D_800755F8;
@@ -88,11 +88,11 @@ void func_80267600(void) {
     }
     if (D_8005E9D8 != 0) {
         if (!(D_80030E54 & 4)) {
-            if (!(D_80075534 & 4)) {
+            if (!(gCameraMotionMode & 4)) {
                 add_camera_shake((*(const f32 *)0x20DF48), &D_8007558C, 9, 0);
                 playSound(0xC2, (s32)&D_8007558C, 0);
             }
-        } else if (D_80075534 & 0x100) {
+        } else if (gCameraMotionMode & 0x100) {
             func_802A52E4(4, 9);
             func_802A52E4(4, 0xD);
             func_802A52E4(4, 0xF);

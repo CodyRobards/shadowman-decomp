@@ -61,7 +61,7 @@ extern u8 D_8002C1BC, D_8002C1BD, D_8002C1BE;
 extern s32 D_8002C240;
 extern u8 D_8002C270;
 extern s32 D_8002D2B4;
-extern s32 D_80052760, D_80052774;
+extern s32 D_80052760, gFrameTicks;
 extern void (*D_80052778)(void);
 extern f32 D_80052780[16], D_800527C0, D_800527C4;
 extern s32 D_80053860;
@@ -144,13 +144,13 @@ void func_8021D5A0(void)
                 rate = func_80104130();
                 sprintf(debug.position, D_200000,
                              (s32)gView->x, (s32)gView->y, (s32)gView->z,
-                             time, rate, D_8002D2B4, D_80052774);
+                             time, rate, D_8002D2B4, gFrameTicks);
             } else {
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
                 sprintf(debug.position, D_200000,
                              (s32)gCamera.pos.x, (s32)gCamera.pos.y, (s32)gCamera.pos.z,
-                             time, rate, gCamera.mode, D_80052774);
+                             time, rate, gCamera.mode, gFrameTicks);
             }
             if (D_8002C270 != 0) {
                 sprintf(debug.position, D_20002C, debug.position);

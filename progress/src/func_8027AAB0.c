@@ -9,7 +9,7 @@ typedef struct {
 void transformVector(f32, f32, f32, void *, void *);
 void func_8023B094(void *);
 void move_actor(f32, f32, f32, s32);
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern Obj_8027AAB0 *gBody;
 
 void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -26,7 +26,7 @@ void func_8027AAB0(f32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     func_8023B094(gBody);
     transformVector(arg0, arg1, arg2, &accel, gBody->mtx);
     sumZ = sumX = sumY = 0.0f;
-    frames = D_80052774;
+    frames = gFrameTicks;
     for (i = 0.0f; i < frames; i += 1.0f) {
         vx += accel.x * *(f32 *)0x2144BC;
         vx *= arg3;

@@ -56,7 +56,7 @@ typedef struct {
     s32 frameValue;
 } AnimEntity;
 
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 void func_80231198(AnimTrack *, f32, AnimVec *);
 void func_8023B83C(u8 *);
 void func_80246834(void *, void *);
@@ -85,7 +85,7 @@ void func_8023B228(AnimEntity *entity) {
     if (config->flags & 2) {
         if (state->frameMode != 0) {
             if (state->frameMode == 1) {
-                if (config->frameTicks < (state->ticks += D_80052774)) {
+                if (config->frameTicks < (state->ticks += gFrameTicks)) {
                     state->ticks -= config->frameTicks;
                     if (++state->frame >= config->frameCount) {
                         state->frame -= config->frameCount;
@@ -93,13 +93,13 @@ void func_8023B228(AnimEntity *entity) {
                     }
                 }
             } else if (state->frameMode == 2) {
-                if (config->frameTicks < (state->ticks += D_80052774)) {
+                if (config->frameTicks < (state->ticks += gFrameTicks)) {
                     state->ticks -= config->frameTicks;
                     frame = ++state->frame;
                     goto clamp_frame;
                 }
             } else if (state->frameMode == 3) {
-                state->ticks += D_80052774;
+                state->ticks += gFrameTicks;
                 ticks = 3 * config->frameTicks;
                 if (ticks < state->ticks) {
                     state->ticks -= ticks;

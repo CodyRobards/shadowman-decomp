@@ -63,7 +63,7 @@ extern SpiritPlayer gCamera;
 extern SpiritTime gEffectState;
 extern SpiritColor D_8007BB00[4];
 extern SpiritMeshes *D_8007BB24;
-extern u16 D_80075534[];
+extern u16 gCameraMotionMode[];
 extern u8 *loadedObject;
 extern s32 D_8002C704;
 
@@ -90,7 +90,7 @@ void func_8029E020(SpiritObject *obj) {
     delta.z = obj->pos.z - gCamera.pos.z;
     if (obj->active == 0) {
         obj->angles.y += gEffectState.dt * 2.5f;
-        if (!(D_80075534[0] & 4) &&
+        if (!(gCameraMotionMode[0] & 4) &&
             delta.x * delta.x + delta.y * delta.y + delta.z * delta.z < 6400.0f) {
             if (attachment != NULL && attachment->effect != NULL) {
                 func_80109A1C(attachment->effect);

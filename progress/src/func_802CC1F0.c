@@ -22,7 +22,7 @@ extern char gLevels[];
 extern s32 gLevelId;
 extern f32 gFrameDelta;
 extern s16 D_8007551C;
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 extern char D_8007558C[];
 extern s32 D_800755F8;
 extern u8 D_8007DB7F;
@@ -35,7 +35,7 @@ void func_802CC1F0(void) {
     s32 temp_v1;
     s32 temp;
 
-    if (!(D_80075534 & 4)) {
+    if (!(gCameraMotionMode & 4)) {
         if (D_800755F8 != 0) {
             __base_D_209890 = gLevels;
             if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {

@@ -89,7 +89,7 @@ void transform_vec3(f32 *, f32 *, void *);
 extern S_802BB408_75518 gCameraMotion;
 extern S_802BB408_44EB0 gContacts;
 extern s32 D_80044F60;
-extern S_802BB408_453D8 D_800453D8;
+extern S_802BB408_453D8 gCameraSweep;
 extern s32 D_80072C18;
 extern S_802BB408_75568 gCamera;
 extern s32 D_800755F8;
@@ -164,7 +164,7 @@ void func_802BB408(void)
         gContacts.unk370 = 0;
     }
     func_80234CDC();
-    s = &D_800453D8;
+    s = &gCameraSweep;
     r = &gCamera;
     b = &D_8007BE20;
     temp_fv0f = s->unk1C * *(f32 *)0x217FA0;

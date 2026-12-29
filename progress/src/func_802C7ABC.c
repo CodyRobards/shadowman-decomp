@@ -20,7 +20,7 @@ typedef struct {
 
 extern s32 gInputHeld;
 extern u8 gActorSlots[];
-extern u8 D_80030E40[];
+extern u8 gMotionAccum[];
 extern u8 gContacts[];
 extern s32 gTraceResult;
 extern s32 D_8006A5B4;
@@ -96,7 +96,7 @@ void func_802C7ABC(void)
         entryTable = gContacts;
         if (*(s16 *)(entryTable + 0x11E) != 0) {
             i = 0;
-            loopFlags = D_80030E40;
+            loopFlags = gMotionAccum;
             loopAnim = &gCameraMotion;
             entry = entryTable + 0x108;
             pitch = 30.0f;

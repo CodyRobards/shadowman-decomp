@@ -45,15 +45,15 @@ typedef struct {
 } MotionMap;
 
 extern MotionPlayer gCameraMotion;
-extern u16 D_80075534, D_8004541C;
-extern s32 D_80052774, gLevelId;
+extern u16 gCameraMotionMode, gExternalMotionActive;
+extern s32 gFrameTicks, gLevelId;
 extern f32 D_80045418;
-extern MotionAccumulator D_80030E40;
-extern MotionVec gCameraOffset, gExternalMotion, D_8007BEB8;
-extern MotionOutput D_800453D8;
+extern MotionAccumulator gMotionAccum;
+extern MotionVec gCameraOffset, gExternalMotion, gMotionImpulse;
+extern MotionOutput gCameraSweep;
 extern const MotionMap gLevels[];
 
-f32 func_8011BA50(f32, f32);
+f32 powf(f32, f32);
 void transformVector(f32, f32, f32, MotionVec *, f32 *);
 
 static inline f32 weight(f32 t, f32 decay) {
@@ -63,7 +63,7 @@ static inline f32 weight(f32 t, f32 decay) {
     return t * (1.0f - decay) / (1.0f - t);
 }
 
-void func_80266F18(MotionObject *obj) {
+void update_camera_motion(MotionObject *obj) {
     MotionVec v;
     MotionVec extra;
     s32 index;
@@ -80,25 +80,25 @@ void func_80266F18(MotionObject *obj) {
     z = obj->velocity.z;
     index = gCameraMotion.index;
     entries = gCameraMotion.entries;
-    decay = func_8011BA50(entries[index].factor, gFrameDelta);
+    decay = powf(entries[index].factor, gFrameDelta);
     transformVector(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
     len = gCameraOffset.x * gCameraOffset.x + gCameraOffset.y * gCameraOffset.y + gCameraOffset.z * gCameraOffset.z;
-    if (D_8004541C || len > 1.0f) {
+    if (gExternalMotionActive || len > 1.0f) {
         external = 1;
     }
     if (!external) {
-        if (D_80075534 & 0x10) {
+        if (gCameraMotionMode & 0x10) {
             v.x = v.z = 0.0f;
         }
-        D_80030E40.ticks += D_80052774;
-        if (D_80075534 & 0x20) {
+        gMotionAccum.ticks += gFrameTicks;
+        if (gCameraMotionMode & 0x20) {
             adjustAll = 1;
         } else {
  adjustAll = 0;
  }
     } else {
-        D_80030E40.ticks = 0;
-        if (gCameraMotion.threshold <= D_80052774) {
+        gMotionAccum.ticks = 0;
+        if (gCameraMotion.threshold <= gFrameTicks) {
             if (!(gCameraMotion.mode & 1)) {
                 adjustAll = 1;
             } else {
@@ -110,7 +110,7 @@ void func_80266F18(MotionObject *obj) {
             adjustXZ = 1;
         }
     }
-    if (!(D_80075534 & 0x40)) {
+    if (!(gCameraMotionMode & 0x40)) {
         adjustY = 1;
     }
     if (adjustY) {
@@ -119,7 +119,7 @@ void func_80266F18(MotionObject *obj) {
             v.y = v.y + -1.0f - D_80045418;
         }
     }
-    transformVector(D_80030E40.motion.x, D_80030E40.motion.y, D_80030E40.motion.z, &extra, obj->matrix);
+    transformVector(gMotionAccum.motion.x, gMotionAccum.motion.y, gMotionAccum.motion.z, &extra, obj->matrix);
     v.x += extra.x;
     v.y += extra.y;
     v.z += extra.z;
@@ -145,21 +145,21 @@ void func_80266F18(MotionObject *obj) {
     obj->velocity.x = x;
     obj->velocity.y = y;
     obj->velocity.z = z;
-    D_800453D8.velocity.x = obj->velocity.x * gFrameDelta;
-    D_800453D8.velocity.y = obj->velocity.y * gFrameDelta;
-    D_800453D8.velocity.z = obj->velocity.z * gFrameDelta;
-    D_800453D8.velocity.x += gExternalMotion.x * gFrameDelta;
-    D_800453D8.velocity.y += gExternalMotion.y * gFrameDelta;
-    D_800453D8.velocity.z += gExternalMotion.z * gFrameDelta;
-    for (i = 0; i < D_80052774; i++) {
+    gCameraSweep.velocity.x = obj->velocity.x * gFrameDelta;
+    gCameraSweep.velocity.y = obj->velocity.y * gFrameDelta;
+    gCameraSweep.velocity.z = obj->velocity.z * gFrameDelta;
+    gCameraSweep.velocity.x += gExternalMotion.x * gFrameDelta;
+    gCameraSweep.velocity.y += gExternalMotion.y * gFrameDelta;
+    gCameraSweep.velocity.z += gExternalMotion.z * gFrameDelta;
+    for (i = 0; i < gFrameTicks; i++) {
         gExternalMotion.x *= 0.8f;
         gExternalMotion.y *= 0.8f;
         gExternalMotion.z *= 0.8f;
     }
-    D_800453D8.velocity.x += D_8007BEB8.x;
-    D_800453D8.velocity.y += D_8007BEB8.y;
-    D_800453D8.velocity.z += D_8007BEB8.z;
-    D_8007BEB8.x = 0.0f;
-    D_8007BEB8.y = 0.0f;
-    D_8007BEB8.z = 0.0f;
+    gCameraSweep.velocity.x += gMotionImpulse.x;
+    gCameraSweep.velocity.y += gMotionImpulse.y;
+    gCameraSweep.velocity.z += gMotionImpulse.z;
+    gMotionImpulse.x = 0.0f;
+    gMotionImpulse.y = 0.0f;
+    gMotionImpulse.z = 0.0f;
 }

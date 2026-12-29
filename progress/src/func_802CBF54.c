@@ -17,7 +17,7 @@ M2C_UNK func_802C7278();                            /* extern */
 M2C_UNK func_802CC004(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_802CC190();                            /* extern */
 extern s32 gInputHeld;
-extern s32 D_80030E40;
+extern s32 gMotionAccum;
 extern f32 D_80030E48;
 extern s16 D_80044EC6;
 extern f32 D_800458A8;
@@ -29,7 +29,7 @@ void func_802CBF54(void) {
     M2C_UNK *__base_D_80075568;
     __base_D_80075518 = &gCameraMotion;
     if (M2C_FIELD(__base_D_80075518, s16 *, 0x2E) == 0) {
-        D_80030E40 = 0;
+        gMotionAccum = 0;
     }
     __base_D_80075568 = &gCamera;
     if (M2C_FIELD(__base_D_80075568, f32 *, 0x10) <= 0.0f) {

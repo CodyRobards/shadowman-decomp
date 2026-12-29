@@ -5,25 +5,25 @@ typedef struct { s32 a; s32 b; f32 c; } S30E40;
 typedef struct { u8 pad[0x10]; f32 f; } S568;
 typedef struct { u8 pad[0x2E]; s16 h; } S518;
 extern s32 gInputHeld;
-extern S30E40 D_80030E40;
+extern S30E40 gMotionAccum;
 extern f32 D_800458A8;
 extern S518 gCameraMotion;
 extern S568 gCamera;
 
 void func_802C76CC(void) {
     if (gCameraMotion.h == 0) {
-        D_80030E40.a = 0;
+        gMotionAccum.a = 0;
     }
     if (gCamera.f <= 0.0f) {
         if (gCameraMotion.h >= 7) {
             start_motion(&gCamera, &gCameraMotion, 0x97, 0xA, 0x28, 2);
         }
     }
-    if (D_80030E40.a >= 0x19) {
+    if (gMotionAccum.a >= 0x19) {
         start_motion(&gCamera, &gCameraMotion, 0x97, 0xA, 0x4B, 2);
     }
     if (gInputHeld & 0x80) {
-        D_80030E40.c = D_800458A8;
+        gMotionAccum.c = D_800458A8;
     }
     func_802C71E4();
     func_802CC190();

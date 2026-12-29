@@ -43,7 +43,7 @@ extern State50 *D_80072D10;
 extern s32 gLevelId, D_800305A4, D_8002D4B0, D_80030C74, D_80030E34, D_80030E3C;
 extern s8 gAreaId;
 extern struct { s32 mode, area; } D_800458F0;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern void *D_80072C48;
 extern void func_80262ED8(void);
 extern void func_80250C2C(Entity50 *, State50 *);
@@ -122,7 +122,7 @@ f32 __repair_phase_min;
         }
         return;
     case 4:
-        state->timer -= D_80052774;
+        state->timer -= gFrameTicks;
         if (state->timer <= 0) {
             func_80250C2C(entity, state);
             state->state = 2;
@@ -137,7 +137,7 @@ f32 __repair_phase_min;
         if (D_80030E34 == 5)
             D_80030E34 = D_80030E3C;
         i = 0;
-        if (D_80052774 > 0) {
+        if (gFrameTicks > 0) {
             min = *(f32 *)0x20324C;
             max = *(f32 *)0x203250;
             do {
@@ -154,7 +154,7 @@ f32 __repair_phase_min;
                 entity->position.x += entity->velocity.x;
                 entity->position.z += entity->velocity.z;
                 i++;
-            } while (i < D_80052774);
+            } while (i < gFrameTicks);
         }
         break;
     case 3:
@@ -183,7 +183,7 @@ f32 __repair_phase_min;
         min = x * x;
         min += z * z;
         i = 0;
-        if (D_80052774 > 0) {
+        if (gFrameTicks > 0) {
             scale = *(f32 *)0x203260;
             max = *(f32 *)0x203264;
             __repair_phase_min = *(f32 *)0x203268;
@@ -203,7 +203,7 @@ f32 __repair_phase_min;
                     entity->velocity.z = __repair_phase_min;
                 entity->position.z += entity->velocity.z;
                 i++;
-            } while (i < D_80052774);
+            } while (i < gFrameTicks);
         }
         x = state->saved.x - entity->position.x;
         z = state->saved.z - entity->position.z;

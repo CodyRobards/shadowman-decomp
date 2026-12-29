@@ -25,7 +25,7 @@ extern Cmd *D_80045F84;
 extern s32 D_80045F88;
 extern S52770 D_80052770;
 extern s32 *D_80052778;
-extern s32 D_800590C0;
+extern s32 gPadPressed;
 extern f32 gFrameDelta;
 extern s32 D_800753E4;
 extern SBF58 D_8007BF58;
@@ -46,7 +46,7 @@ void func_802D6340(void) {
     }
     func_8025D6EC();
     func_802D5DF0();
-    if (D_80045F88 != -1 && ((D_800590C0 & 0x1000) || (gInputHeld & 0x400))) {
+    if (D_80045F88 != -1 && ((gPadPressed & 0x1000) || (gInputHeld & 0x400))) {
         D_8007BF58.unk350 = 0;
         D_8007BF58.unk358 = 0;
         D_8007BF58.unk360 = 0;

@@ -5,7 +5,7 @@ extern s32 D_20DEA4[];
 extern f32 D_8005E6E8;
 extern f32 D_80075598[];
 extern s32 D_8007BDD4;
-extern f32 D_8007BEB8[];
+extern f32 gMotionImpulse[];
 
 void func_80265348(void) {
     Words3 w;
@@ -16,7 +16,7 @@ void func_80265348(void) {
 
     *(Words3 *)&w = *(Words3 *)&D_20DEA4[0];
     func_80267600();
-    if (D_8007BEB8[1] == 0.0f) {
+    if (gMotionImpulse[1] == 0.0f) {
         if (D_8007BDD4 != 0) {
             func_8025368C(D_8007BDD4);
         }
@@ -28,7 +28,7 @@ void func_80265348(void) {
         sp20[0] = s0 * p[0] + s1 * p[1] + s2 * p[2];
         sp20[1] = s0 * p[3] + s1 * p[4] + s2 * p[5];
         sp20[2] = s0 * p[6] + s1 * p[7] + s2 * p[8];
-        D_8007BEB8[1] = D_8005E6E8 - (p[-3] + sp20[1]);
+        gMotionImpulse[1] = D_8005E6E8 - (p[-3] + sp20[1]);
     }
 }
 

@@ -12,7 +12,7 @@ extern s32 gObjectList;
 extern s32 D_8002D2B4;
 extern u8 D_800751C8[];
 extern s32 D_8002D488;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern s8 D_800755D9;
 extern s32 D_80075B20;
 extern s32 D_8002D48C;
@@ -55,7 +55,7 @@ s32 func_80243B08(A43B08 *arg0) {
         break;
     case 2:
         if (D_8002D488 != 1) {
-            arg0->unk38 -= D_80052774;
+            arg0->unk38 -= gFrameTicks;
         }
         if (arg0->unk38 < 0 || D_8002D488 == 2) {
             D_800753E4 = 0;

@@ -39,7 +39,7 @@ typedef struct {
 
 u16 func_80231A5C(GameObj *);
 s32 func_80232BD8(GameObj *, f32, s32);
-void func_80239C38(f32 *, f32 (*)[3]);
+void buildRotationMatrix(f32 *, f32 (*)[3]);
 void func_8023AF20(GameObj *);
 void func_8023AFD0(GameObj *);
 void func_8025B40C(Actor *);
@@ -99,7 +99,7 @@ void func_8025B6C0(Actor *actor) {
         }
     }
     if (!(obj->flags & 0x800)) {
-        func_80239C38(obj->unk18, obj->mtx);
+        buildRotationMatrix(obj->unk18, obj->mtx);
     }
     obj->mtx[3][0] = obj->loc[0];
     obj->mtx[3][1] = obj->loc[1];

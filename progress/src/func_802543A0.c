@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 
 void func_802543A0(void *arg0) {
-    if (D_80075534 & 0x400) {
+    if (gCameraMotionMode & 0x400) {
         M2C_FIELD(M2C_FIELD(arg0, void **, 8), s16 *, 0x7A) = 2;
     }
 }

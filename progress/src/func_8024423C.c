@@ -54,7 +54,7 @@ extern EventFlag *D_80075510;
 extern s16 gScreenWidth, gScreenHeight;
 extern s32 D_8002D488, D_8002D48C, D_8002D554[];
 extern char D_80036AF8[];
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern u32 D_8006A9C0;
 extern s32 D_8006A9C4, D_8006A9C8, D_8006A9CC, D_8006A9D0;
 
@@ -124,14 +124,14 @@ s32 func_8024423C(EventState *event)
     case 2:
         {
         s32 elapsed = D_8006A9D0;
-        s32 delta = D_80052774;
+        s32 delta = gFrameTicks;
         s32 threshold = 75;
         elapsed += delta;
         D_8006A9D0 = elapsed;
         if (threshold < elapsed) {
         if (D_8006A9C4 == 255) {
             func_80293208(event);
-            event->ticks -= D_80052774;
+            event->ticks -= gFrameTicks;
             if (event->ticks < event->nextTick) {
                 s32 nextTick = event->nextTick - timing->span;
                 u32 channel = D_8006A9C0 + 1;
@@ -158,7 +158,7 @@ s32 func_8024423C(EventState *event)
                     f32 spread;
                     s32 i;
 
-                    D_8006A9C4 -= D_80052774 + 1;
+                    D_8006A9C4 -= gFrameTicks + 1;
                     if (flag_is_set(8) == 0) {
                         func_8026E26C(8);
                     }
@@ -221,7 +221,7 @@ s32 func_8024423C(EventState *event)
                               0, 3, ((u8 *)&D_8006A9C4)[3], ((u8 *)&D_8006A9C4)[3],
                               ((u8 *)&D_8006A9C4)[3], ((u8 *)&D_8006A9C4)[3]);
             }
-            D_8006A9C4 -= (D_80052774 + 1) * 2;
+            D_8006A9C4 -= (gFrameTicks + 1) * 2;
             if (D_8006A9C4 <= 0) {
                 event->state = 999;
                 func_80293208(event);

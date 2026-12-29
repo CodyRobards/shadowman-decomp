@@ -17,14 +17,14 @@ M2C_UNK func_8025BF10(void *);                      /* extern */
 M2C_UNK func_80268E6C(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8026E4CC(s32, M2C_UNK);                /* extern */
 s32 find_object_spawn_arg(s32);                             /* extern */
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 extern M2C_UNK D_8007558C;
 
 void func_802607CC(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, s32 *, 8);
-    if (!(D_80075534 & 4) && (find_object_spawn_arg(temp_s0) == -1)) {
+    if (!(gCameraMotionMode & 4) && (find_object_spawn_arg(temp_s0) == -1)) {
         playSound(0xEC, &D_8007558C, 0);
         func_8025BF10(arg0);
         func_80268E6C(8, 1);

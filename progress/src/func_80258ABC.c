@@ -4,7 +4,7 @@ void playSound(s32, void *, s32);
 typedef struct { s32 state; unsigned char pad_4[8]; f32 vel; } S80258ABC;
 typedef struct { u8 pad0[0x18]; f32 pos; u8 pad1C[8]; f32 v24[4]; f32 v34[4]; u8 pad44[0x28]; S80258ABC *data; u8 pad70[0xA]; s16 unk7A; } O80258ABC;
 typedef struct { u8 pad0[8]; O80258ABC *obj; } A80258ABC;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 void func_80258ABC(A80258ABC *arg0) {
     O80258ABC *obj = arg0->obj;
     S80258ABC *data = obj->data;
@@ -32,7 +32,7 @@ void func_80258ABC(A80258ABC *arg0) {
         break;
     case 2:
     case 3:
-        i = D_80052774;
+        i = gFrameTicks;
         if (i != 0) {
             two = 2;
             value = 3;

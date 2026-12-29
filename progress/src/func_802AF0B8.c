@@ -43,7 +43,7 @@ s32 play_sound_at(Vec3 *, s32, s32);
 void func_80109A1C(s32);
 f32 math_cos(f32);
 f32 math_sin(f32);
-f32 func_8011BA50(f32, f32);
+f32 powf(f32, f32);
 void func_8022B114(s32, f32, f32, f32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -96,7 +96,7 @@ void func_802AF0B8(Obj *arg0) {
                 p->rot.y += gEffectState[5] * 0.008f;
                 p->rot.z += gEffectState[5] * 0.008f;
                 if (arg0->timer >= 260.0f) {
-                    f32 f = func_8011BA50(1.1f, gEffectState[5]);
+                    f32 f = powf(1.1f, gEffectState[5]);
                     sp50.x *= f;
                     sp50.y *= f;
                     sp50.z *= f;
@@ -127,7 +127,7 @@ void func_802AF0B8(Obj *arg0) {
                 f32 f;
                 p = list->parts[i];
                 p->prev = p->pos;
-                f = func_8011BA50(0.925f, gEffectState[5]);
+                f = powf(0.925f, gEffectState[5]);
                 p->pos.x *= f;
                 p->pos.y *= f;
                 p->pos.z *= f;

@@ -34,7 +34,7 @@ extern f32 D_8003ACE8;
 extern f32 D_8005E6E8;
 extern Player D_8006A510;
 extern Mdl *gActiveModel;
-extern s32 D_80030E40;
+extern s32 gMotionAccum;
 extern s32 gGroundContactState;
 extern s32 D_80044E90;
 
@@ -112,7 +112,7 @@ void func_802CCD90(void) {
             if (pl->x78 == 0) {
                 u8 *camera = gCameraMotion.x30;
                 f32 distance = K(0x2187B8);
-                D_80030E40 = 0;
+                gMotionAccum = 0;
                 gCamera.xC = zero;
                 gCamera.x10 = zero;
                 gCamera.x14 = zero;

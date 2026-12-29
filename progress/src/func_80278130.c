@@ -1,4 +1,4 @@
-extern char D_80052774[];
+extern char gFrameTicks[];
 /* Reconstructed from the retail disassembly. */
 typedef struct {
     f32 x, y, z;
@@ -220,7 +220,7 @@ void func_80278130(void)
         if (D_8007B0C0->field128 == 0) {
             temp_a0 = D_8007B0C0->field12C;
             if (temp_a0 < 0x4B0) {
-                D_8007B0C0->field12C = temp_a0 + *(s32 *)(((u8 *)&D_80052774));
+                D_8007B0C0->field12C = temp_a0 + *(s32 *)(((u8 *)&gFrameTicks));
             } else {
                 D_8007B0C0->field128 = 1;
             }

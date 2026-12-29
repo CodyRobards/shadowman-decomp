@@ -17,7 +17,7 @@ extern V3_477A0 D_80073350;
 extern s32 D_80073364;
 extern f32 gFrameDelta;
 extern S_75568 gCamera;
-extern V3_477A0 D_8007BEB8;
+extern V3_477A0 gMotionImpulse;
 
 void func_802477A0(void)
 {
@@ -41,8 +41,8 @@ void func_802477A0(void)
     diff.z = b75568->unk24.z - b3318->z;
     func_80234BEC(&a, &diff, &out);
     D_80073364 = 0;
-    D_8007BEB8.x = gFrameDelta * out.x;
-    D_8007BEB8.y = gFrameDelta * out.y;
-    D_8007BEB8.z = gFrameDelta * out.z;
+    gMotionImpulse.x = gFrameDelta * out.x;
+    gMotionImpulse.y = gFrameDelta * out.y;
+    gMotionImpulse.z = gFrameDelta * out.z;
   }
 }

@@ -52,7 +52,7 @@ u8 set_state_if_anim_done(u8);
 void func_802D2B40(s32);
 extern Rec212078_8028C4B0 gWeaponInfo[];
 extern s32 D_800458F0;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern G8028C4B0 *gBody;
 extern E8028C4B0 *gActor;
 extern u8 D_8003632C[];
@@ -82,7 +82,7 @@ void func_8028C4B0(void) {
         gActor->m44 |= 0x10;
         return;
     }
-    gActor->mC4 -= (f32)D_80052774;
+    gActor->mC4 -= (f32)gFrameTicks;
     if (gActor->mC4 < 0.0f) {
         r = randomNext();
         gActor->mC4 = r % 127 + 127;

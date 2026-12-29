@@ -1,6 +1,6 @@
 extern float D_8007DB88[2];
 #define D_8007DB8C D_8007DB88[1]
-s32 func_80239C38();
+s32 buildRotationMatrix();
 s32 func_8025DD7C();
 s32 acquireObject();
 s32 func_802968C0();
@@ -43,7 +43,7 @@ void func_802A1BBC(void *arg0) {
         sp10.x64 = func_802968C0(*(s32 *)((s8 *)arg0 + 0x6C), *(s32 *)((s8 *)arg0 + 0x58));
         sp10.x6C = 0;
         sp10.x68 = 0;
-        func_80239C38((s8 *)arg0 + 0x24, &sp10.x34);
+        buildRotationMatrix((s8 *)arg0 + 0x24, &sp10.x34);
         func_8025DD7C(&sp10, 2, 6, 0);
     }
 }

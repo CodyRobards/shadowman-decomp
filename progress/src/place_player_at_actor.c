@@ -14,9 +14,9 @@ extern s32 D_24D44C;
 extern f32 gFrameDelta;
 extern Camera gCamera;
 extern f32 D_8007BED0;
-extern View D_800453D8;
+extern View gCameraSweep;
 extern s32 D_800458C0;
-void func_80239C38(Vec3 *, Mat33 *);
+void buildRotationMatrix(Vec3 *, Mat33 *);
 static inline void mulVec(Vec3 *o, Mat33 *m, Vec3 *v) {
     o->x = v->x * m->m[0][0] + v->y * m->m[0][1] + v->z * m->m[0][2];
     o->y = v->x * m->m[1][0] + v->y * m->m[1][1] + v->z * m->m[1][2];
@@ -39,15 +39,15 @@ void place_player_at_actor(void) {
         rot.x += anim->move.x * gFrameDelta;
         rot.y += anim->move.y * gFrameDelta;
         rot.z += anim->move.z * gFrameDelta;
-        func_80239C38(&rot, &mtx.r);
+        buildRotationMatrix(&rot, &mtx.r);
         dir.z = gApproachDist;
         mulVec(&out, &mtx.r, &dir);
     } else {
         mulVec(&out, &gApproachActor->mtx, &dir);
     }
-    D_800453D8.pos.x = gCamera.pos.x = gApproachActor->pos.x + out.x;
-    D_800453D8.pos.y = gCamera.pos.y = gApproachActor->pos.y + out.y - D_800458C0;
+    gCameraSweep.pos.x = gCamera.pos.x = gApproachActor->pos.x + out.x;
+    gCameraSweep.pos.y = gCamera.pos.y = gApproachActor->pos.y + out.y - D_800458C0;
     gCamera.unk10 = 0;
-    D_800453D8.pos.z = gCamera.pos.z = gApproachActor->pos.z + out.z;
+    gCameraSweep.pos.z = gCamera.pos.z = gApproachActor->pos.z + out.z;
 }
 

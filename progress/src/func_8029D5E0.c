@@ -1,5 +1,5 @@
 f32 randomScaled(f32);
-void func_80239C38(void *, void *);
+void buildRotationMatrix(void *, void *);
 typedef struct { f32 x, y, z; } V3D5;
 typedef struct {
     V3D5 trail[30];
@@ -46,7 +46,7 @@ void func_8029D5E0(void) {
         arm->angle.x += arm->spin.x;
         arm->angle.y += arm->spin.y;
         arm->angle.z += arm->spin.z;
-        func_80239C38(&arm->angle, m);
+        buildRotationMatrix(&arm->angle, m);
         if (randomScaled(10.0f) > 9.9f) {
             arm->spin.x = -arm->spin.x;
         }

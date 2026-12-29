@@ -31,7 +31,7 @@ typedef struct
   MotionActor *actor;
 } MotionObject;
 extern f32 gYawMatrix[3][3];
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern void buildYawMatrix(f32);
 extern f32 trace_collision(Vec3 *, Vec3 *, f32);
 extern void func_8026E4CC(MotionActor *, s32);
@@ -161,7 +161,7 @@ void update_object_motion(MotionObject *object)
     case 4:
 
     case 5:
-      frames = D_80052774;
+      frames = gFrameTicks;
       if (frames != 0)
     {
       f32 gravity = *((f32 *) 0x2038D8);

@@ -44,12 +44,12 @@ extern SceneEntry gLevels[];
 extern MapEntry D_21A15C[];
 extern Block2DBD0 gActorSlots;
 extern s32 D_800305B8;
-extern struct { u8 pad00[0x14]; s32 flags; } D_80030E40;
+extern struct { u8 pad00[0x14]; s32 flags; } gMotionAccum;
 extern u8 D_800374B4[], D_8003A4F4[], D_8004AE48[];
 extern s32 D_80044E80, D_80044E8C;
 extern s16 D_80044EA0[];
 extern Slot gContacts[];
-extern struct { s16 m0; } D_8004541C;
+extern struct { s16 m0; } gExternalMotionActive;
 extern void *D_80045438;
 extern f32 D_80045440;
 extern s32 D_8004563C;
@@ -69,7 +69,7 @@ extern s32 D_800755F8;
 extern Block75F58 D_80075F58;
 extern u8 D_8007BD98;
 extern Vec D_8007BDA8, D_8007BDB8;
-extern IVec gAimTargets, gExternalMotion, D_8007BEB8;
+extern IVec gAimTargets, gExternalMotion, gMotionImpulse;
 extern s32 D_8007BDF4;
 extern u8 D_8007BDF8;
 extern s32 D_8007BE2C, gApproachActor;
@@ -125,17 +125,17 @@ void func_802BFE08(void)
     if (gLevels[gLevelId].kind == 0) {
         D_8007BDF8 = 0;
         index = D_80045640[D_8004563C].index;
-        D_80030E40.flags = 0;
+        gMotionAccum.flags = 0;
     } else {
         D_8007BDF8 = 1;
         func_802BF8EC();
         if (D_80045640[D_8004563C].index != -1) index = D_80045640[D_8004563C].index;
         else index = D_80044EA0[D_8007DB79];
-        D_80030E40.flags = D_8004566C[D_8007DB79];
-        if (D_80030E40.flags & 1) func_8026E26C(0x40);
-        if (D_80030E40.flags & 2) func_8026E26C(0x41);
-        if (D_80030E40.flags & 4) func_8026E26C(0x42);
-        if (D_80030E40.flags & 8) func_8026E26C(0x43);
+        gMotionAccum.flags = D_8004566C[D_8007DB79];
+        if (gMotionAccum.flags & 1) func_8026E26C(0x40);
+        if (gMotionAccum.flags & 2) func_8026E26C(0x41);
+        if (gMotionAccum.flags & 4) func_8026E26C(0x42);
+        if (gMotionAccum.flags & 8) func_8026E26C(0x43);
     }
     D_80045438 = gCamera.m34;
     gCamera.m68 = 0;
@@ -217,7 +217,7 @@ void func_802BFE08(void)
     D_80044E80 = 0;
     D_8006196C = 0;
     gCamera.model->m12 = 0x82;
-    D_8004541C.m0 = 0;
+    gExternalMotionActive.m0 = 0;
     for (i = 0; i < 15; i++) {
         slot = &gContacts[i];
         for (j = 0; j < 5; j++) {
@@ -230,9 +230,9 @@ void func_802BFE08(void)
     gExternalMotion.x = 0;
     gExternalMotion.y = 0;
     gExternalMotion.z = 0;
-    D_8007BEB8.x = 0;
-    D_8007BEB8.y = 0;
-    D_8007BEB8.z = 0;
+    gMotionImpulse.x = 0;
+    gMotionImpulse.y = 0;
+    gMotionImpulse.z = 0;
     gApproachActor = 0;
     D_8007BDF4 = 0;
     gCamera.m78 = (gCamera.m78 & 0xFFF8) | 2;

@@ -40,7 +40,7 @@ typedef struct {
     u8 pad10[4];
     s16 id;
 } Event258170;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern Room258170 *D_8005E9F0;
 extern s32 gObjectList;
 s32 func_802D0B28(s32, s32, s32);
@@ -89,7 +89,7 @@ box = D_8005E9F0->boxes; i = 0; if (D_8005E9F0->numBoxes > 0) do { if ((*box).ty
         }
         break;
     case 2: {
-        for (i = D_80052774; i != 0; i--) {
+        for (i = gFrameTicks; i != 0; i--) {
             f32 d;
             if (lift->state == 3) {
                 break;

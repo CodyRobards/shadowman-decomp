@@ -7,7 +7,7 @@ typedef struct { u8 pad00[0x16]; s16 n; u8 pad18[4]; Slot s[5]; u8 pad58[0xB0]; 
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad00[0x14]; s32 f14; } Rec30E40;
 extern Group gContacts[2];
-extern Rec30E40 D_80030E40;
+extern Rec30E40 gMotionAccum;
 extern char gCameraMotion[];
 extern char gCamera[];
 extern PtrObj *gActiveModel;
@@ -80,7 +80,7 @@ s32 func_802C9C58(void)
         return 1;
       }
       if (info->flags & 0x20) {
-        if (D_80030E40.f14 & 1) {
+        if (gMotionAccum.f14 & 1) {
           func_802A52E4(1, 9);
           func_802A52E4(1, 0xD);
           func_802A52E4(1, 7);

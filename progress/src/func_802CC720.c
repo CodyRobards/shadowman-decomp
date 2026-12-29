@@ -23,7 +23,7 @@ extern f32 gStickYPos;
 extern f32 gStickYNeg;
 extern s32 gInputHeld;
 extern f32 D_80044E94;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern f32 D_8005E6E8;
 extern s32 D_80072BD0;
 extern f32 gFrameDelta;
@@ -68,7 +68,7 @@ void func_802CC720(f32 arg0)
       gCamera.unk18 -= (gFrameDelta * (arg0 * (*((f32 *) 0x218734)))) * gStickYNeg;
     }
   }
-  for (i = 0; i < D_80052774; i++)
+  for (i = 0; i < gFrameTicks; i++)
   {
     D_80044E94 -= D_80044E94 * (*((f32 *) 0x218738));
   }

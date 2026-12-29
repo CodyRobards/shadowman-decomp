@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_80052774;
+extern int gFrameTicks;
 s32 playSound();
 s32 func_80237428();
 s32 flag_is_set();
@@ -178,7 +178,7 @@ state3:
         if (var_s0 != NULL) {
             M2C_FIELD(var_s0, s32 *, 0x30) = (s32) (D_80069738 + 1);
             if (M2C_FIELD(temp_s1, s32 *, 0) == 2) {
-                temp_v1_6 = M2C_FIELD(temp_s1, s32 *, 8) + D_80052774;
+                temp_v1_6 = M2C_FIELD(temp_s1, s32 *, 8) + gFrameTicks;
                 M2C_FIELD(temp_s1, s32 *, 8) = temp_v1_6;
                 if (temp_v1_6 >= 0x100) {
                     M2C_FIELD(temp_s1, s32 *, 8) = 0xFF;

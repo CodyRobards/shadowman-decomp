@@ -28,7 +28,7 @@ void transformVector(f32, f32, f32, Vec3f *, f32 *);
 s32 func_802BA800(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
 extern Sphere gContacts[];
-extern ColliderSet D_800453D8;
+extern ColliderSet gCameraSweep;
 extern Vec3f D_8005EA30;
 extern f32 D_8005EA50;
 extern Candidate D_8005EA80[];
@@ -59,12 +59,12 @@ void func_802BD70C(s32 arg0, s32 arg1) {
     f32 dist;
 
     for (i = 0; i < 15; i++) {
-        if (D_800453D8.entries[i].active != NULL) {
+        if (gCameraSweep.entries[i].active != NULL) {
             transformVector(gContacts[i].pos.x, gContacts[i].pos.y, gContacts[i].pos.z, &pos[i], gCamera.rot);
             pos[i].x += gCamera.pos.x;
             pos[i].y += gCamera.pos.y;
             pos[i].z += gCamera.pos.z;
-            flags[i] = D_800453D8.entries[i].flags;
+            flags[i] = gCameraSweep.entries[i].flags;
         } else {
             flags[i] = 0;
         }
@@ -124,7 +124,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                     DOT(side, local, plane);
                     if (side[0] < 0.0f) {
                         if (obj->actor == NULL) {
-                            D_800453D8.entries[i].touched = 1;
+                            gCameraSweep.entries[i].touched = 1;
                             dist = (gContacts[i].radius - dist) * 0.1f;
                             push.x = -plane->x * dist;
                             push.y = -plane->y * dist;
@@ -137,7 +137,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                             D_8007BE60 = plane;
                             D_8007BE5C = i;
                             touch = cls->touch;
-                            D_800453D8.entries[i].touched = 1;
+                            gCameraSweep.entries[i].touched = 1;
                             if (touch != NULL) {
                                 touch(obj->actor, 0);
                             }

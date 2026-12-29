@@ -27,7 +27,7 @@ typedef struct { u8 pad0[0x138]; s8 timer; } Act;
 extern Actor *gBody;
 extern Ent *gActor;
 extern const Row gWeaponInfo[];
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 void func_8023988C(void *);
 void func_80234CDC(void *);
 void func_80234CE8(Vec3 *, f32);
@@ -58,9 +58,9 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
     tr.dir.x = vel->x;
     tr.dir.y = vel->y;
     tr.dir.z = vel->z;
-    tr.vel.x = vel->x * (f32)D_80052774;
-    tr.vel.y = vel->y * (f32)D_80052774;
-    tr.vel.z = vel->z * (f32)D_80052774;
+    tr.vel.x = vel->x * (f32)gFrameTicks;
+    tr.vel.y = vel->y * (f32)gFrameTicks;
+    tr.vel.z = vel->z * (f32)gFrameTicks;
     radius = sqrt(step.x * step.x + step.y * step.y + step.z * step.z) + 225.0;
     tr.unk28 = 1;
     pm.unk0 = 1;
@@ -80,10 +80,10 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
         gBody->pos.x += vel->x;
         gBody->pos.y += vel->y;
         gBody->pos.z += vel->z;
-        if (act->timer - D_80052774 < 0) {
+        if (act->timer - gFrameTicks < 0) {
             act->timer = 0;
         } else {
-            act->timer -= D_80052774;
+            act->timer -= gFrameTicks;
         }
     } else {
         vel->x = tr.out.x;
@@ -91,7 +91,7 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
         gBody->pos.x = tr.pos.x;
         gBody->pos.y += vel->y;
         gBody->pos.z = tr.pos.z;
-        act->timer += D_80052774;
+        act->timer += gFrameTicks;
     }
     return 0;
 }

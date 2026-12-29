@@ -1,6 +1,6 @@
 typedef struct { u8 pad0[0x24]; f32 x, y, z; u8 pad30[4]; u8 rot[0x46]; s16 flag; } B_44924;
 typedef struct { u8 pad0[8]; s32 state; B_44924 *b; u8 pad10[8]; s32 lim; u8 pad1C[0x1C]; s32 acc; } A_44924;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern s32 func_80245684(A_44924 *);
 extern void func_80245614(A_44924 *);
 extern void playSound(s32, void *, s32);
@@ -23,12 +23,12 @@ s32 func_80244924(A_44924 *a) {
         break;
     case 2: {
         f32 out[3];
-        a->acc += D_80052774 * 3;
+        a->acc += gFrameTicks * 3;
         if (a->lim < a->acc) {
             b->flag = 1;
             a->state = 3;
         }
-        transformVector(0.0f, 0.0f, D_80052774 * 3, out, b->rot);
+        transformVector(0.0f, 0.0f, gFrameTicks * 3, out, b->rot);
         b->x += out[0];
         b->y += out[1];
         b->z += out[2];

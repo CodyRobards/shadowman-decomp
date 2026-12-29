@@ -3,7 +3,7 @@ typedef struct { s32 phase; Vec vel; Vec full; s32 ramp; Vec org; Vec rad; f32 y
 typedef struct { u8 pad00[0x18]; Vec pos; Vec snd; u8 pad30[0x3C]; Motion *motion; u8 pad70[0xA]; s16 trigger; s16 reverse; } Actor;
 typedef struct { u8 pad00[0xC]; Vec vel; } Setup;
 typedef struct { u8 pad00[8]; Actor *actor; Setup *setup; } Event;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 f32 math_cos(f32);
 f32 math_sin(f32);
 void func_8024DC54(Event *event) {
@@ -45,7 +45,7 @@ void func_8024DC54(Event *event) {
         }
         break;
     case 2:
-        for (i = 0; i < D_80052774; i++) {
+        for (i = 0; i < gFrameTicks; i++) {
             if (m->ramp < 300) {
                 m->ramp++;
             } else {
@@ -71,7 +71,7 @@ void func_8024DC54(Event *event) {
         }
         goto orbit;
     case 4:
-        for (i = 0; i < D_80052774; i++) {
+        for (i = 0; i < gFrameTicks; i++) {
             if (m->ramp != 0) {
                 m->ramp--;
             } else {

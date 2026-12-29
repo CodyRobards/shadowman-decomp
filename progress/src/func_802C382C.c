@@ -1,14 +1,14 @@
 void start_motion(void *, void *, s32, s32, s32, s32);
 s32 func_80265464();
 extern s32 gInputHeld;
-extern u16 D_8004541C;
+extern u16 gExternalMotionActive;
 extern char gCameraMotion[];
 extern struct { char pad[0x18]; s32 f18; } gCamera;
 
 void func_802C382C(void) {
     if (func_80265464() != 0) {
         gCamera.f18 = 0;
-        if (D_8004541C != 0) {
+        if (gExternalMotionActive != 0) {
             start_motion(&gCamera, gCameraMotion, 0x30, 0xA, 0x28, 2);
         }
         if (((gInputHeld & 0x24) == 0x24) || (gInputHeld & 0x800000)) {

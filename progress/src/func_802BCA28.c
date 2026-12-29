@@ -21,7 +21,7 @@ typedef struct
 } Mgr802BCA28;
 extern s32 D_8007BDF0;
 extern volatile unsigned int D_8007BE2C;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern Mgr802BCA28 gCameraMotion;
 extern Ent802BCA28 *D_8007555C;
 inline static Ent802BCA28 *inline_fn(Ent802BCA28 *arg0)
@@ -52,7 +52,7 @@ void func_802BCA28(void)
   }
   else
   {
-    for (i = 0; i < D_80052774; i++)
+    for (i = 0; i < gFrameTicks; i++)
     {
       ent = inline_fn(&gCameraMotion.unk44->ents[idx]);
       ent->unk2C += ((*((f32 *) 0x21807C)) - ent->unk2C) * (*((f32 *) 0x218080));

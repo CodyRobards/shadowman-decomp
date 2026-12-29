@@ -45,13 +45,13 @@ typedef struct
 extern f32 gFrameDelta;
 extern S75518_673F0 gCameraMotion;
 extern S75568_673F0 gCamera;
-extern S453D8_673F0 D_800453D8;
+extern S453D8_673F0 gCameraSweep;
 extern Vec3_673F0 gExternalMotion;
-extern Vec3_673F0 D_8007BEB8;
+extern Vec3_673F0 gMotionImpulse;
 extern f32 gYawMatrix[];
 extern f32 gRotMatrix[];
-extern struct { s32 value; } D_80030E40;
-f32 func_8011BA50(f32, f32);
+extern struct { s32 value; } gMotionAccum;
+f32 powf(f32, f32);
 void set_matrix_rot_x(f32);
 void buildYawMatrix(f32);
 void func_802398C8(f32 *, f32 *, f32 *);
@@ -65,9 +65,9 @@ inline static void scale673F0(Vec3_673F0 *v, f32 s)
 
 inline static void add673F0(Vec3_673F0 *v)
 {
-  D_800453D8.unk1C.x += v->x;
-  D_800453D8.unk1C.y += v->y;
-  D_800453D8.unk1C.z += v->z;
+  gCameraSweep.unk1C.x += v->x;
+  gCameraSweep.unk1C.y += v->y;
+  gCameraSweep.unk1C.z += v->z;
 }
 
 inline static f32 weight673F0(f32 t, f32 decay)
@@ -93,7 +93,7 @@ void func_802673F0(Obj_673F0 *obj)
   z = obj->vel.z;
   row = (Row_673F0 *)(gCameraMotion.unk4 * sizeof(Row_673F0) + (s32)gCameraMotion.unk30);
 
-  decay = func_8011BA50(row->unk24, gFrameDelta);
+  decay = powf(row->unk24, gFrameDelta);
   set_matrix_rot_x(gCamera.unk18);
   buildYawMatrix(gCamera.unk1C);
   func_802398C8(gYawMatrix, gRotMatrix, mtx);
@@ -102,23 +102,23 @@ void func_802673F0(Obj_673F0 *obj)
   x = x * decay + s * dir.x;
   y = y * decay + s * dir.y;
   z = z * decay + s * dir.z;
-  D_80030E40.value = 0;
+  gMotionAccum.value = 0;
   obj->vel.x = x;
   obj->vel.y = y;
   obj->vel.z = z;
-  D_800453D8.unk1C.x = obj->vel.x * gFrameDelta;
-  D_800453D8.unk1C.y = obj->vel.y * gFrameDelta;
-  D_800453D8.unk1C.z = obj->vel.z * gFrameDelta;
+  gCameraSweep.unk1C.x = obj->vel.x * gFrameDelta;
+  gCameraSweep.unk1C.y = obj->vel.y * gFrameDelta;
+  gCameraSweep.unk1C.z = obj->vel.z * gFrameDelta;
   gExternalMotion.x *= 0.8f;
   gExternalMotion.y *= 0.8f;
   gExternalMotion.z *= 0.8f;
-  D_800453D8.unk1C.x += gExternalMotion.x;
-  D_800453D8.unk1C.y += gExternalMotion.y;
-  D_800453D8.unk1C.z += gExternalMotion.z;
-  D_800453D8.unk1C.x += D_8007BEB8.x;
-  D_800453D8.unk1C.y += D_8007BEB8.y;
-  D_800453D8.unk1C.z += D_8007BEB8.z;
-  D_8007BEB8.x = 0.0f;
-  D_8007BEB8.y = 0.0f;
-  D_8007BEB8.z = 0.0f;
+  gCameraSweep.unk1C.x += gExternalMotion.x;
+  gCameraSweep.unk1C.y += gExternalMotion.y;
+  gCameraSweep.unk1C.z += gExternalMotion.z;
+  gCameraSweep.unk1C.x += gMotionImpulse.x;
+  gCameraSweep.unk1C.y += gMotionImpulse.y;
+  gCameraSweep.unk1C.z += gMotionImpulse.z;
+  gMotionImpulse.x = 0.0f;
+  gMotionImpulse.y = 0.0f;
+  gMotionImpulse.z = 0.0f;
 }

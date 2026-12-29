@@ -41,7 +41,7 @@ typedef struct {
 
 extern MotionSound D_8002DC64[];
 extern s32 D_80052768;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern f32 gFrameDelta;
 s32 playSound(s16, void *, s32);
 void *play_sound_at(void *, s32, s16);
@@ -101,7 +101,7 @@ void func_8024D44C(MotionEvent *event)
         }
         break;
     case 2:
-        for (i = 0; i < D_80052774; i++) {
+        for (i = 0; i < gFrameTicks; i++) {
             if (motion->ramp < 300) {
                 motion->ramp++;
             } else {
@@ -133,7 +133,7 @@ void func_8024D44C(MotionEvent *event)
         }
         break;
     case 4:
-        for (i = 0; i < D_80052774; i++) {
+        for (i = 0; i < gFrameTicks; i++) {
             if (motion->ramp != 0) {
                 motion->ramp--;
             } else {

@@ -30,7 +30,7 @@ extern char D_2013E0[];
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern S_D_80030610 entryStats[];
-extern S_D_80030E40 D_80030E40;
+extern S_D_80030E40 gMotionAccum;
 extern s32 *gIconIds;
 extern s32 gLevelId;
 extern u16 statValue;
@@ -45,7 +45,7 @@ inline static const f32 inline_fn()
 }
 
 /**
- * Draws the level status screen: it queues the status icons selected by D_80030E40's flags down the
+ * Draws the level status screen: it queues the status icons selected by gMotionAccum's flags down the
  * left column, prints the level's entryStats figures and statValue with their icons on the right, and
  * draws the level's name (func_8025FD6C) centred at the top. Everything is tinted with the widget's
  * fade alpha, which set_hud_alpha applies at the end; the stats block is skipped on level 0x15.
@@ -66,7 +66,7 @@ void draw_status_screen(S_func_80227E00_arg0 *widget)
   f32 fade;
   f32 limit;
   f32 statY;
-  state = &D_80030E40;
+  state = &gMotionAccum;
   color = D_2013D8;
   count = 0;
   if (state->flags & 4)

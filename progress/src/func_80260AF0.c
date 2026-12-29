@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 playSound();
 s32 func_80268E6C();
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 extern char D_8007558C[];
 
 void func_80260AF0(s32 arg0, f32 arg1) {
-    if (!(D_80075534 & 4)) {
+    if (!(gCameraMotionMode & 4)) {
         playSound(0xE6, D_8007558C, 0);
         func_80268E6C(1, (s32) (arg1 * *(f32 *)0x20B438));
     }

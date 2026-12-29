@@ -9,7 +9,7 @@ typedef struct {
 } Player;
 typedef struct { u8 pad[0x8C]; s32 hit; void *object; } Collision;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 pad30; f32 matrix[3][3]; } Model;
-extern s32 gInputHeld, D_800458C8, D_80052774, gActiveModel, gTraceResult, D_8006A5B4;
+extern s32 gInputHeld, D_800458C8, gFrameTicks, gActiveModel, gTraceResult, D_8006A5B4;
 extern s32 gActorSlots[];
 extern Collision D_8006A510;
 extern Player gCameraMotion;
@@ -42,7 +42,7 @@ void func_802CB1D8(void) {
 
     left = (s32)func_802C9F60(pos);
     right = (s32)func_802CA1E4(pos);
-    D_800458C8 += D_80052774;
+    D_800458C8 += gFrameTicks;
     if (D_800458C8 >= 0x3D) {
         Vec3 *fromPtr = &from;
         f32 dy = *(f32 *)0x218684;

@@ -1,4 +1,4 @@
-extern char D_80052774[];
+extern char gFrameTicks[];
 typedef struct { u32 a, b, c; } V3;
 s32 playSound(s32, void *, s32);
 s32 func_8023204C(f32, f32, s32);
@@ -22,7 +22,7 @@ void func_8024E1F8(void *arg0) {
         *(V3 *)(s1 + 4) = *(V3 *)(s0 + 0x24);
         return;
     }
-    v0 = v1 + *(s32 *)((char *)&D_80052774);
+    v0 = v1 + *(s32 *)((char *)&gFrameTicks);
     *(s32 *)s1 = v0;
     if (v0 >= 6) {
         if ((u32)(*(u16 *)((char *)arg0 + 0x14) - 0x3A) < 2U) {

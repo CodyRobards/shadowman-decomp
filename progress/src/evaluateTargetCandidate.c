@@ -25,7 +25,7 @@ extern f32 gAimConeHalfAngle;
 extern s32 gAimSlot;
 extern View1EB4 *gView;
 extern s32 gAltViewActive;
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 extern Camera1EB4 gCamera;
 extern s32 D_800755F8;
 extern Actor1EB4 *gAimTargets[];
@@ -100,7 +100,7 @@ void evaluateTargetCandidate(Entry1EB4 *entry, Actor1EB4 *actor) {
         if (gAltViewActive == 0) {
             ang[0] += gCamera.pitch;
             NORM(ang[0])
-            if (D_800755F8 != 0 && (D_80075534 & 0x100)) {
+            if (D_800755F8 != 0 && (gCameraMotionMode & 0x100)) {
                 ang[0] -= 90.0f;
                 NORM(ang[0])
                 if (!(ang[0] > 335.0f || ang[0] < 25.0f)) {

@@ -13,7 +13,7 @@ typedef struct {
     Seq *seqs;
     s16 next[3];
 } Obj;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern s32 gBody;
 extern s32 D_8006A504;
 extern u8 gCamera[];
@@ -39,14 +39,14 @@ void func_8023DD00(u8 *arg0, Obj *obj) {
             }
             obj->flags[i] &= ~2;
             func_8022F9D8(&obj->seqs[obj->anims[obj->ids[i]].seq]);
-            obj->elapsed[i] += D_80052774;
+            obj->elapsed[i] += gFrameTicks;
             if (obj->ids[i] >= 0) {
                 if (obj->delay[i] == 0) {
                     s32 seq = obj->anims[obj->ids[i]].seq;
                     if (seq >= 0) {
                         s16 *len = obj->seqs[seq].len;
                         Link *link = a->link;
-                        obj->times[i] += D_80052774 * (D_8006A504 + 5);
+                        obj->times[i] += gFrameTicks * (D_8006A504 + 5);
                         if (*len < obj->times[i]) {
                             switch (a->mode) {
                             case 1:
@@ -66,7 +66,7 @@ void func_8023DD00(u8 *arg0, Obj *obj) {
                         }
                     }
                 } else {
-                    obj->delay[i] -= D_80052774 * (D_8006A504 + 5);
+                    obj->delay[i] -= gFrameTicks * (D_8006A504 + 5);
                     if (obj->delay[i] < 0) {
                         obj->delay[i] = 0;
                     }

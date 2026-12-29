@@ -3,12 +3,12 @@ extern s32 sendMessage(void *, void *, s32);
 extern s32 D_8002D1CC;
 extern Ent D_800596F0[];
 extern u8 D_80059738[];
-extern u16 D_80075534;
+extern u16 gCameraMotionMode;
 
 void func_8022B114(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     Ent *e;
     s32 *p;
-    if (!(D_80075534 & 4)) {
+    if (!(gCameraMotionMode & 4)) {
         Ent *q = D_800596F0;
         p = &D_8002D1CC;
         e = q + *p;

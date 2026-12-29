@@ -5,7 +5,7 @@ void func_8023981C(f32 *);
 s32 func_802398C8(s32, void *, s32);
 s32 func_80239974(void *, s32 *, void *);
 s32 anglesToMatrix(void *, void *);
-s32 func_80239C38(void *, s32 *);
+s32 buildRotationMatrix(void *, s32 *);
 void func_8025DD0C(s32, u8);
 void func_8025DD44(s32);
 extern s32 loadedObject;
@@ -26,7 +26,7 @@ void func_8025DD7C(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     temp_a0 = arg0 + 0x18;
     if (arg1 & 2)
     {
-      func_80239C38(temp_a0, &sp10);
+      buildRotationMatrix(temp_a0, &sp10);
       ;
       func_80239974(arg0 + 0x34, &sp10, arg0 + 0x34);
     }

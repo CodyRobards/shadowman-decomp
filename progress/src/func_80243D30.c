@@ -1,5 +1,5 @@
 typedef struct { unsigned char pad0[8]; s32 state; void *b; unsigned char pad10[8]; s32 lim; s32 d; unsigned char pad20[0x18]; s32 acc; } A;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern s32 func_80245684(A *);
 extern void func_80245614(A *);
 extern void playSound(s32,void *,s32);
@@ -14,9 +14,9 @@ if(func_80245684(a)) { playSound(0x170,(char*)b+0x24,0); a->acc=0; a->state=2; }
 break;
 case 0: break;
 case 2: {
-a->acc += D_80052774 * 4;
+a->acc += gFrameTicks * 4;
 if (a->lim < a->acc) a->state=3;
-{ f32 out[3]; transformVector(0.0f,0.0f,D_80052774 * 4,out,(char*)b+0x34);
+{ f32 out[3]; transformVector(0.0f,0.0f,gFrameTicks * 4,out,(char*)b+0x34);
 *(f32*)((char*)b+0x24)-=out[0]; *(f32*)((char*)b+0x28)-=out[1]; *(f32*)((char*)b+0x2C)-=out[2]; }
 break; }
 case 3: func_80245614(a); *(s16*)((char*)b+0x7A)=0; break;

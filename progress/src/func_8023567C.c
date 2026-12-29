@@ -39,7 +39,7 @@ typedef struct {
     SweepVec end, outDirection;
     f32 (*matrix)[3];
 } Sweep;
-extern Sweep D_800453D8;
+extern Sweep gCameraSweep;
 extern f32 D_8005EA40, D_8005EA44, D_8005EA48, D_8005EA4C, D_8005EA50;
 extern u16 D_8005EA5C;
 extern SweepTransform *D_8005EA60;
@@ -238,7 +238,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         D_8005EA68 = y + dy;
         D_8005EA6C = z + dz;
         if (pass >= 5) {
-            if (sweep == &D_800453D8) {
+            if (sweep == &gCameraSweep) {
                 func_802CB820();
             }
             break;

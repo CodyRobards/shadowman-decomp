@@ -3,7 +3,7 @@ extern s32 D_8004AEB0;
 extern s32 D_8004AEB4;
 extern s32 D_80052764;
 extern s32 D_8005276C;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern s32 D_8005277C;
 extern f32 gFrameDelta;
 extern f32 gEffectState;
@@ -15,18 +15,18 @@ void func_8022F084(void)
 
   D_8005276C += 1;
   D_80052764 += 1;
-  D_80052774 = D_8004AEB0;
+  gFrameTicks = D_8004AEB0;
   if (D_8004AEB0 >= 7) {
-    D_80052774 = 6;
+    gFrameTicks = 6;
   }
   a0 = D_8004AEB4;
   D_8004AEB4 = 0;
   D_8004AEB0 = 0;
   D_8005277C = a0;
   if (D_800458F0 != 0) {
-    D_80052774 = a0;
+    gFrameTicks = a0;
   }
-  gFrameDelta = (f32)D_80052774;
+  gFrameDelta = (f32)gFrameTicks;
   p = &gEffectState;
   p[5] = gFrameDelta;
   if (gFrameDelta < 0.0f) {

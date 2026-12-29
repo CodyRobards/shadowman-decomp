@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec3_802BC4F0;
 typedef struct { u8 pad0[0x20]; Vec3_802BC4F0 v; f32 f; } Entry_802BC4F0;
 typedef struct { u8 pad0[0x1C]; u16 flags; u8 pad1E[0x26]; Entry_802BC4F0 *entries; } Obj_802BC4F0;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern s32 D_800755F8;
 f32 fabsf(f32);
 void setMem(Vec3_802BC4F0 *, s32, s32);
@@ -17,7 +17,7 @@ void func_802BC4F0(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, 
     setMem(&ang, 0, 0xC);
     if (arg1 == 0) {
         if (arg2->entries[arg0].f != 0.0f) {
-            for (i = 0; i < D_80052774; i++) {
+            for (i = 0; i < gFrameTicks; i++) {
                 arg2->entries[arg0].f = arg2->entries[arg0].f - arg2->entries[arg0].f * *(f32 *)0x218030;
             }
             if (fabsf(arg2->entries[arg0].f) < *(f32 *)0x218034) {
@@ -41,7 +41,7 @@ void func_802BC4F0(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, 
             if (ang.y > *(f32 *)0x218044) {
                 ang.y -= *(f32 *)0x218048;
             }
-            for (i = 0; i < D_80052774; i++) {
+            for (i = 0; i < gFrameTicks; i++) {
                 arg2->entries[arg0].f = arg2->entries[arg0].f + (*(f32 *)0x21804C - arg2->entries[arg0].f) * *(f32 *)0x218050;
             }
         } else {
@@ -65,7 +65,7 @@ void func_802BC4F0(s32 arg0, s32 arg1, Obj_802BC4F0 *arg2, Vec3_802BC4F0 *arg3, 
             if (ang.y > *(f32 *)0x218064) {
                 ang.y -= *(f32 *)0x218068;
             }
-            for (i = 0; i < D_80052774; i++) {
+            for (i = 0; i < gFrameTicks; i++) {
                 arg2->entries[arg0].f = arg2->entries[arg0].f + (*(f32 *)0x21806C - arg2->entries[arg0].f) * *(f32 *)0x218070;
             }
         }

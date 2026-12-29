@@ -5,7 +5,7 @@ typedef struct { s32 frame; u8 pad[0xC]; Anim8024B4B0 *anim; } Part8024B4B0;
 typedef struct { u32 state; s32 timer; } State8024B4B0;
 typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[4]; f32 mtx[9]; V3 origin; Def8024B4B0 *def; Part8024B4B0 *part; State8024B4B0 *state; } Obj8024B4B0;
 typedef struct { u8 pad[8]; Obj8024B4B0 *obj; } Arg8024B4B0;
-extern s32 D_80052774;
+extern s32 gFrameTicks;
 extern V3 D_8007558C;
 void playSound(s16, s32, s32);
 f32 func_802369D8(V3 *, V3 *);
@@ -35,9 +35,9 @@ void func_8024B4B0(Arg8024B4B0 *arg0) {
         break;
     case 1:
         if (dist < obj->def->range * *(f32 *)0x202E64) {
-            st->timer -= D_80052774;
+            st->timer -= gFrameTicks;
             if (st->timer <= 0) {
-                part->frame += D_80052774;
+                part->frame += gFrameTicks;
                 st->timer = anim->delay;
             }
             if (part->frame >= anim->count - 1) {
@@ -58,9 +58,9 @@ void func_8024B4B0(Arg8024B4B0 *arg0) {
         break;
     case 3:
         if (obj->def->range * *(f32 *)0x202E6C < dist) {
-            st->timer -= D_80052774;
+            st->timer -= gFrameTicks;
             if (st->timer <= 0) {
-                part->frame -= D_80052774;
+                part->frame -= gFrameTicks;
                 st->timer = anim->delay;
             }
             if (part->frame <= 0) {

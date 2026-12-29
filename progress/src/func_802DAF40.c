@@ -10,7 +10,7 @@ extern u8 D_80046391;
 extern u16 D_80046392;
 extern s32 D_80046394;
 extern u8 D_8004AE08[];
-extern s32 D_800590C0;
+extern s32 gPadPressed;
 s32 func_80236450(void *, s32);
 void memBlockFree(s32);
 void func_8022953C(void *);
@@ -29,7 +29,7 @@ void func_802DAF40(Obj *obj) {
         } else if (D_80046392 > 210.0f) {
             alpha = 255.0f - (D_80046392 - 210.0f) * 8.5f;
         } else {
-            if (D_8000030C == 1 && (D_800590C0 & 0x9000)) {
+            if (D_8000030C == 1 && (gPadPressed & 0x9000)) {
                 D_80046392 = 0xD1;
             }
             alpha = 0xFF;

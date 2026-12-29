@@ -40,7 +40,7 @@ typedef struct {
     s32 unk_0;
     f32 unk_4;
 } Time_802A1DE0;
-void func_80239C38(f32 *, f32 *);
+void buildRotationMatrix(f32 *, f32 *);
 void func_8025DCDC(u8, u8, u8, u8);
 void func_8025DD7C(Rec_802A1DE0 *, s32, s32, s32);
 s32 acquireObject(s32);
@@ -81,7 +81,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
             }
             rec.unk_70 = first;
         }
-        func_80239C38(&obj->unk_24, rec.mtx);
+        buildRotationMatrix(&obj->unk_24, rec.mtx);
         if (!(obj->unk_72 & 2)) {
             u32 alpha;
             x_2 = obj->unk_0C;
