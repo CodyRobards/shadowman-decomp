@@ -1,9 +1,17 @@
+/* 3D vector used for light and model geometry. */
 typedef struct { f32 x, y, z; } Vec;
+/* Model vertex position stored as 16-bit coordinates. */
 typedef struct { s16 x, y, z; } SVec;
+/* Transform matrix: 3 rotation rows plus a translation vector. */
 typedef struct { f32 m[3][3]; Vec t; } Mtx43;
+/* A cone spot light: world position, range, inner/outer cone radii, peak
+ * intensity and a rotation matrix whose third column is the direction it points. */
 typedef struct { Vec pos; f32 range, outer, inner, intensity; f32 m[3][3]; } Spot;
+/* One corner of a model: v indexes the model's vertices, c its shades. */
 typedef struct { u16 v, st, c; } Corner;
+/* A palette shade entry the light brightens. */
 typedef struct { u8 pad0[4]; u8 r, g, b, a; } Shade;
+/* Model geometry: bounding sphere centre, the vertex/corner/shade arrays and counts. */
 typedef struct {
     u8 pad00[0xC];
     SVec center;
@@ -19,22 +27,33 @@ typedef struct {
     u16 num34;
     u16 numCorners;
 } Model;
+/* A placed instance: world position, transform matrix and the model it draws. */
 typedef struct { u8 pad00[0x24]; Vec pos; u8 pad30[4]; Mtx43 m; Model *model; } Instance;
 u8 *allocBuffer(s32);
 void freeBuffer(void *);
 void transform_vec3(Vec *, Vec *, Mtx43 *);
 void transform_point_to_local(Vec *, Vec *, Mtx43 *);
 
+/**
+ * Adds one spot light's contribution to an instance's model shades.
+ *
+ * Rejects the instance when its bounding sphere is outside the light's reach or
+ * behind it, then brings the light into the instance's local space and tests
+ * every vertex against the cone: each vertex's falloff (0..255) goes into a
+ * scratch buffer, and non-zero values are added to the corner shades, clamped at
+ * 255. The scratch buffer is only released when something was lit.
+ */
 void apply_spot_light_to_instance(Instance *obj, Spot *spot)
 {
     Vec dir, pos, d;
     Model *model = obj->model;
-    s32 hits = 0;
+    s32 litCount = 0;
     u8 *buf = allocBuffer(model->numVerts);
     u8 *out = buf;
-    f32 t, r, dot, slope, scale, inner, inv;
-    SVec *v;
-    s32 n;
+    /* t and r are reused scratch: squared distance/squared limit first, then falloff/range. */
+    f32 t, r, dot, slope, maxLight, inner, invRange;
+    SVec *vert;
+    s32 vertsLeft;
 
     if (buf == NULL) return;
     dir.x = spot->m[0][2];
@@ -56,57 +75,57 @@ void apply_spot_light_to_instance(Instance *obj, Spot *spot)
     r = spot->range;
     slope = (spot->outer - spot->inner) / r;
     inner = spot->inner;
-    scale = spot->intensity * 255.0f;
+    maxLight = spot->intensity * 255.0f;
     transform_vec3(&dir, &dir, &obj->m);
-    inv = 1.0f / r;
+    invRange = 1.0f / r;
     pos = spot->pos;
     transform_point_to_local(&pos, &pos, &obj->m);
-    n = model->numVerts;
-    v = model->verts;
-        while (--n != -1) {
-        s32 a;
-        d.x = v->x - pos.x;
-        d.y = v->y - pos.y;
-        d.z = v->z - pos.z;
+    vertsLeft = model->numVerts;
+    vert = model->verts;
+        while (--vertsLeft != -1) {
+        s32 amount;
+        d.x = vert->x - pos.x;
+        d.y = vert->y - pos.y;
+        d.z = vert->z - pos.z;
         dot = dir.x * d.x + dir.y * d.y + dir.z * d.z;
-        a = 0;
+        amount = 0;
         if (dot > 50.0f && dot < r) {
-            f32 dist, rad;
-            dist = d.x * d.x + d.y * d.y + d.z * d.z - dot * dot;
-            if (dist < 0.0f) dist = 0.0f;
-            rad = inner + dot * slope;
-            if (dist < rad * rad) {
-                t = 1.0f - sqrtf(dist) / rad;
+            f32 perpDist2, coneRadius;
+            perpDist2 = d.x * d.x + d.y * d.y + d.z * d.z - dot * dot;
+            if (perpDist2 < 0.0f) perpDist2 = 0.0f;
+            coneRadius = inner + dot * slope;
+            if (perpDist2 < coneRadius * coneRadius) {
+                t = 1.0f - sqrtf(perpDist2) / coneRadius;
                 t *= t;
-                t *= 1.0f - dot * inv;
-                t *= scale;
-                a = t;
-                if (a) hits++;
+                t *= 1.0f - dot * invRange;
+                t *= maxLight;
+                amount = t;
+                if (amount) litCount++;
             }
         }
-        *out++ = a;
-        v++;
+        *out++ = amount;
+        vert++;
     }
-    if (hits) {
-        Corner *c = model->corners;
+    if (litCount) {
+        Corner *corner = model->corners;
         Shade *shades = model->shades;
-        s32 k = model->numCorners;
-        while (--k != -1) {
-            s32 a = buf[c->v];
-            if (a) {
-                Shade *s = &shades[c->c];
-                s32 t;
-                t = s->r + a;
-                if (t > 255) t = 255;
-                s->r = t;
-                t = s->g + a;
-                if (t > 255) t = 255;
-                s->g = t;
-                t = s->b + a;
-                if (t > 255) t = 255;
-                s->b = t;
+        s32 cornersLeft = model->numCorners;
+        while (--cornersLeft != -1) {
+            s32 amount = buf[corner->v];
+            if (amount) {
+                Shade *shade = &shades[corner->c];
+                s32 total;
+                total = shade->r + amount;
+                if (total > 255) total = 255;
+                shade->r = total;
+                total = shade->g + amount;
+                if (total > 255) total = 255;
+                shade->g = total;
+                total = shade->b + amount;
+                if (total > 255) total = 255;
+                shade->b = total;
             }
-            c++;
+            corner++;
         }
         freeBuffer(buf);
     }
