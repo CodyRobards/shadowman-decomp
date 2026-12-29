@@ -20,7 +20,7 @@ M2C_UNK func_80234CE8(void *, s32);                 /* extern */
 M2C_UNK func_802397D0(void *);              /* extern */
 M2C_UNK func_8023981C(void *);                      /* extern */
 M2C_UNK func_80239864(M2C_UNK *, void *);           /* extern */
-M2C_UNK func_80239A3C(f32);                         /* extern */
+M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK func_8023AF20(void *);              /* extern */
 M2C_UNK func_8023AFD0(void *);                      /* extern */
 M2C_UNK func_8023B094(void *);                      /* extern */
@@ -106,7 +106,7 @@ typedef struct {
     s16 m14;
 } Obj;
 extern UpdateEntry D_00212078[];
-extern M2C_UNK D_8002D390;
+extern M2C_UNK gYawMatrix;
 extern u8 D_80031211;
 extern u8 D_80052777;
 extern s32 D_8005EA0C;
@@ -291,8 +291,8 @@ part2:
                 goto end;
             }
             func_802397D0(a->mtx);
-            func_80239A3C(a->m1C);
-            func_80239864(&D_8002D390, a->mtx);
+            buildYawMatrix(a->m1C);
+            func_80239864(&gYawMatrix, a->mtx);
             a->mtx[9] = a->pos[0];
             a->mtx[10] = a->pos[1];
             a->mtx[11] = a->pos[2];

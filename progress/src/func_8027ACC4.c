@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } V3;
 typedef struct { u8 pad0[0x1C]; f32 f1C; u8 pad20[4]; V3 pos; u8 pad30[4]; u8 rot[4]; } Obj;
 s32 randomNext();
 f32 yaw_between_points(V3 *, V3 *);
-void func_8023A0DC(f32, f32, f32, V3 *, void *);
+void transformVector(f32, f32, f32, V3 *, void *);
 void turn_body_yaw(f32);
 void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
 void func_802A5EC4(V3 *, V3 *, void *, s32, s32, s32);
@@ -29,7 +29,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     *(s32 *)&rot.z = 0;
     rot.y = gBody->f1C - *(f32 *)0x2144DC;
     zero = rot.x;
-    func_8023A0DC(arg0, zero, arg2, &off, gBody->rot);
+    transformVector(arg0, zero, arg2, &off, gBody->rot);
     off.x += gBody->pos.x;
     off.y += gBody->pos.y - arg1;
     off.z += gBody->pos.z;
@@ -59,7 +59,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
         { f32 bf; bf = (f32)b - *(f32 *)0x2144F4; out.y = (gCamera.pos.y - gBody->pos.y) + bf; }
         out.z = gCamera.pos.z - gBody->pos.z - t;
     } else {
-        func_8023A0DC(0.0f, 0.0f, -200.0f, &out, gBody->rot);
+        transformVector(0.0f, 0.0f, -200.0f, &out, gBody->rot);
     } } while (0); } while (0);
     func_802A5EC4(&off, &out, D_217B6C, 0, 1, gActor[0x40]);
     turn_body_yaw(*(f32 *)0x2144F8);

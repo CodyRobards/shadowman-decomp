@@ -24,7 +24,7 @@ typedef struct { u8 pad0[4]; u16 flags; u8 pad6[0x32]; } Surface;
 typedef struct { u8 pad0[4]; s16 index; u8 pad6[0x2A]; Surface *surfaces; } World;
 
 void transform_vec3(Vec3f *, Vec3f *, f32 *);
-void func_8023A0DC(f32, f32, f32, Vec3f *, f32 *);
+void transformVector(f32, f32, f32, Vec3f *, f32 *);
 s32 func_802BA800(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
 extern Sphere D_80044EB0[];
@@ -60,7 +60,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
 
     for (i = 0; i < 15; i++) {
         if (D_800453D8.entries[i].active != NULL) {
-            func_8023A0DC(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], gCamera.rot);
+            transformVector(D_80044EB0[i].pos.x, D_80044EB0[i].pos.y, D_80044EB0[i].pos.z, &pos[i], gCamera.rot);
             pos[i].x += gCamera.pos.x;
             pos[i].y += gCamera.pos.y;
             pos[i].z += gCamera.pos.z;

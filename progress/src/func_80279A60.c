@@ -61,15 +61,15 @@ extern S_D_80075568_Layout gCamera;
 extern s32 D_8007B0F8;
 extern f32 D_8007B0F0;
 extern f32 D_8007B0F4;
-extern f32 D_8002D390;
+extern f32 gYawMatrix;
 extern f32 D_80031C6C;
 
 s32 randomNext(void);
 void func_802397D0(f32 *);
 void func_8023981C(f32 *);
-void func_80239A3C(f32);
+void buildYawMatrix(f32);
 void func_80239A94(f32);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void transformVector(f32, f32, f32, f32 *, void *);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
 f32 func_802712B0(f32, f32);
@@ -132,13 +132,13 @@ void func_80279A60(void) {
     }
     if (gActor->kind == 0x33) {
         D_8007B0F8 = 1;
-        func_8023A0DC(0.0f, 0.0f, 187.0f, &pos.x, gBody->m34);
+        transformVector(0.0f, 0.0f, 187.0f, &pos.x, gBody->m34);
         pos.x += gBody->x24;
         pos.y += gBody->y28 - *(f32 *)0x214400;
         pos.z += gBody->z2C;
-        func_80239A3C(gBody->f1C + *(f32 *)0x214404);
+        buildYawMatrix(gBody->f1C + *(f32 *)0x214404);
         func_80239A94(gBody->f20 + *(f32 *)0x214408);
-        func_802397D0(&D_8002D390);
+        func_802397D0(&gYawMatrix);
         func_8023981C(&D_80031C6C);
         *(Vec3 *)((u8 *)&D_80031C6C - 0x1C) = pos;
     }

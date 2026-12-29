@@ -1,5 +1,5 @@
 typedef struct { f32 x, y, z; } V3;
-void func_8023A0DC(f32, f32, f32, V3 *, void *);
+void transformVector(f32, f32, f32, V3 *, void *);
 s32 func_8023E724();
 s32 func_802A5EC4();
 extern s32 D_217BCC;
@@ -25,7 +25,7 @@ void func_8028D4D4(void)
     zero.x = zero.y = zero.z = z;
     func_8023E724(D_8007AF84, 0xF, &zero, &res);
     k = *(f32 *)0x215428;
-    func_8023A0DC(z, z, k, &out, gBody + 0x34);
+    transformVector(z, z, k, &out, gBody + 0x34);
   }
   base = gCamera;
   delta.x = *(f32 *)(base + 0x24) - *(f32 *)(gBody + 0x24);

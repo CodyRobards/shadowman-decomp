@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK func_802398C8(M2C_UNK *, M2C_UNK *, void *); /* extern */
-M2C_UNK func_80239A3C(f32);                         /* extern */
+M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK func_80239A94(f32);                         /* extern */
 M2C_UNK func_8023B630(void *, M2C_UNK *, void *);   /* extern */
 M2C_UNK func_8026E26C(M2C_UNK);                     /* extern */
 s32 func_8026E2F4(M2C_UNK);                         /* extern */
-extern M2C_UNK D_8002D390;
+extern M2C_UNK gYawMatrix;
 extern M2C_UNK D_8002D3C0;
 extern f32 gFrameDelta;
 
@@ -44,8 +44,8 @@ void func_80257A6C(void *arg0) {
                 func_80239A94(*(f32 *)0x2037AC);
                 func_802398C8(&D_8002D3C0, sp10, temp_s0 + 0x34);
             } else {
-                func_80239A3C(*(f32 *)0x2037B0);
-                func_802398C8(&D_8002D390, sp10, temp_s0 + 0x34);
+                buildYawMatrix(*(f32 *)0x2037B0);
+                func_802398C8(&gYawMatrix, sp10, temp_s0 + 0x34);
             }
             M2C_FIELD(temp_s1, s32 *, 0) = 3;
             return;
@@ -87,8 +87,8 @@ case1_six:
             func_80239A94(-M2C_FIELD(temp_s1, f32 *, 8));
             func_802398C8(&D_8002D3C0, sp10, temp_s0 + 0x34);
         } else {
-            func_80239A3C(M2C_FIELD(temp_s1, f32 *, 8));
-            func_802398C8(&D_8002D390, sp10, temp_s0 + 0x34);
+            buildYawMatrix(M2C_FIELD(temp_s1, f32 *, 8));
+            func_802398C8(&gYawMatrix, sp10, temp_s0 + 0x34);
         }
         break;
     }

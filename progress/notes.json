@@ -59585,14 +59585,6 @@
   "handoff_inputs": "a366fff4349f3e3faf6b2e1df732d7daee22cd49a38b0baedd0590b2567b259d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:44d4c65953cd8859918dd96c1890de210be9296b0981d27b379909b353ba97f2"
  },
  {
-  "function": "func_8023A0DC",
-  "text": "Matched definition here is `void func_8023A0DC(f32, f32, f32, void *, void *)`: three floats in $fa0/$fa1/$a2-bits, output pointer in $a3, fifth argument (source matrix pointer) at 0x10($sp). Callers must declare this exact 5-arg prototype; a 4-arg prototype produces wrong call setup. Verified at call site func_802BA3A8: 245 -> 60 with prototype fix, then 40 after removing frame-pad hack.",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795816886.5310564,
-  "score_before": 0,
-  "score_after": 0
- },
- {
   "function": "func_802BA3A8",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 22; 8 differing rows (8 register; advisory).\nTarget: lwc1 $f3, 0x24($s0)\nCandidate: lwc1 $f2, 0x24($s0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mul.s $f22, $f22, $f4\n  = lui $v0, 0x8007\nr T: lwc1 $f3, 0x24($s0) | C: lwc1 $f2, 0x24($s0)\n  = lwc1 $f0, 0x18($sp)\nr T: lwc1 $f2, 0x28($s0) | C: lwc1 $f1, 0x28($s0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMajor progress from historical 245: matched callee prototype is `void func_8023A0DC(f32,f32,f32,void*,void*)` (5 args; see matched func_8023A0DC). Call must be `func_8023A0DC(arg0,arg1,arg2,t,D_80075598+4)`: output pointer in a3, global pointer spilled as 5th stack arg. Removing the old `u8 pad[8]; if(0) pad[0]=0;` frame hack shrinks frame from 0x50 to target 0x48. Best revision fbf4839929bbda08b02a scores 40 (63 insns, 8 FPR-only rows). Tried w/o improvement: temporaries, pointer p=f+9, operand reversal, statement permutations, prototype return-type variants, flags/other compilers, all local-repair families. Remaining diff: target FPRs for the three float adds are f3/f2/f1; ours f2/f1/f3 (normalized).\n\nBest 40 (revision fbf4839929bbda08b02a; 63 insns, only 8 FPR-allocation rows differ). Key fixes already applied: exact 5-arg prototype of func_8023A0DC and removal of old frame-pad hack (245 -> 60 -> 40). Tried without further gain: temporaries, pointer forms, operand reversal, statement/computation permutations, do-while scopes, prototype return types, all flag variants, 5 other compilers, all local-repair families, prove_chain. Target normalized FPRs for the three adds: sum1 f3, sum2 f2, t2 f1; ours: f2, f1, f3.",
   "by": "opencode-hy4-flash-free-16",
@@ -122303,6 +122295,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
  },
  {
+  "function": "update_camera_mode0",
+  "text": "Baseline 1790 (revision a04e31790b4c1293ad87). First mismatch at row 41: in the third matrix dot product, target loads matrix element 8($v1) then vector 8($v0) with mul.s $f9,$f6,$f9; candidate loads them in the other order with mul.s $f9,$f9,$f6 \u2014 so the target's C spells the product operands in the opposite order from the m2c draft, at least for the z terms. Tried swapping ALL operands of the three dot products to matrix*vector: 1910 (worse); only-row1 swap: 1805 (worse). Untested: swapping operand order per-term individually (e.g. only the third term of each product, matching the mixed pattern already present in the draft: terms 1,2 are vector*matrix, term 3 is matrix*vector).",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796859208.603764,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+ },
+ {
   "function": "func_802A5C9C",
   "text": "Correct signed form (rev 5972b465f0d9cef0b31c) scores 900: only diff is 9 inserted divmod trap insns (bnez arg1/break7, -1 and INT_MIN overflow guards) around target bare signed div/mfhi. Unsigned % variant 2515 (bad float->u32 conv + .rdata). Saved_best 530 is the old float-div/sub shape \u2014 semantically wrong vs target (target stores remainder via mtc1/cvt.s.w/swc1, no sub.s). Blocker is compiler profile (divmodsi4 zero/overflow checks), not C.\nSigned (s32)t%arg1 correct form 900 (traps only); unsigned % 2515.\nSigned form matches all target insns except 9 inserted trap rows.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -126417,6 +126418,15 @@
   "score_before": 440,
   "score_after": 440,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5c88ac90749427979862f63dbfecd66e74760f8c22db7bbe339049203af064be"
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "Best 1790 rev 9545f0db. Diff sites: row41 dot3 load/mul order, sp20 f0/f1 allocation rows73-99, swc1 in bc1f delay slot, lb via $a0 base vs folded D_80059098 symbol.\nSwapping temp_fv1 third-term operands to mat*vec: 2210 worse. Reverted.\n1790 baseline kept (44 diff rows).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796885899.5449457,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
  },
  {
   "function": "func_802DB324",
@@ -136474,6 +136484,15 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:87d044647b86a4b75bc73db13167c5d5ada1d665ee5ca528c2559515693718fc"
  },
  {
+  "function": "update_camera_mode0",
+  "text": "Score 10; only 2 reg rows differ. Target lwc1 $f0,0x28($s0)/sub.s $f0,$f0,$f2; ours lwc1 $f1,0x28($s0)/sub.s $f0,$f1,$f2. k=$f3, rot[1]=$f2, ad=$f1, rate=$f20 already match. Edits making tgt[1] short-lived renumber pseudos and move k to $f2 (score 140). Need coalescing change without pseudo renumber, or profile where $f0 is globally allocatable.",
+  "by": "opencode-hy4-flash-15",
+  "created_at": 1797499231.1854656,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+ },
+ {
   "function": "func_8024423C",
   "text": "Best 1375 (96.8%, 442 target insns vs 439 ours), never matched after 91 attempts/14 agents. Two concrete divergences found this session:\n(1) Jump table jtbl_2028B0. ROM words = [0x802448F0, 0x802442A4, 0x802443FC, 0x802448F0, 0x802448F0]; generated = [0x802442B4, 0x802442A4, 0x802443FC, 0x802448E4, 0x802448C4]. 0x802448F0 is `addiu $v0,$zero,1` falling into the common restore/return at 0x802448F4; so ROM states 0/3/4 all share the plain `return 1` epilogue, while our case 0 returns 0 and case 4 carries side effects. IMPORTANT: simply deleting the case 0/3/4 bodies (compile_patch c0ac32d2 -> 2500d81b) scored 6551, frame grew -0x98 -> -0xa0 and all saved registers were reshuffled \u2014 the internal .L802448D4 block (state=4, D_8002D488=0, D_80075510->state=2) must stay alive; it is reached from case 1 actor->phase!=0 and case 2 D_8006A9C4<=0, NOT from switch case 4.\n(2) Timer guard: target emits `addu $v1,$v1,$v0; addiu $v0,$zero,0x4B; slt $v0,$v0,$v1; beqz $v0,...; sw $v1,%lo(D_8006A9D0)($a0)`, ours emits `slti $v0,$v1,0x4C; bnez $v0,...`. Need a register-held 75 (not immediate) so GCC emits slt.\nWorse candidate explored (2500d81b, score 6551); saved_best 17102e62 restored as continuation.",
   "by": "opencode-hy4-flash-12",
@@ -137900,6 +137919,15 @@
   "score_before": 1535,
   "score_after": 1535,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:8b552f6ddaccf6a9496f228f726d7677d19eacdc1286d111a5ac1a70d7e0270b"
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "Best 10: 2 register diffs at row 143; target loads tgt[1] into $f0, ours into $f1. First block matches; 356+ trials never beat 10.",
+  "by": "opencode-hy4-flash-16",
+  "created_at": 1797515470.4131982,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
  },
  {
   "function": "func_8025ADD4",
@@ -142441,6 +142469,14 @@
   "score_after": 12900
  },
  {
+  "function": "update_camera_mode0",
+  "text": "Blocked, cannot get closer yet: the draft never compiles (undeclared D_8002D318/D_8002D314/D_80052770, literal float constants 0x2022FC..0x202328 that aren't valid C). No real score exists, so tuning compiles would be wasted. Need named f32 constants and typed externs first. Declarations to use: D_8002D2E0/D2F0/D300 (f32 arrays), D_8002D310 (s32 index), D_8002D314 (f32), D_8002D318 (s32 flag), D_8002D360 (f32 matrix-like, offsets 0..0x20), D_80052770 (s32 array, field at +4), D_80058F08 (s8 fields at 0x190/0x191), D_800590B0 (s32 bitmask), D_8005EA20 (f32[3]), D_80074BC0 (f32), D_80075568 (f32 array, offsets 0x24..0x2C). Next step: read the rodata at 0x2022FC..0x202328 and declare those as f32 constants via edit_context, then compile the first branch (D_8002D318 != 0) alone.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795545629.8580537,
+  "score_before": 12429,
+  "score_after": 12429
+ },
+ {
   "function": "func_801187E0",
   "text": "Resumed function and tried load-before-store local repair; score improved 12411 to 11875. Subsequent address-hoist probes scored 13249 and were discarded.\nCaller target frame is 0x80 with six saved s-registers; candidate frame 0xB0 with more live locals. Direct callee func_80118D24 is empty stub and is now blocking accurate argument lowering.",
   "by": "codex-gpt-6-luna-low-1",
@@ -145486,6 +145522,14 @@
   "score_before": 20267,
   "score_after": 20267,
   "handoff_inputs": "5e9980fa89b48fb4fe807b73a5d022d9953d2caf6b725058f1e8c12d457deab2:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e09105962d1f84b8368b5fe0d97a52ef3cf12f14a59d0895ad3c2798c77e102e"
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ran out of effort budget). Inherited draft does not compile: undeclared D_8002D318/D_8002D314/D_80052770 and literal float constants 0x2022FC..0x202328 must become named f32 constants. Fix compile errors first, then tune.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795877460.2014332,
+  "score_before": 10515,
+  "score_after": 10515
  },
  {
   "function": "update_actor_behaviour",
@@ -149405,6 +149449,15 @@
   "created_at": 1796231050.2944303,
   "score_before": 22949,
   "score_after": 22949
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "Data evidence: D_8002D318 s32, D_8002D314 f32, D_80052774 s32, D_8002D360 and D_8005EA20 are f32 arrays. D_8002D2E0/D2F0/D300 likely float arrays. Rewrite did not improve; saved best restored.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796232193.6002944,
+  "score_before": 16400,
+  "score_after": 16400,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
  },
  {
   "function": "update_actor_behaviour",
@@ -154477,6 +154530,15 @@
   "score_before": 4030,
   "score_after": 4030,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e09105962d1f84b8368b5fe0d97a52ef3cf12f14a59d0895ad3c2798c77e102e"
+ },
+ {
+  "function": "update_camera_mode0",
+  "text": "Saved 57abe4a3c7d51cee41d3 at 3351 (from 7585). Matched callee func_802399E4 takes one float and returns void. Float table indexing, corrected D_80075568 pointer, and storing both complemented sp20 angles removed operand errors (6311); wrap-first if/else restored the FP branches (3856 then 3351). Remaining blocks are matrix/position scheduling, load ordering near angle stores, and stick byte base addressing. Next step: test an inline Vec3 matrix multiplication using a typed f32 (*)[3] and keep the result copies as struct assignments, with D_80075568+0x24 represented by a position member.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796511326.7013013,
+  "score_before": 7585,
+  "score_after": 3351,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
  },
  {
   "function": "func_80116790",
@@ -162460,73 +162522,11 @@
   "score_after": 407
  },
  {
-  "function": "update_camera_mode0",
-  "text": "Baseline 1790 (revision a04e31790b4c1293ad87). First mismatch at row 41: in the third matrix dot product, target loads matrix element 8($v1) then vector 8($v0) with mul.s $f9,$f6,$f9; candidate loads them in the other order with mul.s $f9,$f9,$f6 \u2014 so the target's C spells the product operands in the opposite order from the m2c draft, at least for the z terms. Tried swapping ALL operands of the three dot products to matrix*vector: 1910 (worse); only-row1 swap: 1805 (worse). Untested: swapping operand order per-term individually (e.g. only the third term of each product, matching the mixed pattern already present in the draft: terms 1,2 are vector*matrix, term 3 is matrix*vector).",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796859208.603764,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Best 1790 rev 9545f0db. Diff sites: row41 dot3 load/mul order, sp20 f0/f1 allocation rows73-99, swc1 in bc1f delay slot, lb via $a0 base vs folded D_80059098 symbol.\nSwapping temp_fv1 third-term operands to mat*vec: 2210 worse. Reverted.\n1790 baseline kept (44 diff rows).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796885899.5449457,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Score 10; only 2 reg rows differ. Target lwc1 $f0,0x28($s0)/sub.s $f0,$f0,$f2; ours lwc1 $f1,0x28($s0)/sub.s $f0,$f1,$f2. k=$f3, rot[1]=$f2, ad=$f1, rate=$f20 already match. Edits making tgt[1] short-lived renumber pseudos and move k to $f2 (score 140). Need coalescing change without pseudo renumber, or profile where $f0 is globally allocatable.",
-  "by": "opencode-hy4-flash-15",
-  "created_at": 1797499231.1854656,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Best 10: 2 register diffs at row 143; target loads tgt[1] into $f0, ours into $f1. First block matches; 356+ trials never beat 10.",
-  "by": "opencode-hy4-flash-16",
-  "created_at": 1797515470.4131982,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Blocked, cannot get closer yet: the draft never compiles (undeclared D_8002D318/D_8002D314/D_80052770, literal float constants 0x2022FC..0x202328 that aren't valid C). No real score exists, so tuning compiles would be wasted. Need named f32 constants and typed externs first. Declarations to use: D_8002D2E0/D2F0/D300 (f32 arrays), D_8002D310 (s32 index), D_8002D314 (f32), D_8002D318 (s32 flag), D_8002D360 (f32 matrix-like, offsets 0..0x20), D_80052770 (s32 array, field at +4), D_80058F08 (s8 fields at 0x190/0x191), D_800590B0 (s32 bitmask), D_8005EA20 (f32[3]), D_80074BC0 (f32), D_80075568 (f32 array, offsets 0x24..0x2C). Next step: read the rodata at 0x2022FC..0x202328 and declare those as f32 constants via edit_context, then compile the first branch (D_8002D318 != 0) alone.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795545629.8580537,
-  "score_before": 12429,
-  "score_after": 12429
- },
- {
-  "function": "update_camera_mode0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (ran out of effort budget). Inherited draft does not compile: undeclared D_8002D318/D_8002D314/D_80052770 and literal float constants 0x2022FC..0x202328 must become named f32 constants. Fix compile errors first, then tune.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795877460.2014332,
-  "score_before": 10515,
-  "score_after": 10515
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Data evidence: D_8002D318 s32, D_8002D314 f32, D_80052774 s32, D_8002D360 and D_8005EA20 are f32 arrays. D_8002D2E0/D2F0/D300 likely float arrays. Rewrite did not improve; saved best restored.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796232193.6002944,
-  "score_before": 16400,
-  "score_after": 16400,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
- },
- {
-  "function": "update_camera_mode0",
-  "text": "Saved 57abe4a3c7d51cee41d3 at 3351 (from 7585). Matched callee func_802399E4 takes one float and returns void. Float table indexing, corrected D_80075568 pointer, and storing both complemented sp20 angles removed operand errors (6311); wrap-first if/else restored the FP branches (3856 then 3351). Remaining blocks are matrix/position scheduling, load ordering near angle stores, and stick byte base addressing. Next step: test an inline Vec3 matrix multiplication using a typed f32 (*)[3] and keep the result copies as struct assignments, with D_80075568+0x24 represented by a position member.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796511326.7013013,
-  "score_before": 7585,
-  "score_after": 3351,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:499c17338c99b52d6fd02ef9fa49e8e58201c8b367e639471f860b738f4e9780"
+  "function": "transformVector",
+  "text": "Matched definition here is `void func_8023A0DC(f32, f32, f32, void *, void *)`: three floats in $fa0/$fa1/$a2-bits, output pointer in $a3, fifth argument (source matrix pointer) at 0x10($sp). Callers must declare this exact 5-arg prototype; a 4-arg prototype produces wrong call setup. Verified at call site func_802BA3A8: 245 -> 60 with prototype fix, then 40 after removing frame-pad hack.",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795816886.5310564,
+  "score_before": 0,
+  "score_after": 0
  }
 ]

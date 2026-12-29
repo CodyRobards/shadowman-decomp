@@ -8,7 +8,7 @@ void func_8027003C(void);
 void func_8027006C(void);
 void func_80284A00(void);
 void func_8023B714(void *, void *, void *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 void func_80272830(void *, void *, s32, s32, s32, s32);
 
 void func_802847D0(void) {
@@ -32,7 +32,7 @@ void func_802847D0(void) {
     gBody->rot.y = (s32)randomNext() % 360;
     gBody->rot.z = 0.0f;
     func_8023B714(&gBody->rot, mtx, &gBody->pos);
-    func_8023A0DC(0.0f, 0.0f, (s32)randomNext() % gActor->unk9C, &v, mtx);
+    transformVector(0.0f, 0.0f, (s32)randomNext() % gActor->unk9C, &v, mtx);
     gActor->unkA2 = 1;
     gActor->unkA8 = 1;
     gBody->rot.y = (s32)randomNext() % 360;

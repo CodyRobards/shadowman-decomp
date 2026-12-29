@@ -1,5 +1,5 @@
 u32 randomNext(void);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void transformVector(f32, f32, f32, f32 *, void *);
 f32 func_802759C4(f32);
 void func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
 void func_802A5EC4(f32 *, f32 *, void *, s32, s32, s32);
@@ -29,7 +29,7 @@ void func_802866B0(f32 x, f32 height) {
     zero = off.x;
     off.y = *(f32 *)(gBody + 0x1C) - *(f32 *)0x214F70;
     *(s32 *)&off.z = 0;
-    func_8023A0DC(x, zero, 165.0f, &pos.x, gBody + 0x34);
+    transformVector(x, zero, 165.0f, &pos.x, gBody + 0x34);
     pos.x += *(f32 *)(gBody + 0x24);
     pos.y += *(f32 *)(gBody + 0x28) + height;
     pos.z += *(f32 *)(gBody + 0x2C);

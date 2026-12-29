@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } Vec3_8028633C;
 typedef struct { u8 pad[0x24]; f32 x, y, z; } Obj_8028633C;
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 void func_802403F8(void *, void *, f32, s32);
 void func_8026F8E8(Vec3_8028633C, Vec3_8028633C, s32, s32, s32);
 void func_80273FB8(void);
@@ -15,11 +15,11 @@ s32 func_8028633C(f32 arg0) {
     Vec3_8028633C sp38;
     s32 mode;
 
-    func_8023A0DC(0.0f, 0.0f, 0.0f, &sp28, gBody + 0x34);
+    transformVector(0.0f, 0.0f, 0.0f, &sp28, gBody + 0x34);
     sp28.x += *(f32 *)(gBody + 0x24);
     sp28.z += *(f32 *)(gBody + 0x2C);
     sp28.y += *(f32 *)(gBody + 0x28) + *(f32 *)0x214F5C;
-    func_8023A0DC(0.0f, 0.0f, 175.0f, &sp38, gBody + 0x34);
+    transformVector(0.0f, 0.0f, 175.0f, &sp38, gBody + 0x34);
     sp38.x += sp28.x;
     sp38.y += sp28.y;
     sp38.z += sp28.z;

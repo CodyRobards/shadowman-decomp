@@ -1,4 +1,4 @@
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 void func_802534E0(void *arg0, void *arg1)
 {
   int lit;
@@ -53,7 +53,7 @@ void func_802534E0(void *arg0, void *arg1)
     }
     while (var_a1 < count_s32);
   }
-  func_8023A0DC(var_fs0, var_fs0f, var_fs1f, &sp18, (char *)temp_s0 + 0x34);
+  transformVector(var_fs0, var_fs0f, var_fs1f, &sp18, (char *)temp_s0 + 0x34);
   *((f32 *) (((char *) arg1) + 0)) = var_fs0 + *((f32 *) (((char *) temp_s0) + 0x58));
   *((f32 *) (((char *) arg1) + 4)) = var_fs1 + *((f32 *) (((char *) temp_s0) + 0x58));
   *((f32 *) (((char *) arg1) + 8)) = var_fs0f + *((f32 *) (((char *) temp_s0) + 0x5C));

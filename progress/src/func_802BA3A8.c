@@ -1,5 +1,5 @@
 extern char D_8007559C[];
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 extern void *D_80075558;
 extern u8 D_80075598[];
 
@@ -9,7 +9,7 @@ void func_802BA3A8(f32 arg0, f32 arg1, f32 arg2) {
     s16 *g;
     f32 x, y, z;
 
-    func_8023A0DC(arg0, arg1, arg2, t, ((u8 *)&D_8007559C));
+    transformVector(arg0, arg1, arg2, t, ((u8 *)&D_8007559C));
     arg0 *= *(f32 *)0x217F34;
     arg1 *= *(f32 *)0x217F34;
     arg2 *= *(f32 *)0x217F34;

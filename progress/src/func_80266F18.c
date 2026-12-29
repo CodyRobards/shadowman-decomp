@@ -54,7 +54,7 @@ extern MotionOutput D_800453D8;
 extern const MotionMap gLevels[];
 
 f32 func_8011BA50(f32, f32);
-void func_8023A0DC(f32, f32, f32, MotionVec *, f32 *);
+void transformVector(f32, f32, f32, MotionVec *, f32 *);
 
 static inline f32 weight(f32 t, f32 decay) {
     if (t == 1.0f) {
@@ -81,7 +81,7 @@ void func_80266F18(MotionObject *obj) {
     index = D_80075518.index;
     entries = D_80075518.entries;
     decay = func_8011BA50(entries[index].factor, gFrameDelta);
-    func_8023A0DC(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
+    transformVector(entries[index].motion.x, entries[index].motion.y, entries[index].motion.z, &v, obj->matrix);
     len = D_8007BE08.x * D_8007BE08.x + D_8007BE08.y * D_8007BE08.y + D_8007BE08.z * D_8007BE08.z;
     if (D_8004541C || len > 1.0f) {
         external = 1;
@@ -119,7 +119,7 @@ void func_80266F18(MotionObject *obj) {
             v.y = v.y + -1.0f - D_80045418;
         }
     }
-    func_8023A0DC(D_80030E40.motion.x, D_80030E40.motion.y, D_80030E40.motion.z, &extra, obj->matrix);
+    transformVector(D_80030E40.motion.x, D_80030E40.motion.y, D_80030E40.motion.z, &extra, obj->matrix);
     v.x += extra.x;
     v.y += extra.y;
     v.z += extra.z;

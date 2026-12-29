@@ -1,5 +1,5 @@
 typedef struct { f32 x, y, z; } V3;
-void func_8023A0DC(f32, f32, f32, V3 *, void *);
+void transformVector(f32, f32, f32, V3 *, void *);
 s32 func_802A5EC4();
 extern s32 D_217C2C;
 extern char *gBody;
@@ -18,7 +18,7 @@ void func_8028D3D0(void)
     off.y = *(f32 *)(gBody + 0x1C) - k;
     off.z = 0.0f;
     z = off.x;
-    func_8023A0DC(z, z, 250.0f, &out, gBody + 0x34);
+    transformVector(z, z, 250.0f, &out, gBody + 0x34);
     out.x += *(f32 *)(gBody + 0x24);
     out.y += *(f32 *)(gBody + 0x28);
     out.z += *(f32 *)(gBody + 0x2C);

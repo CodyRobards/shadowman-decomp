@@ -3,7 +3,7 @@ extern u8 gCamera[];
 extern u8 *gActor;
 extern s32 D_217B0C;
 s32 randomNext(void);
-void func_8023A0DC(f32 a0, f32 a1, f32 a2, f32 *a3, u8 *a4);
+void transformVector(f32 a0, f32 a1, f32 a2, f32 *a3, u8 *a4);
 f32 func_802759C4(f32 a0);
 void func_802A5EC4(f32 *a0, f32 *a1, void *a2, s32 a3, s32 a4, s32 a5);
 
@@ -19,7 +19,7 @@ void func_8028E528(void) {
     f32 temp;
 
     sixty = 60;
-    func_8023A0DC(0.0f, 0.0f, 90.0f, sp18, gBody + 0x34);
+    transformVector(0.0f, 0.0f, 90.0f, sp18, gBody + 0x34);
     sp18[0] += *(f32 *)(gBody + 0x24);
     sp18[1] += *(f32 *)(gBody + 0x28) + *(f32 *)0x215528;
     sp18[2] += *(f32 *)(gBody + 0x2C);

@@ -22,7 +22,7 @@ extern O7FAD0 *gBody;
 extern S7FAD0 *gActor;
 extern s32 D_8007B110;
 extern s32 randomNext(void);
-extern void func_8023A0DC(f32, f32, f32, void *, void *);
+extern void transformVector(f32, f32, f32, void *, void *);
 extern void func_8023B714(void *, void *, void *);
 extern void func_8027003C(void);
 extern void func_8027006C(void);
@@ -54,7 +54,7 @@ void func_8027FAD0(void) {
         gBody->unk18.y = r % 360;
     }
     func_8023B714(&gBody->unk18, sp18, &gBody->unk24);
-    func_8023A0DC(0.0f, 0.0f, randomNext() % gActor->unk9C, sp48, sp18);
+    transformVector(0.0f, 0.0f, randomNext() % gActor->unk9C, sp48, sp18);
     gActor->unkA2 = (randomNext() & 0x3F) + 0x3F;
     gBody->unk18.y = randomNext() % 360;
     gActor->unk90 = 0;

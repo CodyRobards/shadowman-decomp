@@ -17,7 +17,7 @@ typedef struct {
 } Obj;
 typedef struct { u8 p0[8]; Obj *obj; u8 pC[8]; s16 unk14; } Arg;
 
-void func_8023A0DC(f32, f32, f32, Vec *, void *);
+void transformVector(f32, f32, f32, Vec *, void *);
 f32 func_802369D8(void *, Vec *);
 void func_80254840(Obj *, f32);
 u8 func_802546D0(Obj *, f32);
@@ -46,7 +46,7 @@ void func_80250834(Arg *arg0)
     switch (s->state) {
     case 0:
         func_8025A340(arg0);
-        func_8023A0DC(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &s->pos, obj->unk34);
+        transformVector(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &s->pos, obj->unk34);
         s->pos.x += obj->vel.x;
         s->pos.y += obj->vel.y;
         s->pos.z += obj->vel.z;

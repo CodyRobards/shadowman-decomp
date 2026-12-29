@@ -7,7 +7,7 @@ s32 func_80254840(void *, f32);
 s32 func_8026E2F4(s32);
 f32 func_802369D8(void *, void *);
 s32 playSound(s16, s32, s32);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 extern u8 D_8007558C[];
 
 void func_8024F920(Arg8024F920 *arg0) {
@@ -45,7 +45,7 @@ void func_8024F920(Arg8024F920 *arg0) {
             st->timer = st->limit;
             st->state = 5;
         }
-        func_8023A0DC((f32)step, 0.0f, 0.0f, &v, obj->mtx);
+        transformVector((f32)step, 0.0f, 0.0f, &v, obj->mtx);
         obj->pos.x += v.x;
         obj->pos.y += v.y;
         obj->pos.z += v.z;
@@ -65,7 +65,7 @@ void func_8024F920(Arg8024F920 *arg0) {
             st->timer = st->limit;
             st->state = 3;
         }
-        func_8023A0DC((f32)-step, 0.0f, 0.0f, &v, obj->mtx);
+        transformVector((f32)-step, 0.0f, 0.0f, &v, obj->mtx);
         obj->pos.x += v.x;
         obj->pos.y += v.y;
         obj->pos.z += v.z;

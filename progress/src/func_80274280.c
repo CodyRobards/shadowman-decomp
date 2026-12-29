@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad[0x24]; Vec3 pos; f32 unk30; f32 mtx[9]; } Cam;
 typedef struct { u8 pad[0x40]; u8 type; u8 pad41[3]; s32 flags; } Obj;
 typedef struct { u8 pad[0x38]; f32 height; u8 size; u8 pad3D[0x2F]; } TypeInfo;
-void func_8023A0DC(f32, f32, f32, Vec3 *, f32 *);
+void transformVector(f32, f32, f32, Vec3 *, f32 *);
 void func_802403D4(Vec3 *, Vec3 *, f32);
 extern TypeInfo gWeaponInfo[];
 extern s32 D_800311F0;
@@ -23,13 +23,13 @@ void func_80274280(void)
     if (flags & 0x04000000)
       goto clear;
     r_1 = 0.0f;
-    func_8023A0DC(r_1, r_1, r_1, &a, gBody->mtx);
+    transformVector(r_1, r_1, r_1, &a, gBody->mtx);
     a.x += gBody->pos.x;
     a.z += gBody->pos.z;
     a.y = (a.y) + ((gBody->pos.y + gWeaponInfo[gActor->type].height));
     zero = r_1;
     r_2 = gWeaponInfo[gActor->type].size;
-    func_8023A0DC(zero, zero, r_2, &b, gBody->mtx);
+    transformVector(zero, zero, r_2, &b, gBody->mtx);
     D_800311F0 = 1;
     b.x += a.x;
     b.y += a.y;

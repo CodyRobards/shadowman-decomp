@@ -6,11 +6,11 @@ typedef struct { VecB pos0; u8 pad0C[0x18]; VecB pos; } CamB;
 typedef struct { u8 pad0[0xC]; VecB pos0C; u8 pad18[0x54]; PathB *path; } TgtB;
 typedef struct { u8 pad0[8]; TgtB *actor; } ObjB;
 void calcAnglesToTarget(void *, void *, f32 *);
-void func_80239A3C(f32);
+void buildYawMatrix(f32);
 void transform_vec3(void *, void *, void *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 extern KindB gWeaponInfo[];
-extern s32 D_8002D390;
+extern s32 gYawMatrix;
 extern s32 gInputHeld;
 extern s16 D_80044EC6;
 extern s32 D_800458F0;
@@ -67,10 +67,10 @@ void func_802BB6C4(ObjB *arg0)
             if (a > 190.0f) rot.y -= 45.0f;
             else rot.y += 45.0f;
           }
-          func_80239A3C(rot.y);
+          buildYawMatrix(rot.y);
           if (D_800458F0 == 0) {
-            transform_vec3(&gCamera.pos0C, &m28, &D_8002D390);
-            func_8023A0DC(0.0f, 0.0f, -4.0f, &move, &D_8002D390);
+            transform_vec3(&gCamera.pos0C, &m28, &gYawMatrix);
+            transformVector(0.0f, 0.0f, -4.0f, &move, &gYawMatrix);
             gCamera.pos0C.x += move.x;
             gCamera.pos0C.z += move.z;
             if (gCamera.pos0C.y > 0.0f) gCamera.pos0C.y = 0.0f;
@@ -79,10 +79,10 @@ void func_802BB6C4(ObjB *arg0)
               gCamera.pos0C.x = 0.0f;
             }
             if (path->b3C != 3) {
-              func_80239A3C(rot.y + 180.0f);
-              transform_vec3(&actor->pos0C, &m28, &D_8002D390);
+              buildYawMatrix(rot.y + 180.0f);
+              transform_vec3(&actor->pos0C, &m28, &gYawMatrix);
               if (m28.z > 0.5f) {
-                func_8023A0DC(0.0f, 0.0f, -5.0f, &move, &D_8002D390);
+                transformVector(0.0f, 0.0f, -5.0f, &move, &gYawMatrix);
                 actor->pos0C.x += move.x;
                 actor->pos0C.y += move.y;
                 actor->pos0C.z += move.z;

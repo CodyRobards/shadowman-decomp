@@ -36,7 +36,7 @@ typedef struct
   f32 fcc;
   f32 fd0;
 } Camera;
-void func_8023A0DC(f32, f32, f32, Vec3f *, f32 *);
+void transformVector(f32, f32, f32, Vec3f *, f32 *);
 extern Camera *gView[];
 inline static void xform(Vec3f *out, Mtx34 *m, Vec3s *in, f32 *outX)
 {
@@ -70,7 +70,7 @@ s32 func_80231A5C(Obj *obj)
   xform(&world, &obj->mtx, inline_fn(&info->pos), &world.x);
   r = temp;
   D_8005EA2C_base = gView;
-  func_8023A0DC(world.x - D_8005EA2C_base[0]->pos.x, world.y - D_8005EA2C_base[0]->pos.y, world.z - D_8005EA2C_base[0]->pos.z, &view, D_8005EA2C_base[0]->rot);
+  transformVector(world.x - D_8005EA2C_base[0]->pos.x, world.y - D_8005EA2C_base[0]->pos.y, world.z - D_8005EA2C_base[0]->pos.z, &view, D_8005EA2C_base[0]->rot);
   if ((view.z + r) <= 0.0f)
   {
     return 1;

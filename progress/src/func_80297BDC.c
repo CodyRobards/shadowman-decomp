@@ -32,10 +32,10 @@ typedef struct
 } Quad97BDC;
 VtxS *func_8021E37C(s32);
 s32 func_8021E81C(void *, s32, s32, s32, s32, void *);
-s32 func_80239A3C(f32);
+s32 buildYawMatrix(f32);
 u8 *acquireObject(s32);
 extern u8 *loadedObject;
-extern f32 D_8002D390[3][3];
+extern f32 gYawMatrix[3][3];
 extern Vec3F *gView;
 extern f32 D_8007DB88[];
 inline static void mtxVec(f32 m00, f32 (*m)[3], Vec3F *out, Vec3F *in)
@@ -79,7 +79,7 @@ void func_80297BDC(Obj97BDC *arg0)
   {
     return;
   }
-  func_80239A3C(arg0->f28);
+  buildYawMatrix(arg0->f28);
   q.n = (s32) ((arg0->f54 / arg0->f50) * (*((f32 *) 0x215944)));
   if (q.n == 0)
   {
@@ -98,10 +98,10 @@ void func_80297BDC(Obj97BDC *arg0)
   q.v[3].y = 0.0f;
   q.v[3].z = arg0->f4C;
   c = ((u8) q.n) - 0x100;
-  m00 = D_8002D390[0][0];
+  m00 = gYawMatrix[0][0];
   for (i = 3; i != (-1); i--)
   {
-    mtxVec(m00, D_8002D390, &tmp, &q.v[i]);
+    mtxVec(m00, gYawMatrix, &tmp, &q.v[i]);
     vtx[i].x = (tmp.x + arg0->pos.x) - gView->x;
     vtx[i].y = (tmp.y + arg0->pos.y) - gView->y;
     vtx[i].z = (tmp.z + arg0->pos.z) - gView->z;

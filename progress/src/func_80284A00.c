@@ -1,5 +1,5 @@
 s32 randomNext();
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void transformVector(f32, f32, f32, f32 *, void *);
 void func_8023B714();
 void func_802776D8();
 typedef struct { u8 pad0[0x18]; f32 unk18; f32 unk1C; f32 unk20; f32 unk24; } S6A4FC;
@@ -15,7 +15,7 @@ void func_80284A00(void) {
     gBody->unk1C = randomNext() % 360;
     gBody->unk20 = 0;
     func_8023B714(&gBody->unk18, mtx, &gBody->unk24, gBody);
-    func_8023A0DC(0.0f, 0.0f, randomNext() % gActor->unk9E, out, mtx);
+    transformVector(0.0f, 0.0f, randomNext() % gActor->unk9E, out, mtx);
     gActor->pos[0] = gActor->base[0] + out[0];
     gActor->pos[1] = gActor->base[1] + out[1];
     gActor->pos[2] = gActor->base[2] + out[2];

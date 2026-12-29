@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec;
 typedef struct { u8 pad0[0x3B]; u8 flag; u8 pad3C[0x9C - 0x3C]; s16 timer; } Obj;
 extern Obj *gActor;
 extern s32 randomNext(void);
-extern void func_80239A3C(f32 arg0);
+extern void buildYawMatrix(f32 arg0);
 
 void func_80279730(void) {
     Vec a;
@@ -17,7 +17,7 @@ void func_80279730(void) {
             a.x = *(f32 *)0x2143D4;
             a.y = *(f32 *)0x2143D8;
             a.z = 0.0f;
-            func_80239A3C(*(f32 *)0x2143DC);
+            buildYawMatrix(*(f32 *)0x2143DC);
         }
     }
 }

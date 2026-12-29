@@ -6,7 +6,7 @@ typedef struct { s32 state; Vec53F08 pos; Vec53F08 a; Vec53F08 b; s32 down; s32 
 typedef struct { u8 p0[0x24]; Vec53F08 home; u8 p30[4]; u8 unk34[0x24]; Vec53F08 vel; Info53F08 *info; Child53F08 *child; State53F08 *state; u8 p70[0xA]; s16 unk7A; } Obj53F08;
 typedef struct { u8 p0[8]; Obj53F08 *obj; } Arg53F08;
 void func_80254840(Obj53F08 *, f32);
-void func_8023A0DC(f32, f32, f32, Vec53F08 *, void *);
+void transformVector(f32, f32, f32, Vec53F08 *, void *);
 f32 func_802369D8(void *, Vec53F08 *);
 extern char D_8007558C[];
 
@@ -20,7 +20,7 @@ void func_80253F08(Arg53F08 *arg0) {
     }
     switch ((u32)s->state) {
     case 0:
-        func_8023A0DC(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &s->pos, obj->unk34);
+        transformVector(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &s->pos, obj->unk34);
         s->pos.x += obj->vel.x;
         s->pos.y += obj->vel.y;
         s->pos.z += obj->vel.z;

@@ -2,7 +2,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 typedef s32 M2C_UNK;
 M2C_UNK func_8022F9D8(s32);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 #define sp18 (*(f32 *)(sp + 0x0))
 #define sp1C (*(f32 *)(sp + 0x4))
 #define sp20 (*(f32 *)(sp + 0x8))
@@ -44,7 +44,7 @@ void func_8023DF7C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg
             temp_fv1 = M2C_FIELD(temp_v0_3, f32 *, 0x20);
             var_v0 = arg5 * 2;
             if ((temp_fa0 + temp_fa1 + temp_fv1) != 0.0f) {
-                func_8023A0DC(temp_fa0, temp_fa1, temp_fv1, &sp18, arg0 + 0x34);
+                transformVector(temp_fa0, temp_fa1, temp_fv1, &sp18, arg0 + 0x34);
                 M2C_FIELD(arg0, f32 *, 0xC) = (f32)(M2C_FIELD(arg0, f32 *, 0xC) + sp18);
                 M2C_FIELD(arg0, f32 *, 0x10) = (f32)(M2C_FIELD(arg0, f32 *, 0x10) + sp1C);
                 M2C_FIELD(arg0, f32 *, 0x14) = (f32)(M2C_FIELD(arg0, f32 *, 0x14) + sp20);

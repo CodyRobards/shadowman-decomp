@@ -13,9 +13,9 @@ typedef struct { u8 pad00[4]; s16 cur; u8 pad06[0x2A]; AnimEntry *entries; } Ani
 typedef struct { u8 pad00[4]; f32 unk04; u8 pad08[0x14]; f32 unk1C; u8 pad20[4]; Vec3f pos; } PlayerObj;
 
 void setMem(void *, s32, s32);
-void func_80239A3C(f32);
+void buildYawMatrix(f32);
 void func_8023E724(AnimObj *, s32, Vec3f *, Vec3f *);
-extern f32 D_8002D390[3][3];
+extern f32 gYawMatrix[3][3];
 extern s32 gInputPressed;
 extern s32 D_80030C74;
 extern s8 D_80059098;
@@ -69,14 +69,14 @@ void func_80263DFC(CamState *cam) {
     }
     func_8023E724(&D_80075518, 5, &dir, &out);
     out.y -= D_20DDD4;
-    func_80239A3C(gCamera.unk1C);
+    buildYawMatrix(gCamera.unk1C);
     dir.y = 0.0f;
     dir.z = D_20DDD8;
     dir.x = 0.0f;
     d = &dir;
-    r.x = d->y * D_8002D390[0][1] + d->z * D_8002D390[0][2];
-    r.y = d->y * D_8002D390[1][1] + d->z * D_8002D390[1][2];
-    r.z = d->y * D_8002D390[2][1] + d->z * D_8002D390[2][2];
+    r.x = d->y * gYawMatrix[0][1] + d->z * gYawMatrix[0][2];
+    r.y = d->y * gYawMatrix[1][1] + d->z * gYawMatrix[1][2];
+    r.z = d->y * gYawMatrix[2][1] + d->z * gYawMatrix[2][2];
     cam->at = gCamera.pos;
     cam->at.y += out.y - gCamera.unk04;
     cam->at.x += r.x;

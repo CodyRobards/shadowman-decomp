@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 s32 randomNext();
-M2C_UNK func_8023A0DC(f32, f32, f32, s32 *, void *);
+M2C_UNK transformVector(f32, f32, f32, s32 *, void *);
 M2C_UNK func_8023E724(s32, s32, s32 *, M2C_UNK *);
 f32 func_802759C4(f32);
 M2C_UNK func_802A5EC4(M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK, s32, s32);
@@ -34,7 +34,7 @@ void func_802798C0(s32 arg0) {
     sp28[2] = 0;
     func_8023E724(D_8007AF84, arg0, sp28, sp18);
     temp_fa0 = *(f32 *)0x2143E0;
-    func_8023A0DC(temp_fa0, temp_fa0, 6.0f, sp28, gBody + 0x34);
+    transformVector(temp_fa0, temp_fa0, 6.0f, sp28, gBody + 0x34);
     divisor = 60;
     temp_fs0 = (f32)((s32)(randomNext() % divisor) + 1);
     arg0 = (s32)(randomNext() % divisor);

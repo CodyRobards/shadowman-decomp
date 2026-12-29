@@ -1,5 +1,5 @@
 u32 randomNext(void);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 f32 func_802759C4(f32);
 s32 func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
 s32 func_802A5EC4(void *, void *, void *, s32, s32, s32);
@@ -17,7 +17,7 @@ void func_802823C4(f32 arg0, f32 arg1, f32 arg2) {
     off.y = gBody->height - *(f32 *)0x214BCC;
     off.z = 0.0f;
     zero = off.x;
-    func_8023A0DC(arg0, zero, arg2, &pos, gBody->mtx);
+    transformVector(arg0, zero, arg2, &pos, gBody->mtx);
     pos.x += gBody->pos.x;
     pos.y += gBody->pos.y - arg1;
     pos.z += gBody->pos.z;
@@ -34,7 +34,7 @@ void func_802823C4(f32 arg0, f32 arg1, f32 arg2) {
         { f32 bf; bf = (f32)(b + 1) - half; dir.y = (gCamera.pos.y - gBody->pos.y - *(f32 *)0x214BDC) + bf; }
         dir.z = (gCamera.pos.z - gBody->pos.z) - a;
     } else {
-        func_8023A0DC(arg0, 0.0f, arg2, &dir, gBody->mtx);
+        transformVector(arg0, 0.0f, arg2, &dir, gBody->mtx);
     }
     dir.y = func_802759C4(dir.y);
     func_802A5EC4(&pos, &dir, &D_217B6C, 0, 1, gActor[0x40]);

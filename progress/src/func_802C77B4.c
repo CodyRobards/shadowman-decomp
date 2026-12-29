@@ -8,7 +8,7 @@ typedef struct {
 typedef struct { u8 pad[0x10C]; f32 a, b; s32 c; f32 e; } Cfg_77B4;
 typedef struct { u8 pad[0x78]; s32 flag; } St_77B4;
 
-void func_8023A0DC(f32, f32, s32, V3_77B4 *, void *);
+void transformVector(f32, f32, s32, V3_77B4 *, void *);
 s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
 void func_802401D0(V3_77B4 *, V3_77B4 *, f32);
 extern V3_77B4 D_218548;
@@ -30,7 +30,7 @@ void func_802C77B4(void)
     St_77B4 *st;
     f32 (*mat)[3] = gCamera.m;
 
-    func_8023A0DC(cfg->a, cfg->b, cfg->c, &a, mat);
+    transformVector(cfg->a, cfg->b, cfg->c, &a, mat);
     a.x += gCamera.pos.x;
     a.y += gCamera.pos.y;
     a.z += gCamera.pos.z;

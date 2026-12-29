@@ -1,8 +1,8 @@
 extern s32 func_802398C8(void *, void *, void *);
-extern void func_80239A3C(f32);
+extern void buildYawMatrix(f32);
 extern void func_8023B094(void *);
 extern void func_802685F4(void);
-extern u8 D_8002D390[];
+extern u8 gYawMatrix[];
 extern f32 D_80044E94;
 extern u8 D_800453D8[];
 extern u8 gCamera[];
@@ -31,9 +31,9 @@ void func_802BAB68(void) {
     *(f32 *)(dst + 0x2C) = g;
     func_8023B094(dst);
     if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
-        func_80239A3C(D_80044E94);
+        buildYawMatrix(D_80044E94);
         temp_a0 = dst + 0x34;
-        func_802398C8(temp_a0, D_8002D390, temp_a0);
+        func_802398C8(temp_a0, gYawMatrix, temp_a0);
         return;
     }
     D_80044E94 = 0.0f;

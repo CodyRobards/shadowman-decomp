@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0xC]; Vec_80250150 unkC; Vec_80250150 rot; Vec_80250150
 extern Emit_80250150 D_8002DC8C;
 extern Emit_80250150 D_8002DCA4;
 extern u8 D_8004AEA0[];
-extern u8 D_8002D390[];
+extern u8 gYawMatrix[];
 extern s32 D_80072C44;
 extern Vec_80250150 D_80073370;
 extern Vec_80250150 D_80073380;
@@ -15,8 +15,8 @@ s32 func_80109918(u8 *, s32, s32);
 s32 func_80230EC0(void *, s32);
 void func_80263D48(Emit_80250150 *);
 void calcAnglesToTarget(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
-void func_80239A3C(f32);
-void func_8023A0DC(f32, f32, f32, Vec_80250150 *, void *);
+void buildYawMatrix(f32);
+void transformVector(f32, f32, f32, Vec_80250150 *, void *);
 
 void func_80250150(Task_80250150 *task) {
     Obj_80250150 *obj = task->obj;
@@ -42,13 +42,13 @@ void func_80250150(Task_80250150 *task) {
         gCamera.rot.x = obj->rot.x;
         gCamera.rot.y = obj->rot.y;
         gCamera.rot.z = obj->rot.z;
-        func_80239A3C(obj->rot.y);
-        func_8023A0DC(0.0f, *(f32 *)0x2031B4, 170.0f, &offset, D_8002D390);
+        buildYawMatrix(obj->rot.y);
+        transformVector(0.0f, *(f32 *)0x2031B4, 170.0f, &offset, gYawMatrix);
         gCamera.pos.x = D_8002DC8C.pos.x + offset.x;
         gCamera.pos.y = D_8002DC8C.pos.y + offset.y + height;
         gCamera.pos.z = D_8002DC8C.pos.z + offset.z;
         k = *(f32 *)0x2031B8;
-        func_8023A0DC(0.0f, k, k, &offset, D_8002D390);
+        transformVector(0.0f, k, k, &offset, gYawMatrix);
         D_80073370.x = D_8002DC8C.pos.x + offset.x;
         D_80073370.y = D_8002DC8C.pos.y + offset.y + height;
         D_80073370.z = D_8002DC8C.pos.z + offset.z;

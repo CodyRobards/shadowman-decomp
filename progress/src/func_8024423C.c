@@ -65,7 +65,7 @@ u32 randomNext(void);
 void func_8021FB8C();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8023A0DC(f32, f32, f32, EventVec *, f32 (*)[3]);
+void transformVector(f32, f32, f32, EventVec *, f32 (*)[3]);
 void func_8023DF7C(EventActor *, EventActor *, s32, s32, s32, s32);
 s32 func_80245684(EventState *);
 void func_8025D960(EventVec *);
@@ -174,7 +174,7 @@ s32 func_8024423C(EventState *event)
                     func_80109A78(D_8006A9CC);
                     playSound(0xD4, &actor->origin, 0);
                     coord = actor->coord;
-                    func_8023A0DC(coord->x, coord->y, coord->z, &position, actor->matrix);
+                    transformVector(coord->x, coord->y, coord->z, &position, actor->matrix);
                     position.x += actor->translation.x;
                     position.y += actor->translation.y;
                     position.z += actor->translation.z;

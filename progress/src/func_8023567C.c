@@ -50,7 +50,7 @@ extern s32 D_8006197C;
 extern s32 D_80061980;
 extern u16 D_80061982;
 extern SweepMesh *D_80061A10;
-extern void func_8023A0DC(f32, f32, f32, void *, void *);
+extern void transformVector(f32, f32, f32, void *, void *);
 extern void func_8023A154(f32, f32, f32, void *, void *);
 extern s32 func_80235FD8(SweepVec *, SweepVec *, s32, s32);
 extern void func_80235F38(SweepHit *);
@@ -106,7 +106,7 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
                     s32 previous = D_8006197C;
                     s16 flags;
                     if (ox != 0.0f || oz != 0.0f) {
-                        func_8023A0DC(ox, oy, oz, &turned, sweep->matrix);
+                        transformVector(ox, oy, oz, &turned, sweep->matrix);
                         ox = turned.x;
                         oy = turned.y;
                         oz = turned.z;
@@ -213,15 +213,15 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
         vz = mx * -sinYaw + nx2 * cosYaw;
         /*B*/
         if (D_80061A10->flags & 2) {
-            func_8023A0DC(x, y, z, &rotated, D_8005EA60->matrix);
+            transformVector(x, y, z, &rotated, D_8005EA60->matrix);
             x = rotated.x + D_8005EA60->origin.x;
             y = rotated.y + D_8005EA60->origin.y;
             z = rotated.z + D_8005EA60->origin.z;
-            func_8023A0DC(dx, dy, dz, &rotated, D_8005EA60->matrix);
+            transformVector(dx, dy, dz, &rotated, D_8005EA60->matrix);
             dx = rotated.x;
             dy = rotated.y;
             dz = rotated.z;
-            func_8023A0DC(vx, vy, vz, &rotated, D_8005EA60->matrix);
+            transformVector(vx, vy, vz, &rotated, D_8005EA60->matrix);
             vx = rotated.x;
             vy = rotated.y;
             vz = rotated.z;

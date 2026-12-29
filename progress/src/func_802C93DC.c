@@ -14,11 +14,11 @@ typedef struct
 } Obj93;
 s32 playSound(s32, void *, s32);
 s32 randomNext();
-s32 func_80239A3C(f32);
+s32 buildYawMatrix(f32);
 s32 func_8023DF7C(void *, void *, s32, s32, s32, s32);
 f32 func_802403D4(Vec3 *, Vec3 *, f32);
 f32 func_802BAAF8(Vec3 *, Vec3 *, f32);
-extern f32 D_8002D390[3][3];
+extern f32 gYawMatrix[3][3];
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 gActorSlots[];
@@ -48,8 +48,8 @@ void func_802C93DC(void)
   v.x = 0.0f;
   v.y = *((f32 *) 0x2185A8);
   v.z = *((f32 *) 0x2185AC);
-  func_80239A3C(gCamera.rot);
-  mtx_mul(&t, &v, D_8002D390);
+  buildYawMatrix(gCamera.rot);
+  mtx_mul(&t, &v, gYawMatrix);
   r = *((f32 *) 0x2185B0);
   t.x += gCamera.pos.x;
   t.y += gCamera.pos.y;

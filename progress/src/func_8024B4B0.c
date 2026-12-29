@@ -9,7 +9,7 @@ extern s32 D_80052774;
 extern V3 D_8007558C;
 void playSound(s16, s32, s32);
 f32 func_802369D8(V3 *, V3 *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 
 void func_8024B4B0(Arg8024B4B0 *arg0) {
     Obj8024B4B0 *obj = arg0->obj;
@@ -20,7 +20,7 @@ void func_8024B4B0(Arg8024B4B0 *arg0) {
     V3 p;
     f32 dist;
 
-    func_8023A0DC(def->x, def->y, def->z, &p, obj->mtx);
+    transformVector(def->x, def->y, def->z, &p, obj->mtx);
     p.x += obj->origin.x;
     p.y += obj->origin.y;
     p.z += obj->origin.z;

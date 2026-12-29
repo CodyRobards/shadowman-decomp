@@ -1,6 +1,6 @@
-s32 func_80239A3C(f32);
+s32 buildYawMatrix(f32);
 s32 transform_vec3(f32 *, void *, s32 *);
-extern s32 D_8002D390;
+extern s32 gYawMatrix;
 extern void *gView;
 extern s32 D_800753E4;
 extern s32 gCamera;
@@ -22,8 +22,8 @@ void func_80108DA8(Vec3 *arg0, Vec3 *arg1) {
             v[0] = (f32)arg1->x - p[9];
             v[1] = (f32)arg1->y - p[10];
             v[2] = (f32)arg1->z - p[11];
-            func_80239A3C(p[7]);
-            transform_vec3(v, arg0, &D_8002D390);
+            buildYawMatrix(p[7]);
+            transform_vec3(v, arg0, &gYawMatrix);
         }
     } else {
         *arg0 = *arg1;

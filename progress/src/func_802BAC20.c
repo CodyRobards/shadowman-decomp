@@ -10,9 +10,9 @@ typedef struct {
 void func_80234CDC(void);
 void func_80234CE8(Vec3f *, f32);
 void func_8023567C(Sweep *, f32);
-void func_80239A3C(f32);
+void buildYawMatrix(f32);
 void func_802657F8(void);
-extern f32 D_8002D390[9];
+extern f32 gYawMatrix[9];
 extern AnimInfo D_8003A4F4[];
 extern Sweep D_800453D8;
 extern s16 D_8007551C;
@@ -43,8 +43,8 @@ s32 func_802BAC20(f32 rise, f32 reach)
     if (D_8003A4F4[D_8007551C].speed < 0.0f) {
         local.z = -reach;
     }
-    func_80239A3C(gCamera.yaw);
-    xform((f32 *)&step, (f32 *)&local, D_8002D390);
+    buildYawMatrix(gCamera.yaw);
+    xform((f32 *)&step, (f32 *)&local, gYawMatrix);
     step.y = rise;
     D_800453D8.start.x = gCamera.pos.x;
     D_800453D8.start.y = gCamera.pos.y;

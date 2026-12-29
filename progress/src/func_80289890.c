@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec3_80289890;
 typedef struct { u8 pad[0x24]; f32 x, y, z; } Cam_80289890;
 u32 randomNext(void);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 void func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
 void func_802A5EC4(void *, void *, void *, s32, s32, s32);
 extern s32 D_217AEC;
@@ -29,7 +29,7 @@ void func_80289890(void) {
     h = *(f32 *)0x2151A4;
     rot.y = *(f32 *)(gBody + 0x1C) - h;
     *(s32 *)&rot.z = 0;
-    func_8023A0DC(zero, zero, 110.0f, &pos, gBody + 0x34);
+    transformVector(zero, zero, 110.0f, &pos, gBody + 0x34);
     pos.x += *(f32 *)(gBody + 0x24);
     pos.y += *(f32 *)(gBody + 0x28) + h;
     pos.z += *(f32 *)(gBody + 0x2C);

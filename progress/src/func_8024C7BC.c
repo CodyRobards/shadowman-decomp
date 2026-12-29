@@ -27,7 +27,7 @@ extern void func_80108AAC(s16, s32, s32);
 extern void func_80109DB4();
 extern void func_8022B090(void);
 extern void func_8022B588(void *);
-extern void func_8023A0DC(f32, f32, f32, void *, void *);
+extern void transformVector(f32, f32, f32, void *, void *);
 extern f32 func_8023B800(void *, void *);
 extern void func_8023DF7C(void *, void *, s32, s32, s32, s32);
 extern void func_8024C030(void *);
@@ -137,7 +137,7 @@ void func_8024C7BC(Transition *transition)
     else
     {
       angle = *((f32 *) 0x202F48);
-      func_8023A0DC(angle, angle, 20.0f, &position, ((u8 *)&D_8007559C));
+      transformVector(angle, angle, 20.0f, &position, ((u8 *)&D_8007559C));
     }
     position.x += data->offset.x;
     position.y += data->offset.y;

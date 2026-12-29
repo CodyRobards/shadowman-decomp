@@ -30,9 +30,9 @@ typedef struct
   u8 pad00[8];
   MotionActor *actor;
 } MotionObject;
-extern f32 D_8002D390[3][3];
+extern f32 gYawMatrix[3][3];
 extern s32 D_80052774;
-extern void func_80239A3C(f32);
+extern void buildYawMatrix(f32);
 extern f32 func_802403D4(Vec3 *, Vec3 *, f32);
 extern void func_8026E4CC(MotionActor *, s32);
 extern void func_80109A1C(s8 *);
@@ -78,8 +78,8 @@ void update_object_motion(MotionObject *object)
     offset.x = 0.0f;
     offset.y = 0.0f;
     offset.z = -((motion->travel - (*((f32 *) 0x2038A8))) * ((f32) motion->direction));
-    func_80239A3C(actor->angle);
-    rotate_vec3(&rotated, &offset, D_8002D390);
+    buildYawMatrix(actor->angle);
+    rotate_vec3(&rotated, &offset, gYawMatrix);
     actor->pos.x = rotated.x + motion->pos.x;
     actor->pos.y = rotated.y + motion->pos.y;
     actor->pos.z = rotated.z + motion->pos.z;
@@ -125,8 +125,8 @@ void update_object_motion(MotionObject *object)
       offset.x = 0.0f;
       offset.y = 0.0f;
       offset.z = -((motion->travel - (*((f32 *) 0x2038D0))) * ((f32) motion->direction));
-      func_80239A3C(actor->angle);
-      rotate_vec3(&rotated, &offset, D_8002D390);
+      buildYawMatrix(actor->angle);
+      rotate_vec3(&rotated, &offset, gYawMatrix);
       actor->pos.x = rotated.x + motion->pos.x;
       actor->pos.y = rotated.y + motion->pos.y;
       actor->pos.z = rotated.z + motion->pos.z;

@@ -41,7 +41,7 @@ extern const EntityType gWeaponInfo[];
 extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void apply_actor_damage(void);
 u8 func_8026F8FC(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void func_80272260(Entity *);
-void func_80275B84(s32, f32); void func_8023A0DC(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
+void func_80275B84(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32); void func_802776D8(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
@@ -84,7 +84,7 @@ void update_actor_ai(void) {
     switch (gActor->state) {
     case 0:
         if (set_state_if_anim_done(gActor->state) == 1) {
-            func_8023A0DC(0.0f, 0.0f, 200.0f, dir, &gBody->rot);
+            transformVector(0.0f, 0.0f, 200.0f, dir, &gBody->rot);
             gBody->x += dir[0];
             gBody->y -= 100.0f;
             gBody->z += dir[2];

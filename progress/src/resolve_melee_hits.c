@@ -10,10 +10,10 @@ typedef struct {
 } ActorObject;
 typedef struct ActorNode { struct ActorNode *next; s32 unk4; ActorObject *obj; } ActorNode;
 void calcAnglesToTarget(Vec3f *, Vec3f *, f32 *);
-void func_80239A3C(f32);
-void func_8023A0DC(f32, f32, f32, f32 *, void *);
+void buildYawMatrix(f32);
+void transformVector(f32, f32, f32, f32 *, void *);
 extern EntityType gWeaponInfo[];
-extern u8 D_8002D390[];
+extern u8 gYawMatrix[];
 extern ActorNode ***gTeamListHeads;
 extern ActorObject *gBody;
 extern ActorState *gActor;
@@ -93,8 +93,8 @@ f32 __repair_phase_t;
           if (relYaw > 180.0f) angles[1] -= 90.0f;
           else angles[1] += 90.0f;
         }
-        func_80239A3C(angles[1]);
-        func_8023A0DC(0.0f, 0.0f, -4.0f, velocity, D_8002D390);
+        buildYawMatrix(angles[1]);
+        transformVector(0.0f, 0.0f, -4.0f, velocity, gYawMatrix);
         gBody->vel.x = velocity[0];
         gBody->vel.y = velocity[1];
         gBody->vel.z = velocity[2];

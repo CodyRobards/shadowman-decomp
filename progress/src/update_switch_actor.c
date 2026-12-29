@@ -1,73 +1,88 @@
+/**
+ * Update for the actor that owns the level's two linked switches (objects of
+ * type 2, id 0x145, looked for in object lists 1 and 4).
+ *
+ * State 0/3 (init): remember the home position, find both switches and enable
+ * exactly one of them - the choice comes from the current area (gAreaId), or
+ * from the saved `selected` field when re-entering through state 3. In game
+ * modes 4 and 5 the actor starts out active (lights on), otherwise it goes to
+ * state 4 to light up first and then waits in state 1.
+ * State 1 (waiting): on event 1 the actor toggles `selected`, plays the cue
+ * for the newly selected switch, returns home and becomes active.
+ * State 2 (active): follows the movement events (home, slide along +Z, stop),
+ * keeps the four lights attached to the actor and emits six particles around
+ * it every frame.
+ */
 typedef struct
 {
   f32 x;
   f32 y;
   f32 z;
-} Vec51EAC;
+} Vec3f;
 typedef struct
 {
   s32 state;
   u8 pad04[0x10];
   u8 enabled;
-} Switch51EAC;
+} SwitchState;
 typedef struct
 {
-  Vec51EAC pos;
+  Vec3f pos;
   u8 pad0C[0x64];
   s16 layer;
-} Light51EAC;
+} LightObject;
 typedef struct
 {
   s32 state;
   s32 selected;
-  Switch51EAC *switches[2];
-  Vec51EAC origin;
-  Light51EAC *lights[4];
-} State51EAC;
+  SwitchState *switches[2];
+  Vec3f origin;
+  LightObject *lights[4];
+} SwitchActorState;
 typedef struct
 {
   u8 pad00[0x24];
-  Vec51EAC pos;
+  Vec3f pos;
   u8 pad30[0x3C];
-  State51EAC *state;
+  SwitchActorState *state;
   u8 pad70;
   s8 layer;
   u8 pad72[8];
   s16 event;
-} Actor51EAC;
-typedef struct Object51EAC
+} Actor;
+typedef struct ObjectNode
 {
-  struct Object51EAC *next;
+  struct ObjectNode *next;
   u8 pad04[4];
-  Actor51EAC *actor;
+  Actor *actor;
   u8 pad0C[8];
   s16 id;
   u8 pad16[2];
   s32 type;
-} Object51EAC;
-extern Object51EAC **gObjectListHeads;
-extern Vec51EAC lightOffsets[];
-extern Vec51EAC effectOffsets[];
-extern Vec51EAC effectDirections[];
+} ObjectNode;
+extern ObjectNode **gObjectListHeads;
+extern Vec3f lightOffsets[];
+extern Vec3f effectOffsets[];
+extern Vec3f effectDirections[];
 extern s8 gAreaId;
 extern u8 gGameMode;
 extern f32 gFrameDelta;
-extern Light51EAC *spawnLight(Vec51EAC *, f32, u8, u8, u8, s32);
+extern LightObject *spawnLight(Vec3f *, f32, u8, u8, u8, s32);
 extern void func_802D2B40(s32);
 extern s32 randomNext(void);
-extern void spawnEffect(Vec51EAC *, Vec51EAC *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
+extern void spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
-void update_switch_actor(Object51EAC *object)
+void update_switch_actor(ObjectNode *object)
 {
-  s32 groups[2] = {1, 4};
-  Vec51EAC pos;
-  Actor51EAC *actor;
-  State51EAC *state;
-  Object51EAC *node;
+  s32 listGroups[2] = {1, 4};
+  Vec3f pos;
+  Actor *actor;
+  SwitchActorState *state;
+  ObjectNode *node;
   s32 i;
-  s32 sound_1;
-  Object51EAC **heads;
-  Light51EAC *light;
+  s32 cueId;
+  ObjectNode **listHeads;
+  LightObject *light;
 
   actor = object->actor;
   state = actor->state;
@@ -77,16 +92,16 @@ void update_switch_actor(Object51EAC *object)
   case 0:
   case 3:
   state->origin = actor->pos;
-  heads = gObjectListHeads;
+  listHeads = gObjectListHeads;
   for (i = 0; i < 2; i++)
   {
-    node = heads[groups[i]]->next;
+    node = listHeads[listGroups[i]]->next;
     state->switches[i] = NULL;
     while (node != NULL)
     {
       if ((node->type == 2) && (node->id == 0x145))
       {
-        state->switches[i] = (Switch51EAC *)node->actor->state;
+        state->switches[i] = (SwitchState *)node->actor->state;
         break;
       }
       node = node->next;
@@ -167,12 +182,12 @@ void update_switch_actor(Object51EAC *object)
     actor->event = 0;
     state->selected ^= 1;
     actor->pos = state->origin;
-    sound_1 = 7;
+    cueId = 7;
     if (state->selected != 0)
     {
-      sound_1 = 5;
+      cueId = 5;
     }
-    func_802D2B40(sound_1);
+    func_802D2B40(cueId);
     state->state = 2;
   }
   break;
@@ -228,4 +243,3 @@ void update_switch_actor(Object51EAC *object)
 
   }
 }
-

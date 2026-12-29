@@ -7,7 +7,7 @@ extern G8028D gCamera;
 extern P8028D *gActor;
 extern u8 D_217BEC[];
 extern u8 D_217C4C[];
-void func_8023A0DC(f32, f32, f32, V8028D *, void *);
+void transformVector(f32, f32, f32, V8028D *, void *);
 void func_802A5EC4(V8028D *, V8028D *, void *, s32, s32, s32);
 
 void func_8028D27C(void) {
@@ -22,7 +22,7 @@ void func_8028D27C(void) {
     in.y = gBody->unk1C - shift;
     in.z = 0.0f;
     z = in.x;
-    func_8023A0DC(z, z, 250.0f, &p, gBody->mtx);
+    transformVector(z, z, 250.0f, &p, gBody->mtx);
     p.x += gBody->pos.x;
     p.y += gBody->pos.y;
     p.z += gBody->pos.z;

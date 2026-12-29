@@ -13,21 +13,21 @@ typedef struct {
     s8 stickY;
 } CtlState;
 
-void func_80236A18(f32 *, f32 *, f32 *);
-void func_802399E4(f32);
-void func_80239FCC(void *, void *, void *);
-extern f32 D_8002D2E0[];
-extern f32 D_8002D2F0[];
-extern f32 D_8002D300[];
-extern s32 D_8002D310;
-extern f32 D_8002D314;
-extern s32 D_8002D318;
-extern f32 D_8002D360[9];
+void calcAnglesToTarget(f32 *, f32 *, f32 *);
+void set_matrix_rot_x(f32);
+void transform_vec3(void *, void *, void *);
+extern f32 gCamEaseTable[];
+extern f32 gCamDragTable[];
+extern f32 gCamAccelTable[];
+extern s32 gCamTuneIdx;
+extern f32 gOrbitCamTimer;
+extern s32 gOrbitCamActive;
+extern f32 gRotMatrix[9];
 extern s32 D_80052770[];
-extern CtlState D_80058F08;
-extern s32 D_800590B0;
-extern f32 D_8005EA20[3];
-extern S_D_80075568_Layout D_80075568;
+extern CtlState gPadState;
+extern s32 gPadButtons;
+extern f32 gOrbitOffset[3];
+extern S_D_80075568_Layout gCamera;
 extern f64 fabs(f64);
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
@@ -40,7 +40,7 @@ static inline void xform(f32 *dst, f32 *v, f32 *m)
     dst[2] = x * m[6] + y * m[7] + z * m[8];
 }
 
-void func_802341E4(void *a0)
+void update_camera_mode0(void *a0)
 {
     CamObj *arg0 = a0;
     f32 sp10[3];
@@ -53,23 +53,23 @@ void func_802341E4(void *a0)
     s32 d;
     s32 s;
 
-    if (D_8002D318 != 0) {
-        D_8002D314 += (f32)(D_80052770[1] + 1);
+    if (gOrbitCamActive != 0) {
+        gOrbitCamTimer += (f32)(D_80052770[1] + 1);
         rate = *(f32 *)0x202300;
-        if (*(f32 *)0x2022FC <= D_8002D314) {
-            D_8002D318 = 0;
-            D_8002D314 = 0.0f;
+        if (*(f32 *)0x2022FC <= gOrbitCamTimer) {
+            gOrbitCamActive = 0;
+            gOrbitCamTimer = 0.0f;
             return;
         }
-        func_802399E4(D_80074BC0);
-        xform(sp20, D_8005EA20, D_8002D360);
-        D_8005EA20[0] = sp20[0];
-        D_8005EA20[1] = sp20[1];
-        D_8005EA20[2] = sp20[2];
-        arg0->pos[0] = D_80075568.pos.x + sp20[0];
-        arg0->pos[1] = D_80075568.pos.y + sp20[1];
-        arg0->pos[2] = D_80075568.pos.z + sp20[2];
-        func_80236A18(arg0->pos, &D_80075568.pos.x, sp20);
+        set_matrix_rot_x(gFrameDelta);
+        xform(sp20, gOrbitOffset, gRotMatrix);
+        gOrbitOffset[0] = sp20[0];
+        gOrbitOffset[1] = sp20[1];
+        gOrbitOffset[2] = sp20[2];
+        arg0->pos[0] = gCamera.pos.x + sp20[0];
+        arg0->pos[1] = gCamera.pos.y + sp20[1];
+        arg0->pos[2] = gCamera.pos.z + sp20[2];
+        calcAnglesToTarget(arg0->pos, &gCamera.pos.x, sp20);
         ad = sp20[0];
         k = *(f32 *)0x202304;
         sp20[0] = k - ad;
@@ -124,34 +124,34 @@ void func_802341E4(void *a0)
             }
         }
     } else {
-        if (D_800590B0 & 8) {
-            arg0->vel[2] += D_8002D300[D_8002D310] * D_80074BC0;
-        } else if (D_800590B0 & 4) {
-            arg0->vel[2] -= D_8002D300[D_8002D310] * D_80074BC0;
+        if (gPadButtons & 8) {
+            arg0->vel[2] += gCamAccelTable[gCamTuneIdx] * gFrameDelta;
+        } else if (gPadButtons & 4) {
+            arg0->vel[2] -= gCamAccelTable[gCamTuneIdx] * gFrameDelta;
         }
-        if (D_800590B0 & 2) {
-            arg0->vel[0] -= D_8002D300[D_8002D310] * D_80074BC0;
-        } else if (D_800590B0 & 1) {
-            arg0->vel[0] += D_8002D300[D_8002D310] * D_80074BC0;
+        if (gPadButtons & 2) {
+            arg0->vel[0] -= gCamAccelTable[gCamTuneIdx] * gFrameDelta;
+        } else if (gPadButtons & 1) {
+            arg0->vel[0] += gCamAccelTable[gCamTuneIdx] * gFrameDelta;
         }
-        s = D_80058F08.stickX;
+        s = gPadState.stickX;
         if ((s < 0 ? -s : s) >= 31) {
             arg0->tgt[1] -= s * *(f32 *)0x202328;
         }
-        s = D_80058F08.stickY;
+        s = gPadState.stickY;
         if ((s < 0 ? -s : s) >= 31) {
             arg0->tgt[0] -= s * *(f32 *)0x20232C;
         }
-        func_80239FCC(arg0->vel, sp10, arg0->unk6C);
+        transform_vec3(arg0->vel, sp10, arg0->unk6C);
         arg0->pos[0] += sp10[0];
         arg0->pos[1] += sp10[1];
         arg0->pos[2] += sp10[2];
-        arg0->vel[0] -= arg0->vel[0] / D_8002D2F0[D_8002D310];
-        arg0->vel[1] -= arg0->vel[1] / D_8002D2F0[D_8002D310];
-        arg0->vel[2] -= arg0->vel[2] / D_8002D2F0[D_8002D310];
-        arg0->rot[0] += (arg0->tgt[0] - arg0->rot[0]) / D_8002D2E0[D_8002D310];
-        arg0->rot[1] += (arg0->tgt[1] - arg0->rot[1]) / D_8002D2E0[D_8002D310];
-        arg0->rot[2] += (arg0->tgt[2] - arg0->rot[2]) / D_8002D2E0[D_8002D310];
+        arg0->vel[0] -= arg0->vel[0] / gCamDragTable[gCamTuneIdx];
+        arg0->vel[1] -= arg0->vel[1] / gCamDragTable[gCamTuneIdx];
+        arg0->vel[2] -= arg0->vel[2] / gCamDragTable[gCamTuneIdx];
+        arg0->rot[0] += (arg0->tgt[0] - arg0->rot[0]) / gCamEaseTable[gCamTuneIdx];
+        arg0->rot[1] += (arg0->tgt[1] - arg0->rot[1]) / gCamEaseTable[gCamTuneIdx];
+        arg0->rot[2] += (arg0->tgt[2] - arg0->rot[2]) / gCamEaseTable[gCamTuneIdx];
     }
 }
 

@@ -49,7 +49,7 @@ extern void *D_80061A10;
 
 extern float sqrtf(float);
 
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 void transform_vec3(void *, void *, void *);
 
 void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
@@ -93,7 +93,7 @@ s16 *__repair_phase_src;
 
     rad = sqrtf(a->velX * a->velX + a->velY * a->velY + a->velZ * a->velZ);
     sa[3] += rad;
-    func_8023A0DC(sa[0], sa[1], sa[2], relPtr, a->mtx);
+    transformVector(sa[0], sa[1], sa[2], relPtr, a->mtx);
     rel[0] = (rel[0] + a->posX) - b->posX;
     rel[1] = (rel[1] + a->posY) - b->posY;
     rel[2] = (rel[2] + a->posZ) - b->posZ;

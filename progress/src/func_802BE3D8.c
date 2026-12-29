@@ -22,7 +22,7 @@ M2C_UNK func_8023567C(M2C_UNK *, f32);          /* extern */
 M2C_UNK func_802397D0(f32 *);                       /* extern */
 M2C_UNK func_8023981C(void *);                      /* extern */
 M2C_UNK func_802398C8(void *, M2C_UNK *, void *);   /* extern */
-M2C_UNK func_80239A3C(f32);                         /* extern */
+M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK func_8023AFD0(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023B094(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
@@ -67,7 +67,7 @@ M2C_UNK func_802D0B28(s32, s8, M2C_UNK);            /* extern */
 M2C_UNK func_802D2180(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2BAB1C;
 extern s32 loadedObject;
-extern M2C_UNK D_8002D390;
+extern M2C_UNK gYawMatrix;
 extern s32 gInputHeld;
 extern u16 D_8002D422;
 extern s32 gInputPressed;
@@ -423,9 +423,9 @@ block_19:
             }
             func_8023B094((M2C_UNK *)&gCamera);
             if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
-                func_80239A3C(D_80044E94);
+                buildYawMatrix(D_80044E94);
                 temp_a0 = (u8 *)&gCamera + 0x34;
-                func_802398C8(temp_a0, &D_8002D390, temp_a0);
+                func_802398C8(temp_a0, &gYawMatrix, temp_a0);
 
             } else {
                 D_80044E94 = 0.0f;
@@ -572,9 +572,9 @@ block_19:
             func_8023AFD0((M2C_UNK *)&gCamera);
             func_8023B094((M2C_UNK *)&gCamera);
             if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
-                func_80239A3C(D_80044E94);
+                buildYawMatrix(D_80044E94);
                 temp_a0_2 = (u8 *)&gCamera + 0x34;
-                func_802398C8(temp_a0_2, &D_8002D390, temp_a0_2);
+                func_802398C8(temp_a0_2, &gYawMatrix, temp_a0_2);
             } else {
                 D_80044E94 = 0.0f;
             }
@@ -639,9 +639,9 @@ block_19:
             }
             func_8023B094((M2C_UNK *)&gCamera);
             if ((D_800755F8 != 0) && (D_80044E94 != 0.0f)) {
-                func_80239A3C(D_80044E94);
+                buildYawMatrix(D_80044E94);
                 temp_a0_3 = (u8 *)&gCamera + 0x34;
-                func_802398C8(temp_a0_3, &D_8002D390, temp_a0_3);
+                func_802398C8(temp_a0_3, &gYawMatrix, temp_a0_3);
             } else {
                 D_80044E94 = 0.0f;
             }

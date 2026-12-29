@@ -1,5 +1,5 @@
 u32 randomNext(void);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 void func_8023B714(void *, void *, void *);      /* extern */
 s32 func_802403D4(f32 *, f32 *, f32);           /* extern */
 void set_actor_state(u8);
@@ -192,7 +192,7 @@ void func_80271370(void) {
     sp18[0] = gBody->unk24;
     sp18[1] = gBody->unk28;
     sp18[2] = gBody->unk2C;
-    func_8023A0DC(0.0f, 0.0f, (f32) gActor->unk68, sp28, gBody->unk34);
+    transformVector(0.0f, 0.0f, (f32) gActor->unk68, sp28, gBody->unk34);
     gActor->unk68 = (u32) ((f32) gActor->unk68 + 100.0f);
     temp_a0_4 = gBody;
     temp_a0_4->unk24 = (f32) (temp_a0_4->unk24 + sp28[0]);
@@ -203,7 +203,7 @@ void func_80271370(void) {
     sp18[1] = temp_a0_4->unk28 + gWeaponInfo[gActor->unk40].unk38;
     sp18[2] = temp_a0_4->unk2C;
     temp_a0_5 = temp_a0_4->unk34;
-    func_8023A0DC(0.0f, 0.0f, (f32) gWeaponInfo[gActor->unk40].unk3C, sp28, temp_a0_5);
+    transformVector(0.0f, 0.0f, (f32) gWeaponInfo[gActor->unk40].unk3C, sp28, temp_a0_5);
     temp_v0 = gBody;
     sp28[0] += temp_v0->unk24;
     sp28[1] = sp18[1];

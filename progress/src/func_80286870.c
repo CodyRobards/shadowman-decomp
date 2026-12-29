@@ -24,7 +24,7 @@ typedef struct
   u8 unk40;
 } I_6870;
 u32 randomNext(void);
-void func_8023A0DC(f32, f32, f32, V_6870 *, void *);
+void transformVector(f32, f32, f32, V_6870 *, void *);
 f32 func_802759C4(f32);
 unsigned int func_802A5EC4(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
 extern O_6870 *gBody;
@@ -52,7 +52,7 @@ void func_80286870(void)
   off.x = 0.0f;
   off.y = gBody->height - (*((f32 *) 0x214F88));
   off.z = 0.0f;
-  func_8023A0DC(*((f32 *) 0x214F84), (short) ((unsigned int) off.x), 90.0f, &pos, (*gBody).mtx);
+  transformVector(*((f32 *) 0x214F84), (short) ((unsigned int) off.x), 90.0f, &pos, (*gBody).mtx);
   pos.x += gBody->pos.x;
   pos.y += gBody->pos.y;
   pos.z += gBody->pos.z;

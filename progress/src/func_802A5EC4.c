@@ -80,7 +80,7 @@ void *func_80109918(s32, s32, s16);
 s8 *setMem(s8 *, s8, s32);
 f32 randomScaled(f32);
 void transform_vec3(void *, void *, void *);
-void func_8023A0DC(f32, f32, f32, void *, void *);
+void transformVector(f32, f32, f32, void *, void *);
 void func_8025D960(void *);
 void play_effect_sound(void *, s32);
 s32 func_802A6650(SpawnDef *);
@@ -148,7 +148,7 @@ SpawnNode *func_802A5EC4(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flags,
     }
     if (info->entries[node->index].flags & 2) {
         transform_vec3(&D_80075574, &projected, D_80075574.m);
-        func_8023A0DC(0.0f, 0.0f, projected.z, &offset, D_80075574.m);
+        transformVector(0.0f, 0.0f, projected.z, &offset, D_80075574.m);
         node->dir.x += offset.x;
         node->dir.y += offset.y;
         node->dir.z += offset.z;

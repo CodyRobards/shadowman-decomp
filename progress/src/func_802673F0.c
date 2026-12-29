@@ -48,14 +48,14 @@ extern S75568_673F0 gCamera;
 extern S453D8_673F0 D_800453D8;
 extern Vec3_673F0 D_8007BE68;
 extern Vec3_673F0 D_8007BEB8;
-extern f32 D_8002D390[];
+extern f32 gYawMatrix[];
 extern f32 gRotMatrix[];
 extern struct { s32 value; } D_80030E40;
 f32 func_8011BA50(f32, f32);
 void set_matrix_rot_x(f32);
-void func_80239A3C(f32);
+void buildYawMatrix(f32);
 void func_802398C8(f32 *, f32 *, f32 *);
-void func_8023A0DC(f32, f32, f32, Vec3_673F0 *, f32 *);
+void transformVector(f32, f32, f32, Vec3_673F0 *, f32 *);
 inline static void scale673F0(Vec3_673F0 *v, f32 s)
 {
   v->x *= s;
@@ -95,9 +95,9 @@ void func_802673F0(Obj_673F0 *obj)
 
   decay = func_8011BA50(row->unk24, gFrameDelta);
   set_matrix_rot_x(gCamera.unk18);
-  func_80239A3C(gCamera.unk1C);
-  func_802398C8(D_8002D390, gRotMatrix, mtx);
-  func_8023A0DC(row->unkC, row->unk10, row->unk14, &dir, mtx);
+  buildYawMatrix(gCamera.unk1C);
+  func_802398C8(gYawMatrix, gRotMatrix, mtx);
+  transformVector(row->unkC, row->unk10, row->unk14, &dir, mtx);
   s = weight673F0(row->unk24, decay);
   x = x * decay + s * dir.x;
   y = y * decay + s * dir.y;

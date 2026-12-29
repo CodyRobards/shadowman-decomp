@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 f32 func_801132A0(f32);                             /* extern */
 f32 func_80113BE0(f32);                             /* extern */
-extern M2C_UNK D_8002D390;
+extern M2C_UNK gYawMatrix;
 
-void func_80239A3C(f32 arg0) {
+void buildYawMatrix(f32 arg0) {
     f32 temp_fs0;
     f32 temp_fs0_2;
     f32 temp_fv0;
@@ -24,9 +24,9 @@ void func_80239A3C(f32 arg0) {
     temp_fs0 = arg0 * *(f32 *)0x202498;
     temp_fs0_2 = func_80113BE0(temp_fs0);
     temp_fv0 = func_801132A0(temp_fs0);
-    M2C_FIELD(&D_8002D390, f32 *, 0) = temp_fv0;
-    M2C_FIELD(&D_8002D390, f32 *, 0x18) = (f32) -temp_fs0_2;
-    M2C_FIELD(&D_8002D390, f32 *, 8) = temp_fs0_2;
-    M2C_FIELD(&D_8002D390, f32 *, 0x20) = temp_fv0;
+    M2C_FIELD(&gYawMatrix, f32 *, 0) = temp_fv0;
+    M2C_FIELD(&gYawMatrix, f32 *, 0x18) = (f32) -temp_fs0_2;
+    M2C_FIELD(&gYawMatrix, f32 *, 8) = temp_fs0_2;
+    M2C_FIELD(&gYawMatrix, f32 *, 0x20) = temp_fv0;
 }
 

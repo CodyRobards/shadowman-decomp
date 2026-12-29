@@ -19,7 +19,7 @@ typedef struct {
     u8 radius;
     u8 pad3D[0x2F];
 } InfoBDA0;
-void func_8023A0DC(f32, f32, f32, VecBDA0 *, f32 *);
+void transformVector(f32, f32, f32, VecBDA0 *, f32 *);
 s32 traceLineOfSight(VecBDA0 *, VecBDA0 *, f32, s32);
 extern InfoBDA0 gWeaponInfo[];
 extern s32 D_800311F0;
@@ -38,7 +38,7 @@ void func_8028BDA0(void) {
         start.z = gBody->pos.z;
         start.y = gBody->pos.y + gWeaponInfo[gActor->type].height;
         radius = gWeaponInfo[gActor->type].radius;
-        func_8023A0DC(0.0f, 0.0f, radius, &end, gBody->mtx);
+        transformVector(0.0f, 0.0f, radius, &end, gBody->mtx);
         end.x += start.x;
         end.y += start.y;
         end.z += start.z;

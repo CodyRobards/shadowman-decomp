@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[4]; u8 rot[0x24]; V3 old; Info 
 typedef struct { u8 pad0[8]; Obj *obj; } Actor;
 s32 playSound(s32, V3 *, s32);
 s16 func_80231A5C(Obj *);
-void func_8023A0DC(f32, f32, f32, V3 *, void *);
+void transformVector(f32, f32, f32, V3 *, void *);
 void func_8026E26C(s32);
 s32 func_8026E2F4(s32);
 void func_8026E4CC(Obj *, s32);
@@ -26,7 +26,7 @@ void func_8024E8D0(Actor *arg0) {
     if (data->state == 0 && gLevelId == 4 && func_8026E2F4(0x44) != 0) {
         func_8026E4CC(obj, obj->f7A);
         t = obj->info->h12 * 2;
-        func_8023A0DC(0.0f, 0.0f, t, &v, obj->rot);
+        transformVector(0.0f, 0.0f, t, &v, obj->rot);
         obj->pos.x += v.x;
         obj->pos.y += v.y;
         obj->pos.z += v.z;
@@ -46,7 +46,7 @@ void func_8024E8D0(Actor *arg0) {
                 data->count = 0;
                 data->state = kind;
                 w = obj->pos;
-                func_8023A0DC(0.0f, 0.0f, t_b1 * *(f32 *)0x2030B8, &v, obj->rot);
+                transformVector(0.0f, 0.0f, t_b1 * *(f32 *)0x2030B8, &v, obj->rot);
                 w.x += v.x;
                 w.y += v.y;
                 w.z += v.z;
@@ -54,7 +54,7 @@ void func_8024E8D0(Actor *arg0) {
                 break;
             }
         } else {
-            func_8023A0DC(0.0f, 0.0f, data->step, &v, obj->rot);
+            transformVector(0.0f, 0.0f, data->step, &v, obj->rot);
             obj->pos.x += v.x;
             obj->pos.y += v.y;
             obj->pos.z += v.z;
