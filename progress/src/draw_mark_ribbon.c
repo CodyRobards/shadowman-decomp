@@ -3,16 +3,16 @@ typedef struct { Vec3_D250 p; f32 w; } Mark_D250;
 typedef struct { u8 r, g, b, a; } Color_D250;
 typedef struct { u8 pad0[0xB]; u8 paused; u8 padC[8]; f32 dt; } State_D250;
 
-extern u8 *loadedObject;
-extern u32 gMarkCount;
-extern Mark_D250 gMarks[2][30];
+extern u8 *D_8002C1B0;
+extern u32 D_80030F74;
+extern Mark_D250 D_80075B48[2][30];
 extern State_D250 D_8007DB78;
 u8 *func_8021E37C(s32);
 void func_8021E81C(u8 *, s32, s32, u8, u8, u8 *);
 void func_80222BA8(u8 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
-u8 *acquireObject(s32);
+u8 *func_80296738(s32);
 
-void draw_mark_ribbon(void)
+void func_8026D250(void)
 {
     struct { u32 color; u32 pad[3]; } c;
     Vec3_D250 points[4];
@@ -34,30 +34,30 @@ void draw_mark_ribbon(void)
     red = start.r;
     green = start.g;
     blue = start.b;
-    if (gMarkCount == 0) {
+    if (D_80030F74 == 0) {
         return;
     }
-    loadedObject = acquireObject(12);
+    D_8002C1B0 = func_80296738(12);
     du = 0.06666667f;
     dr = (end.r - start.r) * 0.033333335f;
     dg = (end.g - start.g) * 0.033333335f;
     db = (end.b - start.b) * 0.033333335f;
     for (i = 0; !done; i++) {
-        if (i >= gMarkCount - 1) {
+        if (i >= D_80030F74 - 1) {
             done = 1;
             continue;
         }
-        w = gMarks[0][i].w;
-        if (w <= 0.0f && gMarks[0][i + 1].w <= 0.0f) {
+        w = D_80075B48[0][i].w;
+        if (w <= 0.0f && D_80075B48[0][i + 1].w <= 0.0f) {
             continue;
         }
         r = red;
         g = green;
         b = blue;
-        points[0] = gMarks[0][i].p;
-        points[1] = gMarks[1][i].p;
-        points[2] = gMarks[1][i + 1].p;
-        points[3] = gMarks[0][i + 1].p;
+        points[0] = D_80075B48[0][i].p;
+        points[1] = D_80075B48[1][i].p;
+        points[2] = D_80075B48[1][i + 1].p;
+        points[3] = D_80075B48[0][i + 1].p;
         nextTex = tex + du;
         nextRed = red + dr;
         nextGreen = green + dg;
@@ -82,23 +82,23 @@ red = nextRed; r = nextRed; green = nextGreen; g = nextGreen; blue = nextBlue; b
             return;
         }
         for (j = 0; j < 4; j++) {
-            func_80222BA8(vtx + j * 0x10, points[j].x, points[j].y, points[j].z, 0, u[j], v[j], colors[j].r, colors[j].g, colors[j].b, ((u8 *)&c.color)[3], loadedObject + 0x10);
+            func_80222BA8(vtx + j * 0x10, points[j].x, points[j].y, points[j].z, 0, u[j], v[j], colors[j].r, colors[j].g, colors[j].b, ((u8 *)&c.color)[3], D_8002C1B0 + 0x10);
         }
-        if (loadedObject != NULL) {
-            func_8021E81C(vtx, 0, 0, 4, 0, loadedObject + 0x10);
+        if (D_8002C1B0 != NULL) {
+            func_8021E81C(vtx, 0, 0, 4, 0, D_8002C1B0 + 0x10);
         }
         if (D_8007DB78.paused == 0) {
-            if (gMarks[0][i].w > 0.0f) {
-                gMarks[0][i].w -= D_8007DB78.dt * 0.5f;
+            if (D_80075B48[0][i].w > 0.0f) {
+                D_80075B48[0][i].w -= D_8007DB78.dt * 0.5f;
             }
-            if (gMarks[1][i].w > 0.0f) {
-                gMarks[1][i].w -= D_8007DB78.dt * 0.5f;
+            if (D_80075B48[1][i].w > 0.0f) {
+                D_80075B48[1][i].w -= D_8007DB78.dt * 0.5f;
             }
-            if (gMarks[0][i].w < 0.0f) {
-                gMarks[0][i].w = 0.0f;
+            if (D_80075B48[0][i].w < 0.0f) {
+                D_80075B48[0][i].w = 0.0f;
             }
-            if (gMarks[1][i].w < 0.0f) {
-                gMarks[1][i].w = 0.0f;
+            if (D_80075B48[1][i].w < 0.0f) {
+                D_80075B48[1][i].w = 0.0f;
             }
         }
     }
