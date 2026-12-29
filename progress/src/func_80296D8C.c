@@ -1,7 +1,7 @@
 extern void func_802427E8(void);
 extern void func_802428D8(void);
 extern void spawn_particle_burst(void);
-extern void func_8029617C(void);
+extern void update_particle_burst(void);
 extern void update_trail_set(void);
 extern void func_802A5A30(void);
 typedef struct Obj96D8C Obj96D8C;
@@ -72,6 +72,6 @@ void func_80296D8C(void) {
         }
     }
     spawn_particle_burst();
-    func_8029617C();
+    update_particle_burst();
     func_802427E8();
 }
