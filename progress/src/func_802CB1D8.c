@@ -19,13 +19,13 @@ extern Vec3 D_8007558C;
 void start_motion(void *, Player *, s32, s32, s32, s32);
 void func_802401D0(Vec3 *, Vec3 *, f32);
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
-void func_802C77B4(void);
-s32 func_802C7A50(void);
-s32 func_802C7FF4(void);
+void sweep_camera_floor(void);
+s32 contacts_clear(void);
+s32 camera_path_clear(void);
 f32 func_802C880C(void *);
 s32 func_802C9C58(void);
-f32 func_802C9F60(Vec3 *);
-f32 func_802CA1E4(Vec3 *);
+f32 trace_horiz_clearance(Vec3 *);
+f32 trace_vert_clearance(Vec3 *);
 f32 func_802CA45C(Vec3 *);
 f32 func_802CA6E0(Vec3 *);
 f32 func_802CB0EC(void);
@@ -40,8 +40,8 @@ void func_802CB1D8(void) {
     s32 flags;
     Player *player;
 
-    left = (s32)func_802C9F60(pos);
-    right = (s32)func_802CA1E4(pos);
+    left = (s32)trace_horiz_clearance(pos);
+    right = (s32)trace_vert_clearance(pos);
     D_800458C8 += gFrameTicks;
     if (D_800458C8 >= 0x3D) {
         Vec3 *fromPtr = &from;
@@ -104,7 +104,7 @@ void func_802CB1D8(void) {
         }
     }
 
-    func_802C77B4();
+    sweep_camera_floor();
     if ((!left && !right) || !func_802C9C58()) {
         gCameraMotion.anim->speed = *(f32 *)0x218698;
         start_motion(gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
@@ -145,10 +145,10 @@ void func_802CB1D8(void) {
         gTraceMode = 3;
         func_802401D0(start, &next, 1.0f);
         if (!gTraceResult) {
-            if (func_802C7FF4() && func_802C7A50()) {
+            if (camera_path_clear() && contacts_clear()) {
                 start_motion(model, &gCameraMotion, 0x21, 0xA, 0x1E, 2);
             }
-        } else if (func_802C7A50()) {
+        } else if (contacts_clear()) {
             if (gCameraMotion.state == 0x3E) start_motion(model, &gCameraMotion, 0x4B, 0xA, 0x1E, 2);
             else if (gCameraMotion.state == 0x3F) start_motion(model, &gCameraMotion, 0x4C, 0xA, 0x1E, 2);
             else start_motion(model, &gCameraMotion, 0x1B, 0xA, 0x1E, 2);

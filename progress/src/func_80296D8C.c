@@ -1,6 +1,6 @@
 extern void func_802427E8(void);
 extern void func_802428D8(void);
-extern void func_80295904(void);
+extern void spawn_particle_burst(void);
 extern void func_8029617C(void);
 extern void func_8029D5E0(void);
 extern void func_802A5A30(void);
@@ -71,7 +71,7 @@ void func_80296D8C(void) {
             obj->type->draw(obj);
         }
     }
-    func_80295904();
+    spawn_particle_burst();
     func_8029617C();
     func_802427E8();
 }

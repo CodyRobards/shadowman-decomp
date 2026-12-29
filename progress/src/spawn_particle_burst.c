@@ -43,7 +43,7 @@ static inline void mul(Vec95904 *out, Vec95904 *in, f32 *m) {
     out->z = x * m[6] + y * m[7] + z * m[8];
 }
 
-void func_80295904(void) {
+void spawn_particle_burst(void) {
     s32 i;
     Vec95904 point;
     f32 m[12];

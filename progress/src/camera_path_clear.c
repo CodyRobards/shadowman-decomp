@@ -5,7 +5,7 @@ extern char D_80075598[];
 extern s32 gTraceMode;
 extern f32 func_802401D0(Vec3 *, Vec3 *, f32);
 
-s32 func_802C7FF4(void) {
+s32 camera_path_clear(void) {
     Vec3 in;
     Vec3 out;
     Vec3 p;

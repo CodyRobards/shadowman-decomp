@@ -37,13 +37,13 @@ extern u8 D_8007558C[];
 
 void start_motion(void *, void *, s32, s32, s32, s32);
 s32 func_802C4308(void);
-s32 func_802C7FF4(void);
-f32 func_802C9F60(void *);
-f32 func_802CA1E4(void *);
+s32 camera_path_clear(void);
+f32 trace_horiz_clearance(void *);
+f32 trace_vert_clearance(void *);
 
 void func_802C8128(void) {
-    s32 first = (s32)func_802C9F60(D_8007558C);
-    s32 second = (s32)func_802CA1E4(D_8007558C);
+    s32 first = (s32)trace_horiz_clearance(D_8007558C);
+    s32 second = (s32)trace_vert_clearance(D_8007558C);
     if (gActorSlots.first != 0) {
         first = 0;
     }
@@ -91,7 +91,7 @@ void func_802C8128(void) {
     if (gCameraMotion.anim == 0xBC && (gCameraMotion.index1 == -1 || !(gCameraMotion.entries[gCameraMotion.index1].flags & 2))) {
         start_motion(&gCamera, &gCameraMotion, 0xBD, 10, 0, 2);
     }
-    if (gCameraMotion.anim == 0x1B && (gInputHeld & 1) && gCameraMotion.frame >= 0xAB && func_802C7FF4()) {
+    if (gCameraMotion.anim == 0x1B && (gInputHeld & 1) && gCameraMotion.frame >= 0xAB && camera_path_clear()) {
         if (gLevels[gLevelId].field08 == 0) {
             start_motion(&gCamera, &gCameraMotion, 0x20, 0x6E, 40, 2);
         } else {
@@ -99,15 +99,15 @@ void func_802C8128(void) {
         }
         return;
     }
-    if (gCameraMotion.anim == 0x4B && (gInputHeld & 1) && gCameraMotion.frame >= 0xAB && func_802C7FF4()) {
+    if (gCameraMotion.anim == 0x4B && (gInputHeld & 1) && gCameraMotion.frame >= 0xAB && camera_path_clear()) {
         start_motion(&gCamera, &gCameraMotion, 0x47, 0x82, 40, 2);
         return;
     }
-    if (gCameraMotion.anim == 0x4C && (gInputHeld & 1) && gCameraMotion.frame >= 0x5B && func_802C7FF4()) {
+    if (gCameraMotion.anim == 0x4C && (gInputHeld & 1) && gCameraMotion.frame >= 0x5B && camera_path_clear()) {
         start_motion(&gCamera, &gCameraMotion, 0x48, 0x82, 40, 2);
         return;
     }
-    if (((gInputPressed & 1) || (func_802C4308() && (gInputHeld & 1))) && func_802C7FF4()) {
+    if (((gInputPressed & 1) || (func_802C4308() && (gInputHeld & 1))) && camera_path_clear()) {
         if (gCameraMotion.anim == 0x43) {
             start_motion(&gCamera, &gCameraMotion, 0x47, 10, 40, 2);
         } else if (gCameraMotion.anim == 0x42) {

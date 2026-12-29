@@ -19,7 +19,7 @@ extern s32 gTraceMode;
 extern s32 gCameraMotion;
 extern Obj_77B4 gCamera;
 
-void func_802C77B4(void)
+void sweep_camera_floor(void)
 {
     V3_77B4 a;
     V3_77B4 b;

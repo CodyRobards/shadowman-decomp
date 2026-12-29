@@ -1,7 +1,7 @@
 extern int D_80030E54;
 extern char D_80044FB8[];
 
-int func_802C7A50(void) {
+int contacts_clear(void) {
     int i;
     if (D_80030E54 & 1) return 1;
     for (i = 0; i < 5; i++) {

@@ -14,7 +14,7 @@ static inline void xform_CA6E0(V3_CA6E0 *out, V3_CA6E0 *in) {
     out->z = gYawMatrix[2][0] * in->x + gYawMatrix[2][1] * in->y + gYawMatrix[2][2] * in->z;
 }
 
-f32 func_802CA1E4(V3_CA6E0 *arg0) {
+f32 trace_vert_clearance(V3_CA6E0 *arg0) {
     V3_CA6E0 pos;
     V3_CA6E0 low;
     V3_CA6E0 off;

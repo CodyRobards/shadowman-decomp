@@ -37,13 +37,13 @@ void func_802401D0(void *, C7ABC_Vec *, f32);
 void func_80268E6C(s32, s32);
 void spawn_effect_actor(f32, C7ABC_State *, s32, s32);
 void func_802A52E4(s32, s32);
-void func_802C77B4(void);
-s32 func_802C7A50(void);
-s32 func_802C7FF4(void);
-f32 func_802C9F60(void *);
-f32 func_802CA1E4(void *);
+void sweep_camera_floor(void);
+s32 contacts_clear(void);
+s32 camera_path_clear(void);
+f32 trace_horiz_clearance(void *);
+f32 trace_vert_clearance(void *);
 
-void func_802C7ABC(void)
+void update_camera_clearance(void)
 {
     s32 horiz, vert, i;
     s16 state;
@@ -58,8 +58,8 @@ void func_802C7ABC(void)
     f32 y, z;
     f32 pitch, blend;
 
-    horiz = (s32)func_802C9F60(D_8007558C);
-    vert = (s32)func_802CA1E4(D_8007558C);
+    horiz = (s32)trace_horiz_clearance(D_8007558C);
+    vert = (s32)trace_vert_clearance(D_8007558C);
     inputFlags = gActorSlots;
     if (*(s32 *)(inputFlags + 8) != 0)
         horiz = 0;
@@ -92,7 +92,7 @@ void func_802C7ABC(void)
                 return;
             }
         }
-        func_802C77B4();
+        sweep_camera_floor();
         entryTable = gContacts;
         if (*(s16 *)(entryTable + 0x11E) != 0) {
             i = 0;
@@ -156,9 +156,9 @@ void func_802C7ABC(void)
             output.z += *(f32 *)(actor + 0x2C);
             func_802401D0((u8 *)matrix - 0x10, &output, 1.0f);
             if (gTraceResult == 0) {
-                if (func_802C7FF4() && func_802C7A50())
+                if (camera_path_clear() && contacts_clear())
                     start_motion(actor, exitAnim, 0x21, 0xA, 0x1E, 2);
-            } else if (func_802C7FF4() && func_802C7A50()) {
+            } else if (camera_path_clear() && contacts_clear()) {
                 exitFlags = gActorSlots;
                 if (*(s32 *)(exitFlags + 8) != 0)
                     start_motion(actor, exitAnim, 0x4C, 0xA, 0x1E, 2);
