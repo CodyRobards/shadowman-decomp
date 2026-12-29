@@ -14,8 +14,8 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *spawn_effect(s32, Vec_A95CC *, void *, f32, f32, s32);
 void func_802A6508(Obj_A95CC *, s32);
-void func_802A6588(Obj_A95CC *, Msg_A95CC *);
-void func_802BA1E4(s32, Sub_A95CC *, Obj_A95CC *);
+void run_contact_callback(Obj_A95CC *, Msg_A95CC *);
+void record_contact_hit(s32, Sub_A95CC *, Obj_A95CC *);
 extern u8 D_80036B1C[];
 extern u8 gEffectBounced;
 
@@ -24,13 +24,13 @@ void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
     Vec_A95CC v;
 
     if (type == 2) {
-        func_802A6588(obj, msg);
+        run_contact_callback(obj, msg);
         if (gEffectBounced != 1) {
             obj->unk30 = 0.0f;
         }
     } else {
         if (type == 1) {
-            func_802BA1E4(msg->sub->unk6C, msg->sub, obj);
+            record_contact_hit(msg->sub->unk6C, msg->sub, obj);
             if (gEffectBounced != 1) {
                 obj->unk30 = obj->unk2C = 0.0f;
             }

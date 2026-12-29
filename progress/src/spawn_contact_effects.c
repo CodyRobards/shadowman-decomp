@@ -1,12 +1,12 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 spawn_effect(s32, f32 *, s32 *, f32, f32, s32);
-s32 func_8029CFA0(f32 *, s32 *, f32, f32);
+s32 spawn_scaled_particle(f32 *, s32 *, f32, f32);
 s32 play_effect_sound(void *, s32);
-s32 func_802A6588(void *, void *);
-s32 func_802B6E54(void *);
-s32 func_802BA1A0(u8);
-s32 func_802BA1E4(void *, void *, void *);
+s32 run_contact_callback(void *, void *);
+s32 play_contact_sound(void *);
+s32 lookup_effect_kind(u8);
+s32 record_contact_hit(void *, void *, void *);
 extern s32 D_80036B1C;
 extern s32 D_80036DE4;
 extern s32 gSweepState;
@@ -22,7 +22,7 @@ inline static char *inline_fn(void *arg0)
   return (char *) arg0;
 }
 
-void func_802B0550(void *arg0, s32 arg1, void *arg2)
+void spawn_contact_effects(void *arg0, s32 arg1, void *arg2)
 {
   f32 sp18[3];
   ParticlePosition sp28;
@@ -51,8 +51,8 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
   {
     temp_a1 = *((s32 **) (((char *) arg2) + 8));
     temp_s0 = *((s32 **) (inline_fn(temp_a1) + 0x6C));
-    func_802BA1E4(temp_s0, temp_a1, arg0);
-    if (func_802BA1A0(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
+    record_contact_hit(temp_s0, temp_a1, arg0);
+    if (lookup_effect_kind(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
     {
       do
       {
@@ -75,7 +75,7 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
       sp28.z += randomOffset(temp_fs0);
       temp_fs0f = randomScaled(*((f32 *) 0x21686C)) + (*((f32 *) 0x216870));
       temp_fs0_2 = *((f32 *) 0x216874);
-      func_8029CFA0(&sp28, &D_80036B1C, temp_fs0f, randomScaled(temp_fs0_2) + temp_fs0_2);
+      spawn_scaled_particle(&sp28, &D_80036B1C, temp_fs0f, randomScaled(temp_fs0_2) + temp_fs0_2);
     }
     else
     {
@@ -97,7 +97,7 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
   if (arg1 == 2)
   {
     temp_fs0_5 = *((f32 *) 0x21688C);
-    func_802A6588(arg0, arg2);
+    run_contact_callback(arg0, arg2);
     temp_fs0f = randomOffset(temp_fs0_5);
     sp18[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + temp_fs0f;
     sp18[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomOffset(temp_fs0_5);
@@ -130,7 +130,7 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
     }
     if (!((*((u8 *) (inline_fn(arg0) + 0x50))) & 4))
     {
-      func_802B6E54(arg0);
+      play_contact_sound(arg0);
       *((u8 *) (((char *) arg0) + 0x50)) = (u8) ((*((u8 *) (((char *) arg0) + 0x50))) | 4);
     }
     *((s32 *) (inline_fn(arg0) + 0x30)) = 0;

@@ -75,7 +75,7 @@ void anglesToMatrix(Vec3f *, f32 *);
 void transform_motion_point(Model *, u32, Vec3f *, Vec3f *);
 void func_80298710(Vec3f *, Vec3f *);
 void func_8029ACC8(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
-void func_8029CFA0(Vec3f *, Vec3f *, f32, f32);
+void spawn_scaled_particle(Vec3f *, Vec3f *, f32, f32);
 void func_8029DEF4(Vec3f *, f32, s32);
 void func_8029E4BC(Vec3f *, f32);
 void play_indexed_sound(Vec3f *, s32);
@@ -269,7 +269,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
               sp30.x = sp30.y = sp30.z = 0.0f;
               sp30.y = randomScaled(0.6f) + 0.15f;
               t = randomScaled(4.5f) + 3.0f;
-              func_8029CFA0(&sp70, &sp30, t, randomScaled(200.0f) + 180.0f);
+              spawn_scaled_particle(&sp70, &sp30, t, randomScaled(200.0f) + 180.0f);
               i++;
             }
             while (i < model->count);

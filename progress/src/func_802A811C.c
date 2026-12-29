@@ -3,11 +3,11 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void build_euler_matrix(f32 *, f32 (*)[3]);
 s32 spawn_effect(s32, f32 *, s32 *, f32, f32, s32);
-s32 func_8029CFA0(f32 *, s32 *, f32, f32);
-s32 func_802A6588(void *, void *);
-s32 func_802B6E54(void *);
-s32 func_802BA1A0(u8);
-s32 func_802BA1E4(void *, void *, void *);
+s32 spawn_scaled_particle(f32 *, s32 *, f32, f32);
+s32 run_contact_callback(void *, void *);
+s32 play_contact_sound(void *);
+s32 lookup_effect_kind(u8);
+s32 record_contact_hit(void *, void *, void *);
 extern s32 D_80036B1C;
 extern s32 gLevelOrigin;
 extern s32 gSweepState;
@@ -49,9 +49,9 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
   {
     temp_a1 = *((void **) (((char *) arg2) + 8));
     temp_s0 = *((void **) (((char *) temp_a1) + 0x6C));
-    func_802BA1E4(temp_s0, temp_a1, arg0);
+    record_contact_hit(temp_s0, temp_a1, arg0);
     *(Vec3 *)sp88 = gEffectContactPos;
-    if (func_802BA1A0(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
+    if (lookup_effect_kind(*((u8 *) (((char *) temp_s0) + 0x40))) != 2)
     {
       temp_f20 = *((f32 *) 0x216320);
       sp88[0] += randomOffset(temp_f20);
@@ -59,7 +59,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
       sp88[2] += randomOffset(temp_f20);
       temp_f21 = randomScaled(*((f32 *) 0x216324)) + (*((f32 *) 0x216328));
       temp_f20_2 = *((f32 *) 0x21632C);
-      func_8029CFA0(sp88, &D_80036B1C, temp_f21, randomScaled(temp_f20_2) + temp_f20_2);
+      spawn_scaled_particle(sp88, &D_80036B1C, temp_f21, randomScaled(temp_f20_2) + temp_f20_2);
       *((s32 *) (((char *) arg0) + 0x30)) = 0;
       return;
     }
@@ -78,7 +78,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     sp28[1] = *((f32 *) (inline_fn() + 0x84));
     sp28[2] = *((f32 *) (inline_fn() + 0x88));
     spawn_effect(5, sp28, NULL, 2.0f, *((f32 *) 0x216344), 3);
-    func_802A6588(arg0, arg2);
+    run_contact_callback(arg0, arg2);
     *((s32 *) (((char *) arg0) + 0x30)) = 0;
   }
   else
@@ -121,7 +121,7 @@ void func_802A811C(void *arg0, s32 arg1, void *arg2)
     spawn_effect(5, sp28, NULL, 2.0f, strength, 3);
     if (!((*((u8 *) (((char *) arg0) + 0x50))) & 4))
     {
-      func_802B6E54(arg0);
+      play_contact_sound(arg0);
       *((u8 *) (((char *) arg0) + 0x50)) = (u8) ((*((u8 *) (((char *) arg0) + 0x50))) | 4);
     }
   }

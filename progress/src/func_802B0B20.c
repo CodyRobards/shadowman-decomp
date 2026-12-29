@@ -10,12 +10,12 @@ typedef struct { u8 pad[0x80]; f32 unk80; f32 unk84; f32 unk88; } S_D_8006A510;
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 M2C_UNK spawn_effect(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32);
-M2C_UNK func_8029CFA0(f32 *, M2C_UNK *, f32, f32);
+M2C_UNK spawn_scaled_particle(f32 *, M2C_UNK *, f32, f32);
 M2C_UNK play_effect_sound(void *, M2C_UNK);
-M2C_UNK func_802A6588(void *, void *);
-M2C_UNK func_802B6E54(void *);
-s32 func_802BA1A0(u8);
-M2C_UNK func_802BA1E4(void *, void *, void *);
+M2C_UNK run_contact_callback(void *, void *);
+M2C_UNK play_contact_sound(void *);
+s32 lookup_effect_kind(u8);
+M2C_UNK record_contact_hit(void *, void *, void *);
 extern M2C_UNK D_80036B1C;
 extern M2C_UNK D_80036DE4;
 extern S_D_8006A510 gSweepState;
@@ -36,16 +36,16 @@ void func_802B0B20(void *arg0, s32 arg1, void *arg2) {
     if (arg1 == 1) {
         temp_a1 = M2C_FIELD(arg2, M2C_UNK **, 8);
         temp_s0 = M2C_FIELD(temp_a1, M2C_UNK **, 0x6C);
-        func_802BA1E4(temp_s0, temp_a1, arg0);
+        record_contact_hit(temp_s0, temp_a1, arg0);
         *(Words3 *)sp28 = *(Words3 *)&gEffectContactPos;
-        if (func_802BA1A0(M2C_FIELD(temp_s0, u8 *, 0x40)) != 2) {
+        if (lookup_effect_kind(M2C_FIELD(temp_s0, u8 *, 0x40)) != 2) {
             temp_fs0 = *(f32 *)0x2168BC;
             sp28[0] += randomOffset(temp_fs0);
             sp28[1] += randomOffset(temp_fs0);
             sp28[2] += randomOffset(temp_fs0);
             temp_fs0f = randomScaled(*(f32 *)0x2168C0) + *(f32 *)0x2168C4;
             temp_fs0 = *(f32 *)0x2168C8;
-            func_8029CFA0(sp28, &D_80036B1C, temp_fs0f, randomScaled(temp_fs0) + temp_fs0);
+            spawn_scaled_particle(sp28, &D_80036B1C, temp_fs0f, randomScaled(temp_fs0) + temp_fs0);
         } else {
             temp_fs0 = *(f32 *)0x2168CC;
             sp28[0] += randomOffset(temp_fs0);
@@ -60,7 +60,7 @@ void func_802B0B20(void *arg0, s32 arg1, void *arg2) {
     }
     if (arg1 == 2) {
         temp_fs0 = *(f32 *)0x2168E0;
-        func_802A6588(arg0, arg2);
+        run_contact_callback(arg0, arg2);
         sp18[0] = gSweepState.unk80 + randomOffset(temp_fs0);
         sp18[1] = gSweepState.unk84 + randomOffset(temp_fs0);
         sp18[2] = gSweepState.unk88 + randomOffset(temp_fs0);
@@ -93,7 +93,7 @@ void func_802B0B20(void *arg0, s32 arg1, void *arg2) {
         temp_fs0 = randomScaled(temp_fs2) + temp_fs1f;
         spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0, randomScaled(temp_fs1) + temp_fs0f, 3);
         if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
-            func_802B6E54(arg0);
+            play_contact_sound(arg0);
             M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) | 4);
         }
         M2C_FIELD(arg0, s32 *, 0x30) = 0;

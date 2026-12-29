@@ -3,11 +3,11 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void build_euler_matrix(f32 *, f32 (*)[3]);
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
-s32 func_8029CFA0(f32 *, f32 *, f32, f32);
-s32 func_802A6588(void *, void *);
-s32 func_802B6E54(void *);
-s32 func_802BA1A0(u8);
-s32 func_802BA1E4(void *, void *, void *);
+s32 spawn_scaled_particle(f32 *, f32 *, f32, f32);
+s32 run_contact_callback(void *, void *);
+s32 play_contact_sound(void *);
+s32 lookup_effect_kind(u8);
+s32 record_contact_hit(void *, void *, void *);
 typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 gEffectContactPos;
 typedef struct { f32 a, b, c; } Vec3b;
@@ -56,9 +56,9 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     f32 temp_f21_arm;
     temp_a1 = *(void **)((char *)arg2 + 8);
     temp_s0 = *(void **)((char *)temp_a1 + 0x6C);
-    func_802BA1E4(temp_s0, temp_a1, arg0);
+    record_contact_hit(temp_s0, temp_a1, arg0);
     sp98 = gEffectContactPos;
-    if (func_802BA1A0(*(u8 *)((char *)temp_s0 + 0x40)) != 2)
+    if (lookup_effect_kind(*(u8 *)((char *)temp_s0 + 0x40)) != 2)
     {
       temp_f20 = *(f32 *)0x216354;
       sp98.x += randomOffset(temp_f20);
@@ -66,7 +66,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
       sp98.z += randomOffset(temp_f20);
       temp_f21_arm = randomScaled(*(f32 *)0x216358) + *(f32 *)0x21635C;
       temp_f20_2 = *(f32 *)0x216360;
-      func_8029CFA0(&sp98.x, &D_80036B1C, temp_f21_arm, randomScaled(temp_f20_2) + temp_f20_2);
+      spawn_scaled_particle(&sp98.x, &D_80036B1C, temp_f21_arm, randomScaled(temp_f20_2) + temp_f20_2);
       *(s32 *)((char *)arg0 + 0x30) = 0;
       return;
     }
@@ -81,7 +81,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
   }
   if (arg1 == 2)
   {
-    func_802A6588(arg0, arg2);
+    run_contact_callback(arg0, arg2);
     *(s32 *)((char *)arg0 + 0x30) = 0;
   }
   else if (arg1 == 0)
@@ -140,7 +140,7 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     spawn_effect(5, &sp28.x, 0, temp_f21_2, *(f32 *)0x216390, 3);
     if (!(*(u8 *)((char *)arg0 + 0x50) & 4))
     {
-      func_802B6E54(arg0);
+      play_contact_sound(arg0);
       *(u8 *)((char *)arg0 + 0x50) = *(u8 *)((char *)arg0 + 0x50) | 4;
     }
   }

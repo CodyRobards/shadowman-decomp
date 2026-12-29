@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_802A6508();
-s32 func_802A6588();
+s32 run_contact_callback();
 s32 func_802B5A60();
 extern u8 gEffectBounced;
 
 void func_802B3330(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 2) {
-        func_802A6588(arg0, arg2);
+        run_contact_callback(arg0, arg2);
     }
     func_802B5A60(arg0);
     if (gEffectBounced == 0) {

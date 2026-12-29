@@ -2,7 +2,7 @@ extern char D_80036C18[];
 s32 randomNext(void);
 void *spawn_particle(s32, s32, void *);
 
-void *func_8029CFA0(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
+void *spawn_scaled_particle(s32 arg0, s32 arg1, f32 arg2, f32 arg3) {
     s32 ret;
     void *p;
 

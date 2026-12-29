@@ -1,8 +1,9 @@
+extern char gEffectDelta[];
 typedef struct { u8 pad[0x18]; f32 x, y, z; } ScaleVector;
 extern s32 D_8007DB88;
 
-void func_80297174(ScaleVector *vec, f32 factor) {
-    s32 ticks = (s32)(*(f32 *)((s8 *)&D_8007DB88 + 4) * *(f32 *)0x2158F8);
+void apply_drag(ScaleVector *vec, f32 factor) {
+    s32 ticks = (s32)(*(f32 *)((s8 *)&gEffectDelta) * *(f32 *)0x2158F8);
     s32 count = ticks / 10;
     f32 fraction = (f32)ticks * *(f32 *)0x2158FC;
     f32 scale = factor;

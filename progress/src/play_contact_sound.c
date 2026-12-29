@@ -10,7 +10,7 @@ s32 randomNext(void);
 void func_802A6508(void *, s32);
 void playSound(s32, void *, s32);
 
-void func_802B6E54(u8 *arg0)
+void play_contact_sound(u8 *arg0)
 {
     u8 type = 0;
 

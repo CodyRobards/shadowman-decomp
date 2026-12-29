@@ -48,7 +48,7 @@ void func_80274468(void);
 void start_actor_reaction(s32);
 void func_80274A3C(Entity *);
 void func_802753F0(void);
-s32 func_802BA1A0(s32);
+s32 lookup_effect_kind(s32);
 
 /**
  * Applies the hit the actor is currently holding (gActor->effect) to its health.
@@ -124,10 +124,10 @@ void apply_actor_damage(void) {
                     set_actor_state(0xC);
                 }
             } else {
-                if (func_802BA1A0(gActor->kind) == 1 && gActor->unk56 != 2) {
+                if (lookup_effect_kind(gActor->kind) == 1 && gActor->unk56 != 2) {
                     gActor->flags |= 0x2000;
                 }
-                if ((gActor->flags & 0x2000) && (gActor->unk56 != 3 || func_802BA1A0(gActor->kind) == 1)) {
+                if ((gActor->flags & 0x2000) && (gActor->unk56 != 3 || lookup_effect_kind(gActor->kind) == 1)) {
                     gActor->flags48 &= ~0x4000;
                     gActor->flags &= ~1;
                     set_actor_state(0xE);

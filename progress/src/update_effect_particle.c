@@ -42,90 +42,97 @@ void apply_drag(Particle802A12A8 *, f32);
 extern Tex802A12A8 *gLoadedObject;
 extern Clock802A12A8 gEffectState;
 
-void update_effect_particle(Particle802A12A8 *p)
+/**
+ * Advances one particle by one frame: it ages and clamps remaining life, integrates position and
+ * velocity (including a constant drift unless flag 1 blocks it), applies rotation, spin decay and
+ * drag, and resets scale from the life left. If the particle's texture is loaded and life remains, it
+ * builds a rotating, fading 4-vertex sprite quad tinted with the particle's colour and queues it for
+ * drawing.
+ */
+void update_effect_particle(Particle802A12A8 *particle)
 {
-    Vtx802A12A8 *v;
+    Vtx802A12A8 *verts;
     f32 x, y;
     u32 alpha;
     u32 frame;
     u32 color;
     u8 r, g, b;
 
-    if (p->state == 0) {
-        if (p->duration - 10.0f < p->life) {
-            p->scale = (10.0f - (p->life - (p->duration - 10.0f))) * p->size * 0.1f;
+    if (particle->state == 0) {
+        if (particle->duration - 10.0f < particle->life) {
+            particle->scale = (10.0f - (particle->life - (particle->duration - 10.0f))) * particle->size * 0.1f;
         } else {
-            p->scale = p->size;
-            p->state++;
+            particle->scale = particle->size;
+            particle->state++;
         }
     }
-    p->life -= gEffectState.delta;
-    if (p->life <= 0.0f) {
-        p->life = 0.0f;
+    particle->life -= gEffectState.delta;
+    if (particle->life <= 0.0f) {
+        particle->life = 0.0f;
     }
-    p->x += p->velX * gEffectState.delta;
-    p->y += p->velY * gEffectState.delta;
-    p->z += p->velZ * gEffectState.delta;
-    if (!(p->flags & 1)) {
-        p->velY -= gEffectState.delta * -0.16f;
+    particle->x += particle->velX * gEffectState.delta;
+    particle->y += particle->velY * gEffectState.delta;
+    particle->z += particle->velZ * gEffectState.delta;
+    if (!(particle->flags & 1)) {
+        particle->velY -= gEffectState.delta * -0.16f;
     }
-    p->rotX += p->spinX * gEffectState.delta;
-    p->rotY += p->spinY * gEffectState.delta;
-    p->rotZ += p->spinZ * gEffectState.delta;
-    p->spinX *= 0.98f;
-    apply_drag(p, p->drag);
-    p->scale = p->size - p->life / p->duration * p->size;
-    gLoadedObject = acquireObject(p->texture);
+    particle->rotX += particle->spinX * gEffectState.delta;
+    particle->rotY += particle->spinY * gEffectState.delta;
+    particle->rotZ += particle->spinZ * gEffectState.delta;
+    particle->spinX *= 0.98f;
+    apply_drag(particle, particle->drag);
+    particle->scale = particle->size - particle->life / particle->duration * particle->size;
+    gLoadedObject = acquireObject(particle->texture);
     if (gLoadedObject != NULL) {
-        u32 fadeAlpha = p->life / p->duration * 130.0f;
+        u32 fadeAlpha = particle->life / particle->duration * 130.0f;
 
         alpha = fadeAlpha;
         if (fadeAlpha != 0) {
-            v = alloc_vertices(4);
-            if (v != NULL) {
-                x = p->scale * (math_cos(p->rotX * 0.017453294f) * 16.0f);
-                y = p->scale * (math_sin(p->rotX * 0.017453294f) * 16.0f);
-                v[0].z = 0;
-                v[1].z = 0;
-                v[2].z = 0;
-                v[3].z = 0;
-                v[0].x = x;
-                v[0].y = y;
-                v[1].x = y;
-                v[1].y = -x;
-                v[2].x = -x;
-                v[2].y = -y;
-                v[3].x = -y;
-                v[3].y = x;
-                r = p->r;
-                g = p->g;
-                b = p->b;
-                if (!(p->flags & 2)) {
-                    f32 fade = p->life / p->duration;
+            verts = alloc_vertices(4);
+            if (verts != NULL) {
+                x = particle->scale * (math_cos(particle->rotX * 0.017453294f) * 16.0f);
+                y = particle->scale * (math_sin(particle->rotX * 0.017453294f) * 16.0f);
+                verts[0].z = 0;
+                verts[1].z = 0;
+                verts[2].z = 0;
+                verts[3].z = 0;
+                verts[0].x = x;
+                verts[0].y = y;
+                verts[1].x = y;
+                verts[1].y = -x;
+                verts[2].x = -x;
+                verts[2].y = -y;
+                verts[3].x = -y;
+                verts[3].y = x;
+                r = particle->r;
+                g = particle->g;
+                b = particle->b;
+                if (!(particle->flags & 2)) {
+                    f32 fade = particle->life / particle->duration;
 
                     r = (s32)(r * fade);
                     g = (s32)(g * fade);
                     b = (s32)(b * fade);
                 }
-                frame = p->frame;
+                frame = particle->frame;
                 color = (r << 24) + (g << 16) + (b << 8) + (u8)*&alpha;
-                v[0].flag = 0;
-                v[0].s = gLoadedObject[frame].width << 6;
-                v[0].t = 0;
-                v[0].color = color;
-                v[1].flag = 0;
-                v[1].s = gLoadedObject[frame].width << 6;
-                v[1].t = gLoadedObject[frame].height << 6;
-                v[1].color = color;
-                v[2].flag = 0;
-                v[2].s = 0;
-                v[2].t = gLoadedObject[frame].height << 6;
-                v[2].color = color;
-                v[3].flag = 0;
-                v[3].t = 0;
-                v[3].s = 0;
-                v[3].color = color;
-                transform_and_queue_sprite(v, frame, 6, p);
+                verts[0].flag = 0;
+                verts[0].s = gLoadedObject[frame].width << 6;
+                verts[0].t = 0;
+                verts[0].color = color;
+                verts[1].flag = 0;
+                verts[1].s = gLoadedObject[frame].width << 6;
+                verts[1].t = gLoadedObject[frame].height << 6;
+                verts[1].color = color;
+                verts[2].flag = 0;
+                verts[2].s = 0;
+                verts[2].t = gLoadedObject[frame].height << 6;
+                verts[2].color = color;
+                verts[3].flag = 0;
+                verts[3].t = 0;
+                verts[3].s = 0;
+                verts[3].color = color;
+                transform_and_queue_sprite(verts, frame, 6, particle);
             }
         }
     }

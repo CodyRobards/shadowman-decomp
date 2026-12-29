@@ -5,7 +5,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 transform_motion_point();
 s32 func_8029ACC8(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
-s32 func_8029CFA0(s32 *, f32 *, f32, f32);
+s32 spawn_scaled_particle(s32 *, f32 *, f32, f32);
 s32 play_indexed_sound();
 s32 func_802B7394();
 s32 func_802BA2B0();
@@ -198,7 +198,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
             sp20[0] = sp20[1] = sp20[2] = 0.0f;
             sp20[1] = randomScaled(*((f32 *) 0x217D5C)) + (*((f32 *) 0x217D60));
             temp_f20_3 = randomScaled(*((f32 *) 0x217D64)) + (*((f32 *) 0x217D68));
-            func_8029CFA0(sp40, sp20, temp_f20_3, randomScaled(*((f32 *) 0x217D6C)) + (*((f32 *) 0x217D70)));
+            spawn_scaled_particle(sp40, sp20, temp_f20_3, randomScaled(*((f32 *) 0x217D6C)) + (*((f32 *) 0x217D70)));
             var_s1 += 1;
           }
           while (var_s1 < ((u32) ((Rec_func_802B7A44_temp_s5 *) temp_s5)->m3E));

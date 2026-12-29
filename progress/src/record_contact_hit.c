@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 s8 func_802BA180();
 extern f32 D_216B9C[];
 
-void func_802BA1E4(void *arg0, s32 arg1, void *arg2) {
+void record_contact_hit(void *arg0, s32 arg1, void *arg2) {
     s32 sp10;
     void *temp_a1;
     f32 var_fv0;

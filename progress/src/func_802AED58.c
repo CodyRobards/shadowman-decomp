@@ -11,8 +11,8 @@ void build_euler_matrix(f32 *, void *);
 void spawn_effect(s32, VAED58 *, void *, f32, f32, s32);
 void func_8029C7DC(VAED58 *, void *, f32 *, void *, void *, void *, f32);
 void func_802A6508(OAED58 *, s32);
-void func_802A6588(OAED58 *, AAED58 *);
-void func_802BA1E4(void *, BAED58 *, OAED58 *);
+void run_contact_callback(OAED58 *, AAED58 *);
+void record_contact_hit(void *, BAED58 *, OAED58 *);
 extern u8 D_80036B1C[];
 extern u8 D_80036DFC[];
 extern u8 gEffectBounced;
@@ -28,12 +28,12 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
     f32 c;
 
     if (arg1 == 2) {
-        func_802A6588(arg0, arg2);
+        run_contact_callback(arg0, arg2);
         if (gEffectBounced != 1) {
             arg0->unk30 = 0.0f;
         }
     } else if (arg1 == 1) {
-        func_802BA1E4(arg2->unk8->unk6C, arg2->unk8, arg0);
+        record_contact_hit(arg2->unk8->unk6C, arg2->unk8, arg0);
         func_802A6508(arg0, 6);
         if (gEffectBounced != 1) {
             arg0->unk30 = arg0->unk2C = 0.0f;

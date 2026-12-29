@@ -3,7 +3,7 @@ s32 vec3_normalize(f32 *);
 s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32);
 s32 spawn_glow_particle(void *, f32, f32, s32, s32, s32);
 s32 update_effect(void *);
-s32 func_802AE7D0(void *);
+s32 free_effect(void *);
 extern struct 
 {
   char pad[0x14];
@@ -63,7 +63,7 @@ typedef struct
   f32 m28;
   f32 m2C;
 } Rec_func_802ADE84_temp_v0;
-void func_802ADE84(void *arg0)
+void update_homing_effect(void *arg0)
 {
   s32 *__base_D_8007DB78;
   f32 sp18[3];
@@ -212,7 +212,7 @@ void func_802ADE84(void *arg0)
   }
   if (((Rec_func_802ADE84_arg0 *) arg0)->m30 <= 0.0f)
   {
-    func_802AE7D0(arg0);
+    free_effect(arg0);
   }
 }
 

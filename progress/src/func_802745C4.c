@@ -6,7 +6,7 @@ void start_actor_reaction(s32);
 void func_802744E8(void);
 void func_802745BC(void);
 s32 func_802BA118(s32, u32);
-s32 func_802BA1A0(s32);
+s32 lookup_effect_kind(s32);
 s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     switch (gActor->unk56) {
     case 0:
@@ -35,7 +35,7 @@ s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             force_play_actor_anim(arg0, arg3);
             return 0;
         }
-        if (func_802BA1A0(gActor->unk40) == 3) {
+        if (lookup_effect_kind(gActor->unk40) == 3) {
             func_802744E8();
         }
         return 0;

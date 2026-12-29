@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802A6508(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802BA1E4(s32, void *, void *);         /* extern */
+M2C_UNK record_contact_hit(s32, void *, void *);         /* extern */
 
 void func_802AE89C(void *arg0, s32 arg1, void *arg2) {
     void *temp_a1;
 
     if ((arg1 == 1) && !(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
         temp_a1 = M2C_FIELD(arg2, void **, 8);
-        func_802BA1E4(M2C_FIELD(temp_a1, s32 *, 0x6C), temp_a1, arg0);
+        record_contact_hit(M2C_FIELD(temp_a1, s32 *, 0x6C), temp_a1, arg0);
         func_802A6508(arg0, 0x1F);
         M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) | 4);
     }

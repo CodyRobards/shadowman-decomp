@@ -12,21 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A6588(void *, void *);              /* extern */
-M2C_UNK func_802BA1E4(s32, void *, void *);         /* extern */
+M2C_UNK run_contact_callback(void *, void *);              /* extern */
+M2C_UNK record_contact_hit(s32, void *, void *);         /* extern */
 
 void func_802AACB8(void *arg0, s32 arg1, void *arg2) {
     void *temp_a1;
 
     if (arg1 == 1) {
         temp_a1 = M2C_FIELD(arg2, void **, 8);
-        func_802BA1E4(M2C_FIELD(temp_a1, s32 *, 0x6C), temp_a1, arg0);
+        record_contact_hit(M2C_FIELD(temp_a1, s32 *, 0x6C), temp_a1, arg0);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
         return;
     }
     if (arg1 == 2) {
         if (M2C_FIELD(arg0, s8 *, 0x51) == 1) {
-            func_802A6588(arg0, arg2);
+            run_contact_callback(arg0, arg2);
             M2C_FIELD(arg0, s32 *, 0x30) = 0;
         }
     } else {

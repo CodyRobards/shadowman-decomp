@@ -1,10 +1,10 @@
-void func_802A6588(void *arg0, s32 arg1);
+void run_contact_callback(void *arg0, s32 arg1);
 void func_802B5A60(void *arg0);
 
 void func_802B4194(u8 *arg0, s32 arg1, s32 arg2) {
     f32 zero;
     if (arg1 == 2) {
-        func_802A6588(arg0, arg2);
+        run_contact_callback(arg0, arg2);
     }
     if (*(s8 *)(arg0 + 0x51) == 0) {
         arg0[0x51] = arg0[0x51] + 1;

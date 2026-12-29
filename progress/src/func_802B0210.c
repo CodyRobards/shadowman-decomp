@@ -20,8 +20,8 @@ f32 sqrtf(f32, f32);              /* extern */
 M2C_UNK build_euler_matrix(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8029C7DC(void *, M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK *, f32 *, f32); /* extern */
 M2C_UNK func_802A6508(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802A6588(void *, void *);              /* extern */
-M2C_UNK func_802BA1E4(s32, void *, void *);         /* extern */
+M2C_UNK run_contact_callback(void *, void *);              /* extern */
+M2C_UNK record_contact_hit(s32, void *, void *);         /* extern */
 extern M2C_UNK D_80036B1C;
 
 void func_802B0210(void *arg0, s32 arg1, void *arg2) {
@@ -35,9 +35,9 @@ void func_802B0210(void *arg0, s32 arg1, void *arg2) {
 
     if (arg1 == 1) {
         arg2 = M2C_FIELD(arg2, M2C_UNK **, 8);
-        do { func_802BA1E4(M2C_FIELD(arg2, s32 *, 0x6C), arg2, arg0); } while (0);
+        do { record_contact_hit(M2C_FIELD(arg2, s32 *, 0x6C), arg2, arg0); } while (0);
     } else if (arg1 == 2) {
-        do { func_802A6588(arg0, arg2); } while (0);
+        do { run_contact_callback(arg0, arg2); } while (0);
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
     } else if (arg1 == 0) {
         temp_s0 = M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 0), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 4), u16 *, 8) * 0x10);

@@ -3,8 +3,8 @@ f32 randomScaled(f32);
 void *spawn_effect(s32, f32 *, void *, f32, f32, s32);
 void *spawn_effect_actor(f32, s32, s32, s32);
 void func_802A6508(void *, s32);
-void func_802A6588(void *, void *);
-void func_802BA1E4(s32, void *, void *);
+void run_contact_callback(void *, void *);
+void record_contact_hit(s32, void *, void *);
 extern s32 D_80036B1C;
 extern s32 D_8007BD38;
 extern s32 gEffectContactIndex;
@@ -48,9 +48,9 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
   f32 *v;
   if (obj->state == 1) {
     if (msg == 2) {
-      func_802A6588(obj, arg2);
+      run_contact_callback(obj, arg2);
     } else if (msg == 1) {
-      func_802BA1E4(arg2->c[0x6C / 4], arg2->c, obj);
+      record_contact_hit(arg2->c[0x6C / 4], arg2->c, obj);
       func_802A6508(obj, 6);
       pos[0] = obj->x;
       pos[1] = obj->y;

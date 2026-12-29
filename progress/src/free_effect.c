@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK memBlockFree(s32);                         /* extern */
 M2C_UNK func_802A6448(void *);                      /* extern */
 
-void func_802AE7D0(void *arg0) {
+void free_effect(void *arg0) {
     s32 temp_a0;
 
     temp_a0 = M2C_FIELD(arg0, s32 *, 0xC);
