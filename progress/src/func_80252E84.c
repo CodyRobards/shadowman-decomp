@@ -3,7 +3,7 @@ typedef struct { u32 state; V252 pos; f32 t; } D252;
 typedef struct { u8 p0[0x24]; V252 pos; u8 p30[0x3C]; D252 *data; u8 p70[0xA]; s16 type; } O252;
 typedef struct { u8 p0[8]; O252 *obj; } A252;
 extern O252 gCamera;
-void func_80295DBC(void);
+void init_burst_effect2(void);
 
 void func_80252E84(A252 *arg0) {
     O252 *o = arg0->obj;
@@ -41,7 +41,7 @@ void func_80252E84(A252 *arg0) {
             d->t -= gFrameDelta;
             if (d->t < 0.0f) {
                 d->state = 1;
-                func_80295DBC();
+                init_burst_effect2();
             }
             break;
         }
