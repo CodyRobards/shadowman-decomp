@@ -1,23 +1,23 @@
 f32 sqrtf(f32, f32);
-f32 randomOffset(f32);
-f32 randomScaled(f32);
-void build_euler_matrix(f32 *, f32 (*)[3]);
-s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
-s32 spawn_scaled_particle(f32 *, f32 *, f32, f32);
-s32 run_contact_callback(void *, void *);
-s32 play_contact_sound(void *);
-s32 lookup_effect_kind(u8);
-s32 record_contact_hit(void *, void *, void *);
+f32 func_8022EBE8(f32);
+f32 func_8022EC3C(f32);
+void func_8025DAB8(f32 *, f32 (*)[3]);
+s32 func_80299D50(s32, f32 *, f32 *, f32, f32, s32);
+s32 func_8029CFA0(f32 *, f32 *, f32, f32);
+s32 func_802A6588(void *, void *);
+s32 func_802B6E54(void *);
+s32 func_802BA1A0(u8);
+s32 func_802BA1E4(void *, void *, void *);
 typedef struct { f32 x, y, z; } Vec3;
-extern Vec3 gEffectContactPos;
+extern Vec3 D_8007BD50;
 typedef struct { f32 a, b, c; } Vec3b;
-extern Vec3b gLevelOrigin;
+extern Vec3b D_8005EA30;
 typedef struct { u8 pad00[0x80]; f32 x, y, z; } D6A510_t;
-extern D6A510_t gSweepState;
+extern D6A510_t D_8006A510;
 extern f32 D_80036B1C;
 typedef struct { f32 f[4]; } Vec4;
 
-void handle_plane_contact(void *arg0, s32 arg1, void *arg2)
+void func_802A85F4(void *arg0, s32 arg1, void *arg2)
 {
   Vec3 sp18;
   Vec3 sp28;
@@ -56,32 +56,32 @@ void handle_plane_contact(void *arg0, s32 arg1, void *arg2)
     f32 temp_f21_arm;
     temp_a1 = *(void **)((char *)arg2 + 8);
     temp_s0 = *(void **)((char *)temp_a1 + 0x6C);
-    record_contact_hit(temp_s0, temp_a1, arg0);
-    sp98 = gEffectContactPos;
-    if (lookup_effect_kind(*(u8 *)((char *)temp_s0 + 0x40)) != 2)
+    func_802BA1E4(temp_s0, temp_a1, arg0);
+    sp98 = D_8007BD50;
+    if (func_802BA1A0(*(u8 *)((char *)temp_s0 + 0x40)) != 2)
     {
       temp_f20 = *(f32 *)0x216354;
-      sp98.x += randomOffset(temp_f20);
-      sp98.y += randomOffset(temp_f20);
-      sp98.z += randomOffset(temp_f20);
-      temp_f21_arm = randomScaled(*(f32 *)0x216358) + *(f32 *)0x21635C;
+      sp98.x += func_8022EBE8(temp_f20);
+      sp98.y += func_8022EBE8(temp_f20);
+      sp98.z += func_8022EBE8(temp_f20);
+      temp_f21_arm = func_8022EC3C(*(f32 *)0x216358) + *(f32 *)0x21635C;
       temp_f20_2 = *(f32 *)0x216360;
-      spawn_scaled_particle(&sp98.x, &D_80036B1C, temp_f21_arm, randomScaled(temp_f20_2) + temp_f20_2);
+      func_8029CFA0(&sp98.x, &D_80036B1C, temp_f21_arm, func_8022EC3C(temp_f20_2) + temp_f20_2);
       *(s32 *)((char *)arg0 + 0x30) = 0;
       return;
     }
     temp_f20_3 = *(f32 *)0x216364;
-    sp98.x += randomOffset(temp_f20_3);
-    sp98.y += randomOffset(temp_f20_3);
-    sp98.z += randomOffset(temp_f20_3);
-    temp_f20_3 = randomScaled(*(f32 *)0x216368) + *(f32 *)0x21636C;
-    spawn_effect(0x2D, &sp98.x, &D_80036B1C, temp_f20_3, randomScaled(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
+    sp98.x += func_8022EBE8(temp_f20_3);
+    sp98.y += func_8022EBE8(temp_f20_3);
+    sp98.z += func_8022EBE8(temp_f20_3);
+    temp_f20_3 = func_8022EC3C(*(f32 *)0x216368) + *(f32 *)0x21636C;
+    func_80299D50(0x2D, &sp98.x, &D_80036B1C, temp_f20_3, func_8022EC3C(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
     *(s32 *)((char *)arg0 + 0x30) = 0;
     return;
   }
   if (arg1 == 2)
   {
-    run_contact_callback(arg0, arg2);
+    func_802A6588(arg0, arg2);
     *(s32 *)((char *)arg0 + 0x30) = 0;
   }
   else if (arg1 == 0)
@@ -92,13 +92,13 @@ void handle_plane_contact(void *arg0, s32 arg1, void *arg2)
     sp18.x = sqrtf(__builtin_sqrtf((temp_f12 * temp_f12) + (temp_f0 * temp_f0)), -*(f32 *)((char *)temp_s0_2 + 4));
     sp18.y = sqrtf(-*(f32 *)((char *)temp_s0_2 + 0), -*(f32 *)((char *)temp_s0_2 + 8));
     sp18.z = 0;
-    build_euler_matrix(&sp18.x, (f32 (*)[3])sp68);
-    d0 = gSweepState.x;
-    d1 = gSweepState.y;
-    d2 = gSweepState.z;
-    e0 = gLevelOrigin.a;
-    e1 = gLevelOrigin.b;
-    e2 = gLevelOrigin.c;
+    func_8025DAB8(&sp18.x, (f32 (*)[3])sp68);
+    d0 = D_8006A510.x;
+    d1 = D_8006A510.y;
+    d2 = D_8006A510.z;
+    e0 = D_8005EA30.a;
+    e1 = D_8005EA30.b;
+    e2 = D_8005EA30.c;
     temp_f1 = d0 - e0;
     sp28.x = d0;
     sp28.y = d1;
@@ -133,14 +133,14 @@ void handle_plane_contact(void *arg0, s32 arg1, void *arg2)
       sp38.x = temp;
       sp28.z = d2 - scaled_z;
     }
-    sp38.y = randomScaled(temp_f21_2) + *(f32 *)0x216380;
+    sp38.y = func_8022EC3C(temp_f21_2) + *(f32 *)0x216380;
     temp_f20_5 = *(f32 *)0x216384;
-    temp_f21 = randomScaled(temp_f20_5) + *(f32 *)0x216388;
-    spawn_effect(3, &sp28.x, &sp38.x, temp_f21, randomScaled(temp_f20_5) + *(f32 *)0x21638C, 1);
-    spawn_effect(5, &sp28.x, 0, temp_f21_2, *(f32 *)0x216390, 3);
+    temp_f21 = func_8022EC3C(temp_f20_5) + *(f32 *)0x216388;
+    func_80299D50(3, &sp28.x, &sp38.x, temp_f21, func_8022EC3C(temp_f20_5) + *(f32 *)0x21638C, 1);
+    func_80299D50(5, &sp28.x, 0, temp_f21_2, *(f32 *)0x216390, 3);
     if (!(*(u8 *)((char *)arg0 + 0x50) & 4))
     {
-      play_contact_sound(arg0);
+      func_802B6E54(arg0);
       *(u8 *)((char *)arg0 + 0x50) = *(u8 *)((char *)arg0 + 0x50) | 4;
     }
   }
