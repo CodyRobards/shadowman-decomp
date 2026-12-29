@@ -1,5 +1,5 @@
-#define VA4(ap) ({ s32 _a = (*(ap) + 3) & ~3; *(ap) = _a + 4; _a; })
-#define VA8(ap) ({ s32 _a = (*(ap) + 7) & ~7; *(ap) = _a + 8; _a; })
+#define VA4(ap) ({ s32 _a = (*(ap) + 3) & ~3; *(ap) = _a + 4; (void *)(unsigned long)_a; })
+#define VA8(ap) ({ s32 _a = (*(ap) + 7) & ~7; *(ap) = _a + 8; (void *)(unsigned long)_a; })
 #define LL(p) (*(s64 *)&(p)->unk_00)
 
 /**
@@ -44,7 +44,7 @@ void format_convert(S_func_80118D24_arg0 *st, s32 *args, u8 spec, u8 *out)
             out[st->unk_0C++] = ' ';
         }
         st->unk_08 = &out[st->unk_0C];
-        func_80119190(st, spec);
+        format_number(st, spec);
         return;
     case_x:
         if (st->unk_34 == 'l') {
@@ -66,7 +66,7 @@ void format_convert(S_func_80118D24_arg0 *st, s32 *args, u8 spec, u8 *out)
             }
         }
         st->unk_08 = &out[st->unk_0C];
-        func_80119190(st, spec);
+        format_number(st, spec);
         return;
     case_e:
         *(f64 *)&st->unk_00 = *(f64 *)VA8(args);
@@ -78,7 +78,7 @@ void format_convert(S_func_80118D24_arg0 *st, s32 *args, u8 spec, u8 *out)
             out[st->unk_0C++] = ' ';
         }
         st->unk_08 = &out[st->unk_0C];
-        func_80119470(st, spec);
+        format_float_stub(st, spec);
         return;
     case_n:
         if (st->unk_34 == 'h') {
@@ -94,7 +94,7 @@ void format_convert(S_func_80118D24_arg0 *st, s32 *args, u8 spec, u8 *out)
     case_p:
         LL(st) = (s32)*(void **)VA4(args);
         st->unk_08 = &out[st->unk_0C];
-        func_80119190(st, 'x');
+        format_number(st, 'x');
         return;
     case_s:
         st->unk_08 = *(u8 **)VA4(args);
