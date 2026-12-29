@@ -40,7 +40,7 @@ void osWritebackDCacheAll(void);
 void func_80116200(VidRegs *);
 void func_80116250(s32);
 
-void func_8022DAF0(s32 mode)
+void set_video_mode(s32 mode)
 {
   u8 changed;
   s16 idx;

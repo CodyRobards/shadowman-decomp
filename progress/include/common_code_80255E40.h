@@ -148,3 +148,5 @@ typedef struct {
     u8 pad14[0x10];
     S_D_80075568_Position pos;
 } S_D_80075568_Layout;
+
+typedef unsigned long uintptr_t;

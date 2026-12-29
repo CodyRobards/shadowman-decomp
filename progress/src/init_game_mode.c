@@ -50,7 +50,7 @@ typedef struct
 } Ent;
 Obj *func_8022ADB0(s32 *, s32, s32 *);
 s32 func_8022D430();
-s32 func_8022DAF0(u16);
+s32 set_video_mode(u16);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void func_8022E66C(void);
 void func_80236750(void);
@@ -90,7 +90,7 @@ extern s32 D_8007DAC0[];
 extern Global D_8007DB68;
 extern State gEffectState;
 extern s8 D_8007DB82;
-void func_802D810C(void)
+void init_game_mode(void)
 {
   Vec5 sp18;
   s32 i;
@@ -197,7 +197,7 @@ void func_802D810C(void)
 
   if (D_80059818 != D_80000322)
   {
-    func_8022DAF0(D_80000322);
+    set_video_mode(D_80000322);
   }
   func_80229470(D_8007DB68.ptr->unk4);
   func_802DA500();

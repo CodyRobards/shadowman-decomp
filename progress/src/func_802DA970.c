@@ -1,4 +1,4 @@
-extern void func_8022DAF0(u16);
+extern void set_video_mode(u16);
 extern char D_2D7DD0[];
 extern u16 D_80000322;
 extern s8 D_8002C1BC;
@@ -9,7 +9,7 @@ void func_802DA970(void) {
     s32 i;
 
     if (D_80059818 != D_80000322) {
-        func_8022DAF0(D_80000322);
+        set_video_mode(D_80000322);
         i = 0x989680;
         while (i--) {
         }
