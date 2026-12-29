@@ -8,7 +8,7 @@ extern u16 D_80028828;
 extern u16 D_800506A0;
 
 #define BIG16(x) (x) /* the stream is big-endian, and so is this machine */
-s32 func_8011A160(s16 *out, u16 bits, u16 count, s16 isSigned, BitStream *stream) {
+s32 read_stream_bits(s16 *out, u16 bits, u16 count, s16 isSigned, BitStream *stream) {
     s16 i;
     u16 need;
     s32 value;

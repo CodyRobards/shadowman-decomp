@@ -6,7 +6,7 @@ extern s32 D_8002D290[];
 extern s32 D_8002D2B4;
 extern s32 gNextLevelId;
 extern s32 gObjectList;
-extern s32 D_8006973C;
+extern s32 gEntityPoolCount;
 extern s32 gEntityPool;
 extern s32 D_800753E4;
 extern s8 gCamera[];
@@ -41,7 +41,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                     func_80234780();
                     if (gCurrentLevel->unk10 != 0) {
                         gEntityPool = gCurrentLevel->unk10;
-                        D_8006973C = gCurrentLevel->unk1C;
+                        gEntityPoolCount = gCurrentLevel->unk1C;
                         func_80237AA8();
                     }
                     return;

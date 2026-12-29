@@ -32,7 +32,7 @@ extern u8 *D_80052778;
 extern void *D_80045930[], *D_80045938, *D_80045A78;
 extern u8 *D_80045AB4;
 extern void *D_8007BF58;
-extern u8 D_8005E9E4[3], D_80069730[3];
+extern u8 gDirectionalLightColor[3], gAmbientColor[3];
 extern u8 D_8007C2E1, D_8007DB7E, gGameMode, D_80045C48, D_80045C50, D_8002C1BC;
 extern f32 D_80045C4C;
 extern s16 D_8004E050;
@@ -179,20 +179,20 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_80272830(cmd->pos, cmd->rot, 0x21, 0, 0, 0);
         return cmd->next;
     case 19:
-        D_8005E9E4[0] = 0xb9;
-        D_8005E9E4[1] = 0x92;
-        D_8005E9E4[2] = 0x48;
-        D_80069730[0] = 0x3c;
-        D_80069730[1] = 0x1b;
-        D_80069730[2] = 0;
+        gDirectionalLightColor[0] = 0xb9;
+        gDirectionalLightColor[1] = 0x92;
+        gDirectionalLightColor[2] = 0x48;
+        gAmbientColor[0] = 0x3c;
+        gAmbientColor[1] = 0x1b;
+        gAmbientColor[2] = 0;
         break;
     case 20:
-        D_8005E9E4[0] = 0x2c;
-        D_8005E9E4[1] = 0x4a;
-        D_8005E9E4[2] = 0x69;
-        D_80069730[0] = 0;
-        D_80069730[1] = 0xf;
-        D_80069730[2] = 0x11;
+        gDirectionalLightColor[0] = 0x2c;
+        gDirectionalLightColor[1] = 0x4a;
+        gDirectionalLightColor[2] = 0x69;
+        gAmbientColor[0] = 0;
+        gAmbientColor[1] = 0xf;
+        gAmbientColor[2] = 0x11;
         break;
     case 21:
         D_8007C2E1 = 1;

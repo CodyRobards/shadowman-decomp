@@ -18,7 +18,7 @@ extern s32 D_8002D2B4;
 extern void *gCurrentLevel;
 extern s32 D_8005EA0C;
 extern s32 gObjectList;
-extern s32 D_8006973C;
+extern s32 gEntityPoolCount;
 extern s32 gEntityPool;
 
 typedef struct { unsigned char pad_0[16]; int field_10; unsigned char pad_14[8]; short field_1C; } __repair_record_D_8005E9F0;
@@ -29,7 +29,7 @@ void func_8025D79C(s32 arg0) {
     D_8002D2B4 = D_8005EA0C;
     temp_a0 = ((__repair_record_D_8005E9F0*)gCurrentLevel)->field_10;
     if (temp_a0 != 0) {
-        D_8006973C = (s32) ((__repair_record_D_8005E9F0*)gCurrentLevel)->field_1C;
+        gEntityPoolCount = (s32) ((__repair_record_D_8005E9F0*)gCurrentLevel)->field_1C;
         gEntityPool = temp_a0;
         func_80237AA8();
     }

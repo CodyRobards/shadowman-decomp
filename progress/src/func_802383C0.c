@@ -1,14 +1,14 @@
 void func_80238548(void *);
-void func_80238C28(void);
+void build_instance_lights(void);
 void func_80239864(void *, void *);
 void buildRotationMatrix(void *, void *);
 void func_8023A154(f32, f32, f32, void *, void *);
-extern f32 D_8002D2C8;
-extern f32 D_8002D2CC;
-extern f32 D_8002D2D0;
+extern f32 gLightDirX;
+extern f32 gLightDirY;
+extern f32 gLightDirZ;
 extern s32 D_8002D330;
-extern u8 D_8005E9E4;
-extern u8 D_80069730;
+extern u8 gDirectionalLightColor;
+extern u8 gAmbientColor;
 extern s32 D_80069848;
 extern f32 D_80069878;
 extern f32 D_8006987C;
@@ -22,7 +22,7 @@ extern s32 gCamera;
 
 void func_802383C0(u8 *arg0) {
     if ((*(s32 *)(*(u8 **)(arg0 + 0x64) + 0x3C) & 0x7F) == 1) {
-        func_80238C28();
+        build_instance_lights();
         return;
     }
     if (arg0 != (u8 *)&gCamera) {
@@ -30,9 +30,9 @@ void func_802383C0(u8 *arg0) {
     } else {
         func_80239864(&D_8002D330, &D_80069848);
     }
-    func_8023A154(-D_8002D2C8, -D_8002D2CC, -D_8002D2D0, &D_80069880, &D_80069848);
+    func_8023A154(-gLightDirX, -gLightDirY, -gLightDirZ, &D_80069880, &D_80069848);
     if (*(u16 *)(arg0 + 0x7E) & 8) {
-        u8 *c = &D_8005E9E4;
+        u8 *c = &gDirectionalLightColor;
         D_80069898 = c[0];
         D_80069894 = c[1];
         D_80069890 = c[2];
@@ -43,7 +43,7 @@ void func_802383C0(u8 *arg0) {
     }
     D_8006989C = 0;
     {
-        u8 *d = &D_80069730;
+        u8 *d = &gAmbientColor;
         u8 blue;
         s32 update;
         D_8006988C = d[0];

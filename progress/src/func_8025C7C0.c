@@ -16,7 +16,7 @@ extern s32 *D_80052778;
 extern void *gCurrentLevel;
 extern s32 gObjectList;
 extern s32 *gView;
-extern s32 D_8006973C;
+extern s32 gEntityPoolCount;
 extern s32 gEntityPool;
 extern s32 D_80074BF0;
 extern s32 D_80074F70;
@@ -37,7 +37,7 @@ void func_8025C7C0(void) {
     temp_v1 = *(s32 *)((char *)gCurrentLevel + 0x10);
     if (temp_v1 != 0) {
         gEntityPool = temp_v1;
-        D_8006973C = *(s16 *)((char *)gCurrentLevel + 0x1C);
+        gEntityPoolCount = *(s16 *)((char *)gCurrentLevel + 0x1C);
         func_80237AA8(gCurrentLevel);
     }
     if (D_80030E34 >= 3 && D_80030E3C < 4) {

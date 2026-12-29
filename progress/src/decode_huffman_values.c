@@ -25,9 +25,9 @@ typedef struct {
     s32 unkC;
     HuffTable *table;
 } Section;
-s32 func_8011A160(s16 *out, u16 bits, u16 count, s16 isSigned, BitStream *stream);
-extern u16 D_8002882A;
-extern u16 D_8002882C;
+s32 read_stream_bits(s16 *out, u16 bits, u16 count, s16 isSigned, BitStream *stream);
+extern u16 gHuffBitBuf;
+extern u16 gHuffBitCount;
 
 static __inline__ s16 CopyRun(HuffRun *run, s16 *dst) {
     s16 i = 0;
@@ -37,7 +37,7 @@ static __inline__ s16 CopyRun(HuffRun *run, s16 *dst) {
     return i;
 }
 
-s32 func_8011A334(Section *sections, s16 *out, s16 count, s16 *index, BitStream *stream) {
+s32 decode_huffman_values(Section *sections, s16 *out, s16 count, s16 *index, BitStream *stream) {
     s16 node = 0;
     s16 section = 0;
     s16 n = 0;
@@ -52,10 +52,10 @@ s32 func_8011A334(Section *sections, s16 *out, s16 count, s16 *index, BitStream 
     table = sections->table;
     nodes = table->nodes;
     while (n < count) {
-        if (D_8002882C != 0) {
-        D_8002882C--;
-        bit = D_8002882A & 0x8000;
-        D_8002882A <<= 1;
+        if (gHuffBitCount != 0) {
+        gHuffBitCount--;
+        bit = gHuffBitBuf & 0x8000;
+        gHuffBitBuf <<= 1;
         if (bit) {
             next = nodes[node].child[1];
         } else {
@@ -71,12 +71,12 @@ s32 func_8011A334(Section *sections, s16 *out, s16 count, s16 *index, BitStream 
             out[n] = code;
             n++;
         } else if ((s16)code == 0x900) {
-            code = D_8002882A;
-            if ((u16)func_8011A160((s16 *)&D_8002882A, table->bits, 1, 0, stream) == 0) {
+            code = gHuffBitBuf;
+            if ((u16)read_stream_bits((s16 *)&gHuffBitBuf, table->bits, 1, 0, stream) == 0) {
                 return -1;
             }
-            code |= D_8002882A >> D_8002882C;
-            D_8002882A <<= 16 - D_8002882C;
+            code |= gHuffBitBuf >> gHuffBitCount;
+            gHuffBitBuf <<= 16 - gHuffBitCount;
             out[n] = code;
             n++;
         } else if ((code & 0xF00) == 0xA00) {
@@ -98,10 +98,10 @@ s32 func_8011A334(Section *sections, s16 *out, s16 count, s16 *index, BitStream 
             nodes = table->nodes;
         }
         } else {
-            if ((u16)func_8011A160((s16 *)&D_8002882A, 16, 1, 0, stream) == 0) {
+            if ((u16)read_stream_bits((s16 *)&gHuffBitBuf, 16, 1, 0, stream) == 0) {
                 return -1;
             }
-            D_8002882C += 16;
+            gHuffBitCount += 16;
         }
     }
     return n;

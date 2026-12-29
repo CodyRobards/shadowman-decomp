@@ -1,4 +1,4 @@
-extern u32 D_8006973C;
+extern u32 gEntityPoolCount;
 extern char *gEntityPool;
 
 s32 func_80237428(void) {
@@ -6,9 +6,9 @@ s32 func_80237428(void) {
     u32 n;
     char *p;
     s32 neg;
-    if (D_8006973C != 0) {
+    if (gEntityPoolCount != 0) {
         neg = -1;
-        n = D_8006973C;
+        n = gEntityPoolCount;
         p = gEntityPool;
         do {
             if (*(s16 *)p == neg) {

@@ -86,7 +86,7 @@ extern M2C_UNK D_80045438;
 extern f32 gTransitionRadiusSq;
 extern s32 D_800458AC;
 extern M2C_UNK D_80052770;
-extern M2C_UNK D_8005E9E4;
+extern M2C_UNK gDirectionalLightColor;
 extern s32 gObjectList;
 extern void *gView;
 extern M2C_UNK D_8006A4F0;
@@ -693,9 +693,9 @@ block_19:
             }
             var_s0_4 = (u8 *)&D_80075598 + 4;
             func_8023981C(var_s0_4);
-            ((struct { u8 r; u8 g; u8 b; } *)&D_8005E9E4)->r = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->r;
-            ((struct { u8 r; u8 g; u8 b; } *)&D_8005E9E4)->g = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->g;
-            ((struct { u8 r; u8 g; u8 b; } *)&D_8005E9E4)->b = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->b;
+            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->r = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->r;
+            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->g = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->g;
+            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->b = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->b;
             temp_s0 = var_s0_4 - 0x34;
             (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) + M2C_FIELD(&gCameraOffset, f32 *, 0));
             (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) + M2C_FIELD(&gCameraOffset, f32 *, 4));

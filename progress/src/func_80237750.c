@@ -1,5 +1,5 @@
 extern s32 gEntityPool;
-extern s32 D_8006973C;
+extern s32 gEntityPoolCount;
 extern s32 gSavedShadeCount;
 extern void func_80236E38(s32);
 extern void func_80236E74(s32);
@@ -16,7 +16,7 @@ void func_80237750(void) {
     s32 count;
     u32 i = 0;
     gSavedShadeCount = 0;
-    if (D_8006973C != 0) {
+    if (gEntityPoolCount != 0) {
         do {
             s32 type = (s16)(*(u16 *)p - 2);
             if ((u32)type < 9) {
@@ -34,7 +34,7 @@ void func_80237750(void) {
             }
             p += 0x5C;
             i++;
-            count = D_8006973C;
+            count = gEntityPoolCount;
         } while (i < (u32)count);
     }
     func_80247518();

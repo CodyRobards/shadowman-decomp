@@ -17,7 +17,7 @@ extern u8 gCameraMotion[];
 extern Music *gCurrentLevel;
 extern s32 D_800312C0;
 extern s32 gEntityPool;
-extern s32 D_8006973C;
+extern s32 gEntityPoolCount;
 void waitPiDmaDone(void);
 void set_active_model(s32, s32, s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -44,7 +44,7 @@ void func_80277800(s32 arg0) {
     D_800312C0 = 100;
     if (gCurrentLevel->unk10 != 0) {
         gEntityPool = gCurrentLevel->unk10;
-        D_8006973C = gCurrentLevel->unk1C;
+        gEntityPoolCount = gCurrentLevel->unk1C;
         func_80237AA8();
     }
 }

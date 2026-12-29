@@ -22,20 +22,20 @@ s16 func_8023648C(s32);                             /* extern */
 extern M2C_UNK D_8002C0F0;
 extern f32 D_8002D2C0;
 extern f32 D_8002D2C4;
-extern f32 D_8002D2C8;
-extern f32 D_8002D2CC;
-extern f32 D_8002D2D0;
+extern f32 gLightDirX;
+extern f32 gLightDirY;
+extern f32 gLightDirZ;
 extern f32 D_8002D460;
 extern f32 D_8002D464;
 extern f32 D_8002D468;
 extern f32 D_8002D46C;
 extern s32 D_8002D470;
 extern s32 D_8002D474;
-extern s32 D_8005E9E4;
+extern s32 gDirectionalLightColor;
 extern s32 D_8005E9FC;
 extern s32 D_8005EA10;
 extern s32 gObjectList;
-extern s32 D_80069730;
+extern s32 gAmbientColor;
 extern s32 D_8006A9A0;
 
 typedef struct {
@@ -53,11 +53,11 @@ void func_8023375C(s32 arg0) {
     temp_s1 = M2C_FIELD(func_80233CD8(gObjectList, arg0), M2C_UNK **, 0x6C);
     D_8002D2C0 = (f32) func_8023648C(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E4);
     D_8002D2C4 = (f32) func_8023648C(D_8005E9FC) * temp_fs0;
-    D_8002D2C8 = -((f32) func_8023648C(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E8));
-    D_8002D2CC = -((f32) func_8023648C(D_8005E9FC) * temp_fs0);
-    D_8002D2D0 = -((f32) func_8023648C(D_8005E9FC) * temp_fs0);
-    D_8005E9E4 = func_80233D40(D_8005E9FC);
-    D_80069730 = func_80233D40(D_8005E9FC);
+    gLightDirX = -((f32) func_8023648C(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E8));
+    gLightDirY = -((f32) func_8023648C(D_8005E9FC) * temp_fs0);
+    gLightDirZ = -((f32) func_8023648C(D_8005E9FC) * temp_fs0);
+    gDirectionalLightColor = func_80233D40(D_8005E9FC);
+    gAmbientColor = func_80233D40(D_8005E9FC);
     D_8005EA10 = func_80233D40(D_8005E9FC);
     M2C_FIELD(&D_8002C0F0, f32 *, 4) = (f32) func_8023648C(D_8005E9FC);
     D_8006A9A0 = (s32) func_8023648C(D_8005E9FC);

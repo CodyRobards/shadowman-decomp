@@ -1,5 +1,5 @@
 typedef struct { s16 a; s16 b; u8 pad4[0x28]; s32 c; u8 pad30[4]; s32 d; u8 pad38[0x24]; } Ent5C;
-extern u32 D_8006973C;
+extern u32 gEntityPoolCount;
 extern Ent5C *gEntityPool;
 extern void *D_8007BAF4;
 extern void *gActiveSpawnNodes;
@@ -7,7 +7,7 @@ extern void *gActiveSpawnNodes;
 void func_80237AA8(void) {
     u32 i;
     u8 *p;
-    for (i = 0; i < D_8006973C; i++) {
+    for (i = 0; i < gEntityPoolCount; i++) {
         Ent5C *e = &gEntityPool[i];
         if (e->a >= 6) {
             e->a = -1;

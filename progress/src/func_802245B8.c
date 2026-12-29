@@ -8,7 +8,7 @@ typedef struct {
     u32 seg4C;
 } Obj_802245B8;
 extern s32 gView;
-extern s32 D_80069838;
+extern s32 gLightCount;
 extern u32 gLoadedObject;
 extern Gfx_802245B8 *D_8005387C;
 extern Gfx_802245B8 *gDisplayListPos;
@@ -43,8 +43,8 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
         return;
     }
     func_8011365C(mtx, m);
-    if ((obj->flags.half & 8) && D_80069838 != 0) {
-        dl = alloc_display_list(D_80069838 + 6);
+    if ((obj->flags.half & 8) && gLightCount != 0) {
+        dl = alloc_display_list(gLightCount + 6);
         if (dl == 0) {
             return;
         }

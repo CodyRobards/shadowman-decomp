@@ -216,3 +216,60 @@ typedef struct {
  *   0x73 s8  mode      0 = running (loops sound, throws particles), 1 = winding down
  * gEffectState fields the emitter reads: 0x09 force-active flag, 0x14 frame
  * delta, 0x48 per-slot active flag. */
+
+/* ---- effect system -------------------------------------------------- */
+
+/* One 16-byte frame record of an acquired object (gLoadedObject[f]): the
+ * frame's texel width/height at +4/+5, shifted into quad texture coords. */
+typedef struct {
+    u8 pad0[4];
+    u8 width;
+    u8 height;
+    u8 pad6[10];
+} EffectFrame;
+
+/* Quad vertex as the effect drawers build it (N64 Vtx layout): position,
+ * flags, texture coords and packed RGBA color. */
+typedef struct {
+    s16 x, y, z;
+    u16 flag;
+    s16 s, t;
+    u32 color;
+} EffectVertex;
+
+/* Effect particle (0x74 bytes), created by spawnEffect and stepped by
+ * update_effect_particle:
+ *   0x00 f32 pos[3]     0x0C f32 size       0x18 f32 vel[3]
+ *   0x24 f32 rot[3]     0x30 f32 spin[3]    0x4C f32 scale
+ *   0x50 f32 duration   0x54 f32 life       0x58 f32 frame
+ *   0x5C f32 drag       0x68 u8 r,g,b       0x6C s32 object id
+ *   0x72 u8 flags (bit0: no gravity, bit1: keep base RGB)  0x73 s8 state
+ */
+typedef struct {
+    f32 x, y, z;
+    f32 size;
+    u8 pad10[8];
+    f32 velX, velY, velZ;
+    f32 rotX, rotY, rotZ;
+    f32 spinX, spinY, spinZ;
+    u8 pad3C[0x10];
+    f32 scale;
+    f32 duration;
+    f32 life;
+    f32 frame;
+    f32 drag;
+    u8 pad60[8];
+    u8 r, g, b;
+    u8 pad6B;
+    s32 texture;
+    u8 pad70[2];
+    u8 flags;
+    s8 state;
+} EffectParticle;
+
+/* gEffectState: the effect system's clock; delta (+0x14) is the frame's
+ * timestep in seconds. Declare `extern EffectClock gEffectState;` locally. */
+typedef struct {
+    u8 pad0[0x14];
+    f32 delta;
+} EffectClock;

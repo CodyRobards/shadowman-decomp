@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0xC]; SVec center; } Model;
 typedef struct { u8 pad0[0x34]; f32 mtx[12]; Model *model; } Obj;
 f32 sqrtf(f32);
 void transform_vec3(Vec *, LightOut *, u8 *);
-extern u32 D_8006973C;
+extern u32 gEntityPoolCount;
 extern LightOut D_80069758[];
 extern u8 D_80069848[];
 extern s32 D_8006989C;
@@ -39,7 +39,7 @@ void func_80238548(Obj *obj) {
     transform(&pos, &obj->model->center, obj->mtx);
     out = D_80069758;
     light = gEntityPool;
-    for (i = 0; i < D_8006973C; i++) {
+    for (i = 0; i < gEntityPoolCount; i++) {
         if (D_8006989C < 8) {
             if (light->id != -1) {
                 diff.x = pos.x - light->pos.x;

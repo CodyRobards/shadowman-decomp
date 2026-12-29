@@ -13,7 +13,7 @@ extern s32 D_8005276C;
 extern void *gCurrentLevel;
 extern u8 D_8005EA0F;
 extern s32 gObjectList;
-extern s32 D_8006973C;
+extern s32 gEntityPoolCount;
 extern s32 gEntityPool;
 extern s32 gLevelId;
 extern u8 gCameraMotion[];
@@ -31,7 +31,7 @@ void func_8025C2B0(void) {
     D_8005276C = 1;
     if (temp_v1 != 0) {
         gEntityPool = temp_v1;
-        D_8006973C = M2C_FIELD(gCurrentLevel, s16 *, 0x1C);
+        gEntityPoolCount = M2C_FIELD(gCurrentLevel, s16 *, 0x1C);
         func_80237AA8(gCurrentLevel);
     }
     {
