@@ -13,7 +13,7 @@ extern s16 D_8002882C;
 extern s16 D_8002882E;
 extern s16 D_80028830;
 
-s32 func_8011B460(s32 *data, u32 clock, s32 *frames) {
+s32 stream_start(s32 *data, u32 clock, s32 *frames) {
     D_800512D8.data = data;
     D_800512D8.cursor = data;
     D_800512D8.frames = *D_800512D8.cursor++;

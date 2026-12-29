@@ -42,7 +42,7 @@ vertex -> x = ( s32 ) ( point -> x - camera -> x ) ;
 vertex -> y = ( s32 ) ( point -> y - camera -> y ) ;
 vertex -> z = ( s32 ) ( point -> z - camera -> z ) ;
 }
-void func_802947B4 ( void ) {
+void spawn_camera_motion_sparkles ( void ) {
 EffectVector947 point , origin , angles , rotated ;
 f32 matrix [ 3 ] [ 3 ] ;
 f32 size = * ( f32 * ) 0x215850 ;

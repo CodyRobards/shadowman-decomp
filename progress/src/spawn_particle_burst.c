@@ -18,10 +18,10 @@ typedef struct {
     Vec95904 origin;
 } ParticleOrigin95904;
 
-extern ParticleState95904 *D_80036960;
+extern ParticleState95904 *gBurstEffect;
 extern ParticleOrigin95904 gCamera;
-extern u8 D_8007B360[4];
-extern u8 D_800369F8[], D_80036A58[];
+extern u8 gBurstColor[4];
+extern u8 gBurstLines[], gBurstLinesLevel14[];
 extern s32 D_80052770[], gLevelId, loadedObject;
 
 void *play_sound_at(s32, s32, u16);
@@ -29,7 +29,7 @@ void stop_sound(void *);
 u32 randomNext(void);
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 void anglesToMatrix(f32 *, f32 *);
-void func_802947B4(void);
+void spawn_camera_motion_sparkles(void);
 void updateEffectParticles(ParticleState95904 *, u8 *, s32, s32);
 s32 acquireObject(s32);
 
@@ -48,70 +48,70 @@ void spawn_particle_burst(void) {
     Vec95904 point;
     f32 m[12];
 
-    if (D_80036960 == NULL) {
+    if (gBurstEffect == NULL) {
         return;
     }
     if ((loadedObject = acquireObject(0x17)) == 0) {
         return;
     }
 
-    switch (D_80036960->phase) {
+    switch (gBurstEffect->phase) {
     case 0:
-        if (D_80036960->sound == NULL) {
-            D_80036960->sound = play_sound_at((s32)&gCamera.origin, 0x7F, 0x1AE);
+        if (gBurstEffect->sound == NULL) {
+            gBurstEffect->sound = play_sound_at((s32)&gCamera.origin, 0x7F, 0x1AE);
         }
         if (gLevelId == 0xE) {
-            updateEffectParticles(D_80036960, D_80036A58, 0xA0, 0x100);
+            updateEffectParticles(gBurstEffect, gBurstLinesLevel14, 0xA0, 0x100);
         } else {
-            updateEffectParticles(D_80036960, D_800369F8, 0xA0, 0x100);
+            updateEffectParticles(gBurstEffect, gBurstLines, 0xA0, 0x100);
         }
-        if (D_80036960->scale < 0xA0) {
-            D_80036960->scale += D_80052770[1];
+        if (gBurstEffect->scale < 0xA0) {
+            gBurstEffect->scale += D_80052770[1];
         } else {
-            stop_sound(D_80036960->sound);
-            D_80036960->sound = play_sound_at((s32)&gCamera.origin, 0x7F, 0x1AD);
-            D_80036960->phase++;
+            stop_sound(gBurstEffect->sound);
+            gBurstEffect->sound = play_sound_at((s32)&gCamera.origin, 0x7F, 0x1AD);
+            gBurstEffect->phase++;
         }
         break;
     case 1:
         if (gLevelId == 0xE) {
-            updateEffectParticles(D_80036960, D_80036A58, 0xA0, 0x100);
+            updateEffectParticles(gBurstEffect, gBurstLinesLevel14, 0xA0, 0x100);
         } else {
-            updateEffectParticles(D_80036960, D_800369F8, 0xA0, 0x100);
+            updateEffectParticles(gBurstEffect, gBurstLines, 0xA0, 0x100);
         }
 
-        i = D_80036960->start;
+        i = gBurstEffect->start;
         if (i < 0x100) {
             do {
-                D_80036960->points[i].x -= D_80036960->points[i].x / (f32)((s32)randomNext() % 32 + 48);
-                D_80036960->points[i].y -= D_80036960->points[i].y / (f32)((s32)randomNext() % 32 + 48);
-                D_80036960->points[i].z -= D_80036960->points[i].z / (f32)((s32)randomNext() % 32 + 48);
-                point = D_80036960->points[i];
-                anglesToMatrix(&D_80036960->angles[i].x, m);
-                D_80036960->angles[i].x += 4.0f;
-                D_80036960->angles[i].y += 16.0f;
-                D_80036960->angles[i].z += 8.0f;
-                point.x *= (f32)D_80036960->scale;
-                point.y *= (f32)D_80036960->scale;
-                point.z *= (f32)D_80036960->scale;
+                gBurstEffect->points[i].x -= gBurstEffect->points[i].x / (f32)((s32)randomNext() % 32 + 48);
+                gBurstEffect->points[i].y -= gBurstEffect->points[i].y / (f32)((s32)randomNext() % 32 + 48);
+                gBurstEffect->points[i].z -= gBurstEffect->points[i].z / (f32)((s32)randomNext() % 32 + 48);
+                point = gBurstEffect->points[i];
+                anglesToMatrix(&gBurstEffect->angles[i].x, m);
+                gBurstEffect->angles[i].x += 4.0f;
+                gBurstEffect->angles[i].y += 16.0f;
+                gBurstEffect->angles[i].z += 8.0f;
+                point.x *= (f32)gBurstEffect->scale;
+                point.y *= (f32)gBurstEffect->scale;
+                point.z *= (f32)gBurstEffect->scale;
                 mul(&point, &point, m);
                 point.x += gCamera.origin.x;
                 point.y += gCamera.origin.y + 48.0f;
                 point.z += gCamera.origin.z;
                 if (loadedObject != 0) {
                     spawnSprite(point.x, point.y, point.z, 8.0f, 8.0f, 1.0f,
-                                  D_8007B360[0], D_8007B360[1], D_8007B360[2], D_8007B360[3],
+                                  gBurstColor[0], gBurstColor[1], gBurstColor[2], gBurstColor[3],
                                   loadedObject);
                 }
                 i++;
             } while (i < 0x100);
         }
-        if (D_80036960->start > 0) {
-            D_80036960->start -= 2;
+        if (gBurstEffect->start > 0) {
+            gBurstEffect->start -= 2;
         }
         break;
     default:
         return;
     }
-    func_802947B4();
+    spawn_camera_motion_sparkles();
 }

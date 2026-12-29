@@ -3,7 +3,7 @@ void func_802A5E30(void);
 void func_802B7270(void);
 extern u8 effectColor[];
 extern u8 D_8007B350[];
-extern u8 D_8007B360[];
+extern u8 gBurstColor[];
 extern u8 D_8007B370[];
 void func_80292DC0(void)
 {
@@ -25,7 +25,7 @@ void func_80292DC0(void)
     p_1[2] = 0xC8;
     p_1[1] = 0xC8;
     p_1[3] = 0xFF;
-    p_2 = &D_8007B360[i * 4];
+    p_2 = &gBurstColor[i * 4];
     p_2[3] = 0xFF;
     p_2[0] = 0xFF;
     p_2[2] = 0xC8;

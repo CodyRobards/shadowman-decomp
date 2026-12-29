@@ -43,7 +43,7 @@ extern MusicStream gMusicStream;
 extern u8 gSoundPlayer[];
 extern s32 gMusicArchive;
 extern f32 gAudioVolumes[];
-extern s32 *D_8001E598;
+extern s32 *gMusicSound;
 s32 read_word(s32);
 s32 asset_length(s32 *, s32);
 s32 stream_create(s32);
@@ -52,7 +52,7 @@ void invalidate_dcache(s32, s32);
 void sndp_set_sound(void *, s16);
 s32 stream_is_active(void);
 void stream_stop(void);
-s32 func_8011B460(s32, s32, void *);
+s32 stream_start(s32, s32, void *);
 s32 sndp_sound_state(void *);
 void sndp_free_sound(void *, s16);
 s32 sndp_alloc_sound(void *, void *);
@@ -204,7 +204,7 @@ void update_music(void)
             }
             if (gMusicState.repeats != 0)
             {
-                func_8011B460(gMusicState.stream, 0x5622, frames);
+                stream_start(gMusicState.stream, 0x5622, frames);
                 alSndpPlay(player);
                 gMusicState.state = 1;
             }
@@ -230,8 +230,8 @@ void update_music(void)
         gMusicStream.type = 2;
         gMusicStream.unk0C = 0;
         gMusicStream.stream = streamId;
-        D_8001E598[1] = func_8011B460(streamId, 0x5622, frames);
-        gMusicState.sound = sndp_alloc_sound(player, &D_8001E598);
+        gMusicSound[1] = stream_start(streamId, 0x5622, frames);
+        gMusicState.sound = sndp_alloc_sound(player, &gMusicSound);
         if (gMusicState.sound >= 0)
         {
             sndp_set_sound(player, gMusicState.sound);

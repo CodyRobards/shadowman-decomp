@@ -10,10 +10,10 @@ typedef struct {
     s32 f;
     s32 g;
 } Unk;
-extern Unk *D_80036964;
-extern Vec3f D_800369F8[];
-extern Vec3f D_80036A28[];
-extern Vec3f D_80036A58[];
+extern Unk *gBurstEffect2;
+extern Vec3f gBurstLines[];
+extern Vec3f gBurstLines2[];
+extern Vec3f gBurstLinesLevel14[];
 extern s32 gLevelId;
 extern Vec3f gCamera[];
 extern Vec3f D_8007B650;
@@ -25,35 +25,35 @@ extern void playSound(s32, void *, s32);
 
 void func_80295DBC(void) {
     s32 i;
-    if (D_80036964 == NULL) {
-        D_80036964 = func_80103878(0x201C, 2, 0);
-        setMem(D_80036964, 0, 0x201C);
-        D_80036964->f = 0x100;
+    if (gBurstEffect2 == NULL) {
+        gBurstEffect2 = func_80103878(0x201C, 2, 0);
+        setMem(gBurstEffect2, 0, 0x201C);
+        gBurstEffect2->f = 0x100;
         for (i = 0; i < 256; i++) {
-            D_80036964->a[i] = randomNext() % 511;
-            D_80036964->b[i] = randomNext() % 2 + 1;
+            gBurstEffect2->a[i] = randomNext() % 511;
+            gBurstEffect2->b[i] = randomNext() % 2 + 1;
         }
         for (i = 0; i < 256; i++) {
-            D_80036964->c[i].x = randomNext() % 320 - 160;
-            D_80036964->c[i].y = randomNext() % 320 - 160;
-            D_80036964->c[i].z = randomNext() % 320 - 160;
-            normalizeVec(&D_80036964->c[i]);
-            D_80036964->d[i].x = randomNext() % 320;
-            D_80036964->d[i].y = randomNext() % 320;
-            D_80036964->d[i].z = randomNext() % 320;
+            gBurstEffect2->c[i].x = randomNext() % 320 - 160;
+            gBurstEffect2->c[i].y = randomNext() % 320 - 160;
+            gBurstEffect2->c[i].z = randomNext() % 320 - 160;
+            normalizeVec(&gBurstEffect2->c[i]);
+            gBurstEffect2->d[i].x = randomNext() % 320;
+            gBurstEffect2->d[i].y = randomNext() % 320;
+            gBurstEffect2->d[i].z = randomNext() % 320;
         }
-        D_80036964->e = gCamera[3];
+        gBurstEffect2->e = gCamera[3];
         D_8007B650 = gCamera[3];
         playSound(0x1AB, &gCamera[3], 0);
         switch (gLevelId) {
         case 9:
-            for (i = 0; i < 4; i++) playSound(0x1AA, &D_800369F8[i], 0);
+            for (i = 0; i < 4; i++) playSound(0x1AA, &gBurstLines[i], 0);
             break;
         case 12:
-            for (i = 0; i < 4; i++) playSound(0x1AA, &D_80036A28[i], 0);
+            for (i = 0; i < 4; i++) playSound(0x1AA, &gBurstLines2[i], 0);
             break;
         case 14:
-            for (i = 0; i < 4; i++) playSound(0x1AA, &D_80036A58[i], 0);
+            for (i = 0; i < 4; i++) playSound(0x1AA, &gBurstLinesLevel14[i], 0);
             break;
         }
     }

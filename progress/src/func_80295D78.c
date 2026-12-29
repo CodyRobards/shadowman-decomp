@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK memBlockFree(void *);                      /* extern */
 M2C_UNK stop_sound(s32);                         /* extern */
-extern void *D_80036960;
+extern void *gBurstEffect;
 
 void func_80295D78(void) {
-    if (D_80036960 != NULL) {
-        stop_sound(M2C_FIELD(D_80036960, s32 *, 0x200C));
-        memBlockFree(D_80036960);
-        D_80036960 = NULL;
+    if (gBurstEffect != NULL) {
+        stop_sound(M2C_FIELD(gBurstEffect, s32 *, 0x200C));
+        memBlockFree(gBurstEffect);
+        gBurstEffect = NULL;
     }
 }
 

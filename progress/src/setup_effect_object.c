@@ -38,8 +38,14 @@ extern TexRec gModelTable[];
 extern State gEffectState;
 Model *get_model(s32, f32);
 
-void setup_effect_object(Arg *arg0) {
-    s32 slot = arg0->slot;
+/**
+ * Creates and configures the draw object for one effect slot: walks the parts of the effect set
+ * selected for that slot, acquires a texture and model for each part, applies the slot's scale and
+ * alpha settings (or the part's fixed values), sets the model's color and orientation including random
+ * spin, then transforms and draws it.
+ */
+void setup_effect_object(Arg *arg) {
+    s32 slot = arg->slot;
     Set *set;
     Entry *entry;
     Part *part;
@@ -61,7 +67,7 @@ void setup_effect_object(Arg *arg0) {
     }
     for (i = 0; i < entry->count; i++) {
         part = &entry->parts[i];
-        obj = arg0->obj;
+        obj = arg->obj;
         obj->tex = acquireObject(gModelTable[part->id].tex);
         obj->model = get_model(part->id, part->frame);
         if (obj->tex == 0 || obj->model == NULL) {
@@ -120,6 +126,6 @@ void setup_effect_object(Arg *arg0) {
         if (part->type == 3) {
             obj->tex += part->bank * 0x10;
         }
-        transform_and_draw_object(obj, arg0->slot);
+        transform_and_draw_object(obj, arg->slot);
     }
 }
