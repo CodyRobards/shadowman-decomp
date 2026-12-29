@@ -115,12 +115,11 @@ static inline s32 project_transform(ProjectVec *out, const ProjectVec *in,
 
 /**
  * Ray-traces straight down from `point` and queues a textured quad lying on the surface it hits: the
- * flat mark the game drops under actors and under the camera. The hit's surface normal (combined with
- * the struck object's link frame when its flags allow) orients a halfWidth x halfHeight rectangle that
- * shrinks with the height of `point` above the surface; the four corners are projected to screen space
- * and queued as one primitive with texture 0x1A, white at half alpha, with the orientation angles
- * coming from the ROM's two-argument atan2 helper (whose symbol is named `sqrtf`, called here as
- * func_801
+ * flat mark the game drops under actors and under the camera. The hit's normal (folded with the struck
+ * object's link frame) orients a halfWidth x halfHeight rectangle that shrinks with the height of
+ * `point` above the surface; the corners are projected to screen space and queued as one primitive
+ * with texture 0x1A at half alpha. Orientation angles come from func_8011B7E0, the ROM's atan2-style
+ * helper (its symbol is named `sqrtf`).
  */
 void queue_surface_decal(ProjectVec *point, f32 distance, f32 halfWidth, f32 halfHeight, s32 traceMode)
 {
