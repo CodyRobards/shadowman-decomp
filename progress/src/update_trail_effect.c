@@ -13,40 +13,40 @@ extern M2C_UNK D_80036DCC;
 typedef struct { f32 x, y, z; } F32x3;
 typedef struct {
     char pad0[0x8];
-    void *m8;
-    void *mC;
+    void *m8;          /* 0x08 collision class: states[state] at stride 0x50 */
+    void *mC;          /* 0x0C owned trail buffer, freed when the effect dies */
     char pad10[0x20];
-    f32 m30;
+    f32 m30;           /* 0x30 speed; decays every frame, 0 retires the effect */
     char pad34[0x10];
-    s32 m44;
+    s32 m44;           /* 0x44 state index into the class state table */
     char pad48[0x8];
-    u8 m50;
+    u8 m50;            /* 0x50 id; bit 2 turns on the steering below */
     char pad51[0x3];
-    f32 m54;
-    f32 m58;
-    f32 m5C;
-    f32 m60;
-    f32 m64;
-    f32 m68;
-    f32 m6C;
-    f32 m70;
-    f32 m74;
+    f32 m54;           /* 0x54 pos.x, ribbon anchor */
+    f32 m58;           /* 0x58 pos.y */
+    f32 m5C;           /* 0x5C pos.z */
+    f32 m60;           /* 0x60 previous anchor x, gives the travel direction */
+    f32 m64;           /* 0x64 previous anchor y */
+    f32 m68;           /* 0x68 previous anchor z */
+    f32 m6C;           /* 0x6C velocity / orientation axis x */
+    f32 m70;           /* 0x70 velocity y (gravity acts here) */
+    f32 m74;           /* 0x74 velocity z */
     char pad78[0xC];
-    f32 m84;
-    f32 m88;
-    f32 m8C;
-    f32 m90;
-    f32 m94;
-    f32 m98;
+    f32 m84;           /* 0x84 ramp value 0, advanced by m90 */
+    f32 m88;           /* 0x88 ramp value 1, advanced by m94 */
+    f32 m8C;           /* 0x8C ramp value 2, advanced by m98 */
+    f32 m90;           /* 0x90 ramp rate 0 */
+    f32 m94;           /* 0x94 ramp rate 1 */
+    f32 m98;           /* 0x98 ramp rate 2 */
 } Rec_func_802A9950_arg0;
 typedef struct {
     char pad0[0x4];
-    f32 m4;
+    f32 m4;            /* frame step, the gEffectDelta symbol at 0x8007DB8C */
 } Rec_func_802A9950_D_8007DB88;
 extern Rec_func_802A9950_D_8007DB88 D_8007DB88;
 typedef struct {
     char pad0[0x328];
-    void *m328;
+    void *m328;        /* -> per-effect parameter block, +0x1C is the damping scale */
 } Rec_func_802A9950_D_2177EC;
 extern Rec_func_802A9950_D_2177EC D_2177EC;
 typedef struct {
@@ -60,11 +60,21 @@ typedef struct {
     f32 m8;
 } Rec_func_802A9950___base_D_80036DCC;
 typedef struct {
-    char pad0[0x20];
-    s32 m20;
+    u32 count[2];      /* 0x00 points currently valid on each of the two edges */
+    u8 pad08[0x18];
+    s32 *edges;        /* 0x20 -> two arrays of five ribbon points */
 } Rec_func_802A9950_temp_s4;
 
-void update_trail_effect(void *arg0) {
+/**
+ * Per-frame update of a trail/ribbon effect. It runs the shared effect update, applies gravity to the
+ * velocity when the class state asks for it, steers the velocity toward the anchor's last motion and
+ * damps it, then rebuilds an orientation basis from the velocity and projects the two fixed edge
+ * offsets into it to place the ribbon's newest points. The five-point history of each edge is shifted
+ * along, the points age, three ramp values advance, and the effect's speed decays; once it reaches
+ * zero the effect retires and its trail buffer is freed.
+ */
+void update_trail_effect(Rec_func_802A9950_arg0 *arg0)
+{
     volatile f32 sp10;
     f32 sp1C[4];
     f32 sp28[9];
@@ -72,84 +82,83 @@ void update_trail_effect(void *arg0) {
     f32 sp58[3];
     f32 sp68[3];
     M2C_UNK sp78[4];
-    f32 *var_a2;
-    f32 temp_fa1;
-    f32 temp_fa0;
-    f32 temp_fv0;
-    f32 temp_fv1f;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_v1;
-    u32 *temp_s4;
-    u32 *var_a3;
-    u32 temp_v0_2;
-    u32 var_t0;
-    void *temp_v0;
-    void *temp;
-    void *temp2;
-    temp_s4 = (((Rec_func_802A9950_arg0 *) arg0)->mC);
+    f32 *proj;
+    f32 d0;
+    f32 velX;
+    f32 newSpeed;
+    f32 drag;
+    s32 i;
+    s32 off;
+    Rec_func_802A9950_temp_s4 *trail;
+    u32 age;
+    u32 edge;
+    void *dst;
+    void *velBase;
+    void *velPtr;
+
+
+    trail = arg0->mC;
     update_effect(arg0);
-    if (M2C_FIELD((((((Rec_func_802A9950_arg0 *) arg0)->m44) * 0x50) + M2C_FIELD((((Rec_func_802A9950_arg0 *) arg0)->m8), s32 *, 8)), u8 *, 0x33) & 1) {
-        (((Rec_func_802A9950_arg0 *) arg0)->m70) = (f32) ((((Rec_func_802A9950_arg0 *) arg0)->m70) - (D_8007DB88.m4 * *(f32 *)0x21643C));
+    if (M2C_FIELD(((arg0->m44 * 0x50) + M2C_FIELD(arg0->m8, s32 *, 8)), u8 *, 0x33) & 1) {
+        arg0->m70 = (f32) (arg0->m70 - (D_8007DB88.m4 * *(f32 *)0x21643C));
     }
-    (((Rec_func_802A9950_arg0 *) arg0)->m84) = (f32) ((((Rec_func_802A9950_arg0 *) arg0)->m84) + (((Rec_func_802A9950_arg0 *) arg0)->m90));
-    (((Rec_func_802A9950_arg0 *) arg0)->m88) = (f32) ((((Rec_func_802A9950_arg0 *) arg0)->m88) + (((Rec_func_802A9950_arg0 *) arg0)->m94));
-    (((Rec_func_802A9950_arg0 *) arg0)->m8C) = (f32) ((((Rec_func_802A9950_arg0 *) arg0)->m8C) + (((Rec_func_802A9950_arg0 *) arg0)->m98));
-    if ((((Rec_func_802A9950_arg0 *) arg0)->m50) & 2) {
-        sp58[0] = (((Rec_func_802A9950_arg0 *) arg0)->m60) - (((Rec_func_802A9950_arg0 *) arg0)->m54);
-        sp58[1] = (((Rec_func_802A9950_arg0 *) arg0)->m64) - (((Rec_func_802A9950_arg0 *) arg0)->m58);
-        sp58[2] = (((Rec_func_802A9950_arg0 *) arg0)->m68) - (((Rec_func_802A9950_arg0 *) arg0)->m5C);
-        *(F32x3 *)&sp68[0] = *(F32x3 *)((char *)(arg0) + 0x6C);
-        temp2 = arg0 + 0x6C;
-        temp = temp2;
+    arg0->m84 = (f32) (arg0->m84 + arg0->m90);
+    arg0->m88 = (f32) (arg0->m88 + arg0->m94);
+    arg0->m8C = (f32) (arg0->m8C + arg0->m98);
+    if (arg0->m50 & 2) {
+        sp58[0] = arg0->m60 - arg0->m54;
+        sp58[1] = arg0->m64 - arg0->m58;
+        sp58[2] = arg0->m68 - arg0->m5C;
+        *(F32x3 *)&sp68[0] = *(F32x3 *)&arg0->m6C;
+        velBase = &arg0->m6C;
+        velPtr = velBase;
         vec3_normalize(sp68);
         quat_from_vectors(sp68, sp58, &sp78);
         quat_limit_w(&sp78, 0.9992f);
-        quat_rotate_vec(&sp78, sp68, temp);
-        temp_fa0 = ((Rec_func_802A9950_arg0 *) arg0)->m6C;
-        temp_fv1f = *(f32 *)0x216440;
-        (((Rec_func_802A9950_arg0 *) arg0)->m6C) = (f32) (temp_fa0 * temp_fv1f * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
-        (((Rec_func_802A9950_arg0 *) arg0)->m70) = (f32) ((((Rec_func_802A9950_arg0 *) arg0)->m70) * temp_fv1f * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
-        (((Rec_func_802A9950_arg0 *) arg0)->m74) = (f32) ((((Rec_func_802A9950_arg0 *) arg0)->m74) * temp_fv1f * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
+        quat_rotate_vec(&sp78, sp68, velPtr);
+        velX = arg0->m6C;
+        drag = *(f32 *)0x216440;
+        arg0->m6C = (f32) (velX * drag * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
+        arg0->m70 = (f32) (arg0->m70 * drag * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
+        arg0->m74 = (f32) (arg0->m74 * drag * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
     }
-    func_802A5D00(arg0 + 0x6C, sp28);
-    var_a2 = (f32 *)&sp10;
-    temp_fa1 = M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[0];
-    *(f32 *)&sp10 = (temp_fa1 + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[1])) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[2]);
-    M2C_FIELD(var_a2, f32 *, 4) = (f32) ((M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[3]) + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[4]) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[5]));
-    { M2C_FIELD(var_a2, f32 *, 8) = (f32) ((M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[6]) + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[7]) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[8])); }
+    func_802A5D00(&arg0->m6C, sp28);
+    proj = (f32 *)&sp10;
+    d0 = M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[0];
+    *(f32 *)&sp10 = (d0 + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[1])) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[2]);
+    M2C_FIELD(proj, f32 *, 4) = (f32) ((M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[3]) + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[4]) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[5]));
+    { M2C_FIELD(proj, f32 *, 8) = (f32) ((M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[6]) + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[7]) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[8])); }
     sp1C[1] = ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m0) * sp28[0]) + ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m4) * sp28[1]) + ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m8) * sp28[2]);
     sp1C[2] = ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m0) * sp28[3]) + ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m4) * sp28[4]) + ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m8) * sp28[5]);
     sp1C[3] = ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m0) * sp28[6]) + ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m4) * sp28[7]) + ((((Rec_func_802A9950___base_D_80036DCC *) (&D_80036DCC))->m8) * sp28[8]);
-    if (temp_s4 != NULL) {
-        var_t0 = 0;
-        for (; var_t0 < 2U; var_t0++) {
-            var_a0 = 4;
-            var_v1 = 0x30;
+    if (trail != NULL) {
+        edge = 0;
+        for (; edge < 2U; edge++) {
+            i = 4;
+            off = 0x30;
             do {
-                var_a0 -= 1;
-                temp_v0 = (void *)(var_v1 + *(s32 *)(((0) + var_t0 * 4) + (((Rec_func_802A9950_temp_s4 *) temp_s4)->m20))); do { } while (0);
-                *(F32x3 *)temp_v0 = ((F32x3 *)temp_v0)[-1];
-                do { var_v1 -= 0xC; } while (0);
-            } while (var_a0 != 0);
-            M2C_FIELD(*(s32 *)(((0) + var_t0 * 4) + (((Rec_func_802A9950_temp_s4 *) temp_s4)->m20)), f32 *, 0) = M2C_FIELD(var_a2, f32 *, var_t0 * 0xC) + (((Rec_func_802A9950_arg0 *) arg0)->m54);
-            M2C_FIELD(*(s32 *)(((0) + var_t0 * 4) + (((Rec_func_802A9950_temp_s4 *) temp_s4)->m20)), f32 *, 4) = (f32) (M2C_FIELD(var_a2, f32 *, var_t0 * 0xC + 4) + (((Rec_func_802A9950_arg0 *) arg0)->m58));
-            M2C_FIELD(*(s32 *)(((0) + var_t0 * 4) + (((Rec_func_802A9950_temp_s4 *) temp_s4)->m20)), f32 *, 8) = (f32) (M2C_FIELD(var_a2, f32 *, var_t0 * 0xC + 8) + (((Rec_func_802A9950_arg0 *) arg0)->m5C));
-            temp_v0_2 = *(temp_s4 + var_t0) + 1;
-            *(temp_s4 + var_t0) = temp_v0_2;
-            if (temp_v0_2 >= 6U) {
-                *(temp_s4 + var_t0) = 5;
+                i -= 1;
+                dst = (void *)(off + trail->edges[edge]);
+                do { } while (0);
+                *(F32x3 *)dst = ((F32x3 *)dst)[-1];
+                do { off -= 0xC; } while (0);
+            } while (i != 0);
+            M2C_FIELD(trail->edges[edge], f32 *, 0) = M2C_FIELD(proj, f32 *, edge * 0xC) + arg0->m54;
+            M2C_FIELD(trail->edges[edge], f32 *, 4) = (f32) (M2C_FIELD(proj, f32 *, edge * 0xC + 4) + arg0->m58);
+            M2C_FIELD(trail->edges[edge], f32 *, 8) = (f32) (M2C_FIELD(proj, f32 *, edge * 0xC + 8) + arg0->m5C);
+            age = trail->count[edge] + 1;
+            trail->count[edge] = age;
+            if (age >= 6U) {
+                trail->count[edge] = 5;
             }
         }
     }
-    temp_fv0 = (((Rec_func_802A9950_arg0 *) arg0)->m30) - D_8007DB88.m4;
-    (((Rec_func_802A9950_arg0 *) arg0)->m30) = temp_fv0;
-    if (temp_fv0 <= 0.0f) {
-        (((Rec_func_802A9950_arg0 *) arg0)->m30) = 0.0f;
+    newSpeed = arg0->m30 - D_8007DB88.m4;
+    arg0->m30 = newSpeed;
+    if (newSpeed <= 0.0f) {
+        arg0->m30 = 0.0f;
     }
-    if ((((Rec_func_802A9950_arg0 *) arg0)->m30) <= 0.0f) {
+    if (arg0->m30 <= 0.0f) {
         func_802AA3E0(arg0);
     }
 }
-
-
