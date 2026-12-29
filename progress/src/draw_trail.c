@@ -20,6 +20,7 @@ extern TrailSet *gTrailSet;
 extern s32 *gLoadedObject;
 extern s32 D_80036B9C;
 void *alloc_vertices(s32);
+/* Builds a display list for a textured vertex strip and links it into the right list. */
 s32 func_80222D10(void *, u32, s32, s32 *, void *);
 
 static inline void setPos(TrailVtx *v, f32 x, f32 y, f32 z)
@@ -46,11 +47,11 @@ void draw_trail(TrailObj *obj)
     Trail *trail;
     TrailVtx *verts;
     TrailArm *arm;
-    u32 m, n, i, j, count;
-    s32 cur;
+    u32 total, segs, armIdx, seg, vtxIndex;
+    s32 head;
     u32 color;
-    u32 a, b;
-    f32 alpha, size, step, w;
+    u32 alphaBits, alphaInt;
+    f32 alpha, size, step, halfWidth;
     f32 ax, ay, az, bx, by, bz;
 
     if (gTrailSet == NULL) {
@@ -60,8 +61,8 @@ void draw_trail(TrailObj *obj)
     if (obj->count++ >= 30.0f) {
         obj->count = 30.0f;
     }
-    n = (u32) obj->count - 1;
-    if (n < 2) {
+    segs = (u32) obj->count - 1;
+    if (segs < 2) {
         return;
     }
     if (obj->life != -1.0f) {
@@ -73,57 +74,58 @@ void draw_trail(TrailObj *obj)
         alpha = 200.0f;
     }
     gLoadedObject = &D_80036B9C;
-    b = alpha;
-    a = b;
-    color = ((u8 *) &a)[3] + 0x6415DA00;
+    alphaInt = alpha;
+    alphaBits = alphaInt;
+    color = ((u8 *) &alphaBits)[3] + 0x6415DA00;
     size = (trail->size + 6.0f) * obj->scale * 0.01f;
-    step = size / (n + 1);
-    for (i = 0, arm = trail->arms; i < 10; i++, arm++) {
-        verts = alloc_vertices(n * 4);
+    step = size / (segs + 1);
+    for (armIdx = 0, arm = trail->arms; armIdx < 10; armIdx++, arm++) {
+        verts = alloc_vertices(segs * 4);
         if (verts == NULL) {
             return;
         }
-        w = size;
-        cur = gTrailSet->cur;
-        j = 0;
-        count = 0;
-        bx = arm->trail[cur].x;
-        by = arm->trail[cur].y;
-        bz = arm->trail[cur].z;
+        halfWidth = size;
+        head = gTrailSet->cur;
+        seg = 0;
+        vtxIndex = 0;
+        bx = arm->trail[head].x;
+        by = arm->trail[head].y;
+        bz = arm->trail[head].z;
         ax = bx;
         ay = by;
         az = bz;
-        if (n != 0) {
- m = n;
+        if (segs != 0) {
+ total = segs;
  do {
-            setPos(&verts[count], bx, by, bz);
-            setPos(&verts[count + 1], ax, ay, az);
-            cur++;
-            if (cur == 30) {
-                cur = 0;
+            setPos(&verts[vtxIndex], bx, by, bz);
+            setPos(&verts[vtxIndex + 1], ax, ay, az);
+            head++;
+            if (head == 30) {
+                head = 0;
             }
-            w -= step;
-            bx = arm->trail[cur].x;
-            by = arm->trail[cur].y;
-            bz = arm->trail[cur].z;
+            halfWidth -= step;
+            bx = arm->trail[head].x;
+            by = arm->trail[head].y;
+            bz = arm->trail[head].z;
             ax = bx;
             ay = by;
             az = bz;
-            bx += w;
-            by += w;
-            bz += w;
-            ax -= w;
-            ay -= w;
-            az -= w;
-            setPos(&verts[count + 2], ax, ay, az);
-            setPos(&verts[count + 3], bx, by, bz);
-            setRest(&verts[count], color);
-            setRest(&verts[count + 1], color);
-            setRest(&verts[count + 2], color);
-            setRest(&verts[count + 3], color);
- j++; count += 4;
- } while (j < m);
+            bx += halfWidth;
+            by += halfWidth;
+            bz += halfWidth;
+            ax -= halfWidth;
+            ay -= halfWidth;
+            az -= halfWidth;
+            setPos(&verts[vtxIndex + 2], ax, ay, az);
+            setPos(&verts[vtxIndex + 3], bx, by, bz);
+            setRest(&verts[vtxIndex], color);
+            setRest(&verts[vtxIndex + 1], color);
+            setRest(&verts[vtxIndex + 2], color);
+            setRest(&verts[vtxIndex + 3], color);
+ seg++;
+            vtxIndex += 4;
+ } while (seg < total);
  }
-        func_80222D10(verts, count, 4, gLoadedObject, obj);
+        func_80222D10(verts, vtxIndex, 4, gLoadedObject, obj);
     }
 }
