@@ -5,7 +5,7 @@ typedef struct {
   s16 x; u16 y; s16 m4; s16 m6; s16 w; u16 h;
   s32 data; s32 pal; u8 fmt; u8 type;
 } Rec;
-s32 func_802203FC(s32 dl, Rec *rec)
+s32 draw_sprite_strips(s32 dl, Rec *rec)
 {
   f32 f;
   s16 count;
