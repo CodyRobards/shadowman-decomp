@@ -20,10 +20,10 @@ typedef struct {
 extern Src418 *D_8005E9EC;
 extern s32 D_8005E9F0;
 extern Obj418 *gActiveModel;
-extern State418 D_8006A510;
+extern State418 gSweepState;
 extern s32 gTraceResult;
 extern s32 D_8006A5B0;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 void func_8024059C(s32, s32, f32, State418 *);
 void func_80240A80(s32);
 void func_802412CC(void);
@@ -31,7 +31,7 @@ void func_80241838(s32, s32, f32, State418 *);
 void func_80241A24(State418 *);
 
 s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
-    State418 *state = &D_8006A510;
+    State418 *state = &gSweepState;
     Obj418 *obj;
     s32 tmp;
 
@@ -47,7 +47,7 @@ s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
         return 0;
     }
     if (arg3 & 1) {
-        D_8006A5B4 = 1;
+        gTraceMode = 1;
         func_80241838(arg0, arg1, arg2, state);
         if (state->unk58 == 0.0f) {
             return 0;
@@ -56,7 +56,7 @@ s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
         func_80240A80(0);
         func_80241A24(state);
         if (state->unk78 != 1 && (arg3 & 2)) {
-            D_8006A5B4 = 2;
+            gTraceMode = 2;
             func_8024059C(arg0, arg1, arg2, state);
             D_8006A5B0 = 1;
             func_802412CC();

@@ -54,8 +54,8 @@ extern void func_802A6548(void *, s32);
 extern char D_21798C[];
 extern s32 D_800458F0;
 extern Vec662B4 *gView;
-extern Camera662B4 D_8006A510;
-extern s32 D_8006A5B4;
+extern Camera662B4 gSweepState;
+extern s32 gTraceMode;
 extern s32 gAltViewActive;
 extern s32 D_80075508[];
 extern Model662B4 gCameraMotion;
@@ -153,7 +153,7 @@ void func_802662B4(s32 arg0)
   }
   if (!(gCameraMotion.entries[gCameraMotion.index].flags & 0x20))
   {
-    D_8006A5B4 = 3;
+    gTraceMode = 3;
     if (D_800458F0 != 0)
     {
       func_802401D0(&gCamera, &pos, 1.0f);
@@ -162,11 +162,11 @@ void func_802662B4(s32 arg0)
     {
       func_802401D0(D_8007558C, &pos, 1.0f);
     }
-    if (D_8006A510.active != 0)
+    if (gSweepState.active != 0)
     {
-      pos.x = D_8006A510.position.x;
-      pos.y = D_8006A510.position.y;
-      pos.z = D_8006A510.position.z;
+      pos.x = gSweepState.position.x;
+      pos.y = gSweepState.position.y;
+      pos.z = gSweepState.position.z;
     }
   }
   result = func_802A5EC4(&pos, &vel, D_21798C, 0, 0, 0);

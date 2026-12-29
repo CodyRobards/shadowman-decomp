@@ -18,7 +18,7 @@ void func_802C5290(void);
 void trace_line_mode1(Vec3_5B44 *, Vec3_5B44 *, f32);
 f32 func_802C880C(Obj_5B44 *);
 extern s32 gInputHeld;
-extern Glob_5B44 D_8006A510;
+extern Glob_5B44 gSweepState;
 extern char gCameraMotion[];
 extern Rec_5B44 gCamera;
 
@@ -54,8 +54,8 @@ void func_802C5B44(void) {
         v = rec->pos;
         v.y += k;
         trace_line_mode1(&v, &out, 5.0f);
-        obj = D_8006A510.unk90;
-        if (obj == 0 || D_8006A510.unk78 == 0) {
+        obj = gSweepState.unk90;
+        if (obj == 0 || gSweepState.unk78 == 0) {
             rec->unkC = x;
             rec->unk10 = x;
             rec->unk14 = x;

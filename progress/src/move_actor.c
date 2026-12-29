@@ -15,7 +15,7 @@ s32 func_80276148();
 extern CameraProfile gWeaponInfo[];
 extern s32 gTraceActive;
 extern void *gBody;
-extern M2C_UNK D_8006A510;
+extern M2C_UNK gSweepState;
 extern s32 gTraceResult;
 extern f32 gStepHeight;
 extern void *gActor;
@@ -56,7 +56,7 @@ void move_actor(f32 dx, f32 dy, f32 dz, s32 animFlags) {
             M2C_FIELD(gActor, u8 *, 0x3E) = 0x28;
         }
         groundY = func_802738C8(((PtrRec_D_8006A4FC *) gBody)->pos, dx, dz);
-        ctx = &D_8006A510;
+        ctx = &gSweepState;
         if (M2C_FIELD(ctx, s32 *, 0x78) == 1) {
             if ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142B0) {
                 M2C_FIELD(gActor, f32 *, 0xD8) = (f32) M2C_FIELD(ctx, f32 *, 0x84);

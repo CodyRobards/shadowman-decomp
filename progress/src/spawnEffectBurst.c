@@ -30,11 +30,11 @@ extern Vec3f D_8007BB10;
 extern Vec3f D_20DE50;
 extern Vec3f *gView;
 extern s32 D_800458F0;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern s32 gAltViewActive;
 extern s32 gAimTargets[];
 extern EffectEntries gCameraMotion;
-extern EffectState D_8006A510;
+extern EffectState gSweepState;
 extern u8 gCamera[];
 extern u8 D_8007558C[];
 extern u8 D_21780C[];
@@ -133,7 +133,7 @@ void spawnEffectBurst(s32 mode)
   }
   if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20))
   {
-    D_8006A5B4 = 3;
+    gTraceMode = 3;
     if (D_800458F0 != 0)
     {
       func_802401D0(gCamera, &position, 1.0f);
@@ -142,11 +142,11 @@ void spawnEffectBurst(s32 mode)
     {
       func_802401D0(D_8007558C, &position, 1.0f);
     }
-    if (D_8006A510.overridePosition != 0)
+    if (gSweepState.overridePosition != 0)
     {
-      position.x = D_8006A510.position.x;
-      position.y = D_8006A510.position.y;
-      position.z = D_8006A510.position.z;
+      position.x = gSweepState.position.x;
+      position.y = gSweepState.position.y;
+      position.z = gSweepState.position.z;
     }
   }
   if (func_802A5EC4(&position, &direction, D_21780C, 0, 0, 0) == 0)

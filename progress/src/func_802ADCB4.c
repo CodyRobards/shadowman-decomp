@@ -8,7 +8,7 @@ f32 randomOffset(f32);
 s32 traceLineOfSight(V_ADCB4 *, V_ADCB4 *, f32, s32);
 R_ADCB4 *func_802A5EC4(V_ADCB4 *, V_ADCB4 *, u8 *, s32, s32, s32);
 extern u8 D_00217A0C[];
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern I_ADCB4 *gActor;
 extern P_ADCB4 *D_8007BD4C;
 extern u32 D_8007BD68;
@@ -27,7 +27,7 @@ void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
             height = *(f32 *)0x2166B4;
             start = D_8007BD4C->pos;
             start.y += height;
-            D_8006A5B4 = 3;
+            gTraceMode = 3;
             end = arg1->pos;
             if (traceLineOfSight(&start, &end, 1.0f, 3) == 0) {
                 range = *(f32 *)0x2166B8;

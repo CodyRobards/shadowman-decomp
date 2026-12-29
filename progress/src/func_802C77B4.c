@@ -13,9 +13,9 @@ s32 start_motion(void *, void *, s32, s32, s32, s32);
 void func_802401D0(V3_77B4 *, V3_77B4 *, f32);
 extern V3_77B4 D_218548;
 extern Cfg_77B4 gContacts;
-extern St_77B4 D_8006A510;
+extern St_77B4 gSweepState;
 extern u8 *D_8006A5A0;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern s32 gCameraMotion;
 extern Obj_77B4 gCamera;
 
@@ -37,9 +37,9 @@ void func_802C77B4(void)
     b = a;
     b.y -= cfg->e + *(f32 *)0x218554;
     r = *(f32 *)0x218558;
-    D_8006A5B4 = 0x13;
+    gTraceMode = 0x13;
     func_802401D0(&a, &b, r);
-    st = &D_8006A510;
+    st = &gSweepState;
     if (st->flag == 0) {
         dir = D_218548;
         d.x = dir.x * mat[0][0] + dir.y * mat[0][1] + dir.z * mat[0][2];
@@ -51,7 +51,7 @@ void func_802C77B4(void)
         b.x += d.x;
         b.y += d.y;
         b.z += d.z;
-        D_8006A5B4 = 0x13;
+        gTraceMode = 0x13;
         func_802401D0(&a, &b, r);
     }
     if (st->flag == 0) {

@@ -11,7 +11,7 @@ extern s32 gActorSlots;
 extern s32 D_800458AC;
 extern s32 D_80052770;
 extern s32 gTraceResult;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern s32 gCameraMotion;
 extern s32 gCamera;
 extern s32 D_8007BD90;
@@ -74,7 +74,7 @@ void func_802C903C(void)
     start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
   sp18 = *((Vec3 *) (((s8 *) (&gCamera)) + 0x24));
-  D_8006A5B4 = 3;
+  gTraceMode = 3;
   sp18.v[1] += *((f32 *) 0x21859C);
   sp18.v[2] += temp_fs0;
   sp18.v[0] += temp_fs0;

@@ -14,7 +14,7 @@ typedef struct {
     u8 pad7C[0x14];
     Target5628 *target;
 } State5628;
-extern State5628 D_8006A510;
+extern State5628 gSweepState;
 extern s32 gInputHeld;
 extern Obj5628 gCamera;
 extern u8 gCameraMotion[];
@@ -58,12 +58,12 @@ void func_802C5628(void) {
         end.y += gCamera.pos.y;
         end.z += gCamera.pos.z;
         trace_line_mode1(&start, &end, 1.0f);
-        if (D_8006A510.target == 0 || D_8006A510.unk78 == 0 || !(D_8006A510.target->flags & 8)) {
+        if (gSweepState.target == 0 || gSweepState.unk78 == 0 || !(gSweepState.target->flags & 8)) {
     start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
             return;
         }
         {
-            f32 angle = func_802C880C(D_8006A510.target);
+            f32 angle = func_802C880C(gSweepState.target);
             f32 diff = fabsf(angle - gCamera.angle);
 
             if (diff > 360.0f) {

@@ -14,8 +14,8 @@ extern Vec668BC D_20DEF0;
 extern Vec668BC D_20DEFC;
 extern s32 D_800458F0;
 extern Vec668BC *gView;
-extern Cam668BC D_8006A510;
-extern s32 D_8006A5B4;
+extern Cam668BC gSweepState;
+extern s32 gTraceMode;
 extern s32 gAltViewActive;
 extern Hdr668BC gCameraMotion;
 extern char gCamera[];
@@ -70,16 +70,16 @@ void func_802668BC(s32 arg0) {
         rot668BC(&vel, D_8007559C, &dir);
     }
     if (!(gCameraMotion.table[gCameraMotion.idx].flags & 0x20)) {
-        D_8006A5B4 = 3;
+        gTraceMode = 3;
         if (D_800458F0 != 0) {
             func_802401D0(gCamera, &pos, 1.0f);
         } else {
             func_802401D0(D_8007558C, &pos, 1.0f);
         }
-        if (D_8006A510.active != 0) {
-            pos.x = D_8006A510.x;
-            pos.y = D_8006A510.y;
-            pos.z = D_8006A510.z;
+        if (gSweepState.active != 0) {
+            pos.x = gSweepState.x;
+            pos.y = gSweepState.y;
+            pos.z = gSweepState.z;
         }
     }
     if (func_802A5EC4(&pos, &vel, D_21794C, 0, 0, 0) == 0) {

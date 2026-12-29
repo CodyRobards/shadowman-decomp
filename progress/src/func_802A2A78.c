@@ -27,8 +27,8 @@ extern s32 loadedObject;
 extern u8 D_80036B18;
 extern u8 D_80036BD0[];
 extern C_2A78 *gView;
-extern G_2A78 D_8006A510;
-extern s32 D_8006A5B4;
+extern G_2A78 gSweepState;
+extern s32 gTraceMode;
 extern u8 D_8007BAD8[];
 extern V3_2A78 D_8007BAE8;
 extern V3_2A78 D_8007BB10;
@@ -44,7 +44,7 @@ void func_802A2A78(void)
   V3_2A78 end;
   start = gView->pos;
   transform_vec3(D_80036BD0, &end, gView->unk3C);
-  D_8006A5B4 = 3;
+  gTraceMode = 3;
   end.x += start.x;
   end.y += start.y;
   end.z += start.z;
@@ -52,9 +52,9 @@ void func_802A2A78(void)
   D_8007BAE8 = start;
   D_8007BBC0 = end;
   D_80036B18 = 0;
-  D_8007BB10.x = D_8006A510.unk80.x;
-  D_8007BB10.y = D_8006A510.unk80.y;
-  D_8007BB10.z = D_8006A510.unk80.z;
+  D_8007BB10.x = gSweepState.unk80.x;
+  D_8007BB10.y = gSweepState.unk80.y;
+  D_8007BB10.z = gSweepState.unk80.z;
   func_80266C04(1, D_2A290C);
   loadedObject = acquireObject(0x35);
   if (loadedObject != 0)

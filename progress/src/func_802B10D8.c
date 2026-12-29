@@ -18,7 +18,7 @@ s32 func_802BA1A0(u8);
 M2C_UNK func_802BA1E4(void *, void *, void *);
 extern M2C_UNK D_80036B1C;
 extern M2C_UNK D_80036DE4;
-extern S_D_8006A510 D_8006A510;
+extern S_D_8006A510 gSweepState;
 extern M2C_UNK gEffectContactPos;
 
 void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
@@ -61,9 +61,9 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
     if (arg1 == 2) {
         temp_fs0 = *(f32 *)0x216934;
         func_802A6588(arg0, arg2);
-        sp18[0] = D_8006A510.unk80 + randomOffset(temp_fs0);
-        sp18[1] = D_8006A510.unk84 + randomOffset(temp_fs0);
-        sp18[2] = D_8006A510.unk88 + randomOffset(temp_fs0);
+        sp18[0] = gSweepState.unk80 + randomOffset(temp_fs0);
+        sp18[1] = gSweepState.unk84 + randomOffset(temp_fs0);
+        sp18[2] = gSweepState.unk88 + randomOffset(temp_fs0);
         temp_fs2 = *(f32 *)0x216938;
         temp_fs0 = randomScaled(temp_fs2);
         temp_fs1 = *(f32 *)0x21693C;
@@ -79,9 +79,9 @@ void func_802B10D8(void *arg0, s32 arg1, void *arg2) {
     }
     if (arg1 == 0) {
         temp_fs0 = *(f32 *)0x216948;
-        sp18[0] = D_8006A510.unk80 + randomOffset(temp_fs0);
-        sp18[1] = D_8006A510.unk84 + randomOffset(temp_fs0);
-        sp18[2] = D_8006A510.unk88 + randomOffset(temp_fs0);
+        sp18[0] = gSweepState.unk80 + randomOffset(temp_fs0);
+        sp18[1] = gSweepState.unk84 + randomOffset(temp_fs0);
+        sp18[2] = gSweepState.unk88 + randomOffset(temp_fs0);
         temp_fs2 = *(f32 *)0x21694C;
         temp_fs0 = randomScaled(temp_fs2);
         temp_fs1 = *(f32 *)0x216950;

@@ -22,7 +22,7 @@ typedef struct { f32 x, y; } Pair_BD98;
 extern World_BD98 gContacts;
 extern s32 D_80044E90;
 extern Mode_BD98 gActorSlots;
-extern Trace_BD98 D_8006A510;
+extern Trace_BD98 gSweepState;
 extern Anim_BD98 gCameraMotion;
 extern Actor_BD98 gCamera;
 extern f32 gApproachDist;
@@ -133,7 +133,7 @@ void try_player_approach(void)
                 }
             }
             trace_collision(&oldPos, &gCamera.position, 1.0f);
-            if (D_8006A510.hit) {
+            if (gSweepState.hit) {
                 gApproachActor = NULL;
                 start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x19, 2);
                 gCameraMotion.unk22 = 0x4A;
@@ -143,7 +143,7 @@ void try_player_approach(void)
             testPos = gCamera.position;
 { f32 y = testPos.y + 127.0f; testPos.x += 2.0f; testPos.z += 2.0f; testPos.y = y + 150.0f; }
             trace_collision(&gCamera.position, &testPos, 5.0f);
-            if (!D_8006A510.hit || D_8006A510.model != gApproachActor->model) {
+            if (!gSweepState.hit || gSweepState.model != gApproachActor->model) {
                 gApproachActor = NULL;
                 start_motion(player, &gCameraMotion, 0x12, 0xA, 0x19, 2);
                 gCameraMotion.unk22 = 0x4A;

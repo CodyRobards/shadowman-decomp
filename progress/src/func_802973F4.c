@@ -12,13 +12,13 @@ extern Vec3f D_80036B1C;
 extern s32 D_80036C90;
 extern s32 gObjectList;
 extern s32 gActiveModel;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern f32 D_8005EA40;
 extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
 extern Vec3f D_8007DB88;
-extern T_8006A510 D_8006A510;
+extern T_8006A510 gSweepState;
 extern T_8007DB78 gEffectState;
 
 static inline u8 nonzero(Vec3f *v) {
@@ -48,18 +48,18 @@ s32 func_802973F4(Obj *arg0, f32 arg1)
         if (func_802D0B28(gObjectList, D_8002D2B4, 0) == 0) {
             return;
         }
-        D_8006A5B4 = 1;
+        gTraceMode = 1;
         func_802401D0(&from, &to, 4.0f);
-        if (D_8006A510.f78 == 1) {
-            arg0->pos.x = D_8006A510.f80.x;
-            arg0->pos.y = D_8006A510.f80.y;
-            arg0->pos.z = D_8006A510.f80.z;
-            if (to.y <= D_8006A510.f80.y) {
+        if (gSweepState.f78 == 1) {
+            arg0->pos.x = gSweepState.f80.x;
+            arg0->pos.y = gSweepState.f80.y;
+            arg0->pos.z = gSweepState.f80.z;
+            if (to.y <= gSweepState.f80.y) {
                 arg0->vel = D_80036B1C;
                 return 0;
             }
-            gActiveModel = D_8006A510.f8C;
-            func_80235F38(D_8006A510.f90);
+            gActiveModel = gSweepState.f8C;
+            func_80235F38(gSweepState.f90);
             c = D_8005EA44;
             v = arg0->vel;
             k = D_8005EA40;

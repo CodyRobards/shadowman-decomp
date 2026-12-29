@@ -9,7 +9,7 @@ s32 func_802BA1A0(u8);
 s32 func_802BA1E4(void *, void *, void *);
 extern s32 D_80036B1C;
 extern s32 D_80036DE4;
-extern s32 D_8006A510;
+extern s32 gSweepState;
 typedef struct 
 {
   f32 x;
@@ -99,9 +99,9 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
     temp_fs0_5 = *((f32 *) 0x21688C);
     func_802A6588(arg0, arg2);
     temp_fs0f = randomOffset(temp_fs0_5);
-    sp18[0] = (*((f32 *) (inline_fn(&D_8006A510) + 0x80))) + temp_fs0f;
-    sp18[1] = (*((f32 *) (inline_fn(&D_8006A510) + 0x84))) + randomOffset(temp_fs0_5);
-    sp18[2] = (*((f32 *) (inline_fn(&D_8006A510) + 0x88))) + randomOffset(temp_fs0_5);
+    sp18[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + temp_fs0f;
+    sp18[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomOffset(temp_fs0_5);
+    sp18[2] = (*((f32 *) (inline_fn(&gSweepState) + 0x88))) + randomOffset(temp_fs0_5);
     temp_fs2 = *((f32 *) 0x216890);
     temp_fs0_6 = randomScaled(temp_fs2) + (temp_fs1f = *((f32 *) 0x216898));
     temp_fs1 = *((f32 *) 0x216894);
@@ -117,9 +117,9 @@ void func_802B0550(void *arg0, s32 arg1, void *arg2)
   {
     temp_fs0_8 = *((f32 *) 0x2168A0);
     temp_fs0f = randomOffset(temp_fs0_8);
-    sp18[0] = (*((f32 *) (inline_fn(&D_8006A510) + 0x80))) + temp_fs0f;
-    sp18[1] = (*((f32 *) (inline_fn(&D_8006A510) + 0x84))) + randomOffset(temp_fs0_8);
-    sp18[2] = (*((f32 *) (inline_fn(&D_8006A510) + 0x88))) + randomOffset(temp_fs0_8);
+    sp18[0] = (*((f32 *) (inline_fn(&gSweepState) + 0x80))) + temp_fs0f;
+    sp18[1] = (*((f32 *) (inline_fn(&gSweepState) + 0x84))) + randomOffset(temp_fs0_8);
+    sp18[2] = (*((f32 *) (inline_fn(&gSweepState) + 0x88))) + randomOffset(temp_fs0_8);
     temp_fs2_2 = *((f32 *) 0x2168A4);
     temp_fs0_9 = randomScaled(temp_fs2_2) + (temp_fs1f_2 = *((f32 *) 0x2168AC));
     temp_fs1_2 = *((f32 *) 0x2168A8);

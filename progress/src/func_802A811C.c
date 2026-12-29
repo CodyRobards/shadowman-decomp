@@ -10,12 +10,12 @@ s32 func_802BA1A0(u8);
 s32 func_802BA1E4(void *, void *, void *);
 extern s32 D_80036B1C;
 extern s32 D_8005EA30;
-extern s32 D_8006A510;
+extern s32 gSweepState;
 typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 gEffectContactPos;
 inline static char *inline_fn()
 {
-  return (char *) (&D_8006A510);
+  return (char *) (&gSweepState);
 }
 
 void func_802A811C(void *arg0, s32 arg1, void *arg2)

@@ -13,7 +13,7 @@ extern Vec3f D_20DE20;
 extern Vec3f *gView;
 extern s32 D_80044FB8;
 extern s32 D_800458F0;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern s32 gAltViewActive;
 extern s32 D_800755F8;
 extern s32 D_8007BD90;
@@ -22,7 +22,7 @@ extern s32 D_80072BC8;
 extern s32 D_80072BCC;
 extern s32 gAimTargets[];
 extern EffectEntries gCameraMotion;
-extern EffectState D_8006A510;
+extern EffectState gSweepState;
 extern CameraInfo gCamera;
 extern u8 D_8007558C[];
 extern u8 D_2177EC[];
@@ -115,16 +115,16 @@ void func_80264698(s32 mode)
         func_8026B618(mode, 2);
         func_8026B718(mode, 0);
         if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
-            D_8006A5B4 = 3;
+            gTraceMode = 3;
             if (D_800458F0 != 0) {
                 func_802401D0(&gCamera, &position, 1.0f);
             } else {
                 func_802401D0(D_8007558C, &position, 1.0f);
             }
-            if (D_8006A510.overridePosition != 0) {
-                position.x = D_8006A510.position.x;
-                position.y = D_8006A510.position.y;
-                position.z = D_8006A510.position.z;
+            if (gSweepState.overridePosition != 0) {
+                position.x = gSweepState.position.x;
+                position.y = gSweepState.position.y;
+                position.z = gSweepState.position.z;
             }
         }
         switch (mode) {
@@ -138,16 +138,16 @@ void func_80264698(s32 mode)
         func_80268E6C(4, -10000);
     } else {
         if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
-            D_8006A5B4 = 3;
+            gTraceMode = 3;
             if (D_800458F0 != 0) {
                 func_802401D0(&gCamera, &position, 1.0f);
             } else {
                 func_802401D0(D_8007558C, &position, 1.0f);
             }
-            if (D_8006A510.overridePosition != 0) {
-                position.x = D_8006A510.position.x;
-                position.y = D_8006A510.position.y;
-                position.z = D_8006A510.position.z;
+            if (gSweepState.overridePosition != 0) {
+                position.x = gSweepState.position.x;
+                position.y = gSweepState.position.y;
+                position.z = gSweepState.position.z;
             }
         }
         effect = func_802A5EC4(&position, &direction, D_2177EC, 0, 0, 0);

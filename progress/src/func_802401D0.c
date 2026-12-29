@@ -17,10 +17,10 @@ void func_80241A24(S_401D0 *);
 extern R_401D0 *D_8005E9EC;
 extern s32 D_8005E9F0;
 extern T_401D0 *gActiveModel;
-extern S_401D0 D_8006A510;
+extern S_401D0 gSweepState;
 extern S_401D0 D_8006A5C0;
 extern s32 gTraceResult;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern s32 D_8006A5B8;
 extern f32 D_8006A6DC;
 
@@ -32,30 +32,30 @@ f32 func_802401D0(s32 arg0, s32 arg1, f32 arg2) {
         gTraceResult = 0;
         return 0.0f;
     }
-    if (D_8006A5B4 & 1) {
-        func_80241838(arg0, arg1, arg2, &D_8006A510);
-        if (D_8006A510.unk_58 == 0.0f) {
+    if (gTraceMode & 1) {
+        func_80241838(arg0, arg1, arg2, &gSweepState);
+        if (gSweepState.unk_58 == 0.0f) {
             return 0.0f;
         }
         func_80240A80(0);
-        func_80241A24(&D_8006A510);
-        D_8006A5C0 = D_8006A510;
+        func_80241A24(&gSweepState);
+        D_8006A5C0 = gSweepState;
     }
-    if (D_8006A5B4 & 2) {
-        func_8024059C(arg0, arg1, arg2, &D_8006A510);
-        if (D_8006A510.unk_58 == 0.0f) {
+    if (gTraceMode & 2) {
+        func_8024059C(arg0, arg1, arg2, &gSweepState);
+        if (gSweepState.unk_58 == 0.0f) {
             return 0.0f;
         }
         func_802412CC();
     }
-    if ((D_8006A5B4 & 3) == 3) {
+    if ((gTraceMode & 3) == 3) {
         if (D_8006A5C0.unk_7C < D_8006A6DC) {
-            D_8006A510 = D_8006A5C0;
+            gSweepState = D_8006A5C0;
         }
     }
     {
-        f32 a = D_8006A510.unk_7C;
-        f32 b = D_8006A510.unk_64;
+        f32 a = gSweepState.unk_7C;
+        f32 b = gSweepState.unk_64;
         if (a == b) {
             return 0.0f;
         }

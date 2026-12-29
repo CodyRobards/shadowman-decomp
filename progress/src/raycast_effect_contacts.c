@@ -9,8 +9,8 @@ extern L73 *gCurEffectClass;
 extern f32 D_8007DB88[];
 extern s32 gObjectList;
 extern s32 D_8002D2B4;
-extern s32 D_8006A5B4;
-extern H73 D_8006A510;
+extern s32 gTraceMode;
+extern H73 gSweepState;
 extern u32 gEffectContactCount;
 extern E73 gEffectContacts[];
 s32 func_802D0B28();
@@ -39,10 +39,10 @@ void raycast_effect_contacts(A73 *arg0) {
             end.y += *(f32 *)0x216304;
         }
         if (func_802D0B28(gObjectList, D_8002D2B4, 0)) {
-            D_8006A5B4 = flags;
+            gTraceMode = flags;
             func_802401D0(&start, &end, gCurEffectClass->items[arg0->id].unk8);
             {
-                H73 *h = &D_8006A510;
+                H73 *h = &gSweepState;
                 s32 type = h->type;
                 if (type == 1 && gEffectContactCount < 10) {
                     E73 *e;

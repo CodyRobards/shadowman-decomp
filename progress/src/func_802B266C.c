@@ -17,7 +17,7 @@ f32 randomScaled(f32);                             /* extern */
 M2C_UNK spawn_effect(M2C_UNK, f32 *, M2C_UNK *, f32, f32, s32); /* extern */
 M2C_UNK play_effect_sound(void *, M2C_UNK);             /* extern */
 extern M2C_UNK D_80036B1C;
-extern M2C_UNK D_8006A510;
+extern M2C_UNK gSweepState;
 extern u8 gEffectBounced;
 
 void func_802B266C(void *arg0, s32 arg1) {
@@ -28,7 +28,7 @@ void func_802B266C(void *arg0, s32 arg1) {
 
     if (arg1 == 0) {
         temp_fs0 = *(f32 *)0x2169D4;
-        sp18[0] = M2C_FIELD((__base_D_8006A510 = &D_8006A510), f32 *, 0x80) + randomOffset(temp_fs0);
+        sp18[0] = M2C_FIELD((__base_D_8006A510 = &gSweepState), f32 *, 0x80) + randomOffset(temp_fs0);
         sp18[1] = M2C_FIELD(__base_D_8006A510, f32 *, 0x84) + randomOffset(temp_fs0);
         sp18[2] = M2C_FIELD(__base_D_8006A510, f32 *, 0x88) + randomOffset(temp_fs0);
         temp_fs0_2 = randomScaled(*(f32 *)0x2169D8) + *(f32 *)0x2169DC;

@@ -2,9 +2,9 @@ typedef struct { f32 x, y, z; } V3_CA6E0;
 typedef struct { u8 pad[0x1C]; f32 unk1C; } S_80075568_CA6E0;
 typedef struct { u8 pad[0x78]; s32 unk78; } S_8006A510_CA6E0;
 extern S_80075568_CA6E0 gCamera;
-extern S_8006A510_CA6E0 D_8006A510;
+extern S_8006A510_CA6E0 gSweepState;
 extern f32 gYawMatrix[3][3];
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 void buildYawMatrix(f32);
 f32 func_802401D0(V3_CA6E0 *, V3_CA6E0 *, f32);
 
@@ -35,9 +35,9 @@ f32 func_802CA1E4(V3_CA6E0 *arg0) {
     low.x = pos.x;
     low.y = pos.y - h;
     low.z = pos.z;
-    D_8006A5B4 = 3;
+    gTraceMode = 3;
     func_802401D0(&pos, &low, 5.0f);
-    if (D_8006A510.unk78 == 0) {
+    if (gSweepState.unk78 == 0) {
         buildYawMatrix(gCamera.unk1C);
         off.x = *(f32 *)0x218608;
         off.y = y;
@@ -50,7 +50,7 @@ f32 func_802CA1E4(V3_CA6E0 *arg0) {
         low.y = pos.y - h;
         low.z = pos.z;
         result = func_802401D0(&pos, &low, 15.0f);
-        if (D_8006A510.unk78 == 0) {
+        if (gSweepState.unk78 == 0) {
             return result;
         }
     }

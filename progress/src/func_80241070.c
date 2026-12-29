@@ -1,5 +1,5 @@
 s32 func_80241114();
-s32 func_80241120();
+s32 sphere_hits_tri();
 
 s32 func_80241070(u8 *arg0, f32 *arg1, f32 arg2) {
     f32 d[3];
@@ -17,6 +17,6 @@ s32 func_80241070(u8 *arg0, f32 *arg1, f32 arg2) {
     if (t < e[0]) {
         return 0;
     }
-    return func_80241120(arg0, arg1);
+    return sphere_hits_tri(arg0, arg1);
 }
 

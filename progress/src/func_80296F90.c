@@ -2,7 +2,7 @@ typedef struct { s32 x, y, z; } Vec96F90;
 extern Vec96F90 D_80036B1C;
 f32 func_8011B7E0(f32, f32);
 s32 func_80296A04();
-extern char D_8006A510[];
+extern char gSweepState[];
 f32 sqrtf(f32);
 
 void func_80296F90(void *arg0) {
@@ -12,7 +12,7 @@ void func_80296F90(void *arg0) {
     s8 *base;
     void *temp_s0;
 
-    base = D_8006A510;
+    base = gSweepState;
     temp_s0 = (void *)(*(s32 *)(*(s8 **)(base + 0x8C) + 0x1C) + (*(u16 *)(*(s8 **)(base + 0x90) + 8) * 0x10));
     temp_fa0 = *(f32 *)((s8 *)temp_s0 + 0);
     temp_fv0 = *(f32 *)((s8 *)temp_s0 + 8);

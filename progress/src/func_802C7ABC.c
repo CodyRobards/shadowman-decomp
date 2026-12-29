@@ -23,7 +23,7 @@ extern u8 gActorSlots[];
 extern u8 gMotionAccum[];
 extern u8 gContacts[];
 extern s32 gTraceResult;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern C7ABC_State gCameraMotion;
 extern u8 gCamera[];
 extern u8 D_8007558C[];
@@ -150,7 +150,7 @@ void func_802C7ABC(void)
             output.y = y * matrix[1][1] + z * matrix[1][2];
             output.z = y * matrix[2][1] + z * matrix[2][2];
             actor = (u8 *)matrix - 0x34;
-            D_8006A5B4 = 3;
+            gTraceMode = 3;
             output.x += *(f32 *)(actor + 0x24);
             output.y += *(f32 *)(actor + 0x28);
             output.z += *(f32 *)(actor + 0x2C);

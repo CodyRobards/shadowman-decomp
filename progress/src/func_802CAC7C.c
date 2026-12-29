@@ -7,7 +7,7 @@ typedef struct {
     s32 unk90;
 } S_D_8006A510;
 
-extern S_D_8006A510 D_8006A510;
+extern S_D_8006A510 gSweepState;
 extern s32 gActorSlots[];
 extern s32 D_8002DBE8;
 extern s32 gFrameTicks;
@@ -72,7 +72,7 @@ void func_802CAC7C(void)
     *(Vec3 *)sp18 = *(Vec3 *)(temp_v0 - 0x10);
     ((f32 *)sp18)[1] += temp_ft1f;
     temp_ft0 = trace_line_mode1((Vec3 *)p, (Vec3 *)sp28, 1.0f);
-    dev = &D_8006A510;
+    dev = &gSweepState;
     gActiveModel = dev->unk8C;
     if ((dev->unk90 != 0) && (temp_ft0 != temp_fs0)) {
         i = 0;
@@ -82,7 +82,7 @@ void func_802CAC7C(void)
             fs1 = *(f32 *)0x218674;
             fs0f = *(f32 *)0x218678;
             do {
-                tmp = func_802C880C(D_8006A510.unk90);
+                tmp = func_802C880C(gSweepState.unk90);
                 cur = *(f32 *)(temp_s1 + 0x1C);
                 tmp -= cur;
                 if (fs1f < tmp) {

@@ -8,7 +8,7 @@ typedef struct { u8 pad0[0x78]; s32 hit; u8 pad7C[8]; f32 y; u8 pad88[4]; M_73A6
 extern P_73A60 *gBody;
 extern G_73A60 *gActor;
 extern E_73A60 gWeaponInfo[];
-extern H_73A60 D_8006A510;
+extern H_73A60 gSweepState;
 extern void trace_collision(V3_73A60 *, V3_73A60 *, f32);
 extern void func_80273868(void);
 f32 func_80273A60(V3_73A60 pos) {
@@ -21,13 +21,13 @@ f32 func_80273A60(V3_73A60 pos) {
     end.y = pos.y - *(f32 *)0x214138;
     end.z = start.z;
     trace_collision(&start, &end, 1.0f);
-    if (D_8006A510.hit != 0) {
+    if (gSweepState.hit != 0) {
         s32 t = gActor->type;
-        f32 hy = D_8006A510.y;
-        gActor->surf = D_8006A510.mesh->base + D_8006A510.tri->idx * 16;
-        gActor->floorY = D_8006A510.y;
+        f32 hy = gSweepState.y;
+        gActor->surf = gSweepState.mesh->base + gSweepState.tri->idx * 16;
+        gActor->floorY = gSweepState.y;
         y = hy - gWeaponInfo[t].f30;
-        gActor->kind = D_8006A510.tri->kind;
+        gActor->kind = gSweepState.tri->kind;
         gBody->pos.y = y;
         func_80273868();
     } else {

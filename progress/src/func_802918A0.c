@@ -27,7 +27,7 @@ typedef struct
 extern Ent918 *D_80036944;
 extern Obj918 *gBody;
 extern Obj918 gCamera;
-extern Col918 D_8006A510;
+extern Col918 gSweepState;
 extern State918 *gActor;
 extern s16 D_8007B270[];
 s32 traceLineOfSight(f32 *, f32 *, f32, s32);
@@ -64,7 +64,7 @@ void func_802918A0(void)
         if (dist < best)
         {
           traceLineOfSight(player, target, radius, 3);
-          if (D_8006A510.hit == 1)
+          if (gSweepState.hit == 1)
           {
             player[0] = gCamera.x;
             player[1] = gCamera.y;
@@ -76,7 +76,7 @@ void func_802918A0(void)
             target[1] = D_80036944[id].y + yOff;
             target[2] = D_80036944[id].z;
             traceLineOfSight(player, target, radius, 3);
- do { if (D_8006A510.hit == 1) { best = dist; gActor->best = id; } } while (0);
+ do { if (gSweepState.hit == 1) { best = dist; gActor->best = id; } } while (0);
           }
         }
         do

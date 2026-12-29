@@ -20,7 +20,7 @@ extern SwingVec D_218414, gExternalMotion;
 extern SwingActor gCamera;
 extern u8 gCameraMotion[];
 extern f32 D_8007559C[3][3];
-extern SwingState D_8006A510;
+extern SwingState gSweepState;
 extern s32 gInputHeld;
 
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -71,8 +71,8 @@ void func_802C5D04(void) {
         v = gCamera.position;
         v.y += height;
         trace_line_mode1(&v, &start, 1.0f);
-        target_1 = D_8006A510.target;
-        if (target_1 && D_8006A510.active && (target_1[1] & 8)) {
+        target_1 = gSweepState.target;
+        if (target_1 && gSweepState.active && (target_1[1] & 8)) {
             start_motion(&gCamera, gCameraMotion, 0x34, 0xA, 0x1E, 2);
         }
     } else {
@@ -87,8 +87,8 @@ void func_802C5D04(void) {
             swingRotate(&end, &v, gCamera.matrix);
             swingOffset(&end, &gCamera);
             trace_line_mode1(&start, &end, 1.0f);
-            target_2 = D_8006A510.target;
-            if (target_2 && D_8006A510.active && (target_2[1] & 8)) {
+            target_2 = gSweepState.target;
+            if (target_2 && gSweepState.active && (target_2[1] & 8)) {
                 angle_1 = fabsf(func_802C880C(target_2) - gCamera.angle);
                 wrap_1 = 360.0f;
                 if (wrap_1 < angle_1) {
@@ -103,8 +103,8 @@ void func_802C5D04(void) {
         if (gInputHeld & 8) {
 v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, gCamera.matrix);swingOffset(&start, &gCamera);v.x = 64.0f;v.y = 0.0f;v.z = 80.0f;swingRotate(&end, &v, gCamera.matrix);swingOffset(&end, &gCamera);
             trace_line_mode1(&start, &end, 1.0f);
-            target_3 = D_8006A510.target;
-            if (target_3 && D_8006A510.active && (target_3[1] & 8)) {
+            target_3 = gSweepState.target;
+            if (target_3 && gSweepState.active && (target_3[1] & 8)) {
                 angle_2 = fabsf(func_802C880C(target_3) - gCamera.angle);
                 wrap_2 = 360.0f;
                 if (wrap_2 < angle_2) {
@@ -126,8 +126,8 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, gCamera.matrix);swingO
         swingOffset(&start, &gCamera);
         v = gCamera.position;
         trace_line_mode1(&v, &start, 1.0f);
-        target_4 = D_8006A510.target;
-        if (!target_4 || !D_8006A510.active) {
+        target_4 = gSweepState.target;
+        if (!target_4 || !gSweepState.active) {
             gCamera.velocity.x = 0.0f;
             gCamera.velocity.y = 0.0f;
             gCamera.velocity.z = 0.0f;

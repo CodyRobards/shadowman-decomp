@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x80]; s32 unk80; } B802B6E54;
 typedef struct { u8 pad0[0x20]; s32 unk20; u8 pad24[4]; u8 unk28; } C802B6E54;
 typedef struct { u8 pad0[8]; B802B6E54 *unk8; C802B6E54 *unkC; u8 pad10[8]; s32 unk18; } D802B6E54;
 typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x14]; A802B6E54 *unk90; u8 pad94[4]; D802B6E54 *unk98; } G802B6E54;
-extern G802B6E54 D_8006A510;
+extern G802B6E54 gSweepState;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
 s32 randomNext(void);
@@ -14,10 +14,10 @@ void func_802B6E54(u8 *arg0)
 {
     u8 type = 0;
 
-    if (D_8006A510.unk78 != 0) {
-        type = D_8004DF50[D_8006A510.unk90->unk2];
-        if (D_8006A510.unk98 != 0 && D_8006A510.unk98->unk18 == 2) {
-            D802B6E54 *entry = D_8006A510.unk98;
+    if (gSweepState.unk78 != 0) {
+        type = D_8004DF50[gSweepState.unk90->unk2];
+        if (gSweepState.unk98 != 0 && gSweepState.unk98->unk18 == 2) {
+            D802B6E54 *entry = gSweepState.unk98;
             C802B6E54 *c = entry->unkC;
             s32 blocked = c->unk20;
             B802B6E54 *b = entry->unk8;

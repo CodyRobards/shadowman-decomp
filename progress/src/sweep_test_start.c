@@ -41,12 +41,12 @@ typedef struct {
 } S_Hit_2416BC;
 
 extern S_World_2416BC *gActiveModel;
-extern S_Hit_2416BC D_8006A510;
-extern s32 D_8006A5B4;
+extern S_Hit_2416BC gSweepState;
+extern s32 gTraceMode;
 
 s32 func_80241070(u8 *arg0, f32 *arg1, f32 arg2);
 
-void func_802416BC(s32 arg0, s32 arg1) {
+void sweep_test_start(s32 arg0, s32 arg1) {
     S_Tri_2416BC *tri;
     f32 d[2];
     s32 i;
@@ -60,27 +60,27 @@ void func_802416BC(s32 arg0, s32 arg1) {
     if (arg1 != 0) {
         do {
         do { f = tri->flags & 1; } while (0);
-        if (!f || (D_8006A5B4 & 4)) {
-            if (func_80241070((u8 *)tri, &D_8006A510.x, D_8006A510.radius) != 0) {
+        if (!f || (gTraceMode & 4)) {
+            if (func_80241070((u8 *)tri, &gSweepState.x, gSweepState.radius) != 0) {
                 do { pi = tri->plane;
                      plane = gActiveModel->planes;
                      plane += pi;
-                     d[0] = D_8006A510.x * plane->nx
-                          + D_8006A510.y * plane->ny
-                          + D_8006A510.z * plane->nz
+                     d[0] = gSweepState.x * plane->nx
+                          + gSweepState.y * plane->ny
+                          + gSweepState.z * plane->nz
                           + plane->w; } while (0);
                 if (d[0] < 0.0f) {
                     d[0] = -d[0];
-                    if (d[0] < D_8006A510.radius) {
+                    if (d[0] < gSweepState.radius) {
                         y = gActiveModel->planes[tri->plane].ny;
-                        D_8006A510.hit = 1;
-                        D_8006A510.nx = D_8006A510.x;
-                        D_8006A510.ny = D_8006A510.y;
-                        D_8006A510.nz = D_8006A510.z;
-                        D_8006A510.dist = 0.0f;
-                        D_8006A510.tri = tri;
-                        D_8006A510.world = gActiveModel;
-                        D_8006A510.plane_y = y;
+                        gSweepState.hit = 1;
+                        gSweepState.nx = gSweepState.x;
+                        gSweepState.ny = gSweepState.y;
+                        gSweepState.nz = gSweepState.z;
+                        gSweepState.dist = 0.0f;
+                        gSweepState.tri = tri;
+                        gSweepState.world = gActiveModel;
+                        gSweepState.plane_y = y;
                         return;
                     }
                 }

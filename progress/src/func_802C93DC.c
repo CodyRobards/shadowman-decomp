@@ -23,7 +23,7 @@ extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 gActorSlots[];
 extern s32 D_80052770[];
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern f32 gFrameDelta;
 extern s32 gCameraMotion;
 extern Obj93 gCamera;
@@ -59,7 +59,7 @@ void func_802C93DC(void)
     start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
   v = gCamera.pos;
-  D_8006A5B4 = 3;
+  gTraceMode = 3;
   v.y += *((f32 *) 0x2185B4);
   v.z += r;
   v.x += r;

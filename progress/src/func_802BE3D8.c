@@ -91,7 +91,7 @@ extern s32 gObjectList;
 extern void *gView;
 extern M2C_UNK D_8006A4F0;
 extern s32 D_8006A504;
-extern M2C_UNK D_8006A510;
+extern M2C_UNK gSweepState;
 extern s32 D_8006A5B8;
 extern s32 D_80072C18;
 extern s32 D_80074BF4;
@@ -682,7 +682,7 @@ block_19:
                         func_8029F170((M2C_UNK *)&gCamera, 400.0f, temp_f0_7, temp_f0_7, 3);
                     }
                     {
-                        u8 *q = (u8 *)&D_8006A510;
+                        u8 *q = (u8 *)&gSweepState;
                         if (M2C_FIELD(q, s32 *, 0x78) != 0) {
                             M2C_FIELD(&D_8007BE50, f32 *, 0) = M2C_FIELD(q, f32 *, 0x80);
                             M2C_FIELD(&D_8007BE50, f32 *, 4) = M2C_FIELD(q, f32 *, 0x84);

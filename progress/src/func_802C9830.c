@@ -4,7 +4,7 @@ extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 gActorSlots;
 extern s32 gTraceResult;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern s32 gCameraMotion;
 extern s32 gCamera;
 extern s32 D_8007BE30;
@@ -18,7 +18,7 @@ void func_802C9830(void)
   f32 temp_fv1f;
   __base_D_80075568 = &gCamera;
   sp18 = *(Vec3_9830 *)((char *)__base_D_80075568 + 0x24);
-  D_8006A5B4 = 3;
+  gTraceMode = 3;
   sp18.y = sp18.y + *((f32 *) 0x2185C0);
   sp18.x = sp18.x + *((f32 *) 0x2185C4);
   sp18.z = sp18.z + *((f32 *) 0x2185C4);

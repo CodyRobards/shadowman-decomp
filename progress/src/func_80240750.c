@@ -1,4 +1,4 @@
-extern f32 D_8006A510[64];
+extern f32 gSweepState[64];
 s32 func_80240750(void *arg0)
 {
   f32 sp0[3];
@@ -36,7 +36,7 @@ s32 func_80240750(void *arg0)
   temp_f7 = (f32) (*((s16 *) (((char *) arg0) + 0)));
   sp20[0] = temp_f7;
   temp_f8 = (f32) (*((s16 *) (((char *) arg0) + 2)));
-  base = D_8006A510;
+  base = gSweepState;
   sp20[1] = temp_f8;
   temp_f10 = (f32) (*((s16 *) (((char *) arg0) + 4)));
   sp20[2] = temp_f10;

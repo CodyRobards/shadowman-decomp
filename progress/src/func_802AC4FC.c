@@ -27,9 +27,9 @@ typedef struct {
     u8 pad78[0xC];
     f32 unk84;
 } O4FC;
-extern H4FC D_8006A510;
+extern H4FC gSweepState;
 extern V4FC D_8005EA30;
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern s16 D_216C2C;
 void func_802A7CD4(void *);
 void func_802401D0(V4FC *, V4FC *, f32);
@@ -51,18 +51,18 @@ void func_802AC4FC(O4FC *arg0) {
     dir.z *= *(f32 *)0x2165FC;
     end = arg0->pos;
     start = end;
-    D_8006A5B4 = 1;
+    gTraceMode = 1;
     end.x += dir.x;
     end.y += dir.y;
     end.z += dir.z;
     func_802401D0(&start, &end, 16.0f);
-    if (D_8006A510.hit == 1) {
-        plane = &D_8006A510.mesh->planes[D_8006A510.tri->idx];
+    if (gSweepState.hit == 1) {
+        plane = &gSweepState.mesh->planes[gSweepState.tri->idx];
         arg0->plane = plane;
         arg0->unk84 = -(plane->x * D_8005EA30.x - plane->d + plane->y * D_8005EA30.y + plane->z * D_8005EA30.z);
-        arg0->hitPos.x = D_8006A510.x;
-        arg0->hitPos.y = D_8006A510.y;
-        arg0->hitPos.z = D_8006A510.z;
+        arg0->hitPos.x = gSweepState.x;
+        arg0->hitPos.y = gSweepState.y;
+        arg0->hitPos.z = gSweepState.z;
     } else {
         arg0->plane = NULL;
     }

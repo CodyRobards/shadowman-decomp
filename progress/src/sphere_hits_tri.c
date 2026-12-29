@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x18]; Vert_80241120 *verts; Plane_80241120 *planes; Id
 typedef struct { u8 count; u8 pad1[5]; u16 first; u16 plane; } Face_80241120;
 extern Data_80241120 *gActiveModel;
 
-s32 func_80241120(Face_80241120 *face, f32 *point, f32 radius) {
+s32 sphere_hits_tri(Face_80241120 *face, f32 *point, f32 radius) {
     Idx_80241120 *cur = &gActiveModel->indices[face->first];
     s32 n = face->count;
     Idx_80241120 *prev = &cur[n - 1];

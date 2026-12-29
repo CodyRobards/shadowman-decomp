@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[8]; f32 unk84; } State_8028C
 void func_802403F8(V3_8028C0E8 *, V3_8028C0E8 *, f32, s32);
 void func_8026F8E8(V3_8028C0E8, V3_8028C0E8, s32, s32, s32);
 extern Obj_8028C0E8 *gBody;
-extern State_8028C0E8 D_8006A510;
+extern State_8028C0E8 gSweepState;
 extern Unk_8028C0E8 *gActor;
 extern Ent_8028C0E8 gWeaponInfo[];
 
@@ -22,8 +22,8 @@ void func_8028C0E8(void) {
     end.z = start.z;
     func_802403F8(&start, &end, 10.0f, 1);
     func_8026F8E8(start, end, 0xFF, 0, 0xFF);
-    if (D_8006A510.unk78 == 1 && D_8006A510.unk84 > 0.0f) {
-        gActor->unkB0 = D_8006A510.unk84 - gWeaponInfo[gActor->unk40].unk30;
+    if (gSweepState.unk78 == 1 && gSweepState.unk84 > 0.0f) {
+        gActor->unkB0 = gSweepState.unk84 - gWeaponInfo[gActor->unk40].unk30;
     } else {
         gActor->unkB0 = *(f32 *)0x215340;
     }

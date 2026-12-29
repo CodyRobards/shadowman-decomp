@@ -1,8 +1,8 @@
 s32 func_80240918(void *);
-u16 func_80240BC4(u16, u16);
+u16 sweep_test_tris(u16, u16);
 extern void *D_8005E9F0;
 extern void *gActiveModel;
-extern u8 D_8006A510;
+extern u8 gSweepState;
 void func_80240A80(s32 arg0) {
     u8 *temp_s0;
     u8 *temp_s0_2;
@@ -11,12 +11,12 @@ void func_80240A80(s32 arg0) {
     f32 dot;
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
-    s1 = &D_8006A510;
+    s1 = &gSweepState;
     if (*(s32 *)(s1 + 0x78) == 0) {
         if (arg0 < 0) {
             temp_s0 = *(u8 **)((u8 *)D_8005E9F0 + 8) + (~arg0 * 0x28);
             if (func_80240918(temp_s0 + 0xC) != 0) {
-                func_80240BC4(*(s16 *)temp_s0, *(s16 *)(temp_s0 + 2));
+                sweep_test_tris(*(s16 *)temp_s0, *(s16 *)(temp_s0 + 2));
             }
         } else {
             temp_s0_2 = *(u8 **)((u8 *)D_8005E9F0 + 4) + (arg0 * 0x22);

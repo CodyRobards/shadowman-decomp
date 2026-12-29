@@ -32,7 +32,7 @@ extern Flags gActorSlots;
 extern s32 D_8002DBD8;
 extern f32 D_8003ACE8;
 extern f32 D_8005E6E8;
-extern Player D_8006A510;
+extern Player gSweepState;
 extern Mdl *gActiveModel;
 extern s32 gMotionAccum;
 extern s32 gGroundContactState;
@@ -102,7 +102,7 @@ void func_802CCD90(void) {
     w.x += v.x;
     w.z += v.z;
     trace_line_mode1(&v, &w, rad);
-    pl = &D_8006A510;
+    pl = &gSweepState;
     if (pl->x78 != 0) {
         gActiveModel = pl->x8C;
         if (fabsf(((Ent16 *)((u8 *)pl->x8C->x1C + (pl->x90->x8 << 4)))->y) < K(0x2187B0)) {

@@ -13,7 +13,7 @@ extern Vec3 gEffectContactPos;
 typedef struct { f32 a, b, c; } Vec3b;
 extern Vec3b D_8005EA30;
 typedef struct { u8 pad00[0x80]; f32 x, y, z; } D6A510_t;
-extern D6A510_t D_8006A510;
+extern D6A510_t gSweepState;
 extern f32 D_80036B1C;
 typedef struct { f32 f[4]; } Vec4;
 
@@ -93,9 +93,9 @@ void func_802A85F4(void *arg0, s32 arg1, void *arg2)
     sp18.y = sqrtf(-*(f32 *)((char *)temp_s0_2 + 0), -*(f32 *)((char *)temp_s0_2 + 8));
     sp18.z = 0;
     func_8025DAB8(&sp18.x, (f32 (*)[3])sp68);
-    d0 = D_8006A510.x;
-    d1 = D_8006A510.y;
-    d2 = D_8006A510.z;
+    d0 = gSweepState.x;
+    d1 = gSweepState.y;
+    d2 = gSweepState.z;
     e0 = D_8005EA30.a;
     e1 = D_8005EA30.b;
     e2 = D_8005EA30.c;

@@ -2,7 +2,7 @@ extern char D_8007559C[];
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad0[0x24]; Vec3 pos; } Obj;
 extern char D_80075598[];
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 extern f32 func_802401D0(Vec3 *, Vec3 *, f32);
 
 s32 func_802C7FF4(void) {
@@ -23,7 +23,7 @@ s32 func_802C7FF4(void) {
     c = *(f32 *)0x218574;
     zero = in.x;
     o = (Obj *)((char *)m - 0x34);
-    D_8006A5B4 = 3;
+    gTraceMode = 3;
     p.x = o->pos.x;
     p.z = o->pos.z;
     out.x += o->pos.x;

@@ -10,7 +10,7 @@ void normalizeVec(f32 *);
 void func_802403F8(f32 *, f32 *, s32, s32);
 extern K738C8 gWeaponInfo[];
 extern Q738C8 *gBody;
-extern C738C8 D_8006A510;
+extern C738C8 gSweepState;
 extern f32 gStepHeight;
 extern P738C8 *gActor;
 
@@ -38,7 +38,7 @@ f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
         func_802403F8(start, end, 0x40A00000, 3);
     }
     gActor->unk8C = *(f32 *)0x214130;
-    c = &D_8006A510;
+    c = &gSweepState;
     if (c->type == 1 && c->unk98 == 0) {
         gActor->unk8C = -c->unk8C->unk1C[c->unk90->unk8].b;
         return c->pos[1] - gWeaponInfo[gActor->unk40].unk30;

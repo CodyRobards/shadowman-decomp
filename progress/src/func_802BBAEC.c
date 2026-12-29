@@ -20,8 +20,8 @@ f32 func_802C880C(void *);
 extern A_BAEC gContacts;
 extern B_BAEC gActorSlots;
 extern s32 gActiveModel;
-extern Glob_BAEC D_8006A510;
-extern s32 D_8006A5B4;
+extern Glob_BAEC gSweepState;
+extern s32 gTraceMode;
 extern char gCameraMotion[];
 extern s16 D_8007553A;
 extern Rec_BAEC gCamera;
@@ -45,7 +45,7 @@ void func_802BBAEC(void) {
         k = *(f32 *)0x217FE8;
         v.x += k;
         trace_collision(&rec->pos, &v, k);
-        if (D_8006A510.unk78 == 0) {
+        if (gSweepState.unk78 == 0) {
             src = &v;
             ky = *(f32 *)0x217FEC;
             v.x = 0.0f;
@@ -62,14 +62,14 @@ void func_802BBAEC(void) {
             v = rec->pos;
             v.y += ky;
             rec->unk10 = x;
-            D_8006A5B4 = 3;
+            gTraceMode = 3;
             trace_collision(&v, &out, k);
-            gActiveModel = D_8006A510.unk8C;
-            if (D_8006A510.unk90 != 0 && D_8006A510.unk78 != 0) {
-                f = func_802C880C(D_8006A510.unk90);
+            gActiveModel = gSweepState.unk8C;
+            if (gSweepState.unk90 != 0 && gSweepState.unk78 != 0) {
+                f = func_802C880C(gSweepState.unk90);
                 rec->unk1C = f;
-                if (D_8006A510.unk98 != 0 && D_8006A510.unk98->unk18 == 2) {
-                    rec->unk1C = f + D_8006A510.unk98->unk8->unk1C;
+                if (gSweepState.unk98 != 0 && gSweepState.unk98->unk18 == 2) {
+                    rec->unk1C = f + gSweepState.unk98->unk8->unk1C;
                 }
                 if (gActorSlots.unk8 == 0) {
                     if (gActorSlots.unk18 == 0) {

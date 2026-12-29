@@ -21,7 +21,7 @@ extern s32 gInputHeld;
 extern s32 D_80030E54;
 extern u8 *gContactGroupState;
 typedef struct { u8 pad[0x90]; u8 *unk_90; } G_C3E58;
-extern G_C3E58 D_8006A510;
+extern G_C3E58 gSweepState;
 extern u8 gCameraMotion[];
 extern f32 D_80075598[];
 extern V3_C3E58 gExternalMotion;
@@ -67,9 +67,9 @@ void func_802C3E58(void) {
         {
         f32 old = dir.x;
         f32 hit = trace_line_mode1(&obj->pos, &end, 1.0f);
-        if (D_8006A510.unk_90 != NULL && hit != old &&
-            (D_8006A510.unk_90[1] & 8) && func_802C3E08() != 0) {
-            h = func_802C880C(D_8006A510.unk_90);
+        if (gSweepState.unk_90 != NULL && hit != old &&
+            (gSweepState.unk_90[1] & 8) && func_802C3E08() != 0) {
+            h = func_802C880C(gSweepState.unk_90);
             d = __builtin_fabsf(obj->unk_1C - h);
             if (*(f32 *)0x218424 < d) {
                 d = *(f32 *)0x218428 - d;

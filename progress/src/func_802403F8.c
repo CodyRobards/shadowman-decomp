@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_802401D0();
-extern s32 D_8006A5B4;
+extern s32 gTraceMode;
 
 void func_802403F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    D_8006A5B4 = arg3;
+    gTraceMode = arg3;
     func_802401D0();
 }
 

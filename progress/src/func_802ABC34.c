@@ -20,7 +20,7 @@ extern s16 D_00216BFE;
 typedef struct { f32 x, y, z; } Vec3f;
 extern Vec3f *gView;
 typedef struct { u8 pad[0x80]; Vec3f position; void *mesh; void *selection; } PositionSource;
-extern PositionSource D_8006A510;
+extern PositionSource gSweepState;
 extern Vec3f gEffectContactPos;
 
 typedef struct { void *a; void *b; s8 c; } Link;
@@ -172,7 +172,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
             s3 = arg2[2];
             func_802A6588(obj, arg2);
             if (!(func_802B6E08() & 0xFF)) {
-                vtx = (f32 *)(*(u8 **)((u8 *)D_8006A510.mesh + 0x1C) + *(u16 *)((u8 *)D_8006A510.selection + 8) * 0x10);
+                vtx = (f32 *)(*(u8 **)((u8 *)gSweepState.mesh + 0x1C) + *(u16 *)((u8 *)gSweepState.selection + 8) * 0x10);
                 m = (f32 *)((u8 *)s3 + 0x34);
                 x = vtx[0];
                 y = vtx[1];
@@ -183,9 +183,9 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                 rot[0] = func_8011B7E0(sqrtf(v[0] * v[0] + v[2] * v[2]), -v[1]);
                 rot[1] = func_8011B7E0(-v[0], -v[2]);
                 rot[2] = 0.0f;
-                at[0] = D_8006A510.position.x;
-                at[1] = D_8006A510.position.y;
-                at[2] = D_8006A510.position.z;
+                at[0] = gSweepState.position.x;
+                at[1] = gSweepState.position.y;
+                at[2] = gSweepState.position.z;
                 func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
                 if (D_800458F0 == 0) {
                     func_802A6508(obj, 0x1C);
@@ -199,9 +199,9 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
         rot[0] = func_8011B7E0(sqrtf(vtx[0] * vtx[0] + vtx[2] * vtx[2]), -vtx[1]);
         rot[1] = func_8011B7E0(-vtx[0], -vtx[2]);
         rot[2] = 0.0f;
-        at[0] = D_8006A510.position.x;
-        at[1] = D_8006A510.position.y;
-        at[2] = D_8006A510.position.z;
+        at[0] = gSweepState.position.x;
+        at[1] = gSweepState.position.y;
+        at[2] = gSweepState.position.z;
         func_80299FB0(0, at, rot, obj->f28 * 8.0f + 64.0f);
         if (D_800458F0 == 0) {
             func_802A6508(obj, 0x1C);
