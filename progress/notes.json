@@ -63327,14 +63327,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2593b7834ff749e703915f6a2397c4935a541894b58556f4defcceed4db1a9b"
  },
  {
-  "function": "update_effect_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked at low effort. The inherited draft does not compile as shipped: it uses the pseudo-expression `(second half of f64)` and wrong pointer types. Also `unksp13` is used uninitialised. Next step: fix the f64 expression with an explicit integer conversion, declare the locals properly, then compile once to get the first measured mismatch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795875724.9048922,
-  "score_before": 7495,
-  "score_after": 7495
- },
- {
   "function": "update_flare_source",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile run this session. Inherited candidate rev e80f0687759437c0f843 (m2c-style, score ~14316, 253 vs 269 insns) still has m2c artifacts: `*(f32 *)(f32 *)0x215E08` double casts, `goto block_10/block_12`, `M2C_FIELD` and an `m2c_bits` helper. Next step: remove the goto structure by writing the `D_8007BB20 < 0x32` branch as a plain if/else, and replace the literal ROM-address floats with named f32 locals in a nested block so their loads are scheduled in order.",
   "by": "claude-haiku-low-8",
@@ -72586,15 +72578,6 @@
   "created_at": 1795960512.4326322,
   "score_before": 12809,
   "score_after": 12809
- },
- {
-  "function": "update_effect_particle",
-  "text": "Compiled a cleaned rewrite (plain FLD(p,T,off) accessors, no m2c macros, no duplicate typedefs): score 8025, worse than the saved best 7495, so the saved baseline stays. Still differing: target frame is 0x38 with saved s1/ra/s0 at 0x1c/0x20/0x18 and sdc1 f21/f20 at 0x30/0x28; mine is 0x30. The target also reads D_8007DB78 via `lui $v0` and the 0x215Fxx float constants via `lui $at` in a different order, and it has `bc1tl` where mine has `bc1f`. Likely the extra local(s) or the float-compare shape decide the frame size, so fix that before registers. Next step: add one more s32/void* local that is live across the func_80297174 call and check whether the frame becomes 0x38, then compile_and_diff once.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795960519.086045,
-  "score_before": 7495,
-  "score_after": 7495,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
  },
  {
   "function": "update_ambient_particles",
@@ -106653,15 +106636,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:7d6fcc0f6f3a1bc0cc55eb7f9c75c27f513708cc5ebcf2de7f0777f567b14ba7"
  },
  {
-  "function": "update_effect_particle",
-  "text": "Auto-released at 5/5. Saved revision 8a15f78772fa3d5c4a9c scores 4105, down from rechecked 4500. Using the low byte of the real conversion local restored the 0x38 frame, removed s2, and recovered the stack stores. The byte load still needs direct 0x13(sp) addressing. The saved C still omits the float argument to func_801132A0 and uses the wrong address in the direct frame-index arm. Restoring the float argument and scheduling the angle and scale as separate locals scored 4185 and swapped s0/s1. Forcing volatile delta reads recovered four lwc1 reads but scored 4355. Combining that with a direct D_8002C1B0 load scored 5185; it removed the incorrect dereference of 0x80030000 and recovered the %lo load while changing tail regs and order. Next step: on the saved revision, try a u32/u8[4] union for sp10 and load bytes[3] from it to see whether it keeps both stack stores and removes the extra addiu before lbu.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796605781.2500863,
-  "score_before": 7495,
-  "score_after": 4105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
- },
- {
   "function": "func_8024D0B0",
   "text": "No new work this session. Next step: rebuild from saved best C (rev 52789b49c97b864aa000, score 4593) with real f32 constants in place of *(f32*)0x202FD4-style literals, and with the shared externs declared and no M2C_* defines.",
   "by": "claude-sonnet-5-5-low-1",
@@ -108092,14 +108066,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:02acdfee2ea7326e2a5a2285cd68e6ec10bb07d1ac1e3356f5825780fb46e586"
  },
  {
-  "function": "update_effect_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate fails to compile (cc1n64 exit 33) with 'assignment makes pointer from integer without a cast' at the two `var_v0 = (s32 *) 0x80030000` / `temp_a2 = ((*var_v0)) + ...` lines, plus a stray `u8 var_t0;` declared mid-block. Several do{}while(0) wrappers and inline_fn casts are noise and should be reduced to plain pointer expressions. Next step: fix the pointer typing (use a real `void *`/`u8 *` for temp_a2), drop the do/while wrappers, then compile_and_diff once to see the remaining diff.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796623344.6551957,
-  "score_before": 4105,
-  "score_after": 4105
- },
- {
   "function": "update_motion_event",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this pass. Carried-over blocker: the switch table jtbl_203008 / D_00203008 at 0x203008 is not in imported data, so the candidate cannot link or compile (undeclared temp_f2_3 / var_f0_3). Next step: confirm the table's extent with get_boundary_evidence, then declare it once in the shared header before drafting the cases.",
   "by": "claude-haiku-low-38",
@@ -108246,15 +108212,6 @@
   "created_at": 1796624296.3702736,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "update_effect_particle",
-  "text": "Compile blockers fixed: var_t0 moved to top, temp_a2 built as char* from (base + var_a3*16). Rewritten source compiles and scores 7520 (71.8%), worse than the saved 4105 candidate, so the saved candidate remains the best. Remaining diff: the first block's load/store order (target loads 0x50($s1) and 0x5F64 constant before the 0x14($v1) products; mine reorders the mul.s/lwc1 sequence) and the bc1t vs bc1tl branch form in the clamp of the 0x54 field. Tried: compile fix only, no order repair. Next step: restore saved_best (4105) and try moving the `if (temp_f0_2 <= 0.0f)` clamp to a single temp assignment so the branch becomes bc1tl with the store in the delay slot.\nCompile fixes (mid-block u8 declaration moved, pointer-typed temp_a2 via char* base) and a full-source rewrite compiled once\nCompiles; score 7520 vs saved best 4105 (worse); first mismatch in the initial velocity/position update block (instruction order and bc1t vs bc1tl)",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796624348.2463014,
-  "score_before": 4105,
-  "score_after": 4105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
  },
  {
   "function": "func_80297F98",
@@ -109629,15 +109586,6 @@
   "score_before": 2370,
   "score_after": 2370,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:02acdfee2ea7326e2a5a2285cd68e6ec10bb07d1ac1e3356f5825780fb46e586"
- },
- {
-  "function": "update_effect_particle",
-  "text": "Saved best remains revision 8a15f78772fa3d5c4a9c at score 4105 (263 candidate vs 267 target insns, frame 0x38). The remaining first divergence is the D_8007DB78 load order/register use: target holds the base in $v1 and repeatedly emits lwc1 $f0,0x14($v1); candidate recomputes/references the global differently, then has the corresponding $f0/$f1/$f2 register and early-argument mismatches. Later target loads D_8002C1B0 with lw before adding var_a3*0x10 and uses lbu $a1,0x4($a2); saved candidate still has the frame-index and pointer-expression differences (compiler warns at source line 313). Tried this session: moving var_t0 to function scope and expanding its access kept 4105; changing the first 0x5F64 expression spelling had no effect; a struct-based full rewrite compiled only after adding the missing unk24 field but scored 4680; a direct-global-pointer/frame-index rewrite scored 6483 and was worse, so neither replaced saved best. A 63-way permutation search over D_8007DB78 typing, the func_801132A0 prototype and argument, direct D_8002C1B0 pointer access, and color-channel order produced no candidate better than 4105 (next best 4115). Next step: start from saved_best, make D_8007DB78 a candidate-local struct with a dedicated base pointer local used only for the 0x14 loads, and verify the exact address mode/order before touching the later D_8002C1B0/frame-index tail.\nTested minor declaration/order edits, two full rewrites with real structs and corrected call prototypes, and all 63 combinations of six local patches. No score below 4105; direct D_8002C1B0 access and func_801132A0 argument fixes alone remain neutral or worse.\nBest remains 263/267-ish candidate with frame 0x38. First mismatch at rows 10-13 is load order/registers for D_8007DB78; body repeats lwc1 $f0,0x14($v1) versus candidate $f2 use. Tail mismatches include D_8002C1B0 load and lbu addressing.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796660758.5700514,
-  "score_before": 4105,
-  "score_after": 4105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
  },
  {
   "function": "update_flare_source",
@@ -119506,15 +119454,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:379e5ff4e37243153e634b08a9b3ae1d6f9827d38706855975df49f79702bced"
  },
  {
-  "function": "update_effect_particle",
-  "text": "Fixed the non-compiling draft: removed bogus var_v0=(s32*)0x80030000 / &D_8002C1B0 branches (target lui 0x8003 is a scheduling trick for %lo(D_8002C1B0) negative offset, not source); temp_a2=(char*)D_8002C1B0 + var_a3*0x10 computed BEFORE colour packing; byte3 load as ((u8*)&sp10)[3] instead of volatile (folds to lbu 0x13($sp)). Scores: 5645 -> 5555 (temp_a2 fix) -> 5565 (scaling order 68,69,6A; slightly worse, kept) -> 4225 (entry-before-pack + non-volatile byte). Saved best remains 3955; current revision 51c04b832f4c96df4385 at 4225 is close. Remaining diffs are register allocation/order: colour bytes target $v1/$a0/$t0 vs mine $a1/$a2/$a3; dt field 0x14($v1) reloaded 4x in target vs CSE'd into $f2 in mine; extra saved $s2 shifts frame ($ra at 0x24 vs 0x20); lui 0x8003 delay-slot trick missing.\ntemp_a2 entry computation before packing + ((u8*)&sp10)[3] improved 5565->4225; scaling-order reorder was neutral-worse (5555->5565).\n4225 vs saved best 3955; operations all present, remaining diff is allocation/CSE.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796873077.9940336,
-  "score_before": 12535,
-  "score_after": 4225,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
- },
- {
   "function": "func_802A2E54",
   "text": "Baseline revision 3613b3fde524ad545be9 verified at 8450 (same as saved best) and retained. try_local_repairs(compare=true) families copy_across_join (8971), float_prototype (compile error: func_8023E724 arg types s32 vs pointer args at call), goto_forward_else (9045) all worse. Diff dominated by register allocation (154 reg rows of 250), first diff is saved-reg assignment order ($s1 arg in target vs $s0 in candidate) cascading through frame. No source changes made this session.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -120266,15 +120205,6 @@
   "score_before": 6551,
   "score_after": 6551,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:bac58a43a3113fd586f7dd69243ac5e32961961630f693dba7d7f6137f71d012"
- },
- {
-  "function": "update_effect_particle",
-  "text": "Baseline 3955 (rev eac3547b) compiles fine; 99 diff rows (45 register, 16 reordered, 14 operand, 9 inserted, 14 deleted). First diffs are scheduling: target loads arg0+0x50 before constant 0x215F64, stores swc1 after next load, dt (D_8007DB78+0x14) load ordered before 0x20 field load. Permuting first 3 statements (temp_f2/temp_f7/temp_f0) all >=3955. Local repairs: guarded_pointer_copy compile-error (mid-block var_t0), stack_argument_record 3955 unchanged, mask_in_place 3955 unchanged. Candidate has mid-block `u8 var_t0;` decl (compiles but fragile) and (s32*)0x80030000 pointer-from-int warnings at var_v0 sites.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796878488.7899942,
-  "score_before": 3955,
-  "score_after": 3955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
  },
  {
   "function": "update_flare_source",
@@ -130456,15 +130386,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:c9103600d9cdd9ddafce1c69f50251fdd94e470f7187bf38a9f3c0da9ca16afb"
  },
  {
-  "function": "update_effect_particle",
-  "text": "Saved best 3420 rechecked. Residual ~92 rows, mostly register/operand/scheduling. Target reloads D_8007DB78+0x14 repeatedly (`lwc1 $f0,0x14($v1)`), candidate CSEs into $f2/$f3. Target addresses D_8002C1B0 with `lw $v0,%lo(D_8002C1B0)($v0)`; candidate uses `addiu $a1,$v0,%lo` then `lw $a1,($a1)`. Tried this session: (a) f32 func_801132A0(f32) with explicit m0x24*temp_f20 arg -> 3525 worse, keep void prototype; (b) volatile f32 casts on all eight +0x14 reads -> 4240 worse and shifts branch displacements; (c) local repairs stack_argument_record/float_zero_local/loop_address_hoist/copy_across_join/walk_shape_chain -> all identical 3420; masked_value_reuse -> 4460. Restored saved_best eda08a.",
-  "by": "opencode-hy4-flash-14",
-  "created_at": 1797496208.4392064,
-  "score_before": 5845,
-  "score_after": 3420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
- },
- {
   "function": "update_effect_emitter",
   "text": "Best 310 (98.8%, 275/275). Only 3 diff rows: target `lui $v0,0x21; lh $a2,0x6bdc($v0)` vs candidate `lui $a2,0x21; lh $a2,0x6bdc($a2)`, plus byte-identical `lui $v1,0x8006` vs `%hi(D_8005EA0C)`. Tried s16/u16 local, pointer local, inline, volatile: all unchanged or worse. Judge suggests scratch_role_reuse, parameter_carriers, dead_copy_source. Target puts `addu $a0,$s1,$zero` in bnez delay slot before lui; changing emitter/$a0 materialization may free $v0. Keep the union form for D_8005EA0C (2090 -> 310); never revert to absolute-address casts. Next: try_local_repairs at revision 569294be7dd0502dc9ea with those three families.",
   "by": "opencode-hy4-flash-13",
@@ -135942,14 +135863,6 @@
   "created_at": 1795544517.2856417,
   "score_before": 6586,
   "score_after": 6586
- },
- {
-  "function": "update_effect_particle",
-  "text": "The inherited machine draft does not compile: it contains pseudo-expression `(second half of f64)` at the first scaling calculation and has wrong pointer types in subsequent arithmetic. I attempted a reconstruction but introduced a compile error by using float locals in bit shifts; no measured candidate. Next step: retain the original draft, replace malformed f64 expression with the source integer conversion implied by instructions, use u32 color packing, and judge.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795544607.2796476,
-  "score_before": null,
-  "score_after": null
  },
  {
   "function": "update_flare_source",
@@ -151516,14 +151429,6 @@
   "score_after": 1395
  },
  {
-  "function": "update_effect_particle",
-  "text": "Profile probe: this saved C scores 1675 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (75 functions of this project were built with it), 2845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064773021",
-  "created_at": 1797952693.9897313,
-  "score_before": 2845,
-  "score_after": 1675
- },
- {
   "function": "func_802A0224",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 5410 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math (57 functions of this project were built with it), 6197 under its own settings (the saved C: 930); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064773010",
@@ -151554,15 +151459,6 @@
   "created_at": 1797952792.66671,
   "score_before": 5125,
   "score_after": 25004
- },
- {
-  "function": "update_effect_particle",
-  "text": "Verified 1675 -> 1315 -> 1105 (b9815a91515e17911e21) with existing sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division. Direct (var_a3 << 4) + D_8002C1B0, capture byte 4 into key after zeroing vertex offset 6, move temp_f7_4 before halfword clears. Keep do wrapper at 0x28 (removal 2300 with f5), natural vertex order 2615. Remaining tail wants temp_a2 in a2, width in a1, earlier move a0,s0. Try splitting packed RGB from alpha and varying width lifetime. Numeric vs symbolic lui likely rendering only.",
-  "by": "codex-gpt-6.3-astra-high-188",
-  "created_at": 1797959915.6761782,
-  "score_before": 1675,
-  "score_after": 1105,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
  },
  {
   "function": "func_802BD70C",
@@ -152231,14 +152127,6 @@
   "score_before": 975,
   "score_after": 850,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:2e516a3e2b1835748b702097d7aad347adbba4a54cfbee24e84ae4976b702649"
- },
- {
-  "function": "update_effect_particle",
-  "text": "Verified 1105 \u2192 1045 with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division. On historical 1105 alternative, capture arg0 f32 at +0x34 into temp_f2 just before the +0x24 assignment and use temp_f2 in the +0x28 multiply. Remaining 36 rows. Branch-local address pointer (0x80030000 vs &D_8002C1B0) produces extra addiu (1500 before +0x34 fix); direct raw late load 1590; direct unsigned conversion 1295, gives desired LW scheduling but introduces constant pool relocation; simple outgoing-argument aliases and typed tail vertex struct unchanged; reusing green for alpha 1195 before +0x34 fix; explicit shifted red and volatile table capture unchanged; volatile texture byte captures 2425. Next investigate preserving unsigned expansion's shift/LW scheduling with explicit numeric threshold and advancing argument setup in the vertex tail. First branch LUI renders symbolic but resolves to the same immediate 0x8003.\n\nSecond focused pass verified 1045 -> 1020 -> 995 -> 660 -> 600 (97.8%), saved under same SN64 -mno-check-zero-division comparison profile. Changes: split packed color into red seed and successive additions, capture texture byte 5 before each group of vertex stores using key, wrap first key store in do/while(0), shift first key before color word store. Remaining address/first UV a1/a2 swap, early outgoing a0/a1/a3 setup, and 3-row address/shift/load schedule. Tried widening colors (1475), separate pre-shifted offset (1460 or 900), separate texture byte locals (1125), unsigned cast (900, constant-pool annotations), count/comma tail expression with red do-wrapper (790), typed Texture pointer (740). Exact C is in closer compiler-profile alternative in brief. Next seek C lifetimes that interchange UV byte and table pointer without altering color allocation.\n\nThird focused run 600 \u2192 590 with same SN64 -mno-check-zero-division profile, replacing reuse of key for the two byte-5 loads with separate s32 locals t1 and t2. This uses $v0 for both shifts (matching target), with count setup moving earlier. u8 local for first UV achieved $a2 table base but shifted blue to $a1 and first UV to $a0, plus redundant mask (640); s32 first UV local neutral 590. Late volatile table load 890, first UV volatile 690, unsigned reversed table add 730, recombined color 810, red shift before index conversion 1595, blue reused for UV 2545, do wrapper on UV shift instead of store 1125. Exact current source in closer compiler alternative. Next try first UV lifetime changes that retain the $a2 table base while freeing $a1, using the u8-local trial as complementary evidence.",
-  "by": "codex-gpt-6.2-sol-high-102",
-  "created_at": 1798057899.7815905,
-  "score_before": 1105,
-  "score_after": 1105
  },
  {
   "function": "func_8024059C",
@@ -162592,5 +162480,117 @@
   "score_before": 1270,
   "score_after": 760,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:65b0475474d9588cf150a1385228f11614ca43c30baec8813669f9945f3631dd"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked at low effort. The inherited draft does not compile as shipped: it uses the pseudo-expression `(second half of f64)` and wrong pointer types. Also `unksp13` is used uninitialised. Next step: fix the f64 expression with an explicit integer conversion, declare the locals properly, then compile once to get the first measured mismatch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795875724.9048922,
+  "score_before": 7495,
+  "score_after": 7495
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Compiled a cleaned rewrite (plain FLD(p,T,off) accessors, no m2c macros, no duplicate typedefs): score 8025, worse than the saved best 7495, so the saved baseline stays. Still differing: target frame is 0x38 with saved s1/ra/s0 at 0x1c/0x20/0x18 and sdc1 f21/f20 at 0x30/0x28; mine is 0x30. The target also reads D_8007DB78 via `lui $v0` and the 0x215Fxx float constants via `lui $at` in a different order, and it has `bc1tl` where mine has `bc1f`. Likely the extra local(s) or the float-compare shape decide the frame size, so fix that before registers. Next step: add one more s32/void* local that is live across the func_80297174 call and check whether the frame becomes 0x38, then compile_and_diff once.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795960519.086045,
+  "score_before": 7495,
+  "score_after": 7495,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Auto-released at 5/5. Saved revision 8a15f78772fa3d5c4a9c scores 4105, down from rechecked 4500. Using the low byte of the real conversion local restored the 0x38 frame, removed s2, and recovered the stack stores. The byte load still needs direct 0x13(sp) addressing. The saved C still omits the float argument to func_801132A0 and uses the wrong address in the direct frame-index arm. Restoring the float argument and scheduling the angle and scale as separate locals scored 4185 and swapped s0/s1. Forcing volatile delta reads recovered four lwc1 reads but scored 4355. Combining that with a direct D_8002C1B0 load scored 5185; it removed the incorrect dereference of 0x80030000 and recovered the %lo load while changing tail regs and order. Next step: on the saved revision, try a u32/u8[4] union for sp10 and load bytes[3] from it to see whether it keeps both stack stores and removes the extra addiu before lbu.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796605781.2500863,
+  "score_before": 7495,
+  "score_after": 4105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate fails to compile (cc1n64 exit 33) with 'assignment makes pointer from integer without a cast' at the two `var_v0 = (s32 *) 0x80030000` / `temp_a2 = ((*var_v0)) + ...` lines, plus a stray `u8 var_t0;` declared mid-block. Several do{}while(0) wrappers and inline_fn casts are noise and should be reduced to plain pointer expressions. Next step: fix the pointer typing (use a real `void *`/`u8 *` for temp_a2), drop the do/while wrappers, then compile_and_diff once to see the remaining diff.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796623344.6551957,
+  "score_before": 4105,
+  "score_after": 4105
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Compile blockers fixed: var_t0 moved to top, temp_a2 built as char* from (base + var_a3*16). Rewritten source compiles and scores 7520 (71.8%), worse than the saved 4105 candidate, so the saved candidate remains the best. Remaining diff: the first block's load/store order (target loads 0x50($s1) and 0x5F64 constant before the 0x14($v1) products; mine reorders the mul.s/lwc1 sequence) and the bc1t vs bc1tl branch form in the clamp of the 0x54 field. Tried: compile fix only, no order repair. Next step: restore saved_best (4105) and try moving the `if (temp_f0_2 <= 0.0f)` clamp to a single temp assignment so the branch becomes bc1tl with the store in the delay slot.\nCompile fixes (mid-block u8 declaration moved, pointer-typed temp_a2 via char* base) and a full-source rewrite compiled once\nCompiles; score 7520 vs saved best 4105 (worse); first mismatch in the initial velocity/position update block (instruction order and bc1t vs bc1tl)",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796624348.2463014,
+  "score_before": 4105,
+  "score_after": 4105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Saved best remains revision 8a15f78772fa3d5c4a9c at score 4105 (263 candidate vs 267 target insns, frame 0x38). The remaining first divergence is the D_8007DB78 load order/register use: target holds the base in $v1 and repeatedly emits lwc1 $f0,0x14($v1); candidate recomputes/references the global differently, then has the corresponding $f0/$f1/$f2 register and early-argument mismatches. Later target loads D_8002C1B0 with lw before adding var_a3*0x10 and uses lbu $a1,0x4($a2); saved candidate still has the frame-index and pointer-expression differences (compiler warns at source line 313). Tried this session: moving var_t0 to function scope and expanding its access kept 4105; changing the first 0x5F64 expression spelling had no effect; a struct-based full rewrite compiled only after adding the missing unk24 field but scored 4680; a direct-global-pointer/frame-index rewrite scored 6483 and was worse, so neither replaced saved best. A 63-way permutation search over D_8007DB78 typing, the func_801132A0 prototype and argument, direct D_8002C1B0 pointer access, and color-channel order produced no candidate better than 4105 (next best 4115). Next step: start from saved_best, make D_8007DB78 a candidate-local struct with a dedicated base pointer local used only for the 0x14 loads, and verify the exact address mode/order before touching the later D_8002C1B0/frame-index tail.\nTested minor declaration/order edits, two full rewrites with real structs and corrected call prototypes, and all 63 combinations of six local patches. No score below 4105; direct D_8002C1B0 access and func_801132A0 argument fixes alone remain neutral or worse.\nBest remains 263/267-ish candidate with frame 0x38. First mismatch at rows 10-13 is load order/registers for D_8007DB78; body repeats lwc1 $f0,0x14($v1) versus candidate $f2 use. Tail mismatches include D_8002C1B0 load and lbu addressing.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796660758.5700514,
+  "score_before": 4105,
+  "score_after": 4105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Fixed the non-compiling draft: removed bogus var_v0=(s32*)0x80030000 / &D_8002C1B0 branches (target lui 0x8003 is a scheduling trick for %lo(D_8002C1B0) negative offset, not source); temp_a2=(char*)D_8002C1B0 + var_a3*0x10 computed BEFORE colour packing; byte3 load as ((u8*)&sp10)[3] instead of volatile (folds to lbu 0x13($sp)). Scores: 5645 -> 5555 (temp_a2 fix) -> 5565 (scaling order 68,69,6A; slightly worse, kept) -> 4225 (entry-before-pack + non-volatile byte). Saved best remains 3955; current revision 51c04b832f4c96df4385 at 4225 is close. Remaining diffs are register allocation/order: colour bytes target $v1/$a0/$t0 vs mine $a1/$a2/$a3; dt field 0x14($v1) reloaded 4x in target vs CSE'd into $f2 in mine; extra saved $s2 shifts frame ($ra at 0x24 vs 0x20); lui 0x8003 delay-slot trick missing.\ntemp_a2 entry computation before packing + ((u8*)&sp10)[3] improved 5565->4225; scaling-order reorder was neutral-worse (5555->5565).\n4225 vs saved best 3955; operations all present, remaining diff is allocation/CSE.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796873077.9940336,
+  "score_before": 12535,
+  "score_after": 4225,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Baseline 3955 (rev eac3547b) compiles fine; 99 diff rows (45 register, 16 reordered, 14 operand, 9 inserted, 14 deleted). First diffs are scheduling: target loads arg0+0x50 before constant 0x215F64, stores swc1 after next load, dt (D_8007DB78+0x14) load ordered before 0x20 field load. Permuting first 3 statements (temp_f2/temp_f7/temp_f0) all >=3955. Local repairs: guarded_pointer_copy compile-error (mid-block var_t0), stack_argument_record 3955 unchanged, mask_in_place 3955 unchanged. Candidate has mid-block `u8 var_t0;` decl (compiles but fragile) and (s32*)0x80030000 pointer-from-int warnings at var_v0 sites.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796878488.7899942,
+  "score_before": 3955,
+  "score_after": 3955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Saved best 3420 rechecked. Residual ~92 rows, mostly register/operand/scheduling. Target reloads D_8007DB78+0x14 repeatedly (`lwc1 $f0,0x14($v1)`), candidate CSEs into $f2/$f3. Target addresses D_8002C1B0 with `lw $v0,%lo(D_8002C1B0)($v0)`; candidate uses `addiu $a1,$v0,%lo` then `lw $a1,($a1)`. Tried this session: (a) f32 func_801132A0(f32) with explicit m0x24*temp_f20 arg -> 3525 worse, keep void prototype; (b) volatile f32 casts on all eight +0x14 reads -> 4240 worse and shifts branch displacements; (c) local repairs stack_argument_record/float_zero_local/loop_address_hoist/copy_across_join/walk_shape_chain -> all identical 3420; masked_value_reuse -> 4460. Restored saved_best eda08a.",
+  "by": "opencode-hy4-flash-14",
+  "created_at": 1797496208.4392064,
+  "score_before": 5845,
+  "score_after": 3420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "The inherited machine draft does not compile: it contains pseudo-expression `(second half of f64)` at the first scaling calculation and has wrong pointer types in subsequent arithmetic. I attempted a reconstruction but introduced a compile error by using float locals in bit shifts; no measured candidate. Next step: retain the original draft, replace malformed f64 expression with the source integer conversion implied by instructions, use u32 color packing, and judge.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795544607.2796476,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Profile probe: this saved C scores 1675 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (75 functions of this project were built with it), 2845 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064773021",
+  "created_at": 1797952693.9897313,
+  "score_before": 2845,
+  "score_after": 1675
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Verified 1675 -> 1315 -> 1105 (b9815a91515e17911e21) with existing sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division. Direct (var_a3 << 4) + D_8002C1B0, capture byte 4 into key after zeroing vertex offset 6, move temp_f7_4 before halfword clears. Keep do wrapper at 0x28 (removal 2300 with f5), natural vertex order 2615. Remaining tail wants temp_a2 in a2, width in a1, earlier move a0,s0. Try splitting packed RGB from alpha and varying width lifetime. Numeric vs symbolic lui likely rendering only.",
+  "by": "codex-gpt-6.3-astra-high-188",
+  "created_at": 1797959915.6761782,
+  "score_before": 1675,
+  "score_after": 1105,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:cb0c8893aca60002fe125a05837653e48e45e87666c8f77252471d84ae05d6b9"
+ },
+ {
+  "function": "update_effect_particle",
+  "text": "Verified 1105 \u2192 1045 with sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division. On historical 1105 alternative, capture arg0 f32 at +0x34 into temp_f2 just before the +0x24 assignment and use temp_f2 in the +0x28 multiply. Remaining 36 rows. Branch-local address pointer (0x80030000 vs &D_8002C1B0) produces extra addiu (1500 before +0x34 fix); direct raw late load 1590; direct unsigned conversion 1295, gives desired LW scheduling but introduces constant pool relocation; simple outgoing-argument aliases and typed tail vertex struct unchanged; reusing green for alpha 1195 before +0x34 fix; explicit shifted red and volatile table capture unchanged; volatile texture byte captures 2425. Next investigate preserving unsigned expansion's shift/LW scheduling with explicit numeric threshold and advancing argument setup in the vertex tail. First branch LUI renders symbolic but resolves to the same immediate 0x8003.\n\nSecond focused pass verified 1045 -> 1020 -> 995 -> 660 -> 600 (97.8%), saved under same SN64 -mno-check-zero-division comparison profile. Changes: split packed color into red seed and successive additions, capture texture byte 5 before each group of vertex stores using key, wrap first key store in do/while(0), shift first key before color word store. Remaining address/first UV a1/a2 swap, early outgoing a0/a1/a3 setup, and 3-row address/shift/load schedule. Tried widening colors (1475), separate pre-shifted offset (1460 or 900), separate texture byte locals (1125), unsigned cast (900, constant-pool annotations), count/comma tail expression with red do-wrapper (790), typed Texture pointer (740). Exact C is in closer compiler-profile alternative in brief. Next seek C lifetimes that interchange UV byte and table pointer without altering color allocation.\n\nThird focused run 600 \u2192 590 with same SN64 -mno-check-zero-division profile, replacing reuse of key for the two byte-5 loads with separate s32 locals t1 and t2. This uses $v0 for both shifts (matching target), with count setup moving earlier. u8 local for first UV achieved $a2 table base but shifted blue to $a1 and first UV to $a0, plus redundant mask (640); s32 first UV local neutral 590. Late volatile table load 890, first UV volatile 690, unsigned reversed table add 730, recombined color 810, red shift before index conversion 1595, blue reused for UV 2545, do wrapper on UV shift instead of store 1125. Exact current source in closer compiler alternative. Next try first UV lifetime changes that retain the $a2 table base while freeing $a1, using the u8-local trial as complementary evidence.",
+  "by": "codex-gpt-6.2-sol-high-102",
+  "created_at": 1798057899.7815905,
+  "score_before": 1105,
+  "score_after": 1105
  }
 ]

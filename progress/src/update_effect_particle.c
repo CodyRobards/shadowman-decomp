@@ -1,46 +1,11 @@
-typedef struct {
-    s16 x, y, z;
-    u16 flag;
-    s16 s, t;
-    u32 color;
-} Vtx802A12A8;
-typedef struct {
-    u8 pad0[4];
-    u8 width;
-    u8 height;
-    u8 pad6[10];
-} Tex802A12A8;
-typedef struct {
-    f32 x, y, z;
-    f32 size;
-    u8 pad10[8];
-    f32 velX, velY, velZ;
-    f32 rotX, rotY, rotZ;
-    f32 spinX, spinY, spinZ;
-    u8 pad3C[0x10];
-    f32 scale;
-    f32 duration;
-    f32 life;
-    f32 frame;
-    f32 drag;
-    u8 pad60[8];
-    u8 r, g, b;
-    u8 pad6B;
-    s32 texture;
-    u8 pad70[2];
-    u8 flags;
-    s8 state;
-} Particle802A12A8;
-typedef struct { u8 pad0[0x14]; f32 delta; } Clock802A12A8;
-
+EffectVertex *alloc_vertices(s32);
+void transform_and_queue_sprite(EffectVertex *, s32, s32, EffectParticle *);
+EffectFrame *acquireObject(s32);
+void apply_drag(EffectParticle *, f32);
 f32 math_cos(f32);
 f32 math_sin(f32);
-Vtx802A12A8 *alloc_vertices(s32);
-void transform_and_queue_sprite(Vtx802A12A8 *, s32, s32, Particle802A12A8 *);
-Tex802A12A8 *acquireObject(s32);
-void apply_drag(Particle802A12A8 *, f32);
-extern Tex802A12A8 *gLoadedObject;
-extern Clock802A12A8 gEffectState;
+extern EffectFrame *gLoadedObject;
+extern EffectClock gEffectState;
 
 /**
  * Advances one particle by one frame: it ages and clamps remaining life, integrates position and
@@ -49,9 +14,9 @@ extern Clock802A12A8 gEffectState;
  * builds a rotating, fading 4-vertex sprite quad tinted with the particle's colour and queues it for
  * drawing.
  */
-void update_effect_particle(Particle802A12A8 *particle)
+void update_effect_particle(EffectParticle *particle)
 {
-    Vtx802A12A8 *verts;
+    EffectVertex *verts;
     f32 x, y;
     u32 alpha;
     u32 frame;
