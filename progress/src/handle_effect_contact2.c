@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 #endif
 
 typedef struct { s32 a, b, c; } Words3;
-typedef struct { u8 pad[0x80]; f32 unk80; f32 unk84; f32 unk88; } S_D_8006A510;
+typedef struct { u8 pad[0x80]; S_D_80075568_Position position; } S_D_8006A510;
 
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -19,83 +19,92 @@ M2C_UNK record_contact_hit(void *, void *, void *);
 extern M2C_UNK D_80036B1C;
 extern M2C_UNK D_80036DE4;
 extern S_D_8006A510 gSweepState;
-extern M2C_UNK gEffectContactPos;
+extern S_D_80075568_Position gEffectContactPos;
 
-void handle_effect_contact2(void *arg0, s32 arg1, void *arg2) {
-    f32 sp18[3];
-    f32 sp28[3];
-    f32 temp_fs0;
-    f32 temp_fs0f;
-    f32 temp_fs0g;
-    f32 temp_fs1;
-    f32 temp_fs1f;
-    f32 temp_fs2;
-    void *temp_a1;
-    void *temp_s0;
+/**
+ * Contact handler for an effect instance - a byte-for-byte twin of handle_effect_contact that
+ * reads its own tuning constants. A hit (contactType 1) records the hit on the entity behind the
+ * message and throws a randomised burst around gEffectContactPos (effect 0x2D when that entity's
+ * effect kind is 2, a scaled particle otherwise), then plays the effect's sound; contactType 2
+ * runs the contact callback and contactType 0 additionally plays the one-shot contact sound, and
+ * both spawn effects 3 and 0x34 at the jittered sweep position. Every path clears the instance's
+ * state word at +0x30.
+ */
+void handle_effect_contact2(void *effect, s32 contactType, void *contact) {
+    f32 sweepPos[3];
+    f32 hitPos[3];
+    f32 randAmt;
+    f32 scale;
+    f32 randScale;
+    f32 scaleB;
+    f32 scaleAOff;
+    f32 scaleA;
+    void *target;
+    void *targetEffect;
 
-    if (arg1 == 1) {
-        temp_a1 = M2C_FIELD(arg2, M2C_UNK **, 8);
-        temp_s0 = M2C_FIELD(temp_a1, M2C_UNK **, 0x6C);
-        record_contact_hit(temp_s0, temp_a1, arg0);
-        *(Words3 *)sp28 = *(Words3 *)&gEffectContactPos;
-        if (lookup_effect_kind(M2C_FIELD(temp_s0, u8 *, 0x40)) != 2) {
-            temp_fs0 = *(f32 *)0x2168BC;
-            sp28[0] += randomOffset(temp_fs0);
-            sp28[1] += randomOffset(temp_fs0);
-            sp28[2] += randomOffset(temp_fs0);
-            temp_fs0f = randomScaled(*(f32 *)0x2168C0) + *(f32 *)0x2168C4;
-            temp_fs0 = *(f32 *)0x2168C8;
-            spawn_scaled_particle(sp28, &D_80036B1C, temp_fs0f, randomScaled(temp_fs0) + temp_fs0);
+    if (contactType == 1) {
+        target = M2C_FIELD(contact, M2C_UNK **, 8);
+        targetEffect = M2C_FIELD(target, M2C_UNK **, 0x6C);
+        record_contact_hit(targetEffect, target, effect);
+        *(Words3 *)hitPos = *(Words3 *)&gEffectContactPos;
+        if (lookup_effect_kind(M2C_FIELD(targetEffect, u8 *, 0x40)) != 2) {
+            randAmt = *(f32 *)0x2168BC;
+            hitPos[0] += randomOffset(randAmt);
+            hitPos[1] += randomOffset(randAmt);
+            hitPos[2] += randomOffset(randAmt);
+            scale = randomScaled(*(f32 *)0x2168C0) + *(f32 *)0x2168C4;
+            randAmt = *(f32 *)0x2168C8;
+            spawn_scaled_particle(hitPos, &D_80036B1C, scale, randomScaled(randAmt) + randAmt);
         } else {
-            temp_fs0 = *(f32 *)0x2168CC;
-            sp28[0] += randomOffset(temp_fs0);
-            sp28[1] += randomOffset(temp_fs0);
-            sp28[2] += randomOffset(temp_fs0);
-            temp_fs0 = randomScaled(*(f32 *)0x2168D0) + *(f32 *)0x2168D4;
-            spawn_effect(0x2D, sp28, &D_80036B1C, temp_fs0, randomScaled(*(f32 *)0x2168D8) + *(f32 *)0x2168DC, 1);
+            randAmt = *(f32 *)0x2168CC;
+            hitPos[0] += randomOffset(randAmt);
+            hitPos[1] += randomOffset(randAmt);
+            hitPos[2] += randomOffset(randAmt);
+            randAmt = randomScaled(*(f32 *)0x2168D0) + *(f32 *)0x2168D4;
+            spawn_effect(0x2D, hitPos, &D_80036B1C, randAmt, randomScaled(*(f32 *)0x2168D8) + *(f32 *)0x2168DC, 1);
         }
-        play_effect_sound(arg0, 5);
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        play_effect_sound(effect, 5);
+        M2C_FIELD(effect, s32 *, 0x30) = 0;
         return;
     }
-    if (arg1 == 2) {
-        temp_fs0 = *(f32 *)0x2168E0;
-        run_contact_callback(arg0, arg2);
-        sp18[0] = gSweepState.unk80 + randomOffset(temp_fs0);
-        sp18[1] = gSweepState.unk84 + randomOffset(temp_fs0);
-        sp18[2] = gSweepState.unk88 + randomOffset(temp_fs0);
-        temp_fs2 = *(f32 *)0x2168E4;
-        temp_fs0 = randomScaled(temp_fs2);
-        temp_fs1 = *(f32 *)0x2168E8;
-        temp_fs1f = *(f32 *)0x2168EC;
-        temp_fs0 = temp_fs0 + temp_fs1f;
-        temp_fs0g = randomScaled(temp_fs1);
-        temp_fs0f = *(f32 *)0x2168F0;
-        spawn_effect(3, sp18, &D_80036DE4, temp_fs0, temp_fs0g + temp_fs0f, 1);
-        temp_fs0 = randomScaled(temp_fs2) + temp_fs1f;
-        spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0, randomScaled(temp_fs1) + temp_fs0f, 3);
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    if (contactType == 2) {
+        randAmt = *(f32 *)0x2168E0;
+        run_contact_callback(effect, contact);
+        sweepPos[0] = gSweepState.position.x + randomOffset(randAmt);
+        sweepPos[1] = gSweepState.position.y + randomOffset(randAmt);
+        sweepPos[2] = gSweepState.position.z + randomOffset(randAmt);
+        scaleA = *(f32 *)0x2168E4;
+        randAmt = randomScaled(scaleA);
+        scaleB = *(f32 *)0x2168E8;
+        scaleAOff = *(f32 *)0x2168EC;
+        randAmt = randAmt + scaleAOff;
+        randScale = randomScaled(scaleB);
+        scale = *(f32 *)0x2168F0;
+        spawn_effect(3, sweepPos, &D_80036DE4, randAmt, randScale + scale, 1);
+        randAmt = randomScaled(scaleA) + scaleAOff;
+        spawn_effect(0x34, sweepPos, &D_80036DE4, randAmt, randomScaled(scaleB) + scale, 3);
+        M2C_FIELD(effect, s32 *, 0x30) = 0;
         return;
     }
-    if (arg1 == 0) {
-        temp_fs0 = *(f32 *)0x2168F4;
-        sp18[0] = gSweepState.unk80 + randomOffset(temp_fs0);
-        sp18[1] = gSweepState.unk84 + randomOffset(temp_fs0);
-        sp18[2] = gSweepState.unk88 + randomOffset(temp_fs0);
-        temp_fs2 = *(f32 *)0x2168F8;
-        temp_fs0 = randomScaled(temp_fs2);
-        temp_fs1 = *(f32 *)0x2168FC;
-        temp_fs1f = *(f32 *)0x216900;
-        temp_fs0 = temp_fs0 + temp_fs1f;
-        temp_fs0g = randomScaled(temp_fs1);
-        temp_fs0f = *(f32 *)0x216904;
-        spawn_effect(3, sp18, &D_80036DE4, temp_fs0, temp_fs0g + temp_fs0f, 1);
-        temp_fs0 = randomScaled(temp_fs2) + temp_fs1f;
-        spawn_effect(0x34, sp18, &D_80036DE4, temp_fs0, randomScaled(temp_fs1) + temp_fs0f, 3);
-        if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
-            play_contact_sound(arg0);
-            M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) | 4);
+    if (contactType == 0) {
+        randAmt = *(f32 *)0x2168F4;
+        sweepPos[0] = gSweepState.position.x + randomOffset(randAmt);
+        sweepPos[1] = gSweepState.position.y + randomOffset(randAmt);
+        sweepPos[2] = gSweepState.position.z + randomOffset(randAmt);
+        scaleA = *(f32 *)0x2168F8;
+        randAmt = randomScaled(scaleA);
+        scaleB = *(f32 *)0x2168FC;
+        scaleAOff = *(f32 *)0x216900;
+        randAmt = randAmt + scaleAOff;
+        randScale = randomScaled(scaleB);
+        scale = *(f32 *)0x216904;
+        spawn_effect(3, sweepPos, &D_80036DE4, randAmt, randScale + scale, 1);
+        randAmt = randomScaled(scaleA) + scaleAOff;
+        spawn_effect(0x34, sweepPos, &D_80036DE4, randAmt, randomScaled(scaleB) + scale, 3);
+        if (!(M2C_FIELD(effect, u8 *, 0x50) & 4)) {
+            play_contact_sound(effect);
+            M2C_FIELD(effect, u8 *, 0x50) = (u8) (M2C_FIELD(effect, u8 *, 0x50) | 4);
         }
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
+        M2C_FIELD(effect, s32 *, 0x30) = 0;
     }
 }
