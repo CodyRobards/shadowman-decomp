@@ -5,7 +5,7 @@ extern s32 motorDataReady[4];
 extern PifRam motorOffPifRam[4];
 extern PifRam motorOnPifRam[4];
 extern u8 motorOnData[32];
-extern u8 D_8004F060[32];
+extern u8 motorOffData[32];
 u8 pfs_address_crc(u16);
 s32 pfs_raw_write(void *, s32, u16, u8 *, s32);
 s32 pfs_raw_read(void *, s32, u16, u8 *);
@@ -38,62 +38,68 @@ static __inline__ void makeMotorData(s32 channel, u16 address, u8 *buffer, PifRa
     ptr[0] = 0xFE;
 }
 
+/**
+ * Set up a controller pak (PFS) channel: store the message queue and channel, reset the status, verify
+ * the pak by writing and reading back 0xFE and 0x80 patterns at pak address 0x400, and build the
+ * rumble motor on/off PIF command packets for the channel the first time it is used. Returns 0 on
+ * success, or an error code (11 = the pak failed the RAM test).
+ */
 s32 pfs_init_pak(void *mq, Pfs *pfs, s32 channel) {
     s32 i;
     s32 ret;
-    u8 temp[32];
+    u8 testBuf[32];
 
     pfs->queue = mq;
     pfs->channel = channel;
     pfs->status = 0;
     pfs->activebank = 128;
     for (i = 0; i < 32; i++) {
-        temp[i] = 254;
+        testBuf[i] = 254;
     }
-    ret = pfs_raw_write(mq, channel, 0x400, temp, 0);
+    ret = pfs_raw_write(mq, channel, 0x400, testBuf, 0);
     if (ret == 2) {
-        ret = pfs_raw_write(mq, channel, 0x400, temp, 0);
+        ret = pfs_raw_write(mq, channel, 0x400, testBuf, 0);
     }
     if (ret != 0) {
         return ret;
     }
-    ret = pfs_raw_read(mq, channel, 0x400, temp);
+    ret = pfs_raw_read(mq, channel, 0x400, testBuf);
     if (ret == 2) {
         ret = 4;
     }
     if (ret != 0) {
         return ret;
     }
-    if (temp[31] == 254) {
+    if (testBuf[31] == 254) {
         return 11;
     }
     for (i = 0; i < 32; i++) {
-        temp[i] = 128;
+        testBuf[i] = 128;
     }
-    ret = pfs_raw_write(mq, channel, 0x400, temp, 0);
+    ret = pfs_raw_write(mq, channel, 0x400, testBuf, 0);
     if (ret == 2) {
-        ret = pfs_raw_write(mq, channel, 0x400, temp, 0);
+        ret = pfs_raw_write(mq, channel, 0x400, testBuf, 0);
     }
     if (ret != 0) {
         return ret;
     }
-    ret = pfs_raw_read(mq, channel, 0x400, temp);
+    ret = pfs_raw_read(mq, channel, 0x400, testBuf);
     if (ret == 2) {
         ret = 4;
     }
     if (ret != 0) {
         return ret;
     }
-    if (temp[31] != 128) {
+    if (testBuf[31] != 128) {
         return 11;
     }
     if (!motorDataReady[channel]) {
         for (i = 0; i < 32; i++) {
             motorOnData[i] = 1;
-            D_8004F060[i] = 0;
+            motorOffData[i] = 0;
         }
         makeMotorData(channel, 0x600, motorOnData, &motorOnPifRam[channel]);
-        makeMotorData(channel, 0x600, D_8004F060, &motorOffPifRam[channel]);
+        makeMotorData(channel, 0x600, motorOffData, &motorOffPifRam[channel]);
         motorDataReady[channel] = 1;
     }
     return 0;

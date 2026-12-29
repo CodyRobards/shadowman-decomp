@@ -12379,14 +12379,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4911b1e6431b98572874fa014ddae16f7bccd70fb917b8a134e1501e67e1a741:284eb845a4fad1cda44d9b8cdf76933003dd752b147aefd938aafa5be0d03723"
  },
  {
-  "function": "pfs_init_pak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet measured: the inherited candidate (revision d7c288d1d829ef39a039) is an unverified m2c draft. It calls func_80115120, func_80114D60 and func_801154E0, and uses D_800B8FE0, D_8004EE40, D_8004EF40, D_8004EF60, D_8004F060. The draft's struct field offsets (0x28, 0x3C, 0x65) and the 0x400/0x600 constants are guesses. Next step: compile the candidate once to get the first mismatch, then check the stack layout of sp18/sp37/sp38/sp3C/sp58 against the assembly.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795544396.033214,
-  "score_before": 28596,
-  "score_after": 28596
- },
- {
   "function": "func_80225E2C",
   "text": "Releasing now: the saved m2c draft does not compile (parse error on the f64 artifact at the fs0f/fs0 float pair) and my single trial was a truncated stub, so I cannot get a meaningful diff in this session at low effort. Function is 1144 bytes, 286 insns; frame 0x40 with s0-s3 and f20-f22 saved. Floats at D_8005EA2C+0x30/0x34/0x38 load via lwc1 into fs1, fs0f, fs0: three f32 fields. Next step: rewrite the draft with those three f32 fields and a switch on the byte at D_8002C1B0 + idx*0x10, then compile the whole function before judging.",
   "by": "claude-haiku-low-6",
@@ -110638,15 +110630,6 @@
   "score_after": 630
  },
  {
-  "function": "pfs_init_pak",
-  "text": "Inherited candidate (rev 2695e5ce6659b76106b8) scores 7547; saved best 7357 is from a different source. Trials: probe[40] -> 7567 (worse); extra spare[8] -> 7567 (no effect). Target frame is -0x80 with ra at 0x78 and s5 at 0x74; ours is -0x78, which shifts every saved slot and the probe/packet stack offsets (ours uses 0x38-0x3b for the bytes the target writes through $s1/$s3, so the struct layout of the packet temp is off). Next step: make the packet/temp a struct whose size brings the frame to 0x80, then re-diff stack rows before touching registers.\nprobe[40]; extra u8 spare[8]; both worse or no effect\nscore stays 7547 on the 2695 candidate; frame still -0x78",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796622375.8695943,
-  "score_before": 23530,
-  "score_after": 7547,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
- },
- {
   "function": "func_8028C94C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked on the jump table at jtbl_2153C0: its bytes are not imported, so the case bodies can't be drafted. Also D_80036270 is undeclared in the draft. Next step: import the overlay's jump-table bytes, regenerate the m2c draft, then compile the cases.",
   "by": "claude-haiku-low-38",
@@ -122790,15 +122773,6 @@
   "score_after": 1000
  },
  {
-  "function": "pfs_init_pak",
-  "text": "Best kept: rev e4898a64d9d67a1caa95 score 3270 (89.4%), restored as saved_best. Remaining diffs are mostly register allocation/order plus: target computes (0x600<<5) via addiu 0x600+sll 5 x2 (ours folds to ori 0xc000 / addiu -0x4000); target reloads D_8004EF40 into $s3 for copy1 and D_8004F060 into $s4 for copy2 (ours keeps fill0/fill1 in $s2/$s4 from fill loop); target packet base $s1/$s3=sp+0x38 and copy end sp+0x58 (ours $s1+0x20). Tried and failed: (a) address via local var b=0x600, var shift s=5, (u16)0x600<<5 - all folded identically, score unchanged 3270; (b) direct-global fill loop alone - 5185 (copy loops still used fill0++); (c) full rewrite with for-loops, direct globals in copy loops, single dest pointer - 9788 (frame shrank to -0x78, saved regs changed). Do not replace do-while loops with for-loops. Next step: keep best structure, change only copy-loop sources to reload bases (e.g. reassign fill0=D_8004EF40 / fill1=D_8004F060 immediately before each copy loop, or index copies by a fresh local pointer) and test one block at a time; separately investigate a spelling/profile that emits sll for 0x600<<5.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796874747.634266,
-  "score_before": 3270,
-  "score_after": 3270,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
- },
- {
   "function": "func_802B2A48",
   "text": "Best kept rev 38564c7e00007bb1a1e1 = 17296 (rechecked), 570 target insns vs 576. First mismatch is frame: target -0x1d8, sw $a0,0x1d8($sp) (arg0 homed to incoming-arg slot, reloaded lw $t0,0x1d8($sp) x15), saves s0-s7+fp+ra and sdc1 f20-f27; ours -0x1c8, move $fp,$a0 (arg0 in fp), fp saved at 0x188. So arg0 must NOT live in fp: likely more live pointer/float locals in original so allocator homes arg0 instead; frame needs +0x10 (extra saved double/spill slot, gap at 0x198 in target saved region). Tried: try_local_repairs compare (sum_shape, copy_register_reuse, ternary_argument) - variants 1-2 identical 17296, ternary worse 17971. My transcription compile introduced x/z swap at sp100[3..5] second block (17330) - ignore, saved_best is correct. Also .rdata+0/1/4 link diagnostics present in all variants (constants at 0x2169FC etc as raw addresses vs ROM .rdata?) - check constant addressing. Next step: rebuild locals to match target stack map (draw, spC0/spD0/spE0/spF0 f32[3] at 0xc0-0xf0, sp100 f32[9] 0x100, sp128 0x128, counters 0x138-0x150, sp150 scratch) with named pointer locals for temp_fp/draw.matrix source so arg0 homes; verify frame -0x1d8 before chasing loop body.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -123991,15 +123965,6 @@
   "score_before": 712,
   "score_after": 712,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:ffd2c6ea6e126955a1f3ae880bddb28c5a6db53d5373231334d8e8c6921115cc"
- },
- {
-  "function": "pfs_init_pak",
-  "text": "Structure fully understood (controller-pak init): probe loops at sp+0x18 (0xFE/0x80 fills, probe[31] checks return 11), BytePacket at sp+0x38, 14-word descending zero fill from start+0x38 then word[15]=1, address = (0x600<<5)|(func_801154E0(0x600)&0xFF) emitted as addiu 0x600 + sll 5 (NOT folded ori), data copy pkt->data[i] = *src++ with src rematerialized from D_8004EF40/D_8004F060 after the call, then 40-byte struct copy with alignment-check loop + start[40]=0xFE. Frame 0x80: s0@0x60 s4@0x70 s5@0x74 ra@0x78. Best session attempt 4611 (rev c7809b1c2d0504c8eb6d); inherited saved 3270 still better. Remaining diffs: page remat spelling (target rematerializes addiu 0x600 per use; a same-block page local folded to ori, a top-init page local became a saved reg s6 + spill), fill-loop bases target a3/a1 vs mine s2/s4, copy end bound sp+0x58 vs s1+0x20.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796883198.310276,
-  "score_before": 4395,
-  "score_after": 4395,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
  },
  {
   "function": "func_8024CC4C",
@@ -133794,15 +133759,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f368612550a7dce3aa763751c328aaf886c128fff66d72f35790761d89a69abc"
  },
  {
-  "function": "pfs_init_pak",
-  "text": "Best revision 7aa3393aa718af63c592, score 1230. Progress: 2900 -> 2455 (scoped fill-loop f0/f1 pointers) -> 1455 (copy from &packet gives sp+0x58 end pointers) -> 1230 (s32 fill=1 fixes a1/a2). Direct global fill indexing is much worse (3595, per-element $at addressing). Remaining ~39 rows: fill0 in s2 vs target s3 and dest in s3 vs target s2 (~26 regalloc rows); missing `move $a1,$s2` x2; fill-loop addu operand order; target `addiu $v1,$zero,0x600; sll $v1,5; or; sh 0x3c($sp)` vs ours `ori 0xc000; sh 4($s2)`. Runtime bank variable for 0x600 fails (adds $s6/stack shift or stays folded). try_local_repairs found no gain.\nfill=1 local best(1230); &packet copy(1455); start/fill0 swap worse(1845); decl swap noop; bank var worse(1456,1320); i[f0] noop\nBest C: scoped f0/f1, s32 fill=1, struct copy from &packet; score 1230 (96%)",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797495753.3516865,
-  "score_before": 2900,
-  "score_after": 1230,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
- },
- {
   "function": "func_8029D5E0",
   "text": "Score 345; residual only register/scheduling: addiu $s1 before lui $s4; mtc1 $zero,$f22 after 0x215CE4 load; fp-alloc shift on var_f9 products; reset move $a1,$s0 vs target move $v0,$s0 shifts final bnez by 1. Tried: declaration swaps, do-while(0) removal (worse), statement reorders, prove_chain 300 judged (no gain). Nested do-while(0) wrappers are load-bearing.",
   "by": "opencode-hy4-flash-14",
@@ -138448,14 +138404,6 @@
   "score_after": 365
  },
  {
-  "function": "pfs_init_pak",
-  "text": "libultra osMotorInit shape. -mno-split-addresses does not change the saved best (1175).",
-  "by": "manual-4618782d5a824dcb",
-  "created_at": 1798250243.011281,
-  "score_before": 1175,
-  "score_after": 1175
- },
- {
   "function": "func_80115EA4",
   "text": "libultra osCreateViManager. The published source is right under the project flags plus -mno-split-addresses, except for the prologue word 0x80115EA0 which is filed as its own one-instruction function (boundary: extend_start). Stack argument is &D_8004F320[0x1000]; thread function is D_116010 (mapped address).",
   "by": "manual-c33bee51708b4a64",
@@ -142715,14 +142663,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:208581572536ba269d870a06f29ae557281f172a272b0b6711bfe7bf3e5c17bf"
  },
  {
-  "function": "pfs_init_pak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. Candidate rev 777d773069f662990b52 (score 21006) is a raw m2c draft with many guessed offsets; the loop/copy structure around sp38/sp58 and the D_8004EF40/D_8004F060 arrays is the likely source of the diff. Next step: rewrite the 0x20-iteration flag-init loops and the 0x10-byte struct copies as whole-struct assignments per the Shadowman SN64 struct-copy rule, then compile_and_diff.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795875321.9937744,
-  "score_before": 21006,
-  "score_after": 21006
- },
- {
   "function": "func_8029D5E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The machine draft does not build (sn-n64-281 cc1 exit 33) and has broken control flow and literal-pool loads. The 10-record loop (stride 0x300) with sqrt-like calls to func_8022EC3C and func_80239C38 needs a hand rewrite from the assembly. Next step: get_assembly, write the loop body from scratch, then compile_and_diff.",
   "by": "claude-haiku-low-3",
@@ -144603,14 +144543,6 @@
   "score_after": 28720
  },
  {
-  "function": "pfs_init_pak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (claude-haiku-5-5). Candidate 777d773069f662990b52 (saved 21006) is a raw m2c draft using M2C_FIELD/M2C_UNALIGNED32 macros; M2C_UNALIGNED32 is not defined in the header, so it needs plain-C rewrites before any compile. Structure to fix: 0x1F-down flag-fill loops, 0x20-iteration copies of D_8004EF40/D_8004F060, 0x10-byte struct copies into sp38 buffer, and calls to func_80115120, func_80114D60, func_801154E0. Next step: replace M2C_UNALIGNED32 accesses with direct struct/word copies, then compile_and_diff once to get the first measured mismatch.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795960041.3213313,
-  "score_before": 21006,
-  "score_after": 21006
- },
- {
   "function": "func_8029F6F8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Candidate still carries m2c artifacts: `*(f32 *)(f32 *)0x215E08`-style literal-address derefs, `goto block_10` / `block_12` control flow, and M2C_FIELD / m2c_bits helpers. Next step: replace the literal-address float loads with declared externs, rewrite the D_8007BB20 < 0x32 branch without gotos, then compile once to measure the first mismatch.",
   "by": "claude-haiku-low-9",
@@ -145832,15 +145764,6 @@
   "score_before": 4748,
   "score_after": 4748,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9234dfb23d925734a9eb404f69b759e805d3673eb54c19b626cb5a7d3762c5c4"
- },
- {
-  "function": "pfs_init_pak",
-  "text": "Releasing because this effort level cannot get it closer in this session. The target is 311 insns with a full loop/copy body. The only usable candidate is the inherited m2c draft, which needs a large structural rewrite (undefined M2C_UNALIGNED32, guessed struct offsets, many duplicated return nodes). A stub rewrite scores 26501 and emits only 47 insns. Handoff: start from the m2c draft's control flow (retry chain, sp37 0xFE/0x80 check, D_80027700 check, two 0x20-iteration loops), replace the copy loops with explicit loops, and compile the full body once before any register tuning. Saved best 22055 remains the fallback via get_candidate(base=\"saved_best\").\none plain-C stub with the header setup, 0xFE fill, and retry chain\nscored 26501, 47 of 311 insns emitted; no improvement",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796194091.5234725,
-  "score_before": 23530,
-  "score_after": 23530,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
  },
  {
   "function": "func_8029F6F8",
@@ -151458,14 +151381,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:6bc1950943d3800cd91e6ccc0204b4561c6b247aef601a9662d84369a3aefd5f"
  },
  {
-  "function": "pfs_init_pak",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The draft (rev da072ec91ccd4ed901f9, saved 21006) uses M2C_UNALIGNED32, which is not defined in the header, so it cannot compile as is. It also has many guessed offsets and duplicate-return blocks. Next step: replace M2C_UNALIGNED32(x) with plain struct or memcpy-style copies, then compile once to get a first measured diff. Structure to fix: the 0x1F-down flag-fill loops (sp18/sp37), the 0x20-iteration copies of D_8004EF40/D_8004F060, and the 0x10-byte block copies into sp38/sp58.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796433549.2267454,
-  "score_before": 21006,
-  "score_after": 21006
- },
- {
   "function": "func_80274124",
   "text": "[Released without compiling it once; notes not checked by a compile.] Toolchain blocker, skip: verified score 300, 56/59 insns; sole residual is SN64 asn64 divu zero-divisor guard (bnez $s1/nop/break 7) around func_80113AD0() % arg1. Target has a bare two-operand divu; runtime divisor arg1 cannot be proved nonzero. Tried: explicit patches 20 trials (best 300), local repairs 15 trials (best 300); prior 80 compiles/2 variants/26 agents and compiler/flag trials no improvement; local repair sweep empty.",
   "by": "manual-6e7539c919624e01",
@@ -152090,15 +152005,6 @@
   "score_before": 482,
   "score_after": 482,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0f645d49aef15912f039807a51d1ffd870dd5c3076a232eb058011738991ad91"
- },
- {
-  "function": "pfs_init_pak",
-  "text": "Revision 2695e5ce6659b76106b8 (7547): ordinary and builtin memcpy at constant 40 both reproduced the baseline instructions. Target copy uses a destination alignment branch, 32-byte aligned/unaligned loop and eight-byte unaligned tail. Byte- and word-aligned struct-copy variants hit C89 typedef placement errors. Next step: declare a byte-aligned 40-byte struct at file scope and retest both assignments. Judge automatically released the claim at its try limit.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796529871.198177,
-  "score_before": 7547,
-  "score_after": 7547,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
  },
  {
   "function": "func_80266F18",
@@ -155527,15 +155433,6 @@
   "score_before": 690,
   "score_after": 670,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f33506352d2e162047f82d4cfc21a881314e93da4db63758b2fb27d6fcf1af1f"
- },
- {
-  "function": "pfs_init_pak",
-  "text": "Baseline 54910327c21372217bad verified 640 default SN64. #1 nonvolatile union 800, #2 register volatile 656, #3 scalar / #4 inline / #5 identical branches 800 fold shift, #6 bitfield 1136, #7 empty compiler barrier rejected, #8 u16 before call 800, #9 loop 2438, #10 volatile word delayed mask 660. #11 attempt 30064952234 score 918 BREAKTHROUGH u8 crc = func_801154E0(0x600); u32 addr = crc ? 0x600 : (0x600 | crc); packet.address = (addr << 5) | crc; in both blocks gives desired addiu/sll/andi/or without spill but extra move a1,v0 and loses s5, frame 0x78. Next vary condition operand or use in one block.",
-  "by": "codex-gpt-6.3-astra-high-162",
-  "created_at": 1797943172.4345357,
-  "score_before": 640,
-  "score_after": 640,
-  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
  },
  {
   "function": "func_802DB324",
@@ -162514,5 +162411,108 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:c628c39ac9075baa6119f68fede106d95092fa8768d37d38bc523a1b2ed7beb7"
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not yet measured: the inherited candidate (revision d7c288d1d829ef39a039) is an unverified m2c draft. It calls func_80115120, func_80114D60 and func_801154E0, and uses D_800B8FE0, D_8004EE40, D_8004EF40, D_8004EF60, D_8004F060. The draft's struct field offsets (0x28, 0x3C, 0x65) and the 0x400/0x600 constants are guesses. Next step: compile the candidate once to get the first mismatch, then check the stack layout of sp18/sp37/sp38/sp3C/sp58 against the assembly.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795544396.033214,
+  "score_before": 28596,
+  "score_after": 28596
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "Inherited candidate (rev 2695e5ce6659b76106b8) scores 7547; saved best 7357 is from a different source. Trials: probe[40] -> 7567 (worse); extra spare[8] -> 7567 (no effect). Target frame is -0x80 with ra at 0x78 and s5 at 0x74; ours is -0x78, which shifts every saved slot and the probe/packet stack offsets (ours uses 0x38-0x3b for the bytes the target writes through $s1/$s3, so the struct layout of the packet temp is off). Next step: make the packet/temp a struct whose size brings the frame to 0x80, then re-diff stack rows before touching registers.\nprobe[40]; extra u8 spare[8]; both worse or no effect\nscore stays 7547 on the 2695 candidate; frame still -0x78",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796622375.8695943,
+  "score_before": 23530,
+  "score_after": 7547,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "Best kept: rev e4898a64d9d67a1caa95 score 3270 (89.4%), restored as saved_best. Remaining diffs are mostly register allocation/order plus: target computes (0x600<<5) via addiu 0x600+sll 5 x2 (ours folds to ori 0xc000 / addiu -0x4000); target reloads D_8004EF40 into $s3 for copy1 and D_8004F060 into $s4 for copy2 (ours keeps fill0/fill1 in $s2/$s4 from fill loop); target packet base $s1/$s3=sp+0x38 and copy end sp+0x58 (ours $s1+0x20). Tried and failed: (a) address via local var b=0x600, var shift s=5, (u16)0x600<<5 - all folded identically, score unchanged 3270; (b) direct-global fill loop alone - 5185 (copy loops still used fill0++); (c) full rewrite with for-loops, direct globals in copy loops, single dest pointer - 9788 (frame shrank to -0x78, saved regs changed). Do not replace do-while loops with for-loops. Next step: keep best structure, change only copy-loop sources to reload bases (e.g. reassign fill0=D_8004EF40 / fill1=D_8004F060 immediately before each copy loop, or index copies by a fresh local pointer) and test one block at a time; separately investigate a spelling/profile that emits sll for 0x600<<5.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796874747.634266,
+  "score_before": 3270,
+  "score_after": 3270,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "Structure fully understood (controller-pak init): probe loops at sp+0x18 (0xFE/0x80 fills, probe[31] checks return 11), BytePacket at sp+0x38, 14-word descending zero fill from start+0x38 then word[15]=1, address = (0x600<<5)|(func_801154E0(0x600)&0xFF) emitted as addiu 0x600 + sll 5 (NOT folded ori), data copy pkt->data[i] = *src++ with src rematerialized from D_8004EF40/D_8004F060 after the call, then 40-byte struct copy with alignment-check loop + start[40]=0xFE. Frame 0x80: s0@0x60 s4@0x70 s5@0x74 ra@0x78. Best session attempt 4611 (rev c7809b1c2d0504c8eb6d); inherited saved 3270 still better. Remaining diffs: page remat spelling (target rematerializes addiu 0x600 per use; a same-block page local folded to ori, a top-init page local became a saved reg s6 + spill), fill-loop bases target a3/a1 vs mine s2/s4, copy end bound sp+0x58 vs s1+0x20.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796883198.310276,
+  "score_before": 4395,
+  "score_after": 4395,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "Best revision 7aa3393aa718af63c592, score 1230. Progress: 2900 -> 2455 (scoped fill-loop f0/f1 pointers) -> 1455 (copy from &packet gives sp+0x58 end pointers) -> 1230 (s32 fill=1 fixes a1/a2). Direct global fill indexing is much worse (3595, per-element $at addressing). Remaining ~39 rows: fill0 in s2 vs target s3 and dest in s3 vs target s2 (~26 regalloc rows); missing `move $a1,$s2` x2; fill-loop addu operand order; target `addiu $v1,$zero,0x600; sll $v1,5; or; sh 0x3c($sp)` vs ours `ori 0xc000; sh 4($s2)`. Runtime bank variable for 0x600 fails (adds $s6/stack shift or stays folded). try_local_repairs found no gain.\nfill=1 local best(1230); &packet copy(1455); start/fill0 swap worse(1845); decl swap noop; bank var worse(1456,1320); i[f0] noop\nBest C: scoped f0/f1, s32 fill=1, struct copy from &packet; score 1230 (96%)",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797495753.3516865,
+  "score_before": 2900,
+  "score_after": 1230,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "libultra osMotorInit shape. -mno-split-addresses does not change the saved best (1175).",
+  "by": "manual-4618782d5a824dcb",
+  "created_at": 1798250243.011281,
+  "score_before": 1175,
+  "score_after": 1175
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled in this session. Candidate rev 777d773069f662990b52 (score 21006) is a raw m2c draft with many guessed offsets; the loop/copy structure around sp38/sp58 and the D_8004EF40/D_8004F060 arrays is the likely source of the diff. Next step: rewrite the 0x20-iteration flag-init loops and the 0x10-byte struct copies as whole-struct assignments per the Shadowman SN64 struct-copy rule, then compile_and_diff.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795875321.9937744,
+  "score_before": 21006,
+  "score_after": 21006
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session (claude-haiku-5-5). Candidate 777d773069f662990b52 (saved 21006) is a raw m2c draft using M2C_FIELD/M2C_UNALIGNED32 macros; M2C_UNALIGNED32 is not defined in the header, so it needs plain-C rewrites before any compile. Structure to fix: 0x1F-down flag-fill loops, 0x20-iteration copies of D_8004EF40/D_8004F060, 0x10-byte struct copies into sp38 buffer, and calls to func_80115120, func_80114D60, func_801154E0. Next step: replace M2C_UNALIGNED32 accesses with direct struct/word copies, then compile_and_diff once to get the first measured mismatch.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795960041.3213313,
+  "score_before": 21006,
+  "score_after": 21006
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "Releasing because this effort level cannot get it closer in this session. The target is 311 insns with a full loop/copy body. The only usable candidate is the inherited m2c draft, which needs a large structural rewrite (undefined M2C_UNALIGNED32, guessed struct offsets, many duplicated return nodes). A stub rewrite scores 26501 and emits only 47 insns. Handoff: start from the m2c draft's control flow (retry chain, sp37 0xFE/0x80 check, D_80027700 check, two 0x20-iteration loops), replace the copy loops with explicit loops, and compile the full body once before any register tuning. Saved best 22055 remains the fallback via get_candidate(base=\"saved_best\").\none plain-C stub with the header setup, 0xFE fill, and retry chain\nscored 26501, 47 of 311 insns emitted; no improvement",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796194091.5234725,
+  "score_before": 23530,
+  "score_after": 23530,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The draft (rev da072ec91ccd4ed901f9, saved 21006) uses M2C_UNALIGNED32, which is not defined in the header, so it cannot compile as is. It also has many guessed offsets and duplicate-return blocks. Next step: replace M2C_UNALIGNED32(x) with plain struct or memcpy-style copies, then compile once to get a first measured diff. Structure to fix: the 0x1F-down flag-fill loops (sp18/sp37), the 0x20-iteration copies of D_8004EF40/D_8004F060, and the 0x10-byte block copies into sp38/sp58.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796433549.2267454,
+  "score_before": 21006,
+  "score_after": 21006
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "Revision 2695e5ce6659b76106b8 (7547): ordinary and builtin memcpy at constant 40 both reproduced the baseline instructions. Target copy uses a destination alignment branch, 32-byte aligned/unaligned loop and eight-byte unaligned tail. Byte- and word-aligned struct-copy variants hit C89 typedef placement errors. Next step: declare a byte-aligned 40-byte struct at file scope and retest both assignments. Judge automatically released the claim at its try limit.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796529871.198177,
+  "score_before": 7547,
+  "score_after": 7547,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
+ },
+ {
+  "function": "pfs_init_pak",
+  "text": "Baseline 54910327c21372217bad verified 640 default SN64. #1 nonvolatile union 800, #2 register volatile 656, #3 scalar / #4 inline / #5 identical branches 800 fold shift, #6 bitfield 1136, #7 empty compiler barrier rejected, #8 u16 before call 800, #9 loop 2438, #10 volatile word delayed mask 660. #11 attempt 30064952234 score 918 BREAKTHROUGH u8 crc = func_801154E0(0x600); u32 addr = crc ? 0x600 : (0x600 | crc); packet.address = (addr << 5) | crc; in both blocks gives desired addiu/sll/andi/or without spill but extra move a1,v0 and loses s5, frame 0x78. Next vary condition operand or use in one block.",
+  "by": "codex-gpt-6.3-astra-high-162",
+  "created_at": 1797943172.4345357,
+  "score_before": 640,
+  "score_after": 640,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:580130f92d328a869ff39d3ba3f0d7d0f591418a2e16fbfca735c58233ef5c2f"
  }
 ]
