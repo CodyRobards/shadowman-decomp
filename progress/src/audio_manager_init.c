@@ -1,0 +1,128 @@
+typedef struct ALLink_s
+{
+  struct ALLink_s *next;
+  struct ALLink_s *prev;
+} ALLink;
+typedef struct 
+{
+  ALLink node;
+  s32 startAddr;
+  u32 lastFrame;
+  char *ptr;
+} AMDMABuffer;
+typedef struct 
+{
+  u32 type;
+  u32 flags;
+  u64 *ucode_boot;
+  u32 ucode_boot_size;
+  u64 *ucode;
+  u32 ucode_size;
+  u64 *ucode_data;
+  u32 ucode_data_size;
+  u64 *dram_stack;
+  u32 dram_stack_size;
+  u64 *output_buff;
+  u64 *output_buff_size;
+  u64 *data_ptr;
+  u32 data_size;
+  u64 *yield_data_ptr;
+  u32 yield_data_size;
+} OSTaskT;
+typedef struct 
+{
+  void *acmd[2];
+  s16 *data;
+  s32 unkC;
+  OSTaskT *task;
+  s32 unk14;
+  void *mq;
+} AMInfo;
+typedef struct 
+{
+  s32 maxVVoices;
+  s32 maxPVoices;
+  s32 maxUpdates;
+  s32 maxFXbusses;
+  void *dmaproc;
+  void *heap;
+  s32 outputRate;
+} ALSynConfigT;
+typedef struct 
+{
+  u32 outputRate;
+  u32 framesPerField;
+  u32 maxACMDSize;
+} amConfigT;
+void alLink(ALLink *, ALLink *);
+void *alloc_from_heap(s32, s32, void *, s32, s32);
+void func_8010EFB0(void *, ALSynConfigT *);
+s32 set_audio_dac_rate(u32);
+void create_thread(void *, s32, s32, s32);
+void sendMessage(void *, s32, s32);
+void osCreateMesgQueue(void *, void *, s32);
+extern char D_10AF18[];
+extern char D_10B31C[];
+extern u64 D_80046560[];
+extern u64 D_80046630[];
+extern char D_080046630[];
+extern u64 D_80049970[];
+extern s32 gAudioFrameSampleCount;
+extern s32 gAudioMaxAcmdSize;
+extern AMInfo gAudioManagerInfos[];
+extern char D_8004E0CC[];
+extern volatile u8 D_8004E120[];
+extern AMDMABuffer gAudioDmaBuffers[];
+extern char D_8004E5E0[];
+extern char D_8004E608[];
+extern char D_8004E630[];
+extern char D_8004EAF8[];
+extern char D_8004EB10[];
+extern char D_8004EB28[];
+void audio_manager_init(ALSynConfigT *c, s32 pri, amConfigT *amc)
+{
+  s32 i;
+  f32 fsize;
+  D_8004E120[0] = 0;
+  c->dmaproc = D_10B31C;
+  __repair_rows: {
+    c->outputRate = set_audio_dac_rate(amc->outputRate);
+    {
+      s32 fpf = amc->framesPerField;
+      f64 d = fpf;
+      if (fpf < 0)
+      {
+        d += *((f64 *) 0x100790);
+      }
+      fsize = (((f32) d) * ((f32) c->outputRate)) * (*((f32 *) 0x100798));
+    }
+    gAudioFrameSampleCount = (s32) fsize;
+    if (((f32) gAudioFrameSampleCount) < fsize)
+    {
+      if (1)
+      {
+        gAudioFrameSampleCount++;
+      }
+    }
+    if (gAudioFrameSampleCount & 0xF)
+    {
+      gAudioFrameSampleCount = (gAudioFrameSampleCount & (~0xF)) + 0x10;
+    }
+    func_8010EFB0(D_8004E0CC, c);
+    gAudioDmaBuffers[0].node.prev = 0; gAudioDmaBuffers[0].node.next = 0;
+    for (i = 0; i < 0x3B; i++)
+    {
+      alLink(&gAudioDmaBuffers[i + 1].node, &gAudioDmaBuffers[i].node);
+      gAudioDmaBuffers[i].ptr = alloc_from_heap(0, 0, c->heap, 1, 0x300);
+    }
+
+  }
+if (0) goto __repair_rows;
+  gAudioDmaBuffers[i].ptr = alloc_from_heap(0, 0, c->heap, 1, 0x300); for (i = 0; i < 2; i++) { gAudioManagerInfos[0].acmd[i] = alloc_from_heap(0, 0, c->heap, 1, amc->maxACMDSize * 8); } gAudioMaxAcmdSize = amc->maxACMDSize; for (i = 0; i < 3; i++) { gAudioManagerInfos[i].data = alloc_from_heap(0, 0, c->heap, 1, gAudioFrameSampleCount * 4); gAudioManagerInfos[i].mq = D_8004EB10; gAudioManagerInfos[i].unk14 = 0; gAudioManagerInfos[i].task = alloc_from_heap(0, 0, c->heap, 1, 0x40); gAudioManagerInfos[i].task->type = 2; gAudioManagerInfos[i].task->ucode_boot = D_80046560; gAudioManagerInfos[i].task->ucode_boot_size = ((u32) (D_8004E5E0 - 0x7FB0)) - ((u32) D_80046560); gAudioManagerInfos[i].task->flags = 0; gAudioManagerInfos[i].task->ucode = D_80046630; gAudioManagerInfos[i].task->ucode_size = 0x1000; gAudioManagerInfos[i].task->ucode_data = D_80049970; gAudioManagerInfos[i].task->ucode_data_size = 0x800; gAudioManagerInfos[i].task->yield_data_ptr = 0; gAudioManagerInfos[i].task->yield_data_size = 0; gAudioManagerInfos[i].task->dram_stack = 0; gAudioManagerInfos[i].task->dram_stack_size = 0; gAudioManagerInfos[i].task->output_buff = 0; gAudioManagerInfos[i].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); 
+  osCreateMesgQueue(D_8004EB10, D_8004E608, 0xA);
+  osCreateMesgQueue(D_8004E630, D_8004EB28, 0x3C);
+  create_thread(D_10AF18, 0x200, 0x7A, 0xA);
+  sendMessage(D_8004EAF8, 4, 1);
+}
+
+

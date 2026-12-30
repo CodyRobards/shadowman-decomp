@@ -40,7 +40,7 @@ typedef struct {
     F32x3 spB0;
     u8 padBC[0x04];
 } Frame;
-void func_802B471C(void *arg0)
+void draw_fading_effect_copies(void *arg0)
 {
     Arg *a = (Arg *) arg0;
     Frame f;

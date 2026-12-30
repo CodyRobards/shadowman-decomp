@@ -11,7 +11,7 @@ extern s16 D_80028828;
 extern s16 gHuffBitBuf;
 extern s16 gHuffBitCount;
 extern s16 D_8002882E;
-extern s16 D_80028830;
+extern s16 gMdctTablesReady;
 
 s32 stream_start(s32 *data, u32 clock, s32 *frames) {
     D_800512D8.data = data;
@@ -21,7 +21,7 @@ s32 stream_start(s32 *data, u32 clock, s32 *frames) {
     D_800512D8.rate = *D_800512D8.cursor++;
     D_800512D8.unk4 = *D_800512D8.cursor++;
     D_8002882E = 0;
-    D_80028830 = 0;
+    gMdctTablesReady = 0;
     D_80028828 = 0;
     gHuffBitBuf = 0;
     gHuffBitCount = 0;

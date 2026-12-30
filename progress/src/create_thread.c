@@ -3,7 +3,7 @@ s32 memBlockAllocZeroed();
 s32 func_80116790();
 s32 func_801171A0();
 
-s32 func_801069C0(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+s32 create_thread(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s32 obj;
   s32 base;

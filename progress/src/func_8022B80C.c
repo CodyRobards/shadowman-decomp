@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801069C0(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK create_thread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_22B5F0;
 
 void func_8022B80C(void) {
-    func_801069C0(&D_22B5F0, 0x100, 0x77, 9);
+    create_thread(&D_22B5F0, 0x100, 0x77, 9);
 }
 

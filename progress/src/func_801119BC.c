@@ -29,7 +29,7 @@ typedef struct {
 extern s16 D_800275B0[];
 extern char D_1021E0[];
 extern char D_1021E4[];
-void func_80116750(char *, char *, s32);
+void audio_assert_noop(char *, char *, s32);
 u32 func_801176C0(void *);
 s16 func_80111CA8(f64, f64, s32, u16 *);
 
@@ -47,7 +47,7 @@ Acmd *func_801119BC(ALEnvMixer *e, s16 *inp, s16 *outp, s32 outCount, s32 sample
         return ptr;
     }
     if (source == NULL) {
-        func_80116750(D_1021E0, D_1021E4, 0x16E);
+        audio_assert_noop(D_1021E0, D_1021E4, 0x16E);
     }
     ptr = (*source->handler)(source, inp, outCount, sampleOffset, p);
 

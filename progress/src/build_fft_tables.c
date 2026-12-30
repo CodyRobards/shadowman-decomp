@@ -9,7 +9,7 @@ extern const f32 D_00102870;
 f32 math_cos(f32);
 f32 math_sin(f32);
 
-FftTables *func_8011AA2C(s32 n) {
+FftTables *build_fft_tables(s32 n) {
     FftTables *t;
     s32 i;
     

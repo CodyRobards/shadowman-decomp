@@ -31,7 +31,7 @@ typedef struct
   u8 pad00[0x18];
   s16 *input;
 } Fx_80112AB0;
-Cmd_80112AB0 *func_80112E2C(Fx_80112AB0 *, s16 *, s32, s32, Cmd_80112AB0 *);
+Cmd_80112AB0 *fx_load_buffer(Fx_80112AB0 *, s16 *, s32, s32, Cmd_80112AB0 *);
 f32 func_80113040(Delay_80112AB0 *, s32);
 u32 func_801176C0(void *);
 inline static s32 inline_fn(f32 arg0)
@@ -39,7 +39,7 @@ inline static s32 inline_fn(f32 arg0)
   return (s32) arg0;
 }
 
-Cmd_80112AB0 *func_80112AB0(Fx_80112AB0 *r, Delay_80112AB0 *d, s32 buff, s32 incount, Cmd_80112AB0 *p)
+Cmd_80112AB0 *fx_load_output_buffer(Fx_80112AB0 *r, Delay_80112AB0 *d, s32 buff, s32 incount, Cmd_80112AB0 *p)
 {
   s32 ramalign;
   s32 length;
@@ -64,7 +64,7 @@ Cmd_80112AB0 *func_80112AB0(Fx_80112AB0 *r, Delay_80112AB0 *d, s32 buff, s32 inc
     d->rs->delta = fincount - ((f32) count);
     out_ptr = &r->input[-(d->output - d->rsdelta)];
     ramalign = (((s32) out_ptr) & 0x7) >> 1;
-    ptr = func_80112E2C(r, out_ptr - ramalign, 0x280, count + ramalign, ptr);
+    ptr = fx_load_buffer(r, out_ptr - ramalign, 0x280, count + ramalign, ptr);
     do { {
       Cmd_80112AB0 *a = ptr++;
       a->w0 = 0x08000000 | ((0x280 + (ramalign << 1)) & 0xFFFF);
@@ -81,7 +81,7 @@ Cmd_80112AB0 *func_80112AB0(Fx_80112AB0 *r, Delay_80112AB0 *d, s32 buff, s32 inc
   else
   {
     do { out_ptr = &r->input[-d->output];
-    ptr = func_80112E2C(r, out_ptr, buff, incount, ptr); } while (0);
+    ptr = fx_load_buffer(r, out_ptr, buff, incount, ptr); } while (0);
   }
   return ptr;
 }

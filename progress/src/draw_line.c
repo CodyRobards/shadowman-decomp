@@ -22,16 +22,21 @@ void func_80222C6C(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 
 extern u8 *gLoadedObject;
 extern u8 D_80058E68[];
 extern Cam_8022E848 *gView;
+/**
+ * Draws a camera-facing quad strip for a 3D line: transforms both endpoints into view space, builds a
+ * perpendicular offset of the given half-width in screen space, fills four vertices (with the given
+ * colour, alpha and texture slot), and queues the primitive.
+ */
 s32 draw_line(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg4, s32 arg5, s32 arg6, u8 *arg7) {
-    u8 *vtx;
+    u8 *verts;
     Mtx_8022E848 *m;
     f32 x, y, z;
     f32 x0, y0, z0;
     f32 x1, y1, z1;
-    f32 inv;
+    f32 invLength;
 
-    vtx = alloc_vertices(4);
-    if (vtx == NULL) {
+    verts = alloc_vertices(4);
+    if (verts == NULL) {
         return;
     }
     m = &gView->mtx;
@@ -54,14 +59,14 @@ s32 draw_line(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg
     if (x == 0.0f || y == 0.0f) {
         return;
     }
-    inv = 1.0f / sqrtf(x * x + y * y);
-    x *= inv;
-    y *= inv;
+    invLength = 1.0f / sqrtf(x * x + y * y);
+    x *= invLength;
+    y *= invLength;
     x *= arg2;
     y *= arg2;
-    func_80222C6C(vtx, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
-    func_80222C6C(vtx + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
-    func_80222C6C(vtx + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
-    func_80222C6C(vtx + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
-    queue_primitive(vtx, 0, D_80058E68, 4, 2, gLoadedObject + arg3 * 0x10);
+    func_80222C6C(verts, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    func_80222C6C(verts + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    func_80222C6C(verts + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    func_80222C6C(verts + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    queue_primitive(verts, 0, D_80058E68, 4, 2, gLoadedObject + arg3 * 0x10);
 }

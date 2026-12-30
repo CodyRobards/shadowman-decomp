@@ -29,7 +29,7 @@ extern BootState gEffectState;
 void func_80116920(void);
 void __osGetSR(void);
 void func_801034E0(void);
-void func_801069C0(void *, s32, s32, s32);
+void create_thread(void *, s32, s32, s32);
 
 void func_80103060(void) {
     u32 *p;
@@ -58,5 +58,5 @@ void func_80103060(void) {
     gEffectState.unkD = 1;
     D_8004DF48 = 0;
     func_801034E0();
-    func_801069C0(D_103298, 0x80, 0, 0);
+    create_thread(D_103298, 0x80, 0, 0);
 }

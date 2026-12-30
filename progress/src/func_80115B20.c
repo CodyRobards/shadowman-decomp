@@ -1,5 +1,5 @@
 s32 func_801176C0();
-s32 func_80116750();
+s32 audio_assert_noop();
 s32 func_80115B00();
 extern char D_00102550[];
 extern char D_00102554[];
@@ -7,13 +7,13 @@ extern vs32 D_A4040000;
 
 s32 func_80115B20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 & 7) {
-        func_80116750(D_00102550, D_00102554, 0x3A);
+        audio_assert_noop(D_00102550, D_00102554, 0x3A);
     }
     if (arg2 & 7) {
-        func_80116750(D_00102550, D_00102554, 0x3B);
+        audio_assert_noop(D_00102550, D_00102554, 0x3B);
     }
     if (arg3 & 7) {
-        func_80116750(D_00102550, D_00102554, 0x3C);
+        audio_assert_noop(D_00102550, D_00102554, 0x3C);
     }
     if (func_80115B00() != 0) {
         return -1;

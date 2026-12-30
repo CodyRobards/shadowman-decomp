@@ -281,3 +281,91 @@ typedef struct {
 #define NODE_SEL_FURTHEST 0x61  /* the node furthest from the camera */
 #define NODE_SEL_RANDOM   0x62  /* a random entry of the first three */
 #define NODE_SEL_GROUP    0x63  /* the node group picked last */
+
+/* Source record drawn by draw_fading_effect_copies (same layout the neighbouring
+ * effect drawers use: lifeTotal/lifeRemaining at +0x2C/+0x30 drive alpha and the
+ * life scale, state at +0x51 selects the chained-fading (0) or flashing (else)
+ * drawing mode, position +0x54 is the origin, direction +0x6C builds the
+ * orientation matrix and steps the copies, rotation +0x84 / rotationStep +0x90
+ * are the per-copy rotation and its step). */
+typedef struct {
+    u8 pad00[0x2C];
+    f32 lifeTotal;
+    f32 lifeRemaining;
+    u8 pad34[0x1D];
+    s8 state;
+    u8 pad52[2];
+    EffectVec position;
+    u8 pad60[0x0C];
+    EffectVec direction;
+    u8 pad78[0x0C];
+    EffectVec rotation;
+    EffectVec rotationStep;
+} EffectCopySource;
+
+/* Stack frame handed to draw_object by the chained-effect drawers (offsets are
+ * the ones draw_object reads): rotation +0x18, position +0x24, scale +0x30,
+ * matrix +0x34, model +0x64, alpha +0x70, acquired object +0x80. The two
+ * trailing vectors are the running stepped position/rotation the chain walks. */
+typedef struct {
+    u8 pad00[0x18];
+    EffectVec rotation;
+    EffectVec position;
+    f32 scale;
+    f32 matrix[3][4];
+    s32 model;
+    s32 unused68;
+    s32 unused6C;
+    u8 alpha;
+    u8 pad71[0x0F];
+    s32 object;
+    u8 pad84[0x0C];
+    EffectVec steppedPosition;
+    u8 pad9C[4];
+    EffectVec steppedRotation;
+    u8 padAC[4];
+} EffectDrawFrame;
+
+/* Source record drawn by draw_fading_effect_copies (same layout the neighbouring
+ * effect drawers use: lifeTotal/lifeRemaining at +0x2C/+0x30 drive alpha and the
+ * life scale, state at +0x51 selects the chained-fading (0) or flashing (else)
+ * drawing mode, position +0x54 is the origin, direction +0x6C builds the
+ * orientation matrix and steps the copies, rotation +0x84 / rotationStep +0x90
+ * are the per-copy rotation and its step). */
+typedef struct {
+    u8 pad00[0x2C];
+    f32 lifeTotal;
+    f32 lifeRemaining;
+    u8 pad34[0x1D];
+    s8 state;
+    u8 pad52[2];
+    EffectVec position;
+    u8 pad60[0x0C];
+    EffectVec direction;
+    u8 pad78[0x0C];
+    EffectVec rotation;
+    EffectVec rotationStep;
+} S_draw_fading_effect_copies_source;
+
+/* Stack frame handed to draw_object by the chained-effect drawers (offsets are
+ * the ones draw_object reads): rotation +0x18, position +0x24, scale +0x30,
+ * matrix +0x34, model +0x64, alpha +0x70, acquired object +0x80. The two
+ * trailing vectors are the running stepped position/rotation the chain walks. */
+typedef struct {
+    u8 pad00[0x18];
+    EffectVec rotation;
+    EffectVec position;
+    f32 scale;
+    f32 matrix[3][4];
+    s32 model;
+    s32 unused68;
+    s32 unused6C;
+    u8 alpha;
+    u8 pad71[0x0F];
+    s32 object;
+    u8 pad84[0x0C];
+    EffectVec steppedPosition;
+    u8 pad9C[4];
+    EffectVec steppedRotation;
+    u8 padAC[4];
+} S_draw_fading_effect_copies_frame;

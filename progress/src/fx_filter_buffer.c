@@ -1,6 +1,6 @@
 s32 func_801176C0(void *a);
 
-void *func_80112F9C(void *arg0, s32 arg1, s32 arg2, void *arg3)
+void *fx_filter_buffer(void *arg0, s32 arg1, s32 arg2, void *arg3)
 {
     s32 *dst;
     u16 temp_a1;

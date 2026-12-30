@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80116750(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK audio_assert_noop(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_102150;
 extern M2C_UNK D_102154;
 
@@ -22,7 +22,7 @@ s32 func_80110A50(void *arg0, void **arg1) {
 
     var_s0 = 0x7FFFFFFF;
     if (M2C_FIELD(arg0, void **, 0) == NULL) {
-        func_80116750(&D_102150, &D_102154, 0x133);
+        audio_assert_noop(&D_102150, &D_102154, 0x133);
     }
     *arg1 = NULL;
     var_a0 = M2C_FIELD(arg0, void **, 0);

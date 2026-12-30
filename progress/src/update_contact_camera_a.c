@@ -60,7 +60,13 @@ f32 sqrtf(f32, f32);
 f32 fabsf(f32);
 void clear_slot_actors(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_8024D0B0(Obj *arg0)
+/**
+ * Contact-camera variant: in states 0/7, if the actor is near the camera and is the current contact
+ * entry, compares camera yaw with the actor's facing; when aligned within tolerance it switches the
+ * state to 2, starts camera motion (mode 0x50), snaps camera yaw, and nudges the camera position along
+ * the actor's forward vector, recording the offset.
+ */
+void update_contact_camera_a(Obj *arg0)
 {
   f32 __repair_pin_0 = 0.0f;
   Actor *a = arg0->actor;
@@ -69,7 +75,7 @@ void func_8024D0B0(Obj *arg0)
   V3 v;
   V3 out;
   V3 delta;
-  f32 full;
+  f32 fullTurn;
   f32 diff;
   f32 speed;
   s32 dir;
@@ -92,19 +98,19 @@ void func_8024D0B0(Obj *arg0)
         delta.x = a->pos.x - gCamera.pos.x;
         delta.z = a->pos.z - gCamera.pos.z;
         rot.y = sqrtf(delta.x, delta.z) * RO(0x202FD8);
-        full = RO(0x202FDC);
+        fullTurn = RO(0x202FDC);
         diff = fabsf(gCamera.rotY - rot.y);
-        if (full < diff)
+        if (fullTurn < diff)
         {
-          diff -= full;
+          diff -= fullTurn;
         }
         if ((diff < RO(0x202FE0)) || (RO(0x202FE4) < diff))
         {
           clear_slot_actors(1);
           diff = fabsf(gCamera.rotY - a->rotY);
-          if (full <= diff)
+          if (fullTurn <= diff)
           {
-            f32 f = full;
+            f32 f = fullTurn;
             do
             {
               diff -= f;

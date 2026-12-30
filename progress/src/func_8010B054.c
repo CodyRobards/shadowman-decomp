@@ -9,7 +9,7 @@ void sendMessage(void *, void *, s32);
 void osWritebackDCacheAll(void *, s32);
 s32 func_8010B164();
 extern s32 D_8001FE04;
-extern s32 D_8004E070[];
+extern s32 gAudioManagerInfos[];
 extern u16 D_8004E062;
 extern u8 D_8004AECC[];
 extern u8 D_8004EB10[];
@@ -31,13 +31,13 @@ s32 func_8010B054(s32 *arg0, s32 *arg1)
   func_8010B354();
   temp = func_801176C0(arg0[0]);
   ((u16 *)arg0)[2] = D_8004E062;
-  end = func_80110784(D_8004E070[D_8001FE04], &sp10, temp, (s16)D_8004E062);
+  end = func_80110784(gAudioManagerInfos[D_8001FE04], &sp10, temp, (s16)D_8004E062);
   if (sp10 == 0) {
         return 0;
     }
 blk = (s32 *)arg0[2];
-blk[0xC] = D_8004E070[D_8001FE04];
-((s32 *)arg0[2])[0xD] = ((end - D_8004E070[D_8001FE04]) >> 3) * 8;
+blk[0xC] = gAudioManagerInfos[D_8001FE04];
+((s32 *)arg0[2])[0xD] = ((end - gAudioManagerInfos[D_8001FE04]) >> 3) * 8;
 arg0[6] = 1;
 osWritebackDCacheAll(blk, end);
 sendMessage(D_8004AECC, (char *)arg0 + 8, 1);

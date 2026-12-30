@@ -1,4 +1,4 @@
-void func_8011ACD8(f32 *d, s32 n, s32 scale, f32 *w1, f32 *w2, s32 *perm) {
+void fft_transform(f32 *d, s32 n, s32 scale, f32 *w1, f32 *w2, s32 *perm) {
     s32 i, k, j, step, half, size, mul;
     f32 c, s, tr, ti, tmp;
 

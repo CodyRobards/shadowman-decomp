@@ -29,7 +29,7 @@ extern s32 gCameraMotion;
 extern Obj93 gCamera;
 extern s32 gCameraPos;
 extern s32 D_8007BD90;
-extern s32 D_8007BE30;
+extern s32 gApproachSide;
 extern void *gApproachActor;
 inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])
 {
@@ -38,7 +38,7 @@ inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])
   out->z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
 }
 
-void func_802C93DC(void)
+void update_approach_camera(void)
 {
   Vec3 v;
   Vec3 t;
@@ -69,7 +69,7 @@ void func_802C93DC(void)
   }
   {
     f32 d;
-    if (D_8007BE30 == -1)
+    if (gApproachSide == -1)
     {
       d = *(f32 *)((s8 *)&gApproachDist) + gFrameDelta * *(f32 *)0x2185B8;
       *(f32 *)((s8 *)&gApproachDist) = d;

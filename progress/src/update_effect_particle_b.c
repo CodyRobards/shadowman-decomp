@@ -46,7 +46,7 @@ typedef struct {
     s32 fB0;
     u8 padB4[4];
 } Locals8029AD6C;
-void func_8029AD6C(S8029AD6C *arg0) {
+void update_effect_particle_b(S8029AD6C *arg0) {
     Locals8029AD6C loc;
     f32 temp44;
     f32 c30;

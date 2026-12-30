@@ -2,7 +2,7 @@ s32 alHeapInit(void *, void *, s32);
 void *memBlockAllocZeroed(s32, s32, s32);
 void *func_8010670C(s32, s32);
 void stream_set_offset(void *, s32);
-void func_8010AB90(void *, s32, void *);
+void audio_manager_init(void *, s32, void *);
 void func_8010F160(void *);
 void osCreateMesgQueue(void *, void *, s32);
 
@@ -63,7 +63,7 @@ void func_80107BC0(void) {
     out.rate = 0x5622;
     out.unk4 = 1;
     out.unk8 = 0x600;
-    func_8010AB90(&cfg, 0x7A, &out);
+    audio_manager_init(&cfg, 0x7A, &out);
     D_8004DAD8 = 0;
     s = func_8010670C(D_8004AE30, 0);
     stream_set_offset(s, D_8004AEAC);

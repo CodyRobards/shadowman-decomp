@@ -65,7 +65,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80116750(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK audio_assert_noop(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 s32 func_801158C0();                                /* extern */
 extern M2C_UNK D_001025A0;
 extern M2C_UNK D_001025A4;
@@ -73,7 +73,7 @@ extern M2C_UNK D_A0000000;
 
 s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     if (arg0 & 3) {
-        func_80116750(&D_001025A0, &D_001025A4, 0x34);
+        audio_assert_noop(&D_001025A0, &D_001025A4, 0x34);
     }
     if (func_801158C0() != 0) {
         return -1;

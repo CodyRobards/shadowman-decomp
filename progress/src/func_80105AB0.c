@@ -6,7 +6,7 @@ extern s32 D_8004AF34;
 void osCreateMesgQueue(void *, void *, s32);
 void osViSetEvent(void *, s32, s32);
 void func_80116FE0(s32, void *, s32);
-s32 func_801069C0(void *, s32, s32, s32);
+s32 create_thread(void *, s32, s32, s32);
 
 void func_80105AB0(void) {
     s8 *base;
@@ -27,5 +27,5 @@ void func_80105AB0(void) {
     if (D_800285C4 != 0) {
         while (1) {}
     }
-    D_8004AF34 = func_801069C0(D_1060D0, 0x200, 0x7E, 4);
+    D_8004AF34 = create_thread(D_1060D0, 0x200, 0x7E, 4);
 }

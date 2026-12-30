@@ -27,7 +27,7 @@ extern Anim_BD98 gCameraMotion;
 extern Actor_BD98 gCamera;
 extern f32 gApproachDist;
 extern Vec3_BD98 gCameraOffset;
-extern s32 D_8007BE30;
+extern s32 gApproachSide;
 extern Actor_BD98 *gApproachActor;
 void start_motion(void *, void *, s32, s32, s32, s32);
 void trace_collision(Vec3_BD98 *, Vec3_BD98 *, f32);
@@ -94,10 +94,10 @@ void try_player_approach(void)
                 angle -= 360.0f;
             }
             if (angle > 90.0f && angle < 270.0f) {
-                D_8007BE30 = -1;
+                gApproachSide = -1;
                 player->yaw = actor->yaw + 180.0f;
             } else {
-                D_8007BE30 = 1;
+                gApproachSide = 1;
                 player->yaw = actor->yaw;
             }
             gApproachDist = dist;

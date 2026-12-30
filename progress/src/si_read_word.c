@@ -3,7 +3,7 @@
 extern char D_00102580[];
 extern char D_00102584[];
 
-void func_80116750(char *, char *, s32);
+void audio_assert_noop(char *, char *, s32);
 s32 func_801158C0(void);
 
 /* Reads one 32-bit word from a physical address through the uncached segment, once the
@@ -13,10 +13,10 @@ s32 si_read_word(s32 addr, s32 *out) {
     s32 val;
 
     if (addr & 3) {
-        func_80116750(D_00102580, D_00102584, 0x33);
+        audio_assert_noop(D_00102580, D_00102584, 0x33);
     }
     if (out == NULL) {
-        func_80116750(D_00102580, D_00102584, 0x34);
+        audio_assert_noop(D_00102580, D_00102584, 0x34);
     }
     if (func_801158C0() != 0) {
         return -1;

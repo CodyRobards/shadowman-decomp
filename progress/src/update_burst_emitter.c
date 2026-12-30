@@ -31,7 +31,13 @@ extern s32 D_80036B1C;
 extern Vec3A4D64 *D_80045AA0;
 extern FrameTime D_8007DB88;
 
-void func_802A4D64(Emitter *arg0) {
+/**
+ * Each frame, counts down the emitter particle's delay; when it expires it bursts out puff particles
+ * and debris effect nodes with randomized velocities, resetting the delay (longer for large bursts).
+ * If no burst origin is available it switches to state 2, which triggers a white screen fade and
+ * resets its timers.
+ */
+void update_burst_emitter(Emitter *emitter) {
     Vec3A4D64 vel;
     Vec3A4D64 *origin;
     Puff *puff;
@@ -39,23 +45,23 @@ void func_802A4D64(Emitter *arg0) {
     u32 count;
     u32 i;
 
-    count = arg0->time * 0.005f + 1.0f;
-    if (arg0->delay <= 0.0f) {
+    count = emitter->time * 0.005f + 1.0f;
+    if (emitter->delay <= 0.0f) {
         origin = D_80045AA0;
         if (origin == NULL) {
-            arg0->state = 2;
-            arg0->field_50 = 0.0f;
-            arg0->time = 0.0f;
+            emitter->state = 2;
+            emitter->field_50 = 0.0f;
+            emitter->time = 0.0f;
         } else {
             for (i = 0; i < count; i++) {
                 vel.x = randomOffset(30.0f);
                 vel.y = randomScaled(20.0f);
                 vel.z = randomOffset(30.0f);
-                puff = func_802A3AD0(arg0, randomNext() % 2);
+                puff = func_802A3AD0(emitter, randomNext() % 2);
                 if (puff != NULL) {
                     puff->vel = vel;
                 }
-                debris = spawn_effect_at(arg0, &D_80036B1C, &D_21782C, 0, 1, 0);
+                debris = spawn_effect_at(emitter, &D_80036B1C, &D_21782C, 0, 1, 0);
                 if (debris != NULL) {
                     if (count >= 5) {
                         debris->vel.x = randomOffset(4.0f);
@@ -97,16 +103,16 @@ void func_802A4D64(Emitter *arg0) {
             }
         }
         if (count >= 5) {
-            arg0->delay = 25.0f;
+            emitter->delay = 25.0f;
         } else {
-            arg0->delay = 20.0f;
+            emitter->delay = 20.0f;
         }
     } else {
-        arg0->delay -= D_8007DB88.dt;
+        emitter->delay -= D_8007DB88.dt;
     }
-    arg0->time += D_8007DB88.dt;
-    if (arg0->state == 2) {
+    emitter->time += D_8007DB88.dt;
+    if (emitter->state == 2) {
         start_screen_fade(1, 5, 0xFF, 0xFF, 0xFF);
-        arg0->field_50 = arg0->time = 0.0f;
+        emitter->field_50 = emitter->time = 0.0f;
     }
 }

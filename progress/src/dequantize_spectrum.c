@@ -4,7 +4,7 @@ extern f32 D_80028728[];
 static inline u16 *counts8011ABB4(void) { return D_80028708; }
 static inline f32 *divs8011ABB4(void) { return D_80028728; }
 
-s32 func_8011ABB4(f32 *out, s16 *arg1) {
+s32 dequantize_spectrum(f32 *out, s16 *arg1) {
     s16 i;
     s16 j;
     s16 start;

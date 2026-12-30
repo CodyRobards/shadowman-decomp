@@ -3,7 +3,7 @@
 extern u32 D_80000308;
 extern char D_00102510[];
 extern char D_00102514[];
-s32 func_80116750(void *, void *, s32);
+s32 audio_assert_noop(void *, void *, s32);
 
 /* Reads one 32-bit word from the cartridge (ROM) at romOffset, relative to D_80000308,
  * through the uncached cart window, into *dst. Waits until the PI DMA/IO is idle first.
@@ -16,7 +16,7 @@ s32 func_80115670(s32 romOffsetArg, s32 *dstArg)
   dst = dstArg;
   if (dst == NULL)
   {
-    func_80116750(D_00102510, D_00102514, 0x3D);
+    audio_assert_noop(D_00102510, D_00102514, 0x3D);
   }
   while ((*((vu32 *) 0xA4600010)) & 3)
   {

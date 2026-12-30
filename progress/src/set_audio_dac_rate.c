@@ -1,5 +1,5 @@
 extern s32 D_800285C0;
-s32 func_80113D80(s32 frequency)
+s32 set_audio_dac_rate(s32 frequency)
 {
   u32 dacRate;
   u8 bitRate;

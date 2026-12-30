@@ -1,12 +1,12 @@
 f32 math_cos(f32);
 f32 math_sin(f32);
-extern f32 D_800506D0[];
-extern f32 D_800508D0[];
-extern f32 D_80050AD0[];
-extern f32 D_80050CD0[];
-extern f32 D_80050ED0[];
+extern f32 gMdctCosTable[];
+extern f32 gMdctSinTable[];
+extern f32 gMdctPostTableA[];
+extern f32 gMdctPostTableB[];
+extern f32 gMdctOverlapState[];
 
-void func_8011A8C4(void) {
+void init_imdct_tables(void) {
     f32 *p0;
     f32 *p1;
     f32 *p2;
@@ -25,9 +25,9 @@ void func_8011A8C4(void) {
     base = *(f32 *)0x102864;
     scale = *(f32 *)0x102868;
     i = 0;
-    p0 = D_800506D0;
-    p1 = D_800508D0;
-    p2 = D_80050ED0;
+    p0 = gMdctCosTable;
+    p1 = gMdctSinTable;
+    p2 = gMdctOverlapState;
     for (i = 0; i < 0x80; i++) {
         t = (((f32)i * step2) + base) * scale;
         p0[i] = math_cos(t);
@@ -36,8 +36,8 @@ void func_8011A8C4(void) {
     }
     i = 0;
     step = *(f32 *)0x10286C;
-    p3 = D_80050AD0;
-    p4 = D_80050CD0;
+    p3 = gMdctPostTableA;
+    p4 = gMdctPostTableB;
     for (i = 0; i < 0x80; i++) {
         t = (f32)i * step;
         a = math_cos(t);
