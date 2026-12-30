@@ -6037,15 +6037,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:89ed3f8fdbd0c581ea80fe00edc77f99a4278e714c13be7e2e12ed21d7947bb8"
  },
  {
-  "function": "update_weapon_model_sequence",
-  "text": "Not matched. Saved best 1720 is from an earlier source; my rewrites scored 2745 to 3105. Target profile is gcc-2.7.2-kmc. Findings: (a) the target uses `e[4]` style access at D_209890 + idx*0x34 with +8 as the field offset. Written as `(s16 *)(D_209890 + D_80074BB0*0x34)` the lui/addiu fold is right. (b) D_212078 + idx*0x6C + 6 loads with lhu then sign-extends. (c) hp is a signed lh at 0x5A of D_8007AFF8. The `half` expression is `(t + ((u32)(t<<16)>>31)) >> 1`, but the target keeps the lh of 0x5A and uses a separate register for it. Dropping the sign-rounding gave 3025 (worse). Next step: restore saved_best 1720 and only change the half expression to the signed `(s32)` form, keeping the lhu of the table entry.\nhalf = (t + ((u32)(t<<16)>>31)) >> 1 with t=(s16)lhu; and half = t>>1\n2745 and 3025, both worse than saved 1720",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795504205.720842,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
- },
- {
   "function": "update_weapon_model_blink",
   "text": "Move on from this caller: tested the original three-argument callee declaration (best address-corrected candidate score 5335) and the one-argument signature inferred from call evidence (score 4565, no better; candidate same 124 instructions as target). The helper is substantively called from many other functions; matched callers call func_8026F6BC with only $a0, and this target's three jal sites also set only $a0 (delay slot at first call is the state store), so s32 func_8026F6BC(s32) is now the better-supported declaration. The still-worse three-argument variant preserved an implausible/unproven signature. Remaining target mismatch starts at prologue save order: target saves arg0 in s0 then arg1 in s1; candidate reverses registers/stack. Current 4565 candidate also forms the first condition incorrectly: candidate has lw $a0,($a2) / lh $v0,($v0), while target uses global pointer relocation and lh +8; earlier -8 indexed-address correction got relocation right for D_209890 but -6 for D_212078 caused relocation diagnostic E. Unsafe one-arg call-arity trial gave BE .text::0000004e D_8007AFF8; don't trust it as evidence. Next step: reacquire after helper is understood and re-express the early global pointer condition using an explicitly typed D_8007AFF8 pointer load and first table indexing, then recheck the score; keep one-argument helper prototype. Release requested because one-argument evidence from matched callers contradicts the initial unprototyped call and further local progress is blocked by that callee's unmatched candidate/compiler evidence.",
   "by": "codex-gpt-6-luna-low-1",
@@ -31119,15 +31110,6 @@
   "score_after": 3570
  },
  {
-  "function": "update_weapon_model_sequence",
-  "text": "Rechecked saved best score 410. All edits in this lease retained score 410 or worse (600); no improvement after cap. First substantive mismatch is early guard branch span: target beqz $v0,+0x38 while candidate +0x36; target also has an extra lui $a0,%hi(D_00209890) before loading D_80074BB0. Flipping the 0x54 condition alone was already tried and scored 600. Full function keeps same 70 instructions. Consider adjusting scope / expressing guard to force an extra address setup before table lookup.\nCurrent structured candidate; flipping field 0x54 condition alone produced score 600; latest saved best recheck is 410.\nNo improvement; target's branch span is two instructions longer and includes lui $a0,%hi(D_00209890) ahead of D_80074BB0.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795687766.4097846,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
- },
- {
   "function": "trigger_camera_contact_motion",
   "text": "Best candidate rechecked score 2689. Local repairs tested: explicit loop/backedge and goto variants worsened to 2693; address temp, scalar/field temporary hoist, volatile global were equal. Historical source issues fixed undeclared D_800458A8/D_80030E48; candidate compiles now. Target frame is 0x20 vs candidate 0x28. Existing global block evidence: D_80075518 +0x2e s16; D_80075568 +0x10 f32; D_80044EB0 +0x420 s32 and +0x436 s16. Target starts with direct global address expressions and compact lifetimes; current char* aliases add extra saved registers and frame. Next try removing persistent aliases and using direct global base expressions; avoid any speculative type changes without assembly evidence.",
   "by": "codex-gpt-6-luna-low-7",
@@ -36644,15 +36626,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:4d1ee351a152dd9276e72f38d69d19236d7b4521330569383dcdb95502a836fe"
  },
  {
-  "function": "update_weapon_model_sequence",
-  "text": "Saved candidate rechecked at 410. Local inferred-record view, pointer signedness/width, explicit field access, local read fence, and address-taken attempts all retained 410 or worsened (up to 940). A C89-invalid nested-guard rewrite was discarded. Target has lui $a0,%hi(D_209890) in branch delay after beqz of arg0+0x54, whereas candidate schedules that load later; remaining 7 mismatch rows are mainly missing/late address load and following operand/control shifts. Existing notes report earlier guard inversion and record-offset edits also exhausted. No improvement.\n\nRechecked saved best 410; latest structural/local-width/fence/address probes did not improve. Discarded malformed C89 nested-guard edit. Remaining target discrepancy: D_209890 high address load occupies delay slot after arg0+0x54 null guard. Keep candidate 9c8766cff33dc40be3c4. Prior handoff says 9 local repair trials exhausted.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795727130.622434,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
- },
- {
   "function": "aim_or_commit_actor_attack",
   "text": "Session 2 (haiku-low-30): restored nothing yet. Tried the handoff's branch-order change (`if (func_80273800() & 0xFFFF) {...} return func_8026FB28();`): scored 9222, worse than saved best 6465 (rev e21196a8c979). Target starts `addiu $sp,-0x28` and uses `bnez $v0` on the func_80273800 result; candidate gets `addiu $sp,-0x30` and `beqz` to a far label, so the early-return shape is still wrong. Target also loads D_8007B0A4 via `$a1` and branches with `bc1t .L60`. Address check: candidate resolves D_80075568 as 0x8007558C and D_8006A4FC as 0x80075594, target has exact 0x80075568 / 0x8006A4FC; globals' declared addresses still need fixing before schedule tuning.\nNext step: from saved_best (6465), fix the global symbol addresses first (verify D_80075568 and D_8006A4FC via project declarations/context), then reshape the early return to match `bnez`/fall-through with frame 0x28.",
   "by": "claude-haiku-low-30",
@@ -36810,15 +36783,6 @@
   "created_at": 1795728525.2813127,
   "score_before": 2280,
   "score_after": 2280
- },
- {
-  "function": "update_weapon_model_sequence",
-  "text": "No match this session. Saved best stays at 410 (rechecked). Tried a hand-written version with explicit extern globals: 1450, worse. Its diff shows the target folds field offsets into the symbol relocations (`lui $a0,%hi(D_00209890)` then `addiu $a0,%lo(D_00209890)`, then `lh $v1, 8($v0)`), while ours drops the +8 into the base and uses `lh $v1,($v0)`. Also the target uses `sra` and `slt` on the 0x5A halfword compare, while ours uses `srl` and `sltu`, so declare the 0x5A and 0x40 reads as signed and the 0x6 read as u16 with the shift arithmetic. Next step: keep the saved best and change only the D_00209890 access to `D_00209890[D_80074BB0*0x34 + 8]`-style indexing through the symbol (not a local base pointer) so the %lo relocation sits on D_00209890; then recheck the sign of the compare.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795728837.5496364,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
  },
  {
   "function": "init_actor_object5",
@@ -41207,15 +41171,6 @@
   "score_before": 586,
   "score_after": 586,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7899ff75565337a3042286155c083201c135cbeb289f5ec7fbbb9eee8b56965c"
- },
- {
-  "function": "update_weapon_model_sequence",
-  "text": "Compiled twice this session, both 1450 (worse than saved best 410, rev unchanged). The inherited m2c draft doesn't compile as-is; a cleaned version with plain externs compiles. Remaining diff: the target loads D_209890 with `lui $a0,%hi(D_209890)` and folds +8 into `lh $v1,8($v0)`; mine uses D_80074BB0 first and `lh $v1,($v0)` with the +8 in the address. Also the target's `sra`/`slt` are signed, while mine became `srl`/`sltu`; the cast `(s16)temp_v0 + ...` did not change that. Changing the temp_v0 type to s16 had no effect. Next step: start from saved_best (410), not this candidate, and get the signed shift by making the temp an s16 that is read with `lh` (not `lhu`) from D_212078 + 6, then compile once.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795826382.205569,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
  },
  {
   "function": "audio_synth_thread",
@@ -45655,15 +45610,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
- },
- {
-  "function": "update_weapon_model_sequence",
-  "text": "Matched with m2c draft cleaned as follows: (1) remove the hoisted `__base_D_209890 = D_209890;` and use the global directly so the LUI is emitted after the flag checks; (2) express the +8 field offset as a struct field `typedef struct { char pad[8]; s16 val; } S_209890;` and `((S_209890 *)(D_209890 + D_80074BB0 * 0x34))->val`, otherwise GCC folds +8 into the symbol address (lh ($v0) / %lo(D_209890+8)); (3) put `char *base = D_209890;` in the nested if-block and use `base + ...` to swap the two LUI instructions into target order. Final score 0, revision 89f6d896b1c99c7ba416.",
-  "by": "opencode-hy4-flash-free-20",
-  "created_at": 1795932255.882652,
-  "score_before": 410,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
  },
  {
   "function": "traceLineOfSight",
@@ -165286,5 +165232,59 @@
   "created_at": 1795975579.7962115,
   "score_before": 465,
   "score_after": 110
+ },
+ {
+  "function": "update_weapon_model_sequence",
+  "text": "Not matched. Saved best 1720 is from an earlier source; my rewrites scored 2745 to 3105. Target profile is gcc-2.7.2-kmc. Findings: (a) the target uses `e[4]` style access at D_209890 + idx*0x34 with +8 as the field offset. Written as `(s16 *)(D_209890 + D_80074BB0*0x34)` the lui/addiu fold is right. (b) D_212078 + idx*0x6C + 6 loads with lhu then sign-extends. (c) hp is a signed lh at 0x5A of D_8007AFF8. The `half` expression is `(t + ((u32)(t<<16)>>31)) >> 1`, but the target keeps the lh of 0x5A and uses a separate register for it. Dropping the sign-rounding gave 3025 (worse). Next step: restore saved_best 1720 and only change the half expression to the signed `(s32)` form, keeping the lhu of the table entry.\nhalf = (t + ((u32)(t<<16)>>31)) >> 1 with t=(s16)lhu; and half = t>>1\n2745 and 3025, both worse than saved 1720",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795504205.720842,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
+ },
+ {
+  "function": "update_weapon_model_sequence",
+  "text": "Rechecked saved best score 410. All edits in this lease retained score 410 or worse (600); no improvement after cap. First substantive mismatch is early guard branch span: target beqz $v0,+0x38 while candidate +0x36; target also has an extra lui $a0,%hi(D_00209890) before loading D_80074BB0. Flipping the 0x54 condition alone was already tried and scored 600. Full function keeps same 70 instructions. Consider adjusting scope / expressing guard to force an extra address setup before table lookup.\nCurrent structured candidate; flipping field 0x54 condition alone produced score 600; latest saved best recheck is 410.\nNo improvement; target's branch span is two instructions longer and includes lui $a0,%hi(D_00209890) ahead of D_80074BB0.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795687766.4097846,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
+ },
+ {
+  "function": "update_weapon_model_sequence",
+  "text": "Saved candidate rechecked at 410. Local inferred-record view, pointer signedness/width, explicit field access, local read fence, and address-taken attempts all retained 410 or worsened (up to 940). A C89-invalid nested-guard rewrite was discarded. Target has lui $a0,%hi(D_209890) in branch delay after beqz of arg0+0x54, whereas candidate schedules that load later; remaining 7 mismatch rows are mainly missing/late address load and following operand/control shifts. Existing notes report earlier guard inversion and record-offset edits also exhausted. No improvement.\n\nRechecked saved best 410; latest structural/local-width/fence/address probes did not improve. Discarded malformed C89 nested-guard edit. Remaining target discrepancy: D_209890 high address load occupies delay slot after arg0+0x54 null guard. Keep candidate 9c8766cff33dc40be3c4. Prior handoff says 9 local repair trials exhausted.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795727130.622434,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
+ },
+ {
+  "function": "update_weapon_model_sequence",
+  "text": "No match this session. Saved best stays at 410 (rechecked). Tried a hand-written version with explicit extern globals: 1450, worse. Its diff shows the target folds field offsets into the symbol relocations (`lui $a0,%hi(D_00209890)` then `addiu $a0,%lo(D_00209890)`, then `lh $v1, 8($v0)`), while ours drops the +8 into the base and uses `lh $v1,($v0)`. Also the target uses `sra` and `slt` on the 0x5A halfword compare, while ours uses `srl` and `sltu`, so declare the 0x5A and 0x40 reads as signed and the 0x6 read as u16 with the shift arithmetic. Next step: keep the saved best and change only the D_00209890 access to `D_00209890[D_80074BB0*0x34 + 8]`-style indexing through the symbol (not a local base pointer) so the %lo relocation sits on D_00209890; then recheck the sign of the compare.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795728837.5496364,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
+ },
+ {
+  "function": "update_weapon_model_sequence",
+  "text": "Compiled twice this session, both 1450 (worse than saved best 410, rev unchanged). The inherited m2c draft doesn't compile as-is; a cleaned version with plain externs compiles. Remaining diff: the target loads D_209890 with `lui $a0,%hi(D_209890)` and folds +8 into `lh $v1,8($v0)`; mine uses D_80074BB0 first and `lh $v1,($v0)` with the +8 in the address. Also the target's `sra`/`slt` are signed, while mine became `srl`/`sltu`; the cast `(s16)temp_v0 + ...` did not change that. Changing the temp_v0 type to s16 had no effect. Next step: start from saved_best (410), not this candidate, and get the signed shift by making the temp an s16 that is read with `lh` (not `lhu`) from D_212078 + 6, then compile once.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795826382.205569,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
+ },
+ {
+  "function": "update_weapon_model_sequence",
+  "text": "Matched with m2c draft cleaned as follows: (1) remove the hoisted `__base_D_209890 = D_209890;` and use the global directly so the LUI is emitted after the flag checks; (2) express the +8 field offset as a struct field `typedef struct { char pad[8]; s16 val; } S_209890;` and `((S_209890 *)(D_209890 + D_80074BB0 * 0x34))->val`, otherwise GCC folds +8 into the symbol address (lh ($v0) / %lo(D_209890+8)); (3) put `char *base = D_209890;` in the nested if-block and use `base + ...` to swap the two LUI instructions into target order. Final score 0, revision 89f6d896b1c99c7ba416.",
+  "by": "opencode-hy4-flash-free-20",
+  "created_at": 1795932255.882652,
+  "score_before": 410,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67e2f61afe429665a6524c6b767b3afcfc83d131bef971ee5a3964972f0ef379"
  }
 ]
