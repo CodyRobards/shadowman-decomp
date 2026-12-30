@@ -4,9 +4,9 @@ typedef struct { s32 a; s32 b; s32 c; } Words3;
 typedef struct { char pad0[0x1C]; s32 m1C; } Rec3;
 extern s32 D_8002C0F0;
 extern s32 gLoadedObject;
-extern s16 D_8005E904;
-extern s32 D_8005E9B0[];
-extern s32 D_8005E9BC;
+extern s16 gVisibleRegionBoundsCount;
+extern s32 gViewPosition[];
+extern s32 gModelPlanes;
 extern void *gActiveObject;
 extern s32 gCurrentLevel;
 extern void *gView;
@@ -15,7 +15,7 @@ extern s32 gLevelOrigin[];
 extern void *gActiveModel;
 void func_80225D28(void);
 void func_80226BCC(void);
-void func_80232414(s32, s32);
+void traverse_bsp_collect_faces(s32, s32);
 void func_80237708(void);
 void func_80237750(void);
 void func_80237884(void);
@@ -31,12 +31,12 @@ void func_80232310(void *arg0) {
         if (((TA0 *) temp_a0)->m3E == 2) {
             func_80237884();
             func_80237750();
-            *(Words3 *)D_8005E9B0 = *(Words3 *)((s8 *)gView + 0x30);
-            D_8005E9BC = ((Rec3 *) gActiveModel)->m1C;
+            *(Words3 *)gViewPosition = *(Words3 *)((s8 *)gView + 0x30);
+            gModelPlanes = ((Rec3 *) gActiveModel)->m1C;
             func_80225D28();
-            D_8005E904 = 0;
+            gVisibleRegionBoundsCount = 0;
             *(Words3 *)D_8005E8F8 = *(Words3 *)gLevelOrigin;
-            func_80232414(0, 0xF);
+            traverse_bsp_collect_faces(0, 0xF);
             func_80226BCC();
             func_80237708();
         }

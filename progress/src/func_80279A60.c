@@ -83,7 +83,7 @@ u8 func_8026F8FC(void);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
 void func_8027A428(void);
-void func_8027A7B0(s32, void *);
+void update_actor_aim_timer(s32, void *);
 void func_8027AAB0(f32, f32, f32, f32);
 void spawn_actor_effect_toward_camera(f32, f32, f32);
 extern f32 fabsf(f32);
@@ -239,7 +239,7 @@ void func_80279A60(void) {
         }
         break;
     case 2:
-        func_8027A7B0(0x14, p);
+        update_actor_aim_timer(0x14, p);
         break;
     case 0x14:
         gActor->mA0 = 6;

@@ -1,7 +1,7 @@
 typedef struct { f32 a,b,c,d; f32 *p[6]; } __repair_item;
 extern f32 D_8005E6D0,D_8005E6D4,D_8005E6D8,D_8005E6DC,D_8005E6E0,D_8005E6E4;
 extern __repair_item gFrustumPlanes[];
-s32 func_802327B4(s16 *arg0, s32 arg1) {
+s32 test_bounds_against_frustum(s16 *arg0, s32 arg1) {
   s32 mask=0, i=0;
   f32 zero=0.0f;
   D_8005E6D0=(f32)arg0[0];

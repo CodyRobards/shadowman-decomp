@@ -1,7 +1,7 @@
 s32 func_80232908(void *);
 void func_8025CF70(void *, void *);
 void set_active_model(s32, s32, s32);
-extern s32 D_8002D2B0;
+extern s32 gRegionVisibleBits;
 extern s32 gActiveModelId;
 extern s32 D_8005E6F0;
 extern char *gCurrentLevel;
@@ -32,11 +32,11 @@ void func_8025CE84(void)
   D_8005E6F0 = idx;
   if ((d * d) < a)
   {
-    D_8002D2B0 = 0;
+    gRegionVisibleBits = 0;
   }
   else
   {
-    D_8002D2B0 = *((s32 *) (p + 0x20));
+    gRegionVisibleBits = *((s32 *) (p + 0x20));
   }
 }
 

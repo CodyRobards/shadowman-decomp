@@ -32,7 +32,14 @@ void func_8025C8FC(void);
 void func_80251E40(void);
 void func_80250DC4(void);
 
-void func_8026EA40(void) {
+/**
+ * Sets up the level-start scene for flagged levels: optionally redirects level 0 to level 4/area 0x13,
+ * otherwise fades in, resets actor flags, loads the level's model, copies the gCurrentLevel start
+ * position/yaw into the camera, clears both actor slots and starts the camera motions. Afterwards,
+ * levels 6-8 and 10 get their area-specific camera/model fixups. Called from the scene update once its
+ * timer (D_80075546) reaches 0x12D.
+ */
+void setup_level_scene(void) {
     if (D_800311A0[gLevelId].b == 1) {
         if (func_8026E9E0() != 0) {
             call_effect_channel_handler(1, 0x1388);
@@ -51,14 +58,14 @@ void func_8026EA40(void) {
         gOverlayEffectAngle = 1;
         set_active_model(gObjectList, gLevels[gLevelId].unk4, 1);
         {
-            s32 value;
+            s32 activeModelValue;
             gCamera.unk71 = gSoundGroupIndex.b[3];
-            value = *(s32 *)(void *)&gSoundGroupIndex;
+            activeModelValue = *(s32 *)(void *)&gSoundGroupIndex;
             gCamera.x = gCurrentLevel->x;
             gCamera.y = gCurrentLevel->y;
             gCamera.z = gCurrentLevel->z;
             gCamera.unk1C = gCurrentLevel->w;
-            gActiveModelId = value;
+            gActiveModelId = activeModelValue;
             gCamera.unk18 = 0;
         }
         func_802D2B40(D_80075F20[1]);

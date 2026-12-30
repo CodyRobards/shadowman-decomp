@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_80036920;
+extern M2C_UNK gNodesHeader;
 extern s32 D_80036934;
 extern s32 D_80036940;
 extern s32 gNodes;
@@ -38,7 +38,7 @@ s32 func_802920F0(void) {
     if ((*__base_D_8003694C) != 0) {
         (*__base_D_8003694C) = 0;
     }
-    setMem(&D_80036920, 0, 0x14);
+    setMem(&gNodesHeader, 0, 0x14);
     return 1;
 }
 

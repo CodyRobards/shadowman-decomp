@@ -1,9 +1,9 @@
-extern u8 D_80028670[];
-extern u8 D_80028684[];
+extern u8 fmt_digits_lower[];
+extern u8 fmt_digits_upper[];
 u64 func_8011DB50(u64, u64);
 u64 divide64(u64, u64);
-s64 func_8011CA50(s64, s64);
-s64 func_8011D040(s64, s64);
+s64 signed_divide64(s64, s64);
+s64 signed_remainder64(s64, s64);
 void *memcpy(void *, const void *, unsigned int);
 
 typedef struct {
@@ -21,7 +21,7 @@ void format_number(S_func_80118D24_arg0 *px, u8 code)
     s32 i;
     u64 ulval;
 
-    digs = (code == 'X') ? D_80028684 : D_80028670;
+    digs = (code == 'X') ? fmt_digits_upper : fmt_digits_lower;
     base = (code == 'o') ? 8 : ((code != 'x' && code != 'X') ? 10 : 16);
     i = 0x18;
     ulval = LL(px);
@@ -39,8 +39,8 @@ void format_number(S_func_80118D24_arg0 *px, u8 code)
         s64 denom = base;
         s64 num = LL(px);
 
-        qr.quot = func_8011CA50(num, denom);
-        qr.rem = func_8011D040(num, denom);
+        qr.quot = signed_divide64(num, denom);
+        qr.rem = signed_remainder64(num, denom);
         LL(px) = qr.quot;
         ac[--i] = digs[(u32)qr.rem];
     }

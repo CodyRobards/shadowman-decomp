@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8005E6F8;
-extern s16 D_8005E904;
+extern M2C_UNK gVisibleRegionBounds;
+extern s16 gVisibleRegionBoundsCount;
 
-void func_80232D34(s32 arg0) {
+void append_visible_region_bounds(s32 arg0) {
     s16 temp_a1;
 
-    temp_a1 = D_8005E904;
+    temp_a1 = gVisibleRegionBoundsCount;
     if (temp_a1 < 0x80) {
-        D_8005E904 = (u16) D_8005E904 + 1;
-        (&D_8005E6F8)[temp_a1] = arg0;
+        gVisibleRegionBoundsCount = (u16) gVisibleRegionBoundsCount + 1;
+        (&gVisibleRegionBounds)[temp_a1] = arg0;
     }
 }
 

@@ -1,5 +1,5 @@
 typedef struct { s32 pad0; s32 pad4; s32 f8; u32 fC; s32 f10; } Ctx;
-extern Ctx D_80036920;
+extern Ctx gNodesHeader;
 extern s32 *D_80036934;
 extern u32 *D_80036940;
 extern u32 D_80036948;
@@ -14,9 +14,9 @@ s32 func_80292884(void)
   s32 *list;
   s32 id;
   s32 stride;
-  slot = D_80036948 % D_80036920.fC;
+  slot = D_80036948 % gNodesHeader.fC;
   i = 0;
-  stride = D_80036920.f10;
+  stride = gNodesHeader.f10;
   count = D_80036940[slot];
   D_80036940[slot] = 0;
   D_80036950 -= count;

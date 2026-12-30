@@ -1,7 +1,7 @@
 s32 func_8023193C(f32 *);
 s32 func_80232908();
 s32 set_active_model();
-extern s32 D_8002D2B0;
+extern s32 gRegionVisibleBits;
 extern s32 gActiveModelId;
 extern f32 D_8002D2BC;
 extern s32 gCurrentLevel;
@@ -32,12 +32,12 @@ s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
             return 0;
         }
     }
-    if ((arg2 & 4) && gCurrentLevel != 0 && D_8002D2B0 != 0) {
+    if ((arg2 & 4) && gCurrentLevel != 0 && gRegionVisibleBits != 0) {
         if (set_active_model(gObjectList, gActiveModelId, 0) == 0) {
             return 0;
         }
         n = func_80232908(arg0);
-        if (*(u8 *)(D_8002D2B0 + (n >> 3)) == 0) {
+        if (*(u8 *)(gRegionVisibleBits + (n >> 3)) == 0) {
             if ((1 >> (n & 7)) & 1) {
                 return 0;
             }

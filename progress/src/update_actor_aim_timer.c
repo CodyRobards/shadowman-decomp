@@ -20,20 +20,26 @@ M2C_UNK func_8027ABF0();                            /* extern */
 extern void *gBody;
 extern void *gActor;
 
-void func_8027A7B0(s32 arg0) {
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
-    f32 temp_fv1;
-    f32 var_fv0f;
-    u16 temp_v0;
+/**
+ * Ticks the actor aim timer (+0xC0): counts down to zero and switches state via set_actor_state; when
+ * expired, decrements the turn counter (+0x9E, refilling through func_8027ABF0 on wrap), re-arms the
+ * randomized aim fields (+0xBC/+0xC0/+0xCC/+0xC8), and steps the body yaw through func_8027A520 when
+ * the normalized yaw difference is outside the dead zone.
+ */
+void update_actor_aim_timer(s32 nextStateArg) {
+    f32 twoPiConstant;
+    f32 decrementedTimer;
+    f32 timerValue;
+    f32 bodyReferenceValue;
+    f32 normalizedYawDifference;
+    u16 decrementedCounter;
 
-    temp_fv0f = M2C_FIELD(gActor, f32 *, 0xC0);
-    if (temp_fv0f <= 0.0f) {
+    timerValue = M2C_FIELD(gActor, f32 *, 0xC0);
+    if (timerValue <= 0.0f) {
         if (M2C_FIELD(gActor, s16 *, 0xA6) < 0x33) {
-            temp_v0 = M2C_FIELD(gActor, u16 *, 0x9E) - 1;
-            M2C_FIELD(gActor, u16 *, 0x9E) = temp_v0;
-            if ((temp_v0 << 0x10) <= 0) {
+            decrementedCounter = M2C_FIELD(gActor, u16 *, 0x9E) - 1;
+            M2C_FIELD(gActor, u16 *, 0x9E) = decrementedCounter;
+            if ((decrementedCounter << 0x10) <= 0) {
                 func_8027ABF0();
             }
         }
@@ -43,23 +49,23 @@ void func_8027A7B0(s32 arg0) {
             M2C_FIELD(gActor, f32 *, 0xBC) = *(f32 *)(f32 *)0x214488;
         }
         M2C_FIELD(gActor, f32 *, 0xCC) = *(f32 *)(f32 *)0x21448C;
-        temp_fv1 = M2C_FIELD(gBody, f32 *, 0x28);
-        if (((M2C_FIELD(gActor, f32 *, 0xB4) < temp_fv1) || ((u32) (M2C_FIELD(gActor, u16 *, 0x94) - 1) < 2U)) && ((M2C_FIELD(gActor, f32 *, 0xD4) - *(f32 *)0x214490) < temp_fv1)) {
+        bodyReferenceValue = M2C_FIELD(gBody, f32 *, 0x28);
+        if (((M2C_FIELD(gActor, f32 *, 0xB4) < bodyReferenceValue) || ((u32) (M2C_FIELD(gActor, u16 *, 0x94) - 1) < 2U)) && ((M2C_FIELD(gActor, f32 *, 0xD4) - *(f32 *)0x214490) < bodyReferenceValue)) {
             M2C_FIELD(gActor, f32 *, 0xCC) = *(f32 *)(f32 *)0x214494;
         }
         if (M2C_FIELD(gActor, u16 *, 0x94) != 0) {
             M2C_FIELD(gActor, s16 *, 0xA8) = 0;
             M2C_FIELD(gActor, s16 *, 0xAE) = 0;
-            var_fv0f = get_actor_yaw_difference() + *(f32 *)0x214498;
-            if (var_fv0f < 0.0f) {
-                var_fv0f += *(f32 *)0x21449C;
+            normalizedYawDifference = get_actor_yaw_difference() + *(f32 *)0x214498;
+            if (normalizedYawDifference < 0.0f) {
+                normalizedYawDifference += *(f32 *)0x21449C;
             }
-            temp_fv0 = *(f32 *)0x2144A0;
-            if (temp_fv0 < var_fv0f) {
-                var_fv0f -= temp_fv0;
+            twoPiConstant = *(f32 *)0x2144A0;
+            if (twoPiConstant < normalizedYawDifference) {
+                normalizedYawDifference -= twoPiConstant;
             }
-            if (!(var_fv0f < *(f32 *)0x2144A4)) {
-                if (*(f32 *)0x2144A8 < var_fv0f) {
+            if (!(normalizedYawDifference < *(f32 *)0x2144A4)) {
+                if (*(f32 *)0x2144A8 < normalizedYawDifference) {
                     func_8027A520();
                     M2C_FIELD(gActor, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(gActor, u8 *, 0x5C);
                 }
@@ -80,10 +86,10 @@ void func_8027A7B0(s32 arg0) {
             }
         }
     } else {
-        temp_fv0_2 = temp_fv0f - *(f32 *)0x2144B4;
-        M2C_FIELD(gActor, f32 *, 0xC0) = temp_fv0_2;
-        if (temp_fv0_2 == 0.0f) {
-            set_actor_state(arg0 & 0xFF);
+        decrementedTimer = timerValue - *(f32 *)0x2144B4;
+        M2C_FIELD(gActor, f32 *, 0xC0) = decrementedTimer;
+        if (decrementedTimer == 0.0f) {
+            set_actor_state(nextStateArg & 0xFF);
         }
     }
 }

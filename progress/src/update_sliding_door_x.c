@@ -10,7 +10,7 @@ s32 playSound(s16, s32, s32);
 void transformVector(f32, f32, f32, void *, void *);
 extern u8 gCameraPos[];
 
-void func_8024F920(Arg8024F920 *arg0) {
+void update_sliding_door_x(Arg8024F920 *arg0) {
     Obj8024F920 *obj = arg0->obj;
     St8024F920 *st = obj->st;
     Vec8024F920 v;

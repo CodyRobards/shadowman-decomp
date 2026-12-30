@@ -11,7 +11,7 @@ extern s8 gEmitterSoundActive;
 extern s32 D_80036B08;
 extern s32 D_80036B0C;
 extern Pair80296A28 gEmitterSounds;
-extern Color80296A28 D_8007BAB0;
+extern Color80296A28 gParticleColorRed;
 extern Color80296A28 D_8007BAB4;
 extern s32 gAmbientFx;
 extern Color80296A28 D_8007BAD8;
@@ -62,9 +62,9 @@ void func_80296A28(void) {
     D_8007BAB4.a = 0xFF;
     D_8007BAD8.r = D_8007BAD8.g = D_8007BAD8.b = 0xFF;
     D_8007BAD8.a = 0x80;
-    D_8007BAB0.r = 0x64;
-    D_8007BAB0.g = 0;
-    D_8007BAB0.b = 0;
+    gParticleColorRed.r = 0x64;
+    gParticleColorRed.g = 0;
+    gParticleColorRed.b = 0;
     for (i = 0; i < 4; i++) {
         gEffectColors[i].a = 0xFF;
         gEffectColors[i].b = 0xFF;

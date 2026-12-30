@@ -25,8 +25,8 @@ extern s32 gInputHeld;
 
 void start_motion(void *, void *, s32, s32, s32, s32);
 void trace_line_mode1(SwingVec *, SwingVec *, f32);
-void func_802C5290(void);
-void func_802C651C(void);
+void trigger_camera_relative_motion(void);
+void spawn_camera_event_effects(void);
 f32 get_object_longest_edge_yaw(void *);
 f32 fabsf(f32);
 
@@ -135,7 +135,7 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, gCamera.matrix);swingO
         } else {
             gCamera.angle = get_object_longest_edge_yaw(target_4);
         }
-        func_802C651C();
-        func_802C5290();
+        spawn_camera_event_effects();
+        trigger_camera_relative_motion();
     }
 }

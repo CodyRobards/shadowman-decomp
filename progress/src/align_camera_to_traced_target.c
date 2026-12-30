@@ -19,8 +19,8 @@ extern s32 gInputHeld;
 extern Obj587C gCamera;
 extern u8 gCameraMotion[];
 s32 func_802C4308(void);
-void func_802C5290(void);
-void func_802C651C(void);
+void trigger_camera_relative_motion(void);
+void spawn_camera_event_effects(void);
 void trace_line_mode1(Vec587C *, Vec587C *, f32);
 f32 get_object_longest_edge_yaw(Target587C *);
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -31,29 +31,37 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
     out->z = in->x * m[2][0] + in->y * m[2][1] + in->z * m[2][2];
 }
 
-void func_802C587C(void) {
+/**
+ * Camera alignment handler (called via a table). If the current camera-motion timing check passes and
+ * input bit 8 is not held, it starts camera motion 0x35 and returns. Otherwise it traces a line from
+ * the camera-rotated offset (64,0,0) to (64,0,80) ahead of the camera; if that trace found a flagged
+ * target (gSweepState.target, +0x78 set, flags & 8) whose longest-edge yaw is within 10 degrees of the
+ * camera yaw (wrapping at 360), it snaps gCamera.angle to the target yaw, otherwise it starts camera
+ * motion 0x35.
+ */
+void align_camera_to_traced_target(void) {
     if (func_802C4308() != 0 && !(gInputHeld & 8)) {
         start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
         return;
     }
     {
-        Vec587C v;
+        Vec587C offset;
         Vec587C start;
         Vec587C end;
 
-        func_802C5290();
-        func_802C651C();
-        v.x = 64.0f;
-        v.y = 0.0f;
-        v.z = 0.0f;
-        rotate(&start, &v, gCamera.matrix);
+        trigger_camera_relative_motion();
+        spawn_camera_event_effects();
+        offset.x = 64.0f;
+        offset.y = 0.0f;
+        offset.z = 0.0f;
+        rotate(&start, &offset, gCamera.matrix);
         start.x += gCamera.pos.x;
         start.y += gCamera.pos.y;
         start.z += gCamera.pos.z;
-        v.x = 64.0f;
-        v.y = 0.0f;
-        v.z = 80.0f;
-        rotate(&end, &v, gCamera.matrix);
+        offset.x = 64.0f;
+        offset.y = 0.0f;
+        offset.z = 80.0f;
+        rotate(&end, &offset, gCamera.matrix);
         end.x += gCamera.pos.x;
         end.y += gCamera.pos.y;
         end.z += gCamera.pos.z;

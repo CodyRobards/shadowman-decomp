@@ -13,8 +13,8 @@ typedef struct { u8 pad0; u8 unk1; } Obj_5B44;
 typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x14]; Obj_5B44 *unk90; } Glob_5B44;
 void start_motion(void *, void *, s32, s32, s32, s32);
 s32 func_802C4308(void);
-void func_802C651C(void);
-void func_802C5290(void);
+void spawn_camera_event_effects(void);
+void trigger_camera_relative_motion(void);
 void trace_line_mode1(Vec3_5B44 *, Vec3_5B44 *, f32);
 f32 get_object_longest_edge_yaw(Obj_5B44 *);
 extern s32 gInputHeld;
@@ -35,8 +35,8 @@ void func_802C5B44(void) {
     if (func_802C4308() != 0 && !(gInputHeld & 1)) {
     start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);return;}
     {
-        func_802C651C();
-        func_802C5290();
+        spawn_camera_event_effects();
+        trigger_camera_relative_motion();
         src = &v;
         k = *(f32 *)0x2184C4;
         v.x = 0.0f;

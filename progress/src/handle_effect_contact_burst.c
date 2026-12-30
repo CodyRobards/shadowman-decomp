@@ -1,70 +1,82 @@
-typedef struct { f32 x, y, z; } Vec_A95CC;
+typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
     u8 pad0[0x2C];
-    f32 unk2C;
-    f32 unk30;
+    f32 lifeTotal;
+    f32 lifeRemaining;
     u8 pad34[0x1C];
     u8 flags;
     u8 pad51[3];
-    Vec_A95CC pos;
-} Obj_A95CC;
-typedef struct { u8 pad[0x6C]; s32 unk6C; } Sub_A95CC;
-typedef struct { u8 pad[8]; Sub_A95CC *sub; } Msg_A95CC;
+    Vec3 pos;
+} Effect;
+typedef struct { u8 pad[0x6C]; void *target; } HitTarget;
+typedef struct { u8 pad[8]; HitTarget *hitTarget; } ContactMsg;
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void *spawn_effect(s32, Vec_A95CC *, void *, f32, f32, s32);
-void play_sound_by_index(Obj_A95CC *, s32);
-void run_contact_callback(Obj_A95CC *, Msg_A95CC *);
-void record_contact_hit(s32, Sub_A95CC *, Obj_A95CC *);
+void *spawn_effect(s32, Vec3 *, void *, f32, f32, s32);
+void play_sound_by_index(Effect *, s32);
+void run_contact_callback(Effect *, ContactMsg *);
+void record_contact_hit(void *, HitTarget *, Effect *);
 extern u8 gParticleVelBase[];
 extern u8 gEffectBounced;
 
-void handle_effect_contact_burst(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
-    u32 i;
-    Vec_A95CC v;
+/**
+ * Handles a contact on an effect and spawns a burst of effect 0x40.
+ *
+ * Contact type 2 runs the contact callback, type 1 records the hit on the
+ * target, and type 0 does nothing extra; types 1 and 0 also clear the
+ * effect's total life. Unless the effect bounced (gEffectBounced == 1) its
+ * remaining life is cleared too. A bounced effect puffs a single effect at
+ * its position, otherwise one effect spawns at the centre plus six more
+ * jittered by up to 75 units around it. Finally, if the effect has not yet
+ * played its contact sound (flag bit 2), sound 0x32 plays and the flag is
+ * set.
+ */
+void handle_effect_contact_burst(Effect *effect, s32 contactType, ContactMsg *contact) {
+    u32 burstIndex;
+    Vec3 burstPos;
 
-    if (type == 2) {
-        run_contact_callback(obj, msg);
+    if (contactType == 2) {
+        run_contact_callback(effect, contact);
         if (gEffectBounced != 1) {
-            obj->unk30 = 0.0f;
+            effect->lifeRemaining = 0.0f;
         }
     } else {
-        if (type == 1) {
-            record_contact_hit(msg->sub->unk6C, msg->sub, obj);
+        if (contactType == 1) {
+            record_contact_hit(contact->hitTarget->target, contact->hitTarget, effect);
             if (gEffectBounced != 1) {
-                obj->unk30 = obj->unk2C = 0.0f;
+                effect->lifeRemaining = effect->lifeTotal = 0.0f;
             }
         } else {
-            if (type == 0) {
+            if (contactType == 0) {
                 if (gEffectBounced != 1) {
-                    obj->unk30 = obj->unk2C = 0.0f;
+                    effect->lifeRemaining = effect->lifeTotal = 0.0f;
                 }
             }
         }
     }
     if (gEffectBounced == 1) {
-        f32 t = randomScaled(3.0f);
-        f32 k = 0.25f;
-        t += 2.0f;
-        spawn_effect(0x40, &obj->pos, gParticleVelBase, t, randomScaled(k) + k, 1);
+        f32 duration = randomScaled(3.0f);
+        f32 sizeBase = 0.25f;
+        duration += 2.0f;
+        spawn_effect(0x40, &effect->pos, gParticleVelBase, duration, randomScaled(sizeBase) + sizeBase, 1);
     } else {
-        f32 range = 75.0f;
-        f32 s = 0.15f;
-        f32 size = 2.0f;
-        f32 base;
-        spawn_effect(0x40, &obj->pos, gParticleVelBase, 8.0f, randomScaled(s) + s, 1);
-        base = s;
-        for (i = 0; i < 6; i++) {
-            v = obj->pos;
-            v.x += randomOffset(range);
-            v.y += randomOffset(range);
-            v.z += randomOffset(range);
-            s = randomScaled(4.0f) + size;
-            spawn_effect(0x40, &v, gParticleVelBase, s, randomScaled(0.45f) + base, 1);
+        f32 jitterRange = 75.0f;
+        f32 sizeBase = 0.15f;
+        f32 durationBase = 2.0f;
+        f32 baseSize;
+        spawn_effect(0x40, &effect->pos, gParticleVelBase, 8.0f, randomScaled(sizeBase) + sizeBase, 1);
+        baseSize = sizeBase;
+        for (burstIndex = 0; burstIndex < 6; burstIndex++) {
+            burstPos = effect->pos;
+            burstPos.x += randomOffset(jitterRange);
+            burstPos.y += randomOffset(jitterRange);
+            burstPos.z += randomOffset(jitterRange);
+            sizeBase = randomScaled(4.0f) + durationBase;
+            spawn_effect(0x40, &burstPos, gParticleVelBase, sizeBase, randomScaled(0.45f) + baseSize, 1);
         }
     }
-    if (!(obj->flags & 4)) {
-        play_sound_by_index(obj, 0x32);
-        obj->flags |= 4;
+    if (!(effect->flags & 4)) {
+        play_sound_by_index(effect, 0x32);
+        effect->flags |= 4;
     }
 }

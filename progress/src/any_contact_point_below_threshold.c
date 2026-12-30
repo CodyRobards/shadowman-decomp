@@ -8,7 +8,7 @@ typedef struct { f32 x, y, z; } TestVec;
 extern TestState gContacts;
 extern TestModel *gActiveModel;
 
-s32 func_802C54E4(void)
+s32 any_contact_point_below_threshold(void)
 {
     s32 i;
     if (gContacts.active) {

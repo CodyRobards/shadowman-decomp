@@ -1,6 +1,6 @@
 extern f32 D_8005E8F8[];
-extern void *D_8005E6F8[];
-extern s16 D_8005E904;
+extern void *gVisibleRegionBounds[];
+extern s16 gVisibleRegionBoundsCount;
 
 s32 point_hits_box_list(f32 *arg0, f32 arg1) {
     s32 xmin, xmax, ymin, ymax, zmin, zmax;
@@ -19,11 +19,11 @@ s32 point_hits_box_list(f32 *arg0, f32 arg1) {
     zmin = (s32)(z - arg1);
     zmax = (s32)(z + arg1);
 
-    n = D_8005E904;
+    n = gVisibleRegionBoundsCount;
     i = 0;
     if (n > 0) {
         do {
-            rec = D_8005E6F8[i];
+            rec = gVisibleRegionBounds[i];
             if (rec[0] < (s16)xmax && (s16)xmin < rec[1] && rec[2] < (s16)ymax &&
                 (s16)ymin < rec[3] && rec[4] < (s16)zmax && (s16)zmin < rec[5]) {
                 return 1;
