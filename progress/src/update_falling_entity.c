@@ -12,7 +12,7 @@ typedef struct
   s32 values[4];
 } Delays;
 extern Delays D_2039A8;
-extern s32 D_80052770;
+extern s32 gFrameCounters;
 typedef struct 
 {
   f32 __repair_v[3];
@@ -96,12 +96,12 @@ void update_falling_entity(void *instance)
       if (timer > 0)
     {
       {
-        *((s32 *) (((char *) fall) + 4)) = (s32) (timer - (*((s32 *) (((char *) (&D_80052770)) + 4))));
+        *((s32 *) (((char *) fall) + 4)) = (s32) (timer - (*((s32 *) (((char *) (&gFrameCounters)) + 4))));
       }
     }
     else
     {
-      frames = *((s32 *) (((char *) (&D_80052770)) + 4));
+      frames = *((s32 *) (((char *) (&gFrameCounters)) + 4));
       if (frames != 0)
       {
         f32 speedLimit = *((f32 *) 0x2039B8);

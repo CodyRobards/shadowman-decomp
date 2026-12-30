@@ -119,7 +119,7 @@ extern Link *D_8007AF84;
 extern f32 D_8007AFA8;
 extern Obj *D_8007AFAC;
 extern s16 D_8007AFB6;
-extern s32 *D_8007AFDC;
+extern s32 *gActiveSweepState;
 extern f32 gStepHeight;
 extern State *gActor;
 extern s32 D_8007B09C;
@@ -172,7 +172,7 @@ void func_80276424(Obj *arg0) {
             goto end;
         }
         if (gActor->m44 & 0x100000) {
-            D_8007AFDC = gActor->m114;
+            gActiveSweepState = gActor->m114;
             s2 = gActor->m114;
             s2[0x18] = (s32) a->mtx;
         }

@@ -1,6 +1,6 @@
 void alLink(void *, void *);
 void alUnlink(void *);
-void func_8010FBE0(s32, void *, s32);
+void copy_bytes(s32, void *, s32);
 s32 func_80118570(s32);
 void queue_timed_event(s32 *arg0, s32 arg1, s32 arg2) {
   s32 *node, *link, *next;
@@ -11,7 +11,7 @@ void queue_timed_event(s32 *arg0, s32 arg1, s32 arg2) {
   if(node==0) { func_80118570(oldmask); return; }
   alUnlink(node);
   special=0;
-  func_8010FBE0(arg1,(char*)node+0xC,0x10);
+  copy_bytes(arg1,(char*)node+0xC,0x10);
   if(arg2==0x7FFFFFFF) special=-1;
   link=(s32*)((char*)arg0+8);
   if(link!=0) do {

@@ -13,7 +13,7 @@ typedef struct {
 } FallingObject;
 typedef struct { u8 pad0[8]; FallingObject *object; } FallingObjectNode;
 typedef struct { s32 unused0; s32 ticks; } FrameTicks;
-extern FrameTicks D_80052770;
+extern FrameTicks gFrameCounters;
 s32 randomNext(void);
 f32 math_sin(f32);
 f32 math_cos(f32);
@@ -58,9 +58,9 @@ void update_falling_object(FallingObjectNode *node) {
         break;
     case 2:
         if (fallState->timer > 0) {
-            fallState->timer -= D_80052770.ticks;
+            fallState->timer -= gFrameCounters.ticks;
         } else {
-            for (ticksLeft = D_80052770.ticks; ticksLeft != 0; ticksLeft--) {
+            for (ticksLeft = gFrameCounters.ticks; ticksLeft != 0; ticksLeft--) {
                 fallState->speed += 0.2f;
                 object->pos.y -= fallState->speed;
                 object->rotX += 0.6f;

@@ -49,7 +49,7 @@ extern Pl *gBody;
 extern s32 D_800458F0;
 extern s8 D_8007AFBC;
 extern f32 D_8007B264, D_8007B268, D_8007B26C;
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern s32 gActorSlots[];
 extern s32 D_8004EC88[];
 extern s32 gInputHeld;
@@ -96,7 +96,7 @@ void func_80277400(s32);
 void func_80271370(void);
 void func_80271F04(s32, s32, s32);
 s32 randomNext(void);
-void func_80108AAC(s32, s32, s32);
+void queue_sound(s32, s32, s32);
 void func_80274204(s32);
 void force_play_actor_anim(s32, s32);
 u8 begin_attack_if_in_range(s32, f32);
@@ -159,7 +159,7 @@ void func_80290BE0(void) {
             }
             }
         } else {
-            p->fCC = cc - (f32)D_80052770[1];
+            p->fCC = cc - (f32)gFrameCounters[1];
         }
     }
     x = 0;
@@ -258,7 +258,7 @@ void func_80290BE0(void) {
         func_80271F04(0x11, 0x19, 0xA);
         if (set_state_if_anim_done(0xD) == 1) {
             if (gLevels[gLevelId].f8 == 0) {
-                func_80108AAC((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
+                queue_sound((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
             }
         }
         break;
@@ -290,7 +290,7 @@ L27C:
             && gActor->f80 < 422500.0f
             && (gInputHeld & 0x1800020)) {
             Obj *p = gActor;
-            p->fC8 = p->fC8 + (f32)D_80052770[1];
+            p->fC8 = p->fC8 + (f32)gFrameCounters[1];
             if (60.0f < p->fC8) {
                 f32 g = p->f84;
                 g += 180.0f;
@@ -337,7 +337,7 @@ L27C:
         if (begin_attack_if_in_range(6, sv) == 1) func_80291AC8(-1);
         {
             Obj *p = gActor;
-            p->fC4 = p->fC4 - (f32)D_80052770[1];
+            p->fC4 = p->fC4 - (f32)gFrameCounters[1];
             if (p->fC4 < 0.0f) {
                 p->f20 = -1;
                 set_actor_state(0xB);

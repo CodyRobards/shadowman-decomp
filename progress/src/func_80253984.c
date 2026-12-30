@@ -1,7 +1,7 @@
 s32 playSound(s32, void *, s32);
 s32 stop_sound_voice(s32);
 s32 register_actor_spawn(void *, s32);
-extern s32 D_80052770;
+extern s32 gFrameCounters;
 typedef struct 
 {
   s32 a;
@@ -61,7 +61,7 @@ void func_80253984(void *arg0)
       break;
 
     case 2:
-      temp_fv0_3 = (*((f32 *) (((char *) temp_s0) + 0x28))) - ((f32) ((*((s32 *) (((char *) (&D_80052770)) + 4))) * 2));
+      temp_fv0_3 = (*((f32 *) (((char *) temp_s0) + 0x28))) - ((f32) ((*((s32 *) (((char *) (&gFrameCounters)) + 4))) * 2));
       *((f32 *) (((char *) temp_s0) + 0x28)) = temp_fv0_3;
       temp_fv0f = *((f32 *) (((char *) temp_s1) + 0x10));
       if (temp_fv0_3 < temp_fv0f)

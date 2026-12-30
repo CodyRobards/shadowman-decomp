@@ -22,7 +22,7 @@ typedef struct {
     BodyAuxState *aux;
 } ActorBody;
 
-s32 func_80108AAC(s32, s32, s32);
+s32 queue_sound(s32, s32, s32);
 s32 func_80108B30(void);
 s32 randomNext(void);
 s32 start_motion(void *, s32, s32, s32, s32, s32);
@@ -71,19 +71,19 @@ void update_actor_reaction_timers(void) {
                 start_motion(gBody, gActor->baseMotion, 1, 0, 0, 2);
                 switch (randomNext() % 6) {
                 case 1:
-                    func_80108AAC(0x36, 0x3F, 0x7FFF);
+                    queue_sound(0x36, 0x3F, 0x7FFF);
                     break;
                 case 2:
-                    func_80108AAC(0x37, 0x3F, 0x7FFF);
+                    queue_sound(0x37, 0x3F, 0x7FFF);
                     break;
                 case 3:
-                    func_80108AAC(0x3A, 0x3F, 0x7FFF);
+                    queue_sound(0x3A, 0x3F, 0x7FFF);
                     break;
                 case 4:
-                    func_80108AAC(0x39, 0x3F, 0x7FFF);
+                    queue_sound(0x39, 0x3F, 0x7FFF);
                     break;
                 case 5:
-                    func_80108AAC(0x38, 0x3F, 0x7FFF);
+                    queue_sound(0x38, 0x3F, 0x7FFF);
                     break;
                 case 0:
                     break;
@@ -111,7 +111,7 @@ void update_actor_reaction_timers(void) {
                     soundId = 0x3E;
                     break;
                 }
-                func_80108AAC(soundId, 0x3F, 0x7FFF);
+                queue_sound(soundId, 0x3F, 0x7FFF);
             }
         }
     } else {

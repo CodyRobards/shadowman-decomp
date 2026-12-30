@@ -62,7 +62,7 @@ M2C_UNK func_802C1DA0();                            /* extern */
 M2C_UNK update_aim_targets();                            /* extern */
 M2C_UNK update_aim_target_fallback();                            /* extern */
 M2C_UNK place_player_at_actor();                            /* extern */
-M2C_UNK func_802CC1F0();                            /* extern */
+M2C_UNK update_underwater_effect_channel();                            /* extern */
 M2C_UNK set_active_model(s32, s8, M2C_UNK);            /* extern */
 M2C_UNK func_802D2180(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2BAB1C;
@@ -78,14 +78,14 @@ extern M2C_UNK gMotionAccum;
 extern M2C_UNK gCameraMotionTable;
 extern s32 D_80044E8C;
 extern f32 D_80044E94;
-extern u16 D_80044E98;
+extern u16 gPrevInputHeld;
 extern u16 gQueuedInput;
 extern M2C_UNK gContacts;
 extern M2C_UNK gCameraSweep;
 extern M2C_UNK D_80045438;
 extern f32 gTransitionRadiusSq;
-extern s32 D_800458AC;
-extern M2C_UNK D_80052770;
+extern s32 gCameraButton80Latch;
+extern M2C_UNK gFrameCounters;
 extern M2C_UNK gDirectionalLightColor;
 extern s32 gObjectList;
 extern void *gView;
@@ -388,7 +388,7 @@ void func_802BE3D8(void) {
             temp_s7 = ((struct { s32 a; } *)&gInputPressed)->a;
             check_camera_transition_entries();
             if (gTransitionRadiusSq != *(f32 *)0x218180) {
-                D_80044E98 = 0;
+                gPrevInputHeld = 0;
                 gQueuedInput = 0;
                 gInputHeld = 0;
                 gInputPressed = 0;
@@ -415,7 +415,7 @@ block_19:
             sp20 = gPrevCameraPos;
             gPrevCameraPos = gCamera.position;
             D_8007BDC8 = gCamera.rotation;
-            if (M2C_FIELD(&D_80052770, s32 *, 4) != 0) {
+            if (M2C_FIELD(&gFrameCounters, s32 *, 4) != 0) {
                 temp_v1 = D_8007BDF4;
                 D_8007BDF4 = 0;
                 D_8007BE44 = 0;
@@ -439,13 +439,13 @@ block_19:
 
             }
             set_active_model(gObjectList, gCamera.slot, 0);
-            if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
-                temp_f3 = (f32) M2C_FIELD(&D_80052770, s32 *, 4);
+            if (M2C_FIELD(&gFrameCounters, s32 *, 4) > 0) {
+                temp_f3 = (f32) M2C_FIELD(&gFrameCounters, s32 *, 4);
                 sp30.step.x = (gCamera.position.x - sp20.x) / temp_f3;
                 sp30.step.y = (gCamera.position.y - sp20.y) / temp_f3;
                 sp30.step.z = (gCamera.position.z - sp20.z) / temp_f3;
                 sp40 = sp20;
-                for (var_s0 = 0; var_s0 < M2C_FIELD(&D_80052770, s32 *, 4); var_s0++) {
+                for (var_s0 = 0; var_s0 < M2C_FIELD(&gFrameCounters, s32 *, 4); var_s0++) {
                     sp40.x += sp30.step.x;
                     sp40.y += sp30.step.y;
                     sp40.z += sp30.step.z;
@@ -461,7 +461,7 @@ block_19:
             update_camera_underwater_state(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             if (D_8007DB9B == 0) {
                 update_water_effects();
-                func_802CC1F0();
+                update_underwater_effect_channel();
             }
             func_802BD2B0();
             update_camera_contact_yaw();
@@ -513,7 +513,7 @@ block_19:
                 M2C_FIELD(&gCameraOffset, f32 *, 4) = 0.0f;
                 M2C_FIELD(&gCameraOffset, f32 *, 8) = 0.0f;
             } else {
-                D_800458AC = 0;
+                gCameraButton80Latch = 0;
             }
             while (gCamera.rotation.y > *(f32 *)0x218188) {
                 gCamera.rotation.y -= *(f32 *)0x21818C;
@@ -525,7 +525,7 @@ block_19:
             gInputPressed = temp_s7;
             tick_motion_events((M2C_UNK *)&gCameraMotion, (M2C_UNK *)&gCamera);
             var_v1 = 0;
-            if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
+            if (M2C_FIELD(&gFrameCounters, s32 *, 4) > 0) {
                 temp_f3_2 = *(f32 *)0x218198;
                 temp_f2 = *(f32 *)0x21819C;
                 do {
@@ -557,11 +557,11 @@ block_19:
                         }
                     }
                     var_v1 += 1;
-                } while (var_v1 < M2C_FIELD(&D_80052770, s32 *, 4));
+                } while (var_v1 < M2C_FIELD(&gFrameCounters, s32 *, 4));
             }
             func_802683B0();
             D_8007BDD4 = 0;
-            D_80044E98 = D_8002D422;
+            gPrevInputHeld = D_8002D422;
             gQueuedInput = D_8002D426;
         }
         if (gUpdateFlags & 2) {

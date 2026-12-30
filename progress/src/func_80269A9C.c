@@ -2,12 +2,12 @@ extern u16 gGauge2Red;
 extern u16 gGauge2Green;
 extern u16 gGauge2Blue;
 extern char D_80030F34[];
-extern s32 D_80075AA8[];
+extern s32 gLevelGaugeState[];
 
 void func_8026A714(void *, f32, f32, f32, s32);
 
 void func_80269A9C(void) {
-    s32 *p = (s32 *)&D_80075AA8;
+    s32 *p = (s32 *)&gLevelGaugeState;
     if (((s32 *)((char *)p + 0x7C))[0] != 0) {
         func_8026A714(D_80030F34, 10.0f, 0.0f, (f32)*(s32 *)((char *)p + 0x7C), 0xFF5);
     }

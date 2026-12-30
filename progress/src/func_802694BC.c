@@ -1,7 +1,7 @@
 typedef struct { u8 r, g, b, a; } Col94BC;
 typedef struct { s32 f0; s32 f4; } Tex94BC;
 typedef struct { s32 f0; f32 f4; s32 f8; Tex94BC *fC; u8 pad10[0x5B]; u8 f6B; u8 pad6C[0x1C]; s32 f88; } S94BC;
-extern S94BC D_80075AA8;
+extern S94BC gLevelGaugeState;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern u8 menuFont[], D_20E204[];
@@ -14,11 +14,11 @@ s32 func_802694BC(void) {
     Col94BC col;
     f32 off = *(f32 *)0x20E21C;
 
-    *(u32 *)&col = D_80075AA8.f6B | 0x80808000;
-    queue_sprite_quad(*(f32 *)0x20E220, D_80075AA8.f4 + off, 0.0f, 0.0f, screenScaleX, screenScaleY, 0x18, 0x18,
-        D_80075AA8.fC->f0 + 0x200, D_80075AA8.fC->f0, 0, 1, col.r, col.g, col.b, col.a);
-    sprintf(buf, D_20E204, D_80075AA8.f88);
-    draw_text(menuFont, buf, 0x32, D_80075AA8.f4 + off + *(f32 *)0x20E224, 0, col, *(f32 *)0x20E228, *(f32 *)0x20E228);
+    *(u32 *)&col = gLevelGaugeState.f6B | 0x80808000;
+    queue_sprite_quad(*(f32 *)0x20E220, gLevelGaugeState.f4 + off, 0.0f, 0.0f, screenScaleX, screenScaleY, 0x18, 0x18,
+        gLevelGaugeState.fC->f0 + 0x200, gLevelGaugeState.fC->f0, 0, 1, col.r, col.g, col.b, col.a);
+    sprintf(buf, D_20E204, gLevelGaugeState.f88);
+    draw_text(menuFont, buf, 0x32, gLevelGaugeState.f4 + off + *(f32 *)0x20E224, 0, col, *(f32 *)0x20E228, *(f32 *)0x20E228);
     return 1;
 }
 

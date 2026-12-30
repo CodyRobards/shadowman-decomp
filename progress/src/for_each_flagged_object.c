@@ -1,6 +1,6 @@
 extern s32 gActiveModelId;
 extern void **gDefaultListHead;
-extern s32 *D_80030C54;
+extern s32 *gExtraObjectListIds;
 extern void **gObjectListHeads;
 
 typedef struct Node {
@@ -11,52 +11,60 @@ typedef struct Node {
     s32 flags;
 } Node;
 
-void for_each_flagged_object(void (*arg0)(void *, void *)) {
-    Node *n;
-    Node *next;
+/**
+ * Call callback(node, node->info) for every flagged object node
+ * (flags & 2, with non-NULL info) in three groups of object lists: the
+ * active model's list, the extra lists named for the active model in
+ * gExtraObjectListIds (-1 terminated), and the default list. In the extra
+ * and default lists the object's info must also have bit 0x01 or 0x20 set
+ * in the u16 at info+0x7E. The next pointer is saved before the callback
+ * so callbacks may modify the lists.
+ */
+void for_each_flagged_object(void (*callback)(void *, void *)) {
+    Node *node;
+    Node *nextNode;
     void *info;
-    s32 *s;
+    s32 *extraListIds;
 
-    n = *(Node **)((void **)gObjectListHeads)[gActiveModelId];
-    while (n != NULL) {
-        next = n->next;
-        if (n->flags & 2) {
-            info = n->info;
+    node = *(Node **)((void **)gObjectListHeads)[gActiveModelId];
+    while (node != NULL) {
+        nextNode = node->next;
+        if (node->flags & 2) {
+            info = node->info;
             if (info != NULL) {
-                arg0(n, info);
+                callback(node, info);
             }
         }
-        n = next;
+        node = nextNode;
     }
 
     {
-        s32 i;
-        s = D_80030C54 + (gActiveModelId << 3);
-        for (i = 0; s[i] != -1; i++) {
-            n = *(Node **)((void **)gObjectListHeads)[s[i]];
-            while (n != NULL) {
-                next = n->next;
-                if (n->flags & 2) {
-                    info = n->info;
+        s32 listIndex;
+        extraListIds = gExtraObjectListIds + (gActiveModelId << 3);
+        for (listIndex = 0; extraListIds[listIndex] != -1; listIndex++) {
+            node = *(Node **)((void **)gObjectListHeads)[extraListIds[listIndex]];
+            while (node != NULL) {
+                nextNode = node->next;
+                if (node->flags & 2) {
+                    info = node->info;
                     if ((info != NULL) && (*(u16 *)((u8 *)info + 0x7E) & 0x21)) {
-                        arg0(n, info);
+                        callback(node, info);
                     }
                 }
-                n = next;
+                node = nextNode;
             }
         }
     }
 
-    n = (Node *)*gDefaultListHead;
-    while (n != NULL) {
-        next = n->next;
-        if (n->flags & 2) {
-            info = n->info;
+    node = (Node *)*gDefaultListHead;
+    while (node != NULL) {
+        nextNode = node->next;
+        if (node->flags & 2) {
+            info = node->info;
             if ((info != NULL) && (*(u16 *)((u8 *)info + 0x7E) & 0x21)) {
-                arg0(n, info);
+                callback(node, info);
             }
         }
-        n = next;
+        node = nextNode;
     }
 }
-

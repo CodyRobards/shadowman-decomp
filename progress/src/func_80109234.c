@@ -1,11 +1,11 @@
 extern s32 func_80265490(void);
-extern s32 func_80108EEC(void);
+extern s32 find_lowest_contact_category(void);
 extern u32 gApproachPlaced;
 s32 func_80109234(void) {
     s32 index;
     gApproachPlaced = 0;
     if (func_80265490()) return 0x138;
-    index = (s16)func_80108EEC();
+    index = (s16)find_lowest_contact_category();
     if (index == -1) return -1;
     switch (index) {
     case 15: return 0x11E;

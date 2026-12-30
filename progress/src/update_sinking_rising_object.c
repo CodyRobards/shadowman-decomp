@@ -30,7 +30,7 @@ typedef struct {
 typedef struct { u8 pad0[0x24]; SinkingVec3 pos; } CameraPosition;
 typedef struct { s32 unk0; s32 frameTicks; } FrameTickPair;
 extern CameraPosition gCamera;
-extern FrameTickPair D_80052770;
+extern FrameTickPair gFrameCounters;
 extern s32 playSound(s32, void *, s32);
 extern f32 distance_sq_between_points(SinkingVec3 *, SinkingVec3 *);
 /**
@@ -62,7 +62,7 @@ void update_sinking_rising_object(SinkingEntry *entry)
         playSound(0x12e, &object->pos, 0);
       }
     }
-    verticalStep = D_80052770.frameTicks;
+    verticalStep = gFrameCounters.frameTicks;
     verticalStep *= SINK_STEP_SCALE;
     state->framesLeft--;
     state->elapsed += verticalStep;
@@ -76,7 +76,7 @@ void update_sinking_rising_object(SinkingEntry *entry)
     objectXZ.y = 0;
     if ((CAMERA_FAR_DIST_SQ < distance_sq_between_points(&cameraXZ, &objectXZ)) && (state->elapsed > 0.0f))
     {
-      verticalStep = D_80052770.frameTicks;
+      verticalStep = gFrameCounters.frameTicks;
       verticalStep *= RISE_STEP_SCALE;
       state->elapsed -= verticalStep;
       *(f32 *)&object->pos.y += verticalStep;

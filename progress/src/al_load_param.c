@@ -26,12 +26,12 @@ typedef struct {
     s32 first;
     s32 memin;
 } LoadFilter;
-void func_8010FBE0(u8 *, u8 *, s32);
+void copy_bytes(u8 *, u8 *, s32);
 extern void D_00119480();
 extern void D_001198C4();
 extern void D_00119C48();
 
-void func_80119E54(void *filter, s32 paramID, void *param)
+void al_load_param(void *filter, s32 paramID, void *param)
 {
     LoadFilter *a = (LoadFilter *)filter;
 
@@ -48,7 +48,7 @@ void func_80119E54(void *filter, s32 paramID, void *param)
                 a->loop.start = a->table->info.adpcm.loop->start;
                 a->loop.end = a->table->info.adpcm.loop->end;
                 a->loop.count = a->table->info.adpcm.loop->count;
-                func_8010FBE0((u8 *)a->table->info.adpcm.loop->state, a->lstate, 32);
+                copy_bytes((u8 *)a->table->info.adpcm.loop->state, a->lstate, 32);
             } else {
                 a->loop.start = a->loop.end = a->loop.count = 0;
             }

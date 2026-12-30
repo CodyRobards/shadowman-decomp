@@ -18,7 +18,7 @@ void set_state_value(s32, s32);
 void playSound(s32, void *, s32);
 void set_camera_mode(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_80108AAC(s32, s32, s32);
+void queue_sound(s32, s32, s32);
 void trigger_collect_entry_effect(s32);
 void set_flag(s32);
 
@@ -67,12 +67,12 @@ s32 collect_entry(s32 spiritObject) {
             set_camera_mode(1);
             start_motion(gCameraPos - 0x24, gCameraMotion, 0x8F, 10, 0, 2);
             leveledUp = 1;
-            func_80108AAC(0x6F, 0x3F, 0x7FFF);
+            queue_sound(0x6F, 0x3F, 0x7FFF);
         } else {
             playSound(0xD9, gCameraPos, 0);
             set_camera_mode(0);
             start_motion(gCameraPos - 0x24, gCameraMotion, 0x39, 10, 0, 2);
-            func_80108AAC(0x71, 0x3F, 0x7FFF);
+            queue_sound(0x71, 0x3F, 0x7FFF);
         }
         trigger_collect_entry_effect(leveledUp);
         set_flag(9);

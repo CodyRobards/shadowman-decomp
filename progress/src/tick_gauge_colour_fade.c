@@ -22,7 +22,7 @@ extern s16 gGauge2Blue;
 extern s16 gGauge3Red;
 extern s16 gGauge3Green;
 extern s16 gGauge3Blue;
-extern FrameTicksHolder D_80052770;
+extern FrameTicksHolder gFrameCounters;
 extern f32 gSpritePulseTimer;
 extern f32 gSpritePulseScale;
 
@@ -48,7 +48,7 @@ void tick_gauge_colour_fade(void) {
     s16 newGauge3Blue;
 
     if (gSpritePulseTimer != 0.0f) {
-        remainingPulse = gSpritePulseTimer - (f32)D_80052770.frameTicks;
+        remainingPulse = gSpritePulseTimer - (f32)gFrameCounters.frameTicks;
         gSpritePulseTimer = remainingPulse;
         if (remainingPulse < 0.0f) {
             gSpritePulseTimer = 0.0f;
@@ -58,7 +58,7 @@ void tick_gauge_colour_fade(void) {
         gSpritePulseScale = 0.0f;
     }
     if (gGauge1Green > 0) {
-        newGauge1Green = gGauge1Green - D_80052770.frameTicks * 3;
+        newGauge1Green = gGauge1Green - gFrameCounters.frameTicks * 3;
         gGauge1Green = newGauge1Green;
         if (newGauge1Green < 0) {
             gGauge1Green = 0;
@@ -66,42 +66,42 @@ void tick_gauge_colour_fade(void) {
         gGauge1Blue = gGauge1Green;
     }
     if (gGauge2Red >= 0x3B) {
-        newGauge2Red = gGauge2Red - D_80052770.frameTicks * 3;
+        newGauge2Red = gGauge2Red - gFrameCounters.frameTicks * 3;
         gGauge2Red = newGauge2Red;
         if (newGauge2Red < 0x3A) {
             gGauge2Red = 0x3A;
         }
     }
     if (gGauge2Green > 0) {
-        newGauge2Green = gGauge2Green - D_80052770.frameTicks * 3;
+        newGauge2Green = gGauge2Green - gFrameCounters.frameTicks * 3;
         gGauge2Green = newGauge2Green;
         if (newGauge2Green < 0) {
             gGauge2Green = 0;
         }
     }
     if (gGauge2Blue >= 0x53) {
-        newGauge2Blue = gGauge2Blue - D_80052770.frameTicks * 3;
+        newGauge2Blue = gGauge2Blue - gFrameCounters.frameTicks * 3;
         gGauge2Blue = newGauge2Blue;
         if (newGauge2Blue < 0x52) {
             gGauge2Blue = 0x52;
         }
     }
     if (gGauge3Red >= 0xC9) {
-        newGauge3Red = gGauge3Red - D_80052770.frameTicks * 3;
+        newGauge3Red = gGauge3Red - gFrameCounters.frameTicks * 3;
         gGauge3Red = newGauge3Red;
         if (newGauge3Red < 0xC8) {
             gGauge3Red = 0xC8;
         }
     }
     if (gGauge3Green >= 0x78) {
-        newGauge3Green = gGauge3Green - D_80052770.frameTicks * 3;
+        newGauge3Green = gGauge3Green - gFrameCounters.frameTicks * 3;
         gGauge3Green = newGauge3Green;
         if (newGauge3Green < 0x77) {
             gGauge3Green = 0x77;
         }
     }
     if (gGauge3Blue >= 3) {
-        newGauge3Blue = gGauge3Blue - D_80052770.frameTicks * 3;
+        newGauge3Blue = gGauge3Blue - gFrameCounters.frameTicks * 3;
         gGauge3Blue = newGauge3Blue;
         if (newGauge3Blue < 2) {
             gGauge3Blue = 2;

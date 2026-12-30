@@ -1,5 +1,5 @@
 extern s32 gActiveModelId;
-extern s32 *D_80030C54;
+extern s32 *gExtraObjectListIds;
 extern void **gTeamListHeads;
 
 void for_each_object(void (*arg0)(void *, void *)) {
@@ -19,7 +19,7 @@ void for_each_object(void (*arg0)(void *, void *)) {
     }
     {
         s32 i;
-        s = D_80030C54 + (gActiveModelId << 3);
+        s = gExtraObjectListIds + (gActiveModelId << 3);
         for (i = 0; s[i] != -1; i++) {
             p = *(void **)gTeamListHeads[s[i]];
             while (p != NULL) {

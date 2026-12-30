@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8010FBE0(u8 *arg0, u8 *arg1, s32 arg2) {
+void copy_bytes(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 var_v1;
     u8 *var_a0;
     u8 *var_a1;

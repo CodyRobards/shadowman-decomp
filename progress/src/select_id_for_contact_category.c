@@ -1,4 +1,4 @@
-s32 func_80265490(void); s32 randomNext(void); s32 func_80108EEC(void);
+s32 func_80265490(void); s32 randomNext(void); s32 find_lowest_contact_category(void);
 /**
  * Called through a table, with no direct callers. If the gate check passes it returns one of two ids
  * (0x10B/0x10C) at random; otherwise it asks the contact scan for the current category and maps it to
@@ -8,7 +8,7 @@ s32 func_80265490(void); s32 randomNext(void); s32 func_80108EEC(void);
 s32 select_id_for_contact_category(void) {
     s32 category;
     if (func_80265490() != 0) return (s16)(randomNext() % 2 + 0x10B);
-    category = (s16)func_80108EEC();
+    category = (s16)find_lowest_contact_category();
     if (category == -1) return -1;
     switch (category) {
     case 3: return 0x143;

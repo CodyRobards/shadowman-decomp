@@ -1,4 +1,4 @@
-s32 func_80108AAC();
+s32 queue_sound();
 s32 func_80108B30();
 s32 start_motion();
 s32 get_state_value();
@@ -28,7 +28,7 @@ void func_802C4C2C(void) {
         default:
             goto tail;
         }
-        func_80108AAC(snd, 0x3F, 0x7FFF);
+        queue_sound(snd, 0x3F, 0x7FFF);
 tail:
         start_motion(gCamera, gCameraMotion, 0, 0xA, 0x28, 2);
         call_effect_channel_handler(0, 0x3E8);

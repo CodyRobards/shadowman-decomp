@@ -4027,7 +4027,7 @@ typedef struct {
 void    alLoadNew(ALLoadFilter *f, ALDMANew dma, ALHeap *hp);
 Acmd    *alAdpcmPull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
 Acmd    *alRaw16Pull(void *f, s16 *outp, s32 byteCount, s32 sampleOffset, Acmd *p);
-s32     func_80119E54(void *filter, s32 paramID, void *param);
+s32     al_load_param(void *filter, s32 paramID, void *param);
 
 typedef struct ALResampler_s {
     ALFilter            filter;
@@ -4299,7 +4299,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         pvoice->vvoice = 0;
 
         alLoadNew(&pvoice->decoder, synth->dma, heap);
-        func_80119E54(&pvoice->decoder, AL_FILTER_SET_SOURCE, 0);
+        al_load_param(&pvoice->decoder, AL_FILTER_SET_SOURCE, 0);
 
         func_8011124C(&pvoice->resampler, heap);
         func_80112470(&pvoice->resampler, AL_FILTER_SET_SOURCE, &pvoice->decoder);

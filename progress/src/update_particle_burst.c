@@ -2,7 +2,7 @@ extern ParticleEffectState *gBurstEffect2;
 extern S_D_80075568_Layout gCamera;
 extern u8 gBurstColor[4];
 extern EffectVec gBurstLines2[4];
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern s32 loadedObject;
 void *play_sound_at(uintptr_t, s32, u16);
 void stop_sound(void *);
@@ -47,7 +47,7 @@ void update_particle_burst(void)
       updateEffectParticles(gBurstEffect2, gBurstLines2, 0x46, 0x40);
       if (gBurstEffect2->age < 0xA0)
     {
-      gBurstEffect2->age += D_80052770[1];
+      gBurstEffect2->age += gFrameCounters[1];
     }
     else
     {

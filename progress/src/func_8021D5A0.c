@@ -41,7 +41,7 @@ extern void draw_string_at(void *, char *, s32, s32, s32, s32, s32, s32);
 extern void draw_centered_text(void *, char *, s32, s32, s32, s32, s32);
 extern void poll_controller_pads(void);
 extern void func_802226C4(s32);
-extern void func_80222A14(void);
+extern void clear_screen_buffers(void);
 extern void flush_pending_other_mode_l(s32);
 extern void func_8022D5A0(void);
 extern void func_8022FAE8(void);
@@ -107,7 +107,7 @@ void func_8021D5A0(void)
         gCmd(gDisplayListPosLayer0++, 0xED000000,
              (((s32)(gScreenWidth * (4.0f)) & 0xFFF) << 12) |
              ((s32)(gScreenHeight * (4.0f)) & 0xFFF));
-        func_80222A14();
+        clear_screen_buffers();
 
         aspect = (f32)gScreenWidth / gScreenHeight;
         func_8011393C(D_80053888[gFrameBufferIndex].proj,

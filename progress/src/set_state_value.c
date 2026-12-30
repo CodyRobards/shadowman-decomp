@@ -3,11 +3,11 @@ extern s16 gGauge2Red;
 extern s16 gGauge2Green;
 extern s16 gGauge2Blue;
 extern f32 gSpritePulseTimer;
-extern char D_80075AA8[];
+extern char gLevelGaugeState[];
 extern s32 D_80075AF4;
 
 void set_state_value(s32 arg0, s32 arg1) {
-    char *b = D_80075AA8;
+    char *b = gLevelGaugeState;
     s32 *p = (s32 *)(b + arg0 * 4);
     if (p[27] == arg1) {
         gSpritePulseTimer = *(f32 *)0x20E1E4;

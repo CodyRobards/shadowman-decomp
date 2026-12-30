@@ -1,38 +1,43 @@
-typedef struct { char pad0[0x24]; f32 x, y, z; } T8026E;
-typedef struct { s16 x, y, z; u8 type; s8 arg; u8 tex; u8 pad; } R8026E;
-T8026E *find_object_by_id(s32, u8);
+typedef struct { char pad0[0x24]; f32 x, y, z; } SpawnObjectDef;
+typedef struct { s16 x, y, z; u8 type; s8 arg; u8 tex; u8 pad; } SpawnRecord;
+SpawnObjectDef *find_object_by_id(s32, u8);
 void register_spawn_at(f32 *, s32);
 extern s32 gObjectList;
 extern s32 gLevelId;
 extern s16 gSpawnRecordTable;
-#define RECS ((R8026E *)&gSpawnRecordTable)
+#define RECS ((SpawnRecord *)&gSpawnRecordTable)
 
-void set_level_spawn_arg_at(f32 *pos, s32 value) {
-    s32 v[3];
-    s32 type = gLevelId;
-    s32 count;
-    s32 i;
+/**
+ * Finds the level spawn record at pos for the current level's record type and sets its arg to
+ * spawnArg, returning early; if none matches, registers a new spawn record at pos with that arg.
+ * Called when an object is placed so its spawn point carries the arg. A record matches when the
+ * position stored in its object definition plus the record's x/y/z offsets equals pos.
+ */
+void set_level_spawn_arg_at(f32 *pos, s32 spawnArg) {
+    s32 posBits[3];
+    s32 recordType = gLevelId;
+    s32 recordCount;
+    s32 index;
 
-    v[0] = pos[0];
-    v[1] = pos[1];
-    v[2] = pos[2];
-    count = gSpawnRecordTable;
-    switch (type) {
-    case 1: type = 0x11; break;
-    case 2: type = 0x12; break;
-    case 3: type = 0x13; break;
-    case 16: type = 0; break;
+    posBits[0] = pos[0];
+    posBits[1] = pos[1];
+    posBits[2] = pos[2];
+    recordCount = gSpawnRecordTable;
+    switch (recordType) {
+    case 1: recordType = 0x11; break;
+    case 2: recordType = 0x12; break;
+    case 3: recordType = 0x13; break;
+    case 16: recordType = 0; break;
     }
-    for (i = 1; i < count; i++) {
-        if (RECS[i].type == type) {
-            T8026E *t = find_object_by_id(gObjectList, RECS[i].tex);
+    for (index = 1; index < recordCount; index++) {
+        if (RECS[index].type == recordType) {
+            SpawnObjectDef *objectDef = find_object_by_id(gObjectList, RECS[index].tex);
 
-            if (v[0] == RECS[i].x + (s32)t->x && v[1] == RECS[i].y + (s32)t->y && v[2] == RECS[i].z + (s32)t->z) {
-                RECS[i].arg = value;
+            if (posBits[0] == RECS[index].x + (s32)objectDef->x && posBits[1] == RECS[index].y + (s32)objectDef->y && posBits[2] == RECS[index].z + (s32)objectDef->z) {
+                RECS[index].arg = spawnArg;
                 return;
             }
         }
     }
-    register_spawn_at(pos, value);
+    register_spawn_at(pos, spawnArg);
 }
-

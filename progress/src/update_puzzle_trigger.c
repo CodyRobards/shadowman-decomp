@@ -19,7 +19,7 @@ s32 flag_is_set();
 extern s32 D_8002D4B4;
 extern s32 gActiveModelId;
 extern void **gObjectListHeads;
-extern char D_80052770[];
+extern char gFrameCounters[];
 extern void *gCurrentLevel;
 extern s32 gFrameCount;
 extern void *gEntityPool;

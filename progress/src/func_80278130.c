@@ -93,7 +93,7 @@ void transform_motion_point();
 void spawn_object();
 s32 set_state_if_anim_done();
 s32 randomNext();
-void func_80108AAC();
+void queue_sound();
 void play_actor_anim();
 void func_80274204();
 void func_8010D9EC();
@@ -116,7 +116,7 @@ extern Actor *gActor;
 extern ActorObj *D_8007B0C0;
 extern Row209890 gLevels[];
 extern s32 gLevelId;
-extern u8 D_80052770[];
+extern u8 gFrameCounters[];
 extern u16 D_80052776;
 extern Vec3 D_80031730;
 extern u8 D_80031544[];
@@ -299,7 +299,7 @@ case1_lbl:
                     if (row8 != 0) {
                         goto dispatch_end;
                     }
-                    func_80108AAC((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
+                    queue_sound((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);
                 } else {
                     play_actor_anim(0xB, 10);
                 }

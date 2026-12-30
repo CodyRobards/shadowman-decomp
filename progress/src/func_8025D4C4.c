@@ -1,6 +1,6 @@
 typedef struct N { struct N *next; } N;
 void func_8025BF58(void *);
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern N *D_80074BA4;
 extern N *D_80074BA8;
 
@@ -9,7 +9,7 @@ void func_8025D4C4(void) {
     N *cur;
     N *first;
 
-    if (D_80052770[1] != 0) {
+    if (gFrameCounters[1] != 0) {
         node = D_80074BA4;
         if ((cur = node->next) != 0) {
             for (node = cur; node->next != 0; node = first) {

@@ -1,0 +1,76 @@
+typedef struct { s32 unk_00; u8 unk_04; } S802D9658;
+void sendMessage(void *, void *, s32);
+void receiveMessage(void *, s32 *, s32);
+void reportResult(void *, s32);
+u32 mapSaveReply(s32);
+extern u8 D_80046380[];
+extern u8 D_8004638C;
+extern u8 D_8005901C[];
+extern S802D9658 gSaveRequest;
+extern u8 gSaveMenuState[];
+extern s32 D_8007E038;
+extern s32 D_8007E03C;
+extern s32 D_8007E048;
+extern s32 D_8007E04C;
+extern s32 D_8007E050;
+extern void *jtbl_2D6DD8[];
+
+/**
+ * Send a type-0 save request through the message queue, receive the reply on the save-menu queue and
+ * map its status with mapSaveReply. Result codes 0/3, 2 and 7 report their result codes (D_8007E050,
+ * D_8007E03C, D_8007E038) on the save menu state. Any other code retries once with a type-3 request
+ * (also setting the retry flag D_8004638C); the second reply reports D_8007E048 for code 0,
+ * D_8007E050/D_8007E03C/D_8007E04C/D_8007E038 for codes 2-5 (via the ROM jump table), and nothing for
+ * code 6 or out-of-range codes.
+ */
+void request_save_and_report_result(void *saveMenu) {
+    static void *cases[] = { &&inner_a, &&inner_b, &&inner_c, &&inner_d, &&end };
+    s32 replyStatus;
+    u32 resultCode;
+
+    gSaveRequest.unk_00 = 0;
+    gSaveRequest.unk_04 = 0;
+    sendMessage(D_8005901C, D_80046380, 1);
+    receiveMessage(gSaveMenuState, &replyStatus, 1);
+    resultCode = mapSaveReply(replyStatus);
+    switch (resultCode) {
+    case 0:
+    case 3:
+        reportResult(saveMenu, D_8007E050);
+        break;
+    case 2:
+        reportResult(saveMenu, D_8007E03C);
+        break;
+    case 7:
+        reportResult(saveMenu, D_8007E038);
+        break;
+    default:
+        gSaveRequest.unk_00 = 3;
+        sendMessage(D_8005901C, D_80046380, 1);
+        receiveMessage(gSaveMenuState, &replyStatus, 1);
+        resultCode = mapSaveReply(replyStatus);
+        D_8004638C = 1;
+        if (resultCode == 0) {
+            reportResult(saveMenu, D_8007E048);
+            break;
+        }
+        if (resultCode - 2 >= 6) {
+            goto end;
+        }
+        goto *jtbl_2D6DD8[resultCode - 2];
+    inner_a:
+        reportResult(saveMenu, D_8007E050);
+        break;
+    inner_b:
+        reportResult(saveMenu, D_8007E03C);
+        break;
+    inner_c:
+        reportResult(saveMenu, D_8007E04C);
+        break;
+    inner_d:
+        reportResult(saveMenu, D_8007E038);
+        break;
+    }
+end:
+    ;
+}

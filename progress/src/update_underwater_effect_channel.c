@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80108AAC();
+s32 queue_sound();
 s32 func_80108B30();
 s32 randomNext();
 s32 play_camera_impact();
@@ -27,46 +27,53 @@ extern char gCameraPos[];
 extern s32 gUnderwater;
 extern u8 D_8007DB7F;
 
-void func_802CC1F0(void) {
-    char *__base_D_209890;
-    s32 var_a0;
-    s32 temp_ret;
-    s32 temp_s0;
-    s32 temp_v1;
+/**
+ * Ticks effect channel 2 once per frame, just after update_water_effects sets gUnderwater: submerged
+ * in a kind-0 level it drains the channel by the frame delta and, while the channel value sits in the
+ * mid-range window, plays a random gurgling sound (ids 0x29-0x2B via queue_sound), firing the
+ * underwater camera impact when the channel reports finished; above water it refills the channel
+ * instead. Called from the per-frame camera update and from camera setup.
+ */
+void update_underwater_effect_channel(void) {
+    char *levelBase;
+    s32 soundId;
+    s32 randomValue;
+    s32 channelResult;
+    s32 randomPick;
     s32 temp;
 
     if (!(gCameraMotionMode & 4)) {
         if (gUnderwater != 0) {
-            __base_D_209890 = gLevels;
-            if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
-                temp_s0 = call_effect_channel_handler(2, (s32) -(gFrameDelta * *(f32 *)0x2186F0));
+            levelBase = gLevels;
+            if (M2C_FIELD(((gLevelId * 0x34) + levelBase), s16 *, 8) == 0) {
+                channelResult = call_effect_channel_handler(2, (s32) -(gFrameDelta * *(f32 *)0x2186F0));
                 if ((func_80108B30() == 0) && (get_state_value(2) < 0x1388) && (get_state_value(2) >= 0xFA1)) {
-                    temp_ret = randomNext();
-                    temp_v1 = temp_ret % 3;
-                    if (temp_v1 != 1) {
-                        if (temp_v1 < 2) {
-                            var_a0 = 0x29;
-                            if (temp_v1 != 0) {
+                    randomValue = randomNext();
+                    randomPick = randomValue % 3;
+                    if (randomPick != 1) {
+                        if (randomPick < 2) {
+                            soundId = 0x29;
+                            if (randomPick != 0) {
 
                             } else {
                                 goto block_15;
                             }
                         } else {
-                            var_a0 = 0x2B;
-                            if (temp_v1 != 2) {
+                            soundId = 0x2B;
+                            if (randomPick != 2) {
 
                             } else {
                                 goto block_15;
                             }
                         }
                     } else {
-                        temp_ret = temp_ret / 3;
-                        var_a0 = 0x2A;
+                        randomValue = randomValue / 3;
+                        soundId = 0x2A;
 block_15:
-                        func_80108AAC(var_a0, 0x3F, 0x7FFF);
+                        queue_sound(soundId, 0x3F, 0x7FFF);
                     }
                 }
-                if ((temp_s0 == 0) && (D_8007DB7F == 0) && (gCameraMotionId != 0x66)) {
+                if ((channelResult == 0) && (D_8007DB7F == 0) && (gCameraMotionId != 0x66)) {
                     play_camera_impact(gCameraPos, 0xA, -1);
                 }
             }

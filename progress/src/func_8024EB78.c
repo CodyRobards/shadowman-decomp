@@ -14,7 +14,7 @@ typedef struct A { char pad[8]; O2 *o; } A;
 
 extern s32 D_80072C28;
 extern s32 gOverlayEffectAngle;
-extern s32 D_80052770;
+extern s32 gFrameCounters;
 s32 play_sound_at(void *, s32, s32);
 void stop_sound(s32);
 void register_actor_spawn(O2 *, s32);

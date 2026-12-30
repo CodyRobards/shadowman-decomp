@@ -46,7 +46,7 @@ extern u16 D_80059400, D_80059402, D_80059404, D_8005941C;
 extern View *gView;
 extern Clip *gTransitionPoints;
 extern Model *gActiveModel;
-s32 func_80224820(Model *, u16, u16);
+s32 test_model_against_view_frustum(Model *, u16, u16);
 
 static inline void link_face(Face *face, s32 index)
 {
@@ -103,7 +103,7 @@ void collect_region_faces(Region *region, u8 checkClip)
     y = view->y;
     z = view->z;
     if (checkClip) {
-        clipResult = func_80224820(model, region->vertexStart, region->vertexCount);
+        clipResult = test_model_against_view_frustum(model, region->vertexStart, region->vertexCount);
         if (clipResult == 0) {
             return;
         }

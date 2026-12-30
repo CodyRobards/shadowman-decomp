@@ -7,7 +7,7 @@ void update_camera_underwater_motion(void);
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern f32 D_8003AFF8;
-extern s32 D_800458AC;
+extern s32 gCameraButton80Latch;
 extern s32 gCameraMotion;
 extern s16 D_80075522;
 extern s32 gCamera;
@@ -24,8 +24,8 @@ void func_802C4D0C(void) {
     if (gInputHeld & 2) {
         D_8003AFF8 = *(f32 *)0x218470;
     }
-    if ((*(volatile s32 *)&gInputHeld & 0x80) && (D_800458AC == 0)) {
-        D_800458AC = 1;
+    if ((*(volatile s32 *)&gInputHeld & 0x80) && (gCameraButton80Latch == 0)) {
+        gCameraButton80Latch = 1;
         start_motion(&gCamera, &gCameraMotion, 0x94, 0xA, 0x2D, 2);
     }
     update_camera_yaw_to_aim_target();

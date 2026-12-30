@@ -4,7 +4,7 @@ typedef struct {u8 pad0[0x24];Vec pos;} Camera;
 typedef struct {u8 pad0[0x30];f32 unk30;u8 pad34[0x38];} Weapon;
 extern void commit_actor_attack(); extern void reset_actor_attack_state(void); extern void record_actor_aim_points(Vec,Vec,f32);
 extern Weapon gWeaponInfo[]; extern Camera *gBody; extern Vec gCamera[]; extern Vec gAimOrigin,gAttackAimTarget; extern Actor *gActor; extern f32 gSavedActorTimer;
-s32 func_802750B4(s32 arg0,f32 arg1) {
+s32 update_actor_aim_target(s32 arg0,f32 arg1) {
 if(gActor->unk3C==4) {
  if(arg1>0.0f) {
  gActor->unk4F=0;

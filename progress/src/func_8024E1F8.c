@@ -6,7 +6,7 @@ s32 retire_actor(void *);
 s32 func_80266D74(s32, void *);
 s32 register_actor_spawn(void *, s32);
 extern s32 D_24AB48;
-extern s32 D_80052770;
+extern s32 gFrameCounters;
 extern f32 D_8005E9E0;
 extern s32 D_8007338C;
 extern f32 gFrameDelta;

@@ -1,10 +1,10 @@
 typedef struct { char pad[0x78]; int a; int pad2; int b; } S;
-extern S D_80075AA8;
+extern S gLevelGaugeState;
 extern short gGauge3Red, gGauge3Green, gGauge3Blue;
 extern float gSpritePulseTimer, D_80030F1C;
 extern int D_80075AFC;
 int func_80269F4C(int a0) {
-    S *s = &D_80075AA8;
+    S *s = &gLevelGaugeState;
     s->b += a0;
     if (a0 > 0) {
         gGauge3Red = 0xFF;

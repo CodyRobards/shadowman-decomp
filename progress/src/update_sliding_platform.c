@@ -3,7 +3,7 @@ s32 play_sound_at(void *, s32, s32);
 s32 stop_sound(s32);
 extern s32 D_8002DC40;
 extern void *gDefaultListHead;
-extern s32 D_80052770;
+extern s32 gFrameCounters;
 typedef struct 
 {
   f32 x;
@@ -195,7 +195,7 @@ f32 __repair_phase_temp_ft0;
       break;
 
     case 1:
-      temp_fv0 = (f32)*((s32 *)(inline_fn(&D_80052770)+4));
+      temp_fv0 = (f32)*((s32 *)(inline_fn(&gFrameCounters)+4));
       temp_fv0 *= *((f32 *)0x202E54);
       __repair_phase_temp_fv0 = (*((f32 *) (inline_fn(state) + 0x18))) + temp_fv0;
       temp_fv0f_2 = *((f32 *) 0x202E58);

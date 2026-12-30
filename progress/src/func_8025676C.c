@@ -74,7 +74,7 @@ typedef struct {
 
 extern const PuzzleFlags D_203688;
 extern const PuzzleVec D_2036A4;
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern s32 gActiveModelId, D_8002D4B4, gSoundGroupIndex, gFrameCount;
 extern PuzzleObject ***gObjectListHeads;
 extern PuzzleRoom *gCurrentLevel;
@@ -261,7 +261,7 @@ s32 __repair_phase_i;
         }
         break;
     case 4:
-        ticks = D_80052770[1];
+        ticks = gFrameCounters[1];
         if (ticks != 0) {
             minSpeed = PUZZLE_FLOAT(0x203728);
             slowDown = PUZZLE_FLOAT(0x20372C);
@@ -372,7 +372,7 @@ s32 __repair_phase_i;
                 else t = (s32)(value - limit) | 0x80000000;
                 effect->blue = t;
             }
-            state->brightness -= (f32)D_80052770[1];
+            state->brightness -= (f32)gFrameCounters[1];
             do { do { zeroLimit = 0.0f; } while (0); } while (0);
             if (state->brightness <= zeroLimit) {
                 func_80237470(state->effect);

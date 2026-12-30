@@ -14,7 +14,7 @@ typedef struct {
     u8 unk40[0x28];
 } S80075AA8;
 
-extern S80075AA8 D_80075AA8;
+extern S80075AA8 gLevelGaugeState;
 extern u8 D_8004AE08[];
 extern u8 D_800756A0[];
 extern u8 D_8007DB84;
@@ -25,17 +25,17 @@ void setMem();
 s32 func_80268B14(f32 arg0, f32 arg1, s32 arg2, u8 arg3) {
     S80075AA8 *p;
 
-    D_80075AA8.unk0 = arg0;
-    D_80075AA8.unk4 = arg1;
-    D_80075AA8.unk8 = 0;
+    gLevelGaugeState.unk0 = arg0;
+    gLevelGaugeState.unk4 = arg1;
+    gLevelGaugeState.unk8 = 0;
     if (arg3 == 0) {
-        D_80075AA8.unk10 = func_8022EFF4(D_8004AE08, 2, 0);
+        gLevelGaugeState.unk10 = func_8022EFF4(D_8004AE08, 2, 0);
     } else {
-        D_80075AA8.unk10 = func_8022EFF4(D_8004AE08, 3, 0);
+        gLevelGaugeState.unk10 = func_8022EFF4(D_8004AE08, 3, 0);
     }
     {
         s32 v = func_8022EFF4(D_8004AE08, 0, 0);
-        p = &D_80075AA8;
+        p = &gLevelGaugeState;
         p->unkC = v;
     }
     func_80268AC0(1, D_8007DB84);

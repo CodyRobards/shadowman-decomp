@@ -1,4 +1,4 @@
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern void playSound(s32, void *, s32);
 typedef struct { s32 unk_00; s32 unk_04; } State;
 typedef struct { u8 pad_00[0x68]; s32 *unk_68; State *unk_6C; u8 pad_70[0xA]; s16 unk_7A; } Object;
@@ -30,7 +30,7 @@ case_1:
     return;
 case_2:
     if (state->unk_04 > 0) {
-        state->unk_04 -= D_80052770[1];
+        state->unk_04 -= gFrameCounters[1];
         if (state->unk_04 <= 0) {
             playSound(-1, (u8 *)obj + 0x24, 0);
         }
@@ -47,7 +47,7 @@ case_2:
     return;
 case_3:
     if (state->unk_04 > 0) {
-        state->unk_04 -= D_80052770[1];
+        state->unk_04 -= gFrameCounters[1];
         if (state->unk_04 <= 0) {
             playSound(-1, (u8 *)obj + 0x24, 0);
         }
@@ -64,7 +64,7 @@ case_3:
     return;
 case_4:
     if (state->unk_04 > 0) {
-        state->unk_04 -= D_80052770[1];
+        state->unk_04 -= gFrameCounters[1];
     } else {
         state->unk_00 = 4;
         playSound(-1, (u8 *)obj + 0x24, 0);

@@ -1,60 +1,68 @@
-typedef struct Node80296A28 {
-    u8 pad_00[0x3C];
-    struct Node80296A28 *next;
-    u8 pad_40[0x34];
-} Node80296A28;
-typedef struct { u8 r, g, b, a; } Color80296A28;
-typedef struct { s32 unk_0; s32 unk_4; } Pair80296A28;
-void *memBlockAllocZeroed(s32, s32, s32);
-void init_trail_set();
+typedef struct ParticleNode {
+    u8 pad00[0x3C];
+    struct ParticleNode *next;
+    u8 pad40[0x34];
+} ParticleNode;
+typedef struct { u8 r, g, b, a; } EffectColor;
+typedef struct { s32 first; s32 second; } EmitterSoundState;
+void *memBlockAllocZeroed(s32 size, s32 arg1, s32 arg2);
+void init_trail_set(void);
 extern s8 gEmitterSoundActive;
 extern s32 D_80036B08;
 extern s32 D_80036B0C;
-extern Pair80296A28 gEmitterSounds;
-extern Color80296A28 gParticleColorRed;
-extern Color80296A28 gParticleColorGrey;
+extern EmitterSoundState gEmitterSounds;
+extern EffectColor gParticleColorRed;
+extern EffectColor gParticleColorGrey;
 extern s32 gAmbientFx;
-extern Color80296A28 D_8007BAD8;
+extern EffectColor D_8007BAD8;
 extern s32 D_8007BAE0;
 extern s32 D_8007BAE4;
 extern s32 gActiveParticles;
 extern void *gFlareEntries;
-extern Color80296A28 gEffectColors[];
-extern Node80296A28 *D_8007BB1C;
+extern EffectColor gEffectColors[];
+extern ParticleNode *D_8007BB1C;
 extern s32 gFlareCount;
-extern Node80296A28 *D_8007BB28;
+extern ParticleNode *D_8007BB28;
 extern u8 D_8007BB30[];
 
+/**
+ * Initializes the particle/flare effects. Allocates the flare entries and
+ * a particle pool, links the pool into a free list (head kept in both
+ * D_8007BB1C and D_8007BB28, last node's next is NULL), clears 22 bytes
+ * at D_8007BB30 and the emitter-sound/ambient-fx state, then sets the
+ * preset particle colors: grey, translucent white (alpha 0x80), dark red,
+ * and four fully white effect colors.
+ */
 void init_particle_and_flare_effects(void) {
-    Node80296A28 *pool;
+    ParticleNode *particlePool;
     s32 i;
-    u8 *flags;
+    u8 *clearCursor;
 
     init_trail_set();
     D_8007BAE0 = 0;
     gFlareCount = 0;
     gFlareEntries = memBlockAllocZeroed(0x708, 2, 0);
-    pool = memBlockAllocZeroed(0xB540, 2, 0);
-    D_8007BB1C = pool;
-    D_8007BB28 = pool;
+    particlePool = memBlockAllocZeroed(0xB540, 2, 0);
+    D_8007BB1C = particlePool;
+    D_8007BB28 = particlePool;
     gActiveParticles = 0;
     for (i = 0; i < 399; i++) {
-        pool[i].next = &pool[i + 1];
+        particlePool[i].next = &particlePool[i + 1];
     }
     D_8007BB1C[i].next = 0;
     i = 21;
-    flags = &D_8007BB30[i];
+    clearCursor = &D_8007BB30[i];
     do {
-        *flags = 0;
+        *clearCursor = 0;
         i--;
-        flags--;
+        clearCursor--;
     } while (i >= 0);
     D_80036B08 = 0;
     D_80036B0C = 0;
     gAmbientFx = 0;
-    gEmitterSounds.unk_4 = 0;
+    gEmitterSounds.second = 0;
     gEmitterSoundActive = 0;
-    gEmitterSounds.unk_0 = 0;
+    gEmitterSounds.first = 0;
     D_8007BAE4 = 0;
     gParticleColorGrey.b = 0x9D;
     gParticleColorGrey.r = 0x9D;
@@ -72,4 +80,3 @@ void init_particle_and_flare_effects(void) {
         gEffectColors[i].g = 0xFF;
     }
 }
-

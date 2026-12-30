@@ -2,7 +2,7 @@ s32 *init_stream_reader(s32 *, s32);
 void close_stream(void *);
 s32 stream_seek_to(void *, u32, s32);
 s32 stream_get_saved_pos(char *);
-s32 func_80108AAC(s16, s32, s32);
+s32 queue_sound(s16, s32, s32);
 s32 lowercase_string_in_place();
 s16 func_80228FA0();
 s16 resolve_name_id();
@@ -79,7 +79,7 @@ void load_sound_by_name(s32 unusedArg, void *filename)
     hash_string(nameCursor);
     if (D_8007DB7A == 0)
     {
-      func_80108AAC(func_80228FA0(soundEntryId), 0x3F, 0x7FFD);
+      queue_sound(func_80228FA0(soundEntryId), 0x3F, 0x7FFD);
     }
   }
 }

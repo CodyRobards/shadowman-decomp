@@ -4,7 +4,7 @@ extern P gCameraEffectSounds;
 extern char gCameraMotion[];
 extern char gCamera[];
 extern char gCameraPos[];
-extern u8 D_8007DBC1;
+extern u8 gEffectChannel1Index;
 void stop_sound(int);
 void start_motion();
 void init_effect_channel(int, int);
@@ -12,7 +12,7 @@ void play_indexed_sound(char *, int);
 
 void func_802CE770(void) {
     if (!(gInputHeld & 0x200)) {
-        if (D_8007DBC1 != 0) {
+        if (gEffectChannel1Index != 0) {
             if (gCameraEffectSounds.b != 0) {
                 stop_sound(gCameraEffectSounds.b);
                 gCameraEffectSounds.b = 0;

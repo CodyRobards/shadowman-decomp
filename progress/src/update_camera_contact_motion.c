@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x30]; CameraAnimState *anim; } CameraMotionActor;
 typedef struct { u8 pad0[0xC]; f32 x, y, z; u8 pad18[0x1C]; f32 m[9]; } CameraBody;
 typedef struct { s32 field0; u8 pad4[0x12]; s16 field16; u8 pad18[0x368]; f32 contactValue; } ContactState;
 extern s32 gInputHeld;
-extern s32 D_800458AC;
+extern s32 gCameraButton80Latch;
 extern ContactState gContacts;
 extern CameraMotionActor gCameraMotion;
 extern CameraBody gCamera;
@@ -15,7 +15,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 
 /**
  * One-shot camera contact reaction, called from the per-frame camera motion dispatcher: when the
- * 0x80 input bit is held, the latch D_800458AC is still clear, and both contact gates are nonzero,
+ * 0x80 input bit is held, the latch gCameraButton80Latch is still clear, and both contact gates are nonzero,
  * it clears the anim fields at +0x40C/+0x410, transforms the camera position by the camera matrix,
  * sets the latch, and starts a slot-2 motion depending on the held direction bit: bit 1 zeroes the
  * camera position, clamps the camera-space z component to the ROM maximum, and starts motion 0x22;
@@ -26,11 +26,11 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 void update_camera_contact_motion(void) {
     f32 cameraSpaceVector[3];
 
-    if ((gInputHeld & 0x80) && D_800458AC == 0 && gContacts.field16 != 0 && gContacts.field0 != 0) {
+    if ((gInputHeld & 0x80) && gCameraButton80Latch == 0 && gContacts.field16 != 0 && gContacts.field0 != 0) {
         gCameraMotion.anim->field410 = 0;
         gCameraMotion.anim->field40C = 0;
         transform_vector_by_matrix(gCamera.x, gCamera.y, gCamera.z, cameraSpaceVector, gCamera.m);
-        D_800458AC = 1;
+        gCameraButton80Latch = 1;
         if (gInputHeld & 1) {
             gCamera.x = 0;
             gCamera.y = 0;

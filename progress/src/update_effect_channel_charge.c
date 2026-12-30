@@ -19,7 +19,7 @@ M2C_UNK set_effect_channel_flag(s32, M2C_UNK);                /* extern */
 s32 get_effect_index(s32);                             /* extern */
 extern f32 gFrameDelta;
 
-void func_802CD7F0(s32 arg0) {
+void update_effect_channel_charge(s32 arg0) {
     f32 temp_fs0;
 
     temp_fs0 = gFrameDelta * ((f32) get_state_value(3) * *(f32 *)0x2187FC) * *(f32 *)0x218800;

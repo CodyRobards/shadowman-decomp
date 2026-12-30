@@ -22,7 +22,7 @@ extern f32 gYawMatrix[3][3];
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 gActorSlots[];
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern s32 gTraceMode;
 extern f32 gFrameDelta;
 extern s32 gCameraMotion;
@@ -102,7 +102,7 @@ void update_approach_camera(void)
   {
     start_motion(&gCamera, &gCameraMotion, 0x57, 0xA, 0x28, 2);
   }
-  if ((((u32) (actorState[0x28] - 2)) >= 2) && ((randomNext() & 0x1F) <= D_80052770[1]))
+  if ((((u32) (actorState[0x28] - 2)) >= 2) && ((randomNext() & 0x1F) <= gFrameCounters[1]))
   {
     playSound(0x130, &gCameraPos, 0);
   }

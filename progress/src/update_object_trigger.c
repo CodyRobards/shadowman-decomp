@@ -19,7 +19,7 @@ typedef struct {
     u8 *unkC;
 } Arg;
 
-s32 func_80108AAC();
+s32 queue_sound();
 s32 func_80108B30();
 s32 playSound();
 s32 update_object_rotation_matrix();
@@ -123,7 +123,7 @@ void update_object_trigger(Arg *ctx)
         }
         if (distSq < K_202ECC) {
             if (flag_is_set((s16)owner + 0x22) != 0) {
-                func_80108AAC(0x55, 0x3F, 0x7FFF);
+                queue_sound(0x55, 0x3F, 0x7FFF);
             } else if (get_state_value(8) >= 0x64) {
                 fwdLocal[0] = 0.0f;
                 fwdLocal[1] = 0.0f;
@@ -134,7 +134,7 @@ void update_object_trigger(Arg *ctx)
                 call_effect_channel_handler(1, 0x2710);
                 func_802A2C1C(&obj->unk24);
                 clear_slot_actors(1);
-                func_80108AAC(0x54, 0x3F, 0x7FFF);
+                queue_sound(0x54, 0x3F, 0x7FFF);
                 playSound(0x17A, &camera->unk24, 0);
                 gCameraSnapFrames = 1;
                 D_80030E3C = D_80030E34;
@@ -154,14 +154,14 @@ void update_object_trigger(Arg *ctx)
                 start_motion(&gCamera, &gCameraMotion, 0x7E, 0xA, 0x28, 2);
                 set_slot_actor(5, 0);
             } else {
-                func_80108AAC(0x53, 0x3F, 0x7FFF);
+                queue_sound(0x53, 0x3F, 0x7FFF);
             }
         }
     }
     if (distSq < K_202ED4) {
         D_80075AA4 += 1;
         if (flag_is_set(0x28) == 0) {
-            func_80108AAC(0x52, 0x3F, 0x7FFF);
+            queue_sound(0x52, 0x3F, 0x7FFF);
             set_flag(0x28);
         }
     }

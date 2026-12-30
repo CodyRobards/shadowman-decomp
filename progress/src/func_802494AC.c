@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80108AAC(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK queue_sound(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK func_8024ED8C();                            /* extern */
 M2C_UNK func_80266C04(M2C_UNK, M2C_UNK *);          /* extern */
@@ -28,7 +28,7 @@ void func_802494AC(void *arg0) {
         temp_s0 = temp_s1 + 0x24;
         func_8024ED8C();
         func_80266C04(2, &D_248C7C);
-        func_80108AAC(0x1D, 0x3F, 0x7FFF);
+        queue_sound(0x1D, 0x3F, 0x7FFF);
         playSound(-1, temp_s0, 0);
         playSound(0x165, temp_s0, 0);
         set_flag(0xA7);

@@ -1,7 +1,7 @@
 typedef struct { s32 x; f32 y; s32 z; } Vec3I;
 typedef s32 M2C_UNK;
 M2C_UNK traceLineOfSight(Vec3I *, Vec3I *, M2C_UNK, M2C_UNK);
-extern u8 D_80052770[];
+extern u8 gFrameCounters[];
 extern void *gBody;
 extern s32 gTraceResult;
 extern struct { u8 pad[0x24]; Vec3I vec; } gCamera;
@@ -16,8 +16,8 @@ void func_8010BF6C(u8 *arg0) {
     v = 2;
     if (gTraceResult == 1) {
         if (arg0[1] != 0) {
-            if ((s32)(arg0[1] - *(s32 *)(D_80052770 + 4)) < 0) arg0[1] = 0;
-            else { v = arg0[1] - D_80052770[7]; arg0[1] = v; }
+            if ((s32)(arg0[1] - *(s32 *)(gFrameCounters + 4)) < 0) arg0[1] = 0;
+            else { v = arg0[1] - gFrameCounters[7]; arg0[1] = v; }
         }
     } else arg0[1] = v;
     lower = *(f32 *)0x101f70;

@@ -35,7 +35,7 @@ s32 play_sound_at(void *, s32, s32);
 s32 set_flag(s32);
 s32 flag_is_set(s32);
 extern s32 gSwayClock;
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern f32 gFrameDelta;
 
 /*
@@ -102,7 +102,7 @@ void update_object_movement(D8FC_Arg *arg0) {
         }
         break;
     case 2:
-        subSteps = D_80052770[1];
+        subSteps = gFrameCounters[1];
         i = 0;
         if (subSteps > 0) {
             s32 bound;

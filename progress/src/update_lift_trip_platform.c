@@ -1,7 +1,7 @@
 s32 playSound(s32, void *, s32);
 f32 distance_between_points(void *, void *);
 void send_nearby_actors_to_node(void *, f32);
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern s32 gLevelId;
 extern s32 gCameraPos;
 
@@ -58,7 +58,7 @@ void update_lift_trip_platform(TripLiftArg *arg0)
       }
       state->state = 5;
     }
-    state->timer -= D_80052770[1];
+    state->timer -= gFrameCounters[1];
     if (state->rising != 0) {
       if (obj->y - state->target < KF(0x2030CC)) {
         obj->y += gFrameDelta * KF(0x2030D0);

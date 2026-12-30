@@ -1,4 +1,4 @@
-s32 func_80108AAC(s32, s32, s32);
+s32 queue_sound(s32, s32, s32);
 s32 func_80108B30();
 s32 randomNext();
 s32 start_motion(void *, s32, s32, s32, s32, s32);
@@ -90,12 +90,12 @@ void update_actor_body_timers(void)
             if (randomPick == 1)
             {
               effectId = 7;
-              func_80108AAC(effectId, 0x3F, 0x7FFF);
+              queue_sound(effectId, 0x3F, 0x7FFF);
             }
           }
           else
           {
-            func_80108AAC(effectId, 0x3F, 0x7FFF);
+            queue_sound(effectId, 0x3F, 0x7FFF);
           }
         }
       }
@@ -117,7 +117,7 @@ void update_actor_body_timers(void)
     *((u16 *) (((char *) gActor) + 0x1C)) = 0U;
     if (func_80108B30() == 0)
     {
-      func_80108AAC(8, 0x3F, 0x7FFF);
+      queue_sound(8, 0x3F, 0x7FFF);
     }
   }
 }

@@ -6,7 +6,7 @@ typedef struct { u8 p0[0x20]; f32 unk20; } A8010CDA8;
 typedef struct { s32 unk0; s32 unk4; } T8010CDA8;
 void move_body_with_collision(s32, A8010CDA8 *, f32 *);
 void transformVector(f32, f32, s32, f32 *, u8 *);
-extern T8010CDA8 D_80052770;
+extern T8010CDA8 gFrameCounters;
 extern C8010CDA8 *gBody;
 extern G8010CDA8 *gActor;
 
@@ -21,7 +21,7 @@ void func_8010CDA8(s32 arg0, A8010CDA8 *arg1) {
     e = (E8010CDA8 *)(obj->unk4 * sizeof(E8010CDA8) + (u32)obj->unk30);
     scale = e->unk24;
     transformVector(e->unkC, e->unk10, e->unk14, sp18, gBody->unk34);
-    t = D_80052770.unk4;
+    t = gFrameCounters.unk4;
     gBody->pos[0] += sp18[0] * t;
     gBody->pos[1] += sp18[1] * t;
     gBody->pos[2] += sp18[2] * t;

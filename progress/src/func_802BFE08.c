@@ -92,7 +92,7 @@ void update_camera_underwater_state(f32, f32, f32);
 void update_camera_texture(s32);
 void func_802BF8EC(void);
 void load_camera_model(void);
-void func_802CC1F0(void);
+void update_underwater_effect_channel(void);
 void set_active_model(s32, s32, s32);
 
 void func_802BFE08(void)
@@ -189,7 +189,7 @@ void func_802BFE08(void)
     update_camera_underwater_state(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     if (gEffectState.m23 == 0) {
         update_water_effects();
-        func_802CC1F0();
+        update_underwater_effect_channel();
     }
     if (gLevelId == 0x14 || gEffectState.m8D == 0) {
         D_80075F58.m4 = -1;

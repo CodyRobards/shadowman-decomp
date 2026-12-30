@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80052770;
+extern M2C_UNK gFrameCounters;
 
 s32 tick_countdown_timer(void *arg0) {
     s32 temp_v1;
     s32 var_a1;
 
     var_a1 = 0;
-    temp_v1 = M2C_FIELD(arg0, s32 *, 0x34) - M2C_FIELD(&D_80052770, s32 *, 4);
+    temp_v1 = M2C_FIELD(arg0, s32 *, 0x34) - M2C_FIELD(&gFrameCounters, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x34) = temp_v1;
     if (temp_v1 < 0) {
         var_a1 = 1;

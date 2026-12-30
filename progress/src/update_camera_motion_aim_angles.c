@@ -19,7 +19,7 @@ typedef struct {
 f32 func_8011B7E0(f32, f32);
 s32 setMem(void *, s32, s32);
 extern s32 D_800458F0;
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 /* Alias kept as its own symbol on purpose: D_8007555C is the ents field of
  * gCameraMotion (+0x44) read through its own address, which is how the ROM
  * loads it; folding it into gCameraMotion.ents changes the match. */
@@ -39,7 +39,7 @@ inline static CameraMotionEntryCB *inline_fn(CameraMotionEntryCB *arg0)
  * entry-4 update that copies entry 5's vector). While the aim target is
  * unchanged it computes pitch/yaw angles from the camera to the target,
  * wraps the yaw, lerps entry 5's smoothed scalar toward its target over
- * gFrameTicks (D_80052770[1]) steps, and stores the angles into entry 5.
+ * gFrameTicks (gFrameCounters[1]) steps, and stores the angles into entry 5.
  * When the target is lost or changed, the scalar decays toward zero and,
  * once tiny, the angles are zeroed and the previous-target pointer is
  * refreshed.
@@ -117,7 +117,7 @@ void update_camera_motion_aim_angles(void)
       {
         aimAngles.y -= *((f32 *) 0x2180AC);
       }
-      tickCount = D_80052770[1];
+      tickCount = gFrameCounters[1];
       tick = 0;
       if (tickCount > 0)
       {

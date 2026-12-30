@@ -58,7 +58,7 @@ extern s32 gFrameTicks;
 extern u32 D_8006A9C0;
 extern s32 D_8006A9C4, D_8006A9C8, D_8006A9CC, D_8006A9D0;
 
-void func_80108AAC(s16, s32, s32);
+void queue_sound(s16, s32, s32);
 s32 playSound(s16, EventVec *, s32);
 void stop_sound_voice(s32);
 u32 randomNext(void);
@@ -165,7 +165,7 @@ s32 func_8024423C(EventState *event)
                     register_actor_spawn(actor, 0);
                     flags[0] &= ~0x20;
                     flags[0] &= ~0x80;
-                    func_80108AAC(0x70, 0x3F, 0x7FFF);
+                    queue_sound(0x70, 0x3F, 0x7FFF);
                     start_motion(&gCamera, &gCameraMotion, 0x78, 10, 30, 2);
                     actor->phase = 1;
                     timing->span = 2;

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK init_effect_channel(M2C_UNK, M2C_UNK);            /* extern */
-extern u8 D_8007DBC1;
+extern u8 gEffectChannel1Index;
 
 void func_802CF5F0(void) {
-    if (D_8007DBC1 == 0) {
+    if (gEffectChannel1Index == 0) {
         init_effect_channel(1, 1);
     }
 }

@@ -12,7 +12,7 @@ typedef struct {
 typedef struct { char pad0[0x64]; LRec *rec; } LObj;
 s32 alloc_vertices();
 s32 update_mesh_face_visibility();
-s32 func_80224820();
+s32 test_model_against_view_frustum();
 s32 build_view_matrix();
 s32 alloc_fixed_matrix();
 LGfx *alloc_display_list();
@@ -51,7 +51,7 @@ void draw_model_with_view_matrix(LObj *obj, u8 mode)
     return;
   }
   if (mode) {
-    s32 checkResult = func_80224820(rec, 0, rec->m32);
+    s32 checkResult = test_model_against_view_frustum(rec, 0, rec->m32);
     if (checkResult == 0) {
       return;
     }

@@ -16,7 +16,7 @@ void *func_801088D4();                              /* extern */
 M2C_UNK sendMessage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 extern M2C_UNK gAudioMesgQueue;
 
-void func_80108AAC(s16 arg0, s32 arg1, s32 arg2) {
+void queue_sound(s16 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     if (arg0 != -1) {

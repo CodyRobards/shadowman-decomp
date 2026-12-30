@@ -1,7 +1,7 @@
 s32 *memBlockAllocZeroed();
 s32 setMem();
 void *find_object_by_id();
-extern s32 *D_80030C54;
+extern s32 *gExtraObjectListIds;
 extern s32 gHighestModelEntryIndex;
 extern s32 gObjectList;
 
@@ -19,14 +19,14 @@ char *out;
     void *tbl;
     s32 off;
 
-    if (D_80030C54 == NULL) {
+    if (gExtraObjectListIds == NULL) {
         n = gHighestModelEntryIndex + 1;
         {
             s32 zero = 0;
             base = (char *)memBlockAllocZeroed(n << 5, 2, zero);
             k = zero;
         }
-        D_80030C54 = (s32 *)base;
+        gExtraObjectListIds = (s32 *)base;
         if (n > 0) {
             do {
                 rec = find_object_by_id(gObjectList, k);
@@ -80,6 +80,6 @@ next_record:
             } while (k < n);
         }
     }
-    return D_80030C54;
+    return gExtraObjectListIds;
 }
 

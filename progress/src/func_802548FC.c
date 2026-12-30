@@ -24,7 +24,7 @@ extern u32 D_8002D4B4;
 extern s32 D_8002DC40;
 extern AnimDef D_8002DDAC[];
 extern SlideDef D_8002DF18[];
-extern Clock D_80052770;
+extern Clock gFrameCounters;
 extern s32 gSoundGroupIndex;
 extern s32 gLevelId;
 extern f32 gFrameDelta;
@@ -41,8 +41,8 @@ static inline void xform(Vec3f *in, Vec3f *out, f32 *m) {
 #define ADEF ((AnimDef *) door->def)
 #define SDEF ((SlideDef *) door->def)
 #define SOUND(s) playSound(s, &obj->pos, 0)
-#define FORWARD() { anim->tick += D_80052770.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame++; } }
-#define BACK() { anim->tick += D_80052770.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame--; } }
+#define FORWARD() { anim->tick += gFrameCounters.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame++; } }
+#define BACK() { anim->tick += gFrameCounters.ticks; if (hdr->period < anim->tick) { anim->tick -= hdr->period; anim->frame--; } }
 #define MOVE() { \
     in.x = door->t * kind->move.x; in.y = door->t * kind->move.y; in.z = door->t * kind->move.z; \
     xform(&in, &out, obj->mtx); \
@@ -565,7 +565,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             }
             break;
         case 4:
-            door->t -= (f32) D_80052770.ticks * 0.01f;
+            door->t -= (f32) gFrameCounters.ticks * 0.01f;
             if (door->t <= 0.0f) {
                 door->t = 0.0f;
                 door->state = 1;

@@ -23,7 +23,7 @@ typedef struct
   s16 state;
 } Transition;
 extern void func_80107D8C(s32, s16, s32, s32);
-extern void func_80108AAC(s16, s32, s32);
+extern void queue_sound(s16, s32, s32);
 extern void func_80109DB4();
 extern void func_8022B090(void);
 extern void func_8022B588(void *);
@@ -50,7 +50,7 @@ extern s32 D_8002DC60;
 extern s32 gCameraSnapFrames;
 extern s32 D_80045C40;
 extern u16 D_8004DF18;
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern u8 D_25EB34;
 extern u8 *gCurrentView;
 extern s32 gTraceResult;
@@ -173,7 +173,7 @@ void update_transition(Transition *transition)
         goto defaultAction;
 
       case 10:
-        func_80108AAC(0x35, 0x3F, 0x7FFF);
+        queue_sound(0x35, 0x3F, 0x7FFF);
         break;
 
       case 11: break;
@@ -207,7 +207,7 @@ void update_transition(Transition *transition)
     gInputPressed.value = 0;
     return;
   }
-  timer = D_8002DC60 + D_80052770[1];
+  timer = D_8002DC60 + gFrameCounters[1];
   D_8002DC60 = timer;
   if (timer >= (-0x1D))
   {

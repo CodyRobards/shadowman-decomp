@@ -30,7 +30,7 @@ typedef struct {
 } AnimInput8128;
 
 extern AnimRow8128 gLevels[];
-extern s32 gInputHeld, gInputPressed, D_800458AC, gLevelId;
+extern s32 gInputHeld, gInputPressed, gCameraButton80Latch, gLevelId;
 extern AnimInput8128 gActorSlots;
 extern AnimState8128 gCameraMotion, gCamera;
 extern u8 gCameraPos[];
@@ -51,8 +51,8 @@ void func_802C8128(void) {
         second = 0;
     }
 
-    if ((gInputHeld & 0x80) && D_800458AC == 0) {
-        D_800458AC = 1;
+    if ((gInputHeld & 0x80) && gCameraButton80Latch == 0) {
+        gCameraButton80Latch = 1;
         if (gCameraMotion.anim == 0x43) {
             start_motion((u8 *)gCameraPos - 0x24, &gCameraMotion, 0x5C, 10, 0, 2);
         } else if (gCameraMotion.anim == 0x42) {

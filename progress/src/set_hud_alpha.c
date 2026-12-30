@@ -1,13 +1,13 @@
 s32 update_level_gauges(s16);
 extern s16 D_00209890[];
 extern s32 gLevelId;
-extern s8 D_80075AA8[];
+extern s8 gLevelGaugeState[];
 
 void set_hud_alpha(s32 arg0) {
     s8 *p;
     u8 temp_s1;
 
-    p = D_80075AA8;
+    p = gLevelGaugeState;
     temp_s1 = p[0x6B];
     *(s32 *)(p + 0x68) = arg0 & 0xFF;
     *(s32 *)(p + 0x2C) = 0xB4;

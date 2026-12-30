@@ -32,7 +32,7 @@ extern u8 gScriptFadeActive;
 extern f32 gScriptFadeValue;
 extern ScriptCommand *gPendingScriptCommand;
 extern s32 gPendingScriptCommandIndex;
-extern FrameTicksHolder D_80052770;
+extern FrameTicksHolder gFrameCounters;
 extern s32 *gCurrentView;
 extern s32 gPadPressed;
 extern f32 gFrameDelta;
@@ -105,5 +105,5 @@ void tick_script_commands(void) {
     if (gScriptActorEntries[gCurrentActorIndex].reloadFlag != 0 && D_8007C328 != 0) {
         reload_current_scene();
     }
-    gScriptQueueState.frameTickTotal += D_80052770.frameTicks;
+    gScriptQueueState.frameTickTotal += gFrameCounters.frameTicks;
 }

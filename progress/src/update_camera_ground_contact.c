@@ -51,7 +51,7 @@ extern u16 gExternalMotionActive;
 extern s32 gGroundContactState;
 extern s32 gGroundContactTicks;
 extern s32 gAirborneTicks;
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern CollisionModel *gActiveModel;
 extern s32 gTraceResult;
 extern CameraMotion gCameraMotion;
@@ -175,7 +175,7 @@ void update_camera_ground_contact(void)
                     }
                 }
             }
-            gGroundContactTicks += D_80052770[1];
+            gGroundContactTicks += gFrameCounters[1];
             if (gGroundContactTicks >= 16 && gGroundContactState < 2) {
                 start_motion(&gCamera, &gCameraMotion, 0x6B, 0xA, 0x4B, 2);
                 gGroundContactTicks = 0;

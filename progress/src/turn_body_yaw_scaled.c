@@ -1,4 +1,4 @@
-extern s32 D_80052770;
+extern s32 gFrameCounters;
 extern void *gBody;
 
 void turn_body_yaw_scaled(f32 arg0) {
@@ -7,7 +7,7 @@ void turn_body_yaw_scaled(f32 arg0) {
     f32 field;
 
     field = ((f32 *)gBody)[7];
-    field = field + (arg0 * (f32)((s32 *)&D_80052770)[1]);
+    field = field + (arg0 * (f32)((s32 *)&gFrameCounters)[1]);
     if (field < 0.0f) {
         field += *(f32 *)0x101F40;
     }

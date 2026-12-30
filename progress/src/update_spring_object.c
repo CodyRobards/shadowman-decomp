@@ -4,7 +4,7 @@ typedef struct OscillatingObject { u8 pad0[0x18]; f32 angle; u8 pad1C[8]; f32 po
 typedef struct { u8 pad0[8]; OscillatingObject *obj; } ObjectHolder;
 typedef struct { ObjectListNode *first; } ObjectListHead;
 extern ObjectListHead **gObjectListHeads;
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 void playSound(s32, void *, s32);
 void build_matrix(void *, void *, void *);
 s32 set_flag(s32);
@@ -53,7 +53,7 @@ void update_spring_object(ObjectHolder *holder) {
         }
         break;
     case 2:
-        substeps = D_80052770[1];
+        substeps = gFrameCounters[1];
         if (substeps != 0) {
             f32 stiffness = *(f32 *)0x203854;
             f32 threshold = *(f32 *)0x203858;
@@ -74,7 +74,7 @@ void update_spring_object(ObjectHolder *holder) {
         build_matrix(&obj->angle, obj->matrix, obj->position);
         break;
     case 3:
-        substeps = D_80052770[1];
+        substeps = gFrameCounters[1];
         if (substeps != 0) {
             f32 stiffness = *(f32 *)0x203860;
             f32 damping = *(f32 *)0x203864;

@@ -23,7 +23,7 @@ typedef struct { u8 p0[0x3B]; u8 f3B; u8 p3C[4]; u8 f40; u8 p41[0x3F]; f32 f80; 
 typedef struct { u8 p0[0x10]; s32 f10; u8 p14[0x10]; u8 f24; u8 p25[0x13]; f32 f38; u8 p3C[0x30]; } Tbl;
 
 extern Tbl gWeaponInfo[];
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern u16 D_80052776;
 extern Player *gBody;
 extern Player gCamera;
@@ -76,7 +76,7 @@ s32 __repair_phase_t;
     __repair_phase_t = a->tm[0];
     if (__repair_phase_t != 99999999) {
         if (__repair_phase_t > 0) {
-            a->tm[0] = __repair_phase_t - D_80052770[1];
+            a->tm[0] = __repair_phase_t - gFrameCounters[1];
         } else if ((s->flags & 1) && s->f0 != 0) {
             a->f67 = 1;
             func_8010D1A0(a);
@@ -87,7 +87,7 @@ s32 __repair_phase_t;
     t = a->tm[1];
     if (t != 99999999) {
         if (t > 0) {
-            a->tm[1] = t - D_80052770[1];
+            a->tm[1] = t - gFrameCounters[1];
         } else if ((s->flags & 2) && s->f0 != 0) {
             a->f67 = 1;
             func_8010D1A0(a);

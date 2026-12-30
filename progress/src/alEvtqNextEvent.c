@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 alLink(void *, void *);                     /* extern */
 s32 alUnlink(void *);                           /* extern */
-s32 func_8010FBE0(void *, s16 *, s32);      /* extern */
+s32 copy_bytes(void *, s16 *, s32);      /* extern */
 s32 func_80118570(s32);                             /* extern */
 
 s32 alEvtqNextEvent(void *arg0, s16 *arg1) {
@@ -26,7 +26,7 @@ s32 alEvtqNextEvent(void *arg0, s16 *arg1) {
     temp_s0 = (*(void **)((s8 *)arg0 + 8));
     if (temp_s0 != NULL) {
         alUnlink(temp_s0);
-        func_8010FBE0(temp_s0 + 0xC, arg1, 0x10);
+        copy_bytes(temp_s0 + 0xC, arg1, 0x10);
         alLink(temp_s0, arg0);
         var_s0 = (*(s32 *)((s8 *)temp_s0 + 8));
     } else {

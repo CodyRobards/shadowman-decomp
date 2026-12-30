@@ -27,7 +27,7 @@ extern s32 gCamTuneIdx;
 extern f32 gOrbitCamTimer;
 extern s32 gOrbitCamActive;
 extern f32 gRotMatrix[9];
-extern s32 D_80052770[];
+extern s32 gFrameCounters[];
 extern CtlState gPadState;
 extern s32 gPadButtons;
 extern f32 gOrbitOffset[3];
@@ -66,7 +66,7 @@ void update_camera_mode0(void *obj)
     s32 stick;
 
     if (gOrbitCamActive != 0) {
-        gOrbitCamTimer += (f32)(D_80052770[1] + 1);
+        gOrbitCamTimer += (f32)(gFrameCounters[1] + 1);
         rate = *(f32 *)0x202300;
         if (*(f32 *)0x2022FC <= gOrbitCamTimer) {
             gOrbitCamActive = 0;

@@ -51,7 +51,7 @@ extern char D_2C0674[];
 extern s32 D_8002C0F0;
 extern s32 gActiveModelId;
 extern s32 D_800305A0;
-extern s16 D_80052770;
+extern s16 gFrameCounters;
 extern s32 D_8005E90C;
 extern s32 gObjectList;
 extern s32 D_80072CB0;
@@ -80,7 +80,7 @@ void load_level(s32 levelId) {
     }
     D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
     func_80268B14(236.0f, 160.0f, 64.0f, gLevels[levelId].unk9);
-    D_80052770 = 2;
+    gFrameCounters = 2;
     if (gLevels[levelId].unk18 != -1) {
         func_8029225C(gLevels[levelId].unkC, gLevels[levelId].unk18);
     }

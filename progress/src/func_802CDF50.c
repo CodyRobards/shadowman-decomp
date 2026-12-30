@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 get_state_value(M2C_UNK);                         /* extern */
-M2C_UNK func_802CD7F0(M2C_UNK);                     /* extern */
+M2C_UNK update_effect_channel_charge(M2C_UNK);                     /* extern */
 extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
@@ -26,6 +26,6 @@ void func_802CDF50(void) {
         M2C_FIELD(M2C_FIELD(__base_D_80075518, void **, 0x44), f32 *, 0x20C) = (f32) *(f32 *)0x21882C;
         start_motion(&gCamera, __base_D_80075518, 0xD2, 0xA, 0, 1);
     }
-    func_802CD7F0(1);
+    update_effect_channel_charge(1);
 }
 

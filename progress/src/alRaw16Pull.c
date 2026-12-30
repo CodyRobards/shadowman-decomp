@@ -13,7 +13,7 @@ typedef struct { u8 pad00[0x1C]; u32 loopStart; u32 loopEnd; s32 loopCount; Tabl
  * loop start and decrementing the loop count when the requested count runs past the loop end,
  * otherwise zero-clearing any tail past the sample table end. Returns the next free command pointer.
  */
-Cmd_801198C4 *adpcm_pull_samples(void *filter, s16 *outp, s32 count, s32 sampleOffset, Cmd_801198C4 *p)
+Cmd_801198C4 *alRaw16Pull(void *filter, s16 *outp, s32 count, s32 sampleOffset, Cmd_801198C4 *p)
 {
   Cmd_801198C4 *ptr = p;
   Filter_801198C4 *f = filter;
