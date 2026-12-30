@@ -5,7 +5,7 @@ M2844 *memBlockAllocZeroed(s32, s32, s32);
 void create_task(s32, void *, s32, void *, s32);
 void func_80242ED8(void);
 s32 hash_string(void *);
-s32 func_8029EB04(void *, f32);
+s32 spawn_particle_with_sound(void *, f32);
 void set_active_model(s32, s32, s32);
 extern u8 D_20DD14[];
 extern u8 D_253024[];
@@ -40,7 +40,7 @@ s32 try_spawn_object_particle(O2844 *obj, s32 msg) {
     if (msg == 0xD && hash_string(D_20DD14) == obj->nameHash) {
         func_80242ED8();
         if (D_8002D4A4 < obj->f1C) {
-            particle = func_8029EB04(&position, 2.5f);
+            particle = spawn_particle_with_sound(&position, 2.5f);
             taskCallback = D_253024;
             spawned = particle != 0;
         }

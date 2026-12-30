@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022EEC4(s32, s32);                    /* extern */
+M2C_UNK apply_variant_to_body_records(s32, s32);                    /* extern */
 extern s32 gOverlayEffectAngle;
 
 void func_8025B694(void *arg0) {
-    func_8022EEC4(M2C_FIELD(arg0, s32 *, 8), ((s32) gOverlayEffectAngle >> 1) & 7);
+    apply_variant_to_body_records(M2C_FIELD(arg0, s32 *, 8), ((s32) gOverlayEffectAngle >> 1) & 7);
 }
 

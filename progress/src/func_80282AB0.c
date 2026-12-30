@@ -154,7 +154,7 @@ extern char D_00214C4C[];
 void setMem(void *, s32, s32);
 void update_actor_ground_contact(void);
 void trace_and_record_floor_height(void);
-void func_802D2180(Obj *);
+void refresh_body_variant(Obj *);
 s32 flag_is_set(s32);
 void apply_actor_damage(void);
 void start_level_entry(s32);
@@ -165,7 +165,7 @@ void func_8010D13C(Ent *, void *, void *);
 s16 find_nearest_visible_node(Vec3 *, f32);
 void set_actor_state(s32);
 void func_80283994(void);
-u8 func_8026F8FC(void);
+u8 refresh_actor_line_of_sight_if_due(void);
 void get_actor_yaw_difference(void);
 void func_8010C0E8(Ent *);
 void update_script_actor_line_of_sight_yaw(Ent *);
@@ -203,7 +203,7 @@ void func_80282AB0(void) {
     update_actor_ground_contact();
     if (D_800458F0 == 1) {
         trace_and_record_floor_height();
-        func_802D2180(gBody);
+        refresh_body_variant(gBody);
         return;
     }
     if (flag_is_set(0x71) == 0) {
@@ -236,7 +236,7 @@ void func_80282AB0(void) {
         set_actor_state(2);
         func_80283994();
     }
-    if (func_8026F8FC() == 0) {
+    if (refresh_actor_line_of_sight_if_due() == 0) {
         return;
     }
     get_actor_yaw_difference();

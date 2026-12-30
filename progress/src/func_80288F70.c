@@ -47,7 +47,7 @@ extern u8 D_80035400[], D_80035408[];
 void func_80273BCC(void);
 void apply_actor_damage(void);
 s32 try_enter_actor_state_when_facing_camera_motion(s32);
-s32 func_8026F8FC(void);
+s32 refresh_actor_line_of_sight_if_due(void);
 f32 get_actor_yaw_difference(void);
 void func_80275B84(s32, f32);
 void play_actor_state_animation(s32, s32, s32, s32);
@@ -91,7 +91,7 @@ void func_80288F70(void) {
     if (gActor->unk3B != 0x17) {
         try_enter_actor_state_when_facing_camera_motion(0x17);
     }
-    if (!(u8)func_8026F8FC()) {
+    if (!(u8)refresh_actor_line_of_sight_if_due()) {
         return;
     }
     get_actor_yaw_difference();

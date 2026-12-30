@@ -64,7 +64,7 @@ s32 play_actor_anim(s32, s32);
 void func_80272314(s16, s32);
 u16 get_actor_weapon_stat_tenths(void);
 void point_in_trigger_volume(f32, f32, f32);
-u8 func_8026F8FC(void);
+u8 refresh_actor_line_of_sight_if_due(void);
 void apply_actor_damage(void);
 void accumulate_actor_velocity_and_move(void);
 void update_actor_body_pitch(void);
@@ -85,7 +85,7 @@ void func_8027C270(void) {
         gActor->mB4 = gTriggerVolumeBound - *(f32 *)0x214630;
         return;
     }
-    if (func_8026F8FC() == 0) {
+    if (refresh_actor_line_of_sight_if_due() == 0) {
         return;
     }
     if (gBody->m28 > gActor->mB4) {

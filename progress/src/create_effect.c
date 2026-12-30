@@ -39,7 +39,7 @@ s8 *setMem(s8 *, s8, s32);
 f32 randomScaled(f32);
 void buildRotationMatrix(Vec3 *, Matrix);
 s32 testFlag(s32);
-Effect *func_8029EB04(Vec3 *, f32);
+Effect *spawn_particle_with_sound(Vec3 *, f32);
 Effect *func_8029D29C(Vec3 *);
 Effect *spawn_rising_particle(Vec3 *, Vec3 *);
 Effect *spawnLight(Vec3 *, f32, u8, u8, u8, s32);
@@ -87,15 +87,15 @@ s32 create_effect(EffectInput *input, u32 effectKind)
   switch (effectKind)
   {
     case 12:
-      effect = func_8029EB04(&pos, 0.9f);
+      effect = spawn_particle_with_sound(&pos, 0.9f);
       break;
 
     case 0:
-      effect = func_8029EB04(&pos, 1.0f);
+      effect = spawn_particle_with_sound(&pos, 1.0f);
       break;
 
     case 13:
-      effect = func_8029EB04(&pos, 2.5f);
+      effect = spawn_particle_with_sound(&pos, 2.5f);
       break;
 
     case 1:

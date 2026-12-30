@@ -64,7 +64,7 @@ extern struct { u8 pad[0x24]; f32 f24, f28, f2C; } gCamera;
 
 s32 get_state_value(s32);
 s32 flag_is_set(s32);
-u8 func_8026F8FC(void);
+u8 refresh_actor_line_of_sight_if_due(void);
 void set_actor_state(u8);
 void apply_actor_damage(void);
 void get_actor_yaw_difference(void);
@@ -73,7 +73,7 @@ void accumulate_actor_velocity_and_move(void);
 s32 find_area_entry_at_body_by_kind(s32);
 void update_weapon_model_blink(s32, s32);
 void trace_and_record_floor_height(void);
-void func_802D2180(void *);
+void refresh_body_variant(void *);
 void start_level_entry(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
 void release_aim_entries_7_8_9(void);
@@ -115,7 +115,7 @@ void func_80290BE0(void) {
     D_8007AFBC = 0;
     if (D_800458F0 == 1) {
         trace_and_record_floor_height();
-        func_802D2180(gBody);
+        refresh_body_variant(gBody);
         return;
     }
     if (!(gActor->f44 & 0x10000000) && flag_is_set(0x8B) == 0) {
@@ -128,7 +128,7 @@ void func_80290BE0(void) {
         return;
     }
     func_80273BCC();
-    if (!func_8026F8FC()) return;
+    if (!refresh_actor_line_of_sight_if_due()) return;
     apply_actor_damage();
     get_actor_yaw_difference();
     f = -90.0f;

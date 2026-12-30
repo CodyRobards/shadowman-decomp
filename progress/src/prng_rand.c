@@ -1,6 +1,6 @@
 typedef struct { u8 pad[0x2750]; u32 seed; } RandState;
 
-s32 func_8011BEDC(void) {
+s32 prng_rand(void) {
     RandState *st = (RandState *)0x80050000;
     u32 v;
 

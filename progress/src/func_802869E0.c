@@ -57,7 +57,7 @@ void func_8010D9EC(Anim *, Boss *);
 void func_8010E7D8(Boss *, void *);
 void update_object_rotation_matrix(Obj *);
 s32 flag_is_set(s32);
-u8 func_8026F8FC(void);
+u8 refresh_actor_line_of_sight_if_due(void);
 void set_actor_state(u8);
 void apply_actor_damage(void);
 void play_actor_anim(s32, s32);
@@ -67,7 +67,7 @@ void func_80274204(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
 void trace_and_record_floor_height(void);
 void update_current_actor_emitter_points(void);
-void func_802D2180(Obj *);
+void refresh_body_variant(Obj *);
 void start_level_entry(s32);
 
 extern Row209890 gLevels[];
@@ -103,14 +103,14 @@ void func_802869E0(void)
     if (flag_is_set(0x8A) == 0) {
         if (D_800458F0 == 1) {
             trace_and_record_floor_height();
-            func_802D2180(gBody);
+            refresh_body_variant(gBody);
         }
         return;
     }
     gCurrentScriptActor = make_pointer_from_halves(gActor->field94, gActor->field92);
     if (D_800458F0 == 1) {
         trace_and_record_floor_height();
-        func_802D2180(gBody);
+        refresh_body_variant(gBody);
         return;
     }
     if (gCurrentScriptActor->field170 == 0) {
@@ -134,7 +134,7 @@ void func_802869E0(void)
     if ((gActor->mode != 0xD && gActor->mode != 0xE) || gLevels[gLevelId].field8 == 1) {
         apply_actor_damage();
     }
-    if (func_8026F8FC() == 0) {
+    if (refresh_actor_line_of_sight_if_due() == 0) {
         return;
     }
     get_actor_yaw_difference();

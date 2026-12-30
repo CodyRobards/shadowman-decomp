@@ -62,7 +62,7 @@ extern void *jtbl_2150D0[];
 void stop_sound(s8 *);
 u32 randomNext(void);
 s32 attempt_actor_attack(s32);
-s32 func_8026F8FC(void);
+s32 refresh_actor_line_of_sight_if_due(void);
 s32 try_start_actor_attack(f32, s32);
 void set_actor_state(u8);
 s32 advance_actor_to_target_node(s32);
@@ -127,7 +127,7 @@ void func_80288780(void) {
         }
         gActor->unk1C = 0;
     }
-    if (!(u8)func_8026F8FC()) {
+    if (!(u8)refresh_actor_line_of_sight_if_due()) {
         return;
     }
 

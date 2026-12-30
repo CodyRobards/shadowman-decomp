@@ -70,7 +70,7 @@ typedef struct {
 
 void setMem();
 void trace_and_record_floor_height();
-void func_802D2180();
+void refresh_body_variant();
 s32 flag_is_set();
 void apply_actor_damage(void);
 void update_object_rotation_matrix();
@@ -87,7 +87,7 @@ s32 find_entry_at_body_by_kind();
 void func_8010D1A0();
 void append_candidate_entry();
 void *pick_random_candidate_entry();
-s32 func_8026F8FC();
+s32 refresh_actor_line_of_sight_if_due();
 void play_actor_state_animation();
 void transform_motion_point();
 void spawn_object();
@@ -153,7 +153,7 @@ void func_80278130(void)
         actor_1 = gActor;
         actor_1->flags &= ~0x10;
         trace_and_record_floor_height();
-        func_802D2180(gBody);
+        refresh_body_variant(gBody);
         return;
     }
     if (*(u8 *)(*(u8 **)((u8 *)gCurrentLevel + 0x14) + 0x3E) == 2) {
@@ -186,7 +186,7 @@ void func_80278130(void)
         if ((((u32)(temp_a1 - 0xD) >= 2) || gLevels[gLevelId].field8 == 1) && (temp_a1 != 0x14)) {
             apply_actor_damage();
         }
-        if ((func_8026F8FC() & 0xFF) == 0) {
+        if ((refresh_actor_line_of_sight_if_due() & 0xFF) == 0) {
             return;
         }
         get_actor_yaw_difference();

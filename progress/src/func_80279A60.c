@@ -79,7 +79,7 @@ void func_80274468(void);
 void func_802744E8(void);
 void playSound(s32, void *, s32);
 void stop_sound(s32, void *);
-u8 func_8026F8FC(void);
+u8 refresh_actor_line_of_sight_if_due(void);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
 void select_farthest_actor_node(void);
@@ -123,7 +123,7 @@ void func_80279A60(void) {
             gActor->mBC = *(f32 *)0x2143FC;
         }
     }
-    if (!func_8026F8FC()) {
+    if (!refresh_actor_line_of_sight_if_due()) {
         return;
     }
     if (gActor->m90 == 0) {

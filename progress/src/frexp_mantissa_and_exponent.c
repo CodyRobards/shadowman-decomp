@@ -1,5 +1,5 @@
 extern f64 fabs(f64);
-f64 func_80112040(f64 arg0, s32 *arg1) {
+f64 frexp_mantissa_and_exponent(f64 arg0, s32 *arg1) {
     f64 value;
     f64 result;
     f64 scale;

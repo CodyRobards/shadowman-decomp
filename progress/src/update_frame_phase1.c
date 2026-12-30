@@ -41,7 +41,7 @@ extern s32 D_80074BF0;
 extern s32 gCameraModeIndex;
 extern S_D_80075568_Layout gCamera;
 extern s32 D_8007AF94;
-extern u16 D_8007AFB4;
+extern u16 gLineOfSightTraceBudget;
 extern s32 D_8007B000;
 extern Vec3 gPrevCameraPos;
 extern u8 D_8007DB7E;
@@ -72,7 +72,7 @@ void update_frame_phase1(void)
       D_800305B0 = 1;
     }
   }
-  D_8007AFB4 = D_8003120E;
+  gLineOfSightTraceBudget = D_8003120E;
   if (D_8007B000 > D_8007AF94)
   {
     D_8007AF94 = D_8007B000;

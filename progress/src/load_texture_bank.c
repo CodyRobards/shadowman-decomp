@@ -25,14 +25,14 @@ s8 *setMem(s8 *, s8, s32);
 s32 texture_size_to_log2(s32);
 u16 decode_texture(s32 *, ImageEntry *);
 void rotate_indexed_texture_pixels_ccw(u8 *);
-void func_8022BB90(u8 *);
+void rotate_indexed_texture_pixels_180(u8 *);
 void rotate_indexed_texture_pixels_cw(u8 *);
 void mirror_indexed_texture_horizontally(u8 *);
 void func_8022BA1C(u8 *);
 void roll_indexed_texture_pixels_horizontally(ImageEntry *, u8);
 void roll_indexed_texture_rows(ImageEntry *, u8);
 void rotate_texture_pixels_ccw(u8 *);
-void func_8022BF74(u8 *);
+void rotate_texture_pixels_180(u8 *);
 void rotate_texture_pixels(u8 *);
 void mirror_texture_pixels_horizontally(u8 *);
 void mirror_texture_pixels_vertically(u8 *);
@@ -303,7 +303,7 @@ indexedWithHeader:
             case 6:
             case 23: rotate_indexed_texture_pixels_ccw((u8 *)&entries[i]); break;
             case 7:
-            case 24: func_8022BB90((u8 *)&entries[i]); break;
+            case 24: rotate_indexed_texture_pixels_180((u8 *)&entries[i]); break;
             case 8:
             case 25: rotate_indexed_texture_pixels_cw((u8 *)&entries[i]); break;
             case 9:
@@ -338,7 +338,7 @@ indexedWithoutHeader:
             READ_RGBA_LINK((&entries[i]), stream, sizeByte, 0xFFFF7FFF);
             switch ((u8)type) {
             case 14: rotate_texture_pixels_ccw((u8 *)&entries[i]); break;
-            case 15: func_8022BF74((u8 *)&entries[i]); break;
+            case 15: rotate_texture_pixels_180((u8 *)&entries[i]); break;
             case 16: rotate_texture_pixels((u8 *)&entries[i]); break;
             case 17: mirror_texture_pixels_horizontally((u8 *)&entries[i]); break;
             case 18: mirror_texture_pixels_vertically((u8 *)&entries[i]); break;

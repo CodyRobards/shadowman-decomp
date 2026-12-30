@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D2180(s32);                         /* extern */
+M2C_UNK refresh_body_variant(s32);                         /* extern */
 extern s32 D_800458F0;
 extern s32 gBody;
 
 void func_80287410(void) {
     if (D_800458F0 != 0) {
-        func_802D2180(gBody);
+        refresh_body_variant(gBody);
     }
 }
 

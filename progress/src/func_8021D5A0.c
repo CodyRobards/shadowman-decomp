@@ -44,7 +44,7 @@ extern void throttle_frame_rate(s32);
 extern void clear_screen_buffers(void);
 extern void flush_pending_other_mode_l(s32);
 extern void func_8022D5A0(void);
-extern void func_8022FAE8(void);
+extern void cleanup_stale_texture_table_entries(void);
 extern void func_80230AA0(void);
 extern void emit_pending_effect_mode_commands(void);
 extern void func_80246710(void);
@@ -133,7 +133,7 @@ void func_8021D5A0(void)
             gCurrentView();
         }
         flush_pending_other_mode_l(0x3F);
-        func_8022FAE8();
+        cleanup_stale_texture_table_entries();
         func_80230AA0();
 
         if (gSystemFlags & 1) {

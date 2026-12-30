@@ -45,7 +45,7 @@ extern s16 D_80036410[];
 s32 playSound(s16, Vec3_D6A0 *, s32);
 s32 randomNext(void);
 void update_object_rotation_matrix(Actor_D6A0 *);
-s32 func_8026F8FC(void);
+s32 refresh_actor_line_of_sight_if_due(void);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
 f32 absolute_yaw_difference(f32, f32);
@@ -79,7 +79,7 @@ void func_8028D6A0(void)
         return;
     }
     gActor->flags &= ~0x40;
-    if (!(u8)func_8026F8FC()) {
+    if (!(u8)refresh_actor_line_of_sight_if_due()) {
         return;
     }
     gActor->timer -= D_80052776;

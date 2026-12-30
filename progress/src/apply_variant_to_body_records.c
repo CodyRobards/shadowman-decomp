@@ -1,4 +1,4 @@
-void func_8022EEC4(void *arg0, s8 arg1) {
+void apply_variant_to_body_records(void *arg0, s8 arg1) {
     u32 var_a2;
     void *temp_a3;
     s8 *var_v1;

@@ -3,12 +3,12 @@ extern void buildYawMatrix(f32);
 extern void update_object_rotation_matrix(void *);
 extern void func_802685F4(void);
 extern u8 gYawMatrix[];
-extern f32 D_80044E94;
+extern f32 gUnderwaterYawAngle;
 extern u8 gCameraSweep[];
 extern u8 gCamera[];
 extern s32 gUnderwater;
 
-void func_802BAB68(void) {
+void apply_camera_sweep_transform(void) {
     u8 *src;
     u8 *dst;
     void *temp_a0;
@@ -30,12 +30,12 @@ void func_802BAB68(void) {
     *(f32 *)(dst + 0x28) = e;
     *(f32 *)(dst + 0x2C) = g;
     update_object_rotation_matrix(dst);
-    if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
-        buildYawMatrix(D_80044E94);
+    if ((gUnderwater != 0) && (gUnderwaterYawAngle != 0.0f)) {
+        buildYawMatrix(gUnderwaterYawAngle);
         temp_a0 = dst + 0x34;
         multiply_3x4_matrices(temp_a0, gYawMatrix, temp_a0);
         return;
     }
-    D_80044E94 = 0.0f;
+    gUnderwaterYawAngle = 0.0f;
 }
 

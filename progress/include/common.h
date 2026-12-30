@@ -902,3 +902,13 @@ struct SpriteBufferBlock {
     s16 capacity;
     u16 usedCount;
 };
+
+/* One 0x1C-byte DBOX record from the level stream (array at
+ * gCurrentLevel+0xC, count at gCurrentLevel+0x22, read by
+ * stream_level_dboxes): two shorts, then six floats whose individual
+ * axis roles are not yet pinned down. */
+typedef struct {
+    s16 unk00;
+    s16 unk02;
+    f32 values[6];
+} LevelDboxRecord;

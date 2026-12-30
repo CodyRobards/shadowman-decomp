@@ -5,7 +5,7 @@ extern u16 D_80052776; /* frame tick count subtracted from the countdown */
 extern void *gBody;
 extern BodyMotionActor *gCurrentBodyActor;
 extern BodyMotionBody *gCurrentBodyObject;
-void func_802D2180(void *);
+void refresh_body_variant(void *);
 void move_node_to_team_list(void *, s32);
 void accumulate_actor_velocity_and_move(void);
 
@@ -14,7 +14,7 @@ void accumulate_actor_velocity_and_move(void);
  * gCurrentBodyObject body pair that start_current_body_motion and
  * start_body_motion_from_spawn launch, reached through a behaviour
  * table). When the effect flag D_800458F0 is set it instead hands the
- * body to func_802D2180. Otherwise it steps the actor's sub-state:
+ * body to refresh_body_variant. Otherwise it steps the actor's sub-state:
  * state 0 puts the body node on team list 9 (if not already there) and
  * sets its height to the constant at 0x2142E0; state 1 advances the
  * actor by its animation velocity, counts the sub-state countdown
@@ -23,7 +23,7 @@ void accumulate_actor_velocity_and_move(void);
  */
 void update_body_motion_state(void) {
     if (D_800458F0 != 0) {
-        func_802D2180(gBody);
+        refresh_body_variant(gBody);
     } else {
         switch (gCurrentBodyActor->subState) {
         case 0:

@@ -3,7 +3,7 @@ s32 func_80108B30();
 s32 randomNext();
 s32 start_motion(void *, s32, s32, s32, s32, s32);
 s32 flag_is_set(s32);
-s32 func_802D2180(void *);
+s32 refresh_body_variant(void *);
 extern s32 D_80033CE0;
 extern s32 D_800458F0;
 extern void *gBody;
@@ -22,7 +22,7 @@ typedef struct {
 } __repair_record_D_8006A4FC;
 /**
  * Per-frame/table handler for the current body and actor, dispatched on the effect state word
- * D_800458F0: in state 1 it calls func_802D2180 on the body; in state 0 it clears the body's
+ * D_800458F0: in state 1 it calls refresh_body_variant on the body; in state 0 it clears the body's
  * sub-object fields if D_80033CE0 is set, resets the body height (and, when flag 0x20 is set, its
  * position from constants and motion 3 via start_motion), otherwise counts down the actor's s16 timer
  * at +0x9C — resetting it to 500 and sending a random effect message (6 or 7) when the actor float at
@@ -38,7 +38,7 @@ void update_actor_body_timers(void)
   void *actor;
   if (D_800458F0 == 1)
   {
-    func_802D2180(gBody);
+    refresh_body_variant(gBody);
   }
   if (D_800458F0 == 0)
   {
