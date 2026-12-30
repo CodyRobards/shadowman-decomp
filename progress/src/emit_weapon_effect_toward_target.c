@@ -7,66 +7,51 @@ typedef struct {
     s32 type;
     f32 len;
     s32 fx;
-    f32 spinScale;
-    f32 spinDrag;
+    f32 a;
+    f32 b;
     f32 life;
 } Emitter;
 typedef struct { f32 m[3][3]; u8 pad24[0x1C]; } Bone;
 typedef struct { u8 pad0[0x40]; Bone *bones; } Model;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0xCB]; Model *model; } Player;
-f64 cos(f64);
-void normalizeVec(Vec3 *);
-void transform_motion_point(Model *, s32, Vec3 *, Vec3 *);
-void spawn_spin_particle(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
-void spawn_effect_at(Vec3 *, Vec3 *, void *, s32, s32, s32);
-extern u8 gWeaponSpawnDefs[][0x20];
-extern Player *gActor;
+f64 func_8011B910(f64);
+void func_80234B70(Vec3 *);
+void func_8023E724(Model *, s32, Vec3 *, Vec3 *);
+void func_802A1A98(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
+void func_802A5EC4(Vec3 *, Vec3 *, void *, s32, s32, s32);
+extern u8 D_2177EC[][0x20];
+extern Player *D_8007AFF8;
 
-/**
- * Spawns a weapon effect from the emitter bone. The emitter's local offset is
- * transformed into world space and its direction rotated by the bone matrix;
- * the effect is aimed at the target when the target direction lies inside the
- * emitter's angle cone (cosine test), otherwise along the bone axis. A
- * spinning particle is also spawned when the emitter has an effect index.
- */
-void emit_weapon_effect_toward_target(Emitter *emitter, Vec3 *target) {
-    Vec3 spawnPos;
-    Vec3 boneAxis;
-    Vec3 spinVel;
-    Vec3 toTarget;
-    Vec3 *localDir;
-    f32 (*boneMatrix)[3];
-    f32 dirX;
-    f32 dirY;
-    f32 dirZ;
-    f32 m00;
-    f32 m01;
-    f32 m02;
-    f32 axisXTerm;
-    f32 oy;
-    f32 oz;
+void func_8010E590(Emitter *e, Vec3 *target) {
+    Vec3 pos;
+    Vec3 axis;
+    Vec3 vel;
+    Vec3 d;
+    Vec3 *in;
+    f32 (*m)[3];
+    f32 x, y, z, a, b, c, p, oy, oz;
 
-    transform_motion_point(gActor->model, emitter->bone, &emitter->pos, &spawnPos);
-    localDir = &emitter->dir;
-    boneMatrix = ((Bone *)(emitter->bone * sizeof(Bone) + (s32)gActor->model->bones))->m;
-    dirX = localDir->x;
-    dirY = localDir->y;
-    dirZ = localDir->z;
-    m00 = boneMatrix[0][0]; m01 = boneMatrix[0][1]; m02 = boneMatrix[0][2];axisXTerm = dirX * m00; boneAxis.y = dirX * boneMatrix[1][0] + dirY * boneMatrix[1][1] + dirZ * boneMatrix[1][2]; boneAxis.z = dirX * boneMatrix[2][0] + dirY * boneMatrix[2][1] + dirZ * boneMatrix[2][2];
-    toTarget.x = target->x - spawnPos.x;
-    toTarget.y = target->y - spawnPos.y;
-    toTarget.z = target->z - spawnPos.z;
-    boneAxis.x = axisXTerm + dirY * m01 + dirZ * m02;
-    normalizeVec(&toTarget);
-    if ((f32)cos(emitter->angle * 0.017453294f) <= fabs(toTarget.x * boneAxis.x + toTarget.y * boneAxis.y + toTarget.z * boneAxis.z)) {
-        spawn_effect_at(&spawnPos, &toTarget, gWeaponSpawnDefs[emitter->type], 0, 1, gActor->unk40);
+    func_8023E724(D_8007AFF8->model, e->bone, &e->pos, &pos);
+    in = &e->dir;
+    m = ((Bone *)(e->bone * sizeof(Bone) + (s32)D_8007AFF8->model->bones))->m;
+    x = in->x;
+    y = in->y;
+    z = in->z;
+    a = m[0][0]; b = m[0][1]; c = m[0][2];p = x * a; axis.y = x * m[1][0] + y * m[1][1] + z * m[1][2]; axis.z = x * m[2][0] + y * m[2][1] + z * m[2][2];
+    d.x = target->x - pos.x;
+    d.y = target->y - pos.y;
+    d.z = target->z - pos.z;
+    axis.x = p + y * b + z * c;
+    func_80234B70(&d);
+    if ((f32)func_8011B910(e->angle * 0.017453294f) <= fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
+        func_802A5EC4(&pos, &d, D_2177EC[e->type], 0, 1, D_8007AFF8->unk40);
     } else {
-        spawn_effect_at(&spawnPos, &boneAxis, gWeaponSpawnDefs[emitter->type], 0, 1, gActor->unk40);
+        func_802A5EC4(&pos, &axis, D_2177EC[e->type], 0, 1, D_8007AFF8->unk40);
     }
-    spinVel.x = 0.0f;
-    spinVel.y = emitter->len;
-    spinVel.z = 0.0f;
-    if (emitter->fx != -1) {
-        spawn_spin_particle(&spawnPos, &boneAxis, &spinVel, emitter->fx, emitter->spinScale, emitter->spinDrag, (u32)emitter->life);
+    vel.x = 0.0f;
+    vel.y = e->len;
+    vel.z = 0.0f;
+    if (e->fx != -1) {
+        func_802A1A98(&pos, &axis, &vel, e->fx, e->a, e->b, (u32)e->life);
     }
 }

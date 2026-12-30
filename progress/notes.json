@@ -162195,15 +162195,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:317ef179cceb350a8074627f3d8567dbe0171cb05e78601bc9378d691a8af4ba"
  },
  {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Not matched. Best 7151 (51%). Target frame is -0x70 and saves $s0, $s1, $s2, $ra (offsets 0x60-0x6c); my draft used -0x60 with fewer saves, so stack layout is the first thing to fix. func_8023E724 writes 12 bytes at its $a3 pointer (+0,+4,+8), so the local vector is probably at sp+0x20 (target uses addiu $a3,$sp,0x20), not 0x18. Next step: get the frame right first (sp+0x20 vector, separate 12-byte vector at sp+0x50), then fix $s register assignment. Check the fabs branch (func_8011B910 arg is a double from arg0+0x1C times *(0x1020D0)) before judging order.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795538215.1317217,
-  "score_before": 7151,
-  "score_after": 7151,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
   "function": "build_instance_vertex_lights",
   "text": "Best candidate remains score 2248 (verified). Stack/layout mismatch at entry: target frame 0x20, candidate 0x28 and allocates s1 instead of s0; target 98 instructions, 52 diff rows. Tried address hoists, signedness, branch inversion, pointer temporaries, callee signature cleanup, and entry scheduling scope; no improvement, scope worsened to 3173. A stub trial worsened to 9660 and was discarded. Next step: inspect target assembly and prototype/struct field types to reduce live locals and frame from 0x28 to 0x20; several autopilot local repairs remain unexplored.",
   "by": "codex-gpt-6-luna-low-7",
@@ -162222,30 +162213,12 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:317ef179cceb350a8074627f3d8567dbe0171cb05e78601bc9378d691a8af4ba"
  },
  {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Releasing without a match. Reason it can't get closer this session: the draft is 93 instructions against a 146-instruction target, and the first differing row is the frame (-0x70 vs -0x60) with the saved registers at different offsets, so every later offset and register is downstream of that. The saved best (7151) is kept. Next step: set the frame to -0x70 and saves at 0x60/0x64/0x68/0x6c, move the local vector to sp+0x20, then compile once and reread the diff before editing the arithmetic chain.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795857264.9385316,
-  "score_before": 7151,
-  "score_after": 7151,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
   "function": "build_instance_vertex_lights",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not attempted in this session (budget). Start from the saved 2248 candidate. Known residual: target frame is 0x20 with one callee-saved reg ($s0), candidate uses 0x28 and $s1. Target's D_80069848 / D_80069880 address loads are scheduled differently (lui $v0,%hi(D_80069848) in target vs D_80069880 in the draft). Next step: fix the frame size first by reducing live pointer temporaries across the func_80239864/func_80239C38 calls, then re-check the address loads.",
   "by": "claude-haiku-low-4",
   "created_at": 1795941708.5061674,
   "score_before": 800,
   "score_after": 800
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Stuck at 6761 (saved best 6580). Two compiles this claim, no improvement: enlarging sp20 to f32[4] changed nothing. Target frame is -0x70 with saves at 0x60-0x6c; every candidate so far gives -0x60, and the callee func_8023E724 writes sp+0x20..+0x28, so the output buffer is likely part of a larger struct or array with a different base. Untested next step: model sp+0x20..+0x58 as one struct (or f32[10]) with padding, pass &s.unk_00 to func_8023E724, and check the frame with compile_and_diff before any register work.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795947877.8914523,
-  "score_before": 6580,
-  "score_after": 6580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
   "function": "build_instance_vertex_lights",
@@ -162318,32 +162291,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:317ef179cceb350a8074627f3d8567dbe0171cb05e78601bc9378d691a8af4ba"
  },
  {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed after this session had used its 3 compiled claims. No new findings.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796504730.861162,
-  "score_before": 4124,
-  "score_after": 4124
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Saved best 2955 (rev f9e3741e). Rot block: target computes y-row adds+store (0x34) first, then z-row adds+store (0x38), x-row adds last (store 0x30 in jal delay slot area), with x products interleaved. Tried helper variants: direct stores y/z/x (3409), temps y/z/x then stores (3070), direct x/y/z (3549), direct z/y/x (3559) - all worse than 2955. Knowledge-note form (x,y temps; out->z direct; out->x/y) remains best. Next step: try direct (non-helper) assignments at call site with a f32* matrix local, and/or change d computation order to x,y,z (candidate is z,x,y) - remaining diffs also include tail func_802A1A98 arg conversion (target trunc.w.s via $ft2/mfc1 + or 0x80000000, candidate swc1 $f1 to 0x34 area).",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796554195.0153751,
-  "score_before": 3247,
-  "score_after": 2955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Best remains 2955 (rev f9e3741e0bc306b644f3), not the last worse 3625 candidate. A standalone cval temp fixed the final manual float-to-u32 conversion shape (target mfc1/sw instead of swc1), but the rot rewrite still diverges in FPR scheduling/register allocation and leaves ~10 extra matrix loads. Earlier attempts interleaving axis.z/y/x assignments or using flattened m[3..5] indexing scored 7296, 3610, 4029 and did not beat best. Next step: restore saved_best and test a focused temp/scheduling repair in the rot block only; preserve the cval improvement. Target has addiu v1,s1,0xc then lwc1 f4,4(v1)/lwc1 f5,8(v1) while accumulating first row, and axis.x/y/z stores at sp+30/+34/+38. Candidate's best differs from FPR allocation and store ordering; no structural mismatch elsewhere.\nRestored saved_best once, then separately tested interleaved axis assignment, flattened m[] indexing, and a block-local cval for the final manual float-to-u32 conversion.\ncval conversion fixed its local mfc1/sw rows. Rot rewrites worsened scores (7296, 3610, 4029, 3625) and produced extra matrix loads. Best stayed 2955.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796613426.4722114,
-  "score_before": 5951,
-  "score_after": 2955,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
   "function": "transform_and_clip_vertices",
   "text": "Saved best (545, m2c-style raw pointers) is still best. Clean typed rewrites tried this claim: (1) XfVtx{f32 x,y,z; s32 clip} / SVec3{s16 x,y,z} / Cam struct (scaleX@0xCC, scaleY@0xD4, offX@0xE0, offY@0xE4, aspect@0x104), walking pointers src++/v++/s++, u16 and/or masks, nearZ loaded at loop top: 1385, same 139-instruction count, but GCC doesn't split v+4/src+4/s+4 pointers and the 0x20262C load is hoisted before lui D_8005EA2C (target has it after). (2) Indexed v[i]/src[i]/s[i] with nearZ inline: 4590. (3) Explicit split pointers vy=&v->y, srcz=&src->z, sz=&s->z in a do-while: 3300 (needs an s0 spill, 145 instructions). Next step: from saved best, move the `temp_ft1 = *(f32*)0x20262C` load to the use site inside the loop. It may still hoist, but after the lui t8 (body order), which matches the target preheader.",
   "by": "claude-opus-5-5-high-1",
@@ -162351,15 +162298,6 @@
   "score_before": 545,
   "score_after": 545,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:cddcee5ece5fa3594328447e118d067c1a4f7ad12dfd44d5b75afe17fca8f196"
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Best 2006 (rev e140b6f7d8986f9dcfec): swapped pointer-add order in rot call to ((bone<<6)+(s32)mtx) fixed addu $v0,$v0,$v1. Remaining 35 rows: rot scheduling/register allocation. Target loads x-row matrix elements (idx0,1,2) and computes ix*idx0 before storing axis.y, interleaves z-row terms, delays axis.z/axis.x stores (swc1 $f2,0x30($sp) just before normalize call); iy in $f4/iz in $f5 vs ours swapped. Tried: rot assignment permutations yxz=2020 (improves region, rev 1500ee06cb4a38aa74b6), xyz=2051, xzy=2037; inline block spelling 2396; no-ix-locals 2730; row temps ry/rz/rx 3128; flat f32* indices equal; removing temp4/temp3 assignments worse/equal. Also later: axis.x-derived float->u32 conversion wants trunc.w.s $f8/mfc1 $v1 (ours $f6/swc1) and missing add.s rows in dot product accumulation \u2014 tied to same FP allocation cascade.\npointer-add swap (2036->2006); rot permutations yxz 2020/xyz 2051/xzy 2037; inline block 2396; direct in-> fields 2730; row temps 3128; flat indices equal; temp removals equal/worse\nbest retained 2006; yxz regional variant (1500ee06cb4a38aa74b6) improves rotation region but scores 2020 overall",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796868034.0613759,
-  "score_before": 2006,
-  "score_after": 2006,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
   "function": "transform_and_clip_vertices",
@@ -162380,24 +162318,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
  },
  {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Baseline 2006 retained (e140b6f7). try_local_repairs variants equal/worse. Removing ix/iy/iz preloads in rot() =2715 worse, reverted. First diff row24: target iy->f4, iz->f5 interleaved with m[1] muls and pre-loads m[0] row (f2,f7,f6) before storing axis.y; candidate iy->f5, iz->f4, loads m[2] row earlier. Later: target mfc1/sw for float->int c conversion (0x18 sp) vs candidate swc1.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796875221.6020925,
-  "score_before": 2131,
-  "score_after": 2006,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Saved best 2006 (rev e140b6f7). Tried: rot without cached locals (2715), reversed local load order (2006 neutral), rot store orders x,y,z (2051) z,y,x (2052), plain d.x/d.y/d.z subtractions removing temp3/temp4 (2356, 144 insns). Target rot is 3x3 row-major y,z,x with in-components in f12-f14 interleaved by scheduler. Next step: investigate rows 50+ (angle/fabs compare, vel build, fx conversion trunc/mfc1 $f8 vs $f6) and frame locals order pos/axis/vel/d \u2014 candidate stack offsets diverge after rot.\nrot variants (2715/2006/2051/2052); plain d subtractions (2356)\nall worse or neutral vs saved 2006",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796890086.201503,
-  "score_before": 2715,
-  "score_after": 2006,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
   "function": "transform_and_clip_vertices",
   "text": "Best rev 3fc533bbca862b56bbac score 80. Only diff: preheader lui order (target lui $t8 D_8005EA2C before lui $at/lwc1 k; candidate reversed). Rest identical. k must remain pre-loop temp. Increment order i++,scr++,v++,out++ load-bearing.\nIncrement permutations; hoisted vp; direct global field access; k temp inside loop; inline absolute reads; dead early vp assign.\nIncrement permutation i,scr,v,out -> 80. Direct D_8005EA2C-> : 675. k inside loop after vp: 1035 correct lui order but load not hoisted. Inline const reads: 1185. Dead early vp assign: identical 80.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -162407,15 +162327,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:cddcee5ece5fa3594328447e118d067c1a4f7ad12dfd44d5b75afe17fca8f196"
  },
  {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Saved 2f3ccb9a1633408fff95 at 1468 (2006 baseline). Stage row x product 0 and remaining x coefficients before y store, then complete row x after row z. Delaying y store until after calculating z scored 3133, staging complete x formula 2633. Consolidating callee branch with swapped dot last operands scored 2883; staging final call arguments via locals 3101. Next step: vary only the ordering of the three new first-row temporary declarations against 1468 to match target coefficient loads 4, 0, 8 and inspect unchanged trunc/mfc1/sw residual.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797039466.513206,
-  "score_before": 2883,
-  "score_after": 1468,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
   "function": "transform_and_clip_vertices",
   "text": "Saved 3fc533bbca862b56bbac rechecked at 80, solely preheader order of the camera pointer's LUI versus absolute constant LUI/LWC1. Explicit camera-global address before k restores order but costs a full address ADDIU and related register changes (325); register qualifier unchanged, volatile absolute load 580; k in loop 1035. Claim auto-ended. Next step: examine loop and scheduler dumps for the saved revision to see whether the global LUI is ordered before k prior to scheduling; use that to choose an address-hoist or scheduler hypothesis.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -162423,15 +162334,6 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:cddcee5ece5fa3594328447e118d067c1a4f7ad12dfd44d5b75afe17fca8f196"
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Best candidate 469a6364adbd scores 941 (rechecked). Residual is FPU regalloc + operand order in the inlined rot(): target row z is `ix*m[2][0] + iy*m[2][1] + iz*m[2][2]` (assembly F224-F250 loads 0x1c before 0x20), while the candidate writes `ix*m[2][0] + iz*m[2][2] + iy*m[2][1]` and therefore loads 0x20 first. Row 1 also shows iy/iz in swapped FPRs (target f4/f5, candidate f5/f4). Target defers the x-row products (F238, F248) until after the z store and stores axis.x last (F294); the trunc.w.s result goes through mfc1/sw to 0x18($sp), not swc1. Try the row-z natural operand order first; it may also align the iy/iz registers. Prior orderings (delayed y store, complete-x staging, swapped dot operands) were all worse than 941.",
-  "by": "opencode-hy4-flash-7",
-  "created_at": 1797458763.1598876,
-  "score_before": 941,
-  "score_after": 941,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
   "function": "transform_and_clip_vertices",
@@ -162474,24 +162376,6 @@
   "created_at": 1795859389.6061702,
   "score_before": 950,
   "score_after": 950
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Claim handoff: baseline/current score 6580. Frame mismatch is likely allocated local arrays need force sp20 at +0x20: draft's frame -0x60 despite sp20[3]->[4] neutral (revision c43b9db62b43e9892e34). Compile diff confirms target frame -0x70, saves s1/s0/s2/ra at 0x64/60/68/6c, while candidate -0x60, offsets 0x54/50/58/5c; output buffer arg target sp+0x20 vs candidate sp+0x18. Enlarging sp20 to 4 had no effect. Candidate only 93/146 insns, many locals/calls optimized away. Objective one compiling candidate achieved; no improvement. Preserve best.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795939738.6486433,
-  "score_before": 7151,
-  "score_after": 6580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Resume baseline saved best; widening the affine-output local array from 3 to 7 floats improved score 6761\u21926753 but still leaves frame -0x80, as the compiler also allocates its own array slot. Target frame -0x70; outputs at sp+0x34/+0x38, scratch vector at sp+0x50. The present local arrangement places these around +0x28/+0x30/+0x48 and wrong frame. Next step: model sp+0x34 through +0x58 as one f32[10] object with the first output at index 0, second at index 1, and scratch at index 7, then verify frame/register order.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795940328.1924846,
-  "score_before": 6580,
-  "score_after": 6580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
   "function": "build_transition_lists_for_instance",
@@ -162548,32 +162432,6 @@
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
  },
  {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released unworked. The saved candidate fails to compile (undeclared D_2177EC and a bad fabs call in the candidate source). Next step: fix those declarations first, then check the frame size (target -0x70).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796289244.7274623,
-  "score_before": 4233,
-  "score_after": 4233
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Saved candidate did not compile (undeclared D_2177EC, implicit fabs). One compile with those fixed (extern s32 D_2177EC; f64 fabs(f64) prototype; dropped the do-while wrappers) compiles, score 5062, worse than saved best 4233. Target frame is -0x70 with saves at 0x60-0x6c and the output buffer at sp+0x20; my draft uses -0x68 and sp+0x18, so the frame layout is the main gap. Next step: add a 4-byte pad or one extra local so the frame becomes -0x70 with the sp20 buffer at +0x20, then re-check the two mul.s/lwc1 blocks.\ncompile fixes: extern s32 D_2177EC, fabs prototype, removed do-while wrappers\ncompiles; score 5062, worse than saved 4233",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796296713.848393,
-  "score_before": 5062,
-  "score_after": 5062,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Fixed the saved draft's compile errors (extern s32 D_2177EC; dropped do-while wrappers; fabs still implicit, gives a warning). It compiles at 5062, worse than saved best 4233. Target frame is -0x70 (saves at 0x60-0x6c); the draft uses -0x68 and puts the output buffer at sp+0x18 where the target has sp+0x20. Next step: add a 4-byte pad local (or move sp20 to sp+0x20) so the frame becomes -0x70, then recheck the stack offsets against the saved best before changing any math.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796297757.6028924,
-  "score_before": 5062,
-  "score_after": 5062,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
   "function": "transform_and_clip_vertices",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile in this session (session capacity low-effort). Saved best 1260 per handoff; the target's early `lui $t8,%hi(D_8005EA2C)` hoist and bc1tl target label remain the first residual. Next step: start from saved_best, not the m2c draft (the draft does not compile: undeclared D_80061A10/D_8005EA2C).",
   "by": "claude-haiku-low-38",
@@ -162625,15 +162483,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:8f98849e1386e2e6dad43d293097d9ff29d3f33ed69752318e897f662ac9ae48"
  },
  {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Fixed the saved draft's compile error (extern s32 D_2177EC instead of char array). It compiles at 4849 (rev db1f2e45bad61a5581f5), worse than saved best 4124 (8b76b07cea1e53ba3b4f). Target frame is -0x70 (saves at 0x60-0x6c); the draft uses -0x68 and places the output buffer at sp+0x18 where the target uses sp+0x20. The target also computes the dot products as separate lwc1 loads interleaved with mul.s, and the draft's fabs is implicit (warning). Next step: fix the stack layout (buffer at sp+0x20, frame -0x70) before touching the arithmetic order, and declare fabs with a proper prototype.\nextern s32 D_2177EC declaration fix\ncompiles at 4849, worse than saved 4124",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796352010.1457446,
-  "score_before": 4849,
-  "score_after": 4849,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
   "function": "transform_and_clip_vertices",
   "text": "Saved best rev 6e0b105b6729ecfaaa75 (score 545) stands; rechecked. Tried: (a) do/while instead of goto loop -> 2365; (b) staged narrow store -> 545 unchanged; (c) compound operand split -> compile error; (d) moving `var_t5 = 0` before `var_t7 = 0xFF` -> 750, worse (the lw $a1,%lo(D_8005EA2C) row is extra). Not yet tried: the target's `move $t1,$a1` / `move $t6,$zero` / `move $t5,$zero` register setup order, which is the first differing block. Next step (untested): restructure the head of the function so the arg1 pointer is copied into a local before the table loads.",
   "by": "claude-haiku-low-38",
@@ -162649,15 +162498,6 @@
   "created_at": 1796360025.1882102,
   "score_before": 570,
   "score_after": 570
- },
- {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "Revision 567852f7edc8c5aee7b0, score 3247 (from 4124; real C, drops the volatile pads). Frame/locals right: four Vec{f32 x,y,z} at sp20/30/40/50 (pos, axis, vel, d). Typed arg struct; func_802A1A98 takes 7 args (..., f32, f32, u32 via hand-written 2^31 conversion at 0x1020D4); writing func_802A5EC4 in both if/else arms helped (4235->3375). Rotation is a static inline 3x3 helper; storing x,y after z through temps gave 3247. Tried: scalar local copies of in->x/y/z and open-coded block (worse or no gain; one open-coded block variant not judged before claim ended), result via local Vec (4897). Next step: target stores axis y, then z, then x late; try helper with out->y first computed from an x temp (x temp; out->y=...; out->z=...; out->x=x) with matrix pointer passed as Mtx struct indexed model->mtx[arg0->bone] instead of byte arithmetic.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796505733.78108,
-  "score_before": 4235,
-  "score_after": 3247,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  },
  {
   "function": "transform_and_clip_vertices",
@@ -163227,15 +163067,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:3e5bbc4281a1b7882068c7eaac2be543966a23a56300c7fff4ac1ed25a8f64fc"
  },
  {
-  "function": "emit_weapon_effect_toward_target",
-  "text": "check_for_pc: 0 errors, 1 pointer-size warning \u2014 the (s32) cast of gActor->model->bones in the boneMatrix index arithmetic. Kept deliberately: it is the match-required form (integer byte-offset addition); rewriting as pointer arithmetic risks changing SN64 codegen. All other casts are genuine (f32)cos and (u32)life conversions.",
-  "by": "opencode-muse-ember-1.1-7",
-  "created_at": 1798609098.8626342,
-  "score_before": 2035,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f0ecbde740e54b73622409123823800a33cd9e65845c28c7a209e545b5473cbc:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
- },
- {
   "function": "compact_texture_slots_once",
   "text": "PC check: 0 errors, 0 pointer-size warnings. Slot data field changed s32 -> void * (same 4-byte MIPS layout), removing int/pointer casts; still matches. The raw memcpy at 0x80103480 was renamed game_memcpy but another agent reverted it while reworking that function, so this file keeps the assembly name func_80103480 in its prototype/call (see header comment).",
   "by": "opencode-muse-ember-1.1-3",
@@ -163243,5 +163074,174 @@
   "score_before": 150,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f0ecbde740e54b73622409123823800a33cd9e65845c28c7a209e545b5473cbc:c35ba9672ef7da764938446603521d472abbcbcf28299f0e60dc43ff237fe684"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Not matched. Best 7151 (51%). Target frame is -0x70 and saves $s0, $s1, $s2, $ra (offsets 0x60-0x6c); my draft used -0x60 with fewer saves, so stack layout is the first thing to fix. func_8023E724 writes 12 bytes at its $a3 pointer (+0,+4,+8), so the local vector is probably at sp+0x20 (target uses addiu $a3,$sp,0x20), not 0x18. Next step: get the frame right first (sp+0x20 vector, separate 12-byte vector at sp+0x50), then fix $s register assignment. Check the fabs branch (func_8011B910 arg is a double from arg0+0x1C times *(0x1020D0)) before judging order.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795538215.1317217,
+  "score_before": 7151,
+  "score_after": 7151,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Releasing without a match. Reason it can't get closer this session: the draft is 93 instructions against a 146-instruction target, and the first differing row is the frame (-0x70 vs -0x60) with the saved registers at different offsets, so every later offset and register is downstream of that. The saved best (7151) is kept. Next step: set the frame to -0x70 and saves at 0x60/0x64/0x68/0x6c, move the local vector to sp+0x20, then compile once and reread the diff before editing the arithmetic chain.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795857264.9385316,
+  "score_before": 7151,
+  "score_after": 7151,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Stuck at 6761 (saved best 6580). Two compiles this claim, no improvement: enlarging sp20 to f32[4] changed nothing. Target frame is -0x70 with saves at 0x60-0x6c; every candidate so far gives -0x60, and the callee func_8023E724 writes sp+0x20..+0x28, so the output buffer is likely part of a larger struct or array with a different base. Untested next step: model sp+0x20..+0x58 as one struct (or f32[10]) with padding, pass &s.unk_00 to func_8023E724, and check the frame with compile_and_diff before any register work.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795947877.8914523,
+  "score_before": 6580,
+  "score_after": 6580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked: claimed after this session had used its 3 compiled claims. No new findings.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796504730.861162,
+  "score_before": 4124,
+  "score_after": 4124
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Saved best 2955 (rev f9e3741e). Rot block: target computes y-row adds+store (0x34) first, then z-row adds+store (0x38), x-row adds last (store 0x30 in jal delay slot area), with x products interleaved. Tried helper variants: direct stores y/z/x (3409), temps y/z/x then stores (3070), direct x/y/z (3549), direct z/y/x (3559) - all worse than 2955. Knowledge-note form (x,y temps; out->z direct; out->x/y) remains best. Next step: try direct (non-helper) assignments at call site with a f32* matrix local, and/or change d computation order to x,y,z (candidate is z,x,y) - remaining diffs also include tail func_802A1A98 arg conversion (target trunc.w.s via $ft2/mfc1 + or 0x80000000, candidate swc1 $f1 to 0x34 area).",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796554195.0153751,
+  "score_before": 3247,
+  "score_after": 2955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Best remains 2955 (rev f9e3741e0bc306b644f3), not the last worse 3625 candidate. A standalone cval temp fixed the final manual float-to-u32 conversion shape (target mfc1/sw instead of swc1), but the rot rewrite still diverges in FPR scheduling/register allocation and leaves ~10 extra matrix loads. Earlier attempts interleaving axis.z/y/x assignments or using flattened m[3..5] indexing scored 7296, 3610, 4029 and did not beat best. Next step: restore saved_best and test a focused temp/scheduling repair in the rot block only; preserve the cval improvement. Target has addiu v1,s1,0xc then lwc1 f4,4(v1)/lwc1 f5,8(v1) while accumulating first row, and axis.x/y/z stores at sp+30/+34/+38. Candidate's best differs from FPR allocation and store ordering; no structural mismatch elsewhere.\nRestored saved_best once, then separately tested interleaved axis assignment, flattened m[] indexing, and a block-local cval for the final manual float-to-u32 conversion.\ncval conversion fixed its local mfc1/sw rows. Rot rewrites worsened scores (7296, 3610, 4029, 3625) and produced extra matrix loads. Best stayed 2955.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796613426.4722114,
+  "score_before": 5951,
+  "score_after": 2955,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Best 2006 (rev e140b6f7d8986f9dcfec): swapped pointer-add order in rot call to ((bone<<6)+(s32)mtx) fixed addu $v0,$v0,$v1. Remaining 35 rows: rot scheduling/register allocation. Target loads x-row matrix elements (idx0,1,2) and computes ix*idx0 before storing axis.y, interleaves z-row terms, delays axis.z/axis.x stores (swc1 $f2,0x30($sp) just before normalize call); iy in $f4/iz in $f5 vs ours swapped. Tried: rot assignment permutations yxz=2020 (improves region, rev 1500ee06cb4a38aa74b6), xyz=2051, xzy=2037; inline block spelling 2396; no-ix-locals 2730; row temps ry/rz/rx 3128; flat f32* indices equal; removing temp4/temp3 assignments worse/equal. Also later: axis.x-derived float->u32 conversion wants trunc.w.s $f8/mfc1 $v1 (ours $f6/swc1) and missing add.s rows in dot product accumulation \u2014 tied to same FP allocation cascade.\npointer-add swap (2036->2006); rot permutations yxz 2020/xyz 2051/xzy 2037; inline block 2396; direct in-> fields 2730; row temps 3128; flat indices equal; temp removals equal/worse\nbest retained 2006; yxz regional variant (1500ee06cb4a38aa74b6) improves rotation region but scores 2020 overall",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796868034.0613759,
+  "score_before": 2006,
+  "score_after": 2006,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Baseline 2006 retained (e140b6f7). try_local_repairs variants equal/worse. Removing ix/iy/iz preloads in rot() =2715 worse, reverted. First diff row24: target iy->f4, iz->f5 interleaved with m[1] muls and pre-loads m[0] row (f2,f7,f6) before storing axis.y; candidate iy->f5, iz->f4, loads m[2] row earlier. Later: target mfc1/sw for float->int c conversion (0x18 sp) vs candidate swc1.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796875221.6020925,
+  "score_before": 2131,
+  "score_after": 2006,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Saved best 2006 (rev e140b6f7). Tried: rot without cached locals (2715), reversed local load order (2006 neutral), rot store orders x,y,z (2051) z,y,x (2052), plain d.x/d.y/d.z subtractions removing temp3/temp4 (2356, 144 insns). Target rot is 3x3 row-major y,z,x with in-components in f12-f14 interleaved by scheduler. Next step: investigate rows 50+ (angle/fabs compare, vel build, fx conversion trunc/mfc1 $f8 vs $f6) and frame locals order pos/axis/vel/d \u2014 candidate stack offsets diverge after rot.\nrot variants (2715/2006/2051/2052); plain d subtractions (2356)\nall worse or neutral vs saved 2006",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796890086.201503,
+  "score_before": 2715,
+  "score_after": 2006,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Saved 2f3ccb9a1633408fff95 at 1468 (2006 baseline). Stage row x product 0 and remaining x coefficients before y store, then complete row x after row z. Delaying y store until after calculating z scored 3133, staging complete x formula 2633. Consolidating callee branch with swapped dot last operands scored 2883; staging final call arguments via locals 3101. Next step: vary only the ordering of the three new first-row temporary declarations against 1468 to match target coefficient loads 4, 0, 8 and inspect unchanged trunc/mfc1/sw residual.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797039466.513206,
+  "score_before": 2883,
+  "score_after": 1468,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Best candidate 469a6364adbd scores 941 (rechecked). Residual is FPU regalloc + operand order in the inlined rot(): target row z is `ix*m[2][0] + iy*m[2][1] + iz*m[2][2]` (assembly F224-F250 loads 0x1c before 0x20), while the candidate writes `ix*m[2][0] + iz*m[2][2] + iy*m[2][1]` and therefore loads 0x20 first. Row 1 also shows iy/iz in swapped FPRs (target f4/f5, candidate f5/f4). Target defers the x-row products (F238, F248) until after the z store and stores axis.x last (F294); the trunc.w.s result goes through mfc1/sw to 0x18($sp), not swc1. Try the row-z natural operand order first; it may also align the iy/iz registers. Prior orderings (delayed y store, complete-x staging, swapped dot operands) were all worse than 941.",
+  "by": "opencode-hy4-flash-7",
+  "created_at": 1797458763.1598876,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Claim handoff: baseline/current score 6580. Frame mismatch is likely allocated local arrays need force sp20 at +0x20: draft's frame -0x60 despite sp20[3]->[4] neutral (revision c43b9db62b43e9892e34). Compile diff confirms target frame -0x70, saves s1/s0/s2/ra at 0x64/60/68/6c, while candidate -0x60, offsets 0x54/50/58/5c; output buffer arg target sp+0x20 vs candidate sp+0x18. Enlarging sp20 to 4 had no effect. Candidate only 93/146 insns, many locals/calls optimized away. Objective one compiling candidate achieved; no improvement. Preserve best.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795939738.6486433,
+  "score_before": 7151,
+  "score_after": 6580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Resume baseline saved best; widening the affine-output local array from 3 to 7 floats improved score 6761\u21926753 but still leaves frame -0x80, as the compiler also allocates its own array slot. Target frame -0x70; outputs at sp+0x34/+0x38, scratch vector at sp+0x50. The present local arrangement places these around +0x28/+0x30/+0x48 and wrong frame. Next step: model sp+0x34 through +0x58 as one f32[10] object with the first output at index 0, second at index 1, and scratch at index 7, then verify frame/register order.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795940328.1924846,
+  "score_before": 6580,
+  "score_after": 6580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released unworked. The saved candidate fails to compile (undeclared D_2177EC and a bad fabs call in the candidate source). Next step: fix those declarations first, then check the frame size (target -0x70).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796289244.7274623,
+  "score_before": 4233,
+  "score_after": 4233
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Saved candidate did not compile (undeclared D_2177EC, implicit fabs). One compile with those fixed (extern s32 D_2177EC; f64 fabs(f64) prototype; dropped the do-while wrappers) compiles, score 5062, worse than saved best 4233. Target frame is -0x70 with saves at 0x60-0x6c and the output buffer at sp+0x20; my draft uses -0x68 and sp+0x18, so the frame layout is the main gap. Next step: add a 4-byte pad or one extra local so the frame becomes -0x70 with the sp20 buffer at +0x20, then re-check the two mul.s/lwc1 blocks.\ncompile fixes: extern s32 D_2177EC, fabs prototype, removed do-while wrappers\ncompiles; score 5062, worse than saved 4233",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796296713.848393,
+  "score_before": 5062,
+  "score_after": 5062,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Fixed the saved draft's compile errors (extern s32 D_2177EC; dropped do-while wrappers; fabs still implicit, gives a warning). It compiles at 5062, worse than saved best 4233. Target frame is -0x70 (saves at 0x60-0x6c); the draft uses -0x68 and puts the output buffer at sp+0x18 where the target has sp+0x20. Next step: add a 4-byte pad local (or move sp20 to sp+0x20) so the frame becomes -0x70, then recheck the stack offsets against the saved best before changing any math.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796297757.6028924,
+  "score_before": 5062,
+  "score_after": 5062,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Fixed the saved draft's compile error (extern s32 D_2177EC instead of char array). It compiles at 4849 (rev db1f2e45bad61a5581f5), worse than saved best 4124 (8b76b07cea1e53ba3b4f). Target frame is -0x70 (saves at 0x60-0x6c); the draft uses -0x68 and places the output buffer at sp+0x18 where the target uses sp+0x20. The target also computes the dot products as separate lwc1 loads interleaved with mul.s, and the draft's fabs is implicit (warning). Next step: fix the stack layout (buffer at sp+0x20, frame -0x70) before touching the arithmetic order, and declare fabs with a proper prototype.\nextern s32 D_2177EC declaration fix\ncompiles at 4849, worse than saved 4124",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796352010.1457446,
+  "score_before": 4849,
+  "score_after": 4849,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "Revision 567852f7edc8c5aee7b0, score 3247 (from 4124; real C, drops the volatile pads). Frame/locals right: four Vec{f32 x,y,z} at sp20/30/40/50 (pos, axis, vel, d). Typed arg struct; func_802A1A98 takes 7 args (..., f32, f32, u32 via hand-written 2^31 conversion at 0x1020D4); writing func_802A5EC4 in both if/else arms helped (4235->3375). Rotation is a static inline 3x3 helper; storing x,y after z through temps gave 3247. Tried: scalar local copies of in->x/y/z and open-coded block (worse or no gain; one open-coded block variant not judged before claim ended), result via local Vec (4897). Next step: target stores axis y, then z, then x late; try helper with out->y first computed from an x temp (x temp; out->y=...; out->z=...; out->x=x) with matrix pointer passed as Mtx struct indexed model->mtx[arg0->bone] instead of byte arithmetic.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796505733.78108,
+  "score_before": 4235,
+  "score_after": 3247,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
+ },
+ {
+  "function": "emit_weapon_effect_toward_target",
+  "text": "check_for_pc: 0 errors, 1 pointer-size warning \u2014 the (s32) cast of gActor->model->bones in the boneMatrix index arithmetic. Kept deliberately: it is the match-required form (integer byte-offset addition); rewriting as pointer arithmetic risks changing SN64 codegen. All other casts are genuine (f32)cos and (u32)life conversions.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798609098.8626342,
+  "score_before": 2035,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f0ecbde740e54b73622409123823800a33cd9e65845c28c7a209e545b5473cbc:ee68dd6fe8e9f0860440b064fb45d8757fdfdc325f5d7fd9be3ad93192ddaee1"
  }
 ]
