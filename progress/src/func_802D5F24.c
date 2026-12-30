@@ -1,5 +1,5 @@
 s32 stream_seek_to(s32, s32, s32);
-s32 func_80104EB0(s32);
+s32 stream_at_end(s32);
 s32 read_stream_bytes(s32 *, s32, s32, s32);
 
 s32 func_802D5F24(s32 arg0, s32 arg1) {
@@ -7,7 +7,7 @@ s32 func_802D5F24(s32 arg0, s32 arg1) {
 
     while (1) {
         read_stream_bytes(&sp10, 4, 1, arg0);
-        if (func_80104EB0(arg0) != 0) {
+        if (stream_at_end(arg0) != 0) {
             return 0;
         }
         stream_seek_to(arg0, -3, 1);

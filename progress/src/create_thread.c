@@ -1,7 +1,7 @@
 extern char D_8004CA38[];
 s32 memBlockAllocZeroed();
 s32 func_80116790();
-s32 func_801171A0();
+s32 resume_thread();
 
 s32 create_thread(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -15,6 +15,6 @@ s32 create_thread(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     base = memBlockAllocZeroed(arg1 * 8, 3, 0);
   }
   func_80116790(obj, arg3, arg0, 0, base + arg1 * 8, arg2);
-  func_801171A0(obj);
+  resume_thread(obj);
   return obj;
 }

@@ -12,23 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8007C8B0;
-extern s32 D_8007C8F0;
-extern s32 D_8007C8F8;
+extern M2C_UNK gTextLineQueue;
+extern s32 gTextLineQueueDrawIndex;
+extern s32 gTextLineQueueCurrentIndex;
 
 void func_802D5B40(void) {
     M2C_UNK *var_v1;
     s32 var_a0;
 
     var_a0 = 0;
-    var_v1 = &D_8007C8B0;
+    var_v1 = &gTextLineQueue;
     do {
         M2C_FIELD(var_v1, s32 *, 0) = 0;
         M2C_FIELD(var_v1, s32 *, 8) = 0;/*__repair_loop_weight*/do {
         var_a0 += 1;} while (0);
         var_v1 += 4;
     } while (var_a0 < 4);
-    D_8007C8F0 = 0;
-    D_8007C8F8 = 3;
+    gTextLineQueueDrawIndex = 0;
+    gTextLineQueueCurrentIndex = 3;
 }
 

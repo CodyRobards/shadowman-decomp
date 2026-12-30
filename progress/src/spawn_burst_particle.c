@@ -3,7 +3,7 @@ void *spawn_particle(s32, s32, void *);
 f32 randomOffset(f32);
 typedef struct { f32 field_0; f32 field_4; f32 field_8; unsigned char pad_C[64]; f32 field_4C; f32 field_50; f32 field_54; f32 field_58; f32 field_5C; unsigned char pad_60[12]; s32 field_6C; unsigned char pad_70[2]; s8 field_72; } __rec_t;
 extern u8 D_80036DA0[];
-void *func_8029B4A0(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
+void *spawn_burst_particle(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
     __bits_u b;
     f32 fs0;
     f32 fv;

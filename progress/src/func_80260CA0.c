@@ -6,7 +6,7 @@ s32 func_8023033C(void);
 s32 func_8023040C(s32);
 void *alloc_zeroed_memory(s32);
 s32 func_80261428(s32, void *);
-s32 func_802615E4(s32, s32, s32);
+s32 apply_stream_flag_bytes_to_objects(s32, s32, s32);
 void func_802D0850(s32 *, s32, s32);
 extern s32 D_20DC40;
 extern s32 D_8004AE18;
@@ -60,7 +60,7 @@ valid:
     func_80261428(1, record);
   }
   func_8022FE7C(base);
-  func_802615E4(arg0, arg1, (u8 *)src - (u8 *)base);
+  apply_stream_flag_bytes_to_objects(arg0, arg1, (u8 *)src - (u8 *)base);
   func_8023040C(1);
   return 1;
 }

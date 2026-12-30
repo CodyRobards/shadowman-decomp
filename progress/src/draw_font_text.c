@@ -5,7 +5,7 @@ inline static int inline_fn(int arg0)
   return arg0 + 0xFFFE;
 }
 
-void func_8022117C(u8 *arg0, s32 arg1, u8 *arg2, u16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7)
+void draw_font_text(u8 *arg0, s32 arg1, u8 *arg2, u16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7)
 {
   u16 x;
   u8 c;

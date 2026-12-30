@@ -48,9 +48,9 @@ typedef struct {
 void *allocZeroedBlock();
 void *memBlockAllocZeroed();
 void func_80104458();
-s32 func_80104C50();
+s32 init_stream_reader();
 void close_stream();
-s32 func_80104EB0();
+s32 stream_at_end();
 void read_stream_bytes();
 void compute_shape_bounds();
 void load_delta_vec3s();
@@ -103,7 +103,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         return;
     }
     func_80104458(arg0->m10, arg0->m14);
-    r = func_80104C50(arg0->m10, arg0->m14);
+    r = init_stream_reader(arg0->m10, arg0->m14);
     tag = stream_read_u32(r);
     if (tag == 0x454D7063) {
         func_8023A208(arg0, r);
@@ -227,7 +227,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         }
         obj->m18 = obj->parts->p8;
     }
-    if (func_80104EB0(r) == 0 && stream_read_u32(r) == 0x41544558) {
+    if (stream_at_end(r) == 0 && stream_read_u32(r) == 0x41544558) {
         obj->m50 = stream_read_s16(r);
         obj->m52 = stream_read_s16(r);
     }

@@ -10,7 +10,7 @@ extern s32 gFrameBufferIndex;
 extern ViewportData gViewport;
 extern ViewportData gFrameBufferViewports[];
 
-#define gSPViewport(pkt, v) { GfxCmd *_g = (pkt); _g->w0 = 0xDC080008; _g->w1 = (u32)(v); }
+#define gSPViewport(pkt, v) { GfxCmd *_g = (pkt); _g->w0 = 0xDC080008; _g->w1 = (u32)(uintptr_t)(v); }
 #define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) { GfxCmd *_g = (pkt); \
     _g->w0 = 0xED000000 | (((s32)((f32)(ulx) * 4.0F) & 0xFFF) << 12) | ((s32)((f32)(uly) * 4.0F) & 0xFFF); \
     _g->w1 = ((mode) << 24) | (((s32)((f32)(lrx) * 4.0F) & 0xFFF) << 12) | ((s32)((f32)(lry) * 4.0F) & 0xFFF); }
@@ -19,7 +19,7 @@ extern ViewportData gFrameBufferViewports[];
  * Applies letterbox bars for this frame: sets the scissor on all three display-list layers so only a
  * centred (optionally vertically shifted) band of the screen is visible, and emits a viewport matching
  * that band — the default viewport when there is no letterboxing, otherwise a per-framebuffer viewport
- * stored in the frameboard array.
+ * written into gFrameBufferViewports.
  */
 void set_letterbox(s16 letterboxHalfY, s16 verticalShiftY) {
     ViewportData *vp;

@@ -5,9 +5,9 @@
 #define PTR(base, offset) (*(void **)((u8 *)(base) + (offset)))
 #define ALIGNED(value, align) (((value) + ((align) - 1)) & -((align)))
 extern void func_80104458(void *, s16);
-extern s32 func_80104C50(void *, s16);
+extern s32 init_stream_reader(void *, s16);
 extern s32 close_stream(s32);
-extern s32 func_80104EB0(s32);
+extern s32 stream_at_end(s32);
 extern void read_stream_bytes(void *, s32, s32, s32);
 extern s32 func_801052C0(void *, s16, s32);
 extern void *memBlockAllocZeroed(s32, s32, s32);
@@ -72,7 +72,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     *modelOut = NULL;
   }
   func_80104458(archive, modelId);
-  stream = func_80104C50(archive, modelId);
+  stream = init_stream_reader(archive, modelId);
   magic = stream_read_u32(stream);
   if (magic != 0x454D7063)
   {
@@ -191,7 +191,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     load_color_records(PTR(model, 0x28), U16(model, 0x3A));
     load_s16_pairs(PTR(model, 0x24), U16(model, 0x38));
     load_delta_vec3s(PTR(model, 0x18), U16(model, 0x32));
-    if ((func_80104EB0(stream) == 0) && (stream_read_u32(stream) == 0x41544558))
+    if ((stream_at_end(stream) == 0) && (stream_read_u32(stream) == 0x41544558))
     {
       S16(model, 0x50) = stream_read_s16(stream);
       S16(model, 0x52) = stream_read_s16(stream);

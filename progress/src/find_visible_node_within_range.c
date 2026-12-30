@@ -8,71 +8,78 @@ s32 traceLineOfSight(Vec761 *, Vec761 *, f32, s32);
 void heap_sort_by_key_2(u32, Item761 *);
 s32 func_8029224C(void);
 
-s32 find_visible_node_within_range(Vec761 *arg0, f32 arg1) {
+/**
+ * Finds the nearest node to position within radius whose raised position (+100 Y) is visible from
+ * position: candidates within a vertical band are heap-sorted by squared distance and line-of-sight
+ * checked nearest-first (trace length 10.0f). Returns the node index, or -1 if none is visible. A
+ * second copy of find_nearest_visible_node used for the camera goal node and actor attack targeting
+ * (radius 2000.0f).
+ */
+s32 find_visible_node_within_range(Vec761 *position, f32 radius) {
     Item761 items[76];
-    Vec761 target;
+    Vec761 targetPos;
     Item761 *p;
     Item761 *first;
     Item761 *last;
-    Rec761 *rec;
-    s32 n;
-    s32 i;
-    u16 count;
+    Rec761 *node;
+    s32 nodeCount;
+    s32 index;
+    u16 candidateCount;
     f32 dx, dy, dz, dist;
 
     if (gNodes != 0) {
-        arg1 *= arg1;
+        radius *= radius;
         p = &items[1];
         first = p;
         last = &items[75];
-        n = func_8029224C();
-        i = n;
-        rec = &gNodes[n - 1];
-        if (i != 0) {
+        nodeCount = func_8029224C();
+        index = nodeCount;
+        node = &gNodes[nodeCount - 1];
+        if (index != 0) {
             f32 k1 = *(f32 *)0x214294;
             f32 k2 = *(f32 *)0x214298;
             f32 k3 = *(f32 *)0x21429C;
             do {
                 f32 temp;
-                i--;
-                dy = arg0->y;
-                dy -= (rec->pos.y);
+                index--;
+                dy = position->y;
+                dy -= (node->pos.y);
                 dy += k1;
                 if (dy > k2 && dy < k3) {
                     do { dy *= dy;
-                    dx = arg0->x - rec->pos.x;
+                    dx = position->x - node->pos.x;
                     dx *= dx;
-                    dz = arg0->z - rec->pos.z;
+                    dz = position->z - node->pos.z;
                     dz *= dz; } while (0);
                     dist = dx + dy + dz;
-                    if (dist < arg1) {
+                    if (dist < radius) {
                         if (p > last) break;
                         p->key = dist;
-                        p->val = i;
+                        p->val = index;
                         p++;
                     }
                 }
-                rec--;
-            } while (i != 0);
+                node--;
+            } while (index != 0);
         }
-        count = (u32)((u8 *)p - (u8 *)first) / sizeof(Item761);
-        if (count != 0) {
-            heap_sort_by_key_2(count - 1, items);
+        candidateCount = (u32)((u8 *)p - (u8 *)first) / sizeof(Item761);
+        if (candidateCount != 0) {
+            heap_sort_by_key_2(candidateCount - 1, items);
             {
                 p = first;
                 do {
-                    rec = &gNodes[p->val];
-                    target.x = rec->pos.x;
-                    target.y = rec->pos.y + 100.0f;
-                    target.z = rec->pos.z;
-                    traceLineOfSight(arg0, &target, 10.0f, 3);
-                    count--;
+                    node = &gNodes[p->val];
+                    targetPos.x = node->pos.x;
+                    targetPos.y = node->pos.y + 100.0f;
+                    targetPos.z = node->pos.z;
+                    traceLineOfSight(position, &targetPos, 10.0f, 3);
+                    candidateCount--;
                     if (gSweepState.unk78 == 0) {
-                        if (p->val > n) return -1;
+                        if (p->val > nodeCount) return -1;
                         return p->val;
                     }
                     p++;
-                } while (count != 0);
+                } while (candidateCount != 0);
             }
         }
     }

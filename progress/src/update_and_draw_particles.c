@@ -28,11 +28,16 @@ extern s32 D_8007BADC;
 extern Obj96D8C *gActiveParticles;
 extern u8 gEffectState[];
 
+/**
+ * Updates trail/camera-motion particles and walks the active particle list: updates each particle
+ * whose level matches the active model (level -1 = all; two types also accept the extra-levels list
+ * D_80074CF8) unless effects are frozen, draws it regardless, then spawns/updates bursts.
+ */
 void update_and_draw_particles(void) {
     Obj96D8C *obj;
     Obj96D8C *next;
-    s32 i;
-    s32 found;
+    s32 levelIdx;
+    s32 inCurrentLevel;
 
     update_trail_set();
     func_802428D8();
@@ -42,20 +47,20 @@ void update_and_draw_particles(void) {
     }
     for (obj = gActiveParticles; obj != NULL; obj = next) {
         next = obj->next;
-        found = 1;
+        inCurrentLevel = 1;
         if (obj->type != NULL) {
             if (obj->level != -1 && obj->level != gActiveModelId) {
-                found = 0;
+                inCurrentLevel = 0;
                 if (obj->type == &D_80036C10 || obj->type == &D_80036D40) {
-                    for (i = 0; D_80074CF8[i] != -1; i++) {
-                        if (D_80074CF8[i] == obj->level) {
-                            found = 1;
+                    for (levelIdx = 0; D_80074CF8[levelIdx] != -1; levelIdx++) {
+                        if (D_80074CF8[levelIdx] == obj->level) {
+                            inCurrentLevel = 1;
                             break;
                         }
                     }
                 }
             }
-            if (found == 1 && gEffectState[0x23] == 0) {
+            if (inCurrentLevel == 1 && gEffectState[0x23] == 0) {
                 if (gEffectState[0x20] == 1) {
                     if (obj->type == &D_80036C00 || obj->type == &gSwirlParticleType || obj->type == &D_80036C20 ||
                         obj->type == &D_80036C10 || obj->type == &D_80036D50 || obj->type == &D_80036D48 ||

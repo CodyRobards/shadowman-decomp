@@ -10,7 +10,7 @@ typedef union { struct { unsigned int w0,w1; } words; long long force_structure_
 typedef struct { u8 pad0[4]; s32 spriteAsset; u8 pad8[4]; u16 pulsePhase; } EffectOverlayPulse;
 /* Effect-state flags at gEffectState (0x8007DB78): overlayActive turns on
  * the pulsing text/sprite overlay (and suppresses the menu ticker in
- * func_802D5668); overlayTextIndex selects its string from D_80045F90. */
+ * advance_and_draw_text_lines); overlayTextIndex selects its string from D_80045F90. */
 typedef struct { u8 pad0[2]; u8 overlayActive; u8 pad3[0x8B]; u8 overlayTextIndex; } EffectOverlayFlags;
 s32 func_80104BF0(void *, s32);
 void func_8021F16C(s32);
@@ -22,7 +22,7 @@ void render_sprite_queue(void);
 void func_802214F8(void*,s32,s32,u8,u8,u8,u8);
 void func_8022ECC0(s32,s32);
 void func_802428D8(void);
-void func_802D5668(void);
+void advance_and_draw_text_lines(void);
 void draw_sprite_queue_and_effect_overlay(s32);
 extern char statsFont[];
 extern u8 D_8002C1BD;
@@ -45,7 +45,7 @@ int abs(int);
  * sprite-list entry in camera mode 4 when the current 0x14-byte entry
  * in gScriptActorEntries has byte 0x11 set, then builds the node display list,
  * renders and resets the sprite queue, clears the node list and
- * updates the menu ticker (func_802D5668). D_8007DB7A is kept as its
+ * updates the menu ticker (advance_and_draw_text_lines). D_8007DB7A is kept as its
  * own extern: it aliases gEffectState.overlayActive, but folding it
  * into the struct changes register allocation (see project notes).
  * Finally, if the effect overlay is active, advances its pulse phase,
@@ -62,7 +62,7 @@ void render_frame_sprites_and_effect_overlay(void)
   gSPSetOtherMode(gDisplayListPos++,0xe2,2,1,4);
   gDPSetCombine(gDisplayListPos++,0x119623,0xFF2FFFFF);
   if (gCameraModeIndex==4 && D_8007DB7A==0 && *(u8 *)((char *)(gCurrentActorIndex*0x14+gScriptActorEntries)+0x11)) func_8021F16C(0xF);
-  build_node_display_list(); render_sprite_queue(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); func_802D5668();
+  build_node_display_list(); render_sprite_queue(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); advance_and_draw_text_lines();
   if (gEffectState.overlayActive) {
     D_8007DB68.pulsePhase -= D_80052776*2;
     if ((s16)D_8007DB68.pulsePhase < 0) D_8007DB68.pulsePhase += 0xFE;

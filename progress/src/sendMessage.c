@@ -17,7 +17,7 @@ extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
 extern void func_80117E1C(OSThread **);
 extern OSThread *func_80118008(OSThread **);
-extern void func_801171A0(OSThread *);
+extern void resume_thread(OSThread *);
 
 /* Sends msg to mq. If the queue is full, OS_MESG_BLOCK (flags == 1) sleeps the
  * running thread until there is room; otherwise returns -1. Wakes a thread
@@ -43,7 +43,7 @@ s32 sendMessage(OSMesgQueue* mq, OSMesg msg, s32 flags) {
     mq->validCount++;
 
     if (mq->mtqueue->next != 0 ) {
-        func_801171A0(func_80118008(&mq->mtqueue));
+        resume_thread(func_80118008(&mq->mtqueue));
     }
 
     __osRestoreInt(saveMask);

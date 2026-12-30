@@ -17,7 +17,7 @@ void func_80116790(void *, s32, void *, void *, void *, s32);
 s32 func_80116880(void *);
 void func_80116FE0(s32, void *, void *);
 void func_80117040(void *, s32);
-void func_801171A0(void *);
+void resume_thread(void *);
 void osCreateMesgQueue(void *, void *, s32);
 
 void func_80115EA4(s32 pri) {
@@ -52,7 +52,7 @@ void func_80115EA4(s32 pri) {
         D_80027790.edma = 0;
         func_80116790(D_8004F0F0, 0, D_116010, &D_80027790, &D_8004F320[0x1000], pri);
         func_80115D60();
-        func_801171A0(D_8004F0F0);
+        resume_thread(D_8004F0F0);
         __osRestoreInt(savedMask);
         if (oldPri != -1) {
             func_80117040(0, oldPri);

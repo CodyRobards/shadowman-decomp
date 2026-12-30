@@ -24,31 +24,31 @@ typedef struct {
     s32 unk384;
 } State802D5668;
 
-void func_8022117C(u8 *, u32, s32, s16, s32, s32, s32, s32);
-u32 func_802D5620(s32);
-void func_802D5864(Node802D5668 *, s32);
-extern Entry802D5668 D_8007C8B0[];
-extern s32 D_8007C8F0;
-extern s32 D_8007C8F8;
-extern s32 D_8007C8FC;
+void draw_font_text(u8 *, u32, s32, s16, s32, s32, s32, s32);
+u32 text_line_length(s32);
+void queue_next_text_line(Node802D5668 *, s32);
+extern Entry802D5668 gTextLineQueue[];
+extern s32 gTextLineQueueDrawIndex;
+extern s32 gTextLineQueueCurrentIndex;
+extern s32 gTextLineStyleCode;
 extern s32 gFrameTicks;
 extern State802D5668 gScriptQueueState;
 extern u8 gEffectState[];
 extern u8 menuFont[];
 
-void func_802D5668(void) {
+void advance_and_draw_text_lines(void) {
     s32 i;
     Entry802D5668 *e;
     Info802D5668 *info;
 
-    if (D_8007C8B0[D_8007C8F8].unk0 != 0) {
+    if (gTextLineQueue[gTextLineQueueCurrentIndex].unk0 != 0) {
         for (i = 0; i < gFrameTicks * 2; i++) {
-#define CUR D_8007C8B0[D_8007C8F8]
+#define CUR gTextLineQueue[gTextLineQueueCurrentIndex]
             CUR.unk8 = CUR.unkC;
             if (CUR.unk8 >= CUR.unkC) {
-                if (CUR.unk8 < func_802D5620(CUR.unk0)) {
+                if (CUR.unk8 < text_line_length(CUR.unk0)) {
                     CUR.unk8 = CUR.unkC;
-                    func_802D5864(CUR.unk4, CUR.unk0 + CUR.unkC);
+                    queue_next_text_line(CUR.unk4, CUR.unk0 + CUR.unkC);
                 } else {
                     gScriptQueueState.unk384 = -1;
                 }
@@ -56,12 +56,12 @@ void func_802D5668(void) {
         }
     }
     for (i = 0; i < 4; i++) {
-        Entry802D5668 *e = &D_8007C8B0[(D_8007C8F0 + i) % 4];
+        Entry802D5668 *e = &gTextLineQueue[(gTextLineQueueDrawIndex + i) % 4];
         if (e->unk0 != 0) {
             info = e->unk4->unkC;
-            D_8007C8FC = info->unk8;
+            gTextLineStyleCode = info->unk8;
             if (gEffectState[2] == 0) {
-                func_8022117C(menuFont, e->unk8, e->unk0,
+                draw_font_text(menuFont, e->unk8, e->unk0,
                               (s16)((((menuFont[0] & 0x7F) - 2) * i) + *(f32 *)0x21B194),
                               info->unk11, info->unk12, info->unk13, 0xFF);
             }

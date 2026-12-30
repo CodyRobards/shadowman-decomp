@@ -24,7 +24,12 @@ extern s32 gTraceMode;
 extern s32 D_8006A5B8;
 extern f32 D_8006A6DC;
 
-f32 trace_sweep(s32 arg0, s32 arg1, f32 arg2) {
+/**
+ * Runs the collision sweep selected by gTraceMode (bit 1: level-relative sweep, saved to D_8006A5C0;
+ * bit 2: absolute sweep) and returns the nearest obstruction's bestReach, or 0 with no collision
+ * model, a degenerate segment, or no hit.
+ */
+f32 trace_sweep(s32 fromPtr, s32 toPtr, f32 radius) {
     D_8006A5B8++;
     gActiveModel = gActiveObject->unk_64;
     gCurrentLevel = gActiveObject->unk_6C;
@@ -33,7 +38,7 @@ f32 trace_sweep(s32 arg0, s32 arg1, f32 arg2) {
         return 0.0f;
     }
     if (gTraceMode & 1) {
-        func_80241838(arg0, arg1, arg2, &gSweepState);
+        func_80241838(fromPtr, toPtr, radius, &gSweepState);
         if (gSweepState.unk_58 == 0.0f) {
             return 0.0f;
         }
@@ -42,7 +47,7 @@ f32 trace_sweep(s32 arg0, s32 arg1, f32 arg2) {
         D_8006A5C0 = gSweepState;
     }
     if (gTraceMode & 2) {
-        func_8024059C(arg0, arg1, arg2, &gSweepState);
+        func_8024059C(fromPtr, toPtr, radius, &gSweepState);
         if (gSweepState.unk_58 == 0.0f) {
             return 0.0f;
         }
@@ -54,12 +59,12 @@ f32 trace_sweep(s32 arg0, s32 arg1, f32 arg2) {
         }
     }
     {
-        f32 a = gSweepState.unk_7C;
-        f32 b = gSweepState.unk_64;
-        if (a == b) {
+        f32 bestReach = gSweepState.unk_7C;
+        f32 reach = gSweepState.unk_64;
+        if (bestReach == reach) {
             return 0.0f;
         }
-        return a;
+        return bestReach;
     }
 }
 

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802D5864();
+s32 queue_next_text_line();
 s32 func_802D5B40();
 extern s32 D_8007C2DC;
 extern char D_8007D100[];
@@ -23,7 +23,7 @@ void *func_802D4334(void *arg0) {
     D_8007C2DC = M2C_FIELD(arg0, s32 *, 4);
     func_802D5B40();
     temp_a0 = (M2C_FIELD(arg0, s32 *, 4) * 0x18) + D_8007D100;
-    func_802D5864(temp_a0, M2C_FIELD(temp_a0, s32 *, 0x10));
+    queue_next_text_line(temp_a0, M2C_FIELD(temp_a0, s32 *, 0x10));
     return arg0 + 8;
 }
 

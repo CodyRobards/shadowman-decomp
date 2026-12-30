@@ -25,7 +25,7 @@ extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
 extern void func_80117E1C(OSThread **);
 extern OSThread *func_80118008(OSThread **);
-extern void func_801171A0(OSThread *);
+extern void resume_thread(OSThread *);
 
 /* Sends a message to the front of a queue, jamming it in ahead of others. If the queue is full, flag 1 blocks the current thread until there is room; otherwise returns -1. Wakes the first waiting receiver. */
 s32 func_80116C40(OSMesgQueue *mq, OSMesg msg, s32 flag) {
@@ -48,7 +48,7 @@ s32 func_80116C40(OSMesgQueue *mq, OSMesg msg, s32 flag) {
     mq->validCount++;
 
     if (mq->mtqueue->next != 0) {
-        func_801171A0(func_80118008(&mq->mtqueue));
+        resume_thread(func_80118008(&mq->mtqueue));
     }
 
     __osRestoreInt(saveMask);

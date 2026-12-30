@@ -19,7 +19,7 @@ extern M2C_UNK D_100560;
 extern M2C_UNK D_104500;
 extern s32 D_8004ADD8;
 extern s32 D_8004ADDC;
-extern s32 D_8004ADE0;
+extern s32 gSharedChunkTable;
 extern s32 D_8004ADE4;
 
 void func_80104460(void) {
@@ -28,6 +28,6 @@ void func_80104460(void) {
     D_8004ADD8 = allocZeroedBlock(0x4200, 5, &D_100560);
     D_8004ADDC = allocZeroedBlock(0x4200, 5, &D_100560);
     D_8004ADE4 = allocZeroedBlock(0x314, 4, &D_100560);
-    D_8004ADE0 = allocZeroedBlock(0x800, 4, &D_100560);
+    gSharedChunkTable = allocZeroedBlock(0x800, 4, &D_100560);
 }
 

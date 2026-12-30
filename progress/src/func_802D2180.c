@@ -1,5 +1,5 @@
 extern s32 D_800458F0;
-extern s32 D_8007C8FC;
+extern s32 gTextLineStyleCode;
 extern s32 D_8007C2F8;
 extern s32 D_8007C2F4;
 extern s32 D_8007C2F0;
@@ -9,7 +9,7 @@ s32 func_8011BEDC();
 void func_8022EEC4(s32, s32);
 
 void func_802D2180(s32 arg0) {
-    if (D_800458F0 != 0 && D_8007C8FC == arg0) {
+    if (D_800458F0 != 0 && gTextLineStyleCode == arg0) {
         if (D_8007C2F8 == 1) {
             D_8007C2F4 -= gFrameTicks;
             if (D_8007C2F4 < 0) {

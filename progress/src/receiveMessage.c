@@ -25,7 +25,7 @@ extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
 extern void func_80117E1C(OSThread **);
 extern OSThread *func_80118008(OSThread **);
-extern void func_801171A0(OSThread *);
+extern void resume_thread(OSThread *);
 
 /* Receives the next message from a queue. If the queue is empty, flag 0 returns -1 at once; otherwise the thread blocks until a message arrives. Copies the message to *msg if msg is non-null, then wakes the first blocked sender. */
 s32 receiveMessage(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
@@ -51,7 +51,7 @@ s32 receiveMessage(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
     mq->validCount--;
 
     if (mq->fullqueue->next != 0) {
-        func_801171A0(func_80118008(&mq->fullqueue));
+        resume_thread(func_80118008(&mq->fullqueue));
     }
 
     __osRestoreInt(saveMask);

@@ -1,4 +1,4 @@
-s32 func_802D5620(u8 *arg0) {
+s32 text_line_length(u8 *arg0) {
     s32 n = 0;
     u8 c = *arg0;
     s32 t = c & 0xFF;

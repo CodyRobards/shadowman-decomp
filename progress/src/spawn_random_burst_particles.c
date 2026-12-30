@@ -4,8 +4,8 @@ typedef struct {
 
 s32 randomNext(void);
 void anglesToMatrix(Vec_func_802A8F34 *, f32 (*)[3]);
-void func_8029B4A0(s32, Vec_func_802A8F34 *, f32, s32);
-extern Vec_func_802A8F34 D_80036DB4;
+void spawn_burst_particle(s32, Vec_func_802A8F34 *, f32, s32);
+extern Vec_func_802A8F34 gRandomBurstBaseVector;
 
 static inline void rotate_func_802A8F34(Vec_func_802A8F34 *v, f32 m[][3], Vec_func_802A8F34 *out) {
     out->x = v->x * m[0][0] + v->y * m[0][1] + v->z * m[0][2];
@@ -13,7 +13,7 @@ static inline void rotate_func_802A8F34(Vec_func_802A8F34 *v, f32 m[][3], Vec_fu
     out->z = v->x * m[2][0] + v->y * m[2][1] + v->z * m[2][2];
 }
 
-void func_802A8F34(s32 arg0) {
+void spawn_random_burst_particles(s32 arg0) {
     Vec_func_802A8F34 out;
     Vec_func_802A8F34 angles;
     f32 m[4][3];
@@ -26,11 +26,11 @@ void func_802A8F34(s32 arg0) {
         angles.y = randomNext() % 360;
         angles.z = randomNext() % 360;
         anglesToMatrix(&angles, m);
-        rotate_func_802A8F34(&D_80036DB4, m, &out);
+        rotate_func_802A8F34(&gRandomBurstBaseVector, m, &out);
         out.x *= scale;
         out.y *= scale;
         out.z *= scale;
-        func_8029B4A0(arg0 + 0x54, &out, 0.95f, 2);
+        spawn_burst_particle(arg0 + 0x54, &out, 0.95f, 2);
     }
 }
 

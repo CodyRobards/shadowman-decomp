@@ -3,7 +3,7 @@ extern s32 D_8004ADD8;
 extern s32 D_8004ADDC;
 extern s32 D_8004ADE4;
 s32 read_word(s32);
-s32 func_80105074(s32 *, s32, void *);
+s32 build_entry_chunk_table(s32 *, s32, void *);
 
 s32 func_80104C50(s32 *arg0, s32 arg1) {
     s32 *p = &D_8001E430;
@@ -15,6 +15,6 @@ s32 func_80104C50(s32 *arg0, s32 arg1) {
     p[1] = 0;
     p[9] = -1;
     p[6] = 0;
-    func_80105074(arg0, arg1, p);
+    build_entry_chunk_table(arg0, arg1, p);
     return (s32)p;
 }

@@ -20,7 +20,7 @@ extern s32 D_8002D498;
 extern s32 D_8002E0A0;
 extern s32 gObjectListHeads;
 extern s32 gTeamListHeads;
-extern s32 D_8005E9D4;
+extern s32 gHighestModelEntryIndex;
 
 void func_802612A8(void) {
     s32 temp_s1;
@@ -33,7 +33,7 @@ void func_802612A8(void) {
     s32 var_s0_2;
 
     if (gObjectListHeads == 0) {
-        temp_s1 = D_8005E9D4 + 1;
+        temp_s1 = gHighestModelEntryIndex + 1;
         temp_v0 = memBlockAllocZeroed(temp_s1 * 4, 2, 0);
         gObjectListHeads = temp_v0;
         if (temp_v0 != 0) {
@@ -48,7 +48,7 @@ void func_802612A8(void) {
         }
     }
     if (gTeamListHeads == 0) {
-        temp_s1_2 = D_8005E9D4 + 1;
+        temp_s1_2 = gHighestModelEntryIndex + 1;
         temp_v0_2 = memBlockAllocZeroed(temp_s1_2 * 4, 2, 0);
         gTeamListHeads = temp_v0_2;
         if (temp_v0_2 != 0) {

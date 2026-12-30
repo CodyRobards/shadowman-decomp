@@ -29,7 +29,7 @@ extern s32 sprintf(char *, const char *, ...);
 extern void *alloc_fixed_matrix(void);
 extern void func_8021D4DC(void);
 extern void func_8021D53C(void);
-extern void func_8021DDE8(void);
+extern void begin_frame_display_lists(void);
 extern void func_8021DFEC(void);
 extern void func_8021E1B8(void);
 extern void func_8021E2EC(void);
@@ -94,7 +94,7 @@ void func_8021D5A0(void)
         Rec_func_8021D5A0_matrix *matrix;
         void *identity;
 
-        func_8021DDE8();
+        begin_frame_display_lists();
         func_8021E2EC();
         func_80220A84();
         func_8021F1E0();

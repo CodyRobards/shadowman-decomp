@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80117040(s32, M2C_UNK);                /* extern */
-M2C_UNK func_801171A0(s32);                         /* extern */
+M2C_UNK resume_thread(s32);                         /* extern */
 M2C_UNK func_801172C0(s32);                         /* extern */
 extern s32 D_800590D8;
 
@@ -22,9 +22,9 @@ void func_8022265C(void) {
     __base_D_800590D8 = &D_800590D8;
     func_801172C0((*__base_D_800590D8));
     func_80117040((*__base_D_800590D8), 0x76);
-    func_801171A0((*__base_D_800590D8));
+    resume_thread((*__base_D_800590D8));
     func_801172C0((*__base_D_800590D8));
     func_80117040((*__base_D_800590D8), 0x73);
-    func_801171A0((*__base_D_800590D8));
+    resume_thread((*__base_D_800590D8));
 }
 

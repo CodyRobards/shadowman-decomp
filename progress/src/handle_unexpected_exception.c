@@ -13,12 +13,12 @@ typedef struct {
 u64 func_801168A0(void);
 u64 __udivdi3_dummy(void);
 void func_80106A90(void);
-void func_801171A0(Obj6B30 *);
+void resume_thread(Obj6B30 *);
 extern u8 D_00107B60[];
 extern s32 D_8001E460;
 extern u32 D_8001E464;
 
-void func_80106B30(Obj6B30 *arg0) {
+void handle_unexpected_exception(Obj6B30 *arg0) {
     u32 now;
 
     now = func_801168A0() * 64 / 3000;
@@ -34,7 +34,7 @@ void func_80106B30(Obj6B30 *arg0) {
         arg0->unk12 = 2;
         arg0->unk38 = D_8001E460;
         D_8001E464 = func_801168A0() * 64 / 3000;
-        func_801171A0(arg0);
+        resume_thread(arg0);
     } else {
         func_80106A90();
     }

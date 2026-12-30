@@ -1,6 +1,6 @@
 s32 allocZeroedBlock(s32, s32, s32);
 s32 read_word(s32);
-extern s32 *D_8004ADE0;
+extern s32 *gSharedChunkTable;
 
 typedef struct {
     u8 pad[0xC];
@@ -10,7 +10,7 @@ typedef struct {
     s32 count;
 } Obj80105074;
 
-void func_80105074(s32 *arg0, s32 arg1, Obj80105074 *arg2) {
+void build_entry_chunk_table(s32 *arg0, s32 arg1, Obj80105074 *arg2) {
     s32 pos;
     s32 size;
     u32 tag;
@@ -24,7 +24,7 @@ void func_80105074(s32 *arg0, s32 arg1, Obj80105074 *arg2) {
         if (arg2->flags & 2) {
             arg2->table = (s32 *)allocZeroedBlock(4, 3, 0);
         } else {
-            arg2->table = D_8004ADE0;
+            arg2->table = gSharedChunkTable;
         }
         arg2->table[0] = pos;
         return;
@@ -33,7 +33,7 @@ void func_80105074(s32 *arg0, s32 arg1, Obj80105074 *arg2) {
     if (arg2->flags & 2) {
         arg2->table = (s32 *)allocZeroedBlock(i * 4, 3, 0);
     } else {
-        arg2->table = D_8004ADE0;
+        arg2->table = gSharedChunkTable;
     }
     i = 0;
     do {

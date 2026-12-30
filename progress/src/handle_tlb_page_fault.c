@@ -16,18 +16,18 @@ typedef struct { u8 pad0[0x12]; u16 flags; u8 pad14[3]; u8 id; u8 pad18[0x108]; 
 
 extern State6C34 gTlbPageManager;
 extern u8 D_8004C680[];
-Thread6C34 *func_80116870(void);
-Ent6C34 *func_80106EF0(u32);
+Thread6C34 *get_current_thread(void);
+Ent6C34 *find_overlay_entry_for_page(u32);
 void unlink_list_node(void *, void *);
 void map_pages_to_tlb_slot(s16, void *, u8, u8 *);
 void link_list_node(void *, void *);
-void func_801171A0(void *);
+void resume_thread(void *);
 void receiveMessage(void *, void *, s32);
-void *func_80107454();
+void *acquire_free_tlb_slot();
 void sendMessage(void *, void *, s32);
-void func_80106B30(void *);
+void handle_unexpected_exception(void *);
 
-void func_80106C34(void) {
+void handle_tlb_page_fault(void) {
     Thread6C34 *t;
     Ent6C34 *e;
     Msg6C34 *msg;
@@ -37,12 +37,12 @@ void func_80106C34(void) {
     s32 compressed;
     s32 cause;
 
-    t = func_80116870();
+    t = get_current_thread();
     cause = t->cause & 0x7C;
     if (cause == 4 || cause == 8) {
         gTlbPageManager.faults++;
         page = t->badvaddr >> 12;
-        e = func_80106EF0(page);
+        e = find_overlay_entry_for_page(page);
         if (e != 0) {
             gTlbPageManager.addr = t->badvaddr;
             p = e->table + (page - e->first);
@@ -55,7 +55,7 @@ void func_80106C34(void) {
                     link_list_node(gTlbPageManager.list, slot);
                 }
                 t->flags = 2;
-                func_801171A0(t);
+                resume_thread(t);
             } else {
                 receiveMessage(gTlbPageManager.queue, &msg, 1);
                 if (compressed) {
@@ -74,7 +74,7 @@ void func_80106C34(void) {
                     msg->size = 0x1000;
                     msg->type = 0;
                 }
-                msg->slot = func_80107454();
+                msg->slot = acquire_free_tlb_slot();
                 msg->page = page;
                 msg->entry = p;
                 msg->thread = t;
@@ -83,6 +83,6 @@ void func_80106C34(void) {
             return;
         }
     }
-    func_80106B30(t);
+    handle_unexpected_exception(t);
 }
 

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK retire_actor(M2C_UNK *);                   /* extern */
 
-void func_80261574(M2C_UNK *arg0) {
+void retire_flagged_objects_in_list(M2C_UNK *arg0) {
     M2C_UNK *var_a0;
 
     var_a0 = arg0;

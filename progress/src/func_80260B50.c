@@ -2,7 +2,7 @@ s32 *memBlockAllocZeroed();
 s32 setMem();
 void *find_object_by_id();
 extern s32 *D_80030C54;
-extern s32 D_8005E9D4;
+extern s32 gHighestModelEntryIndex;
 extern s32 gObjectList;
 
 s32 *func_80260B50(void) {
@@ -20,7 +20,7 @@ char *out;
     s32 off;
 
     if (D_80030C54 == NULL) {
-        n = D_8005E9D4 + 1;
+        n = gHighestModelEntryIndex + 1;
         {
             s32 zero = 0;
             base = (char *)memBlockAllocZeroed(n << 5, 2, zero);

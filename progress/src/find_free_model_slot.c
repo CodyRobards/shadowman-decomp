@@ -31,7 +31,7 @@ typedef struct
   s8 activeEntry;
 } Camera86;
 extern s32 gActiveModelId;
-extern s32 D_8005E9D4;
+extern s32 gHighestModelEntryIndex;
 extern volatile s32 gModelSlot;
 extern volatile s32 gNextModelSlot;
 extern Camera86 gCamera;
@@ -46,13 +46,13 @@ extern ModelEntry86 *gModelEntries;
  * slot index is made current, and it is returned. Otherwise it takes
  * the first unused entry that is not the camera's current entry (or,
  * when the camera has none, not the active model), clearing and
- * returning it the same way. D_8005E9D4 is the highest entry index.
+ * returning it the same way. gHighestModelEntryIndex is the highest entry index.
  */
 s32 find_free_model_slot(void)
 {
   s32 entryIndex;
   gNextModelSlot = gModelSlot ^ 1;
-  for (entryIndex = 0; entryIndex <= D_8005E9D4; entryIndex++)
+  for (entryIndex = 0; entryIndex <= gHighestModelEntryIndex; entryIndex++)
   {
     if ((gModelEntries[entryIndex].model != 0) && (gModelEntries[entryIndex].model->state == 1))
     {
@@ -80,7 +80,7 @@ s32 find_free_model_slot(void)
       {
         {
           {
-            for (camEntryIndex = 0; camEntryIndex <= D_8005E9D4; camEntryIndex++)
+            for (camEntryIndex = 0; camEntryIndex <= gHighestModelEntryIndex; camEntryIndex++)
             {
               if (((gModelEntries[camEntryIndex].model != 0) && ((-1) != gModelEntries[camEntryIndex].index)) && (gCamera.activeEntry != camEntryIndex))
               {
@@ -108,7 +108,7 @@ s32 find_free_model_slot(void)
   }
   else
   {
-    for (entryIndex = 0; entryIndex <= D_8005E9D4; entryIndex++)
+    for (entryIndex = 0; entryIndex <= gHighestModelEntryIndex; entryIndex++)
     {
       if (((gModelEntries[entryIndex].model != 0) && (gModelEntries[entryIndex].index != (-1))) && (gActiveModelId != entryIndex))
       {
@@ -131,7 +131,7 @@ s32 find_free_model_slot(void)
 
   }
   gModelSlot = gNextModelSlot;
-  for (entryIndex = 0; entryIndex <= D_8005E9D4; entryIndex++)
+  for (entryIndex = 0; entryIndex <= gHighestModelEntryIndex; entryIndex++)
   {
   }
 

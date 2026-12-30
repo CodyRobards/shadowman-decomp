@@ -1,4 +1,4 @@
-s32 func_80106EB4(); s32 link_list_node(s32 *,s32); s32 func_80107424(s32 *,s32); s32 map_pages_to_tlb_slot(s16,s32,u8,u8 *); s32 sendMessage(s32 *,void *,s32); s32 func_801171A0(void *); s32 invalidate_dcache(s32,s32); s32 func_80118410(s32,s32); extern s32 D_8004C648,D_8004C798;
+s32 func_80106EB4(); s32 link_list_node(s32 *,s32); s32 func_80107424(s32 *,s32); s32 map_pages_to_tlb_slot(s16,s32,u8,u8 *); s32 sendMessage(s32 *,void *,s32); s32 resume_thread(void *); s32 invalidate_dcache(s32,s32); s32 func_80118410(s32,s32); extern s32 D_8004C648,D_8004C798;
 void func_80106E34(void *arg0) {
  if (*(*(u8 **)((char*)arg0+0x18)) == 0xFF) {
   link_list_node(&D_8004C798,*(s32*)((char*)arg0+0x10));
@@ -9,5 +9,5 @@ void func_80106E34(void *arg0) {
  func_80107424(&D_8004C798,*(s32*)((char*)arg0+0x10));
 L_shared:
  *(s16*)((char*)*(void**)((char*)arg0+0x14)+0x12)=2;
- func_801171A0(*(void**)((char*)arg0+0x14)); sendMessage(&D_8004C648,arg0,1);
+ resume_thread(*(void**)((char*)arg0+0x14)); sendMessage(&D_8004C648,arg0,1);
 }

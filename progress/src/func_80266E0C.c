@@ -16,14 +16,14 @@ s32 func_80266BA4();
 extern s32 *D_8002E0A0;
 extern s32 gObjectListHeads;
 extern s32 gTeamListHeads;
-extern s32 D_8005E9D4;
+extern s32 gHighestModelEntryIndex;
 
 void func_80266E0C(s32 arg0, s32 arg1) {
     s32 var_s0;
     s32 var_s1;
 
     var_s1 = 0;
-    if ((D_8005E9D4 + 1) > 0) {
+    if ((gHighestModelEntryIndex + 1) > 0) {
         do {
             if (arg0 & 1) {
                 func_80266BA4(*(s32 *)*(s32 *)((var_s1 * 4) + gTeamListHeads), arg0, arg1);
@@ -32,7 +32,7 @@ void func_80266E0C(s32 arg0, s32 arg1) {
                 func_80266BA4(*(s32 *)*(s32 *)((var_s1 * 4) + gObjectListHeads), arg0, arg1);
             }
             var_s1 += 1;
-        } while (var_s1 < (D_8005E9D4 + 1));
+        } while (var_s1 < (gHighestModelEntryIndex + 1));
     }
     if (arg0 & 2) {
         func_80266BA4(*D_8002E0A0, arg0, arg1);

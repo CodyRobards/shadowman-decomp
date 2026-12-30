@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8004CA1C;
 
-M2C_UNK *func_80106EF0(u32 arg0) {
+M2C_UNK *find_overlay_entry_for_page(u32 arg0) {
     M2C_UNK *var_v1;
     u16 temp_a1;
 

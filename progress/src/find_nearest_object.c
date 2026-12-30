@@ -4,7 +4,7 @@ extern void **D_8002D498;
 extern void *D_8002E0A0;
 extern void ***gObjectListHeads;
 extern s32 gTeamListHeads;
-extern volatile s32 D_8005E9D4;
+extern volatile s32 gHighestModelEntryIndex;
 
 /**
  * Scans the candidate object lists nearest-first around a descriptor position and returns which list
@@ -75,7 +75,7 @@ do {
         }
     }
     listIndex = (s32)best;
-    if (D_8005E9D4 >= 0) {
+    if (gHighestModelEntryIndex >= 0) {
         tolWide = *(f64 *)0x202950;
         listSlot = (void **)gObjectListHeads;
         do {
@@ -96,7 +96,7 @@ do {
                     }
                 }
             } while (1);
-            if (D_8005E9D4 < ++listIndex)
+            if (gHighestModelEntryIndex < ++listIndex)
                 break;
             listSlot += 1;
         } while (1);

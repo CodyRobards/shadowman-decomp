@@ -1,6 +1,6 @@
 typedef struct { f32 key; s32 val; } HeapItem;
 
-void func_8010C7A4(u32 n, HeapItem *ra) {
+void heap_sort_by_key(u32 n, HeapItem *ra) {
     u32 l, ir, i, j;
     HeapItem rra;
 

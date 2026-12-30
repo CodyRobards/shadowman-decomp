@@ -1,6 +1,6 @@
 s32 find_object_by_id(s32, s32);
 extern s8 D_80059640;
-extern s32 D_8005E9D4;
+extern s32 gHighestModelEntryIndex;
 extern s32 gObjectList;
 f32 func_80228808(f32 arg0)
 {
@@ -13,14 +13,14 @@ f32 func_80228808(f32 arg0)
   while (find_object_by_id(gObjectList, (s8) i) == 0)
   {
     i += dir;
-    if (D_8005E9D4 < ((s8) i))
+    if (gHighestModelEntryIndex < ((s8) i))
     {
       i = 0;
       continue;
     }
     if (((s8) i) < 0)
     {
-      i = *((u8 *) (((s8 *) (&D_8005E9D4)) + 3));
+      i = *((u8 *) (((s8 *) (&gHighestModelEntryIndex)) + 3));
     }
   }
 

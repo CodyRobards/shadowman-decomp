@@ -12,49 +12,56 @@ typedef struct { u8 count; u8 pad1[5]; u16 first; u16 box; } O880C;
 extern M880C *gActiveModel;
 extern M880C *D_8006A59C;
 
+/**
+ * Yaw of an object's longest edge. If the object's box offset (x, z) is
+ * nonzero it is used directly; otherwise the longest edge between the
+ * object's consecutive faces is found and normalized. The result is the
+ * two-argument angle call (the symbol named sqrtf is really an
+ * atan2-style routine - the casts below are match-required) scaled by a
+ * float constant, plus an offset constant on the longest-edge path.
+ */
 f32 get_object_longest_edge_yaw(O880C *obj) {
-    f32 bx = 0.0f;
-    f32 max = 0.0f;
-    f32 bz = 0.0f;
-    M880C *m;
-    V880C a, b;
-    f32 dx, dz, d, x, z;
-    s32 i;
+    f32 bestDx = 0.0f;
+    f32 maxLenSq = 0.0f;
+    f32 bestDz = 0.0f;
+    M880C *model;
+    V880C edgeStart, edgeEnd;
+    f32 edgeDx, edgeDz, edgeLenSq, boxX, boxZ;
+    s32 edgeIndex;
 
     if (obj == NULL) {
         return 0.0f;
     }
-    m = D_8006A59C;
-    x = m->boxes[obj->box].x;
-    z = m->boxes[obj->box].z;
-    if (x == 0.0f && z == 0.0f) {
-        gActiveModel = m;
-        for (i = 0; i < obj->count - 1; i++) {
-            s32 ia = m->faces[obj->first + i].v;
-            s32 ib;
-            a.x = m->verts[ia].x;
-            a.y = m->verts[ia].y;
-            a.z = m->verts[ia].z;
-            ib = m->faces[obj->first + i + 1].v;
-            b.x = m->verts[ib].x;
-            b.y = m->verts[ib].y;
-            b.z = m->verts[ib].z;
-            dx = b.x - a.x;
-            dz = b.z - a.z;
-            d = dx * dx + dz * dz;
-            if (max < d) {
-                max = d;
-                bx = dx;
-                bz = dz;
+    model = D_8006A59C;
+    boxX = model->boxes[obj->box].x;
+    boxZ = model->boxes[obj->box].z;
+    if (boxX == 0.0f && boxZ == 0.0f) {
+        gActiveModel = model;
+        for (edgeIndex = 0; edgeIndex < obj->count - 1; edgeIndex++) {
+            s32 vertA = model->faces[obj->first + edgeIndex].v;
+            s32 vertB;
+            edgeStart.x = model->verts[vertA].x;
+            edgeStart.y = model->verts[vertA].y;
+            edgeStart.z = model->verts[vertA].z;
+            vertB = model->faces[obj->first + edgeIndex + 1].v;
+            edgeEnd.x = model->verts[vertB].x;
+            edgeEnd.y = model->verts[vertB].y;
+            edgeEnd.z = model->verts[vertB].z;
+            edgeDx = edgeEnd.x - edgeStart.x;
+            edgeDz = edgeEnd.z - edgeStart.z;
+            edgeLenSq = edgeDx * edgeDx + edgeDz * edgeDz;
+            if (maxLenSq < edgeLenSq) {
+                maxLenSq = edgeLenSq;
+                bestDx = edgeDx;
+                bestDz = edgeDz;
             }
         }
-        if (max != 0.0f) {
-            f32 length = __builtin_sqrtf(max);
-            bz = bz / length;
-            bx = bx / length;
-            return ((f32 (*)(f32, f32))sqrtf)(bx, bz) * *(f32 *)0x218578 + *(f32 *)0x21857C;
+        if (maxLenSq != 0.0f) {
+            f32 bestLen = __builtin_sqrtf(maxLenSq);
+            bestDz = bestDz / bestLen;
+            bestDx = bestDx / bestLen;
+            return ((f32 (*)(f32, f32))sqrtf)(bestDx, bestDz) * *(f32 *)0x218578 + *(f32 *)0x21857C;
         }
     }
-    return ((f32 (*)(f32, f32))sqrtf)(x, z) * *(f32 *)0x218580;
+    return ((f32 (*)(f32, f32))sqrtf)(boxX, boxZ) * *(f32 *)0x218580;
 }
-
