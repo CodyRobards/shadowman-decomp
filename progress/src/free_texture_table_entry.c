@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK update_texture_table_pointers(void *, M2C_UNK);             /* extern */
 M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* extern */
 
-void func_8022F8B4(void *arg0) {
+void free_texture_table_entry(void *arg0) {
     u16 temp_v1;
 
     temp_v1 = M2C_FIELD(arg0, u16 *, 6);

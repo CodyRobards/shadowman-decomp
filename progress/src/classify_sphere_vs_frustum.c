@@ -1,30 +1,36 @@
 extern s32 transformVector(f32, f32, f32, f32 *, void *);
 extern u8 *gView;
 
-s32 classify_sphere_vs_frustum(f32 *arg0) {
-    f32 out[3];
-    f32 w;
+/**
+ * Classify a sphere (centre xyz plus radius sphere[3]) against the view frustum: 1 = outside or
+ * behind, 2 = intersecting a frustum plane, 4 = fully inside. The centre is taken relative to the view
+ * position and transformed into view space; the vertical plane tests are scaled by the view's x/y
+ * ratio at gView+0xCC/D0.
+ */
+s32 classify_sphere_vs_frustum(f32 *sphere) {
+    f32 viewPos[3];
+    f32 radius;
     f32 ratio;
-    f32 k;
+    f32 scaledRadius;
     s32 ret;
     ret = 1;
-    transformVector(arg0[0] - ((f32 *)gView)[0], arg0[1] - ((f32 *)gView)[1], arg0[2] - ((f32 *)gView)[2], out, gView + 0x3C);
-    w = arg0[3];
-    if (out[2] + w <= 0.0f) {
+    transformVector(sphere[0] - ((f32 *)gView)[0], sphere[1] - ((f32 *)gView)[1], sphere[2] - ((f32 *)gView)[2], viewPos, gView + 0x3C);
+    radius = sphere[3];
+    if (viewPos[2] + radius <= 0.0f) {
         return 1;
     }
-    k = w * *(f32 *)0x202290;
-    if (out[2] < fabs(out[0]) - k) {
+    scaledRadius = radius * *(f32 *)0x202290;
+    if (viewPos[2] < fabs(viewPos[0]) - scaledRadius) {
         return 1;
     }
     ratio = *(f32 *)(gView + 0xCC) / *(f32 *)(gView + 0xD0);
-    if (out[2] < fabs(out[1]) - k * ratio) {
+    if (viewPos[2] < fabs(viewPos[1]) - scaledRadius * ratio) {
         return 1;
     }
-    if (out[2] < fabs(out[0]) + k) {
+    if (viewPos[2] < fabs(viewPos[0]) + scaledRadius) {
         return 2;
     }
-    if (out[2] < fabs(out[1]) + k * ratio) {
+    if (viewPos[2] < fabs(viewPos[1]) + scaledRadius * ratio) {
         return 2;
     }
     return 4;

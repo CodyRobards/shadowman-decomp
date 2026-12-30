@@ -1,28 +1,34 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 draw_font_glyph(s32, s16, s32, s32, s32, s32, s32, s32); /* extern */
-s16 func_80221728();                                /* extern */
+s16 measure_font_string_width();                                /* extern */
 
-void draw_centered_text(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
-    int arg1_flag;
-    s32 sp20;
-    s16 temp_v1_2;
-    s16 var_s1;
-    u32 temp_v1;
-    u32 var_s0;
-    int temp;
+/**
+ * Draws text horizontally centred on a 320-wide screen: starting x is (320 -
+ * measure_font_string_width(font, text)) / 2, at the given y, in the given colour. Each glyph is drawn
+ * with draw_font_glyph (index char-0x20) and x advances by its return width, stopping at the
+ * terminating zero; empty text draws nothing.
+ */
+void draw_centered_text(s32 fontData, u8 *text, s32 y, u8 red, u8 green, u8 blue, u8 alpha) {
+    int firstChar;
+    s32 shiftedY;
+    s16 nextCharIndex;
+    s16 charIndex;
+    u32 remainingWidth;
+    u32 x;
+    int alphaByte;
 
-    temp_v1 = 0x140 - func_80221728(arg0, arg1);
-    var_s1 = 0;
-    var_s0 = (u32) (temp_v1 + (temp_v1 >> 0x1F)) >> 1;
-    do { arg1_flag = *arg1; } while (0);
-    if (arg1_flag != 0) {
-        sp20 = arg2 << 0x10;
+    remainingWidth = 0x140 - measure_font_string_width(fontData, text);
+    charIndex = 0;
+    x = (u32) (remainingWidth + (remainingWidth >> 0x1F)) >> 1;
+    do { firstChar = *text; } while (0);
+    if (firstChar != 0) {
+        shiftedY = y << 0x10;
         do {
-            var_s0 += draw_font_glyph(arg0, (s16) var_s0, sp20 >> 0x10, (*(arg1 + var_s1) - 0x20) & 0xFF, arg3 & 0xFF, arg4 & 0xFF, arg5 & 0xFF, (temp = arg6 & 0xFF));
-            temp_v1_2 = var_s1 + 1;
-            var_s1 = temp_v1_2;
-        } while (*(arg1 + temp_v1_2) != 0);
+            x += draw_font_glyph(fontData, (s16) x, shiftedY >> 0x10, (*(text + charIndex) - 0x20) & 0xFF, red & 0xFF, green & 0xFF, blue & 0xFF, (alphaByte = alpha & 0xFF));
+            nextCharIndex = charIndex + 1;
+            charIndex = nextCharIndex;
+        } while (*(text + nextCharIndex) != 0);
     }
 }
 

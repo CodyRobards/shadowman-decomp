@@ -63,7 +63,7 @@ extern u8 D_8002C270;
 extern s32 gActiveModelId;
 extern s32 D_80052760, gFrameTicks;
 extern void (*gCurrentView)(void);
-extern f32 D_80052780[16], D_800527C0, D_800527C4;
+extern f32 D_80052780[16], gCurrentFadeValue, D_800527C4;
 extern s32 D_80053860;
 extern Gfx *gDisplayListPosLayer0, *gDisplayListPos;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
@@ -83,7 +83,7 @@ void func_8021D5A0(void)
     DebugFrame debug;
 
     D_800527C4 = 15.0f;
-    D_800527C0 = 20000.0f;
+    gCurrentFadeValue = 20000.0f;
     gActionButtonMap = gActionButtonPresets[D_80000326];
     func_8021D53C();
     func_8022D5A0();
@@ -112,7 +112,7 @@ void func_8021D5A0(void)
         aspect = (f32)gScreenWidth / gScreenHeight;
         make_perspective_projection_matrix(D_80053888[gFrameBufferIndex].proj,
                       (s16 *)&D_80053888[gFrameBufferIndex].persp,
-                      90.0f / aspect, aspect, D_800527C4, D_800527C0, 1.0f);
+                      90.0f / aspect, aspect, D_800527C4, gCurrentFadeValue, 1.0f);
         convert_float_matrix_to_fixed(D_80053888[gFrameBufferIndex].proj, &D_80053888[gFrameBufferIndex]);
 
         gCmd(gDisplayListPosLayer0++, 0xDB0E0000, D_80053888[gFrameBufferIndex].persp);

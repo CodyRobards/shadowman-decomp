@@ -1,7 +1,7 @@
 typedef struct { char pad[0x42]; unsigned char a; char pad2[0x18]; unsigned char b; char pad3[0]; } E;
 extern unsigned char gSaveMenuState[];
 int encode_pak_char(int);
-int func_802D9F5C(int);
+int convert_save_name_char(int);
 unsigned char find_unused_save_name_char(void) {
     unsigned char i = 0;
     int a = encode_pak_char(0x41);
@@ -15,6 +15,6 @@ unsigned char find_unused_save_name_char(void) {
             i++;
         }
     }
-    return func_802D9F5C((unsigned char)a);
+    return convert_save_name_char((unsigned char)a);
 }
 

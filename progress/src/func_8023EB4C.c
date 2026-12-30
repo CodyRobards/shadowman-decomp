@@ -13,7 +13,7 @@ typedef struct {
 } Obj8023EB4C;
 typedef struct { char pad0[0x28]; Elem8023EB4C *dst; } Dest8023EB4C;
 
-void func_8023EA30(s8 *, f32 *, s16, s8 *);
+void transform_model_row_vertices(s8 *, f32 *, s16, s8 *);
 
 void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
 {
@@ -31,7 +31,7 @@ void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
         s32 n;
         s32 n2, v;
 
-        func_8023EA30((s8 *)&dst[row->vtx], (f32 *)mtx, row->unk4, (s8 *)&obj->src[row->vtx]);
+        transform_model_row_vertices((s8 *)&dst[row->vtx], (f32 *)mtx, row->unk4, (s8 *)&obj->src[row->vtx]);
         j = 0;
         first = row->first;
         n = row->count;
@@ -42,7 +42,7 @@ void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
             for (; j < limit; j++, kid++) {
                 n2 = kid->unk6;
                 v = kid->vtx;
-                func_8023EA30((s8 *)&dst[v], (f32 *)kid->mtx, n2, (s8 *)&obj->src[v]);
+                transform_model_row_vertices((s8 *)&dst[v], (f32 *)kid->mtx, n2, (s8 *)&obj->src[v]);
             }
         }
     }

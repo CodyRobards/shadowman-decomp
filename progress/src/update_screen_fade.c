@@ -19,10 +19,10 @@ extern GfxW *gDisplayListPos;
 extern GfxW *gDisplayListPosLayer2;
 extern s32 gCurrentLevel;
 extern f32 *gView;
-extern u8 D_8006A99C[];
+extern u8 gCurrentFadeColor[];
 extern s32 D_8006A9A0;
 extern s32 D_8006A9A8;
-extern s32 D_8006A9AC;
+extern s32 gActiveFadeMode;
 extern s32 D_80075F50;
 extern u8 gFreezeUpdates;
 
@@ -33,9 +33,9 @@ extern u8 gFreezeUpdates;
  * otherwise the trigger-volume parameter set when the view point is inside
  * a trigger volume, else a default set (mode from D_8006A9A0). The byte
  * flags D_8002C1BD/D_8002D2B8 record which path ran. Then, when fading is
- * enabled (D_8006A9AC bit 0 clear, D_8002C0F0 bit 6 set, updates not
+ * enabled (gActiveFadeMode bit 0 clear, D_8002C0F0 bit 6 set, updates not
  * frozen), it appends display-list commands drawing a full-screen fill
- * rectangle in the fade tint (D_8006A99C) over the D_8002D47A/D_8002D47E
+ * rectangle in the fade tint (gCurrentFadeColor) over the D_8002D47A/D_8002D47E
  * bounds; otherwise it appends the commands that clear the fade. */
 void update_screen_fade(void) {
     if (gCurrentLevel == 0) {
@@ -55,13 +55,13 @@ void update_screen_fade(void) {
         }
         D_8002D2B8 = 0;
     }
-    if (!(D_8006A9AC & 1) && (D_8002C0F0 & 0x40) && gFreezeUpdates == 0) {
+    if (!(gActiveFadeMode & 1) && (D_8002C0F0 & 0x40) && gFreezeUpdates == 0) {
         GFX(gDisplayListPosLayer0, 0xE3000A01, 0x100000);
         GFX(gDisplayListPosLayer0, 0xE200001C, 0xC8112230);
         GFX(gDisplayListPos, 0xE200001C, 0xC8104A50);
         GFX(gDisplayListPosLayer2, 0xE200001C, 0xC8113078);
         GFX(gDisplayListPosLayer0, 0xFC127FFF, 0xFFFFF238);
-        GFX(gDisplayListPosLayer0, 0xF8000000, (D_8006A99C[0] << 24) | (D_8006A99C[1] << 16) | (D_8006A99C[2] << 8) | 0xFF);
+        GFX(gDisplayListPosLayer0, 0xF8000000, (gCurrentFadeColor[0] << 24) | (gCurrentFadeColor[1] << 16) | (gCurrentFadeColor[2] << 8) | 0xFF);
         GFX(gDisplayListPosLayer0, 0xDB080000, (D_8002D47A << 16) | D_8002D47E);
         GFX(gDisplayListPosLayer0, 0xD9FFFFFF, 0x210005);
         GFX(gDisplayListPosLayer0, 0xE7000000, 0);

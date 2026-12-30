@@ -1,4 +1,4 @@
-extern int D_80052764;
+extern int gFrameCounter;
 void update_texture_table_pointers(void *, int);
 void func_8022F7F8(void *);
 void func_8022F914(void *arg0) {
@@ -9,7 +9,7 @@ void func_8022F914(void *arg0) {
         } else {
             update_texture_table_pointers(arg0, 0);
         }
-        *(int *)((char *)arg0 + 0x1C) = D_80052764;
+        *(int *)((char *)arg0 + 0x1C) = gFrameCounter;
     }
 }
 

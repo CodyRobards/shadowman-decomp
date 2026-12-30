@@ -1,40 +1,56 @@
-u8 func_802D9F5C(u8);
+typedef struct {
+    u32 file_size;
+    u32 game_code;
+    u16 company_code;
+    u8 ext_name[4];
+    u8 game_name[16];
+} SaveEntryState802DA198;
+
+u8 convert_save_name_char(u8);
 extern u8 D_2D706C[];
 
-void build_save_entry_name(void *arg0, u8 *arg1) {
-    u8 *var_s0;
-    u8 *temp_s3;
-    u8 *var_s1;
-    s32 var_s2;
-    u8 temp_a0;
+/**
+ * Builds the display name for a Controller Pak save slot from its header
+ * (SaveEntryState). Each of the 16 game_name codes at +0xE is converted to
+ * ASCII with convert_save_name_char (a zero code becomes a space); if a code
+ * converts to 0xFF (unmappable), the 11-byte fallback name at D_2D706C is
+ * copied over whatever was written and the name ends after its 10th byte.
+ * When the extension code ext_name[0] (+0xA) is nonzero, '.' and its
+ * conversion are appended. The result in outName is always NUL-terminated.
+ * Called by step_save_pak_scan for each occupied Pak slot.
+ */
+void build_save_entry_name(SaveEntryState802DA198 *state, u8 *outName) {
+    u8 *out;
+    u8 *outStart;
+    u8 *src;
+    s32 index;
 
-    var_s0 = arg1;
-    temp_s3 = var_s0;
-    var_s1 = (u8 *)arg0 + 0xE;
-    var_s2 = 0;
+    out = outName;
+    outStart = out;
+    src = state->game_name;
+    index = 0;
     for (;;) {
-        if (*var_s1 == 0) {
-            *var_s0 = 0x20;
-            var_s1++;
+        if (*src == 0) {
+            *out = 0x20;
+            src++;
         } else {
-            *var_s0 = func_802D9F5C(*var_s1++);
+            *out = convert_save_name_char(*src++);
         }
-        if (*var_s0++ == 0xFF) {
-            __builtin_memcpy(temp_s3, D_2D706C, 11);
-            var_s0 = temp_s3 + 0xA;
+        if (*out++ == 0xFF) {
+            __builtin_memcpy(outStart, D_2D706C, 11);
+            out = outStart + 0xA;
             break;
         }
-        var_s2++;
-        if (var_s2 >= 16) {
+        index++;
+        if (index >= 16) {
             break;
         }
     }
-    if (((u8 *)arg0)[0xA]) {
-        *var_s0 = 0x2E;
-        var_s0++;
-        *var_s0 = func_802D9F5C(((u8 *)arg0)[0xA]);
-        var_s0++;
+    if (state->ext_name[0] != 0) {
+        *out = 0x2E;
+        out++;
+        *out = convert_save_name_char(state->ext_name[0]);
+        out++;
     }
-    *var_s0 = 0;
+    *out = 0;
 }
-

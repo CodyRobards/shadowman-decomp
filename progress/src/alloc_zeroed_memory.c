@@ -1,5 +1,5 @@
 void setMem(s32, s32, s32);
-s32 func_8022FBA0(s32);
+s32 evict_oldest_texture_entry(s32);
 s32 allocate_texture_heap_block(s32, s32);
 s32 compact_texture_slots_once();
 extern u16 D_8002D260;
@@ -19,8 +19,8 @@ s32 alloc_zeroed_memory(s32 arg0) {
       setMem(r, 0, arg0);
       return r;
     }
-    if (i < 0x32U) func_8022FBA0(0);
-    else func_8022FBA0(1);
+    if (i < 0x32U) evict_oldest_texture_entry(0);
+    else evict_oldest_texture_entry(1);
     i++;
     compact_texture_slots_once();
   } while (i < 0x64U);

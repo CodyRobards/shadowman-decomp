@@ -1,42 +1,51 @@
 typedef struct { f32 x; f32 y; f32 z; } Vec3_DA00;
 typedef struct {
-  Vec3_DA00 b;
+  Vec3_DA00 head;
   u8 pad[0x300 - 24];
-  Vec3_DA00 a;
-} EntB_DA00;
+  Vec3_DA00 tail;
+} TrailEntryDA00;
 typedef struct {
-  s32 unk0;
-  f32 unk4;
-  u8 pad8[0x2FC - 8];
-  EntB_DA00 ent[10];
-} Head_DA00;
-extern Head_DA00 *gTrailSet;
+  s32 pad00;
+  f32 cachedScale;
+  u8 pad08[0x2FC - 8];
+  TrailEntryDA00 ent[10];
+} TrailSetHeadDA00;
+extern TrailSetHeadDA00 *gTrailSet;
 f32 randomOffset(f32);
 
-void update_trail_random_offsets(s32 arg0, f32 arg1)
+/**
+ * Refreshes the ten trail entries' random offset vectors when the particle
+ * scale changes. If scale differs from the cached scale, it derives a random
+ * range (scale times the ROM float at 0x215CF4) and a bias base (range times
+ * the ROM float at 0x215CF8), then for each entry fills the previous entry's
+ * tail vector with randomOffset(range) components pushed away from zero by
+ * the base, and copies that vector into the current entry's head vector.
+ * Called by spawn_particle_with_base_velocity after setting up a particle.
+ */
+void update_trail_random_offsets(void *particle, f32 scale)
 {
-  Head_DA00 *h;
-  EntB_DA00 *e;
+  TrailSetHeadDA00 *h;
+  TrailEntryDA00 *e;
   s32 i;
   f32 range;
   f32 base;
   h = gTrailSet;
-  if (arg1 != h->unk4)
+  if (scale != h->cachedScale)
   {
-    range = arg1 * *(f32 *)0x215CF4;
+    range = scale * *(f32 *)0x215CF4;
     e = &h->ent[0];
-    h->unk4 = arg1;
+    h->cachedScale = scale;
     base = range * *(f32 *)0x215CF8;
     for (i = 0; i < 10; i++)
     {
-      EntB_DA00 *v = &e[i];
-      do { v[-1].a.x = randomOffset(range);
-      v[-1].a.y = randomOffset(range);
-      v[-1].a.z = randomOffset(range);
-      if (v[-1].a.x < 0.0f) v[-1].a.x -= base; else v[-1].a.x += base;
-      if (v[-1].a.y < 0.0f) v[-1].a.y -= base; else v[-1].a.y += base;
-      if (v[-1].a.z < 0.0f) v[-1].a.z -= base; else v[-1].a.z += base; } while (0);
-      v->b = v[-1].a;
+      TrailEntryDA00 *v = &e[i];
+      do { v[-1].tail.x = randomOffset(range);
+      v[-1].tail.y = randomOffset(range);
+      v[-1].tail.z = randomOffset(range);
+      if (v[-1].tail.x < 0.0f) v[-1].tail.x -= base; else v[-1].tail.x += base;
+      if (v[-1].tail.y < 0.0f) v[-1].tail.y -= base; else v[-1].tail.y += base;
+      if (v[-1].tail.z < 0.0f) v[-1].tail.z -= base; else v[-1].tail.z += base; } while (0);
+      v->head = v[-1].tail;
     }
   }
 }

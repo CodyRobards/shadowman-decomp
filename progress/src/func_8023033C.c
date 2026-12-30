@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022F8B4();
+s32 free_texture_table_entry();
 s32 compact_texture_slots_once();
 extern void *gTextureTable;
 extern u16 *gTextureHeapSlots;
@@ -48,7 +48,7 @@ void func_8023033C(void) {
     }
     do {
         if ((M2C_FIELD(var_s1, s32 *, 4) & 3) == 2) {
-            func_8022F8B4(var_s1);
+            free_texture_table_entry(var_s1);
             compact_texture_slots_once();
             var_a0 = 0;
             var_v1_2 = var_s1;

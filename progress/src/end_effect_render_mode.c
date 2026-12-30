@@ -3,12 +3,12 @@ extern s32 D_8002C0F0;
 extern u8 D_8002C1BD;
 extern Gfx *gDisplayListPosLayer0;
 extern Gfx *gDisplayListPos;
-extern s32 D_8006A9AC;
+extern s32 gActiveFadeMode;
 extern u8 gFreezeUpdates;
 
 void end_effect_render_mode(void) {
     Gfx *p; Gfx *q; Gfx *r; Gfx *s; Gfx *t; Gfx *u;
-    if ((D_8002C1BD == 0) && !(D_8006A9AC & 1) && (D_8002C0F0 & 0x40) && (gFreezeUpdates == 0)) {
+    if ((D_8002C1BD == 0) && !(gActiveFadeMode & 1) && (D_8002C0F0 & 0x40) && (gFreezeUpdates == 0)) {
         D_8002C1BD = 1;
         p = gDisplayListPos++; p->w0 = 0xE7000000; p->w1 = 0;
         q = gDisplayListPos++; q->w0 = 0xE3000A01; q->w1 = 0;

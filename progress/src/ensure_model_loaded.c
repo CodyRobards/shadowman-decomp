@@ -2,7 +2,7 @@ s32 func_802309B8();
 void func_80230D28(void *arg0, s32 *arg1);
 void load_model_from_archive();
 extern char gModelArchive[];
-extern s32 D_80052764;
+extern s32 gFrameCounter;
 extern char D_800598A0[];
 
 typedef struct {
@@ -20,7 +20,7 @@ void ensure_model_loaded(s16 index, s32 *arg1)
     if (entry->flags & 1) {
         func_80230D28(entry, arg1);
         *arg1 = *entry->data;
-        entry->time = D_80052764;
+        entry->time = gFrameCounter;
         return;
     }
     for (;;) {
@@ -28,7 +28,7 @@ void ensure_model_loaded(s16 index, s32 *arg1)
         load_model_from_archive(gModelArchive, index, -1, arg1, 0, ((index + 0x1F4) << 8) | 3);
         if (*arg1 != 0) {
             entry->flags |= 3;
-            entry->time = D_80052764;
+            entry->time = gFrameCounter;
             return;
         }
         if (!(func_802309B8() & 0xFF) || (entry->flags & 1)) {

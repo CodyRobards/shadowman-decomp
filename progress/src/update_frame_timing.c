@@ -1,7 +1,7 @@
 extern s32 D_800458F0;
 extern s32 D_8004AEB0;
 extern s32 D_8004AEB4;
-extern s32 D_80052764;
+extern s32 gFrameCounter;
 extern s32 gOverlayEffectAngle;
 extern s32 gFrameTicks;
 extern s32 D_8005277C;
@@ -14,7 +14,7 @@ void update_frame_timing(void)
   f32 *p;
 
   gOverlayEffectAngle += 1;
-  D_80052764 += 1;
+  gFrameCounter += 1;
   gFrameTicks = D_8004AEB0;
   if (D_8004AEB0 >= 7) {
     gFrameTicks = 6;

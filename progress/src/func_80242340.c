@@ -16,10 +16,10 @@ M2C_UNK configure_screen_fade(M2C_UNK, s32, s32, s32);      /* extern */
 extern s32 gDefaultFadeStart;
 extern s32 gDefaultFadeEnd;
 extern s32 gDefaultFadeColor;
-extern s32 D_8006A9AC;
+extern s32 gActiveFadeMode;
 
 void func_80242340(void) {
-    D_8006A9AC = -1;
+    gActiveFadeMode = -1;
     configure_screen_fade(1, gDefaultFadeStart, gDefaultFadeEnd, gDefaultFadeColor);
 }
 

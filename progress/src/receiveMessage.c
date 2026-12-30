@@ -28,30 +28,35 @@ extern OSThread *dequeue_thread(OSThread **);
 extern void resume_thread(OSThread *);
 
 /* Receives the next message from a queue. If the queue is empty, flag 0 returns -1 at once; otherwise the thread blocks until a message arrives. Copies the message to *msg if msg is non-null, then wakes the first blocked sender. */
-s32 receiveMessage(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
+/**
+ * N64 OS message-queue receive: disables interrupts, copies the next queued message to *msg if
+ * requested, and wakes a blocked sender; with flag 0 it returns -1 at once when the queue is empty
+ * instead of blocking the running thread.
+ */
+s32 receiveMessage(OSMesgQueue *msgQueue, OSMesg *msg, s32 flags) {
     register u32 saveMask;
 
     saveMask = __osDisableInt();
 
-    while ((((mq)->validCount) == 0)) {
+    while ((((msgQueue)->validCount) == 0)) {
         if (flags == 0) {
             do { __osRestoreInt(saveMask); } while (0);
             return -1;
         } else {
             gRunningThread->state = (1 << 3);
-            enqueue_running_thread_and_switch(&mq->mtqueue);
+            enqueue_running_thread_and_switch(&msgQueue->mtqueue);
         }
     }
 
     if (msg != 0) {
-        *msg = mq->msg[mq->first];
+        *msg = msgQueue->msg[msgQueue->first];
     }
 
-    mq->first = (mq->first + 1) % mq->msgCount;
-    mq->validCount--;
+    msgQueue->first = (msgQueue->first + 1) % msgQueue->msgCount;
+    msgQueue->validCount--;
 
-    if (mq->fullqueue->next != 0) {
-        resume_thread(dequeue_thread(&mq->fullqueue));
+    if (msgQueue->fullqueue->next != 0) {
+        resume_thread(dequeue_thread(&msgQueue->fullqueue));
     }
 
     __osRestoreInt(saveMask);

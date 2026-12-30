@@ -1,6 +1,6 @@
 s32 load_asset_if_needed(s32 index, s32 data);
 s32 func_80230D28(void *entry, s32 value);
-extern s32 D_80052764;
+extern s32 gFrameCounter;
 extern char D_800598A0[];
 inline static s32 inline_fn(char *arg0)
 {
@@ -17,7 +17,7 @@ void func_80230834(s16 index, s32 value)
     load_asset_if_needed(index, offset + inline_fn(base));
     return;
   }
-  *((s32 *) (entry + 4)) = D_80052764;
+  *((s32 *) (entry + 4)) = gFrameCounter;
   func_80230D28(entry, value);
 }
 

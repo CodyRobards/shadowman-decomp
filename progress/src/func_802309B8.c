@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_80230A3C();
-extern s32 D_80052764;
+extern s32 gFrameCounter;
 extern char D_800598A0[];
 
 s32 func_802309B8(s32 arg0, u32 arg1) {
@@ -27,7 +27,7 @@ s32 func_802309B8(s32 arg0, u32 arg1) {
     var_a0 = 0xFFFF;
     var_a3 = 0;
     var_a1 = arg1;
-    var_v1 = D_80052764 - 3;
+    var_v1 = gFrameCounter - 3;
     var_a2 = D_800598A0;
     do {
         if (M2C_FIELD(var_a2, u16 *, 0) & 1) {

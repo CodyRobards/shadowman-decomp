@@ -16,7 +16,13 @@ inline static char *inline_fn2()
   return (char *) (&gObjectRecordTable);
 }
 
-s32 func_80242A20(s32 arg0, s16 arg1, s16 arg2)
+/**
+ * Acquires a level's cached event-record and object-record entries, then links zone triggers to the
+ * object records referencing them: spawns a task for any trigger with no referencing object, stores
+ * each trigger's referencing-object count at +8, and returns 1 (0 if an entry id is -1 or either entry
+ * is unavailable). Called from load_level with the level descriptor's entry-id pairs.
+ */
+s32 link_zone_triggers_to_objects(s32 arg0, s16 arg1, s16 arg2)
 {
   s32 i;
   s32 j;

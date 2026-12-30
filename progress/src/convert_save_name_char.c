@@ -1,4 +1,4 @@
-u8 func_802D9F5C(u8 c) {
+u8 convert_save_name_char(u8 c) {
     if ((u8)(c - 0x10) < 0xA) {
         return c + 0x20;
     }

@@ -31,7 +31,7 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 M2C_UNK build_transition_lists_for_instance(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK compute_model_bounding_center(M2C_UNK *, f32 *);            /* extern */
 M2C_UNK tick_motion_events(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_802477A0();                   /* extern */
+M2C_UNK update_camera_motion_impulse();                   /* extern */
 s32 func_80265490();                                /* extern */
 M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK update_camera_motion(M2C_UNK *);                   /* extern */
@@ -474,7 +474,7 @@ block_19:
             M2C_FIELD(&gCameraOffset, f32 *, 0) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 0) - (M2C_FIELD(&gCameraOffset, f32 *, 0) * *(f32 *)0x218184));
             M2C_FIELD(&gCameraOffset, f32 *, 4) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 4) - (M2C_FIELD(&gCameraOffset, f32 *, 4) * *(f32 *)0x218184));
             M2C_FIELD(&gCameraOffset, f32 *, 8) = (f32) (M2C_FIELD(&gCameraOffset, f32 *, 8) - (M2C_FIELD(&gCameraOffset, f32 *, 8) * *(f32 *)0x218184));
-            func_802477A0();
+            update_camera_motion_impulse();
             update_camera_follow();
             func_802BD70C();
             if (gCameraMotionMode & 0x400) {

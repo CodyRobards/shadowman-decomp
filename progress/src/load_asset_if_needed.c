@@ -17,7 +17,7 @@ typedef struct {
 extern u32 D_8002C1B4;
 extern u8 gModelArchive[];
 extern u8 D_8004AE18[];
-extern u32 D_80052764;
+extern u32 gFrameCounter;
 extern AssetSlot D_800598A0[];
 s32 asset_length(void *, s16);
 void *heap_allocate_blocks(s32, u16);
@@ -34,7 +34,7 @@ u8 func_802309B8(void);
  * rebased only when non-zero, and its mid bitfield is cleared. The first
  * entry's data word (>> 4) is the entry count, kept in D_8002C1B4 and
  * returned. The slot is marked loaded and stamped with the current frame
- * counter D_80052764 for LRU eviction. Returns 0 if the asset was already
+ * counter gFrameCounter for LRU eviction. Returns 0 if the asset was already
  * loaded or could not be loaded (*outData is set to NULL in that case).
  */
 u32 load_asset_if_needed(s16 assetId, void **outData) {
@@ -56,7 +56,7 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
                 assetEntries[entryIndex].mid = 0;
             }
             D_800598A0[assetId].flags |= 1;
-            D_800598A0[assetId].lastUsedFrame = D_80052764;
+            D_800598A0[assetId].lastUsedFrame = gFrameCounter;
             return D_8002C1B4;
         }
         if (!func_802309B8()) {
