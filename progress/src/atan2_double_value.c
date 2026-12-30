@@ -1,53 +1,49 @@
 extern f64 fabs(f64);
-/**
- * Runtime atan2(y, x): returns the angle of (x, y) via a 14-term continued fraction for atan(y/x),
- * with pi/2 for x == 0 and ±pi quadrant corrections when x is negative.
- */
-f64 atan2_double_value(f64 y, f64 x) {
-    f64 ratio;
-    f64 angle;
-    f64 continuedFraction;
-    f64 zero;
-    s32 termIndex;
-    s32 denominatorIndex;
+f64 func_8011B670(f64 arg0, f64 arg1) {
+    f64 q;
+    f64 x;
+    f64 acc;
+    f64 z;
+    s32 i;
+    s32 k;
 
-    zero = *(f64 *)0x1028D0;
-    if (x == zero && y == zero) {
-        return zero;
+    z = *(f64 *)0x1028D0;
+    if (arg1 == z && arg0 == z) {
+        return z;
     }
-    if (x == *(f64 *)0x1028D8) {
-        f64 halfPi = *(f64 *)0x1028E0;
-        if (*(f64 *)0x1028D8 < y) {
-            return halfPi;
+    if (arg1 == *(f64 *)0x1028D8) {
+        f64 t = *(f64 *)0x1028E0;
+        if (*(f64 *)0x1028D8 < arg0) {
+            return t;
         }
         return *(f64 *)0x1028E8;
     }
-    ratio = y / x;
-    if (!(fabs(ratio) <= *(f64 *)0x1028F0)) {
-        angle = *(f64 *)0x1028F0 / ratio;
+    q = arg0 / arg1;
+    if (!(fabs(q) <= *(f64 *)0x1028F0)) {
+        x = *(f64 *)0x1028F0 / q;
     } else {
-        angle = ratio;
+        x = q;
     }
-    continuedFraction = *(f64 *)0x1028D8;
-    termIndex = 0xE;
-    denominatorIndex = 0x1D;
+    acc = *(f64 *)0x1028D8;
+    i = 0xE;
+    k = 0x1D;
     do {
-        continuedFraction = ((f64)(termIndex * termIndex) * angle * angle) / ((f64)denominatorIndex + continuedFraction);
-        denominatorIndex -= 2;
-        termIndex -= 1;
-    } while (termIndex > 0);
-    { angle = angle / (continuedFraction + *(f64 *)0x1028F8); }
-    if (*(f64 *)0x1028F8 < ratio) {
-        angle = *(f64 *)0x102900 - angle;
+        acc = ((f64)(i * i) * x * x) / ((f64)k + acc);
+        k -= 2;
+        i -= 1;
+    } while (i > 0);
+    { x = x / (acc + *(f64 *)0x1028F8); }
+    if (*(f64 *)0x1028F8 < q) {
+        x = *(f64 *)0x102900 - x;
     }
-    if (ratio < *(f64 *)0x102908) {
-        angle = *(f64 *)0x102910 - angle;
+    if (q < *(f64 *)0x102908) {
+        x = *(f64 *)0x102910 - x;
     }
-    if (*(f64 *)0x102918 < x) {
-        return angle;
+    if (*(f64 *)0x102918 < arg1) {
+        return x;
     }
-    if (*(f64 *)0x102918 < y) {
-        return angle + *(f64 *)0x102928;
+    if (*(f64 *)0x102918 < arg0) {
+        return x + *(f64 *)0x102928;
     }
-    return angle - *(f64 *)0x102920;
+    return x - *(f64 *)0x102920;
 }

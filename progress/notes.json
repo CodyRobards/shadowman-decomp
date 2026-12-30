@@ -163467,15 +163467,6 @@
   "score_after": 3760
  },
  {
-  "function": "atan2_double_value",
-  "text": "Best 4525 (50.2%), revision 9026c76d6c78eb19bed5 (named extern f64 D_801028D0..D_80102928). Control flow is right; the target's constants are at raw 0x001028D0..0x00102928 (lui $at,0x10), but named externs resolve to 0x801028xx. Raw `*(volatile f64*)0x1028D0` form scored 7855 (worse). Structure from assembly: if arg1==K0 && arg0==K0 return K0; if arg1==K1 { return (K1<arg0) ? K2 : K3 }; t=arg0/arg1; u = |t|<=K4 ? t : K4/t; w=K1; for n=14..1 (m=29 down by 2): w = (n*n*u*u)/((double)m+w); d=w+K5; if K5<t: u = K6 - u/d; if t<K7: u = K8 - u; if K9<arg1 return u; if K9<arg0 return u+K10; return u-K11. Next step: rename the data so the symbol sits at 0x001028D0 (rename_symbol to the raw-address data name the project uses, or check read_data for the real data names), then judge the diff; fabs also needs a builtin/prototype (target uses abs.d inline).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795504484.661174,
-  "score_before": 4525,
-  "score_after": 4525,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
   "function": "advance_actor_to_target",
   "text": "Saved full m2c draft compiles with score 3760. Abbreviated rewrites omitting declarations crashed cc1n64. Main mismatch: saved state +8 is loaded/stored as f32, while target uses lw/sw, including copy to s0+0x28; represent the snapshot as raw u32.\nFull draft with declarations compiled at 3760. Abbreviated rewrites crashed SN compiler. Assembly shows saved state +8 copied with lw/sw.\nCurrent verified best remains 3760; no improvement.",
   "by": "codex-gpt-6-luna-low-1",
@@ -163483,15 +163474,6 @@
   "score_before": 3920,
   "score_after": 3760,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:071e62fbba4d6cd45edda389d0e2736967eaa67ccc19e96bca078e1d4ef190e6"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 22 differing rows (2 opcode, 1 register, 10 operand, 5 reordered, 2 inserted, 2 deleted; advisory).\nTarget: lui $at, 0x10\nCandidate: lui $at, %hi(D_801028D8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bc1t .L16c\n  = nop\ni T: lui $at, 0x10 | C: lui $at, %hi(D_801028D8)\n  = ldc1 $f1, 0x28d8($at)\n  = c.eq.d $f14, $f1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest current verified score 3625 from candidate a185552f0f85c82c19b4. D_801028D0 raw volatile dereference improved 4525\u21924225; adding raw dereferences for D8/E0/E8 yielded best 3625. Further changing D8 compare to raw address regressed (4030), moving quotient ahead of special case regressed (3825), alternate special case structures 4480, loop rewrites max 3645; local repairs unchanged/worse. Note observed mismatch: target's arg1==D8 path uses bc1fl with div.d in delay slot then compares D8 < arg0; normal candidate symbol path emits c.lt.d and branch/return block differently. All constants target addresses 0x001028D0..0x00102928 are outside loaded ROM according to read_data; extern D_801028xx resolves 0x801028xx, raw literals sometimes map correctly but are not data-verified. Do not infer exact constants until segment ownership is resolved. Saved best preserved.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795690726.5044253,
-  "score_before": 4525,
-  "score_after": 3625,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
  },
  {
   "function": "advance_actor_to_target",
@@ -163511,14 +163493,6 @@
   "score_after": 2890
  },
  {
-  "function": "atan2_double_value",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Handoff from earlier agents: best saved 3625 (from 4525). The saved candidate fails to compile as stored (sn-n64-281 parse error before `half`, from the raw `*(f64 *)0x1028D0` address forms). Named externs resolve to 0x801028xx, but the target uses raw 0x001028xx constants (lui $at,0x10), so the constant addressing is the open question. Next step: restore the 4525 named-extern revision 9026c76d6c78eb19bed5, then check how the target loads the constants before trying more loop variants.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795728780.7933328,
-  "score_before": 3625,
-  "score_after": 3625
- },
- {
   "function": "advance_actor_to_target",
   "text": "Cannot get closer in this session: the draft's frame (0x30 with extra spills) does not match the target's 0x20 frame, and the target's float argument `lwc1 $f12, 0x24($s0)` before func_8023204C is not reproduced by the draft. Saved best 2890 (rev 3ac0e9f95a3eee293ba9) remains the start point. Next step: restore saved_best and fix the float argument passed to func_8023204C (u32 vs f32 at 0x24) and the stack frame size before control flow.",
   "by": "claude-haiku-low-2",
@@ -163526,15 +163500,6 @@
   "score_before": 3695,
   "score_after": 3695,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:071e62fbba4d6cd45edda389d0e2736967eaa67ccc19e96bca078e1d4ef190e6"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Saved source did not compile; corrected declarations and raw literal forms compiled at 1025 vs historical 3625. Target uses likely delay-slot shaping: after arg1==0x1028D8, bc1fl skip div into approximation body; otherwise execute div in delay slot then constants 0x1028E0/8 fast path. C structure must encode likely if(arg1==f6) fast path else div calculation, without returning early in way branch layout differs. Current candidate raw literals kept.\nCompiled fixed local declaration draft score 1025; examined full target assembly fast path and delay slot. Repairs unavailable/already attempted.\nRetain compiling candidate score 1025.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795813221.7321196,
-  "score_before": 1025,
-  "score_after": 1025,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
  },
  {
   "function": "advance_actor_to_target",
@@ -163546,22 +163511,6 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:071e62fbba4d6cd45edda389d0e2736967eaa67ccc19e96bca078e1d4ef190e6"
  },
  {
-  "function": "atan2_double_value",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unchanged. The saved candidate in the handoff does not compile as stored: it uses f64 casts of raw addresses like `*(f64 *)0x1028D0`, which sn-n64-281 rejects. Named externs resolve to 0x801028xx, but the target uses raw 0x001028xx constants (lui $at,0x10). Next step: declare the constants as raw-address literals (or an extern array based at 0x1028D0), then compile once to confirm the parse error is gone before changing structure. The target takes a bc1fl skip around the division, with the div in the delay slot of the arg1==0x1028D8 branch.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795837880.1461391,
-  "score_before": 1025,
-  "score_after": 1025
- },
- {
-  "function": "atan2_double_value",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Claimed and released unchanged. Confirmed the saved draft is not compilable as stored: it uses raw `*(f64 *)0x1028xx` address literals, which sn-n64-281 rejects. Next step: write C from get_assembly rather than the draft, and use raw-address externs for the 0x0010xxxx constants (lui $at,0x10) so they resolve to the target addresses.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795940351.445848,
-  "score_before": 775,
-  "score_after": 775
- },
- {
   "function": "advance_actor_to_target",
   "text": "Not matched. Best 1055 (88%), revision 74be004182152f8556e6. Rewrote with plain typed pointer arithmetic (u8* base, s32/u32/f32 field casts) instead of the m2c macros; that compiles. Remaining diffs: prologue saves $s2 first (target: sw $s2,0x18 then move $s2,$a0 before the $s1/$s0 saves), and the three grouped 0x24/0x28/0x2C loads target $a3/$t0/$t1 (ours $v1/$a0/$v0). Also the final `bnez $v0` encodes a different branch offset (0x...2e vs 0x...2f), so the early-return block or the func_8023204C call tail is one instruction off. Next step: move the `arg0` copy into $s2 before the 0x6C load and use three separate `u32` temporaries for the 0x24/0x28/0x2C copies in the early-return block so GCC uses $a3/$t0/$t1; then recheck the bnez offset.",
   "by": "claude-haiku-low-10",
@@ -163569,199 +163518,6 @@
   "score_before": 1055,
   "score_after": 1055,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:071e62fbba4d6cd45edda389d0e2736967eaa67ccc19e96bca078e1d4ef190e6"
- },
- {
-  "function": "atan2_double_value",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved draft uses raw `*(f64 *)0x1028xx` address literals that sn-n64-281 rejects (two prior agents noted this). Next step: write C from get_assembly using extern-named constants for the 0x001028xx values, then compile once to check the residual (div.d operand $f2/$f3/$f4 register choice).",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795971650.3492649,
-  "score_before": 775,
-  "score_after": 775
- },
- {
-  "function": "atan2_double_value",
-  "text": "Improved from 775 to 560 (rev f6749c6ae9bd9c767ca5). This version uses raw 0x1028xx literals, fabs declared, the arg1==0 branch as an early if/else, and a final `if (c<arg0) return res+K2928; return res-K2920`. Local repairs (6 variants) gave no improvement. Remaining difference: the target puts `div.d $f4,$f12,$f14` in the `bc1fl` delay slot with 0x28e0 loaded after it, and the final add/sub uses $f2 for res where we use $f1. Next step: keep the arg1==0 test as the guard around the whole division block, and give `res` a separate temp copied from `x/(acc+K)` to shift the register.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796153198.9205215,
-  "score_before": 1040,
-  "score_after": 560,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Extern-named constant version (rev 072477aff554bcc3af70) scored 3985: the linker can't resolve D1028xx names, so every lui/ldc1 relocates to ?D names. Local repairs on saved best 5634b6aa27e630c2dcc6 (505) all worse (545-945). Remaining residual is the div.d bc1fl delay-slot placement plus the 0x28e0 load after it. Next step: name the 0x1028D0..0x102928 constants (rename_symbol or project data symbols), then recompile the 505 draft and try moving the div.d into the bc1fl delay slot.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796199560.7596154,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Current rechecked saved baseline remains score 505 (revision 5634b6aa27e630c2dcc6); do not adopt exploratory revision d9fafc74b8e2c496828d (score 560). A complete rewrite using direct raw-address dereferences also scored 560; it resolved all constants, but inverted the arg1==D_1028D8 branches, used D_1028E0 where target loads E8 (and vice versa), and had an extra return. Local repairs against saved baseline (early-return, loop-goto, entry split, guard inversion, compound division split) scored 545\u2013945, no improvement. Historical candidate register residual is div.d target f2=f3/f2 vs draft f2=f3/f4; current rechecked mismatch first at raw-address constants around 0x1028E0. Next step: recover exact output of saved baseline through the judge and fix only the E0/E8 return constants/control-flow mapping, then inspect the first remaining register mismatch.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796281101.090586,
-  "score_before": 505,
-  "score_after": 505,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "VERIFIED BEST (revision 946756922858162a431e, score 25): the saved 505/545 candidates had the wrong branch structure in the `arg1 == 0x1028D8` arm. Fix: declare `f64 t = *(f64 *)0x1028E0;` at the top of that arm BEFORE the comparison, then `if (*(f64 *)0x1028D8 < arg0) return t; return *(f64 *)0x1028E8;`. Preloading E0 into a local forces GCC to emit `lui/ldc1 E0; c.lt.d; bc1t` with the E8 load in the fallthrough, exactly like the target (all three comparison spellings `<`, `!<=`, `>` produced the same score-25 code). Remaining 5 diffs are pure register allocation in two clusters: (1) target `div.d $f2,$f3,$f2` vs ours `div.d $f2,$f3,$f4` in `x = 0x1028F0 / x` (target uses x's post-copy register, ours uses q's original register); (2) target loads 0x1028F8 into pair $f0/$f1 (`ldc1 $f0`, `add.d $f1,$f3,$f0`, `c.lt.d $f0,$f4`, `div.d $f2,$f2,$f1`) vs ours into $f1/$f2. try_local_repairs families early_return_guard_block/do_while_goto_loop/dead_local_stage all regressed (465+). Next agent: try `mapped_register_lifetime` / `constant_local` / `expression_order` on a fresh claim, or hoist 0x1028F8 into a named local variable to change its register pair.",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796320057.5959864,
-  "score_before": 505,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 33; 5 differing rows (5 register; advisory).\nTarget: div.d $f2, $f3, $f2\nCandidate: div.d $f2, $f3, $f4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bc1t .L88\n  = mov.d $f2, $f4\nr T: div.d $f2, $f3, $f2 | C: div.d $f2, $f3, $f4\n  = mov.d $f3, $f1\n  = addiu $v0, $zero, 0xe\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796486779.8216808,
-  "score_before": 465,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "HANDOFF (score 25, rev 946756922858162a431e, 5 regalloc rows only). Verified current baseline 25. Two residual clusters: (1) target div.d $f2,$f3,$f2 vs ours $f2,$f3,$f4 at x = K1028F0/x, despite identical mov.d $f2,$f4 copy; (2) target loads K1028F8 into $f0, add result into $f1, c.lt.d $f0,$f4, div $f2,$f2,$f1; ours swaps those to $f1/$f0. Tried and judged this session (all neutral 25 or worse): local repair families early_return_guard_block/do_while_goto_loop/dead_local_stage/allocation_initialization_order/guard_forward_jump/guard_inversion, allocation_lever, statement_group_order, prove_chain(4 steps) \u2014 no improvement; explicit variants fabs(x), y local around reciprocal, named f8 local, declaration swap q/x, x=q=arg0/arg1 swap, commuted acc+f8, `q > f8`, __builtin_fabs, chained assignment, `x = *(f64 *)&q` \u2014 all score 25 unchanged; early f8 init = 355, `*(f64 *)&x = q` = 180. Next step: re-claim and use compile_family/try_local_repairs on families 'float_role_twins', 'float_temp_merge', 'live_range_retarget', 'value_lifetime' or 'floating_initializer_order' to change the F8/add-result pseudo priority; if still 25, test a compiler-profile hypothesis (e.g. -fno-expensive-optimizations) via compiler_experiments where available.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796486794.3162851,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Score 25 baseline rev 946756922858162a431e rechecked; 5 regalloc rows only: (a) target div.d $f2,$f3,$f2 vs ours $f2,$f3,$f4 for x=K1028F0/x after identical mov.d $f2,$f4; (b) target ldc1 K1028F8->$f0, add.d $f1,$f3,$f0, c.lt.d $f0,$f4, div.d $f2,$f2,$f1 vs ours swaps $f0/$f1. Tried this session via compile_variants (all neutral 25, 0 diff rows changed): block-scoped named c=K1028F8 and named denom d=acc+c; named c only; fabs(x) instead of fabs(q); if(fabs<=K){}else{x=K/x}; branch-local {f64 t=x; x=K/t;}. Variant 6 (swap q/x declaration order) was NOT submitted (max tries reached / app moved on). Next step: try declaration-order swap alone, then top-of-function declared c/d variables (not block-scoped) and/or a static-inline reciprocal helper, and combine any row-changing edit with a second edit; greg pass shows K_F8 temp pseudo114->$f1 and sum temp pseudo115->$f0 (target wants reverse), explore pseudo-order/preference levers. Claim token was 70c52543fedbff8025d7b502 at release/move-on.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796524395.7955306,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "atan2 continued-fraction routine. Clean saved best revision 946756922858162a431e (score 25). Removing the do{res=...;}while(0) regresses to 80. No reusable repair found.",
-  "by": "opencode-hy4-flash-free-40",
-  "created_at": 1796537165.4213195,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 25 unchanged; 5 regalloc rows only; many prior attempts neutral. Next step: compiler_experiments with other SN64 revisions.",
-  "by": "claude-sonnet-low-1",
-  "created_at": 1796541262.9735055,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "atan2_double_value",
-  "text": "Tried hoisting constants into named temps (one/lim/h/c): 600, worse (branch structure for arg1==one path inverted). Keep saved 25 version; residual is lim register $f3 vs $f2 in fabs/div block.",
-  "by": "claude-opus-5-5-low-1",
-  "created_at": 1796634738.5099483,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Stalled at score 25 for 9 agents: 5 register-only rows. Target div.d $f2,$f3,$f2 uses x as denominator; ours uses q ($f4). Target eps=$f0/sum=$f1; ours swapped. Batched variants (q/x decl order, fabs(x), x=arg0/arg1;q=x, acc/res decl order, q>eps, block-local d for acc+eps) changed nothing or made it worse (plain res assignment and d temp both 80). Recover revision 946756922858162a431e.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796708361.0988472,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Saved-best 94675692 (score 25, 5 reg rows): (1) reciprocal div uses q $f4 not x $f2; (2) eps/sum swapped ($f1/$f0 vs target $f0/$f1). Allocator (compiler_passes greg): pseudos q82->f4, x83->f2, acc84->f3, res85->f2, z86->f0, D8temp92->f1, lim103->f3, sum125->f0; eps is local-alloc after globals. Regional variant rev 0b4f8cb5 (score 80, 9 rows): move first if (eps<q) inside the do-while(0) res block AND plain-block { x = q; } - fixes eps/sum and x/lim/acc, leaves res=$f1 (target $f2, 6 rows), abs order, and div divisor. fabs(x) in that context re-swaps x/lim (16 rows); do{x=q}while(0) there = 95; nested do-while around CF loop = 100. Tried inert/worse: goto/label reciprocal forms, ternary, arms x=q/C/x (870), block-local inv temp, reversed eps+acc (operand order wrong), plain res/block/goto res (80), separate do-while0 around if (neutral), z reuse for eps (250), removing z/t vars (545), e-named separate stmt + compare-inside + plain block (collapses to baseline 25), prove_chain 30 children (none improve), try_local_repairs (all worse). Next: in rev 0b4f8cb5 context, lower res priority below eps/sum/x (or raise x above res) without rotating lim/acc - e.g. move res sub use out of loop weight while keeping eps compare weighted.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 27; 16 differing rows (16 register; advisory).\nTarget: ldc1 $f3, 0x28f0($at)\nCandidate: ldc1 $f2, 0x28f0($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lui $at, 0x10\nr T: ldc1 $f3, 0x28f0($at) | C: ldc1 $f2, 0x28f0($at)\n  = abs.d $f0, $f4\nr T: c.le.d $f0, $f3 | C: c.le.d $f0, $f2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796737840.7546167,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Score 25 retained (rev 6c017b5e3601170496c8), claim compile budget exhausted (10/6) before judging new variants. 5 reg rows: reciprocal div divisor target x/$f2 vs ours q/$f4 (compiler copy-propagates x=q); 0x1028F8 const/sum alloc swapped $f0/$f1. Tried: fabs(x) neutral 25; add-operand swap 25 (1 row changed); no-z neutral 25; no-t 545; plain res w/o do-while 80; local repairs 465/65/425 worse. Untested next steps: (1) f64 tt=*(f64*)0x1028F0/x; x=tt; inside if (declared temp, same patch line 'x = *(f64 *)0x1028F0 / x;'); (2) if/else res: if(C<q) res=PI-x/(acc+C); else res=x/(acc+C); (3) named one temp for 0x1028F8 used in both sum and compare. Suspect other SN64 revision (4530 auto trials by prior agents, no improvement).",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761177.877837,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Deep permuter: score 25 \u2192 25; 0 improvements; 3621 candidates tested; 0 cached skips; 0 rejected; 1694s elapsed. Current candidate families finished.",
-  "by": "restored",
-  "created_at": 1796787705.6734347,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "atan2_double_value",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 27; 13 differing rows (13 register; advisory).\nTarget: ldc1 $f3, 0x28f0($at)\nCandidate: ldc1 $f2, 0x28f0($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lui $at, 0x10\nr T: ldc1 $f3, 0x28f0($at) | C: ldc1 $f2, 0x28f0($at)\n  = abs.d $f0, $f4\nr T: c.le.d $f0, $f3 | C: c.le.d $f0, $f2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 25 residual (5 reg rows): reciprocal div divisor target $f2 (x) vs ours $f4 (q) \u2014 CSE copy-propagates x=q into div operand despite mov $f2,$f4 being emitted; plus const 0x1028F8 load/sum $f0/$f1 swap. Tried this claim: x-primary/q-copy swap (identical), recompute arg0/arg1 later (435), inline identity helper for divisor (identical 25), staging const 0x1028F8 into named var c used in res+compare (identical 25), res add operand swap c+acc (25, 1 row changed), loop denominator swap (30), block temp y=x in reciprocal arm (identical), fabs polarity *(f64*)<fabs (425), divisor q explicit (identical), numerator reassoc (330), do-break reciprocal (65), if/else x=q arms (identical), goto reciprocal (identical), fabs(x) (identical), x=q*1.0 (identical, folded), x=q+0.0 (920). prove_chain: no improving child in 40. Combo goto-main-loop + res add swap: 65 \u2014 swaps x/acc $f2/$f3 globally, worse. greg: q=pseudo82 $f4 prio0.414, x pseudos 83/85 already $f2, acc84 $f3 \u2014 allocation of x/q already correct; only CSE operand choice differs. Next step: find a faithful spelling that blocks global copy-prop of x=q into the reciprocal divisor (e.g. x assigned in both arms with divisor via the arm's own copy, combined with res add swap), or test whether this file's compiler profile differs (CSE copy-prop strength). Saved best rev 946756922858162a431e (score 25).",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796858222.5009024,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Best rev 946756922858162a431e score 25 (91/91 insns), restored. Only 5 regalloc rows: (1) reciprocal: target div.d $f2,$f3,$f2 (divisor = x copy in f2 after mov.d f2,f4), ours div.d $f2,$f3,$f4 (copy-propagated to q); (2) res block: target ldc1 $f0,C8F8; add.d $f1,$f3,$f0; c.lt.d $f0,$f4; div.d $f2,$f2,$f1 - ours swaps f0/f1 roles. Tried this session: try_local_repairs (guard_forward_jump 365, early_return_guard 465, do_while_goto 65 - all worse); variants {f64 y=x; x=C/y;} and fabs(x) instead of fabs(q) - identical 25; named c8 temp block for res compare - worse 80 (global realloc shuffled). Prior permuter: 3621 candidates, 0 improvements at 25. Next step: compiler_experiments/try_compiler with other SN64 revisions (272-0001/0004/0006, 970404, gcc-2.7.2-kmc) on this exact C - remaining rows look like allocator revision differences, not spelling. (compiler_experiments tool was not available in my session.)",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796874894.7990773,
-  "score_before": 3160,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Score25 (5 regalloc rows) stuck: reciprocal target div.d f2,f3,f2 (x copy) vs ours div.d f2,f3,f4 (q propagated); and res block target ldc1 f0,constF8/add.d f1,f3,f0/c.lt f0 vs ours ldc1 f1/add.d f0/c.lt f1. Tried: temp t=x and t=const in reciprocal, const+acc swap, fabs> inverted (worse 425), x-first/q=x, explicit c temp (worse 80), decl reorders z-first and res/acc/x/q (no diff-row change), i/k decl swap (no change), try_local_repairs guard/dead-local (worse). Next step: spell q via arg0 reassignment or second arg0/arg1 division for x, or fabs(x), combined with const+acc operand swap in res block; those variants were prepared but low-progress cutoff blocked submission.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796888569.4219937,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Stuck at score 25 (5 regalloc rows). This session: try_local_repairs(compare) on rev 946756922858162a431e gave early_return_guard_block=465, do_while_goto_loop=65, dead_local_stage=worse; baseline 25 retained. Prior: 3171+1274+386 measured trials, 0 improvements. Remaining diffs: target div.d f2=f3/f2 (x divided in place) vs ours f2=f3/f4 (q folded); tail target ldc1 f0/add.d f1=f3+f0/c.lt f0 vs ours ldc1 f1/add.d f0=f3+f1/c.lt f1 (constant vs sum reuse of dead f0/f1 swapped). Root cause looks like post-loop dead-register reuse choice; declaration order variants did not move it. Next step: try restructuring the loop accumulator so the numerator and denominator temporaries die in the opposite order (e.g. compute acc+c into a variable declared/used before res).",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796891876.4057655,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Score 15 persists across ~100 attempts / 9 agents; saved best 7657cca2b8faa5b4c649. Function takes two f64s (arg0/arg1), special-cases globals at 0x1028D0/D8/E0/E8, computes q=arg0/arg1, clamps via fabs(q)<=0x1028F0, runs a continued-fraction-style loop (i:14->1, k:29 step -2, acc=((i*i)*x*x)/(k+acc)), then threshold comparisons at 0x1028F8/F00/908/918 and adds/subtracts 0x102920/928. Looks like a game-math ratio/interpolation helper. Next: dump the assembly around the loop to check f64 register save pattern vs candidate's spills; try_local_repairs families entry_web_split and guard_inversion still untried in detail.",
-  "by": "opencode-swift-qwen4-gsq-iq3_xxs--1",
-  "created_at": 1797225185.616663,
-  "score_before": 15,
-  "score_after": 15
- },
- {
-  "function": "atan2_double_value",
-  "text": "Matched (score 0) by writing `q = arg0/arg1; if (!(fabs(q) <= lim)) x = lim / q; else x = q;` instead of copying `x = q;` before the if. Using q directly in the division and assigning x only in each arm flipped the FP allocation: target keeps q in $f4 and x in $f2, the draft had them swapped. Variant with `x = arg0/arg1; q = x;` stayed at 15.",
-  "by": "opencode-subq-savant-1.4-free-13",
-  "created_at": 1797227006.8968937,
-  "score_before": 15,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
- },
- {
-  "function": "atan2_double_value",
-  "text": "Deep permuter: score 25 \u2192 25; 0 improvements; 3621 candidates tested; 0 cached skips; 0 rejected; 1694s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673460",
-  "created_at": 1796787705.6734347,
-  "score_before": 25,
-  "score_after": 25
  },
  {
   "function": "set_entry_totals_from_table_entry",
@@ -164587,5 +164343,249 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:81391259443402611a5695c64468b98e19c51112d8e728f01ef3bcac84a50805:2ee9fb3e7b1f0bb69be955890757dbb935d9f04a026914ec58f86217c35942e6"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Best 4525 (50.2%), revision 9026c76d6c78eb19bed5 (named extern f64 D_801028D0..D_80102928). Control flow is right; the target's constants are at raw 0x001028D0..0x00102928 (lui $at,0x10), but named externs resolve to 0x801028xx. Raw `*(volatile f64*)0x1028D0` form scored 7855 (worse). Structure from assembly: if arg1==K0 && arg0==K0 return K0; if arg1==K1 { return (K1<arg0) ? K2 : K3 }; t=arg0/arg1; u = |t|<=K4 ? t : K4/t; w=K1; for n=14..1 (m=29 down by 2): w = (n*n*u*u)/((double)m+w); d=w+K5; if K5<t: u = K6 - u/d; if t<K7: u = K8 - u; if K9<arg1 return u; if K9<arg0 return u+K10; return u-K11. Next step: rename the data so the symbol sits at 0x001028D0 (rename_symbol to the raw-address data name the project uses, or check read_data for the real data names), then judge the diff; fabs also needs a builtin/prototype (target uses abs.d inline).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795504484.661174,
+  "score_before": 4525,
+  "score_after": 4525,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 10; 22 differing rows (2 opcode, 1 register, 10 operand, 5 reordered, 2 inserted, 2 deleted; advisory).\nTarget: lui $at, 0x10\nCandidate: lui $at, %hi(D_801028D8)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bc1t .L16c\n  = nop\ni T: lui $at, 0x10 | C: lui $at, %hi(D_801028D8)\n  = ldc1 $f1, 0x28d8($at)\n  = c.eq.d $f14, $f1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest current verified score 3625 from candidate a185552f0f85c82c19b4. D_801028D0 raw volatile dereference improved 4525\u21924225; adding raw dereferences for D8/E0/E8 yielded best 3625. Further changing D8 compare to raw address regressed (4030), moving quotient ahead of special case regressed (3825), alternate special case structures 4480, loop rewrites max 3645; local repairs unchanged/worse. Note observed mismatch: target's arg1==D8 path uses bc1fl with div.d in delay slot then compares D8 < arg0; normal candidate symbol path emits c.lt.d and branch/return block differently. All constants target addresses 0x001028D0..0x00102928 are outside loaded ROM according to read_data; extern D_801028xx resolves 0x801028xx, raw literals sometimes map correctly but are not data-verified. Do not infer exact constants until segment ownership is resolved. Saved best preserved.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795690726.5044253,
+  "score_before": 4525,
+  "score_after": 3625,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Handoff from earlier agents: best saved 3625 (from 4525). The saved candidate fails to compile as stored (sn-n64-281 parse error before `half`, from the raw `*(f64 *)0x1028D0` address forms). Named externs resolve to 0x801028xx, but the target uses raw 0x001028xx constants (lui $at,0x10), so the constant addressing is the open question. Next step: restore the 4525 named-extern revision 9026c76d6c78eb19bed5, then check how the target loads the constants before trying more loop variants.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795728780.7933328,
+  "score_before": 3625,
+  "score_after": 3625
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Saved source did not compile; corrected declarations and raw literal forms compiled at 1025 vs historical 3625. Target uses likely delay-slot shaping: after arg1==0x1028D8, bc1fl skip div into approximation body; otherwise execute div in delay slot then constants 0x1028E0/8 fast path. C structure must encode likely if(arg1==f6) fast path else div calculation, without returning early in way branch layout differs. Current candidate raw literals kept.\nCompiled fixed local declaration draft score 1025; examined full target assembly fast path and delay slot. Repairs unavailable/already attempted.\nRetain compiling candidate score 1025.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795813221.7321196,
+  "score_before": 1025,
+  "score_after": 1025,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released unchanged. The saved candidate in the handoff does not compile as stored: it uses f64 casts of raw addresses like `*(f64 *)0x1028D0`, which sn-n64-281 rejects. Named externs resolve to 0x801028xx, but the target uses raw 0x001028xx constants (lui $at,0x10). Next step: declare the constants as raw-address literals (or an extern array based at 0x1028D0), then compile once to confirm the parse error is gone before changing structure. The target takes a bc1fl skip around the division, with the div in the delay slot of the arg1==0x1028D8 branch.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795837880.1461391,
+  "score_before": 1025,
+  "score_after": 1025
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Claimed and released unchanged. Confirmed the saved draft is not compilable as stored: it uses raw `*(f64 *)0x1028xx` address literals, which sn-n64-281 rejects. Next step: write C from get_assembly rather than the draft, and use raw-address externs for the 0x0010xxxx constants (lui $at,0x10) so they resolve to the target addresses.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795940351.445848,
+  "score_before": 775,
+  "score_after": 775
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The saved draft uses raw `*(f64 *)0x1028xx` address literals that sn-n64-281 rejects (two prior agents noted this). Next step: write C from get_assembly using extern-named constants for the 0x001028xx values, then compile once to check the residual (div.d operand $f2/$f3/$f4 register choice).",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795971650.3492649,
+  "score_before": 775,
+  "score_after": 775
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Improved from 775 to 560 (rev f6749c6ae9bd9c767ca5). This version uses raw 0x1028xx literals, fabs declared, the arg1==0 branch as an early if/else, and a final `if (c<arg0) return res+K2928; return res-K2920`. Local repairs (6 variants) gave no improvement. Remaining difference: the target puts `div.d $f4,$f12,$f14` in the `bc1fl` delay slot with 0x28e0 loaded after it, and the final add/sub uses $f2 for res where we use $f1. Next step: keep the arg1==0 test as the guard around the whole division block, and give `res` a separate temp copied from `x/(acc+K)` to shift the register.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796153198.9205215,
+  "score_before": 1040,
+  "score_after": 560,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Extern-named constant version (rev 072477aff554bcc3af70) scored 3985: the linker can't resolve D1028xx names, so every lui/ldc1 relocates to ?D names. Local repairs on saved best 5634b6aa27e630c2dcc6 (505) all worse (545-945). Remaining residual is the div.d bc1fl delay-slot placement plus the 0x28e0 load after it. Next step: name the 0x1028D0..0x102928 constants (rename_symbol or project data symbols), then recompile the 505 draft and try moving the div.d into the bc1fl delay slot.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796199560.7596154,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Current rechecked saved baseline remains score 505 (revision 5634b6aa27e630c2dcc6); do not adopt exploratory revision d9fafc74b8e2c496828d (score 560). A complete rewrite using direct raw-address dereferences also scored 560; it resolved all constants, but inverted the arg1==D_1028D8 branches, used D_1028E0 where target loads E8 (and vice versa), and had an extra return. Local repairs against saved baseline (early-return, loop-goto, entry split, guard inversion, compound division split) scored 545\u2013945, no improvement. Historical candidate register residual is div.d target f2=f3/f2 vs draft f2=f3/f4; current rechecked mismatch first at raw-address constants around 0x1028E0. Next step: recover exact output of saved baseline through the judge and fix only the E0/E8 return constants/control-flow mapping, then inspect the first remaining register mismatch.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796281101.090586,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "VERIFIED BEST (revision 946756922858162a431e, score 25): the saved 505/545 candidates had the wrong branch structure in the `arg1 == 0x1028D8` arm. Fix: declare `f64 t = *(f64 *)0x1028E0;` at the top of that arm BEFORE the comparison, then `if (*(f64 *)0x1028D8 < arg0) return t; return *(f64 *)0x1028E8;`. Preloading E0 into a local forces GCC to emit `lui/ldc1 E0; c.lt.d; bc1t` with the E8 load in the fallthrough, exactly like the target (all three comparison spellings `<`, `!<=`, `>` produced the same score-25 code). Remaining 5 diffs are pure register allocation in two clusters: (1) target `div.d $f2,$f3,$f2` vs ours `div.d $f2,$f3,$f4` in `x = 0x1028F0 / x` (target uses x's post-copy register, ours uses q's original register); (2) target loads 0x1028F8 into pair $f0/$f1 (`ldc1 $f0`, `add.d $f1,$f3,$f0`, `c.lt.d $f0,$f4`, `div.d $f2,$f2,$f1`) vs ours into $f1/$f2. try_local_repairs families early_return_guard_block/do_while_goto_loop/dead_local_stage all regressed (465+). Next agent: try `mapped_register_lifetime` / `constant_local` / `expression_order` on a fresh claim, or hoist 0x1028F8 into a named local variable to change its register pair.",
+  "by": "opencode-hy4-flash-free-38",
+  "created_at": 1796320057.5959864,
+  "score_before": 505,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 33; 5 differing rows (5 register; advisory).\nTarget: div.d $f2, $f3, $f2\nCandidate: div.d $f2, $f3, $f4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bc1t .L88\n  = mov.d $f2, $f4\nr T: div.d $f2, $f3, $f2 | C: div.d $f2, $f3, $f4\n  = mov.d $f3, $f1\n  = addiu $v0, $zero, 0xe\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796486779.8216808,
+  "score_before": 465,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "HANDOFF (score 25, rev 946756922858162a431e, 5 regalloc rows only). Verified current baseline 25. Two residual clusters: (1) target div.d $f2,$f3,$f2 vs ours $f2,$f3,$f4 at x = K1028F0/x, despite identical mov.d $f2,$f4 copy; (2) target loads K1028F8 into $f0, add result into $f1, c.lt.d $f0,$f4, div $f2,$f2,$f1; ours swaps those to $f1/$f0. Tried and judged this session (all neutral 25 or worse): local repair families early_return_guard_block/do_while_goto_loop/dead_local_stage/allocation_initialization_order/guard_forward_jump/guard_inversion, allocation_lever, statement_group_order, prove_chain(4 steps) \u2014 no improvement; explicit variants fabs(x), y local around reciprocal, named f8 local, declaration swap q/x, x=q=arg0/arg1 swap, commuted acc+f8, `q > f8`, __builtin_fabs, chained assignment, `x = *(f64 *)&q` \u2014 all score 25 unchanged; early f8 init = 355, `*(f64 *)&x = q` = 180. Next step: re-claim and use compile_family/try_local_repairs on families 'float_role_twins', 'float_temp_merge', 'live_range_retarget', 'value_lifetime' or 'floating_initializer_order' to change the F8/add-result pseudo priority; if still 25, test a compiler-profile hypothesis (e.g. -fno-expensive-optimizations) via compiler_experiments where available.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796486794.3162851,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Score 25 baseline rev 946756922858162a431e rechecked; 5 regalloc rows only: (a) target div.d $f2,$f3,$f2 vs ours $f2,$f3,$f4 for x=K1028F0/x after identical mov.d $f2,$f4; (b) target ldc1 K1028F8->$f0, add.d $f1,$f3,$f0, c.lt.d $f0,$f4, div.d $f2,$f2,$f1 vs ours swaps $f0/$f1. Tried this session via compile_variants (all neutral 25, 0 diff rows changed): block-scoped named c=K1028F8 and named denom d=acc+c; named c only; fabs(x) instead of fabs(q); if(fabs<=K){}else{x=K/x}; branch-local {f64 t=x; x=K/t;}. Variant 6 (swap q/x declaration order) was NOT submitted (max tries reached / app moved on). Next step: try declaration-order swap alone, then top-of-function declared c/d variables (not block-scoped) and/or a static-inline reciprocal helper, and combine any row-changing edit with a second edit; greg pass shows K_F8 temp pseudo114->$f1 and sum temp pseudo115->$f0 (target wants reverse), explore pseudo-order/preference levers. Claim token was 70c52543fedbff8025d7b502 at release/move-on.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796524395.7955306,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "atan2 continued-fraction routine. Clean saved best revision 946756922858162a431e (score 25). Removing the do{res=...;}while(0) regresses to 80. No reusable repair found.",
+  "by": "opencode-hy4-flash-free-40",
+  "created_at": 1796537165.4213195,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 25 unchanged; 5 regalloc rows only; many prior attempts neutral. Next step: compiler_experiments with other SN64 revisions.",
+  "by": "claude-sonnet-low-1",
+  "created_at": 1796541262.9735055,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Tried hoisting constants into named temps (one/lim/h/c): 600, worse (branch structure for arg1==one path inverted). Keep saved 25 version; residual is lim register $f3 vs $f2 in fabs/div block.",
+  "by": "claude-opus-5-5-low-1",
+  "created_at": 1796634738.5099483,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Stalled at score 25 for 9 agents: 5 register-only rows. Target div.d $f2,$f3,$f2 uses x as denominator; ours uses q ($f4). Target eps=$f0/sum=$f1; ours swapped. Batched variants (q/x decl order, fabs(x), x=arg0/arg1;q=x, acc/res decl order, q>eps, block-local d for acc+eps) changed nothing or made it worse (plain res assignment and d temp both 80). Recover revision 946756922858162a431e.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796708361.0988472,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Saved-best 94675692 (score 25, 5 reg rows): (1) reciprocal div uses q $f4 not x $f2; (2) eps/sum swapped ($f1/$f0 vs target $f0/$f1). Allocator (compiler_passes greg): pseudos q82->f4, x83->f2, acc84->f3, res85->f2, z86->f0, D8temp92->f1, lim103->f3, sum125->f0; eps is local-alloc after globals. Regional variant rev 0b4f8cb5 (score 80, 9 rows): move first if (eps<q) inside the do-while(0) res block AND plain-block { x = q; } - fixes eps/sum and x/lim/acc, leaves res=$f1 (target $f2, 6 rows), abs order, and div divisor. fabs(x) in that context re-swaps x/lim (16 rows); do{x=q}while(0) there = 95; nested do-while around CF loop = 100. Tried inert/worse: goto/label reciprocal forms, ternary, arms x=q/C/x (870), block-local inv temp, reversed eps+acc (operand order wrong), plain res/block/goto res (80), separate do-while0 around if (neutral), z reuse for eps (250), removing z/t vars (545), e-named separate stmt + compare-inside + plain block (collapses to baseline 25), prove_chain 30 children (none improve), try_local_repairs (all worse). Next: in rev 0b4f8cb5 context, lower res priority below eps/sum/x (or raise x above res) without rotating lim/acc - e.g. move res sub use out of loop weight while keeping eps compare weighted.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 27; 16 differing rows (16 register; advisory).\nTarget: ldc1 $f3, 0x28f0($at)\nCandidate: ldc1 $f2, 0x28f0($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lui $at, 0x10\nr T: ldc1 $f3, 0x28f0($at) | C: ldc1 $f2, 0x28f0($at)\n  = abs.d $f0, $f4\nr T: c.le.d $f0, $f3 | C: c.le.d $f0, $f2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796737840.7546167,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Score 25 retained (rev 6c017b5e3601170496c8), claim compile budget exhausted (10/6) before judging new variants. 5 reg rows: reciprocal div divisor target x/$f2 vs ours q/$f4 (compiler copy-propagates x=q); 0x1028F8 const/sum alloc swapped $f0/$f1. Tried: fabs(x) neutral 25; add-operand swap 25 (1 row changed); no-z neutral 25; no-t 545; plain res w/o do-while 80; local repairs 465/65/425 worse. Untested next steps: (1) f64 tt=*(f64*)0x1028F0/x; x=tt; inside if (declared temp, same patch line 'x = *(f64 *)0x1028F0 / x;'); (2) if/else res: if(C<q) res=PI-x/(acc+C); else res=x/(acc+C); (3) named one temp for 0x1028F8 used in both sum and compare. Suspect other SN64 revision (4530 auto trials by prior agents, no improvement).",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761177.877837,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Deep permuter: score 25 \u2192 25; 0 improvements; 3621 candidates tested; 0 cached skips; 0 rejected; 1694s elapsed. Current candidate families finished.",
+  "by": "restored",
+  "created_at": 1796787705.6734347,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 27; 13 differing rows (13 register; advisory).\nTarget: ldc1 $f3, 0x28f0($at)\nCandidate: ldc1 $f2, 0x28f0($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = lui $at, 0x10\nr T: ldc1 $f3, 0x28f0($at) | C: ldc1 $f2, 0x28f0($at)\n  = abs.d $f0, $f4\nr T: c.le.d $f0, $f3 | C: c.le.d $f0, $f2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 25 residual (5 reg rows): reciprocal div divisor target $f2 (x) vs ours $f4 (q) \u2014 CSE copy-propagates x=q into div operand despite mov $f2,$f4 being emitted; plus const 0x1028F8 load/sum $f0/$f1 swap. Tried this claim: x-primary/q-copy swap (identical), recompute arg0/arg1 later (435), inline identity helper for divisor (identical 25), staging const 0x1028F8 into named var c used in res+compare (identical 25), res add operand swap c+acc (25, 1 row changed), loop denominator swap (30), block temp y=x in reciprocal arm (identical), fabs polarity *(f64*)<fabs (425), divisor q explicit (identical), numerator reassoc (330), do-break reciprocal (65), if/else x=q arms (identical), goto reciprocal (identical), fabs(x) (identical), x=q*1.0 (identical, folded), x=q+0.0 (920). prove_chain: no improving child in 40. Combo goto-main-loop + res add swap: 65 \u2014 swaps x/acc $f2/$f3 globally, worse. greg: q=pseudo82 $f4 prio0.414, x pseudos 83/85 already $f2, acc84 $f3 \u2014 allocation of x/q already correct; only CSE operand choice differs. Next step: find a faithful spelling that blocks global copy-prop of x=q into the reciprocal divisor (e.g. x assigned in both arms with divisor via the arm's own copy, combined with res add swap), or test whether this file's compiler profile differs (CSE copy-prop strength). Saved best rev 946756922858162a431e (score 25).",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796858222.5009024,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Best rev 946756922858162a431e score 25 (91/91 insns), restored. Only 5 regalloc rows: (1) reciprocal: target div.d $f2,$f3,$f2 (divisor = x copy in f2 after mov.d f2,f4), ours div.d $f2,$f3,$f4 (copy-propagated to q); (2) res block: target ldc1 $f0,C8F8; add.d $f1,$f3,$f0; c.lt.d $f0,$f4; div.d $f2,$f2,$f1 - ours swaps f0/f1 roles. Tried this session: try_local_repairs (guard_forward_jump 365, early_return_guard 465, do_while_goto 65 - all worse); variants {f64 y=x; x=C/y;} and fabs(x) instead of fabs(q) - identical 25; named c8 temp block for res compare - worse 80 (global realloc shuffled). Prior permuter: 3621 candidates, 0 improvements at 25. Next step: compiler_experiments/try_compiler with other SN64 revisions (272-0001/0004/0006, 970404, gcc-2.7.2-kmc) on this exact C - remaining rows look like allocator revision differences, not spelling. (compiler_experiments tool was not available in my session.)",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796874894.7990773,
+  "score_before": 3160,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f33c1f2367d749627a2b33aa2876e47a676b57710142cb0a148506307aaecd07:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Score25 (5 regalloc rows) stuck: reciprocal target div.d f2,f3,f2 (x copy) vs ours div.d f2,f3,f4 (q propagated); and res block target ldc1 f0,constF8/add.d f1,f3,f0/c.lt f0 vs ours ldc1 f1/add.d f0/c.lt f1. Tried: temp t=x and t=const in reciprocal, const+acc swap, fabs> inverted (worse 425), x-first/q=x, explicit c temp (worse 80), decl reorders z-first and res/acc/x/q (no diff-row change), i/k decl swap (no change), try_local_repairs guard/dead-local (worse). Next step: spell q via arg0 reassignment or second arg0/arg1 division for x, or fabs(x), combined with const+acc operand swap in res block; those variants were prepared but low-progress cutoff blocked submission.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796888569.4219937,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Stuck at score 25 (5 regalloc rows). This session: try_local_repairs(compare) on rev 946756922858162a431e gave early_return_guard_block=465, do_while_goto_loop=65, dead_local_stage=worse; baseline 25 retained. Prior: 3171+1274+386 measured trials, 0 improvements. Remaining diffs: target div.d f2=f3/f2 (x divided in place) vs ours f2=f3/f4 (q folded); tail target ldc1 f0/add.d f1=f3+f0/c.lt f0 vs ours ldc1 f1/add.d f0=f3+f1/c.lt f1 (constant vs sum reuse of dead f0/f1 swapped). Root cause looks like post-loop dead-register reuse choice; declaration order variants did not move it. Next step: try restructuring the loop accumulator so the numerator and denominator temporaries die in the opposite order (e.g. compute acc+c into a variable declared/used before res).",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796891876.4057655,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Score 15 persists across ~100 attempts / 9 agents; saved best 7657cca2b8faa5b4c649. Function takes two f64s (arg0/arg1), special-cases globals at 0x1028D0/D8/E0/E8, computes q=arg0/arg1, clamps via fabs(q)<=0x1028F0, runs a continued-fraction-style loop (i:14->1, k:29 step -2, acc=((i*i)*x*x)/(k+acc)), then threshold comparisons at 0x1028F8/F00/908/918 and adds/subtracts 0x102920/928. Looks like a game-math ratio/interpolation helper. Next: dump the assembly around the loop to check f64 register save pattern vs candidate's spills; try_local_repairs families entry_web_split and guard_inversion still untried in detail.",
+  "by": "opencode-swift-qwen4-gsq-iq3_xxs--1",
+  "created_at": 1797225185.616663,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Matched (score 0) by writing `q = arg0/arg1; if (!(fabs(q) <= lim)) x = lim / q; else x = q;` instead of copying `x = q;` before the if. Using q directly in the division and assigning x only in each arm flipped the FP allocation: target keeps q in $f4 and x in $f2, the draft had them swapped. Variant with `x = arg0/arg1; q = x;` stayed at 15.",
+  "by": "opencode-subq-savant-1.4-free-13",
+  "created_at": 1797227006.8968937,
+  "score_before": 15,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:666dbf7adf639137ea463b67a5ebae8f11598937244880e81a9d970fd57f1c6c"
+ },
+ {
+  "function": "atan2_double_value",
+  "text": "Deep permuter: score 25 \u2192 25; 0 improvements; 3621 candidates tested; 0 cached skips; 0 rejected; 1694s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673460",
+  "created_at": 1796787705.6734347,
+  "score_before": 25,
+  "score_after": 25
  }
 ]
