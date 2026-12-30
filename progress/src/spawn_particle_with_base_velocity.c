@@ -6,7 +6,7 @@ typedef struct {
 extern Triple gParticleVelBase;
 extern char D_80036C10[];
 Obj *spawn_particle(s32, s32, char *);
-void func_80296CE0(s32);
+void allocate_particle_pool(s32);
 void func_80260850(Obj *, s32);
 void update_trail_random_offsets(Obj *, f32);
 
@@ -23,7 +23,7 @@ Obj *spawn_particle_with_base_velocity(s32 templateId, f32 scale, s32 entryKey) 
 
     particle = spawn_particle(templateId, 0, D_80036C10);
     if (particle == NULL) {
-        func_80296CE0(1);
+        allocate_particle_pool(1);
         particle = spawn_particle(templateId, 0, D_80036C10);
         if (particle == NULL) {
             return NULL;

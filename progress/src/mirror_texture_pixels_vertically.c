@@ -1,7 +1,7 @@
 s32 copy_memory_bytes(s32, s32, u32);
 extern s32 gTextureRotationScratch;
 
-void func_8022BDE0(u8 *a)
+void mirror_texture_pixels_vertically(u8 *a)
 {
     u32 i = 0;
     u32 count;

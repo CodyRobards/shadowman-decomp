@@ -2,7 +2,7 @@ s32 func_80115E60(void);
 extern u32 gSpTaskState;
 extern s32 gQueuedSpTaskHead;
 /**
- * Picks the next SP task for the caller (func_80106010) to start, writing it to *chosenTaskOut.
+ * Picks the next SP task for the caller (start_next_sp_task) to start, writing it to *chosenTaskOut.
  * *freeSlotFlags bit 0/1 says SP slot 0/1 (gSpTaskState+0/+4) is free: a preferred type-2 task
  * (gSpTaskState+8) is taken first if slot 0 is free, otherwise the head of the queued task list
  * (gQueuedSpTaskHead) is taken when it is not owned by the current context (word at node+4 !=

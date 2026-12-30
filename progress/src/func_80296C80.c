@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern void *D_8007BB28;
+extern void *gFreeParticles;
 extern void *gActiveParticles;
 void func_80296C80(void *arg0) {
     void *next;
@@ -28,7 +28,7 @@ shared_tail:
     if (prev != 0) {
         M2C_FIELD(prev, void **, 0x40) = M2C_FIELD(arg0, void **, 0x40);
     }
-    prev = D_8007BB28;
-    D_8007BB28 = arg0;
+    prev = gFreeParticles;
+    gFreeParticles = arg0;
     M2C_FIELD(arg0, void **, 0x3C) = prev;
 }

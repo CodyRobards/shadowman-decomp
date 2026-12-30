@@ -12,13 +12,13 @@ typedef struct {
 } Block;
 s16 read_stream_bits(s16 *, s32, s32, s32, Block *);
 s16 decode_huffman_values(Entry *, s16 *, s32, s16 *, Block *);
-extern s16 D_8002882E;
+extern s16 gAudioDecodeInitFlag;
 extern Entry D_800288D4[];
 extern s16 D_800506B0[];
 
 
 /**
- * Decode one audio block from the bit stream: on the first block (flag D_8002882E clear) read the
+ * Decode one audio block from the bit stream: on the first block (flag gAudioDecodeInitFlag clear) read the
  * initial scale, copy the 16 scales into the previous-scale buffer D_800506B0 and move the Huffman
  * entry to the table end; on later blocks Huffman-decode 16 scale deltas and add them to the previous
  * scales. Then Huffman-decode the 256 coefficients. Returns 1 on success, -1 on any short/failed
@@ -31,8 +31,8 @@ s32 decode_audio_block(Block *block) {
     s16 previousScale;
     Entry *huffmanEntry = D_800288D4;
 
-    if (D_8002882E == 0) {
-        D_8002882E = 1;
+    if (gAudioDecodeInitFlag == 0) {
+        gAudioDecodeInitFlag = 1;
         previousScale = read_stream_bits(block->scale, 6, 16, 0, block);
         if (previousScale <= 0) goto fail;
         huffmanEntry->unkC += 0x60;

@@ -4,7 +4,7 @@ void func_80105D30(void);
 void func_80105E18(void);
 void func_80105EB0(void);
 void func_80105EE8(void *);
-void func_80106010(void);
+void start_next_sp_task(void);
 s32 receiveMessage(void *, void **, s32);
 
 /**
@@ -12,7 +12,7 @@ s32 receiveMessage(void *, void **, s32);
  * gRspTaskQueue and dispatches on the message value (0, 1, 2 and 3 go to
  * their dedicated handlers; any other value is treated as an SP task
  * descriptor and queued by func_80105EE8). After handling each message it
- * calls func_80106010 to dequeue and start the next SP task.
+ * calls start_next_sp_task to dequeue and start the next SP task.
  */
 void rsp_task_dispatch_loop(void) {
     void *message;
@@ -26,6 +26,6 @@ void rsp_task_dispatch_loop(void) {
         case 3: func_80105D30(); break;
         default: func_80105EE8(message); break;
         }
-        func_80106010();
+        start_next_sp_task();
     }
 }

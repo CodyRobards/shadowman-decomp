@@ -31,17 +31,17 @@ extern float D_8007B2B0;
 extern float D_8007B3C0;
 #define D_8007B3C4 (((f32 *)&D_8007B3C0)[1])
 #define D_8007B3C8 (((f32 *)&D_8007B3C0)[2])
-#define D_8007B352 (((u8 *)&D_8007B350)[2])
-#define D_8007B353 (((u8 *)&D_8007B350)[3])
-extern unsigned char D_8007B350;
-#define D_8007B351 (((u8 *)&D_8007B350)[1])
+#define D_8007B352 (((u8 *)&gWhiteSpriteColor)[2])
+#define D_8007B353 (((u8 *)&gWhiteSpriteColor)[3])
+extern unsigned char gWhiteSpriteColor;
+#define D_8007B351 (((u8 *)&gWhiteSpriteColor)[1])
 extern unsigned char D_8007B37F;
 extern unsigned char D_8007B37B;
 extern unsigned char D_8007B377;
-#define D_8007B373 (((u8 *)&D_8007B370)[3])
-#define D_8007B372 (((u8 *)&D_8007B370)[2])
-extern unsigned char D_8007B370;
-#define D_8007B371 (((u8 *)&D_8007B370)[1])
+#define D_8007B373 (((u8 *)&gSparkleColors)[3])
+#define D_8007B372 (((u8 *)&gSparkleColors)[2])
+extern unsigned char gSparkleColors;
+#define D_8007B371 (((u8 *)&gSparkleColors)[1])
 s32 playSound();
 s32 stop_sound_voice();
 s32 randomNext();
@@ -487,11 +487,11 @@ void func_80293208(void *arg0) {
                     if (gLoadedObject != NULL) {
                         temp_fs0_3 = 8.0f;
                         temp_fs0f_3 = 1.0f;
-                        spawnSprite(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], gLoadedObject);
+                        spawnSprite(tri[0].x, tri[0].y, tri[0].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
                         if (gLoadedObject != NULL) {
-                            spawnSprite(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], gLoadedObject);
+                            spawnSprite(tri[1].x, tri[1].y, tri[1].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
                             if (gLoadedObject != NULL) {
-                                spawnSprite(tri[2].x, tri[2].y, tri[2].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], gLoadedObject);
+                                spawnSprite(tri[2].x, tri[2].y, tri[2].z, temp_fs0_3, temp_fs0_3, temp_fs0f_3, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], gLoadedObject);
                             }
                         }
                     }
@@ -499,7 +499,7 @@ void func_80293208(void *arg0) {
                         temp_a3 = temp_s1->cnt << 5;
                         if (gLoadedObject != NULL) {
                             temp_fv0_5 = temp_a3;
-                            spawnSprite(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&D_8007B350)[0], (&D_8007B350)[1], (&D_8007B350)[2], (&D_8007B350)[3], (char *)gLoadedObject + temp_s1->cnt * 0x10);
+                            spawnSprite(temp_s1->v3.x, temp_s1->v3.y, temp_s1->v3.z, temp_fv0_5, temp_fv0_5, 1.0f, (&gWhiteSpriteColor)[0], (&gWhiteSpriteColor)[1], (&gWhiteSpriteColor)[2], (&gWhiteSpriteColor)[3], (char *)gLoadedObject + temp_s1->cnt * 0x10);
                         }
                         temp_s1->cnt++;
                         if (temp_s1->cnt == 8) {
@@ -586,7 +586,7 @@ void func_80293208(void *arg0) {
             var_s1_4 = (Part93208 *)&D_8007B930;
             tbl93 = (s32 **)D_80036A88;
             for (; var_s4_3 > 0; var_s4_3--, var_s1_4++) {
-                var_v1 = (char *)&D_8007B370;
+                var_v1 = (char *)&gSparkleColors;
                 if (var_s1_4->life == 0) {
                     transform_motion_point(gCameraMotion, *tbl93[var_s4_3 & 7], gParticleVelBase, &var_s1_4->pos);
                     var_s1_4->life = randomNext() % 64 + 1;
@@ -603,7 +603,7 @@ void func_80293208(void *arg0) {
                 var_s1_4->pos.y += var_s1_4->speed;
                 var_s1_4->life--;
                 if (gLoadedObject != NULL) {
-                    spawnSprite(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&D_8007B370)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], gLoadedObject);
+                    spawnSprite(var_s1_4->pos.x, var_s1_4->pos.y, var_s1_4->pos.z, 64.0f, 64.0f, 1.0f, (&gSparkleColors)[0], ((u8 *)var_v1)[1], ((u8 *)var_v1)[2], ((u8 *)var_v1)[3], gLoadedObject);
                 }
             }
         }

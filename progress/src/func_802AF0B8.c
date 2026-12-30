@@ -55,7 +55,7 @@ void finish_expired_effect(Obj *);
 void play_effect_sound(Obj *, s32);
 void play_sound_by_index(Obj *, s32);
 void spawn_child_effect_with_fields(Vec3 *, s32 *, f32, s32, s32, s32, s32);
-void func_802AFD70(Part *, Obj *);
+void spawn_part_trail_scatter_particle(Part *, Obj *);
 extern s32 gParticleVelBase;
 extern s16 D_00216BC6;
 extern f32 gEffectState[];
@@ -108,7 +108,7 @@ void func_802AF0B8(Obj *arg0) {
                 p->pos.x = x * sp60[0] + y * sp60[1] + z * sp60[2];
                 p->pos.y = x * sp60[3] + y * sp60[4] + z * sp60[5];
                 p->pos.z = x * sp60[6] + y * sp60[7] + z * sp60[8];
-                func_802AFD70(p, arg0);
+                spawn_part_trail_scatter_particle(p, arg0);
             }
         }
         if (arg0->timer <= 1.0f) {
@@ -131,7 +131,7 @@ void func_802AF0B8(Obj *arg0) {
                 p->pos.x *= f;
                 p->pos.y *= f;
                 p->pos.z *= f;
-                func_802AFD70(p, arg0);
+                spawn_part_trail_scatter_particle(p, arg0);
             }
         }
         if (arg0->timer <= 1.0f) {

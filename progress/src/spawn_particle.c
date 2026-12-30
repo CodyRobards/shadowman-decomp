@@ -13,44 +13,52 @@ typedef s32 M2C_UNK32;
 
 extern u16 D_8005EA0E;
 extern void *gActiveParticles;
-extern void *D_8007BB28;
+extern void *gFreeParticles;
 
 typedef struct { s32 w[3]; } __repair_words3;
-void *spawn_particle(void *arg0, void *arg1, s32 arg2) {
-    void *temp_a3;
+/**
+ * Allocate a particle by popping the head of the free list (gFreeParticles), returning NULL when the
+ * pool is empty. Copies the position triple (when given) to +0x00 and the velocity triple (when given)
+ * to +0x18, zero-initializes state/timers/color, sets scale/duration/life to 0 and frame to -1, stores
+ * the template-data word and the current sound-group u16, then links the particle at the head of the
+ * active list (gActiveParticles). Callers (droplet, ambient, splash spawners) fill in size, lifetime
+ * and rotation afterwards.
+ */
+void *spawn_particle(void *position, void *velocity, s32 templateData) {
+    void *particle;
 
-    temp_a3 = D_8007BB28;
-    if (temp_a3 != NULL) {
-        if (arg0 != NULL) {
-            M2C_FIELD(temp_a3, __repair_words3 *, 0) = *(__repair_words3 *)arg0;
+    particle = gFreeParticles;
+    if (particle != NULL) {
+        if (position != NULL) {
+            M2C_FIELD(particle, __repair_words3 *, 0) = *(__repair_words3 *)position;
         }
-        if (arg1 != NULL) {
-            M2C_FIELD(temp_a3, __repair_words3 *, 0x18) = *(__repair_words3 *) ((s8 *) arg1 + 0x0);
+        if (velocity != NULL) {
+            M2C_FIELD(particle, __repair_words3 *, 0x18) = *(__repair_words3 *) ((s8 *) velocity + 0x0);
         }
         {
             f32 fzero = 0.0f;
             f32 fval = -1.0f;
-            M2C_FIELD(temp_a3, s8 *, 0x72) = 0;
-            M2C_FIELD(temp_a3, s8 *, 0x73) = 0;
-            M2C_FIELD(temp_a3, s8 *, 0x6A) = 0;
-            M2C_FIELD(temp_a3, s8 *, 0x69) = 0;
-            M2C_FIELD(temp_a3, s8 *, 0x68) = 0;
-            M2C_FIELD(temp_a3, s32 *, 0x48) = arg2;
-            M2C_FIELD(temp_a3, s32 *, 0x44) = 0;
-            M2C_FIELD(temp_a3, s32 *, 0x64) = 0;
-            M2C_FIELD(temp_a3, f32 *, 0x4C) = fzero;
-            M2C_FIELD(temp_a3, f32 *, 0x54) = fzero;
-            M2C_FIELD(temp_a3, f32 *, 0x50) = fzero;
-            M2C_FIELD(temp_a3, f32 *, 0x58) = fval;
+            M2C_FIELD(particle, s8 *, 0x72) = 0;
+            M2C_FIELD(particle, s8 *, 0x73) = 0;
+            M2C_FIELD(particle, s8 *, 0x6A) = 0;
+            M2C_FIELD(particle, s8 *, 0x69) = 0;
+            M2C_FIELD(particle, s8 *, 0x68) = 0;
+            M2C_FIELD(particle, s32 *, 0x48) = templateData;
+            M2C_FIELD(particle, s32 *, 0x44) = 0;
+            M2C_FIELD(particle, s32 *, 0x64) = 0;
+            M2C_FIELD(particle, f32 *, 0x4C) = fzero;
+            M2C_FIELD(particle, f32 *, 0x54) = fzero;
+            M2C_FIELD(particle, f32 *, 0x50) = fzero;
+            M2C_FIELD(particle, f32 *, 0x58) = fval;
         }
-        M2C_FIELD(temp_a3, u16 *, 0x70) = (u16) D_8005EA0E;
-        D_8007BB28 = M2C_FIELD(temp_a3, void **, 0x3C);
-        M2C_FIELD(temp_a3, void **, 0x3C) = (void *) gActiveParticles;
+        M2C_FIELD(particle, u16 *, 0x70) = (u16) D_8005EA0E;
+        gFreeParticles = M2C_FIELD(particle, void **, 0x3C);
+        M2C_FIELD(particle, void **, 0x3C) = (void *) gActiveParticles;
         if (gActiveParticles != NULL) {
-            M2C_FIELD(gActiveParticles, void **, 0x40) = temp_a3;
+            M2C_FIELD(gActiveParticles, void **, 0x40) = particle;
         }
-        M2C_FIELD(temp_a3, s32 *, 0x40) = 0;
-        gActiveParticles = temp_a3;
+        M2C_FIELD(particle, s32 *, 0x40) = 0;
+        gActiveParticles = particle;
     }
-    return temp_a3;
+    return particle;
 }

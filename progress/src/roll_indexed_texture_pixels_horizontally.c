@@ -1,7 +1,7 @@
 s32 copy_memory_bytes(s32, s32, u32);
 extern s32 gTextureRollScratch;
 
-void func_8022C110(u8 *a, u8 arg1)
+void roll_indexed_texture_pixels_horizontally(u8 *a, u8 arg1)
 {
     s32 y, x, dst;
     s32 w;

@@ -41,7 +41,7 @@ void buildRotationMatrix(Vec3 *, Matrix);
 s32 testFlag(s32);
 Effect *func_8029EB04(Vec3 *, f32);
 Effect *func_8029D29C(Vec3 *);
-Effect *func_802A0AA8(Vec3 *, Vec3 *);
+Effect *spawn_rising_particle(Vec3 *, Vec3 *);
 Effect *spawnLight(Vec3 *, f32, u8, u8, u8, s32);
 Effect *func_802A0548(Vec3 *);
 Effect *func_802A07D0(Vec3 *, Vec3 *, f32, f32);
@@ -107,7 +107,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       Vec3 dir;
       dir.x = (dir.z = 0.0f);
       dir.y = 12.0f;
-      effect = func_802A0AA8(&pos, &dir);
+      effect = spawn_rising_particle(&pos, &dir);
       break;
     }
 

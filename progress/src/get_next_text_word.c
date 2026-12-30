@@ -1,43 +1,50 @@
 s32 text_delimiter_code(s32);
-s16 get_next_text_word(s32 arg0, u8 *arg1, u8 *arg2, s16 *arg3)
+
+/**
+ * Copies the next word from a text string into wordOut (NUL-terminated),
+ * stopping at a delimiter (see text_delimiter_code) or the string end.
+ * Stores the word length in *wordLengthOut and returns the word's width
+ * in pixels: for each copied character it adds the character's advance
+ * from the width table (byte for char code - 0x1F, plus 1). The
+ * do-while(0) wrappers are kept as in the matching source.
+ * charWidthTable stays s32: retyping it to u8* flips an addu operand
+ * order and scores 5 instead of matching.
+ */
+s16 get_next_text_word(s32 charWidthTable, u8 *srcText, u8 *wordOut, s16 *wordLengthOut)
 {
-  s16 var_s4;
-  s16 var_s5;
-  s32 temp_s2;
-  
-  
-  u8 var_s0;
-  var_s4 = (int) 0;
-  var_s5 = 0;
-  var_s0 = *arg1;
-  arg1 += 1;
-  if (var_s0 != 0)
+  s16 totalWidth;
+  s16 wordLength;
+  s32 currentChar;
+  u8 nextChar;
+  totalWidth = 0;
+  wordLength = 0;
+  nextChar = *srcText;
+  srcText += 1;
+  if (nextChar != 0)
   {
     for (;;)
     {
-      temp_s2 = ((long) var_s0) & 0xFF;
-      if (text_delimiter_code(temp_s2) == 0)
+      currentChar = ((long) nextChar) & 0xFF;
+      if (text_delimiter_code(currentChar) == 0)
       {
-        *arg2 = var_s0;
- do { arg2 += 1; } while (0);
-        var_s5 += 1;
+        *wordOut = nextChar;
+        do { wordOut += 1; } while (0);
+        wordLength += 1;
         do
         {
-          var_s0 = *arg1;
-          arg1 += 1; var_s4 += (*((u8 *) ((temp_s2 + arg0) - 0x1F))) + 1;
+          nextChar = *srcText;
+          srcText += 1; totalWidth += (*((u8 *) ((currentChar + charWidthTable) - 0x1F))) + 1;
         }
         while (0);
-        if (var_s0 != 0)
+        if (nextChar != 0)
         {
           continue;
         }
       }
       break;
     }
-
   }
-  *arg2 = 0;
-  *arg3 = var_s5;
-  return var_s4;
+  *wordOut = 0;
+  *wordLengthOut = wordLength;
+  return totalWidth;
 }
-

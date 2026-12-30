@@ -22,13 +22,13 @@ extern void *gFlareEntries;
 extern EffectColor gEffectColors[];
 extern ParticleNode *D_8007BB1C;
 extern s32 gFlareCount;
-extern ParticleNode *D_8007BB28;
+extern ParticleNode *gFreeParticles;
 extern u8 gOneShotEffectFlags[];
 
 /**
  * Initializes the particle/flare effects. Allocates the flare entries and
  * a particle pool, links the pool into a free list (head kept in both
- * D_8007BB1C and D_8007BB28, last node's next is NULL), clears 22 bytes
+ * D_8007BB1C and gFreeParticles, last node's next is NULL), clears 22 bytes
  * at gOneShotEffectFlags and the emitter-sound/ambient-fx state, then sets the
  * preset particle colors: grey, translucent white (alpha 0x80), dark red,
  * and four fully white effect colors.
@@ -44,7 +44,7 @@ void init_particle_and_flare_effects(void) {
     gFlareEntries = memBlockAllocZeroed(0x708, 2, 0);
     particlePool = memBlockAllocZeroed(0xB540, 2, 0);
     D_8007BB1C = particlePool;
-    D_8007BB28 = particlePool;
+    gFreeParticles = particlePool;
     gActiveParticles = 0;
     for (i = 0; i < 399; i++) {
         particlePool[i].next = &particlePool[i + 1];

@@ -1,5 +1,9 @@
-s32 texture_size_to_log2(s32 arg0) {
-    switch (arg0) {
+/**
+ * Maps a texture dimension (2,4,8,16,32,64,128) to its log2 value 1..7, defaulting to 6, for
+ * load_texture_bank's wlog/hlog bitfields.
+ */
+s32 texture_size_to_log2(s32 size) {
+    switch (size) {
     case 0x2:
         return 1;
     case 0x4:

@@ -6,25 +6,25 @@ typedef struct {
     s32 samples;
     s32 *cursor;
 } StreamHeader;
-extern StreamHeader D_800512D8;
+extern StreamHeader gStreamState;
 extern s16 gStreamBitsRemaining;
 extern s16 gHuffBitBuf;
 extern s16 gHuffBitCount;
-extern s16 D_8002882E;
+extern s16 gAudioDecodeInitFlag;
 extern s16 gMdctTablesReady;
 
 s32 stream_start(s32 *data, u32 clock, s32 *frames) {
-    D_800512D8.data = data;
-    D_800512D8.cursor = data;
-    D_800512D8.frames = *D_800512D8.cursor++;
-    D_800512D8.samples = *D_800512D8.cursor;
-    D_800512D8.rate = *D_800512D8.cursor++;
-    D_800512D8.unk4 = *D_800512D8.cursor++;
-    D_8002882E = 0;
+    gStreamState.data = data;
+    gStreamState.cursor = data;
+    gStreamState.frames = *gStreamState.cursor++;
+    gStreamState.samples = *gStreamState.cursor;
+    gStreamState.rate = *gStreamState.cursor++;
+    gStreamState.unk4 = *gStreamState.cursor++;
+    gAudioDecodeInitFlag = 0;
     gMdctTablesReady = 0;
     gStreamBitsRemaining = 0;
     gHuffBitBuf = 0;
     gHuffBitCount = 0;
-    *frames = D_800512D8.frames;
-    return (u64)((s64)D_800512D8.samples * 256000000) / clock;
+    *frames = gStreamState.frames;
+    return (u64)((s64)gStreamState.samples * 256000000) / clock;
 }

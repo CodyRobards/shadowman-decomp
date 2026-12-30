@@ -8,4 +8,4 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #define M2C_OVERFLOW(a) (0)
 #endif
 void **memBlockAllocZeroed(M2C_UNK,M2C_UNK,M2C_UNK); extern void **D_8007BD40; extern s32 gCappedEffectCount; extern void **gFreeSpawnNodes; extern s32 gActiveSpawnNodes;
-void func_802A5E30(void){s32 a0,a1;void **a2,*v1,*tmp;gActiveSpawnNodes=0;gCappedEffectCount=0;tmp=memBlockAllocZeroed(0x1E78,2,0);a0=0;v1=tmp;a2=v1;a1=0x9C;D_8007BD40=v1;gFreeSpawnNodes=v1;__repair_rows:{*(s32*)v1=(s32)a2+a1;v1=(void**)((s32)v1+156);a0++;a1+=0x9C;}if(a0<49){ do { goto __repair_rows; } while (0); }*((s32*)((s32)D_8007BD40+a0*156))=0;}
+void init_spawn_node_pool(void){s32 a0,a1;void **a2,*v1,*tmp;gActiveSpawnNodes=0;gCappedEffectCount=0;tmp=memBlockAllocZeroed(0x1E78,2,0);a0=0;v1=tmp;a2=v1;a1=0x9C;D_8007BD40=v1;gFreeSpawnNodes=v1;__repair_rows:{*(s32*)v1=(s32)a2+a1;v1=(void**)((s32)v1+156);a0++;a1+=0x9C;}if(a0<49){ do { goto __repair_rows; } while (0); }*((s32*)((s32)D_8007BD40+a0*156))=0;}

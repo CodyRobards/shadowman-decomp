@@ -29,13 +29,13 @@ void func_8022BB90(u8 *);
 void rotate_indexed_texture_pixels_cw(u8 *);
 void mirror_indexed_texture_horizontally(u8 *);
 void func_8022BA1C(u8 *);
-void func_8022C110(ImageEntry *, u8);
+void roll_indexed_texture_pixels_horizontally(ImageEntry *, u8);
 void roll_indexed_texture_rows(ImageEntry *, u8);
 void rotate_texture_pixels_ccw(u8 *);
 void func_8022BF74(u8 *);
 void rotate_texture_pixels(u8 *);
 void mirror_texture_pixels_horizontally(u8 *);
-void func_8022BDE0(u8 *);
+void mirror_texture_pixels_vertically(u8 *);
 void free_texture_heap_slots_for_owner(s32);
 s32 alloc_zeroed_memory(s32);
 
@@ -323,7 +323,7 @@ indexedWithoutHeader:
             READ_INDEXED_LINK((&entries[i]), stream, sizeByte, 0xFFFF7FFF, 0);
             switch ((u8)type) {
             case 11:
-            case 28: func_8022C110(&entries[i], transformArgs[i]); break;
+            case 28: roll_indexed_texture_pixels_horizontally(&entries[i], transformArgs[i]); break;
             case 12:
             case 29: roll_indexed_texture_rows(&entries[i], transformArgs[i]); break;
             }
@@ -341,7 +341,7 @@ indexedWithoutHeader:
             case 15: func_8022BF74((u8 *)&entries[i]); break;
             case 16: rotate_texture_pixels((u8 *)&entries[i]); break;
             case 17: mirror_texture_pixels_horizontally((u8 *)&entries[i]); break;
-            case 18: func_8022BDE0((u8 *)&entries[i]); break;
+            case 18: mirror_texture_pixels_vertically((u8 *)&entries[i]); break;
             }
             break;
         case 19:

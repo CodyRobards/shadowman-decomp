@@ -33,7 +33,7 @@ M2C_UNK activate_first_entry_of_type(M2C_UNK);                     /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 M2C_UNK func_8026ED04();                            /* extern */
 M2C_UNK func_8026ED10();                            /* extern */
-M2C_UNK func_80292DC0();                            /* extern */
+M2C_UNK init_effect_pools_and_colors();                            /* extern */
 extern s8 D_8001FDF2;
 extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
@@ -83,7 +83,7 @@ void reset_state_and_start_level(void) {
     func_8025CD54();
     func_8025C5DC();
     reset_effect_state_by_game_mode();
-    func_80292DC0();
+    init_effect_pools_and_colors();
     start_level_and_place_camera();
     D_80030C50 = 0;
     func_8025C60C();

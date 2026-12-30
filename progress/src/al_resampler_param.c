@@ -1,38 +1,45 @@
-typedef struct Node { struct Node *source; s32 unk4; s32 (*setParam)(struct Node *, s32, void *); } Node;
-typedef struct { Node *source; u8 pad4[0x14]; s32 unk18; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; s32 unk2C; s32 unk30; } S0;
-
-s32 al_resampler_param(void *filter, s32 paramID, void *param) {
-    S0 *r = (S0 *)filter;
-    Node *f = (Node *)filter;
+/**
+ * Libultra resampler filter parameter handler (the resampler's setParam):
+ * SET_SOURCE attaches the source filter, RESET clears the sample delta,
+ * unity-pitch flag and motion and marks the next sample as first,
+ * START sets motion, SET_PITCH stores the pitch-ratio word (the param
+ * carries the ratio's bits), and SET_UNITY_PITCH sets the unity-pitch
+ * flag. RESET/START and every other param are forwarded to the source
+ * filter's setParam when there is one. Always returns 0.
+ */
+s32 al_resampler_param(void *resamplerBase, s32 paramID, void *param)
+{
+    AudioResampler *resampler = (AudioResampler *)resamplerBase;
+    AudioFilter *filter = (AudioFilter *)resamplerBase;
 
     switch (paramID) {
-    case 1:
-        f->source = (Node *)param;
+    case AUDIO_FILTER_SET_SOURCE:
+        filter->source = (AudioFilter *)param;
         break;
-    case 4:
-        r->unk20 = 0;
-        r->unk24 = 1;
-        r->unk30 = 0;
-        r->unk1C = 0;
-        if (f->source) {
-            (*f->source->setParam)(f->source, 4, 0);
+    case AUDIO_FILTER_RESET:
+        resampler->delta = 0;
+        resampler->first = 1;
+        resampler->motion = 0;
+        resampler->unityPitch = 0;
+        if (filter->source) {
+            (*filter->source->setParam)(filter->source, AUDIO_FILTER_RESET, 0);
         }
         break;
-    case 9:
-        r->unk30 = 1;
-        if (f->source) {
-            (*f->source->setParam)(f->source, 9, 0);
+    case AUDIO_FILTER_START:
+        resampler->motion = 1;
+        if (filter->source) {
+            (*filter->source->setParam)(filter->source, AUDIO_FILTER_START, 0);
         }
         break;
-    case 7:
-        r->unk18 = (s32)param;
+    case AUDIO_FILTER_SET_PITCH:
+        resampler->pitchRatio = (s32)(uintptr_t)param;
         break;
-    case 8:
-        r->unk1C = 1;
+    case AUDIO_FILTER_SET_UNITY_PITCH:
+        resampler->unityPitch = 1;
         break;
     default:
-        if (f->source) {
-            (*f->source->setParam)(f->source, paramID, param);
+        if (filter->source) {
+            (*filter->source->setParam)(filter->source, paramID, param);
         }
         break;
     }

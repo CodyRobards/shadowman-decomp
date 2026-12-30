@@ -30,7 +30,7 @@ void activate_first_entry_of_type(s32);
 void set_flag(s32);
 void func_8026ED04(void);
 void func_8026ED10(void);
-void func_80292DC0(void);
+void init_effect_pools_and_colors(void);
 
 void func_8025C444(void) {
     gFixedSpotLightActive = 0;
@@ -54,7 +54,7 @@ void func_8025C444(void) {
     func_8025CD54();
     func_8025C5DC();
     reset_effect_state_by_game_mode();
-    func_80292DC0();
+    init_effect_pools_and_colors();
     start_level_and_place_camera();
     D_80030C50 = 0;
     func_8025C60C();

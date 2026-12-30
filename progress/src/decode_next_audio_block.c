@@ -1,11 +1,11 @@
 s32 decode_audio_block(s32 *);
 s32 decode_audio_imdct(void *, s32 *);
 extern u16 D_80028832;
-extern s32 D_800512D8;
+extern s32 gStreamState;
 extern u8 D_80051590[];
 
 void *decode_next_audio_block(void) {
-    s32 *p = &D_800512D8;
+    s32 *p = &gStreamState;
     u16 *q;
     void *var_v0;
     if (p[4] == 0) {

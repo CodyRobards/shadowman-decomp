@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
-extern void *D_8007BB28;
+extern void *gFreeParticles;
 
-void func_80296CE0(s32 arg0) {
+void allocate_particle_pool(s32 arg0) {
     s32 var_a2;
     u32 temp_a0;
     u32 var_a1;
@@ -23,7 +23,7 @@ void func_80296CE0(s32 arg0) {
     void *var_v1;
 
     var_v1 = memBlockAllocZeroed(arg0 * 0x74, 2, 0);
-    D_8007BB28 = var_v1;
+    gFreeParticles = var_v1;
     if (arg0 != 1) {
         temp_a0 = arg0 - 1;
         var_a1 = 0;
@@ -37,7 +37,7 @@ void func_80296CE0(s32 arg0) {
                 var_v1 += 0x74;
             } while (var_a1 < temp_a0);
         }
-        M2C_FIELD(&((struct { u8 pad[0x74]; } *) D_8007BB28)[var_a1], s32 *, 0x3C) = 0;
+        M2C_FIELD(&((struct { u8 pad[0x74]; } *) gFreeParticles)[var_a1], s32 *, 0x3C) = 0;
         return;
     }
     M2C_FIELD(var_v1, s32 *, 0x3C) = 0;
