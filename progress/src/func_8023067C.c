@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80059890;
+extern s32 gHeapBlockTable;
 extern s32 D_80059894;
 extern s32 D_80059898;
 
 void func_8023067C(void) {
-    D_80059890 = 0;
+    gHeapBlockTable = 0;
     D_80059894 = 0;
     D_80059898 = 0;
 }

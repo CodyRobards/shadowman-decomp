@@ -1,6 +1,6 @@
 u32 read_word(s32);
 
-void func_801048A4(s32 arg0, s8 *arg1) {
+void fill_chunk_with_repeated_byte(s32 arg0, s8 *arg1) {
     u32 temp_v0;
     u32 temp_a0;
     u32 var_v1;

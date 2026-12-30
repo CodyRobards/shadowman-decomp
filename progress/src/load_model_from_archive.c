@@ -13,7 +13,7 @@ extern s32 func_801052C0(void *, s16, s32);
 extern void *memBlockAllocZeroed(s32, s32, s32);
 extern void *allocZeroedBlock(s32, s32, s32);
 extern void *alloc_zeroed_memory(s32);
-extern void *func_80230AA8(s32, u16);
+extern void *heap_allocate_blocks(s32, u16);
 extern void setMem(void *, s32, s32);
 extern void free_texture_heap_slots_for_owner(void *);
 extern void compute_shape_bounds(void *, void *);
@@ -127,7 +127,7 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
         buffer = alloc_zeroed_memory(size);
         break;
       case 3:
-        buffer = func_80230AA8(size, (u16) (((u32) flags) >> 8));
+        buffer = heap_allocate_blocks(size, (u16) (((u32) flags) >> 8));
         break;
       case 4:
         buffer = *modelOut;
@@ -231,7 +231,7 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
         aux = alloc_zeroed_memory(size);
         break;
       case 3:
-        aux = func_80230AA8(size, (u16) (((u32) flags) >> 8));
+        aux = heap_allocate_blocks(size, (u16) (((u32) flags) >> 8));
         break;
       case 4:
         aux = *modelOut;
@@ -317,7 +317,7 @@ void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **model
         aux = alloc_zeroed_memory(skinSize);
         break;
       case 3:
-        aux = func_80230AA8(skinSize, (u16) (((u32) flags) >> 8));
+        aux = heap_allocate_blocks(skinSize, (u16) (((u32) flags) >> 8));
         break;
       case 4:
         aux = *auxOut;

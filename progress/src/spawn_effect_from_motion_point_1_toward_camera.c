@@ -20,7 +20,7 @@ s32 transform_motion_point();
 f32 clamp_f32_symmetric(f32);
 s32 spawn_effect_at();
 extern char D_2178AC[]; extern void *gBody; extern char gCamera[]; extern s32 D_8007AF84; extern void *gActor;
-void func_8027ED5C(void) {
+void spawn_effect_from_motion_point_1_toward_camera(void) {
  char sp18[0x10]; s32 sp28[3]; f32 sp38[3];
  f32 temp_fa0,temp_fa0_2,temp_fs0,temp_fs0_2,temp_fv1;
  s32 temp_v1; s16 divisor; f32 *hero;

@@ -1,8 +1,8 @@
 typedef struct { f32 x, y, z; } Vec3;
-typedef struct { u8 pad0[0xC]; Vec3 vel; Vec3 rot; Vec3 pos; u8 pad30[0x38]; s32 unk68; u8 pad6C[5]; u8 unk71; } Camera;
+typedef struct { u8 pad0[0xC]; Vec3 vel; Vec3 rot; Vec3 pos; u8 pad30[0x38]; s32 unk68; u8 pad6C[5]; u8 activeModelId; } Camera;
 typedef struct { u8 pad0[0x24]; Vec3 pos; } Actor;
-typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Level;
-typedef struct { u8 pad0[0x10]; s32 unk10; u8 pad14[8]; s16 unk1C; } Music;
+typedef struct { u8 pad0[8]; s16 cameraMotionFlag; u8 padA[0x2A]; } Level;
+typedef struct { u8 pad0[0x10]; s32 entityPool; u8 pad14[8]; s16 entityPoolCount; } Music;
 extern s32 gObjectList;
 extern s32 gOverlayEffectAngle;
 extern Camera gCamera;
@@ -22,12 +22,18 @@ void waitPiDmaDone(void);
 void set_active_model(s32, s32, s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void reset_active_entities(void);
-void func_80277800(s32 arg0) {
+/**
+ * Sets up the camera for the given object/model id: waits for DMA, activates
+ * the model, snaps the camera (and the mode-0 camera) to the active object's
+ * position with zero velocity and pitch/roll, starts the camera motion on
+ * levels that use one, and resets the entity pool when the level defines one.
+ */
+void init_camera_at_active_object(s32 objectId) {
     waitPiDmaDone();
     gOverlayEffectAngle = 1;
-    set_active_model(gObjectList, arg0, 1);
-    gCamera.unk71 = arg0;
-    gActiveModelId = arg0;
+    set_active_model(gObjectList, objectId, 1);
+    gCamera.activeModelId = objectId;
+    gActiveModelId = objectId;
     D_80074F70.x = gMode0Camera.x = gCamera.pos.x = gActiveObject->pos.x;
     D_80074F70.y = gMode0Camera.y = gCamera.pos.y = gActiveObject->pos.y;
     D_80074F70.z = gMode0Camera.z = gCamera.pos.z = gActiveObject->pos.z;
@@ -38,13 +44,13 @@ void func_80277800(s32 arg0) {
     gCamera.vel.y = 0.0f;
     gCamera.vel.z = 0.0f;
     gCamera.unk68 = 0;
-    if (gLevels[gLevelId].unk8 == 1) {
+    if (gLevels[gLevelId].cameraMotionFlag == 1) {
         start_motion(&gCamera, gCameraMotion, 0, 10, 0, 2);
     }
     D_800312C0 = 100;
-    if (gCurrentLevel->unk10 != 0) {
-        gEntityPool = gCurrentLevel->unk10;
-        gEntityPoolCount = gCurrentLevel->unk1C;
+    if (gCurrentLevel->entityPool != 0) {
+        gEntityPool = gCurrentLevel->entityPool;
+        gEntityPoolCount = gCurrentLevel->entityPoolCount;
         reset_active_entities();
     }
 }

@@ -1,6 +1,6 @@
 s32 func_80103480(s32, s32, s32);
 s32 read_word(s32);
-s32 func_8010526C(s32, s32, s32);
+s32 dma_copy(s32, s32, s32);
 
 s32 func_801048F8(s32 arg0, s32 arg1) {
     s32 var_s0;
@@ -14,7 +14,7 @@ s32 func_801048F8(s32 arg0, s32 arg1) {
     if (arg0 >= 0) {
         func_80103480(arg0, arg1, var_s0);
     } else {
-        func_8010526C(arg0, arg1, var_s0);
+        dma_copy(arg0, arg1, var_s0);
     }
     return var_s0;
 }

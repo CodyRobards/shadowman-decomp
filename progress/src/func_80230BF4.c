@@ -1,16 +1,16 @@
 typedef struct { u16 id; s16 x; s32 key; } Ent;
-extern Ent *D_80059890;
-extern u32 D_8005989C;
+extern Ent *gHeapBlockTable;
+extern u32 gHeapBlockCount;
 
 void func_80230BF4(s32 arg0) {
     u32 i;
-    for (i = 0; i < D_8005989C; i++) {
-        if (D_80059890[i].key == arg0) {
-            u16 id = D_80059890[i].id;
-            for (i = 0; i < D_8005989C; i++) {
-                if (D_80059890[i].id == id) {
-                    D_80059890[i].id = 0xFFFF;
-                    D_80059890[i].x = 0;
+    for (i = 0; i < gHeapBlockCount; i++) {
+        if (gHeapBlockTable[i].key == arg0) {
+            u16 id = gHeapBlockTable[i].id;
+            for (i = 0; i < gHeapBlockCount; i++) {
+                if (gHeapBlockTable[i].id == id) {
+                    gHeapBlockTable[i].id = 0xFFFF;
+                    gHeapBlockTable[i].x = 0;
                 }
             }
             return;

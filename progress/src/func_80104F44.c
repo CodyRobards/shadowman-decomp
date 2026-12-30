@@ -1,7 +1,7 @@
-s32 func_801046A0();
-s32 func_801048A4();
+s32 unpack_chunk_checked();
+s32 fill_chunk_with_repeated_byte();
 u32 read_word(s32);
-void func_8010526C(s32,s32,s32);
+void dma_copy(s32,s32,s32);
 typedef struct {
     s32 unk0;
     u32 unk4;
@@ -29,16 +29,16 @@ u8 func_80104F44(Stream44 *arg0) {
             offset = arg0->unk14[0];
             offset += block << 14;
             offset += 8;
-            func_8010526C(offset, (s32)arg0->unk20, 0x4000);
+            dma_copy(offset, (s32)arg0->unk20, 0x4000);
         } else if (arg0->unk18 == 0) {
             temp_s1 = arg0->unk14[block];
             switch (read_word(temp_s1)) {
             case 0x524E5801:
             case 0x524E4301:
-                func_801046A0(temp_s1, arg0->unk1C, arg0->unk20, arg0->unk28);
+                unpack_chunk_checked(temp_s1, arg0->unk1C, arg0->unk20, arg0->unk28);
                 break;
             case 0x46494C4C:
-                func_801048A4(temp_s1, arg0->unk20);
+                fill_chunk_with_repeated_byte(temp_s1, arg0->unk20);
                 break;
             case 0x524E4302:
             case 0x524E5802:

@@ -7,7 +7,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #endif
 
-M2C_UNK func_80104758(s32, s32, s32, s32);
+M2C_UNK unpack_entry_chunks(s32, s32, s32, s32);
 s32 read_word(s32);
 M2C_UNK receiveMessage(M2C_UNK *, void **, M2C_UNK);
 M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);
@@ -32,7 +32,7 @@ void func_80104500(void) {
         temp_s1 = M2C_FIELD(sp10, s32 **, 0);
         temp_s0 = M2C_FIELD(sp10, s16 *, 0xE) * 0xC;
         temp_s2 = read_word(*temp_s1 + temp_s0) + *temp_s1;
-        func_80104758(temp_s2, M2C_FIELD(sp10, s32 *, 4), read_word(*temp_s1 + temp_s0 + 8), read_word(*temp_s1 + temp_s0 + 4));
+        unpack_entry_chunks(temp_s2, M2C_FIELD(sp10, s32 *, 4), read_word(*temp_s1 + temp_s0 + 8), read_word(*temp_s1 + temp_s0 + 4));
         sendMessage(M2C_FIELD(sp10, s32 *, 0x14), magic, 1);
     }
 }

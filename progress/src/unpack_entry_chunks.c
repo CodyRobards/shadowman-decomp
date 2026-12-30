@@ -1,11 +1,11 @@
-s32 func_801046A0(s32, s32, s32, s32);
-s32 func_801048A4(s32, s32);
+s32 unpack_chunk_checked(s32, s32, s32, s32);
+s32 fill_chunk_with_repeated_byte(s32, s32);
 u32 read_word(s32);
-s32 func_8010526C(s32, s32, u32);
-extern s32 D_8004ADD8;
-extern s32 D_8004ADE4;
+s32 dma_copy(s32, s32, u32);
+extern s32 gCompressedChunkBuffer;
+extern s32 gUnpackStateBuffer;
 
-void func_80104758(s32 arg0, s32 arg1) {
+void unpack_entry_chunks(s32 arg0, s32 arg1) {
     u32 v0;
     u32 n;
 
@@ -14,11 +14,11 @@ void func_80104758(s32 arg0, s32 arg1) {
         switch (v0) {
         case 0x524E4301:
         case 0x524E5801:
-            arg0 = func_801046A0(arg0, D_8004ADD8, arg1, D_8004ADE4);
+            arg0 = unpack_chunk_checked(arg0, gCompressedChunkBuffer, arg1, gUnpackStateBuffer);
             arg1 += 0x4000;
             break;
         case 0x46494C4C:
-            func_801048A4(arg0, arg1);
+            fill_chunk_with_repeated_byte(arg0, arg1);
             arg0 += 8;
             arg1 += 0x4000;
             break;
@@ -26,7 +26,7 @@ void func_80104758(s32 arg0, s32 arg1) {
             n = read_word(arg0 + 4);
             arg0 += 8;
             while (n & 3) n++;
-            func_8010526C(arg0, arg1, n);
+            dma_copy(arg0, arg1, n);
             arg0 += n;
             break;
         case 0x454E4421:

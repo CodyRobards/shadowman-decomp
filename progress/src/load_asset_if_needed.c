@@ -20,14 +20,14 @@ extern u8 D_8004AE18[];
 extern u32 D_80052764;
 extern AssetSlot D_800598A0[];
 s32 asset_length(void *, s16);
-void *func_80230AA8(s32, u16);
+void *heap_allocate_blocks(s32, u16);
 void func_80230D28(AssetSlot *, void **);
 void func_80104980(s16, void *, void *, void *);
 u8 func_802309B8(void);
 
 /**
  * Ensures asset assetId is loaded into its slot. While the slot's loaded
- * flag (bit 0) is clear, it allocates asset-sized memory (func_80230AA8,
+ * flag (bit 0) is clear, it allocates asset-sized memory (heap_allocate_blocks,
  * evicting the least-recently-used loaded slot via func_802309B8 when the
  * allocation fails), prepares the load, then relocates the asset: every
  * entry's ptr is rebased by the allocation address, its data word is
@@ -42,7 +42,7 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
     u32 entryIndex;
 
     while (!(D_800598A0[assetId].flags & 1)) {
-        assetEntries = func_80230AA8(asset_length(gModelArchive, assetId), assetId);
+        assetEntries = heap_allocate_blocks(asset_length(gModelArchive, assetId), assetId);
         func_80230D28(&D_800598A0[assetId], outData);
         if (assetEntries != NULL) {
             *outData = assetEntries;

@@ -7,7 +7,7 @@ extern s32 gObjectList;
 extern s32 gLevelId;
 extern s32 gLevelSpawnRecords;
 extern s8 gAreaId;
-s32 func_80262088(void *arg0, s32 arg1)
+s32 spawn_object_from_level_record(void *arg0, s32 arg1)
 {
   f32 sp18[3];
   f32 sp28[3];

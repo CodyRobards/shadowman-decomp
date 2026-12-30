@@ -1,7 +1,7 @@
 s32 func_801048F8(s32, s32);
 u32 computeChecksum(u8 *, u32);
 void unpack_stream(s32, u8 *, s32);
-s32 func_801046A0(s32 arg0, s32 arg1, u8 *arg2, s32 arg3)
+s32 unpack_chunk_checked(s32 arg0, s32 arg1, u8 *arg2, s32 arg3)
 {
   s32 result;
   s32 value;

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80277800(s8);                          /* extern */
+M2C_UNK init_camera_at_active_object(s8);                          /* extern */
 extern s8 D_80059640;
 
 void func_80228784(void) {
-    func_80277800(D_80059640);
+    init_camera_at_active_object(D_80059640);
 }
 

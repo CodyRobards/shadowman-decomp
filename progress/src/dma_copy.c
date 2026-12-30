@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_801062CC(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 
-void func_8010526C(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
+void dma_copy(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     osWritebackDCacheAll();
     func_801062CC(arg0, arg1, arg2);
     osWritebackDCacheAll();

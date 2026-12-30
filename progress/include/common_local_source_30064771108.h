@@ -121,3 +121,12 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
+
+/* Tagged chunks in an archive entry (see unpack_entry_chunks): big-endian four-byte tags,
+   each chunk expands to one 0x4000-byte output block. */
+#define CHUNK_TAG_RNC 0x524E4301 /* 'RNC\x01': Huffman-packed chunk */
+#define CHUNK_TAG_RNX 0x524E5801 /* 'RNX\x01': Huffman-packed chunk, alternate version */
+#define CHUNK_TAG_FILL 0x46494C4C /* 'FILL': fill output with a repeated byte */
+#define CHUNK_TAG_RAW 0x52415721 /* 'RAW!': copy stored bytes verbatim */
+#define CHUNK_TAG_END 0x454E4421 /* 'END!': end of entry */
+#define CHUNK_OUTPUT_BLOCK_SIZE 0x4000

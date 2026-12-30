@@ -5,7 +5,7 @@ s32 free_texture_heap_slots_for_owner(void *);
 s32 func_8023033C(void);
 s32 sweep_texture_slots(s32);
 void *alloc_zeroed_memory(s32);
-s32 func_80261428(s32, void *);
+s32 dispatch_objects_by_type_id(s32, void *);
 s32 apply_stream_flag_bytes_to_objects(s32, s32, s32);
 void func_802D0850(s32 *, s32, s32);
 extern s32 D_20DC40;
@@ -13,7 +13,7 @@ extern s32 D_8004AE18;
 /**
  * Loads a level object file (magic 'Ersc', version '01') into memory and, for each of its objectCount
  * records, copies the record's inline s16 array (length at +0x26, terminated by -1) into its own
- * allocation stored at the record's first word, then registers the record with func_80261428
+ * allocation stored at the record's first word, then registers the record with dispatch_objects_by_type_id
  * (entity-handler lookup by the id at +0x20). Returns 1 on success, 0 for a missing/invalid file;
  * called by load_level.
  */
@@ -64,7 +64,7 @@ valid:
     {
       *(u16 **)objectRecord = 0;
     }
-    func_80261428(1, objectRecord);
+    dispatch_objects_by_type_id(1, objectRecord);
   }
   free_texture_heap_slots_for_owner(fileBase);
   apply_stream_flag_bytes_to_objects(archive, fileId, (u8 *)cursor - (u8 *)fileBase);

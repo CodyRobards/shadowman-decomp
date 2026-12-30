@@ -1,7 +1,7 @@
 extern u32 gRamSize;
-extern void *D_80059890;
+extern void *gHeapBlockTable;
 extern void *D_80059894;
-extern u32 D_8005989C;
+extern u32 gHeapBlockCount;
 extern u32 D_800598A0;
 void *memBlockAllocZeroed(s32, s32, s32);
 void setMem(void *, s32, s32);
@@ -15,18 +15,18 @@ void func_802305A0(void) {
     func_8023067C();
     setMem(&D_800598A0, 0, 0x4E20);
     if (gRamSize > 0x400000) {
-        D_8005989C = 0x400;
+        gHeapBlockCount = 0x400;
     } else {
-        D_8005989C = 0x200;
+        gHeapBlockCount = 0x200;
     }
-    D_80059890 = memBlockAllocZeroed(D_8005989C * 8, 3, 0);
-    buf = memBlockAllocZeroed(D_8005989C << 8, 3, 0);
+    gHeapBlockTable = memBlockAllocZeroed(gHeapBlockCount * 8, 3, 0);
+    buf = memBlockAllocZeroed(gHeapBlockCount << 8, 3, 0);
     i = 0;
     D_80059894 = buf;
-    if (D_8005989C != 0) {
+    if (gHeapBlockCount != 0) {
         u16 marker = 0xFFFF;
-        u32 count = D_8005989C;
-        row = D_80059890;
+        u32 count = gHeapBlockCount;
+        row = gHeapBlockTable;
         __repair_rows: {
             do { { row[0] = marker;
             ((u8 **)row)[1] = buf;

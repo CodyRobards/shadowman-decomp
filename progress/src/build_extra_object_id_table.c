@@ -5,79 +5,85 @@ extern s32 *gExtraObjectListIds;
 extern s32 gHighestModelEntryIndex;
 extern s32 gObjectList;
 
+/**
+ * Lazily builds gExtraObjectListIds (one 8-word row per object index): for each object, starts its row
+ * filled with -1 and collects the deduplicated object ids referenced by the object's sub-table entries
+ * (stride 0x1C, first word zero) that are below the entry count. Returns the cached table on later
+ * calls.
+ */
 s32 *build_extra_object_id_table(void) {
-char *out;
+char *writePtr;
 
-    char *base;
+    char *rowPtr;
     int __repair_literal;
-    s32 n;
-    s32 j;
-    s32 k;
-    s32 cnt;
+    s32 entryCount;
+    s32 index;
+    s32 objectId;
+    s32 count;
     s32 found;
-    void *rec;
-    void *tbl;
-    s32 off;
+    void *object;
+    void *subTable;
+    s32 entryOffset;
 
     if (gExtraObjectListIds == NULL) {
-        n = gHighestModelEntryIndex + 1;
+        entryCount = gHighestModelEntryIndex + 1;
         {
             s32 zero = 0;
-            base = (char *)memBlockAllocZeroed(n << 5, 2, zero);
-            k = zero;
+            rowPtr = (char *)memBlockAllocZeroed(entryCount << 5, 2, zero);
+            objectId = zero;
         }
-        gExtraObjectListIds = (s32 *)base;
-        if (n > 0) {
+        gExtraObjectListIds = (s32 *)rowPtr;
+        if (entryCount > 0) {
             do {
-                rec = find_object_by_id(gObjectList, k);
-                if (rec == NULL) goto next_record;
+                object = find_object_by_id(gObjectList, objectId);
+                if (object == NULL) goto next_record;
                 {
-                    tbl = *(void **)((char *)rec + 0x6C);
-                    setMem(base, -1, 0x20);
-                    if (tbl != NULL) {
-                        cnt = 0;
-                        j = 0;
+                    subTable = *(void **)((char *)object + 0x6C);
+                    setMem(rowPtr, -1, 0x20);
+                    if (subTable != NULL) {
+                        count = 0;
+                        index = 0;
 __repair_literal = 0;
 
-                        if (*(s16 *)((char *)tbl + 0x22) > __repair_literal) {
-                            off = 0;
-                            out = base;
+                        if (*(s16 *)((char *)subTable + 0x22) > __repair_literal) {
+                            entryOffset = 0;
+                            writePtr = rowPtr;
                             do {
-                                s16 *e = (s16 *)(off + *(s32 *)((char *)tbl + 0xC));
+                                s16 *e = (s16 *)(entryOffset + *(s32 *)((char *)subTable + 0xC));
                                 if (e[0] == 0) {
                                     s32 f;
                                     s32 q;
                                     f = q = 0;
-                                    if (cnt > 0) {
+                                    if (count > 0) {
                                         s32 value = e[1];
-                                        char *p = base;
+                                        char *p = rowPtr;
                                         do {
                                             if (*(s32 *)p == value) {
                                                 f = 1;
                                             }
                                             q += 1;
                                             p += 4;
-                                        } while (q < cnt);
+                                        } while (q < count);
                                     }
                                     if (f == 0) {
-                                        s16 v = *(s16 *)(off + *(s32 *)((char *)tbl + 0xC) + 2);
-                                        if (v < n) {
-                                            *(s32 *)out = v;
-                                            out += 4;
-                                            cnt += 1;
+                                        s16 v = *(s16 *)(entryOffset + *(s32 *)((char *)subTable + 0xC) + 2);
+                                        if (v < entryCount) {
+                                            *(s32 *)writePtr = v;
+                                            writePtr += 4;
+                                            count += 1;
                                         }
                                     }
                                 }
-                                off += 0x1C;
-                                j += 1;
-                            } while (j < *(s16 *)((char *)tbl + 0x22));
+                                entryOffset += 0x1C;
+                                index += 1;
+                            } while (index < *(s16 *)((char *)subTable + 0x22));
                         }
                     }
                 }
 next_record:
-                k += 1;
-                base += 0x20;
-            } while (k < n);
+                objectId += 1;
+                rowPtr += 0x20;
+            } while (objectId < entryCount);
         }
     }
     return gExtraObjectListIds;
