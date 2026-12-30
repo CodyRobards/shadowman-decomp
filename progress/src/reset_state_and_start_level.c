@@ -47,7 +47,7 @@ extern s16 D_8004DF40;
 extern u8 D_8004DF48;
 extern s16 D_8004E050;
 extern s16 D_8004E058;
-extern M2C_UNK D_80059848;
+extern M2C_UNK gScreenFadeState;
 extern s32 gActorSpotLightActive;
 extern s32 gFixedSpotLightActive;
 extern f32 D_8007DB90;
@@ -64,7 +64,7 @@ void reset_state_and_start_level(void) {
     D_8002C0FC = (s32) gScreenHeight;
     D_8007DB90 = *(f32 *)0x209FA0;
     {
-        struct S59848 { u8 pad[0xC]; s32 unk_0C; } *p = (struct S59848 *)&D_80059848;
+        struct S59848 { u8 pad[0xC]; s32 unk_0C; } *p = (struct S59848 *)&gScreenFadeState;
         if (p->unk_0C != 0) {
             free_texture_heap_slots_for_owner(p->unk_0C);
             p->unk_0C = 0;

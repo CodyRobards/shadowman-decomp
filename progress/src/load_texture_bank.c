@@ -26,7 +26,7 @@ s32 func_8022C2A0(s32);
 u16 decode_texture(s32 *, ImageEntry *);
 void func_8022BACC(u8 *);
 void func_8022BB90(u8 *);
-void func_8022BC48(u8 *);
+void rotate_indexed_texture_pixels_cw(u8 *);
 void func_8022B954(u8 *);
 void func_8022BA1C(u8 *);
 void func_8022C110(ImageEntry *, u8);
@@ -305,7 +305,7 @@ indexedWithHeader:
             case 7:
             case 24: func_8022BB90((u8 *)&entries[i]); break;
             case 8:
-            case 25: func_8022BC48((u8 *)&entries[i]); break;
+            case 25: rotate_indexed_texture_pixels_cw((u8 *)&entries[i]); break;
             case 9:
             case 26: func_8022B954((u8 *)&entries[i]); break;
             case 10:

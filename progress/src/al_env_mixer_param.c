@@ -1,11 +1,60 @@
-s32 al_env_mixer_param(char *arg0, s32 arg1, s32 *arg2) {
- char *temp_v1=arg0; s32 *temp_a0; s32 *temp_v0; s32 (*var_v0)(s32*,s32);
- switch(arg1) {
- case 1: *(s32**)arg0=arg2; break;
- case 3: temp_v0=*(s32**)(arg0+0x40); if(temp_v0)*temp_v0=(s32)arg2; else *(s32**)(arg0+0x3C)=arg2; *(s32**)(temp_v1+0x40)=arg2; break;
- case 4: { s32 one=1; temp_v1=*(char**)arg0; *(s32*)(arg0+0x38)=one; *(s32*)(arg0+0x48)=0; *(s16*)(arg0+0x1A)=one; if(temp_v1){temp_a0=(s32*)temp_v1;var_v0=*(s32(**)(s32*,s32))((char*)temp_a0+8);var_v0(temp_a0,4);} } break;
- case 9: temp_v1=*(char**)arg0; *(s32*)(arg0+0x48)=1; if(temp_v1){temp_a0=(s32*)temp_v1;var_v0=*(s32(**)(s32*,s32))((char*)temp_a0+8);var_v0(temp_a0,9);} break;
- default: temp_a0=*(s32**)arg0; if(temp_a0){var_v0=*(s32(**)(s32*,s32))((char*)temp_a0+8);var_v0(temp_a0,arg1);} break;
- }
- return 0;
+/**
+ * Libultra env-mixer filter parameter handler (the envmixer's setParam):
+ * SET_SOURCE attaches the source filter, ADD_UPDATE appends the param to the
+ * control list (through ctrlTail->next, or as ctrlList when empty) and makes
+ * it the tail, RESET marks the first segment, clears motion and sets volume
+ * to 1, START sets motion. RESET/START and every other param are forwarded
+ * to the source filter's setParam when there is one. Always returns 0.
+ */
+s32 al_env_mixer_param(AudioEnvMixer *envMixer, s32 paramID, void *param)
+{
+    AudioEnvMixer *mixer = envMixer;
+    AudioFilter *source;
+    AudioParam *ctrlTail;
+    s32 (*sourceSetParam)(AudioFilter *, s32, void *);
+
+    switch (paramID) {
+    case AUDIO_FILTER_SET_SOURCE:
+        envMixer->source = (AudioFilter *)param;
+        break;
+    case AUDIO_FILTER_ADD_UPDATE:
+        ctrlTail = envMixer->ctrlTail;
+        if (ctrlTail) {
+            ctrlTail->next = (AudioParam *)param;
+        } else {
+            envMixer->ctrlList = (AudioParam *)param;
+        }
+        mixer->ctrlTail = (AudioParam *)param;
+        break;
+    case AUDIO_FILTER_RESET: {
+        s32 one = 1;
+        mixer = envMixer->source;
+        envMixer->first = one;
+        envMixer->motion = 0;
+        envMixer->volume = one;
+        if (mixer) {
+            source = (AudioFilter *)mixer;
+            sourceSetParam = source->setParam;
+            sourceSetParam(source, AUDIO_FILTER_RESET, param);
+        }
+        break;
+    }
+    case AUDIO_FILTER_START:
+        mixer = envMixer->source;
+        envMixer->motion = 1;
+        if (mixer) {
+            source = (AudioFilter *)mixer;
+            sourceSetParam = source->setParam;
+            sourceSetParam(source, AUDIO_FILTER_START, param);
+        }
+        break;
+    default:
+        source = envMixer->source;
+        if (source) {
+            sourceSetParam = source->setParam;
+            sourceSetParam(source, paramID, param);
+        }
+        break;
+    }
+    return 0;
 }

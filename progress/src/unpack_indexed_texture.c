@@ -1,5 +1,5 @@
 extern s32 gTextureRollScratch;
-void func_8022B840(void *arg0)
+void unpack_indexed_texture(void *arg0)
 {
   u32 temp_lo;
   u32 var_a1;

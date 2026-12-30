@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80059798;
 
-void func_8022B8D8(void *arg0) {
+void repack_indexed_texture(void *arg0) {
     s8 *temp_a0;
     u32 temp_a3;
     u32 temp_lo;

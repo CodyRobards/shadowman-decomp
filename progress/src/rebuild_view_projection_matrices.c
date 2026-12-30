@@ -1,5 +1,5 @@
 s32 copy_memory_bytes(void *, void *, s32);
-void func_801133B0(void *, void *, void *);
+void multiply_matrix_4x4(void *, void *, void *);
 void matrix_set_identity_f(void *);
 void convert_float_matrix_to_fixed(void *, void *);
 void build_view_matrix_4x4(void *, void *);
@@ -46,8 +46,8 @@ void rebuild_view_projection_matrices(void) {
     matrix.unk_30[0] = *(f32 *)(gView + 0x60);
     matrix.unk_30[1] = *(f32 *)(gView + 0x64) * *(f32 *)(gView + 0x104);
     matrix.unk_30[2] = *(f32 *)(gView + 0x68);
-    func_801133B0(&matrix, D_80052780, &matrix);
-    func_801133B0(&matrix, (char *)((gFrameBufferIndex * 0x1888) + D_800538C8), D_80058E20);
+    multiply_matrix_4x4(&matrix, D_80052780, &matrix);
+    multiply_matrix_4x4(&matrix, (char *)((gFrameBufferIndex * 0x1888) + D_800538C8), D_80058E20);
     D_80058E00 = 0;
     gDisplayNodeListHead = 0;
 }

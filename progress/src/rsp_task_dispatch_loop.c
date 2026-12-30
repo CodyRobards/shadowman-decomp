@@ -7,17 +7,24 @@ void func_80105EE8(void *);
 void func_80106010(void);
 s32 receiveMessage(void *, void **, s32);
 
+/**
+ * The RSP task thread's main loop: it blocks receiving messages from
+ * gRspTaskQueue and dispatches on the message value (0, 1, 2 and 3 go to
+ * their dedicated handlers; any other value is treated as an SP task
+ * descriptor and queued by func_80105EE8). After handling each message it
+ * calls func_80106010 to dequeue and start the next SP task.
+ */
 void rsp_task_dispatch_loop(void) {
-    void *sp10;
+    void *message;
 
     for (;;) {
-        receiveMessage(&gRspTaskQueue, &sp10, 1);
-        switch ((s32)sp10) {
+        receiveMessage(&gRspTaskQueue, &message, 1);
+        switch ((s32)message) {
         case 1: func_80105E18(); break;
         case 0: func_80105EB0(); break;
         case 2: func_80105CAC(); break;
         case 3: func_80105D30(); break;
-        default: func_80105EE8(sp10); break;
+        default: func_80105EE8(message); break;
         }
         func_80106010();
     }

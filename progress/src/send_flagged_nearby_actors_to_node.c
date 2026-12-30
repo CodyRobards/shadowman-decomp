@@ -4,7 +4,7 @@ f32 distance_sq_between_points();
 s32 send_actor_to_node();
 extern s32 gTeamListHeads;
 
-s32 func_80254770(void *arg0, f32 arg1) {
+s32 send_flagged_nearby_actors_to_node(void *arg0, f32 arg1) {
     s32 var_s3;
     void *temp_s2;
     void *temp_s0;

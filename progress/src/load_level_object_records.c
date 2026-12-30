@@ -2,7 +2,7 @@ s16 *memBlockAllocZeroed(s32, s32, s32);
 s32 func_80104980(s32, void *, s32, s32 *);
 s32 asset_length(s32, s32);
 s32 free_texture_heap_slots_for_owner(void *);
-s32 func_8023033C(void);
+s32 purge_flagged_texture_entries(void);
 s32 sweep_texture_slots(s32);
 void *alloc_zeroed_memory(s32);
 s32 dispatch_objects_by_type_id(s32, void *);
@@ -28,7 +28,7 @@ s32 load_level_object_records(s32 archive, s32 fileId)
   void *fileBase;
   if (fileId == (-1)) goto fail;
   if (archive == 0) return 0;
-  func_8023033C();
+  purge_flagged_texture_entries();
   sweep_texture_slots(0);
   cursor = alloc_zeroed_memory(asset_length(archive, fileId));
   func_80104980(fileId, cursor, archive, &gEntryUnpackReplyQueue);

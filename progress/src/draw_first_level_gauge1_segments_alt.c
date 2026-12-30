@@ -9,7 +9,7 @@ void draw_gauge_column_span(void *, f32, f32, f32, s32);
  * current value (+0x70) from zero in the gauge1 RGB colour, the span
  * between current and previous (+0x6C) in colour 0x2001, and the previous
  * value up to 10000 in colour 0. Called by the NULL-context first-gauge
- * draw routine (func_80268FE4).
+ * draw routine (draw_first_level_gauge_alt).
  */
 void draw_first_level_gauge1_segments_alt(void) {
     if (gLevelGaugeState.currentGaugeValue != 0) {

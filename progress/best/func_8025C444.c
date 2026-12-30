@@ -11,7 +11,7 @@ extern s16 D_8004DF40;
 extern u8 D_8004DF48;
 extern s16 D_8004E050;
 extern s16 D_8004E058;
-extern struct { s32 pad[3]; s32 c; } D_80059848;
+extern struct { s32 pad[3]; s32 c; } gScreenFadeState;
 extern s32 gActorSpotLightActive;
 extern s32 gFixedSpotLightActive;
 extern f32 D_8007DB90;
@@ -37,9 +37,9 @@ void func_8025C444(void) {
     D_8002C0F8 = gScreenWidth;
     D_8002C0FC = gScreenHeight;
     D_8007DB90 = *(f32 *)0x209FA0;
-    if (D_80059848.c != 0) {
-        free_texture_heap_slots_for_owner(D_80059848.c);
-        D_80059848.c = 0;
+    if (gScreenFadeState.c != 0) {
+        free_texture_heap_slots_for_owner(gScreenFadeState.c);
+        gScreenFadeState.c = 0;
     }
     func_80108D10();
     func_8026ED10();

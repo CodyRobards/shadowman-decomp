@@ -8,7 +8,7 @@ void func_802692DC(void);
 void draw_first_level_gauge1_segments_alt(void);
 void queue_scaled_centered_sprite(f32, f32, s32, s32, char *, char *, s32);
 
-s32 func_80268FE4(void) {
+s32 draw_first_level_gauge_alt(void) {
     func_802691D0();
     func_802692DC();
     draw_first_level_gauge1_segments_alt();

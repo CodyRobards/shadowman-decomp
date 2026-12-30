@@ -126,7 +126,7 @@ f32 func_8023F2B0(f32, f32);
 
 extern void (*jtbl_203008[])(void *);
 
-/* Screen transition state at D_80059848. */
+/* Screen transition state at gScreenFadeState. */
 typedef struct {
     u8 mode, requestedMode;
     u8 red, green, blue;
@@ -150,3 +150,24 @@ typedef struct {
 } S_D_80075568_Layout;
 
 typedef unsigned long uintptr_t;
+
+/* Current-level header: model index in the first word, then a list of
+ * 0x1C-byte boxes (s16 type, s16 model index, axis-aligned box) and its count. */
+typedef struct LevelBoxEntry LevelBoxEntry;
+struct LevelBoxEntry {
+    s16 type;
+    s16 modelIndex;
+    f32 minX;
+    f32 maxX;
+    f32 minY;
+    f32 maxY;
+    f32 minZ;
+    f32 maxZ;
+};
+typedef struct LevelHeader LevelHeader;
+struct LevelHeader {
+    u8 pad00[0xC];
+    LevelBoxEntry *boxList;
+    u8 pad10[0x12];
+    s16 boxCount;
+};

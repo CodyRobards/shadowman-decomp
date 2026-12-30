@@ -149,7 +149,7 @@ f32 func_8023F2B0(f32, f32);
 
 extern void (*jtbl_203008[])(void *);
 
-/* Screen transition state at D_80059848. */
+/* Screen transition state at gScreenFadeState. */
 typedef struct {
     u8 mode, requestedMode;
     u8 red, green, blue;

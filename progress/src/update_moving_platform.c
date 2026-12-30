@@ -38,7 +38,7 @@ s32 playSound(s32, Vec *, s32);
 s32 play_sound_at(Vec *, s32, s32);
 s32 stop_sound(s32);
 f32 distance_between_points(void *, Vec *);
-s32 func_80254770(Obj *, f32);
+s32 send_flagged_nearby_actors_to_node(Obj *, f32);
 extern s32 D_8002DC40;
 extern s32 gLevelId;
 extern f32 gFrameDelta;
@@ -65,7 +65,7 @@ void update_moving_platform(Arg *a0)
   Vec v;
   Vec out;
   f32 prevT;
-  func_80254770(obj, 40000.0f);
+  send_flagged_nearby_actors_to_node(obj, 40000.0f);
   switch (s->state)
   {
     case 3:

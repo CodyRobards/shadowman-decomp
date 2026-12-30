@@ -1,4 +1,4 @@
-/* identical to func_80257068 (matched), with its names changed by decompdecomp */
+/* identical to find_model_index_at_position (matched), with its names changed by decompdecomp */
 typedef struct { char pad[0xC]; char *list; char pad2[0x12]; s16 count; } Hdr;
 s32 point_inside_box(f32, f32, f32, void*);
 extern Hdr *gCurrentLevel;

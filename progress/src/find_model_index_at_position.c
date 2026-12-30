@@ -2,7 +2,7 @@ typedef struct { char pad[0xC]; char *list; char pad2[0x12]; s16 count; } Hdr;
 s32 point_inside_box(f32, f32, f32, void*);
 extern Hdr *gCurrentLevel;
 
-s16 func_80257068(f32 arg0, f32 arg1, f32 arg2) {
+s16 find_model_index_at_position(f32 arg0, f32 arg1, f32 arg2) {
     char *p;
     s32 res;
     s32 i;

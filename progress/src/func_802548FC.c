@@ -12,7 +12,7 @@ s32 playSound(s32, Vec3f *, s32);
 f32 distance_between_points(void *, void *);
 f32 distance_sq_between_points(void *, void *);
 s32 flagged_actor_within_dist(Obj *, f32);
-s32 func_80254770(Obj *, f32);
+s32 send_flagged_nearby_actors_to_node(Obj *, f32);
 s32 get_level_flag_id(s32);
 void retire_actor(Actor *);
 s32 flag_is_set(s32);
@@ -75,7 +75,7 @@ void func_802548FC(Actor *arg0) {
                     flagged_actor_within_dist(obj, 40000.0f);
                     near = 0;
                 } else {
-                    func_80254770(obj, 40000.0f);
+                    send_flagged_nearby_actors_to_node(obj, 40000.0f);
                     near = 0;
                 }
             } else {

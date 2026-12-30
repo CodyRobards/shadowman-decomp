@@ -8,18 +8,26 @@ extern P gTransitionCenter;
 extern void playSound(s32, void *, s32);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 
-void start_actor_transition(A *arg0) {
-    P *p = arg0->p;
-    f32 dx = p->x - gCamera.x;
-    f32 dz = p->z - gCamera.z;
-    f32 d = dx * dx + dz * dz - *(f32 *)0x203084;
-    f32 c = *(f32 *)0x203088;
-    gTransitionRadiusSq = d;
-    if (d < c) {
-        gTransitionRadiusSq = c;
+/**
+ * Begins the camera transition for a transition actor: stores the actor
+ * body's horizontal squared distance from the camera (minus the ROM
+ * constant at 0x203084, clamped below to the constant at 0x203088) in
+ * gTransitionRadiusSq, copies the actor body position to
+ * gTransitionCenter, plays sound -1 at the camera, and starts camera
+ * motion 0x3A. Called by update_transition_actor when the player presses
+ * action near the actor.
+ */
+void start_actor_transition(A *entry) {
+    P *actorBody = entry->p;
+    f32 dx = actorBody->x - gCamera.x;
+    f32 dz = actorBody->z - gCamera.z;
+    f32 radiusSq = dx * dx + dz * dz - *(f32 *)0x203084;
+    f32 minRadiusSq = *(f32 *)0x203088;
+    gTransitionRadiusSq = radiusSq;
+    if (radiusSq < minRadiusSq) {
+        gTransitionRadiusSq = minRadiusSq;
     }
-    *(V *)&gTransitionCenter = *(V *)&p->x;
+    *(V *)&gTransitionCenter = *(V *)&actorBody->x;
     playSound(-1, &gCamera.x, 0);
     start_motion(&gCamera, &gCameraMotion, 0x3A, 10, 0x32, 2);
 }
-

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80257068(f32, f32, s32);                   /* extern */
+s32 find_model_index_at_position(f32, f32, s32);                   /* extern */
 M2C_UNK func_80257138(void *, s32);                 /* extern */
 M2C_UNK set_active_model(s32, s32, M2C_UNK);            /* extern */
 extern s32 *gCurrentLevel;
@@ -28,7 +28,7 @@ void func_802571C0(void *arg0) {
     temp_s1 = gCurrentLevel;
     __base_D_8005EA14 = &gObjectList;
     set_active_model((*__base_D_8005EA14), M2C_FIELD(temp_s0, s8 *, 0x71), 1);
-    temp_v0 = func_80257068(M2C_FIELD(temp_s0, f32 *, 0x24), M2C_FIELD(temp_s0, f32 *, 0x28), M2C_FIELD(temp_s0, s32 *, 0x2C));
+    temp_v0 = find_model_index_at_position(M2C_FIELD(temp_s0, f32 *, 0x24), M2C_FIELD(temp_s0, f32 *, 0x28), M2C_FIELD(temp_s0, s32 *, 0x2C));
     if (temp_v0 >= 0) {
         func_80257138(arg0, temp_v0);
     }
