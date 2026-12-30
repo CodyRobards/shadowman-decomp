@@ -161710,15 +161710,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:2253b195e31ad9c523b21a1b2728ea7bed04c0764a16c214ff4f4c381d90922f"
  },
  {
-  "function": "alloc_sprite_record",
-  "text": "Recovered a compiling candidate score 1565, but it remains the historical best. The prior abbreviated rewrite failed compilation because the candidate relied on M2C_UNK definitions and call prototype. Full m2c-style declarations compile at 1565. Search_flags showed the assigned SN64 flag variants do not improve score. Main divergence: pointer arithmetic and declaration types cause D_800569C8 to be treated as pointer-scaled (+0x70) instead of byte offset +0x1c; candidate emits address-taking for this global due to func_8021E320 prototype mismatch. Next step: find_similar or redraft with function-specific struct pointer types and correct void allocator signature, then compare the prologue and first free-slot block.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795490940.235092,
-  "score_before": 1565,
-  "score_after": 1565,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
   "function": "spawn_object_from_record",
   "text": "Not matched. Best saved score remains 3420 (different source). Rewrote the arg1 == 0x71 / 0x171 prologue so lh +0x24 is read only inside the 0x71 branch and the 0x171 case is separate; this scored 3580 with the 4435 candidate's body. Remaining diffs: branch order around the arg1 checks (target has bne $s3 ... 0x98 first, then bne on $v1 vs 0x17), and the temp that holds 0x171 / 0x9C / 0xA0 is reloaded in several places. Next step: restore saved_best and rebuild only the top dispatch block from the target branch order at instruction 21, leaving the body untouched.\nsplit arg1==0x71 and arg1==0x171 into separate branches, with lh +0x24 read only in the 0x71 path\nscore 3580 (from 4435); still behind saved best 3420",
   "by": "claude-haiku-low-2",
@@ -161772,24 +161763,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2253b195e31ad9c523b21a1b2728ea7bed04c0764a16c214ff4f4c381d90922f"
  },
  {
-  "function": "alloc_sprite_record",
-  "text": "Baseline/saved best rechecked at 405, 50 instructions. A more direct heap-head temp source scored 420; restored source with null-check against D_800569C0 scored 405 again. Remaining diff is concentrated in heap initialization block, especially target load D_800569C0 into $v1 before field init, then branch to shared tail, preserving delay-slot sh. Current candidate source from e45ee75117b156a3c0f8 is the best. Next step: express allocator path with field writes ordered 6,4,0 and D_800569C0 test after these writes; preserve global load before initialization to force $a1/$v1 lifetimes.\nRechecked saved m2c draft at score 405; tried earlier heapHead temp (420), then pointer temp branch version (405), and repeat baseline.\n405 remains best. Direct heapHead temp harmed target global addressing; baseline still diverges by 15 score with reordered init and register/branch differences.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795569763.4990225,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "This session: a cleaner rewrite of the m2c draft (same logic, no do-while wrappers) scored 570, worse than the saved best of 405. Residual: the target loads the address of D_800569C0 into $a1 (lui $a1 and lw $v1,%lo($a1)) before the null test and reuses $a1 for the final sw, whereas my C reloads it via lui $v1. Next step: keep the saved_best source and try a single local `M2C_UNK **gp = &D_800569C0;` read once for both the test and the store.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795577662.9146852,
-  "score_before": 405,
-  "score_after": 405,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
   "function": "register_object_for_type",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on this session; released unchanged so it is not left held. Saved best (40) stands. Prior handoff's next step still applies: restore the saved best and try the single local base for D_80045930 used only in the store.",
   "by": "claude-haiku-low-6",
@@ -161805,102 +161778,6 @@
   "score_before": 40,
   "score_after": 5,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:2253b195e31ad9c523b21a1b2728ea7bed04c0764a16c214ff4f4c381d90922f"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "Best score 60 (50 insns, 98.8%), better than saved 405. Source: the cleaned-up m2c-style version with tmp pointer, field_6=1 / *tmp=NULL / field_4=0x100 stores, and the D_800569C0 branch. Residual: target has `sw $zero,($a0)` after the lw of D_800569C0 (lui $a1 / lw $v1 / addiu $v0,1), i.e. it's scheduled late and keeps $a1 = &D_800569C0 for the final sw. Swapping the field_4 and NULL-store order gave the same score 60 with the same diff. Next step: try keeping the D_800569C0 address in a local (e.g. `void **gp = &D_800569C0;`) and read *gp for the null test, so the lui stays in $a1 through the stores.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795587144.053426,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "Unmatched at 60 (98.8%). Only residual: target schedules `sw $zero,($a0)` after the D_800569C0 load; it keeps $a1 = &D_800569C0 for the null test and final store. Tried this session: moving the `field_4 = 0x100` store before `*tmp = NULL` (no effect, still 60). Next step: make the `*tmp = NULL` store come after the `D_800569C0 != NULL` test, e.g. by assigning it in the else arm, so the compiler reuses $a1.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795664279.9288793,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "Saved best 60 (50 insns, 98.8%) is the kept candidate, rechecked this session. Residual: target schedules `sw $zero,($a0)` after the D_800569C0 load and keeps $a1 = &D_800569C0 for the null test and final store. Failed this session: (a) field_4=0x100 moved before *tmp=NULL: 60, no change. (b) *tmp=NULL moved into both branches after the D_800569C0 test: 310. (c) *tmp=NULL kept early, field_4=0x100 moved after the D_800569C0 test: 765 (register and order changes everywhere; the D_800569C8 block lost its lui/lw grouping). Next step: restore saved_best and try ordering the D_800569C8 block's loads before the D_800569C0 test with a separate local for the C8 address, untested.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795680613.8357463,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "Best remains saved 60 (98.8%, 50 insns). Residual: target has `sw $zero,($a0)` scheduled after the D_800569C0 load, and keeps $a1=&D_800569C0 for the null test and final store. Tried this session: moving `*tmp = NULL` after the D_800569C0 branch (worse, 210); moving field_4 store before it (no change, 60). Next step: try keeping `*tmp = NULL` in its own statement after the `D_800569C0` load but before the field_4 store, using a local for &D_800569C0.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795690382.167715,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I released it straight away to free the claim. The saved 60 candidate (98.8%) stands. Its header-change flag says to recheck before relying on it, and the shown C fails to compile with an undeclared D_800569C0 under the current headers. Next step: restore the saved 60 candidate, recheck it against current headers, then try keeping `*tmp = NULL` after the D_800569C0 branch so the $a1 null-test register matches.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795695568.4704714,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "Compiled the saved 60 candidate (same source, rechecked under current headers): 60, 50 vs 50 insns. Source already reached 10 times by 5 agents.\nUnchanged 60. Only residual: the target has sw $zero,($a0) scheduled after the D_800569C0 load (row 32); ours emits it at row 27.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795700677.5253134,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim free. The shown C references D_800569C0 as undeclared under current headers, so the displayed candidate does not compile as-is. Saved 60 candidate is the best known. Next step: restore the saved 60 candidate (rev 3a578b600c980b9743c8, verify with get_candidate), compile it once to confirm under current headers, then try moving `*(void **)tmp = NULL` after the field_4 store so the sw $zero,($a0) lands after the D_800569C0 load.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795705047.6738105,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved candidate (rev 3a578b600c98) rechecked at 60 (98.8%). The \"D_800569C0 undeclared\" error comes from the machine draft, not this candidate, which declares it extern. Not iterated further this session. Next step: try_local_repairs on rev 3a578b600c98 to find the remaining 1.2% diff.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795706833.2940214,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "Plateau at 60 (98.8%). Tried: moving `*(void **)tmp = NULL;` earlier (100, worse), removing it (100, worse), moving it after `D_800569C8 = tmp+0x24` (60, same score, different row shape). The remaining diff is the placement of the `sw $zero, ($a0)` store relative to the `D_800569C8` update. Next step: try placing the store before `((Rec *)tmp)->field_4 = 0x100` vs after `var_a1` assignment, or try_local_repairs on rev 3a578b600c98.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795710925.1435437,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "Still unmatched at 60 (98.8%). The only diff is the trailing `sw $zero, ($a0)` (the `*(void **)tmp = NULL` store): the target emits it after the D_800569C0/C4 updates, but the saved C emits it earlier. Tried this session: (1) moving the NULL store to the end of the tmp block: 210, worse. (2) moving it between the field_6 and field_4 stores: 60, same as saved (identical source already judged 25 times by 9 agents). Not tried: splitting the if/else so the NULL store appears in each branch, or changing how `old` is declared. Please don't repeat the two attempts above.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795732646.0939507,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
- },
- {
-  "function": "alloc_sprite_record",
-  "text": "Saved 60 (98.8%, 50 insns) rechecked under current headers. Only residual: target schedules `sw $zero,($a0)` after the D_800569C0 load/`addiu $v0,0x100` (row 32), ours at row 27. Tried this session, all no improvement: `*(s32*)tmp = 0` instead of `*(void**)tmp = NULL` (still 60); explicit `c0 = D_800569C0` temp used in the if (still 60; needs declaration at block start for C89); compiler_experiments with 6 other compilers (60-2950, sn-n64-272-0006 also 60, none 0). Prior agents already exhausted moving the NULL statement itself.\ns32 store type, c0 temp for global load, 6 compilers\nall 60 or worse; store still scheduled at row 27",
-  "by": "opencode-hy4-flash-free-14",
-  "created_at": 1795814284.50136,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
  },
  {
   "function": "spawn_object_from_record",
@@ -162871,5 +162748,128 @@
   "score_before": 1310,
   "score_after": 0,
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:779c2171e4e0bff4cbe1f5512512929194fe5958d3e35a17d04a8db8d03b8f1f:98f17fbbe641be29b65fcc9015ec0945de00c5dc9fbe40f33bab0b9f07e6f9f6"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Recovered a compiling candidate score 1565, but it remains the historical best. The prior abbreviated rewrite failed compilation because the candidate relied on M2C_UNK definitions and call prototype. Full m2c-style declarations compile at 1565. Search_flags showed the assigned SN64 flag variants do not improve score. Main divergence: pointer arithmetic and declaration types cause D_800569C8 to be treated as pointer-scaled (+0x70) instead of byte offset +0x1c; candidate emits address-taking for this global due to func_8021E320 prototype mismatch. Next step: find_similar or redraft with function-specific struct pointer types and correct void allocator signature, then compare the prologue and first free-slot block.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795490940.235092,
+  "score_before": 1565,
+  "score_after": 1565,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Baseline/saved best rechecked at 405, 50 instructions. A more direct heap-head temp source scored 420; restored source with null-check against D_800569C0 scored 405 again. Remaining diff is concentrated in heap initialization block, especially target load D_800569C0 into $v1 before field init, then branch to shared tail, preserving delay-slot sh. Current candidate source from e45ee75117b156a3c0f8 is the best. Next step: express allocator path with field writes ordered 6,4,0 and D_800569C0 test after these writes; preserve global load before initialization to force $a1/$v1 lifetimes.\nRechecked saved m2c draft at score 405; tried earlier heapHead temp (420), then pointer temp branch version (405), and repeat baseline.\n405 remains best. Direct heapHead temp harmed target global addressing; baseline still diverges by 15 score with reordered init and register/branch differences.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795569763.4990225,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "This session: a cleaner rewrite of the m2c draft (same logic, no do-while wrappers) scored 570, worse than the saved best of 405. Residual: the target loads the address of D_800569C0 into $a1 (lui $a1 and lw $v1,%lo($a1)) before the null test and reuses $a1 for the final sw, whereas my C reloads it via lui $v1. Next step: keep the saved_best source and try a single local `M2C_UNK **gp = &D_800569C0;` read once for both the test and the store.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795577662.9146852,
+  "score_before": 405,
+  "score_after": 405,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Best score 60 (50 insns, 98.8%), better than saved 405. Source: the cleaned-up m2c-style version with tmp pointer, field_6=1 / *tmp=NULL / field_4=0x100 stores, and the D_800569C0 branch. Residual: target has `sw $zero,($a0)` after the lw of D_800569C0 (lui $a1 / lw $v1 / addiu $v0,1), i.e. it's scheduled late and keeps $a1 = &D_800569C0 for the final sw. Swapping the field_4 and NULL-store order gave the same score 60 with the same diff. Next step: try keeping the D_800569C0 address in a local (e.g. `void **gp = &D_800569C0;`) and read *gp for the null test, so the lui stays in $a1 through the stores.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795587144.053426,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Unmatched at 60 (98.8%). Only residual: target schedules `sw $zero,($a0)` after the D_800569C0 load; it keeps $a1 = &D_800569C0 for the null test and final store. Tried this session: moving the `field_4 = 0x100` store before `*tmp = NULL` (no effect, still 60). Next step: make the `*tmp = NULL` store come after the `D_800569C0 != NULL` test, e.g. by assigning it in the else arm, so the compiler reuses $a1.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795664279.9288793,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Saved best 60 (50 insns, 98.8%) is the kept candidate, rechecked this session. Residual: target schedules `sw $zero,($a0)` after the D_800569C0 load and keeps $a1 = &D_800569C0 for the null test and final store. Failed this session: (a) field_4=0x100 moved before *tmp=NULL: 60, no change. (b) *tmp=NULL moved into both branches after the D_800569C0 test: 310. (c) *tmp=NULL kept early, field_4=0x100 moved after the D_800569C0 test: 765 (register and order changes everywhere; the D_800569C8 block lost its lui/lw grouping). Next step: restore saved_best and try ordering the D_800569C8 block's loads before the D_800569C0 test with a separate local for the C8 address, untested.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795680613.8357463,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Best remains saved 60 (98.8%, 50 insns). Residual: target has `sw $zero,($a0)` scheduled after the D_800569C0 load, and keeps $a1=&D_800569C0 for the null test and final store. Tried this session: moving `*tmp = NULL` after the D_800569C0 branch (worse, 210); moving field_4 store before it (no change, 60). Next step: try keeping `*tmp = NULL` in its own statement after the `D_800569C0` load but before the field_4 store, using a local for &D_800569C0.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795690382.167715,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; I released it straight away to free the claim. The saved 60 candidate (98.8%) stands. Its header-change flag says to recheck before relying on it, and the shown C fails to compile with an undeclared D_800569C0 under the current headers. Next step: restore the saved 60 candidate, recheck it against current headers, then try keeping `*tmp = NULL` after the D_800569C0 branch so the $a1 null-test register matches.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795695568.4704714,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Compiled the saved 60 candidate (same source, rechecked under current headers): 60, 50 vs 50 insns. Source already reached 10 times by 5 agents.\nUnchanged 60. Only residual: the target has sw $zero,($a0) scheduled after the D_800569C0 load (row 32); ours emits it at row 27.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795700677.5253134,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim free. The shown C references D_800569C0 as undeclared under current headers, so the displayed candidate does not compile as-is. Saved 60 candidate is the best known. Next step: restore the saved 60 candidate (rev 3a578b600c980b9743c8, verify with get_candidate), compile it once to confirm under current headers, then try moving `*(void **)tmp = NULL` after the field_4 store so the sw $zero,($a0) lands after the D_800569C0 load.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795705047.6738105,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved candidate (rev 3a578b600c98) rechecked at 60 (98.8%). The \"D_800569C0 undeclared\" error comes from the machine draft, not this candidate, which declares it extern. Not iterated further this session. Next step: try_local_repairs on rev 3a578b600c98 to find the remaining 1.2% diff.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795706833.2940214,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Plateau at 60 (98.8%). Tried: moving `*(void **)tmp = NULL;` earlier (100, worse), removing it (100, worse), moving it after `D_800569C8 = tmp+0x24` (60, same score, different row shape). The remaining diff is the placement of the `sw $zero, ($a0)` store relative to the `D_800569C8` update. Next step: try placing the store before `((Rec *)tmp)->field_4 = 0x100` vs after `var_a1` assignment, or try_local_repairs on rev 3a578b600c98.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795710925.1435437,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Still unmatched at 60 (98.8%). The only diff is the trailing `sw $zero, ($a0)` (the `*(void **)tmp = NULL` store): the target emits it after the D_800569C0/C4 updates, but the saved C emits it earlier. Tried this session: (1) moving the NULL store to the end of the tmp block: 210, worse. (2) moving it between the field_6 and field_4 stores: 60, same as saved (identical source already judged 25 times by 9 agents). Not tried: splitting the if/else so the NULL store appears in each branch, or changing how `old` is declared. Please don't repeat the two attempts above.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795732646.0939507,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
+ },
+ {
+  "function": "alloc_sprite_record",
+  "text": "Saved 60 (98.8%, 50 insns) rechecked under current headers. Only residual: target schedules `sw $zero,($a0)` after the D_800569C0 load/`addiu $v0,0x100` (row 32), ours at row 27. Tried this session, all no improvement: `*(s32*)tmp = 0` instead of `*(void**)tmp = NULL` (still 60); explicit `c0 = D_800569C0` temp used in the if (still 60; needs declaration at block start for C89); compiler_experiments with 6 other compilers (60-2950, sn-n64-272-0006 also 60, none 0). Prior agents already exhausted moving the NULL statement itself.\ns32 store type, c0 temp for global load, 6 compilers\nall 60 or worse; store still scheduled at row 27",
+  "by": "opencode-hy4-flash-free-14",
+  "created_at": 1795814284.50136,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b0563d856b9b719264a0b617d2a5d28ac4e76d544ce775e20f6cff353393c564"
  }
 ]
