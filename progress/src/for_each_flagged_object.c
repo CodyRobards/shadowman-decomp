@@ -1,5 +1,5 @@
 extern s32 gActiveModelId;
-extern void **D_8002E0A0;
+extern void **gDefaultListHead;
 extern s32 *D_80030C54;
 extern void **gObjectListHeads;
 
@@ -47,7 +47,7 @@ void for_each_flagged_object(void (*arg0)(void *, void *)) {
         }
     }
 
-    n = (Node *)*D_8002E0A0;
+    n = (Node *)*gDefaultListHead;
     while (n != NULL) {
         next = n->next;
         if (n->flags & 2) {

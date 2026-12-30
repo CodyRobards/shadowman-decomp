@@ -19,7 +19,7 @@ extern s32 D_25DF9C;
 extern s32 menuAssetBase;
 extern s8 gCurrentViewChanged;
 extern s32 gActorSlots;
-extern s32 D_8002E0A0;
+extern s32 gDefaultListHead;
 extern u8 D_80030630[];
 extern s8 menuEntry0Alt;
 extern s32 gEmitterSounds[2];
@@ -67,7 +67,7 @@ void init_menu_screen(void)
     s32 i;
     u8 flags;
     D_80074C40 = 0;
-    func_80266BA4(D_8002E0A0, 0x10, &D_109620);
+    func_80266BA4(gDefaultListHead, 0x10, &D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
     func_8022B588(&gSaveMenuState);

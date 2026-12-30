@@ -1,6 +1,6 @@
 typedef struct { u8 bits; u8 *ptr; char pad[8]; u32 buf; } BitStream8010580C;
 
-u16 func_8010580C(u8 count, BitStream8010580C *s)
+u16 unpack_read_bits(u8 count, BitStream8010580C *s)
 {
     u16 result = 0;
     u16 mask = 1;

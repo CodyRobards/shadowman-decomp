@@ -9,8 +9,8 @@ typedef struct {
     u8 datacrc;
     u8 end;
 } RamFmt115120;
-extern u8 D_8004EE30;
-extern u32 D_8007E680[];
+extern u8 gPifCommandType;
+extern u32 gPifReadBuffer[];
 void init_si_queue_and_wait(void);
 void build_pfs_write_packet(s32, u16, u8 *);
 s32 __osSiRawStartDma(s32, void *);
@@ -36,14 +36,14 @@ s32 osPfsRawWrite(void *msgQueue, s32 channel, u16 address, u8 *buffer, s32 forc
         return 0;
     }
     init_si_queue_and_wait();
-    D_8004EE30 = 3;
+    gPifCommandType = 3;
     build_pfs_write_packet(channel, address, buffer);
-    __osSiRawStartDma(1, D_8007E680);
+    __osSiRawStartDma(1, gPifReadBuffer);
     receiveMessage(msgQueue, NULL, 1);
     do {
-        __osSiRawStartDma(0, D_8007E680);
+        __osSiRawStartDma(0, gPifReadBuffer);
         receiveMessage(msgQueue, NULL, 1);
-        responseBytes = (u8 *)D_8007E680;
+        responseBytes = (u8 *)gPifReadBuffer;
         if (channel != 0) {
             for (i = 0; i < channel; i++) {
                 responseBytes++;

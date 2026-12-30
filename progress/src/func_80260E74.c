@@ -6,7 +6,7 @@ s32 func_80261408();                                /* extern */
 extern s32 D_8002D490;
 extern s32 D_8002D494;
 extern s32 D_8002D498;
-extern s32 D_8002E0A0;
+extern s32 gDefaultListHead;
 extern s32 D_8002E0A4;
 extern s32 D_80030C50;
 extern s32 D_80030C54;
@@ -23,7 +23,7 @@ s32 func_80260E74(void) {
     D_8002D490 = 0;
     D_8002D494 = 0;
     D_8002D498 = 0;
-    D_8002E0A0 = 0;
+    gDefaultListHead = 0;
     D_8002E0A4 = 0;
     var_v0 = 0;
     func_802612A8();

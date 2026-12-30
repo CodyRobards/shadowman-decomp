@@ -2,7 +2,7 @@ typedef struct {
     u8 ramarray[15 * 4];
     u32 pifstatus;
 } PifRam;
-extern PifRam D_8007E680;
+extern PifRam gPifReadBuffer;
 u8 pfs_address_crc(u16);
 
 typedef struct {
@@ -20,8 +20,8 @@ void build_pfs_write_packet(s32 channel, u16 address, u8 *buffer) {
     RamWrite f;
     s32 i;
 
-    ptr = (u8 *)&D_8007E680;
-    D_8007E680.pifstatus = 1;
+    ptr = (u8 *)&gPifReadBuffer;
+    gPifReadBuffer.pifstatus = 1;
     f.dummy = 0xFF;
     f.txsize = 0x23;
     f.rxsize = 1;

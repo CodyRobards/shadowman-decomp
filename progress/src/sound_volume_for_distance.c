@@ -1,4 +1,4 @@
-f32 func_80108D1C(f32 *arg0, f32 arg1)
+f32 sound_volume_for_distance(f32 *arg0, f32 arg1)
 {
   f32 d;
   f32 v;

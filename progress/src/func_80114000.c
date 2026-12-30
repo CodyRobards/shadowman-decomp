@@ -4,14 +4,14 @@ extern void releasePadReadLock(void);
 extern s32 __osSiRawStartDma(s32, void *);
 extern void receiveMessage(s32, s32, s32);
 extern s32 D_8004EDF0;
-extern u8 D_8004EE30;
+extern u8 gPifCommandType;
 
 s32 func_80114000(s32 arg0) {
     s32 temp_v0;
     u8 *flag;
 
     init_si_queue_and_wait();
-    flag = &D_8004EE30;
+    flag = &gPifCommandType;
     if (*flag != 1) {
         func_8011412C();
         __osSiRawStartDma(1, &D_8004EDF0);

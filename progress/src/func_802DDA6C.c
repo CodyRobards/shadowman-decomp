@@ -1,15 +1,15 @@
 typedef struct { u8 b[8]; } Ent;
 extern u8 D_8004EDEC[];
 #define D_8004EDEC D_8004EDEC[0]
-extern u8 D_8004EE30;
-extern Ent D_8007E680[];
+extern u8 gPifCommandType;
+extern Ent gPifReadBuffer[];
 void func_802DDA6C(u8 arg0) {
     Ent e;
     Ent *p;
     s32 i;
 
-    D_8004EE30 = arg0;
-    p = D_8007E680;
+    gPifCommandType = arg0;
+    p = gPifReadBuffer;
     ((s32 *)p)[15] = 1;
     e.b[0] = 0xFF;
     e.b[1] = 1;

@@ -1,5 +1,5 @@
-extern char D_8007E680[];
-extern s8 D_8004EE30;
+extern char gPifReadBuffer[];
+extern s8 gPifCommandType;
 
 typedef struct {
     s8 a;
@@ -17,13 +17,13 @@ void func_802DCF28(s32 zero_count) {
     u8 fill;
     char *base;
 
-    base = D_8007E680;
+    base = gPifReadBuffer;
     *(s32 *)(base + 0x3C) = 1;
     pif = (Pack6 *)base;
     i = 0;
     cmd.a = 1;
     cmd.b = 3;
-    D_8004EE30 = 0;
+    gPifCommandType = 0;
     cmd.c = 0;
     fill = 0xFF;
     cmd.d = fill;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 setMem();
-s32 func_802322A4();
+s32 sort_float_pairs();
 s16 stream_read_s16();
 s32 stream_read_u32();
 f32 stream_read_f32();
@@ -40,6 +40,6 @@ void read_stream_record(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0x40) = stream_read_u32(arg1);
     M2C_FIELD(arg0, s32 *, 0x44) = stream_read_u32(arg1);
     M2C_FIELD(arg0, s32 *, 0x48) = stream_read_u32(arg1);
-    func_802322A4(arg0 + 4);
+    sort_float_pairs(arg0 + 4);
 }
 

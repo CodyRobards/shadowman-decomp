@@ -5,7 +5,7 @@ typedef struct
   u8 errno;
 } CS;
 extern u8 D_8004EDEC;
-extern u8 D_8007E680[];
+extern u8 gPifReadBuffer[];
 s32 func_802DDA6C(s32);
 void func_802DDB08();
 void init_si_queue_and_wait();
@@ -28,7 +28,7 @@ s32 func_802DD8F0(s32 queue, u8 *pattern)
   s32 crap = 3;
   u8 *pif;
   init_si_queue_and_wait();
-  pif = D_8007E680;
+  pif = gPifReadBuffer;
   do
   {
     func_802DDA6C(0);

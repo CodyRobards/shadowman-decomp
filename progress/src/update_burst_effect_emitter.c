@@ -27,60 +27,66 @@ extern M2C_UNK gEffectFrameTimes;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x38, 0x3c, 0x40, 0x50, 0x54, 0x60, 0x64], gap at: 0x44. */
-void update_burst_effect_emitter(void *arg0) {
-    f32 sp18[3];
-    f32 sp28[3];
-    f32 temp_fs0;
-    f32 temp_fs0f;
-    f32 temp_fs1;
-    f32 temp_fs1f;
-    f32 temp_fv0;
-    s32 temp_a0;
-    s32 temp_ret;
-    u32 var_s1;
+/**
+ * Per-frame update for a burst effect owner, dispatched through the effect-class table: runs the
+ * normal effect update, decays the owner's speed (+0x30) by the frame step (clamped at zero), then
+ * emits eight particles jittered around the owner's position (+0x54) — mostly upward scatter
+ * particles, sometimes a spawned effect of kind 0x2C. When the speed runs out it calls
+ * finish_expired_effect to stop the sound and release the effect.
+ */
+void update_burst_effect_emitter(void *owner) {
+    f32 direction[3];
+    f32 emit_position[3];
+    f32 spawned_effect_size;
+    f32 position_jitter;
+    f32 spawned_effect_base;
+    f32 scatter_direction_scale;
+    f32 speed_after_step;
+    s32 roll_divided_by_10;
+    s32 random_roll;
+    u32 particles_spawned;
 
     update_effect();
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
-    do { do { do { M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0; } while (0); } while (0); } while (0);
-    if (temp_fv0 <= 0.0f) {
-        do { do { do { M2C_FIELD(arg0, f32 *, 0x30) = 0.0f; } while (0); } while (0); } while (0);
+    speed_after_step = M2C_FIELD(owner, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
+    do { do { do { M2C_FIELD(owner, f32 *, 0x30) = speed_after_step; } while (0); } while (0); } while (0);
+    if (speed_after_step <= 0.0f) {
+        do { do { do { M2C_FIELD(owner, f32 *, 0x30) = 0.0f; } while (0); } while (0); } while (0);
     }
-    temp_fs0f = *(f32 *)0x21683C;
-    temp_fs1f = *(f32 *)0x216840;
-    temp_fs1 = *(f32 *)0x216844;
-    var_s1 = 0;
-    sp18[2] = 0.0f;
-    sp18[0] = 0.0f;
+    position_jitter = *(f32 *)0x21683C;
+    scatter_direction_scale = *(f32 *)0x216840;
+    spawned_effect_base = *(f32 *)0x216844;
+    particles_spawned = 0;
+    direction[2] = 0.0f;
+    direction[0] = 0.0f;
     loop_goto_1:
     {
         do {
-            sp28[0] = M2C_FIELD(arg0, f32 *, 0x54) + randomOffset(temp_fs0f);
-            sp28[1] = M2C_FIELD(arg0, f32 *, 0x58) + randomOffset(temp_fs0f);
-            sp28[2] = M2C_FIELD(arg0, f32 *, 0x5C) + randomOffset(temp_fs0f);
+            emit_position[0] = M2C_FIELD(owner, f32 *, 0x54) + randomOffset(position_jitter);
+            emit_position[1] = M2C_FIELD(owner, f32 *, 0x58) + randomOffset(position_jitter);
+            emit_position[2] = M2C_FIELD(owner, f32 *, 0x5C) + randomOffset(position_jitter);
         } while (0);
-        temp_ret = randomNext();
-        temp_a0 = temp_ret / 10;
-        if ((temp_ret % 10) >= 4) {
+        random_roll = randomNext();
+        roll_divided_by_10 = random_roll / 10;
+        if ((random_roll % 10) >= 4) {
             do {
-                sp18[1] = randomScaled(temp_fs1f) + temp_fs1f;
-                spawn_scatter_particle(sp28, sp18, 0.9f, 10.0f, 2);
+                direction[1] = randomScaled(scatter_direction_scale) + scatter_direction_scale;
+                spawn_scatter_particle(emit_position, direction, 0.9f, 10.0f, 2);
             } while (0);
-            var_s1 += 1;
+            particles_spawned += 1;
         } else {
-            var_s1 += 1;
+            particles_spawned += 1;
             do {
-                sp18[1] = randomScaled(*(f32 *)0x216848);
-                temp_fs0 = randomScaled(*(f32 *)0x21684C) + temp_fs1;
-                spawn_effect(0x2C, sp28, sp18, temp_fs0, randomScaled(*(f32 *)0x216850) + temp_fs1, 1);
+                direction[1] = randomScaled(*(f32 *)0x216848);
+                spawned_effect_size = randomScaled(*(f32 *)0x21684C) + spawned_effect_base;
+                spawn_effect(0x2C, emit_position, direction, spawned_effect_size, randomScaled(*(f32 *)0x216850) + spawned_effect_base, 1);
             } while (0);
         }
     }
-    if (var_s1 < 8U)
+    if (particles_spawned < 8U)
     {
         goto loop_goto_1;
     }
-    if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-        do { do { do { finish_expired_effect(arg0); } while (0); } while (0); } while (0);
+    if (M2C_FIELD(owner, f32 *, 0x30) <= 0.0f) {
+        do { do { do { finish_expired_effect(owner); } while (0); } while (0); } while (0);
     }
 }
-

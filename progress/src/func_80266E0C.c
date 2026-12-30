@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80266BA4();
-extern s32 *D_8002E0A0;
+extern s32 *gDefaultListHead;
 extern s32 gObjectListHeads;
 extern s32 gTeamListHeads;
 extern s32 gHighestModelEntryIndex;
@@ -35,7 +35,7 @@ void func_80266E0C(s32 arg0, s32 arg1) {
         } while (var_s1 < (gHighestModelEntryIndex + 1));
     }
     if (arg0 & 2) {
-        func_80266BA4(*D_8002E0A0, arg0, arg1);
+        func_80266BA4(*gDefaultListHead, arg0, arg1);
     }
 }
 

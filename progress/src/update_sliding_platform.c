@@ -2,7 +2,7 @@ s32 playSound();
 s32 play_sound_at(void *, s32, s32);
 s32 stop_sound(s32);
 extern s32 D_8002DC40;
-extern void *D_8002E0A0;
+extern void *gDefaultListHead;
 extern s32 D_80052770;
 typedef struct 
 {
@@ -52,7 +52,7 @@ f32 __repair_phase_temp_ft0;
   temp_s2 = *((s32 **) (inline_fn(arg0) + 0xC));
   if ((*((s32 **) (inline_fn(state) + 0x20))) == NULL)
   {
-    var_v1 = D_8002E0A0;
+    var_v1 = gDefaultListHead;
     if (var_v1 != NULL)
     {
       for (;;)

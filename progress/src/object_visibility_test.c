@@ -54,9 +54,13 @@ inline static Vec3s *inline_fn(Vec3s *arg0)
   return arg0;
 }
 
+/**
+ * Tests an object's bounding sphere against the camera frustum in view space. Returns 1 when outside
+ * or behind the frustum, 2 when crossing an edge, and 4 when fully inside.
+ */
 s32 object_visibility_test(Obj *obj)
 {
-  s32 temp;
+  s32 radiusInt;
   Camera * *D_8005EA2C_base;
   Vec3f world;
   Vec3f view;
@@ -66,9 +70,9 @@ s32 object_visibility_test(Obj *obj)
   f32 ry;
   f32 ax;
   f32 ay;
-  temp = info->radius;
+  radiusInt = info->radius;
   xform(&world, &obj->mtx, inline_fn(&info->pos), &world.x);
-  r = temp;
+  r = radiusInt;
   D_8005EA2C_base = gView;
   transformVector(world.x - D_8005EA2C_base[0]->pos.x, world.y - D_8005EA2C_base[0]->pos.y, world.z - D_8005EA2C_base[0]->pos.z, &view, D_8005EA2C_base[0]->rot);
   if ((view.z + r) <= 0.0f)

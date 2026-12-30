@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK update_elevator(void *);                      /* extern */
-extern void *D_8002E0A0;
+extern void *gDefaultListHead;
 
 void func_80259A2C(void) {
     void *var_s0;
 
-    var_s0 = D_8002E0A0;
+    var_s0 = gDefaultListHead;
     if (var_s0 != NULL) {
         do {
             if (M2C_FIELD(var_s0, s32 *, 0x18) == 2) {

@@ -18,7 +18,7 @@ extern SweepState gSweepState;
 extern s32 gInputHeld;
 extern CameraObject gCamera;
 extern u8 gCameraMotion[];
-s32 func_802C4308(void);
+s32 camera_motion_frame_before_limit(void);
 void trigger_camera_relative_motion(void);
 void spawn_camera_event_effects(void);
 void trace_line_mode1(CameraVec *, CameraVec *, f32);
@@ -34,7 +34,7 @@ static inline void rotate(CameraVec *out, CameraVec *in, f32 m[3][3]) {
 /**
  * Camera mode update that tries to align the camera with a target ahead.
  *
- * If the current camera motion is near its end (func_802C4308) and input
+ * If the current camera motion is near its end (camera_motion_frame_before_limit) and input
  * bit 4 is not held, it immediately starts camera motion 0x35 and
  * returns. Otherwise it runs the relative-motion trigger and event
  * effects, traces a segment from camera-local (-64, 0, 0) to (-64, 0, 80),
@@ -42,11 +42,11 @@ static inline void rotate(CameraVec *out, CameraVec *in, f32 m[3][3]) {
  * its longest-edge yaw is within 10 degrees of the camera angle (allowing
  * 360-degree wraparound), it snaps gCamera.angle to that yaw and returns.
  * In all other cases it falls back to starting camera motion 0x35.
- * Note: func_802C4308 was renamed camera_motion_near_end in the symbol
+ * Note: camera_motion_frame_before_limit was renamed camera_motion_near_end in the symbol
  * table but this candidate still refers to it by its old name.
  */
 void snap_camera_to_target_yaw(void) {
-    if (func_802C4308() != 0 && !(gInputHeld & 4)) {
+    if (camera_motion_frame_before_limit() != 0 && !(gInputHeld & 4)) {
         start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
         return;
     }

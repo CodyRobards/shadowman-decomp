@@ -1,7 +1,7 @@
 extern void **D_8002D490;
 extern void **D_8002D494;
 extern void **D_8002D498;
-extern void *D_8002E0A0;
+extern void *gDefaultListHead;
 extern void ***gObjectListHeads;
 extern s32 gTeamListHeads;
 extern volatile s32 gHighestModelEntryIndex;
@@ -135,7 +135,7 @@ do {
             } while (node != NULL);
         }
     }
-    node = D_8002E0A0;
+    node = gDefaultListHead;
     if (node != NULL) {
         tol6 = *(f32 *)0x202960;
 do {

@@ -1,4 +1,4 @@
-void func_802322A4(f32 *arg0)
+void sort_float_pairs(f32 *arg0)
 {
     f32 temp_fv0;
     f32 temp_fv0f;

@@ -14,7 +14,7 @@ void func_80115710(void);
 extern s32 D_800276F0;
 extern u8 D_8004EDEC;
 extern PifRam D_8004EDF0;
-extern u8 D_8004EE30;
+extern u8 gPifCommandType;
 extern OSMesgQueue D_8004EDD0;
 extern OSMesg D_8004EDE8;
 
@@ -45,7 +45,7 @@ s32 func_801141E0(OSMesgQueue *mq, u8 *bitpattern, void *data) {
     ret = __osSiRawStartDma(0, &D_8004EDF0);
     receiveMessage(mq, &dummy, 1);
     func_80114438(bitpattern, data);
-    D_8004EE30 = 0;
+    gPifCommandType = 0;
     func_80115710();
     osCreateMesgQueue(&D_8004EDD0, &D_8004EDE8, 1);
     return ret;

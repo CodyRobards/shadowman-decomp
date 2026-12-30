@@ -5,7 +5,7 @@ extern struct G gCameraMotion;
 extern struct { s32 a; s32 b; } D_80052770;
 extern s32 D_8006A504;
 
-s32 func_802C4308(void) {
+s32 camera_motion_frame_before_limit(void) {
     s16 *p = gCameraMotion.c[gCameraMotion.b[gCameraMotion.idx].v].p;
     if (p == NULL) {
         return 1;

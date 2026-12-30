@@ -24,7 +24,7 @@ extern u16 *gFrameBuffers[];
 extern u16 *menuAssetBase;
 extern s8 gCurrentViewChanged;
 extern s32 gFrameBufferIndex;
-extern s32 D_8002E0A0;
+extern s32 gDefaultListHead;
 extern u8 D_8004ADF8[];
 extern u8 D_8004AE08[];
 extern s8 D_8004DF42;
@@ -53,7 +53,7 @@ void open_menu_over_current_frame(void) {
     relocBases = D_201424;
     func_8023040C(0);
     D_8007DB68.w &= ~0x7F00;
-    func_80266BA4(D_8002E0A0, 0x10, D_109620);
+    func_80266BA4(gDefaultListHead, 0x10, D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
     func_8022B588(gSaveMenuState);

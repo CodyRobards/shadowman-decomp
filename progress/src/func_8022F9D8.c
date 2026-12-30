@@ -11,7 +11,7 @@ typedef struct {
 
 extern E8022F9D8 *gTextureTable;
 extern s32 D_80052764;
-extern s32 D_8005987C;
+extern s32 gTextureHeapFailedAllocSize;
 extern u16 gTextureHeapSlotCount;
 extern char D_20220C[];
 
@@ -44,7 +44,7 @@ void func_8022F9D8(A8022F9D8 *arg0) {
         } else {
             func_8022F7F8(e);
         }
-        if (D_8005987C == 0) {
+        if (gTextureHeapFailedAllocSize == 0) {
             break;
         }
         {
@@ -69,6 +69,6 @@ void func_8022F9D8(A8022F9D8 *arg0) {
         dead_count_2++;
         dead_count_3++;
         dead_count_4++;
-    } while (D_8005987C != 0);
+    } while (gTextureHeapFailedAllocSize != 0);
 }
 

@@ -15,7 +15,7 @@ typedef struct {
     u8  errno;
 } OSContStatus;
 
-extern u8 D_8007E680[];
+extern u8 gPifReadBuffer[];
 extern u8 D_8004EDEC[];
 #define D_8004EDEC (D_8004EDEC[0])
 
@@ -26,7 +26,7 @@ void func_802DDB08(u8 *pattern, OSContStatus *data)
     int i;
     u8 bits = 0;
 
-    ptr = D_8007E680;
+    ptr = gPifReadBuffer;
 
     for (i = 0; i < D_8004EDEC; i++, ptr += sizeof(requestformat), data++) {
         requestformat = *((__OSContRequesFormat *)ptr);

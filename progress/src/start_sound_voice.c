@@ -3,7 +3,7 @@ extern s32 sendMessage(void *, void *, s32);
 extern u8 D_8004DAD4;
 extern u8 gSoundState[];
 extern u8 gAudioMesgQueue[];
-int func_80108908(s16 arg0, s8 arg1, s8 arg2, s16 arg3, f32 arg4, u8 arg5)
+int start_sound_voice(s16 arg0, s8 arg1, s8 arg2, s16 arg3, f32 arg4, u8 arg5)
 {
   u8 *rec;
   if ((D_8004DAD4 << 0x18) <= 0)

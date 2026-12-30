@@ -1,4 +1,4 @@
-extern u8 D_8007E680[];
+extern u8 gPifReadBuffer[];
 
 void func_802DCFB4(s32 arg0, u8 *arg1) {
     struct { u8 b[6]; } sp;
@@ -6,7 +6,7 @@ void func_802DCFB4(s32 arg0, u8 *arg1) {
     s32 i;
     u8 flag;
 
-    src = D_8007E680;
+    src = gPifReadBuffer;
     for (i = 0; i < arg0; i++) {
         src++;
     }

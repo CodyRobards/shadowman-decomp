@@ -1,5 +1,5 @@
 s32 func_801056DC(); s32 func_80105730();
-void func_80105530(void *arg0, s32 arg1, void *arg2) {
+void unpack_build_table(void *arg0, s32 arg1, void *arg2) {
 u16 var_t0_2; s32 temp_a0,temp_a0_2,var_a3,var_a3_2,var_t0,var_t1,var_t1_2,var_t2,var_t4; u32 temp_a1_2,temp_v0_2; void *temp_v0_3,*var_t3;
 func_801056DC(arg0,arg1&0xFF); var_t0=0; var_a3=1; var_t1=4;
 do { if (*(u8*)((char*)arg2)==0) { { *(u32*)((char*)arg2+0x10)=(u32)(((*(u8*)((char*)(*(void**)((char*)arg2+4))+3))<<24)+((*(u8*)((char*)(*(void**)((char*)arg2+4))+2))<<16)+((*(u8*)((char*)(*(void**)((char*)arg2+4))+1))<<8)+(*(u8*)((char*)(*(void**)((char*)arg2+4))))); *(u8*)((char*)arg2)=0x10U; *(void**)((char*)arg2+4)=(void*)(*(void**)((char*)arg2+4)+2); } }

@@ -1,7 +1,7 @@
 void turn_body_yaw_scaled(f32);
 extern void *gBody;
 
-s32 func_8010C5E8(void *arg0, void *arg1, f32 arg2) {
+s32 turn_body_to_face_target(void *arg0, void *arg1, f32 arg2) {
     f32 sp14[3];
     f32 sp20[3];
     f32 temp_f0;

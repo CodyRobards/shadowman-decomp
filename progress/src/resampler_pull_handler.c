@@ -1,46 +1,46 @@
 /* adapted from similar verified C in func_8011FB68 in Jeremy McGrath Super (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in alResamplePull in RAINBOW SIX (matched), with its names changed by decompdecomp */
 /* identical to func_80075240 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800290D0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80072370 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80018FC0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80036240 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80035A40 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018CE20 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007F7C0 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B7AA8 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80074D90 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80108FD0 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in Glover (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060FC0 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80016FB0 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001CA50 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800735A0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80068170 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009DEB0 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009FF70 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80047530 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-/* identical to func_801122B0 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+/* identical to resampler_pull_handler in V-RALLY (matched), with its names changed by decompdecomp */
 typedef volatile unsigned long long vu64;    
 typedef volatile signed char        vs8;     
 typedef volatile short              vs16;    
@@ -1252,7 +1252,7 @@ void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
 Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 s32     alAuxBusParam(void *filter, s32 paramID, void *param);
 void    alResampleNew(ALResampler *r, ALHeap *hp);
-Acmd    *func_801122B0(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
+Acmd    *resampler_pull_handler(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     alResampleParam(void *f, s32 paramID, void *param);
 typedef struct ALSave_s {
     ALFilter            filter;
@@ -1761,33 +1761,33 @@ extern void     bzero(void *, int);
 extern int		sprintf(char *s, const char *fmt, ...);
 extern void		osSyncPrintf(const char *fmt, ...);
 s32 alResampleParam(void *filter, s32 paramID, void *param);
-Acmd *func_801122B0(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd *p)
+/** * Resampler pull handler: asks the source filter to fill the input * buffer, then appends the audio commands that resample it into the * output buffer (outCnt samples at sampleOffset). * * If upitch is set (upsampling), it pulls outCnt input samples and * emits one resample command (cmd 10). Otherwise it clamps the pitch * ratio, quantises it to 1/0x8000 steps, works out how many input * samples the output needs (keeping the fractional leftover in * delta across calls), pulls that many, and emits a set-loop/info * command (cmd 8) followed by a resample command (cmd 5) carrying * the fixed-point pitch increment and the resampler state address. * Returns the updated command-list pointer, or p unchanged if * outCnt is zero. */ Acmd *resampler_pull_handler(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd *p)
 {
-    ALResampler *f = (ALResampler *)filter;
-    Acmd        *ptr = p;
-    s16         inp;
-    s32         inCount;
-    ALFilter    *source = f->filter.source;
-    s32		incr;
-    f32         finCount;
-    inp = 320 ;
+    ALResampler *resampler = (ALResampler *)filter;
+    Acmd        *cmdPtr = p;
+    s16         inputFrameCount;
+    s32         inputSampleCount;
+    ALFilter    *sourceFilter = resampler->filter.source;
+    s32		pitchFixed;
+    f32         inputCountFloat;
+    inputFrameCount = 320 ;
     if (!outCnt)
-        return ptr;
-    if (f->upitch) {
-	ptr = (*source->handler)(source, &inp, outCnt, sampleOffset, p);
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+        return cmdPtr;
+    if (resampler->upitch) {
+	cmdPtr = (*sourceFilter->handler)(sourceFilter, &inputFrameCount, outCnt, sampleOffset, p);
+	{	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 10  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   inputFrameCount  ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
     } else {
-	if (f->ratio > 1.99996f ) f->ratio = 1.99996f ;
-	f->ratio = (s32)(f->ratio * 0x8000 );
-	f->ratio = f->ratio / 0x8000 ;
-	finCount = f->delta + (f->ratio * (f32) outCnt);
-	inCount = (s32) finCount;
-	f->delta = finCount - (f32)inCount;
-	ptr = (*source->handler)(source, &inp, inCount, sampleOffset, p);
-	incr = (s32)(f->ratio * 0x8000 );
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   f->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   incr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  get_dram_physical_address(f->state) );	} ;
-	f->first = 0;
+	if (resampler->ratio > 1.99996f ) resampler->ratio = 1.99996f ;
+	resampler->ratio = (s32)(resampler->ratio * 0x8000 );
+	resampler->ratio = resampler->ratio / 0x8000 ;
+	inputCountFloat = resampler->delta + (resampler->ratio * (f32) outCnt);
+	inputSampleCount = (s32) inputCountFloat;
+	resampler->delta = inputCountFloat - (f32)inputSampleCount;
+	cmdPtr = (*sourceFilter->handler)(sourceFilter, &inputFrameCount, inputSampleCount, sampleOffset, p);
+	pitchFixed = (s32)(resampler->ratio * 0x8000 );
+	{	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inputFrameCount  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+	{	Acmd *_a = (Acmd *) cmdPtr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   resampler->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   pitchFixed  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  get_dram_physical_address(resampler->state) );	} ;
+	resampler->first = 0;
     }
-    return ptr;
+    return cmdPtr;
 }

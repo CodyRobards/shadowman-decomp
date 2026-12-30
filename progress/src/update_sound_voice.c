@@ -14,7 +14,7 @@ Msg80108A18 *func_801088D4(void);
 void sendMessage(void *, void *, s32);
 extern s32 gAudioMesgQueue;
 
-void func_80108A18(s8 arg0, s16 arg1, s8 arg2, s8 arg3, s16 arg4, f32 arg5) {
+void update_sound_voice(s8 arg0, s16 arg1, s8 arg2, s8 arg3, s16 arg4, f32 arg5) {
     Msg80108A18 *msg;
 
     msg = func_801088D4();

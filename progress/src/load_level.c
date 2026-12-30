@@ -21,7 +21,7 @@ s32 func_8029225C();
 s32 func_802D0850();
 s32 set_active_model();
 s32 func_802D1F54();
-s32 func_802D2C6C();
+s32 load_level_events();
 void func_802566A8();
 void func_80248D18();
 void func_80259A2C();
@@ -103,7 +103,7 @@ void load_level(s32 levelId) {
         func_80242B40(gLevels[levelId].unkC, gLevels[levelId].unk26);
     }
     if (gLevels[levelId].unk20 != -1) {
-        func_802D2C6C(gLevels[levelId].unkC, gLevels[levelId].unk20);
+        load_level_events(gLevels[levelId].unkC, gLevels[levelId].unk20);
     }
     switch (gLevelId) {
     case 8:

@@ -44,7 +44,7 @@ void activate_shape_entities(Object *);
 extern u16 D_80030C52;
 extern u8 gMaxVertexRangeLocked;
 extern s32 gLoadedObject;
-extern s32 D_8002E0A0;
+extern s32 gDefaultListHead;
 extern s32 gSoundGroupIndex;
 extern char D_25B6C0[];
 extern struct { char pad[0x58]; void *object; s32 flag; } D_80045930;
@@ -167,7 +167,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
     build_matrix(&obj->rot, &obj->matrix, &obj->pos);
     transform(&obj->centre, &obj->shape->centre, (f32 *)&obj->matrix);
     if (def->flags & 0x40) {
-        obj->task = create_task(D_8002E0A0, obj, type, D_25B6C0, 2);
+        obj->task = create_task(gDefaultListHead, obj, type, D_25B6C0, 2);
     } else {
         obj->task = create_task(func_80261408()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
     }

@@ -8,7 +8,7 @@ typedef struct { f32 x, y, z; } Vec3;
 extern S_D_80044EB0 gContacts;
 extern Mdl *gActiveModel;
 extern s16 D_80075546;
-void func_802CBBA8(void);
+void update_camera_velocity_motion(void);
 
 static inline void applyMat(Vec3 *out, Vt *in, f32 (*m)[3]) {
     f32 x = in->x, y = in->y, z = in->z;
@@ -28,7 +28,7 @@ void func_802CBD70(void) {
     Vt *v;
 
     if (s->unk16 != 0 && D_80075546 >= 0x29) {
-        func_802CBBA8();
+        update_camera_velocity_motion();
     }
     i = 0;
     for (; i < 5; i++) {
@@ -44,14 +44,14 @@ void func_802CBD70(void) {
         if (obj == NULL) {
             continue;
         }
-        if (obj->unk88 == 0) { { Vt *vp = mdl->verts + pt->idx; h = vp->y; } gActiveModel = mdl; if (h < -0.8f) { func_802CBBA8(); break; } } else {
+        if (obj->unk88 == 0) { { Vt *vp = mdl->verts + pt->idx; h = vp->y; } gActiveModel = mdl; if (h < -0.8f) { update_camera_velocity_motion(); break; } } else {
             v = &mdl->verts[pt->idx];
             gActiveModel = mdl;
             if (v == NULL) {
                 continue;
             }
             applyMat(&vec, v, s->ent[i].obj->m);
-            if (vec.y < -0.8f) { func_802CBBA8(); break; }
+            if (vec.y < -0.8f) { update_camera_velocity_motion(); break; }
         }
     }
 }

@@ -18,14 +18,14 @@ M2C_UNK releasePadReadLock();                            /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK receiveMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK D_8004EDF0;
-extern u8 D_8004EE30;
+extern u8 gPifCommandType;
 
 s32 func_80113F50(s32 arg0) {
     u8 *__base_D_8004EE30;
     s32 temp_s0;
 
     init_si_queue_and_wait();
-    __base_D_8004EE30 = &D_8004EE30;
+    __base_D_8004EE30 = &gPifCommandType;
     if ((*__base_D_8004EE30) != 0) {
         func_80114380(0);
         __osSiRawStartDma(1, &D_8004EDF0);

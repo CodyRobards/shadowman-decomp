@@ -1,4 +1,4 @@
-extern u8 D_8007E680[];
+extern u8 gPifReadBuffer[];
 s32 __osSiRawStartDma(s32, void *);
 s32 func_802DCF28(s32);
 s32 func_802DCFB4(s32, void *);
@@ -10,9 +10,9 @@ s32 check_pfs_status(s32 arg0, s32 arg1) {
     s32 temp_s0;
 
     func_802DCF28(arg1);
-    __osSiRawStartDma(1, D_8007E680);
+    __osSiRawStartDma(1, gPifReadBuffer);
     receiveMessage(arg0, sp18, 1);
-    temp_s0 = __osSiRawStartDma(0, D_8007E680);
+    temp_s0 = __osSiRawStartDma(0, gPifReadBuffer);
     receiveMessage(arg0, sp18, 1);
     func_802DCFB4(arg1, sp10);
     if ((sp10[2] & 1) && (sp10[2] & 2)) {

@@ -40,7 +40,7 @@ s16 find_nearest_clear_node(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
 u8 func_8010D1B0(Actor *, f32);
 u8 func_8010D988(Actor *);
-u8 func_8010C5E8(Actor *, Vec3 *, s32);
+u8 turn_body_to_face_target(Actor *, Vec3 *, s32);
 void run_script_body_yaw_command(Script *, Actor *, s32);
 void func_8010D1A0(Actor *);
 void func_8010D13C(Actor *, u8 *, s32);
@@ -324,7 +324,7 @@ s32 __repair_phase_t;
             break;
         case 25:
             play_script_actor_animation(a, a->f68->b);
-            if (func_8010C5E8(a, &gCamera.pos, gWeaponInfo[gActor->f40].f10)) s->flag = 1;
+            if (turn_body_to_face_target(a, &gCamera.pos, gWeaponInfo[gActor->f40].f10)) s->flag = 1;
             break;
         case 26: {
             s32 arg = s->cur->arg;

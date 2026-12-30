@@ -5,7 +5,7 @@ s32 func_80113FD8();
 s32 func_80114000();
 s32 func_80114094();
 s32 func_801141E0();
-s32 func_801144F0();
+s32 set_controller_motor_off();
 s32 pfs_init_pak();
 s32 receiveMessage();
 s32 sendMessage();
@@ -33,10 +33,10 @@ void func_80222258(void) {
     temp_s1 = (s32 *)((char *)temp_s0 - 0x2C);
     pfs_init_pak(temp_s1, (char *)temp_s1 + 0xAC, 0);
     temp_s0 = (s32 *)((char *)temp_s1 + 0xAC);
-    func_801144F0(temp_s0);
-    func_801144F0(temp_s0);
-    func_801144F0(temp_s0);
-    func_801144F0(temp_s0);
+    set_controller_motor_off(temp_s0);
+    set_controller_motor_off(temp_s0);
+    set_controller_motor_off(temp_s0);
+    set_controller_motor_off(temp_s0);
     temp_s2 = (s32 *)((char *)temp_s1 + 0x114);
 for (;;)
 {

@@ -17,7 +17,7 @@ s32 func_8023904C();
 extern s32 D_8002D490;
 extern s32 D_8002D494;
 extern s32 D_8002D498;
-extern s32 D_8002E0A0;
+extern s32 gDefaultListHead;
 extern s32 gObjectListHeads;
 extern s32 gTeamListHeads;
 extern s32 gHighestModelEntryIndex;
@@ -71,8 +71,8 @@ void func_802612A8(void) {
     if (D_8002D498 == 0) {
         D_8002D498 = func_8023904C();
     }
-    if (D_8002E0A0 == 0) {
-        D_8002E0A0 = func_8023904C();
+    if (gDefaultListHead == 0) {
+        gDefaultListHead = func_8023904C();
     }
 }
 

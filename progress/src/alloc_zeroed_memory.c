@@ -1,6 +1,6 @@
 void setMem(s32, s32, s32);
 s32 func_8022FBA0(s32);
-s32 func_8022FCBC(s32, s32);
+s32 allocate_texture_heap_block(s32, s32);
 s32 compact_texture_slots_once();
 extern u16 D_8002D260;
 s32 alloc_zeroed_memory(s32 arg0) {
@@ -14,7 +14,7 @@ s32 alloc_zeroed_memory(s32 arg0) {
   i = 1;
   seed = D_8002D260 | 0x8000;
   do {
-    r = func_8022FCBC(arg0, seed);
+    r = allocate_texture_heap_block(arg0, seed);
     if (r != 0) {
       setMem(r, 0, arg0);
       return r;

@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 extern s32 gTextureTable;
 extern s32 gTextureHeapSlots;
 extern s32 gTextureHeapData;
-extern s32 D_8005987C;
+extern s32 gTextureHeapFailedAllocSize;
 
 void clear_texture_heap_globals(void) {
     gTextureHeapSlots = 0;
     gTextureHeapData = 0;
     gTextureTable = 0;
-    D_8005987C = 0;
+    gTextureHeapFailedAllocSize = 0;
 }
 

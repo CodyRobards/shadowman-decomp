@@ -6,7 +6,7 @@ extern s32 gCameraModeIndex;
 extern s32 gCamera;
 typedef struct { f32 x,y,z; } Vec3;
 typedef struct { f32 f[16]; } Matrix;
-void func_80108DA8(Vec3 *arg0, Vec3 *arg1) {
+void transform_to_camera_space(Vec3 *arg0, Vec3 *arg1) {
     f32 x,y,z;
     Matrix *m;
     if (gView != 0) {

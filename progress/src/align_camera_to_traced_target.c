@@ -18,7 +18,7 @@ extern State587C gSweepState;
 extern s32 gInputHeld;
 extern Obj587C gCamera;
 extern u8 gCameraMotion[];
-s32 func_802C4308(void);
+s32 camera_motion_frame_before_limit(void);
 void trigger_camera_relative_motion(void);
 void spawn_camera_event_effects(void);
 void trace_line_mode1(Vec587C *, Vec587C *, f32);
@@ -40,7 +40,7 @@ static inline void rotate(Vec587C *out, Vec587C *in, f32 m[3][3]) {
  * motion 0x35.
  */
 void align_camera_to_traced_target(void) {
-    if (func_802C4308() != 0 && !(gInputHeld & 8)) {
+    if (camera_motion_frame_before_limit() != 0 && !(gInputHeld & 8)) {
         start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
         return;
     }

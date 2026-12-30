@@ -23,7 +23,7 @@ static __inline__ u16 readBits(u8 count, BitStream *s)
     return result;
 }
 
-u16 func_801058BC(HuffEntry *t, BitStream *s)
+u16 unpack_decode(HuffEntry *t, BitStream *s)
 {
     HuffEntry *e = t;
     u8 i = 0;

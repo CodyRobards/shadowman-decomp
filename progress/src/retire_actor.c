@@ -1,5 +1,5 @@
 typedef struct { char pad[0x16]; s16 a; s32 b; } S;
-s32 func_802393D4();
+s32 move_node_to_list_tail();
 extern s32 D_80074BA0;
 extern s32 D_80074BA8;
 
@@ -11,6 +11,6 @@ void retire_actor(S *arg0) {
     } else {
         v = D_80074BA8;
     }
-    func_802393D4(arg0, v);
+    move_node_to_list_tail(arg0, v);
 }
 

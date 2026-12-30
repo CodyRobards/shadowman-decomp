@@ -36,7 +36,7 @@ extern AnimState8128 gCameraMotion, gCamera;
 extern u8 gCameraPos[];
 
 void start_motion(void *, void *, s32, s32, s32, s32);
-s32 func_802C4308(void);
+s32 camera_motion_frame_before_limit(void);
 s32 camera_path_clear(void);
 f32 trace_horiz_clearance(void *);
 f32 trace_vert_clearance(void *);
@@ -107,7 +107,7 @@ void func_802C8128(void) {
         start_motion(&gCamera, &gCameraMotion, 0x48, 0x82, 40, 2);
         return;
     }
-    if (((gInputPressed & 1) || (func_802C4308() && (gInputHeld & 1))) && camera_path_clear()) {
+    if (((gInputPressed & 1) || (camera_motion_frame_before_limit() && (gInputHeld & 1))) && camera_path_clear()) {
         if (gCameraMotion.anim == 0x43) {
             start_motion(&gCamera, &gCameraMotion, 0x47, 10, 40, 2);
         } else if (gCameraMotion.anim == 0x42) {

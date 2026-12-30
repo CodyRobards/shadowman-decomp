@@ -11,11 +11,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80108908(s16, M2C_UNK, M2C_UNK, s16, f32, s32); /* extern */
-M2C_UNK func_80108A18(s32, s16, M2C_UNK, M2C_UNK, s32, f32); /* extern */
-f32 func_80108D1C(M2C_UNK *, s32);                  /* extern */
-M2C_UNK func_80108DA8(M2C_UNK *, M2C_UNK);          /* extern */
-extern M2C_UNK D_8001E5B0;
+s16 start_sound_voice(s16, M2C_UNK, M2C_UNK, s16, f32, s32); /* extern */
+M2C_UNK update_sound_voice(s32, s16, M2C_UNK, M2C_UNK, s32, f32); /* extern */
+f32 sound_volume_for_distance(M2C_UNK *, s32);                  /* extern */
+M2C_UNK transform_to_camera_space(M2C_UNK *, M2C_UNK);          /* extern */
+extern M2C_UNK gSoundTable;
 
 s16 func_80109450(s16 arg0, s16 arg1, M2C_UNK arg2) {
     M2C_UNK *__base_D_8001E5B0;
@@ -23,13 +23,13 @@ s16 func_80109450(s16 arg0, s16 arg1, M2C_UNK arg2) {
     char sp18[0x10];
     f32 temp_fv0;
 
-    func_80108DA8(sp18, arg2);
-    __base_D_8001E5B0 = &D_8001E5B0;
-    temp_fv0 = func_80108D1C(sp18, (__base_D_8001E5B0)[arg1 * 3]);
+    transform_to_camera_space(sp18, arg2);
+    __base_D_8001E5B0 = &gSoundTable;
+    temp_fv0 = sound_volume_for_distance(sp18, (__base_D_8001E5B0)[arg1 * 3]);
     if (arg0 != -1) {
-        func_80108A18((u8)ret, arg1, 0, 0x3F, (s32) (s16) (s32) temp_fv0, *(f32 *)0x100690);
+        update_sound_voice((u8)ret, arg1, 0, 0x3F, (s32) (s16) (s32) temp_fv0, *(f32 *)0x100690);
     } else {
-        ret = func_80108908(arg1, 0, 0x3F, (s16) (s32) temp_fv0, *(f32 *)0x100694, 1);
+        ret = start_sound_voice(arg1, 0, 0x3F, (s16) (s32) temp_fv0, *(f32 *)0x100694, 1);
     }
     return ret;
 }

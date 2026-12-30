@@ -1,14 +1,14 @@
 typedef struct {
-    u8 pad_00[0xC];
-    f32 vx, vy, vz;
-    f32 rx, ry, rz;
-    f32 px, py, pz;
-    u8 pad_30[0x4A];
-    s16 unk_7A;
-    u8 pad_7C[2];
-    u16 unk_7E;
-} Obj;
-typedef struct { u8 pad_00[8]; Obj *unk_08; } Arg;
+    u8 pad00[0x0C];
+    EffectVec velocity;
+    EffectVec rotation;
+    EffectVec position;
+    u8 pad30[0x4A];
+    s16 resetRequest;
+    u8 pad7C[2];
+    u16 flags;
+} LoopFallObject;
+typedef struct { u8 pad00[8]; LoopFallObject *object; } LoopFallTask;
 
 extern u32 gFallingObjectState;
 extern f32 gFallingSpinX;
@@ -16,13 +16,22 @@ extern f32 gFallingSpinY;
 extern f32 gFallingSpinZ;
 extern void *jtbl_203168[];
 void playSound(s32, void *, s32);
-void register_actor_spawn(Obj *, s32);
+void register_actor_spawn(LoopFallObject *, s32);
 
-void update_looping_falling_object(Arg *arg0) {
+/**
+ * Loops a spinning object falling to a fixed floor height. State 0 gives
+ * it its constant velocity, plays a sound at its position and registers
+ * the spawn. State 1 integrates position and rotation each frame (with
+ * gFallingSpinX/Y/Z) and gravity on vy until it reaches the floor height.
+ * State 2 zeroes the rotation, teleports it back to the start position
+ * and returns to state 1, so the fall repeats. A nonzero resetRequest
+ * on the object forces state 1.
+ */
+void update_looping_falling_object(LoopFallTask *task) {
     static void *cases[] = { &&case_a, &&case_b, &&case_c, &&end };
-    Obj *obj = arg0->unk_08;
+    LoopFallObject *object = task->object;
 
-    if (obj->unk_7A != 0) {
+    if (object->resetRequest != 0) {
         gFallingObjectState = 1;
     }
     if (gFallingObjectState >= 5) {
@@ -31,53 +40,53 @@ void update_looping_falling_object(Arg *arg0) {
     goto *jtbl_203168[gFallingObjectState];
 case_a:
     {
-        f32 x = *(f32 *)0x20317C;
-        f32 y = *(f32 *)0x203180;
-        f32 z = *(f32 *)0x203184;
+        f32 startVelX = *(f32 *)0x20317C;
+        f32 startVelY = *(f32 *)0x203180;
+        f32 startVelZ = *(f32 *)0x203184;
 
-        obj->vx = x;
-        obj->vy = y;
-        obj->vz = z;
-        if (obj->unk_7A == 0) {
-            playSound(-1, &obj->px, 0);
-            register_actor_spawn(obj, 1);
+        object->velocity.x = startVelX;
+        object->velocity.y = startVelY;
+        object->velocity.z = startVelZ;
+        if (object->resetRequest == 0) {
+            playSound(-1, &object->position, 0);
+            register_actor_spawn(object, 1);
         }
-        obj->unk_7A = 0;
+        object->resetRequest = 0;
         gFallingObjectState++;
-        obj->unk_7E &= 0xFFFE;
+        object->flags &= 0xFFFE;
     }
     goto end;
 case_b:
     {
-        f32 ax, ay, az;
-        f32 bx, by, bz;
+        f32 unusedVelX, unusedVelY, unusedVelZ;
+        f32 unusedStartX, unusedStartY, unusedStartZ;
 
-        obj->px += obj->vx * gFrameDelta;
-        obj->py += obj->vy * gFrameDelta;
-        obj->pz += obj->vz * gFrameDelta;
-        obj->rx += gFallingSpinX * gFrameDelta;
-        obj->ry += gFallingSpinY * gFrameDelta;
-        obj->rz += gFallingSpinZ * gFrameDelta;
-        obj->vy -= gFrameDelta;
-        if (obj->py <= *(f32 *)0x203188) {
-            obj->py = *(f32 *)0x203188;
+        object->position.x += object->velocity.x * gFrameDelta;
+        object->position.y += object->velocity.y * gFrameDelta;
+        object->position.z += object->velocity.z * gFrameDelta;
+        object->rotation.x += gFallingSpinX * gFrameDelta;
+        object->rotation.y += gFallingSpinY * gFrameDelta;
+        object->rotation.z += gFallingSpinZ * gFrameDelta;
+        object->velocity.y -= gFrameDelta;
+        if (object->position.y <= *(f32 *)0x203188) {
+            object->position.y = *(f32 *)0x203188;
             gFallingObjectState++;
         }
     }
     goto end;
 case_c:
     {
-        f32 x = *(f32 *)0x20318C;
-        f32 y = *(f32 *)0x203190;
-        f32 z = *(f32 *)0x203194;
+        f32 startPosX = *(f32 *)0x20318C;
+        f32 startPosY = *(f32 *)0x203190;
+        f32 startPosZ = *(f32 *)0x203194;
 
-        obj->rx = 0.0f;
-        obj->ry = 0.0f;
-        obj->rz = 0.0f;
+        object->rotation.x = 0.0f;
+        object->rotation.y = 0.0f;
+        object->rotation.z = 0.0f;
         gFallingObjectState = 1;
-        obj->px = x;
-        obj->py = y;
-        obj->pz = z;
+        object->position.x = startPosX;
+        object->position.y = startPosY;
+        object->position.z = startPosZ;
     }
 end:
     ;
