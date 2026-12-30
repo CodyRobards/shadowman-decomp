@@ -162974,15 +162974,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:dfc53b8d9c411aa43d1add5441da6ef2534f9103c302bdf571639d6d856a8ab5:313b5d3c38ce2edd409e125361372716b98a868b4fdebe6b4112a49bc8f68844"
  },
  {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Typed pointer rewrite compiled and improved 6910\u21925395. Recursive func_80232414 calls correctly need the second s32 parameter; avoid declaring it one-argument. Data records likely have 0x22 stride and pointers at globals +4/+8. Next step: use last diff/get_assembly to inspect remaining call argument producer and correct callee signatures.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795538761.10924,
-  "score_before": 5395,
-  "score_after": 5395,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
- },
- {
   "function": "test_bounds_against_frustum",
   "text": "Best saved candidate remains a1850e46748c58090113, verified score 845. Explicit polarity rewrite scored 845 with unchanged diff; using loop-carried mask worsened to 1260. Reordering six global conversions to approximate target actually scored 875, worse. Current exploratory candidate aa72270cdd424cc1c687 is 875; restore saved_best before continuing. Target's early mismatch has `addiu t1,zero,1`, `mtc1 zero,f7` before six conversions; conversion order is original arg fields 0,2,4,6,8,A with target global store mapping. Main branch offsets target 50400027/45010018/45000002, candidate 50400029/45010019/45000003. No source modifications.",
   "by": "codex-gpt-6-luna-low-1",
@@ -162990,110 +162981,6 @@
   "score_before": 845,
   "score_after": 845,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:d5d7cbe66b1927972ef01f83fbbd2adcda2be2b5c15a2d9316be3e25543439ad"
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Best score 4620 (variant 5 of local repairs, revision e7cfaa129d4626d89a3e): replaced the p-arithmetic with explicit void* steps. Remaining diff starts at the prologue: target has `move $a2,$a0` and saves $ra/$s2 at 0x1c/0x18 that the candidate lacks. The candidate is likely missing a live local or a different argument shape. Next step: fix the prologue (frame size and what is live across the recursive calls) before touching the body; try the callee_parameter_width and address_temporary families from the repair list.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795860213.4376602,
-  "score_before": 4645,
-  "score_after": 4620,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Rechecked saved candidate revision 1b811f2d5b8326e4b429: score 4520 (69.4%), 148 insns each. Residual: target starts with `move $a2,$a0` and tests `bgez $a2` (candidate tests $a0 directly, so the idx/a2 temporary is not live the same way); register allocation for the bit-test (nor/sra/andi/sllv) differs; prologue saves $ra/$s2/$s1/$s0 at 0x1c..0x10 and the candidate's order differs. Tried in earlier sessions: temporary_hoist(_block), call_one_shot_scope, run_weight_scope, address_temporary, dead_pointer_clear, local repairs best 4620 (historical). Next step: make the negative branch assign `s32 idx = ~a` into a local that is also used as the first argument of the bit-test, so GCC keeps it in a2 and the `move $a2,$a0` appears before the bgez.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795948553.2802212,
-  "score_before": 4520,
-  "score_after": 4520,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Saved baseline verified at 4520 (69.4%), 148 insns. First target operation is move a2,a0 then bgez a2. A proposed idx2 local insertion was malformed and failed to compile; restored saved_best. No valid source changes/improvements. Existing handoff suggests correctly bringing a2/index temporary live to guide the negative-index branch and bit-test allocation; old variants largely tried.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795951869.5332322,
-  "score_before": 4520,
-  "score_after": 4520
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Held candidate 6f3026d01d2d743ece2a, best score 4520. Target starts addu $a2,$a0 before saves; candidate starts with saves, and repeated local parameter alias/read-scope tests preserved identical instructions. Changed if(a<0) to if(a2<0) also produced no diff. Stronger remaining structural clue: target repeated lh $a0,2($s0), uses D_8005E9B0 as address after lh at offset 2; current source has split/incorrect scalar loads and mismatched call args. No exact match; four no-improvement trials exhausted.\nentry parameter alias/read scope; changed branch condition to a2<0; no score or instruction diff improvement\nCandidate retained best 4520; target mismatch remains concentrated in record fields, float access address computation, and recursive/callee arguments.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795969777.170239,
-  "score_before": 4520,
-  "score_after": 4520,
-  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Unmatched. Saved best (revision a2d6b8f64a428289267e) rechecks at 3825. I compiled a stub of the a<0 branch alone (revision 6bbd4c429a627ec4c6ae, score 10790, 45 of 148 instructions): it is not a usable base. The target's a<0 path starts with `move $a2,$a0`, then `bgez`, then `lw` of D_8002D2B0 into $v1, then `nor $a2,$zero,$a2` (idx = ~a). Next step: keep the saved best as base and rewrite only the a>=0 branch with the do/while wrappers removed, so the recursive calls and the mul.s/add.s block are in place before tuning registers.\npartial a<0 branch rewrite as a standalone stub\n10790 (stub, 45/148 insns); saved best 3825 unchanged",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796298666.7356954,
-  "score_before": 10790,
-  "score_after": 10790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile in this session. The saved best (revision a2d6b8f64a428289267e, historical score 3825, unverified) has a deeply nested do/while(0) structure with speculative temporaries (q, z, __base_D_8005E9B0). Prior history is 2389 automatic trials, and the a<0 stub alone scores 10790, so this is not a good base. Next step: rewrite from the assembly rather than repair this candidate. Start with the a>=0 branch: a tree walk that calls itself twice with p+4 / p+8 in an order chosen by a sign test on a dot product of the vector at D_8005E9BC + 16*id.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796299635.1612253,
-  "score_before": 3825,
-  "score_after": 3825
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-claimed at the end of a low-effort session and released without compiling. Not worked. Saved draft (rev a2d6b8f64a428289267e) does not compile: D_8005E9BC and D_8005E9B0 are undeclared in the extern list. Its nested do/while(0) structure is unlikely to be the right base. Next step: write a clean m2c draft and check the a<0 branch against the target first.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796300558.9141338,
-  "score_before": 3825,
-  "score_after": 3825
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Did not compile in this session; I only read the saved candidate (rev c952b1b6e69533daad18). Residual is a register/arg-copy difference at entry: target does `move $a2,$a0` and `bgez $a2`, draft uses $a1. Next step: test whether a's first use is in a third s32 temporary copied from $a0 before the first branch (e.g. `s32 ai = a;` at top of the function, then use ai for the sign test and idx).",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796353345.6819124,
-  "score_before": 3480,
-  "score_after": 3480
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Not matched. Saved best 3480 (rev c952b1b6e69533daad18) is unchanged and remains the best. I compiled a partial rewrite of only the `a < 0` branch (rev ddff60ddf28a3a52611c, score 10595). It is a stub: 45 of 148 target instructions. The diff shows the target starts with `move $a2,$a0` and `bgez $a2`, while the candidate uses `$a0` directly, so the argument copy into a temporary before the first branch is the first thing to fix. Next step: start from the saved best, not the stub. Add `s32 k = a;` as the first statement, use k in the `a < 0` test and in `~k`, then add the `a >= 0` recursive branch (`mul.s`/`add.s` chain on D_8005E9B0/B4/B8 and the four `func_80225E2C` calls) before tuning registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796354333.448433,
-  "score_before": 3480,
-  "score_after": 3480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Tried a clean rewrite of the saved candidate (rev 23dc5ef51ff562b5a38f, score 5255). Worse than saved best 3480 (rev c952b1b6e69533daad18), so the saved best stays. Remaining diff: target loads the first-branch arg into $a2 (move $a2,$a0; bgez $a2) and keeps the float pool address in $a0 via addiu %lo(D_8005E9B0); the rewrite uses the opposite register roles and computes the D_8005E9B0 lui inside the sum. Next step: keep the saved best, and test a rewrite where the float-dot-product is written as one expression per branch with the D_8005E9B0 load hoisted before the first func_802327B4 call.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796355268.8745604,
-  "score_before": 3480,
-  "score_after": 3480,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "Not matched. Clean rewrite (rev a39151d911715b90072e) compiles, score 4515, worse than saved best 3480 (rev c952b1b6e69533daad18). Target's entry does move $a2,$a0 then bgez $a2; the draft uses $a0 directly and loads D_8002D2B0 earlier. Next step: start from the saved best, not this rewrite, and test copying a into a third s32 temp before the a<0 branch so the target's move $a2,$a0 appears.\nClean rewrite with all externs declared once, no __base_ pointer, single s32 q/z locals.\nCompiles; score 4515 (69.4%), worse than saved best 3480. 63 differing rows, mainly entry register/order.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796422144.1113133,
-  "score_before": 4515,
-  "score_after": 4515,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
- },
- {
-  "function": "traverse_bsp_collect_faces",
-  "text": "saved_best is now a clean twin-based rewrite of matched func_80232664: score 45 (rev f92abcbcae3094abef14), 148/148 insns. Only difference: the incoming arg copy is in $a2 in target, $a1 in ours (9 register rows). Signature used: (s32 arg0_in, s32 arg1), arg1 unused, recursion passes result. Untested next step: make arg1 occupy $a1 at entry, e.g. reuse arg1 as the result variable (arg1 = func_802327B4(...)) or otherwise reference it so the arg0 copy is pushed to $a2.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796506207.8557458,
-  "score_before": 3480,
-  "score_after": 45,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
  },
  {
   "function": "update_sliding_door_x",
@@ -163223,5 +163110,118 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:229ef709332bb19d5aa9e907d13bddb0762e62d28d1ccc19d070328eca72af3a"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Typed pointer rewrite compiled and improved 6910\u21925395. Recursive func_80232414 calls correctly need the second s32 parameter; avoid declaring it one-argument. Data records likely have 0x22 stride and pointers at globals +4/+8. Next step: use last diff/get_assembly to inspect remaining call argument producer and correct callee signatures.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795538761.10924,
+  "score_before": 5395,
+  "score_after": 5395,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Best score 4620 (variant 5 of local repairs, revision e7cfaa129d4626d89a3e): replaced the p-arithmetic with explicit void* steps. Remaining diff starts at the prologue: target has `move $a2,$a0` and saves $ra/$s2 at 0x1c/0x18 that the candidate lacks. The candidate is likely missing a live local or a different argument shape. Next step: fix the prologue (frame size and what is live across the recursive calls) before touching the body; try the callee_parameter_width and address_temporary families from the repair list.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795860213.4376602,
+  "score_before": 4645,
+  "score_after": 4620,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Rechecked saved candidate revision 1b811f2d5b8326e4b429: score 4520 (69.4%), 148 insns each. Residual: target starts with `move $a2,$a0` and tests `bgez $a2` (candidate tests $a0 directly, so the idx/a2 temporary is not live the same way); register allocation for the bit-test (nor/sra/andi/sllv) differs; prologue saves $ra/$s2/$s1/$s0 at 0x1c..0x10 and the candidate's order differs. Tried in earlier sessions: temporary_hoist(_block), call_one_shot_scope, run_weight_scope, address_temporary, dead_pointer_clear, local repairs best 4620 (historical). Next step: make the negative branch assign `s32 idx = ~a` into a local that is also used as the first argument of the bit-test, so GCC keeps it in a2 and the `move $a2,$a0` appears before the bgez.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795948553.2802212,
+  "score_before": 4520,
+  "score_after": 4520,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Saved baseline verified at 4520 (69.4%), 148 insns. First target operation is move a2,a0 then bgez a2. A proposed idx2 local insertion was malformed and failed to compile; restored saved_best. No valid source changes/improvements. Existing handoff suggests correctly bringing a2/index temporary live to guide the negative-index branch and bit-test allocation; old variants largely tried.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795951869.5332322,
+  "score_before": 4520,
+  "score_after": 4520
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Held candidate 6f3026d01d2d743ece2a, best score 4520. Target starts addu $a2,$a0 before saves; candidate starts with saves, and repeated local parameter alias/read-scope tests preserved identical instructions. Changed if(a<0) to if(a2<0) also produced no diff. Stronger remaining structural clue: target repeated lh $a0,2($s0), uses D_8005E9B0 as address after lh at offset 2; current source has split/incorrect scalar loads and mismatched call args. No exact match; four no-improvement trials exhausted.\nentry parameter alias/read scope; changed branch condition to a2<0; no score or instruction diff improvement\nCandidate retained best 4520; target mismatch remains concentrated in record fields, float access address computation, and recursive/callee arguments.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795969777.170239,
+  "score_before": 4520,
+  "score_after": 4520,
+  "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Unmatched. Saved best (revision a2d6b8f64a428289267e) rechecks at 3825. I compiled a stub of the a<0 branch alone (revision 6bbd4c429a627ec4c6ae, score 10790, 45 of 148 instructions): it is not a usable base. The target's a<0 path starts with `move $a2,$a0`, then `bgez`, then `lw` of D_8002D2B0 into $v1, then `nor $a2,$zero,$a2` (idx = ~a). Next step: keep the saved best as base and rewrite only the a>=0 branch with the do/while wrappers removed, so the recursive calls and the mul.s/add.s block are in place before tuning registers.\npartial a<0 branch rewrite as a standalone stub\n10790 (stub, 45/148 insns); saved best 3825 unchanged",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796298666.7356954,
+  "score_before": 10790,
+  "score_after": 10790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. I did not compile in this session. The saved best (revision a2d6b8f64a428289267e, historical score 3825, unverified) has a deeply nested do/while(0) structure with speculative temporaries (q, z, __base_D_8005E9B0). Prior history is 2389 automatic trials, and the a<0 stub alone scores 10790, so this is not a good base. Next step: rewrite from the assembly rather than repair this candidate. Start with the a>=0 branch: a tree walk that calls itself twice with p+4 / p+8 in an order chosen by a sign test on a dot product of the vector at D_8005E9BC + 16*id.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796299635.1612253,
+  "score_before": 3825,
+  "score_after": 3825
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Auto-claimed at the end of a low-effort session and released without compiling. Not worked. Saved draft (rev a2d6b8f64a428289267e) does not compile: D_8005E9BC and D_8005E9B0 are undeclared in the extern list. Its nested do/while(0) structure is unlikely to be the right base. Next step: write a clean m2c draft and check the a<0 branch against the target first.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796300558.9141338,
+  "score_before": 3825,
+  "score_after": 3825
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Did not compile in this session; I only read the saved candidate (rev c952b1b6e69533daad18). Residual is a register/arg-copy difference at entry: target does `move $a2,$a0` and `bgez $a2`, draft uses $a1. Next step: test whether a's first use is in a third s32 temporary copied from $a0 before the first branch (e.g. `s32 ai = a;` at top of the function, then use ai for the sign test and idx).",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796353345.6819124,
+  "score_before": 3480,
+  "score_after": 3480
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Not matched. Saved best 3480 (rev c952b1b6e69533daad18) is unchanged and remains the best. I compiled a partial rewrite of only the `a < 0` branch (rev ddff60ddf28a3a52611c, score 10595). It is a stub: 45 of 148 target instructions. The diff shows the target starts with `move $a2,$a0` and `bgez $a2`, while the candidate uses `$a0` directly, so the argument copy into a temporary before the first branch is the first thing to fix. Next step: start from the saved best, not the stub. Add `s32 k = a;` as the first statement, use k in the `a < 0` test and in `~k`, then add the `a >= 0` recursive branch (`mul.s`/`add.s` chain on D_8005E9B0/B4/B8 and the four `func_80225E2C` calls) before tuning registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796354333.448433,
+  "score_before": 3480,
+  "score_after": 3480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Tried a clean rewrite of the saved candidate (rev 23dc5ef51ff562b5a38f, score 5255). Worse than saved best 3480 (rev c952b1b6e69533daad18), so the saved best stays. Remaining diff: target loads the first-branch arg into $a2 (move $a2,$a0; bgez $a2) and keeps the float pool address in $a0 via addiu %lo(D_8005E9B0); the rewrite uses the opposite register roles and computes the D_8005E9B0 lui inside the sum. Next step: keep the saved best, and test a rewrite where the float-dot-product is written as one expression per branch with the D_8005E9B0 load hoisted before the first func_802327B4 call.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796355268.8745604,
+  "score_before": 3480,
+  "score_after": 3480,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "Not matched. Clean rewrite (rev a39151d911715b90072e) compiles, score 4515, worse than saved best 3480 (rev c952b1b6e69533daad18). Target's entry does move $a2,$a0 then bgez $a2; the draft uses $a0 directly and loads D_8002D2B0 earlier. Next step: start from the saved best, not this rewrite, and test copying a into a third s32 temp before the a<0 branch so the target's move $a2,$a0 appears.\nClean rewrite with all externs declared once, no __base_ pointer, single s32 q/z locals.\nCompiles; score 4515 (69.4%), worse than saved best 3480. 63 differing rows, mainly entry register/order.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796422144.1113133,
+  "score_before": 4515,
+  "score_after": 4515,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
+ },
+ {
+  "function": "traverse_bsp_collect_faces",
+  "text": "saved_best is now a clean twin-based rewrite of matched func_80232664: score 45 (rev f92abcbcae3094abef14), 148/148 insns. Only difference: the incoming arg copy is in $a2 in target, $a1 in ours (9 register rows). Signature used: (s32 arg0_in, s32 arg1), arg1 unused, recursion passes result. Untested next step: make arg1 occupy $a1 at entry, e.g. reuse arg1 as the result variable (arg1 = func_802327B4(...)) or otherwise reference it so the arg0 copy is pushed to $a2.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796506207.8557458,
+  "score_before": 3480,
+  "score_after": 45,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:67cb5ce6453f88840c72778069e51c7dd1deebec48369a03eff63a8621c71511"
  }
 ]
