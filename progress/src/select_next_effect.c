@@ -1,25 +1,24 @@
 typedef struct 
 {
-  u8 b[43];
+  u8 text[43];
 } Str43;
 typedef struct 
 {
   u8 pad[0x10];
-  s32 m10;
+  s32 effectCodeIndex;
 } Row20;
 typedef struct 
 {
-  s32 list;
-  s32 code;
-  u8 b8;
-  u8 b9;
+  s32 *cond;
+  s32 flag;
+  u8 code[2];
   u8 pad[2];
 } Ent12;
-s16 resolve_name_id();
-s32 task_is_active();
-void set_flag(s32);
-s32 flag_is_set();
-s32 flag_list_met();
+s16 resolve_name_id(u8 *name, s8 *table);
+s32 task_is_active(s32 id);
+void set_flag(s32 flag);
+s32 flag_is_set(s32 flag);
+s32 flag_list_met(s32 *cond);
 extern Ent12 gEffectTriggers[];
 extern s8 gEffectNameTable[];
 extern Str43 gEffectNameTemplate;
@@ -31,36 +30,49 @@ extern s32 gEffectCodeIndex;
 extern s16 gAssetId;
 extern u8 gEffectNameBuf[];
 extern u8 gEffectState[];
+/**
+ * Picks the effect to spawn next and resolves its name to an asset id.
+ *
+ * Rebuilds gEffectNameBuf from gEffectNameTemplate, patches the two
+ * characters that follow its '0' with a variant code - the current level
+ * entry's default, the next entry of the cycling gEffectCodeList, or the
+ * first gEffectTriggers entry whose condition list holds - then stores the
+ * id resolve_name_id() finds in gEffectNameTable into gAssetId.
+ * On the first call after a level loads it also syncs the derived progress
+ * flags: the 0xC/0xD/0xE tier from itself, and 0x13/0x14/0x15 from how many
+ * of tasks 0x10/0x11/0x1C are still active.
+ * Returns 1 when an effect was chosen, 0 when none was.
+ */
 s32 select_next_effect(void)
 {
-  u8 *s2;
-  Ent12 *e;
-  s32 idx = (unsigned int) 0;
-  s32 sum;
-  s32 a;
+  u8 *name;
+  Ent12 *trigger;
+  s32 codeIndex = 0;
+  s32 activeTasks;
+  s32 i;
 s32 __repair_result_a;
 s32 __repair_phase_a;
   
   *((Str43 *) gEffectNameBuf) = gEffectNameTemplate;
-  s2 = gEffectNameBuf;
-  while ((*s2) != '0')
+  name = gEffectNameBuf;
+  while ((*name) != '0')
   {
-    s2++;
+    name++;
   }
 
   if ((u32)(gEffectState[0x8C] - 4) < 2U)
   {
-    idx = D_21A15C[D_800305B8].m10;
-    s2[2] = gEffectCodeList[idx][0];
-    s2[3] = gEffectCodeList[idx][1];
+    codeIndex = D_21A15C[D_800305B8].effectCodeIndex;
+    name[2] = gEffectCodeList[codeIndex][0];
+    name[3] = gEffectCodeList[codeIndex][1];
     gAssetId = resolve_name_id(gEffectNameBuf, gEffectNameTable);
     return 1;
   }
   else
     if (gEffectState[0x8D] == 0)
   {
-    s2[2] = gEffectCodeList[gEffectCodeIndex][0];
-    s2[3] = gEffectCodeList[gEffectCodeIndex][1];
+    name[2] = gEffectCodeList[gEffectCodeIndex][0];
+    name[3] = gEffectCodeList[gEffectCodeIndex][1];
     gEffectCodeIndex++;
     if (gEffectCodeList[gEffectCodeIndex] == 0)
     {
@@ -88,39 +100,39 @@ s32 __repair_phase_a;
     }
     __repair_phase_a = task_is_active(0x10);
     __repair_result_a = task_is_active(0x11);
-    sum = ((__repair_phase_a & 0xFF) + (__repair_result_a & 0xFF)) + (task_is_active(0x1C) & 0xFF);
-    if (sum > 0)
+    activeTasks = ((__repair_phase_a & 0xFF) + (__repair_result_a & 0xFF)) + (task_is_active(0x1C) & 0xFF);
+    if (activeTasks > 0)
     {
       set_flag(0x13);
     }
-    if (sum >= 2)
+    if (activeTasks >= 2)
     {
       set_flag(0x14);
     }
-    if (sum >= 3)
+    if (activeTasks >= 3)
     {
       set_flag(0x15);
     }
-    a = idx;
-    while (gEffectTriggers[a].list != 0)
+    i = codeIndex;
+    while (gEffectTriggers[i].cond != 0)
     {
-      e = &gEffectTriggers[a];
-      if (flag_list_met(e->list) != 0)
+      trigger = &gEffectTriggers[i];
+      if (flag_list_met(trigger->cond) != 0)
       {
-        if (e->code != 0)
+        if (trigger->flag != 0)
         {
-          set_flag(e->code);
+          set_flag(trigger->flag);
         }
         {
-          u8 first = e->b8;
-          u8 second = e->b9;
-          s2[2] = first;
-          s2[3] = second;
+          u8 first = trigger->code[0];
+          u8 second = trigger->code[1];
+          name[2] = first;
+          name[3] = second;
         }
         gAssetId = resolve_name_id(gEffectNameBuf, gEffectNameTable);
         return 1;
       }
-      a++;
+      i++;
     }
 
     gAssetId = resolve_name_id(gEffectNameBuf, gEffectNameTable);
@@ -129,5 +141,3 @@ s32 __repair_phase_a;
   gAssetId = resolve_name_id(gEffectNameBuf, gEffectNameTable);
   return 1;
 }
-
-
