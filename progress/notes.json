@@ -164711,77 +164711,6 @@
   "score_after": 25
  },
  {
-  "function": "snapshot_heap_block_lists",
-  "text": "Rechecked inherited saved_best score 3835; simplified indexed loops/pointers worsened to 4983. Target holds D_8004A510 hi base in s2 and low address in s1; D_8004AD78 hi base in s0, loading globals by %lo(base), and uses signed-half loop increment temps. Next step: use matched twin or struct layout to express globals and arrays so SN64 allocates s2/s1/s0 and emits 0x20 frame; current m2c pointerized version adds address setup and larger frame.\nSimplified pointer arithmetic/indexed loops from saved_best\nCurrent compile score 4983 vs saved_best recheck 3835; worse due extra base setup/frame, target includes 78 vs 65 instructions.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795504487.7908833,
-  "score_before": 3835,
-  "score_after": 3835,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
- },
- {
-  "function": "snapshot_heap_block_lists",
-  "text": "Profile probe: this saved C scores 3199 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 3835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795649806.6467767,
-  "score_before": 3835,
-  "score_after": 3199,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
- },
- {
-  "function": "snapshot_heap_block_lists",
-  "text": "Rechecked saved candidate: 3835 with gcc-2.7.2-kmc profile. Alternate sn-n64-281 flags improved to 3199 but remains 59 rows off (registers/operands/control flow and frame mismatch), so profile alone is insufficient. Local backedge, inferred layout and loop-address-hoist variants unchanged at 3835. Next step: work on sn-n64-281 candidate/profile, first correcting the target's two-loop index sequence (sll index, sra by 0xe) and explicit D_8004A510 address/base register layout; check relevant data/global declaration types.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795728090.5721574,
-  "score_before": 5580,
-  "score_after": 3835,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
- },
- {
-  "function": "snapshot_heap_block_lists",
-  "text": "Not matched. Best saved C: 3199 under sn-n64-281, 3835 under default. Target frame is 0x20; candidate 0x28. Declarations look wrong: D_8004AD78 is used as pointer array (int-to-pointer warnings). Next step: declare D_8004AD78 as a pointer array and index it directly so loads become lw %lo(D_8004AD78)(base), then fix frame size before register tuning.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795729380.5781963,
-  "score_before": 3835,
-  "score_after": 3835,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
- },
- {
-  "function": "snapshot_heap_block_lists",
-  "text": "Start from saved_best (2699, revision da823fce35627ab4970f), not the latest candidate. Layout: struct Tbl at D_8004A510 (u16 cnt0@0, cnt1@2, cnt2@4; s32*list0[16]@8; s32*list1[16]@0x48; void*buf@0x88); two linked-list fill loops; memcpy(buf,&D_8004A5A0,cnt2*0x14). Remaining diff: frame 0x28 vs target 0x20, extra s3 spill, reg order. Tried and worse: indexing list0[i-1] directly without the p local (4505). Next step: keep the p local but reorder so the list loops share one pointer and the counter is reused; target loop uses sll/sra 0xe index math (offset = i*4 computed from i<<16>>14), so write the index as ((u32)i<<16)>>14 style to match.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795805123.6790028,
-  "score_before": 3199,
-  "score_after": 2699,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
- },
- {
-  "function": "snapshot_heap_block_lists",
-  "text": "Not matched. Saved best 2699 (revision da823fce35627ab4970f). Target frame is 0x20 with saves s0,s1,s2,ra; candidate uses 0x28 and an extra s3. Tried: a local `Tbl *t = &D_8004A510` pointer (score 3619, worse). Next step: keep the saved best's global-struct form, but make the first loop's pointer live in s1 and the table base in s2 by writing `p` as the first assignment after the buf call. Declaring D_8004AD78 as a pointer array (as already done) is correct.\nlocal Tbl pointer alias t = &D_8004A510\nscore 2699 -> 3619 (worse); frame still 0x28",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795819217.7629807,
-  "score_before": 2699,
-  "score_after": 2699,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
- },
- {
-  "function": "snapshot_heap_block_lists",
-  "text": "Not matched. Re-compiled the current candidate (da823fce\u2026): 2699, no change; saved best 2555 (06347f3a7bec\u2026) is still the better starting point. Remaining diff: target frame is 0x20 (saves s0,s1,s2,ra); candidate uses 0x28 with an extra s3 spill. Target has sll/sra/addu sequences around the list-fill store that the candidate lacks. Next step: restore saved_best, then get rid of the s3 spill by making the second loop's bound reuse the first loop's table base, and check the (s16)-style sign extension of cnt fields.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795930397.6839018,
-  "score_before": 2555,
-  "score_after": 2555,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
- },
- {
-  "function": "snapshot_heap_block_lists",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Candidate C in the claim is malformed (do/while wrapper, undeclared D_8004AD7C/D_8004A5A0 in the machine draft). Notes say saved best 2555 (rev 06347f3a7bec): target frame 0x20 with s0,s1,s2,ra; candidate uses 0x28 and an extra s3 spill. Next step: restore saved_best and remove the do/while wrapper before comparing the frame.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795963683.7009718,
-  "score_before": 2555,
-  "score_after": 2555
- },
- {
   "function": "init_scatter_effect_emitter",
   "text": "Readable rewrite verified byte-identical. Complements update_scatter_effect_emitter (next function): this finds and stores the burst plane (+0xC) that the update checks per frame. PC check clean (0 errors/warnings). The *(f32*)0x216658/5C/660 absolute ROM-segment constants are kept as in the sister init_plane_probe_effect (its triple is 0x2165F4/F8/FC); they are per-effect-type tuning constants in the effects segment, not symbols yet.",
   "by": "opencode-muse-ember-1.1-6",
@@ -165039,5 +164968,76 @@
   "score_before": 1,
   "score_after": 1,
   "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:320fa3926ec72d081bee8f42a0ab0c09c0b6c4d8e800287bd28c5fa3510ee52c"
+ },
+ {
+  "function": "snapshot_heap_block_lists",
+  "text": "Rechecked inherited saved_best score 3835; simplified indexed loops/pointers worsened to 4983. Target holds D_8004A510 hi base in s2 and low address in s1; D_8004AD78 hi base in s0, loading globals by %lo(base), and uses signed-half loop increment temps. Next step: use matched twin or struct layout to express globals and arrays so SN64 allocates s2/s1/s0 and emits 0x20 frame; current m2c pointerized version adds address setup and larger frame.\nSimplified pointer arithmetic/indexed loops from saved_best\nCurrent compile score 4983 vs saved_best recheck 3835; worse due extra base setup/frame, target includes 78 vs 65 instructions.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795504487.7908833,
+  "score_before": 3835,
+  "score_after": 3835,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
+ },
+ {
+  "function": "snapshot_heap_block_lists",
+  "text": "Profile probe: this saved C scores 3199 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 (12 of its 12 nearest matched neighbours were built with it), 3835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795649806.6467767,
+  "score_before": 3835,
+  "score_after": 3199,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
+ },
+ {
+  "function": "snapshot_heap_block_lists",
+  "text": "Rechecked saved candidate: 3835 with gcc-2.7.2-kmc profile. Alternate sn-n64-281 flags improved to 3199 but remains 59 rows off (registers/operands/control flow and frame mismatch), so profile alone is insufficient. Local backedge, inferred layout and loop-address-hoist variants unchanged at 3835. Next step: work on sn-n64-281 candidate/profile, first correcting the target's two-loop index sequence (sll index, sra by 0xe) and explicit D_8004A510 address/base register layout; check relevant data/global declaration types.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795728090.5721574,
+  "score_before": 5580,
+  "score_after": 3835,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
+ },
+ {
+  "function": "snapshot_heap_block_lists",
+  "text": "Not matched. Best saved C: 3199 under sn-n64-281, 3835 under default. Target frame is 0x20; candidate 0x28. Declarations look wrong: D_8004AD78 is used as pointer array (int-to-pointer warnings). Next step: declare D_8004AD78 as a pointer array and index it directly so loads become lw %lo(D_8004AD78)(base), then fix frame size before register tuning.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795729380.5781963,
+  "score_before": 3835,
+  "score_after": 3835,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
+ },
+ {
+  "function": "snapshot_heap_block_lists",
+  "text": "Start from saved_best (2699, revision da823fce35627ab4970f), not the latest candidate. Layout: struct Tbl at D_8004A510 (u16 cnt0@0, cnt1@2, cnt2@4; s32*list0[16]@8; s32*list1[16]@0x48; void*buf@0x88); two linked-list fill loops; memcpy(buf,&D_8004A5A0,cnt2*0x14). Remaining diff: frame 0x28 vs target 0x20, extra s3 spill, reg order. Tried and worse: indexing list0[i-1] directly without the p local (4505). Next step: keep the p local but reorder so the list loops share one pointer and the counter is reused; target loop uses sll/sra 0xe index math (offset = i*4 computed from i<<16>>14), so write the index as ((u32)i<<16)>>14 style to match.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795805123.6790028,
+  "score_before": 3199,
+  "score_after": 2699,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
+ },
+ {
+  "function": "snapshot_heap_block_lists",
+  "text": "Not matched. Saved best 2699 (revision da823fce35627ab4970f). Target frame is 0x20 with saves s0,s1,s2,ra; candidate uses 0x28 and an extra s3. Tried: a local `Tbl *t = &D_8004A510` pointer (score 3619, worse). Next step: keep the saved best's global-struct form, but make the first loop's pointer live in s1 and the table base in s2 by writing `p` as the first assignment after the buf call. Declaring D_8004AD78 as a pointer array (as already done) is correct.\nlocal Tbl pointer alias t = &D_8004A510\nscore 2699 -> 3619 (worse); frame still 0x28",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795819217.7629807,
+  "score_before": 2699,
+  "score_after": 2699,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
+ },
+ {
+  "function": "snapshot_heap_block_lists",
+  "text": "Not matched. Re-compiled the current candidate (da823fce\u2026): 2699, no change; saved best 2555 (06347f3a7bec\u2026) is still the better starting point. Remaining diff: target frame is 0x20 (saves s0,s1,s2,ra); candidate uses 0x28 with an extra s3 spill. Target has sll/sra/addu sequences around the list-fill store that the candidate lacks. Next step: restore saved_best, then get rid of the s3 spill by making the second loop's bound reuse the first loop's table base, and check the (s16)-style sign extension of cnt fields.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795930397.6839018,
+  "score_before": 2555,
+  "score_after": 2555,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c66cb9023bab50e345eee55b61930a43759825d06d60f99c1efa6e5bcdb84749"
+ },
+ {
+  "function": "snapshot_heap_block_lists",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Candidate C in the claim is malformed (do/while wrapper, undeclared D_8004AD7C/D_8004A5A0 in the machine draft). Notes say saved best 2555 (rev 06347f3a7bec): target frame 0x20 with s0,s1,s2,ra; candidate uses 0x28 and an extra s3 spill. Next step: restore saved_best and remove the do/while wrapper before comparing the frame.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795963683.7009718,
+  "score_before": 2555,
+  "score_after": 2555
  }
 ]
