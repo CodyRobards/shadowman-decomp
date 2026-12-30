@@ -163640,14 +163640,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:f618d7dc257e949839ae10cb67c40713f05ef202a205847100935015c2312681"
  },
  {
-  "function": "carve_range_from_heap_block",
-  "text": "No match yet. My first clean rewrite was an incomplete stub that didn't compile (too few args to func_80103E10), so there is no measured score. The m2c draft is messy: it uses a __repair_field_4 hack and a duplicate return node. It looks like a linked-list block allocator over D_8004AD78, with func_80103E10 creating two nodes and func_8010400C linking them. Next step: confirm the func_80103E10 signature with get_function(section=\"brief\") or find_similar, then rewrite the loop from the assembly, not from the draft.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795504488.22408,
-  "score_before": 1891,
-  "score_after": 1891
- },
- {
   "function": "spawn_particle_type47",
   "text": "Best remains score 810/56 target insns vs 58 candidate. Original C uses func_8022EC3C as variadic/unspecified prototype, producing a double conversion before the second call; an explicit f32 signature avoided the extra cvt.d.s but not the overall diff. Main difference starts at magic division: target uses MULT_HI then quotient*360 via shifts/adds; draft's /360 induced wrong lifetimes/register ordering. Local scalar-storage, cfg lifetimes and signedness repairs gave no improvement; alternate current flags also unchanged. One substantive rewrite reached same score. Next step: encode quotient as (MULT_HI(x, 0xB60B60B7)+x)>>8 minus x>>31, and preserve remainder as x - quotient*360, then tune expression sharing around the first trig call.",
   "by": "codex-gpt-6-luna-low-1",
@@ -163720,15 +163712,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f618d7dc257e949839ae10cb67c40713f05ef202a205847100935015c2312681"
  },
  {
-  "function": "carve_range_from_heap_block",
-  "text": "Best current candidate revision c0fe0681fe9aa9440510 scores 1311 (85.7%), improved from starting 1395 historical then 3274\u21922274\u21921775\u21921311. Corrected callee facts: func_80103E10 is no-arg and returns Node*; func_8010400C(Node*,Node*) appends through offset 0 next links and stores prior tail at arg0+4. Using head at D_8004AD78+4 and returning first->base raised score to 1311. Remaining mismatch: saved version has oversized 0x30 frame correctly but many register differences; target sequence uses s1 for aligned size, s2/s3 allocator results, s1 = &D_8004AD78 (head field), and beql on head to combine store in delay slot. Current source loops/fixes behavior but gets stack spills, branch shape and uses source structure causing 4 extra instructions. Tested: args to func_80103E10 (wrong), Node struct with correct next/link semantics, explicit return first->base, explicit Pool head at +4. Avoid retrying these. Next step: change head handling to an explicit Node **head = &D_8004AD78.head and target-style `if (*head == NULL) *head = first; else func_8010400C(first,*head);`, then inspect allocation field types and compare saved source.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795690953.4601965,
-  "score_before": 3274,
-  "score_after": 1311,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
- },
- {
   "function": "spawn_particle_type47",
   "text": "Tried moving the second func_8022EC3C call (arg 0x2159A0) ahead of the field_72 store, with a separate temp_fv1: score 450, worse than saved best 180. Target loads 0x2159A0 into $f12 after the first call's result is stored to field_4C, so the first call's result is stored before the second call. Remaining diff in the 180 candidate is only tail ordering (see the 180 revision). Next step: in the 180 revision, keep the field_4C store before the second call and test a temp for the second call's result so field_50/field_54 get the same value without re-reading the call.",
   "by": "claude-haiku-low-6",
@@ -163736,15 +163719,6 @@
   "score_before": 180,
   "score_after": 180,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:f618d7dc257e949839ae10cb67c40713f05ef202a205847100935015c2312681"
- },
- {
-  "function": "carve_range_from_heap_block",
-  "text": "Stalled at best 1311 (85.7%, revision c0fe0681fe9aa9440510). Tried: testing arg1 for zero before rounding (`if (!arg1)` then `rounded = (arg1+3)&-4`) gave 1881, worse. Remaining diffs: stack layout (target saves $s1 at 0x14 and $ra at 0x28; ours saves $ra at 0x2c, so the frame is 0x8 larger or the locals differ), and the target's `beql $a1,$zero` tail form. Next step: from c0fe0681fe9aa9440510, try a dedicated `u32 pad` or reducing the Node-pointer locals so the frame shrinks by 0x8, untested.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795729114.045778,
-  "score_before": 2673,
-  "score_after": 1311,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
  },
  {
   "function": "spawn_particle_type47",
@@ -163756,15 +163730,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f618d7dc257e949839ae10cb67c40713f05ef202a205847100935015c2312681"
  },
  {
-  "function": "carve_range_from_heap_block",
-  "text": "Fresh source baseline score 1281. Target loads list head and calls allocator twice before null-list check; rounded in s1; registers first/second results s2/s3; linked list target stores raw global head at +0. Candidate structs/logic align semantically but register allocation differs, first mismatch stack save s1 target vs s3 candidate. Local repairs explicit_loop_backedge worsened to 2244, signedness/declaration_order neutral. Most useful next: rewrite no struct Pool alias, declare global head pointer directly at D_8004AD78, ensure control path variable liveness assigns rounded to s1, first result s2; target uses beql head==zero with store s2 into global in delay slot, then call link helper. Current source best preserved.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795813283.9030974,
-  "score_before": 2244,
-  "score_after": 1281,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
- },
- {
   "function": "spawn_particle_type47",
   "text": "Matched at revision 4afb11581c52719f74b6 (56 insns, score 0). The fix was to hoist the second func_8022EC3C float argument (`*(f32*)0x2159A0`) into a local `arg1v` BEFORE the field_72 flag store; this makes GCC schedule the first `add.s` after that load, as in the ROM. Moving the whole second call earlier was previously tried and scored 450; only the argument load must move.",
   "by": "opencode-hy4-flash-free-17",
@@ -163772,23 +163737,6 @@
   "score_before": 180,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f618d7dc257e949839ae10cb67c40713f05ef202a205847100935015c2312681"
- },
- {
-  "function": "carve_range_from_heap_block",
-  "text": "Best 1281 (c0fe0681fe9aa9440510), no match. Tried: early arg1 test (1851, worse). Mismatch is stack layout: target saves $s1 at 0x14 and $ra at 0x28, candidate uses $ra at 0x2c. Next step: keep the baseline and try a frame adjustment or local ordering to match the 0x14/0x18/0x1c/0x24/0x28 slots, not the rounding test.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795838346.62805,
-  "score_before": 1281,
-  "score_after": 1281,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
- },
- {
-  "function": "carve_range_from_heap_block",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The saved draft does not compile: func_80103E10 is called with the wrong arguments and D_8004AD84/D_8004AD88 are undeclared. Next step: confirm the func_80103E10 signature from get_function(section=\"brief\"), fix the undeclared globals, then compile once and compare the stack slots against saved best 1281 (c0fe0681fe9aa9440510).",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795940349.5885844,
-  "score_before": 0,
-  "score_after": 0
  },
  {
   "function": "emit_actor_motion_particle",
@@ -164533,5 +164481,57 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f4080541d1c0b30150327f6c68d5b370b6b7d984f9c2aaa4eefec81f1c5506a0:3b80edc23ee1124bcd943684ca8833595f60d1a1f4fb8d57d678e6daee067b5a"
+ },
+ {
+  "function": "carve_range_from_heap_block",
+  "text": "No match yet. My first clean rewrite was an incomplete stub that didn't compile (too few args to func_80103E10), so there is no measured score. The m2c draft is messy: it uses a __repair_field_4 hack and a duplicate return node. It looks like a linked-list block allocator over D_8004AD78, with func_80103E10 creating two nodes and func_8010400C linking them. Next step: confirm the func_80103E10 signature with get_function(section=\"brief\") or find_similar, then rewrite the loop from the assembly, not from the draft.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795504488.22408,
+  "score_before": 1891,
+  "score_after": 1891
+ },
+ {
+  "function": "carve_range_from_heap_block",
+  "text": "Best current candidate revision c0fe0681fe9aa9440510 scores 1311 (85.7%), improved from starting 1395 historical then 3274\u21922274\u21921775\u21921311. Corrected callee facts: func_80103E10 is no-arg and returns Node*; func_8010400C(Node*,Node*) appends through offset 0 next links and stores prior tail at arg0+4. Using head at D_8004AD78+4 and returning first->base raised score to 1311. Remaining mismatch: saved version has oversized 0x30 frame correctly but many register differences; target sequence uses s1 for aligned size, s2/s3 allocator results, s1 = &D_8004AD78 (head field), and beql on head to combine store in delay slot. Current source loops/fixes behavior but gets stack spills, branch shape and uses source structure causing 4 extra instructions. Tested: args to func_80103E10 (wrong), Node struct with correct next/link semantics, explicit return first->base, explicit Pool head at +4. Avoid retrying these. Next step: change head handling to an explicit Node **head = &D_8004AD78.head and target-style `if (*head == NULL) *head = first; else func_8010400C(first,*head);`, then inspect allocation field types and compare saved source.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795690953.4601965,
+  "score_before": 3274,
+  "score_after": 1311,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
+ },
+ {
+  "function": "carve_range_from_heap_block",
+  "text": "Stalled at best 1311 (85.7%, revision c0fe0681fe9aa9440510). Tried: testing arg1 for zero before rounding (`if (!arg1)` then `rounded = (arg1+3)&-4`) gave 1881, worse. Remaining diffs: stack layout (target saves $s1 at 0x14 and $ra at 0x28; ours saves $ra at 0x2c, so the frame is 0x8 larger or the locals differ), and the target's `beql $a1,$zero` tail form. Next step: from c0fe0681fe9aa9440510, try a dedicated `u32 pad` or reducing the Node-pointer locals so the frame shrinks by 0x8, untested.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795729114.045778,
+  "score_before": 2673,
+  "score_after": 1311,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
+ },
+ {
+  "function": "carve_range_from_heap_block",
+  "text": "Fresh source baseline score 1281. Target loads list head and calls allocator twice before null-list check; rounded in s1; registers first/second results s2/s3; linked list target stores raw global head at +0. Candidate structs/logic align semantically but register allocation differs, first mismatch stack save s1 target vs s3 candidate. Local repairs explicit_loop_backedge worsened to 2244, signedness/declaration_order neutral. Most useful next: rewrite no struct Pool alias, declare global head pointer directly at D_8004AD78, ensure control path variable liveness assigns rounded to s1, first result s2; target uses beql head==zero with store s2 into global in delay slot, then call link helper. Current source best preserved.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795813283.9030974,
+  "score_before": 2244,
+  "score_after": 1281,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
+ },
+ {
+  "function": "carve_range_from_heap_block",
+  "text": "Best 1281 (c0fe0681fe9aa9440510), no match. Tried: early arg1 test (1851, worse). Mismatch is stack layout: target saves $s1 at 0x14 and $ra at 0x28, candidate uses $ra at 0x2c. Next step: keep the baseline and try a frame adjustment or local ordering to match the 0x14/0x18/0x1c/0x24/0x28 slots, not the rounding test.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795838346.62805,
+  "score_before": 1281,
+  "score_after": 1281,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b2434d837187dffbe854b72963ed184fd928e54c393517a547c3df52dcaae5f5"
+ },
+ {
+  "function": "carve_range_from_heap_block",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (low effort budget). The saved draft does not compile: func_80103E10 is called with the wrong arguments and D_8004AD84/D_8004AD88 are undeclared. Next step: confirm the func_80103E10 signature from get_function(section=\"brief\"), fix the undeclared globals, then compile once and compare the stack slots against saved best 1281 (c0fe0681fe9aa9440510).",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795940349.5885844,
+  "score_before": 0,
+  "score_after": 0
  }
 ]
