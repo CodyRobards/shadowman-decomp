@@ -164650,59 +164650,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:e9f48545fa676d41357e9025366e87227ea0339568ab269f0b7cfbe92bf00b8b"
  },
  {
-  "function": "spawn_ambient_sound_object",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. The m2c draft fails to compile: 'invalid type argument of unary *' at func.sn.i:79. The draft's goto labels (block_6/block_7) and the `temp_s1 + 0x24` pointer arithmetic on void* are the likely causes. Next step: rewrite the switch on D_80074BB0 as two plain if-blocks using (u8 *)temp_s1 + 0x24 for var_a0, then compile to see the first real mismatch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795498031.3907876,
-  "score_before": 2080,
-  "score_after": 2080
- },
- {
-  "function": "spawn_ambient_sound_object",
-  "text": "Current best remains 2080/74%. Both byte offsets used as void pointers need (u8 *) casts; this lets the source compile but does not affect assembly. Table lookup rewrite did not change score. Inverting the mode-12 predicate worsened it. Removing var_a0 assignment before the predicate made the frame grow from 0x28 to 0x30. Target call setup places the 0x24 pointer in a0 delay slots and funnels branches to common code at 0x124. Remaining gap is dispatch CFG/call order. Next step: try sequential if/else checks for global mode 12 then 14, preserving shared helper/error paths and pointer setup.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795591655.9171133,
-  "score_before": 2080,
-  "score_after": 2080,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
- },
- {
-  "function": "spawn_ambient_sound_object",
-  "text": "Rechecked inherited best (2080) by compiling after adding local declarations needed for D_80074BB0 and D_8005EA0C. This confirms 80 instructions and 74% match. Tried switch layout repair variants: default case addition worsened to 2570; moving case 14 before case 12 worsened to 2430. Restored saved best. Inherited note: target uses direct mode branch layout and two mode-specific func_8026E2F4 checks; candidate's switch/control-flow and local labels remain mismatched.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795696981.424508,
-  "score_before": 2080,
-  "score_after": 2080,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
- },
- {
-  "function": "spawn_ambient_sound_object",
-  "text": "Compiled the cleaned-up candidate (revision 267102ab68e00f73995a): score 1675 (79%), down from inherited 2080. Declared the globals, replaced m2c goto labels with plain if/else in both switch cases, and wrote field accesses as u8-pointer offsets. Remaining diff: target has the case-14 test as beq to a shared tail with jal func_8026E2F4 and bnez, then a j back; my version emits the memcpy-like stores (swc1 0x28/0x2c) in a different order and the lbu 0x25 store later. Next step: move the `*(u8 *)(temp_s1+0x71) = arg0[0x25]` store after the float stores as in the target, and try the case-14 branch with the func_8026E2F4 call before the switch arms, comparing with the goto-based version.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795714169.0573707,
-  "score_before": 2430,
-  "score_after": 1675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
- },
- {
-  "function": "spawn_ambient_sound_object",
-  "text": "Best saved 530 (93.3%), revision fc561c1dd1b8f9c38ab6. Inlined var_a0 as (u8*)temp_s1+0x24 per call (1230->530, kept). Flipping case-14 test to == 0 first gave 2200 (rejected). A later attempt to add a stray break/block (a8ff9038c2cc417277b3) failed to compile; use base saved_best to recover. Remaining diff: one extra addiu $a0,$s1,0x24 where target has a delay-slot nop near the case-14 call (row 63).\nvar_a0 inlining (kept); case-14 == 0 flip (2200, rejected); stray break/default block (compile error).\nBest 530; one addiu in the case-14 delay slot remains where the target has a nop at row 63.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795738525.6951754,
-  "score_before": 1675,
-  "score_after": 530,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
- },
- {
-  "function": "spawn_ambient_sound_object",
-  "text": "Matched with: `func_80261408(void)` called with NO argument; three float copies (+0x24,+0x28,+0x2C) grouped before the zero stores; byte copy at +0x71 written before the two halfword clears at +0x7E/+0x7A. See shared knowledge proposal #30064771204.",
-  "by": "opencode-hy4-flash-free-17",
-  "created_at": 1795818337.5153902,
-  "score_before": 530,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
- },
- {
   "function": "get_model",
   "text": "PC check: 0 errors; 3 pointer-size warnings remain for match-required N64 casts (absolute ROM float at 0x2158C0; model pointers computed through s32 table words at +0x0/+slot). Changing them to uintptr_t/pointer types risks the byte-exact match, so they are left as in the matching original.",
   "by": "opencode-muse-ember-1.1-4",
@@ -164985,5 +164932,58 @@
   "score_before": 215,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8f429b3ec88fdcfdae91a83ea6a98edf22450d68c0fe60f72c1ac2c0b18ffe11:0368b10e193ceb28d3836ee6d3a4c4a7f8fc6dde8c3b9d00e142daf774837040"
+ },
+ {
+  "function": "spawn_ambient_sound_object",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled yet. The m2c draft fails to compile: 'invalid type argument of unary *' at func.sn.i:79. The draft's goto labels (block_6/block_7) and the `temp_s1 + 0x24` pointer arithmetic on void* are the likely causes. Next step: rewrite the switch on D_80074BB0 as two plain if-blocks using (u8 *)temp_s1 + 0x24 for var_a0, then compile to see the first real mismatch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795498031.3907876,
+  "score_before": 2080,
+  "score_after": 2080
+ },
+ {
+  "function": "spawn_ambient_sound_object",
+  "text": "Current best remains 2080/74%. Both byte offsets used as void pointers need (u8 *) casts; this lets the source compile but does not affect assembly. Table lookup rewrite did not change score. Inverting the mode-12 predicate worsened it. Removing var_a0 assignment before the predicate made the frame grow from 0x28 to 0x30. Target call setup places the 0x24 pointer in a0 delay slots and funnels branches to common code at 0x124. Remaining gap is dispatch CFG/call order. Next step: try sequential if/else checks for global mode 12 then 14, preserving shared helper/error paths and pointer setup.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795591655.9171133,
+  "score_before": 2080,
+  "score_after": 2080,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
+ },
+ {
+  "function": "spawn_ambient_sound_object",
+  "text": "Rechecked inherited best (2080) by compiling after adding local declarations needed for D_80074BB0 and D_8005EA0C. This confirms 80 instructions and 74% match. Tried switch layout repair variants: default case addition worsened to 2570; moving case 14 before case 12 worsened to 2430. Restored saved best. Inherited note: target uses direct mode branch layout and two mode-specific func_8026E2F4 checks; candidate's switch/control-flow and local labels remain mismatched.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795696981.424508,
+  "score_before": 2080,
+  "score_after": 2080,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
+ },
+ {
+  "function": "spawn_ambient_sound_object",
+  "text": "Compiled the cleaned-up candidate (revision 267102ab68e00f73995a): score 1675 (79%), down from inherited 2080. Declared the globals, replaced m2c goto labels with plain if/else in both switch cases, and wrote field accesses as u8-pointer offsets. Remaining diff: target has the case-14 test as beq to a shared tail with jal func_8026E2F4 and bnez, then a j back; my version emits the memcpy-like stores (swc1 0x28/0x2c) in a different order and the lbu 0x25 store later. Next step: move the `*(u8 *)(temp_s1+0x71) = arg0[0x25]` store after the float stores as in the target, and try the case-14 branch with the func_8026E2F4 call before the switch arms, comparing with the goto-based version.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795714169.0573707,
+  "score_before": 2430,
+  "score_after": 1675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
+ },
+ {
+  "function": "spawn_ambient_sound_object",
+  "text": "Best saved 530 (93.3%), revision fc561c1dd1b8f9c38ab6. Inlined var_a0 as (u8*)temp_s1+0x24 per call (1230->530, kept). Flipping case-14 test to == 0 first gave 2200 (rejected). A later attempt to add a stray break/block (a8ff9038c2cc417277b3) failed to compile; use base saved_best to recover. Remaining diff: one extra addiu $a0,$s1,0x24 where target has a delay-slot nop near the case-14 call (row 63).\nvar_a0 inlining (kept); case-14 == 0 flip (2200, rejected); stray break/default block (compile error).\nBest 530; one addiu in the case-14 delay slot remains where the target has a nop at row 63.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795738525.6951754,
+  "score_before": 1675,
+  "score_after": 530,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
+ },
+ {
+  "function": "spawn_ambient_sound_object",
+  "text": "Matched with: `func_80261408(void)` called with NO argument; three float copies (+0x24,+0x28,+0x2C) grouped before the zero stores; byte copy at +0x71 written before the two halfword clears at +0x7E/+0x7A. See shared knowledge proposal #30064771204.",
+  "by": "opencode-hy4-flash-free-17",
+  "created_at": 1795818337.5153902,
+  "score_before": 530,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:519638627cb0374f4087f14aa07e95bec7e71f8b59c6fc31a2219467fa3adc77"
  }
 ]
