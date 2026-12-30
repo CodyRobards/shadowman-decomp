@@ -1,31 +1,58 @@
-typedef struct { s32 a; s32 b; s32 c; s32 d; s32 e; } G;
-typedef struct { char pad[0x6C]; s32 *p; } O;
-extern G *gActorPairStatePtr;
+typedef struct {
+    s32 mode;
+} TrackPlayer4938C;
+
+typedef struct {
+    u8 pad00[0x6C];
+    TrackPlayer4938C *player;
+} Actor4938C;
+
+typedef struct {
+    s32 mode;
+    s32 active;
+    s32 selection;
+    Actor4938C *actors[2];
+} ActorPairState4938C;
+
+typedef struct {
+    u8 pad00[8];
+    Actor4938C *actor;
+} Object4938C;
+
+extern ActorPairState4938C *gActorPairStatePtr;
 extern s32 flag_is_set(s32);
 extern void queue_random_sound(void);
 extern void playSound(s32, void *, s32);
 
-void start_selected_actor_track_player(s32 *arg0) {
-    G *g;
-    O *o;
-    s32 *q;
+/**
+ * Companion to func_80248D18's paired-actor handling. If flag 0xA7 is
+ * clear, just queue a random sound and return. Otherwise, when this
+ * actor is the currently active member of the pair (actors[active])
+ * and the pair state is in mode 1, start its idle track player
+ * (player->mode = 1) and play sound 0x15E at the actor's position
+ * (+0x24).
+ */
+void start_selected_actor_track_player(Object4938C *object) {
+    ActorPairState4938C *state;
+    Actor4938C *actor;
+    TrackPlayer4938C *player;
+
     if (flag_is_set(0xA7) == 0) {
         queue_random_sound();
         return;
     }
-    g = gActorPairStatePtr;
-    o = (O *)arg0[2];
-    q = o->p;
-    if ((s32)o == g->d) {
-        if (g->a == 1 && g->b == 0 && *q == 0) {
-            *q = g->a;
-            playSound(0x15E, (char *)o + 0x24, 0);
+    state = gActorPairStatePtr;
+    actor = object->actor;
+    player = actor->player;
+    if (actor == state->actors[0]) {
+        if (state->mode == 1 && state->active == 0 && player->mode == 0) {
+            player->mode = state->mode;
+            playSound(0x15E, (char *)actor + 0x24, 0);
         }
-    } else if ((s32)o == g->e) {
-        if (g->a == 1 && g->b == g->a && *q == 0) {
-            *q = g->b;
-            playSound(0x15E, (char *)o + 0x24, 0);
+    } else if (actor == state->actors[1]) {
+        if (state->mode == 1 && state->active == state->mode && player->mode == 0) {
+            player->mode = state->active;
+            playSound(0x15E, (char *)actor + 0x24, 0);
         }
     }
 }
-

@@ -2,7 +2,7 @@ s32 enqueue_running_thread_and_switch();
 s32 func_80117FB8();
 s32 func_80118330();
 s32 func_80118350();
-s32 func_80117370();
+s32 unlink_thread_from_queue();
 extern void *D_800285D8;
 extern void *gRunningThread;
 
@@ -30,7 +30,7 @@ void func_80117044(void *t, s32 pri)
         ((OSThreadRec *)t)->priority = pri;
         if (new_var && (((OSThreadRec *)t)->state != 1))
         {
-            func_80117370(((OSThreadRec *)t)->queue, pri, t);
+            unlink_thread_from_queue(((OSThreadRec *)t)->queue, pri, t);
             func_80117FB8(((OSThreadRec *)t)->queue, t);
         }
         do { do { do { do { __base_D_800285D8 = &D_800285D8; } while (0); } while (0); } while (0); } while (0);

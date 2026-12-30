@@ -9,7 +9,7 @@ extern s32 gNextLevelId;
 extern void func_80109D80(s32);
 extern void func_80275FB8(void);
 extern void func_80251E40(void);
-extern void func_802D1834(void);
+extern void wait_for_pending_model_loads(void);
 extern void func_802D18FC(void);
 extern void start_level_entry(s32);
 
@@ -36,7 +36,7 @@ void process_pending_level_transition(s32 pendingIndex)
             if (gLevelId == 10) {
                 func_80251E40();
             }
-            func_802D1834();
+            wait_for_pending_model_loads();
             func_802D18FC();
             gPendingTransitionIndex = -1;
             start_level_entry(entry->areaId);

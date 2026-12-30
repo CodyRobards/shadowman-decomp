@@ -25,7 +25,7 @@ extern char gMode4Camera[];
 extern void apply_camera_offset(void);
 extern void func_802D27D0(void);
 extern void smooth_camera_angles(void);
-extern void func_802D25C0(void);
+extern void advance_mode4_camera_points(void);
 extern void refresh_view_camera_matrices(void *);
 extern void func_80263CB0(void *);
 extern void calcAnglesToTarget(f32 *, f32 *, f32 *);
@@ -90,7 +90,7 @@ void dispatch_camera_update(void)
         refresh_view_camera_matrices(camB);
         break;
     case 4:
-        func_802D25C0();
+        advance_mode4_camera_points();
         camC = &gScriptQueueState;
         fromPos = camC->pointA;
         toPos = camC->pointB;

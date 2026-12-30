@@ -17,7 +17,7 @@ M2C_UNK resume_thread(s32);                         /* extern */
 M2C_UNK func_801172C0(s32);                         /* extern */
 extern s32 D_800590D8;
 
-void func_8022265C(void) {
+void pump_background_thread(void) {
     s32 *__base_D_800590D8;
     __base_D_800590D8 = &D_800590D8;
     func_801172C0((*__base_D_800590D8));

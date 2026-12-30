@@ -12,7 +12,7 @@ extern s32 gSoundGroupIndex,D_8005E9C8,D_8005EA08,gShadeTable,D_8005E9DC;
 extern s32 D_8007BEF8[],D_8007BF00[],D_8007BF08[],D_8007BF10[],D_8007BF18[],D_8007BF28[],D_8007BF30[];
 Obj *find_object_by_id(s32,s32);
 s32 find_free_model_slot(void);
-void func_8022265C(void),func_802D1834(void),compute_level_tree_summaries(void);
+void pump_background_thread(void),wait_for_pending_model_loads(void),compute_level_tree_summaries(void);
 void compute_shape_bounds(void *,void *),compute_mesh_bounds(void *,void *),load_model_parts(s32,s32,Model *,Dest *);
 /**
  * Sets up the active object and model for objectId: finds the object in the object list, points
@@ -78,10 +78,10 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     switch(gModelEntries[objectId].model->state) {
     case 1: case 2: return set_active_model(objectList,objectId,0);
     case 3:
-        while (gModelEntries[objectId].model->state == 3) func_8022265C();
+        while (gModelEntries[objectId].model->state == 3) pump_background_thread();
         return set_active_model(objectList,objectId,0);
     }
-    func_802D1834();
+    wait_for_pending_model_loads();
     gActiveObject = find_object_by_id(objectList,objectId);
     if (!gActiveObject) { gActiveObject = savedObject; return 0; }
     gSoundGroupIndex = objectId;

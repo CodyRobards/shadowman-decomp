@@ -6,45 +6,55 @@ inline static int inline_fn(int arg0)
   return arg0;
 }
 
-void scale_model_row_range(f32 arg0_in)
+/**
+ * Scales in place, by the given factor, the s16 x/y/z components of the
+ * row range of the camera transition mesh selected by
+ * gCameraMotionJointIndex. The joint's entry in the aux descriptor table
+ * (gCameraAuxBuffer[1], 12 bytes per joint) gives the row count at +4 and
+ * the start row at +8; the mesh object's row table at +0x18 is advanced to
+ * that start row, then each of the counted rows' three components is
+ * multiplied by the factor. The camera model loaders call it (factor 2.0f
+ * or a ROM constant) when entry flags bit 0x400 request scaling the
+ * selected joint's rows.
+ */
+void scale_model_row_range(f32 scaleFactor_in)
 {
-  f32 arg0;
-  char *var_a0;
-  void *temp_a3;
-  s32 var_a2;
-  void **row_global;
-  s32 temp;
+  f32 scale;
+  char *rowCursor;
+  void *jointEntry;
+  s32 rowsDone;
+  void **transitionMeshSlot;
+  s32 firstRow;
   do
   {
-    var_a2 = 0;
-    row_global = &gTransitionMesh;
-    arg0 = arg0_in;
-    temp_a3 = (*((s32 *) (((char *) gCameraAuxBuffer) + 8))) + (gCameraMotionJointIndex * 0xC);
+    rowsDone = 0;
+    transitionMeshSlot = &gTransitionMesh;
+    scale = scaleFactor_in;
+    jointEntry = (*((s32 *) (((char *) gCameraAuxBuffer) + 8))) + (gCameraMotionJointIndex * 0xC);
   }
   while (0);
   {
-    void *table;
-    u32 start;
-    char *rows;
-    u32 offset;
-    table = *row_global;
-    start = *((u16 *) (((char *) temp_a3) + 8));
+    void *transitionObject;
+    u32 startRow;
+    char *rowTable;
+    u32 startByteOffset;
+    transitionObject = *transitionMeshSlot;
+    startRow = *((u16 *) (((char *) jointEntry) + 8));
     do
     {
-      rows = *((char **) (((char *) table) + 0x18));
+      rowTable = *((char **) (((char *) transitionObject) + 0x18));
     }
     while (0);
-    offset = 3 * (start * 2);
-    temp = (s32) (rows + offset);
-    if (((*((u16 *) (((char *) temp_a3) + 4))) == 0) ^ 0)
+    startByteOffset = 3 * (startRow * 2);
+    firstRow = (s32) (rowTable + startByteOffset);
+    if (((*((u16 *) (((char *) jointEntry) + 4))) == 0) ^ 0)
     {
       return;
     }
-    var_a0 = inline_fn(temp);
+    rowCursor = inline_fn(firstRow);
   }
   {
-    void *var_v1;
- do { do { var_v1 = var_a0 + 4; } while (0); __repair_rows: { *((s16 *) var_a0) = (s16) ((s32) (((f32) (*((s16 *) var_a0))) * arg0)); var_a2 += 1; var_a0 += 6; *((s16 *) (((char *) var_v1) + (-2))) = (s16) ((s32) (((f32) (*((s16 *) (((char *) var_v1) + (-2))))) * arg0)); *((s16 *) (((char *) var_v1) + 0)) = (s16) ((s32) (((f32) (*((s16 *) (((char *) var_v1) + 0)))) * arg0)); var_v1 += 6; } if (var_a2 < ((s32) (*((u16 *) (((char *) temp_a3) + 4))))) { goto __repair_rows; } } while (0);
+    void *rowNext;
+ do { do { rowNext = rowCursor + 4; } while (0); __repair_rows: { *((s16 *) rowCursor) = (s16) ((s32) (((f32) (*((s16 *) rowCursor))) * scale)); rowsDone += 1; rowCursor += 6; *((s16 *) (((char *) rowNext) + (-2))) = (s16) ((s32) (((f32) (*((s16 *) (((char *) rowNext) + (-2))))) * scale)); *((s16 *) (((char *) rowNext) + 0)) = (s16) ((s32) (((f32) (*((s16 *) (((char *) rowNext) + 0)))) * scale)); rowNext += 6; } if (rowsDone < ((s32) (*((u16 *) (((char *) jointEntry) + 4))))) { goto __repair_rows; } } while (0);
   }
 }
-

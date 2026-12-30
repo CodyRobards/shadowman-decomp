@@ -21,26 +21,34 @@ extern s32 gLevelId;
 extern void *gActor;
 extern s8 gLevelActiveFlag;
 
+/**
+ * Actor weapon-attack setup, entered with the actor body in $a0 (no direct callers; reached through a
+ * table). Binds the current actor, stores (gLevelId != 0) in gLevelActiveFlag, sets actor flag bits
+ * +0x44 |= 0x20080 and +0x48 &= ~0x40, force-plays animation 0x12, then runs the mode-0xB weapon prep
+ * helper at 0x8027DA08; for mode 0xB actors it also sets +0x48 |= 0x1000 and +0x44 |= 0x02000000.
+ * Finally equips weapon models 0x27 and the actor's own weapon byte (+0x40) and restores the previous
+ * current actor.
+ */
 void start_actor_weapon_attack(void) {
-    s8 *__base_D_8007B100;
-    void **__base_D_8007AFF8;
+    s8 *levelFlag;
+    void **actorSlot;
     set_current_actor();
-    __base_D_8007B100 = &gLevelActiveFlag;
-    (*__base_D_8007B100) = 0;
+    levelFlag = &gLevelActiveFlag;
+    (*levelFlag) = 0;
     if (gLevelId != 0) {
-        (*__base_D_8007B100) = 1;
+        (*levelFlag) = 1;
     }
-    __base_D_8007AFF8 = &gActor;
-    M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) | 0x20080);
-    M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) & ~0x40);
+    actorSlot = &gActor;
+    M2C_FIELD((*actorSlot), s32 *, 0x44) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x44) | 0x20080);
+    M2C_FIELD((*actorSlot), s32 *, 0x48) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x48) & ~0x40);
     force_play_actor_anim(0x12, 0);
     func_8027DA08();
-    if (M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x38) == 0xB) {
-        M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) | 0x1000);
-        M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) | 0x02000000);
+    if (M2C_FIELD((*actorSlot), u8 *, 0x38) == 0xB) {
+        M2C_FIELD((*actorSlot), s32 *, 0x48) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x48) | 0x1000);
+        M2C_FIELD((*actorSlot), s32 *, 0x44) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x44) | 0x02000000);
     }
     apply_weapon_model(0x27U);
-    apply_weapon_model(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x40));
+    apply_weapon_model(M2C_FIELD((*actorSlot), u8 *, 0x40));
     restore_current_actor();
 }
 

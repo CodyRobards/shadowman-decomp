@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8021DD60();                            /* extern */
 M2C_UNK func_8021E280();                            /* extern */
-M2C_UNK func_80222404();                            /* extern */
+M2C_UNK init_pad_thread();                            /* extern */
 M2C_UNK func_802224D0();                            /* extern */
 M2C_UNK func_8022B80C();                            /* extern */
 M2C_UNK func_80230DC0();                            /* extern */
@@ -26,7 +26,7 @@ extern M2C_UNK *gCurrentView;
 void func_8021D53C(void) {
     gCurrentView = &D_2D810C;
     register_text_sources_from_asset(&gLevelArchive, 0xB4);
-    func_80222404();
+    init_pad_thread();
     func_8022B80C();
     func_802224D0();
     func_8021DD60();

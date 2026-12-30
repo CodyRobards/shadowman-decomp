@@ -3,14 +3,14 @@ void osCreateMesgQueue(void *, void *, s32);
 void create_thread(void *, s32, s32, s32);
 void sendMessage(void *, void *, s32);
 extern u8 D_222258[];
-extern u8 D_80058EF0[];
+extern u8 gPadThreadMessages[];
 extern u8 gPadState[];
 
-void func_80222404(void) {
+void init_pad_thread(void) {
     u8 *s0;
     u8 *s2;
 
-    s2 = D_80058EF0;
+    s2 = gPadThreadMessages;
     setMem(s2, 0, 0x18);
     *(s32 *)(s2 + 0) = 1;
     *(s32 *)(s2 + 0xC) = 2;
