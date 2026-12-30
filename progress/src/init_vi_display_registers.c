@@ -16,28 +16,35 @@ extern s32 D_800277B0[];
 extern s32 D_80027800[];
 extern s32 D_80027850[];
 extern volatile u32 D_A4400000;
+/**
+ * Initialises the VI (video interface): clears the two display-context records, marks both active,
+ * sets the current context to the second record, picks the VI register table for the TV type at
+ * 0x80000300 (0 -> table at 0x80027800, 2 -> 0x80027850, otherwise 0x800277B0), sets the framebuffer
+ * field and vertical-interrupt count, waits for the VI current line register to fall to 10, clears the
+ * VI control register, then swaps in the first frame.
+ */
 void init_vi_display_registers(void) {
-    Rec_80027720 *ptr;
-    s32 sel;
+    Rec_80027720 *currentContext;
+    s32 tvType;
 
     setMem(D_80027720, 0, 0x60);
-    sel = D_80000300;
+    tvType = D_80000300;
     gOsViContext = &D_80027720[1];
     D_80027720[1].unk2 = 1;
     D_80027720[0].unk2 = 1;
     D_80027780 = &D_80027720[0];
     D_80027720[1].unk4 = 0x80000000;
     D_80027720[0].unk4 = 0x80000000;
-    if (sel == 0) {
+    if (tvType == 0) {
         D_80027720[1].unk8 = D_80027800;
-    } else if (sel == 2) {
+    } else if (tvType == 2) {
         D_80027720[1].unk8 = D_80027850;
     } else {
         D_80027720[1].unk8 = D_800277B0;
     }
-    ptr = gOsViContext;
-    ptr->unk0 = 0x20;
-    ptr->unkC = ptr->unk8[1];
+    currentContext = gOsViContext;
+    currentContext->unk0 = 0x20;
+    currentContext->unkC = currentContext->unk8[1];
     while (*(volatile u32 *)0xA4400010 > 10) {
     }
     *(volatile u32 *)0xA4400000 = 0;

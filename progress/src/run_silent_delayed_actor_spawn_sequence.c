@@ -2,18 +2,18 @@ typedef struct Q { char pad[0x1C]; f32 f1C; } Q;
 typedef struct P { char pad[0x10]; Q *q; } P;
 typedef struct O2 { char pad[0x20]; f32 f20; char pad2[0x44]; P *p; s32 *r; char pad3[0xA]; s16 st; } O2;
 typedef struct A { char pad[8]; O2 *o; } A;
-extern s32 D_80072C2C;
+extern s32 gPrevOverlayEffectAngle2;
 extern s32 gOverlayEffectAngle;
 extern s32 gFrameTicks;
 void register_actor_spawn(O2 *, s32);
-void func_8024EC7C(A *arg0) {
+void run_silent_delayed_actor_spawn_sequence(A *arg0) {
     O2 *o;
     Q *q;
     s32 *r;
     u32 t;
-    if (D_80072C2C == gOverlayEffectAngle) return;
+    if (gPrevOverlayEffectAngle2 == gOverlayEffectAngle) return;
     o = arg0->o;
-    D_80072C2C = gOverlayEffectAngle;
+    gPrevOverlayEffectAngle2 = gOverlayEffectAngle;
     if (o->st == 0x7F) {
         q = o->p->q;
         q->f1C = 0;

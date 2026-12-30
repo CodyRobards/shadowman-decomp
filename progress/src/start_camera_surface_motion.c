@@ -16,7 +16,7 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
-void func_802CC640(void) {
+void start_camera_surface_motion(void) {
     start_motion(&gCamera, &gCameraMotion, 0x2C, 0xA, 0x4B, 2);
 }
 

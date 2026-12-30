@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801042FC();                            /* extern */
+M2C_UNK restore_heap_block_lists();                            /* extern */
 M2C_UNK func_8022B090();                            /* extern */
 M2C_UNK func_8022B588(M2C_UNK *);                   /* extern */
 M2C_UNK func_802429C0();                            /* extern */
@@ -24,6 +24,6 @@ void func_8022EC80(void) {
     func_8022B090();
     func_802D1834();
     func_802429C0();
-    func_801042FC();
+    restore_heap_block_lists();
 }
 

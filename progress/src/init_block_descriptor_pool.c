@@ -1,10 +1,10 @@
 typedef s32 M2C_UNK; typedef s16 M2C_UNK16;
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK);
-extern M2C_UNK D_8004A5A0; extern M2C_UNK *gBlockDescriptorPoolHead; extern s32 gCachedFreeDescriptor;
-void func_801035A4(void) {
+extern M2C_UNK gBlockDescriptorTable; extern M2C_UNK *gBlockDescriptorPoolHead; extern s32 gCachedFreeDescriptor;
+void init_block_descriptor_pool(void) {
  s32 temp_a1; s16 temp_v0, var_a2; s32 temp_v0_2;
   s32 temp;
- gBlockDescriptorPoolHead=&D_8004A5A0; setMem(&D_8004A5A0,0,0x7D0); var_a2=0;
+ gBlockDescriptorPoolHead=&gBlockDescriptorTable; setMem(&gBlockDescriptorTable,0,0x7D0); var_a2=0;
  do {
   temp_a1=var_a2;
   if(temp_a1<0x63) {

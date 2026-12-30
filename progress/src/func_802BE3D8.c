@@ -55,7 +55,7 @@ M2C_UNK draw_camera_contact_slot_items();                            /* extern *
 M2C_UNK update_directional_light_shadow_fade();                            /* extern */
 M2C_UNK func_802BD70C();                            /* extern */
 M2C_UNK check_camera_transition_entries();                   /* extern */
-M2C_UNK func_802BDFA8(f32, f32, f32);               /* extern */
+M2C_UNK update_camera_room_at_position(f32, f32, f32);               /* extern */
 M2C_UNK update_camera_underwater_state(f32, f32, f32);               /* extern */
 M2C_UNK react_to_contact_category();                            /* extern */
 M2C_UNK func_802C1DA0();                            /* extern */
@@ -449,10 +449,10 @@ block_19:
                     sp40.x += sp30.step.x;
                     sp40.y += sp30.step.y;
                     sp40.z += sp30.step.z;
-                    func_802BDFA8(sp40.x, sp40.y, sp40.z);
+                    update_camera_room_at_position(sp40.x, sp40.y, sp40.z);
                 }
             } else {
-                func_802BDFA8(gCamera.position.x, gCamera.position.y, gCamera.position.z);
+                update_camera_room_at_position(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             }
             prepare_camera_contact_query();
             temp_f20 = 0.0f;

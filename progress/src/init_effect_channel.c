@@ -4,26 +4,31 @@ extern E200E6C *gEffectSets[];
 extern S8007DB78 gEffectState;
 extern int get_effect_index(int a);
 
-void init_effect_channel(s32 arg0, s8 arg1)
+/**
+ * Initialises one effect channel from its selected effect definition: stores the starting effect index
+ * and copies the definition's float and integer parameters into the per-channel state, falling back to
+ * ROM defaults when a parameter is not overridden by the definition.
+ */
+void init_effect_channel(s32 channel, s8 effectIndex)
 {
-    E200E6C *e;
+    E200E6C *effectDef;
 
-    if (gEffectState.unk30[arg0] != -1) {
-        gEffectState.unk40[arg0] = 0;
-        gEffectState.unk48[arg0] = arg1;
-        e = &gEffectSets[gEffectState.unk30[arg0]][get_effect_index(arg0)];
-        if (e->unk32 == 1) {
-            gEffectState.unk4C[arg0] = e->unk8;
+    if (gEffectState.unk30[channel] != -1) {
+        gEffectState.unk40[channel] = 0;
+        gEffectState.unk48[channel] = effectIndex;
+        effectDef = &gEffectSets[gEffectState.unk30[channel]][get_effect_index(channel)];
+        if (effectDef->unk32 == 1) {
+            gEffectState.unk4C[channel] = effectDef->unk8;
         } else {
-            gEffectState.unk4C[arg0] = *(f32 *)0x20E328;
+            gEffectState.unk4C[channel] = *(f32 *)0x20E328;
         }
-        if (e->unk35 == 1) {
-            gEffectState.unk54[arg0] = e->unk1C;
+        if (effectDef->unk35 == 1) {
+            gEffectState.unk54[channel] = effectDef->unk1C;
         } else {
-            gEffectState.unk54[arg0] = *(f32 *)0x20E32C;
+            gEffectState.unk54[channel] = *(f32 *)0x20E32C;
         }
-        gEffectState.unk5C[arg0] = e->unk14;
-        gEffectState.unk64[arg0] = e->unk18;
+        gEffectState.unk5C[channel] = effectDef->unk14;
+        gEffectState.unk64[channel] = effectDef->unk18;
     }
 }
 

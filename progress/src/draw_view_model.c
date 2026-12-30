@@ -31,10 +31,10 @@ typedef struct
 } LevelSectorFlags;
 extern s32 gLoadedObject;
 extern s32 gActiveModelId;
-extern s32 D_8005E6F0;
+extern s32 gViewSectorIndex;
 extern s32 D_800305A0;
 extern GfxDLPair *gDisplayListPosLayer0;
-extern s32 D_8005E6F0;
+extern s32 gViewSectorIndex;
 extern LevelSectorFlags *gCurrentLevel;
 extern s32 gObjectList;
 extern u8 *gView;
@@ -69,8 +69,8 @@ void draw_view_model(void)
   if ((D_800305A0 != 0) && (gFreezeUpdates == 0))
   {
     set_active_model(gObjectList, gActiveModelId, 0);
-    D_8005E6F0 = get_sector_at_point(gView);
-    if ((gCurrentLevel->bits[D_8005E6F0 >> 3] >> (D_8005E6F0 & 7)) & 1)
+    gViewSectorIndex = get_sector_at_point(gView);
+    if ((gCurrentLevel->bits[gViewSectorIndex >> 3] >> (gViewSectorIndex & 7)) & 1)
     {
       if (build_view_matrix_4x4(gView + 0x3C, mf))
       {

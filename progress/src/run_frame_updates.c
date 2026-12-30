@@ -6,7 +6,7 @@ extern f32 gFrameDelta;
 extern s32 gUpdateFlags;
 void update_frame_phase1(void);
 void update_active_camera(void);
-void func_8025CE84(void);
+void update_current_sector_visibility(void);
 void update_frame_phase2(void);
 void func_8025D4C4(void);
 void update_pending_level_transition(void);
@@ -24,7 +24,7 @@ void run_frame_updates(void) {
     gUpdateFlags = 1;
     update_frame_phase1();
     update_active_camera();
-    func_8025CE84();
+    update_current_sector_visibility();
     gUpdateFlags = 2;
     update_frame_phase2();
     func_8025D4C4();

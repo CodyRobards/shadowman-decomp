@@ -11,10 +11,10 @@ typedef struct {
     void **list1Blocks[16];
     void *copiedTable;
 } HeapBlockSnapshot;
-extern HeapBlockSnapshot D_8004A510;
+extern HeapBlockSnapshot gHeapBlockSnapshot;
 extern void **gHeapBlockHead[];
 extern s32 D_100540;
-extern s32 D_8004A5A0;
+extern s32 gBlockDescriptorTable;
 void *allocZeroedBlock(s32, s32, s32 *);
 s32 count_list_nodes(void **);
 void *memcpy(void *, const void *, unsigned long);
@@ -30,19 +30,19 @@ void snapshot_heap_block_lists(void) {
     void **node;
     s16 index;
 
-    D_8004A510.entryCount = 0x64;
-    D_8004A510.copiedTable = allocZeroedBlock(0x7D0, 3, &D_100540);
-    D_8004A510.list0Count = count_list_nodes(gHeapBlockHead[0]);
-    D_8004A510.list1Count = count_list_nodes(gHeapBlockHead[1]);
+    gHeapBlockSnapshot.entryCount = 0x64;
+    gHeapBlockSnapshot.copiedTable = allocZeroedBlock(0x7D0, 3, &D_100540);
+    gHeapBlockSnapshot.list0Count = count_list_nodes(gHeapBlockHead[0]);
+    gHeapBlockSnapshot.list1Count = count_list_nodes(gHeapBlockHead[1]);
     node = gHeapBlockHead[0];
-    for (index = 0; index < D_8004A510.list0Count; index++) {
-        D_8004A510.list0Blocks[index] = node;
+    for (index = 0; index < gHeapBlockSnapshot.list0Count; index++) {
+        gHeapBlockSnapshot.list0Blocks[index] = node;
         node = (void **)*node;
     }
     node = gHeapBlockHead[1];
-    for (index = 0; index < D_8004A510.list1Count; index++) {
-        D_8004A510.list1Blocks[index] = node;
+    for (index = 0; index < gHeapBlockSnapshot.list1Count; index++) {
+        gHeapBlockSnapshot.list1Blocks[index] = node;
         node = (void **)*node;
     }
-    memcpy(D_8004A510.copiedTable, &D_8004A5A0, D_8004A510.entryCount * 0x14);
+    memcpy(gHeapBlockSnapshot.copiedTable, &gBlockDescriptorTable, gHeapBlockSnapshot.entryCount * 0x14);
 }

@@ -11,7 +11,7 @@ extern u8 gEffectState[];
 void unload_textures_for_owner(s32);
 void memBlockFree(s32);
 void func_8022AD04(void *, s32);
-void func_801042FC(void);
+void restore_heap_block_lists(void);
 void build_gamma_lut(void);
 void set_pending_other_mode_l_bit_0x40(void);
 
@@ -21,7 +21,7 @@ void func_802D8010(void) {
     memBlockFree(gFonts[3]);
     gFonts[3] = 0;
     func_8022AD04(D_8004635C, 1);
-    func_801042FC();
+    restore_heap_block_lists();
     build_gamma_lut();
     set_pending_other_mode_l_bit_0x40();
     gPendingOtherModeLMask &= ~0x80;

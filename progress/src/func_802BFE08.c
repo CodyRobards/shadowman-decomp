@@ -87,7 +87,7 @@ void func_8023EC64(Model *, Anim *);
 u8 task_is_active(s32);
 void update_water_effects(void);
 void set_flag(s32);
-void func_802BDFA8(f32, f32, f32);
+void update_camera_room_at_position(f32, f32, f32);
 void update_camera_underwater_state(f32, f32, f32);
 void update_camera_texture(s32);
 void spawn_camera_attached_objects(void);
@@ -185,7 +185,7 @@ void func_802BFE08(void)
     start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0, 2);
     evaluate_animation_set(&gCamera, &gCameraMotion);
     set_active_model(gObjectList, gCamera.room, 1);
-    func_802BDFA8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
+    update_camera_room_at_position(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     update_camera_underwater_state(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     if (gEffectState.m23 == 0) {
         update_water_effects();

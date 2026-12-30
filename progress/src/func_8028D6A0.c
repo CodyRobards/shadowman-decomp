@@ -63,7 +63,7 @@ void apply_weapon_model(u8);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
 s32 play_actor_state_animation(s32, s32, s32, s32);
-void func_8028DEC0(void);
+void select_random_node_and_attack(void);
 void refresh_actor_home_node(void);
 
 #define WRAP(a) if (a < 0.0f) { a += 360.0f; } if (a > 360.0f) { a -= 360.0f; }
@@ -191,7 +191,7 @@ void func_8028D6A0(void)
         break;
     case 12:
         play_random_actor_anim_until_done(2, D_80036410, 2);
-        func_8028DEC0();
+        select_random_node_and_attack();
         break;
     case 6:
         force_play_actor_anim(10, 0x64);

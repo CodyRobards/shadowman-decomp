@@ -18,6 +18,11 @@ M2C_UNK commit_actor_attack(u8);                          /* extern */
 extern void *gBody;
 extern void *gActor;
 
+/**
+ * If the actor's current position (gActor+0x70) is not aligned with the body's yaw (gBody+0x1C,
+ * normalized vs the yaw to that position), commit the actor to its attack (attackType at +0x3B) and
+ * turn the body by its per-tick turn step (+0x5C). Called from the actor move command runner.
+ */
 void attack_target_if_misaligned(void) {
     void **__base_D_8007AFF8;
     void **__base_D_8006A4FC;

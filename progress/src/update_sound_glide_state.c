@@ -3,7 +3,7 @@
 #define H(p, off) (*(s16 *)((u8 *)(p) + (off)))
 
 s32 playSound(s32, void *, s32);
-s32 func_80109450(s16, s32, void *);
+s32 start_or_update_positional_sound(s16, s32, void *);
 void stop_sound_voice(s32);
 void set_flag(s32);
 s32 flag_is_set(s32);
@@ -40,7 +40,7 @@ void update_sound_glide_state(void *owner) {
         }
         return;
     case 2:
-        W(glideState, 0xC) = func_80109450(H(glideState, 0xE), 0x177, soundBlock + 0x24);
+        W(glideState, 0xC) = start_or_update_positional_sound(H(glideState, 0xE), 0x177, soundBlock + 0x24);
         scaledDelta = (F(glideState, 4) - F(soundBlock, 0x1C)) * *(f32 *)0x20335C;
         if (scaledDelta < 0.0f) {
             if (scaledDelta < *(f32 *)0x203360) {

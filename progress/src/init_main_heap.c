@@ -11,7 +11,7 @@ typedef struct {
     s32 unk_04;
 } Heap801034E0;
 
-void func_801035A4(void);
+void init_block_descriptor_pool(void);
 void *take_free_block(void);
 extern s32 D_110000;
 extern u32 gRamSize;
@@ -20,7 +20,7 @@ extern Heap801034E0 gHeapBlockHead;
 void init_main_heap(void) {
     Block801034E0 *p;
 
-    func_801035A4();
+    init_block_descriptor_pool();
     gHeapBlockHead.block = take_free_block();
     p = gHeapBlockHead.block;
     gHeapBlockHead.unk_04 = 0;

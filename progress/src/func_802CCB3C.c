@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_802CC388(M2C_UNK);                     /* extern */
-M2C_UNK func_802CC640();                            /* extern */
+M2C_UNK maybe_spawn_camera_joint_particle(M2C_UNK);                     /* extern */
+M2C_UNK start_camera_surface_motion();                            /* extern */
 M2C_UNK update_camera_from_input(f32);                         /* extern */
 extern s32 gInputHeld;
 extern f32 gWaterSurfaceHeightFromCamera;
@@ -27,9 +27,9 @@ void func_802CCB3C(void) {
         start_motion(&gCamera, &gCameraMotion, 0x2A, 0xA, 0x118, 2);
     }
     if ((gUnderwater == 0) || (gWaterSurfaceHeightFromCamera < *(f32 *)0x218750)) {
-        func_802CC640();
+        start_camera_surface_motion();
     }
     update_camera_from_input(*(f32 *)0x218754);
-    func_802CC388(0xA);
+    maybe_spawn_camera_joint_particle(0xA);
 }
 
