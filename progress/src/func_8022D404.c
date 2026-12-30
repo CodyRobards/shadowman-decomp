@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104CFC(M2C_UNK *, M2C_UNK);              /* extern */
+s32 alloc_archive_entry_info(M2C_UNK *, M2C_UNK);              /* extern */
 extern s32 D_8002D1F8;
 extern M2C_UNK gTextureBankArchive;
 
 void func_8022D404(void) {
-    D_8002D1F8 = func_80104CFC(&gTextureBankArchive, 0);
+    D_8002D1F8 = alloc_archive_entry_info(&gTextureBankArchive, 0);
 }
 

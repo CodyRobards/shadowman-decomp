@@ -22,7 +22,14 @@ extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
-void func_802C657C(void) {
+/**
+ * Chooses the camera's slot-2 motion from the water depth each frame: motion 0x32 when the camera is
+ * not past the first depth limit, motion 0x23 when past the second limit, then updates the contact
+ * motion. Unless both held-input bits 0x24 are down and bit 0x800000 is clear it also resets the
+ * motion to 0, and finally runs ground-contact handling and aim-yaw tracking. The neighbouring
+ * func_802C6664 is the same dispatcher with motion 0x33 and masks 0x28/0x01000000.
+ */
+void update_camera_water_motion(void) {
     if (camera_water_depth_above_first_limit() == 0) {
         start_motion(&gCamera, &gCameraMotion, 0x32, 0xA, 0x2D, 2);
     }
