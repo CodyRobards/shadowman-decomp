@@ -1,10 +1,10 @@
 typedef struct { u8 pad[0x2FC]; f32 f2FC, f300, f304; u8 pad2[0xC]; f32 f314, f318, f31C; u8 pad3[0xC]; f32 f32C, f330, f334, f338; u8 pad4[0x4C]; u8 f388; } G;
-extern G D_8007BF58;
+extern G gScriptQueueState;
 extern f32 D_8007C878[3];
 extern f32 D_8007C85C;
 
 void *func_802D4E84(void *arg0) {
-    G *g = &D_8007BF58;
+    G *g = &gScriptQueueState;
     f32 *a = arg0;
     f32 x, y, z, w;
     if (g->f388) {

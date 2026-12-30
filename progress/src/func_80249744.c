@@ -40,7 +40,7 @@ extern s32 gActiveModelId;
 extern S8005E9F0 *gCurrentLevel;
 extern s32 gFrameCount;
 extern Part80249744 *gEntityPool;
-s32 func_80237428();
+s32 find_free_entity_slot();
 s32 flag_is_set(s32);
 
 void func_80249744(Arg80249744 *arg0) {
@@ -57,7 +57,7 @@ void func_80249744(Arg80249744 *arg0) {
             if (gEntityPool == gCurrentLevel->unk10) {
                 p = *slot;
                 if (p == NULL || p->owner != arg0) {
-                    idx = func_80237428();
+                    idx = find_free_entity_slot();
                     if (idx == -1) {
                         return;
                     }

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSound();
-s32 func_80237428();
+s32 find_free_entity_slot();
 s32 register_actor_spawn();
 extern s32 gActiveModelId;
 extern void *gCurrentLevel;
@@ -42,7 +42,7 @@ void func_802498A0(void *arg0) {
         if (((*(s8 *)((s8 *)temp_s0 + 0x71)) == gActiveModelId) && (gEntityPool == (*(s32 *)((s8 *)gCurrentLevel + 0x10)))) {
             var_v1 = *temp_s1;
             if ((var_v1 == NULL) || ((*(s32 *)((s8 *)var_v1 + 0x2C)) != arg0)) {
-                temp_v0 = func_80237428();
+                temp_v0 = find_free_entity_slot();
                 if (temp_v0 != -1) {
                     temp_fv0 = *(f32 *)0x202D80;
                     var_v1 = gEntityPool + (temp_v0 * 0x5C);

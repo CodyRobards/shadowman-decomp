@@ -18,64 +18,69 @@ s32 close_stream();
 s32 read_stream_bytes();
 s32 stream_read_u32();
 
-typedef struct { unsigned short field_0; unsigned char pad_2[2]; void * field_4; unsigned short field_8; } __repair_record_temp_s4;
-void load_stream_record_table(void *arg0) {
-    u16 sp10;
-    u16 sp12;
-    u16 sp14;
-    s32 temp_v0;
-    s32 temp_v0_3;
-    s32 var_s0;
-    u16 var_s2;
-    
-    u16 *temp_s0_2;
-    void *temp_s0;
-    void *temp_s4;
-    void *temp_v0_2;
+typedef struct { unsigned short recordCount; unsigned char pad_2[2]; void *indexArray; unsigned short secondHeaderValue; } __repair_record_temp_s4;
+/**
+ * Loader callback dispatched through a resource table. Opens the stream for the request's resource
+ * entry, skips the first word, then reads the record count and a second header value. It allocates the
+ * twelve-byte header (stored back into the request), an array of record pointers and the 64-byte
+ * records themselves, fills the pointer array (reading and discarding one u16 per record), then reads
+ * each record's fields from the stream before closing it.
+ */
+void load_stream_record_table(void *request) {
+    u16 recordCount;
+    u16 secondHeaderValue;
+    u16 discardedEntryValue;
+    s32 stream;
+    s32 entryIndex;
+    s32 countCopy;
+    u16 entryCounter;
 
-    
+    u16 *temp_s0_2;
+    void *indexArray;
+    void *temp_s4;
+    void *records;
+
+
     temp_s4 = memBlockAllocZeroed(0xC, 2, 0);
-    temp_v0 = func_80104C50(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s16 *, 0x14));
-    stream_read_u32((var_s2 = 0, temp_v0));
-    read_stream_bytes(&sp10, 2, 1, temp_v0);
-    ((__repair_record_temp_s4*)temp_s4)->field_0 = sp10;
-    read_stream_bytes(&sp12, 2, 1, temp_v0);
-    ((__repair_record_temp_s4*)temp_s4)->field_8 = sp12;
-    temp_s0 = memBlockAllocZeroed(sp10 * 4, 2, 0);
-    temp_v0_2 = memBlockAllocZeroed(sp10 << 6, 2, 0);
-    ((__repair_record_temp_s4*)temp_s4)->field_4 = temp_s0;
-    if (sp10 != 0) {
+    stream = func_80104C50(M2C_FIELD(request, s32 *, 0x10), M2C_FIELD(request, s16 *, 0x14));
+    stream_read_u32((entryCounter = 0, stream));
+    read_stream_bytes(&recordCount, 2, 1, stream);
+    ((__repair_record_temp_s4*)temp_s4)->recordCount = recordCount;
+    read_stream_bytes(&secondHeaderValue, 2, 1, stream);
+    ((__repair_record_temp_s4*)temp_s4)->secondHeaderValue = secondHeaderValue;
+    indexArray = memBlockAllocZeroed(recordCount * 4, 2, 0);
+    records = memBlockAllocZeroed(recordCount << 6, 2, 0);
+    ((__repair_record_temp_s4*)temp_s4)->indexArray = indexArray;
+    if (recordCount != 0) {
         do {
-            read_stream_bytes(&sp14, 2, 1, temp_v0);
-            temp_v0_3 = var_s2 & 0xFFFF;
-            var_s2 += 1;
-            *(s32 *)((temp_v0_3 * 4) + temp_s0) = temp_v0_2 + (temp_v0_3 << 6);
-        } while ((u32) (var_s2 & 0xFFFF) < sp10);
-        var_s2 = 0;
-        if ((var_s0 = sp10) != 0) {
+            read_stream_bytes(&discardedEntryValue, 2, 1, stream);
+            entryIndex = entryCounter & 0xFFFF;
+            entryCounter += 1;
+            *(s32 *)((entryIndex * 4) + indexArray) = records + (entryIndex << 6);
+        } while ((u32) (entryCounter & 0xFFFF) < recordCount);
+        entryCounter = 0;
+        if ((countCopy = recordCount) != 0) {
 do {
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)), 2, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 4, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 8, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0xC, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x10, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x14, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x18, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x1C, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x20, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x24, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x28, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x2C, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x30, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x34, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x38, 4, 1, temp_v0);
-                read_stream_bytes((temp_v0_2 + ((var_s2 & 0xFFFF) << 6)) + 0x3C, 4, 1, temp_v0);
-                var_s2 += 1;
-            } while ((u32) (var_s2 & 0xFFFF) < sp10);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)), 2, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 4, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 8, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0xC, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x10, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x14, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x18, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x1C, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x20, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x24, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x28, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x2C, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x30, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x34, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x38, 4, 1, stream);
+                read_stream_bytes((records + ((entryCounter & 0xFFFF) << 6)) + 0x3C, 4, 1, stream);
+                entryCounter += 1;
+            } while ((u32) (entryCounter & 0xFFFF) < recordCount);
         }
     }
-    M2C_FIELD(arg0, void **, 8) = temp_s4;
-    close_stream(temp_v0);
+    M2C_FIELD(request, void **, 8) = temp_s4;
+    close_stream(stream);
 }
-
-

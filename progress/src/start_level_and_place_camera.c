@@ -1,8 +1,8 @@
-typedef struct { f32 x, y, z; } V_5CAA4;
-typedef struct { u8 pad0[0x18]; f32 vx, vy, vz; V_5CAA4 pos; u8 pad30[0x41]; u8 unk71; } O_5CAA4;
-typedef struct { u8 pad0[2]; u8 flag; u8 id; s16 x, y, z; u8 padA[2]; f32 vy; } S_5CAA4;
-typedef struct { u8 pad0[0x24]; V_5CAA4 pos; f32 unk30; } P_5CAA4;
-typedef struct { u8 pad0[7]; u8 id; u8 pad8[0x2C]; } T_5CAA4;
+typedef struct { f32 x, y, z; } LevelVec3;
+typedef struct { u8 pad0[0x18]; f32 vx, vy, vz; LevelVec3 pos; u8 pad30[0x41]; u8 activeModelId; } CameraBody;
+typedef struct { u8 pad0[2]; u8 enabled; u8 modelId; s16 x, y, z; u8 padA[2]; f32 vy; } SpawnOverride;
+typedef struct { u8 pad0[0x24]; LevelVec3 pos; f32 vy; } LevelSpawnPoint;
+typedef struct { u8 pad0[7]; u8 modelId; u8 pad8[0x2C]; } LevelRecord;
 void func_802D0850(void *);
 s32 flag_is_set(s32);
 void set_flag(s32);
@@ -13,14 +13,28 @@ void set_active_model(s32, s8, s32);
 extern u8 D_20A0B0[];
 extern s8 gEffectState;
 extern s32 gLevelId;
-extern S_5CAA4 D_80075F20;
-extern O_5CAA4 gCamera;
-extern T_5CAA4 gLevels[];
+extern SpawnOverride D_80075F20;
+extern CameraBody gCamera;
+extern LevelRecord gLevels[];
 extern s32 gObjectList;
-extern P_5CAA4 *gCurrentLevel;
-extern P_5CAA4 *gActiveObject;
-extern V_5CAA4 D_80074F70;
+extern LevelSpawnPoint *gCurrentLevel;
+extern LevelSpawnPoint *gActiveObject;
+extern LevelVec3 D_80074F70;
 
+/**
+ * Start the level named by gEffectState and place the camera in it.
+ *
+ * With flag 0x20 set, ids 0..3 are remapped to 0x10..0x13. The
+ * level's area flag is then set (0x11 for levels 1-3 and 16-19,
+ * 0x10 for 4-5, 0x12 for 6,7,8,10,11,13,15; level 0 becomes 0x10
+ * once tasks 0x10, 0x11 and 0x1C are all active). After load_level,
+ * the camera goes to the current level's spawn point with that
+ * level's model active -- or, when the D_80075F20 spawn override is
+ * enabled, to the active object's position plus the override offset
+ * with the override's model active. Per-level camera adjustments
+ * (func_8025C8FC) run last, and the camera position is copied to
+ * D_80074F70.
+ */
 void start_level_and_place_camera(void) {
     func_802D0850(D_20A0B0);
     gLevelId = gEffectState;
@@ -72,20 +86,20 @@ void start_level_and_place_camera(void) {
         break;
     }
     load_level(gLevelId);
-    if (D_80075F20.flag == 0) {
-        P_5CAA4 *p;
-        u8 id = gLevels[gLevelId].id;
-        gCamera.unk71 = id;
-        set_active_model(gObjectList, id, 1);
-        p = gCurrentLevel;
-        gCamera.pos.x = p->pos.x;
-        gCamera.pos.y = p->pos.y;
-        gCamera.pos.z = p->pos.z;
-        gCamera.vy = p->unk30;
+    if (D_80075F20.enabled == 0) {
+        LevelSpawnPoint *spawnPoint;
+        u8 levelModelId = gLevels[gLevelId].modelId;
+        gCamera.activeModelId = levelModelId;
+        set_active_model(gObjectList, levelModelId, 1);
+        spawnPoint = gCurrentLevel;
+        gCamera.pos.x = spawnPoint->pos.x;
+        gCamera.pos.y = spawnPoint->pos.y;
+        gCamera.pos.z = spawnPoint->pos.z;
+        gCamera.vy = spawnPoint->vy;
         gCamera.vx = gCamera.vz = 0.0f;
     } else {
-        gCamera.unk71 = D_80075F20.id;
-        set_active_model(gObjectList, D_80075F20.id, 1);
+        gCamera.activeModelId = D_80075F20.modelId;
+        set_active_model(gObjectList, D_80075F20.modelId, 1);
         gCamera.pos.x = D_80075F20.x + gActiveObject->pos.x;
         gCamera.pos.y = D_80075F20.y + gActiveObject->pos.y;
         gCamera.pos.z = D_80075F20.z + gActiveObject->pos.z;

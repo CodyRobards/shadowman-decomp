@@ -1,5 +1,5 @@
-s32 func_80226F54(s32);
-s16 func_80221990(s32 arg0, u8 *arg1, u8 *arg2, s16 *arg3)
+s32 text_delimiter_code(s32);
+s16 get_next_text_word(s32 arg0, u8 *arg1, u8 *arg2, s16 *arg3)
 {
   s16 var_s4;
   s16 var_s5;
@@ -16,7 +16,7 @@ s16 func_80221990(s32 arg0, u8 *arg1, u8 *arg2, s16 *arg3)
     for (;;)
     {
       temp_s2 = ((long) var_s0) & 0xFF;
-      if (func_80226F54(temp_s2) == 0)
+      if (text_delimiter_code(temp_s2) == 0)
       {
         *arg2 = var_s0;
  do { arg2 += 1; } while (0);

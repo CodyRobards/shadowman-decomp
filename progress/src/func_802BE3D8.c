@@ -45,7 +45,7 @@ M2C_UNK func_802BAB68();                            /* extern */
 M2C_UNK update_camera_follow();                            /* extern */
 M2C_UNK prepare_camera_contact_query();                            /* extern */
 M2C_UNK func_802BBAE4();                            /* extern */
-M2C_UNK func_802BBAEC();                            /* extern */
+M2C_UNK update_camera_contact_yaw();                            /* extern */
 M2C_UNK try_player_approach();                            /* extern */
 M2C_UNK func_802BC2F4();                            /* extern */
 M2C_UNK func_802BC8F0(M2C_UNK);                     /* extern */
@@ -464,7 +464,7 @@ block_19:
                 func_802CC1F0();
             }
             func_802BD2B0();
-            func_802BBAEC();
+            update_camera_contact_yaw();
             try_player_approach();
             func_802BE2D0();
             zp = (f32 *)&gMotionAccum;

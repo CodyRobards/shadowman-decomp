@@ -26,30 +26,36 @@ extern char gCameraMotion[];
 extern s16 D_8007553A;
 extern Rec_BAEC gCamera;
 
-void func_802BBAEC(void) {
+/**
+ * Handles camera contact: probes from the camera position, then traces in mode 3 toward the
+ * camera-matrix-transformed offset point; on a hit it sets the camera yaw (+0x1C) from the hit
+ * object's longest edge (adding the sub-object yaw for type-2 parents) and starts the matching camera
+ * motion 0x17/0x18/0x19, otherwise it sets D_8007553A to 0x4A.
+ */
+void update_camera_contact_yaw(void) {
     Vec3_BAEC v;
     Vec3_BAEC out;
     Vec3_BAEC *src;
     f32 (*m)[3];
     Rec_BAEC *rec;
-    f32 k;
-    f32 ky;
+    f32 probeRadius;
+    f32 upOffset;
     f32 x;
-    f32 f;
+    f32 hitYaw;
 
     if (gContacts.unkB0 != 0 && gContacts.unkC6 != 0 && (gActorSlots.unk18 == 0 || gActorSlots.unk8 == 0)) {
         rec = &gCamera;
         v = rec->pos;
         v.y += *(f32 *)0x217FE4;
         v.z += *(f32 *)0x217FE8;
-        k = *(f32 *)0x217FE8;
-        v.x += k;
-        trace_collision(&rec->pos, &v, k);
+        probeRadius = *(f32 *)0x217FE8;
+        v.x += probeRadius;
+        trace_collision(&rec->pos, &v, probeRadius);
         if (gSweepState.unk78 == 0) {
             src = &v;
-            ky = *(f32 *)0x217FEC;
+            upOffset = *(f32 *)0x217FEC;
             v.x = 0.0f;
-            v.y = ky;
+            v.y = upOffset;
             v.z = *(f32 *)0x217FF0;
             m = rec->m;
             out.x = src->y * m[0][1] + src->z * m[0][2];
@@ -60,16 +66,16 @@ void func_802BBAEC(void) {
             out.z += rec->pos.z;
             x = v.x;
             v = rec->pos;
-            v.y += ky;
+            v.y += upOffset;
             rec->unk10 = x;
             gTraceMode = 3;
-            trace_collision(&v, &out, k);
+            trace_collision(&v, &out, probeRadius);
             gActiveModel = gSweepState.unk8C;
             if (gSweepState.unk90 != 0 && gSweepState.unk78 != 0) {
-                f = get_object_longest_edge_yaw(gSweepState.unk90);
-                rec->unk1C = f;
+                hitYaw = get_object_longest_edge_yaw(gSweepState.unk90);
+                rec->unk1C = hitYaw;
                 if (gSweepState.unk98 != 0 && gSweepState.unk98->unk18 == 2) {
-                    rec->unk1C = f + gSweepState.unk98->unk8->unk1C;
+                    rec->unk1C = hitYaw + gSweepState.unk98->unk8->unk1C;
                 }
                 if (gActorSlots.unk8 == 0) {
                     if (gActorSlots.unk18 == 0) {

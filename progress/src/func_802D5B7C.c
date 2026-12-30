@@ -1,6 +1,6 @@
 extern u8 *func_80106930(s32, s16);
 extern s32 func_8011BF70(u8 *, u8 *);
-extern s32 func_80226F54(u8);
+extern s32 text_delimiter_code(u8);
 extern void func_802D5C90(u8 *, u8 *);
 extern u8 D_21B19C[];
 
@@ -29,7 +29,7 @@ void func_802D5B7C(s32 arg0, s16 arg1) {
             } else {
                 while (*s++ != '\n') {
                 }
-                while (func_80226F54(*s) != 0) {
+                while (text_delimiter_code(*s) != 0) {
                     s++;
                 }
                 func_802D5C90(buf, s);

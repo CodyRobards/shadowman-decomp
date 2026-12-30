@@ -18,7 +18,7 @@ typedef struct { s32 a; s32 b; Vec3 *v; s32 c; s32 d; } T45930;
 extern s32 D_8007C2D0;
 extern f32 D_80045B54;
 extern f32 D_80045B58;
-extern SBF58 D_8007BF58;
+extern SBF58 gScriptQueueState;
 extern T45930 D_80045930[];
 extern char D_8007C140[];
 extern char D_800753E8[];
@@ -60,7 +60,7 @@ void dispatch_camera_update(void)
         break;
     case 1:
         func_802D2688();
-        camA = &D_8007BF58;
+        camA = &gScriptQueueState;
         func_802D27D0();
         fromPos = camA->position;
         toPos = *D_80045930[camA->targetIndex].v;
@@ -78,7 +78,7 @@ void dispatch_camera_update(void)
         break;
     case 3:
         func_802D2688();
-        camB = &D_8007BF58;
+        camB = &gScriptQueueState;
         func_802D27D0();
         fromPos = camB->position;
         toPos = *D_80045930[camB->targetIndex].v;
@@ -91,7 +91,7 @@ void dispatch_camera_update(void)
         break;
     case 4:
         func_802D25C0();
-        camC = &D_8007BF58;
+        camC = &gScriptQueueState;
         fromPos = camC->pointA;
         toPos = camC->pointB;
         calcAnglesToTarget(&fromPos.x, &toPos.x, &camC->anglesFromPoints.x);
@@ -104,7 +104,7 @@ void dispatch_camera_update(void)
 
     if (D_80045B54 > 0.0f) {
         f64 angleBefore;
-        SBF58 *cam = &D_8007BF58;
+        SBF58 *cam = &gScriptQueueState;
         angleBefore = cam->shakeAngle;
         cam->shakeAngle = angleBefore + math_sin_double(D_80045B58) * D_80045B54;
         D_80045B54 *= *(f32 *)0x218C94;
@@ -115,7 +115,7 @@ void dispatch_camera_update(void)
     }
     if (D_80045B54 > 0.0f) {
         f64 angleBefore;
-        SBF58 *cam = &D_8007BF58;
+        SBF58 *cam = &gScriptQueueState;
         angleBefore = cam->shakeAngle;
         cam->shakeAngle = angleBefore + math_sin_double(D_80045B58) * D_80045B54;
         D_80045B54 *= *(f32 *)0x218CA0;

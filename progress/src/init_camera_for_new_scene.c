@@ -16,8 +16,8 @@ extern s32 gCameraSnapFrames;
 extern s32 gQueuedActors;
 extern s32 D_80044E88;
 extern s32 D_800458F0;
-extern s8 D_80045C48;
-extern s32 D_80045C4C;
+extern s8 gScriptFadeActive;
+extern s32 gScriptFadeValue;
 extern s32 D_80045F80;
 extern s32 D_8004AEB4;
 extern u16 D_8004DF18;
@@ -120,8 +120,8 @@ s32 init_camera_for_new_scene(void) {
     if ((assetId != 0xF) && ((s16) *(volatile u16 *) &D_8004DF18 != 0x10) && (gGameMode != 5)) {
         func_80107D8C(0x28, -1, 1, 0x7F);
     }
-    D_80045C48 = 0;
-    D_80045C4C = 0;
+    gScriptFadeActive = 0;
+    gScriptFadeValue = 0;
     D_800458F0 = 1;
     D_8002C1BC = 1;
     D_80052778 = &D_2D6340;

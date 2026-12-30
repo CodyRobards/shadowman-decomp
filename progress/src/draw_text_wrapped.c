@@ -1,9 +1,9 @@
 typedef struct { u8 r, g, b, a; } Color221A50;
-s16 func_80221990(s32, u8 *, u8 *, s16 *);
-u8 *func_8011BFB0(u8 *, u8 *);
+s16 get_next_text_word(s32, u8 *, u8 *, s16 *);
+u8 *copy_cstring(u8 *, u8 *);
 void draw_text(u8 *, u8 *, s16, s16, u16, Color221A50, f32, f32);
 
-void func_80221A50(u8 *font, u8 *text, s16 x, s16 y, u16 flags, Color221A50 color, f32 sx, f32 sy, s16 width)
+void draw_text_wrapped(u8 *font, u8 *text, s16 x, s16 y, u16 flags, Color221A50 color, f32 sx, f32 sy, s16 width)
 {
     u8 line[0x100];
     u8 word[0x100];
@@ -46,14 +46,14 @@ void func_80221A50(u8 *font, u8 *text, s16 x, s16 y, u16 flags, Color221A50 colo
             text++;
             break;
         default:
-            len = func_80221990((s32)font, text, word, &size);
+            len = get_next_text_word((s32)font, text, word, &size);
             if (width < count + len) {
                 draw_text(font, line, x, y, flags, color, sx, sy);
                 dst = line;
                 count = 0;
                 y += font[0] & 0x7F;
             }
-            func_8011BFB0(dst, word);
+            copy_cstring(dst, word);
             count += len;
             dst += size;
             text += size;

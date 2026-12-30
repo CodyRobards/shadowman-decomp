@@ -2,14 +2,14 @@
 #define READ_T() ch = *input++; do { ch = ch ? (charsRead++, ch) : 0; } while (0)
 #define NEXT_ARG(type) ((type *)(++*args)[-1])
 s32 func_80226F38(s32);
-s32 func_80226F54(s32);
+s32 text_delimiter_code(s32);
 s32 func_80226FC8(s32);
 s32 func_80226FE0(s32);
 u32 func_80227024(u32);
 u8 *str_chr(u8 *, s32);
 s32 func_8011C6D0(u8 *, u8 **, s32);
 u32 func_8011C8B0(u8 *, u8 **, s32);
-f64 func_8011C0B0(u8 *, u8 **);
+f64 parse_decimal_double(u8 *, u8 **);
 s32 func_80227064(u8 *input, u8 *format0, void ***args)
 {
   u8 *format;
@@ -63,9 +63,9 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
       {
         break;
       }
-      if (func_80226F54(conversion))
+      if (text_delimiter_code(conversion))
       {
-        while (func_80226F54(ch))
+        while (text_delimiter_code(ch))
         {
           READ_T();
         }
@@ -140,7 +140,7 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
     conversion = *(format++);
     if (((conversion != '[') && (conversion != 'c')) && (conversion != 'n'))
     {
-      while (func_80226F54(ch))
+      while (text_delimiter_code(ch))
       {
         READ_INPUT();
       }
@@ -224,7 +224,7 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
       {
         return assigned;
       }
-        while (!func_80226F54(ch))
+        while (!text_delimiter_code(ch))
       {
         if (assign)
         {
@@ -491,7 +491,7 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
         return assigned;
       }
         *end = 0;
-        realValue = func_8011C0B0(buffer, &end);
+        realValue = parse_decimal_double(buffer, &end);
         if (end == buffer)
       {
         return assigned;

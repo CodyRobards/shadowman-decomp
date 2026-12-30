@@ -10,10 +10,10 @@ void offset_in_view_space(f32 *, s32);
 void init_effect_channel(s32, s8);
 void set_effect_channel_flag(s32, s8);
 void spawn_effect_at(void *, void *, void *, s32, s32, s32);
-extern u8 D_0021790C[];
+extern u8 gCameraAimEffectDefs[];
 extern f32 D_0020DEC0;
-extern u8 D_80030E8C[];
-extern u8 D_80030E98[];
+extern u8 gCameraAimAnchor0[];
+extern u8 gCameraAimAnchor1[];
 extern s32 D_800458F0;
 extern Vec3_6554C *gView;
 extern Ovr_6554C gSweepState;
@@ -43,10 +43,10 @@ void func_8026554C(s32 arg0) {
 
     switch (arg0) {
     case 0:
-        transform_motion_point(&gCameraMotion, 9, D_80030E8C, &pos);
+        transform_motion_point(&gCameraMotion, 9, gCameraAimAnchor0, &pos);
         break;
     case 1:
-        transform_motion_point(&gCameraMotion, 0xD, D_80030E98, &pos);
+        transform_motion_point(&gCameraMotion, 0xD, gCameraAimAnchor1, &pos);
         break;
     }
     speed = *(f32 *)0x20DEC0;
@@ -89,8 +89,8 @@ void func_8026554C(s32 arg0) {
             pos.z = gSweepState.pos.z;
         }
     }
-    spawn_effect_at(&pos, &dir, D_0021790C, 0, 0, 0);
-    spawn_effect_at(&pos, &dir, D_0021790C + 0x120, 0, 0, 0);
+    spawn_effect_at(&pos, &dir, gCameraAimEffectDefs, 0, 0, 0);
+    spawn_effect_at(&pos, &dir, gCameraAimEffectDefs + 0x120, 0, 0, 0);
     init_effect_channel(arg0, 1);
     set_effect_channel_flag(arg0, 0);
 }

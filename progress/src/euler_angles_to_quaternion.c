@@ -3,6 +3,11 @@ f32 math_sin(f32);
 
 typedef struct { f32 w, x, y, z; } Quat_8023FF04;
 
+/**
+ * Converts angles[3] (degrees, scaled to radians) to a quaternion for the axis order in `order`: 0-5
+ * select which angle feeds each rotation axis, 6-11 yield the identity quaternion, and order >= 12
+ * repeats 0-5 with the vector part negated (the conjugate rotation).
+ */
 void euler_angles_to_quaternion(f32 *angles, Quat_8023FF04 *out, s32 order) {
     Quat_8023FF04 q;
     f32 a, b, c;

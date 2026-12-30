@@ -33,7 +33,7 @@ typedef struct ObjB {
     u8 r, g, b, pad6B[7];
     u8 flags;
 } ObjB;
-s32 func_80237428(void);
+s32 find_free_entity_slot(void);
 extern s32 gFrameCount;
 extern Glow *gEntityPool;
 extern ObjB *D_8007BAF4;
@@ -56,7 +56,7 @@ void func_80237884(void) {
             if (a->flags & 1) {
                 g = a->glow;
                 if (g == NULL) {
-                    idx = func_80237428();
+                    idx = find_free_entity_slot();
                     if (idx == -1) {
                         return;
                     }
@@ -91,7 +91,7 @@ void func_80237884(void) {
             if (b->flags & 4) {
                 g = b->glow;
                 if (g == NULL) {
-                    idx = func_80237428();
+                    idx = find_free_entity_slot();
                     if (idx == -1) {
                         return;
                     }

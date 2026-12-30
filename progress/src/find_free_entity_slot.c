@@ -1,7 +1,7 @@
 extern u32 gEntityPoolCount;
 extern char *gEntityPool;
 
-s32 func_80237428(void) {
+s32 find_free_entity_slot(void) {
     u32 i = 0;
     u32 n;
     char *p;

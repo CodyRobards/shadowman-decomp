@@ -1,4 +1,4 @@
-s32 func_80226F54(s32 arg0) {
+s32 text_delimiter_code(s32 arg0) {
     if (arg0 == 0x20) return 0x20;
     if (arg0 == 0xC) return 0xC;
     if (arg0 == 0xA) return 0xA;

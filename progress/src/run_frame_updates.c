@@ -12,7 +12,7 @@ void func_8025D4C4(void);
 void func_8025D7FC(void);
 void func_8022F084(void);
 
-void func_8025D6EC(void) {
+void run_frame_updates(void) {
     if (gFrameTicks != 0) {
         gOverlayEffectAngle += 1;
     }

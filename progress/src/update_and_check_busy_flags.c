@@ -5,7 +5,7 @@ extern void func_802D6990(void);
 extern void func_802D69E0(void);
 extern s32 D_8007C2A0[];
 
-s32 func_802D688C(void) {
+s32 update_and_check_busy_flags(void) {
     s32 *b;
     s32 var_v1;
 

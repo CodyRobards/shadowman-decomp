@@ -85,7 +85,7 @@ void apply_actor_damage(void);
 void func_8027A428(void);
 void func_8027A7B0(s32, void *);
 void func_8027AAB0(f32, f32, f32, f32);
-void func_8027ACC4(f32, f32, f32);
+void spawn_actor_effect_toward_camera(f32, f32, f32);
 extern f32 fabsf(f32);
 extern f64 fabs(f64);
 
@@ -157,9 +157,9 @@ void func_80279A60(void) {
                 }
                 if (!(gActor->m96 & 3)) {
                     if (gActor->kind == 8) {
-                        func_8027ACC4(*(f32 *)0x214410, *(f32 *)0x214414, -310.0f);
+                        spawn_actor_effect_toward_camera(*(f32 *)0x214410, *(f32 *)0x214414, -310.0f);
                     } else {
-                        func_8027ACC4(*(f32 *)0x214418, *(f32 *)0x21441C, -187.0f);
+                        spawn_actor_effect_toward_camera(*(f32 *)0x214418, *(f32 *)0x21441C, -187.0f);
                     }
                 }
             }

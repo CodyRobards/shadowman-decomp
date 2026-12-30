@@ -20,7 +20,7 @@ extern SC2A0 D_8002C2A0;
 extern SDBD0 gActorSlots;
 extern s32 D_8002DBD4;
 extern s32 D_800458F0;
-extern s32 D_800458F4;
+extern s32 gCurrentActorIndex;
 extern s32 D_80045C40;
 extern s32 D_80052778;
 extern const s32 gObjectList;
@@ -33,8 +33,8 @@ extern S75F58 D_80075F58;
 extern PairBF48 D_8007BF48;
 extern s32 D_8007BF54;
 extern s16 D_8007BF56;
-extern s32 D_8007BF58;
-extern SC440 *D_8007C440;
+extern s32 gScriptQueueState;
+extern SC440 *gScriptActorEntries;
 extern u8 gGameMode;
 
 s32 func_802D1C9C(void) {
@@ -48,7 +48,7 @@ s32 func_802D1C9C(void) {
     D_80052778 = D_8007BF48.unk0;
     gCameraModeIndex = D_8007BF48.unk4;
     set_active_model(gObjectList, D_800755C0.unk19, 1);
-    src = (SBF58 *)&D_8007BF58;
+    src = (SBF58 *)&gScriptQueueState;
     D_80074F70[0] = src->unk1E8[0];
     D_80074F70[1] = src->unk1E8[1];
     D_80074F70[2] = src->unk1E8[2];
@@ -72,22 +72,22 @@ s32 func_802D1C9C(void) {
     }
     func_8022F360();
     func_802D1F00();
-    if (D_8007BF58 != 0) {
-        func_8022FE7C(D_8007BF58);
-        D_8007BF58 = 0;
+    if (gScriptQueueState != 0) {
+        func_8022FE7C(gScriptQueueState);
+        gScriptQueueState = 0;
     }
     func_8023040C(1);
     if (func_80108B80() == 0) {
         func_80107D8C(0x32, D_8007BF56, 1, 0x7F);
     }
     D_8007BF54 = -1;
-    if (D_800458F4 >= 0) {
-        cb = D_8007C440[D_800458F4].unk8;
+    if (gCurrentActorIndex >= 0) {
+        cb = gScriptActorEntries[gCurrentActorIndex].unk8;
         if (cb != NULL) {
-            cb(D_800458F4);
-            if (D_8007BF58 != 0 && (u32)(gGameMode - 4) < 2) {
-                func_8022FE7C(D_8007BF58);
-                D_8007BF58 = 0;
+            cb(gCurrentActorIndex);
+            if (gScriptQueueState != 0 && (u32)(gGameMode - 4) < 2) {
+                func_8022FE7C(gScriptQueueState);
+                gScriptQueueState = 0;
             }
         }
     }

@@ -12,7 +12,7 @@ typedef struct TextLine {
 typedef struct { u8 pad[0x8E]; u8 language; } TextSettings;
 extern u8 *gFonts[];
 extern TextSettings gEffectState;
-void func_80221A50(u8 *, s32, s16, s16, u8, TextColor, f32, f32, s16);
+void draw_text_wrapped(u8 *, s32, s16, s16, u8, TextColor, f32, f32, s16);
 void draw_text(u8 *, s32, s16, s16, u8, TextColor, f32, f32);
 f32 get_menu_alpha(void *, s16);
 void get_menu_scale(void *, s16, f32 *, f32 *);
@@ -50,7 +50,7 @@ void draw_menu_text_list(void *arg0, TextLine *line, s16 arg2) {
                 y = line->y;
             }
             if (line->width != 0) {
-                func_80221A50(font, line->image[gEffectState.language], x, y, line->unk1C, color, px, py, line->width);
+                draw_text_wrapped(font, line->image[gEffectState.language], x, y, line->unk1C, color, px, py, line->width);
             } else {
                 draw_text(font, line->image[gEffectState.language], x, y, line->unk1C, color, px, py);
             }

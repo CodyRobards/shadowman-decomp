@@ -1,4 +1,4 @@
-void func_80108630();
+void update_sound_player();
 void func_80108CDC();
 void func_8010B354();
 s32 func_801176C0(s32);
@@ -21,7 +21,7 @@ s32 func_8010B054(s32 *arg0, s32 *arg1)
   s32 end;
   s32 *blk;
 
-  func_80108630();
+  update_sound_player();
   if (arg1 != NULL)
   {
     receiveMessage(D_8004EB10, 0, 1);

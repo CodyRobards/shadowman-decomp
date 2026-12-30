@@ -1,10 +1,10 @@
 typedef struct { unsigned char pad_0[4]; short field_4; unsigned short field_6; } Rec;
-extern void *func_8021E320(s32);
-extern void *D_800569C0;
+extern void *allocBuffer(s32);
+extern void *gSpriteListHead;
 extern void *D_800569C4;
 extern void *D_800569C8;
 
-void *func_8021F804(void) {
+void *alloc_sprite_record(void) {
     void *var_a1;
     void *tmp;
     if (D_800569C8 != NULL) {
@@ -15,19 +15,19 @@ void *func_8021F804(void) {
             D_800569C8 = NULL;
         }
     } else {
-        tmp = func_8021E320(0x1C08);
+        tmp = allocBuffer(0x1C08);
         var_a1 = NULL;
         if (tmp != NULL) {
             ((Rec *)tmp)->field_6 = 1;
             ((struct { void *next; } *)tmp)->next = NULL;
             ((Rec *)tmp)->field_4 = 0x100;
-            if (D_800569C0 != NULL) {
+            if (gSpriteListHead != NULL) {
                 void *old = D_800569C4;
                 D_800569C4 = tmp;
                 *(void **)old = tmp;
             } else {
                 D_800569C4 = tmp;
-                D_800569C0 = tmp;
+                gSpriteListHead = tmp;
             }
             var_a1 = (char *)tmp + 8;
             D_800569C8 = (char *)tmp + 0x24;

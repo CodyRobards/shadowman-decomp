@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern int gFrameTicks;
 s32 playSound();
-s32 func_80237428();
+s32 find_free_entity_slot();
 s32 flag_is_set();
 extern s32 D_8002D4B4;
 extern s32 gActiveModelId;
@@ -159,7 +159,7 @@ state3:
     case 4:
         shot = M2C_FIELD(state, void **, 0x10);
         if ((M2C_FIELD(puzzle, s8 *, 0x71) == gActiveModelId) && (gEntityPool == M2C_FIELD(gCurrentLevel, s32 *, 0x10)) && ((shot == NULL) || (M2C_FIELD(shot, s32 *, 0x2C) != trigger))) {
-            slot = func_80237428();
+            slot = find_free_entity_slot();
             if (slot != -1) {
                 zero = *(f32 *)0x203820;
                 shot = gEntityPool + (slot * 0x5C);

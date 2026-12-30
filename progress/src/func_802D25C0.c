@@ -9,10 +9,10 @@ typedef struct {
     f32 t1;
 } S25C0;
 extern f32 gFrameDelta;
-extern S25C0 D_8007BF58;
+extern S25C0 gScriptQueueState;
 
 void func_802D25C0(void) {
-    S25C0 *s = &D_8007BF58;
+    S25C0 *s = &gScriptQueueState;
     if (s->t0 > 0.0f) {
         s->q0[0] += s->w0[0] * gFrameDelta;
         s->q0[1] += s->w0[1] * gFrameDelta;

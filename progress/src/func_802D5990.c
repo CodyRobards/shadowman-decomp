@@ -14,7 +14,7 @@ typedef struct
   s32 unk0;
   u8 *unk4;
 } S80045C80;
-s32 func_80226F54(u8);
+s32 text_delimiter_code(u8);
 u8 func_80226FB0(u8);
 void func_8022702C(u8 *, void *, void *);
 u8 func_802D2130(u8);
@@ -44,12 +44,12 @@ void func_802D5990(s32 arg0)
         n = inline_fn(temp - '0', '0', s[6]);
         temp = s[7];
         func_8022702C(s, D_21B198, &D_8007D100[n]);
-        while (func_80226F54(*s) == 0)
+        while (text_delimiter_code(*s) == 0)
         {
           s++;
         }
 
-        while (((func_80226F54(*s) != 0) && ((*s) != 0xD)) && ((*s) != 0))
+        while (((text_delimiter_code(*s) != 0) && ((*s) != 0xD)) && ((*s) != 0))
         {
           s++;
         }
@@ -64,7 +64,7 @@ void func_802D5990(s32 arg0)
         }
 
         D_8007D100[n].unkC = &D_80045930[kind];
-        while (func_80226F54(*s) != 0)
+        while (text_delimiter_code(*s) != 0)
         {
           s++;
         }

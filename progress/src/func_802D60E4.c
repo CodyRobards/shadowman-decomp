@@ -1,4 +1,4 @@
-s32 func_8011BFB0();
+s32 copy_cstring();
 s32 func_8011C070();
 s32 func_802D5FA4();
 extern char D_21B1B8[];
@@ -27,7 +27,7 @@ void func_802D60E4(s32 arg0, s32 arg1)
   buf[n + 2] = 0;
   n = str_len(buf);
   *((struct S2 *) (&buf[n])) = *((struct S2 *) D_21B1C0);
-  func_8011BFB0(&buf[str_len(buf)], arg1 + 1);
+  copy_cstring(&buf[str_len(buf)], arg1 + 1);
   {
     char *p = buf;
     n = str_len(p);

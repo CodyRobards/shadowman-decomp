@@ -15,7 +15,7 @@ extern ViewportData D_80059820[];
     _g->w0 = 0xED000000 | (((s32)((f32)(ulx) * 4.0F) & 0xFFF) << 12) | ((s32)((f32)(uly) * 4.0F) & 0xFFF); \
     _g->w1 = ((mode) << 24) | (((s32)((f32)(lrx) * 4.0F) & 0xFFF) << 12) | ((s32)((f32)(lry) * 4.0F) & 0xFFF); }
 
-void func_8022ECC0(s16 arg0, s16 arg1) {
+void set_letterbox(s16 arg0, s16 arg1) {
     ViewportData *vp;
     s16 x; s32 y;
     s16 top, bottom;

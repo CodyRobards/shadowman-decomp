@@ -22,7 +22,7 @@ typedef struct {
 } MenuState;
 
 extern s32 sprintf(char *, const char *, ...);
-extern void func_8011BFB0(char *, const char *);
+extern void copy_cstring(char *, const char *);
 extern void queue_sprite_quad(f32, f32, f32, f32, f32, f32,
                          s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void draw_text(const void *, char *, s32, s32, s32, Color, f32, f32);
@@ -82,7 +82,7 @@ void func_8025E214(void) {
         case 0:
             if (D_80030630[D_80074C36].count != -1) {
                 sprintf(text, D_20B078, D_80030630[D_80074C36].names[menuLanguage], D_80030630[D_80074C36].count);
-} else if (D_80030630[D_80074C36].id == 7) { if (D_80074C32 == 2) { func_8011BFB0(text, D_80030BD4[menuLanguage]); } else { func_8011BFB0(text, D_80030630[D_80074C36].names[menuLanguage]); } } else { func_8011BFB0(text, D_80030630[D_80074C36].names[menuLanguage]); }
+} else if (D_80030630[D_80074C36].id == 7) { if (D_80074C32 == 2) { copy_cstring(text, D_80030BD4[menuLanguage]); } else { copy_cstring(text, D_80030630[D_80074C36].names[menuLanguage]); } } else { copy_cstring(text, D_80030630[D_80074C36].names[menuLanguage]); }
             textY = 205;
             break;
         case 1:

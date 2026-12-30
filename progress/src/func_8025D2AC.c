@@ -21,7 +21,7 @@ void func_80296D8C();
 void func_8029FC10();
 void func_802A6334();
 void func_802B7760();
-void func_802D65E8();
+void render_frame_sprites_and_effect_overlay();
 extern Entry gLevels[];
 extern s32 D_8002C0F0;
 extern s16 gScreenWidth;
@@ -70,7 +70,7 @@ void func_8025D2AC(void) {
         func_8029FC10();
     }
     if (D_800458F0 != 0) {
-        func_802D65E8(0);
+        render_frame_sprites_and_effect_overlay(0);
     }
     func_8022DEB0();
     func_80242E68();

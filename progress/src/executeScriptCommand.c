@@ -31,10 +31,10 @@ extern u8 D_8004ADF8[];
 extern u8 *D_80052778;
 extern void *D_80045930[], *D_80045938, *D_80045A78;
 extern u8 *D_80045AB4;
-extern void *D_8007BF58;
+extern void *gScriptQueueState;
 extern u8 gDirectionalLightColor[3], gAmbientColor[3];
-extern u8 D_8007C2E1, D_8007DB7E, gGameMode, D_80045C48, D_80045C50, D_8002C1BC;
-extern f32 D_80045C4C;
+extern u8 D_8007C2E1, D_8007DB7E, gGameMode, gScriptFadeActive, D_80045C50, D_8002C1BC;
+extern f32 gScriptFadeValue;
 extern s16 D_8004E050;
 extern s32 D_8007DC08;
 
@@ -262,16 +262,16 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_80268ED8(3, 0);
         return cmd->next;
     case 37:
-        D_80045C48 = 1;
-        D_80045C4C = get_state_value(3) * *(f32 *)0x21ac94;
+        gScriptFadeActive = 1;
+        gScriptFadeValue = get_state_value(3) * *(f32 *)0x21ac94;
         break;
     case 41:
         func_80107D8C(0x28, -1, 1, 0x7f);
         waitPiDmaDone();
         func_8022F360();
-        if (D_8007BF58 != NULL) {
-            func_8022FE7C(D_8007BF58);
-            D_8007BF58 = NULL;
+        if (gScriptQueueState != NULL) {
+            func_8022FE7C(gScriptQueueState);
+            gScriptQueueState = NULL;
         }
         D_8007DC08 = 2;
         D_8002C1BC = 1;

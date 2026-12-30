@@ -80,7 +80,7 @@ extern PuzzleObject ***gObjectListHeads;
 extern PuzzleRoom *gCurrentLevel;
 extern PuzzleEffect *gEntityPool;
 
-extern s32 func_80237428(void);
+extern s32 find_free_entity_slot(void);
 extern void func_80237470(void *);
 extern void update_puzzle_mechanism(void *);
 extern void func_8023B094(void *);
@@ -311,7 +311,7 @@ s32 __repair_phase_i;
     effect = state->effect;
     if (model->room == gActiveModelId && gEntityPool == gCurrentLevel->effects &&
         (!effect || effect->owner != object)) {
-        slot = func_80237428();
+        slot = find_free_entity_slot();
         if (slot != -1) {
             f32 x, y, z;
             f32 prevX, prevY, prevZ;

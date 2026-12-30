@@ -1,6 +1,6 @@
 f64 func_8011C4D0(f64);
 f64 func_8011C5E0(f64);
-f64 func_8011C350(f64 x, f64 y)
+f64 pow_double_value(f64 x, f64 y)
 {
   f64 z;
   s32 n;

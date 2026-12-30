@@ -8,8 +8,8 @@ extern void func_8022F17C(u8);
 typedef struct { s32 size; s32 pad; } Sz802D1F64;
 typedef struct { s32 *head; s32 *count; } Hd802D1F64;
 extern Sz802D1F64 D_002188A0[];
-extern s32 D_80045F84, D_80045F88, D_8004AE18;
-extern Hd802D1F64 D_8007BF58;
+extern s32 gPendingScriptCommand, gPendingScriptCommandIndex, D_8004AE18;
+extern Hd802D1F64 gScriptQueueState;
 s32 func_802D1F64(void *arg0, s16 arg1) {
     s32 n, type;
     s32 *p;
@@ -21,10 +21,10 @@ s32 func_802D1F64(void *arg0, s16 arg1) {
     q = (u8 *)(p + 4);
     func_802D5B40();
     n = 0;
-    D_8007BF58.head = p;
-    D_8007BF58.count = p + 3;
-    D_80045F88 = p[1];
-    D_80045F84 = p[2] + (s32)q;
+    gScriptQueueState.head = p;
+    gScriptQueueState.count = p + 3;
+    gPendingScriptCommandIndex = p[1];
+    gPendingScriptCommand = p[2] + (s32)q;
     if (p[3] > 0) do {
         type = *(s32 *)q;
         switch (type) {
@@ -41,6 +41,6 @@ s32 func_802D1F64(void *arg0, s16 arg1) {
         }
         n++;
         q += D_002188A0[type].size;
-    } while (n < *D_8007BF58.count);
+    } while (n < *gScriptQueueState.count);
     return 1;
 }

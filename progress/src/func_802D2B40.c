@@ -4,7 +4,7 @@ s32 func_80263C5C();
 s32 init_camera_for_new_scene();
 s32 func_802D1F64();
 s32 func_802D6260();
-extern s32 D_800458F4;
+extern s32 gCurrentActorIndex;
 extern s32 D_80045B64[];
 extern char D_8004AE10[];
 extern s32 gLevelId;
@@ -13,7 +13,7 @@ extern void *D_8007C324;
 extern s8 D_8007C328;
 extern u16 gAssetId;
 extern s32 D_8007C33C;
-extern s32 D_8007C440;
+extern s32 gScriptActorEntries;
 extern s32 D_8007DA70[];
 
 void func_802D2B40(s32 arg0) {
@@ -31,7 +31,7 @@ void func_802D2B40(s32 arg0) {
         base = D_80045B64[gLevelId];
         e = (s32 *)(arg0 * 0x14 + base);
         cb = (s32 (*)(void *))e[0];
-        D_8007C440 = base;
+        gScriptActorEntries = base;
         if (cb != NULL) {
             gAssetId = ((u16 *)e)[2];
             D_8007C324 = e;
@@ -42,10 +42,10 @@ void func_802D2B40(s32 arg0) {
                     i--;
                 } while (i >= 0);
                 if (func_802D1F64(D_8004AE10, (s16)gAssetId) != 0) {
-                    if (((s32 *)(arg0 * 0x14 + D_8007C440))[3] != 0) {
-                        func_80263C5C(((s32 *)(arg0 * 0x14 + D_8007C440))[3]);
+                    if (((s32 *)(arg0 * 0x14 + gScriptActorEntries))[3] != 0) {
+                        func_80263C5C(((s32 *)(arg0 * 0x14 + gScriptActorEntries))[3]);
                     }
-                    D_800458F4 = arg0;
+                    gCurrentActorIndex = arg0;
                     init_camera_for_new_scene();
                     D_8007C33C = 0;
                 }

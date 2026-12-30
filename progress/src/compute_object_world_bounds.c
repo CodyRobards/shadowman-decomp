@@ -1,5 +1,5 @@
 void transformVector(f32, f32, f32, void *, void *);
-void func_802534E0(void *arg0, void *arg1)
+void compute_object_world_bounds(void *arg0, void *arg1)
 {
   int lit;
   s32 sp18[3];
