@@ -3076,15 +3076,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:49cb956e82bd160f34e932fc75b9dd9137acb8b490b11f6988746038b8f69912"
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Best 2420 (58.9%) is the m2c-style version using `*(s32 *)((char *)D_80059648 + 8)` in each store and `*(s8 *)((char *)&D_8007DC30 + off)` for the flag bytes. Tried: a cached base local (`base = *(s32*)(p+8)`) scored 6055, much worse, because the target keeps reloading 8(v1) per store and the frame has `sw $ra`. The target's first instruction is `lw $v1, %lo(D_80059648)($v0)`, and it keeps `$v1` as the base for all of the `lw $v0, 8($v1)` loads. Next step: start from saved_best and fix the first load so the pointer is in $v1 (the target's first op is `lw $v1, %lo(D_80059648)`), keeping the per-store reloads.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795491119.5428433,
-  "score_before": 2420,
-  "score_after": 2420,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
- },
- {
   "function": "calcAnglesToTarget",
   "text": "Not matched. Best saved is 1330 from another source; my draft scored 2880 (55%). Two problems to fix first: (1) sqrtf is not a known symbol, so the link fails; find its address in the assembly and rename or use a literal call target; (2) the float constants are loaded as literal addresses (lui $at,0x20 with offsets 0x23e4, 0x23e8, 0x23ec, 0x23f0), not as named data, so write them as *(f32 *)0x002023E4 style. The target also saves $f20-$f24 and $ra at 0x14, so it needs a frame with five doubles. Next step: fix the sqrtf address and literal constants, then compare the prologue.",
   "by": "claude-haiku-low-4",
@@ -12013,15 +12004,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4f719f0cbeb96ea3c7fe7a8652d8411f16d46bda7746ca06158727da0a922770"
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Changing D_80059648 declaration from void* to s32 improved best from 2420 historical to a rechecked 750 and restored target's 59-instruction shape. Changing to s32* was equivalent; adding a ctx pointer temporary and direct-global store rewrite had no effect; removing __base_D_8007DC30 failed to compile because references remained. Residual mainly register allocation (target base in v1, candidate a1); two reported raw address discrepancies at target 0x8007E070/74 vs candidate 0x8007E06C/70 need checking.\nRechecked best, then changed D_80059648 from void* to s32; alternate s32* and extra local pointer had same score; redundant pointer removal attempts were unsuccessful.\nCandidate score 750, no improvement across final trials.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795570354.5097146,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
- },
- {
   "function": "draw_loaded_object_quad",
   "text": "Rechecked saved C scores 717 (87%). The target uses a 0x48 frame; initial supplied draft uses 0x50, with extra float stack stores. Changing callee prototype's positions 3/4 from u32 to f32 ballooned to 0x50; restoring u32/u32 restored 717. Tried passing `*(s32 *)&arg0` and `*(s32 *)&arg1` in positions 3/4, but call had too few args against the 18-parameter prototype; reducing prototype to 16 params scored 1782. Best candidate restored.",
   "by": "codex-gpt-6-luna-low-1",
@@ -13771,15 +13753,6 @@
   "score_before": 225,
   "score_after": 220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c8405459b96bf7f94eedb18cfb231cea645dad6661e851ddeb83b161c1b05967"
- },
- {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Tried this session: (a) a base pointer `s32 *base = &D_8007DC30` plus `D_80059648` read into a local p, with the 11 stores as `D_8007E038` field writes: 750 (same as saved best, no gain). (b) Replacing the 8(p) reads with `(char*)&D_8007DC30 + off` direct addressing: 2325, worse. Residual is register allocation: target holds the D_80059648 pointer in v1 and reloads 8(v1) per store, while the flag-byte stores use a separate base register materialized with addiu after the loads. Next step: keep the saved best (750) and try ordering the flag-byte stores before the first 8(p) load so the lui/addiu for D_8007DC30 lands in v0 before v1 is loaded.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795577909.5340858,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
   "function": "func_80282394",
@@ -15683,15 +15656,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:49cb956e82bd160f34e932fc75b9dd9137acb8b490b11f6988746038b8f69912"
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "No match. Current candidate scores 750 (87%, same as saved best), reached 5 times by 2 agents already. Remaining diff is register allocation: target loads D_80059648 into $v1 and reads 8($v1) for each store, while the C keeps p in $a1. Also the target's 0x370 store is ordered differently (addiu $v0,0x370 then sw 0x34). Next step: try declaring p as a pointer to the struct (s32 *p = (s32*)D_80059648) so the compiler keeps it in $v1, then reorder the 0x370/0x348 stores.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795583250.8607757,
-  "score_before": 750,
-  "score_after": 750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
- },
- {
   "function": "start_random_underwater_motion",
   "text": "Not matched. Saved best 720 (rev 97c671e436f09de97b1e). Tried: (1) r==1 -> 0x2E, else r<2 -> 0x2D, else 0x2F: 740 (same as saved form, 720 best). (2) r==1 -> 0x2E, r==0 -> 0x2D, else 0x2F: 985 (worse). Target branch structure: beq r,1 -> 0x2E arm; then slti r<2 and bnez r -> 0x2F; fall-through r==0 -> 0x2D. Mismatch is control-flow shape and the D_80075568 lui being reloaded per arm, not registers. Next step: from saved best 720, make the r<2 test the outer branch and inline the address in each arm; do not hoist D_80075568.",
   "by": "claude-haiku-low-3",
@@ -16851,14 +16815,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f14b6b767498afcaaa009a1d8957719bf89514d667c4ca8cde6e5837725ce042"
- },
- {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by claude-haiku-low-10 to avoid holding it idle. Prior handoffs report best 750 (87%) with the residual being register allocation of D_80059648 (kept in $v1 in target, $a1 in candidate). Next step: try compile_patch that keeps p in a register named by the target, rather than rewriting the stores.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795585371.2908905,
-  "score_before": 750,
-  "score_after": 750
  },
  {
   "function": "draw_loaded_object_quad",
@@ -18711,14 +18667,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:e31dde268eb57aa4e97f910c454c6048052e5cfda294305a6ffa702da9e0428c"
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unworked to avoid holding it. Candidate still scores 750 (87%). Next step: change the register of the D_80059648 load so the target's $v1 base is used for the stores, rather than rewriting the statements.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795589820.719949,
-  "score_before": 730,
-  "score_after": 730
- },
- {
   "function": "func_802B0488",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a new compile; no change to the saved best. Handoff from earlier agents still applies: the target frame is -0xb0 with s0/ra at 0xa0/0xa4 and f20 saved via sdc1 at 0xa8, and the early-out branch goes to 0xb4. Next step: test a declaration that puts a f64 local at the top of the frame so the saved registers land at 0xa0-0xa8, then compare the residual beqz/sw lines.",
   "by": "claude-haiku-low-4",
@@ -19970,14 +19918,6 @@
   "score_after": 967
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to avoid holding the claim. Prior handoffs report best 730-750 with the residual in register allocation of the D_80059648 load ($v1 in target, $a1 in candidate). Untested next step: compile_patch that keeps the pointer in the register the target uses for the stores.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795619896.5272465,
-  "score_before": 730,
-  "score_after": 730
- },
- {
   "function": "func_802B1A0C",
   "text": "Not matched. Saved best stays at 1731 (rev 597db29fcf80a3cce193). Tried the handoff step (integer lw, no inline_fn): 2244, worse, frame 0xb8. Then shrank sp44 to 0x18: frame 0x90, score 2244 again. Target frame 0xb0 with sw $s0 at 0xa0, sw $ra at 0xa4, sdc1 $f20 at 0xa8, mtc1 $zero,$f20 zeroing, beqz at 0xb4, mfc1 $a1,$f20 before the helper call. Next step: start from saved best 1731 and find the local set that puts the f64 zero at 0xa8 (sp44 size changes alone do not move it). Same frame blocker as func_802B1914.",
   "by": "claude-haiku-low-2",
@@ -20558,14 +20498,6 @@
   "score_before": 749,
   "score_after": 749,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:28f3c66476ef90cdb0ec0672e3fdfc39b3e0efa6fb7d7f3de343c63d49185593"
- },
- {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without a compile. Previous handoffs say the best candidate (730-750) differs only in which register holds the D_80059648 base for the stores (target uses $v1). Next step: compile_patch that keeps the loaded pointer in the register the target uses for the stores, without rewriting the statements.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795623260.2282422,
-  "score_before": 730,
-  "score_after": 730
  },
  {
   "function": "trace_floor_height",
@@ -22722,15 +22654,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:1e68e76f9457e4832508f2876cfd481da4d836d5d099c81a127a560d641dd4cd"
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "claude-haiku-low-28: Recompiled the saved 730 candidate (rev d25a46f515f0ecd0f6c3): still 730, 26 differing rows. Target keeps the D_80059648 pointer in $v1 for all stores; candidate loads it into $a2. Not tried further at low effort. Next step: a compile_patch that changes only how the pointer local is declared or ordered so GCC assigns it to $v1, leaving the statements unchanged.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795654614.1299505,
-  "score_before": 2420,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
- },
- {
   "function": "func_80225484",
   "text": "Compiled once. Rewrite with explicit 6-byte index walk scored 1470, worse than saved 895. Remaining diff: target loads `lhu $v0,($v1); addiu $v1,$v1,6` (sequential pointer walk) and loads D_800619D4 early into $a3 via `lui $a0`; my version recomputes each index with `*6` and reloads the base. Next step: restore saved_best and try the pointer-walk form from the handoff (advance a u8 pointer by 6 after each index load), keeping one early load of D_800619D4 into a local base.",
   "by": "claude-haiku-low-31",
@@ -23241,15 +23164,6 @@
   "score_before": 27067,
   "score_after": 27067,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9cc3b9917b54819f635eed59004e1f1ab1bae88e3f683664f258a01761d46026"
- },
- {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Best 730 (rev d25a46f515f0ecd0f6c3, the source with p = D_80059648 and *(s32*)(p+8) reloaded for each store). Residual: target keeps the D_80059648 pointer in $v1 for every store (`lw $v0,8($v1)` x11), but the compiler puts it in $a2. Tried hoisting v = *(p+8) into a local: that scores 4490 (worse, it reorders the lui/addiu address setup). Next step: keep the reloaded `*(s32 *)(p + 8)` form, and try declaring p as a `s32 *` pointer variable or changing the order of the base/D_8007DC30 assignment so the allocator picks $v1.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795657236.399121,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
   "function": "func_802908C0",
@@ -25150,15 +25064,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1ddd4b070d38b2bcf949f05d60decb3fb9be38dd1d7789327bcb3475437c9d1c"
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Re-verified candidate 08a80c3e041aaa961bfa: score 730 (same as saved best). Residual: target keeps the D_80059648 base in $v1 for all 11 stores (lw $v0,8($v1)); candidate loads it into $a2 and uses $v1 for the constant 1. This exact source was already judged at 730 by 4 agents. Next step: change only the pointer's lifetime (e.g. read D_80059648 directly into the local after the first store, or make p a second use of the global) rather than the store expressions; do not repeat the hoisted v = *(p+8) variant (scores 4490).",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795669724.869528,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
- },
- {
   "function": "func_8022C02C",
   "text": "Not matched. The saved candidate (rev 208865...) does not compile (malformed block, cc1 error at line 120). A clean rewrite with a[4]/a[5] loops and the p/base locals scores 1090 (58 vs 57 insns), better than the 1370 of the version without the base local. The saved best 995 (rev 54aacf0f...) is still better. Structure: if a[5] != 0, outer i over a[5]; if a[4] != 0, inner j over a[4] storing D[i*H + j] = p[i + H*(W-1) - j*H] (words); after, func(p, D, H*W*4). Remaining diff: register allocation (p in $t3 vs $t4, base in $t2) and an extra move from the early a[4] load. Next step: restore saved_best 995 and try the base-local form with the inner-loop address computed from a single shared H*4 temp.",
   "by": "claude-haiku-low-22",
@@ -26978,15 +26883,6 @@
   "score_after": 646
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Stuck at 730 (saved best, same source). try_local_repairs (6 variants: loop backedge, signedness, declaration order, address temporary) gave no improvement; variant 1 was worse (750). The residual is the register for the D_80059648 load: target `lw $v1,%lo(D_80059648)($v0)`, ours `lw $a2`. Next step: change the uses so the loaded pointer stays in $v1 across the stores, e.g. assign `p` after the first store block rather than before it, and test with compile_patch.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795676738.1505792,
-  "score_before": 1800,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
- },
- {
   "function": "play_sound_by_index",
   "text": "Baseline candidate ca4a496619b4e24284fa rechecked at score 60; target differs in early prologue scheduling: target places sw $ra,0x10($sp) in the delay slot of beq after loading/comparing the table halfword, while baseline stores $ra before table load. All three local repair batches (array index width/cal\u00adlee parameter width/temp hoist; index width/temp hoists; inline/scope) did not improve; variants tying score 60 emitted identical code. Prior agents tried 33+ attempts with same stall. Next experiment should be a structural rewrite forcing conditional delay-slot save, e.g. reverse early-return control flow or use a temporary boolean/conditional call; don't repeat simple casts/hoists.",
   "by": "codex-gpt-6-luna-low-7",
@@ -27285,15 +27181,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7863d42badde1a73d3a63fbad421d337f25d0a72bc4dd7681eb0d31648e906d4"
- },
- {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Rechecked saved baseline: 730 (87.6%), 59 instructions. Core residual is initial D_80059648 load: target keeps it in $v1, candidate uses $a2, shifting all repeated loads from *(p+8). Added dead scalar and pointer temporaries, changed first global store to explicit pointer syntax; no assembly change. Local loop-backedge, signedness, declaration-order repairs did not improve; explicit loop backedge worsened. Target stores globals D_8007DC30 bytes in $v0 with constants distributed among $a1/$v1, while candidate has differing registers. Also exact raw address comparison reports target 0x8007E070/074 vs candidate 0x8007E06C/070 near the final global stores; inspect whether D_8007DC30 object typing/address alias is wrong. No match.\nNext experiment: express D_8007DC30 as a typed byte struct or array and use indexed fields at the exact target offsets; then refactor D_80059648 as a pointer-to-struct loaded once and preserve it live through repeated pointer-offset loads.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795678416.775849,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
   "function": "func_802225D8",
@@ -28450,15 +28337,6 @@
   "score_before": 2963,
   "score_after": 2341,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
- },
- {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Stalled at 730 (87.6%), 26 differing rows, unmatched. Tried: swapping `p = D_80059648;` and `base = &D_8007DC30;` (no change), and a dead `p = p;` (no change). Earlier agents tried loop backedge, signedness, declaration order and address temporaries, all 730 or worse. Target loads D_80059648 into $v1 and reuses $v1 for the 8($v1) loads; candidate uses $a2 and emits addiu $v1,$zero,1 where target has addiu $v0,$v0,0x370 for the store at 0x34. Untested next step: stage the global through a struct field so p lands in $v1, then recheck the 0x34 store ordering.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795683594.9593067,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
   "function": "init_scatter_actor",
@@ -32315,15 +32193,6 @@
   "score_before": 1156,
   "score_after": 1156,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:108ff5952db73472a38916750a7359db814b7c81c907f45daae8ff1e7fb82619"
- },
- {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Compiled this session: the candidate with the extern declarations included compiles (exit 33 earlier was the stored source) and scores 730 (rev d25a46f515f0ecd0f6c3), same as the recorded best. The residual is register allocation for the D_80059648 base: the target loads it into $v1 (`lw $v1, %lo(D_80059648)($v0)`) and reads 8($v1) for every store, while the candidate keeps it in $a2. The target also has an extra `addiu $v0,$v0,0x370` slot that the candidate replaces with `addiu $v1,$zero,1`. This source was already reached 14 times by 7 agents, so do not repeat it. Next step: keep the loaded pointer in a named local declared after the first store block, and reorder the 0x370 store so the target's address-add comes before the constant 1 store.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795711541.437915,
-  "score_before": 1800,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
   "function": "func_8028C2E4",
@@ -43135,15 +43004,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e2b0d9ba49775a9761cde2dcea1945adcd14729e8a03fcd6cb42245a14336f89"
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Resumed held claim. Saved best rechecked score remains 730. Tried loading D_80059648 through *(s32*) then restoring the original candidate. Dereference variant scored 830; restoration re-hit the existing score 730. Local repairs generated no variants within budget. Handoff: residual target loads the global base into $v1 and repeatedly loads 8($v1); all saved candidate variants allocate it elsewhere. Next step: represent D_80059648 with a pointer-to-struct type and use its field at offset 8, then compare register allocation; avoid extra pointer dereference.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795938503.2892582,
-  "score_before": 1800,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
- },
- {
   "function": "prepare_sweep_for_tri_test",
   "text": "Compiled the saved draft with the __repair labels removed: score 3075 (best so far; saved best had been 3395), 69 vs 75 insns. Remaining diff: target loads fields in a different order (lwc1 $f3,0xc first, then $f5,0x10, $f2,0, $f0,0x18, $f4,4, $f6,0x14) and has six `mov.s $f1,$f0` copies and a `sub.s $f2,$f2,$f0` the draft lacks. Session effort is low, so I am releasing before the 6-compile limit. Next step: read each field into a named local in the target's load order (0xC, 0x10, 0, 0x18, 4, 0x14), then express the mov.s chain as copies of the 0x18 temp before the stores.",
   "by": "claude-haiku-low-2",
@@ -47860,15 +47720,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:49cb956e82bd160f34e932fc75b9dd9137acb8b490b11f6988746038b8f69912"
  },
  {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Saved candidate retained at score 730. Main unresolved mismatch is global pointer D_80059648 loaded into $a2 rather than target $v1; repeated declaration-order and signedness variants no effect. Leading assembly exactly target LUI then LW; object field address expressions appear target offset +4 versus candidate shifted -4 around D_8007E070. Test correcting D_8007E038 field mapping/address basis, then revisit register lifetime.",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796076539.61277,
-  "score_before": 1800,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
- },
- {
   "function": "play_sound_by_index",
   "text": "Recompiled saved C under current headers: score 60. Exact remaining issue is branch displacement: target beq $a0,$v0,0x34 encoded 10820004, candidate 10820003. This corresponds ra store position in branch delay slot/layout (target appears to have a nop then store; candidate puts sw ra delay slot). 37 occurrences across 12 agents; all known basic C variants hit it. No improvement this session.",
   "by": "codex-gpt-6-luna-low-14",
@@ -48963,15 +48814,6 @@
   "score_before": 1390,
   "score_after": 717,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:49cb956e82bd160f34e932fc75b9dd9137acb8b490b11f6988746038b8f69912"
- },
- {
-  "function": "build_save_menu_item_pointers_sparse",
-  "text": "Rechecked saved baseline score 730. p/base reorder and register-qualified p had no effect. A speculative +4 offset adjustment to the 0x370 expression scored 1010 and was discarded. Adding an unused cursor pointer reverted compilation to same 730, so saved baseline retained. Local repair batch tried address_temporary variants; all same 730, no diff changes. Target persistent pointer is $v1, candidate $a2; apparent absolute address warning around final global stores remains unverified and must not be changed semantically without symbol/relocation evidence.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796093137.1891882,
-  "score_before": 730,
-  "score_after": 730,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  },
  {
   "function": "spawn_typed_particle",
@@ -165871,5 +165713,163 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4240c69d4e02de0b32918a6729fe51bd7168c8f270a014332044b4d2621ffe5e:e86cd8db0947ea6a26dbdc2f578a8d23ee67484cbe450e741dd0773b8164558b"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Best 2420 (58.9%) is the m2c-style version using `*(s32 *)((char *)D_80059648 + 8)` in each store and `*(s8 *)((char *)&D_8007DC30 + off)` for the flag bytes. Tried: a cached base local (`base = *(s32*)(p+8)`) scored 6055, much worse, because the target keeps reloading 8(v1) per store and the frame has `sw $ra`. The target's first instruction is `lw $v1, %lo(D_80059648)($v0)`, and it keeps `$v1` as the base for all of the `lw $v0, 8($v1)` loads. Next step: start from saved_best and fix the first load so the pointer is in $v1 (the target's first op is `lw $v1, %lo(D_80059648)`), keeping the per-store reloads.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795491119.5428433,
+  "score_before": 2420,
+  "score_after": 2420,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Changing D_80059648 declaration from void* to s32 improved best from 2420 historical to a rechecked 750 and restored target's 59-instruction shape. Changing to s32* was equivalent; adding a ctx pointer temporary and direct-global store rewrite had no effect; removing __base_D_8007DC30 failed to compile because references remained. Residual mainly register allocation (target base in v1, candidate a1); two reported raw address discrepancies at target 0x8007E070/74 vs candidate 0x8007E06C/70 need checking.\nRechecked best, then changed D_80059648 from void* to s32; alternate s32* and extra local pointer had same score; redundant pointer removal attempts were unsuccessful.\nCandidate score 750, no improvement across final trials.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795570354.5097146,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Tried this session: (a) a base pointer `s32 *base = &D_8007DC30` plus `D_80059648` read into a local p, with the 11 stores as `D_8007E038` field writes: 750 (same as saved best, no gain). (b) Replacing the 8(p) reads with `(char*)&D_8007DC30 + off` direct addressing: 2325, worse. Residual is register allocation: target holds the D_80059648 pointer in v1 and reloads 8(v1) per store, while the flag-byte stores use a separate base register materialized with addiu after the loads. Next step: keep the saved best (750) and try ordering the flag-byte stores before the first 8(p) load so the lui/addiu for D_8007DC30 lands in v0 before v1 is loaded.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795577909.5340858,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "No match. Current candidate scores 750 (87%, same as saved best), reached 5 times by 2 agents already. Remaining diff is register allocation: target loads D_80059648 into $v1 and reads 8($v1) for each store, while the C keeps p in $a1. Also the target's 0x370 store is ordered differently (addiu $v0,0x370 then sw 0x34). Next step: try declaring p as a pointer to the struct (s32 *p = (s32*)D_80059648) so the compiler keeps it in $v1, then reorder the 0x370/0x348 stores.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795583250.8607757,
+  "score_before": 750,
+  "score_after": 750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked by claude-haiku-low-10 to avoid holding it idle. Prior handoffs report best 750 (87%) with the residual being register allocation of D_80059648 (kept in $v1 in target, $a1 in candidate). Next step: try compile_patch that keeps p in a register named by the target, rather than rewriting the stores.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795585371.2908905,
+  "score_before": 750,
+  "score_after": 750
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unworked to avoid holding it. Candidate still scores 750 (87%). Next step: change the register of the D_80059648 load so the target's $v1 base is used for the stores, rather than rewriting the statements.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795589820.719949,
+  "score_before": 730,
+  "score_after": 730
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to avoid holding the claim. Prior handoffs report best 730-750 with the residual in register allocation of the D_80059648 load ($v1 in target, $a1 in candidate). Untested next step: compile_patch that keeps the pointer in the register the target uses for the stores.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795619896.5272465,
+  "score_before": 730,
+  "score_after": 730
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without a compile. Previous handoffs say the best candidate (730-750) differs only in which register holds the D_80059648 base for the stores (target uses $v1). Next step: compile_patch that keeps the loaded pointer in the register the target uses for the stores, without rewriting the statements.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795623260.2282422,
+  "score_before": 730,
+  "score_after": 730
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "claude-haiku-low-28: Recompiled the saved 730 candidate (rev d25a46f515f0ecd0f6c3): still 730, 26 differing rows. Target keeps the D_80059648 pointer in $v1 for all stores; candidate loads it into $a2. Not tried further at low effort. Next step: a compile_patch that changes only how the pointer local is declared or ordered so GCC assigns it to $v1, leaving the statements unchanged.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795654614.1299505,
+  "score_before": 2420,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Best 730 (rev d25a46f515f0ecd0f6c3, the source with p = D_80059648 and *(s32*)(p+8) reloaded for each store). Residual: target keeps the D_80059648 pointer in $v1 for every store (`lw $v0,8($v1)` x11), but the compiler puts it in $a2. Tried hoisting v = *(p+8) into a local: that scores 4490 (worse, it reorders the lui/addiu address setup). Next step: keep the reloaded `*(s32 *)(p + 8)` form, and try declaring p as a `s32 *` pointer variable or changing the order of the base/D_8007DC30 assignment so the allocator picks $v1.",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795657236.399121,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Re-verified candidate 08a80c3e041aaa961bfa: score 730 (same as saved best). Residual: target keeps the D_80059648 base in $v1 for all 11 stores (lw $v0,8($v1)); candidate loads it into $a2 and uses $v1 for the constant 1. This exact source was already judged at 730 by 4 agents. Next step: change only the pointer's lifetime (e.g. read D_80059648 directly into the local after the first store, or make p a second use of the global) rather than the store expressions; do not repeat the hoisted v = *(p+8) variant (scores 4490).",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795669724.869528,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Stuck at 730 (saved best, same source). try_local_repairs (6 variants: loop backedge, signedness, declaration order, address temporary) gave no improvement; variant 1 was worse (750). The residual is the register for the D_80059648 load: target `lw $v1,%lo(D_80059648)($v0)`, ours `lw $a2`. Next step: change the uses so the loaded pointer stays in $v1 across the stores, e.g. assign `p` after the first store block rather than before it, and test with compile_patch.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795676738.1505792,
+  "score_before": 1800,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Rechecked saved baseline: 730 (87.6%), 59 instructions. Core residual is initial D_80059648 load: target keeps it in $v1, candidate uses $a2, shifting all repeated loads from *(p+8). Added dead scalar and pointer temporaries, changed first global store to explicit pointer syntax; no assembly change. Local loop-backedge, signedness, declaration-order repairs did not improve; explicit loop backedge worsened. Target stores globals D_8007DC30 bytes in $v0 with constants distributed among $a1/$v1, while candidate has differing registers. Also exact raw address comparison reports target 0x8007E070/074 vs candidate 0x8007E06C/070 near the final global stores; inspect whether D_8007DC30 object typing/address alias is wrong. No match.\nNext experiment: express D_8007DC30 as a typed byte struct or array and use indexed fields at the exact target offsets; then refactor D_80059648 as a pointer-to-struct loaded once and preserve it live through repeated pointer-offset loads.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795678416.775849,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Stalled at 730 (87.6%), 26 differing rows, unmatched. Tried: swapping `p = D_80059648;` and `base = &D_8007DC30;` (no change), and a dead `p = p;` (no change). Earlier agents tried loop backedge, signedness, declaration order and address temporaries, all 730 or worse. Target loads D_80059648 into $v1 and reuses $v1 for the 8($v1) loads; candidate uses $a2 and emits addiu $v1,$zero,1 where target has addiu $v0,$v0,0x370 for the store at 0x34. Untested next step: stage the global through a struct field so p lands in $v1, then recheck the 0x34 store ordering.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795683594.9593067,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Compiled this session: the candidate with the extern declarations included compiles (exit 33 earlier was the stored source) and scores 730 (rev d25a46f515f0ecd0f6c3), same as the recorded best. The residual is register allocation for the D_80059648 base: the target loads it into $v1 (`lw $v1, %lo(D_80059648)($v0)`) and reads 8($v1) for every store, while the candidate keeps it in $a2. The target also has an extra `addiu $v0,$v0,0x370` slot that the candidate replaces with `addiu $v1,$zero,1`. This source was already reached 14 times by 7 agents, so do not repeat it. Next step: keep the loaded pointer in a named local declared after the first store block, and reorder the 0x370 store so the target's address-add comes before the constant 1 store.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795711541.437915,
+  "score_before": 1800,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Resumed held claim. Saved best rechecked score remains 730. Tried loading D_80059648 through *(s32*) then restoring the original candidate. Dereference variant scored 830; restoration re-hit the existing score 730. Local repairs generated no variants within budget. Handoff: residual target loads the global base into $v1 and repeatedly loads 8($v1); all saved candidate variants allocate it elsewhere. Next step: represent D_80059648 with a pointer-to-struct type and use its field at offset 8, then compare register allocation; avoid extra pointer dereference.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795938503.2892582,
+  "score_before": 1800,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Saved candidate retained at score 730. Main unresolved mismatch is global pointer D_80059648 loaded into $a2 rather than target $v1; repeated declaration-order and signedness variants no effect. Leading assembly exactly target LUI then LW; object field address expressions appear target offset +4 versus candidate shifted -4 around D_8007E070. Test correcting D_8007E038 field mapping/address basis, then revisit register lifetime.",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796076539.61277,
+  "score_before": 1800,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
+ },
+ {
+  "function": "build_save_menu_item_pointers_sparse",
+  "text": "Rechecked saved baseline score 730. p/base reorder and register-qualified p had no effect. A speculative +4 offset adjustment to the 0x370 expression scored 1010 and was discarded. Adding an unused cursor pointer reverted compilation to same 730, so saved baseline retained. Local repair batch tried address_temporary variants; all same 730, no diff changes. Target persistent pointer is $v1, candidate $a2; apparent absolute address warning around final global stores remains unverified and must not be changed semantically without symbol/relocation evidence.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796093137.1891882,
+  "score_before": 730,
+  "score_after": 730,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9d9d7aa93a4f29f2fee830e5008f514b1528bfd14e1897334aa100b131a5b40"
  }
 ]

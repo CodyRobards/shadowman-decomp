@@ -1,40 +1,32 @@
-extern void *gMenuAssetRoot;
-extern s32 gSaveMenuItemTable[];
-extern u8 gSaveMenuState[];
-extern s32 clear_save_menu_item_names(s32 *);
+extern s32 func_802D9E20(s32 *);
+extern s32 D_80059648;
+extern s32 D_8007DC30;
+extern s32 D_8007E038[];
 
-/**
- * Sets up one variant of the save menu's item pointers: fills entries 0-6 and
- * 12-16 of gSaveMenuItemTable with addresses inside the menu asset (the word
- * at gMenuAssetRoot+8 plus fixed offsets 0xF0..0x3C0; entries 7-11 stay
- * unset), writes the save-menu state bytes at +0x3ED..0x3F4, then calls
- * clear_save_menu_item_names to blank the item names and start the pak scan.
- * Sibling of build_save_menu_item_pointers, which fills entries 7-11 instead.
- */
-void build_save_menu_item_pointers_sparse(void) {
-    s32 *assetRoot = gMenuAssetRoot;
-    u8 *saveState;
-    s32 itemBase;
-    gSaveMenuItemTable[0] = assetRoot[2] + 0xF0;
-    gSaveMenuItemTable[1] = assetRoot[2] + 0x118;
-    gSaveMenuItemTable[2] = assetRoot[2] + 0x140;
-    gSaveMenuItemTable[3] = assetRoot[2] + 0x190;
-    gSaveMenuItemTable[4] = assetRoot[2] + 0x1B8;
-    gSaveMenuItemTable[5] = assetRoot[2] + 0x1E0;
-    gSaveMenuItemTable[6] = assetRoot[2] + 0x208;
-    gSaveMenuItemTable[12] = assetRoot[2] + 0x320;
-    gSaveMenuItemTable[13] = assetRoot[2] + 0x370;
-    gSaveMenuItemTable[14] = assetRoot[2] + 0x348;
-    gSaveMenuItemTable[15] = assetRoot[2] + 0x398;
-    saveState = gSaveMenuState;
-    itemBase = assetRoot[2];
-    saveState[0x3F3] = 1;
-    saveState[0x3F4] = 2;
-    saveState[0x3F1] = 0;
-    saveState[0x3F2] = 0;
-    saveState[0x3ED] = 3;
-    saveState[0x3EE] = 7;
-    saveState[0x3EF] = 3;
-    gSaveMenuItemTable[16] = itemBase + 0x3C0;
-    clear_save_menu_item_names(gSaveMenuItemTable);
+void func_8022855C(void) {
+    s32 *p = (s32 *)D_80059648;
+    u8 *base;
+    s32 q;
+    D_8007E038[0] = p[2] + 0xF0;
+    D_8007E038[1] = p[2] + 0x118;
+    D_8007E038[2] = p[2] + 0x140;
+    D_8007E038[3] = p[2] + 0x190;
+    D_8007E038[4] = p[2] + 0x1B8;
+    D_8007E038[5] = p[2] + 0x1E0;
+    D_8007E038[6] = p[2] + 0x208;
+    D_8007E038[12] = p[2] + 0x320;
+    D_8007E038[13] = p[2] + 0x370;
+    D_8007E038[14] = p[2] + 0x348;
+    D_8007E038[15] = p[2] + 0x398;
+    base = (u8 *)&D_8007DC30;
+    q = p[2];
+    base[0x3F3] = 1;
+    base[0x3F4] = 2;
+    base[0x3F1] = 0;
+    base[0x3F2] = 0;
+    base[0x3ED] = 3;
+    base[0x3EE] = 7;
+    base[0x3EF] = 3;
+    D_8007E038[16] = q + 0x3C0;
+    func_802D9E20(D_8007E038);
 }
