@@ -1,6 +1,6 @@
 s32 func_80104980();
 s32 func_80104BF0();
-extern char D_8004AE18[];
+extern char gEntryUnpackReplyQueue[];
 u32 *load_relocated_archive_entry(s32 arg0, s16 arg1, u32 *arg2) {
   u32 *s0;
   s32 i;
@@ -9,7 +9,7 @@ u32 *load_relocated_archive_entry(s32 arg0, s16 arg1, u32 *arg2) {
     s0 = (u32 *)func_80104BF0(arg0, arg1);
   } else {
     s0 = arg2;
-    func_80104980(arg1, s0, arg0, D_8004AE18);
+    func_80104980(arg1, s0, arg0, gEntryUnpackReplyQueue);
   }
   n = s0[0] >> 2;
   for (i = 0; i < n; i++) {

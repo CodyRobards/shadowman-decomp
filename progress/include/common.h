@@ -521,10 +521,13 @@ typedef struct {
     s16 field96;
     u8 pad98[2];
     s16 field9A;
-    u8 pad9C[2];
+    s16 field9C;
     s16 teleportRange;
     s16 teleportTimer;
-    u8 padA2[0x10 - 2];
+    s16 fieldA2;
+    u8 padA4[2];
+    s16 fieldA6;
+    u8 padA8[8];
     f32 savedPosition[3];
     f32 basePosition[3];
     u8 padC8[0xC];
@@ -718,3 +721,42 @@ typedef struct SpTaskLoadCopy {
 /* SP memory-map addresses the task loader uses. */
 #define SP_DMEM_TASK_ADDR 0x04000FC0 /* last 0x40 bytes of SP DMEM */
 #define SP_IMEM_ADDR      0x04001000 /* SP IMEM start (ucode entry point) */
+
+/* ---- level sector BSP tree (get_sector_at_point) ------------------ */
+
+/* Point/vector in level space, relative to gLevelOrigin. */
+typedef struct {
+    f32 x, y, z;
+} LevelSectorVec3;
+
+/* Splitting plane of a sector BSP node: a point is on the front side
+ * when x*px + y*py + z*pz + offset > 0, on the back side otherwise. */
+typedef struct {
+    f32 x, y, z;
+    f32 offset;
+} LevelSectorPlane;
+
+/* One node of the level's sector BSP tree. frontChild/backChild are
+ * indexes into the node table; a negative value ends the walk and
+ * ~value is the sector (leaf) index. */
+typedef struct {
+    s16 planeIndex;
+    s16 frontChild;
+    s16 backChild;
+    s16 pad06[14];
+} LevelSectorNode;
+
+/* Level model holding the sector planes table. */
+typedef struct {
+    u8 pad00[0x1C];
+    LevelSectorPlane *planes;
+} LevelSectorModel;
+
+/* Current level (gCurrentLevel): sector BSP nodes plus the model that
+ * owns the planes those nodes refer to. */
+typedef struct {
+    s32 unk00;
+    LevelSectorNode *nodes;
+    u8 pad08[0xC];
+    LevelSectorModel *model;
+} LevelSectorTree;

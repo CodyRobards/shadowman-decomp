@@ -16,7 +16,7 @@ M2C_UNK func_80104980(s16, s32, s32, M2C_UNK *);    /* extern */
 s32 asset_length(s32, s16);                        /* extern */
 s32 alloc_zeroed_memory(s32);                             /* extern */
 extern s32 menuAssetBase;
-extern M2C_UNK D_8004AE18;
+extern M2C_UNK gEntryUnpackReplyQueue;
 
 /**
  * Loads the assets for a linked list of menu nodes: for each node whose asset descriptor (at node+0xC)
@@ -56,7 +56,7 @@ void load_menu_asset_list(void *assetListHead) {
                     assetBuffer = alloc_zeroed_memory(asset_length(M2C_FIELD(assetDesc, s32 *, 0), M2C_FIELD(assetDesc, s16 *, 4)));
                     loadDest = assetBuffer;
                 }
-                func_80104980(M2C_FIELD(assetDesc, s16 *, 4), loadDest, M2C_FIELD(assetDesc, s32 *, 0), &D_8004AE18);
+                func_80104980(M2C_FIELD(assetDesc, s16 *, 4), loadDest, M2C_FIELD(assetDesc, s32 *, 0), &gEntryUnpackReplyQueue);
                 if (M2C_FIELD(assetDesc, u16 *, 0xE) & 1) {
                     M2C_FIELD(assetDesc, s32 *, 0x14) = assetBuffer;
                     if (M2C_FIELD(assetDesc, s16 *, 0xC) == 1) {

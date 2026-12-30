@@ -1,59 +1,39 @@
-typedef struct {
-    f32 x, y, z;
-} Vec_80232908;
+extern LevelSectorTree *gCurrentLevel;
+extern LevelSectorVec3 gLevelOrigin;
 
-typedef struct {
-    f32 x, y, z, d;
-} Plane_80232908;
+/**
+ * Returns the index of the level sector containing a point. Walks the
+ * current level's BSP tree from node 0, taking the front or back child
+ * according to which side of each node's plane the point (offset by
+ * gLevelOrigin) lies on; the walk ends at a negative leaf index whose
+ * complement is the sector index. Returns 0 when there is no level.
+ */
+s32 get_sector_at_point(LevelSectorVec3 *point)
+{
+    LevelSectorVec3 localPoint;
+    s32 nodeIndex;
+    LevelSectorNode *nodes;
+    LevelSectorNode *node;
+    LevelSectorPlane *planes;
+    LevelSectorPlane *plane;
 
-typedef struct {
-    s16 plane;
-    s16 front;
-    s16 back;
-    s16 pad_06[14];
-} Node_80232908;
-
-typedef struct {
-    u8 pad_00[0x1C];
-    Plane_80232908 *planes;
-} Model_80232908;
-
-typedef struct {
-    s32 unk_00;
-    Node_80232908 *nodes;
-    u8 pad_08[0xC];
-    Model_80232908 *model;
-} Tree_80232908;
-
-extern Tree_80232908 *gCurrentLevel;
-extern Vec_80232908 gLevelOrigin;
-
-s32 get_sector_at_point(Vec_80232908 *point) {
-    Vec_80232908 delta;
-    s32 index;
-    Node_80232908 *nodes;
-    Node_80232908 *node;
-    Plane_80232908 *planes;
-    Plane_80232908 *plane;
-
-    delta.x = point->x - gLevelOrigin.x;
-    delta.y = point->y - gLevelOrigin.y;
-    delta.z = point->z - gLevelOrigin.z;
-    index = 0;
+    localPoint.x = point->x - gLevelOrigin.x;
+    localPoint.y = point->y - gLevelOrigin.y;
+    localPoint.z = point->z - gLevelOrigin.z;
+    nodeIndex = 0;
     if (gCurrentLevel == NULL) {
-        return index;
+        return nodeIndex;
     }
     nodes = gCurrentLevel->nodes;
     planes = gCurrentLevel->model->planes;
     do {
-        node = &nodes[index];
-        plane = &planes[node->plane];
-        if (plane->x * delta.x + plane->y * delta.y + plane->z * delta.z + plane->d > 0.0f) {
-            index = node->front;
+        node = &nodes[nodeIndex];
+        plane = &planes[node->planeIndex];
+        if (plane->x * localPoint.x + plane->y * localPoint.y + plane->z * localPoint.z + plane->offset > 0.0f) {
+            nodeIndex = node->frontChild;
         } else {
-            index = node->back;
+            nodeIndex = node->backChild;
         }
-    } while (index >= 0);
-    return ~index;
+    } while (nodeIndex >= 0);
+    return ~nodeIndex;
 }
-

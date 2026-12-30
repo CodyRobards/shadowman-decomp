@@ -8,7 +8,7 @@ extern void setup_camera_object_and_textures(u8);
 typedef struct { s32 size; s32 handler; } ScriptCommandEntry;
 typedef struct { s32 *head; s32 *count; } ScriptQueueHead;
 extern ScriptCommandEntry gScriptCommandHandlers[];
-extern s32 gPendingScriptCommand, gPendingScriptCommandIndex, D_8004AE18;
+extern s32 gPendingScriptCommand, gPendingScriptCommandIndex, gEntryUnpackReplyQueue;
 extern ScriptQueueHead gScriptQueueState;
 /**
  * Loads one level script asset from an archive and publishes it as the
@@ -16,7 +16,7 @@ extern ScriptQueueHead gScriptQueueState;
  * it calls the empty hook at func_80104458, allocates a zeroed buffer of
  * the asset's length, and asks the loader (func_80104980, a send/wait
  * wrapper over func_801045E8) to fill it, using the 24-byte block
- * D_8004AE18 as the completion target. The buffer header is four words:
+ * gEntryUnpackReplyQueue as the completion target. The buffer header is four words:
  * word 1 is the pending command index, word 2 the byte offset of the
  * pending command from the first command (buffer + 4 words), and word 3
  * the command count; word 0 is not read here. The queue state is pointed
@@ -33,7 +33,7 @@ s32 load_level_script_asset(void *archive, s16 assetId) {
     if (assetId == -1) return 0;
     func_80104458(archive, assetId);
     scriptBuffer = (s32 *)alloc_zeroed_memory(asset_length(archive, assetId));
-    func_80104980(assetId, (s32)scriptBuffer, (s32)archive, (s32)&D_8004AE18);
+    func_80104980(assetId, (s32)scriptBuffer, (s32)archive, (s32)&gEntryUnpackReplyQueue);
     command = (u8 *)(scriptBuffer + 4);
     reset_text_line_queue();
     index = 0;

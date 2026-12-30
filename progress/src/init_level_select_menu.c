@@ -3,7 +3,7 @@ extern s32 menuAssetBase;
 extern s8 gCurrentViewChanged;
 extern s32 menuEntries;
 extern s32 gMenuArchive;
-extern s32 D_8004AE18;
+extern s32 gEntryUnpackReplyQueue;
 extern s32 *gCurrentView;
 extern s32 gLevelId;
 extern s32 menuIconPal;
@@ -60,8 +60,8 @@ void init_level_select_menu(void)
   menuPreviewFlip = 0;
   menuPreviewStep = asset_length(&gMenuArchive, 0x4D);
   menuPreviewBase = menuIconPal + ((asset_length(&gMenuArchive, 5) >> 2) * 4);
-  func_80104980((entryIndex = 0, 0x4D), menuPreviewBase, &gMenuArchive, &D_8004AE18);
-  func_80104980(0x4C, menuAssetBase, &gMenuArchive, &D_8004AE18);
+  func_80104980((entryIndex = 0, 0x4D), menuPreviewBase, &gMenuArchive, &gEntryUnpackReplyQueue);
+  func_80104980(0x4C, menuAssetBase, &gMenuArchive, &gEntryUnpackReplyQueue);
   effectStateBytes = (s8 *) (&gEffectState);
   entryCursor = (s8 *) (&menuEntries);
   init_entry:

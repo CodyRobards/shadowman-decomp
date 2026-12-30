@@ -1,47 +1,52 @@
-f32 logf(f32 arg0) {
-    f32 temp_f0;
-    f32 temp_f1;
-    f32 temp_f1_2;
-    f32 temp_f3;
-    f32 var_f0;
-    f32 var_f0_2;
-    f32 var_f12;
-    f32 var_f2;
-    f32 var_f4;
-    s32 var_v0;
+/**
+ * SN64 library natural log: returns 0 for value <= 0; otherwise range-reduces value by repeated
+ * scaling, computes ln of the reduced value with the atanh series 2*(z + z^3/3 + z^5/5 + ...) for
+ * z=(x-1)/(x+1), and adds back the reduction offset. Called by powf.
+ */
+f32 logf(f32 value) {
+    f32 seriesTerm;
+    f32 thresholdOrDiff;
+    f32 previousAccum;
+    f32 ratioZ;
+    f32 result;
+    f32 threshold;
+    f32 scaledValue;
+    f32 logAccum;
+    f32 scaledTerm;
+    s32 oddDenominator;
 
-    var_f12 = arg0;
-    var_f0 = 0.0f;
-    if (!(var_f12 < 0.0f) && (var_f12 != 0.0f)) {
-        temp_f1 = *(f32 *)0x102A40;
-        var_f2 = 0.0f;
-        if (temp_f1 <= var_f12) {
+    scaledValue = value;
+    result = 0.0f;
+    if (!(scaledValue < 0.0f) && (scaledValue != 0.0f)) {
+        thresholdOrDiff = *(f32 *)0x102A40;
+        logAccum = 0.0f;
+        if (thresholdOrDiff <= scaledValue) {
             do {
-                var_f12 *= *(f32 *)0x102A44;
-                var_f2 += *(f32 *)0x102A48;
-            } while (temp_f1 <= var_f12);
+                scaledValue *= *(f32 *)0x102A44;
+                logAccum += *(f32 *)0x102A48;
+            } while (thresholdOrDiff <= scaledValue);
         }
-        var_f0_2 = *(f32 *)0x102A4C;
-        if (var_f12 < var_f0_2) {
+        threshold = *(f32 *)0x102A4C;
+        if (scaledValue < threshold) {
             do {
-                var_f12 *= 2.0f;
-                var_f2 -= *(f32 *)0x102A50;
-            } while (var_f12 < var_f0_2);
-            var_f0_2 = *(f32 *)0x102A54;
+                scaledValue *= 2.0f;
+                logAccum -= *(f32 *)0x102A50;
+            } while (scaledValue < threshold);
+            threshold = *(f32 *)0x102A54;
         }
-        temp_f1 = var_f12 - var_f0_2;
-        temp_f3 = temp_f1 / (var_f12 + var_f0_2);
-        var_f4 = 2.0f * temp_f3;
-        var_v0 = 1;
-        temp_f3 = temp_f3 * temp_f3;
+        thresholdOrDiff = scaledValue - threshold;
+        ratioZ = thresholdOrDiff / (scaledValue + threshold);
+        scaledTerm = 2.0f * ratioZ;
+        oddDenominator = 1;
+        ratioZ = ratioZ * ratioZ;
         do {
-            temp_f0 = var_f4 / (f32) var_v0;
-            var_f4 *= temp_f3;
-            temp_f1_2 = var_f2;
-            var_f2 += temp_f0;
-            var_v0 += 2;
-        } while (var_f2 != temp_f1_2);
-        var_f0 = var_f2;
+            seriesTerm = scaledTerm / (f32) oddDenominator;
+            scaledTerm *= ratioZ;
+            previousAccum = logAccum;
+            logAccum += seriesTerm;
+            oddDenominator += 2;
+        } while (logAccum != previousAccum);
+        result = logAccum;
     }
-    return var_f0;
+    return result;
 }

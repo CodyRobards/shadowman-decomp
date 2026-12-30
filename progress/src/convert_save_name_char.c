@@ -1,11 +1,17 @@
-u8 convert_save_name_char(u8 c) {
-    if ((u8)(c - 0x10) < 0xA) {
-        return c + 0x20;
+/**
+ * Converts one internal save-name character code to its ASCII character: codes 0x10-0x19 become
+ * '0'-'9', 0x1A-0x33 become 'A'-'Z', 0x0F/0x34-0x41 become the punctuation/space set, and 0 becomes
+ * NUL. Returns 0xFF for codes with no ASCII equivalent; build_save_entry_name treats that as an
+ * unmappable name (fallback text) and find_unused_save_name_char uses it to pick a free entry name.
+ */
+u8 convert_save_name_char(u8 nameCode) {
+    if ((u8)(nameCode - 0x10) < 0xA) {
+        return nameCode + 0x20;
     }
-    if ((u8)(c - 0x1A) < 0x1A) {
-        return c + 0x27;
+    if ((u8)(nameCode - 0x1A) < 0x1A) {
+        return nameCode + 0x27;
     }
-    switch (c) {
+    switch (nameCode) {
     case 0x00: return 0;
     case 0x0F: return 0x20;
     case 0x34: return 0x21;

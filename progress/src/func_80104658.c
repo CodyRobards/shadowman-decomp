@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sendMessage(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_8004AD90;
+extern M2C_UNK gEntryUnpackRequestQueue;
 extern M2C_UNK D_8004AE78;
 
 void func_80104658(s32 arg0, s16 arg1, s32 arg2, s32 arg3) {
@@ -21,6 +21,6 @@ void func_80104658(s32 arg0, s16 arg1, s32 arg2, s32 arg3) {
     M2C_FIELD(&D_8004AE78, s32 *, 0xC) = (s32) arg1;
     M2C_FIELD(&D_8004AE78, s32 *, 4) = arg2;
     M2C_FIELD(&D_8004AE78, s32 *, 0x14) = arg3;
-    sendMessage(&D_8004AD90, &D_8004AE78, 1);
+    sendMessage(&gEntryUnpackRequestQueue, &D_8004AE78, 1);
 }
 

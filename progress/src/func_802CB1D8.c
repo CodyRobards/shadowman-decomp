@@ -28,7 +28,7 @@ f32 trace_horiz_clearance(Vec3 *);
 f32 trace_vert_clearance(Vec3 *);
 f32 get_camera_downward_trace(Vec3 *);
 f32 trace_camera_sweep2_clearance(Vec3 *);
-f32 func_802CB0EC(void);
+f32 trace_camera_forward_clearance(void);
 
 void func_802CB1D8(void) {
     Vec3 from, to;
@@ -84,7 +84,7 @@ void func_802CB1D8(void) {
     } else if (player->state == 0x3E) {
         if (right && left) start_motion(gCamera, player, 0xA4, 0xA, 0x14, 2);
         if (!left) {
-            if (func_802CB0EC() != 0.0f) {
+            if (trace_camera_forward_clearance() != 0.0f) {
                 gCameraMotion.anim->speed = *(f32 *)0x21868C;
                 start_motion(gCamera, &gCameraMotion, 0x40, 0xA, 0x14, 2);
             } else {
@@ -117,7 +117,7 @@ void func_802CB1D8(void) {
         anim = player->anim;
         speed = *(f32 *)0x21869C;
         anim->speed = speed;
-        if (func_802CB0EC() != 0.0f) {
+        if (trace_camera_forward_clearance() != 0.0f) {
             if (player->state == 0x3E) start_motion(gCamera, player, 0x40, 0xA, 0, 2);
             else if (player->state == 0x3F) start_motion(gCamera, player, 0x4A, 0xA, 0, 2);
             else start_motion(gCamera, player, 0x49, 0xA, 0, 2);

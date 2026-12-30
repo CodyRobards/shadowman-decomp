@@ -3,7 +3,7 @@ extern P *gActor;
 extern u16 gCameraGoalNode;
 void reset_actor_attack_state(void);
 void set_actor_state(int);
-void func_8026F800(void) {
+void advance_actor_node_sequence(void) {
     P *p = gActor;
     s16 *c;
     s16 *s;

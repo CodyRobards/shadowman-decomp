@@ -24,24 +24,31 @@ extern M2C_UNK D_8007BF18;
 extern M2C_UNK D_8007BF28;
 extern M2C_UNK D_8007BF30;
 
-void load_model_for_object(s32 arg0) {
-    s32 temp_v0_2;
-    void *temp_s0;
-    void *temp_s1;
-    void *temp_v0;
+/**
+ * Loads the model for an object id: finds the object in the object list, links its destination record
+ * (+0x6C) back to its model record (+0x64), takes a free model slot, fills the model's part-buffer
+ * fields (+0x14 triangles, +0x18 delta points, +0x1C float points, +0x20 points, +0x24 UVs, +0x28
+ * colours) and the destination effects field (+0x10) from that slot's per-slot buffer tables, then
+ * loads the model parts from the stream.
+ */
+void load_model_for_object(s32 objectId) {
+    s32 slot;
+    void *model;
+    void *dest;
+    void *object;
 
-    temp_v0 = find_object_by_id(gObjectList, arg0);
-    temp_s1 = M2C_FIELD(temp_v0, void **, 0x6C);
-    temp_s0 = M2C_FIELD(temp_v0, void **, 0x64);
-    M2C_FIELD(temp_s1, void **, 0x14) = temp_s0;
-    temp_v0_2 = find_free_model_slot();
-    M2C_FIELD(temp_s0, s32 *, 0x18) = (s32) ((u32 *) &D_8007BEF8)[temp_v0_2];
-    M2C_FIELD(temp_s0, s32 *, 0x14) = (s32) ((u32 *) &D_8007BF00)[temp_v0_2];
-    M2C_FIELD(temp_s0, s32 *, 0x1C) = (s32) ((u32 *) &D_8007BF08)[temp_v0_2];
-    M2C_FIELD(temp_s0, s32 *, 0x20) = (s32) ((u32 *) &D_8007BF10)[temp_v0_2];
-    M2C_FIELD(temp_s0, s32 *, 0x24) = (s32) ((u32 *) &D_8007BF28)[temp_v0_2];
-    M2C_FIELD(temp_s0, s32 *, 0x28) = (s32) ((u32 *) &D_8007BF30)[temp_v0_2];
-    M2C_FIELD(temp_s1, s32 *, 0x10) = (s32) ((u32 *) &D_8007BF18)[temp_v0_2];
-    load_model_parts(arg0, temp_v0_2, temp_s0, temp_s1);
+    object = find_object_by_id(gObjectList, objectId);
+    dest = M2C_FIELD(object, void **, 0x6C);
+    model = M2C_FIELD(object, void **, 0x64);
+    M2C_FIELD(dest, void **, 0x14) = model;
+    slot = find_free_model_slot();
+    M2C_FIELD(model, s32 *, 0x18) = (s32) ((u32 *) &D_8007BEF8)[slot];
+    M2C_FIELD(model, s32 *, 0x14) = (s32) ((u32 *) &D_8007BF00)[slot];
+    M2C_FIELD(model, s32 *, 0x1C) = (s32) ((u32 *) &D_8007BF08)[slot];
+    M2C_FIELD(model, s32 *, 0x20) = (s32) ((u32 *) &D_8007BF10)[slot];
+    M2C_FIELD(model, s32 *, 0x24) = (s32) ((u32 *) &D_8007BF28)[slot];
+    M2C_FIELD(model, s32 *, 0x28) = (s32) ((u32 *) &D_8007BF30)[slot];
+    M2C_FIELD(dest, s32 *, 0x10) = (s32) ((u32 *) &D_8007BF18)[slot];
+    load_model_parts(objectId, slot, model, dest);
 }
 

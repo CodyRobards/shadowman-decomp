@@ -1,22 +1,27 @@
+/**
+ * Computes the natural logarithm of a double: reduces x into range by repeated scaling
+ * (adding/subtracting ln 2), then sums the atanh series for (x-1)/(x+1) until the sum stops changing.
+ * Invalid inputs fall through returning the initial sentinel.
+ */
 f64 log_double_value(f64 x) {
-    f64 sum;
-    f64 old;
-    f64 z;
-    f64 term;
+    f64 partial_sum;
+    f64 prev_sum;
+    f64 ratio;
+    f64 series_term;
     f64 one;
-    f64 ret;
-    s32 n;
+    f64 result;
+    s32 denominator;
 
-    ret = *(f64 *)0x102BC0;
-    if (!(x < ret) && x != ret) {
+    result = *(f64 *)0x102BC0;
+    if (!(x < result) && x != result) {
         {
             f64 limit = *(f64 *)0x102BC8;
 
-            sum = ret;
+            partial_sum = result;
             if (limit <= x) {
                 do {
                     x *= *(f64 *)0x102BD0;
-                    sum += *(f64 *)0x102BD8;
+                    partial_sum += *(f64 *)0x102BD8;
                 } while (limit <= x);
             }
         }
@@ -24,24 +29,24 @@ f64 log_double_value(f64 x) {
         if (x < one) {
             do {
                 x *= 2.0;
-                sum -= *(f64 *)0x102BE8;
+                partial_sum -= *(f64 *)0x102BE8;
             } while (x < one);
             one = *(f64 *)0x102BF0;
         }
-        z = (x - one) / (x + one);
-        term = 2.0 * z;
-        z *= z;
-        n = 1;
+        ratio = (x - one) / (x + one);
+        series_term = 2.0 * ratio;
+        ratio *= ratio;
+        denominator = 1;
         do {
-            f64 d = term / n;
+            f64 d = series_term / denominator;
 
-            term *= z;
-            old = sum;
-            sum += d;
-            n += 2;
-        } while (sum != old);
-        ret = sum;
+            series_term *= ratio;
+            prev_sum = partial_sum;
+            partial_sum += d;
+            denominator += 2;
+        } while (partial_sum != prev_sum);
+        result = partial_sum;
     }
-    return ret;
+    return result;
 }
 

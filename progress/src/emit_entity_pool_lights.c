@@ -13,7 +13,7 @@ extern void func_80237490(void *);
 extern void func_80237570(void *);
 extern void func_802375D4(void *);
 extern void func_80237638(void *);
-extern void func_80247518(void);
+extern void setup_actor_spot_light(void);
 
 /**
  * Emits the lights held in the entity pool: clears the saved shade count,
@@ -48,5 +48,5 @@ void emit_entity_pool_lights(void) {
             count = gEntityPoolCount;
         } while (index < (u32)count);
     }
-    func_80247518();
+    setup_actor_spot_light();
 }

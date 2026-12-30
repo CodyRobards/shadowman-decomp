@@ -1,11 +1,16 @@
-u8 encode_pak_char(u8 c) {
-    if ((u8)(c - 0x30) < 0xA) {
-        return c + 0xE0;
+/**
+ * Encodes one save-file name character into the Pak character set: digits '0'-'9' become 0x10-0x19,
+ * uppercase 'A'-'Z' become 0x1A-0x33, space and the listed punctuation become 0x0F and 0x34-0x41, NUL
+ * stays 0, and any other character is returned incremented by one. Used when encoding Pak save names.
+ */
+u8 encode_pak_char(u8 character) {
+    if ((u8)(character - 0x30) < 0xA) {
+        return character + 0xE0;
     }
-    if ((u8)(c - 0x41) < 0x1A) {
-        return c + 0xD9;
+    if ((u8)(character - 0x41) < 0x1A) {
+        return character + 0xD9;
     }
-    switch (c) {
+    switch (character) {
     case 0x00: return 0;
     case 0x20: return 0xF;
     case 0x21: return 0x34;
@@ -23,5 +28,5 @@ u8 encode_pak_char(u8 c) {
     case 0x3F: return 0x40;
     case 0x40: return 0x41;
     }
-    c++;
+    character++;
 }

@@ -24,7 +24,7 @@ extern u8 gMenuEntries[];
 extern s8 menuEntry0Alt;
 extern s32 gEmitterSounds[2];
 extern s32 gMenuArchive;
-extern s32 D_8004AE18;
+extern s32 gEntryUnpackReplyQueue;
 extern s8 D_8004DF42;
 extern s32 *gCurrentView;
 extern s32 gLevelId;
@@ -111,7 +111,7 @@ void init_menu_screen(void)
     gCurrentView = &D_25DF9C;
     flush_menu_backdrop_cache();
     D_80074C20 = load_relocated_archive_entry(&gMenuArchive, 1, menuAssetBase + 0x12E00);
-    func_80104980(0x4B, menuAssetBase, &gMenuArchive, &D_8004AE18);
+    func_80104980(0x4B, menuAssetBase, &gMenuArchive, &gEntryUnpackReplyQueue);
     set_menu_level_mode();
     {
         LevelRow *row = (LevelRow *)gLevels;

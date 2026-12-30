@@ -11,7 +11,7 @@ void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
 void buildYawMatrix(f32);
 
-void func_80247518(void) {
+void setup_actor_spot_light(void) {
     float sp10[3];
     float *p;
     int *q;

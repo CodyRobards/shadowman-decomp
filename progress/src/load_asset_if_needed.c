@@ -16,7 +16,7 @@ typedef struct {
 
 extern u32 D_8002C1B4;
 extern u8 gModelArchive[];
-extern u8 D_8004AE18[];
+extern u8 gEntryUnpackReplyQueue[];
 extern u32 gFrameCounter;
 extern AssetSlot gModelCacheEntries[];
 s32 asset_length(void *, s16);
@@ -46,7 +46,7 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
         func_80230D28(&gModelCacheEntries[assetId], outData);
         if (assetEntries != NULL) {
             *outData = assetEntries;
-            func_80104980(assetId, assetEntries, gModelArchive, D_8004AE18);
+            func_80104980(assetId, assetEntries, gModelArchive, gEntryUnpackReplyQueue);
             D_8002C1B4 = assetEntries->data >> 4;
             for (entryIndex = 0; entryIndex < D_8002C1B4; entryIndex++) {
                 if (assetEntries[entryIndex].data != 0) {

@@ -22,7 +22,7 @@ extern u8 entryStats[][2];
 extern u8 menuEntry0Alt;
 extern u8 *menuExitLabels[];
 extern u8 gMenuArchive[];
-extern u8 D_8004AE18[];
+extern u8 gEntryUnpackReplyQueue[];
 extern u8 menuPreviewIcon;
 extern u8 menuPreviewFlip;
 extern u8 menuCursorCol;
@@ -83,7 +83,7 @@ void drawMenuScreen(void)
             if (menuPreviewFlip) menuPreviewBase -= menuPreviewStep;
             else menuPreviewBase += menuPreviewStep;
             menuPreviewFlip ^= 1;
-            func_80104980(menuPreviewIcon + 0x4d, menuPreviewBase, gMenuArchive, D_8004AE18);
+            func_80104980(menuPreviewIcon + 0x4d, menuPreviewBase, gMenuArchive, gEntryUnpackReplyQueue);
           }
           queue_sprite_quad(184.0f, 108.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 104, 70, menuPreviewBase + 0x200, menuPreviewBase, 0, 1, 255, 255, 255, 255);
         }

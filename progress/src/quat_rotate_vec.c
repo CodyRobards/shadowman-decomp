@@ -12,46 +12,51 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void quat_rotate_vec(void *arg0, void *arg1, void *arg2) {
-    f32 temp_fa0;
-    f32 temp_fa0f;
-    f32 temp_fa1;
-    f32 temp_fa1f;
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft0f_2;
-    f32 temp_ft1f;
-    f32 temp_ft2;
-    f32 temp_ft2_2;
-    f32 temp_ft2f;
-    f32 temp_ft2f_2;
-    f32 temp_ft3;
-    f32 temp_ft4;
-    f32 temp_fv0;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1f;
+/**
+ * Rotates a 3D vector by a quaternion (w,x,y,z in arg0) using the expanded q*v*q^-1 matrix form,
+ * writing the result to out_vec. Used to orient trail/effect geometry and to steer velocity toward the
+ * camera.
+ */
+void quat_rotate_vec(void *quat, void *vec, void *out_vec) {
+    f32 xy;
+    f32 zx;
+    f32 yz;
+    f32 z_sq;
+    f32 x_sq;
+    f32 w_sq;
+    f32 w_sq_minus_x_sq;
+    f32 vec_z;
+    f32 quat_y;
+    f32 yw;
+    f32 quat_x;
+    f32 xw;
+    f32 vec_y;
+    f32 y_sq;
+    f32 quat_w;
+    f32 quat_z;
+    f32 zw;
+    f32 vec_x;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0);
-    temp_ft0f = temp_fv0 * temp_fv0;
-    temp_ft2f = M2C_FIELD(arg0, f32 *, 4);
-    temp_ft0 = temp_ft2f * temp_ft2f;
-    temp_ft2 = M2C_FIELD(arg0, f32 *, 8);
-    temp_ft4 = temp_ft2 * temp_ft2;
-    temp_fv1 = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_fa1f = temp_fv1 * temp_fv1;
-    temp_fa0 = temp_ft2f * temp_ft2;
-    temp_fa1 = temp_ft2 * temp_fv1;
-    temp_fa0f = temp_fv1 * temp_ft2f;
-    temp_ft2f_2 = temp_ft2f * temp_fv0;
-    temp_fv1_2 = temp_fv1 * temp_fv0;
-    temp_ft2_2 = temp_ft2 * temp_fv0;
-    temp_ft3 = M2C_FIELD(arg1, f32 *, 4);
-    temp_ft1f = M2C_FIELD(arg1, f32 *, 8);
-    temp_fv1f = M2C_FIELD(arg1, f32 *, 0);
-    temp_ft0f_2 = temp_ft0f - temp_ft0;
-    M2C_FIELD(arg2, f32 *, 0) = (f32) ((temp_fv1f * (((temp_ft0f + temp_ft0) - temp_ft4) - temp_fa1f)) + (2.0f * ((temp_ft3 * (temp_fa0 - temp_fv1_2)) + (temp_ft1f * (temp_fa0f + temp_ft2_2)))));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) ((temp_ft3 * ((temp_ft0f_2 + temp_ft4) - temp_fa1f)) + (2.0f * ((temp_ft1f * (temp_fa1 - temp_ft2f_2)) + (temp_fv1f * (temp_fa0 + temp_fv1_2)))));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) ((temp_ft1f * ((temp_ft0f_2 - temp_ft4) + temp_fa1f)) + (2.0f * ((temp_fv1f * (temp_fa0f - temp_ft2_2)) + (temp_ft3 * (temp_fa1 + temp_ft2f_2)))));
+    quat_w = M2C_FIELD(quat, f32 *, 0);
+    w_sq = quat_w * quat_w;
+    quat_x = M2C_FIELD(quat, f32 *, 4);
+    x_sq = quat_x * quat_x;
+    quat_y = M2C_FIELD(quat, f32 *, 8);
+    y_sq = quat_y * quat_y;
+    quat_z = M2C_FIELD(quat, f32 *, 0xC);
+    z_sq = quat_z * quat_z;
+    xy = quat_x * quat_y;
+    yz = quat_y * quat_z;
+    zx = quat_z * quat_x;
+    xw = quat_x * quat_w;
+    zw = quat_z * quat_w;
+    yw = quat_y * quat_w;
+    vec_y = M2C_FIELD(vec, f32 *, 4);
+    vec_z = M2C_FIELD(vec, f32 *, 8);
+    vec_x = M2C_FIELD(vec, f32 *, 0);
+    w_sq_minus_x_sq = w_sq - x_sq;
+    M2C_FIELD(out_vec, f32 *, 0) = (f32) ((vec_x * (((w_sq + x_sq) - y_sq) - z_sq)) + (2.0f * ((vec_y * (xy - zw)) + (vec_z * (zx + yw)))));
+    M2C_FIELD(out_vec, f32 *, 4) = (f32) ((vec_y * ((w_sq_minus_x_sq + y_sq) - z_sq)) + (2.0f * ((vec_z * (yz - xw)) + (vec_x * (xy + zw)))));
+    M2C_FIELD(out_vec, f32 *, 8) = (f32) ((vec_z * ((w_sq_minus_x_sq - y_sq) + z_sq)) + (2.0f * ((vec_x * (zx - yw)) + (vec_y * (yz + xw)))));
 }
 

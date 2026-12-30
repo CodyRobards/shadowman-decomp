@@ -9,7 +9,7 @@ typedef struct {
 extern s32 gScrollingTextState;
 extern u16 gScreenHeight;
 extern s32 D_8002D18C;
-extern s32 D_8004AE18;
+extern s32 gEntryUnpackReplyQueue;
 extern s8 D_8007DB7E;
 
 s32 allocZeroedBlock(s32, s32, s32);
@@ -28,7 +28,7 @@ void func_80228ED0(s32 arg0, s16 arg1)
     temp_v0 = allocZeroedBlock(asset_length(arg0, arg1) + 1, 2, 0);
     base = (Rec670 *)&gScrollingTextState;
     base->f4 = temp_v0;
-    func_80104980(arg1, temp_v0, arg0, &D_8004AE18);
+    func_80104980(arg1, temp_v0, arg0, &gEntryUnpackReplyQueue);
     base->f0 = temp_v0;
     base->f10 = 0;
     base->f4 = temp_v0;

@@ -9,7 +9,7 @@ s32 dispatch_objects_by_type_id(s32, void *);
 s32 apply_stream_flag_bytes_to_objects(s32, s32, s32);
 void func_802D0850(s32 *, s32, s32);
 extern s32 D_20DC40;
-extern s32 D_8004AE18;
+extern s32 gEntryUnpackReplyQueue;
 /**
  * Loads a level object file (magic 'Ersc', version '01') into memory and, for each of its objectCount
  * records, copies the record's inline s16 array (length at +0x26, terminated by -1) into its own
@@ -31,7 +31,7 @@ s32 load_level_object_records(s32 archive, s32 fileId)
   func_8023033C();
   sweep_texture_slots(0);
   cursor = alloc_zeroed_memory(asset_length(archive, fileId));
-  func_80104980(fileId, cursor, archive, &D_8004AE18);
+  func_80104980(fileId, cursor, archive, &gEntryUnpackReplyQueue);
   fileBase = cursor;
   if ((s16)cursor[0] != 0x4572) goto fail;
   if ((s16)cursor[1] != 0x7363) return 0;

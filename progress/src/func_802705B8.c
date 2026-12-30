@@ -51,7 +51,7 @@ s16 find_next_node_toward_goal(s16, s16);
 s16 find_best_aligned_junction_node(s16);
 s32 get_node_count(void);
 void commit_actor_attack(s32);
-void func_8026F800(u8);
+void advance_actor_node_sequence(u8);
 void record_actor_aim_points(Vec, Vec, f32);
 u16 func_80276148(void);
 f32 get_actor_yaw_difference(void);
@@ -138,7 +138,7 @@ void func_802705B8(s32 arg0) {
             gActor->unk10 = gActor->unkC;
         }
         gActor->unk44 |= 0x40;
-        func_8026F800(gActor->unk3B);
+        advance_actor_node_sequence(gActor->unk3B);
         return;
     }
     gActor->dest.x = gCamera.pos.x;
