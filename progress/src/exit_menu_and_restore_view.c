@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022AD04(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK free_texture_entries(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK unload_textures_for_owner(s32);                         /* extern */
 M2C_UNK sweep_texture_slots(M2C_UNK);                     /* extern */
 M2C_UNK load_camera_model();                            /* extern */
@@ -31,7 +31,7 @@ void exit_menu_and_restore_view(void) {
     gCurrentViewChanged = 1;
     gCurrentView = &D_25EB34;
     unload_textures_for_owner(gLoadedMenuObject);
-    func_8022AD04(&D_8002D5B0, 0x3E);
+    free_texture_entries(&D_8002D5B0, 0x3E);
     sweep_texture_slots(1);
 }
 

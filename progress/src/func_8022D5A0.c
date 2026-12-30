@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022D440(s32, s32, M2C_UNK *);             /* extern */
+s32 carve_range_at_ram_megabyte_boundary(s32, s32, M2C_UNK *);             /* extern */
 M2C_UNK set_video_mode(M2C_UNK);                     /* extern */
 extern M2C_UNK D_2020D8;
 extern M2C_UNK D_2020E8;
@@ -28,9 +28,9 @@ void func_8022D5A0(void) {
     if ((u32) gRamSize > 0x400000U) {
         var_s0 = 0x54600;
     }
-    temp_v0 = func_8022D440(var_s0 * 2, 0, &D_2020D8);
+    temp_v0 = carve_range_at_ram_megabyte_boundary(var_s0 * 2, 0, &D_2020D8);
     M2C_FIELD(&gViewportConfig, s32 *, 0) = temp_v0;
-    M2C_FIELD(&gViewportConfig, s32 *, 4) = func_8022D440(var_s0, temp_v0, &D_2020E8);
+    M2C_FIELD(&gViewportConfig, s32 *, 4) = carve_range_at_ram_megabyte_boundary(var_s0, temp_v0, &D_2020E8);
     gCurrentVideoMode = 2;
     M2C_FIELD(&gViewportConfig, s16 *, 8) = -1;
     set_video_mode(0);

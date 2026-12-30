@@ -10,17 +10,25 @@ extern s16 D_8007DB74;
 extern u8 gEffectState[];
 void unload_textures_for_owner(s32);
 void memBlockFree(s32);
-void func_8022AD04(void *, s32);
+void free_texture_entries(void *, s32);
 void restore_heap_block_lists(void);
 void build_gamma_lut(void);
 void set_pending_other_mode_l_bit_0x40(void);
 
-void func_802D8010(void) {
+/**
+ * View teardown and switch: unloads the owner textures (D_8007DB68[0] and its block at [2]), frees and
+ * clears font slot gFonts[3], frees the single texture entry at D_8004635C, then restores the heap
+ * block lists, rebuilds the gamma LUT and clears pending-mode bit 0x80. Finally it marks the view
+ * changed and selects D_2D810C when flag 0x8000 in D_8007DB68[3] is set (D_25C440 otherwise), clears
+ * gEffectState[4] unless effect state 2 is active or mode 5 is set, and clears the low halfword of
+ * that flag word (the separately declared D_8007DB74 at the same address).
+ */
+void cleanup_and_switch_view(void) {
     unload_textures_for_owner(D_8007DB68[0]);
     memBlockFree(D_8007DB68[2]);
     memBlockFree(gFonts[3]);
     gFonts[3] = 0;
-    func_8022AD04(D_8004635C, 1);
+    free_texture_entries(D_8004635C, 1);
     restore_heap_block_lists();
     build_gamma_lut();
     set_pending_other_mode_l_bit_0x40();

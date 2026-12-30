@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802391FC(void *);                      /* extern */
-M2C_UNK func_8023C43C(s32);                         /* extern */
+M2C_UNK free_object(s32);                         /* extern */
 
 void func_8025BF58(void *arg0) {
-    func_8023C43C(M2C_FIELD(arg0, const s32 *, 8));
+    free_object(M2C_FIELD(arg0, const s32 *, 8));
     func_802391FC(arg0);
 }
 

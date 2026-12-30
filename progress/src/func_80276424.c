@@ -31,7 +31,7 @@ M2C_UNK compute_model_bounding_center(void *, void *);              /* extern */
 M2C_UNK tick_motion_events(void *, void *);              /* extern */
 s32 set_state_if_anim_done(u8);                              /* extern */
 M2C_UNK resolve_melee_hits(void *);                      /* extern */
-s32 func_802734B0(void *);                          /* extern */
+s32 check_point_in_active_model_box(void *);                          /* extern */
 M2C_UNK func_8027368C(void *);                      /* extern */
 u16 func_80276148(void);                             /* extern */
 M2C_UNK func_802763B4(s32);                         /* extern */
@@ -168,7 +168,7 @@ void func_80276424(Obj *arg0) {
             goto part2;
         }
         if (!(a->pos[0] + a->pos[1] + a->pos[2] == 0.0f || (gActor->m44 & 0x02000000)
-              || (func_802734B0(a) != 0 && is_sphere_visible(a, a->model->m12, 5) != 0))) {
+              || (check_point_in_active_model_box(a) != 0 && is_sphere_visible(a, a->model->m12, 5) != 0))) {
             goto end;
         }
         if (gActor->m44 & 0x100000) {
@@ -259,7 +259,7 @@ part2:
             goto end;
         }
         update_object_rotation_matrix(a);
-        if (func_802734B0(a) == 0 && !(gActor->m44 & 0x02000000)) {
+        if (check_point_in_active_model_box(a) == 0 && !(gActor->m44 & 0x02000000)) {
             XFORM2(a);
             a->m7E &= ~0x20;
             func_802763B4((s16) s6);

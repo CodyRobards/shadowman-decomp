@@ -6,7 +6,7 @@ extern u32 gNodeBucketBase;
 extern s32 *gNodeGoalDistances;
 extern s32 gNodeBucketTotal;
 u32 func_80292CDC(s32);
-s32 func_80292884(void)
+s32 process_current_distance_bucket(void)
 {
   u32 slot;
   u32 count;

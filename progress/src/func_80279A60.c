@@ -82,7 +82,7 @@ void stop_sound(s32, void *);
 u8 func_8026F8FC(void);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
-void func_8027A428(void);
+void select_farthest_actor_node(void);
 void update_actor_aim_timer(s32, void *);
 void integrate_body_velocity(f32, f32, f32, f32);
 void spawn_actor_effect_toward_camera(f32, f32, f32);
@@ -244,7 +244,7 @@ void func_80279A60(void) {
     case 0x14:
         gActor->mA0 = 6;
         gActor->mC4 = *(f32 *)0x21444C;
-        func_8027A428();
+        select_farthest_actor_node();
         gActor->m94 = 0;
         gActor->vD0 = *(f32 *)0x214450;
         if (gActor->m96 != 0) {

@@ -13,7 +13,7 @@ extern s32 gNodeBucketBase;
 extern s32 gNodeGoalDistances;
 extern s32 gNodeBucketTotal;
 s32 setMem(s32, s32, s32);
-s32 func_80292884(void);
+s32 process_current_distance_bucket(void);
 s32 func_80292CDC(s32);
 void build_node_distances_from_goal(s16 a, s16 b)
 {
@@ -30,7 +30,7 @@ void build_node_distances_from_goal(s16 a, s16 b)
   while (gNodeBucketTotal && --b > 0)
   {
     gNodeBucketBase++;
-    func_80292884();
+    process_current_distance_bucket();
   }
 }
 

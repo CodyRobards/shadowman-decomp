@@ -7,7 +7,7 @@ extern S *gActor;
 extern u16 D_8007B0FC;
 extern f32 fabsf(f32);
 
-void func_8027A428(void) {
+void select_farthest_actor_node(void) {
     s16 i;
     u16 *l;
     u16 best;

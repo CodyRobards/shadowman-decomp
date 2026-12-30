@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 s32 object_visibility_test(void *);                          /* extern */
 s32 is_sphere_visible(void *, f32, M2C_UNK);            /* extern */
 M2C_UNK update_object_rotation_matrix(void *);                      /* extern */
-s32 func_802734B0();                                /* extern */
+s32 check_point_in_active_model_box();                                /* extern */
 
 void func_802735A8(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0x78) = 0U;
-    if (func_802734B0() != 0) {
+    if (check_point_in_active_model_box() != 0) {
         M2C_FIELD(arg0, u16 *, 0x78) = (u16) (M2C_FIELD(arg0, u16 *, 0x78) | 8);
         if (is_sphere_visible(arg0, (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), u16 *, 0x12), 1) != 0) {
             M2C_FIELD(arg0, u16 *, 0x78) = (u16) (M2C_FIELD(arg0, u16 *, 0x78) | 0x10);

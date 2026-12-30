@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *D_8006A4C0;
 
-void func_8023C43C(void *arg0) {
+void free_object(void *arg0) {
     void *temp_v1;
 
     temp_v1 = D_8006A4C0;

@@ -1,4 +1,4 @@
-s32 func_80109C88(s32 *);
+s32 spawn_zone_trigger_task(s32 *);
 s32 func_80236594(s32, s16, s32 *);
 extern s32 D_245E4C;
 extern s32 D_2462B0;
@@ -45,7 +45,7 @@ s32 link_zone_triggers_to_objects(s32 arg0, s16 arg1, s16 arg2)
   {
     s32 *row = (&gZoneTriggers) + (i * 23);
     k = 0;
- do { for (j = 0; j < gObjectRecordCount; j++) { if ((*((s32 *) ((inline_fn2() + (j * 0x50)) + 0x10))) == ((&gZoneTriggers) + (i * 23))) { k++; } } if (k == 0) { func_80109C88(row); } *((s32 *) (((char *) row) + 8)) = k; } while (0);
+ do { for (j = 0; j < gObjectRecordCount; j++) { if ((*((s32 *) ((inline_fn2() + (j * 0x50)) + 0x10))) == ((&gZoneTriggers) + (i * 23))) { k++; } } if (k == 0) { spawn_zone_trigger_task(row); } *((s32 *) (((char *) row) + 8)) = k; } while (0);
   }
 
   return 1;

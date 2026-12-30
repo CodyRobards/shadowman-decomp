@@ -1,6 +1,6 @@
 s32 create_task();
 void *alloc_object();
-void func_8023C43C();
+void free_object();
 s32 get_sound_group_list_heads();
 s32 find_object_spawn_arg();
 s32 set_active_model();
@@ -21,7 +21,7 @@ s32 func_80261C0C(A *arg0, s32 arg1) {
     s0->y = arg0->y;
     s0->z = arg0->z;
     if (find_object_spawn_arg(s0) != -1) {
-        func_8023C43C(s0);
+        free_object(s0);
         return 0;
     }
     s0->a = *(s32 *)((u8 *)arg0 + 0x18);

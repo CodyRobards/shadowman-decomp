@@ -1,5 +1,10 @@
 extern f32 D_00102A20;
 
+/**
+ * Standard library expf: computes e^x by range reduction — n = |x|/ln2, remainder series for |x|-n*ln2
+ * summed until it stops changing, then doubled n times (2^n); returns the reciprocal for negative x,
+ * infinity/0 on overflow (n > 0x400), and 1.0 for tiny |x|. Used by powf.
+ */
 f32 expf(f32 x)
 {
     f32 ax;
