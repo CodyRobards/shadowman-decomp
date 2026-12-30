@@ -6,7 +6,7 @@ typedef struct { ContactModelData *modelData; ContactObject *object; ContactConf
 typedef struct { u8 pad0[0x16]; s16 field16; u8 pad18[4]; ContactEntry ent[5]; } ContactList;
 extern s32 gApproachPlaced;
 extern ContactList gContacts;
-extern u8 D_8004DF50[];
+extern u8 gContactCategoryTable[];
 extern s32 D_8005E90C;
 extern ContactModelData *gActiveModel;
 void transform_vec_by_matrix(void *vec, f32 *out, void *matrix);
@@ -22,7 +22,7 @@ void transform_vec_by_matrix(void *vec, f32 *out, void *matrix);
  * contacts (field16 == 0) or no entry qualifies. The winning category
  * id comes from the winning object's sub88->data0C[0x28] byte when the
  * winner is an object whose field80 differs from D_8005E90C, otherwise
- * from the D_8004DF50 table indexed by the config's categoryId.
+ * from the gContactCategoryTable table indexed by the config's categoryId.
  */
 s32 find_lowest_contact_category(void) {
     f32 transformedVec[4];
@@ -80,5 +80,5 @@ s32 find_lowest_contact_category(void) {
     if (bestObj != NULL) {
         return bestObj->sub88->data0C[0x28];
     }
-    return D_8004DF50[result];
+    return gContactCategoryTable[result];
 }

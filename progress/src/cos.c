@@ -1,30 +1,36 @@
-f64 cos(f64 arg0) {
-    f64 t;
-    f64 z;
-    f64 w;
-    s32 n;
-    f64 temp2;
-    do { do { do { t = arg0 * 0.31830987732601135; } while (0); } while (0); } while (0);
+/**
+ * Double-precision library cosine: scales the angle by 1/pi, rounds to the nearest multiple of pi
+ * (adding or subtracting 0.5 by sign), subtracts that multiple (pi taken as a float constant, hence
+ * the f32 cast), evaluates the even Taylor polynomial in the reduced angle squared, and negates when
+ * the multiple index is odd. Called by weapon-effect and puzzle/overlay updates that need a cosine.
+ */
+f64 cos(f64 angle) {
+    f64 scaledAngle;
+    f64 angleSq;
+    f64 polyTerm;
+    s32 piMultiple;
+    f64 unusedTemp;
+    do { do { do { scaledAngle = angle * 0.31830987732601135; } while (0); } while (0); } while (0);
 
     {
-        f64 c;
-        f64 base;
-        c = 0.0;
-        base = -0.5;
-        if (c <= arg0) {
-            n = (s32)(t + 0.5);
+        f64 zeroThreshold;
+        f64 negHalf;
+        zeroThreshold = 0.0;
+        negHalf = -0.5;
+        if (zeroThreshold <= angle) {
+            piMultiple = (s32)(scaledAngle + 0.5);
         } else {
-            n = (s32)(t + base);
+            piMultiple = (s32)(scaledAngle + negHalf);
         }
     }
     do {
-  f32 temp; temp = 3.1415927f; arg0 -= (f64)((f32)n * temp); } while (0);
-    z = arg0 * arg0;
-    w = z * z;
-    w *= z * (z * (z * (z * (z * (z * 4.7794772561329454e-14 + -1.147074536050896e-11) + 2.0876755879584152e-09) + -2.755731998149713e-07) + 2.4801587642286904e-05) + -0.0013888889225199819) + 0.04166666790843009;
-    arg0 = 1.0 - z * 0.5 + w;
-    if (n & 1) {
-        return -arg0;
+  f32 piApprox; piApprox = 3.1415927f; angle -= (f64)((f32)piMultiple * piApprox); } while (0);
+    angleSq = angle * angle;
+    polyTerm = angleSq * angleSq;
+    polyTerm *= angleSq * (angleSq * (angleSq * (angleSq * (angleSq * (angleSq * 4.7794772561329454e-14 + -1.147074536050896e-11) + 2.0876755879584152e-09) + -2.755731998149713e-07) + 2.4801587642286904e-05) + -0.0013888889225199819) + 0.04166666790843009;
+    angle = 1.0 - angleSq * 0.5 + polyTerm;
+    if (piMultiple & 1) {
+        return -angle;
     }
-    return arg0;
+    return angle;
 }

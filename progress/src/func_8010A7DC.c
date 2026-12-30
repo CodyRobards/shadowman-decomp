@@ -1,6 +1,6 @@
 extern s32 func_80265490(void);
 extern u8 *D_8006A5A0;
-extern u8 D_8004DF50[];
+extern u8 gContactCategoryTable[];
 
 s32 func_8010A7DC(void)
 {
@@ -11,7 +11,7 @@ s32 func_8010A7DC(void)
   }
   if (D_8006A5A0 != NULL)
   {
-    v = D_8004DF50[D_8006A5A0[2]];
+    v = gContactCategoryTable[D_8006A5A0[2]];
     if (v == 2)
     {
       return 0x1F0;

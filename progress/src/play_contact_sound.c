@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x20]; s32 soundBlocked; u8 pad24[4]; u8 soundCategory;
 typedef struct { u8 pad0[8]; ContactObject *object; ContactSoundInfo *soundInfo; u8 pad10[8]; s32 contactKind; } SweepContact;
 typedef struct { u8 pad0[0x78]; s32 hasResult; u8 pad7C[0x14]; ContactSoundConfig *config; u8 pad94[4]; SweepContact *contact; } SweepSoundState;
 extern SweepSoundState gSweepState;
-extern u8 D_8004DF50[];
+extern u8 gContactCategoryTable[];
 extern s32 D_8005E90C;
 s32 randomNext(void);
 void play_sound_by_index(void *, s32);
@@ -12,7 +12,7 @@ void playSound(s32, void *, s32);
 
 /**
  * Play the contact sound for an effect instance (its position is at +0x54).
- * The sound category comes from the D_8004DF50 table indexed by the sweep
+ * The sound category comes from the gContactCategoryTable table indexed by the sweep
  * config's categoryId, when the sweep has a result; for a kind-2 contact it
  * is overridden by the contacted object's sound category unless that object
  * blocks sound (soundInfo->soundBlocked), which silences the contact.
@@ -25,7 +25,7 @@ void play_contact_sound(u8 *effect)
     u8 type = 0;
 
     if (gSweepState.hasResult != 0) {
-        type = D_8004DF50[gSweepState.config->categoryId];
+        type = gContactCategoryTable[gSweepState.config->categoryId];
         if (gSweepState.contact != 0 && gSweepState.contact->contactKind == 2) {
             SweepContact *contact = gSweepState.contact;
             ContactSoundInfo *soundInfo = contact->soundInfo;

@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80225CD0();                            /* extern */
-extern M2C_UNK D_80059410;
+extern M2C_UNK gActiveObjectViewPos;
 extern void *gView;
 
 void fallback_decay_view_velocity(void) {
-    M2C_FIELD(gView, f32 *, 0x60) = (f32) (M2C_FIELD(gView, f32 *, 0x60) - M2C_FIELD(&D_80059410, f32 *, 0));
-    M2C_FIELD(gView, f32 *, 0x64) = (f32) (M2C_FIELD(gView, f32 *, 0x64) - M2C_FIELD(&D_80059410, f32 *, 4));
-    M2C_FIELD(gView, f32 *, 0x68) = (f32) (M2C_FIELD(gView, f32 *, 0x68) - M2C_FIELD(&D_80059410, f32 *, 8));
+    M2C_FIELD(gView, f32 *, 0x60) = (f32) (M2C_FIELD(gView, f32 *, 0x60) - M2C_FIELD(&gActiveObjectViewPos, f32 *, 0));
+    M2C_FIELD(gView, f32 *, 0x64) = (f32) (M2C_FIELD(gView, f32 *, 0x64) - M2C_FIELD(&gActiveObjectViewPos, f32 *, 4));
+    M2C_FIELD(gView, f32 *, 0x68) = (f32) (M2C_FIELD(gView, f32 *, 0x68) - M2C_FIELD(&gActiveObjectViewPos, f32 *, 8));
     func_80225CD0();
 }
 

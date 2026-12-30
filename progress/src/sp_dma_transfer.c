@@ -1,11 +1,11 @@
 s32 get_dram_physical_address();
 s32 audio_assert_noop();
-s32 func_80115B00();
+s32 sp_dma_busy();
 extern char D_00102550[];
 extern char D_00102554[];
 extern vs32 D_A4040000;
 
-s32 func_80115B20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 sp_dma_transfer(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg1 & 7) {
         audio_assert_noop(D_00102550, D_00102554, 0x3A);
     }
@@ -15,7 +15,7 @@ s32 func_80115B20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (arg3 & 7) {
         audio_assert_noop(D_00102550, D_00102554, 0x3C);
     }
-    if (func_80115B00() != 0) {
+    if (sp_dma_busy() != 0) {
         return -1;
     }
     *(vs32 *)0xA4040000 = arg1;

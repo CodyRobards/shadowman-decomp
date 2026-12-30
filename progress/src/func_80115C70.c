@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80115C50(M2C_UNK);                     /* extern */
+M2C_UNK sp_write_status(M2C_UNK);                     /* extern */
 
 void func_80115C70(void) {
-    func_80115C50(0x400);
+    sp_write_status(0x400);
 }
 

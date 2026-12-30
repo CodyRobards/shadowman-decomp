@@ -2,7 +2,7 @@ extern void __osDisableInt(void);
 extern void osViBlack(s32);
 extern s32 D_80300000;
 
-void func_80106A90(void) {
+void reload_boot_code_and_restart(void) {
     s32 *var_a1;
     s32 *var_v1;
     s32 temp_v0;

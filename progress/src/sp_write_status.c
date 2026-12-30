@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80115C50(s32 arg0) {
+void sp_write_status(s32 arg0) {
     *(volatile s32 *)0xA4040010 = arg0;
 }
 

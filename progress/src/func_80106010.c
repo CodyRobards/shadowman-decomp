@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80105F34(s32 *, s32 ***, s32 *);       /* extern */
-M2C_UNK func_801159C8(s32 *);                       /* extern */
+M2C_UNK load_sp_task(s32 *);                       /* extern */
 M2C_UNK osSpTaskStartGo(s32 *);                     /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 extern M2C_UNK D_8004AEB8;
@@ -36,7 +36,7 @@ void func_80106010(void) {
         if (**sp14 == 2) {
             osWritebackDCacheAll();
         }
-        func_801159C8(*sp14);
+        load_sp_task(*sp14);
         osSpTaskStartGo(*sp14);
         M2C_FIELD(&D_8004AEB8, s32 ***, 0) = sp14;
         if (sp14 == sp18) {

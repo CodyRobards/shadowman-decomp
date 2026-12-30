@@ -24,15 +24,22 @@ void alUnlink(void *);
 void alLink(void *, void *);
 void receiveMessage(void *, s32 *, s32);
 
+/**
+ * Drains the pending audio DMA completion messages (gAmDmaIoMsgIndex of them,
+ * into a dummy slot), then moves every used DMA buffer that was last touched
+ * more than one frame ago (lastFrame + 1 < gAudioFrameCounter) from the used
+ * list to the head of the free list. Resets the message index and advances
+ * the audio frame counter.
+ */
 void retire_old_audio_dma_buffers(void) {
-    s32 msg;
+    s32 dummyMsg;
     u32 i;
     AudDmaBuf *buf;
     AudDmaBuf *next;
 
-    msg = 0;
+    dummyMsg = 0;
     for (i = 0; i < gAmDmaIoMsgIndex; i++) {
-        receiveMessage(gAmDmaIoMsgQueue, &msg, 1);
+        receiveMessage(gAmDmaIoMsgQueue, &dummyMsg, 1);
     }
     buf = gAmDmaState.firstUsed;
     while (buf != NULL) {
@@ -55,4 +62,3 @@ void retire_old_audio_dma_buffers(void) {
     gAmDmaIoMsgIndex = 0;
     gAudioFrameCounter++;
 }
-

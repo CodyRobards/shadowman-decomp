@@ -16,7 +16,7 @@ typedef struct {
   s32 unk3C;
 } S_801158E0;
 extern S_801158E0 D_8004F0A0;
-S_801158E0 *func_801158E0(S_801158E0 *arg0)
+S_801158E0 *make_physical_sp_task_copy(S_801158E0 *arg0)
 {
   S_801158E0 *p = &D_8004F0A0;
   S_801158E0 *ret = p;

@@ -656,3 +656,65 @@ struct TlbPageGroup {
     u32 field0C;
     u8 *slotList;
 };
+
+/* Thread control block handed to resume_thread and the exception handlers.
+ * Offsets worked out from init_thread_control_block and the handlers:
+ *   0x12  state       s16, set to 2 (runnable) by the fault handlers before resume_thread
+ *   0x14  id          s32, create_thread's thread-id argument (1 = first/main thread)
+ *   0x38  field38     s64, zeroed at creation; handle_unexpected_exception saves
+ *                     gUnexpectedExceptionCount here when restarting thread 1
+ *   0x11C entryPoint  saved thread entry PC (init stores the entry function here;
+ *                     the unexpected-exception handler resets it to restart the thread)
+ *   0x120/0x12C       saved-context words cleared on that restart
+ */
+typedef struct ThreadControlBlock {
+    u8 pad00[0x12];
+    s16 state;
+    s32 id;
+    u8 pad18[0x20];
+    s64 field38;
+    u8 pad40[0xDC];
+    void *entryPoint;
+    s32 field120;
+    u8 pad124[8];
+    s32 field12C;
+} ThreadControlBlock;
+
+/* SP task descriptor (0x40 bytes) copied by make_physical_sp_task_copy into a
+ * static buffer and DMAed by load_sp_task to the last 0x40 bytes of SP DMEM
+ * (0x04000FC0); the microcode it points at is DMAed to SP IMEM (0x04001000).
+ * Fields the loaders use:
+ *   flags     +0x04 bit0: take fields at +0x38/+0x3C as the +0x18/+0x1C pair
+ *             (and clear bit0 in the caller's original task)
+ *             bit2: reload +0x10 from the word at (original +0x38) + 0xBFC,
+ *             read uncached (0xA0000000 | addr)
+ *   ucode     +0x08 microcode in DRAM (physical addr taken by sp_dma_transfer)
+ *   ucodeSize +0x0C microcode length in bytes
+ *   field10   +0x10 pointer word made physical in the copy; see flags bit2
+ *   field18/field1C +0x18/+0x1C pair overwritten from field38/field3C when
+ *             flags bit0 is set
+ * The remaining words are pointer/length pairs made physical by
+ * make_physical_sp_task_copy (+0x20/+0x28/+0x2C/+0x30/+0x38) or untouched
+ * here; their individual meanings are not known from the loaders. */
+typedef struct SpTaskLoadCopy {
+    s32 type;
+    s32 flags;
+    void *ucode;
+    s32 ucodeSize;
+    s32 field10;
+    s32 field14;
+    s32 field18;
+    s32 field1C;
+    s32 field20;
+    s32 field24;
+    s32 field28;
+    s32 field2C;
+    s32 field30;
+    s32 field34;
+    s32 field38;
+    s32 field3C;
+} SpTaskLoadCopy;
+
+/* SP memory-map addresses the task loader uses. */
+#define SP_DMEM_TASK_ADDR 0x04000FC0 /* last 0x40 bytes of SP DMEM */
+#define SP_IMEM_ADDR      0x04001000 /* SP IMEM start (ucode entry point) */

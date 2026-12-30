@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80115B00(void) {
+s32 sp_dma_busy(void) {
     return (*(volatile s32 *)0xA4040010 & 0x1C) != 0;
 }
 

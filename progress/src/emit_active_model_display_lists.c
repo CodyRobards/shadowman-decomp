@@ -17,7 +17,7 @@ extern u16 D_800591F4;
 extern s16 D_80059400;
 extern s16 D_80059402;
 extern s16 D_80059404;
-extern V80226BCC D_80059410;
+extern V80226BCC gActiveObjectViewPos;
 extern s16 D_8005941C;
 extern O80226BCC *gView;
 extern s32 gActiveModel;
@@ -78,9 +78,9 @@ void emit_active_model_display_lists(void)
     }
     {
         O80226BCC *o = gView;
-        o->vel.x -= D_80059410.x;
-        o->vel.y -= D_80059410.y;
-        o->vel.z -= D_80059410.z;
+        o->vel.x -= gActiveObjectViewPos.x;
+        o->vel.y -= gActiveObjectViewPos.y;
+        o->vel.z -= gActiveObjectViewPos.z;
     }
 }
 

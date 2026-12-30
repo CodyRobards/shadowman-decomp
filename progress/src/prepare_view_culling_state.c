@@ -19,12 +19,12 @@ extern s16 D_800591F4;
 extern s16 D_80059400;
 extern s16 D_80059402;
 extern s16 D_80059404;
-extern M2C_UNK D_80059410;
+extern M2C_UNK gActiveObjectViewPos;
 extern s16 D_8005941C;
 extern void *gActiveObject;
 extern void *gView;
 
-void func_80225D28(void) {
+void prepare_view_culling_state(void) {
     f32 temp_ft0;
     f32 temp_ft0f;
     f32 temp_ft1;
@@ -45,11 +45,11 @@ void func_80225D28(void) {
     temp_ft1 = M2C_FIELD(temp_v0, f32 *, 4);
     temp_ft0f = M2C_FIELD(temp_v0, f32 *, 8);
     temp_ft0 = (temp_fv1f * M2C_FIELD(gView, f32 *, 0x3C)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 4)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 8));
-    M2C_FIELD(&D_80059410, f32 *, 0) = temp_ft0;
-    M2C_FIELD(&D_80059410, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(temp_v1, f32 *, 0xC)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 0x10)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 0x14)));
-    M2C_FIELD(&D_80059410, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(temp_v1, f32 *, 0x18)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 0x1C)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 0x20)));
+    M2C_FIELD(&gActiveObjectViewPos, f32 *, 0) = temp_ft0;
+    M2C_FIELD(&gActiveObjectViewPos, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(temp_v1, f32 *, 0xC)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 0x10)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 0x14)));
+    M2C_FIELD(&gActiveObjectViewPos, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(temp_v1, f32 *, 0x18)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 0x1C)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 0x20)));
     M2C_FIELD(gView, f32 *, 0x60) = (f32) (M2C_FIELD(gView, f32 *, 0x60) + temp_ft0);
-    M2C_FIELD(gView, f32 *, 0x64) = (f32) (M2C_FIELD(gView, f32 *, 0x64) + M2C_FIELD(&D_80059410, f32 *, 4));
-    M2C_FIELD(gView, f32 *, 0x68) = (f32) (M2C_FIELD(gView, f32 *, 0x68) + M2C_FIELD(&D_80059410, f32 *, 8));
+    M2C_FIELD(gView, f32 *, 0x64) = (f32) (M2C_FIELD(gView, f32 *, 0x64) + M2C_FIELD(&gActiveObjectViewPos, f32 *, 4));
+    M2C_FIELD(gView, f32 *, 0x68) = (f32) (M2C_FIELD(gView, f32 *, 0x68) + M2C_FIELD(&gActiveObjectViewPos, f32 *, 8));
 }
 

@@ -57,7 +57,7 @@ M2C_UNK func_802BD70C();                            /* extern */
 M2C_UNK check_camera_transition_entries();                   /* extern */
 M2C_UNK func_802BDFA8(f32, f32, f32);               /* extern */
 M2C_UNK update_camera_underwater_state(f32, f32, f32);               /* extern */
-M2C_UNK func_802BE2D0();                            /* extern */
+M2C_UNK react_to_contact_category();                            /* extern */
 M2C_UNK func_802C1DA0();                            /* extern */
 M2C_UNK update_aim_targets();                            /* extern */
 M2C_UNK update_aim_target_fallback();                            /* extern */
@@ -466,7 +466,7 @@ block_19:
             draw_camera_contact_slot_items();
             update_camera_contact_yaw();
             try_player_approach();
-            func_802BE2D0();
+            react_to_contact_category();
             zp = (f32 *)&gMotionAccum;
             zp[1] = temp_f20;
             zp[2] = temp_f20;

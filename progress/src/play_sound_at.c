@@ -1,26 +1,34 @@
 typedef struct {
-    s32 obj;
-    u32 a : 8;
-    u32 b : 1;
-    u32 c : 7;
-    u32 id : 16;
-} Data9918;
+    void *position;
+    u32 reserved0 : 8;
+    u32 reserved1 : 1;
+    u32 soundGroup : 7;
+    u32 soundId : 16;
+} SoundTaskData;
 typedef struct {
-    u8 hdr[8];
-    Data9918 data;
-} Node9918;
-Node9918 *create_task(s32, s32, s32, u8 *, s32);
+    u8 taskHeader[8];
+    SoundTaskData data;
+} SoundTaskNode;
+SoundTaskNode *create_task(s32, s32, s32, u8 *, s32);
 s32 *get_sound_group_list_heads(void);
 extern u8 D_1096B0[];
 extern s32 gDefaultListHead;
 extern s32 gSoundGroupIndex;
 extern u8 gCurrentSoundGroup;
 
-Node9918 *play_sound_at(s32 arg0, s32 arg1, u16 arg2) {
-    Node9918 *node;
-    Data9918 *data;
+/**
+ * Queue a positional sound for playing: create a sound task node on the
+ * current sound group's task list (or the default list head when no group
+ * is selected, gSoundGroupIndex == -1), fill it with the sound position,
+ * the sound id and the current sound group, and return the node as a
+ * handle. Returns NULL when the id is out of range (>= 0x1FF) or there is
+ * no position. The middle argument is unused (callers pass 0x7F).
+ */
+SoundTaskNode *play_sound_at(void *position, s32 unusedParam, u16 soundId) {
+    SoundTaskNode *node;
+    SoundTaskData *data;
 
-    if (arg2 >= 0x1FF || arg0 == 0) {
+    if (soundId >= 0x1FF || position == 0) {
         return NULL;
     }
     if (gSoundGroupIndex == -1) {
@@ -29,11 +37,10 @@ Node9918 *play_sound_at(s32 arg0, s32 arg1, u16 arg2) {
         node = create_task(get_sound_group_list_heads()[gSoundGroupIndex], 0, 0, D_1096B0, 0x10);
     }
     data = &node->data;
-    data->obj = arg0;
-    data->a = 0;
-    data->b = 0;
-    data->id = arg2;
-    data->c = gCurrentSoundGroup;
+    data->position = position;
+    data->reserved0 = 0;
+    data->reserved1 = 0;
+    data->soundId = soundId;
+    data->soundGroup = gCurrentSoundGroup;
     return node;
 }
-
