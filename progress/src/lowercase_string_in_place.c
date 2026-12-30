@@ -1,5 +1,5 @@
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-u8 *lowercase_string_in_place(u8 *arg0) {
+u8 *func_8011BFE0(u8 *arg0) {
     u8 *var_v1;
     u8 temp_a1;
 
