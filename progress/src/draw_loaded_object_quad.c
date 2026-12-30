@@ -5,7 +5,7 @@ inline static s32 inline_fn(u8 *arg0)
   return arg0[5];
 }
 
-void func_8022EF10(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, void *arg6)
+void draw_loaded_object_quad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, void *arg6)
 {
   u8 *t;
   s32 w;

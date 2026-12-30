@@ -7,9 +7,9 @@ typedef struct
 typedef struct 
 {
   s16 m0;
-  s16 m2;
+  s16 moveSfx;
   s16 m4;
-  s16 m6;
+  s16 arriveSfx;
 } SfxPair;
 typedef struct 
 {
@@ -39,60 +39,69 @@ void stop_sound_voice(s32);
 void init_burst_effect(void);
 extern s32 gLiftDropSteps9;
 extern s32 gLiftDropStepsOther;
-extern SfxPair D_8002DD94[];
+extern SfxPair gLiftSfxPairs[];
 extern s32 gLiftMoveHandle;
 extern s32 gLevelId;
 extern f32 gFrameDelta;
-void update_lift_platform(LiftArg *arg0)
+
+/**
+ * Updates a vertically moving lift platform. Mode 0 lowers the lift to
+ * dropSteps * step below its base height (starting its travel sound),
+ * mode 1 raises it back (state 2 up, state 4 down again as a fall);
+ * mode 100 arms the raised trip and switches to mode 1, mode 200 snaps
+ * the lift back to its base height. Level 9 uses its own step count and
+ * sound pair. Arrival plays the arrival sound and stops the loop.
+ */
+void update_lift_platform(LiftArg *liftArg)
 {
-  LiftObj *obj;
-  LiftState *st;
-  s32 idx;
-  s32 *count;
-  obj = arg0->obj;
-  st = obj->state;
+  LiftObj *lift;
+  LiftState *liftState;
+  s32 pairIdx;
+  s32 *stepCount;
+  lift = liftArg->obj;
+  liftState = lift->state;
   if (gLevelId == 9)
   {
-    idx = 0;
-    count = &gLiftDropSteps9;
+    pairIdx = 0;
+    stepCount = &gLiftDropSteps9;
   }
   else
   {
-    idx = 1;
-    count = &gLiftDropStepsOther;
+    pairIdx = 1;
+    stepCount = &gLiftDropStepsOther;
   }
-  switch (obj->mode)
+  switch (lift->mode)
   {
     case 0:
-      switch (st->state)
+      switch (liftState->state)
     {
       case 0:
-        st->pos = obj->pos;
-        if ((*count) != 0)
+        liftState->pos = lift->pos;
+        if ((*stepCount) != 0)
       {
-        obj->pos.y = st->pos.y - (((f32) (*count)) * (*((f32 *) 0x20331C)));
+        lift->pos.y = liftState->pos.y - (((f32) (*stepCount)) * (*((f32 *) 0x20331C)));
       }
-        st->target = obj->pos.y;
-        st->state = 1;
+        liftState->target = lift->pos.y;
+        liftState->state = 1;
         break;
 
       case 1:
-        st->target = st->pos.y - (((f32) (*count)) * (*((f32 *) 0x203320)));
-        if (obj->pos.y != st->target)
+        liftState->target = liftState->pos.y - (((f32) (*stepCount)) * (*((f32 *) 0x203320)));
+        if (lift->pos.y != liftState->target)
       {
-        st->state = 2;
-        gLiftMoveHandle = playSound(D_8002DD94[idx].m2, &obj->pos, 1);
+        liftState->state = 2;
+        gLiftMoveHandle = playSound(gLiftSfxPairs[pairIdx].moveSfx, &lift->pos, 1);
       }
         break;
 
       case 2:
-        obj->pos.y -= gFrameDelta * (*((f32 *) 0x203324));
-        if (obj->pos.y < st->target)
+        lift->pos.y -= gFrameDelta * (*((f32 *) 0x203324));
+        if (lift->pos.y < liftState->target)
       {
-        obj->pos.y = st->target;
-        st->state = 1;
+        lift->pos.y = liftState->target;
+        liftState->state = 1;
         stop_sound_voice(gLiftMoveHandle);
-        playSound(D_8002DD94[idx].m6, &obj->pos, 0);
+        playSound(gLiftSfxPairs[pairIdx].arriveSfx, &lift->pos, 0);
       }
         break;
 
@@ -101,35 +110,35 @@ void update_lift_platform(LiftArg *arg0)
       break;
 
     case 1:
-      switch (st->state)
+      switch (liftState->state)
     {
       case 1:
-        st->target = st->pos.y;
-        if (obj->pos.y != st->target)
+        liftState->target = liftState->pos.y;
+        if (lift->pos.y != liftState->target)
       {
-        st->state = 2;
-        st->handle = play_sound_at(&obj->pos, 0x7F, -1);
+        liftState->state = 2;
+        liftState->handle = play_sound_at(&lift->pos, 0x7F, -1);
       }
         break;
 
       case 2:
-        obj->pos.y += gFrameDelta * (*((f32 *) 0x203328));
-        if (st->target < obj->pos.y)
+        lift->pos.y += gFrameDelta * (*((f32 *) 0x203328));
+        if (liftState->target < lift->pos.y)
       {
-        obj->pos.y = st->target;
-        st->state = 1;
+        lift->pos.y = liftState->target;
+        liftState->state = 1;
         init_burst_effect();
-        playSound(0x1B4, &obj->pos, 0);
-        stop_sound(st->handle);
+        playSound(0x1B4, &lift->pos, 0);
+        stop_sound(liftState->handle);
       }
         break;
 
       case 4:
-        obj->pos.y -= gFrameDelta * (*((f32 *) 0x20332C));
-        if (obj->pos.y < st->target)
+        lift->pos.y -= gFrameDelta * (*((f32 *) 0x20332C));
+        if (lift->pos.y < liftState->target)
       {
-        obj->pos.y = st->target;
-        st->state = 3;
+        lift->pos.y = liftState->target;
+        liftState->state = 3;
       }
         break;
 
@@ -138,18 +147,17 @@ void update_lift_platform(LiftArg *arg0)
       break;
 
     case 100:
-      st->target = st->pos.y - (((f32) (*count)) * (*((f32 *) 0x203330)));
-      st->state = 4;
-      obj->mode = 1;
+      liftState->target = liftState->pos.y - (((f32) (*stepCount)) * (*((f32 *) 0x203330)));
+      liftState->state = 4;
+      lift->mode = 1;
       break;
 
     case 200:
- do { st->target = st->pos.y; } while (0);
-      obj->pos.y = st->pos.y;
-      st->state = 3;
+ do { liftState->target = liftState->pos.y; } while (0);
+      lift->pos.y = liftState->pos.y;
+      liftState->state = 3;
       break;
 
   }
 
 }
-

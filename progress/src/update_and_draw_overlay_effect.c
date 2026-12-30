@@ -13,16 +13,16 @@ f32 math_sin(f32);
 f64 cos(f64);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8022EF10(f32, f32, f32, f32, s32, s32, Color *);
+void draw_loaded_object_quad(f32, f32, f32, f32, s32, s32, Color *);
 s32 acquireObject(s32);
 extern s32 gLoadedObject;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern Color gEffectColors[4];
 extern f32 D_8007DB88[2];
 
-void func_802A0224(Overlay *o) {
+void update_and_draw_overlay_effect(Overlay *o) {
     f32 a, w, h, radius, dx, dy, x, y;
     u8 alpha;
 
@@ -46,14 +46,14 @@ void func_802A0224(Overlay *o) {
         radius = o->time / o->duration * 16.0f;
         gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = alpha;
         { f32 x; f64 y2;
-        a = D_8005276C * 4;
+        a = gOverlayEffectAngle * 4;
         a *= 0.017453294f;
         x = o->x - math_sin(a) * radius;
         y2 = o->y;
-        a = D_8005276C * 4;
+        a = gOverlayEffectAngle * 4;
         a *= 0.017453294f;
         y2 = y2 + cos(a) * radius;
-        func_8022EF10(x, y2, w, h, 0, 0x86, gEffectColors); }
+        draw_loaded_object_quad(x, y2, w, h, 0, 0x86, gEffectColors); }
         gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = 20;
         if (o->time < o->duration) {
             dx = randomScaled(20.0f);
@@ -62,13 +62,13 @@ void func_802A0224(Overlay *o) {
             dx = dy = 0.0f;
         }
         { f32 x; f64 y2;
-        a = D_8005276C * 4;
+        a = gOverlayEffectAngle * 4;
         a *= 0.017453294f;
         x = o->x + math_sin(a) * radius;
         y2 = o->y;
-        a = D_8005276C * 4;
+        a = gOverlayEffectAngle * 4;
         a *= 0.017453294f;
         y2 = y2 - cos(a) * radius;
-        func_8022EF10(x, y2, w + dx, h + dy, 0, 6, gEffectColors); }
+        draw_loaded_object_quad(x, y2, w + dx, h + dy, 0, 6, gEffectColors); }
     }
 }

@@ -34,7 +34,7 @@ extern char gTextIntFormat[];
 char *format_float(f32, s16);
 s32 sprintf(char *, const char *, ...);
 s32 measure_text_width(u8 *, u8 *);
-void func_80221CE8(u8 *, u8 *, s16, s16, s32, TextColor, f32, f32);
+void draw_text(u8 *, u8 *, s16, s16, s32, TextColor, f32, f32);
 f32 get_text_value(TextValue *);
 f32 get_menu_alpha(void *, s16);
 void get_menu_scale(void *, s16, f32 *, f32 *);
@@ -138,10 +138,10 @@ void draw_menu_text(void *menu, u16 x, u16 y, TextLine *line, TextLine *selected
                     } else if (align & 2) {
                         drawX -= measure_text_width(font, (u8 *)line->format[gEffectState[0x8E]]);
                     }
-                    func_80221CE8(font, text, (s16)drawX, (s16)drawY, line->align & 0xFFFC,
+                    draw_text(font, text, (s16)drawX, (s16)drawY, line->align & 0xFFFC,
                                   color, scaleX, scaleY);
                 } else {
-                    func_80221CE8(font, text, (s16)drawX, (s16)drawY, line->align,
+                    draw_text(font, text, (s16)drawX, (s16)drawY, line->align,
                                   color, scaleX, scaleY);
                 }
             }

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 playSound(s16, s32, s32);    /* extern */
-void func_8022EF10(f32, f32, f32, f32, u8, s32, void *); /* extern */
+void draw_loaded_object_quad(f32, f32, f32, f32, u8, s32, void *); /* extern */
 M2C_UNK func_8023567C(M2C_UNK *, f32);          /* extern */
 M2C_UNK push_view_matrix(f32 *);                       /* extern */
 M2C_UNK pop_view_matrix(void *);                      /* extern */
@@ -602,7 +602,7 @@ block_19:
                             if (temp_f3_4 > 0.0f) {
                                 temp_f2_2 = *(f32 *)0x2181A0 / temp_f3_4;
                                 temp_f2_3 = *(f32 *)0x2181A4;
-                                ix = (s32) (temp_f4 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); func_8022EF10((f32) ix, (f32) iy, temp_f2_3, temp_f2_3, 2, 0x46, sp30.colors);
+                                ix = (s32) (temp_f4 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); draw_loaded_object_quad((f32) ix, (f32) iy, temp_f2_3, temp_f2_3, 2, 0x46, sp30.colors);
                             }
                         }
                     }
@@ -627,7 +627,7 @@ block_19:
                             if (temp_f3_6 > 0.0f) {
                                 temp_f2_2 = *(f32 *)0x2181A8 / temp_f3_6;
                                 temp_f2_5 = *(f32 *)0x2181AC;
-                                ix = (s32) (temp_f4_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); func_8022EF10((f32) ix, (f32) iy, temp_f2_5, temp_f2_5, 2, 0x46, sp30.colors);
+                                ix = (s32) (temp_f4_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mCC * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE0); iy = (s32) (temp_f8_2 * ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mD4 * temp_f2_2 + ((Rec_func_802BE3D8_D_8005EA2C *) gView)->mE4); draw_loaded_object_quad((f32) ix, (f32) iy, temp_f2_5, temp_f2_5, 2, 0x46, sp30.colors);
                             }
                         }
                     }

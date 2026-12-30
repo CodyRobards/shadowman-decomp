@@ -8,7 +8,7 @@ extern s32 gLevelId;
 extern s32 gNextLevelId;
 extern s8 gAreaId;
 extern s8 D_80075F20[];
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern s32 gObjectList;
 extern T8026EA40 gLevels[];
 extern O8026EA40 gCamera;
@@ -48,7 +48,7 @@ void func_8026EA40(void) {
         }
         waitPiDmaDone();
         func_80107D8C(0x28, -1, 1, 0x7F);
-        D_8005276C = 1;
+        gOverlayEffectAngle = 1;
         set_active_model(gObjectList, gLevels[gLevelId].unk4, 1);
         {
             s32 value;

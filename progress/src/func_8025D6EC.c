@@ -1,6 +1,6 @@
 extern s32 D_800305B4;
 extern s32 D_80052768;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern s32 gFrameTicks;
 extern f32 gFrameDelta;
 extern s32 gUpdateFlags;
@@ -14,7 +14,7 @@ void func_8022F084(void);
 
 void func_8025D6EC(void) {
     if (gFrameTicks != 0) {
-        D_8005276C += 1;
+        gOverlayEffectAngle += 1;
     }
     D_80052768 += gFrameTicks;
     if (D_800305B4 != 0) {

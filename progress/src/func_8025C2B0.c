@@ -9,7 +9,7 @@ void set_active_model(s32, s32, s32);
 extern u8 gLevels[];
 extern s32 gActiveModelId;
 extern s32 D_800305F8;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern void *gCurrentLevel;
 extern u8 D_8005EA0F;
 extern s32 gObjectList;
@@ -28,7 +28,7 @@ void func_8025C2B0(void) {
     waitPiDmaDone();
     func_80107D8C(0x28, -1, 1, 0x7F);
     temp_v1 = M2C_FIELD(gCurrentLevel, s32 *, 0x10);
-    D_8005276C = 1;
+    gOverlayEffectAngle = 1;
     if (temp_v1 != 0) {
         gEntityPool = temp_v1;
         gEntityPoolCount = M2C_FIELD(gCurrentLevel, s16 *, 0x1C);

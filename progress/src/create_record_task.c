@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8023904C(void *);                          /* extern */
 M2C_UNK create_task(s32, void *, M2C_UNK, M2C_UNK, s32); /* extern */
 
-void func_80245DE0(void *arg0) {
+void create_record_task(void *arg0) {
     void *temp_s0;
 
     temp_s0 = M2C_FIELD(arg0, void **, 0xC);

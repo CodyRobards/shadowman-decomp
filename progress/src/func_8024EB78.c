@@ -13,7 +13,7 @@ typedef struct O2 {
 typedef struct A { char pad[8]; O2 *o; } A;
 
 extern s32 D_80072C28;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern s32 D_80052770;
 s32 play_sound_at(void *, s32, s32);
 void stop_sound(s32);
@@ -24,9 +24,9 @@ void func_8024EB78(A *arg0) {
     Q *q;
     s32 *r;
     u32 t;
-    if (D_80072C28 == D_8005276C) return;
+    if (D_80072C28 == gOverlayEffectAngle) return;
     o = arg0->o;
-    D_80072C28 = D_8005276C;
+    D_80072C28 = gOverlayEffectAngle;
     if (o->st == 0x7F) return;
     if (o->st != 1) return;
     r = o->r;

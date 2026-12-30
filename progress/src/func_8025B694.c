@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8022EEC4(s32, s32);                    /* extern */
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 
 void func_8025B694(void *arg0) {
-    func_8022EEC4(M2C_FIELD(arg0, s32 *, 8), ((s32) D_8005276C >> 1) & 7);
+    func_8022EEC4(M2C_FIELD(arg0, s32 *, 8), ((s32) gOverlayEffectAngle >> 1) & 7);
 }
 

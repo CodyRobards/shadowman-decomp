@@ -1,7 +1,7 @@
 s32 measure_text_width();
 s32 func_802217EC(u8 *, s16, s16, u8, f32, f32, f32, f32, s32, s32, s32, s32);
 typedef struct { u8 r, g, b, a; } Col1CE8;
-void func_80221CE8(u8 *arg0, u8 *arg1, s32 x, s16 y, u8 flags, Col1CE8 col, f32 fa, f32 fb)
+void draw_text(u8 *arg0, u8 *arg1, s32 x, s16 y, u8 flags, Col1CE8 col, f32 fa, f32 fb)
 {
   s32 startX = x;
   u8 c;

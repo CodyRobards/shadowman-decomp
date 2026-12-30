@@ -7,7 +7,7 @@ extern f32 screenScaleY;
 extern u8 menuFont[], D_20E204[];
 extern void func_8021F8CC(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 sprintf(void *, void *, ...);
-extern void func_80221CE8(void *, void *, s32, s16, s32, Col94BC, f32, f32);
+extern void draw_text(void *, void *, s32, s16, s32, Col94BC, f32, f32);
 
 s32 func_802694BC(void) {
     u8 buf[0x18];
@@ -18,7 +18,7 @@ s32 func_802694BC(void) {
     func_8021F8CC(*(f32 *)0x20E220, D_80075AA8.f4 + off, 0.0f, 0.0f, screenScaleX, screenScaleY, 0x18, 0x18,
         D_80075AA8.fC->f0 + 0x200, D_80075AA8.fC->f0, 0, 1, col.r, col.g, col.b, col.a);
     sprintf(buf, D_20E204, D_80075AA8.f88);
-    func_80221CE8(menuFont, buf, 0x32, D_80075AA8.f4 + off + *(f32 *)0x20E224, 0, col, *(f32 *)0x20E228, *(f32 *)0x20E228);
+    draw_text(menuFont, buf, 0x32, D_80075AA8.f4 + off + *(f32 *)0x20E224, 0, col, *(f32 *)0x20E228, *(f32 *)0x20E228);
     return 1;
 }
 

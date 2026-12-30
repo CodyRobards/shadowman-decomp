@@ -3,8 +3,8 @@ s32 func_80236594(s32, s16, s32 *);
 extern s32 D_245E4C;
 extern s32 D_2462B0;
 extern s32 D_8002D480;
-extern s32 D_8002D484;
-extern s32 D_8006A9D8;
+extern s32 gObjectRecordCount;
+extern s32 gObjectRecordTable;
 extern s32 D_800707A8;
 inline static int inline_fn(s32 arg0, s16 arg1)
 {
@@ -13,7 +13,7 @@ inline static int inline_fn(s32 arg0, s16 arg1)
 
 inline static char *inline_fn2()
 {
-  return (char *) (&D_8006A9D8);
+  return (char *) (&gObjectRecordTable);
 }
 
 s32 func_80242A20(s32 arg0, s16 arg1, s16 arg2)
@@ -39,7 +39,7 @@ s32 func_80242A20(s32 arg0, s16 arg1, s16 arg2)
   {
     s32 *row = (&D_800707A8) + (i * 23);
     k = 0;
- do { for (j = 0; j < D_8002D484; j++) { if ((*((s32 *) ((inline_fn2() + (j * 0x50)) + 0x10))) == ((&D_800707A8) + (i * 23))) { k++; } } if (k == 0) { func_80109C88(row); } *((s32 *) (((char *) row) + 8)) = k; } while (0);
+ do { for (j = 0; j < gObjectRecordCount; j++) { if ((*((s32 *) ((inline_fn2() + (j * 0x50)) + 0x10))) == ((&D_800707A8) + (i * 23))) { k++; } } if (k == 0) { func_80109C88(row); } *((s32 *) (((char *) row) + 8)) = k; } while (0);
   }
 
   return 1;

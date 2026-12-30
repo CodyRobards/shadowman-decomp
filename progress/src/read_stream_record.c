@@ -18,7 +18,7 @@ s16 stream_read_s16();
 s32 stream_read_u32();
 f32 stream_read_f32();
 
-void func_80246168(void *arg0, s32 arg1) {
+void read_stream_record(void *arg0, s32 arg1) {
     setMem(arg0, 0, 0x50);
     M2C_FIELD(arg0, s32 *, 0) = stream_read_u32(arg1);
     M2C_FIELD(arg0, s32 *, 0x4C) = stream_read_u32(arg1);

@@ -17,7 +17,7 @@ typedef struct
 } S_D_80030E40;
 void sprintf(char *, char *, ...);
 void func_8021F8CC(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_80221CE8(void *, char *, s32, s32, s32, Color, f32, f32);
+void draw_text(void *, char *, s32, s32, s32, Color, f32, f32);
 void set_hud_alpha(u8);
 f32 get_menu_alpha(void *, s16);
 unsigned char get_menu_scale(void *, s16, f32 *, f32 *);
@@ -123,16 +123,16 @@ void draw_status_screen(S_func_80227E00_arg0 *widget)
     stats = entryStats;
     ;
     sprintf(buf, D_2013DC, (stats + statRow)->unk1);
-    func_80221CE8(statsFont, buf, 155, 50, 0, color, sx, sy);
+    draw_text(statsFont, buf, 155, 50, 0, color, sx, sy);
     func_8021F8CC(*((const f32 *) 0x2013F8), statY, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[5] + 32, gIconIds[5], 0, 0, color.r, color.g, color.b, color.a); } while (0);
     sprintf(buf, D_2013DC, (stats + statRow)->unk0);
-    func_80221CE8(statsFont, buf, 155, 70, 0, color, sx, sy);
+    draw_text(statsFont, buf, 155, 70, 0, color, sx, sy);
     sprintf(buf, D_2013DC, statValue);
-    func_80221CE8(statsFont, buf, 185, 50, 0, color, sx, sy);
+    draw_text(statsFont, buf, 185, 50, 0, color, sx, sy);
     func_8021F8CC(*((const f32 *) 0x2013FC), statY, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[5] + 32, gIconIds[5], 0, 0, color.r, color.g, color.b, color.a);
-    func_80221CE8(statsFont, D_2013E0, 185, 70, 0, color, sx, sy);
+    draw_text(statsFont, D_2013E0, 185, 70, 0, color, sx, sy);
   }
-  func_80221CE8(menuFont, func_8025FD6C(gLevelId), 160, 20, 1, color, sx, sy);
+  draw_text(menuFont, func_8025FD6C(gLevelId), 160, 20, 1, color, sx, sy);
   set_hud_alpha(color.a);
 }
 

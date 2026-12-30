@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x24]; Vec3 pos; } Actor;
 typedef struct { u8 pad0[8]; s16 unk8; u8 padA[0x2A]; } Level;
 typedef struct { u8 pad0[0x10]; s32 unk10; u8 pad14[8]; s16 unk1C; } Music;
 extern s32 gObjectList;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern Camera gCamera;
 extern Actor *gActiveObject;
 extern Vec3 gMode0Camera;
@@ -24,7 +24,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80237AA8(void);
 void func_80277800(s32 arg0) {
     waitPiDmaDone();
-    D_8005276C = 1;
+    gOverlayEffectAngle = 1;
     set_active_model(gObjectList, arg0, 1);
     gCamera.unk71 = arg0;
     gActiveModelId = arg0;

@@ -17,7 +17,7 @@ extern M2C_UNK D_20A16C;
 extern s32 gCameraSnapFrames;
 extern s8 D_80030E58;
 extern s8 D_80030E59;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern s32 gNextLevelId;
 extern s32 D_80074BF8;
 extern s8 D_80074C00;
@@ -26,7 +26,7 @@ extern s8 D_8007DB7B;
 
 void func_8025CE04(void) {
     func_802D0850(&D_20A16C);
-    D_8005276C = 1;
+    gOverlayEffectAngle = 1;
     gCameraSnapFrames = 5;
     D_80074BF8 = 0x20;
     D_80074C00 = 0;

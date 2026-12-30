@@ -9,7 +9,7 @@ f32 randomScaled(f32);
 typedef struct { u8 pad0[4]; u8 w; u8 h; u8 pad6[6]; s32 data; } Tex_9FE00;
 Tex_9FE00 *acquireObject(s32);
 extern Tex_9FE00 *gLoadedObject;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 typedef struct { f32 x, y; u8 pad8[4]; f32 cx, cy; u8 pad14[0x3C]; f32 total; f32 left; u8 pad58[0x14]; s32 tex; } Obj_9FE00;
 
 /**
@@ -38,8 +38,8 @@ void draw_effect_sprite(Obj_9FE00 *o)
       alpha = fadeT * 0.79999995f;
     }
     r = o->left / o->total * 16.0f;
-    x = o->x - math_sin((f32)(D_8005276C * 4) * 0.017453294f) * r;
-    y = o->y + math_cos((f32)(D_8005276C * 4) * 0.017453294f) * r;
+    x = o->x - math_sin((f32)(gOverlayEffectAngle * 4) * 0.017453294f) * r;
+    y = o->y + math_cos((f32)(gOverlayEffectAngle * 4) * 0.017453294f) * r;
     sx = screenScaleX + (f32)(0xA0 / gLoadedObject->w);
     sy = screenScaleY + (f32)(0xA0 / gLoadedObject->h);
     func_8021F8CC(x - (f32)(gLoadedObject->w >> 1), y - (f32)(gLoadedObject->h >> 1), x, y, sx, sy, gLoadedObject->w, gLoadedObject->h, gLoadedObject->data, 0, 0, 3, 0xFF, 0xFF, 0xFF, alpha);

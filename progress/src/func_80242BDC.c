@@ -17,9 +17,9 @@ struct O80242BDC { u8 pad0[8]; s32 unk8; M80242BDC *model; E80242BDC *ent; u8 pa
 typedef struct { s32 flags; s32 state; u8 pad[0x54]; } R80242BDC;
 typedef struct { u8 pad[0x24]; V3_80242BDC pos; } P80242BDC;
 extern s32 D_8002D480;
-extern s32 D_8002D484;
+extern s32 gObjectRecordCount;
 extern s32 D_8005EA0C;
-extern O80242BDC D_8006A9D8[];
+extern O80242BDC gObjectRecordTable[];
 extern R80242BDC D_800707A8[];
 extern P80242BDC gCamera;
 extern u8 gCameraPos[];
@@ -40,8 +40,8 @@ static __inline__ s16 func_80242BDC_check(E80242BDC *e, M80242BDC *m) {
 void func_80242BDC(void) {
     s32 i;
 
-    for (i = 0; i < D_8002D484; i++) {
-        O80242BDC *o = &D_8006A9D8[i];
+    for (i = 0; i < gObjectRecordCount; i++) {
+        O80242BDC *o = &gObjectRecordTable[i];
         E80242BDC *e = o->ent;
         M80242BDC *m = o->model;
         s32 inside;

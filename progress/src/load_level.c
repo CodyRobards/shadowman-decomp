@@ -60,7 +60,7 @@ extern s32 D_80074BF0;
 extern char D_80074F70[];
 extern s32 D_80075510;
 
-void func_8025BF90(s32 arg0) {
+void load_level(s32 arg0) {
     gLevelId = arg0;
     D_8005E90C = func_8021DD0C(gLevels[arg0].unkC, gLevels[arg0].unk16);
     func_80232DB0(gLevels[arg0].unkC, gLevels[arg0].unk14);

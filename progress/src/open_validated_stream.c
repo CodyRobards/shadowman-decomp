@@ -16,7 +16,7 @@ s32 func_80104C50();
 s32 func_80104DE0();
 s32 stream_read_u32();
 
-s32 func_8024659C(s32 arg0, s16 arg1) {
+s32 open_validated_stream(s32 arg0, s16 arg1) {
     s32 temp_v0;
     s32 var_v0;
 

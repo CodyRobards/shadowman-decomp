@@ -15,7 +15,7 @@ inline static s8 *inline_fn(s32 *arg0)
   return (s8 *) arg0;
 }
 
-f32 func_802CA45C(void *arg0_in)
+f32 get_camera_downward_trace(void *arg0_in)
 {
   void *arg0;
   s32 *__base_D_80075568;

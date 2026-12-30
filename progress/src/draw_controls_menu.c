@@ -7,37 +7,42 @@ extern void get_menu_scale(void *, s16, f32 *, f32 *);
 extern s32 get_action_button_text(s32);
 extern u8 menuFont[];
 extern s32 gActionLabels[][6];
-extern s32 D_80046500[];
-extern s32 D_80046518[];
-extern s32 D_80046530[];
-extern s32 D_80046548[];
+extern s32 gControlsHeadingLeftText[];
+extern s32 gControlsHeadingRightText[];
+extern s32 gControlsFooterLeftText[];
+extern s32 gControlsFooterRightText[];
 extern u16 gActionButtonMap[];
 extern u8 gEffectState[];
 
-void draw_controls_menu(Item *arg0) {
+/**
+ * Draws the controls/help menu page: a heading, one line per bound action with its button name, and a
+ * footer, all in the menu item's colour and alpha-scaled style, picking the localised strings for the
+ * current language.
+ */
+void draw_controls_menu(Item *menuItem) {
     Color color;
-    f32 sx;
-    f32 sy;
-    s32 x;
-    s16 y;
-    u32 i;
-    u16 *p;
+    f32 scaleX;
+    f32 scaleY;
+    s32 drawX;
+    s16 drawY;
+    u32 row;
+    u16 *buttonCode;
 
-    color = (*arg0->style)->color;
-    get_menu_scale(arg0, arg0->id, &sx, &sy);
-    color.a = (u32)(get_menu_alpha(arg0, arg0->id) * 255.0f);
-    x = 0x64;
-    y = 0x37;
-    draw_text(menuFont, D_80046500[gEffectState[0x8E]], x, y, 2, color, sx, sy);
-    draw_text(menuFont, D_80046518[gEffectState[0x8E]], x, y, 0, color, sx, sy);
-    y += menuFont[0] & 0x7F;
-    for (i = 0, p = gActionButtonMap; i < 15; i++, p++) {
-        if (*p != 0) {
-            draw_text(menuFont, gActionLabels[i][gEffectState[0x8E]], x, y, 2, color, sx, sy);
-            draw_text(menuFont, get_action_button_text(*p), x, y, 0, color, sx, sy);
-            y += menuFont[0] & 0x7F;
+    color = (*menuItem->style)->color;
+    get_menu_scale(menuItem, menuItem->id, &scaleX, &scaleY);
+    color.a = (u32)(get_menu_alpha(menuItem, menuItem->id) * 255.0f);
+    drawX = 0x64;
+    drawY = 0x37;
+    draw_text(menuFont, gControlsHeadingLeftText[gEffectState[0x8E]], drawX, drawY, 2, color, scaleX, scaleY);
+    draw_text(menuFont, gControlsHeadingRightText[gEffectState[0x8E]], drawX, drawY, 0, color, scaleX, scaleY);
+    drawY += menuFont[0] & 0x7F;
+    for (row = 0, buttonCode = gActionButtonMap; row < 15; row++, buttonCode++) {
+        if (*buttonCode != 0) {
+            draw_text(menuFont, gActionLabels[row][gEffectState[0x8E]], drawX, drawY, 2, color, scaleX, scaleY);
+            draw_text(menuFont, get_action_button_text(*buttonCode), drawX, drawY, 0, color, scaleX, scaleY);
+            drawY += menuFont[0] & 0x7F;
         }
     }
-    draw_text(menuFont, D_80046530[gEffectState[0x8E]], x, y, 2, color, sx, sy);
-    draw_text(menuFont, D_80046548[gEffectState[0x8E]], x, y, 0, color, sx, sy);
+    draw_text(menuFont, gControlsFooterLeftText[gEffectState[0x8E]], drawX, drawY, 2, color, scaleX, scaleY);
+    draw_text(menuFont, gControlsFooterRightText[gEffectState[0x8E]], drawX, drawY, 0, color, scaleX, scaleY);
 }

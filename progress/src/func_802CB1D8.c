@@ -26,7 +26,7 @@ f32 func_802C880C(void *);
 s32 func_802C9C58(void);
 f32 trace_horiz_clearance(Vec3 *);
 f32 trace_vert_clearance(Vec3 *);
-f32 func_802CA45C(Vec3 *);
+f32 get_camera_downward_trace(Vec3 *);
 f32 func_802CA6E0(Vec3 *);
 f32 func_802CB0EC(void);
 
@@ -158,7 +158,7 @@ void func_802CB1D8(void) {
     flags = gInputHeld;
     if (flags & 4) {
         if (right && left) {
-            if (func_802CA45C(&gCameraPos) != 0.0f) {
+            if (get_camera_downward_trace(&gCameraPos) != 0.0f) {
                 start_motion((u8 *)&gCameraPos - 0x24, &gCameraMotion, 0x1C, 0xA, 0x28, 2);
             }
         }

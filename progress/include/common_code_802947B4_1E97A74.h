@@ -148,3 +148,42 @@ typedef struct {
     u8 pad14[0x10];
     S_D_80075568_Position pos;
 } S_D_80075568_Layout;
+
+/* Per-effect actor/class layout used by the effect update callbacks
+ * (dispatched through a class table, no direct callers). */
+typedef struct {
+    u8 pad00[0x30];
+    u8 flags;
+    u8 pad31[2];
+    u8 moveFlags;
+    u8 pad34[0x1C];
+} EffectActorState;
+
+typedef struct {
+    s32 mode;
+    u8 pad04[4];
+    EffectActorState *states;
+} EffectActorClass;
+
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} EffectVec3;
+
+typedef struct {
+    u8 pad00[8];
+    EffectActorClass *type;
+    u8 pad0C[0x10];
+    s32 soundHandle;
+    u8 pad20[0x10];
+    f32 lifetime;
+    u8 pad34[0x10];
+    s32 state;
+    u8 pad48[8];
+    u8 flags;
+    u8 pad51[3];
+    EffectVec3 position;
+    u8 pad60[0x0C];
+    EffectVec3 velocity;
+} EffectActor;

@@ -3,7 +3,7 @@ typedef struct P { char pad[0x10]; Q *q; } P;
 typedef struct O2 { char pad[0x20]; f32 f20; char pad2[0x44]; P *p; s32 *r; char pad3[0xA]; s16 st; } O2;
 typedef struct A { char pad[8]; O2 *o; } A;
 extern s32 D_80072C2C;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern s32 gFrameTicks;
 void func_8026E4CC(O2 *, s32);
 void func_8024EC7C(A *arg0) {
@@ -11,9 +11,9 @@ void func_8024EC7C(A *arg0) {
     Q *q;
     s32 *r;
     u32 t;
-    if (D_80072C2C == D_8005276C) return;
+    if (D_80072C2C == gOverlayEffectAngle) return;
     o = arg0->o;
-    D_80072C2C = D_8005276C;
+    D_80072C2C = gOverlayEffectAngle;
     if (o->st == 0x7F) {
         q = o->p->q;
         q->f1C = 0;

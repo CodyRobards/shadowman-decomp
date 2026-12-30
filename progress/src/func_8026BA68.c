@@ -45,7 +45,7 @@ extern u8 gCameraPos[];
 extern u8 gCameraMotion[];
 extern s32 D_80072BC8;
 extern s32 D_80072BCC;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern u32 gMarkCount;
 extern Vec3 D_80030F78;
 extern Vec3 D_80030F84;
@@ -147,7 +147,7 @@ void func_8026BA68(s32 arg0) {
             a = randomScaled(3.5f) + 5.0f;
             spawn_effect(0xD, &v38, &v18, a, randomScaled(0.3f) + 0.05f, 3);
         }
-        if (D_8005276C & 3) {
+        if (gOverlayEffectAngle & 3) {
             break;
         }
         setMem(&v48, 0, 0xC);
@@ -302,7 +302,7 @@ void func_8026BA68(s32 arg0) {
             mtx[8] = 1.0f;
             model.unk80 = acquireObject(0x13);
             model.unk64 = get_model(0xA, 0);
-            func_8026CF68(&model, (f32)D_8005276C, ((u8 *)&color)[3]);
+            func_8026CF68(&model, (f32)gOverlayEffectAngle, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
             push_view_matrix(gView + 0x3C);
             func_8023B094(&model);
@@ -315,7 +315,7 @@ void func_8026BA68(s32 arg0) {
             mtx[0] = 1.4f;
             mtx[4] = 1.4f;
             mtx[8] = 1.4f;
-            func_8026CF68(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
+            func_8026CF68(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
             push_view_matrix(gView + 0x3C);
             func_8023B094(&model);
@@ -328,7 +328,7 @@ void func_8026BA68(s32 arg0) {
             mtx[0] = 1.2f;
             mtx[4] = 1.2f;
             mtx[8] = 1.2f;
-            func_8026CF68(&model, (f32)D_8005276C + 100.0f, ((u8 *)&color)[3]);
+            func_8026CF68(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
             model.unk80 = acquireObject(7);
             func_8026CB44(&model, 2);
             push_view_matrix(gView + 0x3C);

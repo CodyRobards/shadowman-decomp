@@ -7,7 +7,7 @@ void func_802D0850(void *);
 s32 flag_is_set(s32);
 void set_flag(s32);
 u8 task_is_active(s32);
-void func_8025BF90(s32);
+void load_level(s32);
 void func_8025C8FC(void);
 void set_active_model(s32, s8, s32);
 extern u8 D_20A0B0[];
@@ -71,7 +71,7 @@ void func_8025CAA4(void) {
     case 20:
         break;
     }
-    func_8025BF90(gLevelId);
+    load_level(gLevelId);
     if (D_80075F20.flag == 0) {
         P_5CAA4 *p;
         u8 id = gLevels[gLevelId].id;

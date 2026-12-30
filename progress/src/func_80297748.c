@@ -1,11 +1,11 @@
 extern f64 func_8011BDB0(f64);
 extern f32 randomScaled(f32);
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern f32 gEffectState[];
 
 void func_80297748(f32 *arg0, f32 arg1)
 {
-    f32 t = (f32)D_8005276C;
+    f32 t = (f32)gOverlayEffectAngle;
     f32 a = randomScaled(*(f32 *)0x215904);
     f32 scale;
     f64 phase;

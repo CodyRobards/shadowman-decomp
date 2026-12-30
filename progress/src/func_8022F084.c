@@ -2,7 +2,7 @@ extern s32 D_800458F0;
 extern s32 D_8004AEB0;
 extern s32 D_8004AEB4;
 extern s32 D_80052764;
-extern s32 D_8005276C;
+extern s32 gOverlayEffectAngle;
 extern s32 gFrameTicks;
 extern s32 D_8005277C;
 extern f32 gFrameDelta;
@@ -13,7 +13,7 @@ void func_8022F084(void)
   u32 a0;
   f32 *p;
 
-  D_8005276C += 1;
+  gOverlayEffectAngle += 1;
   D_80052764 += 1;
   gFrameTicks = D_8004AEB0;
   if (D_8004AEB0 >= 7) {

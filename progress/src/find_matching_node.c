@@ -3,7 +3,7 @@ typedef struct { int pad; f32 a, b, c, d, e, f; } A;
 extern s32 D_8002D480;
 extern E D_800707A8[];
 
-E *func_802457D0(A *arg0) {
+E *find_matching_node(A *arg0) {
     s32 i;
     for (i = 0; i < D_8002D480; i++) {
         E *p = &D_800707A8[i];

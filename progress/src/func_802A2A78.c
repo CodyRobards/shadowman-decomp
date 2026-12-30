@@ -15,7 +15,7 @@ typedef struct
   u8 pad[0x80];
   V3_2A78 unk80;
 } G_2A78;
-void func_8022EF10(f32, f32, f32, f32, u8, s32, void *);
+void draw_loaded_object_quad(f32, f32, f32, f32, u8, s32, void *);
 void transform_vec3(void *, void *, void *);
 void trace_sweep(void *, void *, f32);
 void func_80266C04(s32, void *);
@@ -65,7 +65,7 @@ void func_802A2A78(void)
     f32 w = (f32)(width >> 1);
     f32 h = (f32)(height >> 1);
     f32 scale2 = scale;
-    func_8022EF10(w, h, scale2, scale, (D_80036B18) ? (2) : (1), 0x46, D_8007BAD8);
+    draw_loaded_object_quad(w, h, scale2, scale, (D_80036B18) ? (2) : (1), 0x46, D_8007BAD8);
   }
 }
 
