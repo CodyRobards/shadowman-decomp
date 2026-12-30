@@ -1,9 +1,9 @@
-void draw_model_with_view_matrix();
+void func_80223F4C();
 void func_80224240();
 void func_802245B8();
-s32 transform_and_project_vertices();
-extern s32 gLoadedObject;
-extern u8 *gView;
+s32 func_802249B0();
+extern s32 D_8002C1B0;
+extern u8 *D_8005EA2C;
 
 typedef struct {
     char pad0[0x32];
@@ -16,27 +16,27 @@ typedef struct {
     Rec *m64;
 } Obj;
 
-void project_and_draw_model(Obj *arg0, s32 arg1) {
+void func_802244AC(Obj *arg0, s32 arg1) {
     Rec *r = arg0->m64;
     s16 i;
 
     s32 res;
     f32 *p;
 
-    if (gLoadedObject != 0) {
+    if (D_8002C1B0 != 0) {
         if (r->m3C & 0x7F) {
             func_802245B8(arg0, r);
             return;
         }
         if (*(u16 *)((u8 *)r + 0x3C) & 4) {
-            draw_model_with_view_matrix(arg0, arg1 & 0xFF);
+            func_80223F4C(arg0, arg1 & 0xFF);
             return;
         }
         for (i = 0; i < 0xC; i++) {
-            p = (f32 *)(gView + i * 4);
+            p = (f32 *)(D_8005EA2C + i * 4);
             p[0xF] = p[0xF] * *(f32 *)0x200190;
         }
-        res = transform_and_project_vertices(r, 0, arg0->m64->m32, arg1 & 0xFF);
+        res = func_802249B0(r, 0, arg0->m64->m32, arg1 & 0xFF);
         switch ((u32)res) {
         case 0:
             return;
