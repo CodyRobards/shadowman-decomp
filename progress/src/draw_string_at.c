@@ -1,6 +1,6 @@
 s32 func_80221614(u8 *, s16, s16, s32, s32, s32, s32, s32);
 
-void func_802213DC(u8 *arg0, u8 *arg1, u16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
+void draw_string_at(u8 *arg0, u8 *arg1, u16 arg2, s16 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7) {
     u16 sp20;
     s16 var_s0;
     u8 temp_v0;

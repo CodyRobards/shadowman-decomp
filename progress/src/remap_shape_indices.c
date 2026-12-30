@@ -5,7 +5,7 @@ typedef struct
 {
   s32 w[2];
 } __repair_words2;
-void func_8023CD3C(void *arg0, void *arg1)
+void remap_shape_indices(void *arg0, void *arg1)
 {
   s32 var_a0;
   s32 var_a1;

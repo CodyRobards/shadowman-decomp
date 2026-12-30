@@ -1,33 +1,41 @@
-typedef struct { u16 w; u8 y; u8 h; void *image; } Glyph;
+typedef struct { u16 width; u8 yOffset; u8 height; void *image; } Glyph;
 typedef struct {
     union {
-        struct { u32 is8bit : 1; u32 lineHeight : 7; u32 unk1 : 24; } head;
+        struct { u32 is8bit : 1; u32 lineHeight : 7; u32 reserved : 24; } head;
         struct { u8 head; u8 widths[0xDF]; } m;
     } u;
     Glyph glyphs[1];
 } Font;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
-extern u8 D_8002C260[];
+extern u8 gFontTexelSizes[];
 void queue_sprite(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
 
-s32 draw_glyph(Font *font, s16 x, s16 y, u8 ch, f32 sx, f32 sy, f32 ox, f32 oy, u8 r, u8 g, u8 b, u8 a)
+/**
+ * Draws one glyph (glyphIndex is the character minus 0x20, as draw_text
+ * passes it) and returns its advance width plus 1 for the caller's pen.
+ * Index 0 (a space) draws nothing. Otherwise, if the glyph has an image,
+ * a sprite is queued at the pen position scaled about (originX, originY)
+ * by scaleX/scaleY and the global screen scales, with pixel format 3 and
+ * the texel size for the font's bit depth, tinted r/g/b/a.
+ */
+s32 draw_glyph(Font *font, s16 x, s16 y, u8 glyphIndex, f32 scaleX, f32 scaleY, f32 originX, f32 originY, u8 r, u8 g, u8 b, u8 a)
 {
     void *image;
-    f32 px;
-    f32 py;
+    f32 screenX;
+    f32 screenY;
 
-    if (ch == 0) {
+    if (glyphIndex == 0) {
         return font->u.m.widths[0] + 1;
     }
-    image = font->glyphs[ch].image;
+    image = font->glyphs[glyphIndex].image;
     if (image != NULL) {
-        px = ((f32) x - ox) * sx + ox;
-        py = ((f32) y + (f32) font->glyphs[ch].y - oy) * sy + oy;
-        px *= screenScaleX;
-        py *= screenScaleY;
-        queue_sprite((s16) px, (s16) py, (s16) (font->glyphs[ch].w * sx * screenScaleX), (s16) (font->glyphs[ch].h * sy * screenScaleY),
-            font->glyphs[ch].w, font->glyphs[ch].h, image, NULL, 3, D_8002C260[font->u.head.is8bit != 0], r, g, b, a);
+        screenX = ((f32) x - originX) * scaleX + originX;
+        screenY = ((f32) y + (f32) font->glyphs[glyphIndex].yOffset - originY) * scaleY + originY;
+        screenX *= screenScaleX;
+        screenY *= screenScaleY;
+        queue_sprite((s16) screenX, (s16) screenY, (s16) (font->glyphs[glyphIndex].width * scaleX * screenScaleX), (s16) (font->glyphs[glyphIndex].height * scaleY * screenScaleY),
+            font->glyphs[glyphIndex].width, font->glyphs[glyphIndex].height, image, NULL, 3, gFontTexelSizes[font->u.head.is8bit != 0], r, g, b, a);
     }
-    return font->u.m.widths[ch] + 1;
+    return font->u.m.widths[glyphIndex] + 1;
 }

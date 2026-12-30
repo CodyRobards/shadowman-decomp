@@ -1,4 +1,4 @@
-s32 func_802213DC(s32 *, s32, s16, s16, s32, s32, s32, s32);
+s32 draw_string_at(s32 *, s32, s16, s16, s32, s32, s32, s32);
 extern s32 D_1007A0;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
@@ -60,7 +60,7 @@ void draw_world_text(f32 arg0, f32 arg1, s32 arg2, s32 arg3)
             ix = (s32) x; iy = (s32) y;
             if (((((s16) ix) < gScreenWidth) && (((s16) iy) < gScreenHeight)) && (!((*((f32 *) 0x200130)) < fabsf(ratio))))
             {
-              func_802213DC(&D_1007A0, arg3, (s16) ix, (s16) iy, 255, 255, 255, 255);
+              draw_string_at(&D_1007A0, arg3, (s16) ix, (s16) iy, 255, 255, 255, 255);
             }
           }
         }

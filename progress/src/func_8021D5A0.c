@@ -37,7 +37,7 @@ extern void func_8021F1E0(void);
 extern void build_node_display_list(void);
 extern void func_80220A84(void);
 extern void render_sprite_queue(void);
-extern void func_802213DC(void *, char *, s32, s32, s32, s32, s32, s32);
+extern void draw_string_at(void *, char *, s32, s32, s32, s32, s32, s32);
 extern void draw_centered_text(void *, char *, s32, s32, s32, s32, s32);
 extern void func_80221EF0(void);
 extern void func_802226C4(s32);
@@ -164,7 +164,7 @@ void func_8021D5A0(void)
         if (D_8002C0F0 & 0x10) {
             func_8010798C(&debug.stats);
             sprintf(debug.timing, D_200038, debug.stats.values[2], debug.stats.values[1]);
-            func_802213DC(&D_1007A0, debug.timing, 0x14, 0xB4, 0xFF, 0xFF, 0xFF, 0xFF);
+            draw_string_at(&D_1007A0, debug.timing, 0x14, 0xB4, 0xFF, 0xFF, 0xFF, 0xFF);
         }
         if (D_8002C1BD != 0) {
             func_802428D8();

@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x10C]; Sub *unk10C; } Actor;
 extern void *load_shape(s32, s32);
 extern s32 func_8021DD0C(s32, s16);
 extern s32 func_8023CA10(s32, s32);
-extern void func_8023CD3C(s32, void *);
+extern void remap_shape_indices(s32, void *);
 extern const Weapon gWeaponInfo[];
 extern Obj *gBody;
 extern Actor *gActor;
@@ -13,5 +13,5 @@ void apply_weapon_model(u8 arg0) {
     s32 v;
     gBody->unk64 = load_shape(gWeaponInfo[arg0].file, gWeaponInfo[arg0].anim);
     gBody->unk80 = func_8021DD0C(gWeaponInfo[arg0].file, gWeaponInfo[arg0].model);
-    { Sub *s = gActor->unk10C; s->unk48 = func_8023CA10(gWeaponInfo[arg0].file, gWeaponInfo[arg0].unk64); func_8023CD3C(s->unk48, gBody->unk64); }
+    { Sub *s = gActor->unk10C; s->unk48 = func_8023CA10(gWeaponInfo[arg0].file, gWeaponInfo[arg0].unk64); remap_shape_indices(s->unk48, gBody->unk64); }
 }

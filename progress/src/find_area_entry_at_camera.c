@@ -14,7 +14,7 @@ extern u8 D_8004EC80[];
 extern u16 D_8004EC20[];
 extern u8 D_8007AFA4, D_8007AFE2;
 
-s32 func_8010B918(void) {
+s32 find_area_entry_at_camera(void) {
     Node *node;
     Ent *ent;
     Obj *obj;

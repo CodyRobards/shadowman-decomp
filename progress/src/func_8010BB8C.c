@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8010B918();                            /* extern */
+M2C_UNK find_area_entry_at_camera();                            /* extern */
 
 void func_8010BB8C(void) {
-    func_8010B918();
+    find_area_entry_at_camera();
 }
 

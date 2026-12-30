@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802401D0();
-extern s32 D_8006A5B4;
+s32 trace_sweep();
+extern s32 gTraceMode;
 
-void func_802403F8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    D_8006A5B4 = arg3;
-    func_802401D0();
+void run_trace_sweep_with_mode(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    gTraceMode = arg3;
+    trace_sweep();
 }
 
