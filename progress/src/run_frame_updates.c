@@ -5,7 +5,7 @@ extern s32 gFrameTicks;
 extern f32 gFrameDelta;
 extern s32 gUpdateFlags;
 void update_frame_phase1(void);
-void func_80262ED8(void);
+void update_active_camera(void);
 void func_8025CE84(void);
 void update_frame_phase2(void);
 void func_8025D4C4(void);
@@ -23,7 +23,7 @@ void run_frame_updates(void) {
     }
     gUpdateFlags = 1;
     update_frame_phase1();
-    func_80262ED8();
+    update_active_camera();
     func_8025CE84();
     gUpdateFlags = 2;
     update_frame_phase2();

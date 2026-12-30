@@ -6,13 +6,13 @@ extern char gCameraMotion[];
 extern char gCamera[];
 s32 start_motion();
 s32 update_camera_ground_contact();
-s32 func_802C43C0();
+s32 camera_object_scan_is_clear();
 s32 update_camera_underwater_motion();
 void func_802C70B4(void) {
     char *q;
     char *s;
     if (!(gInputHeld & 0x40)) {
-        if (func_802C43C0() == 0) {
+        if (camera_object_scan_is_clear() == 0) {
             start_motion(gCamera, gCameraMotion, 0xD, 0xA, 0x1E, 2);
         } else {
             start_motion(gCamera, gCameraMotion, 0xE, 0xA, 0x1E, 2);

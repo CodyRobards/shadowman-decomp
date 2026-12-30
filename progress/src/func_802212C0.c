@@ -1,4 +1,4 @@
-s32 func_80221614(u8 *, s32, s32, s32, s32, s32, s32, s32);
+s32 draw_font_glyph(u8 *, s32, s32, s32, s32, s32, s32, s32);
 
 void func_802212C0(u8 *arg0, s32 arg1, u8 *arg2, u16 arg3, u16 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8) {
     
@@ -20,7 +20,7 @@ read_char:
             arg4 = (u16)(arg4 + (arg0[0] & 0x7F));
         } else {
             temp = (unsigned char)(c - 0x20);
-            arg3 += func_80221614(arg0, (s16)arg3, (s16)arg4, temp, arg5 & 0xFF, arg6 & 0xFF, arg7 & 0xFF, arg8 & 0xFF);
+            arg3 += draw_font_glyph(arg0, (s16)arg3, (s16)arg4, temp, arg5 & 0xFF, arg6 & 0xFF, arg7 & 0xFF, arg8 & 0xFF);
         }
         arg2++;
     } while (++i < arg1);

@@ -16,14 +16,22 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 s32 camera_water_depth_above_first_limit();                                /* extern */
 s32 camera_water_depth_above_second_limit();                                /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
-M2C_UNK func_802C37BC();                            /* extern */
+M2C_UNK update_camera_idle_motion();                            /* extern */
 M2C_UNK pan_camera_with_stick(f32);                         /* extern */
 M2C_UNK update_camera_contact_motion();                            /* extern */
 extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
-void func_802C68D0(void) {
+/**
+ * Per-frame camera update (called through a table): picks the slot-2 camera motion from the held input
+ * bits (motion 0xA2 when bits 0x04 and 0x20 are both held or bit 0x800000 is held; motion 0xA3 when
+ * bits 0x08 and 0x20 are both held or bit 0x01000000 is held) and from the camera's water depth
+ * (motion 4 at or below the first depth limit, motion 0x25 above the second). It then runs the camera
+ * contact-motion update, the idle/default motion selection, stick panning and the ground-contact
+ * update.
+ */
+void update_camera_motion_and_contacts(void) {
     if (((gInputHeld & 0x24) == 0x24) || (gInputHeld & 0x800000)) {
         start_motion(&gCamera, &gCameraMotion, 0xA2, 0xA, 0x2D, 2);
     }
@@ -37,7 +45,7 @@ void func_802C68D0(void) {
         start_motion(&gCamera, &gCameraMotion, 0x25, 0xA, 0x2D, 2);
     }
     update_camera_contact_motion();
-    func_802C37BC();
+    update_camera_idle_motion();
     pan_camera_with_stick(*(f32 *)0x218504);
     update_camera_ground_contact();
 }

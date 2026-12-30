@@ -1,4 +1,4 @@
-s16 func_80221120(u8 *arg0, s32 arg1, u8 *arg2) {
+s16 measure_font_text_width(u8 *arg0, s32 arg1, u8 *arg2) {
     s32 sum = 0;
     s32 c;
     int temp;

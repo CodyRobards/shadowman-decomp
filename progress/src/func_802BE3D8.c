@@ -95,7 +95,7 @@ extern M2C_UNK gSweepState;
 extern s32 D_8006A5B8;
 extern s32 gCameraMotionJointIndex;
 extern s32 gUpdateFlags;
-extern M2C_UNK D_80075078;
+extern M2C_UNK gMode5Camera;
 extern s32 gAltViewActive;
 extern s32 gCameraModeIndex;
 typedef struct {
@@ -659,7 +659,7 @@ block_19:
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m4) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0xC)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x10)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x14)) + M2C_FIELD(var_s0_3, f32 *, 0x28));
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m8) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0x18)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x1C)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x20)) + M2C_FIELD(var_s0_3, f32 *, 0x2C));
             update_directional_light_shadow_fade();
-            if ((gAltViewActive == 0) && (gView != &D_80075078)) {
+            if ((gAltViewActive == 0) && (gView != &gMode5Camera)) {
                 if (gCameraMotion.type != 0xB0) {
                     if (!(D_80075F50 & 8)) {
                         build_transition_lists_for_instance(temp_s2, (M2C_UNK *)&gCameraMotion);

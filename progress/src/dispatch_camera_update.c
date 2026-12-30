@@ -21,8 +21,8 @@ extern f32 D_80045B58;
 extern SBF58 gScriptQueueState;
 extern T45930 gObjectTypeTable[];
 extern char D_8007C140[];
-extern char D_800753E8[];
-extern void func_802D2688(void);
+extern char gMode4Camera[];
+extern void apply_camera_offset(void);
 extern void func_802D27D0(void);
 extern void smooth_camera_angles(void);
 extern void func_802D25C0(void);
@@ -53,13 +53,13 @@ void dispatch_camera_update(void)
 
     switch (D_8007C2D0) {
     case 0:
-        func_802D2688();
+        apply_camera_offset();
         func_802D27D0();
         smooth_camera_angles();
         refresh_view_camera_matrices(D_8007C140);
         break;
     case 1:
-        func_802D2688();
+        apply_camera_offset();
         camA = &gScriptQueueState;
         func_802D27D0();
         fromPos = camA->position;
@@ -72,12 +72,12 @@ void dispatch_camera_update(void)
         refresh_view_camera_matrices(camA);
         break;
     case 2:
-        camAlt = (SBF58 *)D_800753E8;
+        camAlt = (SBF58 *)gMode4Camera;
         func_80263CB0(camAlt);
         refresh_view_camera_matrices(camAlt);
         break;
     case 3:
-        func_802D2688();
+        apply_camera_offset();
         camB = &gScriptQueueState;
         func_802D27D0();
         fromPos = camB->position;

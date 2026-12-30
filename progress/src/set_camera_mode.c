@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK refresh_view_camera_matrices(M2C_UNK *);                   /* extern */
 extern s32 gCameraShotTicks;
-extern M2C_UNK D_80074E68;
+extern M2C_UNK gMode6Camera;
 extern s32 gCameraMode;
 extern s32 gAltViewActive;
 extern s32 gCameraModeIndex;
@@ -22,7 +22,7 @@ extern s32 gCameraModeIndex;
 void set_camera_mode(s32 arg0) {
     gCameraMode = arg0;
     gCameraShotTicks = 0;
-    refresh_view_camera_matrices(&D_80074E68);
+    refresh_view_camera_matrices(&gMode6Camera);
     gCameraModeIndex = 7;
     gAltViewActive = 0;
 }

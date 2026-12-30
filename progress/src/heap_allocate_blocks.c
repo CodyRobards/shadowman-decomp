@@ -1,38 +1,46 @@
-typedef struct { u16 a; u16 b; u8 *data; } E230AA8;
+typedef struct { u16 ownerId; u16 blockCount; u8 *block; } HeapBlockEntry;
 void setMem(u8 *, s32, s32);
-extern E230AA8 *gHeapBlockTable;
+extern HeapBlockEntry *gHeapBlockTable;
 extern s32 D_80059898;
 extern u32 gHeapBlockCount;
 
-u8 *heap_allocate_blocks(u32 size, s16 id)
+/**
+ * Allocates memory from the block heap: the heap is split into 256-byte
+ * blocks (one HeapBlockEntry each; ownerId 0xFFFF means free), so an
+ * allocation of size bytes needs ceil(size / 256) consecutive free blocks.
+ * Finds the first such run, stamps every block in it with ownerId and the
+ * run length, zeroes size bytes at the run's first block and returns that
+ * block's pointer (NULL when no run fits). Callers (asset/model loading)
+ * pass the asset id as ownerId so eviction can reclaim its blocks.
+ */
+u8 *heap_allocate_blocks(u32 size, s16 ownerId)
 {
-    u16 count;
-    u32 i;
-    u32 j;
-    u8 ok;
+    u16 blockCount;
+    u32 blockIndex;
+    u32 runIndex;
+    u8 runIsFree;
 
-    count = (size + 0xFF) >> 8;
+    blockCount = (size + 0xFF) >> 8;
     D_80059898 = 0;
-    for (i = 0; i < gHeapBlockCount; i++) {
+    for (blockIndex = 0; blockIndex < gHeapBlockCount; blockIndex++) {
     }
-    for (i = 0; i < gHeapBlockCount; i++) {
-        if (gHeapBlockTable[i].a == 0xFFFF) {
-            ok = 1;
-            for (j = 0; j < count; j++) {
-                if (gHeapBlockTable[i + j].a != 0xFFFF) {
-                    ok = 0;
+    for (blockIndex = 0; blockIndex < gHeapBlockCount; blockIndex++) {
+        if (gHeapBlockTable[blockIndex].ownerId == 0xFFFF) {
+            runIsFree = 1;
+            for (runIndex = 0; runIndex < blockCount; runIndex++) {
+                if (gHeapBlockTable[blockIndex + runIndex].ownerId != 0xFFFF) {
+                    runIsFree = 0;
                 }
             }
-            if (ok) {
-                for (j = 0; j < count; j++) {
-                    gHeapBlockTable[i + j].a = id;
-                    gHeapBlockTable[i + j].b = count;
+            if (runIsFree) {
+                for (runIndex = 0; runIndex < blockCount; runIndex++) {
+                    gHeapBlockTable[blockIndex + runIndex].ownerId = ownerId;
+                    gHeapBlockTable[blockIndex + runIndex].blockCount = blockCount;
                 }
-                setMem(gHeapBlockTable[i].data, 0, size);
-                return gHeapBlockTable[i].data;
+                setMem(gHeapBlockTable[blockIndex].block, 0, size);
+                return gHeapBlockTable[blockIndex].block;
             }
         }
     }
     return 0;
 }
-

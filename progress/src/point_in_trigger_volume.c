@@ -1,68 +1,72 @@
-typedef struct 
-{
-  char pad[0xC];
-  char *list;
-  char pad2[0x12];
-  s16 count;
-} Hdr;
-typedef struct 
-{
-  s16 kind;
-  s16 id;
-  f32 x1;
-  f32 y1;
-  f32 z1;
-  f32 x2;
-  f32 y2;
-  f32 z2;
-} Rec;
-typedef struct Node
-{
-  struct Node *next;
-  s32 pad;
-  void *record;
-} Node;
+typedef struct {
+    f32 minX, maxX, minY, maxY, minZ, maxZ;
+} TriggerBox;
+typedef struct {
+    s16 type;
+    s16 id;
+    TriggerBox box;
+} LevelTriggerRecord;
+typedef struct {
+    char pad00[0xC];
+    LevelTriggerRecord *records;
+    char pad10[0x12];
+    s16 recordCount;
+} LevelTriggerHeader;
+typedef struct TriggerBoxNode {
+    struct TriggerBoxNode *next;
+    s32 pad04;
+    TriggerBox *box;
+} TriggerBoxNode;
 s32 point_inside_box(f32, f32, f32, void *);
-extern Hdr *gCurrentLevel;
+extern LevelTriggerHeader *gCurrentLevel;
 extern f32 gTriggerVolumeBound;
-extern Node *D_8002E0A4;
-s32 point_in_trigger_volume(f32 arg0, f32 arg1, f32 arg2)
+extern TriggerBoxNode *gCollisionBoxListHead;
+
+/**
+ * Tests whether the point (x, y, z) is inside a trigger volume. It first
+ * scans the current level's trigger records for a water volume (type 2
+ * or 6) whose box contains the point, then walks the extra collision-box
+ * list (gCollisionBoxListHead: platform bounds, added water boxes). On a
+ * hit it publishes the containing box's top surface (maxY) in
+ * gTriggerVolumeBound -- callers read the water surface or trigger height
+ * from there -- and returns 1; otherwise it returns 0.
+ */
+s32 point_in_trigger_volume(f32 x, f32 y, f32 z)
 {
-  char *p;
-  s32 i;
-  Node *n;
-  Rec *r;
-  p = gCurrentLevel->list;
-  i = 0;
-  if (i < gCurrentLevel->count)
+  LevelTriggerRecord *record;
+  s32 index;
+  TriggerBoxNode *node;
+  TriggerBox *box;
+  record = gCurrentLevel->records;
+  index = 0;
+  if (index < gCurrentLevel->recordCount)
   {
   do
   {
     {
-      if ((((*((s16 *) p)) == 2) || ((*((s16 *) p)) == 6)) && point_inside_box(arg0, arg1, arg2, p + 4))
+      if (((record->type == 2) || (record->type == 6)) && point_inside_box(x, y, z, &record->box))
       {
- __repair_rows: { gTriggerVolumeBound = *((f32 *) (p + 0x10)); return 1; }
+ __repair_rows: { gTriggerVolumeBound = record->box.maxY; return 1; }
 if (0) goto __repair_rows;
       }
     }
   next_p:
-    p += 0x1C, i++;
+    record++, index++;
   }
-  while (i < gCurrentLevel->count);
+  while (index < gCurrentLevel->recordCount);
   }
 
-  n = D_8002E0A4;
-  while (n)
+  node = gCollisionBoxListHead;
+  while (node)
   {
-    r = n->record;
-    if (r && point_inside_box(arg0, arg1, arg2, r))
+    box = node->box;
+    if (box && point_inside_box(x, y, z, box))
     {
-      gTriggerVolumeBound = *((f32 *) (((char *) r) + 0xC));
+      gTriggerVolumeBound = box->maxY;
       return 1;
     }
-    n = n->next;
+    node = node->next;
   }
 
   return 0;
 }
-

@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80297254();
-extern char D_8007BB30[];
+extern char gOneShotEffectFlags[];
 
 void func_802A559C(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) {
-        *(M2C_FIELD(arg0, s32 *, 0x6C) + D_8007BB30) = 0;
+        *(M2C_FIELD(arg0, s32 *, 0x6C) + gOneShotEffectFlags) = 0;
         func_80297254();
     }
 }

@@ -28,7 +28,7 @@ extern void func_8022B090(void);
 extern s32 func_8022B588(void *);
 extern void update_object_rotation_matrix(void *);
 extern void evaluate_animation_set(void *, void *);
-extern void func_80262ED8(void);
+extern void update_active_camera(void);
 extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
@@ -120,6 +120,6 @@ void trigger_target_camera(Arg802C1034 *arg0) {
             update_object_rotation_matrix(cam);
             evaluate_animation_set(cam, gCameraMotion);
         }
-        func_80262ED8();
+        update_active_camera();
     }
 }

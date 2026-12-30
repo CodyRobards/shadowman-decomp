@@ -6,7 +6,7 @@ extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
 extern u32 osGetCount(void);
 extern void __osSetCompare(u32);
-extern u32 D_80050440;
+extern u32 gOsTimerCompareBaseCount;
 
 /* Schedules the next timer interrupt: the compare value is the current count plus tim.
  * Interrupts are masked while the compare register is written. */
@@ -16,8 +16,8 @@ void __osSetTimerIntr(OSTime tim)
     u32 savedMask;
 
     savedMask = __osDisableInt();
-    D_80050440 = osGetCount();
-    newCompare = D_80050440 + tim;
+    gOsTimerCompareBaseCount = osGetCount();
+    newCompare = gOsTimerCompareBaseCount + tim;
     __osSetCompare(newCompare);
     __osRestoreInt(savedMask);
 }

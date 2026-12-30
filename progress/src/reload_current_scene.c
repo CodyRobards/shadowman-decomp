@@ -25,7 +25,7 @@ extern s32 D_80045C40;
 extern s32 gCurrentView;
 extern const s32 gObjectList;
 extern s32 D_8006A504;
-extern f32 D_80074F70[12];
+extern f32 gMode1Camera[12];
 extern s32 gCameraModeIndex;
 extern S75510 *D_80075510;
 extern S75510 D_800755C0;
@@ -44,7 +44,7 @@ extern u8 gGameMode;
  * init_camera_for_new_scene in the D_8007BF48 record (its +0xC word,
  * also read as the s16 D_8007BF56, holds the saved music/asset id),
  * copies the saved 12-float view data at sceneState+0x1E8 to
- * D_80074F70, then re-requests both actor scenes and waits for the
+ * gMode1Camera, then re-requests both actor scenes and waits for the
  * PI DMA. Pending camera requests that match the re-requested actors
  * are cleared, the camera pointers and the 20-entry table cleared by
  * restore_default_camera_pointers/func_802D1F00 are reset, and any queued script state
@@ -69,18 +69,18 @@ s32 reload_current_scene(void) {
     gCameraModeIndex = D_8007BF48.savedCameraMode;
     set_active_model(gObjectList, D_800755C0.sceneObjectId, 1);
     sceneState = (SBF58 *)&gScriptQueueState;
-    D_80074F70[0] = sceneState->viewData[0];
-    D_80074F70[1] = sceneState->viewData[1];
-    D_80074F70[2] = sceneState->viewData[2];
-    D_80074F70[3] = sceneState->viewData[3];
-    D_80074F70[4] = sceneState->viewData[4];
-    D_80074F70[5] = sceneState->viewData[5];
-    D_80074F70[6] = sceneState->viewData[6];
-    D_80074F70[7] = sceneState->viewData[7];
-    D_80074F70[8] = sceneState->viewData[8];
-    D_80074F70[9] = sceneState->viewData[9];
-    D_80074F70[10] = sceneState->viewData[10];
-    D_80074F70[11] = sceneState->viewData[11];
+    gMode1Camera[0] = sceneState->viewData[0];
+    gMode1Camera[1] = sceneState->viewData[1];
+    gMode1Camera[2] = sceneState->viewData[2];
+    gMode1Camera[3] = sceneState->viewData[3];
+    gMode1Camera[4] = sceneState->viewData[4];
+    gMode1Camera[5] = sceneState->viewData[5];
+    gMode1Camera[6] = sceneState->viewData[6];
+    gMode1Camera[7] = sceneState->viewData[7];
+    gMode1Camera[8] = sceneState->viewData[8];
+    gMode1Camera[9] = sceneState->viewData[9];
+    gMode1Camera[10] = sceneState->viewData[10];
+    gMode1Camera[11] = sceneState->viewData[11];
     request_actor_scene(gActorSlots.slot0Request, 0, 0);
     request_actor_scene(gActorSlots.slot1Request, 1, 0);
     waitPiDmaDone();

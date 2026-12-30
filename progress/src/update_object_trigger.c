@@ -27,7 +27,7 @@ s32 evaluate_animation_set();
 s32 start_motion();
 s32 set_slot_actor();
 s32 *spawn_object();
-s32 func_80262ED8();
+s32 update_active_camera();
 s32 get_state_value();
 s32 call_effect_channel_handler();
 s32 set_flag();
@@ -150,7 +150,7 @@ void update_object_trigger(Arg *ctx)
                 camera->unk1C = obj->unk1C;
                 update_object_rotation_matrix(&gCamera);
                 evaluate_animation_set(&gCamera, &gCameraMotion);
-                func_80262ED8();
+                update_active_camera();
                 start_motion(&gCamera, &gCameraMotion, 0x7E, 0xA, 0x28, 2);
                 set_slot_actor(5, 0);
             } else {

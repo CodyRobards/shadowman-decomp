@@ -19,7 +19,7 @@ extern LevelRecord gLevels[];
 extern s32 gObjectList;
 extern LevelSpawnPoint *gCurrentLevel;
 extern LevelSpawnPoint *gActiveObject;
-extern LevelVec3 D_80074F70;
+extern LevelVec3 gMode1Camera;
 
 /**
  * Start the level named by gEffectState and place the camera in it.
@@ -33,7 +33,7 @@ extern LevelVec3 D_80074F70;
  * enabled, to the active object's position plus the override offset
  * with the override's model active. Per-level camera adjustments
  * (place_level_camera_and_set_active_model) run last, and the camera position is copied to
- * D_80074F70.
+ * gMode1Camera.
  */
 void start_level_and_place_camera(void) {
     func_802D0850(D_20A0B0);
@@ -107,7 +107,7 @@ void start_level_and_place_camera(void) {
         gCamera.vx = gCamera.vz = 0.0f;
     }
     place_level_camera_and_set_active_model();
-    D_80074F70.x = gCamera.pos.x;
-    D_80074F70.y = gCamera.pos.y;
-    D_80074F70.z = gCamera.pos.z;
+    gMode1Camera.x = gCamera.pos.x;
+    gMode1Camera.y = gCamera.pos.y;
+    gMode1Camera.z = gCamera.pos.z;
 }

@@ -35,12 +35,12 @@ extern s32 gMotionImpulse;
 extern s8 D_8007BF40;
 extern s32 D_8007BF48;
 extern s32 D_8007C140;
-extern s32 D_8007C300;
-extern s32 D_8007C304;
-extern s32 D_8007C308;
-extern s32 D_8007C30C;
-extern s32 D_8007C310;
-extern s32 D_8007C314;
+extern s32 gCameraOffsetTimerX;
+extern s32 gCameraOffsetTimerY;
+extern s32 gCameraOffsetTimerZ;
+extern s32 gCameraOffsetX;
+extern s32 gCameraOffsetY;
+extern s32 gCameraOffsetZ;
 extern u8 gGameMode;
 extern s32 gSaveMenuState;
 
@@ -65,12 +65,12 @@ s32 init_camera_for_new_scene(void) {
         gCameraSnapFrames = 1;
     }
     D_80045F80 = 0;
-    D_8007C30C = 0;
-    D_8007C310 = 0;
-    D_8007C314 = 0;
-    D_8007C300 = 0;
-    D_8007C304 = 0;
-    D_8007C308 = 0;
+    gCameraOffsetX = 0;
+    gCameraOffsetY = 0;
+    gCameraOffsetZ = 0;
+    gCameraOffsetTimerX = 0;
+    gCameraOffsetTimerY = 0;
+    gCameraOffsetTimerZ = 0;
     (*(s32 *)((s8 *)&gExternalMotion + 0)) = 0;
     (*(s32 *)((s8 *)&gExternalMotion + 4)) = 0;
     (*(s32 *)((s8 *)&gExternalMotion + 8)) = 0;

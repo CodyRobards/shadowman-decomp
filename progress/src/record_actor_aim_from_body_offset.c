@@ -8,7 +8,7 @@ extern T_71C9C *gActor;
 void transformVector(f32, f32, f32, void *, void *);
 void record_actor_aim_points(V_71C9C, V_71C9C, f32);
 void set_actor_state(u8);
-f32 func_80271C9C(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
+f32 record_actor_aim_from_body_offset(f32 arg0, f32 arg1, f32 arg2, u8 arg3) {
     f32 ret = gActor->unk6C;
     if (ret == *(f32 *)0x213FCC) {
         gAimOrigin.x = gBody->pos.x;

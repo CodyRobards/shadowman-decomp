@@ -38,14 +38,14 @@ typedef struct {
 extern Table50 D_20321C;
 extern Vec50 D_8002DCC8[];
 extern Entity50 gCamera;
-extern Vec50 D_80074F70;
+extern Vec50 gMode1Camera;
 extern State50 *D_80072D10;
 extern s32 gLevelId, gPreviousLevelId, D_8002D4B0, gCameraSnapFrames, D_80030E34, D_80030E3C;
 extern s8 gAreaId;
 extern struct { s32 mode, area; } D_800458F0;
 extern s32 gFrameTicks;
 extern void *D_80072C48;
-extern void func_80262ED8(void);
+extern void update_active_camera(void);
 extern void func_80250C2C(Entity50 *, State50 *);
 extern void func_80250D5C(Entity50 *, State50 *);
 extern void start_level_entry(s32);
@@ -105,7 +105,7 @@ f32 __repair_phase_min;
                 gCameraSnapFrames = index;
                 D_80030E3C = D_80030E34;
                 D_80030E34 = 5;
-                func_80262ED8();
+                update_active_camera();
             }
             if (D_8002D4B0 == 2) {
                 state->timer = 20;
@@ -114,7 +114,7 @@ f32 __repair_phase_min;
                     gCameraSnapFrames = index;
                     D_80030E3C = D_80030E34;
                     D_80030E34 = 5;
-                    func_80262ED8();
+                    update_active_camera();
                 }
                 *selection = index;
                 playSound(0x188, &entity->position, 0);
@@ -221,7 +221,7 @@ f32 __repair_phase_min;
             state->state = 1;
             stop_sound(D_80072C48);
             reload_current_scene();
-            D_80074F70 = gCamera.position;
+            gMode1Camera = gCamera.position;
             return;
         }
         break;

@@ -1,41 +1,67 @@
-s32 spawn_object(f32 *, f32 *, s32, s32, s32, s32);
-s32 hash_string(s32 *);
+typedef struct {
+    u8 pad00[4];
+    f32 position[3];
+    s32 rotationX;
+    s32 rotationY;
+    s32 handlerValue;
+    s32 field1C;
+    s32 typeId;
+    s16 objectId;
+} LevelObjectSpawnRecord;
+
+typedef struct {
+    s32 field00;
+    s16 defId;
+    u8 pad06[0x26];
+} LevelSpawnDefRecord;
+
+s32 spawn_object(f32 *, f32 *, s32, s32, s32, LevelSpawnDefRecord *);
+u32 hash_string(u8 *);
 s32 set_active_model(s32, s16, s32);
-extern s32 D_20DC98;
-extern s32 D_20DCA8;
+
+extern u8 D_20DC98[];
+extern u8 D_20DCA8[];
 extern s32 gObjectList;
 extern s32 gLevelId;
-extern s32 gLevelSpawnRecords;
+extern LevelSpawnDefRecord *gLevelSpawnRecords;
 extern s8 gAreaId;
-s32 spawn_object_from_level_record(void *arg0, s32 arg1)
+
+/**
+ * Spawn the object described by a level object record, using the level
+ * spawn definition at spawnIndex in gLevelSpawnRecords (0x2C-byte
+ * records; the s16 at +4 is the Def's model/shape id, -1 = none).
+ * Copies the record's position (+4) and integer rotation (+0x10/+0x14,
+ * yaw/pitch in degrees, converted to float) into spawn_object, then in
+ * area 0x17 / level 4 skips spawning (returns 1) when the record's type
+ * id (+0x20) hashes to one of two special name strings. Otherwise it
+ * activates the record's model (+0x24) in mode 1 and, on success, calls
+ * spawn_object with task type spawnIndex + 0x225 and this record's
+ * spawn definition. Returns 1 when spawned (or deliberately skipped),
+ * 0 when there is no spawn definition or the model cannot be activated.
+ */
+s32 spawn_object_from_level_record(LevelObjectSpawnRecord *record, s32 spawnIndex)
 {
-  f32 sp18[3];
-  f32 sp28[3];
-  unsigned short var_v0;
-  if ((*((s16 *) (((char *) ((arg1 * 0x2C) + gLevelSpawnRecords)) + 4))) == (-1))
-  {
-    return 0;
-  }
-  sp18[0] = *((f32 *) (((char *) arg0) + 4));
-  sp18[1] = *((f32 *) (((char *) arg0) + 8));
-  sp18[2] = *((f32 *) (((char *) arg0) + 0xC));
-  sp28[0] = (f32) (*((s32 *) (((char *) arg0) + 0x10)));
-  sp28[1] = (f32) (*((s32 *) (((char *) arg0) + 0x14)));
-  sp28[2] = 0;
-  if (gAreaId == 0x17)
-  {
-    if ((gLevelId == 4) && ((hash_string(&D_20DC98) == (*((s32 *) (((char *) arg0) + 0x20)))) || (hash_string(&D_20DCA8) == (*((s32 *) (((char *) arg0) + 0x20))))))
-    {
-      return 1;
+    f32 position[3];
+    f32 rotation[3];
+
+    if (gLevelSpawnRecords[spawnIndex].defId == -1) {
+        return 0;
     }
-    goto block_8;
-  }
-  block_8:
-  if (set_active_model(gObjectList, *((s16 *) (((char *) arg0) + 0x24)), 1) != 0)
-  {
-    spawn_object(sp18, sp28, arg1 + 0x225, *((s32 *) (((char *) arg0) + 0x18)), *((s32 *) (((char *) arg0) + 0x1C)), gLevelSpawnRecords + (arg1 * 0x2C));
-    return 1;
-  }
+    position[0] = record->position[0];
+    position[1] = record->position[1];
+    position[2] = record->position[2];
+    rotation[0] = (f32)record->rotationX;
+    rotation[1] = (f32)record->rotationY;
+    rotation[2] = 0;
+    if (gAreaId == 0x17) {
+        if ((gLevelId == 4) && ((hash_string(D_20DC98) == record->typeId) || (hash_string(D_20DCA8) == record->typeId))) {
+            return 1;
+        }
+        goto block_8;
+    }
+block_8:
+    if (set_active_model(gObjectList, record->objectId, 1) != 0) {
+        spawn_object(position, rotation, spawnIndex + 0x225, record->handlerValue, record->field1C, &gLevelSpawnRecords[spawnIndex]);
+        return 1;
+    }
 }
-
-

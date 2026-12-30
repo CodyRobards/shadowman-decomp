@@ -6,7 +6,7 @@ extern O_759FC *gBody;
 extern T_759FC *gActor;
 extern E_759FC *gNodes;
 void commit_actor_attack(s32);
-void func_802759FC(O_759FC *arg0, s32 arg1, s16 arg2) {
+void send_actor_to_node(O_759FC *arg0, s32 arg1, s16 arg2) {
     u8 pad[0x50];
     O_759FC *saved = gBody;
     gBody = arg0;

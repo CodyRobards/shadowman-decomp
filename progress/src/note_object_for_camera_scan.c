@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007BEE4;
+extern s32 gFlaggedObjectFound;
 
-void func_802C4380(s32 arg0, void *arg1) {
+void note_object_for_camera_scan(s32 arg0, void *arg1) {
     void *temp_a1;
 
-    if (D_8007BEE4 == 0) {
+    if (gFlaggedObjectFound == 0) {
         temp_a1 = M2C_FIELD(arg1, void **, 0x6C);
         if (((u8) M2C_FIELD(temp_a1, u8 *, 0x3B) >= 2U) && (M2C_FIELD(temp_a1, s32 *, 0x44) & 2)) {
-            D_8007BEE4 = 1;
+            gFlaggedObjectFound = 1;
         }
     }
 }

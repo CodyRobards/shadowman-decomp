@@ -5,7 +5,7 @@ typedef struct { u8 p0[0x24]; PlatformVec3 pos; u8 p30[0x3C]; PlatformData *data
 typedef struct { u8 p0[8]; PlatformObject *obj; } PlatformActor;
 typedef struct { u8 p0[0x24]; f32 x; f32 y; f32 z; } CameraPoint;
 extern CameraPoint gCamera;
-extern void *D_8002E0A4;
+extern void *gCollisionBoxListHead;
 extern s32 gLevelId;
 extern s32 gCameraPos;
 extern PlatformActor *D_8007BDD4;
@@ -35,10 +35,10 @@ void update_rising_platform(PlatformActor *platform) {
     switch (platformData->state) {
     case 0:
         func_802534E0(platform, &platformData->bounds);
-        if (D_8002E0A4 == 0) {
-            D_8002E0A4 = func_8023904C();
+        if (gCollisionBoxListHead == 0) {
+            gCollisionBoxListHead = func_8023904C();
         }
-        func_80239174(D_8002E0A4, &platformData->bounds, 0, 0, 0);
+        func_80239174(gCollisionBoxListHead, &platformData->bounds, 0, 0, 0);
         platformData->pos = platformObj->pos;
         platformData->state = 1;
         break;

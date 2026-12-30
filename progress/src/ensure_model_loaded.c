@@ -12,7 +12,7 @@ typedef struct {
     char pad[0x1C];
 } Entry802308A4;
 
-void func_802308A4(s16 index, s32 *arg1)
+void ensure_model_loaded(s16 index, s32 *arg1)
 {
     Entry802308A4 *base = (Entry802308A4 *) D_800598A0;
     Entry802308A4 *entry = &base[index];

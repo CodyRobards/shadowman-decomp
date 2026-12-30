@@ -58,7 +58,7 @@ extern s32 D_80073368;
 extern s32 gLevelId;
 extern s32 gCameraModeIndex;
 extern Transition *D_80075510;
-extern u8 D_800751C8[];
+extern u8 gMode2Camera[];
 extern u8 gCameraMotion[];
 extern u8 gCamera[];
 extern u8 D_80075598[];
@@ -150,7 +150,7 @@ void update_transition(Transition *transition)
     gCameraModeIndex = 3;
     position.z += data->offset.z;
     gActiveModelId = data->field71;
-    func_80263020(D_800751C8, &position, &data->origin);
+    func_80263020(gMode2Camera, &position, &data->origin);
     transition->state = 1;
     D_8002DC60 = -0x1CC;
     switch ((s16) (transition->type - 0xC))

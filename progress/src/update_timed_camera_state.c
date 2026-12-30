@@ -10,7 +10,7 @@ extern V43B08 D_80070798;
 extern s32 gCameraModeIndex;
 extern s32 gObjectList;
 extern s32 gActiveModelId;
-extern u8 D_800751C8[];
+extern u8 gMode2Camera[];
 extern s32 D_8002D488;
 extern s32 gFrameTicks;
 extern s8 gSceneObjectId;
@@ -57,7 +57,7 @@ s32 update_timed_camera_state(A43B08 *step) {
             gCameraModeIndex = 3;
             gActiveModelId = model->modelId;
             set_active_model(gObjectList, gActiveModelId, 1);
-            func_80263020(D_800751C8, model->cameraPos, &D_80070798);
+            func_80263020(gMode2Camera, model->cameraPos, &D_80070798);
             step->state = 2;
         } else {
             step->state = 0;

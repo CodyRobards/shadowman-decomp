@@ -1,34 +1,39 @@
 f32 math_cos(f32);
 f32 math_sin(f32);
-void anglesToMatrix(f32 *arg0, f32 *arg1) {
-    f32 x0 = arg0[0];
-    f32 k = *(f32 *)0x2024A0;
-    f32 a0 = math_sin(x0 * k);
-    f32 b0 = math_cos(arg0[0] * k);
-    f32 a1 = math_sin(arg0[1] * k);
-    f32 b1 = math_cos(arg0[1] * k);
-    f32 a2 = math_sin(arg0[2] * k);
-    f32 b2 = math_cos(arg0[2] * k);
-    f32 n = -b0;
-    f32 t1 = n * a2;
-    f32 t2 = b0 * b2;
-    f32 t3 = n * a1;
-    f32 t4 = b0 * b1;
-    f32 t5 = b1 * b2;
-    f32 t6 = a2 * b1;
-    f32 t7 = b2 * a1;
-    f32 t8 = a2 * a1;
-    f32 r8 = t6 * a0 + t7;
-    f32 r12 = t7 * a0 + t6;
-    f32 r14 = t8 - t5 * a0;
-    f32 r0 = t5 - t8 * a0;
-    arg1[7] = a0;
-    arg1[1] = t1;
-    arg1[4] = t2;
-    arg1[6] = t3;
-    arg1[8] = t4;
-    arg1[2] = r8;
-    arg1[3] = r12;
-    arg1[5] = r14;
-    arg1[0] = r0;
+/**
+ * Builds a 3x3 rotation matrix (nine floats) from three Euler angles in degrees; converts each angle
+ * to radians, then fills the matrix rows/columns from their sines and cosines for the caller to apply
+ * to an object.
+ */
+void anglesToMatrix(f32 *anglesDegrees, f32 *matrix) {
+    f32 firstAngleCached = anglesDegrees[0];
+    f32 degToRad = *(f32 *)0x2024A0;
+    f32 sinX = math_sin(firstAngleCached * degToRad);
+    f32 cosX = math_cos(anglesDegrees[0] * degToRad);
+    f32 sinY = math_sin(anglesDegrees[1] * degToRad);
+    f32 cosY = math_cos(anglesDegrees[1] * degToRad);
+    f32 sinZ = math_sin(anglesDegrees[2] * degToRad);
+    f32 cosZ = math_cos(anglesDegrees[2] * degToRad);
+    f32 negCosX = -cosX;
+    f32 negCosXsinZ = negCosX * sinZ;
+    f32 cosXcosZ = cosX * cosZ;
+    f32 negCosXsinY = negCosX * sinY;
+    f32 cosXcosY = cosX * cosY;
+    f32 cosYcosZ = cosY * cosZ;
+    f32 sinZcosY = sinZ * cosY;
+    f32 cosZsinY = cosZ * sinY;
+    f32 sinZsinY = sinZ * sinY;
+    f32 matrix21 = sinZcosY * sinX + cosZsinY;
+    f32 matrix12 = cosZsinY * sinX + sinZcosY;
+    f32 matrix22 = sinZsinY - cosYcosZ * sinX;
+    f32 matrix00 = cosYcosZ - sinZsinY * sinX;
+    matrix[7] = sinX;
+    matrix[1] = negCosXsinZ;
+    matrix[4] = cosXcosZ;
+    matrix[6] = negCosXsinY;
+    matrix[8] = cosXcosY;
+    matrix[2] = matrix21;
+    matrix[3] = matrix12;
+    matrix[5] = matrix22;
+    matrix[0] = matrix00;
 }

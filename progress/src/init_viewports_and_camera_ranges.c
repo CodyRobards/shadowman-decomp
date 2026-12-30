@@ -1,7 +1,7 @@
 typedef struct { f32 offsetX, offsetY, offsetZ; f32 focusX, focusY, focusZ; f32 range; } CameraMode;
 extern u8 D_80030C60[];
 extern CameraMode gCameraModes[];
-extern u8 D_80074E68[], D_80074F70[], D_80075078[], D_800751C8[], gMode0Camera[], D_800753E8[];
+extern u8 gMode6Camera[], gMode1Camera[], gMode5Camera[], gMode2Camera[], gMode0Camera[], gMode4Camera[];
 extern s32 gCameraModeIndex;
 extern u16 gScreenWidth, gScreenHeight;
 extern f32 D_8002C0F4;
@@ -25,13 +25,13 @@ void init_viewports_and_camera_ranges(void) {
 
     func_80263C5C(D_80030C60);
     zero = 0.0f;
-    init_viewport_rect(D_80074F70, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4,
+    init_viewport_rect(gMode1Camera, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4,
                  depth = *(const f32 *)0x20DD30);
     DRAW(gMode0Camera);
-    DRAW(D_800751C8);
-    DRAW(D_800753E8);
-    DRAW(D_80075078);
-    DRAW(D_80074E68);
+    DRAW(gMode2Camera);
+    DRAW(gMode4Camera);
+    DRAW(gMode5Camera);
+    DRAW(gMode6Camera);
     gCameraModeIndex = 0;
     for (mode = 0; mode < 9; mode++) {
         gCameraModes[mode].range = __builtin_sqrtf(gCameraModes[mode].offsetX * gCameraModes[mode].offsetX + gCameraModes[mode].offsetY * gCameraModes[mode].offsetY + gCameraModes[mode].offsetZ * gCameraModes[mode].offsetZ) + *(f32 *)0x20DD34;

@@ -1,7 +1,7 @@
 typedef struct Node { struct Node *next; u16 key; u16 cnt; u32 pad[2]; u8 *list; } Node;
 extern Node D_8004CA1C;
 extern char D_8004BD48[];
-extern s32 func_801077E0();
+extern s32 release_tlb_slot_page();
 extern s32 sendMessage();
 
 void func_80107018(s32 *arg0) {
@@ -25,7 +25,7 @@ void func_80107018(s32 *arg0) {
     if (n->cnt != 0) {
         do {
             if (*p != 0xFF) {
-                func_801077E0(*p * 16 + D_8004BD48);
+                release_tlb_slot_page(*p * 16 + D_8004BD48);
                 a = (char *)(*p * 16 + (D_8004BD48 - 0x928));
                 *(u16 *)(a + 0x930) = 0xFFFF;
             }

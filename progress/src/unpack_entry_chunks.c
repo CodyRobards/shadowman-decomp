@@ -1,37 +1,44 @@
-s32 unpack_chunk_checked(s32, s32, s32, s32);
-s32 fill_chunk_with_repeated_byte(s32, s32);
-u32 read_word(s32);
-s32 dma_copy(s32, s32, u32);
-extern s32 gCompressedChunkBuffer;
-extern s32 gUnpackStateBuffer;
+u8 *unpack_chunk_checked(u8 *, void *, u8 *, void *);
+void fill_chunk_with_repeated_byte(u8 *, u8 *);
+u32 read_word(u8 *);
+void dma_copy(u8 *, u8 *, u32);
+extern void *gCompressedChunkBuffer;
+extern void *gUnpackStateBuffer;
 
-void unpack_entry_chunks(s32 arg0, s32 arg1) {
-    u32 v0;
-    u32 n;
+/**
+ * Walk the tagged chunks of one archive entry and expand each into
+ * successive 0x4000-byte blocks at dst, until the END! chunk.
+ * RNC/RNX chunks are Huffman-unpacked (with a checksum retry in
+ * unpack_chunk_checked), FILL repeats one byte over a whole block,
+ * and RAW! is copied verbatim, padded up to a multiple of 4 bytes.
+ * Called by the loader thread with src at the entry's first chunk.
+ */
+void unpack_entry_chunks(u8 *src, u8 *dst) {
+    u32 tag;
+    u32 raw_length;
 
     do {
-        v0 = read_word(arg0);
-        switch (v0) {
-        case 0x524E4301:
-        case 0x524E5801:
-            arg0 = unpack_chunk_checked(arg0, gCompressedChunkBuffer, arg1, gUnpackStateBuffer);
-            arg1 += 0x4000;
+        tag = read_word(src);
+        switch (tag) {
+        case CHUNK_TAG_RNC:
+        case CHUNK_TAG_RNX:
+            src = unpack_chunk_checked(src, gCompressedChunkBuffer, dst, gUnpackStateBuffer);
+            dst += CHUNK_OUTPUT_BLOCK_SIZE;
             break;
-        case 0x46494C4C:
-            fill_chunk_with_repeated_byte(arg0, arg1);
-            arg0 += 8;
-            arg1 += 0x4000;
+        case CHUNK_TAG_FILL:
+            fill_chunk_with_repeated_byte(src, dst);
+            src += 8;
+            dst += CHUNK_OUTPUT_BLOCK_SIZE;
             break;
-        case 0x52415721:
-            n = read_word(arg0 + 4);
-            arg0 += 8;
-            while (n & 3) n++;
-            dma_copy(arg0, arg1, n);
-            arg0 += n;
+        case CHUNK_TAG_RAW:
+            raw_length = read_word(src + 4);
+            src += 8;
+            while (raw_length & 3) raw_length++;
+            dma_copy(src, dst, raw_length);
+            src += raw_length;
             break;
-        case 0x454E4421:
+        case CHUNK_TAG_END:
             return;
         }
-    } while (v0 != 0x454E4421);
+    } while (tag != CHUNK_TAG_END);
 }
-

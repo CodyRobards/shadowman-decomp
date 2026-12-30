@@ -7,7 +7,7 @@ extern s32 D_8002D490;
 extern s32 D_8002D494;
 extern s32 D_8002D498;
 extern s32 gDefaultListHead;
-extern s32 D_8002E0A4;
+extern s32 gCollisionBoxListHead;
 extern s32 D_80030C50;
 extern s32 gExtraObjectListIds;
 extern s32 gObjectListHeads;
@@ -24,7 +24,7 @@ s32 func_80260E74(void) {
     D_8002D494 = 0;
     D_8002D498 = 0;
     gDefaultListHead = 0;
-    D_8002E0A4 = 0;
+    gCollisionBoxListHead = 0;
     var_v0 = 0;
     initialize_list_heads();
     if (build_extra_object_id_table() != 0) {

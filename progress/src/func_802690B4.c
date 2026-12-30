@@ -17,14 +17,14 @@ void func_80269224(void);
 void func_80269278(void);
 void func_80269998(void);
 void func_80269A9C(void);
-void func_80269BA0(void);
+void draw_level_gauge_segments(void);
 void func_8026A5E8(f32, f32, s32, s32, s32, E756A0 *, u8);
 
 s32 func_802690B4(void) {
     func_80269224();
     func_80269998();
     func_80269A9C();
-    func_80269BA0();
+    draw_level_gauge_segments();
     D_800756A0[gFrameBufferIndex].m3e = 0;
     if (gLevelGaugeState.f7C != 0 && gLevelGaugeState.f7C == gLevelGaugeState.f78) {
         func_80269278();

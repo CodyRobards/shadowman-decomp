@@ -1,6 +1,6 @@
 void *find_overlay_entry_for_page();
 s32 unlink_list_node();
-s32 func_801077E0();
+s32 release_tlb_slot_page();
 extern char gTlbPageManager[];
 
 void *acquire_free_tlb_slot(void) {
@@ -14,7 +14,7 @@ void *acquire_free_tlb_slot(void) {
     unlink_list_node(__base_D_8004B420 + 0x1378, temp_s0);
   }
   while (0);
-  func_801077E0(temp_s0);
+  release_tlb_slot_page(temp_s0);
   if (((*(const u16 *)((s8 *)temp_s0 + 8))) != 0xFFFF)
   {
     temp_v0_2 = find_overlay_entry_for_page(((*(const u16 *)((s8 *)temp_s0 + 8))));

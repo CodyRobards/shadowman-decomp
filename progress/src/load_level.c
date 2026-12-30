@@ -57,7 +57,7 @@ extern s32 gObjectList;
 extern s32 D_80072CB0;
 extern s32 gLevelId;
 extern s32 D_80074BF0;
-extern char D_80074F70[];
+extern char gMode1Camera[];
 extern s32 D_80075510;
 
 /**
@@ -71,7 +71,7 @@ void load_level(s32 levelId) {
     func_80232DB0(gLevels[levelId].unkC, gLevels[levelId].unk14);
     gActiveModelId = 0;
     init_viewports_and_camera_ranges();
-    refresh_view_camera_matrices(D_80074F70);
+    refresh_view_camera_matrices(gMode1Camera);
     if (gLevels[levelId].unk10 == -1) {
         D_800305A0 = 0;
     } else {

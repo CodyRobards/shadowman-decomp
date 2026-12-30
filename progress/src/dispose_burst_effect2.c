@@ -16,7 +16,7 @@ M2C_UNK memBlockFree(void *);                      /* extern */
 M2C_UNK stop_sound(s32);                         /* extern */
 extern void *gBurstEffect2;
 
-void func_802965A0(void) {
+void dispose_burst_effect2(void) {
     if (gBurstEffect2 != NULL) {
         stop_sound(M2C_FIELD(gBurstEffect2, s32 *, 0x200C));
         memBlockFree(gBurstEffect2);

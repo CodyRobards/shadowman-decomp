@@ -5,7 +5,7 @@ typedef struct WaterBoxNode { struct WaterBoxNode *next; s32 unk4; AxisAlignedBo
 typedef struct { u8 pad0[0x24]; f32 x, y, z; } CameraPosition;
 s32 point_inside_box(f32, f32, f32, void *);
 s32 point_inside_expanded_box(f32, f32, f32, void *, f32);
-extern WaterBoxNode *D_8002E0A4;
+extern WaterBoxNode *gCollisionBoxListHead;
 extern f32 gWaterLevel;
 extern s32 gWaterFxActive;
 extern LevelTriggerHeader *gCurrentLevel;
@@ -17,7 +17,7 @@ extern CameraPosition gCamera;
  * flags, then scans the current level's trigger records (type 2 = water,
  * type 6 = water with surface effects), testing the camera position (raised
  * by a ROM offset) against each record's box expanded by a ROM radius, and
- * tracks the highest water surface found. Finally it walks the D_8002E0A4
+ * tracks the highest water surface found. Finally it walks the gCollisionBoxListHead
  * water-box list, marking the camera in water (with effects) if it is inside
  * any listed box.
  */
@@ -63,7 +63,7 @@ void update_camera_underwater_state(void) {
             do { recordIndex++; } while (0);
         } while (recordIndex < recordCount);
     }
-    waterNode = D_8002E0A4;
+    waterNode = gCollisionBoxListHead;
     if (waterNode != NULL) {
         CameraPosition *cameraPos = &gCamera;
         f32 nodeYOffset = *(f32 *)0x218170;

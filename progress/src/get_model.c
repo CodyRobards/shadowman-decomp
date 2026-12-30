@@ -1,4 +1,4 @@
-s32 func_802308A4(s16, s32);
+s32 ensure_model_loaded(s16, s32);
 extern char D_00200468[];
 extern char gModelTable[];
 s32 get_model(s32 arg0, f32 arg1) {
@@ -24,7 +24,7 @@ s32 get_model(s32 arg0, f32 arg1) {
         s16 *tbl = *(s16 **)((char *)D_00200468 + arg0 * 12);
         idx = value & 0xFFFF;
         off = idx * (s32)sizeof(s16);
-        func_802308A4(tbl[idx], rec[0] + (idx << 2));
+        ensure_model_loaded(tbl[idx], rec[0] + (idx << 2));
         ptr = (s32 *)*(s32 *)(off * 2 + rec[0]);
         if (ptr != NULL) {
             flags = 7;

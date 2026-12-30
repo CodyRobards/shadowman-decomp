@@ -1,56 +1,62 @@
 void transform_motion_point(void *, s32, void *, void *);
 void *spawn_particle();
 extern char gParticleVelBase[];
-extern char D_80036C50[];
-extern char D_80036C48[];
-extern char D_80036C40[];
-extern char D_80036C58[];
+extern char gParticleTemplateKind1[];
+extern char gParticleTemplateKind4[];
+extern char gParticleTemplateKind8[];
+extern char gParticleTemplateKind2[];
 extern char gCameraMotion[];
-extern char D_8007BB30[];
+extern char gOneShotEffectFlags[];
 
-void *spawn_effect_once(u32 arg0, s32 arg1) {
-    u8 *temp_v1;
-    void *var_s0;
-    f32 f;
+/**
+ * Spawns a one-off particle effect for a camera-motion slot, at most once until that particle dies: if
+ * gOneShotEffectFlags[motionSlot] is clear it sets it, spawns the particle selected by effectKind
+ * (1/2/4/8), places it by transforming gParticleVelBase through the slot's camera-motion entry, and
+ * returns it (or NULL if already spawned or no particle was free).
+ */
+void *spawn_effect_once(u32 effectKind, s32 motionSlot) {
+    u8 *spawnedFlag;
+    void *particle;
+    f32 lifetime;
 
-    temp_v1 = arg1 + D_8007BB30;
-    var_s0 = NULL;
-    if (*temp_v1 != 1) {
-        *temp_v1 = 1;
-        switch (arg0) {
+    spawnedFlag = motionSlot + gOneShotEffectFlags;
+    particle = NULL;
+    if (*spawnedFlag != 1) {
+        *spawnedFlag = 1;
+        switch (effectKind) {
             case 2:
-                var_s0 = spawn_particle(gParticleVelBase, 0, D_80036C58);
-                if (var_s0 != NULL) {
-                    f = *(f32 *)0x216228;
-                    *(f32 *)((char *)var_s0 + 0x54) = f;
-                    *(f32 *)((char *)var_s0 + 0x50) = f;
+                particle = spawn_particle(gParticleVelBase, 0, gParticleTemplateKind2);
+                if (particle != NULL) {
+                    lifetime = *(f32 *)0x216228;
+                    *(f32 *)((char *)particle + 0x54) = lifetime;
+                    *(f32 *)((char *)particle + 0x50) = lifetime;
                 }
                 break;
             case 1:
-                var_s0 = spawn_particle(gParticleVelBase, 0, D_80036C50);
-                if (var_s0 != NULL) {
-                    f = *(f32 *)0x21622C;
-                    *(f32 *)((char *)var_s0 + 0x54) = f;
-                    *(f32 *)((char *)var_s0 + 0x50) = f;
+                particle = spawn_particle(gParticleVelBase, 0, gParticleTemplateKind1);
+                if (particle != NULL) {
+                    lifetime = *(f32 *)0x21622C;
+                    *(f32 *)((char *)particle + 0x54) = lifetime;
+                    *(f32 *)((char *)particle + 0x50) = lifetime;
                 }
                 break;
             case 8:
-                var_s0 = spawn_particle(gParticleVelBase, 0, D_80036C40);
-                if (var_s0 != NULL) {
-                    f = *(f32 *)0x21622C;
-                    *(f32 *)((char *)var_s0 + 0x54) = f;
-                    *(f32 *)((char *)var_s0 + 0x50) = f;
+                particle = spawn_particle(gParticleVelBase, 0, gParticleTemplateKind8);
+                if (particle != NULL) {
+                    lifetime = *(f32 *)0x21622C;
+                    *(f32 *)((char *)particle + 0x54) = lifetime;
+                    *(f32 *)((char *)particle + 0x50) = lifetime;
                 }
                 break;
             case 4:
-                var_s0 = spawn_particle(gParticleVelBase, 0, D_80036C48);
+                particle = spawn_particle(gParticleVelBase, 0, gParticleTemplateKind4);
                 break;
         }
-        if (var_s0 != NULL) {
-            *((s8 *)var_s0 + 0x73) = 0;
-            *(s32 *)((char *)var_s0 + 0x6C) = arg1;
-            transform_motion_point(gCameraMotion, arg1, gParticleVelBase, var_s0);
+        if (particle != NULL) {
+            *((s8 *)particle + 0x73) = 0;
+            *(s32 *)((char *)particle + 0x6C) = motionSlot;
+            transform_motion_point(gCameraMotion, motionSlot, gParticleVelBase, particle);
         }
     }
-    return var_s0;
+    return particle;
 }

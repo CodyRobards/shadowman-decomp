@@ -2,7 +2,7 @@ extern f32 screenScaleX, screenScaleY;
 extern char gFontTexelSizes[];
 s32 queue_sprite_quad(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
-s32 func_80221614(void *arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7)
+s32 draw_font_glyph(void *arg0, s16 arg1, s16 arg2, s32 arg3, u8 arg4, u8 arg5, u8 arg6, u8 arg7)
 {
     s32 idx = arg3 & 0xFF;
     void *p;

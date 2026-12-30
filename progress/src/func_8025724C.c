@@ -55,8 +55,8 @@ extern Vec5724C D_8002DFA8[];
 extern Node5724C **gObjectListHeads;
 extern Node5724C *D_80075510;
 extern Instance5724C gCamera;
-extern Positions5724C D_80074F70;
-extern Vec5724C D_800751C8, gCameraPos;
+extern Positions5724C gMode1Camera;
+extern Vec5724C gMode2Camera, gCameraPos;
 
 s32 playSound(s16, s32, s32);
 s32 play_sound_at(Vec5724C *, s32, s32);
@@ -200,7 +200,7 @@ set_destination:
             for (; rooms.room[i] >= 0; i++) {
                 if (rooms.room[i] == room) break;
             }
-            func_80263020(&D_800751C8, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &gCameraPos, &obj->pos);
+            func_80263020(&gMode2Camera, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &gCameraPos, &obj->pos);
         } else {
             s16 command;
             command = obj->command;
@@ -275,8 +275,8 @@ set_destination:
                     other->active = 0;
                     if (state->changeRoom == 1) {
                         gCameraModeIndex = 0;
-                        D_80074F70.current = gCamera.pos;
-                        D_80074F70.previous = D_80074F70.current;
+                        gMode1Camera.current = gCamera.pos;
+                        gMode1Camera.previous = gMode1Camera.current;
                         D_80075510->status = 2;
                         obj->command = 0;
                         state->phase = 2;

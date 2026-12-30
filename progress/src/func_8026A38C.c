@@ -2,7 +2,7 @@
 typedef struct { char pad0[0x14]; s32 f14; char pad18[16]; s32 f30; s32 f34; char pad38[0x2C]; s32 f64; } S8026;
 extern S8026 gLevelGaugeState;
 extern s32 D_80075AD0;
-void func_802694BC(s32);
+void draw_level_gauge_counter(s32);
 
 s32 func_8026A38C(s32 a0) {
     S8026 *s = &gLevelGaugeState;
@@ -16,7 +16,7 @@ l:
         gLevelGaugeState.f34 = gLevelGaugeState.f34 - 1;
         if (gLevelGaugeState.f34 < 0) gLevelGaugeState.f30 = 0;
     }
-    if (D_80075AD0 == 1) func_802694BC(a0);
+    if (D_80075AD0 == 1) draw_level_gauge_counter(a0);
     return 1;
 }
 

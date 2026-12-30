@@ -3,7 +3,7 @@ s32 func_80109D80(void);
 s32 func_802367B4(void);
 s32 reset_active_entities(void *);
 s32 call_linked_list_callbacks(s32);
-s32 func_80262ED8(void);
+s32 update_active_camera(void);
 s32 func_802D0850(s32 *);
 s32 set_active_model(s32, s8, s32);
 extern s32 D_20A068;
@@ -19,7 +19,7 @@ extern s32 *gView;
 extern s32 gEntityPoolCount;
 extern s32 gEntityPool;
 extern s32 D_80074BF0;
-extern s32 D_80074F70;
+extern s32 gMode1Camera;
 extern s8 gSceneObjectId;
 extern s8 gMaxVertexRangeLocked;
 extern u8 gGameMode;
@@ -48,7 +48,7 @@ void func_8025C7C0(void) {
     gCurrentViewChanged = 1;
     gCurrentView = &D_25D6EC;
     call_linked_list_callbacks(D_80074BF0);
-    gView = &D_80074F70;
+    gView = &gMode1Camera;
     D_80030E3C = D_80030E34;
-    func_80262ED8();
+    update_active_camera();
 }

@@ -23,7 +23,7 @@ extern struct {
     f32 matrix[3][3];
 } D_80075598;
 extern s32 gFrameTicks;
-extern f32 D_80030C70;
+extern f32 gCameraPosRate;
 extern s32 gCameraTargetIndex, gCameraShotTicks, gCameraMode;
 f32 math_cos(f32);
 f32 math_sin(f32);
@@ -102,9 +102,9 @@ CameraTarget64180 *t = gCameraTargets;
         camera->current = camera->desired;
     } else {
         for (i = 0; i < (gFrameTicks > 0 ? gFrameTicks : 1); i++) {
-            camera->current.x += (camera->desired.x - camera->current.x) / D_80030C70;
-            camera->current.y += (camera->desired.y - camera->current.y) / D_80030C70;
-            camera->current.z += (camera->desired.z - camera->current.z) / D_80030C70;
+            camera->current.x += (camera->desired.x - camera->current.x) / gCameraPosRate;
+            camera->current.y += (camera->desired.y - camera->current.y) / gCameraPosRate;
+            camera->current.z += (camera->desired.z - camera->current.z) / gCameraPosRate;
         }
     }
     calcAnglesToTarget(&camera->current.x, &target.x, &camera->angles.x);

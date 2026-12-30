@@ -1,40 +1,49 @@
-typedef struct { s16 unk0; s16 unk2; s16 unk4; } E45640;
-typedef struct { u8 pad[0x80]; s32 unk80; } S75568;
+typedef struct { s16 unk0; s16 unk2; s16 index; } CameraViewEntry;
+typedef struct { u8 pad[0x80]; void *texture_bank; } Camera;
 extern s32 gCameraEventFlags;
 extern s32 gCameraViewIndex;
-extern E45640 gCameraViewTable[];
-extern u8 D_8004566C[];
-extern s16 D_80044EA0[];
-extern S75568 gCamera;
-s32 load_texture_bank(s16, s32, s32);
+extern CameraViewEntry gCameraViewTable[];
+extern u8 gCameraTextureFlagValues[];
+extern s16 gCameraTextureBankIndices[];
+extern Camera gCamera;
+void *load_texture_bank(s16, void *, s32);
 s32 flag_is_set(s32);
-void func_802965A0(void);
-void func_80295D78(void);
+void dispose_burst_effect2(void);
+void dispose_burst_effect(void);
 
-void update_camera_texture(u8 arg0) {
-    s16 flags;
-    u16 i;
+/**
+ * Reload the camera's texture bank when the event flags that select
+ * its variant (flags 0x40-0x43, packed into bits 0-3) have changed
+ * since the last call, or unconditionally when force_reload is set
+ * (load_camera_model passes 1). The packed flags are matched against
+ * gCameraTextureFlagValues to find the variant, whose bank index in
+ * gCameraTextureBankIndices is loaded into the camera's existing
+ * texture-bank buffer. The packed flags are then saved and the two
+ * burst effects disposed, so they respawn against the new textures.
+ */
+void update_camera_texture(u8 force_reload) {
+    s16 event_flags;
+    u16 variant;
 
-    flags = flag_is_set(0x40) != 0;
+    event_flags = flag_is_set(0x40) != 0;
     if (flag_is_set(0x41)) {
-        flags |= 2;
+        event_flags |= 2;
     }
     if (flag_is_set(0x42)) {
-        flags |= 4;
+        event_flags |= 4;
     }
     if (flag_is_set(0x43)) {
-        flags |= 8;
+        event_flags |= 8;
     }
-    if (arg0 || (flags != gCameraEventFlags && gCameraViewTable[gCameraViewIndex].unk4 == -1)) {
-        for (i = 0; i < 8; i++) {
-            if (D_8004566C[(s16)i] == flags) {
+    if (force_reload || (event_flags != gCameraEventFlags && gCameraViewTable[gCameraViewIndex].index == -1)) {
+        for (variant = 0; variant < 8; variant++) {
+            if (gCameraTextureFlagValues[(s16)variant] == event_flags) {
                 break;
             }
         }
-        gCamera.unk80 = load_texture_bank(D_80044EA0[(s16)i], gCamera.unk80, 0);
+        gCamera.texture_bank = load_texture_bank(gCameraTextureBankIndices[(s16)variant], gCamera.texture_bank, 0);
     }
-    gCameraEventFlags = flags;
-    func_802965A0();
-    func_80295D78();
+    gCameraEventFlags = event_flags;
+    dispose_burst_effect2();
+    dispose_burst_effect();
 }
-

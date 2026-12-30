@@ -1,48 +1,58 @@
 typedef struct {
-    u8 pad[0x60];
-    s32 f60;
-    u8 f64;
-} A;
+    u8 pad00[0x60];
+    s32 inodeStartPage;
+    u8 banks;
+} PfsInodeCacheCard;
+
 typedef struct {
-    u8 pad[0x100];
-    u8 f100;
-    u8 bits[0x100];
-} B;
+    u16 inodePage[128];
+    u8 cachedBank;
+    u8 bankPageMap[0x100];
+} PfsInodeCache;
 
-s32 __osPfsRWInode(A *, u8 *, u8, u8);
+s32 __osPfsRWInode(PfsInodeCacheCard *, u8 *, u8, u8);
 
-s32 pfsBuildInodeCache(A *arg0, B *arg1) {
-    u16 buf[128];
-    s32 i;
-    s32 r;
-    s32 start;
+/**
+ * Build the inode cache's bank/page usage map. Clears the map and marks
+ * no bank cached (cachedBank = 0xFF), then for each bank reads its inode
+ * table and, for every entry pointing at a page in a different bank,
+ * sets bit (bank & 7) in map[(page >> 2) + ((targetBank & 7) << 5)].
+ * pfsCountInodePageHits uses this map to find banks that may hold a page.
+ * Returns 0, or the first card error other than 3 (inode checksum failed
+ * on both the primary and backup copies, which the caller tolerates).
+ */
+s32 pfsBuildInodeCache(PfsInodeCacheCard *pfs, PfsInodeCache *cache) {
+    u16 inodeTable[128];
+    s32 index;
+    s32 status;
+    s32 firstPage;
     u8 bank;
 
-    i = 0xFF;
+    index = 0xFF;
     {
-        u8 *p = (u8 *)arg1 + i;
+        u8 *mapPtr = (u8 *)cache + index;
         do {
-            p[0x101] = 0;
-            i--;
-            p--;
-        } while (i >= 0);
+            mapPtr[0x101] = 0;
+            index--;
+            mapPtr--;
+        } while (index >= 0);
     }
-    arg1->f100 = 0xFF;
+    cache->cachedBank = 0xFF;
 
-    for (bank = 0; bank < arg0->f64; bank++) {
-        start = 1;
+    for (bank = 0; bank < pfs->banks; bank++) {
+        firstPage = 1;
         if (bank == 0) {
-            start = arg0->f60;
+            firstPage = pfs->inodeStartPage;
         }
-        r = __osPfsRWInode(arg0, (u8 *)buf, 0, bank);
-        if (r != 0 && r != 3) {
-            return r;
+        status = __osPfsRWInode(pfs, (u8 *)inodeTable, 0, bank);
+        if (status != 0 && status != 3) {
+            return status;
         }
-        for (i = start; i < 0x80; i++) {
-            u16 v = buf[i];
-            s32 b = bank;
-            if (v >= arg0->f60 && (v >> 8) != b) {
-                arg1->bits[((v & 0xFF) >> 2) + (((v >> 8) & 7) << 5)] |= 1 << (b & 7);
+        for (index = firstPage; index < 0x80; index++) {
+            u16 inodeEntry = inodeTable[index];
+            s32 bankIndex = bank;
+            if (inodeEntry >= pfs->inodeStartPage && (inodeEntry >> 8) != bankIndex) {
+                cache->bankPageMap[((inodeEntry & 0xFF) >> 2) + (((inodeEntry >> 8) & 7) << 5)] |= 1 << (bankIndex & 7);
             }
         }
     }

@@ -16,7 +16,7 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 s32 camera_water_depth_above_first_limit();                                /* extern */
 M2C_UNK start_camera_held_motion();                            /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
-M2C_UNK func_802C37BC();                            /* extern */
+M2C_UNK update_camera_idle_motion();                            /* extern */
 M2C_UNK pan_camera_with_stick(f32);                         /* extern */
 M2C_UNK update_camera_contact_motion();                            /* extern */
 M2C_UNK update_camera_underwater_motion();                            /* extern */
@@ -25,7 +25,7 @@ extern M2C_UNK gCamera;
 
 void func_802C6ED8(void) {
     update_camera_contact_motion();
-    func_802C37BC();
+    update_camera_idle_motion();
     pan_camera_with_stick(*(f32 *)0x218534);
     update_camera_ground_contact();
     update_camera_underwater_motion();
