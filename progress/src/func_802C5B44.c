@@ -16,7 +16,7 @@ s32 func_802C4308(void);
 void func_802C651C(void);
 void func_802C5290(void);
 void trace_line_mode1(Vec3_5B44 *, Vec3_5B44 *, f32);
-f32 func_802C880C(Obj_5B44 *);
+f32 get_object_longest_edge_yaw(Obj_5B44 *);
 extern s32 gInputHeld;
 extern Glob_5B44 gSweepState;
 extern char gCameraMotion[];
@@ -69,7 +69,7 @@ normal:
     start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
     return;
 angle:
-    rec->unk1C = func_802C880C(obj);
+    rec->unk1C = get_object_longest_edge_yaw(obj);
 }
 
 

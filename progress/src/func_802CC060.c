@@ -16,7 +16,7 @@ M2C_UNK func_802C2CC0();                            /* extern */
 M2C_UNK func_802C2F30();                            /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK pan_camera_with_stick(f32);                         /* extern */
-M2C_UNK func_802C3E58();                            /* extern */
+M2C_UNK try_snap_camera_yaw_to_target();                            /* extern */
 M2C_UNK func_802C413C();                            /* extern */
 M2C_UNK func_802CC190();                            /* extern */
 
@@ -26,7 +26,7 @@ void func_802CC060(void) {
     pan_camera_with_stick(*(f32 *)0x2186E8);
     update_camera_ground_contact();
     func_802CC190();
-    func_802C3E58();
+    try_snap_camera_yaw_to_target();
     func_802C2F30();
 }
 

@@ -12,7 +12,7 @@ extern void read_stream_bytes(void *, s32, s32, s32);
 extern s32 func_801052C0(void *, s16, s32);
 extern void *memBlockAllocZeroed(s32, s32, s32);
 extern void *allocZeroedBlock(s32, s32, s32);
-extern void *func_802304E0(s32);
+extern void *alloc_zeroed_memory(s32);
 extern void *func_80230AA8(s32, u16);
 extern void setMem(void *, s32, s32);
 extern void func_8022FE7C(void *);
@@ -124,7 +124,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         buffer = allocZeroedBlock(size, 2, 0);
         break;
       case 2:
-        buffer = func_802304E0(size);
+        buffer = alloc_zeroed_memory(size);
         break;
       case 3:
         buffer = func_80230AA8(size, (u16) (((u32) flags) >> 8));
@@ -228,7 +228,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         aux = allocZeroedBlock(size, 2, 0);
         break;
       case 2:
-        aux = func_802304E0(size);
+        aux = alloc_zeroed_memory(size);
         break;
       case 3:
         aux = func_80230AA8(size, (u16) (((u32) flags) >> 8));
@@ -314,7 +314,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
         aux = allocZeroedBlock(skinSize, 2, 0);
         break;
       case 2:
-        aux = func_802304E0(skinSize);
+        aux = alloc_zeroed_memory(skinSize);
         break;
       case 3:
         aux = func_80230AA8(skinSize, (u16) (((u32) flags) >> 8));
@@ -339,8 +339,8 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     aux += U16(skin, 0) * 12;
     S16(skin, 2) = n1;
     PTR(skin, 0xC) = aux;
-    PTR(skin, 0x10) = func_802304E0(U16(skin, 4) * 2);
-    PTR(skin, 0x14) = func_802304E0(cnt * 6);
+    PTR(skin, 0x10) = alloc_zeroed_memory(U16(skin, 4) * 2);
+    PTR(skin, 0x14) = alloc_zeroed_memory(cnt * 6);
     read_stream_bytes(PTR(skin, 0x18), 4, U16(skin, 0), stream);
     read_stream_bytes(PTR(skin, 8), 12, U16(skin, 0), stream);
     records = PTR(skin, 0xC);
@@ -357,7 +357,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       } while (i < U16(skin, 2));
     }
     read_stream_bytes(PTR(skin, 0x10), 2, U16(skin, 4), stream);
-    triples = func_802304E0(cnt * 6);
+    triples = alloc_zeroed_memory(cnt * 6);
     read_stream_bytes(triples, 6, cnt, stream);
     for (i = 0; i < ((u32) cnt); i++)
     {
@@ -366,7 +366,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     close_stream(stream);
     *auxOut = skin;
     memcpy(PTR(model, 0x18), PTR(skin, 0x14), U16(model, 0x32) * 6);
-    attributes = func_802304E0(U16(model, 0x32) * 8);
+    attributes = alloc_zeroed_memory(U16(model, 0x32) * 8);
     memcpy(attributes, PTR(model, 0x28), U16(model, 0x32) * 8);
     for (i = 0; i < U16(model, 0x32); i++)
     {

@@ -8,49 +8,55 @@ typedef struct
 {
   s32 data[20];
 } VidRegs;
-extern VidMode D_201FD0[];
-extern u8 D_2020CC[];
-extern VidRegs D_800278A0[];
+extern VidMode gVideoModeSizes[];
+extern u8 gResolutionViModeMap[];
+extern VidRegs gOsViModes[];
 extern s32 D_8002C0F0;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } Vp;
-extern Vp D_8002C100;
+extern Vp gViewport;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
-extern s32 D_8002C114[];
+extern s32 gFrameBuffers[];
 extern s8 D_8002C1BC;
-extern s32 D_8002C240;
+extern s32 gFrameBufferIndex;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
-extern f32 D_8002D208;
-extern f32 D_8002D20C;
-extern VidRegs *D_8002D210;
-extern s32 D_8002D214[];
-extern s16 D_800597B8;
-extern VidRegs D_800597C8;
-extern s32 D_80059818;
-void func_80103170(void);
+extern f32 gScreenScaleInvX;
+extern f32 gScreenScaleInvY;
+extern VidRegs *gCurrentViMode;
+extern s32 gViewportKeyTables[];
+extern s16 gVideoResolutionIndex;
+extern VidRegs gCurrentViModeRegs;
+extern s32 gCurrentVideoMode;
+void restore_vi_mode_and_black(void);
 void osViBlack(u8);
-s16 func_8022D634(s32, s32);
-void func_8022D6A8(s32, s32, s32);
-void func_8022D91C(s32, s32, s32, s32);
-void func_8022D538(void);
+s16 find_video_resolution_index(s32, s32);
+void interpolate_viewport_config(s32, s32, s32);
+void recalculate_vi_mode_ranges(s32, s32, s32, s32);
+void update_frame_buffer_addresses(void);
 void osViSwapBuffer(s32);
 void setMem(s32, s32, s32, s32);
 void osWritebackDCacheAll(void);
-void func_80116200(VidRegs *);
-void func_80116250(s32);
+void apply_vi_mode(VidRegs *);
+void osViSetSpecialFeatures(s32);
 
-void set_video_mode(s32 mode)
+/**
+ * Sets the video/screen mode: looks up its width and height, picks the matching VI mode and
+ * resolution, installs the viewport and screen scales, swaps and clears the next framebuffer, and if
+ * the mode actually changed, blanks the screen while the new VI mode and special features (0xC2 in
+ * mode 1, else 0x42) are applied, then unblanks it.
+ */
+void set_video_mode(s32 videoMode)
 {
-  u8 changed;
-  s16 idx;
-  VidRegs *regs;
-  s32 old;
-  s32 v;
-  s16 sw;
-  s16 sh;
-  s32 next;
-  if (mode == 1)
+  u8 modeChanged;
+  s16 resolutionIndex;
+  VidRegs *viMode;
+  s32 previousMode;
+  s32 viFeatures;
+  s16 doubleWidth;
+  s16 doubleHeight;
+  s32 nextBufferIndex;
+  if (videoMode == 1)
   {
     D_8002C0F0 |= 0x8000;
   }
@@ -58,33 +64,33 @@ void set_video_mode(s32 mode)
   {
     D_8002C0F0 &= ~0x8000;
   }
-  old = D_80059818; D_80059818 = mode; changed = old != mode;
-  if (changed)
+  previousMode = gCurrentVideoMode; gCurrentVideoMode = videoMode; modeChanged = previousMode != videoMode;
+  if (modeChanged)
   {
-    func_80103170();
+    restore_vi_mode_and_black();
     osViBlack(1);
   }
-  gScreenWidth = D_201FD0[mode].w; gScreenHeight = D_201FD0[mode].h; D_8002C1BC = 1;
-  idx = func_8022D634(gScreenWidth, gScreenHeight); regs = &D_800278A0[D_2020CC[idx]];
-  D_800597B8 = idx; D_8002D210 = regs; D_800597C8 = *regs;
-  func_8022D6A8(D_8002D214[D_800597B8], gScreenWidth, gScreenHeight);
-  func_8022D91C(0, 0, 0, 0);
-  func_8022D538();
-  sw = gScreenWidth; sh = gScreenHeight; D_8002C100.vscale[0] = sw + sw; D_8002C100.vscale[1] = sh + sh; D_8002C100.vtrans[0] = sw + sw; D_8002C100.vtrans[1] = sh + sh;
-  screenScaleX = gScreenWidth * 0.003125f; screenScaleY = gScreenHeight * 0.004166667f; D_8002D208 = 1.0f / screenScaleX; D_8002D20C = 1.0f / screenScaleY;
-  osViSwapBuffer(D_8002C114[D_8002C240]);
-  next = D_8002C240 + 1; next -= next / 2 * 2; D_8002C240 = next;
-  setMem(D_8002C114[0], 0, (gScreenWidth * gScreenHeight) * 4, gScreenWidth);
-  if (changed)
+  gScreenWidth = gVideoModeSizes[videoMode].w; gScreenHeight = gVideoModeSizes[videoMode].h; D_8002C1BC = 1;
+  resolutionIndex = find_video_resolution_index(gScreenWidth, gScreenHeight); viMode = &gOsViModes[gResolutionViModeMap[resolutionIndex]];
+  gVideoResolutionIndex = resolutionIndex; gCurrentViMode = viMode; gCurrentViModeRegs = *viMode;
+  interpolate_viewport_config(gViewportKeyTables[gVideoResolutionIndex], gScreenWidth, gScreenHeight);
+  recalculate_vi_mode_ranges(0, 0, 0, 0);
+  update_frame_buffer_addresses();
+  doubleWidth = gScreenWidth; doubleHeight = gScreenHeight; gViewport.vscale[0] = doubleWidth + doubleWidth; gViewport.vscale[1] = doubleHeight + doubleHeight; gViewport.vtrans[0] = doubleWidth + doubleWidth; gViewport.vtrans[1] = doubleHeight + doubleHeight;
+  screenScaleX = gScreenWidth * 0.003125f; screenScaleY = gScreenHeight * 0.004166667f; gScreenScaleInvX = 1.0f / screenScaleX; gScreenScaleInvY = 1.0f / screenScaleY;
+  osViSwapBuffer(gFrameBuffers[gFrameBufferIndex]);
+  nextBufferIndex = gFrameBufferIndex + 1; nextBufferIndex -= nextBufferIndex / 2 * 2; gFrameBufferIndex = nextBufferIndex;
+  setMem(gFrameBuffers[0], 0, (gScreenWidth * gScreenHeight) * 4, gScreenWidth);
+  if (modeChanged)
   {
     osWritebackDCacheAll();
-    func_80116200(D_8002D210);
-    v = 0x42;
+    apply_vi_mode(gCurrentViMode);
+    viFeatures = 0x42;
     if (D_8002C0F0 & 0x8000)
     {
-      v = 0xC2;
+      viFeatures = 0xC2;
     }
-    func_80116250(v);
+    osViSetSpecialFeatures(viFeatures);
     osViBlack(0);
   }
 }

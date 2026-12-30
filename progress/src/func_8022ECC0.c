@@ -6,8 +6,8 @@ extern GfxCmd *D_800569A4;
 extern f32 screenScaleY;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
-extern s32 D_8002C240;
-extern ViewportData D_8002C100;
+extern s32 gFrameBufferIndex;
+extern ViewportData gViewport;
 extern ViewportData D_80059820[];
 
 #define gSPViewport(pkt, v) { GfxCmd *_g = (pkt); _g->w0 = 0xDC080008; _g->w1 = (u32)(v); }
@@ -27,11 +27,11 @@ void func_8022ECC0(s16 arg0, s16 arg1) {
     gDPSetScissor(gDisplayListPos++, 0, 0, top, width, bottom);
     gDPSetScissor(D_800569A4++, 0, 0, top, width, bottom);
     if (x == 0) {
-        gSPViewport(D_8005387C++, &D_8002C100);
-        gSPViewport(gDisplayListPos++, &D_8002C100);
-        gSPViewport(D_800569A4++, &D_8002C100);
+        gSPViewport(D_8005387C++, &gViewport);
+        gSPViewport(gDisplayListPos++, &gViewport);
+        gSPViewport(D_800569A4++, &gViewport);
     } else {
-        tab = D_80059820; vp = &tab[D_8002C240];
+        tab = D_80059820; vp = &tab[gFrameBufferIndex];
         vp->vscale[2] = 0x3FF;
         vp->vtrans[3] = 0;
         vp->vtrans[2] = 0;

@@ -50,7 +50,7 @@ M2C_UNK try_player_approach();                            /* extern */
 M2C_UNK func_802BC2F4();                            /* extern */
 M2C_UNK func_802BC8F0(M2C_UNK);                     /* extern */
 M2C_UNK func_802BCA28();                            /* extern */
-M2C_UNK func_802BCB58();                            /* extern */
+M2C_UNK update_camera_motion_aim_angles();                            /* extern */
 M2C_UNK func_802BD2B0();                            /* extern */
 M2C_UNK func_802BD554();                            /* extern */
 M2C_UNK func_802BD70C();                            /* extern */
@@ -503,7 +503,7 @@ block_19:
             gAimCandidateCount = 0;
             update_aim_targets();
             func_802C296C();
-            func_802BCB58();
+            update_camera_motion_aim_angles();
             func_802BCA28();
             func_802BC2F4();
             func_802BC8F0(0);

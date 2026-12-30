@@ -16,7 +16,7 @@ typedef struct { u8 pad0[0xB0]; s32 unkB0; u8 padB4[0x12]; s16 unkC6; } A_BAEC;
 typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0xC]; s32 unk18; } B_BAEC;
 void start_motion(void *, void *, s32, s32, s32, s32);
 void trace_collision(Vec3_BAEC *, Vec3_BAEC *, f32);
-f32 func_802C880C(void *);
+f32 get_object_longest_edge_yaw(void *);
 extern A_BAEC gContacts;
 extern B_BAEC gActorSlots;
 extern s32 gActiveModel;
@@ -66,7 +66,7 @@ void func_802BBAEC(void) {
             trace_collision(&v, &out, k);
             gActiveModel = gSweepState.unk8C;
             if (gSweepState.unk90 != 0 && gSweepState.unk78 != 0) {
-                f = func_802C880C(gSweepState.unk90);
+                f = get_object_longest_edge_yaw(gSweepState.unk90);
                 rec->unk1C = f;
                 if (gSweepState.unk98 != 0 && gSweepState.unk98->unk18 == 2) {
                     rec->unk1C = f + gSweepState.unk98->unk8->unk1C;

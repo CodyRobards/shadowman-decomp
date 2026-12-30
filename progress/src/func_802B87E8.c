@@ -79,7 +79,7 @@ void spawn_scaled_particle(Vec3f *, Vec3f *, f32, f32);
 void func_8029DEF4(Vec3f *, f32, s32);
 void func_8029E4BC(Vec3f *, f32);
 void play_indexed_sound(Vec3f *, s32);
-void func_802B7394(RingObj *, s32);
+void free_sound_node(RingObj *, s32);
 void func_802BA2B0(s32, s32, s32);
 
 static inline void xform(Vec3f *in, Vec3f *out, f32 *m)
@@ -411,7 +411,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
     }
     if (arg0->unk15 == 1 && arg0->unk19 == 1 && ring->timer <= 0.0f)
     {
-      func_802B7394(arg0, 0);
+      free_sound_node(arg0, 0);
     }
   }
   else

@@ -1,4 +1,4 @@
-void func_8022953C(void);
+void mark_object_finished(void);
 void cancel_menu(void *);
 void func_80229608(void *, s32);
 
@@ -8,7 +8,7 @@ void activate_menu_item(void *arg0, void *arg1) {
 
     flags = *(u16 *)((char *)arg1 + 0x1E);
     if (flags & 2) {
-        func_8022953C();
+        mark_object_finished();
     } else if (flags & 4) {
         cancel_menu(arg0);
     } else if (flags & 8) {

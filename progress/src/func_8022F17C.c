@@ -12,7 +12,7 @@ extern s32 D_80075560[];
 extern S80075568 gCamera;
 extern S80075F20 D_80075F20;
 void func_8023B8B8(void *, s32, s32, void *, void *, s32);
-s32 func_802304E0(s32);
+s32 alloc_zeroed_memory(s32);
 void func_8022C730(s32, s32, s32);
 u8 *memcpy(u8 *, u8 *, s32);
 void func_802BFBB0(void *, f32);
@@ -50,9 +50,9 @@ void func_8022F17C(u8 arg0)
             }
           }
           func_8023B8B8(&D_8004AE38, n, n2, &gCamera.obj, D_80075560, 0x8202);
-          gCamera.buf = func_802304E0(0x4000);
+          gCamera.buf = alloc_zeroed_memory(0x4000);
           func_8022C730(idx, gCamera.buf, 1);
-          D_80075560[1] = func_802304E0(gCamera.obj->count << 3);
+          D_80075560[1] = alloc_zeroed_memory(gCamera.obj->count << 3);
           memcpy((u8 *)D_80075560[1], gCamera.obj->rows, gCamera.obj->count << 3);
           if (D_80075F20.flags & 4) {
             func_802BFBB0(gCamera.obj, 0.5f);

@@ -79,7 +79,7 @@ void multiply_3x4_matrices(f32 *, f32 *, f32 *);
 void buildRotationMatrix(f32 *, f32 *);
 void func_8023E928(Quat *, f32 *);
 void func_8023EE74(Quat *, f32 *);
-void func_8023EF3C(f32 *, Quat *);
+void rotation_matrix_to_quaternion(f32 *, Quat *);
 void func_8023F364(Quat *, Quat *, Quat *, f32);
 void func_8023F678(Quat *, Quat *, f32);
 extern ChannelOrder D_2025F0;
@@ -462,7 +462,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
     }
     multiply_3x4_matrices(arg4, mtx2, arg2->m);
     if (arg3 != NULL && arg3->weight != 0.0f) {
-        func_8023EF3C(arg2->m, &qa);
+        rotation_matrix_to_quaternion(arg2->m, &qa);
         func_8023E928(&qb, arg3->euler2);
         func_8023F364(&qa, &qb, &qc, arg3->weight);
         func_8023EE74(&qc, arg2->m);

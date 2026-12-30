@@ -25,15 +25,23 @@ extern s32 gView;
 
 #define CMD(pkt, a, b) { LGfx *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
-void draw_model_with_view_matrix(LObj *obj, u8 arg1)
+/**
+ * Draw a model through the flag-4 path: unless the record's flags select the
+ * other draw path or visibility rejects it, allocate the visible vertices,
+ * build a float matrix from the view (gView+0x3C), convert it to fixed
+ * point, then emit up to three display-list passes (the counts at
+ * rec+0x40/0x42/0x44), each branching to its own list and loading the
+ * fixed matrix (G_MTX 0xDA...) before building its triangles.
+ */
+void draw_model_with_view_matrix(LObj *obj, u8 mode)
 {
   f32 mf[4][4];
   LRec *rec = obj->rec;
-  u8 *verts;
-  s32 r;
-  s32 data;
-  s32 m;
-  LGfx *gfx;
+  u8 *vertCursor;
+  s32 visibleCount;
+  s32 vertexBuffer;
+  s32 fixedMatrix;
+  LGfx *gfxCursor;
 
   if (!(D_8002C0F0 & 4)) {
     return;
@@ -42,22 +50,22 @@ void draw_model_with_view_matrix(LObj *obj, u8 arg1)
     func_802245B8(obj, rec);
     return;
   }
-  if (arg1) {
-    s32 r = func_80224820(rec, 0, rec->m32);
-    if (r == 0) {
+  if (mode) {
+    s32 checkResult = func_80224820(rec, 0, rec->m32);
+    if (checkResult == 0) {
       return;
     }
-    if (r == 1) {
-      arg1 = 0;
+    if (checkResult == 1) {
+      mode = 0;
     }
   }
-  verts = rec->verts;
-  r = update_mesh_face_visibility(obj, rec, verts, rec->m30, rec->flags.h, arg1);
-  if (r == 0) {
+  vertCursor = rec->verts;
+  visibleCount = update_mesh_face_visibility(obj, rec, vertCursor, rec->m30, rec->flags.h, mode);
+  if (visibleCount == 0) {
     return;
   }
-  data = alloc_vertices(r);
-  if (data == 0) {
+  vertexBuffer = alloc_vertices(visibleCount);
+  if (vertexBuffer == 0) {
     return;
   }
   if (rec->flags.uh & 8) {
@@ -66,13 +74,13 @@ void draw_model_with_view_matrix(LObj *obj, u8 arg1)
   if (func_802228F0(gView + 0x3C, mf) == 0) {
     return;
   }
-  m = func_8021D4C0();
-  if (m == 0) {
-    freeBuffer(data);
+  fixedMatrix = func_8021D4C0();
+  if (fixedMatrix == 0) {
+    freeBuffer(vertexBuffer);
     return;
   }
-  convert_float_matrix_to_fixed(mf, m);
-  if (rec->m40) { LGfx *dl; dl = alloc_display_list(rec->m40); gfx = dl; if (dl == 0) { return; } func_80225910(0x3F); CMD(D_8005387C++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m46, 0, 1); verts += rec->m46 * 0x12; }
-  if (rec->m42) { LGfx *dl; dl = alloc_display_list(rec->m42); gfx = dl; if (dl == 0) { return; } func_802259B0(0x3F); CMD(gDisplayListPos++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m48, 1, 1); verts += rec->m48 * 0x12; }
-  if (rec->m44) { LGfx *dl; dl = alloc_display_list(rec->m44); gfx = dl; if (dl == 0) { return; } func_80225A50(0x3F); CMD(D_800569A4++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m4A, 2, 1); verts += rec->m4A * 0x12; }
+  convert_float_matrix_to_fixed(mf, fixedMatrix);
+  if (rec->m40) { LGfx *dl; dl = alloc_display_list(rec->m40); gfxCursor = dl; if (dl == 0) { return; } func_80225910(0x3F); CMD(D_8005387C++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m46, 0, 1); vertCursor += rec->m46 * 0x12; }
+  if (rec->m42) { LGfx *dl; dl = alloc_display_list(rec->m42); gfxCursor = dl; if (dl == 0) { return; } func_802259B0(0x3F); CMD(gDisplayListPos++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m48, 1, 1); vertCursor += rec->m48 * 0x12; }
+  if (rec->m44) { LGfx *dl; dl = alloc_display_list(rec->m44); gfxCursor = dl; if (dl == 0) { return; } func_80225A50(0x3F); CMD(D_800569A4++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m4A, 2, 1); vertCursor += rec->m4A * 0x12; }
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022953C(s32);                         /* extern */
+M2C_UNK mark_object_finished(s32);                         /* extern */
 M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern M2C_UNK D_2286E8;
 extern M2C_UNK *D_80059668;
@@ -22,6 +22,6 @@ void func_80228728(s32 arg0) {
     D_8007DC08 = 2;
     D_80059668 = &D_2286E8;
     start_screen_fade(0, 0x1E, 0, 0, 0);
-    func_8022953C(arg0);
+    mark_object_finished(arg0);
 }
 

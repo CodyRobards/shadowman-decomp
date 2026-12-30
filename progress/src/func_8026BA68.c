@@ -78,7 +78,7 @@ void stop_sound();
 void func_8026413C();
 void init_effect_channel();
 void play_indexed_sound();
-void func_8026CF68(void *, f32, u8);
+void update_swirl_mesh_colors_and_uvs(void *, f32, u8);
 void func_8026CB44();
 void push_view_matrix();
 void func_8023B094();
@@ -302,7 +302,7 @@ void func_8026BA68(s32 arg0) {
             mtx[8] = 1.0f;
             model.unk80 = acquireObject(0x13);
             model.unk64 = get_model(0xA, 0);
-            func_8026CF68(&model, (f32)gOverlayEffectAngle, ((u8 *)&color)[3]);
+            update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
             push_view_matrix(gView + 0x3C);
             func_8023B094(&model);
@@ -315,7 +315,7 @@ void func_8026BA68(s32 arg0) {
             mtx[0] = 1.4f;
             mtx[4] = 1.4f;
             mtx[8] = 1.4f;
-            func_8026CF68(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
+            update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
             push_view_matrix(gView + 0x3C);
             func_8023B094(&model);
@@ -328,7 +328,7 @@ void func_8026BA68(s32 arg0) {
             mtx[0] = 1.2f;
             mtx[4] = 1.2f;
             mtx[8] = 1.2f;
-            func_8026CF68(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
+            update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
             model.unk80 = acquireObject(7);
             func_8026CB44(&model, 2);
             push_view_matrix(gView + 0x3C);

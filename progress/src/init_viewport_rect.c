@@ -2,7 +2,7 @@ extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
-void func_8023988C(void *);
+void set_identity_matrix(void *);
 typedef struct {
   u8 pad_0[0x3C];
   u8 unk3C[0x30];
@@ -33,6 +33,6 @@ void init_viewport_rect(Rec80233E50 *p, f32 ax, f32 ay, f32 bx, f32 by, f32 d, f
   p->y1 = p->y + p->h * *(f32 *) 0x2022F0;
   p->unkD8 = d;
   p->unkF8 = e;
-  func_8023988C(p->unk3C);
-  func_8023988C(p->unk6C);
+  set_identity_matrix(p->unk3C);
+  set_identity_matrix(p->unk6C);
 }

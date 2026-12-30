@@ -1,5 +1,5 @@
 extern u16 D_800756A0[][256];
-extern s32 D_8002C240;
+extern s32 gFrameBufferIndex;
 
 void func_8026A714(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     f32 t, x;
@@ -24,6 +24,6 @@ void func_8026A714(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     }
     end = x;
     for (i = start; i < end; i++) {
-        D_800756A0[D_8002C240][arg0[i]] = arg4;
+        D_800756A0[gFrameBufferIndex][arg0[i]] = arg4;
     }
 }

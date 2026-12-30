@@ -55,7 +55,7 @@ extern void *D_80072BB4;
 extern Flags6DA8 D_80075F20;
 extern State6DA8 gEffectState;
 void func_8023040C(s32);
-void *func_8022ADB0(s32, s16, void *);
+void *load_and_fixup_asset(s32, s16, void *);
 void func_80229470(void *);
 void func_802294D4(void *);
 
@@ -72,7 +72,7 @@ void func_80246DA8(Arg6DA8 *arg0) {
     }
     D_8002C1BC = 1;
     D_80052778 = D_246C08;
-    D_80072BB0 = func_8022ADB0((s32)D_8004ADF8, *(s16 *)((s32)arg0 + (gEffectState.unk8E << 1)), &cfg);
+    D_80072BB0 = load_and_fixup_asset((s32)D_8004ADF8, *(s16 *)((s32)arg0 + (gEffectState.unk8E << 1)), &cfg);
     func_80229470(D_80072BB0->unk8);
     func_802294D4(gMenuState);
     if ((u8 *)arg0 == D_8002DBB0) {

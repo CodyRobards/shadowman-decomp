@@ -31,7 +31,7 @@ void func_80115764(void);
 void releasePadReadLock(void);
 s32 func_802DCE50(void *, s32);
 s32 osPfsChecker(Pfs802DD030 *);
-s32 func_802DE330(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
+s32 pfs_repair_id(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
 s32 func_802DE618(Pfs802DD030 *, PackId802DD030 *);
 void func_802DEC84(u16 *, u16 *, u16 *);
 s32 __osPfsSelectBank(Pfs802DD030 *);
@@ -72,7 +72,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
         }
     }
     if (!(id->deviceid & 1)) {
-        ret = func_802DE330(pfs, id, &newid);
+        ret = pfs_repair_id(pfs, id, &newid);
         if (ret != 0) {
             return ret;
         }

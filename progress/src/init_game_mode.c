@@ -48,7 +48,7 @@ typedef struct
   s32 d;
   s32 e;
 } Ent;
-Obj *func_8022ADB0(s32 *, s32, s32 *);
+Obj *load_and_fixup_asset(s32 *, s32, s32 *);
 s32 func_8022D430();
 s32 set_video_mode(u16);
 void start_screen_fade(s32, s32, s32, s32, s32);
@@ -82,7 +82,7 @@ extern s32 D_8004AEB4;
 extern u16 D_8004DF18;
 extern s32 *D_80052778;
 extern u8 D_80059084;
-extern s32 D_80059818;
+extern s32 gCurrentVideoMode;
 extern u8 *gView;
 extern u8 gMode0Camera[];
 extern s32 D_80075F50;
@@ -106,7 +106,7 @@ void init_game_mode(void)
   D_8002D18C = func_80221E98(0x35);
   func_80225570();
   func_802DB660();
-  D_8007DB68.ptr = func_8022ADB0(&D_8004ADF8, 0, bases.v);
+  D_8007DB68.ptr = load_and_fixup_asset(&D_8004ADF8, 0, bases.v);
   D_8007DB68.unkC.h = 0x708;
   D_8007DB68.unk4 = 0;
   (&D_80000322)[-1] = 0;
@@ -202,7 +202,7 @@ void init_game_mode(void)
 
   }
 
-  if (D_80059818 != D_80000322)
+  if (gCurrentVideoMode != D_80000322)
   {
     set_video_mode(D_80000322);
   }

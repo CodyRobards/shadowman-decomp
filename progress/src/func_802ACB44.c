@@ -1,7 +1,7 @@
 u32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
+void spawn_typed_particle(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void finish_expired_effect(void *);
 void update_effect(void *);
 extern f32 gEffectDelta;
@@ -48,7 +48,7 @@ void func_802ACB44(Obj_ACB44 *arg0)
       vel[1] = randomOffset(fs0f);
       vel[2] = randomOffset(fs0f);
       fs0 = randomScaled(fs1) + fs1;
-      func_8029B9F8(pos, vel, 0.98f, fs0, *(f32 *)0x216634, 4, (f32)(((s32)randomNext() % 7) + 1), 2);
+      spawn_typed_particle(pos, vel, 0.98f, fs0, *(f32 *)0x216634, 4, (f32)(((s32)randomNext() % 7) + 1), 2);
     }
     if (arg0->field_30 <= 0.0f && (arg0->field_50 & 4)) {
       f32 v = (f32)(((s32)randomNext() % 128) + 0x80);

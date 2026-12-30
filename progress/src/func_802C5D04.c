@@ -27,7 +27,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 void trace_line_mode1(SwingVec *, SwingVec *, f32);
 void func_802C5290(void);
 void func_802C651C(void);
-f32 func_802C880C(void *);
+f32 get_object_longest_edge_yaw(void *);
 f32 fabsf(f32);
 
 static inline void swingRotate(SwingVec *out, SwingVec *in, f32 m[3][3]) {
@@ -89,7 +89,7 @@ void func_802C5D04(void) {
             trace_line_mode1(&start, &end, 1.0f);
             target_2 = gSweepState.target;
             if (target_2 && gSweepState.active && (target_2[1] & 8)) {
-                angle_1 = fabsf(func_802C880C(target_2) - gCamera.angle);
+                angle_1 = fabsf(get_object_longest_edge_yaw(target_2) - gCamera.angle);
                 wrap_1 = 360.0f;
                 if (wrap_1 < angle_1) {
                     angle_1 -= wrap_1;
@@ -105,7 +105,7 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, gCamera.matrix);swingO
             trace_line_mode1(&start, &end, 1.0f);
             target_3 = gSweepState.target;
             if (target_3 && gSweepState.active && (target_3[1] & 8)) {
-                angle_2 = fabsf(func_802C880C(target_3) - gCamera.angle);
+                angle_2 = fabsf(get_object_longest_edge_yaw(target_3) - gCamera.angle);
                 wrap_2 = 360.0f;
                 if (wrap_2 < angle_2) {
                     angle_2 -= wrap_2;
@@ -133,7 +133,7 @@ v.x = 64.0f;v.y = 0.0f;v.z = 0.0f;swingRotate(&start, &v, gCamera.matrix);swingO
             gCamera.velocity.z = 0.0f;
             start_motion(&gCamera, gCameraMotion, 0x12, 0xA, 0x28, 2);
         } else {
-            gCamera.angle = func_802C880C(target_4);
+            gCamera.angle = get_object_longest_edge_yaw(target_4);
         }
         func_802C651C();
         func_802C5290();

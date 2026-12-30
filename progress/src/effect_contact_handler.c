@@ -9,23 +9,23 @@ extern s32 gParticleVelBase;
 extern s32 gEffectContactList;
 extern s32 gEffectContactIndex;
 typedef f32 (*Atan2Fn)(f32, f32);
-typedef struct 
+typedef struct
 {
   u8 pad0[0x1C];
   f32 *verts;
-} ModelA;
-typedef struct 
+} VertexModel;
+typedef struct
 {
   u8 pad0[8];
   u16 idx;
-} ModelB;
-typedef struct 
+} FaceRef;
+typedef struct
 {
-  ModelA *a;
-  ModelB *b;
+  VertexModel *a;
+  FaceRef *b;
   s32 *c;
-} Arg2;
-typedef struct 
+} ContactInfo;
+typedef struct
 {
   u8 pad0[0x2C];
   f32 unk_2C;
@@ -40,42 +40,50 @@ typedef struct
   f32 unk_84;
   f32 unk_88;
   s32 unk_8C;
-} Obj;
-void effect_contact_handler(Obj *obj, s32 msg, Arg2 *arg2)
+} EffectContactObject;
+
+/**
+ * Contact handler for an effect object, dispatched by message while the object is in state 1. Message
+ * 0 derives two angles from the contacted face vertex, switches the object to state 2 and spawns a
+ * small burst of spark effects (type 0x29) around it. Message 1 records the contact hit, plays sound
+ * 6, spawns a larger spark burst plus an effect actor, and clears the paired fields at 0x2C/0x30.
+ * Message 2 just forwards to the generic contact callback.
+ */
+void effect_contact_handler(EffectContactObject *effectObj, s32 message, ContactInfo *contact)
 {
-  f32 pos[3];
-  u32 i;
-  f32 *v;
-  if (obj->state == 1) {
-    if (msg == 2) {
-      run_contact_callback(obj, arg2);
-    } else if (msg == 1) {
-      record_contact_hit(arg2->c[0x6C / 4], arg2->c, obj);
-      play_sound_by_index(obj, 6);
-      pos[0] = obj->x;
-      pos[1] = obj->y;
-      pos[2] = obj->z;
-      spawn_effect(0x29, pos, &gParticleVelBase, 8.0f, randomScaled(0.15f) + 0.15f, 1);
-      for (i = 0; i < 6; i++) {
-        pos[0] = obj->x + randomOffset(75.0f);
-        pos[1] = obj->y + randomOffset(75.0f);
-        pos[2] = obj->z + randomOffset(75.0f);
-        spawn_effect(0x29, pos, &gParticleVelBase, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
+  f32 spawnPos[3];
+  u32 sparkIndex;
+  f32 *vertex;
+  if (effectObj->state == 1) {
+    if (message == 2) {
+      run_contact_callback(effectObj, contact);
+    } else if (message == 1) {
+      record_contact_hit(contact->c[0x6C / 4], contact->c, effectObj);
+      play_sound_by_index(effectObj, 6);
+      spawnPos[0] = effectObj->x;
+      spawnPos[1] = effectObj->y;
+      spawnPos[2] = effectObj->z;
+      spawn_effect(0x29, spawnPos, &gParticleVelBase, 8.0f, randomScaled(0.15f) + 0.15f, 1);
+      for (sparkIndex = 0; sparkIndex < 6; sparkIndex++) {
+        spawnPos[0] = effectObj->x + randomOffset(75.0f);
+        spawnPos[1] = effectObj->y + randomOffset(75.0f);
+        spawnPos[2] = effectObj->z + randomOffset(75.0f);
+        spawn_effect(0x29, spawnPos, &gParticleVelBase, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
       }
       spawn_effect_actor(40.0f, gEffectContactList, gEffectContactIndex, 1);
-      obj->unk_30 = obj->unk_2C = 0.0f;
-    } else if (msg == 0) {
-      v = &arg2->a->verts[arg2->b->idx * 4];
-      obj->unk_84 = ((Atan2Fn) sqrtf)(__builtin_sqrtf((v[0] * v[0]) + (v[2] * v[2])), -v[1]);
-      obj->unk_88 = ((Atan2Fn) sqrtf)(-v[0], -v[2]);
-      obj->unk_8C = 0;
-      obj->state = 2;
-      obj->unk_30 = obj->unk_2C = 25.0f;
-      for (i = 0; i < 6; i++) {
-        pos[0] = obj->x + randomOffset(50.0f);
-        pos[1] = obj->y + randomOffset(50.0f);
-        pos[2] = obj->z + randomOffset(50.0f);
-        spawn_effect(0x29, pos, &gParticleVelBase, randomScaled(3.0f) + 1.5f, randomScaled(0.45f) + 0.15f, 1);
+      effectObj->unk_30 = effectObj->unk_2C = 0.0f;
+    } else if (message == 0) {
+      vertex = &contact->a->verts[contact->b->idx * 4];
+      effectObj->unk_84 = ((Atan2Fn) sqrtf)(__builtin_sqrtf((vertex[0] * vertex[0]) + (vertex[2] * vertex[2])), -vertex[1]);
+      effectObj->unk_88 = ((Atan2Fn) sqrtf)(-vertex[0], -vertex[2]);
+      effectObj->unk_8C = 0;
+      effectObj->state = 2;
+      effectObj->unk_30 = effectObj->unk_2C = 25.0f;
+      for (sparkIndex = 0; sparkIndex < 6; sparkIndex++) {
+        spawnPos[0] = effectObj->x + randomOffset(50.0f);
+        spawnPos[1] = effectObj->y + randomOffset(50.0f);
+        spawnPos[2] = effectObj->z + randomOffset(50.0f);
+        spawn_effect(0x29, spawnPos, &gParticleVelBase, randomScaled(3.0f) + 1.5f, randomScaled(0.45f) + 0.15f, 1);
       }
     }
   }

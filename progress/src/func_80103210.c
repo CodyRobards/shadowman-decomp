@@ -18,7 +18,7 @@ M2C_UNK func_801061A0();                            /* extern */
 M2C_UNK func_801064BC();                            /* extern */
 M2C_UNK func_80107BC0();                            /* extern */
 M2C_UNK func_80115EA4(M2C_UNK);                     /* extern */
-M2C_UNK func_80116200(M2C_UNK *);                   /* extern */
+M2C_UNK apply_vi_mode(M2C_UNK *);                   /* extern */
 M2C_UNK func_8021D5A0(s32);                         /* extern */
 M2C_UNK func_8022D404();                            /* extern */
 M2C_UNK func_8022F430();                            /* extern */
@@ -28,7 +28,7 @@ extern M2C_UNK D_80027940;
 
 void func_80103210(s32 arg0) {
     func_80115EA4(0xFE);
-    func_80116200(&D_80027940);
+    apply_vi_mode(&D_80027940);
     osViBlack(1);
     func_80105AB0();
     func_801061A0();

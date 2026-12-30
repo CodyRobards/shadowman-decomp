@@ -4,7 +4,7 @@ s32 asset_length(s32, s32);
 s32 func_8022FE7C(void *);
 s32 func_8023033C(void);
 s32 func_8023040C(s32);
-void *func_802304E0(s32);
+void *alloc_zeroed_memory(s32);
 s32 func_80261428(s32, void *);
 s32 func_802615E4(s32, s32, s32);
 void func_802D0850(s32 *, s32, s32);
@@ -23,7 +23,7 @@ s32 func_80260CA0(s32 arg0, s32 arg1)
   if (arg0 == 0) return 0;
   func_8023033C();
   func_8023040C(0);
-  src = func_802304E0(asset_length(arg0, arg1));
+  src = alloc_zeroed_memory(asset_length(arg0, arg1));
   func_80104980(arg1, src, arg0, &D_8004AE18);
   base = src;
   if ((s16)src[0] != 0x4572) goto fail;

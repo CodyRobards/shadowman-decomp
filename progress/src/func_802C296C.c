@@ -13,7 +13,7 @@ extern f32 gAimConeHalfAngle;
 extern s32 gAimSlot;
 extern s32 D_800458F0;
 extern s32 gCameraModeIndex;
-extern s32 D_8007BDF0;
+extern s32 gAimTargetPos;
 extern f32 gAimMaxDistSq;
 extern u8 D_8007DB9B;
 void for_each_flagged_object(s32 *);
@@ -26,7 +26,7 @@ void func_802C296C(void) {
     Obj296C *obj;
 
     if ((g->flags & 0x01040000) || D_800458F0 != 0 || (*(u16 *)&g->flags & 0x400) || D_8007DB9B != 0 || (g->items[g->unk4].flags4 & 0x10) || gCameraModeIndex != 0 || D_80030E34 >= 3) {
-        D_8007BDF0 = 0;
+        gAimTargetPos = 0;
         return;
     }
     if (gCameraMotion.unk0 != -1 && (gCameraMotion.items[gCameraMotion.unk0].flags4 & 2)) {

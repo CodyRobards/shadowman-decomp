@@ -5,13 +5,13 @@ extern s32 gPadButtons;
 extern u16 D_8007DB74;
 extern T D_8007DB68;
 extern U gEffectState;
-extern void func_8022953C(void);
+extern void mark_object_finished(void);
 extern f32 get_menu_alpha(S *, s32);
 void func_802DAA8C(S *a) {
     f32 f;
     if (!(a->flags & 0x100) && gPadButtons == 0) {
         if ((s16)--D_8007DB68.timer <= 0) {
-            func_8022953C();
+            mark_object_finished();
             gEffectState.w90 = 1;
             gEffectState.b8C = 5;
             gEffectState.b2 = 1;

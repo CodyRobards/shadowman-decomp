@@ -21,7 +21,7 @@ extern u8 gCameraMotion[];
 void start_motion();
 s32 update_contact_camera_effects();
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
-f32 func_802C880C();
+f32 get_object_longest_edge_yaw();
 f32 get_camera_downward_trace();
 
 /**
@@ -88,7 +88,7 @@ void update_camera_sweep_motion(void)
             wrapLow = *(f32 *)0x21865C;
             blendFactor = *(f32 *)0x218660;
             do {
-                angleDelta = func_802C880C(gSweepState.unk90);
+                angleDelta = get_object_longest_edge_yaw(gSweepState.unk90);
                 currentValue = *(f32 *)(matrixMinus34 + 0x1C);
                 angleDelta -= currentValue;
                 if (wrapHigh < angleDelta) {

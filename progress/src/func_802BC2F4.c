@@ -6,15 +6,15 @@ extern s32 gFrameTicks;
 extern G2F4 gCameraMotion;
 extern C2F4 *D_8007555C;
 extern s32 gUnderwater;
-extern s32 D_8007BDF0;
-extern s32 D_8007BE2C;
+extern s32 gAimTargetPos;
+extern s32 gPrevAimTargetPos;
 f64 fabs(f64);
 
 void func_802BC2F4(void) {
     s32 i;
     s32 idx = 3;
 
-    if (gUnderwater != 0 || D_8007BDF0 == 0 || D_8007BDF0 != D_8007BE2C || (gCameraMotion.flags & 0x400)) {
+    if (gUnderwater != 0 || gAimTargetPos == 0 || gAimTargetPos != gPrevAimTargetPos || (gCameraMotion.flags & 0x400)) {
         if (gCameraMotion.entries[idx].alpha != 0.0f) {
             for (i = 0; i < gFrameTicks; i++) {
                 gCameraMotion.entries[idx].alpha -= gCameraMotion.entries[idx].alpha * *(f32 *)0x218018;

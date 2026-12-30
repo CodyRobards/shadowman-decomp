@@ -7,12 +7,12 @@ s32 asset_length(void *, s32);
 void waitPiDmaDone(void);
 void func_80225570(void);
 void func_80229470(void *);
-Root8A *func_8022ADB0(void *, s32, Blk5 *);
+Root8A *load_and_fixup_asset(void *, s32, Blk5 *);
 void func_8022B090(void);
 void func_8022B588(void *);
 void func_8022EFF4(void *, s32, s32);
 void func_8023040C(s32);
-s32 func_802304E0(s32);
+s32 alloc_zeroed_memory(s32);
 void func_80266BA4(s32, s32, void *);
 s32 flag_is_set(s32);
 extern Blk5 D_201424;
@@ -20,10 +20,10 @@ extern u8 D_109620[];
 extern u8 D_228904[];
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
-extern u16 *D_8002C114[];
+extern u16 *gFrameBuffers[];
 extern u16 *menuAssetBase;
 extern s8 D_8002C1BC;
-extern s32 D_8002C240;
+extern s32 gFrameBufferIndex;
 extern s32 D_8002E0A0;
 extern u8 D_8004ADF8[];
 extern u8 D_8004AE08[];
@@ -52,21 +52,21 @@ void func_80228A8C(void) {
     func_8022B588(gSaveMenuState);
     func_8022B090();
     dst = menuAssetBase;
-    src = D_8002C114[(D_8002C240 + 1) % 2];
+    src = gFrameBuffers[(gFrameBufferIndex + 1) % 2];
     for (i = 0; i < gScreenWidth * gScreenHeight; i++) {
         *dst++ = *src++ | 1;
     }
     D_8002C1BC = 1;
     D_80052778 = D_228904;
     func_80225570();
-    D_80059648 = func_8022ADB0(D_8004ADF8, 1, &blk);
+    D_80059648 = load_and_fixup_asset(D_8004ADF8, 1, &blk);
     if (D_80059648 == NULL) {
         D_8002C1BC = 1;
         D_80052778 = D_80059668;
     }
     func_80229470(D_80059648->mid);
     D_80059640 = gSceneObjectId;
-    gIconIds = func_802304E0(asset_length(D_8004AE08, 4));
+    gIconIds = alloc_zeroed_memory(asset_length(D_8004AE08, 4));
     func_8022EFF4(D_8004AE08, 4, gIconIds);
     if (flag_is_set(0xA3) != 0) {
         D_80059648->mid->ent->flags |= 0x80;

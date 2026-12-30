@@ -54,11 +54,11 @@ extern const char D_200000[], D_20002C[], D_200038[];
 extern VideoConfig gActionButtonPresets[], gActionButtonMap;
 extern u8 D_80000326;
 extern s32 D_8002C0F0;
-extern s32 D_8002C100, D_8002C120;
+extern s32 gViewport, D_8002C120;
 extern u16 gScreenWidth, gScreenHeight;
 extern s32 D_8002C1B8;
 extern u8 D_8002C1BC, D_8002C1BD, D_8002C1BE;
-extern s32 D_8002C240;
+extern s32 gFrameBufferIndex;
 extern u8 D_8002C270;
 extern s32 gActiveModelId;
 extern s32 D_80052760, gFrameTicks;
@@ -103,20 +103,20 @@ void func_8021D5A0(void)
         D_800591E0 &= ~0x3F;
 
         gCmd(D_8005387C++, 0xDE000000, (u32)&D_8002C120);
-        gCmd(D_8005387C++, 0xDC080008, (u32)&D_8002C100);
+        gCmd(D_8005387C++, 0xDC080008, (u32)&gViewport);
         gCmd(D_8005387C++, 0xED000000,
              (((s32)(gScreenWidth * (4.0f)) & 0xFFF) << 12) |
              ((s32)(gScreenHeight * (4.0f)) & 0xFFF));
         func_80222A14();
 
         aspect = (f32)gScreenWidth / gScreenHeight;
-        func_8011393C(D_80053888[D_8002C240].proj,
-                      (s16 *)&D_80053888[D_8002C240].persp,
+        func_8011393C(D_80053888[gFrameBufferIndex].proj,
+                      (s16 *)&D_80053888[gFrameBufferIndex].persp,
                       90.0f / aspect, aspect, D_800527C4, D_800527C0, 1.0f);
-        convert_float_matrix_to_fixed(D_80053888[D_8002C240].proj, &D_80053888[D_8002C240]);
+        convert_float_matrix_to_fixed(D_80053888[gFrameBufferIndex].proj, &D_80053888[gFrameBufferIndex]);
 
-        gCmd(D_8005387C++, 0xDB0E0000, D_80053888[D_8002C240].persp);
-        gCmd(D_8005387C++, 0xDA380007, (u32)&D_80053888[D_8002C240]);
+        gCmd(D_8005387C++, 0xDB0E0000, D_80053888[gFrameBufferIndex].persp);
+        gCmd(D_8005387C++, 0xDA380007, (u32)&D_80053888[gFrameBufferIndex]);
         func_80113B7C(D_80052780, 1.0f, 1.0f, -1.0f);
         identity = func_8021D4C0();
         convert_float_matrix_to_fixed(D_80052780, identity);

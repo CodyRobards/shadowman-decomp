@@ -22,7 +22,7 @@ s32 func_802C4308(void);
 void func_802C5290(void);
 void func_802C651C(void);
 void trace_line_mode1(Vec5628 *, Vec5628 *, f32);
-f32 func_802C880C(Target5628 *);
+f32 get_object_longest_edge_yaw(Target5628 *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 
 static inline void rotate(Vec5628 *out, Vec5628 *in, f32 m[3][3]) {
@@ -63,7 +63,7 @@ void func_802C5628(void) {
             return;
         }
         {
-            f32 angle = func_802C880C(gSweepState.target);
+            f32 angle = get_object_longest_edge_yaw(gSweepState.target);
             f32 diff = fabsf(angle - gCamera.angle);
 
             if (diff > 360.0f) {

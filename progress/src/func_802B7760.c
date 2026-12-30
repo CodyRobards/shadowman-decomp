@@ -23,7 +23,7 @@ void func_802B87E8(Rec *, s32, s32);
 void spawn_effect_particles(Rec *, s32, s32);
 void func_802B9B60(Rec *, s32, s32);
 void func_802B9794(Rec *, s32, s32);
-void func_802B7394(Rec *, s32);
+void free_sound_node(Rec *, s32);
 void func_802B7A44(Rec *, s32, s32);
 void func_802B9E10(Rec *, s32, s32);
 void func_802BA2DC(void);
@@ -85,7 +85,7 @@ void func_802B7760(void) {
                 goto *t2[idx];
             b_1:
                 func_802B9794(s0, s0->f00, s0->f08);
-                func_802B7394(s0, 0);
+                free_sound_node(s0, 0);
                 goto b_end;
             b_2:
                 func_802B87E8(s0, s0->f00, s0->f08);
@@ -95,7 +95,7 @@ void func_802B7760(void) {
                 func_802B7A44(s0, s0->f00, s0->f08);
                 goto b_end;
             b_def:
-                func_802B7394(s0, 0);
+                free_sound_node(s0, 0);
                 goto b_end;
             b_4:
                 func_802B9E10(s0, s0->f00, s0->f08);

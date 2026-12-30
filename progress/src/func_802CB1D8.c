@@ -22,7 +22,7 @@ f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 void sweep_camera_floor(void);
 s32 contacts_clear(void);
 s32 camera_path_clear(void);
-f32 func_802C880C(void *);
+f32 get_object_longest_edge_yaw(void *);
 s32 update_contact_camera_effects(void);
 f32 trace_horiz_clearance(Vec3 *);
 f32 trace_vert_clearance(Vec3 *);
@@ -70,7 +70,7 @@ void func_802CB1D8(void) {
         gActiveModel = gSweepState.hit;
         object = gSweepState.object;
         if (object && hit != zero) {
-            *(f32 *)((u8 *)model + 0x1C) = func_802C880C(object);
+            *(f32 *)((u8 *)model + 0x1C) = get_object_longest_edge_yaw(object);
         }
     }
 

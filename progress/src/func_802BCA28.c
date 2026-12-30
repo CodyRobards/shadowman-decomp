@@ -19,8 +19,8 @@ typedef struct
   u8 pad0[0x44];
   Obj802BCA28 *unk44;
 } Mgr802BCA28;
-extern s32 D_8007BDF0;
-extern volatile unsigned int D_8007BE2C;
+extern s32 gAimTargetPos;
+extern volatile unsigned int gPrevAimTargetPos;
 extern s32 gFrameTicks;
 extern Mgr802BCA28 gCameraMotion;
 extern Ent802BCA28 *D_8007555C;
@@ -34,7 +34,7 @@ void func_802BCA28(void)
   s32 idx = 4;
   s32 i;
   Ent802BCA28 *ent;
-  if ((D_8007BDF0 == 0) || (D_8007BDF0 != D_8007BE2C))
+  if ((gAimTargetPos == 0) || (gAimTargetPos != gPrevAimTargetPos))
   {
     ent = &gCameraMotion.unk44->ents[idx];
     if (ent->unk2C != 0.0f)

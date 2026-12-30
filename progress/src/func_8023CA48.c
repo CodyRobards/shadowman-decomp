@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023CA64();
+s32 load_model_from_stream();
 
 void func_8023CA48(s32 arg0) {
-    func_8023CA64(arg0, 0);
+    load_model_from_stream(arg0, 0);
 }
 

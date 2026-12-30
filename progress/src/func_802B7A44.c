@@ -7,7 +7,7 @@ s32 transform_motion_point();
 s32 func_8029ACC8(s32, s32, s32 *, f32 *, f32 *, f32 *, f32, f32);
 s32 spawn_scaled_particle(s32 *, f32 *, f32, f32);
 s32 play_indexed_sound();
-s32 func_802B7394();
+s32 free_sound_node();
 s32 func_802BA2B0();
 extern char gWeaponInfo[];
 extern void *gActor;
@@ -241,7 +241,7 @@ void func_802B7A44(void *arg0, void *arg1, s32 *arg2)
     }
     if (((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4 <= 0.0f)
     {
-      func_802B7394(arg0, 0);
+      free_sound_node(arg0, 0);
     }
     temp_f4 = ((Rec_func_802B7A44_temp_v0 *) temp_v0)->m4;
     if (temp_f4 > 0.0f)

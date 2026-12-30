@@ -2,7 +2,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *spawn_effect(s32, s32, s32, f32, f32, s32);
 s32 func_8029CBA4();
-s32 func_802B7394();
+s32 free_sound_node();
 extern char D_217EB8[];
 extern char D_2B9FBC[];
 extern void *gActor;
@@ -40,5 +40,5 @@ void func_802B9E10(s32 arg0, void *arg1, void *arg2)
   while (i < 6U);
   gActor = arg1;
   ((Rec_arg1 *) arg1)->m44 |= 0x10;
-  func_802B7394(arg0, 0);
+  free_sound_node(arg0, 0);
 }

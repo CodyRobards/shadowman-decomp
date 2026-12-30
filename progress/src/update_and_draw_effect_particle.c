@@ -47,22 +47,30 @@ extern TexEntC8AC gModelTable[];
 extern u8 *gView;
 extern f32 gEffectState[];
 
-void update_and_draw_effect_particle(ObjC8AC *arg0) {
+/**
+ * Steps and draws one effect particle: integrates its position (and its sub-particle's, with drag
+ * applied to the sub-particle velocity when flag bit 0 is set), counts down its remaining life, then
+ * draws its model. The model is placed by a matrix combining the particle rotation with the
+ * sub-particle position as scale and the particle position as translation, and every vertex's alpha
+ * bytes are set from the remaining-life fraction so the particle fades out. Nothing is drawn if the
+ * model or its acquired texture is missing.
+ */
+void update_and_draw_effect_particle(ObjC8AC *particle) {
     DrawC8AC s;
     f32 sm[4][3];
     PartC8AC *part;
     ModelC8AC *model;
-    u32 i;
+    u32 loopIndex;
 
-    arg0->pos.x += arg0->vel.x * gEffectState[5];
-    arg0->pos.y += arg0->vel.y * gEffectState[5];
-    arg0->pos.z += arg0->vel.z * gEffectState[5];
-    arg0->time -= gEffectState[5];
-    part = arg0->part;
-    if (arg0->time <= 0.0f) {
-        arg0->time = 0.0f;
+    particle->pos.x += particle->vel.x * gEffectState[5];
+    particle->pos.y += particle->vel.y * gEffectState[5];
+    particle->pos.z += particle->vel.z * gEffectState[5];
+    particle->time -= gEffectState[5];
+    part = particle->part;
+    if (particle->time <= 0.0f) {
+        particle->time = 0.0f;
     }
-    if (arg0->flags & 1) {
+    if (particle->flags & 1) {
         part->vel.x *= *(f32 *)0x215C50;
         part->vel.y *= *(f32 *)0x215C50;
         part->vel.z *= *(f32 *)0x215C50;
@@ -70,9 +78,9 @@ void update_and_draw_effect_particle(ObjC8AC *arg0) {
     part->pos.x += part->vel.x * gEffectState[5];
     part->pos.y += part->vel.y * gEffectState[5];
     part->pos.z += part->vel.z * gEffectState[5];
-    model = get_model(arg0->index, arg0->unk58);
+    model = get_model(particle->index, particle->unk58);
     if (model != NULL) {
-        s.tex = acquireObject(gModelTable[arg0->index].tex);
+        s.tex = acquireObject(gModelTable[particle->index].tex);
         if (s.tex != 0) {
             f32 a;
             f32 lim;
@@ -81,12 +89,12 @@ void update_and_draw_effect_particle(ObjC8AC *arg0) {
             s32 *p;
             u32 n;
 
-            s.pos = arg0->pos;
+            s.pos = particle->pos;
             s.model = model;
             s.rot.x = s.rot.y = s.rot.z = 0.0f;
             s.unk68 = s.unk6C = 0;
-            s.scale = arg0->scale;
-            a = (arg0->time / arg0->maxTime) * *(f32 *)0x215C54;
+            s.scale = particle->scale;
+            a = (particle->time / particle->maxTime) * *(f32 *)0x215C54;
             lim = *(f32 *)0x215C58;
             if (!(lim <= a)) {
                 t = (s32)a;
@@ -94,22 +102,22 @@ void update_and_draw_effect_particle(ObjC8AC *arg0) {
                 t = (s32)(a - lim) | 0x80000000;
             }
             s.alpha = t;
-            build_euler_matrix(&arg0->rot, s.m);
-            for (i = 0, p = (s32 *)sm; i < 12; i++) {
+            build_euler_matrix(&particle->rot, s.m);
+            for (loopIndex = 0, p = (s32 *)sm; loopIndex < 12; loopIndex++) {
                 *p++ = 0;
             }
             sm[0][0] = part->pos.x;
             sm[1][1] = part->pos.y;
             sm[2][2] = part->pos.z;
             multiply_matrix(s.m, sm, s.m);
-            s.m[3][0] = arg0->pos.x;
-            s.m[3][1] = arg0->pos.y;
-            s.m[3][2] = arg0->pos.z;
+            s.m[3][0] = particle->pos.x;
+            s.m[3][1] = particle->pos.y;
+            s.m[3][2] = particle->pos.z;
             push_view_matrix(gView + 0x3C);
             multiply_3x4_matrices(gView + 0x3C, s.m, gView + 0x3C);
             n = model->count;
             v = model->verts;
-            for (i = 0; i < n; i++) {
+            for (loopIndex = 0; loopIndex < n; loopIndex++) {
                 v[4] = v[5] = v[6] = v[7] = s.alpha;
                 v += 8;
             }

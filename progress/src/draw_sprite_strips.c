@@ -1,60 +1,65 @@
-s32 draw_textured_rect(s32, u8, u8, s32, s32, s32, f32, f32, f32, f32, f32, f32);
+s32 draw_textured_rect(s32 dl, u8 type, u8 fmt, s32 data, s32 w, s32 h, f32 x0, f32 y0, f32 x1, f32 y1, f32 u, f32 v);
 extern u16 gScreenHeight;
 extern f32 gBytesPerTexel[];
 typedef struct {
   s16 x; u16 y; s16 m4; s16 m6; s16 w; u16 h;
   s32 data; s32 pal; u8 fmt; u8 type;
 } Rec;
+
+/**
+ * Draw a sprite texture record as horizontal strips: derive the strip
+ * row count from the height and the per-row byte width (a 2048 or 4096
+ * byte budget depending on whether pal is set), then draw each full
+ * strip with draw_textured_rect until the screen bottom, advancing
+ * the texture data, and finally draw any partial strip at the bottom.
+ * Returns the advanced display-list pointer.
+ */
 s32 draw_sprite_strips(s32 dl, Rec *rec)
 {
-  f32 f;
-  s16 count;
-  s16 rows;
-  s16 rowH;
-  s16 step;
-  s16 i;
+  f32 widthBytes;
+  s16 stripCount;
+  s16 maxRows;
+  s16 stripHeight;
+  s16 dataStep;
+  s16 stripIndex;
   s16 y;
-  s16 rest;
-  s32 data;
+  s16 lastStripHeight;
+  s32 texData;
 
   do { if (rec->pal) {
-    f32 numerator;
-    f = rec->w;
-    f *= gBytesPerTexel[rec->type];
-    numerator = 2048.0f;
-    rows = (s16)(numerator / f);
+    f32 byteBudget;
+    widthBytes = rec->w;
+    widthBytes *= gBytesPerTexel[rec->type];
+    byteBudget = 2048.0f;
+    maxRows = (s16)(byteBudget / widthBytes);
   } else {
-    f32 numerator;
-    f = rec->w;
-    f *= gBytesPerTexel[rec->type];
-    numerator = 4096.0f;
-    rows = (s16)(numerator / f);
+    f32 byteBudget;
+    widthBytes = rec->w;
+    widthBytes *= gBytesPerTexel[rec->type];
+    byteBudget = 4096.0f;
+    maxRows = (s16)(byteBudget / widthBytes);
   } } while (0);
-  count = (s16)rec->h / rows;
-  rowH = (s16)rec->h / count;
+  stripCount = (s16)rec->h / maxRows;
+  stripHeight = (s16)rec->h / stripCount;
   y = rec->y;
-  data = rec->data;
-  step = rec->w * rowH * gBytesPerTexel[rec->type];
-  i = count - 1;
-  if (i != -1) {
+  texData = rec->data;
+  dataStep = rec->w * stripHeight * gBytesPerTexel[rec->type];
+  stripIndex = stripCount - 1;
+  if (stripIndex != -1) {
     do {
       if (y >= gScreenHeight) {
         return dl;
       }
-      if (y + rowH > 0) {
-        dl = draw_textured_rect(dl, rec->type, rec->fmt, data, rec->w, rowH, rec->x, y, rec->x + rec->w, y + rowH, 1.0f, 1.0f);
+      if (y + stripHeight > 0) {
+        dl = draw_textured_rect(dl, rec->type, rec->fmt, texData, rec->w, stripHeight, rec->x, y, rec->x + rec->w, y + stripHeight, 1.0f, 1.0f);
       }
-      data += step;
-      y += rowH;
-    } while (--i != -1);
+      texData += dataStep;
+      y += stripHeight;
+    } while (--stripIndex != -1);
   }
-  rest = rec->h + rec->y - y;
-  if (rest > 0 && y < gScreenHeight) {
-    dl = draw_textured_rect(dl, rec->type, rec->fmt, data, rec->w, rest, rec->x, y, rec->x + rec->w, y + rest, 1.0f, 1.0f);
+  lastStripHeight = rec->h + rec->y - y;
+  if (lastStripHeight > 0 && y < gScreenHeight) {
+    dl = draw_textured_rect(dl, rec->type, rec->fmt, texData, rec->w, lastStripHeight, rec->x, y, rec->x + rec->w, y + lastStripHeight, 1.0f, 1.0f);
   }
   return dl;
 }
-
-
-
-

@@ -3,19 +3,25 @@ typedef struct { f32 x, y, z; } Vec3f;
 f32 func_8011B7E0(f32, f32);
 f64 sqrt(f64);
 
-void quaternion_to_euler_angles(Quat *q, Vec3f *out, s32 order) {
+/**
+ * Converts a quaternion to euler angles (written to eulerAngles) for rotation orders 0-5, using the
+ * two-float atan2-style helper at 0x8011B7E0 on each axis' sin/cos pair and sqrt for the middle axis
+ * cosine. Orders 6-11 write zeros; orders 12 and above repeat orders 0-5 after negating the
+ * quaternion's vector part (the conjugate rotation).
+ */
+void quaternion_to_euler_angles(Quat *quat, Vec3f *eulerAngles, s32 rotationOrder) {
     f32 w, x, y, z;
     f32 ww, xx, yy, zz, xy, yz, zx, xw, yw, zw;
     f32 n, n2;
     f32 sx, cx, sy, cy, sz, cz;
 
     sx = sy = sz = cx = cy = cz = 0.0f;
-    x = q->x;
-    y = q->y;
-    z = q->z;
-    w = q->w;
-    if (order >= 12) {
-        order -= 12;
+    x = quat->x;
+    y = quat->y;
+    z = quat->z;
+    w = quat->w;
+    if (rotationOrder >= 12) {
+        rotationOrder -= 12;
         x = -x;
         y = -y;
         z = -z;
@@ -32,7 +38,7 @@ void quaternion_to_euler_angles(Quat *q, Vec3f *out, s32 order) {
     zw = z * w;
     n = ww + xx + yy + zz;
     n2 = n * n;
-    switch (order) {
+    switch (rotationOrder) {
     case 0:
         sx = (yz - xw) * -2.0f;
         cx = ww - xx - yy + zz;
@@ -87,12 +93,12 @@ void quaternion_to_euler_angles(Quat *q, Vec3f *out, s32 order) {
     case 9:
     case 10:
     case 11:
-        out->x = 0.0f;
-        out->y = 0.0f;
-        out->z = 0.0f;
+        eulerAngles->x = 0.0f;
+        eulerAngles->y = 0.0f;
+        eulerAngles->z = 0.0f;
         return;
     }
-    out->x = func_8011B7E0(sx, cx);
-    out->y = func_8011B7E0(sy, cy);
-    out->z = func_8011B7E0(sz, cz);
+    eulerAngles->x = func_8011B7E0(sx, cx);
+    eulerAngles->y = func_8011B7E0(sy, cy);
+    eulerAngles->z = func_8011B7E0(sz, cz);
 }
