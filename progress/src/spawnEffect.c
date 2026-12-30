@@ -2,82 +2,88 @@ f32 sqrtf(f32, f32);
 f32 randomScaled(f32);
 void *spawn_particle();
 extern char D_80036CF8[];
-void *spawnEffect(s32 arg0, register void *arg1, f32 arg2, f32 arg3, f32 arg4, volatile s32 arg5, volatile f32 arg6, s8 arg7, s8 arg8, u8 arg9, volatile s32 arg10)
+/**
+ * Spawns one effect particle at the given position with the given velocity (copied by spawn_particle),
+ * setting its size, lifetime/duration, starting frame, colour, drag, texture/object id and flags. It
+ * then derives the particle's spin (z spin) from the velocity's angle via the game's atan2-style sqrtf
+ * helper and a randomised spin speed, negating the spin for angles below the lower constant.
+ */
+void *spawnEffect(s32 position, register void *velocity, f32 drag, f32 size, f32 lifetime, volatile s32 texture, volatile f32 frame, s8 red, s8 green, u8 blue, volatile s32 flags)
 {
-  f32 temp_fs0;
-  f32 temp_fv0f;
-  void *temp_v0;
-  temp_v0 = spawn_particle(arg0, arg1, D_80036CF8);
-  if (temp_v0 != NULL)
+  f32 velocityAngle;
+  f32 spinSpeed;
+  void *particle;
+  particle = spawn_particle(position, velocity, D_80036CF8);
+  if (particle != NULL)
   {
-    f32 initial;
+    f32 initialScale;
     f32 scale;
-    s32 value5;
-    s32 value10;
+    s32 textureValue;
+    s32 flagsValue;
     do
     {
-      *((s8 *) (((char *) temp_v0) + 0x73)) = 0;
+      *((s8 *) (((char *) particle) + 0x73)) = 0;
     }
     while (0);
     do
     {
-      *((f32 *) (((char *) temp_v0) + 0x50)) = arg4;
+      *((f32 *) (((char *) particle) + 0x50)) = lifetime;
     }
     while (0);
     do
     {
-      *((f32 *) (((char *) temp_v0) + 0x54)) = arg4;
+      *((f32 *) (((char *) particle) + 0x54)) = lifetime;
     }
     while (0);
     {
-      *((f32 *) (((char *) temp_v0) + 0xC)) = arg3;
+      *((f32 *) (((char *) particle) + 0xC)) = size;
     }
-    scale = arg6;
-    initial = *((f32 *) 0x215F48);
+    scale = frame;
+    initialScale = *((f32 *) 0x215F48);
     {
-      *((f32 *) (((char *) temp_v0) + 0x58)) = scale;
+      *((f32 *) (((char *) particle) + 0x58)) = scale;
     }
-    value5 = arg5;
+    textureValue = texture;
     {
-      *((s8 *) (((char *) temp_v0) + 0x68)) = (s8) arg7;
+      *((s8 *) (((char *) particle) + 0x68)) = (s8) red;
     }
     {
-      *((s8 *) (((char *) temp_v0) + 0x69)) = (s8) arg8;
+      *((s8 *) (((char *) particle) + 0x69)) = (s8) green;
     }
-    *((s8 *) (((char *) temp_v0) + 0x6A)) = (s8) arg9;
+    *((s8 *) (((char *) particle) + 0x6A)) = (s8) blue;
     {
-      *((f32 *) (((char *) temp_v0) + 0x5C)) = arg2;
+      *((f32 *) (((char *) particle) + 0x5C)) = drag;
     }
     do
     {
-      *((s32 *) (((char *) temp_v0) + 0x6C)) = value5;
+      *((s32 *) (((char *) particle) + 0x6C)) = textureValue;
     }
     while (0);
-    value10 = arg10;
+    flagsValue = flags;
     do
     {
-      *((s32 *) (((char *) temp_v0) + 0x24)) = 0;
-    }
-    while (0);
-    do
-    {
-      *((f32 *) (((char *) temp_v0) + 0x4C)) = initial;
+      *((s32 *) (((char *) particle) + 0x24)) = 0;
     }
     while (0);
     do
     {
-      *((s8 *) (((char *) temp_v0) + 0x72)) = (s8) value10;
+      *((f32 *) (((char *) particle) + 0x4C)) = initialScale;
     }
     while (0);
-    temp_fs0 = -((sqrtf(*((f32 *) (((char *) arg1) + 8)), *((f32 *) (((char *) arg1) + 0))) - (*((f32 *) 0x215F4C))) * (*((f32 *) 0x215F50)));
-    temp_fv0f = randomScaled(*((f32 *) 0x215F54)) + (*((f32 *) 0x215F58));
-    if (temp_fs0 > 0.0f)
+    do
     {
-      if (temp_fs0 != (*((f32 *) 0x215F5C)))
+      *((s8 *) (((char *) particle) + 0x72)) = (s8) flagsValue;
+    }
+    while (0);
+    velocityAngle = -((sqrtf(*((f32 *) (((char *) velocity) + 8)), *((f32 *) (((char *) velocity) + 0))) - (*((f32 *) 0x215F4C))) * (*((f32 *) 0x215F50)));
+    spinSpeed = randomScaled(*((f32 *) 0x215F54)) + (*((f32 *) 0x215F58));
+    if (velocityAngle > 0.0f)
+    {
+      if (velocityAngle != (*((f32 *) 0x215F5C)))
       {
         do
         {
-          *((f32 *) (((char *) temp_v0) + 0x30)) = temp_fv0f;
+          *((f32 *) (((char *) particle) + 0x30)) = spinSpeed;
         }
         while (0);
       }
@@ -87,22 +93,22 @@ void *spawnEffect(s32 arg0, register void *arg1, f32 arg2, f32 arg3, f32 arg4, v
       }
     }
     else
-      if (temp_fs0 <= (*((f32 *) 0x215F60)))
+      if (velocityAngle <= (*((f32 *) 0x215F60)))
     {
       block_7:
-      *((f32 *) (((char *) temp_v0) + 0x30)) = (f32) (-temp_fv0f);
+      *((f32 *) (((char *) particle) + 0x30)) = (f32) (-spinSpeed);
 
     }
     else
     {
       do
       {
-        *((f32 *) (((char *) temp_v0) + 0x30)) = temp_fv0f;
+        *((f32 *) (((char *) particle) + 0x30)) = spinSpeed;
       }
       while (0);
     }
   }
-  return temp_v0;
+  return particle;
 }
 
 

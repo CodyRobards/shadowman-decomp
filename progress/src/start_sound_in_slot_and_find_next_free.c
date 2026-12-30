@@ -29,7 +29,7 @@ void alSndpSetPan(void *, u8);
 void alSndpSetVol(void *, s16);
 void alSndpPlay(void *);
 
-s32 func_8010836C(void *sndp, SndInfo *info, s32 index, s8 arg3) {
+s32 start_sound_in_slot_and_find_next_free(void *sndp, SndInfo *info, s32 index, s8 arg3) {
     SndSlot *slot;
 
     info->unk4 = 0;

@@ -1,4 +1,4 @@
-f32 func_8011BCC0(f32 arg0) {
+f32 logf(f32 arg0) {
     f32 temp_f0;
     f32 temp_f1;
     f32 temp_f1_2;

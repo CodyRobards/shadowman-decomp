@@ -6,44 +6,55 @@ extern f32 gMdctPostTableA[];
 extern f32 gMdctPostTableB[];
 extern f32 gMdctOverlapState[];
 
+/**
+ * Initialise the IMDCT audio tables (called by decode_audio_imdct).
+ *
+ * Fills the first 0x80 entries of the cosine and sine tables at angles
+ * ((i * step) + base) * scale and zeroes the overlap state, then fills
+ * the two post-rotation tables with cos+sin and sin-cos at angle
+ * i * step. The four float constants come from segment-relative
+ * addresses, as in the original. The table pointers are load-bearing:
+ * the target keeps their bases in callee-saved registers across the
+ * math_cos/math_sin calls, so they must not be replaced by direct
+ * table indexing.
+ */
 void init_imdct_tables(void) {
-    f32 *p0;
-    f32 *p1;
-    f32 *p2;
-    f32 *p3;
-    f32 *p4;
-    f32 t;
-    f32 a;
-    f32 b;
-    s16 i;
-    f32 step;
-    f32 base;
-    f32 scale;
-    f32 step2;
+    f32 *cosTable;
+    f32 *sinTable;
+    f32 *overlapState;
+    f32 *postTableA;
+    f32 *postTableB;
+    f32 angle;
+    f32 cosValue;
+    f32 sinValue;
+    s16 index;
+    f32 postStep;
+    f32 angleBase;
+    f32 angleScale;
+    f32 angleStep;
 
-    step2 = *(f32 *)0x102860;
-    base = *(f32 *)0x102864;
-    scale = *(f32 *)0x102868;
-    i = 0;
-    p0 = gMdctCosTable;
-    p1 = gMdctSinTable;
-    p2 = gMdctOverlapState;
-    for (i = 0; i < 0x80; i++) {
-        t = (((f32)i * step2) + base) * scale;
-        p0[i] = math_cos(t);
-        p1[i] = math_sin(t);
-        p2[i] = 0;
+    angleStep = *(f32 *)0x102860;
+    angleBase = *(f32 *)0x102864;
+    angleScale = *(f32 *)0x102868;
+    index = 0;
+    cosTable = gMdctCosTable;
+    sinTable = gMdctSinTable;
+    overlapState = gMdctOverlapState;
+    for (index = 0; index < 0x80; index++) {
+        angle = (((f32)index * angleStep) + angleBase) * angleScale;
+        cosTable[index] = math_cos(angle);
+        sinTable[index] = math_sin(angle);
+        overlapState[index] = 0;
     }
-    i = 0;
-    step = *(f32 *)0x10286C;
-    p3 = gMdctPostTableA;
-    p4 = gMdctPostTableB;
-    for (i = 0; i < 0x80; i++) {
-        t = (f32)i * step;
-        a = math_cos(t);
-        b = math_sin(t);
-        p3[i] = a + b;
-        p4[i] = b - a;
+    index = 0;
+    postStep = *(f32 *)0x10286C;
+    postTableA = gMdctPostTableA;
+    postTableB = gMdctPostTableB;
+    for (index = 0; index < 0x80; index++) {
+        angle = (f32)index * postStep;
+        cosValue = math_cos(angle);
+        sinValue = math_sin(angle);
+        postTableA[index] = cosValue + sinValue;
+        postTableB[index] = sinValue - cosValue;
     }
 }
-

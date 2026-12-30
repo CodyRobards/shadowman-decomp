@@ -13,7 +13,7 @@ extern I_ADCB4 *gActor;
 extern P_ADCB4 *gRadialBurstOrigin;
 extern u32 gRadialBurstSpawnCount;
 
-void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
+void try_spawn_radial_effect_for_object(s32 arg0, A_ADCB4 *arg1) {
     V_ADCB4 vel;
     V_ADCB4 start;
     V_ADCB4 end;

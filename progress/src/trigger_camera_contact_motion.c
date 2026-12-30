@@ -7,9 +7,9 @@ extern char gContacts[];
 extern char gCameraMotion[];
 extern char gCamera[];
 s32 start_motion();
-s32 func_802C71E4();
+s32 update_camera_axis_speeds_from_input();
 s32 func_802C744C();
-void func_802C72FC(void) {
+void trigger_camera_contact_motion(void) {
     char *a;
     char *c;
     a = gCameraMotion;
@@ -35,5 +35,5 @@ void func_802C72FC(void) {
         else
             D_80030E48 = D_800458A8;
     }
-    func_802C71E4();
+    update_camera_axis_speeds_from_input();
 }

@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_8010836C();
+s32 start_sound_in_slot_and_find_next_free();
 extern char D_8004DB48[];
 
 s32 func_801084D0(s32 arg0, void *arg1, s32 arg2) {
@@ -34,7 +34,7 @@ s32 func_801084D0(s32 arg0, void *arg1, s32 arg2) {
     }
     if (*(s16 *)((char *)arg1 + 0xC) != -1) {
         *(s32 *)((char *)arg1 + 4) = 5;
-        return func_8010836C(arg0, arg1, arg2, 1);
+        return start_sound_in_slot_and_find_next_free(arg0, arg1, arg2, 1);
     }
     return arg2;
 }

@@ -1,9 +1,14 @@
-f32 func_8011BBC0(f32);
-f32 func_8011BCC0(f32);
+f32 expf(f32);
+f32 logf(f32);
 
+/**
+ * Float power x^y. Returns 1 for a zero exponent (nonzero base), 0 for a zero base or a negative base
+ * with a non-integer exponent; integer exponents are computed by repeated multiplication/division,
+ * other exponents via expf(y * logf(x)). Used for gamma LUT and camera-motion easing.
+ */
 f32 powf(f32 x, f32 y) {
-    s32 n = (s32)y;
-    f32 z;
+    s32 exponentInt = (s32)y;
+    f32 power;
 
     if (x != 0.0f && y == 0.0f) {
         return 1.0f;
@@ -11,23 +16,23 @@ f32 powf(f32 x, f32 y) {
     if (x == 0.0f) {
         return 0.0f;
     }
-    if (x < 0.0f && y != (f32)n) {
+    if (x < 0.0f && y != (f32)exponentInt) {
         return 0.0f;
     }
-    if ((f64)y != (f64)n) {
-        x = func_8011BBC0(y * func_8011BCC0(x));
+    if ((f64)y != (f64)exponentInt) {
+        x = expf(y * logf(x));
     } else if (y > 0.0f) {
-        z = x;
+        power = x;
         y--;
         while (y-- != 0.0f) {
-            x *= z;
+            x *= power;
         }
     } else {
-        z = 1.0f;
+        power = 1.0f;
         while (y++ != 0.0f) {
-            z /= x;
+            power /= x;
         }
-        x = z;
+        x = power;
     }
     return x;
 }

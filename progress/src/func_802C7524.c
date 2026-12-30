@@ -3,7 +3,7 @@ extern int gContacts;
 extern short D_80044EB0_16[];
 extern char gCameraMotion[], gCamera[];
 void start_motion(void *, void *, int, int, int, int);
-void func_802C71E4(void);
+void update_camera_axis_speeds_from_input(void);
 void update_camera_velocity_motion(void);
 void update_camera_underwater_motion(void);
 
@@ -18,7 +18,7 @@ void func_802C7524(void) {
             start_motion(gCamera, gCameraMotion, 0xBB, 10, 20, 2);
         }
     }
-    func_802C71E4();
+    update_camera_axis_speeds_from_input();
     update_camera_underwater_motion();
 }
 

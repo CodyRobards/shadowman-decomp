@@ -34,7 +34,7 @@ void func_801085C4(void *);
 void func_8010830C(void *);
 void func_80108568(void *, void *);
 s32 func_801084D0(void *, void *, s32);
-s32 func_8010836C(void *, void *, s32, s8);
+s32 start_sound_in_slot_and_find_next_free(void *, void *, s32, s8);
 
 /**
  * Advances all 16 sound slots through their state machine (set volume and play when ready, stop then
@@ -129,10 +129,10 @@ void update_sound_player(void) {
             freeSlot = func_801084D0(soundPlayer, message, freeSlot);
             break;
         case 2:
-            freeSlot = func_8010836C(soundPlayer, message, freeSlot, 1);
+            freeSlot = start_sound_in_slot_and_find_next_free(soundPlayer, message, freeSlot, 1);
             break;
         case 1:
-            freeSlot = func_8010836C(soundPlayer, message, freeSlot, 0);
+            freeSlot = start_sound_in_slot_and_find_next_free(soundPlayer, message, freeSlot, 0);
             break;
         }
     }

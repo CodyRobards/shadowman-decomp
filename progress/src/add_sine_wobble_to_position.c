@@ -3,7 +3,7 @@ extern f32 randomScaled(f32);
 extern s32 gOverlayEffectAngle;
 extern f32 gEffectState[];
 
-void func_80297748(f32 *arg0, f32 arg1)
+void add_sine_wobble_to_position(f32 *arg0, f32 arg1)
 {
     f32 t = (f32)gOverlayEffectAngle;
     f32 a = randomScaled(*(f32 *)0x215904);

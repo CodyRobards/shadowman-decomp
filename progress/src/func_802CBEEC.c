@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C71E4();                            /* extern */
+M2C_UNK update_camera_axis_speeds_from_input();                            /* extern */
 s32 update_ground_contact_motion();                                /* extern */
 M2C_UNK check_contact_vertices_for_camera_motion();                            /* extern */
 M2C_UNK update_camera_underwater_motion();                            /* extern */
@@ -27,7 +27,7 @@ void func_802CBEEC(void) {
         }
     } else {
 block_5:
-        func_802C71E4();
+        update_camera_axis_speeds_from_input();
         update_camera_underwater_motion();
     }
 }

@@ -32,6 +32,12 @@ inline static f32 *inline_fn23(Triple *arg0)
   return (f32 *) arg0;
 }
 
+/**
+ * Spawns a camera-aim effect for slot 0/1 (called by the tiny wrappers at 802666E4/80266700):
+ * transforms the slot's anchor point by camera-motion node 9 or 0xD, builds a velocity by rotating (0,
+ * ROM constant, 0) with the camera matrix, and spawns gCameraAimEffectDef there. If the spawn fails it
+ * plays sound 0x48 at the point, then starts the slot's effect channel with its flag cleared.
+ */
 void spawn_camera_motion_aim_effect(s32 arg0)
 {
   Triple t;
