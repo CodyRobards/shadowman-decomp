@@ -1,53 +1,58 @@
-void quaternion_shortest_arc_from_z(f32 *v, f32 *q) {
-    f32 x, xx, y, yy, z, zz, len2, s, t;
+/**
+ * Builds the shortest-arc quaternion (stored w,x,y,z) that rotates +Z onto
+ * the given direction vector. Along-axis directions are special-cased;
+ * the general case builds an unnormalised quaternion and scales it.
+ */
+void quaternion_shortest_arc_from_z(f32 *direction, f32 *quaternion) {
+    f32 x, xSq, y, ySq, z, zSq, lengthSq, wComponent, xComponent;
 
-    x = v[0];
-    xx = x * x;
-    y = v[1];
-    yy = y * y;
-    z = v[2];
-    zz = z * z;
-    len2 = xx + yy + zz;
+    x = direction[0];
+    xSq = x * x;
+    y = direction[1];
+    ySq = y * y;
+    z = direction[2];
+    zSq = z * z;
+    lengthSq = xSq + ySq + zSq;
 
-    if (zz == len2) {
+    if (zSq == lengthSq) {
         if (z < 0.0f) {
-            q[2] = *(f32 *)0x2026B8;
-            q[0] = 0.0f;
-            q[1] = 0.0f;
-            q[3] = 0.0f;
+            quaternion[2] = *(f32 *)0x2026B8;
+            quaternion[0] = 0.0f;
+            quaternion[1] = 0.0f;
+            quaternion[3] = 0.0f;
             return;
         }
-        q[1] = 0.0f;
-        q[0] = 1.0f;
-        q[2] = 0.0f;
-        q[3] = 0.0f;
+        quaternion[1] = 0.0f;
+        quaternion[0] = 1.0f;
+        quaternion[2] = 0.0f;
+        quaternion[3] = 0.0f;
         return;
-    } else if (yy == len2) {
-        s = *(f32 *)0x2026C0;
+    } else if (ySq == lengthSq) {
+        wComponent = *(f32 *)0x2026C0;
         if (y < 0.0f) {
-            t = s;
+            xComponent = wComponent;
         } else {
-            t = -s;
+            xComponent = -wComponent;
         }
-        q[0] = s;
-        q[1] = t;
-        q[2] = 0.0f;
-        q[3] = 0.0f;
+        quaternion[0] = wComponent;
+        quaternion[1] = xComponent;
+        quaternion[2] = 0.0f;
+        quaternion[3] = 0.0f;
     } else {
-        f32 len, a, xy, d, k, qz, qw, n;
-        len = sqrtf(len2);
-        a = len + z;
-        xy = x * y;
-        d = xx + zz;
-        k = sqrtf(d) * a + z * len + d;
-        s = a * k;
-        t = -y * k + xy * x;
-        qz = x * k + xy * y;
-        qw = xy * a;
-        n = *(f32 *)0x2026C4 / (f32)sqrt((f64)(s * s + t * t + qz * qz + qw * qw));
-        q[0] = s * n;
-        q[1] = t * n;
-        q[2] = qz * n;
-        q[3] = qw * n;
+        f32 length, lengthPlusZ, xyProduct, xzSq, scaleK, yComponent, zComponent, normalizeScale;
+        length = sqrtf(lengthSq);
+        lengthPlusZ = length + z;
+        xyProduct = x * y;
+        xzSq = xSq + zSq;
+        scaleK = sqrtf(xzSq) * lengthPlusZ + z * length + xzSq;
+        wComponent = lengthPlusZ * scaleK;
+        xComponent = -y * scaleK + xyProduct * x;
+        yComponent = x * scaleK + xyProduct * y;
+        zComponent = xyProduct * lengthPlusZ;
+        normalizeScale = *(f32 *)0x2026C4 / (f32)sqrt((f64)(wComponent * wComponent + xComponent * xComponent + yComponent * yComponent + zComponent * zComponent));
+        quaternion[0] = wComponent * normalizeScale;
+        quaternion[1] = xComponent * normalizeScale;
+        quaternion[2] = yComponent * normalizeScale;
+        quaternion[3] = zComponent * normalizeScale;
     }
 }

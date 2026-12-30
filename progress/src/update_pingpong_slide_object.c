@@ -1,5 +1,5 @@
 typedef struct { s32 w[3]; } Words3;
-void func_8025929C(void *arg0) {
+void update_pingpong_slide_object(void *arg0) {
     f32 temp_fs0;
     f32 temp_fv0;
     f32 temp_fv0_2;

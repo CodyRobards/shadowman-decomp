@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80264698(M2C_UNK);                     /* extern */
 
-void func_80264660(void) {
+void fire_effect_channel_0(void) {
     func_80264698(0);
 }
 

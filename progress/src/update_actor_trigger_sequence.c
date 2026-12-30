@@ -1,80 +1,100 @@
-extern s32 gFrameCounters[];
+extern s32 gFrameCounters[]; /* [1] is the per-frame tick delta subtracted from timers */
 extern void playSound(s32, void *, s32);
-typedef struct { s32 unk_00; s32 unk_04; } State;
-typedef struct { u8 pad_00[0x68]; s32 *unk_68; State *unk_6C; u8 pad_70[0xA]; s16 unk_7A; } Object;
-typedef struct { u8 pad_00[8]; Object *unk_08; } Arg;
+typedef struct { f32 x, y, z; } Vec3;
+/* Per-object sequence state pointed to by the actor at +0x6C: current stage
+ * and a countdown timer (set to 100 when a trigger advances the stage). */
+typedef struct { s32 stage; s32 timer; } SequenceState;
+/* Actor object: world position at +0x24 (used for sound distance), a pointer
+ * to a shared stage counter at +0x68, sequence state at +0x6C, and the
+ * trigger latch at +0x7A that other code sets to 1 to advance a stage. */
+typedef struct { u8 pad_00[0x24]; Vec3 position; u8 pad_30[0x38]; s32 *stageCounter; SequenceState *sequence; u8 pad_70[0xA]; s16 trigger; } ActorObj;
+typedef struct { u8 pad_00[8]; ActorObj *actor; } ActorEntry;
 
-void update_actor_trigger_sequence(Arg *arg0) {
+/**
+ * Steps one actor object's trigger/timer sequence through stages 0-5
+ * (stage 6 is done: the neighbouring update_linked_actor_sound waits for
+ * this object's state to reach 6). Stage 0 arms stage 1; each trigger
+ * (actor->trigger == 1) advances to the next stage and restarts a 100-tick
+ * timer. While the timer runs it counts down by the frame tick delta and
+ * calls playSound(-1, ...) when it expires; once expired, stages 2, 3 and 5
+ * increment the shared *stageCounter up to 2, 4 and 6 respectively, and
+ * stage 5 finishes by entering stage 6 and playing sound 0xE0 at the
+ * actor. Stage 4 only counts its timer down and then repeats its
+ * playSound(-1, ...) call. Dispatch goes through the ROM jump table
+ * jtbl_202E18, kept as found. (playSound(-1, ...) returns immediately in
+ * playSound, whose (u16)sound check rejects 0xFFFF.)
+ */
+void update_actor_trigger_sequence(ActorEntry *entry) {
     static void *cases[] = {
         &&case_0, &&case_1, &&case_2, &&case_3, &&case_4, &&case_5
     };
-    Object *obj = arg0->unk_08;
-    State *state = obj->unk_6C;
-    s32 *counter = obj->unk_68;
+    ActorObj *actor = entry->actor;
+    SequenceState *sequence = actor->sequence;
+    s32 *stageCounter = actor->stageCounter;
 
-    if ((u32)state->unk_00 >= 6) {
+    if ((u32)sequence->stage >= 6) {
         return;
     }
-    goto *(void *)jtbl_202E18[state->unk_00];
+    goto *(void *)jtbl_202E18[sequence->stage];
 
 case_0:
-    obj->unk_7A = 0;
-    state->unk_00 = 1;
+    actor->trigger = 0;
+    sequence->stage = 1;
     return;
 case_1:
-    if (obj->unk_7A == 1) {
-        state->unk_00 = 2;
-        obj->unk_7A = 0;
-        state->unk_04 = 100;
+    if (actor->trigger == 1) {
+        sequence->stage = 2;
+        actor->trigger = 0;
+        sequence->timer = 100;
     }
     return;
 case_2:
-    if (state->unk_04 > 0) {
-        state->unk_04 -= gFrameCounters[1];
-        if (state->unk_04 <= 0) {
-            playSound(-1, (u8 *)obj + 0x24, 0);
+    if (sequence->timer > 0) {
+        sequence->timer -= gFrameCounters[1];
+        if (sequence->timer <= 0) {
+            playSound(-1, &actor->position, 0);
         }
     } else {
-        if (*counter < 2) {
-            (*counter)++;
+        if (*stageCounter < 2) {
+            (*stageCounter)++;
         }
-        if (obj->unk_7A == 1) {
-            state->unk_00 = 3;
-            obj->unk_7A = 0;
-            state->unk_04 = 100;
+        if (actor->trigger == 1) {
+            sequence->stage = 3;
+            actor->trigger = 0;
+            sequence->timer = 100;
         }
     }
     return;
 case_3:
-    if (state->unk_04 > 0) {
-        state->unk_04 -= gFrameCounters[1];
-        if (state->unk_04 <= 0) {
-            playSound(-1, (u8 *)obj + 0x24, 0);
+    if (sequence->timer > 0) {
+        sequence->timer -= gFrameCounters[1];
+        if (sequence->timer <= 0) {
+            playSound(-1, &actor->position, 0);
         }
     } else {
-        if (*counter < 4) {
-            (*counter)++;
+        if (*stageCounter < 4) {
+            (*stageCounter)++;
         }
-        if (obj->unk_7A == 1) {
-            state->unk_00 = 5;
-            state->unk_04 = 100;
-            obj->unk_7A = 0;
+        if (actor->trigger == 1) {
+            sequence->stage = 5;
+            sequence->timer = 100;
+            actor->trigger = 0;
         }
     }
     return;
 case_4:
-    if (state->unk_04 > 0) {
-        state->unk_04 -= gFrameCounters[1];
+    if (sequence->timer > 0) {
+        sequence->timer -= gFrameCounters[1];
     } else {
-        state->unk_00 = 4;
-        playSound(-1, (u8 *)obj + 0x24, 0);
+        sequence->stage = 4;
+        playSound(-1, &actor->position, 0);
     }
     return;
 case_5:
-    if (*counter < 6) {
-        (*counter)++;
+    if (*stageCounter < 6) {
+        (*stageCounter)++;
     } else {
-        state->unk_00 = 6;
-        playSound(0xE0, (u8 *)obj + 0x24, 0);
+        sequence->stage = 6;
+        playSound(0xE0, &actor->position, 0);
     }
 }

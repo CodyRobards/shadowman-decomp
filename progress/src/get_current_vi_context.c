@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80027780;
 
-s32 func_80116190(void) {
+s32 get_current_vi_context(void) {
     return D_80027780;
 }
 

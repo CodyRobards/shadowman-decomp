@@ -1,5 +1,5 @@
 void setMem(void *, s32, s32);
-void func_80116410(void);
+void vi_swap_context(void);
 extern s32 D_80000300;
 typedef struct {
     s16 unk0;
@@ -41,6 +41,6 @@ void func_80115D60(void) {
     while (*(volatile u32 *)0xA4400010 > 10) {
     }
     *(volatile u32 *)0xA4400000 = 0;
-    func_80116410();
+    vi_swap_context();
 }
 

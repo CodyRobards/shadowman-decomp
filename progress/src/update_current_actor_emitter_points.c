@@ -9,7 +9,7 @@ typedef struct {
 typedef struct { f32 m[3][3]; u8 pad24[0x1C]; } Mtx7484;
 typedef struct { u8 pad00[0x40]; Mtx7484 *mtx; } Model7484;
 typedef struct { u8 pad00[0x10C]; Model7484 *model; } State7484;
-typedef struct { Vec7484 unk00; Vec7484 offset; s32 joint; } Data7484;
+typedef struct { Vec7484 pos; Vec7484 dir; s32 bone; } Data7484;
 void transform_motion_point(Model7484 *, s32, Data7484 *, Vec7484 *);
 extern Data7484 gWeaponEmitter;
 extern State7484 *gActor;
@@ -24,13 +24,22 @@ static __inline__ void rotate7484(Vec7484 *out, Vec7484 *v, Mtx7484 *mtx) {
     out->z = x * mtx->m[2][0] + y * mtx->m[2][1] + z * mtx->m[2][2];
 }
 
+/**
+ * Refreshes the current script actor's emitter point pair at +0x140.
+ * The previous pos/dir are saved first, then the weapon emitter's local
+ * pos is transformed into world space on the player model's bone
+ * (gWeaponEmitter.bone), and dir becomes pos plus the emitter dir
+ * rotated by that bone's matrix and scaled by the ROM constant at
+ * 0x214FF8. Called at the end of the scripted-actor update
+ * (func_802869E0).
+ */
 void update_current_actor_emitter_points(void) {
     f32 scale;
 
     gCurrentScriptActor->prevDir = gCurrentScriptActor->dir;
     gCurrentScriptActor->prevPos = gCurrentScriptActor->pos;
-    transform_motion_point(gActor->model, gWeaponEmitter.joint, &gWeaponEmitter, &gCurrentScriptActor->pos);
-    rotate7484(&gCurrentScriptActor->dir, &gWeaponEmitter.offset, &gActor->model->mtx[gWeaponEmitter.joint]);
+    transform_motion_point(gActor->model, gWeaponEmitter.bone, &gWeaponEmitter, &gCurrentScriptActor->pos);
+    rotate7484(&gCurrentScriptActor->dir, &gWeaponEmitter.dir, &gActor->model->mtx[gWeaponEmitter.bone]);
     scale = *(f32 *)0x214FF8;
     gCurrentScriptActor->dir.x *= scale;
     gCurrentScriptActor->dir.y *= scale;
@@ -39,4 +48,3 @@ void update_current_actor_emitter_points(void) {
     gCurrentScriptActor->dir.y += gCurrentScriptActor->pos.y;
     gCurrentScriptActor->dir.z += gCurrentScriptActor->pos.z;
 }
-

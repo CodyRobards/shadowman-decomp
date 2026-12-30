@@ -7,17 +7,22 @@ extern f32 gFrameDelta;
 extern s32 gTraceResult;
 extern u8 D_24F0E4[];
 
-void apply_gravity_to_falling_body(ObjF158 *obj) {
-    BodyF158 *body = obj->body;
+/**
+ * Applies gravity to a falling body: while it is moving down, reduces its vertical velocity by the
+ * frame delta, traces the fall against collision, stops or repositions it on a hit, and triggers the
+ * splash callback for fast-falling objects of type 0x17B.
+ */
+void apply_gravity_to_falling_body(ObjF158 *object) {
+    BodyF158 *body = object->body;
     u8 splash = 0;
-    VecF158 to;
-    VecF158 from;
+    VecF158 nextPos;
+    VecF158 traceOrigin;
     s32 oldFlags;
-    f32 height;
-    f32 hit;
+    f32 originYOffset;
+    f32 hitDistance;
 
     if (body->velY < 0.0f) {
-        if (obj->type == 0x17B) {
+        if (object->type == 0x17B) {
             if (*(f32 *)0x2030E8 <= body->velY) {
                 splash = 1;
             }
@@ -25,19 +30,19 @@ void apply_gravity_to_falling_body(ObjF158 *obj) {
         oldFlags = body->flags;
         body->flags &= ~1;
         {
-            f32 g = gFrameDelta;
-            body->velY = body->velY - g;
+            f32 frameDelta = gFrameDelta;
+            body->velY = body->velY - frameDelta;
         }
-        to = body->pos;
-        to.y += body->velY;
-        height = *(f32 *)0x2030EC;
-        from = body->pos;
-        from.y += height;
-        hit = trace_collision(&from, &to, 1.0f);
-        if (hit != 0.0f) {
+        nextPos = body->pos;
+        nextPos.y += body->velY;
+        originYOffset = *(f32 *)0x2030EC;
+        traceOrigin = body->pos;
+        traceOrigin.y += originYOffset;
+        hitDistance = trace_collision(&traceOrigin, &nextPos, 1.0f);
+        if (hitDistance != 0.0f) {
             if (gTraceResult != 0) {
-                if (height < hit) {
-                    body->pos.y -= hit - height;
+                if (originYOffset < hitDistance) {
+                    body->pos.y -= hitDistance - originYOffset;
                 }
                 body->velY = 0.0f;
             }

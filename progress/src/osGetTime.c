@@ -1,12 +1,12 @@
 s32 __osDisableInt(void); void __osRestoreInt(s32); u32 osGetCount(void);
-extern u32 D_80050430; extern u64 D_80050438;
+extern u32 gOsTimerLastCount; extern u64 gOsTimerBaseTime;
 u64 osGetTime(void) {
  s32 mask;
  u32 elapsed;
  u64 base;
  mask=__osDisableInt();
- elapsed=osGetCount()-D_80050430;
- base=D_80050438;
+ elapsed=osGetCount()-gOsTimerLastCount;
+ base=gOsTimerBaseTime;
  __osRestoreInt(mask);
  return base+elapsed;
 }

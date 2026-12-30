@@ -9,18 +9,18 @@ extern S80075518 gCameraMotion;
 extern char gCamera[];
 extern u8 D_8007DBC0;
 void start_motion();
-void func_80264660(void);
+void fire_effect_channel_0(void);
 s32 get_state_value(s32);
 void call_effect_channel_handler(s32, s32);
 void init_effect_channel(s32, s32);
 void update_effect_channel_charge(s32);
 
-void func_802CD8A8(void) {
+void update_fire_channel_from_input(void) {
     if (gPrevInputHeld & 0x100) {
         if (!(gInputHeld & 0x100)) {
             if ((s32)((*(f32 *)0x21880C - get_state_value(3) * *(f32 *)0x218808) + *(f32 *)0x218810) < gCameraMotion.unk2A) {
                 start_motion(gCamera, &gCameraMotion, 0xDA, 0xA, 0, 0);
-                func_80264660();
+                fire_effect_channel_0();
             } else {
                 call_effect_channel_handler(4, -0x2710);
             }

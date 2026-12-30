@@ -13,7 +13,7 @@ inline static s32 inline_fn(void *arg0)
   return *((s32 *) (((char *) arg0) + 0x14));
 }
 
-void func_80253984(void *arg0)
+void update_actor_lowering_sequence(void *arg0)
 {
   f32 temp_fv0;
   f32 temp_fv0_2;
