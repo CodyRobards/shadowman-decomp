@@ -18,7 +18,7 @@ typedef struct {
 
 extern u32 D_8001FE00;
 extern u32 D_8001FE08;
-extern AudDmaState D_8004E120;
+extern AudDmaState gAmDmaState;
 extern u8 D_8004E630[];
 void alUnlink(void *);
 void alLink(void *, void *);
@@ -34,18 +34,18 @@ void func_8010B354(void) {
     for (i = 0; i < D_8001FE08; i++) {
         receiveMessage(D_8004E630, &msg, 1);
     }
-    buf = D_8004E120.firstUsed;
+    buf = gAmDmaState.firstUsed;
     while (buf != NULL) {
         next = (AudDmaBuf *)buf->node.next;
         if (buf->lastFrame + 1 < D_8001FE00) {
-            if (D_8004E120.firstUsed == buf) {
-                D_8004E120.firstUsed = next;
+            if (gAmDmaState.firstUsed == buf) {
+                gAmDmaState.firstUsed = next;
             }
             alUnlink(buf);
-            if (D_8004E120.firstFree != NULL) {
-                alLink(buf, D_8004E120.firstFree);
+            if (gAmDmaState.firstFree != NULL) {
+                alLink(buf, gAmDmaState.firstFree);
             } else {
-                D_8004E120.firstFree = buf;
+                gAmDmaState.firstFree = buf;
                 buf->node.next = NULL;
                 buf->node.prev = NULL;
             }

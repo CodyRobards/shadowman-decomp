@@ -19,7 +19,7 @@ s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3f *);
 void set_flag(s32);
 void func_8026E82C(Vec3f *, s32);
-void func_8026E9C4(Obj *, s32);
+void set_object_spawn_arg(Obj *, s32);
 extern u32 D_8002D4B4;
 extern s32 D_8002DC40;
 extern AnimDef D_8002DDAC[];
@@ -122,7 +122,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         SOUND(ADEF->m1A);
                         door->open = 0;
                         door->state = 5;
-                        func_8026E9C4(obj, 0);
+                        set_object_spawn_arg(obj, 0);
                         break;
                     case 4:
                     case 8:
@@ -130,7 +130,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         SOUND(ADEF->m1A);
                         door->open = 0;
                         door->state = 7;
-                        func_8026E9C4(obj, 2);
+                        set_object_spawn_arg(obj, 2);
                         break;
                     }
                 } else {
@@ -141,13 +141,13 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         SOUND(ADEF->m1A);
                         door->open = 1;
                         door->state = 6;
-                        func_8026E9C4(obj, 1);
+                        set_object_spawn_arg(obj, 1);
                         break;
                     case 5:
                     case 8:
                         SOUND(arg0->id != 0x31 ? ADEF->m16 : ADEF->m1A);
                         door->state = 2;
-                        func_8026E9C4(obj, 2);
+                        set_object_spawn_arg(obj, 2);
                         break;
                     case 9:
                         if (gLevelId == 8 && gSoundGroupIndex == 0) {
@@ -168,7 +168,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             } else if ((near & 0xFF) && !(door->flags & 0x10)) {
                 SOUND(ADEF->m16);
                 door->state = 2;
-                func_8026E9C4(obj, 2);
+                set_object_spawn_arg(obj, 2);
             }
             break;
         case 13:
@@ -241,7 +241,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     case 1:
                         SOUND(ADEF->m1A);
                         door->open = 0;
-                        func_8026E9C4(obj, 2);
+                        set_object_spawn_arg(obj, 2);
                         break;
                     }
                 } else {
@@ -250,18 +250,18 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     case 7:
                         SOUND(ADEF->m1A);
                         door->open = 1;
-                        func_8026E9C4(obj, 3);
+                        set_object_spawn_arg(obj, 3);
                         break;
                     case 6:
                         door->state = 4;
-                        func_8026E9C4(obj, 0);
+                        set_object_spawn_arg(obj, 0);
                         break;
                     case 3:
                     case 8:
                         SOUND(ADEF->m1A);
                         door->state = 8;
                         door->open = 1;
-                        func_8026E9C4(obj, 1);
+                        set_object_spawn_arg(obj, 1);
                         break;
                     case 4:
                     case 5:
@@ -277,7 +277,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     if (D_8002D4B4 == 1 || D_8002D4B4 == 7 || D_8002D4B4 == 4) {
                         SOUND(ADEF->m1A);
                         door->open = 0;
-                        func_8026E9C4(obj, 2);
+                        set_object_spawn_arg(obj, 2);
                     }
                 } else {
                     switch (D_8002D4B4) {
@@ -285,17 +285,17 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     case 7:
                         SOUND(ADEF->m1A);
                         door->open = 1;
-                        func_8026E9C4(obj, 3);
+                        set_object_spawn_arg(obj, 3);
                         break;
                     case 3:
                     case 8:
                         door->open = 1;
                         door->state = 8;
-                        func_8026E9C4(obj, 1);
+                        set_object_spawn_arg(obj, 1);
                         break;
                     case 6:
                         door->state = 4;
-                        func_8026E9C4(obj, 0);
+                        set_object_spawn_arg(obj, 0);
                         break;
                     }
                 }
@@ -304,7 +304,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
                 distance_between_points(&gCameraPos, obj) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
-                func_8026E9C4(obj, 0);
+                set_object_spawn_arg(obj, 0);
             }
             break;
         case 8:
@@ -326,13 +326,13 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         case 7:
                             SOUND(ADEF->m1A);
                             door->open = 0;
-                            func_8026E9C4(obj, 0);
+                            set_object_spawn_arg(obj, 0);
                             break;
                         case 4:
                             SOUND(ADEF->m16);
                             door->open = 0;
                             door->state = 2;
-                            func_8026E9C4(obj, 2);
+                            set_object_spawn_arg(obj, 2);
                             break;
                         }
                     } else {
@@ -343,7 +343,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                             SOUND(ADEF->m1A);
                             door->open = 1;
                             door->state = 8;
-                            func_8026E9C4(obj, 1);
+                            set_object_spawn_arg(obj, 1);
                             break;
                         case 1:
                         case 4:
@@ -351,7 +351,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                             SOUND(ADEF->m16);
                             door->open = 0;
                             door->state = 2;
-                            func_8026E9C4(obj, 2);
+                            set_object_spawn_arg(obj, 2);
                             break;
                         }
                     }
@@ -360,7 +360,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     SOUND(ADEF->m16);
                     door->open = 0;
                     door->state = 2;
-                    func_8026E9C4(obj, 2);
+                    set_object_spawn_arg(obj, 2);
                 }
             } else {
                 door->state = 1;

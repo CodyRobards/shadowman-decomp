@@ -9,8 +9,8 @@ void update_input_state(void);
 void func_80246D38(void);
 extern s32 gInputPressed;
 extern s32 gMenuState;
-extern List80246C08 *D_80072BB0;
-extern Menu80246C08 *D_80072BB4;
+extern List80246C08 *gLoadedMenuObject;
+extern Menu80246C08 *gCurrentMenuEntry;
 
 void func_80246C08(void) {
     s32 mask;
@@ -18,18 +18,18 @@ void func_80246C08(void) {
     update_frame_timing();
     update_input_state();
     if (gInputPressed & 4) {
-        if (--D_80072BB4->cur < 0) {
-            D_80072BB4->cur = D_80072BB0->count - 1;
+        if (--gCurrentMenuEntry->cur < 0) {
+            gCurrentMenuEntry->cur = gLoadedMenuObject->count - 1;
         }
-        func_802295D4(&gMenuState, &D_80072BB0->entries[D_80072BB4->cur]);
+        func_802295D4(&gMenuState, &gLoadedMenuObject->entries[gCurrentMenuEntry->cur]);
     } else if (gInputPressed & 8) {
-        if (++D_80072BB4->cur >= D_80072BB0->count) {
-            D_80072BB4->cur = 0;
+        if (++gCurrentMenuEntry->cur >= gLoadedMenuObject->count) {
+            gCurrentMenuEntry->cur = 0;
         }
-        func_802295D4(&gMenuState, &D_80072BB0->entries[D_80072BB4->cur]);
+        func_802295D4(&gMenuState, &gLoadedMenuObject->entries[gCurrentMenuEntry->cur]);
     }
     mask = 0x2700;
-    if (D_80072BB4->flags & 1) {
+    if (gCurrentMenuEntry->flags & 1) {
         mask = 0x2000;
     }
     if ((mask & gInputPressed) || update_and_draw_menu() == 0) {

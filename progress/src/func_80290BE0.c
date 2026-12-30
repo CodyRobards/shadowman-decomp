@@ -74,7 +74,7 @@ s32 func_80275C80(s32);
 void update_weapon_model_blink(s32, s32);
 void func_80276050(void);
 void func_802D2180(void *);
-void func_802D2B40(s32);
+void start_level_entry(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
 void func_802916D8(void);
 void func_802917BC(void);
@@ -120,7 +120,7 @@ void func_80290BE0(void) {
     }
     if (!(gActor->f44 & 0x10000000) && flag_is_set(0x8B) == 0) {
         Obj *p8007AFF8_a1;
-        func_802D2B40(9);
+        start_level_entry(9);
         do {
             p8007AFF8_a1 = gActor;
             p8007AFF8_a1->f44 &= ~0x10;

@@ -52,7 +52,7 @@ void run_actor_move_command(void);
 void func_80274A90(s32, void *, s32);
 void play_actor_anim(s32, s32);
 u8 set_state_if_anim_done(u8);
-void func_802D2B40(s32);
+void start_level_entry(s32);
 extern KindInfo gWeaponInfo[];
 extern s32 D_800458F0;
 extern s32 gFrameTicks;
@@ -73,7 +73,7 @@ extern u8 D_8003632C[];
  * rebuilds the body matrix, then dispatches on the actor state:
  * 1 and 14 go to state 2 (14 also clears flag 0x2000), 2 runs the
  * animation handler, 12 plays an animation from a table, and 0 plays
- * animation 0 and, when it finishes, calls func_802D2B40(15). Finally it
+ * animation 0 and, when it finishes, calls start_level_entry(15). Finally it
  * saves the body yaw, turns the body to targetYaw + 180 wrapped into
  * 0..360 degrees, and rebuilds the body matrix again.
  */
@@ -132,7 +132,7 @@ void update_actor_state(void) {
     case 0:
         play_actor_anim(0, 100);
         if (set_state_if_anim_done(gActor->state) == 1) {
-            func_802D2B40(15);
+            start_level_entry(15);
         }
         break;
     case 14:

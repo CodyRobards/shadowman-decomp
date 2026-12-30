@@ -30,7 +30,7 @@ typedef struct
   u8 pad[0x10];
 } Frame8029B570;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Frame8029B570 *);
-s32 func_80296698(s32);
+s32 get_particle_frame_count(s32);
 Frame8029B570 *acquireObject(s32);
 void sweep_effect_particle(void *, f32);
 extern Frame8029B570 *gLoadedObject;
@@ -59,7 +59,7 @@ void func_8029B570(Obj8029B570 *arg0)
   {
     (void)&frame;
     frame = arg0->unk58;
-    if (!isBefore(frame, func_80296698(arg0->unk6C)))
+    if (!isBefore(frame, get_particle_frame_count(arg0->unk6C)))
     {
       arg0->unk54 = 0.0f;
       return;

@@ -12,7 +12,7 @@ extern u8 D_8002DB90[];
 extern u8 D_8002DBA0[];
 extern u8 D_8002DBB0[];
 extern s8 menuActorEntry[];
-void func_80246DA8(void *);
+void open_menu_entry_screen(void *);
 void clear_menu_equip_slot(s32);
 void activate_selected_menu_entry(s32 arg0)
 {
@@ -25,10 +25,10 @@ void activate_selected_menu_entry(s32 arg0)
     {
       switch (r->unk0)
       {
-        case 0: func_80246DA8(D_8002DB80); return;
-        case 22: func_80246DA8(D_8002DB90); return;
-        case 24: func_80246DA8(D_8002DBA0); return;
-        case 4: func_80246DA8(D_8002DBB0); return;
+        case 0: open_menu_entry_screen(D_8002DB80); return;
+        case 22: open_menu_entry_screen(D_8002DB90); return;
+        case 24: open_menu_entry_screen(D_8002DBA0); return;
+        case 4: open_menu_entry_screen(D_8002DBB0); return;
         case 5: case 16: case 17: case 28: return;
         case 29:
           D_80074C44 = D_0025FB78;

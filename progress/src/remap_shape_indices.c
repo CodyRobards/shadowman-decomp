@@ -5,99 +5,107 @@ typedef struct
 {
   s32 w[2];
 } __repair_words2;
-void remap_shape_indices(void *arg0, void *arg1)
+/**
+ * Merges an index-source object's tables into a shape (a load_shape result)
+ * when the source has a nonzero index count (+4): copies the source's
+ * 6-byte-entry table (+0x14) into the shape (+0x18), permutes the shape's
+ * 8-byte table (+0x28) in place using the source index table (+0x10) via a
+ * saved copy, and rewrites each id in the shape's 6-byte-stride id-pairs
+ * (+0x20) to its index in the source table (the count itself if absent).
+ * Then frees the saved copy and both source tables, clears the source
+ * count/table, transfers the copied table to the source (+0x14), and marks
+ * the shape (s16 at +0x3C) = 11. Called by apply_weapon_model/spawn_actor.
+ */
+void remap_shape_indices(void *indexSource, void *shape)
 {
-  s32 var_a0;
-  s32 var_a1;
-  s32 var_a1_2;
-  s32 var_v1;
+  s32 byteOffset;
+  s32 entryIndex;
+  s32 pairIndex;
+  s32 foundIndex;
   
-  u16 *temp_v0;
-  u16 *new_table;
-  char *var_a0_2;
-  char *var_a0_3;
-  char *var_t0;
-  char *var_t1;
-  u16 temp_a2;
-  u16 temp_a2_2;
-  if ((*((u16 *) (((s8 *) arg0) + 4))) != 0)
+  u16 *savedTable;
+  u16 *adoptedTable;
+  char *searchCursor;
+  char *searchCursor2;
+  char *pairCursor;
+  char *pairSecondCursor;
+  u16 indexCount;
+  u16 indexCount2;
+  if ((*((u16 *) (((s8 *) indexSource) + 4))) != 0)
   {
-    memcpy(*((u16 **) (((s8 *) arg1) + 0x18)), *((u16 **) (((s8 *) arg0) + 0x14)), (*((u16 *) (((s8 *) arg1) + 0x32))) * 6);
-    temp_v0 = allocZeroedBlock((*((u16 *) (((s8 *) arg1) + 0x32))) * 8, 2, 0);
-    memcpy(temp_v0, *((u16 **) (((s8 *) arg1) + 0x28)), (*((u16 *) (((s8 *) arg1) + 0x32))) * 8);
-    var_a1 = 0;
-    if ((*((u16 *) (((s8 *) arg1) + 0x32))) != 0)
+    memcpy(*((u16 **) (((s8 *) shape) + 0x18)), *((u16 **) (((s8 *) indexSource) + 0x14)), (*((u16 *) (((s8 *) shape) + 0x32))) * 6);
+    savedTable = allocZeroedBlock((*((u16 *) (((s8 *) shape) + 0x32))) * 8, 2, 0);
+    memcpy(savedTable, *((u16 **) (((s8 *) shape) + 0x28)), (*((u16 *) (((s8 *) shape) + 0x32))) * 8);
+    entryIndex = 0;
+    if ((*((u16 *) (((s8 *) shape) + 0x32))) != 0)
     {
-      var_a0 = 0 * 8;
+      byteOffset = 0 * 8;
       do
       {
-        ((__repair_words2 *) (*((u16 **) (((s8 *) arg1) + 0x28))))[var_a1] = *((__repair_words2 *) (((s8 *) ((void *) ((((*(u16 **) (((s8 *) arg0) + 0x10))[var_a1]) * 8) + ((s32) temp_v0)))) + 0x0));
-        var_a1 += 1;
-        var_a0 = var_a1 * 8;
+        ((__repair_words2 *) (*((u16 **) (((s8 *) shape) + 0x28))))[entryIndex] = *((__repair_words2 *) (((s8 *) ((void *) ((((*(u16 **) (((s8 *) indexSource) + 0x10))[entryIndex]) * 8) + ((s32) savedTable)))) + 0x0));
+        entryIndex += 1;
+        byteOffset = entryIndex * 8;
       }
-      while (var_a1 < ((s32) (*((u16 *) (((s8 *) arg1) + 0x32)))));
+      while (entryIndex < ((s32) (*((u16 *) (((s8 *) shape) + 0x32)))));
     }
-    var_t0 = *((u16 **) (((s8 *) arg1) + 0x20));
-    var_a1_2 = 0;
-    if ((*((u16 *) (((s8 *) arg1) + 0x36))) != 0)
+    pairCursor = *((u16 **) (((s8 *) shape) + 0x20));
+    pairIndex = 0;
+    if ((*((u16 *) (((s8 *) shape) + 0x36))) != 0)
     {
-      var_t1 = (void *) (4 + ((s32) var_t0));
+      pairSecondCursor = (void *) (4 + ((s32) pairCursor));
       do
       {
-        var_v1 = 0;
-        temp_a2 = *((u16 *) (((s8 *) arg0) + 4));
-        if (temp_a2 != 0)
+        foundIndex = 0;
+        indexCount = *((u16 *) (((s8 *) indexSource) + 4));
+        if (indexCount != 0)
         {
-          u16 needle = *((u16 *) var_t0);
-          var_a0_2 = *((u16 **) (((s8 *) arg0) + 0x10));
+          u16 soughtId = *((u16 *) pairCursor);
+          searchCursor = *((u16 **) (((s8 *) indexSource) + 0x10));
           loop_8:
-          if ((*((u16 *) var_a0_2)) != needle)
+          if ((*((u16 *) searchCursor)) != soughtId)
           {
-            var_v1 += 1;
-            var_a0_2 += 2;
-            if (var_v1 < ((s32) temp_a2))
+            foundIndex += 1;
+            searchCursor += 2;
+            if (foundIndex < ((s32) indexCount))
             {
               goto loop_8;
             }
           }
 
         }
-        *((u16 *) var_t0) = (u16) var_v1;
-        var_v1 = 0;
-        temp_a2_2 = *((u16 *) (((s8 *) arg0) + 4));
-        if (temp_a2_2 != 0)
+        *((u16 *) pairCursor) = (u16) foundIndex;
+        foundIndex = 0;
+        indexCount2 = *((u16 *) (((s8 *) indexSource) + 4));
+        if (indexCount2 != 0)
         {
-          u16 needle = *((u16 *) var_t1);
-          var_a0_3 = *((u16 **) (((s8 *) arg0) + 0x10));
+          u16 soughtId = *((u16 *) pairSecondCursor);
+          searchCursor2 = *((u16 **) (((s8 *) indexSource) + 0x10));
           loop_12:
-          if ((*((u16 *) var_a0_3)) != needle)
+          if ((*((u16 *) searchCursor2)) != soughtId)
           {
-            var_v1 += 1;
-            var_a0_3 += 2;
-            if (var_v1 < ((s32) temp_a2_2))
+            foundIndex += 1;
+            searchCursor2 += 2;
+            if (foundIndex < ((s32) indexCount2))
             {
               goto loop_12;
             }
           }
 
         }
-        var_a1_2 += 1;
-        *((u16 *) var_t1) = (u16) var_v1;
-        var_t1 += 6;
-        var_t0 += 6;
+        pairIndex += 1;
+        *((u16 *) pairSecondCursor) = (u16) foundIndex;
+        pairSecondCursor += 6;
+        pairCursor += 6;
       }
-      while (var_a1_2 < ((s32) (*((u16 *) (((s8 *) arg1) + 0x36)))));
+      while (pairIndex < ((s32) (*((u16 *) (((s8 *) shape) + 0x36)))));
     }
-    memBlockFree(temp_v0, var_a1_2);
-    memBlockFree(*((u16 **) (((s8 *) arg0) + 0x14)));
-    memBlockFree(*((u16 **) (((s8 *) arg0) + 0x10)));
-    new_table = *((u16 **) (((s8 *) arg1) + 0x18));
-    *((u16 **) (((s8 *) arg0) + 0x10)) = NULL;
-    *((u16 *) (((s8 *) arg0) + 4)) = 0U;
-    *((u16 **) (((s8 *) arg0) + 0x14)) = new_table;
-    *((s16 *) (((s8 *) arg1) + 0x3C)) = 0xB;
+    memBlockFree(savedTable, pairIndex);
+    memBlockFree(*((u16 **) (((s8 *) indexSource) + 0x14)));
+    memBlockFree(*((u16 **) (((s8 *) indexSource) + 0x10)));
+    adoptedTable = *((u16 **) (((s8 *) shape) + 0x18));
+    *((u16 **) (((s8 *) indexSource) + 0x10)) = NULL;
+    *((u16 *) (((s8 *) indexSource) + 4)) = 0U;
+    *((u16 **) (((s8 *) indexSource) + 0x14)) = adoptedTable;
+    *((s16 *) (((s8 *) shape) + 0x3C)) = 0xB;
   }
 }
-
-
-

@@ -10,7 +10,7 @@ typedef struct {
     u8 pad_124[8];
     s32 unk12C;
 } Obj6B30;
-u64 func_801168A0(void);
+u64 osGetTime(void);
 u64 __udivdi3_dummy(void);
 void func_80106A90(void);
 void resume_thread(Obj6B30 *);
@@ -21,7 +21,7 @@ extern u32 D_8001E464;
 void handle_unexpected_exception(Obj6B30 *arg0) {
     u32 now;
 
-    now = func_801168A0() * 64 / 3000;
+    now = osGetTime() * 64 / 3000;
     if (now - D_8001E464 > 3000000) {
         D_8001E460 = 0;
     } else {
@@ -33,7 +33,7 @@ void handle_unexpected_exception(Obj6B30 *arg0) {
         arg0->unk12C = 0;
         arg0->unk12 = 2;
         arg0->unk38 = D_8001E460;
-        D_8001E464 = func_801168A0() * 64 / 3000;
+        D_8001E464 = osGetTime() * 64 / 3000;
         resume_thread(arg0);
     } else {
         func_80106A90();

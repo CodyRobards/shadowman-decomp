@@ -4,7 +4,7 @@ typedef struct
   u8 status;
   u8 errno;
 } CS;
-extern u8 D_8004EDEC;
+extern u8 gControllerCount;
 extern u8 gPifReadBuffer[];
 s32 func_802DDA6C(s32);
 void func_802DDB08();
@@ -37,7 +37,7 @@ s32 func_802DD8F0(s32 queue, u8 *pattern)
     ret = __osSiRawStartDma(0, pif);
     receiveMessage(queue, &dummy, 1);
     func_802DDB08(&bitpattern, data);
-    for (channel = 0; channel < D_8004EDEC; channel++)
+    for (channel = 0; channel < gControllerCount; channel++)
     {
       if (!(data[channel].status & 4))
       {
@@ -46,14 +46,14 @@ s32 func_802DD8F0(s32 queue, u8 *pattern)
       }
     }
 
-    if (inline_fn(channel, D_8004EDEC))
+    if (inline_fn(channel, gControllerCount))
     {
       continue;
     }
     crap = 0;
   }
   while (crap > 0);
-  for (channel = 0; channel < D_8004EDEC; channel++)
+  for (channel = 0; channel < gControllerCount; channel++)
   {
     if ((data[channel].errno == 0) && (data[channel].status & 1))
     {

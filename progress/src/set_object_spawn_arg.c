@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8026E82C(s32);                         /* extern */
 
-void func_8026E9C4(s32 arg0) {
+void set_object_spawn_arg(s32 arg0) {
     func_8026E82C(arg0 + 0x24);
 }
 

@@ -67,7 +67,7 @@ s32 flag_is_set(s32);
 s32 find_level_spawn_arg(void *);
 void func_8026E82C(void *, s32);
 void reload_current_scene(void);
-void func_802D2B40(s32);
+void start_level_entry(s32);
 
 #define ACTOR_POS(actor) ((u8 *)(actor) + 0x24)
 
@@ -229,7 +229,7 @@ modeOne:
 
         case 3:
             startTrack48D18(state, player, trigger, D_8003001C, object);
-            func_802D2B40(5);
+            start_level_entry(5);
             position_3 = ACTOR_POS(actor);
             D_8002DC50 = trigger;
             playSound(0x162, (s32)position_3, 0);
@@ -241,7 +241,7 @@ modeOne:
 
         case 4:
             startTrack48D18(state, player, 0, D_80030030, object);
-            func_802D2B40(6);
+            start_level_entry(6);
             __repair_phase_position = ACTOR_POS(actor);
             D_8002DC50 = trigger; 
             playSound(0x162, (s32)__repair_phase_position, 0);

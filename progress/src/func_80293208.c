@@ -54,7 +54,7 @@ s32 anglesToMatrix();
 s32 transform_vec_by_matrix();
 s32 transform_motion_point();
 s32 get_state_value();
-s32 func_80293068();
+s32 evaluate_bspline_curve();
 void *acquireObject();
 extern void *gLoadedObject;
 extern s32 gObjectListHeads;
@@ -372,7 +372,7 @@ void func_80293208(void *arg0) {
                 }
                 temp_fs0_2 = 64.0f;
                 ((Rec660 *)temp_s1)->a = (((Rec660 *)temp_s1)->a - ((Rec660 *)temp_s1)->d) & 0x3F;
-                func_80293068(pts, 8, &D_8007B388, 4, (Vec93208 *)&D_8007B3C0, 0xC);
+                evaluate_bspline_curve(pts, 8, &D_8007B388, 4, (Vec93208 *)&D_8007B3C0, 0xC);
                 var_s4_3 = 0;
                 var_s2 = (Vec93208 *)D_8007B3CC;
                     do {

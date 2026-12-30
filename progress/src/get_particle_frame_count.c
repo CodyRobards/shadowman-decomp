@@ -3,7 +3,7 @@ s32 func_80230834(s32, void *);
 s32 func_802967CC(s32, void *);
 inline static char *inline_fn(char *arg0, int arg1) { return arg0 + arg1; }
 inline static s32 *inline_fn2(char *arg0) { return (s32 *) arg0; }
-s32 func_80296698(s32 arg0) {
+s32 get_particle_frame_count(s32 arg0) {
   char *base;
   u8 *p;
   s32 *q;

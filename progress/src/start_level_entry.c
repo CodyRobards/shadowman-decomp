@@ -1,5 +1,5 @@
 s32 func_8022F130();
-s32 func_8023040C();
+s32 sweep_texture_slots();
 s32 func_80263C5C();
 s32 init_camera_for_new_scene();
 s32 func_802D1F64();
@@ -12,19 +12,19 @@ extern s32 D_8007C2F8;
 extern void *D_8007C324;
 extern s8 D_8007C328;
 extern u16 gAssetId;
-extern s32 D_8007C33C;
+extern s32 gLevelEntryPending;
 extern s32 gScriptActorEntries;
 extern s32 D_8007DA70[];
 
-void func_802D2B40(s32 arg0) {
+void start_level_entry(s32 arg0) {
     s32 *e;
     s32 (*cb)(void *);
     s32 i;
     s32 base;
 
     func_8022F130();
-    func_8023040C(0);
-    D_8007C33C = 1;
+    sweep_texture_slots(0);
+    gLevelEntryPending = 1;
     D_8007C328 = 0;
     if (arg0 >= 0) {
         D_8007C2F8 = 1;
@@ -47,7 +47,7 @@ void func_802D2B40(s32 arg0) {
                     }
                     gCurrentActorIndex = arg0;
                     init_camera_for_new_scene();
-                    D_8007C33C = 0;
+                    gLevelEntryPending = 0;
                 }
                 func_802D6260();
             }

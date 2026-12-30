@@ -19,7 +19,7 @@ extern s32 D_80027710;
 extern M2C_UNK D_8004F080;
 extern M2C_UNK D_8004F088;
 
-void func_80115710(void) {
+void init_si_queue(void) {
     D_80027710 = 1;
     osCreateMesgQueue(&D_8004F088, &D_8004F080, 1);
     sendMessage(&D_8004F088, 0, 0);

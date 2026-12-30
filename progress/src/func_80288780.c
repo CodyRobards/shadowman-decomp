@@ -81,7 +81,7 @@ void play_actor_state_animation(s32, s32, s32, s32);
 void func_802747B0(void *, s32);
 void func_80274A90(s32, void *, s32);
 s32 func_80274BA4(s32, void *, s32);
-void func_80274D6C(s32, f32);
+void charge_or_commit_actor_attack(s32, f32);
 void try_record_aim_or_commit_attack(s32, f32);
 s32 func_80275244(ActorState *);
 void func_80275274(s32, s32, s32);
@@ -157,7 +157,7 @@ Lcase2:
         play_actor_anim(0x10, 0x4B);
         set_actor_state(4);
     }
-    func_80274D6C(0x12, speed);
+    charge_or_commit_actor_attack(0x12, speed);
     goto Ldone;
 Lcase3:
     func_80275274(0xF, 0x4B, 2);
@@ -252,7 +252,7 @@ Lcase11:
     goto Ldone;
 Lcase12:
     if (gActor->unk3C == 3) {
-        func_80274D6C(4, speed);
+        charge_or_commit_actor_attack(4, speed);
         set_actor_state(4);
     } else {
         set_actor_state(2);

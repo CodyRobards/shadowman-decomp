@@ -16,8 +16,8 @@ typedef struct {
 } OSContStatus;
 
 extern u8 gPifReadBuffer[];
-extern u8 D_8004EDEC[];
-#define D_8004EDEC (D_8004EDEC[0])
+extern u8 gControllerCount[];
+#define gControllerCount (gControllerCount[0])
 
 void func_802DDB08(u8 *pattern, OSContStatus *data)
 {
@@ -28,7 +28,7 @@ void func_802DDB08(u8 *pattern, OSContStatus *data)
 
     ptr = gPifReadBuffer;
 
-    for (i = 0; i < D_8004EDEC; i++, ptr += sizeof(requestformat), data++) {
+    for (i = 0; i < gControllerCount; i++, ptr += sizeof(requestformat), data++) {
         requestformat = *((__OSContRequesFormat *)ptr);
         data->errno = ((requestformat.rxsize & 0xC0) >> 4);
 

@@ -3,7 +3,7 @@ typedef struct
   u8 pad[0x60];
   s32 unk60;
 } Obj;
-s32 func_802DCA1C(Obj *, u8, u16 *, s32);
+s32 __osPfsICsum(Obj *, u8, u16 *, s32);
 struct __rows_table_2
 {
   struct 
@@ -48,7 +48,7 @@ s32 pfs_free_inode_chain(Obj *obj, u16 *table_in, u8 index, u16 *arg3, u8 arg4, 
     ((struct __rows_table_2 *) table_in)->e[index].m0 = 3;
   }
   flag = arg4;
-  r = func_802DCA1C(obj, index, arg3, flag);
+  r = __osPfsICsum(obj, index, arg3, flag);
   if (r != 0)
   {
     return r;
@@ -62,7 +62,7 @@ s32 pfs_free_inode_chain(Obj *obj, u16 *table_in, u8 index, u16 *arg3, u8 arg4, 
         i = id;
         id = ((struct __rows_table_2 *) table_in)->e[(u8) i].m0;
         ((struct __rows_table_2 *) table_in)->e[(u8) i].m0 = 3;
-        r = func_802DCA1C(obj, (u8) i, arg3, flag);
+        r = __osPfsICsum(obj, (u8) i, arg3, flag);
         if (r != 0)
         {
           return r;

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80114380(M2C_UNK);                     /* extern */
+M2C_UNK build_pif_status_request(M2C_UNK);                     /* extern */
 M2C_UNK init_si_queue_and_wait();                            /* extern */
 M2C_UNK releasePadReadLock();                            /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK receiveMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern M2C_UNK D_8004EDF0;
+extern M2C_UNK gPifRam;
 extern u8 gPifCommandType;
 
 s32 start_controller_status_dma(s32 arg0) {
@@ -27,11 +27,11 @@ s32 start_controller_status_dma(s32 arg0) {
     init_si_queue_and_wait();
     __base_D_8004EE30 = &gPifCommandType;
     if ((*__base_D_8004EE30) != 0) {
-        func_80114380(0);
-        __osSiRawStartDma(1, &D_8004EDF0);
+        build_pif_status_request(0);
+        __osSiRawStartDma(1, &gPifRam);
         receiveMessage(arg0, 0, 1);
     }
-    arg0 = __osSiRawStartDma(0, &D_8004EDF0);
+    arg0 = __osSiRawStartDma(0, &gPifRam);
     (*__base_D_8004EE30) = 0;
     releasePadReadLock();
     return arg0;

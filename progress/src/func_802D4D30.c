@@ -5,7 +5,7 @@ typedef struct { u8 pad[8]; C *c; } D;
 extern struct { u8 pad[0x20]; s32 x; } *gObjectListHeads;
 extern D *func_80239730(s32, s32, s32);
 extern void set_flag(s32);
-extern void func_8026E9C4(C *, s32);
+extern void set_object_spawn_arg(C *, s32);
 
 void *func_802D4D30(A *arg0) {
     D *d;
@@ -19,7 +19,7 @@ void *func_802D4D30(A *arg0) {
             p = c->p;
             p->f = 1;
             p->t = 6;
-            func_8026E9C4(c, 1);
+            set_object_spawn_arg(c, 1);
         }
     }
     return &arg0->c;

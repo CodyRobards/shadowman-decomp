@@ -68,7 +68,7 @@ void func_80274A90(s32, void *, s32);
 void func_80276050(void);
 void func_80287484(void);
 void func_802D2180(Obj *);
-void func_802D2B40(s32);
+void start_level_entry(s32);
 
 extern Row209890 gLevels[];
 extern u8 D_80034754[], D_800347C0[], D_80034858[], D_800349C4[], D_80034A14[], D_80034B38[], D_80034B4C[];
@@ -193,7 +193,7 @@ void func_802869E0(void)
             break;
         case 2:
             func_802737DC();
-            func_802D2B40(0xE);
+            start_level_entry(0xE);
             return;
         }
         /* fall through */

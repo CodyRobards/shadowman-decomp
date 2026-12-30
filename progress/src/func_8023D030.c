@@ -81,7 +81,7 @@ void func_8023E928(Quat *, f32 *);
 void func_8023EE74(Quat *, f32 *);
 void rotation_matrix_to_quaternion(f32 *, Quat *);
 void quat_slerp(Quat *, Quat *, Quat *, f32);
-void func_8023F678(Quat *, Quat *, f32);
+void quat_slerp_from_identity(Quat *, Quat *, f32);
 extern ChannelOrder D_2025F0;
 extern u8 D_8002D444[];
 extern s32 D_8006A504;
@@ -472,7 +472,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
     fr = &arg5->frames[range->first];
     for (i = 0; i < count; i++) {
         f = fr->time * 1.52587890625e-05f;
-        func_8023F678(&quat, &qa, f);
+        quat_slerp_from_identity(&quat, &qa, f);
         func_8023EE74(&qa, mtx2);
         multiply_3x4_matrices(arg4, mtx2, fr->m);
         fr++;

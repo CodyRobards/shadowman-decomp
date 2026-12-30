@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 reportResult();
 
-void func_802294D4(void *arg0) {
+void rotate_menu_pending_result(void *arg0) {
     s32 var_a1;
     u16 temp_v1;
 

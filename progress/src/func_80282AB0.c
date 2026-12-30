@@ -157,7 +157,7 @@ void func_80276050(void);
 void func_802D2180(Obj *);
 s32 flag_is_set(s32);
 void apply_actor_damage(void);
-void func_802D2B40(s32);
+void start_level_entry(s32);
 void update_object_rotation_matrix(Obj *);
 s32 make_pointer_from_halves(s32, s32);
 f32 yaw_between_points(Vec3 *, void *);
@@ -209,7 +209,7 @@ void func_80282AB0(void) {
     if (flag_is_set(0x71) == 0) {
         apply_actor_damage();
         if (gActor->m48 & 0x10000) {
-            func_802D2B40(8);
+            start_level_entry(8);
             D_8004EC26 = 1;
         }
     }

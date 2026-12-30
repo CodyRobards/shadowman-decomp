@@ -3,7 +3,7 @@ extern s16 gCameraMotion[];
 extern s32 gCamera[];
 void start_motion(void *, void *, s32, s32, s32, s32);
 
-void func_802C2F30(void) {
+void start_camera_held_motion(void) {
     if (gInputHeld & 0x40) {
         if (gCameraMotion[2] == 1) {
             start_motion(gCamera, gCameraMotion, 0xB, 0xA, 0, 2);

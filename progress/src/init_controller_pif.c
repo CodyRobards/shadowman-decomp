@@ -6,47 +6,54 @@ typedef struct { u32 ramarray[15]; u32 pifstatus; } PifRam;
 void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 s32 osSetTimer(OSTimer *, OSTime, OSTime, OSMesgQueue *, OSMesg);
 s32 receiveMessage(OSMesgQueue *, OSMesg *, s32);
-OSTime func_801168A0(void);
+OSTime osGetTime(void);
 s32 __osSiRawStartDma(s32, void *);
-void func_80114380(u8);
-void func_80114438(u8 *, void *);
-void func_80115710(void);
-extern s32 D_800276F0;
-extern u8 D_8004EDEC;
-extern PifRam D_8004EDF0;
+void build_pif_status_request(u8);
+void parse_pif_status_responses(u8 *, void *);
+void init_si_queue(void);
+extern s32 gPifInitDone;
+extern u8 gControllerCount;
+extern PifRam gPifRam;
 extern u8 gPifCommandType;
-extern OSMesgQueue D_8004EDD0;
-extern OSMesg D_8004EDE8;
+extern OSMesgQueue gPifMesgQueue;
+extern OSMesg gPifMesg;
 
-s32 init_controller_pif(OSMesgQueue *mq, u8 *bitpattern, void *data) {
-    OSMesg dummy;
-    s32 ret;
-    OSTime t;
-    OSTimer mytimer;
-    OSMesgQueue timerQ;
+/**
+ * One-time PIF/controller initialization, called by the controller service thread. If already done it
+ * returns 0; otherwise it waits out the remainder of OSTime 0x165A0BC with a timer message, sends a
+ * per-channel status request over SI DMA for four controllers, parses the replies into the
+ * connected-controller bit pattern and status array, initializes the SI queue, and creates the PIF
+ * message queue. Returns the result of the second (read) DMA.
+ */
+s32 init_controller_pif(OSMesgQueue *siMesgQueue, u8 *connectedPattern, void *controllerStatus) {
+    OSMesg receivedMesg;
+    s32 dmaResult;
+    OSTime currentTime;
+    OSTimer timer;
+    OSMesgQueue timerMesgQueue;
 
     {
-        s32 *init = &D_800276F0;
-        if (*init != 0) {
+        s32 *initDoneFlag = &gPifInitDone;
+        if (*initDoneFlag != 0) {
             return 0;
         }
-        *init = 1;
+        *initDoneFlag = 1;
     }
-    t = func_801168A0();
-    if (t < 0x165A0BC) {
-        osCreateMesgQueue(&timerQ, &dummy, 1);
-        osSetTimer(&mytimer, 0x165A0BC - t, 0, &timerQ, &dummy);
-        receiveMessage(&timerQ, &dummy, 1);
+    currentTime = osGetTime();
+    if (currentTime < 0x165A0BC) {
+        osCreateMesgQueue(&timerMesgQueue, &receivedMesg, 1);
+        osSetTimer(&timer, 0x165A0BC - currentTime, 0, &timerMesgQueue, &receivedMesg);
+        receiveMessage(&timerMesgQueue, &receivedMesg, 1);
     }
-    D_8004EDEC = 4;
-    func_80114380(0);
-    ret = __osSiRawStartDma(1, &D_8004EDF0);
-    receiveMessage(mq, &dummy, 1);
-    ret = __osSiRawStartDma(0, &D_8004EDF0);
-    receiveMessage(mq, &dummy, 1);
-    func_80114438(bitpattern, data);
+    gControllerCount = 4;
+    build_pif_status_request(0);
+    dmaResult = __osSiRawStartDma(1, &gPifRam);
+    receiveMessage(siMesgQueue, &receivedMesg, 1);
+    dmaResult = __osSiRawStartDma(0, &gPifRam);
+    receiveMessage(siMesgQueue, &receivedMesg, 1);
+    parse_pif_status_responses(connectedPattern, controllerStatus);
     gPifCommandType = 0;
-    func_80115710();
-    osCreateMesgQueue(&D_8004EDD0, &D_8004EDE8, 1);
-    return ret;
+    init_si_queue();
+    osCreateMesgQueue(&gPifMesgQueue, &gPifMesg, 1);
+    return dmaResult;
 }

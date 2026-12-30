@@ -11,7 +11,7 @@ Root8A *load_and_fixup_asset(void *, s32, Blk5 *);
 void func_8022B090(void);
 void func_8022B588(void *);
 void func_8022EFF4(void *, s32, s32);
-void func_8023040C(s32);
+void sweep_texture_slots(s32);
 s32 alloc_zeroed_memory(s32);
 void func_80266BA4(s32, s32, void *);
 s32 flag_is_set(s32);
@@ -51,7 +51,7 @@ void open_menu_over_current_frame(void) {
     s32 pixelIndex;
 
     relocBases = D_201424;
-    func_8023040C(0);
+    sweep_texture_slots(0);
     D_8007DB68.w &= ~0x7F00;
     func_80266BA4(gDefaultListHead, 0x10, D_109620);
     waitPiDmaDone();

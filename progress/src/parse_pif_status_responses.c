@@ -20,19 +20,19 @@ typedef struct {
     u8 count;
 } Count;
 
-extern u8 D_8004EDF0[];
-extern Count D_8004EDEC;
+extern u8 gPifRam[];
+extern Count gControllerCount;
 
-void func_80114438(u8 *pattern, OSContStatus *data)
+void parse_pif_status_responses(u8 *pattern, OSContStatus *data)
 {
     u8 *ptr;
     __OSContRequesFormat requestformat;
     int i;
     u8 bits = 0;
 
-    ptr = D_8004EDF0;
+    ptr = gPifRam;
 
-    for (i = 0; i < D_8004EDEC.count; i++, ptr += sizeof(requestformat), data++) {
+    for (i = 0; i < gControllerCount.count; i++, ptr += sizeof(requestformat), data++) {
         do { do { requestformat = *((__OSContRequesFormat *)ptr); } while (0); } while (0);
         data->errno = ((requestformat.rxsize & 0xC0) >> 4);
 

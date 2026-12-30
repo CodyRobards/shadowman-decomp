@@ -68,7 +68,7 @@ extern s8 gAreaId;
 extern u8 gGameMode;
 extern f32 gFrameDelta;
 extern LightObject *spawnLight(Vec3f *, f32, u8, u8, u8, s32);
-extern void func_802D2B40(s32);
+extern void start_level_entry(s32);
 extern s32 randomNext(void);
 extern void spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 
@@ -187,7 +187,7 @@ void update_switch_actor(ObjectNode *object)
     {
       cueId = 5;
     }
-    func_802D2B40(cueId);
+    start_level_entry(cueId);
     state->state = 2;
   }
   break;

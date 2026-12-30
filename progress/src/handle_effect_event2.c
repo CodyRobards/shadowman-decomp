@@ -20,7 +20,7 @@ void play_effect_sound(void *, s32);
 void play_sound_by_index(s32, s32);
 void run_contact_callback(s32, void *);
 
-void func_802B4AD4(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
+void handle_effect_event2(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
     if (arg1 == 3) {
         u8 state = arg0->state;
         f32 value = *(f32 *)0x216A94;

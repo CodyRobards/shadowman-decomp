@@ -1,4 +1,4 @@
-s32 func_802D3A80(void);
+s32 check_and_start_level_entry(void);
 extern u8 D_800311A0[];
 extern s32 gLevelId;
 extern u8 gAreaId;
@@ -11,7 +11,7 @@ void func_8026EC98(void) {
         p[0x8C] = 2;
     }
     if (p[6] == 0) {
-        func_802D3A80();
+        check_and_start_level_entry();
     }
 }
 

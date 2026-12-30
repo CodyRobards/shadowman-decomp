@@ -1,4 +1,4 @@
-s32 func_80230698(s32 index, s32 data);
+s32 load_asset_if_needed(s32 index, s32 data);
 s32 func_80230D28(void *entry, s32 value);
 extern s32 D_80052764;
 extern char D_800598A0[];
@@ -14,7 +14,7 @@ void func_80230834(s16 index, s32 value)
   char *entry = offset + base;
   if (!((*((u16 *) entry)) & 1))
   {
-    func_80230698(index, offset + inline_fn(base));
+    load_asset_if_needed(index, offset + inline_fn(base));
     return;
   }
   *((s32 *) (entry + 4)) = D_80052764;

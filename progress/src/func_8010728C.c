@@ -1,4 +1,4 @@
-s32 func_80106240();
+s32 post_dma_transfer();
 s32 receiveMessage();
 s32 sendMessage();
 s32 invalidate_dcache();
@@ -31,7 +31,7 @@ void func_8010728C(void)
       {
         do
         {
-          func_80106240(sp20, 1, 0, ((__repair_record_sp54*)sp54)->field_4, ((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, inline_fn((s32 *) (((char *) sp54) + 8), 1) & (~1), sp38_arg);
+          post_dma_transfer(sp20, 1, 0, ((__repair_record_sp54*)sp54)->field_4, ((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, inline_fn((s32 *) (((char *) sp54) + 8), 1) & (~1), sp38_arg);
         }
         while (0);
       }

@@ -1,5 +1,5 @@
 extern int flag_is_set(int);
-extern void func_802D2B40(int);
+extern void start_level_entry(int);
 extern int gFrameTicks;
 
 void func_8025A1D0(void *arg0) {
@@ -29,7 +29,7 @@ void func_8025A1D0(void *arg0) {
             *(int *)s1 = 2;
         }
         if (*(short *)(s2 + 0x7A) == s0) {
-            func_802D2B40(0xA);
+            start_level_entry(0xA);
             *(short *)(s2 + 0x7A) = 0;
         }
         return;

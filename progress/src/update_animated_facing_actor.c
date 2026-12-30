@@ -36,7 +36,7 @@ f32 yaw_between_points(void *, void *);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
 void add_camera_shake(f32, void *, s32, s32);
-s32 func_80296698(s32);
+s32 get_particle_frame_count(s32);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
 void spawn_effect_actor(f32, void *, s32, s32);
@@ -64,7 +64,7 @@ void update_animated_facing_actor(Obj *actor)
   if (actor->f73 == 0)
   {
     actor->rot.y = yaw_between_points(actor, gView);
-    frameLimit = func_80296698(0x1D) - 1;
+    frameLimit = get_particle_frame_count(0x1D) - 1;
     actor->f58 += actor->f5C * gEffectFrameTimes[1];
     if ((frameLimit != 0) && (((f32) frameLimit) < actor->f58))
     {

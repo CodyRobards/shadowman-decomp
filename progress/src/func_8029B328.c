@@ -18,7 +18,7 @@ extern Time8029B328 gEffectState;
 extern Rgba8029B328 gEffectColor;
 extern s32 gLoadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
-s32 func_80296698(s32);
+s32 get_particle_frame_count(s32);
 s32 acquireObject(s32);
 void apply_drag(void *, s32);
 
@@ -40,7 +40,7 @@ void func_8029B328(Obj8029B328 *obj) {
     if (gLoadedObject != 0) {
         (void)&frame;
         frame = obj->frame;
-        if (frame >= func_80296698(obj->type)) {
+        if (frame >= get_particle_frame_count(obj->type)) {
             obj->unk54 = zero;
             return;
         }

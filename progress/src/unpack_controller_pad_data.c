@@ -13,13 +13,13 @@ typedef struct {
     s8 stick_y;
     u8 errnum;
 } ContPad;
-extern u8 D_8004EDF0[];
-extern u8 D_8004EDEC;
+extern u8 gPifRam[];
+extern u8 gControllerCount;
 
 void unpack_controller_pad_data(ContPad *data)
 {
-    u8 *ptr = D_8004EDF0;
-    u8 *max = &D_8004EDEC;
+    u8 *ptr = gPifRam;
+    u8 *max = &gControllerCount;
     ReadFmt fmt;
     s32 i;
 

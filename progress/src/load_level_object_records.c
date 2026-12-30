@@ -3,7 +3,7 @@ s32 func_80104980(s32, void *, s32, s32 *);
 s32 asset_length(s32, s32);
 s32 free_texture_heap_slots_for_owner(void *);
 s32 func_8023033C(void);
-s32 func_8023040C(s32);
+s32 sweep_texture_slots(s32);
 void *alloc_zeroed_memory(s32);
 s32 func_80261428(s32, void *);
 s32 apply_stream_flag_bytes_to_objects(s32, s32, s32);
@@ -29,7 +29,7 @@ s32 load_level_object_records(s32 archive, s32 fileId)
   if (fileId == (-1)) goto fail;
   if (archive == 0) return 0;
   func_8023033C();
-  func_8023040C(0);
+  sweep_texture_slots(0);
   cursor = alloc_zeroed_memory(asset_length(archive, fileId));
   func_80104980(fileId, cursor, archive, &D_8004AE18);
   fileBase = cursor;
@@ -68,7 +68,7 @@ valid:
   }
   free_texture_heap_slots_for_owner(fileBase);
   apply_stream_flag_bytes_to_objects(archive, fileId, (u8 *)cursor - (u8 *)fileBase);
-  func_8023040C(1);
+  sweep_texture_slots(1);
   return 1;
 }
 

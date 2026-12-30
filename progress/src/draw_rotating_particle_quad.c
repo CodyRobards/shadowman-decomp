@@ -2,7 +2,7 @@ f32 math_cos(f32);
 f32 math_sin(f32);
 EffectVertex *alloc_vertices(s32);
 void transform_and_queue_sprite(void *, s32, s32, void *);
-s32 func_80296698(s32);
+s32 get_particle_frame_count(s32);
 EffectFrame *acquireObject(s32);
 extern EffectFrame *gLoadedObject;
 extern EffectClock gEffectState;
@@ -37,7 +37,7 @@ typedef struct {
  * delta times a constant, the position integrates its velocity, life
  * counts down (clamped at zero), and the animation frame advances by
  * frameRate * delta, wrapping modulo the texture object's frame count
- * (from func_80296698) when past the last frame. If the texture object
+ * (from get_particle_frame_count) when past the last frame. If the texture object
  * loads and the fade alpha (life/duration scaled, converted to a byte)
  * is nonzero, it allocates four vertices forming a square of the
  * particle's scale rotated by cos/sin of the angle, with UVs sized by
@@ -75,7 +75,7 @@ void draw_rotating_particle_quad(SpinningParticle *particle)
     {
         particle->life = 0.0f;
     }
-    frameCountMinus1 = func_80296698(particle->texture) - 1;
+    frameCountMinus1 = get_particle_frame_count(particle->texture) - 1;
     alphaBias = particle->frame + (particle->frameRate * gEffectState.delta);
     particle->frame = alphaBias;
     if ((frameCountMinus1 != 0) && ((f32)frameCountMinus1 < alphaBias))

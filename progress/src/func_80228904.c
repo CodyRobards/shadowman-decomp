@@ -6,7 +6,7 @@ s32 screen_fade_active(void);
 void update_screen_fade_state(void);
 void update_frame_timing(void);
 void free_texture_heap_slots_for_owner(s32);
-void func_8023040C(s32);
+void sweep_texture_slots(s32);
 void update_button_code_sequences(s32);
 typedef struct { u32 w0; u32 w1; } Gfx2;
 extern s16 gScreenWidth;
@@ -44,7 +44,7 @@ void func_80228904(void) {
             func_802255C0();
             func_8022AD94(gMenuAssetRoot);
             free_texture_heap_slots_for_owner(gIconIds);
-            func_8023040C(1);
+            sweep_texture_slots(1);
         } else if (update_and_draw_menu() == 0) {
             D_8007DB68[3] = (D_8007DB68[3] & ~0x7F00) | 0x100;
         }

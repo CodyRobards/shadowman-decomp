@@ -10,7 +10,7 @@ s32 func_80108B80(void);
 void waitPiDmaDone(void);
 void restore_default_camera_pointers(void);
 void free_texture_heap_slots_for_owner(s32);
-void func_8023040C(s32);
+void sweep_texture_slots(s32);
 void func_80230A3C();
 void request_actor_scene(s32, s32, s32);
 void set_active_model(s32, s8, s32);
@@ -48,7 +48,7 @@ extern u8 gGameMode;
  * PI DMA. Pending camera requests that match the re-requested actors
  * are cleared, the camera pointers and the 20-entry table cleared by
  * restore_default_camera_pointers/func_802D1F00 are reset, and any queued script state
- * is stopped (free_texture_heap_slots_for_owner) before func_8023040C(1) runs.
+ * is stopped (free_texture_heap_slots_for_owner) before sweep_texture_slots(1) runs.
  *
  * If no music is queued or playing (func_80108B80() == 0) the saved
  * asset is restarted with music command 0x32, then cleared.
@@ -96,7 +96,7 @@ s32 reload_current_scene(void) {
         free_texture_heap_slots_for_owner(gScriptQueueState);
         gScriptQueueState = 0;
     }
-    func_8023040C(1);
+    sweep_texture_slots(1);
     if (func_80108B80() == 0) {
         func_80107D8C(0x32, D_8007BF56, 1, 0x7F);
     }

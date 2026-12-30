@@ -5,7 +5,7 @@ void stop_sound(void *);
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_80296698(s32);
+s32 get_particle_frame_count(s32);
 void spawn_effect(s32, void *, void *, f32, f32, s32);
 void func_80299FB0(s32, f32 *, f32 *, f32);
 void spawn_typed_particle(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
@@ -80,7 +80,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                     dir[1] = randomOffset(10.0f);
                     dir[2] = randomOffset(10.0f);
                     r = randomScaled(20.0f) + 30.0f;
-                    spawn_typed_particle(&pt.x, dir, 1.0f, r, 32.0f, 0x23, randomScaled(func_80296698(0x23) - 1), 3);
+                    spawn_typed_particle(&pt.x, dir, 1.0f, r, 32.0f, 0x23, randomScaled(get_particle_frame_count(0x23) - 1), 3);
                 }
             }
             if ((randomNext() % 10) >= 7) {

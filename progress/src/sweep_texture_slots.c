@@ -1,6 +1,6 @@
 void func_8022F7F8(u8 *); void func_8022F8B4(void *); void compact_texture_slots_once(void);
 extern u32 gRamSize; extern void *gTextureTable; extern s32 gTextureHeapFailedAllocSize;
-void func_8023040C(s32 arg0) {
+void sweep_texture_slots(s32 arg0) {
  u8 *p=gTextureTable; u32 i;
  if(gRamSize>0x400000U) return;
  if(!(arg0&0xFF)) {

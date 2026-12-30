@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK D_10B17C;
-extern M2C_UNK D_8004E120;
+extern M2C_UNK gAmDmaState;
 extern M2C_UNK gAudioDmaBuffers;
 
 M2C_UNK *audioNodeListInit(M2C_UNK **arg0) {
-    if (M2C_FIELD(&D_8004E120, u8 *, 0) == 0) {
-        M2C_FIELD(&D_8004E120, M2C_UNK **, 8) = &gAudioDmaBuffers;
-        M2C_FIELD(&D_8004E120, s32 *, 4) = 0;
-        M2C_FIELD(&D_8004E120, u8 *, 0) = 1U;
+    if (M2C_FIELD(&gAmDmaState, u8 *, 0) == 0) {
+        M2C_FIELD(&gAmDmaState, M2C_UNK **, 8) = &gAudioDmaBuffers;
+        M2C_FIELD(&gAmDmaState, s32 *, 4) = 0;
+        M2C_FIELD(&gAmDmaState, u8 *, 0) = 1U;
     }
-    *arg0 = &D_8004E120;
+    *arg0 = &gAmDmaState;
     return &D_10B17C;
 }

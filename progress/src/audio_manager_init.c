@@ -71,7 +71,7 @@ extern s32 gAudioFrameSampleCount;
 extern s32 gAudioMaxAcmdSize;
 extern AMInfo gAudioManagerInfos[];
 extern char D_8004E0CC[];
-extern volatile u8 D_8004E120[];
+extern volatile u8 gAmDmaState[];
 extern AMDMABuffer gAudioDmaBuffers[];
 extern char D_8004E5E0[];
 extern char D_8004E608[];
@@ -91,7 +91,7 @@ void audio_manager_init(ALSynConfigT *synConfig, s32 priority, amConfigT *audioC
 {
   s32 index;
   f32 frameSamples;
-  D_8004E120[0] = 0;
+  gAmDmaState[0] = 0;
   synConfig->dmaproc = D_10B31C;
   __repair_rows: {
     synConfig->outputRate = set_audio_dac_rate(audioConfig->outputRate);

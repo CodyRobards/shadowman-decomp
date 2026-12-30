@@ -1,6 +1,6 @@
 typedef struct { u8 b[8]; } Ent;
-extern u8 D_8004EDEC[];
-#define D_8004EDEC D_8004EDEC[0]
+extern u8 gControllerCount[];
+#define gControllerCount gControllerCount[0]
 extern u8 gPifCommandType;
 extern Ent gPifReadBuffer[];
 void func_802DDA6C(u8 arg0) {
@@ -19,7 +19,7 @@ void func_802DDA6C(u8 arg0) {
     e.b[5] = 0xFF;
     e.b[6] = 0xFF;
     e.b[7] = 0xFF;
-    for (i = 0; i < D_8004EDEC; i++) {
+    for (i = 0; i < gControllerCount; i++) {
         *p++ = e;
     }
     p->b[0] = 0xFE;

@@ -25,7 +25,7 @@ void func_8025C2B0(void);
 void waitPiDmaDone(void);
 void func_80107D8C(s32, s32, s32, s32);
 void set_active_model(s32, s32, s32);
-void func_802D2B40(s32);
+void start_level_entry(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
 void place_level_camera_and_set_active_model(void);
@@ -68,7 +68,7 @@ void setup_level_scene(void) {
             gActiveModelId = activeModelValue;
             gCamera.unk18 = 0;
         }
-        func_802D2B40(gEntryTotals[1]);
+        start_level_entry(gEntryTotals[1]);
         start_motion(&gCamera, gCameraMotion, 0, 0xA, 0, 2);
         func_802600D8(0);
         func_802600D8(1);

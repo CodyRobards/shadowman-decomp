@@ -1,4 +1,4 @@
-s32 func_80230698(s16, void *);
+s32 load_asset_if_needed(s16, void *);
 extern char D_8002C2A0[];
 void func_802967CC(s32 arg0)
 {
@@ -7,11 +7,11 @@ void func_802967CC(s32 arg0)
   s16 id = *((s16 *) (((char *) p) + 10));
   if (id != (-1))
   {
- do { p[1] = func_80230698(id, p); *((u8 *) (((char *) p) + 8)) = 1; return; } while (0);
+ do { p[1] = load_asset_if_needed(id, p); *((u8 *) (((char *) p) + 8)) = 1; return; } while (0);
   }
   if ((*p) == 0)
   {
-    p[1] = func_80230698(id, p);
+    p[1] = load_asset_if_needed(id, p);
     *((u8 *) (((char *) p) + 8)) = 1;
   }
   else

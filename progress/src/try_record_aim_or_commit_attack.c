@@ -43,17 +43,9 @@ extern Actor80274F0C *gActor;
 extern f32 gSavedActorTimer;
 
 /**
- * Aims the current actor at camera-table point 3, or commits its attack.
- * Only runs when no move node is active (moveNode == -1) and aimCount < 2.
- * If speed is zero, copies point 3 into the actor's attack target, sets
- * flags 0x40 and currentMode 2, commits the attack with attackState,
- * resets the actor attack state, and returns 1. Otherwise saves the
- * actor speed, resets it from the ROM constant at 0x214240 when it has
- * changed (clearing flag 0x400 so the aim is re-recorded), builds the
- * aim target from point 3 plus the height offset at 0x214244 and the
- * aim origin from the body position plus this actor type's aim height
- * offset and the constant at 0x214248, then records both points with
- * the duration constant at 0x21424C. Returns 0 when no attack was committed.
+ * Aims the current actor at camera-table point 3, or commits its attack when the passed speed is zero.
+ * It records the aim origin/target for the body and actor type, resets the actor speed from a ROM
+ * constant when it changed, and returns 1 only when an attack was committed.
  */
 s32 try_record_aim_or_commit_attack(s32 attackState, f32 speed) {
     if (gActor->moveNode == -1 && gActor->aimCount < 2) {

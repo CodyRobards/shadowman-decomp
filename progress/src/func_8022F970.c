@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8022F630();                              /* extern */
+void *find_or_add_texture_entry();                              /* extern */
 M2C_UNK func_8022F914(void *);                      /* extern */
 
 void func_8022F970(void *arg0) {
@@ -20,7 +20,7 @@ void func_8022F970(void *arg0) {
     void *temp_v0;
 
     if (M2C_FIELD(arg0, s16 *, 4) != -1) {
-        temp_v0 = func_8022F630();
+        temp_v0 = find_or_add_texture_entry();
         temp_v1 = M2C_FIELD(temp_v0, u16 *, 6);
         if (temp_v1 & 4) {
             M2C_FIELD(temp_v0, u16 *, 6) = (u16) (temp_v1 | 1);

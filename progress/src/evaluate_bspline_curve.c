@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec80293068;
 f32 bspline_basis_function(s32, s32, s32, f32);
 
-void func_80293068(Vec80293068 *points, s32 n, s32 arg2, s32 k, Vec80293068 *out, s32 count) {
+void evaluate_bspline_curve(Vec80293068 *points, s32 n, s32 arg2, s32 k, Vec80293068 *out, s32 count) {
     f32 t;
     f32 step;
     f32 weight;

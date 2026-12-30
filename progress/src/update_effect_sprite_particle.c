@@ -32,7 +32,7 @@ extern Time802987DC gEffectState;
 extern Rgba802987DC D_80061A04;
 extern s32 gLoadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
-s32 func_80296698(s32);
+s32 get_particle_frame_count(s32);
 s32 acquireObject(s32);
 inline static f32 inline_fn(EffectSpriteParticle *arg0)
 {
@@ -65,7 +65,7 @@ void update_effect_sprite_particle(EffectSpriteParticle *particle)
   {
     particle->lifeRemaining = 0.0f;
   }
-  lastFrame = func_80296698(2) - 1;
+  lastFrame = get_particle_frame_count(2) - 1;
   particle->frame += particle->frameSpeed * gEffectState.dt;
   if ((lastFrame != 0) && (particle->frame > lastFrame))
   {

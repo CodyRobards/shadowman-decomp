@@ -15,52 +15,61 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
   return arg0 * arg1;
 }
 
-void draw_world_text(f32 arg0, f32 arg1, s32 arg2, s32 arg3)
+/**
+ * Projects a world point to screen space and draws text there. arg0/arg1 are world x/y; arg2 carries
+ * world z as float bits in an s32 (reinterpreted via the bits union - original typing kept for the
+ * match); arg3 is the NUL-terminated string pointer, also carried as s32 (0 = draw nothing). Uses the
+ * 4x4 matrix D_80058E20: clipZ (row 2) must exceed the constant at 0x20012C, clipW (row 3) must be
+ * non-zero, then clipX/clipY (rows 0/1) are perspective-divided and scaled/translated by the view
+ * fields at gView+0xCC/+0xD4 (scale) and +0xE0/+0xE4 (offset). The string is drawn white via
+ * draw_string_at only
+ */
+void draw_world_text(f32 arg0, f32 arg1, s32 worldZBits, s32 text)
 {
   union 
   {
     s32 i;
     f32 f;
   } bits;
-  f32 z;
-  f32 w;
-  f32 t2;
-  f32 t1;
-  f32 nx;
-  f32 ny;
-  f32 x;
-  f32 y;
-  s32 ix;
-  s32 iy;
-  bits.i = arg2;
-  w = bits.f;
+  f32 clipZMin;
+  f32 worldZ;
+  f32 clipZ;
+  f32 clipW;
+  f32 clipX;
+  f32 clipY;
+  f32 screenXf;
+  f32 screenYf;
+  s32 screenX;
+  s32 screenY;
+  bits.i = worldZBits;
+  worldZ = bits.f;
   {
-    f32 *cam = gView;
-    if (arg3 != 0)
+    f32 *view = gView;
+    if (text != 0)
     {
-      t2 = (D_80058E20[2] * arg0) + (D_80058E20[6] * arg1) + (D_80058E20[10] * w) + D_80058E20[14];
-      z = *((f32 *) 0x20012C);
-      if (!(t2 <= z))
+      clipZ = (D_80058E20[2] * arg0) + (D_80058E20[6] * arg1) + (D_80058E20[10] * worldZ) + D_80058E20[14];
+      clipZMin = *((f32 *) 0x20012C);
+      if (!(clipZ <= clipZMin))
       {
-        t1 = (D_80058E20[3] * arg0) + (D_80058E20[7] * arg1) + (D_80058E20[11] * w) + D_80058E20[15];
-        if (t1 != 0.0f)
+        clipW = (D_80058E20[3] * arg0) + (D_80058E20[7] * arg1) + (D_80058E20[11] * worldZ) + D_80058E20[15];
+        if (clipW != 0.0f)
         {
-          nx = inline_fn2(D_80058E20[0], arg0);
-          nx += inline_fn2(D_80058E20[4], arg1);
-          nx += inline_fn2(D_80058E20[8], w);
-          nx += D_80058E20[12];
-          ny = inline_fn2(D_80058E20[1], arg0);
-          ny += inline_fn2(D_80058E20[5], arg1);
-          ny += inline_fn2(D_80058E20[9], w);
-          ny += D_80058E20[13];
-          x = inline_fn2(nx / t1, cam[0xCC / 4]) + cam[0xE0 / 4];
-          y = inline_fn2(ny / t1, cam[0xD4 / 4]) + cam[0xE4 / 4];
+          clipX = inline_fn2(D_80058E20[0], arg0);
+          clipX += inline_fn2(D_80058E20[4], arg1);
+          clipX += inline_fn2(D_80058E20[8], worldZ);
+          clipX += D_80058E20[12];
+          clipY = inline_fn2(D_80058E20[1], arg0);
+          clipY += inline_fn2(D_80058E20[5], arg1);
+          clipY += inline_fn2(D_80058E20[9], worldZ);
+          clipY += D_80058E20[13];
+          screenXf = inline_fn2(clipX / clipW, view[0xCC / 4]) + view[0xE0 / 4];
+          screenYf = inline_fn2(clipY / clipW, view[0xD4 / 4]) + view[0xE4 / 4];
           {
-            f32 ratio = t2 / t1;
-            ix = (s32) x; iy = (s32) y;
-            if (((((s16) ix) < gScreenWidth) && (((s16) iy) < gScreenHeight)) && (!((*((f32 *) 0x200130)) < fabsf(ratio))))
+            f32 depthRatio = clipZ / clipW;
+            screenX = (s32) screenXf; screenY = (s32) screenYf;
+            if (((((s16) screenX) < gScreenWidth) && (((s16) screenY) < gScreenHeight)) && (!((*((f32 *) 0x200130)) < fabsf(depthRatio))))
             {
-              draw_string_at(&D_1007A0, arg3, (s16) ix, (s16) iy, 255, 255, 255, 255);
+              draw_string_at(&D_1007A0, text, (s16) screenX, (s16) screenY, 255, 255, 255, 255);
             }
           }
         }

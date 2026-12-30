@@ -2,7 +2,7 @@ s32 osPfsRawRead(s32, s32, u16, s32 *);
 s32 func_802DEC54(s32 *, s32);
 s32 __osPfsSelectBank(void *);
 
-s32 func_802DCA1C(void *arg0, u8 arg1, u16 *arg2, s8 arg3) {
+s32 __osPfsICsum(void *arg0, u8 arg1, u16 *arg2, s8 arg3) {
     s32 sp10[8];
     s32 i;
     s32 r;

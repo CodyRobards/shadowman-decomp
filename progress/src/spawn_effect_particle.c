@@ -1,7 +1,7 @@
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_80296698(s32);
+s32 get_particle_frame_count(s32);
 void *spawn_particle(s32, void *, void *);
 extern s32 D_80036BAC;
 extern s32 D_80036C98;
@@ -29,7 +29,7 @@ void *spawn_effect_particle(s32 arg0) {
     r = spawn_particle(arg0, &D_80036BAC, &D_80036C98);
     if (r != NULL) {
         r->m58 = 0;
-        f = (f32) func_80296698(0x2D);
+        f = (f32) get_particle_frame_count(0x2D);
         r->m54 = f;
         r->m50 = f;
         g = randomScaled(*(f32 *)0x215F1C) + *(f32 *)0x215F20;

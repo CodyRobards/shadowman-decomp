@@ -1,6 +1,6 @@
 s32 __osDisableInt(void); void __osRestoreInt(s32); u32 osGetCount(void);
 extern u32 D_80050430; extern u64 D_80050438;
-u64 func_801168A0(void) {
+u64 osGetTime(void) {
  s32 mask;
  u32 elapsed;
  u64 base;

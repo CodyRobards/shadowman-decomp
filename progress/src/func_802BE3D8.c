@@ -40,7 +40,7 @@ M2C_UNK update_water_effects();                            /* extern */
 M2C_UNK func_802683B0();                            /* extern */
 s32 acquireObject(M2C_UNK);                         /* extern */
 void queue_surface_decal(void *, f32, f32, f32, s32); /* extern */
-M2C_UNK func_802A2A78();                            /* extern */
+M2C_UNK update_aim_sweep_and_marker();                            /* extern */
 M2C_UNK func_802BAB68();                            /* extern */
 M2C_UNK update_camera_follow();                            /* extern */
 M2C_UNK prepare_camera_contact_query();                            /* extern */
@@ -635,7 +635,7 @@ block_19:
             }
             func_8023CEE0((M2C_UNK *)&gCamera, (M2C_UNK *)&gCameraMotion);
             if (gAltViewActive != 0) {
-                func_802A2A78();
+                update_aim_sweep_and_marker();
             }
             update_object_rotation_matrix((M2C_UNK *)&gCamera);
             if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {

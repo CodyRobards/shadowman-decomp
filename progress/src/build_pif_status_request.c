@@ -1,9 +1,9 @@
 extern s32 D_8004EE28[];
-extern u8 D_8004EDEC;
-extern s32 D_8004EDF0[];
+extern u8 gControllerCount;
+extern s32 gPifRam[];
 typedef struct { u8 b[8]; } Buf8;
 
-void func_80114380(u8 arg0)
+void build_pif_status_request(u8 arg0)
 {
     Buf8 pat;
     s32 i;
@@ -19,11 +19,11 @@ void func_80114380(u8 arg0)
         p--;
         i--;
     } while (i >= 0);
-    q = D_8004EDF0;
+    q = gPifRam;
     q[15] = 1;
     dst = (u8 *)q;
     i = 0;
-    cnt = &D_8004EDEC;
+    cnt = &gControllerCount;
     pat.b[0] = 0xFF;
     pat.b[1] = 1;
     pat.b[2] = 3;

@@ -16,7 +16,7 @@ typedef struct Obj {
     s16 f14;
 } Obj;
 void func_8026E82C(void *, s32);
-void func_8026E9C4(void *, s32);
+void set_object_spawn_arg(void *, s32);
 void playSound(s32, void *, s32);
 
 void func_80255F0C(Obj *arg0) {
@@ -31,7 +31,7 @@ void func_80255F0C(Obj *arg0) {
         if (m->f68 == 0) {
             func_8026E82C((u8 *)a + 4, 2);
         } else {
-            func_8026E9C4(m, 2);
+            set_object_spawn_arg(m, 2);
         }
         if (arg0->f14 == 0xF7) {
             playSound(0x18A, (u8 *)m + 0x24, 0);
