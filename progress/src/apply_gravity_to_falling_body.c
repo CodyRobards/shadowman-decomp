@@ -7,7 +7,7 @@ extern f32 gFrameDelta;
 extern s32 gTraceResult;
 extern u8 D_24F0E4[];
 
-void func_8024F158(ObjF158 *obj) {
+void apply_gravity_to_falling_body(ObjF158 *obj) {
     BodyF158 *body = obj->body;
     u8 splash = 0;
     VecF158 to;

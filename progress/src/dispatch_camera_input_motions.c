@@ -23,6 +23,13 @@ extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
+/**
+ * Per-frame camera input dispatcher. Held buttons 0x24/0x28 (or bits 0x800000/0x1000000) start motions
+ * 0xAB/0xAA; the water-depth helpers then select motion 4 when the surface height is at/below the
+ * first limit, or 0x23 above the second. It then snaps yaw to its target, updates contact motion,
+ * starts idle motion 0 when button bit 0 is clear, pans the camera with the stick using the ROM
+ * pan-speed scale at 0x218500, and updates ground contact.
+ */
 void dispatch_camera_input_motions(void) {
     if (((gInputHeld & 0x24) == 0x24) || (gInputHeld & 0x800000)) {
         start_motion(&gCamera, &gCameraMotion, 0xAB, 0xA, 0x2D, 2);

@@ -11,9 +11,9 @@ typedef struct { u8 pad00[0x40]; Mtx7484 *mtx; } Model7484;
 typedef struct { u8 pad00[0x10C]; Model7484 *model; } State7484;
 typedef struct { Vec7484 unk00; Vec7484 offset; s32 joint; } Data7484;
 void transform_motion_point(Model7484 *, s32, Data7484 *, Vec7484 *);
-extern Data7484 D_80034B78;
+extern Data7484 gWeaponEmitter;
 extern State7484 *gActor;
-extern Cam7484 *D_8007B1E0;
+extern Cam7484 *gCurrentScriptActor;
 
 static __inline__ void rotate7484(Vec7484 *out, Vec7484 *v, Mtx7484 *mtx) {
     f32 x = v->x;
@@ -24,19 +24,19 @@ static __inline__ void rotate7484(Vec7484 *out, Vec7484 *v, Mtx7484 *mtx) {
     out->z = x * mtx->m[2][0] + y * mtx->m[2][1] + z * mtx->m[2][2];
 }
 
-void func_80287484(void) {
+void update_current_actor_emitter_points(void) {
     f32 scale;
 
-    D_8007B1E0->prevDir = D_8007B1E0->dir;
-    D_8007B1E0->prevPos = D_8007B1E0->pos;
-    transform_motion_point(gActor->model, D_80034B78.joint, &D_80034B78, &D_8007B1E0->pos);
-    rotate7484(&D_8007B1E0->dir, &D_80034B78.offset, &gActor->model->mtx[D_80034B78.joint]);
+    gCurrentScriptActor->prevDir = gCurrentScriptActor->dir;
+    gCurrentScriptActor->prevPos = gCurrentScriptActor->pos;
+    transform_motion_point(gActor->model, gWeaponEmitter.joint, &gWeaponEmitter, &gCurrentScriptActor->pos);
+    rotate7484(&gCurrentScriptActor->dir, &gWeaponEmitter.offset, &gActor->model->mtx[gWeaponEmitter.joint]);
     scale = *(f32 *)0x214FF8;
-    D_8007B1E0->dir.x *= scale;
-    D_8007B1E0->dir.y *= scale;
-    D_8007B1E0->dir.z *= scale;
-    D_8007B1E0->dir.x += D_8007B1E0->pos.x;
-    D_8007B1E0->dir.y += D_8007B1E0->pos.y;
-    D_8007B1E0->dir.z += D_8007B1E0->pos.z;
+    gCurrentScriptActor->dir.x *= scale;
+    gCurrentScriptActor->dir.y *= scale;
+    gCurrentScriptActor->dir.z *= scale;
+    gCurrentScriptActor->dir.x += gCurrentScriptActor->pos.x;
+    gCurrentScriptActor->dir.y += gCurrentScriptActor->pos.y;
+    gCurrentScriptActor->dir.z += gCurrentScriptActor->pos.z;
 }
 

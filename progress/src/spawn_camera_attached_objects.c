@@ -14,6 +14,12 @@ extern u8 gCameraPos[];
 extern s32 gCameraObjectTextureLevel;
 extern V3 gCameraObjectOffset;
 static inline void set(V3 *a, f32 x, f32 y, f32 z) { a->x = x; a->y = y; a->z = z; }
+/**
+ * Spawns the two camera-attached objects used when the level has camera objects (called from camera
+ * init): type 0x2E at offset (0, 2, 11) and type 0x2F at offset (-0.5, 11, 24), both rotated 180
+ * degrees about Y, each with its own per-frame update function and model flag 4 cleared. The first
+ * spawn also resets the camera-object texture level and offset.
+ */
 void spawn_camera_attached_objects(void) {
     Node *node;
     Obj *obj;

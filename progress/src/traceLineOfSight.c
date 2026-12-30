@@ -1,20 +1,20 @@
 typedef struct {
     char pad[0x3E];
-    u8 unk3E;
+    u8 modelType;
 } Obj418;
 
 typedef struct {
     char pad[0x64];
-    Obj418 *unk64;
+    Obj418 *model;
     s32 pad68;
-    s32 unk6C;
+    s32 level;
 } Src418;
 
 typedef struct {
     char pad[0x58];
-    f32 unk58;
+    f32 length;
     char pad5C[0x1C];
-    s32 unk78;
+    s32 hit;
 } State418;
 
 extern Src418 *gActiveObject;
@@ -25,51 +25,58 @@ extern s32 gTraceResult;
 extern s32 gTraceAnyHitOnly;
 extern s32 gTraceMode;
 void init_trace_sweep(s32, s32, f32, State418 *);
-void func_80240A80(s32);
-void func_802412CC(void);
+void sweep_level_bsp(s32);
+void sweep_flagged_objects(void);
 void init_level_relative_sweep(s32, s32, f32, State418 *);
-void func_80241A24(State418 *);
+void offset_sweep_by_object_position(State418 *);
 
-s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
+/**
+ * Traces a sphere sweep from `from` to `to` with the given radius and returns
+ * the trace result (0 when the active object's model is missing, is not type
+ * 2, or the sweep has zero length). Mode bit 1 runs a level-relative sweep
+ * against the level BSP (offset into world space afterwards, falling back to
+ * the flagged-object sweep when nothing was hit and mode bit 2 is also set);
+ * mode bit 2 alone runs the flagged-object sweep directly.
+ */
+s32 traceLineOfSight(s32 from, s32 to, f32 radius, s32 modeFlags) {
     State418 *state = &gSweepState;
     Obj418 *obj;
     s32 tmp;
 
-    obj = gActiveObject->unk64;
-    tmp = gActiveObject->unk6C;
-    state->unk78 = 0;
+    obj = gActiveObject->model;
+    tmp = gActiveObject->level;
+    state->hit = 0;
     gActiveModel = obj;
     gCurrentLevel = tmp;
     if (obj == 0) {
         goto fail;
     }
-    if (obj->unk3E != 2) {
+    if (obj->modelType != 2) {
         return 0;
     }
-    if (arg3 & 1) {
+    if (modeFlags & 1) {
         gTraceMode = 1;
-        init_level_relative_sweep(arg0, arg1, arg2, state);
-        if (state->unk58 == 0.0f) {
+        init_level_relative_sweep(from, to, radius, state);
+        if (state->length == 0.0f) {
             return 0;
         }
         gTraceAnyHitOnly = 1;
-        func_80240A80(0);
-        func_80241A24(state);
-        if (state->unk78 != 1 && (arg3 & 2)) {
+        sweep_level_bsp(0);
+        offset_sweep_by_object_position(state);
+        if (state->hit != 1 && (modeFlags & 2)) {
             gTraceMode = 2;
-            init_trace_sweep(arg0, arg1, arg2, state);
+            init_trace_sweep(from, to, radius, state);
             gTraceAnyHitOnly = 1;
-            func_802412CC();
+            sweep_flagged_objects();
         }
-    } else if (arg3 & 2) {
-        init_trace_sweep(arg0, arg1, arg2, state);
-        if (state->unk58 == 0.0f) {
+    } else if (modeFlags & 2) {
+        init_trace_sweep(from, to, radius, state);
+        if (state->length == 0.0f) {
 fail:
             return 0;
         }
         gTraceAnyHitOnly = 1;
-        func_802412CC();
+        sweep_flagged_objects();
     }
     return gTraceResult;
 }
-

@@ -66,7 +66,7 @@ void func_802737DC(void);
 void func_80274204(s32);
 void func_80274A90(s32, void *, s32);
 void func_80276050(void);
-void func_80287484(void);
+void update_current_actor_emitter_points(void);
 void func_802D2180(Obj *);
 void start_level_entry(s32);
 
@@ -80,7 +80,7 @@ extern u16 D_80052776;
 extern Obj *gBody;
 extern s32 gLevelId;
 extern Player *gActor;
-extern Boss *D_8007B1E0;
+extern Boss *gCurrentScriptActor;
 extern u32 D_8007B1E4;
 
 static inline void distSq(Vec3 *a, Vec3 *b, Vec3 *d, f32 *out)
@@ -107,29 +107,29 @@ void func_802869E0(void)
         }
         return;
     }
-    D_8007B1E0 = make_pointer_from_halves(gActor->field94, gActor->field92);
+    gCurrentScriptActor = make_pointer_from_halves(gActor->field94, gActor->field92);
     if (D_800458F0 == 1) {
         func_80276050();
         func_802D2180(gBody);
         return;
     }
-    if (D_8007B1E0->field170 == 0) {
-        D_8007B1E0->field170 = 1;
+    if (gCurrentScriptActor->field170 == 0) {
+        gCurrentScriptActor->field170 = 1;
     }
     update_actor_ground_contact();
     gBody->vel->c = 0;
     gBody->vel->e = 0;
     gBody->vel->g = 0;
     update_object_rotation_matrix(gBody);
-    D_8007B1E0 = make_pointer_from_halves(gActor->field94, gActor->field92);
-    D_8007B1E0->field20 = 0.8f;
+    gCurrentScriptActor = make_pointer_from_halves(gActor->field94, gActor->field92);
+    gCurrentScriptActor->field20 = 0.8f;
     gActor->flags &= ~0x10;
-    if (D_8007B1E0->field170 == 1) {
+    if (gCurrentScriptActor->field170 == 1) {
         D_8004EC85 = 1;
-        func_8010D13C(D_8007B1E0, D_8007B1E0->anim74, D_800347C0);
+        func_8010D13C(gCurrentScriptActor, gCurrentScriptActor->anim74, D_800347C0);
         gActor->flags &= ~0x40000;
-        D_8007B1E0->field28 = find_nearest_visible_node(&gBody->pos, 2000.0f);
-        D_8007B1E0->field170++;
+        gCurrentScriptActor->field28 = find_nearest_visible_node(&gBody->pos, 2000.0f);
+        gCurrentScriptActor->field170++;
     }
     if ((gActor->mode != 0xD && gActor->mode != 0xE) || gLevels[gLevelId].field8 == 1) {
         apply_actor_damage();
@@ -139,48 +139,48 @@ void func_802869E0(void)
     }
     get_actor_yaw_difference();
     if (gActor->mode != 1) {
-        func_8010C0E8(D_8007B1E0);
-        func_8010BF6C(D_8007B1E0);
+        func_8010C0E8(gCurrentScriptActor);
+        func_8010BF6C(gCurrentScriptActor);
     }
     if (gActor->mode != 0 && gActor->mode != 0xE && gActor->mode != 0xD) {
         snd = func_8010BABC(5);
         if (snd != 0xFFFF) {
-            D_8007B1E0->field2C = snd;
+            gCurrentScriptActor->field2C = snd;
             set_actor_state(0x14);
         }
-        if (D_8007B1E0->field138 != 0 && D_8007B1E0->anim->data != D_80034B38 && D_8007B1E0->anim != (Anim *)D_8007B1E0->anim74) {
-            func_8010D1A0(D_8007B1E0);
-            func_8010D13C(D_8007B1E0, D_8007B1E0->animBC, D_80034B38);
+        if (gCurrentScriptActor->field138 != 0 && gCurrentScriptActor->anim->data != D_80034B38 && gCurrentScriptActor->anim != (Anim *)gCurrentScriptActor->anim74) {
+            func_8010D1A0(gCurrentScriptActor);
+            func_8010D13C(gCurrentScriptActor, gCurrentScriptActor->animBC, D_80034B38);
         }
-        if (D_8007B1E0->field128 == 0) {
-            if (D_8007B1E0->field12C < 0x4B0) {
-                D_8007B1E0->field12C += gFrameTicks;
+        if (gCurrentScriptActor->field128 == 0) {
+            if (gCurrentScriptActor->field12C < 0x4B0) {
+                gCurrentScriptActor->field12C += gFrameTicks;
             } else {
-                D_8007B1E0->field128 = 1;
+                gCurrentScriptActor->field128 = 1;
             }
         }
         if (D_8004EC88[0] == gBody || D_8004EC88[1] == gBody) {
-            if (D_8007B1E0->anim->data != D_800349C4 && D_8007B1E0->anim->data != D_80034A14 && D_8007B1E0->anim != (Anim *)D_8007B1E0->anim74) {
-                D_8007B1E0->field13C += D_80052776;
-                if (D_8007B1E0->field13C > 0x28) {
-                    func_8010D1A0(D_8007B1E0);
+            if (gCurrentScriptActor->anim->data != D_800349C4 && gCurrentScriptActor->anim->data != D_80034A14 && gCurrentScriptActor->anim != (Anim *)gCurrentScriptActor->anim74) {
+                gCurrentScriptActor->field13C += D_80052776;
+                if (gCurrentScriptActor->field13C > 0x28) {
+                    func_8010D1A0(gCurrentScriptActor);
                     anims[0] = D_800349C4;
                     anims[1] = D_80034A14;
-                    next = pick_random_candidate_entry(D_8007B1E0, anims, 2);
+                    next = pick_random_candidate_entry(gCurrentScriptActor, anims, 2);
                     if (next != NULL) {
-                        func_8010D13C(D_8007B1E0, D_8007B1E0->animBC, next);
+                        func_8010D13C(gCurrentScriptActor, gCurrentScriptActor->animBC, next);
                     }
                 }
             }
         } else {
-            D_8007B1E0->field13C = 0;
+            gCurrentScriptActor->field13C = 0;
         }
     }
     switch (gActor->mode) {
     case 0:
         switch (D_8007B1E4) {
         case 0:
-            func_8010D13C(D_8007B1E0, D_8007B1E0->anim74, D_80034858);
+            func_8010D13C(gCurrentScriptActor, gCurrentScriptActor->anim74, D_80034858);
             distSq(&gBody->pos, &home, &d, &dist);
             if (dist > 570025.0f) {
                 D_8007B1E4 = 2;
@@ -189,7 +189,7 @@ void func_802869E0(void)
             }
             break;
         case 1:
-            func_8010D9EC(D_8007B1E0->anim, D_8007B1E0);
+            func_8010D9EC(gCurrentScriptActor->anim, gCurrentScriptActor);
             break;
         case 2:
             func_802737DC();
@@ -213,15 +213,15 @@ void func_802869E0(void)
         return;
     case 2:
         gActor->flags &= ~0x8000;
-        func_8010D9EC(D_8007B1E0->anim, D_8007B1E0);
+        func_8010D9EC(gCurrentScriptActor->anim, gCurrentScriptActor);
         break;
     case 12:
         func_80274A90(2, D_80034754, 1);
-        D_8007B1E0->field5D = 1;
+        gCurrentScriptActor->field5D = 1;
         break;
     case 20:
-        play_script_actor_animation(D_8007B1E0, D_8007B1E0->field68[1]);
-        if (steer_actor_toward_goal(D_8007B1E0) == 0) {
+        play_script_actor_animation(gCurrentScriptActor, gCurrentScriptActor->field68[1]);
+        if (steer_actor_toward_goal(gCurrentScriptActor) == 0) {
             break;
         }
         /* fall through */
@@ -229,9 +229,9 @@ void func_802869E0(void)
         set_actor_state(2);
         break;
     }
-    func_8010E7D8(D_8007B1E0, D_80034B4C);
-    func_8010CDA8(gActor, D_8007B1E0);
+    func_8010E7D8(gCurrentScriptActor, D_80034B4C);
+    func_8010CDA8(gActor, gCurrentScriptActor);
     D_8004EC88[0] = NULL;
     D_8004EC88[1] = NULL;
-    func_80287484();
+    update_current_actor_emitter_points();
 }

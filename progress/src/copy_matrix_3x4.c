@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80239864(f32 *arg0, f32 *arg1) {
+void copy_matrix_3x4(f32 *arg0, f32 *arg1) {
     char *var_a0;
     char *var_a1;
     f32 temp_fv0;

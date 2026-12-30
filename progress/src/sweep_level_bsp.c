@@ -3,7 +3,7 @@ u16 sweep_test_tris(u16, u16);
 extern void *gCurrentLevel;
 extern void *gActiveModel;
 extern u8 gSweepState;
-void func_80240A80(s32 arg0) {
+void sweep_level_bsp(s32 arg0) {
     u8 *temp_s0;
     u8 *temp_s0_2;
     u8 *temp_v1;
@@ -25,11 +25,11 @@ char __repair_stack_padding[8];
                 dot = (*(f32 *)(s1 + 0) * *(f32 *)temp_v1) + (*(f32 *)(s1 + 4) * *(f32 *)(temp_v1 + 4)) + (*(f32 *)(s1 + 8) * *(f32 *)(temp_v1 + 8)) + *(f32 *)(temp_v1 + 0xC);
                 *(f32 *)((u8 *)__builtin_frame_address(0) + 0x10) = dot;
                 if (dot < 0.0f) {
-                    func_80240A80(*(s16 *)(temp_s0_2 + 4));
-                    func_80240A80(*(s16 *)(temp_s0_2 + 2));
+                    sweep_level_bsp(*(s16 *)(temp_s0_2 + 4));
+                    sweep_level_bsp(*(s16 *)(temp_s0_2 + 2));
                 } else {
-                    func_80240A80(*(s16 *)(temp_s0_2 + 2));
-                    func_80240A80(*(s16 *)(temp_s0_2 + 4));
+                    sweep_level_bsp(*(s16 *)(temp_s0_2 + 2));
+                    sweep_level_bsp(*(s16 *)(temp_s0_2 + 4));
                 }
             }
         }

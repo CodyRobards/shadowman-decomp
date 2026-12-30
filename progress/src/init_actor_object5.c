@@ -27,7 +27,7 @@ extern s16 D_8004EC2A;
 extern s8 D_8004EC85;
 extern S287258P *gActor;
 extern s32 D_8007B018[];
-extern S287258O *D_8007B1E0;
+extern S287258O *gCurrentScriptActor;
 extern s32 D_8007B1E4;
 
 /**
@@ -49,7 +49,7 @@ void init_actor_object5(s32 body)
     allocAddr = memBlockAllocZeroed(0x174, 2, 0);
     gActor->unk94 = allocAddr;
     gActor->unk92 = allocAddr >> 16;
-    D_8007B1E0 = obj = make_pointer_from_halves(gActor->unk94, gActor->unk92);
+    gCurrentScriptActor = obj = make_pointer_from_halves(gActor->unk94, gActor->unk92);
     obj->unk0 = 5;
     set_actor_state(2);
     D_8004EC2A = -1;

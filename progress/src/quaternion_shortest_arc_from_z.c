@@ -1,4 +1,4 @@
-void func_8023F898(f32 *v, f32 *q) {
+void quaternion_shortest_arc_from_z(f32 *v, f32 *q) {
     f32 x, xx, y, yy, z, zz, len2, s, t;
 
     x = v[0];

@@ -13,7 +13,7 @@ extern Vec gAttackAimTarget;
 extern Actor *gActor;
 extern f32 gSavedActorTimer;
 
-s32 func_8026F9B4(s32 arg0) {
+s32 aim_or_commit_actor_attack(s32 arg0) {
     s32 r;
     if (get_actor_weapon_stat_tenths() == 0) {
         return 0;

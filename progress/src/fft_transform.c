@@ -1,49 +1,57 @@
-void fft_transform(f32 *d, s32 n, s32 scale, f32 *w1, f32 *w2, s32 *perm) {
-    s32 i, k, j, step, half, size, mul;
-    f32 c, s, tr, ti, tmp;
+/**
+ * In-place radix-2 FFT over pointCount complex samples stored as interleaved
+ * real/imaginary float pairs: first swaps each pair into bit-reversed order
+ * using bitReversalPerm, then runs Cooley-Tukey butterfly stages (span
+ * doubling each stage) with the cos table and the sign-scaled negated-sin
+ * table built by build_fft_tables. twiddleSign multiplies the sine twiddles
+ * (-1 from the IMDCT caller, flipping the transform direction). The
+ * do { } while (0) wrappers and the goto loop are match-required scaffolding.
+ */
+void fft_transform(f32 *complexData, s32 pointCount, s32 twiddleSign, f32 *cosTable, f32 *sinTable, s32 *bitReversalPerm) {
+    s32 sample, block, index, stride, halfLength, span, blockCount;
+    f32 cosFactor, sinFactor, twiddledReal, twiddledImag, tmp;
 
-    for (i = 0; i < n; i++) {
-        if (i < perm[i]) {
-            tr = d[i * 2];
-            d[i * 2] = d[perm[i] * 2];
-            d[perm[i] * 2] = tr;
-            tr = d[i * 2 + 1];
-            d[i * 2 + 1] = d[perm[i] * 2 + 1];
-            d[perm[i] * 2 + 1] = tr;
+    for (sample = 0; sample < pointCount; sample++) {
+        if (sample < bitReversalPerm[sample]) {
+            twiddledReal = complexData[sample * 2];
+            complexData[sample * 2] = complexData[bitReversalPerm[sample] * 2];
+            complexData[bitReversalPerm[sample] * 2] = twiddledReal;
+            twiddledReal = complexData[sample * 2 + 1];
+            complexData[sample * 2 + 1] = complexData[bitReversalPerm[sample] * 2 + 1];
+            complexData[bitReversalPerm[sample] * 2 + 1] = twiddledReal;
         }
     }
-    size = 2;
-    mul = 1;
-    half = n >> 1;
-    n <<= 1;
-    while (half > 0) {
-        f32 *p1;
-        f32 *p2;
-        f32 gain;
-        do { k = 0; } while (0);
-        if (k < mul) {
-            gain = (f32)scale;
-            step = size * 2;
-            p2 = w2; p1 = w1;
+    span = 2;
+    blockCount = 1;
+    halfLength = pointCount >> 1;
+    pointCount <<= 1;
+    while (halfLength > 0) {
+        f32 *cosWeights;
+        f32 *sinWeights;
+        f32 signFactor;
+        do { block = 0; } while (0);
+        if (block < blockCount) {
+            signFactor = (f32)twiddleSign;
+            stride = span * 2;
+            sinWeights = sinTable; cosWeights = cosTable;
         loop_0:
-            j = k * 2;
-            s = gain * *p2; c = *p1;
-            do { for (; j < n; j += step) {
-                tr = c * d[j + size] - s * d[j + size + 1];
-                ti = c * d[j + size + 1] + s * d[j + size];
-                d[j + size] = d[j] - tr;
-                d[j + size + 1] = d[j + 1] - ti;
-                d[j] += tr;
-                d[j + 1] += ti;
+            index = block * 2;
+            sinFactor = signFactor * *sinWeights; cosFactor = *cosWeights;
+            do { for (; index < pointCount; index += stride) {
+                twiddledReal = cosFactor * complexData[index + span] - sinFactor * complexData[index + span + 1];
+                twiddledImag = cosFactor * complexData[index + span + 1] + sinFactor * complexData[index + span];
+                complexData[index + span] = complexData[index] - twiddledReal;
+                complexData[index + span + 1] = complexData[index + 1] - twiddledImag;
+                complexData[index] += twiddledReal;
+                complexData[index + 1] += twiddledImag;
             }
-            p2 += half;
-            p1 += half;
-            k++; } while (0);
-            if (k < mul) { j = k * 2; goto loop_0; }
+            sinWeights += halfLength;
+            cosWeights += halfLength;
+            block++; } while (0);
+            if (block < blockCount) { index = block * 2; goto loop_0; }
         }
-        half >>= 1;
-        mul *= 2;
-        size *= 2;
+        halfLength >>= 1;
+        blockCount *= 2;
+        span *= 2;
     }
 }
-

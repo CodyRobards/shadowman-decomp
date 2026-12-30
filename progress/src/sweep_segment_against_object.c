@@ -61,7 +61,7 @@ void prepare_sweep_for_tri_test(SweepState *, CollidableObject *, SweepState *);
 
 /**
  * Sweeps the current segment against one collidable object; called
- * for each flagged object by func_802412CC, which has saved the
+ * for each flagged object by sweep_flagged_objects, which has saved the
  * world-space sweep state in gSavedWorldSweepState (gSweepState is
  * the object-space scratch copy, restored from the saved copy after
  * the iteration).

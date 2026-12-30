@@ -4,7 +4,7 @@ typedef struct { s32 unk_00; s32 unk_04; } State;
 typedef struct { u8 pad_00[0x68]; s32 *unk_68; State *unk_6C; u8 pad_70[0xA]; s16 unk_7A; } Object;
 typedef struct { u8 pad_00[8]; Object *unk_08; } Arg;
 
-void func_8024A970(Arg *arg0) {
+void update_actor_trigger_sequence(Arg *arg0) {
     static void *cases[] = {
         &&case_0, &&case_1, &&case_2, &&case_3, &&case_4, &&case_5
     };

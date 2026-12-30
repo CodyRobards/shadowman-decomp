@@ -1,4 +1,4 @@
-extern char D_80034B78[];
+extern char gWeaponEmitter[];
 extern s32 gCamera[];
 s32 emit_weapon_effect_toward_target();
 typedef struct { s32 a,b,c; } Words3;
@@ -7,5 +7,5 @@ void func_802876D4(void) {
     Words3 *src = (Words3 *)gCamera;
     frame.words = *(Words3 *)((s32 *)src + 9);
     frame.vec.y += *(f32 *)0x214FFC;
-    emit_weapon_effect_toward_target(D_80034B78, &frame);
+    emit_weapon_effect_toward_target(gWeaponEmitter, &frame);
 }
