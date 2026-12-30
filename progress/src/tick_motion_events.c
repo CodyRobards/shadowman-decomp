@@ -10,25 +10,31 @@ typedef struct {
 extern Ent *D_80072BA0;
 void playSound(s32, void *, s32);
 
-void tick_motion_events(Obj *obj, u8 *arg1) {
-  s32 i;
+/**
+ * For each of a node's three motion slots with a running animation, checks the slot's current motion
+ * event: when the slot time has reached the event's time, it publishes the event as the current event,
+ * plays its sound (if any) at the node's +0x24 position, runs its callback (if any), and advances to
+ * the next event.
+ */
+void tick_motion_events(Obj *obj, u8 *node) {
+  s32 slot;
 
-  for (i = 0; i < 3; i++) {
-    if (obj->ids[i] != -1) {
-      Tbl *tbl = obj->anims[obj->ids[i]].tbl;
+  for (slot = 0; slot < 3; slot++) {
+    if (obj->ids[slot] != -1) {
+      Tbl *tbl = obj->anims[obj->ids[slot]].tbl;
       if (tbl != 0) {
-        Ent *ent = &tbl->ents[obj->next[i]];
-        s32 less = obj->next[i] < tbl->count;
-        s32 t = obj->times[i];
-        if (less && t >= ent->time) {
-          D_80072BA0 = ent;
-          if (ent->sound != -1) {
-            playSound(ent->sound, arg1 + 0x24, 0);
+        Ent *event = &tbl->ents[obj->next[slot]];
+        s32 hasEvent = obj->next[slot] < tbl->count;
+        s32 elapsedTime = obj->times[slot];
+        if (hasEvent && elapsedTime >= event->time) {
+          D_80072BA0 = event;
+          if (event->sound != -1) {
+            playSound(event->sound, node + 0x24, 0);
           }
-          if (ent->fn != 0) {
-            ent->fn();
+          if (event->fn != 0) {
+            event->fn();
           }
-          obj->next[i]++;
+          obj->next[slot]++;
         }
       }
     }

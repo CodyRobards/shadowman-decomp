@@ -10,7 +10,7 @@ void open_menu_screen(void *);
 Root8A *load_and_fixup_asset(void *, s32, Blk5 *);
 void func_8022B090(void);
 void func_8022B588(void *);
-void func_8022EFF4(void *, s32, s32);
+void load_relocated_archive_entry(void *, s32, s32);
 void sweep_texture_slots(s32);
 s32 alloc_zeroed_memory(s32);
 void invoke_callback_on_flagged_objects(s32, s32, void *);
@@ -74,7 +74,7 @@ void open_menu_over_current_frame(void) {
     open_menu_screen(gMenuAssetRoot->mid);
     D_80059640 = gSceneObjectId;
     gIconIds = alloc_zeroed_memory(asset_length(gMenuArchive, 4));
-    func_8022EFF4(gMenuArchive, 4, gIconIds);
+    load_relocated_archive_entry(gMenuArchive, 4, gIconIds);
     if (flag_is_set(0xA3) != 0) {
         gMenuAssetRoot->mid->ent->flags |= 0x80;
     }

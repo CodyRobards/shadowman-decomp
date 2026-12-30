@@ -19,7 +19,7 @@ extern s32 gSaveMenuState;
 void func_8022B090(void);
 void func_8022B588(s32 *);
 void flush_menu_backdrop_cache(void);
-s32 func_8022EFF4(s32 *, s32, s32);
+s32 load_relocated_archive_entry(s32 *, s32, s32);
 u32 asset_length(s32 *, s32);
 void func_80104980(s32, s32, s32 *, s32 *);
 s32 flag_is_set(s16);
@@ -53,7 +53,7 @@ void init_level_select_menu(void)
   gCurrentViewChanged = 1;
   gCurrentView = &D_25F1E8;
   flush_menu_backdrop_cache();
-  menuIconPal = func_8022EFF4(&gMenuArchive, 5, menuAssetBase + 0x12E00);
+  menuIconPal = load_relocated_archive_entry(&gMenuArchive, 5, menuAssetBase + 0x12E00);
   entryIndex = 0;
   unlocked = 1;
   menuPreviewIcon = 0;

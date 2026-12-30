@@ -97,7 +97,7 @@ void queue_sound();
 void play_actor_anim();
 void func_80274204();
 void func_8010D9EC();
-void func_80274A90();
+void play_random_actor_anim_until_done();
 void play_script_actor_animation();
 s32 steer_actor_toward_goal();
 void func_8010E7D8();
@@ -322,7 +322,7 @@ case5_lbl:
                 D_8007B0C0->field4E = 0;
                 D_8007B0C0->field52 = 0;
             }
-            func_80274A90(2, D_800313F0, 2);
+            play_random_actor_anim_until_done(2, D_800313F0, 2);
             D_8007B0C0->field5D = 1;
             goto dispatch_end;
 case6_lbl:

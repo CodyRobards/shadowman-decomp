@@ -17,7 +17,7 @@ extern s32 gMaxVertexRange;
 extern s32 gTransitionPositions;
 extern s32 gTransitionPoints;
 
-void func_802367B4(void) {
+void alloc_transition_buffers(void) {
     gTransitionPoints = memBlockAllocZeroed(gMaxVertexRange * 0x10, 2, 0);
     gTransitionPositions = memBlockAllocZeroed(gMaxVertexRange * 6, 2, 0, gMaxVertexRange);
 }

@@ -4,7 +4,7 @@ s32 waitPiDmaDone();
 s32 flush_menu_backdrop_cache();
 s32 func_8022B090();
 s32 func_8022B588(s32 *);
-s32 func_8022EFF4(s32 *, s32, s32);
+s32 load_relocated_archive_entry(s32 *, s32, s32);
 void set_menu_entry_count(s32, s32);
 s32 set_menu_level_mode();
 s32 task_is_active(s32);
@@ -110,7 +110,7 @@ void init_menu_screen(void)
     gCurrentViewChanged = 1;
     gCurrentView = &D_25DF9C;
     flush_menu_backdrop_cache();
-    D_80074C20 = func_8022EFF4(&gMenuArchive, 1, menuAssetBase + 0x12E00);
+    D_80074C20 = load_relocated_archive_entry(&gMenuArchive, 1, menuAssetBase + 0x12E00);
     func_80104980(0x4B, menuAssetBase, &gMenuArchive, &D_8004AE18);
     set_menu_level_mode();
     {

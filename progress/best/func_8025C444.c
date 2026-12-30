@@ -22,7 +22,7 @@ void func_8025C5AC(void);
 void func_8025C5DC(void);
 void func_8025C60C(void);
 void reset_effect_state_by_game_mode(void);
-void func_8025C7C0(void);
+void activate_current_level(void);
 void func_8025C8D4(void);
 void func_8025CD54(void);
 void func_8025CE04(void);
@@ -58,7 +58,7 @@ void func_8025C444(void) {
     start_level_and_place_camera();
     D_80030C50 = 0;
     func_8025C60C();
-    func_8025C7C0();
+    activate_current_level();
     func_8025C8D4();
     func_8025CDE4();
     func_8025CE04();

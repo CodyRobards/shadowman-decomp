@@ -49,7 +49,7 @@ void apply_actor_damage(void);
 void run_actor_move_step(void);
 void set_actor_state(s32);
 void run_actor_move_command(void);
-void func_80274A90(s32, void *, s32);
+void play_random_actor_anim_until_done(s32, void *, s32);
 void play_actor_anim(s32, s32);
 u8 set_state_if_anim_done(u8);
 void start_level_entry(s32);
@@ -127,7 +127,7 @@ void update_actor_state(void) {
         run_actor_move_command();
         break;
     case 12:
-        func_80274A90(2, D_8003632C, 1);
+        play_random_actor_anim_until_done(2, D_8003632C, 1);
         break;
     case 0:
         play_actor_anim(0, 100);

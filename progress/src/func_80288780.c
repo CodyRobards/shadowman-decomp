@@ -79,7 +79,7 @@ void func_80274124(f32, s32);
 void func_80274204(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
 void decide_actor_attack_or_idle_anim(void *, s32);
-void func_80274A90(s32, void *, s32);
+void play_random_actor_anim_until_done(s32, void *, s32);
 s32 func_80274BA4(s32, void *, s32);
 void charge_or_commit_actor_attack(s32, f32);
 void try_record_aim_or_commit_attack(s32, f32);
@@ -227,7 +227,7 @@ Lcase7:
     actor_attack_nearest_visible_node(5);
     return;
 Lcase8:
-    func_80274A90(2, D_80035280, 2);
+    play_random_actor_anim_until_done(2, D_80035280, 2);
     goto Ldone;
 Lcase9:
     if (gActor->unk90 == 1) {

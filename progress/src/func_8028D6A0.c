@@ -54,7 +54,7 @@ s32 force_play_actor_anim(s32, s32);
 s32 set_state_if_anim_done(s32);
 f32 func_80272214(f32);
 f32 get_actor_yaw_difference(void);
-void func_80274A90(s32, s16 *, s32);
+void play_random_actor_anim_until_done(s32, s16 *, s32);
 void commit_actor_attack(s32);
 s32 try_record_actor_aim_points(s32, f32);
 void update_actor_attack_timers(s32);
@@ -190,7 +190,7 @@ void func_8028D6A0(void)
         set_actor_state(2);
         break;
     case 12:
-        func_80274A90(2, D_80036410, 2);
+        play_random_actor_anim_until_done(2, D_80036410, 2);
         func_8028DEC0();
         break;
     case 6:

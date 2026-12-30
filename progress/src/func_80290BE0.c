@@ -90,7 +90,7 @@ u8 attempt_actor_attack(s32);
 u8 set_state_if_anim_done(s32);
 void func_802705B8(s32);
 void actor_attack_nearest_visible_node(s32);
-void func_80274A90(s32, void *, s32);
+void play_random_actor_anim_until_done(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32);
 void func_80271370(void);
@@ -233,7 +233,7 @@ void func_80290BE0(void) {
         actor_attack_nearest_visible_node(5);
         return;
     case 12:
-        func_80274A90(2, D_80036640, 4);
+        play_random_actor_anim_until_done(2, D_80036640, 4);
         break;
     case 5:
         func_80275B40(0x18, 0x18, 0x18, 0x4B);

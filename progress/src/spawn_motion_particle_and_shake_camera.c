@@ -8,7 +8,7 @@ extern s32 gBody;
 extern s32 gCameraPos;
 extern s32 D_8007AF84;
 extern u8 *gActor;
-void func_802841B4(void)
+void spawn_motion_particle_and_shake_camera(void)
 {
   s32 sp20[4];
   s32 *p;

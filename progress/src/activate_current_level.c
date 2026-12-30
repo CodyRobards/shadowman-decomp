@@ -1,6 +1,6 @@
 s32 send_audio_sound_request(s32, s32, s32, s32);
 s32 func_80109D80(void);
-s32 func_802367B4(void);
+s32 alloc_transition_buffers(void);
 s32 reset_active_entities(void *);
 s32 call_linked_list_callbacks(s32);
 s32 update_active_camera(void);
@@ -24,8 +24,14 @@ extern s8 gSceneObjectId;
 extern s8 gMaxVertexRangeLocked;
 extern u8 gGameMode;
 
-void func_8025C7C0(void) {
-    s32 temp_v1;
+/**
+ * Activates the current level during level start: stops the looping sound unless game mode is 5, sets
+ * the active model, installs the level's entity pool (when present) and resets the active entities,
+ * allocates the transition buffers, then switches to the new current view and mode-1 camera and
+ * updates the camera.
+ */
+void activate_current_level(void) {
+    s32 entityPool;
 
     func_802D0850(&D_20A068);
     func_80109D80();
@@ -34,16 +40,16 @@ void func_8025C7C0(void) {
     }
     D_800305B0 = 0;
     set_active_model(gObjectList, gSceneObjectId, 1);
-    temp_v1 = *(s32 *)((char *)gCurrentLevel + 0x10);
-    if (temp_v1 != 0) {
-        gEntityPool = temp_v1;
+    entityPool = *(s32 *)((char *)gCurrentLevel + 0x10);
+    if (entityPool != 0) {
+        gEntityPool = entityPool;
         gEntityPoolCount = *(s16 *)((char *)gCurrentLevel + 0x1C);
         reset_active_entities(gCurrentLevel);
     }
     if (D_80030E34 >= 3 && D_80030E3C < 4) {
         D_80030E34 = D_80030E3C;
     }
-    func_802367B4();
+    alloc_transition_buffers();
     gMaxVertexRangeLocked = 1;
     gCurrentViewChanged = 1;
     gCurrentView = &D_25D6EC;

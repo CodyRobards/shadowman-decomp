@@ -179,7 +179,7 @@ u8 set_state_if_anim_done(s32);
 void load_sound_by_name(s32, char *, s32, s32);
 void func_80274204(s32);
 void func_8010D9EC(Link *, Ent *);
-void func_80274A90(s32, void *, s32);
+void play_random_actor_anim_until_done(s32, void *, s32);
 void play_script_actor_animation(Ent *, u16);
 u8 steer_actor_toward_goal(Ent *);
 s16 find_nearest_reachable_node(Vec3 *, s32, s16);
@@ -345,7 +345,7 @@ void func_80282AB0(void) {
             D_8007B1A0->m4E = 0;
             D_8007B1A0->m52 = 0;
         }
-        func_80274A90(2, &D_80033148, 4);
+        play_random_actor_anim_until_done(2, &D_80033148, 4);
         D_8007B1A0->m5D = 1;
         break;
     case 20:

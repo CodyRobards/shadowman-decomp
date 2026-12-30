@@ -23,7 +23,7 @@ M2C_UNK func_8025C5AC();                            /* extern */
 M2C_UNK func_8025C5DC();                            /* extern */
 M2C_UNK func_8025C60C();                            /* extern */
 M2C_UNK reset_effect_state_by_game_mode();                            /* extern */
-M2C_UNK func_8025C7C0();                            /* extern */
+M2C_UNK activate_current_level();                            /* extern */
 M2C_UNK func_8025C8D4();                            /* extern */
 M2C_UNK start_level_and_place_camera();                            /* extern */
 M2C_UNK func_8025CD54();                            /* extern */
@@ -87,7 +87,7 @@ void reset_state_and_start_level(void) {
     start_level_and_place_camera();
     D_80030C50 = 0;
     func_8025C60C();
-    func_8025C7C0();
+    activate_current_level();
     func_8025C8D4();
     func_8025CDE4();
     func_8025CE04();
