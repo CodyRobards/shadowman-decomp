@@ -69,7 +69,7 @@ extern s32 gEffectContactIndex;
 extern Vec3f gEffectContactPos;
 extern Ply *gCurEffectOwner;
 extern f32 gEffectDelta;
-s32 func_80241504(Vec3f *, Vec3f *, s32, Vec3f *, f32);
+s32 segment_point_within_radius(Vec3f *, Vec3f *, s32, Vec3f *, f32);
 
 /**
  * Tests the current effect owner's swept movement (position to position + velocity*delta) against a
@@ -109,7 +109,7 @@ void sweep_effect_actor_contacts(s32 callerArg, Arg1 *target)
     if (!(gActor->m44 & 0x08000000)) {
         return;
     }
-    if (func_80241504(&start, &end, ((Ent50 *)effectClass->m8)[owner->m44].m8, target, (f32)target->m64->m12) == 0) {
+    if (segment_point_within_radius(&start, &end, ((Ent50 *)effectClass->m8)[owner->m44].m8, target, (f32)target->m64->m12) == 0) {
         return;
     }
     contactList = actor->m10C;
@@ -135,7 +135,7 @@ void sweep_effect_actor_contacts(s32 callerArg, Arg1 *target)
         contactPos.x = contactPoint->pos.x;
         contactPos.y = contactPoint->pos.y;
         contactPos.z = contactPoint->pos.z;
-        if (func_80241504(&start, &end, owner->m24, &contactPos, contactRadius) != 0) {
+        if (segment_point_within_radius(&start, &end, owner->m24, &contactPos, contactRadius) != 0) {
             gEffectContactPos = contactPos;
             gEffectContactIndex = contactIndex & 0xFFFF;
             if (gEffectContactCount < 10) {

@@ -17,7 +17,7 @@ typedef struct {
 
 extern V3_802A3AD0 gParticleVelBase;
 extern char D_80036C08[];
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 
 Rec802A3AD0 *spawn_particle(s32, s32, void *);
 void *allocZeroedBlock(s32, s32, s32);
@@ -63,9 +63,9 @@ Rec802A3AD0 *spawn_swirl_particle(s32 arg0)
         r->unk72 = randomNext() % 2;
         r->unk28 = randomNext() % 360;
         if (r->unk72 == 1) {
-            r->unk28 -= D_8007DB88[1] * *(f32 *)0x21610C;
+            r->unk28 -= gEffectFrameTimes[1] * *(f32 *)0x21610C;
         } else {
-            r->unk28 += D_8007DB88[1] * *(f32 *)0x216110;
+            r->unk28 += gEffectFrameTimes[1] * *(f32 *)0x216110;
         }
     }
     return r;

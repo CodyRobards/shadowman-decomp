@@ -25,9 +25,9 @@ typedef struct { u8 type; u8 pad1[3]; u32 w : 8; u32 h : 8; u32 unk6 : 4; u32 ma
 typedef struct { u8 pad0[0x3C]; f32 rot[9]; LVec pos; } LCam;
 typedef struct { u8 b[16]; } LVtx;
 
-extern LGfx *D_8005387C;
+extern LGfx *gDisplayListPosLayer0;
 extern LGfx *gDisplayListPos;
-extern LGfx *D_800569A4;
+extern LGfx *gDisplayListPosLayer2;
 extern f32 D_80058EA8[4][4];
 extern LCam *gView;
 void convert_float_matrix_to_fixed(f32 (*)[4], void *);
@@ -35,9 +35,9 @@ void *func_8021D4C0(void);
 void *alloc_display_list(s32);
 void freeBuffer(void *);
 s32 func_802228F0(f32 *, f32 (*)[4]);
-void func_80225910(s32);
-void func_802259B0(s32);
-void func_80225A50(s32);
+void emit_othermode_layer0(s32);
+void emit_othermode_layer1(s32);
+void emit_othermode_layer2(s32);
 
 static inline void rotate(LVec *out, f32 *m, LVec *in)
 {
@@ -151,16 +151,16 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
     PKT(gfx++, 0xDF000000, 0);
     switch (tex->type) {
     case 0:
-        func_80225910(9);
-        PKT(D_8005387C++, 0xDE000000, dl);
+        emit_othermode_layer0(9);
+        PKT(gDisplayListPosLayer0++, 0xDE000000, dl);
         break;
     case 1:
-        func_802259B0(0x12);
+        emit_othermode_layer1(0x12);
         PKT(gDisplayListPos++, 0xDE000000, dl);
         break;
     case 2:
-        func_80225A50(0x24);
-        PKT(D_800569A4++, 0xDE000000, dl);
+        emit_othermode_layer2(0x24);
+        PKT(gDisplayListPosLayer2++, 0xDE000000, dl);
         break;
     }
 }

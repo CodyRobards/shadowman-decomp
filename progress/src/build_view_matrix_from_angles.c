@@ -2,7 +2,7 @@ f32 math_cos(f32);
 f32 math_sin(f32);
 typedef struct { u8 pad0[0xDC]; f32 mDC; u8 padE0[0x18]; f32 mF8; } S9D9C;
 extern S9D9C *gView;
-void func_80239D9C(f32 *arg0, f32 *arg1) {
+void build_view_matrix_from_angles(f32 *arg0, f32 *arg1) {
     f32 x0 = arg0[0];
     f32 k = *(f32 *)0x2024A8;
     f32 a0 = math_sin(x0 * k);

@@ -19,7 +19,7 @@ f32 randomScaled(f32);
 PObj *spawn_particle(PVec *, PVec *, void *);
 s32 randomNext(void);
 extern u8 D_80036D90[];
-extern PTime D_8007DB88;
+extern PTime gEffectFrameTimes;
 
 static inline u32 ftou(f32 f) { return f; }
 static inline f32 rnd(f32 s) { return randomOffset(s); }
@@ -31,7 +31,7 @@ void func_80297F98(PObj *arg0)
   u32 i;
   PObj *p;
 
-  arg0->unk54 -= D_8007DB88.unk4;
+  arg0->unk54 -= gEffectFrameTimes.unk4;
   if (arg0->unk54 <= 0.0f) {
     arg0->unk54 = 0.0f;
   }

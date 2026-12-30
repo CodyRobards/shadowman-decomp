@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8007DB88;
+extern M2C_UNK gEffectFrameTimes;
 
 void func_802B717C(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x70) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) - (arg1 * M2C_FIELD(&D_8007DB88, f32 *, 4)));
+    M2C_FIELD(arg0, f32 *, 0x70) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) - (arg1 * M2C_FIELD(&gEffectFrameTimes, f32 *, 4)));
 }
 

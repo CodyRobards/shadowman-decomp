@@ -75,7 +75,7 @@ void set_flag(s32);
 s32 flag_is_set(s32);
 void register_actor_spawn(EventActor *, s32);
 void func_80293208(EventState *);
-void *func_8029ACC8(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
+void *spawn_debris_particle(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
 void clear_slot_actors(s32);
 
 s32 func_8024423C(EventState *event)
@@ -195,7 +195,7 @@ s32 func_8024423C(EventState *event)
                         variant %= 3;
                         speed = randomScaled(*(f32 *)0x2028D0) + *(f32 *)0x2028D4;
                         size = (s32)randomNext() % 50 + 100;
-                        func_8029ACC8(6, variant, &position, &particle, &direction, &particle, speed, size);
+                        spawn_debris_particle(6, variant, &position, &particle, &direction, &particle, speed, size);
                     }
                     goto penalty;
                 } else {

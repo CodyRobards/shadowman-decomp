@@ -3,7 +3,7 @@ s32 func_8010E86C();
 s32 func_8021DD0C();
 s32 func_80225CD0();
 s32 func_80232DB0();
-s32 func_80233F78();
+s32 refresh_view_camera_matrices();
 s32 func_80239174();
 s32 func_802422FC();
 s32 func_802429C0();
@@ -71,7 +71,7 @@ void load_level(s32 levelId) {
     func_80232DB0(gLevels[levelId].unkC, gLevels[levelId].unk14);
     gActiveModelId = 0;
     func_80262CA0();
-    func_80233F78(D_80074F70);
+    refresh_view_camera_matrices(D_80074F70);
     if (gLevels[levelId].unk10 == -1) {
         D_800305A0 = 0;
     } else {

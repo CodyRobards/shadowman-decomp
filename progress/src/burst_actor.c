@@ -3,7 +3,7 @@ s32 randomNext();
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 retire_actor(void *);
-s32 func_8029ACC8(s32, s32, f32 *, f32 *, f32 *, f32 *, f32, f32);
+s32 spawn_debris_particle(s32, s32, f32 *, f32 *, f32 *, f32 *, f32, f32);
 extern s32 D_80075510;
 struct Words3
 {
@@ -16,69 +16,74 @@ inline static s32 inline_fn()
   return randomNext();
 }
 
-void burst_actor(void *arg0)
+/**
+ * On a camera impact (kind 8), plays sound 0xDF and bursts 4-15 debris particles from the actor node's
+ * position, with random velocity, rotation and spin scaled by the node's burst scale; then retires the
+ * actor unless it is the special entry stored in D_80075510.
+ */
+void burst_actor(void *entry)
 {
-  f32 sp20[3];
-  f32 sp30[3];
-  f32 sp40[3];
-  f32 sp50[4];
-  f32 temp_fs0;
-  f32 temp_fs0_2;
-  f32 temp_fs0f;
-  f32 temp_fs1;
-  f32 temp_fs1f;
-  f32 temp_fv0;
-  s32 temp_s0;
-  s32 var_s1;
-  s32 var_s2;
-  void *temp_s3;
-  int late_zero;
-  temp_s3 = *((void **) (((char *) arg0) + 8));
-  temp_fs0f = (f32) (*((u16 *) (((char *) (*((void **) (((char *) temp_s3) + 0x64)))) + 0x12)));
-  var_s2 = (s32) (temp_fs0f * (*((f32 *) 0x202C84)));
-  if (var_s2 >= 0x10)
+  f32 rotation[3];
+  f32 spin[3];
+  f32 velocity[3];
+  f32 pos[4];
+  f32 randomVelY;
+  f32 scale;
+  f32 burstScale;
+  f32 spinSpread;
+  f32 velocitySpread;
+  f32 randomRot;
+  s32 variant;
+  s32 spawned;
+  s32 particleCount;
+  void *node;
+  int zero;
+  node = *((void **) (((char *) entry) + 8));
+  burstScale = (f32) (*((u16 *) (((char *) (*((void **) (((char *) node) + 0x64)))) + 0x12)));
+  particleCount = (s32) (burstScale * (*((f32 *) 0x202C84)));
+  if (particleCount >= 0x10)
   {
-    var_s2 = 0xF;
+    particleCount = 0xF;
   }
-  if (var_s2 < 4)
+  if (particleCount < 4)
   {
-    var_s2 = 4;
+    particleCount = 4;
   }
-  playSound(0xDF, temp_s3 + 0x24, 0);
-  var_s1 = 0;
-  late_zero = 0;
-  if (var_s2 > late_zero)
+  playSound(0xDF, node + 0x24, 0);
+  spawned = 0;
+  zero = 0;
+  if (particleCount > zero)
   {
-    temp_fs1f = *((f32 *) 0x202C88);
-    temp_fs1 = *((f32 *) 0x202C8C);
+    velocitySpread = *((f32 *) 0x202C88);
+    spinSpread = *((f32 *) 0x202C8C);
     do
     {
-      sp40[0] = randomOffset(temp_fs1f);
-      temp_fs0 = randomOffset(temp_fs1f);
-      sp40[1] = temp_fs0 + randomScaled(*((f32 *) 0x202C90));
-      sp40[2] = randomOffset(temp_fs1f);
-      temp_fv0 = randomOffset(*((f32 *) 0x202C94));
-      sp20[2] = temp_fv0;
-      sp20[1] = temp_fv0;
-      sp20[0] = temp_fv0;
-      sp30[0] = randomOffset(temp_fs1);
-      sp30[1] = randomOffset(temp_fs1);
-      sp30[2] = randomOffset(temp_fs1);
-      *((struct Words3 *) sp50) = *((struct Words3 *) (((s8 *) temp_s3) + 0x24));
-      sp50[0] += randomOffset(temp_fs0f);
-      sp50[1] += randomOffset(temp_fs0f);
-      sp50[2] += randomOffset(temp_fs0f);
-      temp_s0 = inline_fn();
-      temp_s0 -= (temp_s0 / 3) * 3;
-      var_s1 += 1;
-      temp_fs0_2 = randomScaled(*((f32 *) 0x202C98)) + (*((f32 *) 0x202C9C));
-      func_8029ACC8(6, temp_s0, sp50, sp40, sp20, sp30, temp_fs0_2, (f32) ((inline_fn() % 50) + 0x64));
+      velocity[0] = randomOffset(velocitySpread);
+      randomVelY = randomOffset(velocitySpread);
+      velocity[1] = randomVelY + randomScaled(*((f32 *) 0x202C90));
+      velocity[2] = randomOffset(velocitySpread);
+      randomRot = randomOffset(*((f32 *) 0x202C94));
+      rotation[2] = randomRot;
+      rotation[1] = randomRot;
+      rotation[0] = randomRot;
+      spin[0] = randomOffset(spinSpread);
+      spin[1] = randomOffset(spinSpread);
+      spin[2] = randomOffset(spinSpread);
+      *((struct Words3 *) pos) = *((struct Words3 *) (((s8 *) node) + 0x24));
+      pos[0] += randomOffset(burstScale);
+      pos[1] += randomOffset(burstScale);
+      pos[2] += randomOffset(burstScale);
+      variant = inline_fn();
+      variant -= (variant / 3) * 3;
+      spawned += 1;
+      scale = randomScaled(*((f32 *) 0x202C98)) + (*((f32 *) 0x202C9C));
+      spawn_debris_particle(6, variant, pos, velocity, rotation, spin, scale, (f32) ((inline_fn() % 50) + 0x64));
     }
-    while (var_s1 < var_s2);
+    while (spawned < particleCount);
   }
-  if (arg0 != D_80075510)
+  if (entry != D_80075510)
   {
-    retire_actor(arg0);
+    retire_actor(entry);
   }
 }
 

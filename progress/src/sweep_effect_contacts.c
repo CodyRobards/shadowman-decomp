@@ -63,64 +63,72 @@ typedef struct
 } E6D;
 extern L6D *gCurEffectClass;
 extern A6D *gCurEffectOwner;
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 extern s32 D_800458F0;
 extern G6D gCameraMotion;
 extern C6D gCamera;
 extern u32 gEffectContactCount;
 extern E6D gEffectContacts[];
-s32 func_80241504(V6D *, V6D *, f32, V6D *, f32);
+s32 segment_point_within_radius(V6D *, V6D *, f32, V6D *, f32);
+/**
+ * Sweeps this effect's owner along its velocity (scaled by gEffectFrameTimes[1]) and tests the segment
+ * against the camera sphere and each gCameraMotion node sphere (radius from overlay constant
+ * 0x2162F4); hits within the camera-motion list are recorded as type-3 entries in gEffectContacts (max
+ * 10), with excess hits counted in the dead_count slots. Skipped unless the effect class item has flag
+ * bit 1, and unless the class type is 0x1E only when D_800458F0 == 0. If the sweep is degenerate, the
+ * end point is nudged by the constant at 0x2162F0.
+ */
 void sweep_effect_contacts(A6D *arg0)
 {
     s16 dead_count_0 = 0;
     s16 dead_count_1 = 0;
     s16 dead_count_2 = 0;
     s16 dead_count_3 = 0;
-  V6D start;
-  V6D end;
-  V6D p;
-  A6D *a = gCurEffectOwner;
-  C6D *c = &gCamera;
-  u32 i;
+  V6D sweepStart;
+  V6D sweepEnd;
+  V6D nodePos;
+  A6D *ownerEffect = gCurEffectOwner;
+  C6D *camera = &gCamera;
+  u32 motionIndex;
   if ((gCurEffectClass->items[arg0->id].flags & 2) && ((gCurEffectClass->unk0 != 0x1E) || (D_800458F0 == 0)))
   {
-    { end = a->pos;
-    start = end;
-    end.x += a->vel.x * D_8007DB88[1];
-    end.y += a->vel.y * D_8007DB88[1];
-    end.z += a->vel.z * D_8007DB88[1];
-    if (((end.x == start.x) && (end.x == start.y)) && (end.z == start.z))
+    { sweepEnd = ownerEffect->pos;
+    sweepStart = sweepEnd;
+    sweepEnd.x += ownerEffect->vel.x * gEffectFrameTimes[1];
+    sweepEnd.y += ownerEffect->vel.y * gEffectFrameTimes[1];
+    sweepEnd.z += ownerEffect->vel.z * gEffectFrameTimes[1];
+    if (((sweepEnd.x == sweepStart.x) && (sweepEnd.x == sweepStart.y)) && (sweepEnd.z == sweepStart.z))
     {
-      end.y += *((f32 *) 0x2162F0);
+      sweepEnd.y += *((f32 *) 0x2162F0);
     }
-    if (func_80241504(&start, &end, a->radius, &c->pos, c->obj->size))
+    if (segment_point_within_radius(&sweepStart, &sweepEnd, ownerEffect->radius, &camera->pos, camera->obj->size))
     {
-      P6D *q = gCameraMotion.items;
-      i = 0;
+      P6D *motionNode = gCameraMotion.items;
+      motionIndex = 0;
       if (gCameraMotion.count != 0)
       {
-        f32 r = *((f32 *) 0x2162F4);
+        f32 motionRadius = *((f32 *) 0x2162F4);
         do
         {
-          p.x = q->pos.x;
-          p.y = q->pos.y;
-          p.z = q->pos.z;
-          if (func_80241504(&start, &end, a->radius, &p, r))
+          nodePos.x = motionNode->pos.x;
+          nodePos.y = motionNode->pos.y;
+          nodePos.z = motionNode->pos.z;
+          if (segment_point_within_radius(&sweepStart, &sweepEnd, ownerEffect->radius, &nodePos, motionRadius))
           {
             if (gEffectContactCount < 10)
             {
               { gEffectContacts[gEffectContactCount].type = 3; }
-              gEffectContacts[gEffectContactCount].pos = end;
-              gEffectContacts[gEffectContactCount].index = i;
+              gEffectContacts[gEffectContactCount].pos = sweepEnd;
+              gEffectContacts[gEffectContactCount].index = motionIndex;
               gEffectContactCount++;
             } else {
                 dead_count_0++;
             }
           }
-          i++;
-          q++;
+          motionIndex++;
+          motionNode++;
         }
-        while (i < gCameraMotion.count);
+        while (motionIndex < gCameraMotion.count);
       }
     }        dead_count_1++;
         dead_count_2++;

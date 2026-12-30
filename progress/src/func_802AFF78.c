@@ -23,7 +23,7 @@ M2C_UNK spawn_effect(M2C_UNK, f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK spawn_scatter_particle(f32 *, f32 *, f32, f32, s32); /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
-extern M2C_UNK D_8007DB88;
+extern M2C_UNK gEffectFrameTimes;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x38, 0x3c, 0x40, 0x50, 0x54, 0x60, 0x64], gap at: 0x44. */
@@ -40,7 +40,7 @@ void func_802AFF78(void *arg0) {
     u32 var_s1;
 
     update_effect();
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&D_8007DB88, f32 *, 4);
+    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
     do { do { do { M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0; } while (0); } while (0); } while (0);
     if (temp_fv0 <= 0.0f) {
         do { do { do { M2C_FIELD(arg0, f32 *, 0x30) = 0.0f; } while (0); } while (0); } while (0);

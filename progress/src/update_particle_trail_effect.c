@@ -5,7 +5,7 @@ s32 build_direction_matrix(void *, f32 *);
 s32 finish_expired_effect(void *);
 s32 update_effect();
 typedef struct { f32 f0; f32 dt; } Clock;
-extern Clock D_8007DB88;
+extern Clock gEffectFrameTimes;
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad[0x33]; u8 flags; u8 pad34[0x1C]; } Rec50;
 typedef struct { u8 pad[8]; Rec50 *recs; } Tab;
@@ -40,8 +40,8 @@ void update_particle_trail_effect(Obj *effect)
   f32 particleLife;
 
   update_effect();
-  if (effect->f8->recs[effect->f44].flags & 1) effect->dir.y -= D_8007DB88.dt * 0.9f;
-  effect->f60 += D_8007DB88.dt * 0.75f;
+  if (effect->f8->recs[effect->f44].flags & 1) effect->dir.y -= gEffectFrameTimes.dt * 0.9f;
+  effect->f60 += gEffectFrameTimes.dt * 0.75f;
   if (effect->f60 > 3.0f) effect->f60 = 0.0f;
   build_direction_matrix(&effect->dir, directionMatrix);
   particleVelocity = effect->dir;
@@ -67,7 +67,7 @@ void update_particle_trail_effect(Obj *effect)
     particleLife = randomScaled(10.0f) + 10.0f;
     spawn_configured_particle(&spawnPos, &particleVelocity, 0.96f, particleLife, randomScaled(5.0f) + 2.0f, 7, 3.0f, 80.0f, 1);
   }
-  effect->f30 -= D_8007DB88.dt;
+  effect->f30 -= gEffectFrameTimes.dt;
   if (effect->f30 <= 0.0f) effect->f30 = 0.0f;
   if (effect->f30 <= 0.0f) finish_expired_effect(effect);
 }

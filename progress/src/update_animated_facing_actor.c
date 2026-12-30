@@ -44,7 +44,7 @@ extern s32 D_2158DC[];
 extern void *gView;
 extern char gCameraMotion[];
 extern f32 gCamera[];
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 /**
  * Per-frame update for the model 0x1D actor: unless flagged off, turn to face the view,
  * advance/write-wrap its animation frame (model's frame count minus one), and when its cooldown
@@ -65,7 +65,7 @@ void update_animated_facing_actor(Obj *actor)
   {
     actor->rot.y = yaw_between_points(actor, gView);
     frameLimit = func_80296698(0x1D) - 1;
-    actor->f58 += actor->f5C * D_8007DB88[1];
+    actor->f58 += actor->f5C * gEffectFrameTimes[1];
     if ((frameLimit != 0) && (((f32) frameLimit) < actor->f58))
     {
       actor->f58 = ((s32) actor->f58) % frameLimit;
@@ -107,7 +107,7 @@ void update_animated_facing_actor(Obj *actor)
     }
     else
     {
-      actor->fC -= D_8007DB88[1];
+      actor->fC -= gEffectFrameTimes[1];
     }
   }
   drawBlock.f80 = acquireObject(0x1D) + (((s32) actor->f58) * 0x10);

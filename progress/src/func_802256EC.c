@@ -1,4 +1,4 @@
-extern u32 D_800569A4;
+extern u32 gDisplayListPosLayer2;
 extern u32 D_800591E0;
 
 void func_802256EC(s32 arg0) {
@@ -17,10 +17,10 @@ void func_802256EC(s32 arg0) {
             D_800591E0 |= 0x20;
         }
         if (var_a2 != 0) {
-            temp_v0 = D_800569A4;
+            temp_v0 = gDisplayListPosLayer2;
             temp_a0 = (u32 *)temp_v0;
             temp_v0 += 8;
-            D_800569A4 = temp_v0;
+            gDisplayListPosLayer2 = temp_v0;
             temp_a0[0] = 0xD9FFFFFF;
             temp_a0[1] = var_a2;
         }

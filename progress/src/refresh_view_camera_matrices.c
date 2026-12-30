@@ -17,7 +17,7 @@ typedef struct {
 } Camera;
 void build_view_frustum_planes(void);
 void anglesToMatrix(f32 *, f32 *);
-void func_80239D9C(f32 *, f32 *);
+void build_view_matrix_from_angles(f32 *, f32 *);
 extern Camera *gView;
 
 static inline void xform(f32 *dst, f32 *v, f32 *m)
@@ -36,7 +36,7 @@ static inline void scale(Vec3f *out, Vec3f *in, f32 s)
     out->z = in->z * s;
 }
 
-void func_80233F78(Camera *cam)
+void refresh_view_camera_matrices(Camera *cam)
 {
     Vec3f work;
     f32 sx, sy;
@@ -47,7 +47,7 @@ void func_80233F78(Camera *cam)
     cam->aspect = cam->halfWidth / cam->halfHeight;
     cam->invAspect = 1.0f / cam->aspect;
     gView = cam;
-    func_80239D9C(cam->angles, cam->view);
+    build_view_matrix_from_angles(cam->angles, cam->view);
     anglesToMatrix(cam->angles, cam->inverse);
     xform((f32 *)&work, (f32 *)&cam->pos, cam->view);
     cam->viewPos.x = -work.x;

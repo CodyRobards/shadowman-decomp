@@ -1,9 +1,9 @@
 extern s32 func_80265490(void);
 extern s32 func_80108EEC(void);
-extern u32 D_80044E90;
+extern u32 gApproachPlaced;
 s32 func_80109234(void) {
     s32 index;
-    D_80044E90 = 0;
+    gApproachPlaced = 0;
     if (func_80265490()) return 0x138;
     index = (s16)func_80108EEC();
     if (index == -1) return -1;

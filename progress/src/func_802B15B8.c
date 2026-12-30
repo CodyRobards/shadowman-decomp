@@ -2,7 +2,7 @@ extern char gEffectDelta[];
 void point_in_trigger_volume(f32, f32, s32);
 void finish_expired_effect(void *);
 void update_effect();
-extern s32 D_8007DB88;
+extern s32 gEffectFrameTimes;
 
 void func_802B15B8(void *arg0) {
     f32 temp_fv0;

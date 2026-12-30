@@ -5,7 +5,7 @@ void transform_motion_point(void *, s32, void *, void *);
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 spawn_scatter_particle(f32 *, f32 *, s32, f32, s32);
 extern char gParticleVelBase[];
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 
 /**
  * Particle emitter update: scatters a spawn position around the emitter position, spawns a scatter
@@ -66,7 +66,7 @@ void update_particle_emitter(void *emitter)
         }
     }
     {
-        f32 t = *(f32 *)((char *)emitter + 0x54) - D_8007DB88[1];
+        f32 t = *(f32 *)((char *)emitter + 0x54) - gEffectFrameTimes[1];
         *(f32 *)((char *)emitter + 0x54) = t;
         if (t <= 0.0f) {
             *(f32 *)((char *)emitter + 0x54) = 0.0f;

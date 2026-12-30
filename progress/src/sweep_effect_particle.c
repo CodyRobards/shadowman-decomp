@@ -17,7 +17,7 @@ extern f32 D_8005EA40;
 extern f32 D_8005EA44;
 extern f32 D_8005EA48;
 extern f32 D_8005EA4C;
-extern Vec3f D_8007DB88;
+extern Vec3f gEffectFrameTimes;
 extern T_8006A510 gSweepState;
 extern T_8007DB78 gEffectState;
 
@@ -43,9 +43,9 @@ s32 sweep_effect_particle(Obj *particle, f32 bounceScale)
     if (moving) {
         to = particle->pos;
         from = to;
-        to.x += particle->vel.x * D_8007DB88.y;
-        to.y += particle->vel.y * D_8007DB88.y;
-        to.z += particle->vel.z * D_8007DB88.y;
+        to.x += particle->vel.x * gEffectFrameTimes.y;
+        to.y += particle->vel.y * gEffectFrameTimes.y;
+        to.z += particle->vel.z * gEffectFrameTimes.y;
         if (set_active_model(gObjectList, gActiveModelId, 0) == 0) {
             return;
         }
@@ -81,7 +81,7 @@ s32 sweep_effect_particle(Obj *particle, f32 bounceScale)
         }
     }
     if (particle->f54 != 0.0f) {
-        particle->pos.x += particle->vel.x * D_8007DB88.y;
+        particle->pos.x += particle->vel.x * gEffectFrameTimes.y;
     }
     particle->pos.y += particle->vel.y * gEffectState.f14;
     particle->pos.z += particle->vel.z * gEffectState.f14;

@@ -16,18 +16,18 @@ Gfx224 *alloc_display_list(u16);
 s32 alloc_vertices(s32);
 s32 func_802234F4(void *, s32, void *, void *, s32, s32, s32);
 s32 select_transition_faces(void *, void *, u16, s16, s32);
-void func_80225910(s32);
-void func_802259B0(s32);
-void func_80225A50(s32);
-void func_802387D8(void *);
+void emit_othermode_layer0(s32);
+void emit_othermode_layer1(s32);
+void emit_othermode_layer2(s32);
+void apply_vertex_lighting(void *);
 extern s32 D_8002C0F0;
-extern Gfx224 *D_8005387C;
+extern Gfx224 *gDisplayListPosLayer0;
 extern Gfx224 *gDisplayListPos;
-extern Gfx224 *D_800569A4;
+extern Gfx224 *gDisplayListPosLayer2;
 extern s32 D_800591A0;
 #define PKT(pkt, a, b) { Gfx224 *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
-void func_80224240(Obj224 *arg0, u8 arg1) {
+void build_transition_display_lists(Obj224 *arg0, u8 arg1) {
     Vtx224 *verts;
     s32 r;
     s32 id;
@@ -48,7 +48,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
         return;
     }
     if (rec->flags & 8) {
-        func_802387D8(arg0);
+        apply_vertex_lighting(arg0);
     }
     if (rec->lists[0] != 0) {
         Gfx224 *dl;
@@ -57,8 +57,8 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
         if (dl == NULL) {
             return;
         }
-        func_80225910(0x3F);
-        PKT(D_8005387C++, 0xDE000000, dl);
+        emit_othermode_layer0(0x3F);
+        PKT(gDisplayListPosLayer0++, 0xDE000000, dl);
         PKT(g++, 0xDA380002, &D_800591A0);
         r = func_802234F4(g, r, rec, verts, rec->counts[0], 0, 0);
         verts += rec->counts[0];
@@ -70,7 +70,7 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
         if (dl == NULL) {
             return;
         }
-        func_802259B0(0x3F);
+        emit_othermode_layer1(0x3F);
         PKT(gDisplayListPos++, 0xDE000000, dl);
         PKT(g++, 0xDA380002, &D_800591A0);
         r = func_802234F4(g, r, rec, verts, rec->counts[1], 1, 0);
@@ -83,8 +83,8 @@ void func_80224240(Obj224 *arg0, u8 arg1) {
         if (dl == NULL) {
             return;
         }
-        func_80225A50(0x3F);
-        PKT(D_800569A4++, 0xDE000000, dl);
+        emit_othermode_layer2(0x3F);
+        PKT(gDisplayListPosLayer2++, 0xDE000000, dl);
         PKT(g++, 0xDA380002, &D_800591A0);
         func_802234F4(g, r, rec, verts, rec->counts[2], 2, 0);
     }

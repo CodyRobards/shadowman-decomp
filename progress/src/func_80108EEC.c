@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0xC]; u8 *unkC; } Sub;
 typedef struct { u8 pad0[0x34]; u8 unk34[0x4C]; s32 unk80; u8 pad84[4]; Sub *unk88; } Obj;
 typedef struct { Dat *unk0; Obj *unk4; Cfg *unk8; } Ent;
 typedef struct { u8 pad0[0x16]; s16 unk16; u8 pad18[4]; Ent ent[5]; } Base;
-extern s32 D_80044E90;
+extern s32 gApproachPlaced;
 extern Base gContacts;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
@@ -21,7 +21,7 @@ s32 func_80108EEC(void) {
     u8 *a;
     Obj *b;
 
-    D_80044E90 = 0;
+    gApproachPlaced = 0;
     if (gContacts.unk16 == 0) {
         return -1;
     }

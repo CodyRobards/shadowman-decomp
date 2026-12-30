@@ -15,7 +15,7 @@ struct E802AE960 {
     V802AE960 vel;
 };
 typedef struct { f32 unk0; f32 delta; } G802AE960;
-extern G802AE960 D_8007DB88;
+extern G802AE960 gEffectFrameTimes;
 f32 randomScaled(f32);
 void update_effect(E802AE960 *);
 void spawn_glow_particle(V802AE960 *, f32, f32, s32, s32, s32);
@@ -27,7 +27,7 @@ void func_802AE960(E802AE960 *arg0) {
     V802AE960 v;
     s32 i;
 
-    arg0->timer -= D_8007DB88.delta;
+    arg0->timer -= gEffectFrameTimes.delta;
     if (arg0->timer <= 0.0f) {
         arg0->timer = 0.0f;
     }
@@ -52,7 +52,7 @@ void func_802AE960(E802AE960 *arg0) {
             trail->count = 12;
         }
     }
-    arg0->unk34 += D_8007DB88.delta * *(f32 *)0x216758;
+    arg0->unk34 += gEffectFrameTimes.delta * *(f32 *)0x216758;
     if (arg0->timer <= 0.0f) {
         if (info->done != NULL) {
             info->done(arg0);

@@ -36,7 +36,7 @@ extern Player gSweepState;
 extern Mdl *gActiveModel;
 extern s32 gMotionAccum;
 extern s32 gGroundContactState;
-extern s32 D_80044E90;
+extern s32 gApproachPlaced;
 
 static inline void rotYZ(V3 *out, V3 *in, f32 (*m)[3]) {
     out->x = in->y * m[0][1] + in->z * m[0][2];
@@ -127,7 +127,7 @@ void update_camera(void) {
                 *(f32 *)(gCameraMotion.x30 + 0x3D8) = distance;
                 start_motion(&gCamera, &gCameraMotion, 0x11, 0xA, 0, 2);
                 gGroundContactState = 0;
-                D_80044E90 = 0;
+                gApproachPlaced = 0;
                 gCamera.x10 *= K(0x2187BC);
             }
         }

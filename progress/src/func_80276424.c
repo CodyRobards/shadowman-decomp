@@ -25,10 +25,10 @@ M2C_UNK draw_object_model(void *);              /* extern */
 M2C_UNK advance_object_animation(void *);                      /* extern */
 M2C_UNK func_8023B094(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
-M2C_UNK func_8023DD00(void *, void *);              /* extern */
+M2C_UNK update_node_motions(void *, void *);              /* extern */
 M2C_UNK func_8023E2AC(void *, void *);              /* extern */
 M2C_UNK func_8023E7C4(void *, void *);              /* extern */
-M2C_UNK func_80246720(void *, void *);              /* extern */
+M2C_UNK tick_motion_events(void *, void *);              /* extern */
 s32 set_state_if_anim_done(u8);                              /* extern */
 M2C_UNK resolve_melee_hits(void *);                      /* extern */
 s32 func_802734B0(void *);                          /* extern */
@@ -248,8 +248,8 @@ void func_80276424(Obj *arg0) {
             if (D_80031211 != 0) {
                 goto part2;
             }
-            func_80246720(gActor->m10C, a);
-            func_8023DD00(a, gActor->m10C);
+            tick_motion_events(gActor->m10C, a);
+            update_node_motions(a, gActor->m10C);
         }
         advance_object_animation(a);
     }

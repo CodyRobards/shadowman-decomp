@@ -30,14 +30,14 @@ extern u8 D_8002C1BD;
 extern s32 gActiveModelId;
 extern char D_80036AF8[];
 extern s32 D_800458F0;
-extern u32 *D_8005387C;
+extern u32 *gDisplayListPosLayer0;
 extern s32 gObjectList;
 extern s32 gLevelId;
 extern s32 D_80074BF0;
 extern u8 D_8007C2E1;
 
 typedef struct { u32 w0; u32 w1; } Gfx;
-#define GFX(a, b) { Gfx *g = (*(Gfx **)&D_8005387C)++; g->w0 = (a); g->w1 = (b); }
+#define GFX(a, b) { Gfx *g = (*(Gfx **)&gDisplayListPosLayer0)++; g->w0 = (a); g->w1 = (b); }
 
 void func_8025D2AC(void) {
     func_80241EF8();

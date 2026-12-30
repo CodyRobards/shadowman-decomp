@@ -1,7 +1,7 @@
 typedef struct { s32 w[3]; } Words3;
 void *spawn_particle(s32, s32, void *);
 extern char D_80036C60[];
-void *func_8029ACC8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Words3 *arg4, Words3 *arg5, f32 arg6, f32 arg7)
+void *spawn_debris_particle(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Words3 *arg4, Words3 *arg5, f32 arg6, f32 arg7)
 {
   Words3 *temp_v0;
   temp_v0 = spawn_particle(arg2, arg3, D_80036C60);

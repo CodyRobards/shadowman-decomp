@@ -47,7 +47,7 @@ extern View8023E2AC *gView;
 extern Model8023E2AC *gActiveModel;
 extern u8 gCamera[];
 
-void func_80224240(void *, s32);
+void build_transition_display_lists(void *, s32);
 void func_802383C0(u8 *);
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
@@ -104,7 +104,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
             if (gActiveModel->flags & 8) {
                 func_802383C0((u8 *) arg0);
             }
-            func_80224240(arg0, (mask >> 1) & 1);
+            build_transition_display_lists(arg0, (mask >> 1) & 1);
         }
     }
 }

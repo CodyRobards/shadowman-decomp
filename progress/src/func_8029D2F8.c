@@ -28,7 +28,7 @@ typedef struct { u8 pad[0x14]; f32 unk14; } Time_8029D2F8;
 typedef struct { s32 pad; f32 step; } Step_8029D2F8;
 typedef struct { u8 pad[0x24]; Vec3_8029D2F8 pos; } Cam_8029D2F8;
 extern Time_8029D2F8 gEffectState;
-extern Step_8029D2F8 D_8007DB88;
+extern Step_8029D2F8 gEffectFrameTimes;
 extern Cam_8029D2F8 gCamera;
 extern s32 D_8002C6C4;
 void func_80260AAC();
@@ -43,7 +43,7 @@ void func_8029D2F8(Obj_8029D2F8 *obj)
     Vec3_8029D2F8 d;
 
     if (obj->state == 0) {
-        obj->vel.y += D_8007DB88.step * *(f32 *)0x215CB4;
+        obj->vel.y += gEffectFrameTimes.step * *(f32 *)0x215CB4;
         d.x = obj->pos.x - gCamera.pos.x;
         d.y = obj->pos.y - gCamera.pos.y;
         d.z = obj->pos.z - gCamera.pos.z;

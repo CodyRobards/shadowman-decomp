@@ -20,7 +20,7 @@ extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern s32 gOverlayEffectAngle;
 extern Color gEffectColors[4];
-extern f32 D_8007DB88[2];
+extern f32 gEffectFrameTimes[2];
 
 /**
  * Jitters an overlay effect around its base point, counts down its remaining time, then draws the
@@ -33,7 +33,7 @@ void update_and_draw_overlay_effect(Overlay *effect) {
 
     effect->x = effect->baseX + randomOffset(4.5f);
     effect->y = effect->baseY + randomOffset(4.5f);
-    effect->time -= D_8007DB88[1];
+    effect->time -= gEffectFrameTimes[1];
     if (effect->time <= 0.0f) {
         effect->time = 0.0f;
     }

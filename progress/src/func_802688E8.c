@@ -1,4 +1,4 @@
-#define GCMD(a, b) { GfxL *_g = D_8005387C++; _g->w0 = (a); _g->w1 = (b); }
+#define GCMD(a, b) { GfxL *_g = gDisplayListPosLayer0++; _g->w0 = (a); _g->w1 = (b); }
 typedef struct 
 {
   u32 w0;
@@ -32,7 +32,7 @@ typedef struct
 extern s32 gLoadedObject;
 extern s32 gActiveModelId;
 extern s32 D_800305A0;
-extern GfxL *D_8005387C;
+extern GfxL *gDisplayListPosLayer0;
 extern s32 D_8005E6F0;
 extern LvlL *gCurrentLevel;
 extern s32 gObjectList;

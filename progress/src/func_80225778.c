@@ -3,7 +3,7 @@ typedef struct
   s32 w0;
   s32 w1;
 } CursorRec8;
-extern CursorRec8 *D_8005387C;
+extern CursorRec8 *gDisplayListPosLayer0;
 typedef struct 
 {
   s32 w0;
@@ -11,7 +11,7 @@ typedef struct
 } CursorRec8_;
 extern CursorRec8_ *gDisplayListPos;
 typedef struct { s32 w0; s32 w1; } CursorRec8__;
-extern CursorRec8__ *D_800569A4;
+extern CursorRec8__ *gDisplayListPosLayer2;
 extern s32 D_800591E0;
 short func_80225778(s32 arg0)
 {
@@ -50,7 +50,7 @@ short func_80225778(s32 arg0)
     }
     if (var_a2 != 0)
     {
-      temp_v1 = D_8005387C++;
+      temp_v1 = gDisplayListPosLayer0++;
       temp_v1->w0 = 0xD9FFFFFF;
       temp_v1->w1 = var_a2;
     }
@@ -117,7 +117,7 @@ short func_80225778(s32 arg0)
     }
     if (var_a2_3 != 0)
     {
-      temp_v1_3 = D_800569A4++;
+      temp_v1_3 = gDisplayListPosLayer2++;
       temp_v1_3->w0 = 0xD9FFFFFF;
       temp_v1_3->w1 = var_a2_3;
     }

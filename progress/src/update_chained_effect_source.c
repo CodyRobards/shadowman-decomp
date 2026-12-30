@@ -24,7 +24,7 @@ void finish_expired_effect(void *);
 void update_effect(void *);
 extern u8 gParticleVelBase[];
 extern ChainClock gEffectState;
-extern ChainDelta D_8007DB88;
+extern ChainDelta gEffectFrameTimes;
 
 /**
  * Ticks one chained-copy effect source for a frame: counts down its
@@ -43,7 +43,7 @@ void update_chained_effect_source(ChainEffectSource *source) {
     f32 life;
     f32 sizeBase;
 
-    source->lifeRemaining -= D_8007DB88.delta;
+    source->lifeRemaining -= gEffectFrameTimes.delta;
     if (source->lifeRemaining <= 0.0f) {
         source->lifeRemaining = 0.0f;
     }

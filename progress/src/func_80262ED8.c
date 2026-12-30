@@ -7,7 +7,7 @@ void dispatch_camera_update(void);
 void func_80263CB0(void *);
 void update_camera_mode5(void *);
 void updateCameraShot(void *);
-void func_80233F78(void *);
+void refresh_view_camera_matrices(void *);
 void func_8021F064(void);
 extern void *gObjectList;
 extern void *gActiveModelId;
@@ -43,30 +43,30 @@ void func_80262ED8(void)
   goto Lskip;
 Lcase0:
   update_camera_mode0(&gMode0Camera);
-  func_80233F78(&gMode0Camera);
+  refresh_view_camera_matrices(&gMode0Camera);
   goto Lskip;
 Lcase1:
   func_802630C8(&D_80074F70);
-  func_80233F78(&D_80074F70);
+  refresh_view_camera_matrices(&D_80074F70);
   goto Lskip;
 Lcase2:
   func_8026304C(&D_800751C8);
-  func_80233F78(&D_800751C8);
+  refresh_view_camera_matrices(&D_800751C8);
   goto Lskip;
 Lcase3:
   dispatch_camera_update();
   goto Lskip;
 Lcase4:
   func_80263CB0(&D_800753E8);
-  func_80233F78(&D_800753E8);
+  refresh_view_camera_matrices(&D_800753E8);
   goto Lskip;
 Lcase5:
   update_camera_mode5(&D_80075078);
-  func_80233F78(&D_80075078);
+  refresh_view_camera_matrices(&D_80075078);
   goto Lskip;
 Lcase6:
   updateCameraShot(&D_80074E68);
-  func_80233F78(&D_80074E68);
+  refresh_view_camera_matrices(&D_80074E68);
   goto Lskip;
 Lcase7:
   goto Lskip;

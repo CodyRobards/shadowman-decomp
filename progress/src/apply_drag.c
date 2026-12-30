@@ -1,6 +1,6 @@
 extern char gEffectDelta[];
 typedef struct { u8 pad[0x18]; f32 x, y, z; } ScaleVector;
-extern s32 D_8007DB88;
+extern s32 gEffectFrameTimes;
 
 void apply_drag(ScaleVector *vec, f32 factor) {
     s32 ticks = (s32)(*(f32 *)((s8 *)&gEffectDelta) * *(f32 *)0x2158F8);

@@ -1,4 +1,4 @@
-extern s32 func_80241504(s32, s32, f32, void *, f32);
+extern s32 segment_point_within_radius(s32, s32, f32, void *, f32);
 extern void add_camera_shake(f32, s32, s32, s32);
 extern char gWeaponInfo[];
 extern s32 gBody;
@@ -20,7 +20,7 @@ s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
   {
     pad[0] = 0;
   }
-  if (func_80241504(arg0, arg1, a2, gCameraPos, thr) != 0)
+  if (segment_point_within_radius(arg0, arg1, a2, gCameraPos, thr) != 0)
   {
     base = gCameraMotion;
     n = *((s16 *) (base + 0x3E));
@@ -30,7 +30,7 @@ s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
       f32 y = thr;
       do {
       char *table = gWeaponInfo;
-      if (func_80241504(arg0, arg1, a2, p + 0x24, y) != 0)
+      if (segment_point_within_radius(arg0, arg1, a2, p + 0x24, y) != 0)
       {
         s32 idx = gActor[0x40];
         s32 v = table[(idx * 0x6C) + 0x24];

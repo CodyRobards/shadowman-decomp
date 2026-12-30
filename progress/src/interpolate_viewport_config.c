@@ -1,44 +1,50 @@
 typedef struct { s16 time; s16 unk2; s8 v[6]; } Key6A8;
 typedef struct { s16 unk0[5]; s16 a, b, c, d, e, f; } Out6A8;
-extern Out6A8 D_800597B0;
-void interpolate_viewport_config(Key6A8 *keys, s32 t)
+extern Out6A8 gViewportConfig;
+/**
+ * Finds the keyframe segment of the zero-terminated key list (each key: s16 time, s16 unused, six s8
+ * values) bracketing `atTime`, clamping to the first/last key outside the range, and linearly
+ * interpolates the six values into gViewportConfig fields a-f (fields e and f biased by +8). Called by
+ * set_video_mode before recalculate_vi_mode_ranges.
+ */
+void interpolate_viewport_config(Key6A8 *keys, s32 atTime)
 {
-    s32 n;
-    s32 i;
-    s32 lo;
-    s32 hi;
-    f32 frac;
+    s32 keyCount;
+    s32 idx;
+    s32 lowerIdx;
+    s32 upperIdx;
+    f32 fraction;
 
-    hi = lo = 0;
-    D_800597B0.a = 0;
-    D_800597B0.b = 0;
-    D_800597B0.c = 0;
-    D_800597B0.d = 0;
-    for (i = 0; keys[i].time != 0; i++) {
+    upperIdx = lowerIdx = 0;
+    gViewportConfig.a = 0;
+    gViewportConfig.b = 0;
+    gViewportConfig.c = 0;
+    gViewportConfig.d = 0;
+    for (idx = 0; keys[idx].time != 0; idx++) {
     }
-    n = i;
-    if (t < keys[0].time) {
-        lo = hi = 0;
+    keyCount = idx;
+    if (atTime < keys[0].time) {
+        lowerIdx = upperIdx = 0;
     }
-    if (t >= keys[n - 1].time) {
-        lo = hi = n - 1;
+    if (atTime >= keys[keyCount - 1].time) {
+        lowerIdx = upperIdx = keyCount - 1;
     }
-    for (i = 0; i < n - 1; i++) {
-        if (t >= keys[i].time && t < keys[i + 1].time) {
-            lo = i;
-            hi = i + 1;
+    for (idx = 0; idx < keyCount - 1; idx++) {
+        if (atTime >= keys[idx].time && atTime < keys[idx + 1].time) {
+            lowerIdx = idx;
+            upperIdx = idx + 1;
         }
     }
-    if (hi == lo) {
-        frac = 0.0f;
+    if (upperIdx == lowerIdx) {
+        fraction = 0.0f;
     } else {
-        frac = (f32) (t - keys[lo].time) / (f32) (keys[hi].time - keys[lo].time);
+        fraction = (f32) (atTime - keys[lowerIdx].time) / (f32) (keys[upperIdx].time - keys[lowerIdx].time);
     }
-    D_800597B0.a = keys[lo].v[0] + frac * (keys[hi].v[0] - keys[lo].v[0]);
-    D_800597B0.b = keys[lo].v[1] + frac * (keys[hi].v[1] - keys[lo].v[1]);
-    D_800597B0.c = keys[lo].v[2] + frac * (keys[hi].v[2] - keys[lo].v[2]);
-    D_800597B0.d = keys[lo].v[3] + frac * (keys[hi].v[3] - keys[lo].v[3]);
-    D_800597B0.e = (keys[lo].v[4] + 8) + frac * (keys[hi].v[4] - keys[lo].v[4]);
-    D_800597B0.f = (keys[lo].v[5] + 8) + frac * (keys[hi].v[5] - keys[lo].v[5]);
+    gViewportConfig.a = keys[lowerIdx].v[0] + fraction * (keys[upperIdx].v[0] - keys[lowerIdx].v[0]);
+    gViewportConfig.b = keys[lowerIdx].v[1] + fraction * (keys[upperIdx].v[1] - keys[lowerIdx].v[1]);
+    gViewportConfig.c = keys[lowerIdx].v[2] + fraction * (keys[upperIdx].v[2] - keys[lowerIdx].v[2]);
+    gViewportConfig.d = keys[lowerIdx].v[3] + fraction * (keys[upperIdx].v[3] - keys[lowerIdx].v[3]);
+    gViewportConfig.e = (keys[lowerIdx].v[4] + 8) + fraction * (keys[upperIdx].v[4] - keys[lowerIdx].v[4]);
+    gViewportConfig.f = (keys[lowerIdx].v[5] + 8) + fraction * (keys[upperIdx].v[5] - keys[lowerIdx].v[5]);
 }
 

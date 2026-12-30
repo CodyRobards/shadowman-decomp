@@ -1,5 +1,5 @@
-extern float D_8007DB88[2];
-#define gEffectDelta D_8007DB88[1]
+extern float gEffectFrameTimes[2];
+#define gEffectDelta gEffectFrameTimes[1]
 s32 buildRotationMatrix();
 s32 draw_object();
 s32 acquireObject();

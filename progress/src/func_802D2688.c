@@ -7,7 +7,7 @@ extern s32 D_8007C308;
 extern f32 D_8007C30C;
 extern f32 D_8007C310;
 extern f32 D_8007C314;
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 
 void transform_vector_by_matrix(f32, f32, f32, f32 *, void *);
 

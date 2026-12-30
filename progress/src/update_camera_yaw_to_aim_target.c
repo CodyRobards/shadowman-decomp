@@ -15,6 +15,12 @@ static inline f32 distSq_C49AC(V3_C49AC *a, V3_C49AC *b) {
     return x * x + y * y + z * z;
 }
 
+/**
+ * Called from a camera-mode update (unless button 0x8000 is held): validates the two aim targets by
+ * their sub-object state field (1 = active), copies the valid ones to D_8004EC88, picks the nearer
+ * one's position, and writes the normalized yaw angle from the camera position to that target into the
+ * camera yaw field at gCamera+0x1C.
+ */
 void update_camera_yaw_to_aim_target(void) {
     f32 __repair_pin_0 = 0.0f;
     V3_C49AC pos;

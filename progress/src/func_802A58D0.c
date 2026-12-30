@@ -5,7 +5,7 @@ s32 transform_motion_point(s32 *, s32, s32 *, void *);
 s32 spawnEffect(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 gParticleVelBase;
 extern s32 gCameraMotion;
-extern s32 D_8007DB88;
+extern s32 gEffectFrameTimes;
 void func_802A58D0(void *arg0)
 {
   f32 sp30[3];
@@ -33,7 +33,7 @@ void func_802A58D0(void *arg0)
   sp30[2] = randomOffset(temp_fs0);
   sp30[1] = -(randomScaled(*((f32 *) 0x216278)) + (*((f32 *) 0x21627C)));
   spawnEffect(arg0, sp30, 0.95f, 6.0f, *((f32 *) 0x216280), 0x1C, (f32) (randomNext() % 3), 0, 0xFF, 0, 2);
-  temp_fv0 = (*((f32 *) (((char *) arg0) + 0x54))) - (*((f32 *) (((char *) (&D_8007DB88)) + 4)));
+  temp_fv0 = (*((f32 *) (((char *) arg0) + 0x54))) - (*((f32 *) (((char *) (&gEffectFrameTimes)) + 4)));
   *((f32 *) (((char *) arg0) + 0x54)) = temp_fv0;
   if (temp_fv0 <= 0.0f)
   {

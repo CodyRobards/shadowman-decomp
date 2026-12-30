@@ -1,6 +1,6 @@
 typedef struct { f32 x, y, z; } Vec1504;
 
-s32 func_80241504(Vec1504 *a, Vec1504 *b, f32 r1, Vec1504 *p, f32 r2) {
+s32 segment_point_within_radius(Vec1504 *a, Vec1504 *b, f32 r1, Vec1504 *p, f32 r2) {
     f32 dist;
     f32 abx, aby, abz;
     f32 dx, dy, dz;

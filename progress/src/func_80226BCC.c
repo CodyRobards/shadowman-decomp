@@ -8,9 +8,9 @@ s32 alloc_vertices(s16);
 s32 func_802228F0(void *, f32 (*)[4]);
 s32 func_802262A4(Gfx80226BCC *, s32, s32, s16);
 void func_80226B74();
-extern Gfx80226BCC *D_8005387C;
+extern Gfx80226BCC *gDisplayListPosLayer0;
 extern Gfx80226BCC *gDisplayListPos;
-extern Gfx80226BCC *D_800569A4;
+extern Gfx80226BCC *gDisplayListPosLayer2;
 extern u16 D_800591F0;
 extern u16 D_800591F2;
 extern u16 D_800591F4;
@@ -47,7 +47,7 @@ void func_80226BCC(void)
         if (start == NULL) {
             return;
         }
-        CMD(D_8005387C++, 0xDE000000, start);
+        CMD(gDisplayListPosLayer0++, 0xDE000000, start);
         CMD(dl++, 0xDA380000, mtx);
         s = func_802262A4(dl, s, arg, D_80059400);
     }
@@ -65,7 +65,7 @@ void func_80226BCC(void)
         if (start == NULL) {
             return;
         }
-        CMD(D_800569A4++, 0xDE000000, start);
+        CMD(gDisplayListPosLayer2++, 0xDE000000, start);
         CMD(dl++, 0xDA380000, mtx);
         func_802262A4(dl, s, arg, D_80059404);
     }

@@ -1,88 +1,110 @@
-typedef struct Node9BF8 { u8 unk0[8]; s32 unk8; u8 unkC[8]; u8 unk14; } Node9BF8;
-typedef struct { Node9BF8 *stack[10]; Node9BF8 *cur; u8 unk2C[4]; Node9BF8 *next; s16 sp; u16 flags; s16 alpha; } Obj9BF8;
-void exit_menu(Obj9BF8 *, Node9BF8 *);
-void enter_menu(Obj9BF8 *, Node9BF8 *);
-s32 current_menu_item_is_valid(Node9BF8 *);
-s32 resolve_current_menu_item(Node9BF8 *);
+typedef struct Menu {
+    u8 pad00[8];
+    s32 currentItem; /* +0x08: selected menu item, stored as an integer */
+    u8 pad0C[8];
+    u8 flags; /* +0x14: bit 1 set means this menu is not pushed on the stack below */
+} Menu;
+typedef struct MenuState {
+    Menu *stack[10];
+    Menu *cur;
+    u8 pad2C[4];
+    Menu *next;
+    s16 sp;
+    u16 flags;
+    s16 alpha;
+} MenuState;
+void exit_menu(MenuState *, Menu *);
+void enter_menu(MenuState *, Menu *);
+s32 current_menu_item_is_valid(Menu *);
+s32 resolve_current_menu_item(Menu *);
 extern s8 D_8002C1BC;
 extern u16 D_80052776;
 
-static inline Node9BF8 *advance9BF8(Obj9BF8 *o) {
-    Node9BF8 *n = o->next;
-    o->cur = n;
-    return n;
+/* Makes the pending menu the current one and returns it. */
+static inline Menu *advance_to_next_menu(MenuState *menuState) {
+    Menu *nextMenu = menuState->next;
+    menuState->cur = nextMenu;
+    return nextMenu;
 }
 
-Node9BF8 *advance_menu_state(Obj9BF8 *o) {
-    Node9BF8 *node = o->cur;
+/**
+ * Advances the menu state machine by one step and returns the current menu.
+ * Handles the fade-in ramp (flag 0x100: alpha climbs to 0xFF, then the flag
+ * clears), stopping (0x10), replacing the current menu (0x40), opening the
+ * next menu while pushing the current one on the stack (0x20), closing to
+ * the next menu (0x8), and the final open/pop/close requests (0x1 fade out
+ * the current menu, 0x4 pop the stack, 0x2 open the next menu). Whenever a
+ * new menu becomes current, its selected item is re-resolved if needed.
+ */
+Menu *advance_menu_state(MenuState *menuState) {
+    Menu *currentMenu = menuState->cur;
 
-    if (o->flags & 0x100) {
-        o->alpha += D_80052776 * 16;
-        if (o->alpha >= 0xFF) {
-            o->alpha = 0xFF;
-            o->flags &= ~0x100;
+    if (menuState->flags & 0x100) {
+        menuState->alpha += D_80052776 * 16;
+        if (menuState->alpha >= 0xFF) {
+            menuState->alpha = 0xFF;
+            menuState->flags &= ~0x100;
         } else {
-            if (node == 0) {
-                node = o->next;
+            if (currentMenu == 0) {
+                currentMenu = menuState->next;
             }
-            return node;
+            return currentMenu;
         }
     }
-    if (o->flags & 0x10) {
-        exit_menu(o, node);
-        o->flags = 0;
+    if (menuState->flags & 0x10) {
+        exit_menu(menuState, currentMenu);
+        menuState->flags = 0;
         return 0;
     }
-    if (o->flags & 0x40) {
-        exit_menu(o, node);
-        node = advance9BF8(o);
-        o->flags &= 0xFF3F;
-        if (current_menu_item_is_valid(node) == 0) {
-            node->unk8 = resolve_current_menu_item(node);
+    if (menuState->flags & 0x40) {
+        exit_menu(menuState, currentMenu);
+        currentMenu = advance_to_next_menu(menuState);
+        menuState->flags &= 0xFF3F;
+        if (current_menu_item_is_valid(currentMenu) == 0) {
+            currentMenu->currentItem = resolve_current_menu_item(currentMenu);
         }
-    } else if (o->flags & 0x20) {
-        if (node != 0) {
-            exit_menu(o, node);
-            if (!(node->unk14 & 2) && !(o->flags & 0x200)) {
-                o->stack[o->sp++] = o->cur;
+    } else if (menuState->flags & 0x20) {
+        if (currentMenu != 0) {
+            exit_menu(menuState, currentMenu);
+            if (!(currentMenu->flags & 2) && !(menuState->flags & 0x200)) {
+                menuState->stack[menuState->sp++] = menuState->cur;
             }
-            o->flags &= 0xFDFF;
+            menuState->flags &= 0xFDFF;
         }
-        node = advance9BF8(o);
-        o->flags &= 0xFF5F;
-        if (current_menu_item_is_valid(node) == 0) {
-            node->unk8 = resolve_current_menu_item(node);
+        currentMenu = advance_to_next_menu(menuState);
+        menuState->flags &= 0xFF5F;
+        if (current_menu_item_is_valid(currentMenu) == 0) {
+            currentMenu->currentItem = resolve_current_menu_item(currentMenu);
         }
     }
-    if (o->flags & 8) {
-        if (o->flags & 0x400) {
-            o->flags = (o->flags | 0x880) & 0xFBFF;
+    if (menuState->flags & 8) {
+        if (menuState->flags & 0x400) {
+            menuState->flags = (menuState->flags | 0x880) & 0xFBFF;
             D_8002C1BC = 1;
         } else {
-            o->flags &= 0xFF77;
-            exit_menu(o, node);
-            node = advance9BF8(o);
-            enter_menu(o, node);
-            if (current_menu_item_is_valid(node) == 0) {
-                node->unk8 = resolve_current_menu_item(node);
+            menuState->flags &= 0xFF77;
+            exit_menu(menuState, currentMenu);
+            currentMenu = advance_to_next_menu(menuState);
+            enter_menu(menuState, currentMenu);
+            if (current_menu_item_is_valid(currentMenu) == 0) {
+                currentMenu->currentItem = resolve_current_menu_item(currentMenu);
             }
-            o->next = 0;
+            menuState->next = 0;
         }
     }
-    if (o->flags & 1) {
-        o->flags = (o->flags & 0xFFFE) | 0x190;
-        o->next = 0;
-        o->alpha = 0;
-    } else if (o->flags & 4) {
-        o->flags = (o->flags & 0xFFFB) | 0x1C0;
-        o->next = o->stack[--o->sp];
-        enter_menu(o, o->next);
-        o->alpha = 0;
-    } else if (o->flags & 2) {
-        o->flags = (o->flags & 0xFFFD) | 0x1A0;
-        enter_menu(o, o->next);
-        o->alpha = 0;
+    if (menuState->flags & 1) {
+        menuState->flags = (menuState->flags & 0xFFFE) | 0x190;
+        menuState->next = 0;
+        menuState->alpha = 0;
+    } else if (menuState->flags & 4) {
+        menuState->flags = (menuState->flags & 0xFFFB) | 0x1C0;
+        menuState->next = menuState->stack[--menuState->sp];
+        enter_menu(menuState, menuState->next);
+        menuState->alpha = 0;
+    } else if (menuState->flags & 2) {
+        menuState->flags = (menuState->flags & 0xFFFD) | 0x1A0;
+        enter_menu(menuState, menuState->next);
+        menuState->alpha = 0;
     }
-    return node;
+    return currentMenu;
 }
-

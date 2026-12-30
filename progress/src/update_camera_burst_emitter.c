@@ -29,7 +29,7 @@ DebrisA4940 *spawn_effect_at(Vec3A4940 *, Vec3A4940 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
 extern Vec3A4940 gParticleVelBase;
 extern Vec3A4940 gCamera;
-extern FrameTimeA4940 D_8007DB88;
+extern FrameTimeA4940 gEffectFrameTimes;
 
 /* Per-frame update of the camera-attached burst emitter. Each frame it
  * derives a burst count from its accumulating time; while the delay is
@@ -157,9 +157,9 @@ void update_camera_burst_emitter(EmitterA4940 *emitter)
     }
     else
     {
-        emitter->delay = delayNow - D_8007DB88.dt;
+        emitter->delay = delayNow - gEffectFrameTimes.dt;
     }
-    emitter->time = emitter->time + D_8007DB88.dt;
+    emitter->time = emitter->time + gEffectFrameTimes.dt;
     if (emitter->state == 2)
     {
         start_screen_fade(1, 5, 0xFF, 0xFF, 0xFF);

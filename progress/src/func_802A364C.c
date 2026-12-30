@@ -15,7 +15,7 @@ f32 randomScaled(f32);
 M2C_UNK transform_motion_point(M2C_UNK *, s32, s32, void *);
 M2C_UNK spawnEffect(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern M2C_UNK gCameraMotion;
-extern M2C_UNK D_8007DB88;
+extern M2C_UNK gEffectFrameTimes;
 void func_802A364C(void *arg0) {
     f32 __repair_fzero = 0.0f;
     f32 sp30[3]; f32 temp_fs0; f32 temp_fv0;
@@ -26,7 +26,7 @@ void func_802A364C(void *arg0) {
     { f32 __unused = 0.0f; (void)__unused; }
     { f32 t = (f32)(randomNext()%3); __repair_rows: { spawnEffect(arg0,sp30,0.999f,0.8f,temp_fs0,0x1C,t,0x80,0x80,0x80,3); } }
     if(0) goto __repair_rows;
-    temp_fv0=M2C_FIELD(arg0,f32 *,0x54)-M2C_FIELD(&D_8007DB88,f32 *,4);
+    temp_fv0=M2C_FIELD(arg0,f32 *,0x54)-M2C_FIELD(&gEffectFrameTimes,f32 *,4);
     M2C_FIELD(arg0,f32 *,0x54)=temp_fv0;
     if(temp_fv0<=0.0f) M2C_FIELD(arg0,f32 *,0x54)=__repair_fzero;
 }

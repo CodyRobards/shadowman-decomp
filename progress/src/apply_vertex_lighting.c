@@ -24,6 +24,14 @@ static inline void dot387D8(s8 *n, f32 *d, f32 *out, f32 k) {
     *out *= k;
 }
 
+/**
+ * Computes a packed RGBA colour for every vertex of the instance's model: ambient terms
+ * (gVertexAmbientR/G/B) plus the directional light term (vertex normal dotted with gVertexLightDir,
+ * scaled by the constant at 0x202478 and gVertexDirLightR/G/B) plus each point light in
+ * gVertexPointLights (falloff = dot * light scale), each channel clamped to 255. Afterwards applies
+ * either active spot light (gActorSpotLightActive / gFixedSpotLightActive) to the instance shades.
+ * Called while drawing a model instance.
+ */
 void apply_vertex_lighting(Obj387D8 *obj) {
     s16 loop_literal0;
     Vtx387D8 *v = obj->model->verts;

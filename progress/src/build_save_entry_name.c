@@ -1,7 +1,7 @@
 u8 func_802D9F5C(u8);
 extern u8 D_2D706C[];
 
-void func_802DA198(void *arg0, u8 *arg1) {
+void build_save_entry_name(void *arg0, u8 *arg1) {
     u8 *var_s0;
     u8 *temp_s3;
     u8 *var_s1;

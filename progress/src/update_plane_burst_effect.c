@@ -39,7 +39,7 @@ void finish_expired_effect(PlaneBurstEffect *);
 void play_sound_by_index(PlaneBurstEffect *, s32);
 void update_effect(PlaneBurstEffect *);
 extern s32 gParticleVelBase;
-extern EffectDeltaClock D_8007DB88;
+extern EffectDeltaClock gEffectFrameTimes;
 /**
  * Per-frame update for an effect that trails scatter particles and bursts
  * when it crosses a plane. Moves the effect and ticks its lifetime down,
@@ -62,7 +62,7 @@ void update_plane_burst_effect(PlaneBurstEffect *effect)
   f32 adjusted;
   u32 burstIndex;
   update_effect(effect);
-  effect->lifetime -= D_8007DB88.delta;
+  effect->lifetime -= gEffectFrameTimes.delta;
   if (effect->lifetime <= 0.0f)
   {
     effect->lifetime = 0.0f;

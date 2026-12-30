@@ -26,11 +26,11 @@ M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK advance_object_animation(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023B094(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_8023DD00(M2C_UNK *, s32);              /* extern */
+M2C_UNK update_node_motions(M2C_UNK *, s32);              /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8023E2AC(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8023E7C4(M2C_UNK *, f32 *);            /* extern */
-M2C_UNK func_80246720(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK tick_motion_events(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_802477A0();                   /* extern */
 s32 func_80265490();                                /* extern */
 M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
@@ -410,7 +410,7 @@ block_19:
                 gInputHeld &= ~0x300;
                 gInputPressed &= ~0x300;
             }
-            func_8023DD00((M2C_UNK *)&gCamera, gCamera.state);
+            update_node_motions((M2C_UNK *)&gCamera, gCamera.state);
             D_8007BDA8 = gCamera.previous;
             sp20 = gPrevCameraPos;
             gPrevCameraPos = gCamera.position;
@@ -523,7 +523,7 @@ block_19:
             }
             gInputHeld = temp_s6;
             gInputPressed = temp_s7;
-            func_80246720((M2C_UNK *)&gCameraMotion, (M2C_UNK *)&gCamera);
+            tick_motion_events((M2C_UNK *)&gCameraMotion, (M2C_UNK *)&gCamera);
             var_v1 = 0;
             if (M2C_FIELD(&D_80052770, s32 *, 4) > 0) {
                 temp_f3_2 = *(f32 *)0x218198;

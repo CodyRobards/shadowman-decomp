@@ -8,7 +8,7 @@ extern Glob802972BC gEffectState;
 void trace_collision(Vec802972BC *, Vec802972BC *, f32);
 void func_80296F90(Obj802972BC *, s32);
 
-void func_802972BC(Obj802972BC *arg0) {
+void move_object_with_collision(Obj802972BC *arg0) {
     Vec802972BC start;
     Vec802972BC end;
 

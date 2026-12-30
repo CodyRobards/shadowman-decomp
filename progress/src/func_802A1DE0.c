@@ -46,7 +46,7 @@ void draw_object(Rec_802A1DE0 *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
 extern Entry_802A1DE0 gModelTable[];
-extern Time_802A1DE0 D_8007DB88;
+extern Time_802A1DE0 gEffectFrameTimes;
 
 void func_802A1DE0(Obj_802A1DE0 *obj)
 {
@@ -58,7 +58,7 @@ void func_802A1DE0(Obj_802A1DE0 *obj)
     f32 limit_2;
     f32 limit_3;
 
-    obj->unk_54 -= D_8007DB88.unk_4;
+    obj->unk_54 -= gEffectFrameTimes.unk_4;
     if (obj->unk_54 <= 0.0f) {
         obj->unk_54 = 0.0f;
     }

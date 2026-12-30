@@ -16,7 +16,7 @@ extern s8 D_8002C1BC;
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 D_80052778;
-extern Gfx2 *D_8005387C;
+extern Gfx2 *gDisplayListPosLayer0;
 extern u8 D_80059540[];
 extern s32 gIconIds;
 extern s32 D_80059648;
@@ -28,10 +28,10 @@ void func_80228904(void) {
 
     func_80230DF8(0x10);
     func_8022F084();
-    temp_v0 = D_8005387C++;
+    temp_v0 = gDisplayListPosLayer0++;
     temp_v0->w0 = 0xD9FFFFFF;
     temp_v0->w1 = 0x200404;
-    temp_v0 = D_8005387C++;
+    temp_v0 = gDisplayListPosLayer0++;
     temp_v0->w0 = 0xE200001C;
     temp_v0->w1 = 0x0F0A4000;
     func_8021FDEC(0, 0, gScreenWidth, gScreenHeight, menuAssetBase, 0, 0, 2, D_80059540[0x50], D_80059540[0x50], D_80059540[0x50], 0xFF);

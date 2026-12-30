@@ -1,5 +1,5 @@
 void draw_model_with_view_matrix();
-void func_80224240();
+void build_transition_display_lists();
 void func_802245B8();
 s32 transform_and_project_vertices();
 extern s32 gLoadedObject;
@@ -47,7 +47,7 @@ void project_and_draw_model(Obj *arg0, s32 arg1) {
             arg1 = 1;
             break;
         }
-        func_80224240(arg0, arg1 & 0xFF);
+        build_transition_display_lists(arg0, arg1 & 0xFF);
     }
 }
 

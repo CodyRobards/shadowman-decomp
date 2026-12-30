@@ -7,7 +7,7 @@ f32 func_8023B800();
 s32 add_camera_shake(f32, void *, s32, s32);
 s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char gCameraPos[];
-extern char D_8007DB88[];
+extern char gEffectFrameTimes[];
 inline static float inline_fn(f32 arg0, f32 arg1)
 {
   return ((*((f32 *) 0x215ED8)) - arg0) * arg1;

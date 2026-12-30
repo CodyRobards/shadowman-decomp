@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8005387C;
+extern void *gDisplayListPosLayer0;
 extern void *gDisplayListPos;
-extern void *D_800569A4;
+extern void *gDisplayListPosLayer2;
 extern s32 D_800591E0;
 
 void func_80225AF0(s32 arg0) {
@@ -39,7 +39,7 @@ void func_80225AF0(s32 arg0) {
             D_800591E0 &= ~8;
         }
         if (var_a2 != 0) {
-            __base_D_8005387C = &D_8005387C;
+            __base_D_8005387C = &gDisplayListPosLayer0;
             temp_a0 = (*(struct Packet { s32 w[2]; } *volatile *)__base_D_8005387C)++;
             M2C_FIELD(temp_a0, s32 *, 0) = (s32) ((~var_a2 & 0xFFFFFF) | 0xD9000000);
             M2C_FIELD(temp_a0, s32 *, 4) = 0;
@@ -73,7 +73,7 @@ void func_80225AF0(s32 arg0) {
             D_800591E0 &= ~0x20;
         }
         if (var_a2_3 != 0) {
-            __base_D_800569A4 = &D_800569A4;
+            __base_D_800569A4 = &gDisplayListPosLayer2;
             temp_a0_3 = (*(struct Packet { s32 w[2]; } *volatile *)__base_D_800569A4)++;
             M2C_FIELD(temp_a0_3, s32 *, 0) = (s32) ((~var_a2_3 & 0xFFFFFF) | 0xD9000000);
             M2C_FIELD(temp_a0_3, s32 *, 4) = 0;

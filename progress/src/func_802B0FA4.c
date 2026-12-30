@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK finish_expired_effect(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
-extern M2C_UNK D_8007DB88;
+extern M2C_UNK gEffectFrameTimes;
 
 void func_802B0FA4(void *arg0) {
     f32 temp_fv0;
 
     update_effect();
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&D_8007DB88, f32 *, 4);
+    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
     M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
     if (temp_fv0 <= 0.0f) {
         M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;

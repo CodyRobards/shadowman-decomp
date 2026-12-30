@@ -14,7 +14,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 f32 randomOffset(f32); s32 finish_expired_effect(void*); s32 update_effect(); s32 func_802A7E94(void*,s32*,f32,s32,s32,s32,s32);
-extern s32 gParticleVelBase; extern void *gView; extern s32 D_8007DB88;
+extern s32 gParticleVelBase; extern void *gView; extern s32 gEffectFrameTimes;
 typedef struct {f32 x,y,z;} R;
 void func_802B4E28(void *arg0) {
 s32 *base; f32 temp_f0,temp_f20,temp_f21,temp_f22,temp_f22_2,temp_f2,temp_f5; void *temp_v0; f32 temp;

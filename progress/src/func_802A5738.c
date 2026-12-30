@@ -6,7 +6,7 @@ s32 transform_motion_point(void *, s32, void *, void *);
 s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char gParticleVelBase[];
 extern char gCameraMotion[];
-extern char D_8007DB88[];
+extern char gEffectFrameTimes[];
 void func_802A5738(void *arg0)
 {
   f32 sp30[3];

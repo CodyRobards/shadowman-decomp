@@ -36,7 +36,7 @@ typedef struct {
 } Arg802D0614;
 s32 func_80104E4C(s32 *, s32, s32);
 int func_80104EA4(char *);
-s32 func_802316D4();
+s32 compute_group_bounds();
 s32 func_80232DD0();
 s32 func_80232E84();
 s32 func_8023301C();
@@ -76,7 +76,7 @@ void func_802D0614(s32 arg0, s32 arg1, Obj802D0614 *arg2, Arg802D0614 *arg3)
     func_80233094(arg2->unk24, arg2->unk38);
     func_80104E4C(D_8005E9FC, gModelEntries[arg0].unk18, 0);
     func_802330F0(arg2->unk28, arg2->unk3A);
-    func_802316D4(arg2);
+    compute_group_bounds(arg2);
     gModelEntries[arg0].unk1C = arg1;
     arg2->unk3E = 1;
     func_80104E4C(D_8005E9FC, saved, 0);

@@ -20,7 +20,7 @@ typedef struct { u8 pad0[0x22]; s16 unk22; } Anim_BD98;
 typedef struct { f32 x, y; } Pair_BD98;
 
 extern World_BD98 gContacts;
-extern s32 D_80044E90;
+extern s32 gApproachPlaced;
 extern Mode_BD98 gActorSlots;
 extern Trace_BD98 gSweepState;
 extern Anim_BD98 gCameraMotion;
@@ -57,7 +57,7 @@ void try_player_approach(void)
     f32 angle;
     f32 yaw;
 
-    if (!gContacts.list.enabled || !gContacts.list.count || D_80044E90) {
+    if (!gContacts.list.enabled || !gContacts.list.count || gApproachPlaced) {
         return;
     }
     player = &gCamera;

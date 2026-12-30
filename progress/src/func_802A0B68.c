@@ -6,7 +6,7 @@ f32 func_8023B800(void *, s32 *);
 s32 add_camera_shake(f32, void *, s32, s32);
 s32 func_802A0D54(void *);
 extern u8 gCameraPos[];
-extern u8 D_8007DB88[];
+extern u8 gEffectFrameTimes[];
 struct Vec3
 {
   s32 x;

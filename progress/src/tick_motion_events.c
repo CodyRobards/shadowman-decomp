@@ -10,7 +10,7 @@ typedef struct {
 extern Ent *D_80072BA0;
 void playSound(s32, void *, s32);
 
-void func_80246720(Obj *obj, u8 *arg1) {
+void tick_motion_events(Obj *obj, u8 *arg1) {
   s32 i;
 
   for (i = 0; i < 3; i++) {

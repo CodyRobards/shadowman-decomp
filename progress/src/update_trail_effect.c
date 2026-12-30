@@ -43,7 +43,7 @@ typedef struct {
     char pad0[0x4];
     f32 m4;            /* frame step, the gEffectDelta symbol at 0x8007DB8C */
 } Rec_func_802A9950_D_8007DB88;
-extern Rec_func_802A9950_D_8007DB88 D_8007DB88;
+extern Rec_func_802A9950_D_8007DB88 gEffectFrameTimes;
 typedef struct {
     char pad0[0x328];
     void *m328;        /* -> per-effect parameter block, +0x1C is the damping scale */
@@ -99,7 +99,7 @@ void update_trail_effect(Rec_func_802A9950_arg0 *arg0)
     trail = arg0->mC;
     update_effect(arg0);
     if (M2C_FIELD((void *) (uintptr_t) ((arg0->m44 * 0x50) + M2C_FIELD(arg0->m8, s32 *, 8)), u8 *, 0x33) & 1) {
-        arg0->m70 = (f32) (arg0->m70 - (D_8007DB88.m4 * *(f32 *)0x21643C));
+        arg0->m70 = (f32) (arg0->m70 - (gEffectFrameTimes.m4 * *(f32 *)0x21643C));
     }
     arg0->m84 = (f32) (arg0->m84 + arg0->m90);
     arg0->m88 = (f32) (arg0->m88 + arg0->m94);
@@ -152,7 +152,7 @@ void update_trail_effect(Rec_func_802A9950_arg0 *arg0)
             }
         }
     }
-    newSpeed = arg0->m30 - D_8007DB88.m4;
+    newSpeed = arg0->m30 - gEffectFrameTimes.m4;
     arg0->m30 = newSpeed;
     if (newSpeed <= 0.0f) {
         arg0->m30 = 0.0f;

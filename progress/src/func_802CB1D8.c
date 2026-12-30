@@ -27,7 +27,7 @@ s32 update_contact_camera_effects(void);
 f32 trace_horiz_clearance(Vec3 *);
 f32 trace_vert_clearance(Vec3 *);
 f32 get_camera_downward_trace(Vec3 *);
-f32 func_802CA6E0(Vec3 *);
+f32 trace_camera_sweep2_clearance(Vec3 *);
 f32 func_802CB0EC(void);
 
 void func_802CB1D8(void) {
@@ -163,7 +163,7 @@ void func_802CB1D8(void) {
             }
         }
     } else if ((flags & 8) && right && left) {
-        if (func_802CA6E0(&gCameraPos) != 0.0f) {
+        if (trace_camera_sweep2_clearance(&gCameraPos) != 0.0f) {
             start_motion((u8 *)&gCameraPos - 0x24, &gCameraMotion, 0x1D, 0xA, 0x28, 2);
         }
     }

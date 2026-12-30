@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80233F78(M2C_UNK *);                   /* extern */
+M2C_UNK refresh_view_camera_matrices(M2C_UNK *);                   /* extern */
 extern s32 gCameraShotTicks;
 extern M2C_UNK D_80074E68;
 extern s32 gCameraMode;
@@ -22,7 +22,7 @@ extern s32 gCameraModeIndex;
 void func_8026413C(s32 arg0) {
     gCameraMode = arg0;
     gCameraShotTicks = 0;
-    func_80233F78(&D_80074E68);
+    refresh_view_camera_matrices(&D_80074E68);
     gCameraModeIndex = 7;
     gAltViewActive = 0;
 }

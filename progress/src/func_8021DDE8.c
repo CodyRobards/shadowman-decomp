@@ -6,13 +6,13 @@ extern u32 gFrameBuffers[];
 extern u32 menuAssetBase;
 extern s32 D_800591E0;
 extern GfxCmd *D_80053878;
-extern GfxCmd *D_8005387C;
+extern GfxCmd *gDisplayListPosLayer0;
 extern GfxCmd *D_80053880;
 extern GfxCmd *D_80053884;
 extern GfxCmd *gDisplayListPos;
 extern GfxCmd *D_8005699C;
 extern GfxCmd *D_800569A0;
-extern GfxCmd *D_800569A4;
+extern GfxCmd *gDisplayListPosLayer2;
 extern GfxCmd *D_800569A8;
 
 #define GCMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
@@ -25,24 +25,24 @@ void func_8021DDE8(void)
     GfxCmd *r;
     s32 i = gFrameBufferIndex;
 
-    D_8005387C = D_80053910[i].main;
+    gDisplayListPosLayer0 = D_80053910[i].main;
     q = D_80053910[i].second;
-    D_80053880 = D_8005387C;
-    D_80053878 = D_8005387C + 0x200;
+    D_80053880 = gDisplayListPosLayer0;
+    D_80053878 = gDisplayListPosLayer0 + 0x200;
     D_8005699C = q;
     D_80053884 = q + 0x80;
     gDisplayListPos = q;
-    D_800569A4 = (r = D_80053910[i].third);
+    gDisplayListPosLayer2 = (r = D_80053910[i].third);
     D_800569A8 = r;
     D_800569A0 = r + 0x80;
-    GCMD(D_8005387C++, 0xDB060000, 0);
-    GCMD(D_8005387C++, 0xDB060004, gFrameBuffers[i]);
-    GCMD(D_8005387C++, 0xDB060008, menuAssetBase);
-    GCMD(D_8005387C++, 0xE7000000, 0);
+    GCMD(gDisplayListPosLayer0++, 0xDB060000, 0);
+    GCMD(gDisplayListPosLayer0++, 0xDB060004, gFrameBuffers[i]);
+    GCMD(gDisplayListPosLayer0++, 0xDB060008, menuAssetBase);
+    GCMD(gDisplayListPosLayer0++, 0xE7000000, 0);
     GCMD(gDisplayListPos++, 0xE7000000, 0);
     GCMD(gDisplayListPos++, 0xE3001001, 0);
     RMODE(gDisplayListPos++, 0x504A50, 0x504240);
     GCMD(gDisplayListPos++, 0xE3001801, 0x80);
-    GCMD(D_800569A4++, 0xE7000000, 0);
-    RMODE(D_800569A4++, 0x553078, 0x553048);
+    GCMD(gDisplayListPosLayer2++, 0xE7000000, 0);
+    RMODE(gDisplayListPosLayer2++, 0x553078, 0x553048);
 }

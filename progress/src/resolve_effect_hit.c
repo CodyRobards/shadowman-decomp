@@ -11,7 +11,7 @@ extern f32 gFacePlaneX;
 extern s32 gActiveModel;
 extern s8 gEffectBounced;
 extern EffectBank *gCurEffectClass;
-extern Vec3f D_8007DB88;
+extern Vec3f gEffectFrameTimes;
 void play_effect_sound(Effect *, s32);
 void setup_face_plane(s32);
 
@@ -38,9 +38,9 @@ void resolve_effect_hit(Effect *effect, Hit *hit)
     if (gCurEffectClass->types[effect->type].flags & 2) {
         stepEnd = effect->pos;
         stepStart = stepEnd;
-        stepX = effect->vel.x * D_8007DB88.y;
-        stepY = effect->vel.y * D_8007DB88.y;
-        stepZ = effect->vel.z * D_8007DB88.y;
+        stepX = effect->vel.x * gEffectFrameTimes.y;
+        stepY = effect->vel.y * gEffectFrameTimes.y;
+        stepZ = effect->vel.z * gEffectFrameTimes.y;
         stepEnd.x += stepX; stepEnd.y += stepY; stepEnd.z += stepZ;
  stepLen = sqrtf(stepX * stepX + stepY * stepY + stepZ * stepZ);
         moveDir.x = effect->vel.x / stepLen;

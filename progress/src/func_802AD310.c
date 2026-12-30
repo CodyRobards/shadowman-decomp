@@ -5,7 +5,7 @@ f32 randomOffset(f32);                             /* extern */
 s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32); /* extern */
 s32 finish_expired_effect(void *);                      /* extern */
 s32 update_effect();                            /* extern */
-extern s32 D_8007DB88;
+extern s32 gEffectFrameTimes;
 
 void func_802AD310(void *arg0) {
     f32 sp18[3];
@@ -16,7 +16,7 @@ void func_802AD310(void *arg0) {
     void *temp_v0;
 
     update_effect();
-    temp_fv0 = (*(f32 *)((char *)(arg0) + 0x30)) - (*(f32 *)((char *)(&D_8007DB88) + 4));
+    temp_fv0 = (*(f32 *)((char *)(arg0) + 0x30)) - (*(f32 *)((char *)(&gEffectFrameTimes) + 4));
     (*(f32 *)((char *)(arg0) + 0x30)) = temp_fv0;
     if (temp_fv0 <= 0.0f) {
         (*(f32 *)((char *)(arg0) + 0x30)) = 0.0f;

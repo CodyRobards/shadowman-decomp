@@ -2,7 +2,7 @@ typedef struct { s32 unk0; s32 unk4; } S_802259B0;
 extern S_802259B0 *gDisplayListPos;
 extern s32 D_800591E0;
 
-void func_802259B0(s32 arg0) {
+void emit_othermode_layer1(s32 arg0) {
     s32 var_a2;
     S_802259B0 *temp_a0;
     if (arg0 & 0x12) {

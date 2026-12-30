@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x18]; s32 kind; } T73;
 typedef struct { u8 pad0[0x78]; s32 type; u8 pad7C[4]; f32 a, b, c; s32 d, e; u8 pad94[4]; T73 *obj; f32 f; } H73;
 typedef struct { u8 type; s32 d; s32 e; f32 a, b, c; T73 *obj; s32 pad1C; f32 f; } E73;
 extern L73 *gCurEffectClass;
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 extern s32 gObjectList;
 extern s32 gActiveModelId;
 extern s32 gTraceMode;
@@ -32,9 +32,9 @@ void raycast_effect_contacts(A73 *arg0) {
     if (flags != 0) {
         end = arg0->pos;
         start = end;
-        end.x += arg0->vel.x * D_8007DB88[1];
-        end.y += arg0->vel.y * D_8007DB88[1];
-        end.z += arg0->vel.z * D_8007DB88[1];
+        end.x += arg0->vel.x * gEffectFrameTimes[1];
+        end.y += arg0->vel.y * gEffectFrameTimes[1];
+        end.z += arg0->vel.z * gEffectFrameTimes[1];
         if (start.x == end.x && start.y == end.y && start.z == end.z) {
             end.y += *(f32 *)0x216304;
         }

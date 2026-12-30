@@ -1,4 +1,4 @@
-extern struct { f32 a; f32 b; } D_8007DB88;
+extern struct { f32 a; f32 b; } gEffectFrameTimes;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 f32 math_cos(f32);
@@ -24,7 +24,7 @@ void draw_effect_sprite(Obj_9FE00 *o)
 
   o->x = o->cx + randomOffset(4.5f);
   o->y = o->cy + randomOffset(4.5f);
-  o->left -= D_8007DB88.b;
+  o->left -= gEffectFrameTimes.b;
   if (o->left <= 0.0f) {
     o->left = 0.0f;
   }

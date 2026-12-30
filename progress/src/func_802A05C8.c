@@ -3,13 +3,13 @@ f32 randomScaled(f32);
 s32 point_hits_box_list(void *, f32, s32);
 void *spawn_particle(void *, s32, s32 *);
 extern s32 D_80036D10;
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 typedef struct { char pad[12]; f32 scale; char pad2[0x44]; f32 timer; } TimerActor;
 typedef struct { char pad[0x4C]; f32 a; char pad2[4]; f32 b; s32 c; f32 d; } SpawnActor;
 
 void func_802A05C8(TimerActor *actor) {
     f32 timer = actor->timer;
-    f32 step = D_8007DB88[1];
+    f32 step = gEffectFrameTimes[1];
     SpawnActor *spawn;
 
     if (timer <= step) {

@@ -18,9 +18,9 @@ s32 func_8021D4C0();
 LGfx *alloc_display_list();
 s32 func_802234F4();
 extern s32 D_8002C0F0;
-extern LGfx *D_8005387C;
+extern LGfx *gDisplayListPosLayer0;
 extern LGfx *gDisplayListPos;
-extern LGfx *D_800569A4;
+extern LGfx *gDisplayListPosLayer2;
 extern s32 gView;
 
 #define CMD(pkt, a, b) { LGfx *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
@@ -69,7 +69,7 @@ void draw_model_with_view_matrix(LObj *obj, u8 mode)
     return;
   }
   if (rec->flags.uh & 8) {
-    func_802387D8(obj);
+    apply_vertex_lighting(obj);
   }
   if (func_802228F0(gView + 0x3C, mf) == 0) {
     return;
@@ -80,7 +80,7 @@ void draw_model_with_view_matrix(LObj *obj, u8 mode)
     return;
   }
   convert_float_matrix_to_fixed(mf, fixedMatrix);
-  if (rec->m40) { LGfx *dl; dl = alloc_display_list(rec->m40); gfxCursor = dl; if (dl == 0) { return; } func_80225910(0x3F); CMD(D_8005387C++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m46, 0, 1); vertCursor += rec->m46 * 0x12; }
-  if (rec->m42) { LGfx *dl; dl = alloc_display_list(rec->m42); gfxCursor = dl; if (dl == 0) { return; } func_802259B0(0x3F); CMD(gDisplayListPos++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m48, 1, 1); vertCursor += rec->m48 * 0x12; }
-  if (rec->m44) { LGfx *dl; dl = alloc_display_list(rec->m44); gfxCursor = dl; if (dl == 0) { return; } func_80225A50(0x3F); CMD(D_800569A4++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m4A, 2, 1); vertCursor += rec->m4A * 0x12; }
+  if (rec->m40) { LGfx *dl; dl = alloc_display_list(rec->m40); gfxCursor = dl; if (dl == 0) { return; } emit_othermode_layer0(0x3F); CMD(gDisplayListPosLayer0++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m46, 0, 1); vertCursor += rec->m46 * 0x12; }
+  if (rec->m42) { LGfx *dl; dl = alloc_display_list(rec->m42); gfxCursor = dl; if (dl == 0) { return; } emit_othermode_layer1(0x3F); CMD(gDisplayListPos++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m48, 1, 1); vertCursor += rec->m48 * 0x12; }
+  if (rec->m44) { LGfx *dl; dl = alloc_display_list(rec->m44); gfxCursor = dl; if (dl == 0) { return; } emit_othermode_layer2(0x3F); CMD(gDisplayListPosLayer2++, 0xDE000000, dl); CMD(gfxCursor++, 0xDA380000, fixedMatrix); vertexBuffer = func_802234F4(gfxCursor, vertexBuffer, rec, vertCursor, rec->m4A, 2, 1); vertCursor += rec->m4A * 0x12; }
 }

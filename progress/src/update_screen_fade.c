@@ -14,9 +14,9 @@ extern f32 gTriggerFadeColor;
 extern u16 D_8002D47A;
 extern u16 D_8002D47E;
 extern f32 D_002027D0;
-extern GfxW *D_8005387C;
+extern GfxW *gDisplayListPosLayer0;
 extern GfxW *gDisplayListPos;
-extern GfxW *D_800569A4;
+extern GfxW *gDisplayListPosLayer2;
 extern s32 gCurrentLevel;
 extern f32 *gView;
 extern u8 D_8006A99C[];
@@ -56,21 +56,21 @@ void update_screen_fade(void) {
         D_8002D2B8 = 0;
     }
     if (!(D_8006A9AC & 1) && (D_8002C0F0 & 0x40) && gFreezeUpdates == 0) {
-        GFX(D_8005387C, 0xE3000A01, 0x100000);
-        GFX(D_8005387C, 0xE200001C, 0xC8112230);
+        GFX(gDisplayListPosLayer0, 0xE3000A01, 0x100000);
+        GFX(gDisplayListPosLayer0, 0xE200001C, 0xC8112230);
         GFX(gDisplayListPos, 0xE200001C, 0xC8104A50);
-        GFX(D_800569A4, 0xE200001C, 0xC8113078);
-        GFX(D_8005387C, 0xFC127FFF, 0xFFFFF238);
-        GFX(D_8005387C, 0xF8000000, (D_8006A99C[0] << 24) | (D_8006A99C[1] << 16) | (D_8006A99C[2] << 8) | 0xFF);
-        GFX(D_8005387C, 0xDB080000, (D_8002D47A << 16) | D_8002D47E);
-        GFX(D_8005387C, 0xD9FFFFFF, 0x210005);
-        GFX(D_8005387C, 0xE7000000, 0);
+        GFX(gDisplayListPosLayer2, 0xE200001C, 0xC8113078);
+        GFX(gDisplayListPosLayer0, 0xFC127FFF, 0xFFFFF238);
+        GFX(gDisplayListPosLayer0, 0xF8000000, (D_8006A99C[0] << 24) | (D_8006A99C[1] << 16) | (D_8006A99C[2] << 8) | 0xFF);
+        GFX(gDisplayListPosLayer0, 0xDB080000, (D_8002D47A << 16) | D_8002D47E);
+        GFX(gDisplayListPosLayer0, 0xD9FFFFFF, 0x210005);
+        GFX(gDisplayListPosLayer0, 0xE7000000, 0);
         D_8002C1BD = 1;
         return;
     }
     D_8002C1BD = 0;
-    GFX(D_8005387C, 0xD9FFFFFF, 0x200005);
-    GFX(D_8005387C, 0xE200001C, 0x552230);
-    GFX(D_8005387C, 0xFC121824, 0xFF33FFFF);
+    GFX(gDisplayListPosLayer0, 0xD9FFFFFF, 0x200005);
+    GFX(gDisplayListPosLayer0, 0xE200001C, 0x552230);
+    GFX(gDisplayListPosLayer0, 0xFC121824, 0xFF33FFFF);
     GFX(gDisplayListPos, 0xFC121824, 0xFF33FFFF);
 }

@@ -11,7 +11,7 @@ Obj45 *func_802A16D4(void *, void *, f32, void *);
 Part45 *func_802AAD2C(void *, void *, s32, void *, s32);
 extern s32 D_21782C;
 extern s32 gParticleVelBase;
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 extern V45 D_2158D0;
 
 void func_802A45B4(Self45 *arg0) {
@@ -23,7 +23,7 @@ void func_802A45B4(Self45 *arg0) {
     Obj45 *obj;
 
 
-    arg0->timer -= D_8007DB88[1];
+    arg0->timer -= gEffectFrameTimes[1];
     if (arg0->timer <= 0.0f) {
         arg0->timer = 0.0f;
     }

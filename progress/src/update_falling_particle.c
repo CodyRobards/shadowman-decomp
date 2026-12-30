@@ -49,14 +49,14 @@ typedef struct
 } Info_9CD30;
 extern Timer_9CD30 gEffectState;
 extern Info_9CD30 gModelTable[];
-void func_802972BC(Obj_9CD30 *);
+void move_object_with_collision(Obj_9CD30 *);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
 void build_euler_matrix(Vec_9CD30 *, f32 (*)[3]);
 void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(Draw_9CD30 *, s32, s32, s32);
-void func_8029CD30(Obj_9CD30 *obj)
+void update_falling_particle(Obj_9CD30 *obj)
 {
   Draw_9CD30 d;
   f32 m[4][3];
@@ -68,7 +68,7 @@ void func_8029CD30(Obj_9CD30 *obj)
   }
   if (obj->state == 0)
   {
-    func_802972BC(obj);
+    move_object_with_collision(obj);
     obj->vy -= gEffectState.dt * (*((f32 *) 0x215C70));
   }
   else

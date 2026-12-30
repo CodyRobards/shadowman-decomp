@@ -36,7 +36,7 @@ inline static int inline_fn(int arg0)
   return arg0;
 }
 
-void func_802316D4(Mdl316D4 *m)
+void compute_group_bounds(Mdl316D4 *m)
 {
   s32 i;
   s32 j;

@@ -37,7 +37,7 @@ u8 *acquireObject(s32);
 extern u8 *gLoadedObject;
 extern f32 gYawMatrix[3][3];
 extern Vec3F *gView;
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 inline static void mtxVec(f32 m00, f32 (*m)[3], Vec3F *out, Vec3F *in)
 {
   f32 x = in->x;
@@ -57,7 +57,7 @@ inline static ExpandingQuadSource *inline_fn(ExpandingQuadSource *obj)
  * Effect drawer for an expanding ground quad (reached through the effect
  * dispatch table). Each call grows the quad: halfSize increases by
  * growthStep, which itself is scaled, and lifeRemaining ticks down by the
- * effect clock delta (D_8007DB88[1]), clamped at 0. If four vertices can
+ * effect clock delta (gEffectFrameTimes[1]), clamped at 0. If four vertices can
  * be allocated and texture object 0x15 acquired, the four y=0 corners at
  * +/-halfSize are rotated by yawAngle, moved to pos relative to the view,
  * given UVs from the object's texel size, and queued as one primitive.
@@ -76,7 +76,7 @@ void draw_expanding_effect_quad(ExpandingQuadSource *obj)
   f32 m00;
   obj->halfSize = obj->halfSize + obj->growthStep;
   obj->growthStep = obj->growthStep * (*((f32 *) 0x215940));
-  obj->lifeRemaining = inline_fn(obj)->lifeRemaining - D_8007DB88[1];
+  obj->lifeRemaining = inline_fn(obj)->lifeRemaining - gEffectFrameTimes[1];
   if (obj->lifeRemaining <= 0.0f)
   {
     obj->lifeRemaining = 0.0f;

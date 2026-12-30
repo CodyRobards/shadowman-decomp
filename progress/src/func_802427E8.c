@@ -1,7 +1,7 @@
 typedef struct { u32 w0; u32 w1; } Gfx;
 extern s32 D_8002C0F0;
 extern u8 D_8002C1BD;
-extern Gfx *D_8005387C;
+extern Gfx *gDisplayListPosLayer0;
 extern Gfx *gDisplayListPos;
 extern s32 D_8006A9AC;
 extern u8 gFreezeUpdates;
@@ -13,7 +13,7 @@ void func_802427E8(void) {
         p = gDisplayListPos++; p->w0 = 0xE7000000; p->w1 = 0;
         q = gDisplayListPos++; q->w0 = 0xE3000A01; q->w1 = 0;
         r = gDisplayListPos++; r->w0 = 0xE200001C; r->w1 = 0x504A50;
-        s = D_8005387C++; s->w0 = 0xFC127FFF; s->w1 = -0xDC8;
+        s = gDisplayListPosLayer0++; s->w0 = 0xFC127FFF; s->w1 = -0xDC8;
         t = gDisplayListPos++; t->w0 = 0xD9FEFFFF; t->w1 = 0;
         u = gDisplayListPos++; u->w0 = 0xE7000000; u->w1 = 0;
     }

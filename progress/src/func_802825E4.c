@@ -16,7 +16,7 @@ s32 randomNext();                                /* extern */
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 f32 randomOffset(f32);                             /* extern */
 f32 randomScaled(f32);                             /* extern */
-M2C_UNK func_8029ACC8(M2C_UNK, M2C_UNK, f32 *, f32 *, s32 *, f32 *, f32, f32); /* extern */
+M2C_UNK spawn_debris_particle(M2C_UNK, M2C_UNK, f32 *, f32 *, s32 *, f32 *, f32, f32); /* extern */
 M2C_UNK play_indexed_sound(f32 *, M2C_UNK);              /* extern */
 extern void *gBody;
 
@@ -44,7 +44,7 @@ void func_802825E4(void) {
     sp50[0] = randomOffset(temp_fs0_2);
     sp50[1] = randomOffset(temp_fs0_2);
     sp50[2] = randomOffset(temp_fs0_2);
-    func_8029ACC8(0x1A, 0, sp20, sp30, sp40, sp50, *(f32 *)0x214BF4, (f32) ((randomNext() % 450) + 0x352));
+    spawn_debris_particle(0x1A, 0, sp20, sp30, sp40, sp50, *(f32 *)0x214BF4, (f32) ((randomNext() % 450) + 0x352));
     play_indexed_sound(sp20, 0x28);
 }
 

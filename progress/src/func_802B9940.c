@@ -3,7 +3,7 @@ typedef struct { f32 cur; f32 total; } Timer;
 typedef struct { u8 pad0[0x3E]; s16 count; } Model;
 typedef struct { s32 unk0; u8 pad4[4]; s32 unk8; u8 padC[4]; u32 type; u8 pad14[2]; u8 unk16; u8 pad17[0xD]; Timer *timer; } Effect;
 typedef struct { u8 pad0[0x10C]; Model *model; } Actor;
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 s8 *setMem(void *, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
@@ -49,7 +49,7 @@ void func_802B9940(Effect *arg0, Actor *arg1) {
                     }
                 }
             }
-            timer->cur -= D_8007DB88[1];
+            timer->cur -= gEffectFrameTimes[1];
         }
     } else {
         func_802BA2B0(4, arg0->unk0, arg0->unk8);

@@ -1,4 +1,4 @@
-extern float D_8007DB88[2];
+extern float gEffectFrameTimes[2];
 extern s32 gView;
 f32 yaw_between_points(void *, s32);
 s32 set_model_color();
@@ -38,7 +38,7 @@ void func_802A06B8(char *arg0)
 f32 __repair_phase_v;
   f32 lim;
   { v = ((*((f32 *) (arg0 + 0x58))));
- v += ((*((f32 *) (arg0 + 0x5C))) * D_8007DB88[1]); }
+ v += ((*((f32 *) (arg0 + 0x5C))) * gEffectFrameTimes[1]); }
   lim = *((f32 *) 0x215EBC);
   *((f32 *) (arg0 + 0x58)) = v;
   if (lim < v)

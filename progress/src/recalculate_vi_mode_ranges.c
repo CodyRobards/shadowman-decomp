@@ -17,7 +17,7 @@ typedef struct {
 } View_91C;
 extern u16 gScreenWidth, gScreenHeight;
 extern View_91C *gCurrentViMode;
-extern Cfg_91C D_800597B0;
+extern Cfg_91C gViewportConfig;
 
 void recalculate_vi_mode_ranges(s32 x, s32 y, s32 z, s32 w)
 {
@@ -26,13 +26,13 @@ void recalculate_vi_mode_ranges(s32 x, s32 y, s32 z, s32 w)
     s32 q, n, h;
     View_91C *p = gCurrentViMode;
 
-    x = -(x + D_800597B0.x);
-    z = -(z + D_800597B0.z);
+    x = -(x + gViewportConfig.x);
+    z = -(z + gViewportConfig.z);
     d = p->depth;
     oldD = d;
     old[0] = r[0] = p->range0;
-    y = -(y + D_800597B0.y);
-    w = -(w + D_800597B0.w);
+    y = -(y + gViewportConfig.y);
+    w = -(w + gViewportConfig.w);
     h = gScreenWidth;
     n = gScreenHeight;
     old[1] = r[1] = p->range1;

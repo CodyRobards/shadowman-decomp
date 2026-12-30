@@ -65,7 +65,7 @@ extern s32 D_80052760, gFrameTicks;
 extern void (*D_80052778)(void);
 extern f32 D_80052780[16], D_800527C0, D_800527C4;
 extern s32 D_80053860;
-extern Gfx *D_8005387C, *gDisplayListPos;
+extern Gfx *gDisplayListPosLayer0, *gDisplayListPos;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
 extern s32 D_800591E0;
 extern Vec3f *gView;
@@ -102,9 +102,9 @@ void func_8021D5A0(void)
         D_80052760 = 0;
         D_800591E0 &= ~0x3F;
 
-        gCmd(D_8005387C++, 0xDE000000, (u32)&D_8002C120);
-        gCmd(D_8005387C++, 0xDC080008, (u32)&gViewport);
-        gCmd(D_8005387C++, 0xED000000,
+        gCmd(gDisplayListPosLayer0++, 0xDE000000, (u32)&D_8002C120);
+        gCmd(gDisplayListPosLayer0++, 0xDC080008, (u32)&gViewport);
+        gCmd(gDisplayListPosLayer0++, 0xED000000,
              (((s32)(gScreenWidth * (4.0f)) & 0xFFF) << 12) |
              ((s32)(gScreenHeight * (4.0f)) & 0xFFF));
         func_80222A14();
@@ -115,19 +115,19 @@ void func_8021D5A0(void)
                       90.0f / aspect, aspect, D_800527C4, D_800527C0, 1.0f);
         convert_float_matrix_to_fixed(D_80053888[gFrameBufferIndex].proj, &D_80053888[gFrameBufferIndex]);
 
-        gCmd(D_8005387C++, 0xDB0E0000, D_80053888[gFrameBufferIndex].persp);
-        gCmd(D_8005387C++, 0xDA380007, (u32)&D_80053888[gFrameBufferIndex]);
+        gCmd(gDisplayListPosLayer0++, 0xDB0E0000, D_80053888[gFrameBufferIndex].persp);
+        gCmd(gDisplayListPosLayer0++, 0xDA380007, (u32)&D_80053888[gFrameBufferIndex]);
         func_80113B7C(D_80052780, 1.0f, 1.0f, -1.0f);
         identity = func_8021D4C0();
         convert_float_matrix_to_fixed(D_80052780, identity);
 
-        gCmd(D_8005387C++, 0xDA380003, (u32)identity);
-        gCmd(D_8005387C++, 0xE3000A01, 0);
-        gCmd(D_8005387C++, 0xD7000002, 0x80008000);
-        gCmd(D_8005387C++, 0xFC121824, 0xFF33FFFF);
-        gCmd(D_8005387C++, 0xE3001001, 0x8000);
+        gCmd(gDisplayListPosLayer0++, 0xDA380003, (u32)identity);
+        gCmd(gDisplayListPosLayer0++, 0xE3000A01, 0);
+        gCmd(gDisplayListPosLayer0++, 0xD7000002, 0x80008000);
+        gCmd(gDisplayListPosLayer0++, 0xFC121824, 0xFF33FFFF);
+        gCmd(gDisplayListPosLayer0++, 0xE3001001, 0x8000);
         if (D_8002C1BE != 0) {
-            gCmd(D_8005387C++, 0xE3001201, 0);
+            gCmd(gDisplayListPosLayer0++, 0xE3001201, 0);
         }
         if (D_80052778 != NULL) {
             D_80052778();

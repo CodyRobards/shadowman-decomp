@@ -1,4 +1,4 @@
-void func_802316D4(void *);
+void compute_group_bounds(void *);
 
 void compute_shape_bounds(void *arg0, void *arg1)
 {
@@ -129,7 +129,7 @@ void compute_shape_bounds(void *arg0, void *arg1)
       var_a3_2 = ((s32) (temp_fv0_6 - temp_fv0f_3)) | 0x80000000;
     }
     *((s16 *) (((char *) arg1) + 6)) = (s16) var_a3_2;
-    func_802316D4(arg0);
+    compute_group_bounds(arg0);
   }
 }
 

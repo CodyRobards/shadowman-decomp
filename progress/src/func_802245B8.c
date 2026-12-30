@@ -10,9 +10,9 @@ typedef struct {
 extern s32 gView;
 extern s32 gLightCount;
 extern u32 gLoadedObject;
-extern Gfx_802245B8 *D_8005387C;
+extern Gfx_802245B8 *gDisplayListPosLayer0;
 extern Gfx_802245B8 *gDisplayListPos;
-extern Gfx_802245B8 *D_800569A4;
+extern Gfx_802245B8 *gDisplayListPosLayer2;
 s32 func_802228F0(s32, f32 *);
 void *func_8021D4C0(void);
 void convert_float_matrix_to_fixed(f32 *, void *);
@@ -21,9 +21,9 @@ Gfx_802245B8 *func_80238A54(Gfx_802245B8 *, f32 *);
 void func_802255D4(u16);
 void func_80225660(u16);
 void func_802256EC(u16);
-void func_80225910(u16);
-void func_802259B0(u16);
-void func_80225A50(u16);
+void emit_othermode_layer0(u16);
+void emit_othermode_layer1(u16);
+void emit_othermode_layer2(u16);
 
 #define CMD(pkt, a, b) { Gfx_802245B8 *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
@@ -72,21 +72,21 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
     if ((obj->flags.word & 0x7F) == 1) {
         if (obj->dl40 != 0) {
             func_802255D4(a);
-            func_80225910(b);
-            CMD(D_8005387C++, 0xDE000000, dl);
-            CMD(D_8005387C++, 0xDE000000, obj->dl40);
+            emit_othermode_layer0(b);
+            CMD(gDisplayListPosLayer0++, 0xDE000000, dl);
+            CMD(gDisplayListPosLayer0++, 0xDE000000, obj->dl40);
         }
         if (obj->dl44 != 0) {
             func_80225660(a);
-            func_802259B0(b);
+            emit_othermode_layer1(b);
             CMD(gDisplayListPos++, 0xDE000000, dl);
             CMD(gDisplayListPos++, 0xDE000000, obj->dl44);
         }
         if (obj->dl48 != 0) {
             func_802256EC(a);
-            func_80225A50(b);
-            CMD(D_800569A4++, 0xDE000000, dl);
-            CMD(D_800569A4++, 0xDE000000, obj->dl48);
+            emit_othermode_layer2(b);
+            CMD(gDisplayListPosLayer2++, 0xDE000000, dl);
+            CMD(gDisplayListPosLayer2++, 0xDE000000, obj->dl48);
         }
     }
 }

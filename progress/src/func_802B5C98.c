@@ -1,4 +1,4 @@
-extern f32 D_8007DB88[];
+extern f32 gEffectFrameTimes[];
 s32 finish_expired_effect();
 s32 play_sound_by_index();
 s32 update_effect();
@@ -13,9 +13,9 @@ void func_802B5C98(Obj *o) {
     o->f84 += o->f90;
     o->f88 += o->f94;
     o->f8C += o->f98;
-    o->f8C += D_8007DB88[1] * *(f32 *)0x216B00;
+    o->f8C += gEffectFrameTimes[1] * *(f32 *)0x216B00;
   }
-  o->f30 -= D_8007DB88[1];
+  o->f30 -= gEffectFrameTimes[1];
   if (o->f30 <= 0.0f) {
     o->f30 = 0.0f;
   }

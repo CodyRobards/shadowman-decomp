@@ -29,7 +29,7 @@ Debris *spawn_effect_at(void *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
 extern s32 gParticleVelBase;
 extern Vec3A4D64 *D_80045AA0;
-extern FrameTime D_8007DB88;
+extern FrameTime gEffectFrameTimes;
 
 /**
  * Each frame, counts down the emitter particle's delay; when it expires it bursts out puff particles
@@ -108,9 +108,9 @@ void update_burst_emitter(Emitter *emitter) {
             emitter->delay = 20.0f;
         }
     } else {
-        emitter->delay -= D_8007DB88.dt;
+        emitter->delay -= gEffectFrameTimes.dt;
     }
-    emitter->time += D_8007DB88.dt;
+    emitter->time += gEffectFrameTimes.dt;
     if (emitter->state == 2) {
         start_screen_fade(1, 5, 0xFF, 0xFF, 0xFF);
         emitter->field_50 = emitter->time = 0.0f;

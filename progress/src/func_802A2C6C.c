@@ -5,7 +5,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *spawn_particle(void *, f32 *, s32 *);
 extern s32 D_80036CB8;
-extern s32 D_8007DB88;
+extern s32 gEffectFrameTimes;
 
 void func_802A2C6C(void *arg0) {
     f32 sp10[3];

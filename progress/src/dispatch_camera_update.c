@@ -26,7 +26,7 @@ extern void func_802D2688(void);
 extern void func_802D27D0(void);
 extern void func_802D282C(void);
 extern void func_802D25C0(void);
-extern void func_80233F78(void *);
+extern void refresh_view_camera_matrices(void *);
 extern void func_80263CB0(void *);
 extern void calcAnglesToTarget(f32 *, f32 *, f32 *);
 extern f64 math_sin_double(f64);
@@ -37,7 +37,7 @@ extern f64 math_sin_double(f64);
  * angles), mode 4 aims from pointA to pointB and copies pointA into the
  * camera position, mode 2 runs func_80263CB0 on the alternate camera
  * struct, and mode 0 just runs the setup stages. Every mode ends by
- * handing a camera struct to func_80233F78. Afterwards the shake angle
+ * handing a camera struct to refresh_view_camera_matrices. Afterwards the shake angle
  * at +0x24C is advanced by math_sin_double(phase) * amplitude twice (two
  * decay parameter sets), decaying the amplitude at D_80045B54 to zero.
  */
@@ -56,7 +56,7 @@ void dispatch_camera_update(void)
         func_802D2688();
         func_802D27D0();
         func_802D282C();
-        func_80233F78(D_8007C140);
+        refresh_view_camera_matrices(D_8007C140);
         break;
     case 1:
         func_802D2688();
@@ -69,12 +69,12 @@ void dispatch_camera_update(void)
         camA->targetAngles.y = -camA->targetAngles.y;
         func_802D282C();
         camA = (SBF58 *)&camA->position;
-        func_80233F78(camA);
+        refresh_view_camera_matrices(camA);
         break;
     case 2:
         camAlt = (SBF58 *)D_800753E8;
         func_80263CB0(camAlt);
-        func_80233F78(camAlt);
+        refresh_view_camera_matrices(camAlt);
         break;
     case 3:
         func_802D2688();
@@ -87,7 +87,7 @@ void dispatch_camera_update(void)
         camB->targetAngles.y = -camB->targetAngles.y;
         func_802D282C();
         camB = (SBF58 *)&camB->position;
-        func_80233F78(camB);
+        refresh_view_camera_matrices(camB);
         break;
     case 4:
         func_802D25C0();
@@ -98,7 +98,7 @@ void dispatch_camera_update(void)
         camC->anglesFromPoints.x = -camC->anglesFromPoints.x;
         camC->anglesFromPoints.y = -camC->anglesFromPoints.y;
         camC->position = camC->pointA;
-        func_80233F78(&camC->position);
+        refresh_view_camera_matrices(&camC->position);
         break;
     }
 

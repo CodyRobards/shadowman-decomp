@@ -1,8 +1,8 @@
 typedef struct { u32 w0; u32 w1; } GfxCmd;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } ViewportData;
-extern GfxCmd *D_8005387C;
+extern GfxCmd *gDisplayListPosLayer0;
 extern GfxCmd *gDisplayListPos;
-extern GfxCmd *D_800569A4;
+extern GfxCmd *gDisplayListPosLayer2;
 extern f32 screenScaleY;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
@@ -23,13 +23,13 @@ void set_letterbox(s16 arg0, s16 arg1) {
     ViewportData *tab;
 
     x = arg0 * screenScaleY; y = arg1 * screenScaleY; width = gScreenWidth; height = gScreenHeight; top = x - y; bottom = height - (x + y);
-    gDPSetScissor(D_8005387C++, 0, 0, top, width, bottom);
+    gDPSetScissor(gDisplayListPosLayer0++, 0, 0, top, width, bottom);
     gDPSetScissor(gDisplayListPos++, 0, 0, top, width, bottom);
-    gDPSetScissor(D_800569A4++, 0, 0, top, width, bottom);
+    gDPSetScissor(gDisplayListPosLayer2++, 0, 0, top, width, bottom);
     if (x == 0) {
-        gSPViewport(D_8005387C++, &gViewport);
+        gSPViewport(gDisplayListPosLayer0++, &gViewport);
         gSPViewport(gDisplayListPos++, &gViewport);
-        gSPViewport(D_800569A4++, &gViewport);
+        gSPViewport(gDisplayListPosLayer2++, &gViewport);
     } else {
         tab = D_80059820; vp = &tab[gFrameBufferIndex];
         vp->vscale[2] = 0x3FF;
@@ -40,8 +40,8 @@ void set_letterbox(s16 arg0, s16 arg1) {
         vp->vtrans[0] = width * 2;
         vp->vscale[1] = height * 2;
         vp->vtrans[1] = height * 2 + y * -2;
-        gSPViewport(D_8005387C++, vp);
+        gSPViewport(gDisplayListPosLayer0++, vp);
         gSPViewport(gDisplayListPos++, vp);
-        gSPViewport(D_800569A4++, vp);
+        gSPViewport(gDisplayListPosLayer2++, vp);
     }
 }

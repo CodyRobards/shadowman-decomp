@@ -14,7 +14,7 @@ static __inline__ void rotate(Vec *out, Vec *in, f32 (*m)[3]) {
     out->z = in->x * m[2][0] + in->y * m[2][1] + in->z * m[2][2];
 }
 
-void func_80251BD4(Arg *a0) {
+void update_extending_object(Arg *a0) {
     Obj *obj = a0->obj;
     State *s = obj->unk6C;
     Info *info = a0->info;

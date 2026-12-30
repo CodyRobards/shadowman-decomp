@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8007DB88;
+extern M2C_UNK gEffectFrameTimes;
 
 void func_802A5C9C(void *arg0, s32 arg1) {
     f32 temp_fv0f;
 
-    temp_fv0f = M2C_FIELD(arg0, f32 *, 0x58) + (M2C_FIELD(arg0, f32 *, 0x5C) * M2C_FIELD(&D_8007DB88, f32 *, 4));
+    temp_fv0f = M2C_FIELD(arg0, f32 *, 0x58) + (M2C_FIELD(arg0, f32 *, 0x5C) * M2C_FIELD(&gEffectFrameTimes, f32 *, 4));
     M2C_FIELD(arg0, f32 *, 0x58) = temp_fv0f;
     if ((arg1 != 0) && ((f32) arg1 < temp_fv0f)) {
         M2C_FIELD(arg0, f32 *, 0x58) = (f32) ((s32) temp_fv0f % arg1);
