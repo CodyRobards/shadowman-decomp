@@ -1,52 +1,86 @@
-typedef struct { s16 unk0[2]; s16 unk4; s16 count; s16 vtx; u16 first; } Row8023EB4C;
-typedef struct { s16 unk0[3]; s16 unk6; s16 vtx; s16 unkA; u8 mtx[0x30]; } Child8023EB4C;
-typedef struct { s32 unk0[2]; Row8023EB4C *rows; Child8023EB4C *children; } Model8023EB4C;
-typedef struct { u8 b[0x40]; } Mtx8023EB4C;
-typedef struct { u8 b[8]; } Elem8023EB4C;
 typedef struct {
-    char pad0[0x3E];
-    s16 numRows;
-    Mtx8023EB4C *mtx;
+    char pad00[4];
+    s16 vertCount;
+    s16 childCount;
+    s16 firstVert;
+    u16 childStart;
+} ModelPartRow;
+
+typedef struct {
+    s16 pad00[3];
+    s16 vertCount;
+    s16 firstVert;
+    s16 pad0A;
+    u8 mtx[0x30];
+} ModelChildRow;
+
+typedef struct {
+    s32 pad00[2];
+    ModelPartRow *parts;
+    ModelChildRow *children;
+} InstanceModelInfo;
+
+typedef struct {
+    u8 bytes[0x40];
+} PartMatrix;
+
+typedef struct {
+    u8 bytes[8];
+} VertexElem;
+
+typedef struct {
+    char pad00[0x3E];
+    s16 partCount;
+    PartMatrix *partMatrices;
     s32 unk44;
-    Model8023EB4C *model;
-    Elem8023EB4C *src;
-} Obj8023EB4C;
-typedef struct { char pad0[0x28]; Elem8023EB4C *dst; } Dest8023EB4C;
+    InstanceModelInfo *info;
+    VertexElem *srcElems;
+} InstanceData8023;
+
+typedef struct {
+    char pad00[0x28];
+    VertexElem *dstElems;
+} ModelRecord8023;
 
 void transform_model_row_vertices(s8 *, f32 *, s16, s8 *);
 
-void transform_instance_part_vertices(Dest8023EB4C *arg0, Obj8023EB4C *obj)
-{
-    Mtx8023EB4C *mtx = obj->mtx;
-    Model8023EB4C *model = obj->model;
-    Elem8023EB4C *dst = arg0->dst;
-    s32 i;
-    Row8023EB4C *row = model->rows;
+/**
+ * Transform the instance's source elements by each model part's (and each
+ * child's) matrix into the model record's destination elements. For every
+ * part row: the row's vertCount vertices at firstVert are transformed by
+ * the part matrix (0x40-byte stride), then each child in
+ * children[childStart .. childStart+childCount) transforms its own
+ * vertCount vertices at its firstVert by the child's 3x4 matrix.
+ * Called by build_transition_lists_for_instance when srcElems is nonzero.
+ */
+void transform_instance_part_vertices(ModelRecord8023 *modelRecord, InstanceData8023 *inst) {
+    PartMatrix *partMatrix = inst->partMatrices;
+    InstanceModelInfo *info = inst->info;
+    VertexElem *dstElems = modelRecord->dstElems;
+    s32 partIndex;
+    ModelPartRow *part = info->parts;
 
-    for (i = 0; i < obj->numRows; i++, mtx++, row++) {
-        u8 *child;
-        Child8023EB4C *base;
-        u16 first;
-        s32 j;
-        s32 n;
-        s32 n2, v;
+    for (partIndex = 0; partIndex < inst->partCount; partIndex++, partMatrix++, part++) {
+        u8 *unusedChild;
+        ModelChildRow *childBase;
+        u16 childStart;
+        s32 childIndex;
+        s32 childCount;
+        s32 childLimit, firstVert;
 
-        transform_model_row_vertices((s8 *)&dst[row->vtx], (f32 *)mtx, row->unk4, (s8 *)&obj->src[row->vtx]);
-        j = 0;
-        first = row->first;
-        n = row->count;
-        base = &model->children[first];
-        if (j < n) {
-            s32 limit = row->count;
-            Child8023EB4C *kid = base;
-            for (; j < limit; j++, kid++) {
-                n2 = kid->unk6;
-                v = kid->vtx;
-                transform_model_row_vertices((s8 *)&dst[v], (f32 *)kid->mtx, n2, (s8 *)&obj->src[v]);
+        transform_model_row_vertices((s8 *)&dstElems[part->firstVert], (f32 *)partMatrix, part->vertCount, (s8 *)&inst->srcElems[part->firstVert]);
+        childIndex = 0;
+        childStart = part->childStart;
+        childCount = part->childCount;
+        childBase = &info->children[childStart];
+        if (childIndex < childCount) {
+            s32 limit = part->childCount;
+            ModelChildRow *childPart = childBase;
+            for (; childIndex < limit; childIndex++, childPart++) {
+                s32 vertCount = childPart->vertCount;
+                s32 childFirstVert = childPart->firstVert;
+                transform_model_row_vertices((s8 *)&dstElems[childFirstVert], (f32 *)childPart->mtx, vertCount, (s8 *)&inst->srcElems[childFirstVert]);
             }
         }
     }
 }
-
-
-

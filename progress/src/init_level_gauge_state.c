@@ -17,32 +17,32 @@ typedef struct {
 extern S80075AA8 gLevelGaugeState;
 extern u8 gMenuArchive[];
 extern u8 gLevelGaugeFrameBuffers[];
-extern u8 D_8007DB84;
-s32 func_8022EFF4();
-void func_80268AC0();
+extern u8 gLevelGaugePart1DefaultOn;
+s32 load_relocated_archive_entry();
+void set_level_gauge_flag();
 void setMem();
 
-s32 func_80268B14(f32 arg0, f32 arg1, s32 arg2, u8 arg3) {
+s32 init_level_gauge_state(f32 arg0, f32 arg1, s32 arg2, u8 arg3) {
     S80075AA8 *p;
 
     gLevelGaugeState.unk0 = arg0;
     gLevelGaugeState.unk4 = arg1;
     gLevelGaugeState.unk8 = 0;
     if (arg3 == 0) {
-        gLevelGaugeState.unk10 = func_8022EFF4(gMenuArchive, 2, 0);
+        gLevelGaugeState.unk10 = load_relocated_archive_entry(gMenuArchive, 2, 0);
     } else {
-        gLevelGaugeState.unk10 = func_8022EFF4(gMenuArchive, 3, 0);
+        gLevelGaugeState.unk10 = load_relocated_archive_entry(gMenuArchive, 3, 0);
     }
     {
-        s32 v = func_8022EFF4(gMenuArchive, 0, 0);
+        s32 v = load_relocated_archive_entry(gMenuArchive, 0, 0);
         p = &gLevelGaugeState;
         p->unkC = v;
     }
-    func_80268AC0(1, D_8007DB84);
-    func_80268AC0(2, 1);
-    func_80268AC0(4, 1);
-    func_80268AC0(8, 1);
-    func_80268AC0(0x10, 1);
+    set_level_gauge_flag(1, gLevelGaugePart1DefaultOn);
+    set_level_gauge_flag(2, 1);
+    set_level_gauge_flag(4, 1);
+    set_level_gauge_flag(8, 1);
+    set_level_gauge_flag(0x10, 1);
     p->unk18[0].unk0 = 1;
     p->unk18[0].unk4 = 0xB4;
     p->unk18[4].unk0 = 1;

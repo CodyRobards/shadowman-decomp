@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80230A3C();
-extern u16 D_800598A0;
+extern u16 gModelCacheEntries;
 
 void func_80230CD0(void) {
     char *var_s1;
     u32 var_s0;
 
     var_s0 = 0;
-    var_s1 = &D_800598A0;
+    var_s1 = &gModelCacheEntries;
     do {
         if (*(u16 *)var_s1 & 1) {
             func_80230A3C(var_s0 & 0xFFFF);

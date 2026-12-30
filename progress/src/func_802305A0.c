@@ -2,7 +2,7 @@ extern u32 gRamSize;
 extern void *gHeapBlockTable;
 extern void *D_80059894;
 extern u32 gHeapBlockCount;
-extern u32 D_800598A0;
+extern u32 gModelCacheEntries;
 void *memBlockAllocZeroed(s32, s32, s32);
 void setMem(void *, s32, s32);
 void func_8023067C(void);
@@ -13,7 +13,7 @@ void func_802305A0(void) {
     u16 *row;
 
     func_8023067C();
-    setMem(&D_800598A0, 0, 0x4E20);
+    setMem(&gModelCacheEntries, 0, 0x4E20);
     if (gRamSize > 0x400000) {
         gHeapBlockCount = 0x400;
     } else {

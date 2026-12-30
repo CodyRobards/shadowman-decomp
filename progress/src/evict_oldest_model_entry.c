@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s32 func_80230A3C();
 extern s32 gFrameCounter;
-extern char D_800598A0[];
+extern char gModelCacheEntries[];
 
-s32 func_802309B8(s32 arg0, u32 arg1) {
+s32 evict_oldest_model_entry(s32 arg0, u32 arg1) {
     char *var_a2;
     s32 temp_a0;
     u32 var_a0;
@@ -28,7 +28,7 @@ s32 func_802309B8(s32 arg0, u32 arg1) {
     var_a3 = 0;
     var_a1 = arg1;
     var_v1 = gFrameCounter - 3;
-    var_a2 = D_800598A0;
+    var_a2 = gModelCacheEntries;
     do {
         if (M2C_FIELD(var_a2, u16 *, 0) & 1) {
             var_a1 = M2C_FIELD(var_a2, u32 *, 4);

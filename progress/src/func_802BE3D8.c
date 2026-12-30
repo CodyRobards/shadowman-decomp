@@ -51,7 +51,7 @@ M2C_UNK update_camera_motion_entry3();                            /* extern */
 M2C_UNK update_aim_for_camera_motion_slot(M2C_UNK);                     /* extern */
 M2C_UNK update_camera_motion_entry4();                            /* extern */
 M2C_UNK update_camera_motion_aim_angles();                            /* extern */
-M2C_UNK func_802BD2B0();                            /* extern */
+M2C_UNK draw_camera_contact_slot_items();                            /* extern */
 M2C_UNK update_directional_light_shadow_fade();                            /* extern */
 M2C_UNK func_802BD70C();                            /* extern */
 M2C_UNK check_camera_transition_entries();                   /* extern */
@@ -463,7 +463,7 @@ block_19:
                 update_water_effects();
                 update_underwater_effect_channel();
             }
-            func_802BD2B0();
+            draw_camera_contact_slot_items();
             update_camera_contact_yaw();
             try_player_approach();
             func_802BE2D0();

@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80230D28();
-extern char D_800598A0[];
+extern char gModelCacheEntries[];
 
 void func_80230D88(s16 arg0) {
-    func_80230D28((arg0 * 0x28) + D_800598A0);
+    func_80230D28((arg0 * 0x28) + gModelCacheEntries);
 }
 

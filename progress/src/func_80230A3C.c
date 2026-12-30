@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_80230BF4();
 s32 func_80230D5C();
-extern char D_800598A0[];
+extern char gModelCacheEntries[];
 
 void func_80230A3C(s32 arg0) {
     char *__base_D_800598A0;
     u16 temp_a0;
     void *temp_s0;
 
-    __base_D_800598A0 = D_800598A0;
+    __base_D_800598A0 = gModelCacheEntries;
     temp_s0 = ((arg0 & 0xFFFF) * 0x28) + __base_D_800598A0;
     temp_a0 = M2C_FIELD(temp_s0, u16 *, 0);
     if (temp_a0 & 1) {

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 apply_weapon_model(u8, u8 *, s32);
 
-void func_8010B764(void *arg0, s32 arg1) {
+void advance_weapon_model_sequence(void *arg0, s32 arg1) {
     s32 temp_a2;
     u16 temp_v1;
     u16 var_v0;

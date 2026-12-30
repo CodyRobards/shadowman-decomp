@@ -18,17 +18,17 @@ extern u32 D_8002C1B4;
 extern u8 gModelArchive[];
 extern u8 D_8004AE18[];
 extern u32 gFrameCounter;
-extern AssetSlot D_800598A0[];
+extern AssetSlot gModelCacheEntries[];
 s32 asset_length(void *, s16);
 void *heap_allocate_blocks(s32, u16);
 void func_80230D28(AssetSlot *, void **);
 void func_80104980(s16, void *, void *, void *);
-u8 func_802309B8(void);
+u8 evict_oldest_model_entry(void);
 
 /**
  * Ensures asset assetId is loaded into its slot. While the slot's loaded
  * flag (bit 0) is clear, it allocates asset-sized memory (heap_allocate_blocks,
- * evicting the least-recently-used loaded slot via func_802309B8 when the
+ * evicting the least-recently-used loaded slot via evict_oldest_model_entry when the
  * allocation fails), prepares the load, then relocates the asset: every
  * entry's ptr is rebased by the allocation address, its data word is
  * rebased only when non-zero, and its mid bitfield is cleared. The first
@@ -41,9 +41,9 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
     AssetRelocEntry *assetEntries;
     u32 entryIndex;
 
-    while (!(D_800598A0[assetId].flags & 1)) {
+    while (!(gModelCacheEntries[assetId].flags & 1)) {
         assetEntries = heap_allocate_blocks(asset_length(gModelArchive, assetId), assetId);
-        func_80230D28(&D_800598A0[assetId], outData);
+        func_80230D28(&gModelCacheEntries[assetId], outData);
         if (assetEntries != NULL) {
             *outData = assetEntries;
             func_80104980(assetId, assetEntries, gModelArchive, D_8004AE18);
@@ -55,11 +55,11 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
                 assetEntries[entryIndex].ptr += (u32)assetEntries;
                 assetEntries[entryIndex].mid = 0;
             }
-            D_800598A0[assetId].flags |= 1;
-            D_800598A0[assetId].lastUsedFrame = gFrameCounter;
+            gModelCacheEntries[assetId].flags |= 1;
+            gModelCacheEntries[assetId].lastUsedFrame = gFrameCounter;
             return D_8002C1B4;
         }
-        if (!func_802309B8()) {
+        if (!evict_oldest_model_entry()) {
             *outData = NULL;
             break;
         }

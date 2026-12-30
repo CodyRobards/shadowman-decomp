@@ -1,5 +1,5 @@
 extern s32 D_80036BDC;
-extern char D_80036BE8[];
+extern char gFlareParticleType[];
 void *spawn_particle(s32, s32, char *);
 
 void *spawnLight(s32 arg0, f32 arg1, s8 arg2, s8 arg3, s8 arg4) {
@@ -7,7 +7,7 @@ void *spawnLight(s32 arg0, f32 arg1, s8 arg2, s8 arg3, s8 arg4) {
     s32 var_a2;
     void *temp_v0;
 
-    temp_v0 = spawn_particle(arg0, 0, D_80036BE8);
+    temp_v0 = spawn_particle(arg0, 0, gFlareParticleType);
     if (temp_v0 != NULL) {
         *(s8 *)((u8 *)temp_v0 + 0x68) = arg2;
         *(s8 *)((u8 *)temp_v0 + 0x69) = arg3;

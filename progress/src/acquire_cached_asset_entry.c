@@ -3,48 +3,68 @@ extern s32 gAssetCacheEndNode;
 extern s32 *gAssetCacheLastEntry;
 extern s32 gAssetCacheStartNode;
 
-typedef struct Node Node;
-struct Node { Node *next; Node *prev; s32 pad8; s32 callback; s32 arg0; s16 arg1; u16 refs; };
-s32 *acquire_cached_asset_entry(s32 arg0, s32 arg1, void (*arg2)(s32 *)) {
-    s32 *temp_v0;
-    Node *var_s0;
-    s32 *var_v0;
-    s32 var_v1;
+/* Asset-cache entry (0x18 bytes): one loaded asset (data, filled in by the
+ * loader callback) keyed by (archive, entryId, loader) in the doubly-linked
+ * cache between the gAssetCacheStartNode and gAssetCacheEndNode sentinels. */
+typedef struct CachedAssetEntry CachedAssetEntry;
+struct CachedAssetEntry {
+    CachedAssetEntry *next;
+    CachedAssetEntry *prev;
+    void *data;
+    void (*loader)(CachedAssetEntry *);
+    void *archive;
+    s16 entryId;
+    u16 refCount;
+};
 
-    var_s0 = (Node *)gAssetCacheLastEntry;
-    var_v1 = 0;
-    if (var_s0 != (Node *)&gAssetCacheStartNode) {
+/**
+ * Return the asset-cache entry for (archive, entryId, loader), creating it
+ * on first use: the cache is searched backwards from the last entry, and a hit
+ * just bumps the entry's refCount. On a miss a zeroed entry is allocated,
+ * linked in at the end of the cache with refCount 1, and loader(entry) is
+ * called to load the asset into entry->data (the texture-bank, anim-track and
+ * shape loaders work this way). Returns NULL if the allocation fails.
+ */
+CachedAssetEntry *acquire_cached_asset_entry(void *archive, s32 entryId, void (*loader)(CachedAssetEntry *)) {
+    CachedAssetEntry *newEntry;
+    CachedAssetEntry *entry;
+    CachedAssetEntry *result;
+    s32 found;
+
+    entry = (CachedAssetEntry *)gAssetCacheLastEntry;
+    found = 0;
+    if (entry != (CachedAssetEntry *)&gAssetCacheStartNode) {
         for (;;) {
-            if (var_s0->callback == (s32)arg2 && var_s0->arg0 == arg0 && var_s0->arg1 == arg1) var_v1 = 1;
+            if (entry->loader == loader && entry->archive == archive && entry->entryId == entryId) found = 1;
             else {
-              var_s0 = var_s0->prev;
-              if (var_s0 != (Node *)&gAssetCacheStartNode) continue;
+              entry = entry->prev;
+              if (entry != (CachedAssetEntry *)&gAssetCacheStartNode) continue;
             }
             break;
         }
     }
-    if (var_v1 == 0) {
-        var_s0 = (Node *)&gAssetCacheEndNode;
+    if (found == 0) {
+        entry = (CachedAssetEntry *)&gAssetCacheEndNode;
     }
-    if (var_v1 == 1) {
-        var_s0->refs = var_s0->refs + 1;
-        return (s32 *)var_s0;
+    if (found == 1) {
+        entry->refCount = entry->refCount + 1;
+        return entry;
     }
-    do { temp_v0 = memBlockAllocZeroed(0x18, 2, 0); } while (0);
-    var_v0 = NULL;
-    if (temp_v0 != NULL) {
-        ((Node *)temp_v0)->prev = var_s0->prev;
-        ((Node *)temp_v0)->next = var_s0;
-        var_s0->prev->next = (Node *)temp_v0;
-        var_s0->prev = (Node *)temp_v0;
-        ((Node *)temp_v0)->arg0 = arg0;
-        ((Node *)temp_v0)->arg1 = arg1;
-        ((Node *)temp_v0)->callback = (s32)arg2;
-        ((Node *)temp_v0)->refs = 1;
-        if (arg2 != NULL) {
-            arg2(temp_v0);
+    do { newEntry = (CachedAssetEntry *)memBlockAllocZeroed(0x18, 2, 0); } while (0);
+    result = NULL;
+    if (newEntry != NULL) {
+        newEntry->prev = entry->prev;
+        newEntry->next = entry;
+        entry->prev->next = newEntry;
+        entry->prev = newEntry;
+        newEntry->archive = archive;
+        newEntry->entryId = entryId;
+        newEntry->loader = loader;
+        newEntry->refCount = 1;
+        if (loader != NULL) {
+            loader(newEntry);
         }
-        var_v0 = temp_v0;
+        result = newEntry;
     }
-    return var_v0;
+    return result;
 }

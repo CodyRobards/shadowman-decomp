@@ -13,7 +13,7 @@ s32 load_level_object_records();
 s32 func_80260E74();
 s32 init_viewports_and_camera_ranges();
 s32 func_80268840();
-s32 func_80268B14(f32, f32, f32, u8);
+s32 init_level_gauge_state(f32, f32, f32, u8);
 s32 set_level_spawn_data();
 s32 flag_is_set();
 s32 func_80275578();
@@ -79,7 +79,7 @@ void load_level(s32 levelId) {
         func_80268840(gLevels[levelId].unkC, gLevels[levelId].unk10, gLevels[levelId].unk12);
     }
     D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
-    func_80268B14(236.0f, 160.0f, 64.0f, gLevels[levelId].unk9);
+    init_level_gauge_state(236.0f, 160.0f, 64.0f, gLevels[levelId].unk9);
     gFrameCounters = 2;
     if (gLevels[levelId].unk18 != -1) {
         func_8029225C(gLevels[levelId].unkC, gLevels[levelId].unk18);

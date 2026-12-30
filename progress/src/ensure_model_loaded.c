@@ -1,9 +1,9 @@
-s32 func_802309B8();
+s32 evict_oldest_model_entry();
 void func_80230D28(void *arg0, s32 *arg1);
 void load_model_from_archive();
 extern char gModelArchive[];
 extern s32 gFrameCounter;
-extern char D_800598A0[];
+extern char gModelCacheEntries[];
 
 typedef struct {
     u16 flags;
@@ -14,7 +14,7 @@ typedef struct {
 
 void ensure_model_loaded(s16 index, s32 *arg1)
 {
-    Entry802308A4 *base = (Entry802308A4 *) D_800598A0;
+    Entry802308A4 *base = (Entry802308A4 *) gModelCacheEntries;
     Entry802308A4 *entry = &base[index];
 
     if (entry->flags & 1) {
@@ -31,7 +31,7 @@ void ensure_model_loaded(s16 index, s32 *arg1)
             entry->time = gFrameCounter;
             return;
         }
-        if (!(func_802309B8() & 0xFF) || (entry->flags & 1)) {
+        if (!(evict_oldest_model_entry() & 0xFF) || (entry->flags & 1)) {
             return;
         }
     }

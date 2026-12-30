@@ -10,31 +10,37 @@ extern Group gContacts[];
 extern s32 D_8007BE5C;
 extern s32 D_8007BE60;
 
-void func_802BD2B0(void) {
-    s32 i;
-    s32 j;
-    Group *g;
+/**
+ * Iterates the active camera-contact groups and their slots; for each kind-2 item with a draw
+ * callback, it publishes the group index and record address (bank base plus ref index * 0x10) in the
+ * draw-context globals and invokes the item's draw callback. Stops a group's slot scan at the first
+ * empty (-1) bank.
+ */
+void draw_camera_contact_slot_items(void) {
+    s32 groupIndex;
+    s32 slotIndex;
+    Group *group;
     Bank *bank;
     Holder *holder;
     Item *item;
     ItemOps *ops;
 
-    for (i = 0; i < 15; i++) {
-        g = &gContacts[i];
-        if (g->active != 0 && g->count != 0) {
-            for (j = 0; j < 5; j++) {
-                bank = g->slots[j].bank;
+    for (groupIndex = 0; groupIndex < 15; groupIndex++) {
+        group = &gContacts[groupIndex];
+        if (group->active != 0 && group->count != 0) {
+            for (slotIndex = 0; slotIndex < 5; slotIndex++) {
+                bank = group->slots[slotIndex].bank;
                 if (bank == (Bank *) -1) {
                     break;
                 }
-                holder = g->slots[j].holder;
+                holder = group->slots[slotIndex].holder;
                 if (holder != NULL) {
                     item = holder->item;
                     if (item != NULL && item->kind == 2) {
                         ops = item->ops;
                       if (ops->draw != NULL) {
-                        D_8007BE60 = bank->base + g->slots[j].ref->index * 0x10;
-                        D_8007BE5C = i;
+                        D_8007BE60 = bank->base + group->slots[slotIndex].ref->index * 0x10;
+                        D_8007BE5C = groupIndex;
                         ops->draw(holder->item);
                       }
                     }
