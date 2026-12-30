@@ -1,11 +1,11 @@
 f64 pow_double_value(f64, f64);
-extern u8 D_8002BF81[];
+extern u8 gCharacterClasses[];
 extern const f64 D_00102AD0, D_00102AF8, D_00102B00, D_00102B08, D_00102B10, D_00102B28;
 
 /**
  * Parses a decimal floating-point number (strtod-style) from the
  * NUL-terminated string `text`: skips leading whitespace (ctype flag
- * 0x20 in D_8002BF81), reads an optional sign, integer and fraction
+ * 0x20 in gCharacterClasses), reads an optional sign, integer and fraction
  * digits (flag 0x02), and an optional 'E'/'e' exponent applied with
  * pow_double_value(10, exponent). The factor starts at the 1.0 sentinel
  * (integer part) and becomes 0.1 after '.'; fraction digits are
@@ -24,7 +24,7 @@ f64 parse_decimal_double(u8 *text, u8 **endPtr)
 
   signFactor = *(f64 *) 0x102AD8;
   factor = *(f64 *) 0x102AE0;
-  while (D_8002BF81[*text] & 0x20)
+  while (gCharacterClasses[*text] & 0x20)
   {
     text++;
   }
@@ -54,7 +54,7 @@ f64 parse_decimal_double(u8 *text, u8 **endPtr)
       }
       break;
     }
-    if (!(D_8002BF81[*text] & 2))
+    if (!(gCharacterClasses[*text] & 2))
     {
       break;
     }
@@ -99,7 +99,7 @@ f64 parse_decimal_double(u8 *text, u8 **endPtr)
       text++;
       signFactor = *(f64 *) 0x102B20;
     }
-    while (*text && (D_8002BF81[*text] & 2))
+    while (*text && (gCharacterClasses[*text] & 2))
     {
       factor *= D_00102B28;
       factor += (f64) (*text++ - '0');

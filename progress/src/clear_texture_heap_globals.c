@@ -12,17 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK evaluateTargetCandidate();                            /* extern */
-extern s32 D_80045890;
+extern s32 gTextureTable;
+extern s32 gTextureHeapSlots;
+extern s32 gTextureHeapData;
+extern s32 D_8005987C;
 
-void func_802C1E7C(void) {
-    s32 temp_v0;
-
-    temp_v0 = D_80045890 + 1;
-    D_80045890 = temp_v0;
-    if (temp_v0 >= 5) {
-        D_80045890 = 0;
-        evaluateTargetCandidate();
-    }
+void clear_texture_heap_globals(void) {
+    gTextureHeapSlots = 0;
+    gTextureHeapData = 0;
+    gTextureTable = 0;
+    D_8005987C = 0;
 }
 

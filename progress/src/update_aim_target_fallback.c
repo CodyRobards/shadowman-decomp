@@ -20,12 +20,20 @@ void for_each_flagged_object(s32 *);
 void for_each_object(s32 *);
 void evaluateTargetCandidate(Obj296C *, s32);
 
-void func_802C296C(void) {
-    G296C *g = &gCameraMotion;
-    Ent296C *ent;
-    Obj296C *obj;
+/**
+ * Slot-2 fallback auto-aim pass, run after update_aim_targets from the main loop. If camera-motion
+ * flags, overlay/effect state, the camera-mode index or D_80030E34 say aiming is off, it clears the
+ * fallback target and returns; if a camera-motion item already pins slot 0 or slot 1, it copies that
+ * target into the fallback slot. Otherwise it resets the aim defaults (slot 2, best score 0, ROM
+ * max-distance/cone constants), re-evaluates the previous fallback target unless its entry kind is
+ * 0x10, then sweeps flagged and all objects through the throttled evaluateTargetCandidate callback.
+ */
+void update_aim_target_fallback(void) {
+    G296C *cameraMotion = &gCameraMotion;
+    Ent296C *previousTarget;
+    Obj296C *targetEntry;
 
-    if ((g->flags & 0x01040000) || D_800458F0 != 0 || (*(u16 *)&g->flags & 0x400) || D_8007DB9B != 0 || (g->items[g->unk4].flags4 & 0x10) || gCameraModeIndex != 0 || D_80030E34 >= 3) {
+    if ((cameraMotion->flags & 0x01040000) || D_800458F0 != 0 || (*(u16 *)&cameraMotion->flags & 0x400) || D_8007DB9B != 0 || (cameraMotion->items[cameraMotion->unk4].flags4 & 0x10) || gCameraModeIndex != 0 || D_80030E34 >= 3) {
         gAimTargetPos = 0;
         return;
     }
@@ -45,19 +53,19 @@ void func_802C296C(void) {
         gAimTargets.cur = gAimTargets.b;
         return;
     }
-     { f32 value = *(f32 *)0x218380;
-    ent = ((volatile Sel296C *)&gAimTargets)->cur;
+     { f32 defaultValue = *(f32 *)0x218380;
+    previousTarget = ((volatile Sel296C *)&gAimTargets)->cur;
     *(volatile s32 *)&gAimSlot = 2;
     D_8007BE70.unk4 = 0;
-    gAimMaxDistSq = value;
-    value = *(f32 *)0x218384;
-    gAimConeHalfAngle = value; }
-    if (ent != NULL) {
-        ent = (Ent296C *)ent->unk88;
-        obj = (Obj296C *)ent;
+    gAimMaxDistSq = defaultValue;
+    defaultValue = *(f32 *)0x218384;
+    gAimConeHalfAngle = defaultValue; }
+    if (previousTarget != NULL) {
+        previousTarget = (Ent296C *)previousTarget->unk88;
+        targetEntry = (Obj296C *)previousTarget;
         gAimTargets.cur = NULL;
-        if (obj->unk16 != 0x10) {
-            evaluateTargetCandidate(obj, obj->unk8);
+        if (targetEntry->unk16 != 0x10) {
+            evaluateTargetCandidate(targetEntry, targetEntry->unk8);
         }
     }
     for_each_flagged_object(&D_002C1E7C);

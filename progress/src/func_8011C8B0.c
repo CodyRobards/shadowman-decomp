@@ -1,4 +1,4 @@
-extern u8 D_8002BF81[];
+extern u8 gCharacterClasses[];
 extern u8 D_8002C0C0[];
 u8 *str_chr(u8 *, s32);
 u32 func_8011C8B0(u8 *s, u8 **end, s32 base)
@@ -6,7 +6,7 @@ u32 func_8011C8B0(u8 *s, u8 **end, s32 base)
   u32 result;
   u8 d;
   u8 *p;
-  while (D_8002BF81[*s] & 0x20)
+  while (gCharacterClasses[*s] & 0x20)
   {
     s++;
   }
@@ -46,7 +46,7 @@ u32 func_8011C8B0(u8 *s, u8 **end, s32 base)
   }
   while ((*s) != 0)
   {
-    if (!(D_8002BF81[*s] & 0xE))
+    if (!(gCharacterClasses[*s] & 0xE))
     {
       break;
     }

@@ -159,7 +159,7 @@ s32 flag_is_set(s32);
 void apply_actor_damage(void);
 void func_802D2B40(s32);
 void func_8023B094(Obj *);
-s32 func_8010B5CC(s32, s32);
+s32 make_pointer_from_halves(s32, s32);
 f32 yaw_between_points(Vec3 *, void *);
 void func_8010D13C(Ent *, void *, void *);
 s16 find_nearest_visible_node(Vec3 *, f32);
@@ -217,7 +217,7 @@ void func_80282AB0(void) {
     gBody->m64->mE = 0;
     gBody->m64->m10 = 0;
     func_8023B094(gBody);
-    t = (Ent *) func_8010B5CC(gActor->m94, gActor->m92);
+    t = (Ent *) make_pointer_from_halves(gActor->m94, gActor->m92);
     t->m40 = D_800273F0;
     t->m48 = D_800273F4;
     t->m20 = *(f32 *) 0x214C68;

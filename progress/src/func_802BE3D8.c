@@ -60,7 +60,7 @@ M2C_UNK update_camera_underwater_state(f32, f32, f32);               /* extern *
 M2C_UNK func_802BE2D0();                            /* extern */
 M2C_UNK func_802C1DA0();                            /* extern */
 M2C_UNK update_aim_targets();                            /* extern */
-M2C_UNK func_802C296C();                            /* extern */
+M2C_UNK update_aim_target_fallback();                            /* extern */
 M2C_UNK place_player_at_actor();                            /* extern */
 M2C_UNK func_802CC1F0();                            /* extern */
 M2C_UNK set_active_model(s32, s8, M2C_UNK);            /* extern */
@@ -502,7 +502,7 @@ block_19:
             gAimFallbackPlayerCount = 0;
             gAimCandidateCount = 0;
             update_aim_targets();
-            func_802C296C();
+            update_aim_target_fallback();
             update_camera_motion_aim_angles();
             func_802BCA28();
             func_802BC2F4();

@@ -3,71 +3,98 @@ s32 playSound(s32, s32 *, s32, void *);
 s32 stop_sound(void);
 extern s32 gCameraPos;
 
-typedef struct { s32 w0, w1, w2; } Words3;
+typedef struct { f32 x, y, z; } Vec3f;
 
-void update_sliding_actor(void *arg0) {
-    s32 temp_a0;
-    s32 temp_a0_2;
-    s32 temp_v0;
-    s32 var_v1;
-    u8 *temp_a3;
-    u8 *temp_s0;
+/* Movement state hanging off the actor at +0x6C. */
+typedef struct {
+    s32 state;            /* 0 = init, 1 = waiting for trigger, 2 = moving */
+    Vec3f savedPosition;  /* actor position captured in state 0 */
+    Vec3f currentPosition;
+    s32 counter;          /* step counter, 0..400 */
+    s32 direction;        /* 0 = decreasing counter, 1 = increasing */
+    s32 soundHandle;
+} SlideState;
+
+typedef struct {
+    u8 pad_0[0x24];
+    Vec3f position;
+    u8 pad_30[0x3C];
+    SlideState *slide;
+    u8 pad_70[0xA];
+    s16 triggerFlag;      /* set to 1 externally to start a slide */
+} SlidingActor;
+
+typedef struct {
+    u8 pad_0[8];
+    SlidingActor *actor;
+} SlideObject;
+
+/* Slides the actor along X: counter steps of 0x47B/400 (400 steps total)
+ * from the saved position, playing sound 0x1BD while moving. State 1 waits
+ * for triggerFlag, toggles direction, and starts the slide (state 2). */
+void update_sliding_actor(SlideObject *object) {
+    s32 counter;
+    s32 counterUp;
+    s32 toggled;
+    s32 counterStart;
+    SlidingActor *actor;
+    SlideState *slide;
     u8 *temp;
     s32 *temp2;
 
-    temp_a3 = *(u8 **)((u8 *)arg0 + 8);
-    temp_s0 = *(u8 **)(temp_a3 + 0x6C);
-    *(Words3 *)(temp_s0 + 0x10) = *(Words3 *)(temp_a3 + 0x24);
-    switch (*(s32 *)temp_s0) {
+    actor = object->actor;
+    slide = actor->slide;
+    slide->currentPosition = actor->position;
+    switch (slide->state) {
     case 0:
-        *(Words3 *)(temp_s0 + 4) = *(Words3 *)(temp_a3 + 0x24);
-        *(s32 *)(temp_s0 + 0x20) = 0;
-        *(s32 *)temp_s0 = 1;
+        slide->savedPosition = actor->position;
+        slide->direction = 0;
+        slide->state = 1;
         return;
     case 1:
-        var_v1 = 0;
-        if (*(s16 *)(temp_a3 + 0x7A) == 1) {
-            temp_v0 = *(s32 *)(temp_s0 + 0x20) ^ 1;
-            *(s32 *)(temp_s0 + 0x20) = temp_v0;
-            if (temp_v0 == 0) {
-                var_v1 = 0x190;
+        counterStart = 0;
+        if (actor->triggerFlag == 1) {
+            toggled = slide->direction ^ 1;
+            slide->direction = toggled;
+            if (toggled == 0) {
+                counterStart = 0x190;
             }
-            *(s32 *)(temp_s0 + 0x1C) = var_v1;
-            *(s32 *)temp_s0 = 2;
-            *(s16 *)(temp_a3 + 0x7A) = 0;
-            playSound(-1, &gCameraPos, 0, temp_a3);
-            *(s32 *)(temp_s0 + 0x24) = play_sound_at(temp_a3 + 0x24, 0x7F, 0x1BD);
+            slide->counter = counterStart;
+            slide->state = 2;
+            actor->triggerFlag = 0;
+            playSound(-1, &gCameraPos, 0, actor);
+            slide->soundHandle = play_sound_at(&actor->position, 0x7F, 0x1BD);
         }
         return;
     case 2:
-        if (*(s32 *)(temp_s0 + 0x20) == 0) {
-            temp_a0 = *(s32 *)(temp_s0 + 0x1C);
-            temp_a0 = temp_a0 - 1;
-            *(s32 *)(temp_s0 + 0x1C) = temp_a0;
-            *(f32 *)(temp_a3 + 0x24) = *(f32 *)(temp_s0 + 4) + (f32)((temp_a0 * 0x47B) / 400);
-            if (*(s32 *)(temp_s0 + 0x1C) != 0) {
+        if (slide->direction == 0) {
+            counter = slide->counter;
+            counter = counter - 1;
+            slide->counter = counter;
+            actor->position.x = slide->savedPosition.x + (f32) ((counter * 0x47B) / 400);
+            if (slide->counter != 0) {
                 return;
             }
-            *(s32 *)temp_s0 = 1;
-            temp_a0 = *(s32 *)(temp_s0 + 0x24);
-            if (temp_a0 != 0) {
+            slide->state = 1;
+            counter = slide->soundHandle;
+            if (counter != 0) {
                 stop_sound();
-                *(s32 *)(temp_s0 + 0x24) = 0;
+                slide->soundHandle = 0;
             }
         } else {
-            temp_a0_2 = *(s32 *)(temp_s0 + 0x1C) + 1;
-            *(s32 *)(temp_s0 + 0x1C) = temp_a0_2;
-            *(f32 *)(temp_a3 + 0x24) = *(f32 *)(temp_s0 + 4) + (f32)((temp_a0_2 * 0x47B) / 400);
-            if (*(s32 *)(temp_s0 + 0x1C) == 0x190) {
-                *(s32 *)temp_s0 = 1;
-                temp_a0 = *(s32 *)(temp_s0 + 0x24);
-                if (temp_a0 != 0) {
+            counterUp = slide->counter;
+            counterUp = counterUp + 1;
+            slide->counter = counterUp;
+            actor->position.x = slide->savedPosition.x + (f32) ((counterUp * 0x47B) / 400);
+            if (slide->counter == 0x190) {
+                slide->state = 1;
+                counter = slide->soundHandle;
+                if (counter != 0) {
                     stop_sound();
-                    *(s32 *)(temp_s0 + 0x24) = 0;
+                    slide->soundHandle = 0;
                 }
             }
         }
         break;
     }
 }
-

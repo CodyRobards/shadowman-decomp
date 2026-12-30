@@ -13,7 +13,13 @@ extern f32 D_800754F0;
 extern s32 gCameraMotion;
 extern Player gCamera;
 
-void func_802CC460(u32 count) {
+/**
+ * Spawns ambient particles around three camera-motion joints (the requested count split evenly between
+ * them; the camera update passes 5, giving one per joint). For each joint far enough below the camera,
+ * particles spawn at the joint's world position jittered by up to 0.64 units, with velocities scaled
+ * from the camera velocity, tagged with gWaterLevel.
+ */
+void spawn_camera_joint_particles(u32 count) {
     Vec3f pos;
     Vec3f vel;
     Vec3f offset;

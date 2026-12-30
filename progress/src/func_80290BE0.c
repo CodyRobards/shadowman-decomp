@@ -80,7 +80,7 @@ void func_802916D8(void);
 void func_802917BC(void);
 void find_best_visible_node(void);
 void func_80291AC8(s32);
-u8 func_80272354(s32, s32);
+u8 actor_try_start_attack(s32, s32);
 u8 func_802725CC(s32);
 void play_actor_anim(s32, s32);
 void func_80270430(s32);
@@ -184,7 +184,7 @@ void func_80290BE0(void) {
         p8007AFF8 = gActor;
         p8007AFF8->f44 &= 0xFFFF7FFF;
         if (!(u8)x) {
-            if (func_80272354(7, gWeaponInfo[gActor->f40].f10) == 1) break;
+            if (actor_try_start_attack(7, gWeaponInfo[gActor->f40].f10) == 1) break;
         }
         if (gActor->f3C != 2 && !(u8)x && gActor->f4F == 0) {
             s = (u16)gActor->f20;
@@ -305,7 +305,7 @@ L27C:
         }
         if (gActor->fC8 < 60.0f) {
             attempt_actor_attack(0x16);
-            if (func_80272354(7, gWeaponInfo[gActor->f40].f10) == 1) break;
+            if (actor_try_start_attack(7, gWeaponInfo[gActor->f40].f10) == 1) break;
         }
         update_aim_entry(7, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B26C);
         update_aim_entry(8, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B264);

@@ -9,7 +9,7 @@ typedef struct {
     u8 pad80[0x84]; void *unk104; u8 pad108[0x18]; void *unk120; void *unk124; u8 pad128[8]; s32 unk130; s32 unk134;
 } S287258O;
 u32 memBlockAllocZeroed(s32, s32, s32);
-S287258O *func_8010B5CC(u16, u16);
+S287258O *make_pointer_from_halves(u16, u16);
 void normalizeVec(void *, void *);
 void apply_weapon_model(s32);
 void set_current_actor();
@@ -43,7 +43,7 @@ void func_80287258(s32 arg0)
     v = memBlockAllocZeroed(0x174, 2, 0);
     gActor->unk94 = v;
     gActor->unk92 = v >> 16;
-    D_8007B1E0 = obj = func_8010B5CC(gActor->unk94, gActor->unk92);
+    D_8007B1E0 = obj = make_pointer_from_halves(gActor->unk94, gActor->unk92);
     obj->unk0 = 5;
     set_actor_state(2);
     D_8004EC2A = -1;

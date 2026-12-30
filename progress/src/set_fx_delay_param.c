@@ -3,9 +3,9 @@ typedef struct { u32 input; u32 output; s16 ffcoef; s16 fbcoef; s16 gain; f32 rs
 typedef struct { u8 pad[0x20]; Delay *delay; } Fx;
 typedef struct { u8 pad[0x44]; s32 outputRate; } Synth;
 extern Synth *D_80027410;
-void func_801113CC(LowPass *);
+void update_lowpass_coefficients(LowPass *);
 
-s32 func_801128D4(void *filter, s32 paramID, void *param) {
+s32 set_fx_delay_param(void *filter, s32 paramID, void *param) {
     Fx *f = (Fx *) filter;
     s32 p = (paramID - 2) % 8;
     s32 s = (paramID - 2) / 8;
@@ -36,7 +36,7 @@ s32 func_801128D4(void *filter, s32 paramID, void *param) {
     case 7:
         if (f->delay[s].lp) {
             f->delay[s].lp->fc = (s16) val;
-            func_801113CC(f->delay[s].lp);
+            update_lowpass_coefficients(f->delay[s].lp);
         }
         break;
     }

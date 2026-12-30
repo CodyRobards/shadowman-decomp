@@ -21,7 +21,7 @@ M2C_UNK func_80115EA4(M2C_UNK);                     /* extern */
 M2C_UNK apply_vi_mode(M2C_UNK *);                   /* extern */
 M2C_UNK func_8021D5A0(s32);                         /* extern */
 M2C_UNK func_8022D404();                            /* extern */
-M2C_UNK func_8022F430();                            /* extern */
+M2C_UNK init_texture_heap();                            /* extern */
 M2C_UNK func_802305A0();                            /* extern */
 M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 extern M2C_UNK D_80027940;
@@ -35,7 +35,7 @@ void func_80103210(s32 arg0) {
     init_tlb_page_manager();
     func_80104460();
     func_80107BC0();
-    func_8022F430();
+    init_texture_heap();
     func_802305A0();
     func_8022D404();
     func_8021D5A0(arg0);

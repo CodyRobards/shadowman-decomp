@@ -41,7 +41,7 @@ typedef struct { u8 pad0[0xC]; s16 c, e, g; } Vel;
 typedef struct { u8 pad0[0x24]; Vec3 pos; u8 pad30[0x64 - 0x30]; Vel *vel; } Obj;
 typedef struct { u8 pad00[8]; s16 field8; u8 pad0A[0x2A]; } Row209890;
 
-Boss *func_8010B5CC(s32, s32);
+Boss *make_pointer_from_halves(s32, s32);
 void func_8010B5DC(void);
 u16 func_8010BABC(u16);
 void play_script_actor_animation(Boss *, s32);
@@ -107,7 +107,7 @@ void func_802869E0(void)
         }
         return;
     }
-    D_8007B1E0 = func_8010B5CC(gActor->field94, gActor->field92);
+    D_8007B1E0 = make_pointer_from_halves(gActor->field94, gActor->field92);
     if (D_800458F0 == 1) {
         func_80276050();
         func_802D2180(gBody);
@@ -121,7 +121,7 @@ void func_802869E0(void)
     gBody->vel->e = 0;
     gBody->vel->g = 0;
     func_8023B094(gBody);
-    D_8007B1E0 = func_8010B5CC(gActor->field94, gActor->field92);
+    D_8007B1E0 = make_pointer_from_halves(gActor->field94, gActor->field92);
     D_8007B1E0->field20 = 0.8f;
     gActor->flags &= ~0x10;
     if (D_8007B1E0->field170 == 1) {

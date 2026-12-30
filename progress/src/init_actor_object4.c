@@ -12,7 +12,7 @@ typedef struct { u8 unk0; u8 unk1; } ActorInitFlags;
 void func_8027003C(s32);
 void force_play_actor_anim(s32, s32);
 s32 memBlockAllocZeroed(s32, s32, s32);
-s32 func_8010B5CC(s32, s32);
+s32 make_pointer_from_halves(s32, s32);
 void set_actor_state(s32);
 void apply_weapon_model(s32);
 void func_8027006C(void);
@@ -53,7 +53,7 @@ void init_actor_object4(s32 body) {
     allocAddr = memBlockAllocZeroed(0x168, 2, 0);
     gActor->unk94 = allocAddr;
     gActor->unk92 = allocAddr >> 16;
-    D_8007B0C0 = obj = (ActorObject4 *)func_8010B5CC(gActor->unk94, gActor->unk92);
+    D_8007B0C0 = obj = (ActorObject4 *)make_pointer_from_halves(gActor->unk94, gActor->unk92);
     obj->unk0 = 4;
     D_8004EC28 = -1;
     D_8004EC84 = 0;

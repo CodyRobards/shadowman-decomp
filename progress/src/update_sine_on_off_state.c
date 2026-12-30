@@ -18,7 +18,14 @@ extern u8 D_8002D1C0[];
 f32 math_sin(f32);
 s32 sendMessage();
 
-s32 func_8022B388(void) {
+/**
+ * Steps a sine-timed on/off toggle (called via a table each frame): when its countdown timer expires
+ * it flips state, reloads the timer from sin(phase) scaled by onTime (offTime scaled by 1-sin(phase)
+ * when turning off), advances phase by step, and sends the corresponding on/off message. In mode 2 the
+ * phase ping-pongs at the upper limit, flipping state immediately on reversal. Returns 1 when phase is
+ * at or past either end of its range, else 0.
+ */
+s32 update_sine_on_off_state(void) {
     S59738 *s = &D_80059738;
 
     if (s->state) {

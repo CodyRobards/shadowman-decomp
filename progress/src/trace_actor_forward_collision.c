@@ -10,6 +10,11 @@ extern s32 gTraceResult;
 extern Cam *gBody;
 extern Obj *gActor;
 
+/**
+ * Traces a collision segment ahead of the actor (from body position plus type height, along the body
+ * matrix facing by the type radius) unless contact queries are on or it is already blocked; a hit sets
+ * flag 0x04000000, which clears flag 0x100.
+ */
 void trace_actor_forward_collision(void)
 {
   Vec3 a;

@@ -1278,7 +1278,7 @@ void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            _collectPVoices(ALSynth *drvr);
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
-void            func_801113CC (ALLowPass *lp);
+void            update_lowpass_coefficients (ALLowPass *lp);
 typedef s32 OSPri;
 typedef s32 OSId;
 typedef union {
@@ -1761,7 +1761,7 @@ void alResampleNew(ALResampler *r, ALHeap *hp);
 void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
 void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
 void alSaveNew(ALSave *f);
-void func_801113CC (ALLowPass *lp)
+void update_lowpass_coefficients (ALLowPass *lp)
 {
     s32		i, temp;
     s16		fc;

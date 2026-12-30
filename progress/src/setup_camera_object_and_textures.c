@@ -18,11 +18,17 @@ u8 *memcpy(u8 *, u8 *, s32);
 void func_802BFBB0(void *, f32);
 void func_802BFAE8(f32);
 
-void func_8022F17C(u8 arg0)
+/**
+ * One-time setup of the camera object: loads its model and auxiliary record from an archive, allocates
+ * a 16 KB texture buffer and loads a texture bank into it (bank chosen by camera-event flags), copies
+ * the object's row table, and optionally scales its row coordinates when entry flags request it.
+ * Skipped in game mode 5, on levels 9/12/14, for request kinds other than 0/1, and once already done.
+ */
+void setup_camera_object_and_textures(u8 requestKind)
 {
-  s32 n;
-  s32 n2;
-  s32 idx;
+  s32 modelId;
+  s32 auxId;
+  s32 textureBank;
   if (gGameMode != 5) {
     switch (gLevelId) {
     case 9:
@@ -30,28 +36,28 @@ void func_8022F17C(u8 arg0)
     case 14:
       break;
     default:
-      switch (arg0) {
+      switch (requestKind) {
       case 0:
       case 1:
         if (D_8004563C < 2 && D_8002D250 == 0) {
           D_8002D250 = 1;
           if (D_8007BD98 == 0) {
-            n = 0x84; idx = 0x17; n2 = 0x85;
+            modelId = 0x84; textureBank = 0x17; auxId = 0x85;
           } else {
-            n = 0x86; idx = 0x18; n2 = 0x87;
+            modelId = 0x86; textureBank = 0x18; auxId = 0x87;
             switch (gCameraEventFlags) {
-            case 1: idx = 0x19; break;
-            case 3: idx = 0x1A; break;
-            case 7: idx = 0x1B; break;
-            case 8: idx = 0x1C; break;
-            case 9: idx = 0x1D; break;
-            case 11: idx = 0x1E; break;
-            case 15: idx = 0x1F; break;
+            case 1: textureBank = 0x19; break;
+            case 3: textureBank = 0x1A; break;
+            case 7: textureBank = 0x1B; break;
+            case 8: textureBank = 0x1C; break;
+            case 9: textureBank = 0x1D; break;
+            case 11: textureBank = 0x1E; break;
+            case 15: textureBank = 0x1F; break;
             }
           }
-          func_8023B8B8(&D_8004AE38, n, n2, &gCamera.obj, D_80075560, 0x8202);
+          func_8023B8B8(&D_8004AE38, modelId, auxId, &gCamera.obj, D_80075560, 0x8202);
           gCamera.buf = alloc_zeroed_memory(0x4000);
-          func_8022C730(idx, gCamera.buf, 1);
+          func_8022C730(textureBank, gCamera.buf, 1);
           D_80075560[1] = alloc_zeroed_memory(gCamera.obj->count << 3);
           memcpy((u8 *)D_80075560[1], gCamera.obj->rows, gCamera.obj->count << 3);
           if (gEntryTotals.flags & 4) {
