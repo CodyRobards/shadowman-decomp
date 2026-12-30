@@ -164883,15 +164883,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:39b5bad22bd11864de71fa85bdeb2f2717727a8b6ffa5f963e4ad5c26ccf5f34"
  },
  {
-  "function": "boot_game",
-  "text": "Started from supplied candidate (5503), rewrote globals/control flow, and improved to 4161 then 3646; local signedness probe `u32 v` improved to 3446, verified. Subsequent explicit unsigned-comparison attempt retained the same output at 3446. No match.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795504258.6988902,
-  "score_before": 5503,
-  "score_after": 3446,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
- },
- {
   "function": "init_main_heap",
   "text": "Best now 680 (86.1%), from an if/else clamp: `if (val > 0x5FFFFF) tmp = 0x600000; else tmp = val & 0xFFFFFF;`. The earlier ternary and the reversed if/else stayed at 1205. Remaining diff: target branches with `beqz $a0` on the sltu result and computes `and` with 0xFF000000 in a different order; the draft still duplicates the 0xFF/0xFFFF mask materialization (rows 30-35). Next step: compile_patch to merge the two `p[3] & 0xFF000000` reads into one local before the branch, so the `and`/`beqz` pairing matches the target.",
   "by": "claude-haiku-low-4",
@@ -164973,15 +164964,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:39b5bad22bd11864de71fa85bdeb2f2717727a8b6ffa5f963e4ad5c26ccf5f34"
  },
  {
-  "function": "boot_game",
-  "text": "Saved best score 3446. Tested replacing loop bound with &D_34280: regressed to 3856, increasing body from 68 to 78 insns and adding pointer/compare arithmetic; restored saved best. Main remaining mismatch is reset/initialization block and calls. Next step: inspect caller prototypes or literal data typing with get_assembly page 40 onward and derive exact D_8007DB78/D_8000031C base expressions.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795687324.4602613,
-  "score_before": 3446,
-  "score_after": 3446,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
- },
- {
   "function": "init_main_heap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session. Saved best 75 (rev 815726a1ae6f3f04a39c) carried over from earlier agents; the handed-over m2c draft fails to compile (undeclared D_80000318 and similar). Residual per earlier notes: store of the pointer to base[0] is emitted after the move to $a2 instead of before it. Next step: try ordering the `base[0] = p` store before the `func_80103E10` result is copied into a second local.",
   "by": "claude-haiku-low-6",
@@ -165007,24 +164989,6 @@
   "score_after": 75
  },
  {
-  "function": "boot_game",
-  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 40 differing rows (10 register, 1 stack, 1 branch target, 6 operand, 10 reordered, 8 inserted, 4 deleted; advisory).\nTarget: sw $ra, 0x10($sp)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x18\n< T: sw $ra, 0x10($sp) | C: \n  = lui $v0, %hi(D_0004A440)\n  = addiu $v0, $v0, %lo(D_0004A440)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRecovered handed-off candidate and improved from rechecked 2206 to 1781 with prototype change func_80116920(s32 *) (target call has only first argument). Tested goto/shared-tail and field record view equal; simple source return/if reshapes no gains. Starting target opens with -0x18 frame, saves ra at +0x10; candidate omits ra save because its needed locals/calls allocation differs. Local repair batch exhausted at 6 compiles; release occurred automatically. Next step: try a hand-clean rewrite with only true live variables, make D_34280 address test explicit pointer null, and represent first loop count using pointer bound; inspect full assembly around later calls and register lifetimes.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795726851.1312408,
-  "score_before": 1936,
-  "score_after": 1781,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
- },
- {
-  "function": "boot_game",
-  "text": "Stalled at 1781 after repeated attempts. The reset block addressing (base pointer vs named global) is the main remaining difference. Declarations are from the machine draft and are unverified.\nCompiled the machine draft with its undeclared globals declared (D_103298, D_8004DF48, D_80075B10 as extern). Score 1781, same as the saved best.\nNo improvement. Frame is 0x18 vs target's 0x10 for ra save; the reset block's address computation is hoisted differently (target uses lui $v0,%hi(D_8000030C) and then addiu for D_8007DB78).",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795727946.1468744,
-  "score_before": 1781,
-  "score_after": 1781,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
- },
- {
   "function": "init_main_heap",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 17; 8 differing rows (5 register, 1 operand, 1 inserted, 1 deleted; advisory).\nTarget: lui $a1, 0xff00\nCandidate: lui $v1, %hi(D_80000318)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v1, 0x8000\n  = or $v0, $v0, $v1\ni T: lui $a1, 0xff00 | C: lui $v1, %hi(D_80000318)\n> T:  | C: lui $a1, 0xff00\n  = sw $v0, 8($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 10 (rev c99a2074a7b7f6479c4f, rechecked) after changing the pointer store to `base[0] = func_80103E10(); p = (u32 *)base[0];` (this fixes the first five diff rows: store uses $v0 and the $a2 copy moves after it). Only remaining diff: in the else branch the two independent `and`s are swapped \u2014 target `and $v0,$v0,$a1` (p[3]&0xFF000000) then `and $v1,$a3,$v1` (val&0xFFFFFF); candidate emits them in reverse. Tried: inlining val mask into the expression (35, also swaps mask/val registers $a1/$a3), swapped if/else (390), tmp_2 type/casts, ++mask constants, tmp2 recomputed via extra local (55), removing do-while (35), u-suffix constants, operand swaps (495), declaration-order local repairs (no change). Any change to the else expression tends to disturb register allocation.",
   "by": "opencode-hy4-flash-free-16",
@@ -165034,23 +164998,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39b5bad22bd11864de71fa85bdeb2f2717727a8b6ffa5f963e4ad5c26ccf5f34"
  },
  {
-  "function": "boot_game",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best saved 1781 (machine draft with declared globals). Not worked this session. Main diffs per earlier handoffs: reset-block addressing (base pointer vs named global) and stack layout. Next step: rebuild the C from get_assembly rather than the m2c draft, starting with the reset block at D_8007DB78.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795837144.7903533,
-  "score_before": 1436,
-  "score_after": 1436
- },
- {
-  "function": "boot_game",
-  "text": "Stalled. Saved best 1432 (rev 495f9fc4767f); current rev db6f4a48b24fe75ac1a9 scores 1950 (71.3%). Four compiles without improvement. Remaining diffs: reset block addressing. Target uses `sw $zero,0x90($v0)`, `sb $zero,0x8e($v0)`, `sh $zero,4($v1)`, `sh $zero,6($v1)` against the candidate's `sb $zero,-2($v0)`, `ori 0xface`, and `%lo(D_80000320)` addressing, i.e. the candidate is addressing D_8000031C/D_8007DB78 through a shifted base. Also first diff row is `move $v1,$zero` vs `move $a1,$zero` in the clear loop. Next step: rebuild the reset block from get_assembly with the global named directly (not via a base pointer), keep the clear loop's `$v1` as the zero register, and only then tune registers.\nbyte-array externs for D_8007DB78 and D_8000031C with base pointers; local-repairs on the reset block\nno score improvement across 4 compiles (1950 unchanged)",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795940194.7224483,
-  "score_before": 1950,
-  "score_after": 1950,
-  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
- },
- {
   "function": "init_main_heap",
   "text": "Restored saved_best revision c99a2074a7b7f6479c4f (historical score 10, not freshly reverified). Conditional expression rewrite for the val threshold regressed badly to 950/48 insns; do not retain it. Residual on the saved best is final AND operation order and base[0] store placement per handoff. Try local repairs from saved best, then reason about the needed live value/register lifetime around val threshold rather than another conditional-expression rewrite.",
   "by": "codex-gpt-6-luna-low-7",
@@ -165058,14 +165005,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:39b5bad22bd11864de71fa85bdeb2f2717727a8b6ffa5f963e4ad5c26ccf5f34"
- },
- {
-  "function": "boot_game",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to hand off. Saved best 1432 (rev 495f9fc4767f), with previous agents' notes pointing at reset-block addressing: target uses `sw $zero,0x90($v0)`, `sb $zero,0x8e($v0)`, `sh $zero,4/6($v1)` rather than the draft's `sb $zero,-2($v0)`. Next step: rebuild the C from get_assembly (not the m2c draft), starting with the reset block at D_8007DB78 and the `sw $ra` stack slot at 0x10($sp) vs 0x14.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795971373.3560164,
-  "score_before": 1432,
-  "score_after": 1432
  },
  {
   "function": "init_main_heap",
@@ -165403,5 +165342,66 @@
   "created_at": 1796780721.1874797,
   "score_before": 482,
   "score_after": 10
+ },
+ {
+  "function": "boot_game",
+  "text": "Started from supplied candidate (5503), rewrote globals/control flow, and improved to 4161 then 3646; local signedness probe `u32 v` improved to 3446, verified. Subsequent explicit unsigned-comparison attempt retained the same output at 3446. No match.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795504258.6988902,
+  "score_before": 5503,
+  "score_after": 3446,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
+ },
+ {
+  "function": "boot_game",
+  "text": "Saved best score 3446. Tested replacing loop bound with &D_34280: regressed to 3856, increasing body from 68 to 78 insns and adding pointer/compare arithmetic; restored saved best. Main remaining mismatch is reset/initialization block and calls. Next step: inspect caller prototypes or literal data typing with get_assembly page 40 onward and derive exact D_8007DB78/D_8000031C base expressions.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795687324.4602613,
+  "score_before": 3446,
+  "score_after": 3446,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
+ },
+ {
+  "function": "boot_game",
+  "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 40 differing rows (10 register, 1 stack, 1 branch target, 6 operand, 10 reordered, 8 inserted, 4 deleted; advisory).\nTarget: sw $ra, 0x10($sp)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x18\n< T: sw $ra, 0x10($sp) | C: \n  = lui $v0, %hi(D_0004A440)\n  = addiu $v0, $v0, %lo(D_0004A440)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRecovered handed-off candidate and improved from rechecked 2206 to 1781 with prototype change func_80116920(s32 *) (target call has only first argument). Tested goto/shared-tail and field record view equal; simple source return/if reshapes no gains. Starting target opens with -0x18 frame, saves ra at +0x10; candidate omits ra save because its needed locals/calls allocation differs. Local repair batch exhausted at 6 compiles; release occurred automatically. Next step: try a hand-clean rewrite with only true live variables, make D_34280 address test explicit pointer null, and represent first loop count using pointer bound; inspect full assembly around later calls and register lifetimes.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795726851.1312408,
+  "score_before": 1936,
+  "score_after": 1781,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
+ },
+ {
+  "function": "boot_game",
+  "text": "Stalled at 1781 after repeated attempts. The reset block addressing (base pointer vs named global) is the main remaining difference. Declarations are from the machine draft and are unverified.\nCompiled the machine draft with its undeclared globals declared (D_103298, D_8004DF48, D_80075B10 as extern). Score 1781, same as the saved best.\nNo improvement. Frame is 0x18 vs target's 0x10 for ra save; the reset block's address computation is hoisted differently (target uses lui $v0,%hi(D_8000030C) and then addiu for D_8007DB78).",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795727946.1468744,
+  "score_before": 1781,
+  "score_after": 1781,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
+ },
+ {
+  "function": "boot_game",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best saved 1781 (machine draft with declared globals). Not worked this session. Main diffs per earlier handoffs: reset-block addressing (base pointer vs named global) and stack layout. Next step: rebuild the C from get_assembly rather than the m2c draft, starting with the reset block at D_8007DB78.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795837144.7903533,
+  "score_before": 1436,
+  "score_after": 1436
+ },
+ {
+  "function": "boot_game",
+  "text": "Stalled. Saved best 1432 (rev 495f9fc4767f); current rev db6f4a48b24fe75ac1a9 scores 1950 (71.3%). Four compiles without improvement. Remaining diffs: reset block addressing. Target uses `sw $zero,0x90($v0)`, `sb $zero,0x8e($v0)`, `sh $zero,4($v1)`, `sh $zero,6($v1)` against the candidate's `sb $zero,-2($v0)`, `ori 0xface`, and `%lo(D_80000320)` addressing, i.e. the candidate is addressing D_8000031C/D_8007DB78 through a shifted base. Also first diff row is `move $v1,$zero` vs `move $a1,$zero` in the clear loop. Next step: rebuild the reset block from get_assembly with the global named directly (not via a base pointer), keep the clear loop's `$v1` as the zero register, and only then tune registers.\nbyte-array externs for D_8007DB78 and D_8000031C with base pointers; local-repairs on the reset block\nno score improvement across 4 compiles (1950 unchanged)",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795940194.7224483,
+  "score_before": 1950,
+  "score_after": 1950,
+  "handoff_inputs": "54064d21ca58b2ea98a89f6f2ee11570abd5b66c66c0e184724a2c7cdecbaca6:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41ff37d31ddf6bd23273ed27d0f18588ae6c2c65448b1fde0fe1fa5f046484ad"
+ },
+ {
+  "function": "boot_game",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released to hand off. Saved best 1432 (rev 495f9fc4767f), with previous agents' notes pointing at reset-block addressing: target uses `sw $zero,0x90($v0)`, `sb $zero,0x8e($v0)`, `sh $zero,4/6($v1)` rather than the draft's `sb $zero,-2($v0)`. Next step: rebuild the C from get_assembly (not the m2c draft), starting with the reset block at D_8007DB78 and the `sw $ra` stack slot at 0x10($sp) vs 0x14.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795971373.3560164,
+  "score_before": 1432,
+  "score_after": 1432
  }
 ]

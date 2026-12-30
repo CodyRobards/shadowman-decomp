@@ -25,29 +25,24 @@ extern NmiData D_8000031C;
 extern u8 D_103298[];
 extern s32 D_80075B10;
 extern u8 D_8004DF48;
-extern BootState gEffectState;
+extern BootState D_8007DB78;
 void func_80116920(void);
 void __osGetSR(void);
-void init_main_heap(void);
-void create_thread(void *, s32, s32, s32);
+void func_801034E0(void);
+void func_801069C0(void *, s32, s32, s32);
 
-/**
- * Boot entry (no direct callers): zeroes the BSS span at 0x8004A440, runs the hardware init, clears
- * early boot/effect state, initialises the NMI data block under its magic, sets up the main heap, and
- * creates the main thread.
- */
-void boot_game(void) {
-    u32 *bss;
-    u32 offset;
+void func_80103060(void) {
+    u32 *p;
+    u32 i;
 
-    bss = (u32 *)((u32)D_4A440 | 0x80000000);
-    for (offset = 0; offset < (u32)D_34280; offset += 4) {
-        *bss++ = 0;
+    p = (u32 *)((u32)D_4A440 | 0x80000000);
+    for (i = 0; i < (u32)D_34280; i += 4) {
+        *p++ = 0;
     }
     func_80116920();
     __osGetSR();
-    gEffectState.unk90 = 0;
-    gEffectState.unk8E = 0;
+    D_8007DB78.unk90 = 0;
+    D_8007DB78.unk8E = 0;
     if (D_8000030C == 1 && D_8000031C.magic == 0xC0DFACE) {
         D_8000031C.unk4 = 0;
     } else {
@@ -58,10 +53,10 @@ void boot_game(void) {
         D_8000031C.unkA = 0;
     }
     D_80075B10 = 0xFF;
-    gEffectState.unkA = 0;
-    gEffectState.unkC = 0;
-    gEffectState.unkD = 1;
+    D_8007DB78.unkA = 0;
+    D_8007DB78.unkC = 0;
+    D_8007DB78.unkD = 1;
     D_8004DF48 = 0;
-    init_main_heap();
-    create_thread(D_103298, 0x80, 0, 0);
+    func_801034E0();
+    func_801069C0(D_103298, 0x80, 0, 0);
 }
