@@ -49,7 +49,7 @@ void *allocZeroedBlock();
 void *memBlockAllocZeroed();
 void func_80104458();
 s32 func_80104C50();
-void func_80104DE0();
+void close_stream();
 s32 func_80104EB0();
 void read_stream_bytes();
 void compute_shape_bounds();
@@ -232,7 +232,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         obj->m52 = stream_read_s16(r);
     }
     D_8005E9FC = saved;
-    func_80104DE0(r);
+    close_stream(r);
     compute_shape_bounds(obj, obj->unkC);
     arg0->obj = obj;
 }

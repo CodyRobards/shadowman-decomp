@@ -60,45 +60,50 @@ extern s32 D_80074BF0;
 extern char D_80074F70[];
 extern s32 D_80075510;
 
-void load_level(s32 arg0) {
-    gLevelId = arg0;
-    D_8005E90C = func_8021DD0C(gLevels[arg0].unkC, gLevels[arg0].unk16);
-    func_80232DB0(gLevels[arg0].unkC, gLevels[arg0].unk14);
+/**
+ * Loads a level by id: records gLevelId, loads the level's resource group, model/shape, cameras and
+ * optional data files (any -1 field is absent), activates the level's start model, and runs
+ * level-specific setup for certain ids.
+ */
+void load_level(s32 levelId) {
+    gLevelId = levelId;
+    D_8005E90C = func_8021DD0C(gLevels[levelId].unkC, gLevels[levelId].unk16);
+    func_80232DB0(gLevels[levelId].unkC, gLevels[levelId].unk14);
     gActiveModelId = 0;
     func_80262CA0();
     func_80233F78(D_80074F70);
-    if (gLevels[arg0].unk10 == -1) {
+    if (gLevels[levelId].unk10 == -1) {
         D_800305A0 = 0;
     } else {
         D_800305A0 = 1;
-        func_80268840(gLevels[arg0].unkC, gLevels[arg0].unk10, gLevels[arg0].unk12);
+        func_80268840(gLevels[levelId].unkC, gLevels[levelId].unk10, gLevels[levelId].unk12);
     }
     D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
-    func_80268B14(236.0f, 160.0f, 64.0f, gLevels[arg0].unk9);
+    func_80268B14(236.0f, 160.0f, 64.0f, gLevels[levelId].unk9);
     D_80052770 = 2;
-    if (gLevels[arg0].unk18 != -1) {
-        func_8029225C(gLevels[arg0].unkC, gLevels[arg0].unk18);
+    if (gLevels[levelId].unk18 != -1) {
+        func_8029225C(gLevels[levelId].unkC, gLevels[levelId].unk18);
     }
     func_80275578();
     func_8010E86C();
     func_80260E74();
     func_802429C0();
     set_level_spawn_data();
-    if (gLevels[arg0].unk1A != -1 && (D_8002C0F0 & 0x20)) {
-        func_80260CA0(gLevels[arg0].unkC, gLevels[arg0].unk1A);
+    if (gLevels[levelId].unk1A != -1 && (D_8002C0F0 & 0x20)) {
+        func_80260CA0(gLevels[levelId].unkC, gLevels[levelId].unk1A);
     }
     func_802D0850(D_209F38);
-    if (gLevels[arg0].unk1C != -1) {
-        func_80242A20(gLevels[arg0].unkC, gLevels[arg0].unk1C, gLevels[arg0].unk1E);
+    if (gLevels[levelId].unk1C != -1) {
+        func_80242A20(gLevels[levelId].unkC, gLevels[levelId].unk1C, gLevels[levelId].unk1E);
     }
-    if (gLevels[arg0].unk22 != -1) {
-        func_80242A20(gLevels[arg0].unkC, gLevels[arg0].unk22, gLevels[arg0].unk24);
+    if (gLevels[levelId].unk22 != -1) {
+        func_80242A20(gLevels[levelId].unkC, gLevels[levelId].unk22, gLevels[levelId].unk24);
     }
-    if (gLevels[arg0].unk26 != -1) {
-        func_80242B40(gLevels[arg0].unkC, gLevels[arg0].unk26);
+    if (gLevels[levelId].unk26 != -1) {
+        func_80242B40(gLevels[levelId].unkC, gLevels[levelId].unk26);
     }
-    if (gLevels[arg0].unk20 != -1) {
-        func_802D2C6C(gLevels[arg0].unkC, gLevels[arg0].unk20);
+    if (gLevels[levelId].unk20 != -1) {
+        func_802D2C6C(gLevels[levelId].unkC, gLevels[levelId].unk20);
     }
     switch (gLevelId) {
     case 8:
@@ -112,8 +117,8 @@ void load_level(s32 arg0) {
         func_80259A2C();
         break;
     }
-    set_active_model(gObjectList, gLevels[arg0].unk4, 1);
-    gActiveModelId = gLevels[arg0].unk4;
+    set_active_model(gObjectList, gLevels[levelId].unk4, 1);
+    gActiveModelId = gLevels[levelId].unk4;
     func_80109DBC();
     func_802D1F54();
     func_80225CD0();

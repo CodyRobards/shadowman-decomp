@@ -22,53 +22,58 @@ extern s32 gOverlayEffectAngle;
 extern Color gEffectColors[4];
 extern f32 D_8007DB88[2];
 
-void update_and_draw_overlay_effect(Overlay *o) {
-    f32 a, w, h, radius, dx, dy, x, y;
+/**
+ * Jitters an overlay effect around its base point, counts down its remaining time, then draws the
+ * loaded texture twice at opposite points of a growing orbit. Alpha fades in/out at the ends of its
+ * life; the second copy is randomly enlarged while the effect is still active.
+ */
+void update_and_draw_overlay_effect(Overlay *effect) {
+    f32 angleRadians, quadWidth, quadHeight, orbitRadius, widthJitter, heightJitter, drawX, drawY;
     u8 alpha;
 
-    o->x = o->baseX + randomOffset(4.5f);
-    o->y = o->baseY + randomOffset(4.5f);
-    o->time -= D_8007DB88[1];
-    if (o->time <= 0.0f) {
-        o->time = 0.0f;
+    effect->x = effect->baseX + randomOffset(4.5f);
+    effect->y = effect->baseY + randomOffset(4.5f);
+    effect->time -= D_8007DB88[1];
+    if (effect->time <= 0.0f) {
+        effect->time = 0.0f;
     }
-    gLoadedObject = acquireObject(o->texture);
+    gLoadedObject = acquireObject(effect->texture);
     if (gLoadedObject) {
-        w = screenScaleX * 160.0f;
-        h = screenScaleY * 160.0f;
-        if (o->time < 100.0f) {
-            alpha = o->time * 0.79999995f;
-        } else if (o->duration - o->time < 100.0f) {
-            alpha = (o->duration - o->time) * 0.79999995f;
+        quadWidth = screenScaleX * 160.0f;
+        quadHeight = screenScaleY * 160.0f;
+        if (effect->time < 100.0f) {
+            alpha = effect->time * 0.79999995f;
+        } else if (effect->duration - effect->time < 100.0f) {
+            alpha = (effect->duration - effect->time) * 0.79999995f;
         } else {
             alpha = 80;
         }
-        radius = o->time / o->duration * 16.0f;
+        orbitRadius = effect->time / effect->duration * 16.0f;
         gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = alpha;
-        { f32 x; f64 y2;
-        a = gOverlayEffectAngle * 4;
-        a *= 0.017453294f;
-        x = o->x - math_sin(a) * radius;
-        y2 = o->y;
-        a = gOverlayEffectAngle * 4;
-        a *= 0.017453294f;
-        y2 = y2 + cos(a) * radius;
-        draw_loaded_object_quad(x, y2, w, h, 0, 0x86, gEffectColors); }
+        { f32 drawX2; f64 drawY2;
+        angleRadians = gOverlayEffectAngle * 4;
+        angleRadians *= 0.017453294f;
+        drawX2 = effect->x - math_sin(angleRadians) * orbitRadius;
+        drawY2 = effect->y;
+        angleRadians = gOverlayEffectAngle * 4;
+        angleRadians *= 0.017453294f;
+        drawY2 = drawY2 + cos(angleRadians) * orbitRadius;
+        draw_loaded_object_quad(drawX2, drawY2, quadWidth, quadHeight, 0, 0x86, gEffectColors); }
         gEffectColors[0].a = gEffectColors[1].a = gEffectColors[2].a = gEffectColors[3].a = 20;
-        if (o->time < o->duration) {
-            dx = randomScaled(20.0f);
-            dy = randomScaled(20.0f);
+        if (effect->time < effect->duration) {
+            widthJitter = randomScaled(20.0f);
+            heightJitter = randomScaled(20.0f);
         } else {
-            dx = dy = 0.0f;
+            widthJitter = heightJitter = 0.0f;
         }
-        { f32 x; f64 y2;
-        a = gOverlayEffectAngle * 4;
-        a *= 0.017453294f;
-        x = o->x + math_sin(a) * radius;
-        y2 = o->y;
-        a = gOverlayEffectAngle * 4;
-        a *= 0.017453294f;
-        y2 = y2 - cos(a) * radius;
-        draw_loaded_object_quad(x, y2, w + dx, h + dy, 0, 6, gEffectColors); }
+        { f32 drawX2; f64 drawY2;
+        angleRadians = gOverlayEffectAngle * 4;
+        angleRadians *= 0.017453294f;
+        drawX2 = effect->x + math_sin(angleRadians) * orbitRadius;
+        drawY2 = effect->y;
+        angleRadians = gOverlayEffectAngle * 4;
+        angleRadians *= 0.017453294f;
+        drawY2 = drawY2 - cos(angleRadians) * orbitRadius;
+        draw_loaded_object_quad(drawX2, drawY2, quadWidth + widthJitter, quadHeight + heightJitter, 0, 6, gEffectColors); }
     }
 }

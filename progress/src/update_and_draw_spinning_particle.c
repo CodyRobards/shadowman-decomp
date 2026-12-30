@@ -15,7 +15,7 @@ extern Frame *gLoadedObject;
 extern Timer gEffectState;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
 
-void func_802A0E30(Particle *p) {
+void update_and_draw_spinning_particle(Particle *p) {
     Vert *v;
     s32 frame;
     f32 x, y;

@@ -2,7 +2,7 @@ void *allocZeroedBlock(s32, s32, s32);
 void *memBlockAllocZeroed(s32, s32, s32);
 void memBlockFree(void *);
 void *func_80104C50(s32, s16);
-void func_80104DE0(void *);
+void close_stream(void *);
 void read_stream_bytes(void *, s32, s32, void *);
 u16 stream_read_s16(void *);
 s32 stream_read_u32(void *);
@@ -86,7 +86,7 @@ void func_8023CA64(Owner_8023CA64 *owner, u8 flag) {
         model->tris[i] = tmp[model->ids[i]];
     }
     memBlockFree(tmp);
-    func_80104DE0(file);
+    close_stream(file);
     owner->model = model;
 }
 

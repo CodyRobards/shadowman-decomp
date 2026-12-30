@@ -21,7 +21,7 @@ extern Hdr668BC gCameraMotion;
 extern char gCamera[];
 extern char gCameraPos[];
 extern f32 gCameraMatrix[3][3];
-extern Vec668BC D_8007BB10;
+extern Vec668BC gAimTargetPoint;
 extern s32 gAimTargets[];
 
 static inline void rot668BC(Vec668BC *out, f32 (*m)[3], Vec668BC *in) {
@@ -58,9 +58,9 @@ void func_802668BC(s32 arg0) {
     if (gAltViewActive != 0) {
         pos = *gView;
         offset_in_view_space(&pos.x, arg0);
-        vel.x = D_8007BB10.x - pos.x;
-        vel.y = D_8007BB10.y - pos.y;
-        vel.z = D_8007BB10.z - pos.z;
+        vel.x = gAimTargetPoint.x - pos.x;
+        vel.y = gAimTargetPoint.y - pos.y;
+        vel.z = gAimTargetPoint.z - pos.z;
     } else if (gAimTargets[arg0] != 0) {
         get_aim_direction(arg0, &vel, &pos);
         vel.x *= speed;

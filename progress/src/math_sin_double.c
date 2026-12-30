@@ -1,5 +1,5 @@
 extern f64 fabs(f64);
-f64 func_8011BDB0(f64 x) {
+f64 math_sin_double(f64 x) {
     s32 n; f64 x2;
     n = (s32) (x * 0.31830987732601135 + ((x >= 0.0) ? 0.5 : -0.5));
     x = x - (f64) ((f32) n * 3.1415927f);

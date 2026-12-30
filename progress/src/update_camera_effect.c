@@ -48,7 +48,7 @@ extern void get_aim_direction(s32, void *, void *);
 extern void offset_in_view_space(f32 *, s32);
 extern s32 get_state_value(s32);
 extern void init_effect_channel(s32, s8);
-extern void func_8026B718(s32, s8);
+extern void set_effect_channel_flag(s32, s8);
 extern s32 spawn_effect_at(Vec3 *, Vec3 *, void *, s32, s32, s32);
 extern void play_indexed_sound(void *, s32);
 extern char gCameraEffectDef[];
@@ -63,7 +63,7 @@ extern CameraObject gCamera;
 extern char gCameraPos[];
 extern Matrix3 D_80075598;
 extern s32 gUnderwater;
-extern Vec3 D_8007BB10;
+extern Vec3 gAimTargetPoint;
 extern s32 gAimTargets[];
 extern u8 gEffectState[];
 /**
@@ -115,9 +115,9 @@ void update_camera_effect(s32 slot)
     f32 z;
     pos = *gView;
     offset_in_view_space(&pos.x, slot);
-    x = D_8007BB10.x - pos.x;
-    y = D_8007BB10.y - pos.y;
-    z = D_8007BB10.z - pos.z;
+    x = gAimTargetPoint.x - pos.x;
+    y = gAimTargetPoint.y - pos.y;
+    z = gAimTargetPoint.z - pos.z;
     vel.x = x;
     vel.y = y;
     vel.z = z;
@@ -185,7 +185,7 @@ void update_camera_effect(s32 slot)
   if (spawned != 0)
   {
  do { if ((gCameraEffectSounds[slot]) == 0) { gCameraEffectSounds[slot] = play_sound_at((s32)(uintptr_t) gCameraPos, 0x7F, D_216C08); } init_effect_channel(slot, 1); } while (0);
-    func_8026B718(slot, -1);
+    set_effect_channel_flag(slot, -1);
     queue_camera_command(3, 2.0f, 1.0f, 0.0f);
   }
   if ((get_state_value(7) == 0) && (func_80108B30() == 0))

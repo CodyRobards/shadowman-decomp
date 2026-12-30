@@ -8,7 +8,7 @@ extern s32 transform_motion_point();
 extern void func_802667A4();
 extern void func_802667B8();
 extern void init_effect_channel();
-extern void func_8026B718();
+extern void set_effect_channel_flag();
 extern s32 spawn_effect_at();
 extern void play_indexed_sound();
 extern s32 D_2178CC[];
@@ -69,6 +69,6 @@ void func_8026671C(s32 arg0)
     play_indexed_sound(sp28, 0x48);
   }
   init_effect_channel(arg0, 1);
-  func_8026B718(arg0, 0);
+  set_effect_channel_flag(arg0, 0);
 }
 

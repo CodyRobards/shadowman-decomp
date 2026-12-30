@@ -26,7 +26,7 @@ typedef struct
 } EffectState;
 extern Vec3f D_80030E74;
 extern Vec3f D_80030E80;
-extern Vec3f D_8007BB10;
+extern Vec3f gAimTargetPoint;
 extern Vec3f D_20DE50;
 extern Vec3f *gView;
 extern s32 D_800458F0;
@@ -114,9 +114,9 @@ void spawnEffectBurst(s32 mode)
   {
     position = *gView;
     offset_in_view_space(&position, mode);
-    direction.x = D_8007BB10.x - position.x;
-    direction.y = D_8007BB10.y - position.y;
-    direction.z = D_8007BB10.z - position.z;
+    direction.x = gAimTargetPoint.x - position.x;
+    direction.y = gAimTargetPoint.y - position.y;
+    direction.z = gAimTargetPoint.z - position.z;
   }
   else
     if (gAimTargets[mode] != 0)

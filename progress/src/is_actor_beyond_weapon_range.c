@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern char gWeaponInfo[];
 extern void *gActor;
 
-s32 func_8010EA2C(void) {
+s32 is_actor_beyond_weapon_range(void) {
     char *__base_D_212078;
     f32 temp_fv0;
     s32 var_v0;

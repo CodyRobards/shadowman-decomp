@@ -20,7 +20,7 @@ s32 get_state_value(M2C_UNK);                         /* extern */
 M2C_UNK func_802A3588(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern s32 gInputHeld;
 extern u8 D_80030E58;
-extern M2C_UNK D_80030EA8;
+extern M2C_UNK gChannel0EffectOffset;
 extern s32 gAltViewActive;
 extern M2C_UNK gCameraMotion;
 extern s16 D_8007552A;
@@ -34,7 +34,7 @@ void func_802CE810(void) {
         setMem(sp18, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;
-            func_802A3588(sp18, &D_80030EA8, 9);
+            func_802A3588(sp18, &gChannel0EffectOffset, 9);
         }
         start_motion(&gCamera, &gCameraMotion, 0xF0, 0xA, 0x46, 0);
         if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {

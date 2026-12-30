@@ -59,7 +59,7 @@ M2C_UNK func_802BDFA8(f32, f32, f32);               /* extern */
 M2C_UNK func_802BE0A8(f32, f32, f32);               /* extern */
 M2C_UNK func_802BE2D0();                            /* extern */
 M2C_UNK func_802C1DA0();                            /* extern */
-M2C_UNK func_802C2654();                            /* extern */
+M2C_UNK update_aim_targets();                            /* extern */
 M2C_UNK func_802C296C();                            /* extern */
 M2C_UNK place_player_at_actor();                            /* extern */
 M2C_UNK func_802CC1F0();                            /* extern */
@@ -501,7 +501,7 @@ block_19:
             func_802BBAE4();
             gAimFallbackPlayerCount = 0;
             gAimCandidateCount = 0;
-            func_802C2654();
+            update_aim_targets();
             func_802C296C();
             func_802BCB58();
             func_802BCA28();

@@ -6,8 +6,8 @@ extern s32 gCameraModeIndex;
 extern u16 gScreenWidth, gScreenHeight;
 extern f32 D_8002C0F4;
 void func_80263C5C(void *);
-void func_80233E50(void *, f32, f32, f32, f32, f32, f32);
-#define DRAW(p) func_80233E50(p, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4, k)
+void init_viewport_rect(void *, f32, f32, f32, f32, f32, f32);
+#define DRAW(p) init_viewport_rect(p, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4, k)
 
 void func_80262CA0(void) {
     f32 zero;
@@ -16,7 +16,7 @@ void func_80262CA0(void) {
 
     func_80263C5C(D_80030C60);
     zero = 0.0f;
-    func_80233E50(D_80074F70, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4,
+    init_viewport_rect(D_80074F70, zero, zero, gScreenWidth, gScreenHeight, D_8002C0F4,
                  k = *(const f32 *)0x20DD30);
     DRAW(gMode0Camera);
     DRAW(D_800751C8);

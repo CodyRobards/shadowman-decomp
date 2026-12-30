@@ -11,13 +11,13 @@ void trace_sweep(void *, void *, f32);
 void get_aim_direction(s32, void *, void *);
 void offset_in_view_space(f32 *, s32);
 void init_effect_channel(s32, s32);
-void func_8026B718(s32, s32);
+void set_effect_channel_flag(s32, s32);
 s32 spawn_effect_at(Vec65B68 *, Vec65B68 *, void *, s32, s32, s32);
 void play_indexed_sound(void *, s32);
 extern char D_2179CC[];
 extern s8 D_80030E58;
-extern char D_80030EA8[];
-extern char D_80030EB4[];
+extern char gChannel0EffectOffset[];
+extern char gChannel1EffectOffset[];
 extern s32 D_800458F0;
 extern Vec65B68 *gView;
 extern Cam65B68 gSweepState;
@@ -27,7 +27,7 @@ extern Hdr65B68 gCameraMotion;
 extern char gCamera[];
 extern char gCameraPos[];
 extern f32 gCameraMatrix[3][3];
-extern Vec65B68 D_8007BB10;
+extern Vec65B68 gAimTargetPoint;
 extern s32 gAimTargets[];
 
 static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
@@ -39,7 +39,7 @@ static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
     out->z = z;
 }
 
-void func_80265B68(s32 arg0) {
+void spawn_aimed_effect_for_channel(s32 arg0) {
     Vec65B68 dir;
     Vec65B68 pos;
     Vec65B68 vel;
@@ -52,11 +52,11 @@ void func_80265B68(s32 arg0) {
     switch (arg0) {
     case 0:
         dir = first;
-        transform_motion_point(&gCameraMotion, 9, D_80030EA8, &pos);
+        transform_motion_point(&gCameraMotion, 9, gChannel0EffectOffset, &pos);
         break;
     case 1:
         dir = second;
-        transform_motion_point(&gCameraMotion, 0xD, D_80030EB4, &pos);
+        transform_motion_point(&gCameraMotion, 0xD, gChannel1EffectOffset, &pos);
         break;
     }
     speed = *(f32 *)0x20DEC8;
@@ -66,9 +66,9 @@ void func_80265B68(s32 arg0) {
     if (gAltViewActive != 0) {
         pos = *gView;
         offset_in_view_space(&pos.x, arg0);
-        vel.x = D_8007BB10.x - pos.x;
-        vel.y = D_8007BB10.y - pos.y;
-        vel.z = D_8007BB10.z - pos.z;
+        vel.x = gAimTargetPoint.x - pos.x;
+        vel.y = gAimTargetPoint.y - pos.y;
+        vel.z = gAimTargetPoint.z - pos.z;
     } else if (gAimTargets[arg0] != 0) {
         get_aim_direction(arg0, &vel, &pos);
         vel.x *= speed;
@@ -93,7 +93,7 @@ void func_80265B68(s32 arg0) {
     if (spawn_effect_at(&pos, &vel, D_2179CC, 0, 0, 0) != 0) {
         f32 temp;
         init_effect_channel(arg0, 1);
-        func_8026B718(arg0, 0);
+        set_effect_channel_flag(arg0, 0);
         temp = *(f32 *)0x20DECC;
         D_80030E58 = 1;
         queue_camera_command(3, temp, temp, 0);

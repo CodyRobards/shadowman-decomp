@@ -8,7 +8,7 @@ typedef struct { f32 rot[3][3]; Vec3f pos; } Mtx43;
 typedef struct { u8 pad00[0x34]; f32 m[12]; u8 pad64[0x2C]; } EffectParams;
 typedef struct { Vec3f pos; u8 pad0C[0xC]; Vec3f angle; Vec3f eye; } CameraInfo;
 extern Vec3f D_80030E5C[];
-extern Vec3f D_8007BB10;
+extern Vec3f gAimTargetPoint;
 extern Vec3f D_20DE20;
 extern Vec3f *gView;
 extern s32 D_80044FB8;
@@ -37,7 +37,7 @@ extern void get_aim_direction(s32, Vec3f *, Vec3f *);
 extern void offset_in_view_space(Vec3f *, s32);
 extern void func_80268E6C(s32, s32);
 extern void init_effect_channel(s32, s8);
-extern void func_8026B718(s32, s8);
+extern void set_effect_channel_flag(s32, s8);
 extern void spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 extern s32 spawn_effect_at(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void func_802AAD2C(Vec3f *, Vec3f *, s32, void *, s32);
@@ -92,9 +92,9 @@ void func_80264698(s32 mode)
     if (gAltViewActive != 0) {
         position = *gView;
         offset_in_view_space(&position, mode);
-        direction.x = D_8007BB10.x - position.x;
-        direction.y = D_8007BB10.y - position.y;
-        direction.z = D_8007BB10.z - position.z;
+        direction.x = gAimTargetPoint.x - position.x;
+        direction.y = gAimTargetPoint.y - position.y;
+        direction.z = gAimTargetPoint.z - position.z;
     } else if (gAimTargets[mode] != 0) {
         get_aim_direction(mode, &direction, &position);
         direction.x *= scale;
@@ -113,7 +113,7 @@ void func_80264698(s32 mode)
     D_8007BD90 = 0;
     if (gLevels[gLevelId].kind == 1) {
         init_effect_channel(mode, 2);
-        func_8026B718(mode, 0);
+        set_effect_channel_flag(mode, 0);
         if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
             gTraceMode = 3;
             if (D_800458F0 != 0) {
@@ -152,7 +152,7 @@ void func_80264698(s32 mode)
         }
         effect = spawn_effect_at(&position, &direction, gWeaponSpawnDefs, 0, 0, 0);
         init_effect_channel(mode, 1);
-        func_8026B718(mode, 0);
+        set_effect_channel_flag(mode, 0);
         if (effect != 0) {
             setMem((s8 *) &result, 0, sizeof(result));
             switch (mode) {

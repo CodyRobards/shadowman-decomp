@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80265F64(M2C_UNK);                     /* extern */
+M2C_UNK fire_weapon_shot(M2C_UNK);                     /* extern */
 
 void func_80265F48(void) {
-    func_80265F64(1);
+    fire_weapon_shot(1);
 }
 

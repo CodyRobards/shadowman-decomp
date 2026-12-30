@@ -15,10 +15,10 @@ extern char D_80031730[];
 extern char D_800317F0[];
 extern char D_80031840[];
 extern char D_80031878[];
-s32 func_8010EA2C(void);
+s32 is_actor_beyond_weapon_range(void);
 s32 randomNext(void);
-void func_8010D6D8(void *, char *, u16 *);
-char *func_8010D6F8(void *, void *, u16);
+void append_candidate_entry(void *, char *, u16 *);
+char *pick_random_candidate_entry(void *, void *, u16);
 void transformVector(f32, f32, f32, void *, void *);
 
 char *func_80278900(Obj80278900 *obj) {
@@ -35,42 +35,42 @@ char *func_80278900(Obj80278900 *obj) {
     if (obj->unk1 == 0) {
         return D_800317F0;
     }
-    type = func_8010EA2C();
+    type = is_actor_beyond_weapon_range();
     p = obj->weights;
     total = p->w[0] + p->w[1] + p->w[2];
     r = randomNext() % total;
     if (r < p->w[0]) {
         switch (type) {
         case 0:
-            func_8010D6D8(list, D_800314B0, &count);
-            func_8010D6D8(list, D_800314F4, &count);
-            func_8010D6D8(list, D_80031544, &count);
-            func_8010D6D8(list, D_80031634, &count);
-            func_8010D6D8(list, D_80031594, &count);
-            func_8010D6D8(list, D_800315E4, &count);
-            func_8010D6D8(list, D_800316C8, &count);
+            append_candidate_entry(list, D_800314B0, &count);
+            append_candidate_entry(list, D_800314F4, &count);
+            append_candidate_entry(list, D_80031544, &count);
+            append_candidate_entry(list, D_80031634, &count);
+            append_candidate_entry(list, D_80031594, &count);
+            append_candidate_entry(list, D_800315E4, &count);
+            append_candidate_entry(list, D_800316C8, &count);
             break;
         case 1:
-            func_8010D6D8(list, D_800316C8, &count);
+            append_candidate_entry(list, D_800316C8, &count);
             transformVector(0.0f, 0.0f, 1.0f, &dir, D_80075598.m);
             if (dir.x * obj->x + dir.z * obj->z < 0.0f || randomNext() % 8 == type) {
-                func_8010D6D8(list, D_80031730, &count);
+                append_candidate_entry(list, D_80031730, &count);
             }
             break;
         }
     } else if (r < p->w[0] + p->w[1]) {
         switch (type) {
         case 0:
-            func_8010D6D8(list, D_80031678, &count);
+            append_candidate_entry(list, D_80031678, &count);
             break;
         case 1:
-            func_8010D6D8(list, D_80031678, &count);
+            append_candidate_entry(list, D_80031678, &count);
             break;
         }
     } else if (r < p->w[0] + p->w[1] + p->w[2]) {
-        func_8010D6D8(list, D_80031840, &count);
+        append_candidate_entry(list, D_80031840, &count);
     }
-    result = func_8010D6F8(obj, list, count);
+    result = pick_random_candidate_entry(obj, list, count);
     if (result == NULL) {
         result = D_80031878;
     }

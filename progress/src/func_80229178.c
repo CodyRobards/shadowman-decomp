@@ -1,5 +1,5 @@
 s32 *func_80104C50(s32 *, s32);
-void func_80104DE0(void *);
+void close_stream(void *);
 s32 func_80104E4C(void *, u32, s32);
 s32 func_80104EA4(char *);
 s32 func_80108AAC(s16, s32, s32);
@@ -58,7 +58,7 @@ void func_80229178(s32 arg0, void *arg1)
       }
       while (0);
     }
-    func_80104DE0(temp_v0_2);
+    close_stream(temp_v0_2);
     D_8002D170 = var_s3;
     D_8002D174 = 0;
     D_8004AEB4 = 0;

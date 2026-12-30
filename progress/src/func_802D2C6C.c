@@ -10,7 +10,7 @@ typedef struct {
 } EvtRec;
 
 s32 func_80104C50(s32 *, s32);
-void func_80104DE0(s32);
+void close_stream(s32);
 void func_802322A4(f32 *);
 s16 stream_read_s16(s32);
 s32 stream_read_u32(s32);
@@ -55,7 +55,7 @@ s32 func_802D2C6C(s32 *arg0, s16 arg1)
                 create_task(func_80261408()[id], &D_8007C448[i], 0, D_2D2A50, 0x800);
             }
         }
-        func_80104DE0(file);
+        close_stream(file);
     }
     return result;
 }

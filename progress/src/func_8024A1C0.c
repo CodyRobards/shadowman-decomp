@@ -6,7 +6,7 @@ typedef struct { u8 p0[8]; O24A *obj; } A24A;
 extern s32 gUpdateFlags, gLevelId, D_80052768, D_8002DC58;
 extern f32 D_8002DC50[];
 f32 math_sin(f32);
-f64 func_8011BDB0(f64);
+f64 math_sin_double(f64);
 void build_matrix(void *, void *, void *);
 void func_8023B714(void *, void *, void *);
 void queue_surface_decal(V24A *, f32, f32, f32, s32);
@@ -37,7 +37,7 @@ void func_8024A1C0(A24A *arg0) {
         } else {
             f32 t = (f32)((D_80052768 + o->phase) % D_8002DC58) / (f32)D_8002DC58 * *(f32 *)0x202E08;
             f64 base = d->pos.z;
-            o->v18.z = base + func_8011BDB0(t) * D_8002DC50[1];
+            o->v18.z = base + math_sin_double(t) * D_8002DC50[1];
         }
     }
     if (gUpdateFlags & 2) {

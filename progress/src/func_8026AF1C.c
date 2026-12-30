@@ -3,7 +3,7 @@ typedef struct { char pad0[0x14]; f32 unk14; char pad18[0x18]; s32 unk30[2]; s32
 extern E200E6C *gEffectSets[];
 extern S8007DB78 gEffectState;
 void init_effect_channel(s32, s32);
-void func_8026B718(s32, s32);
+void set_effect_channel_flag(s32, s32);
 s32 get_effect_index(s32);
 s32 func_8026B744(s32);
 
@@ -52,10 +52,10 @@ v = v | 0x80000000;
                 } else {
                     init_effect_channel(arg0, gEffectState.unk4A[arg0]);
                 }
-                func_8026B718(arg0, -1);
+                set_effect_channel_flag(arg0, -1);
             } else if (func_8026B744(arg0) != -1) {
                 init_effect_channel(arg0, gEffectState.unk4A[arg0]);
-                func_8026B718(arg0, -1);
+                set_effect_channel_flag(arg0, -1);
             }
             if (e->unk31 == 1) {
                 gEffectState.unk40[arg0] = e->unk28;

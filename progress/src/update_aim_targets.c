@@ -20,7 +20,7 @@ void evaluateTargetCandidate();
 void for_each_flagged_object();
 void for_each_object();
 
-void func_802C2654(void) {
+void update_aim_targets(void) {
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv0_3;

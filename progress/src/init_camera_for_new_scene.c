@@ -2,7 +2,7 @@ s32 func_80107D8C(s32, s32, s32, s32);
 s32 waitPiDmaDone();
 s32 func_8022B090();
 s32 func_8022B588(s32 *);
-s32 func_80233E50(s32 *, f32, f32, f32, f32, f32, f32);
+s32 init_viewport_rect(s32 *, f32, f32, f32, f32, f32, f32);
 s32 start_motion(s32 *, s32 *, s32, s32, s32, s32);
 s32 set_slot_actor();
 extern s32 D_2D6340;
@@ -44,7 +44,7 @@ extern s32 D_8007C314;
 extern u8 gGameMode;
 extern s32 gSaveMenuState;
 
-s32 func_802D1990(void) {
+s32 init_camera_for_new_scene(void) {
     void *temp_s0;
     s32 temp;
     u16 temp_u16;
@@ -92,7 +92,7 @@ s32 func_802D1990(void) {
     set_slot_actor(-1, 1);
     start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 0);
     start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 1);
-    func_80233E50(&D_8007C140, 0.0f, 0.0f, (f32) gScreenWidth, (f32) gScreenHeight, (*(f32 *)((s8 *)&D_8002C0F0 + 4)), *(f32 *)0x218A48);
+    init_viewport_rect(&D_8007C140, 0.0f, 0.0f, (f32) gScreenWidth, (f32) gScreenHeight, (*(f32 *)((s8 *)&D_8002C0F0 + 4)), *(f32 *)0x218A48);
     temp_s0 = (void *)((s8 *)&D_8007C140 - 0x1E8);
     (*(s16 *)((s8 *)D_80075510 + 0x16)) = 1;
     (*(s8 *)((s8 *)temp_s0 + 0x388)) = 1;

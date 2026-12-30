@@ -52,7 +52,7 @@ s16 func_8010C8C8(Vec3 *, f32);
 void func_8010CDA8(Player *, Boss *);
 void func_8010D13C(Boss *, void *, void *);
 void func_8010D1A0(Boss *);
-void *func_8010D6F8(Boss *, void **, s32);
+void *pick_random_candidate_entry(Boss *, void **, s32);
 void func_8010D9EC(Anim *, Boss *);
 void func_8010E7D8(Boss *, void *);
 void func_8023B094(Obj *);
@@ -166,7 +166,7 @@ void func_802869E0(void)
                     func_8010D1A0(D_8007B1E0);
                     anims[0] = D_800349C4;
                     anims[1] = D_80034A14;
-                    next = func_8010D6F8(D_8007B1E0, anims, 2);
+                    next = pick_random_candidate_entry(D_8007B1E0, anims, 2);
                     if (next != NULL) {
                         func_8010D13C(D_8007B1E0, D_8007B1E0->animBC, next);
                     }

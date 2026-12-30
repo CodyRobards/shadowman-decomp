@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80265B68(M2C_UNK);                     /* extern */
+M2C_UNK spawn_aimed_effect_for_channel(M2C_UNK);                     /* extern */
 
 void func_80265B30(void) {
-    func_80265B68(0);
+    spawn_aimed_effect_for_channel(0);
 }
 

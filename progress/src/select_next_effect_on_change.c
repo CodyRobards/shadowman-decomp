@@ -1,13 +1,13 @@
-typedef struct { u8 b[0x2F]; } Str47;
-typedef struct { u8 pad[0x10]; s32 m10; } Row20;
-typedef struct { s32 f0; s32 f4; u8 b8; u8 b9; u8 pad[2]; } Ent12;
+typedef struct { u8 text[0x2F]; } EffectNameTemplate47;
+typedef struct { u8 pad00[0x10]; s32 effectCodeIndex; } LevelEffectRow;
+typedef struct { s32 cond; s32 flag; u8 code[2]; u8 pad[2]; } EffectChangeTrigger;
 s16 resolve_name_id(u8 *, s8 *);
 void set_flag(s32);
 s32 flag_list_met(s32);
-extern Ent12 gEffectChangeTriggers[];
+extern EffectChangeTrigger gEffectChangeTriggers[];
 extern s8 gEffectChangeNameTable[];
-extern Str47 gEffectChangeNameTemplate;
-extern Row20 D_21A15C[];
+extern EffectNameTemplate47 gEffectChangeNameTemplate;
+extern LevelEffectRow D_21A15C[];
 extern s32 D_800305B8;
 extern u8 *gEffectChangeCodeList[];
 extern s32 gEffectChangeCodeIndex;
@@ -16,26 +16,37 @@ extern s16 gAssetId;
 extern u8 gEffectNameBuf[];
 extern u8 gEffectState[];
 
+/**
+ * Picks the next effect for the trigger-change selector and resolves its name
+ * to an asset id. Rebuilds gEffectNameBuf from gEffectChangeNameTemplate,
+ * patches the two characters at its first '0' with a code - the level entry's
+ * default, the next gEffectChangeCodeList entry, or the first trigger entry
+ * whose condition list holds - then stores the id resolve_name_id() finds in
+ * gEffectChangeNameTable into gAssetId. Unlike select_next_effect, trigger
+ * mode remembers the trigger picked in gLastEffectChangeTrigger and returns
+ * 0 when the met trigger is still that same entry.
+ * Returns 1 when an effect was chosen, 0 when none (new) was.
+ */
 s32 select_next_effect_on_change(void)
 {
-    s32 idx = 0;
-    u8 *s;
+    s32 entryIndex = 0;
+    u8 *name;
 
-    *(Str47 *)gEffectNameBuf = gEffectChangeNameTemplate;
-    s = gEffectNameBuf;
-    while (*s != '0') {
-        s++;
+    *(EffectNameTemplate47 *)gEffectNameBuf = gEffectChangeNameTemplate;
+    name = gEffectNameBuf;
+    while (*name != '0') {
+        name++;
     }
     if ((u32)(gEffectState[0x8C] - 4) < 2U) {
-        idx = D_21A15C[D_800305B8].m10;
-        s[0] = gEffectChangeCodeList[idx][0];
-        s[1] = gEffectChangeCodeList[idx][1];
+        entryIndex = D_21A15C[D_800305B8].effectCodeIndex;
+        name[0] = gEffectChangeCodeList[entryIndex][0];
+        name[1] = gEffectChangeCodeList[entryIndex][1];
         gAssetId = resolve_name_id(gEffectNameBuf, gEffectChangeNameTable);
         return 1;
     }
     if (gEffectState[0x8D] == 0) {
-        s[0] = gEffectChangeCodeList[gEffectChangeCodeIndex][0];
-        s[1] = gEffectChangeCodeList[gEffectChangeCodeIndex][1];
+        name[0] = gEffectChangeCodeList[gEffectChangeCodeIndex][0];
+        name[1] = gEffectChangeCodeList[gEffectChangeCodeIndex][1];
         gEffectChangeCodeIndex++;
         if (gEffectChangeCodeList[gEffectChangeCodeIndex] == 0) {
             gEffectChangeCodeIndex = 0;
@@ -43,27 +54,26 @@ s32 select_next_effect_on_change(void)
         gAssetId = resolve_name_id(gEffectNameBuf, gEffectChangeNameTable);
         return 1;
     }
-    while (gEffectChangeTriggers[idx].f0 != 0) {
-        if (flag_list_met(gEffectChangeTriggers[idx].f0) != 0) {
-            if (idx == gLastEffectChangeTrigger) {
+    while (gEffectChangeTriggers[entryIndex].cond != 0) {
+        if (flag_list_met(gEffectChangeTriggers[entryIndex].cond) != 0) {
+            if (entryIndex == gLastEffectChangeTrigger) {
                 return 0;
             }
-            gLastEffectChangeTrigger = idx;
-            if (gEffectChangeTriggers[idx].f4 != 0) {
-                set_flag(gEffectChangeTriggers[idx].f4);
+            gLastEffectChangeTrigger = entryIndex;
+            if (gEffectChangeTriggers[entryIndex].flag != 0) {
+                set_flag(gEffectChangeTriggers[entryIndex].flag);
             }
             {
-                u8 c0 = gEffectChangeTriggers[idx].b8;
-                u8 c1 = gEffectChangeTriggers[idx].b9;
-                s[0] = c0;
-                s[1] = c1;
+                u8 first = gEffectChangeTriggers[entryIndex].code[0];
+                u8 second = gEffectChangeTriggers[entryIndex].code[1];
+                name[0] = first;
+                name[1] = second;
             }
             gAssetId = resolve_name_id(gEffectNameBuf, gEffectChangeNameTable);
             return 1;
         }
-        idx++;
+        entryIndex++;
     }
     gAssetId = resolve_name_id(gEffectNameBuf, gEffectChangeNameTable);
     return 0;
 }
-

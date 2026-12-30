@@ -1,6 +1,6 @@
 s32 memBlockAllocZeroed();
 s32 func_80104C50();
-s32 func_80104DE0();
+s32 close_stream();
 s32 stream_read_u8();
 s16 stream_read_s16();
 f32 stream_read_f32();
@@ -55,7 +55,7 @@ Entry8026ED38 *func_8026ED38(s32 arg0, s16 arg1) {
             e->unk34 = stream_read_s16(p);
             e++;
         }
-        func_80104DE0(p);
+        close_stream(p);
         return buf;
     }
 }

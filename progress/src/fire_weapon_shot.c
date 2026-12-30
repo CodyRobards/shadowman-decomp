@@ -11,7 +11,7 @@ void trace_sweep(void *, void *, f32);
 void get_aim_direction(s32, void *, void *);
 void offset_in_view_space(f32 *, s32);
 void init_effect_channel(s32, s32);
-void func_8026B718(s32, s32);
+void set_effect_channel_flag(s32, s32);
 s32 spawn_effect_at(Vec65F64 *, Vec65F64 *, void *, s32, s32, s32);
 void play_indexed_sound(void *, s32);
 extern char D_2179AC[];
@@ -27,7 +27,7 @@ extern Hdr65F64 gCameraMotion;
 extern char gCamera[];
 extern char gCameraPos[];
 extern f32 gCameraMatrix[3][3];
-extern Vec65F64 D_8007BB10;
+extern Vec65F64 gAimTargetPoint;
 extern s32 gAimTargets[];
 
 static inline void rot65F64(Vec65F64 *out, f32 (*m)[3], Vec65F64 *in) {
@@ -39,7 +39,14 @@ static inline void rot65F64(Vec65F64 *out, f32 (*m)[3], Vec65F64 *in) {
     out->z = z;
 }
 
-void func_80265F64(s32 arg0) {
+/**
+ * Fires the weapon effect for weaponIndex (0 or 1): starts from that weapon's muzzle point on the
+ * camera-motion track, aims along the alt-view target, the current aim target, or straight ahead,
+ * sweep-traces to correct the origin unless the motion entry forbids it, and spawns the shot effect.
+ * On success it starts the effect channel, marks the shot fired and queues camera recoil; on failure
+ * it plays the shot sound instead.
+ */
+void fire_weapon_shot(s32 weaponIndex) {
     Vec65F64 dir;
     Vec65F64 pos;
     Vec65F64 vel;
@@ -49,7 +56,7 @@ void func_80265F64(s32 arg0) {
 
     setMem(&first, 0, 0xC);
     setMem(&second, 0, 0xC);
-    switch (arg0) {
+    switch (weaponIndex) {
     case 0:
         dir = first;
         transform_motion_point(&gCameraMotion, 9, D_80030EC0, &pos);
@@ -65,12 +72,12 @@ void func_80265F64(s32 arg0) {
     dir.z = speed;
     if (gAltViewActive != 0) {
         pos = *gView;
-        offset_in_view_space(&pos.x, arg0);
-        vel.x = D_8007BB10.x - pos.x;
-        vel.y = D_8007BB10.y - pos.y;
-        vel.z = D_8007BB10.z - pos.z;
-    } else if (gAimTargets[arg0] != 0) {
-        get_aim_direction(arg0, &vel, &pos);
+        offset_in_view_space(&pos.x, weaponIndex);
+        vel.x = gAimTargetPoint.x - pos.x;
+        vel.y = gAimTargetPoint.y - pos.y;
+        vel.z = gAimTargetPoint.z - pos.z;
+    } else if (gAimTargets[weaponIndex] != 0) {
+        get_aim_direction(weaponIndex, &vel, &pos);
         vel.x *= speed;
         vel.y *= speed;
         vel.z *= speed;
@@ -92,8 +99,8 @@ void func_80265F64(s32 arg0) {
     }
     if (spawn_effect_at(&pos, &vel, D_2179AC, 0, 0, 0) != 0) {
         f32 temp;
-        init_effect_channel(arg0, 1);
-        func_8026B718(arg0, 0);
+        init_effect_channel(weaponIndex, 1);
+        set_effect_channel_flag(weaponIndex, 0);
         temp = *(f32 *)0x20DEE0;
         D_80030E59 = 1;
         queue_camera_command(3, temp, temp, 0);

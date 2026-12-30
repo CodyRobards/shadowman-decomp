@@ -9,7 +9,7 @@ extern u8 *gBody;
     && (e)->lo <= t && t <= (e)->hi \
     && func_8010B530(*(f32 *)(gBody + 0x1C), (e)->a10, (e)->a12))
 
-E_D6F8 *func_8010D6F8(u8 *arg0, E_D6F8 **arr, s32 n) {
+E_D6F8 *pick_random_candidate_entry(u8 *arg0, E_D6F8 **arr, s32 n) {
     f32 t;
     u32 start;
     u32 i;

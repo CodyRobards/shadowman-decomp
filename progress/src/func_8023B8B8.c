@@ -6,7 +6,7 @@
 #define ALIGNED(value, align) (((value) + ((align) - 1)) & -((align)))
 extern void func_80104458(void *, s16);
 extern s32 func_80104C50(void *, s16);
-extern s32 func_80104DE0(s32);
+extern s32 close_stream(s32);
 extern s32 func_80104EB0(s32);
 extern void read_stream_bytes(void *, s32, s32, s32);
 extern s32 func_801052C0(void *, s16, s32);
@@ -136,7 +136,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     }
     if (buffer == NULL)
     {
-      func_80104DE0(stream);
+      close_stream(stream);
       return;
     }
     model = buffer;
@@ -197,7 +197,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       S16(model, 0x52) = stream_read_s16(stream);
     }
     D_8005E9FC = savedStream;
-    func_80104DE0(stream);
+    close_stream(stream);
     compute_shape_bounds(model, model + 0xC);
     S16(model, 0x3C) = 11;
   }
@@ -240,7 +240,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     }
     if (aux == NULL)
     {
-      func_80104DE0(stream);
+      close_stream(stream);
       return;
     }
     model = aux;
@@ -276,7 +276,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     stream_read_u8(stream);
     read_stream_bytes(start, (format + n1) + n2u, 1, stream);
     read_stream_bytes(PTR(model, 0x4C), (u16) n3, 1, stream);
-    func_80104DE0(stream);
+    close_stream(stream);
   }
   *modelOut = model;
   if (auxId != (-1))
@@ -363,7 +363,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     {
       ((ModelIndexTriple *) PTR(skin, 0x14))[i] = triples[((u16 *) PTR(skin, 0x10))[i]];
     }
-    func_80104DE0(stream);
+    close_stream(stream);
     *auxOut = skin;
     memcpy(PTR(model, 0x18), PTR(skin, 0x14), U16(model, 0x32) * 6);
     attributes = func_802304E0(U16(model, 0x32) * 8);

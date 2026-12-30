@@ -31,7 +31,7 @@ extern G_2A78 gSweepState;
 extern s32 gTraceMode;
 extern u8 D_8007BAD8[];
 extern V3_2A78 D_8007BAE8;
-extern V3_2A78 D_8007BB10;
+extern V3_2A78 gAimTargetPoint;
 extern V3_2A78 D_8007BBC0;
 inline static u16 inline_fn(u16 arg0, int arg1)
 {
@@ -52,9 +52,9 @@ void func_802A2A78(void)
   D_8007BAE8 = start;
   D_8007BBC0 = end;
   D_80036B18 = 0;
-  D_8007BB10.x = gSweepState.unk80.x;
-  D_8007BB10.y = gSweepState.unk80.y;
-  D_8007BB10.z = gSweepState.unk80.z;
+  gAimTargetPoint.x = gSweepState.unk80.x;
+  gAimTargetPoint.y = gSweepState.unk80.y;
+  gAimTargetPoint.z = gSweepState.unk80.z;
   func_80266C04(1, D_2A290C);
   gLoadedObject = acquireObject(0x35);
   if (gLoadedObject != 0)

@@ -73,7 +73,7 @@ typedef struct {
 extern TextureA208 *gLoadedObject;
 
 PackageA208 *memBlockAllocZeroed(s32, s32, s32);
-void func_80104DE0(s32);
+void close_stream(s32);
 s32 func_80104EA4(s32);
 void read_stream_bytes(void *, s32, s32, s32);
 s32 stream_read_u8(s32);
@@ -180,5 +180,5 @@ patch.offset -= base; gfx = &((Gfx *)texels)[patch.offset / 8];
         }
     }
     arg0->result = pkg;
-    func_80104DE0(handle);
+    close_stream(handle);
 }

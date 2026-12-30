@@ -18,7 +18,7 @@ extern u8 D_002157EC[];
 s32 func_80104C50(s32 *, s32);
 u32 read_stream_bytes(void *, s32, u32, s32);
 s32 func_8011C020(void *, void *, s32);
-s32 func_80104DE0(s32);
+s32 close_stream(s32);
 s32 memBlockAllocZeroed(s32, s32, s32);
 s32 memBlockFree(s32);
 void func_80292830(s32, u32);
@@ -39,7 +39,7 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
     j = read_stream_bytes(&D_80036920, 0x14, 1, file);
     if (((j != 1) || (func_8011C020(&D_80036920, D_002157EC, 4) != 0)) || (D_80036920.version != 1))
     {
-      func_80104DE0(file);
+      close_stream(file);
       return 0;
     }
     D_80036920.unk10 = D_80036920.count;
@@ -48,14 +48,14 @@ s32 func_802925D8(s32 *arg0, s16 arg1)
     {
       do
       {
-        func_80104DE0(file);
+        close_stream(file);
       }
       while (0);
       memBlockFree((s32) gNodes);
       gNodes = NULL;
       return 0;
     }
-    func_80104DE0(file);
+    close_stream(file);
     {
         u32 i_1;
         for (i_1 = 0; i_1 < D_80036920.count; i_1++)

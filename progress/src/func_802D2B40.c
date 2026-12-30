@@ -1,7 +1,7 @@
 s32 func_8022F130();
 s32 func_8023040C();
 s32 func_80263C5C();
-s32 func_802D1990();
+s32 init_camera_for_new_scene();
 s32 func_802D1F64();
 s32 func_802D6260();
 extern s32 D_800458F4;
@@ -46,7 +46,7 @@ void func_802D2B40(s32 arg0) {
                         func_80263C5C(((s32 *)(arg0 * 0x14 + D_8007C440))[3]);
                     }
                     D_800458F4 = arg0;
-                    func_802D1990();
+                    init_camera_for_new_scene();
                     D_8007C33C = 0;
                 }
                 func_802D6260();

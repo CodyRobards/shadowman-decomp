@@ -46,75 +46,83 @@ void create_record_task(Record *);
 void close_stream(s32);
 void func_80245D04(void *);
 extern s32 gObjectRecordCount;
-extern s32 D_8002D4CC[];
+extern s32 gRecordTypeRemap[];
 extern s32 gLevelId;
 extern Record gObjectRecordTable[];
 
-void load_object_records(Arg0 *arg0) {
-    Scratch sp;
+/**
+ * Opens the validated stream named by desc (f10/f14) and appends its s16 count of object records to
+ * gObjectRecordTable. Each streamed record is copied into a zeroed 0x50-byte slot with its nearest
+ * owner, matching node, remapped type (gRecordTypeRemap) and v[0..6] fields; specials include type
+ * 0x10/owner-id 0x206 forcing fields to 0x1E, level 0 marking orphan nodes 0x7F, kinds 4/5 attaching
+ * the node to the owner and clearing it, and a second pass over type-12 records. Sets desc->recs to
+ * the table, or leaves it NULL if the stream will not open.
+ */
+void load_object_records(Arg0 *desc) {
+    Scratch streamRecord;
     Record *rec;
-    s32 i;
-    s32 h;
+    s32 index;
+    s32 stream;
     s32 kind;
 
-    arg0->recs = 0;
-    h = open_validated_stream(arg0->f10, arg0->f14);
-    if (h != 0) {
-        i = gObjectRecordCount;
-        gObjectRecordCount += stream_read_s16(h);
-        for (; i < gObjectRecordCount; i++) {
-            read_stream_record(&sp, h);
-            setMem(&gObjectRecordTable[i], 0, 0x50);
-            gObjectRecordTable[i].flags = sp.flags;
-            gObjectRecordTable[i].f8 = 0;
-            kind = find_nearest_object(&sp, &gObjectRecordTable[i].owner);
-            gObjectRecordTable[i].kind = kind;
-            if (gObjectRecordTable[i].owner != NULL && kind == 2) {
-                func_802749F8(gObjectRecordTable[i].owner->f6C);
+    desc->recs = 0;
+    stream = open_validated_stream(desc->f10, desc->f14);
+    if (stream != 0) {
+        index = gObjectRecordCount;
+        gObjectRecordCount += stream_read_s16(stream);
+        for (; index < gObjectRecordCount; index++) {
+            read_stream_record(&streamRecord, stream);
+            setMem(&gObjectRecordTable[index], 0, 0x50);
+            gObjectRecordTable[index].flags = streamRecord.flags;
+            gObjectRecordTable[index].f8 = 0;
+            kind = find_nearest_object(&streamRecord, &gObjectRecordTable[index].owner);
+            gObjectRecordTable[index].kind = kind;
+            if (gObjectRecordTable[index].owner != NULL && kind == 2) {
+                func_802749F8(gObjectRecordTable[index].owner->f6C);
             }
-            gObjectRecordTable[i].node = find_matching_node(&sp);
-            gObjectRecordTable[i].type = D_8002D4CC[sp.type];
-            gObjectRecordTable[i].f18 = sp.v[0];
-            gObjectRecordTable[i].f1c = sp.v[1];
-            gObjectRecordTable[i].f20 = sp.v[2];
-            gObjectRecordTable[i].f24 = sp.v[3];
-            gObjectRecordTable[i].f28 = sp.v[4];
-            gObjectRecordTable[i].f2c = sp.v[5];
-            gObjectRecordTable[i].f30 = sp.v[6];
-            gObjectRecordTable[i].f34 = sp.v[6];
-            if (sp.type == 0x10 && gObjectRecordTable[i].owner != NULL && gObjectRecordTable[i].owner->f88->id == 0x206 && gObjectRecordTable[i].f30 != 0x1E) {
-                gObjectRecordTable[i].f30 = 0x1E;
-                gObjectRecordTable[i].f34 = 0x1E;
+            gObjectRecordTable[index].node = find_matching_node(&streamRecord);
+            gObjectRecordTable[index].type = gRecordTypeRemap[streamRecord.type];
+            gObjectRecordTable[index].f18 = streamRecord.v[0];
+            gObjectRecordTable[index].f1c = streamRecord.v[1];
+            gObjectRecordTable[index].f20 = streamRecord.v[2];
+            gObjectRecordTable[index].f24 = streamRecord.v[3];
+            gObjectRecordTable[index].f28 = streamRecord.v[4];
+            gObjectRecordTable[index].f2c = streamRecord.v[5];
+            gObjectRecordTable[index].f30 = streamRecord.v[6];
+            gObjectRecordTable[index].f34 = streamRecord.v[6];
+            if (streamRecord.type == 0x10 && gObjectRecordTable[index].owner != NULL && gObjectRecordTable[index].owner->f88->id == 0x206 && gObjectRecordTable[index].f30 != 0x1E) {
+                gObjectRecordTable[index].f30 = 0x1E;
+                gObjectRecordTable[index].f34 = 0x1E;
             }
-            if (gLevelId == 0 && gObjectRecordTable[i].owner == NULL && gObjectRecordTable[i].node != NULL) {
-                gObjectRecordTable[i].node->f4 = 0x7F;
+            if (gLevelId == 0 && gObjectRecordTable[index].owner == NULL && gObjectRecordTable[index].node != NULL) {
+                gObjectRecordTable[index].node->f4 = 0x7F;
             }
-            if (gObjectRecordTable[i].node != NULL) {
-                switch (gObjectRecordTable[i].kind) {
+            if (gObjectRecordTable[index].node != NULL) {
+                switch (gObjectRecordTable[index].kind) {
                 case 4:
-                    *(Node **)((u8 *)gObjectRecordTable[i].owner + 0x18) = gObjectRecordTable[i].node;
-                    gObjectRecordTable[i].owner = NULL;
+                    *(Node **)((u8 *)gObjectRecordTable[index].owner + 0x18) = gObjectRecordTable[index].node;
+                    gObjectRecordTable[index].owner = NULL;
                     break;
                 case 5:
-                    *(Node **)((u8 *)gObjectRecordTable[i].owner + 0x14) = gObjectRecordTable[i].node;
-                    gObjectRecordTable[i].owner = NULL;
+                    *(Node **)((u8 *)gObjectRecordTable[index].owner + 0x14) = gObjectRecordTable[index].node;
+                    gObjectRecordTable[index].owner = NULL;
                     break;
                 default:
-                    if (gObjectRecordTable[i].owner != NULL) {
-                        create_record_task(&gObjectRecordTable[i]);
-                        if (gObjectRecordTable[i].type == D_8002D4CC[13]) {
-                            gObjectRecordTable[i].node->f0 |= 0x40;
-                            gObjectRecordTable[i].flags |= 2;
+                    if (gObjectRecordTable[index].owner != NULL) {
+                        create_record_task(&gObjectRecordTable[index]);
+                        if (gObjectRecordTable[index].type == gRecordTypeRemap[13]) {
+                            gObjectRecordTable[index].node->f0 |= 0x40;
+                            gObjectRecordTable[index].flags |= 2;
                         }
                     }
                     break;
                 }
             }
         }
-        close_stream(h);
-        for (i = 0; i < gObjectRecordCount; i++) {
-            rec = &gObjectRecordTable[i];
-            if (rec->type == D_8002D4CC[12]) {
+        close_stream(stream);
+        for (index = 0; index < gObjectRecordCount; index++) {
+            rec = &gObjectRecordTable[index];
+            if (rec->type == gRecordTypeRemap[12]) {
                 func_80245D04(&rec->node[2]);
                 if (rec->owner == NULL) {
                     rec->node->f4 = 0x7F;
@@ -122,6 +130,6 @@ void load_object_records(Arg0 *arg0) {
                 rec->node->f0 |= 0x10;
             }
         }
-        arg0->recs = gObjectRecordTable;
+        desc->recs = gObjectRecordTable;
     }
 }

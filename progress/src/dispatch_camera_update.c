@@ -29,7 +29,7 @@ extern void func_802D25C0(void);
 extern void func_80233F78(void *);
 extern void func_80263CB0(void *);
 extern void calcAnglesToTarget(f32 *, f32 *, f32 *);
-extern f64 func_8011BDB0(f64);
+extern f64 math_sin_double(f64);
 
 /*
  * Camera update selected by mode D_8007C2D0. Modes 1 and 3 aim the camera
@@ -38,7 +38,7 @@ extern f64 func_8011BDB0(f64);
  * camera position, mode 2 runs func_80263CB0 on the alternate camera
  * struct, and mode 0 just runs the setup stages. Every mode ends by
  * handing a camera struct to func_80233F78. Afterwards the shake angle
- * at +0x24C is advanced by func_8011BDB0(phase) * amplitude twice (two
+ * at +0x24C is advanced by math_sin_double(phase) * amplitude twice (two
  * decay parameter sets), decaying the amplitude at D_80045B54 to zero.
  */
 void dispatch_camera_update(void)
@@ -106,7 +106,7 @@ void dispatch_camera_update(void)
         f64 angleBefore;
         SBF58 *cam = &D_8007BF58;
         angleBefore = cam->shakeAngle;
-        cam->shakeAngle = angleBefore + func_8011BDB0(D_80045B58) * D_80045B54;
+        cam->shakeAngle = angleBefore + math_sin_double(D_80045B58) * D_80045B54;
         D_80045B54 *= *(f32 *)0x218C94;
         D_80045B58 += *(f32 *)0x218C98;
         if (D_80045B54 < *(f32 *)0x218C9C) {
@@ -117,7 +117,7 @@ void dispatch_camera_update(void)
         f64 angleBefore;
         SBF58 *cam = &D_8007BF58;
         angleBefore = cam->shakeAngle;
-        cam->shakeAngle = angleBefore + func_8011BDB0(D_80045B58) * D_80045B54;
+        cam->shakeAngle = angleBefore + math_sin_double(D_80045B58) * D_80045B54;
         D_80045B54 *= *(f32 *)0x218CA0;
         D_80045B58 += *(f32 *)0x218CA4;
         if (D_80045B54 < *(f32 *)0x218CA8) {

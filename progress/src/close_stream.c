@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK memBlockFree(void *);                      /* extern */
 
-s32 func_80104DE0(void *arg0) {
+s32 close_stream(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0xC) & 2) {
         memBlockFree(M2C_FIELD(arg0, void **, 0x1C));
         memBlockFree(M2C_FIELD(arg0, void **, 0x20));

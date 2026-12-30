@@ -9,7 +9,7 @@ s32 func_80241504(Vec290C *a, Vec290C *b, f32 r1, Vec290C *p, f32 r2);
 extern s8 D_80036B18;
 extern Obj290C *gActor;
 extern Vec290C D_8007BAE8;
-extern Vec290C D_8007BB10;
+extern Vec290C gAimTargetPoint;
 extern Vec290C D_8007BBC0;
 
 void func_802A290C(Arg290C *arg0) {
@@ -36,7 +36,7 @@ void func_802A290C(Arg290C *arg0) {
                     pos.y = node->pos.y;
                     pos.z = node->pos.z;
                     if (func_80241504(&D_8007BAE8, &D_8007BBC0, 2.0f, &pos, 16.0f)) {
-                        D_8007BB10 = pos;
+                        gAimTargetPoint = pos;
                         D_80036B18 = 1;
                     } else {
                         node++;

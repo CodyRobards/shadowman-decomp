@@ -85,8 +85,8 @@ void func_8010BF6C();
 void func_8010B800();
 s32 func_8010BABC();
 void func_8010D1A0();
-void func_8010D6D8();
-void *func_8010D6F8();
+void append_candidate_entry();
+void *pick_random_candidate_entry();
 s32 func_8026F8FC();
 void func_802745C4();
 void transform_motion_point();
@@ -233,14 +233,14 @@ void func_80278130(void)
                     var_a1 = &D_80031730;
                     sp88 = 0;
                     if (D_80031730.y * D_80031730.y < gActor->field80) {
-                        func_8010D6D8(sp38, var_a1, &sp88);
+                        append_candidate_entry(sp38, var_a1, &sp88);
                     } else {
-                        func_8010D6D8(sp38, D_80031544, &sp88);
-                        func_8010D6D8(sp38, D_80031594, &sp88);
+                        append_candidate_entry(sp38, D_80031544, &sp88);
+                        append_candidate_entry(sp38, D_80031594, &sp88);
                         var_a1 = D_800315E4;
-                        func_8010D6D8(sp38, var_a1, &sp88);
+                        append_candidate_entry(sp38, var_a1, &sp88);
                     }
-                    temp_v0_3 = func_8010D6F8(D_8007B0C0, sp38, sp88);
+                    temp_v0_3 = pick_random_candidate_entry(D_8007B0C0, sp38, sp88);
                     if (temp_v0_3 != 0) {
                         if (*(void **)((u8 *)D_8007B0C0->field104 + 0x0C) != temp_v0_3) {
                             func_8010D1A0(D_8007B0C0);

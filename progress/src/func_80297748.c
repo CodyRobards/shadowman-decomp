@@ -1,4 +1,4 @@
-extern f64 func_8011BDB0(f64);
+extern f64 math_sin_double(f64);
 extern f32 randomScaled(f32);
 extern s32 gOverlayEffectAngle;
 extern f32 gEffectState[];
@@ -18,13 +18,13 @@ void func_80297748(f32 *arg0, f32 arg1)
     scale = a + *(f32 *)0x215910;
     x = arg0[0];
     phase = arg1;
-    z = func_8011BDB0(phase);
+    z = math_sin_double(phase);
     z *= scale;
     z *= gEffectState[5];
     arg0[0] = x + z;
     {
         f64 y = arg0[2];
-        f64 w = func_8011BDB0(phase);
+        f64 w = math_sin_double(phase);
         w *= scale;
         w *= gEffectState[5];
         arg0[2] = y + w;

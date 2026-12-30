@@ -8,7 +8,7 @@ void trace_sweep(void *, void *, f32);
 void get_aim_direction(s32, void *, void *);
 void offset_in_view_space(f32 *, s32);
 void init_effect_channel(s32, s8);
-void func_8026B718(s32, s8);
+void set_effect_channel_flag(s32, s8);
 void spawn_effect_at(void *, void *, void *, s32, s32, s32);
 extern u8 D_0021790C[];
 extern f32 D_0020DEC0;
@@ -23,7 +23,7 @@ extern Obj_6554C gCameraMotion;
 extern u8 gCamera[];
 extern u8 gCameraPos[];
 extern Mtx_6554C D_80075598;
-extern Vec3_6554C D_8007BB10;
+extern Vec3_6554C gAimTargetPoint;
 extern s32 gAimTargets[];
 
 static inline void rot_6554C(Vec3_6554C *out, Vec3_6554C *in, f32 (*m)[3]) {
@@ -56,9 +56,9 @@ void func_8026554C(s32 arg0) {
     if (gAltViewActive != 0) {
         pos = *gView;
         offset_in_view_space(&pos.x, arg0);
-        dir.x = D_8007BB10.x - pos.x;
-        dir.y = D_8007BB10.y - pos.y;
-        dir.z = D_8007BB10.z - pos.z;
+        dir.x = gAimTargetPoint.x - pos.x;
+        dir.y = gAimTargetPoint.y - pos.y;
+        dir.z = gAimTargetPoint.z - pos.z;
     } else if (gAimTargets[arg0] != 0) {
         get_aim_direction(arg0, &dir, &pos);
         dir.x *= speed;
@@ -92,6 +92,6 @@ void func_8026554C(s32 arg0) {
     spawn_effect_at(&pos, &dir, D_0021790C, 0, 0, 0);
     spawn_effect_at(&pos, &dir, D_0021790C + 0x120, 0, 0, 0);
     init_effect_channel(arg0, 1);
-    func_8026B718(arg0, 0);
+    set_effect_channel_flag(arg0, 0);
 }
 

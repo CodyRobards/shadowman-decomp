@@ -42,7 +42,7 @@ s32 traceLineOfSight(Vec1EB4 *, Actor1EB4 *, f32, s32);
  * Evaluate one auto-aim candidate: filter it by entry type, distance and the camera aim cone, then
  * score how centered and how close the target is. If the score beats gAimBestScore and the
  * line-of-sight trace is clear, the actor is locked into gAimTargets[gAimSlot] and the candidate
- * counters are bumped; this runs per candidate from the aim update (func_802C2654).
+ * counters are bumped; this runs per candidate from the aim update (update_aim_targets).
  */
 void evaluateTargetCandidate(Entry1EB4 *entry, Actor1EB4 *actor) {
     f32 ang[3];

@@ -15,7 +15,7 @@ extern S8007DB78 gEffectState;
 Obj *func_8026A828();
 void func_802393D4(void *arg0, void **arg1);
 void init_effect_channel(s32 arg0, s32 arg1);
-void func_8026B718(s32 a, s32 b);
+void set_effect_channel_flag(s32 a, s32 b);
 
 void func_802470A0(s32 arg0, s32 arg1) {
     Ent *ent;
@@ -51,7 +51,7 @@ void func_802470A0(s32 arg0, s32 arg1) {
     }
     if (gEffectState.flags[arg1] & 1) {
         init_effect_channel(arg1, 0);
-        func_8026B718(arg1, -1);
+        set_effect_channel_flag(arg1, -1);
     }
 }
 
