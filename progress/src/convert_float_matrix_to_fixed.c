@@ -1,5 +1,5 @@
 typedef long Mtx_t[4][4]; typedef union { Mtx_t m; long long force_structure_alignment; } Mtx;
-void convert_float_matrix_to_fixed(float mf[4][4], Mtx *m) {
+void func_8011365C(float mf[4][4], Mtx *m) {
     int i, j, e1, e2;
     int *ai, *af;
     float scale;

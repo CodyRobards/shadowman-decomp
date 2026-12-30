@@ -162375,15 +162375,6 @@
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a6fc0704f23f0fc17b0d9483a1e672576a0136290e3a3f45f122a6ee35688d85"
  },
  {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "Best 300 (92.1%), same as the twin. Only remaining diff: the float scale constant 0x10000 is loaded from .rdata (lui $at,%hi(?.rdata)), but the target loads it from a fixed address (lui $at,0x10 ; lwc1 $f2,0x245c($at)). Next step: declare the constant as a global at 0x0010245C, or a float-literal workaround, and do not guess a new address.\nfloat literal (0x10000) as the scale constant\nscore 300, only the constant load differs",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795493005.8143182,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
- },
- {
   "function": "emit_lit_display_list_entries",
   "text": "Saved best compiles at 1785/144 instructions (rechecked). Several control-flow experiments involving an early return for null base pointer worsened code (2305), so restored saved best. Best C has a structured linked-list loop and goto block_20; preserve that rather than flattening. Key residual: target null-list check branches to epilogue before t0=a0 delay-slot; C's if wrapper rearranges this and creates moves. Conditional branches around record handling should be inspected at assembly lines 27+.",
   "by": "codex-gpt-6-luna-low-1",
@@ -162391,77 +162382,6 @@
   "score_before": 1785,
   "score_after": 1785,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:e71b668362618b83a64027939cae6b603fe0eb755b6d67bdf2646873405b9550"
- },
- {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "Compiled revision e343a8f30ce35ce2b6e5: score 300. Only diff: target loads the 0x10000 scale from fixed address 0x0010245C (`lui $at,0x10; lwc1 $f2,0x245c($at)`); ours loads from .rdata (`%hi(?.rdata)`), which fails to link. Tried nothing new beyond this. Next step: declare the scale as a global float at 0x0010245C (rename_symbol/set_global_type) instead of a local literal, then compile once.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795548992.37165,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
- },
- {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "revision=8ca556852f51878e100f; tried: saved best verified at score 300; target_constant local repair regressed; absolute pointer literal trial score 1655 and linker produced .rdata+0, restored saved best. changed: none; no reliable literal change found. title: Absolute constant-address materialization remains unresolved",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795558790.1879187,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
- },
- {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "Current candidate revision 0807f0d2ef2570527e18 scores 120. Typedef Mtx locally and use `float scale = *(float *)0x0010245C;` before loops changed score from 980 to 120 and emits target fixed-address load, but it is scheduled before pointer setup instead of target instructions 3-6. Earlier D_0010245C global trials scored 980/300. Next step: sequence pointer/counter setup before a local fixed-address scale load, while retaining loop/source and compare reordered instructions.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795562099.0311866,
-  "score_before": 300,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
- },
- {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "Stopping for this session, not finishing the match. Best saved score is 120 (scale local before the loops, from the earlier agent). This session's variant that loads the scale inside the inner loop scored 340, worse. Still differs: the target does `lui $at,0x10; lwc1 $f2,0x245c($at)` before `lui $t4,0xffff`, and the `mf` loads use the opposite FPRs. Next step: keep the 120 candidate and hoist the mask as a local `long mask = 0xffff0000` before the loops, then compile once.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795573588.4635859,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
- },
- {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "Saved best 120 (revision d2e8ea40ab9d8211059d, the source already in the brief). The only remaining diff: target loads the scale constant (lui $at,0x10 / lwc1 $f2,0x245c($at)) after the two mf element loads, and we load it first. Tried: (a) scale declared without init (200, worse: constant load vanishes); (b) scale loaded inside the loop after the element loads via a temp (350, worse: uses lui $t4 and a second ori). Next step: keep the saved source and try loading mf[i][j*2] and mf[i][j*2+1] into floats before a separate scale read in a different form, e.g. multiply by a float local declared after the element reads, without moving the constant into the loop body.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795582965.6284473,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
- },
- {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to free the lease.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795584988.964562,
-  "score_before": 120,
-  "score_after": 120
- },
- {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "Best score 60 (revision a7b5cfb2019dc90a258f): the mf element loads hoisted into float locals a and b, scale declared then assigned from *(float*)0x0010245C before the loops. Remaining diff is only `move $t3, $zero` placed at the top in the target, which we emit later. Tried without improvement: do/while outer loop with an i counter (60, same diff); adding `int zero = 0` before the scale load (60, identical instructions). Next step: the zero register likely belongs to an outer-loop or accumulator initialization that the compiler schedules before the scale load; try a temporary initialized to 0 used as the stored value in a branch-free form, or move the ai/af initializations after the scale load.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795589497.3240457,
-  "score_before": 120,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
- },
- {
-  "function": "convert_float_matrix_to_fixed",
-  "text": "Stalled at 60 (98.4%, rev 3561baf49069c8e122de). Two rows differ: target emits `move $t3,$zero` before the `lui $at`/`lwc1` scale load; ours emits it after. Tried, all no gain: swapping ai/af init (210); explicit `i = 0;` before a for loop (60, same diff); outer while loop with inner for (60, same diff). Untested next step: hoist the scale load `scale = *(float*)0x0010245C` above the pointer assignments, or declare the scale as a local `float` read through a volatile pointer, to move the lui/lwc1 pair after the zeroing.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795619447.5752194,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
  },
  {
   "function": "emit_lit_display_list_entries",
@@ -162760,5 +162680,85 @@
   "score_before": 13030,
   "score_after": 13030,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:15fc4760980d5792368cb2cf1bcecf58ee69227564336bdc311f724203c84ecd"
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "Best 300 (92.1%), same as the twin. Only remaining diff: the float scale constant 0x10000 is loaded from .rdata (lui $at,%hi(?.rdata)), but the target loads it from a fixed address (lui $at,0x10 ; lwc1 $f2,0x245c($at)). Next step: declare the constant as a global at 0x0010245C, or a float-literal workaround, and do not guess a new address.\nfloat literal (0x10000) as the scale constant\nscore 300, only the constant load differs",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795493005.8143182,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "Compiled revision e343a8f30ce35ce2b6e5: score 300. Only diff: target loads the 0x10000 scale from fixed address 0x0010245C (`lui $at,0x10; lwc1 $f2,0x245c($at)`); ours loads from .rdata (`%hi(?.rdata)`), which fails to link. Tried nothing new beyond this. Next step: declare the scale as a global float at 0x0010245C (rename_symbol/set_global_type) instead of a local literal, then compile once.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795548992.37165,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "revision=8ca556852f51878e100f; tried: saved best verified at score 300; target_constant local repair regressed; absolute pointer literal trial score 1655 and linker produced .rdata+0, restored saved best. changed: none; no reliable literal change found. title: Absolute constant-address materialization remains unresolved",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795558790.1879187,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "Current candidate revision 0807f0d2ef2570527e18 scores 120. Typedef Mtx locally and use `float scale = *(float *)0x0010245C;` before loops changed score from 980 to 120 and emits target fixed-address load, but it is scheduled before pointer setup instead of target instructions 3-6. Earlier D_0010245C global trials scored 980/300. Next step: sequence pointer/counter setup before a local fixed-address scale load, while retaining loop/source and compare reordered instructions.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795562099.0311866,
+  "score_before": 300,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "Stopping for this session, not finishing the match. Best saved score is 120 (scale local before the loops, from the earlier agent). This session's variant that loads the scale inside the inner loop scored 340, worse. Still differs: the target does `lui $at,0x10; lwc1 $f2,0x245c($at)` before `lui $t4,0xffff`, and the `mf` loads use the opposite FPRs. Next step: keep the 120 candidate and hoist the mask as a local `long mask = 0xffff0000` before the loops, then compile once.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795573588.4635859,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "Saved best 120 (revision d2e8ea40ab9d8211059d, the source already in the brief). The only remaining diff: target loads the scale constant (lui $at,0x10 / lwc1 $f2,0x245c($at)) after the two mf element loads, and we load it first. Tried: (a) scale declared without init (200, worse: constant load vanishes); (b) scale loaded inside the loop after the element loads via a temp (350, worse: uses lui $t4 and a second ori). Next step: keep the saved source and try loading mf[i][j*2] and mf[i][j*2+1] into floats before a separate scale read in a different form, e.g. multiply by a float local declared after the element reads, without moving the constant into the loop body.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795582965.6284473,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked to free the lease.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795584988.964562,
+  "score_before": 120,
+  "score_after": 120
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "Best score 60 (revision a7b5cfb2019dc90a258f): the mf element loads hoisted into float locals a and b, scale declared then assigned from *(float*)0x0010245C before the loops. Remaining diff is only `move $t3, $zero` placed at the top in the target, which we emit later. Tried without improvement: do/while outer loop with an i counter (60, same diff); adding `int zero = 0` before the scale load (60, identical instructions). Next step: the zero register likely belongs to an outer-loop or accumulator initialization that the compiler schedules before the scale load; try a temporary initialized to 0 used as the stored value in a branch-free form, or move the ai/af initializations after the scale load.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795589497.3240457,
+  "score_before": 120,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
+ },
+ {
+  "function": "convert_float_matrix_to_fixed",
+  "text": "Stalled at 60 (98.4%, rev 3561baf49069c8e122de). Two rows differ: target emits `move $t3,$zero` before the `lui $at`/`lwc1` scale load; ours emits it after. Tried, all no gain: swapping ai/af init (210); explicit `i = 0;` before a for loop (60, same diff); outer while loop with inner for (60, same diff). Untested next step: hoist the scale load `scale = *(float*)0x0010245C` above the pointer assignments, or declare the scale as a local `float` read through a volatile pointer, to move the lui/lwc1 pair after the zeroing.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795619447.5752194,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:5b85b54d6f2a18d18c654b7328bc7663a9973c1ee31e62607ff1726e5321891f"
  }
 ]
