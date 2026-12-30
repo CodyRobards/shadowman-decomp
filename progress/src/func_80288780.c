@@ -82,7 +82,7 @@ void func_802747B0(void *, s32);
 void func_80274A90(s32, void *, s32);
 s32 func_80274BA4(s32, void *, s32);
 void func_80274D6C(s32, f32);
-void func_80274F0C(s32, f32);
+void try_record_aim_or_commit_attack(s32, f32);
 s32 func_80275244(ActorState *);
 void func_80275274(s32, s32, s32);
 s32 func_80275468(s16);
@@ -183,14 +183,14 @@ Lcase4:
             } else {
                 play_actor_anim(0x16, 0x4B);
             }
-            func_80274F0C(4, speed);
+            try_record_aim_or_commit_attack(4, speed);
         } else {
             if (actor->unk90 == 1) {
                 play_actor_anim(0x10, 0x4B);
             } else {
                 play_actor_anim(0x18, 0x4B);
             }
-            func_80274F0C(0x12, speed);
+            try_record_aim_or_commit_attack(0x12, speed);
         }
     } else {
         if (actor->unk90 == 1) {

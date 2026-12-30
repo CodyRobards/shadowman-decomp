@@ -58,7 +58,7 @@ void init_viewports_and_camera_ranges(void);
 void func_80268E9C(void);
 void func_80296640(void);
 void func_802DA500(void);
-void func_802DB660(void);
+void init_menu_wave_tables(void);
 typedef struct 
 {
   s32 v[5];
@@ -105,7 +105,7 @@ void init_game_mode(void)
   waitPiDmaDone();
   D_8002D18C = func_80221E98(0x35);
   flush_menu_backdrop_cache();
-  func_802DB660();
+  init_menu_wave_tables();
   D_8007DB68.ptr = load_and_fixup_asset(&D_8004ADF8, 0, bases.v);
   D_8007DB68.unkC.h = 0x708;
   D_8007DB68.unk4 = 0;

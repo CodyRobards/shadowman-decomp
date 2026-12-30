@@ -3,7 +3,7 @@ extern void set_actor_state(u8);
 extern void playSound(s32, s32, s32);
 extern void play_actor_anim(s32);
 extern u8 set_state_if_anim_done(u8);
-extern void func_802753F0(void);
+extern void reset_actor_attack_state(void);
 
 typedef struct {
     u8 pad0[2];
@@ -76,7 +76,7 @@ s32 func_80275274(s32 arg0, s32 arg1, s32 arg2) {
 fail:
         return 0;
     }
-    func_802753F0();
+    reset_actor_attack_state();
     gActor->unk44 |= 0x40;
     return 1;
 }

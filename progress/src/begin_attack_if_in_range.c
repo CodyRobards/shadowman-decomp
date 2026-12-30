@@ -37,7 +37,7 @@ typedef struct {
 } RangeAttackWeapon;
 
 extern void commit_actor_attack();
-extern void func_802753F0(void);
+extern void reset_actor_attack_state(void);
 extern void record_actor_aim_points(AttackAimVec3, AttackAimVec3, f32);
 extern RangeAttackWeapon gWeaponInfo[];
 extern RangeAttackCamera *gBody;
@@ -66,7 +66,7 @@ s32 begin_attack_if_in_range(s32 attackState, f32 delay) {
                 gActor->savedTargetPos.z = gCamera[3].z;
                 gActor->flags |= 0x40;
                 commit_actor_attack(attackState & 0xFF);
-                func_802753F0();
+                reset_actor_attack_state();
                 return 1;
             }
             gSavedActorTimer = gActor->attackTimer;

@@ -1,7 +1,7 @@
 s32 spawnSprite(f32,f32,s32,s32);
 s32 acquireObject(s32);
 extern s32 gLoadedObject;
-extern s32 D_800619F0;
+extern s32 gEffectColor;
 void func_802A8D84(void *arg0) {
  f32 temp_fv0,temp_fv0f;
  s32 temp_v0,var_v1;
@@ -14,10 +14,10 @@ void func_802A8D84(void *arg0) {
  if(temp_v0!=0) {
   local.f0=*(f32 *)((s8 *)arg0+0x20);
   local.f1=*(f32 *)0x2163C0;
-  local.b0=*(u8 *)((s8 *)&D_800619F0);
-  local.b1=*(u8 *)((s8 *)&D_800619F0+1);
-  local.b2=*(u8 *)((s8 *)&D_800619F0+2);
-  local.b3=*(u8 *)((s8 *)&D_800619F0+3);
+  local.b0=*(u8 *)((s8 *)&gEffectColor);
+  local.b1=*(u8 *)((s8 *)&gEffectColor+1);
+  local.b2=*(u8 *)((s8 *)&gEffectColor+2);
+  local.b3=*(u8 *)((s8 *)&gEffectColor+3);
   temp2=*(f32 *)((s8 *)arg0+0x34);
   {
    s32 *q;

@@ -47,7 +47,7 @@ void set_actor_state(u8);
 void func_80274468(void);
 void start_actor_reaction(s32);
 void func_80274A3C(Entity *);
-void func_802753F0(void);
+void reset_actor_attack_state(void);
 s32 lookup_effect_kind(s32);
 
 /**
@@ -73,7 +73,7 @@ void apply_actor_damage(void) {
     }
     if (!(gActor->flags & 0x10000)) {
         if (gActor->kind != 8 && gActor->kind != 0x33) {
-            func_802753F0();
+            reset_actor_attack_state();
         }
         if (gActor->reaction == 0) {
             /* Nothing to subtract: just get the reaction going. */

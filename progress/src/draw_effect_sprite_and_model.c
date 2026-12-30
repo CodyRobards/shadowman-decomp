@@ -32,10 +32,10 @@ void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 extern s32 gLoadedObject;
-extern s32 D_8002C754;
-extern u8 D_800619F0[];
+extern s32 gEffectModelObjectId;
+extern u8 gEffectColor[];
 
-void func_802AD8A4(Obj_802AD8A4 *arg0) {
+void draw_effect_sprite_and_model(Obj_802AD8A4 *arg0) {
     Draw_802AD8A4 draw;
     s32 ent;
     s32 alpha;
@@ -45,12 +45,12 @@ void func_802AD8A4(Obj_802AD8A4 *arg0) {
             ent = acquireObject(0x26);
             gLoadedObject = ent;
             if (ent != 0) {
-                spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, D_800619F0[0], D_800619F0[1], D_800619F0[2], D_800619F0[3], ent);
+                spawnSprite(arg0->pos.x, arg0->pos.y, arg0->pos.z, 48.0f, *(f32 *)0x216694, *(f32 *)0x216698, gEffectColor[0], gEffectColor[1], gEffectColor[2], gEffectColor[3], ent);
             }
             break;
         case 1:
         case 2:
-            draw.ent = acquireObject(D_8002C754);
+            draw.ent = acquireObject(gEffectModelObjectId);
             if (draw.ent != 0) {
                 alpha = (s32)((arg0->timer / arg0->duration) * *(f32 *)0x21669C);
                 if (alpha > 0) {

@@ -59,7 +59,7 @@ s32 actor_try_start_attack(s32, s32);
 s32 try_commit_actor_attack(s32);
 s32 func_80275C34(s32, s32);
 void func_80270430(s32);
-void func_80274F0C(s32, f32);
+void try_record_aim_or_commit_attack(s32, f32);
 void func_80274000(f32, f32, s32);
 void func_802705B8(s32);
 void actor_attack_nearest_visible_node(s32);
@@ -147,11 +147,11 @@ void func_80288F70(void) {
         if (gActor->unk3C == 3) {
             if (gActor->unk10) {
                 play_actor_anim(4, 0x7D);
-                func_80274F0C(0x12, speed);
+                try_record_aim_or_commit_attack(0x12, speed);
                 break;
             }
             play_actor_anim(0x13, 0x7D);
-            func_80274F0C(4, speed);
+            try_record_aim_or_commit_attack(4, speed);
             break;
         }
         play_actor_anim(4, 0x7D);

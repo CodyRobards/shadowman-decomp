@@ -32,7 +32,7 @@ typedef struct {
 } Weapon80274F0C;
 
 extern void commit_actor_attack();
-extern void func_802753F0(void);
+extern void reset_actor_attack_state(void);
 extern void record_actor_aim_points(Vec80274F0C, Vec80274F0C, f32);
 extern Weapon80274F0C gWeaponInfo[];
 extern Camera80274F0C *gBody;
@@ -42,7 +42,7 @@ extern Vec80274F0C gAttackAimTarget;
 extern Actor80274F0C *gActor;
 extern f32 gSavedActorTimer;
 
-s32 func_80274F0C(s32 arg0, f32 arg1) {
+s32 try_record_aim_or_commit_attack(s32 arg0, f32 arg1) {
     f32 y;
 
     if (gActor->unk20 == -1 && gActor->unk4F < 2) {
@@ -54,7 +54,7 @@ s32 func_80274F0C(s32 arg0, f32 arg1) {
             gActor->unk44 |= 0x40;
             gActor->unk3C = 2;
             commit_actor_attack(arg0 & 0xFF);
-            func_802753F0();
+            reset_actor_attack_state();
             return 1;
         }
         gSavedActorTimer = gActor->unk6C;

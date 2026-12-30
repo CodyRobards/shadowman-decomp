@@ -1,11 +1,11 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-extern s32 D_8007E080[];
-extern s32 D_8007E280[];
-extern f32 D_8007E480[];
+extern s32 gMenuWaveHeights[];
+extern s32 gMenuWavePhases[];
+extern f32 gMenuWaveSpeeds[];
 typedef struct { f32 v; } Field_f32;
 typedef struct { s32 v; } Field_s32;
-void func_802DB660(void) {
+void init_menu_wave_tables(void) {
  u32 row,col; s32 off; f32 result,out,lim,add,scale; f64 two32,d;
  f32 *dst;
  for(row=0;row<4;row++) {
@@ -15,10 +15,10 @@ void func_802DB660(void) {
   scale=*(f32*)0x2D7D70;
   for(col=0;col<32;col++) {
    off = (col<<2); off += (row<<7);
-   (((Field_s32 *) ((u8*)D_8007E080+off))->v)=0;
-   (((Field_f32 *) ((u8*)D_8007E280+off))->v)=randomScaled(*(f32*)0x2D7D74);
+   (((Field_s32 *) ((u8*)gMenuWaveHeights+off))->v)=0;
+   (((Field_f32 *) ((u8*)gMenuWavePhases+off))->v)=randomScaled(*(f32*)0x2D7D74);
    result=randomOffset(*(f32*)0x2D7D78);
-   dst = (f32 *)((u8*)D_8007E480+off);
+   dst = (f32 *)((u8*)gMenuWaveSpeeds+off);
    *dst = result;
    if(result<0) {
     d=(f64)(s32)row;if((s32)row<0)d+=two32;

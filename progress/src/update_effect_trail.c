@@ -27,7 +27,7 @@ typedef struct
 } G17;
 extern G17 gEffectState;
 extern s32 gLoadedObject;
-extern char D_800619F0[];
+extern char gEffectColor[];
 s32 randomNext();
 s32 acquireObject();
 void spawn_scatter_particle(O17 *, V17 *, f32, f32, s32);
@@ -62,7 +62,7 @@ void update_effect_trail(O17 *emitter)
 if (segment < (trailBuf->count - 1)) {
 do { s32 lineType = 0; V17 *fromPoint; s32 fade; f64 fadeFloat; if (segment != 0) { lineType = 3; if (segment != (trailBuf->count - 1)) { lineType = (randomNext() % 2) + 1; } } fromPoint = &trailBuf->pts[pointIndex]; if ((++pointIndex) == 12) { pointIndex = 0; } fade = 0x30 - ((segment * 0x30) / trailBuf->count); fadeFloat = fade; if (fade < 0) { fadeFloat += *((f64 *) 0x215F90);
         }
-        draw_line(fromPoint, &trailBuf->pts[pointIndex], (f32) fadeFloat, lineType, 0xFF, 0x46, 0, D_800619F0);
+        draw_line(fromPoint, &trailBuf->pts[pointIndex], (f32) fadeFloat, lineType, 0xFF, 0x46, 0, gEffectColor);
 segment++;
 } while (segment < (trailBuf->count - 1));
 }

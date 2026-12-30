@@ -28,7 +28,7 @@ void set_active_model(s32, s32, s32);
 void func_802D2B40(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
-void func_8025C8FC(void);
+void place_level_camera_and_set_active_model(void);
 void func_80251E40(void);
 void func_80250DC4(void);
 
@@ -79,14 +79,14 @@ void setup_level_scene(void) {
     }
     switch (gLevelId) {
     case 10:
-        func_8025C8FC();
+        place_level_camera_and_set_active_model();
         func_80251E40();
         func_80250DC4();
         break;
     case 6:
     case 7:
     case 8:
-        func_8025C8FC();
+        place_level_camera_and_set_active_model();
         func_80250DC4();
         break;
     }

@@ -8,7 +8,7 @@ s32 flag_is_set(s32);
 void set_flag(s32);
 u8 task_is_active(s32);
 void load_level(s32);
-void func_8025C8FC(void);
+void place_level_camera_and_set_active_model(void);
 void set_active_model(s32, s8, s32);
 extern u8 D_20A0B0[];
 extern s8 gEffectState;
@@ -32,7 +32,7 @@ extern LevelVec3 D_80074F70;
  * level's model active -- or, when the gEntryTotals spawn override is
  * enabled, to the active object's position plus the override offset
  * with the override's model active. Per-level camera adjustments
- * (func_8025C8FC) run last, and the camera position is copied to
+ * (place_level_camera_and_set_active_model) run last, and the camera position is copied to
  * D_80074F70.
  */
 void start_level_and_place_camera(void) {
@@ -106,7 +106,7 @@ void start_level_and_place_camera(void) {
         gCamera.vy = gEntryTotals.vy;
         gCamera.vx = gCamera.vz = 0.0f;
     }
-    func_8025C8FC();
+    place_level_camera_and_set_active_model();
     D_80074F70.x = gCamera.pos.x;
     D_80074F70.y = gCamera.pos.y;
     D_80074F70.z = gCamera.pos.z;

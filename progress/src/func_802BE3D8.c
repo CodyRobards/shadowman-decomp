@@ -54,7 +54,7 @@ M2C_UNK update_camera_motion_aim_angles();                            /* extern 
 M2C_UNK func_802BD2B0();                            /* extern */
 M2C_UNK update_directional_light_shadow_fade();                            /* extern */
 M2C_UNK func_802BD70C();                            /* extern */
-M2C_UNK func_802BDD60();                   /* extern */
+M2C_UNK check_camera_transition_entries();                   /* extern */
 M2C_UNK func_802BDFA8(f32, f32, f32);               /* extern */
 M2C_UNK update_camera_underwater_state(f32, f32, f32);               /* extern */
 M2C_UNK func_802BE2D0();                            /* extern */
@@ -386,7 +386,7 @@ void func_802BE3D8(void) {
             temp_a1_q[0] = temp_a1_q[1] = temp_a1_q[2] = D_8006A504 + 5;
             temp_s6 = ((struct { s32 a; } *)&gInputHeld)->a;
             temp_s7 = ((struct { s32 a; } *)&gInputPressed)->a;
-            func_802BDD60();
+            check_camera_transition_entries();
             if (gTransitionRadiusSq != *(f32 *)0x218180) {
                 D_80044E98 = 0;
                 gQueuedInput = 0;

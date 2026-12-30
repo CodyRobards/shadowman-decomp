@@ -89,7 +89,7 @@ void pop_view_matrix();
 s32 acquireObject();
 void *get_model();
 void start_screen_fade();
-void func_8029FD28();
+void spawn_center_flash_particle();
 s32 screen_fade_active();
 void func_802601CC();
 void start_motion();
@@ -354,7 +354,7 @@ void func_8026BA68(s32 arg0) {
         if (200.0f < gEffectState.e[arg0].f74 && gEffectState.e[arg0].f78 == 0.0f) {
             start_screen_fade(4, 0x32, 0, 0, 0);
             gEffectState.e[arg0].f78 = 1.0f;
-            func_8029FD28();
+            spawn_center_flash_particle();
         }
         if (gEffectState.e[arg0].f78 == 1.0f) {
             if (!(screen_fade_active() & 0xFF)) {

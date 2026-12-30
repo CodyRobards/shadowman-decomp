@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802403F8(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK run_trace_sweep_with_mode(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern void *gBody;
 extern M2C_UNK gAimOrigin;
 extern M2C_UNK gAttackAimTarget;
@@ -24,6 +24,6 @@ void cast_downward_ray_from_body(f32 arg0) {
     M2C_FIELD(&gAttackAimTarget, f32 *, 0) = (f32) M2C_FIELD(gBody, f32 *, 0x24);
     M2C_FIELD(&gAttackAimTarget, f32 *, 4) = (f32) (M2C_FIELD(gBody, f32 *, 0x28) - arg0);
     M2C_FIELD(&gAttackAimTarget, f32 *, 8) = (f32) M2C_FIELD(gBody, f32 *, 0x2C);
-    func_802403F8(&gAimOrigin, &gAttackAimTarget, 0x3F800000, 3);
+    run_trace_sweep_with_mode(&gAimOrigin, &gAttackAimTarget, 0x3F800000, 3);
 }
 

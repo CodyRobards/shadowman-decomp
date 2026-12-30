@@ -1,7 +1,7 @@
 typedef struct { s32 pad0[3]; s16 *start; s16 *cur; s16 pad14[2]; s16 x18; s16 pad1a[4]; s16 x22; s32 pad24[8]; u32 flags; } P;
 extern P *gActor;
 extern u16 gCameraGoalNode;
-void func_802753F0(void);
+void reset_actor_attack_state(void);
 void set_actor_state(int);
 void func_8026F800(void) {
     P *p = gActor;
@@ -16,7 +16,7 @@ void func_8026F800(void) {
             s = p->start;
             v = *c;
             if (p->x18 != v) {
-                func_802753F0();
+                reset_actor_attack_state();
                 gActor->x22 = gCameraGoalNode;
                 gActor->x18 = gCameraGoalNode;
                 set_actor_state(4);

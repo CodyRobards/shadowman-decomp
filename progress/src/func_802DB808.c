@@ -16,9 +16,9 @@ extern TexB808 *gLoadedObject;
 extern f32 D_8002D330[];
 extern CamB808 *gView;
 extern State gEffectState;
-extern f32 D_8007E080[4][32];
-extern f32 D_8007E280[4][32];
-extern f32 D_8007E480[4][32];
+extern f32 gMenuWaveHeights[4][32];
+extern f32 gMenuWavePhases[4][32];
+extern f32 gMenuWaveSpeeds[4][32];
 
 void func_802DB808(u8 alpha)
 {
@@ -53,16 +53,16 @@ void func_802DB808(u8 alpha)
     origin.z = 500.0f;
     for (row = 3; row >= 0; row--, shade += shadeStep) {
         for (i = 0; i < 32; i++) {
-            f32 old = D_8007E080[row][i];
+            f32 old = gMenuWaveHeights[row][i];
 
-            D_8007E080[row][i] = math_sin(D_8007E280[row][i] * 0.017453294f) * 4.0f;
+            gMenuWaveHeights[row][i] = math_sin(gMenuWavePhases[row][i] * 0.017453294f) * 4.0f;
             if (i > 0) {
-                D_8007E080[row][i] += D_8007E080[row][i - 1] * 0.45f;
+                gMenuWaveHeights[row][i] += gMenuWaveHeights[row][i - 1] * 0.45f;
             }
             if (i < 31) {
-                D_8007E080[row][i] += D_8007E080[row][i + 1] * 0.45f;
+                gMenuWaveHeights[row][i] += gMenuWaveHeights[row][i + 1] * 0.45f;
             }
-            D_8007E280[row][i] += D_8007E480[row][i] * gEffectState.unk14;
+            gMenuWavePhases[row][i] += gMenuWaveSpeeds[row][i] * gEffectState.unk14;
         }
         width = span / n * 1.45f;
         v = 0.0f;
@@ -74,7 +74,7 @@ void func_802DB808(u8 alpha)
         cur.y = 0.0f;
         cur.z = 0.0f;
         next.x = cur.x + width + 40.0f;
-        next.y = D_8007E080[row][0];
+        next.y = gMenuWaveHeights[row][0];
         next.z = 0.0f;
         top0.x = cur.x;
         top0.y = h;
@@ -101,7 +101,7 @@ void func_802DB808(u8 alpha)
             break;
         }
         for (i = 1; i < n - 2; i++) {
-            f32 y = D_8007E080[row][i];
+            f32 y = gMenuWaveHeights[row][i];
 
             if (i == 1) {
                 cur.x = last;

@@ -2,7 +2,7 @@ typedef struct { char p0[0xC]; s32 c; s32 x10; char p14[0xE]; s16 x22; char p24[
 extern S *gActor;
 s32 func_80276148(void);
 
-void func_802753F0(void) {
+void reset_actor_attack_state(void) {
     S *p;
     if (!(gActor->f48 & 0x1000)) {
         if ((u16)func_80276148() < 9) {

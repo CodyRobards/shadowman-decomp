@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x24]; V3_8028C0E8 pos; } Obj_8028C0E8;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0x6F]; f32 unkB0; } Unk_8028C0E8;
 typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad34[0x38]; } Ent_8028C0E8;
 typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[8]; f32 unk84; } State_8028C0E8;
-void func_802403F8(V3_8028C0E8 *, V3_8028C0E8 *, f32, s32);
+void run_trace_sweep_with_mode(V3_8028C0E8 *, V3_8028C0E8 *, f32, s32);
 void func_8026F8E8(V3_8028C0E8, V3_8028C0E8, s32, s32, s32);
 extern Obj_8028C0E8 *gBody;
 extern State_8028C0E8 gSweepState;
@@ -20,7 +20,7 @@ void func_8028C0E8(void) {
     end.x = start.x;
     end.y = start.y + *(f32 *)0x21533C;
     end.z = start.z;
-    func_802403F8(&start, &end, 10.0f, 1);
+    run_trace_sweep_with_mode(&start, &end, 10.0f, 1);
     func_8026F8E8(start, end, 0xFF, 0, 0xFF);
     if (gSweepState.unk78 == 1 && gSweepState.unk84 > 0.0f) {
         gActor->unkB0 = gSweepState.unk84 - gWeaponInfo[gActor->unk40].unk30;

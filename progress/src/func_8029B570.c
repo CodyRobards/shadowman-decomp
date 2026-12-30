@@ -34,7 +34,7 @@ s32 func_80296698(s32);
 Frame8029B570 *acquireObject(s32);
 void sweep_effect_particle(void *, f32);
 extern Frame8029B570 *gLoadedObject;
-extern Col8029B570 D_800619F0;
+extern Col8029B570 gEffectColor;
 extern Time8029B570 gEffectState;
 inline static s32 isBefore(s32 frame, s32 count)
 {
@@ -66,7 +66,7 @@ void func_8029B570(Obj8029B570 *arg0)
     }
     if (gLoadedObject != 0)
     {
-      spawnSprite(arg0->x, arg0->y, arg0->z, arg0->unk4C, arg0->unk4C, *((f32 *) 0x215B88), D_800619F0.r, D_800619F0.g, D_800619F0.b, D_800619F0.a, &gLoadedObject[frame]);
+      spawnSprite(arg0->x, arg0->y, arg0->z, arg0->unk4C, arg0->unk4C, *((f32 *) 0x215B88), gEffectColor.r, gEffectColor.g, gEffectColor.b, gEffectColor.a, &gLoadedObject[frame]);
     }
   }
 }

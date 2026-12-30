@@ -2,7 +2,7 @@ extern void *gBody;
 extern f32 gAimOrigin[3];
 extern f32 gAttackAimTarget[3];
 void transformVector(f32, f32, s32, void *, void *);
-void func_802403F8(void *, void *, f32, s32);
+void run_trace_sweep_with_mode(void *, void *, f32, s32);
 
 void trace_aim_probe(f32 a0, f32 a1, s32 a2) {
     f32 *p = gBody;
@@ -13,6 +13,6 @@ void trace_aim_probe(f32 a0, f32 a1, s32 a2) {
     gAttackAimTarget[1] = gAimOrigin[1];
     gAttackAimTarget[0] += gAimOrigin[0];
     gAttackAimTarget[2] += gAimOrigin[2];
-    func_802403F8(gAimOrigin, gAttackAimTarget, 1.0f, 3);
+    run_trace_sweep_with_mode(gAimOrigin, gAttackAimTarget, 1.0f, 3);
 }
 

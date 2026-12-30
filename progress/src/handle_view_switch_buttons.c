@@ -18,36 +18,43 @@ extern s32 gCameraModeIndex;
 extern s16 gCameraMotionId;
 extern u16 gCameraMotionMode;
 extern s32 gFreezeUpdates;
+/**
+ * Called at the end of the frame update: toggles a byte that suppresses actor logic updates when a
+ * flagged button combination is held, and, if either of two buttons is newly pressed and the
+ * camera/transition guards pass (level, camera mode and motion, no fade or freeze), switches the
+ * current screen view to a ROM view — saving the old view for later restore on the first button, or
+ * returning to the main view on the second — unless the current camera motion is on the blocking list.
+ */
 void handle_view_switch_buttons(void)
 {
-  s32 *temp_a0;
-  s16 *var_v1;
-  u32 var_a0;
-  int needle;
+  s32 *previousView;
+  s16 *blockedMotion;
+  u32 index;
+  int currentMotionId;
   if ((D_8002C0F0 & 0x800) && (D_800590C4 & 0x8000))
   {
     D_80031211 ^= 1;
   }
-  if (((((((((((gPadPressed & 0x1000) || (0x2000 & gInputPressed)) && (gLevelId != 0x14)) && (D_80030E34 < 3)) && (!(gCameraMotionMode & 4))) && (D_800458F0 == 0)) && (((gCameraModeIndex == 0) || (gCameraModeIndex == 6)) || (gCameraModeIndex == 2))) && (!(gFreezeUpdates & 0xFFFF00FF))) && (D_80030E34 < 3)) && (!(screen_fade_active() & 0xFF))) && ((var_a0 = 0, gTransitionRadiusSq == (*((f32 *) 0x20A1A0)))))
+  if (((((((((((gPadPressed & 0x1000) || (0x2000 & gInputPressed)) && (gLevelId != 0x14)) && (D_80030E34 < 3)) && (!(gCameraMotionMode & 4))) && (D_800458F0 == 0)) && (((gCameraModeIndex == 0) || (gCameraModeIndex == 6)) || (gCameraModeIndex == 2))) && (!(gFreezeUpdates & 0xFFFF00FF))) && (D_80030E34 < 3)) && (!(screen_fade_active() & 0xFF))) && ((index = 0, gTransitionRadiusSq == (*((f32 *) 0x20A1A0)))))
   {
-    needle = gCameraMotionId;
-    var_v1 = &gCameraMotionsBlockingViewSwitch;
-    while (var_a0 < 0xAU)
+    currentMotionId = gCameraMotionId;
+    blockedMotion = &gCameraMotionsBlockingViewSwitch;
+    while (index < 0xAU)
     {
-      if (needle == (*var_v1))
+      if (currentMotionId == (*blockedMotion))
       {
         goto done;
       }
-      var_a0 += 1;
-      var_v1 += 1;
+      index += 1;
+      blockedMotion += 1;
     }
 
     if (gPadPressed & 0x1000)
     {
       gCurrentViewChanged = 1;
-      temp_a0 = gCurrentView;
+      previousView = gCurrentView;
       gCurrentView = (s32 *) D_228A8C;
-      gPreviousView = temp_a0;
+      gPreviousView = previousView;
     }
     else
       if (gInputPressed & 0x2000)
@@ -59,4 +66,3 @@ void handle_view_switch_buttons(void)
     ;
   }
 }
-

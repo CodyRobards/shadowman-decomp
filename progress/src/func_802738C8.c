@@ -7,7 +7,7 @@ typedef struct { char pad0[0x78]; s32 type; f32 dist; f32 pos[3]; M738C8 *unk8C;
 typedef struct { char pad0[0x30]; f32 unk30; char pad34[0x38]; } K738C8;
 typedef struct { char pad0[0x28]; f32 unk28; } Q738C8;
 void normalizeVec(f32 *);
-void func_802403F8(f32 *, f32 *, s32, s32);
+void run_trace_sweep_with_mode(f32 *, f32 *, s32, s32);
 extern K738C8 gWeaponInfo[];
 extern Q738C8 *gBody;
 extern C738C8 gSweepState;
@@ -33,9 +33,9 @@ f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
     end[1] = pos.y - *(f32 *)0x21412C;
     end[2] = start[2];
     if (gActor->unk48 & 0x40000) {
-        func_802403F8(start, end, 0x40A00000, 7);
+        run_trace_sweep_with_mode(start, end, 0x40A00000, 7);
     } else {
-        func_802403F8(start, end, 0x40A00000, 3);
+        run_trace_sweep_with_mode(start, end, 0x40A00000, 3);
     }
     gActor->unk8C = *(f32 *)0x214130;
     c = &gSweepState;

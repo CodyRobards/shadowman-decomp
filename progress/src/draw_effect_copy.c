@@ -29,8 +29,8 @@ typedef struct {
   Vec3_AE290 rot;
 } Obj_AE290;
 extern s32 gLoadedObject;
-extern s32 D_8002C754;
-extern u8 D_800619F0[];
+extern s32 gEffectModelObjectId;
+extern u8 gEffectColor[];
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 void draw_line(void *, void *, f32, s32, s32, s32, s32, void *);
@@ -74,10 +74,10 @@ void draw_effect_copy(Obj_AE290 *effectCopy)
         segmentType = 3;
       }
       fadeByte = effectCopy->lifeRemaining / effectCopy->lifeTotal;
-      draw_line(&path->pts[segmentIndex], &path->pts[segmentIndex + 1], 0x20 - ((segmentIndex << 5) / path->count), segmentType, 0xFF, 0x46, 0, D_800619F0);
+      draw_line(&path->pts[segmentIndex], &path->pts[segmentIndex + 1], 0x20 - ((segmentIndex << 5) / path->count), segmentType, 0xFF, 0x46, 0, gEffectColor);
     }
   } else {
-    draw.acquiredObject = acquireObject(D_8002C754);
+    draw.acquiredObject = acquireObject(gEffectModelObjectId);
     if (draw.acquiredObject == 0) {
       return;
     }
