@@ -16,7 +16,7 @@ M2C_UNK func_80225CD0();                            /* extern */
 extern M2C_UNK D_80059410;
 extern void *gView;
 
-void func_80226B74(void) {
+void fallback_decay_view_velocity(void) {
     M2C_FIELD(gView, f32 *, 0x60) = (f32) (M2C_FIELD(gView, f32 *, 0x60) - M2C_FIELD(&D_80059410, f32 *, 0));
     M2C_FIELD(gView, f32 *, 0x64) = (f32) (M2C_FIELD(gView, f32 *, 0x64) - M2C_FIELD(&D_80059410, f32 *, 4));
     M2C_FIELD(gView, f32 *, 0x68) = (f32) (M2C_FIELD(gView, f32 *, 0x68) - M2C_FIELD(&D_80059410, f32 *, 8));

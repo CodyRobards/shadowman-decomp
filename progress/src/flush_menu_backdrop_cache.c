@@ -4,7 +4,7 @@ extern u16 gScreenHeight;
 extern s32 menuAssetBase;
 extern s32 D_800591E0;
 
-void func_80225570(void)
+void flush_menu_backdrop_cache(void)
 {
     s32 temp_lo;
     D_800591E0 &= ~0x40;

@@ -23,7 +23,12 @@ extern PTime gEffectFrameTimes;
 
 static inline u32 ftou(f32 f) { return f; }
 static inline f32 rnd(f32 s) { return randomOffset(s); }
-void update_rising_particle_emitter(PObj *arg0)
+/**
+ * Count down this effect emitter's remaining life; during the first four seconds of its life, spawn a
+ * burst of particles above it with random sideways and upward velocity, each given an 8-second life
+ * and a random heading.
+ */
+void update_rising_particle_emitter(PObj *emitter)
 {
   PVec vel;
   PVec pos;
@@ -31,20 +36,20 @@ void update_rising_particle_emitter(PObj *arg0)
   u32 i;
   PObj *p;
 
-  arg0->unk54 -= gEffectFrameTimes.unk4;
-  if (arg0->unk54 <= 0.0f) {
-    arg0->unk54 = 0.0f;
+  emitter->unk54 -= gEffectFrameTimes.unk4;
+  if (emitter->unk54 <= 0.0f) {
+    emitter->unk54 = 0.0f;
   }
-  if (arg0->unk50 - 4.0f < arg0->unk54) {
-    count = ftou(arg0->unk14);
-    pos = arg0->pos;
+  if (emitter->unk50 - 4.0f < emitter->unk54) {
+    count = ftou(emitter->unk14);
+    pos = emitter->pos;
     pos.x += randomOffset(5.0f);
     pos.z += randomOffset(5.0f);
     pos.y += 10.0f;
     for (i = 0; i < count; i++) {
-      vel.x = rnd(arg0->unk0C);
-      vel.z = rnd(arg0->unk0C);
-      vel.y = randomScaled(arg0->unk10) + 5.0f;
+      vel.x = rnd(emitter->unk0C);
+      vel.z = rnd(emitter->unk0C);
+      vel.y = randomScaled(emitter->unk10) + 5.0f;
       p = spawn_particle(&pos, &vel, D_80036D90);
       if (p != NULL) {
         p->unk50 = p->unk54 = 8.0f;

@@ -13,8 +13,8 @@ extern u32 gLoadedObject;
 extern Gfx_802245B8 *gDisplayListPosLayer0;
 extern Gfx_802245B8 *gDisplayListPos;
 extern Gfx_802245B8 *gDisplayListPosLayer2;
-s32 func_802228F0(s32, f32 *);
-void *func_8021D4C0(void);
+s32 build_view_matrix(s32, f32 *);
+void *alloc_fixed_matrix(void);
 void convert_float_matrix_to_fixed(f32 *, void *);
 Gfx_802245B8 *alloc_display_list(s32);
 Gfx_802245B8 *func_80238A54(Gfx_802245B8 *, f32 *);
@@ -42,10 +42,10 @@ void build_and_enqueue_model_display_list(void *unused, Obj_802245B8 *modelObj) 
     Gfx_802245B8 *modelDisplayList;
     Gfx_802245B8 *dlWritePos;
 
-    if (func_802228F0(gView + 0x3C, combinedMatrix) == 0) {
+    if (build_view_matrix(gView + 0x3C, combinedMatrix) == 0) {
         return;
     }
-    fixedMatrix = func_8021D4C0();
+    fixedMatrix = alloc_fixed_matrix();
     if (fixedMatrix == 0) {
         return;
     }

@@ -26,7 +26,7 @@ extern void func_8011393C(f32 *, s16 *, f32, f32, f32, f32, f32);
 extern void func_80113B7C(void *, f32, f32, f32);
 extern void receiveMessage(void *, s32, s32);
 extern s32 sprintf(char *, const char *, ...);
-extern void *func_8021D4C0(void);
+extern void *alloc_fixed_matrix(void);
 extern void func_8021D4DC(void);
 extern void func_8021D53C(void);
 extern void func_8021DDE8(void);
@@ -118,7 +118,7 @@ void func_8021D5A0(void)
         gCmd(gDisplayListPosLayer0++, 0xDB0E0000, D_80053888[gFrameBufferIndex].persp);
         gCmd(gDisplayListPosLayer0++, 0xDA380007, (u32)&D_80053888[gFrameBufferIndex]);
         func_80113B7C(D_80052780, 1.0f, 1.0f, -1.0f);
-        identity = func_8021D4C0();
+        identity = alloc_fixed_matrix();
         convert_float_matrix_to_fixed(D_80052780, identity);
 
         gCmd(gDisplayListPosLayer0++, 0xDA380003, (u32)identity);

@@ -1,10 +1,10 @@
 extern s32 func_802D9E20(s32 *);
-extern s32 D_80059648;
+extern s32 gMenuAssetRoot;
 extern s32 gSaveMenuState;
 extern s32 D_8007E038[];
 
 void func_8022855C(void) {
-    s32 *p = (s32 *)D_80059648;
+    s32 *p = (s32 *)gMenuAssetRoot;
     u8 *base;
     s32 q;
     D_8007E038[0] = p[2] + 0xF0;

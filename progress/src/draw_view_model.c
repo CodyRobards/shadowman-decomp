@@ -43,14 +43,14 @@ extern f32 D_20E1D4;
 void set_active_model(s32, s32, s32);
 unsigned int func_80232908(void *);
 s32 func_80222860(void *, void *);
-void *func_8021D4C0(void);
+void *alloc_fixed_matrix(void);
 void convert_float_matrix_to_fixed(void *, void *);
 void func_8023B094(CamL *);
 void push_view_matrix(void *);
 void multiply_3x4_matrices(void *, void *, void *);
 void draw_model_with_view_matrix(CamL *, s32);
 void pop_view_matrix(void *);
-void func_802688E8(void)
+void draw_view_model(void)
 {
   f32 mf[4][4];
   void *m;
@@ -62,7 +62,7 @@ void func_802688E8(void)
     {
       if (func_80222860(gView + 0x3C, mf))
       {
-        m = func_8021D4C0();
+        m = alloc_fixed_matrix();
         if (m != 0)
         {
           convert_float_matrix_to_fixed(mf, m);

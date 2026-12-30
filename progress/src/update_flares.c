@@ -23,7 +23,7 @@ static inline s32 isListed(s16 id)
   }
   return found;
 }
-void func_8029FC10(void)
+void update_flares(void)
 {
   char *obj;
   char *next;

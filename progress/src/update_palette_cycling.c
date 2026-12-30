@@ -21,7 +21,7 @@ extern s32 gFrameTicks;
 extern D_8006A710_t D_8006A710;
 extern f32 gFrameDelta;
 
-void func_80241EF8(void) {
+void update_palette_cycling(void) {
     s32 i, n, j, range, v;
     PalCycle *p = D_8006A920;
 

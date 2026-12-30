@@ -28,7 +28,7 @@ extern s32 D_8007BADC;
 extern Obj96D8C *gActiveParticles;
 extern u8 gEffectState[];
 
-void func_80296D8C(void) {
+void update_and_draw_particles(void) {
     Obj96D8C *obj;
     Obj96D8C *next;
     s32 i;

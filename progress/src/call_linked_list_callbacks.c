@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8023934C(void **arg0) {
+void call_linked_list_callbacks(void **arg0) {
     M2C_UNK (*temp_v0)(void *);
     void *temp_s0;
     void *var_a0;

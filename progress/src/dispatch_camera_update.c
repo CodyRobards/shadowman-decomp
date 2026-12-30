@@ -24,7 +24,7 @@ extern char D_8007C140[];
 extern char D_800753E8[];
 extern void func_802D2688(void);
 extern void func_802D27D0(void);
-extern void func_802D282C(void);
+extern void smooth_camera_angles(void);
 extern void func_802D25C0(void);
 extern void refresh_view_camera_matrices(void *);
 extern void func_80263CB0(void *);
@@ -55,7 +55,7 @@ void dispatch_camera_update(void)
     case 0:
         func_802D2688();
         func_802D27D0();
-        func_802D282C();
+        smooth_camera_angles();
         refresh_view_camera_matrices(D_8007C140);
         break;
     case 1:
@@ -67,7 +67,7 @@ void dispatch_camera_update(void)
         calcAnglesToTarget(&fromPos.x, &toPos.x, &camA->targetAngles.x);
         camA->targetAngles.x = -camA->targetAngles.x;
         camA->targetAngles.y = -camA->targetAngles.y;
-        func_802D282C();
+        smooth_camera_angles();
         camA = (SBF58 *)&camA->position;
         refresh_view_camera_matrices(camA);
         break;
@@ -85,7 +85,7 @@ void dispatch_camera_update(void)
         calcAnglesToTarget(&fromPos.x, &toPos.x, &camB->targetAngles.x);
         camB->targetAngles.x = -camB->targetAngles.x;
         camB->targetAngles.y = -camB->targetAngles.y;
-        func_802D282C();
+        smooth_camera_angles();
         camB = (SBF58 *)&camB->position;
         refresh_view_camera_matrices(camB);
         break;

@@ -13,21 +13,30 @@ inline static float inline_fn(f32 arg0, f32 arg1)
   return ((*((f32 *) 0x215ED8)) - arg0) * arg1;
 }
 
-void func_802A088C(void *arg0)
+/**
+ * Updates one pulsing particle (called through a table): decrements its timer at +0x54 by gEffectDelta
+ * (clamped at 0). In phase 0 (+0x73), when the timer falls below a threshold it plays sound 0x190 at
+ * the particle, switches to phase 1 and resets the timer from the duration at +0xC. In phase 1, while
+ * the timer is still high it randomly spawns a child effect at the particle position and, when the
+ * camera is close and the shake cooldown at +0x10 has expired, adds camera shake and reloads that
+ * cooldown; when the timer falls below its threshold it returns to phase 0 with a new timer scaled by
+ * (consta
+ */
+void update_two_phase_particle(void *arg0)
 {
-  f32 temp_fs0;
-  f32 temp_fv0;
-  f32 temp_fv0f;
+  f32 timerScaleBase;
+  f32 remainingTime;
+  f32 newTimer;
   f32 temp_5c;
-  s8 temp_v1;
-  temp_fv0 = (*((f32 *) (((s8 *) arg0) + 0x54))) - gEffectDelta;
-  *((f32 *) (((s8 *) arg0) + 0x54)) = temp_fv0;
-  if (temp_fv0 <= 0.0f)
+  s8 phase;
+  remainingTime = (*((f32 *) (((s8 *) arg0) + 0x54))) - gEffectDelta;
+  *((f32 *) (((s8 *) arg0) + 0x54)) = remainingTime;
+  if (remainingTime <= 0.0f)
   {
     *((f32 *) (((s8 *) arg0) + 0x54)) = 0.0f;
   }
-  temp_v1 = *((s8 *) (((s8 *) arg0) + 0x73));
-  if (temp_v1 == 0)
+  phase = *((s8 *) (((s8 *) arg0) + 0x73));
+  if (phase == 0)
   {
     if ((*((f32 *) (((s8 *) arg0) + 0x54))) <= (*((f32 *) 0x215ECC)))
     {
@@ -37,16 +46,16 @@ void func_802A088C(void *arg0)
     }
   }
   else
-    if (temp_v1 == 1)
+    if (phase == 1)
   {
     if ((*((f32 *) (((s8 *) arg0) + 0x54))) <= (*((f32 *) 0x215ED0)))
     {
-      temp_fs0 = *((f32 *) 0x215ED4);
-      temp_fv0f = randomScaled(temp_fs0) + temp_fs0;
+      timerScaleBase = *((f32 *) 0x215ED4);
+      newTimer = randomScaled(timerScaleBase) + timerScaleBase;
       temp_5c = *((f32 *) (((s8 *) arg0) + 0x5C));
-      temp_fv0f = inline_fn(temp_5c, temp_fv0f);
+      newTimer = inline_fn(temp_5c, newTimer);
       *((s8 *) (((s8 *) arg0) + 0x73)) = 0;
-      *((f32 *) (((s8 *) arg0) + 0x54)) = temp_fv0f;
+      *((f32 *) (((s8 *) arg0) + 0x54)) = newTimer;
     }
     else
     {

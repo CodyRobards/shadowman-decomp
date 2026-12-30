@@ -2,7 +2,7 @@ extern void *gView;
 
 typedef struct { f32 v; } Field_f32;
 typedef struct { s32 v; } Field_s32;
-s32 func_802228F0(void *arg0, void *arg1) {
+s32 build_view_matrix(void *arg0, void *arg1) {
     void *p8005EA2C;
     f32 temp_fv0_2;
     f32 xCheck;

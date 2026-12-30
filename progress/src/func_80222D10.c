@@ -31,10 +31,10 @@ extern LGfx *gDisplayListPosLayer2;
 extern f32 D_80058EA8[4][4];
 extern LCam *gView;
 void convert_float_matrix_to_fixed(f32 (*)[4], void *);
-void *func_8021D4C0(void);
+void *alloc_fixed_matrix(void);
 void *alloc_display_list(s32);
 void freeBuffer(void *);
-s32 func_802228F0(f32 *, f32 (*)[4]);
+s32 build_view_matrix(f32 *, f32 (*)[4]);
 void emit_othermode_layer0(s32);
 void emit_othermode_layer1(s32);
 void emit_othermode_layer2(s32);
@@ -83,7 +83,7 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
     if (gfx == NULL) {
         return;
     }
-    mtx = func_8021D4C0();
+    mtx = alloc_fixed_matrix();
     if (mtx == NULL) {
         freeBuffer(dl);
         return;
@@ -96,7 +96,7 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
         gView->pos.x += delta.x;
         gView->pos.y += delta.y;
         gView->pos.z += delta.z;
-        if (func_802228F0(gView->rot, mf) == 0) {
+        if (build_view_matrix(gView->rot, mf) == 0) {
             return;
         }
         gView->pos.x = saved.x;

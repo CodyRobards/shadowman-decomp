@@ -1,6 +1,6 @@
 s32 func_80118570();
 extern char D_8004AEB8[];
-void func_80105B78(void *arg0, s32 arg1, s32 arg2) {
+void list_insert_node(void *arg0, s32 arg1, s32 arg2) {
     unsigned int temp_v0;
     char *g;
     void *head_1;

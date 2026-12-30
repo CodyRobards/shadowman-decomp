@@ -19,7 +19,7 @@ extern s32 D_80052778;
 extern Gfx2 *gDisplayListPosLayer0;
 extern u8 D_80059540[];
 extern s32 gIconIds;
-extern s32 D_80059648;
+extern s32 gMenuAssetRoot;
 extern s32 D_80059668;
 extern u32 D_8007DB68[];
 
@@ -42,7 +42,7 @@ void func_80228904(void) {
             D_8002C1BC = 1;
             D_80052778 = D_80059668;
             func_802255C0();
-            func_8022AD94(D_80059648);
+            func_8022AD94(gMenuAssetRoot);
             func_8022FE7C(gIconIds);
             func_8023040C(1);
         } else if (update_and_draw_menu() == 0) {

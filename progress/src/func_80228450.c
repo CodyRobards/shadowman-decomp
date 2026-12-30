@@ -1,4 +1,4 @@
-extern void *D_80059648;
+extern void *gMenuAssetRoot;
 extern s32 D_8007E038[];
 extern u8 gSaveMenuState[];
 void func_802D9E20(s32 *, s32);
@@ -10,7 +10,7 @@ void func_80228450(void) {
     s32 *d;
     s32 temp;
 
-    p = D_80059648;
+    p = gMenuAssetRoot;
     temp = *(s32 *)(p + 8) + 0xF0;
     d = D_8007E038;
     d[0] = temp;

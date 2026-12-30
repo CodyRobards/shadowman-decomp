@@ -4,7 +4,7 @@ s32 func_802329F0(void *, s32, s32);        /* extern */
 extern void *gActiveSpawnNodes;
 extern s32 gEffectState;
 
-void func_802A6334(void) {
+void update_spawn_nodes(void) {
     s32 *__base_D_8007DB78;
     s32 (*temp_v1)(void *);
     s16 temp_v0;

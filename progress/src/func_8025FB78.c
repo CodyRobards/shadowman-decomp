@@ -18,7 +18,7 @@ extern s32 gEffectState;
 extern s32 gSaveMenuState;
 void func_8022B090(void);
 void func_8022B588(s32 *);
-void func_80225570(void);
+void flush_menu_backdrop_cache(void);
 s32 func_8022EFF4(s32 *, s32, s32);
 u32 asset_length(s32 *, s32);
 void func_80104980(s32, s32, s32 *, s32 *);
@@ -39,7 +39,7 @@ void func_8025FB78(void)
   func_8022B588(&gSaveMenuState);
   D_8002C1BC = 1;
   D_80052778 = &D_25F1E8;
-  func_80225570();
+  flush_menu_backdrop_cache();
   menuIconPal = func_8022EFF4(&D_8004AE08, 5, menuAssetBase + 0x12E00);
   var_s4 = 0;
   one = 1;

@@ -35,7 +35,7 @@ M2C_UNK func_802477A0();                   /* extern */
 s32 func_80265490();                                /* extern */
 M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK update_camera_motion(M2C_UNK *);                   /* extern */
-M2C_UNK func_802673F0(M2C_UNK *);                   /* extern */
+M2C_UNK update_camera_motion_rotated(M2C_UNK *);                   /* extern */
 M2C_UNK update_water_effects();                            /* extern */
 M2C_UNK func_802683B0();                            /* extern */
 s32 acquireObject(M2C_UNK);                         /* extern */
@@ -435,7 +435,7 @@ block_19:
                 update_camera_motion((M2C_UNK *)&gCamera);
 
             } else {
-                func_802673F0((M2C_UNK *)&gCamera);
+                update_camera_motion_rotated((M2C_UNK *)&gCamera);
 
             }
             set_active_model(gObjectList, gCamera.slot, 0);

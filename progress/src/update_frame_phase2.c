@@ -4,22 +4,22 @@ extern u8 gFreezeUpdates;
 extern State gEffectState;
 void queue_sprite();
 s32 find_object_by_id();
-void func_80232310();
+void collect_and_emit_active_object();
 void func_802387D0();
-void func_8023934C();
-void func_80241EF8();
+void call_linked_list_callbacks();
+void update_palette_cycling();
 void update_screen_fade();
 void func_80242E68();
 void func_80228CE0();
 void update_screen_fade_state();
 void func_8025D540();
-void func_802610F4();
-void func_802688E8();
+void update_active_model_actor_lists();
+void draw_view_model();
 void func_80268F50();
 void func_80273634();
-void func_80296D8C();
-void func_8029FC10();
-void func_802A6334();
+void update_and_draw_particles();
+void update_flares();
+void update_spawn_nodes();
 void update_effect_nodes();
 void render_frame_sprites_and_effect_overlay();
 extern Entry gLevels[];
@@ -39,13 +39,21 @@ extern u8 D_8007C2E1;
 typedef struct { u32 w0; u32 w1; } Gfx;
 #define GFX(a, b) { Gfx *g = (*(Gfx **)&gDisplayListPosLayer0)++; g->w0 = (a); g->w1 = (b); }
 
-void func_8025D2AC(void) {
-    func_80241EF8();
+/**
+ * Second phase of the per-frame update (gUpdateFlags=2 in run_frame_updates): cycles the palette,
+ * draws the view/active models, updates actors, particles, spawn nodes and flares, then draws the
+ * fullscreen overlay sprite and level gauges. D_800458F0 is the overlay-active flag gating the sprite,
+ * overlay render and gauges; gEffectState.unk6 enables the scrolling text and suppresses gauges, and
+ * unk20==0 enables flare updates. func_802387D0 and func_80273634 are empty hooks called only from
+ * here.
+ */
+void update_frame_phase2(void) {
+    update_palette_cycling();
     func_802387D0();
-    func_802688E8();
+    draw_view_model();
     update_screen_fade();
     if (gFreezeUpdates == 0) {
-        func_80232310(find_object_by_id(gObjectList, gActiveModelId));
+        collect_and_emit_active_object(find_object_by_id(gObjectList, gActiveModelId));
     }
     if (!(D_8002C0F0 & 0x8000)) {
         if (D_8002C1BD) {
@@ -59,15 +67,15 @@ void func_8025D2AC(void) {
     if (D_800458F0 != 0 && D_8007C2E1 != 0) {
         queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
     }
-    func_8023934C(D_80074BF0);
-    func_802610F4(gActiveModelId);
-    func_80296D8C();
-    func_802A6334();
+    call_linked_list_callbacks(D_80074BF0);
+    update_active_model_actor_lists(gActiveModelId);
+    update_and_draw_particles();
+    update_spawn_nodes();
     if (gEffectState.unk6 != 0) {
         func_80228CE0();
     }
     if (gEffectState.unk20 == 0) {
-        func_8029FC10();
+        update_flares();
     }
     if (D_800458F0 != 0) {
         render_frame_sprites_and_effect_overlay(0);

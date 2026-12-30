@@ -2,10 +2,10 @@ typedef struct Node { struct Node *next; u32 flags; u32 base; u32 flags_size; } 
 typedef struct Pool { u32 pad0; Node *head; } Pool;
 s32 func_80103A48(void);
 void coalesce_heap_blocks(void);
-Node *func_80103E10(void);
+Node *take_free_block(void);
 void memBlockAppend(Node *, Node *);
 extern Pool gHeapBlockHead;
-extern s32 D_8004AD84, D_8004AD88;
+extern s32 gCarvedFromBlock, gLastCarvedBlock;
 s32 func_801038FC(u32 arg0, s32 arg1) {
  
  Node *cur, *first, *second;
@@ -15,8 +15,8 @@ s32 func_801038FC(u32 arg0, s32 arg1) {
  arg1 = temp;
  if (!arg1) return 0;
  cur = *(Node **)&gHeapBlockHead;
- first = func_80103E10();
- second = func_80103E10();
+ first = take_free_block();
+ second = take_free_block();
  if (!cur) return 0;
  
  do {
@@ -30,8 +30,8 @@ s32 func_801038FC(u32 arg0, s32 arg1) {
      do { if (gHeapBlockHead.head == 0) gHeapBlockHead.head = first;
      else memBlockAppend(first, gHeapBlockHead.head); } while (0);
      if (gHeapBlockHead.head != 0) memBlockAppend(second, *(Node **)&gHeapBlockHead);
-     D_8004AD88 = 0;
-     D_8004AD84 = 0;
+     gLastCarvedBlock = 0;
+     gCarvedFromBlock = 0;
      coalesce_heap_blocks();
      return first->base;
    }

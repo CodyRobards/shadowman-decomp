@@ -81,7 +81,7 @@ inline static f32 weight673F0(f32 t, f32 decay)
 
 static inline void setscale(Vec3_673F0 *o, Vec3_673F0 *a, f32 s) { o->x = a->x * s; o->y = a->y * s; o->z = a->z * s; }
 static inline void addv(Vec3_673F0 *o, Vec3_673F0 *a) { o->x += a->x; o->y += a->y; o->z += a->z; }
-void func_802673F0(Obj_673F0 *obj)
+void update_camera_motion_rotated(Obj_673F0 *obj)
 {
   Vec3_673F0 dir;
   f32 mtx[12];

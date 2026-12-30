@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK allocBuffer(M2C_UNK);                     /* extern */
 
-void func_8021D4C0(void) {
+void alloc_fixed_matrix(void) {
     allocBuffer(0x40);
 }
 

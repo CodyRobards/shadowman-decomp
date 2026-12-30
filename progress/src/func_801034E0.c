@@ -12,7 +12,7 @@ typedef struct {
 } Heap801034E0;
 
 void func_801035A4(void);
-void *func_80103E10(void);
+void *take_free_block(void);
 extern s32 D_110000;
 extern u32 D_80000318;
 extern Heap801034E0 gHeapBlockHead;
@@ -21,7 +21,7 @@ void func_801034E0(void) {
     Block801034E0 *p;
 
     func_801035A4();
-    gHeapBlockHead.block = func_80103E10();
+    gHeapBlockHead.block = take_free_block();
     p = gHeapBlockHead.block;
     gHeapBlockHead.unk_04 = 0;
     p->start = (u32)&D_110000 | 0x80000000;

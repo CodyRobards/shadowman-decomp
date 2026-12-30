@@ -15,7 +15,7 @@ typedef struct Node_8021F4D0
   s32 unk0C;
 } Node_8021F4D0;
 void convert_float_matrix_to_fixed(s32 *, s32);
-s32 func_8021D4C0(void);
+s32 alloc_fixed_matrix(void);
 GfxF1FC *alloc_display_list(s32);
 GfxF1FC *load_texture_tile(GfxF1FC *, s32, s32, s32, s32, s32);
 GfxF1FC *emit_lit_display_list_entries(GfxF1FC *, Node_8021F4D0 *);
@@ -51,7 +51,7 @@ void build_node_display_list(void)
   {
     return;
   }
-  matrix = func_8021D4C0();
+  matrix = alloc_fixed_matrix();
   if (matrix == 0)
   {
     return;

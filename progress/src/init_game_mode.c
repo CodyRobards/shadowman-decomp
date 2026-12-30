@@ -2,7 +2,7 @@ s32 func_80104BF0(s32 *, s32);
 void func_80107D8C(s32, s16, s32, s32);
 void waitPiDmaDone(void);
 s32 func_80221E98(s32);
-void func_80225570(void);
+void flush_menu_backdrop_cache(void);
 void func_80229470(s32);
 typedef struct 
 {
@@ -104,7 +104,7 @@ void init_game_mode(void)
   bases = D_2D6D80;
   waitPiDmaDone();
   D_8002D18C = func_80221E98(0x35);
-  func_80225570();
+  flush_menu_backdrop_cache();
   func_802DB660();
   D_8007DB68.ptr = load_and_fixup_asset(&D_8004ADF8, 0, bases.v);
   D_8007DB68.unkC.h = 0x708;

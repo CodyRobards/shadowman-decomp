@@ -1,7 +1,7 @@
 s32 func_80104980(s32, s32, s32 *, s32 *);
 s32 stop_sound(s32);
 s32 waitPiDmaDone();
-s32 func_80225570();
+s32 flush_menu_backdrop_cache();
 s32 func_8022B090();
 s32 func_8022B588(s32 *);
 s32 func_8022EFF4(s32 *, s32, s32);
@@ -109,7 +109,7 @@ void init_menu_screen(void)
     }
     D_8002C1BC = 1;
     D_80052778 = &D_25DF9C;
-    func_80225570();
+    flush_menu_backdrop_cache();
     D_80074C20 = func_8022EFF4(&D_8004AE08, 1, menuAssetBase + 0x12E00);
     func_80104980(0x4B, menuAssetBase, &D_8004AE08, &D_8004AE18);
     set_menu_level_mode();

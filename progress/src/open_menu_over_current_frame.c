@@ -5,7 +5,7 @@ typedef struct { s32 pad; Ent8A *ent; } Mid8A;
 typedef struct { s32 pad; Mid8A *mid; } Root8A;
 s32 asset_length(void *, s32);
 void waitPiDmaDone(void);
-void func_80225570(void);
+void flush_menu_backdrop_cache(void);
 void func_80229470(void *);
 Root8A *load_and_fixup_asset(void *, s32, Blk5 *);
 void func_8022B090(void);
@@ -31,13 +31,13 @@ extern s8 D_8004DF42;
 extern void *D_80052778;
 extern u8 D_80059640;
 extern s32 gIconIds;
-extern Root8A *D_80059648;
+extern Root8A *gMenuAssetRoot;
 extern void *D_80059668;
 extern u8 gSceneObjectId;
 extern DB68 D_8007DB68;
 extern u8 gSaveMenuState[];
 
-void func_80228A8C(void) {
+void open_menu_over_current_frame(void) {
     Blk5 blk;
     u16 *dst;
     u16 *src;
@@ -58,17 +58,17 @@ void func_80228A8C(void) {
     }
     D_8002C1BC = 1;
     D_80052778 = D_228904;
-    func_80225570();
-    D_80059648 = load_and_fixup_asset(D_8004ADF8, 1, &blk);
-    if (D_80059648 == NULL) {
+    flush_menu_backdrop_cache();
+    gMenuAssetRoot = load_and_fixup_asset(D_8004ADF8, 1, &blk);
+    if (gMenuAssetRoot == NULL) {
         D_8002C1BC = 1;
         D_80052778 = D_80059668;
     }
-    func_80229470(D_80059648->mid);
+    func_80229470(gMenuAssetRoot->mid);
     D_80059640 = gSceneObjectId;
     gIconIds = alloc_zeroed_memory(asset_length(D_8004AE08, 4));
     func_8022EFF4(D_8004AE08, 4, gIconIds);
     if (flag_is_set(0xA3) != 0) {
-        D_80059648->mid->ent->flags |= 0x80;
+        gMenuAssetRoot->mid->ent->flags |= 0x80;
     }
 }

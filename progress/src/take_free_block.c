@@ -23,7 +23,7 @@ static inline Node *take(Node *n) {
     return n;
 }
 
-Node *func_80103E10(void) {
+Node *take_free_block(void) {
     Node *n;
     Node *last;
     Node *blk;

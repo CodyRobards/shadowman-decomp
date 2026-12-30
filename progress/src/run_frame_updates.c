@@ -7,7 +7,7 @@ extern s32 gUpdateFlags;
 void update_frame_phase1(void);
 void func_80262ED8(void);
 void func_8025CE84(void);
-void func_8025D2AC(void);
+void update_frame_phase2(void);
 void func_8025D4C4(void);
 void func_8025D7FC(void);
 void update_frame_timing(void);
@@ -26,7 +26,7 @@ void run_frame_updates(void) {
     func_80262ED8();
     func_8025CE84();
     gUpdateFlags = 2;
-    func_8025D2AC();
+    update_frame_phase2();
     func_8025D4C4();
     func_8025D7FC();
     update_frame_timing();

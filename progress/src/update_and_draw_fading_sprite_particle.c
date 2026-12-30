@@ -45,7 +45,11 @@ static inline u32 ftou_b(f32 f)
     return v;
 }
 
-void func_8029BCE4(P_BCE4 *p) {
+/**
+ * Moves a sprite particle with drag and optional gravity, shrinks it as its life runs out, then draws
+ * the current frame tinted with an alpha proportional to remaining life.
+ */
+void update_and_draw_fading_sprite_particle(P_BCE4 *p) {
     u8 color[4][4];
     u32 i;
     u32 a;

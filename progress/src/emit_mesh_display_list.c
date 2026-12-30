@@ -71,7 +71,7 @@ static inline void addFace(Gfx262 **pgfx, Vtx262 **pvtx, Mesh262 *mesh, Face262 
     *pgfx = g;
 }
 
-Vtx262 *func_802262A4(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
+Vtx262 *emit_mesh_display_list(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
 {
     Tex262 *prev = NULL;
     Gfx262 *tri = NULL;

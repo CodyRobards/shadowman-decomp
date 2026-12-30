@@ -14,13 +14,13 @@ extern s32 D_8005E8F8[];
 extern s32 gLevelOrigin[];
 extern void *gActiveModel;
 void func_80225D28(void);
-void func_80226BCC(void);
+void emit_active_model_display_lists(void);
 void traverse_bsp_collect_faces(s32, s32);
 void func_80237708(void);
 void func_80237750(void);
 void update_emitter_lights(void);
 
-void func_80232310(void *arg0) {
+void collect_and_emit_active_object(void *arg0) {
     void *temp_a0;
     if (D_8002C0F0 & 8) {
         gActiveObject = arg0;
@@ -37,7 +37,7 @@ void func_80232310(void *arg0) {
             gVisibleRegionBoundsCount = 0;
             *(Words3 *)D_8005E8F8 = *(Words3 *)gLevelOrigin;
             traverse_bsp_collect_faces(0, 0xF);
-            func_80226BCC();
+            emit_active_model_display_lists();
             func_80237708();
         }
     }

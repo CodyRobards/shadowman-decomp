@@ -2,7 +2,7 @@ s32 func_80107D8C(s32, s32, s32, s32);
 s32 func_80109D80(void);
 s32 func_802367B4(void);
 s32 reset_active_entities(void *);
-s32 func_8023934C(s32);
+s32 call_linked_list_callbacks(s32);
 s32 func_80262ED8(void);
 s32 func_802D0850(s32 *);
 s32 set_active_model(s32, s8, s32);
@@ -47,7 +47,7 @@ void func_8025C7C0(void) {
     D_8007DB7D = 1;
     D_8002C1BC = 1;
     D_80052778 = &D_25D6EC;
-    func_8023934C(D_80074BF0);
+    call_linked_list_callbacks(D_80074BF0);
     gView = &D_80074F70;
     D_80030E3C = D_80030E34;
     func_80262ED8();

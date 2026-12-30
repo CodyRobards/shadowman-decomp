@@ -12,7 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char gActorSlots[];
+typedef struct {
+    u8 pad00[8];
+    s32 unk08;
+    u8 pad0C[0xC];
+    s32 unk18;
+} ActorSlotWords;
+
+typedef struct {
+    u8 pad00[0x18];
+    s32 unk18;
+} CameraWord18;
+
 extern int D_80075580;
 s32 start_motion();
 s32 update_water_impulse();
@@ -26,29 +37,33 @@ extern char gActorSlots[];
 extern char gCameraMotion[];
 extern char gCamera[];
 
-void func_802CD5D8(void) {
-    void *temp_s0;
-    void *temp_s1;
-    f32 temp_f0;
+/* Updates the underwater camera motions, pans the camera with the stick at a
+ * speed scale picked from the two actor-slot words (+8/+0x18), clears the
+ * camera word at +0x18, updates the water impulse, then starts camera
+ * motions 0x24-0x28 from the held/pressed buttons. */
+void handle_underwater_camera_input(void) {
+    ActorSlotWords *slot;
+    CameraWord18 *camera;
+    f32 panSpeedScale;
     update_underwater_camera_motions();
-    temp_s1 = gActorSlots;
-    if (M2C_FIELD(temp_s1, s32 *, 8) != 0) {
-        if (M2C_FIELD(temp_s1, s32 *, 0x18) != 0) {
-            temp_f0 = *(f32 *)0x2187F0;
+    slot = (ActorSlotWords *)gActorSlots;
+    if (slot->unk08 != 0) {
+        if (slot->unk18 != 0) {
+            panSpeedScale = *(f32 *)0x2187F0;
         } else {
-            temp_f0 = *(f32 *)0x2187F4;
+            panSpeedScale = *(f32 *)0x2187F4;
         }
-    } else if (M2C_FIELD(temp_s1, s32 *, 0x18) != 0) {
-        temp_f0 = *(f32 *)0x2187F4;
+    } else if (slot->unk18 != 0) {
+        panSpeedScale = *(f32 *)0x2187F4;
     } else {
-        temp_f0 = *(f32 *)0x2187F8;
+        panSpeedScale = *(f32 *)0x2187F8;
     }
-    pan_camera_with_stick(temp_f0);
-    temp_s0 = gCamera;
-    M2C_FIELD(temp_s0, s32 *, 0x18) = 0;
+    pan_camera_with_stick(panSpeedScale);
+    camera = (CameraWord18 *)gCamera;
+    camera->unk18 = 0;
     update_water_impulse();
     if (gInputHeld & 1) {
-        start_motion(temp_s0, gCameraMotion, 0x24, 0xA, 0x50, 2);
+        start_motion(camera, gCameraMotion, 0x24, 0xA, 0x50, 2);
         return;
     } else if (gInputHeld & 2) {
         start_motion(gCamera, gCameraMotion, 0x25, 0xA, 0x50, 2);
@@ -74,4 +89,3 @@ void func_802CD5D8(void) {
         start_motion(gCamera, gCameraMotion, 0x28, 0xA, 0, 2);
     }
 }
-

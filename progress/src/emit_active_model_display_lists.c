@@ -2,12 +2,12 @@ typedef struct { u32 w0; u32 w1; } Gfx80226BCC;
 typedef struct { f32 x, y, z; } V80226BCC;
 typedef struct { u8 pad0[0x3C]; u8 unk3C[0x24]; V80226BCC vel; } O80226BCC;
 void convert_float_matrix_to_fixed(f32 (*)[4], void *);
-void *func_8021D4C0();
+void *alloc_fixed_matrix();
 Gfx80226BCC *alloc_display_list(s32);
 s32 alloc_vertices(s16);
-s32 func_802228F0(void *, f32 (*)[4]);
-s32 func_802262A4(Gfx80226BCC *, s32, s32, s16);
-void func_80226B74();
+s32 build_view_matrix(void *, f32 (*)[4]);
+s32 emit_mesh_display_list(Gfx80226BCC *, s32, s32, s16);
+void fallback_decay_view_velocity();
 extern Gfx80226BCC *gDisplayListPosLayer0;
 extern Gfx80226BCC *gDisplayListPos;
 extern Gfx80226BCC *gDisplayListPosLayer2;
@@ -24,7 +24,7 @@ extern s32 gActiveModel;
 
 #define CMD(pkt, a, b) { Gfx80226BCC *_g = (Gfx80226BCC *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
-void func_80226BCC(void)
+void emit_active_model_display_lists(void)
 {
     f32 mf[4][4];
     s32 arg = gActiveModel;
@@ -33,8 +33,8 @@ void func_80226BCC(void)
     Gfx80226BCC *dl;
     Gfx80226BCC *start;
 
-    if (!func_802228F0(gView->unk3C, mf) || !(mtx = func_8021D4C0())) {
-        func_80226B74();
+    if (!build_view_matrix(gView->unk3C, mf) || !(mtx = alloc_fixed_matrix())) {
+        fallback_decay_view_velocity();
         return;
     }
     convert_float_matrix_to_fixed(mf, mtx);
@@ -49,7 +49,7 @@ void func_80226BCC(void)
         }
         CMD(gDisplayListPosLayer0++, 0xDE000000, start);
         CMD(dl++, 0xDA380000, mtx);
-        s = func_802262A4(dl, s, arg, D_80059400);
+        s = emit_mesh_display_list(dl, s, arg, D_80059400);
     }
     if (D_800591F2 != 0) {
         dl = start = alloc_display_list(D_800591F2 + 3);
@@ -58,7 +58,7 @@ void func_80226BCC(void)
         }
         CMD(gDisplayListPos++, 0xDE000000, start);
         CMD(dl++, 0xDA380000, mtx);
-        s = func_802262A4(dl, s, arg, D_80059402);
+        s = emit_mesh_display_list(dl, s, arg, D_80059402);
     }
     if (D_800591F4 != 0) {
         dl = start = alloc_display_list(D_800591F4 + 3);
@@ -67,7 +67,7 @@ void func_80226BCC(void)
         }
         CMD(gDisplayListPosLayer2++, 0xDE000000, start);
         CMD(dl++, 0xDA380000, mtx);
-        func_802262A4(dl, s, arg, D_80059404);
+        emit_mesh_display_list(dl, s, arg, D_80059404);
     }
     {
         O80226BCC *o = gView;
