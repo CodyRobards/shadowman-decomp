@@ -40,7 +40,7 @@ extern void init_effect_channel(s32, s8);
 extern void set_effect_channel_flag(s32, s8);
 extern void spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 extern s32 spawn_effect_at(Vec3f *, Vec3f *, void *, s32, s32, s32);
-extern void func_802AAD2C(Vec3f *, Vec3f *, s32, void *, s32);
+extern void try_spawn_capped_effect(Vec3f *, Vec3f *, s32, void *, s32);
 
 inline static void transform_effect_direction(Vec3f *out, Vec3f *in, f32 matrix[3][3])
 {
@@ -129,10 +129,10 @@ void func_80264698(s32 mode)
         }
         switch (mode) {
         case 0:
-            func_802AAD2C(&position, &direction, gAimTargets[0], D_21782C, 0);
+            try_spawn_capped_effect(&position, &direction, gAimTargets[0], D_21782C, 0);
             break;
         case 1:
-            func_802AAD2C(&position, &direction, gAimTargets[1], D_21782C, 0);
+            try_spawn_capped_effect(&position, &direction, gAimTargets[1], D_21782C, 0);
             break;
         }
         call_effect_channel_handler(4, -10000);

@@ -6,13 +6,13 @@ extern char D_800756A0[];
 void func_802691D0(void);
 void func_802692DC(void);
 void func_80269894(void);
-void func_8026A5E8(f32, f32, s32, s32, char *, char *, s32);
+void queue_scaled_centered_sprite(f32, f32, s32, s32, char *, char *, s32);
 
 s32 func_80268FE4(void) {
     func_802691D0();
     func_802692DC();
     func_80269894();
-    func_8026A5E8(gLevelGaugeState.x, gLevelGaugeState.y, 0x40, 0x40, gLevelGaugeState.q->q + 0x200, D_800756A0 + (gFrameBufferIndex << 9),
+    queue_scaled_centered_sprite(gLevelGaugeState.x, gLevelGaugeState.y, 0x40, 0x40, gLevelGaugeState.q->q + 0x200, D_800756A0 + (gFrameBufferIndex << 9),
         (u8)({ u32 a; if (!(*(f32 *)0x20E1F4 <= gLevelGaugeState.n * *(f32 *)0x20E1F0)) a = (s32)(gLevelGaugeState.n * *(f32 *)0x20E1F0); else a = (s32)(gLevelGaugeState.n * *(f32 *)0x20E1F0 - *(f32 *)0x20E1F4) | 0x80000000; a; }));
     return 1;
 }

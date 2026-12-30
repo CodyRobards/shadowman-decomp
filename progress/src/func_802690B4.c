@@ -18,7 +18,7 @@ void func_80269278(void);
 void func_80269998(void);
 void func_80269A9C(void);
 void draw_level_gauge_segments(void);
-void func_8026A5E8(f32, f32, s32, s32, s32, E756A0 *, u8);
+void queue_scaled_centered_sprite(f32, f32, s32, s32, s32, E756A0 *, u8);
 
 s32 func_802690B4(void) {
     func_80269224();
@@ -29,7 +29,7 @@ s32 func_802690B4(void) {
     if (gLevelGaugeState.f7C != 0 && gLevelGaugeState.f7C == gLevelGaugeState.f78) {
         func_80269278();
     }
-    func_8026A5E8(gLevelGaugeState.x, gLevelGaugeState.y, 0x40, 0x40, gLevelGaugeState.p10[1] + 0x200, &D_800756A0[gFrameBufferIndex], ({ f32 t = gLevelGaugeState.f68 * *(f32 *)0x20E1F8; f32 k = *(f32 *)0x20E1FC; u32 r; if (!(k <= t)) { r = (s32)t; } else { r = (s32)(t - k); r = r | 0x80000000; } r; }));
+    queue_scaled_centered_sprite(gLevelGaugeState.x, gLevelGaugeState.y, 0x40, 0x40, gLevelGaugeState.p10[1] + 0x200, &D_800756A0[gFrameBufferIndex], ({ f32 t = gLevelGaugeState.f68 * *(f32 *)0x20E1F8; f32 k = *(f32 *)0x20E1FC; u32 r; if (!(k <= t)) { r = (s32)t; } else { r = (s32)(t - k); r = r | 0x80000000; } r; }));
     return 1;
 }
 

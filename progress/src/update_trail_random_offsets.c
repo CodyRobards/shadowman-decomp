@@ -13,7 +13,7 @@ typedef struct {
 extern Head_DA00 *gTrailSet;
 f32 randomOffset(f32);
 
-void func_8029DA00(s32 arg0, f32 arg1)
+void update_trail_random_offsets(s32 arg0, f32 arg1)
 {
   Head_DA00 *h;
   EntB_DA00 *e;

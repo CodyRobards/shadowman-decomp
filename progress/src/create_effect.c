@@ -45,7 +45,7 @@ Effect *func_802A0AA8(Vec3 *, Vec3 *);
 Effect *spawnLight(Vec3 *, f32, u8, u8, u8, s32);
 Effect *func_802A0548(Vec3 *);
 Effect *func_802A07D0(Vec3 *, Vec3 *, f32, f32);
-Effect *func_8029DEF4(Vec3 *, f32, s32);
+Effect *spawn_particle_with_base_velocity(Vec3 *, f32, s32);
 Effect *func_802A51A8(Vec3 *, Vec3 *);
 inline static void transform(Vec3 *out, const Vec3 *in, Matrix matrix)
 {
@@ -182,7 +182,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       {
         goto __shared_return_1;
       }
-      effect = func_8029DEF4(&pos, 100.0f, input->flag);
+      effect = spawn_particle_with_base_velocity(&pos, 100.0f, input->flag);
       break;
 
     case 11:

@@ -10,7 +10,7 @@ s32 camera_object_scan_is_clear();
 s32 func_802C6FA8();
 s32 update_camera_underwater_motion();
 
-void func_802C6F5C(void) {
+void update_camera_strafe_and_active_motion(void) {
     char *q;
     char *s;
     if (!(gInputHeld & 0x40)) {

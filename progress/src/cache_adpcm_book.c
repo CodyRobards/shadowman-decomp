@@ -5,7 +5,7 @@ typedef struct Node
   u16 state;
   u16 size;
 } Node;
-extern Node *D_8004DAD8;
+extern Node *gAdpcmBookCacheList;
 extern s32 D_8001E5AC;
 extern s32 gAudioHeap[];
 extern Node *alloc_from_heap(s32, s32, s32 *, s32, s32);
@@ -16,7 +16,7 @@ void cache_adpcm_book(s32 arg0, s32 arg1)
   Node *node;
   Node *freeNode = NULL;
   void *dst;
-  node = D_8004DAD8;
+  node = gAdpcmBookCacheList;
   while (node != NULL)
   {
     if (node->key == arg0)
@@ -42,8 +42,8 @@ void cache_adpcm_book(s32 arg0, s32 arg1)
   if (freeNode == NULL)
   {
     freeNode = alloc_from_heap(0, 0, gAudioHeap, 1, 0x90);
-    freeNode->next = D_8004DAD8;
-    D_8004DAD8 = freeNode;
+    freeNode->next = gAdpcmBookCacheList;
+    gAdpcmBookCacheList = freeNode;
     D_8001E5AC += 1;
   }
   freeNode->key = arg0;

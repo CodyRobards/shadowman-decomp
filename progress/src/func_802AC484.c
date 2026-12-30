@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK memBlockFree(s32);                         /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
-extern s32 D_8007BD44;
+extern s32 gCappedEffectCount;
 
 void func_802AC484(void *arg0) {
     s32 temp_a0;
@@ -24,7 +24,7 @@ void func_802AC484(void *arg0) {
         if (temp_a0 != 0) {
             memBlockFree(temp_a0);
         }
-        D_8007BD44 -= 1;
+        gCappedEffectCount -= 1;
         finish_expired_effect(arg0);
     }
 }

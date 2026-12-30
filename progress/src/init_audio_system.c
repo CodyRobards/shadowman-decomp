@@ -25,7 +25,7 @@ extern void *D_8004DA80;
 extern MusicState gMusicState;
 extern void *D_8004DA9C;
 extern s8 D_8004DAD4;
-extern s32 D_8004DAD8;
+extern s32 gAdpcmBookCacheList;
 extern SoundState gSoundState;
 extern s32 gAudioMesgQueueBuffer;
 extern AudioVolumes gAudioVolumes;
@@ -75,7 +75,7 @@ void init_audio_system(void) {
     audioConfig.framesPerField = 1;
     audioConfig.maxACMDSize = 0x600;
     audio_manager_init(&synConfig, 0x7A, &audioConfig);
-    D_8004DAD8 = 0;
+    gAdpcmBookCacheList = 0;
     audioBankBuffer = func_8010670C(gAudioBankSize, 0);
     stream_set_offset(audioBankBuffer, gAudioBankRomAddress);
     bankHeader = *(void ***)((u8 *)audioBankBuffer + 4);

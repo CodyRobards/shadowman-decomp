@@ -76,7 +76,7 @@ void transform_motion_point(Model *, u32, Vec3f *, Vec3f *);
 void func_80298710(Vec3f *, Vec3f *);
 void spawn_debris_particle(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
 void spawn_scaled_particle(Vec3f *, Vec3f *, f32, f32);
-void func_8029DEF4(Vec3f *, f32, s32);
+void spawn_particle_with_base_velocity(Vec3f *, f32, s32);
 void spawn_particle_scatter(Vec3f *, f32);
 void play_indexed_sound(Vec3f *, s32);
 void free_sound_node(RingObj *, s32);
@@ -279,7 +279,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
         switch (arg0->unkC)
         {
           case 5:
-          func_8029DEF4(&ring->pos, 100.0f, arg1->unk3F);
+          spawn_particle_with_base_velocity(&ring->pos, 100.0f, arg1->unk3F);
           break;
           case 6:
           spawn_particle_scatter(&ring->pos, arg1->unk41);

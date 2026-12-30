@@ -15,7 +15,7 @@ typedef struct { EffectVec pos; u8 pad0C[0x48]; f32 timer; } RisingEmitter;
 s32 randomNext(void);
 f32 randomOffset(f32);
 RisingParticle *func_802A16D4(void *, void *, f32, void *);
-RisingDebris *func_802AAD2C(void *, void *, s32, void *, s32);
+RisingDebris *try_spawn_capped_effect(void *, void *, s32, void *, s32);
 extern s32 D_21782C;
 extern s32 gParticleVelBase;
 extern f32 gEffectFrameTimes[];
@@ -43,7 +43,7 @@ void update_rising_debris_emitter(RisingEmitter *emitter) {
         emitter->timer = 0.0f;
     }
     if ((randomNext() % 10) >= 7) {
-        debris = func_802AAD2C(emitter, &gParticleVelBase, 0, &D_21782C, 0);
+        debris = try_spawn_capped_effect(emitter, &gParticleVelBase, 0, &D_21782C, 0);
         if (debris != NULL) {
             posJitter = *(f32 *)0x216158;
             velY = *(f32 *)0x21615C;

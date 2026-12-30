@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8004DAD8;
+extern void *gAdpcmBookCacheList;
 
 void func_80108CDC(void) {
     u16 temp_v0;
     void *var_v1;
 
-    var_v1 = D_8004DAD8;
+    var_v1 = gAdpcmBookCacheList;
     if (var_v1 != NULL) {
         do {
             temp_v0 = M2C_FIELD(var_v1, u16 *, 8);

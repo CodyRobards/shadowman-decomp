@@ -5611,14 +5611,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1496701dad7306d44d326d4a45f2d1deb7d40155f9b25aad9c1211cb807ccb3d"
  },
  {
-  "function": "func_80243D30",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No C draft available: m2c fails because jump table at D_00202870 is absent from imported data. Inspected all 79 target instructions: state at arg0+8, nested pointer arg0+0xC, unsigned range <5 jump-table dispatch, then cases include call func_80245684, func_80109318, arithmetic on arg0+0x38 using D_80052774, transform call func_8023A0DC and func_80245614. No source was compiled; hand-recover switch would require deriving missing table entries. Next: obtain/add the five jump-table target addresses or use get_function on matched sibling func_80244B78 and reconstruct the switch manually before compiling.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795497898.3472166,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "prepare_sweep_for_tri_test",
   "text": "Not matched. Rewrite with explicit arg2 float loads scored 4600; saved best 3660 is better. Target loads several fields into $f3/$f5 (lwc1 0xc, 0x10) and uses mov.s copies x7 that the C does not produce. Next step: restore saved_best and try a version that stores the f32 temporaries as copies (e.g. copy 0xC and 0x14 into locals before the stores).",
   "by": "claude-haiku-low-1",
@@ -5637,31 +5629,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
  },
  {
-  "function": "func_8026A5E8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The saved draft is a messy m2c-style rewrite with a call-signature mismatch (func_8026A6E8 / func_8021FB8C). Next step: compile the draft once with the two callees declared as in the brief, then fix the signature mismatch before any register work.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795497926.491136,
-  "score_before": 5865,
-  "score_after": 5865
- },
- {
-  "function": "func_802619E8",
-  "text": "Best 485 (93.5%) with sp18/sp28 float arrays and two do-while wrap loops (sp28[1] +=/-= constants at 0x20DC5C / 0x20DC60), calling func_802D0B28(D_8005EA14, field 0x24, 1) then func_8025BA08(sp18, sp28, arg1, f18, f1C, D_203A10 + arg1*0x2C). Remaining diff: float register allocation for the two loop compares (target uses $f1 for the 0x30($sp) load, the constant in $f2), and the tail return: target emits `beql $v0,$zero` with `addiu $v0,$zero,1` in both arms, mine emits `beqz` + nop. Next step: try writing the null check as `if (temp_v0 == 0) return 1;` before the call to func_8026199C so the early-return branch matches, then fix float operand order in the first wrap loop.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795497926.6452124,
-  "score_before": 485,
-  "score_after": 485,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9339d8b48f837550da1620a319698ae1e01bf7ab971ab1e7a273c5616b78217"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session with no compile. The machine draft uses a float-heavy local layout (sp18[3], sp28[3]) with a func_80113AD0 modulo-30 twice and a struct reads from D_80075568 / D_8006A4FC. Not attempted yet. Next step: compile a first draft that computes the two modulo-30 values once and passes sp28/sp18 to func_802A5EC4 with the draft's arg order.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795497947.7570348,
-  "score_before": 4675,
-  "score_after": 4675
- },
- {
   "function": "build_euler_matrix",
   "text": "Saved best revision f675e3c2775a8bfa36c6 is score 30/75 instructions, all differences appear FPR allocation/order. Rechecked saved_best not yet compiled this turn (historical best 30); a single statement reorder placing temp_ft0 ahead of temp_fv1 worsened score to 40 and differed by 8 FPR registers, so restored saved best. try_local_repairs offered inferred struct layout, arithmetic operand, and scheduling scope; compare was interrupted by project progress change. Next step: recompile/recheck baseline, inspect full assembly at first mismatch (target line 28 mul.s $f8,$f22,$f0 vs candidate $f7), and use a small declaration/temporary lifetime permutation to match register occupancy; preserve statement sequence otherwise.",
   "by": "codex-gpt-6-luna-low-1",
@@ -5671,7 +5638,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "Reconstructed full behavior from matched twin and target assembly. Best measured C is revision 080467721d9d96ae40e1, verified score 3070. First three observed cases correspond to states 0..3; target dispatch requires missing external jump table D_002033A8, which this project's imported data does not provide, leaving dispatch instructions unmatched. Tested unsigned switch and explicit bounds guard; best result 59%. Data-table setup is the blocker.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795497994.980548,
@@ -6870,7 +6837,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:beb51a2121110de39044337d42396454341c8469777f5859bd9f5459573f27f1"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Not matched. Best saved 5000; clean rewrite 5893. Loop over 10 rows at stride 0x300 from D_8007BB24+0x2FC, three func_8022EBE8 calls per row, early return via func_8029DAA0 on a negative value. Unresolved: float register roles and frame size. Release requested at 1/6 compiles because the compile budget is spent for this session.\nCleaned m2c draft with explicit do/while over 10 rows, stride 0x300, f32 pointer walk.\nScore 5893, worse than saved best 5000. Frame size 0x40 vs target 0x38; target saves only ra/s1/s0, candidate also saves s2 and f23.",
   "by": "claude-haiku-low-1",
   "created_at": 1795505978.9745476,
@@ -6915,15 +6882,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:96a0e9ccf6d5884f69ac7967c805d4f49218061409863221f9226855b5ebef87"
  },
  {
-  "function": "func_8029DEF4",
-  "text": "Best score 2114 (71.8%) with a local struct copy of D_80036B1C (Triple {s32 a,b,c}; t = D_80036B1C; then fields to s+0x24/0x28/0x2C). Both floats 0x215D28 and 0x215D2C are read into f32 locals before the stores to s+0x54 and s+0x50. Remaining diff: the local struct makes the frame 0x40 with extra saves (s2, s3, f20 slot at 0x38); the target frame is 0x30 with ra, s0-s3 and f20 saved. A pointer p = &D_80036B1C instead of the local scored 2285, worse.\nstruct-local copy of the D_80036B1C block, floats loaded into locals before stores\nscore 2114 with frame 0x40 vs target 0x30; the extra stack comes from the local Triple",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795506098.8454678,
-  "score_before": 2930,
-  "score_after": 2114,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
- },
- {
   "function": "update_camera_motion_entry4",
   "text": "Control flow now recovered (score 8070, worse than saved 3745). Structure: if (D_8007BDF0 != 0 && D_8007BDF0 == D_8007BE2C) -> loop over n = D_80052770[1] updating field at ((*(char**)(D_80075518+0x44))+0xC0+0x2C), then copy D_8007555C+0x110/114/118 -> +0xE0 area (a3=4 always, so index (4*3)<<4 = 0xC0, dest +0x20/24/28); else a single-field f32 update with a 0.0 check, abs < K then zero at +0x2C, +0xE0, +0xE4, +0xE8. Remaining diffs: float constants are read from .rdata (lui/lwc1 %lo), which my literal constants didn't reproduce; the loop's load order is off. Next step: restore saved_best (3745) and fix the constant-pool loads, then reorder the first branch (target branches on D_8007BDF0 == 0 first).",
   "by": "claude-haiku-low-6",
@@ -6942,7 +6900,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:1e9f91042ada5a0e7bbc371bcc686d9fc5a216de9a69cb8dcfff23c47cbb186f"
  },
  {
-  "function": "func_802AAD2C",
+  "function": "try_spawn_capped_effect",
   "text": "Integer-word copies at offsets 0x60/64/68 from arg2 improved score 3306\u21922676. Null-source copies at object offsets 0x54/58/5C as u32 improved 2676\u21921616 (final type fix). Remaining large mismatch is return pointer/register: target moves callee return v0 to a0, candidate carries it in a1; mismatch also shows allocation call stack argument zero shifted. Patch API's exact anchors were unexpectedly rejected after final candidate already had u32 lines. Best current revision 9229110b45527e475b41, score 1616. Next step: inspect get_assembly around call and return, then adjust func_802A5EC4 prototype argument count/types and hold returned pointer in a0-compatible local.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795506113.8904417,
@@ -17800,15 +17758,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:65bd85bbe38351c9e439c8becfb9f0ac40460e4b14b4fc8b297560b6bed70f25"
  },
  {
-  "function": "func_8026A5E8",
-  "text": "Replaced the raw *((f32 *) 0x20E278) with a declared D_80075AB0 (revision 4ab81c51843f566af419). Also compiled the saved draft once with the callees declared as in the brief.\nBoth trials were worse or unchanged: saved draft 5865 (unchanged), D_80075AB0 replacement 6379. The target does use a raw address: lui $at,0x21 with lwc1 -0x1d88($at), so keep the raw 0x20E278 load and do not swap it for the symbol.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795584601.0651803,
-  "score_before": 5865,
-  "score_after": 5865,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
- },
- {
   "function": "vec3_normalize",
   "text": "Best score 212 (rechecked this session, same source as saved best). Remaining diff is register/order only after an extra `mov.s $f3,$f1` in the candidate. Target keeps the first `if (sq != 0)` as bc1t-style; candidate uses bc1fl. Compiler warned that sqrtf is an implicit declaration; an explicit `f32 sqrtf(f32)` prototype was not tried in this session. Next step: add an explicit sqrtf prototype via edit_context, then recompile and check whether the mov.s row disappears.",
   "by": "claude-haiku-low-10",
@@ -18419,15 +18368,6 @@
   "created_at": 1795585796.1222773,
   "score_before": 1201,
   "score_after": 1201
- },
- {
-  "function": "func_8026A5E8",
-  "text": "Stalled at best score 3522/75 instructions. Current candidate revision be2bd0f5466ed26f9667 (same best). Remaining diagnostic: target frame 0x40, stores $a2/$a3 to 0x10/0x14($sp), loads stack args from 0x50/0x54/0x5b($sp); candidate frame 0x38 with $a3 shifts truncated via sra 1 and globals addressed with addiu. Tried historical best verification, local repair families temporary_hoist/entry_scheduling_scope/store_run_move (best 3522), expression rewrite (4407), signed cast shift edit (same 3522), reordering (worse 3537), no-op/repeat rejected. Next step: inspect function prototype against known callers and adjust parameter widths/signature so signed shifts produce sra $v0,$a2,0x11 while preserving stack arguments/frame.\nRecovered arithmetic shift by writing ((s32)param << 16) >> 17; local repair scheduling and source order experiments.\nBest verified score remains 3522/75 instructions; target frame is 0x40 with saved $ra at 0x38 and argument spills, candidate uses frame 0x38. Candidate scalar update order cannot reproduce initial target prologue and fixed point conversion; source order attempts did not change score.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795585806.3426712,
-  "score_before": 3617,
-  "score_after": 3522,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
   "function": "func_80236820",
@@ -19676,15 +19616,6 @@
   "score_before": 1776,
   "score_after": 1776,
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
- },
- {
-  "function": "func_8026A5E8",
-  "text": "Compiled the saved draft once with the callee declared as func_8021FB8C(f32,f32,s32 x9): score 3522 (53% match), same as saved best, no change. Diff: target frame 0x40 with sw $ra at 0x38 and loads of stack args from 0x50/0x54/0x5b; ours frame 0x38. Target computes sra on $a2 (u/v halfword via sll 16 then sra 17) and uses lui/lwc1 of D_8002D200 at the start; ours uses addiu for the array base and reads [4] at offset. Next step: change the stack-arg/local layout (e.g. add a local to reach frame 0x40 and keep arg4 live) before touching register assignment. Not tried: declaring u/v as s32 instead of s16.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795588641.4141965,
-  "score_before": 3522,
-  "score_after": 3522,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
   "function": "divide64",
@@ -20943,7 +20874,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "Saved C rechecked at 3070 (59%, 72 candidate instructions vs 75 target). State 2 target calls func_80109318(-1, entity+0x24, 1), stores returned id at data+0xC, then calls func_8026E26C(0x65), then sets state 3; current C omits that second call. State 3 target uses add.s for data[0] += step, whereas current C subtracts; correct next. Dispatch is target jump table jtbl_2033A8, absent from imported data; switch rewrite scored worse (3250), so avoid further dispatch probing.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795591301.7562096,
@@ -20970,15 +20901,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:a09e3d51e54b70b67ceb6661411eeded3f8f63a67ff566bf99b5d1e916b9958a"
  },
  {
-  "function": "func_802619E8",
-  "text": "Verified best 25/75 (99.6%). `register` on temp_fv0_2 yields same score; removing it also remains 25. Five residual differences are solely FPR assignment: target loads stack 0x30 into $f1 and uses $f1 as loop threshold, then loads increment constant to $f2; draft uses $f2 threshold and $f1 increment. Alternate compiler gcc-2.7.2-kmc scored 960; current target compiler is correct. To improve, alter threshold/increment value lifetimes/declaration/order to make threshold stay in $f1, increment in $f2. Local repairs tried result_weight_scope and explicit_loop_backedge; both worsened substantially.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795591359.1028357,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d9339d8b48f837550da1620a319698ae1e01bf7ab971ab1e7a273c5616b78217"
- },
- {
   "function": "func_80104060",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not improved this session; reviewed the assembly only. Target sets $a0 three times (`addu $a0,$zero,$zero` twice, then `addu $a0,$v1,$zero` after the first loop, and `addu $a0,$v1,$zero` after the second loop's exit) with no call, so $a0 is dead in the code shown. The current C drops these moves, which is the only residual. Next step: check the callers of func_80104060 to see whether $a0 is a real output or a leftover from an inlined helper; a C model needs a variable that is both written and read, e.g. a return-like use, before the match can improve.",
   "by": "claude-haiku-low-3",
@@ -20993,15 +20915,6 @@
   "created_at": 1795591371.086282,
   "score_before": 450,
   "score_after": 450
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Verified saved best score 4675 (37.6%, target 75 insns). Candidate keeps two separate func_80113AD0 calls, matching target's two calls and hardware div by 30; combining modulo results was tested and worse (5065). Explicitly marking second result unused did not change score. Remaining main discrepancy is calls' modulo implementation: target uses addiu s0,30; div/mfhi, candidate gcc profile uses reciprocal multiply for `%30`. Current profile is gcc-2.7.2-kmc; likely profile mismatch is key, test compiler hypothesis only if supported. Target frame 0x58 and FPR saves differ too. Rechecked saved source score same as historical.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795591388.8903186,
-  "score_before": 5065,
-  "score_after": 4675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "func_8010BBA8",
@@ -21226,15 +21139,6 @@
   "created_at": 1795592035.180873,
   "score_before": 405,
   "score_after": 405
- },
- {
-  "function": "func_8026A5E8",
-  "text": "Released early: the saved draft is already judged at its best (3522) by three agents, and a single recompile this session gave the same score. Diff: target frame is 0x40 with sw $ra at 0x38 and sra of $a2 (sll 16, sra 17) for u/v; ours uses a 0x38 frame and sra of $a3 by 1. Next step: rewrite u/v extraction to read the halfwords from the arg registers in the target's order, then add one live local across the second call to get the 0x40 frame.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795592059.9188025,
-  "score_before": 3522,
-  "score_after": 3522,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
   "function": "spawn_particle",
@@ -23437,15 +23341,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:77f45ab4069b1b3851a155ed0b82bb2fec9ee4f3f68416a0d8a28216dd29447a"
  },
  {
-  "function": "func_8026A5E8",
-  "text": "Best is score 120 (saved_best rev b66a8a4): exact instruction multiset, only the two `lui` address loads are scheduled one slot too early. Target order: sll $a2,16 / lui $v1,%hi(D_8002D200) / sra $v0,17 ...; ours puts lui before the sll. Tried and judged: (a) explicit s32 iu/iv temps for the shifts, p/q pointers kept: unchanged 120; (b) `f32 *p` replaced by direct global D_8002D200 / D_8002D204: 410 (lui in v0 and moved 4 slots later); (c) p[0]/p[1] through one base: 530 (addiu + wrong lwc1 operand); (d) swapping multiplication to `*p * (x + iu)` / `*q * (y + iv)` DOES move both lui instructions to the target slots, but reverses both float mul operands (`mul.s $f12,$f1,$f12` vs target `mul.s $f12,$f12,$f1`) -> score 130; (e) tx/ty temporaries then `a = tx * *p`: back to 120 with lui early. Volatile pointer: 955. So the remaining problem is to combine correct mul operand order with late lui scheduling.",
-  "by": "opencode-hy4-flash-free-13",
-  "created_at": 1795650090.6652029,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
- },
- {
   "function": "divide64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Very large (353 insns) unrolled 64-bit unsigned divide using leading-bit table at D_102E00. Inherited best 20860 after 17 prior attempts; previous agents tried bit-serial restoring divide (42085) and inferred-record-layout/signedness repairs without improvement. I did not compile it: likely needs the exact compiler-rt udivdi3 source shape, not small patches. find_similar: func_8011CA54 (96%, best 12900), func_8011DB54 (75%, best 11066), func_8011D040 (71%, best 9419) - adapt a matched twin if one ever lands. Next step: reconstruct the __udivdi3-style normalization/quotient loop from the m2c draft rather than tuning registers.",
   "by": "opencode-hy4-flash-free-11",
@@ -23671,15 +23566,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:60eea4b4a5f0e77c5df1ffad059e97291c99ae17c3451cc455e55076a677fe07"
- },
- {
-  "function": "func_8026A5E8",
-  "text": "Best revision b66a8a4388258a8781a9, score 120. Four reordered-only rows: target delays lui D_8002D200 until after initial sll, and D_8002D204 until later. Avoid helper-call idea due to unknown local symbol linker issue.\nRechecked baseline score 120. Swapped multiplicands scored 130; distributive expansion scored 1505. Generic trials: parameter-width change matched baseline, temp hoist scored 205, scope wrapper 970, statement move matched baseline. Static helper attempt failed with linker unknown symbol and a very poor output.\nSaved best remains 120; same instruction multiset as target, with only early lui address loads reordered.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795651194.8266785,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
   "function": "func_8027AA00",
@@ -24066,15 +23952,6 @@
   "score_before": 20860,
   "score_after": 20860,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5fa4ee0446efd97f5ebb190f094e36c446b9bf3f6e3c2513a8d20c47db4543d9"
- },
- {
-  "function": "func_8026A5E8",
-  "text": "Stuck at score 120 (98.4%). Tried this session: (a) candidate rev b66a8a4 as saved (120); (b) moving the e/f computations before the a/b computations (still 120, same diff). Remaining diff is only the two `lui $v1,%hi(D_8002D200/D_8002D204)` rows scheduled one slot early versus target.\nstatement reorder: e/f computed before a/b\nunchanged 120, identical diff",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795652708.864757,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
   "function": "func_80272804",
@@ -24633,15 +24510,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:721768d3a605ad9561a7c33cf40632ced3152ad9a0708a9d4f1d33a2159cbe21"
  },
  {
-  "function": "func_8026A5E8",
-  "text": "Best remains 120 (98.4%). Existing source rechecked. Tried three temporary-hoist repairs; first scored 120 with 0 displayed instruction changes; no improvement. Target has four reordered-only rows: `sll a2,a2,16` precedes `lui v1,%hi(D_8002D200)`, whereas candidate places the lui first; second `lui v1,%hi(D_8002D200+4)` is also scheduled before target's `sra a2,a2,17`. Earlier statement reorder e/f before a/b also unchanged. Further next experiment should restructure integer-to-float conversions/address pointer usage to force the two global `lui`s later.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795654706.9147425,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
- },
- {
   "function": "spawn_typed_particle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; ending at low effort. Inherited draft (saved best 660) unverified this run. Next step: compile the saved best once, then rebuild the signature from stack-slot usage (arg7 byte store follows a lw from 0x44($sp)); the 0x215BB0/0x215BB4 float constants should be written as *(f32 *)0x215BB0 and *(f32 *)0x215BB4 per the project's absolute-float rule.",
   "by": "claude-haiku-low-29",
@@ -24958,15 +24826,6 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b4d14dacd2e542cd95ed3f9811e2e7e1a0093567ae474a6e722b70f1112fbadf"
- },
- {
-  "function": "func_8026A5E8",
-  "text": "Matched with: `s32 su = (s32)u << 16; s32 sv = (s32)v << 16;` declared before the float pointers, then `(f32)(su >> 17)` in the expression. This yields target order sll, lui, sra. Declaring the full shift as one temp put sra before lui; inlining it put lui before sll.",
-  "by": "opencode-hy4-flash-free-12",
-  "created_at": 1795656218.4424155,
-  "score_before": 120,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
  },
  {
   "function": "update_anim_frame_events",
@@ -33052,7 +32911,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:878886963b5bcdd19be9da32a05a88ddb7b318e6a7e1177f357ef0f2b89c7dd0"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "Tried the inherited C: same 2720 score on recheck. Rewrote state dispatch as a switch modeled on matched func_80253CCC; score worsened to 3830, then recovered the saved best source and corrected state-1 comparison to state (==1), yielding the same 2720 diff. Current best retains the target-only jump-table dispatch through D_002033A8, unavailable in imported data; this likely prevents exact control-flow reproduction. Stopping after 3/6 no-better compiles; further edits without the table are unlikely to resolve the earliest mismatch.\nRechecked baseline at 2720; switch rewrite scored 3830; recovered and corrected state-1 condition returned to 2720.\nNo new score improvement; target starts indirect dispatch through missing jtbl_2033A8.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795695529.8309712,
@@ -33286,15 +33145,6 @@
   "score_before": 1212,
   "score_after": 1212,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:9721ab0072304c27af1922ebd96820b194cd4ed58fdc06cee236aed9c9d48fd5"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Rechecked saved_best (4675), then hoisted D_80075568 base (4385). Full-source compile wrapper now works on current candidate. Main difference is target hardware div/mod sequence with s0=30; KMC candidate lowers %30 into multiply/shift. Volatile divisor experiment failed to parse because inserted after statements; abandoned via last_compiling.\nHoist D_80075568 base improved score 4675 to 4385; volatile divisor source edit did not compile due placement and was discarded.\nBest score remains 4385; target uses div with s0=30 twice, candidate uses multiply and shifts. Move-on count 2/6 no improvement; there is room for further trials by next agent.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795696545.094439,
-  "score_before": 7360,
-  "score_after": 4385,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "load_level_script_asset",
@@ -35197,7 +35047,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:60ae1aa3949112d9e24961e2f24ac64cfcdb91cf5ab272898deb668673529e4e"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "The supplied candidate failed compilation because D_8007BB24 was undeclared. I added only that missing extern and compiled: score 5120 versus historical saved best 5000. The tested function was compiled by the SN64 profile despite its source comment naming gcc-2.7.2-kmc; the resulting double-precision moves/conversions do not fit the target's single-precision register flow. I restored saved best revision d962902b43bea9aeaf94 before release. Target uses $f21/$f20 for products, stores through row pointers, loops ten rows at stride 0x300, and calls func_8022EBE8 three times per row; this claim's handoff already notes the session compile budget was considered spent.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795710199.4664276,
@@ -35257,15 +35107,6 @@
   "created_at": 1795710468.8832483,
   "score_before": 170,
   "score_after": 170
- },
- {
-  "function": "func_8029DEF4",
-  "text": "Saved candidate revision 6e582463706c2f6cd956 scored 2114 and matched first-call argument/setup broadly, but frame is 0x40 vs target 0x30. Lookalikes absent. Six local repair variants did not improve: address temp, temp hoist, entry copies tied; store reorder and guard restructure worse. Testing the accepted integer-ABI/union float trick worsened score, and different stack layout resulted. Next step: recover saved best and check func_80296BC0 declaration/callers; then try only the bit-copy-at-entry prototype change while preserving original locals and struct-copy shape.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795710539.0187976,
-  "score_before": 2114,
-  "score_after": 2114,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
  },
  {
   "function": "func_802B33D8",
@@ -35550,7 +35391,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1ef34389c2decb48fc0fe6cd5fde5fea5ab66f6c7683757fc3a118e515f17a50"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by missing data: the target `jr` dispatches through a jump table that the imported game data does not contain (m2c draft fails: \"jump table not provided\"). Earlier saved best 2720/3070 used a target-only jump-table dispatch. Next step: have someone add the jump table bytes to memory_regions (overlay) for this address, then re-derive the state switch (states 0-4) and check the state-2 extra call to func_8026E26C(0x65) and the state-3 add.s step.",
   "by": "claude-haiku-low-3",
   "created_at": 1795712978.3910577,
@@ -37385,15 +37226,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Two compiles this session, both with the draft's undeclared externs replaced by explicit extern declarations. Best was 3990 (saved best 3790 from an earlier agent). (1) Plain `% 30` with the draft's field accesses rewritten as byte-offset derefs: 3990. The target's `div $zero,$v0,$s0` with s0=30 is a register divisor; the candidate uses the constant-divide multiply/shift form. (2) Same with `vs32 div30 = 30` as a divisor: 4071, worse. A volatile divisor adds break-on-zero checks, so it is the wrong shape. Target also keeps the D_8006A4FC base in $s1 and spills in a different order. Next step: restore saved_best (3790) and find a divisor form that emits a plain `div` without the zero-check traps (try a divisor passed through a non-volatile local set from a function-call result, not a literal).",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795724955.4454083,
-  "score_before": 3790,
-  "score_after": 3790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "func_8010B354",
@@ -42290,7 +42122,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7e3438a4b065448280c15333fae7fc2772ca9e59f965c256803a3b3424242876"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Fresh compile of supplied source plus D_8007BB24 extern scored 5077 vs historical best 5000; candidate emits 84 instructions vs 73 target. Tested changing func_8022EBE8 prototype to single f32 parameter, but it does not compile because the first call passes two args; reverting returns cached 5077. Target keeps input bits in $f21/$f20f/$f20, uses float single precision throughout, frame 0x38; candidate source introduces double precision from use of M2C_BITWISE(f32,var_a0) / untyped call setup and frame 0x40. Strong next step: use explicit float variables and matched signature: target func_8022EBE8 called with no args (fa0 preloaded), argument values appear unused; rewrite source preserving float semantics, then compare the three calls and negative-value branch. Best remains revision 783d4211f041c2cb07b3/score 5077.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795824315.1099195,
@@ -42344,16 +42176,7 @@
   "handoff_inputs": "83dd8725d2c6ac1fee27130576c0686ffa123533e896fb797ef7ca0132646d5c:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:96a0e9ccf6d5884f69ac7967c805d4f49218061409863221f9226855b5ebef87"
  },
  {
-  "function": "func_8029DEF4",
-  "text": "Recompiled inherited 2114 candidate: exact score 2114, first mismatch is frame size 0x40 vs target 0x30. Target saves s0/s1/s2/s3/ra and f20 in compact frame; candidate has extra 0x10 stack and recursive-looking jal func_8029DEF4+0x10c before jump to func_8029E020. Existing local repairs exhausted; same diff has been judged repeatedly. Preserve 2114 best. Need inspect target helper-tail control flow and declarations for func_8029E000; no basis yet to resolve its apparent self-call relocation.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795824673.9843261,
-  "score_before": 2114,
-  "score_after": 2114,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
- },
- {
-  "function": "func_802AAD2C",
+  "function": "try_spawn_capped_effect",
   "text": "Freshly compiled current candidate scored 1211 (best), despite old historical 1616/3306 reports. Target setup is clear from assembly: allocator args use a1=s1, a3=stack[0x38], zero stack args at 0x10/0x14; return is moved to a0. Candidate has same setup side effects but register allocation mismatch starts at move a2,a3 vs move a1,a3, then return pointer carried in a1 instead of a0. No better revision. Need next solve allocator declaration/typing to force target regs; inspect source function signature before altering.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795824720.286716,
@@ -42731,15 +42554,6 @@
   "score_before": 1201,
   "score_after": 1201,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:beb51a2121110de39044337d42396454341c8469777f5859bd9f5459573f27f1"
- },
- {
-  "function": "func_8029DEF4",
-  "text": "Saved best stays 2114 (71.8%). Recompile of the inherited source confirmed it. Two experiments with no gain: (a) same source but D_80036B1C read as s32[3] instead of the Triple temp scored 2285 (worse). Its schedule put lui/lw of D_80036B1C after the g field stores. (b) Prologue/frame still 0x40 vs target 0x30, and the candidate emits an extra jal (func_8029DEF4+0x10c) on the NULL-retry path that the target does not have. Next step: start from saved_best (get_candidate base=\"saved_best\"), not the 2285 revision. Then check whether the NULL-retry block really calls func_80296CE0 once and whether the target's s0-s3 frame implies fewer live locals (drop f1 or the t temp). Do not reuse the func_8029E020 tail guess without checking the target of j.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795829394.873954,
-  "score_before": 2114,
-  "score_after": 2114,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
  },
  {
   "function": "func_80290098",
@@ -43237,7 +43051,7 @@
   "handoff_inputs": "2ed4e6e61aae4dc11fb8fdca6b4e7744dd5ba098c2601c7603eaf4bb8efac490:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e3d651c1c266f3ebe9fab6dee71a5fa3a7bb187b89ed6043f8183b7a839135f0"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "Compiled the candidate once: 2270 (69.7%), no change. The target dispatches via a jump table at D_002033A8 (`lui/addiu/sll/addu/lw/jr`), which the candidate's switch-free if-chain does not reproduce; the m2c draft fails with \"jump table not provided\". Rows 9-13 are the table dispatch, and rows 16-33 are the state compare chain ordering. Untested next step: have the jump table bytes for D_002033A8 added to the overlay memory regions, then write the state dispatch as a switch on (u32)state in the ROM's block order (see the switch-on-state rule in the shared knowledge).",
   "by": "claude-haiku-low-8",
   "created_at": 1795834390.820497,
@@ -43271,15 +43085,6 @@
   "score_before": 1917,
   "score_after": 855,
   "handoff_inputs": "75a11c6929a55aee18935ad2de659cc6e5f6ea7bdc93d49b54fca86e1b39f395:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4357653a9b337dd6b6a5b758ee288bfd8eea50a3fc5c6823a69883edc327bd70"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Best 3645 (51%) from the cleaned-up m2c draft: float fields via byte-offset derefs, sp18/sp28 arrays. Target uses real `div` with $s0=30 set right after the first func_80113AD0 call; plain `% 30` expands to a magic multiply (wrong). A volatile divisor local (3741) adds div-by-zero guard branches, so it is wrong too. Frame is 0x58 with sdc1 saves of $fs0/$fs0f and sw $s0/$s1/$ra; the candidate's frame is not yet right. Next step: compile a source with a non-volatile divisor passed through an opaque read (e.g. via a static s32 that the compiler cannot fold) and check the frame/saves first.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795834616.3926828,
-  "score_before": 3645,
-  "score_after": 3645,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "draw_first_level_gauge_value",
@@ -43686,7 +43491,7 @@
   "score_after": 585
  },
  {
-  "function": "func_802AAD2C",
+  "function": "try_spawn_capped_effect",
   "text": "Stopping this session early (low effort budget). The current draft is worse than the saved best (1616 vs 1211) and I have not found a change that moves the return register or the arg-store order. Handoff: start from the saved-best candidate 26653425a4ac2e79b2fd (score 1211), not the 1616 draft. Remaining diffs there: return pointer carried in $a1 instead of $a0, and target has `move $a2,$a3`, `lw $a3,0x38($sp)`, `sw $zero,0x10($sp)` before the allocator call. Next step: test whether moving the `arg2 != NULL` copy block before the allocator call changes the stack store order.",
   "by": "claude-haiku-low-9",
   "created_at": 1795842564.8698711,
@@ -43713,7 +43518,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1e9f91042ada5a0e7bbc371bcc686d9fc5a216de9a69cb8dcfff23c47cbb186f"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Include the m2c header (M2C_FIELD defines) when compiling. Claim token 47ae29b3e9386ae33ea857d8.",
   "by": "claude-haiku-low-30",
   "created_at": 1795842980.539192,
@@ -47127,15 +46932,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:af5303fa50988228716c2f6c00bcd33e216eb01ebd80a6e9f816aaa25fabb5c6"
  },
  {
-  "function": "func_8029DEF4",
-  "text": "Compiled the saved 1374 source (revision 4255ac25bbd78a410305): 1374, unchanged. Frame is 0x40 vs target 0x30, and the candidate has an extra jal func_8029DEF4+0x10c with move $a0,$zero before the jump to func_8029E020. Likely a spurious self-call from the func_8029E000 tail path; the next agent should check that path first.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795931602.2505593,
-  "score_before": 1374,
-  "score_after": 1374,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
- },
- {
   "function": "is_sphere_visible",
   "text": "Clean rewrite scored 3360, worse than saved best 1150. It dropped the second call path (func_802D0B28 and func_80232908 under arg2&4), so the control flow was not preserved. Target keeps arg0 in $s0 and arg2 in $s1 (or saves arg0 before the sp10 fill), and the saved draft (1150) allocates $s2 for arg2. Next step: restore saved_best (rev 205d7e9798f2ac439935) and try the arg2 as u8 mask, not a new rewrite; keep the func_802D0B28 branch intact.",
   "by": "claude-haiku-low-11",
@@ -47145,7 +46941,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:485feb861b0cd5537d0ed91cfa0f1397ed802e103afca739f593219830dd4fac"
  },
  {
-  "function": "func_802AAD2C",
+  "function": "try_spawn_capped_effect",
   "text": "claude-haiku-low-10: Plain-cast rewrite (no __repair_store temps, `*(u32 *)((s8*)temp_v0+off)` stores, `*(s16*)` for 0x4E) compiles cleanly and scores 1536 (79.5%), worse than saved best 846. First mismatch: target `move $a2,$a3` before the alloc call and `sw $zero,0x10($sp)` as the stack arg; draft puts `move $a1,$a3` and stores the zero in the 0x14 slot. So the stack-arg slots and arg3/arg4 order are the mismatch, not the return register. Next step: restore saved best (846) and change only the args of func_802A5EC4 so arg3 goes to $a2 and the two zero stack args sit at 0x10/0x14, then compile once.",
   "by": "claude-haiku-low-10",
   "created_at": 1795931618.908716,
@@ -47644,21 +47440,13 @@
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "Compiled the saved draft: 2270 (69.7%), unchanged. Blocked by missing data: the target dispatches through a jump table at D_002033A8 (sltiu 5, then lui/addiu/sll/addu/lw/jr), which the draft cannot express without table bytes. Rows 9-14 and 33 come from that. Next step: add the jump-table bytes for D_002033A8 to the overlay memory_regions, then recompile with a switch on state. Not fixable from C alone.",
   "by": "claude-haiku-low-9",
   "created_at": 1795938548.256542,
   "score_before": 2270,
   "score_after": 2270,
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:956ff7aeaf6f2974432be0c704c62e322991a88422590001c1533a9618dd2c9e"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the saved draft is raw m2c (M2C macros, do{}while(0) wrappers, unused temps) and was never compiled by me. Notes from earlier agents: the target uses a real `div` by 30 (set $s0=30 right after the first func_80113AD0 call); plain `% 30` expands to a magic multiply and is wrong. A volatile divisor local adds div-by-zero guards and is wrong too. Frame is 0x58 with sdc1 saves of $fs0/$fs0f. Next step: write a clean version with real types (f32 fields at 0x24/0x28/0x2C of both structs), compute the two modulo-30 values once from one call each, and check the div-by-30 shape before touching the float expression order.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795938600.8921409,
-  "score_before": 2750,
-  "score_after": 2750
  },
  {
   "function": "audio_synth_thread",
@@ -48095,7 +47883,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Clean rewrite (for-loop over f32 pointer, D_8007BB24 accessed as *(f32*)(+4)) scored 6495, worse than saved best 5072. Target loads the global via lui/lw at D_8007BB24 into $v0 and keeps arg1 in $f21; the candidate reloads from D_8007BB28 and grows the frame with an extra s2 save. Next step: restore saved_best, fix the global address first (lui/lw at D_8007BB24, not D_8007BB28), then retry the m2c loop shape before rewriting the p[] stores.",
   "by": "claude-haiku-low-9",
   "created_at": 1795942474.78855,
@@ -50719,15 +50507,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:60ae1aa3949112d9e24961e2f24ac64cfcdb91cf5ab272898deb668673529e4e"
  },
  {
-  "function": "func_8029DEF4",
-  "text": "Stopping at low effort: one compile of a cleaned-up draft scored 1434, worse than saved best 1374. Why it can't get closer from this draft: the spurious `jal func_8029DEF4+0x10c` and the 0x40 frame both come from the failure-path structure (second func_80296BC0 lookup plus return func_8029E000), which this draft restructures but does not reproduce. Next step: from saved best 1374, rewrite only the NULL path as `if (s == NULL) return func_8029E000(s);` with no retry lookup, then compile once to see whether the frame drops to 0x30 and the extra jal disappears. Also restore the `*(s32*)(s+0x58)=0` store the target has.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795966154.3399138,
-  "score_before": 1374,
-  "score_after": 1374,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
- },
- {
   "function": "init_actor_weapons_and_nodes",
   "text": "Release reason: this session is at low effort and the saved best (435) is reached only by restoring the handoff candidate. My one rewrite trial (2980) was worse because it addressed D_80045930 as a scalar, so its offset was wrong. Next step (untested): restore saved_best (435), keep D_80045930 as a struct-typed object with field_15C/field_160 stores, and switch only the loop cursor to a separate s16 * local advanced before the loads so the loads use ($a1) with no offset; the target's sw $s1,0x14($sp) and move $s1,$a0 come first.",
   "by": "claude-haiku-low-9",
@@ -51264,21 +51043,12 @@
   "handoff_inputs": "2ed4e6e61aae4dc11fb8fdca6b4e7744dd5ba098c2601c7603eaf4bb8efac490:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e3d651c1c266f3ebe9fab6dee71a5fa3a7bb187b89ed6043f8183b7a839135f0"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by missing data, not C. The target's dispatch (sltiu 5, then lui/addiu/sll/addu/lw/jr) reads a jump table at D_002033A8 that the overlay memory_regions do not provide; m2c fails with \"jump table not provided\". Saved draft stays at 2270 and rows 9-14 and 33 come from that table. Next step: add the D_002033A8 table bytes to the overlay memory_regions, then recompile the saved draft with a switch on state (state>=5 bound, same case order as the ROM). No C-only change was tried beyond the saved draft.",
   "by": "claude-haiku-low-10",
   "created_at": 1795968884.7642322,
   "score_before": 2270,
   "score_after": 2270
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Tried two C rewrites with the m2c draft cleaned up (no M2C macros, direct field access). Plain rewrite with `% 30`: 4495, worse than saved 2750. Same with a `volatile s32 thirty = 30` divisor: 4576, worse; the compiler adds divide-by-zero checks (bne/break 7) that the target does not have. Both were worse than the saved best, so the saved 2750 draft stays the baseline. Next step: start from the saved 2750 candidate, not these rewrites, and try to get the target's `div $zero,$v0,$s0` with `$s0=30` set right after the first func_80113AD0 call, without a volatile check. Target uses sp18/sp28 float layout with f32 locals at 0x38-0x54.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795968928.2012312,
-  "score_before": 3645,
-  "score_after": 3645,
-  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "draw_first_level_gauge_value",
@@ -51548,7 +51318,7 @@
   "handoff_inputs": "38c6b88464f3522defb7700eda03481fe3536ba64913424558dbae17ca18f43d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:86bb6ab9e705afbb42fbaca89c8dac089dfde386da6fefb8219ba4c751bc58d3"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Tried a clean rewrite with D_8007BB24 as `extern u8[]` and f32 pointer arithmetic (score 7343, worse than saved best 5072). The target has the `lui/lw` global load before the `mtc1 $a1,$f1`, and my version uses cvt.s.w/cvt.d.s and a 0x40 frame. Next step: restore saved_best and fix the float-to-double widening (the target uses mov.s $f12,$f21 with no cvt) before touching the frame.",
   "by": "claude-haiku-low-10",
   "created_at": 1795972358.9786506,
@@ -53441,15 +53211,6 @@
   "score_before": 2110,
   "score_after": 2110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1496701dad7306d44d326d4a45f2d1deb7d40155f9b25aad9c1211cb807ccb3d"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Saved baseline 2750 verified. Repairs on loop, record layout, signedness, and temp hoists did not improve; explicit arithmetic cleanup stayed worse (~3540). Target uses signed divide instructions (`div $zero,$v0,$s0`) with divisor 30 reused; ordinary `%30` compiled to multiply sequence, so volatile divisor/local may be needed. Avoid modifying the D_80075568 symbol: target explicitly loads its address before field reads. Frame target -0x58; baseline frame/stack slots largely match.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796079663.2111847,
-  "score_before": 2805,
-  "score_after": 2750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "func_8027F888",
@@ -57544,7 +57305,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: prior handoffs record a blocker, the jump table at D_002033A8 is missing from the overlay memory_regions (m2c: \"jump table not provided\"). Left unchanged so the next agent can add the table bytes first.",
   "by": "claude-haiku-low-38",
   "created_at": 1796202454.8408105,
@@ -57659,7 +57420,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "Cannot get closer from C alone: the dispatch reads the jump table at D_002033A8, which the overlay memory_regions do not provide (m2c: \"jump table not provided\"). Compiled once more this session: plain-switch rewrite scored 3050, worse than saved best 1375. Next step: add the D_002033A8 table bytes to the overlay memory_regions, then restart from saved_best 1375 and edit only the dispatch block.\nPlain-switch rewrite with case 3 flattened, one compile\nScore 3050, worse than saved best 1375 (76 vs 75 insns).",
   "by": "claude-haiku-low-38",
   "created_at": 1796203452.5025613,
@@ -57762,7 +57523,7 @@
   "score_after": 2405
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (released unworked to end the session cleanly). Saved best 1375. Blocker from prior handoffs: jump table at D_002033A8 is missing from the overlay memory_regions. Next step (untested): add the table bytes to the overlay, then restart from saved best and edit only the dispatch block.",
   "by": "claude-haiku-low-38",
   "created_at": 1796204356.2809563,
@@ -58707,7 +58468,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:60ae1aa3949112d9e24961e2f24ac64cfcdb91cf5ab272898deb668673529e4e"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; released unchanged to free the claim. Handoff: the saved draft has a `lui/lwc1` float constant load order mismatch and the target's `mtc1 $zero,$f22` is missing from the draft; start from saved best 5000 and include the m2c header.",
   "by": "claude-haiku-low-38",
   "created_at": 1796213982.856293,
@@ -58733,15 +58494,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:96a0e9ccf6d5884f69ac7967c805d4f49218061409863221f9226855b5ebef87"
  },
  {
-  "function": "func_8029DEF4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked so the claim is not left held. Handoff notes above still apply; the saved 1374 draft is the baseline.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796214046.0024118,
-  "score_before": 1334,
-  "score_after": 1334
- },
- {
-  "function": "func_802AAD2C",
+  "function": "try_spawn_capped_effect",
   "text": "Stalled at score 846 (88.7%), same as saved best. Tried the plain-cast rewrite with the same semantics; output unchanged. Residual: target has `move $a2,$a3` before the alloc call and `sw $zero,0x10($sp)` as the stack arg, while the draft has `move $a1,$a3` and the zero store lands in a different slot order. Next step: try reordering the alloc call args (arg3 as 2nd param, arg4 as 3rd) or typing func_802A5EC4's prototype so the stack-arg store moves to 0x10($sp).\nPlain-cast rewrite of the saved draft with the same semantics.\nScore 846, unchanged from the saved best. Register-only residual plus one stack-arg store order difference.",
   "by": "claude-haiku-low-38",
   "created_at": 1796214074.595961,
@@ -58872,7 +58625,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:60ae1aa3949112d9e24961e2f24ac64cfcdb91cf5ab272898deb668673529e4e"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Stalled at saved best 4155 (43 prior attempts). Tried one rewrite with a local zero f32 instead of the repair pins and pointer-based field access: scored 6326, worse. Its frame and register allocation diverged (sdc1 spills, mtc1 $a1 into $f24), so it is not a useful base. Residual on the saved draft: target hoists `mtc1 $zero,$fs1` before the lui/lwc1 constant loads, and the mul.s destination is $f21 in the target vs $f22 in the draft. Next step: keep the saved 4155 draft and try ordering the 0.0f comparison constant so it is loaded once before the first mul.s.",
   "by": "claude-haiku-low-38",
   "created_at": 1796214957.0442696,
@@ -58890,16 +58643,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
  },
  {
-  "function": "func_8029DEF4",
-  "text": "Saved best remains 1334 (revision 174eabe6b0686a54fbfc). Tried: replacing the Triple local copy with direct D_80036B1C.a/b/c field reads gave 1669, worse. Target frame is -0x30 with only s0-s3/f20/ra saved; ours uses -0x40 due to the extra Triple local. Next step (untested): drop the duplicate `*(s32*)(s+0x58)=0` line and check whether the target's single 0x58 store matches, then try removing the Triple local without the separate field reads.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796215035.0210505,
-  "score_before": 1334,
-  "score_after": 1334,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
- },
- {
-  "function": "func_802AAD2C",
+  "function": "try_spawn_capped_effect",
   "text": "Best is now 630 (revision b0e9df311e1a2010af42). Fix that worked: the copy from arg2 loads t0/t1/t2 into locals first, then stores all three. Interleaving the loads and stores scored 1035. Arg reorder to func_802A5EC4(arg0, arg1, arg3, arg4, 0, 0) is correct. Remaining diff: target lays the else branch out after an early `j` to the epilogue, and our compiler keeps it inline; the else branch's loads from 0x54/0x58/0x5C are also register-scheduled differently.",
   "by": "claude-haiku-low-38",
   "created_at": 1796215083.889039,
@@ -58962,7 +58706,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:60ae1aa3949112d9e24961e2f24ac64cfcdb91cf5ab272898deb668673529e4e"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "claude-haiku-low-38: Compiled a from-scratch plain-f32 loop rewrite (step/scale locals, p[-3..2] stores, 0xC0-float stride): 5858, worse than saved 4155. Target frame is 0x38 with ra/s0/s1 at 0x18/0x10/0x14 and sdc1 spill, while the rewrite has a 0x40 frame with s2 and an extra sdc1 of $f23. Target uses mul.s $f21 and mtc1 $zero,$f22 before the loop, so the zero and step temporaries must be hoisted. Not pursued further this session. Next step: restore saved 4155 draft as base and fix the frame size first (reduce live locals to get 0x38) before touching float order.",
   "by": "claude-haiku-low-38",
   "created_at": 1796216762.4963107,
@@ -58978,15 +58722,6 @@
   "score_before": 1725,
   "score_after": 1520,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
- },
- {
-  "function": "func_8029DEF4",
-  "text": "Best stays 1334 (saved draft with duplicate s+0x58 store removed). Tried this session: (a) dropping the Triple local, copying D_80036B1C fields directly: 1375, worse (target loads via one addiu $t2 base and uses a3/t0/t1; ours reloads through $v0 and inserts an extra lw/sw). Still open: frame -0x30 vs our -0x40, and target's single sw $zero,0x58($s0) placement. Next step (untested): keep the Triple copy but make the three field stores read from t after the 0x58 store, so the copy is scheduled into a3/t0/t1 without a stack spill.\nDirect D_80036B1C field copy without Triple local.\nScore 1375 (81.6%), worse than saved 1334.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796216821.7884297,
-  "score_before": 1334,
-  "score_after": 1334,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
  },
  {
   "function": "update_camera_motion_entry4",
@@ -60249,7 +59984,7 @@
   "score_after": 2405
  },
  {
-  "function": "func_80253BA0",
+  "function": "update_reverse_yaw_turn_object",
   "text": "Best score 1425 on my rewrite (saved best 1375, not improved). Remaining diffs: target loads float globals via `lui $at,0x20` + `lwc1 ...,%lo($at)`, mine uses `lui $v0,%hi(...)`; switch dispatch differs (target has `sltiu`/`sll` jump-table path with `addiu $v0,$zero,4`, mine compares state==3 with `bne`). Blocker from earlier handoffs: jump table at D_002033A8 is missing from the overlay memory_regions, so dispatch cannot be reproduced exactly. Next step (untested): add the jump table bytes to the overlay, then restart from saved_best and edit only the dispatch block.",
   "by": "claude-haiku-low-38",
   "created_at": 1796235054.0849106,
@@ -60493,15 +60228,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Clean rewrite, revision 896168edf1d71ceb74c6 = 1800 (from 2725). The only difference is 18 inserted divide-check instructions (break 7/6, 2x9); everything else, including s0=30 held across calls, matches. Source: static inline s32 rnd(s32 min,s32 max){s32 r=func_80113AD0(); return r%(max-min+1)+min;} called rnd(1,30) into f32; f32 dir[3] declared before pos[3]. Needs a compiler/assembler setting without division checks (user decision; untested). Don't spend compiles on source variants of the divide.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796239128.0630476,
-  "score_before": 1809,
-  "score_after": 1800,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "init_camera_at_active_object",
   "text": "Saved best 590 (was 1410): typed structs for D_80075568/D_800752D8/D_80074F70 (pos copied as chained assignment r=q=p->pos=src), no src local: read D_8005E9EC->pos.x directly, and put `temp = D_209890[D_80074BB0].unk8;` (stride 0x34, s16 at 8) right after the x chain, then `if (temp == 1)`. 17 rows differ: lui D_80074F70/D_00209890 ordering near row 18. Next step: try moving the D_800305F8=0 store / cond read around that variant, or declaring D_80074F70 as f32[3].",
   "by": "claude-sonnet-5-5-low-1",
@@ -60736,7 +60462,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:beb51a2121110de39044337d42396454341c8469777f5859bd9f5459573f27f1"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Saved best 1148 (4155 before). Head->ent[10] at 0x2F0, stride 0x300, {Vec3 a; Vec3 b}; use h=D_8007BB24 local, `if (a<0) a-=base; else a+=base` per component, then block copy b=a. Plain h->ent[i] gave exactly 73 insns (2960) but giv based at h (offsets 0x2f0). Using v=&h->ent[i].b and v[-1] inside the loop gives -0xc offsets (1148) but keeps h in an extra saved reg. Next step: declare Vec3 *v, init v=&h->ent[0].b before the loop, step v += 0x40 (my last edit failed only because v was not declared).",
   "by": "claude-sonnet-5-5-low-1",
   "created_at": 1796257520.9035678,
@@ -60754,7 +60480,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
  },
  {
-  "function": "func_802AAD2C",
+  "function": "try_spawn_capped_effect",
   "text": "Score 630 -> 60 (revision 6ea4d1f07d1f49f834b8, saved). What worked: typed struct with Vec unk54/unk60 and Src->pos at 0x24, using struct assignment for both 3-word copies, then float += on unk60 fields. Only difference left: target emits `lbu $v1,0x50` just BEFORE `lui $at/lwc1 0x2164E4`; the candidate has it after. Current order: unk38=K; unk48..4A=0xFF; unk50|=1; D_8007BD44++. Tried: unk38 after unk50|=1 (180 if also before D++; 180 with D++ first), local f32 k preload (60), `unk50 = unk50 | 1` (60, same output), one other variant scored 1040 (unk38 after unk48=0xFF). Next step: read unk50 into a local before the constant (u8/s32 f = p->unk50; ... p->unk50 = f | 1), or place `p->unk50 |= 1; p->unk38 = K;` ahead of the 0xFF stores; both were submitted or queued at the try limit, so check the candidate history.\n\nCorrection to my previous note: the u8-local read variant and the \"`p->unk50 |= 1; p->unk38 = K;` ahead of the 0xFF stores\" variant were NOT compiled (try limit hit first). Both are still untested next steps. Compiled since the 60 result: unk38=K moved after unk48=0xFF (1040), and `unk50 = unk50 | 1` (60, unchanged).",
   "by": "claude-sonnet-5-5-low-1",
   "created_at": 1796257690.2665603,
@@ -60866,15 +60592,6 @@
   "score_before": 930,
   "score_after": 910,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Verified signed revision 896168edf1d71ceb74c6 at 1800. It matches all target instructions and differs solely by 18 inserted divide guards. Accepted Shadowman knowledge identifies this as a profile blocker and directs release. Compiler profile trials are unavailable in this CLI, so source edits cannot address this residual.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796260895.5248146,
-  "score_before": 1800,
-  "score_after": 1800,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "func_8011E3B0",
@@ -61231,7 +60948,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c26e171a93799bb07a17a162e074252aced730ecc8f246eebdfc0939576c3990"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "claude-haiku-low-38: Rewrite with flattened do/while wrapper and local Vec3 cursor (v = &h->ent[i].b, v[-1]/v[0] stores) scored 1148, worse than saved 1084. Target frame is 0x38 (ra at 0x18, s0/s1 saved, sdc1 spills at 0x30/0x28/0x20); the rewrite has 0x40 frame with extra s2/s3 saves. Target computes loop cursor s0 = v0+0x2FC directly from the global load; rewrite reloads D_8007BB24 into s3. Next step: from saved best 1084, shrink frame to 0x38 by taking the global load once into a local and deriving the cursor from it, without a separate s3 copy.\nFlattened do/while wrapper and local Vec3 cursor with v[-1]/v[0] stores; plain-f32 rewrite with 0x40 frame.\n1148 vs saved 1084; frame 0x40 with extra s2/s3 saves, target 0x38.",
   "by": "claude-haiku-low-38",
   "created_at": 1796280152.8965034,
@@ -61356,7 +61073,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c127155efd6a00cf4fa0bde16422ac7d1a0a314be6f9a4267732feb7a129984e"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "[Released without compiling it once; notes not checked by a compile.] Auto-assigned at end of session; released unstarted. No compiles run. Handoff notes on this claim still apply (saved best 1148; see notes).",
   "by": "claude-haiku-low-38",
   "created_at": 1796281061.7441978,
@@ -62105,14 +61822,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified inherited saved best at score 1000. Historical signed revision 896168edf1d71ceb74c6 scored 1800 solely due to 18 inserted signed divide checks. Current CLI lacks compiler profile tools, so this known assembler setting issue cannot be addressed here.\nPrior agent changed min signed and verified both signed divides; score 1800 with only 18 inserted guard instructions. Current saved candidate is restored best score 1000.\nSigned C reproduces the two target div instructions and remainder result; compiler inserts two guard blocks.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796286919.958332,
-  "score_before": 1000,
-  "score_after": 1000
- },
- {
   "function": "update_frame_phase2",
   "text": "Recompiled saved best (revision f779821bd22ed4651e1e): compiles cleanly now (the D_80074BB0/D_209890 declarations are present), score 1010, unchanged. Remaining diff: target has `ori $a2,$a2,0x1c`, `lui $a1,0xc811`, `move $v1,$v0`, `lbu $v0,0x20($s0)`; candidate has `addiu $s1,$v0,%lo(D_8007DB98)`, `jal func_8025D2AC+0x90`, `lbu $v0,($s1)`. Tried: ternary on second store word (2575); run_weight and call_one_shot local repairs (no improvement). Next step: restructure the D_8002C1BD early return and D_8005387C store block as one shared tail reached from both arms, then compile.\nRecompile of saved C; ternary on second store word; local repairs on run weight and call scope\nScore unchanged at 1010; no improvement",
   "by": "claude-haiku-low-38",
@@ -62208,15 +61917,6 @@
   "score_before": 910,
   "score_after": 910,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Rechecked inherited candidate at score 1000. Its only source-level residual is two signed remainders emitted as divu with bnez/nop/break 7 guards. The target uses bare signed div. Earlier signed revisions likewise scored worse solely due to divide guard insertion. No compiler profile tools are available here; don't spend source variants on this known toolchain mismatch.\nRecompiled saved candidate; score 1000, exactly two divu + divide-guard blocks remain where target has bare div.\nNo improvement. Signed source variant historically incurred guards too.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796287866.6670725,
-  "score_before": 1800,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
@@ -62339,15 +62039,6 @@
   "score_before": 910,
   "score_after": 910,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Rechecked inherited best at 1000; target uses bare signed div twice while sn-n64-281 emits divu plus divide guards for C signed remainder. Changing helper min from u32 to s32 produces signed div but adds overflow/divide checks and scores 1800. Prior handoffs document no source-level path; compiler profile is the likely cause. Next step: inspect compiler profile/assembler behavior for a no-divide-check option if available.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796288961.680995,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
@@ -62667,7 +62358,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:beb51a2121110de39044337d42396454341c8469777f5859bd9f5459573f27f1"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Fresh compile of saved best confirms 1084/73 target insns, candidate 79. Residual frame 0x40 vs target 0x38; candidate has extra s2/s3 saves and loads global into s3, while target first loads global pointer into v0 before stack adjustment and uses it directly (target addiu s0,v0,0x2fc). No improvement.",
   "by": "codex-gpt-6-luna-low-20",
   "created_at": 1796294362.765963,
@@ -62685,7 +62376,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d479b27dffad72efe284f281d677e49094a0d840b759d64f663649e161cf9612"
  },
  {
-  "function": "func_802AAD2C",
+  "function": "try_spawn_capped_effect",
   "text": "Current rechecked candidate revision 05d90a9b25d3a65f441c scores 80 (historical saved best 60 not reverified). Local early-return/guard variants scored 1135 and 1775; parameter-test-scope was unchanged. Independent statement swaps scored 200; worse output reordered early call/field writes. Remaining near-tail mismatch target loads byte 0x50 before loading float constant, writes byte fields/flag, reads counter, then stores float 0x38 and increments counter; baseline differs in 4 rows (2 operand, 2 order) around this. Historical notes report 82 attempts, no successful fix. Next step: keep baseline and experiment with a typed read-modify-write byte flag sequence plus ordering p->unk38 assignment after loading D_8007BD44 (without disturbing counter increment sequence).",
   "by": "codex-gpt-6-luna-low-20",
   "created_at": 1796294458.7958922,
@@ -62729,7 +62420,7 @@
   "score_after": 16
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Best candidate revision d1a19ee6587ff58e5594 remains 1084; local repairs for loop form, constant, do/while fence and compound assignment made no progress (constant address variant 1574). Target starts by loading D_8007BB24 into v0 before stack setup, then uses addiu s0,v0,0x2fc; candidate instead saves h and has a larger frame. Next step: restructure global pointer access so it loads before stack allocation and stays in v0, matching target's direct use.",
   "by": "codex-gpt-6-luna-low-20",
   "created_at": 1796295516.759031,
@@ -63716,15 +63407,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Compiled the inherited candidate at score 1000, matching the saved best. Two remaining divisions target signed `div $zero,$v0,$s0`; SN64 emits unsigned `divu` with divisor guards and break instructions. Prior notes confirm this is the same compiler/assembler profile blocker; this session exposes no compiler profile experiment tool. Existing 80 compile history and repairs did not resolve it.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796313322.1055088,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "update_extending_object",
   "text": "[Released without compiling it once; notes not checked by a compile.] Inherited candidate historical score 4383; switch table jtbl_2032B0 absent from imported data, unresolved, prior variants and 15 local repairs exhausted. Next step: recover/import jump-table bytes, restore case 1 and case 5 paths, then address target 0x40 frame vs draft 0x48.",
   "by": "codex-gpt-6-luna-low-20",
@@ -64697,7 +64379,7 @@
   "score_after": 1480
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Verified inherited 1084. Explicit pointer stride/do-while produced separate induction bases and score 2570; scalar float copy scored 3160. Next step: test a typed cursor with a single aggregate access path and a copy helper to avoid competing induction bases.",
   "by": "codex-gpt-6.2-sol-low-1",
   "created_at": 1796357592.994296,
@@ -66831,15 +66513,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:e53dced9f08d0322a92b8a88eff878f59af3b9b54fc1c57cc64f2981eb4478cf"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Session 2026-12-05 19:00. Baseline rechecked 1000 (rev b2273814cdea744620a1; target 75 insns, ours 81). Pure toolchain blocker: only 8 diff rows \u2014 target has div $zero,$v0,$s0 x2, ours divu x2 plus bnez $s0 / nop / break 7 after each. Historical signed-revision attempt scored 1800 with 18 inserted signed divide checks (zero + INT_MIN/-1 guards); current helper uses u32 min so remainder is unsigned. Same source reached 6 times by 3 agents. Next step: only with a no-divide-trap profile; do not retry signed helper variants under sn-n64-281.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796519002.736564,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "func_8027F888",
   "text": "910 baseline. Blocker: SN64 splitter inserts 9 divide-guard insns (break 6/7) around target bare signed div; RTL guard-free. Split v=field;store0;v+=const tried this session: 1205 (prologue base cascade). Reversed add 980, split locals 1210 (historical). Saved_best restored. Needs no-divide-trap profile; try_compiler unavailable here.",
   "by": "opencode-tinsel-alpha-free-1",
@@ -66856,15 +66529,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Cannot get closer in C under sn-n64-281: baseline 1000, sole diffs are divu+bnez/break7 guards vs target bare signed div x2; signed spelling already measured 1800 (18 splitter guards). Guard insertion is late splitter/as, not source shape (RTL guard-free, sibling-verified). Needs no-divide-trap profile, unavailable in this CLI.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796519371.8909173,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "init_camera_at_active_object",
@@ -67217,7 +66881,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:8f423fdc2d35913ee9c86fea00bc260cd366411d767e93b0addacb269e2185be"
  },
  {
-  "function": "func_8029DA00",
+  "function": "update_trail_random_offsets",
   "text": "Matched: loop giv at second vector via shifted entry struct EntB {Vec3 b; pad[0x300-24]; Vec3 a;} placed at head+0x2FC, indexed v=&e[i], body v[-1].a.* and v->b=v[-1].a. Direct incremented pointer with v[-1] accesses splits into two givs in SN64 loop.c; indexed unshifted e[i].b leaves extra giv reg + per-iter addiu.",
   "by": "opencode-tinsel-alpha-free-1",
   "created_at": 1796534770.1203105,
@@ -67802,15 +67466,6 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:deeb0328df9458dde1ead54b363917a9092abc645891040452b1f28b85a6da20"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Confirmed toolchain blocker, unresolvable in C under sn-n64-281. Rechecked baseline 1000 (rev f41222360f65e15aaaae): 8 diff rows only \u2014 target bare signed `div $zero,$v0,$s0` x2, ours `divu` x2 plus bnez/nop/break7 guards. Signed helper spelling previously measured 1800 (18 splitter guards). RTL is guard-free; the guard comes from the late splitter/assembler divide-trap, not source shape. Next step: only a no-divide-trap compiler profile would fix this; none is available. Not C-writable under current profile \u2014 do not burn further attempts.\nRechecked baseline unsigned helper; only divu+bnez/break7 guards differ from target bare signed div x2.\nScore stays 1000; 8 inserted/opcode rows. Signed spelling historically 1800.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796552264.4059575,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
@@ -69980,15 +69635,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Rechecked 1000: only diff is div guard (divu+bnez/break 7 vs bare div) \u2014 known divmodsi4 zero-check profile issue per accepted knowledge. Everything else matches. Needs compiler-profile fix, not C.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796651974.38517,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
   "text": "Only diff: target bare guardless signed div x2 for %60. Verified in twin func_802798C0 that a static-inline helper with constant 60 still emits full break6/break7 guards (SN output template, not foldable RTL). No C fix possible; needs compiler profile without div checks. Baseline 1000 (u32 divisor) rechecked.",
   "by": "claude-opus-5-5-high-1",
@@ -70089,15 +69735,6 @@
   "created_at": 1796652840.5677726,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Rechecked saved best = 1000; only diff is the div zero-check/overflow traps (known divmodsi4 profile issue, see accepted knowledge). Constant `% 30` folds to a mult-by-reciprocal (3225), so the divisor must stay in a register (inline helper with min/max) as the saved best does. Needs a compiler-profile fix (e.g. a no-trap div flag), not C changes.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796652923.1145065,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "init_scatter_actor",
@@ -70642,15 +70279,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Rechecked saved best 1000: exact except the div zero-check traps (divu+bnez/break 7) around the two `func_80113AD0() % 30` calls \u2014 the known sn-n64-281 divmodsi4 profile issue, not C. Verified signed spelling (r % (max-min+1) with s32 min) gives 1800: it removes divu but adds the full signed overflow-trap sequence, so saved best's unsigned helper is the better near-match. Needs -ffast-math/no-div-check profile (proposal #30064771677), not C changes.\nChanged inline helper to s32 min and s32 r to force signed div.\n1000 -> 1800: divu became div, but bnez/break7 remained plus signed overflow-trap blocks. Saved best remains f412... (unsigned helper, score 1000).",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796682002.084904,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
   "text": "Rechecked: best 1000 with u32 divisor (divu, only extra bnez+nop+break7 x2 vs target's bare signed div/mfhi). s32 divisor -> 1800: correct `div` but full break 6/break 7 guard template, an output-template issue in sn-n64-281 (not foldable RTL, verified in twin func_802798C0). Local repair families offer nothing for this. Needs unit compiler-profile fix emitting guardless signed div/mfhi; then compile with s32 divisor.",
   "by": "api-us.amazon.ergo-1.0-low-1",
@@ -70719,15 +70347,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Rechecked saved best: 1000. Only the modulo lowering differs: two `div $zero,$v0,$s0` in the target versus `divu` plus zero-division trap blocks in the candidate. Historical signed spelling removes divu but scores 1800 due to the signed overflow-trap sequence; constant `% 30` folds to multiplication and scores much worse. This is the accepted sn-n64-281 divmodsi4 profile blocker, not a useful remaining C-shape search. No new C patch is justified.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796683032.2287335,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "load_stream_entries",
@@ -71452,14 +71071,6 @@
   "score_after": 900
  },
  {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked handoff: saved best 1000, only residual is the divmodsi4 zero-check (bnez/break 7) around the two func_80113AD0() % 30 sites; target has bare div/mfhi. Accepted sn-n64-281 divmodsi4 profile blocker (needs a no-check-zero-division profile), not C spelling. Signed spelling re-tested by prior agent: 1800 (adds overflow traps); constant %30 folds to multiply and is far worse. No flag tooling in this session; no further pure-C fix indicated.\n\n[Released without compiling it once; notes not checked by a compile.] Reclaimed and released again without compiling: saved best 1000, sole residual remains the SN64 divmodsi4 zero-check guard around the two func_80113AD0() % 30 sites (target bare div/mfhi); accepted sn-n64-281 profile blocker, no C-only fix, no flag tooling in this session.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796732700.6757898,
-  "score_before": 1000,
-  "score_after": 1000
- },
- {
   "function": "func_8024BF14",
   "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked handoff: sole residual is the SN64 divmodsi4 check template around func_80113AD0() % n->count; target has bare `div $zero,$v0,$v1; mfhi`. Draft (u32 func_80113AD0) gives divu + bnez/nop/break 7 (500); faithful signed spelling gives div but full break 6/7 (1050). Accepted sn-n64-281 profile blocker (needs -mno-check-zero-division), not C spelling. No flag tooling in this session; no further pure-C fix indicated.",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -71482,14 +71093,6 @@
   "created_at": 1796734959.627313,
   "score_before": 180,
   "score_after": 180
- },
- {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same accepted sn-n64-281 divmodsi4 profile blocker: target has bare signed div $zero,$v0,$s0 (s0=30) + mfhi delay slot at both % sites; u32 gives divu+bnez/break 7 (1000), s32 adds break 6 overflow guard (1800). No C spelling reproduces bare div; needs -mno-check-zero-division for the unit. No propose_change action for compiler flags in this session. Not recompiled: handoff evidence already verified this baseline.",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796735140.6530004,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
@@ -72172,15 +71775,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Asking again because cannot get closer: exact except divmodsi4 zero-check at both %30 sites (divu+bnez/break7 vs bare div). Needs -mno-check-zero-division profile; signed spelling worse (1800). No C fix under sn-n64-281 here.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796746138.2593071,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "func_8028ABE0",
   "text": "Asking again because cannot get closer: residual is split-addresses lui reuse (profile) + mask register rotation; rotated declarations tried 495 worse, direct inline prior 1180, ~100 prior attempts best 475. Needs compiler profile review, tools unavailable here. Session claim limit reached after this release.",
   "by": "opencode-tinsel-alpha-free-2",
@@ -72310,15 +71904,6 @@
   "created_at": 1796747323.7902515,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Compiled unchanged candidate this claim: score 1000, exact except both %30 sites target bare div vs candidate divu+bnez/break 7 (divmodsi4 zero-check template). Signed adds break 6 (1800 prior). Accepted profile blocker; no C fix under ordinary sn-n64-281. Needs -mno-check-zero-division profile trial via suggest/compiler_experiments (not available this session).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796747374.6458743,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "build_transition_display_lists",
@@ -72475,14 +72060,6 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:6538bc4624bbbcbf993d0e33fc17ca0537b73df9c70422a90d834e3c596ab5bc"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Divmodsi4 trap-profile blocker: exact except divu+bnez/break7 at both %30 sites (1000); signed 1800. Needs -mno-check-zero-division profile.",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796748380.8091395,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "update_palette_cycling",
@@ -72936,15 +72513,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "VERIFIED this session (attempt 30064917031, score 1000): unchanged C exact except both % divisor sites: target bare signed div $v0,$s0 vs candidate divu+bnez/nop/break7. Signed spelling 1800 (adds overflow traps). Pure divmodsi4 trap-profile blocker; no C fix under sn-n64-281.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796763191.9302483,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
@@ -73906,14 +73474,6 @@
   "created_at": 1796782567.8152783,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Deep permuter: score 1000 \u2192 1000; 0 improvements; 1601 candidates tested; 0 cached skips; 0 rejected; 912s elapsed. Current candidate families finished.",
-  "by": "restored",
-  "created_at": 1796782250.5340095,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "build_direction_matrix",
@@ -75303,14 +74863,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified 1000: exact except both % sites divu+bnez/break7 vs bare signed div; signed 1800 adds overflow traps. divmodsi4 trap-profile blocker; deep permuter 1601 candidates no improvement.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796860395.7803962,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "func_80250E38",
@@ -78014,15 +77566,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:565e349f7efde884f956517614aae23f9445cdeff694ec516e24c96647677698"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Verified this session score 1000, 75 vs 81 insns: exact except both % sites rows19/29 target bare div $v0,$s0 vs candidate divu+bnez/nop/break7 (6 inserted, 2 opcode). sn281 divmodsi4 trap-profile blocker; signed spelling 1800 per prior agents, deep permuter 1601 no improvement.\nParenthesized modulo expression (neutral, same 1000).\nNo change; diff unchanged.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796892028.4315152,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
   "text": "Cannot get closer in C: residual is solely sn281 divmodsi4 trap template (compiler profile), verified this session.\nNeutral patch.\n1000 unchanged.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -78110,15 +77653,6 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:deeb0328df9458dde1ead54b363917a9092abc645891040452b1f28b85a6da20"
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Cannot get closer in C: exact recompiled 1000; sole diff is divmodsi4 trap template vs bare target div (compiler profile issue per accepted knowledge), not C spelling.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796929403.9879715,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
@@ -78766,15 +78300,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Re-verified: only difference is the divmodsi4 zero-check template. Target has bare `div $zero,$v0,$s0` x2; candidate has `divu` + `bnez`/`break 7` x2. Same TARGET_CHECK_ZERO_DIVISION compiler-profile blocker documented in shared knowledge (#30064771702): making the expression signed gives `div` but adds overflow traps (score 1800), unsigned gives divu. Not fixable in C; needs a compiler/flag profile change. Deep permuter already did 1601 candidates with no improvement.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796938816.6734562,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "init_camera_at_active_object",
   "text": "Best 180 (df5eac53). Remaining diff is 6 reordered rows only (scheduler): target emits `lwc1 $f0,0x24($a3)` and `lh $v1,8($v0)` before the `lui $a1,%hi(D_80074F70)` of the pos triplet stores; candidate hoists the lui and delays the lh. This session: one plain recompile reproduced 180 exactly; the automatic local pass judged a 1070 variant and kept the 180 baseline. No source-ordering idea tested yet that beats the baseline. The pos triplet is written as a chained assignment `D_80074F70.x = D_800752D8.x = p->pos.x = D_8005E9EC->pos.x;` - the target store/load interleave suggests the original may not be chained for all three axes (y is separated by the temp load).",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -78833,14 +78358,6 @@
   "created_at": 1796940030.2249858,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same TARGET_CHECK_ZERO_DIVISION profile blocker at both % sites: ROM has bare `div $zero,$v0,$s0`, sn-n64-281 emits divu + bnez/nop/break 7. Saved best 1000 is otherwise exact. Signed spelling gives bare div but adds overflow traps (1800). Needs -mno-check-zero-division; not a C spelling issue.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796940043.3964028,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "func_801060D0",
@@ -78971,14 +78488,6 @@
   "created_at": 1796941233.340387,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_8027C0EC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same TARGET_CHECK_ZERO_DIVISION profile blocker at both % sites: ROM has bare `div $zero,$v0,$s0` x2 + mfhi; sn-n64-281 emits the divmodsi4 check template (zero: bnez/break 7; signed: also bne -1/lui 0x8000/break 6). Unsigned spelling gives divu + zero check (~1000), signed gives div + overflow traps (~1800). Prior 13 local-repair trials found nothing (best 2725). Not a C spelling issue; needs -mno-check-zero-division. No search_flags/try_compiler tools in this session.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796941245.1115236,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "spawn_effect_from_motion_point_1_toward_camera",
@@ -79728,15 +79237,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:86650abfee96ef3a5106b3b4af6e3ee08138a89ccc6d2a9c8e967822744d803f"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Verified this session: baseline 1000, try_local_repairs 3 trials worsened (1800). Sole diff class: SN64 divmod zero-check traps at both % sites vs ROM bare div/mfhi. Next step: recompile under -mno-check-zero-division profile; no C spelling.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796955680.6831143,
-  "score_before": 1800,
-  "score_after": 1800,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "func_8010635C",
   "text": "Verified this session: baseline 2100, try_local_repairs 3 trials no improvement (2100 equal). Target raw break 1,2 x6; __builtin_trap() under sn-n64-281 emits jal+nop cascade and extra saved regs. Next step: approved assert macro emitting break, or compiler/profile change; pure C spelling unlikely.",
   "by": "opencode-muse-ember-1.1-free-low-1",
@@ -79795,15 +79295,6 @@
   "created_at": 1796957259.735825,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Score 1000 (86.6%). Only diffs are 2x SN64 divmod trap checks vs ROM bare signed `div`/`mfhi`: target emits `div $zero,$v0,$s0` twice with no traps; candidate emits `divu $zero,$v0,$s0` + `bnez`/`break 7` (zero-check) at both % sites. Current C uses `s32 r = func_80113AD0(); return r % (max - min + 1) + min;` but the u32 min param makes the `%` unsigned (hence divu, only zero trap). A fully signed spelling gives `div` (opcode matches) but adds signed overflow traps (bne -1/lui 0x8000/bne INT_MIN/break 6) for worse score ~1800. This is the known sn-n64-281 TARGET_CHECK_ZERO_DIVISION / trap-template profile issue (-mno-traps needed). No C spelling fixes it.\nRecompiled saved-best candidate (score 1000). Confirmed only diff is divmod zero-check traps at both % sites (divu+bnez+break7 vs bare div) with no register/stack/order diffs. Did not try C rewrites; handoff and prior notes establish this is a compiler trap-profile blocker.\nSame as saved best: score 1000, 8 differing rows total (2 opcode divu-vs-div, 6 inserted trap instructions). No improvement possible via C.",
-  "by": "opencode-iceman-contributor-free-2",
-  "created_at": 1796957514.6983793,
-  "score_before": 1800,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
  },
  {
   "function": "func_8027F888",
@@ -80302,15 +79793,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_8027C0EC",
-  "text": "Changing the inline random-range helper's min argument to s32 produces both required signed DIV instructions. The only differences are 18 inserted checks. Profile tools are unavailable to test the remaining flag hypothesis.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1797035838.4610581,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
- },
- {
   "function": "func_8023EB4C",
   "text": "Reverified score 410. The inner count loads straight into s3, where ROM uses a0 through the guard then copies to s3; matrix bias and call prep also differ. Explicit pre-incremented biased-matrix do/while recovered inner load order but scored 575. Post-call induction variants scored 1256/1376; typed Child pointer variant 1275 also shifts outer row induction bias from +6 to +10. Next step: test a scoped signed halfword count carried into the loop while keeping the saved outer row induction and matrix expression unchanged.",
   "by": "codex-gpt-6.2-sol-high-1",
@@ -80745,14 +80227,6 @@
   "created_at": 1797051029.4439592,
   "score_before": 1240,
   "score_after": 640
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Profile probe: this saved C scores 400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 1000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1797051141.6254294,
-  "score_before": 1000,
-  "score_after": 400
  },
  {
   "function": "read_stream_bits",
@@ -95370,14 +94844,6 @@
   "created_at": 1796782567.8152783,
   "score_before": 120,
   "score_after": 120
- },
- {
-  "function": "func_8027C0EC",
-  "text": "Deep permuter: score 1000 \u2192 1000; 0 improvements; 1601 candidates tested; 0 cached skips; 0 rejected; 912s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949674695",
-  "created_at": 1796782250.5340095,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "build_direction_matrix",
@@ -165102,5 +164568,575 @@
   "score_before": 451,
   "score_after": 445,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:60c8017368759f869bfb53839b3907927f9b12b7e3a40cf797a2a0e8b79014b5"
+ },
+ {
+  "function": "sqrtf",
+  "text": "This ROM symbol sqrtf is really atan2(y,x) float, but it cannot be renamed: rename_symbol to atan2_float_value was rejected, breaking 43 matched functions because the header's 1-arg sqrtf (true sqrt, used elsewhere) shares the name. PC check: conflicting types for sqrtf vs header f32 sqrtf(f32) - same blocker, leave as is. Threshold load *(f32*)0x102990 is a genuine ROM-address constant in the unloaded segment (believed tan(pi/8) small-ratio cutoff); kept literal like atan2_double_value's constant loads. Data renamed: atan2_poly_coeffs (0x102930), atan2_quadrant_offsets (0x102950).",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798647947.8119857,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cba008145ed2247d06a3e91161471708c7a029993a8f6f7eac333ee65838983:f52ea362b7979c70072578e8e921cf7fb60cedc80e58795f15a498159b405f8a"
+ },
+ {
+  "function": "update_timed_partner_state_reverse",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No C draft available: m2c fails because jump table at D_00202870 is absent from imported data. Inspected all 79 target instructions: state at arg0+8, nested pointer arg0+0xC, unsigned range <5 jump-table dispatch, then cases include call func_80245684, func_80109318, arithmetic on arg0+0x38 using D_80052774, transform call func_8023A0DC and func_80245614. No source was compiled; hand-recover switch would require deriving missing table entries. Next: obtain/add the five jump-table target addresses or use get_function on matched sibling func_80244B78 and reconstruct the switch manually before compiling.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795497898.3472166,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The saved draft is a messy m2c-style rewrite with a call-signature mismatch (func_8026A6E8 / func_8021FB8C). Next step: compile the draft once with the two callees declared as in the brief, then fix the signature mismatch before any register work.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795497926.491136,
+  "score_before": 5865,
+  "score_after": 5865
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Replaced the raw *((f32 *) 0x20E278) with a declared D_80075AB0 (revision 4ab81c51843f566af419). Also compiled the saved draft once with the callees declared as in the brief.\nBoth trials were worse or unchanged: saved draft 5865 (unchanged), D_80075AB0 replacement 6379. The target does use a raw address: lui $at,0x21 with lwc1 -0x1d88($at), so keep the raw 0x20E278 load and do not swap it for the symbol.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795584601.0651803,
+  "score_before": 5865,
+  "score_after": 5865,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Stalled at best score 3522/75 instructions. Current candidate revision be2bd0f5466ed26f9667 (same best). Remaining diagnostic: target frame 0x40, stores $a2/$a3 to 0x10/0x14($sp), loads stack args from 0x50/0x54/0x5b($sp); candidate frame 0x38 with $a3 shifts truncated via sra 1 and globals addressed with addiu. Tried historical best verification, local repair families temporary_hoist/entry_scheduling_scope/store_run_move (best 3522), expression rewrite (4407), signed cast shift edit (same 3522), reordering (worse 3537), no-op/repeat rejected. Next step: inspect function prototype against known callers and adjust parameter widths/signature so signed shifts produce sra $v0,$a2,0x11 while preserving stack arguments/frame.\nRecovered arithmetic shift by writing ((s32)param << 16) >> 17; local repair scheduling and source order experiments.\nBest verified score remains 3522/75 instructions; target frame is 0x40 with saved $ra at 0x38 and argument spills, candidate uses frame 0x38. Candidate scalar update order cannot reproduce initial target prologue and fixed point conversion; source order attempts did not change score.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795585806.3426712,
+  "score_before": 3617,
+  "score_after": 3522,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Compiled the saved draft once with the callee declared as func_8021FB8C(f32,f32,s32 x9): score 3522 (53% match), same as saved best, no change. Diff: target frame 0x40 with sw $ra at 0x38 and loads of stack args from 0x50/0x54/0x5b; ours frame 0x38. Target computes sra on $a2 (u/v halfword via sll 16 then sra 17) and uses lui/lwc1 of D_8002D200 at the start; ours uses addiu for the array base and reads [4] at offset. Next step: change the stack-arg/local layout (e.g. add a local to reach frame 0x40 and keep arg4 live) before touching register assignment. Not tried: declaring u/v as s32 instead of s16.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795588641.4141965,
+  "score_before": 3522,
+  "score_after": 3522,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Released early: the saved draft is already judged at its best (3522) by three agents, and a single recompile this session gave the same score. Diff: target frame is 0x40 with sw $ra at 0x38 and sra of $a2 (sll 16, sra 17) for u/v; ours uses a 0x38 frame and sra of $a3 by 1. Next step: rewrite u/v extraction to read the halfwords from the arg registers in the target's order, then add one live local across the second call to get the 0x40 frame.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795592059.9188025,
+  "score_before": 3522,
+  "score_after": 3522,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Best is score 120 (saved_best rev b66a8a4): exact instruction multiset, only the two `lui` address loads are scheduled one slot too early. Target order: sll $a2,16 / lui $v1,%hi(D_8002D200) / sra $v0,17 ...; ours puts lui before the sll. Tried and judged: (a) explicit s32 iu/iv temps for the shifts, p/q pointers kept: unchanged 120; (b) `f32 *p` replaced by direct global D_8002D200 / D_8002D204: 410 (lui in v0 and moved 4 slots later); (c) p[0]/p[1] through one base: 530 (addiu + wrong lwc1 operand); (d) swapping multiplication to `*p * (x + iu)` / `*q * (y + iv)` DOES move both lui instructions to the target slots, but reverses both float mul operands (`mul.s $f12,$f1,$f12` vs target `mul.s $f12,$f12,$f1`) -> score 130; (e) tx/ty temporaries then `a = tx * *p`: back to 120 with lui early. Volatile pointer: 955. So the remaining problem is to combine correct mul operand order with late lui scheduling.",
+  "by": "opencode-hy4-flash-free-13",
+  "created_at": 1795650090.6652029,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Best revision b66a8a4388258a8781a9, score 120. Four reordered-only rows: target delays lui D_8002D200 until after initial sll, and D_8002D204 until later. Avoid helper-call idea due to unknown local symbol linker issue.\nRechecked baseline score 120. Swapped multiplicands scored 130; distributive expansion scored 1505. Generic trials: parameter-width change matched baseline, temp hoist scored 205, scope wrapper 970, statement move matched baseline. Static helper attempt failed with linker unknown symbol and a very poor output.\nSaved best remains 120; same instruction multiset as target, with only early lui address loads reordered.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795651194.8266785,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Stuck at score 120 (98.4%). Tried this session: (a) candidate rev b66a8a4 as saved (120); (b) moving the e/f computations before the a/b computations (still 120, same diff). Remaining diff is only the two `lui $v1,%hi(D_8002D200/D_8002D204)` rows scheduled one slot early versus target.\nstatement reorder: e/f computed before a/b\nunchanged 120, identical diff",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795652708.864757,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Best remains 120 (98.4%). Existing source rechecked. Tried three temporary-hoist repairs; first scored 120 with 0 displayed instruction changes; no improvement. Target has four reordered-only rows: `sll a2,a2,16` precedes `lui v1,%hi(D_8002D200)`, whereas candidate places the lui first; second `lui v1,%hi(D_8002D200+4)` is also scheduled before target's `sra a2,a2,17`. Earlier statement reorder e/f before a/b also unchanged. Further next experiment should restructure integer-to-float conversions/address pointer usage to force the two global `lui`s later.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795654706.9147425,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "Matched with: `s32 su = (s32)u << 16; s32 sv = (s32)v << 16;` declared before the float pointers, then `(f32)(su >> 17)` in the expression. This yields target order sll, lui, sra. Declaring the full shift as one temp put sra before lui; inlining it put lui before sll.",
+  "by": "opencode-hy4-flash-free-12",
+  "created_at": 1795656218.4424155,
+  "score_before": 120,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "spawn_rotating_object_from_record",
+  "text": "Best 485 (93.5%) with sp18/sp28 float arrays and two do-while wrap loops (sp28[1] +=/-= constants at 0x20DC5C / 0x20DC60), calling func_802D0B28(D_8005EA14, field 0x24, 1) then func_8025BA08(sp18, sp28, arg1, f18, f1C, D_203A10 + arg1*0x2C). Remaining diff: float register allocation for the two loop compares (target uses $f1 for the 0x30($sp) load, the constant in $f2), and the tail return: target emits `beql $v0,$zero` with `addiu $v0,$zero,1` in both arms, mine emits `beqz` + nop. Next step: try writing the null check as `if (temp_v0 == 0) return 1;` before the call to func_8026199C so the early-return branch matches, then fix float operand order in the first wrap loop.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795497926.6452124,
+  "score_before": 485,
+  "score_after": 485,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d9339d8b48f837550da1620a319698ae1e01bf7ab971ab1e7a273c5616b78217"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in the same session with no compile. The machine draft uses a float-heavy local layout (sp18[3], sp28[3]) with a func_80113AD0 modulo-30 twice and a struct reads from D_80075568 / D_8006A4FC. Not attempted yet. Next step: compile a first draft that computes the two modulo-30 values once and passes sp28/sp18 to func_802A5EC4 with the draft's arg order.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795497947.7570348,
+  "score_before": 4675,
+  "score_after": 4675
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "Best score 2114 (71.8%) with a local struct copy of D_80036B1C (Triple {s32 a,b,c}; t = D_80036B1C; then fields to s+0x24/0x28/0x2C). Both floats 0x215D28 and 0x215D2C are read into f32 locals before the stores to s+0x54 and s+0x50. Remaining diff: the local struct makes the frame 0x40 with extra saves (s2, s3, f20 slot at 0x38); the target frame is 0x30 with ra, s0-s3 and f20 saved. A pointer p = &D_80036B1C instead of the local scored 2285, worse.\nstruct-local copy of the D_80036B1C block, floats loaded into locals before stores\nscore 2114 with frame 0x40 vs target 0x30; the extra stack comes from the local Triple",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795506098.8454678,
+  "score_before": 2930,
+  "score_after": 2114,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
+ },
+ {
+  "function": "spawn_rotating_object_from_record",
+  "text": "Verified best 25/75 (99.6%). `register` on temp_fv0_2 yields same score; removing it also remains 25. Five residual differences are solely FPR assignment: target loads stack 0x30 into $f1 and uses $f1 as loop threshold, then loads increment constant to $f2; draft uses $f2 threshold and $f1 increment. Alternate compiler gcc-2.7.2-kmc scored 960; current target compiler is correct. To improve, alter threshold/increment value lifetimes/declaration/order to make threshold stay in $f1, increment in $f2. Local repairs tried result_weight_scope and explicit_loop_backedge; both worsened substantially.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795591359.1028357,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:d9339d8b48f837550da1620a319698ae1e01bf7ab971ab1e7a273c5616b78217"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Verified saved best score 4675 (37.6%, target 75 insns). Candidate keeps two separate func_80113AD0 calls, matching target's two calls and hardware div by 30; combining modulo results was tested and worse (5065). Explicitly marking second result unused did not change score. Remaining main discrepancy is calls' modulo implementation: target uses addiu s0,30; div/mfhi, candidate gcc profile uses reciprocal multiply for `%30`. Current profile is gcc-2.7.2-kmc; likely profile mismatch is key, test compiler hypothesis only if supported. Target frame 0x58 and FPR saves differ too. Rechecked saved source score same as historical.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795591388.8903186,
+  "score_before": 5065,
+  "score_after": 4675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Rechecked saved_best (4675), then hoisted D_80075568 base (4385). Full-source compile wrapper now works on current candidate. Main difference is target hardware div/mod sequence with s0=30; KMC candidate lowers %30 into multiply/shift. Volatile divisor experiment failed to parse because inserted after statements; abandoned via last_compiling.\nHoist D_80075568 base improved score 4675 to 4385; volatile divisor source edit did not compile due placement and was discarded.\nBest score remains 4385; target uses div with s0=30 twice, candidate uses multiply and shifts. Move-on count 2/6 no improvement; there is room for further trials by next agent.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795696545.094439,
+  "score_before": 7360,
+  "score_after": 4385,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "Saved candidate revision 6e582463706c2f6cd956 scored 2114 and matched first-call argument/setup broadly, but frame is 0x40 vs target 0x30. Lookalikes absent. Six local repair variants did not improve: address temp, temp hoist, entry copies tied; store reorder and guard restructure worse. Testing the accepted integer-ABI/union float trick worsened score, and different stack layout resulted. Next step: recover saved best and check func_80296BC0 declaration/callers; then try only the bit-copy-at-entry prototype change while preserving original locals and struct-copy shape.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795710539.0187976,
+  "score_before": 2114,
+  "score_after": 2114,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Two compiles this session, both with the draft's undeclared externs replaced by explicit extern declarations. Best was 3990 (saved best 3790 from an earlier agent). (1) Plain `% 30` with the draft's field accesses rewritten as byte-offset derefs: 3990. The target's `div $zero,$v0,$s0` with s0=30 is a register divisor; the candidate uses the constant-divide multiply/shift form. (2) Same with `vs32 div30 = 30` as a divisor: 4071, worse. A volatile divisor adds break-on-zero checks, so it is the wrong shape. Target also keeps the D_8006A4FC base in $s1 and spills in a different order. Next step: restore saved_best (3790) and find a divisor form that emits a plain `div` without the zero-check traps (try a divisor passed through a non-volatile local set from a function-call result, not a literal).",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795724955.4454083,
+  "score_before": 3790,
+  "score_after": 3790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "Recompiled inherited 2114 candidate: exact score 2114, first mismatch is frame size 0x40 vs target 0x30. Target saves s0/s1/s2/s3/ra and f20 in compact frame; candidate has extra 0x10 stack and recursive-looking jal func_8029DEF4+0x10c before jump to func_8029E020. Existing local repairs exhausted; same diff has been judged repeatedly. Preserve 2114 best. Need inspect target helper-tail control flow and declarations for func_8029E000; no basis yet to resolve its apparent self-call relocation.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795824673.9843261,
+  "score_before": 2114,
+  "score_after": 2114,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "Saved best stays 2114 (71.8%). Recompile of the inherited source confirmed it. Two experiments with no gain: (a) same source but D_80036B1C read as s32[3] instead of the Triple temp scored 2285 (worse). Its schedule put lui/lw of D_80036B1C after the g field stores. (b) Prologue/frame still 0x40 vs target 0x30, and the candidate emits an extra jal (func_8029DEF4+0x10c) on the NULL-retry path that the target does not have. Next step: start from saved_best (get_candidate base=\"saved_best\"), not the 2285 revision. Then check whether the NULL-retry block really calls func_80296CE0 once and whether the target's s0-s3 frame implies fewer live locals (drop f1 or the t temp). Do not reuse the func_8029E020 tail guess without checking the target of j.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795829394.873954,
+  "score_before": 2114,
+  "score_after": 2114,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Best 3645 (51%) from the cleaned-up m2c draft: float fields via byte-offset derefs, sp18/sp28 arrays. Target uses real `div` with $s0=30 set right after the first func_80113AD0 call; plain `% 30` expands to a magic multiply (wrong). A volatile divisor local (3741) adds div-by-zero guard branches, so it is wrong too. Frame is 0x58 with sdc1 saves of $fs0/$fs0f and sw $s0/$s1/$ra; the candidate's frame is not yet right. Next step: compile a source with a non-volatile divisor passed through an opaque read (e.g. via a static s32 that the compiler cannot fold) and check the frame/saves first.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795834616.3926828,
+  "score_before": 3645,
+  "score_after": 3645,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "Compiled the saved 1374 source (revision 4255ac25bbd78a410305): 1374, unchanged. Frame is 0x40 vs target 0x30, and the candidate has an extra jal func_8029DEF4+0x10c with move $a0,$zero before the jump to func_8029E020. Likely a spurious self-call from the func_8029E000 tail path; the next agent should check that path first.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795931602.2505593,
+  "score_before": 1374,
+  "score_after": 1374,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session: the saved draft is raw m2c (M2C macros, do{}while(0) wrappers, unused temps) and was never compiled by me. Notes from earlier agents: the target uses a real `div` by 30 (set $s0=30 right after the first func_80113AD0 call); plain `% 30` expands to a magic multiply and is wrong. A volatile divisor local adds div-by-zero guards and is wrong too. Frame is 0x58 with sdc1 saves of $fs0/$fs0f. Next step: write a clean version with real types (f32 fields at 0x24/0x28/0x2C of both structs), compute the two modulo-30 values once from one call each, and check the div-by-30 shape before touching the float expression order.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795938600.8921409,
+  "score_before": 2750,
+  "score_after": 2750
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "Stopping at low effort: one compile of a cleaned-up draft scored 1434, worse than saved best 1374. Why it can't get closer from this draft: the spurious `jal func_8029DEF4+0x10c` and the 0x40 frame both come from the failure-path structure (second func_80296BC0 lookup plus return func_8029E000), which this draft restructures but does not reproduce. Next step: from saved best 1374, rewrite only the NULL path as `if (s == NULL) return func_8029E000(s);` with no retry lookup, then compile once to see whether the frame drops to 0x30 and the extra jal disappears. Also restore the `*(s32*)(s+0x58)=0` store the target has.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795966154.3399138,
+  "score_before": 1374,
+  "score_after": 1374,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Tried two C rewrites with the m2c draft cleaned up (no M2C macros, direct field access). Plain rewrite with `% 30`: 4495, worse than saved 2750. Same with a `volatile s32 thirty = 30` divisor: 4576, worse; the compiler adds divide-by-zero checks (bne/break 7) that the target does not have. Both were worse than the saved best, so the saved 2750 draft stays the baseline. Next step: start from the saved 2750 candidate, not these rewrites, and try to get the target's `div $zero,$v0,$s0` with `$s0=30` set right after the first func_80113AD0 call, without a volatile check. Target uses sp18/sp28 float layout with f32 locals at 0x38-0x54.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795968928.2012312,
+  "score_before": 3645,
+  "score_after": 3645,
+  "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Saved baseline 2750 verified. Repairs on loop, record layout, signedness, and temp hoists did not improve; explicit arithmetic cleanup stayed worse (~3540). Target uses signed divide instructions (`div $zero,$v0,$s0`) with divisor 30 reused; ordinary `%30` compiled to multiply sequence, so volatile divisor/local may be needed. Avoid modifying the D_80075568 symbol: target explicitly loads its address before field reads. Frame target -0x58; baseline frame/stack slots largely match.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796079663.2111847,
+  "score_before": 2805,
+  "score_after": 2750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: released unworked so the claim is not left held. Handoff notes above still apply; the saved 1374 draft is the baseline.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796214046.0024118,
+  "score_before": 1334,
+  "score_after": 1334
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "Saved best remains 1334 (revision 174eabe6b0686a54fbfc). Tried: replacing the Triple local copy with direct D_80036B1C.a/b/c field reads gave 1669, worse. Target frame is -0x30 with only s0-s3/f20/ra saved; ours uses -0x40 due to the extra Triple local. Next step (untested): drop the duplicate `*(s32*)(s+0x58)=0` line and check whether the target's single 0x58 store matches, then try removing the Triple local without the separate field reads.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796215035.0210505,
+  "score_before": 1334,
+  "score_after": 1334,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
+ },
+ {
+  "function": "spawn_particle_with_base_velocity",
+  "text": "Best stays 1334 (saved draft with duplicate s+0x58 store removed). Tried this session: (a) dropping the Triple local, copying D_80036B1C fields directly: 1375, worse (target loads via one addiu $t2 base and uses a3/t0/t1; ours reloads through $v0 and inserts an extra lw/sw). Still open: frame -0x30 vs our -0x40, and target's single sw $zero,0x58($s0) placement. Next step (untested): keep the Triple copy but make the three field stores read from t after the 0x58 store, so the copy is scheduled into a3/t0/t1 without a stack spill.\nDirect D_80036B1C field copy without Triple local.\nScore 1375 (81.6%), worse than saved 1334.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796216821.7884297,
+  "score_before": 1334,
+  "score_after": 1334,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:40b16f328231c736227165e35b0c26b47dfbe09c21060f1831e2224ae850ae5f"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Clean rewrite, revision 896168edf1d71ceb74c6 = 1800 (from 2725). The only difference is 18 inserted divide-check instructions (break 7/6, 2x9); everything else, including s0=30 held across calls, matches. Source: static inline s32 rnd(s32 min,s32 max){s32 r=func_80113AD0(); return r%(max-min+1)+min;} called rnd(1,30) into f32; f32 dir[3] declared before pos[3]. Needs a compiler/assembler setting without division checks (user decision; untested). Don't spend compiles on source variants of the divide.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796239128.0630476,
+  "score_before": 1809,
+  "score_after": 1800,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Verified signed revision 896168edf1d71ceb74c6 at 1800. It matches all target instructions and differs solely by 18 inserted divide guards. Accepted Shadowman knowledge identifies this as a profile blocker and directs release. Compiler profile trials are unavailable in this CLI, so source edits cannot address this residual.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796260895.5248146,
+  "score_before": 1800,
+  "score_after": 1800,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified inherited saved best at score 1000. Historical signed revision 896168edf1d71ceb74c6 scored 1800 solely due to 18 inserted signed divide checks. Current CLI lacks compiler profile tools, so this known assembler setting issue cannot be addressed here.\nPrior agent changed min signed and verified both signed divides; score 1800 with only 18 inserted guard instructions. Current saved candidate is restored best score 1000.\nSigned C reproduces the two target div instructions and remainder result; compiler inserts two guard blocks.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796286919.958332,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Rechecked inherited candidate at score 1000. Its only source-level residual is two signed remainders emitted as divu with bnez/nop/break 7 guards. The target uses bare signed div. Earlier signed revisions likewise scored worse solely due to divide guard insertion. No compiler profile tools are available here; don't spend source variants on this known toolchain mismatch.\nRecompiled saved candidate; score 1000, exactly two divu + divide-guard blocks remain where target has bare div.\nNo improvement. Signed source variant historically incurred guards too.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796287866.6670725,
+  "score_before": 1800,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Rechecked inherited best at 1000; target uses bare signed div twice while sn-n64-281 emits divu plus divide guards for C signed remainder. Changing helper min from u32 to s32 produces signed div but adds overflow/divide checks and scores 1800. Prior handoffs document no source-level path; compiler profile is the likely cause. Next step: inspect compiler profile/assembler behavior for a no-divide-check option if available.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796288961.680995,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Compiled the inherited candidate at score 1000, matching the saved best. Two remaining divisions target signed `div $zero,$v0,$s0`; SN64 emits unsigned `divu` with divisor guards and break instructions. Prior notes confirm this is the same compiler/assembler profile blocker; this session exposes no compiler profile experiment tool. Existing 80 compile history and repairs did not resolve it.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796313322.1055088,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Session 2026-12-05 19:00. Baseline rechecked 1000 (rev b2273814cdea744620a1; target 75 insns, ours 81). Pure toolchain blocker: only 8 diff rows \u2014 target has div $zero,$v0,$s0 x2, ours divu x2 plus bnez $s0 / nop / break 7 after each. Historical signed-revision attempt scored 1800 with 18 inserted signed divide checks (zero + INT_MIN/-1 guards); current helper uses u32 min so remainder is unsigned. Same source reached 6 times by 3 agents. Next step: only with a no-divide-trap profile; do not retry signed helper variants under sn-n64-281.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796519002.736564,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Cannot get closer in C under sn-n64-281: baseline 1000, sole diffs are divu+bnez/break7 guards vs target bare signed div x2; signed spelling already measured 1800 (18 splitter guards). Guard insertion is late splitter/as, not source shape (RTL guard-free, sibling-verified). Needs no-divide-trap profile, unavailable in this CLI.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796519371.8909173,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Confirmed toolchain blocker, unresolvable in C under sn-n64-281. Rechecked baseline 1000 (rev f41222360f65e15aaaae): 8 diff rows only \u2014 target bare signed `div $zero,$v0,$s0` x2, ours `divu` x2 plus bnez/nop/break7 guards. Signed helper spelling previously measured 1800 (18 splitter guards). RTL is guard-free; the guard comes from the late splitter/assembler divide-trap, not source shape. Next step: only a no-divide-trap compiler profile would fix this; none is available. Not C-writable under current profile \u2014 do not burn further attempts.\nRechecked baseline unsigned helper; only divu+bnez/break7 guards differ from target bare signed div x2.\nScore stays 1000; 8 inserted/opcode rows. Signed spelling historically 1800.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796552264.4059575,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Rechecked 1000: only diff is div guard (divu+bnez/break 7 vs bare div) \u2014 known divmodsi4 zero-check profile issue per accepted knowledge. Everything else matches. Needs compiler-profile fix, not C.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796651974.38517,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Rechecked saved best = 1000; only diff is the div zero-check/overflow traps (known divmodsi4 profile issue, see accepted knowledge). Constant `% 30` folds to a mult-by-reciprocal (3225), so the divisor must stay in a register (inline helper with min/max) as the saved best does. Needs a compiler-profile fix (e.g. a no-trap div flag), not C changes.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796652923.1145065,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Rechecked saved best 1000: exact except the div zero-check traps (divu+bnez/break 7) around the two `func_80113AD0() % 30` calls \u2014 the known sn-n64-281 divmodsi4 profile issue, not C. Verified signed spelling (r % (max-min+1) with s32 min) gives 1800: it removes divu but adds the full signed overflow-trap sequence, so saved best's unsigned helper is the better near-match. Needs -ffast-math/no-div-check profile (proposal #30064771677), not C changes.\nChanged inline helper to s32 min and s32 r to force signed div.\n1000 -> 1800: divu became div, but bnez/break7 remained plus signed overflow-trap blocks. Saved best remains f412... (unsigned helper, score 1000).",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796682002.084904,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Rechecked saved best: 1000. Only the modulo lowering differs: two `div $zero,$v0,$s0` in the target versus `divu` plus zero-division trap blocks in the candidate. Historical signed spelling removes divu but scores 1800 due to the signed overflow-trap sequence; constant `% 30` folds to multiplication and scores much worse. This is the accepted sn-n64-281 divmodsi4 profile blocker, not a useful remaining C-shape search. No new C patch is justified.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796683032.2287335,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked handoff: saved best 1000, only residual is the divmodsi4 zero-check (bnez/break 7) around the two func_80113AD0() % 30 sites; target has bare div/mfhi. Accepted sn-n64-281 divmodsi4 profile blocker (needs a no-check-zero-division profile), not C spelling. Signed spelling re-tested by prior agent: 1800 (adds overflow traps); constant %30 folds to multiply and is far worse. No flag tooling in this session; no further pure-C fix indicated.\n\n[Released without compiling it once; notes not checked by a compile.] Reclaimed and released again without compiling: saved best 1000, sole residual remains the SN64 divmodsi4 zero-check guard around the two func_80113AD0() % 30 sites (target bare div/mfhi); accepted sn-n64-281 profile blocker, no C-only fix, no flag tooling in this session.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796732700.6757898,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same accepted sn-n64-281 divmodsi4 profile blocker: target has bare signed div $zero,$v0,$s0 (s0=30) + mfhi delay slot at both % sites; u32 gives divu+bnez/break 7 (1000), s32 adds break 6 overflow guard (1800). No C spelling reproduces bare div; needs -mno-check-zero-division for the unit. No propose_change action for compiler flags in this session. Not recompiled: handoff evidence already verified this baseline.",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796735140.6530004,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Asking again because cannot get closer: exact except divmodsi4 zero-check at both %30 sites (divu+bnez/break7 vs bare div). Needs -mno-check-zero-division profile; signed spelling worse (1800). No C fix under sn-n64-281 here.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796746138.2593071,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Compiled unchanged candidate this claim: score 1000, exact except both %30 sites target bare div vs candidate divu+bnez/break 7 (divmodsi4 zero-check template). Signed adds break 6 (1800 prior). Accepted profile blocker; no C fix under ordinary sn-n64-281. Needs -mno-check-zero-division profile trial via suggest/compiler_experiments (not available this session).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796747374.6458743,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Divmodsi4 trap-profile blocker: exact except divu+bnez/break7 at both %30 sites (1000); signed 1800. Needs -mno-check-zero-division profile.",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796748380.8091395,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "VERIFIED this session (attempt 30064917031, score 1000): unchanged C exact except both % divisor sites: target bare signed div $v0,$s0 vs candidate divu+bnez/nop/break7. Signed spelling 1800 (adds overflow traps). Pure divmodsi4 trap-profile blocker; no C fix under sn-n64-281.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796763191.9302483,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Deep permuter: score 1000 \u2192 1000; 0 improvements; 1601 candidates tested; 0 cached skips; 0 rejected; 912s elapsed. Current candidate families finished.",
+  "by": "restored",
+  "created_at": 1796782250.5340095,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified 1000: exact except both % sites divu+bnez/break7 vs bare signed div; signed 1800 adds overflow traps. divmodsi4 trap-profile blocker; deep permuter 1601 candidates no improvement.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796860395.7803962,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Verified this session score 1000, 75 vs 81 insns: exact except both % sites rows19/29 target bare div $v0,$s0 vs candidate divu+bnez/nop/break7 (6 inserted, 2 opcode). sn281 divmodsi4 trap-profile blocker; signed spelling 1800 per prior agents, deep permuter 1601 no improvement.\nParenthesized modulo expression (neutral, same 1000).\nNo change; diff unchanged.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796892028.4315152,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Cannot get closer in C: exact recompiled 1000; sole diff is divmodsi4 trap template vs bare target div (compiler profile issue per accepted knowledge), not C spelling.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796929403.9879715,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Re-verified: only difference is the divmodsi4 zero-check template. Target has bare `div $zero,$v0,$s0` x2; candidate has `divu` + `bnez`/`break 7` x2. Same TARGET_CHECK_ZERO_DIVISION compiler-profile blocker documented in shared knowledge (#30064771702): making the expression signed gives `div` but adds overflow traps (score 1800), unsigned gives divu. Not fixable in C; needs a compiler/flag profile change. Deep permuter already did 1601 candidates with no improvement.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796938816.6734562,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same TARGET_CHECK_ZERO_DIVISION profile blocker at both % sites: ROM has bare `div $zero,$v0,$s0`, sn-n64-281 emits divu + bnez/nop/break 7. Saved best 1000 is otherwise exact. Signed spelling gives bare div but adds overflow traps (1800). Needs -mno-check-zero-division; not a C spelling issue.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796940043.3964028,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same TARGET_CHECK_ZERO_DIVISION profile blocker at both % sites: ROM has bare `div $zero,$v0,$s0` x2 + mfhi; sn-n64-281 emits the divmodsi4 check template (zero: bnez/break 7; signed: also bne -1/lui 0x8000/break 6). Unsigned spelling gives divu + zero check (~1000), signed gives div + overflow traps (~1800). Prior 13 local-repair trials found nothing (best 2725). Not a C spelling issue; needs -mno-check-zero-division. No search_flags/try_compiler tools in this session.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796941245.1115236,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Verified this session: baseline 1000, try_local_repairs 3 trials worsened (1800). Sole diff class: SN64 divmod zero-check traps at both % sites vs ROM bare div/mfhi. Next step: recompile under -mno-check-zero-division profile; no C spelling.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796955680.6831143,
+  "score_before": 1800,
+  "score_after": 1800,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Score 1000 (86.6%). Only diffs are 2x SN64 divmod trap checks vs ROM bare signed `div`/`mfhi`: target emits `div $zero,$v0,$s0` twice with no traps; candidate emits `divu $zero,$v0,$s0` + `bnez`/`break 7` (zero-check) at both % sites. Current C uses `s32 r = func_80113AD0(); return r % (max - min + 1) + min;` but the u32 min param makes the `%` unsigned (hence divu, only zero trap). A fully signed spelling gives `div` (opcode matches) but adds signed overflow traps (bne -1/lui 0x8000/bne INT_MIN/break 6) for worse score ~1800. This is the known sn-n64-281 TARGET_CHECK_ZERO_DIVISION / trap-template profile issue (-mno-traps needed). No C spelling fixes it.\nRecompiled saved-best candidate (score 1000). Confirmed only diff is divmod zero-check traps at both % sites (divu+bnez+break7 vs bare div) with no register/stack/order diffs. Did not try C rewrites; handoff and prior notes establish this is a compiler trap-profile blocker.\nSame as saved best: score 1000, 8 differing rows total (2 opcode divu-vs-div, 6 inserted trap instructions). No improvement possible via C.",
+  "by": "opencode-iceman-contributor-free-2",
+  "created_at": 1796957514.6983793,
+  "score_before": 1800,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Changing the inline random-range helper's min argument to s32 produces both required signed DIV instructions. The only differences are 18 inserted checks. Profile tools are unavailable to test the remaining flag hypothesis.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1797035838.4610581,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:96654be0772e854fff3e5495307f3385d367e411c93b856479492b3f95169659"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Profile probe: this saved C scores 400 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 1000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1797051141.6254294,
+  "score_before": 1000,
+  "score_after": 400
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "Deep permuter: score 1000 \u2192 1000; 0 improvements; 1601 candidates tested; 0 cached skips; 0 rejected; 912s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949674695",
+  "created_at": 1796782250.5340095,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "queue_scaled_centered_sprite",
+  "text": "PC check clean (0 errors/warnings). Kept as-is for the match: *(f32*)0x20E278 is an absolute ROM float constant (half-size centring factor) that cannot be read as a named global in the split ROM, and texture/palette stay s32 because queue_sprite's matched prototype (and its callers, which pass texture/palette pointers) use s32 for them.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798648173.9561553,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4c5924aa9d8c8a3876555082f621b260466aa2d63efab1f65895245be2e85e65:b7fa2b9ebbef1d7c0f09619ec97e2bf7b57f07b09d87e3c338870c8280d0999e"
+ },
+ {
+  "function": "try_spawn_capped_effect",
+  "text": "PC check clean (0 errors/warnings). The two *(f32*)0x2164E0 / 0x2164E4 absolute ROM float constants are kept as-is: they live in an unsplit ROM segment with no named symbol, and replacing them with literals was not verified against the match. f38 (+0x38 float) and field4E semantics are still unknown; names are placeholders by offset.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798648371.2610707,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cba008145ed2247d06a3e91161471708c7a029993a8f6f7eac333ee65838983:14974d93960318da2a15094196ff001351032f054e78184876d6d8645c198435"
+ },
+ {
+  "function": "spawn_effect_2178ac_from_body_toward_camera",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. The *(f32 *)0x214620 / 0x214624 casts are genuine ROM float constants (height offset, jitter centre) kept as absolute addresses; changing them breaks the byte match, as in sibling spawn_camera_effect_with_clamped_y. No other pointer/int casts remain.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798648389.7765744,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:b7bf06dd4f9dae45165b56182ab7222ad760ef1d86e9024228f1917a18b717a0:f896015db4a813a18d3249d127e26a1ce09c365ae1a3972c672aafb0b21130ad"
  }
 ]

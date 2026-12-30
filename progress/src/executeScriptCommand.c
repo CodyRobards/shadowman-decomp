@@ -39,7 +39,7 @@ extern s16 D_8004E050;
 extern s32 D_8007DC08;
 
 void func_802BFA9C(void);
-ScriptActor *func_8029DEF4(void *, f32, s32);
+ScriptActor *spawn_particle_with_base_velocity(void *, f32, s32);
 void func_80260474(void);
 s32 task_is_active(s32);
 void decrement_actor_instance_count(s32);
@@ -86,7 +86,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_802BFA9C();
         return cmd->next;
     case 0: {
-        ScriptActor *actor = func_8029DEF4(cmd->pos, 50.0f, 0);
+        ScriptActor *actor = spawn_particle_with_base_velocity(cmd->pos, 50.0f, 0);
         D_8007C850 = actor;
         actor->unk70 = -1;
         playSound(0xaf, (s32)(uintptr_t)cmd->pos, 0);
