@@ -1,8 +1,8 @@
 s32 func_802244AC(void *, s32);
 s32 func_802383C0(void *);
-s32 func_802397D0(s32);
-s32 func_8023981C(s32);
-s32 func_802398C8(f32 *, f32 *, f32 *);
+s32 push_view_matrix(s32);
+s32 pop_view_matrix(s32);
+s32 multiply_3x4_matrices(f32 *, f32 *, f32 *);
 s32 anglesToMatrix(void *, f32 *);
 extern s32 gLoadedObject;
 extern s32 gView;
@@ -51,18 +51,18 @@ void func_802C2B4C(void *arg0)
       sp30[0] *= ((__repair_record_temp_s1 *) temp_s1)->field_30;
     }
     temp_s2 = (f32 *) (temp_s1 + 0x34);
-    func_802398C8((f32 *) (gCameraTargets + 0x80), sp10, (f32 *) (temp_s1 + 0x34));
+    multiply_3x4_matrices((f32 *) (gCameraTargets + 0x80), sp10, (f32 *) (temp_s1 + 0x34));
     if ((*((u16 *) (((char *) ((__repair_record_temp_s1 *) temp_s1)->field_64) + 0x3C))) & 8)
     {
       func_802383C0(temp_s1);
     }
-    func_802397D0(gView + 0x3C);
-    func_802398C8((f32 *) (gView + 0x3C), (f32 *) (temp_s1 + 0x34), (f32 *) (gView + 0x3C));
+    push_view_matrix(gView + 0x3C);
+    multiply_3x4_matrices((f32 *) (gView + 0x3C), (f32 *) (temp_s1 + 0x34), (f32 *) (gView + 0x3C));
     {
       s32 v80 = ((__repair_record_temp_s1 *) temp_s1)->field_80;
       gLoadedObject = v80;
       func_802244AC(temp_s1, 1);
     }
-    func_8023981C(gView + 0x3C);
+    pop_view_matrix(gView + 0x3C);
   }
 }

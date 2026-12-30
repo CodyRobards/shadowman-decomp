@@ -75,7 +75,7 @@ typedef struct {
 typedef struct { s32 indices[3]; } ChannelOrder;
 
 void func_8022F9D8(TrackRef *);
-void func_802398C8(f32 *, f32 *, f32 *);
+void multiply_3x4_matrices(f32 *, f32 *, f32 *);
 void buildRotationMatrix(f32 *, f32 *);
 void func_8023E928(Quat *, f32 *);
 void func_8023EE74(Quat *, f32 *);
@@ -318,7 +318,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
         }
         if (arg3->euler[0] != 0.0f || arg3->euler[1] != 0.0f || arg3->euler[2] != 0.0f) {
             buildRotationMatrix(arg3->euler, mtx1);
-            func_802398C8(mtx1, mtx2, mtx1);
+            multiply_3x4_matrices(mtx1, mtx2, mtx1);
             mtx1[0] = mtx2[0];
         }
     }
@@ -460,7 +460,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
         mtx2[10] += track->offset[1];
         mtx2[11] += track->offset[2];
     }
-    func_802398C8(arg4, mtx2, arg2->m);
+    multiply_3x4_matrices(arg4, mtx2, arg2->m);
     if (arg3 != NULL && arg3->weight != 0.0f) {
         func_8023EF3C(arg2->m, &qa);
         func_8023E928(&qb, arg3->euler2);
@@ -474,7 +474,7 @@ void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4,
         f = fr->time * 1.52587890625e-05f;
         func_8023F678(&quat, &qa, f);
         func_8023EE74(&qa, mtx2);
-        func_802398C8(arg4, mtx2, fr->m);
+        multiply_3x4_matrices(arg4, mtx2, fr->m);
         fr++;
     }
 }

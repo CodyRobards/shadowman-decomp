@@ -54,7 +54,7 @@ extern struct { s32 value; } gMotionAccum;
 f32 powf(f32, f32);
 void set_matrix_rot_x(f32);
 void buildYawMatrix(f32);
-void func_802398C8(f32 *, f32 *, f32 *);
+void multiply_3x4_matrices(f32 *, f32 *, f32 *);
 void transformVector(f32, f32, f32, Vec3_673F0 *, f32 *);
 inline static void scale673F0(Vec3_673F0 *v, f32 s)
 {
@@ -96,7 +96,7 @@ void func_802673F0(Obj_673F0 *obj)
   decay = powf(row->unk24, gFrameDelta);
   set_matrix_rot_x(gCamera.unk18);
   buildYawMatrix(gCamera.unk1C);
-  func_802398C8(gYawMatrix, gRotMatrix, mtx);
+  multiply_3x4_matrices(gYawMatrix, gRotMatrix, mtx);
   transformVector(row->unkC, row->unk10, row->unk14, &dir, mtx);
   s = weight673F0(row->unk24, decay);
   x = x * decay + s * dir.x;

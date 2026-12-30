@@ -40,7 +40,7 @@ typedef struct {
     f32 (*matrix)[3];
 } Sweep;
 extern Sweep gCameraSweep;
-extern f32 D_8005EA40, D_8005EA44, D_8005EA48, D_8005EA4C, gPlaneNormalY;
+extern f32 gFacePlaneY, gFacePlaneZ, gFacePlaneNegHorizLen, gFacePlaneX, gPlaneNormalY;
 extern u16 gSweepProbeFlags;
 extern SweepTransform *D_8005EA60;
 extern f32 D_8005EA64, D_8005EA68, D_8005EA6C;
@@ -53,7 +53,7 @@ extern SweepMesh *gActiveModel;
 extern void transformVector(f32, f32, f32, void *, void *);
 extern void func_8023A154(f32, f32, f32, void *, void *);
 extern s32 sweep_sphere_contacts(SweepVec *, SweepVec *, s32, s32);
-extern void func_80235F38(SweepHit *);
+extern void setup_face_plane(SweepHit *);
 extern void func_802CB820(void);
 
 void func_8023567C(Sweep *sweep, f32 bounce) {
@@ -186,13 +186,13 @@ void func_8023567C(Sweep *sweep, f32 bounce) {
             gPlaneNormalY = -gActiveModel->planes[hit->plane][1];
             sweep->planeNormal = gPlaneNormalY;
             z = D_80061968 + fz;
-            func_80235F38(hit);
+            setup_face_plane(hit);
         }
         /*A*/
-        cosYaw = D_8005EA44;
-        sinYaw = D_8005EA4C;
-        cosPitch = D_8005EA40;
-        sinPitch = D_8005EA48;
+        cosYaw = gFacePlaneZ;
+        sinYaw = gFacePlaneX;
+        cosPitch = gFacePlaneY;
+        sinPitch = gFacePlaneNegHorizLen;
         mx = dx * cosYaw + dz * -sinYaw;
         
         my = dy * cosPitch + (dx * sinYaw + dz * cosYaw) * -sinPitch;

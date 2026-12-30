@@ -16,7 +16,7 @@ f32 randomOffset(f32);                             /* extern */
 f32 randomScaled(f32);                             /* extern */
 void *spawn_effect(s32, s32, s32, f32, f32, s32); /* extern */
 M2C_UNK play_contact_sound(void *);                      /* extern */
-extern M2C_UNK D_80036B1C;
+extern M2C_UNK gParticleVelBase;
 extern f32 gSweepState[0xA3];
 extern u8 gEffectBounced;
 
@@ -31,7 +31,7 @@ void func_802B1744(void *arg0, s32 arg1) {
         sp18[1] = M2C_FIELD(&gSweepState, f32 *, 0x84) + randomOffset(temp_fs0);
         sp18[2] = M2C_FIELD(&gSweepState, f32 *, 0x88) + randomOffset(temp_fs0);
         temp_fs0_2 = randomScaled(*(f32 *)0x21696C) + *(f32 *)0x216970;
-        spawn_effect(0x34, sp18, &D_80036B1C, temp_fs0_2, randomScaled(*(f32 *)0x216974) + *(f32 *)0x216978, 3);
+        spawn_effect(0x34, sp18, &gParticleVelBase, temp_fs0_2, randomScaled(*(f32 *)0x216974) + *(f32 *)0x216978, 3);
         if (!(M2C_FIELD(arg0, const u8 *, 0x50) & 4)) {
             play_contact_sound(arg0);
             M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, const u8 *, 0x50) | 4);

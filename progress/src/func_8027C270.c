@@ -63,7 +63,7 @@ void turn_body_yaw(f32);
 s32 play_actor_anim(s32, s32);
 void func_80272314(s16, s32);
 u16 func_80273800(void);
-void func_8023204C(f32, f32, f32);
+void point_in_trigger_volume(f32, f32, f32);
 u8 func_8026F8FC(void);
 void apply_actor_damage(void);
 void func_80273E28(void);
@@ -81,7 +81,7 @@ void func_8027C270(void) {
 
     if (gActor->mAE-- <= 0) {
         gActor->mAE = 20;
-        func_8023204C(gBody->m24, gBody->m28, gBody->m2C);
+        point_in_trigger_volume(gBody->m24, gBody->m28, gBody->m2C);
         gActor->mB4 = D_8005E9E0 - *(f32 *)0x214630;
         return;
     }

@@ -1,17 +1,17 @@
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct {
     char pad0[0x1E8];
-    Vec3 v1E8;
+    Vec3 position;
     char pad1F4[0x200 - 0x1F4];
-    Vec3 v200;
-    Vec3 v20C;
+    Vec3 anglesFromPoints;
+    Vec3 targetAngles;
     char pad218[0x24C - 0x218];
-    f32 f24C;
+    f32 shakeAngle;
     char pad250[0x2F0 - 0x250];
-    Vec3 p0;
-    Vec3 q0;
+    Vec3 pointA;
+    Vec3 pointB;
     char pad308[0x37C - 0x308];
-    s32 idx;
+    s32 targetIndex;
 } SBF58;
 typedef struct { s32 a; s32 b; Vec3 *v; s32 c; s32 d; } T45930;
 
@@ -31,15 +31,25 @@ extern void func_80263CB0(void *);
 extern void calcAnglesToTarget(f32 *, f32 *, f32 *);
 extern f64 func_8011BDB0(f64);
 
+/*
+ * Camera update selected by mode D_8007C2D0. Modes 1 and 3 aim the camera
+ * at the target point table entry targetIndex (negating the computed
+ * angles), mode 4 aims from pointA to pointB and copies pointA into the
+ * camera position, mode 2 runs func_80263CB0 on the alternate camera
+ * struct, and mode 0 just runs the setup stages. Every mode ends by
+ * handing a camera struct to func_80233F78. Afterwards the shake angle
+ * at +0x24C is advanced by func_8011BDB0(phase) * amplitude twice (two
+ * decay parameter sets), decaying the amplitude at D_80045B54 to zero.
+ */
 void dispatch_camera_update(void)
 {
-    SBF58 *s_1;
-    SBF58 *s_2;
-    SBF58 *s_3;
-    SBF58 *s_4;
-    Vec3 a;
-    Vec3 b;
-    void *p;
+    SBF58 *camA;
+    SBF58 *camAlt;
+    SBF58 *camB;
+    SBF58 *camC;
+    Vec3 fromPos;
+    Vec3 toPos;
+    void *unused;
 
     switch (D_8007C2D0) {
     case 0:
@@ -50,53 +60,53 @@ void dispatch_camera_update(void)
         break;
     case 1:
         func_802D2688();
-        s_1 = &D_8007BF58;
+        camA = &D_8007BF58;
         func_802D27D0();
-        a = s_1->v1E8;
-        b = *D_80045930[s_1->idx].v;
-        calcAnglesToTarget(&a.x, &b.x, &s_1->v20C.x);
-        s_1->v20C.x = -s_1->v20C.x;
-        s_1->v20C.y = -s_1->v20C.y;
+        fromPos = camA->position;
+        toPos = *D_80045930[camA->targetIndex].v;
+        calcAnglesToTarget(&fromPos.x, &toPos.x, &camA->targetAngles.x);
+        camA->targetAngles.x = -camA->targetAngles.x;
+        camA->targetAngles.y = -camA->targetAngles.y;
         func_802D282C();
-        s_1 = (SBF58 *)&s_1->v1E8;
-        func_80233F78(s_1);
+        camA = (SBF58 *)&camA->position;
+        func_80233F78(camA);
         break;
     case 2:
-        s_2 = (SBF58 *)D_800753E8;
-        func_80263CB0(s_2);
-        func_80233F78(s_2);
+        camAlt = (SBF58 *)D_800753E8;
+        func_80263CB0(camAlt);
+        func_80233F78(camAlt);
         break;
     case 3:
         func_802D2688();
-        s_3 = &D_8007BF58;
+        camB = &D_8007BF58;
         func_802D27D0();
-        a = s_3->v1E8;
-        b = *D_80045930[s_3->idx].v;
-        calcAnglesToTarget(&a.x, &b.x, &s_3->v20C.x);
-        s_3->v20C.x = -s_3->v20C.x;
-        s_3->v20C.y = -s_3->v20C.y;
+        fromPos = camB->position;
+        toPos = *D_80045930[camB->targetIndex].v;
+        calcAnglesToTarget(&fromPos.x, &toPos.x, &camB->targetAngles.x);
+        camB->targetAngles.x = -camB->targetAngles.x;
+        camB->targetAngles.y = -camB->targetAngles.y;
         func_802D282C();
-        s_3 = (SBF58 *)&s_3->v1E8;
-        func_80233F78(s_3);
+        camB = (SBF58 *)&camB->position;
+        func_80233F78(camB);
         break;
     case 4:
         func_802D25C0();
-        s_4 = &D_8007BF58;
-        a = s_4->p0;
-        b = s_4->q0;
-        calcAnglesToTarget(&a.x, &b.x, &s_4->v200.x);
-        s_4->v200.x = -s_4->v200.x;
-        s_4->v200.y = -s_4->v200.y;
-        s_4->v1E8 = s_4->p0;
-        func_80233F78(&s_4->v1E8);
+        camC = &D_8007BF58;
+        fromPos = camC->pointA;
+        toPos = camC->pointB;
+        calcAnglesToTarget(&fromPos.x, &toPos.x, &camC->anglesFromPoints.x);
+        camC->anglesFromPoints.x = -camC->anglesFromPoints.x;
+        camC->anglesFromPoints.y = -camC->anglesFromPoints.y;
+        camC->position = camC->pointA;
+        func_80233F78(&camC->position);
         break;
     }
 
     if (D_80045B54 > 0.0f) {
-        f64 d;
-        SBF58 *t = &D_8007BF58;
-        d = t->f24C;
-        t->f24C = d + func_8011BDB0(D_80045B58) * D_80045B54;
+        f64 angleBefore;
+        SBF58 *cam = &D_8007BF58;
+        angleBefore = cam->shakeAngle;
+        cam->shakeAngle = angleBefore + func_8011BDB0(D_80045B58) * D_80045B54;
         D_80045B54 *= *(f32 *)0x218C94;
         D_80045B58 += *(f32 *)0x218C98;
         if (D_80045B54 < *(f32 *)0x218C9C) {
@@ -104,10 +114,10 @@ void dispatch_camera_update(void)
         }
     }
     if (D_80045B54 > 0.0f) {
-        f64 d;
-        SBF58 *t = &D_8007BF58;
-        d = t->f24C;
-        t->f24C = d + func_8011BDB0(D_80045B58) * D_80045B54;
+        f64 angleBefore;
+        SBF58 *cam = &D_8007BF58;
+        angleBefore = cam->shakeAngle;
+        cam->shakeAngle = angleBefore + func_8011BDB0(D_80045B58) * D_80045B54;
         D_80045B54 *= *(f32 *)0x218CA0;
         D_80045B58 += *(f32 *)0x218CA4;
         if (D_80045B54 < *(f32 *)0x218CA8) {

@@ -7,7 +7,7 @@ extern s32 D_8006A9A8;
 extern s32 D_8006A9AC;
 extern s32 D_8002D478;
 extern s32 D_8002D47C;
-void func_80242380(s32 arg0, f32 arg1, f32 arg2, s32 arg3)
+void configure_screen_fade(s32 arg0, f32 arg1, f32 arg2, s32 arg3)
 {
   f32 temp_fv0f;
   f32 temp_fv1;

@@ -33,7 +33,7 @@ extern u8 D_8007DB85[];
 #define D_20DDDC (*(f32 *)0x20DDDC)
 #define D_20DDE0 (*(f32 *)0x20DDE0)
 
-void func_80263DFC(CamState *cam) {
+void update_camera_mode5(CamState *cam) {
     Vec3f dir;
     Vec3f out;
     Vec3f r;

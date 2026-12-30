@@ -4,7 +4,7 @@ typedef struct { s32 state; s32 step; s32 count; } Data;
 typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[4]; u8 rot[0x24]; V3 old; Info *info; u8 pad68[4]; Data *data; u8 pad70[8]; s16 f78; s16 f7A; u8 pad7C[2]; u16 f7E; } Obj;
 typedef struct { u8 pad0[8]; Obj *obj; } Actor;
 s32 playSound(s32, V3 *, s32);
-s16 func_80231A5C(Obj *);
+s16 object_visibility_test(Obj *);
 void transformVector(f32, f32, f32, V3 *, void *);
 void set_flag(s32);
 s32 flag_is_set(s32);
@@ -69,7 +69,7 @@ void func_8024E8D0(Actor *arg0) {
     }
     if (kind == 2) {
     update:
-        obj->f78 = func_80231A5C(obj);
+        obj->f78 = object_visibility_test(obj);
         obj->f7E |= 1;
     }
     obj->old.x = obj->pos.x;

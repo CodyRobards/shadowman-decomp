@@ -54,7 +54,7 @@ inline static Vec3s *inline_fn(Vec3s *arg0)
   return arg0;
 }
 
-s32 func_80231A5C(Obj *obj)
+s32 object_visibility_test(Obj *obj)
 {
   s32 temp;
   Camera * *D_8005EA2C_base;

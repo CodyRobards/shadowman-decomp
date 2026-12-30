@@ -31,25 +31,26 @@ extern s16 D_800569F0;
 extern s16 D_800569F2;
 extern SpriteEntry D_80056A00[];
 void func_8021E744(u32 *);
-void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u32 *arg10)
+/* Projects a world point through the view matrix and, if the on-screen sprite is big enough and on screen, appends a sprite-list entry (and patches the caller's display word). */
+void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 fieldE, u8 fieldF, u8 field10, u8 enabled, u32 *spriteWord)
 {
     s32 *__base_D_80058E08;
   SpriteCam *cam = gView;
-  f32 zc;
-  f32 wc;
+  f32 viewZ;
+  f32 viewW;
   f32 inv;
-  f32 dz;
-  f32 sxNum;
-  f32 syNum;
-  s32 sx;
-  s32 sy;
+  f32 depthZ;
+  f32 clipX;
+  f32 clipY;
+  s32 screenX;
+  s32 screenY;
   s16 w;
   s16 h;
   s16 left;
   s16 top;
   s16 depth;
-  SpriteEntry *e;
-  if (!arg9)
+  SpriteEntry *entry;
+  if (!enabled)
   {
     return;
   }
@@ -58,24 +59,24 @@ void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, 
   {
     return;
   }
-  zc = (((D_80058E20[0][2] * x) + (D_80058E20[1][2] * y)) + (D_80058E20[2][2] * z)) + D_80058E20[3][2];
-  if (zc <= (*((f32 *) 0x200070)))
+  viewZ = (((D_80058E20[0][2] * x) + (D_80058E20[1][2] * y)) + (D_80058E20[2][2] * z)) + D_80058E20[3][2];
+  if (viewZ <= (*((f32 *) 0x200070)))
   {
     return;
   }
-  wc = (((((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)))) + ((D_80058E20[3][3]));
-  if (wc == 0.0f)
+  viewW = (((((D_80058E20[0][3] * x) + (D_80058E20[1][3] * y)) + (D_80058E20[2][3] * z)))) + ((D_80058E20[3][3]));
+  if (viewW == 0.0f)
   {
     return;
   }
-  dz = zc / wc;
-  sxNum = (((D_80058E20[0][0] * x) + (D_80058E20[1][0] * y)) + (D_80058E20[2][0] * z)) + D_80058E20[3][0];
-  syNum = (((D_80058E20[0][1] * x) + (D_80058E20[1][1] * y)) + (D_80058E20[2][1] * z)) + D_80058E20[3][1];
-  sx = (((sxNum / wc) * cam->scaleX) + cam->offX) * (*((f32 *) 0x200074));
-  sy = (((syNum / wc) * cam->scaleY) + cam->offY) * (*((f32 *) 0x200074));
-  zc = (*((f32 *) 0x200078)) / zc;
-  w = (((sizeX * cam->scaleX) * zc) * scale) * (*((f32 *) 0x200074));
-  h = (((sizeY * cam->scaleXAlt) * zc) * scale) * (*((f32 *) 0x200074));
+  depthZ = viewZ / viewW;
+  clipX = (((D_80058E20[0][0] * x) + (D_80058E20[1][0] * y)) + (D_80058E20[2][0] * z)) + D_80058E20[3][0];
+  clipY = (((D_80058E20[0][1] * x) + (D_80058E20[1][1] * y)) + (D_80058E20[2][1] * z)) + D_80058E20[3][1];
+  screenX = (((clipX / viewW) * cam->scaleX) + cam->offX) * (*((f32 *) 0x200074));
+  screenY = (((clipY / viewW) * cam->scaleY) + cam->offY) * (*((f32 *) 0x200074));
+  viewZ = (*((f32 *) 0x200078)) / viewZ;
+  w = (((sizeX * cam->scaleX) * viewZ) * scale) * (*((f32 *) 0x200074));
+  h = (((sizeY * cam->scaleXAlt) * viewZ) * scale) * (*((f32 *) 0x200074));
   if (w < 4)
   {
     return;
@@ -84,8 +85,8 @@ void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, 
   {
     return;
   }
-  left = sx - (w >> 1);
-  top = sy - (h >> 1);
+  left = screenX - (w >> 1);
+  top = screenY - (h >> 1);
   if (left >= D_800569F2)
   {
     return;
@@ -102,27 +103,24 @@ void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 arg6, 
   {
     return;
   }
-  do { if ((*((f32 *) 0x200078)) < __builtin_fabsf(dz))
+  do { if ((*((f32 *) 0x200078)) < __builtin_fabsf(depthZ))
   {
     return;
   }
-  depth = dz * (*((f32 *) 0x20007C)); } while (0);
-  func_8021E744(arg10);
-  e = &D_80056A00[(*__base_D_80058E08)];
-  *arg10 = ((*arg10) & 0xFF80FFFF) | (((((*arg10) >> 16) & 0x7F) | 2) << 16);
-  e->type = 0;
-  e->x = left;
-  e->y = top;
-  e->depth = depth;
-  e->w = w;
-  e->h = h;
-  e->unkE = arg6;
-  e->unkF = arg7;
-  e->unk10 = arg8;
-  e->unk11 = arg9;
+  depth = depthZ * (*((f32 *) 0x20007C)); } while (0);
+  func_8021E744(spriteWord);
+  entry = &D_80056A00[(*__base_D_80058E08)];
+  *spriteWord = ((*spriteWord) & 0xFF80FFFF) | (((((*spriteWord) >> 16) & 0x7F) | 2) << 16);
+  entry->type = 0;
+  entry->x = left;
+  entry->y = top;
+  entry->depth = depth;
+  entry->w = w;
+  entry->h = h;
+  entry->unkE = fieldE;
+  entry->unkF = fieldF;
+  entry->unk10 = field10;
+  entry->unk11 = enabled;
   D_80058E0C += 6;
   (*__base_D_80058E08)++;
 }
-
-
-

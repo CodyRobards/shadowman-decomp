@@ -4,7 +4,7 @@ f32 randomScaled(f32);
 void transform_motion_point(void *, s32, void *, void *);
 s32 spawn_effect(s32, f32 *, f32 *, f32, f32, s32);
 s32 spawn_scatter_particle(f32 *, f32 *, s32, f32, s32);
-extern char D_80036B1C[];
+extern char gParticleVelBase[];
 extern f32 D_8007DB88[];
 
 void func_802A2098(void *arg0)
@@ -19,7 +19,7 @@ void func_802A2098(void *arg0)
     s32 idx;
 
     k = *(f32 *)0x215FC8;
-    transform_motion_point(*(s32 *)((char *)arg0 + 0x44), *(s32 *)((char *)arg0 + 0x6C), D_80036B1C, arg0);
+    transform_motion_point(*(s32 *)((char *)arg0 + 0x44), *(s32 *)((char *)arg0 + 0x6C), gParticleVelBase, arg0);
     sp28[0] = *(f32 *)((char *)arg0 + 0) + randomOffset(k);
     sp28[1] = *(f32 *)((char *)arg0 + 4) + randomOffset(k);
     sp28[2] = *(f32 *)((char *)arg0 + 8) + randomOffset(k);

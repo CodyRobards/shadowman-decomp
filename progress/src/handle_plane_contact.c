@@ -14,7 +14,7 @@ typedef struct { f32 x, y, z; } Vec3b;
 extern Vec3b gLevelOrigin;
 typedef struct { u8 pad00[0x80]; f32 x, y, z; } D6A510_t;
 extern D6A510_t gSweepState;
-extern f32 D_80036B1C;
+extern f32 gParticleVelBase;
 typedef struct { f32 f[4]; } Vec4;
 
 /**
@@ -74,7 +74,7 @@ void handle_plane_contact(void *effect, s32 contactType, void *contact)
       hitPos.z += randomOffset(temp_f20);
       temp_f21_arm = randomScaled(*(f32 *)0x216358) + *(f32 *)0x21635C;
       temp_f20_2 = *(f32 *)0x216360;
-      spawn_scaled_particle(&hitPos.x, &D_80036B1C, temp_f21_arm, randomScaled(temp_f20_2) + temp_f20_2);
+      spawn_scaled_particle(&hitPos.x, &gParticleVelBase, temp_f21_arm, randomScaled(temp_f20_2) + temp_f20_2);
       *(s32 *)((char *)effect + 0x30) = 0;
       return;
     }
@@ -83,7 +83,7 @@ void handle_plane_contact(void *effect, s32 contactType, void *contact)
     hitPos.y += randomOffset(temp_f20_3);
     hitPos.z += randomOffset(temp_f20_3);
     temp_f20_3 = randomScaled(*(f32 *)0x216368) + *(f32 *)0x21636C;
-    spawn_effect(0x2D, &hitPos.x, &D_80036B1C, temp_f20_3, randomScaled(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
+    spawn_effect(0x2D, &hitPos.x, &gParticleVelBase, temp_f20_3, randomScaled(*(f32 *)0x216370) + *(f32 *)0x216374, 1);
     *(s32 *)((char *)effect + 0x30) = 0;
     return;
   }

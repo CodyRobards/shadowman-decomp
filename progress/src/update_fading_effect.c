@@ -12,7 +12,7 @@ typedef struct { f32 x, y, z; } Vec3;
 typedef struct { f32 w, x, y, z; } Quat;
 typedef struct { char pad0[0x24]; Vec3 v24; } D75568_t;
 extern D75568_t gCamera;
-extern Vec3 D_80036B1C;
+extern Vec3 gParticleVelBase;
 extern f32 gEffectDelta;
 typedef struct {
     char pad0[0x2C];
@@ -72,13 +72,13 @@ void update_fading_effect(S_update_fading_effect_rec *r) {
         burstPos.x -= r->direction.x * 2.0f;
         burstPos.y -= r->direction.y * 2.0f;
         burstPos.z -= r->direction.z * 2.0f;
-        spawn_effect(0x46, (s32)&burstPos, (s32)&D_80036B1C, 8.0f, randomScaled(0.15f) + 0.15f, 1);
+        spawn_effect(0x46, (s32)&burstPos, (s32)&gParticleVelBase, 8.0f, randomScaled(0.15f) + 0.15f, 1);
         for (i = 0; i < 3; i++) {
             jitteredPos = burstPos;
             jitteredPos.x += randomOffset(75.0f);
             jitteredPos.y += randomOffset(75.0f);
             jitteredPos.z += randomOffset(75.0f);
-            spawn_effect(0x46, (s32)&jitteredPos, (s32)&D_80036B1C, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
+            spawn_effect(0x46, (s32)&jitteredPos, (s32)&gParticleVelBase, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
         }
         r->state++;
     }
@@ -88,7 +88,7 @@ void update_fading_effect(S_update_fading_effect_rec *r) {
     }
     if (r->lifeRemaining <= 0.0f) {
         if (r->state == 0) {
-            r->rotation = D_80036B1C;
+            r->rotation = gParticleVelBase;
             r->state++;
             r->lifeTotal = 20.0f;
             r->lifeRemaining = 20.0f;

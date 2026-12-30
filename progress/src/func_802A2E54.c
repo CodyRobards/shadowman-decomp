@@ -21,7 +21,7 @@ s32 func_80222D10(void *, u32, s32, void *, void *);
 void transform_motion_point(void *, s32, Vec3f *, Vec3f *);
 s32 acquireObject(s32);
 extern Texture *gLoadedObject;
-extern Vec3f D_80036B1C;
+extern Vec3f gParticleVelBase;
 extern Texture D_80036B9C;
 extern u8 gCameraMotion[];
 extern GameState gEffectState;
@@ -45,7 +45,7 @@ void func_802A2E54(Spark *arg0) {
     f32 life;
     f32 alphaStep;
 
-    transform_motion_point(gCameraMotion, arg0->bone, &D_80036B1C, &pos);
+    transform_motion_point(gCameraMotion, arg0->bone, &gParticleVelBase, &pos);
     arg0->vel.x += (pos.x - arg0->pos.x) * 0.012f * gEffectState.dt;
     arg0->vel.y += (pos.y - arg0->pos.y) * 0.012f * gEffectState.dt;
     arg0->vel.z += (pos.z - arg0->pos.z) * 0.012f * gEffectState.dt;

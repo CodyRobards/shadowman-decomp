@@ -1,4 +1,4 @@
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern s32 D_80036B20;
 extern s32 D_80036B24;
 extern u32 D_8007BAE0;
@@ -24,7 +24,7 @@ void *func_802A16D4(void *arg0, s32 arg1, f32 arg2) {
         scale = *(f32 *)0x215F8C;
         D_8007BAE0 = count + 1;
         *(s8 *)(s0 + 0x73) = 0;
-        *(Words3 *)(s0 + 0x24) = *(Words3 *)&D_80036B1C;
+        *(Words3 *)(s0 + 0x24) = *(Words3 *)&gParticleVelBase;
         *(s32 *)(s0 + 0x1C) = 0;
         *(s32 *)(s0 + 0x6C) = 0;
         *(s32 *)(s0 + 0x58) = 0;

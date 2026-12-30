@@ -1,4 +1,4 @@
-void func_802398C8(f32 *arg0, f32 *arg1, f32 *arg2) {
+void multiply_3x4_matrices(f32 *arg0, f32 *arg1, f32 *arg2) {
     u32 j;
     u32 base;
     f32 a0;

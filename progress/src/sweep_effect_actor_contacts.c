@@ -64,14 +64,14 @@ typedef struct {
 extern u32 gEffectContactCount;
 extern S2 *gActor;
 extern Ent gEffectContacts[];
-extern void *D_8007BD38;
+extern void *gEffectContactList;
 extern s32 gEffectContactIndex;
 extern Vec3f gEffectContactPos;
 extern Ply *gCurEffectOwner;
 extern f32 gEffectDelta;
 s32 func_80241504(Vec3f *, Vec3f *, s32, Vec3f *, f32);
 
-void func_802A706C(s32 arg0, Arg1 *arg1)
+void sweep_effect_actor_contacts(s32 arg0, Arg1 *arg1)
 {
     Ply *pl;
     S2 *s2;
@@ -108,13 +108,13 @@ void func_802A706C(s32 arg0, Arg1 *arg1)
     s22 = s2->m10C;
     if (s22 == NULL) {
         gEffectContactPos = arg1->pos;
-        D_8007BD38 = NULL;
+        gEffectContactList = NULL;
         if (s4->m1C != NULL) {
             s4->m1C(pl, 1, arg0);
         }
         return;
     }
-    D_8007BD38 = s22;
+    gEffectContactList = s22;
     fs0 = *(f32 *)0x2162FC;
     if (gActor->m40 == 0x38) {
         fs0 = *(f32 *)0x216300;

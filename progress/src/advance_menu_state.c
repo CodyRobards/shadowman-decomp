@@ -13,7 +13,7 @@ static inline Node9BF8 *advance9BF8(Obj9BF8 *o) {
     return n;
 }
 
-Node9BF8 *func_80229BF8(Obj9BF8 *o) {
+Node9BF8 *advance_menu_state(Obj9BF8 *o) {
     Node9BF8 *node = o->cur;
 
     if (o->flags & 0x100) {

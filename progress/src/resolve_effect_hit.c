@@ -3,65 +3,72 @@ typedef struct { u8 pad0[0x28]; f32 bounce; u8 pad2C[7]; u8 flags; u8 pad34[0x1C
 typedef struct { u8 pad0[8]; EffectType *types; } EffectBank;
 typedef struct { u8 pad0[0x44]; s32 type; u8 pad48[8]; u8 flags; u8 pad51[3]; Vec3f pos; u8 pad60[0xC]; Vec3f vel; } Effect;
 typedef struct { s32 unk0; s32 mesh; s32 face; Vec3f pos; u8 pad18[8]; f32 fraction; } Hit;
-extern Vec3f D_80036B1C;
-extern f32 D_8005EA40;
-extern f32 D_8005EA44;
-extern f32 D_8005EA48;
-extern f32 D_8005EA4C;
+extern Vec3f gParticleVelBase;
+extern f32 gFacePlaneY;
+extern f32 gFacePlaneZ;
+extern f32 gFacePlaneNegHorizLen;
+extern f32 gFacePlaneX;
 extern s32 gActiveModel;
 extern s8 gEffectBounced;
 extern EffectBank *gCurEffectClass;
 extern Vec3f D_8007DB88;
 void play_effect_sound(Effect *, s32);
-void func_80235F38(s32);
+void setup_face_plane(s32);
 
+/**
+ * Handles an effect's collision with a level face. If the effect type does not bounce (flag 2 clear),
+ * the effect stops at the hit point with zero velocity. Otherwise it advances to the hit fraction,
+ * reflects its direction off the face plane set up by setup_face_plane, continues for the remaining
+ * step with the type's bounce factor applied to the new velocity, plays hit sound 3 unless flag 4
+ * suppresses it, and marks the effect as bounced for this frame.
+ */
 void resolve_effect_hit(Effect *effect, Hit *hit)
 {
-    Vec3f from;
-    Vec3f to;
-    Vec3f dir;
-    f32 dx, dy, dz;
-    f32 len, rem, done, bounce;
-    f32 x, y, z, a, b, c;
+    Vec3f stepStart;
+    Vec3f stepEnd;
+    Vec3f moveDir;
+    f32 stepX, stepY, stepZ;
+    f32 stepLen, remainLen, travelLen, bounceFactor;
+    f32 reflX, reflY, reflZ, sideComp, normalComp, crossComp;
 
     if (!(gCurEffectClass->types[effect->type].flags & 2)) {
         effect->pos = hit->pos;
-        effect->vel = D_80036B1C;
+        effect->vel = gParticleVelBase;
     }
     if (gCurEffectClass->types[effect->type].flags & 2) {
-        to = effect->pos;
-        from = to;
-        dx = effect->vel.x * D_8007DB88.y;
-        dy = effect->vel.y * D_8007DB88.y;
-        dz = effect->vel.z * D_8007DB88.y;
-        to.x += dx; to.y += dy; to.z += dz;
- len = sqrtf(dx * dx + dy * dy + dz * dz);
-        dir.x = effect->vel.x / len;
-        dir.y = effect->vel.y / len;
-        dir.z = effect->vel.z / len;
-        done = hit->fraction * len;
-        effect->pos.x += dir.x * done;
-        effect->pos.y += dir.y * done;
-        effect->pos.z += dir.z * done;
-        bounce = gCurEffectClass->types[effect->type].bounce;
-        rem = len - done;
+        stepEnd = effect->pos;
+        stepStart = stepEnd;
+        stepX = effect->vel.x * D_8007DB88.y;
+        stepY = effect->vel.y * D_8007DB88.y;
+        stepZ = effect->vel.z * D_8007DB88.y;
+        stepEnd.x += stepX; stepEnd.y += stepY; stepEnd.z += stepZ;
+ stepLen = sqrtf(stepX * stepX + stepY * stepY + stepZ * stepZ);
+        moveDir.x = effect->vel.x / stepLen;
+        moveDir.y = effect->vel.y / stepLen;
+        moveDir.z = effect->vel.z / stepLen;
+        travelLen = hit->fraction * stepLen;
+        effect->pos.x += moveDir.x * travelLen;
+        effect->pos.y += moveDir.y * travelLen;
+        effect->pos.z += moveDir.z * travelLen;
+        bounceFactor = gCurEffectClass->types[effect->type].bounce;
+        remainLen = stepLen - travelLen;
         gActiveModel = hit->mesh;
-        func_80235F38(hit->face);
-        x = dir.x; y = dir.y; z = dir.z;
- a = x*D_8005EA44 + z*-D_8005EA4C;
- b = y*D_8005EA40 + (x*D_8005EA4C + z*D_8005EA44)*-D_8005EA48;
- c = y*D_8005EA48 + (x*D_8005EA4C + z*D_8005EA44)*D_8005EA40;
- b = -b;
- x = a*D_8005EA44 + (b*-D_8005EA48 + c*D_8005EA40)*D_8005EA4C;
- y = b*D_8005EA40 + c*D_8005EA48;
- z = a*-D_8005EA4C + (b*-D_8005EA48 + c*D_8005EA40)*D_8005EA44;
+        setup_face_plane(hit->face);
+        reflX = moveDir.x; reflY = moveDir.y; reflZ = moveDir.z;
+ sideComp = reflX*gFacePlaneZ + reflZ*-gFacePlaneX;
+ normalComp = reflY*gFacePlaneY + (reflX*gFacePlaneX + reflZ*gFacePlaneZ)*-gFacePlaneNegHorizLen;
+ crossComp = reflY*gFacePlaneNegHorizLen + (reflX*gFacePlaneX + reflZ*gFacePlaneZ)*gFacePlaneY;
+ normalComp = -normalComp;
+ reflX = sideComp*gFacePlaneZ + (normalComp*-gFacePlaneNegHorizLen + crossComp*gFacePlaneY)*gFacePlaneX;
+ reflY = normalComp*gFacePlaneY + crossComp*gFacePlaneNegHorizLen;
+ reflZ = sideComp*-gFacePlaneX + (normalComp*-gFacePlaneNegHorizLen + crossComp*gFacePlaneY)*gFacePlaneZ;
 
-        effect->pos.x += x * rem * bounce;
-        effect->pos.y += y * rem * bounce;
-        effect->pos.z += z * rem * bounce;
-        effect->vel.x = x * len * bounce;
-        effect->vel.y = y * len * bounce;
-        effect->vel.z = z * len * bounce;
+        effect->pos.x += reflX * remainLen * bounceFactor;
+        effect->pos.y += reflY * remainLen * bounceFactor;
+        effect->pos.z += reflZ * remainLen * bounceFactor;
+        effect->vel.x = reflX * stepLen * bounceFactor;
+        effect->vel.y = reflY * stepLen * bounceFactor;
+        effect->vel.z = reflZ * stepLen * bounceFactor;
         if (!(effect->flags & 4)) {
             play_effect_sound(effect, 3);
         }

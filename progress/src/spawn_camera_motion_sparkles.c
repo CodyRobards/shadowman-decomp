@@ -16,7 +16,7 @@ u8 width , height ;
 EffectTexture947 ;
 extern u8 gCameraMotion [ ] ;
 extern s32 * D_80036AA8 [ ] ;
-extern EffectVector947 D_80036B1C ;
+extern EffectVector947 gParticleVelBase ;
 extern u8 effectColor [ ] ;
 extern EffectTexture947 * gLoadedObject [ ] ;
 extern EffectVector947 * gView ;
@@ -58,7 +58,7 @@ float temp ;
 do {
 gLoadedObject [ 0 ] = acquireObject ( 0x1C ) ;
 if ( gLoadedObject [ 0 ] != NULL ) {
-transform_motion_point ( gCameraMotion , * D_80036AA8 [ part ] , & D_80036B1C , & origin ) ;
+transform_motion_point ( gCameraMotion , * D_80036AA8 [ part ] , & gParticleVelBase , & origin ) ;
 count = 2 ;
 do {
 point = origin ;

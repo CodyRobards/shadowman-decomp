@@ -1,6 +1,6 @@
 void transform_motion_point(void *, s32, void *, void *);
 void *spawn_particle();
-extern char D_80036B1C[];
+extern char gParticleVelBase[];
 extern char D_80036C50[];
 extern char D_80036C48[];
 extern char D_80036C40[];
@@ -19,7 +19,7 @@ void *spawn_effect_once(u32 arg0, s32 arg1) {
         *temp_v1 = 1;
         switch (arg0) {
             case 2:
-                var_s0 = spawn_particle(D_80036B1C, 0, D_80036C58);
+                var_s0 = spawn_particle(gParticleVelBase, 0, D_80036C58);
                 if (var_s0 != NULL) {
                     f = *(f32 *)0x216228;
                     *(f32 *)((char *)var_s0 + 0x54) = f;
@@ -27,7 +27,7 @@ void *spawn_effect_once(u32 arg0, s32 arg1) {
                 }
                 break;
             case 1:
-                var_s0 = spawn_particle(D_80036B1C, 0, D_80036C50);
+                var_s0 = spawn_particle(gParticleVelBase, 0, D_80036C50);
                 if (var_s0 != NULL) {
                     f = *(f32 *)0x21622C;
                     *(f32 *)((char *)var_s0 + 0x54) = f;
@@ -35,7 +35,7 @@ void *spawn_effect_once(u32 arg0, s32 arg1) {
                 }
                 break;
             case 8:
-                var_s0 = spawn_particle(D_80036B1C, 0, D_80036C40);
+                var_s0 = spawn_particle(gParticleVelBase, 0, D_80036C40);
                 if (var_s0 != NULL) {
                     f = *(f32 *)0x21622C;
                     *(f32 *)((char *)var_s0 + 0x54) = f;
@@ -43,13 +43,13 @@ void *spawn_effect_once(u32 arg0, s32 arg1) {
                 }
                 break;
             case 4:
-                var_s0 = spawn_particle(D_80036B1C, 0, D_80036C48);
+                var_s0 = spawn_particle(gParticleVelBase, 0, D_80036C48);
                 break;
         }
         if (var_s0 != NULL) {
             *((s8 *)var_s0 + 0x73) = 0;
             *(s32 *)((char *)var_s0 + 0x6C) = arg1;
-            transform_motion_point(gCameraMotion, arg1, D_80036B1C, var_s0);
+            transform_motion_point(gCameraMotion, arg1, gParticleVelBase, var_s0);
         }
     }
     return var_s0;

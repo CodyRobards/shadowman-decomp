@@ -1,8 +1,8 @@
 s32 func_802244AC();
 s32 func_802383C0();
-s32 func_802397D0();
-s32 func_8023981C();
-s32 func_802398C8();
+s32 push_view_matrix();
+s32 pop_view_matrix();
+s32 multiply_3x4_matrices();
 s32 func_8023B094();
 s32 func_8026CB44();
 s32 acquireObject();
@@ -34,7 +34,7 @@ typedef struct {
     u8 spD0[0x30];
 } Stack;
 
-void func_802AF97C(s8 *arg0) {
+void draw_state3_effect_and_child_sprites(s8 *arg0) {
     Stack st;
     f32 temp_f0;
     f32 limit;
@@ -81,7 +81,7 @@ void func_802AF97C(s8 *arg0) {
         p = *(u8 **)(tex + 0x28);
         i = 0;
         if (*(u16 *)(tex + 0x3A) != 0) {
-            u32 v_a1;
+            u32 vertexAlphaValue;
             p += 5;
             scale_1 = *(f32 *)0x216820;
             lim2 = *(f32 *)0x216824;
@@ -89,14 +89,14 @@ void func_802AF97C(s8 *arg0) {
                 p[i * 8 + 2] = 0xFF;
                 temp_f0 = (*(f32 *)(arg0 + 0x30) / *(f32 *)(arg0 + 0x2C)) * scale_1;
                 if (!(lim2 <= temp_f0)) {
-                    v_a1 = (s32)temp_f0;
-                    p[i * 8 + -1] = v_a1;
+                    vertexAlphaValue = (s32)temp_f0;
+                    p[i * 8 + -1] = vertexAlphaValue;
                 } else {
-                    v_a1 = (s32)(temp_f0 - lim2) | 0x80000000;
-                    p[i * 8 + -1] = v_a1;
+                    vertexAlphaValue = (s32)(temp_f0 - lim2) | 0x80000000;
+                    p[i * 8 + -1] = vertexAlphaValue;
                 }
-                p[i * 8 + 1] = v_a1;
-                p[i * 8] = v_a1;
+                p[i * 8 + 1] = vertexAlphaValue;
+                p[i * 8] = vertexAlphaValue;
                 i++;
             } while (i < *(u16 *)(tex + 0x3A));
         }
@@ -108,27 +108,27 @@ void func_802AF97C(s8 *arg0) {
         if (st.sp90 == 0) {
             return;
         }
-        func_802397D0(gView + 0x3C);
+        push_view_matrix(gView + 0x3C);
         func_8023B094(st.sp10);
-        func_802398C8(st.sp44, st.spA0, st.spD0);
-        func_802398C8(gView + 0x3C, st.spD0, gView + 0x3C);
+        multiply_3x4_matrices(st.sp44, st.spA0, st.spD0);
+        multiply_3x4_matrices(gView + 0x3C, st.spD0, gView + 0x3C);
         func_802383C0(st.sp10);
         gLoadedObject = st.sp90;
         func_802244AC(st.sp10, 1);
-        func_8023981C(gView + 0x3C);
+        pop_view_matrix(gView + 0x3C);
         st.sp28.m2C = -*(f32 *)(arg0 + 0x88) * *(f32 *)0x216828;
         scale_2 = *(f32 *)0x21682C;
         st.spA0[0] = *(f32 *)(arg0 + 0x20) * scale_2;
         st.spA0[4] = *(f32 *)(arg0 + 0x20) * scale_2;
         st.spA0[8] = *(f32 *)(arg0 + 0x20) * scale_2;
-        func_802397D0(gView + 0x3C);
+        push_view_matrix(gView + 0x3C);
         func_8023B094(st.sp10);
-        func_802398C8(st.sp44, st.spA0, st.spD0);
-        func_802398C8(gView + 0x3C, st.spD0, gView + 0x3C);
+        multiply_3x4_matrices(st.sp44, st.spA0, st.spD0);
+        multiply_3x4_matrices(gView + 0x3C, st.spD0, gView + 0x3C);
         func_802383C0(st.sp10);
         gLoadedObject = st.sp90;
         func_802244AC(st.sp10, 1);
-        func_8023981C(gView + 0x3C);
+        pop_view_matrix(gView + 0x3C);
     }
     list = *(s32 **)(arg0 + 0xC);
     if (list != NULL) {

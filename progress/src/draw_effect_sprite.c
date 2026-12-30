@@ -12,10 +12,15 @@ extern Tex_9FE00 *gLoadedObject;
 extern s32 D_8005276C;
 typedef struct { f32 x, y; u8 pad8[4]; f32 cx, cy; u8 pad14[0x3C]; f32 total; f32 left; u8 pad58[0x14]; s32 tex; } Obj_9FE00;
 
+/**
+ * Effect sprite draw: jitters the sprite centre, counts down its remaining lifetime, and draws it at a
+ * position circling the centre (radius proportional to remaining life) with alpha fading in/out over
+ * the life, plus a faint jittered ghost pass while young.
+ */
 void draw_effect_sprite(Obj_9FE00 *o)
 {
   u32 alpha;
-  f32 t, r, x, y, sx, sy, dx, dy;
+  f32 fadeT, r, x, y, sx, sy, dx, dy;
 
   o->x = o->cx + randomOffset(4.5f);
   o->y = o->cy + randomOffset(4.5f);
@@ -25,12 +30,12 @@ void draw_effect_sprite(Obj_9FE00 *o)
   }
   gLoadedObject = acquireObject(o->tex);
   if (gLoadedObject != NULL) {
-    t = o->left;
-    if (t > 100.0f) {
-      t -= 100.0f;
-      alpha = 80.0f - t * 0.79999995f;
+    fadeT = o->left;
+    if (fadeT > 100.0f) {
+      fadeT -= 100.0f;
+      alpha = 80.0f - fadeT * 0.79999995f;
     } else {
-      alpha = t * 0.79999995f;
+      alpha = fadeT * 0.79999995f;
     }
     r = o->left / o->total * 16.0f;
     x = o->x - math_sin((f32)(D_8005276C * 4) * 0.017453294f) * r;

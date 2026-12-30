@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_80231A5C(void *);                          /* extern */
+u16 object_visibility_test(void *);                          /* extern */
 s32 func_802329F0(void *, f32, M2C_UNK);            /* extern */
 s32 point_hits_box_list(void *, f32, M2C_UNK);            /* extern */
 M2C_UNK func_80234CDC();                            /* extern */
 M2C_UNK func_80234CE8(void *, s32);                 /* extern */
-M2C_UNK func_802397D0(void *);              /* extern */
-M2C_UNK func_8023981C(void *);                      /* extern */
+M2C_UNK push_view_matrix(void *);              /* extern */
+M2C_UNK pop_view_matrix(void *);                      /* extern */
 M2C_UNK func_80239864(M2C_UNK *, void *);           /* extern */
 M2C_UNK buildYawMatrix(f32);                         /* extern */
-M2C_UNK func_8023AF20(void *);              /* extern */
-M2C_UNK func_8023AFD0(void *);                      /* extern */
+M2C_UNK draw_object_model(void *);              /* extern */
+M2C_UNK advance_object_animation(void *);                      /* extern */
 M2C_UNK func_8023B094(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
 M2C_UNK func_8023DD00(void *, void *);              /* extern */
@@ -251,7 +251,7 @@ void func_80276424(Obj *arg0) {
             func_80246720(gActor->m10C, a);
             func_8023DD00(a, gActor->m10C);
         }
-        func_8023AFD0(a);
+        advance_object_animation(a);
     }
 part2:
     if (gUpdateFlags & 2) {
@@ -273,7 +273,7 @@ part2:
         } else {
             D_8007B09C = point_hits_box_list(a, a->model->m12, 5);
         }
-        a->m78 = func_80231A5C(a);
+        a->m78 = object_visibility_test(a);
         if (a->pos[0] + a->pos[1] + a->pos[2] == 0.0f) {
             D_8007B09C = 1;
             a->m78 = 2;
@@ -290,7 +290,7 @@ part2:
             if (gActor->m44 & 0x10) {
                 goto end;
             }
-            func_802397D0(a->mtx);
+            push_view_matrix(a->mtx);
             buildYawMatrix(a->m1C);
             func_80239864(&gYawMatrix, a->mtx);
             a->mtx[9] = a->pos[0];
@@ -308,7 +308,7 @@ part2:
                 func_80277F10();
                 break;
             }
-            func_8023981C(a->mtx);
+            pop_view_matrix(a->mtx);
             gActor->m48 |= 2;
             if (gActor->m3B == 0 && (set_state_if_anim_done(gActor->m3B) & 0xFF) == 1) {
                 gActor->m44 |= 4;
@@ -322,7 +322,7 @@ part2:
             if (gActor->m44 & 0x10) {
                 goto end;
             }
-            func_8023AF20(a);
+            draw_object_model(a);
             p = gActor;
             p->m48 |= 2;
             if (p->m44 & 4) {

@@ -6,9 +6,14 @@ extern XView *gView;
 extern SVtx *gTransitionPositions;
 extern XVtx *gTransitionPoints;
 
-s32 func_802249B0(XModel *model, u16 first, u16 count, u8 project)
+/**
+ * Transforms count s16 model vertices starting at first by the view matrix into the transition point
+ * array, optionally projecting them to screen positions and computing frustum clip flags per vertex.
+ * Returns 0 if every vertex is clipped, 1 if all are inside, and 2 if the range is partially clipped.
+ */
+s32 transform_and_project_vertices(XModel *model, u16 first, u16 count, u8 project)
 {
-    XVtx *out = gTransitionPoints;
+    XVtx *transformed = gTransitionPoints;
     XView *view = gView;
     SVtx *v = &model->verts[first];
     f32 aspect = view->aspect;
@@ -16,19 +21,19 @@ s32 func_802249B0(XModel *model, u16 first, u16 count, u8 project)
     f32 m00 = m[0][0], m01 = m[0][1], m02 = m[0][2], tx = m[3][0];
     f32 m10 = m[1][0], m11 = m[1][1], m12 = m[1][2], ty = m[3][1];
     f32 m20 = m[2][0], m21 = m[2][1], m22 = m[2][2], tz = m[3][2];
-    s16 orF = 0;
+    s16 orFlags = 0;
     s32 i, f;
     f32 vx, vy, vz, x, y, z;
 
     if (project) {
-        s16 andF = 0xFF;
-        SVtx *scr = gTransitionPositions;
+        s16 andFlags = 0xFF;
+        SVtx *screenVerts = gTransitionPositions;
         f32 sx = view->sx;
         f32 sy = view->sy;
         f32 ox = view->ox;
         f32 oy = view->oy;
 
-        for (i = 0; i < count; i++, v++, out++, scr++) {
+        for (i = 0; i < count; i++, v++, transformed++, screenVerts++) {
             vx = v->x;
             vy = v->y;
             vz = v->z;
@@ -40,24 +45,24 @@ s32 func_802249B0(XModel *model, u16 first, u16 count, u8 project)
             y = vx * m10 + vy * m11 + vz * m12 + ty;
             if (z < y) f |= 8;
             if (y < -z) f |= 4;
-            andF &= f;
-            orF |= f;
+            andFlags &= f;
+            orFlags |= f;
             y *= aspect;
-            out->x = x;
-            out->y = y;
-            out->z = z;
-            out->flags = f;
+            transformed->x = x;
+            transformed->y = y;
+            transformed->z = z;
+            transformed->flags = f;
             if (z < 1.0f) z = 0.0f;
             else z = 1.0f / z;
-            scr->x = x * sx * z + ox;
-            scr->y = y * sy * z + oy;
-            scr->z = z;
+            screenVerts->x = x * sx * z + ox;
+            screenVerts->y = y * sy * z + oy;
+            screenVerts->z = z;
         }
-        if (andF) return 0;
-        if (!orF) return 1;
+        if (andFlags) return 0;
+        if (!orFlags) return 1;
         return 2;
     }
-    for (i = 0; i < count; i++, v++, out++) {
+    for (i = 0; i < count; i++, v++, transformed++) {
         vx = v->x;
         vy = v->y;
         vz = v->z;
@@ -65,10 +70,10 @@ s32 func_802249B0(XModel *model, u16 first, u16 count, u8 project)
         y = vx * m10 + vy * m11 + vz * m12 + ty;
         z = vx * m20 + vy * m21 + vz * m22 + tz;
         y *= aspect;
-        out->x = x;
-        out->y = y;
-        out->z = z;
-        out->flags = 0;
+        transformed->x = x;
+        transformed->y = y;
+        transformed->z = z;
+        transformed->flags = 0;
     }
     return 1;
 }

@@ -58,7 +58,7 @@ extern TrailVec D_80036E18;
 extern TrailVertex *alloc_vertices(s32);
 extern void func_80222D10(TrailVertex *, s32, s32, u8 *, TrailVec *);
 extern f32 randomOffset(f32);
-extern void func_802398C8(TrailMatrix *, f32 (*)[4], TrailMatrix *);
+extern void multiply_3x4_matrices(TrailMatrix *, f32 (*)[4], TrailMatrix *);
 extern void func_80239A94(f32);
 extern void draw_object(TrailRender *, s32, s32, s32);
 extern u8 *acquireObject(s32);
@@ -148,7 +148,7 @@ void func_802B5D68(TrailObject *obj)
   step.y = delta.y * 0.03125f;
   step.z = delta.z * 0.03125f;
   func_80239A94(obj->angle + 90.0f);
-  func_802398C8(&render.basis, D_8002D3C0, &render.basis);
+  multiply_3x4_matrices(&render.basis, D_8002D3C0, &render.basis);
   side[0].x = D_80036E0C.x * render.basis.m[0][0] + D_80036E0C.y * render.basis.m[0][1] + D_80036E0C.z * render.basis.m[0][2];
   side[0].y = D_80036E0C.x * render.basis.m[1][0] + D_80036E0C.y * render.basis.m[1][1] + D_80036E0C.z * render.basis.m[1][2];
   side[0].z = D_80036E0C.x * render.basis.m[2][0] + D_80036E0C.y * render.basis.m[2][1] + D_80036E0C.z * render.basis.m[2][2];

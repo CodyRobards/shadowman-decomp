@@ -10,7 +10,7 @@ typedef struct H {
 } H;
 extern u8 D_8005E6C0;
 
-N *func_80229EDC(H *arg0, N *arg1) {
+N *move_menu_selection_to_prev_item(H *arg0, N *arg1) {
     for (;;) {
         if (arg1->flags & 0x40) {
             return arg1;

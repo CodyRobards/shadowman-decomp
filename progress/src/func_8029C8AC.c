@@ -35,9 +35,9 @@ typedef struct {
 typedef struct { u8 pad0[8]; s32 tex; u8 padC[4]; } TexEntC8AC;
 
 extern void func_802244AC(DrawC8AC *, s32);
-extern void func_802397D0(void *);
-extern void func_8023981C(void *);
-extern void func_802398C8(void *, f32 (*)[3], void *);
+extern void push_view_matrix(void *);
+extern void pop_view_matrix(void *);
+extern void multiply_3x4_matrices(void *, f32 (*)[3], void *);
 extern void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 extern void build_euler_matrix(V3C8AC *, f32 (*)[3]);
 extern s32 acquireObject(s32);
@@ -105,8 +105,8 @@ void func_8029C8AC(ObjC8AC *arg0) {
             s.m[3][0] = arg0->pos.x;
             s.m[3][1] = arg0->pos.y;
             s.m[3][2] = arg0->pos.z;
-            func_802397D0(gView + 0x3C);
-            func_802398C8(gView + 0x3C, s.m, gView + 0x3C);
+            push_view_matrix(gView + 0x3C);
+            multiply_3x4_matrices(gView + 0x3C, s.m, gView + 0x3C);
             n = model->count;
             v = model->verts;
             for (i = 0; i < n; i++) {
@@ -115,7 +115,7 @@ void func_8029C8AC(ObjC8AC *arg0) {
             }
             gLoadedObject = s.tex;
             func_802244AC(&s, 1);
-            func_8023981C(gView + 0x3C);
+            pop_view_matrix(gView + 0x3C);
         }
     }
 }

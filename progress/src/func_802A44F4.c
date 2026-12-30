@@ -16,7 +16,7 @@ M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK build_euler_matrix(M2C_UNK *, M2C_UNK *);        /* extern */
 void *spawn_particle(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8029C7DC(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK *, f32); /* extern */
-extern M2C_UNK D_80036B1C;
+extern M2C_UNK gParticleVelBase;
 extern M2C_UNK D_80036BB8;
 extern M2C_UNK D_80036BC4;
 extern M2C_UNK D_80036D00;
@@ -27,8 +27,8 @@ void func_802A44F4(void) {
     f32 temp_fv0;
     void *temp_v0;
 
-    build_euler_matrix(&D_80036B1C, sp20);
-    func_8029C7DC(&gCamera, &D_80036B1C, &D_80036B1C, &D_80036BB8, &D_80036B1C, &D_80036BC4, *(f32 *)0x216150);
+    build_euler_matrix(&gParticleVelBase, sp20);
+    func_8029C7DC(&gCamera, &gParticleVelBase, &gParticleVelBase, &D_80036BB8, &gParticleVelBase, &D_80036BC4, *(f32 *)0x216150);
     temp_v0 = spawn_particle(&gCamera, 0, &D_80036D00);
     if (temp_v0 != NULL) {
         start_screen_fade(1, 0x46, 0xFF, 0xFF, 0xFF);

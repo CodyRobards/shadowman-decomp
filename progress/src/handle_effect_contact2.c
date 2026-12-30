@@ -16,7 +16,7 @@ M2C_UNK run_contact_callback(void *, void *);
 M2C_UNK play_contact_sound(void *);
 s32 lookup_effect_kind(u8);
 M2C_UNK record_contact_hit(void *, void *, void *);
-extern M2C_UNK D_80036B1C;
+extern M2C_UNK gParticleVelBase;
 extern M2C_UNK D_80036DE4;
 extern S_D_8006A510 gSweepState;
 extern S_D_80075568_Position gEffectContactPos;
@@ -54,14 +54,14 @@ void handle_effect_contact2(void *effect, s32 contactType, void *contact) {
             hitPos[2] += randomOffset(randAmt);
             scale = randomScaled(*(f32 *)0x2168C0) + *(f32 *)0x2168C4;
             randAmt = *(f32 *)0x2168C8;
-            spawn_scaled_particle(hitPos, &D_80036B1C, scale, randomScaled(randAmt) + randAmt);
+            spawn_scaled_particle(hitPos, &gParticleVelBase, scale, randomScaled(randAmt) + randAmt);
         } else {
             randAmt = *(f32 *)0x2168CC;
             hitPos[0] += randomOffset(randAmt);
             hitPos[1] += randomOffset(randAmt);
             hitPos[2] += randomOffset(randAmt);
             randAmt = randomScaled(*(f32 *)0x2168D0) + *(f32 *)0x2168D4;
-            spawn_effect(0x2D, hitPos, &D_80036B1C, randAmt, randomScaled(*(f32 *)0x2168D8) + *(f32 *)0x2168DC, 1);
+            spawn_effect(0x2D, hitPos, &gParticleVelBase, randAmt, randomScaled(*(f32 *)0x2168D8) + *(f32 *)0x2168DC, 1);
         }
         play_effect_sound(effect, 5);
         M2C_FIELD(effect, s32 *, 0x30) = 0;

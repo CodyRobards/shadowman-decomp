@@ -14,7 +14,7 @@ void run_contact_callback(void *, void *);
 s32 func_802B6E08(void);
 s32 func_802BA118(u8, s32);
 void record_contact_hit(void *, void *, void *);
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern s32 D_800458F0;
 extern s16 D_00216BFE;
 typedef struct { f32 x, y, z; } Vec3f;
@@ -72,7 +72,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                     pt.x = gEffectContactPos.x + randomOffset(30.0f);
                     pt.y = gEffectContactPos.y + randomOffset(30.0f);
                     pt.z = gEffectContactPos.z + randomOffset(30.0f);
-                    spawn_effect(0x24, &gEffectContactPos, &D_80036B1C, 4.0f, randomScaled(0.1f) + 0.15f, 3);
+                    spawn_effect(0x24, &gEffectContactPos, &gParticleVelBase, 4.0f, randomScaled(0.1f) + 0.15f, 3);
                 }
                 pt = gEffectContactPos;
                 for (i = 0; i < 0x10; i++) {
@@ -164,7 +164,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
             }
             obj->flags |= 4;
             if (!(func_802B6E08() & 0xFF)) {
-                spawn_effect(0, obj->f54, &D_80036B1C, 4.0f, 0.3f, 3);
+                spawn_effect(0, obj->f54, &gParticleVelBase, 4.0f, 0.3f, 3);
             }
         }
     } else if (!(obj->flags & 4)) {

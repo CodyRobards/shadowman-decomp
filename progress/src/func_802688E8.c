@@ -46,10 +46,10 @@ s32 func_80222860(void *, void *);
 void *func_8021D4C0(void);
 void func_8011365C(void *, void *);
 void func_8023B094(CamL *);
-void func_802397D0(void *);
-void func_802398C8(void *, void *, void *);
+void push_view_matrix(void *);
+void multiply_3x4_matrices(void *, void *, void *);
 void func_80223F4C(CamL *, s32);
-void func_8023981C(void *);
+void pop_view_matrix(void *);
 void func_802688E8(void)
 {
   f32 mf[4][4];
@@ -73,11 +73,11 @@ void func_802688E8(void)
           D_80075610.z = ((ActL *) gView)->z;
           D_80075610.unk1C += *((f32 *) 0x20E1D4);
           func_8023B094(&D_80075610);
-          func_802397D0(gView + 0x3C);
-          func_802398C8(gView + 0x3C, D_80075610.unk34, gView + 0x3C);
+          push_view_matrix(gView + 0x3C);
+          multiply_3x4_matrices(gView + 0x3C, D_80075610.unk34, gView + 0x3C);
           gLoadedObject = D_80075610.unk80;
           func_80223F4C(&D_80075610, 1);
-          func_8023981C(gView + 0x3C);
+          pop_view_matrix(gView + 0x3C);
           GCMD(0xE7000000, 0);
           GCMD(0xD9FFFFFF, 1);
         }

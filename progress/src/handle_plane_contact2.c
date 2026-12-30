@@ -8,7 +8,7 @@ s32 run_contact_callback(void *, void *);
 s32 play_contact_sound(void *);
 s32 lookup_effect_kind(u8);
 s32 record_contact_hit(void *, void *, void *);
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 gEffectContactPos;
 extern Vec3 gLevelOrigin;
@@ -71,7 +71,7 @@ void handle_plane_contact2(EffectInstance *effect, s32 contactType, void *contac
       hitPos[2] += randomOffset(jitter);
       size = randomScaled(*(f32 *)0x216324) + *(f32 *)0x216328;
       life = *(f32 *)0x21632C;
-      spawn_scaled_particle(hitPos, &D_80036B1C, size, randomScaled(life) + life);
+      spawn_scaled_particle(hitPos, &gParticleVelBase, size, randomScaled(life) + life);
       effect->state = 0;
       return;
     }
@@ -80,7 +80,7 @@ void handle_plane_contact2(EffectInstance *effect, s32 contactType, void *contac
     hitPos[1] += randomOffset(burstJitter);
     hitPos[2] += randomOffset(burstJitter);
     burstSize = randomScaled(*(f32 *)0x216334) + *(f32 *)0x216338;
-    spawn_effect(0x2D, hitPos, &D_80036B1C, burstSize, randomScaled(*(f32 *)0x21633C) + *(f32 *)0x216340, contactType);
+    spawn_effect(0x2D, hitPos, &gParticleVelBase, burstSize, randomScaled(*(f32 *)0x21633C) + *(f32 *)0x216340, contactType);
     effect->state = 0;
     return;
   }

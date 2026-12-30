@@ -65,20 +65,21 @@ inline static s32 facing(FacePlane *p, Vec3f *v)
   return 1;
 }
 
-inline static FacePlane *inline_fn(FaceMesh *arg0, FaceRec *arg1)
+inline static FacePlane *face_plane(FaceMesh *mesh, FaceRec *face)
 {
-  return &arg0->planes[arg1->planeIndex];
+  return &mesh->planes[face->planeIndex];
 }
 
-s32 update_mesh_face_visibility(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u8 checkVerts)
+/* Sets header bit 0x80 on faces failing the camera plane/vertex tests; returns their total vertex count. */
+s32 update_mesh_face_visibility(u8 *owner, FaceMesh *mesh, FaceRec *face, s32 faceCount, s32 cullFlags, u8 checkVerts)
 {
   Vec3f eye;
-  s32 total = 0;
-  if (flags & 1)
+  s32 culledVerts = 0;
+  if (cullFlags & 1)
   {
-    if (flags & 2)
+    if (cullFlags & 2)
     {
-      transform_point_to_local(gView, &eye, obj + 0x34);
+      transform_point_to_local(gView, &eye, owner + 0x34);
     }
     else
     {
@@ -86,99 +87,99 @@ s32 update_mesh_face_visibility(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count
     }
     if (checkVerts)
     {
-      for (; count != 0; count--, rec++)
+      for (; faceCount != 0; faceCount--, face++)
       {
-        s32 andFlags;
-        s32 i;
-        FaceVtxRef *ref;
-        if (rec->h.b.flags & 4)
+        s32 vertexFlagsAnd;
+        s32 index;
+        FaceVtxRef *vertexRef;
+        if (face->h.b.flags & 4)
         {
           continue;
         }
-        if (facing(inline_fn(mesh, rec), &eye))
+        if (facing(face_plane(mesh, face), &eye))
         {
-          rec->h.word &= ~0x80;
+          face->h.word &= ~0x80;
         }
         else
         {
-          andFlags = 0xFF;
-          ref = &mesh->refs[rec->vtxStart];
-          for (i = 0; i < rec->h.b.count; ref++)
+          vertexFlagsAnd = 0xFF;
+          vertexRef = &mesh->refs[face->vtxStart];
+          for (index = 0; index < face->h.b.count; vertexRef++)
           {
-            andFlags &= gTransitionPoints[ref->vtx].flags;
-            i++;
+            vertexFlagsAnd &= gTransitionPoints[vertexRef->vtx].flags;
+            index++;
           }
 
-          if (andFlags)
+          if (vertexFlagsAnd)
           {
-            rec->h.word &= ~0x80;
+            face->h.word &= ~0x80;
           }
           else
           {
-            total += rec->h.b.count;
-            rec->h.word |= 0x80;
+            culledVerts += face->h.b.count;
+            face->h.word |= 0x80;
           }
         }
       }
 
-      return total;
+      return culledVerts;
     }
-    for (; count != 0; count--, rec++)
+    for (; faceCount != 0; faceCount--, face++)
     {
-      if (rec->h.b.flags & 4)
+      if (face->h.b.flags & 4)
       {
         continue;
       }
-      if (facing(inline_fn(mesh, rec), &eye))
+      if (facing(face_plane(mesh, face), &eye))
       {
-        rec->h.word &= ~0x80;
+        face->h.word &= ~0x80;
       }
       else
       {
-        total += rec->h.b.count;
-        rec->h.word |= 0x80;
+        culledVerts += face->h.b.count;
+        face->h.word |= 0x80;
       }
     }
 
-    return total;
+    return culledVerts;
   }
   if (checkVerts)
   {
-    for (; count != 0; count--, rec++)
+    for (; faceCount != 0; faceCount--, face++)
     {
-      s32 andFlags;
-      s32 i;
-      FaceVtxRef *ref;
-      if (rec->h.b.flags & 4)
+      s32 vertexFlagsAnd;
+      s32 index;
+      FaceVtxRef *vertexRef;
+      if (face->h.b.flags & 4)
       {
         continue;
       }
-      andFlags = 0xFF;
-      ref = &mesh->refs[rec->vtxStart];
-      for (i = 0; i < rec->h.b.count; ref++)
+      vertexFlagsAnd = 0xFF;
+      vertexRef = &mesh->refs[face->vtxStart];
+      for (index = 0; index < face->h.b.count; vertexRef++)
       {
-        andFlags &= gTransitionPoints[ref->vtx].flags;
-        i++;
+        vertexFlagsAnd &= gTransitionPoints[vertexRef->vtx].flags;
+        index++;
       }
 
-      if (andFlags)
+      if (vertexFlagsAnd)
       {
-        rec->h.word &= ~0x80;
+        face->h.word &= ~0x80;
       }
       else
       {
-        total += rec->h.b.count;
-        rec->h.word |= 0x80;
+        culledVerts += face->h.b.count;
+        face->h.word |= 0x80;
       }
     }
 
-    return total;
+    return culledVerts;
   }
-  for (; count != 0; count--, rec++)
+  for (; faceCount != 0; faceCount--, face++)
   {
-    total += rec->h.b.count;
-    rec->h.word |= 0x80;
+    culledVerts += face->h.b.count;
+    face->h.word |= 0x80;
   }
 
-  return total;
+  return culledVerts;
 }

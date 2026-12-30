@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802244AC(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802397D0(s32);                         /* extern */
-M2C_UNK func_8023981C(s32);                         /* extern */
-M2C_UNK func_802398C8(s32, s32, s32);               /* extern */
+M2C_UNK push_view_matrix(s32);                         /* extern */
+M2C_UNK pop_view_matrix(s32);                         /* extern */
+M2C_UNK multiply_3x4_matrices(s32, s32, s32);               /* extern */
 extern s32 gLoadedObject;
 extern s32 gView;
 extern s32 gUpdateFlags;
@@ -26,12 +26,12 @@ void func_802D46A8(void *arg0) {
 
     if (gUpdateFlags & 2) {
         temp_s1 = M2C_FIELD(arg0, void **, 8);
-        func_802397D0(gView + 0x3C);
+        push_view_matrix(gView + 0x3C);
         temp_a0 = gView + 0x3C;
-        func_802398C8(temp_a0, temp_s1 + 0x34, temp_a0);
+        multiply_3x4_matrices(temp_a0, temp_s1 + 0x34, temp_a0);
         gLoadedObject = M2C_FIELD(temp_s1, s32 *, 0x80);
         func_802244AC(temp_s1, 1);
-        func_8023981C(gView + 0x3C);
+        pop_view_matrix(gView + 0x3C);
     }
 }
 

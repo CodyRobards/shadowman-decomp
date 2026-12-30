@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *spawn_particle(M2C_UNK *, M2C_UNK, M2C_UNK *); /* extern */
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
-extern M2C_UNK D_80036B1C;
+extern M2C_UNK gParticleVelBase;
 extern M2C_UNK D_80036BF8;
 
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
@@ -24,7 +24,7 @@ void *func_802A0170(void) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = spawn_particle(&D_80036B1C, 0, &D_80036BF8);
+    temp_v0 = spawn_particle(&gParticleVelBase, 0, &D_80036BF8);
     if (temp_v0 != NULL) {
         ((__repair_record_temp_v0*)temp_v0)->field_0 = (f32) ((u16) gScreenWidth >> 1);
         ((__repair_record_temp_v0*)temp_v0)->field_4 = (f32) ((u16) gScreenHeight >> 1);

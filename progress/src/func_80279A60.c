@@ -65,8 +65,8 @@ extern f32 gYawMatrix;
 extern f32 D_80031C6C;
 
 s32 randomNext(void);
-void func_802397D0(f32 *);
-void func_8023981C(f32 *);
+void push_view_matrix(f32 *);
+void pop_view_matrix(f32 *);
 void buildYawMatrix(f32);
 void func_80239A94(f32);
 void transformVector(f32, f32, f32, f32 *, void *);
@@ -138,8 +138,8 @@ void func_80279A60(void) {
         pos.z += gBody->z2C;
         buildYawMatrix(gBody->f1C + *(f32 *)0x214404);
         func_80239A94(gBody->f20 + *(f32 *)0x214408);
-        func_802397D0(&gYawMatrix);
-        func_8023981C(&D_80031C6C);
+        push_view_matrix(&gYawMatrix);
+        pop_view_matrix(&D_80031C6C);
         *(Vec3 *)((u8 *)&D_80031C6C - 0x1C) = pos;
     }
     if (gActor->state != 0) {

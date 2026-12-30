@@ -26,7 +26,7 @@ s32 func_80231D44(f32, f32, f32, void *);
 extern Hdr *gCurrentLevel;
 extern f32 D_8005E9E0;
 extern Node *D_8002E0A4;
-s32 func_8023204C(f32 arg0, f32 arg1, f32 arg2)
+s32 point_in_trigger_volume(f32 arg0, f32 arg1, f32 arg2)
 {
   char *p;
   s32 i;

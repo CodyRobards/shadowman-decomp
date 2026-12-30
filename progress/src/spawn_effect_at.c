@@ -69,7 +69,7 @@ struct SpawnNode {
     u8 pad78[0x24];
 };
 
-extern SpawnVec D_80036B1C; /* position/direction used when the caller passes NULL */
+extern SpawnVec gParticleVelBase; /* position/direction used when the caller passes NULL */
 extern s32 D_800458F0[];    /* flag array; [0] gates the spawn sound below */
 
 /* Current id copied into each new node's unk4C. */
@@ -150,12 +150,12 @@ SpawnNode *spawn_effect_at(SpawnVec *pos, SpawnVec *dir, SpawnDef *def, s32 flag
     if (pos != NULL) {
         node->pos = *pos;
     } else {
-        node->pos = D_80036B1C;
+        node->pos = gParticleVelBase;
     }
     if (dir != NULL) {
         node->dir = *dir;
     } else {
-        node->dir = D_80036B1C;
+        node->dir = gParticleVelBase;
     }
     node->flags = flags;
     node->def = def;

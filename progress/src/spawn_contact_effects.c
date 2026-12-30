@@ -7,7 +7,7 @@ s32 run_contact_callback(void *, void *);
 s32 play_contact_sound(void *);
 s32 lookup_effect_kind(u8);
 s32 record_contact_hit(void *, void *, void *);
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern s32 D_80036DE4;
 extern s32 gSweepState;
 typedef struct 
@@ -86,7 +86,7 @@ void spawn_contact_effects(void *owner, s32 phase, void *contact)
       contactPos.z += randomOffset(jitterA);
       valueA = randomScaled(*((f32 *) 0x21686C)) + (*((f32 *) 0x216870));
       scaleA = *((f32 *) 0x216874);
-      spawn_scaled_particle(&contactPos, &D_80036B1C, valueA, randomScaled(scaleA) + scaleA);
+      spawn_scaled_particle(&contactPos, &gParticleVelBase, valueA, randomScaled(scaleA) + scaleA);
     }
     else
     {
@@ -99,7 +99,7 @@ void spawn_contact_effects(void *owner, s32 phase, void *contact)
       contactPos.y += randomOffset(jitterB);
       contactPos.z += randomOffset(jitterB);
       sizeB = randomScaled(*((f32 *) 0x21687C)) + (*((f32 *) 0x216880));
-      spawn_effect(0x2D, &contactPos, &D_80036B1C, sizeB, randomScaled(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
+      spawn_effect(0x2D, &contactPos, &gParticleVelBase, sizeB, randomScaled(*((f32 *) 0x216884)) + (*((f32 *) 0x216888)), 1);
     }
     play_effect_sound(owner, 5);
     *((s32 *) (inline_fn(owner) + 0x30)) = 0;

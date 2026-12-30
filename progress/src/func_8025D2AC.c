@@ -8,7 +8,7 @@ void func_80232310();
 void func_802387D0();
 void func_8023934C();
 void func_80241EF8();
-void func_8024249C();
+void update_screen_fade();
 void func_80242E68();
 void func_80228CE0();
 void func_8022DEB0();
@@ -43,7 +43,7 @@ void func_8025D2AC(void) {
     func_80241EF8();
     func_802387D0();
     func_802688E8();
-    func_8024249C();
+    update_screen_fade();
     if (gFreezeUpdates == 0) {
         func_80232310(func_80233CD8(gObjectList, D_8002D2B4));
     }

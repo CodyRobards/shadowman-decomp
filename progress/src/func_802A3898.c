@@ -8,9 +8,9 @@ s32 screen_fade_active(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void transform_motion_point();
-P_3898 *func_802A3AD0();
+P_3898 *spawn_swirl_particle();
 void func_802A5110();
-extern char D_80036B1C[];
+extern char gParticleVelBase[];
 extern S_80075518 gCameraMotion;
 extern char gCameraPos[];
 
@@ -30,7 +30,7 @@ void func_802A3898(A_3898 *arg0) {
             vel.x = randomOffset(r);
             vel.y = randomScaled(*(f32 *)0x2160E8);
             vel.z = randomOffset(r);
-            p = func_802A3AD0(gCameraPos, arg0->unk72);
+            p = spawn_swirl_particle(gCameraPos, arg0->unk72);
             if (p != NULL) {
                 p->vel = vel;
             }
@@ -41,7 +41,7 @@ void func_802A3898(A_3898 *arg0) {
             f32 b = *(f32 *)0x2160F0;
             do {
                 if ((s32)randomNext() % 10 >= 6) {
-                    transform_motion_point(&gCameraMotion, i, D_80036B1C, &pos);
+                    transform_motion_point(&gCameraMotion, i, gParticleVelBase, &pos);
                     pos.x += randomOffset(a);
                     pos.y += randomOffset(a);
                     pos.z += randomOffset(a);

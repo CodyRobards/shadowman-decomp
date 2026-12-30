@@ -33,7 +33,7 @@ typedef struct {
 } Effect;
 typedef struct { s16 x, y, z, flag, s, t; u8 r, g, b, a; } Vertex;
 
-extern Vec D_80036B1C;
+extern Vec gParticleVelBase;
 extern Vec *gView;
 extern Texture *gLoadedObject;
 extern Texture *D_8005E90C;
@@ -92,7 +92,7 @@ void func_802AB484(Effect *effect) {
             render.texture = acquireObject(6);
             if (render.texture != 0) {
                 render.pos = effect->pos;
-                render.axis = D_80036B1C;
+                render.axis = gParticleVelBase;
                 render.unk6C = 0;
                 render.unk68 = 0;
                 render.scale = compute_life_scale(effect, effect->frame * 0.125f + 0.5f, 0.4f);

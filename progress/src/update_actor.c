@@ -37,11 +37,11 @@ typedef struct {
     u16 unk16;
 } Actor;
 
-u16 func_80231A5C(GameObj *);
+u16 object_visibility_test(GameObj *);
 s32 point_hits_box_list(GameObj *, f32, s32);
 void buildRotationMatrix(f32 *, f32 (*)[3]);
-void func_8023AF20(GameObj *);
-void func_8023AFD0(GameObj *);
+void draw_object_model(GameObj *);
+void advance_object_animation(GameObj *);
 void func_8025B40C(Actor *);
 s32 set_active_model(s32, s32, s32);
 extern s32 D_8002D2B4;
@@ -63,7 +63,7 @@ void update_actor(Actor *actor) {
     if (gUpdateFlags & 1) {
         if (!(actor->unk16 & 4)) {
             def = actor->def;
-            func_8023AFD0(obj);
+            advance_object_animation(obj);
             if (set_active_model(gObjectList, obj->team, 0) != 0) {
                 if (def->update != NULL) {
                     def->update(actor);
@@ -120,14 +120,14 @@ void update_actor(Actor *actor) {
     obj->pos[1] = x * m[1][0] + y * m[1][1] + z * m[1][2] + m[3][1];
     obj->pos[2] = x * m[2][0] + y * m[2][1] + z * m[2][2] + m[3][2];
     if (!(obj->flags & 0x400) || !(obj->unk78 & 1)) {
-        r = func_80231A5C(obj);
+        r = object_visibility_test(obj);
         obj->unk78 = r;
         if (!(r & 1)) {
             if (((s16)obj->flags & 0x8000) || point_hits_box_list(obj, obj->model->unk12, 5) != 0) {
                 if ((u32)(type - 0xB0) < 0xB) {
                     func_8025B40C(actor);
                 }
-                func_8023AF20(obj);
+                draw_object_model(obj);
             }
         }
     }

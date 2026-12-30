@@ -24,7 +24,7 @@ neg_path:
 joined:
             var_a0 = (s8 *)temp_s1 + 0x24;
             *(s16 *)((s8 *)temp_s1 + 0x7A) = 0;
-            func_8026E4E8(var_a0, 0);
+            register_spawn_at(var_a0, 0);
             flags = (s32 *)&D_80075F20;
             flags[11] = flags[11] | (1 << var_s0);
             playSound(8, 0, 0);

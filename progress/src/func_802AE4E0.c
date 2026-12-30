@@ -5,8 +5,8 @@ void *spawn_effect_actor(f32, s32, s32, s32);
 void play_sound_by_index(void *, s32);
 void run_contact_callback(void *, void *);
 void record_contact_hit(s32, void *, void *);
-extern s32 D_80036B1C;
-extern s32 D_8007BD38;
+extern s32 gParticleVelBase;
+extern s32 gEffectContactList;
 extern s32 gEffectContactIndex;
 typedef f32 (*Atan2Fn)(f32, f32);
 typedef struct 
@@ -55,14 +55,14 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
       pos[0] = obj->x;
       pos[1] = obj->y;
       pos[2] = obj->z;
-      spawn_effect(0x29, pos, &D_80036B1C, 8.0f, randomScaled(0.15f) + 0.15f, 1);
+      spawn_effect(0x29, pos, &gParticleVelBase, 8.0f, randomScaled(0.15f) + 0.15f, 1);
       for (i = 0; i < 6; i++) {
         pos[0] = obj->x + randomOffset(75.0f);
         pos[1] = obj->y + randomOffset(75.0f);
         pos[2] = obj->z + randomOffset(75.0f);
-        spawn_effect(0x29, pos, &D_80036B1C, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
+        spawn_effect(0x29, pos, &gParticleVelBase, randomScaled(4.0f) + 2.0f, randomScaled(0.45f) + 0.15f, 1);
       }
-      spawn_effect_actor(40.0f, D_8007BD38, gEffectContactIndex, 1);
+      spawn_effect_actor(40.0f, gEffectContactList, gEffectContactIndex, 1);
       obj->unk_30 = obj->unk_2C = 0.0f;
     } else if (msg == 0) {
       v = &arg2->a->verts[arg2->b->idx * 4];
@@ -75,7 +75,7 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
         pos[0] = obj->x + randomOffset(50.0f);
         pos[1] = obj->y + randomOffset(50.0f);
         pos[2] = obj->z + randomOffset(50.0f);
-        spawn_effect(0x29, pos, &D_80036B1C, randomScaled(3.0f) + 1.5f, randomScaled(0.45f) + 0.15f, 1);
+        spawn_effect(0x29, pos, &gParticleVelBase, randomScaled(3.0f) + 1.5f, randomScaled(0.45f) + 0.15f, 1);
       }
     }
   }

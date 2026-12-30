@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK transform_motion_point(s32, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK D_80036B1C;
+extern M2C_UNK gParticleVelBase;
 extern s32 D_800459B4;
 
 void func_8028C3B0(void) {
     char sp10[0x10];
 
-    transform_motion_point(D_800459B4, 0, &D_80036B1C, sp10);
+    transform_motion_point(D_800459B4, 0, &gParticleVelBase, sp10);
     playSound(-1, sp10, 0);
 }
 

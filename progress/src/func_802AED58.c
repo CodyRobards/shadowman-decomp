@@ -13,7 +13,7 @@ void func_8029C7DC(VAED58 *, void *, f32 *, void *, void *, void *, f32);
 void play_sound_by_index(OAED58 *, s32);
 void run_contact_callback(OAED58 *, AAED58 *);
 void record_contact_hit(void *, BAED58 *, OAED58 *);
-extern u8 D_80036B1C[];
+extern u8 gParticleVelBase[];
 extern u8 D_80036DFC[];
 extern u8 gEffectBounced;
 
@@ -49,13 +49,13 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
         ang[1] = func_8011B7E0(-n[0], -n[2]);
         ang[2] = 0.0f;
         build_euler_matrix(ang, mtx);
-        func_8029C7DC(&arg0->unk54, D_80036B1C, ang, D_80036B1C, D_80036B1C, D_80036DFC, 16.0f);
+        func_8029C7DC(&arg0->unk54, gParticleVelBase, ang, gParticleVelBase, gParticleVelBase, D_80036DFC, 16.0f);
     }
     i = 0;
     r = 75.0f;
     t = 0.15f;
     c = 2.0f;
-    spawn_effect(0x29, &arg0->unk54, D_80036B1C, 8.0f, randomScaled(t) + t, 1);
+    spawn_effect(0x29, &arg0->unk54, gParticleVelBase, 8.0f, randomScaled(t) + t, 1);
     k = t;
     do {
         pos = arg0->unk54;
@@ -63,7 +63,7 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
         pos.y += randomOffset(r);
         pos.z += randomOffset(r);
         t = randomScaled(4.0f) + c;
-        spawn_effect(0x29, &pos, D_80036B1C, t, randomScaled(0.45f) + k, 1);
+        spawn_effect(0x29, &pos, gParticleVelBase, t, randomScaled(0.45f) + k, 1);
         i++;
     } while (i < 6);
 }

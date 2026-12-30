@@ -1,8 +1,8 @@
 extern s32 func_802244AC(void *, s32);
 extern s32 func_802383C0(void *);
-extern void func_802397D0(f32 *);
-extern void func_8023981C(f32 *);
-extern void func_802398C8(f32 *, f32 *, f32 *);
+extern void push_view_matrix(f32 *);
+extern void pop_view_matrix(f32 *);
+extern void multiply_3x4_matrices(f32 *, f32 *, f32 *);
 extern void anglesToMatrix(void *, f32 *);
 extern void func_8023B714(void *, void *, void *);
 extern s32 gLoadedObject;
@@ -45,21 +45,21 @@ void transform_and_draw_object(void *arg0, s32 arg1)
     p = &sp10[0];
     if (arg1 == 1)
     {
-      func_802398C8((f32 *) (gCameraTargets + 0x340), p, (f32 *) (inline_fn(arg0) + 0x34));
+      multiply_3x4_matrices((f32 *) (gCameraTargets + 0x340), p, (f32 *) (inline_fn(arg0) + 0x34));
     }
     else
     {
-      func_802398C8((f32 *) (gCameraTargets + 0x240), p, (f32 *) (inline_fn(arg0) + 0x34));
+      multiply_3x4_matrices((f32 *) (gCameraTargets + 0x240), p, (f32 *) (inline_fn(arg0) + 0x34));
     }
   }
   if ((*((u16 *) ((*((u8 **) (inline_fn(arg0) + 0x64))) + 0x3C))) & 8)
   {
     func_802383C0(arg0);
   }
-  func_802397D0((f32 *) (gView + 0x3C));
-  func_802398C8((f32 *) (gView + 0x3C), (f32 *) (inline_fn(arg0) + 0x34), (f32 *) (gView + 0x3C));
+  push_view_matrix((f32 *) (gView + 0x3C));
+  multiply_3x4_matrices((f32 *) (gView + 0x3C), (f32 *) (inline_fn(arg0) + 0x34), (f32 *) (gView + 0x3C));
   gLoadedObject = *((s32 *) (inline_fn(arg0) + 0x80));
   func_802244AC(arg0, 1);
-  func_8023981C((f32 *) (gView + 0x3C));
+  pop_view_matrix((f32 *) (gView + 0x3C));
 }
 

@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x18]; Words3 p28,p34; f32 f40; s32 f44; u8 pad48[0x2c]
 typedef struct { u8 pad0[0x2c]; f32 f2c,f30; u8 pad34[0x20]; Words3 p54; } Obj;
 void build_euler_matrix(s32 *,s32 *); void set_model_color(s32,s32,s32,s32); void draw_object(void *,s32,s32,s32);
 s32 acquireObject(s32); s32 get_model(s32,s32);
-extern s32 D_8002C864; extern Words3 D_80036B1C;
+extern s32 D_8002C864; extern Words3 gParticleVelBase;
 void func_802B4F8C(Obj *arg0) {
  u8 s; u32 full; Temp tmp; f32 t,c,d; u8 pad[8];
  if (0) pad[0]=0;
@@ -11,7 +11,7 @@ void func_802B4F8C(Obj *arg0) {
  full=(u32)t;
  s=full;
  if(s!=0) {
-  do { tmp.p34=arg0->p54; tmp.p28=D_80036B1C;
+  do { tmp.p34=arg0->p54; tmp.p28=gParticleVelBase;
   tmp.f74=get_model(0x22,0);
   tmp.f7c=0; tmp.f78=0; tmp.f80=0xFF;
   tmp.f90=acquireObject(D_8002C864);

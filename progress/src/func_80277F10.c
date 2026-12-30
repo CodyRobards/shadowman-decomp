@@ -6,9 +6,9 @@ extern s32 gLoadedObject;
 extern void *D_80045A40;
 s32 func_802244AC(void *, s32);
 s32 func_802383C0(void *);
-s32 func_802397D0(s32);
-s32 func_8023981C(s32);
-s32 func_802398C8(f32 *, f32 *, f32 *);
+s32 push_view_matrix(s32);
+s32 pop_view_matrix(s32);
+s32 multiply_3x4_matrices(f32 *, f32 *, f32 *);
 s32 func_8023B714(s32, f32 *, s32);
 
 void func_80277F10(void) {
@@ -35,16 +35,16 @@ void func_80277F10(void) {
             v[8] *= s1->field_30;
         }
         s2 = (f32 *)((s8 *)s1 + 0x34);
-        func_802398C8((f32 *)(*(s32 *)((s8 *)D_80045A40 + 0x40) + 0x340), v, s2);
+        multiply_3x4_matrices((f32 *)(*(s32 *)((s8 *)D_80045A40 + 0x40) + 0x340), v, s2);
         if (*(u16 *)((s8 *)s1->field_64 + 0x3C) & 8) {
             func_802383C0(s1);
         }
-        func_802397D0(gView + 0x3C);
+        push_view_matrix(gView + 0x3C);
         a0 = (f32 *)(gView + 0x3C);
-        func_802398C8(a0, s2, a0);
+        multiply_3x4_matrices(a0, s2, a0);
         gLoadedObject = s1->field_80;
         func_802244AC(s1, 1);
-        func_8023981C(gView + 0x3C);
+        pop_view_matrix(gView + 0x3C);
     }
 }
 

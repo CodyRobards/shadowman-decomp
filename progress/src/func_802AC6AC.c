@@ -38,7 +38,7 @@ R2AC6AC *spawn_scatter_particle(V2AC6AC *, V2AC6AC *, f32, f32, s32);
 void finish_expired_effect(O2AC6AC *);
 void play_sound_by_index(O2AC6AC *, s32);
 void update_effect(O2AC6AC *);
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern T2AC6AC D_8007DB88;
 void func_802AC6AC(O2AC6AC *arg0)
 {
@@ -79,7 +79,7 @@ void func_802AC6AC(O2AC6AC *arg0)
       {
         f32 factor = 0.15f;
         f32 random = randomScaled(factor);
-        spawn_effect(0x29, &v, &D_80036B1C, 8.0f, random + factor, 1);
+        spawn_effect(0x29, &v, &gParticleVelBase, 8.0f, random + factor, 1);
         c = factor;
       }
       point = &p;
@@ -90,7 +90,7 @@ void func_802AC6AC(O2AC6AC *arg0)
         p.y += randomOffset(a);
         p.z += randomOffset(a);
         s = randomScaled(4.0f) + b;
-        spawn_effect(0x29, point, &D_80036B1C, s, randomScaled(0.45f) + c, 1);
+        spawn_effect(0x29, point, &gParticleVelBase, s, randomScaled(0.45f) + c, 1);
       }
 
       if (!(arg0->flags & 4))

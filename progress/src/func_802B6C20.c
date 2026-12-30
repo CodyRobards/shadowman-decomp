@@ -7,7 +7,7 @@ typedef struct {
 typedef struct { u8 pad0[0x1C]; E_802B6C20 *unk1C; } B_802B6C20;
 typedef struct { u8 pad0[8]; u16 unk8; } C_802B6C20;
 typedef struct { B_802B6C20 *unk0; C_802B6C20 *unk4; } A_802B6C20;
-extern V_802B6C20 D_80036B1C;
+extern V_802B6C20 gParticleVelBase;
 extern s16 D_00216C40;
 s32 play_sound_at(void *, s32, s16);
 void play_effect_sound(void *, s32);
@@ -20,7 +20,7 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
         f32 value = *(f32 *)0x216B44;
         arg0->unk51 = state + 1;
         arg0->unk30 = arg0->unk2C = value;
-        arg0->unk84 = D_80036B1C;
+        arg0->unk84 = gParticleVelBase;
         if (!(arg0->unk50 & 4)) {
             play_sound_by_index(arg0, 0x3F);
             arg0->unk50 |= 4;
@@ -34,14 +34,14 @@ void func_802B6C20(O_802B6C20 *arg0, s32 arg1, A_802B6C20 *arg2) {
             arg0->unk30 = arg0->unk2C = value;
         }
         play_effect_sound(arg0, 2);
-        arg0->unk84 = D_80036B1C;
+        arg0->unk84 = gParticleVelBase;
     } else if (arg1 == 0) {
         E_802B6C20 *e = &arg2->unk0->unk1C[arg2->unk4->unk8];
         arg0->unk84.x = ((f32 (*)(f32, f32))sqrtf)(__builtin_sqrtf(e->x * e->x + e->z * e->z), -e->y);
         arg0->unk84.y = ((f32 (*)(f32, f32))sqrtf)(-e->x, -e->z);
         arg0->unk84.z = 0.0f;
         arg0->unk50 |= 4;
-        arg0->unk6C = D_80036B1C;
+        arg0->unk6C = gParticleVelBase;
         play_effect_sound(arg0, 2);
         {
             u8 state = arg0->unk51;

@@ -25,21 +25,28 @@ typedef struct { u32 w0; u32 w1; } LGfx;
     TILESIZE(p, 0xF2, 0, ((w) - 1) << 2, ((h) - 1) << 2); \
 }
 
-LGfx *load_texture_tile(LGfx *gfx, u8 size, s32 fmt, void *image, s16 width, s16 height)
+/**
+ * load_texture_tile(gfxList, texelSize, fmt, dramAddr, width, height): writes the RDP load sequence
+ * for a width x height texture at dramAddr (format fmt, texelSize, fmt, dramAddr, width, height):
+ * writes the RDP load sequence for a width x height texture at dramAddr (format fmt, texel size by
+ * texelSize: 0 special 4-bit load, 1=8-bit, 2=16-bit, 3=32-bit) into the display list at gfxList and
+ * returns the advanced pointer.
+ */
+LGfx *load_texture_tile(LGfx *gfxList, u8 texelSize, s32 fmt, void *dramAddr, s16 width, s16 height)
 {
-    switch (size) {
+    switch (texelSize) {
     case 0:
-        LOADTILE4(gfx++, image, fmt, width, height);
+        LOADTILE4(gfxList++, dramAddr, fmt, width, height);
         break;
     case 1:
-        LOADTILE(gfx++, image, fmt, 1, 1, width, height);
+        LOADTILE(gfxList++, dramAddr, fmt, 1, 1, width, height);
         break;
     case 2:
-        LOADTILE(gfx++, image, fmt, 2, 2, width, height);
+        LOADTILE(gfxList++, dramAddr, fmt, 2, 2, width, height);
         break;
     case 3:
-        LOADTILE(gfx++, image, fmt, 3, 2, width, height);
+        LOADTILE(gfxList++, dramAddr, fmt, 3, 2, width, height);
         break;
     }
-    return gfx;
+    return gfxList;
 }

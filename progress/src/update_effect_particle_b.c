@@ -3,7 +3,7 @@ s32 build_euler_matrix(void *, void *);
 s32 draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
-s32 func_802973F4(void *, f32);
+s32 sweep_effect_particle(void *, f32);
 s32 play_indexed_sound(void *, s32);
 typedef struct {
     f32 pos[3];
@@ -76,7 +76,7 @@ void update_effect_particle_b(S8029AD6C *arg0) {
     arg0->unk24[1] = arg0->unk24[1] + (arg0->unk30[1] * gEffectState.unk14);
     arg0->unk24[2] = arg0->unk24[2] + (arg0->unk30[2] * gEffectState.unk14);
     if (arg0->unk6C == 0x1A) {
-        if (func_802973F4(arg0, 0.57f) & 0xFF) {
+        if (sweep_effect_particle(arg0, 0.57f) & 0xFF) {
             arg0->unk18[1] = arg0->unk18[1] - (gEffectState.unk14 * *(f32 *)0x215B24);
         }
         dx = arg0->pos[0] - gCamera.unk24;
@@ -92,7 +92,7 @@ void update_effect_particle_b(S8029AD6C *arg0) {
             arg0->unk18[2] = arg0->unk18[2] + (gCamera.unk14 * (randomScaled(c30) + c30));
             play_indexed_sound(arg0, 0x28);
         }
-    } else if (func_802973F4(arg0, 0.4f) & 0xFF) {
+    } else if (sweep_effect_particle(arg0, 0.4f) & 0xFF) {
         arg0->unk18[1] = arg0->unk18[1] - (gEffectState.unk14 * *(f32 *)0x215B3C);
     }
     if ((arg0->unk73 == 0) && (arg0->unk54 <= *(f32 *)0x215B40)) {

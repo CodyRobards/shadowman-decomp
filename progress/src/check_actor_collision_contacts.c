@@ -52,7 +52,7 @@ extern float sqrtf(float);
 void transformVector(f32, f32, f32, void *, void *);
 void transform_vec3(void *, void *, void *);
 
-void func_8023512C(Actor *a, Actor *b, s32 start, s32 count)
+void check_actor_collision_contacts(Actor *a, Actor *b, s32 start, s32 count)
 {
     u8 dead_count_0 = 0;
     u8 dead_count_1 = 0;

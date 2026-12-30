@@ -49,9 +49,9 @@ extern u8 gCamera[];
 
 void func_80224240(void *, s32);
 void func_802383C0(u8 *);
-void func_802397D0(f32 *);
-void func_8023981C(f32 *);
-void func_802398C8(f32 *, void *, void *);
+void push_view_matrix(f32 *);
+void pop_view_matrix(f32 *);
+void multiply_3x4_matrices(f32 *, void *, void *);
 s32 func_8023E4F8(u16, void *, u16, s16 *);
 void func_8023EB4C(void *, void *);
 void func_802BD278(void);
@@ -70,7 +70,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
     gActiveModel = arg0->model;
     info = arg1->info;
     if ((gLoadedObject = arg0->visible) != 0) {
-        func_802397D0(gView->mtx);
+        push_view_matrix(gView->mtx);
         for (i = 0; i < 12; i++) {
             gView->mtx[i] *= *(f32 *) 0x202628;
         }
@@ -79,12 +79,12 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
         mtx = arg1->matrices;
         flag = 0;
         for (i = 0; i < info->count; i++, part++, mtx += 0x40) {
-            do { func_802398C8(gView->mtx, mtx, buf);
+            do { multiply_3x4_matrices(gView->mtx, mtx, buf);
             mask &= func_8023E4F8(part->verts, buf, part->num, &flag);
             if (part->childCount != 0) {
                 child = &info->children[part->childStart];
                 for (j = 0; j < part->childCount; j++, child++) {
-                    func_802398C8(gView->mtx, child->mtx, buf);
+                    multiply_3x4_matrices(gView->mtx, child->mtx, buf);
                     mask &= func_8023E4F8(child->verts, buf, child->num, &flag);
                 }
             } } while (0);
@@ -92,7 +92,7 @@ void func_8023E2AC(Obj8023E2AC *arg0, Inst8023E2AC *arg1) {
         if (arg0 == (Obj8023E2AC *) gCamera) {
             func_802BD278();
         }
-        func_8023981C(gView->mtx);
+        pop_view_matrix(gView->mtx);
         if (mask == 0) {
             mask = arg0->flags;
             if (flag == 0 && (mask & 2)) {

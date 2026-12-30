@@ -5,7 +5,7 @@ inline static int inline_fn(s32 arg0)
   return arg0 < 0;
 }
 
-void func_802299E8(void *arg0, f32 arg1)
+void adjust_menu_item_value(void *arg0, f32 arg1)
 {
   f32 temp_fv0;
   f32 temp_fv0f;

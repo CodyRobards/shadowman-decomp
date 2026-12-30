@@ -32,7 +32,7 @@ typedef struct
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, Frame8029B570 *);
 s32 func_80296698(s32);
 Frame8029B570 *acquireObject(s32);
-void func_802973F4(void *, f32);
+void sweep_effect_particle(void *, f32);
 extern Frame8029B570 *gLoadedObject;
 extern Col8029B570 D_800619F0;
 extern Time8029B570 gEffectState;
@@ -45,7 +45,7 @@ void func_8029B570(Obj8029B570 *arg0)
 {
   f32 step;
   s32 frame;
-  func_802973F4(arg0, 0.4f);
+  sweep_effect_particle(arg0, 0.4f);
   step = gEffectState.unk14 * (*((f32 *) 0x215B80));
   arg0->unk4C = (arg0->unk54 / arg0->unk50) * (*((f32 *) 0x215B84));
   arg0->unk1C -= step;

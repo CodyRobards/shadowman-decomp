@@ -7,7 +7,7 @@ inline static f32 inline_fn(f32 *arg0)
   return *arg0;
 }
 
-volatile unsigned int func_8023AFD0(void *arg0)
+volatile unsigned int advance_object_animation(void *arg0)
 {
   void *temp_v0 = *((void **) (((char *) arg0) + 0x68));
   if (temp_v0 != NULL)

@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; Obj58F60 *obj; } Arg58F60;
 s8 *setMem(void *, s8, s32);
 void func_80239F50(void *, void *, void *);
 s32 play_sound_at(void *, s32, s32);
-void func_8026E4E8(void *, s32);
+void register_spawn_at(void *, s32);
 
 void func_80258F60(Arg58F60 *arg0) {
     Vec58F60 rot;
@@ -34,7 +34,7 @@ void func_80258F60(Arg58F60 *arg0) {
         break;
     case 1:
         if (obj->flag == 1) {
-            func_8026E4E8(&data->pos, 0x7F);
+            register_spawn_at(&data->pos, 0x7F);
             data->state = 3;
             data->sound = play_sound_at(&obj->pos, 0x7F, 0xED);
         }

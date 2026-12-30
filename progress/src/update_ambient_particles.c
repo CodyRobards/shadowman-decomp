@@ -8,7 +8,7 @@ void transform_motion_point(void *, u32, void *, Vec3 *);
 Particle *spawn_ambient_particle(Vec3 *, Vec3 *, s32);
 void spawn_effect(s32, Vec3 *, Vec3 *, f32, f32, s32);
 void spawn_scatter_particle(Vec3 *, Vec3 *, f32, f32, s32);
-extern u8 D_80036B1C[];
+extern u8 gParticleVelBase[];
 extern u32 D_80036B2C[];
 extern s32 gWaterLevel[];
 extern u8 gCameraMotion[];
@@ -42,7 +42,7 @@ void update_ambient_particles(void)
       count = gAmbientAmount * 0.22f;
       for (i = 0; i < count; i++)
       {
-        transform_motion_point(gCameraMotion, D_80036B2C[i], D_80036B1C, &origin);
+        transform_motion_point(gCameraMotion, D_80036B2C[i], gParticleVelBase, &origin);
         offset = origin;
         offset.x += randomOffset(15.0f);
         offset.y += randomOffset(15.0f);
@@ -81,7 +81,7 @@ void update_ambient_particles(void)
       {
         if (randomScaled(10.0f) > 9.0f)
         {
-          transform_motion_point(gCameraMotion, i, D_80036B1C, &origin);
+          transform_motion_point(gCameraMotion, i, gParticleVelBase, &origin);
           offset = origin;
           offset.x += randomOffset(15.0f);
           offset.y += randomOffset(15.0f);

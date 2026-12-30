@@ -3,7 +3,7 @@ extern void play_sound_by_index(void *, s32);
 extern void run_contact_callback(void *, void *);
 extern void func_802A8F34(void *);
 extern void record_contact_hit(s32, void *, void *);
-extern s32 D_8007BD38;
+extern s32 gEffectContactList;
 extern s32 gEffectContactIndex;
 
 void func_802A8E64(void *arg0, s32 arg1, void *arg2) {
@@ -13,7 +13,7 @@ void func_802A8E64(void *arg0, s32 arg1, void *arg2) {
     if (arg1 == 1) {
         temp_a1 = *(void **)((u8 *)arg2 + 8);
         record_contact_hit(*(s32 *)((u8 *)temp_a1 + 0x6C), temp_a1, arg0);
-        spawn_effect_actor(*(f32 *)0x2163C8, D_8007BD38, gEffectContactIndex, 1);
+        spawn_effect_actor(*(f32 *)0x2163C8, gEffectContactList, gEffectContactIndex, 1);
         func_802A8F34(arg0);
         play_sound_by_index(arg0, 0xA);
         *(s32 *)((u8 *)arg0 + 0x30) = 0;

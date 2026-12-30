@@ -1,4 +1,4 @@
-extern int D_80036B1C;
+extern int gParticleVelBase;
 extern int D_80036B20;
 extern int D_80036B24;
 extern char D_80036D80[];
@@ -24,7 +24,7 @@ void *spawn_droplet_particle(s32 arg0) {
     f32 offset;
     S_func_80297AF4_result *result;
 
-    result = spawn_particle(arg0, &D_80036B1C, D_80036D80);
+    result = spawn_particle(arg0, &gParticleVelBase, D_80036D80);
     if (result != NULL) {
         random = randomNext();
         scale = *(f32 *)0x215934;
@@ -33,7 +33,7 @@ void *spawn_droplet_particle(s32 arg0) {
         result->unk_54 = offset;
         result->unk_4C = randomScaled(scale) + scale;
         *(f32 *)((u8 *)result + 0xC) = randomScaled(*(f32 *)0x215938) + *(f32 *)0x21593C;
-        *(Words3 *)((u8 *)result + 0x24) = *(Words3 *)&D_80036B1C;
+        *(Words3 *)((u8 *)result + 0x24) = *(Words3 *)&gParticleVelBase;
     }
     return result;
 }

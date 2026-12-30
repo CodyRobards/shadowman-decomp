@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec3f;
 extern s32 gLevelId;
 extern void set_flag(s32);
-extern void func_8026E4E8(Vec3f *v, s32 a);
+extern void register_spawn_at(Vec3f *v, s32 a);
 extern s32 func_80245684(void *a);
 extern void func_80245614(void *a);
 extern void func_80274A3C(void *a);
@@ -22,7 +22,7 @@ s32 func_802439A0(char *self) {
             set_flag(0x8C);
         } else {
             tmp = **(Vec3f **)(obj + 0x6C);
-            func_8026E4E8(&tmp, 0x7F);
+            register_spawn_at(&tmp, 0x7F);
         }
         *(s32 *)(self + 8) = 2;
         break;

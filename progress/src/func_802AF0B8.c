@@ -56,7 +56,7 @@ void play_effect_sound(Obj *, s32);
 void play_sound_by_index(Obj *, s32);
 void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
 void func_802AFD70(Part *, Obj *);
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern s16 D_00216BC6;
 extern f32 gEffectState[];
 
@@ -159,15 +159,15 @@ void func_802AF0B8(Obj *arg0) {
                 func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
             }
             queue_camera_command(1, 90.0f, 15.0f, 20.0f);
-            spawn_effect(0x29, &arg0->pos, &D_80036B1C, 16.0f, randomScaled(0.15f) + 0.15f, 1);
+            spawn_effect(0x29, &arg0->pos, &gParticleVelBase, 16.0f, randomScaled(0.15f) + 0.15f, 1);
             for (i = 0; i < 6; i++) {
                 sp30 = arg0->pos;
                 sp30.x += randomOffset(75.0f);
                 sp30.y += randomOffset(75.0f);
                 sp30.z += randomOffset(75.0f);
-                spawn_effect(0x29, &sp30, &D_80036B1C, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
+                spawn_effect(0x29, &sp30, &gParticleVelBase, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
             }
-            func_802A7E94(&arg0->pos, &D_80036B1C, 500.0f, 500, 40, 10, 0);
+            func_802A7E94(&arg0->pos, &gParticleVelBase, 500.0f, 500, 40, 10, 0);
         }
         break;
     case 3:
@@ -177,13 +177,13 @@ void func_802AF0B8(Obj *arg0) {
                 sp30.x += randomOffset(240.0f);
                 sp30.y += randomOffset(240.0f);
                 sp30.z += randomScaled(140.0f);
-                spawn_effect(0x29, &sp30, &D_80036B1C, 16.0f, randomScaled(0.15f) + 0.15f, 1);
+                spawn_effect(0x29, &sp30, &gParticleVelBase, 16.0f, randomScaled(0.15f) + 0.15f, 1);
                 for (i = 0; i < 6; i++) {
                     sp40 = sp30;
                     sp40.x += randomOffset(75.0f);
                     sp40.y += randomOffset(75.0f);
                     sp40.z += randomOffset(75.0f);
-                    spawn_effect(0x29, &sp40, &D_80036B1C, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
+                    spawn_effect(0x29, &sp40, &gParticleVelBase, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
                 }
             }
         }

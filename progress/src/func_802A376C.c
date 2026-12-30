@@ -1,6 +1,6 @@
 s32 start_screen_fade(s32, s32, s32, s32, s32);
 void *spawn_particle(s32 *, s32, s32 *);
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern s32 D_80036C00;
 extern s32 gCamera;
 extern void *D_8007BAE4;
@@ -12,7 +12,7 @@ void func_802A376C(s8 arg0) {
     u8 *rec;
     f32 f;
 
-    rec = spawn_particle(&D_80036B1C, 0, &D_80036C00);
+    rec = spawn_particle(&gParticleVelBase, 0, &D_80036C00);
     if (rec != NULL) {
         base = &gCamera;
         *(Words3 *)rec = *(Words3 *)&base[9];

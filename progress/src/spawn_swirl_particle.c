@@ -15,7 +15,7 @@ typedef struct {
     s8 unk73;
 } Rec802A3AD0;
 
-extern V3_802A3AD0 D_80036B1C;
+extern V3_802A3AD0 gParticleVelBase;
 extern char D_80036C08[];
 extern f32 D_8007DB88[];
 
@@ -25,7 +25,7 @@ f32 math_cos(f32);
 s32 randomNext(void);
 f32 math_sin(f32);
 
-Rec802A3AD0 *func_802A3AD0(s32 arg0)
+Rec802A3AD0 *spawn_swirl_particle(s32 arg0)
 {
     Rec802A3AD0 *r;
     void *p;
@@ -40,7 +40,7 @@ Rec802A3AD0 *func_802A3AD0(s32 arg0)
         zero = 0.0f;
         r->unk2C = zero;
         r->unk24 = zero;
-        r->vel = D_80036B1C;
+        r->vel = gParticleVelBase;
         p = allocZeroedBlock(0x9C, 2, 0);
         r->unk44 = p;
         if (p != NULL) {

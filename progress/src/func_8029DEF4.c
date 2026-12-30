@@ -3,7 +3,7 @@ typedef struct {
     u8 p0[0xC]; s32 unkC; u8 p10[0x14]; Triple unk24; u8 p30[0x1C]; f32 unk4C; f32 unk50; f32 unk54;
     s32 unk58; s32 unk5C; f32 unk60; u8 p64[4]; u8 unk68; u8 unk69; u8 unk6A; u8 p6B[7]; u8 unk72; u8 unk73;
 } Obj;
-extern Triple D_80036B1C;
+extern Triple gParticleVelBase;
 extern char D_80036C10[];
 Obj *spawn_particle(s32, s32, char *);
 void func_80296CE0(s32);
@@ -29,7 +29,7 @@ Obj *func_8029DEF4(s32 arg0, f32 arg1, s32 arg2) {
     s->unk54 = *(f32 *)0x215D28;
     s->unk50 = *(f32 *)0x215D2C;
     s->unk73 = 0;
-    s->unk24 = D_80036B1C;
+    s->unk24 = gParticleVelBase;
     s->unk60 = *(f32 *)0x215D30;
     s->unk68 = 0xC8;
     s->unk69 = 0xA;

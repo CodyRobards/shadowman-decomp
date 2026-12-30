@@ -19,11 +19,11 @@ extern f32 m2c_fbits;
 s32 playSound(s16, s32, s32);    /* extern */
 void func_8022EF10(f32, f32, f32, f32, u8, s32, void *); /* extern */
 M2C_UNK func_8023567C(M2C_UNK *, f32);          /* extern */
-M2C_UNK func_802397D0(f32 *);                       /* extern */
-M2C_UNK func_8023981C(void *);                      /* extern */
-M2C_UNK func_802398C8(void *, M2C_UNK *, void *);   /* extern */
+M2C_UNK push_view_matrix(f32 *);                       /* extern */
+M2C_UNK pop_view_matrix(void *);                      /* extern */
+M2C_UNK multiply_3x4_matrices(void *, M2C_UNK *, void *);   /* extern */
 M2C_UNK buildYawMatrix(f32);                         /* extern */
-M2C_UNK func_8023AFD0(M2C_UNK *);                   /* extern */
+M2C_UNK advance_object_animation(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023B094(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_8023DD00(M2C_UNK *, s32);              /* extern */
@@ -425,7 +425,7 @@ block_19:
             if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0 = (u8 *)&gCamera + 0x34;
-                func_802398C8(temp_a0, &gYawMatrix, temp_a0);
+                multiply_3x4_matrices(temp_a0, &gYawMatrix, temp_a0);
 
             } else {
                 D_80044E94 = 0.0f;
@@ -569,12 +569,12 @@ block_19:
             gCamera.position.x = (f32) (gCamera.position.x - M2C_FIELD(&gCameraOffset, f32 *, 0));
             gCamera.position.y = (f32) (gCamera.position.y - M2C_FIELD(&gCameraOffset, f32 *, 4));
             gCamera.position.z = (f32) (gCamera.position.z - M2C_FIELD(&gCameraOffset, f32 *, 8));
-            func_8023AFD0((M2C_UNK *)&gCamera);
+            advance_object_animation((M2C_UNK *)&gCamera);
             func_8023B094((M2C_UNK *)&gCamera);
             if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0_2 = (u8 *)&gCamera + 0x34;
-                func_802398C8(temp_a0_2, &gYawMatrix, temp_a0_2);
+                multiply_3x4_matrices(temp_a0_2, &gYawMatrix, temp_a0_2);
             } else {
                 D_80044E94 = 0.0f;
             }
@@ -641,13 +641,13 @@ block_19:
             if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0_3 = (u8 *)&gCamera + 0x34;
-                func_802398C8(temp_a0_3, &gYawMatrix, temp_a0_3);
+                multiply_3x4_matrices(temp_a0_3, &gYawMatrix, temp_a0_3);
             } else {
                 D_80044E94 = 0.0f;
             }
             var_s1_2 = (u8 *)&D_80075598 + 4;
             var_s0_3 = var_s1_2;
-            func_802397D0((f32 *)var_s0_3);
+            push_view_matrix((f32 *)var_s0_3);
             temp_s2 = (f32 *)(var_s0_3 - 0x34);
             func_8023E7C4((M2C_UNK *)&gCameraMotion, temp_s2);
             temp_v0_5 = (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m64);
@@ -692,7 +692,7 @@ block_19:
                 }
             }
             var_s0_4 = (u8 *)&D_80075598 + 4;
-            func_8023981C(var_s0_4);
+            pop_view_matrix(var_s0_4);
             ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->r = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->r;
             ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->g = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->g;
             ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->b = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->b;

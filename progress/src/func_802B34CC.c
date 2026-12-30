@@ -21,7 +21,7 @@ f32 randomScaled(f32);
 void spawnEffect(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void finish_expired_effect(void *);
 void update_effect(void *);
-extern u8 D_80036B1C[];
+extern u8 gParticleVelBase[];
 extern G34CC gEffectState;
 extern G34CC D_8007DB88;
 
@@ -66,7 +66,7 @@ void func_802B34CC(O34CC *arg0) {
             }
             x = randomScaled(k) + k;
             y = randomOffset(*(f32 *)0x216A20) + *(f32 *)0x216A24;
-            spawnEffect(&pos, D_80036B1C, 0.95f, x, y, 0x1C, (f32)(randomNext() % 3), a, b, 0xFF, 1);
+            spawnEffect(&pos, gParticleVelBase, 0.95f, x, y, 0x1C, (f32)(randomNext() % 3), a, b, 0xFF, 1);
             pos.x += step.x;
             pos.y += step.y;
             pos.z += step.z;

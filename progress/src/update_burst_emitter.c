@@ -24,10 +24,10 @@ s32 randomNext(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-Puff *func_802A3AD0(void *, s32);
+Puff *spawn_swirl_particle(void *, s32);
 Debris *spawn_effect_at(void *, s32 *, s32 *, s32, s32, s32);
 extern s32 D_21782C;
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern Vec3A4D64 *D_80045AA0;
 extern FrameTime D_8007DB88;
 
@@ -57,11 +57,11 @@ void update_burst_emitter(Emitter *emitter) {
                 vel.x = randomOffset(30.0f);
                 vel.y = randomScaled(20.0f);
                 vel.z = randomOffset(30.0f);
-                puff = func_802A3AD0(emitter, randomNext() % 2);
+                puff = spawn_swirl_particle(emitter, randomNext() % 2);
                 if (puff != NULL) {
                     puff->vel = vel;
                 }
-                debris = spawn_effect_at(emitter, &D_80036B1C, &D_21782C, 0, 1, 0);
+                debris = spawn_effect_at(emitter, &gParticleVelBase, &D_21782C, 0, 1, 0);
                 if (debris != NULL) {
                     if (count >= 5) {
                         debris->vel.x = randomOffset(4.0f);

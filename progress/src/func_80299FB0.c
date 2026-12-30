@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80296698(s32);                             /* extern */
 void *spawn_particle(M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK D_80036B1C;
+extern M2C_UNK gParticleVelBase;
 extern M2C_UNK D_80036C80;
 
 typedef struct { s32 w[3]; } __repair_words3;
@@ -23,7 +23,7 @@ void *func_80299FB0(s32 arg0, M2C_UNK arg1, void *arg2, f32 arg3) {
     f32 temp_fv0;
     void *temp_v0;
 
-    temp_v0 = spawn_particle(arg1, &D_80036B1C, &D_80036C80);
+    temp_v0 = spawn_particle(arg1, &gParticleVelBase, &D_80036C80);
     if (temp_v0 != NULL) {
         ((__repair_record_temp_v0*)temp_v0)->field_6C = arg0;
         temp_fv0 = (f32) func_80296698(arg0);

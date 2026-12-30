@@ -4,7 +4,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 transform_motion_point(void *, s32, void *, void *);
 s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-extern char D_80036B1C[];
+extern char gParticleVelBase[];
 extern char gCameraMotion[];
 extern char D_8007DB88[];
 void func_802A5738(void *arg0)
@@ -28,7 +28,7 @@ void func_802A5738(void *arg0)
     u32 u;
     f32 f;
   } c2;
-  transform_motion_point(gCameraMotion, *((s32 *) (((char *) arg0) + 0x6C)), D_80036B1C, arg0);
+  transform_motion_point(gCameraMotion, *((s32 *) (((char *) arg0) + 0x6C)), gParticleVelBase, arg0);
   if ((*((s8 *) (((char *) arg0) + 0x73))) == 0)
   {
     *((u8 *) (((char *) arg0) + 0x68)) = 0xFF;

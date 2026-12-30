@@ -1,11 +1,11 @@
-extern f32 D_8005EA40;
-extern f32 D_8005EA44;
-extern f32 D_8005EA48;
-extern f32 D_8005EA4C;
+extern f32 gFacePlaneY;
+extern f32 gFacePlaneZ;
+extern f32 gFacePlaneNegHorizLen;
+extern f32 gFacePlaneX;
 extern f32 gPlaneNormalY;
 extern void *gActiveModel;
 
-void func_80235F38(void *arg0) {
+void setup_face_plane(void *arg0) {
     f32 *p;
     f32 x;
     f32 y;
@@ -26,9 +26,9 @@ void func_80235F38(void *arg0) {
         nx = x / len;
         nz = z / len;
     }
-    D_8005EA48 = -len;
-    D_8005EA40 = y;
-    D_8005EA4C = nx;
-    D_8005EA44 = nz;
+    gFacePlaneNegHorizLen = -len;
+    gFacePlaneY = y;
+    gFacePlaneX = nx;
+    gFacePlaneZ = nz;
     gPlaneNormalY = y;
 }

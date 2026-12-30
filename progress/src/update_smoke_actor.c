@@ -43,7 +43,7 @@ typedef struct {
 } SmokeClock;
 
 extern SmokeClock gEffectState;
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern s32 randomNext(void);
 extern f32 randomOffset(f32);
 extern f32 randomScaled(f32);
@@ -108,7 +108,7 @@ f32 __repair_phase_randomA;
             actor->delay = puffDelay;
             actor->timer = puffDelay;
             spawn_effect(0x2D, &position, &velocity, randomScaled(sizeRand) + F(0x216490), F(0x216494), 1);
-            func_802A7E94(origin, &D_80036B1C, 150.0f, 0x14, 1, 0x13, 0);
+            func_802A7E94(origin, &gParticleVelBase, 150.0f, 0x14, 1, 0x13, 0);
             play_sound_by_index(actor, 0x41);
         }
         i = 0;

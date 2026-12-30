@@ -1,4 +1,4 @@
-s32 func_8023AFD0(s32);
+s32 advance_object_animation(s32);
 s32 transform_and_draw_object(s32, s16);
 s32 func_8026AF1C(volatile short);
 s32 setup_effect_object(void *);
@@ -39,7 +39,7 @@ void func_802473F0(void *arg0)
     }
     func_8026BA68(temp_a0, 0);
     temp_s0 = *((s32 *) (((char *) arg0) + 8));
-    func_8023AFD0(temp_s0);
+    advance_object_animation(temp_s0);
     transform_and_draw_object(temp_s0, *((s16 *) (((char *) arg0) + 0x14)));
   }
 }

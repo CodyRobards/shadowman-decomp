@@ -10,7 +10,7 @@ f32 randomOffset(f32);
 Obj45 *func_802A16D4(void *, void *, f32, void *);
 Part45 *func_802AAD2C(void *, void *, s32, void *, s32);
 extern s32 D_21782C;
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 extern f32 D_8007DB88[];
 extern V45 D_2158D0;
 
@@ -28,7 +28,7 @@ void func_802A45B4(Self45 *arg0) {
         arg0->timer = 0.0f;
     }
     if ((randomNext() % 10) >= 7) {
-        part = func_802AAD2C(arg0, &D_80036B1C, 0, &D_21782C, 0);
+        part = func_802AAD2C(arg0, &gParticleVelBase, 0, &D_21782C, 0);
         if (part != NULL) {
             range = *(f32 *)0x216158;
             yval = *(f32 *)0x21615C;
@@ -48,7 +48,7 @@ void func_802A45B4(Self45 *arg0) {
         }
         if ((randomNext() % 10) >= 5) {
             range = *(f32 *)0x216168;
-            obj = func_802A16D4(&D_80036B1C, &D_80036B1C, range, sp18);
+            obj = func_802A16D4(&gParticleVelBase, &gParticleVelBase, range, sp18);
             if (obj != NULL) {
                 obj->pos.x = arg0->pos.x + randomOffset(range);
                 obj->pos.z = arg0->pos.z + randomOffset(range);

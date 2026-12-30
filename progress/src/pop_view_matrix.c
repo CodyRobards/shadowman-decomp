@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s32 D_8002D3F0;
 extern char D_800698C0[];
 
-void func_8023981C(f32 *arg0) {
+void pop_view_matrix(f32 *arg0) {
     s32 *__base_D_8002D3F0;
     f32 *temp_v0_2;
     char *var_a0;

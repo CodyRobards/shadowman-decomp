@@ -1,7 +1,7 @@
 typedef struct { u32 w0, w1; } GfxW;
 
-s32 func_8023204C(f32, f32, s32);
-void func_80242380(s32, s32, f32, f32);
+s32 point_in_trigger_volume(f32, f32, s32);
+void configure_screen_fade(s32, s32, f32, f32);
 extern s32 D_8002C0F0;
 extern u8 D_8002C1BD;
 extern u8 D_8002D2B8;
@@ -28,21 +28,30 @@ extern u8 gFreezeUpdates;
 
 #define GFX(p, a, b) { GfxW *_g = (p)++; _g->w0 = (a); _g->w1 = (b); }
 
-void func_8024249C(void) {
+/* Per-frame screen fade update. Picks the fade parameters for this frame:
+ * mode 2 with a fixed bright range when flag D_80075F50 bit 1 is set,
+ * otherwise the trigger-volume parameter set when the view point is inside
+ * a trigger volume, else a default set (mode from D_8006A9A0). The byte
+ * flags D_8002C1BD/D_8002D2B8 record which path ran. Then, when fading is
+ * enabled (D_8006A9AC bit 0 clear, D_8002C0F0 bit 6 set, updates not
+ * frozen), it appends display-list commands drawing a full-screen fill
+ * rectangle in the fade tint (D_8006A99C) over the D_8002D47A/D_8002D47E
+ * bounds; otherwise it appends the commands that clear the fade. */
+void update_screen_fade(void) {
     if (gCurrentLevel == 0) {
         return;
     }
     if (D_80075F50 & 2) {
-        func_80242380(2, 0, 2165.0f, D_002027D0);
+        configure_screen_fade(2, 0, 2165.0f, D_002027D0);
         D_8002C1BD = 1;
-    } else if (func_8023204C(gView[0], gView[1], *(s32 *)&gView[2]) != 0) {
-        func_80242380(D_8006A9A8, D_8002D468, D_8002D46C, D_8002D474);
+    } else if (point_in_trigger_volume(gView[0], gView[1], *(s32 *)&gView[2]) != 0) {
+        configure_screen_fade(D_8006A9A8, D_8002D468, D_8002D46C, D_8002D474);
         D_8002D2B8 = 1;
     } else {
         if (D_8006A9A0 == 1) {
-            func_80242380(D_8006A9A8, D_8002D460, D_8002D464, D_8002D470);
+            configure_screen_fade(D_8006A9A8, D_8002D460, D_8002D464, D_8002D470);
         } else {
-            func_80242380(1, D_8002D460, D_8002D464, D_8002D470);
+            configure_screen_fade(1, D_8002D460, D_8002D464, D_8002D470);
         }
         D_8002D2B8 = 0;
     }
@@ -65,4 +74,3 @@ void func_8024249C(void) {
     GFX(D_8005387C, 0xFC121824, 0xFF33FFFF);
     GFX(gDisplayListPos, 0xFC121824, 0xFF33FFFF);
 }
-

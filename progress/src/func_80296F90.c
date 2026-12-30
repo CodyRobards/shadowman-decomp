@@ -1,5 +1,5 @@
 typedef struct { s32 x, y, z; } Vec96F90;
-extern Vec96F90 D_80036B1C;
+extern Vec96F90 gParticleVelBase;
 f32 func_8011B7E0(f32, f32);
 s32 get_model_frame_count();
 extern char gSweepState[];
@@ -19,7 +19,7 @@ void func_80296F90(void *arg0) {
     *(f32 *)((s8 *)arg0 + 0x24) = func_8011B7E0(sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -*(f32 *)((s8 *)temp_s0 + 4));
     *(f32 *)((s8 *)arg0 + 0x28) = func_8011B7E0(-*(f32 *)((s8 *)temp_s0 + 0), -*(f32 *)((s8 *)temp_s0 + 8));
     *(s32 *)((s8 *)arg0 + 0x2C) = 0;
-    *(Vec96F90 *)((s8 *)arg0 + 0x18) = D_80036B1C;
+    *(Vec96F90 *)((s8 *)arg0 + 0x18) = gParticleVelBase;
     temp_fv0_2 = (f32)(get_model_frame_count(0) - 2);
     *(f32 *)((s8 *)arg0 + 0x50) = temp_fv0_2;
     *(f32 *)((s8 *)arg0 + 0x54) = temp_fv0_2;

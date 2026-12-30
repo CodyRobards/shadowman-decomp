@@ -2,7 +2,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 func_8029834C(f32 *, f32 *);
 void *spawn_effect(s32, s32, s32, f32, f32, s32);
-extern s32 D_80036B1C;
+extern s32 gParticleVelBase;
 
 typedef struct { unsigned char pad_0[84]; unsigned int field_54; unsigned int field_58; unsigned int field_5C; } __repair_record_arg0;
 void func_802B5A60(void *arg0) {
@@ -23,7 +23,7 @@ void func_802B5A60(void *arg0) {
         ((f32 *)sp28words.w)[2] += randomOffset(f0);
         temp_fs0 = randomScaled(*(f32 *)0x216AEC) + f1;
         f3 = randomScaled(*(f32 *)0x216AF0) + f2;
-        spawn_effect(0x46, sp28words.w, &D_80036B1C, temp_fs0, f3, 1); }
+        spawn_effect(0x46, sp28words.w, &gParticleVelBase, temp_fs0, f3, 1); }
     }
     j = 0;
     temp_fs0 = *(f32 *)0x216AF4;

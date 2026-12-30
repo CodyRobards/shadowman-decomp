@@ -17,10 +17,10 @@ extern V_802BF5B4 D_8007BE38;
 extern V_802BF5B4 gTransitionCenter;
 void func_802244AC(void *, s32);
 s32 func_8022C730(s16, s32, s32);
-void func_802397D0(void *);
-void func_8023981C(void *);
-void func_802398C8(void *, void *, void *);
-volatile unsigned int func_8023AFD0(void *arg0);
+void push_view_matrix(void *);
+void pop_view_matrix(void *);
+void multiply_3x4_matrices(void *, void *, void *);
+volatile unsigned int advance_object_animation(void *arg0);
 void func_8023B094(void *);
 s32 get_state_value(s32);
 
@@ -44,14 +44,14 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
                 }
             }
             obj->unk24 = D_8007BE38;
-            func_802397D0(gView + 0x3C);
-            func_8023AFD0(obj);
+            push_view_matrix(gView + 0x3C);
+            advance_object_animation(obj);
             func_8023B094(obj);
-            func_802398C8(&gCameraMotion.unk40[D_80072C18], (u8 *)obj + 0x34, sp10);
-            func_802398C8(gView + 0x3C, sp10, gView + 0x3C);
+            multiply_3x4_matrices(&gCameraMotion.unk40[D_80072C18], (u8 *)obj + 0x34, sp10);
+            multiply_3x4_matrices(gView + 0x3C, sp10, gView + 0x3C);
             gLoadedObject = obj->unk80;
             func_802244AC(obj, 1);
-            func_8023981C(gView + 0x3C);
+            pop_view_matrix(gView + 0x3C);
             n = get_state_value(3) / 1000;
             if (n != D_8007BE14) {
                 obj->unk80 = func_8022C730(D_80045624[n], obj->unk80, 0);

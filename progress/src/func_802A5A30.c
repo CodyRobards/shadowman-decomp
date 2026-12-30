@@ -1,6 +1,6 @@
 typedef struct { u8 pad[0x3E]; s16 count; } S5A30;
 extern S5A30 gCameraMotion;
-extern char D_80036B1C[];
+extern char gParticleVelBase[];
 s32 randomNext(void);
 f32 randomScaled(f32);
 s32 transform_motion_point(void *, s32, void *, void *);
@@ -19,7 +19,7 @@ void func_802A5A30(void) {
         do {
             s32 r = randomNext();
             if ((r % 10) >= 5) {
-                transform_motion_point(&gCameraMotion, i, D_80036B1C, sp18);
+                transform_motion_point(&gCameraMotion, i, gParticleVelBase, sp18);
                 zero = 0.0f;
                 sp28[2] = zero;
                 sp28[0] = zero;

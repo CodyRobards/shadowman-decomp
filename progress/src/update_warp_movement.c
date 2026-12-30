@@ -1,7 +1,7 @@
 s32 play_sound_at(void *, s32, s32);
 s32 stop_sound(s32);
 s32 buildYawMatrix(f32);
-s32 func_8026E4E8(void *, s32);
+s32 register_spawn_at(void *, s32);
 extern s32 gYawMatrix;
 inline static char *inline_fn(void *arg0)
 {
@@ -18,7 +18,7 @@ inline static f32 inline_fn23()
   return *((f32 *) 0x202EDC);
 }
 
-void func_8024C440(void *arg0)
+void update_warp_movement(void *arg0)
 {
   f32 sp10[3];
   f32 sp20[3];
@@ -109,7 +109,7 @@ void func_8024C440(void *arg0)
           var_a0 = temp_s0 + 0xC;
           var_a1 = 2;
         }
-        func_8026E4E8(var_a0, var_a1);
+        register_spawn_at(var_a0, var_a1);
       }
       sp10[0] = 0.0f;
       sp10[1] = 0;

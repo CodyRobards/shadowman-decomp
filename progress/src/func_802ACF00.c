@@ -9,7 +9,7 @@ void play_effect_sound(void *, s32);
 void run_contact_callback(void *, void *);
 void record_contact_hit(s32, void *, void *);
 typedef struct { f32 x, y, z; } F32x3;
-extern F32x3 D_80036B1C;
+extern F32x3 gParticleVelBase;
 
 void func_802ACF00(u8 *arg0, s32 arg1, void **arg2) {
     f32 sp20[3];
@@ -68,7 +68,7 @@ void func_802ACF00(u8 *arg0, s32 arg1, void **arg2) {
         fa = (f32)(get_model_frame_count(0) - 2);
         *(f32 *)(arg0 + 0x2C) = fa;
         *(f32 *)(arg0 + 0x30) = fa;
-        *(F32x3 *)(arg0 + 0x6C) = D_80036B1C;
+        *(F32x3 *)(arg0 + 0x6C) = gParticleVelBase;
     } else {
         return;
     }

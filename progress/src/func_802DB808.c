@@ -8,8 +8,8 @@ f32 math_sin(f32);
 VtxB808 *alloc_vertices(s32);
 void func_80222C6C(VtxB808 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, TexB808 *);
 void func_80222D10(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
-void func_802397D0(f32 *);
-void func_8023981C(f32 *);
+void push_view_matrix(f32 *);
+void pop_view_matrix(f32 *);
 void func_80239864(f32 *, f32 *);
 TexB808 *acquireObject(s32);
 extern TexB808 *gLoadedObject;
@@ -45,7 +45,7 @@ void func_802DB808(u8 alpha)
     f32 h = 24.0f;
 
     gLoadedObject = acquireObject(0x4A);
-    func_802397D0(gView->mtx);
+    push_view_matrix(gView->mtx);
     func_80239864(D_8002D330, gView->mtx);
     shade = shadeStep = alpha >> 2;
     origin.x = -177.5f;
@@ -168,5 +168,5 @@ void func_802DB808(u8 alpha)
         func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
         func_80222D10(verts, 4, 4, gLoadedObject + 4, &origin);
     }
-    func_8023981C(gView->mtx);
+    pop_view_matrix(gView->mtx);
 }

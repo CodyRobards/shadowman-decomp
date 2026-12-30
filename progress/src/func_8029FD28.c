@@ -27,14 +27,14 @@ Obj8029FD28 *spawn_particle(void *, s32, void *);
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern State8029FD28 D_8002C2A0;
-extern u8 D_80036B1C[];
+extern u8 gParticleVelBase[];
 extern u8 D_80036D40[];
 
 Obj8029FD28 *func_8029FD28(void)
 {
     Obj8029FD28 *obj;
 
-    obj = spawn_particle(D_80036B1C, 0, D_80036D40);
+    obj = spawn_particle(gParticleVelBase, 0, D_80036D40);
     func_80230A3C(D_8002C2A0.unk_1A2);
     D_8002C2A0.unk_1A2 = 0x3F;
     if (obj != NULL) {

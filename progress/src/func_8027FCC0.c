@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8023204C(f32, f32, f32);
+void point_in_trigger_volume(f32, f32, f32);
 void apply_actor_damage(void);
 void turn_body_yaw(f32);
 void *func_802737A4(void);
@@ -82,7 +82,7 @@ s32 __repair_result_mode;
         p8007AFF8 = gActor;
         p8007AFF8->scanTicks = 20;
         player_1 = gBody;
-        func_8023204C(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),
+        point_in_trigger_volume(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),
                       M2C_FIELD(player_1, f32 *, 0x2C));
         p8007AFF8 = gActor;
         p8007AFF8->ceiling = D_8005E9E0[0] - 75.0f;

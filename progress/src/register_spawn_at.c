@@ -9,7 +9,7 @@ extern s32 gLevelId;
 extern u16 D_80075F80;
 #define RECS ((R8026E *)&D_80075F80)
 
-void func_8026E4E8(f32 *pos, s32 arg1) {
+void register_spawn_at(f32 *pos, s32 arg1) {
     s32 type = gLevelId;
 
     if (find_level_spawn_arg(pos) == -1) {

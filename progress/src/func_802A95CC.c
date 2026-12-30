@@ -16,7 +16,7 @@ void *spawn_effect(s32, Vec_A95CC *, void *, f32, f32, s32);
 void play_sound_by_index(Obj_A95CC *, s32);
 void run_contact_callback(Obj_A95CC *, Msg_A95CC *);
 void record_contact_hit(s32, Sub_A95CC *, Obj_A95CC *);
-extern u8 D_80036B1C[];
+extern u8 gParticleVelBase[];
 extern u8 gEffectBounced;
 
 void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
@@ -46,13 +46,13 @@ void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
         f32 t = randomScaled(3.0f);
         f32 k = 0.25f;
         t += 2.0f;
-        spawn_effect(0x40, &obj->pos, D_80036B1C, t, randomScaled(k) + k, 1);
+        spawn_effect(0x40, &obj->pos, gParticleVelBase, t, randomScaled(k) + k, 1);
     } else {
         f32 range = 75.0f;
         f32 s = 0.15f;
         f32 size = 2.0f;
         f32 base;
-        spawn_effect(0x40, &obj->pos, D_80036B1C, 8.0f, randomScaled(s) + s, 1);
+        spawn_effect(0x40, &obj->pos, gParticleVelBase, 8.0f, randomScaled(s) + s, 1);
         base = s;
         for (i = 0; i < 6; i++) {
             v = obj->pos;
@@ -60,7 +60,7 @@ void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
             v.y += randomOffset(range);
             v.z += randomOffset(range);
             s = randomScaled(4.0f) + size;
-            spawn_effect(0x40, &v, D_80036B1C, s, randomScaled(0.45f) + base, 1);
+            spawn_effect(0x40, &v, gParticleVelBase, s, randomScaled(0.45f) + base, 1);
         }
     }
     if (!(obj->flags & 4)) {

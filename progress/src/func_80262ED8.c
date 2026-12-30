@@ -5,7 +5,7 @@ void func_802630C8(void *);
 void func_8026304C(void *);
 void dispatch_camera_update(void);
 void func_80263CB0(void *);
-void func_80263DFC(void *);
+void update_camera_mode5(void *);
 void updateCameraShot(void *);
 void func_80233F78(void *);
 void func_8021F064(void);
@@ -61,7 +61,7 @@ Lcase4:
   func_80233F78(&D_800753E8);
   goto Lskip;
 Lcase5:
-  func_80263DFC(&D_80075078);
+  update_camera_mode5(&D_80075078);
   func_80233F78(&D_80075078);
   goto Lskip;
 Lcase6:

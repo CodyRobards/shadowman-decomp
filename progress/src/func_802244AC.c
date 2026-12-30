@@ -1,7 +1,7 @@
 void func_80223F4C();
 void func_80224240();
 void func_802245B8();
-s32 func_802249B0();
+s32 transform_and_project_vertices();
 extern s32 gLoadedObject;
 extern u8 *gView;
 
@@ -36,7 +36,7 @@ void func_802244AC(Obj *arg0, s32 arg1) {
             p = (f32 *)(gView + i * 4);
             p[0xF] = p[0xF] * *(f32 *)0x200190;
         }
-        res = func_802249B0(r, 0, arg0->m64->m32, arg1 & 0xFF);
+        res = transform_and_project_vertices(r, 0, arg0->m64->m32, arg1 & 0xFF);
         switch ((u32)res) {
         case 0:
             return;
