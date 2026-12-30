@@ -5,67 +5,60 @@ typedef struct Block {
     u32 tag : 8;
     u32 size : 24;
 } Block;
-extern Block *gHeapBlockHead;
-void unlink_heap_block(Block *);
-s32 count_heap_blocks(void);
-Block **find_scratch_space(s32);
+extern Block *D_8004AD78;
+void func_80103FA8(Block *);
+s32 func_80104130(void);
+Block **func_80104154(s32);
 
-/**
- * Coalesces the heap block list. First unlinks every zero-size block, then gathers the remaining
- * blocks into scratch space (find_scratch_space, sized for one pointer per block via
- * count_heap_blocks), bubble-sorts them by address, and repeatedly merges any block whose end
- * (addr+size) meets the next block's start, unlinking the absorbed block and restarting the scan.
- * Called from memBlockFree before a block is freed.
- */
-void coalesce_heap_blocks(void) {
-    Block *currentBlock;
+void func_80103BD8(void) {
+    Block *node;
     Block *next;
-    Block *block;
-    Block *nextBlock;
-    Block **sortedBlocks;
-    s16 blockCount;
-    s16 index;
-    s16 shiftIndex;
+    Block *a;
+    Block *b;
+    Block **list;
+    s16 count;
+    s16 i;
+    s16 j;
     u8 swapped;
 
-    if (gHeapBlockHead != NULL) {
-        for (block = gHeapBlockHead; block != NULL; block = nextBlock) {
-            nextBlock = block->next;
-            if (block->size == 0) {
-                unlink_heap_block(block);
+    if (D_8004AD78 != NULL) {
+        for (a = D_8004AD78; a != NULL; a = b) {
+            b = a->next;
+            if (a->size == 0) {
+                func_80103FA8(a);
             }
         }
-        sortedBlocks = find_scratch_space((s16)count_heap_blocks() * 4);
-        if (sortedBlocks != NULL) {
-            blockCount = 0;
-            for (block = gHeapBlockHead; block != NULL; block = block->next) {
-                sortedBlocks[blockCount++] = block;
+        list = func_80104154((s16)func_80104130() * 4);
+        if (list != NULL) {
+            count = 0;
+            for (a = D_8004AD78; a != NULL; a = a->next) {
+                list[count++] = a;
             }
             do {
                 swapped = 0;
-                for (index = 0; index < blockCount - 1; index++) {
-                    currentBlock = sortedBlocks[index];
-                    block = sortedBlocks[index + 1];
-                    if (currentBlock->addr > block->addr) {
+                for (i = 0; i < count - 1; i++) {
+                    node = list[i];
+                    a = list[i + 1];
+                    if (node->addr > a->addr) {
                         swapped = 1;
-                        sortedBlocks[index] = block;
-                        sortedBlocks[index + 1] = currentBlock;
+                        list[i] = a;
+                        list[i + 1] = node;
                     }
                 }
             } while (swapped);
-            for (index = 0; index < blockCount - 1;) {
-                block = sortedBlocks[index];
-                nextBlock = sortedBlocks[index + 1];
-                if (block->addr + block->size == nextBlock->addr) {
-                    block->size += nextBlock->size;
-                    unlink_heap_block(nextBlock);
-                    for (shiftIndex = index + 1; shiftIndex < blockCount - 1; shiftIndex++) {
-                        sortedBlocks[shiftIndex] = sortedBlocks[shiftIndex + 1];
+            for (i = 0; i < count - 1;) {
+                a = list[i];
+                b = list[i + 1];
+                if (a->addr + a->size == b->addr) {
+                    a->size += b->size;
+                    func_80103FA8(b);
+                    for (j = i + 1; j < count - 1; j++) {
+                        list[j] = list[j + 1];
                     }
-                    index = 0;
-                    blockCount--;
+                    i = 0;
+                    count--;
                 } else {
-                    index++;
+                    i++;
                 }
             }
         }
