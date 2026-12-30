@@ -1,6 +1,6 @@
 s32 __osPfsRWInode(void *, u16 (*)[], s32, s32);
 s32 __osCheckId();
-s32 func_802DCD30(void *arg0, s32 *arg1) {
+s32 __osPfsCountFreeBytes(void *arg0, s32 *arg1) {
     u16 buf[128];
     s32 s2 = 0;
     s32 s1;

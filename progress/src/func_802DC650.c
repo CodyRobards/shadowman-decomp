@@ -4,7 +4,7 @@ typedef struct { u32 game_code; u16 company_code; PageC650 start_page; u8 status
 typedef struct { s32 status; s32 queue; s32 channel; u8 pad0C[0x52]; u16 dir_table; u8 pad60[4]; u8 banks; u8 activebank; } PfsC650;
 s32 __osCheckId(PfsC650 *);
 s32 __osPfsSelectBank(PfsC650 *);
-s32 func_802DE1B0(PfsC650 *, u16, u32, u8 *, u8 *, s32 *);
+s32 __osPfsFindFile(PfsC650 *, u16, u32, u8 *, u8 *, s32 *);
 s32 osPfsRawRead(s32, s32, u16, u8 *);
 s32 __osPfsRWInode(PfsC650 *, InodeC650 *, u8, u8);
 s32 func_802DC87C(PfsC650 *, InodeC650 *, u8, u16 *, u8, PageC650 *, s32);
@@ -37,7 +37,7 @@ s32 func_802DC650(PfsC650 *pfs, u16 company_code, u32 game_code, u8 *game_name, 
             return ret;
         }
     }
-    if ((ret = func_802DE1B0(pfs, company_code, game_code, game_name, ext_name, &file_no)) != 0) {
+    if ((ret = __osPfsFindFile(pfs, company_code, game_code, game_name, ext_name, &file_no)) != 0) {
         return ret;
     }
     if (file_no == -1) {

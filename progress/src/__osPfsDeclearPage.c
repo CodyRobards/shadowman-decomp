@@ -1,14 +1,14 @@
 /* adapted from similar verified C in __osPfsDeclearPage in FIFA 99 (matched), with its names changed by decompdecomp */
-/* identical to func_802DC3F4 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802DC3F4 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osPfsDeclearPage in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osPfsDeclearPage in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A3760 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802DC3F4 in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802DC3F4 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_802DC3F4 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osPfsDeclearPage in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osPfsDeclearPage in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osPfsDeclearPage in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800099D0 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
 s32 func_802DC5C0(u8 *, s32, s32, u8);
 
-s32 func_802DC3F4(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *arg5, s32 *arg6) {
+s32 __osPfsDeclearPage(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *arg5, s32 *arg6) {
     u8 buf[0x20];
     s32 ret;
     s32 start;

@@ -20,7 +20,7 @@ typedef struct {
 } PfsE1B0;
 s32 osPfsRawRead();
 s32 __osCheckId();
-s32 func_802DE1B0(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 *file_no)
+s32 __osPfsFindFile(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 *file_no)
 {
     PfsDirE1B0 dir;
     s32 i;

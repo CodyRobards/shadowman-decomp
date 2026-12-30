@@ -3,12 +3,12 @@ typedef struct { __OSInodeUnit inode_page[128]; } __OSInode;
 typedef struct { u32 game_code; u16 company_code; __OSInodeUnit start_page; u8 status; s8 reserved; u16 data_sum; u8 ext_name[4]; u8 game_name[16]; } __OSDir;
 typedef struct { s32 status; void *queue; s32 channel; u8 id[32]; u8 label[32]; s32 version; s32 dir_size; s32 inode_table; s32 minode_table; s32 dir_table; s32 inode_start_page; u8 banks; u8 activebank; } OSPfs;
 s32 __osCheckId(OSPfs *);
-s32 func_802DE1B0(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
-s32 func_802DCD30(OSPfs *, s32 *);
+s32 __osPfsFindFile(OSPfs *, u16, u32, u8 *, u8 *, s32 *);
+s32 __osPfsCountFreeBytes(OSPfs *, s32 *);
 s32 __osPfsRWInode(OSPfs *, __OSInode *, u8, u8);
-s32 func_802DC3F4(OSPfs *, __OSInode *, s32, s32 *, u8, s32 *, s32 *);
+s32 __osPfsDeclearPage(OSPfs *, __OSInode *, s32, s32 *, u8, s32 *, s32 *);
 s32 osPfsRawWrite(void *, s32, u16, u8 *, s32);
-s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 file_size_in_bytes, s32 *file_no) {
+s32 osPfsAllocFile(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 file_size_in_bytes, s32 *file_no) {
     __OSInode inode;
     __OSInode backup_inode;
     __OSDir dir;
@@ -35,21 +35,21 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
     if (__osCheckId(pfs) == 2) {
         return 2;
     }
-    ret = func_802DE1B0(pfs, company_code, game_code, game_name, ext_name, file_no);
+    ret = __osPfsFindFile(pfs, company_code, game_code, game_name, ext_name, file_no);
     if (ret != 0 && ret != 5) {
         return ret;
     }
     if (*file_no != -1) {
         return 9;
     }
-    func_802DCD30(pfs, &bytes);
+    __osPfsCountFreeBytes(pfs, &bytes);
     if (file_size_in_bytes > bytes) {
         return 7;
     }
     if (file_size_in_pages == 0) {
         goto invalid;
     }
-    ret = func_802DE1B0(pfs, 0, 0, NULL, NULL, file_no);
+    ret = __osPfsFindFile(pfs, 0, 0, NULL, NULL, file_no);
     if (ret != 0 && ret != 5) {
         return ret;
     }
@@ -60,7 +60,7 @@ s32 func_802DC050(OSPfs *pfs, u16 company_code, u32 game_code, u8 *game_name, u8
         if ((ret = __osPfsRWInode(pfs, &inode, 0, bank)) != 0) {
             return ret;
         }
-        if ((ret = func_802DC3F4(pfs, &inode, file_size_in_pages, &start_page, bank, &decleared, &last_page)) != 0) {
+        if ((ret = __osPfsDeclearPage(pfs, &inode, file_size_in_pages, &start_page, bank, &decleared, &last_page)) != 0) {
             return ret;
         }
         if (start_page != -1) {
