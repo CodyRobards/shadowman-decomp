@@ -45,7 +45,14 @@ extern s32 gGroundContactState;
 extern void *gActiveModel;
 extern u8 gCameraMotion[];
 extern Cam802CB828 gCamera;
-s32 func_802CB828(void)
+/**
+ * Checks the five ground-contact entries for a contact point inside the accepted height band (scaled
+ * by the object where applicable); while one is found, it converts the point's heading relative to
+ * camera yaw into one of four directional motions (0x6B-0x6E) and, on first contact, starts that
+ * motion on the camera. Returns 1 while such a contact exists, otherwise clears the ground-contact
+ * state and returns 0.
+ */
+s32 update_ground_contact_motion(void)
 {
   f32 lo;
   f32 hi;

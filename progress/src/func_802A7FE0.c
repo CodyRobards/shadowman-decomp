@@ -1,6 +1,6 @@
 s32 func_8023204C(f32, f32, s32);
 s32 spawn_glow_particle(void *, f32, f32, s32, s32, s32);
-s32 func_802A6508(void *, s32);
+s32 play_sound_by_index(void *, s32);
 void func_802A7CD4(void *arg0);
 s32 func_802A8040(void *);
 
@@ -14,10 +14,10 @@ if (0) goto __repair_rows;
     temp = (f32 *)((char *)arg0 + 0x54);
     if (func_8023204C(*temp, *(f32 *)((char *)arg0 + 0x58), *(s32 *)((char *)arg0 + 0x5C)) == 1) {
         n = 0xF;
-      func_802A6508(arg0, n);
+      play_sound_by_index(arg0, n);
     } else {
         n = 0xE;
-      func_802A6508(arg0, n);
+      play_sound_by_index(arg0, n);
     }
 }
 

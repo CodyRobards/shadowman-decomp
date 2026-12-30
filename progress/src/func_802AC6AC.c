@@ -35,8 +35,8 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void spawn_effect(s32, V2AC6AC *, s32 *, f32, f32, s32);
 R2AC6AC *spawn_scatter_particle(V2AC6AC *, V2AC6AC *, f32, f32, s32);
-void func_802A6448(O2AC6AC *);
-void func_802A6508(O2AC6AC *, s32);
+void finish_expired_effect(O2AC6AC *);
+void play_sound_by_index(O2AC6AC *, s32);
 void update_effect(O2AC6AC *);
 extern s32 D_80036B1C;
 extern T2AC6AC D_8007DB88;
@@ -95,7 +95,7 @@ void func_802AC6AC(O2AC6AC *arg0)
 
       if (!(arg0->flags & 4))
       {
-        func_802A6508(arg0, 0x35);
+        play_sound_by_index(arg0, 0x35);
         arg0->flags |= 4;
       }
       arg0->timer = 0.0f;
@@ -103,7 +103,7 @@ void func_802AC6AC(O2AC6AC *arg0)
   }
   if (arg0->timer <= 0.0f)
   {
-    func_802A6448(arg0);
+    finish_expired_effect(arg0);
   }
 }
 

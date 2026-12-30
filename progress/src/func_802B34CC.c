@@ -19,7 +19,7 @@ s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void spawnEffect(V34CC *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-void func_802A6448(void *);
+void finish_expired_effect(void *);
 void update_effect(void *);
 extern u8 D_80036B1C[];
 extern G34CC gEffectState;
@@ -75,7 +75,7 @@ void func_802B34CC(O34CC *arg0) {
     arg0->unk8C += arg0->unk98 * gEffectState.unk14;
     arg0->unk68 += 2.0f * gEffectState.unk14;
     if (arg0->unk30 <= 0.0f) {
-        func_802A6448(arg0);
+        finish_expired_effect(arg0);
     }
 }
 

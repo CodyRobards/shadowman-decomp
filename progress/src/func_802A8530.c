@@ -1,6 +1,6 @@
 extern void update_effect(void);
 extern void func_8023204C(f32, f32, void *);
-extern void func_802A6448(void *);
+extern void finish_expired_effect(void *);
 extern f32 D_8007DB88;
 
 void func_802A8530(void *arg0) {
@@ -19,7 +19,7 @@ void func_802A8530(void *arg0) {
         *(f32 *)((s8 *)arg0 + 0x30) = 0.0f;
     }
     if (*(f32 *)((s8 *)arg0 + 0x30) <= 0.0f) {
-        func_802A6448(arg0);
+        finish_expired_effect(arg0);
     }
 }
 

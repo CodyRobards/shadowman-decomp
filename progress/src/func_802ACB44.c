@@ -2,7 +2,7 @@ u32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void func_8029B9F8(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
-void func_802A6448(void *);
+void finish_expired_effect(void *);
 void update_effect(void *);
 extern f32 gEffectDelta;
 typedef struct { f32 x, y, z; } Vec3_ACB44;
@@ -58,10 +58,10 @@ void func_802ACB44(Obj_ACB44 *arg0)
       return;
     }
     if (arg0->field_30 <= 0.0f) {
-      func_802A6448(arg0);
+      finish_expired_effect(arg0);
     }
   } else if (arg0->field_30 <= 0.0f) {
-    func_802A6448(arg0);
+    finish_expired_effect(arg0);
   }
 }
 

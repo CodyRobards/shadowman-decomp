@@ -3,117 +3,97 @@ void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
-s32 func_802A5D00(void *, f32 (*)[3]);
-f32 func_802A65D0(void *, f32, f32);
-extern s32 D_8002C874;
-extern s32 D_8002C884;
-typedef struct { f32 x, y, z; } F32x3;
-typedef struct {
-    u8 pad0[0x2C];
-    f32 f2C;
-    f32 f30;
-    u8 pad34[0x1D];
-    s8 b51;
-    u8 pad52[2];
-    F32x3 v54;
-    u8 pad60[0x0C];
-    F32x3 v6C;
-    u8 pad78[0x0C];
-    F32x3 v84;
-    F32x3 v90;
-} Arg;
-typedef struct {
-    u8 sp10[0x18];
-    F32x3 sp28;
-    F32x3 sp34;
-    f32 sp40;
-    f32 sp44[3][4];
-    s32 sp74;
-    s32 sp78;
-    s32 sp7C;
-    u8 sp80;
-    u8 pad81[0x0F];
-    s32 sp90;
-    u8 pad94[0x0C];
-    F32x3 spA0;
-    u8 padAC[0x04];
-    F32x3 spB0;
-    u8 padBC[0x04];
-} Frame;
+s32 build_direction_matrix(void *, f32 (*)[3]);
+f32 compute_life_scale(void *, f32, f32);
+extern s32 gEffectFlashObjectId;
+extern s32 gEffectChainObjectId;
+
+/*
+ * Draws one effect record. In state 0 the effect is drawn as a chain of
+ * copies stepping backward along its direction (position - 2*direction per
+ * copy, rotation - 2*rotationStep), each copy fading by 255/5; the copy
+ * count is 1 + 3. In any other state the effect is drawn twice with a
+ * brightness derived from the remaining/total life ratio, tinting the
+ * model grey and offsetting every rotation angle between the two draws
+ * by the constant at 0x216A90.
+ */
 void draw_fading_effect_copies(void *arg0)
 {
-    Arg *a = (Arg *) arg0;
-    Frame f;
-    u32 var_s2;
-    u32 step;
-    u32 raw_4B47;
-    f32 temp_f0;
-    f32 temp_f7;
-    f32 k;
-    if (a->b51 == 0) {
-        f.sp34 = a->v54;
-        f.sp28 = a->v84;
-        f.sp74 = get_model(0x24, 0);
-        f.sp7C = 0;
-        f.sp78 = 0;
-        f.sp80 = 0xFF;
-        f.sp90 = acquireObject(D_8002C884);
-        f.sp40 = func_802A65D0(a, 1.0f, 0.95f);
-        func_802A5D00(&a->v6C, f.sp44);
-        if (f.sp90 != 0) {
-            draw_object(f.sp10, 2, 6, -1);
-            f.spA0.x = a->v54.x - (2.0f * a->v6C.x);
-            f.spA0.y = a->v54.y - (2.0f * a->v6C.y);
-            f.spA0.z = a->v54.z - (2.0f * a->v6C.z);
-            f.spB0.x = a->v84.x - (2.0f * a->v90.x);
-            var_s2 = f.sp80;
-            f.spB0.y = a->v84.y - (2.0f * a->v90.y);
-            step = var_s2 / 5;
-            f.spB0.z = a->v84.z - (2.0f * a->v90.z);
+    S_draw_fading_effect_copies_source *src = (S_draw_fading_effect_copies_source *) arg0;
+    S_draw_fading_effect_copies_frame frame;
+    u32 brightnessLevel;
+    u32 alphaStep;
+    u32 rawBrightness;
+    f32 scaledLife;
+    f32 threshold;
+    f32 scaleConstant;
+
+    if (src->state == 0) {
+        frame.position = src->position;
+        frame.rotation = src->rotation;
+        frame.model = get_model(0x24, 0);
+        frame.unused6C = 0;
+        frame.unused68 = 0;
+        frame.alpha = 0xFF;
+        frame.object = acquireObject(gEffectChainObjectId);
+        frame.scale = compute_life_scale(src, 1.0f, 0.95f);
+        build_direction_matrix(&src->direction, frame.matrix);
+        if (frame.object != 0) {
+            draw_object(&frame, 2, 6, -1);
+            frame.steppedPosition.x = src->position.x - (2.0f * src->direction.x);
+            frame.steppedPosition.y = src->position.y - (2.0f * src->direction.y);
+            frame.steppedPosition.z = src->position.z - (2.0f * src->direction.z);
+            frame.steppedRotation.x = src->rotation.x - (2.0f * src->rotationStep.x);
+            brightnessLevel = frame.alpha;
+            frame.steppedRotation.y = src->rotation.y - (2.0f * src->rotationStep.y);
+            alphaStep = brightnessLevel / 5;
+            frame.steppedRotation.z = src->rotation.z - (2.0f * src->rotationStep.z);
             {
-                u8 i; u8 level = var_s2;
+                u8 i; u8 level = brightnessLevel;
                 for (i = 0; i < 3; i++) {
-                    f.spA0.x = f.spA0.x - (2.0f * a->v6C.x);
-                    f.spA0.y = f.spA0.y - (2.0f * a->v6C.y);
-                    f.spA0.z = f.spA0.z - (2.0f * a->v6C.z);
-                    f.spB0.x = f.spB0.x - (2.0f * a->v90.x);
-                    f.spB0.y = f.spB0.y - (2.0f * a->v90.y);
-                    f.spB0.z = f.spB0.z - (2.0f * a->v90.z);
-                    f.sp34 = f.spA0;
-                    f.sp28 = f.spB0;
-                    f.sp80 = (u8) (level - step);
-                    level = level - step;
-                    draw_object(f.sp10, 2, 6, -1);
+                    frame.steppedPosition.x = frame.steppedPosition.x - (2.0f * src->direction.x);
+                    frame.steppedPosition.y = frame.steppedPosition.y - (2.0f * src->direction.y);
+                    frame.steppedPosition.z = frame.steppedPosition.z - (2.0f * src->direction.z);
+                    frame.steppedRotation.x = frame.steppedRotation.x - (2.0f * src->rotationStep.x);
+                    frame.steppedRotation.y = frame.steppedRotation.y - (2.0f * src->rotationStep.y);
+                    frame.steppedRotation.z = frame.steppedRotation.z - (2.0f * src->rotationStep.z);
+                    frame.position = frame.steppedPosition;
+                    frame.rotation = frame.steppedRotation;
+                    frame.alpha = (u8) (level - alphaStep);
+                    level = level - alphaStep;
+                    draw_object(&frame, 2, 6, -1);
                 }
             }
         }
     } else {
-        temp_f0 = (a->f30 / a->f2C) * *(f32 *)0x216A84;
-        temp_f7 = *(f32 *)0x216A88;
-        if (!(temp_f7 <= temp_f0)) {
-            raw_4B47 = (s32) temp_f0;
+        /* Brightness = low byte of (lifeRemaining/lifeTotal)*const84, converted
+         * with the signed float-to-int split against the threshold at 0x216A88. */
+        scaledLife = (src->lifeRemaining / src->lifeTotal) * *(f32 *)0x216A84;
+        threshold = *(f32 *)0x216A88;
+        if (!(threshold <= scaledLife)) {
+            rawBrightness = (s32) scaledLife;
         } else {
-            raw_4B47 = ((s32) (temp_f0 - temp_f7)); raw_4B47 = raw_4B47 | 0x80000000;
+            rawBrightness = ((s32) (scaledLife - threshold)); rawBrightness = rawBrightness | 0x80000000;
         }
-        var_s2 = raw_4B47 & 0xFF;
-        if (var_s2 != 0) {
-            f.sp34 = a->v54;
-            f.sp28 = a->v84;
-            f.sp74 = get_model(0x23, 0);
-            f.sp7C = 0;
-            f.sp78 = 0;
-            f.sp80 = 0xFF;
-            f.sp90 = acquireObject(D_8002C874);
-            k = *(f32 *)0x216A8C;
-            f.sp40 = k - ((a->f30 / a->f2C) * k);
-            build_euler_matrix(&f.sp28.x, f.sp44);
-            set_model_color(var_s2, var_s2, var_s2, var_s2);
-            draw_object(f.sp10, 6, 0x46, -1);
-            f.sp28.x = f.sp28.x + *(f32 *)0x216A90;
-            f.sp28.y = f.sp28.y + *(f32 *)0x216A90;
-            f.sp28.z = f.sp28.z + *(f32 *)0x216A90;
-            build_euler_matrix(&f.sp28.x, f.sp44);
-            draw_object(f.sp10, 6, 0x46, -1);
+        brightnessLevel = rawBrightness & 0xFF;
+        if (brightnessLevel != 0) {
+            frame.position = src->position;
+            frame.rotation = src->rotation;
+            frame.model = get_model(0x23, 0);
+            frame.unused6C = 0;
+            frame.unused68 = 0;
+            frame.alpha = 0xFF;
+            frame.object = acquireObject(gEffectFlashObjectId);
+            scaleConstant = *(f32 *)0x216A8C;
+            frame.scale = scaleConstant - ((src->lifeRemaining / src->lifeTotal) * scaleConstant);
+            build_euler_matrix(&frame.rotation.x, frame.matrix);
+            set_model_color(brightnessLevel, brightnessLevel, brightnessLevel, brightnessLevel);
+            draw_object(&frame, 6, 0x46, -1);
+            frame.rotation.x = frame.rotation.x + *(f32 *)0x216A90;
+            frame.rotation.y = frame.rotation.y + *(f32 *)0x216A90;
+            frame.rotation.z = frame.rotation.z + *(f32 *)0x216A90;
+            build_euler_matrix(&frame.rotation.x, frame.matrix);
+            draw_object(&frame, 6, 0x46, -1);
         }
     }
 }

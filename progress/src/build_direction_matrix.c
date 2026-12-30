@@ -1,5 +1,5 @@
 #define SQRT(v) __builtin_sqrtf(v)
-void func_802A5D00(f32 *in, f32 *m) {
+void build_direction_matrix(f32 *in, f32 *m) {
     f32 x;
     f32 y;
     f32 z;

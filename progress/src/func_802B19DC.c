@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802A7CD4();                            /* extern */
-M2C_UNK func_802A6508(s32, M2C_UNK);                /* extern */
+M2C_UNK play_sound_by_index(s32, M2C_UNK);                /* extern */
 
 void func_802B19DC(s32 arg0) {
     func_802A7CD4();
-    func_802A6508(arg0, 51);
+    play_sound_by_index(arg0, 51);
 }
 

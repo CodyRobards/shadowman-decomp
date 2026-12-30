@@ -5,8 +5,8 @@ s32 quat_limit_w(void *, f32);
 s32 quat_from_vectors(void *, void *, void *);
 s32 vec3_normalize(void *);
 s32 spawn_effect(s32, s32, s32, f32, f32, s32);
-s32 func_802A6448(void *);
-s32 func_802A6508(void *, s32);
+s32 finish_expired_effect(void *);
+s32 play_sound_by_index(void *, s32);
 s32 update_effect();
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { f32 w, x, y, z; } Quat;
@@ -29,7 +29,7 @@ typedef struct {
     Vec3 v84;
     Vec3 v90;
 } Rec;
-void func_802B43A0(Rec *r) {
+void update_fading_effect(Rec *r) {
     Vec3 sp18;
     Vec3 sp28;
     Vec3 sp38;
@@ -82,9 +82,9 @@ r->v84 = D_80036B1C;
 r->m51++;
 r->m2C = 20.0f;
 r->m30 = 20.0f;
-            func_802A6508(r, 0x2D);
+            play_sound_by_index(r, 0x2D);
         } else {
-            func_802A6448(r);
+            finish_expired_effect(r);
         }
     }
 }

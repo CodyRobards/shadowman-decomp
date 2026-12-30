@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK memBlockFree(s32);                         /* extern */
-M2C_UNK func_802A6448(void *);                      /* extern */
+M2C_UNK finish_expired_effect(void *);                      /* extern */
 extern s32 D_8007BD44;
 
 void func_802AC484(void *arg0) {
@@ -25,7 +25,7 @@ void func_802AC484(void *arg0) {
             memBlockFree(temp_a0);
         }
         D_8007BD44 -= 1;
-        func_802A6448(arg0);
+        finish_expired_effect(arg0);
     }
 }
 

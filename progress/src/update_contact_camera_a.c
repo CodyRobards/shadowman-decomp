@@ -50,17 +50,23 @@ typedef struct
   s16 unk176;
   s16 unk178;
 } Game;
-extern Cam D_80075568;
-extern s32 D_80075518;
-extern Game D_80044EB0;
-extern Entry D_8005EA80[];
-extern s32 D_80061A10;
-extern V3 D_8007BE08;
+extern Cam gCamera;
+extern s32 gCameraMotion;
+extern Game gContacts;
+extern Entry gContactEntries[];
+extern s32 gActiveModel;
+extern V3 gCameraOffset;
 f32 sqrtf(f32, f32);
 f32 fabsf(f32);
-void func_802C0C1C(s32);
-void func_8023DF7C(void *, void *, s32, s32, s32, s32);
-void func_8024D0B0(Obj *arg0)
+void clear_slot_actors(s32);
+void start_motion(void *, void *, s32, s32, s32, s32);
+/**
+ * Contact-camera variant: in states 0/7, if the actor is near the camera and is the current contact
+ * entry, compares camera yaw with the actor's facing; when aligned within tolerance it switches the
+ * state to 2, starts camera motion (mode 0x50), snaps camera yaw, and nudges the camera position along
+ * the actor's forward vector, recording the offset.
+ */
+void update_contact_camera_a(Obj *arg0)
 {
   f32 __repair_pin_0 = 0.0f;
   Actor *a = arg0->actor;
@@ -69,7 +75,7 @@ void func_8024D0B0(Obj *arg0)
   V3 v;
   V3 out;
   V3 delta;
-  f32 full;
+  f32 fullTurn;
   f32 diff;
   f32 speed;
   s32 dir;
@@ -81,30 +87,30 @@ void func_8024D0B0(Obj *arg0)
   Cam *cam;
   if ((s->state == 0) || (s->state == 7))
   {
-    dx = a->pos.x - D_80075568.pos.x;
-    dy = a->pos.y - D_80075568.pos.y;
-    dz = a->pos.z - D_80075568.pos.z;
-    if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (D_80044EB0.unk160 != 0)) && (D_80044EB0.unk176 != 0))
+    dx = a->pos.x - gCamera.pos.x;
+    dy = a->pos.y - gCamera.pos.y;
+    dz = a->pos.z - gCamera.pos.z;
+    if ((((((dx * dx) + (dy * dy)) + (dz * dz)) < RO(0x202FD4)) && (gContacts.unk160 != 0)) && (gContacts.unk176 != 0))
     {
-      D_80061A10 = D_8005EA80[D_80044EB0.unk178].a;
-      if (D_8005EA80[D_80044EB0.unk178].actor == a)
+      gActiveModel = gContactEntries[gContacts.unk178].a;
+      if (gContactEntries[gContacts.unk178].actor == a)
       {
-        delta.x = a->pos.x - D_80075568.pos.x;
-        delta.z = a->pos.z - D_80075568.pos.z;
+        delta.x = a->pos.x - gCamera.pos.x;
+        delta.z = a->pos.z - gCamera.pos.z;
         rot.y = sqrtf(delta.x, delta.z) * RO(0x202FD8);
-        full = RO(0x202FDC);
-        diff = fabsf(D_80075568.rotY - rot.y);
-        if (full < diff)
+        fullTurn = RO(0x202FDC);
+        diff = fabsf(gCamera.rotY - rot.y);
+        if (fullTurn < diff)
         {
-          diff -= full;
+          diff -= fullTurn;
         }
         if ((diff < RO(0x202FE0)) || (RO(0x202FE4) < diff))
         {
-          func_802C0C1C(1);
-          diff = fabsf(D_80075568.rotY - a->rotY);
-          if (full <= diff)
+          clear_slot_actors(1);
+          diff = fabsf(gCamera.rotY - a->rotY);
+          if (fullTurn <= diff)
           {
-            f32 f = full;
+            f32 f = fullTurn;
             do
             {
               diff -= f;
@@ -120,10 +126,10 @@ void func_8024D0B0(Obj *arg0)
           {
             s->state = 2;
             s->target = a->unk24;
-            func_8023DF7C(&D_80075568, &D_80075518, 0x50, 10, 0, 2);
+            start_motion(&gCamera, &gCameraMotion, 0x50, 10, 0, 2);
             do
             {
- do { (cam = &D_80075568)->rotY = a->rotY - RO(0x202FF4); } while (0);
+ do { (cam = &gCamera)->rotY = a->rotY - RO(0x202FF4); } while (0);
               speed = RO(0x202FF8);
             }
             while (0);
@@ -136,12 +142,12 @@ void func_8024D0B0(Obj *arg0)
             {
               s->state = 2;
               s->target = a->unk24;
-              func_8023DF7C(&D_80075568, &D_80075518, 0x50, 10, 0, 2);
+              start_motion(&gCamera, &gCameraMotion, 0x50, 10, 0, 2);
             }
             while (0);
             do
             {
-              (cam = &D_80075568)->rotY = a->rotY;
+              (cam = &gCamera)->rotY = a->rotY;
             }
             while (0);
             speed = RO(0x203004);
@@ -166,12 +172,12 @@ void func_8024D0B0(Obj *arg0)
             f32 xDiff = out.x - cam->pos.x;
             f32 yDiff = out.y - cam->pos.y;
             f32 zDiff;
-            D_8007BE08.x = xDiff;
+            gCameraOffset.x = xDiff;
             zDiff = z - cam->pos.z;
-            D_8007BE08.y = yDiff;
+            gCameraOffset.y = yDiff;
             out.z = z;
             cam->pos = out;
-            D_8007BE08.z = zDiff;
+            gCameraOffset.z = zDiff;
           }
         }
       }

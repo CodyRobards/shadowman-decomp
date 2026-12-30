@@ -2,7 +2,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *spawn_effect(s32, f32 *, void *, f32, f32, s32);
 void *spawn_effect_actor(f32, s32, s32, s32);
-void func_802A6508(void *, s32);
+void play_sound_by_index(void *, s32);
 void run_contact_callback(void *, void *);
 void record_contact_hit(s32, void *, void *);
 extern s32 D_80036B1C;
@@ -51,7 +51,7 @@ void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
       run_contact_callback(obj, arg2);
     } else if (msg == 1) {
       record_contact_hit(arg2->c[0x6C / 4], arg2->c, obj);
-      func_802A6508(obj, 6);
+      play_sound_by_index(obj, 6);
       pos[0] = obj->x;
       pos[1] = obj->y;
       pos[2] = obj->z;

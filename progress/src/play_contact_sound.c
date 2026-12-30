@@ -7,7 +7,7 @@ extern G802B6E54 gSweepState;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
 s32 randomNext(void);
-void func_802A6508(void *, s32);
+void play_sound_by_index(void *, s32);
 void playSound(s32, void *, s32);
 
 void play_contact_sound(u8 *arg0)
@@ -38,7 +38,7 @@ void play_contact_sound(u8 *arg0)
         case 14:
         case 15:
         case 18:
-            func_802A6508(arg0, randomNext() % 6 + 0x37);
+            play_sound_by_index(arg0, randomNext() % 6 + 0x37);
             break;
         case 2:
         case 17:

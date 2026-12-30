@@ -42,8 +42,8 @@ void func_80222D10(Vertex *, u32, s32, Texture *, s32);
 void draw_object(void *, s32, s32, s32);
 Texture *acquireObject(s32);
 s32 get_model(s32, f32);
-void func_802A5D00(void *, void *);
-f32 func_802A65D0(void *, f32, f32);
+void build_direction_matrix(void *, void *);
+f32 compute_life_scale(void *, f32, f32);
 u8 func_802B6E08(void);
 
 static inline u32 divide(f32 a, f32 b) {
@@ -95,7 +95,7 @@ void func_802AB484(Effect *effect) {
                 render.axis = D_80036B1C;
                 render.unk6C = 0;
                 render.unk68 = 0;
-                render.scale = func_802A65D0(effect, effect->frame * 0.125f + 0.5f, 0.4f);
+                render.scale = compute_life_scale(effect, effect->frame * 0.125f + 0.5f, 0.4f);
                 if (effect->flags & 4) {
                     render.alpha = divide(effect->elapsed * 254.0f, effect->length);
                 } else if (effect->elapsed < effect->length * 0.4f) {
@@ -103,7 +103,7 @@ void func_802AB484(Effect *effect) {
                 } else {
                     render.alpha = 254;
                 }
-                func_802A5D00(effect->transform, render.matrix);
+                build_direction_matrix(effect->transform, render.matrix);
                 draw_object(&render, 2, 6, -1);
             }
         }

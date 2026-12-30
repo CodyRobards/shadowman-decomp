@@ -79,25 +79,33 @@ extern char D_8004E630[];
 extern char D_8004EAF8[];
 extern char D_8004EB10[];
 extern char D_8004EB28[];
-void audio_manager_init(ALSynConfigT *c, s32 pri, amConfigT *amc)
+/**
+ * Initialises the N64 audio manager: sets the DAC rate from the requested output rate, sizes and
+ * 16-aligns the per-field audio buffer (framesPerField * outputRate), links a pool of 60 DMA buffers,
+ * allocates the audio-command and data buffers plus the three AMInfo tasks carrying the audio
+ * microcode, creates the 10/10/60-entry message queues, starts the audio thread and posts it message
+ * 4. Called once at audio start-up with the synthesizer config and a config holding outputRate,
+ * framesPerField and maxACMDSize.
+ */
+void audio_manager_init(ALSynConfigT *synConfig, s32 priority, amConfigT *audioConfig)
 {
-  s32 i;
-  f32 fsize;
+  s32 index;
+  f32 frameSamples;
   D_8004E120[0] = 0;
-  c->dmaproc = D_10B31C;
+  synConfig->dmaproc = D_10B31C;
   __repair_rows: {
-    c->outputRate = set_audio_dac_rate(amc->outputRate);
+    synConfig->outputRate = set_audio_dac_rate(audioConfig->outputRate);
     {
-      s32 fpf = amc->framesPerField;
+      s32 fpf = audioConfig->framesPerField;
       f64 d = fpf;
       if (fpf < 0)
       {
         d += *((f64 *) 0x100790);
       }
-      fsize = (((f32) d) * ((f32) c->outputRate)) * (*((f32 *) 0x100798));
+      frameSamples = (((f32) d) * ((f32) synConfig->outputRate)) * (*((f32 *) 0x100798));
     }
-    gAudioFrameSampleCount = (s32) fsize;
-    if (((f32) gAudioFrameSampleCount) < fsize)
+    gAudioFrameSampleCount = (s32) frameSamples;
+    if (((f32) gAudioFrameSampleCount) < frameSamples)
     {
       if (1)
       {
@@ -108,17 +116,17 @@ void audio_manager_init(ALSynConfigT *c, s32 pri, amConfigT *amc)
     {
       gAudioFrameSampleCount = (gAudioFrameSampleCount & (~0xF)) + 0x10;
     }
-    func_8010EFB0(D_8004E0CC, c);
+    func_8010EFB0(D_8004E0CC, synConfig);
     gAudioDmaBuffers[0].node.prev = 0; gAudioDmaBuffers[0].node.next = 0;
-    for (i = 0; i < 0x3B; i++)
+    for (index = 0; index < 0x3B; index++)
     {
-      alLink(&gAudioDmaBuffers[i + 1].node, &gAudioDmaBuffers[i].node);
-      gAudioDmaBuffers[i].ptr = alloc_from_heap(0, 0, c->heap, 1, 0x300);
+      alLink(&gAudioDmaBuffers[index + 1].node, &gAudioDmaBuffers[index].node);
+      gAudioDmaBuffers[index].ptr = alloc_from_heap(0, 0, synConfig->heap, 1, 0x300);
     }
 
   }
 if (0) goto __repair_rows;
-  gAudioDmaBuffers[i].ptr = alloc_from_heap(0, 0, c->heap, 1, 0x300); for (i = 0; i < 2; i++) { gAudioManagerInfos[0].acmd[i] = alloc_from_heap(0, 0, c->heap, 1, amc->maxACMDSize * 8); } gAudioMaxAcmdSize = amc->maxACMDSize; for (i = 0; i < 3; i++) { gAudioManagerInfos[i].data = alloc_from_heap(0, 0, c->heap, 1, gAudioFrameSampleCount * 4); gAudioManagerInfos[i].mq = D_8004EB10; gAudioManagerInfos[i].unk14 = 0; gAudioManagerInfos[i].task = alloc_from_heap(0, 0, c->heap, 1, 0x40); gAudioManagerInfos[i].task->type = 2; gAudioManagerInfos[i].task->ucode_boot = D_80046560; gAudioManagerInfos[i].task->ucode_boot_size = ((u32) (D_8004E5E0 - 0x7FB0)) - ((u32) D_80046560); gAudioManagerInfos[i].task->flags = 0; gAudioManagerInfos[i].task->ucode = D_80046630; gAudioManagerInfos[i].task->ucode_size = 0x1000; gAudioManagerInfos[i].task->ucode_data = D_80049970; gAudioManagerInfos[i].task->ucode_data_size = 0x800; gAudioManagerInfos[i].task->yield_data_ptr = 0; gAudioManagerInfos[i].task->yield_data_size = 0; gAudioManagerInfos[i].task->dram_stack = 0; gAudioManagerInfos[i].task->dram_stack_size = 0; gAudioManagerInfos[i].task->output_buff = 0; gAudioManagerInfos[i].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); 
+  gAudioDmaBuffers[index].ptr = alloc_from_heap(0, 0, synConfig->heap, 1, 0x300); for (index = 0; index < 2; index++) { gAudioManagerInfos[0].acmd[index] = alloc_from_heap(0, 0, synConfig->heap, 1, audioConfig->maxACMDSize * 8); } gAudioMaxAcmdSize = audioConfig->maxACMDSize; for (index = 0; index < 3; index++) { gAudioManagerInfos[index].data = alloc_from_heap(0, 0, synConfig->heap, 1, gAudioFrameSampleCount * 4); gAudioManagerInfos[index].mq = D_8004EB10; gAudioManagerInfos[index].unk14 = 0; gAudioManagerInfos[index].task = alloc_from_heap(0, 0, synConfig->heap, 1, 0x40); gAudioManagerInfos[index].task->type = 2; gAudioManagerInfos[index].task->ucode_boot = D_80046560; gAudioManagerInfos[index].task->ucode_boot_size = ((u32) (D_8004E5E0 - 0x7FB0)) - ((u32) D_80046560); gAudioManagerInfos[index].task->flags = 0; gAudioManagerInfos[index].task->ucode = D_80046630; gAudioManagerInfos[index].task->ucode_size = 0x1000; gAudioManagerInfos[index].task->ucode_data = D_80049970; gAudioManagerInfos[index].task->ucode_data_size = 0x800; gAudioManagerInfos[index].task->yield_data_ptr = 0; gAudioManagerInfos[index].task->yield_data_size = 0; gAudioManagerInfos[index].task->dram_stack = 0; gAudioManagerInfos[index].task->dram_stack_size = 0; gAudioManagerInfos[index].task->output_buff = 0; gAudioManagerInfos[index].task->output_buff_size = 0; } osCreateMesgQueue(D_8004EAF8, D_8004E5E0, 0xA); 
   osCreateMesgQueue(D_8004EB10, D_8004E608, 0xA);
   osCreateMesgQueue(D_8004E630, D_8004EB28, 0x3C);
   create_thread(D_10AF18, 0x200, 0x7A, 0xA);

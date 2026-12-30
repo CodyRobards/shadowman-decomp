@@ -13,7 +13,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-f32 randomOffset(f32); s32 func_802A6448(void*); s32 update_effect(); s32 func_802A7E94(void*,s32*,f32,s32,s32,s32,s32);
+f32 randomOffset(f32); s32 finish_expired_effect(void*); s32 update_effect(); s32 func_802A7E94(void*,s32*,f32,s32,s32,s32,s32);
 extern s32 D_80036B1C; extern void *gView; extern s32 D_8007DB88;
 typedef struct {f32 x,y,z;} R;
 void func_802B4E28(void *arg0) {
@@ -35,5 +35,5 @@ func_802A7E94((s8*)arg0+0x54,base,temp_f21-((temp/temp_f5)*temp_f21),(!(temp_f2<
 temp_f0=*(f32*)((s8*)arg0+0x30)-*(f32*)((s8*)&gEffectDelta);
 *(f32*)((s8*)arg0+0x30)=temp_f0;
 if(temp_f0<=0.0f) *(f32*)((s8*)arg0+0x30)=0.0f;
-if(*(f32*)((s8*)arg0+0x30)<=0.0f) func_802A6448(arg0);
+if(*(f32*)((s8*)arg0+0x30)<=0.0f) finish_expired_effect(arg0);
 }

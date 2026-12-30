@@ -23,7 +23,7 @@ typedef struct {
 extern f32 gFrameDelta;
 extern s32 gCameraPos;
 
-f32 func_802369D8(V3 *, V3 *);
+f32 distance_between_points(V3 *, V3 *);
 f32 yaw_between_points(void *, void *);
 s32 playSound(s16, s32, s32);
 s32 send_nearby_actors_to_node(void *, f32);
@@ -46,7 +46,7 @@ f32 fabsf(f32);
 #define K_202DEC (*(f32 *)0x202DEC)
 #define K_202DF0 (*(f32 *)0x202DF0)
 
-s32 func_80249B2C(Arg *arg0)
+s32 update_actor_turn_state(Arg *arg0)
 {
     S1 *s1;
     S0 *s0;
@@ -65,7 +65,7 @@ s32 func_80249B2C(Arg *arg0)
 
     s1 = arg0->unk8;
     s0 = s1->unk6C;
-    dist = func_802369D8((V3 *)&gCameraPos, &s1->unk24);
+    dist = distance_between_points((V3 *)&gCameraPos, &s1->unk24);
     s3 = (S3 *)arg0->unkC;
     state = s0->state;
     if (state >= 5U) {

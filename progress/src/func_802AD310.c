@@ -3,7 +3,7 @@
 s32 randomNext();                                /* extern */
 f32 randomOffset(f32);                             /* extern */
 s32 spawn_scatter_particle(void *, f32 *, f32, f32, s32); /* extern */
-s32 func_802A6448(void *);                      /* extern */
+s32 finish_expired_effect(void *);                      /* extern */
 s32 update_effect();                            /* extern */
 extern s32 D_8007DB88;
 
@@ -42,7 +42,7 @@ void func_802AD310(void *arg0) {
         }
     }
     if ((*(f32 *)((char *)(arg0) + 0x30)) <= 0.0f) {
-        func_802A6448(arg0);
+        finish_expired_effect(arg0);
     }
 }
 

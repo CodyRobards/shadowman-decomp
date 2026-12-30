@@ -31,8 +31,8 @@ typedef struct {
 extern s32 D_8002C7B4;
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
-f32 func_802A65D0(void *, f32, f32);
-void func_802A5D00(void *, void *);
+f32 compute_life_scale(void *, f32, f32);
+void build_direction_matrix(void *, void *);
 void draw_object(void *, s32, s32, s32);
 
 void func_802B0A54(Obj802B0A54 *arg0) {
@@ -48,8 +48,8 @@ void func_802B0A54(Obj802B0A54 *arg0) {
         fx.unk6C = 0;
         fx.unk68 = 0;
         fx.unk70 = 0xFF;
-        fx.unk30 = func_802A65D0(arg0, 0.45f, 0.85f);
-        func_802A5D00(arg0->unk6C, fx.unk34);
+        fx.unk30 = compute_life_scale(arg0, 0.45f, 0.85f);
+        build_direction_matrix(arg0->unk6C, fx.unk34);
         draw_object(&fx, 2, 6, -1);
     }
 }

@@ -57,8 +57,8 @@ void func_80239A94(f32);
 void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
-void func_802A5D00(void *, f32 *);
-f32 func_802A65D0(void *, f32, f32);
+void build_direction_matrix(void *, f32 *);
+f32 compute_life_scale(void *, f32, f32);
 extern Vec D_2169F0;
 extern Tex *gLoadedObject;
 extern s32 D_8002C844;
@@ -128,18 +128,18 @@ void func_802B3758(Arg *arg0)
   {
     l1.f70 = (u32) ((arg0->unk30 * 255.0f) / arg0->unk2C);
   }
-  l1.f30 = func_802A65D0(arg0, 1.0f, 0.95f);
+  l1.f30 = compute_life_scale(arg0, 1.0f, 0.95f);
   l1.f80 = acquireObject(D_8002C844);
   if (arg0->unk51 == 0)
   {
-    func_802A5D00(&arg0->unk6C, l1.m34);
+    build_direction_matrix(&arg0->unk6C, l1.m34);
     if (l1.f80 != 0)
     {
       draw_object(&l1, 2, 6, -1);
     }
   }
   l1.v18.z = 0.0f;
-  func_802A5D00(&arg0->unk6C, l1.m34);
+  build_direction_matrix(&arg0->unk6C, l1.m34);
   if (arg0->unk30 <= 0.0f)
   {
     return;

@@ -26,7 +26,7 @@ typedef struct {
 typedef struct { u8 p0[8]; Obj *obj; u8 pC[8]; s16 unk14; } Arg;
 
 void transformVector(f32, f32, f32, Vec *, void *);
-f32 func_802369D8(void *, Vec *);
+f32 distance_between_points(void *, Vec *);
 void send_nearby_actors_to_node(Obj *, f32);
 u8 flagged_actor_within_dist(Obj *, f32);
 void func_8025A340(Arg *);
@@ -96,7 +96,7 @@ void update_rising_mechanism(Arg *arg0)
         }
         break;
     case 3:
-        if (func_802369D8(gCameraPos, &s->pos) < RO(0x203210)) {
+        if (distance_between_points(gCameraPos, &s->pos) < RO(0x203210)) {
             if (arg0->unk14 == 0xF1) {
                 playSound(0x180, &obj->home, 0);
             }
@@ -111,12 +111,12 @@ void update_rising_mechanism(Arg *arg0)
         }
         break;
     case 5:
-        if (RO(0x203214) < func_802369D8(gCameraPos, &s->pos)) {
+        if (RO(0x203214) < distance_between_points(gCameraPos, &s->pos)) {
             s->state = 6;
         }
         break;
     case 6:
-        if (RO(0x203218) < func_802369D8(gCameraPos, &s->pos) && !flagged_actor_within_dist(obj, 90000.0f)) {
+        if (RO(0x203218) < distance_between_points(gCameraPos, &s->pos) && !flagged_actor_within_dist(obj, 90000.0f)) {
             obj->home.y -= s->up * gFrameDelta;
             if (obj->home.y <= s->b.y) {
                 if (arg0->unk14 == 0xF1) {

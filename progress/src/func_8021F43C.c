@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8021ECEC(void *, s32, f32, f32);           /* extern */
+s32 emit_textured_rect(void *, s32, f32, f32);           /* extern */
 extern u8 D_80056A00[];
 
 s32 func_8021F43C(s32 arg0, void *arg1) {
@@ -25,7 +25,7 @@ s32 func_8021F43C(s32 arg0, void *arg1) {
     if (var_s0 != NULL) {
         do {
             if (M2C_FIELD(var_s0, u8 *, 0) == 0) {
-                arg0 = func_8021ECEC(var_s0, arg0, (f32) M2C_FIELD(arg1, u8 *, 4), (f32) M2C_FIELD(arg1, u8 *, 5));
+                arg0 = emit_textured_rect(var_s0, arg0, (f32) M2C_FIELD(arg1, u8 *, 4), (f32) M2C_FIELD(arg1, u8 *, 5));
             }
             var_s0 = M2C_FIELD(var_s0, void **, 0x14);
         } while (var_s0 != NULL);

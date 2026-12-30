@@ -1,4 +1,4 @@
-f32 func_802A65D0(void *arg0, f32 arg1, f32 arg2) {
+f32 compute_life_scale(void *arg0, f32 arg1, f32 arg2) {
     f32 a, b, c, d, e;
     a = *(f32 *)((char *)arg0 + 0x30);
     if (a == 0.0f) {

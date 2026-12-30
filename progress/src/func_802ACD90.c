@@ -30,7 +30,7 @@ s32 acquireObject(s32);
 void build_euler_matrix(V_CD90 *, f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
-f32 func_802A65D0(A_CD90 *, f32, f32);
+f32 compute_life_scale(A_CD90 *, f32, f32);
 extern s32 D_8002C644;
 
 void func_802ACD90(A_CD90 *arg0) {
@@ -60,7 +60,7 @@ void func_802ACD90(A_CD90 *arg0) {
     d.tex = acquireObject(D_8002C644);
     if (d.tex != 0) {
         if (arg0->flag == 0) {
-            d.scale = func_802A65D0(arg0, 0.35f, 0.9f);
+            d.scale = compute_life_scale(arg0, 0.35f, 0.9f);
         } else {
             d.scale = *(f32 *)0x216640;
         }

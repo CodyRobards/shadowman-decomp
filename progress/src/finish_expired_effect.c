@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK stop_sound(s32);                         /* extern */
 M2C_UNK func_802A62E0(void *);                      /* extern */
 
-void func_802A6448(void *arg0) {
+void finish_expired_effect(void *arg0) {
     s32 temp_a0;
 
     if ((M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) && (M2C_FIELD(arg0, f32 *, 0x2C) >= 0.0f)) {

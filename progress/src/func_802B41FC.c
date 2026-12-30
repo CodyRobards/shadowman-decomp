@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A6448();                            /* extern */
+M2C_UNK finish_expired_effect();                            /* extern */
 
 void func_802B41FC(void) {
-    func_802A6448();
+    finish_expired_effect();
 }
 

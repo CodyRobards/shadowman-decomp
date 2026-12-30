@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A6448();                            /* extern */
+M2C_UNK finish_expired_effect();                            /* extern */
 
 void func_802B0384(void *arg0) {
     f32 temp_fv0;
@@ -20,7 +20,7 @@ void func_802B0384(void *arg0) {
     temp_fv0 = M2C_FIELD(arg0, const f32 *, 0x30) - *(f32 *)0x21685C;
     M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
     if (temp_fv0 <= 0.0f) {
-        func_802A6448();
+        finish_expired_effect();
     }
 }
 

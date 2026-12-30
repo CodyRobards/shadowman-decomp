@@ -35,8 +35,8 @@ void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
-void func_802A5D00(void *, void *);
-f32 func_802A65D0(void *, f32, f32);
+void build_direction_matrix(void *, void *);
+f32 compute_life_scale(void *, f32, f32);
 extern Texture *gLoadedObject;
 extern s32 D_8002C7A4;
 
@@ -74,8 +74,8 @@ void func_802A9D24(Effect *arg0) {
     draw.zero6C = 0;
     draw.zero68 = 0;
     draw.alpha = 0xFF;
-    draw.scale = func_802A65D0(arg0, 1.0f, 0.95f);
-    func_802A5D00(arg0->rotation, draw.transform);
+    draw.scale = compute_life_scale(arg0, 1.0f, 0.95f);
+    build_direction_matrix(arg0->rotation, draw.transform);
     alpha = arg0->life / arg0->lifeMax * 230.0f;
     if (alpha != 0) {
         set_model_color(alpha, alpha, alpha, alpha);

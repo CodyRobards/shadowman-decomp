@@ -49,7 +49,7 @@ extern f32 randomOffset(f32);
 extern f32 randomScaled(f32);
 extern void *spawn_effect(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
 extern void func_8029BC3C(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
-extern void func_802A6508(SmokeActor *, s32);
+extern void play_sound_by_index(SmokeActor *, s32);
 extern void update_effect(SmokeActor *);
 extern void func_802A7E94(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
 
@@ -109,7 +109,7 @@ f32 __repair_phase_randomA;
             actor->timer = puffDelay;
             spawn_effect(0x2D, &position, &velocity, randomScaled(sizeRand) + F(0x216490), F(0x216494), 1);
             func_802A7E94(origin, &D_80036B1C, 150.0f, 0x14, 1, 0x13, 0);
-            func_802A6508(actor, 0x41);
+            play_sound_by_index(actor, 0x41);
         }
         i = 0;
         if (actor->emissionTime > 0.0f) {

@@ -1,7 +1,7 @@
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 void *spawn_effect(s32, s32, s32, f32, f32, s32);
-void func_802A6448(void *);
+void finish_expired_effect(void *);
 void update_effect(void);
 
 typedef struct {
@@ -64,7 +64,7 @@ void func_802AD6AC(Rec_func_802AD6AC_arg0 *arg0) {
         }
     }
     if (arg0->m30 <= 0.0f) {
-        func_802A6448(arg0);
+        finish_expired_effect(arg0);
     }
 }
 

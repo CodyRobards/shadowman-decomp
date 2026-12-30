@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8023204C(f32, f32, void *);       /* extern */
-M2C_UNK func_802A6448(void *);                      /* extern */
+M2C_UNK finish_expired_effect(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
 extern M2C_UNK D_8007DB88;
 
@@ -33,7 +33,7 @@ void func_802A8058(void *arg0) {
         M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
     }
     if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-        func_802A6448(arg0);
+        finish_expired_effect(arg0);
     }
 }
 

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK memBlockFree(s32);                         /* extern */
-M2C_UNK func_802A6448(void *);                      /* extern */
+M2C_UNK finish_expired_effect(void *);                      /* extern */
 
 void func_802B339C(void *arg0) {
     s32 temp_a0;
@@ -22,6 +22,6 @@ void func_802B339C(void *arg0) {
     if (temp_a0 != 0) {
         memBlockFree(temp_a0);
     }
-    func_802A6448(arg0);
+    finish_expired_effect(arg0);
 }
 

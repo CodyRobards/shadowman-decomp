@@ -2,8 +2,8 @@ struct W3 { s32 a, b, c; };
 extern s32 D_8002C794;
 s32 acquireObject(s32 arg0);
 s32 get_model(s32 arg0, f32 arg1);
-f32 func_802A65D0(void *arg0, f32 arg1, f32 arg2);
-s32 func_802A5D00(void *arg0, void *arg1);
+f32 compute_life_scale(void *arg0, f32 arg1, f32 arg2);
+s32 build_direction_matrix(void *arg0, void *arg1);
 void set_model_color(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void draw_object(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -43,8 +43,8 @@ void func_802A9474(void *arg0) {
             fx.flags1 = 0;
             fx.alpha = 0xFF;
             fx.y = *(f32 *)0x216410;
-            fx.scale = func_802A65D0(arg0, 1.0f, 0.95f);
-            func_802A5D00((u8 *)arg0 + 0x6C, fx.matrix);
+            fx.scale = compute_life_scale(arg0, 1.0f, 0.95f);
+            build_direction_matrix((u8 *)arg0 + 0x6C, fx.matrix);
             set_model_color(var_s1, var_s1, var_s1, var_s1);
             draw_object(&fx, 6, 0x46, -1);
         }

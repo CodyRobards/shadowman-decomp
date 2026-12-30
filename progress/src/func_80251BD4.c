@@ -4,7 +4,7 @@ typedef struct { s32 state; u8 pad4[8]; Vec pos; f32 t; } State;
 typedef struct { u8 pad0[0xC]; Vec off; } Info;
 typedef struct { u8 pad0[8]; Obj *obj; Info *info; } Arg;
 extern void send_nearby_actors_to_node(Obj *, f32);
-extern f32 func_802369D8(void *, Vec *);
+extern f32 distance_between_points(void *, Vec *);
 extern f32 gFrameDelta;
 extern u8 gCameraPos[];
 
@@ -41,7 +41,7 @@ void func_80251BD4(Arg *a0) {
             }
             break;
         case 5:
-            if (*(f32 *)0x2032C8 < func_802369D8(gCameraPos, &obj->pos)) {
+            if (*(f32 *)0x2032C8 < distance_between_points(gCameraPos, &obj->pos)) {
                 s->state = 4;
             }
             break;

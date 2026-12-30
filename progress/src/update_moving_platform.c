@@ -37,7 +37,7 @@ typedef struct
 s32 playSound(s32, Vec *, s32);
 s32 play_sound_at(Vec *, s32, s32);
 s32 stop_sound(s32);
-f32 func_802369D8(void *, Vec *);
+f32 distance_between_points(void *, Vec *);
 s32 func_80254770(Obj *, f32);
 extern s32 D_8002DC40;
 extern s32 gLevelId;
@@ -50,7 +50,7 @@ inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
   out->z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
 }
 
-void func_8024ACE0(Arg *a0)
+void update_moving_platform(Arg *a0)
 {
   Obj *obj = a0->obj;
   State *s = obj->unk6C;
@@ -65,7 +65,7 @@ void func_8024ACE0(Arg *a0)
     case 3:
         pos = &obj->pos;
         {
-      f32 d = func_802369D8(gCameraPos, pos);
+      f32 d = distance_between_points(gCameraPos, pos);
       D_8002DC40 = 1;
       if ((*((f32 *) 0x202E30)) < d)
       {

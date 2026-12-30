@@ -19,7 +19,7 @@ void queue_camera_command(s32, f32, f32, f32);
 void for_each_object(void *);
 void buildYawMatrix(f32);
 void spawn_effect_at(Vec_ADA4C *, Vec_ADA4C *, void *, s32, s32, s32);
-void func_802A6508(Obj_ADA4C *, s32);
+void play_sound_by_index(Obj_ADA4C *, s32);
 void run_contact_callback(Obj_ADA4C *, void *);
 extern u8 D_217A0C[];
 extern u8 D_2ADCB4[];
@@ -64,7 +64,7 @@ void func_802ADA4C(Obj_ADA4C *obj, s32 type, void *msg)
 
     obj->unk2C = (obj->unk30 = 20.0f);
     obj->unk51++;
-    func_802A6508(obj, 5);
+    play_sound_by_index(obj, 5);
     queue_camera_command(1, 40.0f, 5.0f, 10.0f);
     if (type == 2)
     {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A6508(void *, M2C_UNK);             /* extern */
+M2C_UNK play_sound_by_index(void *, M2C_UNK);             /* extern */
 M2C_UNK func_802A7CD4();                            /* extern */
 extern f32 D_80036DB0;
 
@@ -23,6 +23,6 @@ void func_802B03D4(void *arg0) {
     temp_fv0 = D_80036DB0 + *(f32 *)0x216860;
     D_80036DB0 = temp_fv0;
     M2C_FIELD(arg0, f32 *, 0x88) = temp_fv0;
-    func_802A6508(arg0, 0x24);
+    play_sound_by_index(arg0, 0x24);
 }
 

@@ -1,7 +1,7 @@
 typedef struct { u32 w0; u32 w1; } RectGfx;
 typedef struct { u32 unused; s16 x, y; u16 depth; s16 width, height; u8 r, g, b, a; } RectInput;
 #define SL(v, s, w) ((u32) (((u32) (v) & ((1 << (w)) - 1)) << (s)))
-RectGfx *func_8021ECEC(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
+RectGfx *emit_textured_rect(RectInput *in, RectGfx *gdl, f32 width, f32 height) {
     f32 s = 0.0f; f32 t = 0.0f;
     f32 x0 = in->x;
     f32 y0 = in->y;

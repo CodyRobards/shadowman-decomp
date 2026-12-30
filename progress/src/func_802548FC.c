@@ -9,7 +9,7 @@ typedef struct { u8 pad0[0xC]; Vec3f move; } Kind;
 typedef struct { u8 pad0[8]; Obj *obj; Kind *kind; s32 m10; s16 id; } Actor;
 typedef struct { s32 m0; s32 ticks; } Clock;
 s32 playSound(s32, Vec3f *, s32);
-f32 func_802369D8(void *, void *);
+f32 distance_between_points(void *, void *);
 f32 func_8023B800(void *, void *);
 s32 flagged_actor_within_dist(Obj *, f32);
 s32 func_80254770(Obj *, f32);
@@ -302,7 +302,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 obj->m7A = 0;
             }
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
-                func_802369D8(&gCameraPos, obj) > 200.0f && !(near & 0xFF)) {
+                distance_between_points(&gCameraPos, obj) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 func_8026E9C4(obj, 0);
             }
@@ -558,7 +558,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 obj->m7A = 0;
             }
             if (door->state == 3 && (door->flags & 4) && door->open == 0 &&
-                func_802369D8(&gCameraPos, &door->pos) > 200.0f && !(near & 0xFF)) {
+                distance_between_points(&gCameraPos, &door->pos) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 door->t = 1.0f;
                 func_8026E82C(&door->pos, 0);

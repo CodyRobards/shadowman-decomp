@@ -1,6 +1,6 @@
 extern f32 D_8007DB88[];
-s32 func_802A6448();
-s32 func_802A6508();
+s32 finish_expired_effect();
+s32 play_sound_by_index();
 s32 update_effect();
 
 typedef struct {
@@ -20,7 +20,7 @@ void func_802B5C98(Obj *o) {
     o->f30 = 0.0f;
   }
   if (o->f30 <= 0.0f) {
-    func_802A6508(o, 0x40);
-    func_802A6448(o);
+    play_sound_by_index(o, 0x40);
+    finish_expired_effect(o);
   }
 }

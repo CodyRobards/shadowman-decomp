@@ -53,11 +53,16 @@ static inline s16 clip(f32 v)
     }
     return r;
 }
+/**
+ * Decodes one audio frame: lazily builds the IMDCT/FFT tables, dequantizes the spectrum from the
+ * frame, runs reorder/twiddle/FFT/twiddle, then overlap-adds with the saved previous frame and clips
+ * to s16 samples.
+ */
 void decode_audio_imdct(s16 *out, u8 *in)
 {
     f32 tmp[256];
     f32 buf[256];
-    f32 gain;
+    f32 imdctGain;
     f32 tr, ti;
     s16 i;
 
@@ -66,7 +71,7 @@ void decode_audio_imdct(s16 *out, u8 *in)
         gFftTables = build_fft_tables(0x80);
         gMdctTablesReady = 1;
     }
-    gain = 23170.475f;
+    imdctGain = 23170.475f;
     dequantize_spectrum(buf, (s16 *)(in + 0x18));
     reorder((Complex *)tmp, buf);
     twiddle((Complex *)tmp, gMdctCosTable, gMdctSinTable);
@@ -80,7 +85,7 @@ void decode_audio_imdct(s16 *out, u8 *in)
         tr = gMdctOverlapState[i] * gMdctCosTable[i] + tmp[i * 2 + 1] * gMdctSinTable[i];
         ti = gMdctOverlapState[i] * gMdctSinTable[i] - tmp[i * 2 + 1] * gMdctCosTable[i];
         gMdctOverlapState[i] = tmp[i * 2];
-        out[i * 2] = clip(gain * tr);
-        out[0xFF - i * 2] = clip(gain * ti);
+        out[i * 2] = clip(imdctGain * tr);
+        out[0xFF - i * 2] = clip(imdctGain * ti);
     }
 }

@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x24]; Vec8024F920 pos; u8 pad30[4]; u8 mtx[0x30]; Info
 typedef struct { u8 pad0[8]; Obj8024F920 *obj; } Arg8024F920;
 s32 send_nearby_actors_to_node(void *, f32);
 s32 flag_is_set(s32);
-f32 func_802369D8(void *, void *);
+f32 distance_between_points(void *, void *);
 s32 playSound(s16, s32, s32);
 void transformVector(f32, f32, f32, void *, void *);
 extern u8 gCameraPos[];
@@ -31,7 +31,7 @@ void func_8024F920(Arg8024F920 *arg0) {
         }
         break;
     case 3:
-        if (func_802369D8(gCameraPos, &obj->pos) < *(f32 *)0x203130) {
+        if (distance_between_points(gCameraPos, &obj->pos) < *(f32 *)0x203130) {
             st->timer = 0;
             st->state = 4;
             playSound(0x1C4, (s32)&obj->pos, 0);
@@ -51,7 +51,7 @@ void func_8024F920(Arg8024F920 *arg0) {
         obj->pos.z += v.z;
         break;
     case 5:
-        if (*(f32 *)0x203138 < func_802369D8(gCameraPos, &obj->pos)) {
+        if (*(f32 *)0x203138 < distance_between_points(gCameraPos, &obj->pos)) {
             st->timer = 0;
             st->state = 6;
             playSound(0x1C3, (s32)&obj->pos, 0);

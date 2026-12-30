@@ -369,3 +369,55 @@ typedef struct {
     EffectVec steppedRotation;
     u8 padAC[4];
 } S_draw_fading_effect_copies_frame;
+
+/* ---- actor turn state (update_actor_turn_state) --------------------- */
+
+/* Plain 3-float world vector (a position), as distance_between_points and
+ * yaw_between_points take. */
+typedef struct {
+    f32 x, y, z;
+} ActorTurnVec3;
+
+/* Per-actor yaw-turn state, pointed to by the actor node at +0x6C:
+ *   state         turn phase 0..4 (see update_actor_turn_state)
+ *   savedYaw      actor yaw captured when the turn started (case 0)
+ *   turnDirection 0/1: which way the actor is turning (case 4 snap side)
+ *   snapMode      nonzero: skip stepping, snap straight to savedYaw +/- offset */
+typedef struct {
+    s32 state;
+    f32 savedYaw;
+    s32 turnDirection;
+    s32 padC;
+    s32 snapMode;
+} ActorTurnState;
+
+/* Actor node driven by update_actor_turn_state: current yaw at +0x1C,
+ * world position at +0x24, turn state pointer at +0x6C. */
+typedef struct {
+    u8 pad00[0x1C];
+    f32 yaw;
+    u8 pad20[0x24 - 0x20];
+    ActorTurnVec3 position;
+    u8 pad30[0x6C - 0x30];
+    ActorTurnState *turnState;
+} ActorTurnNode;
+
+/* Sound/context object an actor entry points at (+0x0C); the byte at +0x28
+ * selects which sound variant plays (3 = the 0x14C sound). */
+typedef struct {
+    u8 pad00[0x28];
+    u8 soundType;
+} ActorTurnSoundInfo;
+
+/* Actor entry handed to the turn update through the actor table:
+ *   actor     actor node being turned
+ *   soundInfo sound/context object for the turn sounds
+ *   actorId   model/actor id; 0x1A6 is the special case that never starts
+ *             a turn from idle and gets its own sound in case 1 */
+typedef struct {
+    u8 pad00[8];
+    ActorTurnNode *actor;
+    ActorTurnSoundInfo *soundInfo;
+    u8 pad10[0x14 - 0x10];
+    s16 actorId;
+} ActorTurnEntry;

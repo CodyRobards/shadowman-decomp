@@ -63,8 +63,8 @@ s32 func_80222D10(void *, u32, s32, void *, void *);
 void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
-void func_802A5D00(void *, void *);
-f32 func_802A65D0(void *, f32, f32);
+void build_direction_matrix(void *, void *);
+f32 compute_life_scale(void *, f32, f32);
 extern Tex802B *gLoadedObject;
 extern s32 D_8002C804;
 extern Tex802B D_80036B9C;
@@ -102,8 +102,8 @@ void func_802B1F74(Obj802B *arg0)
         fx.unk68 = 0;
         fx.unk70 = 0xFF;
         fx.unk1C = *(f32 *)0x2169B0;
-        fx.unk30 = func_802A65D0(arg0, 1.0f, 0.95f);
-        func_802A5D00(arg0->unk6C, fx.unk34);
+        fx.unk30 = compute_life_scale(arg0, 1.0f, 0.95f);
+        build_direction_matrix(arg0->unk6C, fx.unk34);
         draw_object(&fx, 2, 0x46, -1);
     }
     trail = arg0->trail;

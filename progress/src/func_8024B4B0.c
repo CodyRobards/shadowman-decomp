@@ -8,7 +8,7 @@ typedef struct { u8 pad[8]; Obj8024B4B0 *obj; } Arg8024B4B0;
 extern s32 gFrameTicks;
 extern V3 gCameraPos;
 void playSound(s16, s32, s32);
-f32 func_802369D8(V3 *, V3 *);
+f32 distance_between_points(V3 *, V3 *);
 void transformVector(f32, f32, f32, void *, void *);
 
 void func_8024B4B0(Arg8024B4B0 *arg0) {
@@ -24,7 +24,7 @@ void func_8024B4B0(Arg8024B4B0 *arg0) {
     p.x += obj->origin.x;
     p.y += obj->origin.y;
     p.z += obj->origin.z;
-    dist = func_802369D8(&gCameraPos, &p);
+    dist = distance_between_points(&gCameraPos, &p);
     switch (st->state) {
     case 0:
         if (dist < obj->def->range * *(f32 *)0x202E60) {

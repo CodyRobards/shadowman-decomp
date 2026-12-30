@@ -51,9 +51,9 @@ void anglesToMatrix(Vec3 *, f32 *);
 void func_80297254(Part *);
 void spawn_effect(s32, Vec3 *, s32 *, f32, f32, s32);
 void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
-void func_802A6448(Obj *);
+void finish_expired_effect(Obj *);
 void play_effect_sound(Obj *, s32);
-void func_802A6508(Obj *, s32);
+void play_sound_by_index(Obj *, s32);
 void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
 void func_802AFD70(Part *, Obj *);
 extern s32 D_80036B1C;
@@ -75,7 +75,7 @@ void func_802AF0B8(Obj *arg0) {
     list = arg0->list;
     vt = arg0->vt;
     if (list == NULL) {
-        func_802A6448(arg0);
+        finish_expired_effect(arg0);
         return;
     }
     arg0->timer -= gEffectState[5];
@@ -120,7 +120,7 @@ void func_802AF0B8(Obj *arg0) {
         if (arg0->handle != 0) {
             stop_sound(arg0->handle);
             arg0->handle = 0;
-            func_802A6508(arg0, 2);
+            play_sound_by_index(arg0, 2);
         }
         for (i = 0; i < 10; i++) {
             if (list->parts[i] != NULL) {
@@ -137,7 +137,7 @@ void func_802AF0B8(Obj *arg0) {
         if (arg0->timer <= 1.0f) {
             arg0->state++;
             arg0->timer = arg0->m2C = 80.0f;
-            func_802A6508(arg0, 3);
+            play_sound_by_index(arg0, 3);
         }
         break;
     case 2:

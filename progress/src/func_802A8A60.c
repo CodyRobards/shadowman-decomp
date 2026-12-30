@@ -4,8 +4,8 @@ s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 s32 spawn_scatter_particle(s32, s32, f32, f32, s32);
-void func_802A6448(void *);
-s32 func_802A6508(void *, s32);
+void finish_expired_effect(void *);
+s32 play_sound_by_index(void *, s32);
 s32 update_effect(void);
 typedef struct {
     f32 x;
@@ -79,7 +79,7 @@ void func_802A8A60(void *arg0)
         if (temp_a0 != 0) {
             stop_sound(temp_a0);
         }
-        func_802A6508(arg0, 0xD);
-        func_802A6448(arg0);
+        play_sound_by_index(arg0, 0xD);
+        finish_expired_effect(arg0);
     }
 }

@@ -63,8 +63,8 @@ extern void func_80239A94(f32);
 extern void draw_object(TrailRender *, s32, s32, s32);
 extern u8 *acquireObject(s32);
 extern s32 get_model(s32, s32);
-extern void func_802A5D00(TrailVec *, TrailMatrix *);
-extern f32 func_802A65D0(TrailObject *, f32, f32);
+extern void build_direction_matrix(TrailVec *, TrailMatrix *);
+extern f32 compute_life_scale(TrailObject *, f32, f32);
 
 #define SET_POS0(b, a) { (b)->x = (a).x; (b)->y = (a).y; (b)->z = (a).z; }
 #define SET_POS(vp, a) { p = (vp); p->x = (a).x; p->y = (a).y; p->z = (a).z; }
@@ -119,8 +119,8 @@ void func_802B5D68(TrailObject *obj)
   render.field6C = 0;
   render.field68 = 0;
   render.alpha = (u32)((obj->progress / obj->duration) * 255.0f);
-  render.opacity = func_802A65D0(obj, 1.0f, 0.95f);
-  func_802A5D00(&obj->direction, &render.basis);
+  render.opacity = compute_life_scale(obj, 1.0f, 0.95f);
+  build_direction_matrix(&obj->direction, &render.basis);
   render.resource = acquireObject(D_8002C844);
   if (render.resource != NULL && obj->flag51 == 0)
   {

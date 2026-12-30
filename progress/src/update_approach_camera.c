@@ -16,7 +16,7 @@ s32 playSound(s32, void *, s32);
 s32 randomNext();
 s32 buildYawMatrix(f32);
 s32 start_motion(void *, void *, s32, s32, s32, s32);
-f32 trace_line_mode3(Vec3 *, Vec3 *, f32);
+f32 trace_collision(Vec3 *, Vec3 *, f32);
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 extern f32 gYawMatrix[3][3];
 extern s32 gInputHeld;
@@ -38,46 +38,52 @@ inline static void mtx_mul(Vec3 *out, Vec3 *in, f32 (*m)[3])
   out->z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
 }
 
+/**
+ * Camera approach update: probes from the camera position along its yaw and overhead with line traces,
+ * easing gApproachDist in the direction given by gApproachSide, and starts camera motions
+ * (0x12/0x37/0x56/0x57) when traces, buttons, or actor slots demand it; occasionally plays sound
+ * 0x130.
+ */
 void update_approach_camera(void)
 {
-  Vec3 v;
-  Vec3 t;
-  f32 r;
-  u8 *s3;
-  s3 = *((u8 **) ((*((u8 **) (((u8 *) gApproachActor) + 0x88))) + 0xC));
-  v.x = 0.0f;
-  v.y = *((f32 *) 0x2185A8);
-  v.z = *((f32 *) 0x2185AC);
+  Vec3 vec;
+  Vec3 targetPos;
+  f32 traceRadius;
+  u8 *actorState;
+  actorState = *((u8 **) ((*((u8 **) (((u8 *) gApproachActor) + 0x88))) + 0xC));
+  vec.x = 0.0f;
+  vec.y = *((f32 *) 0x2185A8);
+  vec.z = *((f32 *) 0x2185AC);
   buildYawMatrix(gCamera.rot);
-  mtx_mul(&t, &v, gYawMatrix);
-  r = *((f32 *) 0x2185B0);
-  t.x += gCamera.pos.x;
-  t.y += gCamera.pos.y;
-  t.z += gCamera.pos.z;
-  if (trace_line_mode1(&gCamera.pos, &t, r) != 0.0f)
+  mtx_mul(&targetPos, &vec, gYawMatrix);
+  traceRadius = *((f32 *) 0x2185B0);
+  targetPos.x += gCamera.pos.x;
+  targetPos.y += gCamera.pos.y;
+  targetPos.z += gCamera.pos.z;
+  if (trace_line_mode1(&gCamera.pos, &targetPos, traceRadius) != 0.0f)
   {
     start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
-  v = gCamera.pos;
+  vec = gCamera.pos;
   gTraceMode = 3;
-  v.y += *((f32 *) 0x2185B4);
-  v.z += r;
-  v.x += r;
-  if (trace_line_mode3(&gCamera.pos, &v, 5.0f) == 0.0f)
+  vec.y += *((f32 *) 0x2185B4);
+  vec.z += traceRadius;
+  vec.x += traceRadius;
+  if (trace_collision(&gCamera.pos, &vec, 5.0f) == 0.0f)
   {
     start_motion(&gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
   }
   {
-    f32 d;
+    f32 newDist;
     if (gApproachSide == -1)
     {
-      d = *(f32 *)((s8 *)&gApproachDist) + gFrameDelta * *(f32 *)0x2185B8;
-      *(f32 *)((s8 *)&gApproachDist) = d;
+      newDist = *(f32 *)((s8 *)&gApproachDist) + gFrameDelta * *(f32 *)0x2185B8;
+      *(f32 *)((s8 *)&gApproachDist) = newDist;
     }
     else
     {
-      d = *(f32 *)((s8 *)&gApproachDist) - gFrameDelta * *(f32 *)0x2185BC;
-      *(f32 *)((s8 *)&gApproachDist) = d;
+      newDist = *(f32 *)((s8 *)&gApproachDist) - gFrameDelta * *(f32 *)0x2185BC;
+      *(f32 *)((s8 *)&gApproachDist) = newDist;
     }
   }
   if (gInputPressed & 0x80)
@@ -96,10 +102,8 @@ void update_approach_camera(void)
   {
     start_motion(&gCamera, &gCameraMotion, 0x57, 0xA, 0x28, 2);
   }
-  if ((((u32) (s3[0x28] - 2)) >= 2) && ((randomNext() & 0x1F) <= D_80052770[1]))
+  if ((((u32) (actorState[0x28] - 2)) >= 2) && ((randomNext() & 0x1F) <= D_80052770[1]))
   {
     playSound(0x130, &gCameraPos, 0);
   }
 }
-
-

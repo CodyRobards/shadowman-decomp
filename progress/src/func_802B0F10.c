@@ -1,6 +1,6 @@
 s32 func_8023204C(f32, f32, s32);
 s32 spawn_glow_particle(s32, f32, f32, s32, s32, s32);
-s32 func_802A6508(void *, s32);
+s32 play_sound_by_index(void *, s32);
 s32 func_802A7CD4(void);
 extern f32 D_80036DB0;
 
@@ -15,10 +15,10 @@ void func_802B0F10(void *arg0) {
     spawn_glow_particle((s32)((u8 *)arg0 + 0x54), 2.0f, 300.0f, 0xFC, 0xFF, 0);
     if (func_8023204C(*(f32 *)((u8 *)arg0 + 0x54), *(f32 *)((u8 *)arg0 + 0x58), *(s32 *)((u8 *)arg0 + 0x5C)) == 1) {
         mode = 0x46;
-      func_802A6508(arg0, mode);
+      play_sound_by_index(arg0, mode);
     } else {
         mode = 0x45;
-      func_802A6508(arg0, mode);
+      play_sound_by_index(arg0, mode);
     }
 }
 

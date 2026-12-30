@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802C71E4();                            /* extern */
-s32 func_802CB828();                                /* extern */
+s32 update_ground_contact_motion();                                /* extern */
 M2C_UNK func_802CBD70();                            /* extern */
 M2C_UNK func_802CC190();                            /* extern */
 extern M2C_UNK gContacts;
@@ -21,7 +21,7 @@ extern s32 gGroundContactState;
 
 void func_802CBEEC(void) {
     if ((M2C_FIELD(&gContacts, s32 *, 0) != 0) && (M2C_FIELD(&gContacts, s16 *, 0x16) != 0)) {
-        if ((func_802CB828() == 0) || (gGroundContactState == 2)) {
+        if ((update_ground_contact_motion() == 0) || (gGroundContactState == 2)) {
             func_802CBD70();
             goto block_5;
         }

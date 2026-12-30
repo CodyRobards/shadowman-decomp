@@ -1,6 +1,6 @@
 extern char gEffectDelta[];
 void func_8023204C(f32, f32, s32);
-void func_802A6448(void *);
+void finish_expired_effect(void *);
 void update_effect();
 extern s32 D_8007DB88;
 
@@ -20,7 +20,7 @@ void func_802B15B8(void *arg0) {
         *(f32 *)((s8 *)arg0 + 0x30) = 0.0f;
     }
     if (*(f32 *)((s8 *)arg0 + 0x30) <= 0.0f) {
-        func_802A6448(arg0);
+        finish_expired_effect(arg0);
     }
 }
 

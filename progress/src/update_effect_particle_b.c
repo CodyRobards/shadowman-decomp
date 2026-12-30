@@ -46,17 +46,22 @@ typedef struct {
     s32 fB0;
     u8 padB4[4];
 } Locals8029AD6C;
+/**
+ * Updates and draws an effect particle: decays velocity and lifetime, integrates position, applies
+ * gravity on movement/collision (type 0x1A near camera gets random jitter and sound), then draws its
+ * model aligned to velocity with timer-ratio fade in phase 1.
+ */
 void update_effect_particle_b(S8029AD6C *arg0) {
     Locals8029AD6C loc;
     f32 temp44;
     f32 c30;
-    s32 temp_v0;
+    s32 modelId;
     s32 temp_v0_2;
     s32 var_a2;
     f32 dx;
     f32 dy;
     f32 dz;
-    f32 t;
+    f32 fadeT;
     u32 tmp;
     f32 temp;
     arg0->unk30[0] = arg0->unk30[0] * *(f32 *)0x215B20;
@@ -96,13 +101,13 @@ void update_effect_particle_b(S8029AD6C *arg0) {
         arg0->unk50 = temp44;
         arg0->unk54 = temp44;
     }
-    temp_v0 = get_model(arg0->unk6C, arg0->unk58);
-    if (temp_v0 != 0) {
+    modelId = get_model(arg0->unk6C, arg0->unk58);
+    if (modelId != 0) {
         temp_v0_2 = acquireObject(((S8002C63C *)((u8 *)&gModelTable + (arg0->unk6C * 0x10)))->unk08);
         loc.f90 = temp_v0_2;
         if (temp_v0_2 != 0) {
             *(Vec3_8029 *)loc.pos = *(Vec3_8029 *)arg0->pos;
-            loc.f74 = temp_v0;
+            loc.f74 = modelId;
             *(Vec3_8029 *)loc.vel = *(Vec3_8029 *)arg0->unk24;
             loc.f7C = 0;
             loc.f78 = 0;
@@ -111,11 +116,11 @@ void update_effect_particle_b(S8029AD6C *arg0) {
             build_euler_matrix(&loc.vel, &loc.field44);
             var_a2 = 4;
             if (arg0->unk73 == 1) {
-                t = (arg0->unk54 / arg0->unk50) * *(f32 *)0x215B48;
-                if (!(*(f32 *)0x215B4C <= t)) {
-                    tmp = (s32)t;
+                fadeT = (arg0->unk54 / arg0->unk50) * *(f32 *)0x215B48;
+                if (!(*(f32 *)0x215B4C <= fadeT)) {
+                    tmp = (s32)fadeT;
                 } else {
-                    tmp = (s32)(t - *(f32 *)0x215B4C) | 0x80000000;
+                    tmp = (s32)(fadeT - *(f32 *)0x215B4C) | 0x80000000;
                 }
                 loc.fB0 = tmp;
                 loc.f80 = ((u8 *)&loc.fB0)[3];

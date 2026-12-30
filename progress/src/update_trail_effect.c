@@ -6,7 +6,7 @@ M2C_UNK quat_rotate_vec(M2C_UNK *, f32 *, void *);
 M2C_UNK quat_limit_w(M2C_UNK *, f32);
 M2C_UNK quat_from_vectors(f32 *, f32 *, M2C_UNK *);
 M2C_UNK vec3_normalize(f32 *);
-M2C_UNK func_802A5D00(void *, f32 *);
+M2C_UNK build_direction_matrix(void *, f32 *);
 void update_effect(void *);
 void func_802AA3E0(void *);
 extern M2C_UNK D_80036DCC;
@@ -121,7 +121,7 @@ void update_trail_effect(Rec_func_802A9950_arg0 *arg0)
         arg0->m70 = (f32) (arg0->m70 * drag * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
         arg0->m74 = (f32) (arg0->m74 * drag * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
     }
-    func_802A5D00(&arg0->m6C, sp28);
+    build_direction_matrix(&arg0->m6C, sp28);
     proj = (f32 *)&sp10;
     d0 = M2C_FIELD(&D_80036DC0, f32 *, 0) * sp28[0];
     *(f32 *)&sp10 = (d0 + (M2C_FIELD(&D_80036DC0, f32 *, 4) * sp28[1])) + (M2C_FIELD(&D_80036DC0, f32 *, 8) * sp28[2]);
