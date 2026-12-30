@@ -30,7 +30,7 @@ extern s32 gCurrentView;
 extern s32 D_8002DBD4;
 extern s32 D_8002DBE4;
 extern s32 D_80074C3C;
-extern Unk75F58 D_80075F58;
+extern Unk75F58 gSlotActorSaveRecord;
 extern Level gLevels[];
 extern s32 gLevelId;
 extern s16 gQueuedInput;
@@ -83,7 +83,7 @@ void apply_menu_actor_selection(void)
   __base_D_80074C3C = &D_80074C3C;
   do { Unk75F58 *targetState;
   (*__base_D_80074C3C) = -1;
-  targetState = &D_80075F58;
+  targetState = &gSlotActorSaveRecord;
   __base_D_209890 = gLevels;
   levelMode = (__base_D_209890 + gLevelId)->unk8;
   targetState->unk8 = -1;

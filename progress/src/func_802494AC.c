@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK queue_sound(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
-M2C_UNK func_8024ED8C();                            /* extern */
+M2C_UNK advance_actor_sequence();                            /* extern */
 M2C_UNK dispatch_flagged_object_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 extern M2C_UNK D_248C7C;
@@ -26,7 +26,7 @@ void func_802494AC(void *arg0) {
     temp_s1 = M2C_FIELD(arg0, void **, 8);
     if (M2C_FIELD(temp_s1, s16 *, 0x7A) == 1) {
         temp_s0 = temp_s1 + 0x24;
-        func_8024ED8C();
+        advance_actor_sequence();
         dispatch_flagged_object_callbacks(2, &D_248C7C);
         queue_sound(0x1D, 0x3F, 0x7FFF);
         playSound(-1, temp_s0, 0);

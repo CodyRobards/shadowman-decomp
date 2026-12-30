@@ -8,7 +8,7 @@ extern u8 gEntryTotals[];
 extern u8 D_80075B14[];
 extern u8 gSpawnRecordTable[];
 extern u8 D_80075F68[];
-extern u8 D_80075F58[];
+extern u8 gSlotActorSaveRecord[];
 extern u8 D_8004EC20[];
 extern u8 D_80074C48[];
 extern u8 D_8004E050[];
@@ -128,7 +128,7 @@ void loadGameData(void *task, u8 *saveImage)
   while (i < 0x800);
   memcpy(D_80075F68, saveImage, 0x11);
   saveImage += 0x11;
-  memcpy(D_80075F58, saveImage, 0x10);
+  memcpy(gSlotActorSaveRecord, saveImage, 0x10);
   memcpy(D_8004E050, saveImage + 0x10, 8);
   D_8004DF48 = 1;
   D_80072D10 = 0;

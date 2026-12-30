@@ -10,7 +10,7 @@ extern P2 gEmitterSounds;
 typedef struct { s32 a; s32 b; s32 c; s32 d; s32 e; s32 f; u16 g; u16 h; } P3;
 extern P3 gActorSlots;
 typedef struct { s16 a; s16 b; s16 c; s16 d; s16 e; s16 f; } P4;
-extern P4 D_80075F58;
+extern P4 gSlotActorSaveRecord;
 extern char gCameraPos;
 
 void unload_second_slot_actor(s16 arg0) {
@@ -28,8 +28,8 @@ void unload_second_slot_actor(s16 arg0) {
         call_effect_channel_handler(4, -0x2710);
     }
     if (gActorSlots.f != -1) {
-        D_80075F58.b = arg0;
-        D_80075F58.f = *(u16 *)((char *)&gActorSlots + 0x16);
+        gSlotActorSaveRecord.b = arg0;
+        gSlotActorSaveRecord.f = *(u16 *)((char *)&gActorSlots + 0x16);
     }
     set_slot_actor(-1, 1);
     request_actor_scene(-1, 1, 0x50);

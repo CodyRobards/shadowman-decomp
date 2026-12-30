@@ -10,12 +10,12 @@ extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern char gCameraTransform[];
-extern char D_80075F58[];
+extern char gSlotActorSaveRecord[];
 typedef struct { f32 x; s32 y; s32 z; } Vec3Raw;
 /**
  * Camera-snap reset dispatched through a table (no direct callers): sets gCameraSnapFrames to 2,
  * copies one global counter to another, clears actor slot 1, decrements actor instance 0x17 and writes
- * -1 into two s16 slots at +6/+0xA of D_80075F58, transforms the fixed vector at D_218584 by the
+ * -1 into two s16 slots at +6/+0xA of gSlotActorSaveRecord, transforms the fixed vector at D_218584 by the
  * camera matrix into a stack vector (result unused), then calls maybe_spawn_id27_object.
  */
 void camera_snap_clear_actor_slot(void)
@@ -33,7 +33,7 @@ void camera_snap_clear_actor_slot(void)
   D_80030E34 = D_80030E3C;
   set_slot_actor(-1, 1);
   decrement_actor_instance_count(0x17);
-  vectorBytes = D_80075F58;
+  vectorBytes = gSlotActorSaveRecord;
   *((s16 *) (vectorBytes + 10)) = -1;
   *((s16 *) (vectorBytes + 6)) = -1;
   cameraMatrix = ((char *)&gCameraMatrix);

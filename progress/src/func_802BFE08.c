@@ -66,7 +66,7 @@ extern Anim gCameraMotion;
 extern void *gCameraAuxBuffer;
 extern Instance gCamera;
 extern s32 gUnderwater;
-extern Block75F58 D_80075F58;
+extern Block75F58 gSlotActorSaveRecord;
 extern u8 D_8007BD98;
 extern Vec D_8007BDA8, gPrevCameraPos;
 extern IVec gAimTargets, gExternalMotion, gMotionImpulse;
@@ -192,10 +192,10 @@ void func_802BFE08(void)
         update_underwater_effect_channel();
     }
     if (gLevelId == 0x14 || gEffectState.m8D == 0) {
-        D_80075F58.m4 = -1;
-        D_80075F58.m6 = -1;
-        D_80075F58.m8 = -1;
-        D_80075F58.mA = -1;
+        gSlotActorSaveRecord.m4 = -1;
+        gSlotActorSaveRecord.m6 = -1;
+        gSlotActorSaveRecord.m8 = -1;
+        gSlotActorSaveRecord.mA = -1;
     }
     gPrevAimTargetPos = 0;
     D_8007BE98.x = D_8007BE98.y = 0;

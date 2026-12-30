@@ -9,7 +9,7 @@ extern u8 gEntryTotals[];
 extern u8 D_80075B14[];
 extern u8 gSpawnRecordTable[];
 extern u8 D_80075F68[];
-extern u8 D_80075F58[];
+extern u8 gSlotActorSaveRecord[];
 extern u8 D_8004EC20[];
 extern u8 D_80074C48[];
 extern u8 D_8004E050[];
@@ -160,7 +160,7 @@ void saveGameData(s32 task)
   while (index < 0x800);
   memcpy(cursor, D_80075F68, 0x11);
   cursor += 0x11;
-  memcpy(cursor, D_80075F58, 0x10);
+  memcpy(cursor, gSlotActorSaveRecord, 0x10);
   memcpy(cursor + 0x10, D_8004E050, 8);
   checksum = computeChecksum(saveBuffer, 0x48D3);
   memcpy(saveBuffer + 0x48D3, &checksum, 4);

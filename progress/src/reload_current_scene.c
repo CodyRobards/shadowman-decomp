@@ -29,7 +29,7 @@ extern f32 gMode1Camera[12];
 extern s32 gCameraModeIndex;
 extern S75510 *D_80075510;
 extern S75510 D_800755C0;
-extern S75F58 D_80075F58;
+extern S75F58 gSlotActorSaveRecord;
 extern PairBF48 D_8007BF48;
 extern s32 D_8007BF54;
 extern s16 D_8007BF56;
@@ -84,11 +84,11 @@ s32 reload_current_scene(void) {
     request_actor_scene(gActorSlots.slot0Request, 0, 0);
     request_actor_scene(gActorSlots.slot1Request, 1, 0);
     waitPiDmaDone();
-    if (gActorSlots.slot1Request != -1 && D_80075F58.activeRequestSecond == gActorSlots.slot1Request) {
-        D_80075F58.activeRequestSecond = -1;
+    if (gActorSlots.slot1Request != -1 && gSlotActorSaveRecord.activeRequestSecond == gActorSlots.slot1Request) {
+        gSlotActorSaveRecord.activeRequestSecond = -1;
     }
-    if (D_8002DBD4 != -1 && D_80075F58.activeRequestFirst == D_8002DBD4) {
-        D_80075F58.activeRequestFirst = -1;
+    if (D_8002DBD4 != -1 && gSlotActorSaveRecord.activeRequestFirst == D_8002DBD4) {
+        gSlotActorSaveRecord.activeRequestFirst = -1;
     }
     restore_default_camera_pointers();
     func_802D1F00();

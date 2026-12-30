@@ -9,7 +9,7 @@ void start_camera_button_motions(void);
 void update_camera_contact_motion(void);
 void update_camera_underwater_motion(void);
 
-void func_802C4700(void) {
+void update_camera_frame_motions(void) {
     if (gCameraMotion.pad0 != -1 && (gCameraMotion.tab[gCameraMotion.pad0].flags & 2)) {
         start_motion(gCamera, &gCameraMotion, 0x5F, 10, 0x28, 2);
     }

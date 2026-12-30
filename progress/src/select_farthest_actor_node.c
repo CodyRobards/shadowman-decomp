@@ -7,36 +7,42 @@ extern S *gActor;
 extern u16 D_8007B0FC;
 extern f32 fabsf(f32);
 
+/**
+ * Chooses the actor's new target node: scanning the u16 node indices in gActor->list (each index into
+ * the gNodes table), it keeps the candidate whose Manhattan distance in x/z from the camera beats the
+ * running best (starting from the constant at 0x214464), copying that node's position into
+ * gActor->bx/by/bz. If the best index differs from gActor->cur, it resets gActor->c0 and gActor->a8
+ * and stores the new cur. Called from the actor update in state 0x14.
+ */
 void select_farthest_actor_node(void) {
-    s16 i;
-    u16 *l;
-    u16 best;
-    f32 max = *(f32 *)0x214464;
-    f32 d;
-    V *v;
-    V *row;
-
-    l = gActor->list;
-    best = *l++;
-    i = 0;
-    row = gNodes;
+    s16 candidateIndex;
+    u16 *nodeList;
+    u16 bestNodeIndex;
+    f32 bestDistance = *(f32 *)0x214464;
+    f32 distance;
+    V *node;
+    V *nodeTable;
+    nodeList = gActor->list;
+    bestNodeIndex = *nodeList++;
+    candidateIndex = 0;
+    nodeTable = gNodes;
     do {
-        D_8007B0FC = *l;
-        v = (V *)((s32)(s16)D_8007B0FC * sizeof(V) + (s32)row);
-        d = fabsf(gCamera.x - v->x) + fabsf(gCamera.z - v->z);
-        l++;
-        if (max < d) {
-            gActor->bx = v->x;
-            max = d;
-            gActor->by = v->y;
-            best = D_8007B0FC;
-            gActor->bz = v->z;
+        D_8007B0FC = *nodeList;
+        node = (V *)((s32)(s16)D_8007B0FC * sizeof(V) + (uintptr_t)nodeTable);
+        distance = fabsf(gCamera.x - node->x) + fabsf(gCamera.z - node->z);
+        nodeList++;
+        if (bestDistance < distance) {
+            gActor->bx = node->x;
+            bestDistance = distance;
+            gActor->by = node->y;
+            bestNodeIndex = D_8007B0FC;
+            gActor->bz = node->z;
         }
-        i++;
-    } while (i < 2);
-    if ((s16)best != gActor->cur) {
+        candidateIndex++;
+    } while (candidateIndex < 2);
+    if ((s16)bestNodeIndex != gActor->cur) {
         gActor->c0 = 0;
         gActor->a8 = 0;
-        gActor->cur = best;
+        gActor->cur = bestNodeIndex;
     }
 }

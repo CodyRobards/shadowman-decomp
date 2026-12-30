@@ -46,7 +46,7 @@ extern u8 D_8007DB80;
 void set_actor_state(u8);
 void func_80274468(void);
 void start_actor_reaction(s32);
-void func_80274A3C(Entity *);
+void set_actor_active_flags(Entity *);
 void reset_actor_attack_state(void);
 s32 lookup_effect_kind(s32);
 
@@ -69,7 +69,7 @@ void apply_actor_damage(void) {
         return;
     }
     if (gActor->kind == 0x26 && gActor->unk38 == 2 && (gActor->flags & 0x10000000)) {
-        func_80274A3C(gActor);
+        set_actor_active_flags(gActor);
     }
     if (!(gActor->flags & 0x10000)) {
         if (gActor->kind != 8 && gActor->kind != 0x33) {

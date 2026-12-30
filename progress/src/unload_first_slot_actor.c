@@ -8,7 +8,7 @@ extern s32 gActorSlots[];
 extern s32 gEmitterSounds;
 extern s32 gCameraEffectSounds;
 extern char gCameraPos[];
-extern s16 D_80075F58[];
+extern s16 gSlotActorSaveRecord[];
 
 void unload_first_slot_actor(s16 arg0) {
     if (gCameraEffectSounds != 0) {
@@ -25,8 +25,8 @@ void unload_first_slot_actor(s16 arg0) {
         call_effect_channel_handler(4, -0x2710);
     }
     if (gActorSlots[1] != -1) {
-        D_80075F58[0] = arg0;
-        D_80075F58[4] = ((u16 *)gActorSlots)[3];
+        gSlotActorSaveRecord[0] = arg0;
+        gSlotActorSaveRecord[4] = ((u16 *)gActorSlots)[3];
     }
     set_slot_actor(-1, 0);
     request_actor_scene(-1, 0, 0x50);

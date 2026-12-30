@@ -72,7 +72,7 @@ void func_80273BCC(void);
 void accumulate_actor_velocity_and_move(void);
 s32 func_80275C80(s32);
 void update_weapon_model_blink(s32, s32);
-void func_80276050(void);
+void trace_and_record_floor_height(void);
 void func_802D2180(void *);
 void start_level_entry(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
@@ -114,7 +114,7 @@ void func_80290BE0(void) {
 
     D_8007AFBC = 0;
     if (D_800458F0 == 1) {
-        func_80276050();
+        trace_and_record_floor_height();
         func_802D2180(gBody);
         return;
     }

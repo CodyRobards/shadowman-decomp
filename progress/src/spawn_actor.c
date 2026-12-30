@@ -101,7 +101,7 @@ s32 testFlag(s32);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3 *);
 void *read_streamed_entry_table(void *, s16);
-void func_80274A3C(Ai2830 *);
+void set_actor_active_flags(Ai2830 *);
 void func_802BA2CC(Ai2830 *, Obj2830 *);
 void apply_selected_effect_transform(void *);
 extern const u8 D_212038[];
@@ -289,7 +289,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     }
     if (find_level_spawn_arg(pos) == 0x7F) {
         D_8007AFB0 = obj->unk6C;
-        func_80274A3C(D_8007AFB0);
+        set_actor_active_flags(D_8007AFB0);
     }
     obj->unk78 = -1;
     update_object_rotation_matrix(obj);

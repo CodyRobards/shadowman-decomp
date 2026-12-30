@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8024ED8C(void *arg0) {
+void advance_actor_sequence(void *arg0) {
     s32 temp_v0;
     s32 temp_v1;
     void *temp_a0;

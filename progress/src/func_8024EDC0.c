@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8024ED8C();                            /* extern */
+M2C_UNK advance_actor_sequence();                            /* extern */
 extern M2C_UNK D_203A10;
 
 void func_8024EDC0(void *arg0) {
     void *temp_v1;
 
-    func_8024ED8C();
+    advance_actor_sequence();
     temp_v1 = M2C_FIELD(arg0, void **, 8);
     M2C_FIELD(temp_v1, u16 *, 0x7E) = (u16) (M2C_FIELD(temp_v1, u16 *, 0x7E) & 0xFFFE);
     M2C_FIELD(arg0, s16 *, 0x14) = 0;

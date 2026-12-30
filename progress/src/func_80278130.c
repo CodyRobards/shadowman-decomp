@@ -69,7 +69,7 @@ typedef struct {
 } Row209890;
 
 void setMem();
-void func_80276050();
+void trace_and_record_floor_height();
 void func_802D2180();
 s32 flag_is_set();
 void apply_actor_damage(void);
@@ -152,7 +152,7 @@ void func_80278130(void)
     if (D_800458F0 == 1) {
         actor_1 = gActor;
         actor_1->flags &= ~0x10;
-        func_80276050();
+        trace_and_record_floor_height();
         func_802D2180(gBody);
         return;
     }

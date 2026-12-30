@@ -10,7 +10,7 @@ extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern char gCameraTransform[];
-extern char D_80075F58[];
+extern char gSlotActorSaveRecord[];
 typedef struct { f32 x; s32 y; s32 z; } Vec3Raw;
 /**
  * Clear actor slot 0 for a camera snap: reset the snap frame counter, copy the saved camera counter,
@@ -33,7 +33,7 @@ void clear_camera_actor_slot(void)
   D_80030E34 = D_80030E3C;
   set_slot_actor(-1, 0);
   decrement_actor_instance_count(0x17);
-  bytePtr = D_80075F58;
+  bytePtr = gSlotActorSaveRecord;
   *((s16 *) (bytePtr + 8)) = -1;
   *((s16 *) (bytePtr + 4)) = -1;
   cameraMatrix = ((char *)&gCameraMatrix);

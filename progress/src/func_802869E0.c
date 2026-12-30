@@ -65,7 +65,7 @@ void get_actor_yaw_difference(void);
 void retire_current_actor(void);
 void func_80274204(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
-void func_80276050(void);
+void trace_and_record_floor_height(void);
 void update_current_actor_emitter_points(void);
 void func_802D2180(Obj *);
 void start_level_entry(s32);
@@ -102,14 +102,14 @@ void func_802869E0(void)
 
     if (flag_is_set(0x8A) == 0) {
         if (D_800458F0 == 1) {
-            func_80276050();
+            trace_and_record_floor_height();
             func_802D2180(gBody);
         }
         return;
     }
     gCurrentScriptActor = make_pointer_from_halves(gActor->field94, gActor->field92);
     if (D_800458F0 == 1) {
-        func_80276050();
+        trace_and_record_floor_height();
         func_802D2180(gBody);
         return;
     }

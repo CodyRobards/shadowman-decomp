@@ -1,31 +1,33 @@
 extern s32 gActorSlots[];
-extern s16 D_80075F58[];
+extern s16 gSlotActorSaveRecord[];
 s32 set_slot_actor();
 s32 entity_is_available();
 s32 request_actor_scene();
 
+/* Restores the first actor slot when it is empty (gActorSlots[1] == -1):
+ * spawns the saved actor from slotRecord[4] when available, then falls
+ * back to actor 7 if the slot is still empty. */
 void restore_first_slot_actor(s32 arg0, s32 arg1) {
-    s32 *a;
-    s16 *b;
-    s32 t2, t3;
-    if (arg1 != 1 || D_80075F58[0] != 0) {
-        a = gActorSlots;
-        t2 = a[1];
-        if (t2 == -1) {
-            b = D_80075F58;
-            if (entity_is_available(b[4]) != 0) {
-                set_slot_actor(b[4], 0);
-                request_actor_scene(b[4], 0, 0x50);
+    s32 *actorSlots;
+    s16 *slotRecord;
+    s32 firstSlotActor, reloadedSlotActor;
+    if (arg1 != 1 || gSlotActorSaveRecord[0] != 0) {
+        actorSlots = gActorSlots;
+        firstSlotActor = actorSlots[1];
+        if (firstSlotActor == -1) {
+            slotRecord = gSlotActorSaveRecord;
+            if (entity_is_available(slotRecord[4]) != 0) {
+                set_slot_actor(slotRecord[4], 0);
+                request_actor_scene(slotRecord[4], 0, 0x50);
             }
-            t3 = a[1];
-            if (t3 == t2 && arg0 != 0 && a[5] != 7 && b[5] != 7) {
+            reloadedSlotActor = actorSlots[1];
+            if (reloadedSlotActor == firstSlotActor && arg0 != 0 && actorSlots[5] != 7 && slotRecord[5] != 7) {
                 set_slot_actor(7, 0);
                 request_actor_scene(7, 0, 0x50);
-                if (b[5] == 7) {
-                    b[5] = t3;
+                if (slotRecord[5] == 7) {
+                    slotRecord[5] = reloadedSlotActor;
                 }
             }
         }
     }
 }
-

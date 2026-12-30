@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80274A3C(s32);                         /* extern */
+M2C_UNK set_actor_active_flags(s32);                         /* extern */
 extern void *D_80045AB4;
 
 s32 func_802D390C(void) {
-    func_80274A3C(M2C_FIELD(D_80045AB4, s32 *, 0x6C));
+    set_actor_active_flags(M2C_FIELD(D_80045AB4, s32 *, 0x6C));
     return 1;
 }
 

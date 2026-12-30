@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK stop_sound(s32);                         /* extern */
-M2C_UNK func_8024ED8C(void *);                      /* extern */
+M2C_UNK advance_actor_sequence(void *);                      /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
 void func_8024A6AC(void *arg0) {
@@ -27,7 +27,7 @@ void func_8024A6AC(void *arg0) {
             stop_sound(temp_a0);
             M2C_FIELD(temp_s0, s32 *, 4) = 0;
         }
-        func_8024ED8C(arg0);
+        advance_actor_sequence(arg0);
     }
 }
 

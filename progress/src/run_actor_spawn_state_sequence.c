@@ -4,7 +4,7 @@ extern s32 tick_countdown_timer(void *a);
 extern void complete_state_transition(void *a);
 extern void queue_sound(s32 a, s32 b, s32 c);
 extern void send_audio_sound_request(s32 a, s32 b, s32 c, s32 d);
-extern void func_80274A3C(s32 a);
+extern void set_actor_active_flags(s32 a);
 
 /**
  * Table-dispatched actor behaviour (no direct callers) driven by the state
@@ -13,7 +13,7 @@ extern void func_80274A3C(s32 a);
  * and registers the spawn with id 0x7F, advancing to state 2. State 2 waits
  * for tick_countdown_timer; when it fires, if the spawn object's flags at
  * +0x44 carry bits 0x10010000 it queues sound 0x65, sends an audio sound
- * request, and applies flag bits at +0x44/+0x48 via func_80274A3C, then
+ * request, and applies flag bits at +0x44/+0x48 via set_actor_active_flags, then
  * advances to state 4. State 3 completes the state transition. State 0
  * (and any other) is a no-op.
  */
@@ -38,7 +38,7 @@ s32 run_actor_spawn_state_sequence(char *self) {
             if (*(s32 *)((char *)spawnPos + 0x44) & 0x10010000) {
                 queue_sound(0x65, 0x3F, 0x7FFF);
                 send_audio_sound_request(10, 0x38, 1, 0x7F);
-                func_80274A3C(*(s32 *)(linkedObject + 0x6C));
+                set_actor_active_flags(*(s32 *)(linkedObject + 0x6C));
             }
             *(s32 *)(self + 8) = 4;
         }
