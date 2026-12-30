@@ -12,29 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80105A68(u32 arg0, s32 arg1) {
-  s32 temp_a1;
-  u16 temp_v0;
-  s32 var_v1;
-  u32 var_a0;
-  var_a0 = arg0;
-  temp_v0 = arg1 - 1;
-  var_v1 = 0;
-  if ((temp_v0 & 0xFF) != 0xFF)
-  {
-    do
-    {
-      var_v1 *= 2;
-      if (var_a0 & 1)
-      {
-        var_v1 |= 1;
-      }
-      temp_v0 = temp_v0 - 1;
-      var_a0 = var_a0 >> 1;
-    }
-    while ((temp_v0 & 0xFF) != 0xFF);
-  }
-  return var_v1;
-}
+extern s32 gHeapBlockTable;
+extern s32 gHeapBlockData;
+extern s32 D_80059898;
 
+void clear_block_heap_state(void) {
+    gHeapBlockTable = 0;
+    gHeapBlockData = 0;
+    D_80059898 = 0;
+}
 

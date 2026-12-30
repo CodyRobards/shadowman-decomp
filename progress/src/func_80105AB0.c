@@ -1,7 +1,7 @@
 extern u8 D_1060D0[];
 extern s32 D_800285C4;
 extern s32 D_8004AEB0;
-extern s32 D_8004AEB8;
+extern s32 gSpTaskState;
 extern s32 D_8004AF34;
 void osCreateMesgQueue(void *, void *, s32);
 void osViSetEvent(void *, s32, s32);
@@ -11,7 +11,7 @@ s32 create_thread(void *, s32, s32, s32);
 void func_80105AB0(void) {
     s8 *base;
     void *temp_s0;
-    base = (s8 *)&D_8004AEB8;
+    base = (s8 *)&gSpTaskState;
     temp_s0 = base + 0x14;
     D_8004AEB0 = 0;
     *(s32 *)(base + 0xC) = 0;

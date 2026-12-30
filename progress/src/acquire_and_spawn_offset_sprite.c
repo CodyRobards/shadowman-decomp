@@ -3,22 +3,30 @@ extern u8 gEffectColor[];
 extern s32 acquireObject(s32);
 extern void spawnSprite(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
 
-void acquire_and_spawn_offset_sprite(void *arg0, void *arg1) {
-    f32 sp30[3];
-    s32 temp;
-    s32 idx;
+/**
+ * Acquires the object named at effect+0x6C (stored to gLoadedObject) and, on success,
+ * spawns its sprite at the world position parent+0x54 plus the effect's local offset
+ * (effect+0x0/+0x4/+0x8). The float at effect+0x58 picks the sprite word
+ * (object + 16 * index); the float at effect+0x4C is passed both as the size word and
+ * as the size float, the ROM float at 0x216834 is the scale, and the four
+ * gEffectColor bytes are the sprite colour. Called by
+ * draw_state3_effect_and_child_sprites for each child effect entry.
+ */
+void acquire_and_spawn_offset_sprite(void *effect, void *parent) {
+    f32 worldPos[3];
+    s32 object;
+    s32 objectIndex;
 
-    temp = acquireObject(*(s32 *)((u8 *)arg0 + 0x6C));
-    gLoadedObject = temp;
-    if (temp != 0) {
-        sp30[0] = *(f32 *)((u8 *)arg0 + 0x0) + *(f32 *)((u8 *)arg1 + 0x54);
-        sp30[1] = *(f32 *)((u8 *)arg0 + 0x4) + *(f32 *)((u8 *)arg1 + 0x58);
-        sp30[2] = *(f32 *)((u8 *)arg0 + 0x8) + *(f32 *)((u8 *)arg1 + 0x5C);
-        idx = (s32)*(f32 *)((u8 *)arg0 + 0x58);
-        spawnSprite(sp30[0], sp30[1], *(s32 *)&sp30[2], *(s32 *)((u8 *)arg0 + 0x4C),
-                      *(f32 *)((u8 *)arg0 + 0x4C), *(f32 *)0x216834, gEffectColor[0],
+    object = acquireObject(*(s32 *)((u8 *)effect + 0x6C));
+    gLoadedObject = object;
+    if (object != 0) {
+        worldPos[0] = *(f32 *)((u8 *)effect + 0x0) + *(f32 *)((u8 *)parent + 0x54);
+        worldPos[1] = *(f32 *)((u8 *)effect + 0x4) + *(f32 *)((u8 *)parent + 0x58);
+        worldPos[2] = *(f32 *)((u8 *)effect + 0x8) + *(f32 *)((u8 *)parent + 0x5C);
+        objectIndex = (s32)*(f32 *)((u8 *)effect + 0x58);
+        spawnSprite(worldPos[0], worldPos[1], *(s32 *)&worldPos[2], *(s32 *)((u8 *)effect + 0x4C),
+                      *(f32 *)((u8 *)effect + 0x4C), *(f32 *)0x216834, gEffectColor[0],
                       gEffectColor[1], gEffectColor[2], gEffectColor[3],
-                      temp + idx * 16);
+                      object + objectIndex * 16);
     }
 }
-

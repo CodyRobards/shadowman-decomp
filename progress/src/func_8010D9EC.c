@@ -38,7 +38,7 @@ f32 trace_collision(Vec3 *, Vec3 *, f32);
 s16 find_nearest_reachable_node(Vec3 *, s32, s32);
 s16 find_nearest_clear_node(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
-u8 func_8010D1B0(Actor *, f32);
+u8 turn_body_toward_target_point_until_in_range(Actor *, f32);
 u8 func_8010D988(Actor *);
 u8 turn_body_to_face_target(Actor *, Vec3 *, s32);
 void run_script_body_yaw_command(Script *, Actor *, s32);
@@ -250,7 +250,7 @@ s32 __repair_phase_t;
                 break;
             case 1:
                 play_script_actor_animation(a, a->f68->a);
-                if (func_8010D1B0(a, (f32)s->cur->arg)) s->flag = 1;
+                if (turn_body_toward_target_point_until_in_range(a, (f32)s->cur->arg)) s->flag = 1;
                 break;
             }
             break;

@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80105F34(s32 *, s32 ***, s32 *);       /* extern */
+M2C_UNK dequeue_next_sp_task(s32 *, s32 ***, s32 *);       /* extern */
 M2C_UNK load_sp_task(s32 *);                       /* extern */
 M2C_UNK osSpTaskStartGo(s32 *);                     /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
-extern M2C_UNK D_8004AEB8;
+extern M2C_UNK gSpTaskState;
 
 void func_80106010(void) {
     s32 sp10;
@@ -26,21 +26,21 @@ void func_80106010(void) {
 
     sp14 = NULL;
     sp18 = 0;
-    temp_v0 = M2C_FIELD(&D_8004AEB8, s32 ***, 0) == NULL;
+    temp_v0 = M2C_FIELD(&gSpTaskState, s32 ***, 0) == NULL;
     sp10 = temp_v0;
-    if (M2C_FIELD(&D_8004AEB8, s32 ***, 4) == NULL) {
+    if (M2C_FIELD(&gSpTaskState, s32 ***, 4) == NULL) {
         sp10 = temp_v0 | 2;
     }
-    func_80105F34(&sp10, &sp14, &sp18);
+    dequeue_next_sp_task(&sp10, &sp14, &sp18);
     if (sp14 != NULL) {
         if (**sp14 == 2) {
             osWritebackDCacheAll();
         }
         load_sp_task(*sp14);
         osSpTaskStartGo(*sp14);
-        M2C_FIELD(&D_8004AEB8, s32 ***, 0) = sp14;
+        M2C_FIELD(&gSpTaskState, s32 ***, 0) = sp14;
         if (sp14 == sp18) {
-            M2C_FIELD(&D_8004AEB8, s32 ***, 4) = sp14;
+            M2C_FIELD(&gSpTaskState, s32 ***, 4) = sp14;
         }
     }
 }

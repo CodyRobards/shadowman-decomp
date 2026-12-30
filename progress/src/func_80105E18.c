@@ -16,22 +16,22 @@ typedef struct {
     Node80105E18 *head;
 } Queue80105E18;
 
-extern Queue80105E18 D_8004AEB8;
-extern Node80105E18 *D_8004AEC4;
+extern Queue80105E18 gSpTaskState;
+extern Node80105E18 *gQueuedSpTaskHead;
 
 void func_80105E18(void) {
     Node80105E18 *node;
 
-    node = D_8004AEB8.cur;
-    D_8004AEB8.cur = 0;
+    node = gSpTaskState.cur;
+    gSpTaskState.cur = 0;
     if ((node->flags & 4) && func_80115C90(node->unk0) != 0) {
         node->flags = (node->flags & ~4) | 8;
-        if (D_8004AEB8.head != 0) {
-            node->next = D_8004AEB8.head;
+        if (gSpTaskState.head != 0) {
+            node->next = gSpTaskState.head;
         } else {
             node->next = 0;
         }
-        D_8004AEC4 = node;
+        gQueuedSpTaskHead = node;
     } else {
         node->flags &= ~1;
         func_80105D98(node);

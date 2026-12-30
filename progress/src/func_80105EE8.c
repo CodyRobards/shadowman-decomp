@@ -1,4 +1,4 @@
-extern char D_8004AEB8[];
+extern char gSpTaskState[];
 extern void *D_8004AEC0;
 
 void func_80105EE8(void *arg0) {
@@ -14,7 +14,7 @@ void func_80105EE8(void *arg0) {
         return;
     }
     if (type == 1) {
-        base = (void **)D_8004AEB8;
+        base = (void **)gSpTaskState;
         if (base[3] != 0) {
             ((void **)base[3])[3] = arg0;
             return;

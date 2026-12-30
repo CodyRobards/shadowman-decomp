@@ -6,7 +6,7 @@ extern u32 gEffectContactCount;
 extern Ent gEffectContacts[];
 extern Ply *gCurEffectOwner;
 
-void func_802A7B60(s32 arg0, Src *arg1) {
+void check_effect_point_contact(s32 arg0, Src *arg1) {
     Ply *pl = gCurEffectOwner;
     f32 dx = arg1->x - pl->pos.x;
     f32 dy = arg1->y - pl->pos.y;
