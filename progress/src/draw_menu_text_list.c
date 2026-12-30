@@ -17,11 +17,16 @@ void draw_text(u8 *, s32, s16, s16, u8, TextColor, f32, f32);
 f32 get_menu_alpha(void *, s16);
 void get_menu_scale(void *, s16, f32 *, f32 *);
 
-void draw_menu_text_list(void *arg0, TextLine *line, s16 arg2) {
+/**
+ * Draws a linked list of static menu text lines at the menu scale/fade for the given transition
+ * amount: each line uses its font and the language-selected image, a (0,0) position continues from the
+ * previous line's end, and y advances by the font's line height.
+ */
+void draw_menu_text_list(void *menuState, TextLine *line, s16 fadeAmount) {
     TextColor color;
     u32 hiBit;
     f32 px, py;
-    f32 fade;
+    f32 alphaFade;
     f32 limit;
     f32 alpha;
     s16 x, y;
@@ -29,8 +34,8 @@ void draw_menu_text_list(void *arg0, TextLine *line, s16 arg2) {
     u8 **fontTable;
 
     if (line != NULL) {
-        get_menu_scale(arg0, arg2, &px, &py);
-        fade = get_menu_alpha(arg0, arg2);
+        get_menu_scale(menuState, fadeAmount, &px, &py);
+        alphaFade = get_menu_alpha(menuState, fadeAmount);
         x = line->x;
         y = line->y;
         limit = *(f32 *)0x201E44;
@@ -39,9 +44,9 @@ void draw_menu_text_list(void *arg0, TextLine *line, s16 arg2) {
         do {
             font = fontTable[line->font];
             color = line->color;
-            if (arg2 != 0) {
+            if (fadeAmount != 0) {
                 u32 t;
-                alpha = color.a * fade;
+                alpha = color.a * alphaFade;
                 t = (u32)alpha;
                 color.a = t;
             }

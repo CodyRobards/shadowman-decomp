@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80229588(void *);                      /* extern */
-M2C_UNK func_802DA2BC();                            /* extern */
+M2C_UNK open_save_menu();                            /* extern */
 
 void func_802DA4C4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    func_802DA2BC();
+    open_save_menu();
     if (M2C_FIELD(arg0, s32 *, 0x30) == 0) {
         func_80229588(arg0);
     }

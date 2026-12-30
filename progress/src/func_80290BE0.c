@@ -86,7 +86,7 @@ void play_actor_anim(s32, s32);
 void func_80270430(s32);
 void commit_actor_attack(s32);
 void func_802747B0(void *, s32);
-u8 func_8026F078(s32);
+u8 attempt_actor_attack(s32);
 u8 set_state_if_anim_done(s32);
 void func_802705B8(s32);
 void func_80277528(s32);
@@ -214,7 +214,7 @@ void func_80290BE0(void) {
         func_802747B0(D_80036650, 4);
         break;
     case 9:
-        if (func_8026F078(4) == 1) {
+        if (attempt_actor_attack(4) == 1) {
             set_actor_state(2);
             return;
         }
@@ -304,7 +304,7 @@ L27C:
             gActor->fC8 = 0;
         }
         if (gActor->fC8 < 60.0f) {
-            func_8026F078(0x16);
+            attempt_actor_attack(0x16);
             if (func_80272354(7, gWeaponInfo[gActor->f40].f10) == 1) break;
         }
         update_aim_entry(7, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B26C);

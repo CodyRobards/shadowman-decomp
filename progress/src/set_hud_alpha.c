@@ -1,4 +1,4 @@
-s32 func_80268F50(s16);
+s32 update_level_gauges(s16);
 extern s16 D_00209890[];
 extern s32 gLevelId;
 extern s8 D_80075AA8[];
@@ -20,6 +20,6 @@ void set_hud_alpha(s32 arg0) {
     *(s32 *)(p + 0x20) = 1;
     *(s32 *)(p + 0x38) = 1;
     *(s32 *)(p + 0x18) = 1;
-    func_80268F50(D_00209890[gLevelId * 26 + 4]);
+    update_level_gauges(D_00209890[gLevelId * 26 + 4]);
     *(s32 *)(p + 0x68) = temp_s1 & 0xFF;
 }

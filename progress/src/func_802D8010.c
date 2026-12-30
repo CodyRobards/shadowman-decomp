@@ -12,7 +12,7 @@ void func_8022AD94(s32);
 void memBlockFree(s32);
 void func_8022AD04(void *, s32);
 void func_801042FC(void);
-void func_80227B4C(void);
+void build_gamma_lut(void);
 void func_802255C0(void);
 
 void func_802D8010(void) {
@@ -22,7 +22,7 @@ void func_802D8010(void) {
     gFonts[3] = 0;
     func_8022AD04(D_8004635C, 1);
     func_801042FC();
-    func_80227B4C();
+    build_gamma_lut();
     func_802255C0();
     D_800591E0 &= ~0x80;
     if (D_8007DB68[3] & 0x8000) {

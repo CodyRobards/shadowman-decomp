@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80227B4C();                            /* extern */
+M2C_UNK build_gamma_lut();                            /* extern */
 
 void func_80227B30(void) {
-    func_80227B4C();
+    build_gamma_lut();
 }
 

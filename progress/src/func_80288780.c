@@ -61,7 +61,7 @@ extern void *jtbl_2150D0[];
 
 void stop_sound(s8 *);
 u32 randomNext(void);
-s32 func_8026F078(s32);
+s32 attempt_actor_attack(s32);
 s32 func_8026F8FC(void);
 s32 try_start_actor_attack(f32, s32);
 void set_actor_state(u8);
@@ -211,7 +211,7 @@ Lcase4:
     gActor->unk9C = (randomNext() & 4) * 10;
     goto Ldone;
 Lcase5:
-    if ((u8)func_8026F078(2) == 1) {
+    if ((u8)attempt_actor_attack(2) == 1) {
         gActor->unk54 = 0xA;
         gActor->unk3C = 2;
         goto Ldone;

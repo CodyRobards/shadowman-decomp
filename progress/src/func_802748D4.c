@@ -1,7 +1,7 @@
 extern u8 gWeaponInfo[];
 extern u8 *gActor;
 u32 randomNext(void);
-s32 func_8026F078(s32);
+s32 attempt_actor_attack(s32);
 void set_actor_state(s32);
 void force_play_actor_anim(s16, s16);
 inline static int inline_fn(u8 arg0, int arg1)
@@ -25,7 +25,7 @@ void func_802748D4(s32 arg0, short arg1)
   u8 *ent;
   f32 r;
   u16 var;
-  if ((func_8026F078(2) & 0xFF) != 1)
+  if ((attempt_actor_attack(2) & 0xFF) != 1)
   {
     __base_D_212078 = gWeaponInfo;
     ent = inline_fn2(__base_D_212078, gActor[0x40] * 0x6C);

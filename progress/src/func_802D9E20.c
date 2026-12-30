@@ -5,7 +5,7 @@ extern u8 D_8007E01D;
 extern s32 gSaveMenuList;
 void *get_menu_item();
 s32 setMem();
-s32 func_802DA5CC();
+s32 begin_save_pak_scan();
 s32 str_len();
 
 void func_802D9E20(void) {
@@ -22,7 +22,7 @@ __repair_addr = (char *)((u8 *)p + gEffectState[0x8E] * 4);
         setMem(*(s32 *)((u8 *)p + (gEffectState[0x8E] << 2)), 0, len);
         p = (s32 *)p[0x34 / 4];
     }
-    func_802DA5CC(0);
+    begin_save_pak_scan(0);
     gSaveMenuActive = 0;
     D_8007E014 = 3;
 }

@@ -9,7 +9,7 @@ typedef struct {
 extern FadeStateDEB0 D_80059848;
 extern s16 gScreenWidth, gScreenHeight;
 extern s32 gFrameTicks;
-extern u8 D_80059540[256];
+extern u8 gGammaLut[256];
 extern u8 D_80036AF8[], gSaveMenuState[];
 extern void *jtbl_202100[];
 void queue_sprite(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
@@ -105,7 +105,7 @@ case6: {
             u8 *entryPtr;
             f32 entry;
             u32 converted;
-            entryPtr = &D_80059540[amount];
+            entryPtr = &gGammaLut[amount];
             entry = *(volatile u8 *)entryPtr;
             if (opacity < entry) {
                 f32 entryValue;

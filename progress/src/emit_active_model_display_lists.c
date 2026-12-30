@@ -24,6 +24,13 @@ extern s32 gActiveModel;
 
 #define CMD(pkt, a, b) { Gfx80226BCC *_g = (Gfx80226BCC *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
+/**
+ * Emits the active model's display lists after BSP face collection. Builds the scaled view matrix and
+ * converts it to fixed point; allocates the vertex buffer, then for each of the three layers whose
+ * word count (D_800591F0/F2/F4) is nonzero, branches to a new display list, loads the fixed matrix,
+ * and emits that layer's mesh group (D_80059400/02/04). Falls back to decaying the view velocity if
+ * the matrix cannot be built, and decays it on the success path too.
+ */
 void emit_active_model_display_lists(void)
 {
     f32 mf[4][4];

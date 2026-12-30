@@ -1,6 +1,6 @@
 extern s32 gNodes;
 extern u8 *gBody;
-s16 func_8010D28C(void *a, s32 b, s16 c);
+s16 find_nearest_clear_node(void *a, s32 b, s16 c);
 
 void func_8010D64C(s32 arg0, s32 arg1, s16 arg2) {
     s16 idx;
@@ -8,7 +8,7 @@ void func_8010D64C(s32 arg0, s32 arg1, s16 arg2) {
     u8 *entry;
     f32 k;
 
-    idx = func_8010D28C(gBody + 0x24, arg1, arg2);
+    idx = find_nearest_clear_node(gBody + 0x24, arg1, arg2);
     if (idx != -1) {
         k = *(f32 *)0x10203C;
         entry = (u8 *)gNodes + idx * 0x34;

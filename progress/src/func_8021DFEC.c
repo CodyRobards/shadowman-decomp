@@ -12,8 +12,8 @@ typedef struct {
 extern Gfx *gDisplayListPosLayer2;
 extern Gfx *gDisplayListPosLayer0;
 extern Gfx *gDisplayListPos;
-extern u32 D_800569A8;
-extern u32 D_8005699C;
+extern u32 gDisplayListLayer2Start;
+extern u32 gDisplayListLayer1Start;
 extern s32 D_8002C0F0;
 extern s32 D_80075F50;
 extern Task_21DFEC D_8002C1C0[];
@@ -26,8 +26,8 @@ extern u8 D_80049C30[];
 extern u8 D_8004A050[];
 extern u8 D_8005281F[];
 extern u8 D_8005342F[];
-extern u32 D_80053880;
-extern u8 D_80053910[][0x1888];
+extern u32 gDisplayListLayer0Start;
+extern u8 gFrameDisplayLists[][0x1888];
 s32 alloc_display_list(s32);
 #define DL(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 void func_8021DFEC(void)
@@ -35,9 +35,9 @@ void func_8021DFEC(void)
   Task_21DFEC *tab1;
   Task_21DFEC *t;
   DL(gDisplayListPosLayer2++, 0xDF000000, 0);
-  DL(gDisplayListPosLayer0++, 0xDE000000, D_800569A8);
+  DL(gDisplayListPosLayer0++, 0xDE000000, gDisplayListLayer2Start);
   DL(gDisplayListPos++, 0xDF000000, 0);
-  DL(gDisplayListPosLayer0++, 0xDE000000, D_8005699C);
+  DL(gDisplayListPosLayer0++, 0xDE000000, gDisplayListLayer1Start);
   DL(gDisplayListPosLayer0++, 0xE9000000, 0);
   DL(gDisplayListPosLayer0++, 0xDF000000, 0);
   alloc_display_list(1);
@@ -58,8 +58,8 @@ void func_8021DFEC(void)
     Task_21DFEC *t2;
     u32 *start;
     t2 = &base[gFrameBufferIndex];
-    start = &D_80053880;
-    t2->data_ptr = (u32)D_80053910[gFrameBufferIndex];
+    start = &gDisplayListLayer0Start;
+    t2->data_ptr = (u32)gFrameDisplayLists[gFrameBufferIndex];
     t2->data_size = (u32)gDisplayListPosLayer0 - *start;
     t2->yield_data_ptr = ((u32)D_8005281F >> 4) << 4;
     t2->yield_data_size = 0xC00;

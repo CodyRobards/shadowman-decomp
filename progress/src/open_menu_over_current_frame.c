@@ -6,7 +6,7 @@ typedef struct { s32 pad; Mid8A *mid; } Root8A;
 s32 asset_length(void *, s32);
 void waitPiDmaDone(void);
 void flush_menu_backdrop_cache(void);
-void func_80229470(void *);
+void open_menu_screen(void *);
 Root8A *load_and_fixup_asset(void *, s32, Blk5 *);
 void func_8022B090(void);
 void func_8022B588(void *);
@@ -37,13 +37,20 @@ extern u8 gSceneObjectId;
 extern DB68 D_8007DB68;
 extern u8 gSaveMenuState[];
 
+/**
+ * Opens the menu over a copy of the current frame: copies the other framebuffer into the menu backdrop
+ * (setting bit 0 of each pixel), loads menu asset variant 1 with the ROM relocation bases (falling
+ * back to a default asset pointer if the load returns NULL), enters the menu for that asset, loads the
+ * icon table (asset 4) into fresh zeroed memory, and sets flag 0x80 on the menu entry if game flag
+ * 0xA3 is set.
+ */
 void open_menu_over_current_frame(void) {
-    Blk5 blk;
-    u16 *dst;
-    u16 *src;
-    s32 i;
+    Blk5 relocBases;
+    u16 *backdropPixels;
+    u16 *framePixels;
+    s32 pixelIndex;
 
-    blk = D_201424;
+    relocBases = D_201424;
     func_8023040C(0);
     D_8007DB68.w &= ~0x7F00;
     func_80266BA4(D_8002E0A0, 0x10, D_109620);
@@ -51,20 +58,20 @@ void open_menu_over_current_frame(void) {
     D_8004DF42 = 0;
     func_8022B588(gSaveMenuState);
     func_8022B090();
-    dst = menuAssetBase;
-    src = gFrameBuffers[(gFrameBufferIndex + 1) % 2];
-    for (i = 0; i < gScreenWidth * gScreenHeight; i++) {
-        *dst++ = *src++ | 1;
+    backdropPixels = menuAssetBase;
+    framePixels = gFrameBuffers[(gFrameBufferIndex + 1) % 2];
+    for (pixelIndex = 0; pixelIndex < gScreenWidth * gScreenHeight; pixelIndex++) {
+        *backdropPixels++ = *framePixels++ | 1;
     }
     D_8002C1BC = 1;
     D_80052778 = D_228904;
     flush_menu_backdrop_cache();
-    gMenuAssetRoot = load_and_fixup_asset(D_8004ADF8, 1, &blk);
+    gMenuAssetRoot = load_and_fixup_asset(D_8004ADF8, 1, &relocBases);
     if (gMenuAssetRoot == NULL) {
         D_8002C1BC = 1;
         D_80052778 = D_80059668;
     }
-    func_80229470(gMenuAssetRoot->mid);
+    open_menu_screen(gMenuAssetRoot->mid);
     D_80059640 = gSceneObjectId;
     gIconIds = alloc_zeroed_memory(asset_length(D_8004AE08, 4));
     func_8022EFF4(D_8004AE08, 4, gIconIds);

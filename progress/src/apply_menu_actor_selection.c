@@ -40,11 +40,16 @@ void func_802255C0(void);
 void call_effect_channel_handler(s32, s32);
 void set_slot_actor(s32, s32);
 void request_actor_scene(s32, s32, s32);
-void func_8025E928(void)
+/**
+ * Applies the menu's two actor picks to the actor slots (clearing a slot whose pick is -1), records
+ * the special target actor id (7, or 0x19 when the level mode is nonzero) in D_80074C3C if either pick
+ * matches, and clears queued input and slot flags.
+ */
+void apply_menu_actor_selection(void)
 {
     s32 *__base_D_80074C3C;
     Level *__base_D_209890;
-  s32 mode;
+  s32 levelMode;
   func_802255C0();
   D_8002C1BC = 1;
   D_80052778 = D_80074C44;
@@ -76,14 +81,14 @@ void func_8025E928(void)
     }
   }
   __base_D_80074C3C = &D_80074C3C;
-  do { Unk75F58 *reset;
+  do { Unk75F58 *targetState;
   (*__base_D_80074C3C) = -1;
-  reset = &D_80075F58;
+  targetState = &D_80075F58;
   __base_D_209890 = gLevels;
-  mode = (__base_D_209890 + gLevelId)->unk8;
-  reset->unk8 = -1;
-  reset->unkA = -1;
-  if (mode == 0)
+  levelMode = (__base_D_209890 + gLevelId)->unk8;
+  targetState->unk8 = -1;
+  targetState->unkA = -1;
+  if (levelMode == 0)
   {
     if (D_80030630[menuActorEntry[0]].unk0 == 7)
     {

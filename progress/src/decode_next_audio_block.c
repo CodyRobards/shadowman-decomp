@@ -4,7 +4,7 @@ extern u16 D_80028832;
 extern s32 D_800512D8;
 extern u8 D_80051590[];
 
-void *func_8011B51C(void) {
+void *decode_next_audio_block(void) {
     s32 *p = &D_800512D8;
     u16 *q;
     void *var_v0;

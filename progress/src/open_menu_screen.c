@@ -19,7 +19,7 @@ typedef struct { u8 pad[8]; s32 field8; } Arg;
 void enter_menu();
 s32 resolve_current_menu_item();
 extern Obj gMenuState;
-void func_80229470(Arg *arg0) {
+void open_menu_screen(Arg *arg0) {
     s32 v = arg0->field8;
     Obj *obj;
     if (v == 0) {

@@ -5,10 +5,10 @@ typedef struct { char pad[0x78]; s32 unk78; } State761;
 extern Rec761 *gNodes;
 extern State761 gSweepState;
 s32 traceLineOfSight(Vec761 *, Vec761 *, f32, s32);
-void func_80270238(u32, Item761 *);
+void heap_sort_by_key_2(u32, Item761 *);
 s32 func_8029224C(void);
 
-s32 func_802761B0(Vec761 *arg0, f32 arg1) {
+s32 find_visible_node_within_range(Vec761 *arg0, f32 arg1) {
     Item761 items[76];
     Vec761 target;
     Item761 *p;
@@ -57,7 +57,7 @@ s32 func_802761B0(Vec761 *arg0, f32 arg1) {
         }
         count = (u32)((u8 *)p - (u8 *)first) / sizeof(Item761);
         if (count != 0) {
-            func_80270238(count - 1, items);
+            heap_sort_by_key_2(count - 1, items);
             {
                 p = first;
                 do {

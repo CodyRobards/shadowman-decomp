@@ -9,7 +9,7 @@ extern void func_8026A4B4(void *);
 extern void func_8026A548(void *);
 extern void tick_gauge_colour_fade(void);
 
-s32 func_80268F50(void *arg0) {
+s32 update_level_gauges(void *arg0) {
     if (D_8007DB7E == 0 && D_800458F0 == 0 && screen_fade_active() == 0) {
         func_80269CE4();
         func_8026A1F8(arg0);

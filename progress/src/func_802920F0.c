@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK gNodesHeader;
-extern s32 D_80036934;
-extern s32 D_80036940;
+extern s32 gNodeBucketEntries;
+extern s32 gNodeBucketCounts;
 extern s32 gNodes;
 extern s32 D_8003694C;
 
@@ -23,14 +23,14 @@ s32 func_802920F0(void) {
     s32 *__base_D_80036940;
     s32 *__base_D_8003694C;
     s32 *__base_D_80036944;
-    if (D_80036934 != 0) {
-        D_80036934 = 0;
+    if (gNodeBucketEntries != 0) {
+        gNodeBucketEntries = 0;
     }
     __base_D_80036944 = &gNodes;
     if ((*__base_D_80036944) != 0) {
         (*__base_D_80036944) = 0;
     }
-    __base_D_80036940 = &D_80036940;
+    __base_D_80036940 = &gNodeBucketCounts;
     if ((*__base_D_80036940) != 0) {
         (*__base_D_80036940) = 0;
     }

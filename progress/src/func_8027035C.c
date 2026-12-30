@@ -1,9 +1,9 @@
 extern int gCameraPos;
 extern unsigned short D_8007AFFE;
 extern unsigned short gCameraGoalNode;
-unsigned short func_802761B0(int *, float);
+unsigned short find_visible_node_within_range(int *, float);
 int func_8027035C(void) {
-    short v = func_802761B0(&gCameraPos, 2000.0f);
+    short v = find_visible_node_within_range(&gCameraPos, 2000.0f);
     gCameraGoalNode = v;
     if (v < 0) {
         gCameraGoalNode = D_8007AFFE;

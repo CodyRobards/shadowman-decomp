@@ -9,13 +9,13 @@ void func_802387D0();
 void call_linked_list_callbacks();
 void update_palette_cycling();
 void update_screen_fade();
-void func_80242E68();
-void func_80228CE0();
+void update_object_records();
+void draw_scrolling_text();
 void update_screen_fade_state();
 void func_8025D540();
 void update_active_model_actor_lists();
 void draw_view_model();
-void func_80268F50();
+void update_level_gauges();
 void func_80273634();
 void update_and_draw_particles();
 void update_flares();
@@ -72,7 +72,7 @@ void update_frame_phase2(void) {
     update_and_draw_particles();
     update_spawn_nodes();
     if (gEffectState.unk6 != 0) {
-        func_80228CE0();
+        draw_scrolling_text();
     }
     if (gEffectState.unk20 == 0) {
         update_flares();
@@ -81,9 +81,9 @@ void update_frame_phase2(void) {
         render_frame_sprites_and_effect_overlay(0);
     }
     update_screen_fade_state();
-    func_80242E68();
+    update_object_records();
     if (gEffectState.unk6 == 0 && D_800458F0 == 0) {
-        func_80268F50(gLevels[gLevelId].unk8);
+        update_level_gauges(gLevels[gLevelId].unk8);
     }
     func_8025D540();
 }

@@ -7,9 +7,9 @@ typedef struct
   s32 f10;
 } Ctx;
 extern Ctx gNodesHeader;
-extern s32 D_80036934;
-extern s32 D_80036940;
-extern s32 D_80036948;
+extern s32 gNodeBucketEntries;
+extern s32 gNodeBucketCounts;
+extern s32 gNodeBucketBase;
 extern s32 D_8003694C;
 s32 memBlockAllocZeroed(s32, s32, s32);
 inline static int inline_fn()
@@ -19,10 +19,10 @@ inline static int inline_fn()
 
 s32 func_802924F8(void)
 {
-  D_80036934 = memBlockAllocZeroed(gNodesHeader.f10 * inline_fn(), 2, 0);
-  D_80036948 = 0;
+  gNodeBucketEntries = memBlockAllocZeroed(gNodesHeader.f10 * inline_fn(), 2, 0);
+  gNodeBucketBase = 0;
   D_8003694C = memBlockAllocZeroed(gNodesHeader.f8 << 2, 2, 0);
-  D_80036940 = memBlockAllocZeroed(gNodesHeader.fC << 2, 2, 0);
+  gNodeBucketCounts = memBlockAllocZeroed(gNodesHeader.fC << 2, 2, 0);
   return 1;
 }
 

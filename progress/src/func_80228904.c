@@ -17,7 +17,7 @@ extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 D_80052778;
 extern Gfx2 *gDisplayListPosLayer0;
-extern u8 D_80059540[];
+extern u8 gGammaLut[];
 extern s32 gIconIds;
 extern s32 gMenuAssetRoot;
 extern s32 D_80059668;
@@ -34,7 +34,7 @@ void func_80228904(void) {
     temp_v0 = gDisplayListPosLayer0++;
     temp_v0->w0 = 0xE200001C;
     temp_v0->w1 = 0x0F0A4000;
-    queue_sprite_rect(0, 0, gScreenWidth, gScreenHeight, menuAssetBase, 0, 0, 2, D_80059540[0x50], D_80059540[0x50], D_80059540[0x50], 0xFF);
+    queue_sprite_rect(0, 0, gScreenWidth, gScreenHeight, menuAssetBase, 0, 0, 2, gGammaLut[0x50], gGammaLut[0x50], gGammaLut[0x50], 0xFF);
     if (!(screen_fade_active() & 0xFF)) {
         if (D_8007DB68[3] & 0x7F00) {
             gInputHeld = -1;

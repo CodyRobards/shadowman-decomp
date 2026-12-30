@@ -1,7 +1,6 @@
-/* identical to func_8010C7A4 (matched), with its names changed by decompdecomp */
 typedef struct { f32 key; s32 val; } HeapItem;
 
-void func_80270238(u32 n, HeapItem *ra) {
+void heap_sort_by_key(u32 n, HeapItem *ra) {
     u32 l, ir, i, j;
     HeapItem rra;
 

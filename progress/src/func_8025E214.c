@@ -37,7 +37,7 @@ extern u32 gFrameTicks;
 extern s32 gPadButtons;
 extern VideoConfig gActionButtonMap;
 extern s32 *D_80074C20;
-extern u8 D_80074C32, D_80074C33, D_80074C34, D_80074C35, D_80074C36;
+extern u8 D_80074C32, D_80074C33, gMenuCursorCol, gMenuCursorRow, gMenuCursorIndex;
 extern u32 D_80074C40;
 extern MenuState gEffectState;
 extern u8 menuLanguage;
@@ -57,9 +57,9 @@ void func_8025E214(void) {
         D_80074C33 = 0;
     }
     i = (D_80074C33 >> 2) + 26;
-    x = D_80074C34 * 31 + 86;
-    y = D_80074C35 * 27 + 26;
-    if ((D_80030630[D_80074C36].flags & 8) && (D_80030630[D_80074C36].flags & D_80074C32)) {
+    x = gMenuCursorCol * 31 + 86;
+    y = gMenuCursorRow * 27 + 26;
+    if ((D_80030630[gMenuCursorIndex].flags & 8) && (D_80030630[gMenuCursorIndex].flags & D_80074C32)) {
         color.r = color.g = color.b = 255;
     } else {
         color.r = 255;
@@ -67,10 +67,10 @@ void func_8025E214(void) {
     }
     queue_sprite_quad(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
 
-    if ((D_80030630[D_80074C36].flags & 8) && (D_80030630[D_80074C36].flags & D_80074C32)) {
+    if ((D_80030630[gMenuCursorIndex].flags & 8) && (D_80030630[gMenuCursorIndex].flags & D_80074C32)) {
         textY = 0;
         color.r = color.g = color.b = color.a = 255;
-        if (gPadButtons == 0 && D_80030630[D_80074C36].detailType != 2) {
+        if (gPadButtons == 0 && D_80030630[gMenuCursorIndex].detailType != 2) {
             D_80074C40 += gFrameTicks;
             if (D_80074C40 >= 360.0f) {
                 D_80074C40 -= 360.0f;
@@ -80,13 +80,13 @@ void func_8025E214(void) {
         }
         switch (D_80074C40 / 180) {
         case 0:
-            if (D_80030630[D_80074C36].count != -1) {
-                sprintf(text, D_20B078, D_80030630[D_80074C36].names[menuLanguage], D_80030630[D_80074C36].count);
-} else if (D_80030630[D_80074C36].id == 7) { if (D_80074C32 == 2) { copy_cstring(text, D_80030BD4[menuLanguage]); } else { copy_cstring(text, D_80030630[D_80074C36].names[menuLanguage]); } } else { copy_cstring(text, D_80030630[D_80074C36].names[menuLanguage]); }
+            if (D_80030630[gMenuCursorIndex].count != -1) {
+                sprintf(text, D_20B078, D_80030630[gMenuCursorIndex].names[menuLanguage], D_80030630[gMenuCursorIndex].count);
+} else if (D_80030630[gMenuCursorIndex].id == 7) { if (D_80074C32 == 2) { copy_cstring(text, D_80030BD4[menuLanguage]); } else { copy_cstring(text, D_80030630[gMenuCursorIndex].names[menuLanguage]); } } else { copy_cstring(text, D_80030630[gMenuCursorIndex].names[menuLanguage]); }
             textY = 205;
             break;
         case 1:
-            switch (D_80030630[D_80074C36].detailType) {
+            switch (D_80030630[gMenuCursorIndex].detailType) {
             case 0:
                 sprintf(text, D_20B210, get_action_button_text(gActionButtonMap.values[8]), get_action_button_text(gActionButtonMap.values[9]), D_80030BEC[gEffectState.language], get_action_button_text(gActionButtonMap.values[6]), D_80030C04[gEffectState.language]);
                 textY = 200;

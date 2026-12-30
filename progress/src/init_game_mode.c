@@ -3,7 +3,7 @@ void func_80107D8C(s32, s16, s32, s32);
 void waitPiDmaDone(void);
 s32 func_80221E98(s32);
 void flush_menu_backdrop_cache(void);
-void func_80229470(s32);
+void open_menu_screen(s32);
 typedef struct 
 {
   s32 unk0;
@@ -206,7 +206,7 @@ void init_game_mode(void)
   {
     set_video_mode(D_80000322);
   }
-  func_80229470(D_8007DB68.ptr->unk4);
+  open_menu_screen(D_8007DB68.ptr->unk4);
   func_802DA500();
   D_8004AEB0 = 0;
   D_8004AEB4 = 0;

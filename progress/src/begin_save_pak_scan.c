@@ -5,7 +5,7 @@ extern u8 D_80046380[];
 extern u8 gSaveRequest[];
 extern u8 gSaveMenuState[];
 
-void func_802DA5CC(s8 arg0) {
+void begin_save_pak_scan(s8 arg0) {
     u8 *p;
 u8 *__repair_phase_p;
     s32 z;

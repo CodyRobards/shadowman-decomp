@@ -8,10 +8,10 @@ typedef struct
 } Ctx;
 extern Ctx gNodesHeader;
 extern s32 D_8003693C;
-extern s32 D_80036940;
-extern s32 D_80036948;
+extern s32 gNodeBucketCounts;
+extern s32 gNodeBucketBase;
 extern s32 D_8003694C;
-extern s32 D_80036950;
+extern s32 gNodeBucketTotal;
 s32 setMem(s32, s32, s32);
 s32 func_80292884(void);
 s32 func_80292CDC(s32);
@@ -22,14 +22,14 @@ void func_8029215C(s16 a, s16 b)
     return;
   }
   setMem(D_8003694C, -1, gNodesHeader.f8 * 4);
-  setMem(D_80036940, 0, gNodesHeader.fC * 4);
-  D_80036948 = 0;
+  setMem(gNodeBucketCounts, 0, gNodesHeader.fC * 4);
+  gNodeBucketBase = 0;
   D_8003693C = a;
   ((s32 *) D_8003694C)[a] = 0;
   func_80292CDC(a);
-  while (D_80036950 && --b > 0)
+  while (gNodeBucketTotal && --b > 0)
   {
-    D_80036948++;
+    gNodeBucketBase++;
     func_80292884();
   }
 }

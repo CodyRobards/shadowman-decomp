@@ -8,30 +8,36 @@ extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern s32 gFrameBufferIndex;
 extern ViewportData gViewport;
-extern ViewportData D_80059820[];
+extern ViewportData gFrameBufferViewports[];
 
 #define gSPViewport(pkt, v) { GfxCmd *_g = (pkt); _g->w0 = 0xDC080008; _g->w1 = (u32)(v); }
 #define gDPSetScissor(pkt, mode, ulx, uly, lrx, lry) { GfxCmd *_g = (pkt); \
     _g->w0 = 0xED000000 | (((s32)((f32)(ulx) * 4.0F) & 0xFFF) << 12) | ((s32)((f32)(uly) * 4.0F) & 0xFFF); \
     _g->w1 = ((mode) << 24) | (((s32)((f32)(lrx) * 4.0F) & 0xFFF) << 12) | ((s32)((f32)(lry) * 4.0F) & 0xFFF); }
 
-void set_letterbox(s16 arg0, s16 arg1) {
+/**
+ * Applies letterbox bars for this frame: sets the scissor on all three display-list layers so only a
+ * centred (optionally vertically shifted) band of the screen is visible, and emits a viewport matching
+ * that band — the default viewport when there is no letterboxing, otherwise a per-framebuffer viewport
+ * stored in the frameboard array.
+ */
+void set_letterbox(s16 letterboxHalfY, s16 verticalShiftY) {
     ViewportData *vp;
-    s16 x; s32 y;
+    s16 halfLetterboxPx; s32 shiftPx;
     s16 top, bottom;
     s32 width, height;
-    ViewportData *tab;
+    ViewportData *frameBufferViewports;
 
-    x = arg0 * screenScaleY; y = arg1 * screenScaleY; width = gScreenWidth; height = gScreenHeight; top = x - y; bottom = height - (x + y);
+    halfLetterboxPx = letterboxHalfY * screenScaleY; shiftPx = verticalShiftY * screenScaleY; width = gScreenWidth; height = gScreenHeight; top = halfLetterboxPx - shiftPx; bottom = height - (halfLetterboxPx + shiftPx);
     gDPSetScissor(gDisplayListPosLayer0++, 0, 0, top, width, bottom);
     gDPSetScissor(gDisplayListPos++, 0, 0, top, width, bottom);
     gDPSetScissor(gDisplayListPosLayer2++, 0, 0, top, width, bottom);
-    if (x == 0) {
+    if (halfLetterboxPx == 0) {
         gSPViewport(gDisplayListPosLayer0++, &gViewport);
         gSPViewport(gDisplayListPos++, &gViewport);
         gSPViewport(gDisplayListPosLayer2++, &gViewport);
     } else {
-        tab = D_80059820; vp = &tab[gFrameBufferIndex];
+        frameBufferViewports = gFrameBufferViewports; vp = &frameBufferViewports[gFrameBufferIndex];
         vp->vscale[2] = 0x3FF;
         vp->vtrans[3] = 0;
         vp->vtrans[2] = 0;
@@ -39,7 +45,7 @@ void set_letterbox(s16 arg0, s16 arg1) {
         vp->vscale[0] = width * 2;
         vp->vtrans[0] = width * 2;
         vp->vscale[1] = height * 2;
-        vp->vtrans[1] = height * 2 + y * -2;
+        vp->vtrans[1] = height * 2 + shiftPx * -2;
         gSPViewport(gDisplayListPosLayer0++, vp);
         gSPViewport(gDisplayListPos++, vp);
         gSPViewport(gDisplayListPosLayer2++, vp);

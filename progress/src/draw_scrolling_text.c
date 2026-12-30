@@ -22,7 +22,7 @@ extern Rec670 D_80059670;
 extern f32 gFrameDelta;
 extern s32 gScriptQueueState;
 
-void func_80228CE0(void)
+void draw_scrolling_text(void)
 {
     u8 buf[0x100];
     u8 *str;

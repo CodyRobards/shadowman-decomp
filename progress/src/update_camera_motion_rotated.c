@@ -1,76 +1,60 @@
-typedef struct 
+typedef struct
 {
   f32 x;
   f32 y;
   f32 z;
-} Vec3_673F0;
-typedef struct 
+} MotionVec673F0;
+typedef struct
 {
   u8 pad0[0xC];
-  f32 unkC;
-  f32 unk10;
-  f32 unk14;
+  MotionVec673F0 motion;
   u8 pad18[0xC];
-  f32 unk24;
+  f32 factor;
   u8 pad28[0x10];
-} Row_673F0;
-typedef struct 
+} MotionEntry673F0;
+typedef struct
 {
   u8 pad0[4];
-  s16 unk4;
+  s16 index;
   u8 pad6[0x2A];
-  Row_673F0 *unk30;
-} S75518_673F0;
-typedef struct 
+  MotionEntry673F0 *entries;
+} MotionPlayer673F0;
+typedef struct
 {
   u8 pad0[0x18];
-  f32 unk18;
-  f32 unk1C;
-} S75568_673F0;
-typedef struct 
+  f32 pitch;
+  f32 yaw;
+} CameraAngles673F0;
+typedef struct
 {
   u8 pad0[0x1C];
-  Vec3_673F0 unk1C;
-} S453D8_673F0;
-typedef struct 
+  MotionVec673F0 velocity;
+} MotionOutput673F0;
+typedef struct
 {
   u8 pad0[0xC];
-  Vec3_673F0 vel;
-} Obj_673F0;
-typedef struct 
+  MotionVec673F0 velocity;
+} MotionObject673F0;
+typedef struct
 {
-  u8 pad[0x10];
-  f32 dt;
-} S74BB0_673F0;
+  s32 ticks;
+} MotionAccum673F0;
 extern f32 gFrameDelta;
-extern S75518_673F0 gCameraMotion;
-extern S75568_673F0 gCamera;
-extern S453D8_673F0 gCameraSweep;
-extern Vec3_673F0 gExternalMotion;
-extern Vec3_673F0 gMotionImpulse;
+extern MotionPlayer673F0 gCameraMotion;
+extern CameraAngles673F0 gCamera;
+extern MotionOutput673F0 gCameraSweep;
+extern MotionVec673F0 gExternalMotion;
+extern MotionVec673F0 gMotionImpulse;
 extern f32 gYawMatrix[];
 extern f32 gRotMatrix[];
-extern struct { s32 value; } gMotionAccum;
+extern MotionAccum673F0 gMotionAccum;
 f32 powf(f32, f32);
 void set_matrix_rot_x(f32);
 void buildYawMatrix(f32);
 void multiply_3x4_matrices(f32 *, f32 *, f32 *);
-void transformVector(f32, f32, f32, Vec3_673F0 *, f32 *);
-inline static void scale673F0(Vec3_673F0 *v, f32 s)
-{
-  v->x *= s;
-  v->y *= s;
-  v->z *= s;
-}
+void transformVector(f32, f32, f32, MotionVec673F0 *, f32 *);
 
-inline static void add673F0(Vec3_673F0 *v)
-{
-  gCameraSweep.unk1C.x += v->x;
-  gCameraSweep.unk1C.y += v->y;
-  gCameraSweep.unk1C.z += v->z;
-}
-
-inline static f32 weight673F0(f32 t, f32 decay)
+inline static f32 blend_weight(f32 t, f32 decay)
 {
   if (t == (1.0f))
   {
@@ -79,45 +63,51 @@ inline static f32 weight673F0(f32 t, f32 decay)
   return (t * ((1.0f) - decay)) / ((1.0f) - t);
 }
 
-static inline void setscale(Vec3_673F0 *o, Vec3_673F0 *a, f32 s) { o->x = a->x * s; o->y = a->y * s; o->z = a->z * s; }
-static inline void addv(Vec3_673F0 *o, Vec3_673F0 *a) { o->x += a->x; o->y += a->y; o->z += a->z; }
-void update_camera_motion_rotated(Obj_673F0 *obj)
+/**
+ * Alternate camera-motion update, used instead of update_camera_motion when
+ * the 0x100 camera-motion mode bit is set. The current motion entry is first
+ * rotated by the camera's pitch and yaw, then blended into the camera
+ * velocity with the same exponential decay as elsewhere. The frame motion
+ * (velocity, plus the once-decayed external motion and the one-frame impulse)
+ * is written to gCameraSweep and the impulse is cleared.
+ */
+void update_camera_motion_rotated(MotionObject673F0 *obj)
 {
-  Vec3_673F0 dir;
-  f32 mtx[12];
+  MotionVec673F0 worldMotion;
+  f32 combinedMatrix[12];
   f32 x, y, z;
-  Row_673F0 *row;
-  f32 decay, s;
-  x = obj->vel.x;
-  y = obj->vel.y;
-  z = obj->vel.z;
-  row = (Row_673F0 *)(gCameraMotion.unk4 * sizeof(Row_673F0) + (s32)gCameraMotion.unk30);
+  MotionEntry673F0 *entry;
+  f32 decay, amount;
+  x = obj->velocity.x;
+  y = obj->velocity.y;
+  z = obj->velocity.z;
+  entry = (MotionEntry673F0 *)(gCameraMotion.index * sizeof(MotionEntry673F0) + (s32)gCameraMotion.entries);
 
-  decay = powf(row->unk24, gFrameDelta);
-  set_matrix_rot_x(gCamera.unk18);
-  buildYawMatrix(gCamera.unk1C);
-  multiply_3x4_matrices(gYawMatrix, gRotMatrix, mtx);
-  transformVector(row->unkC, row->unk10, row->unk14, &dir, mtx);
-  s = weight673F0(row->unk24, decay);
-  x = x * decay + s * dir.x;
-  y = y * decay + s * dir.y;
-  z = z * decay + s * dir.z;
-  gMotionAccum.value = 0;
-  obj->vel.x = x;
-  obj->vel.y = y;
-  obj->vel.z = z;
-  gCameraSweep.unk1C.x = obj->vel.x * gFrameDelta;
-  gCameraSweep.unk1C.y = obj->vel.y * gFrameDelta;
-  gCameraSweep.unk1C.z = obj->vel.z * gFrameDelta;
+  decay = powf(entry->factor, gFrameDelta);
+  set_matrix_rot_x(gCamera.pitch);
+  buildYawMatrix(gCamera.yaw);
+  multiply_3x4_matrices(gYawMatrix, gRotMatrix, combinedMatrix);
+  transformVector(entry->motion.x, entry->motion.y, entry->motion.z, &worldMotion, combinedMatrix);
+  amount = blend_weight(entry->factor, decay);
+  x = x * decay + amount * worldMotion.x;
+  y = y * decay + amount * worldMotion.y;
+  z = z * decay + amount * worldMotion.z;
+  gMotionAccum.ticks = 0;
+  obj->velocity.x = x;
+  obj->velocity.y = y;
+  obj->velocity.z = z;
+  gCameraSweep.velocity.x = obj->velocity.x * gFrameDelta;
+  gCameraSweep.velocity.y = obj->velocity.y * gFrameDelta;
+  gCameraSweep.velocity.z = obj->velocity.z * gFrameDelta;
   gExternalMotion.x *= 0.8f;
   gExternalMotion.y *= 0.8f;
   gExternalMotion.z *= 0.8f;
-  gCameraSweep.unk1C.x += gExternalMotion.x;
-  gCameraSweep.unk1C.y += gExternalMotion.y;
-  gCameraSweep.unk1C.z += gExternalMotion.z;
-  gCameraSweep.unk1C.x += gMotionImpulse.x;
-  gCameraSweep.unk1C.y += gMotionImpulse.y;
-  gCameraSweep.unk1C.z += gMotionImpulse.z;
+  gCameraSweep.velocity.x += gExternalMotion.x;
+  gCameraSweep.velocity.y += gExternalMotion.y;
+  gCameraSweep.velocity.z += gExternalMotion.z;
+  gCameraSweep.velocity.x += gMotionImpulse.x;
+  gCameraSweep.velocity.y += gMotionImpulse.y;
+  gCameraSweep.velocity.z += gMotionImpulse.z;
   gMotionImpulse.x = 0.0f;
   gMotionImpulse.y = 0.0f;
   gMotionImpulse.z = 0.0f;

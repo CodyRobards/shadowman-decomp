@@ -2,7 +2,7 @@ extern u8 gSaveMenuActive, D_80059088, D_8004638C;
 extern s32 D_8007E03C, D_8007E044, D_8007E050;
 extern struct { s32 first, second, enabled, special; } D_8007E038;
 s32 step_save_pak_scan(void);
-void func_802DA5CC(s8);
+void begin_save_pak_scan(s8);
 void reportResult(void *, s32);
 void poll_save_menu_status(void *arg0) {
     s32 value;
@@ -16,7 +16,7 @@ void poll_save_menu_status(void *arg0) {
         return;
     }
     switch (value - 2) {
-    case 4: D_8004638C = 1; func_802DA5CC(0); return;
+    case 4: D_8004638C = 1; begin_save_pak_scan(0); return;
     case 0: if (D_8007E03C) reportResult(arg0, D_8007E03C); return;
     case 1: if (D_8007E050) reportResult(arg0, D_8007E050); return;
     case 2: if (D_8007E038.enabled) reportResult(arg0, D_8007E038.special); return;

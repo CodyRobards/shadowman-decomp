@@ -73,7 +73,7 @@ s32 get_state_value();
 void draw_mark_ribbon();
 s32 call_effect_channel_handler();
 s32 play_sound_at();
-void func_8026B858();
+void draw_mirrored_effect_models();
 void stop_sound();
 void set_camera_mode();
 void init_effect_channel();
@@ -202,7 +202,7 @@ void func_8026BA68(s32 arg0) {
             if (D_80075500[arg0] == 0) {
                 D_80075500[arg0] = play_sound_at(gCameraPos, 0x7F, D_216C56);
             }
-            func_8026B858(arg0);
+            draw_mirrored_effect_models(arg0);
             if (gEffectState.unk48[arg0] == 1) {
                 spawn_glow_particle(gCameraPos, 2.0f, gEffectState.e[arg0].f6C * 300.0f, (u32)(gEffectState.e[arg0].f6C * 250.0f) & 0xFF,
                               (u32)(gEffectState.e[arg0].f6C * 143.0f) & 0xFF, 0);
@@ -232,7 +232,7 @@ void func_8026BA68(s32 arg0) {
                 D_80075500[arg0] = 0;
             }
             gEffectState.e[arg0].f6C -= gEffectState.e[arg0].f6C * 0.25f;
-            func_8026B858(arg0);
+            draw_mirrored_effect_models(arg0);
         }
         break;
     }

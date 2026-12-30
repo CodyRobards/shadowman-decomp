@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80036928;
+extern s32 gNodeCount;
 
 s32 func_8029224C(void) {
-    return D_80036928;
+    return gNodeCount;
 }
 

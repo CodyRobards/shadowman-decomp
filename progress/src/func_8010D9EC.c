@@ -36,7 +36,7 @@ u8 func_8010BE98(Actor *, s32);
 void turn_body_yaw_scaled(f32);
 f32 trace_collision(Vec3 *, Vec3 *, f32);
 s16 func_8010D490(Vec3 *, s32, s32);
-s16 func_8010D28C(Vec3 *, s32, s32);
+s16 find_nearest_clear_node(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
 u8 func_8010D1B0(Actor *, f32);
 u8 func_8010D988(Actor *);
@@ -273,7 +273,7 @@ s32 __repair_phase_t;
             switch (s->state) {
             case 0:
                 a->f28 = -3;
-                a->f2C = func_8010D28C(&gBody->pos, a->f3C, a->f40);
+                a->f2C = find_nearest_clear_node(&gBody->pos, a->f3C, a->f40);
                 if (a->f2C == -1) s->flag = 1;
                 s->state++;
                 break;

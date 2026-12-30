@@ -8,7 +8,7 @@ extern P gTransitionCenter;
 extern void playSound(s32, void *, s32);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 
-void func_8024E364(A *arg0) {
+void start_actor_transition(A *arg0) {
     P *p = arg0->p;
     f32 dx = p->x - gCamera.x;
     f32 dz = p->z - gCamera.z;
