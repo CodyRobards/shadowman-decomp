@@ -1,5 +1,5 @@
 s32 set_actor_state(s32);
-f32 func_80272260(void);
+f32 get_actor_yaw_difference(void);
 s32 func_802722BC();
 extern s32 gCameraMotion;
 extern void *gActor;
@@ -40,7 +40,7 @@ s32 func_8026EE9C(s32 arg0)
   {
     return 0;
   }
-  temp_fv0 = func_80272260();
+  temp_fv0 = get_actor_yaw_difference();
   if (((*((f32 *) 0x213EA8)) < temp_fv0) && (temp_fv0 < (*((f32 *) 0x213EAC))))
   {
     func_802722BC();

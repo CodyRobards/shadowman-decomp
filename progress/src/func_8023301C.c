@@ -1,13 +1,13 @@
 typedef struct { short a,b,c; } R;
 s16 stream_read_s16(s32);
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 void func_8023301C(R *arg0, s32 arg1) {
     s32 *__base_D_8005E9FC;
     R *p = arg0;
     s32 n = arg1;
     do {
         do { do { n -= 1;
-        __base_D_8005E9FC = &D_8005E9FC;
+        __base_D_8005E9FC = &gLevelStream;
         p->a = stream_read_s16(*__base_D_8005E9FC);
         p->b = stream_read_s16(*__base_D_8005E9FC);
         p->c = stream_read_s16(*__base_D_8005E9FC); } while (0);

@@ -1,7 +1,7 @@
 extern char *gActor;
 extern char *gBody;
 
-f32 func_80272260(void) {
+f32 get_actor_yaw_difference(void) {
     f32 a = *(f32 *)(gActor + 0x84);
     f32 v = *(f32 *)(gBody + 0x1C) - a;
     if (v < 0.0f) {

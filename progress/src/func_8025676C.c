@@ -75,7 +75,7 @@ typedef struct {
 extern const PuzzleFlags D_203688;
 extern const PuzzleVec D_2036A4;
 extern s32 D_80052770[];
-extern s32 gActiveModelId, D_8002D4B4, D_8005EA0C, gFrameCount;
+extern s32 gActiveModelId, D_8002D4B4, gSoundGroupIndex, gFrameCount;
 extern PuzzleObject ***gObjectListHeads;
 extern PuzzleRoom *gCurrentLevel;
 extern PuzzleEffect *gEntityPool;
@@ -141,7 +141,7 @@ s32 __repair_phase_i;
         break;
     case 1:
         node = *gObjectListHeads[model->room];
-        room = D_8005EA0C;
+        room = gSoundGroupIndex;
         i = 0;
         while (node != NULL) {
             if (node->type == 2) {
@@ -168,7 +168,7 @@ s32 __repair_phase_i;
                 case 3:
                     if (partModel->group == state->index) {
                         state->arm1 = partModel;
-                        D_8005EA0C = partModel->room;
+                        gSoundGroupIndex = partModel->room;
                         state->sound1 = play_sound_at((s32)&partModel->pos, 0x7F, 0x19D);
                         i++;
                     }
@@ -182,7 +182,7 @@ s32 __repair_phase_i;
                 case 5:
                     if (partModel->group == state->index) {
                         state->arm2 = partModel;
-                        D_8005EA0C = partModel->room;
+                        gSoundGroupIndex = partModel->room;
                         state->sound2 = play_sound_at((s32)&partModel->pos, 0x7F, 0x19E);
                         i++;
                     }
@@ -198,7 +198,7 @@ s32 __repair_phase_i;
             }
             node = node->next;
         }
-        D_8005EA0C = room;
+        gSoundGroupIndex = room;
         if (i != 4) {
             state->mode = 6;
         } else if (!state->parts[0]) {

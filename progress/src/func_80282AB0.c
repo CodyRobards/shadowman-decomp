@@ -166,7 +166,7 @@ s16 find_nearest_visible_node(Vec3 *, f32);
 void set_actor_state(s32);
 void func_80283994(void);
 u8 func_8026F8FC(void);
-void func_80272260(void);
+void get_actor_yaw_difference(void);
 void func_8010C0E8(Ent *);
 void func_8010BF6C(Ent *);
 void func_8010B800(Ent *);
@@ -239,7 +239,7 @@ void func_80282AB0(void) {
     if (func_8026F8FC() == 0) {
         return;
     }
-    func_80272260();
+    get_actor_yaw_difference();
     if (gActor->m3B != 1) {
         func_8010C0E8(D_8007B1A0);
         func_8010BF6C(D_8007B1A0);

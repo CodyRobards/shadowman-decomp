@@ -25,7 +25,7 @@ extern s32 D_8002DC40;
 extern AnimDef D_8002DDAC[];
 extern SlideDef D_8002DF18[];
 extern Clock D_80052770;
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern s32 gLevelId;
 extern f32 gFrameDelta;
 extern Vec3f gCameraPos;
@@ -150,7 +150,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         func_8026E9C4(obj, 2);
                         break;
                     case 9:
-                        if (gLevelId == 8 && D_8005EA0C == 0) {
+                        if (gLevelId == 8 && gSoundGroupIndex == 0) {
                             if (flag_is_set(0xA1) != 0) {
                                 break;
                             }

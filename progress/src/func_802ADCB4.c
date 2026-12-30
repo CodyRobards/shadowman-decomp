@@ -10,8 +10,8 @@ R_ADCB4 *spawn_effect_at(V_ADCB4 *, V_ADCB4 *, u8 *, s32, s32, s32);
 extern u8 D_00217A0C[];
 extern s32 gTraceMode;
 extern I_ADCB4 *gActor;
-extern P_ADCB4 *D_8007BD4C;
-extern u32 D_8007BD68;
+extern P_ADCB4 *gRadialBurstOrigin;
+extern u32 gRadialBurstSpawnCount;
 
 void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
     V_ADCB4 vel;
@@ -21,11 +21,11 @@ void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
     f32 height;
     f32 range;
 
-    if (D_8007BD68 < 5) {
+    if (gRadialBurstSpawnCount < 5) {
         gActor = arg1->info;
         if ((gActor->flags & 0x08000000) && gActor->unk80 < *(f32 *)0x2166B0) {
             height = *(f32 *)0x2166B4;
-            start = D_8007BD4C->pos;
+            start = gRadialBurstOrigin->pos;
             start.y += height;
             gTraceMode = 3;
             end = arg1->pos;
@@ -34,12 +34,12 @@ void func_802ADCB4(s32 arg0, A_ADCB4 *arg1) {
                 vel.x = randomOffset(range);
                 vel.z = randomOffset(range);
                 vel.y = height;
-                obj = spawn_effect_at(&D_8007BD4C->pos, &vel, D_00217A0C, 0, 0, 0);
+                obj = spawn_effect_at(&gRadialBurstOrigin->pos, &vel, D_00217A0C, 0, 0, 0);
                 if (obj != NULL) {
                     if (obj->unkC != NULL) {
                         obj->unkC->owner = arg0;
                     }
-                    D_8007BD68++;
+                    gRadialBurstSpawnCount++;
                 }
             }
         }

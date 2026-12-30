@@ -61,7 +61,7 @@ struct SpawnObject
   s32 unk84;
   SpawnNode *node;
 };
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern const SpawnResources D_200468[];
 extern const SpawnDefinition D_203A10[];
 extern const SpawnMode gLevels[];
@@ -241,14 +241,14 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     obj->flags = D_203A10[type].flags & ~1;
     obj->unk7A = tag;
     obj->unk30 = 1.0f;
-    obj->unk71 = D_8005EA0C;
+    obj->unk71 = gSoundGroupIndex;
     if (D_203A10[type].effect != 0) {
         obj->effect = create_model_instance(D_203A10[type].effect);
     }
     compute_shape_bounds(obj->model, (u8 *)obj->model + 0xC);
-    obj->unk71 = D_8005EA0C;
+    obj->unk71 = gSoundGroupIndex;
     func_8023B094(obj);
-    obj->node = create_task(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
+    obj->node = create_task(func_80261408()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
     obj->node->definition = &D_203A10[type];
     if (resource != -1) {
         D_80075B40[slot] = *D_200468[resource].ids;

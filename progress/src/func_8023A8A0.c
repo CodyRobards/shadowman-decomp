@@ -65,7 +65,7 @@ s32 stream_read_u32();
 void func_8023A208();
 extern s32 D_8002D400;
 extern s32 D_8002D404;
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 extern s32 D_800619D0;
 extern u8 D_8007DB7D;
 
@@ -186,8 +186,8 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     if (obj->m42 != 0) {
         obj->m42 += 2;
     }
-    saved = D_8005E9FC;
-    D_8005E9FC = r;
+    saved = gLevelStream;
+    gLevelStream = r;
     func_80232E84(obj->m14, obj->m30);
     func_8023301C(obj->m20, obj->m36);
     func_8023317C(obj->m1C, obj->m34);
@@ -231,7 +231,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
         obj->m50 = stream_read_s16(r);
         obj->m52 = stream_read_s16(r);
     }
-    D_8005E9FC = saved;
+    gLevelStream = saved;
     close_stream(r);
     compute_shape_bounds(obj, obj->unkC);
     arg0->obj = obj;

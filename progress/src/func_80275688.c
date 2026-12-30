@@ -1,6 +1,6 @@
 extern s32 gCamera;
 extern char *gActor;
-extern void func_802776D8(s32, void *);
+extern void commit_actor_attack(s32, void *);
 
 s32 func_80275688(s32 arg0) {
     char *p = gActor;
@@ -13,7 +13,7 @@ s32 func_80275688(s32 arg0) {
         *(f32 *)(p + 0x70) = *(f32 *)(q + 0x24);
         *(f32 *)(p + 0x74) = *(f32 *)(q + 0x28);
         *(f32 *)(p + 0x78) = *(f32 *)(q + 0x2C);
-        func_802776D8(arg0 & 0xFF, p);
+        commit_actor_attack(arg0 & 0xFF, p);
         return 1;
     }
     return 0;

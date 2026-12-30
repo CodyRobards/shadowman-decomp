@@ -6,7 +6,7 @@ extern Cam *gBody;
 extern St *gActor;
 void func_8023B094(void *);
 void turn_body_yaw(f32);
-void func_8026FCC4(V, V, f32);
+void record_actor_aim_points(V, V, f32);
 
 f32 func_8027A6A0(void)
 {
@@ -26,7 +26,7 @@ f32 func_8027A6A0(void)
     a.x = gCamera[3].x;
     a.y = gCamera[3].y;
     a.z = gCamera[3].z;
-    func_8026FCC4(a, b, *(f32 *)0x214480);
+    record_actor_aim_points(a, b, *(f32 *)0x214480);
     gBody->f1C = save;
     func_8023B094(gBody);
     ret = old;

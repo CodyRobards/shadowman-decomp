@@ -26,7 +26,7 @@ s32 func_802745C4(s32, s32, s32, s32);
 s32 randomNext(void);
 void set_actor_state(u8);
 void play_actor_anim(s32, s32);
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 s32 func_80277400(u8);
 
 extern f32 D_8005E9E0[];
@@ -110,7 +110,7 @@ s32 __repair_result_mode;
             actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);
             actor_1->posY = M2C_FIELD(player_2, f32 *, 0x28);
             actor_1->posZ = M2C_FIELD(player_2, f32 *, 0x2C);
-            func_802776D8(5);
+            commit_actor_attack(5);
             break;
         } else {
             play_actor_anim(1, 0);

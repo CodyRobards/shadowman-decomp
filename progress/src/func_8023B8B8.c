@@ -29,7 +29,7 @@ extern s32 stream_read_u32(s32);
 extern void *memcpy(void *, const void *, u32);
 extern const s32 D_8002D400;
 extern const s32 D_8002D404;
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 extern s32 D_800619D0;
 extern u8 D_8007DB7D;
 typedef struct 
@@ -182,8 +182,8 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     {
       void *p = PTR(model, 0x14);
       s32 c = U16(model, 0x30);
-      savedStream = D_8005E9FC;
-      D_8005E9FC = stream;
+      savedStream = gLevelStream;
+      gLevelStream = stream;
       func_80232E84(p, c);
     }
     func_8023301C(PTR(model, 0x20), U16(model, 0x36));
@@ -196,7 +196,7 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       S16(model, 0x50) = stream_read_s16(stream);
       S16(model, 0x52) = stream_read_s16(stream);
     }
-    D_8005E9FC = savedStream;
+    gLevelStream = savedStream;
     close_stream(stream);
     compute_shape_bounds(model, model + 0xC);
     S16(model, 0x3C) = 11;

@@ -18,7 +18,7 @@ typedef struct { s32 flags; s32 state; u8 pad[0x54]; } AutoResetRecord;
 typedef struct { u8 pad[0x24]; TriggerVec3 pos; } TriggerCamera;
 extern s32 D_8002D480;
 extern s32 gObjectRecordCount;
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern ZoneTriggerObject gObjectRecordTable[];
 extern AutoResetRecord D_800707A8[];
 extern TriggerCamera gCamera;
@@ -64,7 +64,7 @@ void update_object_zone_triggers(void) {
             continue;
         }
         model->part84->kind = 0;
-        if (trigger->zone != D_8005EA0C) {
+        if (trigger->zone != gSoundGroupIndex) {
             continue;
         }
         if (trigger->flags & 1) {

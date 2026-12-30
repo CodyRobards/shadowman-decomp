@@ -5,7 +5,7 @@ s32 func_80261408();
 s32 find_object_spawn_arg();
 s32 set_active_model();
 extern char D_229320[];
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern s32 gObjectList;
 
 typedef struct { u8 pad0[4]; f32 x, y, z; u8 pad10[0xE]; u16 h1E; u8 pad20[4]; s16 h24; } A;
@@ -26,7 +26,7 @@ s32 func_80261C0C(A *arg0, s32 arg1) {
     }
     s0->a = *(s32 *)((u8 *)arg0 + 0x18);
     s0->b = *(s32 *)((u8 *)arg0 + 0x18);
-    s0->w88 = create_task(*(s32 *)((D_8005EA0C * 4) + func_80261408()), s0, arg1, D_229320, 0x20000);
+    s0->w88 = create_task(*(s32 *)((gSoundGroupIndex * 4) + func_80261408()), s0, arg1, D_229320, 0x20000);
     return 1;
 }
 

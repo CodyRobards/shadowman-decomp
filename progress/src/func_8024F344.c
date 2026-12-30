@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; S1_4F *unk8; A1_4F *unkC; u8 pad10[4]; s16 unk14; }
 s32 playSound(s32, void *, s32);
 f32 yaw_between_points(void *, void *);
 s32 flag_is_set(s32);
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern s32 gLevelId;
 extern s32 gCameraPos;
 extern u8 D_8007AFE0;
@@ -18,7 +18,7 @@ void func_8024F344(Arg_4F *arg0) {
     f32 diff;
 
     s->angle = (s32)info->unk14;
-    if (s->state == 0 && (!((gLevelId == 0x13 || gLevelId == 3) && D_8005EA0C == 0x10) || D_8007AFE0 == 0)) {
+    if (s->state == 0 && (!((gLevelId == 0x13 || gLevelId == 3) && gSoundGroupIndex == 0x10) || D_8007AFE0 == 0)) {
         s->base = obj->unk1C;
         s->state = 2;
         if (arg0->unk14 != 0x170) {

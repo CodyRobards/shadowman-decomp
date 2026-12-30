@@ -33,7 +33,7 @@ typedef struct
 } E277528;
 void func_80273FB8(void);
 s16 func_802761B0(s32, f32);
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 extern E277528 *gNodes;
 extern s32 *D_8003694C;
 extern s32 gBody;
@@ -98,7 +98,7 @@ void func_80277528(s32 arg0)
     temp &= ~0x400;
     *(volatile s32 *) &gActor->flags = temp;
     gActor->flags = temp | 0x40;
-    func_802776D8(arg0 & 0xFF);
+    commit_actor_attack(arg0 & 0xFF);
   }
   else
   {

@@ -61,7 +61,7 @@ u8 func_8026F8FC(void);
 void set_actor_state(u8);
 void apply_actor_damage(void);
 void play_actor_anim(s32, s32);
-void func_80272260(void);
+void get_actor_yaw_difference(void);
 void func_802737DC(void);
 void func_80274204(s32);
 void func_80274A90(s32, void *, s32);
@@ -137,7 +137,7 @@ void func_802869E0(void)
     if (func_8026F8FC() == 0) {
         return;
     }
-    func_80272260();
+    get_actor_yaw_difference();
     if (gActor->mode != 1) {
         func_8010C0E8(D_8007B1E0);
         func_8010BF6C(D_8007B1E0);

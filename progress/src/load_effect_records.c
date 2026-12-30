@@ -1,5 +1,5 @@
 extern u32 D_800458E0;
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 s32 stream_read_u32(s32);
 s16 stream_read_s16(s32);
 s32 stream_read_u8(s32);
@@ -53,10 +53,10 @@ void load_effect_records(E *effects, s32 bank, unsigned long payload, unsigned l
   s32 numItems;
   u8 strLen;
   f32 half;
-  numRecs = stream_read_s16(D_8005E9FC);
-  stream_read_s16(D_8005E9FC);
+  numRecs = stream_read_s16(gLevelStream);
+  stream_read_s16(gLevelStream);
   payloadOff = 0;
-  stream_read_u32(D_8005E9FC);
+  stream_read_u32(gLevelStream);
   idx = 0;
   if (D_800458E0 != 0)
   {
@@ -72,30 +72,30 @@ void load_effect_records(E *effects, s32 bank, unsigned long payload, unsigned l
 
     do
     {
-    effects[idx].type = stream_read_u8(D_8005E9FC) & 0xFF;
-    effects[idx].s = stream_read_u8(D_8005E9FC) & 0xFF;
-    effects[idx].m = stream_read_s16(D_8005E9FC);
-    effects[idx].n = stream_read_s16(D_8005E9FC);
-    effects[idx].a = stream_read_f32(D_8005E9FC);
-    effects[idx].b = stream_read_f32(D_8005E9FC);
-    effects[idx].c = stream_read_f32(D_8005E9FC);
+    effects[idx].type = stream_read_u8(gLevelStream) & 0xFF;
+    effects[idx].s = stream_read_u8(gLevelStream) & 0xFF;
+    effects[idx].m = stream_read_s16(gLevelStream);
+    effects[idx].n = stream_read_s16(gLevelStream);
+    effects[idx].a = stream_read_f32(gLevelStream);
+    effects[idx].b = stream_read_f32(gLevelStream);
+    effects[idx].c = stream_read_f32(gLevelStream);
     effects[idx].h = effects[idx].a; effects[idx].i = effects[idx].b; effects[idx].j = effects[idx].c;
-    effects[idx].d = stream_read_s16(D_8005E9FC);
-    effects[idx].e = stream_read_f32(D_8005E9FC);
-    effects[idx].f = stream_read_s16(D_8005E9FC) * (1.0f / 4096.0f);
-    effects[idx].o = stream_read_s16(D_8005E9FC) * (1.0f / 4096.0f);
-    effects[idx].p = stream_read_s16(D_8005E9FC) * (1.0f / 4096.0f);
-    effects[idx].q = stream_read_s16(D_8005E9FC);
-    effects[idx].r = stream_read_s16(D_8005E9FC);
-    effects[idx].k = stream_read_s16(D_8005E9FC) * (1.0f / 4096.0f);
-    effects[idx].l = stream_read_s16(D_8005E9FC) * (1.0f / 4096.0f);
-    effects[idx].g = stream_read_color24(D_8005E9FC);
+    effects[idx].d = stream_read_s16(gLevelStream);
+    effects[idx].e = stream_read_f32(gLevelStream);
+    effects[idx].f = stream_read_s16(gLevelStream) * (1.0f / 4096.0f);
+    effects[idx].o = stream_read_s16(gLevelStream) * (1.0f / 4096.0f);
+    effects[idx].p = stream_read_s16(gLevelStream) * (1.0f / 4096.0f);
+    effects[idx].q = stream_read_s16(gLevelStream);
+    effects[idx].r = stream_read_s16(gLevelStream);
+    effects[idx].k = stream_read_s16(gLevelStream) * (1.0f / 4096.0f);
+    effects[idx].l = stream_read_s16(gLevelStream) * (1.0f / 4096.0f);
+    effects[idx].g = stream_read_color24(gLevelStream);
     recType = effects[idx].type;
     if (recType < 6)
     {
       if (recType >= 2)
       {
-        numItems = stream_read_s16(D_8005E9FC);
+        numItems = stream_read_s16(gLevelStream);
         effects[idx].cnt = numItems;
         effects[idx].vp = (VE *) ((*(&payload)) + payloadOff);
         payloadOff += numItems * 8;
@@ -106,15 +106,15 @@ void load_effect_records(E *effects, s32 bank, unsigned long payload, unsigned l
 
         for (itemIdx = 0; itemIdx < ((u32) numItems); itemIdx++)
         {
-          effects[idx].vp[itemIdx].p = (*(&targets)) + (stream_read_s16(D_8005E9FC) << 3);
-          effects[idx].vp[itemIdx].f = stream_read_s16(D_8005E9FC) * (1.0f / 4096.0f);
+          effects[idx].vp[itemIdx].p = (*(&targets)) + (stream_read_s16(gLevelStream) << 3);
+          effects[idx].vp[itemIdx].f = stream_read_s16(gLevelStream) * (1.0f / 4096.0f);
         }
 
       }
     }
     if (effects[idx].type == 5)
     {
-      strLen = stream_read_u8(D_8005E9FC); __repair_c_u16 = strLen;
+      strLen = stream_read_u8(gLevelStream); __repair_c_u16 = strLen;
       effects[idx].str = (u8 *) ((*(&payload)) + payloadOff);
       payloadOff += (__repair_c_u16) + 1;
       while (payloadOff & 3)
@@ -124,7 +124,7 @@ void load_effect_records(E *effects, s32 bank, unsigned long payload, unsigned l
 
       for (itemIdx = 0; itemIdx < ((u32) (__repair_c_u16)); itemIdx++)
       {
-        effects[idx].str[itemIdx] = stream_read_u8(D_8005E9FC);
+        effects[idx].str[itemIdx] = stream_read_u8(gLevelStream);
       }
 
       effects[idx].str[__repair_c_u16] = 0;

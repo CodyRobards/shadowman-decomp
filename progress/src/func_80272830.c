@@ -111,7 +111,7 @@ extern s32 D_8002C0F0;
 extern u16 D_80030C52;
 extern u8 D_8004ADF8[];
 extern void *D_8004EC90[];
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern u8 D_8005EA0F;
 extern s32 gLevelId;
 extern Ai2830 *D_8007AFB0;
@@ -279,7 +279,7 @@ void *func_80272830(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 ar
         slot = -1;
         break;
     }
-    node = create_task(func_80261418()[D_8005EA0C], obj, type, D_276424, 1);
+    node = create_task(func_80261418()[gSoundGroupIndex], obj, type, D_276424, 1);
     obj->unk88 = node;
     if (slot != -1) {
         D_8004EC90[slot] = node;

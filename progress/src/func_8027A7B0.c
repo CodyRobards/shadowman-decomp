@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 randomNext();                                /* extern */
 M2C_UNK set_actor_state(s32);                         /* extern */
-f32 func_80272260();                                /* extern */
+f32 get_actor_yaw_difference();                                /* extern */
 M2C_UNK func_8027A520();                            /* extern */
 M2C_UNK func_8027ABF0();                            /* extern */
 extern void *gBody;
@@ -50,7 +50,7 @@ void func_8027A7B0(s32 arg0) {
         if (M2C_FIELD(gActor, u16 *, 0x94) != 0) {
             M2C_FIELD(gActor, s16 *, 0xA8) = 0;
             M2C_FIELD(gActor, s16 *, 0xAE) = 0;
-            var_fv0f = func_80272260() + *(f32 *)0x214498;
+            var_fv0f = get_actor_yaw_difference() + *(f32 *)0x214498;
             if (var_fv0f < 0.0f) {
                 var_fv0f += *(f32 *)0x21449C;
             }

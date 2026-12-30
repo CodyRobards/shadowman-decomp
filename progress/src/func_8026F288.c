@@ -3,12 +3,12 @@ typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; u8 pad48[0x24]
 typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
 typedef struct { u8 pad0[0x14]; f32 unk14; f32 unk18; u8 pad1C[0x14]; f32 unk30; u8 pad34[0x38]; } Weapon;
 extern void set_actor_state();
-extern f32 func_80272260(Actor *);
-extern void func_8026FCC4(Vec, Vec, f32);
+extern f32 get_actor_yaw_difference(Actor *);
+extern void record_actor_aim_points(Vec, Vec, f32);
 extern Weapon gWeaponInfo[];
 extern Camera *gBody;
 extern Vec gCamera[];
-extern Vec D_8007AFC0;
+extern Vec gAimOrigin;
 extern Vec D_8007AFD0;
 extern Actor *gActor;
 extern f32 D_8007B0A4;
@@ -17,7 +17,7 @@ s32 func_8026F288(s8 arg0, f32 arg1) {
     f32 d;
 
     gActor->unk44 |= 0x80000000;
-    d = func_80272260(gActor);
+    d = get_actor_yaw_difference(gActor);
     if (d < *(f32 *)0x213ED0 || *(f32 *)0x213ED4 < d
         || gActor->unk80 < gWeaponInfo[gActor->unk40].unk14 * gWeaponInfo[gActor->unk40].unk14
         || gWeaponInfo[gActor->unk40].unk18 * gWeaponInfo[gActor->unk40].unk18 < gActor->unk80
@@ -33,10 +33,10 @@ s32 func_8026F288(s8 arg0, f32 arg1) {
     D_8007AFD0.x = gCamera[3].x;
     D_8007AFD0.y = gCamera[3].y + *(f32 *)0x213EDC;
     D_8007AFD0.z = gCamera[3].z;
-    D_8007AFC0.x = gBody->pos.x;
-    D_8007AFC0.y = gBody->pos.y + gWeaponInfo[gActor->unk40].unk30 + *(f32 *)0x213EE0;
-    D_8007AFC0.z = gBody->pos.z;
-    func_8026FCC4(D_8007AFC0, D_8007AFD0, *(f32 *)0x213EE4);
+    gAimOrigin.x = gBody->pos.x;
+    gAimOrigin.y = gBody->pos.y + gWeaponInfo[gActor->unk40].unk30 + *(f32 *)0x213EE0;
+    gAimOrigin.z = gBody->pos.z;
+    record_actor_aim_points(gAimOrigin, D_8007AFD0, *(f32 *)0x213EE4);
     return 0;
 }
 

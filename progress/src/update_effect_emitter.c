@@ -23,7 +23,7 @@ typedef union {
     u16 half[2];
 } SavedWord;
 
-extern SavedWord D_8005EA0C;
+extern SavedWord gSoundGroupIndex;
 extern EffectState gEffectState;
 extern u8 gEmitterSoundActive;
 extern void *gEmitterSounds[];
@@ -47,7 +47,7 @@ void *spawn_glow_particle(EffectEmitter *, f32, f32, u8, u8, u8);
  * keeps a positional loop sound alive and sprays scatter particles plus a glow
  * while ramping strength up, and mode 1 fades strength, silences the sound and
  * drops back to mode 0 once the timer runs out.
- * The scratch word D_8005EA0C is parked at -1 for the duration of the update and
+ * The scratch word gSoundGroupIndex is parked at -1 for the duration of the update and
  * its low half is restored on the way out.
  */
 void update_effect_emitter(EffectEmitter *emitter) {
@@ -62,9 +62,9 @@ void update_effect_emitter(EffectEmitter *emitter) {
     f32 timer;
     s32 mode;
     u32 i;
-    u16 saved = D_8005EA0C.half[1];
+    u16 saved = gSoundGroupIndex.half[1];
 
-    D_8005EA0C.word = -1;
+    gSoundGroupIndex.word = -1;
     place_at_camera_anchor(emitter->slot, emitter->pos);
     mode = emitter->mode;
     if (mode == 0)
@@ -156,5 +156,5 @@ modeOne:
     }
 
 restore:
-    D_8005EA0C.word = (s16)saved;
+    gSoundGroupIndex.word = (s16)saved;
 }

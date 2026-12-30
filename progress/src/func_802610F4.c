@@ -2,7 +2,7 @@ extern s32 D_8002D490;
 extern s32 D_8002E0A0;
 extern s32 *gObjectListHeads;
 extern s32 *gTeamListHeads;
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern s32 gObjectList;
 extern s32 D_80074CF8[];
 extern s8 gSceneObjectId;
@@ -12,7 +12,7 @@ void func_80260F00(void);
 s32 set_active_model(s32, s32, s32);
 
 void func_802610F4(s32 arg0) {
-    s32 prev = D_8005EA0C;
+    s32 prev = gSoundGroupIndex;
     s32 i;
 
     if (set_active_model(gObjectList, arg0, 0) != 0) {

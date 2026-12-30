@@ -5,7 +5,7 @@ s32 trace_collision(f32 *, f32 *, f32);           /* extern */
 void set_actor_state(u8);
 typedef struct { f32 x, y, z; } Vec3f71370;
 f32 func_802738C8(Vec3f71370, f32, f32);
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 typedef struct {
     u8 pad0[0xD];
     u8 unk0D;
@@ -267,7 +267,7 @@ void func_80271370(void) {
             }
             gActor->unk3E = 0;
             gActor->unk3D = 0x28;
-            func_802776D8(0xF);
+            commit_actor_attack(0xF);
             gActor->unk54 = (u8) gWeaponInfo[gActor->unk40].unk45;
             gActor->unk14 = 0x32;
             if (gActor->unk48 & 8) {
@@ -279,7 +279,7 @@ void func_80271370(void) {
             }
             return;
         }
-        func_802776D8(5);
+        commit_actor_attack(5);
         gActor->unk54 = (u8) gWeaponInfo[gActor->unk40].unk45;
         if ((gActor->unk48 & 8) && (gActor->unk4C > 0)) {
             gActor->unk54 = 0x14U;

@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } V3;
 typedef struct { s32 pad; V3 pos; u8 rest[0x24]; } Entry;
 typedef struct { u8 pad0[0xC]; s16 *list; u8 pad10[0x2B]; u8 id; u8 pad3C[8]; s32 flags; u8 pad48[0x28]; V3 pos; u8 pad7C[0x14]; u16 cur; s16 f92; u16 n; s16 f96; u8 pad98[6]; s16 f9E; u8 padA0[2]; s16 fA2; u8 padA4[0xC]; V3 fB0; u8 padBC[0x14]; f32 fD0; } Obj;
 s32 randomNext(void);
-s32 func_802776D8();
+s32 commit_actor_attack();
 extern Entry *gNodes;
 extern Obj *gActor;
 void func_8028DEC0(void) {
@@ -34,7 +34,7 @@ void func_8028DEC0(void) {
     o->fD0 = 10.0f;
     o->pos.x = o->fB0.x;
     o->flags &= ~0x40;
-    func_802776D8(o->id, o);
+    commit_actor_attack(o->id, o);
     gActor->f9E = 1;
   }
 }

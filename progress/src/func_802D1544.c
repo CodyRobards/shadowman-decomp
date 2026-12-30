@@ -1,6 +1,6 @@
 s8 stream_read_u8(s32);
 extern u8 *gCurrentLevel;
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 
 s32 func_802D1544(s32 arg0) {
     s32 i;
@@ -20,7 +20,7 @@ s32 func_802D1544(s32 arg0) {
             j = 0;
             *(s32 *)(*(u8 **)(gCurrentLevel + 8) + i * 0x28 + 0x20) = total;
             while (j < (*(s16 *)(gCurrentLevel + 0x20) + 7) / 8) {
-                *(s8 *)(*(u8 **)(*(u8 **)(gCurrentLevel + 8) + i * 0x28 + 0x20) + j) = stream_read_u8(D_8005E9FC);
+                *(s8 *)(*(u8 **)(*(u8 **)(gCurrentLevel + 8) + i * 0x28 + 0x20) + j) = stream_read_u8(gLevelStream);
                 j++;
             }
             total += (*(s16 *)(gCurrentLevel + 0x20) + 7) / 8;

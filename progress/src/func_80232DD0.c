@@ -1,5 +1,5 @@
 s32 stream_read_s16(s32);
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 
 typedef struct {
     u16 x;
@@ -13,9 +13,9 @@ void func_80232DD0(Vec80232DD0 *v, s32 count) {
     x = y = z = 0;
     do {
         count--;
-        v->x = x + stream_read_s16(D_8005E9FC);
-        v->y = y + stream_read_s16(D_8005E9FC);
-        v->z = z + stream_read_s16(D_8005E9FC);
+        v->x = x + stream_read_s16(gLevelStream);
+        v->y = y + stream_read_s16(gLevelStream);
+        v->z = z + stream_read_s16(gLevelStream);
         x = v->x;
         y = v->y;
         z = v->z;

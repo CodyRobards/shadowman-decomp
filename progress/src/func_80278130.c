@@ -79,7 +79,7 @@ void func_8010D13C();
 void set_actor_state();
 s32 find_nearest_visible_node(void *, f32);
 void func_8010B5DC(void);
-void func_80272260();
+void get_actor_yaw_difference();
 void func_8010C0E8();
 void func_8010BF6C();
 void func_8010B800();
@@ -189,7 +189,7 @@ void func_80278130(void)
         if ((func_8026F8FC() & 0xFF) == 0) {
             return;
         }
-        func_80272260();
+        get_actor_yaw_difference();
         if (gActor->mode != 1) {
             func_8010C0E8(D_8007B0C0);
             func_8010BF6C(D_8007B0C0);

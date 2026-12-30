@@ -48,13 +48,13 @@ void func_80273BCC(void);
 void apply_actor_damage(void);
 s32 func_8026EE9C(s32);
 s32 func_8026F8FC(void);
-f32 func_80272260(void);
+f32 get_actor_yaw_difference(void);
 void func_80275B84(s32, f32);
 void func_802745C4(s32, s32, s32, s32);
 void set_actor_state(u8);
 s32 play_actor_anim(s32, s32);
 s32 force_play_actor_anim(s32, s32);
-s32 func_8026FDD8(f32, s32);
+s32 try_start_actor_attack(f32, s32);
 s32 func_80272354(s32, s32);
 s32 func_802725CC(s32);
 s32 func_80275C34(s32, s32);
@@ -94,7 +94,7 @@ void func_80288F70(void) {
     if (!(u8)func_8026F8FC()) {
         return;
     }
-    func_80272260();
+    get_actor_yaw_difference();
     speed = gActor->unk6C;
     func_80275B84(0x12, speed);
 
@@ -117,7 +117,7 @@ void func_80288F70(void) {
                 force_play_actor_anim(6, 0x4B);
             }
         }
-        if ((u8)func_8026FDD8(D_00212078[gActor->unk40].unk2C, 0x12) == 1 &&
+        if ((u8)try_start_actor_attack(D_00212078[gActor->unk40].unk2C, 0x12) == 1 &&
             gActor->unk38) {
             force_play_actor_anim(0x12, 0x64);
             gActor->unk3C = 2;

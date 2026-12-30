@@ -50,11 +50,11 @@ void set_actor_state(u8);
 s16 func_80274C6C(s16, s16);
 s16 func_80292344(s16);
 s32 func_8029224C(void);
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 void func_8026F800(u8);
-void func_8026FCC4(Vec, Vec, f32);
+void record_actor_aim_points(Vec, Vec, f32);
 u16 func_80276148(void);
-f32 func_80272260(void);
+f32 get_actor_yaw_difference(void);
 f32 func_80272214(f32);
 s32 func_8026EFD4(void);
 
@@ -128,7 +128,7 @@ void func_802705B8(s32 arg0) {
         setDest(node);
         gActor->unk3C = 3;
         gActor->unk44 |= 0x40;
-        func_802776D8(5);
+        commit_actor_attack(5);
         return;
     }
     gActor->unk22 = -1;
@@ -155,7 +155,7 @@ void func_802705B8(s32 arg0) {
     from.z = gBody->pos.z;
     D_8007B0A4 = gActor->unk6C;
     if (D_8007B0A4 == -1.0f) {
-        func_8026FCC4(from, to, 1.0f);
+        record_actor_aim_points(from, to, 1.0f);
         return;
     }
     gActor->unk6C = -1.0f;
@@ -181,7 +181,7 @@ void func_802705B8(s32 arg0) {
         gActor->unk18 = gActor->unk1A = near;
         gActor->unk3C = 3;
         gActor->unk44 |= 0x40;
-        func_802776D8(5);
+        commit_actor_attack(5);
         return;
     }
     if (gLevels[gLevelId].unk18 == 0) {
@@ -213,14 +213,14 @@ void func_802705B8(s32 arg0) {
     gActor->unk44 &= ~0x40;
     gActor->unk3C = 4;
     if (func_80276148() == 1) {
-        angle = func_80272260();
+        angle = get_actor_yaw_difference();
         if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
             func_80273FB8();
             return;
         }
     }
     if (func_80276148() == 2) {
-        angle = func_80272260();
+        angle = get_actor_yaw_difference();
         if (func_80272214(1500.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
             func_80273FB8();
             return;
@@ -239,6 +239,6 @@ void func_802705B8(s32 arg0) {
         }
     }
     gActor->unk4F = 0;
-    func_802776D8((u8)arg0);
+    commit_actor_attack((u8)arg0);
     func_8026EFD4();
 }

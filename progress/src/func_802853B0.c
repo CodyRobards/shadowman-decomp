@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x5C]; s8 b5C; u8 pad5D[0x13]; VecR v; u8 pad7C[0x1B]; 
 extern s32 randomNext(void);
 extern s32 set_actor_state(s32);
 extern s32 force_play_actor_anim(s32, s32);
-extern f32 func_80272260(void);
+extern f32 get_actor_yaw_difference(void);
 extern s32 func_80280FB4(s32);
 extern s32 func_80285564(s32);
 extern CamR gCamera;
@@ -14,7 +14,7 @@ void func_802853B0(void) {
     f32 t;
     u32 r;
 
-    t = func_80272260();
+    t = get_actor_yaw_difference();
     gActor->v.x = gCamera.pos.x;
     gActor->v.y = gCamera.pos.y;
     gActor->v.z = gCamera.pos.z;

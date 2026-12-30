@@ -36,9 +36,16 @@ static inline void scale(Vec3f *out, Vec3f *in, f32 s)
     out->z = in->z * s;
 }
 
+/**
+ * Refreshes all derived data of the view Camera from its pos, angles, width and height: half extents,
+ * aspect and its reciprocal, the view matrix (build_view_matrix_from_angles) and inverse matrix
+ * (anglesToMatrix), the negated transformed positions, and the scaled frustum axes. Sets gView to this
+ * camera and rebuilds the frustum side planes. Called on level load and by the per-frame camera
+ * dispatch.
+ */
 void refresh_view_camera_matrices(Camera *cam)
 {
-    Vec3f work;
+    Vec3f transformedPos;
     f32 sx, sy;
 
     cam->halfWidth = cam->width * 0.5f;
@@ -49,14 +56,14 @@ void refresh_view_camera_matrices(Camera *cam)
     gView = cam;
     build_view_matrix_from_angles(cam->angles, cam->view);
     anglesToMatrix(cam->angles, cam->inverse);
-    xform((f32 *)&work, (f32 *)&cam->pos, cam->view);
-    cam->viewPos.x = -work.x;
-    cam->viewPos.y = -work.y;
-    cam->viewPos.z = -work.z;
-    xform((f32 *)&work, (f32 *)&cam->pos, cam->inverse);
-    cam->inversePos.x = -work.x;
-    cam->inversePos.y = -work.y;
-    cam->inversePos.z = -work.z;
+    xform((f32 *)&transformedPos, (f32 *)&cam->pos, cam->view);
+    cam->viewPos.x = -transformedPos.x;
+    cam->viewPos.y = -transformedPos.y;
+    cam->viewPos.z = -transformedPos.z;
+    xform((f32 *)&transformedPos, (f32 *)&cam->pos, cam->inverse);
+    cam->inversePos.x = -transformedPos.x;
+    cam->inversePos.y = -transformedPos.y;
+    cam->inversePos.z = -transformedPos.z;
     cam->scaledX.x = cam->view[0] * cam->halfWidth;
     cam->scaledX.y = cam->view[1] * cam->halfWidth;
     cam->scaledX.z = cam->view[2] * cam->halfWidth;

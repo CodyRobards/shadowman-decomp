@@ -8,7 +8,7 @@ extern s32 gInputPressed;
 extern s32 gObjectListHeads;
 extern s32 D_80045678;
 extern s32 D_8004567C;
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern void *D_80075510;
 extern char gCamera[];
 extern s32 gUnderwater;
@@ -27,7 +27,7 @@ void func_802CEF34(void) {
             D_80045680.a = 0;
             D_80045680.b = *(f32 *)0x21885C;
             D_80045680.c = *(f32 *)0x218860;
-            func_80266BA4(((struct { s32 m; } *)((s32 **)gObjectListHeads)[D_8005EA0C])->m, 2, D_2C1034);
+            func_80266BA4(((struct { s32 m; } *)((s32 **)gObjectListHeads)[gSoundGroupIndex])->m, 2, D_2C1034);
         }
         if (D_80045678 != 0) {
             start_motion(gCamera, s0, 0x81, 0xA, 0x28, 2);

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 stream_read_s16(s32);
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 typedef struct { f32 x[3]; f32 y; } Row;
 
 void func_8023317C(Row *arg0, s32 arg1) {
@@ -23,7 +23,7 @@ void func_8023317C(Row *arg0, s32 arg1) {
     s32 n = arg1;
     do {
         n -= 1;
-        __base_D_8005E9FC = &D_8005E9FC;
+        __base_D_8005E9FC = &gLevelStream;
         p->x[0] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;
         p->x[1] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;
         p->x[2] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;

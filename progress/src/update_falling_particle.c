@@ -1,16 +1,16 @@
-typedef struct 
+typedef struct
 {
   f32 x;
   f32 y;
   f32 z;
-} Vec_9CD30;
-typedef struct 
+} ParticleVec3;
+typedef struct
 {
-  Vec_9CD30 pos;
+  ParticleVec3 pos;
   u8 pad0C[0x10];
-  f32 vy;
+  f32 velocityY;
   u8 pad20[4];
-  Vec_9CD30 rot;
+  ParticleVec3 rot;
   u8 pad30[0x1C];
   f32 scale;
   f32 life;
@@ -19,12 +19,12 @@ typedef struct
   s32 type;
   u8 pad70[3];
   s8 state;
-} Obj_9CD30;
-typedef struct 
+} ParticleObj;
+typedef struct
 {
   u8 head[0x18];
-  Vec_9CD30 rot;
-  Vec_9CD30 pos;
+  ParticleVec3 rot;
+  ParticleVec3 pos;
   f32 scale;
   f32 mtx[4][3];
   s32 model;
@@ -34,33 +34,40 @@ typedef struct
   u8 pad71[0xF];
   s32 tex;
   u8 pad84[0xC];
-} Draw_9CD30;
-typedef struct 
+} EffectDrawObject;
+typedef struct
 {
   u8 pad[0x14];
   f32 dt;
-} Timer_9CD30;
-typedef struct 
+} EffectTimerState;
+typedef struct
 {
   s32 a;
   s32 b;
-  s32 tex;
+  s32 textureIndex;
   s32 d;
-} Info_9CD30;
-extern Timer_9CD30 gEffectState;
-extern Info_9CD30 gModelTable[];
-void move_object_with_collision(Obj_9CD30 *);
+} ModelInfo;
+extern EffectTimerState gEffectState;
+extern ModelInfo gModelTable[];
+void move_object_with_collision(ParticleObj *);
 s32 acquireObject(s32);
 s32 get_model(s32, s32);
-void build_euler_matrix(Vec_9CD30 *, f32 (*)[3]);
+void build_euler_matrix(ParticleVec3 *, f32 (*)[3]);
 void multiply_matrix(f32 (*)[3], f32 (*)[3], f32 (*)[3]);
 void set_model_color(s32, s32, s32, s32);
-void draw_object(Draw_9CD30 *, s32, s32, s32);
-void update_falling_particle(Obj_9CD30 *obj)
+void draw_object(EffectDrawObject *, s32, s32, s32);
+
+/**
+ * Per-frame update and draw for a falling-particle effect object. The timer counts down; in
+ * state 0 the particle falls under gravity and moves with collision, in state 1 it waits for
+ * the timer to expire before resetting its life and advancing, and in state 2 it is drawn
+ * scaled up by elapsed life with a fading alpha instead of its normal rotation matrix.
+ */
+void update_falling_particle(ParticleObj *obj)
 {
-  Draw_9CD30 d;
+  EffectDrawObject drawObj;
   f32 m[4][3];
-  u32 i; 
+  u32 i;
   obj->timer -= gEffectState.dt;
   if (obj->timer <= 0.0f)
   {
@@ -69,7 +76,7 @@ void update_falling_particle(Obj_9CD30 *obj)
   if (obj->state == 0)
   {
     move_object_with_collision(obj);
-    obj->vy -= gEffectState.dt * (*((f32 *) 0x215C70));
+    obj->velocityY -= gEffectState.dt * (*((f32 *) 0x215C70));
   }
   else
     if (obj->state == 1)
@@ -80,38 +87,38 @@ void update_falling_particle(Obj_9CD30 *obj)
       obj->state++;
     }
   }
-  d.tex = acquireObject(gModelTable[obj->type].tex);
-  if (d.tex != 0)
+  drawObj.tex = acquireObject(gModelTable[obj->type].textureIndex);
+  if (drawObj.tex != 0)
   {
-    do { d.pos = obj->pos;
-    d.rot = obj->rot;
-    d.model = get_model(obj->type, 0);
-    d.unk68 = 0;
-    d.unk6C = 0;
+    do { drawObj.pos = obj->pos;
+    drawObj.rot = obj->rot;
+    drawObj.model = get_model(obj->type, 0);
+    drawObj.unk68 = 0;
+    drawObj.unk6C = 0;
     if (obj->state == 0)
     {
-      d.alpha = 0xFF;
+      drawObj.alpha = 0xFF;
     }
     else
     {
-      f32 x = (obj->timer / obj->life) * (*((f32 *) 0x215C78));
+      f32 alphaFloat = (obj->timer / obj->life) * (*((f32 *) 0x215C78));
       f32 limit = *((f32 *) 0x215C7C);
-      u32 t;
-      if (!(limit <= x))
+      u32 alphaValue;
+      if (!(limit <= alphaFloat))
       {
-        t = (s32) x;
+        alphaValue = (s32) alphaFloat;
       }
       else
       {
-        t = ((s32) (x - limit)) | 0x80000000;
+        alphaValue = ((s32) (alphaFloat - limit)) | 0x80000000;
       }
-      d.alpha = t;
+      drawObj.alpha = alphaValue;
     }
-    d.scale = obj->scale;
-    build_euler_matrix(&d.rot, d.mtx); } while (0);
+    drawObj.scale = obj->scale;
+    build_euler_matrix(&drawObj.rot, drawObj.mtx); } while (0);
     if (obj->state != 2)
     {
-      draw_object(&d, 2, 4, -1);
+      draw_object(&drawObj, 2, 4, -1);
     }
     else
     {
@@ -123,12 +130,10 @@ void update_falling_particle(Obj_9CD30 *obj)
       m[0][0] = ((obj->life - obj->timer) * (*((f32 *) 0x215C80))) + (*((f32 *) 0x215C84));
       m[1][1] = *((f32 *) 0x215C84);
       m[2][2] = ((obj->life - obj->timer) * (*((f32 *) 0x215C80))) + (*((f32 *) 0x215C84));
-      multiply_matrix(d.mtx, m, d.mtx);
-      d.mtx[3][0] = (d.mtx[3][1] = (d.mtx[3][2] = 0.0f));
-      set_model_color(d.alpha, 0xFF, 0xFF, 0xFF);
-      draw_object(&d, 6, 6, -1);
+      multiply_matrix(drawObj.mtx, m, drawObj.mtx);
+      drawObj.mtx[3][0] = (drawObj.mtx[3][1] = (drawObj.mtx[3][2] = 0.0f));
+      set_model_color(drawObj.alpha, 0xFF, 0xFF, 0xFF);
+      draw_object(&drawObj, 6, 6, -1);
     }
   }
 }
-
-

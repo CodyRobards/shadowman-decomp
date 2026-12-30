@@ -74,7 +74,7 @@ void set_actor_state(u8);
 void turn_body_yaw(f32);
 f32 func_802712B0(f32, f32);
 f32 func_80272214(f32);
-f32 func_80272260(void);
+f32 get_actor_yaw_difference(void);
 void func_80274468(void);
 void func_802744E8(void);
 void playSound(s32, void *, s32);
@@ -179,7 +179,7 @@ void func_80279A60(void) {
             }
         }
         if (gActor->m94 == 1 || gActor->m94 == 2) {
-            a = func_80272260() + *(f32 *)0x214420;
+            a = get_actor_yaw_difference() + *(f32 *)0x214420;
             if (a < 0.0f) {
                 a += *(f32 *)0x214424;
             }

@@ -63,7 +63,7 @@ void stop_sound(s8 *);
 u32 randomNext(void);
 s32 func_8026F078(s32);
 s32 func_8026F8FC(void);
-s32 func_8026FDD8(f32, s32);
+s32 try_start_actor_attack(f32, s32);
 void set_actor_state(u8);
 s32 func_80270430(s32);
 void func_802705B8(s32);
@@ -92,7 +92,7 @@ void func_80275B84(s32, f32);
 void func_80277400(s32);
 void func_80277528(s32);
 s32 set_state_if_anim_done(s32);
-f32 func_80272260(void);
+f32 get_actor_yaw_difference(void);
 
 void func_80288780(void) {
     ActorTuning *tab1;
@@ -132,7 +132,7 @@ void func_80288780(void) {
     }
 
     speed = gActor->unk6C;
-    func_80272260();
+    get_actor_yaw_difference();
     func_80275B84(0xF, speed);
 
     state = gActor->unk3B;
@@ -150,7 +150,7 @@ Lcase0:
     return;
 Lcase1:
     play_actor_anim(0x19, 0x4B);
-    func_8026FDD8(D_00212078[gActor->unk40].unk2C, 0x12);
+    try_start_actor_attack(D_00212078[gActor->unk40].unk2C, 0x12);
     return;
 Lcase2:
     if ((u8)func_80274BA4(4, D_80035288, 3) == 1) {

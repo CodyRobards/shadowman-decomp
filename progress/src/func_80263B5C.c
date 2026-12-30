@@ -21,7 +21,7 @@ typedef struct {
     s32 unk80;
     s32 unk84;
 } Obj;
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 void create_task(s32, Obj *, s32, s32, s32);
 void build_matrix(Vec *, Vec *, Vec *);
 Obj *alloc_object(void);
@@ -46,8 +46,8 @@ void func_80263B5C(Vec *a0, Vec *a1, s32 a2, s16 a3) {
     o->unk30 = 0;
     o->unk7E = 0;
     o->unk7A = a3;
-    o->unk71 = D_8005EA0C;
+    o->unk71 = gSoundGroupIndex;
     build_matrix(&o->v18, &o->v34, &o->v24);
-    create_task(func_80261408()[D_8005EA0C], o, a2, 0, 0x2000);
+    create_task(func_80261408()[gSoundGroupIndex], o, a2, 0, 0x2000);
 }
 

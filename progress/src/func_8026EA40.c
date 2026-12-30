@@ -12,7 +12,7 @@ extern s32 gOverlayEffectAngle;
 extern s32 gObjectList;
 extern T8026EA40 gLevels[];
 extern O8026EA40 gCamera;
-extern U8026EA40 D_8005EA0C;
+extern U8026EA40 gSoundGroupIndex;
 extern P8026EA40 *gCurrentLevel;
 extern s32 gActiveModelId;
 extern u8 gCameraMotion[];
@@ -52,8 +52,8 @@ void func_8026EA40(void) {
         set_active_model(gObjectList, gLevels[gLevelId].unk4, 1);
         {
             s32 value;
-            gCamera.unk71 = D_8005EA0C.b[3];
-            value = *(s32 *)(void *)&D_8005EA0C;
+            gCamera.unk71 = gSoundGroupIndex.b[3];
+            value = *(s32 *)(void *)&gSoundGroupIndex;
             gCamera.x = gCurrentLevel->x;
             gCamera.y = gCurrentLevel->y;
             gCamera.z = gCurrentLevel->z;

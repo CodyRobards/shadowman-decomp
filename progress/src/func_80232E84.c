@@ -1,6 +1,6 @@
 u8 stream_read_u8(s32);
 s16 stream_read_s16(s32);
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 
 void func_80232E84(u8 *arg0, s32 arg1)
 {
@@ -10,9 +10,9 @@ void func_80232E84(u8 *arg0, s32 arg1)
   sum = 0;
   do
   {
-    arg0[0] = stream_read_u8(D_8005E9FC);
-    arg0[2] = stream_read_u8(D_8005E9FC);
-    flags = stream_read_u8(D_8005E9FC);
+    arg0[0] = stream_read_u8(gLevelStream);
+    arg0[2] = stream_read_u8(gLevelStream);
+    flags = stream_read_u8(gLevelStream);
     h = (*((u16 *) arg0)) & 0xFF80;
     *((u16 *) arg0) = h;
     if ((flags & 2))
@@ -54,7 +54,7 @@ void func_80232E84(u8 *arg0, s32 arg1)
     }
     *((s16 *) (arg0 + 6)) = sum;
     sum += arg0[0];
-    *((s16 *) (arg0 + 8)) = stream_read_s16(D_8005E9FC);
+    *((s16 *) (arg0 + 8)) = stream_read_s16(gLevelStream);
     arg0 += 0x12;
     arg1 -= 1;
   }

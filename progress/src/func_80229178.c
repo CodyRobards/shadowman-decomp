@@ -1,6 +1,6 @@
 s32 *func_80104C50(s32 *, s32);
 void close_stream(void *);
-s32 func_80104E4C(void *, u32, s32);
+s32 stream_seek_to(void *, u32, s32);
 s32 func_80104EA4(char *);
 s32 func_80108AAC(s16, s32, s32);
 s32 func_8011BFE0();
@@ -50,7 +50,7 @@ void func_80229178(s32 arg0, void *arg1)
           }
           else
           {
-            func_80104E4C(temp_v0_2, temp_v0_3, 1);
+            stream_seek_to(temp_v0_2, temp_v0_3, 1);
           }
           goto loop_3;
         }

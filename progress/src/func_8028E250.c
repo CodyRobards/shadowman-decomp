@@ -9,7 +9,7 @@ typedef struct { u8 pad0[4]; f32 x, y, z; u8 pad10[0x24]; } R_8E250;
 typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[8]; f32 unk28; } A_8E250;
 void func_8027003C(void *);
 void func_8027006C(void);
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 extern R_8E250 *gNodes;
 extern A_8E250 *gBody;
 extern S_8E250 *gActor;
@@ -38,7 +38,7 @@ void func_8028E250(void *arg0)
         gActor->pos[1] = gNodes[gActor->node].y;
         gActor->pos[2] = gNodes[gActor->node].z;
         gActor->flags &= ~0x40;
-        func_802776D8(1);
+        commit_actor_attack(1);
         gActor->unkC4 = *(f32 *)0x21551C;
         list++;
         while (*list != -1) {

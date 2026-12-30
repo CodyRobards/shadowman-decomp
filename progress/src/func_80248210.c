@@ -71,7 +71,7 @@ extern char D_203F90[];
 extern s16 D_8002DC44;
 extern s16 D_8002DC46;
 extern s32 gFragLifeTicks;
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern Model D_80072CB8;
 extern Vec3f gFragVelocity[];
 extern Actor *D_80073328;
@@ -107,11 +107,11 @@ void func_80248210(Actor *arg0) {
     if (gFragLifeTicks != 0) {
         retire_actor(D_80073328);
     }
-    saved = D_8005EA0C;
+    saved = gSoundGroupIndex;
     obj = arg0->obj;
     D_80073328 = arg0;
     gFragLifeTicks = 0xC8;
-    D_8005EA0C = obj->m71;
+    gSoundGroupIndex = obj->m71;
     if (arg0->kind->flags & 0x10) {
         register_actor_spawn(obj, 0);
     }
@@ -248,7 +248,7 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
                     o->m7E |= 0x20;
                 }
             }
-            D_8005EA0C = saved;
+            gSoundGroupIndex = saved;
         }
     }
 }

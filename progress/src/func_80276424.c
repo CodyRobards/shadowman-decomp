@@ -109,7 +109,7 @@ extern UpdateEntry D_00212078[];
 extern M2C_UNK gYawMatrix;
 extern u8 D_80031211;
 extern u8 D_80052777;
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern s32 gObjectList;
 extern Cam *gActiveModel;
 extern Actor *gBody;
@@ -160,7 +160,7 @@ void func_80276424(Obj *arg0) {
     idx = arg0->m14;
     gActor = st;
     D_8007AF84 = st->m10C;
-    s6 = D_8005EA0C;
+    s6 = gSoundGroupIndex;
     s2 = NULL;
     if (gUpdateFlags & 1) {
         update_camera_aim(arg0);

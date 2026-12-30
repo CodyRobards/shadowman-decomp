@@ -43,7 +43,7 @@ void turn_body_yaw(f32);
 void apply_actor_damage(void);
 u8 func_80272144(f32, u8);
 void func_802745C4(s32, s32, s32, s32);
-void func_802776D8(u8);
+void commit_actor_attack(u8);
 u8 func_8029001C(void);
 void func_80290098(f32);
 void func_80290320(void);
@@ -109,7 +109,7 @@ void update_wander_ai(void)
             angle -= 360.0f;
         }
         gBody->angle = angle;
-        func_802776D8(gActor->mode);
+        commit_actor_attack(gActor->mode);
         gActor->turnDuration = 0x32;
         gActor->turnInterval = 0xFA;
         gActor->wanderTimer = 0xC8;

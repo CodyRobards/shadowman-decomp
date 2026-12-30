@@ -40,11 +40,11 @@ extern f32 gCamera[];
 extern const EntityType gWeaponInfo[];
 extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void apply_actor_damage(void);
-u8 func_8026F8FC(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void func_80272260(Entity *);
+u8 func_8026F8FC(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void get_actor_yaw_difference(Entity *);
 void func_80275B84(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
-void func_80277400(s32); void func_802776D8(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
+void func_80277400(s32); void commit_actor_attack(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
 u8 func_8026F480(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
 void func_8026F288(s32, f32); u8 func_8028633C(f32);
 
@@ -78,7 +78,7 @@ void update_actor_ai(void) {
         }
         return;
     }
-    func_80272260(gActor);
+    get_actor_yaw_difference(gActor);
     dist = gActor->dist;
     func_80275B84(17, dist);
     switch (gActor->state) {
@@ -125,7 +125,7 @@ void update_actor_ai(void) {
                 gActor->unk74 = gCamera[10];
                 gActor->unk78 = gCamera[11];
                 gActor->flags |= 0x40;
-                func_802776D8(22);
+                commit_actor_attack(22);
                 return;
             }
         }

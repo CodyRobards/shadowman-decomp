@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 randomNext();                                /* extern */
-M2C_UNK func_802776D8(u8, void *);                  /* extern */
+M2C_UNK commit_actor_attack(u8, void *);                  /* extern */
 extern u16 D_80052776;
 extern void *gBody;
 extern void *gActor;
@@ -29,7 +29,7 @@ void func_8027BE80(void) {
         M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x70) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB0);
         M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x74) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB4);
         M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x78) = (f32) M2C_FIELD((*__base_D_8007AFF8), f32 *, 0xB8);
-        func_802776D8(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B), (*__base_D_8007AFF8));
+        commit_actor_attack(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B), (*__base_D_8007AFF8));
         M2C_FIELD((*__base_D_8007AFF8), u16 *, 0xA0) = 0xFU;
         M2C_FIELD((*__base_D_8007AFF8), u16 *, 0xA0) = (u16) (M2C_FIELD((*__base_D_8007AFF8), u16 *, 0xA0) + (randomNext() % 31));
         M2C_FIELD(gBody, f32 *, 0x10) = (f32) *(f32 *)0x214614;

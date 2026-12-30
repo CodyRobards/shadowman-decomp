@@ -45,7 +45,7 @@ extern u16 D_80030C52;
 extern u8 D_8007DB7D;
 extern s32 gLoadedObject;
 extern s32 D_8002E0A0;
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern char D_25B6C0[];
 extern struct { char pad[0x58]; void *object; s32 flag; } D_80045930;
 
@@ -146,7 +146,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
         obj->m6C = memBlockAllocZeroed(def->m1A, 2, 0);
     }
     obj->m30 = 1.0f;
-    obj->m71 = D_8005EA0C;
+    obj->m71 = gSoundGroupIndex;
     obj->m7E = def->flags;
     obj->m7A = owner;
     obj->m7C = time;
@@ -163,13 +163,13 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
         }
     }
     compute_shape_bounds(obj->shape, &obj->shape->centre);
-    obj->m71 = D_8005EA0C;
+    obj->m71 = gSoundGroupIndex;
     build_matrix(&obj->rot, &obj->matrix, &obj->pos);
     transform(&obj->centre, &obj->shape->centre, (f32 *)&obj->matrix);
     if (def->flags & 0x40) {
         obj->task = create_task(D_8002E0A0, obj, type, D_25B6C0, 2);
     } else {
-        obj->task = create_task(func_80261408()[D_8005EA0C], obj, type, D_25B6C0, 2);
+        obj->task = create_task(func_80261408()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
     }
     if (def->sound != -1) {
         play_sound_at(&obj->pos, 0x7F, def->sound);

@@ -8,7 +8,7 @@ typedef struct {
     s32 busyFlag6; s32 busyFlag7; u8 pad368[4]; ScriptCommand *currentCommand; s32 commandIndex;
 } ScriptQueueState;
 /* 0x14-byte entry of gScriptActorEntries: a callback at +8 (invoked with the
- * entry index by func_802D1C9C) plus the two flag bytes used below. */
+ * entry index by reload_current_scene) plus the two flag bytes used below. */
 typedef struct { u8 pad0[0x10]; u8 reloadFlag; u8 letterboxFlag; u8 pad12[2]; } ScriptActorEntry;
 /* gEffectState (0x8007DB78) as seen here: +0x8C is the gGameMode byte and
  * +0x90 is the word other code stores as D_8007DC08. Both are reached
@@ -20,7 +20,7 @@ void waitPiDmaDone(void);
 void set_letterbox(s32, s32);
 void run_frame_updates(void);
 void func_80268ED8(s32, s32);
-void func_802D1C9C(void);
+void reload_current_scene(void);
 void func_802D5DF0(void);
 s32 update_and_check_busy_flags(void);
 extern ScriptCommandHandler gScriptCommandHandlers[];
@@ -53,7 +53,7 @@ extern u8 D_8007DB7A;
  * letterbox bars if the current actor entry asks for them, runs the frame
  * updates, and lets Start (or held D-down) jump straight to a pending
  * script command. When the queue is drained and idle it reloads the scene
- * (func_802D1C9C, with a DMA wait and next-scene pointer setup in game
+ * (reload_current_scene, with a DMA wait and next-scene pointer setup in game
  * modes 4/5). Finally it counts down the channel-3 script fade, reloads
  * the scene again if the current actor entry and D_8007C328 both demand
  * it, and accumulates the frame tick count.
@@ -86,11 +86,11 @@ void tick_script_commands(void) {
                     gEffectState.queuedGameMode = 2;
                 }
                 waitPiDmaDone();
-                func_802D1C9C();
+                reload_current_scene();
                 D_8002C1BC = 1;
                 D_80052778 = &D_2286E8;
             } else {
-                func_802D1C9C();
+                reload_current_scene();
             }
         }
     }
@@ -103,7 +103,7 @@ void tick_script_commands(void) {
         func_80268ED8(3, (s32)(gScriptFadeValue * *(f32 *)0x21D414));
     }
     if (gScriptActorEntries[gCurrentActorIndex].reloadFlag != 0 && D_8007C328 != 0) {
-        func_802D1C9C();
+        reload_current_scene();
     }
     gScriptQueueState.frameTickTotal += D_80052770.frameTicks;
 }

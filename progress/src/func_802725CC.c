@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 f32 trace_collision(f32 *, f32 *, f32);           /* extern */
 s32 func_802727A0();
 s32 func_80273800();
-s32 func_802776D8();
+s32 commit_actor_attack();
 extern char gWeaponInfo[];
 extern void *gBody;
 extern char gCamera[];
@@ -69,7 +69,7 @@ char *__repair_addr;
                             temp_copy = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x2C);
                             M2C_FIELD(gActor, s32 *, 0x44) |= 0x40;
                             M2C_FIELD(gActor, f32 *, 0x78) = temp_copy;
-                            func_802776D8(arg0 & 0xFF);
+                            commit_actor_attack(arg0 & 0xFF);
                             return 1;
                         }
                         goto block_9;

@@ -4,7 +4,7 @@ void *alloc_object();
 s32 func_80261408(void);
 s32 flag_is_set();
 s32 set_active_model();
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 extern s32 gObjectList;
 extern s32 gLevelId;
 
@@ -36,14 +36,14 @@ s32 func_80262B54(void *arg0, s32 arg1) {
         if (flag_is_set(0x63) != 0) {
             play_sound_at((u8 *)temp_s1 + 0x24, 0x7F, 0x10D);
         } else {
-            create_task(*(s32 *)((D_8005EA0C * 4) + func_80261408()), temp_s1, arg1, 0, 0x10000);
+            create_task(*(s32 *)((gSoundGroupIndex * 4) + func_80261408()), temp_s1, arg1, 0, 0x10000);
         }
         break;
     case 14:
         if (flag_is_set(0x64) != 0) {
             play_sound_at((u8 *)temp_s1 + 0x24, 0x7F, 0x10D);
         } else {
-            create_task(*(s32 *)((D_8005EA0C * 4) + func_80261408()), temp_s1, arg1, 0, 0x10000);
+            create_task(*(s32 *)((gSoundGroupIndex * 4) + func_80261408()), temp_s1, arg1, 0, 0x10000);
         }
         break;
     }

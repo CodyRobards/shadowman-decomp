@@ -53,9 +53,9 @@ s32 play_actor_anim(s32, s32);
 s32 force_play_actor_anim(s32, s32);
 s32 set_state_if_anim_done(s32);
 f32 func_80272214(f32);
-f32 func_80272260(void);
+f32 get_actor_yaw_difference(void);
 void func_80274A90(s32, s16 *, s32);
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 s32 func_8028DD98(s32, f32);
 void func_8028E114(s32);
 void func_8028E3E8(f32, f32, f32, f32);
@@ -97,7 +97,7 @@ void func_8028D6A0(void)
             set_actor_state(6);
         }
         if (gActor->unk92 == 1 || gActor->unk92 == 2) {
-            a = func_80272260();
+            a = get_actor_yaw_difference();
             WRAP(a)
             if (a > 170.0f && a < 190.0f) {
                 gActor->turn *= 0.75f;
@@ -173,17 +173,17 @@ void func_8028D6A0(void)
         if (gActor->unk92 != 0) {
             gActor->unk9E = 0;
             gActor->turn = 0;
-            a = func_80272260();
+            a = get_actor_yaw_difference();
             WRAP(a)
             if (a < 160.0f || a > 200.0f) {
                 gActor->flags &= ~0x40;
-                func_802776D8(gActor->state);
+                commit_actor_attack(gActor->state);
             }
         } else {
             gActor->turn = 0;
             gActor->unk9E = 1;
             gActor->flags &= ~0x40;
-            func_802776D8(gActor->state);
+            commit_actor_attack(gActor->state);
         }
         gActor->flags &= ~0x10000;
         gActor->flags |= 0x08000000;

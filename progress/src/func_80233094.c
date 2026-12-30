@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 stream_read_s16(s32);                             /* extern */
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 
 typedef struct { short field_0; short field_2; } __repair_record_var_s0;
 void func_80233094(void *arg0, s32 arg1) {
@@ -25,7 +25,7 @@ void func_80233094(void *arg0, s32 arg1) {
     var_s1 = arg1;
     do {
         var_s1 -= 1;
-        __base_D_8005E9FC = &D_8005E9FC;
+        __base_D_8005E9FC = &gLevelStream;
         ((__repair_record_var_s0*)var_s0)->field_0 = stream_read_s16((*__base_D_8005E9FC));
         ((__repair_record_var_s0*)var_s0)->field_2 = stream_read_s16((*__base_D_8005E9FC));
         var_s0 += 4;

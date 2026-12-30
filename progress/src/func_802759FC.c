@@ -5,7 +5,7 @@ typedef struct { u8 p0[0x6C]; T_759FC *t; } O_759FC;
 extern O_759FC *gBody;
 extern T_759FC *gActor;
 extern E_759FC *gNodes;
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 void func_802759FC(O_759FC *arg0, s32 arg1, s16 arg2) {
     u8 pad[0x50];
     O_759FC *saved = gBody;
@@ -37,7 +37,7 @@ void func_802759FC(O_759FC *arg0, s32 arg1, s16 arg2) {
                 gActor->f44 |= 0x40;
                 gActor->f48 |= 0x200;
                 gActor->b3C = 3;
-                func_802776D8(5);
+                commit_actor_attack(5);
                 gActor->b54 = 1;
             }
         }

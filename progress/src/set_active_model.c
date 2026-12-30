@@ -8,7 +8,7 @@ extern Model *gActiveModel;
 extern Dest *gCurrentLevel;
 extern volatile s32 gModelSlot;
 extern u16 D_800458E2;
-extern s32 D_8005EA0C,D_8005E9C8,D_8005EA08,gShadeTable,D_8005E9DC;
+extern s32 gSoundGroupIndex,D_8005E9C8,D_8005EA08,gShadeTable,D_8005E9DC;
 extern s32 D_8007BEF8[],D_8007BF00[],D_8007BF08[],D_8007BF10[],D_8007BF18[],D_8007BF28[],D_8007BF30[];
 Obj *find_object_by_id(s32,s32);
 s32 find_free_model_slot(void);
@@ -36,7 +36,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     if (!gActiveObject) { gActiveObject = savedObject; return 0; }
     gCurrentLevel = gActiveObject->dest;
     gActiveModel = NULL;
-    D_8005EA0C = objectId;
+    gSoundGroupIndex = objectId;
     D_8005E9C8 = 0;
     D_8005EA08 = 0;
     gShadeTable = 0;
@@ -48,7 +48,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     if (gModelEntries[objectId].model->state == 3) return 0;
     gActiveObject = find_object_by_id(objectList,objectId);
     if (!gActiveObject) { gActiveObject = savedObject; return 0; }
-    D_8005EA0C = objectId;
+    gSoundGroupIndex = objectId;
     gCurrentLevel = gActiveObject->dest;
     gActiveModel = gActiveObject->model;
     gCurrentLevel->model = gActiveModel;
@@ -84,7 +84,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     func_802D1834();
     gActiveObject = find_object_by_id(objectList,objectId);
     if (!gActiveObject) { gActiveObject = savedObject; return 0; }
-    D_8005EA0C = objectId;
+    gSoundGroupIndex = objectId;
     gCurrentLevel = gActiveObject->dest;
     gActiveModel = gActiveObject->model;
     gCurrentLevel->model = gActiveModel;

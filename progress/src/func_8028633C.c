@@ -4,7 +4,7 @@ void transformVector(f32, f32, f32, void *, void *);
 void func_802403F8(void *, void *, f32, s32);
 void func_8026F8E8(Vec3_8028633C, Vec3_8028633C, s32, s32, s32);
 void func_80273FB8(void);
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 extern u8 *gBody;
 extern s32 gTraceResult;
 extern Obj_8028633C gCamera;
@@ -33,7 +33,7 @@ s32 func_8028633C(f32 arg0) {
             *(f32 *)(gActor + 0x70) = gCamera.x;
             *(f32 *)(gActor + 0x74) = gCamera.y;
             *(f32 *)(gActor + 0x78) = gCamera.z;
-            func_802776D8(6);
+            commit_actor_attack(6);
             return 1;
         }
         func_80273FB8();

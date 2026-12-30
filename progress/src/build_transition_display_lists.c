@@ -25,8 +25,14 @@ extern Gfx224 *gDisplayListPosLayer0;
 extern Gfx224 *gDisplayListPos;
 extern Gfx224 *gDisplayListPosLayer2;
 extern s32 D_800591A0;
-#define PKT(pkt, a, b) { Gfx224 *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+#define PKT(pkt, a, b) { Gfx224 *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(uintptr_t)(b); }
 
+/**
+ * For each non-empty layer of a model's transition mesh: branches from the layer display-list cursor
+ * (0xDE packet) to a new sub-display-list, binds the texture segment (0xDA380002 packet), emits that
+ * layer's face packets, and advances the vertex cursor by the layer's vertex count. Skips layers with
+ * no selected faces or no vertex allocation.
+ */
 void build_transition_display_lists(Obj224 *arg0, u8 arg1) {
     Vtx224 *verts;
     s32 r;

@@ -1,5 +1,5 @@
 f32 yaw_between_points(); void set_actor_state(u8); extern char gWeaponInfo[]; extern void *gBody; extern void *gActor;
-void func_802776D8(s32 arg0) {
+void commit_actor_attack(s32 arg0) {
 char *__base_D_212078; f32 sp10[3]; f32 temp_fv0,temp_fv1,var_fv1f; u8 var_a0; void *temp_v1;
 sp10[0]=*(f32 *)((char *)gActor+0x70); sp10[1]=*(f32 *)((char *)gActor+0x74); sp10[2]=*(f32 *)((char *)gActor+0x78);
 temp_fv0=yaw_between_points((char *)gBody+0x24,sp10);

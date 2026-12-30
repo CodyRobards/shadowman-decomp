@@ -52,7 +52,7 @@ extern void func_802D2B40(s32);
 extern s32 playSound(s16, Vec50 *, s32);
 extern void *play_sound_at(Vec50 *, s32, u16);
 extern void stop_sound(void *);
-extern void func_802D1C9C(void);
+extern void reload_current_scene(void);
 
 void func_80250E38(Actor50 *arg0) {
     Table50 table = D_20321C;
@@ -220,7 +220,7 @@ f32 __repair_phase_min;
                 state->slots[i] = 0;
             state->state = 1;
             stop_sound(D_80072C48);
-            func_802D1C9C();
+            reload_current_scene();
             D_80074F70 = gCamera.position;
             return;
         }

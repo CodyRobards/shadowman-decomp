@@ -1,7 +1,7 @@
 typedef struct { s8 a[4]; s32 b; } Row;
 extern s8 stream_read_u8(s32);
 extern s32 stream_read_color24(s32);
-extern s32 D_8005E9FC;
+extern s32 gLevelStream;
 void func_802330F0(Row *arg0, s32 arg1) {
     s32 *__base_D_8005E9FC;
     Row *p = arg0;
@@ -9,7 +9,7 @@ void func_802330F0(Row *arg0, s32 arg1) {
     do {
         do {
             n -= 1;
-            __base_D_8005E9FC = &D_8005E9FC;
+            __base_D_8005E9FC = &gLevelStream;
             p->a[0] = stream_read_u8(*__base_D_8005E9FC);
             p->a[1] = stream_read_u8(*__base_D_8005E9FC);
             p->a[2] = stream_read_u8(*__base_D_8005E9FC);

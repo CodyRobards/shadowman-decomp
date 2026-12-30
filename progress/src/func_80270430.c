@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK set_actor_state(s32);            /* extern */
 M2C_UNK func_80277400(u8);                          /* extern */
-M2C_UNK func_802776D8(u8, void *, s32);             /* extern */
+M2C_UNK commit_actor_attack(u8, void *, s32);             /* extern */
 extern s32 gNodes;
 extern u8 D_80052777;
 extern void *gBody;
@@ -45,7 +45,7 @@ s32 func_80270430(s32 arg0) {
             goto block_8;
         }
         ((__repair_record_D_8007AFF8*)gActor)->field_44 = (s32) (((__repair_record_D_8007AFF8*)gActor)->field_44 | 0x40);
-        func_802776D8(((__repair_record_D_8007AFF8*)gActor)->field_3B, gActor, arg0);
+        commit_actor_attack(((__repair_record_D_8007AFF8*)gActor)->field_3B, gActor, arg0);
         func_80277400(((__repair_record_D_8007AFF8*)gActor)->field_3B);
         return 0;
     }

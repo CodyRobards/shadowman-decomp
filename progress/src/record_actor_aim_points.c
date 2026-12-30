@@ -35,7 +35,7 @@ inline static u32 f2u(f32 f)
   return r;
 }
 
-void func_8026FCC4(V a, V b, f32 a6)
+void record_actor_aim_points(V a, V b, f32 a6)
 {
   T *t = gActor;
   if (!(t->flags & 0x400))

@@ -1,4 +1,4 @@
-s32 func_80109DBC();
+s32 load_level_sound_points();
 s32 func_8010E86C();
 s32 func_8021DD0C();
 s32 func_80225CD0();
@@ -119,7 +119,7 @@ void load_level(s32 levelId) {
     }
     set_active_model(gObjectList, gLevels[levelId].unk4, 1);
     gActiveModelId = gLevels[levelId].unk4;
-    func_80109DBC();
+    load_level_sound_points();
     func_802D1F54();
     func_80225CD0();
     switch (gLevelId) {

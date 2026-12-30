@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_802403F8(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern void *gBody;
-extern M2C_UNK D_8007AFC0;
+extern M2C_UNK gAimOrigin;
 extern M2C_UNK D_8007AFD0;
 
 void cast_downward_ray_from_body(f32 arg0) {
-    M2C_FIELD(&D_8007AFC0, f32 *, 0) = (f32) M2C_FIELD(gBody, f32 *, 0x24);
-    M2C_FIELD(&D_8007AFC0, f32 *, 4) = (f32) M2C_FIELD(gBody, f32 *, 0x28);
-    M2C_FIELD(&D_8007AFC0, f32 *, 8) = (f32) M2C_FIELD(gBody, f32 *, 0x2C);
+    M2C_FIELD(&gAimOrigin, f32 *, 0) = (f32) M2C_FIELD(gBody, f32 *, 0x24);
+    M2C_FIELD(&gAimOrigin, f32 *, 4) = (f32) M2C_FIELD(gBody, f32 *, 0x28);
+    M2C_FIELD(&gAimOrigin, f32 *, 8) = (f32) M2C_FIELD(gBody, f32 *, 0x2C);
     M2C_FIELD(&D_8007AFD0, f32 *, 0) = (f32) M2C_FIELD(gBody, f32 *, 0x24);
     M2C_FIELD(&D_8007AFD0, f32 *, 4) = (f32) (M2C_FIELD(gBody, f32 *, 0x28) - arg0);
     M2C_FIELD(&D_8007AFD0, f32 *, 8) = (f32) M2C_FIELD(gBody, f32 *, 0x2C);
-    func_802403F8(&D_8007AFC0, &D_8007AFD0, 0x3F800000, 3);
+    func_802403F8(&gAimOrigin, &D_8007AFD0, 0x3F800000, 3);
 }
 

@@ -37,7 +37,7 @@ extern s32 gScriptQueueState;
 extern SC440 *gScriptActorEntries;
 extern u8 gGameMode;
 
-s32 func_802D1C9C(void) {
+s32 reload_current_scene(void) {
     SBF58 *src;
     void (*cb)(s32);
     D_800458F0 = 0;

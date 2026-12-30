@@ -67,7 +67,7 @@ s32 flag_is_set(s32);
 u8 func_8026F8FC(void);
 void set_actor_state(u8);
 void apply_actor_damage(void);
-void func_80272260(void);
+void get_actor_yaw_difference(void);
 void func_80273BCC(void);
 void func_80273E28(void);
 s32 func_80275C80(s32);
@@ -84,7 +84,7 @@ u8 func_80272354(s32, s32);
 u8 func_802725CC(s32);
 void play_actor_anim(s32, s32);
 void func_80270430(s32);
-void func_802776D8(s32);
+void commit_actor_attack(s32);
 void func_802747B0(void *, s32);
 u8 func_8026F078(s32);
 u8 set_state_if_anim_done(s32);
@@ -130,7 +130,7 @@ void func_80290BE0(void) {
     func_80273BCC();
     if (!func_8026F8FC()) return;
     apply_actor_damage();
-    func_80272260();
+    get_actor_yaw_difference();
     f = -90.0f;
     D_8007B264 = f;
     D_8007B268 = f;
@@ -206,7 +206,7 @@ void func_80290BE0(void) {
             p->f74 = gCamera.f28;
             p->f78 = gCamera.f2C;
             p->f44 |= 0x40;
-            func_802776D8(0x18);
+            commit_actor_attack(0x18);
         }
         break;
     case 7:
