@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK copy_memory_bytes(s32, s32, u32);               /* extern */
 extern s32 gTextureRollScratch;
 
-void func_8022BA1C(void *arg0) {
+void mirror_indexed_texture_vertically(void *arg0) {
     u32 temp_lo;
     u32 temp_s1;
     u32 var_s0;

@@ -28,7 +28,7 @@ void rotate_indexed_texture_pixels_ccw(u8 *);
 void rotate_indexed_texture_pixels_180(u8 *);
 void rotate_indexed_texture_pixels_cw(u8 *);
 void mirror_indexed_texture_horizontally(u8 *);
-void func_8022BA1C(u8 *);
+void mirror_indexed_texture_vertically(u8 *);
 void roll_indexed_texture_pixels_horizontally(ImageEntry *, u8);
 void roll_indexed_texture_rows(ImageEntry *, u8);
 void rotate_texture_pixels_ccw(u8 *);
@@ -309,7 +309,7 @@ indexedWithHeader:
             case 9:
             case 26: mirror_indexed_texture_horizontally((u8 *)&entries[i]); break;
             case 10:
-            case 27: func_8022BA1C((u8 *)&entries[i]); break;
+            case 27: mirror_indexed_texture_vertically((u8 *)&entries[i]); break;
             }
             break;
         case 11:

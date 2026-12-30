@@ -19,26 +19,33 @@ extern u8 gPifReadBuffer[];
 extern u8 gControllerCount[];
 #define gControllerCount (gControllerCount[0])
 
-void parse_pif_controller_read_buffer(u8 *pattern, OSContStatus *data)
+/**
+ * Parses the PIF controller-status replies in gPifReadBuffer, one 8-byte request-format reply per
+ * controller channel. For each channel it derives the error code from the top bits of rxsize into
+ * statuses[].errno; channels with no error (errno 0) also fill in type (typel:typeh) and status and
+ * set their bit in *respondedMask. Called by poll_controller_status_via_pif_dma after the SI DMA
+ * completes.
+ */
+void parse_pif_controller_read_buffer(u8 *respondedMask, OSContStatus *statuses)
 {
-    u8 *ptr;
-    __OSContRequesFormat requestformat;
-    int i;
-    u8 bits = 0;
+    u8 *requestPtr;
+    __OSContRequesFormat request;
+    int channelIndex;
+    u8 respondedBits = 0;
 
-    ptr = gPifReadBuffer;
+    requestPtr = gPifReadBuffer;
 
-    for (i = 0; i < gControllerCount; i++, ptr += sizeof(requestformat), data++) {
-        requestformat = *((__OSContRequesFormat *)ptr);
-        data->errno = ((requestformat.rxsize & 0xC0) >> 4);
+    for (channelIndex = 0; channelIndex < gControllerCount; channelIndex++, requestPtr += sizeof(request), statuses++) {
+        request = *((__OSContRequesFormat *)requestPtr);
+        statuses->errno = ((request.rxsize & 0xC0) >> 4);
 
-        if (data->errno != 0) {
+        if (statuses->errno != 0) {
             continue;
         }
 
-        data->type = (requestformat.typel << 8) | requestformat.typeh;
-        data->status = requestformat.status;
-        bits |= (1 << i);
+        statuses->type = (request.typel << 8) | request.typeh;
+        statuses->status = request.status;
+        respondedBits |= (1 << channelIndex);
     }
-    *pattern = bits;
+    *respondedMask = respondedBits;
 }

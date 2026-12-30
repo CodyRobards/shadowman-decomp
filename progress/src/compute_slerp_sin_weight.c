@@ -1,21 +1,26 @@
-f32 compute_slerp_sin_weight(f32 x, f32 y)
+/**
+ * Approximates sin(fraction*theta)/sin(theta) with a polynomial in sinSquared (= sin^2(theta)) and
+ * fraction, whose coefficients are the ROM constants at 0x202680-0x20269C. At sinSquared=0 it returns
+ * fraction. Quaternion slerp uses it for both blend weights and then normalises them.
+ */
+f32 compute_slerp_sin_weight(f32 sinSquared, f32 fraction)
 {
-  f32 y2 = y * y;
-  f32 x2 = x * x;
-  f32 s;
-  f32 r;
-  f32 t;
-  t = x * ((y - y * y2) * *(f32 *)0x202680);
-  r = y * (*(f32 *)0x202688 - y2 * (y2 + *(f32 *)0x202684));
-  r *= *(f32 *)0x20268C;
-  s = y + t;
-  t = x2 * r;
-  x2 *= x;
-  y *= *(f32 *)0x202698 - y2 * (y2 * (*(f32 *)0x202690 - y2) + *(f32 *)0x202694);
-  y *= *(f32 *)0x20269C;
-  s += t;
-  t = x2 * y;
-  return s + t;
+  f32 fractionSq = fraction * fraction;
+  f32 sinSquaredSq = sinSquared * sinSquared;
+  f32 sum;
+  f32 correction;
+  f32 term;
+  term = sinSquared * ((fraction - fraction * fractionSq) * *(f32 *)0x202680);
+  correction = fraction * (*(f32 *)0x202688 - fractionSq * (fractionSq + *(f32 *)0x202684));
+  correction *= *(f32 *)0x20268C;
+  sum = fraction + term;
+  term = sinSquaredSq * correction;
+  sinSquaredSq *= sinSquared;
+  fraction *= *(f32 *)0x202698 - fractionSq * (fractionSq * (*(f32 *)0x202690 - fractionSq) + *(f32 *)0x202694);
+  fraction *= *(f32 *)0x20269C;
+  sum += term;
+  term = sinSquaredSq * fraction;
+  return sum + term;
 }
 
 

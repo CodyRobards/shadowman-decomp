@@ -16,26 +16,49 @@ s32 alLink(void *, void *);                     /* extern */
 s32 alUnlink(void *);                           /* extern */
 s32 set_interrupt_mask(s32);                             /* extern */
 
-void alEvtqFlushType(void *arg0, s16 arg1) {
-    s32 temp_s4;
-    void *temp_s1;
-    void *var_s0;
+/* One node of the timed event queue (queue_timed_event): free list head at
+ * queue+0, time-sorted list head at queue+8; time is the delay after the
+ * previous node; event is the 16-byte payload whose first s16 is its type. */
+typedef struct TimedEventNode TimedEventNode;
+struct TimedEventNode {
+    TimedEventNode *next;
+    TimedEventNode **prev;
+    s32 time;
+    u8 event[0x10];
+};
 
-    temp_s4 = set_interrupt_mask(1);
-    var_s0 = (*(void **)((s8 *)arg0 + 8));
-    if (var_s0 != NULL) {
+typedef struct {
+    TimedEventNode *freeHead;
+    u8 pad04[4];
+    TimedEventNode *first;
+} TimedEventQueue;
+
+/**
+ * Discards every queued timed event whose type (the first s16 of its
+ * payload) matches eventType. Each flushed node's delay is added to the
+ * following node's delay so the remaining events keep their timing, then
+ * the node is unlinked from the time-sorted list and linked onto the
+ * queue's free list. Runs with interrupts masked.
+ */
+void alEvtqFlushType(TimedEventQueue *queue, s16 eventType) {
+    s32 savedInterruptMask;
+    TimedEventNode *nextEvent;
+    TimedEventNode *event;
+
+    savedInterruptMask = set_interrupt_mask(1);
+    event = queue->first;
+    if (event != NULL) {
         do {
-            temp_s1 = (*(void **)((s8 *)var_s0 + 0));
-            if ((*(s16 *)((s8 *)var_s0 + 0xC)) == arg1) {
-                if (temp_s1 != NULL) {
-                    (*(s32 *)((s8 *)temp_s1 + 8)) = (s32) ((*(s32 *)((s8 *)temp_s1 + 8)) + (*(s32 *)((s8 *)var_s0 + 8)));
+            nextEvent = event->next;
+            if ((*(s16 *)event->event) == eventType) {
+                if (nextEvent != NULL) {
+                    nextEvent->time = nextEvent->time + event->time;
                 }
-                alUnlink(var_s0);
-                alLink(var_s0, arg0);
+                alUnlink(event);
+                alLink(event, queue);
             }
-            var_s0 = temp_s1;
-        } while (var_s0 != NULL);
+            event = nextEvent;
+        } while (event != NULL);
     }
-    set_interrupt_mask(temp_s4);
+    set_interrupt_mask(savedInterruptMask);
 }
-

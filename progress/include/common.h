@@ -912,3 +912,23 @@ typedef struct {
     s16 unk02;
     f32 values[6];
 } LevelDboxRecord;
+
+/* Bit-reader state for the archive decompressor (unpack_stream and helpers):
+ *   bitsRemaining bits left in bitBuffer; 0 triggers a refill of the next
+ *                 four stream bytes (16 bits consumed, in advances by 2)
+ *   in            next unconsumed compressed byte; out/end bound the
+ *                 decompressed output (written by unpack_stream)
+ *   bitBuffer     little-endian refill word, read LSB-first
+ *   tables        the three Huffman decode tables rebuilt per block
+ *                 (literal run length, match distance, match length) */
+typedef struct BitReaderState {
+    u8 bitsRemaining;
+    u8 pad01[3];
+    u8 *in;
+    u8 *out;
+    u8 *end;
+    u32 bitBuffer;
+    u8 literalTable[0x100];
+    u8 distanceTable[0x100];
+    u8 matchLengthTable[0x100];
+} BitReaderState;

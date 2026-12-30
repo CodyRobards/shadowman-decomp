@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK set_thread_priority(s32, M2C_UNK);                /* extern */
 M2C_UNK resume_thread(s32);                         /* extern */
-M2C_UNK func_801172C0(s32);                         /* extern */
+M2C_UNK stop_thread(s32);                         /* extern */
 extern s32 D_800590D8;
 
 void pump_background_thread(void) {
     s32 *__base_D_800590D8;
     __base_D_800590D8 = &D_800590D8;
-    func_801172C0((*__base_D_800590D8));
+    stop_thread((*__base_D_800590D8));
     set_thread_priority((*__base_D_800590D8), 0x76);
     resume_thread((*__base_D_800590D8));
-    func_801172C0((*__base_D_800590D8));
+    stop_thread((*__base_D_800590D8));
     set_thread_priority((*__base_D_800590D8), 0x73);
     resume_thread((*__base_D_800590D8));
 }

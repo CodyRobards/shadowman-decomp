@@ -61,7 +61,7 @@ extern Vec5724C gMode2Camera, gCameraPos;
 s32 playSound(s16, s32, s32);
 s32 play_sound_at(Vec5724C *, s32, s32);
 void stop_sound(s32);
-void func_80257138(Node5724C *, s32);
+void move_node_to_object_list(Node5724C *, s32);
 void func_802571C0(Node5724C *);
 void func_80263020(Vec5724C *, Vec5724C *, Vec5724C *);
 
@@ -240,14 +240,14 @@ set_destination:
             if (state->direction == 0) {
                 if (obj->pos.z < -8000.0f) {
                     obj->renderZ = obj->pos.z = -8000.0f;
-                    func_80257138(self, 0xE);
-                    func_80257138(state->partner, 0xE);
+                    move_node_to_object_list(self, 0xE);
+                    move_node_to_object_list(state->partner, 0xE);
                 }
             } else {
                 if (obj->pos.z > -11700.0f) {
                     obj->renderZ = obj->pos.z = -11700.0f;
-                    func_80257138(self, 0xE);
-                    func_80257138(state->partner, 0xE);
+                    move_node_to_object_list(self, 0xE);
+                    move_node_to_object_list(state->partner, 0xE);
                 }
             }
         }

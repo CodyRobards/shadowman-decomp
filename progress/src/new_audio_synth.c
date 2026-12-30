@@ -4146,7 +4146,7 @@ typedef struct ALEnvMixer_s {
     s32                 motion;
 } ALEnvMixer;
 
-void    func_8011131C(ALEnvMixer *e, ALHeap *hp);
+void    al_envmixer_new(ALEnvMixer *e, ALHeap *hp);
 Acmd    *alEnvmixerPull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     al_env_mixer_param(void *filter, s32 paramID, void *param);
 
@@ -4304,7 +4304,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         func_8011124C(&pvoice->resampler, heap);
         al_resampler_param(&pvoice->resampler, AL_FILTER_SET_SOURCE, &pvoice->decoder);
 
-        func_8011131C(&pvoice->envmixer, heap);
+        al_envmixer_new(&pvoice->envmixer, heap);
         al_env_mixer_param(&pvoice->envmixer, AL_FILTER_SET_SOURCE, &pvoice->resampler);
 
         func_80110C1C(synth->auxBus, AL_FILTER_ADD_SOURCE, &pvoice->envmixer);

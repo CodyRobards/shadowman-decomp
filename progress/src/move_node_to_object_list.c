@@ -3,7 +3,7 @@ typedef struct E { char pad[0x18]; u16 flags; char pad2[0x2C-0x1A]; } E;
 extern E D_203A10[];
 extern N **gObjectListHeads;
 
-void func_80257138(N *n, s32 arg1) {
+void move_node_to_object_list(N *n, s32 arg1) {
     N *h;
     char *o = n->obj;
     if (!(D_203A10[n->idx].flags & 0x40)) {
