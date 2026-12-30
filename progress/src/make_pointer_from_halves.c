@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 make_pointer_from_halves(s32 arg0, s32 arg1) {
+s32 func_8010B5CC(s32 arg0, s32 arg1) {
     arg0 &= 0xFFFF;
     return arg0 | (arg1 << 0x10);
 }
