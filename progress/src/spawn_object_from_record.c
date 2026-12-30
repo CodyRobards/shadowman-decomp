@@ -5,7 +5,7 @@ typedef struct { u8 p0[8]; s16 unk8; u8 pA[0x2A]; } Row61DB8;
 void *play_sound_at(s32, s32, s32);
 u32 randomNext(void);
 s8 *setMem(s8 *, s8, s32);
-void *func_80233CD8(s32, s32);
+void *find_object_by_id(s32, s32);
 Obj61DB8 *spawn_object(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
 s32 func_8026D7D0(char *);
 s32 flag_is_set(s32);
@@ -59,7 +59,7 @@ s32 spawn_object_from_record(Src61DB8 *record, s32 spawnType) {
     if (spawnType == 0x171) {
         if (flag_is_set(0xA0)) return 0;
     }
-    gActiveObject = func_80233CD8(gObjectList, record->unk24);
+    gActiveObject = find_object_by_id(gObjectList, record->unk24);
     if (gActiveObject == 0) return 0;
     set_active_model(gObjectList, record->unk24, 1);
     spawnedObj = spawn_object(pos, vel, spawnType, record->unk18, record->unk1C, &D_203A10[spawnType]);

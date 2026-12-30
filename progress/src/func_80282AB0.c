@@ -162,7 +162,7 @@ void func_8023B094(Obj *);
 s32 func_8010B5CC(s32, s32);
 f32 yaw_between_points(Vec3 *, void *);
 void func_8010D13C(Ent *, void *, void *);
-s16 func_8010C8C8(Vec3 *, f32);
+s16 find_nearest_visible_node(Vec3 *, f32);
 void set_actor_state(s32);
 void func_80283994(void);
 u8 func_8026F8FC(void);
@@ -181,7 +181,7 @@ void func_80274204(s32);
 void func_8010D9EC(Link *, Ent *);
 void func_80274A90(s32, void *, s32);
 void func_8010BD70(Ent *, u16);
-u8 func_8010C35C(Ent *);
+u8 steer_actor_toward_goal(Ent *);
 s16 func_8010D490(Vec3 *, s32, s16);
 void func_8010BCF4(Ent *);
 void func_8010BE98(Ent *, s32);
@@ -231,7 +231,7 @@ void func_80282AB0(void) {
         D_8007B1A0->m12C = 1200;
         D_8004EC80.m3 = 1;
         func_8010D13C(D_8007B1A0, (char *) D_8007B1A0 + 0x74, &D_800331B8);
-        D_8007B1A0->m28 = func_8010C8C8(&gBody->m24, 2000.0f);
+        D_8007B1A0->m28 = find_nearest_visible_node(&gBody->m24, 2000.0f);
         gActor->m44 &= ~0x40000;
         set_actor_state(2);
         func_80283994();
@@ -355,7 +355,7 @@ void func_80282AB0(void) {
             D_8007B1A0->m13D++;
         case 1:
             func_8010BD70(D_8007B1A0, D_8007B1A0->m68->m2);
-            if (func_8010C35C(D_8007B1A0) != 0) {
+            if (steer_actor_toward_goal(D_8007B1A0) != 0) {
                 set_actor_state(2);
             }
             break;
@@ -372,7 +372,7 @@ void func_80282AB0(void) {
             D_8007B1A0->m13C++;
             break;
         case 1:
-            if (func_8010C35C(D_8007B1A0) != 0) {
+            if (steer_actor_toward_goal(D_8007B1A0) != 0) {
                 set_actor_state(2);
             }
             break;

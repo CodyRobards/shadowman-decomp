@@ -34,7 +34,7 @@ extern s32 D_800458F0;
 extern Body *gBody;
 extern Entity *gActor;
 extern u8 gGameMode;
-extern s16 D_8007B0A2;
+extern s16 gCameraGoalNode;
 extern u8 D_80052777;
 extern f32 gCamera[];
 extern const EntityType gWeaponInfo[];
@@ -120,7 +120,7 @@ void update_actor_ai(void) {
         func_80277400(2);
         if (gActor->state == 2) {
             gActor->unk94 = 0;
-            if (gActor->unk16 == D_8007B0A2) {
+            if (gActor->unk16 == gCameraGoalNode) {
                 gActor->unk70 = gCamera[9];
                 gActor->unk74 = gCamera[10];
                 gActor->unk78 = gCamera[11];

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801073F4(void *arg0, M2C_UNK *arg1) {
+void link_list_node(void *arg0, M2C_UNK *arg1) {
     M2C_UNK *temp_v0;
 
     M2C_FIELD(arg1, M2C_UNK **, 0) = NULL;

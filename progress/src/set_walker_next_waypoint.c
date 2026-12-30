@@ -1,4 +1,4 @@
-s16 func_8010C8C8();
+s16 find_nearest_visible_node();
 extern s32 D_800311FC;
 extern s32 D_80031200;
 extern s32 gNodes;
@@ -14,7 +14,7 @@ typedef struct
   f32 m34;
   f32 m38;
 } Rec;
-s32 func_8010C170(void *arg0, s32 arg1)
+s32 set_walker_next_waypoint(void *arg0, s32 arg1)
 {
   Rec *r = arg0;
   s16 t;
@@ -23,7 +23,7 @@ s32 func_8010C170(void *arg0, s32 arg1)
   {
     if (r->m28 == (-3))
     {
-      t = func_8010C8C8(gBody + 0x24, 0x44FA0000);
+      t = find_nearest_visible_node(gBody + 0x24, 0x44FA0000);
       r->m28 = t;
       r->m2A = t;
       {

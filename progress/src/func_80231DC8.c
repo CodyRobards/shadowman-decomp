@@ -13,8 +13,8 @@ extern s8 gCamera[];
 extern char D_2022CC[];
 void sprintf(char *, char *, s32);
 void func_80220F7C(f32, f32, f32, char *);
-s32 func_80231D44(f32, f32, f32, f32 *);
-void func_80234780(void);
+s32 point_inside_box(f32, f32, f32, f32 *);
+void build_view_frustum_planes(void);
 void func_80237AA8(void);
 void set_active_model(s32, s32, s32);
 void func_802D10F0(s32);
@@ -32,13 +32,13 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                 func_80220F7C((z->x1 - z->x0) * 0.5f + z->x0, (z->y1 - z->y0) * 0.5f + z->y0, (z->z1 - z->z0) * 0.5f + z->z0, buf);
             }
         }
-        if (func_80231D44(arg0, arg1, arg2, &z->x0)) {
+        if (point_inside_box(arg0, arg1, arg2, &z->x0)) {
             switch (z->type) {
             case 0:
                 if (gCurrentLevel->current != z->id) {
                     set_active_model(gObjectList, z->id, 1);
                     gActiveModelId = z->id;
-                    func_80234780();
+                    build_view_frustum_planes();
                     if (gCurrentLevel->unk10 != 0) {
                         gEntityPool = gCurrentLevel->unk10;
                         gEntityPoolCount = gCurrentLevel->unk1C;

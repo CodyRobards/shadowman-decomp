@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80233CD8(s32, s32);                      /* extern */
+void *find_object_by_id(s32, s32);                      /* extern */
 s32 stream_read_color24(s32);                             /* extern */
 s16 stream_read_s16(s32);                             /* extern */
 extern M2C_UNK D_8002C0F0;
@@ -25,12 +25,12 @@ extern f32 D_8002D2C4;
 extern f32 gLightDirX;
 extern f32 gLightDirY;
 extern f32 gLightDirZ;
-extern f32 D_8002D460;
-extern f32 D_8002D464;
-extern f32 D_8002D468;
-extern f32 D_8002D46C;
-extern s32 D_8002D470;
-extern s32 D_8002D474;
+extern f32 gDefaultFadeStart;
+extern f32 gDefaultFadeEnd;
+extern f32 gTriggerFadeStart;
+extern f32 gTriggerFadeEnd;
+extern s32 gDefaultFadeColor;
+extern s32 gTriggerFadeColor;
 extern s32 gDirectionalLightColor;
 extern s32 D_8005E9FC;
 extern s32 D_8005EA10;
@@ -46,11 +46,11 @@ typedef struct {
     f32 m30;
 } Rec_func_8023375C_temp_s1;
 
-void func_8023375C(s32 arg0) {
+void stream_lighting_and_fade_data(s32 arg0) {
     f32 temp_fs0;
     void *temp_s1;
 
-    temp_s1 = M2C_FIELD(func_80233CD8(gObjectList, arg0), M2C_UNK **, 0x6C);
+    temp_s1 = M2C_FIELD(find_object_by_id(gObjectList, arg0), M2C_UNK **, 0x6C);
     D_8002D2C0 = (f32) stream_read_s16(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E4);
     D_8002D2C4 = (f32) stream_read_s16(D_8005E9FC) * temp_fs0;
     gLightDirX = -((f32) stream_read_s16(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E8));
@@ -61,12 +61,12 @@ void func_8023375C(s32 arg0) {
     D_8005EA10 = stream_read_color24(D_8005E9FC);
     M2C_FIELD(&D_8002C0F0, f32 *, 4) = (f32) stream_read_s16(D_8005E9FC);
     D_8006A9A0 = (s32) stream_read_s16(D_8005E9FC);
-    D_8002D470 = stream_read_color24(D_8005E9FC);
-    D_8002D460 = (f32) stream_read_s16(D_8005E9FC);
-    D_8002D464 = (f32) stream_read_s16(D_8005E9FC);
-    D_8002D474 = stream_read_color24(D_8005E9FC);
-    D_8002D468 = (f32) stream_read_s16(D_8005E9FC);
-    D_8002D46C = (f32) stream_read_s16(D_8005E9FC);
+    gDefaultFadeColor = stream_read_color24(D_8005E9FC);
+    gDefaultFadeStart = (f32) stream_read_s16(D_8005E9FC);
+    gDefaultFadeEnd = (f32) stream_read_s16(D_8005E9FC);
+    gTriggerFadeColor = stream_read_color24(D_8005E9FC);
+    gTriggerFadeStart = (f32) stream_read_s16(D_8005E9FC);
+    gTriggerFadeEnd = (f32) stream_read_s16(D_8005E9FC);
     (((Rec_func_8023375C_temp_s1 *) temp_s1)->m24) = (f32) stream_read_s16(D_8005E9FC);
     (((Rec_func_8023375C_temp_s1 *) temp_s1)->m28) = (f32) stream_read_s16(D_8005E9FC);
     (((Rec_func_8023375C_temp_s1 *) temp_s1)->m2C) = (f32) stream_read_s16(D_8005E9FC);

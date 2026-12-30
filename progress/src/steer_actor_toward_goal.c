@@ -5,15 +5,15 @@ typedef struct {
     s32 unk0; Vec3 fwd; Vec3 side; s32 pad1C; f32 speed; s32 pad24;
     s16 cur; s16 next; s16 goal; s16 pad2E; Vec3 dest;
 } Walker;
-void func_8010B470(f32);
-s32 func_8010C170(void *, s32);
-s16 func_8010C8C8(Vec3 *, f32);
+void turn_body_yaw_scaled(f32);
+s32 set_walker_next_waypoint(void *, s32);
+s16 find_nearest_visible_node(Vec3 *, f32);
 extern Node *gNodes;
 extern Actor *gBody;
 extern Vec3 gCameraPos;
-extern s16 D_8007B0A2;
+extern s16 gCameraGoalNode;
 
-s32 func_8010C35C(Walker *r) {
+s32 steer_actor_toward_goal(Walker *r) {
     Vec3 d;
     Vec3 n;
     Vec3 up;
@@ -22,13 +22,13 @@ s32 func_8010C35C(Walker *r) {
     f32 bias, min, max, dot, turn;
 
     if (r->goal == -2) {
-        r->goal = D_8007B0A2 = func_8010C8C8(&gCameraPos, 2000.0f);
+        r->goal = gCameraGoalNode = find_nearest_visible_node(&gCameraPos, 2000.0f);
     }
     bias = 1.0f;
     if (r->goal < 0) {
         return 0;
     }
-    func_8010C170(r, r->goal);
+    set_walker_next_waypoint(r, r->goal);
     if (r->cur == r->goal) {
         return 1;
     }
@@ -41,7 +41,7 @@ s32 func_8010C35C(Walker *r) {
             return 1;
         }
         r->cur = r->next;
-        func_8010C170(r, r->goal);
+        set_walker_next_waypoint(r, r->goal);
     }
     d.x = r->dest.x - gBody->pos.x;
     d.y = 0.0f;
@@ -70,9 +70,9 @@ s32 func_8010C35C(Walker *r) {
         dot = r->side.x * n.x + r->side.z * n.z;
         up.x = up.y = up.z = 0.0f;
         if (dot > 0.02f) {
-            func_8010B470(turn);
+            turn_body_yaw_scaled(turn);
         } else if (dot < -0.02f) {
-            func_8010B470(-turn);
+            turn_body_yaw_scaled(-turn);
         }
     }
     return 0;

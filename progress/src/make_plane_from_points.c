@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_202334;
 
-void func_80234A0C(void *arg0, void *arg1, void *arg2, void *arg3) {
+void make_plane_from_points(void *arg0, void *arg1, void *arg2, void *arg3) {
     u8 sp[0x60];
     M2C_UNK *var_v0;
     f32 temp_ft0;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80231D44(f32 arg0, f32 arg1, f32 arg2, void *arg3) {
+s32 point_inside_box(f32 arg0, f32 arg1, f32 arg2, void *arg3) {
     s32 var_v0;
 
     var_v0 = 0;

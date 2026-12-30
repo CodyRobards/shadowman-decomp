@@ -31,9 +31,9 @@ extern Glob *gActor;
 
 s32 func_8010BCF4(Actor *);
 void func_8010BD70(Actor *, s32);
-u8 func_8010C35C(Actor *);
+u8 steer_actor_toward_goal(Actor *);
 u8 func_8010BE98(Actor *, s32);
-void func_8010B470(f32);
+void turn_body_yaw_scaled(f32);
 f32 trace_collision(Vec3 *, Vec3 *, f32);
 s16 func_8010D490(Vec3 *, s32, s32);
 s16 func_8010D28C(Vec3 *, s32, s32);
@@ -136,7 +136,7 @@ s32 __repair_phase_t;
         case 2:
             func_8010BD70(a, a->f68->b);
             a->f2C = -2;
-            if (func_8010C35C(a)) s->flag = 1;
+            if (steer_actor_toward_goal(a)) s->flag = 1;
             break;
         case 4:
             switch (s->state) {
@@ -164,7 +164,7 @@ s32 __repair_phase_t;
                 break;
             }
             case 1:
-                func_8010B470(a->f24);
+                turn_body_yaw_scaled(a->f24);
                 break;
             }
             func_8010BD70(a, a->f68->b);
@@ -201,7 +201,7 @@ s32 __repair_phase_t;
                 break;
             case 1:
                 func_8010BD70(a, a->f68->b);
-                if (func_8010C35C(a)) s->flag = 1;
+                if (steer_actor_toward_goal(a)) s->flag = 1;
                 break;
             }
             break;
@@ -210,7 +210,7 @@ s32 __repair_phase_t;
             f32 n;
             if (f > *(f32 *)0x1020C8) f = *(f32 *)0x1020C8;
             else if (f < *(f32 *)0x1020CC) f = *(f32 *)0x1020CC;
-            func_8010B470(f);
+            turn_body_yaw_scaled(f);
             n = (f32)(s->cur->arg * s->cur->arg);
             {
                 f32 dx = gCamera.pos.x - gBody->pos.x;
@@ -280,7 +280,7 @@ s32 __repair_phase_t;
             case 1:
                 if (a->f2C == -1) s->flag = 1;
                 func_8010BD70(a, a->f68->b);
-                if (func_8010C35C(a)) s->flag = 1;
+                if (steer_actor_toward_goal(a)) s->flag = 1;
                 break;
             }
             break;
@@ -318,7 +318,7 @@ s32 __repair_phase_t;
             case 1:
                 func_8010BD70(a, a->f68->b);
                 a->f2C = -2;
-                if (func_8010C35C(a)) s->flag = 1;
+                if (steer_actor_toward_goal(a)) s->flag = 1;
                 break;
             }
             break;

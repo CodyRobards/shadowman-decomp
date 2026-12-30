@@ -47,8 +47,8 @@ u16 func_8010BABC(u16);
 void func_8010BD70(Boss *, s32);
 void func_8010BF6C(Boss *);
 void func_8010C0E8(Boss *);
-u8 func_8010C35C(Boss *);
-s16 func_8010C8C8(Vec3 *, f32);
+u8 steer_actor_toward_goal(Boss *);
+s16 find_nearest_visible_node(Vec3 *, f32);
 void func_8010CDA8(Player *, Boss *);
 void func_8010D13C(Boss *, void *, void *);
 void func_8010D1A0(Boss *);
@@ -128,7 +128,7 @@ void func_802869E0(void)
         D_8004EC85 = 1;
         func_8010D13C(D_8007B1E0, D_8007B1E0->anim74, D_800347C0);
         gActor->flags &= ~0x40000;
-        D_8007B1E0->field28 = func_8010C8C8(&gBody->pos, 2000.0f);
+        D_8007B1E0->field28 = find_nearest_visible_node(&gBody->pos, 2000.0f);
         D_8007B1E0->field170++;
     }
     if ((gActor->mode != 0xD && gActor->mode != 0xE) || gLevels[gLevelId].field8 == 1) {
@@ -221,7 +221,7 @@ void func_802869E0(void)
         break;
     case 20:
         func_8010BD70(D_8007B1E0, D_8007B1E0->field68[1]);
-        if (func_8010C35C(D_8007B1E0) == 0) {
+        if (steer_actor_toward_goal(D_8007B1E0) == 0) {
             break;
         }
         /* fall through */

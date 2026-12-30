@@ -1,4 +1,4 @@
-void *func_80233CD8(void *, s32);
+void *find_object_by_id(void *, s32);
 extern void *gActiveObject;
 extern void *gObjectList;
 extern s32 gActiveModel;
@@ -14,7 +14,7 @@ void func_80233DC4(void) {
     if (*node != 0) {
         do {
             inner = *(s32 **)(*(s32 *)((s8 *)node + 8) + 0x6C);
-            r = func_80233CD8(gObjectList, *inner);
+            r = find_object_by_id(gObjectList, *inner);
             v = *(s32 *)((s8 *)r + 0x64);
             node = *(s32 **)node;
             cond = *node;

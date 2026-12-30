@@ -1,17 +1,17 @@
 void *func_80106EF0();
-s32 func_801073A0();
+s32 unlink_list_node();
 s32 func_801077E0();
-extern char D_8004B420[];
+extern char gTlbPageManager[];
 
 void *func_80107454(void) {
   char *__base_D_8004B420;
   void *temp_s0;
   void *temp_v0_2;
-  __base_D_8004B420 = D_8004B420;
+  __base_D_8004B420 = gTlbPageManager;
   temp_s0 = (*(void **)((s8 *)__base_D_8004B420 + 0x1378));
   do
   {
-    func_801073A0(__base_D_8004B420 + 0x1378, temp_s0);
+    unlink_list_node(__base_D_8004B420 + 0x1378, temp_s0);
   }
   while (0);
   func_801077E0(temp_s0);

@@ -13,7 +13,7 @@ void func_802534E0(PlatformActor *, PlatformBounds *);
 void *func_8023904C(void);
 void *func_80239174(void *, PlatformBounds *, s32, s32, s32);
 s32 playSound(s16 arg0, s32 arg1, s32 arg2);
-s32 func_80231D44(f32, f32, f32, PlatformBounds *);
+s32 point_inside_box(f32, f32, f32, PlatformBounds *);
 
 /**
  * Rising-platform actor update (called through a table).
@@ -82,7 +82,7 @@ void update_rising_platform(PlatformActor *platform) {
             platformData->state = 1;
             func_802534E0(platform, &platformData->bounds);
         }
-        if (func_80231D44(gCamera.x, gCamera.y - *(f32 *)0x203394, gCamera.z, &platformData->bounds)) {
+        if (point_inside_box(gCamera.x, gCamera.y - *(f32 *)0x203394, gCamera.z, &platformData->bounds)) {
             D_8007BDD4 = platform;
         }
         break;
@@ -94,7 +94,7 @@ void update_rising_platform(PlatformActor *platform) {
             platformData->state = 1;
             func_802534E0(platform, &platformData->bounds);
         }
-        if (func_80231D44(gCamera.x, gCamera.y - *(f32 *)0x203394, gCamera.z, &platformData->bounds)) {
+        if (point_inside_box(gCamera.x, gCamera.y - *(f32 *)0x203394, gCamera.z, &platformData->bounds)) {
             D_8007BDD4 = platform;
         }
         break;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80233CD8(s32, s32);                      /* extern */
+void *find_object_by_id(s32, s32);                      /* extern */
 M2C_UNK func_802D0614(s32, s32, void *, void *);    /* extern */
 s32 find_free_model_slot();                                /* extern */
 extern s32 gObjectList;
@@ -30,7 +30,7 @@ void func_802D0FFC(s32 arg0) {
     void *temp_s1;
     void *temp_v0;
 
-    temp_v0 = func_80233CD8(gObjectList, arg0);
+    temp_v0 = find_object_by_id(gObjectList, arg0);
     temp_s1 = M2C_FIELD(temp_v0, void **, 0x6C);
     temp_s0 = M2C_FIELD(temp_v0, void **, 0x64);
     M2C_FIELD(temp_s1, void **, 0x14) = temp_s0;

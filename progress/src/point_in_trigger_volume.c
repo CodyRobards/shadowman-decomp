@@ -22,7 +22,7 @@ typedef struct Node
   s32 pad;
   void *record;
 } Node;
-s32 func_80231D44(f32, f32, f32, void *);
+s32 point_inside_box(f32, f32, f32, void *);
 extern Hdr *gCurrentLevel;
 extern f32 D_8005E9E0;
 extern Node *D_8002E0A4;
@@ -39,7 +39,7 @@ s32 point_in_trigger_volume(f32 arg0, f32 arg1, f32 arg2)
   do
   {
     {
-      if ((((*((s16 *) p)) == 2) || ((*((s16 *) p)) == 6)) && func_80231D44(arg0, arg1, arg2, p + 4))
+      if ((((*((s16 *) p)) == 2) || ((*((s16 *) p)) == 6)) && point_inside_box(arg0, arg1, arg2, p + 4))
       {
  __repair_rows: { D_8005E9E0 = *((f32 *) (p + 0x10)); return 1; }
 if (0) goto __repair_rows;
@@ -55,7 +55,7 @@ if (0) goto __repair_rows;
   while (n)
   {
     r = n->record;
-    if (r && func_80231D44(arg0, arg1, arg2, r))
+    if (r && point_inside_box(arg0, arg1, arg2, r))
     {
       D_8005E9E0 = *((f32 *) (((char *) r) + 0xC));
       return 1;

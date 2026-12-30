@@ -9,28 +9,34 @@ extern u8 *gBody;
     && (e)->lo <= t && t <= (e)->hi \
     && is_angle_within_tolerance(*(f32 *)(gBody + 0x1C), (e)->a10, (e)->a12))
 
-E_D6F8 *pick_random_candidate_entry(u8 *arg0, E_D6F8 **arr, s32 n) {
+/**
+ * Picks a random qualifying entry from a candidate list (used by pick_weighted_candidate_entry):
+ * starting at a random index and wrapping around, it returns the first entry whose squared-distance
+ * range contains gActor->m80, whose lo..hi byte range contains the scaled value t, and whose angle arc
+ * contains the body yaw at gBody+0x1C.
+ */
+E_D6F8 *pick_random_candidate_entry(u8 *arg0, E_D6F8 **candidates, s32 n) {
     f32 t;
-    u32 start;
-    u32 i;
+    u32 startIndex;
+    u32 index;
     E_D6F8 *e;
 
     t = (f32)gActor->m5A * *(f32 *)0x102040 / (f32)gActor->m9E;
-    start = randomNext() % n;
-    for (i = start; i < n; i++) {
-        if (arg0[1] != 0 || arr[i]->mC != 0) {
-            e = arr[i];
+    startIndex = randomNext() % n;
+    for (index = startIndex; index < n; index++) {
+        if (arg0[1] != 0 || candidates[index]->mC != 0) {
+            e = candidates[index];
             if (OK_D6F8(e)) {
-                return arr[i];
+                return candidates[index];
             }
         }
     }
-    for (i = start; i != 0;) {
-        i--;
-        if (arg0[1] != 0 || arr[i]->mC != 0) {
-            e = arr[i];
+    for (index = startIndex; index != 0;) {
+        index--;
+        if (arg0[1] != 0 || candidates[index]->mC != 0) {
+            e = candidates[index];
             if (OK_D6F8(e)) {
-                return arr[i];
+                return candidates[index];
             }
         }
     }

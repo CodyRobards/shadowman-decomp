@@ -1,6 +1,6 @@
 s32 *memBlockAllocZeroed();
 s32 setMem();
-void *func_80233CD8();
+void *find_object_by_id();
 extern s32 *D_80030C54;
 extern s32 D_8005E9D4;
 extern s32 gObjectList;
@@ -29,7 +29,7 @@ char *out;
         D_80030C54 = (s32 *)base;
         if (n > 0) {
             do {
-                rec = func_80233CD8(gObjectList, k);
+                rec = find_object_by_id(gObjectList, k);
                 if (rec == NULL) goto next_record;
                 {
                     tbl = *(void **)((char *)rec + 0x6C);

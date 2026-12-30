@@ -29,54 +29,54 @@ typedef struct {
 void func_80106490(void *, s32, s32);
 void func_801062CC(void *, void *, s32);
 void func_80107120(void);
-void func_801073F4(void *, void *);
-void func_801079E0(s32, s32, s32, s32, s32, s32);
+void link_list_node(void *, void *);
+void set_tlb_entry(s32, s32, s32, s32, s32, s32);
 void sendMessage(void *, void *, s32);
 void invalidate_dcache(u32, u32);
 void func_80118410(u32, u32);
 void osCreateMesgQueue(void *, void *, s32);
 void osWritebackDCacheAll(void);
 extern u32 D_80000318;
-extern Mgr D_8004B420;
+extern Mgr gTlbPageManager;
 extern u8 D_B1DEFBE0[];
 extern u8 D_B1ECF9D0[];
 
 void func_801064BC(void) {
     u32 i;
 
-    func_80106490(&D_8004B420, 0, sizeof(Mgr));
-    func_80106490(D_8004B420.buf, 0xFF, 0x200);
-    func_80106490(D_8004B420.nodes, 0xFF, 0x900);
+    func_80106490(&gTlbPageManager, 0, sizeof(Mgr));
+    func_80106490(gTlbPageManager.buf, 0xFF, 0x200);
+    func_80106490(gTlbPageManager.nodes, 0xFF, 0x900);
     for (i = 0; i < 0x1F; i++) {
-        D_8004B420.slots[i].a = 0xFFFF;
-        D_8004B420.slots[i].b = 0xFF;
-        D_8004B420.slots[i].c = 0xFF;
+        gTlbPageManager.slots[i].a = 0xFFFF;
+        gTlbPageManager.slots[i].b = 0xFF;
+        gTlbPageManager.slots[i].c = 0xFF;
     }
-    D_8004B420.list[1] = 0;
-    D_8004B420.list[0] = 0;
+    gTlbPageManager.list[1] = 0;
+    gTlbPageManager.list[0] = 0;
     for (i = 0; i < 0x90; i++) {
-        func_801073F4(D_8004B420.list, &D_8004B420.nodes[i]);
-        D_8004B420.nodes[i].id = i;
+        link_list_node(gTlbPageManager.list, &gTlbPageManager.nodes[i]);
+        gTlbPageManager.nodes[i].id = i;
     }
-    osCreateMesgQueue(D_8004B420.q0, D_8004B420.msgs0, 0x21);
-    osCreateMesgQueue(D_8004B420.q1, D_8004B420.msgs1, 8);
-    osCreateMesgQueue(D_8004B420.q2, D_8004B420.msgs2, 8);
-    D_8004B420.unk1600 = 0x200;
-    D_8004B420.unk1608 = D_B1DEFBE0;
-    D_8004B420.unk1602 = ((u32)D_B1ECF9D0 - (u32)D_B1DEFBE0 - 1) >> 12;
-    D_8004B420.unk160C = D_8004B420.buf;
-    D_8004B420.unk1604 = 0;
-    D_8004B420.unk15FC = 0;
+    osCreateMesgQueue(gTlbPageManager.q0, gTlbPageManager.msgs0, 0x21);
+    osCreateMesgQueue(gTlbPageManager.q1, gTlbPageManager.msgs1, 8);
+    osCreateMesgQueue(gTlbPageManager.q2, gTlbPageManager.msgs2, 8);
+    gTlbPageManager.unk1600 = 0x200;
+    gTlbPageManager.unk1608 = D_B1DEFBE0;
+    gTlbPageManager.unk1602 = ((u32)D_B1ECF9D0 - (u32)D_B1DEFBE0 - 1) >> 12;
+    gTlbPageManager.unk160C = gTlbPageManager.buf;
+    gTlbPageManager.unk1604 = 0;
+    gTlbPageManager.unk15FC = 0;
     if (D_80000318 > 0x5FFFFF) {
-        func_801062CC(D_B1DEFBE0, (void *)0x80600000, D_8004B420.unk1602 << 12);
-        func_801079E0(0, 0x1FE000, 0x200000, 0x600000, -1, 7);
-        D_8004B420.unk1614 = 1;
+        func_801062CC(D_B1DEFBE0, (void *)0x80600000, gTlbPageManager.unk1602 << 12);
+        set_tlb_entry(0, 0x1FE000, 0x200000, 0x600000, -1, 7);
+        gTlbPageManager.unk1614 = 1;
     }
     osWritebackDCacheAll();
     invalidate_dcache(0x80000000, 0x800000);
     func_80118410(0x80000000, 0x800000);
     for (i = 0; i < 8; i++) {
-        sendMessage(D_8004B420.q1, &D_8004B420.entries[i], 1);
+        sendMessage(gTlbPageManager.q1, &gTlbPageManager.entries[i], 1);
     }
     func_80107120();
 }

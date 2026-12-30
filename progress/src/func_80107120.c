@@ -3,14 +3,14 @@ extern void func_80116FE0(s32, void *, void *);
 extern void func_801171A0(void *);
 extern u8 D_1071D4;
 extern u8 D_10728C;
-extern u8 D_8004B420;
+extern u8 gTlbPageManager;
 
 void func_80107120(void) {
     u8 *base;
     void *s1;
     void *s2;
 
-    base = &D_8004B420;
+    base = &gTlbPageManager;
     *(s16 *)(base + 0x28) = 0;
     func_80116FE0(0xC, base + 0x2C, base + 0x28);
     s2 = base + 0xC8;

@@ -14,7 +14,7 @@ struct Link33 {
 extern Link33 **gObjectList;
 extern Position33 gLevelOrigin;
 
-void *func_80233CD8(s32 unused, s32 id)
+void *find_object_by_id(s32 unused, s32 id)
 {
     Link33 *link = *gObjectList;
     Object33 *object;

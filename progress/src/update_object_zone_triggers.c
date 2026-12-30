@@ -23,7 +23,7 @@ extern O80242BDC gObjectRecordTable[];
 extern R80242BDC D_800707A8[];
 extern P80242BDC gCamera;
 extern u8 gCameraPos[];
-s32 func_80231D44(f32, f32, f32, void *);
+s32 point_inside_box(f32, f32, f32, void *);
 f32 func_80236970(void *, V3_80242BDC *, s32);
 void func_802457C8(O80242BDC *);
 
@@ -37,7 +37,7 @@ static __inline__ s16 func_80242BDC_check(E80242BDC *e, M80242BDC *m) {
     return r;
 }
 
-void func_80242BDC(void) {
+void update_object_zone_triggers(void) {
     s32 i;
 
     for (i = 0; i < gObjectRecordCount; i++) {
@@ -66,7 +66,7 @@ void func_80242BDC(void) {
             pos.z = e->pos.z;
             inside = func_80236970(gCameraPos, &pos, e->unk34);
         } else {
-            inside = func_80231D44(gCamera.pos.x, gCamera.pos.y - *(f32 *)0x2027F0, gCamera.pos.z, e->box);
+            inside = point_inside_box(gCamera.pos.x, gCamera.pos.y - *(f32 *)0x2027F0, gCamera.pos.z, e->box);
         }
         switch (e->state) {
         case 0:

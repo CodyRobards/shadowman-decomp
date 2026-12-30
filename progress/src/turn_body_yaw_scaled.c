@@ -1,7 +1,7 @@
 extern s32 D_80052770;
 extern void *gBody;
 
-void func_8010B470(f32 arg0) {
+void turn_body_yaw_scaled(f32 arg0) {
     f32 temp_fv0;
     f32 var_fv0f;
     f32 field;

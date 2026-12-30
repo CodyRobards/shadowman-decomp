@@ -14,13 +14,13 @@ typedef struct {
 } State6C34;
 typedef struct { u8 pad0[0x12]; u16 flags; u8 pad14[3]; u8 id; u8 pad18[0x108]; u32 cause; u32 badvaddr; } Thread6C34;
 
-extern State6C34 D_8004B420;
+extern State6C34 gTlbPageManager;
 extern u8 D_8004C680[];
 Thread6C34 *func_80116870(void);
 Ent6C34 *func_80106EF0(u32);
-void func_801073A0(void *, void *);
-void func_80107554(s16, void *, u8, u8 *);
-void func_801073F4(void *, void *);
+void unlink_list_node(void *, void *);
+void map_pages_to_tlb_slot(s16, void *, u8, u8 *);
+void link_list_node(void *, void *);
 void func_801171A0(void *);
 void receiveMessage(void *, void *, s32);
 void *func_80107454();
@@ -40,26 +40,26 @@ void func_80106C34(void) {
     t = func_80116870();
     cause = t->cause & 0x7C;
     if (cause == 4 || cause == 8) {
-        D_8004B420.faults++;
+        gTlbPageManager.faults++;
         page = t->badvaddr >> 12;
         e = func_80106EF0(page);
         if (e != 0) {
-            D_8004B420.addr = t->badvaddr;
+            gTlbPageManager.addr = t->badvaddr;
             p = e->table + (page - e->first);
             compressed = e->compressed;
             if (*p != 0xFF) {
-                slot = &D_8004B420.slots[*p];
+                slot = &gTlbPageManager.slots[*p];
                 if (slot->unkB == 0xFF) {
-                    func_801073A0(D_8004B420.list, slot);
-                    func_80107554(page, slot, t->id, p);
-                    func_801073F4(D_8004B420.list, slot);
+                    unlink_list_node(gTlbPageManager.list, slot);
+                    map_pages_to_tlb_slot(page, slot, t->id, p);
+                    link_list_node(gTlbPageManager.list, slot);
                 }
                 t->flags = 2;
                 func_801171A0(t);
             } else {
-                receiveMessage(D_8004B420.queue, &msg, 1);
+                receiveMessage(gTlbPageManager.queue, &msg, 1);
                 if (compressed) {
-                    D_8004B420.packed++;
+                    gTlbPageManager.packed++;
                     {
                         u32 start = e->offs[page - e->first];
                         s32 prev = e->first - 1;
@@ -69,7 +69,7 @@ void func_80106C34(void) {
                         msg->size = (end & ~1) - start;
                     }
                 } else {
-                    D_8004B420.raw++;
+                    gTlbPageManager.raw++;
                     msg->src = e->base + ((page - e->first) << 12);
                     msg->size = 0x1000;
                     msg->type = 0;

@@ -39,7 +39,7 @@ extern s32 D_800311FC;
 extern s32 gLevelId;
 extern KindInfo gWeaponInfo[];
 extern WeaponInfo gLevels[];
-extern s16 D_8007B0A2;
+extern s16 gCameraGoalNode;
 extern f32 D_8007B0A4;
 extern f32 D_8007B00C;
 extern f32 D_8007B010;
@@ -91,10 +91,10 @@ void func_802705B8(s32 arg0) {
             return;
         }
         if (gActor->unk22 == -2) {
-            gActor->unk18 = D_8007B0A2;
+            gActor->unk18 = gCameraGoalNode;
         }
         node = gActor->node;
-        if (gActor->unk18 == D_8007B0A2 && D_800311FC == gActor->unk18) {
+        if (gActor->unk18 == gCameraGoalNode && D_800311FC == gActor->unk18) {
             link = D_8003694C[node];
             if (link == -1) {
                 if (gActor->kind == 0x24 && randomNext() % 100 < 50 && (gActor->unk48 & 0x1000)) {
@@ -197,7 +197,7 @@ void func_802705B8(s32 arg0) {
         if (func_80276148() != 9 && func_80276148() >= 7 && !(gActor->unk48 & 0x800) && gActor->unk4F == 0 &&
             (randomNext() & 0x7F) > 60) {
             gActor->unk4F = (randomNext() & 3) + 2;
-            gActor->unk18 = gActor->unk22 = D_8007B0A2;
+            gActor->unk18 = gActor->unk22 = gCameraGoalNode;
         }
         if (func_80276148() != 9) {
             if (gActor->unkC != 0) {
@@ -207,7 +207,7 @@ void func_802705B8(s32 arg0) {
             func_80273FB8();
             return;
         }
-        gActor->unk18 = gActor->unk22 = D_8007B0A2;
+        gActor->unk18 = gActor->unk22 = gCameraGoalNode;
         return;
     }
     gActor->unk44 &= ~0x40;

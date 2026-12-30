@@ -19,7 +19,7 @@ extern M2C_UNK gSweepState;
 extern s32 gTraceResult;
 extern f32 gStepHeight;
 extern void *gActor;
-extern u16 D_8007B0A2;
+extern u16 gCameraGoalNode;
 
 typedef struct { u8 pad_0[0xC]; f32 fC; f32 f10; f32 f14; u8 pad_18[0xC]; CameraVec pos; } PtrRec_D_8006A4FC;
 /**
@@ -84,8 +84,8 @@ void move_actor(f32 dx, f32 dy, f32 dz, s32 animFlags) {
             ((PtrRec_D_8006A4FC *) gBody)->f10 = 0;
             if ((M2C_FIELD(gActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gActor, s32 *, 0x44) & 0x20000)) {
                 if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
-                    M2C_FIELD(gActor, u16 *, 0x22) = (u16) D_8007B0A2;
-                    M2C_FIELD(gActor, u16 *, 0x18) = (u16) D_8007B0A2;
+                    M2C_FIELD(gActor, u16 *, 0x22) = (u16) gCameraGoalNode;
+                    M2C_FIELD(gActor, u16 *, 0x18) = (u16) gCameraGoalNode;
                     M2C_FIELD(gActor, s8 *, 0x4F) = 4;
                 }
                 M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) | 8);
@@ -122,8 +122,8 @@ block_28: {
                 ((PtrRec_D_8006A4FC *) gBody)->f10 = zero;
                 if ((M2C_FIELD(gActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gActor, s32 *, 0x44) & 0x20000)) {
                     if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
-                        M2C_FIELD(gActor, u16 *, 0x22) = (u16) D_8007B0A2;
-                        M2C_FIELD(gActor, u16 *, 0x18) = (u16) D_8007B0A2;
+                        M2C_FIELD(gActor, u16 *, 0x22) = (u16) gCameraGoalNode;
+                        M2C_FIELD(gActor, u16 *, 0x18) = (u16) gCameraGoalNode;
                         M2C_FIELD(gActor, s8 *, 0x4F) = 4;
                     }
                     M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x400000);

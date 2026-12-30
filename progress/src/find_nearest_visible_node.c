@@ -6,7 +6,7 @@ s32 func_8029224C();
 extern NearObj *gNodes;
 extern s32 gSweepState[];
 
-s16 func_8010C8C8(f32 *pos, f32 radius)
+s16 find_nearest_visible_node(f32 *pos, f32 radius)
 {
     NearItem heap[76];
     f32 vec[3];

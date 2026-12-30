@@ -10,7 +10,7 @@ extern volatile s32 gModelSlot;
 extern u16 D_800458E2;
 extern s32 D_8005EA0C,D_8005E9C8,D_8005EA08,gShadeTable,D_8005E9DC;
 extern s32 D_8007BEF8[],D_8007BF00[],D_8007BF08[],D_8007BF10[],D_8007BF18[],D_8007BF28[],D_8007BF30[];
-Obj *func_80233CD8(s32,s32);
+Obj *find_object_by_id(s32,s32);
 s32 find_free_model_slot(void);
 void func_8022265C(void),func_802D1834(void),func_802339EC(void);
 void compute_shape_bounds(void *,void *),func_802315A0(void *,void *),func_802D0614(s32,s32,Model *,Dest *);
@@ -32,7 +32,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
         case 1: case 2: return set_active_model(objectList,objectId,0);
         }
     }
-    gActiveObject = func_80233CD8(objectList,objectId);
+    gActiveObject = find_object_by_id(objectList,objectId);
     if (!gActiveObject) { gActiveObject = savedObject; return 0; }
     gCurrentLevel = gActiveObject->dest;
     gActiveModel = NULL;
@@ -46,7 +46,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     if (!gModelEntries[objectId].model) return 0;
     if (!gModelEntries[objectId].model->state) return 0;
     if (gModelEntries[objectId].model->state == 3) return 0;
-    gActiveObject = func_80233CD8(objectList,objectId);
+    gActiveObject = find_object_by_id(objectList,objectId);
     if (!gActiveObject) { gActiveObject = savedObject; return 0; }
     D_8005EA0C = objectId;
     gCurrentLevel = gActiveObject->dest;
@@ -82,7 +82,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
         return set_active_model(objectList,objectId,0);
     }
     func_802D1834();
-    gActiveObject = func_80233CD8(objectList,objectId);
+    gActiveObject = find_object_by_id(objectList,objectId);
     if (!gActiveObject) { gActiveObject = savedObject; return 0; }
     D_8005EA0C = objectId;
     gCurrentLevel = gActiveObject->dest;

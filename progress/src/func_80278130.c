@@ -77,7 +77,7 @@ void func_8023B094();
 s32 func_8010B5CC(s32, s32);
 void func_8010D13C();
 void set_actor_state();
-s32 func_8010C8C8(void *, f32);
+s32 find_nearest_visible_node(void *, f32);
 void func_8010B5DC(void);
 void func_80272260();
 void func_8010C0E8();
@@ -99,7 +99,7 @@ void func_80274204();
 void func_8010D9EC();
 void func_80274A90();
 void func_8010BD70();
-s32 func_8010C35C();
+s32 steer_actor_toward_goal();
 void func_8010E7D8();
 void func_8010CDA8();
 
@@ -178,7 +178,7 @@ void func_80278130(void)
             gActor->flags &= ~0x10;
             gActor->flags &= 0xFFFBFFFF;
             set_actor_state(2);
-            D_8007B0C0->field28 = func_8010C8C8((u8 *)gBody + 0x24, 2000.0f);
+            D_8007B0C0->field28 = find_nearest_visible_node((u8 *)gBody + 0x24, 2000.0f);
         }
         gActor->flags &= ~0x10;
         func_8010B5DC();
@@ -333,7 +333,7 @@ case6_lbl:
                 /* fall through */
             case 1:
                 func_8010BD70(D_8007B0C0, *(u16 *)((u8 *)D_8007B0C0->field68 + 2));
-                if ((func_8010C35C(D_8007B0C0) & 0xFF) != 0) {
+                if ((steer_actor_toward_goal(D_8007B0C0) & 0xFF) != 0) {
                     D_8007B0C0->field140++;
                 }
                 break;

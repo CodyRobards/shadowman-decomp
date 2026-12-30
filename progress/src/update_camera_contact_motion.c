@@ -7,7 +7,7 @@ extern s32 D_800458AC;
 extern Ctl gContacts;
 extern Actor gCameraMotion;
 extern Body gCamera;
-void func_8023A154(f32, f32, f32, void *, void *);
+void transform_vector_by_matrix(f32, f32, f32, void *, void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 
 void update_camera_contact_motion(void) {
@@ -16,7 +16,7 @@ void update_camera_contact_motion(void) {
     if ((gInputHeld & 0x80) && D_800458AC == 0 && gContacts.unk16 != 0 && gContacts.unk0 != 0) {
         gCameraMotion.anim->unk410 = 0;
         gCameraMotion.anim->unk40C = 0;
-        func_8023A154(gCamera.x, gCamera.y, gCamera.z, out, gCamera.m);
+        transform_vector_by_matrix(gCamera.x, gCamera.y, gCamera.z, out, gCamera.m);
         D_800458AC = 1;
         if (gInputHeld & 1) {
             gCamera.x = 0;

@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK configure_screen_fade(M2C_UNK, s32, s32, s32);      /* extern */
-extern s32 D_8002D460;
-extern s32 D_8002D464;
-extern s32 D_8002D470;
+extern s32 gDefaultFadeStart;
+extern s32 gDefaultFadeEnd;
+extern s32 gDefaultFadeColor;
 extern s32 D_8006A9AC;
 
 void func_80242340(void) {
     D_8006A9AC = -1;
-    configure_screen_fade(1, D_8002D460, D_8002D464, D_8002D470);
+    configure_screen_fade(1, gDefaultFadeStart, gDefaultFadeEnd, gDefaultFadeColor);
 }
 

@@ -3,7 +3,7 @@ typedef struct { u8 pad0[6]; u8 unk6; u8 pad7[0x19]; u8 unk20; } State;
 extern u8 gFreezeUpdates;
 extern State gEffectState;
 void queue_sprite();
-s32 func_80233CD8();
+s32 find_object_by_id();
 void func_80232310();
 void func_802387D0();
 void func_8023934C();
@@ -45,7 +45,7 @@ void func_8025D2AC(void) {
     func_802688E8();
     update_screen_fade();
     if (gFreezeUpdates == 0) {
-        func_80232310(func_80233CD8(gObjectList, gActiveModelId));
+        func_80232310(find_object_by_id(gObjectList, gActiveModelId));
     }
     if (!(D_8002C0F0 & 0x8000)) {
         if (D_8002C1BD) {

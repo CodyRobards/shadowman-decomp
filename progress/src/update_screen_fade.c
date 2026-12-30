@@ -5,12 +5,12 @@ void configure_screen_fade(s32, s32, f32, f32);
 extern s32 D_8002C0F0;
 extern u8 D_8002C1BD;
 extern u8 D_8002D2B8;
-extern s32 D_8002D460;
-extern f32 D_8002D464;
-extern s32 D_8002D468;
-extern f32 D_8002D46C;
-extern f32 D_8002D470;
-extern f32 D_8002D474;
+extern s32 gDefaultFadeStart;
+extern f32 gDefaultFadeEnd;
+extern s32 gTriggerFadeStart;
+extern f32 gTriggerFadeEnd;
+extern f32 gDefaultFadeColor;
+extern f32 gTriggerFadeColor;
 extern u16 D_8002D47A;
 extern u16 D_8002D47E;
 extern f32 D_002027D0;
@@ -45,13 +45,13 @@ void update_screen_fade(void) {
         configure_screen_fade(2, 0, 2165.0f, D_002027D0);
         D_8002C1BD = 1;
     } else if (point_in_trigger_volume(gView[0], gView[1], *(s32 *)&gView[2]) != 0) {
-        configure_screen_fade(D_8006A9A8, D_8002D468, D_8002D46C, D_8002D474);
+        configure_screen_fade(D_8006A9A8, gTriggerFadeStart, gTriggerFadeEnd, gTriggerFadeColor);
         D_8002D2B8 = 1;
     } else {
         if (D_8006A9A0 == 1) {
-            configure_screen_fade(D_8006A9A8, D_8002D460, D_8002D464, D_8002D470);
+            configure_screen_fade(D_8006A9A8, gDefaultFadeStart, gDefaultFadeEnd, gDefaultFadeColor);
         } else {
-            configure_screen_fade(1, D_8002D460, D_8002D464, D_8002D470);
+            configure_screen_fade(1, gDefaultFadeStart, gDefaultFadeEnd, gDefaultFadeColor);
         }
         D_8002D2B8 = 0;
     }

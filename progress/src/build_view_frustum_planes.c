@@ -1,8 +1,8 @@
-void *func_80233CD8(s32, s32);
-void func_80234A0C(void *, void *, void *, void *);
-void func_8023A154(f32, f32, f32, void *, void *);
+void *find_object_by_id(s32, s32);
+void make_plane_from_points(void *, void *, void *, void *);
+void transform_vector_by_matrix(f32, f32, f32, void *, void *);
 extern s32 gActiveModelId;
-extern char D_8005E910[];
+extern char gFrustumPlanes[];
 extern void *gActiveObject;
 extern s32 gObjectList;
 typedef struct { f32 x, y, z; } V780;
@@ -19,13 +19,13 @@ typedef struct {
 } S780;
 extern S780 *gView;
 
-void func_80234780(void) {
+void build_view_frustum_planes(void) {
     V780 origin, a, b, c, d;
     O780 *obj;
     f32 s;
     f32 t;
 
-    obj = func_80233CD8(gObjectList, gActiveModelId);
+    obj = find_object_by_id(gObjectList, gActiveModelId);
     s = 1.0f;
     gActiveObject = obj;
     gView->d.x = gView->pos.x - obj->pos.x;
@@ -36,24 +36,24 @@ void func_80234780(void) {
     origin.x = gView->d.x;
     origin.y = gView->d.y;
     origin.z = gView->d.z;
-    func_8023A154(s, t, s, &a, gView->mtx);
+    transform_vector_by_matrix(s, t, s, &a, gView->mtx);
     a.x += gView->d.x;
     a.y += gView->d.y;
     a.z += gView->d.z;
-    func_8023A154(s, -t, s, &b, gView->mtx);
+    transform_vector_by_matrix(s, -t, s, &b, gView->mtx);
     b.x += gView->d.x;
     b.y += gView->d.y;
     b.z += gView->d.z;
-    func_8023A154(-s, -t, s, &c, gView->mtx);
+    transform_vector_by_matrix(-s, -t, s, &c, gView->mtx);
     c.x += gView->d.x;
     c.y += gView->d.y;
     c.z += gView->d.z;
-    func_8023A154(-s, t, s, &d, gView->mtx);
+    transform_vector_by_matrix(-s, t, s, &d, gView->mtx);
     d.x += gView->d.x;
     d.y += gView->d.y;
     d.z += gView->d.z;
-    func_80234A0C(&origin, &a, &b, D_8005E910);
-    func_80234A0C(&origin, &c, &d, D_8005E910 + 0x28);
-    func_80234A0C(&origin, &d, &a, D_8005E910 + 0x50);
-    func_80234A0C(&origin, &b, &c, D_8005E910 + 0x78);
+    make_plane_from_points(&origin, &a, &b, gFrustumPlanes);
+    make_plane_from_points(&origin, &c, &d, gFrustumPlanes + 0x28);
+    make_plane_from_points(&origin, &d, &a, gFrustumPlanes + 0x50);
+    make_plane_from_points(&origin, &b, &c, gFrustumPlanes + 0x78);
 }

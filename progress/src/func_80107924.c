@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8004B420;
+extern M2C_UNK gTlbPageManager;
 
 void func_80107924(void) {
     M2C_UNK *var_a0;
@@ -24,7 +24,7 @@ void func_80107924(void) {
     var_a2 = 0;
     var_a3 = 0x80000000;
     var_a1 = 0;
-    var_a0 = &D_8004B420;
+    var_a0 = &gTlbPageManager;
     __repair_rows: {
         temp_v1 = M2C_FIELD(var_a0, u32 *, 0x934);
         if (var_a2 < temp_v1) {
@@ -38,9 +38,9 @@ void func_80107924(void) {
         var_a0 = (M2C_UNK *)((s8 *)var_a0 + 0x10);
     }
 if (var_a1 < 0x90) goto __repair_rows;
-    { M2C_UNK *base = &D_8004B420;
+    { M2C_UNK *base = &gTlbPageManager;
     M2C_FIELD(base, u32 *, 0x1C) = var_a2;
     M2C_FIELD(base, u32 *, 0x20) = var_a3; }
-    { M2C_UNK *base = &D_8004B420; void *p = M2C_FIELD(base, void **, 0x1378); M2C_FIELD(base, s32 *, 0x24) = (s32) M2C_FIELD(p, s32 *, 0xC); }
+    { M2C_UNK *base = &gTlbPageManager; void *p = M2C_FIELD(base, void **, 0x1378); M2C_FIELD(base, s32 *, 0x24) = (s32) M2C_FIELD(p, s32 *, 0xC); }
 }
 

@@ -51,7 +51,7 @@ extern s32 gSweepContactId;
 extern u16 D_80061982;
 extern SweepMesh *gActiveModel;
 extern void transformVector(f32, f32, f32, void *, void *);
-extern void func_8023A154(f32, f32, f32, void *, void *);
+extern void transform_vector_by_matrix(f32, f32, f32, void *, void *);
 extern s32 sweep_sphere_contacts(SweepVec *, SweepVec *, s32, s32);
 extern void setup_face_plane(SweepHit *);
 extern void func_802CB820(void);
@@ -153,16 +153,16 @@ void sweep_with_collision_response(Sweep *sweep, f32 bounce) {
             gActiveModel = mesh;
             D_8005EA60 = transform;
             if (mesh->flags & 2) {
-                func_8023A154(D_80061960 - transform->origin.x, D_80061964 - transform->origin.y,
+                transform_vector_by_matrix(D_80061960 - transform->origin.x, D_80061964 - transform->origin.y,
                               D_80061968 - transform->origin.z, &rotated, transform->matrix);
                 D_80061960 = rotated.x;
                 D_80061964 = rotated.y;
                 D_80061968 = rotated.z;
-                func_8023A154(dx, dy, dz, &rotated, D_8005EA60->matrix);
+                transform_vector_by_matrix(dx, dy, dz, &rotated, D_8005EA60->matrix);
                 dx = rotated.x;
                 dy = rotated.y;
                 dz = rotated.z;
-                func_8023A154(vx, vy, vz, &rotated, D_8005EA60->matrix);
+                transform_vector_by_matrix(vx, vy, vz, &rotated, D_8005EA60->matrix);
                 vx = rotated.x;
                 vy = rotated.y;
                 vz = rotated.z;

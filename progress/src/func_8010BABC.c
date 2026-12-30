@@ -10,7 +10,7 @@ typedef struct L
 } L;
 extern L *D_8002D498;
 extern char *gBody;
-extern int func_80231D44(float, float, int, void *);
+extern int point_inside_box(float, float, int, void *);
 unsigned short func_8010BABC(unsigned short arg0)
 {
   N *n;
@@ -29,7 +29,7 @@ unsigned short func_8010BABC(unsigned short arg0)
           char *p = gBody;
           if ((*((int *) (a + 0xC))) == (*((signed char *) (p + 0x71))))
           {
-            if (func_80231D44(*((float *) (p + 0x24)), (*((float *) (p + 0x28))) + k, *((int *) (p + 0x2C)), a + 0x10))
+            if (point_inside_box(*((float *) (p + 0x24)), (*((float *) (p + 0x28))) + k, *((int *) (p + 0x2C)), a + 0x10))
             {
               return *((unsigned short *) (e + 0xC));
             }

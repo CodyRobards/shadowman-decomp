@@ -1,6 +1,6 @@
 void func_801073C8(void);
 
-void func_801073A0(void *arg0, void *arg1) {
+void unlink_list_node(void *arg0, void *arg1) {
     if (*(void **)((char *)arg1 + 4) != 0) {
         *(void **)(*(void **)((char *)arg1 + 4)) = *(void **)((char *)arg1 + 0);
     } else {

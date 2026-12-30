@@ -1,5 +1,5 @@
 extern unsigned char gSceneObjectId;
-volatile long func_80231D44(f32, f32, f32, s32);
+volatile long point_inside_box(f32, f32, f32, s32);
 s32 set_active_model();
 extern void *gCurrentLevel;
 extern s32 gObjectList;
@@ -17,7 +17,7 @@ void func_802BDFA8(f32 arg0, f32 arg1, f32 arg2)
   {
     do
     {
-      if (((*((s16 *) var_s1)) == 0) && (func_80231D44(arg0, arg1, arg2, var_s1 + 4) != 0))
+      if (((*((s16 *) var_s1)) == 0) && (point_inside_box(arg0, arg1, arg2, var_s1 + 4) != 0))
       {
         temp_a1 = *((s16 *) (var_s1 + 2));
         if ((*((s32 *) (((char *) gCurrentLevel) + 0))) != temp_a1)

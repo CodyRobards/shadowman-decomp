@@ -2,7 +2,7 @@ void func_80238548(void *);
 void build_instance_lights(void);
 void func_80239864(void *, void *);
 void buildRotationMatrix(void *, void *);
-void func_8023A154(f32, f32, f32, void *, void *);
+void transform_vector_by_matrix(f32, f32, f32, void *, void *);
 extern f32 gLightDirX;
 extern f32 gLightDirY;
 extern f32 gLightDirZ;
@@ -30,7 +30,7 @@ void func_802383C0(u8 *arg0) {
     } else {
         func_80239864(&D_8002D330, &D_80069848);
     }
-    func_8023A154(-gLightDirX, -gLightDirY, -gLightDirZ, &D_80069880, &D_80069848);
+    transform_vector_by_matrix(-gLightDirX, -gLightDirY, -gLightDirZ, &D_80069880, &D_80069848);
     if (*(u16 *)(arg0 + 0x7E) & 8) {
         u8 *c = &gDirectionalLightColor;
         D_80069898 = c[0];

@@ -1,82 +1,86 @@
 typedef struct { f32 x, y, z; } V3;
-typedef struct { s16 f0; u8 pad_2[2]; f32 px, py, pz; f32 f10; f32 f14; f32 f18; u8 f1C; u8 f1D; u8 f1E; u8 pad_1F; f32 qx, qy, qz; void *owner; s32 f30; u8 pad_34[0x14]; f32 f48; u8 pad_4C[0x10]; } Rec;
-typedef struct { s32 state; u8 pad4[0xC]; V3 saved; u8 pad1C[0x10]; Rec *recs[3]; } Data;
-typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[0x3C]; Data *data; u8 pad70; s8 f71; u8 pad72[8]; s16 f7A; } Obj;
+typedef struct { s16 kind; u8 pad_2[2]; f32 posX, posY, posZ; f32 param10; f32 param14; f32 param18; u8 colorR; u8 colorG; u8 colorB; u8 pad_1F; f32 prevX, prevY, prevZ; void *owner; s32 lastFrame; u8 pad_34[0x14]; f32 param48; u8 pad_4C[0x10]; } AttachedLight;
+typedef struct { s32 state; u8 pad4[0xC]; V3 savedPos; u8 pad1C[0x10]; AttachedLight *lights[3]; } RiserState;
+typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[0x3C]; RiserState *data; u8 pad70; s8 modelId; u8 pad72[8]; s16 triggerFlag; } Obj;
 typedef struct { u8 pad0[8]; Obj *obj; } Actor;
-s32 func_80109318(s32, void *, s32);
-s32 func_80237428();
-extern s32 D_8002D2B4;
-extern V3 D_8002DFD8[];
+s32 playSound(s32, void *, s32);
+s32 find_free_entity_slot();
+extern s32 gActiveModelId;
+extern V3 gAttachedLightOffsets[];
 extern char D_8002E008[];
-extern void *D_8005E9F0;
-extern s32 D_80069738;
-extern s32 D_800698A0;
+extern void *gCurrentLevel;
+extern s32 gFrameCount;
+extern s32 gEntityPool;
 
-void func_80259F34(Actor *arg0) {
-    Obj *obj = arg0->obj;
-    Data *data = obj->data;
-    Rec *rec;
+/**
+ * Actor-table update for a rising object and its three attached pool lights: saves/restores the object
+ * position around a triggered rise along +Z, then keeps each light allocated, positioned at the object
+ * plus its fixed offset, and stamped with the current frame.
+ */
+void update_rising_object_lights(Actor *actor) {
+    Obj *obj = actor->obj;
+    RiserState *data = obj->data;
+    AttachedLight *light;
     s32 i;
-    s32 idx;
-    f32 k;
+    s32 freeSlot;
+    f32 lightParam;
 
     switch (data->state) {
     case 0:
-        data->saved = obj->pos;
+        data->savedPos = obj->pos;
         data->state = 1;
-        obj->f7A = 0;
+        obj->triggerFlag = 0;
         break;
     case 1:
-        if (obj->f7A == 1) {
-            obj->pos = data->saved;
+        if (obj->triggerFlag == 1) {
+            obj->pos = data->savedPos;
             data->state = 2;
-            func_80109318(0x174, D_8002E008, 0);
+            playSound(0x174, D_8002E008, 0);
         }
         break;
     case 2:
-        obj->pos.z += D_80074BC0 * *(f32 *)0x203914;
-        if (*(f32 *)0x203918 < obj->pos.z - data->saved.z) {
-            obj->f7A = 0;
+        obj->pos.z += gFrameDelta * *(f32 *)0x203914;
+        if (*(f32 *)0x203918 < obj->pos.z - data->savedPos.z) {
+            obj->triggerFlag = 0;
             data->state = 1;
         }
         break;
     }
     if (data->state == 2) {
         i = 0;
-        (void)&k;
-        k = *(f32 *)0x20391C;
+        (void)&lightParam;
+        lightParam = *(f32 *)0x20391C;
         do {
-            rec = data->recs[i];
-            if (obj->f71 == D_8002D2B4 && D_800698A0 == *(s32 *)((u8 *)D_8005E9F0 + 0x10)) {
-                if (rec == NULL || rec->owner != arg0) {
-                    idx = func_80237428();
-                    if (idx != -1) {
-                        rec = (Rec *)(D_800698A0 + idx * 0x5C);
-                        data->recs[i] = rec;
-                        rec->owner = arg0;
-                        rec->f48 = rec->f18 = k;
-                        rec->f0 = 6;
-                        rec->f10 = *(f32 *)0x203920;
-                        rec->f14 = *(f32 *)0x203924;
-                        rec->f1C = 0xFF;
-                        rec->f1D = 0xFF;
-                        rec->f1E = 0xFF;
-                        rec->qx = rec->px;
-                        rec->qy = rec->py;
-                        rec->qz = rec->pz;
+            light = data->lights[i];
+            if (obj->modelId == gActiveModelId && gEntityPool == *(s32 *)((u8 *)gCurrentLevel + 0x10)) {
+                if (light == NULL || light->owner != actor) {
+                    freeSlot = find_free_entity_slot();
+                    if (freeSlot != -1) {
+                        light = (AttachedLight *)(uintptr_t)(gEntityPool + freeSlot * 0x5C);
+                        data->lights[i] = light;
+                        light->owner = actor;
+                        light->param48 = light->param18 = lightParam;
+                        light->kind = 6;
+                        light->param10 = *(f32 *)0x203920;
+                        light->param14 = *(f32 *)0x203924;
+                        light->colorR = 0xFF;
+                        light->colorG = 0xFF;
+                        light->colorB = 0xFF;
+                        light->prevX = light->posX;
+                        light->prevY = light->posY;
+                        light->prevZ = light->posZ;
                     }
                 }
-                if (rec != NULL) {
-                    rec->px = obj->pos.x + D_8002DFD8[i].x;
-                    rec->py = obj->pos.y + D_8002DFD8[i].y;
-                    rec->pz = obj->pos.z + D_8002DFD8[i].z;
+                if (light != NULL) {
+                    light->posX = obj->pos.x + gAttachedLightOffsets[i].x;
+                    light->posY = obj->pos.y + gAttachedLightOffsets[i].y;
+                    light->posZ = obj->pos.z + gAttachedLightOffsets[i].z;
                 }
             }
-            if (rec != NULL) {
-                rec->f30 = D_80069738 + 1;
+            if (light != NULL) {
+                light->lastFrame = gFrameCount + 1;
             }
             i++;
         } while (i < 3);
     }
 }
-
