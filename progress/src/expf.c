@@ -1,6 +1,6 @@
 extern f32 D_00102A20;
 
-f32 expf(f32 x)
+f32 func_8011BBC0(f32 x)
 {
     f32 ax;
     f32 sum;
