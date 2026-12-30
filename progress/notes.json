@@ -163128,15 +163128,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:29048765461ba95648dc36607bbdc2fca6daf221192f1843fffaca6c04b43852"
  },
  {
-  "function": "is_sweep_segment_near_sphere",
-  "text": "Not matched. Best C in this session: revision 6444e5899b0cad1c5af7 (score 3912, 65.6%), but the saved best is 3476, so the saved one still stands. Control flow now matches the target: early exit on the distance test against centre D[0..2]; a dot-product clamp s = (q . D[7..9]) * D[24] with s<0 and s>*0x202798 returning 0; the final distance test against the clamped centre returns 1 or 0. Constants: D[3..5] is the first centre, D[6] is added to the u16 radius, and the squared radius is r2 = (rad + D[6])^2. Remaining diffs: the target keeps ~20 intermediate floats in fixed sp slots (sp+0x0..0x44), and its first point loads and cvt order differs. Next step: write the p/q arrays with explicit sp offsets matching the spill slots (p at 0x10/0x14/0x18 and the delta copy at 0x30..0x38), and compute the first centre diff from D[3..5] before the radius load to match the lw order.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795499357.6472921,
-  "score_before": 3476,
-  "score_after": 3476,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c3629698e0a65344a3dbe515340e789bdc33bd90c155b288b70267de3e63c55a"
- },
- {
   "function": "update_camera_texture",
   "text": "Machine draft was malformed (goto into a for-loop, garbled block structure). My clean rewrite scored 5957, worse than the saved best 995, so it was not kept. Target shape: four func_8026E2F4(0x40..0x43) calls OR-ing bits 1/2/4/8 into a flags value held in $s1; then an `(arg0 & 0xFF)==0` test against D_80030E54; then a linear search over an 8-byte table D_8004566C for the flags value; then func_8022C730 indexed via D_80044EA0 (halfword stride 2). Next step: start from the saved 995 candidate and fix the loop/index structure, not a rewrite.",
   "by": "claude-haiku-low-4",
@@ -163155,15 +163146,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:29048765461ba95648dc36607bbdc2fca6daf221192f1843fffaca6c04b43852"
  },
  {
-  "function": "is_sweep_segment_near_sphere",
-  "text": "Compiled saved best baseline 3476 (target 114 insns; candidate 118). Main issue first: target converts s16 xyz to float with sequential mtc1/cvt.s.w/sw at stack offsets 0x20/24/28, then base D_8006A510 in a1, uses fields +0xc etc; candidate uses incorrect D_8006A528 symbol and broad stack f64 temporaries/cvt.d.s. Prior attempt 3912 worse; saved 3476 best. No edits made beyond no-op compile.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795680590.252182,
-  "score_before": 3476,
-  "score_after": 3476,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c3629698e0a65344a3dbe515340e789bdc33bd90c155b288b70267de3e63c55a"
- },
- {
   "function": "transform_segment_to_object_space",
   "text": "Baseline verified 4345 (114 target, 109 yours). Clear first mismatch: target uses arg1 base +0xc for translation, and matrix pointer arg1+0x34 then offsets 0xc/0x18 etc. Candidate's temp_v0 pointer shifted +0x34 but still accesses offsets as if v0 base, effectively incorrect matrix/translation offsets. Try matched compiler profile from handoff (sn-n64-281) before source experiments; one previous f32-array rewrite scored much worse 11640. Main mismatch also f-register allocation (target f1/f2/f3 for vector components vs candidate f4/f6/f8), likely source expression/temporary structure.",
   "by": "codex-gpt-6-luna-low-1",
@@ -163171,23 +163153,6 @@
   "score_before": 12275,
   "score_after": 4345,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:29048765461ba95648dc36607bbdc2fca6daf221192f1843fffaca6c04b43852"
- },
- {
-  "function": "is_sweep_segment_near_sphere",
-  "text": "Shared float base pointer into D_8006A510 improved the fresh score from 2220 to 240 (97.8%; target 114 instructions, candidate 113). The candidate is retained.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795718327.8664544,
-  "score_before": 2220,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c3629698e0a65344a3dbe515340e789bdc33bd90c155b288b70267de3e63c55a"
- },
- {
-  "function": "is_sweep_segment_near_sphere",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released at low effort. Saved candidate (score 240, 114 target insns vs 113) is kept. Open differences: target has swc1 $f8, 0x24($sp) that the candidate lacks; remaining mismatches are mostly register choice and ordering. Untested next step: replace the later temp_f8 reuse with sp20[1] and compile once to check whether the missing 0x24($sp) store appears. Also, the candidate has type errors (incompatible assignment at func.sn.i:201 and :213) that should be fixed before judging the score.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795719377.7994568,
-  "score_before": 240,
-  "score_after": 240
  },
  {
   "function": "transform_segment_to_object_space",
@@ -163217,14 +163182,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:29048765461ba95648dc36607bbdc2fca6daf221192f1843fffaca6c04b43852"
  },
  {
-  "function": "is_sweep_segment_near_sphere",
-  "text": "Still 205 (98.2%) at revision 5a948ce3852b937603fa after 155 automatic trials and 53 attempts across 7 agents. Remaining diff: target has `swc1 $f8,0x24($sp)` that candidate lacks; float-to-int conversion ordering and the 0x2c/0x30 stores look swapped. Next step: reorder the sp20[0..2] initialisation so converted values land in $f8/$f10 first, then compile_and_diff.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795826351.3580866,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "transform_segment_to_object_space",
   "text": "Tried try_local_repairs on revision 3f868e16fdb2238d8a8f (6 variants): record-layout struct for arg1 (+0x58..0x60), temp hoist of first delta, store-run move, operand reorder of arg2[0] sum, const-qualified params, and inline of m[0]. Results: 550 (no change) for struct-layout, const, inline, and temp-hoist variants; 630-700 for the store move and the sum reorder. None improved. Remaining diff is register allocation of the delta/matrix temporaries and the load order of the matrix loads (target starts lwc1 $f1,($a0) then lwc1 $f0,0x58($a1); candidate begins with addiu $sp,-0x10). Next step: start from the structure with the three arg1 delta loads hoisted before the first arg0 load, and try allocation_lever on d[] to match $f1/$f3/$f2 for the delta.",
   "by": "claude-haiku-low-10",
@@ -163241,15 +163198,6 @@
   "score_before": 5653,
   "score_after": 5653,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cc35ad0957dadfadec5d097a681417d9d0dc165315bdd51ac270990ef577f682"
- },
- {
-  "function": "is_sweep_segment_near_sphere",
-  "text": "Recompiled saved candidate (rev d97836ce29ed94f07bac) unchanged: score 205. Same diff: target has swc1 $f8,0x24($sp) and the cvt.s.w results use $f8/$f10 in a different order; the 0x2c/0x30 stores are swapped. Untested next step: reorder the sp20[0..2] init so the converted values land in $f8/$f10 first, then compile_and_diff.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795882930.1462893,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3629698e0a65344a3dbe515340e789bdc33bd90c155b288b70267de3e63c55a"
  },
  {
   "function": "update_camera_texture",
@@ -163605,5 +163553,57 @@
   "created_at": 1796572800.13836,
   "score_before": 30,
   "score_after": 0
+ },
+ {
+  "function": "is_sweep_segment_near_sphere",
+  "text": "Not matched. Best C in this session: revision 6444e5899b0cad1c5af7 (score 3912, 65.6%), but the saved best is 3476, so the saved one still stands. Control flow now matches the target: early exit on the distance test against centre D[0..2]; a dot-product clamp s = (q . D[7..9]) * D[24] with s<0 and s>*0x202798 returning 0; the final distance test against the clamped centre returns 1 or 0. Constants: D[3..5] is the first centre, D[6] is added to the u16 radius, and the squared radius is r2 = (rad + D[6])^2. Remaining diffs: the target keeps ~20 intermediate floats in fixed sp slots (sp+0x0..0x44), and its first point loads and cvt order differs. Next step: write the p/q arrays with explicit sp offsets matching the spill slots (p at 0x10/0x14/0x18 and the delta copy at 0x30..0x38), and compute the first centre diff from D[3..5] before the radius load to match the lw order.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795499357.6472921,
+  "score_before": 3476,
+  "score_after": 3476,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c3629698e0a65344a3dbe515340e789bdc33bd90c155b288b70267de3e63c55a"
+ },
+ {
+  "function": "is_sweep_segment_near_sphere",
+  "text": "Compiled saved best baseline 3476 (target 114 insns; candidate 118). Main issue first: target converts s16 xyz to float with sequential mtc1/cvt.s.w/sw at stack offsets 0x20/24/28, then base D_8006A510 in a1, uses fields +0xc etc; candidate uses incorrect D_8006A528 symbol and broad stack f64 temporaries/cvt.d.s. Prior attempt 3912 worse; saved 3476 best. No edits made beyond no-op compile.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795680590.252182,
+  "score_before": 3476,
+  "score_after": 3476,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c3629698e0a65344a3dbe515340e789bdc33bd90c155b288b70267de3e63c55a"
+ },
+ {
+  "function": "is_sweep_segment_near_sphere",
+  "text": "Shared float base pointer into D_8006A510 improved the fresh score from 2220 to 240 (97.8%; target 114 instructions, candidate 113). The candidate is retained.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795718327.8664544,
+  "score_before": 2220,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c3629698e0a65344a3dbe515340e789bdc33bd90c155b288b70267de3e63c55a"
+ },
+ {
+  "function": "is_sweep_segment_near_sphere",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released at low effort. Saved candidate (score 240, 114 target insns vs 113) is kept. Open differences: target has swc1 $f8, 0x24($sp) that the candidate lacks; remaining mismatches are mostly register choice and ordering. Untested next step: replace the later temp_f8 reuse with sp20[1] and compile once to check whether the missing 0x24($sp) store appears. Also, the candidate has type errors (incompatible assignment at func.sn.i:201 and :213) that should be fixed before judging the score.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795719377.7994568,
+  "score_before": 240,
+  "score_after": 240
+ },
+ {
+  "function": "is_sweep_segment_near_sphere",
+  "text": "Still 205 (98.2%) at revision 5a948ce3852b937603fa after 155 automatic trials and 53 attempts across 7 agents. Remaining diff: target has `swc1 $f8,0x24($sp)` that candidate lacks; float-to-int conversion ordering and the 0x2c/0x30 stores look swapped. Next step: reorder the sp20[0..2] initialisation so converted values land in $f8/$f10 first, then compile_and_diff.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795826351.3580866,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "is_sweep_segment_near_sphere",
+  "text": "Recompiled saved candidate (rev d97836ce29ed94f07bac) unchanged: score 205. Same diff: target has swc1 $f8,0x24($sp) and the cvt.s.w results use $f8/$f10 in a different order; the 0x2c/0x30 stores are swapped. Untested next step: reorder the sp20[0..2] init so the converted values land in $f8/$f10 first, then compile_and_diff.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795882930.1462893,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c3629698e0a65344a3dbe515340e789bdc33bd90c155b288b70267de3e63c55a"
  }
 ]

@@ -1,5 +1,5 @@
-extern f32 gSweepState[64];
-s32 is_sweep_segment_near_sphere(void *arg0)
+extern f32 D_8006A510[64];
+s32 func_80240750(void *arg0)
 {
   f32 sp0[3];
   f32 sp10[3];
@@ -36,7 +36,7 @@ s32 is_sweep_segment_near_sphere(void *arg0)
   temp_f7 = (f32) (*((s16 *) (((char *) arg0) + 0)));
   sp20[0] = temp_f7;
   temp_f8 = (f32) (*((s16 *) (((char *) arg0) + 2)));
-  base = gSweepState;
+  base = D_8006A510;
   sp20[1] = temp_f8;
   temp_f10 = (f32) (*((s16 *) (((char *) arg0) + 4)));
   sp20[2] = temp_f10;
