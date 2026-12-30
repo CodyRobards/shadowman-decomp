@@ -1,6 +1,6 @@
-void collect_vertex_point_lights(void *);
+void build_vertex_light_list(void *);
 void build_instance_lights(void);
-void func_80239864(void *, void *);
+void copy_matrix_3x4(void *, void *);
 void buildRotationMatrix(void *, void *);
 void transform_vector_by_matrix(f32, f32, f32, void *, void *);
 extern f32 gLightDirX;
@@ -20,22 +20,32 @@ extern f32 gVertexDirLightR;
 extern s32 gVertexPointLightCount;
 extern s32 gCamera;
 
-void build_instance_vertex_lights(u8 *arg0) {
-    if ((*(s32 *)(*(u8 **)(arg0 + 0x64) + 0x3C) & 0x7F) == 1) {
+/**
+ * Sets up the per-vertex lighting globals for one model instance. If the
+ * instance's model type (& 0x7F) is 1 it instead rebuilds the frame light list
+ * with build_instance_lights and returns. Otherwise it builds the instance
+ * rotation matrix (copying the default matrix D_8002D330 when the instance is
+ * the camera itself), rotates the negated global light direction by it, stores
+ * the directional color when instance flag bit 3 is set (black otherwise),
+ * stores the ambient color, and collects point lights around the instance when
+ * flag bit 2 is set.
+ */
+void build_instance_vertex_lights(u8 *instance) {
+    if ((*(s32 *)(*(u8 **)(instance + 0x64) + 0x3C) & 0x7F) == 1) {
         build_instance_lights();
         return;
     }
-    if (arg0 != (u8 *)&gCamera) {
-        buildRotationMatrix(arg0 + 0x18, &gInstanceRotationMatrix);
+    if (instance != (u8 *)&gCamera) {
+        buildRotationMatrix(instance + 0x18, &gInstanceRotationMatrix);
     } else {
-        func_80239864(&D_8002D330, &gInstanceRotationMatrix);
+        copy_matrix_3x4(&D_8002D330, &gInstanceRotationMatrix);
     }
     transform_vector_by_matrix(-gLightDirX, -gLightDirY, -gLightDirZ, &gVertexLightDir, &gInstanceRotationMatrix);
-    if (*(u16 *)(arg0 + 0x7E) & 8) {
-        u8 *c = &gDirectionalLightColor;
-        gVertexDirLightR = c[0];
-        gVertexDirLightG = c[1];
-        gVertexDirLightB = c[2];
+    if (*(u16 *)(instance + 0x7E) & 8) {
+        u8 *directionalColor = &gDirectionalLightColor;
+        gVertexDirLightR = directionalColor[0];
+        gVertexDirLightG = directionalColor[1];
+        gVertexDirLightB = directionalColor[2];
     } else {
         gVertexDirLightR = 0.0f;
         gVertexDirLightG = 0.0f;
@@ -43,17 +53,16 @@ void build_instance_vertex_lights(u8 *arg0) {
     }
     gVertexPointLightCount = 0;
     {
-        u8 *d = &gAmbientColor;
-        u8 blue;
-        s32 update;
-        gVertexAmbientR = d[0];
-        gVertexAmbientG = d[1];
-        blue = d[2];
-        update = *(u16 *)(arg0 + 0x7E) & 4;
-        gVertexAmbientB = blue;
-        if (update) {
-            collect_vertex_point_lights(arg0);
+        u8 *ambientColor = &gAmbientColor;
+        u8 ambientBlue;
+        s32 wantsPointLights;
+        gVertexAmbientR = ambientColor[0];
+        gVertexAmbientG = ambientColor[1];
+        ambientBlue = ambientColor[2];
+        wantsPointLights = *(u16 *)(instance + 0x7E) & 4;
+        gVertexAmbientB = ambientBlue;
+        if (wantsPointLights) {
+            build_vertex_light_list(instance);
         }
     }
 }
-

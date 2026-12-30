@@ -18,7 +18,7 @@ void update_input_state(s32 *);
 void update_object_zone_triggers();
 void func_8025349C();
 void func_802534B0();
-void func_8025C2B0();
+void setup_level_camera_and_actors();
 void update_active_model_actor_lists();
 void func_80274CD0(S_D_209890 *);
 void set_active_model();
@@ -63,7 +63,7 @@ void update_frame_phase1(void)
   u8 *contacts;
   if (D_800305F8 == 1)
   {
-    func_8025C2B0();
+    setup_level_camera_and_actors();
   }
   if (((D_800305B0 == 0) && (gOverlayEffectAngle >= 5)) && (D_800458F0 == 0))
   {

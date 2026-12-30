@@ -90,7 +90,7 @@ void set_flag(s32);
 void func_802BDFA8(f32, f32, f32);
 void update_camera_underwater_state(f32, f32, f32);
 void update_camera_texture(s32);
-void func_802BF8EC(void);
+void spawn_camera_attached_objects(void);
 void load_camera_model(void);
 void update_underwater_effect_channel(void);
 void set_active_model(s32, s32, s32);
@@ -128,7 +128,7 @@ void func_802BFE08(void)
         gMotionAccum.flags = 0;
     } else {
         gCameraObjectEnabled = 1;
-        func_802BF8EC();
+        spawn_camera_attached_objects();
         if (gCameraViewTable[gCameraViewIndex].index != -1) index = gCameraViewTable[gCameraViewIndex].index;
         else index = D_80044EA0[D_8007DB79];
         gMotionAccum.flags = D_8004566C[D_8007DB79];

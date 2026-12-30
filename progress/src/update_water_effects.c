@@ -15,7 +15,7 @@ typedef struct {
 extern s32 gCameraEventFlags, gSplashDone, D_80044FB8;
 extern f32 gWaterLevel;
 extern s32 gWaterFxActive, gCameraInWater, D_80072BD0, gCameraMotionJointIndex;
-extern f32 D_800754F0, gCameraPosY;
+extern f32 gWaterSurfaceHeightFromCamera, gCameraPosY;
 extern u8 gCameraMotion[];
 extern u16 gCameraMotionMode;
 extern WaterObject gCamera;
@@ -33,7 +33,7 @@ void spawn_effect_once(s32, s32);
 
 /**
  * Per-frame water update for the camera. While the camera sits inside a level
- * water volume it keeps D_800754F0 (water surface height measured from the
+ * water volume it keeps gWaterSurfaceHeightFromCamera (water surface height measured from the
  * camera, the value camera_under_water tests) up to date, watches two points of
  * the motion rig for submersion so it can play the entry and exit water sounds
  * and throw spray at the surface, scatters an occasional droplet on the surface
@@ -47,9 +47,9 @@ void update_water_effects(void) {
 
     if (gCameraInWater != 0) {
         if (D_80044FB8 == 0) {
-            D_800754F0 = (gWaterLevel - gCameraPosY) + (*(const f32 *)0x20DF30);
+            gWaterSurfaceHeightFromCamera = (gWaterLevel - gCameraPosY) + (*(const f32 *)0x20DF30);
         } else {
-            D_800754F0 = (gWaterLevel - gCamera.unk04) + (*(const f32 *)0x20DF34);
+            gWaterSurfaceHeightFromCamera = (gWaterLevel - gCamera.unk04) + (*(const f32 *)0x20DF34);
         }
         localOrigin.x = localOrigin.y = localOrigin.z = 0.0f;
         transform_motion_point(gCameraMotion, D_80072BD0, &localOrigin, &nodePos);
@@ -88,7 +88,7 @@ void update_water_effects(void) {
         }
     } else {
         gSplashDone = 0;
-        D_800754F0 = (*(const f32 *)0x20DF44);
+        gWaterSurfaceHeightFromCamera = (*(const f32 *)0x20DF44);
         if (gUnderwater != 0) {
             playSound(0xBE, &gCameraPos, 0);
         }

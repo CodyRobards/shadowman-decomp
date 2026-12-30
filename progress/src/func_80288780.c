@@ -65,7 +65,7 @@ s32 attempt_actor_attack(s32);
 s32 func_8026F8FC(void);
 s32 try_start_actor_attack(f32, s32);
 void set_actor_state(u8);
-s32 func_80270430(s32);
+s32 advance_actor_to_target_node(s32);
 void func_802705B8(s32);
 void apply_actor_damage(void);
 void func_80271370(void);
@@ -89,7 +89,7 @@ s32 func_80275468(s16);
 void func_802754B0(void);
 void func_80275B40(s32, s32, s32, s32);
 void func_80275B84(s32, f32);
-void func_80277400(s32);
+void turn_body_toward_actor_yaw(s32);
 void actor_attack_nearest_visible_node(s32);
 s32 set_state_if_anim_done(s32);
 f32 get_actor_yaw_difference(void);
@@ -168,12 +168,12 @@ Lcase4:
  remaining_web = ~0x8000; sep_remaining_web = (actor->unk44) & remaining_web; remaining_web = sep_remaining_web; actor->unk44 = remaining_web; }
     ready = func_80275244(actor);
     do { if (ready == 1) {
-        updated = func_80270430(4);
+        updated = advance_actor_to_target_node(4);
         if (updated == ready && (u8)func_80275468(gActor->unk16) == updated) {
             set_actor_state(0x15);
         }
     } else {
-        func_80270430(4);
+        advance_actor_to_target_node(4);
     } } while (0);
     actor = gActor;
     if (actor->unk3C == 3) {
@@ -235,7 +235,7 @@ Lcase9:
     } else {
         func_80275B40(0x18, 0x16, 0x16, 0x4B);
     }
-    func_80277400(2);
+    turn_body_toward_actor_yaw(2);
     if (gActor->unk3C == 3) {
         return;
     }
@@ -267,7 +267,7 @@ Lcase14:
     } else {
         play_actor_anim(0x15, 0x64);
     }
-    func_80277400(2);
+    turn_body_toward_actor_yaw(2);
     return;
 Lcase15:
     actor = gActor;
@@ -288,7 +288,7 @@ Lcase17:
     set_state_if_anim_done(2);
     goto Ldone;
 Lcase21:
-    func_80277400(0x13);
+    turn_body_toward_actor_yaw(0x13);
     goto Ldone;
 Ldone:
     accumulate_actor_velocity_and_move();

@@ -83,7 +83,7 @@ void func_80291AC8(s32);
 u8 actor_try_start_attack(s32, s32);
 u8 try_commit_actor_attack(s32);
 void play_actor_anim(s32, s32);
-void func_80270430(s32);
+void advance_actor_to_target_node(s32);
 void commit_actor_attack(s32);
 void func_802747B0(void *, s32);
 u8 attempt_actor_attack(s32);
@@ -92,7 +92,7 @@ void func_802705B8(s32);
 void actor_attack_nearest_visible_node(s32);
 void func_80274A90(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
-void func_80277400(s32);
+void turn_body_toward_actor_yaw(s32);
 void func_80271370(void);
 void func_80271F04(s32, s32, s32);
 s32 randomNext(void);
@@ -197,7 +197,7 @@ void func_80290BE0(void) {
             gActor->f20 = s;
         }
         play_actor_anim(0x18, 0x7D);
-        func_80270430(4);
+        advance_actor_to_target_node(4);
         {
             Obj *p = gActor;
             if (p->f94 == 0) break;
@@ -237,7 +237,7 @@ void func_80290BE0(void) {
         break;
     case 5:
         func_80275B40(0x18, 0x18, 0x18, 0x4B);
-        func_80277400(2);
+        turn_body_toward_actor_yaw(2);
         if (gActor->f3C == 3) return;
         break;
     case 16:
@@ -248,7 +248,7 @@ void func_80290BE0(void) {
         return;
     case 15:
         play_actor_anim(0x1F, 0x64);
-        func_80277400(2);
+        turn_body_toward_actor_yaw(2);
         return;
     case 14:
         if (gActor->f10C[2] == 0x19) {
@@ -269,7 +269,7 @@ void func_80290BE0(void) {
     case 6:
         func_802916D8();
         func_80275B40(0x18, 0x18, 0x18, 0x4B);
-        func_80277400(0xA);
+        turn_body_toward_actor_yaw(0xA);
         if (gActor->f3B != 0xA) return;
         {
             s32 v = randomNext();
@@ -326,7 +326,7 @@ L27C:
         break;
     case 24:
         func_80275B40(0x18, 0x18, 0x18, 0x4B);
-        func_80277400(0x17);
+        turn_body_toward_actor_yaw(0x17);
         if (gActor->f3B != 0x17) return;
         force_play_actor_anim(0x20, 0x64);
         gActor->fC4 = (f32)((randomNext() & 0x1FF) + 0x1FF);

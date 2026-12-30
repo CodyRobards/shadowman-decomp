@@ -9,12 +9,12 @@ extern const f32 D_00102870;
 f32 math_cos(f32);
 f32 math_sin(f32);
 
-FftTables *build_fft_tables(s32 n) {
-    FftTables *t;
+/* Builds the static FFT tables for transform length n: cos/sin twiddles (sin negated) for the first n/2 bins at angles i*2pi/n, and the bit-reversal permutation (identity, then swapped by the incremental revIndex algorithm) used by fft_transform; records n and returns the shared storage. */ FftTables *build_fft_tables(s32 n) {
+    FftTables *tables;
     s32 i;
     
-    s32 j;
-    s32 m;
+    s32 revIndex;
+    s32 len;
     s32 temp;
     s32 *index;
     f32 angle;
@@ -22,7 +22,7 @@ FftTables *build_fft_tables(s32 n) {
     s32 __repair_half_1;
     s32 twice;
     half = n >> 1;
-    t = &gFftTableStorage;
+    tables = &gFftTableStorage;
 
     loop_goto_1:
     {
@@ -34,8 +34,8 @@ FftTables *build_fft_tables(s32 n) {
             count = (f32)n;
             do {
                 angle = (f32)i * circle / count;
-                t->cosTable[i] = math_cos(angle);
-                t->sinTable[i] = -math_sin(angle);
+                tables->cosTable[i] = math_cos(angle);
+                tables->sinTable[i] = -math_sin(angle);
                 i++;
             } while (i < half);
         }
@@ -45,26 +45,26 @@ FftTables *build_fft_tables(s32 n) {
         goto loop_goto_1;
     }
     __repair_half_1 = 0;
-    index = t->index;
+    index = tables->index;
     twice = n << 1;
     for (; __repair_half_1 < n; __repair_half_1++) {
         index[__repair_half_1] = __repair_half_1;
     }
-    j = 1;
+    revIndex = 1;
     for (__repair_half_1 = 1; __repair_half_1 <= twice; __repair_half_1 += 2) {
-        if (j > __repair_half_1) {
-            temp = index[(j - 1) / 2];
-            index[(j - 1) / 2] = index[(__repair_half_1 - 1) / 2];
+        if (revIndex > __repair_half_1) {
+            temp = index[(revIndex - 1) / 2];
+            index[(revIndex - 1) / 2] = index[(__repair_half_1 - 1) / 2];
             index[(__repair_half_1 - 1) / 2] = temp;
         }
-        m = n;
-        while (m >= 2 && j > m) {
-            j -= m;
-            m >>= 1;
+        len = n;
+        while (len >= 2 && revIndex > len) {
+            revIndex -= len;
+            len >>= 1;
         }
-        j += m;
+        revIndex += len;
     }
-    t->n = n;
-    return t;
+    tables->n = n;
+    return tables;
 }
 

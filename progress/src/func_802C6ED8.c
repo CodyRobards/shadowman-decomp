@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-s32 func_80265464();                                /* extern */
+s32 camera_water_depth_above_first_limit();                                /* extern */
 M2C_UNK start_camera_held_motion();                            /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK func_802C37BC();                            /* extern */
@@ -30,7 +30,7 @@ void func_802C6ED8(void) {
     update_camera_ground_contact();
     update_camera_underwater_motion();
     start_camera_held_motion();
-    if (func_80265464() != 0) {
+    if (camera_water_depth_above_first_limit() != 0) {
         start_motion(&gCamera, &gCameraMotion, 0x31, 0xA, 0x28, 2);
     }
 }

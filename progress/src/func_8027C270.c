@@ -70,7 +70,7 @@ void accumulate_actor_velocity_and_move(void);
 void func_8027CBC8(void);
 void play_actor_state_animation(s32, s32, s32, s32);
 void func_802705B8(s32);
-void func_80277400(s32);
+void turn_body_toward_actor_yaw(s32);
 f64 fabs(f64);
 
 void func_8027C270(void) {
@@ -145,7 +145,7 @@ void func_8027C270(void) {
         gActor->m54 = 10;
         break;
     case 5:
-        func_80277400(2);
+        turn_body_toward_actor_yaw(2);
         break;
     case 3:
         turn_body_yaw((f32)(randomNext() & 7));

@@ -1,3 +1,3 @@
-extern float D_800754F0;
-int camera_under_water(void) { float b = D_800754F0; return *(float*)0x20DEBC < b; }
+extern float gWaterSurfaceHeightFromCamera;
+int camera_under_water(void) { float b = gWaterSurfaceHeightFromCamera; return *(float*)0x20DEBC < b; }
 

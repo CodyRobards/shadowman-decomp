@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802255C0();                            /* extern */
+M2C_UNK set_pending_other_mode_l_bit_0x40();                            /* extern */
 extern s8 gCurrentViewChanged;
 extern s32 gCurrentView;
 extern s32 D_80074C44;
 
 void func_8025FB40(void) {
-    func_802255C0();
+    set_pending_other_mode_l_bit_0x40();
     gCurrentViewChanged = 1;
     gCurrentView = D_80074C44;
 }

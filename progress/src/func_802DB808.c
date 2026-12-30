@@ -10,7 +10,7 @@ void func_80222C6C(VtxB808 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, 
 void func_80222D10(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
-void func_80239864(f32 *, f32 *);
+void copy_matrix_3x4(f32 *, f32 *);
 TexB808 *acquireObject(s32);
 extern TexB808 *gLoadedObject;
 extern f32 D_8002D330[];
@@ -46,7 +46,7 @@ void func_802DB808(u8 alpha)
 
     gLoadedObject = acquireObject(0x4A);
     push_view_matrix(gView->mtx);
-    func_80239864(D_8002D330, gView->mtx);
+    copy_matrix_3x4(D_8002D330, gView->mtx);
     shade = shadeStep = alpha >> 2;
     origin.x = -177.5f;
     origin.y = 240.0f;

@@ -27,7 +27,7 @@ extern s32 gFrameTicks;
 extern f32 gWaterLevel;
 extern s32 D_80072BD0;
 extern f32 gFrameDelta;
-extern f32 D_800754F0;
+extern f32 gWaterSurfaceHeightFromCamera;
 extern u8 gCameraMotion[];
 extern S75568 gCamera;
 /**
@@ -57,7 +57,7 @@ void update_camera_from_input(f32 inputScale)
   {
     V3 motionIn;
     V3 motionOut;
-    D_800754F0 = (gWaterLevel - gCamera.unk28) + (*((f32 *) 0x218720));
+    gWaterSurfaceHeightFromCamera = (gWaterLevel - gCamera.unk28) + (*((f32 *) 0x218720));
     motionIn.x = (motionIn.y = (motionIn.z = 0.0f));
     transform_motion_point(gCameraMotion, D_80072BD0, &motionIn, &motionOut);
     if (motionOut.y < (gWaterLevel - (*((f32 *) 0x218724))))

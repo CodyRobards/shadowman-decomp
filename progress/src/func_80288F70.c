@@ -58,14 +58,14 @@ s32 try_start_actor_attack(f32, s32);
 s32 actor_try_start_attack(s32, s32);
 s32 try_commit_actor_attack(s32);
 s32 func_80275C34(s32, s32);
-void func_80270430(s32);
+void advance_actor_to_target_node(s32);
 void try_record_aim_or_commit_attack(s32, f32);
 void func_80274000(f32, f32, s32);
 void func_802705B8(s32);
 void actor_attack_nearest_visible_node(s32);
 void func_80274A90(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
-void func_80277400(s32);
+void turn_body_toward_actor_yaw(s32);
 void func_802747B0(void *, s32);
 s32 try_actor_attack(u8, f32);
 s32 set_state_if_anim_done(s32);
@@ -143,7 +143,7 @@ void func_80288F70(void) {
         if ((u8)func_80275C34(9, 0x4B) == 1) {
             return;
         }
-        func_80270430(4);
+        advance_actor_to_target_node(4);
         if (gActor->unk3C == 3) {
             if (gActor->unk10) {
                 play_actor_anim(4, 0x7D);
@@ -171,7 +171,7 @@ void func_80288F70(void) {
         break;
     case 5:
         func_80275B40(4, 0x13, 0x13, 0x4B);
-        func_80277400(2);
+        turn_body_toward_actor_yaw(2);
         if (gActor->unk3C == 3) {
             return;
         }
@@ -208,7 +208,7 @@ void func_80288F70(void) {
         return;
     case 15:
         play_actor_anim(5, 0x64);
-        func_80277400(2);
+        turn_body_toward_actor_yaw(2);
         return;
     case 14:
         if (gActor->unk10C->unk04 == 0x1C) {
@@ -223,11 +223,11 @@ void func_80288F70(void) {
         func_80274204(2);
         break;
     case 21:
-        func_80277400(0x13);
+        turn_body_toward_actor_yaw(0x13);
         break;
     case 6:
         func_80275B40(4, 0x13, 0x13, 0x4B);
-        func_80277400(0xA);
+        turn_body_toward_actor_yaw(0xA);
         break;
     case 10:
         gActor->unk54 = 0xA;

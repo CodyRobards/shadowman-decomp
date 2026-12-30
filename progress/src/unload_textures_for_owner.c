@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_texture_heap_slots_for_owner();                            /* extern */
 
-void func_8022AD94(void) {
+void unload_textures_for_owner(void) {
     free_texture_heap_slots_for_owner();
 }
 

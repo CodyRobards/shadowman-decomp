@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK set_actor_state(s32);            /* extern */
-M2C_UNK func_80277400(u8);                          /* extern */
+M2C_UNK turn_body_toward_actor_yaw(u8);                          /* extern */
 M2C_UNK commit_actor_attack(u8, void *, s32);             /* extern */
 extern s32 gNodes;
 extern u8 D_80052777;
@@ -21,23 +21,28 @@ extern void *gBody;
 extern void *gActor;
 
 typedef struct { unsigned char pad_0[22]; unsigned short field_16; unsigned char pad_18[2]; short field_1A; unsigned char pad_1C[4]; short field_20; short field_22; unsigned char pad_24[23]; unsigned char field_3B; unsigned char field_3C; unsigned char pad_3D[7]; int field_44; int field_48; unsigned char pad_4C[8]; unsigned char field_54; unsigned char pad_55[27]; float field_70; float field_74; float field_78; } __repair_record_D_8007AFF8;
-s32 func_80270430(s32 arg0) {
-    f32 temp_fv1;
-    s16 temp_v1;
-    s32 var_a0;
-    u16 temp_v0;
+/**
+ * Advances the current actor toward its target path node. In mode 3 it loads that node's position as
+ * the destination, arriving (switching to nextState and returning 1) when close enough, otherwise
+ * attacking and turning toward it; in other modes it counts down a cooldown first.
+ */
+s32 advance_actor_to_target_node(s32 nextState) {
+    f32 targetZ;
+    s16 nodeIndex;
+    s32 nextStateByte;
+    u16 nodeIndexU16;
 
     if (((__repair_record_D_8007AFF8*)gActor)->field_3C == 3) {
-        temp_v1 = ((__repair_record_D_8007AFF8*)gActor)->field_1A;
-        ((__repair_record_D_8007AFF8*)gActor)->field_70 = (f32) M2C_FIELD(((temp_v1 * 0x34) + gNodes), f32 *, 4);
+        nodeIndex = ((__repair_record_D_8007AFF8*)gActor)->field_1A;
+        ((__repair_record_D_8007AFF8*)gActor)->field_70 = (f32) M2C_FIELD(((nodeIndex * 0x34) + gNodes), f32 *, 4);
         ((__repair_record_D_8007AFF8*)gActor)->field_74 = (f32) M2C_FIELD((((((__repair_record_D_8007AFF8*)gActor)->field_1A) * 0x34) + gNodes), f32 *, 8);
-        temp_fv1 = M2C_FIELD((((((__repair_record_D_8007AFF8*)gActor)->field_1A) * 0x34) + gNodes), f32 *, 0xC);
-        ((__repair_record_D_8007AFF8*)gActor)->field_78 = temp_fv1;
-        if ((fabsf(M2C_FIELD(gBody, f32 *, 0x24) - ((__repair_record_D_8007AFF8*)gActor)->field_70) + fabsf(M2C_FIELD(gBody, f32 *, 0x2C) - temp_fv1)) < *(f32 *)0x213F4C) {
-            temp_v0 = (u16) ((__repair_record_D_8007AFF8*)gActor)->field_1A;
-            ((__repair_record_D_8007AFF8*)gActor)->field_16 = temp_v0;
-            var_a0 = arg0 & 0xFF;
-            if ((s16) temp_v0 == ((__repair_record_D_8007AFF8*)gActor)->field_20) {
+        targetZ = M2C_FIELD((((((__repair_record_D_8007AFF8*)gActor)->field_1A) * 0x34) + gNodes), f32 *, 0xC);
+        ((__repair_record_D_8007AFF8*)gActor)->field_78 = targetZ;
+        if ((fabsf(M2C_FIELD(gBody, f32 *, 0x24) - ((__repair_record_D_8007AFF8*)gActor)->field_70) + fabsf(M2C_FIELD(gBody, f32 *, 0x2C) - targetZ)) < *(f32 *)0x213F4C) {
+            nodeIndexU16 = (u16) ((__repair_record_D_8007AFF8*)gActor)->field_1A;
+            ((__repair_record_D_8007AFF8*)gActor)->field_16 = nodeIndexU16;
+            nextStateByte = nextState & 0xFF;
+            if ((s16) nodeIndexU16 == ((__repair_record_D_8007AFF8*)gActor)->field_20) {
                 ((__repair_record_D_8007AFF8*)gActor)->field_20 = -1;
             }
             ((__repair_record_D_8007AFF8*)gActor)->field_22 = -1;
@@ -45,18 +50,18 @@ s32 func_80270430(s32 arg0) {
             goto block_8;
         }
         ((__repair_record_D_8007AFF8*)gActor)->field_44 = (s32) (((__repair_record_D_8007AFF8*)gActor)->field_44 | 0x40);
-        commit_actor_attack(((__repair_record_D_8007AFF8*)gActor)->field_3B, gActor, arg0);
-        func_80277400(((__repair_record_D_8007AFF8*)gActor)->field_3B);
+        commit_actor_attack(((__repair_record_D_8007AFF8*)gActor)->field_3B, gActor, nextState);
+        turn_body_toward_actor_yaw(((__repair_record_D_8007AFF8*)gActor)->field_3B);
         return 0;
     }
     ((__repair_record_D_8007AFF8*)gActor)->field_54 = (u8) (((__repair_record_D_8007AFF8*)gActor)->field_54 - D_80052777);
     if ((s8) ((__repair_record_D_8007AFF8*)gActor)->field_54 > 0) {
         return 0;
     } else {
-        var_a0 = arg0 & 0xFF;
+        nextStateByte = nextState & 0xFF;
         ((__repair_record_D_8007AFF8*)gActor)->field_48 = (s32) (((__repair_record_D_8007AFF8*)gActor)->field_48 & ~0x200);
 block_8:
-        set_actor_state(var_a0);
+        set_actor_state(nextStateByte);
         return 1;
     }
 }

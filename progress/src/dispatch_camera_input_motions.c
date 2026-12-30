@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-s32 func_80265464();                                /* extern */
-s32 func_802654BC();                                /* extern */
+s32 camera_water_depth_above_first_limit();                                /* extern */
+s32 camera_water_depth_above_second_limit();                                /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK pan_camera_with_stick(f32);                         /* extern */
 M2C_UNK try_snap_camera_yaw_to_target();                            /* extern */
@@ -23,17 +23,17 @@ extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
-void func_802C6748(void) {
+void dispatch_camera_input_motions(void) {
     if (((gInputHeld & 0x24) == 0x24) || (gInputHeld & 0x800000)) {
         start_motion(&gCamera, &gCameraMotion, 0xAB, 0xA, 0x2D, 2);
     }
     if (((gInputHeld & 0x28) == 0x28) || (gInputHeld & 0x01000000)) {
         start_motion(&gCamera, &gCameraMotion, 0xAA, 0xA, 0x2D, 2);
     }
-    if (func_80265464() == 0) {
+    if (camera_water_depth_above_first_limit() == 0) {
         start_motion(&gCamera, &gCameraMotion, 4, 0xA, 0x2D, 2);
     }
-    if (func_802654BC() != 0) {
+    if (camera_water_depth_above_second_limit() != 0) {
         start_motion(&gCamera, &gCameraMotion, 0x23, 0xA, 0x2D, 2);
     }
     try_snap_camera_yaw_to_target();

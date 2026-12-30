@@ -23,20 +23,26 @@ void set_actor_state(s32);
 void func_802700F8(f32, f32, f32, s32, s32);
 void restore_current_actor(void);
 
-void func_80280700(void) {
-    State0700 *state;
-    Obj0700 *obj;
-    u32 i;
+/* Initialize the current actor: play anim 0, give it a random facing angle
+ * and the fixed origin floats at 0x214A2C/0x214A30, set its timer and state
+ * flags, switch to state 2, then spawn type-1 children at the body position
+ * (count+1 of them) and reset the child count to 1. The current actor/body
+ * pointers are saved and restored around the spawn loop. The callee
+ * func_802700F8 (spawn_actor_at_body) spawns an actor at the body position. */
+void init_actor_and_spawn_children(void) {
+    State0700 *savedActor;
+    Obj0700 *savedBody;
+    u32 childIndex;
 
     set_current_actor();
     force_play_actor_anim(0, 0);
     {
         f32 angle = randomNext() % 360;
-        f32 a = *(f32 *)0x214A2C;
-        f32 b = *(f32 *)0x214A30;
+        f32 originX = *(f32 *)0x214A2C;
+        f32 originZ = *(f32 *)0x214A30;
         gBody->angle = angle;
-        gActor->unkB0 = a;
-        gActor->unkBC = b;
+        gActor->unkB0 = originX;
+        gActor->unkBC = originZ;
         gActor->timer = 0xC;
     }
     gActor->unk90 = 0;
@@ -46,17 +52,16 @@ void func_80280700(void) {
     set_actor_state(2);
     gActor->flags &= ~0x08000000;
     if (gActor->count != 0) {
-        state = gActor;
-        obj = gBody;
-        i = 0;
+        savedActor = gActor;
+        savedBody = gBody;
+        childIndex = 0;
         do {
             func_802700F8(0.0f, 0.0f, 0.0f, 1, 0);
-            i++;
-        } while (gActor->count >= i);
+            childIndex++;
+        } while (gActor->count >= childIndex);
         gActor->count = 1;
-        gBody = obj;
-        gActor = state;
+        gBody = savedBody;
+        gActor = savedActor;
     }
     restore_current_actor();
 }
-

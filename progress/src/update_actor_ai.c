@@ -43,8 +43,8 @@ void func_80273BCC(void); void accumulate_actor_velocity_and_move(void); void ap
 u8 func_8026F8FC(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void get_actor_yaw_difference(Entity *);
 void func_80275B84(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 try_commit_actor_attack(s32); u8 actor_try_start_attack(s32, s32);
-void func_80270430(s32); void func_802705B8(s32); void actor_attack_nearest_visible_node(s32); void func_80275B40(s32, s32, s32, s32);
-void func_80277400(s32); void commit_actor_attack(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
+void advance_actor_to_target_node(s32); void func_802705B8(s32); void actor_attack_nearest_visible_node(s32); void func_80275B40(s32, s32, s32, s32);
+void turn_body_toward_actor_yaw(s32); void commit_actor_attack(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
 u8 try_actor_attack(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
 void try_record_actor_aim(s32, f32); u8 actor_sweep_ahead_and_maybe_attack(f32);
 
@@ -99,7 +99,7 @@ void update_actor_ai(void) {
         gActor->flags &= ~0x8000;
         play_actor_anim(9, 75);
         if (try_commit_actor_attack(6) != 1 && actor_try_start_attack(7, gWeaponInfo[gActor->kind].unk10) != 1) {
-            func_80270430(4);
+            advance_actor_to_target_node(4);
         }
         break;
     case 16:
@@ -117,7 +117,7 @@ void update_actor_ai(void) {
         return;
     case 5:
         func_80275B40(9, 9, 9, 75);
-        func_80277400(2);
+        turn_body_toward_actor_yaw(2);
         if (gActor->state == 2) {
             gActor->unk94 = 0;
             if (gActor->unk16 == gCameraGoalNode) {
@@ -137,7 +137,7 @@ void update_actor_ai(void) {
         func_802747B0(D_80034650, 3);
         break;
     case 22:
-        func_80277400(23);
+        turn_body_toward_actor_yaw(23);
         break;
     case 23:
         play_actor_anim(5, 0);
@@ -188,10 +188,10 @@ void update_actor_ai(void) {
     case 15:
         play_actor_anim(9, 0);
         gActor->timer = 40;
-        func_80277400(2);
+        turn_body_toward_actor_yaw(2);
         return;
     case 6:
-        func_80277400(10);
+        turn_body_toward_actor_yaw(10);
         return;
     case 10:
         try_record_actor_aim(2, dist);

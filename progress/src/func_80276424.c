@@ -19,7 +19,7 @@ M2C_UNK reset_contact_entry_count();                            /* extern */
 M2C_UNK begin_contact_query(void *, s32);                 /* extern */
 M2C_UNK push_view_matrix(void *);              /* extern */
 M2C_UNK pop_view_matrix(void *);                      /* extern */
-M2C_UNK func_80239864(M2C_UNK *, void *);           /* extern */
+M2C_UNK copy_matrix_3x4(M2C_UNK *, void *);           /* extern */
 M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK draw_object_model(void *);              /* extern */
 M2C_UNK advance_object_animation(void *);                      /* extern */
@@ -292,7 +292,7 @@ part2:
             }
             push_view_matrix(a->mtx);
             buildYawMatrix(a->m1C);
-            func_80239864(&gYawMatrix, a->mtx);
+            copy_matrix_3x4(&gYawMatrix, a->mtx);
             a->mtx[9] = a->pos[0];
             a->mtx[10] = a->pos[1];
             a->mtx[11] = a->pos[2];

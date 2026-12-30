@@ -27,7 +27,7 @@ s32 randomNext(void);
 void set_actor_state(u8);
 void play_actor_anim(s32, s32);
 void commit_actor_attack(s32);
-s32 func_80277400(u8);
+s32 turn_body_toward_actor_yaw(u8);
 
 extern f32 D_8005E9E0[];
 extern void *gBody;
@@ -141,7 +141,7 @@ s32 __repair_result_mode;
         actor_2 = gActor;
         actor_2->turn = 0;
         actor_2->turnsLeft = __repair_result_mode % 25 + 25;
-        func_80277400(25);
+        turn_body_toward_actor_yaw(25);
         break;
     case 3: case 15:
         if (gActor->cooldown-- <= 0.0f)

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gPendingOtherModeLMask;
 
-void func_802255C0(void) {
+void set_pending_other_mode_l_bit_0x40(void) {
     gPendingOtherModeLMask |= 0x40;
 }
 

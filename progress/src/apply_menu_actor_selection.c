@@ -36,7 +36,7 @@ extern s32 gLevelId;
 extern s16 gQueuedInput;
 extern s32 gInputPressed;
 extern Unk2DBD0 gActorSlots[];
-void func_802255C0(void);
+void set_pending_other_mode_l_bit_0x40(void);
 void call_effect_channel_handler(s32, s32);
 void set_slot_actor(s32, s32);
 void request_actor_scene(s32, s32, s32);
@@ -50,7 +50,7 @@ void apply_menu_actor_selection(void)
     s32 *__base_D_80074C3C;
     Level *__base_D_209890;
   s32 levelMode;
-  func_802255C0();
+  set_pending_other_mode_l_bit_0x40();
   gCurrentViewChanged = 1;
   gCurrentView = D_80074C44;
   call_effect_channel_handler(4, -0x7530);

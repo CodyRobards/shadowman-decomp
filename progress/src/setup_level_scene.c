@@ -21,7 +21,7 @@ s32 func_8026E9E0(void);
 void call_effect_channel_handler(s32, s32);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void func_80275FB8(void);
-void func_8025C2B0(void);
+void setup_level_camera_and_actors(void);
 void waitPiDmaDone(void);
 void func_80107D8C(s32, s32, s32, s32);
 void set_active_model(s32, s32, s32);
@@ -50,7 +50,7 @@ void setup_level_scene(void) {
         start_screen_fade(1, 0x1E, 0, 0, 0);
         func_80275FB8();
         if (gEntryTotals[1] == -1) {
-            func_8025C2B0();
+            setup_level_camera_and_actors();
             return;
         }
         waitPiDmaDone();

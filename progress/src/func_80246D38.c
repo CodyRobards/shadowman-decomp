@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8022AD04(M2C_UNK *, M2C_UNK);          /* extern */
-M2C_UNK func_8022AD94(s32);                         /* extern */
+M2C_UNK unload_textures_for_owner(s32);                         /* extern */
 M2C_UNK sweep_texture_slots(M2C_UNK);                     /* extern */
 M2C_UNK load_camera_model();                            /* extern */
 extern M2C_UNK D_25EB34;
@@ -30,7 +30,7 @@ void func_80246D38(void) {
     }
     gCurrentViewChanged = 1;
     gCurrentView = &D_25EB34;
-    func_8022AD94(gLoadedMenuObject);
+    unload_textures_for_owner(gLoadedMenuObject);
     func_8022AD04(&D_8002D5B0, 0x3E);
     sweep_texture_slots(1);
 }

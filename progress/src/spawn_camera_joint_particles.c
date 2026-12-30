@@ -9,7 +9,7 @@ extern s32 gWaterLevel;
 extern s32 D_80072BD4;
 extern s32 D_80072BD8;
 extern s32 gCameraMotionJointIndex;
-extern f32 D_800754F0;
+extern f32 gWaterSurfaceHeightFromCamera;
 extern s32 gCameraMotion;
 extern Player gCamera;
 
@@ -32,7 +32,7 @@ void spawn_camera_joint_particles(u32 count) {
     for (i = 0; i < n; i++) {
         offset.x = offset.y = offset.z = 0.0f;
         transform_motion_point(&gCameraMotion, bones[i], &offset, &joint);
-        if (D_800754F0 + (gCamera.pos.y - joint.y) - 93.0f > 0.0f) {
+        if (gWaterSurfaceHeightFromCamera + (gCamera.pos.y - joint.y) - 93.0f > 0.0f) {
             for (j = 0; j < each; j++) {
                 pos.x = joint.x + randomOffset(0.64f);
                 pos.y = joint.y + randomOffset(0.64f);

@@ -8,7 +8,7 @@ void set_actor_state(s32);
 void turn_body_yaw(f32);
 f32 func_802712B0(f32, f32);
 
-s32 func_80277400(u8 arg0) {
+s32 turn_body_toward_actor_yaw(u8 arg0) {
     E212078 *tbl = gWeaponInfo;
     E212078 *ent = &tbl[gActor->b40];
     s8 limit = ent->sD;
