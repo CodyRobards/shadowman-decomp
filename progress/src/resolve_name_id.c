@@ -2,7 +2,7 @@ struct Entry { s32 key; s16 value; s16 pad; };
 extern s32 func_8026D7D0(void *);
 extern void func_8011BFE0(void);
 
-s16 func_80228FE0(char *name, struct Entry *table)
+s16 resolve_name_id(char *name, struct Entry *table)
 {
     s32 key;
     u16 i = 0;

@@ -7,7 +7,7 @@ extern void func_8026E43C(s32);
 extern void func_8025FFF4(void);
 extern s32 D_800305B8;
 extern s32 gQueuedActors;
-extern s32 D_80045BBC;
+extern s32 gEffectTriggerDone;
 extern s32 D_80045C38;
 extern s8 D_80075F20;
 extern s8 gEffectState[];
@@ -55,6 +55,6 @@ void func_8025C654(void) {
     default:
         break;
     }
-    D_80045BBC = 0;
+    gEffectTriggerDone = 0;
     *(s16 *)&D_80000320 = (s8)gEffectState[0];
 }

@@ -5,7 +5,7 @@ s32 func_80104EA4(char *);
 s32 func_80108AAC(s16, s32, s32);
 s32 func_8011BFE0();
 s16 func_80228FA0();
-s16 func_80228FE0();
+s16 resolve_name_id();
 u32 stream_read_u32();
 s32 func_8026D7D0();
 extern char D_201450[];
@@ -27,7 +27,7 @@ void func_80229178(s32 arg0, void *arg1)
   void *var_s2;
   var_s2 = arg1;
   var_s3 = -1U;
-  temp_v0 = func_80228FE0(var_s2, D_201450);
+  temp_v0 = resolve_name_id(var_s2, D_201450);
   temp_a1 = temp_v0 & 0xFFFF;
   if (temp_a1 != 0xFFFF)
   {

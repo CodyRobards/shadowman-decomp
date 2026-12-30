@@ -7,7 +7,7 @@ s32 func_8022B588(s32 *);
 s32 func_8022EFF4(s32 *, s32, s32);
 void set_menu_entry_count(s32, s32);
 s32 set_menu_level_mode();
-s32 func_8025FEA0(s32);
+s32 task_is_active(s32);
 s32 func_8025FEE8(s32);
 s32 func_802601F4(s32);
 s32 func_80266BA4(s32, s32, s32 *);
@@ -126,7 +126,7 @@ void init_menu_screen(void)
     }
     if (get_state_value(8) != 0) {
         func_8025FEE8(5);
-    } else if (func_8025FEA0(5) & 0xFF) {
+    } else if (task_is_active(5) & 0xFF) {
         func_802601F4(5);
     }
     set_menu_entry_count(5, get_state_value(8));

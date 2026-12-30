@@ -30,7 +30,7 @@ typedef struct {
 Object *alloc_object(void);
 s32 find_object_spawn_arg(Object *);
 void memBlockFree(Object *);
-u8 func_8025FEA0(s32);
+u8 task_is_active(s32);
 s32 func_8021DD0C(s32, s32);
 Shape *load_shape(s32, s32);
 void *memBlockAllocZeroed(s32, s32, s32);
@@ -121,7 +121,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
     obj->rot.y = rot->y;
     obj->rot.z = rot->z;
     if (type == 0x15) {
-        if (func_8025FEA0(0x15)) {
+        if (task_is_active(0x15)) {
             owner = id;
             local = 1;
         }

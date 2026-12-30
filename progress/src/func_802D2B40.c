@@ -11,7 +11,7 @@ extern s32 gLevelId;
 extern s32 D_8007C2F8;
 extern void *D_8007C324;
 extern s8 D_8007C328;
-extern u16 D_8007C32A;
+extern u16 gAssetId;
 extern s32 D_8007C33C;
 extern s32 D_8007C440;
 extern s32 D_8007DA70[];
@@ -33,7 +33,7 @@ void func_802D2B40(s32 arg0) {
         cb = (s32 (*)(void *))e[0];
         D_8007C440 = base;
         if (cb != NULL) {
-            D_8007C32A = ((u16 *)e)[2];
+            gAssetId = ((u16 *)e)[2];
             D_8007C324 = e;
             if (cb(e) == 1) {
                 i = 0x13;
@@ -41,7 +41,7 @@ void func_802D2B40(s32 arg0) {
                     D_8007DA70[i] = 0;
                     i--;
                 } while (i >= 0);
-                if (func_802D1F64(D_8004AE10, (s16)D_8007C32A) != 0) {
+                if (func_802D1F64(D_8004AE10, (s16)gAssetId) != 0) {
                     if (((s32 *)(arg0 * 0x14 + D_8007C440))[3] != 0) {
                         func_80263C5C(((s32 *)(arg0 * 0x14 + D_8007C440))[3]);
                     }

@@ -54,7 +54,7 @@ f32 randomScaled(f32);
 s32 anglesToMatrix();
 Actor *spawn_object();
 s32 retire_actor();
-s32 func_8025FEA0();
+s32 task_is_active();
 s32 get_state_value();
 s32 func_8026E4CC();
 s32 spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
@@ -219,12 +219,12 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
                 }
                 break;
             case 33:
-                if (func_8025FEA0(0x1A) & 0xFF) {
+                if (task_is_active(0x1A) & 0xFF) {
                     spawned = spawn_object(&obj->pos, &obj->rot, 0x1B, 0, 0, D_203EB4);
                 }
                 break;
             case 32:
-                if (func_8025FEA0(0x1E) & 0xFF) {
+                if (task_is_active(0x1E) & 0xFF) {
                     spawned = spawn_object(&obj->pos, &obj->rot, 0x1F, 0, 0, D_203F64);
                 }
                 break;
@@ -232,7 +232,7 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
                 spawned = spawn_object(&obj->pos, &obj->rot, 5, 0, 0, D_203AEC);
                 break;
             case 34:
-                if ((func_8025FEA0(0xC) & 0xFF) || (func_8025FEA0(0xD) & 0xFF)) {
+                if ((task_is_active(0xC) & 0xFF) || (task_is_active(0xD) & 0xFF)) {
                     spawned = spawn_object(&obj->pos, &obj->rot, 0x20, 0, 0, D_203F90);
                 }
                 break;

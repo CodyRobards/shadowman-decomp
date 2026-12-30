@@ -84,7 +84,7 @@ void func_8023CEE0(Instance *, Anim *);
 void func_8023DCBC(void *);
 void start_motion(Instance *, Anim *, s32, s32, s32, s32);
 void func_8023EC64(Model *, Anim *);
-u8 func_8025FEA0(s32);
+u8 task_is_active(s32);
 void update_water_effects(void);
 void set_flag(s32);
 void func_802BDFA8(f32, f32, f32);
@@ -140,7 +140,7 @@ void func_802BFE08(void)
     D_80045438 = gCamera.m34;
     gCamera.m68 = 0;
     gCamera.m30 = 1.0f;
-    if (gLevelId == 0x10 && (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3 || gGameMode == 4)) {
+    if (gLevelId == 0x10 && (task_is_active(0x10) + task_is_active(0x11) + task_is_active(0x1C) == 3 || gGameMode == 4)) {
         if (D_8004563C < 2) {
             index = 5;
             D_8007BDF8 = 0;

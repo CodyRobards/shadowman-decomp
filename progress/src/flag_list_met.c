@@ -1,5 +1,5 @@
 int flag_is_set(int);
-int func_802D2E34(int *arg0) {
+int flag_list_met(int *arg0) {
     int *p;
     if (*arg0 == 0) goto decomp_shared_return;
     p = arg0;

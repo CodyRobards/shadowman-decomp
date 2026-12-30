@@ -15,12 +15,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8025FEA0();
+s32 task_is_active();
 void set_flag(s32);
 s32 flag_is_set(s32);
 void func_802D2B40(s32);
 extern u8 D_21A094[];
-extern s32 D_80045BBC;
+extern s32 gEffectTriggerDone;
 extern s32 gLevelId;
 extern s32 gCamera[];
 extern s8 gAreaId;
@@ -45,9 +45,9 @@ void func_802D3A80(void) {
         dst = (Words3 *)&D_8007C330;
         src = (Words3 *)&gCamera[0];
         *dst = *(Words3 *)((s32 *)src + 9);
-        temp_s1 = func_8025FEA0(0x10);
-        temp_s0 = func_8025FEA0(0x11);
-        temp_s1_2 = (temp_s1 & 0xFF) + (temp_s0 & 0xFF) + (func_8025FEA0(0x1C) & 0xFF);
+        temp_s1 = task_is_active(0x10);
+        temp_s0 = task_is_active(0x11);
+        temp_s1_2 = (temp_s1 & 0xFF) + (temp_s0 & 0xFF) + (task_is_active(0x1C) & 0xFF);
         if ((gLevelId == 0x10) && (temp_s1_2 == 3) && (flag_is_set(0x20) == 0)) {
             if (flag_is_set(0xE) != 0) {
                 func_802D2B40(6);
@@ -55,7 +55,7 @@ void func_802D3A80(void) {
                 func_802D2B40(7);
             }
             set_flag(0xF);
-            D_80045BBC = 1;
+            gEffectTriggerDone = 1;
             return;
         }
         if ((D_8007DC05 != 0) || (gAreaId != -1)) {

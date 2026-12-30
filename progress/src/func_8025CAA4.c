@@ -6,7 +6,7 @@ typedef struct { u8 pad0[7]; u8 id; u8 pad8[0x2C]; } T_5CAA4;
 void func_802D0850(void *);
 s32 flag_is_set(s32);
 void set_flag(s32);
-u8 func_8025FEA0(s32);
+u8 task_is_active(s32);
 void func_8025BF90(s32);
 void func_8025C8FC(void);
 void set_active_model(s32, s8, s32);
@@ -64,7 +64,7 @@ void func_8025CAA4(void) {
         set_flag(0x12);
         break;
     case 0:
-        if (func_8025FEA0(0x10) + func_8025FEA0(0x11) + func_8025FEA0(0x1C) == 3) {
+        if (task_is_active(0x10) + task_is_active(0x11) + task_is_active(0x1C) == 3) {
             gLevelId = 0x10;
         }
         break;
