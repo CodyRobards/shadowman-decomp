@@ -4,29 +4,35 @@ s32 is_sphere_visible(void *, s32, s32);        /* extern */
 extern void *gActiveSpawnNodes;
 extern s32 gEffectState;
 
+/**
+ * Walks the active spawn-node list each frame and runs each node's callbacks: the first
+ * unconditionally (while effect-state byte 0x0B is clear), and the second only when the node has a
+ * nonzero field at +0x30 and is either an always-scheduled type (0x1E/0x20/0x23) or sphere-visible,
+ * while effect-state byte 0x20 is clear.
+ */
 void update_spawn_nodes(void) {
     s32 *__base_D_8007DB78;
     s32 (*temp_v1)(void *);
-    s16 temp_v0;
-    void *temp_s1;
-    void *temp_s2;
-    void *var_s0;
+    s16 nodeType;
+    void *def;
+    void *nextNode;
+    void *node;
 
-    var_s0 = gActiveSpawnNodes;
-    if (var_s0 != NULL) {
+    node = gActiveSpawnNodes;
+    if (node != NULL) {
         do {
-            temp_s1 = (*(void **)((char *)(var_s0) + 8));
-            temp_v1 = (*(s32 (**)(void *))((char *)(temp_s1) + 0x10));
-            temp_s2 = (*(void **)((char *)(var_s0) + 0));
+            def = (*(void **)((char *)(node) + 8));
+            temp_v1 = (*(s32 (**)(void *))((char *)(def) + 0x10));
+            nextNode = (*(void **)((char *)(node) + 0));
             __base_D_8007DB78 = &gEffectState;
             if ((temp_v1 != NULL) && ((*(const u8 *)((char *)(__base_D_8007DB78) + 0xB)) == 0)) {
-                temp_v1(var_s0);
+                temp_v1(node);
             }
-            if (((*(s32 (**)(void *))((char *)(temp_s1) + 0x14)) != NULL) && ((*(const f32 *)((char *)(var_s0) + 0x30)) != 0.0f) && ((temp_v0 = (*(const s16 *)((char *)(var_s0) + 0x52)), (temp_v0 == 0x1E)) || (temp_v0 == 0x20) || ((s32)temp_v0 == 0x23) || (is_sphere_visible(var_s0 + 0x54, 0x42C80000, 7) != 0)) && ((*(const u8 *)((char *)(__base_D_8007DB78) + 0x20)) == 0)) {
-                (*(s32 (**)(void *))((char *)(temp_s1) + 0x14))(var_s0);
+            if (((*(s32 (**)(void *))((char *)(def) + 0x14)) != NULL) && ((*(const f32 *)((char *)(node) + 0x30)) != 0.0f) && ((nodeType = (*(const s16 *)((char *)(node) + 0x52)), (nodeType == 0x1E)) || (nodeType == 0x20) || ((s32)nodeType == 0x23) || (is_sphere_visible(node + 0x54, 0x42C80000, 7) != 0)) && ((*(const u8 *)((char *)(__base_D_8007DB78) + 0x20)) == 0)) {
+                (*(s32 (**)(void *))((char *)(def) + 0x14))(node);
             }
-            var_s0 = temp_s2;
-        } while (var_s0 != NULL);
+            node = nextNode;
+        } while (node != NULL);
     }
 }
 

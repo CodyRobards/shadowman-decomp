@@ -3,7 +3,7 @@ extern char gObjectTypeTable[];
 extern void *gView;
 extern s32 gLevelId;
 struct __rows_D_80045930_14 { struct { char p0[0x8]; s32 m8; char pc[0x8]; } e[1]; };
-void *func_802D54EC(void *arg0) {
+void *play_sound_event_record(void *arg0) {
     s32 t = *(s32 *)((char *)arg0 + 0x14);
     switch ((s32) ((u32)t)) {
     case 0:

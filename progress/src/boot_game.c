@@ -28,16 +28,21 @@ extern u8 D_8004DF48;
 extern BootState gEffectState;
 void func_80116920(void);
 void __osGetSR(void);
-void func_801034E0(void);
+void init_main_heap(void);
 void create_thread(void *, s32, s32, s32);
 
-void func_80103060(void) {
-    u32 *p;
-    u32 i;
+/**
+ * Boot entry (no direct callers): zeroes the BSS span at 0x8004A440, runs the hardware init, clears
+ * early boot/effect state, initialises the NMI data block under its magic, sets up the main heap, and
+ * creates the main thread.
+ */
+void boot_game(void) {
+    u32 *bss;
+    u32 offset;
 
-    p = (u32 *)((u32)D_4A440 | 0x80000000);
-    for (i = 0; i < (u32)D_34280; i += 4) {
-        *p++ = 0;
+    bss = (u32 *)((u32)D_4A440 | 0x80000000);
+    for (offset = 0; offset < (u32)D_34280; offset += 4) {
+        *bss++ = 0;
     }
     func_80116920();
     __osGetSR();
@@ -57,6 +62,6 @@ void func_80103060(void) {
     gEffectState.unkC = 0;
     gEffectState.unkD = 1;
     D_8004DF48 = 0;
-    func_801034E0();
+    init_main_heap();
     create_thread(D_103298, 0x80, 0, 0);
 }

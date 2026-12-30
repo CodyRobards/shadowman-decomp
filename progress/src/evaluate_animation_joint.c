@@ -74,7 +74,7 @@ typedef struct {
 
 typedef struct { s32 indices[3]; } ChannelOrder;
 
-void func_8022F9D8(TrackRef *);
+void load_texture_entry_with_eviction_retries(TrackRef *);
 void multiply_3x4_matrices(f32 *, f32 *, f32 *);
 void buildRotationMatrix(f32 *, f32 *);
 void func_8023E928(Quat *, f32 *);
@@ -152,7 +152,7 @@ void evaluate_animation_joint(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3,
         frame = p[3];
         length = p[6];
         time = p[9];
-        func_8022F9D8(&arg1->tracks[arg1->bones[p[0]].track]);
+        load_texture_entry_with_eviction_retries(&arg1->tracks[arg1->bones[p[0]].track]);
         track = arg1->tracks[arg1->bones[p[0]].track].track;
         if (track->rotTable[arg0] != 0) {
             break;

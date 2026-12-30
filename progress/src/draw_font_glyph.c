@@ -26,12 +26,8 @@ typedef struct
 } FontGlyphSlot;
 
 /**
- * Draws one font glyph and returns how far to advance the text cursor.
- * glyphIndex is the character code minus 0x20 (already masked here), so index
- * 0 is the space, which draws nothing. A glyph with a texture is queued as a
- * sprite quad at (cursorX, y + yOffset) at screen scale, with the texture
- * format picked by the sign of the font's header word. The return value is
- * the glyph's advance byte plus 1, which callers add to their cursor x.
+ * Draws one font glyph as a sprite quad and returns the cursor advance (advance byte + 1); index 0 is
+ * the space and draws nothing.
  */
 s32 draw_font_glyph(u8 *font, s16 cursorX, s16 y, s32 character, u8 red, u8 green, u8 blue, u8 alpha)
 {

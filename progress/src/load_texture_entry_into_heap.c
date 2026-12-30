@@ -7,7 +7,7 @@ extern s32 D_8004AE18;
 extern s32 gFrameCounter;
 extern s32 gTextureHeapFailedAllocSize;
 
-void func_8022F7F8(u8 *arg0) {
+void load_texture_entry_into_heap(u8 *arg0) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 g;

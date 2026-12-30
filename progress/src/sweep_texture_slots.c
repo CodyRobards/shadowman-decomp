@@ -1,4 +1,4 @@
-void func_8022F7F8(u8 *); void free_texture_table_entry(void *); void compact_texture_slots_once(void);
+void load_texture_entry_into_heap(u8 *); void free_texture_table_entry(void *); void compact_texture_slots_once(void);
 extern u32 gRamSize; extern void *gTextureTable; extern s32 gTextureHeapFailedAllocSize;
 void sweep_texture_slots(s32 arg0) {
  u8 *p=gTextureTable; u32 i;
@@ -9,6 +9,6 @@ void sweep_texture_slots(s32 arg0) {
   }
   return;
  }
- for(i=0;i<0x76CU;i++,p+=0x20) if(*(u16 *)(p+6)&1) func_8022F7F8(p);
+ for(i=0;i<0x76CU;i++,p+=0x20) if(*(u16 *)(p+6)&1) load_texture_entry_into_heap(p);
  gTextureHeapFailedAllocSize=0;
 }

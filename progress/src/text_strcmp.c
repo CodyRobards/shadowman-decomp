@@ -1,4 +1,4 @@
-s32 func_8011BF70(u8 *arg0, u8 *arg1) {
+s32 text_strcmp(u8 *arg0, u8 *arg1) {
     u8 a;
     u8 b;
     while (1) {

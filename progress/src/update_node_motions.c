@@ -17,7 +17,7 @@ extern s32 gFrameTicks;
 extern void *gBody;
 extern s32 D_8006A504;
 extern u8 gCamera[];
-void func_8022F9D8(AnimSeq *);
+void load_texture_entry_with_eviction_retries(AnimSeq *);
 void anglesToMatrix(f32 *, f32 *);
 void update_object_rotation_matrix(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
@@ -45,7 +45,7 @@ void update_node_motions(u8 *node, MotionState *motions) {
                 anim->callback();
             }
             motions->flags[slot] &= ~2;
-            func_8022F9D8(&motions->seqs[motions->anims[motions->ids[slot]].seqIndex]);
+            load_texture_entry_with_eviction_retries(&motions->seqs[motions->anims[motions->ids[slot]].seqIndex]);
             motions->elapsed[slot] += gFrameTicks;
             if (motions->ids[slot] >= 0) {
                 if (motions->delay[slot] == 0) {

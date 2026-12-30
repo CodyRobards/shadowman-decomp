@@ -1,7 +1,7 @@
 extern s32 gTextureHeapSlots;
 extern u16 gTextureHeapSlotCount;
 
-s32 func_8022FF14(s32 arg0) {
+s32 count_texture_heap_slots_scaled(s32 arg0) {
     s32 var_a1 = 0;
     s32 cnt;
     u16 *p;

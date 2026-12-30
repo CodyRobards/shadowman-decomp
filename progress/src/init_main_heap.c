@@ -17,7 +17,7 @@ extern s32 D_110000;
 extern u32 gRamSize;
 extern Heap801034E0 gHeapBlockHead;
 
-void func_801034E0(void) {
+void init_main_heap(void) {
     Block801034E0 *p;
 
     func_801035A4();

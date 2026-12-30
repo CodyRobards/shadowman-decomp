@@ -22,7 +22,7 @@ void allocate_effect_timer(Rec *);
 void func_802B87E8(Rec *, s32, s32);
 void spawn_effect_particles(Rec *, s32, s32);
 void burst_random_effects_at_position(Rec *, s32, s32);
-void func_802B9794(Rec *, s32, s32);
+void spawn_effect_at_each_model_point(Rec *, s32, s32);
 void free_sound_node(Rec *, s32);
 void func_802B7A44(Rec *, s32, s32);
 void burst_six_particles_and_free_node(Rec *, s32, s32);
@@ -90,7 +90,7 @@ void update_effect_nodes(void) {
                 }
                 goto *secondJumpTable[tableIndex];
             b_1:
-                func_802B9794(node, node->f00, node->f08);
+                spawn_effect_at_each_model_point(node, node->f00, node->f08);
                 free_sound_node(node, 0);
                 goto b_end;
             b_2:

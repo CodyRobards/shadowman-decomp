@@ -18,14 +18,14 @@ M2C_UNK func_80222404();                            /* extern */
 M2C_UNK func_802224D0();                            /* extern */
 M2C_UNK func_8022B80C();                            /* extern */
 M2C_UNK func_80230DC0();                            /* extern */
-M2C_UNK func_802D5B7C(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK register_text_sources_from_asset(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_2D810C;
 extern M2C_UNK gLevelArchive;
 extern M2C_UNK *gCurrentView;
 
 void func_8021D53C(void) {
     gCurrentView = &D_2D810C;
-    func_802D5B7C(&gLevelArchive, 0xB4);
+    register_text_sources_from_asset(&gLevelArchive, 0xB4);
     func_80222404();
     func_8022B80C();
     func_802224D0();

@@ -18,7 +18,7 @@ s32 func_8010670C();
 s32 stream_set_offset();
 s32 invalidate_dcache();
 
-s32 func_80106930(s32 *arg0, s16 arg1) {
+s32 load_archive_entry(s32 *arg0, s16 arg1) {
     s32 temp_s1;
     s32 temp_s2;
     s32 temp_v0;

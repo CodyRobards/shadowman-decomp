@@ -1,4 +1,4 @@
-s32 func_8022F9D8(s32);
+s32 load_texture_entry_with_eviction_retries(s32);
 s32 evaluate_animation_joint(s32, s16 *, s32, s32, s32, void *);
 extern s32 D_8006A500;
 typedef struct 
@@ -16,7 +16,7 @@ typedef struct
 } __repair_record_arg1;
 /**
  * Evaluates an animation set: first prepares the track of each of its three channels (skipping unused
- * -1 channels) via func_8022F9D8, clamps the channel-time field at +0x16 to at least 10, records the
+ * -1 channels) via load_texture_entry_with_eviction_retries, clamps the channel-time field at +0x16 to at least 10, records the
  * owner in D_8006A500, then for each joint index evaluates the joint with evaluate_animation_joint,
  * advancing the joint and blend pointers and using the skeleton's override table entry as the parent
  * matrix when it is not -1 (never for index 0).
@@ -46,7 +46,7 @@ s32 __repair_phase_var_s0;
       }
       else
       {
-        func_8022F9D8(((__repair_record_arg1 *) animSet)->field_34 + ((*((s16 *) (((char *) ((boneIndex * 0x38) + ((__repair_record_arg1 *) animSet)->field_30)) + 0x2C))) * 0xC));
+        load_texture_entry_with_eviction_retries(((__repair_record_arg1 *) animSet)->field_34 + ((*((s16 *) (((char *) ((boneIndex * 0x38) + ((__repair_record_arg1 *) animSet)->field_30)) + 0x2C))) * 0xC));
       }
     }
   }
