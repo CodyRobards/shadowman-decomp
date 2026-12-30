@@ -37,7 +37,7 @@ M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK update_camera_motion(M2C_UNK *);                   /* extern */
 M2C_UNK update_camera_motion_rotated(M2C_UNK *);                   /* extern */
 M2C_UNK update_water_effects();                            /* extern */
-M2C_UNK func_802683B0();                            /* extern */
+M2C_UNK update_camera_motion_slots();                            /* extern */
 s32 acquireObject(M2C_UNK);                         /* extern */
 void queue_surface_decal(void *, f32, f32, f32, s32); /* extern */
 M2C_UNK update_aim_sweep_and_marker();                            /* extern */
@@ -559,7 +559,7 @@ block_19:
                     var_v1 += 1;
                 } while (var_v1 < M2C_FIELD(&gFrameCounters, s32 *, 4));
             }
-            func_802683B0();
+            update_camera_motion_slots();
             gActiveRisingPlatform = 0;
             gPrevInputHeld = D_8002D422;
             gQueuedInput = D_8002D426;

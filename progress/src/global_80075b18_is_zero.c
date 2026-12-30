@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80075B18;
 
-s32 func_80269DB8(void) {
+s32 global_80075b18_is_zero(void) {
     return D_80075B18 == 0;
 }
 

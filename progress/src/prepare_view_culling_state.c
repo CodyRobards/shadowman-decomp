@@ -19,18 +19,28 @@ extern s16 D_800591F4;
 extern s16 D_80059400;
 extern s16 D_80059402;
 extern s16 D_80059404;
-extern M2C_UNK gActiveObjectViewPos;
+extern f32 gActiveObjectViewPos[];
 extern s16 D_8005941C;
 extern void *gActiveObject;
 extern void *gView;
 
+/**
+ * Prepare the view state for a round of BSP visible-region collection
+ * (called by collect_and_emit_active_object before
+ * traverse_bsp_collect_faces). First it resets the culling-state words:
+ * the three shorts at 0x800591F0 and D_8005941C to 0, and the three
+ * index-like shorts at 0x80059400 to -1 (their exact roles in later
+ * culling passes were not traced). Then it transforms the active
+ * object's position (at gActiveObject + 0x24) by the 3x3 matrix at
+ * gView + 0x3C into gActiveObjectViewPos and adds that view-space
+ * position into the accumulated offset at gView + 0x60.
+ */
 void prepare_view_culling_state(void) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_fv1f;
-    void *temp_v0;
-    void *temp_v1;
+    f32 posX;
+    f32 posY;
+    f32 posZ;
+    f32 *objectPos;
+    f32 *viewMatrix;
 
     D_800591F4 = 0;
     D_800591F2 = 0;
@@ -39,17 +49,15 @@ void prepare_view_culling_state(void) {
     D_80059402 = -1;
     D_80059400 = -1;
     D_8005941C = 0;
-    temp_fv1f = M2C_FIELD_PTR(gActiveObject, f32 *, 0x24);
-    temp_v0 = gActiveObject + 0x24;
-    temp_v1 = gView + 0x3C;
-    temp_ft1 = M2C_FIELD(temp_v0, f32 *, 4);
-    temp_ft0f = M2C_FIELD(temp_v0, f32 *, 8);
-    temp_ft0 = (temp_fv1f * M2C_FIELD(gView, f32 *, 0x3C)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 4)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 8));
-    M2C_FIELD(&gActiveObjectViewPos, f32 *, 0) = temp_ft0;
-    M2C_FIELD(&gActiveObjectViewPos, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(temp_v1, f32 *, 0xC)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 0x10)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 0x14)));
-    M2C_FIELD(&gActiveObjectViewPos, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(temp_v1, f32 *, 0x18)) + (temp_ft1 * M2C_FIELD(temp_v1, f32 *, 0x1C)) + (temp_ft0f * M2C_FIELD(temp_v1, f32 *, 0x20)));
-    M2C_FIELD(gView, f32 *, 0x60) = (f32) (M2C_FIELD(gView, f32 *, 0x60) + temp_ft0);
-    M2C_FIELD(gView, f32 *, 0x64) = (f32) (M2C_FIELD(gView, f32 *, 0x64) + M2C_FIELD(&gActiveObjectViewPos, f32 *, 4));
-    M2C_FIELD(gView, f32 *, 0x68) = (f32) (M2C_FIELD(gView, f32 *, 0x68) + M2C_FIELD(&gActiveObjectViewPos, f32 *, 8));
+    posX = *(f32 *)((s8 *)gActiveObject + 0x24);
+    objectPos = (f32 *)((s8 *)gActiveObject + 0x24);
+    viewMatrix = (f32 *)((s8 *)gView + 0x3C);
+    posY = objectPos[1];
+    posZ = objectPos[2];
+    gActiveObjectViewPos[0] = (posX * viewMatrix[0]) + (posY * viewMatrix[1]) + (posZ * viewMatrix[2]);
+    gActiveObjectViewPos[1] = (f32)((posX * viewMatrix[3]) + (posY * viewMatrix[4]) + (posZ * viewMatrix[5]));
+    gActiveObjectViewPos[2] = (f32)((posX * viewMatrix[6]) + (posY * viewMatrix[7]) + (posZ * viewMatrix[8]));
+    *(f32 *)((s8 *)gView + 0x60) = (f32)(*(f32 *)((s8 *)gView + 0x60) + gActiveObjectViewPos[0]);
+    *(f32 *)((s8 *)gView + 0x64) = (f32)(*(f32 *)((s8 *)gView + 0x64) + gActiveObjectViewPos[1]);
+    *(f32 *)((s8 *)gView + 0x68) = (f32)(*(f32 *)((s8 *)gView + 0x68) + gActiveObjectViewPos[2]);
 }
-

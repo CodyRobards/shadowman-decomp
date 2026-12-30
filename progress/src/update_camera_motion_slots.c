@@ -13,27 +13,34 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-s32 func_80269DB8();                                /* extern */
+s32 global_80075b18_is_zero();                                /* extern */
 extern s32 D_800458F0;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 extern s32 gUnderwater;
 
-void func_802683B0(void) {
+/**
+ * Called every frame from the big camera update. When the word at 0x80075B18 is zero and the
+ * D_800458F0 flag is clear, it starts camera motion slot 2 (id 0x67 underwater, else 0x4F) unless flag
+ * bit2 at gCameraMotion+0x1C is set, and restarts slots 0 and 1 with motion -1 while their ids are not
+ * -1. In the start_motion calls, (u8 *)&gCameraMotion + 0x50 is &gCamera and (u8 *)&gCamera - 0x50 is
+ * &gCameraMotion, the two globals being 0x50 bytes apart.
+ */
+void update_camera_motion_slots(void) {
 char *__repair_addr;
 
-    M2C_UNK var_a2;
+    M2C_UNK motionId;
 
-    if (((func_80269DB8() & 0xFF) == 1) && (D_800458F0 == 0)) {
+    if (((global_80075b18_is_zero() & 0xFF) == 1) && (D_800458F0 == 0)) {
 __repair_addr = (char *)(((M2C_UNK *) ((u8 *) &gCamera - 0x50)));
 
         if (!(M2C_FIELD(__repair_addr, u16 *, 0x1C) & 4)) {
             if (gUnderwater != 0) {
-                var_a2 = 0x67;
-                start_motion(((M2C_UNK *) ((u8 *) &gCameraMotion + 0x50)), ((M2C_UNK *) ((u8 *) &gCamera - 0x50)), var_a2, 0xA, 0x78, 2);
+                motionId = 0x67;
+                start_motion(((M2C_UNK *) ((u8 *) &gCameraMotion + 0x50)), ((M2C_UNK *) ((u8 *) &gCamera - 0x50)), motionId, 0xA, 0x78, 2);
             } else {
-                var_a2 = 0x4F;
-                start_motion(((M2C_UNK *) ((u8 *) &gCameraMotion + 0x50)), ((M2C_UNK *) ((u8 *) &gCamera - 0x50)), var_a2, 0xA, 0x4B, 2);
+                motionId = 0x4F;
+                start_motion(((M2C_UNK *) ((u8 *) &gCameraMotion + 0x50)), ((M2C_UNK *) ((u8 *) &gCamera - 0x50)), motionId, 0xA, 0x4B, 2);
             }
         }
         if (M2C_FIELD(&gCameraMotion, s16 *, 0) != -1) {

@@ -1,7 +1,7 @@
 extern u16 gLevelGaugeFrameBuffers[][256];
 extern s32 gFrameBufferIndex;
 
-void func_8026A714(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
+void draw_gauge_column_span(u8 *arg0, f32 arg1, f32 arg2, f32 arg3, u16 arg4) {
     f32 t, x;
     s32 i, start, end;
 

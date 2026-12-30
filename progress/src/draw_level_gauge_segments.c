@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-M2C_UNK func_8026A714(M2C_UNK *, f32, f32, f32, s32); /* extern */
+M2C_UNK draw_gauge_column_span(M2C_UNK *, f32, f32, f32, s32); /* extern */
 extern u16 gGauge2Red;
 extern u16 gGauge2Green;
 extern u16 gGauge2Blue;
@@ -31,13 +31,13 @@ void draw_level_gauge_segments(void) {
   s8 *gaugeState;
     gaugeState = (s8 *)(&gLevelGaugeState);
     if ((*(s32 *)(gaugeState + (0x80))) != 0) {
-        func_8026A714(&gGaugeColumnTable, 10.0f, 0.0f, (f32) (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x80))), (((gGauge3Red << 8) & ~0x7FF) | ((gGauge3Green * 8) & 0x7C0) | (((u16) gGauge3Blue >> 2) & 0x3E) | 1) & 0xFFFF);
+        draw_gauge_column_span(&gGaugeColumnTable, 10.0f, 0.0f, (f32) (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x80))), (((gGauge3Red << 8) & ~0x7FF) | ((gGauge3Green * 8) & 0x7C0) | (((u16) gGauge3Blue >> 2) & 0x3E) | 1) & 0xFFFF);
     }
     if ((*(s32 *)((s8 *)(&gLevelGaugeState) + (0x80))) != (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x78)))) {
-        func_8026A714(&gGaugeColumnTable, 10.0f, (f32) (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x80))), (f32) (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x78))), (((gGauge2Red << 8) & ~0x7FF) | ((gGauge2Green * 8) & 0x7C0) | (((u16) gGauge2Blue >> 2) & 0x3E) | 1) & 0xFFFF);
+        draw_gauge_column_span(&gGaugeColumnTable, 10.0f, (f32) (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x80))), (f32) (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x78))), (((gGauge2Red << 8) & ~0x7FF) | ((gGauge2Green * 8) & 0x7C0) | (((u16) gGauge2Blue >> 2) & 0x3E) | 1) & 0xFFFF);
     }
     if ((*(s32 *)((s8 *)(&gLevelGaugeState) + (0x78))) != 0x2710) {
-        func_8026A714(&gGaugeColumnTable, 10.0f, (f32) (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x78))), 10000.0f, 0);
+        draw_gauge_column_span(&gGaugeColumnTable, 10.0f, (f32) (*(s32 *)((s8 *)(&gLevelGaugeState) + (0x78))), 10000.0f, 0);
     }
 }
 
