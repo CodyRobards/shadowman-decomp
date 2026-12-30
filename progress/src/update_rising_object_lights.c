@@ -13,13 +13,9 @@ extern s32 gFrameCount;
 extern s32 gEntityPool;
 
 /**
- * Actor-table update for a rising object and its three attached lights.
- * State 0 saves the object position; state 1 waits for triggerFlag, then
- * restores the saved position, plays a sound and enters state 2, which
- * rises along +Z until it passes the saved Z by a limit, then re-arms.
- * While in state 2 the three pool lights in data->lights are allocated on
- * demand, positioned at the object position plus their fixed offsets,
- * and stamped with the current frame.
+ * Actor-table update for a rising object and its three attached pool lights: saves/restores the object
+ * position around a triggered rise along +Z, then keeps each light allocated, positioned at the object
+ * plus its fixed offset, and stamped with the current frame.
  */
 void update_rising_object_lights(Actor *actor) {
     Obj *obj = actor->obj;
@@ -60,7 +56,7 @@ void update_rising_object_lights(Actor *actor) {
                 if (light == NULL || light->owner != actor) {
                     freeSlot = find_free_entity_slot();
                     if (freeSlot != -1) {
-                        light = (AttachedLight *)(gEntityPool + freeSlot * 0x5C);
+                        light = (AttachedLight *)(uintptr_t)(gEntityPool + freeSlot * 0x5C);
                         data->lights[i] = light;
                         light->owner = actor;
                         light->param48 = light->param18 = lightParam;

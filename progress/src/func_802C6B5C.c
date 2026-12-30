@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 extern s16 D_8007552E;
 extern f32 D_80075584;
-extern f32 D_8007BED0;
+extern f32 gApproachYaw;
 
 void func_802C6B5C(void) {
-    D_80075584 = D_8007BED0 + (f32) (((0x1F4 - D_8007552E) * 0xB4) / 500);
+    D_80075584 = gApproachYaw + (f32) (((0x1F4 - D_8007552E) * 0xB4) / 500);
 }
 

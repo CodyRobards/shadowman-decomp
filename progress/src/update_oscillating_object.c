@@ -4,8 +4,8 @@ extern s32 buildRotationMatrix(void *, void *);
 extern s32 build_matrix(void *, void *, void *);
 extern s32 queue_surface_decal(void *, f32, f32, f32, s32);
 extern f32 D_8002DC50[];
-extern s32 D_8002DC58;
-extern s32 D_80052768;
+extern s32 gSwayPeriod;
+extern s32 gSwayClock;
 extern s32 gLevelId;
 extern s32 gUpdateFlags;
 
@@ -61,9 +61,9 @@ void update_oscillating_object(OscEntry *entry) {
             oscState->initialized = 1;
         }
         if ((gLevelId == 9 && obj->teamId == 0xC) || (gLevelId == 0xC && obj->teamId == 0x14)) {
-            phaseCounter = (D_80052768 + obj->phaseOffset) % D_8002DC58;
+            phaseCounter = (gSwayClock + obj->phaseOffset) % gSwayPeriod;
             sineX = oscState->baseRotation.x;
-            sineX += math_sin_double(((f32)phaseCounter / (f32)D_8002DC58) * *(f32 *)0x202DF4) * D_8002DC50[1];
+            sineX += math_sin_double(((f32)phaseCounter / (f32)gSwayPeriod) * *(f32 *)0x202DF4) * D_8002DC50[1];
             drivenValue = sineX;
             if (obj->rotation.x < drivenValue) {
                 if (oscState->direction == -1) {
@@ -81,9 +81,9 @@ void update_oscillating_object(OscEntry *entry) {
             obj->rotation.x = drivenValue;
             build_matrix(&obj->rotation, &obj->matrix, &obj->position);
         } else {
-            phaseCounter = (D_80052768 + obj->phaseOffset) % D_8002DC58;
+            phaseCounter = (gSwayClock + obj->phaseOffset) % gSwayPeriod;
             sineZ = oscState->baseRotation.z;
-            sineZ += math_sin_double(((f32)phaseCounter / (f32)D_8002DC58) * *(f32 *)0x202DF8) * D_8002DC50[1];
+            sineZ += math_sin_double(((f32)phaseCounter / (f32)gSwayPeriod) * *(f32 *)0x202DF8) * D_8002DC50[1];
             drivenValue = sineZ;
             if (obj->rotation.z < drivenValue) {
                 if (oscState->direction == -1) {

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 f32 sqrtf(f32, f32);              /* extern */
 M2C_UNK build_euler_matrix(f32 *, M2C_UNK *);            /* extern */
-M2C_UNK func_8029C7DC(void *, M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK *, f32 *, f32); /* extern */
+M2C_UNK spawn_oriented_particle(void *, M2C_UNK *, f32 *, M2C_UNK *, M2C_UNK *, f32 *, f32); /* extern */
 M2C_UNK play_sound_by_index(void *, M2C_UNK);             /* extern */
 M2C_UNK run_contact_callback(void *, void *);              /* extern */
 M2C_UNK record_contact_hit(s32, void *, void *);         /* extern */
@@ -51,7 +51,7 @@ void func_802B0210(void *arg0, s32 arg1, void *arg2) {
         sp20[0] = temp_fv0;
         sp20[2] = temp_fv0;
         sp20[1] = 0;
-        func_8029C7DC(arg0 + 0x54, &gParticleVelBase, sp30, &gParticleVelBase, &gParticleVelBase, sp20, *(f32 *)0x216858);
+        spawn_oriented_particle(arg0 + 0x54, &gParticleVelBase, sp30, &gParticleVelBase, &gParticleVelBase, sp20, *(f32 *)0x216858);
     }
     if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
         if (arg1 == 1) {

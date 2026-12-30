@@ -13,7 +13,7 @@ extern Actor *gApproachActor;
 extern s32 D_24D44C;
 extern f32 gFrameDelta;
 extern Camera gCamera;
-extern f32 D_8007BED0;
+extern f32 gApproachYaw;
 extern View gCameraSweep;
 extern s32 D_800458C0;
 void buildRotationMatrix(Vec3 *, Mat33 *);
@@ -33,7 +33,7 @@ void place_player_at_actor(void) {
     D_80044E90 = 1;
     anim = gApproachActor->track->anim;
     if (anim->kind == &D_24D44C) {
-        D_8007BED0 += anim->move.y * gFrameDelta;
+        gApproachYaw += anim->move.y * gFrameDelta;
         gCamera.rot.y += anim->move.y * gFrameDelta;
         rot = gApproachActor->rot;
         rot.x += anim->move.x * gFrameDelta;

@@ -7,7 +7,7 @@ typedef struct { u8 pad0[8]; ObjE094 *obj; InfoE094 *info; } ArgE094;
 u32 randomNext(void);
 void add_camera_shake(f32, void *, s32, s32);
 extern u8 D_24D44C[];
-extern s32 D_80052768;
+extern s32 gSwayClock;
 extern s32 D_80072C24;
 extern MgrE094 gCameraMotion;
 extern s32 D_8007BE5C;
@@ -22,8 +22,8 @@ void func_8024E094(ArgE094 *arg0) {
     if (arg0->info->type == D_24D44C && obj->data->kind < 2 && obj->data->kind >= 0) {
         return;
     }
-    if (D_80052768 > D_80072C24 + 30 || D_80052768 < D_80072C24) {
-        D_80072C24 = D_80052768;
+    if (gSwayClock > D_80072C24 + 30 || gSwayClock < D_80072C24) {
+        D_80072C24 = gSwayClock;
         add_camera_shake((f32)(n * 100), obj->pos, 0, -1);
     }
 }

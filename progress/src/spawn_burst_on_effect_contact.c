@@ -9,7 +9,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void build_euler_matrix(f32 *, void *);
 void spawn_effect(s32, VAED58 *, void *, f32, f32, s32);
-void func_8029C7DC(VAED58 *, void *, f32 *, void *, void *, void *, f32);
+void spawn_oriented_particle(VAED58 *, void *, f32 *, void *, void *, void *, f32);
 void play_sound_by_index(OAED58 *, s32);
 void run_contact_callback(OAED58 *, AAED58 *);
 void record_contact_hit(void *, BAED58 *, OAED58 *);
@@ -17,7 +17,7 @@ extern u8 gParticleVelBase[];
 extern u8 D_80036DFC[];
 extern u8 gEffectBounced;
 
-void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
+void spawn_burst_on_effect_contact(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
     f32 ang[3];
     VAED58 pos;
     f32 mtx[12];
@@ -49,7 +49,7 @@ void func_802AED58(OAED58 *arg0, s32 arg1, AAED58 *arg2) {
         ang[1] = func_8011B7E0(-n[0], -n[2]);
         ang[2] = 0.0f;
         build_euler_matrix(ang, mtx);
-        func_8029C7DC(&arg0->unk54, gParticleVelBase, ang, gParticleVelBase, gParticleVelBase, D_80036DFC, 16.0f);
+        spawn_oriented_particle(&arg0->unk54, gParticleVelBase, ang, gParticleVelBase, gParticleVelBase, D_80036DFC, 16.0f);
     }
     i = 0;
     r = 75.0f;

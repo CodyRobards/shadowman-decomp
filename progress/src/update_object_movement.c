@@ -34,7 +34,7 @@ s32 playSound(s32, void *, s32);
 s32 play_sound_at(void *, s32, s32);
 s32 set_flag(s32);
 s32 flag_is_set(s32);
-extern s32 D_80052768;
+extern s32 gSwayClock;
 extern s32 D_80052770[];
 extern f32 gFrameDelta;
 
@@ -93,7 +93,7 @@ void update_object_movement(D8FC_Arg *arg0) {
             set_flag(0x8F);
         sound:
             if (arg0->groupId == 0x168) {
-                if (D_80052768 >= 0x1F) {
+                if (gSwayClock >= 0x1F) {
                     playSound(0x1CB, &obj->soundAnchor, 0);
                 }
                 play_sound_at(&obj->soundAnchor, 0x7F, 0x1CA);

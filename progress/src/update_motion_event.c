@@ -40,7 +40,7 @@ typedef struct {
 } MotionSound;
 
 extern MotionSound gMotionSounds[];
-extern s32 D_80052768;
+extern s32 gSwayClock;
 extern s32 gFrameTicks;
 extern f32 gFrameDelta;
 s32 playSound(s16, void *, s32);
@@ -96,7 +96,7 @@ void update_motion_event(MotionEvent *event)
             motion->ramp = 0;
             actor->trigger = 0;
             if (event->id == 0x168) {
-                if (D_80052768 >= 0x1F) {
+                if (gSwayClock >= 0x1F) {
                     playSound(0x1CB, actor->soundSource, 0);
                 }
                 play_sound_at(actor->soundSource, 0x7F, 0x1CA);

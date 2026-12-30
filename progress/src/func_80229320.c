@@ -8,7 +8,7 @@ extern void register_spawn_at(void *, s32);
 extern s32 abs(s32);
 extern f32 gFrameDelta;
 extern s32 gUpdateFlags;
-extern s32 D_80052768;
+extern s32 gSwayClock;
 extern s32 D_80059690;
 extern u8 D_201D7C[];
 
@@ -22,7 +22,7 @@ void func_80229320(Rec0 *arg0) {
         if (o->s_7A == 1) {
             o->f_10 = o->f_10 - gFrameDelta;
             o->s_7A = 0;
-            D_80059690 = D_80052768;
+            D_80059690 = gSwayClock;
             if (o->f_10 <= 0.0f) {
                 {
                     f32 cur = o->f_14;
@@ -39,7 +39,7 @@ void func_80229320(Rec0 *arg0) {
                 }
             }
         } else if (o->s_7A != -3) {
-            d = abs(D_80052768 - D_80059690);
+            d = abs(gSwayClock - D_80059690);
             if (d >= 0xD && o->f_10 != o->f_C) {
                 o->s_7A = -3;
                 register_spawn_at((u8 *)o + 0x24, 0);

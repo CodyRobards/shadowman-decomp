@@ -8,9 +8,9 @@ extern s32 gTraceMode;
 extern s32 gCameraMotion;
 extern s32 gCamera;
 extern s32 gApproachSide;
-extern f32 D_8007BED0;
+extern f32 gApproachYaw;
 typedef struct { f32 x, y, z; } Vec3_9830;
-void func_802C9830(void)
+void start_camera_motion_from_input(void)
 {
   s32 *__base_D_8002DBD0;
   s32 *__base_D_80075568;
@@ -42,13 +42,13 @@ void func_802C9830(void)
   if (gInputPressed & 4)
   {
     gApproachSide = -gApproachSide;
-    D_8007BED0 = (*((f32 *) (((char *) __base_D_80075568) + 0x1C))) + (*((f32 *) 0x2185C8));
+    gApproachYaw = (*((f32 *) (((char *) __base_D_80075568) + 0x1C))) + (*((f32 *) 0x2185C8));
     start_motion(__base_D_80075568, &gCameraMotion, 0x51, 0xA, 0x28, 2);
   }
   if (gInputPressed & 8)
   {
     gApproachSide = -gApproachSide;
-    D_8007BED0 = (*((f32 *) (((char *) __base_D_80075568) + 0x1C))) + (*((f32 *) 0x2185CC));
+    gApproachYaw = (*((f32 *) (((char *) __base_D_80075568) + 0x1C))) + (*((f32 *) 0x2185CC));
     start_motion(__base_D_80075568, &gCameraMotion, 0x52, 0xA, 0x28, 2);
   }
   __base_D_8002DBD0 = &gActorSlots;
