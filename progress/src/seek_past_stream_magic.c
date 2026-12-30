@@ -2,7 +2,7 @@ s32 stream_seek_to(s32, s32, s32);
 s32 stream_at_end(s32);
 s32 read_stream_bytes(s32 *, s32, s32, s32);
 
-s32 func_802D5F24(s32 arg0, s32 arg1) {
+s32 seek_past_stream_magic(s32 arg0, s32 arg1) {
     s32 sp10;
 
     while (1) {

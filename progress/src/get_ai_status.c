@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80113D60(void) {
+s32 get_ai_status(void) {
     return *(volatile s32 *)0xA450000C;
 }
 

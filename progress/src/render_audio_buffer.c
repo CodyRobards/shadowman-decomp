@@ -14,7 +14,7 @@ extern u16 D_8004E062;
 extern u8 D_8004AECC[];
 extern u8 D_8004EB10[];
 
-s32 func_8010B054(s32 *arg0, s32 *arg1)
+s32 render_audio_buffer(s32 *arg0, s32 *arg1)
 {
   s32 sp10;
   s32 temp;

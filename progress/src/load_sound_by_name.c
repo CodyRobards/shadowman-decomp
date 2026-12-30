@@ -8,7 +8,7 @@ s16 func_80228FA0();
 s16 resolve_name_id();
 u32 stream_read_u32();
 s32 hash_string();
-extern char D_201450[];
+extern char gSoundNameIdTable[];
 extern u32 D_8002D170;
 extern s32 D_8002D174;
 extern char gSoundArchive[];
@@ -32,7 +32,7 @@ void load_sound_by_name(s32 unusedArg, void *filename)
   void *nameCursor;
   nameCursor = filename;
   timeValue = -1U;
-  soundEntryId = resolve_name_id(nameCursor, D_201450);
+  soundEntryId = resolve_name_id(nameCursor, gSoundNameIdTable);
   entryIndex = soundEntryId & 0xFFFF;
   if (entryIndex != 0xFFFF)
   {

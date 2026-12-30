@@ -11,7 +11,7 @@ typedef struct {
   u8 unk24;
   u8 pad25[3];
 } Rec8023343C;
-void func_8023343C(Rec8023343C *p, s32 n)
+void stream_level_records(Rec8023343C *p, s32 n)
 {
   u16 a, b, c;
   do {

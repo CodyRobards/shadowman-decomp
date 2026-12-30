@@ -12,23 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007C8F4;
-extern M2C_UNK D_8007C900;
-extern s32 D_8007DA60;
+extern s32 gWavePlaybackPosition;
+extern M2C_UNK gWaveMarkerTimes;
+extern s32 gCurrentWaveMarkerIndex;
 
 s32 func_802D5E30(void) {
     M2C_UNK *__base_D_8007C900;
     s32 temp_v1;
     s32 var_a1;
 
-    __base_D_8007C900 = &D_8007C900;
-    temp_v1 = (__base_D_8007C900)[D_8007DA60];
+    __base_D_8007C900 = &gWaveMarkerTimes;
+    temp_v1 = (__base_D_8007C900)[gCurrentWaveMarkerIndex];
     var_a1 = 0;
-    if ((temp_v1 == -1) || (D_8007C8F4 < 0)) {
+    if ((temp_v1 == -1) || (gWavePlaybackPosition < 0)) {
         return 1;
     }
-    if (temp_v1 < D_8007C8F4) {
-        D_8007DA60 += 1;
+    if (temp_v1 < gWavePlaybackPosition) {
+        gCurrentWaveMarkerIndex += 1;
         var_a1 = 1;
     }
     return var_a1;

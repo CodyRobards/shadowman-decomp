@@ -4,42 +4,48 @@ void read_stream_bytes(void *, s32, s32, s32);
 void sprintf(void *, void *, s32);
 s32 resolve_name_id(void *, void *);
 void load_sound_by_name(s32, void *, s32, s32);
-void func_802D5F24(s32, s32);
-extern u8 D_201450[];
-extern u8 D_21B1A0[];
+void seek_past_stream_magic(s32, s32);
+extern u8 gSoundNameIdTable[];
+extern u8 gWaveBankPathFormat[];
 extern u8 gSoundArchive[];
-extern s32 D_8007C8F4;
-extern u32 D_8007C900[];
-extern s32 D_8007DA60;
+extern s32 gWavePlaybackPosition;
+extern u32 gWaveMarkerTimes[];
+extern s32 gCurrentWaveMarkerIndex;
 
-void load_wave_bank_by_name(s32 arg0)
+/**
+ * Loads a wave bank from the sound archive by name: formats the archive path, looks up its entry id in
+ * the name table, loads the sound, then reads the MARK chunk's marker times into gWaveMarkerTimes
+ * (resetting the current marker index and playback position) so playback can fire events as each
+ * marker is passed.
+ */
+void load_wave_bank_by_name(s32 bankName)
 {
-    u8 sp10[0x40];
-    u32 sp50;
-    u32 sp54;
-    s32 temp_s0;
-    s32 temp_v0;
-    u32 var_s0;
+    u8 fileName[0x40];
+    u32 headerWord;
+    u32 markerByteCount;
+    s32 entryId;
+    s32 stream;
+    u32 markerIndex;
 
-    sprintf(sp10, D_21B1A0, arg0);
-    temp_s0 = resolve_name_id(sp10, D_201450) & 0xFFFF;
-    if (temp_s0 != 0xFFFF) {
-        load_sound_by_name(0, sp10, 1, 0x7F);
-        temp_v0 = init_stream_reader(gSoundArchive, temp_s0);
-        read_stream_bytes(&sp50, 4, 1, temp_v0);
-        func_802D5F24(temp_v0, 0x45564157);
-        func_802D5F24(temp_v0, 0x4D41524B);
-        read_stream_bytes(&sp54, 4, 1, temp_v0);
-        sp54 = sp54 >> 2;
-        var_s0 = 0;
-        while (var_s0 < sp54) {
-            read_stream_bytes(&D_8007C900[var_s0], 4, 1, temp_v0);
-            var_s0 += 1;
+    sprintf(fileName, gWaveBankPathFormat, bankName);
+    entryId = resolve_name_id(fileName, gSoundNameIdTable) & 0xFFFF;
+    if (entryId != 0xFFFF) {
+        load_sound_by_name(0, fileName, 1, 0x7F);
+        stream = init_stream_reader(gSoundArchive, entryId);
+        read_stream_bytes(&headerWord, 4, 1, stream);
+        seek_past_stream_magic(stream, 0x45564157);
+        seek_past_stream_magic(stream, 0x4D41524B);
+        read_stream_bytes(&markerByteCount, 4, 1, stream);
+        markerByteCount = markerByteCount >> 2;
+        markerIndex = 0;
+        while (markerIndex < markerByteCount) {
+            read_stream_bytes(&gWaveMarkerTimes[markerIndex], 4, 1, stream);
+            markerIndex += 1;
         }
-        D_8007C900[var_s0] = -1;
-        close_stream(temp_v0);
-        D_8007C8F4 = 0;
-        D_8007DA60 = 0;
+        gWaveMarkerTimes[markerIndex] = -1;
+        close_stream(stream);
+        gWavePlaybackPosition = 0;
+        gCurrentWaveMarkerIndex = 0;
     }
 }
 

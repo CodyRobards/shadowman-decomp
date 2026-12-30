@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802290C4(s32 *, M2C_UNK *);            /* extern */
-extern s32 D_8007C8F4;
+extern s32 gWavePlaybackPosition;
 
 void func_802D5DF0(void) {
     s32 *__base_D_8007C8F4;
     M2C_UNK sp10;
 
-    __base_D_8007C8F4 = &D_8007C8F4;
+    __base_D_8007C8F4 = &gWavePlaybackPosition;
     func_802290C4(__base_D_8007C8F4, &sp10);
     (*__base_D_8007C8F4) *= 0xA;
 }

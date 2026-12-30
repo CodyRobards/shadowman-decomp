@@ -1,5 +1,5 @@
 typedef struct { s32 x, y, z; } V3;
-s32 func_8010E8F0(V3 *, void *, float);
+s32 shake_camera_on_segment_contact(V3 *, void *, float);
 s32 transform_motion_point(s32, s32, s32 *, V3 *);
 extern u8 *gActor;
 extern u8 *D_8007B1A0;
@@ -17,7 +17,7 @@ void func_80283840(void) {
         dy = *(f32 *)&sp20.y - *(f32 *)(D_8007B1A0 + 0x148);
         dz = *(f32 *)&sp20.z - *(f32 *)(D_8007B1A0 + 0x14C);
         if (*(f32 *)0x214CE0 < dx * dx + dy * dy + dz * dz) {
-            if (func_8010E8F0(&sp20, D_8007B1A0 + 0x144, 27.000002f) & 0xFF) {
+            if (shake_camera_on_segment_contact(&sp20, D_8007B1A0 + 0x144, 27.000002f) & 0xFF) {
                 D_8007B1A0[0x66] = 1;
             }
         }

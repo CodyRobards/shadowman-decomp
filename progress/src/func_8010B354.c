@@ -16,7 +16,7 @@ typedef struct {
     AudDmaBuf *firstFree;
 } AudDmaState;
 
-extern u32 D_8001FE00;
+extern u32 gAudioFrameCounter;
 extern u32 D_8001FE08;
 extern AudDmaState gAmDmaState;
 extern u8 D_8004E630[];
@@ -37,7 +37,7 @@ void func_8010B354(void) {
     buf = gAmDmaState.firstUsed;
     while (buf != NULL) {
         next = (AudDmaBuf *)buf->node.next;
-        if (buf->lastFrame + 1 < D_8001FE00) {
+        if (buf->lastFrame + 1 < gAudioFrameCounter) {
             if (gAmDmaState.firstUsed == buf) {
                 gAmDmaState.firstUsed = next;
             }
@@ -53,6 +53,6 @@ void func_8010B354(void) {
         buf = next;
     }
     D_8001FE08 = 0;
-    D_8001FE00++;
+    gAudioFrameCounter++;
 }
 

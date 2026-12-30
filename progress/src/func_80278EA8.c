@@ -6,7 +6,7 @@ typedef struct
 } V3;
 extern char *gActor;
 extern char *D_8007B0C0;
-int func_8010E8F0(V3 *, void *, f32);
+int shake_camera_on_segment_contact(V3 *, void *, f32);
 void transform_motion_point(int, int, V3 *, V3 *);
 volatile unsigned long long func_80278EA8(void)
 {
@@ -18,7 +18,7 @@ volatile unsigned long long func_80278EA8(void)
   transform_motion_point(*((int *) (gActor + 0x10C)), 4, &a, &b);
   if ((*((u8 *) (D_8007B0C0 + 0x66))) == 0)
   {
-    if (func_8010E8F0(&b, D_8007B0C0 + 0x150, 25.0f) & 0xFF)
+    if (shake_camera_on_segment_contact(&b, D_8007B0C0 + 0x150, 25.0f) & 0xFF)
     {
       *((u8 *) (D_8007B0C0 + 0x66)) = 1;
     }

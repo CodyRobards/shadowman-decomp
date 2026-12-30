@@ -18,7 +18,7 @@ extern void alLink(void *, void *);
 extern void alUnlink(void *);
 extern s32 post_dma_transfer(void *, s32, s32, u32, void *, s32, void *);
 extern s32 get_dram_physical_address(void *);
-extern s32 D_8001FE00;
+extern s32 gAudioFrameCounter;
 extern s32 D_8001FE08;
 extern s32 gAudioDmaBase;
 extern AMDMAState gAmDmaState;
@@ -54,7 +54,7 @@ s32 get_amdma_physical_address(s32 address, s32 length) {
         if (buffer->startAddr > address) {
             break;
         } else if (endAddress <= bufferEnd) {
-            buffer->lastFrame = D_8001FE00;
+            buffer->lastFrame = gAudioFrameCounter;
             bufferPtr = buffer->ptr + address - buffer->startAddr;
             return get_dram_physical_address(bufferPtr);
         }
@@ -84,7 +84,7 @@ s32 get_amdma_physical_address(s32 address, s32 length) {
     oddByte = address & 0x1;
     address -= oddByte;
     buffer->startAddr = address;
-    buffer->lastFrame = D_8001FE00;
+    buffer->lastFrame = gAudioFrameCounter;
 
     post_dma_transfer(&gAmDmaIoMsgs[D_8001FE08++], 1, 0, address, bufferPtr, 0x300, D_8004E630);
 
