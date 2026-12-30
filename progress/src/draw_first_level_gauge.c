@@ -15,8 +15,8 @@ extern s32 gFrameBufferIndex;
 extern f32 D_0020E1F8;
 void func_80269224(void);
 void func_80269278(void);
-void func_80269998(void);
-void func_80269A9C(void);
+void draw_first_level_gauge1_segments(void);
+void draw_level_gauge_value_spans(void);
 void draw_level_gauge_segments(void);
 void queue_scaled_centered_sprite(f32, f32, s32, s32, s32, E756A0 *, u8);
 
@@ -31,8 +31,8 @@ void queue_scaled_centered_sprite(f32, f32, s32, s32, s32, E756A0 *, u8);
  */
 s32 draw_first_level_gauge(void) {
     func_80269224();
-    func_80269998();
-    func_80269A9C();
+    draw_first_level_gauge1_segments();
+    draw_level_gauge_value_spans();
     draw_level_gauge_segments();
     gLevelGaugeFrameBuffers[gFrameBufferIndex].flashColor = 0;
     if (gLevelGaugeState.currentGaugeValue != 0 && gLevelGaugeState.currentGaugeValue == gLevelGaugeState.previousGaugeValue) {

@@ -3,7 +3,7 @@ extern s32 gWavePlaybackPosition;
 extern s32 gWaveMarkerTimes[];
 extern s32 gCurrentWaveMarkerIndex;
 
-s32 func_802D5E88(void) {
+s32 poll_wave_marker_fraction_passed(void) {
     s32 *tab = gWaveMarkerTimes;
     s32 idx = gCurrentWaveMarkerIndex;
     s32 prev = gWaveMarkerTimes[idx - 1];

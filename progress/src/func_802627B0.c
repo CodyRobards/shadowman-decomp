@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80263B5C(f32 *, f32 *, M2C_UNK, s32, s32); /* extern */
+M2C_UNK init_object_and_create_task(f32 *, f32 *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK set_active_model(s32, s16, M2C_UNK);           /* extern */
 extern s32 gObjectList;
 
@@ -27,7 +27,7 @@ s32 func_802627B0(void *arg0, M2C_UNK arg1) {
     sp28[1] = (f32) M2C_FIELD(arg0, s32 *, 0x14);
     sp28[2] = 0;
     set_active_model(gObjectList, M2C_FIELD(arg0, s16 *, 0x24), 1);
-    func_80263B5C(sp18, sp28, arg1, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C));
+    init_object_and_create_task(sp18, sp28, arg1, M2C_FIELD(arg0, s32 *, 0x18), M2C_FIELD(arg0, s32 *, 0x1C));
     return 1;
 }
 

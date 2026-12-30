@@ -16,7 +16,7 @@ extern s32 gWavePlaybackPosition;
 extern M2C_UNK gWaveMarkerTimes;
 extern s32 gCurrentWaveMarkerIndex;
 
-s32 func_802D5E30(void) {
+s32 poll_wave_marker_passed(void) {
     M2C_UNK *__base_D_8007C900;
     s32 temp_v1;
     s32 var_a1;

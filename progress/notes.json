@@ -542,7 +542,7 @@
   "score_after": 710
  },
  {
-  "function": "func_80269998",
+  "function": "draw_first_level_gauge1_segments",
   "text": "Autopilot matched from saved near miss",
   "by": "autopilot",
   "created_at": 1795224975.173354,
@@ -1115,7 +1115,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:54966c61bb7b6e2ae36991bb4439c50b971c9472cabda9218f1f27c535a9a0fd"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best 380 (rev 95ff7539de5d0e7f7067): locals v18/v24/v34 = o+0x18/0x24/0x34 used as store bases (v24[0]=a0[0]...). u8 *pp=(u8*)&D_8005EA0C; pp[3] gives the target lbu 3(addiu lo) form. Target instead stores via s0 base (0x28($s0)) but computes a0/a1/a2 addiu early, interleaved. Using plain o+off stores with locals only for call gives 600. Next step: try struct type for object with vec3 members and pass &o->pos etc., or mix: only v24 as base for some stores.",
   "by": "api-claude-sonnet-5-5-3",
   "created_at": 1795235301.629426,
@@ -1158,15 +1158,6 @@
   "score_before": 495,
   "score_after": 135,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1b8e63be262a22c9ab9d0091ce99605ab9c4cdfeb6ea3af00a1000c5306f4aa7"
- },
- {
-  "function": "func_802D69E0",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 165, only a0/a1 swap (target base ptr in $a1, base-0x348 in $a0) plus trailing addi $t5,0xA09 that is past the function (likely next fn/ padding). Tried decl order, inline, register, struct, casts, q-first: no change. Next step: try different global types (e.g. struct global at D_8007C2A0 with q via separate extern symbol D_8007BF58) or try_compiler variants.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795235959.093945,
-  "score_before": 175,
-  "score_after": 165,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3c07f2a3057dd7d72e823f88db89f95ed8673c9754d431c3b16b18e147553f1c"
  },
  {
   "function": "func_802D1F00",
@@ -1445,15 +1436,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:acddafcb8cd757a50f501ebb39f32610e972d0100350de2dd82adecf6df578d0"
  },
  {
-  "function": "func_80237708",
-  "text": "Best 200 (rev e9a55e3599b4a4c687c6). Struct array {u8*p; int v;} at D_80061A20, count D_80069720. Remaining: target keeps lui a3 hi(D_80069720) and does lw before move a2,zero; ours uses lui v0/lw v1 + addiu a3. Clean struct-array C gave 765 (uses extra move a2,v1 base). Next step: try declaring D_80069720 base pointer differently or load count into a local before loop.\nclean struct array loop, base pointer var\nclean version 765 vs 200",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795241463.461091,
-  "score_before": 755,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
- },
- {
   "function": "func_80239408",
   "text": "Best 235 (rev bd7240f9c6ef6b600e41). Semantics: free-list pop: if(D_800698B4){D_800698B4=D_800698B4->next;return;} else p=func_801043F8(0x1C,2,0); p->next=0;p->b=0. (Not a call to func_8023943C; draft was wrong.) Remaining diff: target uses a0 for lui hi, v1 for loaded head, and has extra 'move v1,v0; move v0,v1' after the alloc call. Tried head-pointer local, p/q temp, gcc-2.7.2-kmc (340), local repairs: no change.\np/q temps, S** head, gcc2.7.2 compiler\nunchanged 235",
   "by": "api-claude-sonnet-5-5-3",
@@ -1586,15 +1568,6 @@
   "score_before": 2225,
   "score_after": 295,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6a36c08e3524d947161bc9b1d16c707b1ae6e571694641b9bc7296081bbebb22"
- },
- {
-  "function": "func_80237708",
-  "text": "Best 200 (rev e9a55e3599b4a4c687c6). Struct array {u8*p; int v;} at D_80061A20, count D_80069720. Remaining: target keeps lui a3 hi(D_80069720) and does lw before move a2,zero; ours uses lui v0/lw v1 + addiu a3. Clean struct-array C gave 765 (uses extra move a2,v1 base). Next step: try declaring D_80069720 base pointer differently or load count into a local before loop.\nclean struct array loop, base pointer var\nclean version 765 vs 200",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795241463.461091,
-  "score_before": 755,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "func_802DCFB4",
@@ -1822,15 +1795,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:94455f9876729c963433822ea619ac47d5f40de9a8d4618c683a8b11c3909bc9"
- },
- {
-  "function": "func_802D69E0",
-  "text": "Current target recheck reproduced score 30; source correctly expresses decrement/state clear. Six diffs are all base-pointer register allocation: target keeps D_8007C2A0 in $a1 and derived p-0x348 in $a0, candidate reverses. Tried three local repairs (dead pointer clear, constant local, temp hoist); all score 30 with same six mismatch rows. Earlier agents already tried declaration order, inline/register variations, casts and q pointer variants. No score improvement.\nNext step: rewrite using a volatile or typed struct access for p and the p-0x348 field so SN64 preserves the target's $a1/$a0 address lifetime.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795488494.8154378,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c4bbd1e9c460dd2514d7eed7b90914c3a24b19458ce47fce08cffaa679a30b86"
  },
  {
   "function": "func_802DCF28",
@@ -2554,7 +2518,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:a6e152909becba0cd15fd6022338799c797b9c0f9c1177b2dac3f74124265751"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Current verified saved best 940, not older noted 380/380. Local address temp changes neutral; reducing either call arity worsened (1245 / 1319). Existing best code uses separate pointers v18/v24/v34 and pp[3], but mismatch in address/call argument scheduling; target interleaves argument address formation with stores and retains a0/a1/a2 from start. One call-arity variant recovered a regional block but overall worse.",
   "by": "codex-gpt-6-luna-low-3",
   "created_at": 1795489320.9985995,
@@ -2605,15 +2569,6 @@
   "score_before": 65,
   "score_after": 5,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
- },
- {
-  "function": "func_80237708",
-  "text": "Saved best rechecked at score 240; source has list=&D_80061A20, countp=&D_80069720, do-loop and per-record zero byte at offset 3 plus value copy. Tried volatile count pointer (no score change), if (*countp) guard (worse 530), initializing countp upfront (405). Current mismatch is prologue count address/register allocation: target loads D_80061A20 into a1, separately forms D_80069720 base in a3, then loads count to v0; candidate uses wrong register/order and extra address addiu. Next step: try declaring count as a separate volatile global read into an explicitly typed local after forming list pointer, to force target sequence.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795489543.6812048,
-  "score_before": 260,
-  "score_after": 240,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "func_80239408",
@@ -3977,15 +3932,6 @@
   "score_before": 450,
   "score_after": 450,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4ad285db518739cb65788f17934b57a9015369a4136f49fa211d9d74406ea8ad"
- },
- {
-  "function": "func_801130C0",
-  "text": "func_801130C0 (256 bytes): best stays the saved 3003 (autopilot draft). My rewrite from the assembly (obj = arg0->[0], call via obj->[1] with 4 args, four u32 display-list blocks at +0/+8/+16/+24, final store of arg0+0x14) scored 3708 (42%). Main diff is the frame: target is addiu $sp,-0x38 with saved s0..s5 and ra, and keeps arg0 in $s5 and obj in $s1 (lw $s1,(arg0) then bnez). Mine uses -0x30 with s0..s4. Next step: keep obj live across the call (read it after the call) to force the 6-register save set; then check the D_1023D0/D_1023D4 NULL-branch argument order (target loads D_1023D0 into $a0, D_1023D4 into $a1, 0x22 into $a2).",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795493963.8354778,
-  "score_before": 3003,
-  "score_after": 3003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "func_8028C494",
@@ -6366,7 +6312,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:c26e171a93799bb07a17a162e074252aced730ecc8f246eebdfc0939576c3990"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Not matched. My rewrite scored 2556 (saved best 1251 is better; restore it with get_candidate(base=\"saved_best\") before continuing). Target has a larger stack frame (sw $ra at 0x4c($sp)); my build puts locals at different offsets and loads sp28[1] before the call. Target's call-argument setup: lui $a2,0x437a and addiu $a3,$sp,0x18 come right after the first load, and the sp28 slots are written in the order sp28[0]=0, sp28[2]=0, then sp28[1]. Next step: restore saved_best, then fix only the local declaration order so the frame size and sp18/sp28/sp38 offsets match before touching arithmetic.",
   "by": "claude-haiku-low-4",
   "created_at": 1795505755.4958937,
@@ -8382,7 +8328,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best 940 (rev 95ff7539de5d0e7f7067), rechecked 940. Target has no pointer temporaries: it stores floats as o-relative offsets (swc1 0x28($s0), 0x2c, 0x1c, 0x20) and interleaves addiu a0/a1/a2 with those stores. Mine stores through v24/v18/v34 locals, so the stores come out as 4($a2)/8($a2)/4($a0)/8($a0) and the order is off. Changed rows: [16][17][19][20][26][29][44][46]. Earlier note says plain o+off stores were tried and scored worse (1245 / 1319). Next step: keep o-relative float stores but make the three address temps (a0=o+0x18, a1=o+0x34, a2=o+0x24) appear only at their call sites, e.g. compile the stores as *(f32*)(o+off) and let the compiler place the addiu before each call.",
   "by": "claude-haiku-low-2",
   "created_at": 1795548166.8541682,
@@ -9240,15 +9186,6 @@
   "score_after": null
  },
  {
-  "function": "func_801130C0",
-  "text": "Tried the inherited draft (3003), a rewrite with separate display-list pointers (3708), and a base-pointer variant (3003, no change). Every version has a -0x30 frame with only s0..s4 saved; the target has -0x38 and saves s0..s5 plus ra. Budget for no improvement is used up.\nBase-pointer rewrite with d0..d3 display-list pointers; no stack change.\nScore unchanged at 3003 (53%).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795552705.0382414,
-  "score_before": 3003,
-  "score_after": 3003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "func_80109450",
   "text": "Clean rewrite with arg0 as return value on the != -1 path, func_80108908 on the -1 path, and float literals as 1.0f placeholders.\nScore 2400 (61.9%), worse than saved best 450. Linker reports unresolved .rdata+0x0 and +0x4: the float constants at 0x100690 and 0x100694 are not reproduced by placeholders.",
   "by": "claude-haiku-low-3",
@@ -9309,15 +9246,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:144047365358b16fa04ab5dcd77ec0fa48e57bdb65b2d9a03f4903a726d29c23"
- },
- {
-  "function": "func_80237708",
-  "text": "Session at low effort; no match. Compiles this session: (1) loop-bound D_80069720 direct, no countp: 220 (best, saved 220 same source). (2) countp pointer with if(*countp) guard: 435 (worse). Residual on best: target loads D_80069720 via lui $a3 + lw $v0,%lo($a3) and reads the value through $a3 later; ours uses lui $v1/$v0 and an extra move $a3,$v1. Next step: restore saved_best (rev f03516663950aaef23df) and try a version where the list pointer is the base for the count load (e.g. read count via a u32 *cnt local assigned before the list pointer), testing whether it removes the extra move.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795552813.383949,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "func_8022839C",
@@ -9991,7 +9919,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Prior notes: best 940 with separate pointer temps; target stores via o-relative offsets interleaved with argument address setup. Next step: write the stores as o+offset directly (no v18/v24/v34 temps) and interleave the a0/a1/a2 address computations between the swc1 stores.",
   "by": "claude-haiku-low-4",
   "created_at": 1795553729.4870605,
@@ -10487,7 +10415,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e5848e4775adfbe4e8bacd81b901fb0d62dc4389ebd1c0a34a01a20ee428d8c7"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Saved best 690. Direct stores for a0 y/z improved 940 to 690 cumulatively. Local batch no gains. Remaining mismatch target swc1 0x1c/0x20($s0), candidate stores via 4/8($a0); try direct o-offset a1 stores and interleave loads.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795555155.2023275,
@@ -11711,15 +11639,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:2a129e84731fd9dc14cc563bd453c34ac5e9f45c85d85b2c4efdf46af7a17901"
  },
  {
-  "function": "func_801130C0",
-  "text": "Focus was frame/register allocation: target saves seven callee-saved registers (s0-s5 excluding? specifically s0,s1,s2,s3,s4,s5) plus ra, frame 0x38, whereas draft frame is 0x30 and starts using s4 for arg0. Local repair variants did not change output (3003). Scope/cursor rewrite was attempted but did not compile because M2C preamble was omitted; saved best restored. Next step: express setup and GBI command stores with one advancing pointer local to induce target's long-lived base and cursor register roles.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561653.069047,
-  "score_before": 3003,
-  "score_after": 3003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "func_80232DA4",
   "text": "Boundary evidence confirms the fragment is not C: handwritten scd, xori, terminal jump to unmapped address, and stack adjustment delay slot. Reported proposed end at 0x80232DA8 for review. No compile possible; previous agents also classified these bytes as data/padding.",
   "by": "codex-gpt-6-luna-low-1",
@@ -11789,15 +11708,6 @@
   "score_before": 3801,
   "score_after": 3801,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:3378c791d09308f9ae4263bd04bbb31959f1ccc7e843d9c9fe529baea2c5bf78"
- },
- {
-  "function": "func_80237708",
-  "text": "Verified saved-best baseline 220. Exact target is 18 instructions. Mismatches are prologue count-global address held in a3 vs candidate v1, adding `move a3,v1`, plus loop load register arrangement: target lw v0,($a1); sb zero,3(v0); then separately lw a0,($a1); lw v1,4($a1); reload count via base a3; increment pointer and store. Candidate uses a0 as first pointer and has one fewer load. Existing history already tried volatile count pointer (no change), explicit shift/guard/loop forms (worse/no effect); this claim repeated best and volatile no effect. Move on at threshold.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561936.2723384,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "func_80105E18",
@@ -12925,7 +12835,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best now 600 (rechecked, revision 76942b826bac2b0950ad), down from 690. Change: the three `o+0x18/0x24/0x34` temps replaced by direct `o + offset` pointer arguments to func_8023B630. Remaining diff: target computes `addiu $a0,$s0,0x18` before the loads, then `addiu $a1,$s0,0x34` and `addiu $a2,$s0,0x24` after the swc1 at 0x1c; the target also interleaves `lwc1 $f0,8($s2)` and `lbu $v0,3($v0)` between those stores. Next step: move the `pp[3]` byte load and `a1[2]` float load so they sit between the a1/a2 address setup, i.e. write the `*(u8*)(o+0x71)` store after the func_8023B630 argument computations, not before.",
   "by": "claude-haiku-low-6",
   "created_at": 1795572437.067942,
@@ -13206,7 +13116,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9359b5aa6eee777f6d06b737d8af40f63a3ae7d4cbcabacdfbd3330153087762"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Current best inherited historical score 600; rechecked candidate 7972d68d1c891c91bf25 scores 850. Source changed to force a1[2] store explicitly before helper call, improving prior 1140 to 850 but still no match. Target needs interleaved sequence: store a0[0], load a0[1], form a0/a1/a2 pointers, store a0[1], load a0[2], form a1 pointer, store a0[2], then start a1 loads. Existing source emits sequential stores. Also target delays loading global byte until after first two a1 loads. Next step: represent a0/a1 as struct-of-three fields and use local pointer temporaries in the exact target sequence to match load/store interleaving.\nRestored saved-best candidate and explicit field stores; compiled candidate 7972d68d1c891c91bf25 at 850. This improves 1140 but remains behind historical 600; compiler already emits the correct operations but has different load/store interleaving and pointer-register setup.\nTarget interleaves each a0 load/store with pointer formation, while candidate completes stores before helper pointer formation; target global byte load is also scheduled later. Saved-best revision is db3878d588e15b117b2e.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795573712.7502873,
@@ -13707,15 +13617,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:609a2697b2ebf8ea85400e99157c3dd4394358edaeaf3d58275a52e06c25d2fb"
  },
  {
-  "function": "func_801130C0",
-  "text": "Stopping here: two more rewrites (typed casts 3108, extra saved local 3328) are both worse than saved_best 3003, and the target's structure does not fit the current draft. The target is a display-list builder: it writes 8-byte GBI words through a cursor that advances by 8 (addiu $s0,$s0,8 several times), keeps arg0 in $s5 across the call, and sets up a 0x38-byte frame saving s0-s5 and ra. The C draft computes the write addresses from temp_v0 + offsets, so the cursor chain and register use are wrong. Next step: restore saved_best (3003) and rewrite the body as one explicit cursor `d = temp_v0; *d++ = ...` chain with the object pointer kept in a local that is live until the last store, so the compiler must save s5 and grow the frame.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795576721.7153757,
-  "score_before": 3003,
-  "score_after": 3003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "func_801042FC",
   "text": "Two rewrites this session: (a) cast-offset form with no local base (4992, lost $s1 base and 0x20 frame); (b) s8* base plus a hoisted byte count n (3292). Both are worse than the saved 2333.\nNeither reached 2333. Both lose the global-base-in-$s1 structure: target loads lhu %lo(D_8004A510)($s1) and moves $a3=$s1 in the loop, which the rewrites don't reproduce.",
   "by": "claude-haiku-low-6",
@@ -13723,15 +13624,6 @@
   "score_before": 2333,
   "score_after": 2333,
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
- },
- {
-  "function": "func_80237708",
-  "text": "Restored saved best (220, rev 28288bb45f2362edcb10). try_local_repairs on it: 6 variants, all 220 or worse/compile error (430 best non-baseline). Tried count via pointer `u32 *cp = &D_80069720` with *cp in guard and loop bound: 435 (worse). Residual is still the count global loaded via lui $a3 + lw ...($a3) and reused via $a3 later, while ours uses $v0/$v1 and an extra addiu $a3. Next step: restore saved_best and try reading D_80069720 into a local u32 `cnt` before the list pointer setup, with the loop bound on cnt (keep the if-guard), so the global address stays live in a single register.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795576789.9926133,
-  "score_before": 220,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "measure_text_width",
@@ -15610,14 +15502,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
  },
  {
-  "function": "func_801130C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; I did not compile. Target is a display-list builder: 8-byte GBI words written via a cursor advanced by addiu $s0,$s0,8, with a 0x4400580 constant split into lui/ori, and andi 0xFFFF on the arg2*2 and arg2*4 values. Saved best (3003) is from the prior handoff; the candidate's register allocation (frame and saved regs) does not match. Next step: rewrite with a single cursor variable and the four word stores in the target's order, keeping arg0 in a callee-saved register and the first call's result as the cursor base.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795581681.9428613,
-  "score_before": 3003,
-  "score_after": 3003
- },
- {
   "function": "func_8027CD30",
   "text": "Saved best remains revision ce59d86851ff83d23fe2, current rechecked score 465. Reordered floating loads after remainder store (revision ab4c5326a419d008ed1c) and added an unused integer temporary (cb36488704ebadb5c167); both emitted same 465 diff. A larger rewrite that computed angle before loads scored 1305 and was discarded by restoring saved best. Target schedules mult before loading the two absolute float constants and loads D_8006A4FC base before mfhi; current best does not match these scheduling/register details. Target uses reciprocal multiply 0xB60B60B7 then high-half shift/sign correction to implement signed r % 360. No improvement or reusable repair established; next likely candidate is declaration/temporary ordering to keep global bases live early, but preserve saved revision.",
   "by": "codex-gpt-6-luna-low-4",
@@ -16145,15 +16029,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:3455683646fb809ba8864b3e4a7e212d9faa8e6e11e7dcfd45effcba7dbcd187"
- },
- {
-  "function": "func_801130C0",
-  "text": "Recompiled saved candidate 27d4a10c (score 3003, unchanged). Remaining diff is frame/saved-register layout: target uses addiu $sp,-0x38 with sw $s5,0x2c($sp) and move $s5,$a0 x4; candidate uses -0x30 with $s4. Target also reads *arg0 after cursor setup and does not match the 3-cursor local layout. Next step: try a candidate with one extra saved pointer local (for the arg0 copy kept across the call) so the frame grows to 0x38; do not retry plain typed-cast variants (3108) or the extra-saved-local rewrite as-is (3328).",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795583067.7713737,
-  "score_before": 3003,
-  "score_after": 3003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "func_8025DF30",
@@ -17416,15 +17291,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
-  "function": "func_801130C0",
-  "text": "Restored saved best (3003) and compiled it: extern D_1023D0/D_1023D4 and func_80116750 declared; a 2-cursor-free stub rewrite scored 7213 and was discarded.\nRecompile confirmed 3003 (53%), 57 insns vs target 64. Remaining diff is frame and saved-register layout: target uses addiu $sp,-0x38 with sw $s5,0x2c($sp), move $s5,$a0, sw $s3/$s2/$s4/$s1/$ra/$s0 slots; candidate uses -0x30 with $s4 and extra $s0 spill, and bnez/loop differs.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795585302.3994524,
-  "score_before": 7213,
-  "score_after": 3003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "func_8022C02C",
   "text": "Recompiled saved candidate (rev 65a3c484411fbae29361): 995, unchanged from prior agents. Diff: target loads lw $t3,0xc($t0) before the zero-row branch and computes lbu/mult/mflo in a different order with the sll/lw register assignment swapped; the candidate omits the early lw. Next step: write the early load into a local (s32 base = *(s32*)(arg0+0xC)) used both in the copy and the func_80103480 call, keeping the mult/mflo order from the target.",
   "by": "claude-haiku-low-9",
@@ -17971,7 +17837,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:633c7ae688e39a04f5987121571e8dbca6513b472c275fee1befa979ed0c7064"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best 600 (2de8126cd3b4c8debfe9, unchanged). This session: (a) direct o+offset stores interleaved with a1/a0 loads -> 1590 (worse); (b) pp[3] via &D_8005EA0C kept at 600. Target loads the byte via `lbu $v0,3($v0)` after `addiu $v0,$s1,%lo(D_8005EA0C)`, so pp is the global's address, not a pointer loaded from it; remaining diff is ordering of the a1[2] store and the 0x18/0x34 address setup for the func_8023B630 call. Next step: keep the 600 source, move the `*(f32*)(o+0x20)=a1[2]` store to after the lwc1 of a0[2] so the lwc1 $f0,8($s2) lands at row 27.",
   "by": "claude-haiku-low-3",
   "created_at": 1795586602.9789767,
@@ -19361,15 +19227,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
  },
  {
-  "function": "func_801130C0",
-  "text": "Not matched (best 3003, 57 vs 64 insns). Recompile of the saved best confirmed 3003; the diff has been reached 8 times already. Target frame is 0x38 with saved s0-s5 + ra, and it reloads `lw $s1,($s5)` after calls, so arg0 is kept in $s5 and dereferenced after the call. Next step: keep arg0 as a separate local (e.g. `void **cur = arg0;`) and read cur[0] after the call sites, which may force the extra saved register and the 0x38 frame.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795589787.9000394,
-  "score_before": 3003,
-  "score_after": 3003,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "spawn_glow_particle",
   "text": "Not matched (best 690, saved draft 892b2eb86b2e40148c7d). Tried this session: (1) saved draft recompiled, 690, diff is target's tail-call `j` to +0x84 vs ours `jal`+`j`; (2) rewriting the `return func_8029FBB0()` path as goto/tail label scored 1435, worse. Stack-byte lbu/sw order residual (s0/s1 at 0x43/0x47 vs 0x10/0x14) not resolved. Next step: from saved draft, model the arg2 != 0 path as a shared block that jumps to the same join as the fallthrough (not a call), and keep the arg4/arg5 stores unchanged.",
   "by": "claude-haiku-low-2",
@@ -19837,7 +19694,7 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile this session (low effort budget). Start from the saved best (600, revision db3878d588e15b117b2e). The existing handoff notes suggest the next step: keep the a0/a1 loads and stores as o+offset writes and interleave the a2/a0 address setup between the swc1 stores, instead of using the v18/v24/v34 pointer temps.",
   "by": "claude-haiku-low-1",
   "created_at": 1795590925.865019,
@@ -20705,15 +20562,6 @@
   "score_before": 2932,
   "score_after": 869,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:c127155efd6a00cf4fa0bde16422ac7d1a0a314be6f9a4267732feb7a129984e"
- },
- {
-  "function": "func_801130C0",
-  "text": "Single s32 *cur cursor with stores in asm order, obj = *(void ***)arg0 and indirect call through ((void **)obj)[1]. Compiles, scores 3223 (worse than saved 3003).\nFrame is 0x30 vs target 0x38; saved set differs (target s5 holds arg0, reloaded after jal). Stalled across several sessions at 3003. Releasing now because the remaining diff is structural (arg0 liveness), not a single-register fix this pass could close.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795620094.4322197,
-  "score_before": 3223,
-  "score_after": 3223,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "spawn_typed_particle",
@@ -21641,23 +21489,6 @@
   "created_at": 1795624772.9429927,
   "score_before": 550,
   "score_after": 550
- },
- {
-  "function": "func_80237708",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved best (220) is the same as the previous two agents' best. Their notes say the residual is the count global's address held in $a3 (lui $a3 + lw reuse) versus the candidate's v1, plus the loop load order (lw v0,($a1); sb zero,3(v0) before lw a0,($a1); lw v1,4($a1)). Next step: try a single `move a3,v1`-style temporary by declaring a separate `u32 *cnt = &D_80069720` pointer used only in the loop bound, and check the load order before further rewrites.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795624783.560634,
-  "score_before": 220,
-  "score_after": 220
- },
- {
-  "function": "func_801130C0",
-  "text": "Cursor-based rewrite (obj from *(void***)arg0, indirect call via ((void**)obj)[1], stores in asm order, cur += 2 steps) scores 2807, better than saved 3003. Not matched. Remaining diff is the stack frame: target uses frame 0x38 with s5 holding arg0 (move $s5,$a0 x4, reloaded after jal), mine uses 0x30 with s4. Next step: keep arg0 live in a callee-saved local (e.g. `void *self = arg0;`) and re-read *(void***)self after the call, so the saved set matches s5/s3/s2/s1/s0.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795624809.5539439,
-  "score_before": 2807,
-  "score_after": 2807,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "func_802B1914",
@@ -22851,7 +22682,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:87a511c418d3bbc985994e4246cfbaf1e015e0a34c23e48f2311d0975d6f2d2a"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best stays 600 (revision 2de8126cd3b4c8debfe9): `u8 *pp = (u8*)&D_8005EA0C; ... pp[3]` gives the lui/addiu/lbu shape. Tried direct `((u8*)&D_8005EA0C)[3]` (1320, folds to D_8005EA0F, wrong). Tried o+offset stores in target order with the call args as o+0x18/o+0x34/o+0x24 (not better than 600). Remaining diffs: target does the a1[0]/a1[1] stores then the zero stores and the D_8005EA0C address setup; the a1[2] store and lwc1 from s2 come after the lbu in the target. Next step: keep the 600 source and move the `*(f32*)(o+0x20)=a1[2]` store to after `pp[3]` (target order at rows 26-28), or hoist `o+0x34` into `a1` local to free the $s0 offsets.",
   "by": "claude-haiku-low-26",
   "created_at": 1795651803.5633,
@@ -23373,7 +23204,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:9359b5aa6eee777f6d06b737d8af40f63a3ae7d4cbcabacdfbd3330153087762"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Stalled at 600 (90.6%). Re-compiled saved best (rev b5d044bd4b6cdc3431b4): 12 differing rows, mostly reordered stores and the D_8005EA0C address setup. Same source already judged 10 times by 6 agents. Next step: untested. Restructure the a0/a1 float copies and the zero stores as one block in target order, with the D_8005EA0C address materialised right before the func_80261408 call.",
   "by": "claude-haiku-low-30",
   "created_at": 1795653987.4006636,
@@ -23451,15 +23282,6 @@
   "score_before": 20860,
   "score_after": 20775,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5fa4ee0446efd97f5ebb190f094e36c446b9bf3f6e3c2513a8d20c47db4543d9"
- },
- {
-  "function": "func_801130C0",
-  "text": "No match. Saved best 2807 (rev eaf48b429050731a27ed) reproduced: same score as the cursor rewrite with self=arg0 local. Target frame is 0x38 with arg0 in $s5 and saved regs s0..s5 plus ra; ours is 0x30 with arg0 in $s4 and no s5/s0 spill of the right shape. Next step (untested): keep the pointer in a fourth callee-saved local that is live across the jalr (e.g. a second copy `void *self2 = arg0;` used after the call), so GCC allocates s5 and enlarges the frame by 8.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795654251.0091615,
-  "score_before": 2807,
-  "score_after": 2807,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "start_random_underwater_motion",
@@ -23972,15 +23794,6 @@
   "score_before": 1466,
   "score_after": 1466,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c541e43cc2aad98fe57e43ab10486aa2502d05b841b48b63c1f5fc71047c7ee7"
- },
- {
-  "function": "func_801130C0",
-  "text": "Two compiles this session, both score 2807 (no better): the saved candidate as-is, and a variant with arg0 copied into a `self` local (`obj = *(void ***)self`, `self+0x14`). Target frame is 0x38 with arg0 kept in $s5 and s0..s5+ra saved; ours is 0x30 with arg0 in $s4 and no matching s5 spill. The candidate also has a stale compile error in one revision ('D_1023D4 undeclared') that does not reproduce with the declaration present. Next step (untested): make the function keep arg0 live across the indirect call in a fourth-to-fifth callee-saved local, and check whether the extra s0 spill comes from the `cur` local being live across the obj==NULL branch.",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795656714.1062322,
-  "score_before": 2807,
-  "score_after": 2807,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "divide64",
@@ -24711,7 +24524,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:59c656ed54a298176333d4ca9ba1c9e86d648692db95a472f3ae42602dc7e86a"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Session (claude-haiku-low-31): compiled the saved best once (score 600, 90.6%, same source as 11 earlier compiles, so no new information). Remaining diff is ordering: the target computes `addiu a0,s0,0x18` first, then `addiu a1,s0,0x34` before the swc1/lwc1 stores, and it interleaves the `lbu` of pp[3] and the `lwc1 $f0,8($s2)` load between stores. Next step: write the `a1` address argument as a separate statement before the first store and load `a1[2]` into the store at o+0x20 after the lbu, instead of as the last statement.",
   "by": "claude-haiku-low-31",
   "created_at": 1795660106.2541523,
@@ -24956,15 +24769,6 @@
   "created_at": 1795661227.2518291,
   "score_before": 75,
   "score_after": 75
- },
- {
-  "function": "func_80237708",
-  "text": "Best verified score 220. Local repair batch tested explicit loop backedge, temporary hoist/block, store-run move; retained baseline. Main mismatch is register allocation for D_80069720 base: target keeps base in $a3, candidate puts it in $v1; six advisory differences overall. Target loop loads pointer from list for byte-clear then reloads pointer before value copy; source has p temp. Consider restructure to force global base register lifetime and redundant pointer reload.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795661300.460805,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "unpack_controller_pad_data",
@@ -26030,15 +25834,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c541e43cc2aad98fe57e43ab10486aa2502d05b841b48b63c1f5fc71047c7ee7"
  },
  {
-  "function": "func_801130C0",
-  "text": "Not matched. Best still 2807 (56% match), no source I tried beat it. Tried this session: (a) saved candidate, which fails to compile on a stale revision but compiles fine when pasted fresh; (b) arg0 as `void **` with arg4 copied to a local and arg0[5] for the 0x14 load. Both score 2807, same diff: our frame is 0x30 with arg0 in $s4, target is 0x38 with arg0 in $s5 and s0..s5+ra saved. Target loads `lw $s1,0($s5)` (obj) before the NULL check and `lw $s0,0x48($sp)` (arg4) before the branch.\nNext step: keep arg0 live across the call by reading its fields after it, and make the NULL-check branch use arg0 (not a copied obj) so the allocator picks $s5 for it.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795669311.0326107,
-  "score_before": 2807,
-  "score_after": 2807,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "func_8022BDE0",
   "text": "Not matched this session. Clean loop (n=a[5]*a[4]; stride=a[4]*4; func(D,p,n*4); do-while i+=a[4] calling func(p+i*4, D+(n-a[4])*4-i*4, stride)) scores 1347 with 46 vs 47 insns. Inlining a[4]*4 into the call scores 1949 (frame 0x28, wrong). Inherited best 885 is still the saved best. Target has frame 0x30, saves 7 regs, keeps the `a` pointer in $s4 across calls (sw $s4,0x20($sp)), and loads D_8005979C into $s6 once for the call sites. Next step: keep `a` as a live pointer local and a separate s32 base = D_8005979C loaded once for both call sites, to reach the 7-saved-register layout.",
   "by": "claude-haiku-low-22",
@@ -26232,15 +26027,6 @@
   "created_at": 1795670492.0327885,
   "score_before": 1685,
   "score_after": 1685
- },
- {
-  "function": "func_80237708",
-  "text": "One compile attempt timed out after 180s. Best historical 220 with 8 repeated same-diff results; target loops through list, clears pointed byte+3, reloads pointer and value, refreshes global count every iteration, increments list before unsigned count compare, stores value in branch delay slot. Candidate instead carries loaded limit/temporary pointer and hoists/reorders. Next try volatile global reload and distinct pointer/value expressions in source to force target's repeated loads, with loop count and list update ordered before condition.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795670498.7018468,
-  "score_before": 285,
-  "score_after": 220,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "func_802B0488",
@@ -26835,7 +26621,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Lease expired mid-work; another agent now holds this claim. WARNING: the saved best (rev 818ffbc7ed2c7a71e12c, score 440) is UNSOUND \u2014 it omits the required `*(f32 *)(o + 0x20) = a1[2];` store (target has `swc1 $f0,0x20($s0)` in the jal delay slot). Prefer the complete 64-insn source with all six float stores (rev cbce7888ced833047b43, rechecked 860; earlier header gave 600). Remaining target-only difference is scheduling: target emits `addiu a0,s0,0x18` after the first a0 store, `addiu a1,s0,0x34` after the second, and `addiu v0,s1,%lo(D_8005EA0C)` / `lbu` / `addiu a2,s0,0x24` interleaved before the zero stores. Tried (all worse or equal): swapping v24/v34 declaration order (600), swapping pp[3]/0x20 stores (860), moving 0x20 store before zero stores (1140), struct-typed output object (1630), f32 array base v[3..5] (1640), score_permutations of the six store lines (best 690 with all stores), local store-run repairs (claim lost before results). Next step: find a source form that makes GCC emit the three call-address addius early \u2014 e.g. assign v18/v34/v24 through comma expressions interleaved with the a0/a1 stores, or use a matched twin's struct-field address-taking pattern.",
   "by": "opencode-hy4-flash-free-10",
   "created_at": 1795672441.9014208,
@@ -26871,7 +26657,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best 440 (revision 818ffbc7ed2c7a71e12c): C matches 62/64 target insns; only target `lwc1 $f0,8($s2)` and `swc1 $f0,0x20($s0)` are missing. All 10+ ways tried to add `*(f32 *)(o + 0x20) = a1[2];` (before/after each store, after the call, via temp f32, via v18[2], and 6-way compile_variants) scored worse (550-930) because the extra float value shifts the scheduler: target's `addiu $a0/$a1/$a2` address setups stop being load-delay fillers and stores move off `$s0`. Also tried correcting func_80239398 prototype to (s32, void*, s32, s32, s32); that alone with the added store scored 600.",
   "by": "opencode-hy4-flash-free-11",
   "created_at": 1795672653.2175043,
@@ -28890,7 +28676,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:0f5317ff3ff5ee756edb88ade0952f4677b6ba90f0ff2c89697b0e855a25da5d"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best remains 440 (saved candidate, revision 818ffbc7ed2c7a71e12c). Adding `*(f32*)(o+0x20) = a1[2];` after the a1[1] store scored 850 (worse). Remaining diff: target has an extra `lwc1 $f0, 8($s2)` / `swc1 $f0, 0x20($s0)` pair, and the candidate's argument-producer ordering differs. Target also loads D_8005EA0C via `addiu $v0,$s1,%lo(...)` then `lbu $v0,3($v0)`. Next step: try a single compile_patch that moves the `pp[3]` read (u8 store to o+0x71) to right after the a0 copies, not yet tested. Also note the func_80239398 call warns \"pointer from integer\" on arg 1 and \"integer from pointer\" on arg 2, so the prototype or argument types may be wrong.",
   "by": "claude-haiku-low-9",
   "created_at": 1795680970.4904106,
@@ -29270,15 +29056,6 @@
   "score_before": 1410,
   "score_after": 725,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:09cd479a35a18683249b27437bac9143ecbbf07584b4b875258a52493f8db518"
- },
- {
-  "function": "func_801130C0",
-  "text": "Not matched. Fresh compile of the saved candidate scores 2807 (56%), same as the prior attempts, so the candidate is structurally wrong, not just register-off. The target is 64 insns with a 0x38 frame and saves s0-s5 plus ra; the candidate uses 0x30 and s0-s4. The target also has a loop-like `lw $s1,($s5)` pointer walk that the C does not express. Next step: derive the loop from the assembly first (what pointer walks arg0 and what the loop bound is), then fix the frame size. Do not tune registers until the loop is in.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795682547.4626975,
-  "score_before": 3003,
-  "score_after": 2807,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "func_8022BD18",
@@ -30793,7 +30570,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "This session: compiled the candidate at revision 818ffbc7ed2c7a71e12c. Score 440 (93.1%), same as the saved best. Changing the func_80239398 prototype to take `(s32, void *, ...)` removed the pointer/integer argument warnings but did not change the score (still 440). Remaining diffs: the target has `lwc1 $f0, 8($s2)` before the `lbu $v0, 3($v0)` read and has `swc1 $f0, 0x20($s0)` near the end. The candidate has neither. Next step: load the float at a2/s2+8 into a local and store it to o+0x20 after the jal func_8023B630, then check the scheduling of the pp[3] byte load.",
   "by": "claude-haiku-low-8",
   "created_at": 1795691519.9759967,
@@ -31466,7 +31243,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:f98e1e2c1afbbecebaad79ca6f803f60018079e890916f20cd24de0d9f012f53"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best remains 440 (saved revision 6f981bd96c6586e0b74f, the candidate as claimed). Tried adding `*(f32*)(o+0x20) = a1[2];` after the func_8023B630 call: 550, worse (it reordered the jal and the lwc1 and inserted a second jal). The target has lwc1 $f0,8($s2) before the lbu and swc1 $f0,0x20($s0) after the first jal, so the a1[2] hypothesis is roughly right but the placement is wrong. Next step: restore the 440 base and test `f32 t = a1[2];` with the store `*(f32 *)(o + 0x20) = t;` placed right after the a1[1] store. Also check whether func_80239398's arguments 1 and 2 should be pointers; the compiler warns about pointer/integer mismatches there.",
   "by": "claude-haiku-low-10",
   "created_at": 1795695287.0756948,
@@ -31868,15 +31645,6 @@
   "score_before": 2260,
   "score_after": 2260,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:82156d295ef4d7873874d3864e3af9b9ba27de0a8aa64a6ed3ac6785e3811d51"
- },
- {
-  "function": "func_801130C0",
-  "text": "Measured this session: saved candidate (rev 80292f332ea1cd6ba39e) scores 2807 (56%), which matches the previous agents' best. It's structurally wrong, not a register issue. The target has a 0x38 frame and saves s0-s5 plus ra, with a loop-like walk (`move $s5,$a0` x4, `lw $s1,($s5)`, `sw $v1,($a0)` x3) that the candidate lacks; the candidate's 0x30 frame and `sw $v0,8($v1)` stores don't correspond. Next step: rewrite the body as a loop over the pointer at arg0 (store through the saved base with `*(s32 *)arg0 = ...` forms) so the frame grows to 0x38 and the s5 pointer appears, then tune registers.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795697766.9719589,
-  "score_before": 2807,
-  "score_after": 2807,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "spawn_object_from_level_record",
@@ -32383,7 +32151,7 @@
   "score_after": 370
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 600 (revision db3878d588e15b117b2e); earlier notes say the best 940 variant used separate pointer temps. Current claim candidate fails in the sn.i pass (D_8005EA0C undeclared as shown in the source's extern). Next step: write the stores as o+offset directly (no v18/v24/v34 temps) and interleave the a0/a1/a2 address computations between the swc1 stores, starting from the saved best 600.",
   "by": "claude-haiku-low-11",
   "created_at": 1795701222.683961,
@@ -33283,7 +33051,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6c734cd46b068e1d86c6861c8901c125adbdb2656becdee6fdfb13c1ab70fd93"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Candidate saved at 1251. Current compile confirms same diff, target 65 instructions vs candidate 66. Target frame 0x58; RA at 0x4C, s0 at 0x48, fs0 at 0x50. Remaining advisory difference begins target lui a2,0x437a while candidate stores ra; target stores zero at sp+0x28, loads it as float into fa0 and copies fa1, then later initializes sp+0x30. Second call uses vector temporary at sp+0x38 and stack args +0x10/+0x14. Six repair families did not improve. Attempt to change callee prototype to five args failed compile; restore six-argument prototype.\nSix local repair families, unchanged-baseline compile, and an invalid callee arity experiment\nNo score gain; saved best 1251 retained",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795708697.8516579,
@@ -34555,15 +34323,6 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:752ae3465853e7a75691324f24995705b4e13846cae165d7d50e7fc42a94217e"
- },
- {
-  "function": "func_80237708",
-  "text": "Stalled at 115 (19 vs 18 insns), saved_best revision b6b9114fedd3addfe3f7. Remaining diff is register allocation: target keeps %hi(D_80069720) in $a3 across the loop and has an extra `move $a2,$zero`; the candidate places the hi base in $v1 and emits a move to $a3. Tried: n=0 before/after list init (115/320), n++ at loop end (115). Next step: use a pointer to the count global so the loop compare reuses the hi base register, or try `n` as s32.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795720160.923013,
-  "score_before": 265,
-  "score_after": 115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "vec3_normalize",
@@ -37475,15 +37234,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:5d385d2672f76fc264d1e72077e8fb87f02f4b209d0ab75042652cd918ad43f6"
  },
  {
-  "function": "func_801130C0",
-  "text": "Compiled the handoff-named explicit independent Gfx slot approach. It worsened score 2025\u21922290, so saved best is still 864d3b56daf0c623d942. Target's arithmetic masks and command words are already represented; remaining mismatch reported as Gfx address-register selection, ordering, plus some call setup.\nNo operand/literal defect found in sequential Gfx best: it uses 0x08000000, 0x0D000000, 0x04400580, 0x06000000 and both 0xFFFF masks in four 8-byte command writes. Separate slots worsened codegen.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795806021.4858117,
-  "score_before": 2495,
-  "score_after": 2025,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "update_camera_sweep_task",
   "text": "Rechecked current baseline score 4578 (prior handoff score 4603 not reproduced; inputs changed). Candidate-local `func_80109918` prototype changed from (s32,s32,s32) to (void*,s32,s32), matching pointer first arg; compiled with no score or instruction diff change. Best current source remains 4578. Main mismatch is structural prologue/register allocation: target frame saves differ, uses D_8002DC8C base and f20, candidate builds D_8002DC88+ offsets and uses f21; branch bnez target +0x80 vs candidate +0x90. Earlier source has missing extern declarations in historical compiler note; current candidate itself compiles.",
   "by": "codex-gpt-6-luna-low-1",
@@ -37884,7 +37634,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Saved best 440 (rev 818ffbc7ed2c7a71e12c): 62/64 target insns, missing only `lwc1 $f0,8($s2)` and `swc1 $f0,0x20($s0)` (a1[2] -> o+0x20), plus 8 reordered rows (`swc1 0x1C`, `lbu`, `addiu a2` appear before the zero-stores in ROM but after them in candidate). This session measured: explicit store after a1[1]=850; after pp[3]/before call=600; before a1[0]=815; after zero stores=860; named local `f32 t=a1[2]` with late store=640 (load wrongly hoisted to insn 12 in $f1, store at 45); struct-copy F3 of either float triple much worse (2580) or compile error; direct o+offset stores without v18/v24/v34 temps=850; try_local_repairs (entry_scheduling_scope, independent_statement_swap, store_run_move) no improvement. Target schedules the a1[2] load at insn 28 into $f0 and sinks its store into the jal func_8023B630 delay slot.\nSix placements of explicit `*(f32*)(o+0x20)=a1[2]` (440->600/815/850/860); named local init at top with store before call (640, load hoisted to insn 12 in $f1); F3 struct copy (2580); no-pointer-temp rewrite (850); three local-repair families (no improvement)\nEvery added-store form fixed the two missing instructions but regressed 8-15 other rows; best remains 440",
   "by": "opencode-hy4-flash-free-15",
   "created_at": 1795807864.7703173,
@@ -38093,15 +37843,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
- },
- {
-  "function": "func_80237708",
-  "text": "Session (low effort): saved best 115 (19 vs 18 insns) reconfirmed; the `n++`-at-end variant also gives 115 with the same diff. Tried caching the count in a local `u32 cnt = D_80069720;` before the loop: worse (550), GCC loads the count into $a2 and reshuffles the whole loop, so that route is a dead end. Remaining diff: target keeps %hi(D_80069720) in $a3 and has no extra `move $a2,$zero`. Next step (untested): restore saved_best and try a single `move`-style reorder of the `if` guard relative to the list init, not a count local.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795809054.391747,
-  "score_before": 550,
-  "score_after": 550,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "osSetTimer",
@@ -38717,7 +38458,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:58726f56d846dc9b9246c1442f120ecaecc7fa191422e7559cfc0bf697a383a6"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Measured this session (sn-n64-281, headers current): base 818ffbc7ed2c7a71e12c rechecked 440. Moving the `*(u8*)(o+0x71)=pp[3]` store to just after the a0 copies scored 1590 (badly reorders the float store/load pairs). compiler_experiments on the base: add `*(f32*)(o+0x20)=a1[2]` after a1[1] -> 850 (all six lwc1/swc1 pairs emitted adjacent, no integer delay-slot interleaving); `v18[2]=a1[2]` -> 790 (emits swc1 8($a0)); after pp[3] store -> 600 (lwc1 a1[2] sinks after the zeros); after func_8023B630 call -> 550 (lwc1 after first jal, swc1 in second jal's delay slot); before a1[0] -> 815. m2c draft compiled with macro fields scored 1320 (addresses D_8005EA0F/-3). Target uniquely keeps lwc1 a1[2] at insn ~27 and sinks swc1 0x20 into the *first* jal's delay slot while interleaving addiu a0/a1/a2 and lbu into load-delay slots. No source shape tried so far reproduces that schedule.\n\nCannot get closer: over ~100 attempts across 19 agents, every C source form that adds the target's sixth float store (a1[2] -> o+0x20) moves the compiler's schedule away from the ROM. The ROM keeps lwc1 a1[2] at insn 27 and sinks swc1 0x20 into the first jal's delay slot while interleaving addiu a0/a1/a2 and lbu into float load-delay slots; GCC emits all six lwc1/swc1 pairs adjacent, or sinks the load across the call, or uses $a0/$a2-relative stores. Best remains 440 (saved 818ffbc7ed2c7a71e12c). This session: pp[3] store move 1590; a1[2] direct after a1[1] 850; v18[2] 790; after pp store 600; after call 550; before a1[0] 815; named local assigned after a1[1] 730; all-pointer-indexed stores 1360; m2c macro draft 1320. See add_note for details.",
   "by": "opencode-hy4-flash-free-16",
   "created_at": 1795812491.2988975,
@@ -39577,7 +39318,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Saved best revision d33e3bc0070d31c03d17 rechecked at 1251. Experimental float-prototype patch scored 1471. The float prototype did not reproduce target call setup; target uses a2=0x437a then lwc1 f12,0x28(sp), mov.s f14,f12. Candidate treated sp28[1] as float at an incorrect byte offset due to local layout/signature assumptions. Next: inspect full assembly around call, especially local sp28 layout and the actual source type for the third float argument.\nRechecked saved-best score 1251; changing func_8023A0DC prototype from integer to float parameters yielded 1471 and introduced trunc.w.s/cvt.s.w plus extra instructions.\nWorse and contradicted target argument setup: target loads float from 0x28($sp), while altered signature produced integer conversion. Keep saved-best candidate.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795821799.5408614,
@@ -40163,7 +39904,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:aa84ca613f82544f33359db78e9be54848ab9b6d422ee11304ec70e8ae1ce2eb"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Saved best 1251 rechecked. My rewrite from the saved C's structure (local f temp, sp28/sp18/sp38 arrays) scored 3061: frame came out 0x60 vs target 0x58, and the sp28 zero store and lwc1 0x28(sp) load are misplaced. Next step: fix frame size first (target 0x58 with ra at 0x4C, s0 at 0x48, fs0 at 0x50; this needs a 0x08 smaller frame than the candidate), then the sp28 float load. Do not re-derive the rewrite; start from saved best.",
   "by": "claude-haiku-low-30",
   "created_at": 1795828949.7448676,
@@ -42557,7 +42298,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:65bd85bbe38351c9e439c8becfb9f0ac40460e4b14b4fc8b297560b6bed70f25"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best candidate score 440, revision 818ffbc7ed2c7a71e12c. Target has extra lwc1 $f0,8($s2) and delay-slot swc1 $f0,0x20($s0) around func_8023B630. Explicit o+0x20 store worsened to 850; volatile temporary induced a stack spill; qualifiers and array parameter spelling did not alter the instruction stream. Check func_8023B630's real signature/callers next.\nExplicit o+0x20 store, volatile local, pointer qualifiers, array parameter spelling.\nNo improvement; target still lacks a1[2] load and output store in candidate.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795901633.804156,
@@ -42932,7 +42673,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5d385d2672f76fc264d1e72077e8fb87f02f4b209d0ab75042652cd918ad43f6"
  },
  {
-  "function": "func_80263B5C",
+  "function": "init_object_and_create_task",
   "text": "Best 440 (saved_best restored): target has two extra instructions vs candidate - `lwc1 $f0,8($s2)` hoisted to row 30 and `swc1 $f0,0x20($s0)` in func_8023B630's jal delay slot. Each is a copy of a1[2] to o+0x20. This session: adding `*(f32*)(o+0x20)=a1[2]` immediately before the call (revision 68a72b8474d280fd0388) gives 600 with all 64 insns present, but the integer address computations (`addiu $a0,$s0,0x18`, `addiu $a1,$s0,0x34`, `addiu $v0,$s1,%lo(D)`, `addiu $a2,$s0,0x24`) sink to rows 41-46 instead of the target's load-delay slots at rows 16/19/25/29. Other placements of the store (after a1[1], after s16 store, at top) score 820-860. f32 temp t2 attempts did not compile. Prior agents: 14 compiles at 440, local repairs 13 trials best 690.",
   "by": "opencode-hy4-flash-free-22",
   "created_at": 1795907790.688392,
@@ -43885,15 +43626,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:cfb53f47d20b9f70e99b8dd84ee4a88d6c30fad74d7ebeb90c259e25895dcb2e"
  },
  {
-  "function": "func_80237708",
-  "text": "Claude-haiku-low-8: tried `n++` moved to the end of the do-loop body (same 115, same diff). Residual is unchanged: target uses `lui $a3,%hi(D_80069720)` and reuses $a3 for the count load, while the candidate uses $v1 and has an extra `move $a2,$zero`. Next step: compiler_experiments on the loop shape, or a source where the count global is read through a separate pointer local so GCC keeps its address in $a3.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795929884.6820807,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
- },
- {
   "function": "dispatch_flagged_object_callbacks",
   "text": "Tried shared cursor `s32 *cur = (s32*)D_80030C5C` reused across both loops: scored 1440, much worse than saved best 960. Target's lui order (D_8002D2B4 first, then D_80030C5C into $s0) and the first-arm `lw` chain were not reproduced; the cursor-sharing rewrite changes the call-arg producers. Next step: restore saved best (960) and keep the original per-access expressions. Only try the bne/beql operand swap from the saved-best residual (lw $v0,($s0) vs $v1), not the cursor rewrite.",
   "by": "claude-haiku-low-3",
@@ -44132,7 +43864,7 @@
   "score_after": 1590
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged so the next agent starts from the saved best (1251). The current draft has undeclared symbols (D_217C2C, D_8007AFF8) and does not compile as written. Prior handoffs: frame must be 0x58 (ra at 0x4C, s0 at 0x48, fs0 at 0x50), and the target loads the float via lwc1 f12,0x28(sp) with a2=0x437a. Next step: fix the frame size first, then the sp28 float load.",
   "by": "claude-haiku-low-1",
   "created_at": 1795931298.1560583,
@@ -47427,7 +47159,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7d04d3f6841cde9df4b63aa3d70bb75e87aa250fc2c30e9e2aab4f3b3f7792d3"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Stopping at low effort. Saved best 1110 does not compile as written (undeclared D_217C2C/D_8007AFF8 in the shared header). My rewrite with plain externs and &D_80075568 scored 2415 (worse). Target starts with lui $a2,0x437a and the float is loaded via lwc1 $f12,0x28($sp) then mov.s $f14,$f12, which my draft does not reproduce. Frame must be 0x58 (ra at 0x4C, s0 at 0x48, fs0 at 0x50). Next step: start from the saved 1110 candidate, get it compiling by declaring the two globals in context.h, then fix the frame size before the float argument order.",
   "by": "claude-haiku-low-9",
   "created_at": 1795966021.55859,
@@ -47724,15 +47456,6 @@
   "created_at": 1795967675.930109,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_80237708",
-  "text": "Session result: pointer-local for the count global (`u32 *cnt = &D_80069720`) scored 325, worse than saved best 115. The target keeps %hi(D_80069720) in $a3 for the count load; this variant puts it in $v0 and reloads through $v1. Saved best (115) is still the starting point. Next step: restore saved_best and try an explicit `(u32)D_80069720` address-only form, or compile_variants over loop shapes, rather than another pointer local.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795967750.5377855,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
  },
  {
   "function": "func_80236820",
@@ -49201,15 +48924,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_801130C0",
-  "text": "Candidate rechecked current best score 235 (do not trust inconsistent historical 2025/3003 notes; saved revision differs). Local repairs: explicit call backedge 908, store-lifetime temp neutral 235, address temp neutral 235. Actual first diff is ABI/register allocation/frame: target begins move s5,a0 encoded addu $s5,$a0,$zero (bytes 0080a821), candidate emits `or` alias (bytes 0080a82d), followed by target saves s3 at 0x24/sp and moves a1 to s3, candidate saves s1 at 0x1c and moves a1 to s1. Remaining mismatch is predominantly register allocation/operand encodings (31 rows). The earlier Gfx independent slot issue isn't the current first mismatch; prioritize reproducing target saved-register allocation/liveness with typed temporaries and argument staging, while preserving candidate.",
-  "by": "codex-gpt-6-luna-low-12",
-  "created_at": 1796074364.5291736,
-  "score_before": 3003,
-  "score_after": 235,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "func_80228648",
   "text": "Two source-order/local-zero trials left score at 60; exact mismatch is solely $ra save scheduled before the byte-index/add/load, while target schedules sw $ra after lb $a1 and immediately before jal. Saved best rechecks at 60 and already shares this diff across 29+ trials by many agents. Further plain statement reorderings likely ineffective. Keep callee type s16 (matched definition). Potential route: induce stack/frame setup through explicit call argument expression/volatile temporary, rather than local s8 temp.",
   "by": "codex-gpt-6-luna-low-9",
@@ -49217,14 +48931,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e8d8197cb4cb2f4edaf39cee14f7b043aa505558f6c1190b8d2ee1adcbe06b2c"
- },
- {
-  "function": "func_80237708",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline rechecked at 115. Target order: count-global hi in $a3 retained across loop; each iteration lw head, increment count, clear byte, reload head into $a0, load next field into $v1, reload global count via $a3, advance list, compare; branch delay stores next field. This saved source compiled previously but had no supported line mapping. Prior notes include undeclared-D_80069720 draft build failure; current saved candidate declares it and compiles. Move on threshold not recorded at claim; release due prior extensive repeated attempts (10 local repairs historically, same residual).",
-  "by": "codex-gpt-6-luna-low-9",
-  "created_at": 1796074491.2902663,
-  "score_before": 115,
-  "score_after": 115
  },
  {
   "function": "copy_text_line",
@@ -50955,15 +50661,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
  },
  {
-  "function": "func_801130C0",
-  "text": "Saved best stays 235. Finding: arg4 and the returned cursor are the same variable (`Gfx *p = handler(src, a1, n, a3, p)`; handler type Gfx*(*)(Src*, void*, s32, void*, Gfx*), src=*node, handler at +4, value at node+0x14). Typed with that, score 315 (rev cceee43ba0128905f0d1) with the same register allocation as the target (cursor in $s0, obj $s1); only residual is the target's final `move $v1,$s0` copy used for sw w0, sw w1 and `addiu $v0,$v1,8`. Using one `e` copy for both stores and the return folded the cursor into offsets (1975); fence `do { e = p; } while (0)` with only the w0 store on e then p->w1 gave 315. Next step: try making the last command's pointer a separate local assigned from p with a cast/volatile-free copy (e.g. `Gfx *e = p; p = e + 1;` then stores through e, return p).",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796152230.1582134,
-  "score_before": 235,
-  "score_after": 235,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "func_801193E0",
   "text": "Rechecked saved draft score 810. Target calls func_8011CA50 and func_8011D040 with four arguments (a2,a3,stack[0x38],stack[0x3c]); both return a 64-bit pair in v0/v1, stored to dst offsets 0/4 and 8/0xC. s64 prototypes plus shifts scored 1376. Union {u64 value; u32 words[2];} improved to 1106; volatile output union improved to 1006. Saved best remains 810; most residuals are register allocation (dst s0 vs target s4, args stack regs). Next step: model all four arguments and 64-bit return with explicit typedef/struct, then test declaration order for target register allocation.\nBaseline score 810. s64 return with shift extraction scored 1376. Union overlay for each s64 return improved to 1106; marking output union pointer volatile improved to 1006, still above saved best.\ns64 callee return prototypes model the actual v0/v1 pair; union access removes shift-generated instructions. Remaining diff is mostly saved-register assignment: target keeps dst in s4 and stack args in s2/s3, candidate keeps dst in s0 and differs argument register allocation.",
   "by": "codex-gpt-6-luna-low-19",
@@ -51881,15 +51578,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_801130C0",
-  "text": "Improved 235 to 110 (b4df3d42e8a5e5113698) by reusing the typed fifth cursor parameter for the indirect call result and using a final postincrement cursor local for both words. Explicit final cmd+1 variants scored 365. Next step: inspect the verified 110 diff and focus on its earliest register/scheduling difference.",
-  "by": "codex-gpt-6.2-sol-low-3",
-  "created_at": 1796187861.1539147,
-  "score_before": 235,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
- },
- {
   "function": "func_80229114",
   "text": "The u32 cast produces the exact 25-instruction sequence. The remaining bytes are the unresolved compiler-generated .rdata hi/lo pair against 0x201D78. This pair has no symbol in the brief and no relocation mapping tool is exposed. The matched neighbor uses a related absolute pool address 0x201D70. Explicitly reading 0x201D78 in handwritten conversion scored 870, changing code generation.",
   "by": "codex-gpt-6.2-sol-low-2",
@@ -52600,14 +52288,6 @@
   "score_after": 501
  },
  {
-  "function": "func_801130C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by this agent (session ending). Saved best is 110 (b4df3d42e8a5e5113698). Next step: start from that verified 110 candidate and examine its first register/scheduling difference.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796195373.8194346,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_8027280C",
   "text": "Boundary issue, not a C issue. Measured best 470 (saved best 320). The target includes the shared tail's `lw $ra,0x10($sp)` and `addiu $sp,$sp,0x18` frame restore, which a standalone body cannot produce. The first word at 0x8027280C looks like padding; the real entry is likely 0x80272810, a shared switch tail reached from 0x802727E4, 0x802727EC and 0x802727A0. Next step: resolve the extent at 0x80272810 in boundary review before retrying.",
   "by": "claude-haiku-low-38",
@@ -52815,15 +52495,6 @@
   "score_before": 9975,
   "score_after": 4990,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5544e83c9d0162e99f2d552a96f0308632d2f5c8bc04654f7ee43257f847a086"
- },
- {
-  "function": "func_801130C0",
-  "text": "claude-haiku-low-38: Verified saved_best (7a4e9bfb54b4) compiles to score 60 (99.0%, 64 insns). Only residual: two reordered rows, target has `sw $v0, 4($a2)` ordered after the block that stores `$v1`/`$a3`. Rewriting the three command blocks as flat statements with `g` advanced separately scored 2035 (worse). Next step: keep the 60 draft as baseline and try reordering the stores of the final two `_g->w1` writes in the last `do/while` block (or the `cmd` block) with try_local_repairs.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196314.5569832,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
  },
  {
   "function": "func_8027280C",
@@ -54596,7 +54267,7 @@
   "score_after": 3525
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Best 1110 (82.9%) at revision 6d9b8b385ceced5ee25e, rechecked this session. Same score as the saved candidate; the no-improvement budget is exhausted for this claim. Residual: target loads lwc1 $f12,0x28($sp) and does mov.s $f14,$f12 before the call, while the candidate computes trunc.w.s/lh $a0,0x2a($sp)/move $a1,$a0 for an int-valued argument. The sp38/sp18 float arrays and the 0x437A0000 argument are otherwise aligned.\nReviewed the score-1110 diff only; did not run new variants this pass.\nUnchanged output at 1110; the diff is in the 0x28($sp) float argument and the trunc/lh/move sequence.",
   "by": "claude-haiku-low-38",
   "created_at": 1796212202.6530933,
@@ -54623,7 +54294,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:ac54d6c4d07f638f4198b7558946dc370e222bd45d7c7a804d424bce369b291d"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed without a compile this session; released unchanged. Saved best 1110 (rev 6d9b8b385ceced5ee25e). Current draft references undeclared D_217C2C / D_8007AFF8, so it does not compile as-is. Next step: declare those symbols, recompile the saved best, then test whether the lwc1 f12,0x28(sp) argument path is the residual.",
   "by": "claude-haiku-low-38",
   "created_at": 1796213717.224513,
@@ -54735,7 +54406,7 @@
   "score_after": 3224
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Saved best 1110 (rev 6d9b8b385ceced5ee25e) is the starting point; the current draft scores 2475 and is worse. Declarations for D_217C2C and D_8007AFF8 are needed for the draft to compile. Residual: the target loads lwc1 $f12,0x28($sp) and does mov.s $f14,$f12 before the 0x437A0000 call. The candidate instead uses integer lw/trunc.w.s for the argument. Next step: restore the saved best, then test a float-typed argument carried through sp28 as f32 so the lwc1 $f12 path is produced.\ncompiled the candidate with declarations added (rev c329764e654e06b095cb): 2475, worse than saved best 1110\nno improvement; residual is the lwc1 $f12,0x28($sp) / mov.s $f14,$f12 argument path",
   "by": "claude-haiku-low-38",
   "created_at": 1796214662.940075,
@@ -56341,7 +56012,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7d04d3f6841cde9df4b63aa3d70bb75e87aa250fc2c30e9e2aab4f3b3f7792d3"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Score 1110 -> 300 (revision 4067caaad0ab8c8c2426 / variant 3; check get_candidate for saved best). Typed rewrite: V3 f32 locals offset/start/dir (not s32), call func_8023A0DC(offset.x, offset.x, 250.0f, &start, obj->mtx) with the exact f32 prototype (second arg offset.x gives the target mov.s f14,f12). 300 variant: assigns offset.y = D_8006A4FC->height - height BEFORE offset.x = 0, offset.z = 0; height = *(f32*)0x215420 (extern symbol D_215420 was worse, 820). Order x,y,z scored 470; x,z,y 731. Remaining diffs are scheduling around the first call. Stopped by the 6-try limit. Next step: try offset.y first with chained offset.x = offset.z = 0.0f, or a V3 initializer.",
   "by": "claude-sonnet-5-5-low-1",
   "created_at": 1796257239.7475529,
@@ -57971,7 +57642,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:7d04d3f6841cde9df4b63aa3d70bb75e87aa250fc2c30e9e2aab4f3b3f7792d3"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Rechecked saved best at 220 and compiled with missing extern declarations supplied; score remains 220. Ran local repairs, best unchanged. Focused residual is only scheduling/stack placement around outgoing float argument and call setup. No better variant within session budget.",
   "by": "codex-gpt-6-luna-low-20",
   "created_at": 1796294165.3148515,
@@ -58025,7 +57696,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:afe55c26b04ee8fe63727be2a393e50227458ba7980fdf6694431c7cb2671c08"
  },
  {
-  "function": "func_8028D3D0",
+  "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Current saved best rechecked at 220 (same source), already includes extern declarations. Local repair batch (one-shot call scope, swapping offset zero assignment order, moving offset.y calculation) scored 1020, 560, and compile-failed; baseline retained. Residual remains outgoing args/call setup: target stores zero at 0x28(sp), loads it to $f12, then call; candidate computes `offset.x` from struct and passes it, producing loads from the object and an extra sub.s. Likely signature/argument expression issue in func_8023A0DC call. Next experiment should replace `(short)offset.x, offset.x` with correctly typed zero-valued args and test their ABI lowering; beware current prototype is all-float first three args.",
   "by": "codex-gpt-6-luna-low-20",
   "created_at": 1796295148.0398579,
@@ -165619,5 +165290,352 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4c5924aa9d8c8a3876555082f621b260466aa2d63efab1f65895245be2e85e65:fe7e458dc052c8916915071dd154385bd9884f612c71d21662985b63ad29aeb0"
+ },
+ {
+  "function": "draw_level_gauge_value_spans",
+  "text": "PC port: gauge values are read by byte offset (+0x78/+0x7C in gLevelGaugeState) rather than a named struct, kept for the SN64 match; the sibling struct in draw_first_level_gauge names the last two words previous/currentGaugeValue but its offsets differ by 4 from these, so the mapping was not asserted here. D_80030F34 (column map passed to draw_gauge_column_span) not renamed: owner unclear. check_for_pc not run this session.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798656774.1064832,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4c5924aa9d8c8a3876555082f621b260466aa2d63efab1f65895245be2e85e65:1a7824fdafead9fa3fc9780a79bbaee65e51aaf49bed5cb4cc6305ebbb1867ab"
+ },
+ {
+  "function": "tick_busy_flag2_timer",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 165, only a0/a1 swap (target base ptr in $a1, base-0x348 in $a0) plus trailing addi $t5,0xA09 that is past the function (likely next fn/ padding). Tried decl order, inline, register, struct, casts, q-first: no change. Next step: try different global types (e.g. struct global at D_8007C2A0 with q via separate extern symbol D_8007BF58) or try_compiler variants.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795235959.093945,
+  "score_before": 175,
+  "score_after": 165,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:3c07f2a3057dd7d72e823f88db89f95ed8673c9754d431c3b16b18e147553f1c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Best 200 (rev e9a55e3599b4a4c687c6). Struct array {u8*p; int v;} at D_80061A20, count D_80069720. Remaining: target keeps lui a3 hi(D_80069720) and does lw before move a2,zero; ours uses lui v0/lw v1 + addiu a3. Clean struct-array C gave 765 (uses extra move a2,v1 base). Next step: try declaring D_80069720 base pointer differently or load count into a local before loop.\nclean struct array loop, base pointer var\nclean version 765 vs 200",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795241463.461091,
+  "score_before": 755,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "tick_busy_flag2_timer",
+  "text": "Current target recheck reproduced score 30; source correctly expresses decrement/state clear. Six diffs are all base-pointer register allocation: target keeps D_8007C2A0 in $a1 and derived p-0x348 in $a0, candidate reverses. Tried three local repairs (dead pointer clear, constant local, temp hoist); all score 30 with same six mismatch rows. Earlier agents already tried declaration order, inline/register variations, casts and q pointer variants. No score improvement.\nNext step: rewrite using a volatile or typed struct access for p and the p-0x348 field so SN64 preserves the target's $a1/$a0 address lifetime.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795488494.8154378,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c4bbd1e9c460dd2514d7eed7b90914c3a24b19458ce47fce08cffaa679a30b86"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Saved best rechecked at score 240; source has list=&D_80061A20, countp=&D_80069720, do-loop and per-record zero byte at offset 3 plus value copy. Tried volatile count pointer (no score change), if (*countp) guard (worse 530), initializing countp upfront (405). Current mismatch is prologue count address/register allocation: target loads D_80061A20 into a1, separately forms D_80069720 base in a3, then loads count to v0; candidate uses wrong register/order and extra address addiu. Next step: try declaring count as a separate volatile global read into an explicitly typed local after forming list pointer, to force target sequence.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795489543.6812048,
+  "score_before": 260,
+  "score_after": 240,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "alSavePull",
+  "text": "func_801130C0 (256 bytes): best stays the saved 3003 (autopilot draft). My rewrite from the assembly (obj = arg0->[0], call via obj->[1] with 4 args, four u32 display-list blocks at +0/+8/+16/+24, final store of arg0+0x14) scored 3708 (42%). Main diff is the frame: target is addiu $sp,-0x38 with saved s0..s5 and ra, and keeps arg0 in $s5 and obj in $s1 (lw $s1,(arg0) then bnez). Mine uses -0x30 with s0..s4. Next step: keep obj live across the call (read it after the call) to force the 6-register save set; then check the D_1023D0/D_1023D4 NULL-branch argument order (target loads D_1023D0 into $a0, D_1023D4 into $a1, 0x22 into $a2).",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795493963.8354778,
+  "score_before": 3003,
+  "score_after": 3003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Tried the inherited draft (3003), a rewrite with separate display-list pointers (3708), and a base-pointer variant (3003, no change). Every version has a -0x30 frame with only s0..s4 saved; the target has -0x38 and saves s0..s5 plus ra. Budget for no improvement is used up.\nBase-pointer rewrite with d0..d3 display-list pointers; no stack change.\nScore unchanged at 3003 (53%).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795552705.0382414,
+  "score_before": 3003,
+  "score_after": 3003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Session at low effort; no match. Compiles this session: (1) loop-bound D_80069720 direct, no countp: 220 (best, saved 220 same source). (2) countp pointer with if(*countp) guard: 435 (worse). Residual on best: target loads D_80069720 via lui $a3 + lw $v0,%lo($a3) and reads the value through $a3 later; ours uses lui $v1/$v0 and an extra move $a3,$v1. Next step: restore saved_best (rev f03516663950aaef23df) and try a version where the list pointer is the base for the count load (e.g. read count via a u32 *cnt local assigned before the list pointer), testing whether it removes the extra move.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795552813.383949,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Focus was frame/register allocation: target saves seven callee-saved registers (s0-s5 excluding? specifically s0,s1,s2,s3,s4,s5) plus ra, frame 0x38, whereas draft frame is 0x30 and starts using s4 for arg0. Local repair variants did not change output (3003). Scope/cursor rewrite was attempted but did not compile because M2C preamble was omitted; saved best restored. Next step: express setup and GBI command stores with one advancing pointer local to induce target's long-lived base and cursor register roles.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561653.069047,
+  "score_before": 3003,
+  "score_after": 3003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Verified saved-best baseline 220. Exact target is 18 instructions. Mismatches are prologue count-global address held in a3 vs candidate v1, adding `move a3,v1`, plus loop load register arrangement: target lw v0,($a1); sb zero,3(v0); then separately lw a0,($a1); lw v1,4($a1); reload count via base a3; increment pointer and store. Candidate uses a0 as first pointer and has one fewer load. Existing history already tried volatile count pointer (no change), explicit shift/guard/loop forms (worse/no effect); this claim repeated best and volatile no effect. Move on at threshold.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561936.2723384,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Stopping here: two more rewrites (typed casts 3108, extra saved local 3328) are both worse than saved_best 3003, and the target's structure does not fit the current draft. The target is a display-list builder: it writes 8-byte GBI words through a cursor that advances by 8 (addiu $s0,$s0,8 several times), keeps arg0 in $s5 across the call, and sets up a 0x38-byte frame saving s0-s5 and ra. The C draft computes the write addresses from temp_v0 + offsets, so the cursor chain and register use are wrong. Next step: restore saved_best (3003) and rewrite the body as one explicit cursor `d = temp_v0; *d++ = ...` chain with the object pointer kept in a local that is live until the last store, so the compiler must save s5 and grow the frame.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795576721.7153757,
+  "score_before": 3003,
+  "score_after": 3003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Restored saved best (220, rev 28288bb45f2362edcb10). try_local_repairs on it: 6 variants, all 220 or worse/compile error (430 best non-baseline). Tried count via pointer `u32 *cp = &D_80069720` with *cp in guard and loop bound: 435 (worse). Residual is still the count global loaded via lui $a3 + lw ...($a3) and reused via $a3 later, while ours uses $v0/$v1 and an extra addiu $a3. Next step: restore saved_best and try reading D_80069720 into a local u32 `cnt` before the list pointer setup, with the loop bound on cnt (keep the if-guard), so the global address stays live in a single register.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795576789.9926133,
+  "score_before": 220,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "alSavePull",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; I did not compile. Target is a display-list builder: 8-byte GBI words written via a cursor advanced by addiu $s0,$s0,8, with a 0x4400580 constant split into lui/ori, and andi 0xFFFF on the arg2*2 and arg2*4 values. Saved best (3003) is from the prior handoff; the candidate's register allocation (frame and saved regs) does not match. Next step: rewrite with a single cursor variable and the four word stores in the target's order, keeping arg0 in a callee-saved register and the first call's result as the cursor base.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795581681.9428613,
+  "score_before": 3003,
+  "score_after": 3003
+ },
+ {
+  "function": "alSavePull",
+  "text": "Recompiled saved candidate 27d4a10c (score 3003, unchanged). Remaining diff is frame/saved-register layout: target uses addiu $sp,-0x38 with sw $s5,0x2c($sp) and move $s5,$a0 x4; candidate uses -0x30 with $s4. Target also reads *arg0 after cursor setup and does not match the 3-cursor local layout. Next step: try a candidate with one extra saved pointer local (for the arg0 copy kept across the call) so the frame grows to 0x38; do not retry plain typed-cast variants (3108) or the extra-saved-local rewrite as-is (3328).",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795583067.7713737,
+  "score_before": 3003,
+  "score_after": 3003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Restored saved best (3003) and compiled it: extern D_1023D0/D_1023D4 and func_80116750 declared; a 2-cursor-free stub rewrite scored 7213 and was discarded.\nRecompile confirmed 3003 (53%), 57 insns vs target 64. Remaining diff is frame and saved-register layout: target uses addiu $sp,-0x38 with sw $s5,0x2c($sp), move $s5,$a0, sw $s3/$s2/$s4/$s1/$ra/$s0 slots; candidate uses -0x30 with $s4 and extra $s0 spill, and bnez/loop differs.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795585302.3994524,
+  "score_before": 7213,
+  "score_after": 3003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Not matched (best 3003, 57 vs 64 insns). Recompile of the saved best confirmed 3003; the diff has been reached 8 times already. Target frame is 0x38 with saved s0-s5 + ra, and it reloads `lw $s1,($s5)` after calls, so arg0 is kept in $s5 and dereferenced after the call. Next step: keep arg0 as a separate local (e.g. `void **cur = arg0;`) and read cur[0] after the call sites, which may force the extra saved register and the 0x38 frame.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795589787.9000394,
+  "score_before": 3003,
+  "score_after": 3003,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Single s32 *cur cursor with stores in asm order, obj = *(void ***)arg0 and indirect call through ((void **)obj)[1]. Compiles, scores 3223 (worse than saved 3003).\nFrame is 0x30 vs target 0x38; saved set differs (target s5 holds arg0, reloaded after jal). Stalled across several sessions at 3003. Releasing now because the remaining diff is structural (arg0 liveness), not a single-register fix this pass could close.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795620094.4322197,
+  "score_before": 3223,
+  "score_after": 3223,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved best (220) is the same as the previous two agents' best. Their notes say the residual is the count global's address held in $a3 (lui $a3 + lw reuse) versus the candidate's v1, plus the loop load order (lw v0,($a1); sb zero,3(v0) before lw a0,($a1); lw v1,4($a1)). Next step: try a single `move a3,v1`-style temporary by declaring a separate `u32 *cnt = &D_80069720` pointer used only in the loop bound, and check the load order before further rewrites.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795624783.560634,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
+  "function": "alSavePull",
+  "text": "Cursor-based rewrite (obj from *(void***)arg0, indirect call via ((void**)obj)[1], stores in asm order, cur += 2 steps) scores 2807, better than saved 3003. Not matched. Remaining diff is the stack frame: target uses frame 0x38 with s5 holding arg0 (move $s5,$a0 x4, reloaded after jal), mine uses 0x30 with s4. Next step: keep arg0 live in a callee-saved local (e.g. `void *self = arg0;`) and re-read *(void***)self after the call, so the saved set matches s5/s3/s2/s1/s0.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795624809.5539439,
+  "score_before": 2807,
+  "score_after": 2807,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "No match. Saved best 2807 (rev eaf48b429050731a27ed) reproduced: same score as the cursor rewrite with self=arg0 local. Target frame is 0x38 with arg0 in $s5 and saved regs s0..s5 plus ra; ours is 0x30 with arg0 in $s4 and no s5/s0 spill of the right shape. Next step (untested): keep the pointer in a fourth callee-saved local that is live across the jalr (e.g. a second copy `void *self2 = arg0;` used after the call), so GCC allocates s5 and enlarges the frame by 8.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795654251.0091615,
+  "score_before": 2807,
+  "score_after": 2807,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Two compiles this session, both score 2807 (no better): the saved candidate as-is, and a variant with arg0 copied into a `self` local (`obj = *(void ***)self`, `self+0x14`). Target frame is 0x38 with arg0 kept in $s5 and s0..s5+ra saved; ours is 0x30 with arg0 in $s4 and no matching s5 spill. The candidate also has a stale compile error in one revision ('D_1023D4 undeclared') that does not reproduce with the declaration present. Next step (untested): make the function keep arg0 live across the indirect call in a fourth-to-fifth callee-saved local, and check whether the extra s0 spill comes from the `cur` local being live across the obj==NULL branch.",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795656714.1062322,
+  "score_before": 2807,
+  "score_after": 2807,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Best verified score 220. Local repair batch tested explicit loop backedge, temporary hoist/block, store-run move; retained baseline. Main mismatch is register allocation for D_80069720 base: target keeps base in $a3, candidate puts it in $v1; six advisory differences overall. Target loop loads pointer from list for byte-clear then reloads pointer before value copy; source has p temp. Consider restructure to force global base register lifetime and redundant pointer reload.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795661300.460805,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Not matched. Best still 2807 (56% match), no source I tried beat it. Tried this session: (a) saved candidate, which fails to compile on a stale revision but compiles fine when pasted fresh; (b) arg0 as `void **` with arg4 copied to a local and arg0[5] for the 0x14 load. Both score 2807, same diff: our frame is 0x30 with arg0 in $s4, target is 0x38 with arg0 in $s5 and s0..s5+ra saved. Target loads `lw $s1,0($s5)` (obj) before the NULL check and `lw $s0,0x48($sp)` (arg4) before the branch.\nNext step: keep arg0 live across the call by reading its fields after it, and make the NULL-check branch use arg0 (not a copied obj) so the allocator picks $s5 for it.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795669311.0326107,
+  "score_before": 2807,
+  "score_after": 2807,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "One compile attempt timed out after 180s. Best historical 220 with 8 repeated same-diff results; target loops through list, clears pointed byte+3, reloads pointer and value, refreshes global count every iteration, increments list before unsigned count compare, stores value in branch delay slot. Candidate instead carries loaded limit/temporary pointer and hoists/reorders. Next try volatile global reload and distinct pointer/value expressions in source to force target's repeated loads, with loop count and list update ordered before condition.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795670498.7018468,
+  "score_before": 285,
+  "score_after": 220,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Not matched. Fresh compile of the saved candidate scores 2807 (56%), same as the prior attempts, so the candidate is structurally wrong, not just register-off. The target is 64 insns with a 0x38 frame and saves s0-s5 plus ra; the candidate uses 0x30 and s0-s4. The target also has a loop-like `lw $s1,($s5)` pointer walk that the C does not express. Next step: derive the loop from the assembly first (what pointer walks arg0 and what the loop bound is), then fix the frame size. Do not tune registers until the loop is in.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795682547.4626975,
+  "score_before": 3003,
+  "score_after": 2807,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Measured this session: saved candidate (rev 80292f332ea1cd6ba39e) scores 2807 (56%), which matches the previous agents' best. It's structurally wrong, not a register issue. The target has a 0x38 frame and saves s0-s5 plus ra, with a loop-like walk (`move $s5,$a0` x4, `lw $s1,($s5)`, `sw $v1,($a0)` x3) that the candidate lacks; the candidate's 0x30 frame and `sw $v0,8($v1)` stores don't correspond. Next step: rewrite the body as a loop over the pointer at arg0 (store through the saved base with `*(s32 *)arg0 = ...` forms) so the frame grows to 0x38 and the s5 pointer appears, then tune registers.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795697766.9719589,
+  "score_before": 2807,
+  "score_after": 2807,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Stalled at 115 (19 vs 18 insns), saved_best revision b6b9114fedd3addfe3f7. Remaining diff is register allocation: target keeps %hi(D_80069720) in $a3 across the loop and has an extra `move $a2,$zero`; the candidate places the hi base in $v1 and emits a move to $a3. Tried: n=0 before/after list init (115/320), n++ at loop end (115). Next step: use a pointer to the count global so the loop compare reuses the hi base register, or try `n` as s32.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795720160.923013,
+  "score_before": 265,
+  "score_after": 115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Compiled the handoff-named explicit independent Gfx slot approach. It worsened score 2025\u21922290, so saved best is still 864d3b56daf0c623d942. Target's arithmetic masks and command words are already represented; remaining mismatch reported as Gfx address-register selection, ordering, plus some call setup.\nNo operand/literal defect found in sequential Gfx best: it uses 0x08000000, 0x0D000000, 0x04400580, 0x06000000 and both 0xFFFF masks in four 8-byte command writes. Separate slots worsened codegen.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795806021.4858117,
+  "score_before": 2495,
+  "score_after": 2025,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Session (low effort): saved best 115 (19 vs 18 insns) reconfirmed; the `n++`-at-end variant also gives 115 with the same diff. Tried caching the count in a local `u32 cnt = D_80069720;` before the loop: worse (550), GCC loads the count into $a2 and reshuffles the whole loop, so that route is a dead end. Remaining diff: target keeps %hi(D_80069720) in $a3 and has no extra `move $a2,$zero`. Next step (untested): restore saved_best and try a single `move`-style reorder of the `if` guard relative to the list init, not a count local.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795809054.391747,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Claude-haiku-low-8: tried `n++` moved to the end of the do-loop body (same 115, same diff). Residual is unchanged: target uses `lui $a3,%hi(D_80069720)` and reuses $a3 for the count load, while the candidate uses $v1 and has an extra `move $a2,$zero`. Next step: compiler_experiments on the loop shape, or a source where the count global is read through a separate pointer local so GCC keeps its address in $a3.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795929884.6820807,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "Session result: pointer-local for the count global (`u32 *cnt = &D_80069720`) scored 325, worse than saved best 115. The target keeps %hi(D_80069720) in $a3 for the count load; this variant puts it in $v0 and reloads through $v1. Saved best (115) is still the starting point. Next step: restore saved_best and try an explicit `(u32)D_80069720` address-only form, or compile_variants over loop shapes, rather than another pointer local.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795967750.5377855,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:45484f49aa45bba6b1e407bba463421a143ee5717b41d8e601fd9dc3940ec3db"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Candidate rechecked current best score 235 (do not trust inconsistent historical 2025/3003 notes; saved revision differs). Local repairs: explicit call backedge 908, store-lifetime temp neutral 235, address temp neutral 235. Actual first diff is ABI/register allocation/frame: target begins move s5,a0 encoded addu $s5,$a0,$zero (bytes 0080a821), candidate emits `or` alias (bytes 0080a82d), followed by target saves s3 at 0x24/sp and moves a1 to s3, candidate saves s1 at 0x1c and moves a1 to s1. Remaining mismatch is predominantly register allocation/operand encodings (31 rows). The earlier Gfx independent slot issue isn't the current first mismatch; prioritize reproducing target saved-register allocation/liveness with typed temporaries and argument staging, while preserving candidate.",
+  "by": "codex-gpt-6-luna-low-12",
+  "created_at": 1796074364.5291736,
+  "score_before": 3003,
+  "score_after": 235,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "restore_saved_shades",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Baseline rechecked at 115. Target order: count-global hi in $a3 retained across loop; each iteration lw head, increment count, clear byte, reload head into $a0, load next field into $v1, reload global count via $a3, advance list, compare; branch delay stores next field. This saved source compiled previously but had no supported line mapping. Prior notes include undeclared-D_80069720 draft build failure; current saved candidate declares it and compiles. Move on threshold not recorded at claim; release due prior extensive repeated attempts (10 local repairs historically, same residual).",
+  "by": "codex-gpt-6-luna-low-9",
+  "created_at": 1796074491.2902663,
+  "score_before": 115,
+  "score_after": 115
+ },
+ {
+  "function": "alSavePull",
+  "text": "Saved best stays 235. Finding: arg4 and the returned cursor are the same variable (`Gfx *p = handler(src, a1, n, a3, p)`; handler type Gfx*(*)(Src*, void*, s32, void*, Gfx*), src=*node, handler at +4, value at node+0x14). Typed with that, score 315 (rev cceee43ba0128905f0d1) with the same register allocation as the target (cursor in $s0, obj $s1); only residual is the target's final `move $v1,$s0` copy used for sw w0, sw w1 and `addiu $v0,$v1,8`. Using one `e` copy for both stores and the return folded the cursor into offsets (1975); fence `do { e = p; } while (0)` with only the w0 store on e then p->w1 gave 315. Next step: try making the last command's pointer a separate local assigned from p with a cast/volatile-free copy (e.g. `Gfx *e = p; p = e + 1;` then stores through e, return p).",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796152230.1582134,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Improved 235 to 110 (b4df3d42e8a5e5113698) by reusing the typed fifth cursor parameter for the indirect call result and using a final postincrement cursor local for both words. Explicit final cmd+1 variants scored 365. Next step: inspect the verified 110 diff and focus on its earliest register/scheduling difference.",
+  "by": "codex-gpt-6.2-sol-low-3",
+  "created_at": 1796187861.1539147,
+  "score_before": 235,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by this agent (session ending). Saved best is 110 (b4df3d42e8a5e5113698). Next step: start from that verified 110 candidate and examine its first register/scheduling difference.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796195373.8194346,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "alSavePull",
+  "text": "claude-haiku-low-38: Verified saved_best (7a4e9bfb54b4) compiles to score 60 (99.0%, 64 insns). Only residual: two reordered rows, target has `sw $v0, 4($a2)` ordered after the block that stores `$v1`/`$a3`. Rewriting the three command blocks as flat statements with `g` advanced separately scored 2035 (worse). Next step: keep the 60 draft as baseline and try reordering the stores of the final two `_g->w1` writes in the last `do/while` block (or the `cmd` block) with try_local_repairs.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196314.5569832,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "alSavePull",
+  "text": "Library audio (libultra alsave). Expanded ACMD bitfield writes and the audio_assert_noop(\"EX\",\"audio/save.c\",34) stub call are kept verbatim for the match; the stub's real parameters are not recoverable from its empty body. check_for_pc not run this session.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798656899.7357435,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a24d9b4a3d4b5f5b4509a117b7a30dd46ba325770cbc7f6d449807fa1ed2f2bc:22bbf1a064c58df78ba594b301afde8089e357d4e02fe1c3b661c5be73eba45c"
+ },
+ {
+  "function": "collect_and_emit_active_object",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. Renamed func_80237708 -> restore_saved_shades (gSavedShades restore after emit). Kept truncated local views: object +0x64 model / +0x6C level / +0x80 loadedObject (destinations gActiveModel/gCurrentLevel/gLoadedObject), model +0x3E kind==2 gate and +0x1C planes (gModelPlanes holds an address per traverse_bsp_collect_faces note, kept s32). Vec3Words stays s32 fields to preserve the word-copy codegen.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798656911.401175,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a24d9b4a3d4b5f5b4509a117b7a30dd46ba325770cbc7f6d449807fa1ed2f2bc:dd0227f30c2843ae2348b1a290a469ed5250338df78c54c4ed1b177b1386f7aa"
  }
 ]

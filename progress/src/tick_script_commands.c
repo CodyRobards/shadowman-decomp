@@ -1,7 +1,7 @@
 typedef struct { s32 handlerIndex; } ScriptCommand;
 typedef struct { s32 pad0; ScriptCommand *(*handler)(ScriptCommand *); } ScriptCommandHandler;
 /* Tail of the script queue/transition state at gScriptQueueState. The busy
- * fields at +0x350..+0x368 are entries [2]..[8] of the D_8007C2A0 busy-flag
+ * fields at +0x350..+0x368 are entries [2]..[8] of the gScriptBusyFlags busy-flag
  * array that update_and_check_busy_flags ticks and tests. */
 typedef struct {
     u8 pad0[4]; s32 *commandLimit; u8 pad8[0x33C]; s32 frameTickTotal; u8 pad348[8]; s32 busyFlag2; u8 pad354[4]; s32 busyFlag4; u8 pad35C[4];

@@ -1,9 +1,9 @@
 extern s32 gFrameCounters[];
-extern s32 D_8007C2A0[];
+extern s32 gScriptBusyFlags[];
 extern s32 D_8007C2CC;
-void func_802D69E0(void)
+void tick_busy_flag2_timer(void)
 {
-  s32 *p = D_8007C2A0;
+  s32 *p = gScriptBusyFlags;
   s32 *q = p - 0xD2;
   if (p[2] == 1)
   {

@@ -27,7 +27,7 @@ void build_matrix(Vec *, Vec *, Vec *);
 Obj *alloc_object(void);
 s32 *get_sound_group_list_heads(void);
 
-void func_80263B5C(Vec *a0, Vec *a1, s32 a2, s16 a3) {
+void init_object_and_create_task(Vec *a0, Vec *a1, s32 a2, s16 a3) {
     Obj *o = alloc_object();
     o->v24.x = a0->x;
     o->v24.y = a0->y;

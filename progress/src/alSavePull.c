@@ -1,6 +1,6 @@
 /* adapted from similar verified C in alSavePull in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to func_801130C0 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801130C0 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to alSavePull in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alSavePull in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -4106,7 +4106,7 @@ typedef struct ALSave_s {
 } ALSave;
 
 void    alSaveNew(ALSave *r);
-Acmd    *func_801130C0(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+Acmd    *alSavePull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 s32     alSaveParam(void *f, s32 paramID, void *param);
 
 typedef struct ALEnvMixer_s {
@@ -7483,19 +7483,19 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
 
 
 
-/* Pulls samples from the save filter's source into outp, then appends ACMD commands that copy them to the DRAM output buffer. */ Acmd *func_801130C0(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/** * Pulls samples from the save filter's source into outp, then appends ACMD * commands that copy them to the DRAM output buffer. Asserts the source * filter exists (audio/save.c line 34, via the audio_assert_noop stub), * delegates the pull to the source filter's handler, then appends copy * commands sized by outCount (opcode 8 with outCount<<1 and outCount<<2 * bytes, opcode 13 with DMEM offsets 1088/1408, and opcode 6 to * saveFilter->dramout) and returns the advanced ACMD pointer. */ Acmd *alSavePull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *acmdList)
 {
-    Acmd *cmd = p;
-    ALSave *save = (ALSave *)filter;
-    ALFilter *source = save->filter.source;
+    Acmd *cmdPtr = acmdList;
+    ALSave *saveFilter = (ALSave *)filter;
+    ALFilter *sourceFilter = saveFilter->filter.source;
 
-    ((save->filter.source) ? ((void)0) : audio_assert_noop("EX", "audio/save.c", 34));
+    ((saveFilter->filter.source) ? ((void)0) : audio_assert_noop("EX", "audio/save.c", 34));
 
-    cmd = (*source->handler)(source, outp, outCount, sampleOffset, cmd);
+    cmdPtr = (*sourceFilter->handler)(sourceFilter, outp, outCount, sampleOffset, cmdPtr);
 
-    {   Acmd *_a = (Acmd *)cmd++; _a->words.w0 = (((unsigned int)(((unsigned int)(8) & ((0x01 << (8)) - 1)) << (24))) | ((unsigned int)(((unsigned int)(0) & ((0x01 << (8)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(0) & ((0x01 << (16)) - 1)) << (0)))); _a->words.w1 = ((unsigned int)(((unsigned int)(0) & ((0x01 << (16)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(outCount<<1) & ((0x01 << (16)) - 1)) << (0))); } ;
-    {   Acmd *_a = (Acmd *)cmd++; _a->words.w0 = ((unsigned int)(((unsigned int)(13) & ((0x01 << (8)) - 1)) << (24))); _a->words.w1 = ((unsigned int)(((unsigned int)(1088) & ((0x01 << (16)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(1408) & ((0x01 << (16)) - 1)) << (0))); } ;
-    {   Acmd *_a = (Acmd *)cmd++; _a->words.w0 = (((unsigned int)(((unsigned int)(8) & ((0x01 << (8)) - 1)) << (24))) | ((unsigned int)(((unsigned int)(0) & ((0x01 << (8)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(0) & ((0x01 << (16)) - 1)) << (0)))); _a->words.w1 = ((unsigned int)(((unsigned int)(0) & ((0x01 << (16)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(outCount<<2) & ((0x01 << (16)) - 1)) << (0))); } ;
-    {   Acmd *_a = (Acmd *)cmd++; _a->words.w0 = ((unsigned int)(((unsigned int)(6) & ((0x01 << (8)) - 1)) << (24))); _a->words.w1 = (unsigned int)(save->dramout); } ;
-    return cmd;
+    {   Acmd *_a = (Acmd *)cmdPtr++; _a->words.w0 = (((unsigned int)(((unsigned int)(8) & ((0x01 << (8)) - 1)) << (24))) | ((unsigned int)(((unsigned int)(0) & ((0x01 << (8)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(0) & ((0x01 << (16)) - 1)) << (0)))); _a->words.w1 = ((unsigned int)(((unsigned int)(0) & ((0x01 << (16)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(outCount<<1) & ((0x01 << (16)) - 1)) << (0))); } ;
+    {   Acmd *_a = (Acmd *)cmdPtr++; _a->words.w0 = ((unsigned int)(((unsigned int)(13) & ((0x01 << (8)) - 1)) << (24))); _a->words.w1 = ((unsigned int)(((unsigned int)(1088) & ((0x01 << (16)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(1408) & ((0x01 << (16)) - 1)) << (0))); } ;
+    {   Acmd *_a = (Acmd *)cmdPtr++; _a->words.w0 = (((unsigned int)(((unsigned int)(8) & ((0x01 << (8)) - 1)) << (24))) | ((unsigned int)(((unsigned int)(0) & ((0x01 << (8)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(0) & ((0x01 << (16)) - 1)) << (0)))); _a->words.w1 = ((unsigned int)(((unsigned int)(0) & ((0x01 << (16)) - 1)) << (16))) | ((unsigned int)(((unsigned int)(outCount<<2) & ((0x01 << (16)) - 1)) << (0))); } ;
+    {   Acmd *_a = (Acmd *)cmdPtr++; _a->words.w0 = ((unsigned int)(((unsigned int)(6) & ((0x01 << (8)) - 1)) << (24))); _a->words.w1 = (unsigned int)(saveFilter->dramout); } ;
+    return cmdPtr;
 }
