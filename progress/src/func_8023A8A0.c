@@ -66,8 +66,8 @@ void func_8023A208();
 extern s32 D_8002D400;
 extern s32 D_8002D404;
 extern s32 gLevelStream;
-extern s32 D_800619D0;
-extern u8 D_8007DB7D;
+extern s32 gMaxVertexRange;
+extern u8 gMaxVertexRangeLocked;
 
 void func_8023A8A0(Holder *arg0, u8 arg1) {
     s32 f;
@@ -131,8 +131,8 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     d = stream_read_s16(r);
     e = stream_read_s16(r);
     f = stream_read_s16(r);
-    if (D_800619D0 < b && D_8007DB7D == 0) {
-        D_800619D0 = b;
+    if (gMaxVertexRange < b && gMaxVertexRangeLocked == 0) {
+        gMaxVertexRange = b;
     }
     switch (flag) {
     case 0:

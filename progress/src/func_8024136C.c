@@ -24,18 +24,18 @@ extern Info_8024136C *gActiveModel;
 extern Coll_8024136C gSweepState;
 extern Coll_8024136C D_8006A660;
 extern s32 gTraceMode;
-s32 func_80240750(void *);
+s32 is_sweep_segment_near_sphere(void *);
 void sweep_test_tris(s32, u16);
-void func_80241AC0(Coll_8024136C *, Obj_8024136C *, Coll_8024136C *);
+void transform_segment_to_object_space(Coll_8024136C *, Obj_8024136C *, Coll_8024136C *);
 void func_80241C88(Coll_8024136C *, Obj_8024136C *, Coll_8024136C *);
 
 void func_8024136C(s32 arg0, Obj_8024136C *obj)
 {
     if ((obj->flags & 1) && (!(gTraceMode & 8) || !(obj->flags & 0x200))) {
         gActiveModel = obj->unk64;
-        func_80241AC0(&D_8006A660, obj, &gSweepState);
+        transform_segment_to_object_space(&D_8006A660, obj, &gSweepState);
         gSweepState.dist = D_8006A660.dist;
-        if (func_80240750(obj->unk64->unkC)) {
+        if (is_sweep_segment_near_sphere(obj->unk64->unkC)) {
             func_80241C88(&D_8006A660, obj, &gSweepState);
             sweep_test_tris(0, gActiveModel->unk30);
             if (gSweepState.type == 1) {

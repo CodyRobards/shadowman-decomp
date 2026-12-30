@@ -20,7 +20,7 @@ void point_in_trigger_volume(f32, f32, f32);
 void apply_actor_damage(void);
 void turn_body_yaw(f32);
 void *func_802737A4(void);
-void func_80273E28(void);
+void accumulate_actor_velocity_and_move(void);
 void update_actor_vertical_velocity(void);
 s32 play_actor_state_animation(s32, s32, s32, s32);
 s32 randomNext(void);
@@ -205,6 +205,6 @@ s32 __repair_result_mode;
         break;
     }
     M2C_FIELD(gActor->animation, u16 *, 0x1C) |= 0x60;
-    func_80273E28();
+    accumulate_actor_velocity_and_move();
     update_actor_vertical_velocity();
 }

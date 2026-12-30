@@ -22,11 +22,11 @@ typedef struct {
 } S_802339EC_entry;
 
 M2C_UNK compute_tree_leaf_stats(s32);        /* extern */
-extern M2C_UNK D_8005E9D0;
-extern M2C_UNK D_8005E9E8;
+extern M2C_UNK gTreeWalkTotalEntityCount;
+extern M2C_UNK gTreeWalkMaxVertexValue;
 extern void *gCurrentLevel;
-extern M2C_UNK D_8005EA00;
-extern M2C_UNK D_8005EA04;
+extern M2C_UNK gTreeWalkMinVertexValue;
+extern M2C_UNK gTreeWalkFirstEntityIndex;
 
 void func_802339EC(void *arg1) {
     s32 var_idx;
@@ -38,17 +38,17 @@ void func_802339EC(void *arg1) {
         var_s1 = 0;
         var_idx = 0;
         do {
-            M2C_FIELD(&D_8005EA04, s32 *, 0) = -1;
-            M2C_FIELD(&D_8005E9D0, s32 *, 0) = 0;
-            M2C_FIELD(&D_8005EA00, s32 *, 0) = 0x186A0;
-            M2C_FIELD(&D_8005E9E8, s32 *, 0) = 0;
+            M2C_FIELD(&gTreeWalkFirstEntityIndex, s32 *, 0) = -1;
+            M2C_FIELD(&gTreeWalkTotalEntityCount, s32 *, 0) = 0;
+            M2C_FIELD(&gTreeWalkMinVertexValue, s32 *, 0) = 0x186A0;
+            M2C_FIELD(&gTreeWalkMaxVertexValue, s32 *, 0) = 0;
             compute_tree_leaf_stats(var_s1);
             var_s1 += 1;
             var_a1 = gCurrentLevel;
-            ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].f6 = (u16) M2C_FIELD(&D_8005EA04, u16 *, 2);
-            ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].f8 = (u16) M2C_FIELD(&D_8005E9D0, u16 *, 2);
-            ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].fA = (u16) M2C_FIELD(&D_8005EA00, u16 *, 2);
-            ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].fC = (s16) ((M2C_FIELD(&D_8005E9E8, u16 *, 2) - M2C_FIELD(&D_8005EA00, u16 *, 2)) + 1);
+            ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].f6 = (u16) M2C_FIELD(&gTreeWalkFirstEntityIndex, u16 *, 2);
+            ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].f8 = (u16) M2C_FIELD(&gTreeWalkTotalEntityCount, u16 *, 2);
+            ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].fA = (u16) M2C_FIELD(&gTreeWalkMinVertexValue, u16 *, 2);
+            ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].fC = (s16) ((M2C_FIELD(&gTreeWalkMaxVertexValue, u16 *, 2) - M2C_FIELD(&gTreeWalkMinVertexValue, u16 *, 2)) + 1);
             var_idx += 1;
         } while (var_s1 < M2C_FIELD(var_a1, s16 *, 0x1E));
     }

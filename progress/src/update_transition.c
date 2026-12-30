@@ -37,7 +37,7 @@ extern void call_effect_channel_handler(s32, s32);
 extern void set_flag(s32);
 extern void register_actor_spawn(void *, unsigned short);
 extern void trace_line_mode1(void *, void *, f32);
-extern void func_802BF468(s32);
+extern void update_camera_texture(s32);
 extern s8 D_8001FDF2;
 extern s8 gCurrentViewChanged;
 extern s8 gSceneObjectId;
@@ -157,7 +157,7 @@ void update_transition(Transition *transition)
     {
       case 7:
         set_flag(0x43);
-        func_802BF468(0);
+        update_camera_texture(0);
         goto defaultAction;
 
       case 14:

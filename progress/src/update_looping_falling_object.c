@@ -10,25 +10,25 @@ typedef struct {
 } Obj;
 typedef struct { u8 pad_00[8]; Obj *unk_08; } Arg;
 
-extern u32 D_8002DC88;
-extern f32 D_8002DC7C;
-extern f32 D_8002DC80;
-extern f32 D_8002DC84;
+extern u32 gFallingObjectState;
+extern f32 gFallingSpinX;
+extern f32 gFallingSpinY;
+extern f32 gFallingSpinZ;
 extern void *jtbl_203168[];
 void playSound(s32, void *, s32);
 void register_actor_spawn(Obj *, s32);
 
-void func_8024FDB0(Arg *arg0) {
+void update_looping_falling_object(Arg *arg0) {
     static void *cases[] = { &&case_a, &&case_b, &&case_c, &&end };
     Obj *obj = arg0->unk_08;
 
     if (obj->unk_7A != 0) {
-        D_8002DC88 = 1;
+        gFallingObjectState = 1;
     }
-    if (D_8002DC88 >= 5) {
+    if (gFallingObjectState >= 5) {
         goto end;
     }
-    goto *jtbl_203168[D_8002DC88];
+    goto *jtbl_203168[gFallingObjectState];
 case_a:
     {
         f32 x = *(f32 *)0x20317C;
@@ -43,7 +43,7 @@ case_a:
             register_actor_spawn(obj, 1);
         }
         obj->unk_7A = 0;
-        D_8002DC88++;
+        gFallingObjectState++;
         obj->unk_7E &= 0xFFFE;
     }
     goto end;
@@ -55,13 +55,13 @@ case_b:
         obj->px += obj->vx * gFrameDelta;
         obj->py += obj->vy * gFrameDelta;
         obj->pz += obj->vz * gFrameDelta;
-        obj->rx += D_8002DC7C * gFrameDelta;
-        obj->ry += D_8002DC80 * gFrameDelta;
-        obj->rz += D_8002DC84 * gFrameDelta;
+        obj->rx += gFallingSpinX * gFrameDelta;
+        obj->ry += gFallingSpinY * gFrameDelta;
+        obj->rz += gFallingSpinZ * gFrameDelta;
         obj->vy -= gFrameDelta;
         if (obj->py <= *(f32 *)0x203188) {
             obj->py = *(f32 *)0x203188;
-            D_8002DC88++;
+            gFallingObjectState++;
         }
     }
     goto end;
@@ -74,7 +74,7 @@ case_c:
         obj->rx = 0.0f;
         obj->ry = 0.0f;
         obj->rz = 0.0f;
-        D_8002DC88 = 1;
+        gFallingObjectState = 1;
         obj->px = x;
         obj->py = y;
         obj->pz = z;

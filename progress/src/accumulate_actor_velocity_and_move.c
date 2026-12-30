@@ -5,14 +5,14 @@ typedef struct { u8 pad0[0x44]; s32 unk44; u8 pad48[0xC4]; Anim *unk10C; } Actor
 typedef struct { u8 pad0[0xC]; Vec vel; u8 pad18[0x1C]; u8 unk34[4]; } Camera;
 typedef struct { u8 pad0[0x1C]; Vec unk1C; } Out;
 extern void transformVector(f32, f32, f32, Vec *, void *);
-extern void func_80273C5C(void);
+extern void move_body_with_sweep_collision(void);
 extern void move_actor(f32, f32, f32, s16);
 extern s32 D_80052770[];
 extern Camera *gBody;
 extern Out *D_8007AFDC;
 extern Actor *gActor;
 
-void func_80273E28(void) {
+void accumulate_actor_velocity_and_move(void) {
     Vec accel;
     f32 x, y, z;
     f32 sumX, sumY, sumZ;
@@ -55,7 +55,7 @@ void func_80273E28(void) {
             D_8007AFDC->unk1C.x = sumX;
             D_8007AFDC->unk1C.y = sumY;
             D_8007AFDC->unk1C.z = sumZ;
-            func_80273C5C();
+            move_body_with_sweep_collision();
         }
     }
 }

@@ -9,7 +9,7 @@ f32 trace_aim_probe(f32, f32, f32);
 void set_actor_state(s32);
 f32 fabsf(f32);
 
-void func_802856E0(void) {
+void update_actor_altitude(void) {
     f32 up, down;
     gActor->timer -= D_80052776;
     if (gActor->timer <= 0) {

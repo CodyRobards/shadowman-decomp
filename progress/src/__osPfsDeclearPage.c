@@ -8,67 +8,74 @@
 /* identical to func_800099D0 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
 s32 func_802DC5C0(u8 *, s32, s32, u8);
 
-s32 __osPfsDeclearPage(u8 *arg0, u16 *arg1, s32 arg2, s32 *arg3, u8 arg4, s32 *arg5, s32 *arg6) {
-    u8 buf[0x20];
-    s32 ret;
-    s32 start;
-    s32 i;
-    s32 prev;
-    s32 first;
-    s32 k;
+/**
+ * Declares up to pages_to_declare free inode pages in one PFS bank: scans the inode table for
+ * entries marked 3, links each declared page to the next page in this bank, and writes the last
+ * page out marked 1. Sets start_page_out to the first declared page (or -1 when none is free),
+ * pages_declared_out to the count declared, and last_page_out when the bank runs out mid-request.
+ * Called by osPfsAllocFile while allocating a file's pages.
+ */
+s32 __osPfsDeclearPage(u8 *pfs, u16 *inode, s32 pages_to_declare, s32 *start_page_out, u8 bank, s32 *pages_declared_out, s32 *last_page_out) {
+    u8 page_data[0x20];
+    s32 result;
+    s32 scan_start_page;
+    s32 page_index;
+    s32 previous_page;
+    s32 reserved_first_page;
+    s32 first_declared_page;
 
-    ret = 0;
-    start = 1;
-    if (arg4 == 0) {
-        start = *(s32 *)(arg0 + 0x60);
+    result = 0;
+    scan_start_page = 1;
+    if (bank == 0) {
+        scan_start_page = *(s32 *)(pfs + 0x60);
     }
-    i = start;
-    for (; i < 0x80; i++) {
-        if (arg1[i] == 3) {
+    page_index = scan_start_page;
+    for (; page_index < 0x80; page_index++) {
+        if (inode[page_index] == 3) {
             break;
         }
     }
-    if (i == 0x80) {
-        *arg3 = -1;
-        return ret;
+    if (page_index == 0x80) {
+        *start_page_out = -1;
+        return result;
     }
     {
-        s32 n = 0x1F;
-        u8 *p = &buf[0x1F];
+        s32 bytes_to_clear = 0x1F;
+        u8 *clear_ptr = &page_data[0x1F];
         do {
-            *p = 0;
-            n--;
-            p--;
-        } while (n >= 0);
+            *clear_ptr = 0;
+            bytes_to_clear--;
+            clear_ptr--;
+        } while (bytes_to_clear >= 0);
     }
-    *arg5 = 1;
-    prev = i;
-    k = prev;
-    i = prev + 1;
-    for (; *arg5 < arg2 && i < 0x80; i++) {
+    *pages_declared_out = 1;
+    previous_page = page_index;
+    first_declared_page = previous_page;
+    page_index = previous_page + 1;
+    for (; *pages_declared_out < pages_to_declare && page_index < 0x80; page_index++) {
 
-            if (arg1[i] == 3) {
-                u8 *p = (u8 *)(arg1 + prev);
-                p[0] = arg4;
-                p[1] = i;
-                ret = func_802DC5C0(arg0, prev, (s32)buf, arg4 & 0xFF);
-                if (ret != 0) {
-                    return ret;
+            if (inode[page_index] == 3) {
+                u8 *inode_entry_bytes = (u8 *)(inode + previous_page);
+                inode_entry_bytes[0] = bank;
+                inode_entry_bytes[1] = page_index;
+                result = func_802DC5C0(pfs, previous_page, (s32)page_data, bank & 0xFF);
+                if (result != 0) {
+                    return result;
                 }
-                (*arg5)++;
-                prev = i;
+                (*pages_declared_out)++;
+                previous_page = page_index;
             }
 }
-    *arg3 = k;
-    if (i == 0x80 && *arg5 < arg2) {
-        *arg6 = prev;
-        return ret;
+    *start_page_out = first_declared_page;
+    if (page_index == 0x80 && *pages_declared_out < pages_to_declare) {
+        *last_page_out = previous_page;
+        return result;
     }
     {
-        u16 *q = arg1 + prev;
-        *q = 1;
+        u16 *last_inode_entry = inode + previous_page;
+        *last_inode_entry = 1;
     }
-    ret = func_802DC5C0(arg0, prev, (s32)buf, arg4);
-    *arg6 = 0;
-    return ret;
+    result = func_802DC5C0(pfs, previous_page, (s32)page_data, bank);
+    *last_page_out = 0;
+    return result;
 }

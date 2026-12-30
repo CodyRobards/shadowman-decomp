@@ -4,21 +4,21 @@ typedef struct { u8 pad[0x30]; u32 flags; } S80075F20;
 extern u8 gGameMode;
 extern u8 D_8007BD98;
 extern s32 gLevelId;
-extern s32 D_8004563C;
+extern s32 gCameraViewIndex;
 extern s32 D_8002D250;
 extern s32 gCameraEventFlags;
 extern s32 D_8004AE38;
-extern void *D_80075560[];
+extern void *gCameraAuxBuffer[];
 extern S80075568 gCamera;
 extern S80075F20 gEntryTotals;
-void func_8023B8B8(void *, s32, s32, void *, void *, s32);
+void load_model_from_archive(void *, s32, s32, void *, void *, s32);
 void *alloc_zeroed_memory(s32);
 void load_texture_bank(s32, void *, s32);
 #ifndef PORT
 u8 *memcpy(u8 *, u8 *, s32);
 #endif
-void func_802BFBB0(void *, f32);
-void func_802BFAE8(f32);
+void scale_model_rows(void *, f32);
+void scale_model_row_range(f32);
 
 /**
  * One-time setup of the camera object: loads its model and auxiliary record from an archive, allocates
@@ -41,7 +41,7 @@ void setup_camera_object_and_textures(u8 requestKind)
       switch (requestKind) {
       case 0:
       case 1:
-        if (D_8004563C < 2 && D_8002D250 == 0) {
+        if (gCameraViewIndex < 2 && D_8002D250 == 0) {
           D_8002D250 = 1;
           if (D_8007BD98 == 0) {
             modelId = 0x84; textureBank = 0x17; auxId = 0x85;
@@ -57,16 +57,16 @@ void setup_camera_object_and_textures(u8 requestKind)
             case 15: textureBank = 0x1F; break;
             }
           }
-          func_8023B8B8(&D_8004AE38, modelId, auxId, &gCamera.obj, D_80075560, 0x8202);
+          load_model_from_archive(&D_8004AE38, modelId, auxId, &gCamera.obj, gCameraAuxBuffer, 0x8202);
           gCamera.buf = alloc_zeroed_memory(0x4000);
           load_texture_bank(textureBank, gCamera.buf, 1);
-          D_80075560[1] = alloc_zeroed_memory(gCamera.obj->count << 3);
-          memcpy((u8 *)D_80075560[1], gCamera.obj->rows, gCamera.obj->count << 3);
+          gCameraAuxBuffer[1] = alloc_zeroed_memory(gCamera.obj->count << 3);
+          memcpy((u8 *)gCameraAuxBuffer[1], gCamera.obj->rows, gCamera.obj->count << 3);
           if (gEntryTotals.flags & 4) {
-            func_802BFBB0(gCamera.obj, 0.5f);
+            scale_model_rows(gCamera.obj, 0.5f);
           }
           if (gEntryTotals.flags & 0x400) {
-            func_802BFAE8(2.0f);
+            scale_model_row_range(2.0f);
           }
         }
         break;

@@ -52,8 +52,8 @@ extern Slot gContacts[];
 extern struct { s16 m0; } gExternalMotionActive;
 extern void *D_80045438;
 extern f32 gTransitionRadiusSq;
-extern s32 D_8004563C;
-extern SceneIndex D_80045640[];
+extern s32 gCameraViewIndex;
+extern SceneIndex gCameraViewTable[];
 extern u8 D_8004566C[];
 extern Block45930 D_80045930;
 extern s32 gObjectList, gContactEntryCount;
@@ -63,7 +63,7 @@ extern s32 gLevelId, gAltViewActive;
 typedef struct { u8 pad00[8]; Instance *m8; } Node;
 extern Node *D_80075510;
 extern Anim gCameraMotion;
-extern void *D_80075560;
+extern void *gCameraAuxBuffer;
 extern Instance gCamera;
 extern s32 gUnderwater;
 extern Block75F58 D_80075F58;
@@ -89,9 +89,9 @@ void update_water_effects(void);
 void set_flag(s32);
 void func_802BDFA8(f32, f32, f32);
 void update_camera_underwater_state(f32, f32, f32);
-void func_802BF468(s32);
+void update_camera_texture(s32);
 void func_802BF8EC(void);
-void func_802BFC3C(void);
+void load_camera_model(void);
 void func_802CC1F0(void);
 void set_active_model(s32, s32, s32);
 
@@ -107,8 +107,8 @@ void func_802BFE08(void)
         gCamera.pos.y = 2763.0f;
         gCamera.pos.z = -2300.0f;
     }
-    if (gLevels[gLevelId].kind == 0) D_8004563C = 1;
-    else D_8004563C = 0;
+    if (gLevels[gLevelId].kind == 0) gCameraViewIndex = 1;
+    else gCameraViewIndex = 0;
     D_80045930.m8 = &gCamera;
     D_80045930.mC = &gCameraMotion;
     D_80045930.m1C = &gCamera;
@@ -124,12 +124,12 @@ void func_802BFE08(void)
     gUnderwater = 0;
     if (gLevels[gLevelId].kind == 0) {
         gCameraObjectEnabled = 0;
-        index = D_80045640[D_8004563C].index;
+        index = gCameraViewTable[gCameraViewIndex].index;
         gMotionAccum.flags = 0;
     } else {
         gCameraObjectEnabled = 1;
         func_802BF8EC();
-        if (D_80045640[D_8004563C].index != -1) index = D_80045640[D_8004563C].index;
+        if (gCameraViewTable[gCameraViewIndex].index != -1) index = gCameraViewTable[gCameraViewIndex].index;
         else index = D_80044EA0[D_8007DB79];
         gMotionAccum.flags = D_8004566C[D_8007DB79];
         if (gMotionAccum.flags & 1) set_flag(0x40);
@@ -141,17 +141,17 @@ void func_802BFE08(void)
     gCamera.m68 = 0;
     gCamera.m30 = 1.0f;
     if (gLevelId == 0x10 && (task_is_active(0x10) + task_is_active(0x11) + task_is_active(0x1C) == 3 || gGameMode == 4)) {
-        if (D_8004563C < 2) {
+        if (gCameraViewIndex < 2) {
             index = 5;
             gCameraObjectEnabled = 0;
             D_8007BD98 = 0;
         }
     }
     gCamera.model = memBlockAllocZeroed(0x8D40, 2, 0);
-    D_80075560 = memBlockAllocZeroed(0xA28, 2, 0);
+    gCameraAuxBuffer = memBlockAllocZeroed(0xA28, 2, 0);
     gCamera.m80 = func_8021DD0C(D_8004AE48, index);
-    func_802BFC3C();
-    if (gLevels[gLevelId].kind == 1 && D_8007DC05 != 0) func_802BF468(0);
+    load_camera_model();
+    if (gLevels[gLevelId].kind == 1 && D_8007DC05 != 0) update_camera_texture(0);
     gCameraMotion.count = *gCameraMotion.m48;
     gCameraMotion.m40 = memBlockAllocZeroed(gCameraMotion.count * 0x40, 2, 0);
     gCameraMotion.m44 = memBlockAllocZeroed(gCameraMotion.count * 0x30, 2, 0);

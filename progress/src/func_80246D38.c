@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8022AD04(M2C_UNK *, M2C_UNK);          /* extern */
 M2C_UNK func_8022AD94(s32);                         /* extern */
 M2C_UNK func_8023040C(M2C_UNK);                     /* extern */
-M2C_UNK func_802BFC3C();                            /* extern */
+M2C_UNK load_camera_model();                            /* extern */
 extern M2C_UNK D_25EB34;
 extern s8 gCurrentViewChanged;
 extern M2C_UNK D_8002D5B0;
@@ -26,7 +26,7 @@ extern s32 D_80072BB4;
 
 void func_80246D38(void) {
     if (D_80072BB4 == &D_8002DBB0) {
-        func_802BFC3C();
+        load_camera_model();
     }
     gCurrentViewChanged = 1;
     gCurrentView = &D_25EB34;

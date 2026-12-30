@@ -21,7 +21,7 @@ extern s32 gEntityPool;
 extern s32 D_80074BF0;
 extern s32 D_80074F70;
 extern s8 gSceneObjectId;
-extern s8 D_8007DB7D;
+extern s8 gMaxVertexRangeLocked;
 extern u8 gGameMode;
 
 void func_8025C7C0(void) {
@@ -44,7 +44,7 @@ void func_8025C7C0(void) {
         D_80030E34 = D_80030E3C;
     }
     func_802367B4();
-    D_8007DB7D = 1;
+    gMaxVertexRangeLocked = 1;
     gCurrentViewChanged = 1;
     gCurrentView = &D_25D6EC;
     call_linked_list_callbacks(D_80074BF0);

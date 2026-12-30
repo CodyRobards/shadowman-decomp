@@ -30,8 +30,8 @@ extern void *memcpy(void *, const void *, u32);
 extern const s32 D_8002D400;
 extern const s32 D_8002D404;
 extern s32 gLevelStream;
-extern s32 D_800619D0;
-extern u8 D_8007DB7D;
+extern s32 gMaxVertexRange;
+extern u8 gMaxVertexRangeLocked;
 typedef struct 
 {
   u16 x;
@@ -52,7 +52,7 @@ typedef struct
   s16 unk0A;
   u32 payload[12];
 } ModelAuxRecord;
-void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void **auxOut, s32 flags)
+void load_model_from_archive(void *archive, s16 modelId, s16 auxId, void **modelOut, void **auxOut, s32 flags)
 {
   u8 *model = NULL;
   u8 *buffer = NULL;
@@ -105,9 +105,9 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
     n3 = (s16) stream_read_s16(stream);
     n4 = (s16) stream_read_s16(stream);
     n5 = (s16) stream_read_s16(stream);
-    if ((D_800619D0 < cnt) && (D_8007DB7D == 0))
+    if ((gMaxVertexRange < cnt) && (gMaxVertexRangeLocked == 0))
     {
-      D_800619D0 = cnt;
+      gMaxVertexRange = cnt;
     }
     o18 = 0x54 + ALIGNED(n0 * 18, 4);
     o20 = o18 + ALIGNED(cnt * 6, 4);

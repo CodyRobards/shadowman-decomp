@@ -1,5 +1,5 @@
 typedef struct { char pad[0x18]; s16 *rows; char pad2[0x16]; u16 count; } R;
-void func_802BFBB0(R *arg0, f32 arg1) {
+void scale_model_rows(R *arg0, f32 arg1) {
     s16 *p = arg0->rows;
     s32 n = arg0->count;
     s32 t;

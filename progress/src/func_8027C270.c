@@ -66,7 +66,7 @@ u16 get_actor_weapon_stat_tenths(void);
 void point_in_trigger_volume(f32, f32, f32);
 u8 func_8026F8FC(void);
 void apply_actor_damage(void);
-void func_80273E28(void);
+void accumulate_actor_velocity_and_move(void);
 void func_8027CBC8(void);
 void play_actor_state_animation(s32, s32, s32, s32);
 void func_802705B8(s32);
@@ -261,7 +261,7 @@ void func_8027C270(void) {
         gActor->m9C = 50;
     }
     gActor->m10C[0xE] |= 0x60;
-    func_80273E28();
+    accumulate_actor_velocity_and_move();
     func_8027CBC8();
     if (gActor->m39 != 0) {
         set_actor_state(0xF);

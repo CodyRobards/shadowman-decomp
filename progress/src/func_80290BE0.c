@@ -69,7 +69,7 @@ void set_actor_state(u8);
 void apply_actor_damage(void);
 void get_actor_yaw_difference(void);
 void func_80273BCC(void);
-void func_80273E28(void);
+void accumulate_actor_velocity_and_move(void);
 s32 func_80275C80(s32);
 void update_weapon_model_blink(s32, s32);
 void func_80276050(void);
@@ -354,5 +354,5 @@ L27C:
         }
         break;
     }
-    func_80273E28();
+    accumulate_actor_velocity_and_move();
 }

@@ -27,7 +27,7 @@ extern M2C_UNK gEffectFrameTimes;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x38, 0x3c, 0x40, 0x50, 0x54, 0x60, 0x64], gap at: 0x44. */
-void func_802AFF78(void *arg0) {
+void update_burst_effect_emitter(void *arg0) {
     f32 sp18[3];
     f32 sp28[3];
     f32 temp_fs0;

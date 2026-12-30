@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK setup_camera_object_and_textures(M2C_UNK);                     /* extern */
 M2C_UNK restore_default_camera_pointers();                            /* extern */
-extern s32 D_8004563C;
+extern s32 gCameraViewIndex;
 extern s8 D_8007BD98;
 extern s8 gCameraObjectEnabled;
 
 void func_802BFA9C(void) {
-    if (D_8004563C < 3) {
+    if (gCameraViewIndex < 3) {
         D_8007BD98 = 1;
         restore_default_camera_pointers();
         setup_camera_object_and_textures(0);

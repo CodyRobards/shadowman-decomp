@@ -39,7 +39,7 @@ extern s32 D_8002C0F8;
 extern s32 D_8002C0FC;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
-extern s32 D_8002DC88;
+extern s32 gFallingObjectState;
 extern s32 D_80030C50;
 extern s8 D_80031211;
 extern s32 D_8004AEB4;
@@ -67,7 +67,7 @@ void func_8025C440(void) {
     func_80108D10();
     func_8026ED10();
     gActorSpotLightActive = 0;
-    D_8002DC88 = 0;
+    gFallingObjectState = 0;
     D_8004E058 = 0;
     D_8004E050 = 0;
     D_8004DF40 = 0;

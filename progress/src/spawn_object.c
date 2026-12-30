@@ -42,7 +42,7 @@ s32 *func_80261408(void);
 void play_sound_at(Vec *, s32, s32);
 void activate_shape_entities(Object *);
 extern u16 D_80030C52;
-extern u8 D_8007DB7D;
+extern u8 gMaxVertexRangeLocked;
 extern s32 gLoadedObject;
 extern s32 D_8002E0A0;
 extern s32 gSoundGroupIndex;
@@ -107,7 +107,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
         if (id != -1) {
             if (id == 0) {
                 owner = 0;
-                if (D_8007DB7D != 0) {
+                if (gMaxVertexRangeLocked != 0) {
                     memBlockFree(obj);
                     return NULL;
                 }

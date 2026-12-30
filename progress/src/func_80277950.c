@@ -9,7 +9,7 @@ extern f32 D_802142E0;
 extern f32 D_802142E4;
 void func_802D2180(void *);
 void func_8027363C(void *, s32);
-void func_80273E28(void);
+void accumulate_actor_velocity_and_move(void);
 
 void func_80277950(void) {
     if (D_800458F0 != 0) {
@@ -23,7 +23,7 @@ void func_80277950(void) {
             }
             break;
         case 1:
-            func_80273E28();
+            accumulate_actor_velocity_and_move();
             D_8007B0B0->timer -= D_80052776;
             if (D_8007B0B0->timer < 0) {
                 D_8007B0B4->f -= *(f32 *)0x2142E4;

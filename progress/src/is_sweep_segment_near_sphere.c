@@ -1,5 +1,5 @@
 extern f32 gSweepState[64];
-s32 func_80240750(void *arg0)
+s32 is_sweep_segment_near_sphere(void *arg0)
 {
   f32 sp0[3];
   f32 sp10[3];

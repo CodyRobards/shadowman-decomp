@@ -24,6 +24,14 @@ volatile unsigned int advance_object_animation(void *arg0);
 void update_object_rotation_matrix(void *);
 s32 get_state_value(s32);
 
+/**
+ * Draw callback for the camera-attached object (type 0x2E, spawned at the camera with this function as
+ * its draw routine). When drawing is enabled and the camera motion is not 0xB0, it skips drawing while
+ * the selected camera-motion joint frame is inside the transition radius, otherwise it places the
+ * object at its camera offset, advances its animation, premultiplies the joint frame matrix into the
+ * view matrix and draws it. Afterwards it reloads the object's texture bank if the level (state value
+ * 3 / 1000) changed.
+ */
 void draw_camera_attached_object(A_802BF5B4 *arg0) {
     u8 sp10[0x130];
     O_802BF5B4 *obj;

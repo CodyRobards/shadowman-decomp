@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 memBlockAllocZeroed();
-extern s32 D_800619D0;
+extern s32 gMaxVertexRange;
 extern s32 gTransitionPositions;
 extern s32 gTransitionPoints;
 
 void func_802367B4(void) {
-    gTransitionPoints = memBlockAllocZeroed(D_800619D0 * 0x10, 2, 0);
-    gTransitionPositions = memBlockAllocZeroed(D_800619D0 * 6, 2, 0, D_800619D0);
+    gTransitionPoints = memBlockAllocZeroed(gMaxVertexRange * 0x10, 2, 0);
+    gTransitionPositions = memBlockAllocZeroed(gMaxVertexRange * 6, 2, 0, gMaxVertexRange);
 }
 

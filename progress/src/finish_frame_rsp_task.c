@@ -8,7 +8,7 @@ typedef struct {
   u32 output_buff, output_buff_size;
   u32 data_ptr, data_size;
   u32 yield_data_ptr, yield_data_size;
-} Task_21DFEC;
+} RspTask;
 extern Gfx *gDisplayListPosLayer2;
 extern Gfx *gDisplayListPosLayer0;
 extern Gfx *gDisplayListPos;
@@ -16,7 +16,7 @@ extern u32 gDisplayListLayer2Start;
 extern u32 gDisplayListLayer1Start;
 extern s32 D_8002C0F0;
 extern s32 D_80075F50;
-extern Task_21DFEC D_8002C1C0[];
+extern RspTask D_8002C1C0[];
 extern s32 gFrameBufferIndex;
 extern u8 D_80046560[];
 extern u8 D_80046630[];
@@ -30,10 +30,17 @@ extern u32 gDisplayListLayer0Start;
 extern u8 gFrameDisplayLists[][0x1888];
 s32 alloc_display_list(s32);
 #define DL(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
+/**
+ * Finishes a frame: appends end/branch display-list commands closing layers 2, 1 and 0, allocates one
+ * more display-list chunk, then fills the current frame buffer's RSP task (aligned DRAM stack, boot
+ * ucode and either the alternate microcode/data pair (flags D_8002C0F0&2 or D_80075F50&0x10) or the
+ * default pair, the frame display-list pointer/size, and the aligned yield buffer with size 0xC00).
+ * Called at the end of frame rendering. Task fields are 32-bit RSP/DRAM addresses, hence uintptr_t.
+ */
 void finish_frame_rsp_task(void)
 {
-  Task_21DFEC *tab1;
-  Task_21DFEC *t;
+  RspTask *taskTable;
+  RspTask *task;
   DL(gDisplayListPosLayer2++, 0xDF000000, 0);
   DL(gDisplayListPosLayer0++, 0xDE000000, gDisplayListLayer2Start);
   DL(gDisplayListPos++, 0xDF000000, 0);
@@ -41,27 +48,27 @@ void finish_frame_rsp_task(void)
   DL(gDisplayListPosLayer0++, 0xE9000000, 0);
   DL(gDisplayListPosLayer0++, 0xDF000000, 0);
   alloc_display_list(1);
-  tab1 = D_8002C1C0;
-  t = tab1 + gFrameBufferIndex;
-  t->dram_stack = ((u32)D_8005342F >> 4) << 4;
-  t->ucode_boot = (u32)D_80046560;
-  t->ucode_boot_size = (u32)D_80046630 - (u32)D_80046560;
+  taskTable = D_8002C1C0;
+  task = taskTable + gFrameBufferIndex;
+  task->dram_stack = ((u32)(uintptr_t)D_8005342F >> 4) << 4;
+  task->ucode_boot = (u32)(uintptr_t)D_80046560;
+  task->ucode_boot_size = (u32)((uintptr_t)D_80046630 - (uintptr_t)D_80046560);
   if ((D_8002C0F0 & 2) || (D_80075F50 & 0x10)) {
-    t->ucode = (u32)D_800487E0;
-    t->ucode_data = (u32)D_8004A050;
+    task->ucode = (u32)(uintptr_t)D_800487E0;
+    task->ucode_data = (u32)(uintptr_t)D_8004A050;
   } else {
-    t->ucode = (u32)D_80047450;
-    t->ucode_data = (u32)D_80049C30;
+    task->ucode = (u32)(uintptr_t)D_80047450;
+    task->ucode_data = (u32)(uintptr_t)D_80049C30;
   }
   {
-    Task_21DFEC *base = D_8002C1C0;
-    Task_21DFEC *t2;
-    u32 *start;
-    t2 = &base[gFrameBufferIndex];
-    start = &gDisplayListLayer0Start;
-    t2->data_ptr = (u32)gFrameDisplayLists[gFrameBufferIndex];
-    t2->data_size = (u32)gDisplayListPosLayer0 - *start;
-    t2->yield_data_ptr = ((u32)D_8005281F >> 4) << 4;
-    t2->yield_data_size = 0xC00;
+    RspTask *taskTableBase = D_8002C1C0;
+    RspTask *taskEntry;
+    u32 *layer0Start;
+    taskEntry = &taskTableBase[gFrameBufferIndex];
+    layer0Start = &gDisplayListLayer0Start;
+    taskEntry->data_ptr = (u32)(uintptr_t)gFrameDisplayLists[gFrameBufferIndex];
+    taskEntry->data_size = (u32)(uintptr_t)gDisplayListPosLayer0 - *layer0Start;
+    taskEntry->yield_data_ptr = ((u32)(uintptr_t)D_8005281F >> 4) << 4;
+    taskEntry->yield_data_size = 0xC00;
   }
 }

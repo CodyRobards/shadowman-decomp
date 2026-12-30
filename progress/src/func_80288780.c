@@ -73,7 +73,7 @@ u8 func_80271F04(s32, s32, s32);
 s32 play_actor_anim(s32, s32);
 s32 actor_try_start_attack(s32, f32);
 void func_80273BCC(void);
-void func_80273E28(void);
+void accumulate_actor_velocity_and_move(void);
 s32 func_80274000(f32, f32, s32);
 void func_80274124(f32, s32);
 void func_80274204(s32);
@@ -291,6 +291,6 @@ Lcase21:
     func_80277400(0x13);
     goto Ldone;
 Ldone:
-    func_80273E28();
+    accumulate_actor_velocity_and_move();
 }
 

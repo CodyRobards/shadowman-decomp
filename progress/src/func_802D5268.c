@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802BF468(M2C_UNK);                     /* extern */
+M2C_UNK update_camera_texture(M2C_UNK);                     /* extern */
 
 s32 func_802D5268(s32 arg0) {
-    func_802BF468(0);
+    update_camera_texture(0);
     return arg0 + 4;
 }
 

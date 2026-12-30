@@ -10,41 +10,49 @@ extern u8 gSaveMenuState[];
 extern s32 D_8007E054;
 extern s32 D_8007E05C;
 
-void activate_menu_row(void *arg0) {
-    s32 temp_s0;
-    s32 idx;
+/**
+ * Handles confirming the selected save-menu row: rowIndex is the selected index adjusted by the menu
+ * scroll state in gSaveMenuState. Depending on mode (state+0x3E4: 0/1/2) and the row entry's flag
+ * bytes (0x5A/0x5B), it stores the chosen item into the menu list, then either queues a save request
+ * (mode 0, reportResult with D_8007E054), calls func_802D9180 (mode 1), func_802D928C (mode 2 first
+ * branch), or reportResult with D_8007E05C (mode 2 second branch), setting the pending row D_8007DC15
+ * where required, and sets the mode to 3 (done) in all action cases.
+ */
+void activate_menu_row(void *menu) {
+    s32 rowIndex;
+    s32 entryOffset;
 
-    temp_s0 = (get_selected_index(*(void **)((s8 *)arg0 + 0x28)) - gSaveMenuState[0x3ED]) + gSaveMenuState[0x3EC];
+    rowIndex = (get_selected_index(*(void **)((s8 *)menu + 0x28)) - gSaveMenuState[0x3ED]) + gSaveMenuState[0x3EC];
     switch ((u32)*(s32 *)(gSaveMenuState + 0x3E4)) {
     case 0:
-        idx = temp_s0 * 0x3C;
-        if (gSaveMenuState[idx + 0x5A] == 0) {
-            *(s32 *)((s8 *)*(void **)((s8 *)arg0 + 0x28) + 8) = get_menu_item(*(void **)((s8 *)arg0 + 0x28), gSaveMenuState[0x3F0]);
+        entryOffset = rowIndex * 0x3C;
+        if (gSaveMenuState[entryOffset + 0x5A] == 0) {
+            *(s32 *)((s8 *)*(void **)((s8 *)menu + 0x28) + 8) = get_menu_item(*(void **)((s8 *)menu + 0x28), gSaveMenuState[0x3F0]);
             *(s32 *)((s8 *)&gSaveRequest + 0) = 4;
-            *(s32 *)((s8 *)&gSaveRequest + 0x14) = (s32)(gSaveMenuState + idx + 0x38);
-            reportResult(arg0, D_8007E054);
+            *(s32 *)((s8 *)&gSaveRequest + 0x14) = (s32)(gSaveMenuState + entryOffset + 0x38);
+            reportResult(menu, D_8007E054);
             *(s32 *)(gSaveMenuState + 0x3E4) = 3;
         }
         return;
     case 1:
-        if (gSaveMenuState[temp_s0 * 0x3C + 0x5B] != 0) {
-            *(s32 *)((s8 *)*(void **)((s8 *)arg0 + 0x28) + 8) = get_menu_item(*(void **)((s8 *)arg0 + 0x28), gSaveMenuState[0x3F0]);
-            D_8007DC15 = temp_s0;
-            func_802D9180(arg0);
+        if (gSaveMenuState[rowIndex * 0x3C + 0x5B] != 0) {
+            *(s32 *)((s8 *)*(void **)((s8 *)menu + 0x28) + 8) = get_menu_item(*(void **)((s8 *)menu + 0x28), gSaveMenuState[0x3F0]);
+            D_8007DC15 = rowIndex;
+            func_802D9180(menu);
             *(s32 *)(gSaveMenuState + 0x3E4) = 3;
         }
         return;
     case 2:
-        if (gSaveMenuState[temp_s0 * 0x3C + 0x5A] != 0 && gSaveMenuState[0x3E9] == 0) {
-            *(s32 *)((s8 *)*(void **)((s8 *)arg0 + 0x28) + 8) = get_menu_item(*(void **)((s8 *)arg0 + 0x28), gSaveMenuState[0x3F0]);
-            func_802D928C(arg0);
+        if (gSaveMenuState[rowIndex * 0x3C + 0x5A] != 0 && gSaveMenuState[0x3E9] == 0) {
+            *(s32 *)((s8 *)*(void **)((s8 *)menu + 0x28) + 8) = get_menu_item(*(void **)((s8 *)menu + 0x28), gSaveMenuState[0x3F0]);
+            func_802D928C(menu);
             *(s32 *)(gSaveMenuState + 0x3E4) = 3;
             return;
         }
-        if (gSaveMenuState[temp_s0 * 0x3C + 0x5B] != 0) {
-            *(s32 *)((s8 *)*(void **)((s8 *)arg0 + 0x28) + 8) = get_menu_item(*(void **)((s8 *)arg0 + 0x28), gSaveMenuState[0x3F0]);
-            D_8007DC15 = temp_s0;
-            reportResult(arg0, D_8007E05C);
+        if (gSaveMenuState[rowIndex * 0x3C + 0x5B] != 0) {
+            *(s32 *)((s8 *)*(void **)((s8 *)menu + 0x28) + 8) = get_menu_item(*(void **)((s8 *)menu + 0x28), gSaveMenuState[0x3F0]);
+            D_8007DC15 = rowIndex;
+            reportResult(menu, D_8007E05C);
             *(s32 *)(gSaveMenuState + 0x3E4) = 3;
         }
         return;

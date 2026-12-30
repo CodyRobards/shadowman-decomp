@@ -1,62 +1,70 @@
-typedef struct { u16 first; u16 count; u16 min; u16 range; s16 total; u8 padA[0x1E]; } Node28;
-typedef struct { u8 n; u8 pad1[5]; u16 idx; u8 pad8[10]; } Ent12;
-typedef struct { u16 v; u16 pad[2]; } Ent6;
-typedef struct { s16 pad0; s16 left; s16 right; u8 pad6[0x1C]; } Tree22;
-typedef struct { u8 pad0[4]; Tree22 *trees; Node28 *nodes; } TreeSet;
-typedef struct { u8 pad0[0x14]; Ent12 *ents; u8 pad18[8]; Ent6 *verts; } Model;
-extern s32 D_8005E9D0;
-extern u32 D_8005E9E8;
-extern TreeSet *gCurrentLevel;
-extern u32 D_8005EA00;
-extern s32 D_8005EA04;
-extern s32 D_800619D0;
-extern Model *gActiveModel;
-extern u8 D_8007DB7D;
+typedef struct { u16 firstEntity; u16 entityCount; u16 minVertexValue; u16 vertexRange; s16 totalVertexCount; u8 padA[0x1E]; } LevelLeafNode;
+typedef struct { u8 vertexCount; u8 pad1[5]; u16 firstVertex; u8 pad8[10]; } ModelEntity;
+typedef struct { u16 value; u16 pad[2]; } VertexValue;
+typedef struct { s16 pad0; s16 left; s16 right; u8 pad6[0x1C]; } LevelTreeNode;
+typedef struct { u8 pad0[4]; LevelTreeNode *trees; LevelLeafNode *nodes; } LevelTreeSet;
+typedef struct { u8 pad0[0x14]; ModelEntity *entities; u8 pad18[8]; VertexValue *vertices; } ActiveModel;
+extern s32 gTreeWalkTotalEntityCount;
+extern u32 gTreeWalkMaxVertexValue;
+extern LevelTreeSet *gCurrentLevel;
+extern u32 gTreeWalkMinVertexValue;
+extern s32 gTreeWalkFirstEntityIndex;
+extern s32 gMaxVertexRange;
+extern ActiveModel *gActiveModel;
+extern u8 gMaxVertexRangeLocked;
 
-void compute_tree_leaf_stats(s32 arg0)
+/**
+ * Walks one level tree: a non-negative reference recurses into its left and right subtrees, while a
+ * negative reference encodes a leaf node (~ref into the level's node array). For a leaf it scans every
+ * vertex value of every entity in the node, stores the node's minimum, range (max-min+1) and total
+ * vertex count, and accumulates the per-tree globals the caller resets and harvests afterwards: first
+ * entity index, total entity count, global min/max vertex values, and the largest node range (while
+ * gMaxVertexRangeLocked is still 0, i.e. before the transition vertex buffers are sized from it).
+ */
+void compute_tree_leaf_stats(s32 nodeRef)
 {
     s16 total = 0;
-    if (arg0 < 0) {
-        Node28 *node = &gCurrentLevel->nodes[~arg0];
-        Ent12 *e;
-        u32 min, max;
-        s32 i, j;
-        if (D_8005EA04 == -1) {
-            D_8005EA04 = node->first;
+    if (nodeRef < 0) {
+        LevelLeafNode *node = &gCurrentLevel->nodes[~nodeRef];
+        ModelEntity *entity;
+        u32 minVertexValue, maxVertexValue;
+        s32 entityIndex, vertexIndex;
+        if (gTreeWalkFirstEntityIndex == -1) {
+            gTreeWalkFirstEntityIndex = node->firstEntity;
         }
-        min = 100000;
-        i = 0;
-        max = 0;
-        D_8005E9D0 += node->count;
-        e = &gActiveModel->ents[node->first];
-        for (; i < node->count; e++, i++) {
-            Ent6 *v = &gActiveModel->verts[e->idx];
-            for (j = 0; j < e->n; j++, v++) {
-                if (v->v < min) {
-                    min = v->v;
+        minVertexValue = 100000;
+        entityIndex = 0;
+        maxVertexValue = 0;
+        gTreeWalkTotalEntityCount += node->entityCount;
+        entity = &gActiveModel->entities[node->firstEntity];
+        for (; entityIndex < node->entityCount; entity++, entityIndex++) {
+            VertexValue *vertex = &gActiveModel->vertices[entity->firstVertex];
+            for (vertexIndex = 0; vertexIndex < entity->vertexCount; vertex++, vertexIndex++) {
+                if (vertex->value < minVertexValue) {
+                    minVertexValue = vertex->value;
                 }
-                if (max < v->v) {
-                    max = v->v;
+                if (maxVertexValue < vertex->value) {
+                    maxVertexValue = vertex->value;
                 }
             }
-            total += e->n;
+            total += entity->vertexCount;
         }
-        node->min = min;
-        node->range = max - min + 1;
-        node->total = total;
-        if (min < D_8005EA00) {
-            D_8005EA00 = min;
+        node->minVertexValue = minVertexValue;
+        node->vertexRange = maxVertexValue - minVertexValue + 1;
+        node->totalVertexCount = total;
+        if (minVertexValue < gTreeWalkMinVertexValue) {
+            gTreeWalkMinVertexValue = minVertexValue;
         }
-        if (D_8005E9E8 < max) {
-            D_8005E9E8 = max;
+        if (gTreeWalkMaxVertexValue < maxVertexValue) {
+            gTreeWalkMaxVertexValue = maxVertexValue;
         }
-        if (D_800619D0 < node->range) {
-            if (D_8007DB7D == 0) {
-                D_800619D0 = node->range;
+        if (gMaxVertexRange < node->vertexRange) {
+            if (gMaxVertexRangeLocked == 0) {
+                gMaxVertexRange = node->vertexRange;
             }
         }
     } else {
-        compute_tree_leaf_stats(gCurrentLevel->trees[arg0].left);
-        compute_tree_leaf_stats(gCurrentLevel->trees[arg0].right);
+        compute_tree_leaf_stats(gCurrentLevel->trees[nodeRef].left);
+        compute_tree_leaf_stats(gCurrentLevel->trees[nodeRef].right);
     }
 }

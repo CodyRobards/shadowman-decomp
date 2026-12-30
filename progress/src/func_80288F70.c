@@ -76,7 +76,7 @@ void func_80271F04(s32, s32, s32);
 void func_80274204(s32);
 s32 try_record_actor_aim(s8, f32);
 void func_802754B0(void);
-void func_80273E28(void);
+void accumulate_actor_velocity_and_move(void);
 
 void func_80288F70(void) {
     ActorTuning *tab1;
@@ -265,7 +265,7 @@ change_action:
         }
         break;
     }
-    func_80273E28();
+    accumulate_actor_velocity_and_move();
 }
 
 
