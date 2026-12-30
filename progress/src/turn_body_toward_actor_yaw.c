@@ -6,7 +6,7 @@ extern P6A4FC *gBody;
 extern P7AFF8 *gActor;
 void set_actor_state(s32);
 void turn_body_yaw(f32);
-f32 func_802712B0(f32, f32);
+f32 absolute_yaw_difference(f32, f32);
 
 s32 turn_body_toward_actor_yaw(u8 arg0) {
     E212078 *tbl = gWeaponInfo;
@@ -18,7 +18,7 @@ s32 turn_body_toward_actor_yaw(u8 arg0) {
     if (gActor->flags & 0x40) {
         limit = ent->sE;
     }
-    if (func_802712B0(cur, want) <= limit || gActor->s5C == 0) {
+    if (absolute_yaw_difference(cur, want) <= limit || gActor->s5C == 0) {
         gBody->f1C = gActor->u2C;
         set_actor_state(arg0);
         gActor->flags &= ~0x40;

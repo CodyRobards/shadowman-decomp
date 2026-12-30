@@ -409,6 +409,41 @@ typedef struct {
     u8 soundType;
 } ActorTurnSoundInfo;
 
+/* ---- actor lowering behaviour (update_actor_lowering_sequence) ---- */
+
+/* State for an actor that lowers its height (position.y) once and stops:
+ *   state          0 = copy spawn position, 1 = armed, 2 = lowering, 3 = done
+ *   savedPosition  actor position captured in state 0 (y is the spawn height)
+ *   targetHeight   height to lower to; checked against each step in state 2
+ *   soundVoice     looping voice started in state 1, stopped when lowered */
+typedef struct {
+    s32 state;
+    EffectVec savedPosition;
+    f32 targetHeight;
+    s32 soundVoice;
+} ActorLoweringState;
+
+/* Actor node driven by the lowering behaviour: world position at +0x24
+ * (y at +0x28 is the height being lowered), lowering state at +0x6C,
+ * behaviour id at +0x7A (0x7F lowers part-way immediately in state 0),
+ * flags at +0x7E (bit 0 cleared when lowering starts/finishes a step). */
+typedef struct {
+    u8 pad00[0x24];
+    EffectVec position;
+    u8 pad30[0x6C - 0x30];
+    ActorLoweringState *loweringState;
+    u8 pad70[0x7A - 0x70];
+    s16 behaviourId;
+    u8 pad7C[2];
+    u16 flags;
+} ActorLoweringNode;
+
+/* Entry handed to the lowering update: the actor node is at +8. */
+typedef struct {
+    u8 pad00[8];
+    ActorLoweringNode *actor;
+} ActorLoweringEntry;
+
 /* Actor entry handed to the turn update through the actor table:
  *   actor     actor node being turned
  *   soundInfo sound/context object for the turn sounds
@@ -421,3 +456,62 @@ typedef struct {
     u8 pad10[0x14 - 0x10];
     s16 actorId;
 } ActorTurnEntry;
+
+/* Menu text value (prefix): points at storage whose numeric type is given by valueType:
+ * 0=u8, 1=s8, 2=u16, 3=s16, 4=u32 (read as s32 then corrected by +2^32 when negative),
+ * 5=s32, 6=u64, 7=s64, 8=f32. The full menu TextValue continues at +8 with u16 flags,
+ * s16 digits, f32 mask/high/low and a choices pointer. */
+typedef struct {
+    void *data;
+    u32 valueType;
+} TextValueRef;
+
+/* ---- actor body / actor node (gBody / gActor) ----------------------- */
+
+/* Current actor's body transform, pointed to by gBody:
+ *   rotation  three angles in degrees at +0x18 (pitch, yaw at +0x1C, roll);
+ *             the teleport helpers set yaw to a random 0..359 value
+ *   position  world position at +0x24, fed to build_rotation_matrix */
+typedef struct {
+    u8 pad00[0x18];
+    f32 rotation[3];
+    f32 position[3];
+} ShadowmanActorBody;
+
+/* Current actor node, pointed to by gActor (the node set_current_actor
+ * loads from the actor entry at +0x6C). Fields used by the teleport and
+ * attack setup helpers:
+ *   attackType    +0x3B byte passed to commit_actor_attack
+ *   flags         +0x44 / +0x48 bitfields (setup sets/clears bits 2 and 1
+ *                 of the first and bit 6 of the second)
+ *   field94       +0x94 short, set to 200 by the teleport-attack setup
+ *   field96       +0x96 short, set to a random 255..510 there
+ *   field9A       +0x9A short, set to 1 there
+ *   teleportRange +0x9E short (200); the teleport helper takes
+ *                 randomNext() % teleportRange as its forward offset
+ *   position      +0x70 current position (teleport helper target);
+ *                 the B0 triple below is a second saved position
+ *   savedPosition +0xB0 position triple saved from the body before teleporting
+ *   basePosition  +0xBC position triple the teleport offset is added to
+ *   fieldD4       +0xD4 float, set to a random 127..637 there */
+typedef struct {
+    u8 pad00[0x2C];
+    s16 savedYaw;
+    u8 pad2E[0xD];
+    s8 attackType;
+    u8 pad3C[8];
+    s32 flags44;
+    s32 flags48;
+    u8 pad4C[0x48];
+    s16 field94;
+    s16 field96;
+    u8 pad98[2];
+    s16 field9A;
+    u8 pad9C[2];
+    s16 teleportRange;
+    u8 padA0[0x10];
+    f32 savedPosition[3];
+    f32 basePosition[3];
+    u8 padC8[0xC];
+    f32 fieldD4;
+} ShadowmanActorNode;

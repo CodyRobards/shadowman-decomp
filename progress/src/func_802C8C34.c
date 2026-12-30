@@ -1,9 +1,9 @@
 extern char gCameraMatrix[];
-extern short D_80075F60;
+extern short gBeamVoicePlayer1;
 extern short D_80075F5C;
 s32 setMem();
 s32 set_slot_actor();
-s32 func_802601F4();
+s32 decrement_actor_instance_count();
 s32 func_802C8A48();
 extern char D_218584[];
 extern s32 gCameraSnapFrames;
@@ -26,7 +26,7 @@ void func_802C8C34(void)
   gCameraSnapFrames = 2;
   D_80030E34 = D_80030E3C;
   set_slot_actor(-1, 1);
-  func_802601F4(0x17);
+  decrement_actor_instance_count(0x17);
   p = D_80075F58;
   *((s16 *) (p + 10)) = -1;
   *((s16 *) (p + 6)) = -1;

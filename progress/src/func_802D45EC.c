@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802D60E4();
+s32 load_wave_bank_for_text_entry();
 extern s32 D_80045B60;
 extern s32 D_8007C2DC;
 extern char gTextEntries[];
 
 void *func_802D45EC(void *arg0) {
     D_8007C2DC = M2C_FIELD(arg0, s32 *, 4);
-    func_802D60E4(D_80045B60, (M2C_FIELD(arg0, s32 *, 4) * 0x18) + gTextEntries);
+    load_wave_bank_for_text_entry(D_80045B60, (M2C_FIELD(arg0, s32 *, 4) * 0x18) + gTextEntries);
     return arg0 + 8;
 }
 

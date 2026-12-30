@@ -9,8 +9,8 @@ void set_menu_entry_count(s32, s32);
 s32 set_menu_level_mode();
 s32 task_is_active(s32);
 s32 func_8025FEE8(s32);
-s32 func_802601F4(s32);
-s32 func_80266BA4(s32, s32, s32 *);
+s32 decrement_actor_instance_count(s32);
+s32 invoke_callback_on_flagged_objects(s32, s32, s32 *);
 s32 get_state_value(s32);
 s32 flag_is_set(s32);
 extern s32 D_109620;
@@ -49,7 +49,7 @@ typedef struct { u8 pad[8]; s16 value; u8 rest[0x2A]; } LevelRow;
  * menu drawing code. */
 typedef struct { s16 id; u8 icon; u8 flags; s16 detailType; s16 count; const char *labels[6]; } MenuEntry;
 /**
- * Prepares the menu screen when it opens: it runs func_80266BA4 over the
+ * Prepares the menu screen when it opens: it runs invoke_callback_on_flagged_objects over the
  * flagged node list and waits for the PI DMA, sends the save-menu messages
  * (func_8022B588 plus func_8022B090), stops the three sound-id pairs
  * (gEmitterSounds, gCameraEffectSounds and D_80075500), and requests the
@@ -67,7 +67,7 @@ void init_menu_screen(void)
     s32 i;
     u8 flags;
     D_80074C40 = 0;
-    func_80266BA4(gDefaultListHead, 0x10, &D_109620);
+    invoke_callback_on_flagged_objects(gDefaultListHead, 0x10, &D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
     func_8022B588(&gSaveMenuState);
@@ -127,7 +127,7 @@ void init_menu_screen(void)
     if (get_state_value(8) != 0) {
         func_8025FEE8(5);
     } else if (task_is_active(5) & 0xFF) {
-        func_802601F4(5);
+        decrement_actor_instance_count(5);
     }
     set_menu_entry_count(5, get_state_value(8));
     set_menu_entry_count(0x1E, get_state_value(7));

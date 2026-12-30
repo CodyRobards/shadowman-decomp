@@ -17,7 +17,7 @@ M2C_UNK func_80105AB0();                            /* extern */
 M2C_UNK func_801061A0();                            /* extern */
 M2C_UNK init_tlb_page_manager();                            /* extern */
 M2C_UNK init_audio_system();                            /* extern */
-M2C_UNK func_80115EA4(M2C_UNK);                     /* extern */
+M2C_UNK init_os_device_manager(M2C_UNK);                     /* extern */
 M2C_UNK apply_vi_mode(M2C_UNK *);                   /* extern */
 M2C_UNK func_8021D5A0(s32);                         /* extern */
 M2C_UNK func_8022D404();                            /* extern */
@@ -27,7 +27,7 @@ M2C_UNK osViBlack(M2C_UNK);                         /* extern */
 extern M2C_UNK D_80027940;
 
 void func_80103210(s32 arg0) {
-    func_80115EA4(0xFE);
+    init_os_device_manager(0xFE);
     apply_vi_mode(&D_80027940);
     osViBlack(1);
     func_80105AB0();

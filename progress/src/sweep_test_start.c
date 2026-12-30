@@ -46,33 +46,40 @@ extern s32 gTraceMode;
 
 s32 sphere_hits_face(u8 *arg0, f32 *arg1, f32 arg2);
 
-void sweep_test_start(s32 arg0, s32 arg1) {
+/**
+ * Tests a run of consecutive triangles of the active model against the sweep sphere centred at
+ * gSweepState's position with its radius, skipping triangles with flag bit 0 set unless trace mode bit
+ * 2 is set. On the first triangle whose plane lies within the radius of the centre, records a
+ * zero-distance hit (position, model, triangle and plane normal Y) in gSweepState and returns; called
+ * by sweep_test_tris when the trace starts inside the mesh.
+ */
+void sweep_test_start(s32 first, s32 count) {
     S_Tri_2416BC *tri;
-    f32 d[2];
-    s32 i;
-    s32 f;
+    f32 planeDistance[2];
+    s32 remaining;
+    s32 skipFlag;
     S_Plane_2416BC *plane;
-    s32 pi;
-    f32 y;
+    s32 planeIndex;
+    f32 planeNormalY;
 
-    tri = &gActiveModel->triangles[arg0];
-    i = arg1 - 1;
-    if (arg1 != 0) {
+    tri = &gActiveModel->triangles[first];
+    remaining = count - 1;
+    if (count != 0) {
         do {
-        do { f = tri->flags & 1; } while (0);
-        if (!f || (gTraceMode & 4)) {
+        do { skipFlag = tri->flags & 1; } while (0);
+        if (!skipFlag || (gTraceMode & 4)) {
             if (sphere_hits_face((u8 *)tri, &gSweepState.x, gSweepState.radius) != 0) {
-                do { pi = tri->plane;
+                do { planeIndex = tri->plane;
                      plane = gActiveModel->planes;
-                     plane += pi;
-                     d[0] = gSweepState.x * plane->nx
+                     plane += planeIndex;
+                     planeDistance[0] = gSweepState.x * plane->nx
                           + gSweepState.y * plane->ny
                           + gSweepState.z * plane->nz
                           + plane->w; } while (0);
-                if (d[0] < 0.0f) {
-                    d[0] = -d[0];
-                    if (d[0] < gSweepState.radius) {
-                        y = gActiveModel->planes[tri->plane].ny;
+                if (planeDistance[0] < 0.0f) {
+                    planeDistance[0] = -planeDistance[0];
+                    if (planeDistance[0] < gSweepState.radius) {
+                        planeNormalY = gActiveModel->planes[tri->plane].ny;
                         gSweepState.hit = 1;
                         gSweepState.nx = gSweepState.x;
                         gSweepState.ny = gSweepState.y;
@@ -80,15 +87,14 @@ void sweep_test_start(s32 arg0, s32 arg1) {
                         gSweepState.dist = 0.0f;
                         gSweepState.tri = tri;
                         gSweepState.world = gActiveModel;
-                        gSweepState.plane_y = y;
+                        gSweepState.plane_y = planeNormalY;
                         return;
                     }
                 }
             }
         }
         do { tri++; } while (0);
-        i--;
-        } while (i != -1);
+        remaining--;
+        } while (remaining != -1);
     }
 }
-

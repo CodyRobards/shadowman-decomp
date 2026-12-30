@@ -8177,6 +8177,10 @@ f32 _doModFunc(ALDelay *d, s32 count);
 
 
 
+/**
+ * Added explanatory comment; macro-expanded Acmd writes from the SDK headers and statement order
+ * unchanged.
+ */
 Acmd *fx_save_buffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p)
 {
     Acmd    *ptr = p;

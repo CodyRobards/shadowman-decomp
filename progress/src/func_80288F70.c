@@ -69,7 +69,7 @@ void turn_body_toward_actor_yaw(s32);
 void func_802747B0(void *, s32);
 s32 try_actor_attack(u8, f32);
 s32 set_state_if_anim_done(s32);
-void func_80275274(s32, s32, s32);
+void try_play_actor_attack_anim(s32, s32, s32);
 s32 begin_attack_if_in_range(s32, f32);
 void func_80271370(void);
 void func_80271F04(s32, s32, s32);
@@ -186,7 +186,7 @@ void func_80288F70(void) {
         set_state_if_anim_done(7);
         break;
     case 18:
-        func_80275274(0x12, 0x4B, 2);
+        try_play_actor_attack_anim(0x12, 0x4B, 2);
         break;
     case 16:
         gActor->unk54 = 0x1E;

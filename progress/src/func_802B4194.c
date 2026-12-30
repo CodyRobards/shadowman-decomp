@@ -1,5 +1,5 @@
 void run_contact_callback(void *arg0, s32 arg1);
-void func_802B5A60(void *arg0);
+void spawn_impact_particle_burst(void *arg0);
 
 void func_802B4194(u8 *arg0, s32 arg1, s32 arg2) {
     f32 zero;
@@ -13,7 +13,7 @@ void func_802B4194(u8 *arg0, s32 arg1, s32 arg2) {
         zero = 0.0f;
         *(f32 *)(arg0 + 0x30) = zero;
         *(f32 *)(arg0 + 0x2C) = zero;
-        func_802B5A60(arg0);
+        spawn_impact_particle_burst(arg0);
     }
 }
 

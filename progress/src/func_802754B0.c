@@ -3,7 +3,7 @@ typedef struct { char pad[0x24]; f32 a, b, c; } Y;
 typedef struct { char pad[0x1C]; f32 v; } Z;
 extern f32 get_actor_yaw_difference();
 extern void commit_actor_attack(u8);
-extern void func_802712B0(f32, f32);
+extern void absolute_yaw_difference(f32, f32);
 extern void turn_body_yaw(f32);
 extern Z *gBody;
 extern Y gCamera;
@@ -18,7 +18,7 @@ void func_802754B0(void) {
         *(f32 *)(p + 0x74) = gCamera.b;
         *(f32 *)(p + 0x78) = gCamera.c;
         commit_actor_attack(*(u8 *)(p + 0x3B));
-        func_802712B0(gBody->v, (f32)*(u16 *)(gActor + 0x2C));
+        absolute_yaw_difference(gBody->v, (f32)*(u16 *)(gActor + 0x2C));
         turn_body_yaw((f32)*(s8 *)(gActor + 0x5C));
     }
 }

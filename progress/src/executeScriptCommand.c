@@ -42,7 +42,7 @@ void func_802BFA9C(void);
 ScriptActor *func_8029DEF4(void *, f32, s32);
 void func_80260474(void);
 s32 task_is_active(s32);
-void func_802601F4(s32);
+void decrement_actor_instance_count(s32);
 void func_802604A0(void);
 void func_8029E488(ScriptActor *);
 void spawn_slot_actor(s32, s32);
@@ -97,7 +97,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         return cmd->next;
     case 40:
         if ((u8)task_is_active(0x1d)) {
-            func_802601F4(0x1d);
+            decrement_actor_instance_count(0x1d);
         }
         return cmd->next;
     case 3:
@@ -236,13 +236,13 @@ void *executeScriptCommand(ScriptCommand *cmd)
         break;
     case 32:
         if ((u8)task_is_active(0x10)) {
-            func_802601F4(0x10);
+            decrement_actor_instance_count(0x10);
         }
         if ((u8)task_is_active(0x11)) {
-            func_802601F4(0x11);
+            decrement_actor_instance_count(0x11);
         }
         if ((u8)task_is_active(0x1c)) {
-            func_802601F4(0x1c);
+            decrement_actor_instance_count(0x1c);
         }
         return cmd->next;
     case 33:

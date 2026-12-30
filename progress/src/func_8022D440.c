@@ -1,5 +1,5 @@
 extern u32 gRamSize;
-s32 func_801038FC(s32, s32, s32);
+s32 carve_range_from_heap_block(s32, s32, s32);
 s32 func_8022D48C(void);
 
 void func_8022D440(s32 arg0, u32 arg1) {
@@ -20,12 +20,12 @@ void func_8022D440(s32 arg0, u32 arg1) {
         }
         s1 = (s0 << 20) + 0x80000000;
         if (s0 != 0 && (s0 - 1) != s2) {
-            if (func_801038FC(s1 - arg0 + 0xFFFF0000, arg0, 0) != 0) {
+            if (carve_range_from_heap_block(s1 - arg0 + 0xFFFF0000, arg0, 0) != 0) {
                 return;
             }
         }
         if (s0 < s3) {
-            if (func_801038FC(s1 | 0x10000, arg0, 0) != 0) {
+            if (carve_range_from_heap_block(s1 | 0x10000, arg0, 0) != 0) {
                 return;
             }
         }

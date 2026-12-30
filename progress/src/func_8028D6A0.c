@@ -48,7 +48,7 @@ void update_object_rotation_matrix(Actor_D6A0 *);
 s32 func_8026F8FC(void);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
-f32 func_802712B0(f32, f32);
+f32 absolute_yaw_difference(f32, f32);
 s32 play_actor_anim(s32, s32);
 s32 force_play_actor_anim(s32, s32);
 s32 set_state_if_anim_done(s32);
@@ -107,7 +107,7 @@ void func_8028D6A0(void)
             gActor->unkD0 = 5.0f;
             if (gActor->turn != 0) {
                 turn = fabs(gActor->turn);
-                if (turn < func_802712B0(gBody->yaw, gActor->unk2C)) {
+                if (turn < absolute_yaw_difference(gBody->yaw, gActor->unk2C)) {
                     turn_body_yaw(gActor->turn);
                     if (gActor->unk96 == 1) {
                         gActor->unkD0 = 10.0f;

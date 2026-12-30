@@ -1,36 +1,43 @@
-extern f64 D_1024B0[];
-extern f32 D_1024F0;
-f32 math_sin(f32 arg0)
+extern f64 gSinPolyCoeffs[];
+extern f32 gSinOutOfRangeResult;
+/**
+ * SN64 library sine. Tiny positive inputs are returned unchanged and other
+ * small positive inputs use a polynomial in angle^2. Larger handled inputs
+ * are reduced by the nearest multiple of pi (negating the polynomial result
+ * for odd multiples); inputs outside the handled exponent range return
+ * gSinOutOfRangeResult.
+ */
+f32 math_sin(f32 angle)
 {
-  f32 x, xx, t, r, p;
-  f64 *P;
-  s32 n;
-  n = *(s32 *)&arg0 >> 22;
-  n &= 0x1FF;
-  x = arg0;
-  if (n < 0xFF) {
-    if (n >= 0xE6) {
-      xx = x * x;
-      P = D_1024B0;
-      p = ((((P[4] * xx) + P[3]) * xx + P[2]) * xx + P[1]);
-      return x + (x * xx) * p;
+  f32 value, valueSq, scratch, result, poly;
+  f64 *coeffs;
+  s32 signExpOrQuadrant;
+  signExpOrQuadrant = *(s32 *)&angle >> 22;
+  signExpOrQuadrant &= 0x1FF;
+  value = angle;
+  if (signExpOrQuadrant < 0xFF) {
+    if (signExpOrQuadrant >= 0xE6) {
+      valueSq = value * value;
+      coeffs = gSinPolyCoeffs;
+      poly = ((((coeffs[4] * valueSq) + coeffs[3]) * valueSq + coeffs[2]) * valueSq + coeffs[1]);
+      return value + (value * valueSq) * poly;
     }
-    return x;
+    return value;
   }
-  if (n < 0x136) {
-    t = x * 0.31830988618379067;
-    n = (t >= 0.0f) ? t + 0.5f : t - 0.5f;
-    t = n;
-    x = x - t * 3.1415926218032837;
-    x = x - t * 3.178650954705639e-08;
-    xx = x * x;
-    P = D_1024B0;
-    t = x * xx;
-    p = ((((P[4] * xx) + P[3]) * xx + P[2]) * xx + P[1]);
-    t = t * p;
-    r = x + t;
-    if (n & 1) return -r;
-    return r;
+  if (signExpOrQuadrant < 0x136) {
+    scratch = value * 0.31830988618379067;
+    signExpOrQuadrant = (scratch >= 0.0f) ? scratch + 0.5f : scratch - 0.5f;
+    scratch = signExpOrQuadrant;
+    value = value - scratch * 3.1415926218032837;
+    value = value - scratch * 3.178650954705639e-08;
+    valueSq = value * value;
+    coeffs = gSinPolyCoeffs;
+    scratch = value * valueSq;
+    poly = ((((coeffs[4] * valueSq) + coeffs[3]) * valueSq + coeffs[2]) * valueSq + coeffs[1]);
+    scratch = scratch * poly;
+    result = value + scratch;
+    if (signExpOrQuadrant & 1) return -result;
+    return result;
   }
-  return D_1024F0;
+  return gSinOutOfRangeResult;
 }

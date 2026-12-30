@@ -11,7 +11,7 @@ extern u8 gCameraMotion[];
 extern s8 gCamera[];
 extern f32 D_8007BDA0;
 extern u8 D_2C1034[];
-void func_80266BA4(s32, s32, void *);
+void invoke_callback_on_flagged_objects(s32, s32, void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void load_second_slot_actor(s32 arg0) {
     u32 i;
@@ -25,7 +25,7 @@ void load_second_slot_actor(s32 arg0) {
             D_80045680 = rec->field_C;
             gAimConeHalfAngle = rec->field_1C;
             D_8007BDA0 = rec->field_20;
-            func_80266BA4(((struct { s32 m; } *)gObjectListHeads[gCamera[0x71]])->m, 2, D_2C1034);
+            invoke_callback_on_flagged_objects(((struct { s32 m; } *)gObjectListHeads[gCamera[0x71]])->m, 2, D_2C1034);
             if (D_80045678 != 0 && arg0 != 0) {
                 start_motion(gCamera, gCameraMotion, rec->field_18, 0xA, 0x28, 2);
             }

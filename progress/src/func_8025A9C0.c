@@ -1,10 +1,10 @@
 extern s32 gActorSlots[];
 s32 build_rotation_matrix();
-s32 func_802601F4();
+s32 decrement_actor_instance_count();
 s32 set_flag();
 s32 flag_is_set();
-extern s16 D_80075F60;
-extern s16 D_80075F62;
+extern s16 gBeamVoicePlayer1;
+extern s16 gBeamVoicePlayer2;
 
 void func_8025A9C0(void *arg0) {
     s16 temp_a0;
@@ -35,11 +35,11 @@ void func_8025A9C0(void *arg0) {
             *(s32 *)temp_s1 = 2;
             *(s16 *)((s8 *)temp_s0 + 0x7A) = 0;
             if (gActorSlots[1] == temp_a0) {
-                func_802601F4(1);
-                D_80075F60 = -1;
+                decrement_actor_instance_count(1);
+                gBeamVoicePlayer1 = -1;
             } else if (gActorSlots[5] == temp_a0) {
-                func_802601F4(1);
-                D_80075F62 = -1;
+                decrement_actor_instance_count(1);
+                gBeamVoicePlayer2 = -1;
             }
             set_flag(*(s32 *)((s8 *)temp_s1 + 4) + 0x72);
         }

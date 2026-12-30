@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 play_sound_by_index();
 s32 run_contact_callback();
-s32 func_802B5A60();
+s32 spawn_impact_particle_burst();
 extern u8 gEffectBounced;
 
 void func_802B3330(void *arg0, s32 arg1, s32 arg2) {
     if (arg1 == 2) {
         run_contact_callback(arg0, arg2);
     }
-    func_802B5A60(arg0);
+    spawn_impact_particle_burst(arg0);
     if (gEffectBounced == 0) {
         M2C_FIELD(arg0, s32 *, 0x30) = 0;
     }

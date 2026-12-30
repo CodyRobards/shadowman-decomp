@@ -20,19 +20,26 @@ typedef struct {
 } PfsE1B0;
 s32 osPfsRawRead();
 s32 __osCheckId();
+/**
+ * Searches the controller pak directory for a file: returns 2 immediately when __osCheckId(pfs)
+ * reports 2, otherwise reads each of the pfs->dir_size directory entries with osPfsRawRead
+ * (propagating any read error) and matches on company code and game code, plus the 16-byte game name
+ * and 4-byte ext name when those pointers are non-null. On a match it stores the entry index in
+ * *file_no and returns 0; if no entry matches it stores -1 in *file_no and returns 5.
+ */
 s32 __osPfsFindFile(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name, u8 *ext_name, s32 *file_no)
 {
     PfsDirE1B0 dir;
     s32 i;
-    s32 j;
+    s32 entryIndex;
     s32 ret;
     s32 err;
 
     if (__osCheckId(pfs) == 2) {
         return 2;
     }
-    for (j = 0; j < pfs->dir_size; j++) {
-        ret = osPfsRawRead(pfs->queue, pfs->channel, (u16)(pfs->dir_table + j), (u8 *)&dir);
+    for (entryIndex = 0; entryIndex < pfs->dir_size; entryIndex++) {
+        ret = osPfsRawRead(pfs->queue, pfs->channel, (u16)(pfs->dir_table + entryIndex), (u8 *)&dir);
         if (ret != 0) {
             return ret;
         }
@@ -55,7 +62,7 @@ s32 __osPfsFindFile(PfsE1B0 *pfs, u16 company_code, u32 game_code, u8 *game_name
                 }
             }
             if (!err) {
-                *file_no = j;
+                *file_no = entryIndex;
                 return ret;
             }
         }

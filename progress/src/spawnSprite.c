@@ -30,7 +30,7 @@ extern s32 D_80058E0C;
 extern s16 D_800569F0;
 extern s16 D_800569F2;
 extern SpriteEntry gDisplayEntries[];
-void func_8021E744(u32 *);
+void register_display_node(u32 *);
 /* Projects a world point through the view matrix and, if the on-screen sprite is big enough and on screen, appends a sprite-list entry (and patches the caller's display word). */
 void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 fieldE, u8 fieldF, u8 field10, u8 enabled, u32 *spriteWord)
 {
@@ -108,7 +108,7 @@ void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 fieldE
     return;
   }
   depth = depthZ * (*((f32 *) 0x20007C)); } while (0);
-  func_8021E744(spriteWord);
+  register_display_node(spriteWord);
   entry = &gDisplayEntries[(*__base_D_80058E08)];
   *spriteWord = ((*spriteWord) & 0xFF80FFFF) | (((((*spriteWord) >> 16) & 0x7F) | 2) << 16);
   entry->type = 0;

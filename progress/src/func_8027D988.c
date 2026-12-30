@@ -4,10 +4,10 @@ extern S *gActor;
 extern T *gBody;
 extern void set_actor_state(unsigned char);
 extern void turn_body_yaw(float);
-extern float func_802712B0(float, float);
+extern float absolute_yaw_difference(float, float);
 int func_8027D988(int arg0) {
     float b = (float)gActor->f2C;
-    if (func_802712B0(gBody->f1C, b) < *(float *)0x21475C) {
+    if (absolute_yaw_difference(gBody->f1C, b) < *(float *)0x21475C) {
         set_actor_state(arg0);
         return 1;
     }

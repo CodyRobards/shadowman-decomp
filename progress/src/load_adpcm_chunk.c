@@ -7911,6 +7911,14 @@ alLoadParam(void *filter, s32 paramID, void *param);
 
 
 
+/**
+ * Emits audio commands to load one ADPCM chunk: when nbytes is positive it DMAs the chunk into DRAM
+ * through the load filter's dma callback, aligns counts to the DMA destination, and writes load-buffer
+ * and set-filter commands (plus opcode 15 when flags & 2), then writes the second load-buffer command
+ * and the set-params command carrying flags and the filter state address, and clears filter->first.
+ * Parameters: ptr = audio command buffer cursor, f = load filter, tsam = total samples, nbytes = chunk
+ * size, inp/outp = input/output buffer offsets, flags = command flags.
+ */
 Acmd *load_adpcm_chunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags)
 
 {

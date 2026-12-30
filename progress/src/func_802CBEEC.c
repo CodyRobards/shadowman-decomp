@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_802C71E4();                            /* extern */
 s32 update_ground_contact_motion();                                /* extern */
-M2C_UNK func_802CBD70();                            /* extern */
+M2C_UNK check_contact_vertices_for_camera_motion();                            /* extern */
 M2C_UNK update_camera_underwater_motion();                            /* extern */
 extern M2C_UNK gContacts;
 extern s32 gGroundContactState;
@@ -22,7 +22,7 @@ extern s32 gGroundContactState;
 void func_802CBEEC(void) {
     if ((M2C_FIELD(&gContacts, s32 *, 0) != 0) && (M2C_FIELD(&gContacts, s16 *, 0x16) != 0)) {
         if ((update_ground_contact_motion() == 0) || (gGroundContactState == 2)) {
-            func_802CBD70();
+            check_contact_vertices_for_camera_motion();
             goto block_5;
         }
     } else {

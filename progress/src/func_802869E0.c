@@ -45,7 +45,7 @@ Boss *make_pointer_from_halves(s32, s32);
 void update_actor_ground_contact(void);
 u16 func_8010BABC(u16);
 void play_script_actor_animation(Boss *, s32);
-void func_8010BF6C(Boss *);
+void update_script_actor_line_of_sight_yaw(Boss *);
 void func_8010C0E8(Boss *);
 u8 steer_actor_toward_goal(Boss *);
 s16 find_nearest_visible_node(Vec3 *, f32);
@@ -140,7 +140,7 @@ void func_802869E0(void)
     get_actor_yaw_difference();
     if (gActor->mode != 1) {
         func_8010C0E8(gCurrentScriptActor);
-        func_8010BF6C(gCurrentScriptActor);
+        update_script_actor_line_of_sight_yaw(gCurrentScriptActor);
     }
     if (gActor->mode != 0 && gActor->mode != 0xE && gActor->mode != 0xD) {
         snd = func_8010BABC(5);

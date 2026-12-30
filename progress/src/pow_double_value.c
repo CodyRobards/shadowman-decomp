@@ -1,30 +1,36 @@
-f64 func_8011C4D0(f64);
-f64 func_8011C5E0(f64);
-f64 pow_double_value(f64 x, f64 y)
+f64 exp_double_value(f64);
+f64 log_double_value(f64);
+/**
+ * Computes base raised to exponent. Returns 1.0 for exponent 0 (nonzero base), 0.0 for base 0, and 0.0
+ * for a negative base with a non-integer exponent. For a non-integer exponent it evaluates
+ * exp(exponent * log(base)); for a positive integer exponent it multiplies base by itself that many
+ * times, and for a negative integer exponent it starts from 1.0 and divides by base that many times.
+ */
+f64 pow_double_value(f64 base, f64 exponent)
 {
-  f64 z;
-  s32 n;
+  f64 accumulator;
+  s32 exponentInt;
 
-  n = (s32) y;
-  if (x != 0.0 && y == 0.0) {
+  exponentInt = (s32) exponent;
+  if (base != 0.0 && exponent == 0.0) {
     return 1.0;
   }
-  if (x == 0.0) {
+  if (base == 0.0) {
     return 0.0;
   }
-  if (x < 0.0 && y != n) {
+  if (base < 0.0 && exponent != exponentInt) {
     return 0.0;
   }
-  if (y != n) {
-    x = func_8011C4D0(y * func_8011C5E0(x));
-  } else if (y > 0.0) {
-    z = x;
- y--;
- while (y-- != 0.0) { x *= z; }
+  if (exponent != exponentInt) {
+    base = exp_double_value(exponent * log_double_value(base));
+  } else if (exponent > 0.0) {
+    accumulator = base;
+ exponent--;
+ while (exponent-- != 0.0) { base *= accumulator; }
   } else {
-    z = 1.0;
- while (y++ != 0.0) { z /= x; }
-    x = z;
+    accumulator = 1.0;
+ while (exponent++ != 0.0) { accumulator /= base; }
+    base = accumulator;
   }
-  return x;
+  return base;
 }

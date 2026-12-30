@@ -13,33 +13,39 @@ void vi_swap_context(void);
 u32 osGetCount(void);
 void __osTimerInterrupt(void);
 
+/**
+ * libultra-style VI manager thread (viMgrMain). It waits on the device manager's event queue: retrace
+ * events (type 13) program the next VI context, count down gViRetraceCount and re-send the frame
+ * message when it reaches zero, and fold the elapsed osGetCount delta into the osGetTime base; timer
+ * events (type 14) run the OS timer interrupt handler. Never returns.
+ */
 void run_vi_manager_thread(void *arg) {
-    ViContext *vc;
-    DevMgr *dm;
-    IoMesg *mb;
+    ViContext *viContext;
+    DevMgr *devMgr;
+    IoMesg *evtMsg;
     u32 count;
     s32 first;
 
-    mb = 0;
+    evtMsg = 0;
     first = 0;
-    vc = get_current_vi_context();
-    gViRetraceCount = vc->retraceCount;
+    viContext = get_current_vi_context();
+    gViRetraceCount = viContext->retraceCount;
     if (gViRetraceCount == 0) {
         gViRetraceCount = 1;
     }
-    dm = (DevMgr *) arg;
+    devMgr = (DevMgr *) arg;
     while (1) {
-        receiveMessage(dm->evtQueue, &mb, 1);
-        switch (mb->hdr.type) {
+        receiveMessage(devMgr->evtQueue, &evtMsg, 1);
+        switch (evtMsg->hdr.type) {
         case 13:
             vi_swap_context();
             gViRetraceCount--;
             if (gViRetraceCount == 0) {
-                vc = get_current_vi_context();
-                if (vc->msgq != 0) {
-                    sendMessage(vc->msgq, vc->msg, 0);
+                viContext = get_current_vi_context();
+                if (viContext->msgq != 0) {
+                    sendMessage(viContext->msgq, viContext->msg, 0);
                 }
-                gViRetraceCount = vc->retraceCount;
+                gViRetraceCount = viContext->retraceCount;
             }
             gViInterruptCount++;
             if (first) {

@@ -84,7 +84,7 @@ s32 func_80274BA4(s32, void *, s32);
 void charge_or_commit_actor_attack(s32, f32);
 void try_record_aim_or_commit_attack(s32, f32);
 s32 func_80275244(ActorState *);
-void func_80275274(s32, s32, s32);
+void try_play_actor_attack_anim(s32, s32, s32);
 s32 func_80275468(s16);
 void func_802754B0(void);
 void func_80275B40(s32, s32, s32, s32);
@@ -160,7 +160,7 @@ Lcase2:
     charge_or_commit_actor_attack(0x12, speed);
     goto Ldone;
 Lcase3:
-    func_80275274(0xF, 0x4B, 2);
+    try_play_actor_attack_anim(0xF, 0x4B, 2);
     goto Ldone;
 Lcase4:
     actor = gActor;

@@ -13,7 +13,7 @@ void func_8022B588(void *);
 void func_8022EFF4(void *, s32, s32);
 void sweep_texture_slots(s32);
 s32 alloc_zeroed_memory(s32);
-void func_80266BA4(s32, s32, void *);
+void invoke_callback_on_flagged_objects(s32, s32, void *);
 s32 flag_is_set(s32);
 extern Blk5 D_201424;
 extern u8 D_109620[];
@@ -53,7 +53,7 @@ void open_menu_over_current_frame(void) {
     relocBases = D_201424;
     sweep_texture_slots(0);
     D_8007DB68.w &= ~0x7F00;
-    func_80266BA4(gDefaultListHead, 0x10, D_109620);
+    invoke_callback_on_flagged_objects(gDefaultListHead, 0x10, D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
     func_8022B588(gSaveMenuState);

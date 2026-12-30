@@ -1,7 +1,7 @@
 s32 func_80107D8C(s32, s32, s32, s32);
 s32 playSound(s32, s32 *, s32);
 s32 play_sound_at(void *, s32, s32);
-s32 func_80266BA4(s32, s32, s32 *);
+s32 invoke_callback_on_flagged_objects(s32, s32, s32 *);
 s32 set_flag(s32);
 s32 flag_is_set(s32);
 extern s32 D_24BC14;
@@ -27,7 +27,7 @@ void func_8024BC48(void *arg0) {
             playSound(0xF5, &gCameraPos, 0);
             play_sound_at(temp_s0 + 0x24, 0x7F, 0x17C);
             (*__base_D_8002DC5C) = 1;
-            func_80266BA4(((struct { u8 pad[0x10]; struct { s32 unk0; } *unk10; } *)gObjectListHeads)->unk10->unk0, 2, &D_24BC14);
+            invoke_callback_on_flagged_objects(((struct { u8 pad[0x10]; struct { s32 unk0; } *unk10; } *)gObjectListHeads)->unk10->unk0, 2, &D_24BC14);
         }
         var_fv0 = (((__repair_record_temp_s0*)temp_s0)->field_1C);
         temp_fv0f = *(f32 *)0x202E88;

@@ -24,7 +24,7 @@ s32 func_80273868(void);
 s32 func_80273BCC(void);
 extern u8 *gBody;
 extern Obj *gActor;
-extern V3 D_8007B220;
+extern V3 gSavedBodyPos;
 void func_8028C208(void) {
     u32 k1 = 0x22088, k2 = 0xFFFEFFFF, k3 = 0x02000002;
     Obj *p = gActor;
@@ -40,7 +40,7 @@ void func_8028C208(void) {
     p->xB8 = 0;
     gActor->x3C = 2;
     gActor->flags = ((((gActor->flags | k1) & k2 & ~0x10) | k3 | 0x08000000) & 0xFEFFFFFF) | 4;
-    D_8007B220 = *(V3 *)(gBody + 0x24);
+    gSavedBodyPos = *(V3 *)(gBody + 0x24);
     func_80273BCC();
     func_80273868();
 }

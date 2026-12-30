@@ -13,7 +13,7 @@ f32 distance_between_points(void *, void *);
 f32 distance_sq_between_points(void *, void *);
 s32 flagged_actor_within_dist(Obj *, f32);
 s32 func_80254770(Obj *, f32);
-s32 func_8025A390(s32);
+s32 get_level_flag_id(s32);
 void retire_actor(Actor *);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3f *);
@@ -91,7 +91,7 @@ void func_802548FC(Actor *arg0) {
         switch (door->state) {
         case 0:
             if (arg0->id == 0x31) {
-                if (flag_is_set(func_8025A390(gLevelId)) != 0) {
+                if (flag_is_set(get_level_flag_id(gLevelId)) != 0) {
                     obj->m7A |= 2;
                 }
             } else {

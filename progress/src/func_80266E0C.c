@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80266BA4();
+s32 invoke_callback_on_flagged_objects();
 extern s32 *gDefaultListHead;
 extern s32 gObjectListHeads;
 extern s32 gTeamListHeads;
@@ -26,16 +26,16 @@ void func_80266E0C(s32 arg0, s32 arg1) {
     if ((gHighestModelEntryIndex + 1) > 0) {
         do {
             if (arg0 & 1) {
-                func_80266BA4(*(s32 *)*(s32 *)((var_s1 * 4) + gTeamListHeads), arg0, arg1);
+                invoke_callback_on_flagged_objects(*(s32 *)*(s32 *)((var_s1 * 4) + gTeamListHeads), arg0, arg1);
             }
             if (arg0 & ~1) {
-                func_80266BA4(*(s32 *)*(s32 *)((var_s1 * 4) + gObjectListHeads), arg0, arg1);
+                invoke_callback_on_flagged_objects(*(s32 *)*(s32 *)((var_s1 * 4) + gObjectListHeads), arg0, arg1);
             }
             var_s1 += 1;
         } while (var_s1 < (gHighestModelEntryIndex + 1));
     }
     if (arg0 & 2) {
-        func_80266BA4(*gDefaultListHead, arg0, arg1);
+        invoke_callback_on_flagged_objects(*gDefaultListHead, arg0, arg1);
     }
 }
 

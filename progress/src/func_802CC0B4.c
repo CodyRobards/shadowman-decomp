@@ -1,7 +1,7 @@
 typedef struct { char pad[4]; s16 f4; char pad2[0x2A]; char *p30; } G;
 s32 start_motion(void *, void *, s32, s32, s32, s32);
 void func_802C7278(void);
-void func_802CBD70(void);
+void check_contact_vertices_for_camera_motion(void);
 void update_camera_underwater_motion(void);
 extern s32 gInputHeld;
 extern f32 D_80030E48;
@@ -14,7 +14,7 @@ void func_802CC0B4(void) {
     *(s32 *)(gCameraMotion.p30 + 0x410) = 0;
     *(s32 *)(gCameraMotion.p30 + 0x40C) = 0;
     if (D_80044EC6 != 0) {
-        func_802CBD70();
+        check_contact_vertices_for_camera_motion();
         if (gCameraMotion.f4 != 0x14) {
             if (gInputHeld & 2) {
                 start_motion(gCamera, &gCameraMotion, 0x15, 0xA, 0xA, 2);

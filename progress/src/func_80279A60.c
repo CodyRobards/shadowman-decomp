@@ -72,7 +72,7 @@ void buildZRotationMatrix(f32);
 void transformVector(f32, f32, f32, f32 *, void *);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
-f32 func_802712B0(f32, f32);
+f32 absolute_yaw_difference(f32, f32);
 f32 func_80272214(f32);
 f32 get_actor_yaw_difference(void);
 void func_80274468(void);
@@ -198,7 +198,7 @@ void func_80279A60(void) {
             a = gBody->f1C;
             gActor->vD0 = *(f32 *)0x214438;
             d = fabs(gActor->mAC);
-            if (d < func_802712B0(a, gActor->m2C)) {
+            if (d < absolute_yaw_difference(a, gActor->m2C)) {
                 turn_body_yaw(gActor->mAC);
                 return;
             }

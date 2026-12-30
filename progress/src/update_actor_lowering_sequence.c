@@ -2,80 +2,80 @@ s32 playSound(s32, void *, s32);
 s32 stop_sound_voice(s32);
 s32 register_actor_spawn(void *, s32);
 extern s32 gFrameCounters;
-typedef struct 
-{
-  s32 a;
-  s32 b;
-  s32 c;
-} Copy3;
-inline static s32 inline_fn(void *arg0)
-{
-  return *((s32 *) (((char *) arg0) + 0x14));
-}
 
-void update_actor_lowering_sequence(void *arg0)
+/**
+ * Lower an actor once, then leave it parked. The entry's actor node keeps
+ * its world position at +0x24; lowering changes position.y (the height).
+ * State 0 copies the spawn position into the lowering state and arms
+ * state 1 (behaviour 0x7F actors also drop by a fixed amount and finish
+ * at once). State 1, while the actor's behaviour id is 1, computes the
+ * target height below the saved spawn height, starts looping sound
+ * 0x1C9 there and moves to state 2. State 2 steps the height down by
+ * twice a frame counter each tick until it passes the target, then snaps
+ * back to the target, stops the voice, plays sound 0x1D2 and finishes.
+ */
+void update_actor_lowering_sequence(ActorLoweringEntry *entry)
 {
-  f32 temp_fv0;
-  f32 temp_fv0_2;
-  f32 temp_fv0_3;
-  f32 temp_fv0f;
-  f32 temp_fcopy;
-  s32 temp_v1;
-  void *temp_s0;
-  void *temp_s1;
-  temp_s0 = *((void **) (((char *) arg0) + 8));
-  temp_s1 = *((void **) (((char *) temp_s0) + 0x6C));
-  temp_v1 = *((s32 *) ((char *) temp_s1));
-  switch ((u32) temp_v1)
+  f32 loweredHeight;
+  f32 targetHeight;
+  f32 newHeight;
+  f32 savedTargetHeight;
+  f32 heightCopy;
+  s32 state;
+  ActorLoweringNode *actor;
+  ActorLoweringState *loweringState;
+
+  actor = entry->actor;
+  loweringState = actor->loweringState;
+  state = loweringState->state;
+  switch ((u32) state)
   {
     case 0:
-      *((Copy3 *) (((char *) temp_s1) + 4)) = *((Copy3 *) (((char *) temp_s0) + 0x24));
-      temp_fcopy = *((f32 *) (((char *) temp_s0) + 0x28));
-      *((f32 *) (((char *) temp_s1) + 0x10)) = temp_fcopy;
-      *((s32 *) ((char *) temp_s1)) = 1;
-      if ((*((s16 *) (((char *) temp_s0) + 0x7A))) != 0x7F)
+      loweringState->savedPosition = actor->position;
+      heightCopy = actor->position.y;
+      loweringState->state = 1;
+      loweringState->targetHeight = heightCopy;
+      if (actor->behaviourId != 0x7F)
     {
       return;
     }
-      temp_fv0 = (*((f32 *) (((char *) temp_s0) + 0x28))) - (*((f32 *) 0x203398));
-      *((u16 *) (((char *) temp_s0) + 0x7E)) &= 0xFFFE;
-      *((f32 *) (((char *) temp_s1) + 0x10)) = temp_fv0;
-      *((f32 *) (((char *) temp_s0) + 0x28)) = temp_fv0;
-      *((s32 *) ((char *) temp_s1)) = 3;
+      loweredHeight = actor->position.y - (*((f32 *) 0x203398));
+      actor->flags &= 0xFFFE;
+      loweringState->targetHeight = loweredHeight;
+      actor->position.y = loweredHeight;
+      loweringState->state = 3;
       return;
 
     case 1:
-      if ((*((s16 *) (((char *) temp_s0) + 0x7A))) == temp_v1)
+      if (actor->behaviourId == state)
     {
-      temp_fv0_2 = (*((f32 *) (((char *) temp_s1) + 8))) - (*((f32 *) 0x20339C));
-      *((f32 *) (((char *) temp_s1) + 0x10)) = temp_fv0_2;
-      if ((*((f32 *) (((char *) temp_s0) + 0x28))) != temp_fv0_2)
+      targetHeight = loweringState->savedPosition.y - (*((f32 *) 0x20339C));
+      loweringState->targetHeight = targetHeight;
+      if (actor->position.y != targetHeight)
       {
-        *((s32 *) ((char *) temp_s1)) = 2;
-        *((s32 *) (((char *) temp_s1) + 0x14)) = playSound(0x1C9, temp_s0 + 0x24, 1);
-        *((u16 *) (((char *) temp_s0) + 0x7E)) &= 0xFFFE;
-        register_actor_spawn(temp_s0, 0x7F);
+        loweringState->state = 2;
+        loweringState->soundVoice = playSound(0x1C9, &actor->position, 1);
+        actor->flags &= 0xFFFE;
+        register_actor_spawn(actor, 0x7F);
         return;
       }
     }
       break;
 
     case 2:
-      temp_fv0_3 = (*((f32 *) (((char *) temp_s0) + 0x28))) - ((f32) ((*((s32 *) (((char *) (&gFrameCounters)) + 4))) * 2));
-      *((f32 *) (((char *) temp_s0) + 0x28)) = temp_fv0_3;
-      temp_fv0f = *((f32 *) (((char *) temp_s1) + 0x10));
-      if (temp_fv0_3 < temp_fv0f)
+      newHeight = actor->position.y - ((f32) ((*((s32 *) (((char *) (&gFrameCounters)) + 4))) * 2));
+      actor->position.y = newHeight;
+      savedTargetHeight = loweringState->targetHeight;
+      if (newHeight < savedTargetHeight)
     {
-      *((f32 *) (((char *) temp_s0) + 0x28)) = temp_fv0f;
-      *((s32 *) ((char *) temp_s1)) = 3;
-      *((s16 *) (((char *) temp_s0) + 0x7A)) = 0;
-      stop_sound_voice(inline_fn(temp_s1));
-      playSound(0x1D2, temp_s0 + 0x24, 0);
+      actor->position.y = savedTargetHeight;
+      loweringState->state = 3;
+      actor->behaviourId = 0;
+      stop_sound_voice(loweringState->soundVoice);
+      playSound(0x1D2, &actor->position, 0);
     }
       break;
 
   }
 
 }
-
-

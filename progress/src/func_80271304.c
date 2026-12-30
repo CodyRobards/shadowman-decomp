@@ -1,11 +1,11 @@
 extern s32 set_actor_state(s32);
-extern f32 func_802712B0(f32, f32);
+extern f32 absolute_yaw_difference(f32, f32);
 extern u8 *gBody;
 extern u8 *gActor;
 
 s32 func_80271304(f32 arg0, s32 arg1) {
     f32 b = (f32) *(u16 *)(gActor + 0x2C);
-    if (arg0 <= func_802712B0(*(f32 *)(gBody + 0x1C), b)) {
+    if (arg0 <= absolute_yaw_difference(*(f32 *)(gBody + 0x1C), b)) {
         set_actor_state(arg1 & 0xFF);
         return 1;
     }

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 randomNext();                                /* extern */
 M2C_UNK set_actor_state(s32);                         /* extern */
 f32 get_actor_yaw_difference();                                /* extern */
-M2C_UNK func_8027A520();                            /* extern */
+M2C_UNK update_actor_aim_yaw_step();                            /* extern */
 M2C_UNK func_8027ABF0();                            /* extern */
 extern void *gBody;
 extern void *gActor;
@@ -23,7 +23,7 @@ extern void *gActor;
 /**
  * Ticks the actor aim timer (+0xC0): counts down to zero and switches state via set_actor_state; when
  * expired, decrements the turn counter (+0x9E, refilling through func_8027ABF0 on wrap), re-arms the
- * randomized aim fields (+0xBC/+0xC0/+0xCC/+0xC8), and steps the body yaw through func_8027A520 when
+ * randomized aim fields (+0xBC/+0xC0/+0xCC/+0xC8), and steps the body yaw through update_actor_aim_yaw_step when
  * the normalized yaw difference is outside the dead zone.
  */
 void update_actor_aim_timer(s32 nextStateArg) {
@@ -66,17 +66,17 @@ void update_actor_aim_timer(s32 nextStateArg) {
             }
             if (!(normalizedYawDifference < *(f32 *)0x2144A4)) {
                 if (*(f32 *)0x2144A8 < normalizedYawDifference) {
-                    func_8027A520();
+                    update_actor_aim_yaw_step();
                     M2C_FIELD(gActor, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(gActor, u8 *, 0x5C);
                 }
             } else {
-                func_8027A520();
+                update_actor_aim_yaw_step();
                 M2C_FIELD(gActor, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(gActor, u8 *, 0x5C);
             }
         } else if (M2C_FIELD(gActor, s16 *, 0xA8) == 0) {
             M2C_FIELD(gActor, s16 *, 0xA8) = 1;
             M2C_FIELD(gActor, s16 *, 0xAE) = 0;
-            func_8027A520();
+            update_actor_aim_yaw_step();
             M2C_FIELD(gActor, s16 *, 0xAE) = (s16) (s8) M2C_FIELD(gActor, u8 *, 0x5C);
         }
         if (M2C_FIELD(gActor, u16 *, 0x94) != 0) {

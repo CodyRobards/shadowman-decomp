@@ -24,7 +24,7 @@ extern f32 gAimConeHalfAngle;
 extern u8 D_2C1034[];
 void playSound(s32, void *, s32);
 void reset_active_entities(void *);
-void func_80266BA4(void *, s32, void *);
+void invoke_callback_on_flagged_objects(void *, s32, void *);
 void set_active_model(s32, s32, s32);
 
 /**
@@ -56,7 +56,7 @@ void activate_model_and_snap_camera(Vec3_3C8 *cameraPos, s32 modelId)
     D_80045680.z = *(f32 *)0x21813C;
     D_8004567C = 0x1F7;
     gAimConeHalfAngle = *(f32 *)0x218140;
-    func_80266BA4(gObjectListHeads[gSoundGroupIndex]->unk0, 2, D_2C1034);
+    invoke_callback_on_flagged_objects(gObjectListHeads[gSoundGroupIndex]->unk0, 2, D_2C1034);
     D_80030E34 = D_80030E3C;
 }
 
