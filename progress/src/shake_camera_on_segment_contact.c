@@ -1,52 +1,44 @@
-extern s32 segment_point_within_radius(s32, s32, f32, void *, f32);
-extern void add_camera_shake(f32, s32, s32, s32);
-extern char gWeaponInfo[];
-extern s32 gBody;
-extern u8 gCameraMotion[];
-extern char gCameraPos[];
-extern u8 *gActor;
-/**
- * Tests a swept segment (segmentStart to segmentEnd with startRadius) against the camera position and
- * then each valued focus point (the point at +0x24 of each 0x40-byte record counted at
- * gCameraMotion+0x3E and linked at +0x40), using the point-radius constant at 0x1020DC. On the first
- * hit it shakes the camera with strength 100x the byte at +0x24 of the current weapon's gWeaponInfo
- * record (kind 7, focus index remainingPoints+0x16) and returns 1; otherwise it returns 0. Callers use
- * the result to flag the contact.
- */
-s32 shake_camera_on_segment_contact(s32 segmentStart, s32 segmentEnd, f32 startRadius)
+extern s32 func_80241504(s32, s32, f32, void *, f32);
+extern void func_80267F78(f32, s32, s32, s32);
+extern char D_212078[];
+extern s32 D_8006A4FC;
+extern u8 D_80075518[];
+extern char D_8007558C[];
+extern u8 *D_8007AFF8;
+s32 func_8010E8F0(s32 arg0, s32 arg1, f32 arg2)
 {
-  f32 radius;
-  f32 pointRadius;
-  u8 *motionState;
-  u8 *pointRecord;
-  s32 remainingPoints;
+  f32 a2;
+  f32 thr;
+  u8 *base;
+  u8 *p;
+  s32 n;
   u8 pad[16];
 
-  radius = startRadius;
-  pointRadius = *((f32 *) 0x1020DC);
+  a2 = arg2;
+  thr = *((f32 *) 0x1020DC);
   if (0)
   {
     pad[0] = 0;
   }
-  if (segment_point_within_radius(segmentStart, segmentEnd, radius, gCameraPos, pointRadius) != 0)
+  if (func_80241504(arg0, arg1, a2, D_8007558C, thr) != 0)
   {
-    motionState = gCameraMotion;
-    remainingPoints = *((s16 *) (motionState + 0x3E));
-    pointRecord = *((u8 **) (motionState + 0x40));
-    if ((remainingPoints--) != 0)
+    base = D_80075518;
+    n = *((s16 *) (base + 0x3E));
+    p = *((u8 **) (base + 0x40));
+    if ((n--) != 0)
     {
-      f32 innerRadius = pointRadius;
+      f32 y = thr;
       do {
-      char *weaponInfo = gWeaponInfo;
-      if (segment_point_within_radius(segmentStart, segmentEnd, radius, pointRecord + 0x24, innerRadius) != 0)
+      char *table = D_212078;
+      if (func_80241504(arg0, arg1, a2, p + 0x24, y) != 0)
       {
-        s32 weaponIndex = gActor[0x40];
-        s32 weaponShakeAmount = weaponInfo[(weaponIndex * 0x6C) + 0x24];
-        add_camera_shake((f32) (weaponShakeAmount * 100), gBody + 0x24, 7, remainingPoints + 0x16);
+        s32 idx = D_8007AFF8[0x40];
+        s32 v = table[(idx * 0x6C) + 0x24];
+        func_80267F78((f32) (v * 100), D_8006A4FC + 0x24, 7, n + 0x16);
         return 1;
       }
-      pointRecord += 0x40;
-      } while ((remainingPoints--) != 0);
+      p += 0x40;
+      } while ((n--) != 0);
     }
   }
   return 0;
