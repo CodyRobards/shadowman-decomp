@@ -14,7 +14,7 @@ typedef struct {
 void func_801035A4(void);
 void *take_free_block(void);
 extern s32 D_110000;
-extern u32 D_80000318;
+extern u32 gRamSize;
 extern Heap801034E0 gHeapBlockHead;
 
 void func_801034E0(void) {
@@ -26,10 +26,10 @@ void func_801034E0(void) {
     gHeapBlockHead.unk_04 = 0;
     p->start = (u32)&D_110000 | 0x80000000;
     p->size = 0;
-    if (D_80000318 > 0x5FFFFF) {
+    if (gRamSize > 0x5FFFFF) {
         p->size = 0x600000;
     } else {
-        p->size = D_80000318;
+        p->size = gRamSize;
     }
     p->size = p->size - p->start;
 }

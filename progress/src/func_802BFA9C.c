@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8022F17C(M2C_UNK);                     /* extern */
-M2C_UNK func_8022F360();                            /* extern */
+M2C_UNK restore_default_camera_pointers();                            /* extern */
 extern s32 D_8004563C;
 extern s8 D_8007BD98;
 extern s8 D_8007BDF8;
@@ -21,7 +21,7 @@ extern s8 D_8007BDF8;
 void func_802BFA9C(void) {
     if (D_8004563C < 3) {
         D_8007BD98 = 1;
-        func_8022F360();
+        restore_default_camera_pointers();
         func_8022F17C(0);
         D_8007BDF8 = 1;
     }

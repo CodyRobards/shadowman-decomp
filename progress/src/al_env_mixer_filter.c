@@ -30,7 +30,7 @@ extern s16 D_800275B0[];
 extern char D_1021E0[];
 extern char D_1021E4[];
 void audio_assert_noop(char *, char *, s32);
-u32 func_801176C0(void *);
+u32 get_dram_physical_address(void *);
 s16 al_env_calc_rate(f64, f64, s32, u16 *);
 
 #define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -72,9 +72,9 @@ Acmd *al_env_mixer_filter(ALEnvMixer *envMixer, s16 *inp, s16 *outp, s32 outCoun
         aSetVolume(ptr++, 2, mixer->ltgt, mixer->lratm, mixer->lratl);
         aSetVolume(ptr++, 0, mixer->rtgt, mixer->rratm, mixer->rratl);
         aSetVolume(ptr++, 8, mixer->dryamt, 0, mixer->wetamt);
-        aEnvMixer(ptr++, 9, func_801176C0(mixer->state));
+        aEnvMixer(ptr++, 9, get_dram_physical_address(mixer->state));
     } else {
-        aEnvMixer(ptr++, 8, func_801176C0(mixer->state));
+        aEnvMixer(ptr++, 8, get_dram_physical_address(mixer->state));
     }
     *inp += outCount << 1;
     mixer->delta += outCount;

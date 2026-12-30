@@ -1,7 +1,7 @@
 void *allocZeroedBlock(s32, s32, s32);
 void *memBlockAllocZeroed(s32, s32, s32);
 void memBlockFree(void *);
-void *func_80104C50(s32, s16);
+void *init_stream_reader(s32, s16);
 void close_stream(void *);
 void read_stream_bytes(void *, s32, s32, void *);
 u16 stream_read_s16(void *);
@@ -60,7 +60,7 @@ void load_model_from_stream(ModelOwner *owner, u8 altAllocator) {
     } else {
         model = memBlockAllocZeroed(sizeof(ModelData), 2, 0);
     }
-    file = func_80104C50(owner->streamId, owner->streamArg);
+    file = init_stream_reader(owner->streamId, owner->streamArg);
     stream_read_u32(file);
     model->numVerts = stream_read_s16(file);
     model->numParts = stream_read_s16(file);

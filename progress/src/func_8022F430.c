@@ -5,7 +5,7 @@ s32 memBlockAllocZeroed();
 void func_8022F60C(void);
 extern s16 D_2021A0[];
 extern s16 D_2021F4[];
-extern u32 D_80000318;
+extern u32 gRamSize;
 extern E4F4 gCameraMotionTable[];
 extern u8 D_8004AE48[];
 extern E70 *gTextureTable;
@@ -19,7 +19,7 @@ void func_8022F430(void) {
     s32 j;
 
     func_8022F60C();
-    if (D_80000318 > 0x400000) {
+    if (gRamSize > 0x400000) {
         gTextureHeapSlotCount = 0x600;
     } else {
         gTextureHeapSlotCount = 0x300;
@@ -37,7 +37,7 @@ void func_8022F430(void) {
         gTextureHeapSlots[i].unk2 = 0;
     }
     }
-    list = (D_80000318 > 0x400000) ? D_2021A0 : D_2021F4;
+    list = (gRamSize > 0x400000) ? D_2021A0 : D_2021F4;
     if (*list != -1) {
         j = 0;
         do {

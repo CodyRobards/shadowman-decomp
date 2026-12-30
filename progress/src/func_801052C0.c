@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104C50(s32, M2C_UNK);                    /* extern */
+s32 init_stream_reader(s32, M2C_UNK);                    /* extern */
 M2C_UNK close_stream(s32);                         /* extern */
 s32 stream_read_u32(s32);                             /* extern */
 
@@ -21,7 +21,7 @@ s32 func_801052C0(s32 arg0, M2C_UNK arg1, s32 arg2) {
     s32 v;
 
     for (;;) {
-        v = func_80104C50(arg0, arg1);
+        v = init_stream_reader(arg0, arg1);
         if (stream_read_u32(v) == arg2) {
             return v;
         }

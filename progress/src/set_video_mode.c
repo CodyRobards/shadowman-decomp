@@ -17,7 +17,7 @@ extern Vp gViewport;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern s32 gFrameBuffers[];
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 gFrameBufferIndex;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
@@ -70,7 +70,7 @@ void set_video_mode(s32 videoMode)
     restore_vi_mode_and_black();
     osViBlack(1);
   }
-  gScreenWidth = gVideoModeSizes[videoMode].w; gScreenHeight = gVideoModeSizes[videoMode].h; D_8002C1BC = 1;
+  gScreenWidth = gVideoModeSizes[videoMode].w; gScreenHeight = gVideoModeSizes[videoMode].h; gCurrentViewChanged = 1;
   resolutionIndex = find_video_resolution_index(gScreenWidth, gScreenHeight); viMode = &gOsViModes[gResolutionViModeMap[resolutionIndex]];
   gVideoResolutionIndex = resolutionIndex; gCurrentViMode = viMode; gCurrentViModeRegs = *viMode;
   interpolate_viewport_config(gViewportKeyTables[gVideoResolutionIndex], gScreenWidth, gScreenHeight);

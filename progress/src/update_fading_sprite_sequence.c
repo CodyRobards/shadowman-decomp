@@ -4,7 +4,7 @@ extern const Entry gSpriteShowEntries[];
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern s32 D_8000030C;
-extern u32 D_80000318;
+extern u32 gRamSize;
 extern s8 gSpriteShowActive;
 extern u8 gSpriteShowIndex;
 extern u16 gSpriteShowFrame;
@@ -51,7 +51,7 @@ void update_fading_sprite_sequence(Obj *obj) {
             if (gSpriteShowEntries[gSpriteShowIndex].id == -1) {
                 gSpriteShowActive = 0;
                 mark_object_finished(obj);
-            } else if (gSpriteShowIndex == 1 && D_80000318 <= 0x400000) {
+            } else if (gSpriteShowIndex == 1 && gRamSize <= 0x400000) {
                 gSpriteShowIndex++;
             }
         }

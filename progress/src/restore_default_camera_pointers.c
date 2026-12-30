@@ -1,6 +1,6 @@
 typedef struct { unsigned char pad_0[100]; void *field_64; unsigned char pad_68[24]; void *field_80; } Rec568;
 typedef struct { unsigned char pad_0[0x48]; void *field_48; void *field_4C; } Rec518;
-s32 func_8022FE7C(void *);
+s32 free_texture_heap_slots_for_owner(void *);
 extern s32 D_8002D250;
 extern void *D_80059840;
 extern void *D_80059858;
@@ -9,14 +9,14 @@ extern void *D_80059860;
 extern Rec518 gCameraMotion;
 extern Rec568 gCamera;
 
-void func_8022F360(void)
+void restore_default_camera_pointers(void)
 {
   s16 *temp;
     if (D_8002D250 != 0) {
-        func_8022FE7C(gCamera.field_64);
-        func_8022FE7C(gCameraMotion.field_48);
-        func_8022FE7C(gCameraMotion.field_4C);
-        func_8022FE7C(gCamera.field_80);
+        free_texture_heap_slots_for_owner(gCamera.field_64);
+        free_texture_heap_slots_for_owner(gCameraMotion.field_48);
+        free_texture_heap_slots_for_owner(gCameraMotion.field_4C);
+        free_texture_heap_slots_for_owner(gCamera.field_80);
         D_8002D250 = 0;
         temp = (s16 *)((char *)gCamera.field_64 + 80);
         *(s16 *)((char *)gCamera.field_64 + 82) = 0;

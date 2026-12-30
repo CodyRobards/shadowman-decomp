@@ -5,7 +5,7 @@ extern u8 D_1071D4;
 extern u8 D_10728C;
 extern u8 gTlbPageManager;
 
-void func_80107120(void) {
+void start_tlb_page_threads(void) {
     u8 *base;
     void *s1;
     void *s2;

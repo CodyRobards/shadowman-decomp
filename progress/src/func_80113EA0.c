@@ -1,5 +1,5 @@
 s32 func_80113F30(void);
-s32 func_801176C0(s32);
+s32 get_dram_physical_address(s32);
 extern u8 D_800276E0;
 extern volatile u32 D_A4500000;
 
@@ -17,7 +17,7 @@ s32 func_80113EA0(s32 address, u32 length)
 
     if (func_80113F30())
         return -1;
-    *(volatile u32 *)0xA4500000 = func_801176C0(buffer);
+    *(volatile u32 *)0xA4500000 = get_dram_physical_address(buffer);
     *(volatile u32 *)0xA4500004 = length;
     return 0;
 }

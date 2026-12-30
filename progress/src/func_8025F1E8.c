@@ -17,9 +17,9 @@ M2C_UNK update_menu_cursor_and_selection();                            /* extern
 M2C_UNK drawMenuScreen();                            /* extern */
 extern M2C_UNK D_25EB34;
 extern M2C_UNK D_25FB40;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
-extern M2C_UNK *D_80052778;
+extern M2C_UNK *gCurrentView;
 extern M2C_UNK *D_80074C44;
 
 void func_8025F1E8(void) {
@@ -28,8 +28,8 @@ void func_8025F1E8(void) {
     drawMenuScreen();
     if (gInputPressed & 0x2000) {
         D_80074C44 = &D_25EB34;
-        D_8002C1BC = 1;
-        D_80052778 = &D_25FB40;
+        gCurrentViewChanged = 1;
+        gCurrentView = &D_25FB40;
     }
 }
 

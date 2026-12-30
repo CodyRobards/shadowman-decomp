@@ -46,7 +46,7 @@ void play_actor_anim(s32, s32); void set_actor_state(s32); u8 func_802725CC(s32)
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32); void commit_actor_attack(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
 u8 try_actor_attack(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
-void func_8026F288(s32, f32); u8 func_8028633C(f32);
+void try_record_actor_aim(s32, f32); u8 func_8028633C(f32);
 
 /**
  * Runs one frame of the current actor's AI. While updates are suspended it skips the state machine,
@@ -194,7 +194,7 @@ void update_actor_ai(void) {
         func_80277400(10);
         return;
     case 10:
-        func_8026F288(2, dist);
+        try_record_actor_aim(2, dist);
         play_actor_anim(11, 100);
         set_state_if_anim_done(2);
         if (gActor->state != 2) {

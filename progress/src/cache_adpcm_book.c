@@ -9,7 +9,7 @@ extern Node *D_8004DAD8;
 extern s32 D_8001E5AC;
 extern s32 D_8004DA70[];
 extern Node *alloc_from_heap(s32, s32, s32 *, s32, s32);
-extern void func_801176C0(void *);
+extern void get_dram_physical_address(void *);
 extern void invalidate_cache_range(void *, int);
 void cache_adpcm_book(s32 arg0, s32 arg1)
 {
@@ -29,7 +29,7 @@ void cache_adpcm_book(s32 arg0, s32 arg1)
         memcpy(dst, arg0, arg1);
         invalidate_cache_range(((u8 *) node) + 0x10, arg1);
       }
-      func_801176C0(((u8 *) node) + 0x10);
+      get_dram_physical_address(((u8 *) node) + 0x10);
       return;
     }
     if (node->state == 0)
@@ -51,7 +51,7 @@ void cache_adpcm_book(s32 arg0, s32 arg1)
   freeNode->size = arg1;
   ;
   memcpy(((u8 *) freeNode) + 0x10, arg0, arg1);
-  func_801176C0(((u8 *) freeNode) + 0x10);
+  get_dram_physical_address(((u8 *) freeNode) + 0x10);
 }
 
 

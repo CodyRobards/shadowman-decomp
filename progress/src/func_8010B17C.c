@@ -17,7 +17,7 @@ typedef struct { u8 pad[0x14]; } AMIOMsg;
 extern void alLink(void *, void *);
 extern void alUnlink(void *);
 extern s32 func_80106240(void *, s32, s32, u32, void *, s32, void *);
-extern s32 func_801176C0(void *);
+extern s32 get_dram_physical_address(void *);
 extern s32 D_8001FE00;
 extern s32 D_8001FE08;
 extern s32 D_8004AEA8;
@@ -39,7 +39,7 @@ s32 func_8010B17C(s32 addr, s32 len) {
     endAddr = addr + len;
 
     if ((addr & 0xF0000000) == 0x80000000) {
-        return func_801176C0((void *)addr);
+        return get_dram_physical_address((void *)addr);
     }
 
     while (dmaPtr) {
@@ -49,7 +49,7 @@ s32 func_8010B17C(s32 addr, s32 len) {
         } else if (endAddr <= buffEnd) {
             dmaPtr->lastFrame = D_8001FE00;
             foundBuffer = dmaPtr->ptr + addr - dmaPtr->startAddr;
-            return func_801176C0(foundBuffer);
+            return get_dram_physical_address(foundBuffer);
         }
         lastDmaPtr = dmaPtr;
         dmaPtr = dmaPtr->next;
@@ -81,6 +81,6 @@ s32 func_8010B17C(s32 addr, s32 len) {
 
     func_80106240(&D_8004E648[D_8001FE08++], 1, 0, addr, foundBuffer, 0x300, D_8004E630);
 
-    return func_801176C0(foundBuffer) + delta;
+    return get_dram_physical_address(foundBuffer) + delta;
 }
 

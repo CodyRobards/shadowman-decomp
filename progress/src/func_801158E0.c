@@ -1,4 +1,4 @@
-s32 func_801176C0(s32);
+s32 get_dram_physical_address(s32);
 u8 *memcpy(u8 *, u8 *, s32);
 typedef struct {
   s32 unk00[4];
@@ -21,13 +21,13 @@ S_801158E0 *func_801158E0(S_801158E0 *arg0)
   S_801158E0 *p = &D_8004F0A0;
   S_801158E0 *ret = p;
   memcpy((u8 *) ret, (u8 *) arg0, 0x40);
-  if (p->unk10 != 0) p->unk10 = func_801176C0(p->unk10);
-  if (p->unk18 != 0) p->unk18 = func_801176C0(p->unk18);
-  if (p->unk20 != 0) p->unk20 = func_801176C0(p->unk20);
-  if (p->unk28 != 0) p->unk28 = func_801176C0(p->unk28);
-  if (p->unk2C != 0) p->unk2C = func_801176C0(p->unk2C);
-  if (p->unk30 != 0) p->unk30 = func_801176C0(p->unk30);
-  if (p->unk38 != 0) p->unk38 = func_801176C0(p->unk38);
+  if (p->unk10 != 0) p->unk10 = get_dram_physical_address(p->unk10);
+  if (p->unk18 != 0) p->unk18 = get_dram_physical_address(p->unk18);
+  if (p->unk20 != 0) p->unk20 = get_dram_physical_address(p->unk20);
+  if (p->unk28 != 0) p->unk28 = get_dram_physical_address(p->unk28);
+  if (p->unk2C != 0) p->unk2C = get_dram_physical_address(p->unk2C);
+  if (p->unk30 != 0) p->unk30 = get_dram_physical_address(p->unk30);
+  if (p->unk38 != 0) p->unk38 = get_dram_physical_address(p->unk38);
   return ret;
 }
 

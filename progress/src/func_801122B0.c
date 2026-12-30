@@ -1746,7 +1746,7 @@ extern void		osWriteHost(void *, u32);
 extern void		osAckRamromRead(void);
 extern void		osAckRamromWrite(void);
 extern void             osInitRdb(u8 *sendBuf, u32 sendSize);
-extern u32		 func_801176C0(void *);
+extern u32		 get_dram_physical_address(void *);
 extern void *		 osPhysicalToVirtual(u32);
 extern u32 		osDpGetStatus(void);
 extern void		osDpSetStatus(u32);
@@ -1786,7 +1786,7 @@ Acmd *func_801122B0(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd 
 	ptr = (*source->handler)(source, &inp, inCount, sampleOffset, p);
 	incr = (s32)(f->ratio * 0x8000 );
 	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inp  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   *outp  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCnt<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   f->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   incr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  func_801176C0(f->state) );	} ;
+	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 5  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   f->first  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   incr  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = (unsigned int)(  get_dram_physical_address(f->state) );	} ;
 	f->first = 0;
     }
     return ptr;

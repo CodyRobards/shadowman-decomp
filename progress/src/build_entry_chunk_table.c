@@ -8,51 +8,65 @@ typedef struct {
     s32 unk10;
     s32 *table;
     s32 count;
-} Obj80105074;
+} EntryChunkInfo;
 
-void build_entry_chunk_table(s32 *arg0, s32 arg1, Obj80105074 *arg2) {
-    s32 pos;
-    s32 size;
-    u32 tag;
-    s32 i;
+#define CHUNK_TAG_RAW  0x52415721 /* 'RAW!' single unchunked blob */
+#define CHUNK_TAG_RNC1 0x524E4301 /* 'RNC\x01' */
+#define CHUNK_TAG_RNC2 0x524E4302 /* 'RNC\x02' */
+#define CHUNK_TAG_RNX1 0x524E5801 /* 'RNX\x01' */
+#define CHUNK_TAG_RNX2 0x524E5802 /* 'RNX\x02' */
+#define CHUNK_TAG_FILL 0x46494C4C /* 'FILL' */
+#define CHUNK_TAG_END  0x454E4421 /* 'END!' end of chunk list */
 
-    pos = read_word(*arg0 + arg1 * 0xC) + *arg0;
-    size = read_word(*arg0 + arg1 * 0xC + 4);
-    if (read_word(pos) == 0x52415721) {
-        arg2->table = 0;
-        arg2->count = 1;
-        if (arg2->flags & 2) {
-            arg2->table = (s32 *)allocZeroedBlock(4, 3, 0);
+/**
+ * Indexes an archive entry (12-byte records at *archive + entryIndex*0xC give offset/size) and walks
+ * its chunk headers, collecting each chunk start into outInfo's table until the 'END!' tag. A 'RAW!'
+ * first tag means a single unchunked blob; 'RNCx'/'RNXx' chunks advance by their aligned size word and
+ * 'FILL' chunks by 8 bytes. Entries flagged bit 2 own a freshly allocated table sized for the entry,
+ * otherwise the shared gSharedChunkTable buffer is reused.
+ */
+void build_entry_chunk_table(s32 *archive, s32 entryIndex, EntryChunkInfo *outInfo) {
+    s32 chunkPos;
+    s32 entrySize;
+    u32 chunkTag;
+    s32 chunkIndex;
+
+    chunkPos = read_word(*archive + entryIndex * 0xC) + *archive;
+    entrySize = read_word(*archive + entryIndex * 0xC + 4);
+    if (read_word(chunkPos) == CHUNK_TAG_RAW) {
+        outInfo->table = 0;
+        outInfo->count = 1;
+        if (outInfo->flags & 2) {
+            outInfo->table = (s32 *)allocZeroedBlock(4, 3, 0);
         } else {
-            arg2->table = gSharedChunkTable;
+            outInfo->table = gSharedChunkTable;
         }
-        arg2->table[0] = pos;
+        outInfo->table[0] = chunkPos;
         return;
     }
-    i = (u32)(size + 0x4000) >> 14;
-    if (arg2->flags & 2) {
-        arg2->table = (s32 *)allocZeroedBlock(i * 4, 3, 0);
+    chunkIndex = (u32)(entrySize + 0x4000) >> 14;
+    if (outInfo->flags & 2) {
+        outInfo->table = (s32 *)allocZeroedBlock(chunkIndex * 4, 3, 0);
     } else {
-        arg2->table = gSharedChunkTable;
+        outInfo->table = gSharedChunkTable;
     }
-    i = 0;
+    chunkIndex = 0;
     do {
-        tag = read_word(pos);
-        switch (tag) {
-        case 0x524E4301:
-        case 0x524E4302:
-        case 0x524E5801:
-        case 0x524E5802:
-            arg2->table[i++] = pos;
-            pos += ((u32)(read_word(pos + 8) + 0x19) >> 3) * 8;
+        chunkTag = read_word(chunkPos);
+        switch (chunkTag) {
+        case CHUNK_TAG_RNC1:
+        case CHUNK_TAG_RNC2:
+        case CHUNK_TAG_RNX1:
+        case CHUNK_TAG_RNX2:
+            outInfo->table[chunkIndex++] = chunkPos;
+            chunkPos += ((u32)(read_word(chunkPos + 8) + 0x19) >> 3) * 8;
             break;
-        case 0x46494C4C:
-            arg2->table[i++] = pos;
-            pos += 8;
+        case CHUNK_TAG_FILL:
+            outInfo->table[chunkIndex++] = chunkPos;
+            chunkPos += 8;
             break;
-        case 0x454E4421:
+        case CHUNK_TAG_END:
             break;
         }
-    } while (tag != 0x454E4421);
+    } while (chunkTag != CHUNK_TAG_END);
 }
-

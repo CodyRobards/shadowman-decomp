@@ -3,8 +3,8 @@ extern s32 gFonts[];
 extern char D_8004635C[];
 extern char D_25C440[];
 extern char D_2D810C[];
-extern s8 D_8002C1BC;
-extern char *D_80052778;
+extern s8 gCurrentViewChanged;
+extern char *gCurrentView;
 extern s32 D_800591E0;
 extern s16 D_8007DB74;
 extern u8 gEffectState[];
@@ -26,11 +26,11 @@ void func_802D8010(void) {
     func_802255C0();
     D_800591E0 &= ~0x80;
     if (D_8007DB68[3] & 0x8000) {
-        D_8002C1BC = 1;
-        D_80052778 = D_2D810C;
+        gCurrentViewChanged = 1;
+        gCurrentView = D_2D810C;
     } else {
-        D_8002C1BC = 1;
-        D_80052778 = D_25C440;
+        gCurrentViewChanged = 1;
+        gCurrentView = D_25C440;
     }
     if (gEffectState[2] == 0 && gEffectState[0x8C] != 5) {
         gEffectState[4] = 0;

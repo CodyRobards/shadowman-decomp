@@ -19,7 +19,7 @@ void build_node_display_list(void);
 void queue_sprite(s16,s16,s16,s16,s32,s32,s32,f32,s32,s32,u8,u8,u8,u8);
 void func_80220A84(void);
 void render_sprite_queue(void);
-void func_802214F8(void*,s32,s32,u8,u8,u8,u8);
+void draw_centered_text(void*,s32,s32,u8,u8,u8,u8);
 void func_8022ECC0(s32,s32);
 void func_802428D8(void);
 void advance_and_draw_text_lines(void);
@@ -67,7 +67,7 @@ void render_frame_sprites_and_effect_overlay(void)
     D_8007DB68.pulsePhase -= D_80052776*2;
     if ((s16)D_8007DB68.pulsePhase < 0) D_8007DB68.pulsePhase += 0xFE;
     textAlpha = abs((s16)D_8007DB68.pulsePhase - 0x7F)*2;
-    func_802214F8(statsFont, D_80045F90[gEffectState.overlayTextIndex], 0xBE, 0xFF, 0xFF, 0xFF, textAlpha);
+    draw_centered_text(statsFont, D_80045F90[gEffectState.overlayTextIndex], 0xBE, 0xFF, 0xFF, 0xFF, textAlpha);
     if (D_8007DB68.spriteAsset == 0) D_8007DB68.spriteAsset = func_80104BF0(D_8004AE08, 0x3B);
     queue_sprite((s16)(screenScaleX * *(f32 *)0x21D4A4), (s16)(screenScaleY * *(f32 *)0x21D4A8), (s16)(screenScaleX * *(f32 *)0x21D4AC), (s16)(screenScaleY * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.spriteAsset, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
     draw_sprite_queue_and_effect_overlay(0);

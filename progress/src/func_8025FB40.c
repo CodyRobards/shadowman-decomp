@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802255C0();                            /* extern */
-extern s8 D_8002C1BC;
-extern s32 D_80052778;
+extern s8 gCurrentViewChanged;
+extern s32 gCurrentView;
 extern s32 D_80074C44;
 
 void func_8025FB40(void) {
     func_802255C0();
-    D_8002C1BC = 1;
-    D_80052778 = D_80074C44;
+    gCurrentViewChanged = 1;
+    gCurrentView = D_80074C44;
 }
 

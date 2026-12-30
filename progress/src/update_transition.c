@@ -39,7 +39,7 @@ extern void register_actor_spawn(void *, unsigned short);
 extern void trace_line_mode1(void *, void *, f32);
 extern void func_802BF468(s32);
 extern s8 D_8001FDF2;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s8 gSceneObjectId;
 extern u8 D_8007335C;
 extern u8 gFreezeUpdates;
@@ -52,7 +52,7 @@ extern s32 D_80045C40;
 extern u16 D_8004DF18;
 extern s32 D_80052770[];
 extern u8 D_25EB34;
-extern u8 *D_80052778;
+extern u8 *gCurrentView;
 extern s32 gTraceResult;
 extern s32 D_80073368;
 extern s32 gLevelId;
@@ -244,8 +244,8 @@ void update_transition(Transition *transition)
   if (transition->type != 0x13)
   {
     func_8025F15C(transition->type);
-    D_8002C1BC = on;
-    D_80052778 = &D_25EB34;
+    gCurrentViewChanged = on;
+    gCurrentView = &D_25EB34;
   }
 }
 

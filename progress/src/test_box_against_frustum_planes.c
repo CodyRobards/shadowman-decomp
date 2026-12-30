@@ -5,7 +5,7 @@ extern f32 D_8005E6DC;
 extern f32 D_8005E6E0;
 extern f32 D_8005E6E4;
 extern s32 gFrustumPlanes;
-s32 func_80231C20(void *arg0, s32 arg1)
+s32 test_box_against_frustum_planes(void *arg0, s32 arg1)
 {
   s32 *var_v1;
   f32 temp_ft0;

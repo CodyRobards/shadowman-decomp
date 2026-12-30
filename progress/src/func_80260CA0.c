@@ -1,7 +1,7 @@
 s16 *memBlockAllocZeroed(s32, s32, s32);
 s32 func_80104980(s32, void *, s32, s32 *);
 s32 asset_length(s32, s32);
-s32 func_8022FE7C(void *);
+s32 free_texture_heap_slots_for_owner(void *);
 s32 func_8023033C(void);
 s32 func_8023040C(s32);
 void *alloc_zeroed_memory(s32);
@@ -59,7 +59,7 @@ valid:
     }
     func_80261428(1, record);
   }
-  func_8022FE7C(base);
+  free_texture_heap_slots_for_owner(base);
   apply_stream_flag_bytes_to_objects(arg0, arg1, (u8 *)src - (u8 *)base);
   func_8023040C(1);
   return 1;

@@ -22,13 +22,13 @@ extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern u16 *gFrameBuffers[];
 extern u16 *menuAssetBase;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 gFrameBufferIndex;
 extern s32 D_8002E0A0;
 extern u8 D_8004ADF8[];
 extern u8 D_8004AE08[];
 extern s8 D_8004DF42;
-extern void *D_80052778;
+extern void *gCurrentView;
 extern u8 D_80059640;
 extern s32 gIconIds;
 extern Root8A *gMenuAssetRoot;
@@ -63,13 +63,13 @@ void open_menu_over_current_frame(void) {
     for (pixelIndex = 0; pixelIndex < gScreenWidth * gScreenHeight; pixelIndex++) {
         *backdropPixels++ = *framePixels++ | 1;
     }
-    D_8002C1BC = 1;
-    D_80052778 = D_228904;
+    gCurrentViewChanged = 1;
+    gCurrentView = D_228904;
     flush_menu_backdrop_cache();
     gMenuAssetRoot = load_and_fixup_asset(D_8004ADF8, 1, &relocBases);
     if (gMenuAssetRoot == NULL) {
-        D_8002C1BC = 1;
-        D_80052778 = D_80059668;
+        gCurrentViewChanged = 1;
+        gCurrentView = D_80059668;
     }
     open_menu_screen(gMenuAssetRoot->mid);
     D_80059640 = gSceneObjectId;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 *func_80228CA0(u8 *arg0, u8 *arg1) {
+u8 *copy_text_line(u8 *arg0, u8 *arg1) {
     u8 temp_v1;
     u8 *var_a0;
     u8 *var_v0;

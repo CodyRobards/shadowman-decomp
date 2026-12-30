@@ -1,7 +1,7 @@
 extern s32 update_flare_source();
 extern s32 gActiveModelId;
 extern char D_80036BE8[];
-extern s32 D_80074CF8[];
+extern s32 gActiveObjectIds[];
 extern void *gActiveParticles[];
 extern s32 gFlareCount;
 extern u8 gEffectState[];
@@ -12,9 +12,9 @@ static inline s32 isListed(s16 id)
   if (id != -1 && id != gActiveModelId)
   {
     found = 0;
-    for (i = 0; D_80074CF8[i] != -1; )
+    for (i = 0; gActiveObjectIds[i] != -1; )
     {
-      if (D_80074CF8[i++] == id)
+      if (gActiveObjectIds[i++] == id)
       {
         found = 1;
         break;

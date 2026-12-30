@@ -13,16 +13,23 @@ extern Vec gAttackAimTarget;
 extern Actor *gActor;
 extern f32 gSavedActorTimer;
 
-s32 func_8026F288(s8 arg0, f32 arg1) {
-    f32 d;
+/**
+ * Tries to aim the current actor at the camera target: if the yaw difference or the actor's aim angle
+ * falls outside the current weapon's limits, or forceFallback is positive, it switches the actor to
+ * fallbackState and returns 1. Otherwise it saves/restores the actor timer, builds the aim origin
+ * (body position raised by the weapon offset) and aim target (camera/copy position), records them via
+ * record_actor_aim_points, and returns 0.
+ */
+s32 try_record_actor_aim(s8 fallbackState, f32 forceFallback) {
+    f32 yawDifference;
 
     gActor->unk44 |= 0x80000000;
-    d = get_actor_yaw_difference(gActor);
-    if (d < *(f32 *)0x213ED0 || *(f32 *)0x213ED4 < d
+    yawDifference = get_actor_yaw_difference(gActor);
+    if (yawDifference < *(f32 *)0x213ED0 || *(f32 *)0x213ED4 < yawDifference
         || gActor->unk80 < gWeaponInfo[gActor->unk40].unk14 * gWeaponInfo[gActor->unk40].unk14
         || gWeaponInfo[gActor->unk40].unk18 * gWeaponInfo[gActor->unk40].unk18 < gActor->unk80
-        || arg1 > 0.0f) {
-        do { set_actor_state(arg0 & 0xFF); } while (0);
+        || forceFallback > 0.0f) {
+        do { set_actor_state(fallbackState & 0xFF); } while (0);
         return 1;
     }
     gSavedActorTimer = gActor->unk6C;

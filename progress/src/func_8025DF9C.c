@@ -18,9 +18,9 @@ M2C_UNK handle_menu_grid_input();                            /* extern */
 M2C_UNK func_8025E214();                            /* extern */
 extern M2C_UNK D_25D6EC;
 extern M2C_UNK D_25E928;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
-extern M2C_UNK *D_80052778;
+extern M2C_UNK *gCurrentView;
 extern M2C_UNK *D_80074C44;
 
 void func_8025DF9C(void) {
@@ -30,8 +30,8 @@ void func_8025DF9C(void) {
     func_8025E214();
     if (gInputPressed & 0x2000) {
         D_80074C44 = &D_25D6EC;
-        D_8002C1BC = 1;
-        D_80052778 = &D_25E928;
+        gCurrentViewChanged = 1;
+        gCurrentView = &D_25E928;
     }
 }
 

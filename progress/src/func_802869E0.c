@@ -44,7 +44,7 @@ typedef struct { u8 pad00[8]; s16 field8; u8 pad0A[0x2A]; } Row209890;
 Boss *func_8010B5CC(s32, s32);
 void func_8010B5DC(void);
 u16 func_8010BABC(u16);
-void func_8010BD70(Boss *, s32);
+void play_script_actor_animation(Boss *, s32);
 void func_8010BF6C(Boss *);
 void func_8010C0E8(Boss *);
 u8 steer_actor_toward_goal(Boss *);
@@ -220,7 +220,7 @@ void func_802869E0(void)
         D_8007B1E0->field5D = 1;
         break;
     case 20:
-        func_8010BD70(D_8007B1E0, D_8007B1E0->field68[1]);
+        play_script_actor_animation(D_8007B1E0, D_8007B1E0->field68[1]);
         if (steer_actor_toward_goal(D_8007B1E0) == 0) {
             break;
         }

@@ -1,4 +1,4 @@
-extern u32 D_80000318;
+extern u32 gRamSize;
 s32 func_801038FC(s32, s32, s32);
 s32 func_8022D48C(void);
 
@@ -8,7 +8,7 @@ void func_8022D440(s32 arg0, u32 arg1) {
     s32 s2;
     s32 s3;
 
-    s3 = D_80000318 >> 20;
+    s3 = gRamSize >> 20;
     if (arg1 != 0) {
         s2 = (arg1 >> 20) & 0x7FF;
     } else {

@@ -5,17 +5,17 @@ void func_8022AD94(s32);
 s32 screen_fade_active(void);
 void update_screen_fade_state(void);
 void update_frame_timing(void);
-void func_8022FE7C(s32);
+void free_texture_heap_slots_for_owner(s32);
 void func_8023040C(s32);
 void update_button_code_sequences(s32);
 typedef struct { u32 w0; u32 w1; } Gfx2;
 extern s16 gScreenWidth;
 extern s16 gScreenHeight;
 extern s32 menuAssetBase;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 gInputHeld;
 extern s32 gInputPressed;
-extern s32 D_80052778;
+extern s32 gCurrentView;
 extern Gfx2 *gDisplayListPosLayer0;
 extern u8 gGammaLut[];
 extern s32 gIconIds;
@@ -39,11 +39,11 @@ void func_80228904(void) {
         if (D_8007DB68[3] & 0x7F00) {
             gInputHeld = -1;
             gInputPressed = 0;
-            D_8002C1BC = 1;
-            D_80052778 = D_80059668;
+            gCurrentViewChanged = 1;
+            gCurrentView = D_80059668;
             func_802255C0();
             func_8022AD94(gMenuAssetRoot);
-            func_8022FE7C(gIconIds);
+            free_texture_heap_slots_for_owner(gIconIds);
             func_8023040C(1);
         } else if (update_and_draw_menu() == 0) {
             D_8007DB68[3] = (D_8007DB68[3] & ~0x7F00) | 0x100;

@@ -15,7 +15,7 @@ extern void *allocZeroedBlock(s32, s32, s32);
 extern void *alloc_zeroed_memory(s32);
 extern void *func_80230AA8(s32, u16);
 extern void setMem(void *, s32, s32);
-extern void func_8022FE7C(void *);
+extern void free_texture_heap_slots_for_owner(void *);
 extern void compute_shape_bounds(void *, void *);
 extern void load_delta_vec3s(void *, u16);
 extern void load_triangle_records(void *, u16);
@@ -393,10 +393,10 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       }
       modelTriples->z = j;
     }
-    func_8022FE7C(PTR(skin, 0x10));
-    func_8022FE7C(PTR(skin, 0x14));
-    func_8022FE7C(triples);
-    func_8022FE7C(attributes);
+    free_texture_heap_slots_for_owner(PTR(skin, 0x10));
+    free_texture_heap_slots_for_owner(PTR(skin, 0x14));
+    free_texture_heap_slots_for_owner(triples);
+    free_texture_heap_slots_for_owner(attributes);
     {
       void *last = PTR(model, 0x18);
       PTR(skin, 0x10) = NULL;

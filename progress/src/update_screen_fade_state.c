@@ -15,7 +15,7 @@ extern void *jtbl_202100[];
 void queue_sprite(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
 s32 func_8022B588(s32);
 void func_8022B090(void);
-void func_8022FE7C(void *);
+void free_texture_heap_slots_for_owner(void *);
 #define FADE_U8(value, addr) ({ f32 fadeValue = (value); u32 fadeResult; if (!(*(f32 *)(addr) <= fadeValue)) { fadeResult = (s32)fadeValue; } else { fadeResult = (s32)(fadeValue - *(f32 *)(addr)); fadeResult |= 0x80000000; } (u8)fadeResult; })
 #define FADE_TRIGGER(fade) if ((fade)->trigger != 0 && (fade)->remaining < (fade)->duration >> 1) { (fade)->trigger--; func_8022B588((s32)gSaveMenuState); func_8022B090(); }
 void update_screen_fade_state(void)
@@ -79,7 +79,7 @@ case5:
         queue_sprite(0, 0, gScreenWidth, gScreenHeight, 320, 240, D_80059848.image + 0x20, D_80059848.image, 0, 0, 255, 255, 255, FADE_U8(opacity, 0x202130));
         if (D_80059848.remaining <= gFrameTicks) {
             D_80059848.remaining = 0;
-            if (D_80059848.hold == 0) { func_8022FE7C(D_80059848.image); D_80059848.image = NULL; D_80059848.mode = 2; } else { D_80059848.hold--; }
+            if (D_80059848.hold == 0) { free_texture_heap_slots_for_owner(D_80059848.image); D_80059848.image = NULL; D_80059848.mode = 2; } else { D_80059848.hold--; }
         } else { D_80059848.remaining -= gFrameTicks; }
         goto end;
 case6: {

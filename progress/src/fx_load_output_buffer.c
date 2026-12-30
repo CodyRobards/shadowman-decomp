@@ -1,18 +1,18 @@
-typedef struct 
+typedef struct
 {
-  u32 w0;
-  u32 w1;
-} Cmd_80112AB0;
-typedef struct 
+  u32 opWord;
+  u32 argWord;
+} AudioFxCmd;
+typedef struct
 {
   u8 pad00[0x14];
   void *state;
   f32 ratio;
   s32 upitch;
   f32 delta;
-  s32 first;
-} Resampler_80112AB0;
-typedef struct 
+  s32 firstBlock;
+} FxResampler;
+typedef struct
 {
   u32 input;
   u32 output;
@@ -24,66 +24,72 @@ typedef struct
   s32 rsdelta;
   f32 rsgain;
   void *lp;
-  Resampler_80112AB0 *rs;
-} Delay_80112AB0;
-typedef struct 
+  FxResampler *rs;
+} FxDelay;
+typedef struct
 {
   u8 pad00[0x18];
   s16 *input;
-} Fx_80112AB0;
-Cmd_80112AB0 *fx_load_buffer(Fx_80112AB0 *, s16 *, s32, s32, Cmd_80112AB0 *);
-f32 func_80113040(Delay_80112AB0 *, s32);
-u32 func_801176C0(void *);
+} FxState;
+AudioFxCmd *fx_load_buffer(FxState *, s16 *, s32, s32, AudioFxCmd *);
+f32 compute_delay_resample_correction(FxDelay *, s32);
+u32 get_dram_physical_address(void *);
 inline static s32 inline_fn(f32 arg0)
 {
   return (s32) arg0;
 }
 
-Cmd_80112AB0 *fx_load_output_buffer(Fx_80112AB0 *r, Delay_80112AB0 *d, s32 buff, s32 incount, Cmd_80112AB0 *p)
+/**
+ * Queues the audio-FX output buffer into the command list. With a
+ * resampler attached it computes the fractional input position for
+ * this block (ratio from the delay servo correction), backtracks the
+ * read pointer to a 16-byte boundary, loads the samples, and emits
+ * the resample command pair; without one it just loads the buffer.
+ * Returns the updated command-list pointer.
+ */
+AudioFxCmd *fx_load_output_buffer(FxState *fx, FxDelay *delay, s32 outBuffer, s32 inCount, AudioFxCmd *cmds)
 {
-  s32 ramalign;
-  s32 length;
-  s16 *out_ptr;
-  f32 fincount;
-  f32 fratio;
-  f32 fdelta;
+  s32 alignTrim;
+  s32 delayLength;
+  s16 *readPtr;
+  f32 inputPos;
+  f32 ratio;
+  f32 correction;
   f32 unity;
-  s32 count;
-  Cmd_80112AB0 *ptr = p;
-  if (d->rs)
+  s32 outCount;
+  AudioFxCmd *ptr = cmds;
+  if (delay->rs)
   {
-    length = d->output - d->input;
-    fdelta = func_80113040(d, incount);
+    delayLength = delay->output - delay->input;
+    correction = compute_delay_resample_correction(delay, inCount);
     unity = *((f32 *) 0x1023AC);
-    fdelta /= length;
-    fdelta = (s32) (fdelta * unity);
-    fdelta = fdelta * (*((f32 *) 0x1023B0));
-    fratio = (*((f32 *) 0x1023B4)) - fdelta;
-    fincount = d->rs->delta + (fratio * ((f32) incount));
-    count = inline_fn(fincount);
-    d->rs->delta = fincount - ((f32) count);
-    out_ptr = &r->input[-(d->output - d->rsdelta)];
-    ramalign = (((s32) out_ptr) & 0x7) >> 1;
-    ptr = fx_load_buffer(r, out_ptr - ramalign, 0x280, count + ramalign, ptr);
+    correction /= delayLength;
+    correction = (s32) (correction * unity);
+    correction = correction * (*((f32 *) 0x1023B0));
+    ratio = (*((f32 *) 0x1023B4)) - correction;
+    inputPos = delay->rs->delta + (ratio * ((f32) inCount));
+    outCount = inline_fn(inputPos);
+    delay->rs->delta = inputPos - ((f32) outCount);
+    readPtr = &fx->input[-(delay->output - delay->rsdelta)];
+    alignTrim = (((s32) readPtr) & 0x7) >> 1;
+    ptr = fx_load_buffer(fx, readPtr - alignTrim, 0x280, outCount + alignTrim, ptr);
     do { {
-      Cmd_80112AB0 *a = ptr++;
-      a->w0 = 0x08000000 | ((0x280 + (ramalign << 1)) & 0xFFFF);
-      a->w1 = (buff << 16) | ((incount << 1) & 0xFFFF);
+      AudioFxCmd *a = ptr++;
+      a->opWord = 0x08000000 | ((0x280 + (alignTrim << 1)) & 0xFFFF);
+      a->argWord = (outBuffer << 16) | ((inCount << 1) & 0xFFFF);
     }
     {
-      Cmd_80112AB0 *a = ptr++;
-      a->w0 = (0x05000000 | ((d->rs->first & 0xFF) << 16)) | (inline_fn(fratio * unity) & 0xFFFF);
-      a->w1 = func_801176C0(d->rs->state);
+      AudioFxCmd *a = ptr++;
+      a->opWord = (0x05000000 | ((delay->rs->firstBlock & 0xFF) << 16)) | (inline_fn(ratio * unity) & 0xFFFF);
+      a->argWord = get_dram_physical_address(delay->rs->state);
     }
-    d->rs->first = 0;
-    d->rsdelta += count - incount; } while (0);
+    delay->rs->firstBlock = 0;
+    delay->rsdelta += outCount - inCount; } while (0);
   }
   else
   {
-    do { out_ptr = &r->input[-d->output];
-    ptr = fx_load_buffer(r, out_ptr, buff, incount, ptr); } while (0);
+    do { readPtr = &fx->input[-delay->output];
+    ptr = fx_load_buffer(fx, readPtr, outBuffer, inCount, ptr); } while (0);
   }
   return ptr;
 }
-
-

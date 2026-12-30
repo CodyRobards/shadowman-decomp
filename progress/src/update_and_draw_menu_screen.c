@@ -24,9 +24,9 @@ extern u8 D_2D8010[];
 extern S31C D_8000031C;
 extern s16 gScreenWidth;
 extern s16 gScreenHeight;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern u8 D_80046008[];
-extern u8 *D_80052778;
+extern u8 *gCurrentView;
 extern Gfx7DD0 *gDisplayListPos;
 extern S7DB68 D_8007DB68;
 extern u8 gGameMode;
@@ -56,8 +56,8 @@ void update_and_draw_menu_screen(void)
     if (screen_fade_active() == 0) {
         if (D_8007DB68.u.flags & 0x7F00) {
             D_8000031C.unk4 = D_80046008[D_8000031C.unk4];
-            D_8002C1BC = 1;
-            D_80052778 = D_2D8010;
+            gCurrentViewChanged = 1;
+            gCurrentView = D_2D8010;
         } else if (update_and_draw_menu() == 0) {
             start_screen_fade(4, 0x3C, 0, 0, 0);
             if (gGameMode != 5) {

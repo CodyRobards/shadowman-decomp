@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK update_texture_table_pointers(void *, M2C_UNK);             /* extern */
-M2C_UNK func_8022FE7C(s32);                         /* extern */
+M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* extern */
 
 void func_8022F8B4(void *arg0) {
     u16 temp_v1;
@@ -21,7 +21,7 @@ void func_8022F8B4(void *arg0) {
     temp_v1 = M2C_FIELD(arg0, u16 *, 6);
     if (!(temp_v1 & 1)) {
         if ((temp_v1 & 2)) {
-            func_8022FE7C(M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 8));
+            free_texture_heap_slots_for_owner(M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 8));
             update_texture_table_pointers(arg0, 0);
             M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFD);
         }

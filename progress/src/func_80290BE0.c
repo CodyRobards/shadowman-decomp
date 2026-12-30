@@ -71,7 +71,7 @@ void get_actor_yaw_difference(void);
 void func_80273BCC(void);
 void func_80273E28(void);
 s32 func_80275C80(s32);
-void func_80275D50(s32, s32);
+void update_weapon_model_blink(s32, s32);
 void func_80276050(void);
 void func_802D2180(void *);
 void func_802D2B40(s32);
@@ -99,7 +99,7 @@ s32 randomNext(void);
 void func_80108AAC(s32, s32, s32);
 void func_80274204(s32);
 void force_play_actor_anim(s32, s32);
-u8 func_802757B4(s32, f32);
+u8 begin_attack_if_in_range(s32, f32);
 void func_8023B094(void *);
 void update_aim_entry(s32, s32, void *, void *, void *, void *, f32);
 
@@ -169,7 +169,7 @@ void func_80290BE0(void) {
             if (gActorSlots[7] != 0) x = 1;
         }
     }
-    func_80275D50(0x30, 0x3D);
+    update_weapon_model_blink(0x30, 0x3D);
     switch (gActor->f3B) {
     case 0:
         play_actor_state_animation(10, 10, 10, 0x4B);
@@ -334,7 +334,7 @@ L27C:
     case 23:
         func_802917BC();
         gActor->f94 = 0;
-        if (func_802757B4(6, sv) == 1) func_80291AC8(-1);
+        if (begin_attack_if_in_range(6, sv) == 1) func_80291AC8(-1);
         {
             Obj *p = gActor;
             p->fC4 = p->fC4 - (f32)D_80052770[1];

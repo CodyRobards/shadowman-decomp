@@ -36,7 +36,7 @@ void func_8022BF74(u8 *);
 void func_8022C02C(u8 *);
 void func_8022BD18(u8 *);
 void func_8022BDE0(u8 *);
-void func_8022FE7C(s32);
+void free_texture_heap_slots_for_owner(s32);
 s32 alloc_zeroed_memory(s32);
 
 extern u32 D_8002C1B4;
@@ -365,7 +365,7 @@ indexedWithoutHeader:
             read_stream_bytes(entries[i].palette, 32, 1, stream);
         }
     }
-    func_8022FE7C(D_8005979C);
+    free_texture_heap_slots_for_owner(D_8005979C);
     D_8002C1B4 = count;
     return entries;
 }

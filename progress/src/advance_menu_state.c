@@ -17,7 +17,7 @@ void exit_menu(MenuState *, Menu *);
 void enter_menu(MenuState *, Menu *);
 s32 current_menu_item_is_valid(Menu *);
 s32 resolve_current_menu_item(Menu *);
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern u16 D_80052776;
 
 /* Makes the pending menu the current one and returns it. */
@@ -80,7 +80,7 @@ Menu *advance_menu_state(MenuState *menuState) {
     if (menuState->flags & 8) {
         if (menuState->flags & 0x400) {
             menuState->flags = (menuState->flags | 0x880) & 0xFBFF;
-            D_8002C1BC = 1;
+            gCurrentViewChanged = 1;
         } else {
             menuState->flags &= 0xFF77;
             exit_menu(menuState, currentMenu);

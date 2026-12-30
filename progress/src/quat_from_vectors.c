@@ -1,101 +1,113 @@
-typedef struct 
+typedef struct {
+    f32 x;
+    f32 y;
+    f32 z;
+} FloatVec3ForQuat;
+
+typedef struct {
+    f32 w;
+    f32 x;
+    f32 y;
+    f32 z;
+} FloatQuatForVectors;
+
+/**
+ * Build the quaternion that rotates vector `from` onto vector `to`.
+ * In the general case the result is (sqrt(|from|^2|to|^2) + dot, from x to)
+ * normalised. For opposite vectors it picks the largest component of
+ * `from` and returns a 180-degree rotation about a perpendicular axis;
+ * for parallel vectors it returns the identity quaternion.
+ */
+void quat_from_vectors(FloatVec3ForQuat *from, FloatVec3ForQuat *to, FloatQuatForVectors *out)
 {
-  f32 m0;
-  f32 m4;
-  f32 m8;
-} Rec_func_8023FA1C_arg0;
-typedef struct 
-{
-  f32 m0;
-  f32 m4;
-  f32 m8;
-} Rec_func_8023FA1C_arg1;
-typedef struct 
-{
-  f32 m0;
-  f32 m4;
-  f32 m8;
-  f32 mC;
-} Rec_func_8023FA1C_arg2;
-void quat_from_vectors(void *arg0, void *arg1, void *arg2)
-{
-  f32 temp_f0;
-  f32 temp_f10;
-  f32 temp_f11;
-  f32 temp_f12;
-  f32 temp_f13;
-  f32 temp_f14;
-  f32 temp_f15;
-  f32 temp_f17;
-  f32 temp_f17_2;
-  f32 temp_f1;
-  f32 temp_f2;
-  f32 temp_f3;
-  f32 temp_f4_2;
-  f32 temp_f4;
-  f32 temp_f6;
-  f32 temp_f7;
-  f32 temp_f8;
-  f32 temp_f9;
-  f32 var_f1;
-  s32 var_v1;
+  f32 ax;
+  f32 ay;
+  f32 az;
+  f32 bx;
+  f32 by;
+  f32 bz;
+  f32 ax2;
+  f32 ay2;
+  f32 az2;
+  f32 aLenSq;
+  f32 lenProduct;
+  f32 dot;
+  f32 rootPlusDot;
+  f32 crossX;
+  f32 crossY;
+  f32 crossZ;
+  f32 scale;
+  f32 invLength;
+  f32 largestSq;
+  s32 largestIndex;
   do
   {
-    temp_f11 = ((Rec_func_8023FA1C_arg0 *) arg0)->m0; temp_f10 = ((Rec_func_8023FA1C_arg0 *) arg0)->m4; temp_f4 = ((Rec_func_8023FA1C_arg0 *) arg0)->m8; temp_f15 = temp_f11 * temp_f11; temp_f13 = temp_f10 * temp_f10; temp_f17 = temp_f4 * temp_f4; temp_f8 = ((Rec_func_8023FA1C_arg1 *) arg1)->m0; temp_f7 = ((Rec_func_8023FA1C_arg1 *) arg1)->m4; temp_f6 = ((Rec_func_8023FA1C_arg1 *) arg1)->m8; temp_f14 = (temp_f15 + temp_f13) + temp_f17; temp_f12 = temp_f14 * (((temp_f8 * temp_f8) + (temp_f7 * temp_f7)) + (temp_f6 * temp_f6)); temp_f9 = ((temp_f11 * temp_f8) + (temp_f10 * temp_f7)) + (temp_f4 * temp_f6);
+    ax = from->x;
+    ay = from->y;
+    az = from->z;
+    ax2 = ax * ax;
+    ay2 = ay * ay;
+    az2 = az * az;
+    bx = to->x;
+    by = to->y;
+    bz = to->z;
+    aLenSq = (ax2 + ay2) + az2;
+    lenProduct = aLenSq * (((bx * bx) + (by * by)) + (bz * bz));
+    dot = ((ax * bx) + (ay * by)) + (az * bz);
   }
   while (0);
-  if ((temp_f9 * temp_f9) < temp_f12)
+  if ((dot * dot) < lenProduct)
   {
-    temp_f2 = sqrtf(temp_f12) + temp_f9;
-    temp_f17_2 = (temp_f10 * temp_f6) - (temp_f7 * temp_f4);
-    temp_f4_2 = (temp_f4 * temp_f8) - (temp_f6 * temp_f11);
-    temp_f3 = (temp_f11 * temp_f7) - (temp_f8 * temp_f10);
+    rootPlusDot = sqrtf(lenProduct) + dot;
+    crossX = (ay * bz) - (by * az);
+    crossY = (az * bx) - (bz * ax);
+    crossZ = (ax * by) - (bx * ay);
     ;
-    temp_f1 = (*((f32 *) 0x2026C8)) / sqrtf((((temp_f2 * temp_f2) + (temp_f17_2 * temp_f17_2)) + (temp_f4_2 * temp_f4_2)) + (temp_f3 * temp_f3));
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m0 = (f32) (temp_f2 * temp_f1);
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = (f32) (temp_f17_2 * temp_f1);
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = (f32) (temp_f4_2 * temp_f1);
-    ((Rec_func_8023FA1C_arg2 *) arg2)->mC = (f32) (temp_f3 * temp_f1);
+    scale = (*(f32 *)(uintptr_t)0x2026C8) / sqrtf((((rootPlusDot * rootPlusDot) + (crossX * crossX)) + (crossY * crossY)) + (crossZ * crossZ));
+    out->w = (f32) (rootPlusDot * scale);
+    out->x = (f32) (crossX * scale);
+    out->y = (f32) (crossY * scale);
+    out->z = (f32) (crossZ * scale);
     return;
   }
-  if (temp_f9 < 0.0f)
+  if (dot < 0.0f)
   {
-    temp_f7 = temp_f13;
-    temp_f6 = temp_f17;
-    var_f1 = temp_f15;
-    var_v1 = 0;
-    if (temp_f7 < var_f1)
+    by = ay2;
+    bz = az2;
+    largestSq = ax2;
+    largestIndex = 0;
+    if (by < largestSq)
     {
-      var_f1 = temp_f7;
-      var_v1 = 1;
+      largestSq = by;
+      largestIndex = 1;
     }
-    do { do { if (temp_f6 < var_f1)
+    do { do { if (bz < largestSq)
     {
-      var_v1 = 2;
+      largestIndex = 2;
     } } while (0); } while (0);
-    temp_f0 = (*((f32 *) 0x2026CC)) / sqrtf(temp_f14);
-    temp_f11 = temp_f11 * temp_f0;
-    temp_f10 = temp_f10 * temp_f0;
-    temp_f4 = temp_f4 * temp_f0;
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m0 = 0.0f;
-    switch (var_v1)
+    invLength = (*(f32 *)(uintptr_t)0x2026CC) / sqrtf(aLenSq);
+    ax = ax * invLength;
+    ay = ay * invLength;
+    az = az * invLength;
+    out->w = 0.0f;
+    switch (largestIndex)
     {
       case 0:
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = temp_f11;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = -temp_f4;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->mC = temp_f10;
+        out->x = ax;
+        out->y = -az;
+        out->z = ay;
         return;
 
       case 1:
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = temp_f4;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = temp_f10;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->mC = -temp_f11;
+        out->x = az;
+        out->y = ay;
+        out->z = -ax;
         return;
 
       case 2:
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = -temp_f10;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = temp_f11;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->mC = temp_f4;
+        out->x = -ay;
+        out->y = ax;
+        out->z = az;
         return;
 
       default:
@@ -103,35 +115,35 @@ void quat_from_vectors(void *arg0, void *arg1, void *arg2)
 
     }
 
-    if (var_v1 != 1)
+    if (largestIndex != 1)
     {
-      if (var_v1 >= 2)
+      if (largestIndex >= 2)
       {
-        if (var_v1 == 2)
+        if (largestIndex == 2)
         {
-          ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = (f32) (-temp_f10);
-          ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = temp_f11;
-          ((Rec_func_8023FA1C_arg2 *) arg2)->mC = temp_f4;
+          out->x = (f32) (-ay);
+          out->y = ax;
+          out->z = az;
           return;
         }
         return;
       }
-      if (var_v1 == 0)
+      if (largestIndex == 0)
       {
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = temp_f11;
-        ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = (f32) (-temp_f4);
-        ((Rec_func_8023FA1C_arg2 *) arg2)->mC = temp_f10;
+        out->x = ax;
+        out->y = (f32) (-az);
+        out->z = ay;
         return;
       }
       return;
     }
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m4 = temp_f4;
-    ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = temp_f10;
-    ((Rec_func_8023FA1C_arg2 *) arg2)->mC = (f32) (-temp_f11);
+    out->x = az;
+    out->y = ay;
+    out->z = (f32) (-ax);
     return;
   }
-  (*((Rec_func_8023FA1C_arg2 *) arg2)).m4 = 0.0f;
-  ((Rec_func_8023FA1C_arg2 *) arg2)->m8 = 0.0f;
-  ((Rec_func_8023FA1C_arg2 *) arg2)->mC = 0.0f;
-  ((Rec_func_8023FA1C_arg2 *) arg2)->m0 = *((f32 *) ((f32 *) 0x2026D0));
+  out->x = 0.0f;
+  out->y = 0.0f;
+  out->z = 0.0f;
+  out->w = *(f32 *)((f32 *)(uintptr_t)0x2026D0);
 }

@@ -16,7 +16,7 @@ extern s32 gActorSpotLightActive;
 extern s32 gFixedSpotLightActive;
 extern f32 D_8007DB90;
 void start_screen_fade(s32, s16, s8, s8, s8);
-void func_8022FE7C(s32);
+void free_texture_heap_slots_for_owner(s32);
 void func_80108D10(void);
 void func_8025C5AC(void);
 void func_8025C5DC(void);
@@ -38,7 +38,7 @@ void func_8025C444(void) {
     D_8002C0FC = gScreenHeight;
     D_8007DB90 = *(f32 *)0x209FA0;
     if (D_80059848.c != 0) {
-        func_8022FE7C(D_80059848.c);
+        free_texture_heap_slots_for_owner(D_80059848.c);
         D_80059848.c = 0;
     }
     func_80108D10();

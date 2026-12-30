@@ -70,11 +70,11 @@ void func_802747B0(void *, s32);
 s32 try_actor_attack(u8, f32);
 s32 set_state_if_anim_done(s32);
 void func_80275274(s32, s32, s32);
-s32 func_802757B4(s32, f32);
+s32 begin_attack_if_in_range(s32, f32);
 void func_80271370(void);
 void func_80271F04(s32, s32, s32);
 void func_80274204(s32);
-s32 func_8026F288(s8, f32);
+s32 try_record_actor_aim(s8, f32);
 void func_802754B0(void);
 void func_80273E28(void);
 
@@ -191,7 +191,7 @@ void func_80288F70(void) {
     case 16:
         gActor->unk54 = 0x1E;
         play_actor_anim(9, 0x64);
-        if ((u8)func_802757B4(6, speed) == 1) {
+        if ((u8)begin_attack_if_in_range(6, speed) == 1) {
             force_play_actor_anim(0x13, 0x7D);
             return;
         }
@@ -231,7 +231,7 @@ void func_80288F70(void) {
         break;
     case 10:
         gActor->unk54 = 0xA;
-        func_8026F288(2, speed);
+        try_record_actor_aim(2, speed);
         play_actor_anim(0xD, 0x64);
         set_state_if_anim_done(2);
         if (gActor->unk3B == 2) {
@@ -240,7 +240,7 @@ void func_80288F70(void) {
         return;
     case 19:
         gActor->unk3C = 4;
-        if ((u8)func_8026F288(2, speed) == 1 ||
+        if ((u8)try_record_actor_aim(2, speed) == 1 ||
             (u8)func_802725CC(6) == 1) {
             break;
         }
@@ -250,7 +250,7 @@ void func_80288F70(void) {
         break;
     case 23:
         gActor->unk48 |= 0x4000;
-        if ((u8)func_8026F288(2, speed) == 1) {
+        if ((u8)try_record_actor_aim(2, speed) == 1) {
             break;
         }
         play_actor_anim(0xA, 0x19);

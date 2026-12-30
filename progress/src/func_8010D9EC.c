@@ -30,7 +30,7 @@ extern Player gCamera;
 extern Glob *gActor;
 
 s32 func_8010BCF4(Actor *);
-void func_8010BD70(Actor *, s32);
+void play_script_actor_animation(Actor *, s32);
 u8 steer_actor_toward_goal(Actor *);
 u8 func_8010BE98(Actor *, s32);
 void turn_body_yaw_scaled(f32);
@@ -41,7 +41,7 @@ s32 func_8010D0CC(Script *);
 u8 func_8010D1B0(Actor *, f32);
 u8 func_8010D988(Actor *);
 u8 func_8010C5E8(Actor *, Vec3 *, s32);
-void func_8010CED8(Script *, Actor *, s32);
+void run_script_body_yaw_command(Script *, Actor *, s32);
 void func_8010D1A0(Actor *);
 void func_8010D13C(Actor *, u8 *, s32);
 void add_camera_shake(f32, Vec3 *, s32, s32);
@@ -134,7 +134,7 @@ s32 __repair_phase_t;
         Cmd *c;
         switch (s->cur->type) {
         case 2:
-            func_8010BD70(a, a->f68->b);
+            play_script_actor_animation(a, a->f68->b);
             a->f2C = -2;
             if (steer_actor_toward_goal(a)) s->flag = 1;
             break;
@@ -167,7 +167,7 @@ s32 __repair_phase_t;
                 turn_body_yaw_scaled(a->f24);
                 break;
             }
-            func_8010BD70(a, a->f68->b);
+            play_script_actor_animation(a, a->f68->b);
             break;
         case 5:
             if (func_8010BE98(a, s->cur->arg)) s->flag = 1;
@@ -200,7 +200,7 @@ s32 __repair_phase_t;
                 s->state++;
                 break;
             case 1:
-                func_8010BD70(a, a->f68->b);
+                play_script_actor_animation(a, a->f68->b);
                 if (steer_actor_toward_goal(a)) s->flag = 1;
                 break;
             }
@@ -249,7 +249,7 @@ s32 __repair_phase_t;
                 s->state++;
                 break;
             case 1:
-                func_8010BD70(a, a->f68->a);
+                play_script_actor_animation(a, a->f68->a);
                 if (func_8010D1B0(a, (f32)s->cur->arg)) s->flag = 1;
                 break;
             }
@@ -279,7 +279,7 @@ s32 __repair_phase_t;
                 break;
             case 1:
                 if (a->f2C == -1) s->flag = 1;
-                func_8010BD70(a, a->f68->b);
+                play_script_actor_animation(a, a->f68->b);
                 if (steer_actor_toward_goal(a)) s->flag = 1;
                 break;
             }
@@ -292,7 +292,7 @@ s32 __repair_phase_t;
             if (func_8010D988(a)) s->flag = 1;
             break;
         case 20:
-            func_8010BD70(a, s->cur->arg);
+            play_script_actor_animation(a, s->cur->arg);
             s->flag = 1;
             break;
         case 19:
@@ -307,7 +307,7 @@ s32 __repair_phase_t;
             s->flag = 1;
             break;
         case 23:
-            func_8010CED8(s, a, s->cur->arg);
+            run_script_body_yaw_command(s, a, s->cur->arg);
             break;
         case 24:
             switch (s->state) {
@@ -316,14 +316,14 @@ s32 __repair_phase_t;
                 s->state++;
                 break;
             case 1:
-                func_8010BD70(a, a->f68->b);
+                play_script_actor_animation(a, a->f68->b);
                 a->f2C = -2;
                 if (steer_actor_toward_goal(a)) s->flag = 1;
                 break;
             }
             break;
         case 25:
-            func_8010BD70(a, a->f68->b);
+            play_script_actor_animation(a, a->f68->b);
             if (func_8010C5E8(a, &gCamera.pos, gWeaponInfo[gActor->f40].f10)) s->flag = 1;
             break;
         case 26: {

@@ -1,4 +1,4 @@
-s32 *func_80104C50(s32 *, s32);
+s32 *init_stream_reader(s32 *, s32);
 void close_stream(void *);
 s32 stream_seek_to(void *, u32, s32);
 s32 stream_get_saved_pos(char *);
@@ -31,7 +31,7 @@ void func_80229178(s32 arg0, void *arg1)
   temp_a1 = temp_v0 & 0xFFFF;
   if (temp_a1 != 0xFFFF)
   {
-    temp_v0_2 = func_80104C50(D_8004AE40, temp_a1);
+    temp_v0_2 = init_stream_reader(D_8004AE40, temp_a1);
     if (stream_read_u32(temp_v0_2) == 0x46464952)
     {
       temp_s5 = stream_read_u32(temp_v0_2);

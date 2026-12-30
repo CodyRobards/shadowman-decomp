@@ -28,12 +28,12 @@ extern ScriptActor *D_8007B0B8, *D_8007B1D0;
 extern ScriptActor *D_8007C850, *D_8007C854, *D_8007C858;
 extern u8 D_002C2B4C[], D_002D46A8[], D_002286E8[];
 extern u8 D_8004ADF8[];
-extern u8 *D_80052778;
+extern u8 *gCurrentView;
 extern void *D_80045930[], *D_80045938, *D_80045A78;
 extern u8 *D_80045AB4;
 extern void *gScriptQueueState;
 extern u8 gDirectionalLightColor[3], gAmbientColor[3];
-extern u8 D_8007C2E1, D_8007DB7E, gGameMode, gScriptFadeActive, D_80045C50, D_8002C1BC;
+extern u8 D_8007C2E1, D_8007DB7E, gGameMode, gScriptFadeActive, D_80045C50, gCurrentViewChanged;
 extern f32 gScriptFadeValue;
 extern s16 D_8004E050;
 extern s32 D_8007DC08;
@@ -65,8 +65,8 @@ void set_state_value(s32, s32);
 s32 get_state_value(s32);
 void func_80107D8C(s32, s16, s32, s32);
 void waitPiDmaDone(void);
-void func_8022F360(void);
-void func_8022FE7C(void *);
+void restore_default_camera_pointers(void);
+void free_texture_heap_slots_for_owner(void *);
 s32 playSound(s16, s32, s32);
 
 /**
@@ -268,14 +268,14 @@ void *executeScriptCommand(ScriptCommand *cmd)
     case 41:
         func_80107D8C(0x28, -1, 1, 0x7f);
         waitPiDmaDone();
-        func_8022F360();
+        restore_default_camera_pointers();
         if (gScriptQueueState != NULL) {
-            func_8022FE7C(gScriptQueueState);
+            free_texture_heap_slots_for_owner(gScriptQueueState);
             gScriptQueueState = NULL;
         }
         D_8007DC08 = 2;
-        D_8002C1BC = 1;
-        D_80052778 = D_002286E8;
+        gCurrentViewChanged = 1;
+        gCurrentView = D_002286E8;
         break;
     case 42:
         retire_actor(*(void **)((u8 *)D_80045930[0x6c / 4] + 0x88));

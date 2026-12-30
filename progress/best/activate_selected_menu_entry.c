@@ -2,9 +2,9 @@ typedef struct { s16 unk0; u8 unk2; u8 flags; u8 pad[0x1C]; } Rec;
 extern Rec D_80030630[];
 extern u8 gMenuCursorIndex;
 extern u8 D_80074C32;
-extern u8 D_8002C1BC;
+extern u8 gCurrentViewChanged;
 extern void *D_80074C44;
-extern void *D_80052778;
+extern void *gCurrentView;
 extern u8 D_0025FB78[];
 extern u8 D_0025E928[];
 extern u8 D_8002DB80[];
@@ -32,8 +32,8 @@ void activate_selected_menu_entry(s32 arg0)
         case 5: case 16: case 17: case 28: return;
         case 29:
           D_80074C44 = D_0025FB78;
-          D_8002C1BC = 1;
-          D_80052778 = D_0025E928;
+          gCurrentViewChanged = 1;
+          gCurrentView = D_0025E928;
           return;
       }
     }

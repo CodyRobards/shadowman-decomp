@@ -1,36 +1,45 @@
+/* A 3-float vector: particle velocities and rotation angles (degrees). */
 typedef struct {
     f32 x, y, z;
-} Vec_func_802A8F34;
+} BurstVec3;
 
 s32 randomNext(void);
-void anglesToMatrix(Vec_func_802A8F34 *, f32 (*)[3]);
-void spawn_burst_particle(s32, Vec_func_802A8F34 *, f32, s32);
-extern Vec_func_802A8F34 gRandomBurstBaseVector;
+void anglesToMatrix(BurstVec3 *, f32 (*)[3]);
+void spawn_burst_particle(void *, BurstVec3 *, f32, s32);
+extern BurstVec3 gRandomBurstBaseVector;
 
-static inline void rotate_func_802A8F34(Vec_func_802A8F34 *v, f32 m[][3], Vec_func_802A8F34 *out) {
-    out->x = v->x * m[0][0] + v->y * m[0][1] + v->z * m[0][2];
-    out->y = v->x * m[1][0] + v->y * m[1][1] + v->z * m[1][2];
-    out->z = v->x * m[2][0] + v->y * m[2][1] + v->z * m[2][2];
+/* Rotate a vector by a 3x3 matrix (stored in the first three rows). */
+static inline void rotate_vector(BurstVec3 *source, f32 matrix[][3], BurstVec3 *result) {
+    result->x = source->x * matrix[0][0] + source->y * matrix[0][1] + source->z * matrix[0][2];
+    result->y = source->x * matrix[1][0] + source->y * matrix[1][1] + source->z * matrix[1][2];
+    result->z = source->x * matrix[2][0] + source->y * matrix[2][1] + source->z * matrix[2][2];
 }
 
-void spawn_random_burst_particles(s32 arg0) {
-    Vec_func_802A8F34 out;
-    Vec_func_802A8F34 angles;
+/**
+ * Spawn a burst of 20 particles from an effect. For each particle, the
+ * fixed direction gRandomBurstBaseVector is rotated by fresh random angles
+ * (0-359 degrees per axis) and scaled by the burst-speed float at
+ * 0x2163CC, giving a random-direction velocity; spawn_burst_particle then
+ * creates the particle at the effect's position (+0x54) with scale 0.95
+ * and type 2. Called by the effect contact handler when the effect hits.
+ */
+void spawn_random_burst_particles(void *effect) {
+    BurstVec3 burstVelocity;
+    BurstVec3 randomAngles;
     f32 m[4][3];
-    u32 i;
+    u32 particleIndex;
 
-    f32 scale = *(f32 *)0x2163CC;
+    f32 burstSpeed = *(f32 *)0x2163CC;
 
-    for (i = 0; i < 20; i++) {
-        angles.x = randomNext() % 360;
-        angles.y = randomNext() % 360;
-        angles.z = randomNext() % 360;
-        anglesToMatrix(&angles, m);
-        rotate_func_802A8F34(&gRandomBurstBaseVector, m, &out);
-        out.x *= scale;
-        out.y *= scale;
-        out.z *= scale;
-        spawn_burst_particle(arg0 + 0x54, &out, 0.95f, 2);
+    for (particleIndex = 0; particleIndex < 20; particleIndex++) {
+        randomAngles.x = randomNext() % 360;
+        randomAngles.y = randomNext() % 360;
+        randomAngles.z = randomNext() % 360;
+        anglesToMatrix(&randomAngles, m);
+        rotate_vector(&gRandomBurstBaseVector, m, &burstVelocity);
+        burstVelocity.x *= burstSpeed;
+        burstVelocity.y *= burstSpeed;
+        burstVelocity.z *= burstSpeed;
+        spawn_burst_particle((void *)((u8 *)effect + 0x54), &burstVelocity, 0.95f, 2);
     }
 }
-

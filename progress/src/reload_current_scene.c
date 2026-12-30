@@ -8,21 +8,21 @@ typedef struct { u8 pad[8]; void (*callback)(s32); u8 padC[8]; } SC440;
 void func_80107D8C(s32, s16, s32, s32);
 s32 func_80108B80(void);
 void waitPiDmaDone(void);
-void func_8022F360(void);
-void func_8022FE7C(s32);
+void restore_default_camera_pointers(void);
+void free_texture_heap_slots_for_owner(s32);
 void func_8023040C(s32);
 void func_80230A3C();
 void request_actor_scene(s32, s32, s32);
 void set_active_model(s32, s8, s32);
 void func_802D1F00(void);
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern SC2A0 D_8002C2A0;
 extern SDBD0 gActorSlots;
 extern s32 D_8002DBD4;
 extern s32 D_800458F0;
 extern s32 gCurrentActorIndex;
 extern s32 D_80045C40;
-extern s32 D_80052778;
+extern s32 gCurrentView;
 extern const s32 gObjectList;
 extern s32 D_8006A504;
 extern f32 D_80074F70[12];
@@ -47,8 +47,8 @@ extern u8 gGameMode;
  * D_80074F70, then re-requests both actor scenes and waits for the
  * PI DMA. Pending camera requests that match the re-requested actors
  * are cleared, the camera pointers and the 20-entry table cleared by
- * func_8022F360/func_802D1F00 are reset, and any queued script state
- * is stopped (func_8022FE7C) before func_8023040C(1) runs.
+ * restore_default_camera_pointers/func_802D1F00 are reset, and any queued script state
+ * is stopped (free_texture_heap_slots_for_owner) before func_8023040C(1) runs.
  *
  * If no music is queued or playing (func_80108B80() == 0) the saved
  * asset is restarted with music command 0x32, then cleared.
@@ -63,9 +63,9 @@ s32 reload_current_scene(void) {
     D_800458F0 = 0;
     D_8006A504 = 0;
     D_80045C40 = 0;
-    D_8002C1BC = 1;
+    gCurrentViewChanged = 1;
     D_80075510->state = 2;
-    D_80052778 = D_8007BF48.unk0;
+    gCurrentView = D_8007BF48.unk0;
     gCameraModeIndex = D_8007BF48.savedCameraMode;
     set_active_model(gObjectList, D_800755C0.sceneObjectId, 1);
     sceneState = (SBF58 *)&gScriptQueueState;
@@ -90,10 +90,10 @@ s32 reload_current_scene(void) {
     if (D_8002DBD4 != -1 && D_80075F58.activeRequestFirst == D_8002DBD4) {
         D_80075F58.activeRequestFirst = -1;
     }
-    func_8022F360();
+    restore_default_camera_pointers();
     func_802D1F00();
     if (gScriptQueueState != 0) {
-        func_8022FE7C(gScriptQueueState);
+        free_texture_heap_slots_for_owner(gScriptQueueState);
         gScriptQueueState = 0;
     }
     func_8023040C(1);
@@ -106,7 +106,7 @@ s32 reload_current_scene(void) {
         if (actorCallback != NULL) {
             actorCallback(gCurrentActorIndex);
             if (gScriptQueueState != 0 && (u32)(gGameMode - 4) < 2) {
-                func_8022FE7C(gScriptQueueState);
+                free_texture_heap_slots_for_owner(gScriptQueueState);
                 gScriptQueueState = 0;
             }
         }

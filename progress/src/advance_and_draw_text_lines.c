@@ -1,71 +1,77 @@
 typedef struct {
     u8 pad0[8];
-    s32 unk8;
+    s32 styleCode;
     u8 padC[5];
-    u8 unk11;
-    u8 unk12;
-    u8 unk13;
-} Info802D5668;
+    u8 red;
+    u8 green;
+    u8 blue;
+} TextLineStyleInfo;
 
 typedef struct {
     u8 pad0[0xC];
-    Info802D5668 *unkC;
-} Node802D5668;
+    TextLineStyleInfo *styleInfo;
+} TextLineNode;
 
 typedef struct {
-    s32 unk0;
-    Node802D5668 *unk4;
-    u32 unk8;
-    u32 unkC;
-} Entry802D5668;
+    u8 *text;
+    TextLineNode *node;
+    u32 charOffset;
+    u32 nextLineOffset;
+} TextLineQueueEntry;
 
 typedef struct {
     u8 pad0[0x384];
-    s32 unk384;
-} State802D5668;
+    s32 messageDone;
+} TextQueueScriptState;
 
-void draw_font_text(u8 *, u32, s32, s16, s32, s32, s32, s32);
-u32 text_line_length(s32);
-void queue_next_text_line(Node802D5668 *, s32);
-extern Entry802D5668 gTextLineQueue[];
+void draw_font_text(u8 *, u32, u8 *, s16, s32, s32, s32, s32);
+u32 text_line_length(u8 *);
+void queue_next_text_line(TextLineNode *, u8 *);
+extern TextLineQueueEntry gTextLineQueue[];
 extern s32 gTextLineQueueDrawIndex;
 extern s32 gTextLineQueueCurrentIndex;
 extern s32 gTextLineStyleCode;
 extern s32 gFrameTicks;
-extern State802D5668 gScriptQueueState;
+extern TextQueueScriptState gScriptQueueState;
 extern u8 gEffectState[];
 extern u8 menuFont[];
 
+/**
+ * Advance the on-screen text queue and draw its lines. While the current
+ * queued line has more text, queue the text after its line-break offset as
+ * the next line (up to twice the frame tick count); when it runs out, mark
+ * the script message done. Then draw each of the four queued lines in
+ * turn, stacked by row, unless effect state 2 suppresses the drawing.
+ */
 void advance_and_draw_text_lines(void) {
     s32 i;
-    Entry802D5668 *e;
-    Info802D5668 *info;
+    TextLineQueueEntry *entry;
+    TextLineStyleInfo *styleInfo;
 
-    if (gTextLineQueue[gTextLineQueueCurrentIndex].unk0 != 0) {
+    if (gTextLineQueue[gTextLineQueueCurrentIndex].text != NULL) {
         for (i = 0; i < gFrameTicks * 2; i++) {
 #define CUR gTextLineQueue[gTextLineQueueCurrentIndex]
-            CUR.unk8 = CUR.unkC;
-            if (CUR.unk8 >= CUR.unkC) {
-                if (CUR.unk8 < text_line_length(CUR.unk0)) {
-                    CUR.unk8 = CUR.unkC;
-                    queue_next_text_line(CUR.unk4, CUR.unk0 + CUR.unkC);
+            CUR.charOffset = CUR.nextLineOffset;
+            if (CUR.charOffset >= CUR.nextLineOffset) {
+                if (CUR.charOffset < text_line_length(CUR.text)) {
+                    CUR.charOffset = CUR.nextLineOffset;
+                    queue_next_text_line(CUR.node, CUR.text + CUR.nextLineOffset);
                 } else {
-                    gScriptQueueState.unk384 = -1;
+                    gScriptQueueState.messageDone = -1;
                 }
             }
         }
     }
     for (i = 0; i < 4; i++) {
-        Entry802D5668 *e = &gTextLineQueue[(gTextLineQueueDrawIndex + i) % 4];
-        if (e->unk0 != 0) {
-            info = e->unk4->unkC;
-            gTextLineStyleCode = info->unk8;
+        TextLineQueueEntry *entry = &gTextLineQueue[(gTextLineQueueDrawIndex + i) % 4];
+        if (entry->text != NULL) {
+            styleInfo = entry->node->styleInfo;
+            gTextLineStyleCode = styleInfo->styleCode;
             if (gEffectState[2] == 0) {
-                draw_font_text(menuFont, e->unk8, e->unk0,
-                              (s16)((((menuFont[0] & 0x7F) - 2) * i) + *(f32 *)0x21B194),
-                              info->unk11, info->unk12, info->unk13, 0xFF);
+                draw_font_text(menuFont, entry->charOffset, entry->text,
+                              (s16)((((menuFont[0] & 0x7F) - 2) * i) + *(f32 *)(uintptr_t)0x21B194),
+                              styleInfo->red, styleInfo->green, styleInfo->blue, 0xFF);
             }
         }
     }
 }
-

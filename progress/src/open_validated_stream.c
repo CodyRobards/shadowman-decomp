@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104C50();
+s32 init_stream_reader();
 s32 close_stream();
 s32 stream_read_u32();
 
@@ -20,7 +20,7 @@ s32 open_validated_stream(s32 arg0, s16 arg1) {
     s32 temp_v0;
     s32 var_v0;
 
-    temp_v0 = func_80104C50(arg0, arg1);
+    temp_v0 = init_stream_reader(arg0, arg1);
     var_v0 = temp_v0;
     if ((temp_v0 != 0) && ((stream_read_u32(temp_v0) != 0x4565326F) || (var_v0 = temp_v0, (stream_read_u32(temp_v0) != 0x76303034)))) {
         close_stream(temp_v0);

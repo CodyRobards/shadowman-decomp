@@ -1,4 +1,4 @@
-extern u32 D_80000318;
+extern u32 gRamSize;
 extern void *D_80059890;
 extern void *D_80059894;
 extern u32 D_8005989C;
@@ -14,7 +14,7 @@ void func_802305A0(void) {
 
     func_8023067C();
     setMem(&D_800598A0, 0, 0x4E20);
-    if (D_80000318 > 0x400000) {
+    if (gRamSize > 0x400000) {
         D_8005989C = 0x400;
     } else {
         D_8005989C = 0x200;

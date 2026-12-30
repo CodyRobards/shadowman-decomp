@@ -5,7 +5,7 @@ extern s32 D_8004ADE4;
 s32 read_word(s32);
 s32 build_entry_chunk_table(s32 *, s32, void *);
 
-s32 func_80104C50(s32 *arg0, s32 arg1) {
+s32 init_stream_reader(s32 *arg0, s32 arg1) {
     s32 *p = &D_8001E430;
     p[2] = read_word(*arg0 + arg1 * 0xC + 4);
     p[3] = 1;

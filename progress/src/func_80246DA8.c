@@ -45,10 +45,10 @@ extern Cfg6DA8 D_202C28;
 extern u8 D_202AA8[];
 extern u8 D_202C3C[];
 extern u8 D_246C08[];
-extern u8 D_8002C1BC;
+extern u8 gCurrentViewChanged;
 extern u8 D_8002DBB0[];
 extern u8 D_8004ADF8[];
-extern void *D_80052778;
+extern void *gCurrentView;
 extern u8 gMenuState[];
 extern Obj6DA8 *D_80072BB0;
 extern void *D_80072BB4;
@@ -70,8 +70,8 @@ void func_80246DA8(Arg6DA8 *arg0) {
     } else {
         cfg.unk0 = NULL;
     }
-    D_8002C1BC = 1;
-    D_80052778 = D_246C08;
+    gCurrentViewChanged = 1;
+    gCurrentView = D_246C08;
     D_80072BB0 = load_and_fixup_asset((s32)D_8004ADF8, *(s16 *)((s32)arg0 + (gEffectState.unk8E << 1)), &cfg);
     open_menu_screen(D_80072BB0->unk8);
     func_802294D4(gMenuState);

@@ -6,7 +6,7 @@ typedef struct {
     float field_1C;
 } __repair_record_arg0;
 
-f32 func_80113040(void *arg0, s32 arg1) {
+f32 compute_delay_resample_correction(void *arg0, s32 arg1) {
     __repair_record_arg0 *p = (__repair_record_arg0 *)arg0;
     f32 v;
     f32 w;

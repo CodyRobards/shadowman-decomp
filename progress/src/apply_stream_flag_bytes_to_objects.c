@@ -8,6 +8,13 @@ s32 retire_flagged_objects_in_list();
 extern void *D_8002E0A0;
 extern s32 gObjectListHeads;
 extern s32 gHighestModelEntryIndex;
+/**
+ * Opens the stream for the given table/index at streamOffset and, if it is not at end and starts with
+ * the "FLGS" tag, reads four flag bytes from the stream into the payload (+0x74..+0x77) of every
+ * type-2 object in all per-model object lists and in the extra D_8002E0A0 list, setting bit 0x20 at
+ * payload+0x7E when the first byte is not -1. It then closes the stream and retires flagged type-2
+ * objects (see retire_flagged_objects_in_list) from every list.
+ */
 void apply_stream_flag_bytes_to_objects(s32 arg0, s32 arg1, s32 arg2)
 {
     volatile u64 scratch[2];

@@ -1,4 +1,4 @@
-s32 func_801176C0();
+s32 get_dram_physical_address();
 s32 audio_assert_noop();
 s32 func_80115B00();
 extern char D_00102550[];
@@ -19,7 +19,7 @@ s32 func_80115B20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         return -1;
     }
     *(vs32 *)0xA4040000 = arg1;
-    *(vs32 *)0xA4040004 = func_801176C0(arg2);
+    *(vs32 *)0xA4040004 = get_dram_physical_address(arg2);
     if (arg0 == 0) {
         *(vs32 *)0xA404000C = arg3 - 1;
     } else {

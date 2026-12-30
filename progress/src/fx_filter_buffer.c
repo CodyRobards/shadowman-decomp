@@ -1,4 +1,4 @@
-s32 func_801176C0(void *a);
+s32 get_dram_physical_address(void *a);
 
 void *fx_filter_buffer(void *arg0, s32 arg1, s32 arg2, void *arg3)
 {
@@ -13,10 +13,10 @@ void *fx_filter_buffer(void *arg0, s32 arg1, s32 arg2, void *arg3)
     temp_a1_2 = (temp_a1 << 0x10) | ((arg2 << 1) & 0xFFFF);
     dst[1] = temp_a1_2;
     dst[2] = 0x0B000020;
-    dst[3] = func_801176C0((char *) arg0 + 8);
+    dst[3] = get_dram_physical_address((char *) arg0 + 8);
     new_var = dst + 6;
     dst[4] = (((*((u8 *) arg0 + 0x2F)) << 0x10) | 0x0E000000) | *((u16 *) ((char *) arg0 + 2));
-    dst[5] = func_801176C0(*((void **) ((char *) arg0 + 0x28)));
+    dst[5] = get_dram_physical_address(*((void **) ((char *) arg0 + 0x28)));
     *((s32 *) ((char *) arg0 + 0x2C)) = 0;
     return new_var;
 }

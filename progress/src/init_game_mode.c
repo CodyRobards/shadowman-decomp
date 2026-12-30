@@ -67,11 +67,11 @@ extern Ent D_21A15C[];
 extern Vec5 D_2D6D80;
 extern s32 D_2D7DD0;
 extern s32 D_2D8010;
-extern u32 D_80000318;
+extern u32 gRamSize;
 extern u16 D_80000320;
 extern u16 D_80000322;
 extern s8 D_8001E400;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 D_8002D18C;
 extern s32 D_800305B8;
 extern f32 D_800460D8;
@@ -80,7 +80,7 @@ extern s32 D_8004AE08;
 extern s32 D_8004AEB0;
 extern s32 D_8004AEB4;
 extern u16 D_8004DF18;
-extern s32 *D_80052778;
+extern s32 *gCurrentView;
 extern u8 D_80059084;
 extern s32 gCurrentVideoMode;
 extern u8 *gView;
@@ -121,7 +121,7 @@ void init_game_mode(void)
   gEffectState.f8C = 3;
   gEffectState.f8D = 0;
   D_800305B8 = 0;
-  if (D_80000318 > 0x400000U)
+  if (gRamSize > 0x400000U)
   {
     D_800460D8 = *((f32 *) 0x2D6D94);
   }
@@ -165,8 +165,8 @@ void init_game_mode(void)
     {
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8;
     }
-      D_8002C1BC = 1;
-      D_80052778 = &D_2D7DD0;
+      gCurrentViewChanged = 1;
+      gCurrentView = &D_2D7DD0;
       D_8007DB82 = 1;
       break;
 
@@ -176,8 +176,8 @@ void init_game_mode(void)
       gEffectState.fA = 1;
       D_8007DB68.unkC.b8 = 2;
       start_screen_fade(4, 0x3C, 0, 0, 0);
-      D_8002C1BC = 1;
-      D_80052778 = &D_2D7DD0;
+      gCurrentViewChanged = 1;
+      gCurrentView = &D_2D7DD0;
       break;
 
     case 2:
@@ -186,8 +186,8 @@ void init_game_mode(void)
       func_80107D8C(0, 0x4B, 0, 0x7F);
     }
       start_screen_fade(1, 0x1E, 0, 0, 0);
-      D_8002C1BC = 1;
-      D_80052778 = &D_2D7DD0;
+      gCurrentViewChanged = 1;
+      gCurrentView = &D_2D7DD0;
       D_8007DB68.ptr->unk4 = D_8007DB68.ptr->unk8 + 0x28;
       break;
 
@@ -195,8 +195,8 @@ void init_game_mode(void)
       gEffectState.f8C = 1;
       gEffectState.f8D = 1;
       D_80075F50 = 0;
-      D_8002C1BC = 1;
-      D_80052778 = &D_2D8010;
+      gCurrentViewChanged = 1;
+      gCurrentView = &D_2D8010;
       func_80107D8C(0, -1, 0, 0x7F);
       break;
 

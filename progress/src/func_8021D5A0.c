@@ -38,7 +38,7 @@ extern void build_node_display_list(void);
 extern void func_80220A84(void);
 extern void render_sprite_queue(void);
 extern void func_802213DC(void *, char *, s32, s32, s32, s32, s32, s32);
-extern void func_802214F8(void *, char *, s32, s32, s32, s32, s32);
+extern void draw_centered_text(void *, char *, s32, s32, s32, s32, s32);
 extern void func_80221EF0(void);
 extern void func_802226C4(s32);
 extern void func_80222A14(void);
@@ -57,12 +57,12 @@ extern s32 D_8002C0F0;
 extern s32 gViewport, D_8002C120;
 extern u16 gScreenWidth, gScreenHeight;
 extern s32 D_8002C1B8;
-extern u8 D_8002C1BC, D_8002C1BD, D_8002C1BE;
+extern u8 gCurrentViewChanged, D_8002C1BD, D_8002C1BE;
 extern s32 gFrameBufferIndex;
 extern u8 D_8002C270;
 extern s32 gActiveModelId;
 extern s32 D_80052760, gFrameTicks;
-extern void (*D_80052778)(void);
+extern void (*gCurrentView)(void);
 extern f32 D_80052780[16], D_800527C0, D_800527C4;
 extern s32 D_80053860;
 extern Gfx *gDisplayListPosLayer0, *gDisplayListPos;
@@ -129,8 +129,8 @@ void func_8021D5A0(void)
         if (D_8002C1BE != 0) {
             gCmd(gDisplayListPosLayer0++, 0xE3001201, 0);
         }
-        if (D_80052778 != NULL) {
-            D_80052778();
+        if (gCurrentView != NULL) {
+            gCurrentView();
         }
         func_80225AF0(0x3F);
         func_8022FAE8();
@@ -155,7 +155,7 @@ void func_8021D5A0(void)
             if (D_8002C270 != 0) {
                 sprintf(debug.position, D_20002C, debug.position);
             }
-            func_802214F8(&D_1007A0, debug.position, 0x14, 0xFF, 0xFF, 0xFF, 0xFF);
+            draw_centered_text(&D_1007A0, debug.position, 0x14, 0xFF, 0xFF, 0xFF, 0xFF);
         }
 
         if (D_8002C0F0 & 0x400) {
@@ -181,7 +181,7 @@ void func_8021D5A0(void)
             receiveMessage(&D_80053860, 0, 1);
             D_8002C1B8--;
         }
-        if (D_8002C1BC != 0) {
+        if (gCurrentViewChanged != 0) {
             func_8021D4DC();
         } else {
             func_802226C4(2);

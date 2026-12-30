@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *memBlockAllocZeroed();
-s32 func_80104C50();
+s32 init_stream_reader();
 s32 close_stream();
 s32 read_stream_bytes();
 s32 stream_read_u32();
@@ -42,7 +42,7 @@ void load_stream_record_table(void *request) {
 
 
     temp_s4 = memBlockAllocZeroed(0xC, 2, 0);
-    stream = func_80104C50(M2C_FIELD(request, s32 *, 0x10), M2C_FIELD(request, s16 *, 0x14));
+    stream = init_stream_reader(M2C_FIELD(request, s32 *, 0x10), M2C_FIELD(request, s16 *, 0x14));
     stream_read_u32((entryCounter = 0, stream));
     read_stream_bytes(&recordCount, 2, 1, stream);
     ((__repair_record_temp_s4*)temp_s4)->recordCount = recordCount;

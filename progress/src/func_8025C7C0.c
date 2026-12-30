@@ -8,11 +8,11 @@ s32 func_802D0850(s32 *);
 s32 set_active_model(s32, s8, s32);
 extern s32 D_20A068;
 extern s32 D_25D6EC;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 D_800305B0;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
-extern s32 *D_80052778;
+extern s32 *gCurrentView;
 extern void *gCurrentLevel;
 extern s32 gObjectList;
 extern s32 *gView;
@@ -45,8 +45,8 @@ void func_8025C7C0(void) {
     }
     func_802367B4();
     D_8007DB7D = 1;
-    D_8002C1BC = 1;
-    D_80052778 = &D_25D6EC;
+    gCurrentViewChanged = 1;
+    gCurrentView = &D_25D6EC;
     call_linked_list_callbacks(D_80074BF0);
     gView = &D_80074F70;
     D_80030E3C = D_80030E34;

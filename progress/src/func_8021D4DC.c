@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK receiveMessage(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 D_8002C1B8;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern M2C_UNK D_80053860;
 
 void func_8021D4DC(void) {
@@ -27,6 +27,6 @@ void func_8021D4DC(void) {
             D_8002C1B8 = temp_v0;
         } while (temp_v0 != 0);
     }
-    D_8002C1BC = 0;
+    gCurrentViewChanged = 0;
 }
 

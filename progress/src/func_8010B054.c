@@ -1,7 +1,7 @@
 void update_sound_player();
 void func_80108CDC();
 void func_8010B354();
-s32 func_801176C0(s32);
+s32 get_dram_physical_address(s32);
 void receiveMessage(void *, s32, s32);
 void func_80113EA0(s32, s32);
 s32 func_80110784(s32, s32 *, s32, s16);
@@ -29,7 +29,7 @@ s32 func_8010B054(s32 *arg0, s32 *arg1)
   }
   func_80108CDC();
   func_8010B354();
-  temp = func_801176C0(arg0[0]);
+  temp = get_dram_physical_address(arg0[0]);
   ((u16 *)arg0)[2] = D_8004E062;
   end = func_80110784(gAudioManagerInfos[D_8001FE04], &sp10, temp, (s16)D_8004E062);
   if (sp10 == 0) {

@@ -3,7 +3,7 @@
 s32 func_80221614(s32, s16, s32, s32, s32, s32, s32, s32); /* extern */
 s16 func_80221728();                                /* extern */
 
-void func_802214F8(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+void draw_centered_text(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6) {
     int arg1_flag;
     s32 sp20;
     s16 temp_v1_2;

@@ -21,10 +21,10 @@ M2C_UNK func_80230DC0();                            /* extern */
 M2C_UNK func_802D5B7C(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_2D810C;
 extern M2C_UNK D_8004AE10;
-extern M2C_UNK *D_80052778;
+extern M2C_UNK *gCurrentView;
 
 void func_8021D53C(void) {
-    D_80052778 = &D_2D810C;
+    gCurrentView = &D_2D810C;
     func_802D5B7C(&D_8004AE10, 0xB4);
     func_80222404();
     func_8022B80C();

@@ -9,7 +9,7 @@ s32 start_motion(s32, AnimState *, s32, s32, s32, s32);
 extern s32 gBody;
 extern Obj8007AFF8 *gActor;
 
-s32 func_8010BD70(Actor10BD70 *arg0, s32 arg1) {
+s32 play_script_actor_animation(Actor10BD70 *arg0, s32 arg1) {
     s32 anim;
     s32 next;
     Obj8007AFF8 *obj;

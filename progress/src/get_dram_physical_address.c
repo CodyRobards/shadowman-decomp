@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80118480();                                /* extern */
 
-s32 func_801176C0(s32 arg0) {
+s32 get_dram_physical_address(s32 arg0) {
 
     if (arg0 < 0) {
         if ((u32) arg0 <= 0x9FFFFFFFU) {

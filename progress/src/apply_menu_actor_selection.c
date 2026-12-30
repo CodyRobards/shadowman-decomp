@@ -24,9 +24,9 @@ typedef struct
 } Unk2DBD0;
 extern Rec D_80030630[];
 extern s8 menuActorEntry[];
-extern u8 D_8002C1BC;
+extern u8 gCurrentViewChanged;
 extern s32 D_80074C44;
-extern s32 D_80052778;
+extern s32 gCurrentView;
 extern s32 D_8002DBD4;
 extern s32 D_8002DBE4;
 extern s32 D_80074C3C;
@@ -51,8 +51,8 @@ void apply_menu_actor_selection(void)
     Level *__base_D_209890;
   s32 levelMode;
   func_802255C0();
-  D_8002C1BC = 1;
-  D_80052778 = D_80074C44;
+  gCurrentViewChanged = 1;
+  gCurrentView = D_80074C44;
   call_effect_channel_handler(4, -0x7530);
   if (D_80030630[menuActorEntry[0]].unk0 != D_8002DBD4)
   {

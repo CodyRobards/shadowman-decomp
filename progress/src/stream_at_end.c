@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104EB0(void *arg0) {
+s32 stream_at_end(void *arg0) {
     return (u32) M2C_FIELD(arg0, u32 *, 4) >= (u32) M2C_FIELD(arg0, u32 *, 8);
 }
 

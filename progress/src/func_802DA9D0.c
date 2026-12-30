@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK D_2DA970;
-extern s8 D_8002C1BC;
-extern M2C_UNK *D_80052778;
+extern s8 gCurrentViewChanged;
+extern M2C_UNK *gCurrentView;
 
 void func_802DA9D0(void) {
-    D_8002C1BC = 1;
-    D_80052778 = &D_2DA970;
+    gCurrentViewChanged = 1;
+    gCurrentView = &D_2DA970;
 }
 

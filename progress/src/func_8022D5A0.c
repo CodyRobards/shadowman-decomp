@@ -16,7 +16,7 @@ s32 func_8022D440(s32, s32, M2C_UNK *);             /* extern */
 M2C_UNK set_video_mode(M2C_UNK);                     /* extern */
 extern M2C_UNK D_2020D8;
 extern M2C_UNK D_2020E8;
-extern u32 D_80000318;
+extern u32 gRamSize;
 extern M2C_UNK gViewportConfig;
 extern s32 gCurrentVideoMode;
 
@@ -25,7 +25,7 @@ void func_8022D5A0(void) {
     s32 var_s0;
 
     var_s0 = 0x25800;
-    if ((u32) D_80000318 > 0x400000U) {
+    if ((u32) gRamSize > 0x400000U) {
         var_s0 = 0x54600;
     }
     temp_v0 = func_8022D440(var_s0 * 2, 0, &D_2020D8);

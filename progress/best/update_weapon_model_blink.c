@@ -16,20 +16,20 @@ extern E212078 gWeaponInfo[];
 extern s32 gLevelId;
 extern S75D50 *gActor;
 extern u8 D_80052777;
-extern void func_8026F6BC(s32);
+extern void apply_weapon_model(s32);
 
 static inline s32 clear75D50(s32 flags) {
     return flags & ~0x20000;
 }
 
-void func_80275D50(u8 arg0, u8 arg1) {
+void update_weapon_model_blink(u8 arg0, u8 arg1) {
     if (gLevels[gLevelId].unk8 == 1) {
         if (gActor->unk5A < gWeaponInfo[gActor->unk40].unk6) {
             gActor->unk48 |= 0x28000;
-            func_8026F6BC(arg0);
+            apply_weapon_model(arg0);
         } else {
             gActor->unk48 = clear75D50(gActor->unk48 & ~0x8000);
-            func_8026F6BC(arg1);
+            apply_weapon_model(arg1);
         }
     } else if (gActor->unk48 & 0x10000) {
         gActor->unk58 = 7;
@@ -42,10 +42,10 @@ void func_80275D50(u8 arg0, u8 arg1) {
             if (gActor->unk58 == 0) {
                 if (gActor->unk48 & 0x8000) {
                     gActor->unk48 |= 0x20000;
-                    func_8026F6BC(arg0);
+                    apply_weapon_model(arg0);
                 } else {
                     gActor->unk48 &= ~0x20000;
-                    func_8026F6BC(arg1);
+                    apply_weapon_model(arg1);
                 }
                 {
                     S75D50 *p = gActor;
@@ -56,10 +56,10 @@ void func_80275D50(u8 arg0, u8 arg1) {
                 gActor->unk57 = gActor->unk58;
                 if (gActor->unk48 & 0x20000) {
                     gActor->unk48 &= ~0x20000;
-                    func_8026F6BC(arg1);
+                    apply_weapon_model(arg1);
                 } else {
                     gActor->unk48 |= 0x20000;
-                    func_8026F6BC(arg0);
+                    apply_weapon_model(arg0);
                 }
             }
         }

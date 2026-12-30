@@ -2,14 +2,14 @@ s32 screen_fade_active();
 extern char D_228A8C[];
 extern char D_25EB34[];
 extern s32 D_8002C0F0;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
 extern s16 D_800305FC;
 extern s32 D_80030E34;
 extern u8 D_80031211;
 extern f32 gTransitionRadiusSq;
 extern s32 D_800458F0;
-extern s32 *D_80052778;
+extern s32 *gCurrentView;
 extern s32 gPadPressed;
 extern s32 D_800590C4;
 extern s32 *D_80059668;
@@ -44,16 +44,16 @@ void func_8025D540(void)
 
     if (gPadPressed & 0x1000)
     {
-      D_8002C1BC = 1;
-      temp_a0 = D_80052778;
-      D_80052778 = (s32 *) D_228A8C;
+      gCurrentViewChanged = 1;
+      temp_a0 = gCurrentView;
+      gCurrentView = (s32 *) D_228A8C;
       D_80059668 = temp_a0;
     }
     else
       if (gInputPressed & 0x2000)
     {
-      D_8002C1BC = 1;
-      D_80052778 = (s32 *) D_25EB34;
+      gCurrentViewChanged = 1;
+      gCurrentView = (s32 *) D_25EB34;
     }
     done:
     ;

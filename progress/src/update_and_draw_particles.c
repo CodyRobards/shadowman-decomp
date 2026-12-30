@@ -22,7 +22,7 @@ struct Obj96D8C {
 };
 extern s32 gActiveModelId;
 extern Type96D8C D_80036C00, gSwirlParticleType, D_80036C10, D_80036C20, D_80036D40, D_80036D48, D_80036D50, D_80036D58;
-extern s32 D_80074CF8[];
+extern s32 gActiveObjectIds[];
 extern s32 D_80075F50;
 extern s32 D_8007BADC;
 extern Obj96D8C *gActiveParticles;
@@ -31,7 +31,7 @@ extern u8 gEffectState[];
 /**
  * Updates trail/camera-motion particles and walks the active particle list: updates each particle
  * whose level matches the active model (level -1 = all; two types also accept the extra-levels list
- * D_80074CF8) unless effects are frozen, draws it regardless, then spawns/updates bursts.
+ * gActiveObjectIds) unless effects are frozen, draws it regardless, then spawns/updates bursts.
  */
 void update_and_draw_particles(void) {
     Obj96D8C *obj;
@@ -52,8 +52,8 @@ void update_and_draw_particles(void) {
             if (obj->level != -1 && obj->level != gActiveModelId) {
                 inCurrentLevel = 0;
                 if (obj->type == &D_80036C10 || obj->type == &D_80036D40) {
-                    for (levelIdx = 0; D_80074CF8[levelIdx] != -1; levelIdx++) {
-                        if (D_80074CF8[levelIdx] == obj->level) {
+                    for (levelIdx = 0; gActiveObjectIds[levelIdx] != -1; levelIdx++) {
+                        if (gActiveObjectIds[levelIdx] == obj->level) {
                             inCurrentLevel = 1;
                             break;
                         }

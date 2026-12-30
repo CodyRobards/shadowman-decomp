@@ -1,6 +1,6 @@
 s32 memBlockAllocZeroed(s32, s32, s32);
 void osCreateMesgQueue(void *mq, void *msg, s32 count);
-extern u32 D_80000318;
+extern u32 gRamSize;
 typedef struct { char pad0[0x28]; s32 start; s32 end; char pad30[0x10]; } Entry8021DD60;
 extern Entry8021DD60 D_8002C1C0[];
 extern u8 D_80052800[];
@@ -9,7 +9,7 @@ extern u8 D_80053860[];
 void func_8021DD60(void) {
     s32 size = 0x8000;
 
-    if (D_80000318 > 0x400000U) {
+    if (gRamSize > 0x400000U) {
         size = 0x20000;
     }
     {

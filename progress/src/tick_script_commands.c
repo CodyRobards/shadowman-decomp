@@ -25,7 +25,7 @@ void func_802D5DF0(void);
 s32 update_and_check_busy_flags(void);
 extern ScriptCommandHandler gScriptCommandHandlers[];
 extern s32 D_2286E8;
-extern u8 D_8002C1BC;
+extern u8 gCurrentViewChanged;
 extern s32 gInputHeld;
 extern s32 gCurrentActorIndex;
 extern u8 gScriptFadeActive;
@@ -33,7 +33,7 @@ extern f32 gScriptFadeValue;
 extern ScriptCommand *gPendingScriptCommand;
 extern s32 gPendingScriptCommandIndex;
 extern FrameTicksHolder D_80052770;
-extern s32 *D_80052778;
+extern s32 *gCurrentView;
 extern s32 gPadPressed;
 extern f32 gFrameDelta;
 extern s32 gCameraModeIndex;
@@ -87,8 +87,8 @@ void tick_script_commands(void) {
                 }
                 waitPiDmaDone();
                 reload_current_scene();
-                D_8002C1BC = 1;
-                D_80052778 = &D_2286E8;
+                gCurrentViewChanged = 1;
+                gCurrentView = &D_2286E8;
             } else {
                 reload_current_scene();
             }

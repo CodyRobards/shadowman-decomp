@@ -1,5 +1,5 @@
 s32 memBlockAllocZeroed();
-s32 func_80104C50();
+s32 init_stream_reader();
 s32 close_stream();
 s32 stream_read_u8();
 s16 stream_read_s16();
@@ -33,7 +33,7 @@ Entry8026ED38 *func_8026ED38(s32 arg0, s16 arg1) {
     Entry8026ED38 *e;
 
     if (arg0 != 0 && arg1 != -1) {
-        p = func_80104C50(arg0, arg1);
+        p = init_stream_reader(arg0, arg1);
         n = stream_read_u8(p) & 0xFF;
         buf = (Entry8026ED38 *) memBlockAllocZeroed(n * sizeof(Entry8026ED38), 2, 0);
         e = buf;

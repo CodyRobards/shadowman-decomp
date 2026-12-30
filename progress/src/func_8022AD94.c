@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022FE7C();                            /* extern */
+M2C_UNK free_texture_heap_slots_for_owner();                            /* extern */
 
 void func_8022AD94(void) {
-    func_8022FE7C();
+    free_texture_heap_slots_for_owner();
 }
 

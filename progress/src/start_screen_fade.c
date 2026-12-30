@@ -1,6 +1,6 @@
 s32 func_80104980(s32, s32, s32 *, s32 *);
 s32 asset_length(s32 *, s32);
-s32 func_8022FE7C(s32);
+s32 free_texture_heap_slots_for_owner(s32);
 s32 alloc_zeroed_memory(s32);
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
@@ -25,7 +25,7 @@ void start_screen_fade(s32 arg0, s16 arg1, s8 arg2, s8 arg3, s8 arg4) {
                 func_80104980(0x3A, t, &D_8004AE08, &D_8004AE18);
             }
         } else if ((*(s32 *)((s8 *)&D_80059848 + 0xC)) != 0) {
-            func_8022FE7C((*(s32 *)((s8 *)&D_80059848 + 0xC)));
+            free_texture_heap_slots_for_owner((*(s32 *)((s8 *)&D_80059848 + 0xC)));
             (*(s32 *)((s8 *)&D_80059848 + 0xC)) = 0;
         }
     }

@@ -13,7 +13,7 @@ typedef struct
 } InputState;
 extern InputState gPadState;
 extern u8 D_25D6EC[];
-extern u8 *D_80052778[];
+extern u8 *gCurrentView[];
 extern s32 gCameraModeIndex[];
 extern u16 gActionButtonMap[];
 extern volatile f32 gStickXNeg;
@@ -39,7 +39,7 @@ void update_input_state(void)
   u32 previous;
   if (gCameraModeIndex[0] == 2)
   {
-    index = D_80052778[0] == D_25D6EC;
+    index = gCurrentView[0] == D_25D6EC;
   }
   value = gPadState.axes[(u8) index].y;
   if (value >= 31)
@@ -137,7 +137,7 @@ void update_input_state(void)
   {
     flags |= 0x4000;
   }
-  if (D_80052778[0] != D_25D6EC)
+  if (gCurrentView[0] != D_25D6EC)
   {
     zero = CF(0x2025EC);
     gStickYNeg = zero;

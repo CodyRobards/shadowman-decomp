@@ -15,7 +15,7 @@ typedef struct
 extern NodeFileHeader gNodesHeader;
 extern NodeEntry *gNodes;
 extern u8 gNodeFileMagic[];
-s32 func_80104C50(s32 *, s32);
+s32 init_stream_reader(s32 *, s32);
 u32 read_stream_bytes(void *, s32, u32, s32);
 s32 func_8011C020(void *, void *, s32);
 s32 close_stream(s32);
@@ -42,7 +42,7 @@ s32 load_level_nodes(s32 *arg0, s16 arg1)
   s32 didSwap;
   s32 tmpId;
   NodeEntry *node;
-  stream = func_80104C50(arg0, arg1);
+  stream = init_stream_reader(arg0, arg1);
   if (stream == 0)
   {
     return 0;

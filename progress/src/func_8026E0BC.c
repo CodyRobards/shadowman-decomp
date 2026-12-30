@@ -1,5 +1,5 @@
 /* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
-s32 func_80104C50();
+s32 init_stream_reader();
 s32 close_stream();
 s16 stream_read_u8();
 s16 stream_read_s16();
@@ -19,7 +19,7 @@ void func_8026E0BC(s32 arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4) {
 
     if ((arg0 != 0) && (arg1 != -1)) {
         var_s3 = 0;
-        temp_v0 = func_80104C50(arg0, arg1);
+        temp_v0 = init_stream_reader(arg0, arg1);
         temp_v0_2 = stream_read_s16(temp_v0);
         if (temp_v0_2 > 0) {
             do {

@@ -180,7 +180,7 @@ void func_80229178(s32, char *, s32, s32);
 void func_80274204(s32);
 void func_8010D9EC(Link *, Ent *);
 void func_80274A90(s32, void *, s32);
-void func_8010BD70(Ent *, u16);
+void play_script_actor_animation(Ent *, u16);
 u8 steer_actor_toward_goal(Ent *);
 s16 func_8010D490(Vec3 *, s32, s16);
 void func_8010BCF4(Ent *);
@@ -354,7 +354,7 @@ void func_80282AB0(void) {
             D_8007B1A0->m28 = -3;
             D_8007B1A0->m13D++;
         case 1:
-            func_8010BD70(D_8007B1A0, D_8007B1A0->m68->m2);
+            play_script_actor_animation(D_8007B1A0, D_8007B1A0->m68->m2);
             if (steer_actor_toward_goal(D_8007B1A0) != 0) {
                 set_actor_state(2);
             }
@@ -362,7 +362,7 @@ void func_80282AB0(void) {
         }
         break;
     case 21:
-        func_8010BD70(D_8007B1A0, D_8007B1A0->m68->m2);
+        play_script_actor_animation(D_8007B1A0, D_8007B1A0->m68->m2);
         switch (D_8007B1A0->m13C) {
         case 0:
             D_8007B1A0->m28 = -3;
@@ -387,7 +387,7 @@ void func_80282AB0(void) {
             break;
         case 1:
             if (func_8010D988() != 0) {
-                func_8010BD70(D_8007B1A0, 8);
+                play_script_actor_animation(D_8007B1A0, 8);
                 D_8007B1A0->m13C++;
             }
             break;

@@ -17,7 +17,7 @@ extern s32 D_109620;
 extern u8 gLevels[];
 extern s32 D_25DF9C;
 extern s32 menuAssetBase;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 gActorSlots;
 extern s32 D_8002E0A0;
 extern u8 D_80030630[];
@@ -26,7 +26,7 @@ extern s32 gEmitterSounds[2];
 extern s32 D_8004AE08;
 extern s32 D_8004AE18;
 extern s8 D_8004DF42;
-extern s32 *D_80052778;
+extern s32 *gCurrentView;
 extern s32 gLevelId;
 extern s32 D_80074C20;
 extern u8 D_80074C32;
@@ -107,8 +107,8 @@ void init_menu_screen(void)
     } else {
         menuEntry0Alt = 0;
     }
-    D_8002C1BC = 1;
-    D_80052778 = &D_25DF9C;
+    gCurrentViewChanged = 1;
+    gCurrentView = &D_25DF9C;
     flush_menu_backdrop_cache();
     D_80074C20 = func_8022EFF4(&D_8004AE08, 1, menuAssetBase + 0x12E00);
     func_80104980(0x4B, menuAssetBase, &D_8004AE08, &D_8004AE18);

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_80108D10();                            /* extern */
 M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-M2C_UNK func_8022FE7C(s32);                         /* extern */
+M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* extern */
 M2C_UNK func_8025C5AC();                            /* extern */
 M2C_UNK func_8025C5DC();                            /* extern */
 M2C_UNK func_8025C60C();                            /* extern */
@@ -60,7 +60,7 @@ void func_8025C440(void) {
     {
         struct S59848 { u8 pad[0xC]; s32 unk_0C; } *p = (struct S59848 *)&D_80059848;
         if (p->unk_0C != 0) {
-            func_8022FE7C(p->unk_0C);
+            free_texture_heap_slots_for_owner(p->unk_0C);
             p->unk_0C = 0;
         }
     }

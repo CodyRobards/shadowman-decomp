@@ -98,7 +98,7 @@ void play_actor_anim();
 void func_80274204();
 void func_8010D9EC();
 void func_80274A90();
-void func_8010BD70();
+void play_script_actor_animation();
 s32 steer_actor_toward_goal();
 void func_8010E7D8();
 void func_8010CDA8();
@@ -332,14 +332,14 @@ case6_lbl:
                 D_8007B0C0->field140++;
                 /* fall through */
             case 1:
-                func_8010BD70(D_8007B0C0, *(u16 *)((u8 *)D_8007B0C0->field68 + 2));
+                play_script_actor_animation(D_8007B0C0, *(u16 *)((u8 *)D_8007B0C0->field68 + 2));
                 if ((steer_actor_toward_goal(D_8007B0C0) & 0xFF) != 0) {
                     D_8007B0C0->field140++;
                 }
                 break;
             case 2:
                 if (D_8007B0C0->field01 == 0) {
-                    func_8010BD70(D_8007B0C0, 8);
+                    play_script_actor_animation(D_8007B0C0, 8);
                 } else {
                     set_actor_state(2);
                 }

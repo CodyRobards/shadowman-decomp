@@ -6,7 +6,7 @@ extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern s32 D_25D6EC;
 extern s32 D_25EB34;
 extern s32 D_25FB40;
-extern s8 D_8002C1BC;
+extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
 typedef struct { s32 a; s32 b; } Pair;
 extern u8 gActorSlots[];
@@ -14,7 +14,7 @@ extern s32 gCameraSnapFrames;
 extern s32 D_80031114;
 extern Pair gQueuedActors;
 extern s16 gQueuedInput;
-extern s32 *D_80052778;
+extern s32 *gCurrentView;
 extern u8 menuCursorCol;
 extern u8 menuCursorRow;
 extern u8 menuSelection;
@@ -78,13 +78,13 @@ void update_menu_cursor_and_selection(void)
         gInputPressed = 0;
         call_effect_channel_handler(4, -0x7530);
         D_80074C44 = &D_25D6EC;
-        D_8002C1BC = 1;
-        D_80052778 = &D_25FB40;
+        gCurrentViewChanged = 1;
+        gCurrentView = &D_25FB40;
       }
     } else if (menuSelection == 0x13) {
       D_80074C44 = &D_25EB34;
-      D_8002C1BC = 1;
-      D_80052778 = &D_25FB40;
+      gCurrentViewChanged = 1;
+      gCurrentView = &D_25FB40;
     }
   }
 }
