@@ -21,7 +21,7 @@ typedef struct {
 typedef struct { u8 p0[0x58]; f32 f58; } A241;
 extern s32 gTraceAnyHitOnly;
 
-void func_80241C88(A241 *arg0, s32 arg1, C241 *c) {
+void prepare_sweep_for_tri_test(A241 *arg0, s32 arg1, C241 *c) {
     c->prev.x = c->b.x;
     c->prev.y = c->b.y;
     c->prev.z = c->b.z;

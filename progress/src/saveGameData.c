@@ -7,7 +7,7 @@ extern u8 D_80030630[];
 extern u8 entryStats[];
 extern u8 gEntryTotals[];
 extern u8 D_80075B14[];
-extern u8 D_80075F80[];
+extern u8 gSpawnRecordTable[];
 extern u8 D_80075F68[];
 extern u8 D_80075F58[];
 extern u8 D_8004EC20[];
@@ -153,7 +153,7 @@ void saveGameData(s32 task)
   index = 0;
   do
   {
-    memcpy(cursor, ((char *) D_80075F80) + (index * 10), 9);
+    memcpy(cursor, ((char *) gSpawnRecordTable) + (index * 10), 9);
     cursor = cursor + 9;
     index++;
   }

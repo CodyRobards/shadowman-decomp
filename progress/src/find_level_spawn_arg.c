@@ -4,8 +4,8 @@ T8026E *find_object_by_id(s32, u8);
 extern s32 gObjectList;
 extern s32 gLevelId;
 extern s32 D_80031110;
-extern s16 D_80075F80;
-#define RECS ((R8026E *)&D_80075F80)
+extern s16 gSpawnRecordTable;
+#define RECS ((R8026E *)&gSpawnRecordTable)
 
 s32 find_level_spawn_arg(f32 *pos) {
     s32 v[3];
@@ -16,7 +16,7 @@ s32 find_level_spawn_arg(f32 *pos) {
     v[0] = pos[0];
     v[1] = pos[1];
     v[2] = pos[2];
-    count = D_80075F80;
+    count = gSpawnRecordTable;
     switch (type) {
     case 1: type = 0x11; break;
     case 2: type = 0x12; break;

@@ -1,4 +1,4 @@
-void func_80296A28(void);
+void init_particle_and_flare_effects(void);
 void func_802A5E30(void);
 void func_802B7270(void);
 extern u8 effectColor[];
@@ -11,7 +11,7 @@ void func_80292DC0(void)
   u8 *p_1;
   u8 *p_2;
   u8 *p_3;
-  func_80296A28();
+  init_particle_and_flare_effects();
   func_802A5E30();
   func_802B7270();
   D_8007B350[2] = 0xFF;

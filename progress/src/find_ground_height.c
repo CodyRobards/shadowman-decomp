@@ -14,7 +14,7 @@ extern C738C8 gSweepState;
 extern f32 gStepHeight;
 extern P738C8 *gActor;
 
-f32 func_802738C8(V738C8 pos, f32 dx, f32 dz)
+f32 find_ground_height(V738C8 pos, f32 dx, f32 dz)
 {
     f32 start[3];
     f32 end[3];

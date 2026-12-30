@@ -19,7 +19,7 @@ extern M2C_UNK entryStats;
 extern M2C_UNK gEntryTotals;
 extern s8 gAreaId;
 extern M2C_UNK D_80075F68;
-extern s16 D_80075F80;
+extern s16 gSpawnRecordTable;
 
 void func_8026E43C(s32 arg0) {
     M2C_UNK *__base_D_80030610;
@@ -41,6 +41,6 @@ void func_8026E43C(s32 arg0) {
     if (arg0 != 0) {
         func_80268E9C();
     }
-    D_80075F80 = 1;
+    gSpawnRecordTable = 1;
 }
 

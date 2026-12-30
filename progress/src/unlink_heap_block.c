@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK gHeapBlockHead;
-extern void *D_8004AD80;
+extern void *gCachedFreeDescriptor;
 
 void unlink_heap_block(void *arg0) {
     void **temp_v1;
@@ -34,6 +34,6 @@ void unlink_heap_block(void *arg0) {
         M2C_FIELD(&gHeapBlockHead, void **, 4) = (void *) M2C_FIELD(arg0, void **, 0);
     }
     M2C_FIELD(arg0, s8 *, 0xC) = 0;
-    D_8004AD80 = arg0;
+    gCachedFreeDescriptor = arg0;
 }
 

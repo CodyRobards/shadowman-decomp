@@ -4,7 +4,7 @@ void build_rotation_matrix(void *, void *, void *);      /* extern */
 s32 trace_collision(f32 *, f32 *, f32);           /* extern */
 void set_actor_state(u8);
 typedef struct { f32 x, y, z; } Vec3f71370;
-f32 func_802738C8(Vec3f71370, f32, f32);
+f32 find_ground_height(Vec3f71370, f32, f32);
 void commit_actor_attack(s32);
 typedef struct {
     u8 pad0[0xD];
@@ -213,7 +213,7 @@ void func_80271370(void) {
     gTraceActive = 0;
     if (!(gActor->unk10C->unk1C & 0x20)) {
         temp_f22 = 1.0f;
-        temp_f0_5 = func_802738C8(*(Vec3f71370 *)&gBody->unk24, 0.0f, temp_f22);
+        temp_f0_5 = find_ground_height(*(Vec3f71370 *)&gBody->unk24, 0.0f, temp_f22);
         temp_v1_4 = gBody;
         temp_v1_4->unk24 = gActor->unk70;
         temp_v1_4->unk28 = gActor->unk74;

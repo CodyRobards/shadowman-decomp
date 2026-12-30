@@ -15,7 +15,7 @@ typedef struct Obj {
     u8 padC[8];
     s16 f14;
 } Obj;
-void func_8026E82C(void *, s32);
+void set_level_spawn_arg_at(void *, s32);
 void set_object_spawn_arg(void *, s32);
 void playSound(s32, void *, s32);
 
@@ -29,7 +29,7 @@ void func_80255F0C(Obj *arg0) {
         }
         a->state = (a->state == 4) ? 2 : 0xD;
         if (m->f68 == 0) {
-            func_8026E82C((u8 *)a + 4, 2);
+            set_level_spawn_arg_at((u8 *)a + 4, 2);
         } else {
             set_object_spawn_arg(m, 2);
         }

@@ -1,59 +1,69 @@
-typedef struct { f32 x, y, z; } V3_4AD4;
-typedef struct { f32 x, y, z, w; } E_4AD4;
-typedef struct { u8 pad0[0x1C]; E_4AD4 *entries; } T_4AD4;
-typedef struct { u8 pad0[8]; u16 index; } I_4AD4;
-typedef struct { T_4AD4 *table; I_4AD4 *info; } A_4AD4;
+typedef struct { f32 x, y, z, w; } EffectEvent2Entry;
+typedef struct { u8 pad0[0x1C]; EffectEvent2Entry *entries; } EffectEvent2Table;
+typedef struct { u8 pad0[8]; u16 index; } EffectEvent2Index;
+typedef struct { EffectEvent2Table *table; EffectEvent2Index *index; } EffectEvent2Info;
 typedef struct {
     u8 pad0[0x2C];
-    f32 unk2C;
-    f32 unk30;
+    f32 lifeTotal;
+    f32 lifeRemaining;
     u8 pad34[0x1C];
     u8 flags;
     u8 state;
     u8 pad52[0x1A];
-    V3_4AD4 unk6C;
+    EffectVec direction;
     u8 pad78[0xC];
-    V3_4AD4 unk84;
-} O_4AD4;
-extern V3_4AD4 gParticleVelBase;
+    EffectVec rotation;
+} EffectEvent2Object;
+extern EffectVec gParticleVelBase;
 void play_effect_sound(void *, s32);
-void play_sound_by_index(s32, s32);
-void run_contact_callback(s32, void *);
+void play_sound_by_index(void *, s32);
+void run_contact_callback(void *, void *);
 
-void handle_effect_event2(O_4AD4 *arg0, s32 arg1, A_4AD4 *arg2) {
-    if (arg1 == 3) {
-        u8 state = arg0->state;
-        f32 value = *(f32 *)0x216A94;
-        arg0->state = state + 1;
-        arg0->unk30 = arg0->unk2C = value;
-        arg0->unk84 = gParticleVelBase;
-        play_sound_by_index((s32)arg0, 0x2D);
-    } else if (arg1 == 2) {
-        run_contact_callback((s32)arg0, arg2);
+/**
+ * Handles an effect object's events (called through a dispatch table);
+ * twin of handle_effect_event. Event 3 resets both life values to a
+ * pool constant, copies the base velocity into rotation, and plays
+ * sound 0x2D at the object. Event 2 runs the contact callback, resets
+ * the life values, plays the same sound, and copies the base velocity
+ * into rotation. Event 0 derives rotation from the indexed table
+ * entry (a two-argument sqrtf whose second argument is ignored by the
+ * game's sqrtf), sets flags bit 2, copies the base velocity into
+ * direction, plays the effect sound, and resets the life values.
+ * Every event advances the object's state by one. The 0x216A94/98/9C
+ * addresses are float constants in an unsplit segment.
+ */
+void handle_effect_event2(EffectEvent2Object *object, s32 event, EffectEvent2Info *info) {
+    if (event == 3) {
+        u8 prevState = object->state;
+        f32 lifeValue = *(f32 *)0x216A94;
+        object->state = prevState + 1;
+        object->lifeRemaining = object->lifeTotal = lifeValue;
+        object->rotation = gParticleVelBase;
+        play_sound_by_index(object, 0x2D);
+    } else if (event == 2) {
+        run_contact_callback(object, info);
         {
-            f32 value = *(f32 *)0x216A98;
-            u8 state = arg0->state;
-            arg0->state = state + 1;
-            arg0->unk30 = arg0->unk2C = value;
+            f32 lifeValue = *(f32 *)0x216A98;
+            u8 prevState = object->state;
+            object->state = prevState + 1;
+            object->lifeRemaining = object->lifeTotal = lifeValue;
         }
-        play_sound_by_index((s32)arg0, 0x2D);
-        arg0->unk84 = gParticleVelBase;
-    } else if (arg1 == 0) {
-        E_4AD4 *e = &arg2->table->entries[arg2->info->index];
-        arg0->unk84.x = ((f32 (*)(f32, f32))sqrtf)(__builtin_sqrtf(e->x * e->x + e->z * e->z), -e->y);
-        arg0->unk84.y = ((f32 (*)(f32, f32))sqrtf)(-e->x, -e->z);
-        arg0->unk84.z = 0.0f;
-        arg0->flags |= 4;
-        arg0->unk6C = gParticleVelBase;
-        play_effect_sound(arg0, 2);
+        play_sound_by_index(object, 0x2D);
+        object->rotation = gParticleVelBase;
+    } else if (event == 0) {
+        EffectEvent2Entry *entry = &info->table->entries[info->index->index];
+        object->rotation.x = ((f32 (*)(f32, f32))sqrtf)(__builtin_sqrtf(entry->x * entry->x + entry->z * entry->z), -entry->y);
+        object->rotation.y = ((f32 (*)(f32, f32))sqrtf)(-entry->x, -entry->z);
+        object->rotation.z = 0.0f;
+        object->flags |= 4;
+        object->direction = gParticleVelBase;
+        play_effect_sound(object, 2);
         {
-            u8 state = arg0->state;
-            f32 value = *(f32 *)0x216A9C;
-            arg0->state = state + 1;
-            arg0->unk30 = arg0->unk2C = value;
+            u8 prevState = object->state;
+            f32 lifeValue = *(f32 *)0x216A9C;
+            object->state = prevState + 1;
+            object->lifeRemaining = object->lifeTotal = lifeValue;
         }
-        play_sound_by_index((s32)arg0, 0x2D);
+        play_sound_by_index(object, 0x2D);
     }
 }
-
-

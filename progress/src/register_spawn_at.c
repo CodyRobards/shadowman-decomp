@@ -6,14 +6,14 @@ s32 find_level_spawn_arg(f32 *);
 extern U8026E *gCurrentLevel;
 extern s32 gObjectList;
 extern s32 gLevelId;
-extern u16 D_80075F80;
-#define RECS ((R8026E *)&D_80075F80)
+extern u16 gSpawnRecordTable;
+#define RECS ((R8026E *)&gSpawnRecordTable)
 
 void register_spawn_at(f32 *pos, s32 arg1) {
     s32 type = gLevelId;
 
     if (find_level_spawn_arg(pos) == -1) {
-        u16 old = D_80075F80++;
+        u16 old = gSpawnRecordTable++;
         u8 tex = gCurrentLevel->b3;
         s32 idx = (s16)old;
         T8026E *t = find_object_by_id(gObjectList, tex);

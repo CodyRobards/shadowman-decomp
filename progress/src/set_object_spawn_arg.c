@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026E82C(s32);                         /* extern */
+M2C_UNK set_level_spawn_arg_at(s32);                         /* extern */
 
 void set_object_spawn_arg(s32 arg0) {
-    func_8026E82C(arg0 + 0x24);
+    set_level_spawn_arg_at(arg0 + 0x24);
 }
 

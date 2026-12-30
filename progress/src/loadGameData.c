@@ -6,7 +6,7 @@ extern u16 gActionButtonPresets[][15];
 extern u16 gActionButtonMap[];
 extern u8 gEntryTotals[];
 extern u8 D_80075B14[];
-extern u8 D_80075F80[];
+extern u8 gSpawnRecordTable[];
 extern u8 D_80075F68[];
 extern u8 D_80075F58[];
 extern u8 D_8004EC20[];
@@ -117,7 +117,7 @@ void loadGameData(void *task, u8 *saveImage)
   memcpy(D_80075B14, saveImage, 0x28);
   saveImage += 0x28;
   i = 0;
-  itemRecord = D_80075F80;
+  itemRecord = gSpawnRecordTable;
   do
   {
     memcpy(itemRecord, saveImage, 9);

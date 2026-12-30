@@ -1,4 +1,4 @@
-/* Collision sweep segment (see func_8024136C and the sibling func_80241C88):
+/* Collision sweep segment (see sweep_segment_against_object and the sibling prepare_sweep_for_tri_test):
  * start/end are the segment endpoints, radius its thickness, direction end-start.
  * dist at +0x7C is the word the sweep tests stamp with their hit distance. */
 typedef struct {

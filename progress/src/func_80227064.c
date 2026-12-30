@@ -8,7 +8,7 @@ s32 func_80226FE0(s32);
 u32 func_80227024(u32);
 u8 *str_chr(u8 *, s32);
 s32 parse_s32(u8 *, u8 **, s32);
-u32 func_8011C8B0(u8 *, u8 **, s32);
+u32 parse_u32(u8 *, u8 **, s32);
 f64 parse_decimal_double(u8 *, u8 **);
 s32 func_80227064(u8 *input, u8 *format0, void ***args)
 {
@@ -373,7 +373,7 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
       }
       else
       {
-        unsignedValue = func_8011C8B0(buffer, &end, base);
+        unsignedValue = parse_u32(buffer, &end, base);
       }
         if (end == buffer)
       {

@@ -11,70 +11,78 @@ struct __rows_table_2
     u16 m0;
   } e[1];
 };
-s32 pfs_free_inode_chain(Obj *obj, u16 *table_in, u8 index, u16 *arg3, u8 arg4, u16 *out, s32 mark)
+/**
+ * Frees a Controller Pak inode-page chain (called per bank by osPfsDeleteFile): starts from the inode
+ * table entry for startPage, validates its low byte against the chain limit (pfs+0x60 when the page's
+ * bank is 0 or the page is the end marker 1 in bank 0, otherwise 1), marks visited entries 3 (free),
+ * and accumulates the blocks' checksums via __osPfsICsum. The last page reached is reported through
+ * lastPage so the caller can continue in the next bank. Returns 3 for an out-of-range start page, an
+ * __osPfsICsum error, or 0.
+ */
+s32 pfs_free_inode_chain(Obj *pfs, u16 *inodeTable, u8 startPage, u16 *dataSum, u8 bank, u16 *lastPage, s32 markStart)
 {
   
-  u16 id;
+  u16 pageId;
   s32 limit;
-  s32 r;
+  s32 result;
   s32 flag;
-  u16 i;
-  u16 *temp;
-  temp = (u16 *) (((u32) table_in) + (index * 2));
-  id = *temp;
-  if (id != 1)
+  u16 currentPage;
+  u16 *startEntry;
+  startEntry = (u16 *) (((u32) inodeTable) + (startPage * 2));
+  pageId = *startEntry;
+  if (pageId != 1)
   {
     limit = 1;
-    if (!(id >> 8))
+    if (!(pageId >> 8))
     {
-      limit = obj->unk60;
+      limit = pfs->unk60;
     }
   }
   else
   {
     limit = 1;
-    if (!arg4)
+    if (!bank)
     {
-      limit = obj->unk60;
+      limit = pfs->unk60;
     }
   }
-  if (((id & 0xFF) < limit) && (id != 1))
+  if (((pageId & 0xFF) < limit) && (pageId != 1))
   {
     return 3;
   }
-  *out = id;
-  if (mark == 1)
+  *lastPage = pageId;
+  if (markStart == 1)
   {
-    ((struct __rows_table_2 *) table_in)->e[index].m0 = 3;
+    ((struct __rows_table_2 *) inodeTable)->e[startPage].m0 = 3;
   }
-  flag = arg4;
-  r = __osPfsICsum(obj, index, arg3, flag);
-  if (r != 0)
+  flag = bank;
+  result = __osPfsICsum(pfs, startPage, dataSum, flag);
+  if (result != 0)
   {
-    return r;
+    return result;
   }
-  if (id != 1)
+  if (pageId != 1)
   {
-    if (id >= obj->unk60)
+    if (pageId >= pfs->unk60)
     {
       do
       {
-        i = id;
-        id = ((struct __rows_table_2 *) table_in)->e[(u8) i].m0;
-        ((struct __rows_table_2 *) table_in)->e[(u8) i].m0 = 3;
-        r = __osPfsICsum(obj, (u8) i, arg3, flag);
-        if (r != 0)
+        currentPage = pageId;
+        pageId = ((struct __rows_table_2 *) inodeTable)->e[(u8) currentPage].m0;
+        ((struct __rows_table_2 *) inodeTable)->e[(u8) currentPage].m0 = 3;
+        result = __osPfsICsum(pfs, (u8) currentPage, dataSum, flag);
+        if (result != 0)
         {
-          return r;
+          return result;
         }
       }
-      while (((id >> 8) == flag) && (id >= obj->unk60));
-      if ((id >= obj->unk60) && ((id >> 8) == flag))
+      while (((pageId >> 8) == flag) && (pageId >= pfs->unk60));
+      if ((pageId >= pfs->unk60) && ((pageId >> 8) == flag))
       {
-        ((struct __rows_table_2 *) table_in)->e[id & 0xFF].m0 = 3;
+        ((struct __rows_table_2 *) inodeTable)->e[pageId & 0xFF].m0 = 3;
       }
     }
-    *out = id;
+    *lastPage = pageId;
   }
   return 0;
 }

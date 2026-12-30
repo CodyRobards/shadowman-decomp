@@ -9,7 +9,7 @@ void transformVector(f32, f32, f32, void *, void *);
 M2C_UNK traceLineOfSight(f32 *, f32 *, f32, M2C_UNK);
 M2C_UNK func_80273868();
 M2C_UNK func_80273898();
-f32 func_802738C8(CameraVec, f32, f32);
+f32 find_ground_height(CameraVec, f32, f32);
 M2C_UNK actor_enter_state_3(void);
 s32 func_80276148();
 extern CameraProfile gWeaponInfo[];
@@ -55,7 +55,7 @@ void move_actor(f32 dx, f32 dy, f32 dz, s32 animFlags) {
         } else {
             M2C_FIELD(gActor, u8 *, 0x3E) = 0x28;
         }
-        groundY = func_802738C8(((PtrRec_D_8006A4FC *) gBody)->pos, dx, dz);
+        groundY = find_ground_height(((PtrRec_D_8006A4FC *) gBody)->pos, dx, dz);
         ctx = &gSweepState;
         if (M2C_FIELD(ctx, s32 *, 0x78) == 1) {
             if ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142B0) {

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C30D8();                            /* extern */
+M2C_UNK check_camera_ground_contact();                            /* extern */
 extern s16 D_80075546;
 
 void func_802C3CE4(void) {
     if (D_80075546 >= 0x15) {
-        func_802C30D8();
+        check_camera_ground_contact();
     }
 }
 

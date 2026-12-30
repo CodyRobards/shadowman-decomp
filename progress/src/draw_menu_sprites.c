@@ -25,7 +25,13 @@ typedef struct SprNode
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 void queue_sprite(s16, s16, s16, s16, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32);
-void draw_menu_sprites(s32 arg0, SprNode *node, short fade)
+/**
+ * Queue a menu screen's sprite list for drawing: walks the SprNode list, centres flag-bit-0 sprites
+ * horizontally on the 320-wide screen, scales position and size by screenScaleX/Y, caps each node's
+ * alpha by the fade amount, and queues it (with its palette only when the image flags say so). The
+ * menuState argument is unused here; update_and_draw_menu passes it to every menu draw helper.
+ */
+void draw_menu_sprites(s32 menuState, SprNode *node, short fade)
 {
   SprImg *img;
   s16 x;

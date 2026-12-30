@@ -6,7 +6,7 @@ typedef struct Node80296A28 {
 typedef struct { u8 r, g, b, a; } Color80296A28;
 typedef struct { s32 unk_0; s32 unk_4; } Pair80296A28;
 void *memBlockAllocZeroed(s32, s32, s32);
-void func_8029D51C();
+void init_trail_set();
 extern s8 gEmitterSoundActive;
 extern s32 D_80036B08;
 extern s32 D_80036B0C;
@@ -25,12 +25,12 @@ extern s32 gFlareCount;
 extern Node80296A28 *D_8007BB28;
 extern u8 D_8007BB30[];
 
-void func_80296A28(void) {
+void init_particle_and_flare_effects(void) {
     Node80296A28 *pool;
     s32 i;
     u8 *flags;
 
-    func_8029D51C();
+    init_trail_set();
     D_8007BAE0 = 0;
     gFlareCount = 0;
     gFlareEntries = memBlockAllocZeroed(0x708, 2, 0);

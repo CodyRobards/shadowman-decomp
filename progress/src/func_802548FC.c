@@ -18,7 +18,7 @@ void retire_actor(Actor *);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3f *);
 void set_flag(s32);
-void func_8026E82C(Vec3f *, s32);
+void set_level_spawn_arg_at(Vec3f *, s32);
 void set_object_spawn_arg(Obj *, s32);
 extern u32 D_8002D4B4;
 extern s32 D_8002DC40;
@@ -420,14 +420,14 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     case 1:
                     case 7:
                         door->open = 0;
-                        func_8026E82C(&door->pos, 0);
+                        set_level_spawn_arg_at(&door->pos, 0);
                         break;
                     case 4:
                         door->open = 0;
                         door->t = 0.0f;
                         door->state = 2;
                         SOUND(SDEF->m6);
-                        func_8026E82C(&door->pos, 2);
+                        set_level_spawn_arg_at(&door->pos, 2);
                         break;
                     }
                 } else {
@@ -435,7 +435,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     case 2:
                     case 7:
                         door->open = 1;
-                        func_8026E82C(&door->pos, 1);
+                        set_level_spawn_arg_at(&door->pos, 1);
                         break;
                     case 5:
                     case 8:
@@ -443,7 +443,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                         door->t = 0.0f;
                         door->state = 2;
                         SOUND(SDEF->m6);
-                        func_8026E82C(&door->pos, 2);
+                        set_level_spawn_arg_at(&door->pos, 2);
                         break;
                     case 9:
                         door->t = 0.0f;
@@ -456,7 +456,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 door->open = 0;
                 door->t = 0.0f;
                 door->state = 2;
-                func_8026E82C(&door->pos, 2);
+                set_level_spawn_arg_at(&door->pos, 2);
             }
             break;
         case 13:
@@ -478,7 +478,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     switch (D_8002D4B4) {
                     case 1:
                         door->open = 0;
-                        func_8026E82C(&door->pos, 2);
+                        set_level_spawn_arg_at(&door->pos, 2);
                         break;
                     }
                 } else {
@@ -486,17 +486,17 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     case 2:
                     case 7:
                         door->open = 1;
-                        func_8026E82C(&door->pos, 3);
+                        set_level_spawn_arg_at(&door->pos, 3);
                         break;
                     case 6:
                     case 8:
                         door->state = 4;
-                        func_8026E82C(&door->pos, 0);
+                        set_level_spawn_arg_at(&door->pos, 0);
                         break;
                     case 3:
                         door->state = 4;
                         door->open = 1;
-                        func_8026E82C(&door->pos, 1);
+                        set_level_spawn_arg_at(&door->pos, 1);
                         break;
                     }
                 }
@@ -532,26 +532,26 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 if (door->open) {
                     if (D_8002D4B4 == 1 || D_8002D4B4 == 7 || D_8002D4B4 == 4) {
                         door->open = 0;
-                        func_8026E82C(&door->pos, 2);
+                        set_level_spawn_arg_at(&door->pos, 2);
                     }
                 } else {
                     switch (D_8002D4B4) {
                     case 2:
                     case 7:
                         door->open = 1;
-                        func_8026E82C(&door->pos, 3);
+                        set_level_spawn_arg_at(&door->pos, 3);
                         break;
                     case 3:
                         door->open = 1;
                         door->state = 4;
                         door->t = 1.0f;
-                        func_8026E82C(&door->pos, 1);
+                        set_level_spawn_arg_at(&door->pos, 1);
                         break;
                     case 6:
                     case 8:
                         door->state = 4;
                         door->t = 1.0f;
-                        func_8026E82C(&door->pos, 0);
+                        set_level_spawn_arg_at(&door->pos, 0);
                         break;
                     }
                 }
@@ -561,7 +561,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                 distance_between_points(&gCameraPos, &door->pos) > 200.0f && !(near & 0xFF)) {
                 door->state = 4;
                 door->t = 1.0f;
-                func_8026E82C(&door->pos, 0);
+                set_level_spawn_arg_at(&door->pos, 0);
             }
             break;
         case 4:
@@ -579,12 +579,12 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     case 1:
                     case 7:
                         door->open = 0;
-                        func_8026E82C(&door->pos, 0);
+                        set_level_spawn_arg_at(&door->pos, 0);
                         break;
                     case 4:
                         door->open = 0;
                         door->state = 2;
-                        func_8026E82C(&door->pos, 2);
+                        set_level_spawn_arg_at(&door->pos, 2);
                         break;
                     }
                 } else {
@@ -592,14 +592,14 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
                     case 2:
                     case 7:
                         door->open = 1;
-                        func_8026E82C(&door->pos, 0);
+                        set_level_spawn_arg_at(&door->pos, 0);
                         break;
                     case 1:
                     case 4:
                     case 8:
                         door->open = 0;
                         door->state = 2;
-                        func_8026E82C(&door->pos, 2);
+                        set_level_spawn_arg_at(&door->pos, 2);
                         break;
                     }
                 }
@@ -607,7 +607,7 @@ if (obj->m7A & 2) { door->state = 3; anim->frame = ADEF->mC; anim->tick = 0; } e
             } else if (near & 0xFF) {
                 door->open = 0;
                 door->state = 2;
-                func_8026E82C(&door->pos, 2);
+                set_level_spawn_arg_at(&door->pos, 2);
             }
             break;
         }

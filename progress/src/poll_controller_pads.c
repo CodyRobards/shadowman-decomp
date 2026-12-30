@@ -16,9 +16,16 @@ extern u8 D_8005901C[];
 s32 func_80118570(s32);
 s32 sendMessage(void *, void *, s32);
 
-void func_80221EF0(void) {
+/**
+ * Per-frame controller poll called from the main loop: copies the freshly read controller data (next)
+ * into cur with interrupts disabled (func_80118570 saves/restores the status register), folds
+ * analog-stick deflections past +/-0x1F into dpad-style bits 0x10000-0x80000, updates each pad's held
+ * and just-pressed buttons, then posts the two D_80058EF0 messages to the D_8005901C queue to request
+ * the next read.
+ */
+void poll_controller_pads(void) {
     s32 mask;
-    s32 i;
+    s32 padIndex;
     s32 buttons;
 
     mask = func_80118570(1);
@@ -26,20 +33,20 @@ void func_80221EF0(void) {
     *(struct Pa { ContPad p[4]; } *)gPadState.cur.pad = *(struct Pa *)gPadState.next.pad;
     func_80118570(mask);
 
-    for (i = 0; i < 4; i++) {
-        buttons = gPadState.cur.pad[i].button;
-        if (gPadState.cur.pad[i].stick_x >= 0x1F) {
+    for (padIndex = 0; padIndex < 4; padIndex++) {
+        buttons = gPadState.cur.pad[padIndex].button;
+        if (gPadState.cur.pad[padIndex].stick_x >= 0x1F) {
             buttons |= 0x20000;
-        } else if (gPadState.cur.pad[i].stick_x < -0x1E) {
+        } else if (gPadState.cur.pad[padIndex].stick_x < -0x1E) {
             buttons |= 0x10000;
         }
-        if (gPadState.cur.pad[i].stick_y >= 0x1F) {
+        if (gPadState.cur.pad[padIndex].stick_y >= 0x1F) {
             buttons |= 0x40000;
-        } else if (gPadState.cur.pad[i].stick_y < -0x1E) {
+        } else if (gPadState.cur.pad[padIndex].stick_y < -0x1E) {
             buttons |= 0x80000;
         }
-        gPadState.pressed[i] = buttons & ~gPadState.held[i];
-        gPadState.held[i] = buttons;
+        gPadState.pressed[padIndex] = buttons & ~gPadState.held[padIndex];
+        gPadState.held[padIndex] = buttons;
     }
     sendMessage(D_8005901C, D_80058EF0, 1);
     sendMessage(D_8005901C, D_80058EF0 + 0xC, 1);

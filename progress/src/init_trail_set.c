@@ -18,7 +18,7 @@ extern void *gTrailSet;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x14, 0x18, 0x28, 0x2c], gap at: 0x1c. */
-void func_8029D51C(void) {
+void init_trail_set(void) {
     f32 temp_fs0;
     f32 temp_fs0f;
     s32 var_s1;

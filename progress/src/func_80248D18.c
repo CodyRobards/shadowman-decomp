@@ -65,7 +65,7 @@ void func_80247600(Object48D18 *);
 void func_80248C84(void);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(void *);
-void func_8026E82C(void *, s32);
+void set_level_spawn_arg_at(void *, s32);
 void reload_current_scene(void);
 void start_level_entry(s32);
 
@@ -159,7 +159,7 @@ modeZero:
             state->selection = 0;
             state->active = 0;
             state->mode = 1;
-            func_8026E82C(ACTOR_POS(state->actors[0]), 0);
+            set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), 0);
             state->owner = actor;
         } else {
             player->time = endTime48D18();
@@ -200,7 +200,7 @@ modeOne:
             handle = playSound(0x160, (s32)position_1, 1);
             selection = 0; 
             D_80072C20 = handle;
-            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), selection);
             break;
             }
             if (state->actors[0]->player->mode == 0) {
@@ -218,7 +218,7 @@ modeOne:
                 handle = playSound(0x160, (s32)position_2, 1);
                 selection = 1;
                 D_80072C20 = handle;
-            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), selection);
             break;
             }
             if (state->actors[1]->player->mode == 0) {
@@ -236,7 +236,7 @@ modeOne:
             handle = playSound(0x160, (s32)position_3, 1);
             selection = 1;
             D_80072C20 = handle;
-            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), selection);
             break;
 
         case 4:
@@ -248,7 +248,7 @@ modeOne:
             handle = playSound(0x160, (s32)__repair_phase_position, 1);
             selection = 0; 
             D_80072C20 = handle;
-            func_8026E82C(ACTOR_POS(state->actors[0]), selection);
+            set_level_spawn_arg_at(ACTOR_POS(state->actors[0]), selection);
             break;
         }
         actor->trigger = 0;

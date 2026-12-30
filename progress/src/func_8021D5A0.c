@@ -39,7 +39,7 @@ extern void func_80220A84(void);
 extern void render_sprite_queue(void);
 extern void draw_string_at(void *, char *, s32, s32, s32, s32, s32, s32);
 extern void draw_centered_text(void *, char *, s32, s32, s32, s32, s32);
-extern void func_80221EF0(void);
+extern void poll_controller_pads(void);
 extern void func_802226C4(s32);
 extern void func_80222A14(void);
 extern void flush_pending_other_mode_l(s32);
@@ -98,7 +98,7 @@ void func_8021D5A0(void)
         func_8021E2EC();
         func_80220A84();
         func_8021F1E0();
-        func_80221EF0();
+        poll_controller_pads();
         D_80052760 = 0;
         gPendingOtherModeLMask &= ~0x3F;
 
