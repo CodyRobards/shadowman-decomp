@@ -1,7 +1,7 @@
 extern s32 receiveMessage(s32, s32 *, s32);
 extern s32 sendMessage(s32 *, s32 *, s32);
 extern s32 D_8002D1A8[];
-extern s32 D_8005901C;
+extern s32 gSineToggleQueue;
 
 s32 func_8022B588(s32 arg0) {
     s32 sp10;
@@ -9,7 +9,7 @@ s32 func_8022B588(s32 arg0) {
 
     p = D_8002D1A8;
     p[1] = arg0;
-    sendMessage(&D_8005901C, D_8002D1A8, 1);
+    sendMessage(&gSineToggleQueue, D_8002D1A8, 1);
     receiveMessage(arg0, &sp10, 1);
     p[1] = 0;
     return sp10 == 0;

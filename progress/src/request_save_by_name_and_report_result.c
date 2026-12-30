@@ -10,7 +10,7 @@ s32 mapSaveReply(s32);
 void reportResult(void *, s32);
 void saveGameData(void *);
 extern u8 gSaveMenuState[];
-extern u8 D_8005901C[];
+extern u8 gSineToggleQueue[];
 extern u8 D_80046380[];
 extern u8 D_002D6DB4[];
 extern PakSaveIoRequest gSaveRequest;
@@ -43,7 +43,7 @@ void request_save_by_name_and_report_result(void *saveMenu) {
         u8 *replyBytes = pakReply.statusBytes;
         gSaveRequest.resp = replyBytes;
         gSaveRequest.addr = 0x4900;
-        sendMessage(D_8005901C, D_80046380, 1);
+        sendMessage(gSineToggleQueue, D_80046380, 1);
         receiveMessage(gSaveMenuState, &pakReply.msg, 1);
         gSaveRequest.replyByte = replyBytes[3];
     }

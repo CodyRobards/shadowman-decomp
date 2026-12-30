@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80104980(s16, s32, s32, M2C_UNK *);    /* extern */
+M2C_UNK unpack_archive_entry_sync(s16, s32, s32, M2C_UNK *);    /* extern */
 s32 asset_length(s32, s16);                        /* extern */
 s32 alloc_zeroed_memory(s32);                             /* extern */
 extern s32 menuAssetBase;
@@ -56,7 +56,7 @@ void load_menu_asset_list(void *assetListHead) {
                     assetBuffer = alloc_zeroed_memory(asset_length(M2C_FIELD(assetDesc, s32 *, 0), M2C_FIELD(assetDesc, s16 *, 4)));
                     loadDest = assetBuffer;
                 }
-                func_80104980(M2C_FIELD(assetDesc, s16 *, 4), loadDest, M2C_FIELD(assetDesc, s32 *, 0), &gEntryUnpackReplyQueue);
+                unpack_archive_entry_sync(M2C_FIELD(assetDesc, s16 *, 4), loadDest, M2C_FIELD(assetDesc, s32 *, 0), &gEntryUnpackReplyQueue);
                 if (M2C_FIELD(assetDesc, u16 *, 0xE) & 1) {
                     M2C_FIELD(assetDesc, s32 *, 0x14) = assetBuffer;
                     if (M2C_FIELD(assetDesc, s16 *, 0xC) == 1) {

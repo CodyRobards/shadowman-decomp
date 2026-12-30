@@ -1,4 +1,4 @@
-extern s32 D_8005901C, D_80046380, gSaveMenuState, D_8007E03C, D_8007E050, D_8007E058, gSaveMenuList;
+extern s32 gSineToggleQueue, D_80046380, gSaveMenuState, D_8007E03C, D_8007E050, D_8007E058, gSaveMenuList;
 s32 receiveMessage(void *, s32 *, s32);
 s32 sendMessage(void *, void *, s32);
 s32 reportResult(s32, s32);
@@ -14,7 +14,7 @@ void wait_for_pak_reply_and_report_result(s32 saveMenu) {
     s32 replyStatus;
     s32 result;
 
-    sendMessage(&D_8005901C, &D_80046380, 1);
+    sendMessage(&gSineToggleQueue, &D_80046380, 1);
     receiveMessage(&gSaveMenuState, &replyStatus, 1);
     switch (mapSaveReply(replyStatus)) {
     case 2:

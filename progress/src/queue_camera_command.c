@@ -2,7 +2,7 @@ typedef struct { s32 a; s32 b; s32 c; f32 x, y, z; } Ent;
 extern s32 sendMessage(void *, void *, s32);
 extern s32 D_8002D1CC;
 extern Ent D_800596F0[];
-extern u8 D_80059738[];
+extern u8 gSineOnOffState[];
 extern u16 gCameraMotionMode;
 
 void queue_camera_command(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
@@ -18,7 +18,7 @@ void queue_camera_command(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
         e->x = arg1;
         e->y = arg2;
         e->z = arg3;
-        sendMessage(D_80059738, e, 1);
+        sendMessage(gSineOnOffState, e, 1);
         *p = (*p + 1) % 3;
     }
 }

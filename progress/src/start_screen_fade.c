@@ -1,4 +1,4 @@
-s32 func_80104980(s32, s32, s32 *, s32 *);
+s32 unpack_archive_entry_sync(s32, s32, s32 *, s32 *);
 s32 asset_length(s32 *, s32);
 s32 free_texture_heap_slots_for_owner(s32);
 s32 alloc_zeroed_memory(s32);
@@ -28,7 +28,7 @@ void start_screen_fade(s32 mode, s16 duration, s8 red, s8 green, s8 blue) {
             if ((*(s32 *)((s8 *)&gScreenFadeState + 0xC)) == 0) {
                 s32 t = alloc_zeroed_memory(asset_length(&gMenuArchive, 0x3A));
                 (*(s32 *)((s8 *)&gScreenFadeState + 0xC)) = t;
-                func_80104980(0x3A, t, &gMenuArchive, &gEntryUnpackReplyQueue);
+                unpack_archive_entry_sync(0x3A, t, &gMenuArchive, &gEntryUnpackReplyQueue);
             }
         } else if ((*(s32 *)((s8 *)&gScreenFadeState + 0xC)) != 0) {
             free_texture_heap_slots_for_owner((*(s32 *)((s8 *)&gScreenFadeState + 0xC)));

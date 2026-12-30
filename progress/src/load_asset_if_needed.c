@@ -22,7 +22,7 @@ extern AssetSlot gModelCacheEntries[];
 s32 asset_length(void *, s16);
 void *heap_allocate_blocks(s32, u16);
 void func_80230D28(AssetSlot *, void **);
-void func_80104980(s16, void *, void *, void *);
+void unpack_archive_entry_sync(s16, void *, void *, void *);
 u8 evict_oldest_model_entry(void);
 
 /**
@@ -46,7 +46,7 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
         func_80230D28(&gModelCacheEntries[assetId], outData);
         if (assetEntries != NULL) {
             *outData = assetEntries;
-            func_80104980(assetId, assetEntries, gModelArchive, gEntryUnpackReplyQueue);
+            unpack_archive_entry_sync(assetId, assetEntries, gModelArchive, gEntryUnpackReplyQueue);
             D_8002C1B4 = assetEntries->data >> 4;
             for (entryIndex = 0; entryIndex < D_8002C1B4; entryIndex++) {
                 if (assetEntries[entryIndex].data != 0) {

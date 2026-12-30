@@ -6,7 +6,7 @@ extern A *gBody;
 extern B *gActor;
 extern C gWeaponInfo[];
 #define D_214758 (*(f32 *)0x214758)
-extern u8 D_8006A58B;
+extern u8 gTraceResultByte;
 void traceLineOfSight(f32 *, f32 *, f32, s32);
 
 u8 func_8027D840(void) {
@@ -19,6 +19,6 @@ u8 func_8027D840(void) {
     sp20[1] = gBody->y + gWeaponInfo[gActor->idx].off + D_214758;
     sp20[2] = gBody->z;
     traceLineOfSight(sp20, sp10, 40.0f, 3);
-    return D_8006A58B;
+    return gTraceResultByte;
 }
 

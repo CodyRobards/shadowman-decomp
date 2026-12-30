@@ -1,5 +1,5 @@
 void *__allocParam();
-s32 func_80110A10(void *, s32);
+s32 samples_for_duration(void *, s32);
 
 typedef struct Filter { char pad[8]; void (*setParam)(void *, s32, void *); } Filter;
 typedef struct PVoice { char pad0[0xC]; Filter *channelKnob; char pad[0xC8]; s32 offset; } PVoice;
@@ -21,7 +21,7 @@ void alSynSetVolume(Synth *synth, Voice *v, s16 volume, s32 t)
             update->type = 0xB;
             update->data = volume;
             update->delta = now + delta;
-            update->moredata = func_80110A10(synth, t);
+            update->moredata = samples_for_duration(synth, t);
             update->next = 0;
             f = v->pvoice->channelKnob;
             (*f->setParam)(f, 3, update);

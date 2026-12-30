@@ -21,7 +21,7 @@ void func_8022B588(s32 *);
 void flush_menu_backdrop_cache(void);
 s32 load_relocated_archive_entry(s32 *, s32, s32);
 u32 asset_length(s32 *, s32);
-void func_80104980(s32, s32, s32 *, s32 *);
+void unpack_archive_entry_sync(s32, s32, s32 *, s32 *);
 s32 flag_is_set(s16);
 inline static u8 inline_fn(u8 arg0)
 {
@@ -60,8 +60,8 @@ void init_level_select_menu(void)
   menuPreviewFlip = 0;
   menuPreviewStep = asset_length(&gMenuArchive, 0x4D);
   menuPreviewBase = menuIconPal + ((asset_length(&gMenuArchive, 5) >> 2) * 4);
-  func_80104980((entryIndex = 0, 0x4D), menuPreviewBase, &gMenuArchive, &gEntryUnpackReplyQueue);
-  func_80104980(0x4C, menuAssetBase, &gMenuArchive, &gEntryUnpackReplyQueue);
+  unpack_archive_entry_sync((entryIndex = 0, 0x4D), menuPreviewBase, &gMenuArchive, &gEntryUnpackReplyQueue);
+  unpack_archive_entry_sync(0x4C, menuAssetBase, &gMenuArchive, &gEntryUnpackReplyQueue);
   effectStateBytes = (s8 *) (&gEffectState);
   entryCursor = (s8 *) (&menuEntries);
   init_entry:

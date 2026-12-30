@@ -1,6 +1,6 @@
 extern s32 traceLineOfSight(f32 *, f32 *, f32, s32);
 extern void *gBody;
-extern u8 D_8006A58B;
+extern u8 gTraceResultByte;
 extern s32 gCamera;
 
 u8 func_8029001C(void) {
@@ -16,5 +16,5 @@ u8 func_8029001C(void) {
     sp20[1] = (*(f32 *)((char *)(gBody) + 0x28));
     sp20[2] = (*(f32 *)((char *)(gBody) + 0x2C));
     traceLineOfSight(sp20, sp10, 20.0f, 1);
-    return D_8006A58B;
+    return gTraceResultByte;
 }

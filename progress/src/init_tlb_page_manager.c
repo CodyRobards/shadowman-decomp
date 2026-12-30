@@ -33,7 +33,7 @@ void link_list_node(void *, void *);
 void set_tlb_entry(s32, s32, s32, s32, s32, s32);
 void sendMessage(void *, void *, s32);
 void invalidate_dcache(u32, u32);
-void func_80118410(u32, u32);
+void invalidate_icache(u32, u32);
 void osCreateMesgQueue(void *, void *, s32);
 void osWritebackDCacheAll(void);
 extern u32 gRamSize;
@@ -83,7 +83,7 @@ void init_tlb_page_manager(void) {
     }
     osWritebackDCacheAll();
     invalidate_dcache(0x80000000, 0x800000);
-    func_80118410(0x80000000, 0x800000);
+    invalidate_icache(0x80000000, 0x800000);
     for (i = 0; i < 8; i++) {
         sendMessage(gTlbPageManager.freeEntryQueue, &gTlbPageManager.entries[i], 1);
     }

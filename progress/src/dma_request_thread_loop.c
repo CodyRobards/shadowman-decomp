@@ -2,7 +2,7 @@ s32 post_dma_transfer();
 s32 receiveMessage();
 s32 sendMessage();
 s32 invalidate_dcache();
-s32 func_80118410();
+s32 invalidate_icache();
 s32 osCreateMesgQueue();
 extern char D_8004C680[];
 extern char D_80080000[];
@@ -49,7 +49,7 @@ void dma_request_thread_loop(void)
       }
       while (0);
       invalidate_dcache(((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, 0x1000);
-      func_80118410(((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, 0x1000);
+      invalidate_icache(((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, 0x1000);
     }
     ((__repair_record_sp54*)sp54)->field_0 = 1;
     sendMessage(D_8004C680 - 0x1234, sp54, 1);

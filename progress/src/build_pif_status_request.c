@@ -1,4 +1,4 @@
-extern s32 D_8004EE28[];
+extern s32 gPifRamLastChannelWord[];
 extern u8 gControllerCount;
 extern s32 gPifRam[];
 typedef struct { u8 b[8]; } Buf8;
@@ -13,7 +13,7 @@ void build_pif_status_request(u8 arg0)
     s32 *q;
 
     i = 14;
-    p = D_8004EE28;
+    p = gPifRamLastChannelWord;
     do {
         *p = 0;
         p--;

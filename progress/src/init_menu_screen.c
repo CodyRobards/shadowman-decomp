@@ -1,4 +1,4 @@
-s32 func_80104980(s32, s32, s32 *, s32 *);
+s32 unpack_archive_entry_sync(s32, s32, s32 *, s32 *);
 s32 stop_sound(s32);
 s32 waitPiDmaDone();
 s32 flush_menu_backdrop_cache();
@@ -111,7 +111,7 @@ void init_menu_screen(void)
     gCurrentView = &D_25DF9C;
     flush_menu_backdrop_cache();
     D_80074C20 = load_relocated_archive_entry(&gMenuArchive, 1, menuAssetBase + 0x12E00);
-    func_80104980(0x4B, menuAssetBase, &gMenuArchive, &gEntryUnpackReplyQueue);
+    unpack_archive_entry_sync(0x4B, menuAssetBase, &gMenuArchive, &gEntryUnpackReplyQueue);
     set_menu_level_mode();
     {
         LevelRow *row = (LevelRow *)gLevels;

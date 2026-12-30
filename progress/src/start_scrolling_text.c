@@ -13,7 +13,7 @@ extern s32 gEntryUnpackReplyQueue;
 extern s8 D_8007DB7E;
 
 s32 allocZeroedBlock(s32, s32, s32);
-s32 func_80104980(s16, s32, s32, s32 *);
+s32 unpack_archive_entry_sync(s16, s32, s32, s32 *);
 s32 asset_length(s32, s16);
 s32 func_80221E98(s32, u16);
 void reset_text_line_queue(void);
@@ -40,7 +40,7 @@ void start_scrolling_text(s32 archive, s16 textEntry)
     textBuffer = allocZeroedBlock(asset_length(archive, textEntry) + 1, 2, 0);
     state = (ScrollingTextStateInit *)&gScrollingTextState;
     state->text = textBuffer;
-    func_80104980(textEntry, textBuffer, archive, &gEntryUnpackReplyQueue);
+    unpack_archive_entry_sync(textEntry, textBuffer, archive, &gEntryUnpackReplyQueue);
     state->textBase = textBuffer;
     state->fadeStarted = 0;
     state->text = textBuffer;

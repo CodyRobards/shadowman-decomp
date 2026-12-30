@@ -509,7 +509,9 @@ typedef struct {
     u8 mode;
     u8 pad39[2];
     u8 attackType;
-    u8 pad3C[8];
+    u8 pad3C[4];
+    u8 weaponIndex;
+    u8 pad41[3];
     s32 flags44;
     s32 flags48;
     u8 pad4C[0x70 - 0x4C];

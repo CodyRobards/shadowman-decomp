@@ -35,6 +35,14 @@ inline static u32 f2u(f32 f)
   return r;
 }
 
+/**
+ * Records the current actor's aim points once per aim: if flag bit 0x400 on gActor is clear, copies
+ * the first vector argument to the vector at actor+0xE4 and the second to the vector at actor+0xF0,
+ * stores the low byte of the unsigned conversion of the float argument at actor+0x7C, clears the byte
+ * at actor+0x53, and sets flag 0x400 so the points are not recorded again until it is cleared. Callers
+ * (try_record_actor_aim, record_actor_aim_from_body_offset) build the origin just above the actor body
+ * and the target from the camera or a body-space offset.
+ */
 void record_actor_aim_points(V a, V b, f32 a6)
 {
   T *t = gActor;

@@ -12,18 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80107424(void *arg0, void *arg1) {
-    void *temp_v0;
-
-    M2C_FIELD(arg1, s32 *, 4) = 0;
-    M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0);
-    temp_v0 = M2C_FIELD(arg0, void **, 0);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, void **, 4) = arg1;
-    }
-    M2C_FIELD(arg0, void **, 0) = arg1;
-    if (M2C_FIELD(arg0, void **, 4) == NULL) {
-        M2C_FIELD(arg0, void **, 4) = arg1;
-    }
+s32 samples_for_duration(void *arg0, s32 arg1) {
+    return (s32) (((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44) * *(f32 *)0x102168) + *(f32 *)0x10216C) & ~0xF;
 }
 

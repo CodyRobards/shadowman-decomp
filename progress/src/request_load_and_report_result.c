@@ -6,7 +6,7 @@ M2C_UNK reportResult(s32, s32);
 M2C_UNK loadGameData(s32, s32);
 u32 mapSaveReply(s32);
 extern M2C_UNK D_80046380;
-extern M2C_UNK D_8005901C;
+extern M2C_UNK gSineToggleQueue;
 extern M2C_UNK gSaveRequest;
 extern M2C_UNK gSaveMenuState;
 extern s32 D_8007E03C;
@@ -30,7 +30,7 @@ void request_load_and_report_result(s32 saveMenu) {
     *(s32 *)((s8 *)&gSaveRequest + 0xC) = 0;
     *(s32 *)((s8 *)&gSaveRequest + 8) = 0x4900;
     *(s32 *)((s8 *)&gSaveRequest + 0x14) = saveBuffer;
-    sendMessage(&D_8005901C, &D_80046380, 1, 0x4900);
+    sendMessage(&gSineToggleQueue, &D_80046380, 1, 0x4900);
     receiveMessage(&gSaveMenuState, &replyStatus, 1);
     resultCode = mapSaveReply(replyStatus);
     switch (resultCode) {

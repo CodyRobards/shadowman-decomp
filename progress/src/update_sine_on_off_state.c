@@ -11,10 +11,10 @@ typedef struct {
     f32 step;
     f32 phase;
 } S59738;
-extern S59738 D_80059738;
-extern u8 D_8005901C[];
-extern u8 D_8002D1B4[];
-extern u8 D_8002D1C0[];
+extern S59738 gSineOnOffState;
+extern u8 gSineToggleQueue[];
+extern u8 gSineOnMessage[];
+extern u8 gSineOffMessage[];
 f32 math_sin(f32);
 s32 sendMessage();
 
@@ -26,38 +26,38 @@ s32 sendMessage();
  * at or past either end of its range, else 0.
  */
 s32 update_sine_on_off_state(void) {
-    S59738 *s = &D_80059738;
+    S59738 *s = &gSineOnOffState;
 
     if (s->state) {
         if (s->timer-- <= 0) {
             s->state = 0;
             s->timer = s->offTime - math_sin(s->phase) * s->offTime;
-            sendMessage(D_8005901C, D_8002D1C0, 1);
+            sendMessage(gSineToggleQueue, gSineOffMessage, 1);
             s->phase += s->step;
         }
     } else {
         if (s->timer-- <= 0) {
             s->state = 1;
             s->timer = math_sin(s->phase) * s->onTime;
-            sendMessage(D_8005901C, D_8002D1B4, 1);
+            sendMessage(gSineToggleQueue, gSineOnMessage, 1);
             s->phase += s->step;
         }
     }
-    s = &D_80059738;
+    s = &gSineOnOffState;
     if (s->phase >= *(f32 *)0x201E5C && s->mode == 2) {
         s->phase = *(f32 *)0x201E5C - s->step;
         s->step = -s->step;
         if (!s->state) {
             s->state = 1;
-            sendMessage(D_8005901C, D_8002D1B4, 1);
+            sendMessage(gSineToggleQueue, gSineOnMessage, 1);
             s->timer = math_sin(s->phase) * s->onTime;
         } else {
             s->state = 0;
-            sendMessage(D_8005901C, D_8002D1C0, 1);
+            sendMessage(gSineToggleQueue, gSineOffMessage, 1);
             s->timer = s->offTime - math_sin(s->phase) * s->offTime;
         }
     }
-    if (D_80059738.phase >= *(f32 *)0x201E60 || D_80059738.phase <= 0.0f) {
+    if (gSineOnOffState.phase >= *(f32 *)0x201E60 || gSineOnOffState.phase <= 0.0f) {
         return 1;
     }
     return 0;

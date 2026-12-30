@@ -12,7 +12,7 @@ typedef struct {
 
 extern ContState gPadState;
 extern u8 gPadThreadMessages[];
-extern u8 D_8005901C[];
+extern u8 gSineToggleQueue[];
 s32 set_interrupt_mask(s32);
 s32 sendMessage(void *, void *, s32);
 
@@ -20,7 +20,7 @@ s32 sendMessage(void *, void *, s32);
  * Per-frame controller poll called from the main loop: copies the freshly read controller data (next)
  * into cur with interrupts disabled (set_interrupt_mask saves/restores the status register), folds
  * analog-stick deflections past +/-0x1F into dpad-style bits 0x10000-0x80000, updates each pad's held
- * and just-pressed buttons, then posts the two gPadThreadMessages messages to the D_8005901C queue to request
+ * and just-pressed buttons, then posts the two gPadThreadMessages messages to the gSineToggleQueue queue to request
  * the next read.
  */
 void poll_controller_pads(void) {
@@ -48,7 +48,7 @@ void poll_controller_pads(void) {
         gPadState.pressed[padIndex] = buttons & ~gPadState.held[padIndex];
         gPadState.held[padIndex] = buttons;
     }
-    sendMessage(D_8005901C, gPadThreadMessages, 1);
-    sendMessage(D_8005901C, gPadThreadMessages + 0xC, 1);
+    sendMessage(gSineToggleQueue, gPadThreadMessages, 1);
+    sendMessage(gSineToggleQueue, gPadThreadMessages + 0xC, 1);
 }
 

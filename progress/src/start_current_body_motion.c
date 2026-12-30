@@ -60,8 +60,8 @@ extern s32 D_8002D4B4;
 extern s32 D_800312D0;
 extern void *gBody;
 extern void *gActor;
-extern ActorObject *D_8007B0B0;
-extern BodyObject *D_8007B0B4;
+extern ActorObject *gCurrentBodyActor;
+extern BodyObject *gCurrentBodyObject;
 
 /* Starts motion on the current body when the child actor's mode (+0x7A)
  * reaches 3 (and flag 0x8A is clear). The actor's motion state has all
@@ -91,56 +91,56 @@ void start_current_body_motion(MotionEntry *entry) {
     spawnMode = D_8002D4B4;
     switch (spawnMode) {
     case 0:
-        actor0 = D_8007B0B0;
+        actor0 = gCurrentBodyActor;
         actor0->motionState->motionData = &D_800312D0;
         actor0->motionState->slot2Motion = -1;
         actor0->motionState->slot1Motion = -1;
         actor0->motionState->slot0Motion = -1;
-        start_motion(D_8007B0B4, actor0->motionState, 0, 10, 10, 2);
-        D_8007B0B0->status90 = 0;
-        D_8007B0B0->motionState->flags &= 0xFFFD;
+        start_motion(gCurrentBodyObject, actor0->motionState, 0, 10, 10, 2);
+        gCurrentBodyActor->status90 = 0;
+        gCurrentBodyActor->motionState->flags &= 0xFFFD;
         childActor = entry->child;
-        D_8007B0B4->position = childActor->position;
-        D_8007B0B4->homePosition = childActor->position;
-        D_8007B0B4->rotation = childActor->rotation;
-        update_object_rotation_matrix(D_8007B0B4);
-        gBody = D_8007B0B4;
-        gActor = D_8007B0B0;
+        gCurrentBodyObject->position = childActor->position;
+        gCurrentBodyObject->homePosition = childActor->position;
+        gCurrentBodyObject->rotation = childActor->rotation;
+        update_object_rotation_matrix(gCurrentBodyObject);
+        gBody = gCurrentBodyObject;
+        gActor = gCurrentBodyActor;
         func_80273BCC();
-        body = D_8007B0B4;
+        body = gCurrentBodyObject;
         body->subObj->fC = 0;
         body->subObj->fE = 0;
         body->subObj->f10 = 0;
         update_object_rotation_matrix(body);
-        D_8007B0B0->stateA6 = 0x8C;
-        D_8007B0B0->subState9A = 1;
+        gCurrentBodyActor->stateA6 = 0x8C;
+        gCurrentBodyActor->subState9A = 1;
         break;
     case 1:
-        actor1 = D_8007B0B0;
+        actor1 = gCurrentBodyActor;
         actor1->motionState->motionData = &D_800312D0;
         actor1->motionState->slot2Motion = -1;
         actor1->motionState->slot1Motion = -1;
         actor1->motionState->slot0Motion = -1;
-        start_motion(D_8007B0B4, actor1->motionState, 1, 10, 10, 2);
-        D_8007B0B0->status90 = spawnMode;
-        D_8007B0B0->motionState->flags &= 0xFFFD;
+        start_motion(gCurrentBodyObject, actor1->motionState, 1, 10, 10, 2);
+        gCurrentBodyActor->status90 = spawnMode;
+        gCurrentBodyActor->motionState->flags &= 0xFFFD;
         spawnPos = D_2142E8;
         spawnRot = D_2142F4;
-        D_8007B0B4->position = spawnPos;
-        D_8007B0B4->homePosition = spawnPos;
-        D_8007B0B4->rotation = spawnRot;
-        update_object_rotation_matrix(D_8007B0B4);
-        body = D_8007B0B4;
+        gCurrentBodyObject->position = spawnPos;
+        gCurrentBodyObject->homePosition = spawnPos;
+        gCurrentBodyObject->rotation = spawnRot;
+        update_object_rotation_matrix(gCurrentBodyObject);
+        body = gCurrentBodyObject;
         body->subObj->fC = 0;
         gBody = body;
         body->subObj->fE = 0;
-        gActor = D_8007B0B0;
+        gActor = gCurrentBodyActor;
         body->subObj->f10 = 0;
         update_object_rotation_matrix(body);
-        D_8007B0B0->stateA6 = 0x8C;
-        D_8007B0B0->subState9A = 2;
-        if (D_8007B0B4->teamId != 8) {
-            move_node_to_team_list(D_8007B0B4->teamNode, 8);
+        gCurrentBodyActor->stateA6 = 0x8C;
+        gCurrentBodyActor->subState9A = 2;
+        if (gCurrentBodyObject->teamId != 8) {
+            move_node_to_team_list(gCurrentBodyObject->teamNode, 8);
         }
         break;
     }

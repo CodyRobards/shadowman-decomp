@@ -8,7 +8,7 @@ extern PakBuffers2BC gSaveMenuItemTable;
 extern PakRequest2BC gSaveRequest;
 extern u8 D_80046380[];
 extern s8 D_8004638C;
-extern u8 D_8005901C[];
+extern u8 gSineToggleQueue[];
 extern s8 gSaveMenuActive;
 extern SaveScanState2BC gSaveMenuState;
 s32 sendMessage(void *, void *, s32);
@@ -38,7 +38,7 @@ void open_save_menu(MenuStack2BC *menuStack) {
     gSaveMenuItemTable.buf4B0 = (s32)(D_8007DB68->data + 0x4B0);
     gSaveRequest.type = 0;
     gSaveRequest.slotIndex = 0;
-    sendMessage(D_8005901C, D_80046380, 1);
+    sendMessage(gSineToggleQueue, D_80046380, 1);
     receiveMessage(&gSaveMenuState, &replyMsg, 1);
     mappedReply = mapSaveReply(replyMsg);
     D_8004638C = 0;

@@ -1,7 +1,7 @@
 extern s32 func_8022B588(void *);
 extern s32 sendMessage(void *, void *, s32);
 extern s32 receiveMessage(void *, void *, s32);
-extern char D_80059738[];
+extern char gSineOnOffState[];
 extern char gSaveMenuState[];
 
 typedef struct {
@@ -20,7 +20,7 @@ void func_802DAE88(void) {
     } else {
         msg.sp10 = 1;
     }
-    sendMessage(D_80059738, &msg, 1);
+    sendMessage(gSineOnOffState, &msg, 1);
     receiveMessage(gSaveMenuState, sp28, 1);
 }
 

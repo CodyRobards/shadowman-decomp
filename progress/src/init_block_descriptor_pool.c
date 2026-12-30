@@ -1,20 +1,30 @@
 typedef s32 M2C_UNK; typedef s16 M2C_UNK16;
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK);
 extern M2C_UNK gBlockDescriptorTable; extern M2C_UNK *gBlockDescriptorPoolHead; extern s32 gCachedFreeDescriptor;
+
+/**
+ * Initialises the static 100-entry heap-block descriptor pool at
+ * gBlockDescriptorTable: zeroes all 2000 bytes (100 descriptors of
+ * 20 bytes), then links each descriptor's poolNext (+0x10) to the next
+ * one and clears its state byte (+0x0C) to 0 (free). Finally marks the
+ * first descriptor state 2 (uncarved chunk head, as in take_free_block)
+ * and caches its poolNext as the first free descriptor. Called by
+ * init_main_heap and restore_heap_block_lists.
+ */
 void init_block_descriptor_pool(void) {
- s32 temp_a1; s16 temp_v0, var_a2; s32 temp_v0_2;
-  s32 temp;
- gBlockDescriptorPoolHead=&gBlockDescriptorTable; setMem(&gBlockDescriptorTable,0,0x7D0); var_a2=0;
+ s32 index; s16 nextIndex, i; s32 poolNextOffset;
+  s32 nextFieldOffset;
+ gBlockDescriptorPoolHead=&gBlockDescriptorTable; setMem(&gBlockDescriptorTable,0,0x7D0); i=0;
  do {
-  temp_a1=var_a2;
-  if(temp_a1<0x63) {
-   temp_v0_2=temp_a1*5;
-   temp_v0_2 <<= 2;
-   temp = temp_v0_2 + 0x10;
-   *(void **)((s8 *)gBlockDescriptorPoolHead + temp)=(void *)((s8 *)gBlockDescriptorPoolHead + (temp_v0_2 + 0x14));
+  index=i;
+  if(index<0x63) {
+   poolNextOffset=index*5;
+   poolNextOffset <<= 2;
+   nextFieldOffset = poolNextOffset + 0x10;
+   *(void **)((s8 *)gBlockDescriptorPoolHead + nextFieldOffset)=(void *)((s8 *)gBlockDescriptorPoolHead + (poolNextOffset + 0x14));
   }
-  temp_v0=var_a2+1; var_a2=temp_v0;
-  *((s8 *)gBlockDescriptorPoolHead+temp_a1*20+0xC)=0;
- } while(temp_v0<0x64);
+  nextIndex=i+1; i=nextIndex;
+  *((s8 *)gBlockDescriptorPoolHead+index*20+0xC)=0;
+ } while(nextIndex<0x64);
  *((s8 *)gBlockDescriptorPoolHead+0xC)=2; gCachedFreeDescriptor=*(s32 *)((s8 *)gBlockDescriptorPoolHead+0x10);
 }

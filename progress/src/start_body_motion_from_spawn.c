@@ -3,8 +3,8 @@ typedef struct { s16 anim[3]; u8 pad6[0x16]; u16 flags; u8 pad1E[0x16]; void *mo
 typedef struct { u8 pad0[0x90]; s16 status90; u8 pad92[8]; u16 subState9A; u8 pad9C[0xA]; s16 stateA6; u8 padA8[0x64]; A10C *motionState; } G;
 typedef struct { u8 pad0[0xC]; s16 fC; s16 fE; s16 f10; } C64;
 typedef struct { V3 homePosition; u8 padC[0xC]; V3 rotation; V3 position; u8 pad30[0x34]; C64 *subObj; u8 pad68[9]; s8 teamId; u8 pad72[0x16]; s32 teamNode; } Obj;
-extern G *D_8007B0B0;
-extern Obj *D_8007B0B4;
+extern G *gCurrentBodyActor;
+extern Obj *gCurrentBodyObject;
 extern Obj *gBody;
 extern G *gActor;
 extern u8 D_800312D0[];
@@ -23,7 +23,7 @@ void move_node_to_team_list(s32, s32);
  * node onto team list 8 if it is not already there. */
 void start_body_motion_from_spawn(void) {
     if (flag_is_set(0x8A) == 0) {
-        G *actor = D_8007B0B0;
+        G *actor = gCurrentBodyActor;
         s32 subState = actor->subState9A;
         if (subState == 2) {
             Obj *bodyObj;
@@ -33,26 +33,26 @@ void start_body_motion_from_spawn(void) {
             actor->motionState->anim[2] = -1;
             actor->motionState->anim[1] = -1;
             actor->motionState->anim[0] = -1;
-            start_motion(D_8007B0B4, actor->motionState, 1, 10, 10, subState);
-            D_8007B0B0->status90 = 1;
-            D_8007B0B0->motionState->flags &= ~2;
-            bodyObj = D_8007B0B4;
+            start_motion(gCurrentBodyObject, actor->motionState, 1, 10, 10, subState);
+            gCurrentBodyActor->status90 = 1;
+            gCurrentBodyActor->motionState->flags &= ~2;
+            bodyObj = gCurrentBodyObject;
             spawnPos = D_2142E8;
             spawnRot = D_2142F4;
-            *(V3 *)((u8 *)D_8007B0B4 + 0x24) = spawnPos;
-            *(V3 *)D_8007B0B4 = spawnPos;
-            *(V3 *)((u8 *)D_8007B0B4 + 0x18) = spawnRot;
-            update_object_rotation_matrix(D_8007B0B4);
-            D_8007B0B4->subObj->fC = 0;
-            gBody = D_8007B0B4;
-            D_8007B0B4->subObj->fE = 0;
-            gActor = D_8007B0B0;
-            D_8007B0B4->subObj->f10 = 0;
-            update_object_rotation_matrix(D_8007B0B4);
-            D_8007B0B0->stateA6 = 0x8C;
-            D_8007B0B0->subState9A = subState;
-            if (D_8007B0B4->teamId != 8) {
-                move_node_to_team_list(D_8007B0B4->teamNode, 8);
+            *(V3 *)((u8 *)gCurrentBodyObject + 0x24) = spawnPos;
+            *(V3 *)gCurrentBodyObject = spawnPos;
+            *(V3 *)((u8 *)gCurrentBodyObject + 0x18) = spawnRot;
+            update_object_rotation_matrix(gCurrentBodyObject);
+            gCurrentBodyObject->subObj->fC = 0;
+            gBody = gCurrentBodyObject;
+            gCurrentBodyObject->subObj->fE = 0;
+            gActor = gCurrentBodyActor;
+            gCurrentBodyObject->subObj->f10 = 0;
+            update_object_rotation_matrix(gCurrentBodyObject);
+            gCurrentBodyActor->stateA6 = 0x8C;
+            gCurrentBodyActor->subState9A = subState;
+            if (gCurrentBodyObject->teamId != 8) {
+                move_node_to_team_list(gCurrentBodyObject->teamNode, 8);
             }
         }
     }

@@ -2,7 +2,7 @@ s32 copy_memory_bytes(s32, s32, s32);
 s32 read_word(s32);
 s32 dma_copy(s32, s32, s32);
 
-s32 func_801048F8(s32 arg0, s32 arg1) {
+s32 copy_packed_chunk_to_buffer(s32 arg0, s32 arg1) {
     s32 var_s0;
 
     var_s0 = read_word(arg0 + 8) + 0x12;

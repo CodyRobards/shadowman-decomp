@@ -36,7 +36,7 @@ extern s32 menuPreviewBase;
 extern s32 menuPreviewStep;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
-void func_80104980(s32, s32, u8 *, u8 *);
+void unpack_archive_entry_sync(s32, s32, u8 *, u8 *);
 s32 sprintf(u8 *, u8 *, ...);
 void draw_text(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
 void queue_sprite_quad(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
@@ -83,7 +83,7 @@ void drawMenuScreen(void)
             if (menuPreviewFlip) menuPreviewBase -= menuPreviewStep;
             else menuPreviewBase += menuPreviewStep;
             menuPreviewFlip ^= 1;
-            func_80104980(menuPreviewIcon + 0x4d, menuPreviewBase, gMenuArchive, gEntryUnpackReplyQueue);
+            unpack_archive_entry_sync(menuPreviewIcon + 0x4d, menuPreviewBase, gMenuArchive, gEntryUnpackReplyQueue);
           }
           queue_sprite_quad(184.0f, 108.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 104, 70, menuPreviewBase + 0x200, menuPreviewBase, 0, 1, 255, 255, 255, 255);
         }

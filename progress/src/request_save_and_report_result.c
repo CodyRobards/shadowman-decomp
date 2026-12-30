@@ -5,7 +5,7 @@ void reportResult(void *, s32);
 u32 mapSaveReply(s32);
 extern u8 D_80046380[];
 extern u8 D_8004638C;
-extern u8 D_8005901C[];
+extern u8 gSineToggleQueue[];
 extern S802D9658 gSaveRequest;
 extern u8 gSaveMenuState[];
 extern s32 gSaveMenuItemTable;
@@ -30,7 +30,7 @@ void request_save_and_report_result(void *saveMenu) {
 
     gSaveRequest.unk_00 = 0;
     gSaveRequest.unk_04 = 0;
-    sendMessage(D_8005901C, D_80046380, 1);
+    sendMessage(gSineToggleQueue, D_80046380, 1);
     receiveMessage(gSaveMenuState, &replyStatus, 1);
     resultCode = mapSaveReply(replyStatus);
     switch (resultCode) {
@@ -46,7 +46,7 @@ void request_save_and_report_result(void *saveMenu) {
         break;
     default:
         gSaveRequest.unk_00 = 3;
-        sendMessage(D_8005901C, D_80046380, 1);
+        sendMessage(gSineToggleQueue, D_80046380, 1);
         receiveMessage(gSaveMenuState, &replyStatus, 1);
         resultCode = mapSaveReply(replyStatus);
         D_8004638C = 1;

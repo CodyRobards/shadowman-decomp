@@ -40,7 +40,7 @@ typedef struct {
 extern PMgr gSaveMenuState;
 extern PReq gSaveRequest;
 extern u8 D_80046380[];
-extern u8 D_8005901C[];
+extern u8 gSineToggleQueue[];
 extern s32 D_2D70A8[];
 s32 receiveMessage(void *, void *, s32);
 s32 sendMessage(void *, void *, s32);
@@ -77,7 +77,7 @@ s32 step_save_pak_scan(void)
       gSaveRequest.type = 1;
       gSaveRequest.slotIndex = gSaveMenuState.index;
       gSaveRequest.headerBuffer = &gSaveMenuState.entries[gSaveMenuState.index].state;
-      sendMessage(D_8005901C, D_80046380, 1);
+      sendMessage(gSineToggleQueue, D_80046380, 1);
       return 1;
     case 1:
       if (mappedReply == 6)
@@ -118,7 +118,7 @@ s32 step_save_pak_scan(void)
         gSaveRequest.type = 2;
         gSaveRequest.resultBuffer = &gSaveMenuState.pakSizeResult;
       }
-      sendMessage(D_8005901C, D_80046380, 1);
+      sendMessage(gSineToggleQueue, D_80046380, 1);
       return 1;
     case 2:
       if (mappedReply != 0)

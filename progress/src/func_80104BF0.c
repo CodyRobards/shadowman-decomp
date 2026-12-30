@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocZeroedBlock(s32, M2C_UNK, M2C_UNK);           /* extern */
-M2C_UNK func_80104980(M2C_UNK, s32, s32, M2C_UNK *); /* extern */
+M2C_UNK unpack_archive_entry_sync(M2C_UNK, s32, s32, M2C_UNK *); /* extern */
 s32 asset_length();                                /* extern */
 extern M2C_UNK gEntryUnpackReplyQueue;
 
@@ -21,7 +21,7 @@ s32 func_80104BF0(s32 arg0, M2C_UNK arg1) {
     s32 temp_v0;
 
     temp_v0 = allocZeroedBlock(asset_length(), 3, 0);
-    func_80104980(arg1, temp_v0, arg0, &gEntryUnpackReplyQueue);
+    unpack_archive_entry_sync(arg1, temp_v0, arg0, &gEntryUnpackReplyQueue);
     return temp_v0;
 }
 

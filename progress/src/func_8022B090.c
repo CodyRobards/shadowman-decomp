@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 sendMessage();
 extern s32 D_8002D1CC;
 extern char D_800596F0[];
-extern char D_80059738[];
+extern char gSineOnOffState[];
 
 void func_8022B090(void) {
     char *__base_D_800596F0;
@@ -24,7 +24,7 @@ void func_8022B090(void) {
     __base_D_800596F0 = D_800596F0;
     temp_a1 = (D_8002D1CC * 0x18) + __base_D_800596F0;
     *temp_a1 = 3;
-    sendMessage(D_80059738, temp_a1, 1);
+    sendMessage(gSineOnOffState, temp_a1, 1);
     D_8002D1CC = (D_8002D1CC + 1) % 3;
 }
 

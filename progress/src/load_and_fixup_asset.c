@@ -1,4 +1,4 @@
-s32 func_80104980(s16, s32, s32, s32 *);
+s32 unpack_archive_entry_sync(s16, s32, s32, s32 *);
 s32 asset_length(s32, s16);
 s32 alloc_zeroed_memory(s32);
 extern s32 gEntryUnpackReplyQueue;
@@ -48,7 +48,7 @@ void *load_and_fixup_asset(s32 assetId, s16 assetIndex, void *relocBases)
     return NULL;
   }
   assetBase = (s8 *) alloc_zeroed_memory(asset_length(assetId, assetIndex));
-  func_80104980(assetIndex, (s32) assetBase, assetId, &gEntryUnpackReplyQueue);
+  unpack_archive_entry_sync(assetIndex, (s32) assetBase, assetId, &gEntryUnpackReplyQueue);
   header = assetBase;
   entry = header + 0xC;
   relocFieldC = WORD(relocBases, 0xC);

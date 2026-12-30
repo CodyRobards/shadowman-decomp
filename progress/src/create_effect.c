@@ -44,7 +44,7 @@ Effect *func_8029D29C(Vec3 *);
 Effect *spawn_rising_particle(Vec3 *, Vec3 *);
 Effect *spawnLight(Vec3 *, f32, u8, u8, u8, s32);
 Effect *func_802A0548(Vec3 *);
-Effect *func_802A07D0(Vec3 *, Vec3 *, f32, f32);
+Effect *spawn_velocity_effect_particle(Vec3 *, Vec3 *, f32, f32);
 Effect *spawn_particle_with_base_velocity(Vec3 *, f32, s32);
 Effect *func_802A51A8(Vec3 *, Vec3 *);
 inline static void transform(Vec3 *out, const Vec3 *in, Matrix matrix)
@@ -142,7 +142,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       Vec3 dir;
       setMem((s8 *) (&dir), 0, sizeof(dir));
       dir.y = randomScaled(6.0f) + (4.0f);
-      effect = func_802A07D0(&pos, &dir, 7.0f, 60.0f);
+      effect = spawn_velocity_effect_particle(&pos, &dir, 7.0f, 60.0f);
       break;
     }
 
@@ -155,7 +155,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       buildRotationMatrix(&angles, matrix);
       transform(&dir, &baseDir, matrix);
       scale(&dir, 12.0f);
-      effect = func_802A07D0(&pos, &dir, 7.0f, 60.0f);
+      effect = spawn_velocity_effect_particle(&pos, &dir, 7.0f, 60.0f);
       break;
     }
 
@@ -173,7 +173,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
         dir.y = ((x * matrix[1][0]) + (y * matrix[1][1]) + (z * matrix[1][2]));
         dir.z = ((x * matrix[2][0]) + (y * matrix[2][1]) + (z * matrix[2][2]));
       }
-      effect = func_802A07D0(&pos, &dir, 16.0f, 5.0f);
+      effect = spawn_velocity_effect_particle(&pos, &dir, 16.0f, 5.0f);
       break;
     }
 
