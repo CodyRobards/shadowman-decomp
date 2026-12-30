@@ -22,7 +22,13 @@ extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
-void func_802C6664(void) {
+/**
+ * One step of a camera update mode (dispatched through a table, no direct callers): when the camera is
+ * not above the first water-depth limit it starts camera motion 0x33, and when it is above the second
+ * limit motion 0x23; then it updates contact motion, starts motion 0 unless held-input bits 0x28 are
+ * both set or bit 0x01000000 is set, and finally updates ground contact and yaw toward the aim target.
+ */
+void update_camera_water_input_and_contacts(void) {
     if (camera_water_depth_above_first_limit() == 0) {
         start_motion(&gCamera, &gCameraMotion, 0x33, 0xA, 0x2D, 2);
     }

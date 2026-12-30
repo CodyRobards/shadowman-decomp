@@ -32,7 +32,7 @@ s32 func_802BA118(u8, s32);
 s32 func_802BA180(s8);
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 D_8007AFAC;
-extern s32 D_8007BD80;
+extern s32 gEffectNodeFreeList;
 extern SndNode *gEffectNodeList;
 extern s32 D_8007BD8C;
 
@@ -79,7 +79,7 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
     } else {
         switch (commandType) {
         case 1:
-            if (D_8007BD80 == 0) {
+            if (gEffectNodeFreeList == 0) {
                 return 0;
             }
             selectedNode = pop_sound_node_free_list();
@@ -114,7 +114,7 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
         case 6:
         case 7:
         case 8:
-            if (D_8007BD80 == 0) {
+            if (gEffectNodeFreeList == 0) {
                 return 0;
             }
             selectedNode = pop_sound_node_free_list();

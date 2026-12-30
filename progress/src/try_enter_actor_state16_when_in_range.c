@@ -6,7 +6,7 @@ u8 func_80272198(f32, u8);
 u32 randomNext(void);
 void set_actor_state(s32);
 
-s32 func_80274124(s32 arg0, u32 arg1) {
+s32 try_enter_actor_state16_when_in_range(s32 arg0, u32 arg1) {
     if (gActor->b3C != 3) {
         if (func_80272198(D_00212078[gActor->b40].f, gActor->b3B) == 1) {
             if (gActor->b4D-- <= 0) {

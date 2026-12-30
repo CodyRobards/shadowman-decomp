@@ -27,7 +27,7 @@ extern M2C_UNK gCamera;
  * not past the first depth limit, motion 0x23 when past the second limit, then updates the contact
  * motion. Unless both held-input bits 0x24 are down and bit 0x800000 is clear it also resets the
  * motion to 0, and finally runs ground-contact handling and aim-yaw tracking. The neighbouring
- * func_802C6664 is the same dispatcher with motion 0x33 and masks 0x28/0x01000000.
+ * update_camera_water_input_and_contacts is the same dispatcher with motion 0x33 and masks 0x28/0x01000000.
  */
 void update_camera_water_motion(void) {
     if (camera_water_depth_above_first_limit() == 0) {

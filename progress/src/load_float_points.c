@@ -14,21 +14,29 @@ typedef s32 M2C_UNK32;
 
 s16 stream_read_s16(s32);
 extern s32 gLevelStream;
-typedef struct { f32 x[3]; f32 y; } Row;
+/* One model float point (16 bytes): three fixed-point coordinates read
+ * from the stream and scaled, plus a fourth component stored unscaled. */
+typedef struct { f32 coords[3]; f32 fourth; } FloatPoint;
 
-void load_float_points(Row *arg0, s32 arg1) {
+/**
+ * Reads `count` float points from the current level stream
+ * (gLevelStream): per point, three s16 stream values scaled by the
+ * fixed-point constant at 0x2022E0 into coords[0..2], then a fourth
+ * s16 stored unscaled. Fills the model's points section (model+0x1C
+ * in load_model_from_archive, count n3 there).
+ */
+void load_float_points(FloatPoint *points, s32 count) {
     s32 *__base_D_8005E9FC;
-    Row *p = arg0;
-    f32 scale = *(f32 *)0x2022E0;
-    s32 n = arg1;
+    FloatPoint *p = points;
+    f32 coordScale = *(f32 *)0x2022E0;
+    s32 remaining = count;
     do {
-        n -= 1;
+        remaining -= 1;
         __base_D_8005E9FC = &gLevelStream;
-        p->x[0] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;
-        p->x[1] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;
-        p->x[2] = (f32)stream_read_s16(*__base_D_8005E9FC) * scale;
-        p->y = (f32)stream_read_s16(*__base_D_8005E9FC);
+        p->coords[0] = (f32)stream_read_s16(*__base_D_8005E9FC) * coordScale;
+        p->coords[1] = (f32)stream_read_s16(*__base_D_8005E9FC) * coordScale;
+        p->coords[2] = (f32)stream_read_s16(*__base_D_8005E9FC) * coordScale;
+        p->fourth = (f32)stream_read_s16(*__base_D_8005E9FC);
         do { p++; } while (0);
-    } while (n != 0);
+    } while (remaining != 0);
 }
-

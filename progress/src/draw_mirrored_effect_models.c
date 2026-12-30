@@ -5,7 +5,7 @@ extern S7DB78_6B858 gEffectState;
 extern s32 gOverlayEffectAngle;
 extern u8 D_80030FA8[];
 extern u8 D_80030FB4[];
-void func_802428D8(void);
+void emit_pending_effect_mode_commands(void);
 void end_effect_render_mode(void);
 void draw_model_instance(s32, s32, s32, s32, s32, Vec3_6B858 *, u8 *, u8, s32, f32, f32, f32);
 
@@ -21,7 +21,7 @@ void draw_mirrored_effect_models(s32 slot) {
     Vec3_6B858 pos;
     s32 matrixSlot;
 
-    func_802428D8();
+    emit_pending_effect_mode_commands();
     pos.x = 0.0f;
     pos.y = gEffectState.e[slot].unk4;
     if (slot == 0) {

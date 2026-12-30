@@ -46,7 +46,7 @@ extern void flush_pending_other_mode_l(s32);
 extern void func_8022D5A0(void);
 extern void func_8022FAE8(void);
 extern void func_80230AA0(void);
-extern void func_802428D8(void);
+extern void emit_pending_effect_mode_commands(void);
 extern void func_80246710(void);
 
 extern s32 D_1007A0;
@@ -167,7 +167,7 @@ void func_8021D5A0(void)
             draw_string_at(&D_1007A0, debug.timing, 0x14, 0xB4, 0xFF, 0xFF, 0xFF, 0xFF);
         }
         if (D_8002C1BD != 0) {
-            func_802428D8();
+            emit_pending_effect_mode_commands();
         }
         gCmd(gDisplayListPos++, 0xE7000000, 0);
         gCmd(gDisplayListPos++, 0xE3000C00, 0);

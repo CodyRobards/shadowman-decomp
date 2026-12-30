@@ -33,7 +33,7 @@ void func_8022C110(ImageEntry *, u8);
 void func_8022C1CC(ImageEntry *, u8);
 void func_8022BE9C(u8 *);
 void func_8022BF74(u8 *);
-void func_8022C02C(u8 *);
+void rotate_texture_pixels(u8 *);
 void func_8022BD18(u8 *);
 void func_8022BDE0(u8 *);
 void free_texture_heap_slots_for_owner(s32);
@@ -46,7 +46,7 @@ extern s32 *D_8002D1F8;
 extern s32 gTexRawBuf;
 extern s32 D_80059794;
 extern s32 D_80059798;
-extern s32 D_8005979C;
+extern s32 gTextureRotationScratch;
 extern s32 gTexPalBuf;
 
 #define READ_IMAGE_SIZE(entry, stream, temp, widthMask)                  \
@@ -136,7 +136,7 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     base = alloc_zeroed_memory(0x4E20);
     paletteOffsets = (s32 *)(base + 0x4000);
     clearBytes = count * 4;
-    D_8005979C = base;
+    gTextureRotationScratch = base;
     D_80059794 = base;
     D_80059798 = base + 0x2000;
     gTexRawBuf = base;
@@ -339,7 +339,7 @@ indexedWithoutHeader:
             switch ((u8)type) {
             case 14: func_8022BE9C((u8 *)&entries[i]); break;
             case 15: func_8022BF74((u8 *)&entries[i]); break;
-            case 16: func_8022C02C((u8 *)&entries[i]); break;
+            case 16: rotate_texture_pixels((u8 *)&entries[i]); break;
             case 17: func_8022BD18((u8 *)&entries[i]); break;
             case 18: func_8022BDE0((u8 *)&entries[i]); break;
             }
@@ -365,7 +365,7 @@ indexedWithoutHeader:
             read_stream_bytes(entries[i].palette, 32, 1, stream);
         }
     }
-    free_texture_heap_slots_for_owner(D_8005979C);
+    free_texture_heap_slots_for_owner(gTextureRotationScratch);
     D_8002C1B4 = count;
     return entries;
 }

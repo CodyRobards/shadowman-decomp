@@ -14,6 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK activate_first_entry_of_type(M2C_UNK);                     /* extern */
 
+/**
+ * Activates the first entry of each type in the game's fixed default list (26 calls, in order: 0,
+ * 0x16, 0x18, 0x17, 0x1D, 0xA, 3, 0x1E, 4, 0x12, 7, 9, 6, 0xB, 0x14, 0x14, 1, 0x10, 0x1A, 2, 0x14,
+ * 0x1C, 0xE, 0xC, 0xD, 0x1A) via activate_first_entry_of_type, repeating types 0x14 and 0x1A. Called
+ * during the level-load reset in game mode 3 to restore the default active entry set.
+ */
 void activate_default_entry_types(void) {
     activate_first_entry_of_type(0);
     activate_first_entry_of_type(0x16);

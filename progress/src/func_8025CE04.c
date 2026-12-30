@@ -16,7 +16,7 @@ M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_20A16C;
 extern s32 gCameraSnapFrames;
 extern s8 D_80030E58;
-extern s8 D_80030E59;
+extern s8 gPendingShotEffectFlag;
 extern s32 gOverlayEffectAngle;
 extern s32 gNextLevelId;
 extern s32 gLevelTransitionDelayFrames;
@@ -35,6 +35,6 @@ void func_8025CE04(void) {
     M2C_FIELD(&gCameraEffectSounds, s32 *, 0) = 0;
     M2C_FIELD(&gCameraEffectSounds, s32 *, 4) = 0;
     D_80030E58 = 0;
-    D_80030E59 = 0;
+    gPendingShotEffectFlag = 0;
 }
 

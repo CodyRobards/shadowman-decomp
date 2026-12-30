@@ -1,5 +1,5 @@
 typedef struct { s32 field_0; s32 field_4; s32 field_8; u8 pad_C[8]; s8 field_14; s8 field_15; u8 pad_16; s8 field_17; u8 pad_18; s8 field_19; u8 pad_1A[6]; s32 field_20; s32 field_24; void *field_28; void *field_2C; } Record;
-extern s32 D_8007AFAC; extern void *D_8007BD80; extern void *gEffectNodeList; extern s32 D_8007BD8C;
+extern s32 D_8007AFAC; extern void *gEffectNodeFreeList; extern void *gEffectNodeList; extern s32 D_8007BD8C;
 extern s32 memBlockFree(s32); extern s32 retire_current_actor(void);
 void free_sound_node(Record *arg0, s32 arg1) {
  arg0->field_0=0; arg0->field_8=0; arg0->field_14=0; arg0->field_15=0; arg0->field_17=0; arg0->field_19=0;
@@ -7,5 +7,5 @@ void free_sound_node(Record *arg0, s32 arg1) {
  if(arg0->field_20) memBlockFree(arg0->field_20); if(arg0->field_24) memBlockFree(arg0->field_24); arg0->field_20=0;
  if(arg0->field_2C==0) { gEffectNodeList=arg0->field_28; if(arg0->field_28) ((Record*)arg0->field_28)->field_2C=0; }
  else { ((Record*)arg0->field_2C)->field_28=arg0->field_28; if(arg0->field_28) ((Record*)arg0->field_28)->field_2C=arg0->field_2C; }
- arg0->field_28=D_8007BD80; D_8007BD80=arg0; D_8007BD8C--;
+ arg0->field_28=gEffectNodeFreeList; gEffectNodeFreeList=arg0; D_8007BD8C--;
 }

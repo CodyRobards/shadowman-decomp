@@ -1,6 +1,6 @@
 void init_particle_and_flare_effects(void);
 void func_802A5E30(void);
-void func_802B7270(void);
+void init_effect_node_pool(void);
 extern u8 effectColor[];
 extern u8 D_8007B350[];
 extern u8 gBurstColor[];
@@ -13,7 +13,7 @@ void func_80292DC0(void)
   u8 *p_3;
   init_particle_and_flare_effects();
   func_802A5E30();
-  func_802B7270();
+  init_effect_node_pool();
   D_8007B350[2] = 0xFF;
   D_8007B350[1] = 0xFF;
   D_8007B350[0] = 0xFF;

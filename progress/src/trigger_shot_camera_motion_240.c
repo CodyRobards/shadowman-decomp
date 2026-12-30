@@ -23,18 +23,26 @@ extern u8 D_80030E58;
 extern M2C_UNK gChannel0EffectOffset;
 extern s32 gAltViewActive;
 extern M2C_UNK gCameraMotion;
-extern s16 D_8007552A;
+extern s16 gCameraMotionSlot0Counter;
 extern M2C_UNK gCamera;
-extern u8 D_8007DB81;
+extern u8 gEffectForceActiveFlag;
 
-void func_802CE810(void) {
-    char sp18[0x10];
+/**
+ * Shot camera-motion trigger (variant starting motion 0xF0 in slot 0): runs when fire button bit 0x100
+ * is not held, or when state 9 is inactive, the slot-0 camera-motion counter at gCameraMotion+0x12 has
+ * reached 0x29 and the effect force-active flag gEffectForceActiveFlag is clear. It zeroes a local offset, and if
+ * not in alt view and a shot effect is pending (D_80030E58), clears the pending flag and spawns the
+ * type-9 track particle at the channel-0 effect offset; then starts camera motion 0xF0 and, when state
+ * 9 is inactive and no music/sway condition holds, calls the empty stub func_80109DB4(1) (kept: origi
+ */
+void trigger_shot_camera_motion_240(void) {
+    char zeroOffset[0x10];
 
-    if (!(gInputHeld & 0x100) || ((get_state_value(9) == 0) && (D_8007552A >= 0x29) && (D_8007DB81 == 0))) {
-        setMem(sp18, 0, 0xC);
+    if (!(gInputHeld & 0x100) || ((get_state_value(9) == 0) && (gCameraMotionSlot0Counter >= 0x29) && (gEffectForceActiveFlag == 0))) {
+        setMem(zeroOffset, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;
-            func_802A3588(sp18, &gChannel0EffectOffset, 9);
+            func_802A3588(zeroOffset, &gChannel0EffectOffset, 9);
         }
         start_motion(&gCamera, &gCameraMotion, 0xF0, 0xA, 0x46, 0);
         if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {

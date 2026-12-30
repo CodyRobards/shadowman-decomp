@@ -5,18 +5,25 @@ inline static s32 inline_fn(u8 *arg0)
   return arg0[5];
 }
 
-void draw_loaded_object_quad(f32 arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4, s32 arg5, void *arg6)
+/**
+ * Queues one frame of the loaded object (the 16-byte record frameIndex in
+ * gLoadedObject, width at +4 and height at +5) as a sprite quad centred at
+ * (centerX, centerY) and scaled to quadWidth x quadHeight screen units. The
+ * source size passed to queue_sprite_quad is the base frame's width/height,
+ * the texture is the word at +0xC of the loaded object, palette 0 and
+ * texture format 3, tinted with the RGBA bytes at color[0..3]. Does nothing
+ * when no object is loaded; arg5 is supplied by callers but unused here.
+ */
+void draw_loaded_object_quad(f32 centerX, f32 centerY, f32 quadWidth, f32 quadHeight, u8 frameIndex, s32 arg5, void *color)
 {
-  u8 *t;
-  s32 w;
-  s32 h;
+  u8 *frame;
+  s32 halfWidth;
+  s32 halfHeight;
   if (gLoadedObject != NULL)
   {
-    t = ((u8 *) gLoadedObject) + (arg4 * 0x10);
-    w = t[4] >> 1;
-    h = t[5] >> 1;
-    queue_sprite_quad(arg0 - ((f32) w), arg1 - ((f32) h), arg0, arg1, arg2 / ((f32) t[4]), arg3 / ((f32) inline_fn(t)), ((u8 *) gLoadedObject)[4], ((u8 *) gLoadedObject)[5], *((s32 *) (((u8 *) gLoadedObject) + 0xC)), 0, 0, 3, ((u8 *) arg6)[0], ((u8 *) arg6)[1], ((u8 *) arg6)[2], ((u8 *) arg6)[3]);
+    frame = ((u8 *) gLoadedObject) + (frameIndex * 0x10);
+    halfWidth = frame[4] >> 1;
+    halfHeight = frame[5] >> 1;
+    queue_sprite_quad(centerX - ((f32) halfWidth), centerY - ((f32) halfHeight), centerX, centerY, quadWidth / ((f32) frame[4]), quadHeight / ((f32) inline_fn(frame)), ((u8 *) gLoadedObject)[4], ((u8 *) gLoadedObject)[5], *((s32 *) (((u8 *) gLoadedObject) + 0xC)), 0, 0, 3, ((u8 *) color)[0], ((u8 *) color)[1], ((u8 *) color)[2], ((u8 *) color)[3]);
   }
 }
-
-

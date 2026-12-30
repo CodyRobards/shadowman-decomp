@@ -2,7 +2,7 @@ s32 sendMessage(s32, s32, s32);
 s32 setMem(void *, s32, s32);
 extern s32 gPageNodeListHead[];
 
-void func_80106F38(void *arg0) {
+void allocate_tlb_page_group(void *arg0) {
     s8 *temp_t0;
     s32 *var_a0;
     s32 *var_a3;

@@ -1,5 +1,5 @@
 extern void end_effect_render_mode(void);
-extern void func_802428D8(void);
+extern void emit_pending_effect_mode_commands(void);
 extern void spawn_particle_burst(void);
 extern void update_particle_burst(void);
 extern void update_trail_set(void);
@@ -40,7 +40,7 @@ void update_and_draw_particles(void) {
     s32 inCurrentLevel;
 
     update_trail_set();
-    func_802428D8();
+    emit_pending_effect_mode_commands();
     D_8007BADC = 0;
     if (D_80075F50 & 0x800) {
         spawn_particles_at_camera_motion_points();

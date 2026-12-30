@@ -1,5 +1,5 @@
 s32 func_80103480();
-extern s32 D_8005979C;
+extern s32 gTextureRotationScratch;
 void func_8022BD18(u8 *arg0)
 {
   u32 i;
@@ -9,14 +9,14 @@ void func_8022BD18(u8 *arg0)
   u32 src;
   n = arg0[4] * arg0[5];
   dst = *((s32 *) (arg0 + 0xC));
-  func_80103480(D_8005979C, dst, n * 4);
+  func_80103480(gTextureRotationScratch, dst, n * 4);
   if (1)
   {
     i = 0;
   }
   if (i < n)
   {
-    src = D_8005979C;
+    src = gTextureRotationScratch;
     do
     {
       for (k = 0; k < arg0[4]; k++)

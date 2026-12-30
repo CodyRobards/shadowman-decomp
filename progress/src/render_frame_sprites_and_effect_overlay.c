@@ -21,7 +21,7 @@ void func_80220A84(void);
 void render_sprite_queue(void);
 void draw_centered_text(void*,s32,s32,u8,u8,u8,u8);
 void func_8022ECC0(s32,s32);
-void func_802428D8(void);
+void emit_pending_effect_mode_commands(void);
 void advance_and_draw_text_lines(void);
 void draw_sprite_queue_and_effect_overlay(s32);
 extern char statsFont[];
@@ -56,7 +56,7 @@ int abs(int);
 void render_frame_sprites_and_effect_overlay(void)
 {
   s32 textAlpha;
-  if (D_8002C1BD != 0) func_802428D8();
+  if (D_8002C1BD != 0) emit_pending_effect_mode_commands();
   gDPPipeSync(gDisplayListPos++);
   gSPSetOtherMode(gDisplayListPos++,0xe3,19,1,0);
   gSPSetOtherMode(gDisplayListPos++,0xe2,2,1,4);

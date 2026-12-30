@@ -1,4 +1,4 @@
-extern s32 D_8005979C;
+extern s32 gTextureRotationScratch;
 void func_80103480(s32 *, s32, s32, s32);
 void func_8022BF74(unsigned char *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -12,7 +12,7 @@ void func_8022BF74(unsigned char *arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 dst;
   if (arg0[5] != 0)
   {
-    dst = D_8005979C;
+    dst = gTextureRotationScratch;
     do
     {
       j = 0;
@@ -32,6 +32,6 @@ void func_8022BF74(unsigned char *arg0, s32 arg1, s32 arg2, s32 arg3)
     }
     while (i < ((u8) arg0[5]));
   }
-  func_80103480(*((s32 **) (arg0 + 0xC)), D_8005979C, total * 4, a3);
+  func_80103480(*((s32 **) (arg0 + 0xC)), gTextureRotationScratch, total * 4, a3);
 }
 

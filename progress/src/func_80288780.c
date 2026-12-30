@@ -75,7 +75,7 @@ s32 actor_try_start_attack(s32, f32);
 void func_80273BCC(void);
 void accumulate_actor_velocity_and_move(void);
 s32 commit_attack_if_in_facing_range(f32, f32, s32);
-void func_80274124(f32, s32);
+void try_enter_actor_state16_when_in_range(f32, s32);
 void func_80274204(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
 void decide_actor_attack_or_idle_anim(void *, s32);
@@ -207,7 +207,7 @@ Lcase4:
     if ((u8)actor_try_start_attack(7, D_00212078[gActor->unk40].unk10) == 1) {
         goto Ldone;
     }
-    func_80274124(D_00212078[gActor->unk40].unk40, 0x7F);
+    try_enter_actor_state16_when_in_range(D_00212078[gActor->unk40].unk40, 0x7F);
     gActor->unk9C = (randomNext() & 4) * 10;
     goto Ldone;
 Lcase5:

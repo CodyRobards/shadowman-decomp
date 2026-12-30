@@ -15,9 +15,9 @@ void set_effect_channel_flag(s32, s32);
 s32 spawn_effect_at(Vec65F64 *, Vec65F64 *, void *, s32, s32, s32);
 void play_indexed_sound(void *, s32);
 extern char D_2179AC[];
-extern s8 D_80030E59;
-extern char D_80030EC0[];
-extern char D_80030ECC[];
+extern s8 gPendingShotEffectFlag;
+extern char gCameraMotionPoint9Offset[];
+extern char gCameraMotionPoint13Offset[];
 extern s32 D_800458F0;
 extern Vec65F64 *gView;
 extern Cam65F64 gSweepState;
@@ -59,11 +59,11 @@ void fire_weapon_shot(s32 weaponIndex) {
     switch (weaponIndex) {
     case 0:
         dir = first;
-        transform_motion_point(&gCameraMotion, 9, D_80030EC0, &pos);
+        transform_motion_point(&gCameraMotion, 9, gCameraMotionPoint9Offset, &pos);
         break;
     case 1:
         dir = second;
-        transform_motion_point(&gCameraMotion, 0xD, D_80030ECC, &pos);
+        transform_motion_point(&gCameraMotion, 0xD, gCameraMotionPoint13Offset, &pos);
         break;
     }
     speed = *(f32 *)0x20DEDC;
@@ -102,7 +102,7 @@ void fire_weapon_shot(s32 weaponIndex) {
         init_effect_channel(weaponIndex, 1);
         set_effect_channel_flag(weaponIndex, 0);
         temp = *(f32 *)0x20DEE0;
-        D_80030E59 = 1;
+        gPendingShotEffectFlag = 1;
         queue_camera_command(3, temp, temp, 0);
         return;
     }

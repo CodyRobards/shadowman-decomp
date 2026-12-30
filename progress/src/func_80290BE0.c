@@ -48,7 +48,7 @@ extern Obj *gActor;
 extern Pl *gBody;
 extern s32 D_800458F0;
 extern s8 D_8007AFBC;
-extern f32 D_8007B264, D_8007B268, D_8007B26C;
+extern f32 gAimYawOffsetEntry8, gAimYawOffsetEntry9, gAimYawOffsetEntry7;
 extern s32 gFrameCounters[];
 extern s32 gActorSlots[];
 extern s32 D_8004EC88[];
@@ -76,8 +76,8 @@ void trace_and_record_floor_height(void);
 void func_802D2180(void *);
 void start_level_entry(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
-void func_802916D8(void);
-void func_802917BC(void);
+void release_aim_entries_7_8_9(void);
+void update_aim_entries_7_through_9_toward_camera(void);
 void find_best_visible_node(void);
 void func_80291AC8(s32);
 u8 actor_try_start_attack(s32, s32);
@@ -132,9 +132,9 @@ void func_80290BE0(void) {
     apply_actor_damage();
     get_actor_yaw_difference();
     f = -90.0f;
-    D_8007B264 = f;
-    D_8007B268 = f;
-    D_8007B26C = f;
+    gAimYawOffsetEntry8 = f;
+    gAimYawOffsetEntry9 = f;
+    gAimYawOffsetEntry7 = f;
     {
         Obj *p = gActor;
         f32 cc = p->fCC;
@@ -180,7 +180,7 @@ void func_80290BE0(void) {
         gActor->f4F = 5;
         return;
     case 2:
-        func_802916D8();
+        release_aim_entries_7_8_9();
         p8007AFF8 = gActor;
         p8007AFF8->f44 &= 0xFFFF7FFF;
         if (!(u8)x) {
@@ -210,7 +210,7 @@ void func_80290BE0(void) {
         }
         break;
     case 7:
-        func_802916D8();
+        release_aim_entries_7_8_9();
         decide_actor_attack_or_idle_anim(D_80036650, 4);
         break;
     case 9:
@@ -229,7 +229,7 @@ void func_80290BE0(void) {
         }
         break;
     case 11:
-        func_802916D8();
+        release_aim_entries_7_8_9();
         actor_attack_nearest_visible_node(5);
         return;
     case 12:
@@ -267,7 +267,7 @@ void func_80290BE0(void) {
         func_80274204(2);
         break;
     case 6:
-        func_802916D8();
+        release_aim_entries_7_8_9();
         func_80275B40(0x18, 0x18, 0x18, 0x4B);
         turn_body_toward_actor_yaw(0xA);
         if (gActor->f3B != 0xA) return;
@@ -280,7 +280,7 @@ void func_80290BE0(void) {
         }
         return;
     case 10:
-        func_802917BC();
+        update_aim_entries_7_through_9_toward_camera();
         if (x == 1) {
 L27C:
             set_actor_state(0x16);
@@ -307,14 +307,14 @@ L27C:
             attempt_actor_attack(0x16);
             if (actor_try_start_attack(7, gWeaponInfo[gActor->f40].f10) == 1) break;
         }
-        update_aim_entry(7, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B26C);
-        update_aim_entry(8, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B264);
-        update_aim_entry(9, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, D_8007B268);
+        update_aim_entry(7, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, gAimYawOffsetEntry7);
+        update_aim_entry(8, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, gAimYawOffsetEntry8);
+        update_aim_entry(9, 1, gActor->f10C, &gCameraPos, (char *)gBody + 0x18, (char *)gBody + 0x24, gAimYawOffsetEntry9);
         gActor->f54 = 0xA;
         set_state_if_anim_done(6);
         return;
     case 22:
-        func_802916D8();
+        release_aim_entries_7_8_9();
         find_best_visible_node();
         {
             Obj *p = gActor;
@@ -332,7 +332,7 @@ L27C:
         gActor->fC4 = (f32)((randomNext() & 0x1FF) + 0x1FF);
         return;
     case 23:
-        func_802917BC();
+        update_aim_entries_7_through_9_toward_camera();
         gActor->f94 = 0;
         if (begin_attack_if_in_range(6, sv) == 1) func_80291AC8(-1);
         {
