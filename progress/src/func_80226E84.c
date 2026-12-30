@@ -1,10 +1,10 @@
-u8 func_80104F44(s32);
+u8 stream_read_byte(s32);
 
 s8 *func_80226E84(s8 *arg0, s32 arg1, s32 arg2) {
     u8 c;
 
     for (arg1--; arg1 != -1; arg1--) {
-        c = func_80104F44(arg2);
+        c = stream_read_byte(arg2);
         *arg0++ = c;
         if (c == 10) {
             arg0[-1] = 0;

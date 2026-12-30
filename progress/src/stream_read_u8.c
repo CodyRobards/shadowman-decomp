@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104F44();                                /* extern */
+s32 stream_read_byte();                                /* extern */
 
 s32 stream_read_u8(void) {
-    return func_80104F44() & 255;
+    return stream_read_byte() & 255;
 }
 

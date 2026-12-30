@@ -20,7 +20,7 @@ s32 read_stream_bytes(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_lo = arg1 * arg2;
     if (temp_lo != 0) {
         do {
-            *(s8 *)(arg0 + var_s0) = func_80104F44(arg3);
+            *(s8 *)(arg0 + var_s0) = stream_read_byte(arg3);
             var_s0 += 1;
         } while (var_s0 < (arg1 * arg2));
     }

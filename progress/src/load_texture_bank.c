@@ -20,7 +20,7 @@ s32 allocZeroedBlock(s32, s32, s32);
 s32 memBlockAllocZeroed(s32, s32, s32);
 s32 stream_seek_to(s32 *, s32, s32);
 s32 read_stream_bytes(void *, s32, s32, s32 *);
-s32 func_80104F44(s32 *);
+s32 stream_read_byte(s32 *);
 s8 *setMem(s8 *, s8, s32);
 s32 func_8022C2A0(s32);
 u16 decode_texture(s32 *, ImageEntry *);
@@ -50,10 +50,10 @@ extern s32 D_8005979C;
 extern s32 gTexPalBuf;
 
 #define READ_IMAGE_SIZE(entry, stream, temp, widthMask)                  \
-    (temp) = func_80104F44(stream);                                    \
+    (temp) = stream_read_byte(stream);                                    \
     (entry)->width = (temp) & 0x7F;                         \
     (entry)->wflag = (temp) >> 7;                                      \
-    (temp) = func_80104F44(stream);                                    \
+    (temp) = stream_read_byte(stream);                                    \
     (entry)->height = (temp) & 0x7F;                        \
     (entry)->hflag = (temp) >> 7
 
@@ -113,11 +113,11 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     read_stream_bytes(&paletteBase, 4, 1, stream);
     stream_seek_to(stream, (bank + 1) * 10, 0);
     read_stream_bytes(&cursor, 4, 1, stream);
-    count = (u8)func_80104F44(stream);
+    count = (u8)stream_read_byte(stream);
     if (count == 0) {
         count = 256;
     }
-    paletteCount = (u8)func_80104F44(stream);
+    paletteCount = (u8)stream_read_byte(stream);
     read_stream_bytes(&allocSize, 4, 1, stream);
 
     if (destination == NULL) {
@@ -150,7 +150,7 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
 
     for (i = 0; i < count; i++) {
         stream_seek_to(stream, cursor, 0);
-        type = func_80104F44(stream);
+        type = stream_read_byte(stream);
         switch ((u8)type) {
         case 0:
         case 2:
@@ -219,7 +219,7 @@ solidColor:
         case 28:
         case 29:
             entries[i].type = type;
-            transformArgs[i] = func_80104F44(stream);
+            transformArgs[i] = stream_read_byte(stream);
             read_stream_bytes(&paletteIndex, 2, 1, stream);
             read_stream_bytes(&entries[i].image.offset, 4, 1, stream);
             paletteOffsets[i] = paletteIndex * 32 + paletteBase;
@@ -240,7 +240,7 @@ solidColor:
         case 19:
         case 20:
             entries[i].type = type;
-            transformArgs[i] = func_80104F44(stream);
+            transformArgs[i] = stream_read_byte(stream);
             read_stream_bytes(&entries[i].image.offset, 4, 1, stream);
             cursor += 6;
             break;
@@ -259,7 +259,7 @@ solidColor:
             do
             {
                 for (col = 0; col < entries[i].width; col++) {
-                    sizeByte = func_80104F44(stream);
+                    sizeByte = stream_read_byte(stream);
                     entries[i].image.data[(row * entries[i].width + col) * 4 + 3] = sizeByte;
                 }
             next_row:
@@ -270,7 +270,7 @@ solidColor:
             cursor += 5 + entries[i].width * entries[i].height;
             break;
         case 30:
-            col = (u8)func_80104F44(stream);
+            col = (u8)stream_read_byte(stream);
             cursor += 2;
             setMem((s8 *)&entries[i], 0, col * 16);
             

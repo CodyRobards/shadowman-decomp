@@ -5,35 +5,39 @@ extern char D_80075598[];
 extern s32 gTraceMode;
 extern f32 trace_sweep(Vec3 *, Vec3 *, f32);
 
+/**
+ * Checks both legs of the camera's forward path (to a raised waypoint, then to the offset target) with
+ * trace_sweep; 1 when clear.
+ */
 s32 camera_path_clear(void) {
-    Vec3 in;
-    Vec3 out;
-    Vec3 p;
-    Vec3 *pi = &in;
+    Vec3 offset;
+    Vec3 target;
+    Vec3 waypoint;
+    Vec3 *pi = &offset;
     f32 (*m)[3] = (f32 (*)[3])(((char *)&gCameraMatrix));
     Obj *o;
     f32 c, zero;
 
-    in.x = 0.0f;
-    in.y = *(f32 *)0x21856C;
-    in.z = *(f32 *)0x218570;
-    out.x = pi->y * m[0][1] + pi->z * m[0][2];
-    out.y = pi->y * m[1][1] + pi->z * m[1][2];
-    out.z = pi->y * m[2][1] + pi->z * m[2][2];
+    offset.x = 0.0f;
+    offset.y = *(f32 *)0x21856C;
+    offset.z = *(f32 *)0x218570;
+    target.x = pi->y * m[0][1] + pi->z * m[0][2];
+    target.y = pi->y * m[1][1] + pi->z * m[1][2];
+    target.z = pi->y * m[2][1] + pi->z * m[2][2];
     c = *(f32 *)0x218574;
-    zero = in.x;
+    zero = offset.x;
     o = (Obj *)((char *)m - 0x34);
     gTraceMode = 3;
-    p.x = o->pos.x;
-    p.z = o->pos.z;
-    out.x += o->pos.x;
-    out.y += o->pos.y;
-    out.z += o->pos.z;
-    p.y = out.y;
-    if (trace_sweep((Vec3 *)((char *)m - 0x10), &p, c) != zero) {
+    waypoint.x = o->pos.x;
+    waypoint.z = o->pos.z;
+    target.x += o->pos.x;
+    target.y += o->pos.y;
+    target.z += o->pos.z;
+    waypoint.y = target.y;
+    if (trace_sweep((Vec3 *)((char *)m - 0x10), &waypoint, c) != zero) {
         return 0;
     }
-    if (trace_sweep(&p, &out, c) == zero) {
+    if (trace_sweep(&waypoint, &target, c) == zero) {
         return 1;
     }
     return 0;

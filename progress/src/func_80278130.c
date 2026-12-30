@@ -101,7 +101,7 @@ void func_80274A90();
 void play_script_actor_animation();
 s32 steer_actor_toward_goal();
 void func_8010E7D8();
-void func_8010CDA8();
+void advance_actor_body_along_vector();
 
 extern s32 D_800458F0;
 extern void *gCurrentLevel;
@@ -355,7 +355,7 @@ default_lbl:
         }
 dispatch_end:
         func_8010E7D8(D_8007B0C0, D_8003188C);
-        func_8010CDA8(gActor, D_8007B0C0);
+        advance_actor_body_along_vector(gActor, D_8007B0C0);
         D_8004EC88[0] = 0;
         D_8004EC88[1] = 0;
     }

@@ -597,3 +597,43 @@ typedef struct TimedState44924 {
     u8 pad1C[0x1C];
     s32 accumulator;
 } TimedState44924;
+
+/* Chunked asset stream (0x2C bytes): the decompressed view of one archive
+ * entry, read one byte at a time by stream_read_byte. Data comes in
+ * 0x4000-byte blocks; block index = position >> 14, offset = position & 0x3FFF.
+ *   position     current uncompressed position (stream_seek_to writes it)
+ *   length       total uncompressed size; position >= length is end of stream
+ *   flags        open flags (+0x0C); bit 1 set means close_stream frees the
+ *                four owned allocations below
+ *   blockTable   per-block table: in chunked mode entry [block] is the
+ *                chunk's cartridge address, in raw mode entry [0] is the
+ *                file offset the raw blocks are DMAed from (past an 8-byte header)
+ *   mode         0 = chunked coded blocks, 1 = raw blocks DMAed straight in
+ *   unpackState  decompressor state handed to unpack_chunk_checked
+ *   blockBuffer  the 0x4000-byte block currently loaded
+ *   currentBlock index of the block loaded in blockBuffer
+ *   unpackScratch second decompressor scratch pointer handed to unpack_chunk_checked
+ */
+#define STREAM_BLOCK_SIZE 0x4000
+#define STREAM_MODE_CHUNKED 0
+#define STREAM_MODE_RAW 1
+#define STREAM_EOF_BYTE 0xFF
+#define CHUNK_MAGIC_RNX_V1 0x524E5801
+#define CHUNK_MAGIC_RNC_V1 0x524E4301
+#define CHUNK_MAGIC_RNC_V2 0x524E4302
+#define CHUNK_MAGIC_FILL 0x46494C4C
+#define CHUNK_MAGIC_RNX_V2 0x524E5802
+
+typedef struct ChunkedStream {
+    s32 unk00;
+    u32 position;
+    u32 length;
+    s32 flags;
+    s32 unk10;
+    s32 *blockTable;
+    s32 mode;
+    s32 unpackState;
+    u8 *blockBuffer;
+    u32 currentBlock;
+    s32 unpackScratch;
+} ChunkedStream;

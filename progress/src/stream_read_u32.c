@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80104F44();
+s32 stream_read_byte();
 
 s32 stream_read_u32(s32 arg0) {
     s32 temp_s0;
     s32 temp_s1;
     s32 temp_s2;
 
-    temp_s2 = func_80104F44() & 0xFF;
-    temp_s1 = func_80104F44(arg0) & 0xFF;
-    temp_s0 = func_80104F44(arg0) & 0xFF;
-    return (func_80104F44(arg0) & 0xFF) + (temp_s0 << 8) + (temp_s1 << 0x10) + (temp_s2 << 0x18);
+    temp_s2 = stream_read_byte() & 0xFF;
+    temp_s1 = stream_read_byte(arg0) & 0xFF;
+    temp_s0 = stream_read_byte(arg0) & 0xFF;
+    return (stream_read_byte(arg0) & 0xFF) + (temp_s0 << 8) + (temp_s1 << 0x10) + (temp_s2 << 0x18);
 }
 

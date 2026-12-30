@@ -3,7 +3,7 @@ void *memBlockAllocZeroed(s32, s32, s32);
 void *func_8010670C(s32, s32);
 void stream_set_offset(void *, s32);
 void audio_manager_init(void *, s32, void *);
-void func_8010F160(void *);
+void init_sound_player(void *);
 void osCreateMesgQueue(void *, void *, s32);
 
 /* Synthesizer config passed to audio_manager_init (ALSynConfig plus fxType). */
@@ -86,7 +86,7 @@ void init_audio_system(void) {
     gSoundState.heap = &gAudioHeap;
     gSoundState.bankValue = bankValue;
     gSoundState.bankValueEnd = bankValue + 0x10;
-    func_8010F160(gSoundState.player);
+    init_sound_player(gSoundState.player);
     D_8004DA9C = func_8010670C(0x9A800, 0);
     D_8004DAD4 = 0xF;
 }

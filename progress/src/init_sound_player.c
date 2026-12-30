@@ -42,7 +42,7 @@ s32 alEvtqNextEvent(void *, SndEvent *);
 extern void *gSynthDriver;
 extern void D_10F6CC(void);
 
-void func_8010F160(SndPlayer *sndp, SndConfig *c) {
+void init_sound_player(SndPlayer *sndp, SndConfig *c) {
     SndState *state;
     void *ptr;
     SndEvent evt;

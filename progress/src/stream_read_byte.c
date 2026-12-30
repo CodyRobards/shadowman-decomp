@@ -15,7 +15,7 @@ typedef struct {
     u32 unk24;
     s32 unk28;
 } Stream44;
-u8 func_80104F44(Stream44 *arg0) {
+u8 stream_read_byte(Stream44 *arg0) {
     s32 temp_s1;
     u32 block;
     u32 offset;

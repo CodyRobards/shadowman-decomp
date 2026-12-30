@@ -7,7 +7,7 @@ s32 alUnlink();
  * If both are empty, scans the active list for an idle voice (+0xD8 == 0) whose wave priority
  * (+0x16 of its wave at +8) is no greater than `prio` and returns the one with the lowest
  * priority. Returns 1 when a voice was picked from the active list, 0 otherwise. */
-s32 func_8010FF90(u8 *pool, void **voiceOut, s16 prio)
+s32 allocate_pvoice(u8 *pool, void **voiceOut, s16 prio)
 {
     s32 found = 0;
     void *voice;

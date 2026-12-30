@@ -1,7 +1,7 @@
 s32 stream_read_u8(s32);
 s32 stream_read_s16(s32);
 
-void func_8026DE6C(s32 arg0, s32 arg1) {
+void skip_stream_entries(s32 arg0, s32 arg1) {
     s16 i;
     s16 j;
 

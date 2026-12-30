@@ -49,7 +49,7 @@ void update_script_actor_line_of_sight_yaw(Boss *);
 void func_8010C0E8(Boss *);
 u8 steer_actor_toward_goal(Boss *);
 s16 find_nearest_visible_node(Vec3 *, f32);
-void func_8010CDA8(Player *, Boss *);
+void advance_actor_body_along_vector(Player *, Boss *);
 void func_8010D13C(Boss *, void *, void *);
 void func_8010D1A0(Boss *);
 void *pick_random_candidate_entry(Boss *, void **, s32);
@@ -230,7 +230,7 @@ void func_802869E0(void)
         break;
     }
     func_8010E7D8(gCurrentScriptActor, D_80034B4C);
-    func_8010CDA8(gActor, gCurrentScriptActor);
+    advance_actor_body_along_vector(gActor, gCurrentScriptActor);
     D_8004EC88[0] = NULL;
     D_8004EC88[1] = NULL;
     update_current_actor_emitter_points();

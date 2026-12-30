@@ -187,7 +187,7 @@ void func_8010BCF4(Ent *);
 void func_8010BE98(Ent *, s32);
 u8 func_8010D988(void);
 void func_8010E7D8(Ent *, void *);
-void func_8010CDA8(Player *, Ent *);
+void advance_actor_body_along_vector(Player *, Ent *);
 
 void func_80282AB0(void) {
     Vec3 buf;
@@ -403,7 +403,7 @@ void func_80282AB0(void) {
         break;
     }
     func_8010E7D8(D_8007B1A0, &D_800337F4);
-    func_8010CDA8(gActor, D_8007B1A0);
+    advance_actor_body_along_vector(gActor, D_8007B1A0);
     D_8004EC88.m0 = 0;
     D_8004EC88.m4 = 0;
 }
