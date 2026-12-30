@@ -1,6 +1,6 @@
 extern void start_motion(s32 *, s32 *, s32, s32, s32, s32);
 void update_camera_ground_contact(void);
-void func_802C382C(void);
+void start_underwater_camera_motions(void);
 void pan_camera_with_stick(f32);
 void update_camera_yaw_to_aim_target(void);
 void update_camera_underwater_motion(void);
@@ -17,7 +17,7 @@ extern s32 gCamera;
  * clear) start motion 0; held bit 1 starts motion 0x62 and resets D_8003AFF8; held bit 0x80
  * (edge-latched) starts motion 0x94; then yaw to aim target and pan with the stick; pressed bit 0x40
  * starts motion 0x99; finally ground contact, underwater motion when D_80075522 is clear, and
- * external-motion handling (func_802C382C).
+ * external-motion handling (start_underwater_camera_motions).
  */
 void handle_camera_input_update(void) {
     if ((gInputHeld & 0x24) != 0x24) {
@@ -44,6 +44,6 @@ void handle_camera_input_update(void) {
     if (D_80075522 == 0) {
         update_camera_underwater_motion();
     }
-    func_802C382C();
+    start_underwater_camera_motions();
 }
 

@@ -1,4 +1,4 @@
-s32 func_80107D8C(s32, s32, s32, s32);
+s32 send_audio_sound_request(s32, s32, s32, s32);
 s32 waitPiDmaDone();
 s32 func_8022B090();
 s32 func_8022B588(s32 *);
@@ -118,7 +118,7 @@ s32 init_camera_for_new_scene(void) {
     waitPiDmaDone();
     assetId = (s16) *(volatile u16 *) &D_8004DF18;
     if ((assetId != 0xF) && ((s16) *(volatile u16 *) &D_8004DF18 != 0x10) && (gGameMode != 5)) {
-        func_80107D8C(0x28, -1, 1, 0x7F);
+        send_audio_sound_request(0x28, -1, 1, 0x7F);
     }
     gScriptFadeActive = 0;
     gScriptFadeValue = 0;

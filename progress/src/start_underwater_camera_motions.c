@@ -5,7 +5,7 @@ extern u16 gExternalMotionActive;
 extern char gCameraMotion[];
 extern struct { char pad[0x18]; s32 f18; } gCamera;
 
-void func_802C382C(void) {
+void start_underwater_camera_motions(void) {
     if (camera_water_depth_above_first_limit() != 0) {
         gCamera.f18 = 0;
         if (gExternalMotionActive != 0) {

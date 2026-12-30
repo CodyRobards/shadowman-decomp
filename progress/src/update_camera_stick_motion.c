@@ -12,7 +12,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 #define K2 (*(f32 *)0x2183B4)
 #define K3 (*(f32 *)0x2183B8)
 
-void func_802C2FE4(void) {
+void update_camera_stick_motion(void) {
     f32 f;
     if (!(gInputHeld & 1)) {
         D_8003A5E8 = K0;

@@ -17,10 +17,10 @@ typedef struct {
 } Mesh262;
 
 void freeBuffer(s32);
-void func_802421A4(u8, Tex262 *);
+void update_animated_texture_uv_offsets(u8, Tex262 *);
 extern Tex262 *gLoadedObject;
-extern u16 D_8002C290;
-extern u16 D_8002C292;
+extern u16 gTextureUvOffsetS;
+extern u16 gTextureUvOffsetT;
 extern s16 D_80059200[];
 extern u8 gGammaLut[];
 extern u8 gPaletteIndexTable[];
@@ -79,8 +79,8 @@ Vtx262 *emit_mesh_display_list(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
     Vtx262 *vstart;
     u16 s, t;
 
-    D_8002C292 = 0;
-    D_8002C290 = 0;
+    gTextureUvOffsetT = 0;
+    gTextureUvOffsetS = 0;
     while (idx != -1) {
         u8 ti = gPaletteIndexTable[idx];
         Tex262 *tex = &gLoadedObject[ti];
@@ -126,15 +126,15 @@ Vtx262 *emit_mesh_display_list(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
             }
         }
         if (tex->h.flags & 0x800000) {
-            func_802421A4(ti, tex);
+            update_animated_texture_uv_offsets(ti, tex);
         } else if (prev != NULL && (prev->h.flags & 0x800000)) {
-            D_8002C292 = 0;
-            D_8002C290 = 0;
+            gTextureUvOffsetT = 0;
+            gTextureUvOffsetS = 0;
         }
         prev = tex;
         gfx = g;
-        s = D_8002C290;
-        t = D_8002C292;
+        s = gTextureUvOffsetS;
+        t = gTextureUvOffsetT;
         fi = D_80059200[idx];
         D_80059200[idx] = -1;
         idx = gLoadedObject[idx].h.b.next;

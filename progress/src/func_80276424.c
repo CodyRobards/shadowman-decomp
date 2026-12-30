@@ -24,7 +24,7 @@ M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK draw_object_model(void *);              /* extern */
 M2C_UNK advance_object_animation(void *);                      /* extern */
 M2C_UNK update_object_rotation_matrix(void *);                      /* extern */
-M2C_UNK func_8023CEE0(void *, void *);              /* extern */
+M2C_UNK evaluate_animation_set(void *, void *);              /* extern */
 M2C_UNK update_node_motions(void *, void *);              /* extern */
 M2C_UNK build_transition_lists_for_instance(void *, void *);              /* extern */
 M2C_UNK compute_model_bounding_center(void *, void *);              /* extern */
@@ -296,7 +296,7 @@ part2:
             a->mtx[9] = a->pos[0];
             a->mtx[10] = a->pos[1];
             a->mtx[11] = a->pos[2];
-            func_8023CEE0(a, gActor->m10C);
+            evaluate_animation_set(a, gActor->m10C);
             compute_model_bounding_center(gActor->m10C, a);
             XFORM2(a);
             build_transition_lists_for_instance(a, gActor->m10C);

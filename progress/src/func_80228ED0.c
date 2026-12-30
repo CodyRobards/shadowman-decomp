@@ -16,7 +16,7 @@ s32 allocZeroedBlock(s32, s32, s32);
 s32 func_80104980(s16, s32, s32, s32 *);
 s32 asset_length(s32, s16);
 s32 func_80221E98(s32, u16);
-void func_802D5B40(void);
+void reset_text_line_queue(void);
 
 void func_80228ED0(s32 arg0, s16 arg1)
 {
@@ -24,7 +24,7 @@ void func_80228ED0(s32 arg0, s16 arg1)
     Rec670 *base;
     s32 val;
 
-    func_802D5B40();
+    reset_text_line_queue();
     temp_v0 = allocZeroedBlock(asset_length(arg0, arg1) + 1, 2, 0);
     base = (Rec670 *)&gScrollingTextState;
     base->f4 = temp_v0;

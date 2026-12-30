@@ -5,11 +5,11 @@ extern s32 gLiftDropStepsOther;
 extern s32 gLevelId;
 s32 tick_countdown_timer(void *);
 void complete_state_transition(void *);
-void func_80107D8C(s32, s16, s32, s32);
-void func_802430C4(void);
-void func_80243130(void);
+void send_audio_sound_request(s32, s16, s32, s32);
+void apply_level9_lift_step_flags(void);
+void apply_other_level_lift_step_flags(void);
 
-s32 func_80243F34(void *arg0) {
+s32 tick_lift_drop_step_state(void *arg0) {
     Words4 sp10;
     s32 *var_s0;
     s32 temp_v1;
@@ -43,11 +43,11 @@ s32 func_80243F34(void *arg0) {
                     var_a0 += 4;
                 }
                 temp = (s8 *)&sp10 + var_a0;
-                func_80107D8C(0, (s16) *(u16 *)(temp + 2), 1, 0x7F);
+                send_audio_sound_request(0, (s16) *(u16 *)(temp + 2), 1, 0x7F);
                 if (gLevelId == 9) {
-                    func_802430C4();
+                    apply_level9_lift_step_flags();
                 } else {
-                    func_80243130();
+                    apply_other_level_lift_step_flags();
                 }
             }
             *(s32 *)((s8 *)arg0 + 8) = 3;

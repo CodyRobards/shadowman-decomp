@@ -27,19 +27,19 @@ extern f64 atan2_double_value(f64, f64);
 extern void func_8022B090(void);
 extern s32 func_8022B588(void *);
 extern void update_object_rotation_matrix(void *);
-extern void func_8023CEE0(void *, void *);
+extern void evaluate_animation_set(void *, void *);
 extern void func_80262ED8(void);
 extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern f32 gAimConeHalfAngle;
-extern s32 D_80045678;
-extern s32 D_8004567C;
-extern V3 D_80045680;
+extern s32 gCameraTargetFound;
+extern s32 gCameraTargetActorId;
+extern V3 gCameraTargetOffset;
 extern s8 D_80072D0C;
 extern u8 gCameraMotion[];
 extern Obj802C1034 gCamera;
-extern f32 D_8007BDA0;
+extern f32 gCameraTargetYawOffset;
 extern void *D_8007BE78;
 extern u8 gSaveMenuState[];
 
@@ -68,11 +68,11 @@ void trigger_target_camera(Arg802C1034 *arg0) {
     s16 id;
 
     id = arg0->id;
-    if (id != D_8004567C) return;
+    if (id != gCameraTargetActorId) return;
     if (D_80030E34 >= 3) return;
     o = arg0->obj;
     if (id == 0x27 && (o->flags & 0x1000)) return;
-    __base_D_80045680 = &D_80045680;
+    __base_D_80045680 = &gCameraTargetOffset;
     mtxmul(&off, o->mtx, __base_D_80045680);
     cam = &gCamera;
     d.x = o->pos.x + off.x - cam->pos.x;
@@ -86,11 +86,11 @@ void trigger_target_camera(Arg802C1034 *arg0) {
     fullTurn = *(f32 *)0x218290;
     if (fullTurn < yawDiff) yawDiff -= fullTurn;
     if (yawDiff < gAimConeHalfAngle || fullTurn - gAimConeHalfAngle < yawDiff) {
-        D_80045678 = 1;
+        gCameraTargetFound = 1;
         D_8007BE78 = arg0;
         func_8022B588(gSaveMenuState);
         func_8022B090();
-        if (D_8004567C == 0x220) {
+        if (gCameraTargetActorId == 0x220) {
             cam->rotY = o->rotY - *(f32 *)0x218294;
             cam->pos.x = o->pos.x + off.x;
             cam->pos.y = o->pos.y + off.y;
@@ -102,23 +102,23 @@ void trigger_target_camera(Arg802C1034 *arg0) {
         gCameraSnapFrames = 1;
         D_80030E34 = 5;
         D_80030E3C = prevCamMode;
-        if (D_8004567C == 0x221) {
+        if (gCameraTargetActorId == 0x221) {
             cam->pos.x = o->pos.x + off.x;
             cam->pos.z = o->pos.z + off.z;
             update_object_rotation_matrix(cam);
-            func_8023CEE0(cam, gCameraMotion);
+            evaluate_animation_set(cam, gCameraMotion);
             D_80030E34 = 8;
         } else {
-            if (D_8004567C != 0x206) {
+            if (gCameraTargetActorId != 0x206) {
                 cam->pos.x = o->pos.x + off.x;
                 cam->pos.z = o->pos.z + off.z;
             }
             d.x = o->x - cam->pos.x;
             d.z = o->z - cam->pos.z;
             cam->rotY = atan2_double_value(d.x, d.z) * *(f64 *)0x218298;
-            cam->rotY = cam->rotY + D_8007BDA0;
+            cam->rotY = cam->rotY + gCameraTargetYawOffset;
             update_object_rotation_matrix(cam);
-            func_8023CEE0(cam, gCameraMotion);
+            evaluate_animation_set(cam, gCameraMotion);
         }
         func_80262ED8();
     }

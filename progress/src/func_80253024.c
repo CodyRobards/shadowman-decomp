@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80107D8C(s32, s32, s32, s32); /* extern */
+s32 send_audio_sound_request(s32, s32, s32, s32); /* extern */
 s32 queue_sound(s32, s32, s32);   /* extern */
 s32 stop_sound(s32);                         /* extern */
 s32 set_flag(s32);                     /* extern */
@@ -17,7 +17,7 @@ void func_80253024(void *arg0) {
     if (((*(void **)((char *)(temp_s1) + 0x10)) != (u32)NULL) && (D_8002D4A4 >= (*(s32 *)((char *)(temp_s1) + 0x18)))) {
         if (flag_is_set(0xA6) == 0) {
             queue_sound(0x66, 0x3F, 0x7FFF);
-            func_80107D8C(0, 0x34, 1, 0x7F);
+            send_audio_sound_request(0, 0x34, 1, 0x7F);
             set_flag(0xA6);
         }
         temp_s0 = (*(void **)((char *)(temp_s1) + 0x10));

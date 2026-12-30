@@ -18,7 +18,7 @@ u8 screen_fade_active(void);
 void update_screen_fade_state(void);
 s32 update_and_draw_menu(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
-void func_80107D8C(s32, s32, s32, s32);
+void send_audio_sound_request(s32, s32, s32, s32);
 void draw_sprite_queue_and_effect_overlay(u8);
 extern u8 D_2D8010[];
 extern S31C D_8000031C;
@@ -61,7 +61,7 @@ void update_and_draw_menu_screen(void)
         } else if (update_and_draw_menu() == 0) {
             start_screen_fade(4, 0x3C, 0, 0, 0);
             if (gGameMode != 5) {
-                func_80107D8C(0x3C, -1, 0, 0);
+                send_audio_sound_request(0x3C, -1, 0, 0);
             }
             D_8007DB68.u.flags = (D_8007DB68.u.flags & ~0x7F00) | 0x100;
         }

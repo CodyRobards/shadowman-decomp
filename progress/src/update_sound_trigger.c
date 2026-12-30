@@ -4,7 +4,7 @@ typedef struct { f32 x, y, z; } P;
 typedef struct { char pad0[6]; u8 unk6; char pad7[0x85]; u8 unk8C; } G;
 s32 point_inside_box(f32, f32, f32, void *);
 s32 func_80108B80(void);
-void func_80107D8C(s32, s32, s32, s32);
+void send_audio_sound_request(s32, s32, s32, s32);
 void func_802391FC(void *);
 extern s32 gUpdateFlags, D_800458F0, gLevelId;
 extern G gEffectState;
@@ -35,7 +35,7 @@ void update_sound_trigger(Obj *node) {
             if ((u32)swv < 0x13) {
                 goto *(void *)jtbl_1006A0[swv];
             }
-            func_80107D8C((s32)((f32)zone->h8 * *(f32 *)0x1006EC), zone->id, zone->b4, zone->h6);
+            send_audio_sound_request((s32)((f32)zone->h8 * *(f32 *)0x1006EC), zone->id, zone->b4, zone->h6);
             goto Lend;
         }
 La:
@@ -46,7 +46,7 @@ Lb:
             goto Lend;
         }
 Ldef:
-        func_80107D8C((s32)((f32)zone->h8 * *(f32 *)0x1006EC), zone->id, zone->b4, zone->h6);
+        send_audio_sound_request((s32)((f32)zone->h8 * *(f32 *)0x1006EC), zone->id, zone->b4, zone->h6);
 Lend:
         if (zone->b5) {
             func_802391FC(node);

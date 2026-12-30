@@ -23,7 +23,7 @@ s32 queue_sound();
 s32 func_80108B30();
 s32 playSound();
 s32 update_object_rotation_matrix();
-s32 func_8023CEE0();
+s32 evaluate_animation_set();
 s32 start_motion();
 s32 set_slot_actor();
 s32 *spawn_object();
@@ -149,7 +149,7 @@ void update_object_trigger(Arg *ctx)
                 camera->unk2C = obj->unk2C + tmpVec[2];
                 camera->unk1C = obj->unk1C;
                 update_object_rotation_matrix(&gCamera);
-                func_8023CEE0(&gCamera, &gCameraMotion);
+                evaluate_animation_set(&gCamera, &gCameraMotion);
                 func_80262ED8();
                 start_motion(&gCamera, &gCameraMotion, 0x7E, 0xA, 0x28, 2);
                 set_slot_actor(5, 0);

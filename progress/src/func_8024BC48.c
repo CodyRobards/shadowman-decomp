@@ -1,4 +1,4 @@
-s32 func_80107D8C(s32, s32, s32, s32);
+s32 send_audio_sound_request(s32, s32, s32, s32);
 s32 playSound(s32, s32 *, s32);
 s32 play_sound_at(void *, s32, s32);
 s32 invoke_callback_on_flagged_objects(s32, s32, s32 *);
@@ -23,7 +23,7 @@ void func_8024BC48(void *arg0) {
         set_flag(0xA4);
         __base_D_8002DC5C = &D_8002DC5C;
         if ((*__base_D_8002DC5C) == 0) {
-            func_80107D8C(0x1E, 0x1D, 1, 0x7F);
+            send_audio_sound_request(0x1E, 0x1D, 1, 0x7F);
             playSound(0xF5, &gCameraPos, 0);
             play_sound_at(temp_s0 + 0x24, 0x7F, 0x17C);
             (*__base_D_8002DC5C) = 1;

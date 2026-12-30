@@ -5,7 +5,7 @@ typedef struct {
 
 s32 start_motion();
 void update_camera_ground_contact();
-void func_802C382C();
+void start_underwater_camera_motions();
 void pan_camera_with_stick(f32);
 void update_camera_yaw_to_aim_target();
 void update_camera_underwater_motion();
@@ -50,6 +50,6 @@ void update_camera_button_motions(void) {
     if (gCameraMotion.unkA == 0) {
         update_camera_underwater_motion();
     }
-    func_802C382C();
+    start_underwater_camera_motions();
 }
 

@@ -9,29 +9,36 @@ void quat_from_vectors(void *a, void *b, void *c);
 void quat_limit_w(void *a, f32 b);
 void quat_rotate_vec(void *a, void *b, void *c);
 
-void steer_velocity_toward_camera(Obj *arg0, f32 arg1) {
-    Vec3 d;
-    Vec3 v;
-    f32 out[4];
-    Vec3 *vp;
+/**
+ * If the effect's flag bit 1 is set, turn its velocity toward the camera position: build the direction
+ * to the camera, normalize the current velocity, make the quaternion rotating it onto that direction,
+ * clamp its w component to at least the given limit (bounding the turn per call), rotate the
+ * normalized velocity by it, and rescale by the spawn definition's speed factor. Called per frame by
+ * update_effect_trail_history.
+ */
+void steer_velocity_toward_camera(Obj *effect, f32 minQuatW) {
+    Vec3 toCamera;
+    Vec3 normalizedVelStorage;
+    f32 turnQuat[4];
+    Vec3 *normalizedVel;
 
-    if (arg0->flags & 2) {
-        do { d.x = gCamera[9] - arg0->pos.x; } while (0);
-        { do { do { d.y = gCamera[10] - arg0->pos.y; } while (0); } while (0); }
+    if (effect->flags & 2) {
+        do { toCamera.x = gCamera[9] - effect->pos.x; } while (0);
+        { do { do { toCamera.y = gCamera[10] - effect->pos.y; } while (0); } while (0); }
         {
             f32 gz, pz;
-            do { gz = gCamera[11]; do { pz = arg0->pos.z; } while (0); } while (0);
-            do { vp = &v; } while (0); d.z = gz - pz;
+            do { gz = gCamera[11]; do { pz = effect->pos.z; } while (0); } while (0);
+            do { normalizedVel = &normalizedVelStorage; } while (0); toCamera.z = gz - pz;
         }
-        *vp = arg0->vel;
-        vec3_normalize(vp, arg1);
-        quat_from_vectors(vp, &d, out);
-        quat_limit_w(out, arg1);
-        quat_rotate_vec(out, vp, &arg0->vel);
+        *normalizedVel = effect->vel;
+        vec3_normalize(normalizedVel, minQuatW);
+        quat_from_vectors(normalizedVel, &toCamera, turnQuat);
+        quat_limit_w(turnQuat, minQuatW);
+        quat_rotate_vec(turnQuat, normalizedVel, &effect->vel);
         {
-            arg0->vel.x = arg0->vel.x * *(f32 *)0x216314 * gWeaponSpawnDefs[arg0->id].info->f1C;
-            arg0->vel.y = arg0->vel.y * *(f32 *)0x216314 * gWeaponSpawnDefs[arg0->id].info->f1C;
-            arg0->vel.z = arg0->vel.z * *(f32 *)0x216314 * gWeaponSpawnDefs[arg0->id].info->f1C;
+            effect->vel.x = effect->vel.x * *(f32 *)0x216314 * gWeaponSpawnDefs[effect->id].info->f1C;
+            effect->vel.y = effect->vel.y * *(f32 *)0x216314 * gWeaponSpawnDefs[effect->id].info->f1C;
+            effect->vel.z = effect->vel.z * *(f32 *)0x216314 * gWeaponSpawnDefs[effect->id].info->f1C;
         }
     }
 }

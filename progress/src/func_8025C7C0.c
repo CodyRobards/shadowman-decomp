@@ -1,4 +1,4 @@
-s32 func_80107D8C(s32, s32, s32, s32);
+s32 send_audio_sound_request(s32, s32, s32, s32);
 s32 func_80109D80(void);
 s32 func_802367B4(void);
 s32 reset_active_entities(void *);
@@ -30,7 +30,7 @@ void func_8025C7C0(void) {
     func_802D0850(&D_20A068);
     func_80109D80();
     if (gGameMode != 5) {
-        func_80107D8C(0, -1, 1, 0x7F);
+        send_audio_sound_request(0, -1, 1, 0x7F);
     }
     D_800305B0 = 0;
     set_active_model(gObjectList, gSceneObjectId, 1);

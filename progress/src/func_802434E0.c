@@ -1,7 +1,7 @@
 extern int tick_countdown_timer(void *);
 extern void complete_state_transition(void *);
 extern void register_actor_spawn(void *, int);
-extern void func_80107D8C(int, int, int, int);
+extern void send_audio_sound_request(int, int, int, int);
 extern void playSound(int, void *, int);
 extern void advance_object_animation(void *);
 
@@ -22,7 +22,7 @@ int func_802434E0(void *arg0) {
                 playSound(-1, obj + 0x24, 0);
                 break;
             case 0x1AB:
-                func_80107D8C(0, 0xB, 1, 0x7F);
+                send_audio_sound_request(0, 0xB, 1, 0x7F);
                 playSound(0x15A, obj + 0x24, 0);
                 break;
             case 428:

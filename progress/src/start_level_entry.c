@@ -2,7 +2,7 @@ s32 func_8022F130();
 s32 sweep_texture_slots();
 s32 func_80263C5C();
 s32 init_camera_for_new_scene();
-s32 func_802D1F64();
+s32 load_level_script_asset();
 s32 func_802D6260();
 extern s32 gCurrentActorIndex;
 extern s32 D_80045B64[];
@@ -41,7 +41,7 @@ void start_level_entry(s32 arg0) {
                     D_8007DA70[i] = 0;
                     i--;
                 } while (i >= 0);
-                if (func_802D1F64(gLevelArchive, (s16)gAssetId) != 0) {
+                if (load_level_script_asset(gLevelArchive, (s16)gAssetId) != 0) {
                     if (((s32 *)(arg0 * 0x14 + gScriptActorEntries))[3] != 0) {
                         func_80263C5C(((s32 *)(arg0 * 0x14 + gScriptActorEntries))[3]);
                     }

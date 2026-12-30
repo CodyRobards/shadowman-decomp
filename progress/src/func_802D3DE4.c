@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D5B40();                            /* extern */
+M2C_UNK reset_text_line_queue();                            /* extern */
 extern s32 D_8007C2DC;
 
 s32 func_802D3DE4(s32 arg0) {
     D_8007C2DC = -1;
-    func_802D5B40();
+    reset_text_line_queue();
     return arg0 + 4;
 }
 

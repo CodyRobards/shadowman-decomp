@@ -16,7 +16,7 @@ extern M2C_UNK gTextLineQueue;
 extern s32 gTextLineQueueDrawIndex;
 extern s32 gTextLineQueueCurrentIndex;
 
-void func_802D5B40(void) {
+void reset_text_line_queue(void) {
     M2C_UNK *var_v1;
     s32 var_a0;
 

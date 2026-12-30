@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80260B50();                                /* extern */
+s32 build_extra_object_id_table();                                /* extern */
 s32 initialize_list_heads();                            /* extern */
 s32 func_80261408();                                /* extern */
 extern s32 D_8002D490;
@@ -27,7 +27,7 @@ s32 func_80260E74(void) {
     D_8002E0A4 = 0;
     var_v0 = 0;
     initialize_list_heads();
-    if (func_80260B50() != 0) {
+    if (build_extra_object_id_table() != 0) {
         var_v0 = func_80261408() != 0;
     }
     return var_v0;

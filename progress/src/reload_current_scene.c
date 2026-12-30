@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x1A2]; s16 pendingIndex; } SC2A0;
 typedef struct { u8 pad[0x16]; s16 state; u8 pad18; s8 sceneObjectId; } S75510;
 typedef struct { s32 unk0; u8 pad4[0x1E4]; f32 viewData[12]; } SBF58;
 typedef struct { u8 pad[8]; void (*callback)(s32); u8 padC[8]; } SC440;
-void func_80107D8C(s32, s16, s32, s32);
+void send_audio_sound_request(s32, s16, s32, s32);
 s32 func_80108B80(void);
 void waitPiDmaDone(void);
 void restore_default_camera_pointers(void);
@@ -98,7 +98,7 @@ s32 reload_current_scene(void) {
     }
     sweep_texture_slots(1);
     if (func_80108B80() == 0) {
-        func_80107D8C(0x32, D_8007BF56, 1, 0x7F);
+        send_audio_sound_request(0x32, D_8007BF56, 1, 0x7F);
     }
     D_8007BF54 = -1;
     if (gCurrentActorIndex >= 0) {

@@ -63,7 +63,7 @@ void func_80250370(void);
 void func_802839D4(void);
 void set_state_value(s32, s32);
 s32 get_state_value(s32);
-void func_80107D8C(s32, s16, s32, s32);
+void send_audio_sound_request(s32, s16, s32, s32);
 void waitPiDmaDone(void);
 void restore_default_camera_pointers(void);
 void free_texture_heap_slots_for_owner(void *);
@@ -266,7 +266,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         gScriptFadeValue = get_state_value(3) * *(f32 *)0x21ac94;
         break;
     case 41:
-        func_80107D8C(0x28, -1, 1, 0x7f);
+        send_audio_sound_request(0x28, -1, 1, 0x7f);
         waitPiDmaDone();
         restore_default_camera_pointers();
         if (gScriptQueueState != NULL) {

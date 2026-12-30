@@ -17,7 +17,7 @@ extern f32 gFrameDelta;
 void playSound(s32, void *, s32);
 s32 play_sound_at(void *, s32, s32);
 void stop_sound(s32);
-void func_80107D8C(s32, s32, s32, s32);
+void send_audio_sound_request(s32, s32, s32, s32);
 
 /**
  * Four-state transition driven by the global stage counter D_8002D4A4 (0..6)
@@ -54,7 +54,7 @@ void update_sound_position_transition(void *owner)
     case 1:
       if (D_8002D4A4 >= (*((s16 *) (node + 0x7C))))
     {
-      func_80107D8C(0xA, 0x36, 1, 0x7F);
+      send_audio_sound_request(0xA, 0x36, 1, 0x7F);
       transition->state = 2;
       transition->soundHandle = play_sound_at(node + 0x24, 0x7F, -1);
       return;

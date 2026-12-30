@@ -1,5 +1,5 @@
 s32 func_80104BF0(s32 *, s32);
-void func_80107D8C(s32, s16, s32, s32);
+void send_audio_sound_request(s32, s16, s32, s32);
 void waitPiDmaDone(void);
 s32 func_80221E98(s32);
 void flush_menu_backdrop_cache(void);
@@ -143,7 +143,7 @@ void init_game_mode(void)
   switch ((u32) gEffectState.f90)
   {
     case 0:
-      func_80107D8C(0, 0x4B, 0, 0x7F);
+      send_audio_sound_request(0, 0x4B, 0, 0x7F);
       start_screen_fade(1, 0x1E, 0, 0, 0);
       D_80000322 = 0;
       gEffectState.f90 = 1;
@@ -183,7 +183,7 @@ void init_game_mode(void)
     case 2:
       if ((s16)*(volatile u16 *)&D_8004DF18 != 0x4B)
     {
-      func_80107D8C(0, 0x4B, 0, 0x7F);
+      send_audio_sound_request(0, 0x4B, 0, 0x7F);
     }
       start_screen_fade(1, 0x1E, 0, 0, 0);
       gCurrentViewChanged = 1;
@@ -197,7 +197,7 @@ void init_game_mode(void)
       D_80075F50 = 0;
       gCurrentViewChanged = 1;
       gCurrentView = &D_2D8010;
-      func_80107D8C(0, -1, 0, 0x7F);
+      send_audio_sound_request(0, -1, 0, 0x7F);
       break;
 
   }

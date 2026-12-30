@@ -64,7 +64,7 @@ f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
 s32 play_actor_state_animation(s32, s32, s32, s32);
 void func_8028DEC0(void);
-void func_8028DFC0(void);
+void refresh_actor_home_node(void);
 
 #define WRAP(a) if (a < 0.0f) { a += 360.0f; } if (a > 360.0f) { a -= 360.0f; }
 
@@ -139,7 +139,7 @@ void func_8028D6A0(void)
         break;
     case 20:
         gActor->unkC4 = 15.0f;
-        func_8028DFC0();
+        refresh_actor_home_node();
         gActor->unk92 = 0;
         gActor->unkD0 = 5.0f;
         gActor->target.x = gActor->home.x;

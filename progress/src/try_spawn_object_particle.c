@@ -13,7 +13,7 @@ extern s32 D_8002D490;
 extern s32 D_8002D4A4;
 extern s32 gObjectList;
 
-s32 func_80262844(O2844 *obj, s32 msg) {
+s32 try_spawn_object_particle(O2844 *obj, s32 msg) {
     V2844 pos;
     V2844 dir;
     s32 found;

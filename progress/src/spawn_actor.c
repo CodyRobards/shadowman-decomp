@@ -90,7 +90,7 @@ void *create_model_instance(void *);
 Obj2830 *alloc_object(void);
 void *func_8023CA10(s32, s32);
 void remap_shape_indices(void *, void *);
-void func_8023CEE0(void *, void *);
+void evaluate_animation_set(void *, void *);
 void func_8023DCBC(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void compute_model_bounding_center(void *, void *);
@@ -221,7 +221,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         anim->unk40 = memBlockAllocZeroed(anim->unk3E * 0x40, 2, 0);
         start_motion(obj, anim, 0, 0x14, 0, 2);
         update_object_rotation_matrix(obj);
-        func_8023CEE0(obj, anim);
+        evaluate_animation_set(obj, anim);
         compute_model_bounding_center(anim, obj);
         obj->unk0.x = obj->unk24.x;
         obj->unk0.y = obj->unk24.y;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
-M2C_UNK func_802C382C();                            /* extern */
+M2C_UNK start_underwater_camera_motions();                            /* extern */
 M2C_UNK pan_camera_with_stick(f32);                         /* extern */
 M2C_UNK update_camera_yaw_to_aim_target();                            /* extern */
 M2C_UNK update_camera_underwater_motion();                            /* extern */
@@ -43,6 +43,6 @@ void func_802C5028(void) {
     if (D_80075522 == 0) {
         update_camera_underwater_motion();
     }
-    func_802C382C();
+    start_underwater_camera_motions();
 }
 

@@ -4,7 +4,7 @@ extern s8 D_8001FDA4[];
 extern s16 D_8004DF18;
 extern s32 gAudioMesgQueue;
 extern s8 D_8004E050[];
-void func_80107D8C(s32 arg0, s16 arg1, s32 arg2, s32 arg3)
+void send_audio_sound_request(s32 arg0, s16 arg1, s32 arg2, s32 arg3)
 {
   s16 var_v0;
   s8 *temp_v0;

@@ -12,23 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8010EA80();
+s32 make_plane_from_three_points();
 
 void func_8010EBD4(void *arg0, void *arg1, void *arg2, void *arg3) {
     f32 sp10[3];
 
-    func_8010EA80(arg0, arg1, arg2, arg3 + 0x54);
+    make_plane_from_three_points(arg0, arg1, arg2, arg3 + 0x54);
     sp10[0] = M2C_FIELD(arg1, f32 *, 0) + M2C_FIELD(arg3, f32 *, 0x54);
     sp10[1] = M2C_FIELD(arg1, f32 *, 4) + M2C_FIELD(arg3, f32 *, 0x58);
     sp10[2] = M2C_FIELD(arg1, f32 *, 8) + M2C_FIELD(arg3, f32 *, 0x5C);
-    func_8010EA80(arg0, arg1, sp10, arg3 + 0x24);
+    make_plane_from_three_points(arg0, arg1, sp10, arg3 + 0x24);
     sp10[0] = M2C_FIELD(arg2, f32 *, 0) + M2C_FIELD(arg3, f32 *, 0x54);
     sp10[1] = M2C_FIELD(arg2, f32 *, 4) + M2C_FIELD(arg3, f32 *, 0x58);
     sp10[2] = M2C_FIELD(arg2, f32 *, 8) + M2C_FIELD(arg3, f32 *, 0x5C);
-    func_8010EA80(arg1, arg2, sp10, arg3 + 0x34);
+    make_plane_from_three_points(arg1, arg2, sp10, arg3 + 0x34);
     sp10[0] = M2C_FIELD(arg0, f32 *, 0) + M2C_FIELD(arg3, f32 *, 0x54);
     sp10[1] = M2C_FIELD(arg0, f32 *, 4) + M2C_FIELD(arg3, f32 *, 0x58);
     sp10[2] = M2C_FIELD(arg0, f32 *, 8) + M2C_FIELD(arg3, f32 *, 0x5C);
-    func_8010EA80(arg2, arg0, sp10, arg3 + 0x44);
+    make_plane_from_three_points(arg2, arg0, sp10, arg3 + 0x44);
 }
 

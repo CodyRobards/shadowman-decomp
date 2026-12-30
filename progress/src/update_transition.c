@@ -22,7 +22,7 @@ typedef struct
   s16 type;
   s16 state;
 } Transition;
-extern void func_80107D8C(s32, s16, s32, s32);
+extern void send_audio_sound_request(s32, s16, s32, s32);
 extern void queue_sound(s16, s32, s32);
 extern void func_80109DB4();
 extern void func_8022B090(void);
@@ -113,16 +113,16 @@ void update_transition(Transition *transition)
     switch (gLevelId)
     {
       case 1: case 17:
-        func_80107D8C(0x14, 0xA, 1, 0x7F);
+        send_audio_sound_request(0x14, 0xA, 1, 0x7F);
         break;
 
       case 6: case 7: case 8: case 10: case 11: case 13: case 15:
-        func_80107D8C(0x14, 0x3D, 1, 0x7F);
+        send_audio_sound_request(0x14, 0x3D, 1, 0x7F);
         break;
 
       case 2: case 18: goto skipSound;
       default:
-        func_80107D8C(0x14, 0x1A, 1, 0x7F);
+        send_audio_sound_request(0x14, 0x1A, 1, 0x7F);
         break;
 
     }

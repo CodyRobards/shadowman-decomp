@@ -25,7 +25,7 @@ M2C_UNK multiply_3x4_matrices(void *, M2C_UNK *, void *);   /* extern */
 M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK advance_object_animation(M2C_UNK *);                   /* extern */
 M2C_UNK update_object_rotation_matrix(M2C_UNK *);                   /* extern */
-M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
+M2C_UNK evaluate_animation_set(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK update_node_motions(M2C_UNK *, s32);              /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK build_transition_lists_for_instance(f32 *, M2C_UNK *);            /* extern */
@@ -633,7 +633,7 @@ block_19:
                     }
                 }
             }
-            func_8023CEE0((M2C_UNK *)&gCamera, (M2C_UNK *)&gCameraMotion);
+            evaluate_animation_set((M2C_UNK *)&gCamera, (M2C_UNK *)&gCameraMotion);
             if (gAltViewActive != 0) {
                 update_aim_sweep_and_marker();
             }

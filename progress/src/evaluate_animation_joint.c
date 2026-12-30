@@ -88,7 +88,7 @@ extern s32 D_8006A504;
 
 typedef struct { s16 *from; s16 *to; } KeyPair;
 
-void func_8023D030(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4, Skeleton *arg5) {
+void evaluate_animation_joint(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3, f32 *arg4, Skeleton *arg5) {
     s32 c;
     f32 mtx1[12];
     ChannelOrder order;

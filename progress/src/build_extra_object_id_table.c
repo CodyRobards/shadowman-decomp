@@ -5,7 +5,7 @@ extern s32 *gExtraObjectListIds;
 extern s32 gHighestModelEntryIndex;
 extern s32 gObjectList;
 
-s32 *func_80260B50(void) {
+s32 *build_extra_object_id_table(void) {
 char *out;
 
     char *base;

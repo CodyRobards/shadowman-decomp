@@ -80,7 +80,7 @@ extern u8 D_8007DB79, gGameMode, D_8007DC05;
 void *memBlockAllocZeroed(s32, s32, s32);
 s32 func_8021DD0C(void *, s16);
 void update_object_rotation_matrix(Instance *);
-void func_8023CEE0(Instance *, Anim *);
+void evaluate_animation_set(Instance *, Anim *);
 void func_8023DCBC(void *);
 void start_motion(Instance *, Anim *, s32, s32, s32, s32);
 void func_8023EC64(Model *, Anim *);
@@ -183,7 +183,7 @@ void func_802BFE08(void)
     gCameraMotion.m0 = -1;
     gCameraMotion.m2 = -1;
     start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0, 2);
-    func_8023CEE0(&gCamera, &gCameraMotion);
+    evaluate_animation_set(&gCamera, &gCameraMotion);
     set_active_model(gObjectList, gCamera.room, 1);
     func_802BDFA8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);
     update_camera_underwater_state(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z);

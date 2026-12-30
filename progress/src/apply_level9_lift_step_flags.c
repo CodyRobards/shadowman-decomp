@@ -2,7 +2,7 @@
 void set_flag(s32); /* matched callee */
 extern s32 gLiftDropSteps9;
 
-void func_802430C4(void) {
+void apply_level9_lift_step_flags(void) {
     switch (gLiftDropSteps9) {
     case 5:
         set_flag(0x94);

@@ -24,7 +24,7 @@ extern s32 D_800458F0, gWaterFxActive, gUnderwater;
 extern u32 gLevelId;
 extern u8 gCameraPos[];
 
-void func_80107D8C(s32, s16, s32, s32);
+void send_audio_sound_request(s32, s16, s32, s32);
 s32 func_80108B80(void);
 s32 playSound(s16, s32, s32);
 void stop_sound_voice(s32);
@@ -60,7 +60,7 @@ void func_8010A05C(void)
     if (D_800458F0) return;
     if (D_8001FDF2) {
         if (func_80108B80()) return;
-        func_80107D8C(0x14, D_8007336A, 0, 0x7F);
+        send_audio_sound_request(0x14, D_8007336A, 0, 0x7F);
         D_8001FDF2 = 0;
     }
     if ((u32)gLevelId < 0x14) {
@@ -70,10 +70,10 @@ void func_8010A05C(void)
 L0:
     if (flag_is_set(0x7F)) {
         if ((s16)D_8004DF18 != 0x14 && func_80108B80()) goto Lend;
-        func_80107D8C(0x14, 0x16, 0, 0x7F);
+        send_audio_sound_request(0x14, 0x16, 0, 0x7F);
     } else {
         if (func_80108B80()) goto Lend;
-        func_80107D8C(0x14, 0x14, 0, 0x7F);
+        send_audio_sound_request(0x14, 0x14, 0, 0x7F);
     }
     goto Lend;
 L1:
@@ -81,9 +81,9 @@ L1:
         if (++D_8004E058.frames < 11) goto Lend;
         D_8004E058.frames = 0;
         if (gAreaId == 3) {
-            func_80107D8C(0x14, 0xF, 0, 0x50);
+            send_audio_sound_request(0x14, 0xF, 0, 0x50);
         } else {
-            func_80107D8C(0x14, 0xD, 0, 0x7F);
+            send_audio_sound_request(0x14, 0xD, 0, 0x7F);
         }
     } else {
         s16 music = D_8004DF18;
@@ -92,38 +92,38 @@ L1:
         case 0xD:
             switch (D_8004DF40) {
             case 0x10:
-                if (!D_8007AFBC) func_80107D8C(0x78, 0x10, 0, 0x7F);
+                if (!D_8007AFBC) send_audio_sound_request(0x78, 0x10, 0, 0x7F);
                 break;
             case 0x11:
                 if (gAimYawLimits) {
-                    func_80107D8C(0x78, 0x12, 0, 0x7F);
+                    send_audio_sound_request(0x78, 0x12, 0, 0x7F);
                 } else {
-                    func_80107D8C(0x78, 0x11, 0, 0x7F);
+                    send_audio_sound_request(0x78, 0x11, 0, 0x7F);
                 }
                 break;
             case 0xF:
-                func_80107D8C(0x78, 0xF, 0, 0x50);
+                send_audio_sound_request(0x78, 0xF, 0, 0x50);
                 break;
             }
             D_8004DF40 = 0;
             break;
         case 0x10:
             if (D_8004DF40 == 0xD || D_8007AFBC) {
-                func_80107D8C(0x78, 0xD, 0, 0x7F);
+                send_audio_sound_request(0x78, 0xD, 0, 0x7F);
                 D_8004DF40 = 0;
             }
             break;
         case 0x11:
             if (D_8004DF40 == 0xD || D_8004DF40 == 0xF) {
-                func_80107D8C(0x78, D_8004DF40, 0, 0x7F);
+                send_audio_sound_request(0x78, D_8004DF40, 0, 0x7F);
                 D_8004DF40 = 0;
             } else {
-                if (gAimYawLimits) func_80107D8C(0x78, 0x12, 0, 0x7F);
+                if (gAimYawLimits) send_audio_sound_request(0x78, 0x12, 0, 0x7F);
             }
             break;
         case 0x12:
             if (D_8004DF40 == 0xD || D_8004DF40 == 0xF) {
-                func_80107D8C(0x78, D_8004DF40, 0, 0x7F);
+                send_audio_sound_request(0x78, D_8004DF40, 0, 0x7F);
                 D_8004DF40 = 0;
             }
             break;
@@ -137,9 +137,9 @@ L2:
         position = D_8004E05C;
         D_8004E058.frames = 0;
         if (0.0f <= position && position < *(f32 *)0x100780) {
-            func_80107D8C(0x14, 0xC, 0, 0x7F);
+            send_audio_sound_request(0x14, 0xC, 0, 0x7F);
         } else {
-            func_80107D8C(0x78, 0x8, 0, 0x7F);
+            send_audio_sound_request(0x78, 0x8, 0, 0x7F);
         }
     } else {
         s16 music = D_8004DF18;
@@ -148,13 +148,13 @@ L2:
             if (music == 0xC) {
                 f32 position = D_8004E05C;
                 if (position < 0.0f || *(f32 *)0x100784 < position) {
-                    func_80107D8C(0x78, 0x8, 0, 0x7F);
+                    send_audio_sound_request(0x78, 0x8, 0, 0x7F);
                 }
             }
         } else {
             f32 position = D_8004E05C;
             if (0.0f <= position && position < *(f32 *)0x100788) {
-                func_80107D8C(0x14, 0xC, 0, 0x7F);
+                send_audio_sound_request(0x14, 0xC, 0, 0x7F);
             }
         }
     }
@@ -165,10 +165,10 @@ L3:
     case 1:
         break;
     case 2:
-        func_80107D8C(0x14, 0x19, 0, 0x7F);
+        send_audio_sound_request(0x14, 0x19, 0, 0x7F);
         break;
     case 3:
-        func_80107D8C(0x14, 0x17, 0, 0x7F);
+        send_audio_sound_request(0x14, 0x17, 0, 0x7F);
         break;
     }
     D_8004E050 = 0;
@@ -177,45 +177,45 @@ L4:
     if (!D_8004E050 || func_80108B80()) goto Lend;
     switch (D_8004E050) {
     case 1:
-        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
+        send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
         break;
     case 2:
-        func_80107D8C(0x14, 0x27, 0, 0x7F);
+        send_audio_sound_request(0x14, 0x27, 0, 0x7F);
         break;
     }
     D_8004E050 = 0;
     goto Lend;
 L5:
     if (!D_8004E050 || func_80108B80()) goto Lend;
-    func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
+    send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
     D_8004E050 = 0;
     goto Lend;
 L6:
     if (func_80108B80()) goto Lend;
     if (D_8004E050) {
-        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
+        send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
         D_8004E050 = 0;
     } else if ((s16)D_8004DF18 == 0x38) {
-        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
+        send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
     }
     goto Lend;
 L7:
     if (D_8004E050) {
         if (func_80108B80()) goto Lend;
-        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
+        send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
         D_8004E050 = 0;
     } else if (flag_is_set(0xA8) && (s16)D_8004DF18 == 0x1F && !func_80108B80()) {
-        func_80107D8C(0x14, gLevels[gLevelId].music, 0, 0x7F);
+        send_audio_sound_request(0x14, gLevels[gLevelId].music, 0, 0x7F);
     }
     goto Lend;
 L8:
     if (!D_8004E050 || func_80108B80()) goto Lend;
-    func_80107D8C(0x14, 0x39, 0, 0x7F);
+    send_audio_sound_request(0x14, 0x39, 0, 0x7F);
     D_8004E050 = 0;
     goto Lend;
 L19:
     if (!D_8004E050 || func_80108B80()) goto Lend;
-    func_80107D8C(0x14, 0x27, 0, 0x7F);
+    send_audio_sound_request(0x14, 0x27, 0, 0x7F);
     D_8004E050 = 0;
     goto Lend;
 Lend:
