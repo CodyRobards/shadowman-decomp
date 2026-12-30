@@ -10,7 +10,7 @@ void func_8025CE84(void);
 void func_8025D2AC(void);
 void func_8025D4C4(void);
 void func_8025D7FC(void);
-void func_8022F084(void);
+void update_frame_timing(void);
 
 void run_frame_updates(void) {
     if (gFrameTicks != 0) {
@@ -29,6 +29,6 @@ void run_frame_updates(void) {
     func_8025D2AC();
     func_8025D4C4();
     func_8025D7FC();
-    func_8022F084();
+    update_frame_timing();
 }
 

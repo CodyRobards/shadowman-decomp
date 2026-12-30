@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8026A714(M2C_UNK *, f32, f32, f32, s32); /* extern */
-extern u16 D_80030F14;
-extern u16 D_80030F16;
-extern u16 D_80030F18;
-extern u16 D_80030F20;
-extern u16 D_80030F22;
-extern u16 D_80030F24;
+extern u16 gGauge2Red;
+extern u16 gGauge2Green;
+extern u16 gGauge2Blue;
+extern u16 gGauge3Red;
+extern u16 gGauge3Green;
+extern u16 gGauge3Blue;
 extern M2C_UNK D_80030F40;
 extern M2C_UNK D_80075AA8;
 
@@ -26,10 +26,10 @@ void func_80269BA0(void) {
   s8 *temp;
     temp = (s8 *)(&D_80075AA8);
     if ((*(s32 *)(temp + (0x80))) != 0) {
-        func_8026A714(&D_80030F40, 10.0f, 0.0f, (f32) (*(s32 *)((s8 *)(&D_80075AA8) + (0x80))), (((D_80030F20 << 8) & ~0x7FF) | ((D_80030F22 * 8) & 0x7C0) | (((u16) D_80030F24 >> 2) & 0x3E) | 1) & 0xFFFF);
+        func_8026A714(&D_80030F40, 10.0f, 0.0f, (f32) (*(s32 *)((s8 *)(&D_80075AA8) + (0x80))), (((gGauge3Red << 8) & ~0x7FF) | ((gGauge3Green * 8) & 0x7C0) | (((u16) gGauge3Blue >> 2) & 0x3E) | 1) & 0xFFFF);
     }
     if ((*(s32 *)((s8 *)(&D_80075AA8) + (0x80))) != (*(s32 *)((s8 *)(&D_80075AA8) + (0x78)))) {
-        func_8026A714(&D_80030F40, 10.0f, (f32) (*(s32 *)((s8 *)(&D_80075AA8) + (0x80))), (f32) (*(s32 *)((s8 *)(&D_80075AA8) + (0x78))), (((D_80030F14 << 8) & ~0x7FF) | ((D_80030F16 * 8) & 0x7C0) | (((u16) D_80030F18 >> 2) & 0x3E) | 1) & 0xFFFF);
+        func_8026A714(&D_80030F40, 10.0f, (f32) (*(s32 *)((s8 *)(&D_80075AA8) + (0x80))), (f32) (*(s32 *)((s8 *)(&D_80075AA8) + (0x78))), (((gGauge2Red << 8) & ~0x7FF) | ((gGauge2Green * 8) & 0x7C0) | (((u16) gGauge2Blue >> 2) & 0x3E) | 1) & 0xFFFF);
     }
     if ((*(s32 *)((s8 *)(&D_80075AA8) + (0x78))) != 0x2710) {
         func_8026A714(&D_80030F40, 10.0f, (f32) (*(s32 *)((s8 *)(&D_80075AA8) + (0x78))), 10000.0f, 0);

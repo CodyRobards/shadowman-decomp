@@ -14,43 +14,43 @@ typedef struct Slot {
     u8 pad2[6];
 } Slot;
 
-extern Slot *D_80059870;
-void func_8022F7D0(Slot *arg0, s32 arg1);
+extern Slot *gTextureTable;
+void update_texture_table_pointers(Slot *arg0, s32 arg1);
 
 Slot *func_8022F630(Obj *obj) {
     u32 i;
     u32 j;
 
     for (i = 0; i < 0x76C; i++) {
-        if (obj->id == D_80059870[i].id && obj->sub == D_80059870[i].sub && D_80059870[i].refs[0] == 0) {
-            D_80059870[i].refs[0] = obj;
-            D_80059870[i].index = i;
-            return &D_80059870[i];
+        if (obj->id == gTextureTable[i].id && obj->sub == gTextureTable[i].sub && gTextureTable[i].refs[0] == 0) {
+            gTextureTable[i].refs[0] = obj;
+            gTextureTable[i].index = i;
+            return &gTextureTable[i];
         }
     }
     for (i = 0; i < 0x76C; i++) {
-        if (obj->id == D_80059870[i].id && obj->sub == D_80059870[i].sub) {
+        if (obj->id == gTextureTable[i].id && obj->sub == gTextureTable[i].sub) {
             for (j = 0; j < 4; j++) {
-                if (D_80059870[i].refs[j] == obj) {
-                    return &D_80059870[i];
+                if (gTextureTable[i].refs[j] == obj) {
+                    return &gTextureTable[i];
                 }
             }
-            for (j = 0; D_80059870[i].refs[j] != 0 && j < 4; j++) {
+            for (j = 0; gTextureTable[i].refs[j] != 0 && j < 4; j++) {
             }
-            D_80059870[i].refs[j] = obj;
-            if (D_80059870[i].refs[0]->data != 0) {
-                func_8022F7D0(&D_80059870[i], D_80059870[i].refs[0]->data);
+            gTextureTable[i].refs[j] = obj;
+            if (gTextureTable[i].refs[0]->data != 0) {
+                update_texture_table_pointers(&gTextureTable[i], gTextureTable[i].refs[0]->data);
             }
-            return &D_80059870[i];
+            return &gTextureTable[i];
         }
     }
     for (i = 0; i < 0x76C; i++) {
-        if (D_80059870[i].id == 0 && D_80059870[i].sub == 0) {
-            D_80059870[i].id = obj->id;
-            D_80059870[i].sub = obj->sub;
-            D_80059870[i].refs[0] = obj;
-            D_80059870[i].index = i;
-            return &D_80059870[i];
+        if (gTextureTable[i].id == 0 && gTextureTable[i].sub == 0) {
+            gTextureTable[i].id = obj->id;
+            gTextureTable[i].sub = obj->sub;
+            gTextureTable[i].refs[0] = obj;
+            gTextureTable[i].index = i;
+            return &gTextureTable[i];
         }
     }
     return 0;

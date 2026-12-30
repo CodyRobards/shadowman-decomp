@@ -58,17 +58,11 @@ static inline f64 frexp_inl(f64 x, s32 *exp) {
 }
 
 /**
- * Libaudio helper for al_env_mixer_filter(): computes the exponential
- * envelope rate that carries a volume from curVol to tgtVol over
- * numSamples samples, approximating (tgtVol/curVol)^(1/numSamples) by
- * frexp() decomposition, a log-table lookup and powering by squaring
- * (then cubed by squaring thrice). The fixed-point rate is split: the
- * integer part is returned (the caller's rate-main half) and the
- * fractional part is stored through rateFrac (the rate-low half).
- * With numSamples == 0) the rate is maximum (0x7FFF, 0xFFFF) when the
- * volume must rise or hold, and zero when it must fall. Target is
- * clamped to the volume floor, and a silent current volume is treated
- * as the floor so the ratio stays finite.
+ * Libaudio helper for al_env_mixer_filter(): computes the exponential envelope rate that carries a
+ * volume from curVol to tgtVol over numSamples samples, approximating (tgtVol/curVol)^(1/numSamples)
+ * via frexp(), a log-table lookup and powering by squaring. The fixed-point rate is split: integer
+ * part returned, fractional part stored through rateFrac. With numSamples == 0 the rate is maximum
+ * when the volume must rise or hold, and zero when it must fall.
  */
 s16 al_env_calc_rate(f64 curVol, f64 tgtVol, s32 numSamples, u16 *rateFrac) {
     f64 invSamples = K_RATE / (f32)numSamples;

@@ -75,7 +75,7 @@ void func_80275D50(s32, s32);
 void func_80276050(void);
 void func_802D2180(void *);
 void func_802D2B40(s32);
-void func_802745C4(s32, s32, s32, s32);
+void play_actor_state_animation(s32, s32, s32, s32);
 void func_802916D8(void);
 void func_802917BC(void);
 void func_802918A0(void);
@@ -172,7 +172,7 @@ void func_80290BE0(void) {
     func_80275D50(0x30, 0x3D);
     switch (gActor->f3B) {
     case 0:
-        func_802745C4(10, 10, 10, 0x4B);
+        play_actor_state_animation(10, 10, 10, 0x4B);
         D_8007AFBC = 1;
         return;
     case 1:

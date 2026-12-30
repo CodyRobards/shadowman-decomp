@@ -20,7 +20,7 @@ extern s16 D_8004EC26;
 extern s8 D_8004EC83;
 extern char D_8004ED10[];
 extern P_80283660 *gActor;
-extern s8 D_8007B008;
+extern s8 gAimYawLimits;
 extern s32 D_8007B018[];
 extern O_80283660 *D_8007B1A0;
 extern char D_28334C[];
@@ -40,7 +40,7 @@ void func_80283660(s32 arg0) {
     func_8027003C();
     D_80045930.unk148 = arg0;
     D_80045930.unk14C = gActor->unk10C;
-    D_8007B008 = 0;
+    gAimYawLimits = 0;
     force_play_actor_anim(0, 0);
     gActor->unk44 = (gActor->unk44 | 0x200208A) & ~0x10;
     r = memBlockAllocZeroed(0x150, 2, 0);

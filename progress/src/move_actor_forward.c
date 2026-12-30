@@ -1,7 +1,7 @@
 extern void *gBody;
 void transformVector(f32 arg0, f32 arg1, f32 arg2, f32 *arg3, void *arg4);
 
-void func_80284744(void) {
+void move_actor_forward(void) {
     f32 v[3];
     transformVector(0.0f, 0.0f, 10.0f, v, (u8 *)gBody + 0x34);
     *(f32 *)((u8 *)gBody + 0xC) = v[0];

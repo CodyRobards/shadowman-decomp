@@ -25,7 +25,7 @@ extern Node_8021F4D0 *D_80058E04;
 extern s32 D_80058E08;
 extern s32 D_80058E0C;
 extern s32 D_80058E10;
-extern s32 D_80058E60;
+extern s32 gLoadedEntryMatrix;
 extern s32 D_80058EA8;
 inline static int inline_fn(int arg0)
 {
@@ -66,7 +66,7 @@ void build_node_display_list(void)
   convert_float_matrix_to_fixed(&D_80058EA8, matrix);
   activePass = 2;
   GCMD(gdl++, 0xDA380000, matrix);
-  D_80058E60 = 0;
+  gLoadedEntryMatrix = 0;
   for (node = D_80058E04; node != NULL; node = node->next)
   {
     gdl = load_texture_tile(gdl, 3, 0, node->unk0C, node->unk04, node->unk05);
@@ -111,7 +111,7 @@ void build_node_display_list(void)
     GCMD(gdl++, 0xE3000C00, 0);
     GCMD(gdl++, 0xE2001D00, 4);
   }
-  if (D_80058E60 != 0)
+  if (gLoadedEntryMatrix != 0)
   {
     GCMD(gdl++, 0xD8380002, 0x40);
   }

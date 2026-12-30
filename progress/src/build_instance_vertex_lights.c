@@ -20,7 +20,7 @@ extern f32 gVertexDirLightR;
 extern s32 gVertexPointLightCount;
 extern s32 gCamera;
 
-void func_802383C0(u8 *arg0) {
+void build_instance_vertex_lights(u8 *arg0) {
     if ((*(s32 *)(*(u8 **)(arg0 + 0x64) + 0x3C) & 0x7F) == 1) {
         build_instance_lights();
         return;

@@ -38,7 +38,7 @@ extern SVtx *gTransitionPositions;
 extern XVtx *gTransitionPoints;
 extern XModel *gActiveModel;
 extern const f32 D_0020262C;
-s16 func_8023E4F8(s32 arg0, XMtx *m, s32 count, u16 *arg3)
+s16 transform_and_clip_vertices(s32 arg0, XMtx *m, s32 count, u16 *arg3)
 {
   s16 andF;
   u16 orF;

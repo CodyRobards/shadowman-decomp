@@ -5,9 +5,9 @@ typedef struct
   u16 len;
   s32 val;
 } EFCBC;
-extern EFCBC *D_80059874;
+extern EFCBC *gTextureHeapSlots;
 extern s32 D_8005987C;
-extern u16 D_80059880;
+extern u16 gTextureHeapSlotCount;
 s32 func_8022FCBC(u32 size, u16 id)
 {
   s32 i;
@@ -16,7 +16,7 @@ s32 func_8022FCBC(u32 size, u16 id)
   size += 0xFF;
   size >>= 8;
   i = 0;
-  j = D_80059880;
+  j = gTextureHeapSlotCount;
   D_8005987C = 0;
   if (j != 0)
   {
@@ -28,14 +28,14 @@ s32 func_8022FCBC(u32 size, u16 id)
   }
   if (id & 0x8000)
   {
-    for (i = D_80059880 - 1; i >= 0; i--)
+    for (i = gTextureHeapSlotCount - 1; i >= 0; i--)
     {
-      if (D_80059874[i].id == 0xFFFF)
+      if (gTextureHeapSlots[i].id == 0xFFFF)
       {
         ok = 1;
         for (j = 0; j < n; j++)
         {
-          if (D_80059874[i + j].id != 0xFFFF)
+          if (gTextureHeapSlots[i + j].id != 0xFFFF)
           {
             ok = 0;
           }
@@ -45,11 +45,11 @@ s32 func_8022FCBC(u32 size, u16 id)
         {
           for (j = 0; j < n; j++)
           {
-            D_80059874[i + j].id = id;
-            D_80059874[i + j].len = size;
+            gTextureHeapSlots[i + j].id = id;
+            gTextureHeapSlots[i + j].len = size;
           }
 
-          return D_80059874[i].val;
+          return gTextureHeapSlots[i].val;
         }
       }
     }
@@ -57,14 +57,14 @@ s32 func_8022FCBC(u32 size, u16 id)
   }
   else
   {
-    for (i = 0; i < D_80059880; i++)
+    for (i = 0; i < gTextureHeapSlotCount; i++)
     {
-      if (D_80059874[i].id == 0xFFFF)
+      if (gTextureHeapSlots[i].id == 0xFFFF)
       {
         ok = 1;
         for (j = 0; j < n; j++)
         {
-          if (D_80059874[i + j].id != 0xFFFF)
+          if (gTextureHeapSlots[i + j].id != 0xFFFF)
           {
             ok = 0;
           }
@@ -74,11 +74,11 @@ s32 func_8022FCBC(u32 size, u16 id)
         {
           for (j = 0; j < n; j++)
           {
-            D_80059874[i + j].id = id;
-            D_80059874[i + j].len = size;
+            gTextureHeapSlots[i + j].id = id;
+            gTextureHeapSlots[i + j].len = size;
           }
 
-          return D_80059874[i].val;
+          return gTextureHeapSlots[i].val;
         }
       }
     }

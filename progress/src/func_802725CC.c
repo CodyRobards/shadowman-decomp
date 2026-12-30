@@ -24,7 +24,7 @@ extern char gWeaponInfo[];
 extern void *gBody;
 extern char gCamera[];
 extern void *gActor;
-extern f32 D_8007B0A4;
+extern f32 gSavedActorTimer;
 
 s32 func_802725CC(s32 arg0) {
     char *__base_D_212078;
@@ -62,7 +62,7 @@ char *__repair_addr;
                         sp20[1] = M2C_FIELD(p8006A4FC, f32 *, 0x28) + M2C_FIELD(__repair_addr, f32 *, 0x30) + *(f32 *)0x213FEC;
                         sp20[2] = M2C_FIELD(p8006A4FC, f32 *, 0x2C);
                         temp_fv0_3 = trace_collision(sp10, sp20, 1.0f);
-                        D_8007B0A4 = temp_fv0_3;
+                        gSavedActorTimer = temp_fv0_3;
                         if (temp_fv0_3 == 0.0f) {
                             M2C_FIELD(gActor, f32 *, 0x70) = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x24);
                             M2C_FIELD(gActor, f32 *, 0x74) = (f32) M2C_FIELD(hoist_D_80075568, f32 *, 0x28);

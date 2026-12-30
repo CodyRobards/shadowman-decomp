@@ -2,7 +2,7 @@ extern s32 D_8002D270;
 extern s32 gPadPressed;
 extern u8 D_8005E6C0[];
 
-void func_80230DF8(u32 arg0) {
+void update_button_code_sequences(u32 arg0) {
     s32 g = gPadPressed;
     s32 *a3 = &D_8002D270;
     u16 *a1;

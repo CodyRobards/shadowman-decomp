@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 emit_textured_rect(void *, s32, f32, f32);           /* extern */
-extern u8 D_80056A00[];
+extern u8 gDisplayEntries[];
 
 s32 emit_textured_display_list_entries(s32 arg0, void *arg1) {
     s32 var_a2;
 
     void *var_s0;
 
-    var_s0 = (M2C_FIELD(arg1, u16 *, 2) * 0x18) + D_80056A00;
+    var_s0 = (M2C_FIELD(arg1, u16 *, 2) * 0x18) + gDisplayEntries;
     var_a2 = arg0;
     if (var_s0 != NULL) {
         do {

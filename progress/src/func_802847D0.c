@@ -6,7 +6,7 @@ extern State802847D0 *gActor;
 u32 randomNext(void);
 void func_8027003C(void);
 void func_8027006C(void);
-void func_80284A00(void);
+void teleport_actor_to_random_spot(void);
 void func_8023B714(void *, void *, void *);
 void transformVector(f32, f32, f32, void *, void *);
 void func_80272830(void *, void *, s32, s32, s32, s32);
@@ -38,7 +38,7 @@ void func_802847D0(void) {
     gBody->rot.y = (s32)randomNext() % 360;
     gActor->flags &= ~2;
     gActor->unkA2 = (randomNext() & 0x1F) + 0x1F;
-    func_80284A00();
+    teleport_actor_to_random_spot();
     if (gActor->unk38 != 0) {
         state = gActor;
         do { actor = gBody;

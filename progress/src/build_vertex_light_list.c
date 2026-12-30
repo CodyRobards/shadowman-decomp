@@ -31,7 +31,7 @@ static inline void transform(Vec *result, SVec *in, f32 *m) {
  * pool light within range appends a gVertexPointLights entry (up to 8)
  * with the direction to the instance rotated by gInstanceRotationMatrix
  * and its color scaled by squared distance falloff. Called by
- * func_802383C0 when the instance's light-update flag is set; the list
+ * build_instance_vertex_lights when the instance's light-update flag is set; the list
  * is consumed per-vertex afterwards.
  */
 void build_vertex_light_list(Obj *obj) {

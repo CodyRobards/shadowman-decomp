@@ -62,7 +62,7 @@ void func_8028E3E8(f32, f32, f32, f32);
 void func_8026F6BC(u8);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
-s32 func_802745C4(s32, s32, s32, s32);
+s32 play_actor_state_animation(s32, s32, s32, s32);
 void func_8028DEC0(void);
 void func_8028DFC0(void);
 
@@ -122,7 +122,7 @@ void func_8028D6A0(void)
     }
     switch (gActor->state) {
     case 0:
-        func_802745C4(6, 7, 6, 0x4B);
+        play_actor_state_animation(6, 7, 6, 0x4B);
         return;
     case 1:
         gActor->flags |= 0x10000;

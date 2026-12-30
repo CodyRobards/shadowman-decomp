@@ -1,5 +1,5 @@
 extern struct { char pad[0x6C]; int x; } D_80075AA8;
-extern float D_80075AA0;
+extern float gSpritePulseTimer;
 extern int D_80075AE8;
 int func_80269D58(int a) {
     if (a < 0) {
@@ -7,7 +7,7 @@ int func_80269D58(int a) {
     } else {
         int v = D_80075AA8.x + a;
         D_80075AA8.x = v;
-        D_80075AA0 = *(f32 *)0x20E254;
+        gSpritePulseTimer = *(f32 *)0x20E254;
         if (v > 10000) {
             a -= v - 10000;
             D_80075AA8.x = 10000;

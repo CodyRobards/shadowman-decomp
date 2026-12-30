@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0x2C]; u16 unk2C; u8 pad2E[0xD]; u8 unk3B; u8 pad3C[0x3
 extern S6A4FC *gBody;
 extern S7AFF8 *gActor;
 
-void func_80284A00(void) {
+void teleport_actor_to_random_spot(void) {
     f32 mtx[12];
     f32 out[3];
 

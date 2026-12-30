@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xC]; s16 cur; u16 flags; } Menu80246C08;
 
 void func_802295D4(s32 *, Entry80246C08 *);
 s32 update_and_draw_menu(void);
-void func_8022F084(void);
+void update_frame_timing(void);
 void update_input_state(void);
 void func_80246D38(void);
 extern s32 gInputPressed;
@@ -15,7 +15,7 @@ extern Menu80246C08 *D_80072BB4;
 void func_80246C08(void) {
     s32 mask;
 
-    func_8022F084();
+    update_frame_timing();
     update_input_state();
     if (gInputPressed & 4) {
         if (--D_80072BB4->cur < 0) {

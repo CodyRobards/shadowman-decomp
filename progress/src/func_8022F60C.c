@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80059870;
-extern s32 D_80059874;
+extern s32 gTextureTable;
+extern s32 gTextureHeapSlots;
 extern s32 D_80059878;
 extern s32 D_8005987C;
 
 void func_8022F60C(void) {
-    D_80059874 = 0;
+    gTextureHeapSlots = 0;
     D_80059878 = 0;
-    D_80059870 = 0;
+    gTextureTable = 0;
     D_8005987C = 0;
 }
 

@@ -23,7 +23,7 @@ void func_802214F8(void*,s32,s32,u8,u8,u8,u8);
 void func_8022ECC0(s32,s32);
 void func_802428D8(void);
 void func_802D5668(void);
-void func_802DA9F0(s32);
+void draw_sprite_queue_and_effect_overlay(s32);
 extern char statsFont[];
 extern u8 D_8002C1BD;
 extern f32 screenScaleX;
@@ -51,7 +51,7 @@ int abs(int);
  * Finally, if the effect overlay is active, advances its pulse phase,
  * draws the selected string centred with a pulsing alpha, lazily loads
  * overlay sprite asset 0x3B, queues that sprite at the scaled pool
- * position, and flushes the sprite queue via func_802DA9F0(0).
+ * position, and flushes the sprite queue via draw_sprite_queue_and_effect_overlay(0).
  */
 void render_frame_sprites_and_effect_overlay(void)
 {
@@ -70,6 +70,6 @@ void render_frame_sprites_and_effect_overlay(void)
     func_802214F8(statsFont, D_80045F90[gEffectState.overlayTextIndex], 0xBE, 0xFF, 0xFF, 0xFF, textAlpha);
     if (D_8007DB68.spriteAsset == 0) D_8007DB68.spriteAsset = func_80104BF0(D_8004AE08, 0x3B);
     queue_sprite((s16)(screenScaleX * *(f32 *)0x21D4A4), (s16)(screenScaleY * *(f32 *)0x21D4A8), (s16)(screenScaleX * *(f32 *)0x21D4AC), (s16)(screenScaleY * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.spriteAsset, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
-    func_802DA9F0(0);
+    draw_sprite_queue_and_effect_overlay(0);
   }
 }

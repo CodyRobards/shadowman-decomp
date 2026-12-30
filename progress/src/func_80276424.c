@@ -26,7 +26,7 @@ M2C_UNK advance_object_animation(void *);                      /* extern */
 M2C_UNK func_8023B094(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
 M2C_UNK update_node_motions(void *, void *);              /* extern */
-M2C_UNK func_8023E2AC(void *, void *);              /* extern */
+M2C_UNK build_transition_lists_for_instance(void *, void *);              /* extern */
 M2C_UNK func_8023E7C4(void *, void *);              /* extern */
 M2C_UNK tick_motion_events(void *, void *);              /* extern */
 s32 set_state_if_anim_done(u8);                              /* extern */
@@ -299,7 +299,7 @@ part2:
             func_8023CEE0(a, gActor->m10C);
             func_8023E7C4(gActor->m10C, a);
             XFORM2(a);
-            func_8023E2AC(a, gActor->m10C);
+            build_transition_lists_for_instance(a, gActor->m10C);
             switch (gActor->m40) {
             case 0x1D:
                 func_80285B4C();

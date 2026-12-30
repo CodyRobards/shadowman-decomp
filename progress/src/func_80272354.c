@@ -18,8 +18,8 @@ M2C_UNK func_80273FB8();
 M2C_UNK commit_actor_attack(s32);
 extern M2C_UNK gCamera;
 extern void *gActor;
-extern M2C_UNK D_8007B008;
-extern f32 D_8007B010;
+extern M2C_UNK gAimYawLimits;
+extern f32 gAimYawFarLimit;
 
 s32 func_80272354(s32 arg0, f32 arg1) {
     M2C_UNK *__base_D_80075568;
@@ -34,8 +34,8 @@ s32 func_80272354(s32 arg0, f32 arg1) {
             M2C_FIELD(gActor, f32 *, 0x74) = (f32) M2C_FIELD(__base_D_80075568_a1, f32 *, 0x28);
             M2C_FIELD(gActor, f32 *, 0x78) = (f32) M2C_FIELD(__base_D_80075568_a1, f32 *, 0x2C);
             temp_fv0 = get_actor_yaw_difference();
-            if (M2C_FIELD(&D_8007B008, f32 *, 4) < temp_fv0) {
-                if (temp_fv0 < D_8007B010) {
+            if (M2C_FIELD(&gAimYawLimits, f32 *, 4) < temp_fv0) {
+                if (temp_fv0 < gAimYawFarLimit) {
                     if (!(M2C_FIELD(gActor, s32 *, 0x48) & 0x1000)) {
                         M2C_FIELD(gActor, s8 *, 0x3C) = 4;
                     }
@@ -53,7 +53,7 @@ block_9:
             return 0;
         }
         temp_fv0_2 = get_actor_yaw_difference();
-        if ((M2C_FIELD(&D_8007B008, f32 *, 4) < temp_fv0_2) && (temp_fv0_2 < D_8007B010)) {
+        if ((M2C_FIELD(&gAimYawLimits, f32 *, 4) < temp_fv0_2) && (temp_fv0_2 < gAimYawFarLimit)) {
             if (M2C_FIELD(gActor, f32 *, 0x80) < (arg1 * arg1)) {
                 if (!(func_80273800() & 0xFFFF)) {
                     func_80273FB8();

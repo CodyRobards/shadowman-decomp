@@ -147,7 +147,7 @@ extern u16 D_80052776;
 extern f32 gCameraPosY;
 extern s32 gLevelId;
 extern Room D_00209890[];
-extern u8 D_8007B008;
+extern u8 gAimYawLimits;
 extern char D_00214C30[];
 extern char D_00214C4C[];
 
@@ -173,7 +173,7 @@ void func_8010B800(Ent *);
 s16 func_8010BABC(u16);
 u32 randomNext(void);
 void func_8010D1A0(Ent *);
-void func_802745C4(s32, s32, s32, s32);
+void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32);
 u8 set_state_if_anim_done(s32);
 void func_80229178(s32, char *, s32, s32);
@@ -297,8 +297,8 @@ void func_80282AB0(void) {
     }
     switch (gActor->m3B) {
     case 0:
-        func_802745C4(6, 6, 6, 0x4B);
-        D_8007B008 = 1;
+        play_actor_state_animation(6, 6, 6, 0x4B);
+        gAimYawLimits = 1;
         return;
     case 14:
         q = gActor->m10C;

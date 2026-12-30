@@ -41,11 +41,11 @@ extern const EntityType gWeaponInfo[];
 extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void apply_actor_damage(void);
 u8 func_8026F8FC(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void get_actor_yaw_difference(Entity *);
-void func_80275B84(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void func_802745C4(s32, s32, s32, s32);
+void func_80275B84(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 func_802725CC(s32); u8 func_80272354(s32, s32);
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32); void commit_actor_attack(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
-u8 func_8026F480(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
+u8 try_actor_attack(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
 void func_8026F288(s32, f32); u8 func_8028633C(f32);
 
 /**
@@ -89,7 +89,7 @@ void update_actor_ai(void) {
             gBody->y -= 100.0f;
             gBody->z += dir[2];
         }
-        func_802745C4(-1, -1, 10, 75);
+        play_actor_state_animation(-1, -1, 10, 75);
         return;
     case 1:
         play_actor_anim(13, 100);
@@ -160,7 +160,7 @@ void update_actor_ai(void) {
         break;
     case 9:
         gActor->flags48 &= ~0x1000;
-        gActor->unk90 = func_8026F480(9, gWeaponInfo[gActor->kind].unk10);
+        gActor->unk90 = try_actor_attack(9, gWeaponInfo[gActor->kind].unk10);
         gActor->flags48 |= 0x1000;
         if (set_state_if_anim_done(7) == 1 && gActor->unk90 == 1) {
             gActor->timer = 10;

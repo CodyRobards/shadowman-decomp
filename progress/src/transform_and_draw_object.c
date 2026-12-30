@@ -1,5 +1,5 @@
 extern s32 project_and_draw_model(void *, s32);
-extern s32 func_802383C0(void *);
+extern s32 build_instance_vertex_lights(void *);
 extern void push_view_matrix(f32 *);
 extern void pop_view_matrix(f32 *);
 extern void multiply_3x4_matrices(f32 *, f32 *, f32 *);
@@ -54,7 +54,7 @@ void transform_and_draw_object(void *arg0, s32 arg1)
   }
   if ((*((u16 *) ((*((u8 **) (inline_fn(arg0) + 0x64))) + 0x3C))) & 8)
   {
-    func_802383C0(arg0);
+    build_instance_vertex_lights(arg0);
   }
   push_view_matrix((f32 *) (gView + 0x3C));
   multiply_3x4_matrices((f32 *) (gView + 0x3C), (f32 *) (inline_fn(arg0) + 0x34), (f32 *) (gView + 0x3C));

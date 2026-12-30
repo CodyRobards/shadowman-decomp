@@ -1,5 +1,5 @@
-extern s32 D_80059874;
-extern u16 D_80059880;
+extern s32 gTextureHeapSlots;
+extern u16 gTextureHeapSlotCount;
 
 s32 func_8022FF14(s32 arg0) {
     s32 var_a1 = 0;
@@ -7,10 +7,10 @@ s32 func_8022FF14(s32 arg0) {
     u16 *p;
 
     if (!(arg0 & 0xFF)) {
-        cnt = D_80059880;
+        cnt = gTextureHeapSlotCount;
         cnt -= 1;
         if (cnt != 0) {
-            p = (u16 *)(cnt * 8 + D_80059874);
+            p = (u16 *)(cnt * 8 + gTextureHeapSlots);
             do {
                 if (*p == 0xFFFF) {
                     var_a1 += 1;
@@ -21,10 +21,10 @@ s32 func_8022FF14(s32 arg0) {
         }
         goto done;
     }
-    cnt = D_80059880;
+    cnt = gTextureHeapSlotCount;
     cnt -= 1;
     if (cnt != 0) {
-        p = (u16 *)(cnt * 8 + D_80059874);
+        p = (u16 *)(cnt * 8 + gTextureHeapSlots);
         do {
             if (*p != 0xFFFF && (*p & 0x8000)) {
                 do { var_a1 += 1; } while (0);

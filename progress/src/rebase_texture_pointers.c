@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-void func_80230048(s32 arg0, void *arg1) {
+void rebase_texture_pointers(s32 arg0, void *arg1) {
     s32 *temp_v1;
     s32 *temp_v1_2;
     s32 *temp_v1_3;

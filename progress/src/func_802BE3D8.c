@@ -28,7 +28,7 @@ M2C_UNK func_8023B094(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK update_node_motions(M2C_UNK *, s32);              /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_8023E2AC(f32 *, M2C_UNK *);            /* extern */
+M2C_UNK build_transition_lists_for_instance(f32 *, M2C_UNK *);            /* extern */
 M2C_UNK func_8023E7C4(M2C_UNK *, f32 *);            /* extern */
 M2C_UNK tick_motion_events(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_802477A0();                   /* extern */
@@ -662,7 +662,7 @@ block_19:
             if ((gAltViewActive == 0) && (gView != &D_80075078)) {
                 if (gCameraMotion.type != 0xB0) {
                     if (!(D_80075F50 & 8)) {
-                        func_8023E2AC(temp_s2, (M2C_UNK *)&gCameraMotion);
+                        build_transition_lists_for_instance(temp_s2, (M2C_UNK *)&gCameraMotion);
                     }
                 }
                 if (gTransitionRadiusSq > 0.0f) {

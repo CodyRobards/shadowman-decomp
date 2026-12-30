@@ -4,7 +4,7 @@ void render_sprite_queue();
 void func_80220A84();
 void func_802DB808();
 
-void func_802DA9F0(s32 arg0) {
+void draw_sprite_queue_and_effect_overlay(s32 arg0) {
     Gfx *g;
     render_sprite_queue();
     func_80220A84();

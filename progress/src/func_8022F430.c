@@ -8,10 +8,10 @@ extern s16 D_2021F4[];
 extern u32 D_80000318;
 extern E4F4 gCameraMotionTable[];
 extern u8 D_8004AE48[];
-extern E70 *D_80059870;
-extern E74 *D_80059874;
+extern E70 *gTextureTable;
+extern E74 *gTextureHeapSlots;
 extern u8 *D_80059878;
-extern u16 D_80059880;
+extern u16 gTextureHeapSlotCount;
 
 void func_8022F430(void) {
     u32 i;
@@ -20,21 +20,21 @@ void func_8022F430(void) {
 
     func_8022F60C();
     if (D_80000318 > 0x400000) {
-        D_80059880 = 0x600;
+        gTextureHeapSlotCount = 0x600;
     } else {
-        D_80059880 = 0x300;
+        gTextureHeapSlotCount = 0x300;
     }
-    D_80059874 = (E74 *)memBlockAllocZeroed(D_80059880 * 8, 3, 0);
-    D_80059878 = (u8 *)memBlockAllocZeroed(D_80059880 << 8, 3, 0);
-    D_80059870 = (E70 *)memBlockAllocZeroed(0xED80, 3, 0);
+    gTextureHeapSlots = (E74 *)memBlockAllocZeroed(gTextureHeapSlotCount * 8, 3, 0);
+    D_80059878 = (u8 *)memBlockAllocZeroed(gTextureHeapSlotCount << 8, 3, 0);
+    gTextureTable = (E70 *)memBlockAllocZeroed(0xED80, 3, 0);
     {
     u8 *data;
     data = D_80059878;
-    for (i = 0; i < D_80059880; i++) {
-        D_80059874[i].data = data;
+    for (i = 0; i < gTextureHeapSlotCount; i++) {
+        gTextureHeapSlots[i].data = data;
         data += 0x100;
-        D_80059874[i].unk0 = 0xFFFF;
-        D_80059874[i].unk2 = 0;
+        gTextureHeapSlots[i].unk0 = 0xFFFF;
+        gTextureHeapSlots[i].unk2 = 0;
     }
     }
     list = (D_80000318 > 0x400000) ? D_2021A0 : D_2021F4;
@@ -47,17 +47,17 @@ void func_8022F430(void) {
         found = 0;
 
         for (i = 0; i < 0x76C; i++) {
-            if (D_80059870[i].owner == D_8004AE48 && D_80059870[i].id == anim) {
+            if (gTextureTable[i].owner == D_8004AE48 && gTextureTable[i].id == anim) {
                 found = 1;
                 break;
             }
         }
         do { do { do { if (!found) {
             for (i = 0; i < 0x76C; i++) {
-                if (D_80059870[i].owner == NULL && D_80059870[i].id == 0) {
-                    D_80059870[i].owner = D_8004AE48;
-                    do { do { D_80059870[i].id = anim; } while (0); } while (0);
-                    D_80059870[i].state = 4;
+                if (gTextureTable[i].owner == NULL && gTextureTable[i].id == 0) {
+                    gTextureTable[i].owner = D_8004AE48;
+                    do { do { gTextureTable[i].id = anim; } while (0); } while (0);
+                    gTextureTable[i].state = 4;
                     break;
                 }
             }

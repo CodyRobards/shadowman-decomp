@@ -5,7 +5,7 @@ extern s32 gBody;
 extern s32 gLoadedObject;
 extern void *D_80045A40;
 s32 project_and_draw_model(void *, s32);
-s32 func_802383C0(void *);
+s32 build_instance_vertex_lights(void *);
 s32 push_view_matrix(s32);
 s32 pop_view_matrix(s32);
 s32 multiply_3x4_matrices(f32 *, f32 *, f32 *);
@@ -37,7 +37,7 @@ void func_80277F10(void) {
         s2 = (f32 *)((s8 *)s1 + 0x34);
         multiply_3x4_matrices((f32 *)(*(s32 *)((s8 *)D_80045A40 + 0x40) + 0x340), v, s2);
         if (*(u16 *)((s8 *)s1->field_64 + 0x3C) & 8) {
-            func_802383C0(s1);
+            build_instance_vertex_lights(s1);
         }
         push_view_matrix(gView + 0x3C);
         a0 = (f32 *)(gView + 0x3C);

@@ -88,7 +88,7 @@ void func_8010D1A0();
 void append_candidate_entry();
 void *pick_random_candidate_entry();
 s32 func_8026F8FC();
-void func_802745C4();
+void play_actor_state_animation();
 void transform_motion_point();
 void spawn_object();
 s32 set_state_if_anim_done();
@@ -259,7 +259,7 @@ dispatch:
             void **jtbl = jtbl_214318;
             goto *jtbl[temp_v1];
 case0_lbl:
-            func_802745C4(10, 10, 10, 75);
+            play_actor_state_animation(10, 10, 10, 75);
             if (flag_is_set(0x82) != 0) {
                 return;
             }

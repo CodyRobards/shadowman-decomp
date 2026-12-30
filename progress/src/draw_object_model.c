@@ -1,5 +1,5 @@
 s32 project_and_draw_model(void *, s32);
-s32 func_802383C0(void);
+s32 build_instance_vertex_lights(void);
 s32 push_view_matrix(s32);
 s32 pop_view_matrix(s32);
 s32 multiply_3x4_matrices(s32, void *, s32);
@@ -13,7 +13,7 @@ void draw_object_model(void *arg0) {
     s32 flag;
 
     if (*(u16 *)((char *)(*(void **)((char *)arg0 + 0x64)) + 0x3C) & 8) {
-        func_802383C0();
+        build_instance_vertex_lights();
     }
     push_view_matrix(gView + 0x3C);
     temp_a0 = gView;

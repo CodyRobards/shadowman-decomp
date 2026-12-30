@@ -1,4 +1,4 @@
-/* adapted from similar verified C in func_80284A00 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in teleport_actor_to_random_spot (matched), with its names changed by decompdecomp */
 s32 randomNext();
 void transformVector(f32, f32, f32, f32 *, void *);
 void func_8023B714();

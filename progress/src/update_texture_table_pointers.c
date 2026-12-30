@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022F7D0(void *arg0, s32 arg1) {
+void update_texture_table_pointers(void *arg0, s32 arg1) {
     u32 var_v1;
     void *temp_v0;
     void *var_a0;

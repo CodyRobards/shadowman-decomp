@@ -7,14 +7,14 @@ extern s32 gLevelId;
 extern s8 D_8007AFA4;
 extern s8 D_8007AFBC;
 extern s8 D_8007AFE2;
-extern s8 D_8007B008;
+extern s8 gAimYawLimits;
 
 void func_80275FB8(void) {
     s32 temp_v0;
     s32 var_a0;
 
     var_a0 = 6;
-    D_8007B008 = 1;
+    gAimYawLimits = 1;
     D_8007AFA4 = 1;
     D_8007AFBC = 1;
     D_8007AFE2 = 1;

@@ -83,7 +83,7 @@ void func_8026CB44();
 void push_view_matrix();
 void func_8023B094();
 void multiply_3x4_matrices();
-void func_802383C0();
+void build_instance_vertex_lights();
 void project_and_draw_model();
 void pop_view_matrix();
 s32 acquireObject();
@@ -308,7 +308,7 @@ void func_8026BA68(s32 arg0) {
             func_8023B094(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
-            func_802383C0(&model);
+            build_instance_vertex_lights(&model);
             gLoadedObject = model.unk80;
             project_and_draw_model(&model, 1);
             pop_view_matrix(gView + 0x3C);
@@ -321,7 +321,7 @@ void func_8026BA68(s32 arg0) {
             func_8023B094(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
-            func_802383C0(&model);
+            build_instance_vertex_lights(&model);
             gLoadedObject = model.unk80;
             project_and_draw_model(&model, 1);
             pop_view_matrix(gView + 0x3C);
@@ -335,7 +335,7 @@ void func_8026BA68(s32 arg0) {
             func_8023B094(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
-            func_802383C0(&model);
+            build_instance_vertex_lights(&model);
             gLoadedObject = model.unk80;
             project_and_draw_model(&model, 1);
             pop_view_matrix(gView + 0x3C);

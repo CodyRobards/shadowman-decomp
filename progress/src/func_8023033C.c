@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8022F8B4();
-s32 func_802300F8();
-extern void *D_80059870;
-extern u16 *D_80059874;
-extern u16 D_80059880;
+s32 compact_texture_slots_once();
+extern void *gTextureTable;
+extern u16 *gTextureHeapSlots;
+extern u16 gTextureHeapSlotCount;
 
 void func_8023033C(void) {
     char *var_v1;
@@ -29,13 +29,13 @@ void func_8023033C(void) {
     u32 limit;
     u32 sentinel;
 
-    var_s1 = D_80059870;
+    var_s1 = gTextureTable;
     var_s0 = 0;
-    cnt = D_80059880;
+    cnt = gTextureHeapSlotCount;
     if (cnt != 0) {
         sentinel = 0xFFFF;
         limit = cnt;
-        var_v1 = D_80059874;
+        var_v1 = gTextureHeapSlots;
         do {
             temp_v0 = *(u16 *)var_v1;
             if ((temp_v0 != sentinel) && ((temp_v0 & 0x8000) != 0)) {
@@ -49,7 +49,7 @@ void func_8023033C(void) {
     do {
         if ((M2C_FIELD(var_s1, s32 *, 4) & 3) == 2) {
             func_8022F8B4(var_s1);
-            func_802300F8();
+            compact_texture_slots_once();
             var_a0 = 0;
             var_v1_2 = var_s1;
             do {

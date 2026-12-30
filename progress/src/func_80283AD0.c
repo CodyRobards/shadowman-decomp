@@ -1,4 +1,4 @@
-s32 func_8010E590(s32 *, void *);
+s32 emit_weapon_effect_toward_target(s32 *, void *);
 f32 yaw_between_points(void *, void *);
 extern s32 D_8003374C;
 extern void *gBody;
@@ -18,7 +18,7 @@ void func_80283AD0(void)
         *(Words3 *)&fr = *(Words3 *)(q + 0x24);
         fr.f14 += *(f32 *)0x214CF0;
         q += 0x24;
-        func_8010E590(&D_8003374C, (void *)&fr);
+        emit_weapon_effect_toward_target(&D_8003374C, (void *)&fr);
         *(f32 *)((u8 *)gBody + 0x1C) = yaw_between_points((u8 *)gBody + 0x24, q) + *(f32 *)0x214CF4;
     }
 }

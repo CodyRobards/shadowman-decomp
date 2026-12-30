@@ -22,7 +22,7 @@ void turn_body_yaw(f32);
 void *func_802737A4(void);
 void func_80273E28(void);
 void update_actor_vertical_velocity(void);
-s32 func_802745C4(s32, s32, s32, s32);
+s32 play_actor_state_animation(s32, s32, s32, s32);
 s32 randomNext(void);
 void set_actor_state(u8);
 void play_actor_anim(s32, s32);
@@ -97,7 +97,7 @@ s32 __repair_result_mode;
     mode = p8007AFF8->mode;
     switch (mode) {
     case 0:
-        func_802745C4(-1, -1, -1, 0);
+        play_actor_state_animation(-1, -1, -1, 0);
         return;
     case 2:
         gActor->cooldown = (f32)((randomNext() & 3) + 3);

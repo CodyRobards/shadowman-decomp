@@ -121,3 +121,25 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
+
+/* printf field state (vformat's Pft at the same offsets): the value being
+ * converted, the output segments vformat emits between padding runs
+ * (prefix n0/nz0, main digits-or-string s/n1/nz1, extra digits n2/nz2),
+ * and the parsed width, precision, flags and length qualifier. */
+typedef struct FormatState {
+    s64 value;
+    u8 *s;
+    s32 n0;
+    s32 nz0;
+    s32 n1;
+    s32 nz1;
+    s32 n2;
+    s32 nz2;
+    s32 prec;
+    s32 width;
+    s32 nchar;
+    u32 flags;
+    u8 qual;
+    u8 pad_35[1];
+    u16 unk_36;
+} FormatState;

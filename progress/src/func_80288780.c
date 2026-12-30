@@ -77,7 +77,7 @@ void func_80273E28(void);
 s32 func_80274000(f32, f32, s32);
 void func_80274124(f32, s32);
 void func_80274204(s32);
-void func_802745C4(s32, s32, s32, s32);
+void play_actor_state_animation(s32, s32, s32, s32);
 void func_802747B0(void *, s32);
 void func_80274A90(s32, void *, s32);
 s32 func_80274BA4(s32, void *, s32);
@@ -146,7 +146,7 @@ Lcase0:
         stop_sound(gActor->unk108);
         gActor->unk108 = 0;
     }
-    func_802745C4(0x1B, 6, 5, 0x4B);
+    play_actor_state_animation(0x1B, 6, 5, 0x4B);
     return;
 Lcase1:
     play_actor_anim(0x19, 0x4B);

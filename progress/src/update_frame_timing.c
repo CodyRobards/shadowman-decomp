@@ -8,7 +8,7 @@ extern s32 D_8005277C;
 extern f32 gFrameDelta;
 extern f32 gEffectState;
 
-void func_8022F084(void)
+void update_frame_timing(void)
 {
   u32 a0;
   f32 *p;

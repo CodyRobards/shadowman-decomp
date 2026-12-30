@@ -19,7 +19,7 @@ extern LevelMusicA05C gLevels[];
 extern volatile u16 D_8004DF18;
 extern s16 D_8004DF40, D_8004E050, D_8007336A;
 extern s8 D_8001FDF2, gAreaId;
-extern u8 D_8007AFBC, D_8007B008;
+extern u8 D_8007AFBC, gAimYawLimits;
 extern s32 D_800458F0, gWaterFxActive, gUnderwater;
 extern u32 gLevelId;
 extern u8 gCameraPos[];
@@ -95,7 +95,7 @@ L1:
                 if (!D_8007AFBC) func_80107D8C(0x78, 0x10, 0, 0x7F);
                 break;
             case 0x11:
-                if (D_8007B008) {
+                if (gAimYawLimits) {
                     func_80107D8C(0x78, 0x12, 0, 0x7F);
                 } else {
                     func_80107D8C(0x78, 0x11, 0, 0x7F);
@@ -118,7 +118,7 @@ L1:
                 func_80107D8C(0x78, D_8004DF40, 0, 0x7F);
                 D_8004DF40 = 0;
             } else {
-                if (D_8007B008) func_80107D8C(0x78, 0x12, 0, 0x7F);
+                if (gAimYawLimits) func_80107D8C(0x78, 0x12, 0, 0x7F);
             }
             break;
         case 0x12:

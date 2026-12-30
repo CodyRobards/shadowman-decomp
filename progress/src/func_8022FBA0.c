@@ -1,7 +1,7 @@
 extern u32 D_80052764;
-extern u8 *D_80059870;
+extern u8 *gTextureTable;
 void func_8022F8B4(void *a0);
-void func_802300F8(void);
+void compact_texture_slots_once(void);
 
 void func_8022FBA0(u32 arg0)
 {
@@ -10,7 +10,7 @@ void func_8022FBA0(u32 arg0)
     u32 bestv;
     u32 i;
     u32 limit = D_80052764 + 0x1869F;
-    p = D_80059870;
+    p = gTextureTable;
     best = NULL;
     if ((arg0 & 0xFF) == 0) {
         for (i = 0; i < 0x76C; i++) {
@@ -35,12 +35,12 @@ void func_8022FBA0(u32 arg0)
             if (f & 1) {
                 *(u16 *)(best + 6) = f & 0xFFFE;
                 func_8022F8B4(best);
-                func_802300F8();
+                compact_texture_slots_once();
                 *(u16 *)(best + 6) |= 1;
                 return;
             }
         }
         func_8022F8B4(best);
-        func_802300F8();
+        compact_texture_slots_once();
     }
 }

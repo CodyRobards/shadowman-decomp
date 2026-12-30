@@ -42,7 +42,7 @@ f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void turn_body_yaw(f32);
 void apply_actor_damage(void);
 u8 func_80272144(f32, u8);
-void func_802745C4(s32, s32, s32, s32);
+void play_actor_state_animation(s32, s32, s32, s32);
 void commit_actor_attack(u8);
 u8 func_8029001C(void);
 void func_80290098(f32);
@@ -86,7 +86,7 @@ void update_wander_ai(void)
     apply_actor_damage();
     switch (gActor->mode) {
     case 0:
-        func_802745C4(-1, -1, -1, 0);
+        play_actor_state_animation(-1, -1, -1, 0);
         break;
     case 1:
         if (gActor->field38 == 1) {

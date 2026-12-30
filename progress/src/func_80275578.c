@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern signed char D_8007B008;
+extern signed char gAimYawLimits;
 extern signed char D_8007AFE1;
 extern signed char D_8007AFE0;
 extern float D_8007B00C;
@@ -37,7 +37,7 @@ extern s8 D_8007AFE2;
 extern f32 gStepHeight;
 extern s16 D_8007AFFE;
 extern s32 D_8007B000;
-extern f32 D_8007B010;
+extern f32 gAimYawFarLimit;
 extern s16 D_8007B0A0;
 
 void func_80275578(void) {
@@ -53,7 +53,7 @@ void func_80275578(void) {
     D_8007AF90 = 0;
     D_8007AF9C = 0;
     D_8007AF88 = 2;
-    D_8007B008 = 1;
+    gAimYawLimits = 1;
     D_8007AFA4 = 1;
     D_8007AFBC = 1;
     D_8007AFE2 = 1;
@@ -65,7 +65,7 @@ void func_80275578(void) {
     D_8007B0A0 = 0;
     D_80031208 = 0x64;
     D_8007B00C = (f32) *(f32 *)0x214268;
-    D_8007B010 = *(f32 *)0x21426C;
+    gAimYawFarLimit = *(f32 *)0x21426C;
     gStepHeight = *(f32 *)0x214270;
     D_8007AF80 = *(f32 *)0x214274;
 }

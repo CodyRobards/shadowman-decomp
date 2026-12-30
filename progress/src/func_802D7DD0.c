@@ -12,14 +12,14 @@ typedef struct { u8 pad0[4]; u16 unk4; } S31C;
 #define GCMD(pkt, a, b) { Gfx7DD0 *_g = (Gfx7DD0 *)(pkt); _g->w0 = (a); _g->w1 = (b); }
 
 void queue_sprite(s32, s32, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_80230DF8(s32);
-void func_8022F084(void);
+void update_button_code_sequences(s32);
+void update_frame_timing(void);
 u8 screen_fade_active(void);
 void func_8022DEB0(void);
 s32 update_and_draw_menu(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void func_80107D8C(s32, s32, s32, s32);
-void func_802DA9F0(u8);
+void draw_sprite_queue_and_effect_overlay(u8);
 extern u8 D_2D8010[];
 extern S31C D_8000031C;
 extern s16 gScreenWidth;
@@ -33,8 +33,8 @@ extern u8 gGameMode;
 
 void func_802D7DD0(void)
 {
-    func_80230DF8(1);
-    func_8022F084();
+    update_button_code_sequences(1);
+    update_frame_timing();
     GCMD(gDisplayListPos++, 0xE7000000, 0);
     GCMD(gDisplayListPos++, 0xD9FFFFFF, 0x200004);
     GCMD(gDisplayListPos++, 0xE2001D00, 4);
@@ -59,7 +59,7 @@ void func_802D7DD0(void)
         }
     }
     if (D_8007DB68.u.b.cmd != 0) {
-        func_802DA9F0(D_8007DB68.u.b.cmd);
+        draw_sprite_queue_and_effect_overlay(D_8007DB68.u.b.cmd);
     }
     func_8022DEB0();
 }

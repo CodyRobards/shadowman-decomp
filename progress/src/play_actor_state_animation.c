@@ -7,7 +7,7 @@ void func_802744E8(void);
 void func_802745BC(void);
 s32 func_802BA118(s32, u32);
 s32 lookup_effect_kind(s32);
-s32 func_802745C4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+s32 play_actor_state_animation(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     switch (gActor->unk56) {
     case 0:
         if (gActor->unk55 == 1) {

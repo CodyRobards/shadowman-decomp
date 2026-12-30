@@ -43,9 +43,9 @@ extern Weapon802757B4 gWeaponInfo[];
 extern Camera802757B4 *gBody;
 extern Vec802757B4 gCamera[];
 extern Vec802757B4 gAimOrigin;
-extern Vec802757B4 D_8007AFD0;
+extern Vec802757B4 gAttackAimTarget;
 extern Actor802757B4 *gActor;
-extern f32 D_8007B0A4;
+extern f32 gSavedActorTimer;
 
 s32 func_802757B4(s32 arg0, f32 arg1) {
     if (gActor->unk20 == -1 && gActor->unk14 <= 0 && gActor->unk4F < 2) {
@@ -61,18 +61,18 @@ s32 func_802757B4(s32 arg0, f32 arg1) {
                 func_802753F0();
                 return 1;
             }
-            D_8007B0A4 = gActor->unk6C;
+            gSavedActorTimer = gActor->unk6C;
             if (gActor->unk6C != *(f32 *)0x214278) {
                 gActor->unk6C = *(f32 *)0x214278;
                 gActor->unk44 &= ~0x400;
             }
-            D_8007AFD0.x = gCamera[3].x;
-            D_8007AFD0.y = gCamera[3].y + *(f32 *)0x21427C;
-            D_8007AFD0.z = gCamera[3].z;
+            gAttackAimTarget.x = gCamera[3].x;
+            gAttackAimTarget.y = gCamera[3].y + *(f32 *)0x21427C;
+            gAttackAimTarget.z = gCamera[3].z;
             gAimOrigin.x = gBody->pos.x;
             gAimOrigin.y = gBody->pos.y + gWeaponInfo[gActor->unk40].unk30 + *(f32 *)0x214280;
             gAimOrigin.z = gBody->pos.z;
-            record_actor_aim_points(gAimOrigin, D_8007AFD0, *(f32 *)0x214284);
+            record_actor_aim_points(gAimOrigin, gAttackAimTarget, *(f32 *)0x214284);
         }
     }
     return 0;

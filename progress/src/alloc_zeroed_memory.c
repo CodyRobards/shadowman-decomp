@@ -1,7 +1,7 @@
 void setMem(s32, s32, s32);
 s32 func_8022FBA0(s32);
 s32 func_8022FCBC(s32, s32);
-s32 func_802300F8();
+s32 compact_texture_slots_once();
 extern u16 D_8002D260;
 s32 alloc_zeroed_memory(s32 arg0) {
   u32 i;
@@ -22,7 +22,7 @@ s32 alloc_zeroed_memory(s32 arg0) {
     if (i < 0x32U) func_8022FBA0(0);
     else func_8022FBA0(1);
     i++;
-    func_802300F8();
+    compact_texture_slots_once();
   } while (i < 0x64U);
   return 0;
 }

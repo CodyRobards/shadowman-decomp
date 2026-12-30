@@ -10,7 +10,7 @@ typedef struct Entry744 {
 extern ListNode744 *volatile D_80058E04;
 extern union { s32 value; struct { u16 high, low; } parts; } D_80058E08;
 extern s32 D_80058E0C;
-extern Entry744 D_80056A00[];
+extern Entry744 gDisplayEntries[];
 
 void func_8021E744(ListNode744 *node) {
     u16 index;
@@ -36,10 +36,10 @@ insert:
     node->header.parts.index = index;
     node->header.word &= 0xFF80FFFF;
     D_80058E0C += 7;
-    D_80056A00[D_80058E08.value].link = NULL;
+    gDisplayEntries[D_80058E08.value].link = NULL;
     return;
 found:
-    table = D_80056A00;
+    table = gDisplayEntries;
     slot = table + D_80058E08.value;
     {
         u16 newIndex;

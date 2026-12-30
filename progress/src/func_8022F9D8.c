@@ -9,15 +9,15 @@ typedef struct {
     s32 unk8;
 } A8022F9D8;
 
-extern E8022F9D8 *D_80059870;
+extern E8022F9D8 *gTextureTable;
 extern s32 D_80052764;
 extern s32 D_8005987C;
-extern u16 D_80059880;
+extern u16 gTextureHeapSlotCount;
 extern char D_20220C[];
 
 void func_8022F7F8(E8022F9D8 *);
 void func_8022FBA0(s32);
-void func_802300F8(void);
+void compact_texture_slots_once(void);
 u32 func_8022FF14(s32);
 s32 func_8022FFB8(void);
 void sprintf(char *, char *, ...);
@@ -37,7 +37,7 @@ void func_8022F9D8(A8022F9D8 *arg0) {
     u32 temp2;
 
     do {
-        e = &D_80059870[arg0->unk6];
+        e = &gTextureTable[arg0->unk6];
         temp = arg0->unk8;
         if (temp != 0) {
             e->unk1C = D_80052764;
@@ -54,9 +54,9 @@ void func_8022F9D8(A8022F9D8 *arg0) {
                 func_8022FBA0(1);
             }
             count++;
-            func_802300F8();
+            compact_texture_slots_once();
             if (count > 100) {
-                a = (D_80059880 << 8) - func_8022FF14(0);
+                a = (gTextureHeapSlotCount << 8) - func_8022FF14(0);
                 temp2 = a >> 10;
                 b = func_8022FF14(1) >> 10;
                 a = temp2 - b;

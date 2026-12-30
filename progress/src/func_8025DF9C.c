@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022F084();                            /* extern */
+M2C_UNK update_frame_timing();                            /* extern */
 M2C_UNK update_input_state();                            /* extern */
 M2C_UNK func_8025E00C();                            /* extern */
 M2C_UNK func_8025E214();                            /* extern */
@@ -25,7 +25,7 @@ extern M2C_UNK *D_80074C44;
 
 void func_8025DF9C(void) {
     update_input_state();
-    func_8022F084();
+    update_frame_timing();
     func_8025E00C();
     func_8025E214();
     if (gInputPressed & 0x2000) {

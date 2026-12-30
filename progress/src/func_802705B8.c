@@ -40,9 +40,9 @@ extern s32 gLevelId;
 extern KindInfo gWeaponInfo[];
 extern WeaponInfo gLevels[];
 extern s16 gCameraGoalNode;
-extern f32 D_8007B0A4;
+extern f32 gSavedActorTimer;
 extern f32 D_8007B00C;
-extern f32 D_8007B010;
+extern f32 gAimYawFarLimit;
 
 s32 randomNext(void);
 void func_80273FB8(void);
@@ -153,17 +153,17 @@ void func_802705B8(s32 arg0) {
         to.y += 100.0f;
     }
     from.z = gBody->pos.z;
-    D_8007B0A4 = gActor->unk6C;
-    if (D_8007B0A4 == -1.0f) {
+    gSavedActorTimer = gActor->unk6C;
+    if (gSavedActorTimer == -1.0f) {
         record_actor_aim_points(from, to, 1.0f);
         return;
     }
     gActor->unk6C = -1.0f;
     gActor->unk44 &= ~0x400;
     if (gActor->unk48 & 0x1000) {
-        D_8007B0A4 = 1.0f;
+        gSavedActorTimer = 1.0f;
     }
-    if (D_8007B0A4 == 0.0f) {
+    if (gSavedActorTimer == 0.0f) {
         gActor->unk44 |= 0x40000000;
     }
     if (func_80276148() == 0) {
@@ -185,14 +185,14 @@ void func_802705B8(s32 arg0) {
         return;
     }
     if (gLevels[gLevelId].unk18 == 0) {
-        if (D_8007B0A4 > 0.0f) {
+        if (gSavedActorTimer > 0.0f) {
             gActor->unk44 &= ~0x40000000;
             func_80273FB8();
             return;
         }
-        D_8007B0A4 = 0.0f;
+        gSavedActorTimer = 0.0f;
     }
-    if (D_8007B0A4 > 0.0f) {
+    if (gSavedActorTimer > 0.0f) {
         gActor->unk44 &= ~0x40000000;
         if (func_80276148() != 9 && func_80276148() >= 7 && !(gActor->unk48 & 0x800) && gActor->unk4F == 0 &&
             (randomNext() & 0x7F) > 60) {
@@ -214,14 +214,14 @@ void func_802705B8(s32 arg0) {
     gActor->unk3C = 4;
     if (func_80276148() == 1) {
         angle = get_actor_yaw_difference();
-        if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
+        if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
             func_80273FB8();
             return;
         }
     }
     if (func_80276148() == 2) {
         angle = get_actor_yaw_difference();
-        if (func_80272214(1500.0f) == -1.0f || angle < D_8007B00C || angle > D_8007B010) {
+        if (func_80272214(1500.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
             func_80273FB8();
             return;
         }

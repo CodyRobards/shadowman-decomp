@@ -10,11 +10,11 @@ extern Weapon gWeaponInfo[];
 extern Camera *gBody;
 extern Vec gCamera[];
 extern Vec gAimOrigin;
-extern Vec D_8007AFD0;
+extern Vec gAttackAimTarget;
 extern Actor *gActor;
-extern f32 D_8007B008[];
-extern f32 D_8007B010;
-extern f32 D_8007B0A4;
+extern f32 gAimYawLimits[];
+extern f32 gAimYawFarLimit;
+extern f32 gSavedActorTimer;
 
 /**
  * Two-phase actor attack start. Unless the actor is flagged (0x10000000) or busy, it checks the yaw
@@ -32,7 +32,7 @@ s32 try_start_actor_attack(f32 attackRange, s32 attackState) {
             return 1;
         }
         yawDifference = get_actor_yaw_difference(gActor);
-        D_8007B0A4 = gActor->unk6C;
+        gSavedActorTimer = gActor->unk6C;
         resetTimerValue = *(f32 *)0x213F30;
         if (gActor->unk6C != resetTimerValue) {
             gActor->unk6C = resetTimerValue;
@@ -40,18 +40,18 @@ s32 try_start_actor_attack(f32 attackRange, s32 attackState) {
         }
         if (gActor->unk54 == 0) {
             if (attackRange * attackRange < gActor->unk80) {
-                if (yawDifference < D_8007B008[1] || D_8007B010 < yawDifference) {
+                if (yawDifference < gAimYawLimits[1] || gAimYawFarLimit < yawDifference) {
                     return 0;
                 }
             }
-            D_8007AFD0.x = gCamera[3].x;
-            D_8007AFD0.y = gCamera[3].y + *(f32 *)0x213F34;
-            D_8007AFD0.z = gCamera[3].z;
+            gAttackAimTarget.x = gCamera[3].x;
+            gAttackAimTarget.y = gCamera[3].y + *(f32 *)0x213F34;
+            gAttackAimTarget.z = gCamera[3].z;
             gAimOrigin.x = gBody->pos.x;
             gAimOrigin.y = gBody->pos.y + gWeaponInfo[gActor->unk40].unk30 + *(f32 *)0x213F38;
             gAimOrigin.z = gBody->pos.z;
-            record_actor_aim_points(gAimOrigin, D_8007AFD0, *(f32 *)0x213F3C);
-            if (D_8007B0A4 == 0.0f) {
+            record_actor_aim_points(gAimOrigin, gAttackAimTarget, *(f32 *)0x213F3C);
+            if (gSavedActorTimer == 0.0f) {
                 gActor->unk54 = 1;
             }
         } else {

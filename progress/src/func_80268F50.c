@@ -7,7 +7,7 @@ extern void func_8026A38C(void *);
 extern void func_8026A420(void *);
 extern void func_8026A4B4(void *);
 extern void func_8026A548(void *);
-extern void func_80268C2C(void);
+extern void tick_gauge_colour_fade(void);
 
 s32 func_80268F50(void *arg0) {
     if (D_8007DB7E == 0 && D_800458F0 == 0 && screen_fade_active() == 0) {
@@ -17,7 +17,7 @@ s32 func_80268F50(void *arg0) {
         func_8026A420(arg0);
         func_8026A4B4(arg0);
         func_8026A548(arg0);
-        func_80268C2C();
+        tick_gauge_colour_fade();
         return 1;
     }
     return 0;

@@ -50,7 +50,7 @@ s32 func_8026EE9C(s32);
 s32 func_8026F8FC(void);
 f32 get_actor_yaw_difference(void);
 void func_80275B84(s32, f32);
-void func_802745C4(s32, s32, s32, s32);
+void play_actor_state_animation(s32, s32, s32, s32);
 void set_actor_state(u8);
 s32 play_actor_anim(s32, s32);
 s32 force_play_actor_anim(s32, s32);
@@ -67,7 +67,7 @@ void func_80274A90(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32);
 void func_802747B0(void *, s32);
-s32 func_8026F480(u8, f32);
+s32 try_actor_attack(u8, f32);
 s32 set_state_if_anim_done(s32);
 void func_80275274(s32, s32, s32);
 s32 func_802757B4(s32, f32);
@@ -100,7 +100,7 @@ void func_80288F70(void) {
 
     switch (gActor->unk3B) {
     case 0:
-        func_802745C4(0x18, 0x1A, 0x19, 0x4B);
+        play_actor_state_animation(0x18, 0x1A, 0x19, 0x4B);
         return;
     case 1:
         if (gActor->unk0C) {
@@ -180,7 +180,7 @@ void func_80288F70(void) {
         func_802747B0(D_80035408, 4);
         break;
     case 9:
-        if ((u8)func_8026F480(2, D_00212078[gActor->unk40].unk10) == 1) {
+        if ((u8)try_actor_attack(2, D_00212078[gActor->unk40].unk10) == 1) {
             return;
         }
         set_state_if_anim_done(7);

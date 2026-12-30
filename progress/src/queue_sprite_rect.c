@@ -12,7 +12,7 @@ extern u16 gScreenHeight;
 extern s32 gSpriteDlWords;
 extern f32 gBytesPerTexel[];
 
-void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8, u8 a9, u8 a10, u8 a11)
+void queue_sprite_rect(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8, u8 a9, u8 a10, u8 a11)
 {
     Rec8021FDEC *r;
     s32 lim;

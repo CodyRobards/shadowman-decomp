@@ -1,5 +1,5 @@
 s32 project_and_draw_model(void *, s32);
-s32 func_802383C0(void *);
+s32 build_instance_vertex_lights(void *);
 s32 push_view_matrix(s32);
 s32 pop_view_matrix(s32);
 s32 multiply_3x4_matrices(f32 *, f32 *, f32 *);
@@ -54,7 +54,7 @@ void func_802C2B4C(void *arg0)
     multiply_3x4_matrices((f32 *) (gCameraTargets + 0x80), sp10, (f32 *) (temp_s1 + 0x34));
     if ((*((u16 *) (((char *) ((__repair_record_temp_s1 *) temp_s1)->field_64) + 0x3C))) & 8)
     {
-      func_802383C0(temp_s1);
+      build_instance_vertex_lights(temp_s1);
     }
     push_view_matrix(gView + 0x3C);
     multiply_3x4_matrices((f32 *) (gView + 0x3C), (f32 *) (temp_s1 + 0x34), (f32 *) (gView + 0x3C));
