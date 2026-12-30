@@ -1,39 +1,46 @@
 s32 ensure_model_loaded(s16, s32);
 extern char D_00200468[];
 extern char gModelTable[];
-s32 get_model(s32 arg0, f32 arg1) {
-    f32 threshold;
-    s32 tmp;
-    s32 idx;
-    s32 off;
-    s32 *base;
-    s32 *rec;
-    s32 *ptr;
-    s16 flags;
-    threshold = *(f32 *)0x2158C0;
-    if (!(threshold <= arg1)) {
-        tmp = (s32)arg1;
+/**
+ * Returns the loaded model pointer for a model id and animation frame, or 0 when the model record has
+ * no frames. The frame is converted to an index (frames at or past the ROM threshold constant are
+ * rebased by subtracting it and tagged with the sign bit); the per-model s16 table at D_00200468 +
+ * modelId*12 names the cached model index for that frame, which ensure_model_loaded loads into the
+ * frame slot. The loaded model's word at +0x3C is stamped with flags 7 (6 for frame index 1, plus bit
+ * 3 when the byte at gModelTable[frameIndex]+0xC is 1).
+ */
+s32 get_model(s32 modelId, f32 frame) {
+    f32 frameThreshold;
+    s32 frameCode;
+    s32 frameIndex;
+    s32 indexByteOffset;
+    s32 *modelTable;
+    s32 *modelRecord;
+    s32 *model;
+    s16 drawFlags;
+    frameThreshold = *(f32 *)0x2158C0;
+    if (!(frameThreshold <= frame)) {
+        frameCode = (s32)frame;
     } else {
-        tmp = (s32)(arg1 - threshold);
-        tmp |= 0x80000000;
+        frameCode = (s32)(frame - frameThreshold);
+        frameCode |= 0x80000000;
     }
-    base = (s32 *)gModelTable;
-    rec = (s32 *)((char *)base + (arg0 << 4));
-    if (rec[1] > 0) {
-        s32 value = tmp;
-        s16 *tbl = *(s16 **)((char *)D_00200468 + arg0 * 12);
-        idx = value & 0xFFFF;
-        off = idx * (s32)sizeof(s16);
-        ensure_model_loaded(tbl[idx], rec[0] + (idx << 2));
-        ptr = (s32 *)*(s32 *)(off * 2 + rec[0]);
-        if (ptr != NULL) {
-            flags = 7;
-            if (idx == 1) flags = 6;
-            if (((u8 *)base)[idx * 16 + 0xC] == 1) flags |= 8;
-            *(s16 *)((char *)ptr + 0x3C) = flags;
+    modelTable = (s32 *)gModelTable;
+    modelRecord = (s32 *)((char *)modelTable + (modelId << 4));
+    if (modelRecord[1] > 0) {
+        s32 encodedFrame = frameCode;
+        s16 *frameModelIndices = *(s16 **)((char *)D_00200468 + modelId * 12);
+        frameIndex = encodedFrame & 0xFFFF;
+        indexByteOffset = frameIndex * (s32)sizeof(s16);
+        ensure_model_loaded(frameModelIndices[frameIndex], modelRecord[0] + (frameIndex << 2));
+        model = (s32 *)*(s32 *)(indexByteOffset * 2 + modelRecord[0]);
+        if (model != NULL) {
+            drawFlags = 7;
+            if (frameIndex == 1) drawFlags = 6;
+            if (((u8 *)modelTable)[frameIndex * 16 + 0xC] == 1) drawFlags |= 8;
+            *(s16 *)((char *)model + 0x3C) = drawFlags;
         }
-        return ((s32 *)*(s32 *)((char *)gModelTable + arg0 * 16))[value & 0xFFFF];
+        return ((s32 *)*(s32 *)((char *)gModelTable + modelId * 16))[encodedFrame & 0xFFFF];
     }
     return 0;
 }
-

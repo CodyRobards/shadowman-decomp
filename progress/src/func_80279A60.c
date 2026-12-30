@@ -84,7 +84,7 @@ f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
 void func_8027A428(void);
 void update_actor_aim_timer(s32, void *);
-void func_8027AAB0(f32, f32, f32, f32);
+void integrate_body_velocity(f32, f32, f32, f32);
 void spawn_actor_effect_toward_camera(f32, f32, f32);
 extern f32 fabsf(f32);
 extern f64 fabs(f64);
@@ -204,7 +204,7 @@ void func_80279A60(void) {
             }
         }
     }
-    func_8027AAB0(gActor->vC8, gActor->vCC, gActor->vD0, 0.93f);
+    integrate_body_velocity(gActor->vC8, gActor->vCC, gActor->vD0, 0.93f);
     p = gActor;
     switch (p->state) {
     case 0:

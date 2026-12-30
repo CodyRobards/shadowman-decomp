@@ -2,7 +2,7 @@ void *spawn_object(f32 *, void *, s32, s32, s32, s32 *);
 extern s32 D_203AEC;
 extern f32 gCamera[];
 typedef struct { f32 x, y, z; } V3_CEBA4;
-void func_802CEBA4(void *arg0)
+void spawn_proximity_object_near_camera(void *arg0)
 {
     V3_CEBA4 out;
     V3_CEBA4 in;

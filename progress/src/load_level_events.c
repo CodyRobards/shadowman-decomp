@@ -16,7 +16,7 @@ s16 stream_read_s16(s32);
 s32 stream_read_u32(s32);
 f32 stream_read_f32(s32);
 void create_task();
-s32 *func_80261408();
+s32 *get_sound_group_list_heads();
 extern char D_2D2A50[];
 extern EvtRec gLevelEventRecords[];
 
@@ -61,7 +61,7 @@ s32 load_level_events(s32 *streamBase, s16 fileId)
                 gLevelEventRecords[i].boundMaxY = stream_read_f32(stream);
                 gLevelEventRecords[i].boundMaxZ = stream_read_f32(stream);
                 sort_float_pairs(&gLevelEventRecords[i].boundMinX);
-                create_task(func_80261408()[taskId], &gLevelEventRecords[i], 0, D_2D2A50, 0x800);
+                create_task(get_sound_group_list_heads()[taskId], &gLevelEventRecords[i], 0, D_2D2A50, 0x800);
             }
         }
         close_stream(stream);

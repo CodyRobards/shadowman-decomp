@@ -25,7 +25,7 @@ extern s32 gSoundGroupIndex;
 void create_task(s32, Obj *, s32, s32, s32);
 void build_matrix(Vec *, Vec *, Vec *);
 Obj *alloc_object(void);
-s32 *func_80261408(void);
+s32 *get_sound_group_list_heads(void);
 
 void func_80263B5C(Vec *a0, Vec *a1, s32 a2, s16 a3) {
     Obj *o = alloc_object();
@@ -48,6 +48,6 @@ void func_80263B5C(Vec *a0, Vec *a1, s32 a2, s16 a3) {
     o->unk7A = a3;
     o->unk71 = gSoundGroupIndex;
     build_matrix(&o->v18, &o->v34, &o->v24);
-    create_task(func_80261408()[gSoundGroupIndex], o, a2, 0, 0x2000);
+    create_task(get_sound_group_list_heads()[gSoundGroupIndex], o, a2, 0, 0x2000);
 }
 

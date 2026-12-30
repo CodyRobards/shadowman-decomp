@@ -58,7 +58,7 @@ void func_80274A90(s32, s16 *, s32);
 void commit_actor_attack(s32);
 s32 func_8028DD98(s32, f32);
 void func_8028E114(s32);
-void func_8028E3E8(f32, f32, f32, f32);
+void integrate_body_force(f32, f32, f32, f32);
 void apply_weapon_model(u8);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
@@ -117,7 +117,7 @@ void func_8028D6A0(void)
                 }
             }
         }
-        func_8028E3E8(gActor->unkC8, gActor->unkCC, gActor->unkD0, 0.9f);
+        integrate_body_force(gActor->unkC8, gActor->unkCC, gActor->unkD0, 0.9f);
         gActor->yaw = gBody->yaw;
     }
     switch (gActor->state) {

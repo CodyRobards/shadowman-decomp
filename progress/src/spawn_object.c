@@ -38,7 +38,7 @@ void *create_model_instance(Model *);
 void compute_shape_bounds(Shape *, SVec *);
 void build_matrix(Vec *, Matrix *, Vec *);
 Task *create_task(s32, Object *, s32, void *, s32);
-s32 *func_80261408(void);
+s32 *get_sound_group_list_heads(void);
 void play_sound_at(Vec *, s32, s32);
 void activate_shape_entities(Object *);
 extern u16 D_80030C52;
@@ -169,7 +169,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
     if (def->flags & 0x40) {
         obj->task = create_task(gDefaultListHead, obj, type, D_25B6C0, 2);
     } else {
-        obj->task = create_task(func_80261408()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
+        obj->task = create_task(get_sound_group_list_heads()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
     }
     if (def->sound != -1) {
         play_sound_at(&obj->pos, 0x7F, def->sound);

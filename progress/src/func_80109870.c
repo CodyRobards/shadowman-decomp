@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *create_task();
-s32 func_80261408();
+s32 get_sound_group_list_heads();
 extern char D_10954C[];
 extern s32 gSoundGroupIndex;
 
@@ -23,7 +23,7 @@ void func_80109870(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
 
     if (((u32) (arg1 & 0xFFFF) < 0x1FFU)) {
         if ((arg0 != 0)) {
-            temp_v0 = create_task(*(s32 *)((gSoundGroupIndex * 4) + func_80261408()), 0, 0, D_10954C, 0x10);
+            temp_v0 = create_task(*(s32 *)((gSoundGroupIndex * 4) + get_sound_group_list_heads()), 0, 0, D_10954C, 0x10);
             M2C_FIELD(temp_v0, s32 *, 8) = arg0;
             temp_v0_2 = temp_v0 + 8;
             M2C_FIELD(temp_v0_2, s16 *, 4) = 0;

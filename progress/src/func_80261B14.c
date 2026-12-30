@@ -2,7 +2,7 @@
 s32 create_task();
 void *alloc_object();
 s32 func_8023C43C();
-s32 func_80261408();
+s32 get_sound_group_list_heads();
 s32 find_object_spawn_arg();
 s32 set_active_model();
 extern char D_24F54C[];
@@ -26,7 +26,7 @@ s32 func_80261B14(void *arg0, s32 arg1) {
     } else {
         F(s0, f32, 0xC) = F(arg0, s32, 0x18);
         F(s0, f32, 0x10) = F(arg0, s32, 0x18);
-        F(s0, s32, 0x88) = create_task(*(s32 *)((gSoundGroupIndex * 4) + func_80261408()), s0, arg1, D_24F54C, 0x20000);
+        F(s0, s32, 0x88) = create_task(*(s32 *)((gSoundGroupIndex * 4) + get_sound_group_list_heads()), s0, arg1, D_24F54C, 0x20000);
         return 1;
     }
     func_8023C43C(s0);

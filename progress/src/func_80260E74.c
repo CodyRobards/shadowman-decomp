@@ -2,7 +2,7 @@
 
 s32 build_extra_object_id_table();                                /* extern */
 s32 initialize_list_heads();                            /* extern */
-s32 func_80261408();                                /* extern */
+s32 get_sound_group_list_heads();                                /* extern */
 extern s32 D_8002D490;
 extern s32 D_8002D494;
 extern s32 D_8002D498;
@@ -28,7 +28,7 @@ s32 func_80260E74(void) {
     var_v0 = 0;
     initialize_list_heads();
     if (build_extra_object_id_table() != 0) {
-        var_v0 = func_80261408() != 0;
+        var_v0 = get_sound_group_list_heads() != 0;
     }
     return var_v0;
 }

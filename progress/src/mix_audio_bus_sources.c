@@ -10,7 +10,7 @@ typedef struct { MBFilter filter; s32 sourceCount; s32 maxSources; MBFilter **so
 #define MBINTER(pkt, c) { MBAcmd *_a = (MBAcmd *)pkt; _a->words.w0 = (MBSH(8, 24, 8) | MBSH(0, 16, 8) | MBSH(0, 0, 16)); _a->words.w1 = MBSH(0, 16, 16) | MBSH(c, 0, 16); }
 #define MBMIX(pkt, g, i, o) { MBAcmd *_a = (MBAcmd *)pkt; _a->words.w0 = (MBSH(12, 24, 8) | MBSH(0, 16, 8) | MBSH(g, 0, 16)); _a->words.w1 = MBSH(i, 16, 16) | MBSH(o, 0, 16); }
 
-MBAcmd *pad_80112140(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, MBAcmd *p) {
+MBAcmd *mix_audio_bus_sources(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, MBAcmd *p) {
     MBAcmd *ptr = p;
     MBBus *m = (MBBus *)filter;
     MBFilter **sources = m->sources;

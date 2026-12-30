@@ -10,7 +10,7 @@ typedef struct {
     Data9918 data;
 } Node9918;
 Node9918 *create_task(s32, s32, s32, u8 *, s32);
-s32 *func_80261408(void);
+s32 *get_sound_group_list_heads(void);
 extern u8 D_1096B0[];
 extern s32 gDefaultListHead;
 extern s32 gSoundGroupIndex;
@@ -26,7 +26,7 @@ Node9918 *play_sound_at(s32 arg0, s32 arg1, u16 arg2) {
     if (gSoundGroupIndex == -1) {
         node = create_task(gDefaultListHead, 0, 0, D_1096B0, 0x10);
     } else {
-        node = create_task(func_80261408()[gSoundGroupIndex], 0, 0, D_1096B0, 0x10);
+        node = create_task(get_sound_group_list_heads()[gSoundGroupIndex], 0, 0, D_1096B0, 0x10);
     }
     data = &node->data;
     data->obj = arg0;

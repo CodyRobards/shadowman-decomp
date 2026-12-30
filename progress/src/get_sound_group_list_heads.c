@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gObjectListHeads;
 
-s32 func_80261408(void) {
+s32 get_sound_group_list_heads(void) {
     return gObjectListHeads;
 }
 
