@@ -7,7 +7,7 @@ extern s32 D_80036938;
 extern Entry92CDC *gNodes;
 extern void (*D_80036954[])(s32, s32);
 
-u32 func_80292CDC(s32 arg0) {
+u32 dispatch_node_neighbours(s32 arg0) {
     u32 i;
     s32 v;
 

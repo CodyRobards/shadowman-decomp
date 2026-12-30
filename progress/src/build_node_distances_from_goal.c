@@ -14,20 +14,27 @@ extern s32 gNodeGoalDistances;
 extern s32 gNodeBucketTotal;
 s32 setMem(s32, s32, s32);
 s32 process_current_distance_bucket(void);
-s32 func_80292CDC(s32);
-void build_node_distances_from_goal(s16 a, s16 b)
+s32 dispatch_node_neighbours(s32);
+/**
+ * Breadth-first search over the node graph starting at goalNode (callers pass a depth limit of 0x23):
+ * if goalNode is out of range it returns, otherwise it fills gNodeGoalDistances with -1 and zeroes the
+ * distance-bucket counts, stamps the goal's distance 0, expands its neighbours, then drains successive
+ * distance buckets (up to maxDepth decrementing steps or until the bucket queue empties) so every
+ * reachable node's distance from the goal is recorded for pathfinding.
+ */
+void build_node_distances_from_goal(s16 goalNode, s16 maxDepth)
 {
-  if ((a < 0) || (((u32) a) >= ((u32) gNodesHeader.f8)))
+  if ((goalNode < 0) || (((u32) goalNode) >= ((u32) gNodesHeader.f8)))
   {
     return;
   }
   setMem(gNodeGoalDistances, -1, gNodesHeader.f8 * 4);
   setMem(gNodeBucketCounts, 0, gNodesHeader.fC * 4);
   gNodeBucketBase = 0;
-  D_8003693C = a;
-  ((s32 *) gNodeGoalDistances)[a] = 0;
-  func_80292CDC(a);
-  while (gNodeBucketTotal && --b > 0)
+  D_8003693C = goalNode;
+  ((s32 *) gNodeGoalDistances)[goalNode] = 0;
+  dispatch_node_neighbours(goalNode);
+  while (gNodeBucketTotal && --maxDepth > 0)
   {
     gNodeBucketBase++;
     process_current_distance_bucket();

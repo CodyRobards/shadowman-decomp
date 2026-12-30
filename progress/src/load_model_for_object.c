@@ -24,7 +24,7 @@ extern M2C_UNK D_8007BF18;
 extern M2C_UNK D_8007BF28;
 extern M2C_UNK D_8007BF30;
 
-void func_802D0FFC(s32 arg0) {
+void load_model_for_object(s32 arg0) {
     s32 temp_v0_2;
     void *temp_s0;
     void *temp_s1;

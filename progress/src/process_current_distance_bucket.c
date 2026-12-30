@@ -5,12 +5,12 @@ extern u32 *gNodeBucketCounts;
 extern u32 gNodeBucketBase;
 extern s32 *gNodeGoalDistances;
 extern s32 gNodeBucketTotal;
-u32 func_80292CDC(s32);
+u32 dispatch_node_neighbours(s32);
 /**
  * Drains one distance bucket of the node pathfinding queue: slot is gNodeBucketBase modulo the bucket
  * count, its entries are read from gNodeBucketEntries, the bucket count is zeroed and subtracted from
  * gNodeBucketTotal, then each node id still unvisited (gNodeGoalDistances[id] == -1) is stamped with
- * the current distance gNodeBucketBase and expanded via func_80292CDC. Returns how many entries the
+ * the current distance gNodeBucketBase and expanded via dispatch_node_neighbours. Returns how many entries the
  * bucket held.
  */
 s32 process_current_distance_bucket(void)
@@ -34,7 +34,7 @@ s32 process_current_distance_bucket(void)
     if (gNodeGoalDistances[nodeId] == -1)
     {
       gNodeGoalDistances[nodeId] = gNodeBucketBase;
-      func_80292CDC(nodeId);
+      dispatch_node_neighbours(nodeId);
     }
   }
   return count;
