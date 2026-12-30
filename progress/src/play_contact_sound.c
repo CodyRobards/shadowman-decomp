@@ -1,31 +1,41 @@
-typedef struct { u8 pad0[2]; u8 unk2; } A802B6E54;
-typedef struct { u8 pad0[0x80]; s32 unk80; } B802B6E54;
-typedef struct { u8 pad0[0x20]; s32 unk20; u8 pad24[4]; u8 unk28; } C802B6E54;
-typedef struct { u8 pad0[8]; B802B6E54 *unk8; C802B6E54 *unkC; u8 pad10[8]; s32 unk18; } D802B6E54;
-typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x14]; A802B6E54 *unk90; u8 pad94[4]; D802B6E54 *unk98; } G802B6E54;
-extern G802B6E54 gSweepState;
+typedef struct { u8 pad0[2]; u8 categoryId; } ContactSoundConfig;
+typedef struct { u8 pad0[0x80]; s32 field80; } ContactObject;
+typedef struct { u8 pad0[0x20]; s32 soundBlocked; u8 pad24[4]; u8 soundCategory; } ContactSoundInfo;
+typedef struct { u8 pad0[8]; ContactObject *object; ContactSoundInfo *soundInfo; u8 pad10[8]; s32 contactKind; } SweepContact;
+typedef struct { u8 pad0[0x78]; s32 hasResult; u8 pad7C[0x14]; ContactSoundConfig *config; u8 pad94[4]; SweepContact *contact; } SweepSoundState;
+extern SweepSoundState gSweepState;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
 s32 randomNext(void);
 void play_sound_by_index(void *, s32);
 void playSound(s32, void *, s32);
 
-void play_contact_sound(u8 *arg0)
+/**
+ * Play the contact sound for an effect instance (its position is at +0x54).
+ * The sound category comes from the D_8004DF50 table indexed by the sweep
+ * config's categoryId, when the sweep has a result; for a kind-2 contact it
+ * is overridden by the contacted object's sound category unless that object
+ * blocks sound (soundInfo->soundBlocked), which silences the contact.
+ * Categories 1, 3, 6, 7, 12, 14, 15 and 18 play a random sound id in
+ * 0x37..0x3C at the effect position, and categories 2 and 17 call
+ * playSound(-1, effect + 0x54, 0); any other category plays nothing.
+ */
+void play_contact_sound(u8 *effect)
 {
     u8 type = 0;
 
-    if (gSweepState.unk78 != 0) {
-        type = D_8004DF50[gSweepState.unk90->unk2];
-        if (gSweepState.unk98 != 0 && gSweepState.unk98->unk18 == 2) {
-            D802B6E54 *entry = gSweepState.unk98;
-            C802B6E54 *c = entry->unkC;
-            s32 blocked = c->unk20;
-            B802B6E54 *b = entry->unk8;
-            if (blocked != 0) {
+    if (gSweepState.hasResult != 0) {
+        type = D_8004DF50[gSweepState.config->categoryId];
+        if (gSweepState.contact != 0 && gSweepState.contact->contactKind == 2) {
+            SweepContact *contact = gSweepState.contact;
+            ContactSoundInfo *soundInfo = contact->soundInfo;
+            s32 soundBlocked = soundInfo->soundBlocked;
+            ContactObject *object = contact->object;
+            if (soundBlocked != 0) {
                 return;
             }
-            if (b->unk80 != D_8005E90C) {
-                type = c->unk28;
+            if (object->field80 != D_8005E90C) {
+                type = soundInfo->soundCategory;
             }
         }
     }
@@ -38,11 +48,11 @@ void play_contact_sound(u8 *arg0)
         case 14:
         case 15:
         case 18:
-            play_sound_by_index(arg0, randomNext() % 6 + 0x37);
+            play_sound_by_index(effect, randomNext() % 6 + 0x37);
             break;
         case 2:
         case 17:
-            playSound(-1, arg0 + 0x54, 0);
+            playSound(-1, effect + 0x54, 0);
             break;
     }
 }

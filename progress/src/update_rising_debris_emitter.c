@@ -14,7 +14,7 @@ typedef struct { EffectVec pos; u8 pad0C[0xC]; EffectVec vel; } RisingParticle;
 typedef struct { EffectVec pos; u8 pad0C[0x48]; f32 timer; } RisingEmitter;
 s32 randomNext(void);
 f32 randomOffset(f32);
-RisingParticle *func_802A16D4(void *, void *, f32, void *);
+RisingParticle *spawn_capped_particle(void *, void *, f32, void *);
 RisingDebris *try_spawn_capped_effect(void *, void *, s32, void *, s32);
 extern s32 D_21782C;
 extern s32 gParticleVelBase;
@@ -63,7 +63,7 @@ void update_rising_debris_emitter(RisingEmitter *emitter) {
         }
         if ((randomNext() % 10) >= 5) {
             posJitter = *(f32 *)0x216168;
-            particle = func_802A16D4(&gParticleVelBase, &gParticleVelBase, posJitter, scratch);
+            particle = spawn_capped_particle(&gParticleVelBase, &gParticleVelBase, posJitter, scratch);
             if (particle != NULL) {
                 particle->pos.x = emitter->pos.x + randomOffset(posJitter);
                 particle->pos.z = emitter->pos.z + randomOffset(posJitter);

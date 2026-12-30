@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80230A3C();
+s32 evict_model_cache_entry();
 extern s32 gFrameCounter;
 extern char gModelCacheEntries[];
 
@@ -42,7 +42,7 @@ s32 evict_oldest_model_entry(s32 arg0, u32 arg1) {
     } while (var_a3 < 0x1F4U);
     temp_a0 = var_a0 & 0xFFFF;
     if (temp_a0 != 0xFFFF) {
-        func_80230A3C(temp_a0, var_a1, var_a2, var_a3);
+        evict_model_cache_entry(temp_a0, var_a1, var_a2, var_a3);
         return 1;
     }
     return 0;

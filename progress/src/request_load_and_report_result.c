@@ -1,0 +1,51 @@
+typedef s32 M2C_UNK;
+M2C_UNK receiveMessage(M2C_UNK *, s32 *, M2C_UNK);
+M2C_UNK sendMessage(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK);
+s32 allocBuffer(M2C_UNK);
+M2C_UNK reportResult(s32, s32);
+M2C_UNK loadGameData(s32, s32);
+u32 mapSaveReply(s32);
+extern M2C_UNK D_80046380;
+extern M2C_UNK D_8005901C;
+extern M2C_UNK gSaveRequest;
+extern M2C_UNK gSaveMenuState;
+extern s32 D_8007E03C;
+extern s32 D_8007E050;
+extern s32 D_8007E06C;
+
+/**
+ * Load a saved game from the Controller Pak: allocates a 0x4900-byte buffer, queues a type-6 request
+ * in gSaveRequest (addr 0x4900, request buffer) on the Pak message queue and waits for the reply on
+ * the save-menu queue. Mapped reply codes 2, 3 and 4 report the corresponding failure result on the
+ * save menu; any other code hands the buffer to loadGameData, which validates and applies it.
+ */
+void request_load_and_report_result(s32 saveMenu) {
+    s32 replyStatus;
+    s32 saveBuffer;
+    u32 resultCode;
+
+    saveBuffer = allocBuffer(0x4900);
+    *(s32 *)((s8 *)&gSaveRequest + 0) = 6;
+    *(s16 *)((s8 *)&gSaveRequest + 6) = 0;
+    *(s32 *)((s8 *)&gSaveRequest + 0xC) = 0;
+    *(s32 *)((s8 *)&gSaveRequest + 8) = 0x4900;
+    *(s32 *)((s8 *)&gSaveRequest + 0x14) = saveBuffer;
+    sendMessage(&D_8005901C, &D_80046380, 1, 0x4900);
+    receiveMessage(&gSaveMenuState, &replyStatus, 1);
+    resultCode = mapSaveReply(replyStatus);
+    switch (resultCode) {
+        case 2:
+            reportResult(saveMenu, D_8007E03C);
+            return;
+        case 3:
+            reportResult(saveMenu, D_8007E050);
+            return;
+        case 4:
+            reportResult(saveMenu, D_8007E06C);
+            return;
+        default:
+            loadGameData(saveMenu, saveBuffer);
+            return;
+    }
+}
+

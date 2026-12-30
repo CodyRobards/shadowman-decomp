@@ -1,10 +1,15 @@
 typedef struct Node { struct Node *next; u16 key; u16 cnt; u32 pad[2]; u8 *list; } Node;
-extern Node D_8004CA1C;
-extern char D_8004BD48[];
+extern Node gPageNodeListHead;
+extern char gTlbPageNodes[];
 extern s32 release_tlb_slot_page();
 extern s32 sendMessage();
 
-void func_80107018(s32 *arg0) {
+/**
+ * TLB page-manager message type 2 handler: finds the page group matching message[1]>>12, unlinks it,
+ * releases each used TLB slot page in its slot list, and sends the freed group node back on the reply
+ * queue in message[2].
+ */
+void release_tlb_page_group(s32 *arg0) {
     Node *n;
     Node *prev;
     u8 *p;
@@ -12,7 +17,7 @@ void func_80107018(s32 *arg0) {
     char *a;
     u32 key = (u32)arg0[1] >> 12;
 
-    n = &D_8004CA1C;
+    n = &gPageNodeListHead;
     prev = 0;
     while (n != 0) {
         if (n->key == key) break;
@@ -25,8 +30,8 @@ void func_80107018(s32 *arg0) {
     if (n->cnt != 0) {
         do {
             if (*p != 0xFF) {
-                release_tlb_slot_page(*p * 16 + D_8004BD48);
-                a = (char *)(*p * 16 + (D_8004BD48 - 0x928));
+                release_tlb_slot_page(*p * 16 + gTlbPageNodes);
+                a = (char *)(*p * 16 + (gTlbPageNodes - 0x928));
                 *(u16 *)(a + 0x930) = 0xFFFF;
             }
             p++;

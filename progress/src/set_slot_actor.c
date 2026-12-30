@@ -1,4 +1,4 @@
-s32 func_80230A3C();
+s32 evict_model_cache_entry();
 s32 spawn_slot_actor();
 s32 retire_actor();
 s32 func_8026D780();
@@ -57,7 +57,7 @@ void set_slot_actor(s32 actorId, s32 slot)
   {
     if (D_80075B40[slot] != 0xFFFF)
     {
-      func_80230A3C(D_80075B40[slot]);
+      evict_model_cache_entry(D_80075B40[slot]);
     }
     { u8 *bp = gActorSlots; slotRecordForSpawn = bp + slot * 0x10; }
     *((s32 *) (((char *) slotRecordForSpawn) + 8)) = 1;
@@ -70,7 +70,7 @@ void set_slot_actor(s32 actorId, s32 slot)
   {
     if (1)
     {
-      func_80230A3C((*slotEntryId));
+      evict_model_cache_entry((*slotEntryId));
     }
   }
   *slotEntryId = 0xFFFF;

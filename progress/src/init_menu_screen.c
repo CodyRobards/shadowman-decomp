@@ -8,7 +8,7 @@ s32 load_relocated_archive_entry(s32 *, s32, s32);
 void set_menu_entry_count(s32, s32);
 s32 set_menu_level_mode();
 s32 task_is_active(s32);
-s32 func_8025FEE8(s32);
+s32 activate_first_entry_of_type(s32);
 s32 decrement_actor_instance_count(s32);
 s32 invoke_callback_on_flagged_objects(s32, s32, s32 *);
 s32 get_state_value(s32);
@@ -125,7 +125,7 @@ void init_menu_screen(void)
         D_80074C32 |= 4;
     }
     if (get_state_value(8) != 0) {
-        func_8025FEE8(5);
+        activate_first_entry_of_type(5);
     } else if (task_is_active(5) & 0xFF) {
         decrement_actor_instance_count(5);
     }

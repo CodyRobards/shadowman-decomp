@@ -11,7 +11,7 @@ extern s32 gActiveModelId;
 extern s32 D_800305F8;
 extern s32 gOverlayEffectAngle;
 extern void *gCurrentLevel;
-extern u8 D_8005EA0F;
+extern u8 gCurrentSoundGroup;
 extern s32 gObjectList;
 extern s32 gEntityPoolCount;
 extern s32 gEntityPool;
@@ -24,7 +24,7 @@ extern u8 gCamera[];
  * adopt the entity pool described by gCurrentLevel and reset the active
  * entities, install this level's model, copy the level start position/yaw
  * into the camera, clear both actor slots (func_802600D8 = set_slot_actor
- * (-1, slot)) and start the three camera motions. D_8005EA0F is the top
+ * (-1, slot)) and start the three camera motions. gCurrentSoundGroup is the top
  * byte of the gSoundGroupIndex word (cf. gCamera.unk71 in setup_level_scene). */
 void setup_level_camera_and_actors(void) {
     s32 entityPool;
@@ -48,7 +48,7 @@ void setup_level_camera_and_actors(void) {
         set_active_model(objectList, *(s32 *)(levelEntry + 4), 1);
     }
     camera = gCamera;
-    camera[0x71] = D_8005EA0F;
+    camera[0x71] = gCurrentSoundGroup;
     *(f32 *)(camera + 0x24) = M2C_FIELD(gCurrentLevel, f32 *, 0x24);
     *(f32 *)(camera + 0x28) = M2C_FIELD(gCurrentLevel, f32 *, 0x28);
     *(f32 *)(camera + 0x2C) = M2C_FIELD(gCurrentLevel, f32 *, 0x2C);

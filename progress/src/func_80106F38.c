@@ -1,6 +1,6 @@
 s32 sendMessage(s32, s32, s32);
 s32 setMem(void *, s32, s32);
-extern s32 D_8004CA1C[];
+extern s32 gPageNodeListHead[];
 
 void func_80106F38(void *arg0) {
     s8 *temp_t0;
@@ -26,7 +26,7 @@ void func_80106F38(void *arg0) {
     } else {
         *(s8 **)(temp_t0 + 0x10) = temp_t0 + 0x18;
     }
-    var_a0 = (s32 *)D_8004CA1C;
+    var_a0 = (s32 *)gPageNodeListHead;
     var_a3 = NULL;
     if (var_a0 != NULL) {
         do {

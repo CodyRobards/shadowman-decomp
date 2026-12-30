@@ -15,7 +15,7 @@ extern EffectColor gParticleColorRed;
 extern EffectColor gParticleColorGrey;
 extern s32 gAmbientFx;
 extern EffectColor D_8007BAD8;
-extern s32 D_8007BAE0;
+extern s32 gCappedParticleCount;
 extern s32 D_8007BAE4;
 extern s32 gActiveParticles;
 extern void *gFlareEntries;
@@ -39,7 +39,7 @@ void init_particle_and_flare_effects(void) {
     u8 *clearCursor;
 
     init_trail_set();
-    D_8007BAE0 = 0;
+    gCappedParticleCount = 0;
     gFlareCount = 0;
     gFlareEntries = memBlockAllocZeroed(0x708, 2, 0);
     particlePool = memBlockAllocZeroed(0xB540, 2, 0);

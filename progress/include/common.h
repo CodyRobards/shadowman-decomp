@@ -637,3 +637,22 @@ typedef struct ChunkedStream {
     u32 currentBlock;
     s32 unpackScratch;
 } ChunkedStream;
+
+/* TLB page-group node (0x18 bytes) in the page-manager's singly linked list,
+ * headed by the sentinel gPageNodeListHead:
+ *   next      next group in the list (the head's next is the first real group)
+ *   basePage  first page number of the group (message address >> 12)
+ *   pageCount number of bytes in slotList
+ *   slotList  TLB slot indices, one byte per page; 0xFF = free/unused slot.
+ *             Each used slot's page record lives at gTlbPageNodes + slot*16
+ *             (release_tlb_slot_page, which also reads the word at +8 and the
+ *             slot byte at +0xB of that record). */
+typedef struct TlbPageGroup TlbPageGroup;
+struct TlbPageGroup {
+    TlbPageGroup *next;
+    u16 basePage;
+    u16 pageCount;
+    u32 field08;
+    u32 field0C;
+    u8 *slotList;
+};

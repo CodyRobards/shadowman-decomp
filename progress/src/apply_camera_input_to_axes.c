@@ -4,7 +4,7 @@ extern f32 D_80030E4C;
 extern f32 D_800458A0;
 extern f32 D_800458A4;
 
-void func_802C7278(void) {
+void apply_camera_input_to_axes(void) {
     if (gInputHeld & 1) {
         D_80030E4C = D_800458A4;
     } else if (gInputHeld & 2) {

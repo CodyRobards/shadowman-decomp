@@ -112,7 +112,7 @@ extern u16 D_80030C52;
 extern u8 gGameArchive[];
 extern void *D_8004EC90[];
 extern s32 gSoundGroupIndex;
-extern u8 D_8005EA0F;
+extern u8 gCurrentSoundGroup;
 extern s32 gLevelId;
 extern Ai2830 *D_8007AFB0;
 extern void *D_8007B018[];
@@ -255,7 +255,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     obj->unk18.x = 0;
     obj->unk7E = 0xC;
     obj->unk6C = D_8007AFB0;
-    obj->unk71 = D_8005EA0F;
+    obj->unk71 = gCurrentSoundGroup;
     switch (type) {
     case 0x2C:
         slot = 0;

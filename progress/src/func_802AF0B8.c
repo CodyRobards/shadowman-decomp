@@ -50,7 +50,7 @@ f32 randomScaled(f32);
 void anglesToMatrix(Vec3 *, f32 *);
 void func_80297254(Part *);
 void spawn_effect(s32, Vec3 *, s32 *, f32, f32, s32);
-void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
+void spawn_capped_particle(Vec3 *, f32 *, f32, Vec3 *);
 void finish_expired_effect(Obj *);
 void play_effect_sound(Obj *, s32);
 void play_sound_by_index(Obj *, s32);
@@ -152,11 +152,11 @@ void func_802AF0B8(Obj *arg0) {
                 sp20[1] = 20.0f;
                 sp20[0] = (sp30.x - arg0->pos.x) * 0.52f;
                 sp20[2] = (sp30.z - arg0->pos.z) * 0.52f;
-                func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
+                spawn_capped_particle(&sp30, sp20, 48.0f, &arg0->pos);
                 sp20[1] = 30.0f;
                 sp20[0] = (sp30.x - arg0->pos.x) * 0.15f;
                 sp20[2] = (sp30.z - arg0->pos.z) * 0.15f;
-                func_802A16D4(&sp30, sp20, 48.0f, &arg0->pos);
+                spawn_capped_particle(&sp30, sp20, 48.0f, &arg0->pos);
             }
             queue_camera_command(1, 90.0f, 15.0f, 20.0f);
             spawn_effect(0x29, &arg0->pos, &gParticleVelBase, 16.0f, randomScaled(0.15f) + 0.15f, 1);

@@ -1,4 +1,4 @@
-void func_8025FEE8(s32);
+void activate_first_entry_of_type(s32);
 void func_8026070C(void);
 void set_flag(s32);
 
@@ -9,7 +9,7 @@ void func_8025890C(void *arg0) {
     temp_s0 = *(void **)(*(char **)((char *)arg0 + 8) + 0x6C);
     if (*(s32 *)temp_s0 == 3) {
         if (*(s16 *)((char *)arg0 + 0x14) == 0x160) {
-            func_8025FEE8(0x1E);
+            activate_first_entry_of_type(0x1E);
         } else {
             func_8026070C();
         }

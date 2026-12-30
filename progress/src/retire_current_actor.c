@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK retire_actor(s32);                         /* extern */
 extern s32 D_8007AFAC;
 
-void func_802737DC(void) {
+void retire_current_actor(void) {
     retire_actor(D_8007AFAC);
 }
 

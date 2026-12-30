@@ -11,7 +11,7 @@ void waitPiDmaDone(void);
 void restore_default_camera_pointers(void);
 void free_texture_heap_slots_for_owner(s32);
 void sweep_texture_slots(s32);
-void func_80230A3C();
+void evict_model_cache_entry();
 void request_actor_scene(s32, s32, s32);
 void set_active_model(s32, s8, s32);
 void func_802D1F00(void);
@@ -112,7 +112,7 @@ s32 reload_current_scene(void) {
         }
     }
     if (D_8002C2A0.pendingIndex != 0x3F) {
-        func_80230A3C(D_8002C2A0.pendingIndex);
+        evict_model_cache_entry(D_8002C2A0.pendingIndex);
         D_8002C2A0.pendingIndex = 0x3F;
     }
     return 1;

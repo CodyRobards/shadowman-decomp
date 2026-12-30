@@ -18,24 +18,32 @@ extern s32 gObjectListHeads;
 extern s32 gTeamListHeads;
 extern s32 gHighestModelEntryIndex;
 
-void invoke_callback_on_all_object_lists(s32 arg0, s32 arg1) {
+/**
+ * Runs a callback over the game's object lists for one flag mask. For each list index up to
+ * gHighestModelEntryIndex it calls invoke_callback_on_flagged_objects on the team list head when bit 0
+ * of flagMask is set, and on the object list head when any other bit is set; the callee only fires the
+ * callback on nodes whose +0x18 flags intersect the mask. Afterwards, if bit 1 is set, it also runs
+ * the callback over the default list. The known caller passes mask 0x10000 with a ROM callback
+ * pointer.
+ */
+void invoke_callback_on_all_object_lists(s32 flagMask, s32 callback) {
     s32 var_s0;
-    s32 var_s1;
+    s32 listIndex;
 
-    var_s1 = 0;
+    listIndex = 0;
     if ((gHighestModelEntryIndex + 1) > 0) {
         do {
-            if (arg0 & 1) {
-                invoke_callback_on_flagged_objects(*(s32 *)*(s32 *)((var_s1 * 4) + gTeamListHeads), arg0, arg1);
+            if (flagMask & 1) {
+                invoke_callback_on_flagged_objects(*(s32 *)*(s32 *)((listIndex * 4) + gTeamListHeads), flagMask, callback);
             }
-            if (arg0 & ~1) {
-                invoke_callback_on_flagged_objects(*(s32 *)*(s32 *)((var_s1 * 4) + gObjectListHeads), arg0, arg1);
+            if (flagMask & ~1) {
+                invoke_callback_on_flagged_objects(*(s32 *)*(s32 *)((listIndex * 4) + gObjectListHeads), flagMask, callback);
             }
-            var_s1 += 1;
-        } while (var_s1 < (gHighestModelEntryIndex + 1));
+            listIndex += 1;
+        } while (listIndex < (gHighestModelEntryIndex + 1));
     }
-    if (arg0 & 2) {
-        invoke_callback_on_flagged_objects(*gDefaultListHead, arg0, arg1);
+    if (flagMask & 2) {
+        invoke_callback_on_flagged_objects(*gDefaultListHead, flagMask, callback);
     }
 }
 

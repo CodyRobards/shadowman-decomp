@@ -17,9 +17,9 @@ typedef struct {
 } AudDmaState;
 
 extern u32 gAudioFrameCounter;
-extern u32 D_8001FE08;
+extern u32 gAmDmaIoMsgIndex;
 extern AudDmaState gAmDmaState;
-extern u8 D_8004E630[];
+extern u8 gAmDmaIoMsgQueue[];
 void alUnlink(void *);
 void alLink(void *, void *);
 void receiveMessage(void *, s32 *, s32);
@@ -31,8 +31,8 @@ void retire_old_audio_dma_buffers(void) {
     AudDmaBuf *next;
 
     msg = 0;
-    for (i = 0; i < D_8001FE08; i++) {
-        receiveMessage(D_8004E630, &msg, 1);
+    for (i = 0; i < gAmDmaIoMsgIndex; i++) {
+        receiveMessage(gAmDmaIoMsgQueue, &msg, 1);
     }
     buf = gAmDmaState.firstUsed;
     while (buf != NULL) {
@@ -52,7 +52,7 @@ void retire_old_audio_dma_buffers(void) {
         }
         buf = next;
     }
-    D_8001FE08 = 0;
+    gAmDmaIoMsgIndex = 0;
     gAudioFrameCounter++;
 }
 

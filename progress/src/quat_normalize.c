@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8023F210(void *arg0) {
+void quat_normalize(void *arg0) {
     f32 temp_f0;
     f32 temp_f4;
     f32 temp_f5;

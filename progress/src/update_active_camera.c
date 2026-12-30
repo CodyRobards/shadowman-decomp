@@ -8,7 +8,7 @@ void func_80263CB0(void *);
 void update_camera_mode5(void *);
 void updateCameraShot(void *);
 void refresh_view_camera_matrices(void *);
-void func_8021F064(void);
+void rebuild_view_projection_matrices(void);
 extern void *gObjectList;
 extern void *gActiveModelId;
 extern f32 gCameraPosRate;
@@ -81,6 +81,6 @@ Lskip:
   {
     --gCameraSnapFrames;
   }
-  func_8021F064();
+  rebuild_view_projection_matrices();
 }
 

@@ -45,7 +45,7 @@ u8 func_80272144(f32, u8);
 void play_actor_state_animation(s32, s32, s32, s32);
 void commit_actor_attack(u8);
 u8 func_8029001C(void);
-void func_80290098(f32);
+void step_wandering_actor_forward(f32);
 void teleport_actor_to_random_spot_short_timer(void);
 void func_8029045C(void);
 
@@ -160,9 +160,9 @@ void update_wander_ai(void)
             }
         }
         if (gActor->field38 == 1) {
-            func_80290098(25.0f);
+            step_wandering_actor_forward(25.0f);
         } else {
-            func_80290098(17.0f);
+            step_wandering_actor_forward(17.0f);
         }
         gActor->field9A = 0;
         break;

@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK retire_actor();                            /* extern */
-M2C_UNK func_8025FEE8(s16);                         /* extern */
+M2C_UNK activate_first_entry_of_type(s16);                         /* extern */
 
 void func_8024C030(void *arg0) {
     retire_actor();
-    func_8025FEE8(M2C_FIELD(arg0, s16 *, 0x14));
+    activate_first_entry_of_type(M2C_FIELD(arg0, s16 *, 0x14));
 }
 

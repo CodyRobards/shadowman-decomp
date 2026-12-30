@@ -26,7 +26,7 @@ void activate_current_level(void);
 void func_8025C8D4(void);
 void func_8025CD54(void);
 void func_8025CE04(void);
-void func_8025FEE8(s32);
+void activate_first_entry_of_type(s32);
 void set_flag(s32);
 void func_8026ED04(void);
 void func_8026ED10(void);
@@ -64,7 +64,7 @@ void func_8025C444(void) {
     func_8025CE04();
     set_flag(0x2E);
     set_flag(0x32);
-    func_8025FEE8(0);
+    activate_first_entry_of_type(0);
     func_8026ED04();
     D_80031211 = 0;
     if (D_8004DF48 != 0) {

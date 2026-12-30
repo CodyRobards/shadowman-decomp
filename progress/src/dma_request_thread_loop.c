@@ -12,16 +12,23 @@ inline static int inline_fn(s32 *arg0, int arg1)
 }
 
 typedef struct { short field_0; unsigned char pad_2[2]; int field_4; } __repair_record_sp54;
-void func_8010728C(void)
+/**
+ * DMA worker thread loop: creates its own completion message queue, then forever receives DMA requests
+ * from the queue at D_8004C680. When the **(request+0x18) byte is 0xFF it posts a DMA transfer (source
+ * = aligned word at request+8, destination = page byte at *(request+0x10)+0xA shifted by 12 plus
+ * 0x80080000), waits for completion, invalidates/writes back 0x1000 bytes of cache at the destination,
+ * then marks the request field_0 = 1 and sends it back on the reply queue.
+ */
+void dma_request_thread_loop(void)
 {
-  void *sp38_arg;
-  char sp20[0x18];
-  char sp38[0x18];
-  s32 sp50;
+  void *dmaQueue;
+  char dmaRequest[0x18];
+  char dmaMesgQueue[0x18];
+  s32 dmaQueueBuffer;
   void *sp54;
-  void *sp58;
-  osCreateMesgQueue(sp38, &sp50, 1);
-  sp38_arg = sp38;
+  void *dmaDoneMsg;
+  osCreateMesgQueue(dmaMesgQueue, &dmaQueueBuffer, 1);
+  dmaQueue = dmaMesgQueue;
   for (;;)
   {
     receiveMessage(D_8004C680, &sp54, 1);
@@ -31,14 +38,14 @@ void func_8010728C(void)
       {
         do
         {
-          post_dma_transfer(sp20, 1, 0, ((__repair_record_sp54*)sp54)->field_4, ((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, inline_fn((s32 *) (((char *) sp54) + 8), 1) & (~1), sp38_arg);
+          post_dma_transfer(dmaRequest, 1, 0, ((__repair_record_sp54*)sp54)->field_4, ((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, inline_fn((s32 *) (((char *) sp54) + 8), 1) & (~1), dmaQueue);
         }
         while (0);
       }
       while (0);
       do
       {
-        receiveMessage(sp38_arg, &sp58, 1);
+        receiveMessage(dmaQueue, &dmaDoneMsg, 1);
       }
       while (0);
       invalidate_dcache(((*((u8 *) (((char *) (*((s32 **) (((char *) sp54) + 0x10)))) + 0xA))) << 0xC) + D_80080000, 0x1000);

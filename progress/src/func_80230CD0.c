@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80230A3C();
+s32 evict_model_cache_entry();
 extern u16 gModelCacheEntries;
 
 void func_80230CD0(void) {
@@ -23,7 +23,7 @@ void func_80230CD0(void) {
     var_s1 = &gModelCacheEntries;
     do {
         if (*(u16 *)var_s1 & 1) {
-            func_80230A3C(var_s0 & 0xFFFF);
+            evict_model_cache_entry(var_s0 & 0xFFFF);
         }
         var_s0 += 1;
         var_s1 += 0x28;

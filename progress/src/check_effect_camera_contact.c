@@ -15,23 +15,31 @@ extern M2C_UNK gCamera;
 extern M2C_UNK gEffectContacts;
 extern void *gCurEffectClass;
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
-void check_effect_camera_contact(void *arg0) {
-    M2C_UNK *__base_D_80075568;
-    M2C_UNK *__base_D_8007BBD0;
-    f32 temp_fv0, temp_fv0f, temp_fv1, temp_fv1f;
-    void *temp_v0;
-    if (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x44) * 5) * 0x10 + M2C_FIELD(gCurEffectClass, s32 *, 8)), u8 *, 0x30) & 2) {
-        __base_D_80075568 = &gCamera;
-        temp_fv0f = M2C_FIELD(__base_D_80075568, f32 *, 0x24) - M2C_FIELD(arg0, f32 *, 0x54);
-        temp_fv1f = M2C_FIELD(__base_D_80075568, f32 *, 0x28) - M2C_FIELD(arg0, f32 *, 0x58);
-        temp_fv1 = M2C_FIELD(__base_D_80075568, f32 *, 0x2C) - M2C_FIELD(arg0, f32 *, 0x5C);
-        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x24);
-        if ((((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f) + (temp_fv1 * temp_fv1)) < (temp_fv0 * temp_fv0)) && ((u32) gEffectContactCount < 0xAU)) {
-            __base_D_8007BBD0 = &gEffectContacts;
-            M2C_FIELD((gEffectContactCount * 9) + __base_D_8007BBD0, u8 *, 0) = 3;
-            temp_v0 = (void *)((gEffectContactCount * 9) * 4); temp_v0 = (void *)((char *)temp_v0 + (s32)(__base_D_8007BBD0));
-            (*(__repair_vec3 *) ((s8 *) (temp_v0) + 0xC)) = (*(__repair_vec3 *) ((s8 *) (arg0) + 0x54));
-            M2C_FIELD(((gEffectContactCount * 9) + __base_D_8007BBD0), s32 *, 0x1C) = 0;
+
+/**
+ * Records a camera contact for this effect owner when its class state allows
+ * it (state flags at the owner's +0x44 index, bit 1) and the camera position
+ * (gCamera +0x24) is within the owner's radius (+0x24) of the owner position
+ * (+0x54). The appended contact (at most 10) is kind 3, carries the owner
+ * position at entry +0xC, and has id 0 at +0x1C.
+ */
+void check_effect_camera_contact(void *owner) {
+    M2C_UNK *cameraObj;
+    M2C_UNK *contactsBase;
+    f32 dx, dy, dz, radius;
+    void *contactEntry;
+    if (M2C_FIELD(((M2C_FIELD(owner, s32 *, 0x44) * 5) * 0x10 + M2C_FIELD(gCurEffectClass, s32 *, 8)), u8 *, 0x30) & 2) {
+        cameraObj = &gCamera;
+        dx = M2C_FIELD(cameraObj, f32 *, 0x24) - M2C_FIELD(owner, f32 *, 0x54);
+        dy = M2C_FIELD(cameraObj, f32 *, 0x28) - M2C_FIELD(owner, f32 *, 0x58);
+        dz = M2C_FIELD(cameraObj, f32 *, 0x2C) - M2C_FIELD(owner, f32 *, 0x5C);
+        radius = M2C_FIELD(owner, f32 *, 0x24);
+        if ((((dx * dx) + (dy * dy) + (dz * dz)) < (radius * radius)) && ((u32) gEffectContactCount < 0xAU)) {
+            contactsBase = &gEffectContacts;
+            M2C_FIELD((gEffectContactCount * 9) + contactsBase, u8 *, 0) = 3;
+            contactEntry = (void *)((gEffectContactCount * 9) * 4); contactEntry = (void *)((char *)contactEntry + (s32)(contactsBase));
+            (*(__repair_vec3 *) ((s8 *) (contactEntry) + 0xC)) = (*(__repair_vec3 *) ((s8 *) (owner) + 0x54));
+            M2C_FIELD(((gEffectContactCount * 9) + contactsBase), s32 *, 0x1C) = 0;
             gEffectContactCount += 1;
         }
     }

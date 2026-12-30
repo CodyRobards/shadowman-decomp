@@ -6,7 +6,7 @@ typedef struct { u8 pad[0x10]; f32 f; } S568;
 typedef struct { u8 pad[0x2E]; s16 h; } S518;
 extern s32 gInputHeld;
 extern S30E40 gMotionAccum;
-extern f32 D_800458A8;
+extern f32 gCameraInputAxisRateY;
 extern S518 gCameraMotion;
 extern S568 gCamera;
 
@@ -23,7 +23,7 @@ void func_802C75E4(void) {
         start_motion(&gCamera, &gCameraMotion, 0x93, 0xA, 0x4B, 2);
     }
     if (gInputHeld & 0x80) {
-        gMotionAccum.c = D_800458A8;
+        gMotionAccum.c = gCameraInputAxisRateY;
     }
     update_camera_axis_speeds_from_input();
     update_camera_underwater_motion();

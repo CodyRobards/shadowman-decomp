@@ -22,7 +22,7 @@ typedef struct {
     u16 unk_1A2;
 } State8029FD28;
 
-void func_80230A3C(u16);
+void evict_model_cache_entry(u16);
 Obj8029FD28 *spawn_particle(void *, s32, void *);
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
@@ -35,7 +35,7 @@ Obj8029FD28 *spawn_center_flash_particle(void)
     Obj8029FD28 *obj;
 
     obj = spawn_particle(gParticleVelBase, 0, D_80036D40);
-    func_80230A3C(D_8002C2A0.unk_1A2);
+    evict_model_cache_entry(D_8002C2A0.unk_1A2);
     D_8002C2A0.unk_1A2 = 0x3F;
     if (obj != NULL) {
         obj->pos.x = gScreenWidth >> 1;

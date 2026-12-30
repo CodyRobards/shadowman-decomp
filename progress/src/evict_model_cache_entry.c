@@ -16,7 +16,7 @@ s32 func_80230BF4();
 s32 func_80230D5C();
 extern char gModelCacheEntries[];
 
-void func_80230A3C(s32 arg0) {
+void evict_model_cache_entry(s32 arg0) {
     char *__base_D_800598A0;
     u16 temp_a0;
     void *temp_s0;

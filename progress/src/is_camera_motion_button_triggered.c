@@ -10,36 +10,42 @@ extern s32 gCameraMotion;
 extern s32 gUnderwater;
 extern u8 D_8007DB9B;
 
+/**
+ * Returns 1 when this camera motion's trigger condition is met: its position check passes and (in
+ * D_800458F0 mode) bit 0x400 of D_80045C40 is consumed, or (normally) button bit 0x400 was just
+ * pressed while not underwater, not in camera mode 6, with no timed-camera override active; the goto
+ * done path keeps the declaration-order matching.
+ */
 s32 is_camera_motion_button_triggered(void)
 {
-    s32 r;
-    s32 ret;
-    u16 *tbl;
+    s32 motionCheck;
+    s32 triggered;
+    u16 *motionWords;
 
-    ret = 0;
-    r = func_8024319C();
-    if (r == 1) {
+    triggered = 0;
+    motionCheck = func_8024319C();
+    if (motionCheck == 1) {
         if (D_800458F0 != 0) {
             if (D_80045C40 & 0x400) {
                 D_80045C40 = D_80045C40 & ~0x400;
-                ret = 1;
+                triggered = 1;
             }
-            return ret;
+            return triggered;
         }
         if (D_8007DB9B != 0) {
             goto done;
         }
         if (gUnderwater == 0 && gCameraModeIndex != 6) {
-            tbl = (u16 *)&gCameraMotion;
-            if (!(tbl[0xE] & 4) && D_8002D488 == 0 && !(gInputHeld & 0x8000)
-                && *(s16 *)((s8 *)D_80075510 + 0x16) != r
+            motionWords = (u16 *)&gCameraMotion;
+            if (!(motionWords[0xE] & 4) && D_8002D488 == 0 && !(gInputHeld & 0x8000)
+                && *(s16 *)((s8 *)D_80075510 + 0x16) != motionCheck
                 && (gInputPressed & 0x400)
-                && (u32)(tbl[2] - 0x76) >= 3U) {
-                ret = 1;
+                && (u32)(motionWords[2] - 0x76) >= 3U) {
+                triggered = 1;
             }
         }
     }
 done:
-    return ret;
+    return triggered;
 }
 

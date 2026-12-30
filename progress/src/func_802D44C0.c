@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_802A0170();                              /* extern */
+void *spawn_center_screen_particle();                              /* extern */
 extern s32 D_8007C2AC;
 
 void *func_802D44C0(void *arg0) {
@@ -20,7 +20,7 @@ void *func_802D44C0(void *arg0) {
     s32 temp_a0;
     void *temp_v0;
 
-    temp_v0 = func_802A0170();
+    temp_v0 = spawn_center_screen_particle();
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, f32 *, 0) = (f32) M2C_FIELD(arg0, s32 *, 8);
         M2C_FIELD(temp_v0, f32 *, 4) = (f32) M2C_FIELD(arg0, s32 *, 0xC);

@@ -1,33 +1,40 @@
 extern s32 (*gListSortCompareFunc)(s32 *, s32 *);
-s32 *quicksort_linked_list(s32 *arg0)
+/**
+ * Recursive quicksort of a singly-linked list whose nodes link through their first word, ordered by
+ * the comparator in gListSortCompareFunc (negative means first argument sorts first). Picks a pivot
+ * (the head, or the first later node that compares unequal to it), partitions nodes into less-than and
+ * greater-or-equal lists, sorts both recursively, and appends the less list after the greater-or-equal
+ * list. Returns the new head; called through a pointer/table with no direct callers found.
+ */
+s32 *quicksort_linked_list(s32 *head)
 {
-  s32 *s2;
-  s32 *p;
-  s32 *s4;
-  s32 *s1;
-  s32 *s3;
-  s32 *next;
-  s32 v0;
-  s2 = arg0;
-  p = arg0;
+  s32 *headNode;
+  s32 *currentNode;
+  s32 *pivot;
+  s32 *greaterList;
+  s32 *lessList;
+  s32 *nextNode;
+  s32 compareResult;
+  headNode = head;
+  currentNode = head;
   for (;;)
   {
-    p = (s32 *) (*p);
-    if (p == NULL)
+    currentNode = (s32 *) (*currentNode);
+    if (currentNode == NULL)
     {
-      return s2;
+      return headNode;
     }
-    v0 = gListSortCompareFunc(s2, p);
-    if (v0 != 0)
+    compareResult = gListSortCompareFunc(headNode, currentNode);
+    if (compareResult != 0)
     {
       break;
     }
   }
-  s4 = s2;
-  if (v0 > 0)
+  pivot = headNode;
+  if (compareResult > 0)
   {
-    s4 = p;
+    pivot = currentNode;
   }
-  do { s3 = NULL; s1 = NULL; p = s2; while (p != NULL) { next = (s32 *) (*p); if (gListSortCompareFunc(s4, p) < 0) { *p = (s32) s3; s3 = p; } else { *p = (s32) s1; s1 = p; } p = next; } s1 = quicksort_linked_list(s1); s3 = quicksort_linked_list(s3); p = s1; if ((*s1) != 0) { do { p = (s32 *) (*p); } while ((*p) != 0); } *p = (s32) s3; return s1; } while (0);
+  do { lessList = NULL; greaterList = NULL; currentNode = headNode; while (currentNode != NULL) { nextNode = (s32 *) (*currentNode); if (gListSortCompareFunc(pivot, currentNode) < 0) { *currentNode = (s32) lessList; lessList = currentNode; } else { *currentNode = (s32) greaterList; greaterList = currentNode; } currentNode = nextNode; } greaterList = quicksort_linked_list(greaterList); lessList = quicksort_linked_list(lessList); currentNode = greaterList; if ((*greaterList) != 0) { do { currentNode = (s32 *) (*currentNode); } while ((*currentNode) != 0); } *currentNode = (s32) lessList; return greaterList; } while (0);
 }
 

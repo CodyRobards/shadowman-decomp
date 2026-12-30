@@ -20,7 +20,7 @@ extern M2C_UNK D_80036BF8;
 
 typedef struct { f32 __repair_v[3]; } __repair_vec3;
 typedef struct { float field_0; float field_4; float field_8; unsigned char pad_C[68]; float field_50; float field_54; int field_58; unsigned char pad_5C[16]; int field_6C; unsigned char pad_70[2]; unsigned char field_72; } __repair_record_temp_v0;
-void *func_802A0170(void) {
+void *spawn_center_screen_particle(void) {
     f32 temp_fv0;
     void *temp_v0;
 

@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80297254();                            /* extern */
-extern s32 D_8007BAE0;
+extern s32 gCappedParticleCount;
 
 void func_802A1A5C(void *arg0) {
     if (M2C_FIELD(arg0, f32 *, 0x54) == 0.0f) {
-        D_8007BAE0 -= 1;
+        gCappedParticleCount -= 1;
         func_80297254();
     }
 }

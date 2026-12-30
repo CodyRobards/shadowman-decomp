@@ -62,7 +62,7 @@ void set_actor_state(u8);
 void apply_actor_damage(void);
 void play_actor_anim(s32, s32);
 void get_actor_yaw_difference(void);
-void func_802737DC(void);
+void retire_current_actor(void);
 void func_80274204(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
 void func_80276050(void);
@@ -192,7 +192,7 @@ void func_802869E0(void)
             func_8010D9EC(gCurrentScriptActor->anim, gCurrentScriptActor);
             break;
         case 2:
-            func_802737DC();
+            retire_current_actor();
             start_level_entry(0xE);
             return;
         }

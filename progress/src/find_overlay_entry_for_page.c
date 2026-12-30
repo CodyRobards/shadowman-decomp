@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8004CA1C;
+extern M2C_UNK gPageNodeListHead;
 
 M2C_UNK *find_overlay_entry_for_page(u32 arg0) {
     M2C_UNK *var_v1;
     u16 temp_a1;
 
-    var_v1 = &D_8004CA1C;
-    if (&D_8004CA1C != NULL) {
+    var_v1 = &gPageNodeListHead;
+    if (&gPageNodeListHead != NULL) {
 loop_1:
         temp_a1 = M2C_FIELD(var_v1, u16 *, 4);
         if ((arg0 < temp_a1) || (arg0 >= (u32) (temp_a1 + M2C_FIELD(var_v1, u16 *, 6)))) {

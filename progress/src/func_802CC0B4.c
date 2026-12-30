@@ -1,12 +1,12 @@
 typedef struct { char pad[4]; s16 f4; char pad2[0x2A]; char *p30; } G;
 s32 start_motion(void *, void *, s32, s32, s32, s32);
-void func_802C7278(void);
+void apply_camera_input_to_axes(void);
 void check_contact_vertices_for_camera_motion(void);
 void update_camera_underwater_motion(void);
 extern s32 gInputHeld;
-extern f32 D_80030E48;
+extern f32 gMotionAccumY;
 extern s16 D_80044EC6;
-extern f32 D_800458A8;
+extern f32 gCameraInputAxisRateY;
 extern G gCameraMotion;
 extern char gCamera[];
 
@@ -24,9 +24,9 @@ void func_802CC0B4(void) {
         }
     }
     if (gInputHeld & 0x80) {
-        D_80030E48 = D_800458A8;
+        gMotionAccumY = gCameraInputAxisRateY;
     }
-    func_802C7278();
+    apply_camera_input_to_axes();
     update_camera_underwater_motion();
 }
 

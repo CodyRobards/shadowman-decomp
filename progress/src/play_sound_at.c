@@ -14,7 +14,7 @@ s32 *get_sound_group_list_heads(void);
 extern u8 D_1096B0[];
 extern s32 gDefaultListHead;
 extern s32 gSoundGroupIndex;
-extern u8 D_8005EA0F;
+extern u8 gCurrentSoundGroup;
 
 Node9918 *play_sound_at(s32 arg0, s32 arg1, u16 arg2) {
     Node9918 *node;
@@ -33,7 +33,7 @@ Node9918 *play_sound_at(s32 arg0, s32 arg1, u16 arg2) {
     data->a = 0;
     data->b = 0;
     data->id = arg2;
-    data->c = D_8005EA0F;
+    data->c = gCurrentSoundGroup;
     return node;
 }
 

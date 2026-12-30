@@ -22,17 +22,24 @@ static inline void xform_706C(Obj_706C *obj, s32 idx, Vec3_706C *v, Vec3_706C *o
     out->z += obj->mtx[idx].t[2];
 }
 
+/**
+ * Places an effect emitter at one of the camera-motion anchors: slot 1 uses
+ * the second anchor vector and its saved matrix index, every other slot the
+ * first. `out` (the emitter's position, written in place by callers) receives
+ * that anchor vector transformed by the selected gCameraMotion matrix for the
+ * slot, plus the matrix translation. Called per-frame by update_effect_emitter
+ * to keep the emitter seated on the moving camera anchor.
+ */
 void place_at_camera_anchor(s32 which, Vec3_706C *out) {
-    Vec3_706C *v;
-    s32 idx;
+    Vec3_706C *anchorVec;
+    s32 matrixIndex;
 
     if (which == 1) {
-        v = &D_80036B90;
-        idx = D_80072BCC;
+        anchorVec = &D_80036B90;
+        matrixIndex = D_80072BCC;
     } else {
-        v = &D_80036B84;
-        idx = D_80072BC8;
+        anchorVec = &D_80036B84;
+        matrixIndex = D_80072BC8;
     }
-    xform_706C(&gCameraMotion, idx, v, out);
+    xform_706C(&gCameraMotion, matrixIndex, anchorVec, out);
 }
-

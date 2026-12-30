@@ -1,7 +1,7 @@
 extern s32 gInputHeld;
 extern s32 gMotionAccum;
-extern f32 D_80030E48;
-extern f32 D_800458A8;
+extern f32 gMotionAccumY;
+extern f32 gCameraInputAxisRateY;
 extern s32 gFrameTicks;
 extern char gContacts[];
 extern char gCameraMotion[];
@@ -43,9 +43,9 @@ void trigger_camera_contact_motion(void) {
     }
     if (gInputHeld & 0x80) {
         if (gFrameTicks >= 3)
-            D_80030E48 = D_800458A8 * *(f32 *)0x218544;
+            gMotionAccumY = gCameraInputAxisRateY * *(f32 *)0x218544;
         else
-            D_80030E48 = D_800458A8;
+            gMotionAccumY = gCameraInputAxisRateY;
     }
     update_camera_axis_speeds_from_input();
 }
