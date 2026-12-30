@@ -10,7 +10,7 @@ extern s32 gModelPlanes;
 extern void *gActiveObject;
 extern s32 gCurrentLevel;
 extern void *gView;
-extern s32 D_8005E8F8[];
+extern s32 gCameraPositionCopy[];
 extern s32 gLevelOrigin[];
 extern void *gActiveModel;
 void func_80225D28(void);
@@ -35,7 +35,7 @@ void collect_and_emit_active_object(void *arg0) {
             gModelPlanes = ((Rec3 *) gActiveModel)->m1C;
             func_80225D28();
             gVisibleRegionBoundsCount = 0;
-            *(Words3 *)D_8005E8F8 = *(Words3 *)gLevelOrigin;
+            *(Words3 *)gCameraPositionCopy = *(Words3 *)gLevelOrigin;
             traverse_bsp_collect_faces(0, 0xF);
             emit_active_model_display_lists();
             func_80237708();

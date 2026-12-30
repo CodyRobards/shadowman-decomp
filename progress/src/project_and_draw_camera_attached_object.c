@@ -28,30 +28,36 @@ extern s32 gCameraMotion;
 extern u8 gCameraObjectEnabled;
 extern s32 gTransitionCenter;
 
-void project_and_draw_camera_attached_object(void *arg0) {
-    s32 *__base_D_80075518;
+/**
+ * Twin of draw_camera_attached_object without the offset placement and texture-bank reload: when
+ * camera drawing is enabled and the selected camera-motion joint frame is outside the transition
+ * radius, it advances the camera-attached object's animation, projects it through the camera joint and
+ * current view matrices, and draws its loaded model between push/pop of the view matrix.
+ */
+void project_and_draw_camera_attached_object(void *owner) {
+    s32 *cameraMotion;
     void * __repair_hoisted;
 
-    s32 *__base_D_8005EA2C;
-    char sp10[0x30];
-    s32 *temp_a0;
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    f32 temp_fv1f;
-    void *temp_s1;
-    void *temp_v0;
+    s32 *view;
+    char localMatrix[0x30];
+    s32 *viewMatrix;
+    f32 dz;
+    f32 dx;
+    f32 dy;
+    void *obj;
+    void *jointFrame;
 
-    if ((gUpdateFlags & 2) && ((*(s16 *)((s8 *)(__base_D_80075518 = &gCameraMotion) + 4)) != 0xB0) && (gCameraObjectEnabled != 0) && (gAltViewActive == 0) && ((temp_s1 = (__repair_hoisted = (*(void **)((s8 *)arg0 + 8))), !(gTransitionRadiusSq > 0.0f)) || (temp_v0 = (D_80072BE4 << 6) + (*(s32 *)((s8 *)__base_D_80075518 + 0x40)), temp_fv0f = (*(f32 *)((s8 *)temp_v0 + 0x24)) - (*(f32 *)((s8 *)&gTransitionCenter + 0)), temp_fv1f = (*(f32 *)((s8 *)temp_v0 + 0x28)) - (*(f32 *)((s8 *)&gTransitionCenter + 4)), temp_fv0 = (*(f32 *)((s8 *)temp_v0 + 0x2C)) - (*(f32 *)((s8 *)&gTransitionCenter + 8)), !(((temp_fv0f * temp_fv0f) + (temp_fv1f * temp_fv1f) + (temp_fv0 * temp_fv0)) < gTransitionRadiusSq)))) {
-        __base_D_8005EA2C = &gView;
-        push_view_matrix((*__base_D_8005EA2C) + 0x3C);
-        advance_object_animation(temp_s1);
-        update_object_rotation_matrix(temp_s1);
-        multiply_3x4_matrices((*(s32 *)((s8 *)__base_D_80075518 + 0x40)) + (D_80072BE4 << 6), temp_s1 + 0x34, sp10);
-        temp_a0 = (*__base_D_8005EA2C) + 0x3C;
-        multiply_3x4_matrices(temp_a0, sp10, temp_a0);
-        gLoadedObject = (*(s32 *)((s8 *)temp_s1 + 0x80));
-        project_and_draw_model(temp_s1, 1);
-        do { pop_view_matrix((*__base_D_8005EA2C) + 0x3C); } while (0);
+    if ((gUpdateFlags & 2) && ((*(s16 *)((s8 *)(cameraMotion = &gCameraMotion) + 4)) != 0xB0) && (gCameraObjectEnabled != 0) && (gAltViewActive == 0) && ((obj = (__repair_hoisted = (*(void **)((s8 *)owner + 8))), !(gTransitionRadiusSq > 0.0f)) || (jointFrame = (D_80072BE4 << 6) + (*(s32 *)((s8 *)cameraMotion + 0x40)), dx = (*(f32 *)((s8 *)jointFrame + 0x24)) - (*(f32 *)((s8 *)&gTransitionCenter + 0)), dy = (*(f32 *)((s8 *)jointFrame + 0x28)) - (*(f32 *)((s8 *)&gTransitionCenter + 4)), dz = (*(f32 *)((s8 *)jointFrame + 0x2C)) - (*(f32 *)((s8 *)&gTransitionCenter + 8)), !(((dx * dx) + (dy * dy) + (dz * dz)) < gTransitionRadiusSq)))) {
+        view = &gView;
+        push_view_matrix((*view) + 0x3C);
+        advance_object_animation(obj);
+        update_object_rotation_matrix(obj);
+        multiply_3x4_matrices((*(s32 *)((s8 *)cameraMotion + 0x40)) + (D_80072BE4 << 6), obj + 0x34, localMatrix);
+        viewMatrix = (*view) + 0x3C;
+        multiply_3x4_matrices(viewMatrix, localMatrix, viewMatrix);
+        gLoadedObject = (*(s32 *)((s8 *)obj + 0x80));
+        project_and_draw_model(obj, 1);
+        do { pop_view_matrix((*view) + 0x3C); } while (0);
     }
 }
 

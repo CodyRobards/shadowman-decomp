@@ -5382,16 +5382,20 @@ s32 pfsCountInodePageHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache
 s32 osPfsChecker(OSPfs* pfs);
 s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
 
-/* Counts how many banks hold the given inode page, stopping at two; returns 2 if it is duplicated (corrupt), otherwise the count. */ s32 pfsCountInodePageHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
-    int j;
+/**
+ * Counts how many banks hold the given inode page, stopping at two; returns 2 if it is duplicated
+ * (corrupt), otherwise the count.
+ */
+s32 pfsCountInodePageHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+    int pageIndex;
     int cacheSlot;
     int hits;
     u8 bank;
     int firstPage;
-    s32 ret;
+    s32 readStatus;
 
     hits = 0;
-    ret = 0;
+    readStatus = 0;
     cacheSlot = (fpage.inode_t.page / (128 / 32 ) ) + (fpage.inode_t.bank % 8 ) * 32 ;
 
     for (bank = 0; bank < pfs->banks; bank++) {
@@ -5408,17 +5412,17 @@ s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
 
         if (bank == fpage.inode_t.bank || cache->map[cacheSlot] & (1 << (bank % 8 ))) {
             if (bank != cache->bank) {
-                ret = __osPfsRWInode(pfs, &cache->inode, 0, bank);
+                readStatus = __osPfsRWInode(pfs, &cache->inode, 0, bank);
 
-                if (ret != 0 && ret != 3 ) {
-                    return ret;
+                if (readStatus != 0 && readStatus != 3 ) {
+                    return readStatus;
                 }
 
                 cache->bank = bank;
             }
 
-            for (j = firstPage; hits < 2 && (j < ((s32) (sizeof( cache->inode.inode_page ) / sizeof( cache->inode.inode_page [0]))) ); j++) {
-                if (cache->inode.inode_page[j].ipage == fpage.ipage) {
+            for (pageIndex = firstPage; hits < 2 && (pageIndex < ((s32) (sizeof( cache->inode.inode_page ) / sizeof( cache->inode.inode_page [0]))) ); pageIndex++) {
+                if (cache->inode.inode_page[pageIndex].ipage == fpage.ipage) {
                     hits++;
                 }
             }

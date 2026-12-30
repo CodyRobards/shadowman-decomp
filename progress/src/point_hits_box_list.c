@@ -1,35 +1,41 @@
-extern f32 D_8005E8F8[];
+extern f32 gCameraPositionCopy[];
 extern void *gVisibleRegionBounds[];
 extern s16 gVisibleRegionBoundsCount;
 
-s32 point_hits_box_list(f32 *arg0, f32 arg1) {
+/**
+ * Tests a point against the visible-region box list: it makes the point camera-relative by subtracting
+ * gCameraPositionCopy, expands it into an integer axis-aligned box reaching halfExtent to each side,
+ * and returns 1 if that box overlaps any of the s16 boxes in gVisibleRegionBounds (each record is
+ * xmin,xmax,ymin,ymax,zmin,zmax), otherwise 0.
+ */
+s32 point_hits_box_list(f32 *point, f32 halfExtent) {
     s32 xmin, xmax, ymin, ymax, zmin, zmax;
     f32 x, y, z;
-    s16 n;
+    s16 boxCount;
     s16 i;
-    s16 *rec;
+    s16 *box;
 
-    x = arg0[0] - D_8005E8F8[0];
-    xmin = (s32)(x - arg1);
-    xmax = (s32)(x + arg1);
-    y = arg0[1] - D_8005E8F8[1];
-    ymin = (s32)(y - arg1);
-    ymax = (s32)(y + arg1);
-    z = arg0[2] - D_8005E8F8[2];
-    zmin = (s32)(z - arg1);
-    zmax = (s32)(z + arg1);
+    x = point[0] - gCameraPositionCopy[0];
+    xmin = (s32)(x - halfExtent);
+    xmax = (s32)(x + halfExtent);
+    y = point[1] - gCameraPositionCopy[1];
+    ymin = (s32)(y - halfExtent);
+    ymax = (s32)(y + halfExtent);
+    z = point[2] - gCameraPositionCopy[2];
+    zmin = (s32)(z - halfExtent);
+    zmax = (s32)(z + halfExtent);
 
-    n = gVisibleRegionBoundsCount;
+    boxCount = gVisibleRegionBoundsCount;
     i = 0;
-    if (n > 0) {
+    if (boxCount > 0) {
         do {
-            rec = gVisibleRegionBounds[i];
-            if (rec[0] < (s16)xmax && (s16)xmin < rec[1] && rec[2] < (s16)ymax &&
-                (s16)ymin < rec[3] && rec[4] < (s16)zmax && (s16)zmin < rec[5]) {
+            box = gVisibleRegionBounds[i];
+            if (box[0] < (s16)xmax && (s16)xmin < box[1] && box[2] < (s16)ymax &&
+                (s16)ymin < box[3] && box[4] < (s16)zmax && (s16)zmin < box[5]) {
                 return 1;
             }
             i++;
-        } while (i < n);
+        } while (i < boxCount);
     }
     return 0;
 }

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 u16 object_visibility_test(void *);                          /* extern */
-s32 func_802329F0(void *, f32, M2C_UNK);            /* extern */
+s32 is_sphere_visible(void *, f32, M2C_UNK);            /* extern */
 s32 point_hits_box_list(void *, f32, M2C_UNK);            /* extern */
 M2C_UNK reset_contact_entry_count();                            /* extern */
 M2C_UNK begin_contact_query(void *, s32);                 /* extern */
@@ -168,7 +168,7 @@ void func_80276424(Obj *arg0) {
             goto part2;
         }
         if (!(a->pos[0] + a->pos[1] + a->pos[2] == 0.0f || (gActor->m44 & 0x02000000)
-              || (func_802734B0(a) != 0 && func_802329F0(a, a->model->m12, 5) != 0))) {
+              || (func_802734B0(a) != 0 && is_sphere_visible(a, a->model->m12, 5) != 0))) {
             goto end;
         }
         if (gActor->m44 & 0x100000) {
@@ -269,7 +269,7 @@ part2:
         if (gActor->m10C != NULL && ((gActor->m10C->m1C & 0x20) || gActor->m40 == 0x15
                 || gActor->m40 == 2 || gActor->m40 == 0x3A || gActor->m40 == 0x3C
                 || gActor->m40 == 0x3B)) {
-            D_8007B09C = func_802329F0(a, a->model->m12, 5);
+            D_8007B09C = is_sphere_visible(a, a->model->m12, 5);
         } else {
             D_8007B09C = point_hits_box_list(a, a->model->m12, 5);
         }

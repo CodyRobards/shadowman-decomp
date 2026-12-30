@@ -1,17 +1,17 @@
-extern void *D_8004AEAC;
-extern void *D_8004AEA8;
-extern s32 D_8004AE30;
-extern void *D_8004AE10;
-extern void *D_8004ADF8;
-extern void *D_8004ADE8;
-extern void *D_8004AE08;
-extern void *D_8004AE48;
-extern void *D_8004AE98;
-extern void *D_8004AE40;
-extern void *D_8004AE90;
-extern void *D_8004AE00;
-extern void *D_8004AE38;
-extern void *D_8004AEA0;
+extern AssetArchive gModelArchive;
+extern AssetArchive gGameArchive;
+extern AssetArchive gTextureBankArchive;
+extern AssetArchive gMenuArchive;
+extern AssetArchive gLevelArchive;
+extern AssetArchive gCameraArchive;
+extern AssetArchive gSoundArchive;
+extern AssetArchive gTextureArchive;
+extern AssetArchive gEffectArchive;
+extern AssetArchive gAnimationArchive;
+extern AssetArchive gMusicArchive;
+extern s32 gAudioBankSize;
+extern void *gAudioBankRomAddress;
+extern void *gAudioDmaBase;
 extern char D_B1A8F6E0[];
 extern char D_B1AA8E60[];
 extern char D_B1A38330[];
@@ -26,30 +26,34 @@ extern char D_B0B9E5F0[];
 extern char D_B08C2010[];
 extern char D_B004C000[];
 
-void func_80104A5C(void) {
-    D_8004AEAC = D_B1A8F6E0;
-    D_8004AEA8 = D_B1AA8E60;
-    D_8004AE30 = D_B1AA8E60 - D_B1A8F6E0;
-    D_8004AE10 = D_B1A38330;
-    D_8004ADF8 = D_B1133AB0;
-    D_8004ADE8 = D_B10F55D0;
-    D_8004AE08 = D_B0FADFC0;
-    D_8004AE48 = D_B0E20520;
-    D_8004AE98 = D_B0F8A6A0;
-    D_8004AE40 = D_B113E450;
-    D_8004AE90 = D_B11438C0;
-    D_8004AE00 = D_B0B9E5F0;
-    D_8004AE38 = D_B08C2010;
-    D_8004AEA0 = D_B004C000;
-    *(s32 *)((char *)&D_8004ADE8 + 4) = 0x91;
-    *(s32 *)((char *)&D_8004AE10 + 4) = 0xB6;
-    *(s32 *)((char *)&D_8004AE08 + 4) = 0x72;
-    *(s32 *)((char *)&D_8004AE40 + 4) = 0xE8;
-    *(s32 *)((char *)&D_8004AE48 + 4) = 0x2F9;
-    *(s32 *)((char *)&D_8004AE38 + 4) = 0x4A1;
-    *(s32 *)((char *)&D_8004AE90 + 4) = 0x92;
-    *(s32 *)((char *)&D_8004AE98 + 4) = 0x77;
-    *(s32 *)((char *)&D_8004AEA0 + 4) = 0x258;
-    *(s32 *)((char *)&D_8004ADF8 + 4) = 0x58;
-    *(s32 *)((char *)&D_8004AE00 + 4) = 1;
+/* Point each asset archive descriptor at its embedded blob and record how
+   many entries the blob holds. Runs at startup, before the audio thread
+   starts. The audio bank globals give its ROM address, its DMA base and
+   its size. */
+void init_asset_archives(void) {
+    gAudioBankRomAddress = D_B1A8F6E0;
+    gAudioDmaBase = D_B1AA8E60;
+    gAudioBankSize = D_B1AA8E60 - D_B1A8F6E0;
+    gLevelArchive.base = D_B1A38330;
+    gGameArchive.base = D_B1133AB0;
+    gModelArchive.base = D_B10F55D0;
+    gMenuArchive.base = D_B0FADFC0;
+    gTextureArchive.base = D_B0E20520;
+    gEffectArchive.base = D_B0F8A6A0;
+    gSoundArchive.base = D_B113E450;
+    gMusicArchive.base = D_B11438C0;
+    gTextureBankArchive.base = D_B0B9E5F0;
+    gCameraArchive.base = D_B08C2010;
+    gAnimationArchive.base = D_B004C000;
+    gModelArchive.entryCount = 0x91;
+    gLevelArchive.entryCount = 0xB6;
+    gMenuArchive.entryCount = 0x72;
+    gSoundArchive.entryCount = 0xE8;
+    gTextureArchive.entryCount = 0x2F9;
+    gCameraArchive.entryCount = 0x4A1;
+    gMusicArchive.entryCount = 0x92;
+    gEffectArchive.entryCount = 0x77;
+    gAnimationArchive.entryCount = 0x258;
+    gGameArchive.entryCount = 0x58;
+    gTextureBankArchive.entryCount = 1;
 }
