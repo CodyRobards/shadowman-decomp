@@ -20,10 +20,10 @@ f32 func_8011B7E0(f32, f32);
 s32 setMem(void *, s32, s32);
 extern s32 D_800458F0;
 extern s32 gFrameCounters[];
-/* Alias kept as its own symbol on purpose: D_8007555C is the ents field of
+/* Alias kept as its own symbol on purpose: gCameraMotionEntriesPtr is the ents field of
  * gCameraMotion (+0x44) read through its own address, which is how the ROM
  * loads it; folding it into gCameraMotion.ents changes the match. */
-extern CameraMotionEntryCB *D_8007555C;
+extern CameraMotionEntryCB *gCameraMotionEntriesPtr;
 extern CameraMotionCB gCameraMotion;
 extern CameraPosCB gCamera;
 extern MotionVec3 *gAimTargetPos;
@@ -131,7 +131,7 @@ void update_camera_motion_aim_angles(void)
         }
         while (tick < tickCount);
       }
-      D_8007555C[entryIndex].rot = aimAngles;
+      gCameraMotionEntriesPtr[entryIndex].rot = aimAngles;
     }
   }
 }

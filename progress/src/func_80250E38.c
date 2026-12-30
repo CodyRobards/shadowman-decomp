@@ -46,7 +46,7 @@ extern struct { s32 mode, area; } D_800458F0;
 extern s32 gFrameTicks;
 extern void *D_80072C48;
 extern void update_active_camera(void);
-extern void func_80250C2C(Entity50 *, State50 *);
+extern void snapshot_transition_actors(Entity50 *, State50 *);
 extern void func_80250D5C(Entity50 *, State50 *);
 extern void start_level_entry(s32);
 extern s32 playSound(s16, Vec50 *, s32);
@@ -124,7 +124,7 @@ f32 __repair_phase_min;
     case 4:
         state->timer -= gFrameTicks;
         if (state->timer <= 0) {
-            func_80250C2C(entity, state);
+            snapshot_transition_actors(entity, state);
             state->state = 2;
             state->saved = D_8002DCC8[index];
             start_level_entry(0);
@@ -159,7 +159,7 @@ f32 __repair_phase_min;
         break;
     case 3:
         if (state->timer == 0) {
-            func_80250C2C(entity, state);
+            snapshot_transition_actors(entity, state);
             mode = gLevelId;
             state->saved = entity->position;
             switch (mode) {

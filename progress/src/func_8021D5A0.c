@@ -40,7 +40,7 @@ extern void render_sprite_queue(void);
 extern void draw_string_at(void *, char *, s32, s32, s32, s32, s32, s32);
 extern void draw_centered_text(void *, char *, s32, s32, s32, s32, s32);
 extern void poll_controller_pads(void);
-extern void func_802226C4(s32);
+extern void throttle_frame_rate(s32);
 extern void clear_screen_buffers(void);
 extern void flush_pending_other_mode_l(s32);
 extern void func_8022D5A0(void);
@@ -176,7 +176,7 @@ void func_8021D5A0(void)
         build_node_display_list();
         render_sprite_queue();
         finish_frame_rsp_task();
-        func_802226C4(1);
+        throttle_frame_rate(1);
         if (D_8002C1B8 > 0) {
             receiveMessage(&D_80053860, 0, 1);
             D_8002C1B8--;
@@ -184,7 +184,7 @@ void func_8021D5A0(void)
         if (gCurrentViewChanged != 0) {
             func_8021D4DC();
         } else {
-            func_802226C4(2);
+            throttle_frame_rate(2);
             func_8021E1B8();
             D_8002C1B8++;
         }

@@ -1,6 +1,6 @@
 s32 __osDisableInt(void);
 void func_80117370(s32, void *);
-void func_80117E1C(s32);
+void enqueue_running_thread_and_switch(s32);
 int __osRestoreInt(s32);
 extern void *gRunningThread;
 void func_801172C0(void *arg0) {
@@ -11,7 +11,7 @@ void func_801172C0(void *arg0) {
     switch (v) {
         case 4:
             *(s16 *)((u8 *)gRunningThread + 0x10) = 1;
-            func_80117E1C(0);
+            enqueue_running_thread_and_switch(0);
             break;
         case 2:
         case 8:

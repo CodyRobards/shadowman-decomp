@@ -8,7 +8,7 @@ extern s32 osSetTimer(Timer227 *, u64, u64, void *, void *);
 extern s32 receiveMessage(void *, void *, s32);
 extern s32 D_80059100;
 
-void func_802227F0(f32 seconds)
+void delay_for_seconds(f32 seconds)
 {
     Timer227 timer;
     u64 ticks = convert_f32_to_u64(seconds * *(f32 *)0x20017C);

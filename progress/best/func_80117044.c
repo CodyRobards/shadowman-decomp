@@ -1,4 +1,4 @@
-s32 func_80117E1C();
+s32 enqueue_running_thread_and_switch();
 s32 func_80117FB8();
 s32 func_80118330();
 s32 func_80118350();
@@ -38,9 +38,9 @@ void func_80117044(void *t, s32 pri)
         {
             ((OSThreadRec *)gRunningThread)->state = 2;
             /*__repair_pointer_balance*/if ((unsigned long)__base_D_800285D8 & 0x100) {
-func_80117E1C();
+enqueue_running_thread_and_switch();
 } else {
-func_80117E1C();
+enqueue_running_thread_and_switch();
 }
         }
     }

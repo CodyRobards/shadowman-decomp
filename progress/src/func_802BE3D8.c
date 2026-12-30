@@ -49,7 +49,7 @@ M2C_UNK update_camera_contact_yaw();                            /* extern */
 M2C_UNK try_player_approach();                            /* extern */
 M2C_UNK update_camera_motion_entry3();                            /* extern */
 M2C_UNK update_aim_for_camera_motion_slot(M2C_UNK);                     /* extern */
-M2C_UNK func_802BCA28();                            /* extern */
+M2C_UNK update_camera_motion_entry4();                            /* extern */
 M2C_UNK update_camera_motion_aim_angles();                            /* extern */
 M2C_UNK func_802BD2B0();                            /* extern */
 M2C_UNK update_directional_light_shadow_fade();                            /* extern */
@@ -504,7 +504,7 @@ block_19:
             update_aim_targets();
             update_aim_target_fallback();
             update_camera_motion_aim_angles();
-            func_802BCA28();
+            update_camera_motion_entry4();
             update_camera_motion_entry3();
             update_aim_for_camera_motion_slot(0);
             update_aim_for_camera_motion_slot(1);

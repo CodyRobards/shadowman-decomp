@@ -24,7 +24,7 @@ extern M2C_UNK *gCurrentView;
 extern s32 gLoadedMenuObject;
 extern s32 gCurrentMenuEntry;
 
-void func_80246D38(void) {
+void exit_menu_and_restore_view(void) {
     if (gCurrentMenuEntry == &D_8002DBB0) {
         load_camera_model();
     }

@@ -23,7 +23,7 @@ typedef struct OSMesgQueue_s {
 extern OSThread *gRunningThread;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
-extern void func_80117E1C(OSThread **);
+extern void enqueue_running_thread_and_switch(OSThread **);
 extern OSThread *dequeue_thread(OSThread **);
 extern void resume_thread(OSThread *);
 
@@ -39,7 +39,7 @@ s32 receiveMessage(OSMesgQueue *mq, OSMesg *msg, s32 flags) {
             return -1;
         } else {
             gRunningThread->state = (1 << 3);
-            func_80117E1C(&mq->mtqueue);
+            enqueue_running_thread_and_switch(&mq->mtqueue);
         }
     }
 

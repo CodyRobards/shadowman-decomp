@@ -27,7 +27,7 @@ typedef struct OSMesgQueue_s {
 extern OSThread *gRunningThread;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
-extern void func_80117E1C(OSThread **);
+extern void enqueue_running_thread_and_switch(OSThread **);
 extern OSThread *dequeue_thread(OSThread **);
 extern void resume_thread(OSThread *);
 
@@ -46,7 +46,7 @@ s32 jam_message_to_queue(OSMesgQueue *mq, OSMesg msg, s32 flag) {
     while (mq->validCount >= mq->msgCount) {
         if (flag == 1) {
             gRunningThread->state = (1 << 3);
-            func_80117E1C(&mq->fullqueue);
+            enqueue_running_thread_and_switch(&mq->fullqueue);
         } else {
             __osRestoreInt(saveMask);
             return -1;

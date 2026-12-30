@@ -42,29 +42,35 @@ s32 alEvtqNextEvent(void *, SndEvent *);
 extern void *gSynthDriver;
 extern void D_10F6CC(void);
 
-void init_sound_player(SndPlayer *sndp, SndConfig *c) {
-    SndState *state;
-    void *ptr;
-    SndEvent evt;
-    u32 i;
+/**
+ * Initialises the sound player: allocates and clears its per-sound states and event queue on the
+ * supplied heap, registers the player (with its frame-event handler) with the synth driver, queues the
+ * first type-5 frame event after frameTime, and fetches the next event delta. Called once at boot from
+ * init_audio_system with 16 sounds and 0x60 events.
+ */
+void init_sound_player(SndPlayer *player, SndConfig *config) {
+    SndState *soundStates;
+    void *eventBuffer;
+    SndEvent frameEvent;
+    u32 index;
 
-    sndp->maxSounds = c->maxSounds;
-    sndp->target = -1;
-    sndp->frameTime = 16000;
-    state = alloc_from_heap(0, 0, c->heap, 1, c->maxSounds * sizeof(SndState));
-    sndp->sndState = state;
-    for (i = 0; i < c->maxSounds; i++) {
-        state[i].sound = NULL;
+    player->maxSounds = config->maxSounds;
+    player->target = -1;
+    player->frameTime = 16000;
+    soundStates = alloc_from_heap(0, 0, config->heap, 1, config->maxSounds * sizeof(SndState));
+    player->sndState = soundStates;
+    for (index = 0; index < config->maxSounds; index++) {
+        soundStates[index].sound = NULL;
     }
-    ptr = alloc_from_heap(0, 0, c->heap, 1, c->maxEvents * 0x1C);
-    alEvtqNew(sndp->evtq, ptr, c->maxEvents);
-    sndp->drvr = gSynthDriver;
-    sndp->node.next = NULL;
-    sndp->node.handler = D_10F6CC;
-    sndp->node.clientData = sndp;
-    alSynAddPlayer(sndp->drvr, sndp);
-    evt.type = 5;
-    queue_timed_event(sndp->evtq, &evt, sndp->frameTime);
-    sndp->nextDelta = alEvtqNextEvent(sndp->evtq, &sndp->nextEvent);
+    eventBuffer = alloc_from_heap(0, 0, config->heap, 1, config->maxEvents * 0x1C);
+    alEvtqNew(player->evtq, eventBuffer, config->maxEvents);
+    player->drvr = gSynthDriver;
+    player->node.next = NULL;
+    player->node.handler = D_10F6CC;
+    player->node.clientData = player;
+    alSynAddPlayer(player->drvr, player);
+    frameEvent.type = 5;
+    queue_timed_event(player->evtq, &frameEvent, player->frameTime);
+    player->nextDelta = alEvtqNextEvent(player->evtq, &player->nextEvent);
 }
 
