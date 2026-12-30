@@ -7,7 +7,7 @@ u32 randomNext(void);
 s8 *setMem(s8 *, s8, s32);
 void *find_object_by_id(s32, s32);
 Obj61DB8 *spawn_object(f32 *, f32 *, s32, s32, s32, Info61DB8 *);
-s32 func_8026D7D0(char *);
+s32 hash_string(char *);
 s32 flag_is_set(s32);
 void set_active_model(s32, s32, s32);
 void register_object_for_type(s32, Obj61DB8 *);
@@ -70,10 +70,10 @@ s32 spawn_object_from_record(Src61DB8 *record, s32 spawnType) {
                 setMem(D_80073330, 0, 0x18);
                 D_80072CB0 = spawnedObj;
             }
-            if (func_8026D7D0(D_20DC7C) == record->unk20) {
+            if (hash_string(D_20DC7C) == record->unk20) {
                 soundBase = spawnedObj->unk8;
                 play_sound_at(soundBase + 0x24, 0x7F, 0x169);
-            } else if (func_8026D7D0(D_20DC88) == record->unk20) {
+            } else if (hash_string(D_20DC88) == record->unk20) {
                 soundBase = spawnedObj->unk8;
                 if (randomNext() & 0x100) {
                     play_sound_at(soundBase + 0x24, 0x7F, 0x104);

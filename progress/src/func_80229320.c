@@ -3,7 +3,7 @@ typedef struct { unsigned char pad_0[12]; f32 f_C; f32 f_10; f32 f_14; unsigned 
 
 extern s32 func_80108B30(void);
 extern void sprintf(void *, void *, s16);
-extern void func_80229178(s32, void *, s32, s32);
+extern void load_sound_by_name(s32, void *, s32, s32);
 extern void register_spawn_at(void *, s32);
 extern s32 abs(s32);
 extern f32 gFrameDelta;
@@ -32,7 +32,7 @@ void func_80229320(Rec0 *arg0) {
                             o->s_7A = -3;
                             register_spawn_at((u8 *)o + 0x24, 0);
                             sprintf(sp10, D_201D7C, o->s_7C);
-                            func_80229178(0, sp10, 1, 0x7F);
+                            load_sound_by_name(0, sp10, 1, 0x7F);
                             o->f_14 = v;
                         }
                     }

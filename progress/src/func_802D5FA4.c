@@ -3,7 +3,7 @@ void close_stream(s32);
 void read_stream_bytes(void *, s32, s32, s32);
 void sprintf(void *, void *, s32);
 s32 resolve_name_id(void *, void *);
-void func_80229178(s32, void *, s32, s32);
+void load_sound_by_name(s32, void *, s32, s32);
 void func_802D5F24(s32, s32);
 extern u8 D_201450[];
 extern u8 D_21B1A0[];
@@ -24,7 +24,7 @@ void func_802D5FA4(s32 arg0)
     sprintf(sp10, D_21B1A0, arg0);
     temp_s0 = resolve_name_id(sp10, D_201450) & 0xFFFF;
     if (temp_s0 != 0xFFFF) {
-        func_80229178(0, sp10, 1, 0x7F);
+        load_sound_by_name(0, sp10, 1, 0x7F);
         temp_v0 = init_stream_reader(D_8004AE40, temp_s0);
         read_stream_bytes(&sp50, 4, 1, temp_v0);
         func_802D5F24(temp_v0, 0x45564157);

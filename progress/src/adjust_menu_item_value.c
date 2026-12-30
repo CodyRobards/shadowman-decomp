@@ -1,5 +1,5 @@
 f32 get_text_value();
-s32 func_80229840(void *, f32);
+s32 set_text_value(void *, f32);
 inline static int inline_fn(s32 arg0)
 {
   return arg0 < 0;
@@ -55,6 +55,6 @@ void adjust_menu_item_value(void *arg0, f32 arg1)
       }
     }
   }
-  func_80229840(arg0, var_fv0);
+  set_text_value(arg0, var_fv0);
 }
 

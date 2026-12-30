@@ -1,5 +1,5 @@
 s32 spawn_object(f32 *, f32 *, s32, s32, s32, s32);
-s32 func_8026D7D0(s32 *);
+s32 hash_string(s32 *);
 s32 set_active_model(s32, s16, s32);
 extern s32 D_20DC98;
 extern s32 D_20DCA8;
@@ -24,7 +24,7 @@ s32 func_80262088(void *arg0, s32 arg1)
   sp28[2] = 0;
   if (gAreaId == 0x17)
   {
-    if ((gLevelId == 4) && ((func_8026D7D0(&D_20DC98) == (*((s32 *) (((char *) arg0) + 0x20)))) || (func_8026D7D0(&D_20DCA8) == (*((s32 *) (((char *) arg0) + 0x20))))))
+    if ((gLevelId == 4) && ((hash_string(&D_20DC98) == (*((s32 *) (((char *) arg0) + 0x20)))) || (hash_string(&D_20DCA8) == (*((s32 *) (((char *) arg0) + 0x20))))))
     {
       return 1;
     }

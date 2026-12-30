@@ -25,7 +25,7 @@ void burst_random_effects_at_position(Rec *, s32, s32);
 void func_802B9794(Rec *, s32, s32);
 void free_sound_node(Rec *, s32);
 void func_802B7A44(Rec *, s32, s32);
-void func_802B9E10(Rec *, s32, s32);
+void burst_six_particles_and_free_node(Rec *, s32, s32);
 void func_802BA2DC(void);
 
 /**
@@ -104,7 +104,7 @@ void update_effect_nodes(void) {
                 free_sound_node(node, 0);
                 goto b_end;
             b_4:
-                func_802B9E10(node, node->f00, node->f08);
+                burst_six_particles_and_free_node(node, node->f00, node->f08);
             b_end:
                 ;
             }

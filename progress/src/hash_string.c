@@ -1,6 +1,6 @@
 extern s32 str_len(u8 *);
 
-u32 func_8026D7D0(u8 *arg0) {
+u32 hash_string(u8 *arg0) {
     u32 k;
     u32 h;
     u32 len;

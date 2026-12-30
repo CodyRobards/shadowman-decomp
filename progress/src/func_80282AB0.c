@@ -176,7 +176,7 @@ void func_8010D1A0(Ent *);
 void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32);
 u8 set_state_if_anim_done(s32);
-void func_80229178(s32, char *, s32, s32);
+void load_sound_by_name(s32, char *, s32, s32);
 void func_80274204(s32);
 void func_8010D9EC(Link *, Ent *);
 void func_80274A90(s32, void *, s32);
@@ -318,9 +318,9 @@ void func_80282AB0(void) {
                 gActor->mA0 = 0;
                 if (x == 0) {
                     if (randomNext() & 0x10) {
-                        func_80229178(0x14, D_00214C30, 1, 0x7F);
+                        load_sound_by_name(0x14, D_00214C30, 1, 0x7F);
                     } else {
-                        func_80229178(0x14, D_00214C4C, 1, 0x7F);
+                        load_sound_by_name(0x14, D_00214C4C, 1, 0x7F);
                     }
                 }
             }

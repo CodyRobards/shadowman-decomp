@@ -4,7 +4,7 @@ typedef struct { V2844 pos; s32 fC; s32 f10; s32 f14; s32 f18; } M2844;
 M2844 *memBlockAllocZeroed(s32, s32, s32);
 void create_task(s32, void *, s32, void *, s32);
 void func_80242ED8(void);
-s32 func_8026D7D0(void *);
+s32 hash_string(void *);
 s32 func_8029EB04(void *, f32);
 void set_active_model(s32, s32, s32);
 extern u8 D_20DD14[];
@@ -30,7 +30,7 @@ s32 func_80262844(O2844 *obj, s32 msg) {
     dir.x = obj->f10;
     dir.y = obj->f14;
     dir.z = 0;
-    if (msg == 0xD && func_8026D7D0(D_20DD14) == obj->f20) {
+    if (msg == 0xD && hash_string(D_20DD14) == obj->f20) {
         func_80242ED8();
         if (D_8002D4A4 < obj->f1C) {
             res = func_8029EB04(&pos, 2.5f);
