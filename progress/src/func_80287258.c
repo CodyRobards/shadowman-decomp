@@ -11,7 +11,7 @@ typedef struct {
 u32 memBlockAllocZeroed(s32, s32, s32);
 S287258O *func_8010B5CC(u16, u16);
 void normalizeVec(void *, void *);
-void func_8026F6BC(s32);
+void apply_weapon_model(s32);
 void set_current_actor();
 void restore_current_actor();
 void set_actor_state(s32);
@@ -50,8 +50,8 @@ void func_80287258(s32 arg0)
     D_8004EC85 = 0;
     gActor->unk3C = 4;
     gActor->unk96 = 0;
-    func_8026F6BC(0x38);
-    func_8026F6BC(0x1E);
+    apply_weapon_model(0x38);
+    apply_weapon_model(0x1E);
     gActor->unk9E = gActor->unk5A;
     obj->unk28 = -3;
     obj->unk104 = &obj->unk74;

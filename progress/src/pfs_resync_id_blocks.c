@@ -15,7 +15,7 @@ static inline void checksum_802DE618(u16 *data, u16 *sum, u16 *inv) {
     }
 }
 
-s32 func_802DE618(u8 *arg0, u16 *arg1) {
+s32 pfs_resync_id_blocks(u8 *arg0, u16 *arg1) {
     u16 ids[4];
     u16 sum;
     u16 inv;

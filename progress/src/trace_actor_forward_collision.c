@@ -10,7 +10,7 @@ extern s32 gTraceResult;
 extern Cam *gBody;
 extern Obj *gActor;
 
-void func_80274280(void)
+void trace_actor_forward_collision(void)
 {
   Vec3 a;
   Vec3 b;

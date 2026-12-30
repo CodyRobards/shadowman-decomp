@@ -1,5 +1,5 @@
 s32 func_80234C50(s32);
-s32 func_80234F44(s32, s32 *, u16, u16);
+s32 collect_sphere_face_contacts(s32, s32 *, u16, u16);
 extern s32 D_8005EA70;
 extern s32 D_80061978;
 extern void *D_80061984;
@@ -43,7 +43,7 @@ void func_80234DC8(s32 arg0_in)
       }
     }
     {
-      func_80234F44(temp_v1 + 0x18, &D_8005EA70, ((Rec_func_80234DC8_temp_v1 *) temp_v1)->m0, ((Rec_func_80234DC8_temp_v1 *) temp_v1)->m2);
+      collect_sphere_face_contacts(temp_v1 + 0x18, &D_8005EA70, ((Rec_func_80234DC8_temp_v1 *) temp_v1)->m0, ((Rec_func_80234DC8_temp_v1 *) temp_v1)->m2);
     }
     return;
   }

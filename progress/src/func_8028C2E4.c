@@ -3,7 +3,7 @@ extern s16 D_8004EC24;
 extern s8 D_8004EC82;
 extern s8 D_8007AFA4;
 extern void *gActor;
-s32 func_8026F6BC();
+s32 apply_weapon_model();
 s32 set_current_actor();
 s32 restore_current_actor();
 
@@ -21,8 +21,8 @@ void func_8028C2E4(s32 arg0) {
     temp_copy = *(s32 *)((s8 *)gActor + 0x44);
     D_8007AFA4 = 0;
     *(s32 *)((s8 *)gActor + 0x44) = temp_copy | 0x10;
-    func_8026F6BC(0x2F, gActor);
-    func_8026F6BC(0x1F);
+    apply_weapon_model(0x2F, gActor);
+    apply_weapon_model(0x1F);
     restore_current_actor();
 }
 

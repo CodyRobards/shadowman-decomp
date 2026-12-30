@@ -1,11 +1,17 @@
+/* Scrolling-text state (init by func_80228ED0 from a loaded text asset):
+ * textBase is the start of the allocated text, text the cursor of the
+ * next unconsumed line, scrollY the base Y (starts at the screen height
+ * and decreases over time), lineOffset the total height of lines already
+ * scrolled off the top, fadeStarted marks that the end-of-text fade is
+ * running. */
 typedef struct {
-    s32 f0;
-    u8 *f4;
-    f32 f8;
-    f32 fC;
-    u8 f10;
-} Rec670;
-typedef struct { u8 h; } Font;
+    u8 *textBase;
+    u8 *text;
+    f32 scrollY;
+    f32 lineOffset;
+    u8 fadeStarted;
+} ScrollingTextState;
+typedef struct { u8 lineHeight; } Font;
 
 void draw_centered_text(s32 arg0, u8 *arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5, u8 arg6);
 u8 *copy_text_line(u8 *arg0, u8 *arg1);
@@ -18,22 +24,34 @@ extern u16 gScreenHeight;
 extern s8 gCurrentViewChanged;
 extern Font *gFonts[];
 extern s32 *gCurrentView;
-extern Rec670 gScrollingTextState;
+extern ScrollingTextState gScrollingTextState;
 extern f32 gFrameDelta;
 extern s32 gScriptQueueState;
 
+/**
+ * Draws the current block of scrolling text one line at a time.
+ * scrollY creeps up by the frame delta; lines are drawn centred in
+ * white (font 0, or font 3 after a "/f" marker at the line start)
+ * from scrollY+lineOffset down to the bottom of the screen. Lines
+ * that have scrolled off the top (y <= 0) are consumed: the text
+ * cursor and lineOffset advance past them so later frames start
+ * after them. When the text runs out, a screen fade is started
+ * once; after the fade, the default camera pointers are restored,
+ * any queued script state's texture slots are freed, and the
+ * current view is switched to the ROM view record at D_2286E8.
+ */
 void draw_scrolling_text(void)
 {
-    u8 buf[0x100];
-    u8 *str;
-    f32 y;
-    s32 font;
+    u8 lineBuffer[0x100];
+    u8 *cursor;
+    f32 lineY;
+    s32 fontIndex;
 
-    str = gScrollingTextState.f4;
-    gScrollingTextState.f8 -= gFrameDelta * *(f32 *)0x201440;
-    y = gScrollingTextState.f8 + gScrollingTextState.fC;
-    if (*str == 0) {
-        if (gScrollingTextState.f10 != 0) {
+    cursor = gScrollingTextState.text;
+    gScrollingTextState.scrollY -= gFrameDelta * *(f32 *)0x201440;
+    lineY = gScrollingTextState.scrollY + gScrollingTextState.lineOffset;
+    if (*cursor == 0) {
+        if (gScrollingTextState.fadeStarted != 0) {
             if (!(screen_fade_active() & 0xFF)) {
                 restore_default_camera_pointers();
                 if (gScriptQueueState != 0) {
@@ -45,30 +63,30 @@ void draw_scrolling_text(void)
             }
         } else {
             start_screen_fade(0, 0xF0, 0, 0, 0);
-            gScrollingTextState.f10 = 1;
+            gScrollingTextState.fadeStarted = 1;
         }
     }
     do {
-        font = 0;
+        fontIndex = 0;
         {
-            u8 *out;
-            if (str[0] == '/') {
-                out = buf;
-                if (str[1] == 'f') {
-                    font = 3;
-                    str += 2;
+            u8 *lineOut;
+            if (cursor[0] == '/') {
+                lineOut = lineBuffer;
+                if (cursor[1] == 'f') {
+                    fontIndex = 3;
+                    cursor += 2;
                 }
                 goto parse_line;
             }
-            out = &buf[0];
+            lineOut = &lineBuffer[0];
 parse_line:
-            str = copy_text_line(out, str);
+            cursor = copy_text_line(lineOut, cursor);
         }
-        draw_centered_text((s32)gFonts[font], buf, (s16)(s32)y, 0xFF, 0xFF, 0xFF, 0xFF);
-        y += (f32)(gFonts[font]->h & 0x7F);
-        if (y <= 0.0f) {
-            do { gScrollingTextState.f4 = str; } while (0);
-            gScrollingTextState.fC += (f32)(gFonts[font]->h & 0x7F);
+        draw_centered_text((s32)gFonts[fontIndex], lineBuffer, (s16)(s32)lineY, 0xFF, 0xFF, 0xFF, 0xFF);
+        lineY += (f32)(gFonts[fontIndex]->lineHeight & 0x7F);
+        if (lineY <= 0.0f) {
+            do { gScrollingTextState.text = cursor; } while (0);
+            gScrollingTextState.lineOffset += (f32)(gFonts[fontIndex]->lineHeight & 0x7F);
         }
-    } while (y < (f32)gScreenHeight);
+    } while (lineY < (f32)gScreenHeight);
 }

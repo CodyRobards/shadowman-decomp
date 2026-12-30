@@ -31,7 +31,7 @@ typedef struct
   f32 unkC;
   u8 pad[0x24];
 } E277528;
-void func_80273FB8(void);
+void actor_enter_state_3(void);
 s16 find_visible_node_within_range(s32, f32);
 void commit_actor_attack(s32);
 extern E277528 *gNodes;
@@ -79,7 +79,7 @@ void func_80277528(s32 arg0)
         }
         while (0);
         obj->unk6C = speed;
-        func_80273FB8();
+        actor_enter_state_3();
         return;
       }
       gActor->unk22 = (gActor->unk18 = gActor->unk24);
@@ -107,7 +107,7 @@ void func_80277528(s32 arg0)
     temp2 = gActor->flags & (~0x800);
     gActor->flags = temp2 & (~0x400);
     gActor->unk4F = 0;
-    func_80273FB8();
+    actor_enter_state_3();
   }
 }
 

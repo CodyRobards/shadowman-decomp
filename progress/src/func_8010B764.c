@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8026F6BC(u8, u8 *, s32);
+s32 apply_weapon_model(u8, u8 *, s32);
 
 void func_8010B764(void *arg0, s32 arg1) {
     s32 temp_a2;
@@ -37,6 +37,6 @@ void func_8010B764(void *arg0, s32 arg1) {
         } else {
             var_a0 = M2C_FIELD(arg0, u8 *, 0x57);
         }
-        func_8026F6BC(var_a0, temp_a1, temp_a2);
+        apply_weapon_model(var_a0, temp_a1, temp_a2);
     }
 }

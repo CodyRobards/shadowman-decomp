@@ -26,7 +26,7 @@ inline static f32 inline_fn()
   return *((f32 *) 0x215A0C);
 }
 
-void *func_80299248(s32 arg0)
+void *spawn_particle_with_random_velocity(s32 arg0)
 {
   f32 temp_fs0;
   f32 temp_fs0_2;

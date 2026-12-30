@@ -5,7 +5,7 @@ extern s32 gCameraPos;
 
 typedef struct { s32 w0, w1, w2; } Words3;
 
-void func_8025260C(void *arg0) {
+void update_sliding_actor(void *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_v0;

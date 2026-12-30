@@ -16,7 +16,7 @@ extern s8 D_8007AFBC;
 extern Obj *gActor;
 extern u16 gNodeIdList[];
 s32 memBlockAllocZeroed(s32, s32, s32);
-void func_8026F6BC(s32);
+void apply_weapon_model(s32);
 void set_current_actor(void);
 void restore_current_actor(void);
 void force_play_actor_anim(s32, s32);
@@ -33,8 +33,8 @@ void func_80291AD0(s32 arg0) {
     gActor->f44 |= 0x22088;
     force_play_actor_anim(0x13, 0x4B);
     gActor->f44 |= 0x10;
-    func_8026F6BC(0x30);
-    func_8026F6BC(0x3D);
+    apply_weapon_model(0x30);
+    apply_weapon_model(0x3D);
     p = gActor->fC;
     D_8007AFBC = 0;
     if (p != 0) {

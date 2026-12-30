@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8010B764();
 s32 func_8010B900();
-s32 func_8026F6BC();
+s32 apply_weapon_model();
 extern char gLevels[];
 extern char gWeaponInfo[];
 extern char D_800273F8[];
@@ -40,7 +40,7 @@ void func_8010B800(void *arg0) {
             temp_v0 = M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), u16 *, 6);
             if (M2C_FIELD(gActor, s16 *, 0x5A) < ((s32) ((s16) temp_v0 + ((u32) (temp_v0 << 0x10) >> 0x1F)) >> 1)) {
                 M2C_FIELD(arg0, u16 *, 0x50) = (u16) (temp_a2 | 2);
-                func_8026F6BC(M2C_FIELD(arg0, u8 *, 0x57));
+                apply_weapon_model(M2C_FIELD(arg0, u8 *, 0x57));
             }
         }
         temp_v1 = M2C_FIELD(gActor, s16 *, 0x5A);

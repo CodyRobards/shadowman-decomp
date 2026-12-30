@@ -32,7 +32,7 @@ void releasePadReadLock(void);
 s32 check_pfs_status(void *, s32);
 s32 osPfsChecker(Pfs802DD030 *);
 s32 pfs_repair_id(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
-s32 func_802DE618(Pfs802DD030 *, PackId802DD030 *);
+s32 pfs_resync_id_blocks(Pfs802DD030 *, PackId802DD030 *);
 void func_802DEC84(u16 *, u16 *, u16 *);
 s32 __osPfsSelectBank(Pfs802DD030 *);
 
@@ -66,7 +66,7 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     func_802DEC84((u16 *)temp, &sum, &isum);
     id = (PackId802DD030 *)temp;
     if (((PackId802DD030 *)temp)->checksum != sum || ((PackId802DD030 *)temp)->inverted_checksum != isum) {
-        ret = func_802DE618(pfs, id);
+        ret = pfs_resync_id_blocks(pfs, id);
         if (ret != 0) {
             return ret;
         }

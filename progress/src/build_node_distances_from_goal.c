@@ -15,7 +15,7 @@ extern s32 gNodeBucketTotal;
 s32 setMem(s32, s32, s32);
 s32 func_80292884(void);
 s32 func_80292CDC(s32);
-void func_8029215C(s16 a, s16 b)
+void build_node_distances_from_goal(s16 a, s16 b)
 {
   if ((a < 0) || (((u32) a) >= ((u32) gNodesHeader.f8)))
   {

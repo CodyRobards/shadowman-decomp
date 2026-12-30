@@ -43,7 +43,7 @@ typedef struct {
 extern s32 gTraceActive;
 extern SweepMesh *gActiveModel;
 extern SweepState gSweepState;
-extern s32 D_8006A5B0;
+extern s32 gTraceAnyHitOnly;
 extern s32 gTraceMode;
 
 s32 sphere_hits_tri(SweepTri *, f32 *, f32);
@@ -139,7 +139,7 @@ void sweep_test_tris(s32 first, s32 count) {
                     scratch[3] = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
                     if (scratch[3] < radiusSq && sphere_hits_tri(tri, pos, gSweepState.radius)) {
                         gSweepState.hit = 1;
-                        if (D_8006A5B0 != 0) return;
+                        if (gTraceAnyHitOnly != 0) return;
                         gSweepState.ny = plane->n.y;
                         gSweepState.dist = dist;
                         gSweepState.tri = tri;
@@ -157,7 +157,7 @@ void sweep_test_tris(s32 first, s32 count) {
                 scratch[3] = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
                 if (scratch[3] < radiusSq && sphere_hits_tri(tri, gSweepState.start, radius)) {
                     gSweepState.hit = 1;
-                    if (D_8006A5B0 == 0) {
+                    if (gTraceAnyHitOnly == 0) {
                         gSweepState.ny = plane->n.y;
                         gSweepState.dist = 0.0f;
                         gSweepState.tri = tri;

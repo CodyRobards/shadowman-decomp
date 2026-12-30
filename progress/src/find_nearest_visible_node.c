@@ -2,7 +2,7 @@ typedef struct { f32 key; s16 val; s16 pad; } NearItem;
 typedef struct { s32 unk0; f32 x; f32 y; f32 z; u8 pad[0x24]; } NearObj;
 void heap_sort_by_key(u32, NearItem *);
 s32 traceLineOfSight(f32 *, f32 *, f32, s32);
-s32 func_8029224C();
+s32 get_node_count();
 extern NearObj *gNodes;
 extern s32 gSweepState[];
 
@@ -30,7 +30,7 @@ s16 find_nearest_visible_node(f32 *pos, f32 radius)
         p = &heap[1];
         first = p;
         end = &heap[75];
-        nodeCount = func_8029224C();
+        nodeCount = get_node_count();
         i = nodeCount;
         node = &gNodes[nodeCount - 1];
         if (i != 0) {

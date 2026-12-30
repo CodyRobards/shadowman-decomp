@@ -12,7 +12,7 @@ typedef struct { u8 pad_00[0x64]; T_401D0 *unk_64; u8 pad_68[4]; s32 unk_6C; } R
 void func_8024059C(s32, s32, f32, S_401D0 *);
 void func_80240A80(s32);
 void func_802412CC(void);
-void func_80241838(s32, s32, f32, S_401D0 *);
+void init_level_relative_sweep(s32, s32, f32, S_401D0 *);
 void func_80241A24(S_401D0 *);
 extern R_401D0 *gActiveObject;
 extern s32 gCurrentLevel;
@@ -38,7 +38,7 @@ f32 trace_sweep(s32 fromPtr, s32 toPtr, f32 radius) {
         return 0.0f;
     }
     if (gTraceMode & 1) {
-        func_80241838(fromPtr, toPtr, radius, &gSweepState);
+        init_level_relative_sweep(fromPtr, toPtr, radius, &gSweepState);
         if (gSweepState.unk_58 == 0.0f) {
             return 0.0f;
         }

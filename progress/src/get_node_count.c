@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gNodeCount;
 
-s32 func_8029224C(void) {
+s32 get_node_count(void) {
     return gNodeCount;
 }
 

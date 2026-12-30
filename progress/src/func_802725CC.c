@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 f32 trace_collision(f32 *, f32 *, f32);           /* extern */
 s32 func_802727A0();
-s32 func_80273800();
+s32 get_actor_weapon_stat_tenths();
 s32 commit_actor_attack();
 extern char gWeaponInfo[];
 extern void *gBody;
@@ -43,7 +43,7 @@ char *__repair_addr;
 
     if (M2C_FIELD(gActor, u8 *, 0xE2) != 1) {
         if ((M2C_FIELD(gActor, s16 *, 0x20) == -1) && (M2C_FIELD(gActor, s8 *, 0x14) <= 0) && !(M2C_FIELD(gActor, s32 *, 0x44) & 0x01000000)) {
-            if (func_80273800(gActor) & 0xFFFF) {
+            if (get_actor_weapon_stat_tenths(gActor) & 0xFFFF) {
                 __base_D_212078 = gWeaponInfo;
                 temp_v0 = (M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078;
                 temp_fv0 = M2C_FIELD(temp_v0, f32 *, 0x14);

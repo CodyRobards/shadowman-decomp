@@ -15,9 +15,15 @@ typedef struct {
     s32 count;
 } Sweep;
 extern Vec3f gLevelOrigin;
-extern s32 D_8006A5B0;
+extern s32 gTraceAnyHitOnly;
 
-void func_80241838(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
+/**
+ * Initialises a Sweep for a level-relative capsule trace: converts the world-space from/to endpoints
+ * by subtracting gLevelOrigin, builds the ±radius boxes at both ends, and precomputes delta, length,
+ * midpoint, diameter and reach. Clears hit/count and gTraceAnyHitOnly (closest-hit recording mode);
+ * called by trace_sweep and traceLineOfSight before walking level triangles.
+ */
+void init_level_relative_sweep(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
     sweep->from.x = from->x - gLevelOrigin.x;
     sweep->from.y = from->y - gLevelOrigin.y;
     sweep->from.z = from->z - gLevelOrigin.z;
@@ -50,6 +56,5 @@ void func_80241838(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
     sweep->reach = sweep->bestReach = sweep->length + radius;
     sweep->hit = 0;
     sweep->count = 0;
-    D_8006A5B0 = 0;
+    gTraceAnyHitOnly = 0;
 }
-

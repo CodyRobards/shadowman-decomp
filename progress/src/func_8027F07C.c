@@ -6,7 +6,7 @@ extern ObjL *gBody;
 extern s32 gLevelId;
 extern ObjL gCamera;
 extern PlL *gActor;
-extern s32 D_8007B110;
+extern s32 gActorTriggerCooldown;
 s32 randomNext(void);
 void play_actor_anim(s32, s32);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
@@ -23,7 +23,7 @@ void func_8027F07C(void) {
     } else {
         gActor->unkA2--;
     }
-    if (gLevelId != 0x17 || --D_8007B110 <= 0) {
+    if (gLevelId != 0x17 || --gActorTriggerCooldown <= 0) {
         if (distance_within_radius(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z,
                           gBody->pos.x, gBody->pos.y, gBody->pos.z,
                           *(f32 *)0x2148CC) != *(f32 *)0x2148D0) {

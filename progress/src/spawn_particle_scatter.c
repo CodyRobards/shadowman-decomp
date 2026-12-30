@@ -1,34 +1,37 @@
 f32 randomOffset(f32);
-void *spawn_particle(s32, s32, void *);
+void *spawn_particle(void *, void *, void *);
 void *allocZeroedBlock(s32, s32, s32);
-void *func_80299248(f32 *);
+void *spawn_particle_with_random_velocity(f32 *);
 extern s32 D_80036CC0;
 
 typedef struct {
     u32 count;
     void **items;
-} List_8029E4BC;
+} ParticleList;
 
+/* Particle spawned for a burst at `position`; see spawn_particle. */
 typedef struct {
     u8 pad_0[0xC];
-    f32 unk_0C;
+    f32 duration;
     u8 pad_10[0x14];
-    f32 unk_24;
-    f32 unk_28;
-    f32 unk_2C;
+    f32 velocityX;
+    f32 velocityY;
+    f32 velocityZ;
     u8 pad_30[0x14];
-    List_8029E4BC *unk_44;
+    ParticleList *scatterList;
     u8 pad_48[4];
-    f32 unk_4C;
-    f32 unk_50;
-    f32 unk_54;
+    f32 height;
+    f32 scaleX;
+    f32 scaleY;
     u8 pad_58[0x1B];
-    s8 unk_73;
-} Obj_8029E4BC;
+    s8 flag73;
+} BurstParticle;
 
-void *func_8029E4BC(s32 arg0, f32 arg1) {
-    Obj_8029E4BC *obj;
-    List_8029E4BC *list;
+/* The raw 0x215Dxx addresses below are float constants in a segment that is
+ * not split yet, so they stay as literal addresses for now. */
+void *spawn_particle_scatter(void *position, f32 amount) {
+    BurstParticle *particle;
+    ParticleList *list;
     u32 count;
     u32 i;
     f32 vec[3];
@@ -39,31 +42,34 @@ void *func_8029E4BC(s32 arg0, f32 arg1) {
     f32 offset;
     f32 zero;
 
-    obj = spawn_particle(arg0, 0, &D_80036CC0);
-    if (obj != NULL) {
+    particle = spawn_particle(position, 0, &D_80036CC0);
+    if (particle != NULL) {
         scale = *(f32 *)0x215D60;
         height = *(f32 *)0x215D64;
         limit = *(f32 *)0x215D68;
-        obj->unk_73 = 0;
-        obj->unk_0C = arg1;
-        obj->unk_50 = scale;
-        obj->unk_54 = scale;
-        obj->unk_4C = height;
-        obj->unk_24 = obj->unk_28 = obj->unk_2C = 0.0f;
-        if (!(limit <= arg1)) {
-            count = (s32)arg1;
+        particle->flag73 = 0;
+        particle->duration = amount;
+        particle->scaleX = scale;
+        particle->scaleY = scale;
+        particle->height = height;
+        particle->velocityX = particle->velocityY = particle->velocityZ = 0.0f;
+        /* `amount` also drives the scatter count: below the limit it is the
+         * count itself; at or above it the sign-bit trick forces the
+         * 20-particle clamp below (and the alternate height). */
+        if (!(limit <= amount)) {
+            count = (s32)amount;
         } else {
-            count = (s32)(arg1 - limit);
-count = count | 0x80000000;
+            count = (s32)(amount - limit);
+            count = count | 0x80000000;
         }
         if (count > 20) {
             count = 20;
-            obj->unk_4C = *(f32 *)0x215D6C;
+            particle->height = *(f32 *)0x215D6C;
         }
-        obj->unk_44 = allocZeroedBlock(count * 4 + 8, 2, 0);
-        if (obj->unk_44 != NULL) {
+        particle->scatterList = allocZeroedBlock(count * 4 + 8, 2, 0);
+        if (particle->scatterList != NULL) {
             i = 0;
-            list = obj->unk_44;
+            list = particle->scatterList;
             list->items = (void **)(list + 1);
             list->count = count;
             if (count != 0) {
@@ -89,14 +95,13 @@ count = count | 0x80000000;
                     } else {
                         vec[2] += offset;
                     }
-                    list->items[i] = func_80299248(vec);
+                    list->items[i] = spawn_particle_with_random_velocity(vec);
                     i++;
                 } while (i < count);
             }
         } else {
-            obj->unk_44 = NULL;
+            particle->scatterList = NULL;
         }
     }
-    return obj;
+    return particle;
 }
-

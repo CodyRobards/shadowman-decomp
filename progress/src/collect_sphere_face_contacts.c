@@ -9,7 +9,12 @@ extern Hit4F44 gContactEntries[];
 extern s32 gContactEntryCount;
 extern Model4F44 *gActiveModel;
 //INL
-void func_80234F44(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
+/**
+ * Tests a query sphere against a range of faces of the active collision model and appends a contact
+ * entry for every face whose plane and bounding sphere the sphere touches (skipping flag-bit-0 faces,
+ * capped at 1000 contacts). Called per object by func_80234DC8 during collision contact collection.
+ */
+void collect_sphere_face_contacts(Obj4F44 *obj, Sph4F44 *s, s32 first, s32 num)
 {
   f32 radius = s->r, dist;
   f32 k = radius * radius * (*((f32 *) 0x2023A4));

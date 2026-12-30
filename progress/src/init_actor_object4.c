@@ -14,7 +14,7 @@ void force_play_actor_anim(s32, s32);
 s32 memBlockAllocZeroed(s32, s32, s32);
 s32 func_8010B5CC(s32, s32);
 void set_actor_state(s32);
-void func_8026F6BC(s32);
+void apply_weapon_model(s32);
 void func_8027006C(void);
 extern ActorInitGlobals D_80045930;
 extern CurrentActor *gActor;
@@ -58,8 +58,8 @@ void init_actor_object4(s32 body) {
     D_8004EC28 = -1;
     D_8004EC84 = 0;
     set_actor_state(2);
-    func_8026F6BC(0x2E);
-    do { func_8026F6BC(7); } while (0);
+    apply_weapon_model(0x2E);
+    do { apply_weapon_model(7); } while (0);
     {
     s32 *lookupTable = D_8007B018;
     f32 vecX = *(f32 *)0x21436C;

@@ -1,5 +1,5 @@
-typedef struct { u8 pad0[4]; s16 unk4; } Weapon;
-typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; s32 unk48; u8 pad4C[9]; s8 unk55; s8 unk56; u8 pad57[0xB5]; Weapon *unk10C; } Actor;
+typedef struct { u8 pad0[4]; s16 currentMotionId; } MotionState;
+typedef struct { u8 pad0[0x40]; u8 actorIndex; u8 pad41[3]; s32 flags; s32 flags2; u8 pad4C[9]; s8 unk55; s8 animState; u8 pad57[0xB5]; MotionState *motionState; } Actor;
 extern Actor *gActor;
 s32 force_play_actor_anim(s32, s32);
 void start_actor_reaction(s32);
@@ -7,11 +7,21 @@ void func_802744E8(void);
 void func_802745BC(void);
 s32 func_802BA118(s32, u32);
 s32 lookup_effect_kind(s32);
-s32 play_actor_state_animation(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    switch (gActor->unk56) {
+/**
+ * Plays the animation belonging to the actor's current animState (-1, 0, 1 or 2):
+ * state0AnimId/state1AnimId/state2AnimId are the motion ids for states 0/1/2 and
+ * animArg is passed through to the motion starter. States 1 and 2 clear the
+ * 0x08000000 flag bit first and fall back to start_actor_reaction when the wanted
+ * motion is -1 or already playing; state 0 returns -1 instead when flags2 bit
+ * 0x10 is set, and also returns -1 (after func_802744E8) for the listed actor
+ * indexes when unk55 is 1. The result is the animState played, or -1 for an
+ * unknown state / no animation played.
+ */
+s32 play_actor_state_animation(s32 state0AnimId, s32 state1AnimId, s32 state2AnimId, s32 animArg) {
+    switch (gActor->animState) {
     case 0:
         if (gActor->unk55 == 1) {
-            switch (gActor->unk40) {
+            switch (gActor->actorIndex) {
             case 2:
             case 3:
             case 4:
@@ -27,34 +37,34 @@ s32 play_actor_state_animation(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
                 return -1;
             }
         }
-        if (arg0 != -1 && gActor->unk10C->unk4 != arg0) {
-            if (gActor->unk48 & 0x10) {
-                force_play_actor_anim(arg0, arg3);
+        if (state0AnimId != -1 && gActor->motionState->currentMotionId != state0AnimId) {
+            if (gActor->flags2 & 0x10) {
+                force_play_actor_anim(state0AnimId, animArg);
                 return -1;
             }
-            force_play_actor_anim(arg0, arg3);
+            force_play_actor_anim(state0AnimId, animArg);
             return 0;
         }
-        if (lookup_effect_kind(gActor->unk40) == 3) {
+        if (lookup_effect_kind(gActor->actorIndex) == 3) {
             func_802744E8();
         }
         return 0;
     case 1:
-        gActor->unk44 &= ~0x08000000;
-        if (arg1 != -1 && gActor->unk10C->unk4 != arg1) {
-            force_play_actor_anim(arg1, arg3);
+        gActor->flags &= ~0x08000000;
+        if (state1AnimId != -1 && gActor->motionState->currentMotionId != state1AnimId) {
+            force_play_actor_anim(state1AnimId, animArg);
         } else {
-            start_actor_reaction(arg1);
+            start_actor_reaction(state1AnimId);
         }
         return 1;
     case 2:
-        gActor->unk44 &= ~0x08000000;
-        if (arg2 != -1 && gActor->unk10C->unk4 != arg2) {
-            force_play_actor_anim(arg2, arg3);
+        gActor->flags &= ~0x08000000;
+        if (state2AnimId != -1 && gActor->motionState->currentMotionId != state2AnimId) {
+            force_play_actor_anim(state2AnimId, animArg);
         } else {
-            start_actor_reaction(arg2);
+            start_actor_reaction(state2AnimId);
         }
-        switch (func_802BA118(gActor->unk40, gActor->unk56)) {
+        switch (func_802BA118(gActor->actorIndex, gActor->animState)) {
         case 5:
         case 6:
             func_802745BC();

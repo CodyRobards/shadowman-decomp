@@ -6,7 +6,7 @@ extern Rec761 *gNodes;
 extern State761 gSweepState;
 s32 traceLineOfSight(Vec761 *, Vec761 *, f32, s32);
 void heap_sort_by_key_2(u32, Item761 *);
-s32 func_8029224C(void);
+s32 get_node_count(void);
 
 /**
  * Finds the nearest node to position within radius whose raised position (+100 Y) is visible from
@@ -32,7 +32,7 @@ s32 find_visible_node_within_range(Vec761 *position, f32 radius) {
         p = &items[1];
         first = p;
         last = &items[75];
-        nodeCount = func_8029224C();
+        nodeCount = get_node_count();
         index = nodeCount;
         node = &gNodes[nodeCount - 1];
         if (index != 0) {

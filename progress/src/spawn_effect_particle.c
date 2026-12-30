@@ -21,7 +21,7 @@ typedef struct {
     f32 m5C;
 } Rec;
 
-void *func_802A0D54(s32 arg0) {
+void *spawn_effect_particle(s32 arg0) {
     Rec *r;
     f32 f;
     f32 g;

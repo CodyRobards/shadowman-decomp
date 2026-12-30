@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK set_actor_state(s32);
 f32 get_actor_yaw_difference(void);
-s32 func_80273800();
-M2C_UNK func_80273FB8();
+s32 get_actor_weapon_stat_tenths();
+M2C_UNK actor_enter_state_3();
 M2C_UNK commit_actor_attack(s32);
 extern M2C_UNK gCamera;
 extern void *gActor;
@@ -55,8 +55,8 @@ block_9:
         temp_fv0_2 = get_actor_yaw_difference();
         if ((M2C_FIELD(&gAimYawLimits, f32 *, 4) < temp_fv0_2) && (temp_fv0_2 < gAimYawFarLimit)) {
             if (M2C_FIELD(gActor, f32 *, 0x80) < (arg1 * arg1)) {
-                if (!(func_80273800() & 0xFFFF)) {
-                    func_80273FB8();
+                if (!(get_actor_weapon_stat_tenths() & 0xFFFF)) {
+                    actor_enter_state_3();
                     return 0;
                 }
                 M2C_FIELD(gActor, s32 *, 0x10) = 0;

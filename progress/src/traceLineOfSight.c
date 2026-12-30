@@ -22,12 +22,12 @@ extern s32 gCurrentLevel;
 extern Obj418 *gActiveModel;
 extern State418 gSweepState;
 extern s32 gTraceResult;
-extern s32 D_8006A5B0;
+extern s32 gTraceAnyHitOnly;
 extern s32 gTraceMode;
 void func_8024059C(s32, s32, f32, State418 *);
 void func_80240A80(s32);
 void func_802412CC(void);
-void func_80241838(s32, s32, f32, State418 *);
+void init_level_relative_sweep(s32, s32, f32, State418 *);
 void func_80241A24(State418 *);
 
 s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
@@ -48,17 +48,17 @@ s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
     }
     if (arg3 & 1) {
         gTraceMode = 1;
-        func_80241838(arg0, arg1, arg2, state);
+        init_level_relative_sweep(arg0, arg1, arg2, state);
         if (state->unk58 == 0.0f) {
             return 0;
         }
-        D_8006A5B0 = 1;
+        gTraceAnyHitOnly = 1;
         func_80240A80(0);
         func_80241A24(state);
         if (state->unk78 != 1 && (arg3 & 2)) {
             gTraceMode = 2;
             func_8024059C(arg0, arg1, arg2, state);
-            D_8006A5B0 = 1;
+            gTraceAnyHitOnly = 1;
             func_802412CC();
         }
     } else if (arg3 & 2) {
@@ -67,7 +67,7 @@ s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
 fail:
             return 0;
         }
-        D_8006A5B0 = 1;
+        gTraceAnyHitOnly = 1;
         func_802412CC();
     }
     return gTraceResult;

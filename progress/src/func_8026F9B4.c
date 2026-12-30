@@ -2,7 +2,7 @@ typedef struct { f32 x; f32 y; f32 z; } Vec;
 typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[3]; s32 unk44; u8 pad48[0x24]; f32 unk6C; Vec unk70; } Actor;
 typedef struct { u8 pad0[0x24]; Vec pos; } Camera;
 typedef struct { u8 pad0[0x30]; f32 unk30; u8 pad34[0x38]; } Weapon;
-extern u16 func_80273800(void);
+extern u16 get_actor_weapon_stat_tenths(void);
 extern void commit_actor_attack();
 extern void record_actor_aim_points(Vec, Vec, f32);
 extern Weapon gWeaponInfo[];
@@ -15,7 +15,7 @@ extern f32 gSavedActorTimer;
 
 s32 func_8026F9B4(s32 arg0) {
     s32 r;
-    if (func_80273800() == 0) {
+    if (get_actor_weapon_stat_tenths() == 0) {
         return 0;
     }
     gSavedActorTimer = gActor->unk6C;

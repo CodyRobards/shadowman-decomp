@@ -7,7 +7,7 @@ extern s8 D_8004EC80;
 void set_current_actor(void);
 void restore_current_actor(void);
 void force_play_actor_anim(s32, s32, s32);
-void func_8026F6BC(s32);
+void apply_weapon_model(s32);
 
 void func_8028AC90(s32 arg0) {
     u8 *base;
@@ -27,8 +27,8 @@ void func_8028AC90(s32 arg0) {
     *(s32 *)(gActor + 0x44) &= 0xF7FFFFFF;
     D_8004EC20 = -1;
     D_8004EC80 = 0;
-    func_8026F6BC(0x2D);
-    func_8026F6BC(0x2C);
+    apply_weapon_model(0x2D);
+    apply_weapon_model(0x2C);
     restore_current_actor();
 }
 

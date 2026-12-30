@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026F6BC(u8);                          /* extern */
+M2C_UNK apply_weapon_model(u8);                          /* extern */
 extern void *D_8007B1A0;
 
 void func_80283994(void) {
     M2C_FIELD(D_8007B1A0, u8 *, 0x56) = (u8) M2C_FIELD(D_8007B1A0, u8 *, 0x59);
     M2C_FIELD(D_8007B1A0, u8 *, 0x57) = (u8) M2C_FIELD(D_8007B1A0, u8 *, 0x5B);
-    func_8026F6BC(M2C_FIELD(D_8007B1A0, u8 *, 0x56));
+    apply_weapon_model(M2C_FIELD(D_8007B1A0, u8 *, 0x56));
 }
 

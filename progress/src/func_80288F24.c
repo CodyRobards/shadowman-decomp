@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026F6BC(M2C_UNK);                     /* extern */
+M2C_UNK apply_weapon_model(M2C_UNK);                     /* extern */
 extern void *gActor;
 
 void func_80288F24(void) {
     M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) & 0xFFFEFFFF);
-    func_8026F6BC(0x20);
+    apply_weapon_model(0x20);
     M2C_FIELD(gActor, s16 *, 0x90) = 0;
 }
 

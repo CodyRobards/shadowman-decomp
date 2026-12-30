@@ -1,9 +1,9 @@
-extern u16 func_80273800(void);
+extern u16 get_actor_weapon_stat_tenths(void);
 extern void *gActor;
 
 void func_802727A0(void) {
     u32 value;
-    switch (func_80273800() & 0xFFFF) {
+    switch (get_actor_weapon_stat_tenths() & 0xFFFF) {
     case 4: value = 0x64; break;
     default: value = 0x64; break;
     case 3: value = 0x50; break;

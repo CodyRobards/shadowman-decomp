@@ -7,7 +7,7 @@ extern u8 D_80030FA8[];
 extern u8 D_80030FB4[];
 void func_802428D8(void);
 void end_effect_render_mode(void);
-void func_8026C95C(s32, s32, s32, s32, s32, Vec3_6B858 *, u8 *, u8, s32, f32, f32, f32);
+void draw_model_instance(s32, s32, s32, s32, s32, Vec3_6B858 *, u8 *, u8, s32, f32, f32, f32);
 
 #define TOU32_6B858(expr, addr) ({ f32 t_ = (expr); u32 w_; if (!(*(f32 *)(addr) <= t_)) { w_ = (s32)t_; } else { w_ = (s32)(t_ - *(f32 *)(addr)); w_ |= 0x80000000; } w_; })
 
@@ -33,10 +33,10 @@ void draw_mirrored_effect_models(s32 slot) {
     if (slot == 0) {
         matrixSlot = 9;
     }
-    func_8026C95C(9, 0, 0x13, 0, matrixSlot, &pos, D_80030FA8, TOU32_6B858(gEffectState.e[slot].unk0 * *(f32 *)0x20E34C, 0x20E350), 6, 0.0f,
+    draw_model_instance(9, 0, 0x13, 0, matrixSlot, &pos, D_80030FA8, TOU32_6B858(gEffectState.e[slot].unk0 * *(f32 *)0x20E34C, 0x20E350), 6, 0.0f,
                   gOverlayEffectAngle * 2.0f, gEffectState.e[slot].unkC);
     pos.y = -pos.y;
-    func_8026C95C(9, 0, 0x13, 0, matrixSlot, &pos, D_80030FB4, TOU32_6B858(gEffectState.e[slot].unk0 * *(f32 *)0x20E354, 0x20E358), 6, *(f32 *)0x20E35C,
+    draw_model_instance(9, 0, 0x13, 0, matrixSlot, &pos, D_80030FB4, TOU32_6B858(gEffectState.e[slot].unk0 * *(f32 *)0x20E354, 0x20E358), 6, *(f32 *)0x20E35C,
                   gOverlayEffectAngle * 2.0f, gEffectState.e[slot].unkC);
     end_effect_render_mode();
 }

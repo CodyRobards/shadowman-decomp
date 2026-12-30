@@ -62,7 +62,7 @@ void set_actor_state(u8);
 void turn_body_yaw(f32);
 s32 play_actor_anim(s32, s32);
 void func_80272314(s16, s32);
-u16 func_80273800(void);
+u16 get_actor_weapon_stat_tenths(void);
 void point_in_trigger_volume(f32, f32, f32);
 u8 func_8026F8FC(void);
 void apply_actor_damage(void);
@@ -220,7 +220,7 @@ void func_8027C270(void) {
     if (gActor->mAA != 0) {
         gActor->mAA--;
     } else {
-        kind = func_80273800();
+        kind = get_actor_weapon_stat_tenths();
         if (kind != 0 && fabs(gBody->m28 - gCamera.pos.y) < *(f64 *)0x2146B8) {
             if ((u8)func_8026F760(gWeaponInfo[gActor->m40].m10) == 1) {
                 if (kind == 1) {

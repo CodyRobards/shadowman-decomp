@@ -59,7 +59,7 @@ void commit_actor_attack(s32);
 s32 func_8028DD98(s32, f32);
 void func_8028E114(s32);
 void func_8028E3E8(f32, f32, f32, f32);
-void func_8026F6BC(u8);
+void apply_weapon_model(u8);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void apply_actor_damage(void);
 s32 play_actor_state_animation(s32, s32, s32, s32);
@@ -134,7 +134,7 @@ void func_8028D6A0(void)
         func_8028E114(21);
         break;
     case 21:
-        func_8026F6BC(0x25);
+        apply_weapon_model(0x25);
         set_actor_state(20);
         break;
     case 20:

@@ -1,5 +1,5 @@
 f32 distance_within_radius(f32, f32, s32, s32, f32, f32, f32);
-s32 func_8029224C(void);
+s32 get_node_count(void);
 extern s32 gNodes;
 extern void *gBody;
 
@@ -9,7 +9,7 @@ s32 func_80272538(s32 arg0) {
     void **base;
     u32 idx = (u8)arg0;
     u32 offset;
-    func_8029224C();
+    get_node_count();
     op = gNodes;
     offset = idx * 0x34;
     t = (s8 *)(offset + op);

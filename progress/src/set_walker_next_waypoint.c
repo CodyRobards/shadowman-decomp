@@ -6,64 +6,70 @@ extern s32 gBody;
 typedef struct 
 {
   char pad0[0x28];
-  s16 m28;
-  s16 m2A;
-  s16 m2C;
+  s16 currentNode;
+  s16 nextNode;
+  s16 goalNode;
   char pad2E[0x2];
-  f32 m30;
-  f32 m34;
-  f32 m38;
-} Rec;
-s32 set_walker_next_waypoint(void *arg0, s32 arg1)
+  f32 destX;
+  f32 destY;
+  f32 destZ;
+} WalkerState;
+/**
+ * Advances a walker's navigation to its goal node and returns how it got there:
+ * 1) currentNode is -3, so the nearest visible node to the body (within 2000
+ *    units) becomes both current and next and its position becomes the
+ *    destination; 2) the walker is already at the goal, so next = goal and the
+ *    destination is set to the goal node's position; 3) otherwise a fresh
+ *    node-distance search is built from the goal (35 layers) and next is the
+ *    neighbour of current that descends that search toward the goal, with its
+ *    position as the destination. Returns 0 when there is no goal (-1) or no
+ *    next node toward it. Called by steer_actor_toward_goal each frame.
+ * The search-state globals D_80031200/D_800311FC are reset by hand: -1 and
+ * then the goal, which find_next_node_toward_goal checks its argument against.
+ * The manual node-pointer arithmetic is kept as in the matching original: this
+ * function reloads nextNode for the y/z destination components.
+ */
+s32 set_walker_next_waypoint(void *walkerArg, s32 goalNode)
 {
-  Rec *r = arg0;
-  s16 t;
-  s16 w;
-  if (arg1 != (-1))
+  WalkerState *walker = walkerArg;
+  s16 nodeIndex;
+  s16 goal;
+  if (goalNode != (-1))
   {
-    if (r->m28 == (-3))
+    if (walker->currentNode == (-3))
     {
-      t = find_nearest_visible_node(gBody + 0x24, 0x44FA0000);
-      r->m28 = t;
-      r->m2A = t;
-      {
-        {
-          {
-            {
-              r->m30 = *((f32 *) (4 + (((char *) gNodes) + (t * 0x34))));
-            }
-          }
-        }
-      }
-      r->m34 = *((f32 *) ((((char *) gNodes) + (r->m2A * 0x34)) + 8));
-      r->m38 = *((f32 *) ((((char *) gNodes) + (r->m2A * 0x34)) + 0xC));
+      nodeIndex = find_nearest_visible_node(gBody + 0x24, 0x44FA0000);
+      walker->currentNode = nodeIndex;
+      walker->nextNode = nodeIndex;
+      walker->destX = *((f32 *) (4 + (((char *) gNodes) + (nodeIndex * 0x34))));
+      walker->destY = *((f32 *) ((((char *) gNodes) + (walker->nextNode * 0x34)) + 8));
+      walker->destZ = *((f32 *) ((((char *) gNodes) + (walker->nextNode * 0x34)) + 0xC));
       return 1;
     }
-    r->m2C = arg1;
-    func_8029224C();
-    func_8029215C(r->m2C, 0x23);
+    walker->goalNode = goalNode;
+    get_node_count();
+    build_node_distances_from_goal(walker->goalNode, 0x23);
     D_80031200 = -1;
-    D_800311FC = r->m2C;
-    w = r->m2C;
-    if (r->m28 == r->m2C)
+    D_800311FC = walker->goalNode;
+    goal = walker->goalNode;
+    if (walker->currentNode == walker->goalNode)
     {
-      r->m2A = r->m2C;
-      r->m30 = *((f32 *) ((((char *) gNodes) + (w * 0x34)) + 4));
-      r->m34 = *((f32 *) ((((char *) gNodes) + (r->m2A * 0x34)) + 8));
-      r->m38 = *((f32 *) ((((char *) gNodes) + (r->m2A * 0x34)) + 0xC));
+      walker->nextNode = walker->goalNode;
+      walker->destX = *((f32 *) ((((char *) gNodes) + (goal * 0x34)) + 4));
+      walker->destY = *((f32 *) ((((char *) gNodes) + (walker->nextNode * 0x34)) + 8));
+      walker->destZ = *((f32 *) ((((char *) gNodes) + (walker->nextNode * 0x34)) + 0xC));
       return 2;
     }
-    t = func_80274C6C(r->m28, w);
-    r->m2A = t;
-    if (((u32) t) <= func_8029224C())
+    nodeIndex = find_next_node_toward_goal(walker->currentNode, goal);
+    walker->nextNode = nodeIndex;
+    if (((u32) nodeIndex) <= get_node_count())
     {
-      r->m30 = *((f32 *) ((((char *) gNodes) + (t * 0x34)) + 4));
-      r->m34 = *((f32 *) ((((char *) gNodes) + (t * 0x34)) + 8));
-      r->m38 = *((f32 *) ((((char *) gNodes) + (t * 0x34)) + 0xC));
+      walker->destX = *((f32 *) ((((char *) gNodes) + (nodeIndex * 0x34)) + 4));
+      walker->destY = *((f32 *) ((((char *) gNodes) + (nodeIndex * 0x34)) + 8));
+      walker->destZ = *((f32 *) ((((char *) gNodes) + (nodeIndex * 0x34)) + 0xC));
       return 3;
     }
     return 0;
   }
   return 0;
 }
-

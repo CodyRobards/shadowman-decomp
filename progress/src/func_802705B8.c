@@ -45,11 +45,11 @@ extern f32 D_8007B00C;
 extern f32 gAimYawFarLimit;
 
 s32 randomNext(void);
-void func_80273FB8(void);
+void actor_enter_state_3(void);
 void set_actor_state(u8);
-s16 func_80274C6C(s16, s16);
+s16 find_next_node_toward_goal(s16, s16);
 s16 func_80292344(s16);
-s32 func_8029224C(void);
+s32 get_node_count(void);
 void commit_actor_attack(s32);
 void func_8026F800(u8);
 void record_actor_aim_points(Vec, Vec, f32);
@@ -60,7 +60,7 @@ s32 func_8026EFD4(void);
 
 static inline void setDest(s16 node) {
     s32 index = node;
-    func_8029224C();
+    get_node_count();
     gActor->dest.x = gNodes[index].pos.x;
     gActor->dest.y = gNodes[index].pos.y;
     gActor->dest.z = gNodes[index].pos.z;
@@ -100,7 +100,7 @@ void func_802705B8(s32 arg0) {
                 if (gActor->kind == 0x24 && randomNext() % 100 < 50 && (gActor->unk48 & 0x1000)) {
                     gActor->unk3C = 2;
                     gActor->unk22 = link;
-                    func_80273FB8();
+                    actor_enter_state_3();
                     return;
                 }
                 gActor->unk44 &= ~0x8000;
@@ -110,12 +110,12 @@ void func_802705B8(s32 arg0) {
                 return;
             }
         }
-        next = func_80274C6C(gActor->node, gActor->unk18);
+        next = find_next_node_toward_goal(gActor->node, gActor->unk18);
         gActor->unk1E = node;
         if (next == -1) return;
         if (next == node && gActor->unkC == 0 && gActor->unk4F == 0) {
             gActor->unk22 = -1;
-            func_80273FB8();
+            actor_enter_state_3();
             return;
         }
         if (gActor->unk4F != 0) {
@@ -167,7 +167,7 @@ void func_802705B8(s32 arg0) {
         gActor->unk44 |= 0x40000000;
     }
     if (func_80276148() == 0) {
-        func_80273FB8();
+        actor_enter_state_3();
         return;
     }
     if (gActor->unk44 & 0x1000000) {
@@ -187,7 +187,7 @@ void func_802705B8(s32 arg0) {
     if (gLevels[gLevelId].unk18 == 0) {
         if (gSavedActorTimer > 0.0f) {
             gActor->unk44 &= ~0x40000000;
-            func_80273FB8();
+            actor_enter_state_3();
             return;
         }
         gSavedActorTimer = 0.0f;
@@ -204,7 +204,7 @@ void func_802705B8(s32 arg0) {
                 gActor->unk10 = gActor->unkC;
                 return;
             }
-            func_80273FB8();
+            actor_enter_state_3();
             return;
         }
         gActor->unk18 = gActor->unk22 = gCameraGoalNode;
@@ -215,26 +215,26 @@ void func_802705B8(s32 arg0) {
     if (func_80276148() == 1) {
         angle = get_actor_yaw_difference();
         if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
-            func_80273FB8();
+            actor_enter_state_3();
             return;
         }
     }
     if (func_80276148() == 2) {
         angle = get_actor_yaw_difference();
         if (func_80272214(1500.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
-            func_80273FB8();
+            actor_enter_state_3();
             return;
         }
     }
     if (func_80276148() == 3) {
         if (func_80272214(1500.0f) == -1.0f) {
-            func_80273FB8();
+            actor_enter_state_3();
             return;
         }
     }
     if (func_80276148() == 4) {
         if (func_80272214(3000.0f) == -1.0f) {
-            func_80273FB8();
+            actor_enter_state_3();
             return;
         }
     }

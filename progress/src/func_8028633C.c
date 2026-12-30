@@ -3,7 +3,7 @@ typedef struct { u8 pad[0x24]; f32 x, y, z; } Obj_8028633C;
 void transformVector(f32, f32, f32, void *, void *);
 void func_802403F8(void *, void *, f32, s32);
 void func_8026F8E8(Vec3_8028633C, Vec3_8028633C, s32, s32, s32);
-void func_80273FB8(void);
+void actor_enter_state_3(void);
 void commit_actor_attack(s32);
 extern u8 *gBody;
 extern s32 gTraceResult;
@@ -36,7 +36,7 @@ s32 func_8028633C(f32 arg0) {
             commit_actor_attack(6);
             return 1;
         }
-        func_80273FB8();
+        actor_enter_state_3();
         return 1;
     }
     return 0;

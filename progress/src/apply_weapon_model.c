@@ -9,7 +9,7 @@ extern void func_8023CD3C(s32, void *);
 extern const Weapon gWeaponInfo[];
 extern Obj *gBody;
 extern Actor *gActor;
-void func_8026F6BC(u8 arg0) {
+void apply_weapon_model(u8 arg0) {
     s32 v;
     gBody->unk64 = load_shape(gWeaponInfo[arg0].file, gWeaponInfo[arg0].anim);
     gBody->unk80 = func_8021DD0C(gWeaponInfo[arg0].file, gWeaponInfo[arg0].model);

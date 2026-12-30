@@ -89,5 +89,5 @@ extern f32 D_202E94;
 
 typedef struct S_D_80058F4C { s32 unk_00; s32 unk_04; s32 unk_08; s8 unk_0C; u8 unk_0D[0x3F]; s32 unk_4C; s32 unk_50; s32 unk_54; s32 unk_58; s32 unk_5C; s32 unk_60; u8 unk_64; u8 unk_65; } S_D_80058F4C;
 
-extern s32 D_8006A5B0;
+extern s32 gTraceAnyHitOnly;
 void update_camera_mode0(void *);

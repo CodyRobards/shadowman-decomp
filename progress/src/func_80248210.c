@@ -59,7 +59,7 @@ s32 get_state_value();
 s32 register_actor_spawn();
 s32 spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 s32 func_8029D29C();
-s32 func_8029E4BC(Vec3f *, f32);
+s32 spawn_particle_scatter(Vec3f *, f32);
 extern char D_203A10[];
 extern char D_2060BC[];
 extern char D_247A20[];
@@ -213,7 +213,7 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->mode
                 break;
             case 30:
                 if (gLevels[gLevelId].unk8 == 1) {
-                    func_8029E4BC(&pos, 10.0f);
+                    spawn_particle_scatter(&pos, 10.0f);
                 } else {
                     spawned = spawn_object(&obj->pos, &obj->rot, 0xF, 0, 0, D_203CA4);
                 }

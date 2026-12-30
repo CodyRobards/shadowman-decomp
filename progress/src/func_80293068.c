@@ -1,5 +1,5 @@
 typedef struct { f32 x, y, z; } Vec80293068;
-f32 func_80292E80(s32, s32, s32, f32);
+f32 bspline_basis_function(s32, s32, s32, f32);
 
 void func_80293068(Vec80293068 *points, s32 n, s32 arg2, s32 k, Vec80293068 *out, s32 count) {
     f32 t;
@@ -13,7 +13,7 @@ void func_80293068(Vec80293068 *points, s32 n, s32 arg2, s32 k, Vec80293068 *out
     for (i = 0; i < count - 1; i++) {
         out[i].x = out[i].y = out[i].z = 0.0f;
         for (j = 0; j <= n; j++) {
-            weight = func_80292E80(j, k, arg2, t);
+            weight = bspline_basis_function(j, k, arg2, t);
             out[i].x += points[j].x * weight;
             out[i].y += points[j].y * weight;
             out[i].z += points[j].z * weight;

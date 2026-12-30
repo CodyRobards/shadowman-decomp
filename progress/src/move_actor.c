@@ -10,7 +10,7 @@ M2C_UNK traceLineOfSight(f32 *, f32 *, f32, M2C_UNK);
 M2C_UNK func_80273868();
 M2C_UNK func_80273898();
 f32 func_802738C8(CameraVec, f32, f32);
-M2C_UNK func_80273FB8(void);
+M2C_UNK actor_enter_state_3(void);
 s32 func_80276148();
 extern CameraProfile gWeaponInfo[];
 extern s32 gTraceActive;
@@ -90,7 +90,7 @@ void move_actor(f32 dx, f32 dy, f32 dz, s32 animFlags) {
                 }
                 M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) | 8);
                 M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x400000);
-                func_80273FB8();
+                actor_enter_state_3();
             }
         } else {
             goto block_28;
@@ -128,7 +128,7 @@ block_28: {
                     }
                     M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x400000);
                     M2C_FIELD(gActor, s8 *, 0x4C) = 5;
-                    func_80273FB8();
+                    actor_enter_state_3();
                 }
             } else {
                 goto block_39;

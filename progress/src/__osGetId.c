@@ -8,7 +8,7 @@ typedef struct {
     u8 version;
     u16 checksum;
     u16 inverted_checksum;
-} PackId_802DE788;
+} PfsId;
 
 typedef struct {
     s32 status;
@@ -24,83 +24,93 @@ typedef struct {
     s32 inode_start_page;
     u8 banks;
     u8 activebank;
-} Pfs_802DE788;
+} Pfs802DE788;
 
 s32 osPfsRawRead(void *, s32, u16, u8 *);
-s32 pfs_repair_id(Pfs_802DE788 *, PackId_802DE788 *, PackId_802DE788 *);
-s32 func_802DE618(Pfs_802DE788 *, PackId_802DE788 *);
-s32 __osPfsSelectBank(Pfs_802DE788 *);
+s32 pfs_repair_id(Pfs802DE788 *, PfsId *, PfsId *);
+s32 pfs_resync_id_blocks(Pfs802DE788 *, PfsId *);
+s32 __osPfsSelectBank(Pfs802DE788 *);
 
-static inline void checksum_802DE788(u16 *temp, u16 *csum, u16 *icsum) {
-    u16 data;
-    u32 j;
+static inline void compute_id_checksums(u16 *data, u16 *csum, u16 *icsum) {
+    u16 word;
+    u32 offset;
 
     *csum = *icsum = 0;
-    for (j = 0; j < 28; j += 2) {
-        data = *(u16 *)((u8 *)temp + j);
-        *csum += data;
-        *icsum += ~data;
+    for (offset = 0; offset < 28; offset += 2) {
+        word = *(u16 *)((u8 *)data + offset);
+        *csum += word;
+        *icsum += ~word;
     }
 }
 
-s32 __osGetId(Pfs_802DE788 *pfs) {
-    u8 temp[32];
-    PackId_802DE788 newid;
-    u16 sum;
-    u16 isum;
-    PackId_802DE788 *id;
-    s32 ret;
-    s32 i;
+/**
+ * Reads and validates the Controller Pak's ID block (block 1): selects
+ * bank 0 if needed, reads the block, and checks its checksum pair. If the
+ * checksums fail it tries to resync the ID from the backup blocks
+ * (error 10 from pfs_resync_id_blocks means none was valid, so it repairs
+ * the ID from scratch instead). It also repairs the ID when device bit 0
+ * is clear, returning error 11 if a repair still leaves it clear. On
+ * success it copies the ID into the PFS state, derives the directory /
+ * inode table layout from the bank count, reads the pak label (block 7),
+ * and returns 0; any failure returns the underlying PFS error code.
+ */
+s32 __osGetId(Pfs802DE788 *pfs) {
+    u8 rawId[32];
+    PfsId repairedId;
+    u16 checksum;
+    u16 invertedChecksum;
+    PfsId *currentId;
+    s32 result;
+    s32 byteIndex;
 
     if (pfs->activebank != 0) {
         pfs->activebank = 0;
-        ret = __osPfsSelectBank(pfs);
-        if (ret != 0) {
-            return ret;
+        result = __osPfsSelectBank(pfs);
+        if (result != 0) {
+            return result;
         }
     }
-    ret = osPfsRawRead(pfs->queue, pfs->channel, 1, temp);
-    if (ret != 0) {
-        return ret;
+    result = osPfsRawRead(pfs->queue, pfs->channel, 1, rawId);
+    if (result != 0) {
+        return result;
     }
-    checksum_802DE788((u16 *)temp, &sum, &isum);
-    id = (PackId_802DE788 *)temp;
-    if (((PackId_802DE788 *)temp)->checksum != sum || ((PackId_802DE788 *)temp)->inverted_checksum != isum) {
-        ret = func_802DE618(pfs, id);
-        if (ret == 10) {
-            ret = pfs_repair_id(pfs, id, &newid);
-            if (ret != 0) {
-                return ret;
+    compute_id_checksums((u16 *)rawId, &checksum, &invertedChecksum);
+    currentId = (PfsId *)rawId;
+    if (((PfsId *)rawId)->checksum != checksum || ((PfsId *)rawId)->inverted_checksum != invertedChecksum) {
+        result = pfs_resync_id_blocks(pfs, currentId);
+        if (result == 10) {
+            result = pfs_repair_id(pfs, currentId, &repairedId);
+            if (result != 0) {
+                return result;
             }
-            id = &newid;
-        } else if (ret != 0) {
-            return ret;
+            currentId = &repairedId;
+        } else if (result != 0) {
+            return result;
         }
     }
-    if (!(id->deviceid & 1)) {
-        ret = pfs_repair_id(pfs, id, &newid);
-        if (ret != 0) {
-            return ret;
+    if (!(currentId->deviceid & 1)) {
+        result = pfs_repair_id(pfs, currentId, &repairedId);
+        if (result != 0) {
+            return result;
         }
-        id = &newid;
-        if (!(newid.deviceid & 1)) {
+        currentId = &repairedId;
+        if (!(repairedId.deviceid & 1)) {
             return 11;
         }
     }
-    for (i = 0; i < 32; i++) {
-        pfs->id[i] = ((u8 *)id)[i];
+    for (byteIndex = 0; byteIndex < 32; byteIndex++) {
+        pfs->id[byteIndex] = ((u8 *)currentId)[byteIndex];
     }
-    pfs->version = id->version;
-    pfs->banks = id->banks;
+    pfs->version = currentId->version;
+    pfs->banks = currentId->banks;
     pfs->dir_size = 16;
     pfs->inode_table = 8;
     pfs->inode_start_page = pfs->banks * 2 + 3;
     pfs->minode_table = (pfs->banks + 1) * 8;
     pfs->dir_table = pfs->minode_table + pfs->banks * 8;
-    ret = osPfsRawRead(pfs->queue, pfs->channel, 7, pfs->label);
-    if (ret != 0) {
-        return ret;
+    result = osPfsRawRead(pfs->queue, pfs->channel, 7, pfs->label);
+    if (result != 0) {
+        return result;
     }
     return 0;
 }
-
