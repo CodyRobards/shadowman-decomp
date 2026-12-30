@@ -6,7 +6,7 @@ void func_8022F60C(void);
 extern s16 D_2021A0[];
 extern s16 D_2021F4[];
 extern u32 D_80000318;
-extern E4F4 D_8003A4F4[];
+extern E4F4 gCameraMotionTable[];
 extern u8 D_8004AE48[];
 extern E70 *D_80059870;
 extern E74 *D_80059874;
@@ -43,7 +43,7 @@ void func_8022F430(void) {
         do {
         s32 anim;
         s32 found;
-        anim = D_8003A4F4[list[j++]].anim;
+        anim = gCameraMotionTable[list[j++]].anim;
         found = 0;
 
         for (i = 0; i < 0x76C; i++) {

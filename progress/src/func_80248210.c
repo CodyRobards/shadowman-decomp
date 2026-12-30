@@ -56,7 +56,7 @@ Actor *spawn_object();
 s32 retire_actor();
 s32 task_is_active();
 s32 get_state_value();
-s32 func_8026E4CC();
+s32 register_actor_spawn();
 s32 spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 s32 func_8029D29C();
 s32 func_8029E4BC(Vec3f *, f32);
@@ -113,7 +113,7 @@ void func_80248210(Actor *arg0) {
     gFragLifeTicks = 0xC8;
     D_8005EA0C = obj->m71;
     if (arg0->kind->flags & 0x10) {
-        func_8026E4CC(obj, 0);
+        register_actor_spawn(obj, 0);
     }
     switch (arg0->id) {
     case 0x29:

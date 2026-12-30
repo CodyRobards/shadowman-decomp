@@ -48,7 +48,7 @@ extern s32 randomNext(void);
 extern f32 randomOffset(f32);
 extern f32 randomScaled(f32);
 extern void *spawn_effect(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
-extern void func_8029BC3C(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
+extern void spawn_configured_particle(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
 extern void play_sound_by_index(SmokeActor *, s32);
 extern void update_effect(SmokeActor *);
 extern void func_802A7E94(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
@@ -125,7 +125,7 @@ f32 __repair_phase_randomA;
                 randomA = randomScaled(F(0x2164A4)) + F(0x2164A8);
                 randomB = randomScaled(F(0x2164AC)) + F(0x2164B0);
                 ++i;
-                func_8029BC3C(point, &velocity, 0.96f, randomA, randomB, 0x1C, (f32)(randomNext() % 3), F(0x2164B4), 3);
+                spawn_configured_particle(point, &velocity, 0.96f, randomA, randomB, 0x1C, (f32)(randomNext() % 3), F(0x2164B4), 3);
             } while (i < 3);
             actor->emissionTime -= gEffectState.delta;
         }

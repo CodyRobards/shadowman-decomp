@@ -34,7 +34,7 @@ extern f32 gYawMatrix[3][3];
 extern s32 gFrameTicks;
 extern void buildYawMatrix(f32);
 extern f32 trace_collision(Vec3 *, Vec3 *, f32);
-extern void func_8026E4CC(MotionActor *, s32);
+extern void register_actor_spawn(MotionActor *, s32);
 extern void stop_sound(s8 *);
 extern s8 *play_sound_at(Vec3 *, s32, u16);
 extern s32 playSound(s16, Vec3 *, s32);
@@ -107,11 +107,11 @@ void update_object_motion(MotionObject *object)
       {
         if (motion->direction == (-1))
         {
-          func_8026E4CC(actor, 1);
+          register_actor_spawn(actor, 1);
         }
         else
         {
-          func_8026E4CC(actor, 2);
+          register_actor_spawn(actor, 2);
         }
         motion->effect = play_sound_at(&actor->pos, 0x7F, 0xED);
         motion->state = 3;

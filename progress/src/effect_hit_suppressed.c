@@ -16,7 +16,7 @@ typedef struct {
     Timer802A7C3C timers[2];
 } Data802A7C3C;
 
-s32 func_80268E6C(s32, s32);
+s32 call_effect_channel_handler(s32, s32);
 extern Slot802A7C3C gActorSlots[];
 extern Data802A7C3C gEffectState;
 
@@ -32,7 +32,7 @@ s32 effect_hit_suppressed(void)
         return 0;
     }
     if (gEffectState.flags[i] == 1) {
-        if (func_80268E6C(5, -0x64) != 0) {
+        if (call_effect_channel_handler(5, -0x64) != 0) {
             gEffectState.timers[i].unk_00 = *(f32 *)0x216308;
             return 1;
         }

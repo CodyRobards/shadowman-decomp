@@ -4,7 +4,7 @@ s32 playSound(s32, void *, s32);
 s32 point_in_trigger_volume(f32, f32, s32);
 s32 retire_actor(void *);
 s32 func_80266D74(s32, void *);
-s32 func_8026E4CC(void *, s32);
+s32 register_actor_spawn(void *, s32);
 extern s32 D_24AB48;
 extern s32 D_80052770;
 extern f32 D_8005E9E0;
@@ -39,14 +39,14 @@ void func_8024E1F8(void *arg0) {
         *(f32 *)(s0 + 0x28) = fa1;
         if ((point_in_trigger_volume(*(f32 *)(s0 + 0x24), fa1, *(s32 *)(s0 + 0x2C)) != 0) && (*(f32 *)(s0 + 0x28) < D_8005E9E0)) {
             *(V3 *)(s0 + 0x24) = *(V3 *)(s1 + 4);
-            func_8026E4CC(s0, 0);
+            register_actor_spawn(s0, 0);
             playSound(0x151, s0 + 0x24, 0);
             retire_actor(arg0);
         }
     }
     if (*(s32 *)s1 >= 0x12D) {
         *(V3 *)(s0 + 0x24) = *(V3 *)(s1 + 4);
-        func_8026E4CC(s0, 0);
+        register_actor_spawn(s0, 0);
         retire_actor(arg0);
     }
 }

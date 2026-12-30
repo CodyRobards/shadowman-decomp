@@ -16,7 +16,7 @@ extern f32 D_8002DC80;
 extern f32 D_8002DC84;
 extern void *jtbl_203168[];
 void playSound(s32, void *, s32);
-void func_8026E4CC(Obj *, s32);
+void register_actor_spawn(Obj *, s32);
 
 void func_8024FDB0(Arg *arg0) {
     static void *cases[] = { &&case_a, &&case_b, &&case_c, &&end };
@@ -40,7 +40,7 @@ case_a:
         obj->vz = z;
         if (obj->unk_7A == 0) {
             playSound(-1, &obj->px, 0);
-            func_8026E4CC(obj, 1);
+            register_actor_spawn(obj, 1);
         }
         obj->unk_7A = 0;
         D_8002DC88++;

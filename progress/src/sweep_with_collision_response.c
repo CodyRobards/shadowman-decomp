@@ -56,7 +56,7 @@ extern s32 sweep_sphere_contacts(SweepVec *, SweepVec *, s32, s32);
 extern void setup_face_plane(SweepHit *);
 extern void func_802CB820(void);
 
-void func_8023567C(Sweep *sweep, f32 bounce) {
+void sweep_with_collision_response(Sweep *sweep, f32 bounce) {
     s16 pass = 0;
     s16 i = 0;
     f32 sinYaw = 0.0f, cosYaw = 0.0f, cosPitch = 0.0f, sinPitch = 0.0f;

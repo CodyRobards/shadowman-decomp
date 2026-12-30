@@ -1,7 +1,7 @@
 void *spawn_particle();
 extern char D_80036D28[];
 
-void *func_8029BC3C(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, f32 arg6, f32 arg7, s32 arg8) {
+void *spawn_configured_particle(s32 arg0, s32 arg1, f32 arg2, f32 arg3, f32 arg4, s32 arg5, f32 arg6, f32 arg7, s32 arg8) {
     f32 c0;
     f32 c1;
     void *temp_v0;

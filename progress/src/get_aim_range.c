@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x20]; f32 a; f32 b; } O802C24F0;
 extern E802C24F0 D_00209890[];
 #define OBJ(x) (*(O802C24F0 **)(x))
 #define RET(x) { O802C24F0 *o = OBJ(x); return o->b * o->a; }
-f32 func_802C24F0(s32 arg0) {
+f32 get_aim_range(s32 arg0) {
     s32 q;
     switch (arg0) {
     case 7: case 25:

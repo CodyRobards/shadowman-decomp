@@ -33,9 +33,9 @@ extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern void func_8024C030(void *);
 extern void func_8025F15C(s16);
 extern void func_80263020(void *, void *, void *);
-extern void func_80268E6C(s32, s32);
+extern void call_effect_channel_handler(s32, s32);
 extern void set_flag(s32);
-extern void func_8026E4CC(void *, unsigned short);
+extern void register_actor_spawn(void *, unsigned short);
 extern void trace_line_mode1(void *, void *, f32);
 extern void func_802BF468(s32);
 extern s8 D_8001FDF2;
@@ -161,15 +161,15 @@ void update_transition(Transition *transition)
         goto defaultAction;
 
       case 14:
-        func_80268E6C(6, 0xC);
+        call_effect_channel_handler(6, 0xC);
         goto defaultAction;
 
       case 18:
-        func_80268E6C(7, 0x14);
+        call_effect_channel_handler(7, 0x14);
         break;
 
       case 0: case 1:
-        func_80268E6C(9, 0x28);
+        call_effect_channel_handler(9, 0x28);
         goto defaultAction;
 
       case 10:
@@ -215,7 +215,7 @@ void update_transition(Transition *transition)
     gCameraSnapFrames = 1;
     gActiveModelId = gSceneObjectId;
     D_80075510->state = 2;
-    func_8026E4CC(data, 0);
+    register_actor_spawn(data, 0);
     if (D_8007335C != 0)
     {
       D_8001FDF2 = on;
@@ -238,7 +238,7 @@ void update_transition(Transition *transition)
       D_8001FDF2 = on;
       D_8007335C = 0;
     }
-    func_8026E4CC(data, 0);
+    register_actor_spawn(data, 0);
   }
   func_8024C030(transition);
   if (transition->type != 0x13)

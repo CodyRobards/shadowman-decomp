@@ -1,4 +1,4 @@
-extern s32 func_802244AC(void *, s32);
+extern s32 project_and_draw_model(void *, s32);
 extern s32 func_802383C0(void *);
 extern void push_view_matrix(f32 *);
 extern void pop_view_matrix(f32 *);
@@ -59,7 +59,7 @@ void transform_and_draw_object(void *arg0, s32 arg1)
   push_view_matrix((f32 *) (gView + 0x3C));
   multiply_3x4_matrices((f32 *) (gView + 0x3C), (f32 *) (inline_fn(arg0) + 0x34), (f32 *) (gView + 0x3C));
   gLoadedObject = *((s32 *) (inline_fn(arg0) + 0x80));
-  func_802244AC(arg0, 1);
+  project_and_draw_model(arg0, 1);
   pop_view_matrix((f32 *) (gView + 0x3C));
 }
 

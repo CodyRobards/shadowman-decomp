@@ -36,7 +36,7 @@ void push_view_matrix(void *);
 void anglesToMatrix(Work *, Mtx34 *);
 void multiply_3x4_matrices(void *, void *, void *);
 void func_802383C0(Handle *);
-void func_802244AC(Handle *, s32);
+void project_and_draw_model(Handle *, s32);
 void pop_view_matrix(void *);
 extern s32 gLoadedObject;
 extern u8 *gView;
@@ -89,7 +89,7 @@ void func_8026C95C(s32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, Vec3 *arg5,
   multiply_3x4_matrices(p, &tmp, p);
   func_802383C0(&handle);
   gLoadedObject = work.prev;
-  func_802244AC(&handle, 1);
+  project_and_draw_model(&handle, 1);
   pop_view_matrix(gView + 0x3C);
 }
 

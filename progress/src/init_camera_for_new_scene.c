@@ -44,13 +44,20 @@ extern s32 D_8007C314;
 extern u8 gGameMode;
 extern s32 gSaveMenuState;
 
+/**
+ * Resets the camera and actor state for a newly loaded scene: clears the alt view and camera motion
+ * vectors, snapshots the current view pointer, camera mode, scene object and asset id into the scene
+ * state, clears both actor slots and restarts the camera motions in slots 0 and 1, sets up the
+ * full-screen viewport rect, zeroes the following scene-state fields, waits for the PI DMA, optionally
+ * queues a sound, and flags the scene ready (returns 1).
+ */
 s32 init_camera_for_new_scene(void) {
-    void *temp_s0;
-    s32 temp;
-    u16 temp_u16;
-    s32 *v0;
-    u32 a0;
-    s32 a2;
+    void *sceneState;
+    s32 assetId;
+    u16 assetIdRaw;
+    s32 *savedViewPtr;
+    u32 sceneObjectId;
+    s32 cameraMode;
 
     if (gAltViewActive != 0) {
         gAltViewActive = 0;
@@ -74,14 +81,14 @@ s32 init_camera_for_new_scene(void) {
     (*(s32 *)((s8 *)&gCameraOffset + 4)) = 0;
     (*(s32 *)((s8 *)&gCameraOffset + 8)) = 0;
     D_8006A504 = 0;
-    v0 = D_80052778;
-    a2 = *(volatile s32 *)&gCameraModeIndex;
-    (*(s32 **)((s8 *)&D_8007BF48 + 0)) = v0;
-    a0 = *(s8 *)&gSceneObjectId;
-    (*(s32 *)((s8 *)&D_8007BF48 + 8)) = a0;
-    temp_u16 = *(volatile u16 *)&D_8004DF18;
-    (*(s32 *)((s8 *)&D_8007BF48 + 0xC)) = (s32)(s16)temp_u16;
-    (*(s32 *)((s8 *)&D_8007BF48 + 4)) = a2;
+    savedViewPtr = D_80052778;
+    cameraMode = *(volatile s32 *)&gCameraModeIndex;
+    (*(s32 **)((s8 *)&D_8007BF48 + 0)) = savedViewPtr;
+    sceneObjectId = *(s8 *)&gSceneObjectId;
+    (*(s32 *)((s8 *)&D_8007BF48 + 8)) = sceneObjectId;
+    assetIdRaw = *(volatile u16 *)&D_8004DF18;
+    (*(s32 *)((s8 *)&D_8007BF48 + 0xC)) = (s32)(s16)assetIdRaw;
+    (*(s32 *)((s8 *)&D_8007BF48 + 4)) = cameraMode;
     if ((D_8002DBD4 != -1) && (D_8002DBD4 != 0x1D)) {
         gQueuedActors = D_8002DBD4;
     }
@@ -93,24 +100,24 @@ s32 init_camera_for_new_scene(void) {
     start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 0);
     start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 1);
     init_viewport_rect(&D_8007C140, 0.0f, 0.0f, (f32) gScreenWidth, (f32) gScreenHeight, (*(f32 *)((s8 *)&D_8002C0F0 + 4)), *(f32 *)0x218A48);
-    temp_s0 = (void *)((s8 *)&D_8007C140 - 0x1E8);
+    sceneState = (void *)((s8 *)&D_8007C140 - 0x1E8);
     (*(s16 *)((s8 *)D_80075510 + 0x16)) = 1;
-    (*(s8 *)((s8 *)temp_s0 + 0x388)) = 1;
-    (*(s32 *)((s8 *)temp_s0 + 0x340)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x344)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x370)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x348)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x34C)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x350)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x358)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x378)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x380)) = 0;
-    (*(s8 *)((s8 *)temp_s0 + 0x389)) = 0;
-    (*(s32 *)((s8 *)temp_s0 + 0x384)) = -1;
-    (*(s32 *)((s8 *)temp_s0 + 0x36C)) = (s32) ((*(s32 *)((s8 *)temp_s0 + 4)) + 4);
+    (*(s8 *)((s8 *)sceneState + 0x388)) = 1;
+    (*(s32 *)((s8 *)sceneState + 0x340)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x344)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x370)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x348)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x34C)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x350)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x358)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x378)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x380)) = 0;
+    (*(s8 *)((s8 *)sceneState + 0x389)) = 0;
+    (*(s32 *)((s8 *)sceneState + 0x384)) = -1;
+    (*(s32 *)((s8 *)sceneState + 0x36C)) = (s32) ((*(s32 *)((s8 *)sceneState + 4)) + 4);
     waitPiDmaDone();
-    temp = (s16) *(volatile u16 *) &D_8004DF18;
-    if ((temp != 0xF) && ((s16) *(volatile u16 *) &D_8004DF18 != 0x10) && (gGameMode != 5)) {
+    assetId = (s16) *(volatile u16 *) &D_8004DF18;
+    if ((assetId != 0xF) && ((s16) *(volatile u16 *) &D_8004DF18 != 0x10) && (gGameMode != 5)) {
         func_80107D8C(0x28, -1, 1, 0x7F);
     }
     D_80045C48 = 0;

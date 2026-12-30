@@ -4,7 +4,7 @@ void waitPiDmaDone(void);
 void func_80237AA8(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 void set_active_model(s32, s32, s32);
 extern u8 gLevels[];
 extern s32 gActiveModelId;
@@ -47,7 +47,7 @@ void func_8025C2B0(void) {
     *(f32 *)(p + 0x2C) = M2C_FIELD(gCurrentLevel, f32 *, 0x2C);
     *(f32 *)(p + 0x1C) = M2C_FIELD(gCurrentLevel, f32 *, 0x30);
     *(s32 *)(p + 0x68) = 0;
-    func_80268E6C(1, 0x2710);
+    call_effect_channel_handler(1, 0x2710);
     D_800305F8 = 0;
     func_802600D8(0);
     func_802600D8(1);

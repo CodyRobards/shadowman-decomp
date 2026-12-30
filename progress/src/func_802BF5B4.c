@@ -15,7 +15,7 @@ extern u8 D_8007BDF8;
 extern s32 D_8007BE14;
 extern V_802BF5B4 D_8007BE38;
 extern V_802BF5B4 gTransitionCenter;
-void func_802244AC(void *, s32);
+void project_and_draw_model(void *, s32);
 s32 func_8022C730(s16, s32, s32);
 void push_view_matrix(void *);
 void pop_view_matrix(void *);
@@ -50,7 +50,7 @@ void func_802BF5B4(A_802BF5B4 *arg0) {
             multiply_3x4_matrices(&gCameraMotion.unk40[D_80072C18], (u8 *)obj + 0x34, sp10);
             multiply_3x4_matrices(gView + 0x3C, sp10, gView + 0x3C);
             gLoadedObject = obj->unk80;
-            func_802244AC(obj, 1);
+            project_and_draw_model(obj, 1);
             pop_view_matrix(gView + 0x3C);
             n = get_state_value(3) / 1000;
             if (n != D_8007BE14) {

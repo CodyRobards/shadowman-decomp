@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSound();
 s32 func_80237428();
-s32 func_8026E4CC();
+s32 register_actor_spawn();
 extern s32 gActiveModelId;
 extern void *gCurrentLevel;
 extern s32 gFrameCount;
@@ -34,7 +34,7 @@ void func_802498A0(void *arg0) {
     temp_v1 = (*(s16 *)((s8 *)temp_s0 + 0x7A));
     if ((temp_v1 == 1) || (temp_v1 == 0x7F)) {
         if (temp_v1 != 0x7F) {
-            func_8026E4CC(temp_s0, 0x7F);
+            register_actor_spawn(temp_s0, 0x7F);
             (*(s16 *)((s8 *)temp_s0 + 0x7A)) = 0x7F;
             playSound(-1, temp_s0 + 0x24, 0);
         }

@@ -34,7 +34,7 @@ typedef struct {
 } DrawC8AC;
 typedef struct { u8 pad0[8]; s32 tex; u8 padC[4]; } TexEntC8AC;
 
-extern void func_802244AC(DrawC8AC *, s32);
+extern void project_and_draw_model(DrawC8AC *, s32);
 extern void push_view_matrix(void *);
 extern void pop_view_matrix(void *);
 extern void multiply_3x4_matrices(void *, f32 (*)[3], void *);
@@ -47,7 +47,7 @@ extern TexEntC8AC gModelTable[];
 extern u8 *gView;
 extern f32 gEffectState[];
 
-void func_8029C8AC(ObjC8AC *arg0) {
+void update_and_draw_effect_particle(ObjC8AC *arg0) {
     DrawC8AC s;
     f32 sm[4][3];
     PartC8AC *part;
@@ -114,7 +114,7 @@ void func_8029C8AC(ObjC8AC *arg0) {
                 v += 8;
             }
             gLoadedObject = s.tex;
-            func_802244AC(&s, 1);
+            project_and_draw_model(&s, 1);
             pop_view_matrix(gView + 0x3C);
         }
     }

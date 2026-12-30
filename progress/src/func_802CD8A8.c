@@ -11,7 +11,7 @@ extern u8 D_8007DBC0;
 void start_motion();
 void func_80264660(void);
 s32 get_state_value(s32);
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 void init_effect_channel(s32, s32);
 void func_802CD7F0(s32);
 
@@ -22,7 +22,7 @@ void func_802CD8A8(void) {
                 start_motion(gCamera, &gCameraMotion, 0xDA, 0xA, 0, 0);
                 func_80264660();
             } else {
-                func_80268E6C(4, -0x2710);
+                call_effect_channel_handler(4, -0x2710);
             }
         }
     }

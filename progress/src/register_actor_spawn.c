@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+M2C_UNK register_spawn_at(s32);                         /* extern */
 
-extern int (*D_80030EE0[])();
-void func_80268E6C(s32 arg0, M2C_UNK arg1) {
-    D_80030EE0[arg0](arg1);
+void register_actor_spawn(s32 arg0) {
+    register_spawn_at(arg0 + 0x24);
 }
 

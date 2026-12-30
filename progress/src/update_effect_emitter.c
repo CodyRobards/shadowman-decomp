@@ -35,7 +35,7 @@ void stop_sound(void *);
 s32 randomNext(void);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
-s32 func_80268E6C(s32, s32);
+s32 call_effect_channel_handler(s32, s32);
 void place_at_camera_anchor(s32, f32 *);
 void spawn_scatter_particle(f32 *, f32 *, f32, f32, s32);
 void *spawn_glow_particle(EffectEmitter *, f32, f32, u8, u8, u8);
@@ -81,7 +81,7 @@ modeZero:
     timer = emitter->timer;
     wakeAt = *(f32 *)0x215BE4;
     if (timer <= wakeAt) {
-        if (func_80268E6C(5, -100) == -100 || state->forceActive == 1) {
+        if (call_effect_channel_handler(5, -100) == -100 || state->forceActive == 1) {
             gEmitterSoundActive = 1;
             sounds = gEmitterSounds;
             if (sounds[emitter->slot] == NULL) {

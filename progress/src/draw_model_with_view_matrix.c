@@ -25,7 +25,7 @@ extern s32 gView;
 
 #define CMD(pkt, a, b) { LGfx *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
-void func_80223F4C(LObj *obj, u8 arg1)
+void draw_model_with_view_matrix(LObj *obj, u8 arg1)
 {
   f32 mf[4][4];
   LRec *rec = obj->rec;

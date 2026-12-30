@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802600D8(M2C_UNK);                     /* extern */
-M2C_UNK func_80268E6C(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK call_effect_channel_handler(M2C_UNK, M2C_UNK);            /* extern */
 
 void func_802CE138(void) {
-    func_80268E6C(4, -0x2710);
+    call_effect_channel_handler(4, -0x2710);
     func_802600D8(0);
 }
 

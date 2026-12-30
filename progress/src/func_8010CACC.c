@@ -29,10 +29,10 @@ extern Ent *gActor;
 extern const Row gWeaponInfo[];
 extern s32 gFrameTicks;
 void func_8023988C(void *);
-void func_80234CDC(void *);
-void func_80234CE8(Vec3 *, f32);
+void reset_contact_entry_count(void *);
+void begin_contact_query(Vec3 *, f32);
 void func_8023641C(Vec3 *, f32);
-void func_8023567C(Trace *, f32);
+void sweep_with_collision_response(Trace *, f32);
 
 s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
     Trace tr;
@@ -72,10 +72,10 @@ s32 func_8010CACC(void *arg0, Act *act, Vec3 *vel) {
     pm.radius = gWeaponInfo[gActor->type].radius;
     pm.unk14 = 4;
     tr.params = &pm;
-    func_80234CDC(gBody->list);
-    func_80234CE8(&end, radius);
+    reset_contact_entry_count(gBody->list);
+    begin_contact_query(&end, radius);
     func_8023641C(&end, radius);
-    func_8023567C(&tr, 1.0f);
+    sweep_with_collision_response(&tr, 1.0f);
     if (tr.hit == 0) {
         gBody->pos.x += vel->x;
         gBody->pos.y += vel->y;

@@ -1,4 +1,4 @@
-s32 func_802244AC(void *, s32);
+s32 project_and_draw_model(void *, s32);
 s32 func_802383C0(void *);
 s32 push_view_matrix(s32);
 s32 pop_view_matrix(s32);
@@ -61,7 +61,7 @@ void func_802C2B4C(void *arg0)
     {
       s32 v80 = ((__repair_record_temp_s1 *) temp_s1)->field_80;
       gLoadedObject = v80;
-      func_802244AC(temp_s1, 1);
+      project_and_draw_model(temp_s1, 1);
     }
     pop_view_matrix(gView + 0x3C);
   }

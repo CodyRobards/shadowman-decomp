@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802244AC(void *, M2C_UNK);             /* extern */
+M2C_UNK project_and_draw_model(void *, M2C_UNK);             /* extern */
 M2C_UNK push_view_matrix(s32);                         /* extern */
 M2C_UNK pop_view_matrix(s32);                         /* extern */
 M2C_UNK multiply_3x4_matrices(s32, s32, s32);               /* extern */
@@ -30,7 +30,7 @@ void func_802D46A8(void *arg0) {
         temp_a0 = gView + 0x3C;
         multiply_3x4_matrices(temp_a0, temp_s1 + 0x34, temp_a0);
         gLoadedObject = M2C_FIELD(temp_s1, s32 *, 0x80);
-        func_802244AC(temp_s1, 1);
+        project_and_draw_model(temp_s1, 1);
         pop_view_matrix(gView + 0x3C);
     }
 }

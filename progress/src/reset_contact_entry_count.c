@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,11 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023641C(M2C_UNK *, s32);              /* extern */
-extern s32 gCameraSweep;
-extern M2C_UNK gCameraPos;
+extern s32 gContactEntryCount;
 
-void func_802657F8(void) {
-    func_8023641C(&gCameraPos, gCameraSweep);
+void reset_contact_entry_count(void) {
+    gContactEntryCount = 0;
 }
 

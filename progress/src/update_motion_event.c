@@ -46,7 +46,7 @@ extern f32 gFrameDelta;
 s32 playSound(s16, void *, s32);
 void *play_sound_at(void *, s32, s16);
 void stop_sound(void *);
-void func_8026E4CC(void *, s32);
+void register_actor_spawn(void *, s32);
 
 /**
  * Runs one frame of a moving object's state machine: phase 0 takes the setup velocity (negated when
@@ -132,7 +132,7 @@ void update_motion_event(MotionEvent *event)
             motion->ramp = 300;
             actor->trigger = 0;
             if (event->id == 0x173) {
-                func_8026E4CC(actor, 0x7F);
+                register_actor_spawn(actor, 0x7F);
             }
             if (motion->sound != NULL) {
                 stop_sound(motion->sound);

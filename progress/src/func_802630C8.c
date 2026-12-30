@@ -19,9 +19,9 @@ typedef struct {
 } CameraSubject;
 
 f32 fabsf(f32);
-void func_80234CDC(void);
-s32 func_80234CE8(f32 *, f32);
-void func_8023567C(CameraView *, f32);
+void reset_contact_entry_count(void);
+s32 begin_contact_query(f32 *, f32);
+void sweep_with_collision_response(CameraView *, f32);
 s32 func_8023641C(f32 *, f32);
 void calcAnglesToTarget(f32 *, f32 *, f32 *);
 void buildYawMatrix(f32);
@@ -166,13 +166,13 @@ void func_802630C8(Camera *arg0) {
     if (gCameraMotion.flags & 0x400) {
         sp10[1] = 0.0f;
     }
-    func_80234CDC();
+    reset_contact_entry_count();
     D_8002D320 = 1;
     range = D_80030D38[D_80030E34].range;
     sp30[0] = sp20.x + sp10[0] * 0.5f;
     sp30[1] = sp20.y + sp10[1] * 0.5f;
     sp30[2] = sp20.z + sp10[2] * 0.5f;
-    func_80234CE8(sp30, range);
+    begin_contact_query(sp30, range);
     func_8023641C(sp30, range);
     D_8002D320 = 0;
     D_80030CD4.pos.x = sp20.x;
@@ -181,7 +181,7 @@ void func_802630C8(Camera *arg0) {
     D_80030CD4.dir.x = D_80030CD4.dir2.x = sp10[0];
     D_80030CD4.dir.y = D_80030CD4.dir2.y = sp10[1];
     D_80030CD4.dir.z = D_80030CD4.dir2.z = sp10[2];
-    func_8023567C(&D_80030CD4, 0.0f);
+    sweep_with_collision_response(&D_80030CD4, 0.0f);
     arg0->target.x = D_80030CD4.out.x;
     arg0->target.y = D_80030CD4.out.y;
     arg0->target.z = D_80030CD4.out.z;

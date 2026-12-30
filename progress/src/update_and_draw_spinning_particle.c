@@ -15,67 +15,79 @@ extern Frame *gLoadedObject;
 extern Timer gEffectState;
 #define PACK(r, g, b, a) (((r) << 24) + ((g) << 16) + ((b) << 8) + (a))
 
-void update_and_draw_spinning_particle(Particle *p) {
-    Vert *v;
-    s32 frame;
-    f32 x, y;
-    u32 a;
+/**
+ * Step a spinning effect particle, then draw it as a rotating quad.
+ *
+ * Advances the particle by the effect clock timestep (position from
+ * velocity, vertical drag, rotation by spin), grows its size from the
+ * animation frame/lifetime ratio, and clamps the frame to maxLife - 1
+ * (zeroing the remaining life) at the end of its life. If object 0x2D
+ * loads, it builds a four-vertex quad rotated by the particle angle,
+ * sized by that ratio, coloured by remaining life (white when flag
+ * bit 1 is set, greyscale otherwise), UV-scaled to the current frame's
+ * texel size, and queues it as a transformed sprite.
+ */
+void update_and_draw_spinning_particle(Particle *particle) {
+    Vert *quadVertices;
+    s32 frameIndex;
+    f32 cosExtent, sinExtent;
+    u32 alpha;
     u32 color;
 
-    p->pos.x += p->vel.x * gEffectState.step;
-    p->pos.y += p->vel.y * gEffectState.step;
-    p->pos.z += p->vel.z * gEffectState.step;
-    p->vel.y *= 0.98f;
-    p->angle += p->spin;
-    p->size = p->frame / p->maxLife * p->mC + 6.5f;
-    p->frame += p->rate * gEffectState.step;
-    if (p->frame > (s32) (p->maxLife - 1.0f)) {
-        p->frame = (s32) (p->maxLife - 1.0f);
-        p->life = 0.0f;
+    particle->pos.x += particle->vel.x * gEffectState.step;
+    particle->pos.y += particle->vel.y * gEffectState.step;
+    particle->pos.z += particle->vel.z * gEffectState.step;
+    particle->vel.y *= 0.98f;
+    particle->angle += particle->spin;
+    particle->size = particle->frame / particle->maxLife * particle->mC + 6.5f;
+    particle->frame += particle->rate * gEffectState.step;
+    if (particle->frame > (s32) (particle->maxLife - 1.0f)) {
+        particle->frame = (s32) (particle->maxLife - 1.0f);
+        particle->life = 0.0f;
     }
     gLoadedObject = acquireObject(0x2D);
     if (gLoadedObject != NULL) {
-        v = alloc_vertices(4);
-        if (v != NULL) {
-            frame = p->frame;
-            x = p->size * (math_cos(p->angle * 0.017453294f) * 4.0f);
-            y = p->size * (math_sin(p->angle * 0.017453294f) * 4.0f);
-            v[0].z = 0;
-            v[1].z = 0;
-            v[2].z = 0;
-            v[3].z = 0;
-            v[0].x = x;
-            v[1].y = -x;
-            v[2].x = -x;
-            v[3].y = x;
-            v[0].y = y;
-            v[1].x = y;
-            v[2].y = -y;
-            v[3].x = -y;
-            a = p->life / p->maxLife * 255.0f;
-            if (p->flags & 2) {
-                color = PACK(255, 255, 255, a & 0xFF);
+        quadVertices = alloc_vertices(4);
+        if (quadVertices != NULL) {
+            frameIndex = particle->frame;
+            cosExtent = particle->size * (math_cos(particle->angle * 0.017453294f) * 4.0f);
+            sinExtent = particle->size * (math_sin(particle->angle * 0.017453294f) * 4.0f);
+            quadVertices[0].z = 0;
+            quadVertices[1].z = 0;
+            quadVertices[2].z = 0;
+            quadVertices[3].z = 0;
+            quadVertices[0].x = cosExtent;
+            quadVertices[1].y = -cosExtent;
+            quadVertices[2].x = -cosExtent;
+            quadVertices[3].y = cosExtent;
+            quadVertices[0].y = sinExtent;
+            quadVertices[1].x = sinExtent;
+            quadVertices[2].y = -sinExtent;
+            quadVertices[3].x = -sinExtent;
+            alpha = particle->life / particle->maxLife * 255.0f;
+            if (particle->flags & 2) {
+                color = PACK(255, 255, 255, alpha & 0xFF);
             } else {
-                a &= 0xFF;
-                color = PACK(a, a, a, a);
+                alpha &= 0xFF;
+                color = PACK(alpha, alpha, alpha, alpha);
             }
-            v[0].flag = 0;
-            v[0].s = gLoadedObject[frame].w << 6;
-            v[0].t = 0;
-            v[0].color = color;
-            v[1].flag = 0;
-            v[1].s = gLoadedObject[frame].w << 6;
-            v[1].t = gLoadedObject[frame].h << 6;
-            v[1].color = color;
-            v[2].flag = 0;
-            v[2].s = 0;
-            v[2].t = gLoadedObject[frame].h << 6;
-            v[2].color = color;
-            v[3].flag = 0;
-            v[3].t = 0;
-            v[3].s = 0;
-            v[3].color = color;
-            transform_and_queue_sprite(v, frame, (p->flags & 2) ? 6 : 0x46, p);
+            quadVertices[0].flag = 0;
+            quadVertices[0].s = gLoadedObject[frameIndex].w << 6;
+            quadVertices[0].t = 0;
+            quadVertices[0].color = color;
+            quadVertices[1].flag = 0;
+            quadVertices[1].s = gLoadedObject[frameIndex].w << 6;
+            quadVertices[1].t = gLoadedObject[frameIndex].h << 6;
+            quadVertices[1].color = color;
+            quadVertices[2].flag = 0;
+            quadVertices[2].s = 0;
+            quadVertices[2].t = gLoadedObject[frameIndex].h << 6;
+            quadVertices[2].color = color;
+            quadVertices[3].flag = 0;
+            quadVertices[3].t = 0;
+            quadVertices[3].s = 0;
+            quadVertices[3].color = color;
+            transform_and_queue_sprite(quadVertices, frameIndex, (particle->flags & 2) ? 6 : 0x46, particle);
         }
     }
 }

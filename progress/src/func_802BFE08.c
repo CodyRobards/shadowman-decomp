@@ -45,7 +45,7 @@ extern MapEntry D_21A15C[];
 extern Block2DBD0 gActorSlots;
 extern s32 D_800305B8;
 extern struct { u8 pad00[0x14]; s32 flags; } gMotionAccum;
-extern u8 D_800374B4[], D_8003A4F4[], D_8004AE48[];
+extern u8 D_800374B4[], gCameraMotionTable[], D_8004AE48[];
 extern s32 D_80044E80, D_80044E8C;
 extern s16 D_80044EA0[];
 extern Slot gContacts[];
@@ -116,7 +116,7 @@ void func_802BFE08(void)
     func_8023DCBC(D_800374B4);
     gAltViewActive = 0;
     gCamera.anim = &gCameraMotion;
-    gCameraMotion.m30 = D_8003A4F4;
+    gCameraMotion.m30 = gCameraMotionTable;
     gCameraMotion.m34 = D_800374B4;
     gCameraMotion.m0 = gCameraMotion.m2 = gCameraMotion.m4 = -1;
     gCameraMotion.m1E = gCameraMotion.m20 = gCameraMotion.m22 = -1;

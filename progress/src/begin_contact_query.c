@@ -40,7 +40,7 @@ extern Vec_80234CE8 gLevelOrigin;
 extern Row_80234CE8 gContactEntries[];
 void func_80234DC8(s32);
 
-s32 func_80234CE8(Vec_80234CE8 *arg0, s32 arg1) {
+s32 begin_contact_query(Vec_80234CE8 *arg0, s32 arg1) {
     gActiveModel = gActiveObject->unk_64;
     D_80061988 = gCurrentLevel->unk_04;
     D_80061978 = gCurrentLevel->unk_08;

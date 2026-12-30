@@ -1,5 +1,5 @@
 s32 play_sound_at(void *, s32, s32);
-s32 func_8026E4CC(void *, s32);
+s32 register_actor_spawn(void *, s32);
 extern f32 gFrameDelta;
 
 typedef struct {
@@ -61,7 +61,7 @@ void func_80251754(Arg_51754 *arg0) {
             ctl->state = 2;
             ctl->speed = 0.0f;
             ctl->sound = play_sound_at(obj->pos, 0x7F, 0x1CA);
-            func_8026E4CC(obj, ctl->dir + 2);
+            register_actor_spawn(obj, ctl->dir + 2);
         }
         break;
     case 2:

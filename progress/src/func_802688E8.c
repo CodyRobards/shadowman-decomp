@@ -48,7 +48,7 @@ void convert_float_matrix_to_fixed(void *, void *);
 void func_8023B094(CamL *);
 void push_view_matrix(void *);
 void multiply_3x4_matrices(void *, void *, void *);
-void func_80223F4C(CamL *, s32);
+void draw_model_with_view_matrix(CamL *, s32);
 void pop_view_matrix(void *);
 void func_802688E8(void)
 {
@@ -76,7 +76,7 @@ void func_802688E8(void)
           push_view_matrix(gView + 0x3C);
           multiply_3x4_matrices(gView + 0x3C, D_80075610.unk34, gView + 0x3C);
           gLoadedObject = D_80075610.unk80;
-          func_80223F4C(&D_80075610, 1);
+          draw_model_with_view_matrix(&D_80075610, 1);
           pop_view_matrix(gView + 0x3C);
           GCMD(0xE7000000, 0);
           GCMD(0xD9FFFFFF, 1);

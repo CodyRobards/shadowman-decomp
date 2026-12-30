@@ -7,13 +7,13 @@ extern s32 gLevelId;
 extern char gCameraMotion[];
 extern char gCamera[];
 #define D_218824 (*(f32 *)0x218824)
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 s32 get_state_value(s32);
 void init_effect_channel(s32, s32);
 void start_motion(char *, char *, s32, s32, s32, s32);
 
 void func_802CDDF0(void) {
-    func_80268E6C(4, -0x2710);
+    call_effect_channel_handler(4, -0x2710);
     init_effect_channel(0, 0);
     if (gLevels[gLevelId].v == 0) {
         if ((gInputHeld & 0x900) == 0x100) {

@@ -5,7 +5,7 @@ typedef struct A { char pad[8]; O2 *o; } A;
 extern s32 D_80072C2C;
 extern s32 gOverlayEffectAngle;
 extern s32 gFrameTicks;
-void func_8026E4CC(O2 *, s32);
+void register_actor_spawn(O2 *, s32);
 void func_8024EC7C(A *arg0) {
     O2 *o;
     Q *q;
@@ -38,7 +38,7 @@ void func_8024EC7C(A *arg0) {
             }
             break;
         case 2:
-            func_8026E4CC(o, 0x7F);
+            register_actor_spawn(o, 0x7F);
             o->st = t;
             break;
         default:

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 
 #endif
 
-extern M2C_UNK D_8003A4F4;
+extern M2C_UNK gCameraMotionTable;
 
 void func_802BA7D8(void) {
     s8 *temp;
-    temp = (s8 *)(&D_8003A4F4);
+    temp = (s8 *)(&gCameraMotionTable);
     (*(u16 *)(temp + (0x378))) = (u16) ((*(u16 *)(temp + (0x378))) | 0x40);
-    (*(u16 *)((s8 *)(&D_8003A4F4) + (0x7A0))) = (u16) ((*(u16 *)((s8 *)(&D_8003A4F4) + (0x7A0))) | 0x40);
+    (*(u16 *)((s8 *)(&gCameraMotionTable) + (0x7A0))) = (u16) ((*(u16 *)((s8 *)(&gCameraMotionTable) + (0x7A0))) | 0x40);
 }
 

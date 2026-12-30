@@ -41,7 +41,7 @@ typedef struct
   f32 unk_88;
   s32 unk_8C;
 } Obj;
-void func_802AE4E0(Obj *obj, s32 msg, Arg2 *arg2)
+void effect_contact_handler(Obj *obj, s32 msg, Arg2 *arg2)
 {
   f32 pos[3];
   u32 i;

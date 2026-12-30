@@ -25,7 +25,7 @@ typedef struct { u8 pad0[4]; s16 index; u8 pad6[0x2A]; Surface *surfaces; } Worl
 
 void transform_vec3(Vec3f *, Vec3f *, f32 *);
 void transformVector(f32, f32, f32, Vec3f *, f32 *);
-s32 func_802BA800(f32, f32, f32, Face *);
+s32 point_in_face_polygon(f32, f32, f32, Face *);
 extern void D_247600(Actor *, s32);
 extern Sphere gContacts[];
 extern ColliderSet gCameraSweep;
@@ -120,7 +120,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                 hit.x = local.x + dist * plane->x;
                 hit.y = local.y + dist * plane->y;
                 hit.z = local.z + dist * plane->z;
-                if (func_802BA800(hit.x, hit.y, hit.z, gContactEntries[n].face)) {
+                if (point_in_face_polygon(hit.x, hit.y, hit.z, gContactEntries[n].face)) {
                     DOT(side, local, plane);
                     if (side[0] < 0.0f) {
                         if (obj->actor == NULL) {

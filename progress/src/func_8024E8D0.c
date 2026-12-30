@@ -8,7 +8,7 @@ s16 object_visibility_test(Obj *);
 void transformVector(f32, f32, f32, V3 *, void *);
 void set_flag(s32);
 s32 flag_is_set(s32);
-void func_8026E4CC(Obj *, s32);
+void register_actor_spawn(Obj *, s32);
 extern s32 gLevelId;
 
 void func_8024E8D0(Actor *arg0) {
@@ -24,7 +24,7 @@ void func_8024E8D0(Actor *arg0) {
     data = obj->data;
     obj->f7E &= 0xFFFE;
     if (data->state == 0 && gLevelId == 4 && flag_is_set(0x44) != 0) {
-        func_8026E4CC(obj, obj->f7A);
+        register_actor_spawn(obj, obj->f7A);
         t = obj->info->h12 * 2;
         transformVector(0.0f, 0.0f, t, &v, obj->rot);
         obj->pos.x += v.x;
@@ -40,7 +40,7 @@ void func_8024E8D0(Actor *arg0) {
                 obj->f7A = t;
                 break;
             case 0:
-                func_8026E4CC(obj, 1);
+                register_actor_spawn(obj, 1);
                 t_b1 = obj->info->h12 * 2;
                 data->step = t_b1 / 16;
                 data->count = 0;

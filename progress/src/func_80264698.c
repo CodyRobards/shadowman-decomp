@@ -35,7 +35,7 @@ extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void trace_sweep(void *, Vec3f *, f32);
 extern void get_aim_direction(s32, Vec3f *, Vec3f *);
 extern void offset_in_view_space(Vec3f *, s32);
-extern void func_80268E6C(s32, s32);
+extern void call_effect_channel_handler(s32, s32);
 extern void init_effect_channel(s32, s8);
 extern void set_effect_channel_flag(s32, s8);
 extern void spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
@@ -135,7 +135,7 @@ void func_80264698(s32 mode)
             func_802AAD2C(&position, &direction, gAimTargets[1], D_21782C, 0);
             break;
         }
-        func_80268E6C(4, -10000);
+        call_effect_channel_handler(4, -10000);
     } else {
         if (!(gCameraMotion.entries[gCameraMotion.entryIndex].flags & 0x20)) {
             gTraceMode = 3;

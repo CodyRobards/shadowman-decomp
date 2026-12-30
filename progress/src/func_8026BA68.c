@@ -71,7 +71,7 @@ void spawn_effect(s32, void *, void *, f32, f32, s32);
 void spawn_glow_particle(void *, f32, f32, s32, s32, s32);
 s32 get_state_value();
 void draw_mark_ribbon();
-s32 func_80268E6C();
+s32 call_effect_channel_handler();
 s32 play_sound_at();
 void func_8026B858();
 void stop_sound();
@@ -84,7 +84,7 @@ void push_view_matrix();
 void func_8023B094();
 void multiply_3x4_matrices();
 void func_802383C0();
-void func_802244AC();
+void project_and_draw_model();
 void pop_view_matrix();
 s32 acquireObject();
 void *get_model();
@@ -196,7 +196,7 @@ void func_8026BA68(s32 arg0) {
     case 10: {
         s32 r = 0;
         if (gEffectState.unk48[arg0] == 1) {
-            r = func_80268E6C(5, -6);
+            r = call_effect_channel_handler(5, -6);
         }
         if (r == -6 || gEffectState.unk9 == 1) {
             if (D_80075500[arg0] == 0) {
@@ -310,7 +310,7 @@ void func_8026BA68(s32 arg0) {
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
             gLoadedObject = model.unk80;
-            func_802244AC(&model, 1);
+            project_and_draw_model(&model, 1);
             pop_view_matrix(gView + 0x3C);
             mtx[0] = 1.4f;
             mtx[4] = 1.4f;
@@ -323,7 +323,7 @@ void func_8026BA68(s32 arg0) {
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
             gLoadedObject = model.unk80;
-            func_802244AC(&model, 1);
+            project_and_draw_model(&model, 1);
             pop_view_matrix(gView + 0x3C);
             mtx[0] = 1.2f;
             mtx[4] = 1.2f;
@@ -337,7 +337,7 @@ void func_8026BA68(s32 arg0) {
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
             func_802383C0(&model);
             gLoadedObject = model.unk80;
-            func_802244AC(&model, 1);
+            project_and_draw_model(&model, 1);
             pop_view_matrix(gView + 0x3C);
             if (gEffectState.e[arg0].f6C < 255.0f) {
                 gEffectState.e[arg0].f6C += 0.8f;

@@ -18,7 +18,7 @@ extern s32 gActiveModelId;
 extern u8 gCameraMotion[];
 extern s32 gCameraSnapFrames;
 s32 func_8026E9E0(void);
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void func_80275FB8(void);
 void func_8025C2B0(void);
@@ -35,7 +35,7 @@ void func_80250DC4(void);
 void func_8026EA40(void) {
     if (D_800311A0[gLevelId].b == 1) {
         if (func_8026E9E0() != 0) {
-            func_80268E6C(1, 0x1388);
+            call_effect_channel_handler(1, 0x1388);
             gNextLevelId = 4;
             gAreaId = 0x13;
             return;
@@ -67,7 +67,7 @@ void func_8026EA40(void) {
         func_802600D8(1);
         start_motion(&gCamera, gCameraMotion, -1, 0xA, 0, 0);
         start_motion(&gCamera, gCameraMotion, -1, 0xA, 0, 1);
-        func_80268E6C(1, 0x1388);
+        call_effect_channel_handler(1, 0x1388);
         gCameraSnapFrames = 4;
     }
     switch (gLevelId) {

@@ -1,4 +1,4 @@
-s32 func_802244AC();
+s32 project_and_draw_model();
 s32 func_802383C0();
 s32 push_view_matrix();
 s32 pop_view_matrix();
@@ -114,7 +114,7 @@ void draw_state3_effect_and_child_sprites(s8 *arg0) {
         multiply_3x4_matrices(gView + 0x3C, st.spD0, gView + 0x3C);
         func_802383C0(st.sp10);
         gLoadedObject = st.sp90;
-        func_802244AC(st.sp10, 1);
+        project_and_draw_model(st.sp10, 1);
         pop_view_matrix(gView + 0x3C);
         st.sp28.m2C = -*(f32 *)(arg0 + 0x88) * *(f32 *)0x216828;
         scale_2 = *(f32 *)0x21682C;
@@ -127,7 +127,7 @@ void draw_state3_effect_and_child_sprites(s8 *arg0) {
         multiply_3x4_matrices(gView + 0x3C, st.spD0, gView + 0x3C);
         func_802383C0(st.sp10);
         gLoadedObject = st.sp90;
-        func_802244AC(st.sp10, 1);
+        project_and_draw_model(st.sp10, 1);
         pop_view_matrix(gView + 0x3C);
     }
     list = *(s32 **)(arg0 + 0xC);

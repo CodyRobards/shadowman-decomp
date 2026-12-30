@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 u16 object_visibility_test(void *);                          /* extern */
 s32 func_802329F0(void *, f32, M2C_UNK);            /* extern */
 s32 point_hits_box_list(void *, f32, M2C_UNK);            /* extern */
-M2C_UNK func_80234CDC();                            /* extern */
-M2C_UNK func_80234CE8(void *, s32);                 /* extern */
+M2C_UNK reset_contact_entry_count();                            /* extern */
+M2C_UNK begin_contact_query(void *, s32);                 /* extern */
 M2C_UNK push_view_matrix(void *);              /* extern */
 M2C_UNK pop_view_matrix(void *);                      /* extern */
 M2C_UNK func_80239864(M2C_UNK *, void *);           /* extern */
@@ -190,8 +190,8 @@ void func_80276424(Obj *arg0) {
         gActor->m44 &= ~0x20;
         resolve_melee_hits(gActor);
         if (gActor->m44 & 0x100000) {
-            func_80234CDC();
-            func_80234CE8(a->pos, *s2);
+            reset_contact_entry_count();
+            begin_contact_query(a->pos, *s2);
         }
         if (D_80031211 == 0) {
             if (!(gActor->m44 & 0x04000000)) {

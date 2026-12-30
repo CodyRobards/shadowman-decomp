@@ -70,10 +70,10 @@ void start_motion(EventActor *, EventActor *, s32, s32, s32, s32);
 s32 func_80245684(EventState *);
 void vec3_normalize(EventVec *);
 s32 get_state_value(s32);
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 void set_flag(s32);
 s32 flag_is_set(s32);
-void func_8026E4CC(EventActor *, s32);
+void register_actor_spawn(EventActor *, s32);
 void func_80293208(EventState *);
 void *func_8029ACC8(s32, s32, EventVec *, EventVec *, EventVec *, EventVec *, f32, f32);
 void clear_slot_actors(s32);
@@ -106,7 +106,7 @@ s32 func_8024423C(EventState *event)
             D_8006A9D0 = 0;
             func_80293208(event);
             D_8002D488 = 1;
-            func_80268E6C(4, -10100);
+            call_effect_channel_handler(4, -10100);
             clear_slot_actors(1);
             start_motion(&gCamera, &gCameraMotion, 0x76, 10, 70, 2);
             timing->span = 3;
@@ -162,7 +162,7 @@ s32 func_8024423C(EventState *event)
                     if (flag_is_set(8) == 0) {
                         set_flag(8);
                     }
-                    func_8026E4CC(actor, 0);
+                    register_actor_spawn(actor, 0);
                     flags[0] &= ~0x20;
                     flags[0] &= ~0x80;
                     func_80108AAC(0x70, 0x3F, 0x7FFF);
@@ -209,12 +209,12 @@ s32 func_8024423C(EventState *event)
                     stop_sound_voice(D_8006A9C8);
                     stop_sound_voice(D_8006A9CC);
                 penalty:
-                    func_80268E6C(4, -10000);
+                    call_effect_channel_handler(4, -10000);
                     break;
                 }
             }
         slow:
-            func_80268E6C(4, 50);
+            call_effect_channel_handler(4, 50);
         } else {
             if (D_8006A9C4 != 0) {
                 queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, NULL,

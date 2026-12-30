@@ -15,27 +15,32 @@ extern void *gAimTargets[];
 extern void *D_8007BE9C;
 extern void *D_8007BDEC;
 extern char D_2C1E7C[];
-f32 func_802C24F0();
+f32 get_aim_range();
 void evaluateTargetCandidate();
 void for_each_flagged_object();
 void for_each_object();
 
+/**
+ * Each frame, cycle the aim slot and re-evaluate auto-aim for both players/views: clears invalid
+ * previous targets, scores candidates in range, sweeps flagged and all objects when needed, then sets
+ * or clears the target-highlight flag (bit 0) on the previous and newly chosen targets.
+ */
 void update_aim_targets(void) {
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0_4;
-    s32 temp_v0;
-    void *temp_a0;
-    void *temp_a0_2;
-    void *temp_v0_2;
-    void *temp_v0_3;
-    void *temp_v1;
-    void *temp_v1_2;
+    f32 aimRange;
+    f32 aimRangeSq;
+    f32 aimRangeSecond;
+    f32 aimRangeSecondSq;
+    s32 cyclePos;
+    void *prevTargetEntry;
+    void *prevTargetEntrySecond;
+    void *prevTargetOwner;
+    void *prevTargetOwnerSecond;
+    void *aimTargetOwner;
+    void *aimTargetOwnerSecond;
 
-    temp_v0 = D_80045894 + 1;
-    D_80045894 = temp_v0;
-    if (temp_v0 >= 5) {
+    cyclePos = D_80045894 + 1;
+    D_80045894 = cyclePos;
+    if (cyclePos >= 5) {
         D_80045894 = 0;
     }
     D_80045890 = D_80045894;
@@ -52,21 +57,21 @@ void update_aim_targets(void) {
     gAimTargets[0] = NULL;
     gAimTargets[1] = NULL;
     if (gAltViewActive == 0) {
-        if ((gCameraMotion != -1) && (gAimSlot = 0, gAimBestScore = 0, temp_fv0 = func_802C24F0(D_8002DBD4), temp_fv0_2 = temp_fv0 * temp_fv0, gAimMaxDistSq = temp_fv0_2, (temp_fv0_2 > 0.0f))) {
+        if ((gCameraMotion != -1) && (gAimSlot = 0, gAimBestScore = 0, aimRange = get_aim_range(D_8002DBD4), aimRangeSq = aimRange * aimRange, gAimMaxDistSq = aimRangeSq, (aimRangeSq > 0.0f))) {
             gAimConeHalfAngle = *(f32 *)0x218378;
             if (D_8007BE98[0] != NULL) {
-                temp_a0 = ((void **)D_8007BE98[0])[0x88 / 4];
-                evaluateTargetCandidate(temp_a0, ((s32 *)temp_a0)[2]);
+                prevTargetEntry = ((void **)D_8007BE98[0])[0x88 / 4];
+                evaluateTargetCandidate(prevTargetEntry, ((s32 *)prevTargetEntry)[2]);
             }
             if (!(gInputHeld & 0x01800020) || (gAimTargets[0] == NULL)) {
                 for_each_flagged_object(D_2C1E7C);
                 for_each_object(D_2C1E7C);
             }
         }
-        if ((D_8007551A != -1) && (gAimSlot = 1, gAimBestScore = 0, temp_fv0_3 = func_802C24F0(D_8002DBE4), temp_fv0_4 = temp_fv0_3 * temp_fv0_3, gAimConeHalfAngle = *(f32 *)0x21837C, gAimMaxDistSq = temp_fv0_4, (temp_fv0_4 > 0.0f))) {
+        if ((D_8007551A != -1) && (gAimSlot = 1, gAimBestScore = 0, aimRangeSecond = get_aim_range(D_8002DBE4), aimRangeSecondSq = aimRangeSecond * aimRangeSecond, gAimConeHalfAngle = *(f32 *)0x21837C, gAimMaxDistSq = aimRangeSecondSq, (aimRangeSecondSq > 0.0f))) {
             if (D_8007BE9C != NULL) {
-                temp_a0_2 = ((void **)D_8007BE9C)[0x88 / 4];
-                evaluateTargetCandidate(temp_a0_2, ((s32 *)temp_a0_2)[2]);
+                prevTargetEntrySecond = ((void **)D_8007BE9C)[0x88 / 4];
+                evaluateTargetCandidate(prevTargetEntrySecond, ((s32 *)prevTargetEntrySecond)[2]);
             }
             if (!(gInputHeld & 0x01800020) || (gAimTargets[1] == NULL) || (gAimTargets[0] == gAimTargets[1])) {
                 for_each_flagged_object(D_2C1E7C);
@@ -75,20 +80,20 @@ void update_aim_targets(void) {
         }
     }
     if ((D_8007BE98[0] != NULL) && (((s32 *)((void **)D_8007BE98[0])[0x88 / 4])[0x18 / 4] == 1)) {
-        temp_v0_2 = ((void **)D_8007BE98[0])[0x6C / 4];
-        ((s32 *)temp_v0_2)[0x48 / 4] &= ~1;
+        prevTargetOwner = ((void **)D_8007BE98[0])[0x6C / 4];
+        ((s32 *)prevTargetOwner)[0x48 / 4] &= ~1;
     }
     if ((D_8007BE9C != NULL) && (((s32 *)((void **)D_8007BE9C)[0x88 / 4])[0x18 / 4] == 1)) {
-        temp_v0_3 = ((void **)D_8007BE9C)[0x6C / 4];
-        ((s32 *)temp_v0_3)[0x48 / 4] &= ~1;
+        prevTargetOwnerSecond = ((void **)D_8007BE9C)[0x6C / 4];
+        ((s32 *)prevTargetOwnerSecond)[0x48 / 4] &= ~1;
     }
     if ((gAimTargets[0] != NULL) && (((s32 *)((void **)gAimTargets[0])[0x88 / 4])[0x18 / 4] == 1)) {
-        temp_v1 = ((void **)gAimTargets[0])[0x6C / 4];
-        ((s32 *)temp_v1)[0x48 / 4] |= 1;
+        aimTargetOwner = ((void **)gAimTargets[0])[0x6C / 4];
+        ((s32 *)aimTargetOwner)[0x48 / 4] |= 1;
     }
     if ((D_8007BDEC != NULL) && (((s32 *)((void **)D_8007BDEC)[0x88 / 4])[0x18 / 4] == 1)) {
-        temp_v1_2 = ((void **)D_8007BDEC)[0x6C / 4];
-        ((s32 *)temp_v1_2)[0x48 / 4] |= 1;
+        aimTargetOwnerSecond = ((void **)D_8007BDEC)[0x6C / 4];
+        ((s32 *)aimTargetOwnerSecond)[0x48 / 4] |= 1;
     }
 }
 

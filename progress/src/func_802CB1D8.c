@@ -23,7 +23,7 @@ void sweep_camera_floor(void);
 s32 contacts_clear(void);
 s32 camera_path_clear(void);
 f32 func_802C880C(void *);
-s32 func_802C9C58(void);
+s32 update_contact_camera_effects(void);
 f32 trace_horiz_clearance(Vec3 *);
 f32 trace_vert_clearance(Vec3 *);
 f32 get_camera_downward_trace(Vec3 *);
@@ -105,7 +105,7 @@ void func_802CB1D8(void) {
     }
 
     sweep_camera_floor();
-    if ((!left && !right) || !func_802C9C58()) {
+    if ((!left && !right) || !update_contact_camera_effects()) {
         gCameraMotion.anim->speed = *(f32 *)0x218698;
         start_motion(gCamera, &gCameraMotion, 0x12, 0xA, 0x28, 2);
     }

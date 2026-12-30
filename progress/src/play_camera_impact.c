@@ -6,7 +6,7 @@ void func_8022B588(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void burst_actor(void *);
 s32 pick_random_impact_motion();
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 void init_effect_channel(s32, s32);
 s32 flag_is_set(s32);
 void start_ambient_effect(s32, const void *, s32, s32, s32);
@@ -48,7 +48,7 @@ void play_camera_impact(void *impactPos, s32 kind, s32 focusIndex)
         func_802D2B40(0x10);
         return;
     }
-    func_80268E6C(4, -10000);
+    call_effect_channel_handler(4, -10000);
     init_effect_channel(0, 0);
     init_effect_channel(1, 0);
     if (gUnderwater) {

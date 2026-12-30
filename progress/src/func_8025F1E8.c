@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK update_input_state();                            /* extern */
-M2C_UNK func_8025F250();                            /* extern */
+M2C_UNK update_menu_cursor_and_selection();                            /* extern */
 M2C_UNK drawMenuScreen();                            /* extern */
 extern M2C_UNK D_25EB34;
 extern M2C_UNK D_25FB40;
@@ -24,7 +24,7 @@ extern M2C_UNK *D_80074C44;
 
 void func_8025F1E8(void) {
     update_input_state();
-    func_8025F250();
+    update_menu_cursor_and_selection();
     drawMenuScreen();
     if (gInputPressed & 0x2000) {
         D_80074C44 = &D_25EB34;

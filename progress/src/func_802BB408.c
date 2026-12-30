@@ -81,8 +81,8 @@ typedef struct {
     s32 unk18;
 } S_802BB408_2DBD0;
 
-void func_80234CDC(void);
-s32 func_80234CE8(Vec3_802BB408 *, f32);
+void reset_contact_entry_count(void);
+s32 begin_contact_query(Vec3_802BB408 *, f32);
 s32 func_8023641C(Vec3_802BB408 *, f32);
 void transform_vec3(f32 *, f32 *, void *);
 
@@ -163,7 +163,7 @@ void func_802BB408(void)
         gContacts.unkB0 = 0;
         gContacts.unk370 = 0;
     }
-    func_80234CDC();
+    reset_contact_entry_count();
     s = &gCameraSweep;
     r = &gCamera;
     b = &D_8007BE20;
@@ -175,7 +175,7 @@ void func_802BB408(void)
     b->y = r->unk28 + d.y;
     b->z = r->unk2C + d.z;
     D_8007BDDC = __builtin_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z) + *(f32 *)0x217FA4;
-    func_80234CE8(b, D_8007BDDC);
+    begin_contact_query(b, D_8007BDDC);
     func_8023641C(b, D_8007BDDC);
     s->unk04 = r->unk24;
     s->unk08 = r->unk28;

@@ -1,6 +1,6 @@
 s32 playSound(s32, void *, s32);
 s32 stop_sound_voice(s32);
-s32 func_8026E4CC(void *, s32);
+s32 register_actor_spawn(void *, s32);
 extern s32 D_80052770;
 typedef struct 
 {
@@ -54,7 +54,7 @@ void func_80253984(void *arg0)
         *((s32 *) ((char *) temp_s1)) = 2;
         *((s32 *) (((char *) temp_s1) + 0x14)) = playSound(0x1C9, temp_s0 + 0x24, 1);
         *((u16 *) (((char *) temp_s0) + 0x7E)) &= 0xFFFE;
-        func_8026E4CC(temp_s0, 0x7F);
+        register_actor_spawn(temp_s0, 0x7F);
         return;
       }
     }

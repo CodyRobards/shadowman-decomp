@@ -44,28 +44,35 @@ extern s32 gFrameTicks;
 extern Room258170 *gCurrentLevel;
 extern s32 gObjectList;
 s32 set_active_model(s32, s32, s32);
-void func_8026E4CC(Actor258170 *, s32);
+void register_actor_spawn(Actor258170 *, s32);
 
-void func_80258170(Event258170 *ev) {
-    Actor258170 *actor = ev->actor;
-    Target258170 *target = ev->target;
+/**
+ * Event-driven lift actor update. State 0 finds the room's large box (over 1000 wide/deep) while
+ * temporarily activating the actor's room model, records its height (raised by 196 for event 0x15E)
+ * and either snaps to the target height or waits. State 1 registers the actor's spawn point once its
+ * timer fires. State 2 eases the actor and its box toward the target height over successive frame
+ * ticks.
+ */
+void update_lift_actor(Event258170 *event) {
+    Actor258170 *actor = event->actor;
+    Target258170 *target = event->target;
     Lift258170 *lift = actor->lift;
 
-    s32 i;
+    s32 boxIndex;
 
     switch (lift->state) {
     case 0: {
-        Room258170 *old;
+        Room258170 *savedLevel;
         Box258170 *box;
         lift->state = 1;
         lift->startY = actor->y;
-        old = gCurrentLevel;
+        savedLevel = gCurrentLevel;
         if (set_active_model(gObjectList, actor->room, 0) != 0) {
-box = gCurrentLevel->boxes; i = 0; if (gCurrentLevel->numBoxes > 0) do { if ((*box).type == 2) {
+box = gCurrentLevel->boxes; boxIndex = 0; if (gCurrentLevel->numBoxes > 0) do { if ((*box).type == 2) {
  f32 dx = (*box).x1 - (*box).x0; f32 dz = (*box).z1 - (*box).z0;
- if (dx > 1000.0f && dz > 1000.0f) { lift->box = &(*box); } }box++; i++; } while (i < gCurrentLevel->numBoxes);
-            gCurrentLevel = old;
-            if (ev->id == 0x15E) {
+ if (dx > 1000.0f && dz > 1000.0f) { lift->box = &(*box); } }box++; boxIndex++; } while (boxIndex < gCurrentLevel->numBoxes);
+            gCurrentLevel = savedLevel;
+            if (event->id == 0x15E) {
                 lift->box->y = actor->y + 196.0f;
             }
             lift->boxY = lift->box->y;
@@ -82,38 +89,38 @@ box = gCurrentLevel->boxes; i = 0; if (gCurrentLevel->numBoxes > 0) do { if ((*b
     }
     case 1:
         if (actor->timer == 1) {
-            func_8026E4CC(actor, 0x7F);
+            register_actor_spawn(actor, 0x7F);
             lift->offset = 0.0f;
             lift->speed = 0.0f;
             lift->state = 2;
         }
         break;
     case 2: {
-        for (i = gFrameTicks; i != 0; i--) {
-            f32 d;
+        for (boxIndex = gFrameTicks; boxIndex != 0; boxIndex--) {
+            f32 heightDiff;
             if (lift->state == 3) {
                 break;
             }
-            d = target->height - lift->offset;
-            if (fabsf(d) > 2.0f) {
-                d *= 0.015625f;
-                if (d < 0.0f) {
-                    if (d < -5.0f) {
-                        d = -5.0f;
+            heightDiff = target->height - lift->offset;
+            if (fabsf(heightDiff) > 2.0f) {
+                heightDiff *= 0.015625f;
+                if (heightDiff < 0.0f) {
+                    if (heightDiff < -5.0f) {
+                        heightDiff = -5.0f;
                     }
-                    if (d < lift->speed) {
+                    if (heightDiff < lift->speed) {
                         lift->speed -= 0.02f;
                     } else {
-                        lift->speed = d;
+                        lift->speed = heightDiff;
                     }
                 } else {
-                    if (d > 5.0f) {
-                        d = 5.0f;
+                    if (heightDiff > 5.0f) {
+                        heightDiff = 5.0f;
                     }
-                    if (d > lift->speed) {
+                    if (heightDiff > lift->speed) {
                         lift->speed += 0.02f;
                     } else {
-                        lift->speed = d;
+                        lift->speed = heightDiff;
                     }
                 }
                 lift->offset += lift->speed;

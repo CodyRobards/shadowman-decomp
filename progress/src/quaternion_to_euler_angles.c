@@ -3,7 +3,7 @@ typedef struct { f32 x, y, z; } Vec3f;
 f32 func_8011B7E0(f32, f32);
 f64 sqrt(f64);
 
-void func_8023FC14(Quat *q, Vec3f *out, s32 order) {
+void quaternion_to_euler_angles(Quat *q, Vec3f *out, s32 order) {
     f32 w, x, y, z;
     f32 ww, xx, yy, zz, xy, yz, zx, xw, yw, zw;
     f32 n, n2;

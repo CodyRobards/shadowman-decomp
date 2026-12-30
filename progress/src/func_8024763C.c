@@ -4,7 +4,7 @@ typedef struct { s32 active; u8 pad_4[0x24]; Vec3_8024763C vel; } Shot_8024763C;
 extern void trace_line_mode1(f32 *, f32 *, f32);
 extern s32 D_8002DC4C;
 extern s32 gTraceResult;
-extern u16 D_8003A4F4[];
+extern u16 gCameraMotionTable[];
 extern u8 gCamera[];
 
 void func_8024763C(void *arg0) {
@@ -38,8 +38,8 @@ void func_8024763C(void *arg0) {
             {
                 s32 mask = ~0x40;
                 D_8002DC4C = 0;
-                D_8003A4F4[0x378 / 2] &= mask;
-                D_8003A4F4[0x7A0 / 2] &= mask;
+                gCameraMotionTable[0x378 / 2] &= mask;
+                gCameraMotionTable[0x7A0 / 2] &= mask;
             }
         }
     }

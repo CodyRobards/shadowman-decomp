@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 playSound(s16, s32, s32);    /* extern */
 void draw_loaded_object_quad(f32, f32, f32, f32, u8, s32, void *); /* extern */
-M2C_UNK func_8023567C(M2C_UNK *, f32);          /* extern */
+M2C_UNK sweep_with_collision_response(M2C_UNK *, f32);          /* extern */
 M2C_UNK push_view_matrix(f32 *);                       /* extern */
 M2C_UNK pop_view_matrix(void *);                      /* extern */
 M2C_UNK multiply_3x4_matrices(void *, M2C_UNK *, void *);   /* extern */
@@ -75,7 +75,7 @@ extern u16 D_8002D426;
 extern M2C_UNK gActorSlots;
 extern s32 D_80030E34;
 extern M2C_UNK gMotionAccum;
-extern M2C_UNK D_8003A4F4;
+extern M2C_UNK gCameraMotionTable;
 extern s32 D_80044E8C;
 extern f32 D_80044E94;
 extern u16 D_80044E98;
@@ -357,7 +357,7 @@ void func_802BE3D8(void) {
     if (gCamera.slot != -1) {
         if (gUpdateFlags & 1) {
             {
-                s32 *p = (s32 *)&D_8003A4F4;
+                s32 *p = (s32 *)&gCameraMotionTable;
                 p[0x2C1] = 0;
                 p[0x2CF] = 0;
             }
@@ -456,7 +456,7 @@ block_19:
             }
             func_802BB408();
             temp_f20 = 0.0f;
-            func_8023567C(&gCameraSweep, temp_f20);
+            sweep_with_collision_response(&gCameraSweep, temp_f20);
             func_802BAB68();
             func_802BE0A8(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             if (D_8007DB9B == 0) {

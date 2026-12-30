@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK retire_actor(void *);                      /* extern */
-M2C_UNK func_80268E6C(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_8026E4CC(s32, M2C_UNK);                /* extern */
+M2C_UNK call_effect_channel_handler(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK register_actor_spawn(s32, M2C_UNK);                /* extern */
 s32 find_object_spawn_arg(s32);                             /* extern */
 extern u16 gCameraMotionMode;
 extern M2C_UNK gCameraPos;
@@ -27,8 +27,8 @@ void func_802607CC(void *arg0) {
     if (!(gCameraMotionMode & 4) && (find_object_spawn_arg(temp_s0) == -1)) {
         playSound(0xEC, &gCameraPos, 0);
         retire_actor(arg0);
-        func_80268E6C(8, 1);
-        do { func_8026E4CC(temp_s0, 0); } while (0);
+        call_effect_channel_handler(8, 1);
+        do { register_actor_spawn(temp_s0, 0); } while (0);
     }
 }
 

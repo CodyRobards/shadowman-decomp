@@ -39,64 +39,72 @@ static inline void rot65B68(Vec65B68 *out, f32 (*m)[3], Vec65B68 *in) {
     out->z = z;
 }
 
-void spawn_aimed_effect_for_channel(s32 arg0) {
-    Vec65B68 dir;
-    Vec65B68 pos;
-    Vec65B68 vel;
-    Vec65B68 first;
-    Vec65B68 second;
+/**
+ * Spawns this channel's aimed effect. It builds the spawn position from the camera-motion point for
+ * channel 0 or 1, aims the effect at the alt-view aim point, at the channel's aim target, or straight
+ * ahead of the camera, then trace-sweeps so a hit snaps the spawn point onto the struck surface. On a
+ * successful spawn it starts the effect channel, clears its flag byte, sets D_80030E58 and queues
+ * camera command 3; if the spawn fails it plays the fallback sound (index 0x44) at the camera
+ * position.
+ */
+void spawn_aimed_effect_for_channel(s32 channel) {
+    Vec65B68 forwardDir;
+    Vec65B68 spawnPos;
+    Vec65B68 velocity;
+    Vec65B68 zeroOffset0;
+    Vec65B68 zeroOffset1;
     f32 speed;
 
-    setMem(&first, 0, 0xC);
-    setMem(&second, 0, 0xC);
-    switch (arg0) {
+    setMem(&zeroOffset0, 0, 0xC);
+    setMem(&zeroOffset1, 0, 0xC);
+    switch (channel) {
     case 0:
-        dir = first;
-        transform_motion_point(&gCameraMotion, 9, gChannel0EffectOffset, &pos);
+        forwardDir = zeroOffset0;
+        transform_motion_point(&gCameraMotion, 9, gChannel0EffectOffset, &spawnPos);
         break;
     case 1:
-        dir = second;
-        transform_motion_point(&gCameraMotion, 0xD, gChannel1EffectOffset, &pos);
+        forwardDir = zeroOffset1;
+        transform_motion_point(&gCameraMotion, 0xD, gChannel1EffectOffset, &spawnPos);
         break;
     }
     speed = *(f32 *)0x20DEC8;
-    dir.x = 0.0f;
-    dir.y = 0.0f;
-    dir.z = speed;
+    forwardDir.x = 0.0f;
+    forwardDir.y = 0.0f;
+    forwardDir.z = speed;
     if (gAltViewActive != 0) {
-        pos = *gView;
-        offset_in_view_space(&pos.x, arg0);
-        vel.x = gAimTargetPoint.x - pos.x;
-        vel.y = gAimTargetPoint.y - pos.y;
-        vel.z = gAimTargetPoint.z - pos.z;
-    } else if (gAimTargets[arg0] != 0) {
-        get_aim_direction(arg0, &vel, &pos);
-        vel.x *= speed;
-        vel.y *= speed;
-        vel.z *= speed;
+        spawnPos = *gView;
+        offset_in_view_space(&spawnPos.x, channel);
+        velocity.x = gAimTargetPoint.x - spawnPos.x;
+        velocity.y = gAimTargetPoint.y - spawnPos.y;
+        velocity.z = gAimTargetPoint.z - spawnPos.z;
+    } else if (gAimTargets[channel] != 0) {
+        get_aim_direction(channel, &velocity, &spawnPos);
+        velocity.x *= speed;
+        velocity.y *= speed;
+        velocity.z *= speed;
     } else {
-        rot65B68(&vel, gCameraMatrix, &dir);
+        rot65B68(&velocity, gCameraMatrix, &forwardDir);
     }
     if (!(gCameraMotion.table[gCameraMotion.idx].flags & 0x20)) {
         gTraceMode = 3;
         if (D_800458F0 != 0) {
-            trace_sweep(gCamera, &pos, 1.0f);
+            trace_sweep(gCamera, &spawnPos, 1.0f);
         } else {
-            trace_sweep(gCameraPos, &pos, 1.0f);
+            trace_sweep(gCameraPos, &spawnPos, 1.0f);
         }
         if (gSweepState.active != 0) {
-            pos.x = gSweepState.x;
-            pos.y = gSweepState.y;
-            pos.z = gSweepState.z;
+            spawnPos.x = gSweepState.x;
+            spawnPos.y = gSweepState.y;
+            spawnPos.z = gSweepState.z;
         }
     }
-    if (spawn_effect_at(&pos, &vel, D_2179CC, 0, 0, 0) != 0) {
-        f32 temp;
-        init_effect_channel(arg0, 1);
-        set_effect_channel_flag(arg0, 0);
-        temp = *(f32 *)0x20DECC;
+    if (spawn_effect_at(&spawnPos, &velocity, D_2179CC, 0, 0, 0) != 0) {
+        f32 shakeAmount;
+        init_effect_channel(channel, 1);
+        set_effect_channel_flag(channel, 0);
+        shakeAmount = *(f32 *)0x20DECC;
         D_80030E58 = 1;
-        queue_camera_command(3, temp, temp, 0);
+        queue_camera_command(3, shakeAmount, shakeAmount, 0);
         return;
     }
     if (func_80108B30() == 0) {

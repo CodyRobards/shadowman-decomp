@@ -9,11 +9,11 @@ extern char gCamera[];
 #define D_218820 (*(f32 *)0x218820)
 void start_motion(void *, void *, s32, s32, s32, s32);
 int get_state_value(int);
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 void init_effect_channel(s32, s32);
 
 void func_802CDCFC(void) {
-    func_80268E6C(4, -0x2710);
+    call_effect_channel_handler(4, -0x2710);
     init_effect_channel(1, 0);
     if (gLevels[gLevelId].v == 0) {
         if ((gInputHeld & 0xA00) == 0x200) {

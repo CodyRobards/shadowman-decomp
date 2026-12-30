@@ -1,4 +1,4 @@
-s32 func_802244AC(void *, s32);
+s32 project_and_draw_model(void *, s32);
 s32 func_802383C0(void);
 s32 push_view_matrix(s32);
 s32 pop_view_matrix(s32);
@@ -24,9 +24,9 @@ void draw_object_model(void *arg0) {
     temp_a0 = *(s32 *)((char *)arg0 + 0x80);
     gLoadedObject = temp_a0;
     if (flag) {
-        func_802244AC(arg0, 1);
+        project_and_draw_model(arg0, 1);
     } else {
-        func_802244AC(arg0, 0);
+        project_and_draw_model(arg0, 0);
     }
     pop_view_matrix(gView + 0x3C);
 }

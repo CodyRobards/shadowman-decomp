@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSound(M2C_UNK, void *, M2C_UNK);    /* extern */
 M2C_UNK send_nearby_actors_to_node(void *, f32);             /* extern */
-M2C_UNK func_8026E4CC(void *, M2C_UNK);             /* extern */
+M2C_UNK register_actor_spawn(void *, M2C_UNK);             /* extern */
 extern f32 gFrameDelta;
 
 typedef struct { s32 w[3]; } __repair_words3;
@@ -56,7 +56,7 @@ state0:
 state1:
     M2C_FIELD(temp_s0, __repair_words3 *, 0x24) = *(__repair_words3 *) ((s8 *) temp_s1 + 0x10);
     if (M2C_FIELD(temp_s0, s16 *, 0x7A) == temp_v1) {
-        func_8026E4CC(temp_s0, 0x7F);
+        register_actor_spawn(temp_s0, 0x7F);
         ((PtrRec_temp_s1 *) temp_s1)->f0 = 2;
         playSound(-1, temp_s0 + 0x24, 0);
     }

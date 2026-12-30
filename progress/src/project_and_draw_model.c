@@ -1,4 +1,4 @@
-void func_80223F4C();
+void draw_model_with_view_matrix();
 void func_80224240();
 void func_802245B8();
 s32 transform_and_project_vertices();
@@ -16,7 +16,7 @@ typedef struct {
     Rec *m64;
 } Obj;
 
-void func_802244AC(Obj *arg0, s32 arg1) {
+void project_and_draw_model(Obj *arg0, s32 arg1) {
     Rec *r = arg0->m64;
     s16 i;
 
@@ -29,7 +29,7 @@ void func_802244AC(Obj *arg0, s32 arg1) {
             return;
         }
         if (*(u16 *)((u8 *)r + 0x3C) & 4) {
-            func_80223F4C(arg0, arg1 & 0xFF);
+            draw_model_with_view_matrix(arg0, arg1 & 0xFF);
             return;
         }
         for (i = 0; i < 0xC; i++) {

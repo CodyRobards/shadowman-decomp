@@ -18,11 +18,10 @@ extern f32 gCameraPosY;
 extern void *D_8007B1A0;
 
 /**
- * Builds a weighted list of candidate entries for this actor and picks one
- * at random from it. The three weight bytes at actor+0x120 decide which
- * group a random roll falls in; the group offered depends on whether the
- * actor is beyond its weapon's range and on the camera height. Falls back
- * to a fixed default entry when no candidate qualifies.
+ * Builds a weighted list of candidate entries for this actor and picks one at random from it. The
+ * three weight bytes at actor+0x120 decide which group a random roll falls in; the group offered
+ * depends on whether the actor is beyond its weapon's range and on the camera height. Falls back to a
+ * fixed default entry when no candidate qualifies.
  */
 s32 *pick_weighted_candidate_entry(void *actor) {
     s32 candidates[0x50 / sizeof(s32)];

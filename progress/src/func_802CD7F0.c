@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 get_state_value(M2C_UNK);                         /* extern */
-M2C_UNK func_80268E6C(M2C_UNK, s32);                /* extern */
+M2C_UNK call_effect_channel_handler(M2C_UNK, s32);                /* extern */
 M2C_UNK init_effect_channel(s32, M2C_UNK);                /* extern */
 M2C_UNK set_effect_channel_flag(s32, M2C_UNK);                /* extern */
 s32 get_effect_index(s32);                             /* extern */
@@ -27,6 +27,6 @@ void func_802CD7F0(s32 arg0) {
         init_effect_channel(arg0, 1);
         set_effect_channel_flag(arg0, -1);
     }
-    func_80268E6C(4, (s32) temp_fs0);
+    call_effect_channel_handler(4, (s32) temp_fs0);
 }
 

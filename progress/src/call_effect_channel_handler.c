@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gContactEntryCount;
 
-void func_80234CDC(void) {
-    gContactEntryCount = 0;
+extern int (*D_80030EE0[])();
+void call_effect_channel_handler(s32 arg0, M2C_UNK arg1) {
+    D_80030EE0[arg0](arg1);
 }
 

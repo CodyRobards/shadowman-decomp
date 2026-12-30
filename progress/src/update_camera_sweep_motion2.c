@@ -27,7 +27,7 @@ extern u8 gCamera[];
 extern u8 gCameraMotion[];
 
 void start_motion(void *, void *, s32, s32, s32, s32);
-s32 func_802C9C58(void);
+s32 update_contact_camera_effects(void);
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
 f32 func_802C880C(s32);
 f32 func_802CA6E0(Vec3 *);
@@ -127,7 +127,7 @@ void update_camera_sweep_motion2(void)
     if (actorSlots[2] != 0 || D_8002DBE8 != 0) {
         start_motion(gCamera, gCameraMotion, 0x1A, 0xA, 0x28, 2);
     }
-    if (func_802C9C58() == 0) {
+    if (update_contact_camera_effects() == 0) {
         start_motion(gCamera, gCameraMotion, 0x12, 0xA, 0x28, 2);
     }
 }

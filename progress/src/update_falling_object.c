@@ -22,7 +22,7 @@ void spawnEffect(Vec3 *, Vec3 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 void func_802D2240(f32);
 s32 playSound(s32, Vec3 *, s32);
 
-void func_8025AAE4(DropArg *arg0) {
+void update_falling_object(DropArg *arg0) {
     s32 delays[7] = { 0x107, 0x10C, 0x23E, 6, 0x110, 7, 0x14E };
     Vec3 off;
     DropObj *obj;

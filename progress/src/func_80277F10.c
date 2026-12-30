@@ -4,7 +4,7 @@ extern s32 gView;
 extern s32 gBody;
 extern s32 gLoadedObject;
 extern void *D_80045A40;
-s32 func_802244AC(void *, s32);
+s32 project_and_draw_model(void *, s32);
 s32 func_802383C0(void *);
 s32 push_view_matrix(s32);
 s32 pop_view_matrix(s32);
@@ -43,7 +43,7 @@ void func_80277F10(void) {
         a0 = (f32 *)(gView + 0x3C);
         multiply_3x4_matrices(a0, s2, a0);
         gLoadedObject = s1->field_80;
-        func_802244AC(s1, 1);
+        project_and_draw_model(s1, 1);
         pop_view_matrix(gView + 0x3C);
     }
 }

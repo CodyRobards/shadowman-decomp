@@ -30,7 +30,7 @@ f32 distance_between_points(void *, Vec *);
 void send_nearby_actors_to_node(Obj *, f32);
 u8 flagged_actor_within_dist(Obj *, f32);
 void func_8025A340(Arg *);
-void func_8026E4CC(Obj *, s32);
+void register_actor_spawn(Obj *, s32);
 void playSound(s32, Vec *, s32);
 extern char gCameraPos[];
 extern f32 gFrameDelta;
@@ -41,7 +41,7 @@ extern f32 gFrameDelta;
 /*
  * Raise/lower mechanism driven by camera proximity. State 0 seeds pos and the
  * anchor pair from the spawn info and velocity; 1-2 run the intro animation
- * (unk7A == 1 fires func_8026E4CC, frame 0 sets mode 2); 3 waits until the
+ * (unk7A == 1 fires register_actor_spawn, frame 0 sets mode 2); 3 waits until the
  * camera is within RO(0x203210) of pos and plays sound 0x180 (type 0xF1 only);
  * 4 raises home.y to a.y; 5 waits for the camera to back off past RO(0x203214);
  * 6 lowers home.y to b.y, playing sound 0x17F on touchdown and returning to 3,
@@ -82,7 +82,7 @@ void update_rising_mechanism(Arg *arg0)
         break;
     case 1:
         if (obj->unk7A == 1) {
-            func_8026E4CC(obj, 0x7F);
+            register_actor_spawn(obj, 0x7F);
             s->state = 2;
         }
         break;

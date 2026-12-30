@@ -17,7 +17,7 @@ extern s32 gOverlayEffectAngle;
 extern s32 D_80052770;
 s32 play_sound_at(void *, s32, s32);
 void stop_sound(s32);
-void func_8026E4CC(O2 *, s32);
+void register_actor_spawn(O2 *, s32);
 
 void func_8024EB78(A *arg0) {
     O2 *o;
@@ -51,7 +51,7 @@ void func_8024EB78(A *arg0) {
         }
         break;
     case 2:
-        func_8026E4CC(o, 0x7F);
+        register_actor_spawn(o, 0x7F);
         o->st = t;
         break;
     default:

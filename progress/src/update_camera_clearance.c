@@ -34,7 +34,7 @@ s32 func_80108B30(void);
 void func_80109DB4(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void trace_sweep(void *, Vec3 *, f32);
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 void spawn_effect_actor(f32, MotionState *, s32, s32);
 void spawn_effect_once(s32, s32);
 void sweep_camera_floor(void);
@@ -121,7 +121,7 @@ void update_camera_clearance(void)
                     } else {
                         if (func_80108B30() == 0) {
                             func_80109DB4(0);
-                            func_80268E6C(1, -1000);
+                            call_effect_channel_handler(1, -1000);
                         }
                         spawn_effect_actor(longLife, loopAnim, 9, 0);
                         spawn_effect_actor(longLife, loopAnim, 0xD, 0);

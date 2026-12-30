@@ -1,5 +1,5 @@
 s8 *setMem(s8 *, s8, s32);
-void func_802244AC(void *, s32);
+void project_and_draw_model(void *, s32);
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
 s32 multiply_3x4_matrices(s32, void *, s32);
@@ -66,7 +66,7 @@ void draw_object(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     push_view_matrix((f32 *) (gView + 0x3C));
     temp_a0_2 = (void *) (gView + 0x3C);
     multiply_3x4_matrices(gView + 0x3C, temp_s1, gView + 0x3C);
-    func_802244AC(arg0, 1);
+    project_and_draw_model(arg0, 1);
     pop_view_matrix((f32 *) (gView + 0x3C));
   }
 }

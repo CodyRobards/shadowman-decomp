@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80268E6C(M2C_UNK, s32);                /* extern */
+M2C_UNK call_effect_channel_handler(M2C_UNK, s32);                /* extern */
 
 void apply_camera_impulse(s32 arg0) {
-    func_80268E6C(1, -arg0);
+    call_effect_channel_handler(1, -arg0);
 }
 

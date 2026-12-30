@@ -2,7 +2,7 @@
 void playSound(s32, void *, s32);
 void transformVector(f32, f32, f32, f32 *, void *);
 void send_nearby_actors_to_node(void *, f32);
-void func_8026E4CC(void *, s32);
+void register_actor_spawn(void *, s32);
 extern s32 gFrameTicks;
 void func_8025B49C(void *arg0) {
     f32 sp[3];
@@ -34,7 +34,7 @@ void func_8025B49C(void *arg0) {
             M2C_FIELD(temp_s1, s32 *, 0) = 2;
             M2C_FIELD(temp_s1, s32 *, 4) = M2C_FIELD(temp_s0, s16 *, 0x7C);
             playSound(0x170, (u8 *)temp_s0 + 0x24, 0);
-            func_8026E4CC(temp_s0, 0x7F);
+            register_actor_spawn(temp_s0, 0x7F);
             return;
         }
         break;

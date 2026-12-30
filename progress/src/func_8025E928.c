@@ -37,7 +37,7 @@ extern s16 gQueuedInput;
 extern s32 gInputPressed;
 extern Unk2DBD0 gActorSlots[];
 void func_802255C0(void);
-void func_80268E6C(s32, s32);
+void call_effect_channel_handler(s32, s32);
 void set_slot_actor(s32, s32);
 void request_actor_scene(s32, s32, s32);
 void func_8025E928(void)
@@ -48,7 +48,7 @@ void func_8025E928(void)
   func_802255C0();
   D_8002C1BC = 1;
   D_80052778 = D_80074C44;
-  func_80268E6C(4, -0x7530);
+  call_effect_channel_handler(4, -0x7530);
   if (D_80030630[menuActorEntry[0]].unk0 != D_8002DBD4)
   {
     if (menuActorEntry[0] == (-1))

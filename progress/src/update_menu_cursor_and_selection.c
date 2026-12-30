@@ -1,7 +1,7 @@
 extern void set_slot_actor();
 extern void request_actor_scene(s32, s32, s32);
 extern void init_effect_channel(s32, s32);
-extern void func_80268E6C(s32, s32);
+extern void call_effect_channel_handler(s32, s32);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern s32 D_25D6EC;
 extern s32 D_25EB34;
@@ -27,7 +27,14 @@ extern s8 D_80075F22;
 extern u8 gEffectState[];
 typedef struct { u8 pad[2]; u8 flag; u8 rest[25]; } Ent;
 extern Ent menuEntries[];
-void func_8025F250(void)
+/**
+ * Menu-frame input handling between update_input_state and drawMenuScreen: d-pad bits move a 4-column
+ * by 5-row cursor (and the linear selection index) with wraparound, and an action button (bits 8-10)
+ * confirms the selection — for entries below 0x11 with a set flag it records the choice, queues actor
+ * slots, swaps actors/scenes, starts the camera motion and effect channel, and clears input; selection
+ * 0x13 instead only sets the alternate transition pointers.
+ */
+void update_menu_cursor_and_selection(void)
 {
   if (gInputPressed & 4) {
     if (menuCursorCol != 0) { menuCursorCol -= 1; menuSelection -= 1; }
@@ -48,9 +55,9 @@ void func_8025F250(void)
       if (menuEntries[menuSelection].flag != 0) {
         D_80031114 = menuSelection;
         {
-          u8 *p = gActorSlots;
-          gQueuedActors.a = *(s32 *)(p + 4);
-          gQueuedActors.b = *(s32 *)(p + 0x14);
+          u8 *actorSlotsBase = gActorSlots;
+          gQueuedActors.a = *(s32 *)(actorSlotsBase + 4);
+          gQueuedActors.b = *(s32 *)(actorSlotsBase + 0x14);
         }
         set_slot_actor(-1, 1);
         request_actor_scene(-1, 1, 0);
@@ -69,7 +76,7 @@ void func_8025F250(void)
         gEffectState[0x20] = 1;
         gQueuedInput = 0;
         gInputPressed = 0;
-        func_80268E6C(4, -0x7530);
+        call_effect_channel_handler(4, -0x7530);
         D_80074C44 = &D_25D6EC;
         D_8002C1BC = 1;
         D_80052778 = &D_25FB40;
