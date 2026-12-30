@@ -19,7 +19,7 @@ void set_level_spawn_arg_at(void *, s32);
 void set_object_spawn_arg(void *, s32);
 void playSound(s32, void *, s32);
 
-void func_80255F0C(Obj *arg0) {
+void advance_triggered_object_state(Obj *arg0) {
     Mid *m = arg0->mid;
     Inner *a = m->f6C;
 

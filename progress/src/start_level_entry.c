@@ -8,7 +8,7 @@ extern s32 gCurrentActorIndex;
 extern s32 D_80045B64[];
 extern char gLevelArchive[];
 extern s32 gLevelId;
-extern s32 D_8007C2F8;
+extern s32 gBodyVariantMode;
 extern void *D_8007C324;
 extern s8 D_8007C328;
 extern u16 gAssetId;
@@ -46,7 +46,7 @@ void start_level_entry(s32 entryIndex) {
     gLevelEntryPending = 1;
     D_8007C328 = 0;
     if (entryIndex >= 0) {
-        D_8007C2F8 = 1;
+        gBodyVariantMode = 1;
         entriesBase = D_80045B64[gLevelId];
         entry = (LevelScriptEntry *)(entryIndex * sizeof(LevelScriptEntry) + entriesBase);
         entryCallback = (s32 (*)(void *))entry->callback;

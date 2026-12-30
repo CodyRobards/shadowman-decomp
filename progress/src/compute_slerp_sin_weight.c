@@ -1,4 +1,4 @@
-f32 func_8023F2B0(f32 x, f32 y)
+f32 compute_slerp_sin_weight(f32 x, f32 y)
 {
   f32 y2 = y * y;
   f32 x2 = x * x;

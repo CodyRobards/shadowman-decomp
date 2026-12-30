@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSound();
-s32 func_80255F0C();
+s32 advance_triggered_object_state();
 s32 func_8025B644();
 extern s32 gObjectListHeads;
 
 /**
  * Scans the object list belonging to the caller's actor (list index byte at +0x71) for type-0x14F
  * objects whose x coordinate is within the threshold of the actor's x. For each in-range object it
- * plays sound 0x1B7 at the object's position if its inner state is 1, then calls func_80255F0C on it
+ * plays sound 0x1B7 at the object's position if its inner state is 1, then calls advance_triggered_object_state on it
  * to advance that inner state.
  */
 void trigger_nearby_type_014f_objects(void *self) {
@@ -41,7 +41,7 @@ void trigger_nearby_type_014f_objects(void *self) {
                     if (*M2C_FIELD(otherMid, s32 **, 0x6C) == 1) {
                         playSound(0x1B7, otherMid + 0x24, 0);
                     }
-                    func_80255F0C(object);
+                    advance_triggered_object_state(object);
                 }
             }
             object = M2C_FIELD(object, void **, 0);

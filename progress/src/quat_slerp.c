@@ -1,4 +1,4 @@
-f32 func_8023F2B0(f32, f32);
+f32 compute_slerp_sin_weight(f32, f32);
 
 typedef struct { f32 x, y, z, w; } Quat;
 
@@ -48,8 +48,8 @@ void quat_slerp(Quat *start, Quat *end, Quat *result, f32 blend)
     }
     sinSq = one - dot * dot;
     if (sinSq > *(f32 *)0x2026A4) {
-        weightEnd = func_8023F2B0(sinSq, blend);
-        weightStart = func_8023F2B0(sinSq, one - blend);
+        weightEnd = compute_slerp_sin_weight(sinSq, blend);
+        weightStart = compute_slerp_sin_weight(sinSq, one - blend);
         normalizeScale = one / sqrtf(weightStart * weightStart + weightEnd * weightEnd + 2.0f * weightStart * weightEnd * dot);
         weightStart *= normalizeScale;
         weightEnd *= normalizeScale;

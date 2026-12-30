@@ -13,18 +13,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 sendMessage();
-extern s32 D_8002D1CC;
-extern char D_800596F0[];
+extern s32 gChannelCommandIndex;
+extern char gChannelCommandMessages[];
 extern char gSineOnOffState[];
 
 void func_8022B090(void) {
     char *__base_D_800596F0;
     s32 *temp_a1;
 
-    __base_D_800596F0 = D_800596F0;
-    temp_a1 = (D_8002D1CC * 0x18) + __base_D_800596F0;
+    __base_D_800596F0 = gChannelCommandMessages;
+    temp_a1 = (gChannelCommandIndex * 0x18) + __base_D_800596F0;
     *temp_a1 = 3;
     sendMessage(gSineOnOffState, temp_a1, 1);
-    D_8002D1CC = (D_8002D1CC + 1) % 3;
+    gChannelCommandIndex = (gChannelCommandIndex + 1) % 3;
 }
 

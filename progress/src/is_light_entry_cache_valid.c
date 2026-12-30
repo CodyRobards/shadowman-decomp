@@ -1,6 +1,6 @@
 extern void memBlockFree(s32);
 
-s32 func_80236FA0(void *arg0) {
+s32 is_light_entry_cache_valid(void *arg0) {
     if (*(s32 *)((u8 *)arg0 + 0x34) == 0) {
         return 0;
     }

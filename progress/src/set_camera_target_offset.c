@@ -6,7 +6,7 @@ typedef struct { s32 type; f32 val; u8 neg; } P;
 extern s32 D_8007BE5C;
 void set_camera_target_vectors(V3 *, V3 *);
 
-void func_802516A0(O *arg0) {
+void set_camera_target_offset(O *arg0) {
     V3 v;
     V3 o;
     E *e = arg0->e;

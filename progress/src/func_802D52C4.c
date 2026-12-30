@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8007C2F8;
+extern s32 gBodyVariantMode;
 
 void *func_802D52C4(void *arg0) {
-    D_8007C2F8 = M2C_FIELD(arg0, s32 *, 4);
+    gBodyVariantMode = M2C_FIELD(arg0, s32 *, 4);
     return arg0 + 8;
 }
 

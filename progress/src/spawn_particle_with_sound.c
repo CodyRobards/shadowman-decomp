@@ -1,3 +1,39 @@
 s32 play_sound_at(); f32 randomScaled(f32); s32 get_particle_frame_count(); void *spawn_particle(); extern char D_80036D38[];
-typedef struct { unsigned char p0[12]; float C; unsigned char p10[20]; float f24,f28,f2c; unsigned char p30[20]; int f44; unsigned char p48[4]; float f4c,f50,f54,f58,f5c; unsigned char p60[19]; signed char f73;} R;
-static const f32 zero_value=0.0f; void *spawn_particle_with_sound(s32 arg0,f32 arg1){f32 x; void *p; p=spawn_particle(arg0,0,D_80036D38); if(p){f32 y;f32 z; x=*(f32*)0x215DB0;y=*(f32*)0x215DB4;z=0.0f;((R*)p)->f73=0;((R*)p)->f4c=arg1;((R*)p)->f54=x;((R*)p)->C=x;((R*)p)->f50=y;((R*)p)->f2c=z;((R*)p)->f28=z;((R*)p)->f24=z;((R*)p)->f58=randomScaled((f32)(get_particle_frame_count(0x1d)-1));((R*)p)->f44=play_sound_at(p,0xff,0x104);((R*)p)->f5c=*(f32*)0x215DB8;}return p;}
+typedef struct { unsigned char p0[12]; float size; unsigned char p10[20]; float rotX,rotY,rotZ; unsigned char p30[20]; int sound; unsigned char p48[4]; float scale,duration,life,frame,drag; unsigned char p60[19]; signed char state;} R;
+static const f32 zero_value=0.0f;
+/**
+ * Spawn a particle from the fixed template at D_80036D38 at the given
+ * position (arg0, a 3-float position passed as s32 by the declaring
+ * callers), scaled by arg1, and start sound 0x104 at it (the returned
+ * handle is stored at particle+0x44). The particle gets the fixed
+ * size/life, duration and drag constants in ROM at 0x215DB0, 0x215DB4
+ * and 0x215DB8, zero rotation, and a random starting frame within
+ * template 0x1D's frame count. Returns the particle, or NULL when the
+ * pool is empty. Used by create_effect kinds 0, 12 and 13 (scales 1.0,
+ * 0.9 and 2.5) and the object particle spawners.
+ */
+void *spawn_particle_with_sound(s32 position, f32 scale)
+{
+    f32 sizeAndLife;
+    void *particle;
+    particle = spawn_particle(position, 0, D_80036D38);
+    if (particle) {
+        f32 duration;
+        f32 zeroAngle;
+        sizeAndLife = *(f32 *)0x215DB0;
+        duration = *(f32 *)0x215DB4;
+        zeroAngle = 0.0f;
+        ((R *)particle)->state = 0;
+        ((R *)particle)->scale = scale;
+        ((R *)particle)->life = sizeAndLife;
+        ((R *)particle)->size = sizeAndLife;
+        ((R *)particle)->duration = duration;
+        ((R *)particle)->rotZ = zeroAngle;
+        ((R *)particle)->rotY = zeroAngle;
+        ((R *)particle)->rotX = zeroAngle;
+        ((R *)particle)->frame = randomScaled((f32)(get_particle_frame_count(0x1D) - 1));
+        ((R *)particle)->sound = play_sound_at(particle, 0xff, 0x104);
+        ((R *)particle)->drag = *(f32 *)0x215DB8;
+    }
+    return particle;
+}

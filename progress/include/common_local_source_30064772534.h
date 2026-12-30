@@ -125,7 +125,7 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
-f32 func_8023F2B0(f32, f32);
+f32 compute_slerp_sin_weight(f32, f32);
 
 extern void (*jtbl_203008[])(void *);
 

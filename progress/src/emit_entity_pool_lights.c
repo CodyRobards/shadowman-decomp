@@ -7,7 +7,7 @@ extern s32 gSavedShadeCount;
 extern void func_80236E38(void *);
 extern void func_80236E74(void *);
 extern void func_80236EB0(void *);
-extern void func_80236EEC(void *);
+extern void animate_timed_pool_light(void *);
 extern void func_80237514(void *);
 extern void func_80237490(void *);
 extern void func_80237570(void *);
@@ -35,7 +35,7 @@ void emit_entity_pool_lights(void) {
                 case 0: func_80236E38(entry); break;
                 case 1: func_80236E74(entry); break;
                 case 2: func_80236EB0(entry); break;
-                case 3: func_80236EEC(entry); break;
+                case 3: animate_timed_pool_light(entry); break;
                 case 4: func_80237514(entry); break;
                 case 5: func_80237490(entry); break;
                 case 6: func_80237570(entry); break;

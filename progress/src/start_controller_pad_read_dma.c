@@ -1,4 +1,4 @@
-extern void func_8011412C(void);
+extern void build_pif_pad_read_request(void);
 extern void init_si_queue_and_wait(void);
 extern void releasePadReadLock(void);
 extern s32 __osSiRawStartDma(s32, void *);
@@ -13,7 +13,7 @@ s32 start_controller_pad_read_dma(s32 arg0) {
     init_si_queue_and_wait();
     flag = &gPifCommandType;
     if (*flag != 1) {
-        func_8011412C();
+        build_pif_pad_read_request();
         __osSiRawStartDma(1, &gPifRam);
         receiveMessage(arg0, 0, 1);
     }

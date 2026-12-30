@@ -1,4 +1,4 @@
-f32 func_8023F2B0(f32, f32);
+f32 compute_slerp_sin_weight(f32, f32);
 
 /**
  * Slerps between the identity quaternion and quat by fraction: the result
@@ -6,7 +6,7 @@ f32 func_8023F2B0(f32, f32);
  * along quat's axis. fraction <= 0 writes the identity quaternion and
  * fraction >= 1 copies quat. Near-identity quaternions (1 - scalar^2 at or
  * below the epsilon constant) fall back to linear weights; otherwise the
- * weights come from the sin(fraction * theta) polynomial in func_8023F2B0
+ * weights come from the sin(fraction * theta) polynomial in compute_slerp_sin_weight
  * and are normalised. The skeleton evaluator calls this per animation
  * frame to bake frame rotations from a keyframed quaternion.
  */
@@ -53,8 +53,8 @@ void quat_slerp_from_identity(f32 *quat, f32 *result, f32 fraction)
     }
     sinSquared = one - scalar * scalar;
     if (sinSquared > *(f32 *)0x2026B0) {
-        quatWeight = func_8023F2B0(sinSquared, fraction);
-        identityWeight = func_8023F2B0(sinSquared, one - fraction);
+        quatWeight = compute_slerp_sin_weight(sinSquared, fraction);
+        identityWeight = compute_slerp_sin_weight(sinSquared, one - fraction);
         normalizer = one / sqrtf(identityWeight * identityWeight + quatWeight * quatWeight + 2.0f * identityWeight * quatWeight * scalar);
         identityWeight *= normalizer;
         quatWeight *= normalizer;

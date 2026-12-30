@@ -23,27 +23,33 @@ typedef struct {
 extern u8 gPifRam[];
 extern Count gControllerCount;
 
-void parse_pif_status_responses(u8 *pattern, OSContStatus *data)
+/**
+ * Parses one 8-byte PIF response record per controller from gPifRam into OSContStatus entries: the
+ * error code comes from the top bits of rxsize, and only error-free records fill in the controller
+ * type (typel:typeh) and status. Bit i of *presentMask is set for each controller that responded
+ * without error.
+ */
+void parse_pif_status_responses(u8 *presentMask, OSContStatus *statuses)
 {
-    u8 *ptr;
-    __OSContRequesFormat requestformat;
-    int i;
-    u8 bits = 0;
+    u8 *pifResponse;
+    __OSContRequesFormat response;
+    int controller;
+    u8 presentControllers = 0;
 
-    ptr = gPifRam;
+    pifResponse = gPifRam;
 
-    for (i = 0; i < gControllerCount.count; i++, ptr += sizeof(requestformat), data++) {
-        do { do { requestformat = *((__OSContRequesFormat *)ptr); } while (0); } while (0);
-        data->errno = ((requestformat.rxsize & 0xC0) >> 4);
+    for (controller = 0; controller < gControllerCount.count; controller++, pifResponse += sizeof(response), statuses++) {
+        do { do { response = *((__OSContRequesFormat *)pifResponse); } while (0); } while (0);
+        statuses->errno = ((response.rxsize & 0xC0) >> 4);
 
-        if (data->errno != 0) {
+        if (statuses->errno != 0) {
             continue;
         }
 
-        data->type = (requestformat.typel << 8) | requestformat.typeh;
-        data->status = requestformat.status;
-        bits |= (1 << i);
+        statuses->type = (response.typel << 8) | response.typeh;
+        statuses->status = response.status;
+        presentControllers |= (1 << controller);
     }
-    *pattern = bits;
+    *presentMask = presentControllers;
 }
 
