@@ -1,50 +1,44 @@
-s32 classify_sphere_vs_frustum(f32 *);
-s32 get_sector_at_point();
-s32 set_active_model();
-extern s32 gRegionVisibleBits;
-extern s32 gActiveModelId;
-extern f32 gVisibilityRadiusScale;
-extern s32 gCurrentLevel;
-extern s32 gObjectList;
-extern f32 *gView;
+s32 func_8023193C(f32 *);
+s32 func_80232908();
+s32 func_802D0B28();
+extern s32 D_8002D2B0;
+extern s32 D_8002D2B4;
+extern f32 D_8002D2BC;
+extern s32 D_8005E9F0;
+extern s32 D_8005EA14;
+extern f32 *D_8005EA2C;
 
-/**
- * Tests whether a sphere at position with the given radius is visible, applying only the checks
- * selected by bits in checks: bit 1 distance from the camera scaled by gVisibilityRadiusScale, bit 2
- * frustum classification, and bit 4 sector visibility via the active model. Returns 1 if it passes
- * every enabled check, or 0 as soon as one fails.
- */
-s32 is_sphere_visible(f32 *position, f32 radius, s32 checks) {
-    f32 sphere[4];
-    f32 scaledRadius;
+s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
+    f32 sp10[4];
+    f32 r;
     f32 dx, dy, dz;
-    s32 sectorIndex;
+    s32 n;
 
-    if (checks & 1) {
-        scaledRadius = radius * gVisibilityRadiusScale;
-        dx = position[0] - gView[0];
-        dy = position[1] - gView[1];
-        dz = position[2] - gView[2];
-        if (scaledRadius * scaledRadius < dx * dx + dy * dy + dz * dz) {
+    if (arg2 & 1) {
+        r = arg1 * D_8002D2BC;
+        dx = arg0[0] - D_8005EA2C[0];
+        dy = arg0[1] - D_8005EA2C[1];
+        dz = arg0[2] - D_8005EA2C[2];
+        if (r * r < dx * dx + dy * dy + dz * dz) {
             return 0;
         }
     }
-    if (checks & 2) {
-        sphere[0] = position[0];
-        sphere[1] = position[1];
-        sphere[2] = position[2];
-        sphere[3] = radius;
-        if (classify_sphere_vs_frustum(sphere) & 1) {
+    if (arg2 & 2) {
+        sp10[0] = arg0[0];
+        sp10[1] = arg0[1];
+        sp10[2] = arg0[2];
+        sp10[3] = arg1;
+        if (func_8023193C(sp10) & 1) {
             return 0;
         }
     }
-    if ((checks & 4) && gCurrentLevel != 0 && gRegionVisibleBits != 0) {
-        if (set_active_model(gObjectList, gActiveModelId, 0) == 0) {
+    if ((arg2 & 4) && D_8005E9F0 != 0 && D_8002D2B0 != 0) {
+        if (func_802D0B28(D_8005EA14, D_8002D2B4, 0) == 0) {
             return 0;
         }
-        sectorIndex = get_sector_at_point(position);
-        if (*(u8 *)(gRegionVisibleBits + (sectorIndex >> 3)) == 0) {
-            if ((1 >> (sectorIndex & 7)) & 1) {
+        n = func_80232908(arg0);
+        if (*(u8 *)(D_8002D2B0 + (n >> 3)) == 0) {
+            if ((1 >> (n & 7)) & 1) {
                 return 0;
             }
         }
