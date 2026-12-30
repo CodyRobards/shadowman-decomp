@@ -165704,104 +165704,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a8af3040f1cf0fe1d4aea78e5d41ebb10fa958dabee9b4ce4c71957817e94cc2:16a89f58c89f7a564e2db31324553d93ab65ff3eecced4630889b35b6d249fd9"
  },
  {
-  "function": "start_scrolling_text",
-  "text": "Pointer-to-&D_80059670 forms (Rec* local, inline casts, field stores moved before/after the 80104980 call).\n410 for the pointer form (frame 0x20 correct, extra move $s2,$a0); 433 for named-temp forms (frame grows to 0x28, extra s3 save). Saved best 390 stays at revision 552338aa79c2f29991d9.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795490816.5326264,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Rechecked inherited saved candidate at 390. Tried replacing global pointer locals with direct Rec casts; yielded score 410, extra move $s2,$a0 and different frame allocation. Removing the apparent third arg from func_80221E98 tied at 390; removing func_80103878 args worsened. Declaring arg0 as s32 and arg1 as s32 with casts had no effect (410). Main residual starts with allocation target saving arg0 in $s1 and arg1 in $s0; saved source instead assigns arg0 to $s2 and arg1 to $s0, then address base of D_80059670 to $s1. Global word/byte load ordering also differs. No function C match.\nDirect Rec pointer casts, target_call_arity family, and widening arg1; no improvement over verified 390 saved baseline (direct casts/widening 410; call arity tie).\nTarget holds arg0 in $s1; saved draft allocates it to $s2 due to global base live ranges.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795569585.1727982,
-  "score_before": 410,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Saved best 390 unchanged. Tried this session: rewriting the D_80059670 accesses as direct casts of &D_80059670 with a temp for func_80104BC0's result (410, worse). Target saves arg0 in $s1 and arg1 in $s2 at the prologue and uses $s1 as the first-call argument; ours moves arg0 into $s2. Residual is argument register allocation around the first call. Next step: test a source form that keeps arg0 live across func_802D5B40 so GCC allocates it to $s1 (e.g. read arg0 into a local before the first call).",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795577638.0254288,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Saved candidate 552338aa79c2f29991d9 rechecked at score 390. Current baseline target expects arg0 preserved in $s1 and arg1 in $s0; best instead allocates arg0 to $s2, causing downstream register/order differences. Correcting func_80104BC0 to matched callee signature void(s32*,s32) and passing &arg0 worsened to 2019; volatile arg0 also worsened to 1320. Local repairs: reducing func_80103878 arity worsened to 650; changing func_80104980 first param width and declaration order tied with no diff change. Next step: experiment with a small local aggregate/struct parameter or temporary that forces arg0's address and live range while preserving the baseline call semantics, guided by the prologue target register assignment.\nBaseline score 390; corrected func_80104BC0 pointer signature and volatile arg0 both regressed; local arity/declaration tweaks no improvement.\nBest mismatch remains initial arg0 register allocation: target saves it as $s1, candidate moves it to $s2; later rows follow from that allocation.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795581054.4517353,
-  "score_before": 390,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Best stays 390 (92.0%), matching the saved best. Tried: direct global struct (410, worse); pointer record with the f32 read hoisted through a pc temp (390, same as best, no gain). Residual is register allocation: the target keeps arg0 in $s1 and the &D_80059670 base in $s2, while the candidate does the reverse, so the first differing row is the prologue save of $s1/$s2. Next step (untested): try swapping the order of the rec and pc declarations, or assign rec only after func_80104980, to change which callee-saved register holds the base.\nRec* pointer with pc temp for D_8002C112 and extern s32 D_80059670\nscore 390 (same as saved best), no improvement",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795587059.5287993,
-  "score_before": 410,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Not matched; saved best stays 390. This session tried a struct-pointer local for &D_80059670 (fe81a07b473f1a3babc8): 410, worse. Residual is register allocation: the target keeps arg0 in $s1 and arg1 in $s0 with the D_80059670 base in $s2; the candidates put arg0 in $s2. Also the candidate gets an extra `move $s2,$a0` the target does not have. Next step: restore saved_best (552338aa79c2f29991d9) and try declaring arg0 as the later-used value so it is spilled to 0x14($sp), not 0x18($sp).",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795664052.8069782,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Best 390 (revision 552338aa79c2f29991d9). Residual is a callee-saved permutation: target keeps arg0 in $s1, arg1 in $s0, and the `lui %hi(D_80059670)` base in $s2 (saved at 0x18($sp)); candidate puts arg0 in $s2, arg1 in $s0, base high in $v0, has an extra `move $s2,$a0`, and swaps the field_0/field_4 store slots. Verified: matched func_80221E98 really takes one `s16` arg (`u8 *func_80221E98(s16)`) and the target call only sets a0=0x35; changing the draft's 3-arg declaration/call to 1 or 2 args scores 522 (47 insns, no $s2 save/restore), so a signature fix alone regresses. Local repairs (callee_parameter_width, signedness, declaration_order) all left 390 unchanged.",
-  "by": "opencode-hy4-flash-free-12",
-  "created_at": 1795674961.0980825,
-  "score_before": 410,
-  "score_after": 390,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 390 (rev 552338aa79c2f29991d9). Residual is callee-saved register allocation: target keeps arg0 in $s1, arg1 in $s0, and the D_80059670 base in $s2; candidate puts arg0 in $s2 and adds an extra move. No new compile attempted this session (low effort budget). Next step: try declaring arg0 as a fresh local copy (s32 a = arg0;) and moving the base pointer assignment after the func_80103878 call, then compile_and_diff once.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795679977.4586456,
-  "score_before": 390,
-  "score_after": 390
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Not matched. Best remains saved 390 (rev 552338aa79c2f29991d9). Tried this session: (1) reorder so field_0 store follows the call, base pointer kept via &D_80059670 -> 413; (2) direct global access with field offsets via (Rec*)&D_80059670 -> 413; (3) arg0 copied to a local `a` -> 413. All three give the same 413 diff: the compiler saves an extra register s3 (frame 0x28) for arg0 and the target uses s1 for arg0, s0 for t, s2 for the lui base, frame 0x20. Next step: start from saved best 390, not these candidates; the residual is callee-saved register choice for arg0, so try declaring arg0 as s16/s32 mismatch or moving the func_802D5B40 call after the arg0 copy.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795691890.095057,
-  "score_before": 413,
-  "score_after": 413,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Not matched. Restored saved_best (552338aa, 390). Tried a struct-pointer rewrite (Rec *r = (Rec *)&D_80059670, fields f0/f4/f8/fC/f10, temp kept in a local): 410, 91.6%. Remaining diff: the target keeps arg0 in $s1 and copies it into $s1 before the first call (candidate uses $s2 and an extra move), and the target stores r->f4 before calling func_80104980 with the base in $s1. Next step: restore saved_best, then try declaring the struct base as a local copy of arg0's register (move arg0 into a named s32 before func_80104BC0) rather than changing field writes.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795695147.3587162,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "Not matched. Saved best 390 (rev 552338aa). Plain global-struct writes (D_80059670.f4/f0/f10/fC/f8, no local pointer) with externs scored 433 (91.1%). Difference: candidate frame is 0x28 with an extra saved s3 for arg0; target frame is 0x20 using only s0,s1,s2,ra. Next step: keep arg0 in s1 without a longer live range (e.g. read arg0 into a0/a2 directly for the 80104980 call) so only s0-s2 are saved; do not add a dummy s3 pad.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795701985.6194422,
-  "score_before": 433,
-  "score_after": 433,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
- },
- {
   "function": "init_main_heap",
   "text": "PC check: 0 errors, 1 pointer-size warning at the (u32)&D_110000 cast. That cast is deliberate: D_110000 is an address-marker symbol at the game's 0x110000 heap-start address, and | 0x80000000 makes it the KUSEG start word the heap block stores; changing it to a uintptr_t spelling would alter the target lui/ori sequence. gHeapBlockHead.unk_04 and the meaning of D_110000 beyond heap start are not established, so both kept as-is. Descriptor fields usedNext/usedPrev/state follow take_free_block's HeapBlockDescriptor layout (size truncated here to the fields this function touches).",
   "by": "opencode-muse-ember-1.1-5",
@@ -165836,15 +165738,6 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f54c1233b865e7472d3e7cffc1bacbc31f96be9ba817d5a01a1b31dfff2d5389:ecc71e6d363db5d3b1c08271b21b019d78d4512f39e27ba591795ebeb48d88c5"
- },
- {
-  "function": "start_scrolling_text",
-  "text": "PC check clean. textBase/text/lineOffset deliberately keep the original s32/s32/s32 field types (draw_scrolling_text types them u8*/u8*/f32): retyping changes the zero/scrollY stores' codegen, so the pointer-as-s32 layout is match-required here. func_80221E98 is really a one-argument function (s16 entry) per its matched body; the second argument (screenHeight) passed here is dead at the call site and is preserved for the match. Repeated state->text assignment (before and after func_80104980) is also match-required statement order.",
-  "by": "opencode-muse-ember-1.1-6",
-  "created_at": 1798664974.8198736,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a8af3040f1cf0fe1d4aea78e5d41ebb10fa958dabee9b4ce4c71957817e94cc2:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
  },
  {
   "function": "restore_default_camera_pointers",
@@ -166237,5 +166130,112 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:80f3d0fad64af159448aa40d5f4a6c9dc46332c89341dce08cc05c5588b4d5ab:d1491723169dd4f736bc009dd5945df7edc90621a3bbf15f01b06123be3fe675"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Pointer-to-&D_80059670 forms (Rec* local, inline casts, field stores moved before/after the 80104980 call).\n410 for the pointer form (frame 0x20 correct, extra move $s2,$a0); 433 for named-temp forms (frame grows to 0x28, extra s3 save). Saved best 390 stays at revision 552338aa79c2f29991d9.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795490816.5326264,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Rechecked inherited saved candidate at 390. Tried replacing global pointer locals with direct Rec casts; yielded score 410, extra move $s2,$a0 and different frame allocation. Removing the apparent third arg from func_80221E98 tied at 390; removing func_80103878 args worsened. Declaring arg0 as s32 and arg1 as s32 with casts had no effect (410). Main residual starts with allocation target saving arg0 in $s1 and arg1 in $s0; saved source instead assigns arg0 to $s2 and arg1 to $s0, then address base of D_80059670 to $s1. Global word/byte load ordering also differs. No function C match.\nDirect Rec pointer casts, target_call_arity family, and widening arg1; no improvement over verified 390 saved baseline (direct casts/widening 410; call arity tie).\nTarget holds arg0 in $s1; saved draft allocates it to $s2 due to global base live ranges.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795569585.1727982,
+  "score_before": 410,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Saved best 390 unchanged. Tried this session: rewriting the D_80059670 accesses as direct casts of &D_80059670 with a temp for func_80104BC0's result (410, worse). Target saves arg0 in $s1 and arg1 in $s2 at the prologue and uses $s1 as the first-call argument; ours moves arg0 into $s2. Residual is argument register allocation around the first call. Next step: test a source form that keeps arg0 live across func_802D5B40 so GCC allocates it to $s1 (e.g. read arg0 into a local before the first call).",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795577638.0254288,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Saved candidate 552338aa79c2f29991d9 rechecked at score 390. Current baseline target expects arg0 preserved in $s1 and arg1 in $s0; best instead allocates arg0 to $s2, causing downstream register/order differences. Correcting func_80104BC0 to matched callee signature void(s32*,s32) and passing &arg0 worsened to 2019; volatile arg0 also worsened to 1320. Local repairs: reducing func_80103878 arity worsened to 650; changing func_80104980 first param width and declaration order tied with no diff change. Next step: experiment with a small local aggregate/struct parameter or temporary that forces arg0's address and live range while preserving the baseline call semantics, guided by the prologue target register assignment.\nBaseline score 390; corrected func_80104BC0 pointer signature and volatile arg0 both regressed; local arity/declaration tweaks no improvement.\nBest mismatch remains initial arg0 register allocation: target saves it as $s1, candidate moves it to $s2; later rows follow from that allocation.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795581054.4517353,
+  "score_before": 390,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Best stays 390 (92.0%), matching the saved best. Tried: direct global struct (410, worse); pointer record with the f32 read hoisted through a pc temp (390, same as best, no gain). Residual is register allocation: the target keeps arg0 in $s1 and the &D_80059670 base in $s2, while the candidate does the reverse, so the first differing row is the prologue save of $s1/$s2. Next step (untested): try swapping the order of the rec and pc declarations, or assign rec only after func_80104980, to change which callee-saved register holds the base.\nRec* pointer with pc temp for D_8002C112 and extern s32 D_80059670\nscore 390 (same as saved best), no improvement",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795587059.5287993,
+  "score_before": 410,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Not matched; saved best stays 390. This session tried a struct-pointer local for &D_80059670 (fe81a07b473f1a3babc8): 410, worse. Residual is register allocation: the target keeps arg0 in $s1 and arg1 in $s0 with the D_80059670 base in $s2; the candidates put arg0 in $s2. Also the candidate gets an extra `move $s2,$a0` the target does not have. Next step: restore saved_best (552338aa79c2f29991d9) and try declaring arg0 as the later-used value so it is spilled to 0x14($sp), not 0x18($sp).",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795664052.8069782,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Best 390 (revision 552338aa79c2f29991d9). Residual is a callee-saved permutation: target keeps arg0 in $s1, arg1 in $s0, and the `lui %hi(D_80059670)` base in $s2 (saved at 0x18($sp)); candidate puts arg0 in $s2, arg1 in $s0, base high in $v0, has an extra `move $s2,$a0`, and swaps the field_0/field_4 store slots. Verified: matched func_80221E98 really takes one `s16` arg (`u8 *func_80221E98(s16)`) and the target call only sets a0=0x35; changing the draft's 3-arg declaration/call to 1 or 2 args scores 522 (47 insns, no $s2 save/restore), so a signature fix alone regresses. Local repairs (callee_parameter_width, signedness, declaration_order) all left 390 unchanged.",
+  "by": "opencode-hy4-flash-free-12",
+  "created_at": 1795674961.0980825,
+  "score_before": 410,
+  "score_after": 390,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best 390 (rev 552338aa79c2f29991d9). Residual is callee-saved register allocation: target keeps arg0 in $s1, arg1 in $s0, and the D_80059670 base in $s2; candidate puts arg0 in $s2 and adds an extra move. No new compile attempted this session (low effort budget). Next step: try declaring arg0 as a fresh local copy (s32 a = arg0;) and moving the base pointer assignment after the func_80103878 call, then compile_and_diff once.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795679977.4586456,
+  "score_before": 390,
+  "score_after": 390
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Not matched. Best remains saved 390 (rev 552338aa79c2f29991d9). Tried this session: (1) reorder so field_0 store follows the call, base pointer kept via &D_80059670 -> 413; (2) direct global access with field offsets via (Rec*)&D_80059670 -> 413; (3) arg0 copied to a local `a` -> 413. All three give the same 413 diff: the compiler saves an extra register s3 (frame 0x28) for arg0 and the target uses s1 for arg0, s0 for t, s2 for the lui base, frame 0x20. Next step: start from saved best 390, not these candidates; the residual is callee-saved register choice for arg0, so try declaring arg0 as s16/s32 mismatch or moving the func_802D5B40 call after the arg0 copy.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795691890.095057,
+  "score_before": 413,
+  "score_after": 413,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7a878b68838eb3ecc65ebc2da34160396a18c21a4dcb7d73b95a92173847b6cb:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Not matched. Restored saved_best (552338aa, 390). Tried a struct-pointer rewrite (Rec *r = (Rec *)&D_80059670, fields f0/f4/f8/fC/f10, temp kept in a local): 410, 91.6%. Remaining diff: the target keeps arg0 in $s1 and copies it into $s1 before the first call (candidate uses $s2 and an extra move), and the target stores r->f4 before calling func_80104980 with the base in $s1. Next step: restore saved_best, then try declaring the struct base as a local copy of arg0's register (move arg0 into a named s32 before func_80104BC0) rather than changing field writes.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795695147.3587162,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "Not matched. Saved best 390 (rev 552338aa). Plain global-struct writes (D_80059670.f4/f0/f10/fC/f8, no local pointer) with externs scored 433 (91.1%). Difference: candidate frame is 0x28 with an extra saved s3 for arg0; target frame is 0x20 using only s0,s1,s2,ra. Next step: keep arg0 in s1 without a longer live range (e.g. read arg0 into a0/a2 directly for the 80104980 call) so only s0-s2 are saved; do not add a dummy s3 pad.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795701985.6194422,
+  "score_before": 433,
+  "score_after": 433,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
+ },
+ {
+  "function": "start_scrolling_text",
+  "text": "PC check clean. textBase/text/lineOffset deliberately keep the original s32/s32/s32 field types (draw_scrolling_text types them u8*/u8*/f32): retyping changes the zero/scrollY stores' codegen, so the pointer-as-s32 layout is match-required here. func_80221E98 is really a one-argument function (s16 entry) per its matched body; the second argument (screenHeight) passed here is dead at the call site and is preserved for the match. Repeated state->text assignment (before and after func_80104980) is also match-required statement order.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798664974.8198736,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a8af3040f1cf0fe1d4aea78e5d41ebb10fa958dabee9b4ce4c71957817e94cc2:29e81e0c76a6acd00d8d470c0910351b2767848cf8e08449aaef3fe6a9f1fae4"
  }
 ]
