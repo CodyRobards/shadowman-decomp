@@ -74,11 +74,11 @@ s32 play_actor_anim(s32, s32);
 s32 actor_try_start_attack(s32, f32);
 void func_80273BCC(void);
 void accumulate_actor_velocity_and_move(void);
-s32 func_80274000(f32, f32, s32);
+s32 commit_attack_if_in_facing_range(f32, f32, s32);
 void func_80274124(f32, s32);
 void func_80274204(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
-void func_802747B0(void *, s32);
+void decide_actor_attack_or_idle_anim(void *, s32);
 void func_80274A90(s32, void *, s32);
 s32 func_80274BA4(s32, void *, s32);
 void charge_or_commit_actor_attack(s32, f32);
@@ -200,7 +200,7 @@ Lcase4:
         }
         tab1 = D_00212078;
         tuning = tab1 + (gActor->unk40);
-        if ((u8)func_80274000(tuning->unk1C, tuning->unk20, 6) == 1) {
+        if ((u8)commit_attack_if_in_facing_range(tuning->unk1C, tuning->unk20, 6) == 1) {
             goto Ldone;
         }
     }
@@ -242,9 +242,9 @@ Lcase9:
     goto Ldone;
 Lcase10:
     if (gActor->unk90 == 1) {
-        func_802747B0(D_80035278, 2);
+        decide_actor_attack_or_idle_anim(D_80035278, 2);
     } else {
-        func_802747B0(D_80035270, 2);
+        decide_actor_attack_or_idle_anim(D_80035270, 2);
     }
     goto Ldone;
 Lcase11:

@@ -82,7 +82,7 @@ typedef struct {
 
 void *memBlockAllocZeroed(s32, s32, s32);
 s32 randomNext(void);
-s32 func_8021DD0C(s32, s16);
+s32 lookup_texture_entry(s32, s16);
 void *create_task(s32, void *, s32, void *, s32);
 void *load_shape(s32, s32);
 void update_object_rotation_matrix(void *);
@@ -176,7 +176,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     obj->unk18.y = rot->y;
     obj->unk18.z = rot->z;
     obj->unk64 = load_shape(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk50);
-    obj->unk80 = func_8021DD0C(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk52);
+    obj->unk80 = lookup_texture_entry(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk52);
     obj->unk68 = NULL;
     obj->unk6C = NULL;
     obj->unkC.x = 0.0f;

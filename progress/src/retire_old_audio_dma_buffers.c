@@ -24,7 +24,7 @@ void alUnlink(void *);
 void alLink(void *, void *);
 void receiveMessage(void *, s32 *, s32);
 
-void func_8010B354(void) {
+void retire_old_audio_dma_buffers(void) {
     s32 msg;
     u32 i;
     AudDmaBuf *buf;

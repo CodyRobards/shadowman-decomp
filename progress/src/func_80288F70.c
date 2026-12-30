@@ -60,13 +60,13 @@ s32 try_commit_actor_attack(s32);
 s32 func_80275C34(s32, s32);
 void advance_actor_to_target_node(s32);
 void try_record_aim_or_commit_attack(s32, f32);
-void func_80274000(f32, f32, s32);
+void commit_attack_if_in_facing_range(f32, f32, s32);
 void func_802705B8(s32);
 void actor_attack_nearest_visible_node(s32);
 void func_80274A90(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32);
-void func_802747B0(void *, s32);
+void decide_actor_attack_or_idle_anim(void *, s32);
 s32 try_actor_attack(u8, f32);
 s32 set_state_if_anim_done(s32);
 void try_play_actor_attack_anim(s32, s32, s32);
@@ -157,7 +157,7 @@ void func_80288F70(void) {
         play_actor_anim(4, 0x7D);
         tab2 = D_00212078;
         tuning = tab2 + (gActor->unk40);
-        func_80274000(tuning->unk1C, tuning->unk20, 0x15);
+        commit_attack_if_in_facing_range(tuning->unk1C, tuning->unk20, 0x15);
         break;
     }
     case 4:
@@ -177,7 +177,7 @@ void func_80288F70(void) {
         }
         break;
     case 7:
-        func_802747B0(D_80035408, 4);
+        decide_actor_attack_or_idle_anim(D_80035408, 4);
         break;
     case 9:
         if ((u8)try_actor_attack(2, D_00212078[gActor->unk40].unk10) == 1) {

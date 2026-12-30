@@ -1,39 +1,42 @@
-/* identical to heap_sort_by_key (matched), with its names changed by decompdecomp */
 typedef struct { f32 key; s32 val; } HeapItem;
 
-void heap_sort_by_key_2(u32 n, HeapItem *ra) {
-    u32 l, ir, i, j;
-    HeapItem rra;
+/**
+ * Heap-sorts items[1..count] in place by their float key, largest first,
+ * using the classic heapsort sift-down loop. Called to order the visible
+ * nodes found within range.
+ */
+void heap_sort_by_key_2(u32 count, HeapItem *items) {
+    u32 left, right, hole, child;
+    HeapItem tempItem;
 
-    if (n < 2) return;
-    l = (n >> 1) + 1;
-    ir = n;
+    if (count < 2) return;
+    left = (count >> 1) + 1;
+    right = count;
     for (;;) {
-        if (l > 1) {
-            l--;
-            rra = ra[l];
+        if (left > 1) {
+            left--;
+            tempItem = items[left];
         } else {
-            rra = ra[ir];
-            ra[ir] = ra[1];
-            ir--;
-            if (ir == 1) {
-                ra[1] = rra;
+            tempItem = items[right];
+            items[right] = items[1];
+            right--;
+            if (right == 1) {
+                items[1] = tempItem;
                 return;
             }
         }
-        i = l;
-        j = l << 1;
-        while (j <= ir) {
-            if (j < ir && ra[j].key < ra[j + 1].key) j++;
-            if (rra.key < ra[j].key) {
-                ra[i] = ra[j];
-                i = j;
-                j <<= 1;
+        hole = left;
+        child = left << 1;
+        while (child <= right) {
+            if (child < right && items[child].key < items[child + 1].key) child++;
+            if (tempItem.key < items[child].key) {
+                items[hole] = items[child];
+                hole = child;
+                child <<= 1;
             } else {
                 break;
             }
         }
-        ra[i] = rra;
+        items[hole] = tempItem;
     }
 }
-

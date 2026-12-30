@@ -9,7 +9,7 @@ typedef struct
 extern s32 gFrameBuffers[];
 extern u8 D_8002C1C0[];
 extern s32 gFrameBufferIndex;
-extern u8 D_8004AECC[];
+extern u8 gRspTaskQueue[];
 extern u8 D_800527D0[];
 extern u8 D_80053860[];
 void osWritebackDCacheAll(void *, s32 *);
@@ -28,7 +28,7 @@ void func_8021E1B8(void)
   e->v4 = *q;
   e->p10 = 0x13;
   do { osWritebackDCacheAll(e, q); } while (0);
-  sendMessage(D_8004AECC, D_800527D0 + (gFrameBufferIndex * 0x14), 1);
+  sendMessage(gRspTaskQueue, D_800527D0 + (gFrameBufferIndex * 0x14), 1);
   gFrameBufferIndex = (gFrameBufferIndex + 1) % 2;
 }
 

@@ -19,7 +19,7 @@ f32 sqrtf(f32);
 
 /**
  * Swirls a mesh in place before it is drawn (the case-29 effect overlay in
- * func_8026BA68 draws it in scaled layers with advancing phase angles).
+ * update_effect_channel_visuals draws it in scaled layers with advancing phase angles).
  * For each indexed vertex it derives a negative radial distance from x/z,
  * pulses the green channel with a sine of that distance plus the phase,
  * fades alpha with height y, and offsets the UVs with sine/cosine waves

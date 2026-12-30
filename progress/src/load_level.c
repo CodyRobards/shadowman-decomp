@@ -1,6 +1,6 @@
 s32 load_level_sound_points();
 s32 func_8010E86C();
-s32 func_8021DD0C();
+s32 lookup_texture_entry();
 s32 func_80225CD0();
 s32 func_80232DB0();
 s32 refresh_view_camera_matrices();
@@ -67,7 +67,7 @@ extern s32 D_80075510;
  */
 void load_level(s32 levelId) {
     gLevelId = levelId;
-    D_8005E90C = func_8021DD0C(gLevels[levelId].unkC, gLevels[levelId].unk16);
+    D_8005E90C = lookup_texture_entry(gLevels[levelId].unkC, gLevels[levelId].unk16);
     func_80232DB0(gLevels[levelId].unkC, gLevels[levelId].unk14);
     gActiveModelId = 0;
     init_viewports_and_camera_ranges();

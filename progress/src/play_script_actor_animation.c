@@ -9,41 +9,48 @@ s32 start_motion(s32, AnimState *, s32, s32, s32, s32);
 extern s32 gBody;
 extern Obj8007AFF8 *gActor;
 
-s32 play_script_actor_animation(Actor10BD70 *arg0, s32 arg1) {
-    s32 anim;
-    s32 next;
-    Obj8007AFF8 *obj;
-    AnimState *state;
+/* Plays a requested script animation on the current actor if needed: returns 0
+   when the script actor has no animation-entry table; if its +0x67 byte is set
+   it clears it and delegates to func_8010BE98; otherwise, when the current
+   animation loops and differs from the requested one, or when it does not loop
+   but flag 2 is set, it stops any playing sound (gActor+0x108), calls
+   start_motion(gBody, animState, requestedAnim, 0xA, nextAnim, 2), clears anim
+   flag 2 and the actor's +0x66 byte, and returns 1. */
+s32 play_script_actor_animation(Actor10BD70 *scriptActor, s32 requestedAnim) {
+    s32 currentAnim;
+    s32 nextAnim;
+    Obj8007AFF8 *cachedActor;
+    AnimState *animState;
 
-    if (arg0->entries == NULL) {
+    if (scriptActor->entries == NULL) {
         return 0;
     }
-    if (arg0->unk67 != 0) {
-        arg0->unk67 = 0;
-        return func_8010BE98(arg0, arg1);
+    if (scriptActor->unk67 != 0) {
+        scriptActor->unk67 = 0;
+        return func_8010BE98(scriptActor, requestedAnim);
     }
-    state = gActor->anim;
-    anim = state->anim;
-    next = arg0->entries[anim].unk2;
-    if (state->defs[anim].loop == 1) {
-        if (anim != arg1) {
+    animState = gActor->anim;
+    currentAnim = animState->anim;
+    nextAnim = scriptActor->entries[currentAnim].unk2;
+    if (animState->defs[currentAnim].loop == 1) {
+        if (currentAnim != requestedAnim) {
     if (gActor->unk108 != 0) {
         stop_sound(gActor->unk108);
         gActor->unk108 = 0;
     }
-    start_motion(gBody, gActor->anim, arg1, 0xA, next, 2);
+    start_motion(gBody, gActor->anim, requestedAnim, 0xA, nextAnim, 2);
     gActor->anim->flags &= ~2;
-    arg0->unk66 = 0;
+    scriptActor->unk66 = 0;
     return 1;
         }
-    } else if (state->flags & 2) {
+    } else if (animState->flags & 2) {
     if (gActor->unk108 != 0) {
         stop_sound(gActor->unk108);
         gActor->unk108 = 0;
     }
-    start_motion(gBody, gActor->anim, arg1, 0xA, next, 2);
+    start_motion(gBody, gActor->anim, requestedAnim, 0xA, nextAnim, 2);
     gActor->anim->flags &= ~2;
-    arg0->unk66 = 0;
+    scriptActor->unk66 = 0;
     return 1;
     }
     return 0;

@@ -1,4 +1,4 @@
-extern s32 D_8004AECC;
+extern s32 gRspTaskQueue;
 void func_80105CAC(void);
 void func_80105D30(void);
 void func_80105E18(void);
@@ -11,7 +11,7 @@ void func_801060D0(void) {
     void *sp10;
 
     for (;;) {
-        receiveMessage(&D_8004AECC, &sp10, 1);
+        receiveMessage(&gRspTaskQueue, &sp10, 1);
         switch ((s32)sp10) {
         case 1: func_80105E18(); break;
         case 0: func_80105EB0(); break;

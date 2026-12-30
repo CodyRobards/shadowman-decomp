@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gAdpcmBookCacheList;
 
-void func_80108CDC(void) {
+void decrement_adpcm_book_cache_counts(void) {
     u16 temp_v0;
     void *var_v1;
 

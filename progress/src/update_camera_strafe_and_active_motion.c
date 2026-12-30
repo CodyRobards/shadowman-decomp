@@ -10,9 +10,16 @@ s32 camera_object_scan_is_clear();
 s32 func_802C6FA8();
 s32 update_camera_underwater_motion();
 
+/**
+ * One camera mode's per-frame update, sibling of update_camera_strafe_and_idle_motion. Unless the 0x40
+ * input is held it starts motion 0xD (or 0xE when the object scan finds something) with duration 0,
+ * the left/right inputs (4/8) strafe the camera by the frame delta times the stick rates, and when
+ * either actor slot is occupied it starts motion 0x61; it then runs the ground-contact and underwater
+ * camera updates.
+ */
 void update_camera_strafe_and_active_motion(void) {
-    char *q;
-    char *s;
+    char *actorSlots;
+    char *camera;
     if (!(gInputHeld & 0x40)) {
         if (camera_object_scan_is_clear() == 0) {
             start_motion(gCamera, gCameraMotion, 0xD, 0xA, 0, 2);
@@ -21,14 +28,14 @@ void update_camera_strafe_and_active_motion(void) {
         }
     }
     if (gInputHeld & 4) {
-        s = gCamera;
-        *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) - gFrameDelta * gStickXNeg[0];
+        camera = gCamera;
+        *(f32 *)(camera + 0x1C) = *(f32 *)(camera + 0x1C) - gFrameDelta * gStickXNeg[0];
     } else if (gInputHeld & 8) {
-        s = gCamera;
-        *(f32 *)(s + 0x1C) = *(f32 *)(s + 0x1C) + gFrameDelta * gStickXNeg[1];
+        camera = gCamera;
+        *(f32 *)(camera + 0x1C) = *(f32 *)(camera + 0x1C) + gFrameDelta * gStickXNeg[1];
     }
-    q = gActorSlots;
-    if (*(s32 *)(q + 0xC) != 0 || *(s32 *)(q + 0x1C) != 0) {
+    actorSlots = gActorSlots;
+    if (*(s32 *)(actorSlots + 0xC) != 0 || *(s32 *)(actorSlots + 0x1C) != 0) {
         start_motion(gCamera, gCameraMotion, 0x61, 0xA, 0x28, 2);
     }
     update_camera_ground_contact();

@@ -3,7 +3,7 @@ s32 get_dram_physical_address(s32);
 extern u8 D_800276E0;
 extern volatile u32 D_A4500000;
 
-s32 func_80113EA0(s32 address, u32 length)
+s32 start_ai_dma_transfer(s32 address, u32 length)
 {
     s32 buffer = address;
     u8 *flag = &D_800276E0;

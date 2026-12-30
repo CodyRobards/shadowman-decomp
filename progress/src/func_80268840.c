@@ -4,7 +4,7 @@ extern S75610 D_80075610;
 extern int D_8007569C;
 extern int gLoadedObject;
 extern int D_800305A0;
-int func_8021DD0C(void *, s16);
+int lookup_texture_entry(void *, s16);
 void *load_shape(void *, s16);
 
 void func_80268840(int arg0, s16 arg1, s16 arg2) {
@@ -14,7 +14,7 @@ void func_80268840(int arg0, s16 arg1, s16 arg2) {
         return;
     }
     {
-        int t = func_8021DD0C(gAnimationArchive, arg1);
+        int t = lookup_texture_entry(gAnimationArchive, arg1);
         D_8007569C = t;
         gLoadedObject = t;
     }

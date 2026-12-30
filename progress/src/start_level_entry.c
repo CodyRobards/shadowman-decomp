@@ -1,8 +1,8 @@
 s32 func_8022F130();
 s32 sweep_texture_slots();
-s32 func_80263C5C();
 s32 init_camera_for_new_scene();
 s32 load_level_script_asset();
+s32 func_80263C5C();
 s32 func_802D6260();
 extern s32 gCurrentActorIndex;
 extern s32 D_80045B64[];
@@ -16,36 +16,55 @@ extern s32 gLevelEntryPending;
 extern s32 gScriptActorEntries;
 extern s32 D_8007DA70[];
 
-void start_level_entry(s32 arg0) {
-    s32 *e;
-    s32 (*cb)(void *);
-    s32 i;
-    s32 base;
+/* One 0x14-byte entry in the current level's script table. */
+typedef struct {
+    s32 (*callback)(void *); /* +0x00: run first; must return 1 to proceed */
+    u16 assetId;             /* +0x04: level script asset to load */
+    u16 pad6;
+    s32 pad8;
+    s32 animTrackList;       /* +0x0C: pointer value consumed by func_80263C5C */
+    s32 pad16;
+} LevelScriptEntry;
+
+/**
+ * Begin a level script entry (called with an entry index by state machines
+ * and scene setup). Resets camera globals and pending entry state, looks
+ * the entry up in the current level's table, publishes it, and runs its
+ * callback. If the callback returns 1: clears the 0x14 entries in
+ * D_8007DA70, loads the entry's script asset, attaches its anim tracks,
+ * records the current actor index, initialises the camera for the new
+ * scene and clears the pending flag. func_802D6260 always runs afterwards.
+ */
+void start_level_entry(s32 entryIndex) {
+    LevelScriptEntry *entry;
+    s32 (*entryCallback)(void *);
+    s32 slot;
+    s32 entriesBase;
 
     func_8022F130();
     sweep_texture_slots(0);
     gLevelEntryPending = 1;
     D_8007C328 = 0;
-    if (arg0 >= 0) {
+    if (entryIndex >= 0) {
         D_8007C2F8 = 1;
-        base = D_80045B64[gLevelId];
-        e = (s32 *)(arg0 * 0x14 + base);
-        cb = (s32 (*)(void *))e[0];
-        gScriptActorEntries = base;
-        if (cb != NULL) {
-            gAssetId = ((u16 *)e)[2];
-            D_8007C324 = e;
-            if (cb(e) == 1) {
-                i = 0x13;
+        entriesBase = D_80045B64[gLevelId];
+        entry = (LevelScriptEntry *)(entryIndex * sizeof(LevelScriptEntry) + entriesBase);
+        entryCallback = (s32 (*)(void *))entry->callback;
+        gScriptActorEntries = entriesBase;
+        if (entryCallback != NULL) {
+            gAssetId = entry->assetId;
+            D_8007C324 = entry;
+            if (entryCallback(entry) == 1) {
+                slot = 0x13;
                 do {
-                    D_8007DA70[i] = 0;
-                    i--;
-                } while (i >= 0);
+                    D_8007DA70[slot] = 0;
+                    slot--;
+                } while (slot >= 0);
                 if (load_level_script_asset(gLevelArchive, (s16)gAssetId) != 0) {
-                    if (((s32 *)(arg0 * 0x14 + gScriptActorEntries))[3] != 0) {
-                        func_80263C5C(((s32 *)(arg0 * 0x14 + gScriptActorEntries))[3]);
+                    if (((LevelScriptEntry *)(entryIndex * sizeof(LevelScriptEntry) + gScriptActorEntries))->animTrackList != 0) {
+                        func_80263C5C(((LevelScriptEntry *)(entryIndex * sizeof(LevelScriptEntry) + gScriptActorEntries))->animTrackList);
                     }
-                    gCurrentActorIndex = arg0;
+                    gCurrentActorIndex = entryIndex;
                     init_camera_for_new_scene();
                     gLevelEntryPending = 0;
                 }
@@ -54,4 +73,3 @@ void start_level_entry(s32 arg0) {
         }
     }
 }
-

@@ -1,36 +1,45 @@
-extern u16 D_80028708[];
-extern f32 D_80028728[];
+extern u16 gMdctBandEnds[];
+extern f32 gMdctBandDivisors[];
 
-static inline u16 *counts8011ABB4(void) { return D_80028708; }
-static inline f32 *divs8011ABB4(void) { return D_80028728; }
+/* One compressed audio frame's spectrum: a selector per band (only the
+ * first 16 are used) followed by the 256 quantized samples. */
+typedef struct {
+    s16 selectors[0x50];
+    s16 samples[0x100];
+} SpectrumFrame;
 
-s32 dequantize_spectrum(f32 *out, s16 *arg1) {
-    s16 i;
+/**
+ * Dequantize a frame's spectrum into 256 floats: for each of the 16 bands,
+ * the samples from the previous band end up to this band's end are scaled
+ * by the band's selected divisor and the frame scale. Samples past the
+ * last band end are zeroed. Returns 1.
+ */
+s32 dequantize_spectrum(f32 *out, SpectrumFrame *frame) {
+    s16 band;
     s16 j;
     s16 start;
-    s16 *src;
+    s16 *samples;
     f32 scale;
-    u16 *tbl;
-    f32 *div;
+    u16 *bandEnds;
+    f32 *divisors;
 
     start = 0;
-    src = arg1 + 0x50;
-    i = 0;
-    tbl = counts8011ABB4();
-    div = divs8011ABB4();
+    samples = frame->samples;
+    band = 0;
+    bandEnds = gMdctBandEnds;
+    divisors = gMdctBandDivisors;
     scale = *(f32 *)0x102874;
     do {
         j = start;
-        while (j < tbl[i]) {
-            out[j] = (f32)src[j] / div[((struct { s16 sel[0x50]; s16 src[0x100]; } *)arg1)->sel[i]] * scale;
+        while (j < bandEnds[band]) {
+            out[j] = (f32)samples[j] / divisors[frame->selectors[band]] * scale;
             j++;
         }
-        start = tbl[i];
-        i++;
-    } while (i < 0x10);
-    for (i = *(s16 *)&D_80028708[15]; i < 0x100; i++) {
-        out[i] = 0.0f;
+        start = bandEnds[band];
+        band++;
+    } while (band < 0x10);
+    for (band = gMdctBandEnds[15]; band < 0x100; band++) {
+        out[band] = 0.0f;
     }
     return 1;
 }
-

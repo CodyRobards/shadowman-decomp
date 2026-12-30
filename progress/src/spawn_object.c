@@ -31,7 +31,7 @@ Object *alloc_object(void);
 s32 find_object_spawn_arg(Object *);
 void memBlockFree(Object *);
 u8 task_is_active(s32);
-s32 func_8021DD0C(s32, s32);
+s32 lookup_texture_entry(s32, s32);
 Shape *load_shape(s32, s32);
 void *memBlockAllocZeroed(s32, s32, s32);
 void *create_model_instance(Model *);
@@ -135,7 +135,7 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
     obj->mC = 0;
     obj->m10 = 0;
     obj->m14 = 0;
-    gLoadedObject = obj->m80 = func_8021DD0C(def->m0, def->m6);
+    gLoadedObject = obj->m80 = lookup_texture_entry(def->m0, def->m6);
     obj->shape = load_shape(def->m0, def->m4);
     if (!(def->flags & 0xC)) {
         obj->shape->flags &= 0xFFF7;

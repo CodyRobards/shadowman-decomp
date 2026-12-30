@@ -85,7 +85,7 @@ u8 try_commit_actor_attack(s32);
 void play_actor_anim(s32, s32);
 void advance_actor_to_target_node(s32);
 void commit_actor_attack(s32);
-void func_802747B0(void *, s32);
+void decide_actor_attack_or_idle_anim(void *, s32);
 u8 attempt_actor_attack(s32);
 u8 set_state_if_anim_done(s32);
 void func_802705B8(s32);
@@ -211,7 +211,7 @@ void func_80290BE0(void) {
         break;
     case 7:
         func_802916D8();
-        func_802747B0(D_80036650, 4);
+        decide_actor_attack_or_idle_anim(D_80036650, 4);
         break;
     case 9:
         if (attempt_actor_attack(4) == 1) {

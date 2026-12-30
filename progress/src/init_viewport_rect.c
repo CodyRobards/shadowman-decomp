@@ -3,36 +3,51 @@ extern s32 D_8002C0FC;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 void set_identity_matrix(void *);
+
+/* Camera state tail used here: two identity-initialised matrices, the two
+ * camera range values, and the scaled viewport rectangle (centre, edges
+ * and size) derived below. The second matrix array runs to the first
+ * named field after it, preserving the original offsets. */
 typedef struct {
-  u8 pad_0[0x3C];
-  u8 unk3C[0x30];
-  u8 unk6C[0x6C];
-  f32 unkD8;
-  f32 unkDC;
-  f32 x;
-  f32 y;
-  f32 x0;
-  f32 x1;
-  f32 y0;
-  f32 y1;
-  f32 unkF8;
-  f32 w;
-  f32 h;
-} Rec80233E50;
-void init_viewport_rect(Rec80233E50 *p, f32 ax, f32 ay, f32 bx, f32 by, f32 d, f32 e)
+    u8 pad0[0x3C];
+    f32 matrixAt3C[0x0C];
+    f32 matrixAt6C[0x1B];
+    f32 rangeNear;
+    f32 unkDC;
+    f32 centreX;
+    f32 centreY;
+    f32 minX;
+    f32 maxX;
+    f32 minY;
+    f32 maxY;
+    f32 rangeFar;
+    f32 w;
+    f32 h;
+} CameraViewportState;
+
+/**
+ * Set up a camera's viewport rectangle from screen-space corners
+ * (left, top, right, bottom) and two camera range values (callers pass
+ * the global at D_8002C0F4 and a ROM depth constant). The corners are
+ * scaled by D_8002C0F8/screenWidth and D_8002C0FC/screenHeight; the
+ * scaled centre, edges and size are stored, along with the ranges, and
+ * both matrices are reset to identity. The factor at ROM 0x2022F0 is
+ * the half-size used to go between centre and edges.
+ */
+void init_viewport_rect(CameraViewportState *camera, f32 left, f32 top, f32 right, f32 bottom, f32 rangeNear, f32 rangeFar)
 {
-  f32 sx = (f32) D_8002C0F8 / (f32) gScreenWidth;
-  f32 sy = (f32) D_8002C0FC / (f32) gScreenHeight;
-  p->w = (bx - ax) * sx;
-  p->h = (by - ay) * sy;
-  p->x = ax * sx + p->w * *(f32 *) 0x2022F0;
-  p->y = ay * sy + p->h * *(f32 *) 0x2022F0;
-  p->x0 = p->x - p->w * *(f32 *) 0x2022F0;
-  p->x1 = p->x + p->w * *(f32 *) 0x2022F0;
-  p->y0 = p->y - p->h * *(f32 *) 0x2022F0;
-  p->y1 = p->y + p->h * *(f32 *) 0x2022F0;
-  p->unkD8 = d;
-  p->unkF8 = e;
-  set_identity_matrix(p->unk3C);
-  set_identity_matrix(p->unk6C);
+    f32 scaleX = (f32) D_8002C0F8 / (f32) gScreenWidth;
+    f32 scaleY = (f32) D_8002C0FC / (f32) gScreenHeight;
+    camera->w = (right - left) * scaleX;
+    camera->h = (bottom - top) * scaleY;
+    camera->centreX = left * scaleX + camera->w * *(f32 *) 0x2022F0;
+    camera->centreY = top * scaleY + camera->h * *(f32 *) 0x2022F0;
+    camera->minX = camera->centreX - camera->w * *(f32 *) 0x2022F0;
+    camera->maxX = camera->centreX + camera->w * *(f32 *) 0x2022F0;
+    camera->minY = camera->centreY - camera->h * *(f32 *) 0x2022F0;
+    camera->maxY = camera->centreY + camera->h * *(f32 *) 0x2022F0;
+    camera->rangeNear = rangeNear;
+    camera->rangeFar = rangeFar;
+    set_identity_matrix(camera->matrixAt3C);
+    set_identity_matrix(camera->matrixAt6C);
 }

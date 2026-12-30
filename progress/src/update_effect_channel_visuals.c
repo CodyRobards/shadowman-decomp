@@ -99,7 +99,7 @@ void request_actor_scene();
 #define F32(a) (*(f32 *)(a))
 #define TOU32(expr, addr) ({ f32 t_ = (expr); u32 w_; if (!(F32(addr) <= t_)) { w_ = (s32)t_; } else { w_ = (s32)(t_ - F32(addr)); w_ |= 0x80000000; } w_; })
 
-void func_8026BA68(s32 arg0) {
+void update_effect_channel_visuals(s32 arg0) {
     Vec3 v18;
     Vec3 v28;
     Vec3 v38;

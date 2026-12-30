@@ -83,7 +83,7 @@ typedef struct {
     f32 vec[2][4];
 } SpawnGlobals;
 extern SpawnGlobals gEffectState;
-s32 func_8021DD0C(s32, s16);
+s32 lookup_texture_entry(s32, s16);
 void func_80230D88(u16, SpawnModel **);
 void compute_shape_bounds(SpawnModel *, void *);
 SpawnNode *create_task(s32 *, SpawnObject *, s32, void *, s32);
@@ -136,7 +136,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk4A[slot] = -1;
         gEffectState.active[slot] = 0;
         resource = -1;
-        gLoadedObject = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
+        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 3:
@@ -146,7 +146,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk4A[slot] = -1;
         gEffectState.active[slot] = 0;
         resource = -1;
-        gLoadedObject = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
+        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 2:
@@ -157,7 +157,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.active[slot] = 0;
         gEffectState.vec[slot][0] = 0.0f;
         resource = -1;
-        gLoadedObject = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
+        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 30:
@@ -179,7 +179,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk4A[slot] = -1;
         gEffectState.active[slot] = 0;
         resource = -1;
-        gLoadedObject = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
+        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 10:
@@ -193,7 +193,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.vec[slot][2] = 0.0f;
         gEffectState.vec[slot][3] = 0.0f;
         resource = -1;
-        gLoadedObject = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
+        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 29:
@@ -205,7 +205,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.vec[slot][0] = 0.0f;
         gEffectState.vec[slot][1] = 0.0f;
         resource = -1;
-        gLoadedObject = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
+        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
         break;
     case 12:
@@ -230,7 +230,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         break;
     default:
         resource = -1;
-        gLoadedObject = obj->resource = func_8021DD0C(D_203A10[type].archive, D_203A10[type].resource);
+        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
         obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
         gEffectState.active[slot] = 0;
         break;

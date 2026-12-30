@@ -1,38 +1,43 @@
-typedef struct { f32 key; s32 val; } HeapItem;
+typedef struct { f32 sortKey; s32 value; } HeapItem;
 
-void heap_sort_by_key(u32 n, HeapItem *ra) {
-    u32 l, ir, i, j;
-    HeapItem rra;
+/**
+ * In-place heapsort of the 1-indexed array items[1]..items[lastIndex]
+ * in ascending order of sortKey (the value field rides along).
+ * items[0] is unused scratch space. Used by find_nearest_visible_node
+ * to order candidate nodes nearest-first by squared distance.
+ */
+void heap_sort_by_key(u32 lastIndex, HeapItem *items) {
+    u32 leftBoundary, rightBoundary, parentIndex, childIndex;
+    HeapItem heldItem;
 
-    if (n < 2) return;
-    l = (n >> 1) + 1;
-    ir = n;
+    if (lastIndex < 2) return;
+    leftBoundary = (lastIndex >> 1) + 1;
+    rightBoundary = lastIndex;
     for (;;) {
-        if (l > 1) {
-            l--;
-            rra = ra[l];
+        if (leftBoundary > 1) {
+            leftBoundary--;
+            heldItem = items[leftBoundary];
         } else {
-            rra = ra[ir];
-            ra[ir] = ra[1];
-            ir--;
-            if (ir == 1) {
-                ra[1] = rra;
+            heldItem = items[rightBoundary];
+            items[rightBoundary] = items[1];
+            rightBoundary--;
+            if (rightBoundary == 1) {
+                items[1] = heldItem;
                 return;
             }
         }
-        i = l;
-        j = l << 1;
-        while (j <= ir) {
-            if (j < ir && ra[j].key < ra[j + 1].key) j++;
-            if (rra.key < ra[j].key) {
-                ra[i] = ra[j];
-                i = j;
-                j <<= 1;
+        parentIndex = leftBoundary;
+        childIndex = leftBoundary << 1;
+        while (childIndex <= rightBoundary) {
+            if (childIndex < rightBoundary && items[childIndex].sortKey < items[childIndex + 1].sortKey) childIndex++;
+            if (heldItem.sortKey < items[childIndex].sortKey) {
+                items[parentIndex] = items[childIndex];
+                parentIndex = childIndex;
+                childIndex <<= 1;
             } else {
                 break;
             }
         }
-        ra[i] = rra;
+        items[parentIndex] = heldItem;
     }
 }
-

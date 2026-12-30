@@ -19,7 +19,7 @@ inline static f32 *inline_fn23(u8 *arg0)
   return (f32 *) arg0;
 }
 
-void func_802748D4(s32 arg0, short arg1)
+void try_start_actor_attack_anim(s32 arg0, short arg1)
 {
   u8 *__base_D_212078;
   u8 *ent;

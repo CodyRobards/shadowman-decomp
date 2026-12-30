@@ -5,7 +5,7 @@ s32 force_play_actor_anim();
 s32 func_802748B4();
 extern char gWeaponInfo[];
 extern void *gActor;
-void func_802747B0(s32 arg0, s32 arg1)
+void decide_actor_attack_or_idle_anim(s32 arg0, s32 arg1)
 {
   void **__base_D_8007AFF8 = &gActor;
   u16 var_v1;

@@ -56,7 +56,7 @@ f32 func_80272214(f32);
 f32 get_actor_yaw_difference(void);
 void func_80274A90(s32, s16 *, s32);
 void commit_actor_attack(s32);
-s32 func_8028DD98(s32, f32);
+s32 try_record_actor_aim_points(s32, f32);
 void update_actor_attack_timers(s32);
 void integrate_body_force(f32, f32, f32, f32);
 void apply_weapon_model(u8);
@@ -92,7 +92,7 @@ void func_8028D6A0(void)
     dist = gActor->dist;
     if (gActor->state >= 2 && gActor->state != 21) {
         D_8007B250 = func_80272214(4000.0f);
-        if ((u8)func_8028DD98(gActor->state, dist) == 1 && gActor->unk14 <= 0) {
+        if ((u8)try_record_actor_aim_points(gActor->state, dist) == 1 && gActor->unk14 <= 0) {
             gActor->unk14 = 0x1E;
             set_actor_state(6);
         }
