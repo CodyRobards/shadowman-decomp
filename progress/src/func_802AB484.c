@@ -36,7 +36,7 @@ typedef struct { s16 x, y, z, flag, s, t; u8 r, g, b, a; } Vertex;
 extern Vec gParticleVelBase;
 extern Vec *gView;
 extern Texture *gLoadedObject;
-extern Texture *D_8005E90C;
+extern Texture *gTextureEntries;
 Vertex *alloc_vertices(s32);
 void func_80222D10(Vertex *, u32, s32, Texture *, s32);
 void draw_object(void *, s32, s32, s32);
@@ -66,7 +66,7 @@ void func_802AB484(Effect *effect) {
     u32 alpha0, alpha1;
 
     if (!func_802B6E08()) {
-        gLoadedObject = D_8005E90C;
+        gLoadedObject = gTextureEntries;
         if (gLoadedObject != 0) {
             switch ((u32)effect->frame) {
             case 0:

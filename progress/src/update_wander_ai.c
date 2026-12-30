@@ -41,7 +41,7 @@ void set_actor_state(u8);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
 void turn_body_yaw(f32);
 void apply_actor_damage(void);
-u8 func_80272144(f32, u8);
+u8 set_actor_state_if_target_in_range(f32, u8);
 void play_actor_state_animation(s32, s32, s32, s32);
 void commit_actor_attack(u8);
 u8 func_8029001C(void);
@@ -90,7 +90,7 @@ void update_wander_ai(void)
         break;
     case 1:
         if (gActor->field38 == 1) {
-            if (func_80272144(1000.0f, 1) != 0 && func_8029001C() == 0) {
+            if (set_actor_state_if_target_in_range(1000.0f, 1) != 0 && func_8029001C() == 0) {
                 set_actor_state(0x14);
             }
         } else {

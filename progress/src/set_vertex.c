@@ -1,20 +1,28 @@
 typedef struct {
-  short field_0; short field_2; short field_4; short field_6;
-  short field_8; short field_A;
-  signed char field_C; signed char field_D; signed char field_E; signed char field_F;
-} rec_t;
+  short x; short y; short z; short w;
+  short u; short v;
+  signed char red; signed char green; signed char blue; signed char alpha;
+} DisplayVertex;
 extern f32 *gView;
-void set_vertex(void *arg0, f32 arg1, f32 arg2, f32 arg3, s32 arg4, f32 arg5, f32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, u8 *arg11) {
-    rec_t *r = (rec_t *)arg0;
-    r->field_0 = (s16)((s32)(arg1 - gView[0]));
-    r->field_2 = (s16)((s32)(arg2 - gView[1]));
-    r->field_4 = (s16)((s32)(arg3 - gView[2]));
-    r->field_6 = 0;
-    r->field_8 = (s16)(((s32)(arg5 * ((f32)(arg11[4])))) << 6);
-    r->field_A = (s16)(((s32)((arg6 * ((f32)(arg11[5]))))) << 6);
-    r->field_C = (s8)arg7;
-    r->field_D = (s8)arg8;
-    r->field_E = (s8)arg9;
-    r->field_F = (s8)arg10;
-}
 
+/**
+ * Fills one 16-byte display vertex: the position (x, y, z) is stored
+ * relative to the view position in gView as truncated s16 values with
+ * w = 0, the texture coordinates (u, v) are scaled by the texture size
+ * bytes at textureInfo[4] / textureInfo[5] and shifted into 10.6 fixed
+ * point, and the colour bytes are stored as given. Callers pass the
+ * texture info pointer as loadedObject + 0x10.
+ */
+void set_vertex(void *vertexOut, f32 x, f32 y, f32 z, s32 w, f32 u, f32 v, s32 red, s32 green, s32 blue, s32 alpha, u8 *textureInfo) {
+    DisplayVertex *vertex = (DisplayVertex *)vertexOut;
+    vertex->x = (s16)((s32)(x - gView[0]));
+    vertex->y = (s16)((s32)(y - gView[1]));
+    vertex->z = (s16)((s32)(z - gView[2]));
+    vertex->w = 0;
+    vertex->u = (s16)(((s32)(u * ((f32)(textureInfo[4])))) << 6);
+    vertex->v = (s16)(((s32)((v * ((f32)(textureInfo[5]))))) << 6);
+    vertex->red = (s8)red;
+    vertex->green = (s8)green;
+    vertex->blue = (s8)blue;
+    vertex->alpha = (s8)alpha;
+}

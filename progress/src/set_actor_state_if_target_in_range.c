@@ -1,7 +1,7 @@
 extern char *gActor;
 void set_actor_state(u8 arg0);
 
-s32 func_80272144(f32 arg0, u8 arg1) {
+s32 set_actor_state_if_target_in_range(f32 arg0, u8 arg1) {
     f32 v = *(f32 *)(gActor + 0x80);
     s32 r = 0;
     if (v < arg0 * arg0 && 0.0f < v) {

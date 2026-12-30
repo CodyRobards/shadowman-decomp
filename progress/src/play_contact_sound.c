@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; ContactObject *object; ContactSoundInfo *soundInfo;
 typedef struct { u8 pad0[0x78]; s32 hasResult; u8 pad7C[0x14]; ContactSoundConfig *config; u8 pad94[4]; SweepContact *contact; } SweepSoundState;
 extern SweepSoundState gSweepState;
 extern u8 gContactCategoryTable[];
-extern s32 D_8005E90C;
+extern s32 gTextureEntries;
 s32 randomNext(void);
 void play_sound_by_index(void *, s32);
 void playSound(s32, void *, s32);
@@ -34,7 +34,7 @@ void play_contact_sound(u8 *effect)
             if (soundBlocked != 0) {
                 return;
             }
-            if (object->field80 != D_8005E90C) {
+            if (object->field80 != gTextureEntries) {
                 type = soundInfo->soundCategory;
             }
         }

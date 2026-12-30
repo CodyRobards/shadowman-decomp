@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80059798;
+extern s32 gRotatedTextureScratch;
 
 void repack_indexed_texture(void *arg0) {
     s8 *temp_a0;
@@ -31,7 +31,7 @@ void repack_indexed_texture(void *arg0) {
             var_a1 = 0;
             do { if (temp_a3 != 0) {
                 do {
-                    temp = (u8 *)(D_80059798 + ((var_a2 + var_a1) * 2));
+                    temp = (u8 *)(gRotatedTextureScratch + ((var_a2 + var_a1) * 2));
                     temp_a0 = M2C_FIELD(arg0, s32 *, 0xC) + var_a2 + var_a1;
                     temp_v1 = *temp;
                     var_a1 += 1;

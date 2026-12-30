@@ -1,7 +1,7 @@
 void unpack_indexed_texture(void *);
 void repack_indexed_texture(void *, s32);
 extern u8 *gTextureRollScratch;
-extern u8 *D_80059798;
+extern u8 *gRotatedTextureScratch;
 
 /**
  * Rotate an indexed (4bpp) texture 90 degrees clockwise: the packed
@@ -21,7 +21,7 @@ void rotate_indexed_texture_pixels_cw(u8 *texture, s32 arg1, s32 arg2)
   unpack_indexed_texture(texture);
   for (row = 0; (u32)row < (u32)texture[5]; row++) {
     for (col = 0; (u32)col < (u32)texture[4]; col++) {
-      *(D_80059798 + row * texture[4] + col) = *(lastRow - col * texture[4] + row);
+      *(gRotatedTextureScratch + row * texture[4] + col) = *(lastRow - col * texture[4] + row);
     }
   }
   repack_indexed_texture(texture, row);

@@ -22,9 +22,9 @@ s32 stream_seek_to(s32 *, s32, s32);
 s32 read_stream_bytes(void *, s32, s32, s32 *);
 s32 stream_read_byte(s32 *);
 s8 *setMem(s8 *, s8, s32);
-s32 func_8022C2A0(s32);
+s32 texture_size_to_log2(s32);
 u16 decode_texture(s32 *, ImageEntry *);
-void func_8022BACC(u8 *);
+void rotate_indexed_texture_pixels_ccw(u8 *);
 void func_8022BB90(u8 *);
 void rotate_indexed_texture_pixels_cw(u8 *);
 void mirror_indexed_texture_horizontally(u8 *);
@@ -45,7 +45,7 @@ extern s32 D_8002D1F4;
 extern s32 *D_8002D1F8;
 extern s32 gTexRawBuf;
 extern s32 gTextureRollScratch;
-extern s32 D_80059798;
+extern s32 gRotatedTextureScratch;
 extern s32 gTextureRotationScratch;
 extern s32 gTexPalBuf;
 
@@ -138,7 +138,7 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     clearBytes = count * 4;
     gTextureRotationScratch = base;
     gTextureRollScratch = base;
-    D_80059798 = base + 0x2000;
+    gRotatedTextureScratch = base + 0x2000;
     gTexRawBuf = base;
     gTexPalBuf = base + 0x3D00;
     flags = (s8 *)(base + 0x4400);
@@ -301,7 +301,7 @@ indexedWithHeader:
             READ_INDEXED_LINK((&entries[i]), stream, sizeByte, 0xFFFF7FFF, 1);
             switch ((u8)type) {
             case 6:
-            case 23: func_8022BACC((u8 *)&entries[i]); break;
+            case 23: rotate_indexed_texture_pixels_ccw((u8 *)&entries[i]); break;
             case 7:
             case 24: func_8022BB90((u8 *)&entries[i]); break;
             case 8:
@@ -353,9 +353,9 @@ indexedWithoutHeader:
 
         entries[i].index = -1;
         entries[i].unk = 0;
-        sizeByte = func_8022C2A0(entries[i].width);
+        sizeByte = texture_size_to_log2(entries[i].width);
         entries[i].wlog = sizeByte;
-        sizeByte = func_8022C2A0(entries[i].height);
+        sizeByte = texture_size_to_log2(entries[i].height);
         entries[i].hlog = sizeByte;
     }
 

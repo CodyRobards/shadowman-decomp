@@ -17,7 +17,7 @@ M2C_UNK func_80109DB4(M2C_UNK);                     /* extern */
 M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 get_state_value(M2C_UNK);                         /* extern */
-M2C_UNK func_802A3588(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK spawn_camera_motion_particle(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern s32 gInputHeld;
 extern u8 D_80030E58;
 extern M2C_UNK gChannel0EffectOffset;
@@ -42,7 +42,7 @@ void trigger_shot_camera_motion_240(void) {
         setMem(zeroOffset, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;
-            func_802A3588(zeroOffset, &gChannel0EffectOffset, 9);
+            spawn_camera_motion_particle(zeroOffset, &gChannel0EffectOffset, 9);
         }
         start_motion(&gCamera, &gCameraMotion, 0xF0, 0xA, 0x46, 0);
         if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {

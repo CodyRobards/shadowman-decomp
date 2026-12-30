@@ -1,4 +1,4 @@
-s32 func_8022C2A0(s32 arg0) {
+s32 texture_size_to_log2(s32 arg0) {
     switch (arg0) {
     case 0x2:
         return 1;

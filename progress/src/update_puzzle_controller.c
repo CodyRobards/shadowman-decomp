@@ -108,7 +108,7 @@ static __inline__ u32 puzzleByte(f32 value, f32 limit) {
     return (s32)value;
 }
 
-void func_8025676C(PuzzleObject *object) {
+void update_puzzle_controller(PuzzleObject *object) {
     float limit2;
     const PuzzleFlags flags = D_203688;
     PuzzleModel *model = object->model;

@@ -17,7 +17,7 @@ s32 func_80109DB4(s32);
 void setMem(void *dst, s32 value, s32 size);
 void start_motion(void *camera, void *cameraMotion, s32 motionId, s32 startFrame, s32 arg4, s32 slot);
 s32 get_state_value(s32 state);
-void *func_802A3588(void *velocity, void *offset, s32 particleType);
+void *spawn_camera_motion_particle(void *velocity, void *offset, s32 particleType);
 extern s32 gInputHeld;
 extern u8 gPendingShotEffectFlag;
 extern char gCameraMotionPoint9Offset[];
@@ -45,7 +45,7 @@ void trigger_shot_camera_motion_246(void) {
         setMem(zeroOffset, 0, 0xC);
         if ((gAltViewActive == 0) && (gPendingShotEffectFlag != 0)) {
             gPendingShotEffectFlag = 0;
-            func_802A3588(zeroOffset, gCameraMotionPoint9Offset, 9);
+            spawn_camera_motion_particle(zeroOffset, gCameraMotionPoint9Offset, 9);
         }
         start_motion(gCamera, gCameraMotion, 0xF6, 0xA, 0x46, 0);
         if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {

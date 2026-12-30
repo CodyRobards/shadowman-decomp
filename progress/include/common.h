@@ -848,7 +848,33 @@ struct AudioEnvMixer {
 #define AUDIO_FILTER_SET_SOURCE 1
 #define AUDIO_FILTER_ADD_UPDATE 3
 #define AUDIO_FILTER_RESET 4
+#define AUDIO_FILTER_SET_PITCH 7
+#define AUDIO_FILTER_SET_UNITY_PITCH 8
 #define AUDIO_FILTER_START 9
+
+/* Libultra resampler filter (al_resampler_param / its pull handler):
+ * the AudioFilter header (source at +0x00, setParam at +0x08), then the
+ * resample state at +0x14 and the pitch-ratio word at +0x18 (read as f32
+ * by the pull handler and initialised to 1.0; SET_PITCH stores the raw
+ * param word there). upitch (+0x1C) is the unity-pitch flag, delta
+ * (+0x20) the sample-position accumulator, first (+0x24) marks the first
+ * sample after a reset, ctrlList/ctrlTail (+0x28/+0x2C) hold queued
+ * ALParam updates, motion (+0x30) is set by START and cleared by RESET. */
+typedef struct AudioResampler AudioResampler;
+struct AudioResampler {
+    AudioFilter *source;
+    void *handler;
+    s32 (*setParam)(AudioFilter *, s32, void *);
+    u8 pad0C[8];
+    void *state;
+    s32 pitchRatio;
+    s32 unityPitch;
+    s32 delta;
+    s32 first;
+    AudioParam *ctrlList;
+    AudioParam *ctrlTail;
+    s32 motion;
+};
 
 /* ---- sprite record pool (alloc_sprite_record) --------------------- */
 

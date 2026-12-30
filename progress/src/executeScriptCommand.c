@@ -58,7 +58,7 @@ void func_802A47D8(void);
 void set_slot_actor(s32, s32);
 void control_camera_particle_effect(s32);
 void control_second_camera_particle_effect(s32);
-void func_80228ED0(s32, s16);
+void start_scrolling_text(s32, s16);
 void func_80250370(void);
 void func_802839D4(void);
 void set_state_value(s32, s32);
@@ -230,7 +230,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         control_second_camera_particle_effect(2);
         return cmd->next;
     case 31:
-        func_80228ED0((s32)(uintptr_t)gGameArchive, 0x57);
+        start_scrolling_text((s32)(uintptr_t)gGameArchive, 0x57);
         D_80045C50 = 0;
         D_8007DB7E = 1;
         break;

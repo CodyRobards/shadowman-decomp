@@ -18,31 +18,38 @@ extern void *gTrailSet;
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x14, 0x18, 0x28, 0x2c], gap at: 0x1c. */
+/**
+ * Allocates the zeroed trail-effect state (0x3C10 bytes: header plus two groups of ten 0x300-byte
+ * arms) and clears its frame counter. For each arm in group 0 it fills the angle vector with
+ * randomOffset(angleRange) (ROM float at 0x215CCC) and the spin vector with randomOffset(spinRange)
+ * (ROM float at 0x215CD0); spinZ points at the current arm's spin.z, so the -8..+0xC stores cover spin
+ * then angle.
+ */
 void init_trail_set(void) {
-    f32 temp_fs0;
-    f32 temp_fs0f;
-    s32 var_s1;
-    void *temp_v0;
-    void *var_s0;
+    f32 spinRange;
+    f32 angleRange;
+    s32 armIndex;
+    void *trailSet;
+    void *spinZ;
 
-    var_s1 = 0;
-    temp_v0 = memBlockAllocZeroed(0x3C10, 2, 0);
-    var_s0 = temp_v0 + 0x2E0;
-    temp_fs0f = *(f32 *)0x215CCC;
-    temp_fs0 = *(f32 *)0x215CD0;
-    gTrailSet = temp_v0;
-    M2C_FIELD(temp_v0, s32 *, 0) = 0;
-    M2C_FIELD(temp_v0, s32 *, 4) = 0;
+    armIndex = 0;
+    trailSet = memBlockAllocZeroed(0x3C10, 2, 0);
+    spinZ = trailSet + 0x2E0;
+    angleRange = *(f32 *)0x215CCC;
+    spinRange = *(f32 *)0x215CD0;
+    gTrailSet = trailSet;
+    M2C_FIELD(trailSet, s32 *, 0) = 0;
+    M2C_FIELD(trailSet, s32 *, 4) = 0;
     __repair_rows: {
-        M2C_FIELD(var_s0, f32 *, 4) = randomOffset(temp_fs0f);
-        M2C_FIELD(var_s0, f32 *, 8) = randomOffset(temp_fs0f);
-        M2C_FIELD(var_s0, f32 *, 0xC) = randomOffset(temp_fs0f);
-        M2C_FIELD(var_s0, f32 *, -8) = randomOffset(temp_fs0);
-        M2C_FIELD(var_s0, f32 *, -4) = randomOffset(temp_fs0);
-        M2C_FIELD(var_s0, f32 *, 0) = randomOffset(temp_fs0);
-        var_s1 += 1;
-        var_s0 += 0x300;
+        M2C_FIELD(spinZ, f32 *, 4) = randomOffset(angleRange);
+        M2C_FIELD(spinZ, f32 *, 8) = randomOffset(angleRange);
+        M2C_FIELD(spinZ, f32 *, 0xC) = randomOffset(angleRange);
+        M2C_FIELD(spinZ, f32 *, -8) = randomOffset(spinRange);
+        M2C_FIELD(spinZ, f32 *, -4) = randomOffset(spinRange);
+        M2C_FIELD(spinZ, f32 *, 0) = randomOffset(spinRange);
+        armIndex += 1;
+        spinZ += 0x300;
     }
-if (var_s1 < 0xA) goto __repair_rows;
+if (armIndex < 0xA) goto __repair_rows;
 }
 

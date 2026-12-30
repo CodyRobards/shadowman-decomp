@@ -4110,7 +4110,7 @@ s32     func_80110C1C(void *filter, s32 paramID, void *param);
 
 void    func_8011124C(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
-s32     func_80112470(void *f, s32 paramID, void *param);
+s32     al_resampler_param(void *f, s32 paramID, void *param);
 
 typedef struct ALSave_s {
     ALFilter            filter;
@@ -4302,7 +4302,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         al_load_param(&pvoice->decoder, AL_FILTER_SET_SOURCE, 0);
 
         func_8011124C(&pvoice->resampler, heap);
-        func_80112470(&pvoice->resampler, AL_FILTER_SET_SOURCE, &pvoice->decoder);
+        al_resampler_param(&pvoice->resampler, AL_FILTER_SET_SOURCE, &pvoice->decoder);
 
         func_8011131C(&pvoice->envmixer, heap);
         al_env_mixer_param(&pvoice->envmixer, AL_FILTER_SET_SOURCE, &pvoice->resampler);

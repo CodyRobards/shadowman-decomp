@@ -1,7 +1,7 @@
 s32 unpack_indexed_texture(void);
 s32 repack_indexed_texture(void *arg0, u32 arg1);
 extern s32 gTextureRollScratch;
-extern s32 D_80059798;
+extern s32 gRotatedTextureScratch;
 
 void func_8022BB90(u8 *arg0) {
     u32 s1;
@@ -18,7 +18,7 @@ void func_8022BB90(u8 *arg0) {
             a0 = 0;
             if (arg0[4] != 0) {
                 do {
-                    *(u8 *)(D_80059798 + a1 + a0) = *(u8 *)(s2 - a1 - a0);
+                    *(u8 *)(gRotatedTextureScratch + a1 + a0) = *(u8 *)(s2 - a1 - a0);
                     a0++;
                 } while (a0 < arg0[4]);
             }

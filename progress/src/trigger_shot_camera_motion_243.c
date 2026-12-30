@@ -3,7 +3,7 @@ s32 func_80109DB4();
 s32 setMem();
 s32 start_motion();
 s32 get_state_value();
-s32 func_802A3588();
+s32 spawn_camera_motion_particle();
 extern s32 gInputHeld;
 extern u8 D_80030E58;
 extern char gChannel1EffectOffset[];
@@ -31,7 +31,7 @@ void trigger_shot_camera_motion_243(void) {
         setMem(zeroOffset, 0, 0xC);
         if ((gAltViewActive == 0) && (D_80030E58 != 0)) {
             D_80030E58 = 0;
-            func_802A3588(zeroOffset, gChannel1EffectOffset, 0xD);
+            spawn_camera_motion_particle(zeroOffset, gChannel1EffectOffset, 0xD);
         }
         if ((get_state_value(9) == 0) && (func_80108B30() == 0)) {
             func_80109DB4(1);

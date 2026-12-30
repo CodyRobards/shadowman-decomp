@@ -7,7 +7,7 @@ typedef struct { u8 pad0[0x16]; s16 field16; u8 pad18[4]; ContactEntry ent[5]; }
 extern s32 gApproachPlaced;
 extern ContactList gContacts;
 extern u8 gContactCategoryTable[];
-extern s32 D_8005E90C;
+extern s32 gTextureEntries;
 extern ContactModelData *gActiveModel;
 void transform_vec_by_matrix(void *vec, f32 *out, void *matrix);
 
@@ -21,7 +21,7 @@ void transform_vec_by_matrix(void *vec, f32 *out, void *matrix);
  * best Y found so far (starting at 0). Returns -1 when there are no
  * contacts (field16 == 0) or no entry qualifies. The winning category
  * id comes from the winning object's sub88->data0C[0x28] byte when the
- * winner is an object whose field80 differs from D_8005E90C, otherwise
+ * winner is an object whose field80 differs from gTextureEntries, otherwise
  * from the gContactCategoryTable table indexed by the config's categoryId.
  */
 s32 find_lowest_contact_category(void) {
@@ -66,7 +66,7 @@ s32 find_lowest_contact_category(void) {
                         lowestY = transformedVec[1];
                         result = cfg->categoryId;
                         bestObj = NULL;
-                        if (gContacts.ent[i].object->field80 != D_8005E90C) {
+                        if (gContacts.ent[i].object->field80 != gTextureEntries) {
                             bestObj = gContacts.ent[i].object;
                         }
                     }

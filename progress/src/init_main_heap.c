@@ -1,35 +1,41 @@
-typedef struct {
-    s32 unk_00;
-    s32 unk_04;
+typedef struct MainHeapBlock {
+    struct MainHeapBlock *usedNext;
+    struct MainHeapBlock *usedPrev;
     u32 start;
-    u32 flags : 8;
+    u32 state : 8;
     u32 size : 24;
-} Block801034E0;
+} MainHeapBlock;
 
 typedef struct {
-    Block801034E0 *block;
+    MainHeapBlock *block;
     s32 unk_04;
-} Heap801034E0;
+} MainHeapHead;
 
 void init_block_descriptor_pool(void);
 void *take_free_block(void);
 extern s32 D_110000;
 extern u32 gRamSize;
-extern Heap801034E0 gHeapBlockHead;
+extern MainHeapHead gHeapBlockHead;
 
+/**
+ * Initialises the main heap with a single block covering the usable RAM
+ * above 0x110000: takes a heap-block descriptor, marks the block's start
+ * at (u32)&D_110000 | 0x80000000, and sets its size to the RAM size
+ * (capped at 0x600000) minus that start address.
+ */
 void init_main_heap(void) {
-    Block801034E0 *p;
+    MainHeapBlock *mainBlock;
 
     init_block_descriptor_pool();
     gHeapBlockHead.block = take_free_block();
-    p = gHeapBlockHead.block;
+    mainBlock = gHeapBlockHead.block;
     gHeapBlockHead.unk_04 = 0;
-    p->start = (u32)&D_110000 | 0x80000000;
-    p->size = 0;
+    mainBlock->start = (u32)&D_110000 | 0x80000000;
+    mainBlock->size = 0;
     if (gRamSize > 0x5FFFFF) {
-        p->size = 0x600000;
+        mainBlock->size = 0x600000;
     } else {
-        p->size = gRamSize;
+        mainBlock->size = gRamSize;
     }
-    p->size = p->size - p->start;
+    mainBlock->size = mainBlock->size - mainBlock->start;
 }

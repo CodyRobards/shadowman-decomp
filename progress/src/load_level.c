@@ -22,7 +22,7 @@ s32 func_802D0850();
 s32 set_active_model();
 s32 func_802D1F54();
 s32 load_level_events();
-void func_802566A8();
+void initialize_puzzle_objects();
 void func_80248D18();
 void func_80259A2C();
 typedef struct {
@@ -52,7 +52,7 @@ extern s32 gSystemFlags;
 extern s32 gActiveModelId;
 extern s32 D_800305A0;
 extern s16 gFrameCounters;
-extern s32 D_8005E90C;
+extern s32 gTextureEntries;
 extern s32 gObjectList;
 extern s32 D_80072CB0;
 extern s32 gLevelId;
@@ -67,7 +67,7 @@ extern s32 D_80075510;
  */
 void load_level(s32 levelId) {
     gLevelId = levelId;
-    D_8005E90C = lookup_texture_entry(gLevels[levelId].unkC, gLevels[levelId].unk16);
+    gTextureEntries = lookup_texture_entry(gLevels[levelId].unkC, gLevels[levelId].unk16);
     func_80232DB0(gLevels[levelId].unkC, gLevels[levelId].unk14);
     gActiveModelId = 0;
     init_viewports_and_camera_ranges();
@@ -107,7 +107,7 @@ void load_level(s32 levelId) {
     }
     switch (gLevelId) {
     case 8:
-        func_802566A8();
+        initialize_puzzle_objects();
         break;
     case 1:
     case 17:

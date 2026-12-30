@@ -1,4 +1,4 @@
-/* Scrolling-text state (init by func_80228ED0 from a loaded text asset):
+/* Scrolling-text state (init by start_scrolling_text from a loaded text asset):
  * textBase is the start of the allocated text, text the cursor of the
  * next unconsumed line, scrollY the base Y (starts at the screen height
  * and decreases over time), lineOffset the total height of lines already

@@ -5,7 +5,7 @@ extern u8 gGameMode;
 extern u8 D_8007BD98;
 extern s32 gLevelId;
 extern s32 gCameraViewIndex;
-extern s32 D_8002D250;
+extern s32 gCameraObjectLoaded;
 extern s32 gCameraEventFlags;
 extern s32 gCameraArchive;
 extern void *gCameraAuxBuffer[];
@@ -41,8 +41,8 @@ void setup_camera_object_and_textures(u8 requestKind)
       switch (requestKind) {
       case 0:
       case 1:
-        if (gCameraViewIndex < 2 && D_8002D250 == 0) {
-          D_8002D250 = 1;
+        if (gCameraViewIndex < 2 && gCameraObjectLoaded == 0) {
+          gCameraObjectLoaded = 1;
           if (D_8007BD98 == 0) {
             modelId = 0x84; textureBank = 0x17; auxId = 0x85;
           } else {
