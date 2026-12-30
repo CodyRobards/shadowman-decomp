@@ -2,26 +2,32 @@ s32 osPfsRawRead(s32, s32, u16, s32 *);
 s32 func_802DEC54(s32 *, s32);
 s32 __osPfsSelectBank(void *);
 
-s32 __osPfsICsum(void *arg0, u8 arg1, u16 *arg2, s8 arg3) {
-    s32 sp10[8];
-    s32 i;
-    s32 r;
+/**
+ * Computes a Controller Pak inode checksum: selects the bank given in bank, reads the eight 32-byte
+ * blocks starting at startPage via osPfsRawRead, and adds each block's byte sum into *checksum. Clears
+ * the bank byte (pfs+0x65) and reselects bank 0 on exit or error. Returns 0 on success or the Pak
+ * error code; called by pfs_free_inode_chain.
+ */
+s32 __osPfsICsum(void *pfs, u8 startPage, u16 *checksum, s8 bank) {
+    s32 block[8];
+    s32 blockIndex;
+    s32 result;
 
-    *(s8 *)((char *)arg0 + 0x65) = arg3;
-    r = __osPfsSelectBank(arg0);
-    if (r != 0) {
-        return r;
+    *(s8 *)((char *)pfs + 0x65) = bank;
+    result = __osPfsSelectBank(pfs);
+    if (result != 0) {
+        return result;
     }
-    for (i = 0; i < 8; i++) {
-        r = osPfsRawRead(*(s32 *)((char *)arg0 + 4), *(s32 *)((char *)arg0 + 8), ((arg1 & 0xFF) * 8) + i, sp10);
-        if (r != 0) {
-            *(s8 *)((char *)arg0 + 0x65) = 0;
-            __osPfsSelectBank(arg0);
-            return r;
+    for (blockIndex = 0; blockIndex < 8; blockIndex++) {
+        result = osPfsRawRead(*(s32 *)((char *)pfs + 4), *(s32 *)((char *)pfs + 8), ((startPage & 0xFF) * 8) + blockIndex, block);
+        if (result != 0) {
+            *(s8 *)((char *)pfs + 0x65) = 0;
+            __osPfsSelectBank(pfs);
+            return result;
         }
-        *arg2 += func_802DEC54(sp10, 0x20);
+        *checksum += func_802DEC54(block, 0x20);
     }
-    *(s8 *)((char *)arg0 + 0x65) = 0;
-    return __osPfsSelectBank(arg0);
+    *(s8 *)((char *)pfs + 0x65) = 0;
+    return __osPfsSelectBank(pfs);
 }
 

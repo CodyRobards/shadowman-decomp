@@ -6,28 +6,29 @@ typedef struct {
 
 typedef struct {
     u8 pad0[0x54];
-    Vec802B0140 pos;
+    Vec802B0140 position;
     u8 pad60[0x6C - 0x60];
-    u8 unk6C[0x1C];
-    f32 unk88;
-} Obj802B0140;
+    f32 direction[3];
+    u8 pad78[0x88 - 0x78];
+    f32 thirdRotation;
+} EffectSource802B0140;
 
 typedef struct {
-    u8 unk0[0x18];
-    f32 unk18;
-    f32 unk1C;
-    f32 unk20;
-    Vec802B0140 unk24;
-    f32 unk30;
-    u8 unk34[0x30];
-    s32 unk64;
-    s32 unk68;
-    s32 unk6C;
-    u8 unk70;
+    u8 pad00[0x18];
+    f32 rotationX;
+    f32 rotationY;
+    f32 rotationZ;
+    Vec802B0140 position;
+    f32 scale;
+    f32 matrix[12];
+    s32 model;
+    s32 field68;
+    s32 field6C;
+    u8 alpha;
     u8 pad71[0xF];
-    s32 unk80;
+    s32 object;
     u8 pad84[0xC];
-} Fx802B0140;
+} DrawFrame802B0140;
 
 extern s32 D_8002C6C4;
 s32 acquireObject(s32);
@@ -37,22 +38,31 @@ void build_direction_matrix(void *, void *);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
 
-void draw_model8_effect_for_source(Obj802B0140 *arg0) {
-    Fx802B0140 fx;
+/**
+ * Draw this effect source as model 8. Acquires the effect object for
+ * the index in D_8002C6C4; if one is available, build a draw frame at
+ * the source position (+0x54) with model 8 at scale 1.0, rotation
+ * (0, 0, source field at +0x88), alpha 0xFF and colour white. The
+ * scale fades with the source's life via compute_life_scale(source,
+ * 2.0, 0.6) (life total/remaining at +0x2C/+0x30), and the matrix is
+ * built from the direction triple at +0x6C. Finally draw_object is
+ * called with kinds (6, 4, -1).
+ */
+void draw_model8_effect_for_source(EffectSource802B0140 *source) {
+    DrawFrame802B0140 drawFrame;
 
-    fx.unk80 = acquireObject(D_8002C6C4);
-    if (fx.unk80 != 0) {
-        fx.unk24 = arg0->pos;
-        fx.unk64 = get_model(8, 1.0f);
-        fx.unk18 = fx.unk1C = 0.0f;
-        fx.unk20 = arg0->unk88;
-        fx.unk6C = 0;
-        fx.unk68 = 0;
-        fx.unk70 = 0xFF;
-        fx.unk30 = compute_life_scale(arg0, 2.0f, 0.6f);
-        build_direction_matrix(arg0->unk6C, fx.unk34);
+    drawFrame.object = acquireObject(D_8002C6C4);
+    if (drawFrame.object != 0) {
+        drawFrame.position = source->position;
+        drawFrame.model = get_model(8, 1.0f);
+        drawFrame.rotationX = drawFrame.rotationY = 0.0f;
+        drawFrame.rotationZ = source->thirdRotation;
+        drawFrame.field6C = 0;
+        drawFrame.field68 = 0;
+        drawFrame.alpha = 0xFF;
+        drawFrame.scale = compute_life_scale(source, 2.0f, 0.6f);
+        build_direction_matrix(source->direction, drawFrame.matrix);
         set_model_color(0xFF, 0xFF, 0xFF, 0xFF);
-        draw_object(&fx, 6, 4, -1);
+        draw_object(&drawFrame, 6, 4, -1);
     }
 }
-

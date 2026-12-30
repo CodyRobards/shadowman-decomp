@@ -73,7 +73,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void anglesToMatrix(Vec3f *, f32 *);
 void transform_motion_point(Model *, u32, Vec3f *, Vec3f *);
-void func_80298710(Vec3f *, Vec3f *);
+void spawn_spinning_particle(Vec3f *, Vec3f *);
 void spawn_debris_particle(s32, s32, Vec3f *, Vec3f *, Vec3f *, Vec3f *, f32, f32);
 void spawn_scaled_particle(Vec3f *, Vec3f *, f32, f32);
 void spawn_particle_with_base_velocity(Vec3f *, f32, s32);
@@ -406,7 +406,7 @@ void func_802B87E8(RingObj *arg0, RingActor *arg1, RingArg *arg2)
         sp188.x = randomOffset(a);
         sp188.y = randomOffset(a);
         sp188.z = randomOffset(a);
-        func_80298710(&sp120, &sp188);
+        spawn_spinning_particle(&sp120, &sp188);
       }
     }
     if (arg0->unk15 == 1 && arg0->unk19 == 1 && ring->timer <= 0.0f)

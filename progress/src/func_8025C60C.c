@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8022E618();                            /* extern */
 M2C_UNK func_8022E640();                            /* extern */
-M2C_UNK func_80247ECC();                            /* extern */
+M2C_UNK init_fragment_model();                            /* extern */
 M2C_UNK func_8026A800();                            /* extern */
 M2C_UNK func_80296840();                            /* extern */
 M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
@@ -26,6 +26,6 @@ void func_8025C60C(void) {
     func_80296840();
     func_8022E618();
     func_8022E640();
-    func_80247ECC();
+    init_fragment_model();
 }
 

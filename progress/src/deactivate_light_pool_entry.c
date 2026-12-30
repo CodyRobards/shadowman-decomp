@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80237470(void *arg0) {
+void deactivate_light_pool_entry(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0) = -1;
     M2C_FIELD(arg0, s32 *, 0x2C) = 0;
     if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {

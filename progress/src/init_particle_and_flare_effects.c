@@ -9,7 +9,7 @@ void *memBlockAllocZeroed(s32 size, s32 arg1, s32 arg2);
 void init_trail_set(void);
 extern s8 gEmitterSoundActive;
 extern s32 gCameraParticleEffect;
-extern s32 D_80036B0C;
+extern s32 gSecondCameraParticleEffect;
 extern EmitterSoundState gEmitterSounds;
 extern EffectColor gParticleColorRed;
 extern EffectColor gParticleColorGrey;
@@ -58,7 +58,7 @@ void init_particle_and_flare_effects(void) {
         clearCursor--;
     } while (i >= 0);
     gCameraParticleEffect = 0;
-    D_80036B0C = 0;
+    gSecondCameraParticleEffect = 0;
     gAmbientFx = 0;
     gEmitterSounds.second = 0;
     gEmitterSoundActive = 0;

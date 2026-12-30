@@ -1,7 +1,7 @@
 extern void *spawn_particle(void *, s32, void *);
 extern s32 transform_motion_point(s32, s32, void *, void *);
 extern u8 gParticleVelBase[];
-extern u8 D_80036D68[];
+extern u8 gActorEffectParticleDef[];
 void *spawn_effect_actor(f32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   f64 d;
@@ -10,7 +10,7 @@ void *spawn_effect_actor(f32 arg0, s32 arg1, s32 arg2, s32 arg3)
  do { var_v0 = NULL; } while (0);
   if (arg1 != 0)
   {
-    temp_v0 = spawn_particle(gParticleVelBase, 0, D_80036D68);
+    temp_v0 = spawn_particle(gParticleVelBase, 0, gActorEffectParticleDef);
     if (temp_v0 != NULL)
     {
       d = (f64) arg3;

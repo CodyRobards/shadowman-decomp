@@ -72,7 +72,7 @@ extern s16 D_8002DC44;
 extern s16 D_8002DC46;
 extern s32 gFragLifeTicks;
 extern s32 gSoundGroupIndex;
-extern Model D_80072CB8;
+extern Model gFragmentModel;
 extern Vec3f gFragVelocity[];
 extern Actor *D_80073328;
 extern f32 gFragRotation[][12];
@@ -149,16 +149,16 @@ void func_80248210(Actor *arg0) {
         break;
     }
     if (obj->m80 != NULL) {
-        *D_80072CB8.m28 = *obj->model->m28;
-        D_80072CB8.m24 = obj->model->m24;
-        D_80072CB8.m38 = obj->model->m38;
+        *gFragmentModel.m28 = *obj->model->m28;
+        gFragmentModel.m24 = obj->model->m24;
+        gFragmentModel.m38 = obj->model->m38;
         mesh = obj->model->meshes;
         verts = obj->model->verts;
         cnt = obj->model->meshCount;
         for (i = 0; i < cnt; i++, mesh++) {
             total += mesh->count;
         }
-dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;outTris = dst;if (outVert != NULL && dst != NULL && outMesh != NULL) {
+dst = gFragmentModel.tris;outVert = gFragmentModel.verts;outMesh = gFragmentModel.meshes;outTris = dst;if (outVert != NULL && dst != NULL && outMesh != NULL) {
             pos = obj->pos;
             pos.y += obj->model->radius;
             if (game != NULL) {
@@ -196,10 +196,10 @@ dst = D_80072CB8.tris;outVert = D_80072CB8.verts;outMesh = D_80072CB8.meshes;out
                 rot.z = (s32)randomNext() % D_8002DC46 - D_8002DC46 * 0.5f;
                 anglesToMatrix(&rot, gFragRotation[i]);
             }
-D_80072CB8.m32 = cnt = total < 0x201 ? total : 0x200; D_80072CB8.m36 = cnt; D_80072CB8.m38 = cnt;            D_80072CB8.meshCount = obj->model->meshCount > 0x80 ? 0x80 : obj->model->meshCount;
-            D_80072CB8.m1C = obj->model->m1C;
-obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; D_80072CB8.m40 = obj->model->m40;            obj->m72 = 0;
-            obj->model = &D_80072CB8;
+gFragmentModel.m32 = cnt = total < 0x201 ? total : 0x200; gFragmentModel.m36 = cnt; gFragmentModel.m38 = cnt;            gFragmentModel.meshCount = obj->model->meshCount > 0x80 ? 0x80 : obj->model->meshCount;
+            gFragmentModel.m1C = obj->model->m1C;
+obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; gFragmentModel.m40 = obj->model->m40;            obj->m72 = 0;
+            obj->model = &gFragmentModel;
             arg0->func = D_247A20;
             arg0->id = 0;
             arg0->kind = (Kind *)D_203A10;

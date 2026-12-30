@@ -16,7 +16,6 @@ extern s32 D_80036C30;
  * or NULL if spawn_particle found no free slot.
  */
 EffectParticle *spawn_oriented_particle(s32 position, s32 velocity, Vec3 *rotation, s32 ignoredArg3, Vec3 *firstVector, Vec3 *secondVector, f32 lifetime) {
- void *unusedBlock;
  EffectParticle *particle;
  Vec3 *orientationBlock;
  particle=(EffectParticle *)spawn_particle(position,velocity,&D_80036C30);
