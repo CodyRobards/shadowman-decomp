@@ -10,7 +10,7 @@ typedef struct { u8 pad0[8]; Obj *obj; Kind *kind; s32 m10; s16 id; } Actor;
 typedef struct { s32 m0; s32 ticks; } Clock;
 s32 playSound(s32, Vec3f *, s32);
 f32 distance_between_points(void *, void *);
-f32 func_8023B800(void *, void *);
+f32 distance_sq_between_points(void *, void *);
 s32 flagged_actor_within_dist(Obj *, f32);
 s32 func_80254770(Obj *, f32);
 s32 func_8025A390(s32);
@@ -60,7 +60,7 @@ void func_802548FC(Actor *arg0) {
     s32 i;
     SlideDef *d;
 
-    if (func_8023B800(&gCameraPos, obj) < 40000.0f && door->open == 0 && door->state != 1) {
+    if (distance_sq_between_points(&gCameraPos, obj) < 40000.0f && door->open == 0 && door->state != 1) {
         D_8002DC40 = 1;
     }
     if (arg0->id == 0x12A && door->state == 3) {

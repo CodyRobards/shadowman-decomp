@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 s32 randomNext();
 s32 transformVector(f32,f32,f32,s32*,void*);
 s32 transform_motion_point();
-f32 func_802759C4(f32);
+f32 clamp_f32_symmetric(f32);
 s32 spawn_effect_at();
 extern char D_2178AC[]; extern void *gBody; extern char gCamera[]; extern s32 D_8007AF84; extern void *gActor;
 void func_8027ED5C(void) {
@@ -40,6 +40,6 @@ void func_8027ED5C(void) {
  temp_fa0_2=((hero[10]-(*(f32*)((s8 *)gBody + 0x28)))-*(f32*)0x214864)+temp;
  sp38[1]=temp_fa0_2;
  sp38[2]=(hero[11]-(*(f32*)((s8 *)gBody + 0x2C)))-temp_fs0_2;
- sp38[1]=func_802759C4(temp_fa0_2);
+ sp38[1]=clamp_f32_symmetric(temp_fa0_2);
  spawn_effect_at(sp18,sp38,D_2178AC,0,1,(s32)(*(u8*)((s8 *)gActor + 0x40)));
 }

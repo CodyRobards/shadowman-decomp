@@ -3,8 +3,8 @@ extern s32 D_20289C;
 extern s32 gLiftDropSteps9;
 extern s32 gLiftDropStepsOther;
 extern s32 gLevelId;
-s32 func_80245684(void *);
-void func_80245614(void *);
+s32 tick_countdown_timer(void *);
+void complete_state_transition(void *);
 void func_80107D8C(s32, s16, s32, s32);
 void func_802430C4(void);
 void func_80243130(void);
@@ -33,7 +33,7 @@ s32 func_80243F34(void *arg0) {
     case 2:
         break;
     case 1:
-        if (func_80245684(arg0) != 0) {
+        if (tick_countdown_timer(arg0) != 0) {
             temp_v1_2 = *var_s0;
             if (temp_v1_2 < 5) {
                 temp_v1_3 = temp_v1_2 + 1;
@@ -54,7 +54,7 @@ s32 func_80243F34(void *arg0) {
         }
         break;
     case 3:
-        func_80245614(arg0);
+        complete_state_transition(arg0);
         break;
     }
     return 1;

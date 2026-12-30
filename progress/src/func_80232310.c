@@ -18,7 +18,7 @@ void func_80226BCC(void);
 void traverse_bsp_collect_faces(s32, s32);
 void func_80237708(void);
 void func_80237750(void);
-void func_80237884(void);
+void update_emitter_lights(void);
 
 void func_80232310(void *arg0) {
     void *temp_a0;
@@ -29,7 +29,7 @@ void func_80232310(void *arg0) {
         gActiveModel = temp_a0;
         gLoadedObject = ((Arg0 *) arg0)->m80;
         if (((TA0 *) temp_a0)->m3E == 2) {
-            func_80237884();
+            update_emitter_lights();
             func_80237750();
             *(Words3 *)gViewPosition = *(Words3 *)((s8 *)gView + 0x30);
             gModelPlanes = ((Rec3 *) gActiveModel)->m1C;

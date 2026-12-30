@@ -3,11 +3,11 @@ typedef struct { Vec_80250394 pos; f32 unkC; f32 unk10; s32 unk14; } Emit_802503
 typedef struct { u8 pad0[0x18]; Vec_80250394 rot; Vec_80250394 pos; } Obj_80250394;
 typedef struct { u8 pad0[8]; Obj_80250394 *obj; u8 padC[0xA]; s16 state; } Task_80250394;
 typedef struct { f32 m[12]; } Mtx_80250394;
-extern Emit_80250394 D_8002DC8C;
-extern Emit_80250394 D_8002DCA4;
+extern Emit_80250394 gAnimEmitterA;
+extern Emit_80250394 gAnimEmitterB;
 extern u8 D_8004AEA0[];
 s32 func_80230EC0(void *, s32);
-void func_80263D48(Emit_80250394 *);
+void advance_anim_player(Emit_80250394 *);
 void calcAnglesToTarget(Emit_80250394 *, Emit_80250394 *, Vec_80250394 *);
 void anglesToMatrix(Vec_80250394 *, Mtx_80250394 *);
 void spawn_glow_particle(Vec_80250394 *, f32, f32, s32, s32, s32);
@@ -23,12 +23,12 @@ void func_80250394(Task_80250394 *task) {
 
     if (task->state == 0) {
         s32 handle = func_80230EC0(D_8004AEA0, 0xF0);
-        D_8002DC8C.unk14 = handle;
-        D_8002DCA4.unk14 = handle;
-        D_8002DC8C.unkC = 0.0f;
-        D_8002DCA4.unkC = *(f32 *)0x2031C0;
-        D_8002DC8C.unk10 = *(f32 *)0x2031C4;
-        D_8002DCA4.unk10 = *(f32 *)0x2031C4;
+        gAnimEmitterA.unk14 = handle;
+        gAnimEmitterB.unk14 = handle;
+        gAnimEmitterA.unkC = 0.0f;
+        gAnimEmitterB.unkC = *(f32 *)0x2031C0;
+        gAnimEmitterA.unk10 = *(f32 *)0x2031C4;
+        gAnimEmitterB.unk10 = *(f32 *)0x2031C4;
         task->state++;
     } else {
         Mtx_80250394 mtx;
@@ -38,12 +38,12 @@ void func_80250394(Task_80250394 *task) {
         Vec_80250394 rot;
         f32 k;
 
-        func_80263D48(&D_8002DC8C);
-        func_80263D48(&D_8002DCA4);
-        obj->pos.x = D_8002DC8C.pos.x;
-        obj->pos.y = D_8002DC8C.pos.y - *(f32 *)0x2031C8;
-        obj->pos.z = D_8002DC8C.pos.z;
-        calcAnglesToTarget(&D_8002DC8C, &D_8002DCA4, &obj->rot);
+        advance_anim_player(&gAnimEmitterA);
+        advance_anim_player(&gAnimEmitterB);
+        obj->pos.x = gAnimEmitterA.pos.x;
+        obj->pos.y = gAnimEmitterA.pos.y - *(f32 *)0x2031C8;
+        obj->pos.z = gAnimEmitterA.pos.z;
+        calcAnglesToTarget(&gAnimEmitterA, &gAnimEmitterB, &obj->rot);
         obj->rot.y -= *(f32 *)0x2031CC;
         rot = obj->rot;
         anglesToMatrix(&rot, &mtx);

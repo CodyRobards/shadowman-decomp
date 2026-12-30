@@ -19,7 +19,7 @@ typedef struct { s32 unk0; s32 unk4; } G52770;
 extern G75568 gCamera;
 extern G52770 D_80052770;
 extern s32 playSound(s32, void *, s32);
-extern f32 func_8023B800(V3 *, V3 *);
+extern f32 distance_sq_between_points(V3 *, V3 *);
 void func_80268678(void *arg0)
 {
   Obj *obj;
@@ -52,7 +52,7 @@ void func_80268678(void *arg0)
     to = obj->pos;
     from.y = 0;
     to.y = 0;
-    if ((F_20E1AC < func_8023B800(&from, &to)) && (state->timer > 0.0f))
+    if ((F_20E1AC < distance_sq_between_points(&from, &to)) && (state->timer > 0.0f))
     {
       step = D_80052770.unk4;
       step *= F_20E1B0;

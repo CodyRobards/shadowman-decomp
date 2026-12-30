@@ -67,7 +67,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void transformVector(f32, f32, f32, EventVec *, f32 (*)[3]);
 void start_motion(EventActor *, EventActor *, s32, s32, s32, s32);
-s32 func_80245684(EventState *);
+s32 tick_countdown_timer(EventState *);
 void vec3_normalize(EventVec *);
 s32 get_state_value(s32);
 void call_effect_channel_handler(s32, s32);
@@ -101,7 +101,7 @@ s32 func_8024423C(EventState *event)
             D_80075510->state = 2;
             break;
         }
-        if (func_80245684(event)) {
+        if (tick_countdown_timer(event)) {
             D_8006A9C8 = playSound(0xD6, &actor->origin, 1);
             D_8006A9D0 = 0;
             func_80293208(event);

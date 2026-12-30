@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80074C50;
+extern M2C_UNK gEntryTable;
 
 void func_80260510(void) {
     M2C_UNK *var_v1;
     u32 var_a0;
 
     var_a0 = 0;
-    var_v1 = &D_80074C50;
+    var_v1 = &gEntryTable;
     do {
         M2C_FIELD(var_v1, s32 *, 4) = 0;
         M2C_FIELD(var_v1, s32 *, 0) = 0;/*__repair_loop_weight*/do {

@@ -5,7 +5,7 @@ extern u8 D_80074BB3;
 extern u8 gEffectState[];
 extern u8 D_80030630[];
 extern u8 entryStats[];
-extern u8 D_80075F20[];
+extern u8 gEntryTotals[];
 extern u8 D_80075B14[];
 extern u8 D_80075F80[];
 extern u8 D_80075F68[];
@@ -85,7 +85,7 @@ void saveGameData(s32 task)
   s32 index;
   s32 status;
   u32 byte;
-  D_80075F20[0] = D_80074BB3;
+  gEntryTotals[0] = D_80074BB3;
   saveBuffer = allocBuffer(0x4900);
   cursor = saveBuffer + 4;
   *((s32 *) saveBuffer) = 0x11;
@@ -146,7 +146,7 @@ void saveGameData(s32 task)
     }
     while (((u32) index) < 0x10);
   }
-  memcpy(cursor, D_80075F20, 0x34);
+  memcpy(cursor, gEntryTotals, 0x34);
   cursor += 0x34;
   memcpy(cursor, D_80075B14, 0x28);
   cursor += 0x28;

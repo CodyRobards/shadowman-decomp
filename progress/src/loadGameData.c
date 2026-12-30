@@ -4,7 +4,7 @@ extern u8 D_80030630[];
 extern u8 entryStats[];
 extern u16 gActionButtonPresets[][15];
 extern u16 gActionButtonMap[];
-extern u8 D_80075F20[];
+extern u8 gEntryTotals[];
 extern u8 D_80075B14[];
 extern u8 D_80075F80[];
 extern u8 D_80075F68[];
@@ -112,7 +112,7 @@ void loadGameData(void *task, u8 *saveImage)
     while (0);
   }
   while (((u32) i) < 0x10);
-  memcpy(D_80075F20, saveImage, 0x34);
+  memcpy(gEntryTotals, saveImage, 0x34);
   saveImage += 0x34;
   memcpy(D_80075B14, saveImage, 0x28);
   saveImage += 0x28;

@@ -16,57 +16,63 @@ extern char D_80034AC8[];
 extern char D_80034B00[];
 extern char gCameraMatrix[];
 
-void *pick_weighted_camera_candidate_entry(Obj8028702C *obj) {
-    s32 list[20];
-    Vec8028702C v;
-    u16 count;
-    Weights8028702C *w;
-    u8 kind;
+/**
+ * For an actor with its flag byte clear it returns the default entry D_80034A90. Otherwise it rolls
+ * against the three weight bytes at actor+0x120 to build a candidate list (the offered entries depend
+ * on weapon range and, for the first group, on the camera-forward/dot test), picks a random qualifying
+ * entry, and falls back to D_80034B00 when none qualifies.
+ */
+void *pick_weighted_camera_candidate_entry(Obj8028702C *actor) {
+    s32 candidates[20];
+    Vec8028702C cameraForward;
+    u16 candidateCount;
+    Weights8028702C *weightSet;
+    u8 beyondRange;
     s32 total;
     u32 roll;
-    void *ret;
+    void *chosen;
 
-    count = 0;
-    if (obj->unk1 == 0) {
+    candidateCount = 0;
+    if (actor->unk1 == 0) {
         return D_80034A90;
     }
-    kind = is_actor_beyond_weapon_range();
-    w = obj->weights;
-    total = w->a + w->b + w->c;
+    beyondRange = is_actor_beyond_weapon_range();
+    weightSet = actor->weights;
+    total = weightSet->a + weightSet->b + weightSet->c;
     roll = (s32)randomNext() % total;
-    if (roll < w->a) {
-        switch (kind) {
+    if (roll < weightSet->a) {
+        switch (beyondRange) {
         case 0:
-            append_candidate_entry(list, D_8003489C, &count);
-            append_candidate_entry(list, D_800348E0, &count);
-            append_candidate_entry(list, D_80034924, &count);
+            append_candidate_entry(candidates, D_8003489C, &candidateCount);
+            append_candidate_entry(candidates, D_800348E0, &candidateCount);
+            append_candidate_entry(candidates, D_80034924, &candidateCount);
             break;
         case 1:
-            transformVector(0.0f, 0.0f, 1.0f, &v, gCameraMatrix);
-            if (v.x * obj->unk4 + v.z * obj->unkC < 0.0f || (s32)randomNext() % 8 == 1) {
-                append_candidate_entry(list, D_80034A90, &count);
+            transformVector(0.0f, 0.0f, 1.0f, &cameraForward, gCameraMatrix);
+            if (cameraForward.x * actor->unk4 + cameraForward.z * actor->unkC < 0.0f || (s32)randomNext() % 8 == 1) {
+                append_candidate_entry(candidates, D_80034A90, &candidateCount);
             } else {
-                append_candidate_entry(list, D_80034B00, &count);
+                append_candidate_entry(candidates, D_80034B00, &candidateCount);
             }
-            append_candidate_entry(list, D_80034974, &count);
+            append_candidate_entry(candidates, D_80034974, &candidateCount);
             break;
         }
-    } else if (roll < w->a + w->b) {
-        switch (kind) {
+    } else if (roll < weightSet->a + weightSet->b) {
+        switch (beyondRange) {
         case 0:
-            append_candidate_entry(list, D_80034A58, &count);
+            append_candidate_entry(candidates, D_80034A58, &candidateCount);
             break;
         case 1:
-            append_candidate_entry(list, D_80034974, &count);
+            append_candidate_entry(candidates, D_80034974, &candidateCount);
             break;
         }
-    } else if (roll < w->a + w->b + w->c) {
-        append_candidate_entry(list, D_80034AC8, &count);
+    } else if (roll < weightSet->a + weightSet->b + weightSet->c) {
+        append_candidate_entry(candidates, D_80034AC8, &candidateCount);
     }
-    ret = pick_random_candidate_entry(obj, list, count);
-    if (ret == NULL) {
-        ret = D_80034B00;
+    chosen = pick_random_candidate_entry(actor, candidates, candidateCount);
+    if (chosen == NULL) {
+        chosen = D_80034B00;
     }
-    return ret;
+    return chosen;
 }
 

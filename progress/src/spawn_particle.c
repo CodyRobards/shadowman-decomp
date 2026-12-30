@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u16 D_8005EA0E;
-extern void *D_8007BAF4;
+extern void *gActiveParticles;
 extern void *D_8007BB28;
 
 typedef struct { s32 w[3]; } __repair_words3;
@@ -45,12 +45,12 @@ void *spawn_particle(void *arg0, void *arg1, s32 arg2) {
         }
         M2C_FIELD(temp_a3, u16 *, 0x70) = (u16) D_8005EA0E;
         D_8007BB28 = M2C_FIELD(temp_a3, void **, 0x3C);
-        M2C_FIELD(temp_a3, void **, 0x3C) = (void *) D_8007BAF4;
-        if (D_8007BAF4 != NULL) {
-            M2C_FIELD(D_8007BAF4, void **, 0x40) = temp_a3;
+        M2C_FIELD(temp_a3, void **, 0x3C) = (void *) gActiveParticles;
+        if (gActiveParticles != NULL) {
+            M2C_FIELD(gActiveParticles, void **, 0x40) = temp_a3;
         }
         M2C_FIELD(temp_a3, s32 *, 0x40) = 0;
-        D_8007BAF4 = temp_a3;
+        gActiveParticles = temp_a3;
     }
     return temp_a3;
 }

@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK calcAnglesToTarget(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-M2C_UNK func_80263D48(M2C_UNK *);                   /* extern */
+M2C_UNK advance_anim_player(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_80075180;
 extern M2C_UNK D_800751B0;
 
 void func_80263CB0(void *arg0) {
-    func_80263D48(&D_80075180);
-    do { func_80263D48(&D_800751B0); } while (0);
+    advance_anim_player(&D_80075180);
+    do { advance_anim_player(&D_800751B0); } while (0);
     calcAnglesToTarget(&D_80075180, &D_800751B0, arg0 + 0x18);
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) -M2C_FIELD(arg0, f32 *, 0x18);
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) -M2C_FIELD(arg0, f32 *, 0x1C);

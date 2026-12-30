@@ -75,7 +75,7 @@ s32 call_effect_channel_handler();
 s32 play_sound_at();
 void func_8026B858();
 void stop_sound();
-void func_8026413C();
+void set_camera_mode();
 void init_effect_channel();
 void play_indexed_sound();
 void update_swirl_mesh_colors_and_uvs(void *, f32, u8);
@@ -270,7 +270,7 @@ void func_8026BA68(s32 arg0) {
         if (gEffectState.unk48[arg0] == 1) {
             gEffectState.unk20 = 1;
             gEffectState.unk23 = 1;
-            func_8026413C(2);
+            set_camera_mode(2);
             gEffectState.e[arg0].f74 = 0.0f;
             gEffectState.e[arg0].f78 = 0.0f;
             init_effect_channel(arg0, 2);

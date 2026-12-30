@@ -15,14 +15,14 @@ typedef struct B {
     u8 pad2[0x7A-0x20];
     s16 flag;
 } B;
-extern s32 func_80245684(A *a);
-extern void func_80245614(A *a);
+extern s32 tick_countdown_timer(A *a);
+extern void complete_state_transition(A *a);
 s32 func_80243E5C(A *a) {
     B *b = a->b;
     switch (a->state) {
     case 1:
         if (b->flag == 1) {
-            if (func_80245684(a)) {
+            if (tick_countdown_timer(a)) {
                 a->acc = 0;
                 a->state = 2;
             }
@@ -43,7 +43,7 @@ s32 func_80243E5C(A *a) {
         break;
     }
     case 3:
-        func_80245614(a);
+        complete_state_transition(a);
         b->flag = 0;
         break;
     case 4:

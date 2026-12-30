@@ -1,7 +1,7 @@
 typedef struct { s16 a; s16 b; u8 pad4[0x28]; s32 c; u8 pad30[4]; s32 d; u8 pad38[0x24]; } Ent5C;
 extern u32 gEntityPoolCount;
 extern Ent5C *gEntityPool;
-extern void *D_8007BAF4;
+extern void *gActiveParticles;
 extern void *gActiveSpawnNodes;
 
 void reset_active_entities(void) {
@@ -16,7 +16,7 @@ void reset_active_entities(void) {
             e->c = 0;
         }
     }
-    p = D_8007BAF4;
+    p = gActiveParticles;
     while (p != NULL) {
         u8 *next = *(u8 **)(p + 0x3C);
         if (p[0x72] & 4) {

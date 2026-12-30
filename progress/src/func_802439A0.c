@@ -2,8 +2,8 @@ typedef struct { f32 x, y, z; } Vec3f;
 extern s32 gLevelId;
 extern void set_flag(s32);
 extern void register_spawn_at(Vec3f *v, s32 a);
-extern s32 func_80245684(void *a);
-extern void func_80245614(void *a);
+extern s32 tick_countdown_timer(void *a);
+extern void complete_state_transition(void *a);
 extern void func_80274A3C(void *a);
 
 s32 func_802439A0(char *self) {
@@ -27,13 +27,13 @@ s32 func_802439A0(char *self) {
         *(s32 *)(self + 8) = 2;
         break;
     case 2:
-        if (func_80245684(self) != 0) {
+        if (tick_countdown_timer(self) != 0) {
             func_80274A3C(src);
             *(s32 *)(self + 8) = 3;
         }
         break;
     case 3:
-        func_80245614(self);
+        complete_state_transition(self);
         break;
     }
 }

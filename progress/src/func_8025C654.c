@@ -9,7 +9,7 @@ extern s32 D_800305B8;
 extern s32 gQueuedActors;
 extern s32 gEffectTriggerDone;
 extern s32 gLastEffectChangeTrigger;
-extern s8 D_80075F20;
+extern s8 gEntryTotals;
 extern s8 gEffectState[];
 extern u8 gGameMode;
 extern u8 D_80000320;
@@ -29,12 +29,12 @@ void func_8025C654(void) {
         gEffectState[1] = 0;
         gQueuedActors = -1;
         *(s32 *)((u8 *)&gQueuedActors + 4) = -1;
-        gEffectState[0] = D_80075F20;
+        gEffectState[0] = gEntryTotals;
         break;
     case 1:
         func_8026E334();
         gEffectState[0x8C] = 2;
-        gEffectState[0] = D_80075F20;
+        gEffectState[0] = gEntryTotals;
         break;
     case 3:
         gEffectState[0x8D] = 0;
@@ -45,12 +45,12 @@ void func_8025C654(void) {
     case 4:
         func_8026E43C(0);
         func_802D3C90(D_800305B8);
-        gEffectState[0] = D_80075F20;
+        gEffectState[0] = gEntryTotals;
         break;
     case 5:
         func_8026E43C(0);
         func_802D3CC4();
-        gEffectState[0] = D_80075F20;
+        gEffectState[0] = gEntryTotals;
         break;
     default:
         break;

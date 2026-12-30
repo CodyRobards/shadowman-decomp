@@ -7,7 +7,7 @@ extern E8026EA40 D_800311A0[];
 extern s32 gLevelId;
 extern s32 gNextLevelId;
 extern s8 gAreaId;
-extern s8 D_80075F20[];
+extern s8 gEntryTotals[];
 extern s32 gOverlayEffectAngle;
 extern s32 gObjectList;
 extern T8026EA40 gLevels[];
@@ -49,7 +49,7 @@ void setup_level_scene(void) {
         }
         start_screen_fade(1, 0x1E, 0, 0, 0);
         func_80275FB8();
-        if (D_80075F20[1] == -1) {
+        if (gEntryTotals[1] == -1) {
             func_8025C2B0();
             return;
         }
@@ -68,7 +68,7 @@ void setup_level_scene(void) {
             gActiveModelId = activeModelValue;
             gCamera.unk18 = 0;
         }
-        func_802D2B40(D_80075F20[1]);
+        func_802D2B40(gEntryTotals[1]);
         start_motion(&gCamera, gCameraMotion, 0, 0xA, 0, 2);
         func_802600D8(0);
         func_802600D8(1);

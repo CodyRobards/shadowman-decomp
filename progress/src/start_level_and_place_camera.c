@@ -13,7 +13,7 @@ void set_active_model(s32, s8, s32);
 extern u8 D_20A0B0[];
 extern s8 gEffectState;
 extern s32 gLevelId;
-extern SpawnOverride D_80075F20;
+extern SpawnOverride gEntryTotals;
 extern CameraBody gCamera;
 extern LevelRecord gLevels[];
 extern s32 gObjectList;
@@ -29,7 +29,7 @@ extern LevelVec3 D_80074F70;
  * 0x10 for 4-5, 0x12 for 6,7,8,10,11,13,15; level 0 becomes 0x10
  * once tasks 0x10, 0x11 and 0x1C are all active). After load_level,
  * the camera goes to the current level's spawn point with that
- * level's model active -- or, when the D_80075F20 spawn override is
+ * level's model active -- or, when the gEntryTotals spawn override is
  * enabled, to the active object's position plus the override offset
  * with the override's model active. Per-level camera adjustments
  * (func_8025C8FC) run last, and the camera position is copied to
@@ -86,7 +86,7 @@ void start_level_and_place_camera(void) {
         break;
     }
     load_level(gLevelId);
-    if (D_80075F20.enabled == 0) {
+    if (gEntryTotals.enabled == 0) {
         LevelSpawnPoint *spawnPoint;
         u8 levelModelId = gLevels[gLevelId].modelId;
         gCamera.activeModelId = levelModelId;
@@ -98,12 +98,12 @@ void start_level_and_place_camera(void) {
         gCamera.vy = spawnPoint->vy;
         gCamera.vx = gCamera.vz = 0.0f;
     } else {
-        gCamera.activeModelId = D_80075F20.modelId;
-        set_active_model(gObjectList, D_80075F20.modelId, 1);
-        gCamera.pos.x = D_80075F20.x + gActiveObject->pos.x;
-        gCamera.pos.y = D_80075F20.y + gActiveObject->pos.y;
-        gCamera.pos.z = D_80075F20.z + gActiveObject->pos.z;
-        gCamera.vy = D_80075F20.vy;
+        gCamera.activeModelId = gEntryTotals.modelId;
+        set_active_model(gObjectList, gEntryTotals.modelId, 1);
+        gCamera.pos.x = gEntryTotals.x + gActiveObject->pos.x;
+        gCamera.pos.y = gEntryTotals.y + gActiveObject->pos.y;
+        gCamera.pos.z = gEntryTotals.z + gActiveObject->pos.z;
+        gCamera.vy = gEntryTotals.vy;
         gCamera.vx = gCamera.vz = 0.0f;
     }
     func_8025C8FC();

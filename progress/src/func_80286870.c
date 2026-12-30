@@ -25,7 +25,7 @@ typedef struct
 } I_6870;
 u32 randomNext(void);
 void transformVector(f32, f32, f32, V_6870 *, void *);
-f32 func_802759C4(f32);
+f32 clamp_f32_symmetric(f32);
 unsigned int spawn_effect_at(V_6870 *, V_6870 *, u8 *, s32, s32, s32);
 extern O_6870 *gBody;
 extern G_6870 gCamera;
@@ -38,7 +38,7 @@ inline static s32 Rand_6870(s32 n)
 
 inline static f32 inline_fn(f32 arg0)
 {
-  return func_802759C4(arg0);
+  return clamp_f32_symmetric(arg0);
 }
 
 void func_80286870(void)

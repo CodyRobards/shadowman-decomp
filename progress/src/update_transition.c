@@ -28,7 +28,7 @@ extern void func_80109DB4();
 extern void func_8022B090(void);
 extern void func_8022B588(void *);
 extern void transformVector(f32, f32, f32, void *, void *);
-extern f32 func_8023B800(void *, void *);
+extern f32 distance_sq_between_points(void *, void *);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern void func_8024C030(void *);
 extern void func_8025F15C(s16);
@@ -97,7 +97,7 @@ void update_transition(Transition *transition)
   if (transition->state == 0)
   {
     reference = &gCameraPos;
-    if (!(func_8023B800(reference, &data->origin) < (*((f32 *) 0x202EEC))))
+    if (!(distance_sq_between_points(reference, &data->origin) < (*((f32 *) 0x202EEC))))
     {
       return;
     }

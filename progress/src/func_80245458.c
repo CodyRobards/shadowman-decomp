@@ -1,12 +1,12 @@
-extern s32 func_80245684(void *);
+extern s32 tick_countdown_timer(void *);
 extern s32 flag_is_set(s32);
 extern s32 set_flag(s32);
-extern void func_80245614(void *);
+extern void complete_state_transition(void *);
 s32 func_80245458(void *arg0) {
     s32 v = *(s32 *)((u8 *)arg0 + 8);
     switch ((u32)v) {
     case 1:
-        if (func_80245684(arg0)) {
+        if (tick_countdown_timer(arg0)) {
             void *obj = *(void **)((u8 *)arg0 + 0xC);
             void *p = *(void **)((u8 *)obj + 0x6C);
             switch (*((u8 *)p + 0x38)) {
@@ -30,7 +30,7 @@ s32 func_80245458(void *arg0) {
     case 2:
         break;
     case 3:
-        func_80245614(arg0);
+        complete_state_transition(arg0);
         break;
     }
     return 1;

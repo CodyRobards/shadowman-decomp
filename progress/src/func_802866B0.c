@@ -1,6 +1,6 @@
 u32 randomNext(void);
 void transformVector(f32, f32, f32, f32 *, void *);
-f32 func_802759C4(f32);
+f32 clamp_f32_symmetric(f32);
 void spawn_spin_particle(f32 *, f32 *, f32 *, s32, f32, f32, s32);
 void spawn_effect_at(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_00217BAC[];
@@ -44,6 +44,6 @@ void func_802866B0(f32 x, f32 height) {
     temp = (f32)(ry + 1) - *(f32 *)0x214F7C;
     dir.y = (gCamera.pos.y - *(f32 *)(gBody + 0x28) - *(f32 *)0x214F80) + temp;
     dir.z = gCamera.pos.z - *(f32 *)(gBody + 0x2C) - rx;
-    dir.y = func_802759C4(dir.y);
+    dir.y = clamp_f32_symmetric(dir.y);
     spawn_effect_at(&pos.x, &dir.x, D_00217BAC, 0, 1, gActor[0x40]);
 }

@@ -52,7 +52,7 @@ extern void *D_80052778;
 extern u8 gMenuState[];
 extern Obj6DA8 *D_80072BB0;
 extern void *D_80072BB4;
-extern Flags6DA8 D_80075F20;
+extern Flags6DA8 gEntryTotals;
 extern State6DA8 gEffectState;
 void func_8023040C(s32);
 void *load_and_fixup_asset(s32, s16, void *);
@@ -78,7 +78,7 @@ void func_80246DA8(Arg6DA8 *arg0) {
     if ((u8 *)arg0 == D_8002DBB0) {
         node = D_80072BB0->unk8->unk4;
         if (node != NULL) {
-            Flags6DA8 *flags = &D_80075F20;
+            Flags6DA8 *flags = &gEntryTotals;
             f32 limit = *(f32 *)0x202C44;
             do {
                 if (node->unk28 != NULL) {

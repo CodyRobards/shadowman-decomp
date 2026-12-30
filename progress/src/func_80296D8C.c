@@ -3,7 +3,7 @@ extern void func_802428D8(void);
 extern void spawn_particle_burst(void);
 extern void update_particle_burst(void);
 extern void update_trail_set(void);
-extern void func_802A5A30(void);
+extern void spawn_particles_at_camera_motion_points(void);
 typedef struct Obj96D8C Obj96D8C;
 typedef struct {
     void (*update)(Obj96D8C *);
@@ -25,7 +25,7 @@ extern Type96D8C D_80036C00, D_80036C08, D_80036C10, D_80036C20, D_80036D40, D_8
 extern s32 D_80074CF8[];
 extern s32 D_80075F50;
 extern s32 D_8007BADC;
-extern Obj96D8C *D_8007BAF4;
+extern Obj96D8C *gActiveParticles;
 extern u8 gEffectState[];
 
 void func_80296D8C(void) {
@@ -38,9 +38,9 @@ void func_80296D8C(void) {
     func_802428D8();
     D_8007BADC = 0;
     if (D_80075F50 & 0x800) {
-        func_802A5A30();
+        spawn_particles_at_camera_motion_points();
     }
-    for (obj = D_8007BAF4; obj != NULL; obj = next) {
+    for (obj = gActiveParticles; obj != NULL; obj = next) {
         next = obj->next;
         found = 1;
         if (obj->type != NULL) {

@@ -7,7 +7,7 @@ extern char gTransitionRadiusSq[];
 extern s32 D_800458F0;
 extern s32 gLevelId[3];
 extern char gCamera[];
-extern char D_80075F20[];
+extern char gEntryTotals[];
 void func_802BDD60(void)
 {
   s32 *var_v0;
@@ -50,7 +50,7 @@ void func_802BDD60(void)
   var_s2 = 0;
   var_s3 = gCamera;
   var_v0 = var_s3;
-  var_s4 = D_80075F20;
+  var_s4 = gEntryTotals;
   var_s0 = ((u8 *) gTransitionRadiusSq) + 4;
   __repair_rows:
   {

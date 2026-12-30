@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80245614(void *); /* matched callee */
-s32 func_80245684(void *); /* matched callee */
+void complete_state_transition(void *); /* matched callee */
+s32 tick_countdown_timer(void *); /* matched callee */
 s32 func_80243780(void *arg0) {
     s32 *temp_v1_2;
     u32 temp_v1;
@@ -29,7 +29,7 @@ s32 func_80243780(void *arg0) {
     case 4:
         break;
     case 1:
-        if (func_80245684(arg0) != 0) {
+        if (tick_countdown_timer(arg0) != 0) {
             temp_v1_2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xC), s32 **, 0x68);
             if (temp_v1_2 != NULL) {
                 *temp_v1_2 = (*temp_v1_2 & 1) ^ 1;
@@ -38,7 +38,7 @@ s32 func_80243780(void *arg0) {
         }
         break;
     case 3:
-        func_80245614(arg0);
+        complete_state_transition(arg0);
         break;
     }
     return 1;

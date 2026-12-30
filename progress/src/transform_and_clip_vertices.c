@@ -38,6 +38,11 @@ extern SVtx *gTransitionPositions;
 extern XVtx *gTransitionPoints;
 extern XModel *gActiveModel;
 extern const f32 D_0020262C;
+/**
+ * Transforms `count` model vertices starting at `startIndex` by the given matrix, computes each
+ * vertex's frustum clip flags against the view depth, and projects it to screen space. Returns the AND
+ * of all clip flags (0 when every vertex is inside) and ORs the combined flags into *clipFlagsOut.
+ */
 s16 transform_and_clip_vertices(s32 arg0, XMtx *m, s32 count, u16 *arg3)
 {
   s16 andF;
@@ -46,7 +51,7 @@ s16 transform_and_clip_vertices(s32 arg0, XMtx *m, s32 count, u16 *arg3)
   XVtx *out;
   SVtx *v;
   SVtx *scr;
-  XView *vp;
+  XView *view;
   andF = 0xFF;
   orF = 0;
   out = &gTransitionPoints[arg0];
@@ -93,15 +98,15 @@ s16 transform_and_clip_vertices(s32 arg0, XMtx *m, s32 count, u16 *arg3)
       out->flags = f;
       andF &= out->flags;
       orF |= out->flags;
-      vp = gView;
-      out->y *= vp->aspect;
+      view = gView;
+      out->y *= view->aspect;
       s = 0.0f;
       if (!(out->z < k))
       {
         s = k / out->z;
       }
-      scr->x = ((out->x * vp->sx) * s) + vp->ox;
-      scr->y = ((out->y * vp->sy) * s) + vp->oy;
+      scr->x = ((out->x * view->sx) * s) + view->ox;
+      scr->y = ((out->y * view->sy) * s) + view->oy;
       scr->z = s;
       i++;
       scr++;

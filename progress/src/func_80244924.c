@@ -1,8 +1,8 @@
 typedef struct { u8 pad0[0x24]; f32 x, y, z; u8 pad30[4]; u8 rot[0x46]; s16 flag; } B_44924;
 typedef struct { u8 pad0[8]; s32 state; B_44924 *b; u8 pad10[8]; s32 lim; u8 pad1C[0x1C]; s32 acc; } A_44924;
 extern s32 gFrameTicks;
-extern s32 func_80245684(A_44924 *);
-extern void func_80245614(A_44924 *);
+extern s32 tick_countdown_timer(A_44924 *);
+extern void complete_state_transition(A_44924 *);
 extern void playSound(s32, void *, s32);
 extern void transformVector(f32, f32, f32, f32 *, void *);
 s32 func_80244924(A_44924 *a) {
@@ -10,7 +10,7 @@ s32 func_80244924(A_44924 *a) {
     switch (a->state) {
     case 1:
         if (b->flag == 0) {
-            if (func_80245684(a)) {
+            if (tick_countdown_timer(a)) {
                 playSound(0x170, &b->x, 0);
                 a->acc = 0;
                 a->state = 2;
@@ -35,7 +35,7 @@ s32 func_80244924(A_44924 *a) {
         break;
     }
     case 3:
-        func_80245614(a);
+        complete_state_transition(a);
         break;
     case 4:
         break;

@@ -1,5 +1,5 @@
 extern s32 gUpdateFlags;
-extern s32 D_80075F20;
+extern s32 gEntryTotals;
 extern s32 D_8002C2A0;
 void func_8024F54C(void *arg0) {
     f32 temp_fv0;
@@ -25,7 +25,7 @@ joined:
             var_a0 = (s8 *)temp_s1 + 0x24;
             *(s16 *)((s8 *)temp_s1 + 0x7A) = 0;
             register_spawn_at(var_a0, 0);
-            flags = (s32 *)&D_80075F20;
+            flags = (s32 *)&gEntryTotals;
             flags[11] = flags[11] | (1 << var_s0);
             playSound(8, 0, 0);
             func_802A0170();

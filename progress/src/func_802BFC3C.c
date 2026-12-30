@@ -1,5 +1,5 @@
 extern s32 D_80075F50;
-extern u8 D_80075F20[];
+extern u8 gEntryTotals[];
 extern s32 D_8004563C;
 extern s16 D_80045640[][3];
 extern u8 D_8004AE48[];
@@ -41,11 +41,11 @@ void func_802BFC3C(void) {
     } else {
         func_802BF468(1);
     }
-    g = D_80075F20;
+    g = gEntryTotals;
     if (*(s32 *)(g + 0x30) & 4) {
         func_802BFBB0(gTransitionMesh[0], 0.5f);
     }
-    if (*(s32 *)(D_80075F20 + 0x30) & 0x400) {
+    if (*(s32 *)(gEntryTotals + 0x30) & 0x400) {
         func_802BFAE8(*(f32 *)0x2181D4);
     }
 }

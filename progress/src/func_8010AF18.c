@@ -1,4 +1,4 @@
-s32 func_80105B78();
+s32 list_insert_node();
 u32 func_8010B054();
 s32 func_80113D60();
 s32 receiveMessage();
@@ -16,7 +16,7 @@ void func_8010AF18(void) {
     s2 = 0;
     s3 = 0;
     func_80116FE0(6, D_8004EAF8, 4);
-    func_80105B78(sp10, D_8004EAF8, 3);
+    list_insert_node(sp10, D_8004EAF8, 3);
     for (;;) {
         receiveMessage(D_8004EAF8, &sp20, 1);
         switch (sp20) {

@@ -2,7 +2,7 @@ extern char gEffectDelta[];
 #define arg0 p
 s32 playSound(s32, void *, s32);
 s32 point_hits_box_list(void *, s32, s32);
-f32 func_8023B800(void *, s32 *);
+f32 distance_sq_between_points(void *, s32 *);
 s32 add_camera_shake(f32, void *, s32, s32);
 s32 func_802A0D54(void *);
 extern u8 gCameraPos[];
@@ -51,7 +51,7 @@ void func_802A0B68(u8 *p)
       v = *((struct Vec3 *) p);
       v.y += *((f32 *) 0x215F04);
       var_s1 = 0;
-      if ((func_8023B800(gCameraPos, (s32 *) (&v)) < (*((f32 *) 0x215F08))) || ((v.y += *((f32 *) 0x215F0C), func_8023B800(gCameraPos, (s32 *) (&v)) < (*((f32 *) 0x215F10)))))
+      if ((distance_sq_between_points(gCameraPos, (s32 *) (&v)) < (*((f32 *) 0x215F08))) || ((v.y += *((f32 *) 0x215F0C), distance_sq_between_points(gCameraPos, (s32 *) (&v)) < (*((f32 *) 0x215F10)))))
       {
         var_s1 = 1;
       }

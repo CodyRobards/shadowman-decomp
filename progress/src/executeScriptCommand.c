@@ -61,7 +61,7 @@ void func_802A4C98(s32);
 void func_80228ED0(s32, s16);
 void func_80250370(void);
 void func_802839D4(void);
-void func_80268ED8(s32, s32);
+void set_state_value(s32, s32);
 s32 get_state_value(s32);
 void func_80107D8C(s32, s16, s32, s32);
 void waitPiDmaDone(void);
@@ -255,11 +255,11 @@ void *executeScriptCommand(ScriptCommand *cmd)
         return cmd->next;
     case 35:
         if (gGameMode == 4) {
-            func_80268ED8(3, 9000);
+            set_state_value(3, 9000);
         }
         return cmd->next;
     case 36:
-        func_80268ED8(3, 0);
+        set_state_value(3, 0);
         return cmd->next;
     case 37:
         gScriptFadeActive = 1;

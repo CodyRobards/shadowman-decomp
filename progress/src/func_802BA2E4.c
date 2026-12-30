@@ -1,5 +1,5 @@
 s32 func_802BA2B0(s32, s32, s32);
-extern void *D_8007BD88;
+extern void *gEffectNodeList;
 inline static f32 inline_fn(f32 arg0)
 {
   return arg0;
@@ -10,7 +10,7 @@ s32 func_802BA2E4(s32 arg0, u32 arg1)
   f32 *temp_v0;
   s32 var_v0;
   void *var_v1;
-  var_v1 = D_8007BD88;
+  var_v1 = gEffectNodeList;
   if (var_v1 != NULL)
   {
     loop_1:

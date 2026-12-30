@@ -14,7 +14,7 @@ typedef struct Glob { u8 pad[0x15C]; s32 f15C; void *f160; } Glob;
 extern Glob D_80045930;
 extern s8 D_8007AFBC;
 extern Obj *gActor;
-extern u16 D_8007B270[];
+extern u16 gNodeIdList[];
 s32 memBlockAllocZeroed(s32, s32, s32);
 void func_8026F6BC(s32);
 void set_current_actor(void);
@@ -42,7 +42,7 @@ void func_80291AD0(s32 arg0) {
         v = *p;
         if (*p != -1) {
             do {
-                D_8007B270[gActor->f90] = v;
+                gNodeIdList[gActor->f90] = v;
                 p++;
                 gActor->f90++;
                 v = *p;

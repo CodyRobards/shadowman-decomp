@@ -11,14 +11,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 extern void *D_8007BB28;
-extern void *D_8007BAF4;
+extern void *gActiveParticles;
 void func_80296C80(void *arg0) {
     void *next;
     void *prev;
     next = M2C_FIELD(arg0, void **, 0x40);
     M2C_FIELD(arg0, u8 *, 0x72) &= 0xFB;
     if (next == 0) {
-        D_8007BAF4 = M2C_FIELD(arg0, void **, 0x3C);
+        gActiveParticles = M2C_FIELD(arg0, void **, 0x3C);
         goto shared_tail;
     } else {
         M2C_FIELD(next, void **, 0x3C) = M2C_FIELD(arg0, void **, 0x3C);

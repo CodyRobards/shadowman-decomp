@@ -1,74 +1,84 @@
-typedef struct { s32 text; s32 key; } Entry_80260888;
-typedef struct { u8 unk0; u8 count; } Count_80260888;
-typedef struct { u8 pad0[0x28]; u16 total; } Stats_80260888;
+typedef struct { s32 bitIndex; s32 spiritObject; } CollectedEntry;
+typedef struct { u8 pad0; u8 collectedInLevel; } EntryCountByLevel;
+typedef struct { u8 pad0[0x28]; u16 totalCollected; } EntryTotals;
 extern u8 gSaveMenuState[];
 extern u16 gCameraMotionMode;
-extern Entry_80260888 D_80074C50[];
+extern CollectedEntry gEntryTable[];
 extern s32 gLevelId;
-extern Count_80260888 entryStats[];
-extern Stats_80260888 D_80075F20;
-extern s32 D_20B410[];
+extern EntryCountByLevel entryStats[];
+extern EntryTotals gEntryTotals;
+extern s32 gEntryLevelThresholds[];
 extern u8 gCameraMotion[];
 extern u8 gCameraPos[];
 void func_8022B588(void *);
 void func_8022B090(void);
-void func_8026E1F0(s32);
+void set_collected_entry_bit(s32);
 s32 get_state_value(s32);
-void func_80268ED8(s32, s32);
+void set_state_value(s32, s32);
 void playSound(s32, void *, s32);
-void func_8026413C(s32);
+void set_camera_mode(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80108AAC(s32, s32, s32);
-void func_802A376C(s32);
+void trigger_collect_entry_effect(s32);
 void set_flag(s32);
 
-s32 collect_entry(s32 key) {
-    s32 level = 0;
-    s32 result;
-    s32 i;
-    s32 old;
+/**
+ * Registers a collected spirit: finds its entry by the spirit object pointer
+ * (passed in as an integer key), sets the entry's collected bit and bumps the
+ * per-level and total collected counts. It then recomputes the collection
+ * level from the total against the threshold table (stored as level * 1000 in
+ * state value 3); if the level increased it plays the higher sound/camera
+ * motion and returns 1, otherwise the lower variant and 0. Finally it spawns
+ * the collect particle effect with a screen freeze/fade and sets flags 9 and,
+ * at level 2 or more, 0x16. Does nothing while camera-motion flag 4 is set.
+ * Called by update_spirit when the camera touches a dormant spirit.
+ */
+s32 collect_entry(s32 spiritObject) {
+    s32 collectionLevel = 0;
+    s32 leveledUp;
+    s32 index;
+    s32 previousGauge;
 
     func_8022B588(gSaveMenuState);
     func_8022B090();
-    result = 0;
+    leveledUp = 0;
     if (!(gCameraMotionMode & 4)) {
-        for (i = 0; i < 20; i++) {
-            if (D_80074C50[i].key == key) {
-                func_8026E1F0(D_80074C50[i].text);
+        for (index = 0; index < 20; index++) {
+            if (gEntryTable[index].spiritObject == spiritObject) {
+                set_collected_entry_bit(gEntryTable[index].bitIndex);
                 if (gLevelId >= 16) {
-                    entryStats[gLevelId - 16].count++;
+                    entryStats[gLevelId - 16].collectedInLevel++;
                 } else {
-                    entryStats[gLevelId].count++;
+                    entryStats[gLevelId].collectedInLevel++;
                 }
                 break;
             }
         }
-        D_80075F20.total++;
-        old = get_state_value(3);
-        for (i = 0; i < 10; i++) {
-            if (D_80075F20.total >= D_20B410[i]) {
-                level = i + 1;
+        gEntryTotals.totalCollected++;
+        previousGauge = get_state_value(3);
+        for (index = 0; index < 10; index++) {
+            if (gEntryTotals.totalCollected >= gEntryLevelThresholds[index]) {
+                collectionLevel = index + 1;
             }
         }
-        func_80268ED8(3, level * 1000);
-        if (old != get_state_value(3)) {
+        set_state_value(3, collectionLevel * 1000);
+        if (previousGauge != get_state_value(3)) {
             playSound(0xDA, gCameraPos, 0);
-            func_8026413C(1);
+            set_camera_mode(1);
             start_motion(gCameraPos - 0x24, gCameraMotion, 0x8F, 10, 0, 2);
-            result = 1;
+            leveledUp = 1;
             func_80108AAC(0x6F, 0x3F, 0x7FFF);
         } else {
             playSound(0xD9, gCameraPos, 0);
-            func_8026413C(0);
+            set_camera_mode(0);
             start_motion(gCameraPos - 0x24, gCameraMotion, 0x39, 10, 0, 2);
             func_80108AAC(0x71, 0x3F, 0x7FFF);
         }
-        func_802A376C(result);
+        trigger_collect_entry_effect(leveledUp);
         set_flag(9);
-        if (level >= 2) {
+        if (collectionLevel >= 2) {
             set_flag(0x16);
         }
     }
-    return result;
+    return leveledUp;
 }
-

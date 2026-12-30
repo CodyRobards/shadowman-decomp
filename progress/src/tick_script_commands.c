@@ -19,7 +19,7 @@ typedef struct { s32 pad0; s32 frameTicks; } FrameTicksHolder;
 void waitPiDmaDone(void);
 void set_letterbox(s32, s32);
 void run_frame_updates(void);
-void func_80268ED8(s32, s32);
+void set_state_value(s32, s32);
 void reload_current_scene(void);
 void func_802D5DF0(void);
 s32 update_and_check_busy_flags(void);
@@ -100,7 +100,7 @@ void tick_script_commands(void) {
             gScriptFadeValue = 0.0f;
             gScriptFadeActive = 0;
         }
-        func_80268ED8(3, (s32)(gScriptFadeValue * *(f32 *)0x21D414));
+        set_state_value(3, (s32)(gScriptFadeValue * *(f32 *)0x21D414));
     }
     if (gScriptActorEntries[gCurrentActorIndex].reloadFlag != 0 && D_8007C328 != 0) {
         reload_current_scene();

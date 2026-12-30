@@ -33,13 +33,13 @@ s32 func_802BA180(s8);
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 D_8007AFAC;
 extern s32 D_8007BD80;
-extern SndNode *D_8007BD88;
+extern SndNode *gEffectNodeList;
 extern s32 D_8007BD8C;
 
 /**
  * Find or create the sound node for an actor, then apply a command.
  *
- * Searches the active sound list (head D_8007BD88) for a node owned
+ * Searches the active sound list (head gEffectNodeList) for a node owned
  * by `actor`. If there is none and the command type is 1, 6, 7 or 8,
  * a node is popped from the free list, initialised and linked at the
  * head of the active list (types 6/7/8 get subtype 1/2/3 in unk10 and
@@ -61,7 +61,7 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
     f32 defaultVolume;
 
     result = hasNodeForActor = 0;
-    activeCursor = D_8007BD88;
+    activeCursor = gEffectNodeList;
     existingNode = selectedNode = NULL;
     while (activeCursor != NULL) {
         nextNode = activeCursor->next;
@@ -102,13 +102,13 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
                     selectedNode->unk0C = resolvedSoundId;
                 }
             }
-            selectedNode->next = D_8007BD88;
-            if (D_8007BD88 != NULL) {
-                D_8007BD88->prev = selectedNode;
+            selectedNode->next = gEffectNodeList;
+            if (gEffectNodeList != NULL) {
+                gEffectNodeList->prev = selectedNode;
             }
             result = 1;
             selectedNode->prev = NULL;
-            D_8007BD88 = selectedNode;
+            gEffectNodeList = selectedNode;
             D_8007BD8C++;
             goto check;
         case 6:
@@ -145,14 +145,14 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
                 selectedNode->unk16 = 1;
             } }
             selectedNode->unk04 = D_8007AFAC.value;
-            selectedNode->next = D_8007BD88;
-            if (D_8007BD88 != NULL) {
-                D_8007BD88->prev = selectedNode;
+            selectedNode->next = gEffectNodeList;
+            if (gEffectNodeList != NULL) {
+                gEffectNodeList->prev = selectedNode;
             }
 
             result = 1;
             selectedNode->prev = NULL;
-            D_8007BD88 = selectedNode;
+            gEffectNodeList = selectedNode;
             D_8007BD8C++;
             goto check;
         }

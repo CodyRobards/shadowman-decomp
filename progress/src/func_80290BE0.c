@@ -78,7 +78,7 @@ void func_802D2B40(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
 void func_802916D8(void);
 void func_802917BC(void);
-void func_802918A0(void);
+void find_best_visible_node(void);
 void func_80291AC8(s32);
 u8 func_80272354(s32, s32);
 u8 func_802725CC(s32);
@@ -315,7 +315,7 @@ L27C:
         return;
     case 22:
         func_802916D8();
-        func_802918A0();
+        find_best_visible_node();
         {
             Obj *p = gActor;
             u16 a = p->f92;

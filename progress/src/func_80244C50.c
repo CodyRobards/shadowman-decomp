@@ -3,12 +3,12 @@ typedef struct P { int pad0[2]; int f8; int pad1; B2 *f10; } P;
 typedef struct Q { int f0; int pad[9]; int f28; int f2C; int f30; } Q;
 typedef struct O { char pad[0x68]; P *f68; Q *f6C; } O;
 typedef struct A { int pad0[2]; int state; O *obj; int pad1[2]; int val; } A;
-extern int func_80245684(A *);
-extern void func_80245614(A *);
+extern int tick_countdown_timer(A *);
+extern void complete_state_transition(A *);
 int func_80244C50(A *a) {
     switch ((unsigned)a->state) {
     case 1:
-        if (func_80245684(a) != 0) {
+        if (tick_countdown_timer(a) != 0) {
             O *o = a->obj;
             P *p = o->f68;
             if (p != 0 && a->val < p->f10->f20 && a->val != p->f8) {
@@ -26,7 +26,7 @@ int func_80244C50(A *a) {
     case 2:
         break;
     case 3:
-        func_80245614(a);
+        complete_state_transition(a);
         break;
     }
     return 1;

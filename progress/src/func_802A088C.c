@@ -3,7 +3,7 @@ s32 playSound();
 s32 randomNext();
 f32 randomScaled(f32);
 s32 point_hits_box_list(s32, f32, s32);
-f32 func_8023B800();
+f32 distance_sq_between_points();
 s32 add_camera_shake(f32, void *, s32, s32);
 s32 spawnEffect(void *, void *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern char gCameraPos[];
@@ -54,7 +54,7 @@ void func_802A088C(void *arg0)
       {
         spawnEffect(arg0, ((s8 *) arg0) + 0x18, 0.98f, 16.0f, *((f32 *) 0x215EDC), 0x1C, (f32) (randomNext() % 3), 0xFF, 0xFF, 0xFF, 2);
       }
-      if (func_8023B800(gCameraPos, arg0) < (*((f32 *) 0x215EE0)))
+      if (distance_sq_between_points(gCameraPos, arg0) < (*((f32 *) 0x215EE0)))
       {
         if ((*((f32 *) (((s8 *) arg0) + 0x10))) <= 0.0f)
         {

@@ -2,7 +2,7 @@ extern s32 update_flare_source();
 extern s32 gActiveModelId;
 extern char D_80036BE8[];
 extern s32 D_80074CF8[];
-extern void *D_8007BAF4[];
+extern void *gActiveParticles[];
 extern s32 gFlareCount;
 extern u8 gEffectState[];
 static inline s32 isListed(s16 id)
@@ -27,7 +27,7 @@ void func_8029FC10(void)
 {
   char *obj;
   char *next;
-  obj = D_8007BAF4[0];
+  obj = gActiveParticles[0];
   gFlareCount = 0;
   while (obj != NULL)
   {

@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-f32 func_8023B800();
+f32 distance_sq_between_points();
 s32 func_802759FC();
 extern s32 gTeamListHeads;
 
@@ -19,7 +19,7 @@ loop_2:
         var_v0 = var_s3;
         if ((*(void **)((char *)(var_s1) + 0)) != NULL) {
             temp_s0 = (*(void **)((char *)(var_s1) + 8));
-            if (((*(s32 *)((char *)((*(void **)((char *)(temp_s0) + 0x6C))) + 0x48)) & 0x40) && (func_8023B800(temp_s0 + 0x24, temp_s2) < arg1)) {
+            if (((*(s32 *)((char *)((*(void **)((char *)(temp_s0) + 0x6C))) + 0x48)) & 0x40) && (distance_sq_between_points(temp_s0 + 0x24, temp_s2) < arg1)) {
                 func_802759FC(temp_s0, temp_s2, (*(s16 *)((char *)(arg0) + 0x7C)));
                 var_s3 = 1;
             }

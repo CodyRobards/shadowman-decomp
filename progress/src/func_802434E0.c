@@ -1,5 +1,5 @@
-extern int func_80245684(void *);
-extern void func_80245614(void *);
+extern int tick_countdown_timer(void *);
+extern void complete_state_transition(void *);
 extern void register_actor_spawn(void *, int);
 extern void func_80107D8C(int, int, int, int);
 extern void playSound(int, void *, int);
@@ -10,7 +10,7 @@ int func_802434E0(void *arg0) {
     int *p;
     switch ((u32)(*(int *)((char *)arg0 + 8))) {
     case 1:
-        if (func_80245684(arg0) != 0) {
+        if (tick_countdown_timer(arg0) != 0) {
             obj = *(char **)((char *)arg0 + 0xC);
             p = *(int **)(obj + 0x68);
             if (p != 0) {
@@ -36,7 +36,7 @@ int func_802434E0(void *arg0) {
     case 2:
         break;
     case 3:
-        func_80245614(arg0);
+        complete_state_transition(arg0);
         break;
     }
     return 1;

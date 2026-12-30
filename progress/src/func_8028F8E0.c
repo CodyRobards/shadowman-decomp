@@ -4,7 +4,7 @@ extern u8 *gActor;
 extern s32 D_217A6C;
 s32 randomNext(void);
 void transformVector(f32 a0, f32 a1, f32 a2, f32 *a3, u8 *a4);
-f32 func_802759C4(f32 a0);
+f32 clamp_f32_symmetric(f32 a0);
 void spawn_effect_at(f32 *a0, f32 *a1, void *a2, s32 a3, s32 a4, s32 a5);
 
 void func_8028F8E0(void) {
@@ -35,7 +35,7 @@ void func_8028F8E0(void) {
     temp -= temp_fv1;
     sp28[1] = ((*(f32 *)(base + 0x28) - *(f32 *)(gBody + 0x28)) - off) + temp;
     sp28[2] = (*(f32 *)(base + 0x2C) - *(f32 *)(gBody + 0x2C)) - temp_fs0_2;
-    sp28[1] = func_802759C4(sp28[1]);
+    sp28[1] = clamp_f32_symmetric(sp28[1]);
     spawn_effect_at(sp18, sp28, &D_217A6C, 0, 1, gActor[0x40]);
 }
 

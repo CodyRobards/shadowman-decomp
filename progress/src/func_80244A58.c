@@ -15,8 +15,8 @@ typedef struct A80244A58 {
     s32 unk_38;
 } A80244A58;
 extern s32 gFrameTicks;
-s32 func_80245684(A80244A58 *);
-void func_80245614(A80244A58 *);
+s32 tick_countdown_timer(A80244A58 *);
+void complete_state_transition(A80244A58 *);
 void transformVector(f32, f32, f32, f32 *, void *);
 
 s32 func_80244A58(A80244A58 *a) {
@@ -27,7 +27,7 @@ s32 func_80244A58(A80244A58 *a) {
     switch (a->unk_08) {
     case 1:
         if (b->unk_7A == 0) {
-            if (func_80245684(a)) {
+            if (tick_countdown_timer(a)) {
                 a->unk_38 = 0;
                 a->unk_08 = 2;
             }
@@ -49,7 +49,7 @@ s32 func_80244A58(A80244A58 *a) {
         b->pos[2] += vec[2];
         break;
     case 3:
-        func_80245614(a);
+        complete_state_transition(a);
         break;
     case 4:
         break;

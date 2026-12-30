@@ -56,7 +56,7 @@ M2C_UNK func_802BD554();                            /* extern */
 M2C_UNK func_802BD70C();                            /* extern */
 M2C_UNK func_802BDD60();                   /* extern */
 M2C_UNK func_802BDFA8(f32, f32, f32);               /* extern */
-M2C_UNK func_802BE0A8(f32, f32, f32);               /* extern */
+M2C_UNK update_camera_underwater_state(f32, f32, f32);               /* extern */
 M2C_UNK func_802BE2D0();                            /* extern */
 M2C_UNK func_802C1DA0();                            /* extern */
 M2C_UNK update_aim_targets();                            /* extern */
@@ -458,7 +458,7 @@ block_19:
             temp_f20 = 0.0f;
             sweep_with_collision_response(&gCameraSweep, temp_f20);
             func_802BAB68();
-            func_802BE0A8(gCamera.position.x, gCamera.position.y, gCamera.position.z);
+            update_camera_underwater_state(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             if (D_8007DB9B == 0) {
                 update_water_effects();
                 func_802CC1F0();

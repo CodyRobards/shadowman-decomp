@@ -17,7 +17,7 @@ extern s32 gAmbientFx;
 extern Color80296A28 D_8007BAD8;
 extern s32 D_8007BAE0;
 extern s32 D_8007BAE4;
-extern s32 D_8007BAF4;
+extern s32 gActiveParticles;
 extern void *gFlareEntries;
 extern Color80296A28 gEffectColors[];
 extern Node80296A28 *D_8007BB1C;
@@ -37,7 +37,7 @@ void func_80296A28(void) {
     pool = memBlockAllocZeroed(0xB540, 2, 0);
     D_8007BB1C = pool;
     D_8007BB28 = pool;
-    D_8007BAF4 = 0;
+    gActiveParticles = 0;
     for (i = 0; i < 399; i++) {
         pool[i].next = &pool[i + 1];
     }

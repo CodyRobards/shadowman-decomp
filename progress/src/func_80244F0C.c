@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec44F0C;
 typedef struct { f32 m[3][3]; } Mtx44F0C;
 extern void *D_800707A4; extern s32 gSaveMenuState;
-void func_8022B090(void); s32 func_8022B588(s32); void func_80245614(void *); s32 func_80245684(void *); void *func_8029A6B8(void); s32 func_802BD3C8(f32 *,s8);
+void func_8022B090(void); s32 func_8022B588(s32); void complete_state_transition(void *); s32 tick_countdown_timer(void *); void *func_8029A6B8(void); s32 func_802BD3C8(f32 *,s8);
 
 static inline void rot44F0C(Vec44F0C *out, Mtx44F0C *m, Vec44F0C *in) {
     out->x = in->y * m->m[0][1] + in->z * m->m[0][2];
@@ -24,7 +24,7 @@ s32 func_80244F0C(void *arg0) {
 s1:
     func_8022B588((s32)&gSaveMenuState);
     func_8022B090();
-    if (func_80245684(arg0)) {
+    if (tick_countdown_timer(arg0)) {
         if (*(s32 *)((u8 *)arg0 + 0x38) == state) {
             if (D_800707A4 == 0 || *(f32 *)((u8 *)D_800707A4 + 0x54) <= *(f32 *)0x20291C) {
                 a = *(u8 **)((u8 *)arg0 + 0xC);
@@ -49,7 +49,7 @@ s0:
     *(s32 *)((u8 *)arg0 + 0x38) = 0;
     goto done;
 s3:
-    func_80245614(arg0);
+    complete_state_transition(arg0);
 done:
     return 1;
 }
