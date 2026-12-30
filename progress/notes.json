@@ -162410,15 +162410,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4a8b0177a2099f93dbc665918ee92896885f85a4ec854213b8d057ec3d5ffd1a"
  },
  {
-  "function": "emit_othermode_layer0",
-  "text": "Best 110 (97.2%). Shape is right: if (arg0&9) { a2=0; bit-1/bit-8 blocks clearing D_800591E0 bits; if (a2) store two words at D_8005387C, bump by 8 }. Remaining diff: target copies the old pointer into a0 via `move a0,v0` after loading it into v0, then adds 8 to v0 and stores that; ours loads straight into a0. Tried: temp s32 t copy, pointer-typed u32* global, and (s32)p+8 forms \u2014 all still 110. Next step: try a scalar copy that the compiler must keep in v0 across the add, e.g. `s32 t = D; D = t + 8; p = (s32*)t;` with `p` declared after the bit-test blocks, or move the bit-test into a helper-less inline with a second local.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795490373.959178,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
- },
- {
   "function": "move_object_with_collision",
   "text": "Not matched. The draft candidate C was never compiled successfully: my edited version (M2C_FIELD casts kept, var_v0 retyped to f32 *) made cc1n64 die with SIGSEGV. Next step: compile the original m2c draft unchanged first to get a baseline score, then fix the D_8007DB78 field accesses (0x14 offset, likely a float table or struct field) and the var_v0 pointer assignment of 0x80080000.",
   "by": "claude-haiku-low-3",
@@ -162435,15 +162426,6 @@
   "score_after": null
  },
  {
-  "function": "emit_othermode_layer0",
-  "text": "Exact-source replay verified baseline score 110, 39/40 instructions. Residual target loads D_8005387C into v0, copies old pointer to a0, increments v0 by 8; candidate loads directly into a0 then increments via a0. This exact residual was already hit 6 times across agents. No genuinely distinct source experiment available; the common temp-copy pattern is already explored. Keep best. Next test should change write expression to make destination pointer and advanced global pointer distinct live values, e.g. use `void *old = *base; void *next = old+8; *base=next;` and write through old, preferably with typed command struct.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795563727.555462,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
- },
- {
   "function": "emit_othermode_layer1",
   "text": "Rechecked saved baseline 110/40 target instructions. Exact-source replay gives 110, 39 instructions; residual same pointer lifetime issue: target loads D_80056998 into v0, copies old pointer to a0, increments v0; draft loads straight into a0 and increments through it. This is a structurally duplicated neighbor of func_80225910, so don't repeat temp copy attempts. Next vary pointer representation: explicitly retain `old = D_80056998`, advance global independently by 8, and write through old with a typed two-word command struct.",
   "by": "codex-gpt-6-luna-low-1",
@@ -162451,15 +162433,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4a8b0177a2099f93dbc665918ee92896885f85a4ec854213b8d057ec3d5ffd1a"
- },
- {
-  "function": "emit_othermode_layer0",
-  "text": "Two low-effort rewrites with typed s32* pointer (p=D_8005387C; D_8005387C=(u8*)p+8 with p[0]/p[1] stores; and q=p; D_8005387C=q+2) both score 110, same diff as saved best. Residual unchanged: target has missing move $a0,$v0 and addiu from v0. Next step: force the old pointer into v0 before the copy, e.g. split the increment into a separate statement after the stores, then recheck the 110 plateau.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795577389.037787,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
  },
  {
   "function": "emit_othermode_layer1",
@@ -162471,15 +162444,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4a8b0177a2099f93dbc665918ee92896885f85a4ec854213b8d057ec3d5ffd1a"
  },
  {
-  "function": "emit_othermode_layer0",
-  "text": "Stuck at score 110 (saved best). Residual is the same across agents: target loads D_8005387C into $v0, copies old pointer to $a0 (move), then addiu $v0,8; candidate loads into $a0 and increments via $a0. Tried this session: p=(s32*)D_8005387C; D_8005387C=(u8*)D_8005387C+8; p[0]/p[1] stores. Still 110. Next step: try the store through a non-pointer-typed temp, or compile_variants with the increment written as D_8005387C = D_8005387C + 2 (s32-typed pointer arithmetic) to force the old value into a separate register.\ntyped s32* temp p = D_8005387C; D_8005387C = (u8*)D_8005387C + 8; p[0], p[1] stores\nunchanged output, score 110 (39/40 insns)",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795586831.1501212,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
- },
- {
   "function": "emit_othermode_layer1",
   "text": "Stalled at 110 (97.2%). Four variants this session all score 110 with the same residual: target does lw v0,D; move a0,v0; addiu v0,v0,8; sw v0,D; candidate loads straight into a0. Tried: u32 p copy, u32 old copy, p=D then D+=8, void* global with (s8*) arithmetic. Compound increment and typed globals did not change the instruction shape. Next step (untested): the target's extra move suggests the old pointer is copied through a separate variable that is read again after the increment, e.g. reading D into p, then storing D = p+8 before the first store with the stores through a second copy q = p.\nvoid* global, p = D; D = (s8*)p + 8; stores via p\nscore 110, unchanged residual (move a0,v0 missing)",
   "by": "claude-haiku-low-4",
@@ -162489,15 +162453,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4a8b0177a2099f93dbc665918ee92896885f85a4ec854213b8d057ec3d5ffd1a"
  },
  {
-  "function": "emit_othermode_layer0",
-  "text": "Current best 110; attempted source variant where global command cursor is advanced through dereferenced base pointer and writes through temp pointer, ordinary compile still 110; same long-exhausted diff (14 times across 6 agents). try_local_repairs had inferred record, signedness, hoists equal; volatile global 475, allocation lever 170. Residual target lw cursor into v0, move v0 -> a0, increment v0; draft loads cursor into a0 and increments that, omitting move. Need a distinct staging strategy; do not repeat base cursor rewrites/pointer temp variants.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795588250.4236717,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
- },
- {
   "function": "emit_othermode_layer1",
   "text": "Saved best rechecked 110. Local repair batch: inferred record, signedness, branch temp staging all equal; volatile global score 475; allocation lever score 170. Handoff residual exactly same command cursor pointer copy as neighboring funcs: target lw v0, move a0,v0, addiu v0,8; draft loads into a0 and increments from it. Prior candidate handoffs exhaust pointer temp and global type variants. No new improvement.",
   "by": "codex-gpt-6-luna-low-4",
@@ -162505,15 +162460,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:4a8b0177a2099f93dbc665918ee92896885f85a4ec854213b8d057ec3d5ffd1a"
- },
- {
-  "function": "emit_othermode_layer0",
-  "text": "Session (claude-haiku-5-5): no match, saved best 110 unchanged. Tried a pointer-cast form (q=(s32*)D_8005387C; D_8005387C=(s8*)D_8005387C+8; q[0]/q[1] stores): still 110, same diff (15th reach). Residual: target keeps the old pointer in $v0 and copies it to $a0 (move) before addiu, candidate computes the increment from $a0. Next step: try a block-scoped temp for the old pointer returned from the load, so the store address and the increment are separate values, not a shared one.",
-  "by": "claude-haiku-low-22",
-  "created_at": 1795663295.7143905,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
  },
  {
   "function": "emit_othermode_layer1",
@@ -163133,5 +163079,59 @@
   "score_before": 6635,
   "score_after": 2165,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:626dca93955b8cf5b34341085426f9f39bea92518166f74c5848c945a6c29f38"
+ },
+ {
+  "function": "emit_othermode_layer0",
+  "text": "Best 110 (97.2%). Shape is right: if (arg0&9) { a2=0; bit-1/bit-8 blocks clearing D_800591E0 bits; if (a2) store two words at D_8005387C, bump by 8 }. Remaining diff: target copies the old pointer into a0 via `move a0,v0` after loading it into v0, then adds 8 to v0 and stores that; ours loads straight into a0. Tried: temp s32 t copy, pointer-typed u32* global, and (s32)p+8 forms \u2014 all still 110. Next step: try a scalar copy that the compiler must keep in v0 across the add, e.g. `s32 t = D; D = t + 8; p = (s32*)t;` with `p` declared after the bit-test blocks, or move the bit-test into a helper-less inline with a second local.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795490373.959178,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
+ },
+ {
+  "function": "emit_othermode_layer0",
+  "text": "Exact-source replay verified baseline score 110, 39/40 instructions. Residual target loads D_8005387C into v0, copies old pointer to a0, increments v0 by 8; candidate loads directly into a0 then increments via a0. This exact residual was already hit 6 times across agents. No genuinely distinct source experiment available; the common temp-copy pattern is already explored. Keep best. Next test should change write expression to make destination pointer and advanced global pointer distinct live values, e.g. use `void *old = *base; void *next = old+8; *base=next;` and write through old, preferably with typed command struct.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795563727.555462,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
+ },
+ {
+  "function": "emit_othermode_layer0",
+  "text": "Two low-effort rewrites with typed s32* pointer (p=D_8005387C; D_8005387C=(u8*)p+8 with p[0]/p[1] stores; and q=p; D_8005387C=q+2) both score 110, same diff as saved best. Residual unchanged: target has missing move $a0,$v0 and addiu from v0. Next step: force the old pointer into v0 before the copy, e.g. split the increment into a separate statement after the stores, then recheck the 110 plateau.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795577389.037787,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
+ },
+ {
+  "function": "emit_othermode_layer0",
+  "text": "Stuck at score 110 (saved best). Residual is the same across agents: target loads D_8005387C into $v0, copies old pointer to $a0 (move), then addiu $v0,8; candidate loads into $a0 and increments via $a0. Tried this session: p=(s32*)D_8005387C; D_8005387C=(u8*)D_8005387C+8; p[0]/p[1] stores. Still 110. Next step: try the store through a non-pointer-typed temp, or compile_variants with the increment written as D_8005387C = D_8005387C + 2 (s32-typed pointer arithmetic) to force the old value into a separate register.\ntyped s32* temp p = D_8005387C; D_8005387C = (u8*)D_8005387C + 8; p[0], p[1] stores\nunchanged output, score 110 (39/40 insns)",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795586831.1501212,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
+ },
+ {
+  "function": "emit_othermode_layer0",
+  "text": "Current best 110; attempted source variant where global command cursor is advanced through dereferenced base pointer and writes through temp pointer, ordinary compile still 110; same long-exhausted diff (14 times across 6 agents). try_local_repairs had inferred record, signedness, hoists equal; volatile global 475, allocation lever 170. Residual target lw cursor into v0, move v0 -> a0, increment v0; draft loads cursor into a0 and increments that, omitting move. Need a distinct staging strategy; do not repeat base cursor rewrites/pointer temp variants.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795588250.4236717,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
+ },
+ {
+  "function": "emit_othermode_layer0",
+  "text": "Session (claude-haiku-5-5): no match, saved best 110 unchanged. Tried a pointer-cast form (q=(s32*)D_8005387C; D_8005387C=(s8*)D_8005387C+8; q[0]/q[1] stores): still 110, same diff (15th reach). Residual: target keeps the old pointer in $v0 and copies it to $a0 (move) before addiu, candidate computes the increment from $a0. Next step: try a block-scoped temp for the old pointer returned from the load, so the store address and the increment are separate values, not a shared one.",
+  "by": "claude-haiku-low-22",
+  "created_at": 1795663295.7143905,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
  }
 ]
