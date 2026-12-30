@@ -16,7 +16,7 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK func_802C382C();                            /* extern */
 M2C_UNK pan_camera_with_stick(f32);                         /* extern */
-M2C_UNK func_802C49AC();                            /* extern */
+M2C_UNK update_camera_yaw_to_aim_target();                            /* extern */
 M2C_UNK update_camera_underwater_motion();                            /* extern */
 extern s32 gInputHeld;
 extern s32 D_800458AC;
@@ -37,7 +37,7 @@ void func_802C5028(void) {
         D_800458AC = 1;
         start_motion(&gCamera, &gCameraMotion, 0x94, 0xA, 0x2D, 2);
     }
-    func_802C49AC();
+    update_camera_yaw_to_aim_target();
     pan_camera_with_stick(*(f32 *)0x218480);
     update_camera_ground_contact();
     if (D_80075522 == 0) {

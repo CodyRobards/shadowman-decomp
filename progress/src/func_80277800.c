@@ -21,7 +21,7 @@ extern s32 gEntityPoolCount;
 void waitPiDmaDone(void);
 void set_active_model(s32, s32, s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_80237AA8(void);
+void reset_active_entities(void);
 void func_80277800(s32 arg0) {
     waitPiDmaDone();
     gOverlayEffectAngle = 1;
@@ -45,6 +45,6 @@ void func_80277800(s32 arg0) {
     if (gCurrentLevel->unk10 != 0) {
         gEntityPool = gCurrentLevel->unk10;
         gEntityPoolCount = gCurrentLevel->unk1C;
-        func_80237AA8();
+        reset_active_entities();
     }
 }

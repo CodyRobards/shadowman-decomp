@@ -46,16 +46,23 @@ typedef struct {
     f32 m30;
 } Rec_func_8023375C_temp_s1;
 
-void stream_lighting_and_fade_data(s32 arg0) {
-    f32 temp_fs0;
-    void *temp_s1;
+/**
+ * Streams one lighting/fade record from the level file: two scaled floats, the negated
+ * directional-light direction, directional, ambient and a third 24-bit color, then the default and
+ * trigger screen-fade mode, colors and brightness ranges, and finally four floats into the looked-up
+ * object's sub-record. Called by the level loader for an object's NVRO node; the object is found with
+ * find_object_by_id(objectId).
+ */
+void stream_lighting_and_fade_data(s32 objectId) {
+    f32 scale;
+    void *objectRecord;
 
-    temp_s1 = M2C_FIELD(find_object_by_id(gObjectList, arg0), M2C_UNK **, 0x6C);
-    D_8002D2C0 = (f32) stream_read_s16(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E4);
-    D_8002D2C4 = (f32) stream_read_s16(D_8005E9FC) * temp_fs0;
-    gLightDirX = -((f32) stream_read_s16(D_8005E9FC) * (temp_fs0 = *(f32 *)0x2022E8));
-    gLightDirY = -((f32) stream_read_s16(D_8005E9FC) * temp_fs0);
-    gLightDirZ = -((f32) stream_read_s16(D_8005E9FC) * temp_fs0);
+    objectRecord = M2C_FIELD(find_object_by_id(gObjectList, objectId), M2C_UNK **, 0x6C);
+    D_8002D2C0 = (f32) stream_read_s16(D_8005E9FC) * (scale = *(f32 *)0x2022E4);
+    D_8002D2C4 = (f32) stream_read_s16(D_8005E9FC) * scale;
+    gLightDirX = -((f32) stream_read_s16(D_8005E9FC) * (scale = *(f32 *)0x2022E8));
+    gLightDirY = -((f32) stream_read_s16(D_8005E9FC) * scale);
+    gLightDirZ = -((f32) stream_read_s16(D_8005E9FC) * scale);
     gDirectionalLightColor = stream_read_color24(D_8005E9FC);
     gAmbientColor = stream_read_color24(D_8005E9FC);
     D_8005EA10 = stream_read_color24(D_8005E9FC);
@@ -67,9 +74,9 @@ void stream_lighting_and_fade_data(s32 arg0) {
     gTriggerFadeColor = stream_read_color24(D_8005E9FC);
     gTriggerFadeStart = (f32) stream_read_s16(D_8005E9FC);
     gTriggerFadeEnd = (f32) stream_read_s16(D_8005E9FC);
-    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m24) = (f32) stream_read_s16(D_8005E9FC);
-    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m28) = (f32) stream_read_s16(D_8005E9FC);
-    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m2C) = (f32) stream_read_s16(D_8005E9FC);
-    (((Rec_func_8023375C_temp_s1 *) temp_s1)->m30) = (f32) stream_read_s16(D_8005E9FC);
+    (((Rec_func_8023375C_temp_s1 *) objectRecord)->m24) = (f32) stream_read_s16(D_8005E9FC);
+    (((Rec_func_8023375C_temp_s1 *) objectRecord)->m28) = (f32) stream_read_s16(D_8005E9FC);
+    (((Rec_func_8023375C_temp_s1 *) objectRecord)->m2C) = (f32) stream_read_s16(D_8005E9FC);
+    (((Rec_func_8023375C_temp_s1 *) objectRecord)->m30) = (f32) stream_read_s16(D_8005E9FC);
 }
 

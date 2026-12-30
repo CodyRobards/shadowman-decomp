@@ -49,7 +49,7 @@ s32 mapSaveReply(s32);
 void func_802DA198(void *, void *);
 u8 func_802DA654(void);
 
-s32 func_802DA6E0(void)
+s32 step_save_pak_scan(void)
 {
   s32 msg;
   s32 result;

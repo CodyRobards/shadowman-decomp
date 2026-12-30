@@ -13,21 +13,29 @@ extern f32 gStickXPos;
 extern f32 gFrameDelta;
 extern S_D_80075518 gCameraMotion;
 extern s32 gCamera;
-void func_802C392C(void);
+void camera_update_noop_hook(void);
 
-void pan_camera_with_stick(f32 arg0) {
+/**
+ * Pans the camera sideways from the held stick/buttons: right (held bit 4) subtracts
+ * 2*frameDelta*panSpeedScale*gStickXNeg from the camera yaw field at gCamera+0x1C, left (bit 8) adds
+ * the gStickXPos-scaled amount; in camera-motion mode 4 the motion object's five float fields
+ * (+0x1C,+0x48,+0x78,+0xA8,+0x108) are lerped toward fixed per-direction constants from the ROM pool
+ * (0x2183E8.. / 0x2183F8..). With no stick the five fields decay toward zero by the pool factor at
+ * 0x218408. Bit 0x20 cancels panning entirely.
+ */
+void pan_camera_with_stick(f32 panSpeedScale) {
     f32 t, k;
-    s32 flags;
-    u8 *g;
+    s32 heldButtons;
+    u8 *cameraBytes;
 
-    func_802C392C();
-    flags = gInputHeld;
-    if (flags & 0x20) {
+    camera_update_noop_hook();
+    heldButtons = gInputHeld;
+    if (heldButtons & 0x20) {
         return;
     }
-    if (flags & 4) {
-        g = (u8 *)&gCamera;
-        FLD(g, 0x1C) -= ((2.0f * gFrameDelta) * arg0) * gStickXNeg;
+    if (heldButtons & 4) {
+        cameraBytes = (u8 *)&gCamera;
+        FLD(cameraBytes, 0x1C) -= ((2.0f * gFrameDelta) * panSpeedScale) * gStickXNeg;
         if (gCameraMotion.mode == 4) {
             t = *(f32 *)0x2183EC;
             FLD(gCameraMotion.obj, 0x1C) += (*(f32 *)0x2183E8 - FLD(gCameraMotion.obj, 0x1C)) * t;
@@ -39,9 +47,9 @@ void pan_camera_with_stick(f32 arg0) {
             FLD(gCameraMotion.obj, 0x48) += k;
             FLD(gCameraMotion.obj, 0x108) += (*(f32 *)0x2183F4 - FLD(gCameraMotion.obj, 0x108)) * t;
         }
-    } else if (flags & 8) {
-        g = (u8 *)&gCamera;
-        FLD(g, 0x1C) += ((2.0f * gFrameDelta) * arg0) * gStickXPos;
+    } else if (heldButtons & 8) {
+        cameraBytes = (u8 *)&gCamera;
+        FLD(cameraBytes, 0x1C) += ((2.0f * gFrameDelta) * panSpeedScale) * gStickXPos;
         if (gCameraMotion.mode == 4) {
             t = *(f32 *)0x2183FC;
             FLD(gCameraMotion.obj, 0x1C) += (*(f32 *)0x2183F8 - FLD(gCameraMotion.obj, 0x1C)) * t;

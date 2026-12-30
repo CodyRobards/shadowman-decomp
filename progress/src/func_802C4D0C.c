@@ -2,7 +2,7 @@ extern void start_motion(s32 *, s32 *, s32, s32, s32, s32);
 void update_camera_ground_contact(void);
 void func_802C382C(void);
 void pan_camera_with_stick(f32);
-void func_802C49AC(void);
+void update_camera_yaw_to_aim_target(void);
 void update_camera_underwater_motion(void);
 extern s32 gInputHeld;
 extern s32 gInputPressed;
@@ -28,7 +28,7 @@ void func_802C4D0C(void) {
         D_800458AC = 1;
         start_motion(&gCamera, &gCameraMotion, 0x94, 0xA, 0x2D, 2);
     }
-    func_802C49AC();
+    update_camera_yaw_to_aim_target();
     pan_camera_with_stick(*(f32 *)0x218474);
     if (gInputPressed & 0x40) {
         start_motion(&gCamera, &gCameraMotion, 0x99, 0xA, 0x2D, 2);

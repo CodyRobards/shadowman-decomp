@@ -13,66 +13,75 @@ extern Actor *gBody;
 extern Vec3 gCameraPos;
 extern s16 gCameraGoalNode;
 
-s32 steer_actor_toward_goal(Walker *r) {
-    Vec3 d;
-    Vec3 n;
-    Vec3 up;
-    Node *node;
+/**
+ * Steers the actor body toward the walker's goal node and reports
+ * arrival. A goal of -2 means the nearest node visible from the camera
+ * (within 2000 units), cached in gCameraGoalNode; a negative goal means
+ * no destination. When the body gets within 115 units of the next
+ * waypoint node it advances to it (arriving if that was the goal), then
+ * turns toward walker->dest at a rate based on how directly the body
+ * faces it and sets the walk speed. Returns 1 when the goal is reached.
+ */
+s32 steer_actor_toward_goal(Walker *walker) {
+    Vec3 toDest;
+    Vec3 dirToDest;
+    Vec3 zeroVec;
+    Node *nextNode;
     f32 dx, dy, dz;
-    f32 bias, min, max, dot, turn;
+    f32 bias, minTurn, speedScale, dotXZ, turnAmount;
 
-    if (r->goal == -2) {
-        r->goal = gCameraGoalNode = find_nearest_visible_node(&gCameraPos, 2000.0f);
+    if (walker->goal == -2) {
+        walker->goal = gCameraGoalNode = find_nearest_visible_node(&gCameraPos, 2000.0f);
     }
     bias = 1.0f;
-    if (r->goal < 0) {
+    if (walker->goal < 0) {
         return 0;
     }
-    set_walker_next_waypoint(r, r->goal);
-    if (r->cur == r->goal) {
+    set_walker_next_waypoint(walker, walker->goal);
+    if (walker->cur == walker->goal) {
         return 1;
     }
-    node = (Node *)(r->next * sizeof(Node) + (s32)gNodes);
-    dx = node->pos.x - gBody->pos.x;
-    dy = node->pos.y - gBody->pos.y;
-    dz = node->pos.z - gBody->pos.z;
+    nextNode = (Node *)(uintptr_t)(walker->next * sizeof(Node) + (s32)gNodes);
+    dx = nextNode->pos.x - gBody->pos.x;
+    dy = nextNode->pos.y - gBody->pos.y;
+    dz = nextNode->pos.z - gBody->pos.z;
     if (dx * dx + dy * dy + dz * dz < 13225.0f) {
-        if (r->next == r->goal) {
+        if (walker->next == walker->goal) {
             return 1;
         }
-        r->cur = r->next;
-        set_walker_next_waypoint(r, r->goal);
+        walker->cur = walker->next;
+        set_walker_next_waypoint(walker, walker->goal);
     }
-    d.x = r->dest.x - gBody->pos.x;
-    d.y = 0.0f;
-    d.z = r->dest.z - gBody->pos.z;
-    dot = d.x * d.x + d.z * d.z;
-    if (dot != 0.0f) {
-        dot = 1.0 / sqrt(dot);
-        n.x = d.x * dot;
-        n.y = 0.0f;
-        n.z = d.z * dot;
-        dot = r->fwd.x * n.x + r->fwd.z * n.z;
-        min = 1.0f;
-        turn = 16.0f - (dot + min) * 8.0f;
-        turn *= 2.0f;
-        if (turn > 16.0f) {
-            turn = 16.0f;
+    toDest.x = walker->dest.x - gBody->pos.x;
+    toDest.y = 0.0f;
+    toDest.z = walker->dest.z - gBody->pos.z;
+    dotXZ = toDest.x * toDest.x + toDest.z * toDest.z;
+    if (dotXZ != 0.0f) {
+        dotXZ = 1.0 / sqrt(dotXZ);
+        dirToDest.x = toDest.x * dotXZ;
+        dirToDest.y = 0.0f;
+        dirToDest.z = toDest.z * dotXZ;
+        dotXZ = walker->fwd.x * dirToDest.x + walker->fwd.z * dirToDest.z;
+        minTurn = 1.0f;
+        turnAmount = 16.0f - (dotXZ + minTurn) * 8.0f;
+        turnAmount *= 2.0f;
+        if (turnAmount > 16.0f) {
+            turnAmount = 16.0f;
         }
-        if (!(turn < min) && turn < 8.0f) {
-            turn = 8.0f;
+        if (!(turnAmount < minTurn) && turnAmount < 8.0f) {
+            turnAmount = 8.0f;
         }
-        max = min * 0.5f; r->speed = (dot + bias) * max;
-        if (r->speed > 0.8f) {
-            r->speed = 0.8f;
+        speedScale = minTurn * 0.5f; walker->speed = (dotXZ + bias) * speedScale;
+        if (walker->speed > 0.8f) {
+            walker->speed = 0.8f;
         }
-        r->speed = 0.8f;
-        dot = r->side.x * n.x + r->side.z * n.z;
-        up.x = up.y = up.z = 0.0f;
-        if (dot > 0.02f) {
-            turn_body_yaw_scaled(turn);
-        } else if (dot < -0.02f) {
-            turn_body_yaw_scaled(-turn);
+        walker->speed = 0.8f;
+        dotXZ = walker->side.x * dirToDest.x + walker->side.z * dirToDest.z;
+        zeroVec.x = zeroVec.y = zeroVec.z = 0.0f;
+        if (dotXZ > 0.02f) {
+            turn_body_yaw_scaled(turnAmount);
+        } else if (dotXZ < -0.02f) {
+            turn_body_yaw_scaled(-turnAmount);
         }
     }
     return 0;

@@ -4,7 +4,7 @@ extern Ent5C *gEntityPool;
 extern void *D_8007BAF4;
 extern void *gActiveSpawnNodes;
 
-void func_80237AA8(void) {
+void reset_active_entities(void) {
     u32 i;
     u8 *p;
     for (i = 0; i < gEntityPoolCount; i++) {

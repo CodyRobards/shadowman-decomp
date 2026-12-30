@@ -1,10 +1,10 @@
 extern int gActorSlots[];
 extern char gYawMatrix[];
 extern char D_80031C50[];
-extern int D_80072BFC;
+extern int gActorSpotLightActive;
 extern char *gCameraTargets;
 extern float D_80075584;
-extern int D_8007B0F8;
+extern int gFixedSpotLightActive;
 extern char D_8002DC0C[];
 void apply_spot_light();
 void push_view_matrix(f32 *);
@@ -16,8 +16,8 @@ void func_80247518(void) {
     float *p;
     int *q;
     int i;
-    if (D_8007B0F8 != 0) apply_spot_light(D_80031C50);
-    D_80072BFC = 0;
+    if (gFixedSpotLightActive != 0) apply_spot_light(D_80031C50);
+    gActorSpotLightActive = 0;
     if (gActorSlots[1] == 0xE) {
         i = 0xD;
         goto body;
@@ -28,7 +28,7 @@ body:
         p = (float *)((i << 6) + (int)gCameraTargets);
         sp10[0] = p[0x24 / 4];
         sp10[1] = p[0x28 / 4];
-        D_80072BFC = 1;
+        gActorSpotLightActive = 1;
         sp10[2] = p[0x2C / 4];
         buildYawMatrix(D_80075584);
         push_view_matrix((f32 *)&gYawMatrix);

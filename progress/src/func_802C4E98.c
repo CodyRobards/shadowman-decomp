@@ -7,7 +7,7 @@ s32 start_motion();
 void update_camera_ground_contact();
 void func_802C382C();
 void pan_camera_with_stick(f32);
-void func_802C49AC();
+void update_camera_yaw_to_aim_target();
 void update_camera_underwater_motion();
 extern s32 gInputHeld;
 extern s32 gInputPressed;
@@ -38,7 +38,7 @@ void func_802C4E98(void) {
         start_motion(gCamera, &gCameraMotion, 0x9C, 0xA, 0x2D, 2);
     }
     pan_camera_with_stick(*(f32 *)0x21847C);
-    func_802C49AC();
+    update_camera_yaw_to_aim_target();
     update_camera_ground_contact();
     if (gCameraMotion.unkA == 0) {
         update_camera_underwater_motion();

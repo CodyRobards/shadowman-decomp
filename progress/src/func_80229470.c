@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #endif
 typedef struct { u8 pad[0x3A]; } Obj;
 typedef struct { u8 pad[8]; s32 field8; } Arg;
-void func_80229B5C();
-s32 func_80229E74();
+void enter_menu();
+s32 resolve_current_menu_item();
 extern Obj gMenuState;
 void func_80229470(Arg *arg0) {
     s32 v = arg0->field8;
     Obj *obj;
     if (v == 0) {
-        arg0->field8 = func_80229E74(arg0);
+        arg0->field8 = resolve_current_menu_item(arg0);
     }
     obj = &gMenuState;
     *(s16 *)((u8 *)obj + 0x34) = 0;
@@ -32,5 +32,5 @@ void func_80229470(Arg *arg0) {
     *(s32 *)((u8 *)obj + 0x2C) = 0;
     *(s16 *)((u8 *)obj + 0x36) = 0x1A0;
     *(s16 *)((u8 *)obj + 0x38) = 0;
-    func_80229B5C((s32)obj, arg0);
+    enter_menu((s32)obj, arg0);
 }

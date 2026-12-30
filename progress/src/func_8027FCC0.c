@@ -21,7 +21,7 @@ void apply_actor_damage(void);
 void turn_body_yaw(f32);
 void *func_802737A4(void);
 void func_80273E28(void);
-void func_80280478(void);
+void update_actor_vertical_velocity(void);
 s32 func_802745C4(s32, s32, s32, s32);
 s32 randomNext(void);
 void set_actor_state(u8);
@@ -56,7 +56,7 @@ typedef struct {
 } UpdateActor;
 
 extern UpdateActor *gActor;
-extern void *D_8007B120;
+extern void *gVerticalSpeedMode;
 
 void func_8027FCC0(void) {
     UpdateActor *p8007AFF8;
@@ -77,8 +77,8 @@ void func_8027FCC0(void) {
 s32 __repair_result_mode;
 
     apply_actor_damage();
-    D_8007B120 = func_802737A4();
-    if (D_8007B120 == NULL && gActor->scanTicks-- <= 0) {
+    gVerticalSpeedMode = func_802737A4();
+    if (gVerticalSpeedMode == NULL && gActor->scanTicks-- <= 0) {
         p8007AFF8 = gActor;
         p8007AFF8->scanTicks = 20;
         player_1 = gBody;
@@ -101,12 +101,12 @@ s32 __repair_result_mode;
         return;
     case 2:
         gActor->cooldown = (f32)((randomNext() & 3) + 3);
-        if (D_8007B120 == NULL) {
+        if (gVerticalSpeedMode == NULL) {
             play_actor_anim(0, 0);
         } else if (gActor->chaseTicks-- <= 0) {
             gActor->chaseTicks = randomNext() % 10 + 10;
             actor_1 = gActor;
-            player_2 = D_8007B120;
+            player_2 = gVerticalSpeedMode;
             actor_1->posX = M2C_FIELD(player_2, f32 *, 0x24);
             actor_1->posY = M2C_FIELD(player_2, f32 *, 0x28);
             actor_1->posZ = M2C_FIELD(player_2, f32 *, 0x2C);
@@ -206,5 +206,5 @@ s32 __repair_result_mode;
     }
     M2C_FIELD(gActor->animation, u16 *, 0x1C) |= 0x60;
     func_80273E28();
-    func_80280478();
+    update_actor_vertical_velocity();
 }

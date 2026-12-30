@@ -34,7 +34,7 @@ extern E81380 gLevels[];
 extern s32 gLevelId;
 extern u8 D_8007BDF8;
 extern s32 gFrameTicks;
-f32 func_80273A60(s32, s32, s32);
+f32 trace_floor_height(s32, s32, s32);
 void func_8023B094(void *);
 void apply_actor_damage(void *);
 void func_80274468(void);
@@ -52,22 +52,30 @@ static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
     out->z = x * m[2][0] + y * m[2][1] + z * m[2][2] + m[3][2];
 }
 
-void func_80281380(void) {
-    O81380 *o;
-    s32 *p;
+/**
+ * Per-frame actor update run through a table. In actor state 0x62 it snaps the body's height to the
+ * traced floor (plus an offset), refreshes the body matrix and recomputes the body position from the
+ * joint point through that matrix. Then, gated by the level's flag and D_8007BDF8, it marks the damage
+ * receiver and applies the pending hit; reaction 0 starts the death sound/immunity and counts down a
+ * timer before finishing, reaction 0xE revives health to 1, clears flag 0x2000 and sets actor state 2.
+ * A receiver state of 8 is reset to 0 at the end.
+ */
+void process_actor_damage_reaction(void) {
+    O81380 *damageData;
+    s32 *receiverState;
 
     if (gActor->unk38 == 0x62) {
-        *(f32 *)&gBody->unk28f = func_80273A60(gBody->unk24, gBody->unk28f, gBody->unk2C) + *(f32 *)0x214B00;
+        *(f32 *)&gBody->unk28f = trace_floor_height(gBody->unk24, gBody->unk28f, gBody->unk2C) + *(f32 *)0x214B00;
         func_8023B094(gBody);
         xform81380(&gBody->pos, (s16 *)((u8 *)gBody->unk64 + 0xC), gBody->m);
     }
-    o = gBody->unk68;
+    damageData = gBody->unk68;
     if (gLevels[gLevelId].unk8 == 0 || D_8007BDF8 == 0) {
-        o->unkC = 0;
+        damageData->unkC = 0;
         return;
     }
-    o->unkC = 1;
-    apply_actor_damage(o);
+    damageData->unkC = 1;
+    apply_actor_damage(damageData);
     switch (gActor->unk3B) {
     case 0:
         if (gActor->unk9C == 0) {
@@ -95,9 +103,9 @@ void func_80281380(void) {
         set_actor_state(2);
         break;
     }
-    p = &gBody->unk68->unk0;
-    if (*p == 8) {
-        *p = 0;
+    receiverState = &gBody->unk68->unk0;
+    if (*receiverState == 8) {
+        *receiverState = 0;
     }
 }
 

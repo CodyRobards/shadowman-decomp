@@ -15,6 +15,12 @@ inline static s8 *inline_fn(s32 *arg0)
   return (s8 *) arg0;
 }
 
+/**
+ * Sweeps a ray from a yaw-rotated offset near the camera straight down (trace_sweep, radius 5.0) to
+ * measure how far the camera can drop; if that sweep misses (gSweepState+0x78 == 0) it retries with a
+ * larger offset and radius 15.0. Returns the sweep result, or the constant at 0x21862C when either
+ * sweep hits geometry. Called by update_camera_sweep_motion.
+ */
 f32 get_camera_downward_trace(void *arg0_in)
 {
   void *arg0;

@@ -1,8 +1,8 @@
 extern s32 gInputHeld, gCameraMotion, gCamera;
 s32 start_motion(s32 *, s32 *, s32, s32, s32, s32);
-s32 func_802C392C();
+s32 camera_update_noop_hook();
 void func_802C3BC0(void) {
-    func_802C392C();
+    camera_update_noop_hook();
     if (gInputHeld & 0x20) {
         if (gInputHeld & 4) {
             start_motion(&gCamera, &gCameraMotion, 0x32, 10, 25, 2);

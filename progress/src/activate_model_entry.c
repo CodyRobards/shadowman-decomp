@@ -5,7 +5,7 @@ extern char D_2D0FFC[];
 s32 func_8022251C(void);
 s32 func_8022254C(char *, s32, s32, s32);
 
-void func_802D10F0(s32 arg0) {
+void activate_model_entry(s32 arg0) {
     if (gModelEntries[arg0].p->f3E == 0 && func_8022251C() == 0) {
         gModelEntries[arg0].p->f3E = 3;
         func_8022254C(D_2D0FFC, arg0, 0, 0);

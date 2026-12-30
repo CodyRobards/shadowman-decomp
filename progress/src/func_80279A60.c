@@ -58,7 +58,7 @@ extern Obj *gActor;
 extern Cam *gBody;
 extern Node *gNodes;
 extern S_D_80075568_Layout gCamera;
-extern s32 D_8007B0F8;
+extern s32 gFixedSpotLightActive;
 extern f32 D_8007B0F0;
 extern f32 D_8007B0F4;
 extern f32 gYawMatrix;
@@ -110,7 +110,7 @@ void func_80279A60(void) {
         return;
     }
     apply_actor_damage();
-    D_8007B0F8 = 0;
+    gFixedSpotLightActive = 0;
     if (gActor->mA6 != 0) {
         gActor->mA6--;
     }
@@ -131,7 +131,7 @@ void func_80279A60(void) {
         playSound(-1, &gBody->x24, 0);
     }
     if (gActor->kind == 0x33) {
-        D_8007B0F8 = 1;
+        gFixedSpotLightActive = 1;
         transformVector(0.0f, 0.0f, 187.0f, &pos.x, gBody->m34);
         pos.x += gBody->x24;
         pos.y += gBody->y28 - *(f32 *)0x214400;

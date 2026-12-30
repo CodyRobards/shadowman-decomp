@@ -1,5 +1,5 @@
 extern u8 D_8005E6C0;
-void *func_80229E74(void *arg0) {
+void *resolve_current_menu_item(void *arg0) {
     s8 i = *(s8 *)((u8 *)arg0 + 0x15);
     void *p;
     if (i != -1) return (u8 *)*(void **)((u8 *)arg0 + 4) + i * 0x3C;

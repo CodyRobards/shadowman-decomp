@@ -17,7 +17,7 @@ s32 func_80265464();                                /* extern */
 s32 func_802654BC();                                /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK update_camera_contact_motion();                            /* extern */
-M2C_UNK func_802C49AC();                            /* extern */
+M2C_UNK update_camera_yaw_to_aim_target();                            /* extern */
 extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
@@ -34,6 +34,6 @@ void func_802C657C(void) {
         start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0x28, 2);
     }
     update_camera_ground_contact();
-    func_802C49AC();
+    update_camera_yaw_to_aim_target();
 }
 

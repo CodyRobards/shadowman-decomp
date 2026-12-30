@@ -11,7 +11,7 @@ extern E_73A60 gWeaponInfo[];
 extern H_73A60 gSweepState;
 extern void trace_collision(V3_73A60 *, V3_73A60 *, f32);
 extern void func_80273868(void);
-f32 func_80273A60(V3_73A60 pos) {
+f32 trace_floor_height(V3_73A60 pos) {
     V3_73A60 start;
     V3_73A60 end;
     f32 y;

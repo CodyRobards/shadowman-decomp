@@ -1,6 +1,6 @@
 extern u8 D_8005E6C0;
 
-s32 func_80229BB0(void *arg0) {
+s32 current_menu_item_is_valid(void *arg0) {
     void *temp_a1;
 
     temp_a1 = *(void **)((s8 *)arg0 + 8);

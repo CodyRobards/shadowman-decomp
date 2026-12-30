@@ -15,7 +15,7 @@ s32 sendMessage(void *, void *, s32);
 s32 receiveMessage(void *, void *, s32);
 s32 mapSaveReply(s32);
 void func_802DA5CC(s32);
-s32 func_802DA6E0(void);
+s32 step_save_pak_scan(void);
 void func_80229470(u8 *);
 
 void func_802DA2BC(O2BC *o) {
@@ -47,7 +47,7 @@ void func_802DA2BC(O2BC *o) {
     func_802DA5CC(0);
     gSaveMenuActive = 0;
     do {
-        r = func_802DA6E0();
+        r = step_save_pak_scan();
     } while (r == 1);
     switch (r) {
     case 2:

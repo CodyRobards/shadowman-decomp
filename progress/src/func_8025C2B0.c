@@ -1,7 +1,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 void func_80107D8C(s32, s32, s32, s32);
 void waitPiDmaDone(void);
-void func_80237AA8(void *);
+void reset_active_entities(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
 void call_effect_channel_handler(s32, s32);
@@ -32,7 +32,7 @@ void func_8025C2B0(void) {
     if (temp_v1 != 0) {
         gEntityPool = temp_v1;
         gEntityPoolCount = M2C_FIELD(gCurrentLevel, s16 *, 0x1C);
-        func_80237AA8(gCurrentLevel);
+        reset_active_entities(gCurrentLevel);
     }
     {
         s32 a0 = gObjectList;

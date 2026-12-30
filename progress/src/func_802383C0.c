@@ -1,4 +1,4 @@
-void func_80238548(void *);
+void collect_vertex_point_lights(void *);
 void build_instance_lights(void);
 void func_80239864(void *, void *);
 void buildRotationMatrix(void *, void *);
@@ -9,15 +9,15 @@ extern f32 gLightDirZ;
 extern s32 D_8002D330;
 extern u8 gDirectionalLightColor;
 extern u8 gAmbientColor;
-extern s32 D_80069848;
-extern f32 D_80069878;
-extern f32 D_8006987C;
-extern s32 D_80069880;
-extern f32 D_8006988C;
-extern f32 D_80069890;
-extern f32 D_80069894;
-extern f32 D_80069898;
-extern s32 D_8006989C;
+extern s32 gInstanceRotationMatrix;
+extern f32 gVertexAmbientB;
+extern f32 gVertexAmbientG;
+extern s32 gVertexLightDir;
+extern f32 gVertexAmbientR;
+extern f32 gVertexDirLightB;
+extern f32 gVertexDirLightG;
+extern f32 gVertexDirLightR;
+extern s32 gVertexPointLightCount;
 extern s32 gCamera;
 
 void func_802383C0(u8 *arg0) {
@@ -26,33 +26,33 @@ void func_802383C0(u8 *arg0) {
         return;
     }
     if (arg0 != (u8 *)&gCamera) {
-        buildRotationMatrix(arg0 + 0x18, &D_80069848);
+        buildRotationMatrix(arg0 + 0x18, &gInstanceRotationMatrix);
     } else {
-        func_80239864(&D_8002D330, &D_80069848);
+        func_80239864(&D_8002D330, &gInstanceRotationMatrix);
     }
-    transform_vector_by_matrix(-gLightDirX, -gLightDirY, -gLightDirZ, &D_80069880, &D_80069848);
+    transform_vector_by_matrix(-gLightDirX, -gLightDirY, -gLightDirZ, &gVertexLightDir, &gInstanceRotationMatrix);
     if (*(u16 *)(arg0 + 0x7E) & 8) {
         u8 *c = &gDirectionalLightColor;
-        D_80069898 = c[0];
-        D_80069894 = c[1];
-        D_80069890 = c[2];
+        gVertexDirLightR = c[0];
+        gVertexDirLightG = c[1];
+        gVertexDirLightB = c[2];
     } else {
-        D_80069898 = 0.0f;
-        D_80069894 = 0.0f;
-        D_80069890 = 0.0f;
+        gVertexDirLightR = 0.0f;
+        gVertexDirLightG = 0.0f;
+        gVertexDirLightB = 0.0f;
     }
-    D_8006989C = 0;
+    gVertexPointLightCount = 0;
     {
         u8 *d = &gAmbientColor;
         u8 blue;
         s32 update;
-        D_8006988C = d[0];
-        D_8006987C = d[1];
+        gVertexAmbientR = d[0];
+        gVertexAmbientG = d[1];
         blue = d[2];
         update = *(u16 *)(arg0 + 0x7E) & 4;
-        D_80069878 = blue;
+        gVertexAmbientB = blue;
         if (update) {
-            func_80238548(arg0);
+            collect_vertex_point_lights(arg0);
         }
     }
 }

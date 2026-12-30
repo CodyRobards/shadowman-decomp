@@ -3,17 +3,17 @@ typedef struct { f32 dir[3]; f32 r, g, b; f32 scale; } Light387D8;
 typedef struct { u8 unk0[0x28]; Vtx387D8 *verts; u8 unk2C[0xE]; u16 count; } Model387D8;
 typedef struct { u8 unk0[0x64]; Model387D8 *model; } Obj387D8;
 void apply_spot_light_to_instance(Obj387D8 *, void *);
-extern Light387D8 D_80069758[];
-extern f32 D_80069878;
-extern f32 D_8006987C;
-extern f32 D_80069880[3];
-extern f32 D_8006988C;
-extern f32 D_80069890;
-extern f32 D_80069894;
-extern f32 D_80069898;
-extern s32 D_8006989C;
-extern s32 D_80072BFC;
-extern s32 D_8007B0F8;
+extern Light387D8 gVertexPointLights[];
+extern f32 gVertexAmbientB;
+extern f32 gVertexAmbientG;
+extern f32 gVertexLightDir[3];
+extern f32 gVertexAmbientR;
+extern f32 gVertexDirLightB;
+extern f32 gVertexDirLightG;
+extern f32 gVertexDirLightR;
+extern s32 gVertexPointLightCount;
+extern s32 gActorSpotLightActive;
+extern s32 gFixedSpotLightActive;
 extern s32 D_8002DBF0;
 extern s32 D_80031C50;
 
@@ -24,7 +24,7 @@ static inline void dot387D8(s8 *n, f32 *d, f32 *out, f32 k) {
     *out *= k;
 }
 
-void func_802387D8(Obj387D8 *obj) {
+void apply_vertex_lighting(Obj387D8 *obj) {
     s16 loop_literal0;
     Vtx387D8 *v = obj->model->verts;
     s32 n;
@@ -41,17 +41,17 @@ void func_802387D8(Obj387D8 *obj) {
     if (n != -1) {
         k = *(f32 *)0x202478;
         do {
-            r = D_8006988C;
-            g = D_8006987C;
-            b = D_80069878;
-            dot387D8(v->n, D_80069880, &d0, k);
+            r = gVertexAmbientR;
+            g = gVertexAmbientG;
+            b = gVertexAmbientB;
+            dot387D8(v->n, gVertexLightDir, &d0, k);
             do { do { do { if (d0 > 0.0f) {
-                r += d0 * D_80069898;
-                g += d0 * D_80069894;
-                b += d0 * D_80069890;
+                r += d0 * gVertexDirLightR;
+                g += d0 * gVertexDirLightG;
+                b += d0 * gVertexDirLightB;
             } } while (0); } while (0); } while (0);
-            i = D_8006989C;
-            l = D_80069758;
+            i = gVertexPointLightCount;
+            l = gVertexPointLights;
             i--;
             if (i != -1) {
                 loop_literal0 = -1;
@@ -82,10 +82,10 @@ void func_802387D8(Obj387D8 *obj) {
             v++;
         } while (--n != -1);
     }
-    if (D_80072BFC != 0) {
+    if (gActorSpotLightActive != 0) {
         apply_spot_light_to_instance(obj, &D_8002DBF0);
     }
-    if (D_8007B0F8 != 0) {
+    if (gFixedSpotLightActive != 0) {
         apply_spot_light_to_instance(obj, &D_80031C50);
     }
 }

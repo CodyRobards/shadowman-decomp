@@ -17,7 +17,7 @@ extern void *gBody;
 extern M2C_UNK D_8007AFC0;
 extern M2C_UNK D_8007AFD0;
 
-void func_80271E98(f32 arg0) {
+void cast_downward_ray_from_body(f32 arg0) {
     M2C_FIELD(&D_8007AFC0, f32 *, 0) = (f32) M2C_FIELD(gBody, f32 *, 0x24);
     M2C_FIELD(&D_8007AFC0, f32 *, 4) = (f32) M2C_FIELD(gBody, f32 *, 0x28);
     M2C_FIELD(&D_8007AFC0, f32 *, 8) = (f32) M2C_FIELD(gBody, f32 *, 0x2C);

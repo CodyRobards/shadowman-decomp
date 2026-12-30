@@ -15,7 +15,7 @@ inline static float inline_fn2(f32 arg0, f32 arg1)
   return arg0 * arg1;
 }
 
-void func_80220F7C(f32 arg0, f32 arg1, s32 arg2, s32 arg3)
+void draw_world_text(f32 arg0, f32 arg1, s32 arg2, s32 arg3)
 {
   union 
   {

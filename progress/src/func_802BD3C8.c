@@ -23,7 +23,7 @@ extern H_3C8 *D_80075510;
 extern f32 gAimConeHalfAngle;
 extern u8 D_2C1034[];
 void playSound(s32, void *, s32);
-void func_80237AA8(void *);
+void reset_active_entities(void *);
 void func_80266BA4(void *, s32, void *);
 void set_active_model(s32, s32, s32);
 
@@ -41,7 +41,7 @@ void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
     if (gCurrentLevel->unk10 != 0) {
         gEntityPool = gCurrentLevel->unk10;
         gEntityPoolCount = gCurrentLevel->unk1C;
-        func_80237AA8(gCurrentLevel);
+        reset_active_entities(gCurrentLevel);
     }
     D_80074BFC = 1;
     D_80045678 = 0;

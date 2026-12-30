@@ -1,110 +1,117 @@
-typedef struct { f32 x, y, z; } V3_80242BDC;
-typedef struct O80242BDC O80242BDC;
+typedef struct { f32 x, y, z; } TriggerVec3;
+typedef struct ZoneTriggerObject ZoneTriggerObject;
 typedef struct {
-    s32 flags;
-    u32 state;
+    s32 flags;      /* bit0: sphere test, bit5: reset on exit, bit7: auto-activate */
+    u32 state;      /* 0 = idle, 1 = inside/active, 2 = spent, 0x7F = disabled */
     s32 unk8;
-    s32 zone;
-    u8 box[0x18];
-    V3_80242BDC pos;
-    s32 unk34;
+    s32 zone;       /* zone id this trigger belongs to */
+    u8 box[0x18];   /* min/max box bounds for the box test */
+    TriggerVec3 pos;
+    s32 radius;     /* radius for the sphere test */
     u8 pad38[8];
-    s32 (*check)(O80242BDC *);
-} E80242BDC;
-typedef struct { u8 pad[0x14]; s16 unk14; } S80242BDC;
-typedef struct { u8 pad0[0x7A]; s16 unk7A; u8 pad7C[8]; S80242BDC *unk84; S80242BDC *unk88; } M80242BDC;
-struct O80242BDC { u8 pad0[8]; s32 unk8; M80242BDC *model; E80242BDC *ent; u8 pad14[0x3C]; };
-typedef struct { s32 flags; s32 state; u8 pad[0x54]; } R80242BDC;
-typedef struct { u8 pad[0x24]; V3_80242BDC pos; } P80242BDC;
+    s32 (*check)(ZoneTriggerObject *);
+} ZoneTrigger;
+typedef struct { u8 pad[0x14]; s16 kind; } TriggerModelPart;
+typedef struct { u8 pad0[0x7A]; s16 state; u8 pad7C[8]; TriggerModelPart *part84; TriggerModelPart *part88; } TriggerModel;
+struct ZoneTriggerObject { u8 pad0[8]; s32 activated; TriggerModel *model; ZoneTrigger *trigger; u8 pad14[0x3C]; };
+typedef struct { s32 flags; s32 state; u8 pad[0x54]; } AutoResetRecord;
+typedef struct { u8 pad[0x24]; TriggerVec3 pos; } TriggerCamera;
 extern s32 D_8002D480;
 extern s32 gObjectRecordCount;
 extern s32 D_8005EA0C;
-extern O80242BDC gObjectRecordTable[];
-extern R80242BDC D_800707A8[];
-extern P80242BDC gCamera;
+extern ZoneTriggerObject gObjectRecordTable[];
+extern AutoResetRecord D_800707A8[];
+extern TriggerCamera gCamera;
 extern u8 gCameraPos[];
 s32 point_inside_box(f32, f32, f32, void *);
-f32 func_80236970(void *, V3_80242BDC *, s32);
-void func_802457C8(O80242BDC *);
+f32 point_within_radius(void *, TriggerVec3 *, s32);
+void activate_object_record(ZoneTriggerObject *);
 
-static __inline__ s16 func_80242BDC_check(E80242BDC *e, M80242BDC *m) {
-    s32 r = 0;
-    if (e->flags & 0x80) {
-        r = 1;
-    } else if (m->unk88 != NULL && m->unk88->unk14 == 0xD9) {
-        r = 1;
+static __inline__ s16 trigger_can_activate(ZoneTrigger *trigger, TriggerModel *model) {
+    s32 result = 0;
+    if (trigger->flags & 0x80) {
+        result = 1;
+    } else if (model->part88 != NULL && model->part88->kind == 0xD9) {
+        result = 1;
     }
-    return r;
+    return result;
 }
 
+/**
+ * Updates zone-trigger objects for the camera's current zone: each trigger
+ * in the active zone tests whether the camera is inside its sphere (flag
+ * bit0) or box, then runs its 0/1/2 state machine, activating the object
+ * once via activate_object_record when it fires. A trailing table of
+ * auto-flagged records is reset to state 0 or 2 by their reset flag.
+ */
 void update_object_zone_triggers(void) {
     s32 i;
 
     for (i = 0; i < gObjectRecordCount; i++) {
-        O80242BDC *o = &gObjectRecordTable[i];
-        E80242BDC *e = o->ent;
-        M80242BDC *m = o->model;
+        ZoneTriggerObject *object = &gObjectRecordTable[i];
+        ZoneTrigger *trigger = object->trigger;
+        TriggerModel *model = object->model;
         s32 inside;
-        V3_80242BDC pos;
+        TriggerVec3 pos;
 
-        if (e == NULL || m == NULL || e->state == 0x7F) {
+        if (trigger == NULL || model == NULL || trigger->state == 0x7F) {
             continue;
         }
-        if (m->unk7A == 0x7F) {
-            if (!(e->flags & 0x20)) {
-                e->state = m->unk7A;
+        if (model->state == 0x7F) {
+            if (!(trigger->flags & 0x20)) {
+                trigger->state = model->state;
             }
             continue;
         }
-        m->unk84->unk14 = 0;
-        if (e->zone != D_8005EA0C) {
+        model->part84->kind = 0;
+        if (trigger->zone != D_8005EA0C) {
             continue;
         }
-        if (e->flags & 1) {
-            pos.x = e->pos.x;
-            pos.y = e->pos.y;
-            pos.z = e->pos.z;
-            inside = func_80236970(gCameraPos, &pos, e->unk34);
+        if (trigger->flags & 1) {
+            pos.x = trigger->pos.x;
+            pos.y = trigger->pos.y;
+            pos.z = trigger->pos.z;
+            inside = point_within_radius(gCameraPos, &pos, trigger->radius);
         } else {
-            inside = point_inside_box(gCamera.pos.x, gCamera.pos.y - *(f32 *)0x2027F0, gCamera.pos.z, e->box);
+            inside = point_inside_box(gCamera.pos.x, gCamera.pos.y - *(f32 *)0x2027F0, gCamera.pos.z, trigger->box);
         }
-        switch (e->state) {
+        switch (trigger->state) {
         case 0:
             if (inside) {
-                if (e->check(o)) {
-                    e->state = 1;
-                    if (func_80242BDC_check(e, m) && o->unk8 == 0) {
-                        func_802457C8(o);
-                        o->unk8 = 1;
+                if (trigger->check(object)) {
+                    trigger->state = 1;
+                    if (trigger_can_activate(trigger, model) && object->activated == 0) {
+                        activate_object_record(object);
+                        object->activated = 1;
                     }
                 }
             }
             break;
         case 1:
-            if (o->unk8 == 0) {
-                func_802457C8(o);
-                o->unk8 = 1;
+            if (object->activated == 0) {
+                activate_object_record(object);
+                object->activated = 1;
             }
             if (!inside) {
-                e->state = 2;
-                if (e->flags & 0x20) {
-                    e->state = 0;
+                trigger->state = 2;
+                if (trigger->flags & 0x20) {
+                    trigger->state = 0;
                 }
             }
             break;
         case 2:
-            if (e->flags & 0x20) {
-                e->state = 0;
+            if (trigger->flags & 0x20) {
+                trigger->state = 0;
             }
             break;
         }
     }
     {
-        s32 i_1;
-        for (i_1 = 0; i_1 < D_8002D480; i_1++) {
-            R80242BDC *r = &D_800707A8[i_1];
-            if (r->flags & 0x80) {
-                r->state = (r->flags & 0x20) ? 0 : 2;
+        s32 recordIndex;
+        for (recordIndex = 0; recordIndex < D_8002D480; recordIndex++) {
+            AutoResetRecord *record = &D_800707A8[recordIndex];
+            if (record->flags & 0x80) {
+                record->state = (record->flags & 0x20) ? 0 : 2;
             }
         }
     }

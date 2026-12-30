@@ -1,7 +1,7 @@
 s32 func_80107D8C(s32, s32, s32, s32);
 s32 func_80109D80(void);
 s32 func_802367B4(void);
-s32 func_80237AA8(void *);
+s32 reset_active_entities(void *);
 s32 func_8023934C(s32);
 s32 func_80262ED8(void);
 s32 func_802D0850(s32 *);
@@ -38,7 +38,7 @@ void func_8025C7C0(void) {
     if (temp_v1 != 0) {
         gEntityPool = temp_v1;
         gEntityPoolCount = *(s16 *)((char *)gCurrentLevel + 0x1C);
-        func_80237AA8(gCurrentLevel);
+        reset_active_entities(gCurrentLevel);
     }
     if (D_80030E34 >= 3 && D_80030E3C < 4) {
         D_80030E34 = D_80030E3C;

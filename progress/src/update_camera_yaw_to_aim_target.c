@@ -15,7 +15,7 @@ static inline f32 distSq_C49AC(V3_C49AC *a, V3_C49AC *b) {
     return x * x + y * y + z * z;
 }
 
-void func_802C49AC(void) {
+void update_camera_yaw_to_aim_target(void) {
     f32 __repair_pin_0 = 0.0f;
     V3_C49AC pos;
     V3_C49AC d;

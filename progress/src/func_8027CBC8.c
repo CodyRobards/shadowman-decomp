@@ -1,5 +1,5 @@
 s32 randomNext();
-f32 func_80271E98(f32, u8);
+f32 cast_downward_ray_from_body(f32, u8);
 extern void *gBody;
 extern f32 gCameraPosY;
 extern void *gActor;
@@ -13,7 +13,7 @@ void func_8027CBC8(void)
   if (((s16) counter) < 0)
   {
     x = *((f32 *) 0x2146c0);
-    y = func_80271E98(x, *((u8 *) (((char *) gActor) + 0x3b)));
+    y = cast_downward_ray_from_body(x, *((u8 *) (((char *) gActor) + 0x3b)));
     if ((y != (*((f32 *) 0x2146c4))) && (y < x))
     {
       *((f32 *) (((char *) gActor) + 0xbc)) = *((f32 *) 0x2146c8);

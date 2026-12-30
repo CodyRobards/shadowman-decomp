@@ -1,4 +1,4 @@
-void *find_object_by_id(s32, s32);
+void *func_80233CD8(s32, s32);
 void make_plane_from_points(void *, void *, void *, void *);
 void transform_vector_by_matrix(f32, f32, f32, void *, void *);
 extern s32 gActiveModelId;
@@ -19,41 +19,50 @@ typedef struct {
 } S780;
 extern S780 *gView;
 
+/**
+ * Builds the four side planes of the view frustum for the active object.
+ * Finds the object by model id (func_80233CD8 is locate_object_by_model_id; this file keeps its
+ * legacy prototype name), forms the camera-relative origin (gView->d = gView->pos - object pos),
+ * transforms the four rectangle corners (+/-1, +/-edgeRatio, 1) by the view matrix and shifts them
+ * by that origin, then writes a plane through the origin and each adjacent corner pair into
+ * consecutive gFrustumPlanes records (0x28 bytes each). edgeRatio is gView->unkD0 / gView->unkCC.
+ * The duplicate gActiveObject stores are kept exactly as in the original.
+ */
 void build_view_frustum_planes(void) {
-    V780 origin, a, b, c, d;
-    O780 *obj;
-    f32 s;
-    f32 t;
+    V780 origin, cornerA, cornerB, cornerC, cornerD;
+    O780 *activeObject;
+    f32 unit;
+    f32 edgeRatio;
 
-    obj = find_object_by_id(gObjectList, gActiveModelId);
-    s = 1.0f;
-    gActiveObject = obj;
-    gView->d.x = gView->pos.x - obj->pos.x;
-    gActiveObject = obj;
-    gView->d.y = gView->pos.y - obj->pos.y;
-    gView->d.z = gView->pos.z - obj->pos.z;
-    t = gView->unkD0 / gView->unkCC;
+    activeObject = func_80233CD8(gObjectList, gActiveModelId);
+    unit = 1.0f;
+    gActiveObject = activeObject;
+    gView->d.x = gView->pos.x - activeObject->pos.x;
+    gActiveObject = activeObject;
+    gView->d.y = gView->pos.y - activeObject->pos.y;
+    gView->d.z = gView->pos.z - activeObject->pos.z;
+    edgeRatio = gView->unkD0 / gView->unkCC;
     origin.x = gView->d.x;
     origin.y = gView->d.y;
     origin.z = gView->d.z;
-    transform_vector_by_matrix(s, t, s, &a, gView->mtx);
-    a.x += gView->d.x;
-    a.y += gView->d.y;
-    a.z += gView->d.z;
-    transform_vector_by_matrix(s, -t, s, &b, gView->mtx);
-    b.x += gView->d.x;
-    b.y += gView->d.y;
-    b.z += gView->d.z;
-    transform_vector_by_matrix(-s, -t, s, &c, gView->mtx);
-    c.x += gView->d.x;
-    c.y += gView->d.y;
-    c.z += gView->d.z;
-    transform_vector_by_matrix(-s, t, s, &d, gView->mtx);
-    d.x += gView->d.x;
-    d.y += gView->d.y;
-    d.z += gView->d.z;
-    make_plane_from_points(&origin, &a, &b, gFrustumPlanes);
-    make_plane_from_points(&origin, &c, &d, gFrustumPlanes + 0x28);
-    make_plane_from_points(&origin, &d, &a, gFrustumPlanes + 0x50);
-    make_plane_from_points(&origin, &b, &c, gFrustumPlanes + 0x78);
+    transform_vector_by_matrix(unit, edgeRatio, unit, &cornerA, gView->mtx);
+    cornerA.x += gView->d.x;
+    cornerA.y += gView->d.y;
+    cornerA.z += gView->d.z;
+    transform_vector_by_matrix(unit, -edgeRatio, unit, &cornerB, gView->mtx);
+    cornerB.x += gView->d.x;
+    cornerB.y += gView->d.y;
+    cornerB.z += gView->d.z;
+    transform_vector_by_matrix(-unit, -edgeRatio, unit, &cornerC, gView->mtx);
+    cornerC.x += gView->d.x;
+    cornerC.y += gView->d.y;
+    cornerC.z += gView->d.z;
+    transform_vector_by_matrix(-unit, edgeRatio, unit, &cornerD, gView->mtx);
+    cornerD.x += gView->d.x;
+    cornerD.y += gView->d.y;
+    cornerD.z += gView->d.z;
+    make_plane_from_points(&origin, &cornerA, &cornerB, gFrustumPlanes);
+    make_plane_from_points(&origin, &cornerC, &cornerD, gFrustumPlanes + 0x28);
+    make_plane_from_points(&origin, &cornerD, &cornerA, gFrustumPlanes + 0x50);
+    make_plane_from_points(&origin, &cornerB, &cornerC, gFrustumPlanes + 0x78);
 }

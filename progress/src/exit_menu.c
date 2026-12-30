@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 (*D_800596A4)(s32);
+extern s32 (*D_800596A0)(s32);
 
-void func_80229B5C(s32 arg0, void *arg1) {
+void exit_menu(s32 arg0, void *arg1) {
     s32 (*temp_v0)();
 
     if (arg1 != NULL) {
-        temp_v0 = M2C_FIELD(arg1, s32 (**)(), 0x1C);
+        temp_v0 = M2C_FIELD(arg1, s32 (**)(), 0x20);
         if (temp_v0 != NULL) {
             temp_v0();
         }
-        if (D_800596A4 != NULL) {
-            D_800596A4(M2C_FIELD(arg1, s32 *, 0xC));
+        if (D_800596A0 != NULL) {
+            D_800596A0(M2C_FIELD(arg1, s32 *, 0xC));
         }
     }
 }
