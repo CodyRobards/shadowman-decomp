@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK commit_actor_attack(s32);                         /* extern */
 extern void *gActor;
 
-void func_80280FB4(s32 arg0) {
+void begin_actor_attack(s32 arg0) {
     M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x40);
     commit_actor_attack(arg0 & 0xFF);
 }

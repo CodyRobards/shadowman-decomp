@@ -27,7 +27,7 @@ void emit_othermode_layer2(u16);
 
 #define CMD(pkt, a, b) { Gfx_802245B8 *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 
-void func_802245B8(void *unused, Obj_802245B8 *obj) {
+void build_and_enqueue_model_display_list(void *unused, Obj_802245B8 *obj) {
     f32 mtx[16];
     s32 a = 0;
     s32 b = 0;

@@ -19,7 +19,7 @@ void record_contact_hit(s32, Sub_A95CC *, Obj_A95CC *);
 extern u8 gParticleVelBase[];
 extern u8 gEffectBounced;
 
-void func_802A95CC(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
+void handle_effect_contact_burst(Obj_A95CC *obj, s32 type, Msg_A95CC *msg) {
     u32 i;
     Vec_A95CC v;
 

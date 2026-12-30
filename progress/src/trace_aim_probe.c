@@ -4,7 +4,7 @@ extern f32 D_8007AFD0[3];
 void transformVector(f32, f32, s32, void *, void *);
 void func_802403F8(void *, void *, f32, s32);
 
-void func_80271DE0(f32 a0, f32 a1, s32 a2) {
+void trace_aim_probe(f32 a0, f32 a1, s32 a2) {
     f32 *p = gBody;
     gAimOrigin[0] = p[0x24 / 4];
     gAimOrigin[1] = p[0x28 / 4] + a1;

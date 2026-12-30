@@ -1,6 +1,6 @@
 void draw_model_with_view_matrix();
 void build_transition_display_lists();
-void func_802245B8();
+void build_and_enqueue_model_display_list();
 s32 transform_and_project_vertices();
 extern s32 gLoadedObject;
 extern u8 *gView;
@@ -25,7 +25,7 @@ void project_and_draw_model(Obj *arg0, s32 arg1) {
 
     if (gLoadedObject != 0) {
         if (r->m3C & 0x7F) {
-            func_802245B8(arg0, r);
+            build_and_enqueue_model_display_list(arg0, r);
             return;
         }
         if (*(u16 *)((u8 *)r + 0x3C) & 4) {

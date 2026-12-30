@@ -1,10 +1,10 @@
-typedef struct { s32 unk0; s32 unk4; } PairBF48;
-typedef struct { s32 unk0; s32 unk4; u8 pad8[0xC]; s32 unk14; } SDBD0;
-typedef struct { u8 pad[8]; s16 unk8; s16 unkA; } S75F58;
-typedef struct { u8 pad[0x1A2]; s16 unk1A2; } SC2A0;
-typedef struct { u8 pad[0x16]; s16 unk16; u8 pad18; s8 unk19; } S75510;
-typedef struct { s32 unk0; u8 pad4[0x1E4]; f32 unk1E8[12]; } SBF58;
-typedef struct { u8 pad[8]; void (*unk8)(s32); u8 padC[8]; } SC440;
+typedef struct { s32 unk0; s32 savedCameraMode; } PairBF48;
+typedef struct { s32 unk0; s32 slot0Request; u8 pad8[0xC]; s32 slot1Request; } SDBD0;
+typedef struct { u8 pad[8]; s16 activeRequestSecond; s16 activeRequestFirst; } S75F58;
+typedef struct { u8 pad[0x1A2]; s16 pendingIndex; } SC2A0;
+typedef struct { u8 pad[0x16]; s16 state; u8 pad18; s8 sceneObjectId; } S75510;
+typedef struct { s32 unk0; u8 pad4[0x1E4]; f32 viewData[12]; } SBF58;
+typedef struct { u8 pad[8]; void (*callback)(s32); u8 padC[8]; } SC440;
 void func_80107D8C(s32, s16, s32, s32);
 s32 func_80108B80(void);
 void waitPiDmaDone(void);
@@ -37,38 +37,58 @@ extern s32 gScriptQueueState;
 extern SC440 *gScriptActorEntries;
 extern u8 gGameMode;
 
+/**
+ * Reloads the current scene when a script ends.
+ *
+ * Restores the view pointer, camera mode and scene object saved by
+ * init_camera_for_new_scene in the D_8007BF48 record (its +0xC word,
+ * also read as the s16 D_8007BF56, holds the saved music/asset id),
+ * copies the saved 12-float view data at sceneState+0x1E8 to
+ * D_80074F70, then re-requests both actor scenes and waits for the
+ * PI DMA. Pending camera requests that match the re-requested actors
+ * are cleared, the camera pointers and the 20-entry table cleared by
+ * func_8022F360/func_802D1F00 are reset, and any queued script state
+ * is stopped (func_8022FE7C) before func_8023040C(1) runs.
+ *
+ * If no music is queued or playing (func_80108B80() == 0) the saved
+ * asset is restarted with music command 0x32, then cleared.
+ * Finally the current actor's callback runs (with a second script
+ * stop in game modes 4/5), and the pending entry indexed by
+ * D_8002C2A0+0x1A2 is freed unless it holds the 0x3F sentinel.
+ * Always returns 1; callers drop the result.
+ */
 s32 reload_current_scene(void) {
-    SBF58 *src;
-    void (*cb)(s32);
+    SBF58 *sceneState;
+    void (*actorCallback)(s32);
     D_800458F0 = 0;
     D_8006A504 = 0;
     D_80045C40 = 0;
     D_8002C1BC = 1;
-    D_80075510->unk16 = 2;
+    D_80075510->state = 2;
     D_80052778 = D_8007BF48.unk0;
-    gCameraModeIndex = D_8007BF48.unk4;
-    set_active_model(gObjectList, D_800755C0.unk19, 1);
-    src = (SBF58 *)&gScriptQueueState;
-    D_80074F70[0] = src->unk1E8[0];
-    D_80074F70[1] = src->unk1E8[1];
-    D_80074F70[2] = src->unk1E8[2];
-    D_80074F70[3] = src->unk1E8[3];
-    D_80074F70[4] = src->unk1E8[4];
-    D_80074F70[5] = src->unk1E8[5];
-    D_80074F70[6] = src->unk1E8[6];
-    D_80074F70[7] = src->unk1E8[7];
-    D_80074F70[8] = src->unk1E8[8];
-    D_80074F70[9] = src->unk1E8[9];
-    D_80074F70[10] = src->unk1E8[10];
-    D_80074F70[11] = src->unk1E8[11];
-    request_actor_scene(gActorSlots.unk4, 0, 0);
-    request_actor_scene(gActorSlots.unk14, 1, 0);
+    gCameraModeIndex = D_8007BF48.savedCameraMode;
+    set_active_model(gObjectList, D_800755C0.sceneObjectId, 1);
+    sceneState = (SBF58 *)&gScriptQueueState;
+    D_80074F70[0] = sceneState->viewData[0];
+    D_80074F70[1] = sceneState->viewData[1];
+    D_80074F70[2] = sceneState->viewData[2];
+    D_80074F70[3] = sceneState->viewData[3];
+    D_80074F70[4] = sceneState->viewData[4];
+    D_80074F70[5] = sceneState->viewData[5];
+    D_80074F70[6] = sceneState->viewData[6];
+    D_80074F70[7] = sceneState->viewData[7];
+    D_80074F70[8] = sceneState->viewData[8];
+    D_80074F70[9] = sceneState->viewData[9];
+    D_80074F70[10] = sceneState->viewData[10];
+    D_80074F70[11] = sceneState->viewData[11];
+    request_actor_scene(gActorSlots.slot0Request, 0, 0);
+    request_actor_scene(gActorSlots.slot1Request, 1, 0);
     waitPiDmaDone();
-    if (gActorSlots.unk14 != -1 && D_80075F58.unk8 == gActorSlots.unk14) {
-        D_80075F58.unk8 = -1;
+    if (gActorSlots.slot1Request != -1 && D_80075F58.activeRequestSecond == gActorSlots.slot1Request) {
+        D_80075F58.activeRequestSecond = -1;
     }
-    if (D_8002DBD4 != -1 && D_80075F58.unkA == D_8002DBD4) {
-        D_80075F58.unkA = -1;
+    if (D_8002DBD4 != -1 && D_80075F58.activeRequestFirst == D_8002DBD4) {
+        D_80075F58.activeRequestFirst = -1;
     }
     func_8022F360();
     func_802D1F00();
@@ -82,18 +102,18 @@ s32 reload_current_scene(void) {
     }
     D_8007BF54 = -1;
     if (gCurrentActorIndex >= 0) {
-        cb = gScriptActorEntries[gCurrentActorIndex].unk8;
-        if (cb != NULL) {
-            cb(gCurrentActorIndex);
+        actorCallback = gScriptActorEntries[gCurrentActorIndex].callback;
+        if (actorCallback != NULL) {
+            actorCallback(gCurrentActorIndex);
             if (gScriptQueueState != 0 && (u32)(gGameMode - 4) < 2) {
                 func_8022FE7C(gScriptQueueState);
                 gScriptQueueState = 0;
             }
         }
     }
-    if (D_8002C2A0.unk1A2 != 0x3F) {
-        func_80230A3C(D_8002C2A0.unk1A2);
-        D_8002C2A0.unk1A2 = 0x3F;
+    if (D_8002C2A0.pendingIndex != 0x3F) {
+        func_80230A3C(D_8002C2A0.pendingIndex);
+        D_8002C2A0.pendingIndex = 0x3F;
     }
     return 1;
 }

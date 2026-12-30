@@ -5,7 +5,7 @@ extern P856E0 *gActor;
 extern u16 D_80052776;
 extern O856E0 *gBody;
 extern const T856E0 gWeaponInfo[];
-f32 func_80271DE0(f32, f32, f32);
+f32 trace_aim_probe(f32, f32, f32);
 void set_actor_state(s32);
 f32 fabsf(f32);
 
@@ -15,9 +15,9 @@ void func_802856E0(void) {
     if (gActor->timer <= 0) {
         
         gActor->timer = 10;
-        up = func_80271DE0(-200.0f, gWeaponInfo[gActor->type].height, 600.0f);
+        up = trace_aim_probe(-200.0f, gWeaponInfo[gActor->type].height, 600.0f);
         if (up == 0.0f) up = 600.0f;
-        down = func_80271DE0(200.0f, gWeaponInfo[gActor->type].height, 600.0f);
+        down = trace_aim_probe(200.0f, gWeaponInfo[gActor->type].height, 600.0f);
         if (down == 0.0f) down = 600.0f;
         if (up < 600.0f || down < 600.0f) {
             if (fabsf(up - down) > 100.0f || gActor->vel < 2.0f) {

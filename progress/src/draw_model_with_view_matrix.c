@@ -47,7 +47,7 @@ void draw_model_with_view_matrix(LObj *obj, u8 mode)
     return;
   }
   if (rec->flags.w & 0x7F) {
-    func_802245B8(obj, rec);
+    build_and_enqueue_model_display_list(obj, rec);
     return;
   }
   if (mode) {

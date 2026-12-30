@@ -5,9 +5,9 @@ extern S8007DB78 gEffectState;
 void init_effect_channel(s32, s32);
 void set_effect_channel_flag(s32, s32);
 s32 get_effect_index(s32);
-s32 func_8026B744(s32);
+s32 get_effect_channel_flag(s32);
 
-void func_8026AF1C(s32 arg0) {
+void update_effect_channel(s32 arg0) {
     E200E6C *e;
     f32 f;
     s32 v;
@@ -47,13 +47,13 @@ v = v | 0x80000000;
         }
         if ((u8)v >= e->unk0) {
             if (e->unk30 != 1 && e->unk31 != 1) {
-                if (func_8026B744(arg0) == -1) {
+                if (get_effect_channel_flag(arg0) == -1) {
                     init_effect_channel(arg0, get_effect_index(arg0));
                 } else {
                     init_effect_channel(arg0, gEffectState.unk4A[arg0]);
                 }
                 set_effect_channel_flag(arg0, -1);
-            } else if (func_8026B744(arg0) != -1) {
+            } else if (get_effect_channel_flag(arg0) != -1) {
                 init_effect_channel(arg0, gEffectState.unk4A[arg0]);
                 set_effect_channel_flag(arg0, -1);
             }
