@@ -12,21 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80236B20(void *);                          /* extern */
+s32 is_light_sphere_visible(void *);                          /* extern */
 M2C_UNK apply_light_to_vertices(void *);                      /* extern */
 M2C_UNK func_80236CC8(void *);                      /* extern */
 s32 func_80236FA0(void *);                          /* extern */
 M2C_UNK accumulate_light_shades(void *);                      /* extern */
-M2C_UNK func_80237470();                            /* extern */
+M2C_UNK deactivate_light_pool_entry();                            /* extern */
 extern s32 gFrameCount;
 
 void func_80237490(void *arg0) {
     if (M2C_FIELD(arg0, s32 *, 0x30) != gFrameCount) {
-        func_80237470();
+        deactivate_light_pool_entry();
         return;
     }
     func_80236CC8(arg0);
-    if (func_80236B20(arg0) != 0) {
+    if (is_light_sphere_visible(arg0) != 0) {
         if (func_80236FA0(arg0) != 0) {
             apply_light_to_vertices(arg0);
             return;

@@ -37,7 +37,7 @@ void build_direction_matrix(void *, void *);
 void set_model_color(s32, s32, s32, s32);
 void draw_object(void *, s32, s32, s32);
 
-void func_802B0140(Obj802B0140 *arg0) {
+void draw_model8_effect_for_source(Obj802B0140 *arg0) {
     Fx802B0140 fx;
 
     fx.unk80 = acquireObject(D_8002C6C4);

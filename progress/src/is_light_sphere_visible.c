@@ -12,12 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80237470(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = -1;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x34) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x34) = 0;
-    }
-    M2C_FIELD(arg0, s16 *, 2) = 0;
+s32 classify_sphere_vs_frustum(f32 *);                           /* extern */
+
+s32 is_light_sphere_visible(void *arg0) {
+    f32 sp10[4];
+
+    sp10[0] = M2C_FIELD(arg0, f32 *, 4);
+    sp10[1] = M2C_FIELD(arg0, f32 *, 8);
+    sp10[2] = M2C_FIELD(arg0, f32 *, 0xC);
+    sp10[3] = M2C_FIELD(arg0, f32 *, 0x10);
+    return (classify_sphere_vs_frustum(sp10) & 1) ^ 1;
 }
 

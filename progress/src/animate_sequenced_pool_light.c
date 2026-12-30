@@ -1,17 +1,17 @@
-s32 func_80236B20(void *);
+s32 is_light_sphere_visible(void *);
 void accumulate_light_shades(void *);
-void func_80237470(void);
+void deactivate_light_pool_entry(void);
 extern s32 gFrameCount;
 extern f32 D_80202418;
 
-void func_80237638(u8 *arg0)
+void animate_sequenced_pool_light(u8 *arg0)
 {
   u16 cnt;
   s16 idx;
   u8 *tbl;
 
   if (*(s32 *)(arg0 + 0x30) != gFrameCount) {
-    func_80237470();
+    deactivate_light_pool_entry();
     return;
   }
   cnt = *(u16 *)(arg0 + 0x42) - 1;
@@ -26,7 +26,7 @@ void func_80237638(u8 *arg0)
     }
     *(f32 *)(arg0 + 0x18) = (f32)((s32)*(u8 *)(*(u8 **)(arg0 + 0x44) + *(s16 *)(arg0 + 0x40)) - 0x30) * *(f32 *)0x00202418;
   }
-  if (func_80236B20(arg0) != 0) {
+  if (is_light_sphere_visible(arg0) != 0) {
     accumulate_light_shades(arg0);
   }
 }

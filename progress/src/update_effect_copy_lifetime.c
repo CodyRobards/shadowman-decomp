@@ -7,7 +7,7 @@ typedef struct {
   char pad0[0x30]; f32 f30; char pad34[0x1D]; s8 f51; char pad52[0x32]; f32 f84; f32 f88; f32 f8C; f32 f90; f32 f94; f32 f98;
 } Obj;
 
-void func_802B5C98(Obj *o) {
+void update_effect_copy_lifetime(Obj *o) {
   if (o->f51 == 0) {
     update_effect();
     o->f84 += o->f90;

@@ -1,11 +1,11 @@
 extern int gFrameCount;
-void func_80237470(void *);
-int func_80236B20(void *);
+void deactivate_light_pool_entry(void *);
+int is_light_sphere_visible(void *);
 void accumulate_light_shades(void *);
 void func_80237514(void *arg0) {
     if (*(int *)((char *)arg0 + 0x30) != gFrameCount) {
-        func_80237470(arg0);
-    } else if (func_80236B20(arg0)) {
+        deactivate_light_pool_entry(arg0);
+    } else if (is_light_sphere_visible(arg0)) {
         accumulate_light_shades(arg0);
     }
 }

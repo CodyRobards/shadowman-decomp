@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80236B20(s32);                             /* extern */
+s32 is_light_sphere_visible(s32);                             /* extern */
 M2C_UNK apply_light_to_vertices(s32);                         /* extern */
 M2C_UNK func_80236D44();                            /* extern */
 
 void func_80236E74(s32 arg0) {
     func_80236D44();
-    if (func_80236B20(arg0) != 0) {
+    if (is_light_sphere_visible(arg0) != 0) {
         apply_light_to_vertices(arg0);
     }
 }

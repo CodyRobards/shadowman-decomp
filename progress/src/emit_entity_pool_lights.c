@@ -12,7 +12,7 @@ extern void func_80237514(void *);
 extern void func_80237490(void *);
 extern void func_80237570(void *);
 extern void func_802375D4(void *);
-extern void func_80237638(void *);
+extern void animate_sequenced_pool_light(void *);
 extern void setup_actor_spot_light(void);
 
 /**
@@ -40,7 +40,7 @@ void emit_entity_pool_lights(void) {
                 case 5: func_80237490(entry); break;
                 case 6: func_80237570(entry); break;
                 case 7: func_802375D4(entry); break;
-                case 8: func_80237638(entry); break;
+                case 8: animate_sequenced_pool_light(entry); break;
                 }
             }
             entry++;

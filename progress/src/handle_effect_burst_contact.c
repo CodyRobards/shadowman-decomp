@@ -6,7 +6,7 @@ extern void record_contact_hit(s32, void *, void *);
 extern s32 gEffectContactList;
 extern s32 gEffectContactIndex;
 
-void func_802A8E64(void *arg0, s32 arg1, void *arg2) {
+void handle_effect_burst_contact(void *arg0, s32 arg1, void *arg2) {
     s32 var_a1;
     void *temp_a1;
 

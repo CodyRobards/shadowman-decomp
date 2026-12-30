@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK move_node_to_team_list(void *, s32);                 /* extern */
-s32 func_802736D4(f32, f32, s32);                   /* extern */
+s32 find_zone_object_id_at_position(f32, f32, s32);                   /* extern */
 
 void func_8027368C(void *arg0) {
     s32 temp_v0_2;
     void *temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, void **, 8);
-    temp_v0_2 = func_802736D4(M2C_FIELD(temp_v0, f32 *, 0), M2C_FIELD(temp_v0, f32 *, 4), M2C_FIELD(temp_v0, s32 *, 8));
+    temp_v0_2 = find_zone_object_id_at_position(M2C_FIELD(temp_v0, f32 *, 0), M2C_FIELD(temp_v0, f32 *, 4), M2C_FIELD(temp_v0, s32 *, 8));
     if (temp_v0_2 >= 0) {
         move_node_to_team_list(arg0, temp_v0_2);
     }

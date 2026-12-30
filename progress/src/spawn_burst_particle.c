@@ -1,30 +1,41 @@
 typedef union { s32 i; f32 f; } __bits_u;
 void *spawn_particle(s32, s32, void *);
 f32 randomOffset(f32);
-typedef struct { f32 field_0; f32 field_4; f32 field_8; unsigned char pad_C[64]; f32 field_4C; f32 field_50; f32 field_54; f32 field_58; f32 field_5C; unsigned char pad_60[12]; s32 field_6C; unsigned char pad_70[2]; s8 field_72; } __rec_t;
 extern u8 D_80036DA0[];
-void *spawn_burst_particle(s32 arg0, s32 arg1, s32 arg2, s8 arg3) {
+
+/**
+ * Spawn one particle of a burst at the given position with the given
+ * velocity, then set it up as burst type 7: life equals its duration
+ * (constant at 0x215B70), frame/scale come from the constants at
+ * 0x215B74/0x215B7C, and each position coordinate is jittered by a
+ * random offset scaled by the constant at 0x215B78. The third argument
+ * arrives as the raw bits of a float (the caller passes a value such
+ * as 0.95f); it becomes the particle's drag. The fourth argument is
+ * stored in the flags byte at +0x72. Returns the new particle, or NULL
+ * if spawn_particle found no free slot.
+ */
+EffectParticle *spawn_burst_particle(s32 position, s32 velocity, s32 dragBits, s8 flags) {
     __bits_u b;
-    f32 fs0;
-    f32 fv;
-    f32 fv2;
-    __rec_t *p;
-    b.i = arg2;
-    fv2 = b.f;
-    p = spawn_particle(arg0, arg1, D_80036DA0);
-    if (p != NULL) {
-        fv = *(f32 *)0x215B70;
-        p->field_6C = 7;
-        p->field_54 = fv;
-        p->field_50 = fv;
-        p->field_58 = *(f32 *)0x215B74;
-        p->field_4C = *(f32 *)0x215B7C;
-        fs0 = *(f32 *)0x215B78;
-        p->field_0 = p->field_0 + randomOffset(fs0);
-        p->field_4 = p->field_4 + randomOffset(fs0);
-        p->field_8 = p->field_8 + randomOffset(fs0);
-        p->field_5C = fv2;
-        p->field_72 = arg3;
+    f32 jitterScale;
+    f32 lifeDuration;
+    f32 drag;
+    EffectParticle *particle;
+    b.i = dragBits;
+    drag = b.f;
+    particle = (EffectParticle *)spawn_particle(position, velocity, D_80036DA0);
+    if (particle != NULL) {
+        lifeDuration = *(f32 *)0x215B70;
+        particle->texture = 7;
+        particle->life = lifeDuration;
+        particle->duration = lifeDuration;
+        particle->frame = *(f32 *)0x215B74;
+        particle->scale = *(f32 *)0x215B7C;
+        jitterScale = *(f32 *)0x215B78;
+        particle->x = particle->x + randomOffset(jitterScale);
+        particle->y = particle->y + randomOffset(jitterScale);
+        particle->z = particle->z + randomOffset(jitterScale);
+        particle->drag = drag;
+        particle->flags = flags;
     }
-    return p;
+    return particle;
 }

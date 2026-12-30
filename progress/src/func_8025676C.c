@@ -81,7 +81,7 @@ extern PuzzleRoom *gCurrentLevel;
 extern PuzzleEffect *gEntityPool;
 
 extern s32 find_free_entity_slot(void);
-extern void func_80237470(void *);
+extern void deactivate_light_pool_entry(void *);
 extern void update_puzzle_mechanism(void *);
 extern void update_object_rotation_matrix(void *);
 extern s32 playSound(s16, s32, s32);
@@ -287,7 +287,7 @@ s32 __repair_phase_i;
                     if (speed < limit2 && limit2 <= state->angle) {
                         state->mode = 5;
                         if (state->effect && state->effect->owner == object) {
-                            func_80237470(state->effect);
+                            deactivate_light_pool_entry(state->effect);
                             if (state->emitter) {
                                 state->emitter->flags |= 4;
                             }
@@ -375,7 +375,7 @@ s32 __repair_phase_i;
             state->brightness -= (f32)gFrameCounters[1];
             do { do { zeroLimit = 0.0f; } while (0); } while (0);
             if (state->brightness <= zeroLimit) {
-                func_80237470(state->effect);
+                deactivate_light_pool_entry(state->effect);
                 if (state->emitter) {
                     state->emitter->flags |= 4;
                 }

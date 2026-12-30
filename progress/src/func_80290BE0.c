@@ -70,7 +70,7 @@ void apply_actor_damage(void);
 void get_actor_yaw_difference(void);
 void func_80273BCC(void);
 void accumulate_actor_velocity_and_move(void);
-s32 func_80275C80(s32);
+s32 find_area_entry_at_body_by_kind(s32);
 void update_weapon_model_blink(s32, s32);
 void trace_and_record_floor_height(void);
 void func_802D2180(void *);
@@ -147,7 +147,7 @@ void func_80290BE0(void) {
             case 14:
                 break;
             default: {
-                s = func_80275C80(1);
+                s = find_area_entry_at_body_by_kind(1);
                 if ((s & 0xFFFF) != 0xFFFF) {
                     Obj *q = gActor;
                     q->f94 = 1;

@@ -1,38 +1,82 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern f32 distance_sq_between_points(void *, void *);
+extern void send_actor_to_node(void *actorObject, void *senderPosition, s16 nodeIndex);
 
-f32 distance_sq_between_points();
-s32 send_actor_to_node();
-extern s32 gTeamListHeads;
+/* Sender body: its position at +0x24, the area/team id byte at +0x71
+ * selecting its team list, and its own current node index (short) at
+ * +0x7C, which nearby actors are sent to. */
+typedef struct {
+    u8 pad00[0x24];
+    f32 position[3];
+    u8 pad30[0x71 - 0x30];
+    s8 currentAreaId;
+    u8 pad72[0x7C - 0x72];
+    s16 nodeIndex;
+} SenderBody;
 
-s32 send_flagged_nearby_actors_to_node(void *arg0, f32 arg1) {
-    s32 var_s3;
-    void *temp_s2;
-    void *temp_s0;
-    s32 var_v0;
-    void *var_s1;
+/* Info block hanging off an actor object at +0x6C: the flag word
+ * whose bit 0x40 marks the actor as sendable. */
+typedef struct {
+    u8 pad00[0x48];
+    u32 flags;
+} ActorInfo;
 
-    var_s1 = *(s32 *)*(s32 *)(((*(s8 *)((char *)(arg0) + 0x71)) * 4) + gTeamListHeads);
-    var_s3 = 0;
-    if (var_s1 != NULL) {
-        temp_s2 = (void *)(arg0); temp_s2 = (void *)((char *)temp_s2 + (s32)(0x24));
+/* Actor object in a team list: position at +0x24 and its info block
+ * pointer at +0x6C. */
+typedef struct TeamActorObject {
+    u8 pad00[0x24];
+    f32 position[3];
+    u8 pad30[0x6C - 0x30];
+    ActorInfo *info;
+} TeamActorObject;
+
+/* Team list node: next node at +0x0, actor object at +0x8. A node
+ * whose next is NULL is the list terminator and is not processed. */
+typedef struct TeamNode {
+    struct TeamNode *next;
+    s32 pad04;
+    TeamActorObject *object;
+} TeamNode;
+
+/* Word at 0x80030C5C points to an array of team-list head pointers,
+ * indexed by a body's current area id. */
+extern TeamNode ***gTeamListHeads;
+
+/**
+ * Sends every flagged (info flags bit 0x40) actor on the sender's
+ * team list whose position is within maxDistSq (squared distance)
+ * of the sender to the sender's own node. Returns 1 if any actor
+ * was sent, else 0. Callers pass a squared-distance limit.
+ */
+s32 send_flagged_nearby_actors_to_node(SenderBody *sender, f32 maxDistSq) {
+    s32 sent;
+    void *senderPosition;
+    TeamActorObject *actorObject;
+    s32 result;
+    TeamNode *node;
+
+    node = *gTeamListHeads[sender->currentAreaId];
+    sent = 0;
+    if (node != NULL) {
+        senderPosition = sender;
+        senderPosition = (char *)senderPosition + 0x24;
 loop_2:
-        var_v0 = var_s3;
-        if ((*(void **)((char *)(var_s1) + 0)) != NULL) {
-            temp_s0 = (*(void **)((char *)(var_s1) + 8));
-            if (((*(s32 *)((char *)((*(void **)((char *)(temp_s0) + 0x6C))) + 0x48)) & 0x40) && (distance_sq_between_points(temp_s0 + 0x24, temp_s2) < arg1)) {
-                send_actor_to_node(temp_s0, temp_s2, (*(s16 *)((char *)(arg0) + 0x7C)));
-                var_s3 = 1;
+        result = sent;
+        if (node->next != NULL) {
+            actorObject = node->object;
+            if ((actorObject->info->flags & 0x40) &&
+                (distance_sq_between_points(actorObject->position, senderPosition) < maxDistSq)) {
+                send_actor_to_node(actorObject, senderPosition, sender->nodeIndex);
+                sent = 1;
             }
-            var_s1 = (*(void **)((char *)(var_s1) + 0));
-            if (var_s1 == NULL) {
+            node = node->next;
+            if (node == NULL) {
                 goto block_7;
             }
             goto loop_2;
         }
     } else {
 block_7:
-        var_v0 = var_s3;
+        result = sent;
     }
-    return var_s3;
+    return sent;
 }
-
