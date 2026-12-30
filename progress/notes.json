@@ -161823,15 +161823,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
  },
  {
-  "function": "update_contact_camera_a",
-  "text": "Recovered saved draft; current SN compile reaches historical best score 9227 (216/231 insns) from a stub. Major remaining issue is globals/struct field typing: compiler materializes D_8007558C/D_80045010 relocations instead of offsets from stable state pointer, frame is -0x30 vs -0x70. Tried one types-focused whole function rewrite; no score improvement, but restored body.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795541733.7562654,
-  "score_before": 22960,
-  "score_after": 9227,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
   "function": "update_camera_approach",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth; no new candidate compiled. The inherited draft is unusable: it uses literal addresses (0x218590 etc.) as float loads and has undeclared D_80074BC0. Assembly is 232 insns, frame 0x58. Observed: several func_8023DF7C calls with the same arg pattern (0x12/0x37/0x56/0x57, 0xA, 0x28, 2) gated on flags in D_8002D420/D_8002D424/D_8002DBD0 and D_8006A588. The float block uses D_8002D390 as a 3x3 matrix against a 3-float local. Next step: rebuild the float block from the assembly (lwc1 order and the 0x24/0x28/0x2C reads from D_80075568) before the control flow.",
   "by": "claude-haiku-low-11",
@@ -161874,120 +161865,6 @@
   "score_before": 2295,
   "score_after": 2295,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:2b723369ae71bcfb290e9699812b57e32fd0a9a40c6a7d6269ab8441479ae179"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "No new work this session. Next step: rebuild from saved best C (rev 52789b49c97b864aa000, score 4593) with real f32 constants in place of *(f32*)0x202FD4-style literals, and with the shared externs declared and no M2C_* defines.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796606336.2940953,
-  "score_before": 4593,
-  "score_after": 4593
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "No compiles this session. Best 4593. Next step: rebuild from saved best C with real f32 constants instead of *(f32*)0x202FD4-style literals, shared externs declared, no M2C_* defines.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796607457.7804585,
-  "score_before": 4593,
-  "score_after": 4593
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Current verified baseline is rev 52789b49c97b864aa000, score 4593 (74 mismatch rows). Target frame -0x70 vs candidate -0x40; target saves $ra/$s0-$s2/$f20. My cleaned-up whole-function rewrite (real struct types, s1->unk24/28/2C vector, S2 state) compiled at 8039 and is not the base. try_local_repairs on saved_best: address_alias_spelling/do_while_goto_loop/local_web_split worse, late_aggregate_scope/comma_temporary_inline neutral. Remaining work is structural stack/vector shape, not local register tuning. Next step: from saved_best, replace the sp38[3]+sp48/sp50 locals with a single 3-float V3 local passed by address so the sqrtf call stores f12/f14 at 0x48/0x50, then rejudge.",
-  "by": "api-us.amazon.ergo-1.0-low-1",
-  "created_at": 1796640494.6365592,
-  "score_before": 4808,
-  "score_after": 4593,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Saved best 925 (rev 08527fb6): clean typed rewrite (Actor/Cam/CamState structs, V3 locals rot@0x18 / v@0x28 / out@0x38 / delta@0x48 explain the dead stack stores; `sqrtf` here is the 2-arg atan2-like routine). Fixes that worked: `e = D_8005EA80; e += idx;` (1460->925). Remaining: target keeps &D_80075568 in $s0 and re-materializes it (lui/addiu s0) in both final branches; mine uses $v1 at the end. A `Cam *cam = &D_80075568` local made it worse (1740: swaps s0/s1 for actor). Also target copies `full` ($f20) to $f0 before the `while (full <= diff)` loop (mov.s). Next step: try passing `&D_80075568` to func_8023DF7C but assign `cam = &D_80075568;` only inside each final branch (before the call), using cam for the tail stores.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796791766.2311318,
-  "score_before": 9180,
-  "score_after": 925,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 141; 18 differing rows (11 register, 1 operand, 2 reordered, 3 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $at, 0x20\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8023DF7C\n  = sw $v0, 0x14($sp)\no T:  | C: lui $at, 0x20\ni T: lwc1 $f0, 0x1c($s1) | C: lwc1 $f4, 0x2ff8($at)\n  = lui $at, 0x20\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 660->610->445 this session (revision b6ca93221e9f6710f797). Key fixes on saved_best 2d4d6699: (1) second normalize loop spelled as peeled do-while with explicit copy: if(full<=diff){ f32 f=full; do{diff-=f;}while(f<=diff);} gives target's mov.s $f0,$f20 in bc1f delay + loop on $f0. (2) Keep repair_pin zero in second while(diff<(__repair_pin_0=0.0f)) diff+=RO(0x202FE8); plain forms score 690-945. Failed: clean rewrite without repair_pin/do-while hacks scored 900; temp-var spellings of branch1 rotY=a->rotY-RO(0x202FF4) scored 505/525. Next diff at insn 141: branch1 lwc1 regs swapped (target $f0=a.rotY,$f1=const; candidate reverse). Untested next step: try_local_repairs on b6ca9322, or score_permutations of tail statements (speed/dir/rotY assignments) in branch1.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796880847.4986532,
-  "score_before": 660,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Baseline 445 (rev 2a54bec7ddee2ff98c56 = the draft with do-while wrappers intact), only 13 diff rows, two blockers:\n(1) rows ~141-148, `D_80075568.rotY = a->rotY - RO(0x202FF4)` in the dir=1 branch: target loads a->rotY (0x1c($s1)) into $f0 FIRST then the constant into $f1 (sub $f0,$f0,$f1; swc1 $f0,0x1c($s0)); candidate loads a->rotY into $f1 and the constant into $f0. Tried: removing the do-while wrapper (505), temp r=a->rotY then r-const (no effect, same 13 rows).\n(2) tail (~rows 204-224): target keeps $s0 = &D_80075568 (prologue `lui $v0,%hi; addiu $s0,$v0,%lo`) for the final D_8007BE08 subtraction (lwc1 0x24/0x28/0x2c($s0)) and the `D_80075568.pos = out` struct copy (lw $t0/t1/t2 from sp+0x38/3c/40; sw to 0x24/0x28/0x2c($s0)). Candidate has the cam base in $v1 materialized late (extra lui/addiu) and $s0 apparently holds the `m = a->mtx` pointer. Target computes the mtx base as `addiu $v0,$s1,0x34` fresh (no m local). Tried: `a->mtx` direct spelling (995, cascaded into early rows), block-local `{f32 (*m)[3] = a->mtx; ...}` at the tail (no effect).\nNext step: restructure so the cam base stays in $s0 to the end \u2014 e.g. introduce `Cam *cam = &D_80075568;` used at every D_80075568 site, or reorder the dir branches so `m` never occupies $s0; then re-attempt the (1) register order after the allocation settles.",
-  "by": "opencode-glm-5.3-flash-low-1",
-  "created_at": 1796889126.9524786,
-  "score_before": 445,
-  "score_after": 445,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Saved candidate 7bfe2b29ba954da6e901 rechecks at 230. The only eight differences are a late lui/addiu for &D_80075568 and six trailing uses of $v1 instead of $s0. Assigning Cam *cam in both final branches and using it for both calls, yaw and tail (regional candidate c8fca979e895ccd58a6b, score 565) fixes the base rematerialization, but changes branch relocation registers ($v0/$s0) and the tail store scheduling. A do-while fence around branches and transform worsened to 790, a single pointer assignment before the branch to 1090, and mixed global syntax for calls/yaw/final copy to 1415. Next step: use the 565 alternative and precompute differences X and Y before writing D_8007BE08.x, keeping the Cam pointer and final copy intact, to recover the target interleaving of loads and stores.",
-  "by": "codex-gpt-6.2-sol-high-1",
-  "created_at": 1796967244.7903914,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Saved best 7bfe2b29ba954da6e901 = 230 (99.0%). Only 8 rows: 2 inserted lui/addiu $v1 rematerializing &D_80075568 before the tail, and 6 tail loads/stores using $v1 instead of the target's already-live $s0. Local repairs: local_web_split -> 230 unchanged; prologue_save_fence -> compile error.\nfunction-scope Cam* used everywhere (1750); pointer assigned before final branches (1090); cam declared before a (1750); local_web_split (230 unchanged)\nevery Cam* variant swaps $s0/$s1 (actor takes $s0); no variant improved below 230",
-  "by": "opencode-hy4-flash-12",
-  "created_at": 1797489260.0234158,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Not closer this session. Two attempts failed to build, so no new score: (1) the saved C with explicit byte-offset casts dropped the shared-header externs (D_80075568, D_80044EB0, D_8005EA80, D_80061A10, D_80075518, D_8007BE08) and the __repair_words3 typedef; (2) pasting the full m2c draft, including its extern and typedef block, broke parsing because the draft's M2C_* defines and prototypes clash with the header that compile_and_diff already includes. Saved best is still 9227 (216/231 insns). Next step: call get_context(function=\"func_8024D0B0\") and compile only the function body, with no prototypes or defines, relying on the header. Then fix the frame size (-0x30 vs -0x70) by adding local arrays, and only then look at the global-pointer relocations.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795869064.5248516,
-  "score_before": 7917,
-  "score_after": 7917
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Not matched, and I can't get closer at this effort level. The saved best (7917) is a machine draft that won't build as-is: its M2C_* defines and sqrtf/func_ prototypes clash with the shared header, and the extern block is incomplete. Stub-check compile (mine, now restored to saved_best) scored 22960 for 2 of 231 insns, which tells you nothing about the body. Next step: restore saved_best, paste only the function body, declare just the externs it uses (D_80044EB0, D_8005EA80, D_80061A10, D_80075518, D_80075568, D_8007BE08), compile once, then fix the call sequence to func_8023DF7C and func_802C0C1C before registers.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795957527.0698962,
-  "score_before": 9289,
-  "score_after": 9289,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Best saved candidate is f41a26aca1df0d1560fc score 7177. Target 0x70 frame; stack records at sp+0x28..0x30 and vector spill sp+0x38..0x40. Call func_8023DF7C setup has args a0-a3 plus stack arguments sp+0x10 and sp+0x14. Next experiment restore prior candidate, then rewrite with aggregate and verify call prototype/arity.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795964408.7494385,
-  "score_before": 9289,
-  "score_after": 7177,
-  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Not matched. Saved best is rev 52789b49c97b864aa000 (score 4593), the raw m2c draft. My rewrite attempt (rev f35da7f8807ce3a1ce03, score 22675) is a 5-instruction stub and is worse, so start from saved_best. Target: 231 instructions, frame 0x70, saves $ra/$s0-$s2/$f20. It reads record s1 = *(arg0+8), s2 = s1->0x6C, then the float distance gate against 0x202FD4 with D_80044EB0 table lookup (stride 12 into D_8005EA80). Then fabs/sqrt wrap loops and calls to func_8023DF7C and func_8024D390.\nWrote a 5-instruction stub from the target's first lines; it compiled and scored 22675, which is worse than the 4593 saved best.\nStub emits only the record loads and the first compare; the target has the full prologue and 225 more instructions, so the stub is not usable as a base.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796425865.2192883,
-  "score_before": 22675,
-  "score_after": 22675,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
- },
- {
-  "function": "update_contact_camera_a",
-  "text": "Unmatched. Saved best 4593 (rev 52789b49c97b864aa000) stays. This session tried two stub rewrites (scores 22675 and 20380), both emitting only ~49 of 231 target instructions and both worse. Neither is progress. Blocker: the body needs a full structural rebuild (the target has frame 0x70, the saved $ra/$s0-$s2/$f20, the D_80075568 float-gate with a D_80044EB0 table lookup, and the 2^n correction loops at 0x202FE8/0x202FF0). Next step: from saved_best, remove the M2C_* defines and typedef block, then rebuild the control flow using the target assembly as the guide (the gate at 0x202FD4, then the branch at 0x80044EB0+0x160 and +0x176) before tuning registers.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796426801.6544056,
-  "score_before": 22675,
-  "score_after": 20380,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
  },
  {
   "function": "update_camera_approach",
@@ -162680,5 +162557,128 @@
   "score_before": 6581,
   "score_after": 6581,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:0ddfb5a4d4c19eb0d92401d63e96c035953b9cb4fc1e487d1d104c9e78ae020d"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Recovered saved draft; current SN compile reaches historical best score 9227 (216/231 insns) from a stub. Major remaining issue is globals/struct field typing: compiler materializes D_8007558C/D_80045010 relocations instead of offsets from stable state pointer, frame is -0x30 vs -0x70. Tried one types-focused whole function rewrite; no score improvement, but restored body.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795541733.7562654,
+  "score_before": 22960,
+  "score_after": 9227,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "No new work this session. Next step: rebuild from saved best C (rev 52789b49c97b864aa000, score 4593) with real f32 constants in place of *(f32*)0x202FD4-style literals, and with the shared externs declared and no M2C_* defines.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796606336.2940953,
+  "score_before": 4593,
+  "score_after": 4593
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "No compiles this session. Best 4593. Next step: rebuild from saved best C with real f32 constants instead of *(f32*)0x202FD4-style literals, shared externs declared, no M2C_* defines.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796607457.7804585,
+  "score_before": 4593,
+  "score_after": 4593
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Current verified baseline is rev 52789b49c97b864aa000, score 4593 (74 mismatch rows). Target frame -0x70 vs candidate -0x40; target saves $ra/$s0-$s2/$f20. My cleaned-up whole-function rewrite (real struct types, s1->unk24/28/2C vector, S2 state) compiled at 8039 and is not the base. try_local_repairs on saved_best: address_alias_spelling/do_while_goto_loop/local_web_split worse, late_aggregate_scope/comma_temporary_inline neutral. Remaining work is structural stack/vector shape, not local register tuning. Next step: from saved_best, replace the sp38[3]+sp48/sp50 locals with a single 3-float V3 local passed by address so the sqrtf call stores f12/f14 at 0x48/0x50, then rejudge.",
+  "by": "api-us.amazon.ergo-1.0-low-1",
+  "created_at": 1796640494.6365592,
+  "score_before": 4808,
+  "score_after": 4593,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Saved best 925 (rev 08527fb6): clean typed rewrite (Actor/Cam/CamState structs, V3 locals rot@0x18 / v@0x28 / out@0x38 / delta@0x48 explain the dead stack stores; `sqrtf` here is the 2-arg atan2-like routine). Fixes that worked: `e = D_8005EA80; e += idx;` (1460->925). Remaining: target keeps &D_80075568 in $s0 and re-materializes it (lui/addiu s0) in both final branches; mine uses $v1 at the end. A `Cam *cam = &D_80075568` local made it worse (1740: swaps s0/s1 for actor). Also target copies `full` ($f20) to $f0 before the `while (full <= diff)` loop (mov.s). Next step: try passing `&D_80075568` to func_8023DF7C but assign `cam = &D_80075568;` only inside each final branch (before the call), using cam for the tail stores.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796791766.2311318,
+  "score_before": 9180,
+  "score_after": 925,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 141; 18 differing rows (11 register, 1 operand, 2 reordered, 3 inserted, 1 deleted; advisory).\nTarget: \nCandidate: lui $at, 0x20\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_8023DF7C\n  = sw $v0, 0x14($sp)\no T:  | C: lui $at, 0x20\ni T: lwc1 $f0, 0x1c($s1) | C: lwc1 $f4, 0x2ff8($at)\n  = lui $at, 0x20\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 660->610->445 this session (revision b6ca93221e9f6710f797). Key fixes on saved_best 2d4d6699: (1) second normalize loop spelled as peeled do-while with explicit copy: if(full<=diff){ f32 f=full; do{diff-=f;}while(f<=diff);} gives target's mov.s $f0,$f20 in bc1f delay + loop on $f0. (2) Keep repair_pin zero in second while(diff<(__repair_pin_0=0.0f)) diff+=RO(0x202FE8); plain forms score 690-945. Failed: clean rewrite without repair_pin/do-while hacks scored 900; temp-var spellings of branch1 rotY=a->rotY-RO(0x202FF4) scored 505/525. Next diff at insn 141: branch1 lwc1 regs swapped (target $f0=a.rotY,$f1=const; candidate reverse). Untested next step: try_local_repairs on b6ca9322, or score_permutations of tail statements (speed/dir/rotY assignments) in branch1.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796880847.4986532,
+  "score_before": 660,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:06101200fc4dac9e1f3a76c69c508099b5e9d611dd66f19f446da0de233594ac:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Baseline 445 (rev 2a54bec7ddee2ff98c56 = the draft with do-while wrappers intact), only 13 diff rows, two blockers:\n(1) rows ~141-148, `D_80075568.rotY = a->rotY - RO(0x202FF4)` in the dir=1 branch: target loads a->rotY (0x1c($s1)) into $f0 FIRST then the constant into $f1 (sub $f0,$f0,$f1; swc1 $f0,0x1c($s0)); candidate loads a->rotY into $f1 and the constant into $f0. Tried: removing the do-while wrapper (505), temp r=a->rotY then r-const (no effect, same 13 rows).\n(2) tail (~rows 204-224): target keeps $s0 = &D_80075568 (prologue `lui $v0,%hi; addiu $s0,$v0,%lo`) for the final D_8007BE08 subtraction (lwc1 0x24/0x28/0x2c($s0)) and the `D_80075568.pos = out` struct copy (lw $t0/t1/t2 from sp+0x38/3c/40; sw to 0x24/0x28/0x2c($s0)). Candidate has the cam base in $v1 materialized late (extra lui/addiu) and $s0 apparently holds the `m = a->mtx` pointer. Target computes the mtx base as `addiu $v0,$s1,0x34` fresh (no m local). Tried: `a->mtx` direct spelling (995, cascaded into early rows), block-local `{f32 (*m)[3] = a->mtx; ...}` at the tail (no effect).\nNext step: restructure so the cam base stays in $s0 to the end \u2014 e.g. introduce `Cam *cam = &D_80075568;` used at every D_80075568 site, or reorder the dir branches so `m` never occupies $s0; then re-attempt the (1) register order after the allocation settles.",
+  "by": "opencode-glm-5.3-flash-low-1",
+  "created_at": 1796889126.9524786,
+  "score_before": 445,
+  "score_after": 445,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Saved candidate 7bfe2b29ba954da6e901 rechecks at 230. The only eight differences are a late lui/addiu for &D_80075568 and six trailing uses of $v1 instead of $s0. Assigning Cam *cam in both final branches and using it for both calls, yaw and tail (regional candidate c8fca979e895ccd58a6b, score 565) fixes the base rematerialization, but changes branch relocation registers ($v0/$s0) and the tail store scheduling. A do-while fence around branches and transform worsened to 790, a single pointer assignment before the branch to 1090, and mixed global syntax for calls/yaw/final copy to 1415. Next step: use the 565 alternative and precompute differences X and Y before writing D_8007BE08.x, keeping the Cam pointer and final copy intact, to recover the target interleaving of loads and stores.",
+  "by": "codex-gpt-6.2-sol-high-1",
+  "created_at": 1796967244.7903914,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Saved best 7bfe2b29ba954da6e901 = 230 (99.0%). Only 8 rows: 2 inserted lui/addiu $v1 rematerializing &D_80075568 before the tail, and 6 tail loads/stores using $v1 instead of the target's already-live $s0. Local repairs: local_web_split -> 230 unchanged; prologue_save_fence -> compile error.\nfunction-scope Cam* used everywhere (1750); pointer assigned before final branches (1090); cam declared before a (1750); local_web_split (230 unchanged)\nevery Cam* variant swaps $s0/$s1 (actor takes $s0); no variant improved below 230",
+  "by": "opencode-hy4-flash-12",
+  "created_at": 1797489260.0234158,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Not closer this session. Two attempts failed to build, so no new score: (1) the saved C with explicit byte-offset casts dropped the shared-header externs (D_80075568, D_80044EB0, D_8005EA80, D_80061A10, D_80075518, D_8007BE08) and the __repair_words3 typedef; (2) pasting the full m2c draft, including its extern and typedef block, broke parsing because the draft's M2C_* defines and prototypes clash with the header that compile_and_diff already includes. Saved best is still 9227 (216/231 insns). Next step: call get_context(function=\"func_8024D0B0\") and compile only the function body, with no prototypes or defines, relying on the header. Then fix the frame size (-0x30 vs -0x70) by adding local arrays, and only then look at the global-pointer relocations.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795869064.5248516,
+  "score_before": 7917,
+  "score_after": 7917
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Not matched, and I can't get closer at this effort level. The saved best (7917) is a machine draft that won't build as-is: its M2C_* defines and sqrtf/func_ prototypes clash with the shared header, and the extern block is incomplete. Stub-check compile (mine, now restored to saved_best) scored 22960 for 2 of 231 insns, which tells you nothing about the body. Next step: restore saved_best, paste only the function body, declare just the externs it uses (D_80044EB0, D_8005EA80, D_80061A10, D_80075518, D_80075568, D_8007BE08), compile once, then fix the call sequence to func_8023DF7C and func_802C0C1C before registers.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795957527.0698962,
+  "score_before": 9289,
+  "score_after": 9289,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Best saved candidate is f41a26aca1df0d1560fc score 7177. Target 0x70 frame; stack records at sp+0x28..0x30 and vector spill sp+0x38..0x40. Call func_8023DF7C setup has args a0-a3 plus stack arguments sp+0x10 and sp+0x14. Next experiment restore prior candidate, then rewrite with aggregate and verify call prototype/arity.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795964408.7494385,
+  "score_before": 9289,
+  "score_after": 7177,
+  "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Not matched. Saved best is rev 52789b49c97b864aa000 (score 4593), the raw m2c draft. My rewrite attempt (rev f35da7f8807ce3a1ce03, score 22675) is a 5-instruction stub and is worse, so start from saved_best. Target: 231 instructions, frame 0x70, saves $ra/$s0-$s2/$f20. It reads record s1 = *(arg0+8), s2 = s1->0x6C, then the float distance gate against 0x202FD4 with D_80044EB0 table lookup (stride 12 into D_8005EA80). Then fabs/sqrt wrap loops and calls to func_8023DF7C and func_8024D390.\nWrote a 5-instruction stub from the target's first lines; it compiled and scored 22675, which is worse than the 4593 saved best.\nStub emits only the record loads and the first compare; the target has the full prologue and 225 more instructions, so the stub is not usable as a base.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796425865.2192883,
+  "score_before": 22675,
+  "score_after": 22675,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
+ },
+ {
+  "function": "update_contact_camera_a",
+  "text": "Unmatched. Saved best 4593 (rev 52789b49c97b864aa000) stays. This session tried two stub rewrites (scores 22675 and 20380), both emitting only ~49 of 231 target instructions and both worse. Neither is progress. Blocker: the body needs a full structural rebuild (the target has frame 0x70, the saved $ra/$s0-$s2/$f20, the D_80075568 float-gate with a D_80044EB0 table lookup, and the 2^n correction loops at 0x202FE8/0x202FF0). Next step: from saved_best, remove the M2C_* defines and typedef block, then rebuild the control flow using the target assembly as the guide (the gate at 0x202FD4, then the branch at 0x80044EB0+0x160 and +0x176) before tuning registers.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796426801.6544056,
+  "score_before": 22675,
+  "score_after": 20380,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:64326062a456c43757472d32b422694911c53ce8349641e79f3d9eece6e3a6b4"
  }
 ]
