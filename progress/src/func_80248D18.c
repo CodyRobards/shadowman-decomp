@@ -47,7 +47,7 @@ typedef struct {
 } Object48D18;
 
 extern State48D18 D_80073330;
-extern State48D18 *D_80073324;
+extern State48D18 *gActorPairStatePtr;
 extern Entry48D18 ***gObjectListHeads;
 extern u8 D_8002DC50, gFreezeUpdates;
 extern u32 D_8002D4B0;
@@ -62,7 +62,7 @@ void compute_shape_bounds(void *, void *);
 void update_object_rotation_matrix(Actor48D18 *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
-void func_80248C84(void);
+void queue_random_sound(void);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(void *);
 void set_level_spawn_arg_at(void *, s32);
@@ -174,7 +174,7 @@ modeZero:
             update_object_rotation_matrix(actor);
             compute_shape_bounds(actor->matrix, actor->matrix + 0xC);
         }
-        D_80073324 = state;
+        gActorPairStatePtr = state;
         return;
 
 modeOne:
@@ -186,7 +186,7 @@ modeOne:
             if (D_8002D4B0 - 1 < 2U) {
                 playSound(0x156, (s32)gCameraPos, 0);
             }
-            func_80248C84();
+            queue_random_sound();
             actor->trigger = 0;
             return;
         }

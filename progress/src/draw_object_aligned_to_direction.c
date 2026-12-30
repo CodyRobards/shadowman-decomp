@@ -35,7 +35,7 @@ f32 compute_life_scale(void *, f32, f32);
 void build_direction_matrix(void *, void *);
 void draw_object(void *, s32, s32, s32);
 
-void func_802B0488(Obj802B0488 *arg0) {
+void draw_object_aligned_to_direction(Obj802B0488 *arg0) {
     Fx802B0488 fx;
 
     fx.unk80 = acquireObject(D_8002C7B4);

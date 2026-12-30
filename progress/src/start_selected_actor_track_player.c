@@ -1,19 +1,19 @@
 typedef struct { s32 a; s32 b; s32 c; s32 d; s32 e; } G;
 typedef struct { char pad[0x6C]; s32 *p; } O;
-extern G *D_80073324;
+extern G *gActorPairStatePtr;
 extern s32 flag_is_set(s32);
-extern void func_80248C84(void);
+extern void queue_random_sound(void);
 extern void playSound(s32, void *, s32);
 
-void func_8024938C(s32 *arg0) {
+void start_selected_actor_track_player(s32 *arg0) {
     G *g;
     O *o;
     s32 *q;
     if (flag_is_set(0xA7) == 0) {
-        func_80248C84();
+        queue_random_sound();
         return;
     }
-    g = D_80073324;
+    g = gActorPairStatePtr;
     o = (O *)arg0[2];
     q = o->p;
     if ((s32)o == g->d) {

@@ -1,6 +1,6 @@
 s32 alHeapInit(void *, void *, s32);
 void *memBlockAllocZeroed(s32, s32, s32);
-void *func_8010670C(s32, s32);
+void *request_buffer_allocation(s32, s32);
 void stream_set_offset(void *, s32);
 void audio_manager_init(void *, s32, void *);
 void init_sound_player(void *);
@@ -76,7 +76,7 @@ void init_audio_system(void) {
     audioConfig.maxACMDSize = 0x600;
     audio_manager_init(&synConfig, 0x7A, &audioConfig);
     gAdpcmBookCacheList = 0;
-    audioBankBuffer = func_8010670C(gAudioBankSize, 0);
+    audioBankBuffer = request_buffer_allocation(gAudioBankSize, 0);
     stream_set_offset(audioBankBuffer, gAudioBankRomAddress);
     bankHeader = *(void ***)((u8 *)audioBankBuffer + 4);
     bankValue = *(s32 *)((u8 *)bankHeader[1] + 0xC);
@@ -87,6 +87,6 @@ void init_audio_system(void) {
     gSoundState.bankValue = bankValue;
     gSoundState.bankValueEnd = bankValue + 0x10;
     init_sound_player(gSoundState.player);
-    D_8004DA9C = func_8010670C(0x9A800, 0);
+    D_8004DA9C = request_buffer_allocation(0x9A800, 0);
     D_8004DAD4 = 0xF;
 }

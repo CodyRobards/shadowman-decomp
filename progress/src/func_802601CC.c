@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026E374(s32);                         /* extern */
-extern s32 D_80031114;
+M2C_UNK process_pending_level_transition(s32);                         /* extern */
+extern s32 gPendingTransitionIndex;
 extern s32 gCameraModeIndex;
 
 void func_802601CC(void) {
     gCameraModeIndex = 0;
-    func_8026E374(D_80031114);
+    process_pending_level_transition(gPendingTransitionIndex);
 }
 

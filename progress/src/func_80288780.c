@@ -80,13 +80,13 @@ void func_80274204(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
 void decide_actor_attack_or_idle_anim(void *, s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
-s32 func_80274BA4(s32, void *, s32);
+s32 play_sequential_actor_anim_until_done(s32, void *, s32);
 void charge_or_commit_actor_attack(s32, f32);
 void try_record_aim_or_commit_attack(s32, f32);
 s32 func_80275244(ActorState *);
 void try_play_actor_attack_anim(s32, s32, s32);
 s32 func_80275468(s16);
-void func_802754B0(void);
+void start_attack_turn_if_yaw_off_target(void);
 void func_80275B40(s32, s32, s32, s32);
 void func_80275B84(s32, f32);
 void turn_body_toward_actor_yaw(s32);
@@ -153,7 +153,7 @@ Lcase1:
     try_start_actor_attack(D_00212078[gActor->unk40].unk2C, 0x12);
     return;
 Lcase2:
-    if ((u8)func_80274BA4(4, D_80035288, 3) == 1) {
+    if ((u8)play_sequential_actor_anim_until_done(4, D_80035288, 3) == 1) {
         play_actor_anim(0x10, 0x4B);
         set_actor_state(4);
     }
@@ -218,7 +218,7 @@ Lcase5:
     }
     actor_try_start_attack(7, D_00212078[gActor->unk40].unk10);
     play_actor_anim(gActor->unk90 == 1 ? 4 : 0x16, 0x4B);
-    func_802754B0();
+    start_attack_turn_if_yaw_off_target();
     goto Ldone;
 Lcase6:
     func_802705B8(5);

@@ -31,7 +31,7 @@ extern void func_8021D4DC(void);
 extern void func_8021D53C(void);
 extern void begin_frame_display_lists(void);
 extern void finish_frame_rsp_task(void);
-extern void func_8021E1B8(void);
+extern void submit_frame_rsp_task(void);
 extern void func_8021E2EC(void);
 extern void func_8021F1E0(void);
 extern void build_node_display_list(void);
@@ -64,7 +64,7 @@ extern s32 gActiveModelId;
 extern s32 D_80052760, gFrameTicks;
 extern void (*gCurrentView)(void);
 extern f32 D_80052780[16], gCurrentFadeValue, D_800527C4;
-extern s32 D_80053860;
+extern s32 gRspTaskDoneQueue;
 extern Gfx *gDisplayListPosLayer0, *gDisplayListPos;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
 extern s32 gPendingOtherModeLMask;
@@ -178,14 +178,14 @@ void func_8021D5A0(void)
         finish_frame_rsp_task();
         throttle_frame_rate(1);
         if (D_8002C1B8 > 0) {
-            receiveMessage(&D_80053860, 0, 1);
+            receiveMessage(&gRspTaskDoneQueue, 0, 1);
             D_8002C1B8--;
         }
         if (gCurrentViewChanged != 0) {
             func_8021D4DC();
         } else {
             throttle_frame_rate(2);
-            func_8021E1B8();
+            submit_frame_rsp_task();
             D_8002C1B8++;
         }
     }

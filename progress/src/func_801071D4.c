@@ -3,13 +3,13 @@ void handle_tlb_page_fault(void);
 void func_80106E34(s16 *);
 void allocate_tlb_page_group(s16 *);
 void release_tlb_page_group(s16 *);
-extern char D_8004B44C[];
+extern char gTlbPageManagerQueue[];
 
 void func_801071D4(void) {
     s16 *message;
 
     for (;;) {
-        receiveMessage(D_8004B44C, &message, 1);
+        receiveMessage(gTlbPageManagerQueue, &message, 1);
         switch (*message) {
         case 0:
             handle_tlb_page_fault();

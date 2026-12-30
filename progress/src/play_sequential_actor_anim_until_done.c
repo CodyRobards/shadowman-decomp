@@ -3,7 +3,7 @@ extern S *gActor;
 extern void play_actor_anim(s16, s16);
 extern u8 set_state_if_anim_done(u8);
 
-s32 func_80274BA4(s32 arg0, s16 *arg1, u8 arg2) {
+s32 play_sequential_actor_anim_until_done(s32 arg0, s16 *arg1, u8 arg2) {
     if (gActor->idx == 0) {
         play_actor_anim(arg1[0], arg1[1]);
     }

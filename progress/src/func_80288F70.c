@@ -75,7 +75,7 @@ void func_80271370(void);
 void func_80271F04(s32, s32, s32);
 void func_80274204(s32);
 s32 try_record_actor_aim(s8, f32);
-void func_802754B0(void);
+void start_attack_turn_if_yaw_off_target(void);
 void accumulate_actor_velocity_and_move(void);
 
 void func_80288F70(void) {
@@ -246,7 +246,7 @@ void func_80288F70(void) {
         }
         ((s32 (*)(s32, f32))actor_try_start_attack)(7, D_00212078[gActor->unk40].unk10);
         play_actor_anim(0x13, 0x7D);
-        func_802754B0();
+        start_attack_turn_if_yaw_off_target();
         break;
     case 23:
         gActor->unk48 |= 0x4000;

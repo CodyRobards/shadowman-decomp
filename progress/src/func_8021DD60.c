@@ -2,9 +2,9 @@ s32 memBlockAllocZeroed(s32, s32, s32);
 void osCreateMesgQueue(void *mq, void *msg, s32 count);
 extern u32 gRamSize;
 typedef struct { char pad0[0x28]; s32 start; s32 end; char pad30[0x10]; } Entry8021DD60;
-extern Entry8021DD60 D_8002C1C0[];
+extern Entry8021DD60 gRspTasks[];
 extern u8 D_80052800[];
-extern u8 D_80053860[];
+extern u8 gRspTaskDoneQueue[];
 
 void func_8021DD60(void) {
     s32 size = 0x8000;
@@ -14,14 +14,14 @@ void func_8021DD60(void) {
     }
     {
         s32 p = memBlockAllocZeroed(size, 4, 0);
-        D_8002C1C0[0].start = p;
+        gRspTasks[0].start = p;
         p += size;
-        D_8002C1C0[0].end = p;
+        gRspTasks[0].end = p;
     }
-    D_8002C1C0[1].start = D_8002C1C0[0].start;
-    D_8002C1C0[2].start = D_8002C1C0[0].start;
-    D_8002C1C0[1].end = D_8002C1C0[0].end;
-    D_8002C1C0[2].end = D_8002C1C0[0].end;
-    osCreateMesgQueue(D_80053860, D_80052800, 3);
+    gRspTasks[1].start = gRspTasks[0].start;
+    gRspTasks[2].start = gRspTasks[0].start;
+    gRspTasks[1].end = gRspTasks[0].end;
+    gRspTasks[2].end = gRspTasks[0].end;
+    osCreateMesgQueue(gRspTaskDoneQueue, D_80052800, 3);
 }
 

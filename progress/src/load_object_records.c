@@ -41,7 +41,7 @@ void read_stream_record(Scratch *, s32);
 void setMem(void *, s32, s32);
 s32 find_nearest_object(Scratch *, Owner **);
 void func_802749F8(s32);
-Node *find_matching_node(Scratch *);
+Node *find_matching_zone_trigger(Scratch *);
 void create_record_task(Record *);
 void close_stream(s32);
 void func_80245D04(void *);
@@ -80,7 +80,7 @@ void load_object_records(Arg0 *desc) {
             if (gObjectRecordTable[index].owner != NULL && kind == 2) {
                 func_802749F8(gObjectRecordTable[index].owner->f6C);
             }
-            gObjectRecordTable[index].node = find_matching_node(&streamRecord);
+            gObjectRecordTable[index].node = find_matching_zone_trigger(&streamRecord);
             gObjectRecordTable[index].type = gRecordTypeRemap[streamRecord.type];
             gObjectRecordTable[index].f18 = streamRecord.v[0];
             gObjectRecordTable[index].f1c = streamRecord.v[1];

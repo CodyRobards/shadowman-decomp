@@ -849,3 +849,28 @@ struct AudioEnvMixer {
 #define AUDIO_FILTER_ADD_UPDATE 3
 #define AUDIO_FILTER_RESET 4
 #define AUDIO_FILTER_START 9
+
+/* ---- sprite record pool (alloc_sprite_record) --------------------- */
+
+/* One queued sprite record (0x1C bytes) carved out of a sprite buffer
+ * block and filled by queue_sprite/queue_sprite_quad/queue_sprite_rect. */
+#define SPRITE_RECORD_SIZE 0x1C
+#define SPRITE_RECORDS_PER_BLOCK 0x100
+/* 8-byte block header + 256 records of 0x1C bytes. */
+#define SPRITE_BLOCK_SIZE 0x1C08
+
+/* Header of a sprite buffer block allocated by allocBuffer(SPRITE_BLOCK_SIZE):
+ *   next       next (newer) block in the list headed by gSpriteListHead;
+ *              NULL on the newest block, gSpriteCurrentBlock
+ *   capacity   records per block (SPRITE_RECORDS_PER_BLOCK)
+ *   usedCount  records handed out so far from this block (starts at 1:
+ *              the first record is returned when the block is allocated)
+ * Records follow the header at +8, SPRITE_RECORD_SIZE apart. The pool
+ * cursor gSpriteNextRecord points at the next free record in the current
+ * block and is NULL when that block is full. */
+typedef struct SpriteBufferBlock SpriteBufferBlock;
+struct SpriteBufferBlock {
+    SpriteBufferBlock *next;
+    s16 capacity;
+    u16 usedCount;
+};

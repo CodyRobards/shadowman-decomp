@@ -13,33 +13,45 @@ typedef s32 M2C_UNK32;
 s8 func_802BA180();
 extern f32 D_216B9C[];
 
-void record_contact_hit(void *arg0, s32 arg1, void *arg2) {
-    s32 sp10;
-    void *temp_a1;
-    f32 var_fv0;
-    s32 temp_a0;
-    s32 temp_fv0f;
+/**
+ * Records a contact hit on the contacted entity's effect. The contacting
+ * effect (third argument, as passed by the contact handlers) points at the
+ * target object at +8; if there is none, nothing happens. It picks a float
+ * value: for effect kind 2 (s16 at effect+0x52) the entry valueAt28-1 of
+ * the D_216B9C table (0.0f when that index is >= 10), otherwise the float at
+ * +0x10 of the 0x50-stride table entry indexed by effect+0x44 in the table
+ * at target+8. The value is converted to s32 and its upper 16 bits are added
+ * to the u16 at hitEffect+0x1C; the byte at effect+0x53 is copied to
+ * hitEffect+0x55, and a weapon-spawn-def lookup by the effect kind
+ * (func_802BA180) is stored as an s8 at hitEffect+0x56. The second argument
+ * (the target, per callers) is not used by this function.
+ */
+void record_contact_hit(void *hitEffect, s32 contactedTargetUnused, void *effect) {
+    s32 damageAsInt;
+    void *target;
+    f32 damageValue;
+    s32 tableIndex;
+    s32 effectValue28AsInt;
 
-    temp_a1 = *(void **)((u8 *)arg2 + 8);
-    if (temp_a1 != NULL) {
-        if (*(s16 *)((u8 *)arg2 + 0x52) == 2) {
-            temp_fv0f = (s32) *(f32 *)((u8 *)arg2 + 0x28);
-            temp_a0 = temp_fv0f - 1;
-            if (temp_a0 >= 0xA) {
-                var_fv0 = 0.0f;
-            } else if (temp_fv0f > 0) {
-                var_fv0 = D_216B9C[temp_a0];
+    target = *(void **)((u8 *)effect + 8);
+    if (target != NULL) {
+        if (*(s16 *)((u8 *)effect + 0x52) == 2) {
+            effectValue28AsInt = (s32) *(f32 *)((u8 *)effect + 0x28);
+            tableIndex = effectValue28AsInt - 1;
+            if (tableIndex >= 0xA) {
+                damageValue = 0.0f;
+            } else if (effectValue28AsInt > 0) {
+                damageValue = D_216B9C[tableIndex];
             } else {
                 goto block_6;
             }
         } else {
 block_6:
-            var_fv0 = *(f32 *)(*(s32 *)((u8 *)temp_a1 + 8) + *(s32 *)((u8 *)arg2 + 0x44) * 0x50 + 0x10);
+            damageValue = *(f32 *)(*(s32 *)((u8 *)target + 8) + *(s32 *)((u8 *)effect + 0x44) * 0x50 + 0x10);
         }
-        sp10 = (s32) var_fv0;
-        *(u16 *)((u8 *)arg0 + 0x1C) = (u16)(*(u16 *)((u8 *)arg0 + 0x1C) + ((u16 *)&sp10)[1]);
-        *(u8 *)((u8 *)arg0 + 0x55) = *(u8 *)((u8 *)arg2 + 0x53);
-        *(s8 *)((u8 *)arg0 + 0x56) = func_802BA180(*(s16 *)((u8 *)arg2 + 0x52), temp_a1);
+        damageAsInt = (s32) damageValue;
+        *(u16 *)((u8 *)hitEffect + 0x1C) = (u16)(*(u16 *)((u8 *)hitEffect + 0x1C) + ((u16 *)&damageAsInt)[1]);
+        *(u8 *)((u8 *)hitEffect + 0x55) = *(u8 *)((u8 *)effect + 0x53);
+        *(s8 *)((u8 *)hitEffect + 0x56) = func_802BA180(*(s16 *)((u8 *)effect + 0x52), target);
     }
 }
-

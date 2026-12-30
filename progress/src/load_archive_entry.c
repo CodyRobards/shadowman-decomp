@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 read_word();
 s32 asset_length();
-s32 func_8010670C();
+s32 request_buffer_allocation();
 s32 stream_set_offset();
 s32 invalidate_dcache();
 
@@ -25,7 +25,7 @@ s32 load_archive_entry(s32 *arg0, s16 arg1) {
 
     temp_s2 = asset_length(arg0, arg1);
     temp_s1 = read_word(*arg0 + (arg1 * 0xC)) + *arg0;
-    temp_v0 = func_8010670C(temp_s2, 0);
+    temp_v0 = request_buffer_allocation(temp_s2, 0);
     invalidate_dcache(temp_v0, temp_s2);
     stream_set_offset(temp_v0, temp_s1 + 8);
     return temp_v0;

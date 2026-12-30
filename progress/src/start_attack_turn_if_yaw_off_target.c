@@ -9,7 +9,7 @@ extern Z *gBody;
 extern Y gCamera;
 extern char *gActor;
 
-void func_802754B0(void) {
+void start_attack_turn_if_yaw_off_target(void) {
     f32 t = get_actor_yaw_difference();
     if (t < *(f32 *)0x214260 || *(f32 *)0x214264 < t) {
         char *p = gActor;

@@ -19,13 +19,13 @@ M2C_UNK force_play_actor_anim(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8027DA08();                            /* extern */
 extern s32 gLevelId;
 extern void *gActor;
-extern s8 D_8007B100;
+extern s8 gLevelActiveFlag;
 
-void func_8027DA98(void) {
+void start_actor_weapon_attack(void) {
     s8 *__base_D_8007B100;
     void **__base_D_8007AFF8;
     set_current_actor();
-    __base_D_8007B100 = &D_8007B100;
+    __base_D_8007B100 = &gLevelActiveFlag;
     (*__base_D_8007B100) = 0;
     if (gLevelId != 0) {
         (*__base_D_8007B100) = 1;

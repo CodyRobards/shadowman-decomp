@@ -78,7 +78,7 @@ void load_texture_entry_with_eviction_retries(TrackRef *);
 void multiply_3x4_matrices(f32 *, f32 *, f32 *);
 void buildRotationMatrix(f32 *, f32 *);
 void euler_triple_to_quaternion(Quat *, f32 *);
-void func_8023EE74(Quat *, f32 *);
+void quaternion_to_rotation_matrix(Quat *, f32 *);
 void rotation_matrix_to_quaternion(f32 *, Quat *);
 void quat_slerp(Quat *, Quat *, Quat *, f32);
 void quat_slerp_from_identity(Quat *, Quat *, f32);
@@ -309,7 +309,7 @@ void evaluate_animation_joint(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3,
         src[2] = quat.z * 4096.0f;
         src[3] = quat.w * 4096.0f;
     }
-    func_8023EE74(&quat, mtx2);
+    quaternion_to_rotation_matrix(&quat, mtx2);
     mtx2[9] = mtx2[10] = mtx2[11] = 0.0f;
     if (arg3 != NULL) {
         if (ch != 2) {
@@ -465,7 +465,7 @@ void evaluate_animation_joint(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3,
         rotation_matrix_to_quaternion(arg2->m, &qa);
         euler_triple_to_quaternion(&qb, arg3->euler2);
         quat_slerp(&qa, &qb, &qc, arg3->weight);
-        func_8023EE74(&qc, arg2->m);
+        quaternion_to_rotation_matrix(&qc, arg2->m);
     }
     range = &arg5->ranges[arg0];
     count = range->count;
@@ -473,7 +473,7 @@ void evaluate_animation_joint(s32 arg0, AnimSet *arg1, Joint *arg2, Blend *arg3,
     for (i = 0; i < count; i++) {
         f = fr->time * 1.52587890625e-05f;
         quat_slerp_from_identity(&quat, &qa, f);
-        func_8023EE74(&qa, mtx2);
+        quaternion_to_rotation_matrix(&qa, mtx2);
         multiply_3x4_matrices(arg4, mtx2, fr->m);
         fr++;
     }

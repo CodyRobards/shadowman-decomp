@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK receiveMessage(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern s32 D_8002C1B8;
 extern s8 gCurrentViewChanged;
-extern M2C_UNK D_80053860;
+extern M2C_UNK gRspTaskDoneQueue;
 
 void func_8021D4DC(void) {
     s32 temp_v0;
 
     if (D_8002C1B8 != 0) {
         do {
-            receiveMessage(&D_80053860, 0, 1);
+            receiveMessage(&gRspTaskDoneQueue, 0, 1);
             temp_v0 = D_8002C1B8 - 1;
             D_8002C1B8 = temp_v0;
         } while (temp_v0 != 0);

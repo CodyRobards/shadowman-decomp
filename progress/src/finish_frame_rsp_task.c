@@ -16,7 +16,7 @@ extern u32 gDisplayListLayer2Start;
 extern u32 gDisplayListLayer1Start;
 extern s32 gSystemFlags;
 extern s32 D_80075F50;
-extern RspTask D_8002C1C0[];
+extern RspTask gRspTasks[];
 extern s32 gFrameBufferIndex;
 extern u8 D_80046560[];
 extern u8 D_80046630[];
@@ -48,7 +48,7 @@ void finish_frame_rsp_task(void)
   DL(gDisplayListPosLayer0++, 0xE9000000, 0);
   DL(gDisplayListPosLayer0++, 0xDF000000, 0);
   alloc_display_list(1);
-  taskTable = D_8002C1C0;
+  taskTable = gRspTasks;
   task = taskTable + gFrameBufferIndex;
   task->dram_stack = ((u32)(uintptr_t)D_8005342F >> 4) << 4;
   task->ucode_boot = (u32)(uintptr_t)D_80046560;
@@ -61,7 +61,7 @@ void finish_frame_rsp_task(void)
     task->ucode_data = (u32)(uintptr_t)D_80049C30;
   }
   {
-    RspTask *taskTableBase = D_8002C1C0;
+    RspTask *taskTableBase = gRspTasks;
     RspTask *taskEntry;
     u32 *layer0Start;
     taskEntry = &taskTableBase[gFrameBufferIndex];

@@ -11,7 +11,7 @@ extern s32 gInputPressed;
 typedef struct { s32 a; s32 b; } Pair;
 extern u8 gActorSlots[];
 extern s32 gCameraSnapFrames;
-extern s32 D_80031114;
+extern s32 gPendingTransitionIndex;
 extern Pair gQueuedActors;
 extern s16 gQueuedInput;
 extern s32 *gCurrentView;
@@ -53,7 +53,7 @@ void update_menu_cursor_and_selection(void)
   if (gInputPressed & 0x700) {
     if (menuSelection < 0x11U) {
       if (menuEntries[menuSelection].flag != 0) {
-        D_80031114 = menuSelection;
+        gPendingTransitionIndex = menuSelection;
         {
           u8 *actorSlotsBase = gActorSlots;
           gQueuedActors.a = *(s32 *)(actorSlotsBase + 4);

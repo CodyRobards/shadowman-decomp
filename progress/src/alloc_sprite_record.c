@@ -1,37 +1,45 @@
-typedef struct { unsigned char pad_0[4]; short field_4; unsigned short field_6; } Rec;
 extern void *allocBuffer(s32);
-extern void *gSpriteListHead;
-extern void *D_800569C4;
-extern void *D_800569C8;
+extern SpriteBufferBlock *gSpriteListHead;
+extern SpriteBufferBlock *gSpriteCurrentBlock;
+extern void *gSpriteNextRecord;
 
+/**
+ * Hands out the next 0x1C-byte Sprite record for queue_sprite() and
+ * friends to fill in this frame. Records come from SPRITE_BLOCK_SIZE
+ * blocks of SPRITE_RECORDS_PER_BLOCK records linked from
+ * gSpriteListHead; gSpriteNextRecord is the cursor into the newest
+ * block (gSpriteCurrentBlock) and is NULL once that block is full, in
+ * which case a new block is allocated, linked after the current one
+ * and its first record returned. Returns NULL if allocation fails.
+ */
 void *alloc_sprite_record(void) {
-    void *var_a1;
-    void *tmp;
-    if (D_800569C8 != NULL) {
-        var_a1 = D_800569C8;
-        D_800569C8 = (char *)var_a1 + 0x1C;
-        ((Rec *)D_800569C4)->field_6++;
-        if ((s16)((Rec *)D_800569C4)->field_6 >= ((Rec *)D_800569C4)->field_4) {
-            D_800569C8 = NULL;
+    void *record;
+    SpriteBufferBlock *newBlock;
+    if (gSpriteNextRecord != NULL) {
+        record = gSpriteNextRecord;
+        gSpriteNextRecord = (char *)record + SPRITE_RECORD_SIZE;
+        gSpriteCurrentBlock->usedCount++;
+        if ((s16)gSpriteCurrentBlock->usedCount >= gSpriteCurrentBlock->capacity) {
+            gSpriteNextRecord = NULL;
         }
     } else {
-        tmp = allocBuffer(0x1C08);
-        var_a1 = NULL;
-        if (tmp != NULL) {
-            ((Rec *)tmp)->field_6 = 1;
-            ((struct { void *next; } *)tmp)->next = NULL;
-            ((Rec *)tmp)->field_4 = 0x100;
+        newBlock = (SpriteBufferBlock *)allocBuffer(SPRITE_BLOCK_SIZE);
+        record = NULL;
+        if (newBlock != NULL) {
+            newBlock->usedCount = 1;
+            newBlock->next = NULL;
+            newBlock->capacity = SPRITE_RECORDS_PER_BLOCK;
             if (gSpriteListHead != NULL) {
-                void *old = D_800569C4;
-                D_800569C4 = tmp;
-                *(void **)old = tmp;
+                SpriteBufferBlock *previousBlock = gSpriteCurrentBlock;
+                gSpriteCurrentBlock = newBlock;
+                previousBlock->next = newBlock;
             } else {
-                D_800569C4 = tmp;
-                gSpriteListHead = tmp;
+                gSpriteCurrentBlock = newBlock;
+                gSpriteListHead = newBlock;
             }
-            var_a1 = (char *)tmp + 8;
-            D_800569C8 = (char *)tmp + 0x24;
+            record = (char *)newBlock + 8;
+            gSpriteNextRecord = (char *)newBlock + 0x24;
         }
     }
-    return var_a1;
+    return record;
 }
