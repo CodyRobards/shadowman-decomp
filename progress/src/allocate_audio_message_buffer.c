@@ -1,5 +1,5 @@
 extern s32 D_8004DC0C;
-s32 *func_801088D4(void)
+s32 *allocate_audio_message_buffer(void)
 {
   s32 *var_v1;
   s32 var_a0;

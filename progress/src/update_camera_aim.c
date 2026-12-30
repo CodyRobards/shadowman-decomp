@@ -32,7 +32,7 @@ void transformVector(f32, f32, f32, void *, void *);
 extern KindB gWeaponInfo[];
 extern s32 gYawMatrix;
 extern s32 gInputHeld;
-extern s16 D_80044EC6;
+extern s16 gContactsActiveFlag;
 extern s32 D_800458F0;
 extern CamB *gBody;
 extern ActB gCamera;
@@ -104,7 +104,7 @@ void update_camera_aim(ObjB *obj)
             gCamera.pos0C.x += move.x;
             gCamera.pos0C.z += move.z;
             if (gCamera.pos0C.y > 0.0f) gCamera.pos0C.y = 0.0f;
-            if (D_80044EC6 == 0) {
+            if (gContactsActiveFlag == 0) {
               gCamera.pos0C.z = 0.0f;
               gCamera.pos0C.x = 0.0f;
             }

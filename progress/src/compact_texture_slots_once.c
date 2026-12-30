@@ -28,7 +28,7 @@ extern u16 gTextureHeapSlotCount;
 #define SLOT_LOCKED_BIT 0x8000
 #define SLOT_UNIT_BYTES 256
 
-void func_80103480(void *, void *, s32);
+void copy_memory_bytes(void *, void *, s32);
 void rebase_texture_pointers(void *, void *);
 void update_texture_table_pointers(void *, void *);
 
@@ -62,7 +62,7 @@ void compact_texture_slots_once(void) {
                 scan += gTextureHeapSlots[scan].len;
                 continue;
             } else {
-                func_80103480(gTextureHeapSlots[freePos].data, gTextureHeapSlots[scan].data, blockLen << 8);
+                copy_memory_bytes(gTextureHeapSlots[freePos].data, gTextureHeapSlots[scan].data, blockLen << 8);
                 for (k = 0; k < blockLen; k++) {
                     gTextureHeapSlots[freePos + k].id = gTextureHeapSlots[scan + k].id;
                     gTextureHeapSlots[freePos + k].len = gTextureHeapSlots[scan + k].len;

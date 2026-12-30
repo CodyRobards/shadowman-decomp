@@ -19,7 +19,7 @@ M2C_UNK update_camera_underwater_motion();                            /* extern 
 extern s32 gInputHeld;
 extern s32 gMotionAccum;
 extern f32 gMotionAccumY;
-extern s16 D_80044EC6;
+extern s16 gContactsActiveFlag;
 extern f32 gCameraInputAxisRateY;
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
@@ -27,7 +27,7 @@ extern M2C_UNK gCamera;
 /**
  * Per-frame camera handler for one motion mode: resets the motion accumulator ticks when the slot-2
  * counter at motionState+0x2E is zero, starts slot-2 motion 0x14 when the camera offset Y (+0x10) is
- * at/below zero, and, while the D_80044EC6 mode flag is set and that counter is at least 4, starts
+ * at/below zero, and, while the gContactsActiveFlag mode flag is set and that counter is at least 4, starts
  * motion 0x15 or 0x16 depending on held input bit 2. Then held bit 0x80 sets the Y axis rate, and the
  * input axes and underwater motion are applied.
  */
@@ -42,7 +42,7 @@ void update_camera_fall_and_turn_motion(void) {
     if (M2C_FIELD(cameraObj, f32 *, 0x10) <= 0.0f) {
         start_motion(cameraObj, motionState, 0x14, 0xA, 0x1E, 2);
     }
-    if ((D_80044EC6 != 0) && (M2C_FIELD(motionState, s16 *, 0x2E) >= 4)) {
+    if ((gContactsActiveFlag != 0) && (M2C_FIELD(motionState, s16 *, 0x2E) >= 4)) {
         if (gInputHeld & 2) {
             start_motion(cameraObj, motionState, 0x15, 0xA, 0x28, 2);
         } else {

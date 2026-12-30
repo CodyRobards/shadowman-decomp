@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x10]; f32 field10; u8 pad14[0x10]; CameraContactVec po
 typedef struct { u8 pad0[0x40C]; s32 field40C; s32 field410; } CameraMotionData;
 typedef struct { u8 pad0[0x2E]; s16 field2E; CameraMotionData *data; } CameraMotionState;
 void start_motion(void *, void *, s32, s32, s32, s32);
-extern s16 D_80044EC6;
+extern s16 gContactsActiveFlag;
 extern f32 D_80045418;
 extern u16 gExternalMotionActive;
 extern s32 gGroundContactState;
@@ -16,7 +16,7 @@ extern CameraContactVec gGroundContactPos;
 /**
  * Check whether the camera has settled on the ground and switch its
  * motion (slot 2) accordingly; called from func_802C3CE4 when a camera
- * counter reaches 0x15. With the D_80044EC6 mode flag clear, a low
+ * counter reaches 0x15. With the gContactsActiveFlag mode flag clear, a low
  * camera field10 starts motion 0x12 (after clearing two fields of the
  * camera-motion data), and a finished external motion starts motion 0
  * and records ground contact at the camera position. With the flag
@@ -29,7 +29,7 @@ extern CameraContactVec gGroundContactPos;
 void check_camera_ground_contact(void) {
     f32 dx, dy, dz;
 
-    if (D_80044EC6 == 0) {
+    if (gContactsActiveFlag == 0) {
         if (gCamera.field10 <= *(f32 *)0x2183BC) {
             gCameraMotion.data->field410 = 0;
             gCameraMotion.data->field40C = 0;

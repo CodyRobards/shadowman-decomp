@@ -1,4 +1,4 @@
-s32 func_80103480(s32, s32, u32);
+s32 copy_memory_bytes(s32, s32, u32);
 extern s32 D_80059794;
 
 void func_8022C110(u8 *a, u8 arg1)
@@ -17,6 +17,6 @@ void func_8022C110(u8 *a, u8 arg1)
             *(u8 *)(D_80059794 + y * w + dst) = *(u8 *)(*(s32 *)(a + 0xC) + y * w + x);
         }
     }
-    func_80103480(*(s32 *)(a + 0xC), D_80059794, w * a[5]);
+    copy_memory_bytes(*(s32 *)(a + 0xC), D_80059794, w * a[5]);
 }
 

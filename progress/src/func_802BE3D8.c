@@ -58,7 +58,7 @@ M2C_UNK check_camera_transition_entries();                   /* extern */
 M2C_UNK update_camera_room_at_position(f32, f32, f32);               /* extern */
 M2C_UNK update_camera_underwater_state(f32, f32, f32);               /* extern */
 M2C_UNK react_to_contact_category();                            /* extern */
-M2C_UNK func_802C1DA0();                            /* extern */
+M2C_UNK update_camera_motion_slot_flags();                            /* extern */
 M2C_UNK update_aim_targets();                            /* extern */
 M2C_UNK update_aim_target_fallback();                            /* extern */
 M2C_UNK place_player_at_actor();                            /* extern */
@@ -497,7 +497,7 @@ block_19:
                     }
                 }
             }
-            func_802C1DA0();
+            update_camera_motion_slot_flags();
             func_802BBAE4();
             gAimFallbackPlayerCount = 0;
             gAimCandidateCount = 0;

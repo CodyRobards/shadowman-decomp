@@ -1,6 +1,6 @@
 extern void register_display_node(u32 *);
 extern char gDisplayEntries[];
-extern s32 D_80058E08;
+extern s32 gDisplayEntryCount;
 extern s32 D_80058E10;
 
 // One slot in the display-entry table (0x18 bytes each).
@@ -21,15 +21,15 @@ typedef struct DisplayQueueEntry {
  * header's index field (bits 16-22) if unset, stores the three data
  * words and the two flag/count bytes from the arguments, charges
  * D_80058E10 for the display commands this primitive will emit, and
- * advances the entry count. D_80058E08 is the entry count/index.
+ * advances the entry count. gDisplayEntryCount is the entry count/index.
  */
 void queue_primitive(s32 data04, s32 data08, s32 data0C, u8 field10, u8 flagSource, u32 *headerWordPtr) {
   u32 headerWord;
   u32 headerHigh;
   u32 maskedIndexField;
   DisplayQueueEntry *entry;
-  if (D_80058E08 < 0x180) {
-    entry = (DisplayQueueEntry *) (gDisplayEntries + D_80058E08 * 0x18);
+  if (gDisplayEntryCount < 0x180) {
+    entry = (DisplayQueueEntry *) (gDisplayEntries + gDisplayEntryCount * 0x18);
     register_display_node(headerWordPtr);
     headerWord = *headerWordPtr;
     headerHigh = headerWord >> 16;
@@ -55,6 +55,6 @@ void queue_primitive(s32 data04, s32 data08, s32 data0C, u8 field10, u8 flagSour
       D_80058E10 = D_80058E10 + (((s32) ((field10 & 0xFF) - 2) / 2) + (field10 & 1)) + 1;
       entry->field10 = field10;
     }
-    D_80058E08 += 1;
+    gDisplayEntryCount += 1;
   }
 }

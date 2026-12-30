@@ -1,5 +1,5 @@
 extern s32 gTextureRotationScratch;
-volatile char func_80103480(s32 *, s32, s32, s32);
+volatile char copy_memory_bytes(s32 *, s32, s32, s32);
 
 /* Texture header for the rotation helpers: width (+4) and height (+5)
  * in pixels, and the pixel data pointer at +0xC. */
@@ -16,7 +16,7 @@ typedef struct {
  * result back over the original pixel data. For each row i and column
  * j, scratch[i * width + j] takes the pixel at
  * width * (height - 1) + i - j * width in the source; the finished
- * image is then copied back with func_80103480. Does nothing (other
+ * image is then copied back with copy_memory_bytes. Does nothing (other
  * than the final zero-length copy) when height is zero. Statement
  * order, the empty loop statement, and the unused width local are
  * match-critical scaffolding from the original code.
@@ -49,5 +49,5 @@ void rotate_texture_pixels(TexturePixelHeader *texture)
         }
         while (row < texture->height);
     }
-    func_80103480(*((s32 **) ((char *)texture + 0xC)), gTextureRotationScratch, (texture->width * texture->height) * 4, row);
+    copy_memory_bytes(*((s32 **) ((char *)texture + 0xC)), gTextureRotationScratch, (texture->width * texture->height) * 4, row);
 }

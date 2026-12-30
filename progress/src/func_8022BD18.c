@@ -1,4 +1,4 @@
-s32 func_80103480();
+s32 copy_memory_bytes();
 extern s32 gTextureRotationScratch;
 void func_8022BD18(u8 *arg0)
 {
@@ -9,7 +9,7 @@ void func_8022BD18(u8 *arg0)
   u32 src;
   n = arg0[4] * arg0[5];
   dst = *((s32 *) (arg0 + 0xC));
-  func_80103480(gTextureRotationScratch, dst, n * 4);
+  copy_memory_bytes(gTextureRotationScratch, dst, n * 4);
   if (1)
   {
     i = 0;

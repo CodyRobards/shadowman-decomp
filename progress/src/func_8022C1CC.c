@@ -1,4 +1,4 @@
-s32 func_80103480();
+s32 copy_memory_bytes();
 extern u8 *D_80059794;
 
 typedef struct {
@@ -21,8 +21,8 @@ void func_8022C1CC(Ring8022C1CC *arg0, u8 arg1) {
         if (idx >= arg0->count) {
             idx -= arg0->count;
         }
-        func_80103480(D_80059794 + idx * half, arg0->data + i * half, half);
+        copy_memory_bytes(D_80059794 + idx * half, arg0->data + i * half, half);
     }
-    func_80103480(arg0->data, D_80059794, half * arg0->count);
+    copy_memory_bytes(arg0->data, D_80059794, half * arg0->count);
 }
 

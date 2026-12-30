@@ -6,7 +6,7 @@ typedef struct { char pad[0x68]; SB *b; SA *a; } SC;
 extern s32 gFrameCounters;
 #define DT (*(s32 *)((char *)&gFrameTicks))
 
-void func_8024B720(void *arg0) {
+void update_sliding_mover(void *arg0) {
     SC *o = *(SC **)((char *)arg0 + 8);
     SA *a = o->a;
     SB *b = o->b;

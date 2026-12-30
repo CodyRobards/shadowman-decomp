@@ -21,8 +21,8 @@ GfxF1FC *load_texture_tile(GfxF1FC *, s32, s32, s32, s32, s32);
 GfxF1FC *emit_lit_display_list_entries(GfxF1FC *, Node_8021F4D0 *);
 GfxF1FC *emit_textured_display_list_entries(GfxF1FC *, Node_8021F4D0 *);
 extern GfxF1FC *gDisplayListPos;
-extern Node_8021F4D0 *D_80058E04;
-extern s32 D_80058E08;
+extern Node_8021F4D0 *gDisplayNodeListHead;
+extern s32 gDisplayEntryCount;
 extern s32 D_80058E0C;
 extern s32 D_80058E10;
 extern s32 gLoadedEntryMatrix;
@@ -33,12 +33,12 @@ inline static int inline_fn(int arg0)
 }
 
 /**
- * Builds one frame's display list for the linked node list (head D_80058E04): allocates a display-list
+ * Builds one frame's display list for the linked node list (head gDisplayNodeListHead): allocates a display-list
  * block and a matrix block, converts the float matrix at D_80058EA8 to fixed point, loads it, then
  * walks the nodes. Each node's texture tile is loaded, and node flags select the pass: flag 2 emits
  * textured-rect entries, flag 1 emits lit geometry entries, with render-state commands emitted
  * whenever the pass switches (activePass 2 = textured, 1 = lit). Ends by restoring the textured state
- * if needed and popping the matrix. No-op when D_80058E08 is clear or no matrix block could be
+ * if needed and popping the matrix. No-op when gDisplayEntryCount is clear or no matrix block could be
  * allocated.
  */
 void build_node_display_list(void)
@@ -47,7 +47,7 @@ void build_node_display_list(void)
   s32 activePass;
   GfxF1FC *gdl;
   Node_8021F4D0 *node;
-  if (D_80058E08 == 0)
+  if (gDisplayEntryCount == 0)
   {
     return;
   }
@@ -67,7 +67,7 @@ void build_node_display_list(void)
   activePass = 2;
   GCMD(gdl++, 0xDA380000, matrix);
   gLoadedEntryMatrix = 0;
-  for (node = D_80058E04; node != NULL; node = node->next)
+  for (node = gDisplayNodeListHead; node != NULL; node = node->next)
   {
     gdl = load_texture_tile(gdl, 3, 0, node->unk0C, node->unk04, node->unk05);
     if (activePass == 2)

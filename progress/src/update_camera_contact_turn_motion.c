@@ -5,15 +5,23 @@ void check_contact_vertices_for_camera_motion(void);
 void update_camera_underwater_motion(void);
 extern s32 gInputHeld;
 extern f32 gMotionAccumY;
-extern s16 D_80044EC6;
+extern s16 gContactsActiveFlag;
 extern f32 gCameraInputAxisRateY;
 extern G gCameraMotion;
 extern char gCamera[];
 
-void func_802CC0B4(void) {
+/**
+ * Per-frame camera handler (one of the table-driven camera motion modes, sibling of
+ * update_camera_fall_and_turn_motion): clears the two words at gCameraMotion.p30+0x410/+0x40C, and
+ * while gContactsActiveFlag is set checks the camera contact vertices and, unless slot-2 motion
+ * (gCameraMotion.f4) is already 0x14, starts slot-2 turn motion 0x15 (held input bit 2, duration 0xA)
+ * or 0x16 (duration 0x14). Held input bit 0x80 then seeds the Y motion accumulator from
+ * gCameraInputAxisRateY, and the input axes and underwater motion are applied.
+ */
+void update_camera_contact_turn_motion(void) {
     *(s32 *)(gCameraMotion.p30 + 0x410) = 0;
     *(s32 *)(gCameraMotion.p30 + 0x40C) = 0;
-    if (D_80044EC6 != 0) {
+    if (gContactsActiveFlag != 0) {
         check_contact_vertices_for_camera_motion();
         if (gCameraMotion.f4 != 0x14) {
             if (gInputHeld & 2) {

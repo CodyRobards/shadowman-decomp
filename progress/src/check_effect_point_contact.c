@@ -6,16 +6,21 @@ extern u32 gEffectContactCount;
 extern Ent gEffectContacts[];
 extern Ply *gCurEffectOwner;
 
-void check_effect_point_contact(s32 arg0, Src *arg1) {
-    Ply *pl = gCurEffectOwner;
-    f32 dx = arg1->x - pl->pos.x;
-    f32 dy = arg1->y - pl->pos.y;
-    f32 dz = arg1->z - pl->pos.z;
-    if (dx * dx + dy * dy + dz * dz < pl->r * pl->r && gEffectContactCount < 10) {
+/**
+ * Records an effect contact when the given point is within the current
+ * effect owner's radius of the owner's position. The appended contact
+ * (at most 10) is kind 1, carries the owner position, and stores the
+ * caller's contact id.
+ */
+void check_effect_point_contact(s32 contactId, Src *point) {
+    Ply *owner = gCurEffectOwner;
+    f32 dx = point->x - owner->pos.x;
+    f32 dy = point->y - owner->pos.y;
+    f32 dz = point->z - owner->pos.z;
+    if (dx * dx + dy * dy + dz * dz < owner->r * owner->r && gEffectContactCount < 10) {
         gEffectContacts[gEffectContactCount].used = 1;
-        gEffectContacts[gEffectContactCount].pos = pl->pos;
-        gEffectContacts[gEffectContactCount].arg = arg0;
+        gEffectContacts[gEffectContactCount].pos = owner->pos;
+        gEffectContacts[gEffectContactCount].arg = contactId;
         gEffectContactCount++;
     }
 }
-

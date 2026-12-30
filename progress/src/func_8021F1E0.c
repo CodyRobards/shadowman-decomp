@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_80058E00;
-extern s32 D_80058E04;
-extern s32 D_80058E08;
+extern s32 gDisplayNodeListHead;
+extern s32 gDisplayEntryCount;
 
 void func_8021F1E0(void) {
     D_80058E00 = 0;
-    D_80058E04 = 0;
-    D_80058E08 = 0;
+    gDisplayNodeListHead = 0;
+    gDisplayEntryCount = 0;
 }
 

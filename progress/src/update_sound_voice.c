@@ -10,14 +10,14 @@ typedef struct {
     f32 unk10;
 } Msg80108A18;
 
-Msg80108A18 *func_801088D4(void);
+Msg80108A18 *allocate_audio_message_buffer(void);
 void sendMessage(void *, void *, s32);
 extern s32 gAudioMesgQueue;
 
 void update_sound_voice(s8 arg0, s16 arg1, s8 arg2, s8 arg3, s16 arg4, f32 arg5) {
     Msg80108A18 *msg;
 
-    msg = func_801088D4();
+    msg = allocate_audio_message_buffer();
     if (msg != 0) {
         msg->unk0 = 6;
         msg->unk4 = 6;

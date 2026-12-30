@@ -23,7 +23,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 void pan_camera_with_stick(f32);
 void trace_line_mode1(V3 *, V3 *, f32);
 f32 fabsf(f32);
-extern s16 D_80044EC6;
+extern s16 gContactsActiveFlag;
 extern Obj gCamera;
 extern Cam gCameraMotion;
 extern s32 gInputHeld;
@@ -61,7 +61,7 @@ void update_camera(void) {
     s32 held;
 
     gCamera.x18 = 0;
-    if (D_80044EC6 == 0) update_water_impulse();
+    if (gContactsActiveFlag == 0) update_water_impulse();
     update_underwater_camera_motions();
     if (!(gInputHeld & 1)) start_motion(&gCamera, &gCameraMotion, 0x23, 0xA, 0x8C, 2);
     if (gActorSlots.x8 != 0) {

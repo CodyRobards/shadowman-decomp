@@ -5,7 +5,7 @@ inline static int __repair_inline(s32 a, s32 b)
 
 extern float screenScaleY;
 extern char gDisplayEntries[];
-extern s32 D_80058E08;
+extern s32 gDisplayEntryCount;
 void func_8021F16C(s32 arg0)
 {
   s32 var_a1;
@@ -17,7 +17,7 @@ void func_8021F16C(s32 arg0)
   f32 temp;
   temp = (f32) (((s32) (arg0 << 0x10)) >> 0xF);
   delta = (s32) (temp * screenScaleY);
-  n = D_80058E08;
+  n = gDisplayEntryCount;
   var_a0 = gDisplayEntries;
   var_a1 = 0;
   if (__repair_inline(n, 0))

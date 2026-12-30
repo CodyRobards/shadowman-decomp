@@ -31,7 +31,7 @@ void func_8022B954(u8 *);
 void func_8022BA1C(u8 *);
 void func_8022C110(ImageEntry *, u8);
 void func_8022C1CC(ImageEntry *, u8);
-void func_8022BE9C(u8 *);
+void rotate_texture_pixels_ccw(u8 *);
 void func_8022BF74(u8 *);
 void rotate_texture_pixels(u8 *);
 void func_8022BD18(u8 *);
@@ -337,7 +337,7 @@ indexedWithoutHeader:
             entries[i].type = 1;
             READ_RGBA_LINK((&entries[i]), stream, sizeByte, 0xFFFF7FFF);
             switch ((u8)type) {
-            case 14: func_8022BE9C((u8 *)&entries[i]); break;
+            case 14: rotate_texture_pixels_ccw((u8 *)&entries[i]); break;
             case 15: func_8022BF74((u8 *)&entries[i]); break;
             case 16: rotate_texture_pixels((u8 *)&entries[i]); break;
             case 17: func_8022BD18((u8 *)&entries[i]); break;

@@ -1,4 +1,4 @@
-void *func_801088D4();
+void *allocate_audio_message_buffer();
 extern s32 sendMessage(void *, void *, s32);
 extern u8 D_8004DAD4;
 extern u8 gSoundState[];
@@ -21,7 +21,7 @@ int start_sound_voice(s16 soundId, s8 arg1, s8 arg2, s16 volume, f32 pitch, u8 v
   {
     return -1;
   }
-  voiceRequest = func_801088D4();
+  voiceRequest = allocate_audio_message_buffer();
   if (voiceRequest == NULL)
   {
     return -1;

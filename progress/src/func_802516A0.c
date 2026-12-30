@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x24]; V3 pos; f32 padf; M3 mat; u8 pad1[0x6C-0x58]; s3
 typedef struct { u8 pad0[8]; E *e; } O;
 typedef struct { s32 type; f32 val; u8 neg; } P;
 extern s32 D_8007BE5C;
-void func_802478C0(V3 *, V3 *);
+void set_camera_target_vectors(V3 *, V3 *);
 
 void func_802516A0(O *arg0) {
     V3 v;
@@ -25,7 +25,7 @@ void func_802516A0(O *arg0) {
             o.y = a[1] * m[4] + a[2] * m[5];
             o.z = a[1] * m[7] + a[2] * m[8];
         }
-        if (D_8007BE5C == 0) func_802478C0(&v, &e->pos);
+        if (D_8007BE5C == 0) set_camera_target_vectors(&v, &e->pos);
     }
 }
 

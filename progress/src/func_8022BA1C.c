@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80103480(s32, s32, u32);               /* extern */
+M2C_UNK copy_memory_bytes(s32, s32, u32);               /* extern */
 extern s32 D_80059794;
 
 void func_8022BA1C(void *arg0) {
@@ -26,10 +26,10 @@ void func_8022BA1C(void *arg0) {
     temp_lo = temp_s1 * temp_v0;
     temp_s4 = (temp_v0 - 1) * temp_s1;
     var_s0 = 0;
-    func_80103480(D_80059794, M2C_FIELD(arg0, s32 *, 0xC), temp_lo);
+    copy_memory_bytes(D_80059794, M2C_FIELD(arg0, s32 *, 0xC), temp_lo);
     if (temp_lo != 0) {
         do {
-            func_80103480(M2C_FIELD(arg0, s32 *, 0xC) + var_s0, D_80059794 + (temp_s4 - var_s0), temp_s1);
+            copy_memory_bytes(M2C_FIELD(arg0, s32 *, 0xC) + var_s0, D_80059794 + (temp_s4 - var_s0), temp_s1);
             var_s0 += temp_s1;
         } while (var_s0 < temp_lo);
     }

@@ -760,3 +760,42 @@ typedef struct {
     u8 pad08[0xC];
     LevelSectorModel *model;
 } LevelSectorTree;
+
+/* ---- object-type motion script step (run_object_type_motion_step) -- */
+
+/* Motion state held by an object-type table entry: the current motion id
+ * of each of the three start_motion slots (slot*2 bytes into the state,
+ * -1 = none), and the motion-data pointer word at +0x34 that start_motion
+ * uses as the base of its per-motion texture-entry table. */
+typedef struct {
+    s16 slot0Motion;
+    s16 slot1Motion;
+    s16 slot2Motion;
+    u8 pad06[0x2E];
+    s32 motionData;
+} ObjTypeMotionState;
+
+/* One entry (0x14 bytes) of gObjectTypeTable, indexed by a motion script
+ * step's objectTypeIndex: the object start_motion animates, its motion
+ * state, and a trailing word this step does not read. */
+typedef struct {
+    u8 pad00[8];
+    void *object;
+    ObjTypeMotionState *motionState;
+    s32 unk10;
+} ObjTypeTableEntry;
+
+/* One 5-word step of the object-type motion script handed to
+ * run_object_type_motion_step, which returns the next step:
+ *   opcode          dispatch word, read by the caller, not here
+ *   objectTypeIndex index into gObjectTypeTable
+ *   motionId        new motion started in slot 2
+ *   motionArg       passed through to start_motion as its arg4
+ *   motionData      stored into the entry's motion state at +0x34 */
+typedef struct {
+    s32 opcode;
+    s32 objectTypeIndex;
+    s32 motionId;
+    s32 motionArg;
+    s32 motionData;
+} ObjTypeMotionStep;

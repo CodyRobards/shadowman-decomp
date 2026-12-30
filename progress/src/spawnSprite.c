@@ -25,7 +25,7 @@ typedef struct
 } SpriteCam;
 extern SpriteCam *gView;
 extern f32 D_80058E20[4][4];
-extern s32 D_80058E08;
+extern s32 gDisplayEntryCount;
 extern s32 D_80058E0C;
 extern s16 D_800569F0;
 extern s16 D_800569F2;
@@ -54,7 +54,7 @@ void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 fieldE
   {
     return;
   }
-  __base_D_80058E08 = &D_80058E08;
+  __base_D_80058E08 = &gDisplayEntryCount;
   if ((*__base_D_80058E08) >= 0x180)
   {
     return;

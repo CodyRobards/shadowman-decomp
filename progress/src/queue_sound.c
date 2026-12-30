@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_801088D4();                              /* extern */
+void *allocate_audio_message_buffer();                              /* extern */
 M2C_UNK sendMessage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 extern M2C_UNK gAudioMesgQueue;
 
@@ -20,7 +20,7 @@ void queue_sound(s16 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     if (arg0 != -1) {
-        temp_v0 = func_801088D4();
+        temp_v0 = allocate_audio_message_buffer();
         if (temp_v0 != NULL) {
             M2C_FIELD(temp_v0, s32 *, 0) = 3;
             M2C_FIELD(temp_v0, s32 *, 4) = 5;

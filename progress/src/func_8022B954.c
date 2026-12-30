@@ -1,4 +1,4 @@
-s32 func_80103480();
+s32 copy_memory_bytes();
 extern s32 D_80059794;
 void func_8022B954(void *arg0) {
     u32 temp_lo;
@@ -10,7 +10,7 @@ void func_8022B954(void *arg0) {
     u8 temp_v1;
     temp_s0 = *(u8 *)((s8 *)arg0 + 4) >> 1;
     temp_lo = temp_s0 * *(u8 *)((s8 *)arg0 + 5);
-    func_80103480(D_80059794, *(s32 **)((s8 *)arg0 + 0xC), temp_lo);
+    copy_memory_bytes(D_80059794, *(s32 **)((s8 *)arg0 + 0xC), temp_lo);
     var_a3 = 0;
     if (temp_lo != 0) {
         do {

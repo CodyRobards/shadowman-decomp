@@ -1,4 +1,4 @@
-s32 func_80103480(s32, s32, u32);
+s32 copy_memory_bytes(s32, s32, u32);
 extern s32 gTextureRotationScratch;
 
 void func_8022BDE0(u8 *a)
@@ -12,9 +12,9 @@ void func_8022BDE0(u8 *a)
     p = *(s32 *)(a + 0xC);
     stride = a[4] << 2;
     off = count - a[4];
-    func_80103480(gTextureRotationScratch, p, count << 2);
+    copy_memory_bytes(gTextureRotationScratch, p, count << 2);
     for (i = 0; i < count; i += a[4]) {
-        func_80103480(p + (i << 2), (gTextureRotationScratch + (off << 2)) - (i << 2), stride);
+        copy_memory_bytes(p + (i << 2), (gTextureRotationScratch + (off << 2)) - (i << 2), stride);
     }
 }
 
