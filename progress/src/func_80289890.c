@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3_80289890;
 typedef struct { u8 pad[0x24]; f32 x, y, z; } Cam_80289890;
 u32 randomNext(void);
 void transformVector(f32, f32, f32, void *, void *);
-void func_802A1A98(void *, void *, void *, s32, f32, f32, s32);
+void spawn_spin_particle(void *, void *, void *, s32, f32, f32, s32);
 void spawn_effect_at(void *, void *, void *, s32, s32, s32);
 extern s32 D_217AEC;
 extern u8 *gBody;
@@ -36,7 +36,7 @@ void func_80289890(void) {
     vel.x = zero;
     vel.y = zero;
     vel.z = zero;
-    func_802A1A98(&pos, &vel, &rot, 0x14, *(f32 *)0x2151A8, *(f32 *)0x2151A8, 0);
+    spawn_spin_particle(&pos, &vel, &rot, 0x14, *(f32 *)0x2151A8, *(f32 *)0x2151A8, 0);
     a = rnd_80289890(60);
     b = rnd_80289890(60);
     a -= *(f32 *)0x2151AC;

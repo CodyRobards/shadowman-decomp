@@ -3,7 +3,7 @@ void set_active_model(void *, void *, s32);
 void update_camera_mode0(void *);
 void func_802630C8(void *);
 void func_8026304C(void *);
-void func_802D2254(void);
+void dispatch_camera_update(void);
 void func_80263CB0(void *);
 void func_80263DFC(void *);
 void updateCameraShot(void *);
@@ -54,7 +54,7 @@ Lcase2:
   func_80233F78(&D_800751C8);
   goto Lskip;
 Lcase3:
-  func_802D2254();
+  dispatch_camera_update();
   goto Lskip;
 Lcase4:
   func_80263CB0(&D_800753E8);

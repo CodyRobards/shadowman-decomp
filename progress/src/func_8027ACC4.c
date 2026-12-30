@@ -4,7 +4,7 @@ s32 randomNext();
 f32 yaw_between_points(V3 *, V3 *);
 void transformVector(f32, f32, f32, V3 *, void *);
 void turn_body_yaw(f32);
-void func_802A1A98(V3 *, V3 *, V3 *, s32, f32, f32, s32);
+void spawn_spin_particle(V3 *, V3 *, V3 *, s32, f32, f32, s32);
 void spawn_effect_at(V3 *, V3 *, void *, s32, s32, s32);
 extern char D_217B6C[];
 extern Obj *gBody;
@@ -36,7 +36,7 @@ void func_8027ACC4(f32 arg0, f32 arg1, f32 arg2) {
     zv.x = zero;
     zv.y = zero;
     zv.z = zero;
-    func_802A1A98(&off, &zv, &rot, 0x14, *(f32 *)0x2144E0, *(f32 *)0x2144E0, 0);
+    spawn_spin_particle(&off, &zv, &rot, 0x14, *(f32 *)0x2144E0, *(f32 *)0x2144E0, 0);
     pos.x = gCamera.pos.x;
     pos.y = gCamera.pos.y;
     pos.z = gCamera.pos.z;

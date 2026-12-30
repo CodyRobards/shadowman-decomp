@@ -17,9 +17,9 @@ typedef struct { u8 pad0[0x40]; u8 unk40; u8 pad41[0xCB]; Model *model; } Player
 f64 cos(f64);
 void normalizeVec(Vec3 *);
 void transform_motion_point(Model *, s32, Vec3 *, Vec3 *);
-void func_802A1A98(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
+void spawn_spin_particle(Vec3 *, Vec3 *, Vec3 *, s32, f32, f32, u32);
 void spawn_effect_at(Vec3 *, Vec3 *, void *, s32, s32, s32);
-extern u8 D_2177EC[][0x20];
+extern u8 gWeaponSpawnDefs[][0x20];
 extern Player *gActor;
 
 void func_8010E590(Emitter *e, Vec3 *target) {
@@ -44,14 +44,14 @@ void func_8010E590(Emitter *e, Vec3 *target) {
     axis.x = p + y * b + z * c;
     normalizeVec(&d);
     if ((f32)cos(e->angle * 0.017453294f) <= fabs(d.x * axis.x + d.y * axis.y + d.z * axis.z)) {
-        spawn_effect_at(&pos, &d, D_2177EC[e->type], 0, 1, gActor->unk40);
+        spawn_effect_at(&pos, &d, gWeaponSpawnDefs[e->type], 0, 1, gActor->unk40);
     } else {
-        spawn_effect_at(&pos, &axis, D_2177EC[e->type], 0, 1, gActor->unk40);
+        spawn_effect_at(&pos, &axis, gWeaponSpawnDefs[e->type], 0, 1, gActor->unk40);
     }
     vel.x = 0.0f;
     vel.y = e->len;
     vel.z = 0.0f;
     if (e->fx != -1) {
-        func_802A1A98(&pos, &axis, &vel, e->fx, e->a, e->b, (u32)e->life);
+        spawn_spin_particle(&pos, &axis, &vel, e->fx, e->a, e->b, (u32)e->life);
     }
 }

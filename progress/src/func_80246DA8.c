@@ -49,7 +49,7 @@ extern u8 D_8002C1BC;
 extern u8 D_8002DBB0[];
 extern u8 D_8004ADF8[];
 extern void *D_80052778;
-extern u8 D_800596B0[];
+extern u8 gMenuState[];
 extern Obj6DA8 *D_80072BB0;
 extern void *D_80072BB4;
 extern Flags6DA8 D_80075F20;
@@ -74,7 +74,7 @@ void func_80246DA8(Arg6DA8 *arg0) {
     D_80052778 = D_246C08;
     D_80072BB0 = func_8022ADB0((s32)D_8004ADF8, *(s16 *)((s32)arg0 + (gEffectState.unk8E << 1)), &cfg);
     func_80229470(D_80072BB0->unk8);
-    func_802294D4(D_800596B0);
+    func_802294D4(gMenuState);
     if ((u8 *)arg0 == D_8002DBB0) {
         node = D_80072BB0->unk8->unk4;
         if (node != NULL) {

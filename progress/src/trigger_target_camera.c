@@ -49,16 +49,22 @@ static inline void mtxmul(V3 *out, f32 (*m)[3], V3 *v) {
     out->z = v->x * m[2][0] + v->y * m[2][1] + v->z * m[2][2];
 }
 
-void func_802C1034(Arg802C1034 *arg0) {
+/**
+ * Camera trigger for the currently selected target actor: if that actor (by id, and not a flagged
+ * 0x27) is within range of the camera and inside the aim cone in yaw, it marks the target active,
+ * snaps or aims the camera at the actor's offset position depending on its id (0x220/0x221/0x206
+ * special cases), and starts the associated camera motion.
+ */
+void trigger_target_camera(Arg802C1034 *arg0) {
     V3 *__base_D_80045680;
     V3 d;
     V3 r;
     V3 off;
     Obj802C1034 *o;
     Obj802C1034 *cam;
-    f32 diff;
-    f32 lim;
-    s32 t;
+    f32 yawDiff;
+    f32 fullTurn;
+    s32 prevCamMode;
     s16 id;
 
     id = arg0->id;
@@ -76,10 +82,10 @@ void func_802C1034(Arg802C1034 *arg0) {
     d.x = o->x - cam->pos.x;
     d.z = o->z - cam->pos.z;
     r.y = sqrtf(d.x, d.z) * *(f32 *)0x21828C;
-    diff = fabsf(cam->rotY - r.y);
-    lim = *(f32 *)0x218290;
-    if (lim < diff) diff -= lim;
-    if (diff < gAimConeHalfAngle || lim - gAimConeHalfAngle < diff) {
+    yawDiff = fabsf(cam->rotY - r.y);
+    fullTurn = *(f32 *)0x218290;
+    if (fullTurn < yawDiff) yawDiff -= fullTurn;
+    if (yawDiff < gAimConeHalfAngle || fullTurn - gAimConeHalfAngle < yawDiff) {
         D_80045678 = 1;
         D_8007BE78 = arg0;
         func_8022B588(gSaveMenuState);
@@ -92,10 +98,10 @@ void func_802C1034(Arg802C1034 *arg0) {
             cam->pos.z = o->pos.z + off.z;
             return;
         }
-        t = D_80030E34;
+        prevCamMode = D_80030E34;
         D_80030C74 = 1;
         D_80030E34 = 5;
-        D_80030E3C = t;
+        D_80030E3C = prevCamMode;
         if (D_8004567C == 0x221) {
             cam->pos.x = o->pos.x + off.x;
             cam->pos.z = o->pos.z + off.z;

@@ -2,7 +2,7 @@ void func_8022953C(void);
 void cancel_menu(void *);
 void func_80229608(void *, s32);
 
-void func_8022961C(void *arg0, void *arg1) {
+void activate_menu_item(void *arg0, void *arg1) {
     u16 flags;
     void (*fn)(void *);
 

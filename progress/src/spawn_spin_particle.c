@@ -5,7 +5,7 @@ void *spawn_particle();
 f32 sqrtf(f32);
 extern char D_80036C70[];
 
-void *func_802A1A98(s32 arg0, void *arg1, void *arg2, s32 arg3, f32 arg4, f32 arg5) {
+void *spawn_spin_particle(s32 arg0, void *arg1, void *arg2, s32 arg3, f32 arg4, f32 arg5) {
     f32 temp_fa1;
     f32 temp_fs0;
     f32 temp_fv0;

@@ -11,7 +11,7 @@ typedef struct {
 } LRec;
 typedef struct { char pad0[0x64]; LRec *rec; } LObj;
 s32 alloc_vertices();
-s32 func_802250C4();
+s32 update_mesh_face_visibility();
 s32 func_80224820();
 s32 func_802228F0();
 s32 func_8021D4C0();
@@ -52,7 +52,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
     }
   }
   verts = rec->verts;
-  r = func_802250C4(obj, rec, verts, rec->m30, rec->flags.h, arg1);
+  r = update_mesh_face_visibility(obj, rec, verts, rec->m30, rec->flags.h, arg1);
   if (r == 0) {
     return;
   }

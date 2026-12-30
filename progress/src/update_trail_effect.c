@@ -48,7 +48,7 @@ typedef struct {
     char pad0[0x328];
     void *m328;        /* -> per-effect parameter block, +0x1C is the damping scale */
 } Rec_func_802A9950_D_2177EC;
-extern Rec_func_802A9950_D_2177EC D_2177EC;
+extern Rec_func_802A9950_D_2177EC gWeaponSpawnDefs;
 typedef struct {
     char pad0[0x8];
     f32 m8;
@@ -117,9 +117,9 @@ void update_trail_effect(Rec_func_802A9950_arg0 *arg0)
         quat_rotate_vec(&sp78, sp68, velPtr);
         velX = arg0->m6C;
         drag = *(f32 *)0x216440;
-        arg0->m6C = (f32) (velX * drag * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
-        arg0->m70 = (f32) (arg0->m70 * drag * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
-        arg0->m74 = (f32) (arg0->m74 * drag * M2C_FIELD(D_2177EC.m328, f32 *, 0x1C));
+        arg0->m6C = (f32) (velX * drag * M2C_FIELD(gWeaponSpawnDefs.m328, f32 *, 0x1C));
+        arg0->m70 = (f32) (arg0->m70 * drag * M2C_FIELD(gWeaponSpawnDefs.m328, f32 *, 0x1C));
+        arg0->m74 = (f32) (arg0->m74 * drag * M2C_FIELD(gWeaponSpawnDefs.m328, f32 *, 0x1C));
     }
     build_direction_matrix(&arg0->m6C, sp28);
     proj = (f32 *)&sp10;

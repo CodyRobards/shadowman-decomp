@@ -16,7 +16,7 @@ void func_80230DF8(s32);
 void func_8022F084(void);
 u8 screen_fade_active(void);
 void func_8022DEB0(void);
-s32 func_80229F98(void);
+s32 update_and_draw_menu(void);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void func_80107D8C(s32, s32, s32, s32);
 void func_802DA9F0(u8);
@@ -50,7 +50,7 @@ void func_802D7DD0(void)
             D_8000031C.unk4 = D_80046008[D_8000031C.unk4];
             D_8002C1BC = 1;
             D_80052778 = D_2D8010;
-        } else if (func_80229F98() == 0) {
+        } else if (update_and_draw_menu() == 0) {
             start_screen_fade(4, 0x3C, 0, 0, 0);
             if (gGameMode != 5) {
                 func_80107D8C(0x3C, -1, 0, 0);

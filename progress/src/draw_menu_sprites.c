@@ -25,7 +25,7 @@ typedef struct SprNode
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 void queue_sprite(s16, s16, s16, s16, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32);
-void func_8022A7EC(s32 arg0, SprNode *node, short fade)
+void draw_menu_sprites(s32 arg0, SprNode *node, short fade)
 {
   SprImg *img;
   s16 x;

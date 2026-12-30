@@ -51,7 +51,7 @@ extern void trace_sweep(void *, Vec3f *, f32);
 extern void get_aim_direction(s32, Vec3f *, Vec3f *);
 extern void offset_in_view_space(Vec3f *, s32);
 extern void *spawnEffect(Vec3f *, Vec3f *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
-extern void *func_802A1A98(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
+extern void *spawn_spin_particle(Vec3f *, Vec3f *, Vec3f *, s32, f32, f32, s32);
 extern s32 spawn_effect_at(Vec3f *, Vec3f *, void *, s32, s32, s32);
 extern void play_indexed_sound(void *, s32);
 inline static void transform_effect_direction(Vec3f *out, Vec3f *in, f32 matrix[3][3])
@@ -183,7 +183,7 @@ void spawnEffectBurst(s32 mode)
     spread = *((f32 *) 0x20DE68);
     bias = *((f32 *) 0x20DE6C);
     color = 0x50;
-    func_802A1A98(&position, &direction, &effectDirection, 0x14, *((f32 *) 0x20DE70), *((f32 *) 0x20DE74), 0);
+    spawn_spin_particle(&position, &direction, &effectDirection, 0x14, *((f32 *) 0x20DE70), *((f32 *) 0x20DE74), 0);
     play_indexed_sound(gCameraPos, 0x17);
     i = 0;
     do

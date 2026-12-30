@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 D_8005E6C0;
 
-void *func_80229F2C(void *arg0, void *arg1) {
+void *move_menu_selection_to_next_item(void *arg0, void *arg1) {
     void *var_a1;
 
     var_a1 = arg1;

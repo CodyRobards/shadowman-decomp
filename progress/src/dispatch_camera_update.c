@@ -31,7 +31,7 @@ extern void func_80263CB0(void *);
 extern void calcAnglesToTarget(f32 *, f32 *, f32 *);
 extern f64 func_8011BDB0(f64);
 
-void func_802D2254(void)
+void dispatch_camera_update(void)
 {
     SBF58 *s_1;
     SBF58 *s_2;

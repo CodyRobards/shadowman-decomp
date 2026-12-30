@@ -70,7 +70,7 @@ inline static FacePlane *inline_fn(FaceMesh *arg0, FaceRec *arg1)
   return &arg0->planes[arg1->planeIndex];
 }
 
-s32 func_802250C4(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u8 checkVerts)
+s32 update_mesh_face_visibility(u8 *obj, FaceMesh *mesh, FaceRec *rec, s32 count, s32 flags, u8 checkVerts)
 {
   Vec3f eye;
   s32 total = 0;

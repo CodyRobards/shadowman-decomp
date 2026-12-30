@@ -17,7 +17,7 @@ void func_80221CE8(u8 *, s32, s16, s16, u8, TextColor, f32, f32);
 f32 get_menu_alpha(void *, s16);
 void get_menu_scale(void *, s16, f32 *, f32 *);
 
-void func_8022A984(void *arg0, TextLine *line, s16 arg2) {
+void draw_menu_text_list(void *arg0, TextLine *line, s16 arg2) {
     TextColor color;
     u32 hiBit;
     f32 px, py;

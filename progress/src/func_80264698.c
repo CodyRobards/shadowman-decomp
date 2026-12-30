@@ -25,7 +25,7 @@ extern EffectEntries gCameraMotion;
 extern EffectState gSweepState;
 extern CameraInfo gCamera;
 extern u8 gCameraPos[];
-extern u8 D_2177EC[];
+extern u8 gWeaponSpawnDefs[];
 extern u8 D_21782C[];
 extern WeaponInfo gLevels[];
 extern f32 gCameraMatrix[3][3];
@@ -150,7 +150,7 @@ void func_80264698(s32 mode)
                 position.z = gSweepState.position.z;
             }
         }
-        effect = spawn_effect_at(&position, &direction, D_2177EC, 0, 0, 0);
+        effect = spawn_effect_at(&position, &direction, gWeaponSpawnDefs, 0, 0, 0);
         init_effect_channel(mode, 1);
         func_8026B718(mode, 0);
         if (effect != 0) {

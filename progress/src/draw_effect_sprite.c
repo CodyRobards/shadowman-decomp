@@ -12,7 +12,7 @@ extern Tex_9FE00 *gLoadedObject;
 extern s32 D_8005276C;
 typedef struct { f32 x, y; u8 pad8[4]; f32 cx, cy; u8 pad14[0x3C]; f32 total; f32 left; u8 pad58[0x14]; s32 tex; } Obj_9FE00;
 
-void func_8029FE00(Obj_9FE00 *o)
+void draw_effect_sprite(Obj_9FE00 *o)
 {
   u32 alpha;
   f32 t, r, x, y, sx, sy, dx, dy;

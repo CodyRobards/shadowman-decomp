@@ -50,6 +50,12 @@ inline static void rotate(Vec *out, Vec *in, f32 (*m)[3])
   out->z = ((in->x * m[2][0]) + (in->y * m[2][1])) + (in->z * m[2][2]);
 }
 
+/**
+ * Updates a sliding moving platform: state 1 advances it along its offset (rotated by its matrix) to
+ * the far end, state 2 returns it to the stored start position, and state 3 waits until the camera is
+ * beyond the threshold before switching back to state 2, playing start/end/loop sounds for special
+ * platform ids.
+ */
 void update_moving_platform(Arg *a0)
 {
   Obj *obj = a0->obj;
@@ -58,7 +64,7 @@ void update_moving_platform(Arg *a0)
   Vec *pos;
   Vec v;
   Vec out;
-  f32 old;
+  f32 prevT;
   func_80254770(obj, 40000.0f);
   switch (s->state)
   {
@@ -87,7 +93,7 @@ void update_moving_platform(Arg *a0)
         break;
 
     case 2:
-        old = s->t;
+        prevT = s->t;
         D_8002DC40 = 1;
         s->t -= gFrameDelta * (*((f32 *) 0x202E34));
         if (s->t <= 0.0f)
@@ -106,7 +112,7 @@ void update_moving_platform(Arg *a0)
       }
       break;
     }
-        if (((a0->id == 0x21F) && ((*((f32 *) 0x202E38)) < old)) && (s->t <= (*((f32 *) 0x202E38))))
+        if (((a0->id == 0x21F) && ((*((f32 *) 0x202E38)) < prevT)) && (s->t <= (*((f32 *) 0x202E38))))
     {
       playSound(0x182, &obj->pos, 0);
     }

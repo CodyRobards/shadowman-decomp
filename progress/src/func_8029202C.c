@@ -1,7 +1,7 @@
 extern char D_8003669C[];
 extern char gCamera[];
 u32 randomNext(void);
-void func_80291C08(char *, void *);
+void spawn_weapon_muzzle_effect(char *, void *);
 typedef struct { f32 x, y, z; } Vec3;
 
 void func_8029202C(void) {
@@ -23,6 +23,6 @@ void func_8029202C(void) {
     z -= center;
     v.y += *(f32 *)0x2157D4;
     v.z += z;
-    func_80291C08(D_8003669C, &v);
+    spawn_weapon_muzzle_effect(D_8003669C, &v);
 }
 

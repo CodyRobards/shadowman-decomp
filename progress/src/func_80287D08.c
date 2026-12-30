@@ -1,7 +1,7 @@
 u32 randomNext(void);
 void transformVector(f32, f32, f32, f32 *, void *);
 f32 func_802759C4(f32);
-void func_802A1A98(f32 *, f32 *, f32 *, s32, f32, f32, s32);
+void spawn_spin_particle(f32 *, f32 *, f32 *, s32, f32, f32, s32);
 void spawn_effect_at(f32 *, f32 *, void *, s32, s32, s32);
 extern u8 D_217AAC[];
 extern u8 *gBody;
@@ -37,7 +37,7 @@ void func_80287D08(void)
     vel.x = zero;
     vel.y = zero;
     vel.z = zero;
-    func_802A1A98(&pos.x, &vel.x, &off.x, 0x14, *(f32 *)0x215058, *(f32 *)0x215058, 0);
+    spawn_spin_particle(&pos.x, &vel.x, &off.x, 0x14, *(f32 *)0x215058, *(f32 *)0x215058, 0);
     a = rnd287D08(60);
     b = rnd287D08(60);
     a -= *(f32 *)0x21505C;
