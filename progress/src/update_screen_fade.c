@@ -2,7 +2,7 @@ typedef struct { u32 w0, w1; } GfxW;
 
 s32 point_in_trigger_volume(f32, f32, s32);
 void configure_screen_fade(s32, s32, f32, f32);
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern u8 D_8002C1BD;
 extern u8 D_8002D2B8;
 extern s32 gDefaultFadeStart;
@@ -21,7 +21,7 @@ extern s32 gCurrentLevel;
 extern f32 *gView;
 extern u8 gCurrentFadeColor[];
 extern s32 D_8006A9A0;
-extern s32 D_8006A9A8;
+extern s32 gRequestedFadeMode;
 extern s32 gActiveFadeMode;
 extern s32 D_80075F50;
 extern u8 gFreezeUpdates;
@@ -33,7 +33,7 @@ extern u8 gFreezeUpdates;
  * otherwise the trigger-volume parameter set when the view point is inside
  * a trigger volume, else a default set (mode from D_8006A9A0). The byte
  * flags D_8002C1BD/D_8002D2B8 record which path ran. Then, when fading is
- * enabled (gActiveFadeMode bit 0 clear, D_8002C0F0 bit 6 set, updates not
+ * enabled (gActiveFadeMode bit 0 clear, gSystemFlags bit 6 set, updates not
  * frozen), it appends display-list commands drawing a full-screen fill
  * rectangle in the fade tint (gCurrentFadeColor) over the D_8002D47A/D_8002D47E
  * bounds; otherwise it appends the commands that clear the fade. */
@@ -45,17 +45,17 @@ void update_screen_fade(void) {
         configure_screen_fade(2, 0, 2165.0f, D_002027D0);
         D_8002C1BD = 1;
     } else if (point_in_trigger_volume(gView[0], gView[1], *(s32 *)&gView[2]) != 0) {
-        configure_screen_fade(D_8006A9A8, gTriggerFadeStart, gTriggerFadeEnd, gTriggerFadeColor);
+        configure_screen_fade(gRequestedFadeMode, gTriggerFadeStart, gTriggerFadeEnd, gTriggerFadeColor);
         D_8002D2B8 = 1;
     } else {
         if (D_8006A9A0 == 1) {
-            configure_screen_fade(D_8006A9A8, gDefaultFadeStart, gDefaultFadeEnd, gDefaultFadeColor);
+            configure_screen_fade(gRequestedFadeMode, gDefaultFadeStart, gDefaultFadeEnd, gDefaultFadeColor);
         } else {
             configure_screen_fade(1, gDefaultFadeStart, gDefaultFadeEnd, gDefaultFadeColor);
         }
         D_8002D2B8 = 0;
     }
-    if (!(gActiveFadeMode & 1) && (D_8002C0F0 & 0x40) && gFreezeUpdates == 0) {
+    if (!(gActiveFadeMode & 1) && (gSystemFlags & 0x40) && gFreezeUpdates == 0) {
         GFX(gDisplayListPosLayer0, 0xE3000A01, 0x100000);
         GFX(gDisplayListPosLayer0, 0xE200001C, 0xC8112230);
         GFX(gDisplayListPos, 0xE200001C, 0xC8104A50);

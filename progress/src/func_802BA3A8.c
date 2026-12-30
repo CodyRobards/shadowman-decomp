@@ -1,7 +1,7 @@
 extern char gCameraMatrix[];
 void transformVector(f32, f32, f32, void *, void *);
 extern void *gCameraTargets;
-extern u8 D_80075598[];
+extern u8 gCameraTransform[];
 
 void func_802BA3A8(f32 arg0, f32 arg1, f32 arg2) {
     f32 t[3];

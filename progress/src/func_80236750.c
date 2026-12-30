@@ -21,12 +21,12 @@ extern s32 gCurrentLevel;
 extern s32 gMaxVertexRange;
 extern s32 gTransitionPositions;
 extern s32 gTransitionPoints;
-extern s32 D_8006A9A8;
+extern s32 gRequestedFadeMode;
 
 void func_80236750(void) {
     gCurrentLevel = 0;
     gMaxVertexRange = 0x136;
-    D_8006A9A8 = 0;
+    gRequestedFadeMode = 0;
     gTransitionPoints = 0;
     gTransitionPositions = 0;
     func_80236570();

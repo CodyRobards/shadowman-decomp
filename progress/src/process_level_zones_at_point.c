@@ -1,7 +1,7 @@
 typedef struct { s16 type; s16 id; f32 x0, x1, y0, y1, z0, z1; } LevelZone;
 typedef struct { s32 current; u8 p0[8]; LevelZone *zones; s32 unk10; u8 p1[8]; s16 unk1C; u8 p2[4]; s16 count; } Level;
 extern Level *gCurrentLevel;
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern s32 D_8002D290[];
 extern s32 gActiveModelId;
 extern s32 gNextLevelId;
@@ -33,7 +33,7 @@ void process_level_zones_at_point(f32 x, f32 y, f32 z) {
 
     zoneIndex = 0;
     while (zoneIndex < gCurrentLevel->count) {
-        if (D_8002C0F0 & 0x200) {
+        if (gSystemFlags & 0x200) {
             if ((zone->type >= 0 && zone->type < 4) || zone->type == 6 || zone->type == 5) {
                 sprintf(label, D_2022CC, D_8002D290[zone->type]);
                 draw_world_text((zone->x1 - zone->x0) * 0.5f + zone->x0, (zone->y1 - zone->y0) * 0.5f + zone->y0, (zone->z1 - zone->z0) * 0.5f + zone->z0, label);

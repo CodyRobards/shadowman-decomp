@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80061990;
-extern M2C_UNK D_800619B0;
+extern M2C_UNK gAssetCacheEndNode;
+extern M2C_UNK gAssetCacheStartNode;
 
 void func_80236570(void) {
     M2C_UNK *__base_D_800619B0;
-    __base_D_800619B0 = &D_800619B0;
+    __base_D_800619B0 = &gAssetCacheStartNode;
     M2C_FIELD(__base_D_800619B0, s32 *, 4) = 0;
-    M2C_FIELD(__base_D_800619B0, M2C_UNK **, 0) = &D_80061990;
-    M2C_FIELD(&D_80061990, M2C_UNK **, 4) = __base_D_800619B0;
-    M2C_FIELD(&D_80061990, s32 *, 0) = 0;
+    M2C_FIELD(__base_D_800619B0, M2C_UNK **, 0) = &gAssetCacheEndNode;
+    M2C_FIELD(&gAssetCacheEndNode, M2C_UNK **, 4) = __base_D_800619B0;
+    M2C_FIELD(&gAssetCacheEndNode, s32 *, 0) = 0;
 }
 

@@ -15,7 +15,7 @@ typedef struct { char pad0[0x28]; Elem8023EB4C *dst; } Dest8023EB4C;
 
 void transform_model_row_vertices(s8 *, f32 *, s16, s8 *);
 
-void func_8023EB4C(Dest8023EB4C *arg0, Obj8023EB4C *obj)
+void transform_instance_part_vertices(Dest8023EB4C *arg0, Obj8023EB4C *obj)
 {
     Mtx8023EB4C *mtx = obj->mtx;
     Model8023EB4C *model = obj->model;

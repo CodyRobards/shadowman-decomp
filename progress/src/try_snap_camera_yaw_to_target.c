@@ -23,7 +23,7 @@ extern u8 *gContactGroupState;
 typedef struct { u8 pad[0x90]; u8 *unk_90; } G_C3E58;
 extern G_C3E58 gSweepState;
 extern u8 gCameraMotion[];
-extern f32 D_80075598[];
+extern f32 gCameraTransform[];
 extern V3_C3E58 gExternalMotion;
 
 static inline void rotYZ_C3E58(V3_C3E58 *out, V3_C3E58 *in, f32 (*m)[3]) {
@@ -62,7 +62,7 @@ void try_snap_camera_yaw_to_target(void) {
         ((*(s16 *)(gContactGroupState + 0x176) != 0 && *(s32 *)(gContactGroupState + 0x160) != 0) ||
          (*(s16 *)(gContactGroupState + 0x1CE) != 0 && *(s32 *)(gContactGroupState + 0x1B8) != 0))) {
         __repair_rows: { V3_C3E58 *pdir = &dir;
-        m = (f32 (*)[3])(D_80075598 + 1);
+        m = (f32 (*)[3])(gCameraTransform + 1);
         obj = (Obj_C3E58 *)((u8 *)m - 0x34);
         dir.x = 0.0f;
         dir.y = 0.0f;

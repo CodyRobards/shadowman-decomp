@@ -21,7 +21,7 @@ extern CameraTarget64180 *gCameraTargets;
 extern struct {
     f32 unused;
     f32 matrix[3][3];
-} D_80075598;
+} gCameraTransform;
 extern s32 gFrameTicks;
 extern f32 gCameraPosRate;
 extern s32 gCameraTargetIndex, gCameraShotTicks, gCameraMode;

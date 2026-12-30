@@ -48,7 +48,7 @@ typedef struct {
 extern const LevelInfo gLevels[];
 extern char D_209F38[];
 extern char D_2C0674[];
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern s32 gActiveModelId;
 extern s32 D_800305A0;
 extern s16 gFrameCounters;
@@ -89,7 +89,7 @@ void load_level(s32 levelId) {
     func_80260E74();
     func_802429C0();
     set_level_spawn_data();
-    if (gLevels[levelId].unk1A != -1 && (D_8002C0F0 & 0x20)) {
+    if (gLevels[levelId].unk1A != -1 && (gSystemFlags & 0x20)) {
         load_level_object_records(gLevels[levelId].unkC, gLevels[levelId].unk1A);
     }
     func_802D0850(D_209F38);

@@ -1,34 +1,45 @@
-typedef struct { s32 a, b, c; } Words3;
+typedef struct { s32 x, y, z; } Vec3Words;
 extern void update_water_effects();
-void func_8025368C(s32);
-extern s32 D_20DEA4[];
+void apply_rising_platform_motion(s32);
+extern s32 gImpulseOffsetVec[];
 extern f32 gWaterLevel;
-extern f32 D_80075598[];
-extern s32 D_8007BDD4;
+extern f32 gCameraTransform[];
+extern s32 gActiveRisingPlatform;
 extern f32 gMotionImpulse[];
 
+/**
+ * Refreshes the camera's vertical motion impulse for water/platform contact.
+ *
+ * Snapshots the offset vector at gImpulseOffsetVec, runs the per-frame water
+ * update, and - while gMotionImpulse.y is still zero - first lets a rising
+ * or falling platform the camera is inside of push the impulse up or down by
+ * the frame delta (apply_rising_platform_motion). It then transforms the
+ * snapshot by the camera rotation matrix (gCameraTransform[1..9], the matrix
+ * at gCamera+0x34) and stores gWaterLevel - (camera Y + rotated Y) into
+ * gMotionImpulse.y, i.e. how far the transformed point sits below the water
+ * surface. Three floats before the matrix (cameraMatrix[-3]) is gCameraPosY.
+ */
 void update_water_impulse(void) {
-    Words3 w;
-    f32 sp20[3];
-    f32 *p;
-    f32 s0, s1, s2;
-    Words3 *wp;
+    Vec3Words snapshot;
+    f32 rotated[3];
+    f32 *cameraMatrix;
+    f32 vecX, vecY, vecZ;
+    Vec3Words *snapshotWords;
 
-    *(Words3 *)&w = *(Words3 *)&D_20DEA4[0];
+    *(Vec3Words *)&snapshot = *(Vec3Words *)&gImpulseOffsetVec[0];
     update_water_effects();
     if (gMotionImpulse[1] == 0.0f) {
-        if (D_8007BDD4 != 0) {
-            func_8025368C(D_8007BDD4);
+        if (gActiveRisingPlatform != 0) {
+            apply_rising_platform_motion(gActiveRisingPlatform);
         }
-        wp = &w;
-        p = &D_80075598[1];
-        s0 = *(f32 *)&wp->a;
-        s1 = *(f32 *)&wp->b;
-        s2 = *(f32 *)&wp->c;
-        sp20[0] = s0 * p[0] + s1 * p[1] + s2 * p[2];
-        sp20[1] = s0 * p[3] + s1 * p[4] + s2 * p[5];
-        sp20[2] = s0 * p[6] + s1 * p[7] + s2 * p[8];
-        gMotionImpulse[1] = gWaterLevel - (p[-3] + sp20[1]);
+        snapshotWords = &snapshot;
+        cameraMatrix = &gCameraTransform[1];
+        vecX = *(f32 *)&snapshotWords->x;
+        vecY = *(f32 *)&snapshotWords->y;
+        vecZ = *(f32 *)&snapshotWords->z;
+        rotated[0] = vecX * cameraMatrix[0] + vecY * cameraMatrix[1] + vecZ * cameraMatrix[2];
+        rotated[1] = vecX * cameraMatrix[3] + vecY * cameraMatrix[4] + vecZ * cameraMatrix[5];
+        rotated[2] = vecX * cameraMatrix[6] + vecY * cameraMatrix[7] + vecZ * cameraMatrix[8];
+        gMotionImpulse[1] = gWaterLevel - (cameraMatrix[-3] + rotated[1]);
     }
 }
-

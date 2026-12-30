@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void *find_object_by_id(s32, s32);                      /* extern */
 s32 stream_read_color24(s32);                             /* extern */
 s16 stream_read_s16(s32);                             /* extern */
-extern M2C_UNK D_8002C0F0;
+extern M2C_UNK gSystemFlags;
 extern f32 D_8002D2C0;
 extern f32 D_8002D2C4;
 extern f32 gLightDirX;
@@ -66,7 +66,7 @@ void stream_lighting_and_fade_data(s32 objectId) {
     gDirectionalLightColor = stream_read_color24(gLevelStream);
     gAmbientColor = stream_read_color24(gLevelStream);
     D_8005EA10 = stream_read_color24(gLevelStream);
-    M2C_FIELD(&D_8002C0F0, f32 *, 4) = (f32) stream_read_s16(gLevelStream);
+    M2C_FIELD(&gSystemFlags, f32 *, 4) = (f32) stream_read_s16(gLevelStream);
     D_8006A9A0 = (s32) stream_read_s16(gLevelStream);
     gDefaultFadeColor = stream_read_color24(gLevelStream);
     gDefaultFadeStart = (f32) stream_read_s16(gLevelStream);

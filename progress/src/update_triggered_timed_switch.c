@@ -21,8 +21,14 @@ void playSound(s32, void *, s32);
 extern s32 D_8002D4B4;
 extern f32 gFrameDelta;
 
-void func_8025B2F0(Arg8025B2F0 *arg0) {
-    Obj8025B2F0 *obj = arg0->obj;
+/**
+ * Update a triggered, timed switch object: state 0 drives its output flag low and, on trigger flag 3
+ * with D_8002D4B4==1, plays sound -1 and enters state 1; state 1 drives the flag high and, on trigger
+ * 3 with D_8002D4B4==0, enters timed state 2; state 2 counts down by gFrameDelta and on expiry plays
+ * sound 0x1D2 and returns to state 0.
+ */
+void update_triggered_timed_switch(Arg8025B2F0 *entry) {
+    Obj8025B2F0 *obj = entry->obj;
     Data8025B2F0 *data = obj->data;
     s32 *flag = obj->flag;
 

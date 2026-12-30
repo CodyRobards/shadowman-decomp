@@ -23,7 +23,7 @@ void update_spawn_nodes();
 void update_effect_nodes();
 void render_frame_sprites_and_effect_overlay();
 extern Entry gLevels[];
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern s16 gScreenWidth;
 extern s16 gScreenHeight;
 extern u8 D_8002C1BD;
@@ -55,7 +55,7 @@ void update_frame_phase2(void) {
     if (gFreezeUpdates == 0) {
         collect_and_emit_active_object(find_object_by_id(gObjectList, gActiveModelId));
     }
-    if (!(D_8002C0F0 & 0x8000)) {
+    if (!(gSystemFlags & 0x8000)) {
         if (D_8002C1BD) {
             GFX(0xE200001C, 0xC8112078);
         } else {

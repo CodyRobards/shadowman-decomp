@@ -17,7 +17,7 @@ s32 build_view_matrix();
 s32 alloc_fixed_matrix();
 LGfx *alloc_display_list();
 s32 func_802234F4();
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern LGfx *gDisplayListPosLayer0;
 extern LGfx *gDisplayListPos;
 extern LGfx *gDisplayListPosLayer2;
@@ -43,7 +43,7 @@ void draw_model_with_view_matrix(LObj *obj, u8 mode)
   s32 fixedMatrix;
   LGfx *gfxCursor;
 
-  if (!(D_8002C0F0 & 4)) {
+  if (!(gSystemFlags & 4)) {
     return;
   }
   if (rec->flags.w & 0x7F) {

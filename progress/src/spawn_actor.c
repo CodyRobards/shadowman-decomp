@@ -103,11 +103,11 @@ s32 find_level_spawn_arg(Vec3 *);
 void *read_streamed_entry_table(void *, s16);
 void func_80274A3C(Ai2830 *);
 void func_802BA2CC(Ai2830 *, Obj2830 *);
-void func_802D2EA4(void *);
+void apply_selected_effect_transform(void *);
 extern const u8 D_212038[];
 extern const Type2830 gWeaponInfo[];
 extern u8 D_276424[];
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern u16 D_80030C52;
 extern u8 gGameArchive[];
 extern void *D_8004EC90[];
@@ -159,7 +159,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     mask &= 0x7FF;
     if (mask != 0) {
         n = get_state_value(3) / 100;
-        if (!(mask & (1 << (n / 10))) && !(D_8002C0F0 & 0x1000)) {
+        if (!(mask & (1 << (n / 10))) && !(gSystemFlags & 0x1000)) {
             return NULL;
         }
     }
@@ -170,7 +170,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     obj->unk24.y = pos->y;
     obj->unk24.z = pos->z;
     if (type == 0x1D) {
-        func_802D2EA4(obj);
+        apply_selected_effect_transform(obj);
     }
     obj->unk18.x = rot->x;
     obj->unk18.y = rot->y;

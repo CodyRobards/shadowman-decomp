@@ -13,7 +13,7 @@ extern s32 gInputHeld, D_800458C8, gFrameTicks, gActiveModel, gTraceResult, gTra
 extern s32 gActorSlots[];
 extern Collision gSweepState;
 extern Player gCameraMotion;
-extern char gCamera[], D_80075598[];
+extern char gCamera[], gCameraTransform[];
 extern Vec3 gCameraPos;
 
 void start_motion(void *, Player *, s32, s32, s32, s32);
@@ -129,7 +129,7 @@ void func_802CB1D8(void) {
     }
 
     if (gInputHeld & 1) {
-        f32 (*matrix)[3] = (f32 (*)[3])(D_80075598 + 4);
+        f32 (*matrix)[3] = (f32 (*)[3])(gCameraTransform + 4);
         Vec3 *start = (Vec3 *)((u8 *)matrix - 0x10);
         Model *model = (Model *)((u8 *)matrix - 0x34);
         f32 z = *(f32 *)0x2186A0;

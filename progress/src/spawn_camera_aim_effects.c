@@ -26,7 +26,7 @@ extern s32 gAltViewActive;
 extern CameraMotionHeader gCameraMotion;
 extern u8 gCamera[];
 extern u8 gCameraPos[];
-extern CameraMatrixHolder D_80075598;
+extern CameraMatrixHolder gCameraTransform;
 extern AimVec3 gAimTargetPoint;
 extern s32 gAimTargets[];
 
@@ -81,7 +81,7 @@ void spawn_camera_aim_effects(s32 slot) {
         velocity.z *= speed;
     } else {
         {
-            f32 (*matrix)[3] = D_80075598.m;
+            f32 (*matrix)[3] = gCameraTransform.m;
             AimVec3 *src = &forwardVec;
             f32 x = src->y * matrix[0][1] + src->z * matrix[0][2];
             f32 y = src->y * matrix[1][1] + src->z * matrix[1][2];

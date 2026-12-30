@@ -8,7 +8,7 @@ extern CameraPoint gCamera;
 extern void *gCollisionBoxListHead;
 extern s32 gLevelId;
 extern s32 gCameraPos;
-extern PlatformActor *D_8007BDD4;
+extern PlatformActor *gActiveRisingPlatform;
 void func_802534E0(PlatformActor *, PlatformBounds *);
 void *func_8023904C(void);
 void *func_80239174(void *, PlatformBounds *, s32, s32, s32);
@@ -26,7 +26,7 @@ s32 point_inside_box(f32, f32, f32, PlatformBounds *);
  * recorded Y + offset (playing sound 0xF0 on level 9). States 3/4
  * move the platform and its bounds by gFrameDelta until the target
  * height, recompute the bounds on arrival, and record this actor in
- * D_8007BDD4 while the camera point is inside the bounds.
+ * gActiveRisingPlatform while the camera point is inside the bounds.
  */
 void update_rising_platform(PlatformActor *platform) {
     PlatformObject *platformObj = platform->obj;
@@ -83,7 +83,7 @@ void update_rising_platform(PlatformActor *platform) {
             func_802534E0(platform, &platformData->bounds);
         }
         if (point_inside_box(gCamera.x, gCamera.y - *(f32 *)0x203394, gCamera.z, &platformData->bounds)) {
-            D_8007BDD4 = platform;
+            gActiveRisingPlatform = platform;
         }
         break;
     case 4:
@@ -95,7 +95,7 @@ void update_rising_platform(PlatformActor *platform) {
             func_802534E0(platform, &platformData->bounds);
         }
         if (point_inside_box(gCamera.x, gCamera.y - *(f32 *)0x203394, gCamera.z, &platformData->bounds)) {
-            D_8007BDD4 = platform;
+            gActiveRisingPlatform = platform;
         }
         break;
     }

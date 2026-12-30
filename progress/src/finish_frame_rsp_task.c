@@ -14,7 +14,7 @@ extern Gfx *gDisplayListPosLayer0;
 extern Gfx *gDisplayListPos;
 extern u32 gDisplayListLayer2Start;
 extern u32 gDisplayListLayer1Start;
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern s32 D_80075F50;
 extern RspTask D_8002C1C0[];
 extern s32 gFrameBufferIndex;
@@ -33,7 +33,7 @@ s32 alloc_display_list(s32);
 /**
  * Finishes a frame: appends end/branch display-list commands closing layers 2, 1 and 0, allocates one
  * more display-list chunk, then fills the current frame buffer's RSP task (aligned DRAM stack, boot
- * ucode and either the alternate microcode/data pair (flags D_8002C0F0&2 or D_80075F50&0x10) or the
+ * ucode and either the alternate microcode/data pair (flags gSystemFlags&2 or D_80075F50&0x10) or the
  * default pair, the frame display-list pointer/size, and the aligned yield buffer with size 0xC00).
  * Called at the end of frame rendering. Task fields are 32-bit RSP/DRAM addresses, hence uintptr_t.
  */
@@ -53,7 +53,7 @@ void finish_frame_rsp_task(void)
   task->dram_stack = ((u32)(uintptr_t)D_8005342F >> 4) << 4;
   task->ucode_boot = (u32)(uintptr_t)D_80046560;
   task->ucode_boot_size = (u32)((uintptr_t)D_80046630 - (uintptr_t)D_80046560);
-  if ((D_8002C0F0 & 2) || (D_80075F50 & 0x10)) {
+  if ((gSystemFlags & 2) || (D_80075F50 & 0x10)) {
     task->ucode = (u32)(uintptr_t)D_800487E0;
     task->ucode_data = (u32)(uintptr_t)D_8004A050;
   } else {

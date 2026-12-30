@@ -2,7 +2,7 @@ extern s32 tick_countdown_timer(void *);
 extern s32 flag_is_set(s32);
 extern s32 set_flag(s32);
 extern void complete_state_transition(void *);
-s32 func_80245458(void *arg0) {
+s32 step_timed_actor_state(void *arg0) {
     s32 v = *(s32 *)((u8 *)arg0 + 8);
     switch ((u32)v) {
     case 1:

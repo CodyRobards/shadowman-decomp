@@ -134,13 +134,13 @@ typedef struct {
     s8 slot;
 } FrameActor;
 extern FrameActor gCamera;
-extern M2C_UNK D_80075598;
+extern M2C_UNK gCameraTransform;
 extern s32 gUnderwater;
 extern s32 D_80075F50;
 extern FrameVec D_8007BDA8;
 extern FrameVec gPrevCameraPos;
 extern FrameVec D_8007BDC8;
-extern s32 D_8007BDD4;
+extern s32 gActiveRisingPlatform;
 extern void *gAimTargets;
 extern void *D_8007BDEC;
 extern s32 D_8007BDF4;
@@ -560,7 +560,7 @@ block_19:
                 } while (var_v1 < M2C_FIELD(&gFrameCounters, s32 *, 4));
             }
             func_802683B0();
-            D_8007BDD4 = 0;
+            gActiveRisingPlatform = 0;
             gPrevInputHeld = D_8002D422;
             gQueuedInput = D_8002D426;
         }
@@ -645,7 +645,7 @@ block_19:
             } else {
                 D_80044E94 = 0.0f;
             }
-            var_s1_2 = (u8 *)&D_80075598 + 4;
+            var_s1_2 = (u8 *)&gCameraTransform + 4;
             var_s0_3 = var_s1_2;
             push_view_matrix((f32 *)var_s0_3);
             temp_s2 = (f32 *)(var_s0_3 - 0x34);
@@ -691,7 +691,7 @@ block_19:
                     }
                 }
             }
-            var_s0_4 = (u8 *)&D_80075598 + 4;
+            var_s0_4 = (u8 *)&gCameraTransform + 4;
             pop_view_matrix(var_s0_4);
             ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->r = ((struct { u8 r; u8 g; u8 b; } *)&gBaseDirectionalLightColor)->r;
             ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->g = ((struct { u8 r; u8 g; u8 b; } *)&gBaseDirectionalLightColor)->g;

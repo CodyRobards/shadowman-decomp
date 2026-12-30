@@ -13,7 +13,7 @@ extern s32 D_8002DBE8;
 extern s32 gFrameTicks;
 extern s32 gActiveModel;
 extern s32 gInputHeld;
-extern u8 D_80075598[];
+extern u8 gCameraTransform[];
 extern u8 gCameraPos[];
 extern u8 gCamera[];
 extern u8 gCameraMotion[];

@@ -20,7 +20,7 @@ void emit_othermode_layer0(s32);
 void emit_othermode_layer1(s32);
 void emit_othermode_layer2(s32);
 void apply_vertex_lighting(void *);
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern Gfx224 *gDisplayListPosLayer0;
 extern Gfx224 *gDisplayListPos;
 extern Gfx224 *gDisplayListPosLayer2;
@@ -41,7 +41,7 @@ void build_transition_display_lists(Obj224 *arg0, u8 arg1) {
 
     Rec224 *rec = arg0->rec;
 
-    if (!(D_8002C0F0 & 4)) {
+    if (!(gSystemFlags & 4)) {
         return;
     }
     verts = rec->verts;

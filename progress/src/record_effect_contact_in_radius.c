@@ -22,7 +22,13 @@ extern s32 gEffectContactIndex;
 extern Vec3_793C gEffectContactPos;
 extern Src793C *gCurEffectOwner;
 
-void func_802A793C(s32 arg0, Obj793C *arg1)
+/**
+ * If the current effect owner is active and an object's position is within its radius, records the
+ * owner's position as the latest effect contact and appends a type-2 contact entry (owner id supplied
+ * by the caller) to gEffectContacts, up to 10 entries. Called through a pointer/table during effect
+ * collision sweeps.
+ */
+void record_effect_contact_in_radius(s32 arg0, Obj793C *arg1)
 {
   Src793C *src;
   f32 dx;

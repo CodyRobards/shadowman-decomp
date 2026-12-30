@@ -40,7 +40,7 @@ typedef struct {
 } InstanceObject;
 /* One placed instance of a model: per-part matrices at +0x40, the model
  * info table at +0x48, and source element data at +0x4C (consumed by
- * func_8023EB4C when nonzero). */
+ * transform_instance_part_vertices when nonzero). */
 typedef struct {
     u8 pad0[0x40];
     u8 *matrices;
@@ -64,7 +64,7 @@ void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
 void multiply_3x4_matrices(f32 *, void *, void *);
 s32 transform_and_clip_vertices(u16, void *, u16, s16 *);
-void func_8023EB4C(void *, void *);
+void transform_instance_part_vertices(void *, void *);
 void func_802BD278(void);
 
 /**
@@ -126,7 +126,7 @@ void build_transition_lists_for_instance(InstanceObject *obj, InstanceData *inst
                 clipAndMask &= 0xFFFD;
             }
             if (inst->srcElems != 0) {
-                func_8023EB4C(gActiveModel, inst);
+                transform_instance_part_vertices(gActiveModel, inst);
             }
             if (gActiveModel->flags & 8) {
                 build_instance_vertex_lights((u8 *) obj);

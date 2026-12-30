@@ -12,20 +12,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8010B764();
+s32 advance_weapon_model_sequence();
 s32 func_8010B900();
 s32 apply_weapon_model();
 extern char gLevels[];
 extern char gWeaponInfo[];
-extern char D_800273F8[];
-extern char D_80027400[];
-extern char D_80027408[];
+extern char gWeaponModelSeqTableHigh[];
+extern char gWeaponModelSeqTableMid[];
+extern char gWeaponModelSeqTableLow[];
 extern s32 gLevelId;
 extern void *gActor;
 
 typedef struct { char pad[8]; s16 val; } S_209890;
 
-void func_8010B800(void *arg0) {
+void update_weapon_model_sequence(void *arg0) {
     char *__base_D_800273F8;
     char *__base_D_212078;
     s16 temp_v1;
@@ -45,15 +45,15 @@ void func_8010B800(void *arg0) {
         }
         temp_v1 = M2C_FIELD(gActor, s16 *, 0x5A);
         if (temp_v1 >= 0x50) {
-            __base_D_800273F8 = D_800273F8;
-            func_8010B764(arg0, (__base_D_800273F8));
+            __base_D_800273F8 = gWeaponModelSeqTableHigh;
+            advance_weapon_model_sequence(arg0, (__base_D_800273F8));
             return;
         }
         if (temp_v1 >= 0x3C) {
-            func_8010B764(arg0, D_80027400);
+            advance_weapon_model_sequence(arg0, gWeaponModelSeqTableMid);
             return;
         }
-        func_8010B764(arg0, D_80027408);
+        advance_weapon_model_sequence(arg0, gWeaponModelSeqTableLow);
     }
 }
 

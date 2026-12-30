@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 weight[3]; } Weights;
 typedef struct { u8 unk0; u8 flag1; u8 pad2[2]; f32 x; f32 y; f32 z; u8 pad10[0x110]; Weights *weights; } WeightedActor;
 typedef struct { s32 unk0; f32 m[9]; } G80075598;
-extern G80075598 D_80075598;
+extern G80075598 gCameraTransform;
 extern char D_800314B0[];
 extern char D_800314F4[];
 extern char D_80031544[];
@@ -62,7 +62,7 @@ char *pick_weighted_candidate_entry_facing(WeightedActor *actor) {
             break;
         case 1:
             append_candidate_entry(candidates, D_800316C8, &candidateCount);
-            transformVector(0.0f, 0.0f, 1.0f, &forward, D_80075598.m);
+            transformVector(0.0f, 0.0f, 1.0f, &forward, gCameraTransform.m);
             if (forward.x * actor->x + forward.z * actor->z < 0.0f || randomNext() % 8 == beyondRange) {
                 append_candidate_entry(candidates, D_80031730, &candidateCount);
             }

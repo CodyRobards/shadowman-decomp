@@ -61,7 +61,7 @@ extern Transition *D_80075510;
 extern u8 gMode2Camera[];
 extern u8 gCameraMotion[];
 extern u8 gCamera[];
-extern u8 D_80075598[];
+extern u8 gCameraTransform[];
 extern u8 gSaveMenuState[];
 extern TransitionVector gCameraPos;
 inline static u8 *inline_fn()

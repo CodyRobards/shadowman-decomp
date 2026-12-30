@@ -4,7 +4,7 @@ extern s32 gUnderwater;
 extern s32 D_8007BE5C;
 void transform_vec3(void *, void *, void *);
 void func_802478C0(void *, void *);
-void func_8024E094(void);
+void maybe_add_camera_shake_at_object(void);
 
 void func_80247948(void *arg0) {
     f32 v[3];
@@ -12,7 +12,7 @@ void func_80247948(void *arg0) {
     char *s0 = *(char **)((char *)arg0 + 8);
     void *s1 = *(void **)(s0 + 0x6C);
     if (gUnderwater != 0) {
-        func_8024E094();
+        maybe_add_camera_shake_at_object();
     }
     if (D_8007BE5C != 0) {
         v[0] = gCamera.x - *(f32 *)(s0 + 0x24);

@@ -82,7 +82,7 @@ void update_actor_ground_contact(void);
 void get_actor_yaw_difference();
 void func_8010C0E8();
 void update_script_actor_line_of_sight_yaw();
-void func_8010B800();
+void update_weapon_model_sequence();
 s32 func_8010BABC();
 void func_8010D1A0();
 void append_candidate_entry();
@@ -194,7 +194,7 @@ void func_80278130(void)
             func_8010C0E8(D_8007B0C0);
             update_script_actor_line_of_sight_yaw(D_8007B0C0);
         }
-        func_8010B800(D_8007B0C0);
+        update_weapon_model_sequence(D_8007B0C0);
         temp_a1 = gActor->mode;
         if (temp_a1 == 0 || temp_a1 == 0xE) {
             goto dispatch;

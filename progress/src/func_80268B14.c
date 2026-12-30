@@ -16,7 +16,7 @@ typedef struct {
 
 extern S80075AA8 gLevelGaugeState;
 extern u8 gMenuArchive[];
-extern u8 D_800756A0[];
+extern u8 gLevelGaugeFrameBuffers[];
 extern u8 D_8007DB84;
 s32 func_8022EFF4();
 void func_80268AC0();
@@ -54,7 +54,7 @@ s32 func_80268B14(f32 arg0, f32 arg1, s32 arg2, u8 arg3) {
     p->unk18[3].unk0 = 1;
     p->unk18[3].unk4 = 0xB4;
     setMem(p->unk40, 0, 0x28);
-    setMem(D_800756A0, 0, 0x400);
+    setMem(gLevelGaugeFrameBuffers, 0, 0x400);
     return 1;
 }
 

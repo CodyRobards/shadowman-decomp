@@ -61,7 +61,7 @@ extern s32 gCameraEffectSounds[];
 extern MotionModel gCameraMotion;
 extern CameraObject gCamera;
 extern char gCameraPos[];
-extern Matrix3 D_80075598;
+extern Matrix3 gCameraTransform;
 extern s32 gUnderwater;
 extern Vec3 gAimTargetPoint;
 extern s32 gAimTargets[];
@@ -142,7 +142,7 @@ void update_camera_effect(s32 slot)
     if (gUnderwater == 0)
   {
     Vec3 *src = &dir;
-    m = D_80075598.matrix;
+    m = gCameraTransform.matrix;
     vel.x = (src->y * m[0][1]) + (src->z * m[0][2]);
     vel.y = (src->y * m[1][1]) + (src->z * m[1][2]);
     vel.z = (src->y * m[2][1]) + (src->z * m[2][2]);

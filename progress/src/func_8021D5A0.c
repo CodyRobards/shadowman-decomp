@@ -53,7 +53,7 @@ extern s32 D_1007A0;
 extern const char D_200000[], D_20002C[], D_200038[];
 extern VideoConfig gActionButtonPresets[], gActionButtonMap;
 extern u8 D_80000326;
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern s32 gViewport, D_8002C120;
 extern u16 gScreenWidth, gScreenHeight;
 extern s32 D_8002C1B8;
@@ -136,7 +136,7 @@ void func_8021D5A0(void)
         func_8022FAE8();
         func_80230AA0();
 
-        if (D_8002C0F0 & 1) {
+        if (gSystemFlags & 1) {
             u32 time;
             s32 rate;
             if (gCameraModeIndex == 2 || gCameraModeIndex == 5 || gCameraModeIndex == 4) {
@@ -158,10 +158,10 @@ void func_8021D5A0(void)
             draw_centered_text(&D_1007A0, debug.position, 0x14, 0xFF, 0xFF, 0xFF, 0xFF);
         }
 
-        if (D_8002C0F0 & 0x400) {
+        if (gSystemFlags & 0x400) {
             func_80246710();
         }
-        if (D_8002C0F0 & 0x10) {
+        if (gSystemFlags & 0x10) {
             func_8010798C(&debug.stats);
             sprintf(debug.timing, D_200038, debug.stats.values[2], debug.stats.values[1]);
             draw_string_at(&D_1007A0, debug.timing, 0x14, 0xB4, 0xFF, 0xFF, 0xFF, 0xFF);

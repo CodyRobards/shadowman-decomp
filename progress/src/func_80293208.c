@@ -65,7 +65,7 @@ extern char gParticleVelBase[];
 extern void *gView;
 extern char gCameraMotion[];
 extern char gCameraPos[];
-extern char D_80075598[];
+extern char gCameraTransform[];
 extern s32 D_8007B2CC;
 extern void *D_8007B2D0;
 extern s32 D_8007B2D4;
@@ -249,7 +249,7 @@ void func_80293208(void *arg0) {
             } while (var_a0 != NULL);
         }
         if (D_8007B2D0 != NULL) {
-            temp_s0 = D_80075598 + 4;
+            temp_s0 = gCameraTransform + 4;
             M2C_FIELD(M2C_FIELD(D_8007B2D0, void **, 0x64), u16 *, 0x3C) = 0xFFF7;
             transform_vec_by_matrix(&D_80036968, &spF8, temp_s0);
             var_s4 = 0;

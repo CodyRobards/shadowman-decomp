@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_802365B8();
+s32 acquire_cached_asset_entry();
 extern char D_2CF620[];
 
 void func_80232DB4(s32 arg0, s32 arg1) {
-    func_802365B8(arg0, arg1, D_2CF620);
+    acquire_cached_asset_entry(arg0, arg1, D_2CF620);
 }

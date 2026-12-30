@@ -2,33 +2,41 @@ extern s32 gActiveModelId;
 extern s32 *gExtraObjectListIds;
 extern void **gTeamListHeads;
 
-void for_each_object(void (*arg0)(void *, void *)) {
-    void *p;
-    s32 *s;
-    void *next;
-    void *cb;
+/**
+ * Walks the active team's object list (list head gTeamListHeads[gActiveModelId],
+ * next pointer at +0), calling callback(object, linkedObject) for each object
+ * whose linked pointer at +8 is non-NULL, then repeats over the extra lists
+ * listed for the team in gExtraObjectListIds (8 ids per team, terminated by -1),
+ * this time only calling back when the linked object's flags word at +0x7E has
+ * bit 0x20 set.
+ */
+void for_each_object(void (*callback)(void *, void *)) {
+    void *object;
+    s32 *extraListIds;
+    void *nextObject;
+    void *linkedObject;
 
-    p = *(void **)gTeamListHeads[gActiveModelId];
-    while (p != NULL) {
-        cb = *(void **)((u8 *)p + 8);
-        next = *(void **)p;
-        if (cb != NULL) {
-            arg0(p, cb);
+    object = *(void **)gTeamListHeads[gActiveModelId];
+    while (object != NULL) {
+        linkedObject = *(void **)((u8 *)object + 8);
+        nextObject = *(void **)object;
+        if (linkedObject != NULL) {
+            callback(object, linkedObject);
         }
-        p = next;
+        object = nextObject;
     }
     {
-        s32 i;
-        s = gExtraObjectListIds + (gActiveModelId << 3);
-        for (i = 0; s[i] != -1; i++) {
-            p = *(void **)gTeamListHeads[s[i]];
-            while (p != NULL) {
-                cb = *(void **)((u8 *)p + 8);
-                next = *(void **)p;
-                if (cb != NULL && (*(u16 *)((u8 *)cb + 0x7E) & 0x20)) {
-                    arg0(p, cb);
+        s32 listIndex;
+        extraListIds = gExtraObjectListIds + (gActiveModelId << 3);
+        for (listIndex = 0; extraListIds[listIndex] != -1; listIndex++) {
+            object = *(void **)gTeamListHeads[extraListIds[listIndex]];
+            while (object != NULL) {
+                linkedObject = *(void **)((u8 *)object + 8);
+                nextObject = *(void **)object;
+                if (linkedObject != NULL && (*(u16 *)((u8 *)linkedObject + 0x7E) & 0x20)) {
+                    callback(object, linkedObject);
                 }
-                p = next;
+                object = nextObject;
             }
         }
     }

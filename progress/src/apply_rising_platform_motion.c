@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern f32 gFrameDelta;
 extern M2C_UNK gMotionImpulse;
 
-void func_8025368C(void *arg0) {
+void apply_rising_platform_motion(void *arg0) {
     s32 temp_v1;
 
     if (arg0 != NULL) {

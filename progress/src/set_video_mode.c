@@ -11,7 +11,7 @@ typedef struct
 extern VidMode gVideoModeSizes[];
 extern u8 gResolutionViModeMap[];
 extern VidRegs gOsViModes[];
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 typedef struct { s16 vscale[4]; s16 vtrans[4]; } Vp;
 extern Vp gViewport;
 extern u16 gScreenWidth;
@@ -58,11 +58,11 @@ void set_video_mode(s32 videoMode)
   s32 nextBufferIndex;
   if (videoMode == 1)
   {
-    D_8002C0F0 |= 0x8000;
+    gSystemFlags |= 0x8000;
   }
   else
   {
-    D_8002C0F0 &= ~0x8000;
+    gSystemFlags &= ~0x8000;
   }
   previousMode = gCurrentVideoMode; gCurrentVideoMode = videoMode; modeChanged = previousMode != videoMode;
   if (modeChanged)
@@ -86,7 +86,7 @@ void set_video_mode(s32 videoMode)
     osWritebackDCacheAll();
     apply_vi_mode(gCurrentViMode);
     viFeatures = 0x42;
-    if (D_8002C0F0 & 0x8000)
+    if (gSystemFlags & 0x8000)
     {
       viFeatures = 0xC2;
     }

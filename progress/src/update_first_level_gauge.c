@@ -2,14 +2,14 @@ typedef struct { char pad0[0x14]; s32 f14; s32 f18; s32 f1C; char pad20[0x20]; s
 extern S8026 gLevelGaugeState;
 extern s32 gFirstGaugeMode;
 s32 func_80268FE4(void);
-s32 func_802690B4(void);
+s32 draw_first_level_gauge(void);
 
 /**
  * Updates the first level-gauge HUD element (flags bit 1), called by update_level_gauges. When any of
  * the element's value slots is nonzero or the element is disabled in flags, the slots for the selected
  * variant are cleared, active is set and timer is reset to 180 frames; otherwise the timer counts down
  * and active clears when it expires. A NULL context selects slots value0-value2 and draw routine
- * func_80268FE4; a non-NULL context selects value0/1/3/4/5 and func_802690B4. The selected draw
+ * func_80268FE4; a non-NULL context selects value0/1/3/4/5 and draw_first_level_gauge. The selected draw
  * routine runs when gFirstGaugeMode is 1. Always returns 1.
  */
 s32 update_first_level_gauge(void *a0) {
@@ -48,7 +48,7 @@ n:
 m:
             gLevelGaugeState.f18 = 1;
         }
-        if (gFirstGaugeMode == 1) func_802690B4();
+        if (gFirstGaugeMode == 1) draw_first_level_gauge();
     }
     return 1;
 }

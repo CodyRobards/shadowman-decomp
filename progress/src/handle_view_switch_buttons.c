@@ -1,7 +1,7 @@
 s32 screen_fade_active();
 extern char D_228A8C[];
 extern char D_25EB34[];
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern s8 gCurrentViewChanged;
 extern s32 gInputPressed;
 extern s16 gCameraMotionsBlockingViewSwitch;
@@ -31,7 +31,7 @@ void handle_view_switch_buttons(void)
   s16 *blockedMotion;
   u32 index;
   int currentMotionId;
-  if ((D_8002C0F0 & 0x800) && (D_800590C4 & 0x8000))
+  if ((gSystemFlags & 0x800) && (D_800590C4 & 0x8000))
   {
     D_80031211 ^= 1;
   }

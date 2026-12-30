@@ -15,7 +15,7 @@ extern s32 D_2178CC[];
 extern Triple gAimEffectAnchor0;
 extern Triple gAimEffectAnchor1;
 extern s32 gCameraMotion[];
-extern s32 D_80075598[];
+extern s32 gCameraTransform[];
 extern f32 D_0020DEEC;
 inline static float inline_fn(Triple *arg0, f32 *arg1)
 {
@@ -61,7 +61,7 @@ void spawn_camera_motion_aim_effect(s32 arg0)
 
   }
 
-  temp = (f32 *) (((u8 *) D_80075598) + 4);
+  temp = (f32 *) (((u8 *) gCameraTransform) + 4);
   m = temp;
   ((f32 *) (&t))[0] = 0;
   ((f32 *) (&t))[2] = 0;

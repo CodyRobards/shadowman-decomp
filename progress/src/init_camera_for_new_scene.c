@@ -6,7 +6,7 @@ s32 init_viewport_rect(s32 *, f32, f32, f32, f32, f32, f32);
 s32 start_motion(s32 *, s32 *, s32, s32, s32, s32);
 s32 set_slot_actor();
 extern s32 D_2D6340;
-extern s32 D_8002C0F0;
+extern s32 gSystemFlags;
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern s8 gCurrentViewChanged;
@@ -99,7 +99,7 @@ s32 init_camera_for_new_scene(void) {
     set_slot_actor(-1, 1);
     start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 0);
     start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 1);
-    init_viewport_rect(&D_8007C140, 0.0f, 0.0f, (f32) gScreenWidth, (f32) gScreenHeight, (*(f32 *)((s8 *)&D_8002C0F0 + 4)), *(f32 *)0x218A48);
+    init_viewport_rect(&D_8007C140, 0.0f, 0.0f, (f32) gScreenWidth, (f32) gScreenHeight, (*(f32 *)((s8 *)&gSystemFlags + 4)), *(f32 *)0x218A48);
     sceneState = (void *)((s8 *)&D_8007C140 - 0x1E8);
     (*(s16 *)((s8 *)D_80075510 + 0x16)) = 1;
     (*(s8 *)((s8 *)sceneState + 0x388)) = 1;

@@ -12,7 +12,7 @@ typedef struct {
 
 extern Table8010EE1C gCameraMotion;
 extern f32 gCameraPos;
-void func_8010EBD4(void *arg0, void *arg1, void *arg2, void *arg3);
+void build_extruded_triangle_planes(void *arg0, void *arg1, void *arg2, void *arg3);
 s32 func_8010ED48(void *arg0, void *arg1, f32 arg2);
 
 s32 func_8010EE1C(void *arg0, void *arg1, void *arg2)
@@ -22,7 +22,7 @@ s32 func_8010EE1C(void *arg0, void *arg1, void *arg2)
     s32 i;
     Record8010EE1C *rec;
 
-    func_8010EBD4(arg0, arg1, arg2, sp20);
+    build_extruded_triangle_planes(arg0, arg1, arg2, sp20);
     if (func_8010ED48(sp20, &gCameraPos, 100.0f) & 0xFF) {
         i = gCameraMotion.count;
         rec = gCameraMotion.records;

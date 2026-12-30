@@ -169,7 +169,7 @@ u8 func_8026F8FC(void);
 void get_actor_yaw_difference(void);
 void func_8010C0E8(Ent *);
 void update_script_actor_line_of_sight_yaw(Ent *);
-void func_8010B800(Ent *);
+void update_weapon_model_sequence(Ent *);
 s16 func_8010BABC(u16);
 u32 randomNext(void);
 void func_8010D1A0(Ent *);
@@ -244,7 +244,7 @@ void func_80282AB0(void) {
         func_8010C0E8(D_8007B1A0);
         update_script_actor_line_of_sight_yaw(D_8007B1A0);
     }
-    func_8010B800(D_8007B1A0);
+    update_weapon_model_sequence(D_8007B1A0);
     v = gActor->m3B;
     if (v != 0 && v != 0xE && v != 0xD) {
         s = func_8010BABC(3);

@@ -9,7 +9,7 @@ extern char D_218584[];
 extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
-extern char D_80075598[];
+extern char gCameraTransform[];
 extern char D_80075F58[];
 typedef struct { f32 x; s32 y; s32 z; } Vec3Raw;
 void func_802C8B24(void)

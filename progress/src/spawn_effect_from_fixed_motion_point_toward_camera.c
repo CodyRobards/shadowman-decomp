@@ -7,7 +7,7 @@ extern char *gBody;
 extern char gCamera[];
 extern s32 D_8007AF84;
 extern char *gActor;
-void func_8028D4D4(void)
+void spawn_effect_from_fixed_motion_point_toward_camera(void)
 {
   V3 out;
   V3 off;

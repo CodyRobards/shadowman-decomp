@@ -1,30 +1,30 @@
 s32 *memBlockAllocZeroed(s32, s32, s32);
-extern s32 D_80061990;
-extern s32 *D_80061994;
-extern s32 D_800619B0;
+extern s32 gAssetCacheEndNode;
+extern s32 *gAssetCacheLastEntry;
+extern s32 gAssetCacheStartNode;
 
 typedef struct Node Node;
 struct Node { Node *next; Node *prev; s32 pad8; s32 callback; s32 arg0; s16 arg1; u16 refs; };
-s32 *func_802365B8(s32 arg0, s32 arg1, void (*arg2)(s32 *)) {
+s32 *acquire_cached_asset_entry(s32 arg0, s32 arg1, void (*arg2)(s32 *)) {
     s32 *temp_v0;
     Node *var_s0;
     s32 *var_v0;
     s32 var_v1;
 
-    var_s0 = (Node *)D_80061994;
+    var_s0 = (Node *)gAssetCacheLastEntry;
     var_v1 = 0;
-    if (var_s0 != (Node *)&D_800619B0) {
+    if (var_s0 != (Node *)&gAssetCacheStartNode) {
         for (;;) {
             if (var_s0->callback == (s32)arg2 && var_s0->arg0 == arg0 && var_s0->arg1 == arg1) var_v1 = 1;
             else {
               var_s0 = var_s0->prev;
-              if (var_s0 != (Node *)&D_800619B0) continue;
+              if (var_s0 != (Node *)&gAssetCacheStartNode) continue;
             }
             break;
         }
     }
     if (var_v1 == 0) {
-        var_s0 = (Node *)&D_80061990;
+        var_s0 = (Node *)&gAssetCacheEndNode;
     }
     if (var_v1 == 1) {
         var_s0->refs = var_s0->refs + 1;

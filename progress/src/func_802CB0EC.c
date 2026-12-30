@@ -1,7 +1,7 @@
 extern char gCameraMatrix[];
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad0[0x24]; Vec3 pos; f32 pad; f32 m[3][3]; } Obj;
-extern char D_80075598[];
+extern char gCameraTransform[];
 extern void trace_line_mode1(Vec3 *, Vec3 *, f32);
 
 void func_802CB0EC(void) {
