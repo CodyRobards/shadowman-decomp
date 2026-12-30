@@ -47,8 +47,8 @@ extern s32 D_80072BC8;
 extern s32 D_80072BCC;
 extern s32 gOverlayEffectAngle;
 extern u32 gMarkCount;
-extern Vec3 D_80030F78;
-extern Vec3 D_80030F84;
+extern Vec3 gAimEffectAnchor0;
+extern Vec3 gAimEffectAnchor1;
 extern Mark gMarks[2][30];
 extern u8 D_80030F90[];
 extern u8 D_80030F9C[];
@@ -170,16 +170,16 @@ void func_8026BA68(s32 arg0) {
             if (gMarkCount < 29) {
                 switch (arg0) {
                 case 0:
-                    v28 = D_80030F78;
+                    v28 = gAimEffectAnchor0;
                     transform_motion_point(gCameraMotion, 9, &v28, &v38);
-                    v28 = D_80030F78;
+                    v28 = gAimEffectAnchor0;
                     v28.z -= 30.0f;
                     transform_motion_point(gCameraMotion, 9, &v28, &v48);
                     break;
                 case 1:
-                    v28 = D_80030F84;
+                    v28 = gAimEffectAnchor1;
                     transform_motion_point(gCameraMotion, 0xD, &v28, &v38);
-                    v28 = D_80030F84;
+                    v28 = gAimEffectAnchor1;
                     v28.z -= 30.0f;
                     transform_motion_point(gCameraMotion, 0xD, &v28, &v48);
                     break;

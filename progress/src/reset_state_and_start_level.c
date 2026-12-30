@@ -52,6 +52,12 @@ extern s32 gActorSpotLightActive;
 extern s32 gFixedSpotLightActive;
 extern f32 D_8007DB90;
 
+/**
+ * Resets game state and starts a level: clears the spotlights and falling-object state, caches the
+ * screen size, frees any lingering screen-fade image on the texture heap, resets the graphics, effect
+ * and actor subsystems, then starts the level (placing the camera), sets flags 0x2E and 0x32 and fades
+ * the screen in.
+ */
 void reset_state_and_start_level(void) {
     gFixedSpotLightActive = 0;
     D_8002C0F8 = (s32) gScreenWidth;

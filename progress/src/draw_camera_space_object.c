@@ -24,44 +24,49 @@ typedef struct
   unsigned char pad_68[24];
   int field_80;
 } __repair_record_temp_s1;
-void draw_camera_space_object(void *arg0)
+/**
+ * Draw callback for an object fixed in camera space: when drawing is enabled and no alternate view is
+ * active, it overwrites the linked object's rotation and position with constants, premultiplies the
+ * camera-target matrix, optionally builds its vertex lights, and draws its model.
+ */
+void draw_camera_space_object(void *holder)
 {
-  f32 sp10[4];
-  f32 sp20[4];
-  f32 sp30[4];
-  f32 *temp_s2;
-  void *temp_s1;
+  f32 rotationMatrix[4];
+  f32 rotationMatrixRow2[4];
+  f32 rotationMatrixRow3[4];
+  f32 *objMatrix;
+  void *obj;
   if ((gAltViewActive == 0) && (gUpdateFlags & 2))
   {
-    temp_s1 = *((void **) (((char *) arg0) + 8));
-    ((__repair_record_temp_s1 *) temp_s1)->field_18 = 0;
-    ((__repair_record_temp_s1 *) temp_s1)->field_1C = *((f32 *) 0x218388);
-    ((__repair_record_temp_s1 *) temp_s1)->field_20 = *((f32 *) 0x21838C);
-    anglesToMatrix(temp_s1 + 0x18, sp10);
-    ((__repair_record_temp_s1 *) temp_s1)->field_24 = 0;
-    ((__repair_record_temp_s1 *) temp_s1)->field_28 = *((f32 *) 0x218390);
-    ((__repair_record_temp_s1 *) temp_s1)->field_2C = *((f32 *) 0x218394);
-    sp30[1] = ((__repair_record_temp_s1 *) temp_s1)->field_24;
-    sp30[2] = ((__repair_record_temp_s1 *) temp_s1)->field_28;
-    sp30[3] = ((__repair_record_temp_s1 *) temp_s1)->field_2C;
-    if (((__repair_record_temp_s1 *) temp_s1)->field_30 != (*((f32 *) 0x218398)))
+    obj = *((void **) (((char *) holder) + 8));
+    ((__repair_record_temp_s1 *) obj)->field_18 = 0;
+    ((__repair_record_temp_s1 *) obj)->field_1C = *((f32 *) 0x218388);
+    ((__repair_record_temp_s1 *) obj)->field_20 = *((f32 *) 0x21838C);
+    anglesToMatrix(obj + 0x18, rotationMatrix);
+    ((__repair_record_temp_s1 *) obj)->field_24 = 0;
+    ((__repair_record_temp_s1 *) obj)->field_28 = *((f32 *) 0x218390);
+    ((__repair_record_temp_s1 *) obj)->field_2C = *((f32 *) 0x218394);
+    rotationMatrixRow3[1] = ((__repair_record_temp_s1 *) obj)->field_24;
+    rotationMatrixRow3[2] = ((__repair_record_temp_s1 *) obj)->field_28;
+    rotationMatrixRow3[3] = ((__repair_record_temp_s1 *) obj)->field_2C;
+    if (((__repair_record_temp_s1 *) obj)->field_30 != (*((f32 *) 0x218398)))
     {
-      sp10[0] *= ((__repair_record_temp_s1 *) temp_s1)->field_30;
-      sp20[0] *= ((__repair_record_temp_s1 *) temp_s1)->field_30;
-      sp30[0] *= ((__repair_record_temp_s1 *) temp_s1)->field_30;
+      rotationMatrix[0] *= ((__repair_record_temp_s1 *) obj)->field_30;
+      rotationMatrixRow2[0] *= ((__repair_record_temp_s1 *) obj)->field_30;
+      rotationMatrixRow3[0] *= ((__repair_record_temp_s1 *) obj)->field_30;
     }
-    temp_s2 = (f32 *) (temp_s1 + 0x34);
-    multiply_3x4_matrices((f32 *) (gCameraTargets + 0x80), sp10, (f32 *) (temp_s1 + 0x34));
-    if ((*((u16 *) (((char *) ((__repair_record_temp_s1 *) temp_s1)->field_64) + 0x3C))) & 8)
+    objMatrix = (f32 *) (obj + 0x34);
+    multiply_3x4_matrices((f32 *) (gCameraTargets + 0x80), rotationMatrix, (f32 *) (obj + 0x34));
+    if ((*((u16 *) (((char *) ((__repair_record_temp_s1 *) obj)->field_64) + 0x3C))) & 8)
     {
-      build_instance_vertex_lights(temp_s1);
+      build_instance_vertex_lights(obj);
     }
     push_view_matrix(gView + 0x3C);
-    multiply_3x4_matrices((f32 *) (gView + 0x3C), (f32 *) (temp_s1 + 0x34), (f32 *) (gView + 0x3C));
+    multiply_3x4_matrices((f32 *) (gView + 0x3C), (f32 *) (obj + 0x34), (f32 *) (gView + 0x3C));
     {
-      s32 v80 = ((__repair_record_temp_s1 *) temp_s1)->field_80;
-      gLoadedObject = v80;
-      project_and_draw_model(temp_s1, 1);
+      s32 modelList = ((__repair_record_temp_s1 *) obj)->field_80;
+      gLoadedObject = modelList;
+      project_and_draw_model(obj, 1);
     }
     pop_view_matrix(gView + 0x3C);
   }

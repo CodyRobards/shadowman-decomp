@@ -24,45 +24,52 @@ M2C_UNK run_contact_callback(void *, void *);              /* extern */
 M2C_UNK record_contact_hit(s32, void *, void *);         /* extern */
 extern M2C_UNK gParticleVelBase;
 
-void handle_spawn_node_contact(void *arg0, s32 arg1, void *arg2) {
-    f32 sp20[3];
-    f32 sp30[3];
-    char sp40[0x30];
-    M2C_UNK var_a1;
-    f32 temp_fa0;
-    f32 temp_fv0;
-    void *temp_s0;
+/**
+ * Contact hook for a spawn/effect node: contact code 1 records a contact hit against the partner node,
+ * code 2 runs the partner's contact callback, and code 0 spawns an oriented particle at the node's
+ * position rotated by angles derived from the partner's rotation entry (the euler matrix built here is
+ * discarded, as in the original). Unless the node's +0x50 flag bit 4 is already set it plays sound
+ * index 0x36 (code 1) or 0x35 once and sets that bit; the node's +0x30 word is cleared at the end. The
+ * do-while(0) wrappers and M2C_FIELD spellings are load-bearing for the byte match.
+ */
+void handle_spawn_node_contact(void *node, s32 contactCode, void *partner) {
+    f32 scaleVec[3];
+    f32 eulerAngles[3];
+    char eulerMatrix[0x30];
+    M2C_UNK soundIndex;
+    f32 dirX;
+    f32 dirZOrScale;
+    void *rotationEntry;
 
-    if (arg1 == 1) {
-        arg2 = M2C_FIELD(arg2, M2C_UNK **, 8);
-        do { record_contact_hit(M2C_FIELD(arg2, s32 *, 0x6C), arg2, arg0); } while (0);
-    } else if (arg1 == 2) {
-        do { run_contact_callback(arg0, arg2); } while (0);
-        M2C_FIELD(arg0, s32 *, 0x30) = 0;
-    } else if (arg1 == 0) {
-        temp_s0 = M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 0), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(arg2, M2C_UNK **, 4), u16 *, 8) * 0x10);
-        temp_fa0 = M2C_FIELD(temp_s0, f32 *, 0);
-        temp_fv0 = M2C_FIELD(temp_s0, f32 *, 8);
-        sp30[0] = sqrtf(__builtin_sqrtf((temp_fa0 * temp_fa0) + (temp_fv0 * temp_fv0)), -M2C_FIELD(temp_s0, f32 *, 4));
-        sp30[1] = sqrtf(-M2C_FIELD(temp_s0, f32 *, 0), -M2C_FIELD(temp_s0, f32 *, 8));
-        sp30[2] = 0;
-        build_euler_matrix(sp30, sp40);
-        temp_fv0 = *(f32 *)0x216854;
-        sp20[0] = temp_fv0;
-        sp20[2] = temp_fv0;
-        sp20[1] = 0;
-        spawn_oriented_particle(arg0 + 0x54, &gParticleVelBase, sp30, &gParticleVelBase, &gParticleVelBase, sp20, *(f32 *)0x216858);
+    if (contactCode == 1) {
+        partner = M2C_FIELD(partner, M2C_UNK **, 8);
+        do { record_contact_hit(M2C_FIELD(partner, s32 *, 0x6C), partner, node); } while (0);
+    } else if (contactCode == 2) {
+        do { run_contact_callback(node, partner); } while (0);
+        M2C_FIELD(node, s32 *, 0x30) = 0;
+    } else if (contactCode == 0) {
+        rotationEntry = M2C_FIELD(M2C_FIELD(partner, M2C_UNK **, 0), s32 *, 0x1C) + (M2C_FIELD(M2C_FIELD(partner, M2C_UNK **, 4), u16 *, 8) * 0x10);
+        dirX = M2C_FIELD(rotationEntry, f32 *, 0);
+        dirZOrScale = M2C_FIELD(rotationEntry, f32 *, 8);
+        eulerAngles[0] = sqrtf(__builtin_sqrtf((dirX * dirX) + (dirZOrScale * dirZOrScale)), -M2C_FIELD(rotationEntry, f32 *, 4));
+        eulerAngles[1] = sqrtf(-M2C_FIELD(rotationEntry, f32 *, 0), -M2C_FIELD(rotationEntry, f32 *, 8));
+        eulerAngles[2] = 0;
+        build_euler_matrix(eulerAngles, eulerMatrix);
+        dirZOrScale = *(f32 *)0x216854;
+        scaleVec[0] = dirZOrScale;
+        scaleVec[2] = dirZOrScale;
+        scaleVec[1] = 0;
+        spawn_oriented_particle(node + 0x54, &gParticleVelBase, eulerAngles, &gParticleVelBase, &gParticleVelBase, scaleVec, *(f32 *)0x216858);
     }
-    if (!(M2C_FIELD(arg0, u8 *, 0x50) & 4)) {
-        if (arg1 == 1) {
-            var_a1 = 0x36;
-          play_sound_by_index(arg0, var_a1);
+    if (!(M2C_FIELD(node, u8 *, 0x50) & 4)) {
+        if (contactCode == 1) {
+            soundIndex = 0x36;
+          play_sound_by_index(node, soundIndex);
         } else {
-            var_a1 = 0x35;
-          play_sound_by_index(arg0, var_a1);
+            soundIndex = 0x35;
+          play_sound_by_index(node, soundIndex);
         }
-        M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) | 4);
+        M2C_FIELD(node, u8 *, 0x50) = (u8) (M2C_FIELD(node, u8 *, 0x50) | 4);
     }
-    M2C_FIELD(arg0, s32 *, 0x30) = 0;
+    M2C_FIELD(node, s32 *, 0x30) = 0;
 }
-

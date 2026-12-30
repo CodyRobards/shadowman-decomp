@@ -3,7 +3,7 @@ f32 cast_downward_ray_from_body(f32, u8);
 extern void *gBody;
 extern f32 gCameraPosY;
 extern void *gActor;
-void func_8027CBC8(void)
+void update_actor_body_pitch(void)
 {
   s16 counter;
   f32 x;

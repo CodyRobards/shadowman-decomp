@@ -51,7 +51,7 @@ void retire_actor(void *);
 void func_80264698(s32);
 void set_current_actor(void *);
 void func_8029202C(void);
-void func_8028AD6C(void);
+void spawn_muzzle_effects_at_camera(void);
 void restore_current_actor(void);
 void spawn_actor(f32 *, f32 *, s32, s32, s32, s32);
 void func_802A47D8(void);
@@ -146,7 +146,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         goto play_and_restore;
     case 13:
         set_current_actor(gObjectTypeTable[0x120 / 4]);
-        func_8028AD6C();
+        spawn_muzzle_effects_at_camera();
         sound = 0xb9;
         target = gObjectTypeTable[0x120 / 4];
     play_and_restore:

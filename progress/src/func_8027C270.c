@@ -67,7 +67,7 @@ void point_in_trigger_volume(f32, f32, f32);
 u8 func_8026F8FC(void);
 void apply_actor_damage(void);
 void accumulate_actor_velocity_and_move(void);
-void func_8027CBC8(void);
+void update_actor_body_pitch(void);
 void play_actor_state_animation(s32, s32, s32, s32);
 void func_802705B8(s32);
 void turn_body_toward_actor_yaw(s32);
@@ -262,7 +262,7 @@ void func_8027C270(void) {
     }
     gActor->m10C[0xE] |= 0x60;
     accumulate_actor_velocity_and_move();
-    func_8027CBC8();
+    update_actor_body_pitch();
     if (gActor->m39 != 0) {
         set_actor_state(0xF);
     }

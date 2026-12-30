@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026671C(M2C_UNK);                     /* extern */
+M2C_UNK spawn_camera_motion_aim_effect(M2C_UNK);                     /* extern */
 
 void func_802666E4(void) {
-    func_8026671C(0);
+    spawn_camera_motion_aim_effect(0);
 }
 

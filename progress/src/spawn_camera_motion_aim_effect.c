@@ -12,8 +12,8 @@ extern void set_effect_channel_flag();
 extern s32 spawn_effect_at();
 extern void play_indexed_sound();
 extern s32 D_2178CC[];
-extern Triple D_80030F78;
-extern Triple D_80030F84;
+extern Triple gAimEffectAnchor0;
+extern Triple gAimEffectAnchor1;
 extern s32 gCameraMotion[];
 extern s32 D_80075598[];
 extern f32 D_0020DEEC;
@@ -32,7 +32,7 @@ inline static f32 *inline_fn23(Triple *arg0)
   return (f32 *) arg0;
 }
 
-void func_8026671C(s32 arg0)
+void spawn_camera_motion_aim_effect(s32 arg0)
 {
   Triple t;
   s32 sp28[3];
@@ -44,12 +44,12 @@ void func_8026671C(s32 arg0)
   switch (arg0)
   {
     case 0:
-      t = D_80030F78;
+      t = gAimEffectAnchor0;
       transform_motion_point(gCameraMotion, 9, (s32 *) (&t), sp28);
       break;
 
     case 1:
-      t = D_80030F84;
+      t = gAimEffectAnchor1;
       transform_motion_point(gCameraMotion, 0xD, (s32 *) (&t), sp28);
       break;
 

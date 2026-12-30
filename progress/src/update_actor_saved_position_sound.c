@@ -9,7 +9,7 @@ typedef s32 M2C_UNK; typedef s8 M2C_UNK8; typedef s16 M2C_UNK16; typedef s32 M2C
 #endif
 typedef struct { s32 a, b, c; } Words3;
 s32 playSound(); s32 play_sound_at(void *, s32, s32); s32 set_flag(s32); s32 flag_is_set(s32); extern s32 gLevelId;
-void func_8024AB78(void *arg0) {
+void update_actor_saved_position_sound(void *arg0) {
  s32 var_a2; s32 temp_v1; u16 temp_a0; void *temp_s1,*temp_s2,*temp_s3,*var_a0;
  temp_s1=(*(void**)((s8 *)arg0 + 8)); temp_s2=(*(void**)((s8 *)temp_s1 + 0x6C)); temp_v1=(*(s32*)((s8 *)temp_s2 + 0));
  if(temp_v1==0||temp_v1==2) { temp_s3=(*(void**)((s8 *)arg0 + 0xC));

@@ -12,13 +12,19 @@ extern Vec290C gAimSweepStart;
 extern Vec290C gAimTargetPoint;
 extern Vec290C gAimSweepEnd;
 
+/**
+ * Aim-sweep callback dispatched over flagged objects during update_aim_sweep_and_marker. If the
+ * actor's object has flag 0x08000000 and the actor is within radius of the aim sweep, it scans the
+ * skeleton node positions: a node within 16 units of the sweep becomes gAimTargetPoint and sets
+ * gAimSweepHitSkeleton, which the marker drawing then reads.
+ */
 void aim_check_actor_skeleton_for_target(Arg290C *arg0) {
     Actor290C *actor = arg0->actor;
     Obj290C *obj;
     Skel290C *skel;
     Node290C *node;
     Vec290C pos;
-    u16 i;
+    u16 nodeIndex;
 
     if (actor != NULL) {
         obj = actor->obj;
@@ -31,7 +37,7 @@ void aim_check_actor_skeleton_for_target(Arg290C *arg0) {
                     return;
                 }
                 node = skel->nodes;
-                for (i = 0; i < skel->count; i++) {
+                for (nodeIndex = 0; nodeIndex < skel->count; nodeIndex++) {
                     pos.x = node->pos.x;
                     pos.y = node->pos.y;
                     pos.z = node->pos.z;

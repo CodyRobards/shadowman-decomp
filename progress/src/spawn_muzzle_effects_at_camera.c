@@ -5,7 +5,7 @@ extern char D_80035608[];
 s32 randomNext(void);
 void spawn_weapon_muzzle_effect(void *a, void *b);
 
-void func_8028AD6C(void) {
+void spawn_muzzle_effects_at_camera(void) {
     Vec3 v;
     f32 a;
     f32 b;
