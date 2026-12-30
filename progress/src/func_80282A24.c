@@ -1,14 +1,14 @@
 extern s32 D_80045930;
 extern void *gActor;
-s32 func_8027003C(void);
-s32 func_8027006C(void *);
+s32 set_current_actor(void);
+s32 restore_current_actor(void *);
 
 void func_80282A24(u8 *arg0) {
     u8 *p;
     u8 *g;
     f32 a, b, c;
 
-    func_8027003C();
+    set_current_actor();
     g = (u8 *)&D_80045930;
     p = gActor;
     a = *(f32 *)0x214C24;
@@ -24,6 +24,6 @@ void func_80282A24(u8 *arg0) {
     *(s32 *)(arg0 + 0x18) = 0;
     *(s32 *)(arg0 + 0x1C) = 0;
     *(s32 *)(arg0 + 0x20) = 0; } while (0);
-    func_8027006C(p);
+    restore_current_actor(p);
 }
 

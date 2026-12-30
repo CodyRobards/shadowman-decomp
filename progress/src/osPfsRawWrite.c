@@ -11,12 +11,12 @@ typedef struct {
 } RamFmt115120;
 extern u8 D_8004EE30;
 extern u32 D_8007E680[];
-void func_80115764(void);
+void init_si_queue_and_wait(void);
 void func_80115340(s32, u16, u8 *);
 s32 __osSiRawStartDma(s32, void *);
 s32 receiveMessage(void *, void *, s32);
-u8 func_80115528(u8 *);
-s32 func_802DCE50(void *, s32);
+u8 pfs_data_crc(u8 *);
+s32 check_pfs_status(void *, s32);
 void releasePadReadLock(void);
 
 s32 osPfsRawWrite(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) {
@@ -29,7 +29,7 @@ s32 osPfsRawWrite(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) {
     if (force != 1 && address < 7 && address != 0) {
         return 0;
     }
-    func_80115764();
+    init_si_queue_and_wait();
     D_8004EE30 = 3;
     func_80115340(channel, address, buffer);
     __osSiRawStartDma(1, D_8007E680);
@@ -46,8 +46,8 @@ s32 osPfsRawWrite(void *mq, s32 channel, u16 address, u8 *buffer, s32 force) {
         fmt = *(RamFmt115120 *)ptr;
         ret = (fmt.rxsize & 0xC0) >> 4;
         if (ret == 0) {
-            if (func_80115528(buffer) != fmt.datacrc) {
-                ret = func_802DCE50(mq, channel);
+            if (pfs_data_crc(buffer) != fmt.datacrc) {
+                ret = check_pfs_status(mq, channel);
                 if (ret != 0) {
                     break;
                 }

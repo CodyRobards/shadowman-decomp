@@ -10,11 +10,11 @@ typedef struct ListHead {
     Node *head;
 } ListHead;
 
-extern ListHead D_8004AD78;
+extern ListHead gHeapBlockHead;
 s32 memBlockAppend(void *, s32);
 
 s32 func_80103AFC(s32 id) {
-    ListHead *h = &D_8004AD78;
+    ListHead *h = &gHeapBlockHead;
     Node *n = h->head;
 
     while (n != NULL) {
@@ -28,7 +28,7 @@ s32 func_80103AFC(s32 id) {
                 }
                 n->prev = NULL;
                 n->next = NULL;
-                memBlockAppend(n, D_8004AD78.val);
+                memBlockAppend(n, gHeapBlockHead.val);
                 return 0;
             }
             return 0;

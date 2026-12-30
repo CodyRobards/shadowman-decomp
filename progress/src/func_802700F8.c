@@ -1,4 +1,4 @@
-void *func_80272830(f32 *, s32 *, s32, s32, s32, s32);
+void *spawn_actor(f32 *, s32 *, s32, s32, s32, s32);
 extern s32 D_80030C50;
 extern u8 *gBody;
 
@@ -18,7 +18,7 @@ void func_802700F8(f32 arg0, f32 arg1, f32 arg2, u8 arg3, u8 arg4) {
     sp28[0] = 0;
     sp28[1] = 0;
     sp28[2] = 0;
-    temp_v0 = func_80272830(sp18, sp28, arg3, arg4, 0, 0);
+    temp_v0 = spawn_actor(sp18, sp28, arg3, arg4, 0, 0);
     if (temp_v0 != 0) {
         *(u8 **)(temp_v0 + 0x110) = gBody;
     }

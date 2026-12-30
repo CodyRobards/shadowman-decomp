@@ -16,15 +16,15 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8027003C(char *); /* matched callee */
-void func_8027006C(void); /* matched callee */
+void set_current_actor(char *); /* matched callee */
+void restore_current_actor(void); /* matched callee */
 s32 force_play_actor_anim(s32, s32); /* matched callee */
 extern void *gActor;
 
 void func_8027E380(s8 *arg0) {
-    func_8027003C(arg0);
+    set_current_actor(arg0);
     M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x20080);
     M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) & ~0x40);
     force_play_actor_anim(0x12, 0);
-    func_8027006C();
+    restore_current_actor();
 }

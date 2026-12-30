@@ -16,19 +16,19 @@ typedef struct {
 } State0700;
 extern Obj0700 *gBody;
 extern State0700 *gActor;
-void func_8027003C(void);
+void set_current_actor(void);
 void force_play_actor_anim(s32, s32);
 s32 randomNext(void);
 void set_actor_state(s32);
 void func_802700F8(f32, f32, f32, s32, s32);
-void func_8027006C(void);
+void restore_current_actor(void);
 
 void func_80280700(void) {
     State0700 *state;
     Obj0700 *obj;
     u32 i;
 
-    func_8027003C();
+    set_current_actor();
     force_play_actor_anim(0, 0);
     {
         f32 angle = randomNext() % 360;
@@ -57,6 +57,6 @@ void func_80280700(void) {
         gBody = obj;
         gActor = state;
     }
-    func_8027006C();
+    restore_current_actor();
 }
 

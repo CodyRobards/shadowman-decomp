@@ -1,12 +1,12 @@
 extern void *gActor;
-void func_8027003C(void);
-void func_8027006C(void);
+void set_current_actor(void);
+void restore_current_actor(void);
 void force_play_actor_anim(s32, s32);
 
 void func_8028204C(void) {
     void *__repair_gptr0;
     u8 var;
-    func_8027003C();
+    set_current_actor();
     __repair_gptr0 = gActor;
     ((s16 *)__repair_gptr0)[0x9E / 2] = 0x60;
     ((s16 *)__repair_gptr0)[0x90 / 2] = 0;
@@ -30,6 +30,6 @@ void func_8028204C(void) {
         force_play_actor_anim(9, 0);
         ((s16 *)gActor)[0x92 / 2] = 0;
     }
-    func_8027006C();
+    restore_current_actor();
 }
 

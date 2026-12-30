@@ -1,57 +1,65 @@
 typedef struct {
     s16 x, y, w, h, w2, h2;
-    s32 mC;
-    s32 m10;
-    u8 m14, m15;
-    s16 m16;
-    u8 m18, m19, m1A, m1B;
-} Rec8021FDEC;
-extern Rec8021FDEC *alloc_sprite_record(void);
+    s32 texture;
+    s32 mode;
+    u8 texParam, texFormat;
+    s16 subdivided;
+    u8 r, g, b, a;
+} SpriteRectRecord;
+extern SpriteRectRecord *alloc_sprite_record(void);
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern s32 gSpriteDlWords;
 extern f32 gBytesPerTexel[];
 
-void queue_sprite_rect(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u8 a8, u8 a9, u8 a10, u8 a11)
+/**
+ * Queues one textured sprite rectangle for drawing. Transparent (alpha 0)
+ * and off-screen rectangles are skipped; the rest fill a pooled sprite
+ * record with position, size, texture, format and RGBA colour. If the
+ * texture's byte size would exceed the limit (halved when mode is set), the
+ * sprite is flagged as subdivided and the display-list word budget is
+ * charged per strip instead of a flat 12 words.
+ */
+void queue_sprite_rect(s16 x, s16 y, s16 w, s16 h, s32 texture, s32 mode, u16 texParam, u16 texFormat, u8 red, u8 green, u8 blue, u8 alpha)
 {
-    Rec8021FDEC *r;
-    s32 lim;
-    f32 scale;
-    s16 n;
+    SpriteRectRecord *record;
+    s32 byteLimit;
+    f32 bytesPerTexel;
+    s16 rowsPerStrip;
 
-    if (a11 == 0) return;
+    if (alpha == 0) return;
     if (x >= gScreenWidth) return;
     if (x + w < 0) return;
     if (y >= gScreenHeight) return;
     if (y + h < 0) return;
-    r = alloc_sprite_record();
-    if (r == NULL) return;
-    r->x = x;
-    r->y = y;
-    r->w = w;
-    r->h = h;
-    r->w2 = w;
-    r->h2 = h;
-    r->mC = a4;
-    r->m10 = a5;
-    r->m14 = a6;
-    r->m15 = a7;
-    r->m18 = a8;
-    r->m19 = a9;
-    r->m1A = a10;
-    r->m1B = a11;
-    if (a5 != 0) {
-        lim = 0x800;
+    record = alloc_sprite_record();
+    if (record == NULL) return;
+    record->x = x;
+    record->y = y;
+    record->w = w;
+    record->h = h;
+    record->w2 = w;
+    record->h2 = h;
+    record->texture = texture;
+    record->mode = mode;
+    record->texParam = texParam;
+    record->texFormat = texFormat;
+    record->r = red;
+    record->g = green;
+    record->b = blue;
+    record->a = alpha;
+    if (mode != 0) {
+        byteLimit = 0x800;
         gSpriteDlWords += 12;
     } else {
-        lim = 0x1000;
+        byteLimit = 0x1000;
     }
-    if (lim < w * h * (scale = gBytesPerTexel[a7])) {
-        n = lim / (w * scale);
-        r->m16 = 1;
-        gSpriteDlWords += 1 + (s16)((h + n - 1) / n) * 11;
+    if (byteLimit < w * h * (bytesPerTexel = gBytesPerTexel[texFormat])) {
+        rowsPerStrip = byteLimit / (w * bytesPerTexel);
+        record->subdivided = 1;
+        gSpriteDlWords += 1 + (s16)((h + rowsPerStrip - 1) / rowsPerStrip) * 11;
     } else {
-        r->m16 = 0;
+        record->subdivided = 0;
         gSpriteDlWords += 12;
     }
 }

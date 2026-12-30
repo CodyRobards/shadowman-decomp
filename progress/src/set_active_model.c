@@ -13,7 +13,7 @@ extern s32 D_8007BEF8[],D_8007BF00[],D_8007BF08[],D_8007BF10[],D_8007BF18[],D_80
 Obj *find_object_by_id(s32,s32);
 s32 find_free_model_slot(void);
 void func_8022265C(void),func_802D1834(void),func_802339EC(void);
-void compute_shape_bounds(void *,void *),func_802315A0(void *,void *),func_802D0614(s32,s32,Model *,Dest *);
+void compute_shape_bounds(void *,void *),func_802315A0(void *,void *),load_model_parts(s32,s32,Model *,Dest *);
 /**
  * Sets up the active object and model for objectId: finds the object in the object list, points
  * gActiveObject/gCurrentLevel at it and fills gActiveModel with the model-slot buffer pointers. mode 1
@@ -102,7 +102,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     D_8005EA08 = gActiveModel->f38;
     gShadeTable = gActiveModel->f28;
     D_8005E9DC = gActiveModel->f3A;
-    func_802D0614(objectId,idx,gActiveModel,gCurrentLevel); gActiveModel->state = 2;
+    load_model_parts(objectId,idx,gActiveModel,gCurrentLevel); gActiveModel->state = 2;
     if (!gActiveModel->f12) {
         compute_shape_bounds(gActiveModel,(char *)gActiveModel+12);
         func_802315A0(gActiveModel,gActiveModel);

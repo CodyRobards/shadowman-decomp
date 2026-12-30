@@ -18,7 +18,7 @@ typedef struct {
 } DebugPlayer;
 
 extern u32 func_801040A0(void);
-extern s32 func_80104130(void);
+extern s32 count_heap_blocks(void);
 extern void func_801041C4(void);
 extern void func_8010798C(DebugStats *);
 extern void convert_float_matrix_to_fixed(void *, void *);
@@ -141,13 +141,13 @@ void func_8021D5A0(void)
             s32 rate;
             if (gCameraModeIndex == 2 || gCameraModeIndex == 5 || gCameraModeIndex == 4) {
                 time = func_801040A0() >> 10;
-                rate = func_80104130();
+                rate = count_heap_blocks();
                 sprintf(debug.position, D_200000,
                              (s32)gView->x, (s32)gView->y, (s32)gView->z,
                              time, rate, gActiveModelId, gFrameTicks);
             } else {
                 time = func_801040A0() >> 10;
-                rate = func_80104130();
+                rate = count_heap_blocks();
                 sprintf(debug.position, D_200000,
                              (s32)gCamera.pos.x, (s32)gCamera.pos.y, (s32)gCamera.pos.z,
                              time, rate, gCamera.mode, gFrameTicks);

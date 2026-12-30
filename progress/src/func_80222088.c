@@ -1,7 +1,7 @@
 extern u8 gPadState[];
 extern u8 D_80058F4C[];
 extern s32 func_802DD030(void *, void *, u8);
-extern s32 func_802DCAF0(void *, u8, s32);
+extern s32 osPfsGetFileState(void *, u8, s32);
 extern s32 __osPfsCountFreeBytes(void *, s32);
 extern s32 func_802DE000(void *);
 extern s32 func_802DC650(void *, u16, s32, u8 *, u8 *);
@@ -16,7 +16,7 @@ s32 func_80222088(s32 *arg0) {
         result = func_802DD030(gPadState, gPadState + 0x44, ((u8 *)arg0)[4]);
         break;
     case 1:
-        result = func_802DCAF0(D_80058F4C, ((u8 *)arg0)[5], arg0[5]);
+        result = osPfsGetFileState(D_80058F4C, ((u8 *)arg0)[5], arg0[5]);
         break;
     case 2:
         result = __osPfsCountFreeBytes(D_80058F4C, arg0[4]);

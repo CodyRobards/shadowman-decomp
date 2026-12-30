@@ -1,5 +1,5 @@
 s32 randomNext();
-void func_8023B714(void *, void *, void *);
+void build_rotation_matrix(void *, void *, void *);
 void transformVector(f32, f32, f32, void *, void *);
 typedef struct { f32 x, y, z; } Vec3;
 typedef struct { char pad[0x18]; Vec3 rot; Vec3 out; } Cam;
@@ -29,7 +29,7 @@ void func_8027F888(void)
   gActor->angle = a;
   cam->rot.y = a;
   cam->rot.z = zero;
-  func_8023B714(&cam->rot, mtx, &cam->out);
+  build_rotation_matrix(&cam->rot, mtx, &cam->out);
   transformVector(zero, zero, (f32)(randomNext() % gActor->unk9E), &v, mtx);
   gActor->pos.x = gActor->base.x + v.x;
   gActor->pos.y = gActor->base.y + v.y;

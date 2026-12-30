@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80239F50(f32 *, f32 *, void *);        /* extern */
+s32 transform_vec_by_matrix(f32 *, f32 *, void *);        /* extern */
 s32 transform_vec3(f32 *, f32 *, void *);        /* extern */
 extern f32 gFrameDelta;
 extern s32 gCamera;
@@ -38,7 +38,7 @@ void func_80259198(void *arg0) {
             m2c_initial_frame.view_sp14.value = 0.0f;
             m2c_initial_frame.view_sp18.value = gFrameDelta * *(f32 *)0x203888;
             m2c_initial_frame.view_sp10.value = 0.0f;
-            func_80239F50(&m2c_initial_frame.view_sp10.value, &m2c_initial_frame.view_sp20.value, temp_s0);
+            transform_vec_by_matrix(&m2c_initial_frame.view_sp10.value, &m2c_initial_frame.view_sp20.value, temp_s0);
             __base_D_8007BEB8 = &gMotionImpulse;
             (*(f32 *)((char *)(__base_D_8007BEB8) + 0)) = (f32) ((*(f32 *)((char *)(__base_D_8007BEB8) + 0)) + m2c_initial_frame.view_sp20.value);
             (*(f32 *)((char *)(__base_D_8007BEB8) + 4)) = (f32) ((*(f32 *)((char *)(__base_D_8007BEB8) + 4)) + m2c_initial_frame.view_sp24.value);

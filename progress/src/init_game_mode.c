@@ -54,7 +54,7 @@ s32 set_video_mode(u16);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void func_8022E66C(void);
 void func_80236750(void);
-void func_80262CA0(void);
+void init_viewports_and_camera_ranges(void);
 void func_80268E9C(void);
 void func_80296640(void);
 void func_802DA500(void);
@@ -135,7 +135,7 @@ void init_game_mode(void)
   }
 
   func_80236750();
-  func_80262CA0();
+  init_viewports_and_camera_ranges();
   gView = gMode0Camera;
   *((f32 *) (gMode0Camera + 0x104)) = *((f32 *) 0x2D6D98);
   func_80296640();

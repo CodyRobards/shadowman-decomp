@@ -17,15 +17,15 @@ extern Obj *gActor;
 extern u16 D_8007B270[];
 s32 memBlockAllocZeroed(s32, s32, s32);
 void func_8026F6BC(s32);
-void func_8027003C(void);
-void func_8027006C(void);
+void set_current_actor(void);
+void restore_current_actor(void);
 void force_play_actor_anim(s32, s32);
 
 void func_80291AD0(s32 arg0) {
     s16 *p;
     u16 v;
 
-    func_8027003C();
+    set_current_actor();
     D_80045930.f15C = arg0;
     D_8007AFBC = 0;
     D_80045930.f160 = gActor->f10C;
@@ -50,6 +50,6 @@ void func_80291AD0(s32 arg0) {
         }
     }
     gActor->f10C->f44 = memBlockAllocZeroed(gActor->f10C->f3E * 0x30, 2, 0);
-    func_8027006C();
+    restore_current_actor();
 }
 

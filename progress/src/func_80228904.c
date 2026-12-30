@@ -3,7 +3,7 @@ void func_802255C0(void);
 s32 update_and_draw_menu(void);
 void func_8022AD94(s32);
 s32 screen_fade_active(void);
-void func_8022DEB0(void);
+void update_screen_fade_state(void);
 void update_frame_timing(void);
 void func_8022FE7C(s32);
 void func_8023040C(s32);
@@ -49,5 +49,5 @@ void func_80228904(void) {
             D_8007DB68[3] = (D_8007DB68[3] & ~0x7F00) | 0x100;
         }
     }
-    func_8022DEB0();
+    update_screen_fade_state();
 }

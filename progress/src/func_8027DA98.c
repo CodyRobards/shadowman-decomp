@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8026F6BC(u8);                          /* extern */
-M2C_UNK func_8027003C();                            /* extern */
-M2C_UNK func_8027006C();                            /* extern */
+M2C_UNK set_current_actor();                            /* extern */
+M2C_UNK restore_current_actor();                            /* extern */
 M2C_UNK force_play_actor_anim(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8027DA08();                            /* extern */
 extern s32 gLevelId;
@@ -24,7 +24,7 @@ extern s8 D_8007B100;
 void func_8027DA98(void) {
     s8 *__base_D_8007B100;
     void **__base_D_8007AFF8;
-    func_8027003C();
+    set_current_actor();
     __base_D_8007B100 = &D_8007B100;
     (*__base_D_8007B100) = 0;
     if (gLevelId != 0) {
@@ -41,6 +41,6 @@ void func_8027DA98(void) {
     }
     func_8026F6BC(0x27U);
     func_8026F6BC(M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x40));
-    func_8027006C();
+    restore_current_actor();
 }
 

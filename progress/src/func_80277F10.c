@@ -9,7 +9,7 @@ s32 build_instance_vertex_lights(void *);
 s32 push_view_matrix(s32);
 s32 pop_view_matrix(s32);
 s32 multiply_3x4_matrices(f32 *, f32 *, f32 *);
-s32 func_8023B714(s32, f32 *, s32);
+s32 build_rotation_matrix(s32, f32 *, s32);
 
 void func_80277F10(void) {
     f32 v[12];
@@ -22,7 +22,7 @@ void func_80277F10(void) {
         s1->field_18 = 0;
         s1->field_1C = 0;
         s1->field_20 = 0;
-        func_8023B714((s32)s1 + 0x18, v, gBody + 0x24);
+        build_rotation_matrix((s32)s1 + 0x18, v, gBody + 0x24);
         s1->field_24 = *(f32 *)0x214300;
         s1->field_28 = *(f32 *)0x214308;
         s1->field_2C = *(f32 *)0x214304;

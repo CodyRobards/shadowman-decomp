@@ -1,7 +1,7 @@
 s32 *func_80104C50(s32 *, s32);
 void close_stream(void *);
 s32 stream_seek_to(void *, u32, s32);
-s32 func_80104EA4(char *);
+s32 stream_get_saved_pos(char *);
 s32 func_80108AAC(s16, s32, s32);
 s32 func_8011BFE0();
 s16 func_80228FA0();
@@ -39,7 +39,7 @@ void func_80229178(s32 arg0, void *arg1)
       do
       {
         loop_3:
-        if (func_80104EA4(temp_v0_2) < temp_s5)
+        if (stream_get_saved_pos(temp_v0_2) < temp_s5)
         {
           u32 magic = 0x454D4954;
           temp_s0 = stream_read_u32(temp_v0_2);

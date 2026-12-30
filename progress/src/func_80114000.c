@@ -1,5 +1,5 @@
 extern void func_8011412C(void);
-extern void func_80115764(void);
+extern void init_si_queue_and_wait(void);
 extern void releasePadReadLock(void);
 extern s32 __osSiRawStartDma(s32, void *);
 extern void receiveMessage(s32, s32, s32);
@@ -10,7 +10,7 @@ s32 func_80114000(s32 arg0) {
     s32 temp_v0;
     u8 *flag;
 
-    func_80115764();
+    init_si_queue_and_wait();
     flag = &D_8004EE30;
     if (*flag != 1) {
         func_8011412C();

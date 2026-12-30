@@ -51,7 +51,7 @@ s16 *alloc_vertices();
 s32 queue_primitive();
 s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, void *); /* extern */
 s32 anglesToMatrix();
-s32 func_80239F50();
+s32 transform_vec_by_matrix();
 s32 transform_motion_point();
 s32 get_state_value();
 s32 func_80293068();
@@ -251,7 +251,7 @@ void func_80293208(void *arg0) {
         if (D_8007B2D0 != NULL) {
             temp_s0 = D_80075598 + 4;
             M2C_FIELD(M2C_FIELD(D_8007B2D0, void **, 0x64), u16 *, 0x3C) = 0xFFF7;
-            func_80239F50(&D_80036968, &spF8, temp_s0);
+            transform_vec_by_matrix(&D_80036968, &spF8, temp_s0);
             var_s4 = 0;
             var_s1 = D_8007BA28;
             temp_s0_2 = temp_s0 - 0x34;
@@ -261,7 +261,7 @@ void func_80293208(void *arg0) {
             D_8007B2C8 = M2C_FIELD(temp_s0_2, f32 *, 0x2C) + sp100;
             do {
                 ((Vec93208 *)D_8007BA28)[var_s4] = *(Vec93208 *)((char *)temp_s3+0x24);
-                func_80239F50(&((Vec93208 *)&D_80036980)[var_s4], (Vec93208 *)&spF8, temp_s3 + 0x34);
+                transform_vec_by_matrix(&((Vec93208 *)&D_80036980)[var_s4], (Vec93208 *)&spF8, temp_s3 + 0x34);
                 ((Vec93208 *)D_8007BA28)[var_s4].x += ((Vec93208 *)&spF8)->x;
                 ((Vec93208 *)D_8007BA28)[var_s4].y += ((Vec93208 *)&spF8)->y;
                 ((Vec93208 *)D_8007BA28)[var_s4].z += ((Vec93208 *)&spF8)->z;
@@ -454,7 +454,7 @@ void func_80293208(void *arg0) {
                             temp_s1->v3 = *(Vec93208 *)&D_8007B3C0;
                         }
                     }
-                    func_80239F50(&temp_s1->v0, &tri[0], D_8007B2E0);
+                    transform_vec_by_matrix(&temp_s1->v0, &tri[0], D_8007B2E0);
                     tri[0].x += temp_s1->v0.x + ((Vec93208 *)&D_8007B3C0)[temp_s1->c].x;
                     tri[0].y += temp_s1->v0.y + ((Vec93208 *)&D_8007B3C0)[temp_s1->c].y;
                     tri[0].z += temp_s1->v0.z + ((Vec93208 *)&D_8007B3C0)[temp_s1->c].z;
@@ -467,7 +467,7 @@ void func_80293208(void *arg0) {
                             temp_s1->v3 = *(Vec93208 *)&D_8007B3C0;
                         }
                     }
-                    func_80239F50(&temp_s1->v1, &tri[1], D_8007B2E0);
+                    transform_vec_by_matrix(&temp_s1->v1, &tri[1], D_8007B2E0);
                     tri[1].x += temp_s1->v1.x + ((Vec93208 *)&D_8007B3C0)[var_s0_5].x;
                     tri[1].y += temp_s1->v1.y + ((Vec93208 *)&D_8007B3C0)[var_s0_5].y;
                     tri[1].z += temp_s1->v1.z + ((Vec93208 *)&D_8007B3C0)[var_s0_5].z;
@@ -480,7 +480,7 @@ void func_80293208(void *arg0) {
                             temp_s1->v3 = *(Vec93208 *)&D_8007B3C0;
                         }
                     }
-                    func_80239F50(&temp_s1->v2, &tri[2], D_8007B2E0);
+                    transform_vec_by_matrix(&temp_s1->v2, &tri[2], D_8007B2E0);
                     tri[2].x += temp_s1->v2.x + ((Vec93208 *)&D_8007B3C0)[var_s0_5].x;
                     tri[2].y += temp_s1->v2.y + ((Vec93208 *)&D_8007B3C0)[var_s0_5].y;
                     tri[2].z += temp_s1->v2.z + ((Vec93208 *)&D_8007B3C0)[var_s0_5].z;
@@ -525,7 +525,7 @@ void func_80293208(void *arg0) {
                     tri[0].x = randomNext() % 32 - 16;
                     tri[0].y = randomNext() % 32 - 32;
                     tri[0].z = randomNext() % 32 - 32;
-                    func_80239F50(&tri[0], &vD8, D_8007B310);
+                    transform_vec_by_matrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
@@ -534,7 +534,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[0].z = vD8.z - ((Vec93208 *)gView)->z;
                     tri[0].y += temp_fs0_4;
                     tri[0].z -= 16.0f;
-                    func_80239F50(&tri[0], &vD8, D_8007B310);
+                    transform_vec_by_matrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
@@ -542,7 +542,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[1].y = vD8.y - ((Vec93208 *)gView)->y;
                     ((Vtx16 *)temp_v0_4)[1].z = vD8.z - ((Vec93208 *)gView)->z;
                     tri[0].z += temp_fs0_4;
-                    func_80239F50(&tri[0], &vD8, D_8007B310);
+                    transform_vec_by_matrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;
@@ -550,7 +550,7 @@ void func_80293208(void *arg0) {
                     ((Vtx16 *)temp_v0_4)[2].y = vD8.y - ((Vec93208 *)gView)->y;
                     ((Vtx16 *)temp_v0_4)[2].z = vD8.z - ((Vec93208 *)gView)->z;
                     tri[0].y -= temp_fs0_4;
-                    func_80239F50(&tri[0], &vD8, D_8007B310);
+                    transform_vec_by_matrix(&tri[0], &vD8, D_8007B310);
                     vD8.x += vE8.x;
                     vD8.y += vE8.y;
                     vD8.z += vE8.z;

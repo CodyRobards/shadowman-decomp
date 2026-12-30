@@ -52,14 +52,14 @@ typedef struct
 } TrailVertex;
 extern u8 *gLoadedObject;
 extern s32 D_8002C844;
-extern f32 D_8002D3C0[3][4];
+extern f32 gZRotationMatrix[3][4];
 extern TrailVec D_80036E0C;
 extern TrailVec D_80036E18;
 extern TrailVertex *alloc_vertices(s32);
 extern void func_80222D10(TrailVertex *, s32, s32, u8 *, TrailVec *);
 extern f32 randomOffset(f32);
 extern void multiply_3x4_matrices(TrailMatrix *, f32 (*)[4], TrailMatrix *);
-extern void func_80239A94(f32);
+extern void buildZRotationMatrix(f32);
 extern void draw_object(TrailRender *, s32, s32, s32);
 extern u8 *acquireObject(s32);
 extern s32 get_model(s32, s32);
@@ -147,8 +147,8 @@ void func_802B5D68(TrailObject *obj)
   step.x = delta.x * 0.03125f;
   step.y = delta.y * 0.03125f;
   step.z = delta.z * 0.03125f;
-  func_80239A94(obj->angle + 90.0f);
-  multiply_3x4_matrices(&render.basis, D_8002D3C0, &render.basis);
+  buildZRotationMatrix(obj->angle + 90.0f);
+  multiply_3x4_matrices(&render.basis, gZRotationMatrix, &render.basis);
   side[0].x = D_80036E0C.x * render.basis.m[0][0] + D_80036E0C.y * render.basis.m[0][1] + D_80036E0C.z * render.basis.m[0][2];
   side[0].y = D_80036E0C.x * render.basis.m[1][0] + D_80036E0C.y * render.basis.m[1][1] + D_80036E0C.z * render.basis.m[1][2];
   side[0].z = D_80036E0C.x * render.basis.m[2][0] + D_80036E0C.y * render.basis.m[2][1] + D_80036E0C.z * render.basis.m[2][2];

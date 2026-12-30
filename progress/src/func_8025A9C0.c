@@ -1,5 +1,5 @@
 extern s32 gActorSlots[];
-s32 func_8023B714();
+s32 build_rotation_matrix();
 s32 func_802601F4();
 s32 set_flag();
 s32 flag_is_set();
@@ -19,7 +19,7 @@ void func_8025A9C0(void *arg0) {
     case 0:
         *(s32 *)((s8 *)temp_s1 + 4) = (s32) *(s16 *)((s8 *)temp_s0 + 0x7A);
         *(s16 *)((s8 *)temp_s0 + 0x7A) = 0;
-        func_8023B714((s8 *)temp_s0 + 0x18, (s8 *)temp_s0 + 0x34, (s8 *)temp_s0 + 0x24);
+        build_rotation_matrix((s8 *)temp_s0 + 0x18, (s8 *)temp_s0 + 0x34, (s8 *)temp_s0 + 0x24);
         if (flag_is_set(*(s32 *)((s8 *)temp_s1 + 4) + 0x72) != 0) {
             *(u16 *)((s8 *)temp_s0 + 0x7E) &= 0xFBFF;
             *(s32 *)temp_s1 = 2;

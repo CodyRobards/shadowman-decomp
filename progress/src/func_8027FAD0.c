@@ -23,9 +23,9 @@ extern S7FAD0 *gActor;
 extern s32 D_8007B110;
 extern s32 randomNext(void);
 extern void transformVector(f32, f32, f32, void *, void *);
-extern void func_8023B714(void *, void *, void *);
-extern void func_8027003C(void);
-extern void func_8027006C(void);
+extern void build_rotation_matrix(void *, void *, void *);
+extern void set_current_actor(void);
+extern void restore_current_actor(void);
 extern void force_play_actor_anim(s32, s32);
 
 void func_8027FAD0(void) {
@@ -33,7 +33,7 @@ void func_8027FAD0(void) {
     f32 sp48[4];
 
     D_8007B110 = 0x4B0;
-    func_8027003C();
+    set_current_actor();
     gActor->unk114 = D_800321A8;
     gActor->unk44 |= 4;
     gActor->unkB0.x = gBody->unk24.x;
@@ -53,12 +53,12 @@ void func_8027FAD0(void) {
         gBody->unk18.z = 0.0f;
         gBody->unk18.y = r % 360;
     }
-    func_8023B714(&gBody->unk18, sp18, &gBody->unk24);
+    build_rotation_matrix(&gBody->unk18, sp18, &gBody->unk24);
     transformVector(0.0f, 0.0f, randomNext() % gActor->unk9C, sp48, sp18);
     gActor->unkA2 = (randomNext() & 0x3F) + 0x3F;
     gBody->unk18.y = randomNext() % 360;
     gActor->unk90 = 0;
     force_play_actor_anim(0, 0);
     gActor->unk44 = (gActor->unk44 & ~2) | 0x100000;
-    func_8027006C();
+    restore_current_actor();
 }

@@ -30,7 +30,7 @@ extern u8 D_21782C[];
 extern WeaponInfo gLevels[];
 extern f32 gCameraMatrix[3][3];
 extern s8 *setMem(s8 *, s8, s32);
-extern void func_8023B714(Vec3f *, Mtx43 *, Vec3f *);
+extern void build_rotation_matrix(Vec3f *, Mtx43 *, Vec3f *);
 extern void transform_motion_point(EffectEntries *, s32, Vec3f *, Vec3f *);
 extern void trace_sweep(void *, Vec3f *, f32);
 extern void get_aim_direction(s32, Vec3f *, Vec3f *);
@@ -106,7 +106,7 @@ void func_80264698(s32 mode)
     } else {
         point = gCamera.angle;
         point.x -= 90.0f;
-        func_8023B714(&point, &matrix, &gCamera.eye);
+        build_rotation_matrix(&point, &matrix, &gCamera.eye);
         rot = matrix.rot;
         transform_direction(&direction, &localDirection, rot);
     }

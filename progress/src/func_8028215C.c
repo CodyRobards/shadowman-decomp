@@ -1,11 +1,11 @@
 s32 randomNext(void);
-void func_8027003C(void);
-void func_8027006C(void);
+void set_current_actor(void);
+void restore_current_actor(void);
 void force_play_actor_anim(s32, s32, void *, ...);
 extern void *gActor;
 
 void func_8028215C(void) {
-  func_8027003C();
+  set_current_actor();
   *(s16 *)((s8 *)gActor + 0x9E) = 0x60;
   *(s16 *)((s8 *)gActor + 0x90) = 1;
   *(s16 *)((s8 *)gActor + 0x92) = 1;
@@ -32,7 +32,7 @@ void func_8028215C(void) {
     force_play_actor_anim(9, 0, gActor);
     *(s16 *)((s8 *)gActor + 0x92) = 0;
   }
-  func_8027006C();
+  restore_current_actor();
 }
 
 

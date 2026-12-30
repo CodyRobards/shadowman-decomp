@@ -4,8 +4,8 @@ extern u8 *gActor;
 extern u8 *gBody;
 extern s16 D_8004EC20;
 extern s8 D_8004EC80;
-void func_8027003C(void);
-void func_8027006C(void);
+void set_current_actor(void);
+void restore_current_actor(void);
 void force_play_actor_anim(s32, s32, s32);
 void func_8026F6BC(s32);
 
@@ -13,7 +13,7 @@ void func_8028AC90(s32 arg0) {
     u8 *base;
     s32 t;
 
-    func_8027003C();
+    set_current_actor();
     base = D_80045930;
     *(s32 *)(base + 0x120) = arg0;
     t = *(s32 *)(gActor + 0x10C);
@@ -29,6 +29,6 @@ void func_8028AC90(s32 arg0) {
     D_8004EC80 = 0;
     func_8026F6BC(0x2D);
     func_8026F6BC(0x2C);
-    func_8027006C();
+    restore_current_actor();
 }
 

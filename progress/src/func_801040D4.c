@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8004AD78;
+extern void *gHeapBlockHead;
 
 u32 func_801040D4(void) {
     u32 temp_v1;
     u32 var_a1;
     void *var_a0;
 
-    var_a0 = D_8004AD78;
+    var_a0 = gHeapBlockHead;
     var_a1 = 0;
     if (var_a0 != NULL) {
         do {

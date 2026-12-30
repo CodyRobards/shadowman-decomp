@@ -44,14 +44,14 @@ typedef struct {
 } RibbonDraw;
 
 extern RibbonVec D_2169F0;
-extern RibbonMat D_8002D3C0;
+extern RibbonMat gZRotationMatrix;
 extern RibbonTexture *gLoadedObject;
 extern RibbonTexture D_80036B9C[];
 extern s32 D_8002C844;
 RibbonVertex *alloc_vertices(s32);
 void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
 void func_80222C6C(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
-void func_80239A94(f32);
+void buildZRotationMatrix(f32);
 void draw_object(RibbonDraw *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
@@ -122,7 +122,7 @@ void func_802B2A48(Ribbon *ribbon)
         if (vertices == NULL)
             return;
         alpha = draw.alpha;
-        func_80239A94(phase);
+        buildZRotationMatrix(phase);
         angle = phase;
         t = 0.0f;
         radial.x = 0.0f;
@@ -132,7 +132,7 @@ void func_802B2A48(Ribbon *ribbon)
 
             radial.x += radialStep;
             if (row == 0) {
-                transform_ribbon_vec(&transformed, &radial, &D_8002D3C0);
+                transform_ribbon_vec(&transformed, &radial, &gZRotationMatrix);
                 build_direction_matrix(&data->path->angles[0], &draw.matrix);
                 transform_ribbon_vec(&seg[0], &transformed, &draw.matrix);
                 seg[0].x += data->path->points[0].x - ribbon->pos.x;
@@ -142,8 +142,8 @@ void func_802B2A48(Ribbon *ribbon)
                 seg[0] = seg[1];
             }
             angle += 360 / count;
-            func_80239A94(angle);
-            transform_ribbon_vec(&transformed, &radial, &D_8002D3C0);
+            buildZRotationMatrix(angle);
+            transform_ribbon_vec(&transformed, &radial, &gZRotationMatrix);
             build_direction_matrix(&data->path->angles[row + 1], &draw.matrix);
             transform_ribbon_vec(&seg[1], &transformed, &draw.matrix);
             seg[1].x += data->path->points[row + 1].x - ribbon->pos.x;

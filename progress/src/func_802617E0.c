@@ -8,7 +8,7 @@ typedef struct {
     s16 f24;
 } Obj;
 s32 func_80273FF8();
-void func_80272830(f32 *, f32 *, s32, u32, s32, s32);
+void spawn_actor(f32 *, f32 *, s32, u32, s32, s32);
 void set_active_model(s32, s32, s32);
 extern s32 gObjectList;
 
@@ -26,7 +26,7 @@ s32 func_802617E0(Obj *o, s32 arg1) {
         set_active_model(gObjectList, o->f24, 1);
         {
             f32 k = *(f32 *)0x20DC58;
-            func_80272830(sp18, sp28, arg1 & 0xFF, (u32)(!(k <= (f32) o->c) ? (s32)(f32) o->c : ((s32)((f32) o->c - k) | 0x80000000U)), o->f0, o->f1F);
+            spawn_actor(sp18, sp28, arg1 & 0xFF, (u32)(!(k <= (f32) o->c) ? (s32)(f32) o->c : ((s32)((f32) o->c - k) | 0x80000000U)), o->f0, o->f1F);
         }
         return 1;
     }

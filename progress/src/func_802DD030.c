@@ -27,9 +27,9 @@ typedef struct {
 } PackId802DD030;
 
 s32 osPfsRawRead(void *, s32, s32, void *);
-void func_80115764(void);
+void init_si_queue_and_wait(void);
 void releasePadReadLock(void);
-s32 func_802DCE50(void *, s32);
+s32 check_pfs_status(void *, s32);
 s32 osPfsChecker(Pfs802DD030 *);
 s32 pfs_repair_id(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
 s32 func_802DE618(Pfs802DD030 *, PackId802DD030 *);
@@ -45,8 +45,8 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     u16 isum;
     PackId802DD030 *id;
 
-    func_80115764();
-    ret = func_802DCE50(queue, channel);
+    init_si_queue_and_wait();
+    ret = check_pfs_status(queue, channel);
     releasePadReadLock();
     if (ret != 0) {
         return ret;

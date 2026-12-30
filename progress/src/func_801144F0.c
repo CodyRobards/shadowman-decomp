@@ -4,8 +4,8 @@ extern u8 D_8007E680[];
 extern u8 D_8004EE30;
 extern u8 motorOffData[];
 void receiveMessage(s32, s32, s32);
-u8 func_80115528(void *);
-void func_80115764(void);
+u8 pfs_data_crc(void *);
+void init_si_queue_and_wait(void);
 void releasePadReadLock(void);
 void __osSiRawStartDma(s32, void *);
 
@@ -20,7 +20,7 @@ u32 func_801144F0(s32 *a)
 
   if (motorDataReady[a[2]] == 0)
     return 5;
-  func_80115764();
+  init_si_queue_and_wait();
   D_8004EE30 = 3;
   __osSiRawStartDma(1, motorOffPifRam + (a[2] << 6));
   receiveMessage(a[1], 0, 1);
@@ -33,7 +33,7 @@ u32 func_801144F0(s32 *a)
   }
   sp10 = *(Blk *)p;
   r = (sp10.b[2] & 0xC0) >> 4;
-  if (r == 0 && func_80115528(motorOffData) != sp10.b[0x26])
+  if (r == 0 && pfs_data_crc(motorOffData) != sp10.b[0x26])
     r = 4;
   releasePadReadLock();
   return r;

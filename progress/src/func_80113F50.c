@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80114380(M2C_UNK);                     /* extern */
-M2C_UNK func_80115764();                            /* extern */
+M2C_UNK init_si_queue_and_wait();                            /* extern */
 M2C_UNK releasePadReadLock();                            /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK receiveMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
@@ -24,7 +24,7 @@ s32 func_80113F50(s32 arg0) {
     u8 *__base_D_8004EE30;
     s32 temp_s0;
 
-    func_80115764();
+    init_si_queue_and_wait();
     __base_D_8004EE30 = &D_8004EE30;
     if ((*__base_D_8004EE30) != 0) {
         func_80114380(0);

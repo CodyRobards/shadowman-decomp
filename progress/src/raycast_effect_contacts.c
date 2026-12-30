@@ -18,6 +18,12 @@ void trace_sweep();
 
 static inline s32 nz73(s32 v) { return v != 0; }
 
+/**
+ * Raycasts the level from an effect owner's position along its velocity for this frame (gTraceMode
+ * bits from the owner's state flags: bit 8 -> 1, bit 4 -> 2), nudging a stationary end point down so
+ * the trace is not degenerate. A type-1 sweep hit (up to 10 recorded) becomes a kind-0 contact entry,
+ * upgraded to kind 1 with the hit object when the object is a kind-2 actor.
+ */
 void raycast_effect_contacts(A73 *arg0) {
     s32 flags;
     u8 f;

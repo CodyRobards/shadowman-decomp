@@ -4,12 +4,12 @@ extern s8 D_8004EC82;
 extern s8 D_8007AFA4;
 extern void *gActor;
 s32 func_8026F6BC();
-s32 func_8027003C();
-s32 func_8027006C();
+s32 set_current_actor();
+s32 restore_current_actor();
 
 void func_8028C2E4(s32 arg0) {
     s32 temp_copy;
-    func_8027003C();
+    set_current_actor();
     D_80045930[0x20] = arg0;
     D_80045930[0x21] = *(s32 *)((s8 *)gActor + 0x10C);
     *(s32 *)((s8 *)gActor + 0x44) = (*(s32 *)((s8 *)gActor + 0x44) | 0x22008) & ~0x80;
@@ -23,6 +23,6 @@ void func_8028C2E4(s32 arg0) {
     *(s32 *)((s8 *)gActor + 0x44) = temp_copy | 0x10;
     func_8026F6BC(0x2F, gActor);
     func_8026F6BC(0x1F);
-    func_8027006C();
+    restore_current_actor();
 }
 

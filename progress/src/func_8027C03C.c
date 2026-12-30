@@ -3,14 +3,14 @@ typedef struct { u8 pad0[0x44]; s32 flags; u8 pad1[0x98-0x48]; s16 s98; s16 sx; 
 extern A *gBody;
 extern B *gActor;
 u32 randomNext(void);
-void func_8027003C(char *);
-void func_8027006C(void);
+void set_current_actor(char *);
+void restore_current_actor(void);
 s32 play_actor_anim(s32, s32);
 
 void func_8027C03C(char *arg0) {
     B *p;
     s32 r;
-    func_8027003C(arg0);
+    set_current_actor(arg0);
     p = gActor;
     p->b0 = gBody->x;
     p->b4 = gBody->y;
@@ -20,6 +20,6 @@ void func_8027C03C(char *arg0) {
     r = (s32)randomNext();
     gActor->s98 = r % 127;
     { s32 a = 0x11; s32 b = 0xA; play_actor_anim(a, b); }
-    func_8027006C();
+    restore_current_actor();
 }
 

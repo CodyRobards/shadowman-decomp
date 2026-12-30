@@ -24,20 +24,20 @@ extern s8 gAimYawLimits;
 extern s32 D_8007B018[];
 extern O_80283660 *D_8007B1A0;
 extern char D_28334C[];
-void func_8027003C(void);
+void set_current_actor(void);
 void force_play_actor_anim(s32, s32);
 u32 memBlockAllocZeroed(s32, s32, s32);
 O_80283660 *func_8010B5CC(u16, u16);
 void func_8026F6BC(s32);
 void set_actor_state(s32);
 void normalizeVec();
-void func_8027006C(void);
+void restore_current_actor(void);
 
 void func_80283660(s32 arg0) {
     u32 r;
     O_80283660 *o;
 
-    func_8027003C();
+    set_current_actor();
     D_80045930.unk148 = arg0;
     D_80045930.unk14C = gActor->unk10C;
     gAimYawLimits = 0;
@@ -79,5 +79,5 @@ void func_80283660(s32 arg0) {
     normalizeVec(D_80033758);
     normalizeVec(D_80033790);
     o->unk124 = D_28334C;
-    func_8027006C();
+    restore_current_actor();
 }

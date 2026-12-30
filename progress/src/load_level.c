@@ -11,7 +11,7 @@ s32 func_80242A20();
 s32 func_80242B40();
 s32 func_80260CA0();
 s32 func_80260E74();
-s32 func_80262CA0();
+s32 init_viewports_and_camera_ranges();
 s32 func_80268840();
 s32 func_80268B14(f32, f32, f32, u8);
 s32 set_level_spawn_data();
@@ -70,7 +70,7 @@ void load_level(s32 levelId) {
     D_8005E90C = func_8021DD0C(gLevels[levelId].unkC, gLevels[levelId].unk16);
     func_80232DB0(gLevels[levelId].unkC, gLevels[levelId].unk14);
     gActiveModelId = 0;
-    func_80262CA0();
+    init_viewports_and_camera_ranges();
     refresh_view_camera_matrices(D_80074F70);
     if (gLevels[levelId].unk10 == -1) {
         D_800305A0 = 0;

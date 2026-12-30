@@ -1,5 +1,5 @@
-void func_8027003C(void);
-void func_8027006C(void);
+void set_current_actor(void);
+void restore_current_actor(void);
 s32 randomNext(s32);
 s32 point_in_trigger_volume(f32, f32, s32);
 void force_play_actor_anim(s32, s32);
@@ -13,7 +13,7 @@ void func_80285594(void)
   char *__repair_gptr1;
   s32 temp;
   s32 q;
-  func_8027003C();
+  set_current_actor();
   {
     s8 mode = 2;
     char *dst = gActor;
@@ -42,6 +42,6 @@ void func_80285594(void)
     force_play_actor_anim(6, 0);
   }
   while (0);
-  func_8027006C();
+  restore_current_actor();
 }
 

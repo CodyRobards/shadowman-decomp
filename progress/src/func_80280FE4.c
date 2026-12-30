@@ -28,8 +28,8 @@ typedef struct
 } B;
 extern A *gBody;
 extern B *gActor;
-extern void func_8027003C(char *);
-extern void func_8027006C(void);
+extern void set_current_actor(char *);
+extern void restore_current_actor(void);
 extern u32 randomNext(void);
 extern s32 force_play_actor_anim(s32, s32);
 
@@ -42,7 +42,7 @@ void func_80280FE4(char *arg0)
   f32 temp;
   f32 temp4;
   s32 temp5;
-  func_8027003C(arg0);
+  set_current_actor(arg0);
   gActor->s90 = 0; temp4 = *((f32 *) 0x214AD4); temp = temp4; gActor->x3b = 1; gActor->fbc = temp;
  if (1) { } if (1) { } if (1) { } if (1) { } if (1) { } if (1) { }
   gActor->sa2 = 0x32;
@@ -51,6 +51,6 @@ void func_80280FE4(char *arg0)
   gActor->s9c = r % 10;
   gActor->sa6 = randomNext() & 0x7e;
   force_play_actor_anim(4, 0x4b);
-  func_8027006C();
+  restore_current_actor();
 }
 

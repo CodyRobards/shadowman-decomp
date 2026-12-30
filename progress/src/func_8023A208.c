@@ -74,7 +74,7 @@ extern TextureA208 *gLoadedObject;
 
 PackageA208 *memBlockAllocZeroed(s32, s32, s32);
 void close_stream(s32);
-s32 func_80104EA4(s32);
+s32 stream_get_saved_pos(s32);
 void read_stream_bytes(void *, s32, s32, s32);
 s32 stream_read_u8(s32);
 s32 stream_read_s16(s32);
@@ -134,7 +134,7 @@ void func_8023A208(LoadObjectA208 *arg0, s32 handle) {
     x = stream_read_u8(handle);
     pkg->unk3C.word = (((pkg->unk3C.word & ~0x80) | (x & 0x80)) & ~0x7F) | (x & 0x7F);
     count = (u8)stream_read_u8(handle);
-    base = func_80104EA4(handle);
+    base = stream_get_saved_pos(handle);
     read_stream_bytes(texels, size1 + size2 + size3, 1, handle);
     read_stream_bytes(pkg->unk4C, size4, 1, handle);
     while (count--) {

@@ -1,6 +1,6 @@
 s32 randomNext();
-void func_8027003C(void);
-s32 func_8027006C(s32);
+void set_current_actor(void);
+s32 restore_current_actor(s32);
 s32 func_80290320();
 extern void *gBody;
 extern void *gActor;
@@ -43,7 +43,7 @@ void func_802901A4(void)
   f32 temp_f;
   s32 temp_ret;
   s32 temp_ret_2;
-  func_8027003C();
+  set_current_actor();
   ((Rec_func_802901A4_D_8007AFF8 *) gActor)->m9A = 1;
   ((Rec_func_802901A4_D_8007AFF8 *) gActor)->m44 = (s32) (((Rec_func_802901A4_D_8007AFF8 *) gActor)->m44 | 4);
   p8006A4FC = gBody;
@@ -68,5 +68,5 @@ void func_802901A4(void)
   func_80290320();
   temp_ret_2 = randomNext();
   ((Rec_func_802901A4_D_8007AFF8 *) gActor)->mD4 = (f32) ((temp_ret_2 % 511) + 0x7F);
-  func_8027006C(temp_ret_2 / 511);
+  restore_current_actor(temp_ret_2 / 511);
 }

@@ -9,7 +9,7 @@ extern Base gContacts;
 extern u8 D_8004DF50[];
 extern s32 D_8005E90C;
 extern Dat *gActiveModel;
-void func_80239F50(void *, f32 *, void *);
+void transform_vec_by_matrix(void *, f32 *, void *);
 
 s32 func_80108EEC(void) {
     f32 v[4];
@@ -48,7 +48,7 @@ s32 func_80108EEC(void) {
                         obj = NULL;
                     }
                 } else {
-                    func_80239F50(a, v, b->unk34);
+                    transform_vec_by_matrix(a, v, b->unk34);
                     if (v[1] < best) {
                         best = v[1];
                         result = c->unk2;

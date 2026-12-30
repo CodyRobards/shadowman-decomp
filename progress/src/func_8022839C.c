@@ -1,4 +1,4 @@
-extern void func_80272830(s32 *, f32 *, u8, s32, s32, s32);
+extern void spawn_actor(s32 *, f32 *, u8, s32, s32, s32);
 extern u8 D_8002C971;
 extern s32 gCamera[];
 
@@ -14,5 +14,5 @@ void func_8022839C(void) {
     sp28[2] = z;
     sp28[1] = z;
     sp28[0] = z;
-    func_80272830(sp18, sp28, D_8002C971, 0, 0, 0);
+    spawn_actor(sp18, sp28, D_8002C971, 0, 0, 0);
 }

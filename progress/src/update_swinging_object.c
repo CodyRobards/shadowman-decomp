@@ -7,7 +7,7 @@ extern f32 D_8002DC50[];
 f32 math_sin(f32);
 f64 math_sin_double(f64);
 void build_matrix(void *, void *, void *);
-void func_8023B714(void *, void *, void *);
+void build_rotation_matrix(void *, void *, void *);
 void queue_surface_decal(EffectVec *, f32, f32, f32, s32);
 
 /**
@@ -40,7 +40,7 @@ void update_swinging_object(Actor *actor) {
                 build_matrix(&obj->swayAngles, obj->matrix, &obj->matrixPos);
             } else {
                 obj->swayAngles.z = data->base.z + math_sin((f32)((gSwayClock + obj->phase) % gSwayPeriod) / (f32)gSwayPeriod * *(f32 *)0x202E04) * D_8002DC50[1];
-                func_8023B714(&obj->swayAngles, obj->matrix, &obj->matrixPos);
+                build_rotation_matrix(&obj->swayAngles, obj->matrix, &obj->matrixPos);
             }
         } else {
             f32 swayPhase = (f32)((gSwayClock + obj->phase) % gSwayPeriod) / (f32)gSwayPeriod * *(f32 *)0x202E08;

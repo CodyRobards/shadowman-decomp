@@ -6,13 +6,13 @@ extern B0 *D_8007B0B0;
 extern B4 *D_8007B0B4;
 extern s32 D_8007B0B8;
 s32 flag_is_set();
-void func_8027003C();
-void func_8027006C();
+void set_current_actor();
+void restore_current_actor();
 void func_8027363C();
 
 void func_80278074(void *arg0) {
     s32 t;
-    func_8027003C();
+    set_current_actor();
     D_80045930.f10c = arg0;
     D_8007B0B4 = arg0;
     t = *(s32 *)(gActor + 0x10C);
@@ -27,6 +27,6 @@ void func_80278074(void *arg0) {
         D_8007B0B0->f9a = 2;
     }
     D_8007B0B8 = 0;
-    func_8027006C();
+    restore_current_actor();
 }
 

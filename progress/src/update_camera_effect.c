@@ -41,7 +41,7 @@ extern s16 D_216C08;
 extern void func_80109DB4();
 extern void setMem(void *, s32, s32);
 extern void queue_camera_command(s32, f32, f32, f32);
-extern void func_8023B714(Vec3 *, f32 (*)[3], f32 *);
+extern void build_rotation_matrix(Vec3 *, f32 (*)[3], f32 *);
 extern void transform_motion_point(void *, s32, void *, void *);
 extern f32 trace_sweep(void *, void *, f32);
 extern void get_aim_direction(s32, void *, void *);
@@ -153,7 +153,7 @@ void update_camera_effect(s32 slot)
     origin = gCamera.position;
     origin.x -= *((f32 *) 0x20DEE8);
     m = matrix;
-    func_8023B714(originPtr, m, gCamera.rotation);
+    build_rotation_matrix(originPtr, m, gCamera.rotation);
     vel.x = ((src->x * m[0][0]) + (src->y * m[0][1])) + (src->z * m[0][2]);
     vel.y = ((src->x * m[1][0]) + (src->y * m[1][1])) + (src->z * m[1][2]);
     vel.z = ((src->x * m[2][0]) + (src->y * m[2][1])) + (src->z * m[2][2]);

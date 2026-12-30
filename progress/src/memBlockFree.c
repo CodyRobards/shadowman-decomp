@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80103AFC();                                /* extern */
-M2C_UNK func_80103BD8();                            /* extern */
+M2C_UNK coalesce_heap_blocks();                            /* extern */
 
 s32 memBlockFree(s32 arg0) {
     if (arg0 != 0) {
         if (func_80103AFC() != -1) {
-            func_80103BD8();
+            coalesce_heap_blocks();
             return 0;
         }
         /* Duplicate return node #4. Try simplifying control flow for better match */

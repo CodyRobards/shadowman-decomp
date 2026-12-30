@@ -24,15 +24,15 @@ typedef struct {
 extern S80045930 D_80045930;
 extern Obj8028D5F0 *gActor;
 extern S8006A4FC *gBody;
-void func_8027003C(s32);
-void func_8027006C(void);
+void set_current_actor(s32);
+void restore_current_actor(void);
 void force_play_actor_anim(s32, s32);
 void func_802749F8(Obj8028D5F0 *);
 
 void func_8028D5F0(s32 arg0) {
     Obj8028D5F0 *obj;
 
-    func_8027003C(arg0);
+    set_current_actor(arg0);
     D_80045930.unk184 = arg0;
     D_80045930.unk188 = gActor->unk10C;
     gActor->unkB0 = *(f32 *)0x21542C;
@@ -45,6 +45,6 @@ void func_8028D5F0(s32 arg0) {
     gBody->unk24 = 0;
     gBody->unk28 = 0;
     gBody->unk2C = 0;
-    func_8027006C();
+    restore_current_actor();
 }
 

@@ -17,7 +17,7 @@ M2C_UNK build_instance_vertex_lights(void *);                      /* extern */
 M2C_UNK push_view_matrix(s32);                         /* extern */
 M2C_UNK pop_view_matrix(s32);                         /* extern */
 M2C_UNK multiply_3x4_matrices(f32 *, f32 *, f32 *);         /* extern */
-M2C_UNK func_8023B714(s32, f32 *, s32);             /* extern */
+M2C_UNK build_rotation_matrix(s32, f32 *, s32);             /* extern */
 extern s32 gLoadedObject;
 extern void *D_80045978;
 extern s32 gView;
@@ -43,7 +43,7 @@ void func_80285B4C(void) {
         ((__repair_record_temp_s1*)temp_s1)->field_18 = 0;
         ((__repair_record_temp_s1*)temp_s1)->field_1C = 0;
         ((__repair_record_temp_s1*)temp_s1)->field_20 = (f32) *(f32 *)0x214ED4;
-        func_8023B714(temp_s1 + 0x18, &sp10, gBody + 0x24);
+        build_rotation_matrix(temp_s1 + 0x18, &sp10, gBody + 0x24);
         ((__repair_record_temp_s1*)temp_s1)->field_24 = (f32) *(f32 *)0x214ED8;
         ((__repair_record_temp_s1*)temp_s1)->field_28 = (f32) *(f32 *)0x214EE0;
         ((__repair_record_temp_s1*)temp_s1)->field_2C = (f32) *(f32 *)0x214EDC;

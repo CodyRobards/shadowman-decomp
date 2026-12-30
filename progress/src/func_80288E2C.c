@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8027003C(char *); /* matched callee */
-void func_8027006C(void); /* matched callee */
+void set_current_actor(char *); /* matched callee */
+void restore_current_actor(void); /* matched callee */
 s32 force_play_actor_anim(s32, s32); /* matched callee */
 s32 play_sound_at(s32, M2C_UNK, M2C_UNK);           /* extern */
 extern s32 gBody;
@@ -40,7 +40,7 @@ typedef struct {
 } Rec_func_80288E2C_D_8007AFF8;
 
 void func_80288E2C(s8 *arg0) {
-    func_8027003C(arg0);
+    set_current_actor(arg0);
     force_play_actor_anim(0xE, 0x64);
     (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m90) = 0;
     (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) = (s32) ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) | 0x22088);
@@ -51,6 +51,6 @@ void func_80288E2C(s8 *arg0) {
         (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->mA4) = (u16) (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m5A);
     }
     (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m48) = (s32) ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m48) | 0x10);
-    func_8027006C();
+    restore_current_actor();
 }
 

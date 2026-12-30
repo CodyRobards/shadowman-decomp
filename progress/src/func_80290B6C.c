@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 play_sound_at(s32, M2C_UNK, M2C_UNK);           /* extern */
-M2C_UNK func_8027003C();                            /* extern */
-M2C_UNK func_8027006C();                            /* extern */
+M2C_UNK set_current_actor();                            /* extern */
+M2C_UNK restore_current_actor();                            /* extern */
 extern s32 gBody;
 extern void *gActor;
 
@@ -22,7 +22,7 @@ void func_80290B6C(void) {
     void **__base_D_8007AFF8;
     s32 temp_v1;
 
-    func_8027003C();
+    set_current_actor();
     __base_D_8007AFF8 = &gActor;
     M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x90) = 0;
     M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) | 0x20088);
@@ -31,6 +31,6 @@ void func_80290B6C(void) {
         M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x90) = (s16) temp_v1;
     }
     M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x108) = play_sound_at(gBody + 0x24, 0x7F, -1);
-    func_8027006C();
+    restore_current_actor();
 }
 

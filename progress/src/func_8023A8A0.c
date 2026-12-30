@@ -53,12 +53,12 @@ void close_stream();
 s32 func_80104EB0();
 void read_stream_bytes();
 void compute_shape_bounds();
-void func_80232DD0();
-void func_80232E84();
-void func_8023301C();
-void func_80233094();
-void func_802330F0();
-void func_8023317C();
+void load_delta_vec3s();
+void load_triangle_records();
+void load_s16_vec3s();
+void load_s16_pairs();
+void load_color_records();
+void load_float_points();
 s8 stream_read_u8();
 s16 stream_read_s16();
 s32 stream_read_u32();
@@ -188,14 +188,14 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
     }
     saved = gLevelStream;
     gLevelStream = r;
-    func_80232E84(obj->m14, obj->m30);
-    func_8023301C(obj->m20, obj->m36);
-    func_8023317C(obj->m1C, obj->m34);
-    func_802330F0(obj->m28, obj->m3A);
-    func_80233094(obj->m24, obj->m38);
+    load_triangle_records(obj->m14, obj->m30);
+    load_s16_vec3s(obj->m20, obj->m36);
+    load_float_points(obj->m1C, obj->m34);
+    load_color_records(obj->m28, obj->m3A);
+    load_s16_pairs(obj->m24, obj->m38);
     if (flag == 0) {
         obj->parts = NULL;
-        func_80232DD0(obj->m18, obj->m32);
+        load_delta_vec3s(obj->m18, obj->m32);
     } else {
         stream_read_u32(r);
         if (arg1) {
@@ -221,7 +221,7 @@ void func_8023A8A0(Holder *arg0, u8 arg1) {
             obj->parts[i].count = obj->parts->count;
             if (obj->parts[i].flags & 1) {
                 obj->parts[i].p8 = ptr;
-                func_80232DD0(obj->parts[i].p8, obj->m32);
+                load_delta_vec3s(obj->parts[i].p8, obj->m32);
                 ptr += obj->m32 * 6;
             }
         }

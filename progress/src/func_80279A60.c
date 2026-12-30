@@ -68,7 +68,7 @@ s32 randomNext(void);
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
 void buildYawMatrix(f32);
-void func_80239A94(f32);
+void buildZRotationMatrix(f32);
 void transformVector(f32, f32, f32, f32 *, void *);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
@@ -137,7 +137,7 @@ void func_80279A60(void) {
         pos.y += gBody->y28 - *(f32 *)0x214400;
         pos.z += gBody->z2C;
         buildYawMatrix(gBody->f1C + *(f32 *)0x214404);
-        func_80239A94(gBody->f20 + *(f32 *)0x214408);
+        buildZRotationMatrix(gBody->f20 + *(f32 *)0x214408);
         push_view_matrix(&gYawMatrix);
         pop_view_matrix(&D_80031C6C);
         *(Vec3 *)((u8 *)&D_80031C6C - 0x1C) = pos;

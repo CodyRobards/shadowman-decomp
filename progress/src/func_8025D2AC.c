@@ -11,7 +11,7 @@ void func_80241EF8();
 void update_screen_fade();
 void func_80242E68();
 void func_80228CE0();
-void func_8022DEB0();
+void update_screen_fade_state();
 void func_8025D540();
 void func_802610F4();
 void func_802688E8();
@@ -72,7 +72,7 @@ void func_8025D2AC(void) {
     if (D_800458F0 != 0) {
         render_frame_sprites_and_effect_overlay(0);
     }
-    func_8022DEB0();
+    update_screen_fade_state();
     func_80242E68();
     if (gEffectState.unk6 == 0 && D_800458F0 == 0) {
         func_80268F50(gLevels[gLevelId].unk8);

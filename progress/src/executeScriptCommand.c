@@ -49,11 +49,11 @@ void func_802470A0(s32, s32);
 void func_802A44F4(void);
 void retire_actor(void *);
 void func_80264698(s32);
-void func_8027003C(void *);
+void set_current_actor(void *);
 void func_8029202C(void);
 void func_8028AD6C(void);
-void func_8027006C(void);
-void func_80272830(f32 *, f32 *, s32, s32, s32, s32);
+void restore_current_actor(void);
+void spawn_actor(f32 *, f32 *, s32, s32, s32, s32);
 void func_802A47D8(void);
 void set_slot_actor(s32, s32);
 void func_802A486C(s32);
@@ -139,19 +139,19 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_80264698(1);
         return cmd->next;
     case 12:
-        func_8027003C(D_80045930[0x15c / 4]);
+        set_current_actor(D_80045930[0x15c / 4]);
         func_8029202C();
         target = D_80045930[0x15c / 4];
         sound = 0x37;
         goto play_and_restore;
     case 13:
-        func_8027003C(D_80045930[0x120 / 4]);
+        set_current_actor(D_80045930[0x120 / 4]);
         func_8028AD6C();
         sound = 0xb9;
         target = D_80045930[0x120 / 4];
     play_and_restore:
         playSound(sound, (s32)(uintptr_t)target, 0);
-        func_8027006C();
+        restore_current_actor();
         return cmd->next;
     case 14:
         func_802470A0(0x1d, 1);
@@ -176,7 +176,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         retire_actor(D_8007C858);
         return cmd->next;
     case 18:
-        func_80272830(cmd->pos, cmd->rot, 0x21, 0, 0, 0);
+        spawn_actor(cmd->pos, cmd->rot, 0x21, 0, 0, 0);
         return cmd->next;
     case 19:
         gDirectionalLightColor[0] = 0xb9;
@@ -249,9 +249,9 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_80250370();
         return cmd->next;
     case 34:
-        func_8027003C(D_80045A78);
+        set_current_actor(D_80045A78);
         func_802839D4();
-        func_8027006C();
+        restore_current_actor();
         return cmd->next;
     case 35:
         if (gGameMode == 4) {

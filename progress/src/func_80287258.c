@@ -12,8 +12,8 @@ u32 memBlockAllocZeroed(s32, s32, s32);
 S287258O *func_8010B5CC(u16, u16);
 void normalizeVec(void *, void *);
 void func_8026F6BC(s32);
-void func_8027003C();
-void func_8027006C();
+void set_current_actor();
+void restore_current_actor();
 void set_actor_state(s32);
 void force_play_actor_anim(s32, s32);
 extern s32 D_28702C;
@@ -35,7 +35,7 @@ void func_80287258(s32 arg0)
     u32 v;
     S287258O *obj;
 
-    func_8027003C();
+    set_current_actor();
     D_80045930.unk6C = arg0;
     D_80045930.unk70 = gActor->unk10C;
     force_play_actor_anim(5, 0);
@@ -72,5 +72,5 @@ void func_80287258(s32 arg0)
     obj->unk4C = 0xC;
     obj->unk4B = 0x1E;
     D_8007B1E4 = 0;
-    func_8027006C();
+    restore_current_actor();
 }

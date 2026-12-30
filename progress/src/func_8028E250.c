@@ -7,8 +7,8 @@ typedef struct {
 } S_8E250;
 typedef struct { u8 pad0[4]; f32 x, y, z; u8 pad10[0x24]; } R_8E250;
 typedef struct { u8 pad0[0x1C]; f32 unk1C; u8 pad20[8]; f32 unk28; } A_8E250;
-void func_8027003C(void *);
-void func_8027006C(void);
+void set_current_actor(void *);
+void restore_current_actor(void);
 void commit_actor_attack(s32);
 extern R_8E250 *gNodes;
 extern A_8E250 *gBody;
@@ -18,7 +18,7 @@ void func_8028E250(void *arg0)
 {
     s16 *list;
 
-    func_8027003C(arg0);
+    set_current_actor(arg0);
     list = gActor->list;
     gActor->unkD0 = *(f32 *)0x215518;
     gActor->flags &= ~2;
@@ -46,6 +46,6 @@ void func_8028E250(void *arg0)
             list++;
         }
     }
-    func_8027006C();
+    restore_current_actor();
 }
 

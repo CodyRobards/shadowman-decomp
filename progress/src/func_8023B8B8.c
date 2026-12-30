@@ -17,12 +17,12 @@ extern void *func_80230AA8(s32, u16);
 extern void setMem(void *, s32, s32);
 extern void func_8022FE7C(void *);
 extern void compute_shape_bounds(void *, void *);
-extern void func_80232DD0(void *, u16);
-extern void func_80232E84(void *, u16);
-extern void func_8023301C(void *, u16);
-extern void func_80233094(void *, u16);
-extern void func_802330F0(void *, u16);
-extern void func_8023317C(void *, u16);
+extern void load_delta_vec3s(void *, u16);
+extern void load_triangle_records(void *, u16);
+extern void load_s16_vec3s(void *, u16);
+extern void load_s16_pairs(void *, u16);
+extern void load_color_records(void *, u16);
+extern void load_float_points(void *, u16);
 extern s32 stream_read_u8(s32);
 extern s32 stream_read_s16(s32);
 extern s32 stream_read_u32(s32);
@@ -184,13 +184,13 @@ void func_8023B8B8(void *archive, s16 modelId, s16 auxId, void **modelOut, void 
       s32 c = U16(model, 0x30);
       savedStream = gLevelStream;
       gLevelStream = stream;
-      func_80232E84(p, c);
+      load_triangle_records(p, c);
     }
-    func_8023301C(PTR(model, 0x20), U16(model, 0x36));
-    func_8023317C(PTR(model, 0x1C), U16(model, 0x34));
-    func_802330F0(PTR(model, 0x28), U16(model, 0x3A));
-    func_80233094(PTR(model, 0x24), U16(model, 0x38));
-    func_80232DD0(PTR(model, 0x18), U16(model, 0x32));
+    load_s16_vec3s(PTR(model, 0x20), U16(model, 0x36));
+    load_float_points(PTR(model, 0x1C), U16(model, 0x34));
+    load_color_records(PTR(model, 0x28), U16(model, 0x3A));
+    load_s16_pairs(PTR(model, 0x24), U16(model, 0x38));
+    load_delta_vec3s(PTR(model, 0x18), U16(model, 0x32));
     if ((func_80104EB0(stream) == 0) && (stream_read_u32(stream) == 0x41544558))
     {
       S16(model, 0x50) = stream_read_s16(stream);

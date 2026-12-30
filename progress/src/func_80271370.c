@@ -1,6 +1,6 @@
 u32 randomNext(void);
 void transformVector(f32, f32, f32, void *, void *);
-void func_8023B714(void *, void *, void *);      /* extern */
+void build_rotation_matrix(void *, void *, void *);      /* extern */
 s32 trace_collision(f32 *, f32 *, f32);           /* extern */
 void set_actor_state(u8);
 typedef struct { f32 x, y, z; } Vec3f71370;
@@ -188,7 +188,7 @@ void func_80271370(void) {
     gBody->unk0C = 0;
     gBody->unk10 = 0;
     gBody->unk14 = 0;
-    func_8023B714(&gBody->unk18, gBody->unk34, &gBody->unk24);
+    build_rotation_matrix(&gBody->unk18, gBody->unk34, &gBody->unk24);
     sp18[0] = gBody->unk24;
     sp18[1] = gBody->unk28;
     sp18[2] = gBody->unk2C;

@@ -53,7 +53,7 @@ typedef struct
 } Tex;
 void *alloc_vertices(s32);
 void func_80222D10(void *, s32, s32, void *, void *);
-void func_80239A94(f32);
+void buildZRotationMatrix(f32);
 void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
@@ -62,7 +62,7 @@ f32 compute_life_scale(void *, f32, f32);
 extern Vec D_2169F0;
 extern Tex *gLoadedObject;
 extern s32 D_8002C844;
-extern f32 D_8002D3C0[9];
+extern f32 gZRotationMatrix[9];
 extern Tex D_80036B9C;
 #define PF32(off) (*(const f32 *)(0x210000 + (off)))
 static inline void xform(Vec *out, Vec *in, f32 *m)
@@ -206,9 +206,9 @@ void func_802B3758(Arg *arg0)
     I.z -= arg0->unk54.z;
     G.x = 100.0f;
     xstep = G.x / d;
-    func_80239A94(outer);
+    buildZRotationMatrix(outer);
     G.x -= xstep;
-    xform(&H, &G, D_8002D3C0);
+    xform(&H, &G, gZRotationMatrix);
     xform(&C, &H, l1.m34);
     C.x += I.x;
     C.y += I.y;
@@ -228,8 +228,8 @@ void func_802B3758(Arg *arg0)
       verts[j * 4 + 1].ob[1] = B.y;
       verts[j * 4 + 1].ob[2] = B.z;
       inner += angStep;
-      func_80239A94(inner);
-      xform(&H, &G, D_8002D3C0);
+      buildZRotationMatrix(inner);
+      xform(&H, &G, gZRotationMatrix);
       I.x += F.x;
       I.y += F.y;
       I.z += F.z;
