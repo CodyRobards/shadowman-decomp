@@ -4,7 +4,7 @@ typedef struct {
     s32 *index;
     s32 n;
 } FftTables;
-extern FftTables D_800286B0;
+extern FftTables gFftTableStorage;
 extern const f32 D_00102870;
 f32 math_cos(f32);
 f32 math_sin(f32);
@@ -22,7 +22,7 @@ FftTables *build_fft_tables(s32 n) {
     s32 __repair_half_1;
     s32 twice;
     half = n >> 1;
-    t = &D_800286B0;
+    t = &gFftTableStorage;
 
     loop_goto_1:
     {

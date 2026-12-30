@@ -4,14 +4,20 @@ typedef struct {u8 pad0[0x24];Vec pos;} Camera;
 typedef struct {u8 pad0[0x30];f32 unk30;u8 pad34[0x38];} Weapon;
 extern void commit_actor_attack(); extern void reset_actor_attack_state(void); extern void record_actor_aim_points(Vec,Vec,f32);
 extern Weapon gWeaponInfo[]; extern Camera *gBody; extern Vec gCamera[]; extern Vec gAimOrigin,gAttackAimTarget; extern Actor *gActor; extern f32 gSavedActorTimer;
-s32 update_actor_aim_target(s32 arg0,f32 arg1) {
+/**
+ * In the actor's aim mode (byte +0x3C == 4): while the trigger value is positive it snaps the attack
+ * target (+0x70) to camera node 3, sets flag 0x40, commits/resets the attack with nextState and
+ * returns 1; otherwise it saves the aim timer, records aim origin (body position plus body-type height
+ * offset) and target (camera node 3) points, and returns 0.
+ */
+s32 update_actor_aim_target(s32 nextState,f32 triggerValue) {
 if(gActor->unk3C==4) {
- if(arg1>0.0f) {
+ if(triggerValue>0.0f) {
  gActor->unk4F=0;
  gActor->unk70.x=gCamera[3].x;
  gActor->unk70.y=gCamera[3].y;
  gActor->unk70.z=gCamera[3].z;
- gActor->unk44|=0x40; commit_actor_attack(arg0&0xFF); reset_actor_attack_state(); return 1;
+ gActor->unk44|=0x40; commit_actor_attack(nextState&0xFF); reset_actor_attack_state(); return 1;
  }
  gSavedActorTimer=gActor->unk6C;
  if(gActor->unk6C!=*(f32*)0x214250){gActor->unk6C=*(f32*)0x214250;gActor->unk44&=~0x400;}

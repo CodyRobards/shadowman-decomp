@@ -16,7 +16,7 @@ extern S80075518 gCameraMotion;
 extern u8 gCamera[];
 extern u8 gEffectChannel1Index;
 
-void update_camera_effect_channel1(void) {
+/* Channel 1 camera effect: releasing held bit 0x200 fires motion 0xCE and spawns the effect if the gauge-3 value is below slot 1 counter, else stops handler 4; while held it charges channel 1; otherwise resets it unless index is 2. */ void update_camera_effect_channel1(void) {
     if ((gPrevInputHeld & 0x200) && !(gInputHeld & 0x200)) {
         if ((s32) ((*(f32 *)0x218818 - ((f32) get_state_value(3) * *(f32 *)0x218814)) + *(f32 *)0x21881C) < gCameraMotion.unk2C) {
             start_motion(gCamera, &gCameraMotion, 0xCE, 0xA, 0, 1);

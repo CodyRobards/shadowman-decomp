@@ -1,4 +1,4 @@
-s32 func_8011A738(s32 *);
+s32 decode_audio_block(s32 *);
 s32 decode_audio_imdct(void *, s32 *);
 extern u16 D_80028832;
 extern s32 D_800512D8;
@@ -11,7 +11,7 @@ void *decode_next_audio_block(void) {
     if (p[4] == 0) {
         return NULL;
     }
-    func_8011A738(p);
+    decode_audio_block(p);
     q = &D_80028832;
     *q = *q + 1;
     if ((u32)(*q & 0xFFFF) >= 6U) {

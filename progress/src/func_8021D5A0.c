@@ -22,7 +22,7 @@ extern s32 count_heap_blocks(void);
 extern void func_801041C4(void);
 extern void func_8010798C(DebugStats *);
 extern void convert_float_matrix_to_fixed(void *, void *);
-extern void func_8011393C(f32 *, s16 *, f32, f32, f32, f32, f32);
+extern void make_perspective_projection_matrix(f32 *, s16 *, f32, f32, f32, f32, f32);
 extern void func_80113B7C(void *, f32, f32, f32);
 extern void receiveMessage(void *, s32, s32);
 extern s32 sprintf(char *, const char *, ...);
@@ -110,7 +110,7 @@ void func_8021D5A0(void)
         clear_screen_buffers();
 
         aspect = (f32)gScreenWidth / gScreenHeight;
-        func_8011393C(D_80053888[gFrameBufferIndex].proj,
+        make_perspective_projection_matrix(D_80053888[gFrameBufferIndex].proj,
                       (s16 *)&D_80053888[gFrameBufferIndex].persp,
                       90.0f / aspect, aspect, D_800527C4, D_800527C0, 1.0f);
         convert_float_matrix_to_fixed(D_80053888[gFrameBufferIndex].proj, &D_80053888[gFrameBufferIndex]);

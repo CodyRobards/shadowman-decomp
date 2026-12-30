@@ -31,61 +31,67 @@ extern void D_00119480();
 extern void D_001198C4();
 extern void D_00119C48();
 
-void al_load_param(void *filter, s32 paramID, void *param)
+/**
+ * libultra ALLoadFilter parameter handler. Param 5 installs a wave table: sets memin to the sample
+ * base, resets sample, installs the format's pull handler (D_00119480=alAdpcmPull for ADPCM type 0,
+ * D_001198C4=alRaw16Pull for raw16 type 1, D_00119C48=build_audio_load_commands for decoded-stream
+ * type 2), sizes the ADPCM book, and copies loop points/state. Param 4 resets playback state and
+ * restores memin/loop count from the current table.
+ */
+void al_load_param(void *filterBase, s32 paramId, void *paramValue)
 {
-    LoadFilter *a = (LoadFilter *)filter;
+    LoadFilter *loadFilter = (LoadFilter *)filterBase;
 
-    switch (paramID) {
+    switch (paramId) {
     case 5:
-        a->table = (WaveTable *)param;
-        a->memin = (s32)a->table->base;
-        a->sample = 0;
-        switch (a->table->type) {
+        loadFilter->table = (WaveTable *)paramValue;
+        loadFilter->memin = (s32)loadFilter->table->base;
+        loadFilter->sample = 0;
+        switch (loadFilter->table->type) {
         case 0:
-            a->handler = D_00119480;
-            a->bookSize = 2 * a->table->info.adpcm.book->order * a->table->info.adpcm.book->npredictors * 8;
-            if (a->table->info.adpcm.loop) {
-                a->loop.start = a->table->info.adpcm.loop->start;
-                a->loop.end = a->table->info.adpcm.loop->end;
-                a->loop.count = a->table->info.adpcm.loop->count;
-                copy_bytes((u8 *)a->table->info.adpcm.loop->state, a->lstate, 32);
+            loadFilter->handler = D_00119480;
+            loadFilter->bookSize = 2 * loadFilter->table->info.adpcm.book->order * loadFilter->table->info.adpcm.book->npredictors * 8;
+            if (loadFilter->table->info.adpcm.loop) {
+                loadFilter->loop.start = loadFilter->table->info.adpcm.loop->start;
+                loadFilter->loop.end = loadFilter->table->info.adpcm.loop->end;
+                loadFilter->loop.count = loadFilter->table->info.adpcm.loop->count;
+                copy_bytes((u8 *)loadFilter->table->info.adpcm.loop->state, loadFilter->lstate, 32);
             } else {
-                a->loop.start = a->loop.end = a->loop.count = 0;
+                loadFilter->loop.start = loadFilter->loop.end = loadFilter->loop.count = 0;
             }
             break;
         case 1:
-            a->handler = D_001198C4;
-            if (a->table->info.raw.loop) {
-                a->loop.start = a->table->info.raw.loop->start;
-                a->loop.end = a->table->info.raw.loop->end;
-                a->loop.count = a->table->info.raw.loop->count;
+            loadFilter->handler = D_001198C4;
+            if (loadFilter->table->info.raw.loop) {
+                loadFilter->loop.start = loadFilter->table->info.raw.loop->start;
+                loadFilter->loop.end = loadFilter->table->info.raw.loop->end;
+                loadFilter->loop.count = loadFilter->table->info.raw.loop->count;
             } else {
-                a->loop.start = a->loop.end = a->loop.count = 0;
+                loadFilter->loop.start = loadFilter->loop.end = loadFilter->loop.count = 0;
             }
             break;
         case 2:
-            a->handler = D_00119C48;
-            a->loop.start = a->loop.end = a->loop.count = 0;
+            loadFilter->handler = D_00119C48;
+            loadFilter->loop.start = loadFilter->loop.end = loadFilter->loop.count = 0;
             break;
         }
         break;
     case 4:
-        a->lastsam = 0;
-        a->first = 1;
-        a->sample = 0;
-        if (a->table) {
-            a->memin = (s32)a->table->base;
-            if (a->table->type == 0) {
-                if (a->table->info.adpcm.loop) {
-                    a->loop.count = a->table->info.adpcm.loop->count;
+        loadFilter->lastsam = 0;
+        loadFilter->first = 1;
+        loadFilter->sample = 0;
+        if (loadFilter->table) {
+            loadFilter->memin = (s32)loadFilter->table->base;
+            if (loadFilter->table->type == 0) {
+                if (loadFilter->table->info.adpcm.loop) {
+                    loadFilter->loop.count = loadFilter->table->info.adpcm.loop->count;
                 }
-            } else if (a->table->type == 1) {
-                if (a->table->info.raw.loop) {
-                    a->loop.count = a->table->info.raw.loop->count;
+            } else if (loadFilter->table->type == 1) {
+                if (loadFilter->table->info.raw.loop) {
+                    loadFilter->loop.count = loadFilter->table->info.raw.loop->count;
                 }
             }
         }
         break;
     }
 }
-

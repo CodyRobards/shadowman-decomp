@@ -12,7 +12,14 @@ extern s32 gCameraMotion;
 extern s16 D_80075522;
 extern s32 gCamera;
 
-void func_802C4D0C(void) {
+/**
+ * Per-frame camera input handling: unless both Z/L-style bits 0x24 are held (and bit 0x800000 is
+ * clear) start motion 0; held bit 1 starts motion 0x62 and resets D_8003AFF8; held bit 0x80
+ * (edge-latched) starts motion 0x94; then yaw to aim target and pan with the stick; pressed bit 0x40
+ * starts motion 0x99; finally ground contact, underwater motion when D_80075522 is clear, and
+ * external-motion handling (func_802C382C).
+ */
+void handle_camera_input_update(void) {
     if ((gInputHeld & 0x24) != 0x24) {
         if (!(gInputHeld & 0x800000)) {
             start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0x2D, 2);

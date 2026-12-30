@@ -42,7 +42,7 @@ typedef struct { u8 pad0[0x24]; Vec3 pos; u8 pad30[0x64 - 0x30]; Vel *vel; } Obj
 typedef struct { u8 pad00[8]; s16 field8; u8 pad0A[0x2A]; } Row209890;
 
 Boss *make_pointer_from_halves(s32, s32);
-void func_8010B5DC(void);
+void update_actor_ground_contact(void);
 u16 func_8010BABC(u16);
 void play_script_actor_animation(Boss *, s32);
 void func_8010BF6C(Boss *);
@@ -116,7 +116,7 @@ void func_802869E0(void)
     if (D_8007B1E0->field170 == 0) {
         D_8007B1E0->field170 = 1;
     }
-    func_8010B5DC();
+    update_actor_ground_contact();
     gBody->vel->c = 0;
     gBody->vel->e = 0;
     gBody->vel->g = 0;

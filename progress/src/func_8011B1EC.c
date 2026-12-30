@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8011A738();                                /* extern */
+s16 decode_audio_block();                                /* extern */
 
 u32 func_8011B1EC(void) {
-    return (u32) ~func_8011A738() >> 0x1F;
+    return (u32) ~decode_audio_block() >> 0x1F;
 }
 

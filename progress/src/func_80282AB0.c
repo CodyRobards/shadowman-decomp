@@ -152,7 +152,7 @@ extern char D_00214C30[];
 extern char D_00214C4C[];
 
 void setMem(void *, s32, s32);
-void func_8010B5DC(void);
+void update_actor_ground_contact(void);
 void func_80276050(void);
 void func_802D2180(Obj *);
 s32 flag_is_set(s32);
@@ -200,7 +200,7 @@ void func_80282AB0(void) {
     if (gCurrentLevel->m14->m3E != 2) {
         return;
     }
-    func_8010B5DC();
+    update_actor_ground_contact();
     if (D_800458F0 == 1) {
         func_80276050();
         func_802D2180(gBody);

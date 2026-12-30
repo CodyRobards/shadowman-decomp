@@ -78,7 +78,7 @@ s32 make_pointer_from_halves(s32, s32);
 void func_8010D13C();
 void set_actor_state();
 s32 find_nearest_visible_node(void *, f32);
-void func_8010B5DC(void);
+void update_actor_ground_contact(void);
 void get_actor_yaw_difference();
 void func_8010C0E8();
 void func_8010BF6C();
@@ -181,7 +181,7 @@ void func_80278130(void)
             D_8007B0C0->field28 = find_nearest_visible_node((u8 *)gBody + 0x24, 2000.0f);
         }
         gActor->flags &= ~0x10;
-        func_8010B5DC();
+        update_actor_ground_contact();
         temp_a1 = gActor->mode;
         if ((((u32)(temp_a1 - 0xD) >= 2) || gLevels[gLevelId].field8 == 1) && (temp_a1 != 0x14)) {
             apply_actor_damage();

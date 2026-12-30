@@ -16,10 +16,17 @@ extern s32 gCameraButton80Latch;
 extern S80075518 gCameraMotion;
 extern char gCamera[];
 
+/**
+ * Per-frame camera update for this camera mode: starts the default camera motion unless buttons 0x28
+ * are both held or 0x01000000 is held, starts one-shot motions for held bits 1 and 0x80 (the latter
+ * latched by gCameraButton80Latch) and for pressed bit 0x40, stores a ROM constant on held bit 2, then
+ * pans with the stick, aims yaw, updates ground contact, and runs underwater motion when the
+ * camera-motion field at +0xA is zero.
+ */
 void update_camera_button_motions(void) {
-    s32 flags = gInputHeld;
+    s32 heldButtons = gInputHeld;
 
-    if ((flags & 0x28) != 0x28 && !(flags & 0x01000000)) {
+    if ((heldButtons & 0x28) != 0x28 && !(heldButtons & 0x01000000)) {
         start_motion(gCamera, &gCameraMotion, 0, 0xA, 0x2D, 2);
     }
     if (*(volatile s32 *)&gInputHeld & 1) {

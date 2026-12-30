@@ -27,16 +27,22 @@ void reset_active_entities(void *);
 void func_80266BA4(void *, s32, void *);
 void set_active_model(s32, s32, s32);
 
-void func_802BD3C8(Vec3_3C8 *arg0, s32 arg1)
+/**
+ * Switch to a new active model and snap the camera to cameraPos: set_active_model + refresh globals,
+ * play sound 0x1FB at the camera, 5 snap frames, camera/previous positions = cameraPos, camera model
+ * byte = modelId; if the level defines an entity pool, install it and reset active entities; then
+ * reset the aim helper vector/globals and walk the sound-group object list.
+ */
+void activate_model_and_snap_camera(Vec3_3C8 *cameraPos, s32 modelId)
 {
-    set_active_model(gObjectList, arg1, 1);
-    gActiveModelId = arg1;
+    set_active_model(gObjectList, modelId, 1);
+    gActiveModelId = modelId;
     playSound(0x1FB, &gCameraPos, 0);
     gCameraSnapFrames = 5;
     D_80075510->unk16 = 2;
-    gCameraPos.pos = *arg0;
-    gPrevCameraPos = *arg0;
-    gCameraPos.unk4D = arg1;
+    gCameraPos.pos = *cameraPos;
+    gPrevCameraPos = *cameraPos;
+    gCameraPos.unk4D = modelId;
     D_80030E34 = D_80030E3C;
     if (gCurrentLevel->unk10 != 0) {
         gEntityPool = gCurrentLevel->unk10;

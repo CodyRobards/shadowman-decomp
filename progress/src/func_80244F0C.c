@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec44F0C;
 typedef struct { f32 m[3][3]; } Mtx44F0C;
 extern void *D_800707A4; extern s32 gSaveMenuState;
-void func_8022B090(void); s32 func_8022B588(s32); void complete_state_transition(void *); s32 tick_countdown_timer(void *); void *func_8029A6B8(void); s32 func_802BD3C8(f32 *,s8);
+void func_8022B090(void); s32 func_8022B588(s32); void complete_state_transition(void *); s32 tick_countdown_timer(void *); void *func_8029A6B8(void); s32 activate_model_and_snap_camera(f32 *,s8);
 
 static inline void rot44F0C(Vec44F0C *out, Mtx44F0C *m, Vec44F0C *in) {
     out->x = in->y * m->m[0][1] + in->z * m->m[0][2];
@@ -35,7 +35,7 @@ s1:
                 out.x += *(f32 *)(a + 0x58);
                 out.y += *(f32 *)(a + 0x5C);
                 out.z += *(f32 *)(a + 0x60);
-                func_802BD3C8((f32 *)&out, *(s8 *)(a + 0x71));
+                activate_model_and_snap_camera((f32 *)&out, *(s8 *)(a + 0x71));
                 *(s32 *)((u8 *)arg0 + 8) = 3;
                 *(s32 *)((u8 *)arg0 + 0x38) = 0;
             }
