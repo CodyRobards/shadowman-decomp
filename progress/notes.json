@@ -163518,15 +163518,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:d4c71617ba81c8c46842359701c2aacde8aafa4f71cc4da1f8b116de812d90fd:164c303724c76cd1b198eec7362f5e120bb13a8d1bd90e652f5680c94ec18fb7"
  },
  {
-  "function": "poll_controller_pads",
-  "text": "Candidate is currently unbuildable: M2C_UNALIGNED32 is an implicit undeclared function, causing linker failure. Target first copies unaligned bytes via lwl/lwr and swl/swr (source offsets -0x162..-0x13B into D_80059086 through +0x27); draft's macro-like expression is not defined. Loop target maps two signed bytes and a halfword to bitflags with deliberately odd MIPS likely-branch structure. Next step: replace the unaligned-copy expressions with an evidenced packed response struct / aligned `u8` buffer approach (perhaps explicit byte copy), compile, then tune calls and loop; the current hand rewrite causes 10 `func_80118570` calls because the invalid M2C_UNALIGNED32 expression is parsed as function calls.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795505545.7400975,
-  "score_before": 11907,
-  "score_after": 11907,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:e0fb96e71366d48945a2a6b8ec097e191d94d3ab70724534c0c2d60ea0a454a8"
- },
- {
   "function": "update_camera_motion_from_input",
   "text": "Saved best revision 710008655d77b247ad75 / 35ecce696f58b947edb3 score 3580. Rewrite matches broad flow but yields one extra instruction and radically wrong call sites later. Target starts with addiu sp,-0x28 then saves ra,s2,s1; calls func_802CC680 before loading D_80075568 into s1, with sw zero,0x18(s1) in delay slot of func_80265348. Candidate's early p initializer creates extra pre-prologue address setup. Last attempt gototo nonexistent label and failed; restored compiling version, subsequent compile unchanged. Next step: declare `char *p` without initialization, call func_802CC680(), then assign p=D_80075568; restructure D_8002DBD0 accesses through a real struct pointer to avoid wrong inferred symbol D_8002DBD8.",
   "by": "codex-gpt-6-luna-low-1",
@@ -163560,14 +163551,6 @@
   "score_before": 3390,
   "score_after": 3390,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:8665e3161f4a6a3ab5b914ea5acbdb84044927a42a27343b40adc56772ec5a66"
- },
- {
-  "function": "poll_controller_pads",
-  "text": "Candidate remains unbuildable due M2C_UNALIGNED32 and raw draft expression. Rewrote from scratch but failed compile from redeclared shared typedefs and C89 mixed declarations/invalid macro type args; restored saved_best. Target performs 10 unaligned word copies via lwl/lwr then swl/swr, followed by four record flag updates and two queue calls. Next step: define aligned byte-record source/destination structs and use a 10-word aggregate assignment to reproduce unaligned copy lowering, using shared typedefs only and C89 declarations at block starts.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795703413.9249833,
-  "score_before": 11907,
-  "score_after": 11907
  },
  {
   "function": "update_camera_motion_from_input",
@@ -163605,22 +163588,6 @@
   "score_after": 1820
  },
  {
-  "function": "poll_controller_pads",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved candidate score historical 11262; current build not yet reverified. It is unbuildable because M2C_UNALIGNED32 is undefined (compiler preflight reports implicit declaration); do not retain stub or undefined macro. Target performs 10 unaligned word copies using lwl/lwr then swl/swr, sourced at D_80059086 offsets -0x162..-0x13E into offsets 0..0x24. Then four-record loop interprets signed bytes/halfword and updates flags, followed by two func_80116EB0 queue calls. Rebuild with actual supported unaligned access macro or record/aggregate-copy pattern, preserving byte alignment; C89 declarations before statements.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795817385.9286926,
-  "score_before": 11262,
-  "score_after": 11262
- },
- {
-  "function": "poll_controller_pads",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing so the claim is not held. Prior candidate doesn't build: it uses M2C_UNALIGNED32, which is undefined, so the compile preflight fails. Next step: write the 10 unaligned word copies as explicit lwl/lwr-compatible word copies through byte-typed pointers (or a packed struct), define any helper macro in the candidate itself, and compile once to confirm it builds before judging the diff. Effort setting is low, so I stopped here.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795840722.4605093,
-  "score_before": 11262,
-  "score_after": 11262
- },
- {
   "function": "update_camera_motion_from_input",
   "text": "Matched with: early E4 arm does `D_8003AD88 = *(f32*)0x2187E4; return;`, while E8/E8/EC arms assign local f32 v and the single shared `D_8003AD88 = v;` follows the if-tree. This yields the ROM's j-delay-slot store and common tail. Literal-pool floats 0x2187E4/E8/EC correspond to lui $at,0x22 / lwc1 -0x781C/-0x7818/-0x7814.",
   "by": "opencode-hy4-flash-free-21",
@@ -163628,40 +163595,6 @@
   "score_before": 460,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:8665e3161f4a6a3ab5b914ea5acbdb84044927a42a27343b40adc56772ec5a66"
- },
- {
-  "function": "poll_controller_pads",
-  "text": "Compiles now (old M2C_UNALIGNED32 draft was unbuildable). Replacement uses a packed, may_alias struct `UnalW { u32 w; }` for the 10 unaligned word copies: `((UnalW*)(base+off))->w = ((UnalW*)(base-0x162+4k))->w`. Best score 6750 (83 insns vs 102 target). Remaining diff: target emits the 10 copies as grouped lwl/lwr batches (loads into $t3..$t6 before swl/swr), and the loop part is unrolled/branchy in the target, not a 4-iteration do-while as in the draft. Next step: write the copies as 4-word groups with local temporaries loaded first, then stores; and rework the tail (`var_v1 |= ...` clamp checks) as 2 unrolled iterations.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795941859.4565952,
-  "score_before": 11962,
-  "score_after": 6750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e0fb96e71366d48945a2a6b8ec097e191d94d3ab70724534c0c2d60ea0a454a8"
- },
- {
-  "function": "poll_controller_pads",
-  "text": "Saved best is 2855 (revision 8ac5f49994c4e985142f): the original candidate with the first 3 word copies routed through locals w0/w1/w2 (two-step load then store for those three), other 7 copies unchanged. Candidate as handed off (score 4455) fails to build-match because it does not load the copies in the target's order. Preloading all 10 words into locals (3655) was worse. Target loads t3, t4, t5 with lwl/lwr then stores them with swl/swr; the residual is register allocation (target uses $t3/$t4/$t5 and $t6 for dest, $v0 for lui) plus the trailing var_s0 loop, which is not yet matched. Next step: restore saved_best (2855) and try allocating the copy temporaries so the loads land in the same registers as the target; the loop part at the end is still untouched.\nRouting the first 3 unaligned word copies through locals w0/w1/w2 before storing, leaving the other 7 copies as direct struct assignments. Also tried preloading all 10 copies into locals (worse, 3655).\nScore 4455 -> 2855 (72.0% match) for the 3-local version; 3655 for the all-local version.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796209922.6401484,
-  "score_before": 11812,
-  "score_after": 2855,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e0fb96e71366d48945a2a6b8ec097e191d94d3ab70724534c0c2d60ea0a454a8"
- },
- {
-  "function": "poll_controller_pads",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released unworked so it does not block others. Saved best 2855 uses the first three word copies through locals w0/w1/w2; the handed-off candidate (4455) does not load in the target's order. Next step: compile the saved 2855 candidate and fix the copy order for the remaining word copies.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796210847.9103467,
-  "score_before": 2855,
-  "score_after": 2855
- },
- {
-  "function": "poll_controller_pads",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of a low-effort session so the claim does not block others. The saved best 2855 (revision 8ac5f499) is the starting point. Next step: compile that saved candidate first, then fix the order of the remaining word copies. The candidate's `D_8005901C` and `D_80058EF0` need declarations that match the header.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796211829.787056,
-  "score_before": 2855,
-  "score_after": 2855
  },
  {
   "function": "take_free_block",
@@ -164047,5 +163980,72 @@
   "score_before": 5655,
   "score_after": 5655,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:df63201a647b0f0a61244bc4e2265055abea939f82606b69c151e51d4e851a0a"
+ },
+ {
+  "function": "poll_controller_pads",
+  "text": "Candidate is currently unbuildable: M2C_UNALIGNED32 is an implicit undeclared function, causing linker failure. Target first copies unaligned bytes via lwl/lwr and swl/swr (source offsets -0x162..-0x13B into D_80059086 through +0x27); draft's macro-like expression is not defined. Loop target maps two signed bytes and a halfword to bitflags with deliberately odd MIPS likely-branch structure. Next step: replace the unaligned-copy expressions with an evidenced packed response struct / aligned `u8` buffer approach (perhaps explicit byte copy), compile, then tune calls and loop; the current hand rewrite causes 10 `func_80118570` calls because the invalid M2C_UNALIGNED32 expression is parsed as function calls.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795505545.7400975,
+  "score_before": 11907,
+  "score_after": 11907,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:01edb3c3201e9143faf52a52a3f7c735811500a92d1b8235a8eab08d81624b82:e0fb96e71366d48945a2a6b8ec097e191d94d3ab70724534c0c2d60ea0a454a8"
+ },
+ {
+  "function": "poll_controller_pads",
+  "text": "Candidate remains unbuildable due M2C_UNALIGNED32 and raw draft expression. Rewrote from scratch but failed compile from redeclared shared typedefs and C89 mixed declarations/invalid macro type args; restored saved_best. Target performs 10 unaligned word copies via lwl/lwr then swl/swr, followed by four record flag updates and two queue calls. Next step: define aligned byte-record source/destination structs and use a 10-word aggregate assignment to reproduce unaligned copy lowering, using shared typedefs only and C89 declarations at block starts.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795703413.9249833,
+  "score_before": 11907,
+  "score_after": 11907
+ },
+ {
+  "function": "poll_controller_pads",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved candidate score historical 11262; current build not yet reverified. It is unbuildable because M2C_UNALIGNED32 is undefined (compiler preflight reports implicit declaration); do not retain stub or undefined macro. Target performs 10 unaligned word copies using lwl/lwr then swl/swr, sourced at D_80059086 offsets -0x162..-0x13E into offsets 0..0x24. Then four-record loop interprets signed bytes/halfword and updates flags, followed by two func_80116EB0 queue calls. Rebuild with actual supported unaligned access macro or record/aggregate-copy pattern, preserving byte alignment; C89 declarations before statements.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795817385.9286926,
+  "score_before": 11262,
+  "score_after": 11262
+ },
+ {
+  "function": "poll_controller_pads",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing so the claim is not held. Prior candidate doesn't build: it uses M2C_UNALIGNED32, which is undefined, so the compile preflight fails. Next step: write the 10 unaligned word copies as explicit lwl/lwr-compatible word copies through byte-typed pointers (or a packed struct), define any helper macro in the candidate itself, and compile once to confirm it builds before judging the diff. Effort setting is low, so I stopped here.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795840722.4605093,
+  "score_before": 11262,
+  "score_after": 11262
+ },
+ {
+  "function": "poll_controller_pads",
+  "text": "Compiles now (old M2C_UNALIGNED32 draft was unbuildable). Replacement uses a packed, may_alias struct `UnalW { u32 w; }` for the 10 unaligned word copies: `((UnalW*)(base+off))->w = ((UnalW*)(base-0x162+4k))->w`. Best score 6750 (83 insns vs 102 target). Remaining diff: target emits the 10 copies as grouped lwl/lwr batches (loads into $t3..$t6 before swl/swr), and the loop part is unrolled/branchy in the target, not a 4-iteration do-while as in the draft. Next step: write the copies as 4-word groups with local temporaries loaded first, then stores; and rework the tail (`var_v1 |= ...` clamp checks) as 2 unrolled iterations.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795941859.4565952,
+  "score_before": 11962,
+  "score_after": 6750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e0fb96e71366d48945a2a6b8ec097e191d94d3ab70724534c0c2d60ea0a454a8"
+ },
+ {
+  "function": "poll_controller_pads",
+  "text": "Saved best is 2855 (revision 8ac5f49994c4e985142f): the original candidate with the first 3 word copies routed through locals w0/w1/w2 (two-step load then store for those three), other 7 copies unchanged. Candidate as handed off (score 4455) fails to build-match because it does not load the copies in the target's order. Preloading all 10 words into locals (3655) was worse. Target loads t3, t4, t5 with lwl/lwr then stores them with swl/swr; the residual is register allocation (target uses $t3/$t4/$t5 and $t6 for dest, $v0 for lui) plus the trailing var_s0 loop, which is not yet matched. Next step: restore saved_best (2855) and try allocating the copy temporaries so the loads land in the same registers as the target; the loop part at the end is still untouched.\nRouting the first 3 unaligned word copies through locals w0/w1/w2 before storing, leaving the other 7 copies as direct struct assignments. Also tried preloading all 10 copies into locals (worse, 3655).\nScore 4455 -> 2855 (72.0% match) for the 3-local version; 3655 for the all-local version.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796209922.6401484,
+  "score_before": 11812,
+  "score_after": 2855,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:e0fb96e71366d48945a2a6b8ec097e191d94d3ab70724534c0c2d60ea0a454a8"
+ },
+ {
+  "function": "poll_controller_pads",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released unworked so it does not block others. Saved best 2855 uses the first three word copies through locals w0/w1/w2; the handed-off candidate (4455) does not load in the target's order. Next step: compile the saved 2855 candidate and fix the copy order for the remaining word copies.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796210847.9103467,
+  "score_before": 2855,
+  "score_after": 2855
+ },
+ {
+  "function": "poll_controller_pads",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unworked at the end of a low-effort session so the claim does not block others. The saved best 2855 (revision 8ac5f499) is the starting point. Next step: compile that saved candidate first, then fix the order of the remaining word copies. The candidate's `D_8005901C` and `D_80058EF0` need declarations that match the header.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796211829.787056,
+  "score_before": 2855,
+  "score_after": 2855
  }
 ]
