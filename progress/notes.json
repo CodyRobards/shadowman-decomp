@@ -163875,31 +163875,6 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:8f429b3ec88fdcfdae91a83ea6a98edf22450d68c0fe60f72c1ac2c0b18ffe11:d5cddbb84c95ee7d054139916776b8cc86b66a1ee89981a99fb8278b5ed4611a"
  },
  {
-  "function": "update_actor_sound_trigger",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The m2c draft (rev e65e9866093e172424c6) is not usable as-is: it uses void* arithmetic, a bad float literal cast (*(f32 *)0x201DA8) and the wrong argument counts for func_8026E4E8. Next step: rewrite with real struct pointer types for arg0 (+0x08 pointer, +0x7A s16 state, +0x10/+0x14 f32 fields), then compile and compare against the target.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795505311.2538204,
-  "score_before": 1581,
-  "score_after": 1581
- },
- {
-  "function": "update_actor_sound_trigger",
-  "text": "Inspected target assembly and compiled two cleanly typed rewrites (scores 1432/1632, both worse than saved 780). Restored and rechecked saved best at 780; local repairs were neutral except signedness worsened; compiler profile trial matched current score. Strong mismatch clue: target saves `$f20` via sdc1 at frame offset 0x118 and loads constant 0x201DA8 into `$f20`; candidate fails to reserve f20, producing wrong frame save layout. Target also places `addiu $a2,zero,-3` in branch delay after state compare. No better candidate found.\nTyped rewrite, local repair families, and current compiler profile diagnostic; saved candidate rechecked.\nBest remains 780. Target uses f20/f20 save, while candidate's float temp allocated differently; target delay-slot constant -3 goes into a2.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795700965.444236,
-  "score_before": 1432,
-  "score_after": 780,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:1fbd4280dec6ce38ddceb141014bed36ba9a0ec77e3c4452b478e9a39d55e348"
- },
- {
-  "function": "update_actor_sound_trigger",
-  "text": "Rechecked saved best score 765. Target proves func_80108B30 called with no args; D_80074BF4 bit0 gates body; object at arg0+8 has float +0x10/+0x14, s16 +0x7A/+0x7C. Target stack char buffer at sp+0x10 size 0x100; frame 0x120. Calls: func_8026E4E8 gets (s0+0x24,0) both sites; shared context already has a fixed-arity declaration incompatible with candidate's second call (candidate passes extra -3), attempted prototype patch `void func_8026E4E8(void*,s32)` failed: context says too many args at second call. Matched func_80229178(s32,void*) and func_801186D0(s32,s32,...); candidate uses incompatible pointers, likely cast addresses to s32 to match. Float literals from absolute 0x201DA8 and 0x201DAC must be loaded as memory values, not casted address-as-pointer malformed forms. Prior clean typed rewrites scored worse (1432,1632); local repairs exhausted. Candidate saved best 765.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795814438.8798347,
-  "score_before": 765,
-  "score_after": 765
- },
- {
   "function": "spawn_effect_from_motion_point_toward_camera",
   "text": "Cannot get closer in C: div guards (break 7 / break 6) are emitted by the sn-n64-281 output template, not as foldable RTL trap insns \u2014 even a static-inline helper inlined with constant 60 (RTL shows (set reg 60) then register div) keeps all guards (1820, identical to s32 divisor var). Saved best 1020 (u32 divisor) remains. Needs a compiler-profile fix for this unit (bare div/mfhi without checks), per accepted knowledge.\ns32 divisor; static inline s32 rand_mod(s32 n){return func_80113AD0()%n;} with rand_mod(60)\nboth 1820 with identical guard instructions; RTL keeps register div",
   "by": "claude-opus-5-5-high-1",
@@ -164868,5 +164843,30 @@
   "created_at": 1795499544.0233629,
   "score_before": 110,
   "score_after": 100
+ },
+ {
+  "function": "update_actor_sound_trigger",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The m2c draft (rev e65e9866093e172424c6) is not usable as-is: it uses void* arithmetic, a bad float literal cast (*(f32 *)0x201DA8) and the wrong argument counts for func_8026E4E8. Next step: rewrite with real struct pointer types for arg0 (+0x08 pointer, +0x7A s16 state, +0x10/+0x14 f32 fields), then compile and compare against the target.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795505311.2538204,
+  "score_before": 1581,
+  "score_after": 1581
+ },
+ {
+  "function": "update_actor_sound_trigger",
+  "text": "Inspected target assembly and compiled two cleanly typed rewrites (scores 1432/1632, both worse than saved 780). Restored and rechecked saved best at 780; local repairs were neutral except signedness worsened; compiler profile trial matched current score. Strong mismatch clue: target saves `$f20` via sdc1 at frame offset 0x118 and loads constant 0x201DA8 into `$f20`; candidate fails to reserve f20, producing wrong frame save layout. Target also places `addiu $a2,zero,-3` in branch delay after state compare. No better candidate found.\nTyped rewrite, local repair families, and current compiler profile diagnostic; saved candidate rechecked.\nBest remains 780. Target uses f20/f20 save, while candidate's float temp allocated differently; target delay-slot constant -3 goes into a2.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795700965.444236,
+  "score_before": 1432,
+  "score_after": 780,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f6cfee100cae4609fcda74df408fdd75f916ba6663b59b06191795a665ce50a4:1fbd4280dec6ce38ddceb141014bed36ba9a0ec77e3c4452b478e9a39d55e348"
+ },
+ {
+  "function": "update_actor_sound_trigger",
+  "text": "Rechecked saved best score 765. Target proves func_80108B30 called with no args; D_80074BF4 bit0 gates body; object at arg0+8 has float +0x10/+0x14, s16 +0x7A/+0x7C. Target stack char buffer at sp+0x10 size 0x100; frame 0x120. Calls: func_8026E4E8 gets (s0+0x24,0) both sites; shared context already has a fixed-arity declaration incompatible with candidate's second call (candidate passes extra -3), attempted prototype patch `void func_8026E4E8(void*,s32)` failed: context says too many args at second call. Matched func_80229178(s32,void*) and func_801186D0(s32,s32,...); candidate uses incompatible pointers, likely cast addresses to s32 to match. Float literals from absolute 0x201DA8 and 0x201DAC must be loaded as memory values, not casted address-as-pointer malformed forms. Prior clean typed rewrites scored worse (1432,1632); local repairs exhausted. Candidate saved best 765.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795814438.8798347,
+  "score_before": 765,
+  "score_after": 765
  }
 ]
