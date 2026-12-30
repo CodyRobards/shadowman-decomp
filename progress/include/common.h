@@ -799,3 +799,53 @@ typedef struct {
     s32 motionArg;
     s32 motionData;
 } ObjTypeMotionStep;
+
+/* Quaternion in the game's [w, x, y, z] layout (euler_triple_to_quaternion
+ * stores cos in w and sin in the axis component). */
+typedef struct {
+    f32 w, x, y, z;
+} Quaternion;
+
+/* Libultra-style audio filter chain types (unique Audio* names: some matched
+ * sources define their own local ALFilter/ALEnvMixer copies). */
+typedef struct AudioParam AudioParam;
+struct AudioParam {
+    AudioParam *next;
+};
+typedef struct AudioFilter AudioFilter;
+struct AudioFilter {
+    AudioFilter *source;
+    void *handler;
+    s32 (*setParam)(AudioFilter *, s32, void *);
+};
+typedef struct AudioEnvMixer AudioEnvMixer;
+struct AudioEnvMixer {
+    AudioFilter *source;
+    void *handler;
+    s32 (*setParam)(AudioFilter *, s32, void *);
+    u8 pad0C[8];
+    void *state;
+    s16 pan;
+    s16 volume;
+    s16 cvolL;
+    s16 cvolR;
+    s16 dryamt;
+    s16 wetamt;
+    u16 lratl;
+    s16 lratm;
+    s16 ltgt;
+    u16 rratl;
+    s16 rratm;
+    s16 rtgt;
+    s32 delta;
+    s32 segEnd;
+    s32 first;
+    AudioParam *ctrlList;
+    AudioParam *ctrlTail;
+    AudioFilter **sources;
+    s32 motion;
+};
+#define AUDIO_FILTER_SET_SOURCE 1
+#define AUDIO_FILTER_ADD_UPDATE 3
+#define AUDIO_FILTER_RESET 4
+#define AUDIO_FILTER_START 9

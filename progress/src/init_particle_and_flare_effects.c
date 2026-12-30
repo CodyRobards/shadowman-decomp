@@ -8,7 +8,7 @@ typedef struct { s32 first; s32 second; } EmitterSoundState;
 void *memBlockAllocZeroed(s32 size, s32 arg1, s32 arg2);
 void init_trail_set(void);
 extern s8 gEmitterSoundActive;
-extern s32 D_80036B08;
+extern s32 gCameraParticleEffect;
 extern s32 D_80036B0C;
 extern EmitterSoundState gEmitterSounds;
 extern EffectColor gParticleColorRed;
@@ -57,7 +57,7 @@ void init_particle_and_flare_effects(void) {
         i--;
         clearCursor--;
     } while (i >= 0);
-    D_80036B08 = 0;
+    gCameraParticleEffect = 0;
     D_80036B0C = 0;
     gAmbientFx = 0;
     gEmitterSounds.second = 0;

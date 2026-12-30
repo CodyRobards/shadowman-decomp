@@ -1,4 +1,4 @@
-s32 func_80111EF8(char *arg0, s32 arg1, s32 *arg2) {
+s32 al_env_mixer_param(char *arg0, s32 arg1, s32 *arg2) {
  char *temp_v1=arg0; s32 *temp_a0; s32 *temp_v0; s32 (*var_v0)(s32*,s32);
  switch(arg1) {
  case 1: *(s32**)arg0=arg2; break;

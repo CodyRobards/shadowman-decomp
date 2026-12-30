@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802600F8(M2C_UNK);                     /* extern */
+M2C_UNK place_actor7_in_slot_if_present(M2C_UNK);                     /* extern */
 
 void func_802CE11C(void) {
-    func_802600F8(0);
+    place_actor7_in_slot_if_present(0);
 }
 

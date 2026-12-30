@@ -7,7 +7,7 @@ void func_80105EE8(void *);
 void func_80106010(void);
 s32 receiveMessage(void *, void **, s32);
 
-void func_801060D0(void) {
+void rsp_task_dispatch_loop(void) {
     void *sp10;
 
     for (;;) {

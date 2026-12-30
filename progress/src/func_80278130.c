@@ -83,7 +83,7 @@ void get_actor_yaw_difference();
 void func_8010C0E8();
 void update_script_actor_line_of_sight_yaw();
 void update_weapon_model_sequence();
-s32 func_8010BABC();
+s32 find_entry_at_body_by_kind();
 void func_8010D1A0();
 void append_candidate_entry();
 void *pick_random_candidate_entry();
@@ -202,7 +202,7 @@ void func_80278130(void)
         if (temp_a1 == 0xD) {
             goto dispatch;
         }
-        temp_v0_2 = func_8010BABC(4);
+        temp_v0_2 = find_entry_at_body_by_kind(4);
         if ((temp_v0_2 & 0xFFFF) != 0xFFFF && gActor->mode != 0x14) {
             D_8007B0C0->field2C = temp_v0_2;
             D_8007B0C0->field140 = 0;

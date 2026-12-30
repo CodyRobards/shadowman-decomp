@@ -1,5 +1,5 @@
 s32 copy_memory_bytes(s32, s32, u32);
-extern s32 D_80059794;
+extern s32 gTextureRollScratch;
 
 void func_8022C110(u8 *a, u8 arg1)
 {
@@ -14,9 +14,9 @@ void func_8022C110(u8 *a, u8 arg1)
             if (dst >= w) {
                 dst -= w;
             }
-            *(u8 *)(D_80059794 + y * w + dst) = *(u8 *)(*(s32 *)(a + 0xC) + y * w + x);
+            *(u8 *)(gTextureRollScratch + y * w + dst) = *(u8 *)(*(s32 *)(a + 0xC) + y * w + x);
         }
     }
-    copy_memory_bytes(*(s32 *)(a + 0xC), D_80059794, w * a[5]);
+    copy_memory_bytes(*(s32 *)(a + 0xC), gTextureRollScratch, w * a[5]);
 }
 

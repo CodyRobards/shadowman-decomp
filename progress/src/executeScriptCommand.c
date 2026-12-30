@@ -56,7 +56,7 @@ void restore_current_actor(void);
 void spawn_actor(f32 *, f32 *, s32, s32, s32, s32);
 void func_802A47D8(void);
 void set_slot_actor(s32, s32);
-void func_802A486C(s32);
+void control_camera_particle_effect(s32);
 void func_802A4C98(s32);
 void func_80228ED0(s32, s16);
 void func_80250370(void);
@@ -207,18 +207,18 @@ void *executeScriptCommand(ScriptCommand *cmd)
         set_slot_actor(7, 1);
         return cmd->next;
     case 25:
-        func_802A486C(0);
+        control_camera_particle_effect(0);
         playSound(0xb5, (s32)(uintptr_t)D_80045938, 1);
         return cmd->next;
     case 26:
-        func_802A486C(1);
+        control_camera_particle_effect(1);
         sound = 0xbb;
         target = D_80045938;
     play_sound:
         playSound(sound, (s32)(uintptr_t)target, 0);
         return cmd->next;
     case 27:
-        func_802A486C(2);
+        control_camera_particle_effect(2);
         return cmd->next;
     case 28:
         func_802A4C98(0);

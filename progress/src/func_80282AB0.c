@@ -170,7 +170,7 @@ void get_actor_yaw_difference(void);
 void func_8010C0E8(Ent *);
 void update_script_actor_line_of_sight_yaw(Ent *);
 void update_weapon_model_sequence(Ent *);
-s16 func_8010BABC(u16);
+s16 find_entry_at_body_by_kind(u16);
 u32 randomNext(void);
 void func_8010D1A0(Ent *);
 void play_actor_state_animation(s32, s32, s32, s32);
@@ -247,7 +247,7 @@ void func_80282AB0(void) {
     update_weapon_model_sequence(D_8007B1A0);
     v = gActor->m3B;
     if (v != 0 && v != 0xE && v != 0xD) {
-        s = func_8010BABC(3);
+        s = find_entry_at_body_by_kind(3);
         if ((u16) s != 0xFFFF && gActor->m3B != 0x14) {
             D_8007B1A0->m2C = s;
             D_8007B1A0->m13D = 0;

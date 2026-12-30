@@ -12,27 +12,32 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void quat_multiply(void *arg0, void *arg1, void *arg2) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_ft2;
-    f32 temp_ft2f;
-    f32 temp_ft3;
-    f32 temp_fv0f;
-    f32 temp_fv1;
+/**
+ * Hamilton product of two [w,x,y,z] quaternions into result (result = a * b): w is aw*bw minus the
+ * vector dot product, and each vector component combines the w terms with the cross product.
+ * euler_triple_to_quaternion uses it to combine the Y and X axis quaternions.
+ */
+void quat_multiply(void *quatA, void *quatB, void *quatResult) {
+    f32 bY;
+    f32 aZ;
+    f32 aY;
+    f32 bW;
+    f32 aX;
+    f32 bX;
+    f32 aW;
+    f32 bZ;
 
-    temp_fv0f = M2C_FIELD(arg0, f32 *, 0);
-    temp_ft2 = M2C_FIELD(arg1, f32 *, 0);
-    temp_ft2f = M2C_FIELD(arg0, f32 *, 4);
-    temp_ft3 = M2C_FIELD(arg1, f32 *, 4);
-    temp_ft1 = M2C_FIELD(arg0, f32 *, 8);
-    temp_ft0 = M2C_FIELD(arg1, f32 *, 8);
-    temp_ft0f = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_fv1 = M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg2, f32 *, 0) = (f32) ((temp_fv0f * temp_ft2) - ((temp_ft2f * temp_ft3) + (temp_ft1 * temp_ft0) + (temp_ft0f * temp_fv1)));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) (((temp_fv0f * temp_ft3) + (temp_ft2f * temp_ft2) + (temp_ft1 * temp_fv1)) - (temp_ft0 * temp_ft0f));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) (((temp_fv0f * temp_ft0) + (temp_ft1 * temp_ft2) + (temp_ft0f * temp_ft3)) - (temp_fv1 * temp_ft2f));
-    M2C_FIELD(arg2, f32 *, 0xC) = (f32) (((temp_fv0f * temp_fv1) + (temp_ft0f * temp_ft2) + (temp_ft2f * temp_ft0)) - (temp_ft3 * temp_ft1));
+    aW = M2C_FIELD(quatA, f32 *, 0);
+    bW = M2C_FIELD(quatB, f32 *, 0);
+    aX = M2C_FIELD(quatA, f32 *, 4);
+    bX = M2C_FIELD(quatB, f32 *, 4);
+    aY = M2C_FIELD(quatA, f32 *, 8);
+    bY = M2C_FIELD(quatB, f32 *, 8);
+    aZ = M2C_FIELD(quatA, f32 *, 0xC);
+    bZ = M2C_FIELD(quatB, f32 *, 0xC);
+    M2C_FIELD(quatResult, f32 *, 0) = (f32) ((aW * bW) - ((aX * bX) + (aY * bY) + (aZ * bZ)));
+    M2C_FIELD(quatResult, f32 *, 4) = (f32) (((aW * bX) + (aX * bW) + (aY * bZ)) - (bY * aZ));
+    M2C_FIELD(quatResult, f32 *, 8) = (f32) (((aW * bY) + (aY * bW) + (aZ * bX)) - (bZ * aX));
+    M2C_FIELD(quatResult, f32 *, 0xC) = (f32) (((aW * bZ) + (aZ * bW) + (aX * bY)) - (bX * aY));
 }
 

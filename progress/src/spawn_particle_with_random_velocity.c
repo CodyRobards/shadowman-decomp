@@ -26,37 +26,45 @@ inline static f32 inline_fn()
   return *((f32 *) 0x215A0C);
 }
 
-void *spawn_particle_with_random_velocity(s32 arg0)
+/**
+ * Spawns a particle of type D_80036BE0 at the given position (via spawn_particle) and, if one was
+ * allocated, gives it a random rotation (fields +0x24..+0x2C, range from the constant at 0x215A08),
+ * random spin (fields +0x30..+0x38, range from 0x215A10), scale +0x4C from 0x215A0C, and duration/life
+ * +0x50/+0x54 both set to the constant at 0x215A14. It also clears the state byte at +0x73 and copies
+ * the position triple from +0x00 to +0x0C. Returns the particle, or NULL if none was allocated. Called
+ * by spawn_particle_scatter for each burst particle.
+ */
+void *spawn_particle_with_random_velocity(s32 position)
 {
-  f32 temp_fs0;
-  f32 temp_fs0_2;
-  f32 temp_fv0f;
-  void *temp_v0;
-  f32 temp;
-  temp_v0 = spawn_particle(arg0, 0, &D_80036BE0);
-  if (temp_v0 != NULL)
+  f32 rotationRangeCopy;
+  f32 spinRange;
+  f32 constantValue;
+  void *particle;
+  f32 rotationRange;
+  particle = spawn_particle(position, 0, &D_80036BE0);
+  if (particle != NULL)
   {
-    temp = *((f32 *) 0x215A08);
+    rotationRange = *((f32 *) 0x215A08);
     if (1)
     {
-      temp_fs0 = temp;
-      temp_fv0f = inline_fn();
-      ((PtrRec_temp_v0 *) temp_v0)->f73 = 0;
-      ((PtrRec_temp_v0 *) temp_v0)->f4C = temp_fv0f;
-      ((PtrRec_temp_v0 *) temp_v0)->f24 = randomOffset(temp_fs0);
-      ((PtrRec_temp_v0 *) temp_v0)->f28 = randomOffset(temp_fs0);
-      temp_fs0_2 = *((f32 *) 0x215A10);
-      ((PtrRec_temp_v0 *) temp_v0)->f2C = randomOffset(temp_fs0);
-      ((PtrRec_temp_v0 *) temp_v0)->f30 = randomOffset(temp_fs0_2);
-      ((PtrRec_temp_v0 *) temp_v0)->f34 = randomOffset(temp_fs0_2);
-      ((PtrRec_temp_v0 *) temp_v0)->f38 = randomOffset(temp_fs0_2);
-      *((__repair_words3 *) (((char *) temp_v0) + 0xC)) = *((__repair_words3 *) (((s8 *) temp_v0) + 0x0));
-      temp_fv0f = *((f32 *) 0x215A14);
-      ((PtrRec_temp_v0 *) temp_v0)->f54 = temp_fv0f;
+      rotationRangeCopy = rotationRange;
+      constantValue = inline_fn();
+      ((PtrRec_temp_v0 *) particle)->f73 = 0;
+      ((PtrRec_temp_v0 *) particle)->f4C = constantValue;
+      ((PtrRec_temp_v0 *) particle)->f24 = randomOffset(rotationRangeCopy);
+      ((PtrRec_temp_v0 *) particle)->f28 = randomOffset(rotationRangeCopy);
+      spinRange = *((f32 *) 0x215A10);
+      ((PtrRec_temp_v0 *) particle)->f2C = randomOffset(rotationRangeCopy);
+      ((PtrRec_temp_v0 *) particle)->f30 = randomOffset(spinRange);
+      ((PtrRec_temp_v0 *) particle)->f34 = randomOffset(spinRange);
+      ((PtrRec_temp_v0 *) particle)->f38 = randomOffset(spinRange);
+      *((__repair_words3 *) (((char *) particle) + 0xC)) = *((__repair_words3 *) (((s8 *) particle) + 0x0));
+      constantValue = *((f32 *) 0x215A14);
+      ((PtrRec_temp_v0 *) particle)->f54 = constantValue;
     }
-    ((PtrRec_temp_v0 *) temp_v0)->f50 = temp_fv0f;
+    ((PtrRec_temp_v0 *) particle)->f50 = constantValue;
   }
-  return temp_v0;
+  return particle;
 }
 
 

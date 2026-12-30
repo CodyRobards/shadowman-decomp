@@ -1,4 +1,4 @@
-extern s32 D_80059794;
+extern s32 gTextureRollScratch;
 void func_8022B840(void *arg0)
 {
   u32 temp_lo;
@@ -18,8 +18,8 @@ void func_8022B840(void *arg0)
         do
         {
           temp_a0 = *((u8 *) ((*((s32 *) (0xC + ((char *) arg0)))) + ((var_a2 + var_a1) >> 1)));
-          *((s8 *) ((D_80059794 + var_a2) + var_a1)) = (s8) (temp_a0 >> 4);
-          *((s8 *) (((char *) ((D_80059794 + var_a2) + var_a1)) + 1)) = (s8) (temp_a0 & 0xF);
+          *((s8 *) ((gTextureRollScratch + var_a2) + var_a1)) = (s8) (temp_a0 >> 4);
+          *((s8 *) (((char *) ((gTextureRollScratch + var_a2) + var_a1)) + 1)) = (s8) (temp_a0 & 0xF);
           var_a1 += 2;
         }
         while (var_a1 < ((u8) (*((u8 *) (((char *) arg0) + 4)))));

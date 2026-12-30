@@ -1,6 +1,6 @@
 s32 func_8022B840(void);
 s32 func_8022B8D8(void *arg0, u32 arg1);
-extern s32 D_80059794;
+extern s32 gTextureRollScratch;
 extern s32 D_80059798;
 
 void func_8022BACC(u8 *arg0) {
@@ -8,7 +8,7 @@ void func_8022BACC(u8 *arg0) {
     u32 r;
     u32 c;
 
-    s1 = (D_80059794 + arg0[4]) - 1;
+    s1 = (gTextureRollScratch + arg0[4]) - 1;
     func_8022B840();
     r = 0;
     if (arg0[5] != 0) {

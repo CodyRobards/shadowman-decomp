@@ -32,7 +32,7 @@ void restore_second_slot_actor(s32, s32);
 void restore_first_slot_actor(s32, s32);
 void unload_first_slot_actor(s32);
 void unload_second_slot_actor(s32);
-s32 func_802C13A8(void);
+s32 actor_slot_switch_ready(void);
 void load_first_slot_actor(s32);
 void load_second_slot_actor(s32);
 void start_slot_sound(s32);
@@ -154,7 +154,7 @@ void update_actor_slot_input(void) {
     }
 check_pending:
     /* Only act on a fresh D-pad press when the game is ready for one. */
-    if (!((gQueuedInput | gInputPressed) & 0x700) || !func_802C13A8()) {
+    if (!((gQueuedInput | gInputPressed) & 0x700) || !actor_slot_switch_ready()) {
         return;
     }
     if ((u16)gQueuedInput & 0x400) {

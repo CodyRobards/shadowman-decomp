@@ -16,13 +16,13 @@ s32 randomNext();                                /* extern */
 M2C_UNK set_actor_state(s32);                         /* extern */
 f32 get_actor_yaw_difference();                                /* extern */
 M2C_UNK update_actor_aim_yaw_step();                            /* extern */
-M2C_UNK func_8027ABF0();                            /* extern */
+M2C_UNK refill_turn_counter_if_facing_body();                            /* extern */
 extern void *gBody;
 extern void *gActor;
 
 /**
  * Ticks the actor aim timer (+0xC0): counts down to zero and switches state via set_actor_state; when
- * expired, decrements the turn counter (+0x9E, refilling through func_8027ABF0 on wrap), re-arms the
+ * expired, decrements the turn counter (+0x9E, refilling through refill_turn_counter_if_facing_body on wrap), re-arms the
  * randomized aim fields (+0xBC/+0xC0/+0xCC/+0xC8), and steps the body yaw through update_actor_aim_yaw_step when
  * the normalized yaw difference is outside the dead zone.
  */
@@ -40,7 +40,7 @@ void update_actor_aim_timer(s32 nextStateArg) {
             decrementedCounter = M2C_FIELD(gActor, u16 *, 0x9E) - 1;
             M2C_FIELD(gActor, u16 *, 0x9E) = decrementedCounter;
             if ((decrementedCounter << 0x10) <= 0) {
-                func_8027ABF0();
+                refill_turn_counter_if_facing_body();
             }
         }
         M2C_FIELD(gActor, f32 *, 0xBC) = *(f32 *)(f32 *)0x214484;

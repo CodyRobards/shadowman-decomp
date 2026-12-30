@@ -11,7 +11,7 @@ typedef struct L
 extern L *D_8002D498;
 extern char *gBody;
 extern int point_inside_box(float, float, int, void *);
-unsigned short func_8010BABC(unsigned short arg0)
+unsigned short find_entry_at_body_by_kind(unsigned short arg0)
 {
   N *n;
   if (D_8002D498 != 0)

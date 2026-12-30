@@ -43,7 +43,7 @@ typedef struct { u8 pad00[8]; s16 field8; u8 pad0A[0x2A]; } Row209890;
 
 Boss *make_pointer_from_halves(s32, s32);
 void update_actor_ground_contact(void);
-u16 func_8010BABC(u16);
+u16 find_entry_at_body_by_kind(u16);
 void play_script_actor_animation(Boss *, s32);
 void update_script_actor_line_of_sight_yaw(Boss *);
 void func_8010C0E8(Boss *);
@@ -143,7 +143,7 @@ void func_802869E0(void)
         update_script_actor_line_of_sight_yaw(gCurrentScriptActor);
     }
     if (gActor->mode != 0 && gActor->mode != 0xE && gActor->mode != 0xD) {
-        snd = func_8010BABC(5);
+        snd = find_entry_at_body_by_kind(5);
         if (snd != 0xFFFF) {
             gCurrentScriptActor->field2C = snd;
             set_actor_state(0x14);

@@ -29,7 +29,7 @@ extern u8 gGameArchive[];
 extern u8 gMenuArchive[];
 extern s8 D_8004DF42;
 extern void *gCurrentView;
-extern u8 D_80059640;
+extern u8 gSavedSceneObjectId;
 extern s32 gIconIds;
 extern Root8A *gMenuAssetRoot;
 extern void *gPreviousView;
@@ -72,7 +72,7 @@ void open_menu_over_current_frame(void) {
         gCurrentView = gPreviousView;
     }
     open_menu_screen(gMenuAssetRoot->mid);
-    D_80059640 = gSceneObjectId;
+    gSavedSceneObjectId = gSceneObjectId;
     gIconIds = alloc_zeroed_memory(asset_length(gMenuArchive, 4));
     load_relocated_archive_entry(gMenuArchive, 4, gIconIds);
     if (flag_is_set(0xA3) != 0) {

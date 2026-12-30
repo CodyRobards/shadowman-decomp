@@ -30,7 +30,7 @@ void func_8022BC48(u8 *);
 void func_8022B954(u8 *);
 void func_8022BA1C(u8 *);
 void func_8022C110(ImageEntry *, u8);
-void func_8022C1CC(ImageEntry *, u8);
+void roll_indexed_texture_rows(ImageEntry *, u8);
 void rotate_texture_pixels_ccw(u8 *);
 void func_8022BF74(u8 *);
 void rotate_texture_pixels(u8 *);
@@ -44,7 +44,7 @@ extern s32 D_8002D1F0;
 extern s32 D_8002D1F4;
 extern s32 *D_8002D1F8;
 extern s32 gTexRawBuf;
-extern s32 D_80059794;
+extern s32 gTextureRollScratch;
 extern s32 D_80059798;
 extern s32 gTextureRotationScratch;
 extern s32 gTexPalBuf;
@@ -137,7 +137,7 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     paletteOffsets = (s32 *)(base + 0x4000);
     clearBytes = count * 4;
     gTextureRotationScratch = base;
-    D_80059794 = base;
+    gTextureRollScratch = base;
     D_80059798 = base + 0x2000;
     gTexRawBuf = base;
     gTexPalBuf = base + 0x3D00;
@@ -325,7 +325,7 @@ indexedWithoutHeader:
             case 11:
             case 28: func_8022C110(&entries[i], transformArgs[i]); break;
             case 12:
-            case 29: func_8022C1CC(&entries[i], transformArgs[i]); break;
+            case 29: roll_indexed_texture_rows(&entries[i], transformArgs[i]); break;
             }
             break;
         case 13:
