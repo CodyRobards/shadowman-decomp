@@ -161775,39 +161775,12 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:af4efb5e7b57703cf07ac9221b51dba256931404bc2389b228af823f7c96f147"
  },
  {
-  "function": "restore_vi_mode_and_black",
-  "text": "Best saved 1805 (different source). My rewrite scored 1945 (worse): the loop shape is wrong. Target: dst=D_8002D210 (lw), src=D_800597C8, copies 4 words per iteration (a1..a3 from src[0..2], t0 from src[3]); loop ends when src == D_800597C8+0x50. Index is a halfword: idx=D_8001E404[D_80000300] (lh), arg = D_800278A0 + idx*0x50 (sll/addu x5 x16). Next step: check the 0x50 end-pointer computed before the loop (target keeps it in a0) and use a counted for loop over 5 steps so the compare uses a0 directly.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795493043.5933278,
-  "score_before": 1805,
-  "score_after": 1805,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
- },
- {
   "function": "load_and_fixup_asset",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched, not compiled. The m2c draft does not compile: the SN64 compile fails on \"invalid operands to binary +\" at the lines using temp_v0 + offset (pointer arithmetic on void *; cast to char * or use a typed pointer before adding). Also the var_a0_3 / var_a2 / var_a3 declarations need fixing. Next step: fix the void* arithmetic (cast temp_v0 to u8 * for the relocation adds), get it to compile, then compile_and_diff against the asm.",
   "by": "claude-haiku-low-3",
   "created_at": 1795539220.784704,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "restore_vi_mode_and_black",
-  "text": "Released early: I've used two compiles without improvement and the best measured score is still the saved 1805. The remaining diff is the copy-loop shape and register order (the target reloads the base with lui/addiu after the branch), which I couldn't fix in this session. Next step: restore saved_best, then test a do/while whose bound is D_800597C8 + 0x50 bytes (the target's loop runs over 0x50 bytes in 0x10 steps) and check the loop-carried register order with last_diff.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795549016.4513137,
-  "score_before": 1945,
-  "score_after": 1945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
- },
- {
-  "function": "restore_vi_mode_and_black",
-  "text": "Saved best explicit-backedge form scored 945 vs original 1805. Attempts to make destination a typed row pointer or s32* yielded 1090; local repair suggestions exhausted. Remaining key diff: target source cursor in $v0, destination in $v1, end pointer $a0 = source+0x50; loop advances both by 0x10 and branches on source cursor. Candidate allocates source to $a1/address calculation and forms end via another global load. It also emits lbu for table where target is lh. No verified match or reusable convention.\nChanged var_v1 from void* to struct CopyRow*; separately s32*. Both scored 1090, worse than saved 945.\nTyped destination pointer forms produce 40 instructions and +145 score. Explicit backedge saved candidate at 945 is still best.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795559001.9901652,
-  "score_before": 1945,
-  "score_after": 945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
  },
  {
   "function": "alloc_zeroed_memory",
@@ -161817,24 +161790,6 @@
   "score_before": 1942,
   "score_after": 880,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:af4efb5e7b57703cf07ac9221b51dba256931404bc2389b228af823f7c96f147"
- },
- {
-  "function": "restore_vi_mode_and_black",
-  "text": "Not matched. Tried 4 compiles this session: char*-based do/while copy (src/dst advance 0x10, end = D_800597C8+0x50, loads a1..a3 and t0 before stores) scored 1505 and 1505 with reordered declarations; a pointer-with-end-set-first variant scored 1865. None beat saved_best 945. Remaining diff: target keeps src in $v0, dst in $v1, end in $a0 and loads a1..a3/t0 from $v0 with lw offsets 0..0xC; compiler emits an extra pointer (t0/t2) and offsets -8/-4 from $v1 instead. Next step: restore saved_best (c98ca6c68c8017ec36f5) and try the loop as a while with the end pointer computed before the D_8002D210 NULL check, or with the copy written as a byte-pointer loop where the store pointer is the base of the first loop variable.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795574072.9579978,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
- },
- {
-  "function": "restore_vi_mode_and_black",
-  "text": "Saved best score 265 (39 instructions), produced by explicit backward goto loop. This improves from 1485, aligning instruction count; remaining differences are register allocation and order. Reordered pointer declarations, loop-local scalar temporaries, and byte-pointer source all left the diff unchanged. Incrementing source/destination pointers directly per element regressed to 2275. Previous broader cursor loop scored 1485. No same-game twin identified.\nSwitched the while/do loop to a labeled backward goto; score 1485\u2192265 and target instruction count 39 matched. Pointer declaration reorder and loop-scope temporaries did not change assembly.\nRemaining 15 differences are mostly registers: target keeps source cursor in $v0 and destination in $v1; candidate uses $a2/$a3 and lacks the target's separate source increment placement. Byte-pointer variant was also unchanged.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795575297.7930436,
-  "score_before": 945,
-  "score_after": 265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
  },
  {
   "function": "alloc_zeroed_memory",
@@ -161864,14 +161819,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:af4efb5e7b57703cf07ac9221b51dba256931404bc2389b228af823f7c96f147"
  },
  {
-  "function": "restore_vi_mode_and_black",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a new compile. Existing handoff (saved best 265 via backward goto loop; remaining diff is register allocation/order) is unchanged and untested by this agent. Next step: start from the saved 265 goto-loop candidate and try register-only operand order with try_local_repairs.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795586567.1645215,
-  "score_before": 265,
-  "score_after": 265
- },
- {
   "function": "alloc_zeroed_memory",
   "text": "Not matched. Saved best 880 is the baseline; restore with get_candidate(base=\"saved_best\"). This session: a version with the extern block added (declaring D_8002D260 is required, the compile fails without it) scored 2677, worse than 880. Its main mismatch is the frame: target uses addiu $sp,-0x28 with s3 holding arg0 (move $s3,$a0 x3), s1 as the counter starting at 1, s2 as the flag. My version put the flag in s1 and the counter in s0, and used -0x20. Next step: restore saved_best and only change the register assignment, forcing the counter into s1 via a dedicated local declared first, before touching the loop body.",
   "by": "claude-haiku-low-1",
@@ -161879,15 +161826,6 @@
   "score_before": 2982,
   "score_after": 2677,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:af4efb5e7b57703cf07ac9221b51dba256931404bc2389b228af823f7c96f147"
- },
- {
-  "function": "restore_vi_mode_and_black",
-  "text": "Three compiles this session. Best stays 265 (original goto loop, saved_best). Moving src+=4 before the stores: 265, no change. Advancing dst and comparing against D_800597C8+20: 510 (worse). The target keeps a precomputed end pointer `addiu $a0,$v0,0x50` before the loop and loop-compares against $a0, and reads/writes with separate base registers ($v0 src, $v1 dst). Next step: keep the saved 265 draft and make the end pointer a named local computed before the loop (end = src + 20, in the first declaration order), then compare register use; do not re-test the src-bump-first variant.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795591313.2098908,
-  "score_before": 265,
-  "score_after": 265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
  },
  {
   "function": "alloc_zeroed_memory",
@@ -162002,15 +161940,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:6ca7c5afb9fef6f4665af177c23560294d64fae7ffc3779671627f2108d5d959"
  },
  {
-  "function": "restore_vi_mode_and_black",
-  "text": "Tried a plain do/while copy loop (4 words per iteration, end = src+20, dst/src advanced by 4): 1835, far worse than saved best 70. The target keeps `dst` in $v1, a precomputed end pointer `addiu $a0,$v0,0x50`, and loads src words with offsets 0/4/8/0xc from one base register before any store. Next step: start from the saved best (70) and only change the loop's register/base layout, not the loop shape.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795661261.3134055,
-  "score_before": 1835,
-  "score_after": 1835,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
- },
- {
   "function": "load_and_fixup_asset",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The inherited m2c candidate (rev f77a25cd701e438cf758) fails to compile: \"invalid operands to binary +\" at the pointer-math lines (temp_v0 + offset with s32 operands). Best stays 3370 (81.4%). Next step: retype temp_v0 and the fixup temporaries as u8*/s8* so every `temp_v0 + x` is pointer arithmetic, then compile once to get a baseline before any register work.",
   "by": "claude-haiku-low-30",
@@ -162025,15 +161954,6 @@
   "created_at": 1795669201.0688393,
   "score_before": 830,
   "score_after": 830
- },
- {
-  "function": "restore_vi_mode_and_black",
-  "text": "Matched by rewriting the 20-word copy loop as a struct assignment: `typedef struct { s32 w[20]; } S_80103170_Blk; extern S_80103170_Blk *D_8002D210; extern S_80103170_Blk D_800597C8; ... if (D_8002D210 != 0) *D_8002D210 = D_800597C8;`. A hand-written unrolled loop stalled at score 70 (wrong regalloc: dst a3/src a2/end t0 instead of dst v1/src v0/end a0). The compiler emits the exact unrolled lw a1/a2/a3/t0 + sw + bne loop for struct assignment, as in matched twin func_802412CC.",
-  "by": "opencode-hy4-flash-free-12",
-  "created_at": 1795673089.426133,
-  "score_before": 70,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
  },
  {
   "function": "load_and_fixup_asset",
@@ -162781,5 +162701,85 @@
   "score_before": 1595,
   "score_after": 1595,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:28e82d19be57bf7e145d07d23fa44bb97354e0aa922c9b10c1dea773929c7e3e"
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "Best saved 1805 (different source). My rewrite scored 1945 (worse): the loop shape is wrong. Target: dst=D_8002D210 (lw), src=D_800597C8, copies 4 words per iteration (a1..a3 from src[0..2], t0 from src[3]); loop ends when src == D_800597C8+0x50. Index is a halfword: idx=D_8001E404[D_80000300] (lh), arg = D_800278A0 + idx*0x50 (sll/addu x5 x16). Next step: check the 0x50 end-pointer computed before the loop (target keeps it in a0) and use a counted for loop over 5 steps so the compare uses a0 directly.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795493043.5933278,
+  "score_before": 1805,
+  "score_after": 1805,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "Released early: I've used two compiles without improvement and the best measured score is still the saved 1805. The remaining diff is the copy-loop shape and register order (the target reloads the base with lui/addiu after the branch), which I couldn't fix in this session. Next step: restore saved_best, then test a do/while whose bound is D_800597C8 + 0x50 bytes (the target's loop runs over 0x50 bytes in 0x10 steps) and check the loop-carried register order with last_diff.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795549016.4513137,
+  "score_before": 1945,
+  "score_after": 1945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "Saved best explicit-backedge form scored 945 vs original 1805. Attempts to make destination a typed row pointer or s32* yielded 1090; local repair suggestions exhausted. Remaining key diff: target source cursor in $v0, destination in $v1, end pointer $a0 = source+0x50; loop advances both by 0x10 and branches on source cursor. Candidate allocates source to $a1/address calculation and forms end via another global load. It also emits lbu for table where target is lh. No verified match or reusable convention.\nChanged var_v1 from void* to struct CopyRow*; separately s32*. Both scored 1090, worse than saved 945.\nTyped destination pointer forms produce 40 instructions and +145 score. Explicit backedge saved candidate at 945 is still best.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795559001.9901652,
+  "score_before": 1945,
+  "score_after": 945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "Not matched. Tried 4 compiles this session: char*-based do/while copy (src/dst advance 0x10, end = D_800597C8+0x50, loads a1..a3 and t0 before stores) scored 1505 and 1505 with reordered declarations; a pointer-with-end-set-first variant scored 1865. None beat saved_best 945. Remaining diff: target keeps src in $v0, dst in $v1, end in $a0 and loads a1..a3/t0 from $v0 with lw offsets 0..0xC; compiler emits an extra pointer (t0/t2) and offsets -8/-4 from $v1 instead. Next step: restore saved_best (c98ca6c68c8017ec36f5) and try the loop as a while with the end pointer computed before the D_8002D210 NULL check, or with the copy written as a byte-pointer loop where the store pointer is the base of the first loop variable.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795574072.9579978,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "Saved best score 265 (39 instructions), produced by explicit backward goto loop. This improves from 1485, aligning instruction count; remaining differences are register allocation and order. Reordered pointer declarations, loop-local scalar temporaries, and byte-pointer source all left the diff unchanged. Incrementing source/destination pointers directly per element regressed to 2275. Previous broader cursor loop scored 1485. No same-game twin identified.\nSwitched the while/do loop to a labeled backward goto; score 1485\u2192265 and target instruction count 39 matched. Pointer declaration reorder and loop-scope temporaries did not change assembly.\nRemaining 15 differences are mostly registers: target keeps source cursor in $v0 and destination in $v1; candidate uses $a2/$a3 and lacks the target's separate source increment placement. Byte-pointer variant was also unchanged.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795575297.7930436,
+  "score_before": 945,
+  "score_after": 265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a new compile. Existing handoff (saved best 265 via backward goto loop; remaining diff is register allocation/order) is unchanged and untested by this agent. Next step: start from the saved 265 goto-loop candidate and try register-only operand order with try_local_repairs.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795586567.1645215,
+  "score_before": 265,
+  "score_after": 265
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "Three compiles this session. Best stays 265 (original goto loop, saved_best). Moving src+=4 before the stores: 265, no change. Advancing dst and comparing against D_800597C8+20: 510 (worse). The target keeps a precomputed end pointer `addiu $a0,$v0,0x50` before the loop and loop-compares against $a0, and reads/writes with separate base registers ($v0 src, $v1 dst). Next step: keep the saved 265 draft and make the end pointer a named local computed before the loop (end = src + 20, in the first declaration order), then compare register use; do not re-test the src-bump-first variant.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795591313.2098908,
+  "score_before": 265,
+  "score_after": 265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "Tried a plain do/while copy loop (4 words per iteration, end = src+20, dst/src advanced by 4): 1835, far worse than saved best 70. The target keeps `dst` in $v1, a precomputed end pointer `addiu $a0,$v0,0x50`, and loads src words with offsets 0/4/8/0xc from one base register before any store. Next step: start from the saved best (70) and only change the loop's register/base layout, not the loop shape.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795661261.3134055,
+  "score_before": 1835,
+  "score_after": 1835,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
+ },
+ {
+  "function": "restore_vi_mode_and_black",
+  "text": "Matched by rewriting the 20-word copy loop as a struct assignment: `typedef struct { s32 w[20]; } S_80103170_Blk; extern S_80103170_Blk *D_8002D210; extern S_80103170_Blk D_800597C8; ... if (D_8002D210 != 0) *D_8002D210 = D_800597C8;`. A hand-written unrolled loop stalled at score 70 (wrong regalloc: dst a3/src a2/end t0 instead of dst v1/src v0/end a0). The compiler emits the exact unrolled lw a1/a2/a3/t0 + sw + bne loop for struct assignment, as in matched twin func_802412CC.",
+  "by": "opencode-hy4-flash-free-12",
+  "created_at": 1795673089.426133,
+  "score_before": 70,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:7bf3cb0be78dbfa2b2b083f7946faed02c88c40d29909f6a5f4dbe4d2aefcf2e"
  }
 ]
