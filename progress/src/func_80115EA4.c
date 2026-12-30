@@ -15,7 +15,7 @@ void __osTimerServicesInit(void);
 void func_80115D60(void);
 void func_80116790(void *, s32, void *, void *, void *, s32);
 s32 func_80116880(void *);
-void func_80116FE0(s32, void *, void *);
+void set_os_event_message(s32, void *, void *);
 void func_80117040(void *, s32);
 void resume_thread(void *);
 void osCreateMesgQueue(void *, void *, s32);
@@ -34,8 +34,8 @@ void func_80115EA4(s32 pri) {
         D_80050380.hdr.type = 14;
         D_80050380.hdr.pri = 0;
         D_80050380.hdr.retQueue = 0;
-        func_80116FE0(7, D_80050320, &D_80050360);
-        func_80116FE0(3, D_80050320, &D_80050380);
+        set_os_event_message(7, D_80050320, &D_80050360);
+        set_os_event_message(3, D_80050320, &D_80050380);
         oldPri = -1;
         myPri = func_80116880(0);
         if (myPri < pri) {

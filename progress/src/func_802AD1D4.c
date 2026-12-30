@@ -1,9 +1,9 @@
 typedef struct { f32 x,y,z; } Vec3;
-void func_802A7CD4(void *); void trace_sweep(Vec3*,Vec3*,f32);
+void init_effect_lifetime(void *); void trace_sweep(Vec3*,Vec3*,f32);
 extern s32 gSweepState[]; extern s32 gTraceMode;
 void func_802AD1D4(void *arg0) {
  Vec3 a,b,c; s32 *base; f32 x,y;
- func_802A7CD4(arg0);
+ init_effect_lifetime(arg0);
  x=*(f32*)0x216658; y=*(f32*)0x21665C;
  *(s32*)((s8*)arg0+0x40)=7;
  *(f32*)((s8*)arg0+0x20)=x; *(f32*)((s8*)arg0+0x34)=y;

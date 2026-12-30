@@ -2,13 +2,13 @@
 
 void *allocZeroedBlock(s32, s32, s32);     /* extern */
 s32 play_sound_by_index(void *, s32);             /* extern */
-s32 func_802A7CD4();                            /* extern */
+s32 init_effect_lifetime();                            /* extern */
 
 typedef struct { unsigned char pad_0[12]; void * field_C; unsigned char pad_10[16]; float field_20; unsigned char pad_24[16]; int field_34; unsigned char pad_38[25]; signed char field_51; } __repair_record_arg0;
 void func_802AE8FC(void *arg0) {
     register void *temp_v0;
 
-    func_802A7CD4();
+    init_effect_lifetime();
     ((__repair_record_arg0*)arg0)->field_34 = 0;
     ((__repair_record_arg0*)arg0)->field_20 = (f32) *(f32 *)0x216748;
     ((__repair_record_arg0*)arg0)->field_51 = 0;

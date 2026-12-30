@@ -32,34 +32,41 @@ void draw_object(void *, s32, s32, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 
-void func_8029A354(Obj_8029A354 *obj)
+/**
+ * Steps a particle and draws it as a model: its Y bobs by unk1C (which random-walks via randomScaled),
+ * vel.y gains gravity, scale unk4C shrinks while positive and life unk54 counts down to zero. If
+ * get_model(3, 0) and acquireObject(8) succeed it builds a draw record (pos, vel reused as rotation
+ * angles at +0x18, scale at +0x30, model at +0x64, model list at +0x80) with the +0x70 colour byte
+ * derived from life/duration, and calls draw_object(record, 0, 6, -1).
+ */
+void update_and_draw_bobbing_particle(Obj_8029A354 *particle)
 {
     Rec_8029A354 rec;
     Col_8029A354 col;
-    s32 a;
+    s32 model;
 
-    obj->pos.y += obj->unk1C;
-    obj->unk1C += (randomScaled(*(f32 *)0x215A94) + *(f32 *)0x215A98) * gEffectState.unk14;
-    obj->vel.y += gEffectState.unk14 * *(f32 *)0x215A9C;
-    if (obj->unk4C > 0.0f) {
-        obj->unk4C -= gEffectState.unk14 * *(f32 *)0x215AA0;
+    particle->pos.y += particle->unk1C;
+    particle->unk1C += (randomScaled(*(f32 *)0x215A94) + *(f32 *)0x215A98) * gEffectState.unk14;
+    particle->vel.y += gEffectState.unk14 * *(f32 *)0x215A9C;
+    if (particle->unk4C > 0.0f) {
+        particle->unk4C -= gEffectState.unk14 * *(f32 *)0x215AA0;
     }
-    obj->unk54 -= gEffectState.unk14;
-    if (obj->unk54 <= 0.0f) {
-        obj->unk54 = 0.0f;
+    particle->unk54 -= gEffectState.unk14;
+    if (particle->unk54 <= 0.0f) {
+        particle->unk54 = 0.0f;
     }
-    a = get_model(3, 0.0f);
-    if (a != 0) {
+    model = get_model(3, 0.0f);
+    if (model != 0) {
         rec.unk80 = acquireObject(8);
         if (rec.unk80 != 0) {
-            rec.pos = obj->pos;
-            rec.unk64 = a;
-            rec.vel = obj->vel;
+            rec.pos = particle->pos;
+            rec.unk64 = model;
+            rec.vel = particle->vel;
             rec.unk6C = 0;
             rec.unk68 = 0;
-            rec.unk30 = obj->unk4C;
+            rec.unk30 = particle->unk4C;
             {
-                f32 t = obj->unk54 / obj->unk50 * *(f32 *)0x215AA4;
+                f32 t = particle->unk54 / particle->unk50 * *(f32 *)0x215AA4;
                 f32 lim = *(f32 *)0x215AA8;
                 s32 v;
                 if (!(lim <= t)) {

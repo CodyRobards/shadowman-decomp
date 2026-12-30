@@ -3,7 +3,7 @@ extern void func_802D0850(void *);
 extern void func_80239030(void);
 extern s32 func_8023904C(void);
 extern char D_20A124[];
-extern E D_80045930[];
+extern E gObjectTypeTable[];
 extern int gActorSlots[];
 extern s32 D_80074BA0, D_80074BA4, D_80074BA8, D_80074BF0;
 
@@ -18,8 +18,8 @@ void func_8025CD54(void) {
     gActorSlots[0] = 0;
     gActorSlots[4] = 0;
     for (i = 0; i < 20; i++) {
-        D_80045930[i].c = 0;
-        D_80045930[i].d = 0;
+        gObjectTypeTable[i].c = 0;
+        gObjectTypeTable[i].d = 0;
     }
 }
 

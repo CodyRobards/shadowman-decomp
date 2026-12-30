@@ -55,7 +55,7 @@ extern f32 gTransitionRadiusSq;
 extern s32 gCameraViewIndex;
 extern SceneIndex gCameraViewTable[];
 extern u8 D_8004566C[];
-extern Block45930 D_80045930;
+extern Block45930 gObjectTypeTable;
 extern s32 gObjectList, gContactEntryCount;
 extern s32 D_80072BC0, D_80072BC4, D_80072BC8, D_80072BCC, D_80072BD0, D_80072BD4, D_80072BD8, D_80072BDC, D_80072BE0, D_80072BE4, D_80072BE8;
 extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, gCameraMotionJointIndex, gCameraTargetIndex;
@@ -109,10 +109,10 @@ void func_802BFE08(void)
     }
     if (gLevels[gLevelId].kind == 0) gCameraViewIndex = 1;
     else gCameraViewIndex = 0;
-    D_80045930.m8 = &gCamera;
-    D_80045930.mC = &gCameraMotion;
-    D_80045930.m1C = &gCamera;
-    D_80045930.m20 = &gCameraMotion;
+    gObjectTypeTable.m8 = &gCamera;
+    gObjectTypeTable.mC = &gCameraMotion;
+    gObjectTypeTable.m1C = &gCamera;
+    gObjectTypeTable.m20 = &gCameraMotion;
     func_8023DCBC(D_800374B4);
     gAltViewActive = 0;
     gCamera.anim = &gCameraMotion;

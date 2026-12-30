@@ -1,11 +1,11 @@
 s32 randomNext();
-s32 func_802A7CD4();
+s32 init_effect_lifetime();
 typedef struct { s32 w[3]; } __repair_words3;
 typedef struct { unsigned char pad_0[56]; float field_38; unsigned char pad_3C[12]; signed char field_48; unsigned char field_49; unsigned char field_4A; unsigned char pad_4B[5]; unsigned char field_50; signed char field_51; unsigned char pad_52[38]; float field_78; int field_7C; unsigned char pad_80[12]; float field_8C; } __repair_record_arg0;
 void func_802B5BD4(void *arg0) {
     unsigned char flags;
     float f;
-    func_802A7CD4();
+    init_effect_lifetime();
     (((__repair_record_arg0*)arg0)->field_49) = 0xB4;
     (((__repair_record_arg0*)arg0)->field_4A) = 0xFF;
     flags = ((__repair_record_arg0*)arg0)->field_50;

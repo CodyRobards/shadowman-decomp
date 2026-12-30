@@ -1,7 +1,7 @@
 s32 play_sound_at(void *, s32, s32);
 s32 randomNext();
 f32 randomScaled(f32 a);
-s32 func_802A7CD4();
+s32 init_effect_lifetime();
 typedef struct 
 {
   char pad0[0x1C];
@@ -38,7 +38,7 @@ void func_802B4218(Obj *arg0)
   s32 temp_ret_2;
   s32 temp_ret_3;
   u8 flags;
-  func_802A7CD4();
+  init_effect_lifetime();
   arg0->f49 = 0xB4;
   arg0->f4A = 0xFF;
   flags = arg0->f50;

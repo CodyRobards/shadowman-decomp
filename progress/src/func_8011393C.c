@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 f32 math_cos(f32);                             /* extern */
-s32 func_8011360C();
+s32 matrix_set_identity_f();
 f32 math_sin(f32);                             /* extern */
 
 void func_8011393C(f32 *arg0, s16 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6) {
@@ -34,7 +34,7 @@ void func_8011393C(f32 *arg0, s16 *arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5,
 
     var_s0 = arg0;
     var_s1 = arg1;
-    func_8011360C(arg0);
+    matrix_set_identity_f(arg0);
     temp_fs0 = arg2 * *(f32 *)0x102488 * *(f32 *)0x10248C;
     temp_fs0_2 = math_cos(temp_fs0);
     temp_fs0_3 = temp_fs0_2 / math_sin(temp_fs0);

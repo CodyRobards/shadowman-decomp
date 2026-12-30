@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802A7CD4(void *arg0) {
+void init_effect_lifetime(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv0_2;
     void *temp_a1;

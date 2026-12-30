@@ -32,7 +32,7 @@ extern void *gCurrentView;
 extern u8 D_80059640;
 extern s32 gIconIds;
 extern Root8A *gMenuAssetRoot;
-extern void *D_80059668;
+extern void *gPreviousView;
 extern u8 gSceneObjectId;
 extern DB68 D_8007DB68;
 extern u8 gSaveMenuState[];
@@ -69,7 +69,7 @@ void open_menu_over_current_frame(void) {
     gMenuAssetRoot = load_and_fixup_asset(D_8004ADF8, 1, &relocBases);
     if (gMenuAssetRoot == NULL) {
         gCurrentViewChanged = 1;
-        gCurrentView = D_80059668;
+        gCurrentView = gPreviousView;
     }
     open_menu_screen(gMenuAssetRoot->mid);
     D_80059640 = gSceneObjectId;

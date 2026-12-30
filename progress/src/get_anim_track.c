@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_80236594();
 extern char D_230EEC[];
 
-s32 func_80230EC0(s32 arg0, s32 arg1) {
+s32 get_anim_track(s32 arg0, s32 arg1) {
     s32 var_v0;
 
     var_v0 = -1;

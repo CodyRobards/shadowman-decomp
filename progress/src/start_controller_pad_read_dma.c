@@ -6,7 +6,7 @@ extern void receiveMessage(s32, s32, s32);
 extern s32 D_8004EDF0;
 extern u8 gPifCommandType;
 
-s32 func_80114000(s32 arg0) {
+s32 start_controller_pad_read_dma(s32 arg0) {
     s32 temp_v0;
     u8 *flag;
 

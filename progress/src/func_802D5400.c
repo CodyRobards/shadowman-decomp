@@ -2,12 +2,12 @@ typedef struct { char pad[0x64]; s32 f64; char pad2[0x18]; s32 f80; char pad3[4]
 typedef struct { char pad[8]; Obj *p8; char pad2[8]; } R;
 s32 memBlockFree(s32);
 s32 retire_actor(s32);
-extern R D_80045930[];
+extern R gObjectTypeTable[];
 
 void *func_802D5400(char *arg0) {
     s32 t = *(s32 *)(arg0 + 4);
     if (t == 3 || t == 5 || t == 0xF || t == 0x13 || t == 0x12 || t == 0xD) {
-        R *s0 = D_80045930;
+        R *s0 = gObjectTypeTable;
         R *s1 = &s0[t];
         if (s1->p8 != 0) {
             s0 += 5;

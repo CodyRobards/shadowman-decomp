@@ -47,7 +47,7 @@ extern s32 gLoadedObject;
 extern s32 gDefaultListHead;
 extern s32 gSoundGroupIndex;
 extern char D_25B6C0[];
-extern struct { char pad[0x58]; void *object; s32 flag; } D_80045930;
+extern struct { char pad[0x58]; void *object; s32 flag; } gObjectTypeTable;
 
 static inline void transform(Vec *out, SVec *in, f32 *m) {
     f32 x = in->x, y = in->y, z = in->z;
@@ -175,8 +175,8 @@ Task *spawn_object(Vec *pos, Vec *rot, s32 type, s32 owner, s32 time, Def *def) 
         play_sound_at(&obj->pos, 0x7F, def->sound);
     }
     if (type == 0x3D) {
-        D_80045930.object = obj;
-        D_80045930.flag = 0;
+        gObjectTypeTable.object = obj;
+        gObjectTypeTable.flag = 0;
     }
     obj->task->def = def;
     if (def->flags & 2) {

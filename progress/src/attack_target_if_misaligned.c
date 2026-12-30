@@ -18,7 +18,7 @@ M2C_UNK commit_actor_attack(u8);                          /* extern */
 extern void *gBody;
 extern void *gActor;
 
-void func_8028D100(void) {
+void attack_target_if_misaligned(void) {
     void **__base_D_8007AFF8;
     void **__base_D_8006A4FC;
     f32 sp10[3];

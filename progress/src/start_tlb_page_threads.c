@@ -1,5 +1,5 @@
 extern void func_80116790(void *, s32, void *, s32, void *, s32);
-extern void func_80116FE0(s32, void *, void *);
+extern void set_os_event_message(s32, void *, void *);
 extern void resume_thread(void *);
 extern u8 D_1071D4;
 extern u8 D_10728C;
@@ -12,7 +12,7 @@ void start_tlb_page_threads(void) {
 
     base = &gTlbPageManager;
     *(s16 *)(base + 0x28) = 0;
-    func_80116FE0(0xC, base + 0x2C, base + 0x28);
+    set_os_event_message(0xC, base + 0x2C, base + 0x28);
     s2 = base + 0xC8;
     s1 = base + 0x4F8;
     func_80116790(s2, 0x63, &D_1071D4, 0, s1, 0x7B);

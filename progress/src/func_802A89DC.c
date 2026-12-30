@@ -1,12 +1,12 @@
 s32 play_sound_by_index();
-s32 func_802A7CD4();
+s32 init_effect_lifetime();
 
 typedef struct { unsigned char pad_0[32]; float field_20; unsigned char pad_24[16]; float field_34; float field_38; unsigned char pad_3C[4]; int field_40; unsigned char pad_44[4]; unsigned char field_48; unsigned char field_49; signed char field_4A; unsigned char pad_4B[5]; unsigned char field_50; unsigned char pad_51[1]; short field_52; } __repair_record_arg0;
 
 void func_802A89DC(void *arg0) {
     f32 v;
     u8 f;
-    func_802A7CD4(arg0);
+    init_effect_lifetime(arg0);
     ((__repair_record_arg0*)arg0)->field_40 = 7;
     ((__repair_record_arg0*)arg0)->field_52 = 3;
     ((__repair_record_arg0*)arg0)->field_20 = *(f32 *)0x216394;

@@ -1,5 +1,5 @@
 s32 playSound();
-extern char D_80045930[];
+extern char gObjectTypeTable[];
 extern void *gView;
 extern s32 gLevelId;
 struct __rows_D_80045930_14 { struct { char p0[0x8]; s32 m8; char pc[0x8]; } e[1]; };
@@ -22,7 +22,7 @@ void *func_802D54EC(void *arg0) {
     case 3:
         if ((u32)(gLevelId - 0x10) < 4) {
             s32 index = *(s32 *)((char *)arg0 + 8);
-            playSound(*(s16 *)((char *)arg0 + 6), (((struct __rows_D_80045930_14 *)D_80045930)->e[index].m8), 0);
+            playSound(*(s16 *)((char *)arg0 + 6), (((struct __rows_D_80045930_14 *)gObjectTypeTable)->e[index].m8), 0);
         }
         break;
     }

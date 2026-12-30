@@ -6,7 +6,7 @@ typedef struct { f32 m[12]; } Mtx_80250394;
 extern Emit_80250394 gAnimEmitterA;
 extern Emit_80250394 gAnimEmitterB;
 extern u8 D_8004AEA0[];
-s32 func_80230EC0(void *, s32);
+s32 get_anim_track(void *, s32);
 void advance_anim_player(Emit_80250394 *);
 void calcAnglesToTarget(Emit_80250394 *, Emit_80250394 *, Vec_80250394 *);
 void anglesToMatrix(Vec_80250394 *, Mtx_80250394 *);
@@ -18,11 +18,11 @@ static inline void Column_80250394(Vec_80250394 *out, Mtx_80250394 *mtx, f32 k) 
     out->z = mtx->m[8] * k;
 }
 
-void func_80250394(Task_80250394 *task) {
+void update_anim_glow_task(Task_80250394 *task) {
     Obj_80250394 *obj = task->obj;
 
     if (task->state == 0) {
-        s32 handle = func_80230EC0(D_8004AEA0, 0xF0);
+        s32 handle = get_anim_track(D_8004AEA0, 0xF0);
         gAnimEmitterA.unk14 = handle;
         gAnimEmitterB.unk14 = handle;
         gAnimEmitterA.unkC = 0.0f;

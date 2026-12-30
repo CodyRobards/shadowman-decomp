@@ -21,7 +21,7 @@ typedef struct {
     s32 unk28;
     s32 unk2C;
 } S8006A4FC;
-extern S80045930 D_80045930;
+extern S80045930 gObjectTypeTable;
 extern Obj8028D5F0 *gActor;
 extern S8006A4FC *gBody;
 void set_current_actor(s32);
@@ -33,8 +33,8 @@ void func_8028D5F0(s32 arg0) {
     Obj8028D5F0 *obj;
 
     set_current_actor(arg0);
-    D_80045930.unk184 = arg0;
-    D_80045930.unk188 = gActor->unk10C;
+    gObjectTypeTable.unk184 = arg0;
+    gObjectTypeTable.unk188 = gActor->unk10C;
     gActor->unkB0 = *(f32 *)0x21542C;
     gActor->unkB4 = *(f32 *)0x215430;
     gActor->unk9E = -1;

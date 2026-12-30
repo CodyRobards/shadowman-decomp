@@ -1,4 +1,4 @@
-s32 func_80226FB0(u8);
+s32 uppercase_ascii(u8);
 
 s32 func_80226DF0(u8 *arg0, u8 *arg1) {
     u8 *s1 = arg0;
@@ -6,9 +6,9 @@ s32 func_80226DF0(u8 *arg0, u8 *arg1) {
     s32 c1;
     s32 c2;
     for (;;) {
-        c1 = func_80226FB0(*s1);
+        c1 = uppercase_ascii(*s1);
         s1++;
-        c2 = func_80226FB0(*s2);
+        c2 = uppercase_ascii(*s2);
         s2++;
         if (c1 == c2) {
             if (*s2 == 0) {

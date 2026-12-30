@@ -2,7 +2,7 @@ s32 list_insert_node();
 u32 func_8010B054();
 s32 func_80113D60();
 s32 receiveMessage();
-s32 func_80116FE0();
+s32 set_os_event_message();
 extern s32 D_8001FE00;
 extern char D_8004E078[];
 extern char D_8004EAF8[];
@@ -15,7 +15,7 @@ void func_8010AF18(void) {
 
     s2 = 0;
     s3 = 0;
-    func_80116FE0(6, D_8004EAF8, 4);
+    set_os_event_message(6, D_8004EAF8, 4);
     list_insert_node(sp10, D_8004EAF8, 3);
     for (;;) {
         receiveMessage(D_8004EAF8, &sp20, 1);

@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A7CD4();                            /* extern */
+M2C_UNK init_effect_lifetime();                            /* extern */
 extern M2C_UNK gParticleVelBase;
 
 typedef struct { s32 w[3]; } __repair_words3;
 typedef struct { unsigned char pad_0[12]; int field_C; unsigned char pad_10[16]; float field_20; unsigned char pad_24[16]; int field_34; unsigned char pad_38[8]; int field_40; unsigned char pad_44[12]; unsigned char field_50; signed char field_51; } __repair_record_arg0;
 void func_802ACAD4(void *arg0) {
     M2C_UNK *__base_D_80036B1C;
-    func_802A7CD4();
+    init_effect_lifetime();
     ((__repair_record_arg0*)arg0)->field_40 = 7;
     ((__repair_record_arg0*)arg0)->field_34 = 0;
     ((__repair_record_arg0*)arg0)->field_20 = (f32) *(f32 *)0x216624;

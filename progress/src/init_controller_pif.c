@@ -18,7 +18,7 @@ extern u8 gPifCommandType;
 extern OSMesgQueue D_8004EDD0;
 extern OSMesg D_8004EDE8;
 
-s32 func_801141E0(OSMesgQueue *mq, u8 *bitpattern, void *data) {
+s32 init_controller_pif(OSMesgQueue *mq, u8 *bitpattern, void *data) {
     OSMesg dummy;
     s32 ret;
     OSTime t;

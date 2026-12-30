@@ -4,7 +4,7 @@ s32 pfs_init_pak();
 s32 func_80222244();
 extern char gPadState[];
 extern char D_80058FB4[];
-void func_802221C4(void *arg0) {
+void dispatch_controller_pak_command(void *arg0) {
     s32 temp_v1;
     temp_v1 = *(s32 *)arg0;
     switch ((u32)temp_v1) {

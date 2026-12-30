@@ -62,7 +62,7 @@ void func_80270430(s32);
 void func_80274F0C(s32, f32);
 void func_80274000(f32, f32, s32);
 void func_802705B8(s32);
-void func_80277528(s32);
+void actor_attack_nearest_visible_node(s32);
 void func_80274A90(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32);
@@ -164,7 +164,7 @@ void func_80288F70(void) {
         func_802705B8(5);
         break;
     case 11:
-        func_80277528(5);
+        actor_attack_nearest_visible_node(5);
         return;
     case 12:
         func_80274A90(2, D_80035400, 2);

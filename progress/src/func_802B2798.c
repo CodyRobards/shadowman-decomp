@@ -18,7 +18,7 @@ typedef struct {
     f32 field_98;
 } Obj2798;
 s32 randomNext();
-void func_802A7CD4(Obj2798 *);
+void init_effect_lifetime(Obj2798 *);
 f32 randomOffset(f32);
 s32 play_sound_at(void *, s32, s16);
 void *allocZeroedBlock(s32, s32, s32);
@@ -29,7 +29,7 @@ void func_802B2798(Obj2798 *arg0) {
     u8 *cur;
     Buf2798 *g;
 
-    func_802A7CD4(arg0);
+    init_effect_lifetime(arg0);
     arg0->field_48 = 0;
     arg0->field_49 = 0xB4;
     arg0->field_4A = 0xFF;

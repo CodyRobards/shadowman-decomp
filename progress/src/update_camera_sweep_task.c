@@ -12,7 +12,7 @@ extern Vec_80250150 D_80073370;
 extern Vec_80250150 D_80073380;
 extern Cam_80250150 gCamera;
 s32 play_sound_at(u8 *, s32, s32);
-s32 func_80230EC0(void *, s32);
+s32 get_anim_track(void *, s32);
 void advance_anim_player(Emit_80250150 *);
 void calcAnglesToTarget(Emit_80250150 *, Emit_80250150 *, Vec_80250150 *);
 void buildYawMatrix(f32);
@@ -31,7 +31,7 @@ void update_camera_sweep_task(Task_80250150 *task) {
     Obj_80250150 *obj = task->obj;
 
     if (task->state == 0) {
-        s32 track = func_80230EC0(D_8004AEA0, 0x135);
+        s32 track = get_anim_track(D_8004AEA0, 0x135);
         gAnimEmitterA.track = track;
         gAnimEmitterB.track = track;
         task->state++;

@@ -1,4 +1,4 @@
-extern char D_80045930[];
+extern char gObjectTypeTable[];
 extern char D_80045C68[];
 void spawn_actor(void *, void *, s32, s32, s32, s32);
 typedef struct { s32 pad; s32 type; char params[1]; } Request;
@@ -17,7 +17,7 @@ void *func_802D52D8(Request *request)
         case 15: spawn_actor(D_80045C68,D_80045C68,7,0,0,0); break;
         case 6: spawn_actor(D_80045C68,D_80045C68,0x1F,0,0,0); break;
     }
-    actor = ((Entry *)D_80045930)[request->type].actor;
+    actor = ((Entry *)gObjectTypeTable)[request->type].actor;
     if (actor && FIELD(s32, FIELD(void *, actor, 0x88), 0x18) == 1) {
         record = FIELD(void *, actor, 0x6C);
         flags = FIELD(s32, record, 0x44);

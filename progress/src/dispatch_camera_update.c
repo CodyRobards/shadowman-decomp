@@ -19,7 +19,7 @@ extern s32 D_8007C2D0;
 extern f32 D_80045B54;
 extern f32 D_80045B58;
 extern SBF58 gScriptQueueState;
-extern T45930 D_80045930[];
+extern T45930 gObjectTypeTable[];
 extern char D_8007C140[];
 extern char D_800753E8[];
 extern void func_802D2688(void);
@@ -63,7 +63,7 @@ void dispatch_camera_update(void)
         camA = &gScriptQueueState;
         func_802D27D0();
         fromPos = camA->position;
-        toPos = *D_80045930[camA->targetIndex].v;
+        toPos = *gObjectTypeTable[camA->targetIndex].v;
         calcAnglesToTarget(&fromPos.x, &toPos.x, &camA->targetAngles.x);
         camA->targetAngles.x = -camA->targetAngles.x;
         camA->targetAngles.y = -camA->targetAngles.y;
@@ -81,7 +81,7 @@ void dispatch_camera_update(void)
         camB = &gScriptQueueState;
         func_802D27D0();
         fromPos = camB->position;
-        toPos = *D_80045930[camB->targetIndex].v;
+        toPos = *gObjectTypeTable[camB->targetIndex].v;
         calcAnglesToTarget(&fromPos.x, &toPos.x, &camB->targetAngles.x);
         camB->targetAngles.x = -camB->targetAngles.x;
         camB->targetAngles.y = -camB->targetAngles.y;

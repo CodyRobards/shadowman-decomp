@@ -13,13 +13,19 @@ static inline s32 rnd_802896E0(u16 n) {
     return randomNext() % n + 1;
 }
 
+/**
+ * Spawns effects at the gBody body: a spin particle (object 0x14) at the point 110 units forward of
+ * the body origin (+0x34 matrix) plus the body position, rotated by the body yaw at +0x1C; then an
+ * effect (definition D_217AEC, entry gActor[0x40]) at the same position directed from the body toward
+ * the camera position, with random jitter added to its direction components.
+ */
 void spawn_body_effect_toward_camera(void) {
     Vec3_802896E0 pos;
     Vec3_802896E0 vel;
     Vec3_802896E0 rot;
     Vec3_802896E0 dir;
-    f32 a;
-    f32 b;
+    f32 jitterA;
+    f32 jitterB;
 
     rot.x = 0.0f;
     rot.y = *(f32 *)(gBody + 0x1C) - *(f32 *)0x215190;
@@ -32,12 +38,12 @@ void spawn_body_effect_toward_camera(void) {
     vel.y = 0.0f;
     vel.z = 0.0f;
     spawn_spin_particle(&pos, &vel, &rot, 0x14, *(f32 *)0x215198, *(f32 *)0x215198, 0);
-    a = rnd_802896E0(60);
-    b = rnd_802896E0(60);
-    a -= *(f32 *)0x21519C;
-    b -= *(f32 *)0x21519C;
-    dir.x = (gCamera.x - *(f32 *)(gBody + 0x24)) + a;
-    dir.y = ((gCamera.y - *(f32 *)(gBody + 0x28)) - *(f32 *)0x2151A0) + b;
-    dir.z = (gCamera.z - *(f32 *)(gBody + 0x2C)) - a;
+    jitterA = rnd_802896E0(60);
+    jitterB = rnd_802896E0(60);
+    jitterA -= *(f32 *)0x21519C;
+    jitterB -= *(f32 *)0x21519C;
+    dir.x = (gCamera.x - *(f32 *)(gBody + 0x24)) + jitterA;
+    dir.y = ((gCamera.y - *(f32 *)(gBody + 0x28)) - *(f32 *)0x2151A0) + jitterB;
+    dir.z = (gCamera.z - *(f32 *)(gBody + 0x2C)) - jitterA;
     spawn_effect_at(&pos, &dir, &D_217AEC, 0, 1, gActor[0x40]);
 }

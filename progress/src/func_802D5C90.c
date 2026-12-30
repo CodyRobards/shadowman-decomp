@@ -1,10 +1,10 @@
-extern int D_80045C80[];
+extern int gTextSources[];
 int func_8011BF70(int, int);
 
 unsigned func_802D5C90(int arg0, int arg1) {
     unsigned r = 0;
     unsigned i = 0;
-    int *p = D_80045C80;
+    int *p = gTextSources;
     do {
         if (func_8011BF70(arg0, p[0]) == 0) {
             p[1] = arg1;

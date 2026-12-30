@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK play_sound_by_index(void *, M2C_UNK);             /* extern */
-M2C_UNK func_802A7CD4();                            /* extern */
+M2C_UNK init_effect_lifetime();                            /* extern */
 extern f32 D_80036DB0;
 
 void func_802B03D4(void *arg0) {
     f32 temp_fv0;
 
-    func_802A7CD4(arg0);
+    init_effect_lifetime(arg0);
     temp_fv0 = D_80036DB0 + *(f32 *)0x216860;
     D_80036DB0 = temp_fv0;
     M2C_FIELD(arg0, f32 *, 0x88) = temp_fv0;

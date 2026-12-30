@@ -15,14 +15,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 void *allocZeroedBlock();
-s32 func_802A7CD4();
+s32 init_effect_lifetime();
 
 void func_802B1D64(void *arg0, s32 arg1) {
     void *temp_v0;
     u8 flags;
     f32 f;
 
-    func_802A7CD4(arg0, arg1);
+    init_effect_lifetime(arg0, arg1);
     *(u8 *)((u8 *)arg0 + 0x49) = 0xB4;
     *(u8 *)((u8 *)arg0 + 0x4A) = 0xFF;
     flags = *(u8 *)((u8 *)arg0 + 0x50);

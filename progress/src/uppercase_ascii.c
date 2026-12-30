@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80226FB0(s32 arg0) {
+s32 uppercase_ascii(s32 arg0) {
     s32 var_a0;
 
     var_a0 = arg0;

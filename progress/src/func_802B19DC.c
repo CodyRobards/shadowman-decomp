@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A7CD4();                            /* extern */
+M2C_UNK init_effect_lifetime();                            /* extern */
 M2C_UNK play_sound_by_index(s32, M2C_UNK);                /* extern */
 
 void func_802B19DC(s32 arg0) {
-    func_802A7CD4();
+    init_effect_lifetime();
     play_sound_by_index(arg0, 51);
 }
 

@@ -6,7 +6,7 @@ typedef struct {
     void *unk68; s32 unk6C; void *unk70; u8 unk74[4]; s32 unk78; s32 unk7C; u8 pad80[0x84]; void *unk104; u8 pad108[0x18];
     void *unk120; void *unk124; u8 pad128[8]; s32 unk130; s32 unk134;
 } ActorObject3;
-extern ActorInitGlobalsType3 D_80045930;
+extern ActorInitGlobalsType3 gObjectTypeTable;
 typedef struct { u8 pad0[0x68]; s16 unk68; u8 pad6A[2]; } WeaponInfoEntry;
 extern const WeaponInfoEntry gWeaponInfo[];
 extern const s16 D_2120E0;
@@ -49,8 +49,8 @@ void init_actor_object3(s32 body) {
     ActorObject3 *obj;
 
     set_current_actor();
-    D_80045930.unk148 = body;
-    D_80045930.unk14C = gActor->unk10C;
+    gObjectTypeTable.unk148 = body;
+    gObjectTypeTable.unk14C = gActor->unk10C;
     gAimYawLimits = 0;
     force_play_actor_anim(0, 0);
     gActor->unk44 = (gActor->unk44 | 0x200208A) & ~0x10;

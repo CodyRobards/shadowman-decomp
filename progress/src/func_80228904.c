@@ -20,7 +20,7 @@ extern Gfx2 *gDisplayListPosLayer0;
 extern u8 gGammaLut[];
 extern s32 gIconIds;
 extern s32 gMenuAssetRoot;
-extern s32 D_80059668;
+extern s32 gPreviousView;
 extern u32 D_8007DB68[];
 
 void func_80228904(void) {
@@ -40,7 +40,7 @@ void func_80228904(void) {
             gInputHeld = -1;
             gInputPressed = 0;
             gCurrentViewChanged = 1;
-            gCurrentView = D_80059668;
+            gCurrentView = gPreviousView;
             func_802255C0();
             func_8022AD94(gMenuAssetRoot);
             free_texture_heap_slots_for_owner(gIconIds);

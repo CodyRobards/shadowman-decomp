@@ -10,7 +10,7 @@ extern s32 D_8007C2D4;
 extern s32 gCameraModeIndex;
 extern s32 gCurrentActorIndex;
 extern G4058 *gScriptActorEntries;
-extern E4058 D_80045930[];
+extern E4058 gObjectTypeTable[];
 extern S4058 gScriptQueueState;
 extern s32 gCameraSnapFrames;
 void set_dual_camera_targets(s32, s32, f32, f32, f32, f32);
@@ -55,7 +55,7 @@ s32 __repair_phase_p;
         break;
     case 3:
         __repair_phase_p = cmd[2];
-        entries = D_80045930;
+        entries = gObjectTypeTable;
         entry = entries + __repair_phase_p;
         gScriptQueueState.unk37C = __repair_phase_p;
         v.x = cmd[3];

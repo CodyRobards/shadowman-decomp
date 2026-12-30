@@ -1,6 +1,6 @@
 s32 memBlockAllocZeroed(s32, s32, s32);
 s32 func_8021DD0C(s32, s16);
-s32 func_80230EC0(s32, s32);
+s32 get_anim_track(s32, s32);
 s32 load_shape(s32, s16);
 extern s32 gLoadedObject;
 
@@ -64,7 +64,7 @@ Inst *create_model_instance(Src *arg0)
         rows2 = arg0->rows2;
         if (rows2 != NULL) {
             for (i = 0; i < arg0->count2; i++) {
-                rows2[i].unk10 = func_80230EC0(rows2[i].unk0, rows2[i].unk4);
+                rows2[i].unk10 = get_anim_track(rows2[i].unk0, rows2[i].unk4);
             }
         }
     }

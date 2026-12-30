@@ -11,7 +11,7 @@ typedef struct Player {
     s32 samplesLeft;
 } Player;
 typedef struct {
-    s32 head;
+    Player *firstClient;
     char pad4[0x18];
     s32 paramSamples;
     s32 curSamples;
@@ -27,46 +27,50 @@ s32 synth_find_next_client(Synth *, Player **);
 s32 synth_scale_samples(Synth *, s32);
 void _collectPVoices(Synth *);
 
+/**
+ * Runs one audio synth frame on the global synth driver, polling due client handlers then rendering
+ * output-filter chunks into outBuf. Returns the end of the command list.
+ */
 Cmd *run_synth_frame(Cmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
-    Player *client;
-    Filt *output;
-    s16 tmp;
-    s32 nOut;
-    Synth *drvr;
-    s16 *lOutBuf;
-    Cmd *cmdlEnd;
-    Cmd *cmdPtr;
+    Player *nextClient;
+    Filt *outputFilter;
+    s16 dummySample;
+    s32 chunkSamples;
+    Synth *synth;
+    s16 *outPtr;
+    Cmd *cmdEnd;
+    Cmd *nextCmd;
 
-    drvr = gSynthDriver;
-    cmdlEnd = cmdList;
-    lOutBuf = outBuf;
-    tmp = 0;
-    if (drvr->head == 0) {
+    synth = gSynthDriver;
+    cmdEnd = cmdList;
+    outPtr = outBuf;
+    dummySample = 0;
+    if (synth->firstClient == NULL) {
         *cmdLen = 0;
     } else {
-        drvr->paramSamples = synth_find_next_client(drvr, &client);
-        while (drvr->paramSamples - drvr->curSamples < outLen) {
-            drvr->paramSamples &= ~0xF;
-            client->samplesLeft += synth_scale_samples(drvr, (*client->handler)(client));
-            drvr->paramSamples = synth_find_next_client(drvr, &client);
+        synth->paramSamples = synth_find_next_client(synth, &nextClient);
+        while (synth->paramSamples - synth->curSamples < outLen) {
+            synth->paramSamples &= ~0xF;
+            nextClient->samplesLeft += synth_scale_samples(synth, nextClient->handler(nextClient));
+            synth->paramSamples = synth_find_next_client(synth, &nextClient);
         }
-        drvr->paramSamples &= ~0xF;
+        synth->paramSamples &= ~0xF;
 
         while (outLen > 0) {
-            nOut = (drvr->maxOutSamples < outLen) ? drvr->maxOutSamples : outLen;
-            cmdPtr = cmdlEnd;
-            cmdPtr->w0 = 0x07000000;
-            cmdPtr->w1 = 0;
-            cmdPtr++;
-            output = drvr->outputFilter;
-            (*output->setParam)(output, 6, lOutBuf);
-            cmdlEnd = (*output->handler)(output, &tmp, nOut, drvr->curSamples, cmdPtr);
-            outLen -= nOut;
-            lOutBuf += nOut << 1;
-            drvr->curSamples += nOut;
+            chunkSamples = (synth->maxOutSamples < outLen) ? synth->maxOutSamples : outLen;
+            nextCmd = cmdEnd;
+            nextCmd->w0 = 0x07000000;
+            nextCmd->w1 = 0;
+            nextCmd++;
+            outputFilter = synth->outputFilter;
+            outputFilter->setParam(outputFilter, 6, outPtr);
+            cmdEnd = outputFilter->handler(outputFilter, &dummySample, chunkSamples, synth->curSamples, nextCmd);
+            outLen -= chunkSamples;
+            outPtr += chunkSamples << 1;
+            synth->curSamples += chunkSamples;
         }
-        *cmdLen = cmdlEnd - cmdList;
-        _collectPVoices(drvr);
+        *cmdLen = cmdEnd - cmdList;
+        _collectPVoices(synth);
     }
-    return cmdlEnd;
+    return cmdEnd;
 }

@@ -26,7 +26,7 @@ typedef struct {
   f32 unk94;
   f32 unk98;
 } Obj982C;
-void func_802A7CD4(Obj982C *);
+void init_effect_lifetime(Obj982C *);
 s32 randomNext(void);
 void *allocZeroedBlock(s32, s32, s32);
 f32 randomScaled(f32);
@@ -36,7 +36,7 @@ extern Data982C gCamera;
 
 void func_802A982C(Obj982C *c)
 {
-  func_802A7CD4(c);
+  init_effect_lifetime(c);
   c->vel.x = c->unk90 = c->unk98 = 0.0f;
   c->angle = randomNext() % 360;
   c->unk94 = randomScaled(32.0f) + 24.0f;

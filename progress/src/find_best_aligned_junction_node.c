@@ -6,11 +6,16 @@ extern Actor *gBody;
 f32 yaw_between_points(Vec3 *, Vec3 *);
 s32 func_80292588(s32);
 f32 fabsf(f32);
+/**
+ * Walks node's unmasked links (up to 4); for each neighbour that is a junction (degree >= 2 via
+ * func_80292588), computes the absolute yaw difference from the body's facing, normalised to 0..180
+ * degrees, and keeps the smallest. Returns that neighbour id, or node itself if none qualifies.
+ */
 s32 find_best_aligned_junction_node(s32 arg0) {
     u32 i = 0;
     s32 best = arg0;
     s32 n;
-    f32 angle;
+    f32 yawDiff;
     f32 bestAngle = 180.0f;
     Vec3 pos;
 
@@ -20,19 +25,19 @@ s32 find_best_aligned_junction_node(s32 arg0) {
             pos.x = gNodes[n].pos.x;
             pos.y = gNodes[n].pos.y;
             pos.z = gNodes[n].pos.z;
-            angle = gBody->rot.y - yaw_between_points(&gBody->pos, &pos);
-            if (angle < 0.0f) {
-                angle += 360.0f;
+            yawDiff = gBody->rot.y - yaw_between_points(&gBody->pos, &pos);
+            if (yawDiff < 0.0f) {
+                yawDiff += 360.0f;
             }
-            if (angle > 360.0f) {
-                angle -= 360.0f;
+            if (yawDiff > 360.0f) {
+                yawDiff -= 360.0f;
             }
-            if (angle > 180.0f) {
-                angle = fabsf(angle - 360.0f);
+            if (yawDiff > 180.0f) {
+                yawDiff = fabsf(yawDiff - 360.0f);
             }
-            if (func_80292588(n) >= 2 && angle <= bestAngle) {
+            if (func_80292588(n) >= 2 && yawDiff <= bestAngle) {
                 best = n;
-                bestAngle = fabsf(angle);
+                bestAngle = fabsf(yawDiff);
             }
         }
     }

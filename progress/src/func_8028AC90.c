@@ -1,4 +1,4 @@
-extern u8 D_80045930[];
+extern u8 gObjectTypeTable[];
 extern s8 D_8007AFE2;
 extern u8 *gActor;
 extern u8 *gBody;
@@ -14,7 +14,7 @@ void func_8028AC90(s32 arg0) {
     s32 t;
 
     set_current_actor();
-    base = D_80045930;
+    base = gObjectTypeTable;
     *(s32 *)(base + 0x120) = arg0;
     t = *(s32 *)(gActor + 0x10C);
     D_8007AFE2 = 0;

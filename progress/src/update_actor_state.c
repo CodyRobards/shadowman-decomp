@@ -48,7 +48,7 @@ s32 flag_is_set(s32);
 void apply_actor_damage(void);
 void run_actor_move_step(void);
 void set_actor_state(s32);
-void func_8028C79C(void);
+void run_actor_move_command(void);
 void func_80274A90(s32, void *, s32);
 void play_actor_anim(s32, s32);
 u8 set_state_if_anim_done(u8);
@@ -124,7 +124,7 @@ void update_actor_state(void) {
         set_actor_state(2);
         break;
     case 2:
-        func_8028C79C();
+        run_actor_move_command();
         break;
     case 12:
         func_80274A90(2, D_8003632C, 1);

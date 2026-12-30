@@ -1,5 +1,5 @@
 extern void func_80227064(int, int, void *);
-void func_8022702C(int arg0, int arg1, ...) {
+void sscanf(int arg0, int arg1, ...) {
 int *__repair_home1 = &arg1;
 
     char *ap;

@@ -2,12 +2,12 @@ typedef struct { f32 x,y,z; } V3;
 typedef struct { u8 pad[0xC]; V3 a; f32 f18,f1c,f20; V3 pos; } O;
 typedef struct { s32 p0,p1; O *o; s32 p3,p4; } T;
 typedef struct { s32 a,idx; V3 pos; f32 f14,f18,f1c; } A;
-extern T D_80045930[]; extern O gCamera; extern V3 gPrevCameraPos;
+extern T gObjectTypeTable[]; extern O gCamera; extern V3 gPrevCameraPos;
 A *func_802D3F68(A *arg0_in_in) {
  A *arg0_in;
  A *arg0;
  O *o;
- o=D_80045930[arg0_in_in->idx].o;
+ o=gObjectTypeTable[arg0_in_in->idx].o;
  arg0_in=arg0_in_in;
  arg0_in_in=0;
  arg0=arg0_in;

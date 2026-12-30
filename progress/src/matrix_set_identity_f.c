@@ -1,6 +1,6 @@
 /* adapted from similar verified C in guMtxIdentF in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to func_8011360C in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void func_8011360C(s32 *arg0)
+/* identical to matrix_set_identity_f in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+void matrix_set_identity_f(s32 *arg0)
 {
   s32 i;
   s32 j;

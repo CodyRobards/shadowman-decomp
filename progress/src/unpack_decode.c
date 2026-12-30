@@ -1,40 +1,56 @@
-typedef struct { u8 bits; u8 pad[3]; u8 *ptr; u8 *out; u8 *end; u32 buf; } BitStream;
+/* Bitreader state for the unpack decompressor: bits still buffered in
+ * bitBuffer (+0x10), the next input bytes at in (+4), and the output
+ * cursor/end used by the caller. The buffer is refilled two bytes at a
+ * time, little-endian, and consumed LSB-first. */
+typedef struct { u8 bitsLeft; u8 pad[3]; u8 *in; u8 *out; u8 *end; u32 bitBuffer; } BitStream;
+/* One Huffman table entry (0x10 bytes): code is the packed bit pattern
+ * stored LSB-first, len its length in bits (0 = unused slot). The first
+ * two words are scratch used while building the table. */
 typedef struct { u32 pad0; u32 pad4; u32 code; u16 len; u16 padE; } HuffEntry;
 
-static __inline__ u16 readBits(u8 count, BitStream *s)
+static __inline__ u16 read_bits(u8 count, BitStream *stream)
 {
-    u16 result = 0;
-    u16 mask = 1;
+    u16 value = 0;
+    u16 bit = 1;
 
     while (count-- != 0) {
-        if (s->bits == 0) {
-            u8 *p = s->ptr;
-            s->buf = (p[3] << 24) + (p[2] << 16) + (p[1] << 8) + p[0];
-            s->bits = 0x10;
-            s->ptr += 2;
+        if (stream->bitsLeft == 0) {
+            u8 *bytes = stream->in;
+            stream->bitBuffer = (bytes[3] << 24) + (bytes[2] << 16) + (bytes[1] << 8) + bytes[0];
+            stream->bitsLeft = 0x10;
+            stream->in += 2;
         }
-        if (s->buf & 1) {
-            result |= mask;
+        if (stream->bitBuffer & 1) {
+            value |= bit;
         }
-        mask <<= 1;
-        s->buf >>= 1;
-        s->bits--;
+        bit <<= 1;
+        stream->bitBuffer >>= 1;
+        stream->bitsLeft--;
     }
-    return result;
+    return value;
 }
 
-u16 unpack_decode(HuffEntry *t, BitStream *s)
+/**
+ * Decode one symbol from the unpack bitstream using a Huffman table.
+ * Scans the table for the first entry whose code matches the low len
+ * bits peeked in the bit buffer, consumes those bits, and returns the
+ * entry index for the first two symbols. Later symbols encode their
+ * value as the index plus (index - 1) extra bits with an implicit
+ * leading 1 (values 2..3, 4..7, ...). The caller uses this for literal
+ * run lengths, match distances and match lengths.
+ */
+u16 unpack_decode(HuffEntry *table, BitStream *stream)
 {
-    HuffEntry *e = t;
-    u8 i = 0;
+    HuffEntry *entry = table;
+    u8 entryIndex = 0;
 
-    while (e->len == 0 || (s->buf & ((1 << e->len) - 1)) != e->code) {
-        e++;
-        i++;
+    while (entry->len == 0 || (stream->bitBuffer & ((1 << entry->len) - 1)) != entry->code) {
+        entry++;
+        entryIndex++;
     }
-    readBits(e->len, s);
-    if (i < 2) {
-        return i;
+    read_bits(entry->len, stream);
+    if (entryIndex < 2) {
+        return entryIndex;
     }
-    return readBits(i - 1, s) | (1 << (i - 1));
+    return read_bits(entryIndex - 1, stream) | (1 << (entryIndex - 1));
 }

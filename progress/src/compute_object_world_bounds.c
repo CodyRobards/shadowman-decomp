@@ -1,64 +1,70 @@
 void transformVector(f32, f32, f32, void *, void *);
-void compute_object_world_bounds(void *arg0, void *arg1)
+/**
+ * Computes the world axis-aligned bounds of an actor's collision object: scans the mesh's s16 vertex
+ * triples for per-axis minima/maxima, then adds the object position (at +0x58) to each, writing
+ * min/max X, Y and Z into outBounds. The minimum corner is also passed through transformVector with
+ * the object's rotation matrix, as in the original.
+ */
+void compute_object_world_bounds(void *actor, void *outBounds)
 {
-  int lit;
-  s32 sp18[3];
-  f32 temp_fv0;
-  f32 temp_fv0_2;
-  f32 temp_fv0_3;
-  f32 var_fs0;
-  f32 var_fs0f;
-  f32 var_fs1;
-  f32 var_fs1f;
-  f32 var_fs2;
-  f32 var_fs2f;
-  s16 *var_a0;
-  s32 var_a1;
-  s32 count_s32;
-  u16 temp_v1_2;
-  void *temp_s0;
-  void *temp_v1;
-  void *var_v1;
-  temp_s0 = *((void **) (((char *) arg0) + 8));
-  temp_v1 = *((void **) (((char *) temp_s0) + 0x64));
-  var_a0 = *((s16 **) (((char *) temp_v1) + 0x18));
-  var_a1 = 1;
-  temp_v1_2 = *((u16 *) (((char *) temp_v1) + 0x32));
-  var_fs1 = (f32) (*((s16 *) (((char *) var_a0) + 0)));
-  var_fs0 = var_fs1;
-  var_fs2 = (f32) (*((s16 *) (((char *) var_a0) + 2)));
-  var_fs0f = var_fs2;
-  var_fs2f = (f32) (*((s16 *) (((char *) var_a0) + 4)));
-  var_fs1f = var_fs2f;
-  lit = 1;
-  if (((s32) temp_v1_2) > lit)
+  int one;
+  s32 transformedMin[3];
+  f32 x;
+  f32 y;
+  f32 z;
+  f32 minX;
+  f32 minY;
+  f32 maxX;
+  f32 minZ;
+  f32 maxY;
+  f32 maxZ;
+  s16 *vertexData;
+  s32 vertexIndex;
+  s32 count;
+  u16 vertexCount;
+  void *object;
+  void *mesh;
+  void *yPtr;
+  object = *((void **) (((char *) actor) + 8));
+  mesh = *((void **) (((char *) object) + 0x64));
+  vertexData = *((s16 **) (((char *) mesh) + 0x18));
+  vertexIndex = 1;
+  vertexCount = *((u16 *) (((char *) mesh) + 0x32));
+  maxX = (f32) (*((s16 *) (((char *) vertexData) + 0)));
+  minX = maxX;
+  maxY = (f32) (*((s16 *) (((char *) vertexData) + 2)));
+  minY = maxY;
+  maxZ = (f32) (*((s16 *) (((char *) vertexData) + 4)));
+  minZ = maxZ;
+  one = 1;
+  if (((s32) vertexCount) > one)
   {
-    count_s32 = (s32) temp_v1_2;
-    var_v1 = (void *) (4 + ((s32) var_a0));
-    var_a0 += 3;
+    count = (s32) vertexCount;
+    yPtr = (void *) (4 + ((s32) vertexData));
+    vertexData += 3;
     do
     {
-      temp_fv0 = (f32) (*var_a0);
-      var_v1 += 6;
-      if (temp_fv0 < var_fs0) var_fs0 = temp_fv0;
-      if (var_fs1 < temp_fv0) var_fs1 = temp_fv0;
-      temp_fv0_2 = (f32) (*((s16 *) (((char *) var_v1) + (-2))));
-      if (temp_fv0_2 < var_fs0f) var_fs0f = temp_fv0_2;
-      if (var_fs2 < temp_fv0_2) var_fs2 = temp_fv0_2;
-      temp_fv0_3 = (f32) (*((s16 *) (((char *) var_v1) + 0)));
-      if (temp_fv0_3 < var_fs1f) var_fs1f = temp_fv0_3;
-      if (var_fs2f < temp_fv0_3) var_fs2f = temp_fv0_3;
-      var_a1 += 1;
-      var_a0 += 3;
+      x = (f32) (*vertexData);
+      yPtr += 6;
+      if (x < minX) minX = x;
+      if (maxX < x) maxX = x;
+      y = (f32) (*((s16 *) (((char *) yPtr) + (-2))));
+      if (y < minY) minY = y;
+      if (maxY < y) maxY = y;
+      z = (f32) (*((s16 *) (((char *) yPtr) + 0)));
+      if (z < minZ) minZ = z;
+      if (maxZ < z) maxZ = z;
+      vertexIndex += 1;
+      vertexData += 3;
     }
-    while (var_a1 < count_s32);
+    while (vertexIndex < count);
   }
-  transformVector(var_fs0, var_fs0f, var_fs1f, &sp18, (char *)temp_s0 + 0x34);
-  *((f32 *) (((char *) arg1) + 0)) = var_fs0 + *((f32 *) (((char *) temp_s0) + 0x58));
-  *((f32 *) (((char *) arg1) + 4)) = var_fs1 + *((f32 *) (((char *) temp_s0) + 0x58));
-  *((f32 *) (((char *) arg1) + 8)) = var_fs0f + *((f32 *) (((char *) temp_s0) + 0x5C));
-  *((f32 *) (((char *) arg1) + 0xC)) = var_fs2 + *((f32 *) (((char *) temp_s0) + 0x5C));
-  *((f32 *) (((char *) arg1) + 0x10)) = var_fs1f + *((f32 *) (((char *) temp_s0) + 0x60));
-  *((f32 *) (((char *) arg1) + 0x14)) = var_fs2f + *((f32 *) (((char *) temp_s0) + 0x60));
+  transformVector(minX, minY, minZ, &transformedMin, (char *)object + 0x34);
+  *((f32 *) (((char *) outBounds) + 0)) = minX + *((f32 *) (((char *) object) + 0x58));
+  *((f32 *) (((char *) outBounds) + 4)) = maxX + *((f32 *) (((char *) object) + 0x58));
+  *((f32 *) (((char *) outBounds) + 8)) = minY + *((f32 *) (((char *) object) + 0x5C));
+  *((f32 *) (((char *) outBounds) + 0xC)) = maxY + *((f32 *) (((char *) object) + 0x5C));
+  *((f32 *) (((char *) outBounds) + 0x10)) = minZ + *((f32 *) (((char *) object) + 0x60));
+  *((f32 *) (((char *) outBounds) + 0x14)) = maxZ + *((f32 *) (((char *) object) + 0x60));
 }
 

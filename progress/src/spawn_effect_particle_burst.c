@@ -16,13 +16,13 @@ s32 randomNext();                                /* extern */
 f32 randomOffset(f32);                             /* extern */
 f32 randomScaled(f32);                             /* extern */
 M2C_UNK spawnEffect(f32 *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_802A7CD4();                            /* extern */
+M2C_UNK init_effect_lifetime();                            /* extern */
 
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x50, 0x54, 0x58, 0x5c, 0x60, 0x70, 0x74, 0x80, 0x84, 0x90, 0x94], gap at: 0x64. */
 typedef struct { f32 x, y, z; } F32x3;
 /**
- * Refreshes the emitter's fields (func_802A7CD4), then spawns six effect particles (object 0x1C)
+ * Refreshes the emitter's fields (init_effect_lifetime), then spawns six effect particles (object 0x1C)
  * around the emitter position at +0x54: each gets a randomized position offset, velocity, size and
  * life, a random starting frame 0-2 and white RGB. Called through a table, not directly.
  */
@@ -37,7 +37,7 @@ void spawn_effect_particle_burst(void *emitter) {
     f32 velocityJitter;
     u32 count;
 
-    func_802A7CD4(emitter);
+    init_effect_lifetime(emitter);
     count = 0;
     positionJitter = *(f32 *)0x216AA0;
     velocityJitter = *(f32 *)0x216AA4;

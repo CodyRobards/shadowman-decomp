@@ -89,7 +89,7 @@ void func_802747B0(void *, s32);
 u8 attempt_actor_attack(s32);
 u8 set_state_if_anim_done(s32);
 void func_802705B8(s32);
-void func_80277528(s32);
+void actor_attack_nearest_visible_node(s32);
 void func_80274A90(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32);
@@ -230,7 +230,7 @@ void func_80290BE0(void) {
         break;
     case 11:
         func_802916D8();
-        func_80277528(5);
+        actor_attack_nearest_visible_node(5);
         return;
     case 12:
         func_80274A90(2, D_80036640, 4);

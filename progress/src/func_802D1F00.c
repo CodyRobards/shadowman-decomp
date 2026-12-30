@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80045930;
+extern M2C_UNK gObjectTypeTable;
 
 void func_802D1F00(void) {
     M2C_UNK *__base_D_80045930;
@@ -23,7 +23,7 @@ void func_802D1F00(void) {
 
     var_a2 = 0;
     for (; var_a2 < 20; var_a2++) {
-        __base_D_80045930 = &D_80045930;
+        __base_D_80045930 = &gObjectTypeTable;
         temp_v1 = M2C_FIELD(((__base_D_80045930) + var_a2 * 5), void **, 8);
         if (temp_v1 != NULL) {
             temp_a0 = M2C_FIELD(temp_v1, void **, 0x64);

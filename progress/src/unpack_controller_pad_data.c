@@ -16,7 +16,7 @@ typedef struct {
 extern u8 D_8004EDF0[];
 extern u8 D_8004EDEC;
 
-void func_80114094(ContPad *data)
+void unpack_controller_pad_data(ContPad *data)
 {
     u8 *ptr = D_8004EDF0;
     u8 *max = &D_8004EDEC;

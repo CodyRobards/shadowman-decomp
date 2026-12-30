@@ -16,7 +16,7 @@ M2C_UNK mark_object_finished(s32);                         /* extern */
 M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_802DAE88();                            /* extern */
 extern M2C_UNK D_2286E8;
-extern M2C_UNK *D_80059668;
+extern M2C_UNK *gPreviousView;
 extern s32 D_8007DC08;
 
 void func_802287A8(s32 arg0) {
@@ -24,6 +24,6 @@ void func_802287A8(s32 arg0) {
     D_8007DC08 = 3;
     start_screen_fade(4, 0x3C, 0, 0, 0);
     mark_object_finished(arg0);
-    D_80059668 = &D_2286E8;
+    gPreviousView = &D_2286E8;
 }
 

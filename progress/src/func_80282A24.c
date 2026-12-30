@@ -1,4 +1,4 @@
-extern s32 D_80045930;
+extern s32 gObjectTypeTable;
 extern void *gActor;
 s32 set_current_actor(void);
 s32 restore_current_actor(void *);
@@ -9,7 +9,7 @@ void func_80282A24(u8 *arg0) {
     f32 a, b, c;
 
     set_current_actor();
-    g = (u8 *)&D_80045930;
+    g = (u8 *)&gObjectTypeTable;
     p = gActor;
     a = *(f32 *)0x214C24;
     b = *(f32 *)0x214C28;

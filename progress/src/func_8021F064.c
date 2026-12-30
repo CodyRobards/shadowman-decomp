@@ -1,6 +1,6 @@
 s32 func_80103480(void *, void *, s32);
 void func_801133B0(void *, void *, void *);
-void func_8011360C(void *);
+void matrix_set_identity_f(void *);
 void convert_float_matrix_to_fixed(void *, void *);
 void build_view_matrix_4x4(void *, void *);
 extern s32 gFrameBufferIndex;
@@ -30,7 +30,7 @@ void func_8021F064(void) {
     D_80058E0C = 0;
     D_80058E08 = 0;
     D_80058E10 = 0;
-    func_8011360C(&sp10);
+    matrix_set_identity_f(&sp10);
     sp10.unk_28 = *(f32 *)0x2000B0;
     convert_float_matrix_to_fixed(&sp10, D_80058E68);
     build_view_matrix_4x4(gView + 0x3C, &sp10);

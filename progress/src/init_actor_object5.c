@@ -22,7 +22,7 @@ extern s32 D_80034758;
 extern s32 D_80034B4C;
 extern s32 D_80034B84;
 extern s32 D_80034BB0;
-extern S287258G D_80045930;
+extern S287258G gObjectTypeTable;
 extern s16 D_8004EC2A;
 extern s8 D_8004EC85;
 extern S287258P *gActor;
@@ -42,8 +42,8 @@ void init_actor_object5(s32 body)
     S287258O *obj;
 
     set_current_actor();
-    D_80045930.unk6C = body;
-    D_80045930.unk70 = gActor->unk10C;
+    gObjectTypeTable.unk6C = body;
+    gObjectTypeTable.unk70 = gActor->unk10C;
     force_play_actor_anim(5, 0);
     gActor->unk44 |= 0x200208A;
     allocAddr = memBlockAllocZeroed(0x174, 2, 0);

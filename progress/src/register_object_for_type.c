@@ -1,5 +1,5 @@
 extern char D_800458FC[];
-extern char D_80045930[];
+extern char gObjectTypeTable[];
 
 u32 register_object_for_type(s32 arg0, void *arg1) {
     char *var_a2;
@@ -14,7 +14,7 @@ u32 register_object_for_type(s32 arg0, void *arg1) {
     var_a3 = -1;
     var_t0 = var_t1;
     var_t3 = var_a3;
-    base = D_80045930;
+    base = gObjectTypeTable;
     var_a2 = D_800458FC;
     for (;;) {
         if (var_a3 == var_t3) {

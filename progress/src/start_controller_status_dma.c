@@ -20,7 +20,7 @@ M2C_UNK receiveMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
 extern M2C_UNK D_8004EDF0;
 extern u8 gPifCommandType;
 
-s32 func_80113F50(s32 arg0) {
+s32 start_controller_status_dma(s32 arg0) {
     u8 *__base_D_8004EE30;
     s32 temp_s0;
 

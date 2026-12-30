@@ -29,7 +29,7 @@ extern ScriptActor *D_8007C850, *D_8007C854, *D_8007C858;
 extern u8 D_002C2B4C[], D_002D46A8[], D_002286E8[];
 extern u8 D_8004ADF8[];
 extern u8 *gCurrentView;
-extern void *D_80045930[], *D_80045938, *D_80045A78;
+extern void *gObjectTypeTable[], *D_80045938, *D_80045A78;
 extern u8 *D_80045AB4;
 extern void *gScriptQueueState;
 extern u8 gDirectionalLightColor[3], gAmbientColor[3];
@@ -127,8 +127,8 @@ void *executeScriptCommand(ScriptCommand *cmd)
         D_8007C854 = actor;
         actor->script = D_002C2B4C;
         func_802A44F4();
-        playSound(-1, (s32)(uintptr_t)D_80045930[2], 0);
-        target = D_80045930[2];
+        playSound(-1, (s32)(uintptr_t)gObjectTypeTable[2], 0);
+        target = gObjectTypeTable[2];
         sound = 0xbd;
         goto play_sound;
     }
@@ -139,16 +139,16 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_80264698(1);
         return cmd->next;
     case 12:
-        set_current_actor(D_80045930[0x15c / 4]);
+        set_current_actor(gObjectTypeTable[0x15c / 4]);
         func_8029202C();
-        target = D_80045930[0x15c / 4];
+        target = gObjectTypeTable[0x15c / 4];
         sound = 0x37;
         goto play_and_restore;
     case 13:
-        set_current_actor(D_80045930[0x120 / 4]);
+        set_current_actor(gObjectTypeTable[0x120 / 4]);
         func_8028AD6C();
         sound = 0xb9;
-        target = D_80045930[0x120 / 4];
+        target = gObjectTypeTable[0x120 / 4];
     play_and_restore:
         playSound(sound, (s32)(uintptr_t)target, 0);
         restore_current_actor();
@@ -278,8 +278,8 @@ void *executeScriptCommand(ScriptCommand *cmd)
         gCurrentView = D_002286E8;
         break;
     case 42:
-        retire_actor(*(void **)((u8 *)D_80045930[0x6c / 4] + 0x88));
-        D_80045930[0x6c / 4] = NULL;
+        retire_actor(*(void **)((u8 *)gObjectTypeTable[0x6c / 4] + 0x88));
+        gObjectTypeTable[0x6c / 4] = NULL;
         break;
     case 45:
         D_8004E050 = (s32)cmd->pos[0] + 1;

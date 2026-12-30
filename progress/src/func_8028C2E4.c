@@ -1,4 +1,4 @@
-extern s32 D_80045930[];
+extern s32 gObjectTypeTable[];
 extern s16 D_8004EC24;
 extern s8 D_8004EC82;
 extern s8 D_8007AFA4;
@@ -10,8 +10,8 @@ s32 restore_current_actor();
 void func_8028C2E4(s32 arg0) {
     s32 temp_copy;
     set_current_actor();
-    D_80045930[0x20] = arg0;
-    D_80045930[0x21] = *(s32 *)((s8 *)gActor + 0x10C);
+    gObjectTypeTable[0x20] = arg0;
+    gObjectTypeTable[0x21] = *(s32 *)((s8 *)gActor + 0x10C);
     *(s32 *)((s8 *)gActor + 0x44) = (*(s32 *)((s8 *)gActor + 0x44) | 0x22008) & ~0x80;
     *(s32 *)((s8 *)gActor + 0x44) = (*(s32 *)((s8 *)gActor + 0x44) | 0x10010) & ~2;
     *(s32 *)((s8 *)gActor + 0x44) = (*(s32 *)((s8 *)gActor + 0x44) | 0x02000000) & 0xF7FFFFFF;

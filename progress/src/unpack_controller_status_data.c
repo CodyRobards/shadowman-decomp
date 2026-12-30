@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80114438(M2C_UNK *, s32);              /* extern */
 
-void func_80113FD8(s32 arg0) {
+void unpack_controller_status_data(s32 arg0) {
     M2C_UNK sp10;
 
     func_80114438(&sp10, arg0);

@@ -16,7 +16,7 @@ s32 make_pointer_from_halves(s32, s32);
 void set_actor_state(s32);
 void apply_weapon_model(s32);
 void func_8027006C(void);
-extern ActorInitGlobals D_80045930;
+extern ActorInitGlobals gObjectTypeTable;
 extern CurrentActor *gActor;
 extern ActorInitFlags D_8007AFE0;
 extern ActorObject4 *D_8007B0C0;
@@ -45,8 +45,8 @@ void init_actor_object4(s32 body) {
     u32 allocAddr;
 
     func_8027003C(body);
-    D_80045930.unk134 = body;
-    D_80045930.unk138 = gActor->unk10C;
+    gObjectTypeTable.unk134 = body;
+    gObjectTypeTable.unk138 = gActor->unk10C;
     D_8007AFE0.unk1 = 0;
     force_play_actor_anim(0xF, 0);
     gActor->unk44 |= 0x200208A;

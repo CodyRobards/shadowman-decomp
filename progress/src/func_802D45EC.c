@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 s32 func_802D60E4();
 extern s32 D_80045B60;
 extern s32 D_8007C2DC;
-extern char D_8007D100[];
+extern char gTextEntries[];
 
 void *func_802D45EC(void *arg0) {
     D_8007C2DC = M2C_FIELD(arg0, s32 *, 4);
-    func_802D60E4(D_80045B60, (M2C_FIELD(arg0, s32 *, 4) * 0x18) + D_8007D100);
+    func_802D60E4(D_80045B60, (M2C_FIELD(arg0, s32 *, 4) * 0x18) + gTextEntries);
     return arg0 + 8;
 }
 

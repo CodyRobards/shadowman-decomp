@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802D5990(s32);                         /* extern */
+M2C_UNK parse_text_entries(s32);                         /* extern */
 
 void *func_802D4280(const void *arg0) {
-    func_802D5990(M2C_FIELD(arg0, const s32 *, 4));
+    parse_text_entries(M2C_FIELD(arg0, const s32 *, 4));
     return arg0 + 8;
 }
 

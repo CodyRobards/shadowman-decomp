@@ -11,7 +11,7 @@ typedef struct Obj {
     Sub *f10C;
 } Obj;
 typedef struct Glob { u8 pad[0x15C]; s32 f15C; void *f160; } Glob;
-extern Glob D_80045930;
+extern Glob gObjectTypeTable;
 extern s8 D_8007AFBC;
 extern Obj *gActor;
 extern u16 gNodeIdList[];
@@ -26,9 +26,9 @@ void func_80291AD0(s32 arg0) {
     u16 v;
 
     set_current_actor();
-    D_80045930.f15C = arg0;
+    gObjectTypeTable.f15C = arg0;
     D_8007AFBC = 0;
-    D_80045930.f160 = gActor->f10C;
+    gObjectTypeTable.f160 = gActor->f10C;
     gActor->f48 |= 0x4000;
     gActor->f44 |= 0x22088;
     force_play_actor_anim(0x13, 0x4B);

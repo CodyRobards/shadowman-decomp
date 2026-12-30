@@ -6,7 +6,7 @@ inline static char *inline_fn(char *arg0, s32 arg1)
   return arg0 + (arg1 * 8);
 }
 
-void func_80116FE0(s32 arg0, s32 arg1, s32 arg2)
+void set_os_event_message(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 temp_a0;
   char *temp_s0;

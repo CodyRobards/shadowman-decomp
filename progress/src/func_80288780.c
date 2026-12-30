@@ -90,7 +90,7 @@ void func_802754B0(void);
 void func_80275B40(s32, s32, s32, s32);
 void func_80275B84(s32, f32);
 void func_80277400(s32);
-void func_80277528(s32);
+void actor_attack_nearest_visible_node(s32);
 s32 set_state_if_anim_done(s32);
 f32 get_actor_yaw_difference(void);
 
@@ -224,7 +224,7 @@ Lcase6:
     func_802705B8(5);
     goto Ldone;
 Lcase7:
-    func_80277528(5);
+    actor_attack_nearest_visible_node(5);
     return;
 Lcase8:
     func_80274A90(2, D_80035280, 2);

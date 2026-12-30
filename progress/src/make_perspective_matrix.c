@@ -1,9 +1,15 @@
 f32 math_cos(f32);
 f32 math_sin(f32);
-void func_8011360C(f32 (*)[4]);
+void matrix_set_identity_f(f32 (*)[4]);
 void convert_float_matrix_to_fixed(f32 (*)[4], void *);
 
-void func_80113790(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 nearZ, f32 farZ, f32 scale)
+/**
+ * Builds a perspective projection matrix from fovy, aspect and near/far planes, uniformly scaled, and
+ * writes it to outMatrix in fixed point. If perspNorm is non-NULL it stores a clamped normalisation
+ * value derived from 1/(near+far). ROM float constants are kept as absolute addresses because their
+ * pool mapping is required to match.
+ */
+void make_perspective_matrix(void *outMatrix, u16 *perspNorm, f32 fovy, f32 aspect, f32 nearZ, f32 farZ, f32 scale)
 {
     f32 mf[4][4];
     f32 (*row)[4] = mf;
@@ -11,7 +17,7 @@ void func_80113790(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 nearZ, f32
     s32 i;
     s32 j;
 
-    func_8011360C(row);
+    matrix_set_identity_f(row);
     fovy *= *(f32 *)0x102470;
     fovy *= *(f32 *)0x102474;
     cot = math_cos(fovy) / math_sin(fovy);
@@ -47,6 +53,6 @@ void func_80113790(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 nearZ, f32
             }
         }
     }
-    convert_float_matrix_to_fixed(mf, m);
+    convert_float_matrix_to_fixed(mf, outMatrix);
 }
 

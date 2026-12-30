@@ -1,7 +1,7 @@
 
 extern const s16 D_216C3E;
 s32 randomNext();
-s32 func_802A7CD4(void *);
+s32 init_effect_lifetime(void *);
 f32 randomOffset(f32);
 s32 play_sound_at(void *, s32, s16);
 
@@ -32,7 +32,7 @@ void func_802B33D8(void *arg0) {
     float fv;
     u32 ret;
 
-    func_802A7CD4(arg0);
+    init_effect_lifetime(arg0);
     ((__repair_record_arg0 *)arg0)->field_49 = 0xB4;
     ((__repair_record_arg0 *)arg0)->field_4A = 0xFF;
     flags = ((__repair_record_arg0 *)arg0)->field_50;

@@ -12,7 +12,7 @@ void update_screen_fade();
 void update_object_records();
 void draw_scrolling_text();
 void update_screen_fade_state();
-void func_8025D540();
+void handle_view_switch_buttons();
 void update_active_model_actor_lists();
 void draw_view_model();
 void update_level_gauges();
@@ -85,7 +85,7 @@ void update_frame_phase2(void) {
     if (gEffectState.unk6 == 0 && D_800458F0 == 0) {
         update_level_gauges(gLevels[gLevelId].unk8);
     }
-    func_8025D540();
+    handle_view_switch_buttons();
 }
 
 
