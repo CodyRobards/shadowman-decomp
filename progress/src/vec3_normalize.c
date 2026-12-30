@@ -16,44 +16,50 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 vec3_normalize(void *arg0) {
-    f32 sp0[3];
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0_3;
-    f32 temp_fv0f;
-    f32 var_fv0;
-    f32 var_fv0f;
-    f32 var_fv1;
+/**
+ * Normalizes the 3-float vector at vec in place: copies its components, computes their length as
+ * sqrt(x*x+y*y+z*z) with the matched build's zero guards (a zero length squared is treated as 1), and
+ * divides each component by that length, or zeroes the vector if the length comes out 0. Returns the
+ * length used. Called by the particle/effect spawners and trail updates to get unit direction vectors.
+ */
+f32 vec3_normalize(void *vec) {
+    f32 components[3];
+    f32 x;
+    f32 y;
+    f32 z;
+    f32 lengthSquared;
+    f32 secondGuardedLengthSquared;
+    f32 length;
+    f32 guardedLengthSquared;
 
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0);
-    sp0[0] = temp_fv0;
-    temp_fv0_2 = M2C_FIELD(arg0, f32 *, 4);
-    sp0[1] = temp_fv0_2;
-    temp_fv0_3 = M2C_FIELD(arg0, f32 *, 8);
-    temp_fv0f = (temp_fv0 * temp_fv0) + (temp_fv0_2 * temp_fv0_2) + (temp_fv0_3 * temp_fv0_3);
-    var_fv1 = 1.0f;
-    sp0[2] = temp_fv0_3;
-    if (temp_fv0f != 0.0f) {
-        var_fv1 = temp_fv0f;
+    x = M2C_FIELD(vec, f32 *, 0);
+    components[0] = x;
+    y = M2C_FIELD(vec, f32 *, 4);
+    components[1] = y;
+    z = M2C_FIELD(vec, f32 *, 8);
+    lengthSquared = (x * x) + (y * y) + (z * z);
+    guardedLengthSquared = 1.0f;
+    components[2] = z;
+    if (lengthSquared != 0.0f) {
+        guardedLengthSquared = lengthSquared;
     }
-    if (sqrtf(var_fv1) != 0.0f) {
-        var_fv0 = 1.0f;
-        if (temp_fv0f != 0.0f) {
-            var_fv0 = temp_fv0f;
+    if (sqrtf(guardedLengthSquared) != 0.0f) {
+        secondGuardedLengthSquared = 1.0f;
+        if (lengthSquared != 0.0f) {
+            secondGuardedLengthSquared = lengthSquared;
         }
-        var_fv0f = sqrtf(var_fv0);
+        length = sqrtf(secondGuardedLengthSquared);
     } else {
-        var_fv0f = 1.0f;
+        length = 1.0f;
     }
-    if (var_fv0f != 0.0f) {
-        (*(f32 *)((s8 *)arg0 + 0)) = (f32) (sp0[0] / var_fv0f);
-        (*(f32 *)((s8 *)arg0 + 4)) = (f32) (sp0[1] / var_fv0f);
-        (*(f32 *)((s8 *)arg0 + 8)) = (f32) (sp0[2] / var_fv0f);
+    if (length != 0.0f) {
+        (*(f32 *)((s8 *)vec + 0)) = (f32) (components[0] / length);
+        (*(f32 *)((s8 *)vec + 4)) = (f32) (components[1] / length);
+        (*(f32 *)((s8 *)vec + 8)) = (f32) (components[2] / length);
     } else {
-        (*(f32 *)((s8 *)arg0 + 8)) = 0.0f;
-        (*(f32 *)((s8 *)arg0 + 4)) = 0.0f;
-        (*(f32 *)((s8 *)arg0 + 0)) = 0.0f;
+        (*(f32 *)((s8 *)vec + 8)) = 0.0f;
+        (*(f32 *)((s8 *)vec + 4)) = 0.0f;
+        (*(f32 *)((s8 *)vec + 0)) = 0.0f;
     }
-    return var_fv0f;
+    return length;
 }

@@ -1,29 +1,36 @@
 extern u8 gPifReadBuffer[];
 s32 __osSiRawStartDma(s32, void *);
-s32 func_802DCF28(s32);
-s32 func_802DCFB4(s32, void *);
+s32 build_pif_pak_command_packet(s32);
+s32 parse_pif_pak_response(s32, void *);
 s32 receiveMessage(s32, void *, s32);
 
-s32 check_pfs_status(s32 arg0, s32 arg1) {
-    u8 sp10[8];
-    u8 sp18[8];
-    s32 temp_s0;
+/**
+ * Checks the controller Pak on a channel: builds the PIF pak command packet, DMAs it to the PIF and
+ * reads the response back, then decodes the response status byte. Returns 2 when status bits 0 and 1
+ * are both set, 1 when the masked status word is not 0x100, 4 when status bit 2 is set, and otherwise
+ * the SI DMA read status (0 on success). Callers such as pfs_mount and osPfsRawRead/Write treat any
+ * nonzero return as failure.
+ */
+s32 check_pfs_status(s32 queue, s32 channel) {
+    u8 response[8];
+    u8 message[8];
+    s32 dmaStatus;
 
-    func_802DCF28(arg1);
+    build_pif_pak_command_packet(channel);
     __osSiRawStartDma(1, gPifReadBuffer);
-    receiveMessage(arg0, sp18, 1);
-    temp_s0 = __osSiRawStartDma(0, gPifReadBuffer);
-    receiveMessage(arg0, sp18, 1);
-    func_802DCFB4(arg1, sp10);
-    if ((sp10[2] & 1) && (sp10[2] & 2)) {
+    receiveMessage(queue, message, 1);
+    dmaStatus = __osSiRawStartDma(0, gPifReadBuffer);
+    receiveMessage(queue, message, 1);
+    parse_pif_pak_response(channel, response);
+    if ((response[2] & 1) && (response[2] & 2)) {
         return 2;
     }
-    if ((*(u16 *)&sp10[2] & 0x1FF) != 0x100) {
+    if ((*(u16 *)&response[2] & 0x1FF) != 0x100) {
         return 1;
     }
-    if (sp10[2] & 4) {
+    if (response[2] & 4) {
         return 4;
     }
-    return temp_s0;
+    return dmaStatus;
 }
 

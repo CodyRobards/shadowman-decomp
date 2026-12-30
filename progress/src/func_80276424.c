@@ -118,7 +118,7 @@ extern s8 gSceneObjectId;
 extern Link *D_8007AF84;
 extern f32 D_8007AFA8;
 extern Obj *D_8007AFAC;
-extern s16 D_8007AFB6;
+extern s16 gCurrentActorType;
 extern s32 *gActiveSweepState;
 extern f32 gStepHeight;
 extern State *gActor;
@@ -176,7 +176,7 @@ void func_80276424(Obj *arg0) {
             s2 = gActor->m114;
             s2[0x18] = (s32) a->mtx;
         }
-        D_8007AFB6 = gActor->m3B;
+        gCurrentActorType = gActor->m3B;
         if (set_active_model(gObjectList, a->m71, 2) == 0) {
             goto end;
         }

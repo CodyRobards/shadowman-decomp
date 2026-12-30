@@ -265,7 +265,7 @@ typedef struct {
     f32 m2C;
 } Rec_func_802BE3D8_temp_s0;
 
-void func_802BE3D8(void) {
+void update_camera_main(void) {
     FrameVec sp20;
     union {
         FrameVec step;

@@ -1,4 +1,4 @@
-s32 func_802D5D18();
+s32 find_wrapped_text_line_length();
 struct E { int a; int b; int c; int d; };
 extern struct E gTextLineQueue[];
 extern s32 gTextLineQueueDrawIndex;
@@ -12,6 +12,6 @@ void queue_next_text_line(s32 arg0, s32 arg1) {
     gTextLineQueue[gTextLineQueueCurrentIndex].a = arg1;
     gTextLineQueue[gTextLineQueueCurrentIndex].b = arg0;
     gTextLineQueue[gTextLineQueueCurrentIndex].c = 0;
-    gTextLineQueue[gTextLineQueueCurrentIndex].d = func_802D5D18(&gTextLineQueue[gTextLineQueueCurrentIndex], arg1, old);
+    gTextLineQueue[gTextLineQueueCurrentIndex].d = find_wrapped_text_line_length(&gTextLineQueue[gTextLineQueueCurrentIndex], arg1, old);
 }
 

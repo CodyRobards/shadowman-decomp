@@ -10,7 +10,6 @@ typedef struct DisplayEntry {
 extern DisplayNode *volatile gDisplayNodeListHead;
 extern union { s32 value; struct { u16 high, low; } parts; } gDisplayEntryCount;
 extern s32 D_80058E0C;
-extern s32 D_80058E0C;
 extern DisplayEntry gDisplayEntries[];
 
 /**

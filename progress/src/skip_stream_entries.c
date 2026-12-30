@@ -1,18 +1,23 @@
 s32 stream_read_u8(s32);
 s32 stream_read_s16(s32);
 
-void skip_stream_entries(s32 arg0, s32 arg1) {
-    s16 i;
-    s16 j;
+/**
+ * Skips entryCount records in a stream reader, discarding each record's s16, byte, a byte-counted run
+ * of s16 values, and two trailing bytes. Called by load_stream_entry_tables for records that have no
+ * streamed entry to load into.
+ */
+void skip_stream_entries(s32 reader, s32 entryCount) {
+    s16 entryIndex;
+    s16 innerIndex;
 
-    for (i = arg1 - 1; i != -1; i--) {
-        stream_read_s16(arg0);
-        stream_read_u8(arg0);
-        for (j = stream_read_u8(arg0) - 1; j != -1; j--) {
-            stream_read_s16(arg0);
+    for (entryIndex = entryCount - 1; entryIndex != -1; entryIndex--) {
+        stream_read_s16(reader);
+        stream_read_u8(reader);
+        for (innerIndex = stream_read_u8(reader) - 1; innerIndex != -1; innerIndex--) {
+            stream_read_s16(reader);
         }
-        stream_read_u8(arg0);
-        stream_read_u8(arg0);
+        stream_read_u8(reader);
+        stream_read_u8(reader);
     }
 }
 

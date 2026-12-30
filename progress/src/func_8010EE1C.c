@@ -13,7 +13,7 @@ typedef struct {
 extern Table8010EE1C gCameraMotion;
 extern f32 gCameraPos;
 void build_extruded_triangle_planes(void *arg0, void *arg1, void *arg2, void *arg3);
-s32 func_8010ED48(void *arg0, void *arg1, f32 arg2);
+s32 point_in_extruded_triangle(void *arg0, void *arg1, f32 arg2);
 
 s32 func_8010EE1C(void *arg0, void *arg1, void *arg2)
 {
@@ -23,7 +23,7 @@ s32 func_8010EE1C(void *arg0, void *arg1, void *arg2)
     Record8010EE1C *rec;
 
     build_extruded_triangle_planes(arg0, arg1, arg2, sp20);
-    if (func_8010ED48(sp20, &gCameraPos, 100.0f) & 0xFF) {
+    if (point_in_extruded_triangle(sp20, &gCameraPos, 100.0f) & 0xFF) {
         i = gCameraMotion.count;
         rec = gCameraMotion.records;
         while (i != 0) {
@@ -31,7 +31,7 @@ s32 func_8010EE1C(void *arg0, void *arg1, void *arg2)
             sp10[0] = rec->pos[0];
             sp10[1] = rec->pos[1];
             sp10[2] = rec->pos[2];
-            if (func_8010ED48(sp20, sp10, 18.0f) & 0xFF) {
+            if (point_in_extruded_triangle(sp20, sp10, 18.0f) & 0xFF) {
                 return i;
             }
             rec++;

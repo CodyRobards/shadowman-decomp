@@ -1,6 +1,6 @@
 /* adapted from similar verified C in alAuxBusPull in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to func_80110B40 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80110B40 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to pull_aux_bus_sources in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pull_aux_bus_sources in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3483,7 +3483,7 @@ typedef struct {
 void            alEvtqNew(ALEventQueue *evtq, ALEventListItem *items,
                           s32 itemCount);
 ALMicroTime     alEvtqNextEvent(ALEventQueue *evtq, ALEvent *evt);
-void            alEvtqPostEvent(ALEventQueue *evtq, ALEvent *evt,
+void            queue_timed_event(ALEventQueue *evtq, ALEvent *evt,
                                 ALMicroTime delta);
 void        	alEvtqFlush(ALEventQueue *evtq);
 void        	alEvtqFlushType(ALEventQueue *evtq, s16 type);
@@ -4094,7 +4094,7 @@ typedef struct ALAuxBus_s {
 } ALAuxBus;
 
 void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
-Acmd    *func_80110B40(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
+Acmd    *pull_aux_bus_sources(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 s32     alAuxBusParam(void *filter, s32 paramID, void *param);
 
 void    alResampleNew(ALResampler *r, ALHeap *hp);
@@ -4195,7 +4195,12 @@ void            func_800978E0 (ALLowPass *lp);
 
 s32 alAuxBusParam(void *filter, s32 paramID, void *param);
 
-/* Emits this aux bus's mix commands into the audio command list, then has each source filter append its own commands; returns the advanced command pointer. */ Acmd *func_80110B40(void *filter, s16 *outBuf, s32 outCount, s32 sampleOffset,
+/**
+ * Aux-bus handler: appends clear commands (type 2) for the aux output buffers at sample offsets 1728
+ * and 2048 with outCount<<1 bytes each, then runs each source filter's handler in order, returning the
+ * advanced audio command pointer.
+ */
+Acmd *pull_aux_bus_sources(void *filter, s16 *outBuf, s32 outCount, s32 sampleOffset,
                    Acmd *cmdList)
 {
     Acmd        *cmd = cmdList;

@@ -1,6 +1,6 @@
 extern u8 gPifReadBuffer[];
 
-void func_802DCFB4(s32 arg0, u8 *arg1) {
+void parse_pif_pak_response(s32 arg0, u8 *arg1) {
     struct { u8 b[6]; } sp;
     u8 *src;
     s32 i;

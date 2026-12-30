@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8010ECEC(void *arg0, void *arg1, f32 arg2) {
+s32 test_point_against_plane(void *arg0, void *arg1, f32 arg2) {
     s32 var_v0;
 
     var_v0 = 1;

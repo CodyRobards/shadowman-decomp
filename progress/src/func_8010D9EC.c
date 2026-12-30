@@ -32,7 +32,7 @@ extern Glob *gActor;
 s32 func_8010BCF4(Actor *);
 void play_script_actor_animation(Actor *, s32);
 u8 steer_actor_toward_goal(Actor *);
-u8 func_8010BE98(Actor *, s32);
+u8 restart_script_actor_animation(Actor *, s32);
 void turn_body_yaw_scaled(f32);
 f32 trace_collision(Vec3 *, Vec3 *, f32);
 s16 find_nearest_reachable_node(Vec3 *, s32, s32);
@@ -170,7 +170,7 @@ s32 __repair_phase_t;
             play_script_actor_animation(a, a->f68->b);
             break;
         case 5:
-            if (func_8010BE98(a, s->cur->arg)) s->flag = 1;
+            if (restart_script_actor_animation(a, s->cur->arg)) s->flag = 1;
             break;
         case 6:
             dbg = a->fn124(a);

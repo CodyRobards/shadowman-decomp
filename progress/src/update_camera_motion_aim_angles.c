@@ -35,7 +35,7 @@ inline static CameraMotionEntryCB *inline_fn(CameraMotionEntryCB *arg0)
 
 /**
  * Updates camera-motion entry 5 from the aim target (the caller,
- * func_802BE3D8, runs this right after the aim search, before the
+ * update_camera_main, runs this right after the aim search, before the
  * entry-4 update that copies entry 5's vector). While the aim target is
  * unchanged it computes pitch/yaw angles from the camera to the target,
  * wraps the yaw, lerps entry 5's smoothed scalar toward its target over

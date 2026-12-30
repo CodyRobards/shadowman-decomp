@@ -95,7 +95,7 @@ void load_camera_model(void);
 void update_underwater_effect_channel(void);
 void set_active_model(s32, s32, s32);
 
-void func_802BFE08(void)
+void init_camera(void)
 {
     s32 i, j;
     s16 index;

@@ -184,7 +184,7 @@ void play_script_actor_animation(Ent *, u16);
 u8 steer_actor_toward_goal(Ent *);
 s16 find_nearest_reachable_node(Vec3 *, s32, s16);
 void func_8010BCF4(Ent *);
-void func_8010BE98(Ent *, s32);
+void restart_script_actor_animation(Ent *, s32);
 u8 func_8010D988(void);
 void func_8010E7D8(Ent *, void *);
 void advance_actor_body_along_vector(Player *, Ent *);
@@ -382,7 +382,7 @@ void func_80282AB0(void) {
         func_8010BCF4(D_8007B1A0);
         switch (D_8007B1A0->m13C) {
         case 0:
-            func_8010BE98(D_8007B1A0, 9);
+            restart_script_actor_animation(D_8007B1A0, 9);
             D_8007B1A0->m13C++;
             break;
         case 1:

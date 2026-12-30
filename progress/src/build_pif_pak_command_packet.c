@@ -10,7 +10,7 @@ typedef struct {
     s8 f;
 } Pack6;
 
-void func_802DCF28(s32 zero_count) {
+void build_pif_pak_command_packet(s32 zero_count) {
     s32 i;
     Pack6 cmd;
     Pack6 *pif;
