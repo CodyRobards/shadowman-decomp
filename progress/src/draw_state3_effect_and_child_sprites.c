@@ -7,7 +7,7 @@ s32 update_object_rotation_matrix();
 s32 func_8026CB44();
 s32 acquireObject();
 void *get_model(s32, f32);
-s32 func_802AFE30();
+s32 acquire_and_spawn_offset_sprite();
 extern s32 gLoadedObject;
 extern s32 gView;
 
@@ -136,7 +136,7 @@ void draw_state3_effect_and_child_sprites(s8 *arg0) {
         list_gc = list;
         do {
             if (list_gc[0xC] != 0) {
-                func_802AFE30(list_gc[0xC], arg0);
+                acquire_and_spawn_offset_sprite(list_gc[0xC], arg0);
             }
             j++;
             list_gc++;

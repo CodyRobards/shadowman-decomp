@@ -1,51 +1,57 @@
-s32 func_80116EB0(s32, s32, s32);
-s32 func_8011BA20(void *, s32, s32);
-extern s32 D_8004CA1C[];
+s32 sendMessage(s32, s32, s32);
+s32 setMem(void *, s32, s32);
+extern s32 gPageNodeListHead[];
 
-void func_80106F38(void *arg0) {
-    s8 *temp_t0;
-    s32 *var_a0;
-    s32 *var_a3;
-    s32 temp_a2;
-    s32 temp_t1;
-    s32 var_v0;
-    u32 var_s0;
-    s32 temp_v1;
+/**
+ * TLB page-manager message type 3 handler: converts the requested byte size (+4) to a page count,
+ * walks gPageNodeListHead to the tail to take the next even base page (at least 0x800, after the last
+ * group's basePage+pageCount), links the supplied group node (+8) in there, clears its slot list to
+ * 0xFF, and replies on the message's queue (+0xC) with basePage<<12.
+ */
+void allocate_tlb_page_group(void *message) {
+    s8 *group;
+    s32 *node;
+    s32 *tail;
+    s32 slotClearCount;
+    s32 pageCount;
+    s32 roundedSize;
+    u32 basePage;
+    s32 requestedBytes;
 
-    var_s0 = 0;
-    temp_v1 = *(s32 *)((s8 *)arg0 + 4);
-    var_v0 = temp_v1 + 0xFFF;
-    if (var_v0 < 0) {
-        var_v0 = temp_v1 + 0x1FFE;
+    basePage = 0;
+    requestedBytes = *(s32 *)((s8 *)message + 4);
+    roundedSize = requestedBytes + 0xFFF;
+    if (roundedSize < 0) {
+        roundedSize = requestedBytes + 0x1FFE;
     }
-    temp_t1 = var_v0 >> 12;
-    temp_a2 = (temp_t1 + 1) & ~1;
-    temp_t0 = *(s8 **)((s8 *)arg0 + 8);
-    if (*(s32 *)(temp_t0 + 8) & 1) {
-        *(s8 **)(temp_t0 + 0x10) = temp_t0 + 0x18 + (temp_t1 << 2);
+    pageCount = roundedSize >> 12;
+    slotClearCount = (pageCount + 1) & ~1;
+    group = *(s8 **)((s8 *)message + 8);
+    if (*(s32 *)(group + 8) & 1) {
+        *(s8 **)(group + 0x10) = group + 0x18 + (pageCount << 2);
     } else {
-        *(s8 **)(temp_t0 + 0x10) = temp_t0 + 0x18;
+        *(s8 **)(group + 0x10) = group + 0x18;
     }
-    var_a0 = (s32 *)D_8004CA1C;
-    var_a3 = NULL;
-    if (var_a0 != NULL) {
+    node = (s32 *)gPageNodeListHead;
+    tail = NULL;
+    if (node != NULL) {
         do {
-            var_a3 = var_a0;
-            var_a0 = *(s32 **)var_a3;
-            var_s0 = *(u16 *)((s8 *)var_a3 + 4) + *(u16 *)((s8 *)var_a3 + 6);
-        } while (var_a0 != NULL);
+            tail = node;
+            node = *(s32 **)tail;
+            basePage = *(u16 *)((s8 *)tail + 4) + *(u16 *)((s8 *)tail + 6);
+        } while (node != NULL);
     }
-    if (var_s0 & 1) {
-        var_s0 += 1;
+    if (basePage & 1) {
+        basePage += 1;
     }
-    if (var_s0 < 0x800U) {
-        var_s0 = 0x800;
+    if (basePage < 0x800U) {
+        basePage = 0x800;
     }
-    *(u16 *)(temp_t0 + 4) = var_s0;
-    *(s16 *)(temp_t0 + 6) = (s16)temp_t1;
-    *(s32 *)temp_t0 = 0;
-    *var_a3 = (s32)temp_t0;
-    func_8011BA20(*(void **)(temp_t0 + 0x10), 0xFF, temp_a2);
-    func_80116EB0(*(s32 *)((s8 *)arg0 + 0xC), var_s0 << 12, 1);
+    *(u16 *)(group + 4) = basePage;
+    *(s16 *)(group + 6) = (s16)pageCount;
+    *(s32 *)group = 0;
+    *tail = (s32)group;
+    setMem(*(void **)(group + 0x10), 0xFF, slotClearCount);
+    sendMessage(*(s32 *)((s8 *)message + 0xC), basePage << 12, 1);
 }
 

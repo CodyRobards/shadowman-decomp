@@ -12,27 +12,34 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void quat_multiply_conjugate(void *arg0, void *arg1, void *arg2) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_ft1f;
-    f32 temp_ft2f;
-    f32 temp_ft3;
-    f32 temp_fv0;
-    f32 temp_fv1f;
+/**
+ * Computes the quaternion product quatA * conjugate(quatB) for unit
+ * quaternions in (w, x, y, z) order, writing the result to out_quat.
+ * Sibling of quat_multiply (the plain product): negating quatB's
+ * vector part first makes this the relative rotation that takes
+ * quatB's orientation to quatA's. Reached indirectly (no direct
+ * callers found); neighbours quat_rotate_vec use the same layout.
+ */
+void quat_multiply_conjugate(void *quatA, void *quatB, void *out_quat) {
+    f32 a_w;
+    f32 b_w;
+    f32 a_x;
+    f32 neg_b_x;
+    f32 a_y;
+    f32 neg_b_y;
+    f32 a_z;
+    f32 neg_b_z;
 
-    temp_fv1f = M2C_FIELD(arg0, f32 *, 0);
-    temp_ft2f = M2C_FIELD(arg1, f32 *, 0);
-    temp_ft3 = M2C_FIELD(arg0, f32 *, 4);
-    temp_ft0f = -M2C_FIELD(arg1, f32 *, 4);
-    temp_ft1f = M2C_FIELD(arg0, f32 *, 8);
-    temp_ft0 = -M2C_FIELD(arg1, f32 *, 8);
-    temp_ft1 = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_fv0 = -M2C_FIELD(arg1, f32 *, 0xC);
-    M2C_FIELD(arg2, f32 *, 0) = (f32) ((temp_fv1f * temp_ft2f) - ((temp_ft3 * temp_ft0f) + (temp_ft1f * temp_ft0) + (temp_ft1 * temp_fv0)));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) (((temp_fv1f * temp_ft0f) + (temp_ft3 * temp_ft2f) + (temp_ft1f * temp_fv0)) - (temp_ft0 * temp_ft1));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) (((temp_fv1f * temp_ft0) + (temp_ft1f * temp_ft2f) + (temp_ft1 * temp_ft0f)) - (temp_fv0 * temp_ft3));
-    M2C_FIELD(arg2, f32 *, 0xC) = (f32) (((temp_fv1f * temp_fv0) + (temp_ft1 * temp_ft2f) + (temp_ft3 * temp_ft0)) - (temp_ft0f * temp_ft1f));
+    a_w = M2C_FIELD(quatA, f32 *, 0);
+    b_w = M2C_FIELD(quatB, f32 *, 0);
+    a_x = M2C_FIELD(quatA, f32 *, 4);
+    neg_b_x = -M2C_FIELD(quatB, f32 *, 4);
+    a_y = M2C_FIELD(quatA, f32 *, 8);
+    neg_b_y = -M2C_FIELD(quatB, f32 *, 8);
+    a_z = M2C_FIELD(quatA, f32 *, 0xC);
+    neg_b_z = -M2C_FIELD(quatB, f32 *, 0xC);
+    M2C_FIELD(out_quat, f32 *, 0) = (f32) ((a_w * b_w) - ((a_x * neg_b_x) + (a_y * neg_b_y) + (a_z * neg_b_z)));
+    M2C_FIELD(out_quat, f32 *, 4) = (f32) (((a_w * neg_b_x) + (a_x * b_w) + (a_y * neg_b_z)) - (neg_b_y * a_z));
+    M2C_FIELD(out_quat, f32 *, 8) = (f32) (((a_w * neg_b_y) + (a_y * b_w) + (a_z * neg_b_x)) - (neg_b_z * a_x));
+    M2C_FIELD(out_quat, f32 *, 0xC) = (f32) (((a_w * neg_b_z) + (a_z * b_w) + (a_x * neg_b_y)) - (neg_b_x * a_y));
 }
-

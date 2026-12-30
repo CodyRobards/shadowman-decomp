@@ -1,19 +1,25 @@
 typedef struct {
     s32 pad[9];
-    s32 values[4];
-} Entry92CDC;
+    s32 neighbours[4];
+} NodeGraphEntry;
 
-extern s32 D_80036938;
-extern Entry92CDC *gNodes;
-extern void (*D_80036954[])(s32, s32);
+extern s32 gNodeNeighbourCallbackIndex;
+extern NodeGraphEntry *gNodes;
+extern void (*gNodeNeighbourCallbacks[])(s32, s32);
 
-u32 dispatch_node_neighbours(s32 arg0) {
-    u32 i;
-    s32 v;
+/**
+ * Calls the currently selected neighbour visitor (gNodeNeighbourCallbacks[
+ * gNodeNeighbourCallbackIndex]) for each neighbour of nodeId in the node
+ * graph, stopping at the -1 terminator or after four neighbours; used by
+ * build_node_distances_from_goal and process_current_distance_bucket to
+ * expand BFS frontiers. Returns how many neighbours were dispatched.
+ */
+u32 dispatch_node_neighbours(s32 nodeId) {
+    u32 neighbourIndex;
+    s32 neighbourId;
 
-    for (i = 0; (v = gNodes[arg0].values[i]) != -1 && i < 4; i++) {
-        D_80036954[D_80036938](arg0, v);
+    for (neighbourIndex = 0; (neighbourId = gNodes[nodeId].neighbours[neighbourIndex]) != -1 && neighbourIndex < 4; neighbourIndex++) {
+        gNodeNeighbourCallbacks[gNodeNeighbourCallbackIndex](nodeId, neighbourId);
     }
-    return i;
+    return neighbourIndex;
 }
-

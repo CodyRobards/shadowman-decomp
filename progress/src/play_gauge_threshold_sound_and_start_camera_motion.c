@@ -6,7 +6,7 @@ s32 call_effect_channel_handler();
 extern char gCameraMotion[];
 extern char gCamera[];
 
-void func_802C4C2C(void) {
+void play_gauge_threshold_sound_and_start_camera_motion(void) {
     s32 snd;
     if (func_80108B30() == 0) {
         switch (get_state_value(0)) {

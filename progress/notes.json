@@ -4738,7 +4738,7 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:bb5e5e0ffc2569f2ab85ebfec27ad2c51c173e1aa9feeedf643e011dc4c5f9f1"
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Not matched. My draft scored 4307 (23%), worse than saved best 3288. Target prologue has a 0x38-byte frame (saves $s0 at 0x30, $ra at 0x34). Flow: call func_80296738(arg0+0x40); store result to D_8002C1B0; if nonzero, compare float const at 0x216620 with arg0 float at 0x34; both branches merge into one call to func_8021E990 using arg0 floats at 0x54/0x58/0x20, arg0 word at 0x5C, D_800619F0 byte 2, and a stack arg computed from ((int)(f34 - C) | 0x80000000) << 4 + D_8002C1B0 or the plain int conversion. Also a 6-word stack block at 0x10..0x24 is loaded from D_800619F0 bytes and arg0 +0x20. Next step: rebuild the frame size first (0x38) with s0/ra at 0x30/0x34, then fix the stack arg block.",
   "by": "claude-haiku-low-3",
   "created_at": 1795495836.9227843,
@@ -4747,22 +4747,13 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:bd209b5747539a18f7885ede9ba36b432454071058eaaf030704b975f0b3a386"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Best stays at saved 4094 (26.5% on the current trial was 4112). Target frame is 0x38 with s0 at 0x30 and ra at 0x34; the draft's 0x30 frame is wrong, and the target has extra stores to 0x10($sp) and a second lui/addiu for D_800619F0 (lui $v1 then addiu $v0, +0x0). Also target stores sw $v0 to D_8002C1B0 via a lui/%lo store, not a plain assignment. Next step: fix the local frame to 0x38 and the D_800619F0 base as a separate address computation before retuning the float compare.",
   "by": "claude-haiku-low-4",
   "created_at": 1795495838.4205778,
   "score_before": 4094,
   "score_after": 4094,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:41e6b7e835bf95ada5703dc5cbdcb4cfc40ba20fa43857e9d8111e36e9464d16"
- },
- {
-  "function": "func_802A8D84",
-  "text": "Inherited saved best score 3994 at revision 3a109724bfd12f62e239; rechecking and variations did not improve it. Target explicitly loads arg0+0x20 for first float compare, constant at 0x2163C0 (not candidate's 0x2163C4), and copies D_800619F0 bytes at offsets 0,1,2,3 into outgoing stack args before loading arg0+0x34 and comparing against 0x2163C4. Plain m2c draft omits these four byte arguments and creates wrong local addresses. Adding 8-byte framepad only reached 4129, still worse; replacing globals with direct volatile byte array reached 4592, worse. Next untested: replace the draft's implicit __base globals with explicit local snapshots for the four D_800619F0 bytes and store them separately to outgoing argument slots 0x18-0x24 before the main call, retaining 0x38 frame/target call signature.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795495841.4758205,
-  "score_before": 3994,
-  "score_after": 3994,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
  },
  {
   "function": "reset_particle_on_impact",
@@ -13403,15 +13394,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:eabc8f049f4194fa94b412bf7f6a3318662ffc24c52166b4f200b19f6424512a"
  },
  {
-  "function": "func_802A8D84",
-  "text": "Saved best remains 3682; local loop/layout/signedness/declaration-order variants tied or worsened. Tried cleaner structured branch with globals accessed directly (score 4112; worse). Target passes &D_8002C1B0 as an earlier live value in a2, then loads D_800619F0 bytes and spills six values to outgoing stack before comparison; likely source uses a helper/call expression with argument evaluation forcing these loads/spills prior to branch. Next step: reconstruct the outgoing call argument staging before the comparison, preserving a2=&D_8002C1B0 live across it, then compile.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795577417.0962772,
-  "score_before": 3994,
-  "score_after": 3682,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
- },
- {
   "function": "update_frame_timing",
   "text": "Tried two more edits on saved best (revision 1b26aed3dc2b215e1bb1, score 400): (a) char-pointer base = (f32*)((char*)&D_8007DB78 - 0x14) with base[5] stores; scored 400 with no change in diff. The target still emits addiu $v0,$v0,%lo(D_8007DB78) then swc1 0x14($v0) twice; ours folds the relocation into each swc1. Neither variant changed the residual. Next step: make the base a struct-typed local whose address is taken via a global struct at D_8007DB78-0x14, or check whether the target uses a separate lui/addiu pair only because the store is through a non-global pointer.",
   "by": "claude-haiku-low-10",
@@ -13491,7 +13473,7 @@
   "score_after": 840
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Saved score 3288 was rechecked. Reordering global pointer locals and making inline_fn accept void*/s8* each reproduced the same score/output; removing duplicate arg0 conditional worsened score to 4069; direct-global structured rewrite scored 4074. Target stages D_800619F0 byte loads plus arg0+0x20 and constant 0x21661C into outgoing stack slots before comparison, preserving &D_8002C1B0 in a2. Next step: write a source call expression with the six staged args (two f32, four values incl bytes) so SN compiler emits outgoing area spills before branch; compare against the saved draft.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795577577.8529418,
@@ -13563,7 +13545,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:f80a293fcda5202cac8430bc5cf2d197f33963a1aa26f4bd20784580f78641d1"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Saved best 3552 rechecked. Character pointer change, local declaration order, removing float temp, independent statement swaps/signedness tied; explicit loop rewrite and simplified direct-global source worsened (4227). Target spills 6 call arguments before comparison and keeps D_8002C1B0 in a2; draft lacks this staging. Next step: recover the source-level full call argument expressions in the if condition's surrounding block to force these argument loads/spills before branching.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795577697.719798,
@@ -14520,22 +14502,13 @@
   "score_after": 1672
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Clean rewrite from the assembly (direct globals, no inline_fn/base-pointer locals) scored 4092, worse than saved 3552. Target frame is 0x38 with s0 at 0x30 and ra at 0x34; the rewrite uses 0x30. The target also writes D_8002C1B0 via lui $v1 + sw %lo, then reloads D_800619F0 with lui/addiu before the fp compare. Next step: keep the saved 3552 C as baseline and fix the frame layout first (a second local or a struct spill that forces 0x38), then re-check the store and D_800619F0 load order.",
   "by": "claude-haiku-low-7",
   "created_at": 1795580144.8400156,
   "score_before": 3552,
   "score_after": 3552,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:41e6b7e835bf95ada5703dc5cbdcb4cfc40ba20fa43857e9d8111e36e9464d16"
- },
- {
-  "function": "func_802A8D84",
-  "text": "Two clean rewrites were worse than the saved best 3682: 3936 and 4147. Frame is 0x28 vs target 0x38. The compiler emits bc1tl where the target has bc1t. The target uses two different float constants, 0x2163C0 for the arg0+0x20 compare and 0x2163C4 for the arg0+0x34 compare, and reads D_800619F0 bytes at offsets 0..3. Next step: start from the saved best, not these rewrites, and model the two constants and the byte reads separately.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795580146.271951,
-  "score_before": 3682,
-  "score_after": 3682,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
  },
  {
   "function": "add_sine_wobble_to_position",
@@ -14574,7 +14547,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:87aac7f915eaa6bc638f328e5effc338266e4b4b512aebe86042da4bcb04389c"
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Not matched. Latest trial (rev ea848def92dfc8780f3d, pad[3] local added to the 0x38 frame) scored 4081, worse than saved best 3288. Start from get_candidate(base=\"saved_best\"), not the latest revision. Diff: target has sw $v1,0x18($sp) x3 and addiu $a2,$v1,%lo(D_8002C1B0); our code reloads D_8002C1B0 via lui/%hi and uses move $v1,$v0 twice. Next step: restore saved best, then try compile_patch that stores temp_v0 in a local and passes its address/value through it, to match the sw $v1 spills.\nadded pad[3] local to match 0x38 frame\nscore 4081, worse than saved best 3288",
   "by": "claude-haiku-low-10",
   "created_at": 1795580440.2530541,
@@ -15904,7 +15877,7 @@
   "score_after": 730
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Saved best rechecked at 3288; recompile repeated same output. Target prologue requires 0x38 frame and $s0 argument preservation; saved candidate's frame is 0x30 and calls func_802ACA18 whereas target has different branch/call layout. Handoff: inspect complete assembly/callees and correct call signatures/control flow before register tuning; current source has duplicate arg0 branches and unreliable D_800619F0 address/volatile semantics. No meaningful improvements tested.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795583794.459816,
@@ -15922,7 +15895,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:a134a5cd56f9d79ded18f26d3e2a9ce2f659721e3928e8d379b6cdeedf1c8c16"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Saved candidate rechecked at score 3552; recompile produced same output. Another rewrite from the same assembly-like source also scored 3552, no improvements. Main difference is missing staged arguments and structure: target prologue saves s0/ra in 0x38 frame, computes global output pointer in a2, then spills six args before comparing float. Current candidate uses 0x30 frame and calls different apparent callee. Next: inspect full target assembly and reconcile function prototype/callee and branch semantics before trying frame/register changes.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795583818.0425208,
@@ -26033,15 +26006,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:519f46f80eed90a734b6488a5438394c396136e05c2d0fd8c7d3aca608185844"
  },
  {
-  "function": "func_802A8D84",
-  "text": "Session (claude-haiku-low-26): two compiles, both worse than saved best 3436. Rewrite with locals and direct *(f32*) field reads scored 3606; the target's frame is 0x38 (we get 0x28), and the target loads D_800619F0 bytes into stack slots before the compare. Next step: restore saved_best and build a frame of 0x38 by spilling the six D_800619F0/arg values to the outgoing area before the compare.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795673567.4433243,
-  "score_before": 3606,
-  "score_after": 3606,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
- },
- {
   "function": "func_80268FE4",
   "text": "Saved best 2469 retained. Baseline recompile confirms 0x30 frame vs target 0x28; branch bc1f vs bc1t. Tried local repairs (no improvement); attempted variants tie or worsen. Further local frame/lifetime hypothesis needed; do not repeat these repairs.",
   "by": "codex-gpt-6-luna-low-8",
@@ -26130,7 +26094,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9f3077e2f7c59ce7930abfe9baa731a570048e3a46e341f555ad670f066de0f9"
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Not matched. Best saved remains 3288. This session's rewrites: 4127 (s32/f32 locals, no byte loads) and 3882 (added lbu loads of D_800619F0[0..3] before the float block, revision 8d512e65865c008dd789). Both worse than 3288. Persisting diffs: target frame is 0x38 (ours 0x30); target saves $s0 at 0x30 and $ra at 0x34; target does lbu from D_800619F0 into stack slots 0x18..0x24 before the float block. Float constants: target uses 0x21661C for the subtract operand and 0x216620 for the compare; our version swapped them. Next step: restore saved_best 3288, swap the two float constant addresses to match the target, recompile, then fix the frame size.",
   "by": "claude-haiku-low-22",
   "created_at": 1795673807.4224494,
@@ -26166,7 +26130,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c6e86376c718edcb8625f307a819360fcdcd9ee745c4d68262f36e9d5faccb0e"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Best saved remains 3436 (not matched). My rewrites from assembly scored 3606 (no pad) and 3740 (with 16-byte pad[] frame trick), both worse. Target needs a 0x38 frame with s0 saved at 0x30 and ra at 0x34, and the six staged args at 0x10-0x24; my version does not reproduce that save layout. Next step: start from saved_best and fix only the frame/save layout, e.g. keep a live local holding arg0 across the func_80296738 call instead of a dead pad.",
   "by": "claude-haiku-low-24",
   "created_at": 1795673899.6021934,
@@ -28637,16 +28601,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:d2211f41cfaf29b3330d1826cef4d7486a05a2c8c8ae78a0ba129f0c5984a6c8"
  },
  {
-  "function": "func_802A8D84",
-  "text": "Saved candidate rechecked score 3436, revision 5f3974bb379f86fe191c. Narrow type patch M2C_UNK32*\u2192s32* compiled, no score change. Several unused-local and branch-style edits yielded identical assembly. Equivalent comparison `if (temp_fv0f > temp_fv0)` worsened to 3636 (changes c.le.s to c.lt.s and bc1t to bc1fl); saved best is still 3436. Target frame 0x38 and explicitly stores arg0+0x20 and constant 0x2163C0 at sp+0x10/0x14, plus D_800619F0 bytes [0..3] at sp+0x18..0x24. Next experiment should add observable uses of these staged values (e.g. pass through local aggregate to callee) without changing value semantics; merely declaring unused locals is optimized away.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795685862.8544085,
-  "score_before": 3436,
-  "score_after": 3436,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
- },
- {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Rechecked saved best 3288. Replacing one duplicate func_802ACA18 branch with a func_8021E990 call worsened score to 4633; restoring saved best and adding unused local was neutral. A declaration inserted after statements caused C89 compile errors and was abandoned. Target branches on D_8002C1B0 result, and machine draft has single func_8021E990 path. Need inspect exact callee signature and map target's two index paths before editing; saved best still calls func_802ACA18 twice and has 0x30 frame vs target 0x38.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795685972.6192565,
@@ -28682,7 +28637,7 @@
   "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:e3eae2761034d0edf0747772601a239ddb8b4e576efaceca7784ee0c666ddc75"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Saved best rechecked at 3436, unchanged. Trials: add unused staging struct worsened to 3576/frame 0x40; explicit stage float+bytes worsened to 3537 then explicit byte array form 4172/frame 0x30; changing final pointer expression to `(s32 *)D_8002C1B0 + var_v1` scored 3586 and generated pointer-to-int warning. Restored saved best; no matching repair. Target requires 0x38 frame, preserves s0/ra at 0x30/0x34, spills six arguments at sp+0x10..0x24 before reading arg0+0x34. Need source form where call arguments are staged and yet frame/register layout matches. Existing m2c draft has conditional index and one call; no verified new hypothesis.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795686061.0475013,
@@ -29115,7 +29070,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:89ed3f8fdbd0c581ea80fe00edc77f99a4278e714c13be7e2e12ed21d7947bb8"
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released so the claim is not held. Saved best 3288 (historical). Prior notes say the target frame is 0x38 vs ours 0x30 and the D_8002C1B0 branch structure is unresolved. The machine-draft candidate is messy; start from the saved best rather than it.",
   "by": "claude-haiku-low-9",
   "created_at": 1795687944.139381,
@@ -29130,14 +29085,6 @@
   "score_before": 1665,
   "score_after": 1665,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3812b9f5f746fca194a380668f906cebf4b5d79b6b1f83a4accfdbf4448cfdc2"
- },
- {
-  "function": "func_802A8D84",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 3436 (revision 5f3974bb379f86fe191c). Prior handoffs: type-only patch (M2C_UNK32* to s32*) gave no change; `if (temp_fv0f > temp_fv0)` rewrite worsened to 3636 (c.le.s/bc1t changed to c.lt.s/bc1fl); a rewrite with locals scored 3606; target frame is 0x38 while candidates produce 0x28. Next step: restore saved_best and try to reproduce the 0x38 frame by spilling the D_800619F0 loads to stack slots before the compare.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795687975.846523,
-  "score_before": 3436,
-  "score_after": 3436
  },
  {
   "function": "request_load_and_report_result",
@@ -29184,7 +29131,7 @@
   "handoff_inputs": "42ea3f5a3f524b9634e5908a0264de8caf50edc8d70212277c5f1753f7c65e7e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:86650abfee96ef3a5106b3b4af6e3ee08138a89ccc6d2a9c8e967822744d803f"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Not matched; saved best 3436 (38.6%) stands. This session: plain rewrite (d64b1ab069134d5c4de5) scored 3436 with frame 0x28; target is 0x38 with $s0 at 0x30 and $ra at 0x34, and it stages the six call args at 0x10-0x24. Adding a `s32 pad[4]` local for the frame (56e525906669a8ae55c6) scored 3820, worse: it moved the arg loads out of order and did not produce the staged layout.\nNext step: from the saved best, not the rewrite, make the six call arguments into locals assigned before the call so they are spilled to 0x10-0x24; then fix the $s0/$ra save slots at 0x30/0x34.",
   "by": "claude-haiku-low-8",
   "created_at": 1795688323.1598592,
@@ -33595,7 +33542,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:3b80edc23ee1124bcd943684ca8833595f60d1a1f4fb8d57d678e6daee067b5a"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Not matched. Saved best 3436 stands. Re-tried the m2c-derived C with explicit casts (candidate 03f68c24ba606f9cb0cb): still 3436, frame 0x28 vs target 0x38, $s0 spilled at 0x30 and $ra at 0x34 in the target, six call args staged at 0x10-0x24. Previous agents' pad[4] and staging-struct attempts made it worse. Next step: the target needs a larger frame (0x38) with a 0x10-byte outgoing area; try a `s32 pad[4]` placed after the saved-register locals, not before, or move the `D_8002C1B0` store after the call's first argument computation.",
   "by": "claude-haiku-low-3",
   "created_at": 1795722970.450154,
@@ -33657,7 +33604,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:a139e269c2f9cd68411c8e29ae5312a18a385edc9f6f6411fa9acaf50ff5982a"
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Rewrote from the machine draft: single pointer local p=&D_8002C1B0, byte-offset field access, early-return branch to func_802ACA18.\nScored 4158, worse than saved best 3288. Target keeps arg0 in $s0 with a 0x38 frame; candidate uses a 0x30 frame and does not keep $s1 for the global address.",
   "by": "claude-haiku-low-2",
   "created_at": 1795723239.535034,
@@ -36372,7 +36319,7 @@
   "handoff_inputs": "e84efe1d3eae46d09fc044b6160a031446473e3dca20b07b7c300ea1ccfc04af:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:087789dec951862528ef793d51a9176cf76638a9b42dc766375a066dc269ce62"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Best stays 3436 (38.6%). Tried a clean rewrite with explicit s32/f32 casts and the 0x40/0x34/0x54/0x58/0x5C/0x20 field reads, and it scored 3436 again with frame 0x28. The target frame is 0x38, with $s0 saved at 0x30 and $ra at 0x34, and the six call args are staged at 0x10-0x24 (f32 args via swc1 $f0). The target also reloads D_8002C1B0 through `addiu $a2,$v1,%lo` after storing, which the C does not produce. Next step: the frame must come from live locals that survive the call, not from padding; try a struct-typed staging local holding the six args, and check whether the callee's f32 args need a separate f32 local per arg.",
   "by": "claude-haiku-low-2",
   "created_at": 1795808757.2924821,
@@ -38757,15 +38704,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_802A8D84",
-  "text": "Block6 local struct scored 3495 (worse than saved 3129). Target frame 0x38 with s0/s1/ra saves; the 0x10..0x24 stack block is six sequential stores. Next step: write them as separate stack-local stores in that order, then check the frame before touching the c.le.s/bc1t branch.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795832514.9416423,
-  "score_before": 3495,
-  "score_after": 3495,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
- },
- {
   "function": "func_80282A24",
   "text": "Tried a local-pointer-free rewrite using `extern u8 D_80045930[]` with `g = D_80045930` and `*(void**)(g+0x30)`; scored 1905, worse than saved best 535 (revision d6a2ce25dec5). The target keeps `lui $v1,%hi(D_80045930); addiu $v1,$v1,%lo(D_80045930)` and stores via `0x30($v1)`/`0x34($v1)`, while this compile emitted `sw ...,%lo(D_80045960)` instead. Next step: restore saved_best and try a single pointer `u8 *g = (u8*)&D_80045930` with the stores before the D_8007AFF8 loads, keeping the target's load order.",
   "by": "claude-haiku-low-1",
@@ -38793,7 +38731,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:09cd479a35a18683249b27437bac9143ecbbf07584b4b875258a52493f8db518"
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Saved drafts sit at 3288-4158, with a 0x38 target frame against 0x30 in candidates. Start from the saved best, not the machine draft. Untested next step: model the D_8002C1B0 global as one base pointer, as func_802A8D84 was.",
   "by": "claude-haiku-low-4",
   "created_at": 1795832707.8590972,
@@ -41544,7 +41482,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:ace72145b8fc44c17e01ad138f4417861cdab6129604cd5fbcc59be015464989"
  },
  {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Not matched. Two compiles this claim, both score 4087, worse than the saved best 3288. Tried: (1) a clean rewrite with local temps and D_800619F0 read as a struct-like byte block; (2) the same with D_800619F0 as u8[] indexed at [2]. Both give the same diff: target frame 0x38 vs 0x30, and the target has no 0x34 spill slot. The four D_800619F0 byte loads (+0..+3) into stack arg slots 0x18..0x24 are what is missing. Next step: start from the saved best (get_candidate base=saved_best), not these rewrites, and model the D_800619F0 bytes as a local u8 sp[4] copied to the call args before the float compare.",
   "by": "claude-haiku-low-1",
   "created_at": 1795927132.4863172,
@@ -41589,15 +41527,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7253e65871f9a4588fce438c921499a09ef9746f37012cc6210ac5d94eda0711"
  },
  {
-  "function": "func_802A8D84",
-  "text": "Stopping here: rev a3614e6da43401462b53 at 2545 (from 3436). The pad[16] trick fixed the frame. The remaining gap is 17 missing target instructions, not register noise: the stack-local stores and the D_800619F0 block at target rows 11-22 (lui $v1,%hi(D_800619F0); addiu; lwc1 0x20($s0); lui $at,0x21/lwc1 0x63c0; swc1 $f0,0x10($sp) x2; sw $v1,0x18($sp) x2). Next step: restructure the call's float and int args through stack locals in target order, then compile the candidate for the frame check.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795927284.7791746,
-  "score_before": 3009,
-  "score_after": 2545,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
- },
- {
   "function": "func_8027E380",
   "text": "Still 150 (93.4%) after 4 variants this session: the m2c draft, a local `bits`, an inline-constant pointer version, and a `s32 arg = 0x12` temp. All give the same diff. The target keeps the global pointer in $a1 (lui $v0 / lw $a1) and sets $a0=0x12 before `move $a1,$zero`; ours puts the pointer in $a0. Next step: try declaring the pointer after a call-free temp, or pass the pointer through a second local, to push it into $a1.\narg temp for 0x12, bits local, inline constant\nunchanged score 150",
   "by": "claude-haiku-low-30",
@@ -41607,7 +41536,7 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "claude-haiku-low-1: one compile of a clean rewrite (locals + &D_8002C1B0 passed to func_8021E990) scored 3387, worse than saved best 2502. Same blocker: target frame 0x38 (s0 at 0x30, ra at 0x34) vs 0x28, and the target stages six call args on the stack at 0x10-0x24 which the C does not reproduce. Also target has `lui $at,0x21; lwc1 $f1,0x6668($at)`, so the float constant is loaded into $f1 before the branch; the candidate uses trunc.w.s and bc1tl instead. Next step: add a local struct of six staged words (or a 0x10-byte pad) to force the 0x38 frame, then recheck the float-compare branch shape.",
   "by": "claude-haiku-low-1",
   "created_at": 1795927351.1375053,
@@ -44899,22 +44828,13 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e021f9fbdf4bdc39a13867702a9079b87b03ad4b551b50e8ba31fedbcb737271"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "claude-haiku-low-9: One compile of a cleaned rewrite (locals, &D_8002C1B0 passed to func_8021E990, lim/t float locals): 3387, worse than saved best 2502 (revision 8b099ffdd1028e4ad891). Frame still 0x28 vs target 0x38; the function is missing the D_800619F0 loads and the lui $at,0x21 / lwc1 0x6668 constant load, which the C does not reproduce. Next step: from the saved best, reproduce the 0x38 frame with saved $s0 at 0x30 and $ra at 0x34 by adding a local sized to ~0x10 bytes whose address is passed to func_80296738 or func_8021E990 before the call.",
   "by": "claude-haiku-low-9",
   "created_at": 1795960918.7375152,
   "score_before": 2637,
   "score_after": 2637,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:41e6b7e835bf95ada5703dc5cbdcb4cfc40ba20fa43857e9d8111e36e9464d16"
- },
- {
-  "function": "func_802A8D84",
-  "text": "Recompiled candidate 80d04cc70d5d (2645), worse than saved best a3614e6da43401462b53 (2545). Start from saved_best. Still differs: target has swc1 $f0,0x10($sp) x2, sw $v1,0x18($sp) x2, addiu $v0,$v1,%lo(D_800619F0), lwc1 $f0,0x20($s0), lui $at,0x21; candidate has sb $zero,0x20($sp) and mov.s $f2,$f0 instead. Next step: rebuild the D_800619F0 block and the stack-local stores at target rows 11-22 in the saved best, and leave the frame alone.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795960977.1141899,
-  "score_before": 2545,
-  "score_after": 2545,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
  },
  {
   "function": "request_save_by_name_and_report_result",
@@ -47925,16 +47845,7 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:bb5e5e0ffc2569f2ab85ebfec27ad2c51c173e1aa9feeedf643e011dc4c5f9f1"
  },
  {
-  "function": "func_802A8D84",
-  "text": "Rechecked saved best remains score 957. Tried materializing a six-word local through an over-wide struct (4066), then stack-backed byte/float locals (1563). Best remains saved candidate 1238d76bb6de652d3efd at 957; latest exploration cabcd095be8f3aef2072 scores 1563 and is worse. Target immediately after success: load s0+0x20 and 0x2163C0 to f0/f1; materialize D_800619F0 base in v1/v0; load four bytes into v1,a0,a1,v0; spill floats to sp+0x10/14 and bytes to sp+0x18..24; then predicate c.le.s + bc1t. Source exploration should model an actual local record/pointer with exact stack layout while retaining frame pad[16]; avoid pointer arithmetic before D_800619F0 that caused wrong address 0x800619D0.\nAdded six-word struct local and individual stack-backed byte fields. Scores 4066 and 1563; neither beat saved 957.\nSaved candidate currently declares pad[16] for target frame but reads only the one D_800619F0 byte used as call argument. Target copies two floats and four bytes to stack locals at sp+0x10..0x24; this access/spill pattern is missing.",
-  "by": "codex-gpt-6-luna-low-16",
-  "created_at": 1796078158.123845,
-  "score_before": 957,
-  "score_after": 957,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
- },
- {
-  "function": "func_802AC970",
+  "function": "spawn_acquired_effect_sprite",
   "text": "Rechecked saved best at 3288; no better result. Trials: collapsed duplicate failure/success branches and direct D_800619F0 byte access scored 4087; rewriting final pointer arithmetic as base + (index << 4) improved that to 3302 but remained 14 worse than best; changing FP predicate from !(a<=b) to a>b scored 3983. Target uses D_8002C1B0 as pointer-to-base, stages 6 call args to stack offsets 0x10..0x24, reads 0x21661C (not 0x216620) and D_800619F0 bytes at offsets 0..3, then computes scaled index. Current major mismatch: candidate funnels through func_802ACA18 / lacks arg staging. Next: start from machine draft to reproduce exact staged args and branch; ensure D_8002C1B0 modeled as addressable scalar pointer, use 0x21661C and byte loads 0-3, target frame size 0x38.",
   "by": "codex-gpt-6-luna-low-9",
   "created_at": 1796078204.0650594,
@@ -47952,7 +47863,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c9fe64ca127e98dd24d54f0f2b50e92366b32c72e4fb8346d407137a7bde87df"
  },
  {
-  "function": "func_802AD4A4",
+  "function": "spawn_sprite_for_effect_emitter",
   "text": "Saved best retained at revision 01ba034e1acabd3709fd, currently rechecked score 2502. Target raw assembly has a 0x38 frame, saves s0 at sp+0x30 and ra at +0x34, stages six call args at sp+0x10..0x24, and computed pointer at +0x28. Candidate prototype of func_8021E990(f32,f32,s32*,u8,s32,s32,s32) still produces a smaller frame and mismatched arg staging. Changing it to old-style func_8021E990() causes float default promotions and scores 3475; reverted. Changing arg0+0x20 field to s32 improves that failed variant to 2551 but still worse than saved best. Explicit saved_arg local was neutral; local repairs (branch_call, float_hold_reuse, source_variable_reuse) all worse (4367/2686/2686). No reliable source-level local fix found. next_experiment: {\"revision\":\"01ba034e1acabd3709fd\",\"tried\":\"old-style call prototype, arg0+0x20 int cast, saved arg local, and local repairs; no result beats 2502\",\"changed\":\"saved best unchanged\",\"title\":\"Model the func_8021E990 invocation as an explicit ABI parameter block with six stack-passed arguments and a computed pointer at sp+0x28, then measure frame layout\"}",
   "by": "codex-gpt-6-luna-low-17",
   "created_at": 1796078241.87776,
@@ -48669,15 +48580,6 @@
   "score_before": 1835,
   "score_after": 1035,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:7253e65871f9a4588fce438c921499a09ef9746f37012cc6210ac5d94eda0711"
- },
- {
-  "function": "func_802A8D84",
-  "text": "Fresh saved-best compile score 957; 56 target vs 59 candidate. Tested cast of local.b2 to u8; same score, mismatch persists. Target stack frame 0x38 with saved s0/ra at offsets 0x30/0x34, arguments staged at 0x10-0x24; candidate frame 0x50. Next investigate removing artificial 16-byte pad plus local struct; more natural aggregate/layout may reproduce outgoing argument staging while preserving essential target-side pad spill. Conversion objective unresolved.",
-  "by": "codex-gpt-6-luna-low-19",
-  "created_at": 1796093717.3362784,
-  "score_before": 957,
-  "score_after": 957,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
  },
  {
   "function": "add_sine_wobble_to_position",
@@ -165925,5 +165827,139 @@
   "score_before": 235,
   "score_after": 235,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:703162b8c09e0983a12077cf57c75135e5be958757015d45566a34f2a2eff2df"
+ },
+ {
+  "function": "allocate_tlb_page_group",
+  "text": "PC check (check_for_pc): 0 errors, 1 pointer-size warning at `*tail = (s32)group;`. fix_for_pc refused: function not yet compiled for PC port (needs Compile for PC first). Likely fix: type node/tail as void** and drop the (s32) cast; verify console still matches before applying.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798659732.063534,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4b3f192434816a85e06b21dbf9f5eb6f8ae5113e3239ca1378fa366250fe46f3:703162b8c09e0983a12077cf57c75135e5be958757015d45566a34f2a2eff2df"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Inherited saved best score 3994 at revision 3a109724bfd12f62e239; rechecking and variations did not improve it. Target explicitly loads arg0+0x20 for first float compare, constant at 0x2163C0 (not candidate's 0x2163C4), and copies D_800619F0 bytes at offsets 0,1,2,3 into outgoing stack args before loading arg0+0x34 and comparing against 0x2163C4. Plain m2c draft omits these four byte arguments and creates wrong local addresses. Adding 8-byte framepad only reached 4129, still worse; replacing globals with direct volatile byte array reached 4592, worse. Next untested: replace the draft's implicit __base globals with explicit local snapshots for the four D_800619F0 bytes and store them separately to outgoing argument slots 0x18-0x24 before the main call, retaining 0x38 frame/target call signature.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795495841.4758205,
+  "score_before": 3994,
+  "score_after": 3994,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Saved best remains 3682; local loop/layout/signedness/declaration-order variants tied or worsened. Tried cleaner structured branch with globals accessed directly (score 4112; worse). Target passes &D_8002C1B0 as an earlier live value in a2, then loads D_800619F0 bytes and spills six values to outgoing stack before comparison; likely source uses a helper/call expression with argument evaluation forcing these loads/spills prior to branch. Next step: reconstruct the outgoing call argument staging before the comparison, preserving a2=&D_8002C1B0 live across it, then compile.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795577417.0962772,
+  "score_before": 3994,
+  "score_after": 3682,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Two clean rewrites were worse than the saved best 3682: 3936 and 4147. Frame is 0x28 vs target 0x38. The compiler emits bc1tl where the target has bc1t. The target uses two different float constants, 0x2163C0 for the arg0+0x20 compare and 0x2163C4 for the arg0+0x34 compare, and reads D_800619F0 bytes at offsets 0..3. Next step: start from the saved best, not these rewrites, and model the two constants and the byte reads separately.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795580146.271951,
+  "score_before": 3682,
+  "score_after": 3682,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Session (claude-haiku-low-26): two compiles, both worse than saved best 3436. Rewrite with locals and direct *(f32*) field reads scored 3606; the target's frame is 0x38 (we get 0x28), and the target loads D_800619F0 bytes into stack slots before the compare. Next step: restore saved_best and build a frame of 0x38 by spilling the six D_800619F0/arg values to the outgoing area before the compare.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795673567.4433243,
+  "score_before": 3606,
+  "score_after": 3606,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Saved candidate rechecked score 3436, revision 5f3974bb379f86fe191c. Narrow type patch M2C_UNK32*\u2192s32* compiled, no score change. Several unused-local and branch-style edits yielded identical assembly. Equivalent comparison `if (temp_fv0f > temp_fv0)` worsened to 3636 (changes c.le.s to c.lt.s and bc1t to bc1fl); saved best is still 3436. Target frame 0x38 and explicitly stores arg0+0x20 and constant 0x2163C0 at sp+0x10/0x14, plus D_800619F0 bytes [0..3] at sp+0x18..0x24. Next experiment should add observable uses of these staged values (e.g. pass through local aggregate to callee) without changing value semantics; merely declaring unused locals is optimized away.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795685862.8544085,
+  "score_before": 3436,
+  "score_after": 3436,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best 3436 (revision 5f3974bb379f86fe191c). Prior handoffs: type-only patch (M2C_UNK32* to s32*) gave no change; `if (temp_fv0f > temp_fv0)` rewrite worsened to 3636 (c.le.s/bc1t changed to c.lt.s/bc1fl); a rewrite with locals scored 3606; target frame is 0x38 while candidates produce 0x28. Next step: restore saved_best and try to reproduce the 0x38 frame by spilling the D_800619F0 loads to stack slots before the compare.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795687975.846523,
+  "score_before": 3436,
+  "score_after": 3436
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Block6 local struct scored 3495 (worse than saved 3129). Target frame 0x38 with s0/s1/ra saves; the 0x10..0x24 stack block is six sequential stores. Next step: write them as separate stack-local stores in that order, then check the frame before touching the c.le.s/bc1t branch.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795832514.9416423,
+  "score_before": 3495,
+  "score_after": 3495,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Stopping here: rev a3614e6da43401462b53 at 2545 (from 3436). The pad[16] trick fixed the frame. The remaining gap is 17 missing target instructions, not register noise: the stack-local stores and the D_800619F0 block at target rows 11-22 (lui $v1,%hi(D_800619F0); addiu; lwc1 0x20($s0); lui $at,0x21/lwc1 0x63c0; swc1 $f0,0x10($sp) x2; sw $v1,0x18($sp) x2). Next step: restructure the call's float and int args through stack locals in target order, then compile the candidate for the frame check.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795927284.7791746,
+  "score_before": 3009,
+  "score_after": 2545,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Recompiled candidate 80d04cc70d5d (2645), worse than saved best a3614e6da43401462b53 (2545). Start from saved_best. Still differs: target has swc1 $f0,0x10($sp) x2, sw $v1,0x18($sp) x2, addiu $v0,$v1,%lo(D_800619F0), lwc1 $f0,0x20($s0), lui $at,0x21; candidate has sb $zero,0x20($sp) and mov.s $f2,$f0 instead. Next step: rebuild the D_800619F0 block and the stack-local stores at target rows 11-22 in the saved best, and leave the frame alone.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795960977.1141899,
+  "score_before": 2545,
+  "score_after": 2545,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Rechecked saved best remains score 957. Tried materializing a six-word local through an over-wide struct (4066), then stack-backed byte/float locals (1563). Best remains saved candidate 1238d76bb6de652d3efd at 957; latest exploration cabcd095be8f3aef2072 scores 1563 and is worse. Target immediately after success: load s0+0x20 and 0x2163C0 to f0/f1; materialize D_800619F0 base in v1/v0; load four bytes into v1,a0,a1,v0; spill floats to sp+0x10/14 and bytes to sp+0x18..24; then predicate c.le.s + bc1t. Source exploration should model an actual local record/pointer with exact stack layout while retaining frame pad[16]; avoid pointer arithmetic before D_800619F0 that caused wrong address 0x800619D0.\nAdded six-word struct local and individual stack-backed byte fields. Scores 4066 and 1563; neither beat saved 957.\nSaved candidate currently declares pad[16] for target frame but reads only the one D_800619F0 byte used as call argument. Target copies two floats and four bytes to stack locals at sp+0x10..0x24; this access/spill pattern is missing.",
+  "by": "codex-gpt-6-luna-low-16",
+  "created_at": 1796078158.123845,
+  "score_before": 957,
+  "score_after": 957,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "Fresh saved-best compile score 957; 56 target vs 59 candidate. Tested cast of local.b2 to u8; same score, mismatch persists. Target stack frame 0x38 with saved s0/ra at offsets 0x30/0x34, arguments staged at 0x10-0x24; candidate frame 0x50. Next investigate removing artificial 16-byte pad plus local struct; more natural aggregate/layout may reproduce outgoing argument staging while preserving essential target-side pad spill. Conversion objective unresolved.",
+  "by": "codex-gpt-6-luna-low-19",
+  "created_at": 1796093717.3362784,
+  "score_before": 957,
+  "score_after": 957,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "acquire_and_spawn_sprite",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. The float reads at absolute addresses 0x2163C0 and 0x2163C4 are kept as-is: they are ROM float-pool constants in a segment that is not loaded yet, so their values could not be read (0x2163C4 is used as the float->u32 conversion bias). The spriteArgs block is spawnSprite's stack-passed argument area and is never read back in this function; kept in place for the match. spawnSprite is declared here with the 4 arguments this caller passes (two floats, two words carrying float bits), matching the ROM call, even though spawnSprite's own definition spells more parameters.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798659893.4173083,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:31b9121c57b34c9b357c51c7b2828200c2ea477eb7ce74d3d3401b9627a64706:b25cdeddec373bf372e4ff4fc10f410f71a1a4ef850e8e57b06bcb0cc11b5c63"
+ },
+ {
+  "function": "spawn_particle_type47",
+  "text": "PC: pooled ROM float constants are read via absolute addresses (*(f32 *)0x215994..0x2159A4, int-to-pointer casts) - genuine .rodata pool addresses that must stay for the console match; a PC port should map/replace these constants. Particle record is the source-local __repair_record_temp_v0 typedef (fields renamed, layout unchanged).",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798659918.9282014,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4b3f192434816a85e06b21dbf9f5eb6f8ae5113e3239ca1378fa366250fe46f3:f618d7dc257e949839ae10cb67c40713f05ef202a205847100935015c2312681"
+ },
+ {
+  "function": "spawn_sprite_for_effect_emitter",
+  "text": "PC check clean (0 errors/warnings). Casts kept for the match: ROM pool floats read via absolute addresses 0x216668 (scale) and 0x21666C (2^31 float->int limit, with the explicit conversion split); spawnSprite's declared prototype takes the display word and third/fourth args as s32, so the loaded-object pointer arithmetic stays integer-typed here.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798659940.5068228,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4b3f192434816a85e06b21dbf9f5eb6f8ae5113e3239ca1378fa366250fe46f3:41e6b7e835bf95ada5703dc5cbdcb4cfc40ba20fa43857e9d8111e36e9464d16"
  }
 ]

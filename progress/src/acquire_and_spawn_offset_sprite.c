@@ -3,7 +3,7 @@ extern u8 gEffectColor[];
 extern s32 acquireObject(s32);
 extern void spawnSprite(f32, f32, s32, s32, f32, f32, s32, s32, s32, s32, s32);
 
-void func_802AFE30(void *arg0, void *arg1) {
+void acquire_and_spawn_offset_sprite(void *arg0, void *arg1) {
     f32 sp30[3];
     s32 temp;
     s32 idx;
