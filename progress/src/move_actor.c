@@ -7,7 +7,7 @@ typedef struct { f32 x, y, z; } CameraVec;
 typedef struct { u8 pad[0x38]; f32 height; u8 distance; u8 rest[0x2F]; } CameraProfile;
 void transformVector(f32, f32, f32, void *, void *);
 M2C_UNK traceLineOfSight(f32 *, f32 *, f32, M2C_UNK);
-M2C_UNK func_80273868();
+M2C_UNK copy_body_position_to_actor();
 M2C_UNK func_80273898();
 f32 find_ground_height(CameraVec, f32, f32);
 M2C_UNK actor_enter_state_3(void);
@@ -41,7 +41,7 @@ void move_actor(f32 dx, f32 dy, f32 dz, s32 animFlags) {
     M2C_FIELD(gActor, s8 *, 0x39) = 0;
     M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) & ~8);
     if ((M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000) || (animFlags & 0x20)) {
-        func_80273868();
+        copy_body_position_to_actor();
     }
     ((PtrRec_D_8006A4FC *) gBody)->pos.x = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.x + dx);
     ((PtrRec_D_8006A4FC *) gBody)->pos.z = (f32) (((PtrRec_D_8006A4FC *) gBody)->pos.z + dz);
@@ -136,7 +136,7 @@ block_28: {
         } else {
 block_39:
             if (!(M2C_FIELD(gActor, s32 *, 0x44) & 0x20000000) && !(animFlags & 0x20) && ((f32) M2C_FIELD(gActor, u8 *, 0x3E) == *(f32 *)0x2142BC)) {
-                func_80273868();
+                copy_body_position_to_actor();
             }
         }
     }}

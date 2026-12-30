@@ -1,12 +1,12 @@
 extern u8 gEffectState[];
-extern s32 D_800305B8, gEffectCodeIndex, D_21A15C[], gEffectTriggers[];
+extern s32 gEffectTableIndex, gEffectCodeIndex, D_21A15C[], gEffectTriggers[];
 extern f32 D_219B90[];
 extern s32 flag_list_met(s32);
 void func_802D2EA4(u8 *arg0) {
     s32 count=0, *p;
     f32 *p0, *p1;
     f32 a,b,c,d,e,f;
-    if ((u32)(gEffectState[0x8C]-4)<2) { struct Row_ { s32 pad[4]; s32 value; } *t = (struct Row_ *)D_21A15C; count = t[D_800305B8].value; }
+    if ((u32)(gEffectState[0x8C]-4)<2) { struct Row_ { s32 pad[4]; s32 value; } *t = (struct Row_ *)D_21A15C; count = t[gEffectTableIndex].value; }
     else if (gEffectState[0x8D]==0) count=gEffectCodeIndex;
     else {
         while (gEffectTriggers[count*3] != 0) {

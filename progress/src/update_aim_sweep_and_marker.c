@@ -18,13 +18,13 @@ typedef struct
 void draw_loaded_object_quad(f32, f32, f32, f32, u8, s32, void *);
 void transform_vec3(void *, void *, void *);
 void trace_sweep(void *, void *, f32);
-void func_80266C04(s32, void *);
+void dispatch_flagged_object_callbacks(s32, void *);
 s32 acquireObject(s32);
 extern u8 D_2A290C[];
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern s32 gLoadedObject;
-extern u8 D_80036B18;
+extern u8 gAimSweepHitSkeleton;
 extern u8 D_80036BD0[];
 extern ViewSweepSource *gView;
 extern SweepHitState gSweepState;
@@ -55,11 +55,11 @@ void update_aim_sweep_and_marker(void)
   trace_sweep(&sweepStart, &sweepEnd, 1.0f);
   gAimSweepStart = sweepStart;
   gAimSweepEnd = sweepEnd;
-  D_80036B18 = 0;
+  gAimSweepHitSkeleton = 0;
   gAimTargetPoint.x = gSweepState.hitPoint.x;
   gAimTargetPoint.y = gSweepState.hitPoint.y;
   gAimTargetPoint.z = gSweepState.hitPoint.z;
-  func_80266C04(1, D_2A290C);
+  dispatch_flagged_object_callbacks(1, D_2A290C);
   gLoadedObject = acquireObject(0x35);
   if (gLoadedObject != 0)
   {
@@ -69,6 +69,6 @@ void update_aim_sweep_and_marker(void)
     f32 centerX = (f32)(width >> 1);
     f32 centerY = (f32)(height >> 1);
     f32 markerScale = scale;
-    draw_loaded_object_quad(centerX, centerY, markerScale, scale, (D_80036B18) ? (2) : (1), 0x46, D_8007BAD8);
+    draw_loaded_object_quad(centerX, centerY, markerScale, scale, (gAimSweepHitSkeleton) ? (2) : (1), 0x46, D_8007BAD8);
   }
 }

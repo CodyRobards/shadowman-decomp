@@ -51,7 +51,7 @@ typedef struct {
 
 extern Actor *gActor;
 extern Cam *gBody;
-extern f32 D_8005E9E0;
+extern f32 gTriggerVolumeBound;
 extern S_D_80075568_Layout gCamera;
 extern Rec212 gWeaponInfo[];
 
@@ -82,7 +82,7 @@ void func_8027C270(void) {
     if (gActor->mAE-- <= 0) {
         gActor->mAE = 20;
         point_in_trigger_volume(gBody->m24, gBody->m28, gBody->m2C);
-        gActor->mB4 = D_8005E9E0 - *(f32 *)0x214630;
+        gActor->mB4 = gTriggerVolumeBound - *(f32 *)0x214630;
         return;
     }
     if (func_8026F8FC() == 0) {

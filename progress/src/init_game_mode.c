@@ -73,7 +73,7 @@ extern u16 D_80000322;
 extern s8 D_8001E400;
 extern s8 gCurrentViewChanged;
 extern s32 D_8002D18C;
-extern s32 D_800305B8;
+extern s32 gEffectTableIndex;
 extern f32 D_800460D8;
 extern s32 D_8004ADF8;
 extern s32 D_8004AE08;
@@ -120,7 +120,7 @@ void init_game_mode(void)
   gEffectState.f4 = 1;
   gEffectState.f8C = 3;
   gEffectState.f8D = 0;
-  D_800305B8 = 0;
+  gEffectTableIndex = 0;
   if (gRamSize > 0x400000U)
   {
     D_800460D8 = *((f32 *) 0x2D6D94);

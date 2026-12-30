@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8024E834();                            /* extern */
-extern s32 D_8007338C;
+extern s32 gWantedActorId;
 
 void func_8024AB48(void *arg0) {
-    if (M2C_FIELD(arg0, s16 *, 0x14) == D_8007338C) {
+    if (M2C_FIELD(arg0, s16 *, 0x14) == gWantedActorId) {
         func_8024E834();
     }
 }

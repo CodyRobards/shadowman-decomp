@@ -1,6 +1,6 @@
 extern u8 gEntryTotals[2];
 extern char D_21A15C[];
-void func_802D3C90(s32 arg0)
+void set_entry_totals_from_table_entry(s32 arg0)
 {
   char *base = D_21A15C;
   char *p = base + (arg0 * 0x14);

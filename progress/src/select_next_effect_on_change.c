@@ -8,7 +8,7 @@ extern EffectChangeTrigger gEffectChangeTriggers[];
 extern s8 gEffectChangeNameTable[];
 extern EffectNameTemplate47 gEffectChangeNameTemplate;
 extern LevelEffectRow D_21A15C[];
-extern s32 D_800305B8;
+extern s32 gEffectTableIndex;
 extern u8 *gEffectChangeCodeList[];
 extern s32 gEffectChangeCodeIndex;
 extern s32 gLastEffectChangeTrigger;
@@ -38,7 +38,7 @@ s32 select_next_effect_on_change(void)
         name++;
     }
     if ((u32)(gEffectState[0x8C] - 4) < 2U) {
-        entryIndex = D_21A15C[D_800305B8].effectCodeIndex;
+        entryIndex = D_21A15C[gEffectTableIndex].effectCodeIndex;
         name[0] = gEffectChangeCodeList[entryIndex][0];
         name[1] = gEffectChangeCodeList[entryIndex][1];
         gAssetId = resolve_name_id(gEffectNameBuf, gEffectChangeNameTable);

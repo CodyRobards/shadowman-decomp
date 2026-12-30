@@ -15,19 +15,24 @@ static inline void checksum_802DE618(u16 *data, u16 *sum, u16 *inv) {
     }
 }
 
-s32 pfs_resync_id_blocks(u8 *arg0, u16 *arg1) {
+/**
+ * Resynchronises a Controller Pak's ID blocks: if the bank is stale it reselects it, reads ID blocks
+ * 3, 4 and 6 until one passes its checksum, then rewrites the other ID blocks from the valid copy.
+ * Returns an OS PFS error code, or 0xA when no candidate block validates.
+ */
+s32 pfs_resync_id_blocks(u8 *pfs, u16 *idBlock) {
     u16 ids[4];
     u16 sum;
     u16 inv;
-    s32 r;
+    s32 result;
     s32 i;
     s32 j;
 
-    if (arg0[0x65] != 0) {
-        arg0[0x65] = 0;
-        r = __osPfsSelectBank(arg0);
-        if (r != 0) {
-            return r;
+    if (pfs[0x65] != 0) {
+        pfs[0x65] = 0;
+        result = __osPfsSelectBank(pfs);
+        if (result != 0) {
+            return result;
         }
     }
     ids[0] = 1;
@@ -35,12 +40,12 @@ s32 pfs_resync_id_blocks(u8 *arg0, u16 *arg1) {
     ids[2] = 4;
     ids[3] = 6;
     for (i = 1; i < 4; i++) {
-        r = osPfsRawRead(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[i], arg1);
-        if (r != 0) {
-            return r;
+        result = osPfsRawRead(*(s32 *)(pfs + 4), *(s32 *)(pfs + 8), ids[i], idBlock);
+        if (result != 0) {
+            return result;
         }
-        checksum_802DE618(arg1, &sum, &inv);
-        if (arg1[14] == sum && arg1[15] == inv) {
+        checksum_802DE618(idBlock, &sum, &inv);
+        if (idBlock[14] == sum && idBlock[15] == inv) {
             break;
         }
     }
@@ -49,9 +54,9 @@ s32 pfs_resync_id_blocks(u8 *arg0, u16 *arg1) {
     }
     for (j = 0; j < 4; j++) {
         if (j != i) {
-            r = osPfsRawWrite(*(s32 *)(arg0 + 4), *(s32 *)(arg0 + 8), ids[j], arg1, 1);
-            if (r != 0) {
-                return r;
+            result = osPfsRawWrite(*(s32 *)(pfs + 4), *(s32 *)(pfs + 8), ids[j], idBlock, 1);
+            if (result != 0) {
+                return result;
             }
         }
     }

@@ -5,7 +5,7 @@ extern u8 D_80045C3C;
 extern u8 gEntryTotals[2];
 extern u8 D_8007C320;
 
-void func_802D3CC4(void) {
+void set_entry_totals_from_timed_table(void) {
     s32 i;
 
     if (D_8007C320 != 0) {

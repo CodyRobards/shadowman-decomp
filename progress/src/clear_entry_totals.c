@@ -21,7 +21,7 @@ extern s8 gAreaId;
 extern M2C_UNK D_80075F68;
 extern s16 gSpawnRecordTable;
 
-void func_8026E43C(s32 arg0) {
+void clear_entry_totals(s32 arg0) {
     M2C_UNK *__base_D_80030610;
     s32 var_v1;
     void *var_v0;

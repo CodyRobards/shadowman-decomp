@@ -6,43 +6,51 @@ extern u8 gOsDeviceThread[];
 extern u8 gOsDeviceThreadStack[0x1000];
 extern u8 gOsDeviceQueue[];
 extern u8 gOsDeviceQueueBuffer[];
-extern IoMesg D_80050360;
-extern IoMesg D_80050380;
+extern IoMesg gOsDeviceEventMesgType13;
+extern IoMesg gOsDeviceEventMesgType14;
+/* Entry point of the device thread created below. */
 extern u8 D_116010[];
 s32 __osDisableInt(void);
 void __osRestoreInt(s32);
 void __osTimerServicesInit(void);
-void func_80115D60(void);
-void func_80116790(void *, s32, void *, void *, void *, s32);
+void init_vi_display_registers(void);
+void init_thread_control_block(void *, s32, void *, void *, void *, s32);
 s32 get_thread_priority(void *);
 void set_os_event_message(s32, void *, void *);
-void func_80117040(void *, s32);
+void set_thread_priority(void *, s32);
 void resume_thread(void *);
 void osCreateMesgQueue(void *, void *, s32);
 
-void init_os_device_manager(s32 pri) {
-    u32 savedMask;
-    s32 oldPri;
-    s32 myPri;
+/* One-time OS device-manager bring-up, run only while gOsDeviceManager is
+ * still inactive: start timer services, create the device message queue
+ * (5 slots) and register the type-13/type-14 event messages for events 7
+ * and 3, temporarily raise the current thread to the device thread's
+ * priority while the thread control block is built, then start the device
+ * thread at threadPriority with its stack, VI display registers set up,
+ * and restore the caller's priority and interrupt mask. */
+void init_os_device_manager(s32 threadPriority) {
+    u32 savedInterruptMask;
+    s32 savedPriority;
+    s32 currentPriority;
 
     if (gOsDeviceManager.active == 0) {
         __osTimerServicesInit();
         osCreateMesgQueue(gOsDeviceQueue, gOsDeviceQueueBuffer, 5);
-        D_80050360.hdr.type = 13;
-        D_80050360.hdr.pri = 0;
-        D_80050360.hdr.retQueue = 0;
-        D_80050380.hdr.type = 14;
-        D_80050380.hdr.pri = 0;
-        D_80050380.hdr.retQueue = 0;
-        set_os_event_message(7, gOsDeviceQueue, &D_80050360);
-        set_os_event_message(3, gOsDeviceQueue, &D_80050380);
-        oldPri = -1;
-        myPri = get_thread_priority(0);
-        if (myPri < pri) {
-            oldPri = myPri;
-            func_80117040(0, pri);
+        gOsDeviceEventMesgType13.hdr.type = 13;
+        gOsDeviceEventMesgType13.hdr.pri = 0;
+        gOsDeviceEventMesgType13.hdr.retQueue = 0;
+        gOsDeviceEventMesgType14.hdr.type = 14;
+        gOsDeviceEventMesgType14.hdr.pri = 0;
+        gOsDeviceEventMesgType14.hdr.retQueue = 0;
+        set_os_event_message(7, gOsDeviceQueue, &gOsDeviceEventMesgType13);
+        set_os_event_message(3, gOsDeviceQueue, &gOsDeviceEventMesgType14);
+        savedPriority = -1;
+        currentPriority = get_thread_priority(0);
+        if (currentPriority < threadPriority) {
+            savedPriority = currentPriority;
+            set_thread_priority(0, threadPriority);
         }
-        savedMask = __osDisableInt();
+        savedInterruptMask = __osDisableInt();
         gOsDeviceManager.active = 1;
         gOsDeviceManager.thread = gOsDeviceThread;
         gOsDeviceManager.cmdQueue = gOsDeviceQueue;
@@ -50,12 +58,12 @@ void init_os_device_manager(s32 pri) {
         gOsDeviceManager.acsQueue = 0;
         gOsDeviceManager.dma = 0;
         gOsDeviceManager.edma = 0;
-        func_80116790(gOsDeviceThread, 0, D_116010, &gOsDeviceManager, &gOsDeviceThreadStack[0x1000], pri);
-        func_80115D60();
+        init_thread_control_block(gOsDeviceThread, 0, D_116010, &gOsDeviceManager, &gOsDeviceThreadStack[0x1000], threadPriority);
+        init_vi_display_registers();
         resume_thread(gOsDeviceThread);
-        __osRestoreInt(savedMask);
-        if (oldPri != -1) {
-            func_80117040(0, oldPri);
+        __osRestoreInt(savedInterruptMask);
+        if (savedPriority != -1) {
+            set_thread_priority(0, savedPriority);
         }
     }
 }

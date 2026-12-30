@@ -36,7 +36,7 @@ M2C_UNK func_8027368C(void *);                      /* extern */
 u16 func_80276148(void);                             /* extern */
 M2C_UNK func_802763B4(s32);                         /* extern */
 M2C_UNK func_80277F10();                            /* extern */
-M2C_UNK func_80285B4C();                            /* extern */
+M2C_UNK draw_detached_slot0_actor();                            /* extern */
 M2C_UNK draw_oriented_actor_quad(void *);                      /* extern */
 M2C_UNK func_802BA110();              /* extern */
 M2C_UNK update_camera_aim(void *);
@@ -302,7 +302,7 @@ part2:
             build_transition_lists_for_instance(a, gActor->m10C);
             switch (gActor->m40) {
             case 0x1D:
-                func_80285B4C();
+                draw_detached_slot0_actor();
                 break;
             case 0x35:
                 func_80277F10();

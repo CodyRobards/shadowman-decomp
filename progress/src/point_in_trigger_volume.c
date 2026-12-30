@@ -24,7 +24,7 @@ typedef struct Node
 } Node;
 s32 point_inside_box(f32, f32, f32, void *);
 extern Hdr *gCurrentLevel;
-extern f32 D_8005E9E0;
+extern f32 gTriggerVolumeBound;
 extern Node *D_8002E0A4;
 s32 point_in_trigger_volume(f32 arg0, f32 arg1, f32 arg2)
 {
@@ -41,7 +41,7 @@ s32 point_in_trigger_volume(f32 arg0, f32 arg1, f32 arg2)
     {
       if ((((*((s16 *) p)) == 2) || ((*((s16 *) p)) == 6)) && point_inside_box(arg0, arg1, arg2, p + 4))
       {
- __repair_rows: { D_8005E9E0 = *((f32 *) (p + 0x10)); return 1; }
+ __repair_rows: { gTriggerVolumeBound = *((f32 *) (p + 0x10)); return 1; }
 if (0) goto __repair_rows;
       }
     }
@@ -57,7 +57,7 @@ if (0) goto __repair_rows;
     r = n->record;
     if (r && point_inside_box(arg0, arg1, arg2, r))
     {
-      D_8005E9E0 = *((f32 *) (((char *) r) + 0xC));
+      gTriggerVolumeBound = *((f32 *) (((char *) r) + 0xC));
       return 1;
     }
     n = n->next;

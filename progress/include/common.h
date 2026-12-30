@@ -515,3 +515,34 @@ typedef struct {
     u8 padC8[0xC];
     f32 fieldD4;
 } ShadowmanActorNode;
+
+/* ---- actor vertical-advance behaviour (advance_actor_to_target) --- */
+
+/* Behaviour state at actor+0x6C: tick age (0 on the first step, when the
+ * current position is captured) and the position captured then, restored
+ * when the actor reaches its trigger volume or times out. */
+typedef struct {
+    s32 age;
+    EffectVec savedPosition;
+} ActorAdvanceState;
+
+/* Actor node driven by advance_actor_to_target: verticalStep at +0x10 is
+ * decremented by the frame delta and added to position.y each step;
+ * world position at +0x24; behaviour state at +0x6C. */
+typedef struct {
+    u8 pad00[0x10];
+    f32 verticalStep;
+    u8 pad14[0x10];
+    EffectVec position;
+    u8 pad30[0x3C];
+    ActorAdvanceState *advanceState;
+} ActorAdvanceNode;
+
+/* Entry handed to advance_actor_to_target: actor node at +8, actor id
+ * (+0x14; ids 0x3A/0x3B trigger the wanted-id callback below). */
+typedef struct {
+    u8 pad00[8];
+    ActorAdvanceNode *actor;
+    u8 pad0C[8];
+    u16 actorId;
+} ActorAdvanceEntry;

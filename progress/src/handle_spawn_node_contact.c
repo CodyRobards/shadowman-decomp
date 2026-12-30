@@ -24,7 +24,7 @@ M2C_UNK run_contact_callback(void *, void *);              /* extern */
 M2C_UNK record_contact_hit(s32, void *, void *);         /* extern */
 extern M2C_UNK gParticleVelBase;
 
-void func_802B0210(void *arg0, s32 arg1, void *arg2) {
+void handle_spawn_node_contact(void *arg0, s32 arg1, void *arg2) {
     f32 sp20[3];
     f32 sp30[3];
     char sp40[0x30];

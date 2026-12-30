@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8025FEE8(M2C_UNK);                     /* extern */
 
-void func_8025FFF4(void) {
+void activate_default_entry_types(void) {
     func_8025FEE8(0);
     func_8025FEE8(0x16);
     func_8025FEE8(0x18);

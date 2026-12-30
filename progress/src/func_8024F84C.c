@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80248210(void *);                      /* extern */
-M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_24F7E0;
-extern s32 D_8007338C;
+extern s32 gWantedActorId;
 
 void func_8024F84C(void *arg0) {
     if (M2C_FIELD(arg0, s16 *, 0x14) == 0x1C5) {
-        D_8007338C = 0x1A6;
-        func_80266D74(2, &D_24F7E0);
+        gWantedActorId = 0x1A6;
+        dispatch_flagged_callbacks(2, &D_24F7E0);
     }
     func_80248210(arg0);
 }

@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } VecF158;
 typedef struct { u8 pad0[0x10]; f32 velY; u8 pad14[0x10]; VecF158 pos; u8 pad30[0x4E]; s16 flags; } BodyF158;
 typedef struct { u8 pad0[8]; BodyF158 *body; u8 padC[8]; s16 type; } ObjF158;
 f32 trace_collision(VecF158 *, VecF158 *, f32);
-void func_80266D74(s32, void *);
+void dispatch_flagged_callbacks(s32, void *);
 extern f32 gFrameDelta;
 extern s32 gTraceResult;
 extern u8 D_24F0E4[];
@@ -55,7 +55,7 @@ void apply_gravity_to_falling_body(ObjF158 *object) {
         }
         body->flags = oldFlags;
         if (splash) {
-            func_80266D74(2, D_24F0E4);
+            dispatch_flagged_callbacks(2, D_24F0E4);
         }
     }
 }

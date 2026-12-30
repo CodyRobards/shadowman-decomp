@@ -23,7 +23,7 @@ extern Ent12 gEffectTriggers[];
 extern s8 gEffectNameTable[];
 extern Str43 gEffectNameTemplate;
 extern Row20 D_21A15C[];
-extern s32 D_800305B8;
+extern s32 gEffectTableIndex;
 extern s32 gEffectTriggerDone;
 extern u8 *gEffectCodeList[];
 extern s32 gEffectCodeIndex;
@@ -62,7 +62,7 @@ s32 __repair_phase_a;
 
   if ((u32)(gEffectState[0x8C] - 4) < 2U)
   {
-    codeIndex = D_21A15C[D_800305B8].effectCodeIndex;
+    codeIndex = D_21A15C[gEffectTableIndex].effectCodeIndex;
     name[2] = gEffectCodeList[codeIndex][0];
     name[3] = gEffectCodeList[codeIndex][1];
     gAssetId = resolve_name_id(gEffectNameBuf, gEffectNameTable);

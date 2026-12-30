@@ -43,7 +43,7 @@ typedef struct { u8 pad00; u8 m1; u8 pad02[0x21]; u8 m23; u8 pad24[0x68]; u8 m8C
 extern SceneEntry gLevels[];
 extern MapEntry D_21A15C[];
 extern Block2DBD0 gActorSlots;
-extern s32 D_800305B8;
+extern s32 gEffectTableIndex;
 extern struct { u8 pad00[0x14]; s32 flags; } gMotionAccum;
 extern u8 D_800374B4[], gCameraMotionTable[], D_8004AE48[];
 extern s32 D_80044E80, D_80044E8C;
@@ -102,7 +102,7 @@ void func_802BFE08(void)
     Slot *slot;
 
     D_8007BD98 = gLevels[gLevelId].kind;
-    if (gLevelId == 8 && D_21A15C[D_800305B8].kind == 0x10) {
+    if (gLevelId == 8 && D_21A15C[gEffectTableIndex].kind == 0x10) {
         gCamera.pos.x = 21586.0f;
         gCamera.pos.y = 2763.0f;
         gCamera.pos.z = -2300.0f;

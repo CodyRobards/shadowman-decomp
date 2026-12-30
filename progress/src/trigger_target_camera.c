@@ -23,7 +23,7 @@ typedef struct {
 
 extern f32 sqrtf(f32, f32);
 extern f32 fabsf(f32);
-extern f64 func_8011B670(f64, f64);
+extern f64 atan2_double_value(f64, f64);
 extern void func_8022B090(void);
 extern s32 func_8022B588(void *);
 extern void update_object_rotation_matrix(void *);
@@ -115,7 +115,7 @@ void trigger_target_camera(Arg802C1034 *arg0) {
             }
             d.x = o->x - cam->pos.x;
             d.z = o->z - cam->pos.z;
-            cam->rotY = func_8011B670(d.x, d.z) * *(f64 *)0x218298;
+            cam->rotY = atan2_double_value(d.x, d.z) * *(f64 *)0x218298;
             cam->rotY = cam->rotY + D_8007BDA0;
             update_object_rotation_matrix(cam);
             func_8023CEE0(cam, gCameraMotion);

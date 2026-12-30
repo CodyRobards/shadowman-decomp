@@ -3,7 +3,7 @@ void restore_current_actor(void);
 s32 randomNext(s32);
 s32 point_in_trigger_volume(f32, f32, s32);
 void force_play_actor_anim(s32, s32);
-extern f32 D_8005E9E0;
+extern f32 gTriggerVolumeBound;
 extern char *gBody;
 extern char *gActor;
 void func_80285594(void)
@@ -28,7 +28,7 @@ void func_80285594(void)
   }
   point_in_trigger_volume(*((f32 *) (p8007AFF8_2 + 0x24)), *((f32 *) (p8007AFF8_2 + 0x28)), *((s32 *) (p8007AFF8_2 + 0x2C)));
   __repair_gptr1 = gBody;
-  *((f32 *) (gActor + 0xB4)) = D_8005E9E0 - (*((f32 *) 0x214E94));
+  *((f32 *) (gActor + 0xB4)) = gTriggerVolumeBound - (*((f32 *) 0x214E94));
   *((f32 *) (gActor + 0xB0)) = *((f32 *) (__repair_gptr1 + 0x24));
   *((f32 *) (gActor + 0xB8)) = *((f32 *) (__repair_gptr1 + 0x2C));
   *((s32 *) (gActor + 0x44)) |= 0x20000;

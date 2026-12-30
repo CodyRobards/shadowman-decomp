@@ -22,7 +22,7 @@ M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* exter
 M2C_UNK func_8025C5AC();                            /* extern */
 M2C_UNK func_8025C5DC();                            /* extern */
 M2C_UNK func_8025C60C();                            /* extern */
-M2C_UNK func_8025C654();                            /* extern */
+M2C_UNK reset_effect_state_by_game_mode();                            /* extern */
 M2C_UNK func_8025C7C0();                            /* extern */
 M2C_UNK func_8025C8D4();                            /* extern */
 M2C_UNK start_level_and_place_camera();                            /* extern */
@@ -52,7 +52,7 @@ extern s32 gActorSpotLightActive;
 extern s32 gFixedSpotLightActive;
 extern f32 D_8007DB90;
 
-void func_8025C440(void) {
+void reset_state_and_start_level(void) {
     gFixedSpotLightActive = 0;
     D_8002C0F8 = (s32) gScreenWidth;
     D_8002C0FC = (s32) gScreenHeight;
@@ -76,7 +76,7 @@ void func_8025C440(void) {
     func_8025C5AC();
     func_8025CD54();
     func_8025C5DC();
-    func_8025C654();
+    reset_effect_state_by_game_mode();
     func_80292DC0();
     start_level_and_place_camera();
     D_80030C50 = 0;

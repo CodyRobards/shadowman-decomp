@@ -1,10 +1,10 @@
 typedef struct { char pad[0x14]; f32 f14; char pad2[0x14]; } T2C;
 extern T2C D_203A10[];
-extern s32 D_8007338C;
+extern s32 gWantedActorId;
 
 void func_8024F7E0(void *arg0) {
     char *p = arg0;
-    if (*(s16 *)(p + 0x14) == D_8007338C) {
+    if (*(s16 *)(p + 0x14) == gWantedActorId) {
         char *v1 = *(char **)(p + 8);
         s32 *a1 = *(s32 **)(v1 + 0x6C);
         T2C *e = D_203A10;

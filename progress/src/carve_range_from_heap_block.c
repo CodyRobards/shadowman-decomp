@@ -1,41 +1,53 @@
-typedef struct Node { struct Node *next; u32 flags; u32 base; u32 flags_size; } Node;
-typedef struct Pool { u32 pad0; Node *head; } Pool;
+/* Heap block descriptor as used here: used-list links at +0x00/+0x04, block start
+ * address at +0x08, and +0x0C packs the state byte over the 24-bit size. */
+typedef struct HeapBlock { struct HeapBlock *usedNext; u32 usedPrev; u32 start; u32 stateAndSize; } HeapBlock;
+typedef struct HeapPool { u32 usedHeadWord; HeapBlock *freeHead; } HeapPool;
 s32 func_80103A48(void);
-void func_80103BD8(void);
-Node *func_80103E10(void);
-void memBlockAppend(Node *, Node *);
-extern Pool D_8004AD78;
-extern s32 D_8004AD84, D_8004AD88;
-s32 func_801038FC(u32 arg0, s32 arg1) {
- 
- Node *cur, *first, *second;
- s32 temp;
- s32 temp2;
- temp = (arg1 + 3) & -4;
- arg1 = temp;
- if (!arg1) return 0;
- cur = *(Node **)&D_8004AD78;
- first = func_80103E10();
- second = func_80103E10();
- if (!cur) return 0;
- 
+void coalesce_heap_blocks(void);
+HeapBlock *take_free_block(void);
+void memBlockAppend(HeapBlock *, HeapBlock *);
+extern HeapPool gHeapBlockHead;
+extern s32 gCarvedFromBlock, gLastCarvedBlock;
+
+/**
+ * Carves the range [address, address+size) out of the used heap block that
+ * contains it: the block shrinks to the prefix before the range, and two new
+ * free blocks (the carved range and the remainder after it) are put on the
+ * free list, which is then coalesced. Size is rounded up to a multiple of 4.
+ * Returns the carved block's start (=address), or 0 if size is 0, there is no
+ * used block, or no used block contains the range. Note two descriptors are
+ * taken from the free pool before the search, as in the original code.
+ */
+s32 carve_range_from_heap_block(u32 address, s32 size) {
+
+ HeapBlock *block, *carvedBlock, *remainderBlock;
+ s32 alignedSize;
+ s32 carvedSize;
+ alignedSize = (size + 3) & -4;
+ size = alignedSize;
+ if (!size) return 0;
+ block = *(HeapBlock **)&gHeapBlockHead;
+ carvedBlock = take_free_block();
+ remainderBlock = take_free_block();
+ if (!block) return 0;
+
  do {
-   if (arg0 >= cur->base && cur->base + (cur->flags_size & 0xFFFFFF) >= (arg0 + arg1)) {
-     first->base = arg0;
-     temp2 = arg1 & 0xFFFFFF;
-     first->flags_size = (first->flags_size & 0xFF000000) | temp2;
-     second->base = (arg0 + arg1);
-     second->flags_size = (second->flags_size & 0xFF000000) | ((cur->base + (cur->flags_size & 0xFFFFFF) - (arg0 + arg1)) & 0xFFFFFF);
-     cur->flags_size = (cur->flags_size & 0xFF000000) | ((arg0 - cur->base) & 0xFFFFFF);
-     do { if (D_8004AD78.head == 0) D_8004AD78.head = first;
-     else memBlockAppend(first, D_8004AD78.head); } while (0);
-     if (D_8004AD78.head != 0) memBlockAppend(second, *(Node **)&D_8004AD78);
-     D_8004AD88 = 0;
-     D_8004AD84 = 0;
-     func_80103BD8();
-     return first->base;
+   if (address >= block->start && block->start + (block->stateAndSize & 0xFFFFFF) >= (address + size)) {
+     carvedBlock->start = address;
+     carvedSize = size & 0xFFFFFF;
+     carvedBlock->stateAndSize = (carvedBlock->stateAndSize & 0xFF000000) | carvedSize;
+     remainderBlock->start = (address + size);
+     remainderBlock->stateAndSize = (remainderBlock->stateAndSize & 0xFF000000) | ((block->start + (block->stateAndSize & 0xFFFFFF) - (address + size)) & 0xFFFFFF);
+     block->stateAndSize = (block->stateAndSize & 0xFF000000) | ((address - block->start) & 0xFFFFFF);
+     do { if (gHeapBlockHead.freeHead == 0) gHeapBlockHead.freeHead = carvedBlock;
+     else memBlockAppend(carvedBlock, gHeapBlockHead.freeHead); } while (0);
+     if (gHeapBlockHead.freeHead != 0) memBlockAppend(remainderBlock, *(HeapBlock **)&gHeapBlockHead);
+     gLastCarvedBlock = 0;
+     gCarvedFromBlock = 0;
+     coalesce_heap_blocks();
+     return carvedBlock->start;
    }
-   cur = cur->next;
- } while (cur);
+   block = block->usedNext;
+ } while (block);
  return 0;
 }

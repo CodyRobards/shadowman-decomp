@@ -24,7 +24,7 @@ typedef struct
   unsigned char pad_68[24];
   int field_80;
 } __repair_record_temp_s1;
-void func_802C2B4C(void *arg0)
+void draw_camera_space_object(void *arg0)
 {
   f32 sp10[4];
   f32 sp20[4];

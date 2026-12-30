@@ -3,7 +3,7 @@ extern s32 gActiveModelId;
 extern s32 **gObjectListHeads;
 extern s32 **gTeamListHeads;
 
-void func_80266D74(s32 arg0, s32 arg1) {
+void dispatch_flagged_callbacks(s32 arg0, s32 arg1) {
     if (arg0 & 1) {
         invoke_callback_on_flagged_objects(*gTeamListHeads[gActiveModelId], arg0, arg1);
     }

@@ -6,13 +6,13 @@ typedef struct { u8 pad0[0x12]; u16 radius; } Shape290C;
 typedef struct { Vec290C pos; u8 padC[0x64 - 0xC]; Shape290C *shape; u8 pad68[4]; Obj290C *obj; } Actor290C;
 typedef struct { u8 pad0[8]; Actor290C *actor; } Arg290C;
 s32 segment_point_within_radius(Vec290C *a, Vec290C *b, f32 r1, Vec290C *p, f32 r2);
-extern s8 D_80036B18;
+extern s8 gAimSweepHitSkeleton;
 extern Obj290C *gActor;
 extern Vec290C gAimSweepStart;
 extern Vec290C gAimTargetPoint;
 extern Vec290C gAimSweepEnd;
 
-void func_802A290C(Arg290C *arg0) {
+void aim_check_actor_skeleton_for_target(Arg290C *arg0) {
     Actor290C *actor = arg0->actor;
     Obj290C *obj;
     Skel290C *skel;
@@ -27,7 +27,7 @@ void func_802A290C(Arg290C *arg0) {
             if (segment_point_within_radius(&gAimSweepStart, &gAimSweepEnd, 2.0f, &actor->pos, actor->shape->radius)) {
                 skel = obj->skel;
                 if (skel == NULL) {
-                    D_80036B18 = 1;
+                    gAimSweepHitSkeleton = 1;
                     return;
                 }
                 node = skel->nodes;
@@ -37,7 +37,7 @@ void func_802A290C(Arg290C *arg0) {
                     pos.z = node->pos.z;
                     if (segment_point_within_radius(&gAimSweepStart, &gAimSweepEnd, 2.0f, &pos, 16.0f)) {
                         gAimTargetPoint = pos;
-                        D_80036B18 = 1;
+                        gAimSweepHitSkeleton = 1;
                     } else {
                         node++;
                     }

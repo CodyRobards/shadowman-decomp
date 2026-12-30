@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80248210();                            /* extern */
-M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_24F0E4;
 
 void func_8024F12C(void) {
     func_80248210();
-    func_80266D74(2, &D_24F0E4);
+    dispatch_flagged_callbacks(2, &D_24F0E4);
 }
 

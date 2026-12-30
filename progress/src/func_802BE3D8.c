@@ -33,7 +33,7 @@ M2C_UNK func_8023E7C4(M2C_UNK *, f32 *);            /* extern */
 M2C_UNK tick_motion_events(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_802477A0();                   /* extern */
 s32 func_80265490();                                /* extern */
-M2C_UNK func_80266D74(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK update_camera_motion(M2C_UNK *);                   /* extern */
 M2C_UNK update_camera_motion_rotated(M2C_UNK *);                   /* extern */
 M2C_UNK update_water_effects();                            /* extern */
@@ -362,7 +362,7 @@ void func_802BE3D8(void) {
                 p[0x2CF] = 0;
             }
             if (D_80044E8C != 0) {
-                func_80266D74(2, &D_2BAB1C);
+                dispatch_flagged_callbacks(2, &D_2BAB1C);
                 temp_f0_6 = M2C_FIELD(&D_80045438, f32 *, 4);
                 temp_f20 = *(f32 *)0x218178;
                 if (temp_f0_6 == temp_f20) {

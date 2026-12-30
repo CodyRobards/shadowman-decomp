@@ -20,7 +20,7 @@ typedef struct {
     s32 xB8;
     s32 xBC;
 } Obj;
-s32 func_80273868(void);
+s32 copy_body_position_to_actor(void);
 s32 func_80273BCC(void);
 extern u8 *gBody;
 extern Obj *gActor;
@@ -42,5 +42,5 @@ void func_8028C208(void) {
     gActor->flags = ((((gActor->flags | k1) & k2 & ~0x10) | k3 | 0x08000000) & 0xFEFFFFFF) | 4;
     gSavedBodyPos = *(V3 *)(gBody + 0x24);
     func_80273BCC();
-    func_80273868();
+    copy_body_position_to_actor();
 }

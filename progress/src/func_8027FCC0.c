@@ -29,7 +29,7 @@ void play_actor_anim(s32, s32);
 void commit_actor_attack(s32);
 s32 turn_body_toward_actor_yaw(u8);
 
-extern f32 D_8005E9E0[];
+extern f32 gTriggerVolumeBound[];
 extern void *gBody;
 
 typedef struct {
@@ -85,7 +85,7 @@ s32 __repair_result_mode;
         point_in_trigger_volume(M2C_FIELD(player_1, f32 *, 0x24), M2C_FIELD(player_1, f32 *, 0x28),
                       M2C_FIELD(player_1, f32 *, 0x2C));
         p8007AFF8 = gActor;
-        p8007AFF8->ceiling = D_8005E9E0[0] - 75.0f;
+        p8007AFF8->ceiling = gTriggerVolumeBound[0] - 75.0f;
         return;
     }
     player = gBody;

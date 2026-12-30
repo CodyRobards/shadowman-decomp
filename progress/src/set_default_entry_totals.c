@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 flag_is_set(M2C_UNK);                         /* extern */
 extern M2C_UNK gEntryTotals;
 
-void func_8026E334(void) {
+void set_default_entry_totals(void) {
     if (flag_is_set(0) == 0) {
         M2C_FIELD(&gEntryTotals, s8 *, 0) = 0x14;
         M2C_FIELD(&gEntryTotals, s8 *, 1) = 3;
