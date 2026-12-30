@@ -162884,15 +162884,6 @@
   "handoff_inputs": "c50467192218f6d71e1f5a14d286739281a77a5ff92a31de6ad7bc4836a0b0c3:f0ecbde740e54b73622409123823800a33cd9e65845c28c7a209e545b5473cbc:39939c760e2be545a3e5ebc0c055515b1fc5badb42df1da76180362c8e56ad56"
  },
  {
-  "function": "build_and_enqueue_model_display_list",
-  "text": "Stalled. Best candidate this session: revision 28b500239000f727cee1 (score 10915, sp10[0x40]); saved best 7160 is from an earlier attempt. Frame size: sp10[0x40] gives the correct 0x68 frame; 0x38 gives 0x60 and 0x48 gives 0x70, so keep 0x40. Remaining gap: target saves only s1-s4 plus ra, while the draft pulls in s0 too (extra sw s0 at 0x50). Likely fix is a variable lifetime change so one of the temporaries is not live across the calls (temp_v0_3 / var_s4 / var_s1). Tried: plain-C rewrite of the draft, sp10 sizes 0x38/0x48. Next step: restructure var_s4/var_s1 to reduce to four saved regs (try declaring var_s4 inside the branch that sets it, and making temp_v0_3 the only value carried across calls), starting from the 0x40 candidate, not saved_best.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795538912.1464725,
-  "score_before": 10915,
-  "score_after": 10915,
-  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
- },
- {
   "function": "handle_effect_contact_burst",
   "text": "Recovered a compiling structural rewrite and improved score from 11894 to 6002 by using explicit if/goto dispatch around the state checks. Frame remains 0x60 vs target 0x68, with substantial register/spill and call-order mismatch. Tried changing loop transform input from 0x21642C to 0x216430; score worsened 6002 to 6536, so saved best remains 580cd39f5565ab3846f5. Target uses 0x21642C for the first loop transform call and 0x216430 for the second; current candidate uses both correct values in opposite order of assembly staging (check source before changing). Vector local repair families had no applicable variants. Next step: model loop stack vector explicitly as three scalar stack-backed locals updated and stored sequentially, matching the target lw/sw at sp+0x18/+0x20 and call schedule; then address frame size/register pressure.",
   "by": "codex-gpt-6-luna-low-1",
@@ -162900,14 +162891,6 @@
   "score_before": 11894,
   "score_after": 6002,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:c6f69d412f33be00c5d58f269d226867b9e6fb0880d95f43f53e943a4130a4ca"
- },
- {
-  "function": "build_and_enqueue_model_display_list",
-  "text": "Hand-simplified rewrite without the m2c struct typedefs and with raw u16/u32 offsets (compile errors: missing externs D_8005EA2C, D_80069838, D_8002C1B0, D_8005387C; the rewrite also dropped the second and third D_ store blocks, so it was not a faithful test)\nNot measured: compile failed, no score",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795859968.7574449,
-  "score_before": 4745,
-  "score_after": 4745
  },
  {
   "function": "handle_effect_contact_burst",
@@ -162919,14 +162902,6 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c6f69d412f33be00c5d58f269d226867b9e6fb0880d95f43f53e943a4130a4ca"
  },
  {
-  "function": "build_and_enqueue_model_display_list",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released by claude-haiku-low-10 without a compile. The saved m2c draft (with goto block_8, M2C_FIELD macros, __fence temps) needs a clean rewrite from the assembly before the first compile. Structure: display-list builder that writes 0xDB/0xDA/0xDE/0xDF command words through D_8005387C, D_80056998 and D_800569A4, gated by arg1 flags at +0x3C, with calls to func_8021E344, func_80238A54 and func_802255D4 and related helpers.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795948558.1735425,
-  "score_before": 3890,
-  "score_after": 3890
- },
- {
   "function": "handle_effect_contact_burst",
   "text": "Recompiled my rewrite twice (score 1731) and the saved best C (score 1651 historically), and tested the saved-best dispatch.\nStill unmatched. The frame layout differs: the target stores $s1 at 0x2c and $ra at 0x40, while the candidate stores $s2 at 0x30 and $s6 at 0x40, and the target has an extra $ra save at 0x44.",
   "by": "claude-haiku-low-4",
@@ -162934,24 +162909,6 @@
   "score_before": 3255,
   "score_after": 1731,
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c6f69d412f33be00c5d58f269d226867b9e6fb0880d95f43f53e943a4130a4ca"
- },
- {
-  "function": "build_and_enqueue_model_display_list",
-  "text": "Returned to saved_best after a worse speculative change; tried explicit zero assignment to var_s4 (4170), which regressed. The best is the conditional reversal candidate at score 3685, one improvement from the rechecked 3890 baseline. Main mismatch is register/branch layout around the 0x38/7 flags and command writes. Target emits move v1,a1 and paired stores at offsets 0 and 4, while candidate addresses later fields directly through a1 (offsets 8/c); target lhu-vs-lw and target's beql layout also differ. Signature correction to two args was a small gain; initial grouped command assignment was score-neutral; changing only var_s1=0x38 to var_s4=0x38 was very poor. Next step: express buffer stores as writes through a typed u32* cursor and split flag initialization by allocation branch, then compare for v1-based paired stores and s4 initialization.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795951979.8442905,
-  "score_before": 4135,
-  "score_after": 3685,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
- },
- {
-  "function": "build_and_enqueue_model_display_list",
-  "text": "Improved saved best from 3685 to 3310. Key evidence: in the setup sequence target stores command word from arg1 offset 0x4C; replacing candidate zero assignment with *(s32 *)((s8*)arg1+0x4C) at M2C_FIELD(var_a1+8,...) raised score to 3310. Preserve that as saved best (revision d5f38f67b2f4c5dc54f7) if selectable. Earlier |=0x38 improved score but later source state changed; ensure best retained. Remaining assembly at target 65-86 explicitly emits pointer bump and DA380000/S2, DF000000/zero, then lw 0x3c(s3); candidate structured initializer must be rewritten to use command pointer progression and correct s3/s2 lifetimes. Highest-value remaining mismatch is current arg1 pointer held in s3 rather than s4 and setup branch register mapping.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795969861.9159198,
-  "score_before": 3685,
-  "score_after": 3310,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
  },
  {
   "function": "handle_effect_contact_burst",
@@ -162963,38 +162920,12 @@
   "handoff_inputs": "d66353d8505c2ef2ca729c91e68c62737e1b8bc8bb2faf1670c88bbbe19ee959:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c6f69d412f33be00c5d58f269d226867b9e6fb0880d95f43f53e943a4130a4ca"
  },
  {
-  "function": "build_and_enqueue_model_display_list",
-  "text": "Clean rewrite attempted (2 compiles, both worse than saved best 2280): 5195, then 3750 with the helper inlined. Not matched; saved best 2280 is unchanged.\n\nFacts from reading the full 160-line target asm:\n- Gate: func_802228F0(D_8005EA2C+0x3C, sp10) and func_8021D4C0() nonzero, then func_8011365C(sp10, temp). Then either (m3C&8 && D_80069838) path: s0=func_8021E344(D_80069838+6), a1=func_80238A54(s0,sp10), s4=0x38; or else s0=func_8021E344(4), a1=s0, s1|=0x38. Both return early on NULL s0.\n- The candidate in the saved best has the m3C&1 test reversed. Target: if (m3C&1) s4|=7 else s1|=7.\n- Three DB/DA/DF display commands are written to the dl pointer, then if ((m3C&0x7F)==1), three pairs of DE-cmds are appended to D_8005387C, D_80056998, D_800569A4 (w0=DE000000, w1=s0 then w0=DE000000, w1=val; global advanced by 2 words). Pair values: m40, m44, m48.\n- The 0x7F block calls func_802255D4/func_80225910, func_80225660/func_802259B0, func_802256EC/func_80225A50 with s4/s1 & 0xFFFF.\n\nNext step: restore saved_best (2280) and only fix the m3C&1 polarity and the 0x7F-block ordering; do not restart from the full rewrite, which is worse. Helper functions (static emit_pair) fail to link; inline the stores.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796298769.6531315,
-  "score_before": 5195,
-  "score_after": 3750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
- },
- {
-  "function": "build_and_enqueue_model_display_list",
-  "text": "Not matched. Two rewrites tried, both worse than saved best 2280 (3750, 4870). Main gap is register allocation of arg1 and prologue order.\nClean rewrite using u32 cmd[] stores, no goto.\nScored 4870, worse than saved best 2280.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796299790.9896805,
-  "score_before": 3750,
-  "score_after": 3750,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
- },
- {
   "function": "handle_effect_contact_burst",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session agent claude-haiku-low-38 released without a new compile. Current candidate (rev 37401ad449565f271452) scores about 1375. Remaining diff is frame layout and register assignment: target stores $s1 at 0x2c and $ra at 0x40, candidate stores $s0 at 0x28 and $s6/$ra at 0x40, and the target has an extra $ra save. Prior agents' notes say the candidate's block_6 zero-store path and the loop counter register are the main causes.",
   "by": "claude-haiku-low-38",
   "created_at": 1796358010.071998,
   "score_before": 1375,
   "score_after": 1375
- },
- {
-  "function": "build_and_enqueue_model_display_list",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled or changed: claimed after this session had used its 3 compiled claims.",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796506205.6654046,
-  "score_before": 2170,
-  "score_after": 2170
  },
  {
   "function": "handle_effect_contact_burst",
@@ -163169,5 +163100,83 @@
   "score_before": 1830,
   "score_after": 1830,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:9df1dada521baf66b89a1616bfdd415d3954cb4410c613a2d3a4f645a49e7934"
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "Stalled. Best candidate this session: revision 28b500239000f727cee1 (score 10915, sp10[0x40]); saved best 7160 is from an earlier attempt. Frame size: sp10[0x40] gives the correct 0x68 frame; 0x38 gives 0x60 and 0x48 gives 0x70, so keep 0x40. Remaining gap: target saves only s1-s4 plus ra, while the draft pulls in s0 too (extra sw s0 at 0x50). Likely fix is a variable lifetime change so one of the temporaries is not live across the calls (temp_v0_3 / var_s4 / var_s1). Tried: plain-C rewrite of the draft, sp10 sizes 0x38/0x48. Next step: restructure var_s4/var_s1 to reduce to four saved regs (try declaring var_s4 inside the branch that sets it, and making temp_v0_3 the only value carried across calls), starting from the 0x40 candidate, not saved_best.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795538912.1464725,
+  "score_before": 10915,
+  "score_after": 10915,
+  "handoff_inputs": "42fc7882de20e75894c43fa44b534ed3762ed493e8c4749a27c57dd64c19832e:7f51d6941d25fb015c3c20cfd8ef69e222e54e2b9b384ebe94cd10b977ef81d4:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "Hand-simplified rewrite without the m2c struct typedefs and with raw u16/u32 offsets (compile errors: missing externs D_8005EA2C, D_80069838, D_8002C1B0, D_8005387C; the rewrite also dropped the second and third D_ store blocks, so it was not a faithful test)\nNot measured: compile failed, no score",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795859968.7574449,
+  "score_before": 4745,
+  "score_after": 4745
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released by claude-haiku-low-10 without a compile. The saved m2c draft (with goto block_8, M2C_FIELD macros, __fence temps) needs a clean rewrite from the assembly before the first compile. Structure: display-list builder that writes 0xDB/0xDA/0xDE/0xDF command words through D_8005387C, D_80056998 and D_800569A4, gated by arg1 flags at +0x3C, with calls to func_8021E344, func_80238A54 and func_802255D4 and related helpers.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795948558.1735425,
+  "score_before": 3890,
+  "score_after": 3890
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "Returned to saved_best after a worse speculative change; tried explicit zero assignment to var_s4 (4170), which regressed. The best is the conditional reversal candidate at score 3685, one improvement from the rechecked 3890 baseline. Main mismatch is register/branch layout around the 0x38/7 flags and command writes. Target emits move v1,a1 and paired stores at offsets 0 and 4, while candidate addresses later fields directly through a1 (offsets 8/c); target lhu-vs-lw and target's beql layout also differ. Signature correction to two args was a small gain; initial grouped command assignment was score-neutral; changing only var_s1=0x38 to var_s4=0x38 was very poor. Next step: express buffer stores as writes through a typed u32* cursor and split flag initialization by allocation branch, then compare for v1-based paired stores and s4 initialization.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795951979.8442905,
+  "score_before": 4135,
+  "score_after": 3685,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "Improved saved best from 3685 to 3310. Key evidence: in the setup sequence target stores command word from arg1 offset 0x4C; replacing candidate zero assignment with *(s32 *)((s8*)arg1+0x4C) at M2C_FIELD(var_a1+8,...) raised score to 3310. Preserve that as saved best (revision d5f38f67b2f4c5dc54f7) if selectable. Earlier |=0x38 improved score but later source state changed; ensure best retained. Remaining assembly at target 65-86 explicitly emits pointer bump and DA380000/S2, DF000000/zero, then lw 0x3c(s3); candidate structured initializer must be rewritten to use command pointer progression and correct s3/s2 lifetimes. Highest-value remaining mismatch is current arg1 pointer held in s3 rather than s4 and setup branch register mapping.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795969861.9159198,
+  "score_before": 3685,
+  "score_after": 3310,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "Clean rewrite attempted (2 compiles, both worse than saved best 2280): 5195, then 3750 with the helper inlined. Not matched; saved best 2280 is unchanged.\n\nFacts from reading the full 160-line target asm:\n- Gate: func_802228F0(D_8005EA2C+0x3C, sp10) and func_8021D4C0() nonzero, then func_8011365C(sp10, temp). Then either (m3C&8 && D_80069838) path: s0=func_8021E344(D_80069838+6), a1=func_80238A54(s0,sp10), s4=0x38; or else s0=func_8021E344(4), a1=s0, s1|=0x38. Both return early on NULL s0.\n- The candidate in the saved best has the m3C&1 test reversed. Target: if (m3C&1) s4|=7 else s1|=7.\n- Three DB/DA/DF display commands are written to the dl pointer, then if ((m3C&0x7F)==1), three pairs of DE-cmds are appended to D_8005387C, D_80056998, D_800569A4 (w0=DE000000, w1=s0 then w0=DE000000, w1=val; global advanced by 2 words). Pair values: m40, m44, m48.\n- The 0x7F block calls func_802255D4/func_80225910, func_80225660/func_802259B0, func_802256EC/func_80225A50 with s4/s1 & 0xFFFF.\n\nNext step: restore saved_best (2280) and only fix the m3C&1 polarity and the 0x7F-block ordering; do not restart from the full rewrite, which is worse. Helper functions (static emit_pair) fail to link; inline the stores.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796298769.6531315,
+  "score_before": 5195,
+  "score_after": 3750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "Not matched. Two rewrites tried, both worse than saved best 2280 (3750, 4870). Main gap is register allocation of arg1 and prologue order.\nClean rewrite using u32 cmd[] stores, no goto.\nScored 4870, worse than saved best 2280.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796299790.9896805,
+  "score_before": 3750,
+  "score_after": 3750,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled or changed: claimed after this session had used its 3 compiled claims.",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796506205.6654046,
+  "score_before": 2170,
+  "score_after": 2170
+ },
+ {
+  "function": "build_and_enqueue_model_display_list",
+  "text": "PC check: 0 errors, 4 pointer-size warnings in CMD macro casts of pointers (fixedMatrix, modelDisplayList) to u32 display-list words. Genuine N64 segment addresses stored as 32-bit DL words; changing the cast would break the byte match, so kept.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798607475.1424,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f0ecbde740e54b73622409123823800a33cd9e65845c28c7a209e545b5473cbc:75a97eaa1d0fa61216c209d0e46fee492cf67455bf46011b833b701ebae2c4cd"
  }
 ]
