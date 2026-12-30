@@ -1,8 +1,8 @@
-s32 sendMessage(s32, s32, s32);
-s32 setMem(void *, s32, s32);
-extern s32 gPageNodeListHead[];
+s32 func_80116EB0(s32, s32, s32);
+s32 func_8011BA20(void *, s32, s32);
+extern s32 D_8004CA1C[];
 
-void allocate_tlb_page_group(void *arg0) {
+void func_80106F38(void *arg0) {
     s8 *temp_t0;
     s32 *var_a0;
     s32 *var_a3;
@@ -26,7 +26,7 @@ void allocate_tlb_page_group(void *arg0) {
     } else {
         *(s8 **)(temp_t0 + 0x10) = temp_t0 + 0x18;
     }
-    var_a0 = (s32 *)gPageNodeListHead;
+    var_a0 = (s32 *)D_8004CA1C;
     var_a3 = NULL;
     if (var_a0 != NULL) {
         do {
@@ -45,7 +45,7 @@ void allocate_tlb_page_group(void *arg0) {
     *(s16 *)(temp_t0 + 6) = (s16)temp_t1;
     *(s32 *)temp_t0 = 0;
     *var_a3 = (s32)temp_t0;
-    setMem(*(void **)(temp_t0 + 0x10), 0xFF, temp_a2);
-    sendMessage(*(s32 *)((s8 *)arg0 + 0xC), var_s0 << 12, 1);
+    func_8011BA20(*(void **)(temp_t0 + 0x10), 0xFF, temp_a2);
+    func_80116EB0(*(s32 *)((s8 *)arg0 + 0xC), var_s0 << 12, 1);
 }
 
