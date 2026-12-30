@@ -17,7 +17,7 @@ extern PakSaveIoRequest gSaveRequest;
 extern s32 D_8007E03C;
 extern s32 D_8007E050;
 extern s32 D_8007E044;
-extern s32 D_8007E038;
+extern s32 gSaveMenuItemTable;
 extern u8 D_8007DC15;
 
 /**
@@ -25,7 +25,7 @@ extern u8 D_8007DC15;
  * encoded from D_002D6DB4 plus the slot character at gSaveMenuState+0x3EA,
  * then the reply is mapped with mapSaveReply. Mapped codes 2, 3, 4/5 and 7
  * report the corresponding result (D_8007E03C/D_8007E050/D_8007E044/
- * D_8007E038) on the save menu; any other code stores the reply's last
+ * gSaveMenuItemTable) on the save menu; any other code stores the reply's last
  * status byte in D_8007DC15 and proceeds to saveGameData.
  */
 void request_save_by_name_and_report_result(void *saveMenu) {
@@ -61,7 +61,7 @@ void request_save_by_name_and_report_result(void *saveMenu) {
         reportResult(saveMenu, D_8007E044);
         break;
     case 7:
-        reportResult(saveMenu, D_8007E038);
+        reportResult(saveMenu, gSaveMenuItemTable);
         break;
     default:
         D_8007DC15 = pakReply.statusBytes[3];

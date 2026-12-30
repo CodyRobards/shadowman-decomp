@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 alLink(void *, void *);                     /* extern */
 s32 alUnlink(void *);                           /* extern */
-s32 func_80118570(s32);                             /* extern */
+s32 set_interrupt_mask(s32);                             /* extern */
 
 void alEvtqFlushType(void *arg0, s16 arg1) {
     s32 temp_s4;
     void *temp_s1;
     void *var_s0;
 
-    temp_s4 = func_80118570(1);
+    temp_s4 = set_interrupt_mask(1);
     var_s0 = (*(void **)((s8 *)arg0 + 8));
     if (var_s0 != NULL) {
         do {
@@ -36,6 +36,6 @@ void alEvtqFlushType(void *arg0, s16 arg1) {
             var_s0 = temp_s1;
         } while (var_s0 != NULL);
     }
-    func_80118570(temp_s4);
+    set_interrupt_mask(temp_s4);
 }
 

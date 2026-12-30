@@ -16,7 +16,7 @@ s32 func_80268840();
 s32 init_level_gauge_state(f32, f32, f32, u8);
 s32 set_level_spawn_data();
 s32 flag_is_set();
-s32 func_80275578();
+s32 reset_level_globals();
 s32 func_8029225C();
 s32 func_802D0850();
 s32 set_active_model();
@@ -84,7 +84,7 @@ void load_level(s32 levelId) {
     if (gLevels[levelId].unk18 != -1) {
         func_8029225C(gLevels[levelId].unkC, gLevels[levelId].unk18);
     }
-    func_80275578();
+    reset_level_globals();
     func_8010E86C();
     func_80260E74();
     func_802429C0();

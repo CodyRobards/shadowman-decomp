@@ -1,23 +1,23 @@
-extern s32 func_802D9E20(s32 *);
+extern s32 clear_save_menu_item_names(s32 *);
 extern s32 gMenuAssetRoot;
 extern s32 gSaveMenuState;
-extern s32 D_8007E038[];
+extern s32 gSaveMenuItemTable[];
 
 void func_8022855C(void) {
     s32 *p = (s32 *)gMenuAssetRoot;
     u8 *base;
     s32 q;
-    D_8007E038[0] = p[2] + 0xF0;
-    D_8007E038[1] = p[2] + 0x118;
-    D_8007E038[2] = p[2] + 0x140;
-    D_8007E038[3] = p[2] + 0x190;
-    D_8007E038[4] = p[2] + 0x1B8;
-    D_8007E038[5] = p[2] + 0x1E0;
-    D_8007E038[6] = p[2] + 0x208;
-    D_8007E038[12] = p[2] + 0x320;
-    D_8007E038[13] = p[2] + 0x370;
-    D_8007E038[14] = p[2] + 0x348;
-    D_8007E038[15] = p[2] + 0x398;
+    gSaveMenuItemTable[0] = p[2] + 0xF0;
+    gSaveMenuItemTable[1] = p[2] + 0x118;
+    gSaveMenuItemTable[2] = p[2] + 0x140;
+    gSaveMenuItemTable[3] = p[2] + 0x190;
+    gSaveMenuItemTable[4] = p[2] + 0x1B8;
+    gSaveMenuItemTable[5] = p[2] + 0x1E0;
+    gSaveMenuItemTable[6] = p[2] + 0x208;
+    gSaveMenuItemTable[12] = p[2] + 0x320;
+    gSaveMenuItemTable[13] = p[2] + 0x370;
+    gSaveMenuItemTable[14] = p[2] + 0x348;
+    gSaveMenuItemTable[15] = p[2] + 0x398;
     base = (u8 *)&gSaveMenuState;
     q = p[2];
     base[0x3F3] = 1;
@@ -27,6 +27,6 @@ void func_8022855C(void) {
     base[0x3ED] = 3;
     base[0x3EE] = 7;
     base[0x3EF] = 3;
-    D_8007E038[16] = q + 0x3C0;
-    func_802D9E20(D_8007E038);
+    gSaveMenuItemTable[16] = q + 0x3C0;
+    clear_save_menu_item_names(gSaveMenuItemTable);
 }

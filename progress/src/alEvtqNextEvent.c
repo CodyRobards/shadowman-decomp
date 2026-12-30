@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 s32 alLink(void *, void *);                     /* extern */
 s32 alUnlink(void *);                           /* extern */
 s32 copy_bytes(void *, s16 *, s32);      /* extern */
-s32 func_80118570(s32);                             /* extern */
+s32 set_interrupt_mask(s32);                             /* extern */
 
 s32 alEvtqNextEvent(void *arg0, s16 *arg1) {
     s32 temp_s2;
     s32 var_s0;
     void *temp_s0;
 
-    temp_s2 = func_80118570(1);
+    temp_s2 = set_interrupt_mask(1);
     temp_s0 = (*(void **)((s8 *)arg0 + 8));
     if (temp_s0 != NULL) {
         alUnlink(temp_s0);
@@ -33,7 +33,7 @@ s32 alEvtqNextEvent(void *arg0, s16 *arg1) {
         *arg1 = -1;
         var_s0 = 0;
     }
-    func_80118570(temp_s2);
+    set_interrupt_mask(temp_s2);
     return var_s0;
 }
 

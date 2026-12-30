@@ -1,6 +1,6 @@
 s16 find_nearest_visible_node();
-extern s32 D_800311FC;
-extern s32 D_80031200;
+extern s32 gNodeSearchGoal;
+extern s32 gPendingNodeGoal;
 extern s32 gNodes;
 extern s32 gBody;
 typedef struct 
@@ -24,7 +24,7 @@ typedef struct
  *    neighbour of current that descends that search toward the goal, with its
  *    position as the destination. Returns 0 when there is no goal (-1) or no
  *    next node toward it. Called by steer_actor_toward_goal each frame.
- * The search-state globals D_80031200/D_800311FC are reset by hand: -1 and
+ * The search-state globals gPendingNodeGoal/gNodeSearchGoal are reset by hand: -1 and
  * then the goal, which find_next_node_toward_goal checks its argument against.
  * The manual node-pointer arithmetic is kept as in the matching original: this
  * function reloads nextNode for the y/z destination components.
@@ -49,8 +49,8 @@ s32 set_walker_next_waypoint(void *walkerArg, s32 goalNode)
     walker->goalNode = goalNode;
     get_node_count();
     build_node_distances_from_goal(walker->goalNode, 0x23);
-    D_80031200 = -1;
-    D_800311FC = walker->goalNode;
+    gPendingNodeGoal = -1;
+    gNodeSearchGoal = walker->goalNode;
     goal = walker->goalNode;
     if (walker->currentNode == walker->goalNode)
     {

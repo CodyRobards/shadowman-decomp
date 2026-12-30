@@ -8,7 +8,7 @@ s32 setMem();
 s32 begin_save_pak_scan();
 s32 str_len();
 
-void func_802D9E20(void) {
+void clear_save_menu_item_names(void) {
 char *__repair_addr;
 
     s32 *p;

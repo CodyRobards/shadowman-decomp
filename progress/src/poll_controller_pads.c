@@ -13,12 +13,12 @@ typedef struct {
 extern ContState gPadState;
 extern u8 D_80058EF0[];
 extern u8 D_8005901C[];
-s32 func_80118570(s32);
+s32 set_interrupt_mask(s32);
 s32 sendMessage(void *, void *, s32);
 
 /**
  * Per-frame controller poll called from the main loop: copies the freshly read controller data (next)
- * into cur with interrupts disabled (func_80118570 saves/restores the status register), folds
+ * into cur with interrupts disabled (set_interrupt_mask saves/restores the status register), folds
  * analog-stick deflections past +/-0x1F into dpad-style bits 0x10000-0x80000, updates each pad's held
  * and just-pressed buttons, then posts the two D_80058EF0 messages to the D_8005901C queue to request
  * the next read.
@@ -28,10 +28,10 @@ void poll_controller_pads(void) {
     s32 padIndex;
     s32 buttons;
 
-    mask = func_80118570(1);
+    mask = set_interrupt_mask(1);
     *(struct Sa { ContStat s[4]; } *)gPadState.cur.status = *(struct Sa *)gPadState.next.status;
     *(struct Pa { ContPad p[4]; } *)gPadState.cur.pad = *(struct Pa *)gPadState.next.pad;
-    func_80118570(mask);
+    set_interrupt_mask(mask);
 
     for (padIndex = 0; padIndex < 4; padIndex++) {
         buttons = gPadState.cur.pad[padIndex].button;

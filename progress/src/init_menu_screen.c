@@ -20,7 +20,7 @@ extern s32 menuAssetBase;
 extern s8 gCurrentViewChanged;
 extern s32 gActorSlots;
 extern s32 gDefaultListHead;
-extern u8 D_80030630[];
+extern u8 gMenuEntries[];
 extern s8 menuEntry0Alt;
 extern s32 gEmitterSounds[2];
 extern s32 gMenuArchive;
@@ -41,7 +41,7 @@ extern s32 gSaveMenuState;
 /* One row of the level table gLevels (0x34 bytes); value at +8 selects the
  * menu's level mode, as set by set_menu_level_mode. */
 typedef struct { u8 pad[8]; s16 value; u8 rest[0x2A]; } LevelRow;
-/* One 32-byte record of the menu entry table at D_80030630: id identifies the
+/* One 32-byte record of the menu entry table at gMenuEntries: id identifies the
  * entry (matched against gActorSlots below), flags carries the selection marks
  * this function maintains - 0x10/0x20 for the two matched entries, 0x08 when
  * neither applies - and count is filled from game state by set_menu_entry_count.
@@ -74,9 +74,9 @@ void init_menu_screen(void)
     func_8022B090();
     /* record 3's flags byte */
     if (D_80075F4C != 0) {
-        D_80030630[0x63] |= 8;
+        gMenuEntries[0x63] |= 8;
     } else {
-        D_80030630[0x63] &= 0xF7;
+        gMenuEntries[0x63] &= 0xF7;
     }
     if (gEmitterSounds[0] != 0) {
         stop_sound(gEmitterSounds[0]);
@@ -138,7 +138,7 @@ void init_menu_screen(void)
     set_menu_entry_count(0x14, D_80074C48[0]);
     set_menu_entry_count(1, D_80074C48[2]);
     i = 0;
-    entry = (MenuEntry *)D_80030630;
+    entry = (MenuEntry *)gMenuEntries;
     slots = &gActorSlots;
     menuActorEntry[1] = -1;
     menuActorEntry[0] = -1;

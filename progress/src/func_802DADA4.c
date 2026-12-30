@@ -1,25 +1,25 @@
 typedef struct { int pad[2]; char *p; } S;
-extern void func_802D9E20(int *, int, char *);
+extern void clear_save_menu_item_names(int *, int, char *);
 extern S *D_8007DB68;
 extern char gSaveMenuState[];
-extern int D_8007E038[];
+extern int gSaveMenuItemTable[];
 
 void func_802DADA4(void) {
     char *a1;
     int three = 3;
-    D_8007E038[0] = (int)(D_8007DB68->p + 0x168);
-    D_8007E038[1] = (int)(D_8007DB68->p + 0x190);
-    D_8007E038[2] = (int)(D_8007DB68->p + 0x1B8);
-    D_8007E038[3] = (int)(D_8007DB68->p + 0x208);
-    D_8007E038[4] = (int)(D_8007DB68->p + 0x230);
-    D_8007E038[5] = (int)(D_8007DB68->p + 0x258);
-    D_8007E038[6] = (int)(D_8007DB68->p + 0x280);
-    D_8007E038[12] = (int)(D_8007DB68->p + 0x320);
-    D_8007E038[13] = (int)(D_8007DB68->p + 0x370);
-    D_8007E038[14] = (int)(D_8007DB68->p + 0x348);
+    gSaveMenuItemTable[0] = (int)(D_8007DB68->p + 0x168);
+    gSaveMenuItemTable[1] = (int)(D_8007DB68->p + 0x190);
+    gSaveMenuItemTable[2] = (int)(D_8007DB68->p + 0x1B8);
+    gSaveMenuItemTable[3] = (int)(D_8007DB68->p + 0x208);
+    gSaveMenuItemTable[4] = (int)(D_8007DB68->p + 0x230);
+    gSaveMenuItemTable[5] = (int)(D_8007DB68->p + 0x258);
+    gSaveMenuItemTable[6] = (int)(D_8007DB68->p + 0x280);
+    gSaveMenuItemTable[12] = (int)(D_8007DB68->p + 0x320);
+    gSaveMenuItemTable[13] = (int)(D_8007DB68->p + 0x370);
+    gSaveMenuItemTable[14] = (int)(D_8007DB68->p + 0x348);
     a1 = D_8007DB68->p + 0x398;
-    D_8007E038[15] = (int)a1;
-    D_8007E038[16] = 0;
+    gSaveMenuItemTable[15] = (int)a1;
+    gSaveMenuItemTable[16] = 0;
     gSaveMenuState[0x3F3] = 1;
     gSaveMenuState[0x3F4] = 2;
     gSaveMenuState[0x3F1] = 0;
@@ -27,6 +27,6 @@ void func_802DADA4(void) {
     gSaveMenuState[0x3ED] = three;
     gSaveMenuState[0x3EE] = 7;
     gSaveMenuState[0x3EF] = three;
-    func_802D9E20(D_8007E038, three, a1);
+    clear_save_menu_item_names(gSaveMenuItemTable, three, a1);
 }
 

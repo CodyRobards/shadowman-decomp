@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80118570(s32);                             /* extern */
+s32 set_interrupt_mask(s32);                             /* extern */
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
 
@@ -22,7 +22,7 @@ void remove_queued_events(void *arg0, s32 arg1) {
     void *temp_s1;
     void *var_s0;
 
-    temp_s4 = func_80118570(1);
+    temp_s4 = set_interrupt_mask(1);
     var_s0 = M2C_FIELD(arg0, void **, 8);
     if (var_s0 != NULL) {
         __repair_rows: {
@@ -38,6 +38,6 @@ void remove_queued_events(void *arg0, s32 arg1) {
         }
 if (var_s0 != NULL) goto __repair_rows;
     }
-    func_80118570(temp_s4);
+    set_interrupt_mask(temp_s4);
 }
 

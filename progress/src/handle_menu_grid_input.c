@@ -1,7 +1,7 @@
 typedef struct { s16 id; u8 pad[0x1E]; } Entry;
 typedef s32 M2C_UNK;
 extern s32 gInputPressed;
-extern Entry D_80030630[];
+extern Entry gMenuEntries[];
 extern u8 gMenuCursorCol, gMenuCursorRow, gMenuCursorIndex;
 extern s8 menuActorEntry[];
 void func_8025EEF4(s32);
@@ -54,7 +54,7 @@ void handle_menu_grid_input(void) {
         }
     }
     if (gInputPressed & 0x400) {
-        selectedId = D_80030630[gMenuCursorIndex].id;
+        selectedId = gMenuEntries[gMenuCursorIndex].id;
         if (selectedId == 0 || selectedId == 0x16 || selectedId == 0x18 || selectedId == 0x1D || selectedId == 4) {
             activate_selected_menu_entry(0);
             var_v0 = (s32 *)0x80030000;

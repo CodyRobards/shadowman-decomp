@@ -19,8 +19,8 @@ extern float D_8007B00C;
 extern s32 D_800311F4;
 extern s16 D_800311F8;
 extern s16 D_800311FA;
-extern s32 D_800311FC;
-extern s32 D_80031200;
+extern s32 gNodeSearchGoal;
+extern s32 gPendingNodeGoal;
 extern s32 D_80031204;
 extern s32 D_80031208;
 extern s32 D_8003120C;
@@ -40,12 +40,21 @@ extern s32 D_8007B000;
 extern f32 gAimYawFarLimit;
 extern s16 D_8007B0A0;
 
-void func_80275578(void) {
+/**
+ * Resets level-load global state, called from load_level: clears the
+ * node-search goal (gNodeSearchGoal/gPendingNodeGoal to -1, so the next
+ * walker/camera goal search starts fresh), zeroes the misc counters in
+ * the 0x800311F4 and 0x8007AF80 clusters, re-enables the aim/area-entry
+ * flag bytes, and restores the four float tuning defaults (aim far
+ * limit, step height, and the two unnamed floats at 0x8007B00C and
+ * 0x8007AF80) from ROM constants at 0x214268..0x214274.
+ */
+void reset_level_globals(void) {
     D_800311F4 = -1;
     D_800311FA = 0;
-    D_800311FC = -1;
+    gNodeSearchGoal = -1;
     D_8007AF8C = 0;
-    D_80031200 = -1;
+    gPendingNodeGoal = -1;
     D_80031204 = 1;
     D_8007AFFE = 0;
     D_8007B000 = 0;
@@ -69,4 +78,3 @@ void func_80275578(void) {
     gStepHeight = *(f32 *)0x214270;
     D_8007AF80 = *(f32 *)0x214274;
 }
-

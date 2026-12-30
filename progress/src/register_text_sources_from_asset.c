@@ -1,40 +1,45 @@
-extern u8 *load_archive_entry(s32, s16);
+extern u8 *load_archive_entry(AssetArchive *, s16);
 extern s32 text_strcmp(u8 *, u8 *);
-extern s32 text_delimiter_code(u8);
+extern s32 text_delimiter_code(s32);
 extern void register_text_source(u8 *, u8 *);
-extern u8 D_21B19C[];
+extern u8 gTextSourceEndTag[];
 
-void register_text_sources_from_asset(s32 arg0, s16 arg1) {
-    u8 buf[0x50];
-    u8 *s;
-    s32 done;
-    s32 n;
+/**
+ * Loads the given archive entry as tagged text and registers each entry's body in the text-source
+ * table under its tag name. It scans for '<tag>' markers, stops at the end tag named by
+ * gTextSourceEndTag, skips to the end of the tag line and past whitespace delimiters, and hands
+ * register_text_source the tag and the body text that follows.
+ */
+void register_text_sources_from_asset(AssetArchive *archive, s16 entryId) {
+    u8 tagName[0x50];
+    u8 *cursor;
+    s32 reachedEndTag;
+    s32 tagLen;
 
-    u8 *r;
+    u8 *textBuffer;
 
-    r = load_archive_entry(arg0, arg1);
-    if (r != 0) {
-        s = r;
-        done = 0;
+    textBuffer = load_archive_entry(archive, entryId);
+    if (textBuffer != 0) {
+        cursor = textBuffer;
+        reachedEndTag = 0;
         do {
-            while (*s++ != '<') {
+            while (*cursor++ != '<') {
             }
-            n = 0;
-            while (*s != '>' && n < 0x50) {
-                buf[n++] = *s++;
+            tagLen = 0;
+            while (*cursor != '>' && tagLen < 0x50) {
+                tagName[tagLen++] = *cursor++;
             }
-            buf[n] = 0;
-            if (text_strcmp(buf, D_21B19C) == 0) {
-                done = 1;
+            tagName[tagLen] = 0;
+            if (text_strcmp(tagName, gTextSourceEndTag) == 0) {
+                reachedEndTag = 1;
             } else {
-                while (*s++ != '\n') {
+                while (*cursor++ != '\n') {
                 }
-                while (text_delimiter_code(*s) != 0) {
-                    s++;
+                while (text_delimiter_code(*cursor) != 0) {
+                    cursor++;
                 }
-                register_text_source(buf, s);
+                register_text_source(tagName, cursor);
             }
-        } while (done == 0);
+        } while (reachedEndTag == 0);
     }
 }
-

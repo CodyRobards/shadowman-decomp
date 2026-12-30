@@ -3,7 +3,7 @@ extern u8 D_80000325;
 extern u8 D_80075B13;
 extern u8 D_80074BB3;
 extern u8 gEffectState[];
-extern u8 D_80030630[];
+extern u8 gMenuEntries[];
 extern u8 entryStats[];
 extern u8 gEntryTotals[];
 extern u8 D_80075B14[];
@@ -114,7 +114,7 @@ void saveGameData(s32 task)
   memcpy(cursor, header.bytes, 7);
   cursor += 7;
   {
-    u8 *flagsRecord = D_80030630;
+    u8 *flagsRecord = gMenuEntries;
     index = 0;
     do
     {

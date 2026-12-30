@@ -1,6 +1,6 @@
 extern u8 D_8000031C[];
 extern u8 gEffectState[];
-extern u8 D_80030630[];
+extern u8 gMenuEntries[];
 extern u8 entryStats[];
 extern u16 gActionButtonPresets[][15];
 extern u16 gActionButtonMap[];
@@ -64,7 +64,7 @@ void loadGameData(void *task, u8 *saveImage)
   memcpy(header, saveImage, 7);
   saveImage += 7;
   i = 0;
-  flagsRecord = D_80030630;
+  flagsRecord = gMenuEntries;
   systemData = D_8000031C;
   settings = gEffectState;
   actionMap = gActionButtonMap;

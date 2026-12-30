@@ -1,4 +1,4 @@
-extern u8 D_80030630[];
+extern u8 gMenuEntries[];
 extern u8 D_00209890[];
 extern s32 gLevelId;
 void clear_slot_actors(s32 arg0);
@@ -21,8 +21,8 @@ f32 func_80246928(f32 arg0)
   }
   if (v & 1)
   {
-    D_80030630[0x1A3] |= 2;
-    D_80030630[0x263] = D_80030630[0x263] | 2;
+    gMenuEntries[0x1A3] |= 2;
+    gMenuEntries[0x263] = gMenuEntries[0x263] | 2;
   }
   else
   {
@@ -33,8 +33,8 @@ f32 func_80246928(f32 arg0)
     {
       clear_slot_actors(0);
     }
-    D_80030630[0x1A3] &= 0xFD;
-    D_80030630[0x263] &= 0xFD;
+    gMenuEntries[0x1A3] &= 0xFD;
+    gMenuEntries[0x263] &= 0xFD;
   }
   return arg0;
 }

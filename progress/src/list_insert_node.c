@@ -1,11 +1,11 @@
-s32 func_80118570();
+s32 set_interrupt_mask();
 extern char D_8004AEB8[];
 void list_insert_node(void *arg0, s32 arg1, s32 arg2) {
     unsigned int temp_v0;
     char *g;
     void *head_1;
     void *head_2;
-    do { temp_v0 = func_80118570(1);
+    do { temp_v0 = set_interrupt_mask(1);
     g = D_8004AEB8;
     ((volatile s32 *)arg0)[0] = arg2;
     ((volatile s32 *)arg0)[1] = arg1;
@@ -17,5 +17,5 @@ void list_insert_node(void *arg0, s32 arg1, s32 arg2) {
         ((void **)head_2)[3] = arg0;
     } } while (0);
     *(void **)(g + 0x10) = arg0;
-    func_80118570(temp_v0);
+    set_interrupt_mask(temp_v0);
 }

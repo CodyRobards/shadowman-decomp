@@ -31,7 +31,7 @@ extern const u8 menuFont[];
 extern const char D_20B078[], D_20B210[], D_20B280[];
 extern s32 menuAssetBase;
 extern f32 screenScaleX, screenScaleY;
-extern MenuEntry D_80030630[];
+extern MenuEntry gMenuEntries[];
 extern const char *D_80030BD4[], *D_80030BEC[], *D_80030C04[], *D_80030C1C[];
 extern u32 gFrameTicks;
 extern s32 gPadButtons;
@@ -59,7 +59,7 @@ void func_8025E214(void) {
     i = (D_80074C33 >> 2) + 26;
     x = gMenuCursorCol * 31 + 86;
     y = gMenuCursorRow * 27 + 26;
-    if ((D_80030630[gMenuCursorIndex].flags & 8) && (D_80030630[gMenuCursorIndex].flags & D_80074C32)) {
+    if ((gMenuEntries[gMenuCursorIndex].flags & 8) && (gMenuEntries[gMenuCursorIndex].flags & D_80074C32)) {
         color.r = color.g = color.b = 255;
     } else {
         color.r = 255;
@@ -67,10 +67,10 @@ void func_8025E214(void) {
     }
     queue_sprite_quad(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
 
-    if ((D_80030630[gMenuCursorIndex].flags & 8) && (D_80030630[gMenuCursorIndex].flags & D_80074C32)) {
+    if ((gMenuEntries[gMenuCursorIndex].flags & 8) && (gMenuEntries[gMenuCursorIndex].flags & D_80074C32)) {
         textY = 0;
         color.r = color.g = color.b = color.a = 255;
-        if (gPadButtons == 0 && D_80030630[gMenuCursorIndex].detailType != 2) {
+        if (gPadButtons == 0 && gMenuEntries[gMenuCursorIndex].detailType != 2) {
             D_80074C40 += gFrameTicks;
             if (D_80074C40 >= 360.0f) {
                 D_80074C40 -= 360.0f;
@@ -80,13 +80,13 @@ void func_8025E214(void) {
         }
         switch (D_80074C40 / 180) {
         case 0:
-            if (D_80030630[gMenuCursorIndex].count != -1) {
-                sprintf(text, D_20B078, D_80030630[gMenuCursorIndex].names[menuLanguage], D_80030630[gMenuCursorIndex].count);
-} else if (D_80030630[gMenuCursorIndex].id == 7) { if (D_80074C32 == 2) { copy_cstring(text, D_80030BD4[menuLanguage]); } else { copy_cstring(text, D_80030630[gMenuCursorIndex].names[menuLanguage]); } } else { copy_cstring(text, D_80030630[gMenuCursorIndex].names[menuLanguage]); }
+            if (gMenuEntries[gMenuCursorIndex].count != -1) {
+                sprintf(text, D_20B078, gMenuEntries[gMenuCursorIndex].names[menuLanguage], gMenuEntries[gMenuCursorIndex].count);
+} else if (gMenuEntries[gMenuCursorIndex].id == 7) { if (D_80074C32 == 2) { copy_cstring(text, D_80030BD4[menuLanguage]); } else { copy_cstring(text, gMenuEntries[gMenuCursorIndex].names[menuLanguage]); } } else { copy_cstring(text, gMenuEntries[gMenuCursorIndex].names[menuLanguage]); }
             textY = 205;
             break;
         case 1:
-            switch (D_80030630[gMenuCursorIndex].detailType) {
+            switch (gMenuEntries[gMenuCursorIndex].detailType) {
             case 0:
                 sprintf(text, D_20B210, get_action_button_text(gActionButtonMap.values[8]), get_action_button_text(gActionButtonMap.values[9]), D_80030BEC[gEffectState.language], get_action_button_text(gActionButtonMap.values[6]), D_80030C04[gEffectState.language]);
                 textY = 200;
@@ -107,26 +107,26 @@ void func_8025E214(void) {
             if (i >= 30) {
                 return;
             }
-            if (D_80030630[i].id != -1 && (D_80030630[i].flags & 0x38)) {
-                if (D_80030630[i].flags & 0x10) {
+            if (gMenuEntries[i].id != -1 && (gMenuEntries[i].flags & 0x38)) {
+                if (gMenuEntries[i].flags & 0x10) {
                     x = 40;
                     y = 95;
                     color.r = color.g = color.b = color.a = 255;
-                } else if (D_80030630[i].flags & 0x20) {
+                } else if (gMenuEntries[i].flags & 0x20) {
                     x = 257;
                     y = 95;
                     color.r = color.g = color.b = color.a = 255;
                 } else {
                     x = col * 31 + 86;
                     y = row * 27 + 26;
-                    if (D_80030630[i].flags & D_80074C32) {
+                    if (gMenuEntries[i].flags & D_80074C32) {
                         color.r = color.g = color.b = color.a = 255;
                     } else {
                         color.r = color.g = color.b = 150;
                         color.a = 128;
                     }
                 }
-                queue_sprite_quad(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[D_80030630[i].icon] + 32, D_80074C20[D_80030630[i].icon], 0, 0, color.r, color.g, color.b, color.a);
+                queue_sprite_quad(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[gMenuEntries[i].icon] + 32, D_80074C20[gMenuEntries[i].icon], 0, 0, color.r, color.g, color.b, color.a);
             }
         }
     }

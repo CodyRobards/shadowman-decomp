@@ -10,7 +10,7 @@ extern s32 gCameraMotion;
 extern s32 gUnderwater;
 extern u8 D_8007DB9B;
 
-s32 func_80243344(void)
+s32 is_camera_motion_button_triggered(void)
 {
     s32 r;
     s32 ret;

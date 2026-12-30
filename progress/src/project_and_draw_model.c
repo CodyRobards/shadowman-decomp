@@ -16,38 +16,45 @@ typedef struct {
     Rec *m64;
 } Obj;
 
-void project_and_draw_model(Obj *arg0, s32 arg1) {
-    Rec *r = arg0->m64;
-    s16 i;
+/**
+ * Project and draw a model if one is loaded. Models with flag bits set (record flags & 0x7F) are
+ * enqueued directly, bit 2 of the flags halfword takes the view-matrix draw path, and otherwise the 12
+ * floats of the view matrix at gView+0x3C are scaled by a constant, the vertices are
+ * transformed/projected, and display lists are built with drawMode remapped from the clip result (all
+ * inside -> 0, partly clipped -> 1; all clipped returns).
+ */
+void project_and_draw_model(Obj *modelObject, s32 drawMode) {
+    Rec *modelRecord = modelObject->m64;
+    s16 viewIndex;
 
-    s32 res;
-    f32 *p;
+    s32 clipResult;
+    f32 *viewFloat;
 
     if (gLoadedObject != 0) {
-        if (r->m3C & 0x7F) {
-            build_and_enqueue_model_display_list(arg0, r);
+        if (modelRecord->m3C & 0x7F) {
+            build_and_enqueue_model_display_list(modelObject, modelRecord);
             return;
         }
-        if (*(u16 *)((u8 *)r + 0x3C) & 4) {
-            draw_model_with_view_matrix(arg0, arg1 & 0xFF);
+        if (*(u16 *)((u8 *)modelRecord + 0x3C) & 4) {
+            draw_model_with_view_matrix(modelObject, drawMode & 0xFF);
             return;
         }
-        for (i = 0; i < 0xC; i++) {
-            p = (f32 *)(gView + i * 4);
-            p[0xF] = p[0xF] * *(f32 *)0x200190;
+        for (viewIndex = 0; viewIndex < 0xC; viewIndex++) {
+            viewFloat = (f32 *)(gView + viewIndex * 4);
+            viewFloat[0xF] = viewFloat[0xF] * *(f32 *)0x200190;
         }
-        res = transform_and_project_vertices(r, 0, arg0->m64->m32, arg1 & 0xFF);
-        switch ((u32)res) {
+        clipResult = transform_and_project_vertices(modelRecord, 0, modelObject->m64->m32, drawMode & 0xFF);
+        switch ((u32)clipResult) {
         case 0:
             return;
         case 1:
-            arg1 = 0;
+            drawMode = 0;
             break;
         case 2:
-            arg1 = 1;
+            drawMode = 1;
             break;
         }
-        build_transition_display_lists(arg0, arg1 & 0xFF);
+        build_transition_display_lists(modelObject, drawMode & 0xFF);
     }
 }
 

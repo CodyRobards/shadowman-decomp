@@ -1,50 +1,55 @@
 extern s32 str_len(u8 *);
 
-u32 hash_string(u8 *arg0) {
-    u32 k;
-    u32 h;
+/**
+ * Hashes a name string for lookups (sounds and spawned objects are resolved by hash): only
+ * alphanumeric characters contribute, lowercase is folded to uppercase, and each character rotates the
+ * hash left and a length-derived key right by a varying amount.
+ */
+u32 hash_string(u8 *name) {
+    u32 rotKey;
+    u32 hash;
     u32 len;
-    u32 i;
-    u32 c;
-    u32 n;
+    u32 index;
+    u32 ch;
+    u32 shiftCount;
     
-    u32 t;
+    u32 hTopBit;
 u32 __repair_phase_t;
 
-    len = str_len(arg0);
-    k = (len << 13) | len;
-    h = 0;
-    for (i = 0; i < len; i++) {
-        c = arg0[i];
-        if (c < 0x30) continue;
-        if (c - 0x3A < 7) continue;
-        if (c - 0x5B < 6) continue;
-        if (c >= 0x7B) continue;
-        if (c - 0x61 < 0x1A) {
-            c &= 0xDF;
+    len = str_len(name);
+    rotKey = (len << 13) | len;
+    hash = 0;
+    for (index = 0; index < len; index++) {
+        ch = name[index];
+        if (ch < 0x30) continue;
+        if (ch - 0x3A < 7) continue;
+        if (ch - 0x5B < 6) continue;
+        if (ch >= 0x7B) continue;
+        if (ch - 0x61 < 0x1A) {
+            ch &= 0xDF;
         }
-        h ^= c << (i & 7);
-        h ^= k;
-        n = (c + i) & 7;
+        hash ^= ch << (index & 7);
+        hash ^= rotKey;
+        shiftCount = (ch + index) & 7;
         {
             u32 c_1;
-            for (c_1 = 0; c_1 < n; c_1++) {
-                t = h & 0x80000000;
-                h <<= 1;
-                do { if (t) {
-                    h |= 1;
+            for (c_1 = 0; c_1 < shiftCount; c_1++) {
+                hTopBit = hash & 0x80000000;
+                hash <<= 1;
+                do { if (hTopBit) {
+                    hash |= 1;
                 } else {
-                    h &= ~1;
+                    hash &= ~1;
                 }
-                __repair_phase_t = k & 1;
-                k >>= 1; } while (0);
+                __repair_phase_t = rotKey & 1;
+                rotKey >>= 1; } while (0);
                 if (__repair_phase_t) {
-                    k |= 0x80000000;
+                    rotKey |= 0x80000000;
                 } else {
-                    k &= 0x7FFFFFFF;
+                    rotKey &= 0x7FFFFFFF;
                 }
             }
         }
     }
-    return h;
+    return hash;
 }

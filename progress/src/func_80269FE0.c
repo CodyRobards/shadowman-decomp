@@ -3,7 +3,7 @@ typedef struct { s32 a[3]; } V;
 extern S gLevelGaugeState;
 extern s32 D_80075B00;
 extern V D_20E260;
-s32 func_80260368(s32);
+s32 count_menu_entries(s32);
 
 s32 func_80269FE0(s32 a0) {
     V arr;
@@ -16,7 +16,7 @@ s32 func_80269FE0(s32 a0) {
         a0 -= v;
         gLevelGaugeState.v = 0;
     } else {
-        t = arr.a[func_80260368(0)];
+        t = arr.a[count_menu_entries(0)];
         if (t < gLevelGaugeState.v) {
             a0 -= gLevelGaugeState.v - t;
             gLevelGaugeState.v = t;

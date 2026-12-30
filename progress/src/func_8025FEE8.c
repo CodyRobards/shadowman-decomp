@@ -1,5 +1,5 @@
 typedef struct { s16 type; u8 pad; u8 flags; u8 unknown[28]; } Entry;
-extern Entry D_80030630[30];
+extern Entry gMenuEntries[30];
 extern u8 D_80074C48[];
 s32 func_8025FEE8(u32 type)
 {
@@ -14,7 +14,7 @@ s32 func_8025FEE8(u32 type)
     case 1: D_80074C48[2]++; break;
     }
     specialA = 26;
-    base = D_80030630;
+    base = gMenuEntries;
     specialB = 30;
     entry = base;
     end = entry + 30;

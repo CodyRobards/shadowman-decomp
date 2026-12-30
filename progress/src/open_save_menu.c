@@ -4,7 +4,7 @@ typedef struct { s32 type; s8 slotIndex; } PakRequest2BC;
 typedef struct { u8 pad0[0x3E8]; u8 shadowmanSaveCount; u8 pad3E9[0xD]; u16 emptySlotCount; u8 pad3F8[8]; u32 pakSizeResult; } SaveScanState2BC;
 typedef struct { s32 stack[13]; u16 count; } MenuStack2BC;
 extern MenuDriver2BC *D_8007DB68;
-extern PakBuffers2BC D_8007E038;
+extern PakBuffers2BC gSaveMenuItemTable;
 extern PakRequest2BC gSaveRequest;
 extern u8 D_80046380[];
 extern s8 D_8004638C;
@@ -32,10 +32,10 @@ void open_save_menu(MenuStack2BC *menuStack) {
     s32 replyMsg;
     s32 mappedReply;
 
-    D_8007E038.buf3E8a = D_8007E038.buf3E8b = (s32)(D_8007DB68->data + 0x3E8);
-    D_8007E038.buf528 = (s32)(D_8007DB68->data + 0x528);
-    D_8007E038.buf488 = (s32)(D_8007DB68->data + 0x488);
-    D_8007E038.buf4B0 = (s32)(D_8007DB68->data + 0x4B0);
+    gSaveMenuItemTable.buf3E8a = gSaveMenuItemTable.buf3E8b = (s32)(D_8007DB68->data + 0x3E8);
+    gSaveMenuItemTable.buf528 = (s32)(D_8007DB68->data + 0x528);
+    gSaveMenuItemTable.buf488 = (s32)(D_8007DB68->data + 0x488);
+    gSaveMenuItemTable.buf4B0 = (s32)(D_8007DB68->data + 0x4B0);
     gSaveRequest.type = 0;
     gSaveRequest.slotIndex = 0;
     sendMessage(D_8005901C, D_80046380, 1);

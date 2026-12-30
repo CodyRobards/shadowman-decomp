@@ -1,5 +1,5 @@
 typedef struct { s16 unk0; u8 unk2; u8 flags; u8 pad[0x1C]; } Rec;
-extern Rec D_80030630[];
+extern Rec gMenuEntries[];
 extern u8 gMenuCursorIndex;
 extern u8 D_80074C32;
 extern u8 gCurrentViewChanged;
@@ -16,7 +16,7 @@ void open_menu_entry_screen(void *);
 void clear_menu_equip_slot(s32);
 void activate_selected_menu_entry(s32 arg0)
 {
-  Rec *base = D_80030630;
+  Rec *base = gMenuEntries;
   Rec *r = &base[gMenuCursorIndex];
   s32 mode;
   if (r->unk0 != -1)
@@ -39,14 +39,14 @@ void activate_selected_menu_entry(s32 arg0)
     }
     mode = 0x20;
     if (!arg0) mode = 0x10;
-    if (D_80030630[gMenuCursorIndex].flags & 8)
+    if (gMenuEntries[gMenuCursorIndex].flags & 8)
     {
       clear_menu_equip_slot(arg0);
-      if (D_80030630[gMenuCursorIndex].flags & D_80074C32)
+      if (gMenuEntries[gMenuCursorIndex].flags & D_80074C32)
       {
         menuActorEntry[arg0] = gMenuCursorIndex;
-        D_80030630[gMenuCursorIndex].flags &= 0xF7;
-        D_80030630[gMenuCursorIndex].flags |= mode;
+        gMenuEntries[gMenuCursorIndex].flags &= 0xF7;
+        gMenuEntries[gMenuCursorIndex].flags |= mode;
       }
       return;
     }

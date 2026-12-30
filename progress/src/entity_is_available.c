@@ -1,14 +1,14 @@
 typedef struct { s16 id; u8 pad[1]; u8 flags; u8 rest[0x1C]; } Ent;
-extern Ent D_80030630[];
+extern Ent gMenuEntries[];
 extern u8 D_80074C32;
 void set_menu_level_mode(s32);
 
 s32 entity_is_available(s32 arg0) {
     s32 i;
     for (i = 0; i < 0x1E; i++) {
-        if (D_80030630[i].id == arg0) {
+        if (gMenuEntries[i].id == arg0) {
             set_menu_level_mode(arg0);
-            return (D_80030630[i].flags & D_80074C32) != 0;
+            return (gMenuEntries[i].flags & D_80074C32) != 0;
         }
     }
     return 0;

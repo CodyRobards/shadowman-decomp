@@ -35,7 +35,7 @@ extern Actor *gBody;
 extern Actor gCamera;
 extern Node *gNodes;
 extern s32 *gNodeGoalDistances;
-extern s32 D_800311FC;
+extern s32 gNodeSearchGoal;
 extern s32 gLevelId;
 extern KindInfo gWeaponInfo[];
 extern WeaponInfo gLevels[];
@@ -94,7 +94,7 @@ void func_802705B8(s32 arg0) {
             gActor->unk18 = gCameraGoalNode;
         }
         node = gActor->node;
-        if (gActor->unk18 == gCameraGoalNode && D_800311FC == gActor->unk18) {
+        if (gActor->unk18 == gCameraGoalNode && gNodeSearchGoal == gActor->unk18) {
             link = gNodeGoalDistances[node];
             if (link == -1) {
                 if (gActor->kind == 0x24 && randomNext() % 100 < 50 && (gActor->unk48 & 0x1000)) {

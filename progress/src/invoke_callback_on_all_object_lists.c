@@ -18,7 +18,7 @@ extern s32 gObjectListHeads;
 extern s32 gTeamListHeads;
 extern s32 gHighestModelEntryIndex;
 
-void func_80266E0C(s32 arg0, s32 arg1) {
+void invoke_callback_on_all_object_lists(s32 arg0, s32 arg1) {
     s32 var_s0;
     s32 var_s1;
 

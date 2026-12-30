@@ -7,7 +7,7 @@ extern char D_2040F0[];
 void set_flag(s32);
 void spawn_object(void *, void *, s32, s32, s32, void *);
 
-void func_802C8A48(void) {
+void maybe_spawn_id27_object(void) {
     Sub *s = D_8007BE78->sub;
     if (D_8007BE78->id == 0x27) {
         s = *(Sub **)((char *)D_8007BE78 + 8);

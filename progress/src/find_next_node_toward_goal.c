@@ -1,11 +1,11 @@
-extern s32 D_800311FC;
-extern s32 D_80031200;
+extern s32 gNodeSearchGoal;
+extern s32 gPendingNodeGoal;
 extern s16 func_802922C0(s16);
 
 s16 find_next_node_toward_goal(s16 arg0, s16 arg1) {
-    if (D_800311FC != arg1) {
-        if (D_80031200 == -1) {
-            D_80031200 = arg1;
+    if (gNodeSearchGoal != arg1) {
+        if (gPendingNodeGoal == -1) {
+            gPendingNodeGoal = arg1;
         }
         return -1;
     }
