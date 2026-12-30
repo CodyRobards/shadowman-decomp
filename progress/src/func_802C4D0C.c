@@ -3,7 +3,7 @@ void update_camera_ground_contact(void);
 void func_802C382C(void);
 void pan_camera_with_stick(f32);
 void func_802C49AC(void);
-void func_802CC190(void);
+void update_camera_underwater_motion(void);
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern f32 D_8003AFF8;
@@ -35,7 +35,7 @@ void func_802C4D0C(void) {
     }
     update_camera_ground_contact();
     if (D_80075522 == 0) {
-        func_802CC190();
+        update_camera_underwater_motion();
     }
     func_802C382C();
 }

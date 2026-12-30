@@ -1,35 +1,44 @@
-typedef struct { f32 x, y, z; } V29EEBC;
-typedef struct { s16 x, y, z, flag, s, t; s32 color; } Vtx29EEBC;
-typedef struct { u8 pad0[4]; u8 w; u8 h; } Tex29EEBC;
-typedef struct { u8 pad0[0xD8]; f32 y; V29EEBC *dir; } Obj29EEBC;
+typedef struct { f32 x, y, z; } Vec3F;
+typedef struct { s16 x, y, z, flag, s, t; s32 color; } QuadVertex;
+typedef struct { u8 pad0[4]; u8 w; u8 h; } QuadTexture;
+typedef struct { u8 pad0[0xD8]; f32 y; Vec3F *dir; } ActorStateQuad;
 f32 func_8011B7E0(f32, f32);
-Vtx29EEBC *alloc_vertices(s32);
-void queue_primitive(Vtx29EEBC *, s32, s32, u8, u8, Tex29EEBC *);
-void build_euler_matrix(V29EEBC *, f32 (*)[3]);
-Tex29EEBC *acquireObject(s32);
-extern Tex29EEBC *gLoadedObject;
-extern V29EEBC *gView;
-extern V29EEBC *gBody;
+QuadVertex *alloc_vertices(s32);
+void queue_primitive(QuadVertex *, s32, s32, u8, u8, QuadTexture *);
+void build_euler_matrix(Vec3F *, f32 (*)[3]);
+QuadTexture *acquireObject(s32);
+extern QuadTexture *gLoadedObject;
+extern Vec3F *gView;
+extern Vec3F *gBody;
 
-void func_8029EEBC(Obj29EEBC *arg0) {
-    V29EEBC pos;
-    V29EEBC out;
+/**
+ * Draws the textured quad that follows the actor model (the caller,
+ * func_80276424, calls this with the actor state right after drawing
+ * the model when the state's direction pointer is set). The quad is
+ * centred at the body position with the state's y, shifted backwards
+ * along the direction, sized by the ROM constant at 0x215DE8, and
+ * oriented to face the direction; its vertices are made relative to
+ * the view point and it is queued with texture object 0x1A.
+ */
+void draw_oriented_actor_quad(ActorStateQuad *state) {
+    Vec3F pos;
+    Vec3F out;
     f32 m[4][3];
-    V29EEBC ang;
-    V29EEBC c[4];
-    V29EEBC *dir;
-    Vtx29EEBC *v;
+    Vec3F ang;
+    Vec3F c[4];
+    Vec3F *dir;
+    QuadVertex *v;
     f32 size;
     s32 i;
 
     pos.x = gBody->x;
     pos.z = gBody->z;
-    if (arg0 != NULL) {
-        dir = arg0->dir;
+    if (state != NULL) {
+        dir = state->dir;
         if (dir != NULL) {
             v = alloc_vertices(4);
             if (v != NULL) {
-                pos.y = arg0->y;
+                pos.y = state->y;
                 gLoadedObject = acquireObject(0x1A);
                 if (gLoadedObject != NULL) {
                     ang.x = func_8011B7E0(__builtin_sqrtf(dir->x * dir->x + dir->z * dir->z), -dir->y);
@@ -80,4 +89,3 @@ void func_8029EEBC(Obj29EEBC *arg0) {
         }
     }
 }
-

@@ -43,7 +43,7 @@ void queue_surface_decal(void *, f32, f32, f32, s32); /* extern */
 M2C_UNK func_802A2A78();                            /* extern */
 M2C_UNK func_802BAB68();                            /* extern */
 M2C_UNK update_camera_follow();                            /* extern */
-M2C_UNK func_802BB408();                            /* extern */
+M2C_UNK prepare_camera_contact_query();                            /* extern */
 M2C_UNK func_802BBAE4();                            /* extern */
 M2C_UNK func_802BBAEC();                            /* extern */
 M2C_UNK try_player_approach();                            /* extern */
@@ -454,7 +454,7 @@ block_19:
             } else {
                 func_802BDFA8(gCamera.position.x, gCamera.position.y, gCamera.position.z);
             }
-            func_802BB408();
+            prepare_camera_contact_query();
             temp_f20 = 0.0f;
             sweep_with_collision_response(&gCameraSweep, temp_f20);
             func_802BAB68();

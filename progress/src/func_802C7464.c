@@ -2,7 +2,7 @@ typedef struct { s32 a; char pad[0x12]; s16 b; } S;
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802C71E4(void);
 void func_802CBBA8(void);
-void func_802CC190(void);
+void update_camera_underwater_motion(void);
 extern s32 gInputHeld;
 extern S gContacts;
 extern s32 gCameraMotion;
@@ -20,6 +20,6 @@ void func_802C7464(void) {
         }
     }
     func_802C71E4();
-    func_802CC190();
+    update_camera_underwater_motion();
 }
 

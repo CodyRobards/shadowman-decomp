@@ -3,7 +3,7 @@ f32 math_sin(f32);
 
 typedef struct { f32 w, x, y, z; } Quat_8023FF04;
 
-void func_8023FF04(f32 *angles, Quat_8023FF04 *out, s32 order) {
+void euler_angles_to_quaternion(f32 *angles, Quat_8023FF04 *out, s32 order) {
     Quat_8023FF04 q;
     f32 a, b, c;
     f32 x, y, z;

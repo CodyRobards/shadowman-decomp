@@ -6,7 +6,7 @@ typedef struct {
     s16 m16;
     u8 m18, m19, m1A, m1B;
 } Rec8021FDEC;
-extern Rec8021FDEC *func_8021F804(void);
+extern Rec8021FDEC *alloc_sprite_record(void);
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
 extern s32 gSpriteDlWords;
@@ -24,7 +24,7 @@ void func_8021FDEC(s16 x, s16 y, s16 w, s16 h, s32 a4, s32 a5, u16 a6, u16 a7, u
     if (x + w < 0) return;
     if (y >= gScreenHeight) return;
     if (y + h < 0) return;
-    r = func_8021F804();
+    r = alloc_sprite_record();
     if (r == NULL) return;
     r->x = x;
     r->y = y;

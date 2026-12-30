@@ -1,6 +1,6 @@
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern void func_802C71E4(void);
-extern void func_802CC190(void);
+extern void update_camera_underwater_motion(void);
 typedef struct { s32 a; s32 b; f32 c; } S30E40;
 typedef struct { u8 pad[0x10]; f32 f; } S568;
 typedef struct { u8 pad[0x2E]; s16 h; } S518;
@@ -26,6 +26,6 @@ void func_802C76CC(void) {
         gMotionAccum.c = D_800458A8;
     }
     func_802C71E4();
-    func_802CC190();
+    update_camera_underwater_motion();
 }
 

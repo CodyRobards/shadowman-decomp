@@ -3,7 +3,7 @@ extern f32 screenScaleX;
 extern f32 screenScaleY;
 f32 math_cos(f32);
 f32 math_sin(f32);
-void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
+void queue_sprite_quad(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 f32 randomOffset(f32);
 f32 randomScaled(f32);
 typedef struct { u8 pad0[4]; u8 w; u8 h; u8 pad6[6]; s32 data; } Tex_9FE00;
@@ -42,13 +42,13 @@ void draw_effect_sprite(Obj_9FE00 *o)
     y = o->y + math_cos((f32)(gOverlayEffectAngle * 4) * 0.017453294f) * r;
     sx = screenScaleX + (f32)(0xA0 / gLoadedObject->w);
     sy = screenScaleY + (f32)(0xA0 / gLoadedObject->h);
-    func_8021F8CC(x - (f32)(gLoadedObject->w >> 1), y - (f32)(gLoadedObject->h >> 1), x, y, sx, sy, gLoadedObject->w, gLoadedObject->h, gLoadedObject->data, 0, 0, 3, 0xFF, 0xFF, 0xFF, alpha);
+    queue_sprite_quad(x - (f32)(gLoadedObject->w >> 1), y - (f32)(gLoadedObject->h >> 1), x, y, sx, sy, gLoadedObject->w, gLoadedObject->h, gLoadedObject->data, 0, 0, 3, 0xFF, 0xFF, 0xFF, alpha);
     if (o->left < 200.0f) {
       dx = randomScaled(0.0625f);
       dy = randomScaled(0.083333336f);
     } else {
       dx = dy = 0.0f;
     }
-    func_8021F8CC(x - (f32)(gLoadedObject->w >> 1), y - (f32)(gLoadedObject->h >> 1), x, y, sx + dx, sy + dy, gLoadedObject->w, gLoadedObject->h, gLoadedObject->data, 0, 0, 3, 0xFF, 0xFF, 0xFF, 0x14);
+    queue_sprite_quad(x - (f32)(gLoadedObject->w >> 1), y - (f32)(gLoadedObject->h >> 1), x, y, sx + dx, sy + dy, gLoadedObject->w, gLoadedObject->h, gLoadedObject->data, 0, 0, 3, 0xFF, 0xFF, 0xFF, 0x14);
   }
 }

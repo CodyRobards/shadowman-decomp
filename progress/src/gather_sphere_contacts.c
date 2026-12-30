@@ -17,7 +17,7 @@ extern M2C_UNK D_2363A0;
 extern M2C_UNK gPlaneNormalY;
 extern s32 D_8005EA58;
 
-s32 func_8023641C(s32 arg0, s32 arg1) {
+s32 gather_sphere_contacts(s32 arg0, s32 arg1) {
     D_8005EA58 = arg0;
     M2C_FIELD(&gPlaneNormalY, s32 *, 4) = arg1;
     for_each_flagged_object(&D_2363A0);

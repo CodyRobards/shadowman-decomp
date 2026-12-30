@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_802C7278();                            /* extern */
 M2C_UNK func_802CC004(M2C_UNK *, M2C_UNK *);        /* extern */
-M2C_UNK func_802CC190();                            /* extern */
+M2C_UNK update_camera_underwater_motion();                            /* extern */
 extern s32 gInputHeld;
 extern s32 gMotionAccum;
 extern f32 D_80030E48;
@@ -48,6 +48,6 @@ block_10:
         D_80030E48 = D_800458A8;
     }
     func_802C7278();
-    func_802CC190();
+    update_camera_underwater_motion();
 }
 

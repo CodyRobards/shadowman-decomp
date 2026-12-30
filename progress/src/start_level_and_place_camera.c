@@ -21,7 +21,7 @@ extern P_5CAA4 *gCurrentLevel;
 extern P_5CAA4 *gActiveObject;
 extern V_5CAA4 D_80074F70;
 
-void func_8025CAA4(void) {
+void start_level_and_place_camera(void) {
     func_802D0850(D_20A0B0);
     gLevelId = gEffectState;
     if (flag_is_set(0x20) != 0) {

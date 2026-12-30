@@ -1,6 +1,6 @@
 typedef struct { u32 w0, w1; } Gfx;
 
-/* One queued sprite (0x1C bytes, carved out by func_8021F804). */
+/* One queued sprite (0x1C bytes, carved out by alloc_sprite_record). */
 typedef struct {
     s16 x, y;                /* screen position of the top-left corner */
     s16 width, height;       /* size to draw at when flags bit 2 is set */
@@ -13,7 +13,7 @@ typedef struct {
     u8 r, g, b, a;           /* colour the texture is modulated with */
 } Sprite;
 
-/* Block of Sprite records handed out by func_8021F804; one 0x1C08-byte buffer holds 0x100 of them. */
+/* Block of Sprite records handed out by alloc_sprite_record; one 0x1C08-byte buffer holds 0x100 of them. */
 typedef struct SpriteList {
     struct SpriteList *next;
     s16 capacity;            /* records this block can hold */

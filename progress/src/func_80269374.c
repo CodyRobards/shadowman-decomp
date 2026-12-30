@@ -5,7 +5,7 @@ extern S9374 D_80075AA8;
 extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern u8 menuFont[], D_20E204[];
-extern void func_8021F8CC(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern void queue_sprite_quad(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 sprintf(void *, void *, ...);
 extern void draw_text(void *, void *, s32, s16, s32, Col9374, f32, f32);
 
@@ -15,7 +15,7 @@ s32 func_80269374(void) {
     f32 off = *(f32 *)0x20E20C;
 
     *(u32 *)&col = D_80075AA8.f6B | 0x80808000;
-    func_8021F8CC(*(f32 *)0x20E210, D_80075AA8.f4 + off, 0.0f, 0.0f, screenScaleX, screenScaleY, 0x18, 0x18,
+    queue_sprite_quad(*(f32 *)0x20E210, D_80075AA8.f4 + off, 0.0f, 0.0f, screenScaleX, screenScaleY, 0x18, 0x18,
         D_80075AA8.fC->f4 + 0x200, D_80075AA8.fC->f4, 0, 1, col.r, col.g, col.b, col.a);
     sprintf(buf, D_20E204, D_80075AA8.f8C);
     draw_text(menuFont, buf, 0x1A, D_80075AA8.f4 + off + *(f32 *)0x20E214, 0, col, *(f32 *)0x20E218, *(f32 *)0x20E218);

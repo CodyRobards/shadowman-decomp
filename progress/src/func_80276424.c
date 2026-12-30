@@ -37,7 +37,7 @@ u16 func_80276148(void);                             /* extern */
 M2C_UNK func_802763B4(s32);                         /* extern */
 M2C_UNK func_80277F10();                            /* extern */
 M2C_UNK func_80285B4C();                            /* extern */
-M2C_UNK func_8029EEBC(void *);                      /* extern */
+M2C_UNK draw_oriented_actor_quad(void *);                      /* extern */
 M2C_UNK func_802BA110();              /* extern */
 M2C_UNK update_camera_aim(void *);
 s32 set_active_model(s32, s8, M2C_UNK);                /* extern */
@@ -330,7 +330,7 @@ part2:
             }
         }
         if (p->mDC != 0) {
-            func_8029EEBC(p);
+            draw_oriented_actor_quad(p);
         }
     }
 end:

@@ -5,7 +5,7 @@ extern char gCameraMotion[], gCamera[];
 void start_motion(void *, void *, int, int, int, int);
 void func_802C71E4(void);
 void func_802CBBA8(void);
-void func_802CC190(void);
+void update_camera_underwater_motion(void);
 
 void func_802C7524(void) {
     if (gContacts != 0 && *(short *)((char *)&gContacts + 0x16) != 0) {
@@ -19,6 +19,6 @@ void func_802C7524(void) {
         }
     }
     func_802C71E4();
-    func_802CC190();
+    update_camera_underwater_motion();
 }
 

@@ -1,129 +1,137 @@
-typedef struct 
-{
+typedef struct {
   f32 x;
   f32 y;
   f32 z;
-} V2BCB58;
-typedef struct 
-{
+} MotionVec3;
+typedef struct {
   u8 pad0[0x20];
-  V2BCB58 vel;
-  f32 f2C;
-} E2BCB58;
-typedef struct 
-{
+  MotionVec3 rot;
+  f32 smoothed;
+} CameraMotionEntryCB;
+typedef struct {
   u8 pad0[0x44];
-  E2BCB58 *ents;
-} W2BCB58;
-typedef struct 
-{
+  CameraMotionEntryCB *ents;
+} CameraMotionCB;
+typedef struct {
   u8 pad0[0x24];
-  V2BCB58 pos;
-} P2BCB58;
+  MotionVec3 pos;
+} CameraPosCB;
 f32 func_8011B7E0(f32, f32);
 s32 setMem(void *, s32, s32);
 extern s32 D_800458F0;
 extern s32 D_80052770[];
-extern E2BCB58 *D_8007555C;
-extern W2BCB58 gCameraMotion;
-extern P2BCB58 gCamera;
-extern V2BCB58 *gAimTargetPos;
-extern V2BCB58 *gPrevAimTargetPos;
-inline static E2BCB58 *inline_fn(E2BCB58 *arg0)
+/* Alias kept as its own symbol on purpose: D_8007555C is the ents field of
+ * gCameraMotion (+0x44) read through its own address, which is how the ROM
+ * loads it; folding it into gCameraMotion.ents changes the match. */
+extern CameraMotionEntryCB *D_8007555C;
+extern CameraMotionCB gCameraMotion;
+extern CameraPosCB gCamera;
+extern MotionVec3 *gAimTargetPos;
+extern MotionVec3 *gPrevAimTargetPos;
+inline static CameraMotionEntryCB *inline_fn(CameraMotionEntryCB *arg0)
 {
   return arg0;
 }
 
+/**
+ * Updates camera-motion entry 5 from the aim target (the caller,
+ * func_802BE3D8, runs this right after the aim search, before the
+ * entry-4 update that copies entry 5's vector). While the aim target is
+ * unchanged it computes pitch/yaw angles from the camera to the target,
+ * wraps the yaw, lerps entry 5's smoothed scalar toward its target over
+ * gFrameTicks (D_80052770[1]) steps, and stores the angles into entry 5.
+ * When the target is lost or changed, the scalar decays toward zero and,
+ * once tiny, the angles are zeroed and the previous-target pointer is
+ * refreshed.
+ */
 void update_camera_motion_aim_angles(void)
 {
-    float limit;
-  V2BCB58 v;
-  V2BCB58 d;
-  f32 t;
-  f32 k;
-  s32 i;
-  s32 n;
-  s32 j;
-  E2BCB58 *e;
-  V2BCB58 *p;
-  setMem(&v, 0, 0xC);
-  i = 5;
+    float zeroLimit;
+  MotionVec3 aimAngles;
+  MotionVec3 delta;
+  f32 horizDist;
+  f32 angleScale;
+  s32 entryIndex;
+  s32 tickCount;
+  s32 tick;
+  CameraMotionEntryCB *entry;
+  MotionVec3 *aimTarget;
+  setMem(&aimAngles, 0, 0xC);
+  entryIndex = 5;
   if (((gAimTargetPos == 0) || (gAimTargetPos != gPrevAimTargetPos)) || (D_800458F0 != 0))
   {
-    e = inline_fn(&gCameraMotion.ents[i]);
-    if (e->f2C != 0.0f)
+    entry = inline_fn(&gCameraMotion.ents[entryIndex]);
+    if (entry->smoothed != 0.0f)
     {
-      e->f2C = e->f2C - (e->f2C * (*((f32 *) 0x218084)));
-      e = inline_fn(&gCameraMotion.ents[i]);
-      if (__builtin_fabsf(e->f2C) < (*((f32 *) 0x218088)))
+      entry->smoothed = entry->smoothed - (entry->smoothed * (*((f32 *) 0x218084)));
+      entry = inline_fn(&gCameraMotion.ents[entryIndex]);
+      if (__builtin_fabsf(entry->smoothed) < (*((f32 *) 0x218088)))
       {
-        e->f2C = 0.0f;
-        gCameraMotion.ents[i].vel.x = 0.0f;
-        gCameraMotion.ents[i].vel.y = 0.0f;
+        entry->smoothed = 0.0f;
+        gCameraMotion.ents[entryIndex].rot.x = 0.0f;
+        gCameraMotion.ents[entryIndex].rot.y = 0.0f;
         do
         {
-          gCameraMotion.ents[i].vel.z = 0.0f;
+          gCameraMotion.ents[entryIndex].rot.z = 0.0f;
         }
         while (0);
-        p = gAimTargetPos;
+        aimTarget = gAimTargetPos;
         goto set;
       }
     }
     else
     {
-      p = gAimTargetPos;
-      if (p != 0)
+      aimTarget = gAimTargetPos;
+      if (aimTarget != 0)
       {
         set:
-        gPrevAimTargetPos = p;
+        gPrevAimTargetPos = aimTarget;
 
       }
     }
   }
   else
   {
-    do { do { d.x = gAimTargetPos->x - gCamera.pos.x;
-    d.y = gAimTargetPos->y - gCamera.pos.y;
-    d.z = gAimTargetPos->z - gCamera.pos.z;
-    t = __builtin_sqrtf((d.x * d.x) + (d.z * d.z));
-    limit = 0.0f; } while (0); } while (0);
-    if (t != limit)
+    do { do { delta.x = gAimTargetPos->x - gCamera.pos.x;
+    delta.y = gAimTargetPos->y - gCamera.pos.y;
+    delta.z = gAimTargetPos->z - gCamera.pos.z;
+    horizDist = __builtin_sqrtf((delta.x * delta.x) + (delta.z * delta.z));
+    zeroLimit = 0.0f; } while (0); } while (0);
+    if (horizDist != zeroLimit)
     {
-      k = *((f32 *) 0x21808C);
-      v.x = func_8011B7E0(-d.y, t) * k;
-      if (d.z != 0.0f)
+      angleScale = *((f32 *) 0x21808C);
+      aimAngles.x = func_8011B7E0(-delta.y, horizDist) * angleScale;
+      if (delta.z != 0.0f)
       {
-        v.y = func_8011B7E0(d.x, d.z) * k;
+        aimAngles.y = func_8011B7E0(delta.x, delta.z) * angleScale;
       }
       else
       {
-        v.y = (f32) ((((f64) (d.x * (*((f32 *) 0x218090)))) / __builtin_fabs((f64) d.x)) * (*((f64 *) 0x218098)));
+        aimAngles.y = (f32) ((((f64) (delta.x * (*((f32 *) 0x218090)))) / __builtin_fabs((f64) delta.x)) * (*((f64 *) 0x218098)));
       }
-      if (v.y < (*((f32 *) 0x2180A0)))
+      if (aimAngles.y < (*((f32 *) 0x2180A0)))
       {
-        v.y += *((f32 *) 0x2180A4);
+        aimAngles.y += *((f32 *) 0x2180A4);
       }
-      if (v.y > (*((f32 *) 0x2180A8)))
+      if (aimAngles.y > (*((f32 *) 0x2180A8)))
       {
-        v.y -= *((f32 *) 0x2180AC);
+        aimAngles.y -= *((f32 *) 0x2180AC);
       }
-      n = D_80052770[1];
-      j = 0;
-      if (n > 0)
+      tickCount = D_80052770[1];
+      tick = 0;
+      if (tickCount > 0)
       {
         f32 target = *(const f32 *)0x2180B0;
         f32 factor = *(const f32 *)0x2180B4;
         do
         {
-          f32 f = gCameraMotion.ents[i].f2C;
-          gCameraMotion.ents[i].f2C = f + ((target - f) * factor);
-          j++;
+          f32 current = gCameraMotion.ents[entryIndex].smoothed;
+          gCameraMotion.ents[entryIndex].smoothed = current + ((target - current) * factor);
+          tick++;
         }
-        while (j < n);
+        while (tick < tickCount);
       }
-      D_8007555C[i].vel = v;
+      D_8007555C[entryIndex].rot = aimAngles;
     }
   }
 }
-
-

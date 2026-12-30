@@ -19,7 +19,7 @@ s32 read_stream_bytes();
 s32 stream_read_u32();
 
 typedef struct { unsigned short field_0; unsigned char pad_2[2]; void * field_4; unsigned short field_8; } __repair_record_temp_s4;
-void func_80230EEC(void *arg0) {
+void load_stream_record_table(void *arg0) {
     u16 sp10;
     u16 sp12;
     u16 sp14;

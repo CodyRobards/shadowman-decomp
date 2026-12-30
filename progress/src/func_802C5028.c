@@ -17,7 +17,7 @@ M2C_UNK update_camera_ground_contact();                            /* extern */
 M2C_UNK func_802C382C();                            /* extern */
 M2C_UNK pan_camera_with_stick(f32);                         /* extern */
 M2C_UNK func_802C49AC();                            /* extern */
-M2C_UNK func_802CC190();                            /* extern */
+M2C_UNK update_camera_underwater_motion();                            /* extern */
 extern s32 gInputHeld;
 extern s32 D_800458AC;
 extern M2C_UNK gCameraMotion;
@@ -41,7 +41,7 @@ void func_802C5028(void) {
     pan_camera_with_stick(*(f32 *)0x218480);
     update_camera_ground_contact();
     if (D_80075522 == 0) {
-        func_802CC190();
+        update_camera_underwater_motion();
     }
     func_802C382C();
 }

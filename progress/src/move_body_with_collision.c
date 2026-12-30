@@ -31,7 +31,7 @@ extern s32 gFrameTicks;
 void set_identity_matrix(void *);
 void reset_contact_entry_count(void *);
 void begin_contact_query(Vec3 *, f32);
-void func_8023641C(Vec3 *, f32);
+void gather_sphere_contacts(Vec3 *, f32);
 void sweep_with_collision_response(Trace *, f32);
 
 /**
@@ -85,7 +85,7 @@ s32 move_body_with_collision(void *unused, Act *act, Vec3 *velocity) {
     trace.params = &sweepParams;
     reset_contact_entry_count(gBody->list);
     begin_contact_query(&sweepEnd, sweepRadius);
-    func_8023641C(&sweepEnd, sweepRadius);
+    gather_sphere_contacts(&sweepEnd, sweepRadius);
     sweep_with_collision_response(&trace, 1.0f);
     if (trace.hit == 0) {
         gBody->pos.x += velocity->x;

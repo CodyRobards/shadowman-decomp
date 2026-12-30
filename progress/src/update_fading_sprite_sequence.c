@@ -16,6 +16,13 @@ void memBlockFree(s32);
 void mark_object_finished(void *);
 void queue_sprite(s16, s16, s16, s16, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
+/**
+ * Runs one frame of the fading sprite slideshow (unless the object's 0x80 finished flag is set): loads
+ * the current entry's texture on first use, queues the sprite at its scaled size/position with alpha
+ * ramping up over frames 0-30, holding at 255 (skippable to the fade-out with buttons 0x9000), then
+ * fading out after frame 210 of 240. At frame 240 it frees the texture and advances to the next entry,
+ * deactivating and marking the object finished when the table's id -1 terminator is reached.
+ */
 void update_fading_sprite_sequence(Obj *obj) {
     u8 alpha;
 

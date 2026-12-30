@@ -55,7 +55,7 @@ void func_8025C444(void) {
     func_8025C5DC();
     func_8025C654();
     func_80292DC0();
-    func_8025CAA4();
+    start_level_and_place_camera();
     D_80030C50 = 0;
     func_8025C60C();
     func_8025C7C0();

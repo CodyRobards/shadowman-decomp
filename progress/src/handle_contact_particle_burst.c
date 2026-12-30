@@ -11,68 +11,74 @@ void record_contact_hit(s32, void *, void *);
 typedef struct { f32 x, y, z; } F32x3;
 extern F32x3 gParticleVelBase;
 
-void handle_contact_particle_burst(u8 *arg0, s32 arg1, void **arg2) {
-    f32 sp20[3];
-    f32 fs;
-    f32 fa;
+/**
+ * Spawns a burst of typed particles plus a few falling particles at the effect position, then handles
+ * the contact case: records a hit, runs the contact callback, or (case 0) aims the effect from the
+ * contact direction and resets its animation frame to the model length minus 2. Most cases play effect
+ * sound 2 and set state 2 with timer 0.
+ */
+void handle_contact_particle_burst(u8 *effect, s32 contactCase, void **contact) {
+    f32 velocity[3];
+    f32 burstSpeed;
+    f32 frameCount;
     u32 i;
-    f32 c0;
-    f32 c1;
-    f32 c2;
-    f32 c3;
-    f32 g;
+    f32 burstSpread;
+    f32 burstBaseSpeed;
+    f32 burstLifetime;
+    f32 fallScale;
+    f32 fallBase;
 
-    c0 = *(f32 *)0x216644;
-    c1 = *(f32 *)0x216648;
-    c2 = *(f32 *)0x21664C;
+    burstSpread = *(f32 *)0x216644;
+    burstBaseSpeed = *(f32 *)0x216648;
+    burstLifetime = *(f32 *)0x21664C;
     for (i = 0; i < 32U; i++) {
-        sp20[0] = randomOffset(c0);
-        sp20[1] = randomOffset(c0);
-        sp20[2] = randomOffset(c0);
-        fs = randomScaled(c1) + c1;
-        spawn_typed_particle(arg0 + 0x54, sp20, 0.98f, fs, c2, 4, (f32)((randomNext() % 7) + 1), 0);
+        velocity[0] = randomOffset(burstSpread);
+        velocity[1] = randomOffset(burstSpread);
+        velocity[2] = randomOffset(burstSpread);
+        burstSpeed = randomScaled(burstBaseSpeed) + burstBaseSpeed;
+        spawn_typed_particle(effect + 0x54, velocity, 0.98f, burstSpeed, burstLifetime, 4, (f32)((randomNext() % 7) + 1), 0);
     }
-    c3 = *(f32 *)0x216650;
-    g = *(f32 *)0x216654;
+    fallScale = *(f32 *)0x216650;
+    fallBase = *(f32 *)0x216654;
     for (i = 0; i < 5U; i++) {
-        sp20[0] = *(f32 *)(arg0 + 0x6C) * (randomScaled(c3) + g);
-        sp20[1] = *(f32 *)(arg0 + 0x70) * (randomScaled(c3) + g);
-        sp20[2] = *(f32 *)(arg0 + 0x74) * (randomScaled(c3) + g);
-        spawn_falling_particle(arg0 + 0x54, sp20);
+        velocity[0] = *(f32 *)(effect + 0x6C) * (randomScaled(fallScale) + fallBase);
+        velocity[1] = *(f32 *)(effect + 0x70) * (randomScaled(fallScale) + fallBase);
+        velocity[2] = *(f32 *)(effect + 0x74) * (randomScaled(fallScale) + fallBase);
+        spawn_falling_particle(effect + 0x54, velocity);
     }
-    if (arg1 == 3) {
-        arg0[0x51] = 2;
-        *(f32 *)(arg0 + 0x30) = 0.0f;
+    if (contactCase == 3) {
+        effect[0x51] = 2;
+        *(f32 *)(effect + 0x30) = 0.0f;
         return;
     }
-    if (arg1 == 1) {
-        u8 *t = arg2[2];
-        record_contact_hit(*(s32 *)(t + 0x6C), t, arg0);
-        arg0[0x51] = 2;
-        *(f32 *)(arg0 + 0x30) = 0.0f;
-        play_effect_sound(arg0, 2);
+    if (contactCase == 1) {
+        u8 *contactActor = contact[2];
+        record_contact_hit(*(s32 *)(contactActor + 0x6C), contactActor, effect);
+        effect[0x51] = 2;
+        *(f32 *)(effect + 0x30) = 0.0f;
+        play_effect_sound(effect, 2);
         return;
-    } else if (arg1 == 2) {
-        run_contact_callback(arg0, arg2);
-        arg0[0x51] = arg1;
-        *(f32 *)(arg0 + 0x30) = 0.0f;
-        play_effect_sound(arg0, 2);
+    } else if (contactCase == 2) {
+        run_contact_callback(effect, contact);
+        effect[0x51] = contactCase;
+        *(f32 *)(effect + 0x30) = 0.0f;
+        play_effect_sound(effect, 2);
         return;
-    } else if (arg1 == 0) {
-        f32 *s0 = *(f32 **)((u8 *)arg2[0] + 0x1C);
-        s0 += *(u16 *)((u8 *)arg2[1] + 8) * 4;
-        *(f32 *)(arg0 + 0x84) = func_8011B7E0(__builtin_sqrtf(s0[0] * s0[0] + s0[2] * s0[2]), -s0[1]);
-        *(f32 *)(arg0 + 0x88) = func_8011B7E0(-s0[0], -s0[2]);
-        *(s32 *)(arg0 + 0x8C) = 0;
-        arg0[0x50] |= 4;
-        fa = (f32)(get_model_frame_count(0) - 2);
-        *(f32 *)(arg0 + 0x2C) = fa;
-        *(f32 *)(arg0 + 0x30) = fa;
-        *(F32x3 *)(arg0 + 0x6C) = gParticleVelBase;
+    } else if (contactCase == 0) {
+        f32 *direction = *(f32 **)((u8 *)contact[0] + 0x1C);
+        direction += *(u16 *)((u8 *)contact[1] + 8) * 4;
+        *(f32 *)(effect + 0x84) = func_8011B7E0(__builtin_sqrtf(direction[0] * direction[0] + direction[2] * direction[2]), -direction[1]);
+        *(f32 *)(effect + 0x88) = func_8011B7E0(-direction[0], -direction[2]);
+        *(s32 *)(effect + 0x8C) = 0;
+        effect[0x50] |= 4;
+        frameCount = (f32)(get_model_frame_count(0) - 2);
+        *(f32 *)(effect + 0x2C) = frameCount;
+        *(f32 *)(effect + 0x30) = frameCount;
+        *(F32x3 *)(effect + 0x6C) = gParticleVelBase;
     } else {
         return;
     }
-    play_effect_sound(arg0, 2);
+    play_effect_sound(effect, 2);
 }
 
 

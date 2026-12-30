@@ -8,7 +8,7 @@ s32 start_motion();
 s32 update_camera_ground_contact();
 s32 func_802C43C0();
 s32 func_802C6FA8();
-s32 func_802CC190();
+s32 update_camera_underwater_motion();
 
 void func_802C6F5C(void) {
     char *q;
@@ -32,5 +32,5 @@ void func_802C6F5C(void) {
         start_motion(gCamera, gCameraMotion, 0x61, 0xA, 0x28, 2);
     }
     update_camera_ground_contact();
-    func_802CC190();
+    update_camera_underwater_motion();
 }

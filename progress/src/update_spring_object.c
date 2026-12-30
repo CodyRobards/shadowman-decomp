@@ -10,7 +10,7 @@ void build_matrix(void *, void *, void *);
 s32 set_flag(s32);
 s32 flag_is_set(s32);
 
-void func_80258CB0(A_58CB0 *arg0) {
+void update_spring_object(A_58CB0 *arg0) {
     O_58CB0 *obj = arg0->obj;
     St_58CB0 *st = obj->st;
     N_58CB0 *node;

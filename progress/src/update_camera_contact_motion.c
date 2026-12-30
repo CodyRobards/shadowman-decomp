@@ -10,7 +10,7 @@ extern Body gCamera;
 void func_8023A154(f32, f32, f32, void *, void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 
-void func_802C413C(void) {
+void update_camera_contact_motion(void) {
     f32 out[3];
 
     if ((gInputHeld & 0x80) && D_800458AC == 0 && gContacts.unk16 != 0 && gContacts.unk0 != 0) {

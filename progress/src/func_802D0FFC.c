@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *func_80233CD8(s32, s32);                      /* extern */
 M2C_UNK func_802D0614(s32, s32, void *, void *);    /* extern */
-s32 func_802D0868();                                /* extern */
+s32 find_free_model_slot();                                /* extern */
 extern s32 gObjectList;
 extern M2C_UNK D_8007BEF8;
 extern M2C_UNK D_8007BF00;
@@ -34,7 +34,7 @@ void func_802D0FFC(s32 arg0) {
     temp_s1 = M2C_FIELD(temp_v0, void **, 0x6C);
     temp_s0 = M2C_FIELD(temp_v0, void **, 0x64);
     M2C_FIELD(temp_s1, void **, 0x14) = temp_s0;
-    temp_v0_2 = func_802D0868();
+    temp_v0_2 = find_free_model_slot();
     M2C_FIELD(temp_s0, s32 *, 0x18) = (s32) ((u32 *) &D_8007BEF8)[temp_v0_2];
     M2C_FIELD(temp_s0, s32 *, 0x14) = (s32) ((u32 *) &D_8007BF00)[temp_v0_2];
     M2C_FIELD(temp_s0, s32 *, 0x1C) = (s32) ((u32 *) &D_8007BF08)[temp_v0_2];

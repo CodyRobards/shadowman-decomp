@@ -1,7 +1,7 @@
 extern char D_800458FC[];
 extern char D_80045930[];
 
-u32 func_802D20C0(s32 arg0, void *arg1) {
+u32 register_object_for_type(s32 arg0, void *arg1) {
     char *var_a2;
     char *base;
     s32 var_a3;

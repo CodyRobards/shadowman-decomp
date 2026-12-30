@@ -11,7 +11,7 @@ extern u16 D_800458E2;
 extern s32 D_8005EA0C,D_8005E9C8,D_8005EA08,gShadeTable,D_8005E9DC;
 extern s32 D_8007BEF8[],D_8007BF00[],D_8007BF08[],D_8007BF10[],D_8007BF18[],D_8007BF28[],D_8007BF30[];
 Obj *func_80233CD8(s32,s32);
-s32 func_802D0868(void);
+s32 find_free_model_slot(void);
 void func_8022265C(void),func_802D1834(void),func_802339EC(void);
 void compute_shape_bounds(void *,void *),func_802315A0(void *,void *),func_802D0614(s32,s32,Model *,Dest *);
 /**
@@ -88,7 +88,7 @@ s32 set_active_model(s32 objectList,s32 objectId,u8 mode) {
     gCurrentLevel = gActiveObject->dest;
     gActiveModel = gActiveObject->model;
     gCurrentLevel->model = gActiveModel;
-    idx = func_802D0868();
+    idx = find_free_model_slot();
     gActiveModel->f18 = D_8007BEF8[idx];
     gActiveModel->f14 = D_8007BF00[idx];
     gActiveModel->f1C = D_8007BF08[idx];

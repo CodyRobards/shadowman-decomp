@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8023641C(M2C_UNK *, s32);              /* extern */
+M2C_UNK gather_sphere_contacts(M2C_UNK *, s32);              /* extern */
 extern s32 gCameraSweep;
 extern M2C_UNK gCameraPos;
 
 void gather_camera_contacts(void) {
-    func_8023641C(&gCameraPos, gCameraSweep);
+    gather_sphere_contacts(&gCameraPos, gCameraSweep);
 }
 

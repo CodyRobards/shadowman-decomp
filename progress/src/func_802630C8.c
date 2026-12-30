@@ -22,7 +22,7 @@ f32 fabsf(f32);
 void reset_contact_entry_count(void);
 s32 begin_contact_query(f32 *, f32);
 void sweep_with_collision_response(CameraView *, f32);
-s32 func_8023641C(f32 *, f32);
+s32 gather_sphere_contacts(f32 *, f32);
 void calcAnglesToTarget(f32 *, f32 *, f32 *);
 void buildYawMatrix(f32);
 extern s32 D_8002D320;
@@ -173,7 +173,7 @@ void func_802630C8(Camera *arg0) {
     sp30[1] = sp20.y + sp10[1] * 0.5f;
     sp30[2] = sp20.z + sp10[2] * 0.5f;
     begin_contact_query(sp30, range);
-    func_8023641C(sp30, range);
+    gather_sphere_contacts(sp30, range);
     D_8002D320 = 0;
     D_80030CD4.pos.x = sp20.x;
     D_80030CD4.pos.y = sp20.y;

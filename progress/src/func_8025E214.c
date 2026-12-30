@@ -23,7 +23,7 @@ typedef struct {
 
 extern s32 sprintf(char *, const char *, ...);
 extern void func_8011BFB0(char *, const char *);
-extern void func_8021F8CC(f32, f32, f32, f32, f32, f32,
+extern void queue_sprite_quad(f32, f32, f32, f32, f32, f32,
                          s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void draw_text(const void *, char *, s32, s32, s32, Color, f32, f32);
 extern const char *get_action_button_text(u16);
@@ -52,7 +52,7 @@ void func_8025E214(void) {
     s32 col;
     s32 i;
 
-    func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 320, 240, menuAssetBase + 0x200, menuAssetBase, 0, 1, 255, 255, 255, 255);
+    queue_sprite_quad(0.0f, 0.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 320, 240, menuAssetBase + 0x200, menuAssetBase, 0, 1, 255, 255, 255, 255);
     if (++D_80074C33 >= 12) {
         D_80074C33 = 0;
     }
@@ -65,7 +65,7 @@ void func_8025E214(void) {
         color.r = 255;
         color.g = color.b = 0;
     }
-    func_8021F8CC(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
+    queue_sprite_quad(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[i] + 32, D_80074C20[i], 0, 0, color.r, color.g, color.b, 255);
 
     if ((D_80030630[D_80074C36].flags & 8) && (D_80030630[D_80074C36].flags & D_80074C32)) {
         textY = 0;
@@ -126,7 +126,7 @@ void func_8025E214(void) {
                         color.a = 128;
                     }
                 }
-                func_8021F8CC(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[D_80030630[i].icon] + 32, D_80074C20[D_80030630[i].icon], 0, 0, color.r, color.g, color.b, color.a);
+                queue_sprite_quad(x, y, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 24, D_80074C20[D_80030630[i].icon] + 32, D_80074C20[D_80030630[i].icon], 0, 0, color.r, color.g, color.b, color.a);
             }
         }
     }

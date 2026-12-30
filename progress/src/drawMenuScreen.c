@@ -39,7 +39,7 @@ extern f32 screenScaleY;
 void func_80104980(s32, s32, u8 *, u8 *);
 s32 sprintf(u8 *, u8 *, ...);
 void draw_text(u8 *, u8 *, s32, s16, u8, MenuColor, f32, f32);
-void func_8021F8CC(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
+void queue_sprite_quad(f32, f32, f32, f32, f32, f32, s16, s16, s32, s32, u16, u16, u8, u8, u8, u8);
 
 /**
  * Draws the item-select menu screen: the full-screen background, the highlighted entry's localized
@@ -55,7 +55,7 @@ void drawMenuScreen(void)
   s32 row;
   s32 col;
   s32 iconIndex;
-  func_8021F8CC(0.0f, 0.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 320, 240, menuAssetBase + 0x200, menuAssetBase, 0, 1, 255, 255, 255, 255);
+  queue_sprite_quad(0.0f, 0.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 320, 240, menuAssetBase + 0x200, menuAssetBase, 0, 1, 255, 255, 255, 255);
   if (menuSelection < 17) {
     if (menuEntries[menuSelection].enabled) {
       draw_text(menuFont, menuEntries[menuSelection].labels[menuLanguage], 160, 194, 2, textColor, 1.0f, 1.0f);
@@ -85,12 +85,12 @@ void drawMenuScreen(void)
             menuPreviewFlip ^= 1;
             func_80104980(menuPreviewIcon + 0x4d, menuPreviewBase, D_8004AE08, D_8004AE18);
           }
-          func_8021F8CC(184.0f, 108.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 104, 70, menuPreviewBase + 0x200, menuPreviewBase, 0, 1, 255, 255, 255, 255);
+          queue_sprite_quad(184.0f, 108.0f, 0.0f, 0.0f, screenScaleX, screenScaleY, 104, 70, menuPreviewBase + 0x200, menuPreviewBase, 0, 1, 255, 255, 255, 255);
         }
-        func_8021F8CC(col * 28 + 180, row * 17 + 19, 0.0f, 0.0f, screenScaleX, screenScaleY, 24, 18, menuIconPal[iconIndex] + 0x200, menuIconPal[iconIndex], 0, 1, 255, 255, 255, 255);
+        queue_sprite_quad(col * 28 + 180, row * 17 + 19, 0.0f, 0.0f, screenScaleX, screenScaleY, 24, 18, menuIconPal[iconIndex] + 0x200, menuIconPal[iconIndex], 0, 1, 255, 255, 255, 255);
       }
     }
   }
 draw_cursor:
-  func_8021F8CC(menuCursorCol * 28 + 179, menuCursorRow * 17 + 17, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 20, menuIconPal[18] + 0x20, menuIconPal[18], 0, 0, 255, 255, 255, 255);
+  queue_sprite_quad(menuCursorCol * 28 + 179, menuCursorRow * 17 + 17, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 20, menuIconPal[18] + 0x20, menuIconPal[18], 0, 0, 255, 255, 255, 255);
 }

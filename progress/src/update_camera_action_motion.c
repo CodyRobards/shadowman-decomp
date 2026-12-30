@@ -5,7 +5,7 @@ extern St802C2CC0 gCameraMotion;
 extern u8 gCamera[];
 void start_motion();
 
-void func_802C2CC0(void) {
+void update_camera_action_motion(void) {
     if (gInputHeld & 1) {
         if ((gInputHeld & 0x24) == 0x24 || (gInputHeld & 0x800000)) {
             start_motion(gCamera, &gCameraMotion, 0xA6, 0xA, 0xA, 2);

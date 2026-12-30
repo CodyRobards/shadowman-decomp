@@ -1,18 +1,18 @@
 typedef struct { s32 w[20]; } S_80103170_Blk;
-extern S_80103170_Blk *D_8002D210;
-extern S_80103170_Blk D_800597C8;
+extern S_80103170_Blk *gCurrentViMode;
+extern S_80103170_Blk gCurrentViModeRegs;
 extern s32 D_80000300;
 extern s16 D_8001E404[];
-extern char D_800278A0[];
-void func_80116200(void *);
+extern char gOsViModes[];
+void apply_vi_mode(void *);
 void osViBlack(s32);
-void func_80103170(void)
+void restore_vi_mode_and_black(void)
 {
-  if (D_8002D210 != 0)
+  if (gCurrentViMode != 0)
   {
-    *D_8002D210 = D_800597C8;
+    *gCurrentViMode = gCurrentViModeRegs;
   }
-  func_80116200(D_800278A0 + (D_8001E404[D_80000300] * 0x50));
+  apply_vi_mode(gOsViModes + (D_8001E404[D_80000300] * 0x50));
   osViBlack(1);
 }
 

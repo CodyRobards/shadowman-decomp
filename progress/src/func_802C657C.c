@@ -16,7 +16,7 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 s32 func_80265464();                                /* extern */
 s32 func_802654BC();                                /* extern */
 M2C_UNK update_camera_ground_contact();                            /* extern */
-M2C_UNK func_802C413C();                            /* extern */
+M2C_UNK update_camera_contact_motion();                            /* extern */
 M2C_UNK func_802C49AC();                            /* extern */
 extern s32 gInputHeld;
 extern M2C_UNK gCameraMotion;
@@ -29,7 +29,7 @@ void func_802C657C(void) {
     if (func_802654BC() != 0) {
         start_motion(&gCamera, &gCameraMotion, 0x23, 0xA, 0x2D, 2);
     }
-    func_802C413C();
+    update_camera_contact_motion();
     if (((gInputHeld & 0x24) != 0x24) && !(gInputHeld & 0x800000)) {
         start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0x28, 2);
     }

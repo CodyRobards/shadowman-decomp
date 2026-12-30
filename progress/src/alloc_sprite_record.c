@@ -4,7 +4,7 @@ extern void *gSpriteListHead;
 extern void *D_800569C4;
 extern void *D_800569C8;
 
-void *func_8021F804(void) {
+void *alloc_sprite_record(void) {
     void *var_a1;
     void *tmp;
     if (D_800569C8 != NULL) {
