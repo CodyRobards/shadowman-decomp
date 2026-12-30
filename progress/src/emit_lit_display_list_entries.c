@@ -21,7 +21,7 @@ extern u32 D_80058E60;
 #define TRI2(pkt, a, b, c, d, e, f) GCMD(pkt, SHL(0x06, 24, 8) | TRIW(a, b, c), TRIW(d, e, f))
 #define TRI1(pkt, a, b, c) GCMD(pkt, SHL(0x05, 24, 8) | TRIW(a, b, c), 0)
 
-GfxF1FC *func_8021F1FC(GfxF1FC *gdl, ArgF1FC *arg1) {
+GfxF1FC *emit_lit_display_list_entries(GfxF1FC *gdl, ArgF1FC *arg1) {
     EntF1FC *e;
     s32 i;
 

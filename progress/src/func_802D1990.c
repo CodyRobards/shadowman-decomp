@@ -12,7 +12,7 @@ extern u16 gScreenHeight;
 extern s8 D_8002C1BC;
 extern s32 D_8002DBD4;
 extern s32 D_8002DBE4;
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern s32 gQueuedActors;
 extern s32 D_80044E88;
 extern s32 D_800458F0;
@@ -24,7 +24,7 @@ extern u16 D_8004DF18;
 extern s32 *D_80052778;
 extern s32 D_8006A504;
 extern s32 gAltViewActive;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern void *D_80075510;
 extern s32 gCameraMotion;
 extern s32 gCamera;
@@ -54,8 +54,8 @@ s32 func_802D1990(void) {
 
     if (gAltViewActive != 0) {
         gAltViewActive = 0;
-        D_800753E4 = 0;
-        D_80030C74 = 1;
+        gCameraModeIndex = 0;
+        gCameraSnapFrames = 1;
     }
     D_80045F80 = 0;
     D_8007C30C = 0;
@@ -75,7 +75,7 @@ s32 func_802D1990(void) {
     (*(s32 *)((s8 *)&gCameraOffset + 8)) = 0;
     D_8006A504 = 0;
     v0 = D_80052778;
-    a2 = *(volatile s32 *)&D_800753E4;
+    a2 = *(volatile s32 *)&gCameraModeIndex;
     (*(s32 **)((s8 *)&D_8007BF48 + 0)) = v0;
     a0 = *(s8 *)&gSceneObjectId;
     (*(s32 *)((s8 *)&D_8007BF48 + 8)) = a0;

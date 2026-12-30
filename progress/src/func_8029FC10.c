@@ -1,5 +1,5 @@
 extern s32 update_flare_source();
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern char D_80036BE8[];
 extern s32 D_80074CF8[];
 extern void *D_8007BAF4[];
@@ -9,7 +9,7 @@ static inline s32 isListed(s16 id)
 {
   s32 i;
   s32 found = 1;
-  if (id != -1 && id != D_8002D2B4)
+  if (id != -1 && id != gActiveModelId)
   {
     found = 0;
     for (i = 0; D_80074CF8[i] != -1; )

@@ -50,10 +50,10 @@ extern s32 D_80072C3C;
 extern Scene *gCameraTargets[];
 extern LiftActor gCamera;
 extern Position gCameraPos;
-extern Position D_8007BDB8;
+extern Position gPrevCameraPos;
 
 s32 playSound(s16, void *, s32);
-void func_80109A78(s32);
+void stop_sound_voice(s32);
 void func_8023B094(void *);
 void func_8025D79C(s32);
 
@@ -154,7 +154,7 @@ void update_elevator(ActorNode *node)
         actor->pos.y = newHeight;
         delta = newHeight - oldHeight;
         player->pos.y += delta;
-        D_8007BDB8 = player->pos;
+        gPrevCameraPos = player->pos;
         heightState = gView;
         heightState->height = heightState->nextHeight += delta;
         gCameraTargets[0]->height += delta;
@@ -173,7 +173,7 @@ void update_elevator(ActorNode *node)
             remaining = ticks_3 - gFrameTicks;
             state->timer = remaining;
             if (ticks_3 >= 0x15 && remaining < 0x15) {
-                func_80109A78(D_80072C3C);
+                stop_sound_voice(D_80072C3C);
                 playSound(0x163, &gCameraPos, 0);
             } else if (D_80072C3C == 0) {
                 D_80072C3C = playSound(0x160, &gCameraPos, 1);

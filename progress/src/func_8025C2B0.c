@@ -7,7 +7,7 @@ void func_802600D8(s32);
 void func_80268E6C(s32, s32);
 void set_active_model(s32, s32, s32);
 extern u8 gLevels[];
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 D_800305F8;
 extern s32 D_8005276C;
 extern void *gCurrentLevel;
@@ -56,5 +56,5 @@ void func_8025C2B0(void) {
     *(s32 *)(p + 0x18) = 0;
     *(s32 *)(p + 0x20) = 0;
     start_motion(gCamera, gCameraMotion, 0, 0xA, 0, 2);
-    D_8002D2B4 = (s8) p[0x71];
+    gActiveModelId = (s8) p[0x71];
 }

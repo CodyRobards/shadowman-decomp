@@ -43,7 +43,7 @@ extern unsigned char D_8007B377;
 extern unsigned char D_8007B370;
 #define D_8007B371 (((u8 *)&D_8007B370)[1])
 s32 playSound();
-s32 func_80109A78();
+s32 stop_sound_voice();
 s32 randomNext();
 f32 math_sin(f32);                             /* extern */
 s32 setMem();
@@ -609,7 +609,7 @@ void func_80293208(void *arg0) {
         }
         break;
     case 0x3E7:
-        func_80109A78(D_8007B2D4);
+        stop_sound_voice(D_8007B2D4);
         break;
     }
 }

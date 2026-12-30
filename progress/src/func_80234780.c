@@ -1,7 +1,7 @@
 void *func_80233CD8(s32, s32);
 void func_80234A0C(void *, void *, void *, void *);
 void func_8023A154(f32, f32, f32, void *, void *);
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern char D_8005E910[];
 extern void *gActiveObject;
 extern s32 gObjectList;
@@ -25,7 +25,7 @@ void func_80234780(void) {
     f32 s;
     f32 t;
 
-    obj = func_80233CD8(gObjectList, D_8002D2B4);
+    obj = func_80233CD8(gObjectList, gActiveModelId);
     s = 1.0f;
     gActiveObject = obj;
     gView->d.x = gView->pos.x - obj->pos.x;

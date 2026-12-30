@@ -1,7 +1,7 @@
 s32 func_80103480(void *, void *, s32);
 void func_801133B0(void *, void *, void *);
 void func_8011360C(void *);
-void func_8011365C(void *, void *);
+void convert_float_matrix_to_fixed(void *, void *);
 void func_80222860(void *, void *);
 extern s32 D_8002C240;
 extern char D_80052780[];
@@ -32,7 +32,7 @@ void func_8021F064(void) {
     D_80058E10 = 0;
     func_8011360C(&sp10);
     sp10.unk_28 = *(f32 *)0x2000B0;
-    func_8011365C(&sp10, D_80058E68);
+    convert_float_matrix_to_fixed(&sp10, D_80058E68);
     func_80222860(gView + 0x3C, &sp10);
     func_80103480(D_80058EA8, &sp10, 0x40);
     sp10.unk_30[0] = *(f32 *)(gView + 0x60);

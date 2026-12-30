@@ -36,7 +36,7 @@ typedef struct {
     Part80249744 *unk10;
 } S8005E9F0;
 
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern S8005E9F0 *gCurrentLevel;
 extern s32 gFrameCount;
 extern Part80249744 *gEntityPool;
@@ -53,7 +53,7 @@ void func_80249744(Arg80249744 *arg0) {
     if (flag_is_set(0xA7) != 0) {
         obj = arg0->obj;
         slot = obj->slot;
-        if (obj->unk71 == D_8002D2B4) {
+        if (obj->unk71 == gActiveModelId) {
             if (gEntityPool == gCurrentLevel->unk10) {
                 p = *slot;
                 if (p == NULL || p->owner != arg0) {

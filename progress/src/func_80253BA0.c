@@ -1,5 +1,5 @@
 s32 playSound(s32, void *, s32);
-s32 func_80109A78(s32);
+s32 stop_sound_voice(s32);
 s32 flag_is_set(s32);
 void set_flag(s32);
 extern f32 gFrameDelta;
@@ -43,7 +43,7 @@ void func_80253BA0(void *arg0) {
         *(f32 *)(data + 0) = value;
         if (limit <= value) {
             *(f32 *)(entity + 0x1C) = *(f32 *)(data + 4) - limit;
-            func_80109A78(*(s32 *)(data + 0xC));
+            stop_sound_voice(*(s32 *)(data + 0xC));
             *(s32 *)(data + 8) = 4;
         }
         break;

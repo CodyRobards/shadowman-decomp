@@ -3,12 +3,12 @@ typedef struct { s32 current; u8 p0[8]; Zone *zones; s32 unk10; u8 p1[8]; s16 un
 extern Level *gCurrentLevel;
 extern s32 D_8002C0F0;
 extern s32 D_8002D290[];
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 gNextLevelId;
 extern s32 gObjectList;
 extern s32 gEntityPoolCount;
 extern s32 gEntityPool;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern s8 gCamera[];
 extern char D_2022CC[];
 void sprintf(char *, char *, s32);
@@ -37,7 +37,7 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
             case 0:
                 if (gCurrentLevel->current != z->id) {
                     set_active_model(gObjectList, z->id, 1);
-                    D_8002D2B4 = z->id;
+                    gActiveModelId = z->id;
                     func_80234780();
                     if (gCurrentLevel->unk10 != 0) {
                         gEntityPool = gCurrentLevel->unk10;
@@ -48,10 +48,10 @@ void func_80231DC8(f32 arg0, f32 arg1, f32 arg2) {
                 }
                 break;
             case 1:
-                if (D_800753E4 == 0) {
+                if (gCameraModeIndex == 0) {
                     func_802D10F0(z->id);
                 }
-                if (gCamera[0x71] == -1 && D_800753E4 == 4) {
+                if (gCamera[0x71] == -1 && gCameraModeIndex == 4) {
                     func_802D10F0(z->id);
                 }
                 break;

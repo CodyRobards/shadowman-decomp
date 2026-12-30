@@ -1,5 +1,5 @@
 s32 playSound(s32, void *, s32);
-s32 func_80109A78(s32);
+s32 stop_sound_voice(s32);
 s32 func_8026E4CC(void *, s32);
 extern s32 D_80052770;
 typedef struct 
@@ -69,7 +69,7 @@ void func_80253984(void *arg0)
       *((f32 *) (((char *) temp_s0) + 0x28)) = temp_fv0f;
       *((s32 *) ((char *) temp_s1)) = 3;
       *((s16 *) (((char *) temp_s0) + 0x7A)) = 0;
-      func_80109A78(inline_fn(temp_s1));
+      stop_sound_voice(inline_fn(temp_s1));
       playSound(0x1D2, temp_s0 + 0x24, 0);
     }
       break;

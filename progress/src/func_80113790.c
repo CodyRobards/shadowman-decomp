@@ -1,7 +1,7 @@
 f32 math_cos(f32);
 f32 math_sin(f32);
 void func_8011360C(f32 (*)[4]);
-void func_8011365C(f32 (*)[4], void *);
+void convert_float_matrix_to_fixed(f32 (*)[4], void *);
 
 void func_80113790(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 nearZ, f32 farZ, f32 scale)
 {
@@ -47,6 +47,6 @@ void func_80113790(void *m, u16 *perspNorm, f32 fovy, f32 aspect, f32 nearZ, f32
             }
         }
     }
-    func_8011365C(mf, m);
+    convert_float_matrix_to_fixed(mf, m);
 }
 

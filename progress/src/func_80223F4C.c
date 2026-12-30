@@ -71,7 +71,7 @@ void func_80223F4C(LObj *obj, u8 arg1)
     freeBuffer(data);
     return;
   }
-  func_8011365C(mf, m);
+  convert_float_matrix_to_fixed(mf, m);
   if (rec->m40) { LGfx *dl; dl = alloc_display_list(rec->m40); gfx = dl; if (dl == 0) { return; } func_80225910(0x3F); CMD(D_8005387C++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m46, 0, 1); verts += rec->m46 * 0x12; }
   if (rec->m42) { LGfx *dl; dl = alloc_display_list(rec->m42); gfx = dl; if (dl == 0) { return; } func_802259B0(0x3F); CMD(gDisplayListPos++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m48, 1, 1); verts += rec->m48 * 0x12; }
   if (rec->m44) { LGfx *dl; dl = alloc_display_list(rec->m44); gfx = dl; if (dl == 0) { return; } func_80225A50(0x3F); CMD(D_800569A4++, 0xDE000000, dl); CMD(gfx++, 0xDA380000, m); data = func_802234F4(gfx, data, rec, verts, rec->m4A, 2, 1); verts += rec->m4A * 0x12; }

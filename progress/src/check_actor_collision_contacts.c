@@ -52,98 +52,103 @@ extern float sqrtf(float);
 void transformVector(f32, f32, f32, void *, void *);
 void transform_vec3(void *, void *, void *);
 
-void check_actor_collision_contacts(Actor *a, Actor *b, s32 start, s32 count)
+/**
+ * Tests actor A's bounding sphere (centre plus velocity-length radius, in B's local space) against
+ * actor B's collision records in [start, start+count): records whose plane distance and sphere
+ * distance pass are appended to the global contact entry list.
+ */
+void check_actor_collision_contacts(Actor *actorA, Actor *actorB, s32 start, s32 count)
 {
     u8 dead_count_0 = 0;
     u8 dead_count_1 = 0;
     u8 dead_count_2 = 0;
     u8 dead_count_3 = 0;
     u8 dead_count_4 = 0;
-    f32 sa[4];
-    f32 sb[4];
-    f32 rel[4];
-    f32 *relPtr = rel;
-    f32 loc[3];
+    f32 sphereA[4];
+    f32 sphereB[4];
+    f32 relPos[4];
+    f32 *relPosPtr = relPos;
+    f32 localCenter[3];
     f32 scale;
-    f32 rad;
+    f32 sphereRadius;
     f32 tmp;
-    f32 dd;
+    f32 planeDist;
     f32 vx, vy, vz;
-    f32 rb, r2, bx, by, bz;
+    f32 recordRadiusSq, r2, bx, by, bz;
     f32 rr, dx, dy, dz;
-    CollisionData *cd;
-    s16 *src;
+    CollisionData *collData;
+    s16 *srcCenter;
 s16 *__repair_phase_src;
 
-    cd = a->coll;
-    sa[0] = cd->x;
-    src = &cd->x;
+    collData = actorA->coll;
+    sphereA[0] = collData->x;
+    srcCenter = &collData->x;
     {
-        f32 *dst = sa;
-        dst[1] = src[1];
-        dst[2] = src[2];
-        dst[3] = (u16)src[3];
+        f32 *dst = sphereA;
+        dst[1] = srcCenter[1];
+        dst[2] = srcCenter[2];
+        dst[3] = (u16)srcCenter[3];
     }
-    cd = b->coll;
-    sb[0] = cd->x;
-    __repair_phase_src = &cd->x;
-    sb[1] = __repair_phase_src[1];
-    sb[2] = __repair_phase_src[2];
-    sb[3] = (u16)__repair_phase_src[3];
+    collData = actorB->coll;
+    sphereB[0] = collData->x;
+    __repair_phase_src = &collData->x;
+    sphereB[1] = __repair_phase_src[1];
+    sphereB[2] = __repair_phase_src[2];
+    sphereB[3] = (u16)__repair_phase_src[3];
 
-    rad = sqrtf(a->velX * a->velX + a->velY * a->velY + a->velZ * a->velZ);
-    sa[3] += rad;
-    transformVector(sa[0], sa[1], sa[2], relPtr, a->mtx);
-    rel[0] = (rel[0] + a->posX) - b->posX;
-    rel[1] = (rel[1] + a->posY) - b->posY;
-    rel[2] = (rel[2] + a->posZ) - b->posZ;
-    transform_vec3(relPtr, loc, b->mtx);
+    sphereRadius = sqrtf(actorA->velX * actorA->velX + actorA->velY * actorA->velY + actorA->velZ * actorA->velZ);
+    sphereA[3] += sphereRadius;
+    transformVector(sphereA[0], sphereA[1], sphereA[2], relPosPtr, actorA->mtx);
+    relPos[0] = (relPos[0] + actorA->posX) - actorB->posX;
+    relPos[1] = (relPos[1] + actorA->posY) - actorB->posY;
+    relPos[2] = (relPos[2] + actorA->posZ) - actorB->posZ;
+    transform_vec3(relPosPtr, localCenter, actorB->mtx);
 
-    tmp = sb[3];
-    rb = tmp * tmp;
-    tmp = sb[0] - loc[0];
+    tmp = sphereB[3];
+    recordRadiusSq = tmp * tmp;
+    tmp = sphereB[0] - localCenter[0];
     bx = tmp * tmp;
-    tmp = sb[1] - loc[1];
+    tmp = sphereB[1] - localCenter[1];
     by = tmp * tmp;
-    tmp = sb[2] - loc[2];
+    tmp = sphereB[2] - localCenter[2];
     bz = tmp * tmp;
-    scale = sa[3] * sa[3] * 4.0f;
+    scale = sphereA[3] * sphereA[3] * 4.0f;
     count--;
     bx += by;
-    dd = bx + bz;
-    if (dd < rb + scale) {
+    planeDist = bx + bz;
+    if (planeDist < recordRadiusSq + scale) {
         CollRecord *rec;
         CollPlane *planes;
         CollPlane *p;
         CollisionData *col;
         f32 lx, ly, lz;
-        lx = loc[0];
-        ly = loc[1];
-        lz = loc[2];
-        rad = sa[3];
-        col = b->coll;
+        lx = localCenter[0];
+        ly = localCenter[1];
+        lz = localCenter[2];
+        sphereRadius = sphereA[3];
+        col = actorB->coll;
         gActiveModel = col;
         rec = (CollRecord *)col->records + start;
         planes = col->planes;
         for (; count != -1; count--) {
             if (!(rec->flags & 1)) {
                 p = &planes[rec->planeIndex];
-                dd = p->nx * lx + p->ny * ly + p->nz * lz + p->d;
-                if (__builtin_fabsf(dd) < rad) {
+                planeDist = p->nx * lx + p->ny * ly + p->nz * lz + p->d;
+                if (__builtin_fabsf(planeDist) < sphereRadius) {
                     tmp = lx - rec->x;
                     dx = tmp * tmp;
                     tmp = ly - rec->y;
                     dy = tmp * tmp;
                     tmp = lz - rec->z;
                     dz = tmp * tmp;
-                    rb = (f32)rec->radius * (f32)rec->radius;
-                    if (dx + dy + dz < rb + scale) {
+                    recordRadiusSq = (f32)rec->radius * (f32)rec->radius;
+                    if (dx + dy + dz < recordRadiusSq + scale) {
                         if (gContactEntryCount >= 1000) {
                             return;
                         }
                         gContactEntries[gContactEntryCount].obj = gActiveModel;
                         gContactEntries[gContactEntryCount].record = rec;
-                        gContactEntries[gContactEntryCount].owner = b;
+                        gContactEntries[gContactEntryCount].owner = actorB;
                         gContactEntryCount++;
                     } else {
                         dead_count_0++;

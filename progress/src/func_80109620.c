@@ -1,4 +1,4 @@
-void func_80109A78(s8);
+void stop_sound_voice(s8);
 void func_802393D4(s32, s32);
 extern s32 gObjectListHeads;
 
@@ -7,7 +7,7 @@ void func_80109620(s32 arg0) {
     s32 v;
 
     if (p[1] & 0x800000) {
-        func_80109A78(((s8 *)p)[4]);
+        stop_sound_voice(((s8 *)p)[4]);
         v = p[1] & 0xFF7FFFFF;
         p[1] = v;
         if ((v & 0x7F0000) != 0x7F0000) {

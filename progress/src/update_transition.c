@@ -43,11 +43,11 @@ extern s8 D_8002C1BC;
 extern s8 gSceneObjectId;
 extern u8 D_8007335C;
 extern u8 gFreezeUpdates;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 gInputPressed;
 extern s32 D_8002DC60;
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern s32 D_80045C40;
 extern u16 D_8004DF18;
 extern s32 D_80052770[];
@@ -56,7 +56,7 @@ extern u8 *D_80052778;
 extern s32 gTraceResult;
 extern s32 D_80073368;
 extern s32 gLevelId;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern Transition *D_80075510;
 extern u8 D_800751C8[];
 extern u8 gCameraMotion[];
@@ -147,9 +147,9 @@ void update_transition(Transition *transition)
     }
     position.x += data->offset.x;
     position.y += data->offset.y;
-    D_800753E4 = 3;
+    gCameraModeIndex = 3;
     position.z += data->offset.z;
-    D_8002D2B4 = data->field71;
+    gActiveModelId = data->field71;
     func_80263020(D_800751C8, &position, &data->origin);
     transition->state = 1;
     D_8002DC60 = -0x1CC;
@@ -211,9 +211,9 @@ void update_transition(Transition *transition)
   D_8002DC60 = timer;
   if (timer >= (-0x1D))
   {
-    D_800753E4 = 0;
-    D_80030C74 = 1;
-    D_8002D2B4 = gSceneObjectId;
+    gCameraModeIndex = 0;
+    gCameraSnapFrames = 1;
+    gActiveModelId = gSceneObjectId;
     D_80075510->state = 2;
     func_8026E4CC(data, 0);
     if (D_8007335C != 0)
@@ -228,10 +228,10 @@ void update_transition(Transition *transition)
     {
       return;
     }
-    D_800753E4 = 0;
-    D_80030C74 = 1;
+    gCameraModeIndex = 0;
+    gCameraSnapFrames = 1;
     gInputPressed.value = 0;
-    D_8002D2B4 = gSceneObjectId;
+    gActiveModelId = gSceneObjectId;
     D_80075510->state = 2;
     if (D_8007335C != 0)
     {

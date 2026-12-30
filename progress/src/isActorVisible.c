@@ -1,7 +1,7 @@
 s32 func_80232908();
 s32 set_active_model();
 extern s32 D_8002D2B0;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 gCurrentLevel;
 extern s32 gObjectList;
 
@@ -12,7 +12,7 @@ s32 isActorVisible(s32 arg0) {
     if ((gCurrentLevel == 0) || (D_8002D2B0 == 0)) {
         return 1;
     }
-    if (set_active_model(gObjectList, D_8002D2B4, 0) == 0) {
+    if (set_active_model(gObjectList, gActiveModelId, 0) == 0) {
         return 0;
     }
     temp_v0 = func_80232908(arg0);

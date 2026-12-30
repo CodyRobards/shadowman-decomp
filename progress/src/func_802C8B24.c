@@ -6,7 +6,7 @@ s32 set_slot_actor();
 s32 func_802601F4();
 s32 func_802C8A48();
 extern char D_218584[];
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern char D_80075598[];
@@ -23,7 +23,7 @@ void func_802C8B24(void)
   char *p;
   sp10 = *((Vec3Raw *) D_218584);
   setMem(sp20, 0, 0xC);
-  D_80030C74 = 2;
+  gCameraSnapFrames = 2;
   D_80030E34 = D_80030E3C;
   set_slot_actor(-1, 0);
   func_802601F4(0x17);

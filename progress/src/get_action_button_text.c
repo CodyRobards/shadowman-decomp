@@ -1,7 +1,7 @@
 extern char gEffectState[];
 extern char D_2D7100[];
 
-s32 func_802DB2C4(s32 arg0) {
+s32 get_action_button_text(s32 arg0) {
     u32 i = 0;
     char *p;
     char *base;

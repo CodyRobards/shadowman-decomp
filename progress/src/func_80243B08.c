@@ -7,9 +7,9 @@ extern u8 gSaveMenuState[];
 extern s32 D_80045C40;
 extern P43B08 *D_80075510;
 extern V43B08 D_80070798;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern s32 gObjectList;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern u8 D_800751C8[];
 extern s32 D_8002D488;
 extern s32 gFrameTicks;
@@ -44,9 +44,9 @@ s32 func_80243B08(A43B08 *arg0) {
             D_80070798.x += c->unk58.x;
             D_80070798.y += c->unk58.y;
             D_80070798.z += c->unk58.z;
-            D_800753E4 = 3;
-            D_8002D2B4 = c->unk71;
-            set_active_model(gObjectList, D_8002D2B4, 1);
+            gCameraModeIndex = 3;
+            gActiveModelId = c->unk71;
+            set_active_model(gObjectList, gActiveModelId, 1);
             func_80263020(D_800751C8, c->unk24, &D_80070798);
             arg0->state = 2;
         } else {
@@ -58,7 +58,7 @@ s32 func_80243B08(A43B08 *arg0) {
             arg0->unk38 -= gFrameTicks;
         }
         if (arg0->unk38 < 0 || D_8002D488 == 2) {
-            D_800753E4 = 0;
+            gCameraModeIndex = 0;
             D_80075510->unk16 = 2;
             D_8002D488 = 0;
             {
@@ -67,7 +67,7 @@ s32 func_80243B08(A43B08 *arg0) {
                     next = gSceneObjectId;
                     arg0->state = 3;
                 } while (0);
-                D_8002D2B4 = next;
+                gActiveModelId = next;
             }
         }
         break;

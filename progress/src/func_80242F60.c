@@ -1,18 +1,18 @@
 s32 flag_is_set(s32);
-extern s32 D_8002D4A8;
+extern s32 gLiftDropSteps9;
 
 void func_80242F60(void) {
-    D_8002D4A8 = 0;
+    gLiftDropSteps9 = 0;
     if (flag_is_set(0x94)) {
-        D_8002D4A8 = 5;
+        gLiftDropSteps9 = 5;
     } else if (flag_is_set(0x93)) {
-        D_8002D4A8 = 4;
+        gLiftDropSteps9 = 4;
     } else if (flag_is_set(0x92)) {
-        D_8002D4A8 = 3;
+        gLiftDropSteps9 = 3;
     } else if (flag_is_set(0x91)) {
-        D_8002D4A8 = 2;
+        gLiftDropSteps9 = 2;
     } else if (flag_is_set(0x90)) {
-        D_8002D4A8 = 1;
+        gLiftDropSteps9 = 1;
     }
 }
 

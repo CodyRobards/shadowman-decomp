@@ -58,7 +58,7 @@ extern s32 D_80075580;
 extern s32 gUnderwater;
 extern u8 D_80031211;
 extern s32 gNextLevelId;
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern u8 gCamera[];
 extern s16 D_216C56;
 
@@ -367,7 +367,7 @@ void func_8026BA68(s32 arg0) {
                     set_slot_actor(-1, 1);
                     request_actor_scene(-1, 1, 0);
                     D_80031211 = 0;
-                    D_80030C74 = 5;
+                    gCameraSnapFrames = 5;
                 } else {
                     D_80031211 = 1;
                     gEffectState.unk23 = 1;

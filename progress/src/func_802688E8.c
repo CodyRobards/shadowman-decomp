@@ -30,7 +30,7 @@ typedef struct
   u8 *bits;
 } LvlL;
 extern s32 gLoadedObject;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 D_800305A0;
 extern GfxL *D_8005387C;
 extern s32 D_8005E6F0;
@@ -44,7 +44,7 @@ void set_active_model(s32, s32, s32);
 unsigned int func_80232908(void *);
 s32 func_80222860(void *, void *);
 void *func_8021D4C0(void);
-void func_8011365C(void *, void *);
+void convert_float_matrix_to_fixed(void *, void *);
 void func_8023B094(CamL *);
 void push_view_matrix(void *);
 void multiply_3x4_matrices(void *, void *, void *);
@@ -56,7 +56,7 @@ void func_802688E8(void)
   void *m;
   if ((D_800305A0 != 0) && (gFreezeUpdates == 0))
   {
-    set_active_model(gObjectList, D_8002D2B4, 0);
+    set_active_model(gObjectList, gActiveModelId, 0);
     D_8005E6F0 = func_80232908(gView);
     if ((gCurrentLevel->bits[D_8005E6F0 >> 3] >> (D_8005E6F0 & 7)) & 1)
     {
@@ -65,7 +65,7 @@ void func_802688E8(void)
         m = func_8021D4C0();
         if (m != 0)
         {
-          func_8011365C(mf, m);
+          convert_float_matrix_to_fixed(mf, m);
           GCMD(0xD9FFFFFF, 0x200004);
           GCMD(0xE200001C, 0x0F0A4000);
           D_80075610.x = ((ActL *) gView)->x;

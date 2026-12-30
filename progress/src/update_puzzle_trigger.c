@@ -17,7 +17,7 @@ s32 playSound();
 s32 func_80237428();
 s32 flag_is_set();
 extern s32 D_8002D4B4;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern void **gObjectListHeads;
 extern char D_80052770[];
 extern void *gCurrentLevel;
@@ -158,7 +158,7 @@ state3:
     case 3:
     case 4:
         shot = M2C_FIELD(state, void **, 0x10);
-        if ((M2C_FIELD(puzzle, s8 *, 0x71) == D_8002D2B4) && (gEntityPool == M2C_FIELD(gCurrentLevel, s32 *, 0x10)) && ((shot == NULL) || (M2C_FIELD(shot, s32 *, 0x2C) != trigger))) {
+        if ((M2C_FIELD(puzzle, s8 *, 0x71) == gActiveModelId) && (gEntityPool == M2C_FIELD(gCurrentLevel, s32 *, 0x10)) && ((shot == NULL) || (M2C_FIELD(shot, s32 *, 0x2C) != trigger))) {
             slot = func_80237428();
             if (slot != -1) {
                 zero = *(f32 *)0x203820;

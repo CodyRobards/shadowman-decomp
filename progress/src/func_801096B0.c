@@ -2,7 +2,7 @@ s8 func_80108908(s16, s32, s32, s16, f32, s32);
 s32 func_80108A18(u8, s16, s32, s32, s32, f32);
 f32 func_80108D1C();
 s32 func_80108DA8(void *, s32);
-s32 func_80109A78();
+s32 stop_sound_voice();
 s32 func_802393D4();
 extern char D_8001E5B0[];
 extern s32 D_8002E0A0;
@@ -51,7 +51,7 @@ void func_801096B0(void *arg0)
       }
       else
       {
-        func_80109A78(*((s8 *) (((char *) temp_s0) + 4)));
+        stop_sound_voice(*((s8 *) (((char *) temp_s0) + 4)));
         temp_a0 = inline_fn(temp_s0) & 0xFF7FFFFF;
         *((s32 *) (((char *) temp_s0) + 4)) = temp_a0;
         if ((temp_a0 & 0x7F0000) != 0x7F0000)

@@ -48,7 +48,7 @@ typedef struct {
     s16 state;
 } EventFlag;
 
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern EventActor gCameraMotion, gCamera;
 extern EventFlag *D_80075510;
 extern s16 gScreenWidth, gScreenHeight;
@@ -60,7 +60,7 @@ extern s32 D_8006A9C4, D_8006A9C8, D_8006A9CC, D_8006A9D0;
 
 void func_80108AAC(s16, s32, s32);
 s32 playSound(s16, EventVec *, s32);
-void func_80109A78(s32);
+void stop_sound_voice(s32);
 u32 randomNext(void);
 void queue_sprite();
 f32 randomOffset(f32);
@@ -86,7 +86,7 @@ s32 func_8024423C(EventState *event)
     EventTiming *timing = control->timing;
     switch (event->state) {
     case 1:
-        if (D_800753E4 == 0) {
+        if (gCameraModeIndex == 0) {
             return 0;
         }
         if (gCameraMotion.flags & 4) {
@@ -170,8 +170,8 @@ s32 func_8024423C(EventState *event)
                     actor->phase = 1;
                     timing->span = 2;
                     control->mode = 2;
-                    func_80109A78(D_8006A9C8);
-                    func_80109A78(D_8006A9CC);
+                    stop_sound_voice(D_8006A9C8);
+                    stop_sound_voice(D_8006A9CC);
                     playSound(0xD4, &actor->origin, 0);
                     coord = actor->coord;
                     transformVector(coord->x, coord->y, coord->z, &position, actor->matrix);
@@ -206,8 +206,8 @@ s32 func_8024423C(EventState *event)
                     D_8002D488 = 0;
                     D_80075510->state = 2;
                     flags[1] = 0;
-                    func_80109A78(D_8006A9C8);
-                    func_80109A78(D_8006A9CC);
+                    stop_sound_voice(D_8006A9C8);
+                    stop_sound_voice(D_8006A9CC);
                 penalty:
                     func_80268E6C(4, -10000);
                     break;

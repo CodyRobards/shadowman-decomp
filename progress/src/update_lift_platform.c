@@ -35,15 +35,15 @@ typedef struct
 s32 playSound(s32, Vec3f *, s32);
 s32 play_sound_at(Vec3f *, s32, s32);
 void stop_sound(s32);
-void func_80109A78(s32);
+void stop_sound_voice(s32);
 void init_burst_effect(void);
-extern s32 D_8002D4A8;
-extern s32 D_8002D4AC;
+extern s32 gLiftDropSteps9;
+extern s32 gLiftDropStepsOther;
 extern SfxPair D_8002DD94[];
-extern s32 D_80072C34;
+extern s32 gLiftMoveHandle;
 extern s32 gLevelId;
 extern f32 gFrameDelta;
-void func_802528CC(LiftArg *arg0)
+void update_lift_platform(LiftArg *arg0)
 {
   LiftObj *obj;
   LiftState *st;
@@ -54,12 +54,12 @@ void func_802528CC(LiftArg *arg0)
   if (gLevelId == 9)
   {
     idx = 0;
-    count = &D_8002D4A8;
+    count = &gLiftDropSteps9;
   }
   else
   {
     idx = 1;
-    count = &D_8002D4AC;
+    count = &gLiftDropStepsOther;
   }
   switch (obj->mode)
   {
@@ -81,7 +81,7 @@ void func_802528CC(LiftArg *arg0)
         if (obj->pos.y != st->target)
       {
         st->state = 2;
-        D_80072C34 = playSound(D_8002DD94[idx].m2, &obj->pos, 1);
+        gLiftMoveHandle = playSound(D_8002DD94[idx].m2, &obj->pos, 1);
       }
         break;
 
@@ -91,7 +91,7 @@ void func_802528CC(LiftArg *arg0)
       {
         obj->pos.y = st->target;
         st->state = 1;
-        func_80109A78(D_80072C34);
+        stop_sound_voice(gLiftMoveHandle);
         playSound(D_8002DD94[idx].m6, &obj->pos, 0);
       }
         break;

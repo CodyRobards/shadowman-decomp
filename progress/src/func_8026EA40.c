@@ -14,9 +14,9 @@ extern T8026EA40 gLevels[];
 extern O8026EA40 gCamera;
 extern U8026EA40 D_8005EA0C;
 extern P8026EA40 *gCurrentLevel;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern u8 gCameraMotion[];
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 s32 func_8026E9E0(void);
 void func_80268E6C(s32, s32);
 void start_screen_fade(s32, s32, s32, s32, s32);
@@ -58,7 +58,7 @@ void func_8026EA40(void) {
             gCamera.y = gCurrentLevel->y;
             gCamera.z = gCurrentLevel->z;
             gCamera.unk1C = gCurrentLevel->w;
-            D_8002D2B4 = value;
+            gActiveModelId = value;
             gCamera.unk18 = 0;
         }
         func_802D2B40(D_80075F20[1]);
@@ -68,7 +68,7 @@ void func_8026EA40(void) {
         start_motion(&gCamera, gCameraMotion, -1, 0xA, 0, 0);
         start_motion(&gCamera, gCameraMotion, -1, 0xA, 0, 1);
         func_80268E6C(1, 0x1388);
-        D_80030C74 = 4;
+        gCameraSnapFrames = 4;
     }
     switch (gLevelId) {
     case 10:

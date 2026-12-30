@@ -11,7 +11,7 @@ void init_effect_channel(s32, s32);
 s32 flag_is_set(s32);
 void start_ambient_effect(s32, const void *, s32, s32, s32);
 void func_802D2B40(s32);
-extern s32 D_80030C74, gLevelId, gAltViewActive, D_800753E4, gUnderwater;
+extern s32 gCameraSnapFrames, gLevelId, gAltViewActive, gCameraModeIndex, gUnderwater;
 extern u8 *D_80075510;
 extern CameraMotionModeBits gCameraMotion;
 extern s32 gCamera[], gCameraPos[], gSaveMenuState[];
@@ -35,8 +35,8 @@ void play_camera_impact(void *impactPos, s32 kind, s32 focusIndex)
     func_8022B090();
     if (gAltViewActive) {
         gAltViewActive = 0;
-        D_800753E4 = 0;
-        D_80030C74 = 1;
+        gCameraModeIndex = 0;
+        gCameraSnapFrames = 1;
     }
     motion = &gCameraMotion;
     if (motion->mode & 4) {

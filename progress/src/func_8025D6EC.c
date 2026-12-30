@@ -4,7 +4,7 @@ extern s32 D_8005276C;
 extern s32 gFrameTicks;
 extern f32 gFrameDelta;
 extern s32 gUpdateFlags;
-void func_8025CF80(void);
+void update_frame_phase1(void);
 void func_80262ED8(void);
 void func_8025CE84(void);
 void func_8025D2AC(void);
@@ -22,7 +22,7 @@ void func_8025D6EC(void) {
         gFrameDelta = *(f32 *)0x20A1A4;
     }
     gUpdateFlags = 1;
-    func_8025CF80();
+    update_frame_phase1();
     func_80262ED8();
     func_8025CE84();
     gUpdateFlags = 2;

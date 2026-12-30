@@ -23,10 +23,10 @@ void func_802610F4();
 void func_80274CD0(S_D_209890 *);
 void set_active_model();
 extern S_D_209890 gLevels[];
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 gInputPressed;
 extern s32 D_800305B0;
-extern s32 D_800305BC;
+extern s32 gInputRingIndex;
 extern s32 D_800305F8;
 extern u16 D_8003120E;
 extern u8 gContacts[];
@@ -36,16 +36,16 @@ extern s32 gFrameTicks;
 extern s32 gObjectList;
 extern Vec3 *gView;
 extern s32 gLevelId;
-extern s32 D_80074BC8[];
+extern s32 gInputHistory[];
 extern s32 D_80074BF0;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern S_D_80075568_Layout gCamera;
 extern s32 D_8007AF94;
 extern u16 D_8007AFB4;
 extern s32 D_8007B000;
-extern Vec3 D_8007BDB8;
+extern Vec3 gPrevCameraPos;
 extern u8 D_8007DB7E;
-void func_8025CF80(void)
+void update_frame_phase1(void)
 {
   Vec3 step;
   Vec3 pos;
@@ -70,9 +70,9 @@ void func_8025CF80(void)
     D_8007AF94 = D_8007B000;
   }
   D_8007B000 = 0;
-  D_800305BC = (D_800305BC + 1) % 10;
-  D_80074BC8[D_800305BC] = gInputPressed;
- do { update_input_state(&D_80074BC8[D_800305BC]); set_active_model(gObjectList, D_8002D2B4, 0); func_80242BDC(); if (((D_800753E4 == 2) || (D_800753E4 == 5)) || (D_800753E4 == 4)) { func_80231DC8(gView->x, gView->y, gView->z); } else { count = gFrameTicks; if (count > 0) { step.x = (gCamera.pos.x - D_8007BDB8.x) / (f32)count; step.y = (gCamera.pos.y - D_8007BDB8.y) / (f32)count; step.z = (gCamera.pos.z - D_8007BDB8.z) / (f32)count; pos = D_8007BDB8; for (i = 0; i < gFrameTicks; i++) { pos.x += step.x; pos.y += step.y; pos.z += step.z; func_80231DC8(pos.x, pos.y, pos.z); } } else { func_80231DC8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z); } } func_802534B0(); if (gLevels[gLevelId].unk18 != 0) { func_80274CD0(gLevels); } func_8010A05C(); func_8025349C(); func_8023934C(D_80074BF0); flags = gContacts; if ((*((s32 *) (flags + 0x108))) != 0) { gCamera.pos.y += *((f32 *) 0x20A198); } func_802610F4(D_8002D2B4); } while (0);
+  gInputRingIndex = (gInputRingIndex + 1) % 10;
+  gInputHistory[gInputRingIndex] = gInputPressed;
+ do { update_input_state(&gInputHistory[gInputRingIndex]); set_active_model(gObjectList, gActiveModelId, 0); func_80242BDC(); if (((gCameraModeIndex == 2) || (gCameraModeIndex == 5)) || (gCameraModeIndex == 4)) { func_80231DC8(gView->x, gView->y, gView->z); } else { count = gFrameTicks; if (count > 0) { step.x = (gCamera.pos.x - gPrevCameraPos.x) / (f32)count; step.y = (gCamera.pos.y - gPrevCameraPos.y) / (f32)count; step.z = (gCamera.pos.z - gPrevCameraPos.z) / (f32)count; pos = gPrevCameraPos; for (i = 0; i < gFrameTicks; i++) { pos.x += step.x; pos.y += step.y; pos.z += step.z; func_80231DC8(pos.x, pos.y, pos.z); } } else { func_80231DC8(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z); } } func_802534B0(); if (gLevels[gLevelId].unk18 != 0) { func_80274CD0(gLevels); } func_8010A05C(); func_8025349C(); func_8023934C(D_80074BF0); flags = gContacts; if ((*((s32 *) (flags + 0x108))) != 0) { gCamera.pos.y += *((f32 *) 0x20A198); } func_802610F4(gActiveModelId); } while (0);
   func_8010BB8C();
   if ((*((s32 *) (flags + 0x108))) != 0)
   {

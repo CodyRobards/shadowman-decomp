@@ -5,14 +5,14 @@ extern s32 D_20DC98;
 extern s32 D_20DCA8;
 extern s32 gObjectList;
 extern s32 gLevelId;
-extern s32 D_80075F10;
+extern s32 gLevelSpawnRecords;
 extern s8 gAreaId;
 s32 func_80262088(void *arg0, s32 arg1)
 {
   f32 sp18[3];
   f32 sp28[3];
   unsigned short var_v0;
-  if ((*((s16 *) (((char *) ((arg1 * 0x2C) + D_80075F10)) + 4))) == (-1))
+  if ((*((s16 *) (((char *) ((arg1 * 0x2C) + gLevelSpawnRecords)) + 4))) == (-1))
   {
     return 0;
   }
@@ -33,7 +33,7 @@ s32 func_80262088(void *arg0, s32 arg1)
   block_8:
   if (set_active_model(gObjectList, *((s16 *) (((char *) arg0) + 0x24)), 1) != 0)
   {
-    spawn_object(sp18, sp28, arg1 + 0x225, *((s32 *) (((char *) arg0) + 0x18)), *((s32 *) (((char *) arg0) + 0x1C)), D_80075F10 + (arg1 * 0x2C));
+    spawn_object(sp18, sp28, arg1 + 0x225, *((s32 *) (((char *) arg0) + 0x18)), *((s32 *) (((char *) arg0) + 0x1C)), gLevelSpawnRecords + (arg1 * 0x2C));
     return 1;
   }
 }

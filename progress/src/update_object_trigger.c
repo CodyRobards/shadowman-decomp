@@ -36,7 +36,7 @@ s32 func_802A2C1C();
 s32 clear_slot_actors();
 extern u8 D_203AEC[];
 extern s32 gInputPressed;
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern Actor gCameraMotion;
@@ -136,7 +136,7 @@ void update_object_trigger(Arg *ctx)
                 clear_slot_actors(1);
                 func_80108AAC(0x54, 0x3F, 0x7FFF);
                 playSound(0x17A, &camera->unk24, 0);
-                D_80030C74 = 1;
+                gCameraSnapFrames = 1;
                 D_80030E3C = D_80030E34;
                 D_80030E34 = 5;
                 mat = obj->unk34;

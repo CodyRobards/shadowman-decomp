@@ -30,7 +30,7 @@ typedef struct
   u8 pad0[0x71];
   s8 unk71;
 } G;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 D_8005E9D4;
 extern volatile s32 gModelSlot;
 extern volatile s32 D_800458D4;
@@ -98,7 +98,7 @@ s32 func_802D0868(void)
   {
     for (i = 0; i <= D_8005E9D4; i++)
     {
-      if (((gModelEntries[i].a != 0) && (gModelEntries[i].unk1C != (-1))) && (D_8002D2B4 != i))
+      if (((gModelEntries[i].a != 0) && (gModelEntries[i].unk1C != (-1))) && (gActiveModelId != i))
       {
         s32 v = gModelEntries[i].unk1C;
         gModelEntries[i].a->unk18 = 0;

@@ -68,7 +68,7 @@ extern Instance gCamera;
 extern s32 gUnderwater;
 extern Block75F58 D_80075F58;
 extern u8 D_8007BD98;
-extern Vec D_8007BDA8, D_8007BDB8;
+extern Vec D_8007BDA8, gPrevCameraPos;
 extern IVec gAimTargets, gExternalMotion, gMotionImpulse;
 extern s32 D_8007BDF4;
 extern u8 D_8007BDF8;
@@ -205,7 +205,7 @@ void func_802BFE08(void)
     gCamera.rot.y = 0.0f;
     gCamera.rot.z = 0.0f;
     D_8007BDA8 = gCamera.rot;
-    D_8007BDB8 = gCamera.pos;
+    gPrevCameraPos = gCamera.pos;
     gActorSlots.f18 = 0;
     gActorSlots.f08 = 0;
     gActorSlots.f00 = 0;

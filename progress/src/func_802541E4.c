@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSound(M2C_UNK, void *, M2C_UNK);        /* extern */
-M2C_UNK func_80109A78(s32);                         /* extern */
+M2C_UNK stop_sound_voice(s32);                         /* extern */
 extern f32 gFrameDelta;
 
 typedef struct { int field_0; float field_4; int field_8; int field_C; float field_10; int field_14; int field_18; } __repair_record_temp_s0;
@@ -52,7 +52,7 @@ void func_802541E4(void *arg0) {
                 M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0f_2;
                 temp_a0 = ((__repair_record_temp_s0*)temp_s0)->field_18;
                 if (temp_a0 != -1) {
-                    func_80109A78(temp_a0);
+                    stop_sound_voice(temp_a0);
                     ((__repair_record_temp_s0*)temp_s0)->field_18 = -1;
                     return;
                 }
@@ -74,7 +74,7 @@ void func_802541E4(void *arg0) {
                 M2C_FIELD(temp_s1, f32 *, 0x28) = temp_fv0f_4;
                 temp_a0_2 = ((__repair_record_temp_s0*)temp_s0)->field_18;
                 if (temp_a0_2 != -1) {
-                    func_80109A78(temp_a0_2);
+                    stop_sound_voice(temp_a0_2);
                     ((__repair_record_temp_s0*)temp_s0)->field_18 = -1;
                 }
             } else if (((__repair_record_temp_s0*)temp_s0)->field_18 == -1) {

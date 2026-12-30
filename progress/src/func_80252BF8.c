@@ -5,10 +5,10 @@ typedef struct { u8 p0[8]; O252 *obj; } A252;
 typedef struct { s16 a, b, c, d; } S252;
 extern O252 gCamera;
 extern S252 D_8002DD94[];
-extern s32 D_8002D4A8, D_8002D4AC, D_80072C38, gLevelId;
+extern s32 gLiftDropSteps9, gLiftDropStepsOther, D_80072C38, gLevelId;
 extern f32 gFrameDelta;
 s32 playSound(s16 arg0, s32 arg1, s32 arg2);
-void func_80109A78(s32 arg0);
+void stop_sound_voice(s32 arg0);
 
 void func_80252BF8(A252 *arg0) {
     O252 *o = arg0->obj;
@@ -19,10 +19,10 @@ void func_80252BF8(A252 *arg0) {
 
     if (gLevelId == 9) {
         i = 0;
-        speed = &D_8002D4A8;
+        speed = &gLiftDropSteps9;
     } else {
         i = 1;
-        speed = &D_8002D4AC;
+        speed = &gLiftDropStepsOther;
     }
 
     switch (o->type) {
@@ -49,7 +49,7 @@ void func_80252BF8(A252 *arg0) {
             if (o->pos.y > d->t) {
                 o->pos.y = d->t;
                 d->state = 1;
-                func_80109A78(D_80072C38);
+                stop_sound_voice(D_80072C38);
                 playSound(D_8002DD94[i].d, (s32)&o->pos, 0);
             }
             break;
@@ -58,7 +58,7 @@ void func_80252BF8(A252 *arg0) {
             if (o->pos.y < d->t) {
                 o->pos.y = d->t;
                 d->state = 3;
-                func_80109A78(D_80072C38);
+                stop_sound_voice(D_80072C38);
                 playSound(D_8002DD94[i].d, (s32)&o->pos, 0);
             }
             break;

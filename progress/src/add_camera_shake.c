@@ -14,7 +14,7 @@ extern ContactEntry gContacts[];
 extern f32 gTransitionRadiusSq;
 extern s32 D_800458F0;
 extern s32 gAltViewActive;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern u8 *D_80075510;
 extern CameraMotionState gCameraMotion;
 extern s16 gCameraMotionId;
@@ -51,7 +51,7 @@ void add_camera_shake(f32 strength, void *impactPos, s32 kind, s32 focusIndex) {
     CameraObject *cam = &gCamera;
 
     focusPos = cam->pos;
-    if ((gAltViewActive != 0 || (D_80030E34 < 3 && D_800753E4 == 0 && D_800458F0 == 0 && gCameraMotionId != 0x76 && !(gTransitionRadiusSq > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && gFreezeUpdates == 0))
+    if ((gAltViewActive != 0 || (D_80030E34 < 3 && gCameraModeIndex == 0 && D_800458F0 == 0 && gCameraMotionId != 0x76 && !(gTransitionRadiusSq > 0.0f) && *(s16 *)(D_80075510 + 0x16) != 1 && gFreezeUpdates == 0))
         && (kind != 3 || !(gCameraEventFlags & 4)) && !(gCameraMotionMode & 4)) {
         if (D_8007DB7F == 0) {
             apply_camera_impulse((u32)({ u32 bits; if (!(*(f32 *)0x20DF64 <= strength)) bits = (s32)strength; else { bits = (s32)(strength - *(f32 *)0x20DF64); bits |= 0x80000000; } bits; }));

@@ -75,7 +75,7 @@ typedef struct {
 extern const PuzzleFlags D_203688;
 extern const PuzzleVec D_2036A4;
 extern s32 D_80052770[];
-extern s32 D_8002D2B4, D_8002D4B4, D_8005EA0C, gFrameCount;
+extern s32 gActiveModelId, D_8002D4B4, D_8005EA0C, gFrameCount;
 extern PuzzleObject ***gObjectListHeads;
 extern PuzzleRoom *gCurrentLevel;
 extern PuzzleEffect *gEntityPool;
@@ -309,7 +309,7 @@ s32 __repair_phase_i;
         return;
     }
     effect = state->effect;
-    if (model->room == D_8002D2B4 && gEntityPool == gCurrentLevel->effects &&
+    if (model->room == gActiveModelId && gEntityPool == gCurrentLevel->effects &&
         (!effect || effect->owner != object)) {
         slot = func_80237428();
         if (slot != -1) {

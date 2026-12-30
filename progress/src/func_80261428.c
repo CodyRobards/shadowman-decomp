@@ -2,8 +2,8 @@ typedef struct { u8 pad0[0x18]; s32 f18; s32 f1C; s32 f20; s32 f24; } Obj1428;
 typedef struct { s32 id; s32 arg; void (*func)(Obj1428 *, s32); s32 val; } Ent1428;
 extern Ent1428 D_20B440[0x280];
 extern s32 D_80030C50;
-extern s32 D_80030FC0;
-extern s32 *D_80075F14;
+extern s32 gLevelSpawnCount;
+extern s32 *gLevelSpawnIds;
 s32 func_80262088(void *, s32);
 
 void func_80261428(s32 count, Obj1428 *obj) {
@@ -27,8 +27,8 @@ void func_80261428(s32 count, Obj1428 *obj) {
             }
         }
         if (!found) {
-            for (i = 0; i < D_80030FC0; i++) {
-                if (obj->f20 == D_80075F14[i]) {
+            for (i = 0; i < gLevelSpawnCount; i++) {
+                if (obj->f20 == gLevelSpawnIds[i]) {
                     func_80262088(obj, i);
                     break;
                 }

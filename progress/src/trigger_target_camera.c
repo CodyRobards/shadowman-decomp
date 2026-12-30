@@ -29,7 +29,7 @@ extern s32 func_8022B588(void *);
 extern void func_8023B094(void *);
 extern void func_8023CEE0(void *, void *);
 extern void func_80262ED8(void);
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern f32 gAimConeHalfAngle;
@@ -99,7 +99,7 @@ void trigger_target_camera(Arg802C1034 *arg0) {
             return;
         }
         prevCamMode = D_80030E34;
-        D_80030C74 = 1;
+        gCameraSnapFrames = 1;
         D_80030E34 = 5;
         D_80030E3C = prevCamMode;
         if (D_8004567C == 0x221) {

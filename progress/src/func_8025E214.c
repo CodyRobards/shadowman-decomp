@@ -25,8 +25,8 @@ extern s32 sprintf(char *, const char *, ...);
 extern void func_8011BFB0(char *, const char *);
 extern void func_8021F8CC(f32, f32, f32, f32, f32, f32,
                          s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_80221CE8(const void *, char *, s32, s32, s32, Color, f32, f32);
-extern const char *func_802DB2C4(u16);
+extern void draw_text(const void *, char *, s32, s32, s32, Color, f32, f32);
+extern const char *get_action_button_text(u16);
 extern const u8 menuFont[];
 extern const char D_20B078[], D_20B210[], D_20B280[];
 extern s32 menuAssetBase;
@@ -88,17 +88,17 @@ void func_8025E214(void) {
         case 1:
             switch (D_80030630[D_80074C36].detailType) {
             case 0:
-                sprintf(text, D_20B210, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), D_80030BEC[gEffectState.language], func_802DB2C4(gActionButtonMap.values[6]), D_80030C04[gEffectState.language]);
+                sprintf(text, D_20B210, get_action_button_text(gActionButtonMap.values[8]), get_action_button_text(gActionButtonMap.values[9]), D_80030BEC[gEffectState.language], get_action_button_text(gActionButtonMap.values[6]), D_80030C04[gEffectState.language]);
                 textY = 200;
                 break;
             case 1:
-                sprintf(text, D_20B280, func_802DB2C4(gActionButtonMap.values[8]), func_802DB2C4(gActionButtonMap.values[9]), func_802DB2C4(gActionButtonMap.values[6]), D_80030C1C[menuLanguage]);
+                sprintf(text, D_20B280, get_action_button_text(gActionButtonMap.values[8]), get_action_button_text(gActionButtonMap.values[9]), get_action_button_text(gActionButtonMap.values[6]), D_80030C1C[menuLanguage]);
                 textY = 205;
                 break;
             }
             break;
         }
-        func_80221CE8(menuFont, text, 0, textY, 1, color, 1.0f, 1.0f);
+        draw_text(menuFont, text, 0, textY, 1, color, 1.0f, 1.0f);
     }
 
     i = 0;

@@ -9,7 +9,12 @@ void transformVector(f32, f32, f32, void *, void *);
 #define sp28 (*(f32 *)(sp + 0x10))
 #define sp2C (*(f32 *)(sp + 0x14))
 #define sp30 (*(f32 *)(sp + 0x18))
-void start_motion(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
+/**
+ * Starts the given motion in one of the object's motion slots if it differs from the current one: ends
+ * the previous motion (calling its end callback), applies the new motion's root offset to the object's
+ * position through its matrix, and for slot 2 blends the slot-2 motion's offsets into the pose.
+ */
+void start_motion(void *object, void *motionState, s32 newMotionId, s32 startFrame, s32 arg4, s32 slot) {
     u8 sp[32];
     M2C_UNK (*temp_v0_2)(u16, s32);
     f32 temp_fa0, temp_fa1, temp_fv1, temp_fv1_2, temp_fv1f;
@@ -19,14 +24,14 @@ void start_motion(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     void *temp_v1, *temp_v1_5, *temp_v1_6, *temp_v1_7;
     s16 *dst_row;
 
-    temp_v1 = arg1 + (arg5 * 2);
+    temp_v1 = motionState + (slot * 2);
     temp_a0 = (u16) M2C_FIELD(temp_v1, s16 *, 0);
-    if ((arg2 != M2C_FIELD(temp_v1, s16 *, 0)) || (M2C_FIELD(temp_v1, s16 *, 0x2A) != 0)) {
-        temp_s3 = M2C_FIELD(arg1, s32 *, 0x30);
+    if ((newMotionId != M2C_FIELD(temp_v1, s16 *, 0)) || (M2C_FIELD(temp_v1, s16 *, 0x2A) != 0)) {
+        temp_s3 = M2C_FIELD(motionState, s32 *, 0x30);
         M2C_FIELD(temp_v1, u16 *, 0x1E) = temp_a0;
-        M2C_FIELD(temp_v1, s16 *, 0) = arg2;
+        M2C_FIELD(temp_v1, s16 *, 0) = newMotionId;
         M2C_FIELD(temp_v1, u16 *, 0x24) = (u16) M2C_FIELD(temp_v1, u16 *, 0x12);
-        if (arg3 >= 0) M2C_FIELD(temp_v1, u16 *, 0x12) = (u16) arg3;
+        if (startFrame >= 0) M2C_FIELD(temp_v1, u16 *, 0x12) = (u16) startFrame;
         M2C_FIELD(temp_v1, s16 *, 6) = (s16) arg4;
         M2C_FIELD(temp_v1, s16 *, 0xC) = (s16) arg4;
         temp_v1_2 = (s16) M2C_FIELD(temp_v1, u16 *, 0x1E);
@@ -37,49 +42,49 @@ void start_motion(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5
                 if (temp_v0_2 != NULL) temp_v0_2(temp_a0, arg4);
             }
         }
-        if (arg2 > 0) {
-            temp_v0_3 = (arg2 * 0x38) + temp_s3;
+        if (newMotionId > 0) {
+            temp_v0_3 = (newMotionId * 0x38) + temp_s3;
             temp_fa0 = M2C_FIELD(temp_v0_3, f32 *, 0x18);
             temp_fa1 = M2C_FIELD(temp_v0_3, f32 *, 0x1C);
             temp_fv1 = M2C_FIELD(temp_v0_3, f32 *, 0x20);
-            var_v0 = arg5 * 2;
+            var_v0 = slot * 2;
             if ((temp_fa0 + temp_fa1 + temp_fv1) != 0.0f) {
-                transformVector(temp_fa0, temp_fa1, temp_fv1, &sp18, arg0 + 0x34);
-                M2C_FIELD(arg0, f32 *, 0xC) = (f32)(M2C_FIELD(arg0, f32 *, 0xC) + sp18);
-                M2C_FIELD(arg0, f32 *, 0x10) = (f32)(M2C_FIELD(arg0, f32 *, 0x10) + sp1C);
-                M2C_FIELD(arg0, f32 *, 0x14) = (f32)(M2C_FIELD(arg0, f32 *, 0x14) + sp20);
+                transformVector(temp_fa0, temp_fa1, temp_fv1, &sp18, object + 0x34);
+                M2C_FIELD(object, f32 *, 0xC) = (f32)(M2C_FIELD(object, f32 *, 0xC) + sp18);
+                M2C_FIELD(object, f32 *, 0x10) = (f32)(M2C_FIELD(object, f32 *, 0x10) + sp1C);
+                M2C_FIELD(object, f32 *, 0x14) = (f32)(M2C_FIELD(object, f32 *, 0x14) + sp20);
                 goto block_11;
             }
         } else {
 block_11:
-            var_v0 = arg5 * 2;
+            var_v0 = slot * 2;
         }
-        temp_a0_2 = arg1 + var_v0;
+        temp_a0_2 = motionState + var_v0;
         temp_v1_3 = M2C_FIELD(temp_a0_2, s16 *, 0);
         M2C_FIELD(temp_a0_2, s16 *, 0x2A) = 0;
         if (temp_v1_3 != -1) {
-            M2C_FIELD(temp_a0_2, u16 *, 0x18) = (u16) M2C_FIELD(((temp_v1_3 * 0x38) + M2C_FIELD(arg1, s32 *, 0x30)), u16 *, 0x30);
-            func_8022F9D8(M2C_FIELD(arg1, s32 *, 0x34) + (M2C_FIELD(((M2C_FIELD(temp_a0_2, s16 *, 0) * 0x38) + M2C_FIELD(arg1, s32 *, 0x30)), s16 *, 0x2C) * 0xC));
-            var_v0_2 = arg5 * 2;
-            if (arg5 == 2) {
-                temp_v1_4 = M2C_FIELD(arg1, s16 *, 0x22);
+            M2C_FIELD(temp_a0_2, u16 *, 0x18) = (u16) M2C_FIELD(((temp_v1_3 * 0x38) + M2C_FIELD(motionState, s32 *, 0x30)), u16 *, 0x30);
+            func_8022F9D8(M2C_FIELD(motionState, s32 *, 0x34) + (M2C_FIELD(((M2C_FIELD(temp_a0_2, s16 *, 0) * 0x38) + M2C_FIELD(motionState, s32 *, 0x30)), s16 *, 0x2C) * 0xC));
+            var_v0_2 = slot * 2;
+            if (slot == 2) {
+                temp_v1_4 = M2C_FIELD(motionState, s16 *, 0x22);
                 if (temp_v1_4 != -1) {
-                    func_8022F9D8(M2C_FIELD(arg1, s32 *, 0x34) + (M2C_FIELD(((temp_v1_4 * 0x38) + M2C_FIELD(arg1, s32 *, 0x30)), s16 *, 0x2C) * 0xC));
-                    temp_a1 = M2C_FIELD(arg1, s32 *, 0x30);
-                    temp_a1_2 = M2C_FIELD(arg1, s32 *, 0x34);
-                    temp_v0_4 = M2C_FIELD(((M2C_FIELD(((M2C_FIELD(arg1, s16 *, 0x22) * 0x38) + temp_a1), s16 *, 0x2C) * 0xC) + temp_a1_2), void **, 8);
-                    temp_a0_3 = M2C_FIELD(((M2C_FIELD(((M2C_FIELD(arg1, s16 *, 4) * 0x38) + temp_a1), s16 *, 0x2C) * 0xC) + temp_a1_2), void **, 8);
+                    func_8022F9D8(M2C_FIELD(motionState, s32 *, 0x34) + (M2C_FIELD(((temp_v1_4 * 0x38) + M2C_FIELD(motionState, s32 *, 0x30)), s16 *, 0x2C) * 0xC));
+                    temp_a1 = M2C_FIELD(motionState, s32 *, 0x30);
+                    temp_a1_2 = M2C_FIELD(motionState, s32 *, 0x34);
+                    temp_v0_4 = M2C_FIELD(((M2C_FIELD(((M2C_FIELD(motionState, s16 *, 0x22) * 0x38) + temp_a1), s16 *, 0x2C) * 0xC) + temp_a1_2), void **, 8);
+                    temp_a0_3 = M2C_FIELD(((M2C_FIELD(((M2C_FIELD(motionState, s16 *, 4) * 0x38) + temp_a1), s16 *, 0x2C) * 0xC) + temp_a1_2), void **, 8);
                     if ((temp_a0_3 != NULL) && (temp_v0_4 != NULL)) {
                         temp_fv1f = *(f32 *)0x202624;
                         temp_fv1_2 = (M2C_FIELD(temp_v0_4, f32 *, 0x18) - M2C_FIELD(temp_a0_3, f32 *, 0x18)) * temp_fv1f;
                         sp28 = temp_fv1_2;
                         sp2C = (M2C_FIELD(temp_v0_4, f32 *, 0x1C) - M2C_FIELD(temp_a0_3, f32 *, 0x1C)) * temp_fv1f;
                         sp30 = (M2C_FIELD(temp_v0_4, f32 *, 0x20) - M2C_FIELD(temp_a0_3, f32 *, 0x20)) * temp_fv1f;
-                        temp_v1_5 = M2C_FIELD(arg1, void **, 0x40);
+                        temp_v1_5 = M2C_FIELD(motionState, void **, 0x40);
                         M2C_FIELD(temp_v1_5, s16 *, 0x38) = (s16)(s32)((f32)M2C_FIELD(temp_v1_5, s16 *, 0x38) + temp_fv1_2);
-                        temp_v1_6 = M2C_FIELD(arg1, void **, 0x40);
+                        temp_v1_6 = M2C_FIELD(motionState, void **, 0x40);
                         M2C_FIELD(temp_v1_6, s16 *, 0x3A) = (s16)(s32)((f32)M2C_FIELD(temp_v1_6, s16 *, 0x3A) + *(volatile f32 *)(sp + 0x14));
-                        temp_v1_7 = M2C_FIELD(arg1, void **, 0x40);
+                        temp_v1_7 = M2C_FIELD(motionState, void **, 0x40);
                         M2C_FIELD(temp_v1_7, s16 *, 0x3C) = (s16)(s32)((f32)M2C_FIELD(temp_v1_7, s16 *, 0x3C) + *(volatile f32 *)(sp + 0x18));
                     }
                 }
@@ -88,9 +93,9 @@ block_11:
         } else {
             M2C_FIELD(temp_a0_2, u16 *, 0x18) = 0U;
 block_19:
-            var_v0_2 = arg5 * 2;
+            var_v0_2 = slot * 2;
         }
-        dst_row = (s16 *)((s8 *)arg1 + (arg5 * 2));
+        dst_row = (s16 *)((s8 *)motionState + (slot * 2));
         M2C_FIELD(dst_row, s16 *, 0x38) = 0;
     }
 }

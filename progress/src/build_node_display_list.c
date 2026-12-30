@@ -14,12 +14,12 @@ typedef struct Node_8021F4D0
   struct Node_8021F4D0 *next;
   s32 unk0C;
 } Node_8021F4D0;
-void func_8011365C(s32 *, s32);
+void convert_float_matrix_to_fixed(s32 *, s32);
 s32 func_8021D4C0(void);
 GfxF1FC *alloc_display_list(s32);
 GfxF1FC *load_texture_tile(GfxF1FC *, s32, s32, s32, s32, s32);
-GfxF1FC *func_8021F1FC(GfxF1FC *, Node_8021F4D0 *);
-GfxF1FC *func_8021F43C(GfxF1FC *, Node_8021F4D0 *);
+GfxF1FC *emit_lit_display_list_entries(GfxF1FC *, Node_8021F4D0 *);
+GfxF1FC *emit_textured_display_list_entries(GfxF1FC *, Node_8021F4D0 *);
 extern GfxF1FC *gDisplayListPos;
 extern Node_8021F4D0 *D_80058E04;
 extern s32 D_80058E08;
@@ -32,18 +32,27 @@ inline static int inline_fn(int arg0)
   return D_80058E0C + (D_80058E10 + arg0);
 }
 
-void func_8021F4D0(void)
+/**
+ * Builds one frame's display list for the linked node list (head D_80058E04): allocates a display-list
+ * block and a matrix block, converts the float matrix at D_80058EA8 to fixed point, loads it, then
+ * walks the nodes. Each node's texture tile is loaded, and node flags select the pass: flag 2 emits
+ * textured-rect entries, flag 1 emits lit geometry entries, with render-state commands emitted
+ * whenever the pass switches (activePass 2 = textured, 1 = lit). Ends by restoring the textured state
+ * if needed and popping the matrix. No-op when D_80058E08 is clear or no matrix block could be
+ * allocated.
+ */
+void build_node_display_list(void)
 {
-  s32 mtx;
-  s32 mode;
+  s32 matrix;
+  s32 activePass;
   GfxF1FC *gdl;
   Node_8021F4D0 *node;
   if (D_80058E08 == 0)
   {
     return;
   }
-  mtx = func_8021D4C0();
-  if (mtx == 0)
+  matrix = func_8021D4C0();
+  if (matrix == 0)
   {
     return;
   }
@@ -54,18 +63,18 @@ void func_8021F4D0(void)
   }
   GCMD(gDisplayListPos++, 0xDE000000, (u32) gdl);
   GCMD(gdl++, 0xE200001C, 0x504A50);
-  func_8011365C(&D_80058EA8, mtx);
-  mode = 2;
-  GCMD(gdl++, 0xDA380000, mtx);
+  convert_float_matrix_to_fixed(&D_80058EA8, matrix);
+  activePass = 2;
+  GCMD(gdl++, 0xDA380000, matrix);
   D_80058E60 = 0;
   for (node = D_80058E04; node != NULL; node = node->next)
   {
     gdl = load_texture_tile(gdl, 3, 0, node->unk0C, node->unk04, node->unk05);
-    if (mode == 2)
+    if (activePass == 2)
     {
       if (node->flags & 2)
       {
-        gdl = func_8021F43C(gdl, node);
+        gdl = emit_textured_display_list_entries(gdl, node);
       }
       if (node->flags & 1)
       {
@@ -73,15 +82,15 @@ void func_8021F4D0(void)
         GCMD(gdl++, 0xE3000C00, 0x80000);
         GCMD(gdl++, 0xE2001D00, 0);
         GCMD(gdl++, 0xFC121824, 0xFF33FFFF);
-        mode = 1;
-        gdl = func_8021F1FC(gdl, node);
+        activePass = 1;
+        gdl = emit_lit_display_list_entries(gdl, node);
       }
     }
     else
     {
       if (node->flags & 1)
       {
-        gdl = func_8021F1FC(gdl, node);
+        gdl = emit_lit_display_list_entries(gdl, node);
       }
       if (node->flags & 2)
       {
@@ -89,13 +98,13 @@ void func_8021F4D0(void)
         GCMD(gdl++, 0xFC119623, 0xFF2FFFFF);
         GCMD(gdl++, 0xE3000C00, 0);
         GCMD(gdl++, 0xE2001D00, 4);
-        mode = 2;
-        gdl = func_8021F43C(gdl, node);
+        activePass = 2;
+        gdl = emit_textured_display_list_entries(gdl, node);
       }
     }
   }
 
-  if (mode == 1)
+  if (activePass == 1)
   {
     GCMD(gdl++, 0xE7000000, 0);
     GCMD(gdl++, 0xFC119623, 0xFF2FFFFF);

@@ -22,7 +22,7 @@ typedef struct Node {
 } Node;
 typedef struct { u8 pad0[8]; Obj *obj; } Arg;
 s32 playSound(s32, Vec *, s32);
-void func_80109A78(s32);
+void stop_sound_voice(s32);
 f32 func_8023B800(Vec *, Vec *);
 extern Node ***gObjectListHeads;
 
@@ -78,7 +78,7 @@ void func_8024A750(Arg *arg0) {
         break;
     case 2:
         if (data->target->data->state == 6) {
-            func_80109A78(data->handle);
+            stop_sound_voice(data->handle);
             data->state = 3;
         }
         break;

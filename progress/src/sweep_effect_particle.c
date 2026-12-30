@@ -7,7 +7,7 @@ void setup_face_plane(s32);
 f32 trace_sweep(Vec3f *, Vec3f *, f32);
 s32 func_80296F90(Obj *, s32);
 s32 set_active_model(s32, s32, s32);
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern Vec3f gParticleVelBase;
 extern s32 D_80036C90;
 extern s32 gObjectList;
@@ -46,7 +46,7 @@ s32 sweep_effect_particle(Obj *particle, f32 bounceScale)
         to.x += particle->vel.x * D_8007DB88.y;
         to.y += particle->vel.y * D_8007DB88.y;
         to.z += particle->vel.z * D_8007DB88.y;
-        if (set_active_model(gObjectList, D_8002D2B4, 0) == 0) {
+        if (set_active_model(gObjectList, gActiveModelId, 0) == 0) {
             return;
         }
         gTraceMode = 1;

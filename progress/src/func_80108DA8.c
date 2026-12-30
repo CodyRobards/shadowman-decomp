@@ -2,7 +2,7 @@ s32 buildYawMatrix(f32);
 s32 transform_vec3(f32 *, void *, s32 *);
 extern s32 gYawMatrix;
 extern void *gView;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern s32 gCamera;
 typedef struct { f32 x,y,z; } Vec3;
 typedef struct { f32 f[16]; } Matrix;
@@ -10,7 +10,7 @@ void func_80108DA8(Vec3 *arg0, Vec3 *arg1) {
     f32 x,y,z;
     Matrix *m;
     if (gView != 0) {
-        if (D_800753E4 != 0) {
+        if (gCameraModeIndex != 0) {
             m = (Matrix *)((char *)gView + 0x3C);
             x = (f32)arg1->x; y = (f32)arg1->y; z = (f32)arg1->z;
             arg0->x = x * m->f[0] + y * m->f[1] + z * m->f[2] + m->f[9];

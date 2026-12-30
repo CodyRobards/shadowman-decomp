@@ -1,7 +1,7 @@
 typedef struct { u32 w0; u32 w1; } Gfx80226BCC;
 typedef struct { f32 x, y, z; } V80226BCC;
 typedef struct { u8 pad0[0x3C]; u8 unk3C[0x24]; V80226BCC vel; } O80226BCC;
-void func_8011365C(f32 (*)[4], void *);
+void convert_float_matrix_to_fixed(f32 (*)[4], void *);
 void *func_8021D4C0();
 Gfx80226BCC *alloc_display_list(s32);
 s32 alloc_vertices(s16);
@@ -37,7 +37,7 @@ void func_80226BCC(void)
         func_80226B74();
         return;
     }
-    func_8011365C(mf, mtx);
+    convert_float_matrix_to_fixed(mf, mtx);
     s = alloc_vertices(D_8005941C);
     if (s == 0) {
         return;

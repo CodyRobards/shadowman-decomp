@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x24]; V3 pos; u8 pad30[0x3C]; Data *data; u8 pad70; s8
 typedef struct { u8 pad0[8]; Obj *obj; } Actor;
 s32 playSound(s32, void *, s32);
 s32 func_80237428();
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern V3 D_8002DFD8[];
 extern char D_8002E008[];
 extern void *gCurrentLevel;
@@ -47,7 +47,7 @@ void func_80259F34(Actor *arg0) {
         k = *(f32 *)0x20391C;
         do {
             rec = data->recs[i];
-            if (obj->f71 == D_8002D2B4 && gEntityPool == *(s32 *)((u8 *)gCurrentLevel + 0x10)) {
+            if (obj->f71 == gActiveModelId && gEntityPool == *(s32 *)((u8 *)gCurrentLevel + 0x10)) {
                 if (rec == NULL || rec->owner != arg0) {
                     idx = func_80237428();
                     if (idx != -1) {

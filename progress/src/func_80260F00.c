@@ -5,7 +5,7 @@ s32 func_80231D44(f32, f32, f32, f32 *);
 s32 func_80231C20(f32 *, s32);
 extern H80260F00 *gCurrentLevel;
 extern s32 gObjectList;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern f32 *gView;
 extern f32 gLevelOrigin[3];
 extern s32 D_80074CF8[];
@@ -16,7 +16,7 @@ void func_80260F00(void) {
     E80260F00 *e;
     f32 box[6];
 
-    set_active_model(gObjectList, D_8002D2B4, n);
+    set_active_model(gObjectList, gActiveModelId, n);
     i = n;
     e = gCurrentLevel->entries;
     while (i < gCurrentLevel->count) {

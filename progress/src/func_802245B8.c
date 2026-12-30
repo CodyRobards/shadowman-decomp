@@ -15,7 +15,7 @@ extern Gfx_802245B8 *gDisplayListPos;
 extern Gfx_802245B8 *D_800569A4;
 s32 func_802228F0(s32, f32 *);
 void *func_8021D4C0(void);
-void func_8011365C(f32 *, void *);
+void convert_float_matrix_to_fixed(f32 *, void *);
 Gfx_802245B8 *alloc_display_list(s32);
 Gfx_802245B8 *func_80238A54(Gfx_802245B8 *, f32 *);
 void func_802255D4(u16);
@@ -42,7 +42,7 @@ void func_802245B8(void *unused, Obj_802245B8 *obj) {
     if (m == 0) {
         return;
     }
-    func_8011365C(mtx, m);
+    convert_float_matrix_to_fixed(mtx, m);
     if ((obj->flags.half & 8) && gLightCount != 0) {
         dl = alloc_display_list(gLightCount + 6);
         if (dl == 0) {

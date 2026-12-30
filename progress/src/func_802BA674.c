@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_802A3868();                            /* extern */
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 
 void func_802BA674(void) {
-    D_800753E4 = 0;
+    gCameraModeIndex = 0;
     func_802A3868();
 }
 

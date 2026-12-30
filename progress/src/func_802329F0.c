@@ -2,7 +2,7 @@ s32 func_8023193C(f32 *);
 s32 func_80232908();
 s32 set_active_model();
 extern s32 D_8002D2B0;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern f32 D_8002D2BC;
 extern s32 gCurrentLevel;
 extern s32 gObjectList;
@@ -33,7 +33,7 @@ s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
         }
     }
     if ((arg2 & 4) && gCurrentLevel != 0 && D_8002D2B0 != 0) {
-        if (set_active_model(gObjectList, D_8002D2B4, 0) == 0) {
+        if (set_active_model(gObjectList, gActiveModelId, 0) == 0) {
             return 0;
         }
         n = func_80232908(arg0);

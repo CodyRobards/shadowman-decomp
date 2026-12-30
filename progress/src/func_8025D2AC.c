@@ -27,7 +27,7 @@ extern s32 D_8002C0F0;
 extern s16 gScreenWidth;
 extern s16 gScreenHeight;
 extern u8 D_8002C1BD;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern char D_80036AF8[];
 extern s32 D_800458F0;
 extern u32 *D_8005387C;
@@ -45,7 +45,7 @@ void func_8025D2AC(void) {
     func_802688E8();
     update_screen_fade();
     if (gFreezeUpdates == 0) {
-        func_80232310(func_80233CD8(gObjectList, D_8002D2B4));
+        func_80232310(func_80233CD8(gObjectList, gActiveModelId));
     }
     if (!(D_8002C0F0 & 0x8000)) {
         if (D_8002C1BD) {
@@ -60,7 +60,7 @@ void func_8025D2AC(void) {
         queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
     }
     func_8023934C(D_80074BF0);
-    func_802610F4(D_8002D2B4);
+    func_802610F4(gActiveModelId);
     func_80296D8C();
     func_802A6334();
     if (gEffectState.unk6 != 0) {

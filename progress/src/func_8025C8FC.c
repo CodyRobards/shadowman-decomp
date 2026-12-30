@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x24]; V3_8025C8FC unk24; u8 pad30[0x41]; u8 unk71; } S
 extern S_80075568_t gCamera;
 extern V3_8025C8FC D_800305C4[];
 extern u8 D_800305F4[];
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 gObjectList;
 extern s32 gLevelId;
 extern s8 gSceneObjectId;
@@ -37,7 +37,7 @@ void func_8025C8FC(void) {
         }
         break;
     }
-    D_8002D2B4 = gSceneObjectId;
+    gActiveModelId = gSceneObjectId;
     set_active_model(gObjectList, gSceneObjectId, 1);
 }
 

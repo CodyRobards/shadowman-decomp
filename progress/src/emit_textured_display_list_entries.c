@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 emit_textured_rect(void *, s32, f32, f32);           /* extern */
 extern u8 D_80056A00[];
 
-s32 func_8021F43C(s32 arg0, void *arg1) {
+s32 emit_textured_display_list_entries(s32 arg0, void *arg1) {
     s32 var_a2;
 
     void *var_s0;

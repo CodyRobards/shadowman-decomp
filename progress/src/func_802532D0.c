@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSound(M2C_UNK, void *, M2C_UNK);
-M2C_UNK func_80109A78(s32);
+M2C_UNK stop_sound_voice(s32);
 void transformVector(f32, f32, f32, void *, void *);
 M2C_UNK send_nearby_actors_to_node(void *, f32);
 extern s32 D_8002DDA4;
@@ -66,7 +66,7 @@ void func_802532D0(void *arg0) {
             M2C_FIELD(temp_s0, s32 *, 0x1C) = temp_a0;
             ((__repair_field_0 *)temp_s0)->value = 5U;
             if (D_8002DDA4 != -1) {
-                func_80109A78(D_8002DDA4);
+                stop_sound_voice(D_8002DDA4);
                 D_8002DDA4 = -1;
             }
         }

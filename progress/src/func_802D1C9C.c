@@ -26,7 +26,7 @@ extern s32 D_80052778;
 extern const s32 gObjectList;
 extern s32 D_8006A504;
 extern f32 D_80074F70[12];
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern S75510 *D_80075510;
 extern S75510 D_800755C0;
 extern S75F58 D_80075F58;
@@ -46,7 +46,7 @@ s32 func_802D1C9C(void) {
     D_8002C1BC = 1;
     D_80075510->unk16 = 2;
     D_80052778 = D_8007BF48.unk0;
-    D_800753E4 = D_8007BF48.unk4;
+    gCameraModeIndex = D_8007BF48.unk4;
     set_active_model(gObjectList, D_800755C0.unk19, 1);
     src = (SBF58 *)&D_8007BF58;
     D_80074F70[0] = src->unk1E8[0];

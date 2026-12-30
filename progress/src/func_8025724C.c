@@ -49,7 +49,7 @@ typedef struct {
 
 extern Vec5724C D_203750;
 extern RoomList5724C D_20375C;
-extern s32 D_8002D2B4, D_800753E4, gFrameTicks;
+extern s32 gActiveModelId, gCameraModeIndex, gFrameTicks;
 extern u32 D_8002D4B4;
 extern Vec5724C D_8002DFA8[];
 extern Node5724C **gObjectListHeads;
@@ -193,10 +193,10 @@ set_destination:
             s32 i;
             s32 room;
             do { do { i = 0; } while (0); } while (0);
-            D_800753E4 = 3;
+            gCameraModeIndex = 3;
             room = obj->room;
             D_80075510->status = 1;
-            D_8002D2B4 = room;
+            gActiveModelId = room;
             for (; rooms.room[i] >= 0; i++) {
                 if (rooms.room[i] == room) break;
             }
@@ -274,7 +274,7 @@ set_destination:
                 if (__builtin_fabs((f64)(obj->pos.z - state->targetZ)) < 4.0) {
                     other->active = 0;
                     if (state->changeRoom == 1) {
-                        D_800753E4 = 0;
+                        gCameraModeIndex = 0;
                         D_80074F70.current = gCamera.pos;
                         D_80074F70.previous = D_80074F70.current;
                         D_80075510->status = 2;

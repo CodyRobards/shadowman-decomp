@@ -10,12 +10,12 @@ void updateCameraShot(void *);
 void func_80233F78(void *);
 void func_8021F064(void);
 extern void *gObjectList;
-extern void *D_8002D2B4;
+extern void *gActiveModelId;
 extern f32 D_80030C70;
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern char D_80030C68[];
 extern void *D_0020DD40[];
-extern volatile s32 D_800753E4;
+extern volatile s32 gCameraModeIndex;
 extern void *gMode0Camera;
 extern void *D_80074F70;
 extern void *D_800751C8;
@@ -27,15 +27,15 @@ void func_80262ED8(void)
   f32 fv;
   s32 mode;
   static void *dummy[] = {&&Lcase0, &&Lcase1, &&Lcase2, &&Lcase3, &&Lcase4, &&Lcase5, &&Lcase6, &&Lcase7};
-  set_active_model(gObjectList, D_8002D2B4, 0);
+  set_active_model(gObjectList, gActiveModelId, 0);
   fv = *(f32 *)0x0020DD38;
-  if (D_80030C74 != 0)
+  if (gCameraSnapFrames != 0)
   {
     fv = *(f32 *)0x0020DD3C;
   }
   *(volatile f32 *)((char *)&D_80030C6C) = fv;
   *(volatile f32 *)&D_80030C70 = fv;
-  mode = D_800753E4;
+  mode = gCameraModeIndex;
   if ((u32)mode < 8U)
   {
     goto *D_0020DD40[mode];
@@ -71,9 +71,9 @@ Lcase6:
 Lcase7:
   goto Lskip;
 Lskip:
-  if (D_80030C74 != 0)
+  if (gCameraSnapFrames != 0)
   {
-    --D_80030C74;
+    --gCameraSnapFrames;
   }
   func_8021F064();
 }

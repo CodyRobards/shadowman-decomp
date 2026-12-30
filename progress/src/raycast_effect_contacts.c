@@ -8,7 +8,7 @@ typedef struct { u8 type; s32 d; s32 e; f32 a, b, c; T73 *obj; s32 pad1C; f32 f;
 extern L73 *gCurEffectClass;
 extern f32 D_8007DB88[];
 extern s32 gObjectList;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 gTraceMode;
 extern H73 gSweepState;
 extern u32 gEffectContactCount;
@@ -38,7 +38,7 @@ void raycast_effect_contacts(A73 *arg0) {
         if (start.x == end.x && start.y == end.y && start.z == end.z) {
             end.y += *(f32 *)0x216304;
         }
-        if (set_active_model(gObjectList, D_8002D2B4, 0)) {
+        if (set_active_model(gObjectList, gActiveModelId, 0)) {
             gTraceMode = flags;
             trace_sweep(&start, &end, gCurEffectClass->items[arg0->id].unk8);
             {

@@ -7,12 +7,12 @@ typedef struct { s32 unk0; s32 unk4; s32 unk8; P4058 *unkC; s32 unk10; } G4058;
 typedef struct { u8 pad0[0x1F4]; V4058 unk1F4; u8 pad200[0x17C]; s32 unk37C; } S4058;
 extern u32 D_8007C2D0;
 extern s32 D_8007C2D4;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern s32 D_800458F4;
 extern G4058 *D_8007C440;
 extern E4058 D_80045930[];
 extern S4058 D_8007BF58;
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 void func_80263DC8(s32, s32, f32, f32, f32, f32);
 
 static __inline__ void rot4058(V4058 *in, M4058 *m, V4058 *out)
@@ -35,7 +35,7 @@ s32 __repair_phase_p;
     s32 q;
 
     do { D_8007C2D0 = cmd[1]; } while (0);
-    D_800753E4 = 4;
+    gCameraModeIndex = 4;
     switch ((u32)cmd[1]) {
     case 1:
         D_8007C2D4 = cmd[2];
@@ -62,7 +62,7 @@ s32 __repair_phase_p;
         D_8007BF58.unk1F4.x = v.x + out.x;
         D_8007BF58.unk1F4.y = v.y + out.y;
         D_8007BF58.unk1F4.z = v.z + out.z;
-        D_80030C74 = 2;
+        gCameraSnapFrames = 2;
         break;
     case 0:
     case 4:

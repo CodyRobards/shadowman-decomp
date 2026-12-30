@@ -10,7 +10,7 @@ extern s32 gGroundContactState;
 extern f32 gFrameDelta;
 extern Rec18_30D8 gCameraMotion;
 extern Rec68_30D8 gCamera;
-extern Vec3_30D8 D_8007BDB8;
+extern Vec3_30D8 gPrevCameraPos;
 extern Vec3_30D8 gGroundContactPos;
 
 void func_802C30D8(void) {
@@ -28,9 +28,9 @@ void func_802C30D8(void) {
             gGroundContactPos = gCamera.pos;
         }
     } else if (gCameraMotion.unk2E >= 0x29 || D_80045418 > *(f32 *)0x2183C0) {
-        dx = D_8007BDB8.x - gCamera.pos.x;
-        dy = D_8007BDB8.y - gCamera.pos.y;
-        dz = D_8007BDB8.z - gCamera.pos.z;
+        dx = gPrevCameraPos.x - gCamera.pos.x;
+        dy = gPrevCameraPos.y - gCamera.pos.y;
+        dz = gPrevCameraPos.z - gCamera.pos.z;
         if (dx * dx + dy * dy + dz * dz < gFrameDelta * *(f32 *)0x2183C4) {
             start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0x28, 2);
             gGroundContactState = 2;

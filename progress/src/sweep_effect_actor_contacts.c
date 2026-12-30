@@ -71,77 +71,84 @@ extern Ply *gCurEffectOwner;
 extern f32 gEffectDelta;
 s32 func_80241504(Vec3f *, Vec3f *, s32, Vec3f *, f32);
 
-void sweep_effect_actor_contacts(s32 arg0, Arg1 *arg1)
+/**
+ * Tests the current effect owner's swept movement (position to position + velocity*delta) against a
+ * target actor. If the segment sphere-test hits the actor, it then tests each contact point in the
+ * actor's contact list and records the first hit (position, index and callerArg) in the global contact
+ * table, capped at ten entries; with no contact list it records the actor position and invokes the
+ * effect class callback instead.
+ */
+void sweep_effect_actor_contacts(s32 callerArg, Arg1 *target)
 {
-    Ply *pl;
-    S2 *s2;
-    S4 *s4;
-    S22 *s22;
-    Vec3f tmp;
+    Ply *owner;
+    S2 *actor;
+    S4 *effectClass;
+    S22 *contactList;
+    Vec3f contactPos;
     Vec3f start;
     Vec3f end;
-    f32 fs0;
-    s32 i;
-    Ent40 *e;
+    f32 contactRadius;
+    s32 contactIndex;
+    Ent40 *contactPoint;
 
-    pl = gCurEffectOwner;
-    s2 = arg1->m6C;
-    s4 = pl->m8;
-    if (pl->m30 == 0.0f) {
+    owner = gCurEffectOwner;
+    actor = target->m6C;
+    effectClass = owner->m8;
+    if (owner->m30 == 0.0f) {
         return;
     }
-    end = pl->pos;
+    end = owner->pos;
     start = end;
-    end.x = end.x + pl->m6C * gEffectDelta;
-    end.y = end.y + pl->m70 * gEffectDelta;
-    end.z = end.z + pl->m74 * gEffectDelta;
-    gActor = s2;
+    end.x = end.x + owner->m6C * gEffectDelta;
+    end.y = end.y + owner->m70 * gEffectDelta;
+    end.z = end.z + owner->m74 * gEffectDelta;
+    gActor = actor;
     if (end.x == start.x && end.x == start.y && end.z == start.z) {
         end.y = end.y + *(f32 *)0x2162F8;
     }
     if (!(gActor->m44 & 0x08000000)) {
         return;
     }
-    if (func_80241504(&start, &end, ((Ent50 *)s4->m8)[pl->m44].m8, arg1, (f32)arg1->m64->m12) == 0) {
+    if (func_80241504(&start, &end, ((Ent50 *)effectClass->m8)[owner->m44].m8, target, (f32)target->m64->m12) == 0) {
         return;
     }
-    s22 = s2->m10C;
-    if (s22 == NULL) {
-        gEffectContactPos = arg1->pos;
+    contactList = actor->m10C;
+    if (contactList == NULL) {
+        gEffectContactPos = target->pos;
         gEffectContactList = NULL;
-        if (s4->m1C != NULL) {
-            s4->m1C(pl, 1, arg0);
+        if (effectClass->m1C != NULL) {
+            effectClass->m1C(owner, 1, callerArg);
         }
         return;
     }
-    gEffectContactList = s22;
-    fs0 = *(f32 *)0x2162FC;
+    gEffectContactList = contactList;
+    contactRadius = *(f32 *)0x2162FC;
     if (gActor->m40 == 0x38) {
-        fs0 = *(f32 *)0x216300;
+        contactRadius = *(f32 *)0x216300;
     }
-    e = (Ent40 *)s22->m40;
-    if (s22->m3E <= 0) {
+    contactPoint = (Ent40 *)contactList->m40;
+    if (contactList->m3E <= 0) {
         return;
     }
-    i = 0;
+    contactIndex = 0;
     do {
-        tmp.x = e->pos.x;
-        tmp.y = e->pos.y;
-        tmp.z = e->pos.z;
-        if (func_80241504(&start, &end, pl->m24, &tmp, fs0) != 0) {
-            gEffectContactPos = tmp;
-            gEffectContactIndex = i & 0xFFFF;
+        contactPos.x = contactPoint->pos.x;
+        contactPos.y = contactPoint->pos.y;
+        contactPos.z = contactPoint->pos.z;
+        if (func_80241504(&start, &end, owner->m24, &contactPos, contactRadius) != 0) {
+            gEffectContactPos = contactPos;
+            gEffectContactIndex = contactIndex & 0xFFFF;
             if (gEffectContactCount < 10) {
                 gEffectContacts[gEffectContactCount].used = 2;
-                gEffectContacts[gEffectContactCount].pos = tmp;
-                gEffectContacts[gEffectContactCount].m1C = i & 0xFFFF;
-                gEffectContacts[gEffectContactCount].arg = arg0;
+                gEffectContacts[gEffectContactCount].pos = contactPos;
+                gEffectContacts[gEffectContactCount].m1C = contactIndex & 0xFFFF;
+                gEffectContacts[gEffectContactCount].arg = callerArg;
                 gEffectContactCount = gEffectContactCount + 1;
             }
             return;
         }
-        i++;
-        e++;
-    } while ((i & 0xFFFF) < s22->m3E);
+        contactIndex++;
+        contactPoint++;
+    } while ((contactIndex & 0xFFFF) < contactList->m3E);
 }
 

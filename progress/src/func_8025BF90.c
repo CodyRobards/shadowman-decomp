@@ -14,7 +14,7 @@ s32 func_80260E74();
 s32 func_80262CA0();
 s32 func_80268840();
 s32 func_80268B14(f32, f32, f32, u8);
-s32 func_8026D8E0();
+s32 set_level_spawn_data();
 s32 flag_is_set();
 s32 func_80275578();
 s32 func_8029225C();
@@ -49,7 +49,7 @@ extern const LevelInfo gLevels[];
 extern char D_209F38[];
 extern char D_2C0674[];
 extern s32 D_8002C0F0;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 D_800305A0;
 extern s16 D_80052770;
 extern s32 D_8005E90C;
@@ -64,7 +64,7 @@ void func_8025BF90(s32 arg0) {
     gLevelId = arg0;
     D_8005E90C = func_8021DD0C(gLevels[arg0].unkC, gLevels[arg0].unk16);
     func_80232DB0(gLevels[arg0].unkC, gLevels[arg0].unk14);
-    D_8002D2B4 = 0;
+    gActiveModelId = 0;
     func_80262CA0();
     func_80233F78(D_80074F70);
     if (gLevels[arg0].unk10 == -1) {
@@ -83,7 +83,7 @@ void func_8025BF90(s32 arg0) {
     func_8010E86C();
     func_80260E74();
     func_802429C0();
-    func_8026D8E0();
+    set_level_spawn_data();
     if (gLevels[arg0].unk1A != -1 && (D_8002C0F0 & 0x20)) {
         func_80260CA0(gLevels[arg0].unkC, gLevels[arg0].unk1A);
     }
@@ -113,7 +113,7 @@ void func_8025BF90(s32 arg0) {
         break;
     }
     set_active_model(gObjectList, gLevels[arg0].unk4, 1);
-    D_8002D2B4 = gLevels[arg0].unk4;
+    gActiveModelId = gLevels[arg0].unk4;
     func_80109DBC();
     func_802D1F54();
     func_80225CD0();

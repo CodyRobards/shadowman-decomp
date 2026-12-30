@@ -27,7 +27,7 @@ extern S52770 D_80052770;
 extern s32 *D_80052778;
 extern s32 gPadPressed;
 extern f32 gFrameDelta;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern SBF58 D_8007BF58;
 extern u8 D_8007C328;
 extern E14 *D_8007C440;
@@ -41,7 +41,7 @@ void func_802D6340(void) {
         }
         D_8007BF58.unk370++;
     }
-    if (D_800753E4 == 4 && D_8007DB7A == 0 && D_8007C440[D_800458F4].unk11 != 0) {
+    if (gCameraModeIndex == 4 && D_8007DB7A == 0 && D_8007C440[D_800458F4].unk11 != 0) {
         func_8022ECC0(0x28, 0xF);
     }
     func_8025D6EC();

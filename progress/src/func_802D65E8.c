@@ -9,7 +9,7 @@ typedef struct { u8 pad0[2]; u8 unk2; u8 pad3[0x8B]; u8 unk8E; } S78;
 s32 func_80104BF0(void *, s32);
 void func_8021F16C(s32);
 void func_8021F1E0(void);
-void func_8021F4D0(void);
+void build_node_display_list(void);
 void queue_sprite(s16,s16,s16,s16,s32,s32,s32,f32,s32,s32,u8,u8,u8,u8);
 void func_80220A84(void);
 void render_sprite_queue(void);
@@ -27,7 +27,7 @@ extern s32 D_80045F90[];
 extern char D_8004AE08[];
 extern u16 D_80052776;
 extern Gfx *gDisplayListPos;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern s32 D_8007C440;
 extern S68 D_8007DB68;
 extern S78 gEffectState;
@@ -41,8 +41,8 @@ void func_802D65E8(void)
   gSPSetOtherMode(gDisplayListPos++,0xe3,19,1,0);
   gSPSetOtherMode(gDisplayListPos++,0xe2,2,1,4);
   gDPSetCombine(gDisplayListPos++,0x119623,0xFF2FFFFF);
-  if (D_800753E4==4 && D_8007DB7A==0 && *(u8 *)((char *)(D_800458F4*0x14+D_8007C440)+0x11)) func_8021F16C(0xF);
-  func_8021F4D0(); render_sprite_queue(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); func_802D5668();
+  if (gCameraModeIndex==4 && D_8007DB7A==0 && *(u8 *)((char *)(D_800458F4*0x14+D_8007C440)+0x11)) func_8021F16C(0xF);
+  build_node_display_list(); render_sprite_queue(); func_8022ECC0(0,0); func_80220A84(); func_8021F1E0(); func_802D5668();
   if (gEffectState.unk2) {
     D_8007DB68.unkC -= D_80052776*2;
     if ((s16)D_8007DB68.unkC < 0) D_8007DB68.unkC += 0xFE;

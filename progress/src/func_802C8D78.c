@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_8002DBEC;
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 extern s32 D_80072BEC;
@@ -21,7 +21,7 @@ extern s32 D_80072BEC;
 void func_802C8D78(void) {
     D_8002DBEC = 1;
     D_80072BEC = 1;
-    D_80030C74 = 2;
+    gCameraSnapFrames = 2;
     D_80030E34 = D_80030E3C;
 }
 

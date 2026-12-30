@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_802C8D44();                            /* extern */
 M2C_UNK func_802C8D78();                            /* extern */
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 
 void func_802BA5A8(void) {
-    D_80030C74 = 2;
+    gCameraSnapFrames = 2;
     D_80030E34 = D_80030E3C;
     func_802C8D44();
     func_802C8D78();

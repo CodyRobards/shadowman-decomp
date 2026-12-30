@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80237AA8(void);                 /* extern */
 M2C_UNK set_active_model(s32, s32, M2C_UNK);           /* extern */
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern void *gCurrentLevel;
 extern s32 D_8005EA0C;
 extern s32 gObjectList;
@@ -26,7 +26,7 @@ void func_8025D79C(s32 arg0) {
     s32 temp_a0;
 
     set_active_model(gObjectList, arg0, 1);
-    D_8002D2B4 = D_8005EA0C;
+    gActiveModelId = D_8005EA0C;
     temp_a0 = ((__repair_record_D_8005E9F0*)gCurrentLevel)->field_10;
     if (temp_a0 != 0) {
         gEntityPoolCount = (s32) ((__repair_record_D_8005E9F0*)gCurrentLevel)->field_1C;

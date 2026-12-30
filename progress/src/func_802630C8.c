@@ -33,7 +33,7 @@ extern s32 D_8002D488;
 extern s32 D_8002DC40;
 extern f32 D_80030C6C;
 extern f32 D_80030C70;
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 extern s32 D_80030C78;
 extern CameraView D_80030CD4;
 extern CameraFov *D_80030D00;
@@ -44,9 +44,9 @@ extern s32 D_80044FB8;
 extern f32 gTransitionRadiusSq;
 extern s32 D_800458F0;
 extern Camera D_80075078;
-extern f32 D_800751A4;
+extern f32 gSavedCamAngle;
 extern s32 gAltViewActive;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern CameraState *D_80075510;
 extern CameraSubject gCameraMotion;
 extern CameraObject *gCameraTargets;
@@ -86,10 +86,10 @@ void func_802630C8(Camera *arg0) {
         (gCameraMotion.id != 0x78) && (D_80075510->unk16 != 1)) {
         CameraVectors sp50 = { { 0.0f, 0.0f, 1.0f }, { 0.0f, 0.0f, 0.0f } };
 
-        D_800753E4 = 6;
+        gCameraModeIndex = 6;
         gAltViewActive = 1;
-        D_800751A4 = gCamera.angle;
-        buildYawMatrix(D_800751A4);
+        gSavedCamAngle = gCamera.angle;
+        buildYawMatrix(gSavedCamAngle);
         func_802630C8_xform(&sp50.in, &sp50.out.x);
         D_80075078.pos.y = gCamera.pos.y + 50.0f;
         D_80075078.pos.x = gCamera.pos.x + sp50.out.x * 30.0f;
@@ -185,7 +185,7 @@ void func_802630C8(Camera *arg0) {
     arg0->target.x = D_80030CD4.out.x;
     arg0->target.y = D_80030CD4.out.y;
     arg0->target.z = D_80030CD4.out.z;
-    if (D_80030C74 != 0) {
+    if (gCameraSnapFrames != 0) {
         posRate = rotRate = 1.0f;
     } else if (gFrameDelta != 0.0f) {
         posRate = D_80030C70 / gFrameDelta;

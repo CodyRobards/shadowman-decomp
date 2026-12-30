@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80030C74;
+extern s32 gCameraSnapFrames;
 
 void *func_802D4408(void *arg0) {
-    D_80030C74 = M2C_FIELD(arg0, s32 *, 4);
+    gCameraSnapFrames = M2C_FIELD(arg0, s32 *, 4);
     return arg0 + 8;
 }
 

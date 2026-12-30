@@ -30,7 +30,7 @@ extern LGfx *gDisplayListPos;
 extern LGfx *D_800569A4;
 extern f32 D_80058EA8[4][4];
 extern LCam *gView;
-void func_8011365C(f32 (*)[4], void *);
+void convert_float_matrix_to_fixed(f32 (*)[4], void *);
 void *func_8021D4C0(void);
 void *alloc_display_list(s32);
 void freeBuffer(void *);
@@ -102,9 +102,9 @@ void func_80222D10(LVtx *vtx, s32 count, s32 sides, LTex *tex, LVec *offset)
         gView->pos.x = saved.x;
         gView->pos.y = saved.y;
         gView->pos.z = saved.z;
-        func_8011365C(mf, mtx);
+        convert_float_matrix_to_fixed(mf, mtx);
     } else {
-        func_8011365C(D_80058EA8, mtx);
+        convert_float_matrix_to_fixed(D_80058EA8, mtx);
     }
     PKT(gfx++, 0xDA380000, mtx);
     if (tex->type == 1) {

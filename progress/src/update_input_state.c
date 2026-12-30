@@ -14,7 +14,7 @@ typedef struct
 extern InputState gPadState;
 extern u8 D_25D6EC[];
 extern u8 *D_80052778[];
-extern s32 D_800753E4[];
+extern s32 gCameraModeIndex[];
 extern u16 gActionButtonMap[];
 extern volatile f32 gStickXNeg;
 extern volatile f32 gStickXPos;
@@ -37,7 +37,7 @@ void update_input_state(void)
   s8 value;
   f32 zero;
   u32 previous;
-  if (D_800753E4[0] == 2)
+  if (gCameraModeIndex[0] == 2)
   {
     index = D_80052778[0] == D_25D6EC;
   }

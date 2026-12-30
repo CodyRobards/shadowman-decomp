@@ -1,4 +1,4 @@
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern void **D_8002E0A0;
 extern s32 *D_80030C54;
 extern void **gObjectListHeads;
@@ -17,7 +17,7 @@ void for_each_flagged_object(void (*arg0)(void *, void *)) {
     void *info;
     s32 *s;
 
-    n = *(Node **)((void **)gObjectListHeads)[D_8002D2B4];
+    n = *(Node **)((void **)gObjectListHeads)[gActiveModelId];
     while (n != NULL) {
         next = n->next;
         if (n->flags & 2) {
@@ -31,7 +31,7 @@ void for_each_flagged_object(void (*arg0)(void *, void *)) {
 
     {
         s32 i;
-        s = D_80030C54 + (D_8002D2B4 << 3);
+        s = D_80030C54 + (gActiveModelId << 3);
         for (i = 0; s[i] != -1; i++) {
             n = *(Node **)((void **)gObjectListHeads)[s[i]];
             while (n != NULL) {

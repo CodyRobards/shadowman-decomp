@@ -56,7 +56,7 @@ extern s32 D_80072C20;
 extern u8 gCameraMotion[], gCamera[], gCameraPos[];
 
 s32 playSound(s16, s32, s32);
-void func_80109A78(s32);
+void stop_sound_voice(s32);
 void sample_anim_track(void *, f32, Vec48D18 *);
 void compute_shape_bounds(void *, void *);
 void func_8023B094(Actor48D18 *);
@@ -123,7 +123,7 @@ u8 *__repair_phase_position;
                 D_8002DC50 = 0;
             }
             playSound(0x163, (s32)ACTOR_POS(actor), 0);
-            func_80109A78(D_80072C20);
+            stop_sound_voice(D_80072C20);
         }
         return;
     }
@@ -273,7 +273,7 @@ finish:
                 D_8002DC50 = 0;
             }
             playSound(0x163, (s32)ACTOR_POS(actor), 0);
-            func_80109A78(D_80072C20);
+            stop_sound_voice(D_80072C20);
         }
 }
 

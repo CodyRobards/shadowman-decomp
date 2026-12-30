@@ -8,7 +8,7 @@ extern s32 D_8005276C;
 extern Camera gCamera;
 extern Actor *gActiveObject;
 extern Vec3 gMode0Camera;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern const Level gLevels[];
 extern s32 gLevelId;
 extern Vec3 D_80074F70;
@@ -27,7 +27,7 @@ void func_80277800(s32 arg0) {
     D_8005276C = 1;
     set_active_model(gObjectList, arg0, 1);
     gCamera.unk71 = arg0;
-    D_8002D2B4 = arg0;
+    gActiveModelId = arg0;
     D_80074F70.x = gMode0Camera.x = gCamera.pos.x = gActiveObject->pos.x;
     D_80074F70.y = gMode0Camera.y = gCamera.pos.y = gActiveObject->pos.y;
     D_80074F70.z = gMode0Camera.z = gCamera.pos.z = gActiveObject->pos.z;

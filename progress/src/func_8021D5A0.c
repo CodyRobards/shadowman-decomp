@@ -21,7 +21,7 @@ extern u32 func_801040A0(void);
 extern s32 func_80104130(void);
 extern void func_801041C4(void);
 extern void func_8010798C(DebugStats *);
-extern void func_8011365C(void *, void *);
+extern void convert_float_matrix_to_fixed(void *, void *);
 extern void func_8011393C(f32 *, s16 *, f32, f32, f32, f32, f32);
 extern void func_80113B7C(void *, f32, f32, f32);
 extern void receiveMessage(void *, s32, s32);
@@ -34,7 +34,7 @@ extern void func_8021DFEC(void);
 extern void func_8021E1B8(void);
 extern void func_8021E2EC(void);
 extern void func_8021F1E0(void);
-extern void func_8021F4D0(void);
+extern void build_node_display_list(void);
 extern void func_80220A84(void);
 extern void render_sprite_queue(void);
 extern void func_802213DC(void *, char *, s32, s32, s32, s32, s32, s32);
@@ -60,7 +60,7 @@ extern s32 D_8002C1B8;
 extern u8 D_8002C1BC, D_8002C1BD, D_8002C1BE;
 extern s32 D_8002C240;
 extern u8 D_8002C270;
-extern s32 D_8002D2B4;
+extern s32 gActiveModelId;
 extern s32 D_80052760, gFrameTicks;
 extern void (*D_80052778)(void);
 extern f32 D_80052780[16], D_800527C0, D_800527C4;
@@ -69,7 +69,7 @@ extern Gfx *D_8005387C, *gDisplayListPos;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
 extern s32 D_800591E0;
 extern Vec3f *gView;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern DebugPlayer gCamera;
 
 #define gCmd(pkt, a, b) { Gfx *cmd = (pkt); cmd->words.w0 = (a); cmd->words.w1 = (b); }
@@ -113,13 +113,13 @@ void func_8021D5A0(void)
         func_8011393C(D_80053888[D_8002C240].proj,
                       (s16 *)&D_80053888[D_8002C240].persp,
                       90.0f / aspect, aspect, D_800527C4, D_800527C0, 1.0f);
-        func_8011365C(D_80053888[D_8002C240].proj, &D_80053888[D_8002C240]);
+        convert_float_matrix_to_fixed(D_80053888[D_8002C240].proj, &D_80053888[D_8002C240]);
 
         gCmd(D_8005387C++, 0xDB0E0000, D_80053888[D_8002C240].persp);
         gCmd(D_8005387C++, 0xDA380007, (u32)&D_80053888[D_8002C240]);
         func_80113B7C(D_80052780, 1.0f, 1.0f, -1.0f);
         identity = func_8021D4C0();
-        func_8011365C(D_80052780, identity);
+        convert_float_matrix_to_fixed(D_80052780, identity);
 
         gCmd(D_8005387C++, 0xDA380003, (u32)identity);
         gCmd(D_8005387C++, 0xE3000A01, 0);
@@ -139,12 +139,12 @@ void func_8021D5A0(void)
         if (D_8002C0F0 & 1) {
             u32 time;
             s32 rate;
-            if (D_800753E4 == 2 || D_800753E4 == 5 || D_800753E4 == 4) {
+            if (gCameraModeIndex == 2 || gCameraModeIndex == 5 || gCameraModeIndex == 4) {
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
                 sprintf(debug.position, D_200000,
                              (s32)gView->x, (s32)gView->y, (s32)gView->z,
-                             time, rate, D_8002D2B4, gFrameTicks);
+                             time, rate, gActiveModelId, gFrameTicks);
             } else {
                 time = func_801040A0() >> 10;
                 rate = func_80104130();
@@ -173,7 +173,7 @@ void func_8021D5A0(void)
         gCmd(gDisplayListPos++, 0xE3000C00, 0);
         gCmd(gDisplayListPos++, 0xE2001D00, 4);
         gCmd(gDisplayListPos++, 0xFC119623, 0xFF2FFFFF);
-        func_8021F4D0();
+        build_node_display_list();
         render_sprite_queue();
         func_8021DFEC();
         func_802226C4(1);

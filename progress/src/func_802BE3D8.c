@@ -97,7 +97,7 @@ extern s32 D_80072C18;
 extern s32 gUpdateFlags;
 extern M2C_UNK D_80075078;
 extern s32 gAltViewActive;
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 typedef struct {
     u8 pad0[0x1C];
     f32 f1C;
@@ -138,7 +138,7 @@ extern M2C_UNK D_80075598;
 extern s32 gUnderwater;
 extern s32 D_80075F50;
 extern FrameVec D_8007BDA8;
-extern FrameVec D_8007BDB8;
+extern FrameVec gPrevCameraPos;
 extern FrameVec D_8007BDC8;
 extern s32 D_8007BDD4;
 extern void *gAimTargets;
@@ -401,7 +401,7 @@ void func_802BE3D8(void) {
                 gInputHeld &= 0xFE7FFFF0;
                 gInputPressed &= 0xFE7FFFF0;
             }
-            if (((D_800753E4 == 0) || (D_800753E4 == 6) || (D_800753E4 == 2)) && (D_8007DB9B == 0)) {
+            if (((gCameraModeIndex == 0) || (gCameraModeIndex == 6) || (gCameraModeIndex == 2)) && (D_8007DB9B == 0)) {
                 if (D_80030E34 >= 3) {
                     goto block_19;
                 }
@@ -412,8 +412,8 @@ block_19:
             }
             func_8023DD00((M2C_UNK *)&gCamera, gCamera.state);
             D_8007BDA8 = gCamera.previous;
-            sp20 = D_8007BDB8;
-            D_8007BDB8 = gCamera.position;
+            sp20 = gPrevCameraPos;
+            gPrevCameraPos = gCamera.position;
             D_8007BDC8 = gCamera.rotation;
             if (M2C_FIELD(&D_80052770, s32 *, 4) != 0) {
                 temp_v1 = D_8007BDF4;

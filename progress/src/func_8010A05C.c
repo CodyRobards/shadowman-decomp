@@ -27,7 +27,7 @@ extern u8 gCameraPos[];
 void func_80107D8C(s32, s16, s32, s32);
 s32 func_80108B80(void);
 s32 playSound(s16, s32, s32);
-void func_80109A78(s32);
+void stop_sound_voice(s32);
 s32 flag_is_set(s32);
 
 static void *const jtbl_100730[20] = {
@@ -53,7 +53,7 @@ void func_8010A05C(void)
             }
         }
     } else if (!gUnderwater) {
-        func_80109A78(D_8004DF42.handle);
+        stop_sound_voice(D_8004DF42.handle);
         D_8004DF42.active = 0;
     }
 

@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; u8 pad[0xC]; f32 len; } Rec62CA0;
 extern u8 D_80030C60[];
 extern Rec62CA0 D_80030D38[];
 extern u8 D_80074E68[], D_80074F70[], D_80075078[], D_800751C8[], gMode0Camera[], D_800753E8[];
-extern s32 D_800753E4;
+extern s32 gCameraModeIndex;
 extern u16 gScreenWidth, gScreenHeight;
 extern f32 D_8002C0F4;
 void func_80263C5C(void *);
@@ -23,7 +23,7 @@ void func_80262CA0(void) {
     DRAW(D_800753E8);
     DRAW(D_80075078);
     DRAW(D_80074E68);
-    D_800753E4 = 0;
+    gCameraModeIndex = 0;
     for (i = 0; i < 9; i++) {
         D_80030D38[i].len = __builtin_sqrtf(D_80030D38[i].x * D_80030D38[i].x + D_80030D38[i].y * D_80030D38[i].y + D_80030D38[i].z * D_80030D38[i].z) + *(f32 *)0x20DD34;
     }
