@@ -6,7 +6,7 @@ extern s32 set_actor_state(s32);
 extern s32 force_play_actor_anim(s32, s32);
 extern f32 get_actor_yaw_difference(void);
 extern s32 begin_actor_attack(s32);
-extern s32 func_80285564(s32);
+extern s32 commit_actor_attack_with_flag(s32);
 extern CamR gCamera;
 extern PathR *gActor;
 

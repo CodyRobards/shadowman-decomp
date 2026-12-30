@@ -16,14 +16,14 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern void *D_80027784;
+extern void *gOsViContext;
 
 /* Points the current VI context at a new framebuffer and sets flag 0x10 in its control word, with interrupts masked meanwhile. */ void osViSwapBuffer(s32 framebuffer) {
     s32 int_state;
 
     int_state = __osDisableInt();
-    M2C_FIELD(D_80027784, s32 *, 4) = framebuffer;
-    M2C_FIELD(D_80027784, u16 *, 0) = (u16) (M2C_FIELD(D_80027784, u16 *, 0) | 0x10);
+    M2C_FIELD(gOsViContext, s32 *, 4) = framebuffer;
+    M2C_FIELD(gOsViContext, u16 *, 0) = (u16) (M2C_FIELD(gOsViContext, u16 *, 0) | 0x10);
     __osRestoreInt(int_state);
 }
 

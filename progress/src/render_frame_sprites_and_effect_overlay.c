@@ -30,7 +30,7 @@ extern f32 screenScaleX;
 extern f32 screenScaleY;
 extern s32 gCurrentActorIndex;
 extern s32 D_80045F90[];
-extern char D_8004AE08[];
+extern char gMenuArchive[];
 extern u16 D_80052776;
 extern Gfx *gDisplayListPos;
 extern s32 gCameraModeIndex;
@@ -68,7 +68,7 @@ void render_frame_sprites_and_effect_overlay(void)
     if ((s16)D_8007DB68.pulsePhase < 0) D_8007DB68.pulsePhase += 0xFE;
     textAlpha = abs((s16)D_8007DB68.pulsePhase - 0x7F)*2;
     draw_centered_text(statsFont, D_80045F90[gEffectState.overlayTextIndex], 0xBE, 0xFF, 0xFF, 0xFF, textAlpha);
-    if (D_8007DB68.spriteAsset == 0) D_8007DB68.spriteAsset = func_80104BF0(D_8004AE08, 0x3B);
+    if (D_8007DB68.spriteAsset == 0) D_8007DB68.spriteAsset = func_80104BF0(gMenuArchive, 0x3B);
     queue_sprite((s16)(screenScaleX * *(f32 *)0x21D4A4), (s16)(screenScaleY * *(f32 *)0x21D4A8), (s16)(screenScaleX * *(f32 *)0x21D4AC), (s16)(screenScaleY * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.spriteAsset, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
     draw_sprite_queue_and_effect_overlay(0);
   }

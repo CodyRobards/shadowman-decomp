@@ -9,7 +9,7 @@ void quat_from_vectors(void *a, void *b, void *c);
 void quat_limit_w(void *a, f32 b);
 void quat_rotate_vec(void *a, void *b, void *c);
 
-void func_802A7D38(Obj *arg0, f32 arg1) {
+void steer_velocity_toward_camera(Obj *arg0, f32 arg1) {
     Vec3 d;
     Vec3 v;
     f32 out[4];

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK *);     /* extern */
-M2C_UNK func_80104A5C();                            /* extern */
+M2C_UNK init_asset_archives();                            /* extern */
 M2C_UNK create_thread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_100560;
 extern M2C_UNK D_104500;
@@ -23,7 +23,7 @@ extern s32 gSharedChunkTable;
 extern s32 D_8004ADE4;
 
 void func_80104460(void) {
-    func_80104A5C();
+    init_asset_archives();
     create_thread(&D_104500, 0x200, 0x75, 2);
     D_8004ADD8 = allocZeroedBlock(0x4200, 5, &D_100560);
     D_8004ADDC = allocZeroedBlock(0x4200, 5, &D_100560);

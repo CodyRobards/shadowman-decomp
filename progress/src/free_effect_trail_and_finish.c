@@ -12,11 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK commit_actor_attack(s32);                         /* extern */
-extern void *gActor;
+M2C_UNK memBlockFree(s32);                         /* extern */
+M2C_UNK finish_expired_effect(void *);                      /* extern */
 
-void func_80285564(s32 arg0) {
-    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x40);
-    commit_actor_attack(arg0 & 0xFF);
+void free_effect_trail_and_finish(void *arg0) {
+    s32 temp_a0;
+
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_a0 != 0) {
+        memBlockFree(temp_a0);
+    }
+    finish_expired_effect(arg0);
 }
 

@@ -11,7 +11,7 @@ typedef struct {
 } Rec_80027720;
 extern Rec_80027720 D_80027720[2];
 extern Rec_80027720 *D_80027780;
-extern Rec_80027720 *D_80027784;
+extern Rec_80027720 *gOsViContext;
 extern s32 D_800277B0[];
 extern s32 D_80027800[];
 extern s32 D_80027850[];
@@ -22,7 +22,7 @@ void init_vi_display_registers(void) {
 
     setMem(D_80027720, 0, 0x60);
     sel = D_80000300;
-    D_80027784 = &D_80027720[1];
+    gOsViContext = &D_80027720[1];
     D_80027720[1].unk2 = 1;
     D_80027720[0].unk2 = 1;
     D_80027780 = &D_80027720[0];
@@ -35,7 +35,7 @@ void init_vi_display_registers(void) {
     } else {
         D_80027720[1].unk8 = D_800277B0;
     }
-    ptr = D_80027784;
+    ptr = gOsViContext;
     ptr->unk0 = 0x20;
     ptr->unkC = ptr->unk8[1];
     while (*(volatile u32 *)0xA4400010 > 10) {

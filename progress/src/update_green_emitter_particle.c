@@ -6,7 +6,7 @@ s32 spawnEffect(void *, f32 *, f32, f32, f32, s32, f32, s32, s32, s32, s32);
 extern s32 gParticleVelBase;
 extern s32 gCameraMotion;
 extern s32 gEffectFrameTimes;
-void func_802A58D0(void *arg0)
+void update_green_emitter_particle(void *arg0)
 {
   f32 sp30[3];
   f32 temp_fs0;

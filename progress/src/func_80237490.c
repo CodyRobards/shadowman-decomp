@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80236B20(void *);                          /* extern */
-M2C_UNK func_80236B64(void *);                      /* extern */
+M2C_UNK apply_light_to_vertices(void *);                      /* extern */
 M2C_UNK func_80236CC8(void *);                      /* extern */
 s32 func_80236FA0(void *);                          /* extern */
 M2C_UNK accumulate_light_shades(void *);                      /* extern */
@@ -28,7 +28,7 @@ void func_80237490(void *arg0) {
     func_80236CC8(arg0);
     if (func_80236B20(arg0) != 0) {
         if (func_80236FA0(arg0) != 0) {
-            func_80236B64(arg0);
+            apply_light_to_vertices(arg0);
             return;
         }
         accumulate_light_shades(arg0);

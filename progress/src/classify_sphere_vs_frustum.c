@@ -1,7 +1,7 @@
 extern s32 transformVector(f32, f32, f32, f32 *, void *);
 extern u8 *gView;
 
-s32 func_8023193C(f32 *arg0) {
+s32 classify_sphere_vs_frustum(f32 *arg0) {
     f32 out[3];
     f32 w;
     f32 ratio;

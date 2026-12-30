@@ -7,7 +7,7 @@ extern s16 gPreloadAnimListLargeRam[];
 extern s16 gPreloadAnimListSmallRam[];
 extern u32 gRamSize;
 extern CameraMotionTableEntry gCameraMotionTable[];
-extern u8 D_8004AE48[];
+extern u8 gTextureArchive[];
 extern TextureTableEntry *gTextureTable;
 extern TextureHeapSlot *gTextureHeapSlots;
 extern u8 *gTextureHeapData;
@@ -20,7 +20,7 @@ extern u16 gTextureHeapSlotCount;
  * table, then pre-registers every animation from the RAM-size-dependent
  * preload list (a -1-terminated list of gCameraMotionTable indices) so
  * its texture id is already in the table with state 4. The owner value
- * D_8004AE48 is the tag pre-registered entries carry. */
+ * gTextureArchive is the tag pre-registered entries carry. */
 void init_texture_heap(void) {
     u32 index;
     s16 *preloadList;
@@ -55,7 +55,7 @@ void init_texture_heap(void) {
         found = 0;
 
         for (index = 0; index < 0x76C; index++) {
-            if (gTextureTable[index].owner == D_8004AE48 && gTextureTable[index].textureId == animId) {
+            if (gTextureTable[index].owner == gTextureArchive && gTextureTable[index].textureId == animId) {
                 found = 1;
                 break;
             }
@@ -63,7 +63,7 @@ void init_texture_heap(void) {
         do { do { do { if (!found) {
             for (index = 0; index < 0x76C; index++) {
                 if (gTextureTable[index].owner == NULL && gTextureTable[index].textureId == 0) {
-                    gTextureTable[index].owner = D_8004AE48;
+                    gTextureTable[index].owner = gTextureArchive;
                     do { do { gTextureTable[index].textureId = animId; } while (0); } while (0);
                     gTextureTable[index].state = 4;
                     break;

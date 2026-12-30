@@ -27,7 +27,7 @@ M2C_UNK update_object_rotation_matrix(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
 M2C_UNK update_node_motions(void *, void *);              /* extern */
 M2C_UNK build_transition_lists_for_instance(void *, void *);              /* extern */
-M2C_UNK func_8023E7C4(void *, void *);              /* extern */
+M2C_UNK compute_model_bounding_center(void *, void *);              /* extern */
 M2C_UNK tick_motion_events(void *, void *);              /* extern */
 s32 set_state_if_anim_done(u8);                              /* extern */
 M2C_UNK resolve_melee_hits(void *);                      /* extern */
@@ -35,7 +35,7 @@ s32 func_802734B0(void *);                          /* extern */
 M2C_UNK func_8027368C(void *);                      /* extern */
 u16 func_80276148(void);                             /* extern */
 M2C_UNK func_802763B4(s32);                         /* extern */
-M2C_UNK func_80277F10();                            /* extern */
+M2C_UNK draw_actor_model_type35();                            /* extern */
 M2C_UNK draw_detached_slot0_actor();                            /* extern */
 M2C_UNK draw_oriented_actor_quad(void *);                      /* extern */
 M2C_UNK func_802BA110();              /* extern */
@@ -297,7 +297,7 @@ part2:
             a->mtx[10] = a->pos[1];
             a->mtx[11] = a->pos[2];
             func_8023CEE0(a, gActor->m10C);
-            func_8023E7C4(gActor->m10C, a);
+            compute_model_bounding_center(gActor->m10C, a);
             XFORM2(a);
             build_transition_lists_for_instance(a, gActor->m10C);
             switch (gActor->m40) {
@@ -305,7 +305,7 @@ part2:
                 draw_detached_slot0_actor();
                 break;
             case 0x35:
-                func_80277F10();
+                draw_actor_model_type35();
                 break;
             }
             pop_view_matrix(a->mtx);

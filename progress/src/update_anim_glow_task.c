@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; AnimObj *obj; u8 padC[0xA]; s16 state; } AnimTask;
 typedef struct { f32 m[12]; } AnimMatrix;
 extern AnimEmitter gAnimEmitterA;
 extern AnimEmitter gAnimEmitterB;
-extern u8 D_8004AEA0[];
+extern u8 gAnimationArchive[];
 s32 get_anim_track(void *, s32);
 void advance_anim_player(AnimEmitter *);
 void calcAnglesToTarget(AnimEmitter *, AnimEmitter *, AnimVec *);
@@ -32,7 +32,7 @@ void update_anim_glow_task(AnimTask *task) {
     AnimObj *obj = task->obj;
 
     if (task->state == 0) {
-        s32 track = get_anim_track(D_8004AEA0, 0xF0);
+        s32 track = get_anim_track(gAnimationArchive, 0xF0);
         gAnimEmitterA.track = track;
         gAnimEmitterB.track = track;
         gAnimEmitterA.time = 0.0f;

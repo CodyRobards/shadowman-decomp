@@ -20,7 +20,7 @@ extern s32 post_dma_transfer(void *, s32, s32, u32, void *, s32, void *);
 extern s32 get_dram_physical_address(void *);
 extern s32 D_8001FE00;
 extern s32 D_8001FE08;
-extern s32 D_8004AEA8;
+extern s32 gAudioDmaBase;
 extern AMDMAState gAmDmaState;
 extern u8 D_8004E630[];
 extern AMIOMsg gAmDmaIoMsgs[];
@@ -41,7 +41,7 @@ s32 get_amdma_physical_address(s32 address, s32 length) {
     AMDMABuffer *prevBuffer;
 
     prevBuffer = 0;
-    address += D_8004AEA8;
+    address += gAudioDmaBase;
     buffer = gAmDmaState.firstUsed;
     endAddress = address + length;
 

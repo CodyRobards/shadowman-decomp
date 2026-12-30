@@ -1,5 +1,5 @@
 s32 update_anim_entity(void);
-s32 func_8024763C(s32);
+s32 move_camera_along_shot_velocity(s32);
 extern s32 D_8007BDF4;
 extern s32 D_8007BE80;
 inline static f32 inline_fn(f32 *arg0)
@@ -30,7 +30,7 @@ volatile unsigned int advance_object_animation(void *arg0)
       *((f32 *) (((char *) arg0) + 0x60)) = *((f32 *) (((char *) arg0) + 0x2C));
       if ((bdf4 == (*((s32 *) (((char *) arg0) + 0x88)))) || (D_8007BE80 == (*((s32 *) (((char *) arg0) + 0x88)))))
       {
-        func_8024763C((*((s32 *) (((char *) arg0) + 0x88))));
+        move_camera_along_shot_velocity((*((s32 *) (((char *) arg0) + 0x88))));
       }
     }
   }

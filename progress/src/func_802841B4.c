@@ -1,6 +1,6 @@
 void transform_motion_point(s32, s32, s32 *, s32 *, f32, f32, s32);
 void add_camera_shake(f32, s32, s32, s32);
-void func_80298994(s32 *, s32 *);
+void spawn_particle_with_jittered_trail(s32 *, s32 *);
 extern s32 gWeaponInfo;
 extern s32 gMotionPointIndex;
 extern s32 gEmitterLocalPoint;
@@ -18,7 +18,7 @@ void func_802841B4(void)
   u8 *temp;
   p = sp20;
   transform_motion_point(D_8007AF84, gMotionPointIndex, &gEmitterLocalPoint, p, *((f32 *) 0x214D88), *((f32 *) 0x214D8C), 0);
-  func_80298994(&gCameraPos, p);
+  spawn_particle_with_jittered_trail(&gCameraPos, p);
   temp = (u8 *) (&gWeaponInfo);
   temp_v1 = (u8 *) ((gActor[0x40] * 0x6C) + temp);
   temp_fa0 = (f32) (temp_v1[0x24] * 0x64);

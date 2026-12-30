@@ -51,7 +51,7 @@ extern void *spawn_effect(s32, SmokeVec *, SmokeVec *, f32, f32, s32);
 extern void spawn_configured_particle(SmokeVec *, SmokeVec *, f32, f32, f32, s32, f32, f32, s32);
 extern void play_sound_by_index(SmokeActor *, s32);
 extern void update_effect(SmokeActor *);
-extern void func_802A7E94(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
+extern void spawn_child_effect_with_fields(SmokeVec *, s32 *, f32, s32, s32, s32, s32);
 
 #define F(addr) (*(f32 *)(addr))
 
@@ -108,7 +108,7 @@ f32 __repair_phase_randomA;
             actor->delay = puffDelay;
             actor->timer = puffDelay;
             spawn_effect(0x2D, &position, &velocity, randomScaled(sizeRand) + F(0x216490), F(0x216494), 1);
-            func_802A7E94(origin, &gParticleVelBase, 150.0f, 0x14, 1, 0x13, 0);
+            spawn_child_effect_with_fields(origin, &gParticleVelBase, 150.0f, 0x14, 1, 0x13, 0);
             play_sound_by_index(actor, 0x41);
         }
         i = 0;

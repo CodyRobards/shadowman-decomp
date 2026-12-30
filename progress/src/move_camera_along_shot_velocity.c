@@ -7,8 +7,14 @@ extern s32 gTraceResult;
 extern u16 gCameraMotionTable[];
 extern u8 gCamera[];
 
-void func_8024763C(void *arg0) {
-    void *owner = *(void **)((u8 *)arg0 + 8);
+/**
+ * Called during object animation advance. If the actor's child object has flag 4 set and its shot is
+ * active, it traces a line from the camera position (lowered by a constant) along the shot velocity
+ * and, if nothing is hit, moves the camera by that velocity scaled by D_8002DC4C. It then resets that
+ * scale to 0 and clears bit 0x40 in two camera-motion table entries.
+ */
+void move_camera_along_shot_velocity(void *entry) {
+    void *owner = *(void **)((u8 *)entry + 8);
     void *child = *(void **)((u8 *)owner + 0x68);
 
     if (child != 0 && (**(s32 **)((u8 *)child + 0x10) & 4)) {
@@ -36,10 +42,10 @@ void func_8024763C(void *arg0) {
                 obj->pos.z += shot->vel.z * D_8002DC4C;
             }
             {
-                s32 mask = ~0x40;
+                s32 clearMask = ~0x40;
                 D_8002DC4C = 0;
-                gCameraMotionTable[0x378 / 2] &= mask;
-                gCameraMotionTable[0x7A0 / 2] &= mask;
+                gCameraMotionTable[0x378 / 2] &= clearMask;
+                gCameraMotionTable[0x7A0 / 2] &= clearMask;
             }
         }
     }

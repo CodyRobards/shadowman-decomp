@@ -15,7 +15,7 @@ typedef struct {
 } S80075AA8;
 
 extern S80075AA8 gLevelGaugeState;
-extern u8 D_8004AE08[];
+extern u8 gMenuArchive[];
 extern u8 D_800756A0[];
 extern u8 D_8007DB84;
 s32 func_8022EFF4();
@@ -29,12 +29,12 @@ s32 func_80268B14(f32 arg0, f32 arg1, s32 arg2, u8 arg3) {
     gLevelGaugeState.unk4 = arg1;
     gLevelGaugeState.unk8 = 0;
     if (arg3 == 0) {
-        gLevelGaugeState.unk10 = func_8022EFF4(D_8004AE08, 2, 0);
+        gLevelGaugeState.unk10 = func_8022EFF4(gMenuArchive, 2, 0);
     } else {
-        gLevelGaugeState.unk10 = func_8022EFF4(D_8004AE08, 3, 0);
+        gLevelGaugeState.unk10 = func_8022EFF4(gMenuArchive, 3, 0);
     }
     {
-        s32 v = func_8022EFF4(D_8004AE08, 0, 0);
+        s32 v = func_8022EFF4(gMenuArchive, 0, 0);
         p = &gLevelGaugeState;
         p->unkC = v;
     }

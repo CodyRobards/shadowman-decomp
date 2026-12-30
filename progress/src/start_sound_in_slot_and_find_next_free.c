@@ -29,37 +29,43 @@ void alSndpSetPan(void *, u8);
 void alSndpSetVol(void *, s16);
 void alSndpPlay(void *);
 
-s32 start_sound_in_slot_and_find_next_free(void *sndp, SndInfo *info, s32 index, s8 arg3) {
+/**
+ * Handles a sound-start request (message types 1 and 2 from update_sound_player): allocates the
+ * requested sound in the given slot, marks it active, applies its pitch, FX mix, pan and volume
+ * (scaled by gAudioVolumes) and plays it. Returns the next free slot after it, or -1 if the 16 slots
+ * are exhausted or no slot was given.
+ */
+s32 start_sound_in_slot_and_find_next_free(void *sndp, SndInfo *soundRequest, s32 slotIndex, s8 startFlag) {
     SndSlot *slot;
 
-    info->unk4 = 0;
-    if (index == -1) {
+    soundRequest->unk4 = 0;
+    if (slotIndex == -1) {
         return -1;
     }
-    slot = &D_8004DB48[index];
-    slot->id = sndp_alloc_sound(sndp, (*((void ***)D_8004DB48 - 1))[info->unkC]);
+    slot = &D_8004DB48[slotIndex];
+    slot->id = sndp_alloc_sound(sndp, (*((void ***)D_8004DB48 - 1))[soundRequest->unkC]);
     if (slot->id >= 0) {
         slot->active = 1;
-        slot->unk7 = arg3;
-        slot->unk6 = info->unk8;
-        slot->unk8 = info->unkC;
-        slot->unkA = info->unkE;
+        slot->unk7 = startFlag;
+        slot->unk6 = soundRequest->unk8;
+        slot->unk8 = soundRequest->unkC;
+        slot->unkA = soundRequest->unkE;
         sndp_set_sound(sndp, slot->id);
-        alSndpSetPitch(sndp, info->unk10);
-        alSndpSetFXMix(sndp, info->unk9);
-        alSndpSetPan(sndp, info->unkA);
-        alSndpSetVol(sndp, (s16)(info->unkE * gAudioVolumes));
+        alSndpSetPitch(sndp, soundRequest->unk10);
+        alSndpSetFXMix(sndp, soundRequest->unk9);
+        alSndpSetPan(sndp, soundRequest->unkA);
+        alSndpSetVol(sndp, (s16)(soundRequest->unkE * gAudioVolumes));
         alSndpPlay(sndp);
     }
-    index++;
+    slotIndex++;
     slot++;
-    while (index < 16 && slot->active != 0) {
-        index++;
+    while (slotIndex < 16 && slot->active != 0) {
+        slotIndex++;
         slot++;
     }
-    if (index >= 16) {
-        index = -1;
+    if (slotIndex >= 16) {
+        slotIndex = -1;
     }
-    return index;
+    return slotIndex;
 }
 

@@ -6,7 +6,7 @@ s32 func_802D1F64();
 s32 func_802D6260();
 extern s32 gCurrentActorIndex;
 extern s32 D_80045B64[];
-extern char D_8004AE10[];
+extern char gLevelArchive[];
 extern s32 gLevelId;
 extern s32 D_8007C2F8;
 extern void *D_8007C324;
@@ -41,7 +41,7 @@ void start_level_entry(s32 arg0) {
                     D_8007DA70[i] = 0;
                     i--;
                 } while (i >= 0);
-                if (func_802D1F64(D_8004AE10, (s16)gAssetId) != 0) {
+                if (func_802D1F64(gLevelArchive, (s16)gAssetId) != 0) {
                     if (((s32 *)(arg0 * 0x14 + gScriptActorEntries))[3] != 0) {
                         func_80263C5C(((s32 *)(arg0 * 0x14 + gScriptActorEntries))[3]);
                     }

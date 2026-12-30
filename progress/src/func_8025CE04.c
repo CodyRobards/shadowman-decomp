@@ -19,8 +19,8 @@ extern s8 D_80030E58;
 extern s8 D_80030E59;
 extern s32 gOverlayEffectAngle;
 extern s32 gNextLevelId;
-extern s32 D_80074BF8;
-extern s8 D_80074C00;
+extern s32 gLevelTransitionDelayFrames;
+extern s8 gLevelTransitionStage;
 extern M2C_UNK gCameraEffectSounds;
 extern s8 D_8007DB7B;
 
@@ -28,8 +28,8 @@ void func_8025CE04(void) {
     func_802D0850(&D_20A16C);
     gOverlayEffectAngle = 1;
     gCameraSnapFrames = 5;
-    D_80074BF8 = 0x20;
-    D_80074C00 = 0;
+    gLevelTransitionDelayFrames = 0x20;
+    gLevelTransitionStage = 0;
     gNextLevelId = -1;
     D_8007DB7B = 0;
     M2C_FIELD(&gCameraEffectSounds, s32 *, 0) = 0;

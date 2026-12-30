@@ -15,7 +15,7 @@ typedef struct {
 } AssetSlot;
 
 extern u32 D_8002C1B4;
-extern u8 D_8004ADE8[];
+extern u8 gModelArchive[];
 extern u8 D_8004AE18[];
 extern u32 D_80052764;
 extern AssetSlot D_800598A0[];
@@ -42,11 +42,11 @@ u32 load_asset_if_needed(s16 assetId, void **outData) {
     u32 entryIndex;
 
     while (!(D_800598A0[assetId].flags & 1)) {
-        assetEntries = func_80230AA8(asset_length(D_8004ADE8, assetId), assetId);
+        assetEntries = func_80230AA8(asset_length(gModelArchive, assetId), assetId);
         func_80230D28(&D_800598A0[assetId], outData);
         if (assetEntries != NULL) {
             *outData = assetEntries;
-            func_80104980(assetId, assetEntries, D_8004ADE8, D_8004AE18);
+            func_80104980(assetId, assetEntries, gModelArchive, D_8004AE18);
             D_8002C1B4 = assetEntries->data >> 4;
             for (entryIndex = 0; entryIndex < D_8002C1B4; entryIndex++) {
                 if (assetEntries[entryIndex].data != 0) {

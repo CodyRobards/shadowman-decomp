@@ -28,7 +28,7 @@ extern s32 gCameraMotion;
 extern u8 gCameraObjectEnabled;
 extern s32 gTransitionCenter;
 
-void func_802BF78C(void *arg0) {
+void project_and_draw_camera_attached_object(void *arg0) {
     s32 *__base_D_80075518;
     void * __repair_hoisted;
 

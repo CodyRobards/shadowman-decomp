@@ -93,14 +93,14 @@ void remap_shape_indices(void *, void *);
 void func_8023CEE0(void *, void *);
 void func_8023DCBC(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_8023E7C4(void *, void *);
+void compute_model_bounding_center(void *, void *);
 s32 *func_80261418(void);
 u32 get_state_value(s32);
 void func_8026E0BC(void *, s16, void *, s16, void *);
 s32 testFlag(s32);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3 *);
-void *func_8026ED38(void *, s16);
+void *read_streamed_entry_table(void *, s16);
 void func_80274A3C(Ai2830 *);
 void func_802BA2CC(Ai2830 *, Obj2830 *);
 void func_802D2EA4(void *);
@@ -109,7 +109,7 @@ extern const Type2830 gWeaponInfo[];
 extern u8 D_276424[];
 extern s32 D_8002C0F0;
 extern u16 D_80030C52;
-extern u8 D_8004ADF8[];
+extern u8 gGameArchive[];
 extern void *D_8004EC90[];
 extern s32 gSoundGroupIndex;
 extern u8 D_8005EA0F;
@@ -205,8 +205,8 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     model = gWeaponInfo[type].unk58;
     if (model != NULL) {
         if (D_8007B018[gWeaponInfo[type].unk68] == NULL) {
-            D_8007B018[gWeaponInfo[type].unk68] = func_8026ED38(D_8004ADF8, gWeaponInfo[type].unk68 + 0x36);
-            func_8026E0BC(D_8004ADF8, gWeaponInfo[type].unk66, D_8007B018[gWeaponInfo[type].unk68], D_212038[type], model);
+            D_8007B018[gWeaponInfo[type].unk68] = read_streamed_entry_table(gGameArchive, gWeaponInfo[type].unk68 + 0x36);
+            func_8026E0BC(gGameArchive, gWeaponInfo[type].unk66, D_8007B018[gWeaponInfo[type].unk68], D_212038[type], model);
         }
         func_8023DCBC(model);
         anim = D_8007AFB0->unk10C = memBlockAllocZeroed(sizeof(Anim2830), 2, 0);
@@ -222,7 +222,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         start_motion(obj, anim, 0, 0x14, 0, 2);
         update_object_rotation_matrix(obj);
         func_8023CEE0(obj, anim);
-        func_8023E7C4(anim, obj);
+        compute_model_bounding_center(anim, obj);
         obj->unk0.x = obj->unk24.x;
         obj->unk0.y = obj->unk24.y;
         obj->unk0.z = obj->unk24.z;

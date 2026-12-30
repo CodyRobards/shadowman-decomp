@@ -52,7 +52,7 @@ Obj *load_and_fixup_asset(s32 *, s32, s32 *);
 s32 func_8022D430();
 s32 set_video_mode(u16);
 void start_screen_fade(s32, s32, s32, s32, s32);
-void func_8022E66C(void);
+void reset_effect_and_node_state(void);
 void func_80236750(void);
 void init_viewports_and_camera_ranges(void);
 void func_80268E9C(void);
@@ -75,8 +75,8 @@ extern s8 gCurrentViewChanged;
 extern s32 D_8002D18C;
 extern s32 gEffectTableIndex;
 extern f32 D_800460D8;
-extern s32 D_8004ADF8;
-extern s32 D_8004AE08;
+extern s32 gGameArchive;
+extern s32 gMenuArchive;
 extern s32 D_8004AEB0;
 extern s32 D_8004AEB4;
 extern u16 D_8004DF18;
@@ -92,7 +92,7 @@ extern State gEffectState;
 extern s8 D_8007DB82;
 /**
  * Sets up a game mode: waits for the pending PI DMA, loads the mode's assets (0x35, the script
- * object built from D_8004ADF8 and 0x36), resets the effect, level and camera state, points the
+ * object built from gGameArchive and 0x36), resets the effect, level and camera state, points the
  * active view at gMode0Camera and applies the pending video mode. Depending on gEffectState.f90
  * it then picks the script entry point, music and screen fade for that state, starts the script
  * and clears the frame's pending flags.
@@ -106,13 +106,13 @@ void init_game_mode(void)
   D_8002D18C = func_80221E98(0x35);
   flush_menu_backdrop_cache();
   init_menu_wave_tables();
-  D_8007DB68.ptr = load_and_fixup_asset(&D_8004ADF8, 0, bases.v);
+  D_8007DB68.ptr = load_and_fixup_asset(&gGameArchive, 0, bases.v);
   D_8007DB68.unkC.h = 0x708;
   D_8007DB68.unk4 = 0;
   (&D_80000322)[-1] = 0;
   D_8007DB68.unkC.b15 = 0;
   D_8007DB68.unkC.b8 = 0;
-  func_8022E66C();
+  reset_effect_and_node_state();
   if (gEffectState.f90 != 3)
   {
     func_80268E9C();
@@ -139,7 +139,7 @@ void init_game_mode(void)
   gView = gMode0Camera;
   *((f32 *) (gMode0Camera + 0x104)) = *((f32 *) 0x2D6D98);
   func_80296640();
-  D_8007DB68.unk8 = func_80104BF0(&D_8004AE08, 0x36);
+  D_8007DB68.unk8 = func_80104BF0(&gMenuArchive, 0x36);
   switch ((u32) gEffectState.f90)
   {
     case 0:

@@ -29,7 +29,7 @@ M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK update_node_motions(M2C_UNK *, s32);              /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK build_transition_lists_for_instance(f32 *, M2C_UNK *);            /* extern */
-M2C_UNK func_8023E7C4(M2C_UNK *, f32 *);            /* extern */
+M2C_UNK compute_model_bounding_center(M2C_UNK *, f32 *);            /* extern */
 M2C_UNK tick_motion_events(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK func_802477A0();                   /* extern */
 s32 func_80265490();                                /* extern */
@@ -649,7 +649,7 @@ block_19:
             var_s0_3 = var_s1_2;
             push_view_matrix((f32 *)var_s0_3);
             temp_s2 = (f32 *)(var_s0_3 - 0x34);
-            func_8023E7C4((M2C_UNK *)&gCameraMotion, temp_s2);
+            compute_model_bounding_center((M2C_UNK *)&gCameraMotion, temp_s2);
             temp_v0_5 = (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m64);
             temp_f2_6 = (f32) (((Rec_func_802BE3D8_temp_v0_5 *) temp_v0_5)->mC);
             temp_v0_6 = temp_v0_5 + 0xC;

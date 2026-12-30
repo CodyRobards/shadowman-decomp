@@ -5,7 +5,7 @@ typedef struct { u8 pad0[8]; Obj_80250150 *obj; u8 padC[0xA]; s16 state; } Task_
 typedef struct { u8 pad0[0xC]; Vec_80250150 unkC; Vec_80250150 rot; Vec_80250150 pos; } Cam_80250150;
 extern Emit_80250150 gAnimEmitterA;
 extern Emit_80250150 gAnimEmitterB;
-extern u8 D_8004AEA0[];
+extern u8 gAnimationArchive[];
 extern u8 gYawMatrix[];
 extern s32 D_80072C44;
 extern Vec_80250150 D_80073370;
@@ -31,7 +31,7 @@ void update_camera_sweep_task(Task_80250150 *task) {
     Obj_80250150 *obj = task->obj;
 
     if (task->state == 0) {
-        s32 track = get_anim_track(D_8004AEA0, 0x135);
+        s32 track = get_anim_track(gAnimationArchive, 0x135);
         gAnimEmitterA.track = track;
         gAnimEmitterB.track = track;
         task->state++;

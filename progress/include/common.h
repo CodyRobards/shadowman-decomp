@@ -546,3 +546,17 @@ typedef struct {
     u8 pad0C[8];
     u16 actorId;
 } ActorAdvanceEntry;
+
+/* ROM asset archive descriptor, one per archive blob in the cartridge ROM.
+ * Initialised by init_asset_archives at startup (called from func_80104460
+ * before the audio thread is created):
+ *   base       cartridge ROM address (0xB0.../0xB1...) of the archive blob;
+ *              loaders index it as base + entryId * 12 (see asset_length)
+ *   entryCount number of entries in the archive
+ * The loaders (load_model_from_archive, load_texture_bank, get_anim_track,
+ * asset_length, ...) take the descriptor's address. Separate globals stay
+ * separate symbols here - do not fold one into a neighbouring descriptor. */
+typedef struct {
+    void *base;
+    s32 entryCount;
+} AssetArchive;

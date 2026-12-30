@@ -11,7 +11,7 @@ s32 hash_string();
 extern char D_201450[];
 extern u32 D_8002D170;
 extern s32 D_8002D174;
-extern char D_8004AE40[];
+extern char gSoundArchive[];
 extern s32 D_8004AEB4;
 extern u8 D_8007DB7A;
 /**
@@ -36,7 +36,7 @@ void load_sound_by_name(s32 unusedArg, void *filename)
   entryIndex = soundEntryId & 0xFFFF;
   if (entryIndex != 0xFFFF)
   {
-    streamReader = init_stream_reader(D_8004AE40, entryIndex);
+    streamReader = init_stream_reader(gSoundArchive, entryIndex);
     if (stream_read_u32(streamReader) == 0x46464952)
     {
       riffSize = stream_read_u32(streamReader);

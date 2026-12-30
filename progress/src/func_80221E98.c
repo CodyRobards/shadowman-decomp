@@ -1,11 +1,11 @@
 extern void *func_80104BF0(void *, s16);
-extern char D_8004ADF8;
+extern char gGameArchive;
 u8 *func_80221E98(s16 arg0)
 {
   u8 *p;
   u32 i;
   u8 *base;
- base = func_80104BF0(&D_8004ADF8, arg0);
+ base = func_80104BF0(&gGameArchive, arg0);
   i = 0;
   p = base;
   loop_goto_1:

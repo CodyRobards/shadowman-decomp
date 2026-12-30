@@ -27,7 +27,7 @@ extern ScriptActorSlot gActorSlots[];
 extern ScriptActor *D_8007B0B8, *D_8007B1D0;
 extern ScriptActor *D_8007C850, *D_8007C854, *D_8007C858;
 extern u8 D_002C2B4C[], D_002D46A8[], D_002286E8[];
-extern u8 D_8004ADF8[];
+extern u8 gGameArchive[];
 extern u8 *gCurrentView;
 extern void *gObjectTypeTable[], *D_80045938, *D_80045A78;
 extern u8 *D_80045AB4;
@@ -230,7 +230,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         func_802A4C98(2);
         return cmd->next;
     case 31:
-        func_80228ED0((s32)(uintptr_t)D_8004ADF8, 0x57);
+        func_80228ED0((s32)(uintptr_t)gGameArchive, 0x57);
         D_80045C50 = 0;
         D_8007DB7E = 1;
         break;

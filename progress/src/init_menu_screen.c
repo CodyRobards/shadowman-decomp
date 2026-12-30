@@ -23,7 +23,7 @@ extern s32 gDefaultListHead;
 extern u8 D_80030630[];
 extern s8 menuEntry0Alt;
 extern s32 gEmitterSounds[2];
-extern s32 D_8004AE08;
+extern s32 gMenuArchive;
 extern s32 D_8004AE18;
 extern s8 D_8004DF42;
 extern s32 *gCurrentView;
@@ -110,8 +110,8 @@ void init_menu_screen(void)
     gCurrentViewChanged = 1;
     gCurrentView = &D_25DF9C;
     flush_menu_backdrop_cache();
-    D_80074C20 = func_8022EFF4(&D_8004AE08, 1, menuAssetBase + 0x12E00);
-    func_80104980(0x4B, menuAssetBase, &D_8004AE08, &D_8004AE18);
+    D_80074C20 = func_8022EFF4(&gMenuArchive, 1, menuAssetBase + 0x12E00);
+    func_80104980(0x4B, menuAssetBase, &gMenuArchive, &D_8004AE18);
     set_menu_level_mode();
     {
         LevelRow *row = (LevelRow *)gLevels;

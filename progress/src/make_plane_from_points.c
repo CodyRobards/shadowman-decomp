@@ -18,24 +18,30 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK D_202334;
 
-void make_plane_from_points(void *arg0, void *arg1, void *arg2, void *arg3) {
+/**
+ * Builds a plane from three points: the normal is the cross product of (B-A) and (C-A), and the fourth
+ * component is the dot product of the normal with A. It also copies the two axis vectors from a
+ * constant table indexed by the normal's component signs (and the opposite signs) into the plane
+ * record. Called by build_view_frustum_planes.
+ */
+void make_plane_from_points(void *pointA, void *pointB, void *pointC, void *plane) {
     u8 sp[0x60];
     M2C_UNK *var_v0;
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_ft1;
-    f32 temp_ft1f;
-    f32 temp_ft2;
-    f32 temp_ft2f;
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
-    f32 temp_fv1;
-    f32 temp_fv1f;
-    f32 temp_fv1f_2;
-    s32 var_a0;
-    void *temp_v1;
-    void *temp_v1_2;
+    f32 edge2Y;
+    f32 edge2Z;
+    f32 edge1Y;
+    f32 pointAY;
+    f32 normalX;
+    f32 pointAZ;
+    f32 edge1X;
+    f32 normalZ;
+    f32 pointAX;
+    f32 edge2X;
+    f32 edge1Z;
+    f32 normalY;
+    s32 normalSigns;
+    void *signVector;
+    void *oppositeSignVector;
     void *var_v1;
 
     {
@@ -50,39 +56,39 @@ void make_plane_from_points(void *arg0, void *arg1, void *arg2, void *arg3) {
             *dst++ = *src++;
         } while (src != end);
     }
-    temp_ft1f = M2C_FIELD(arg0, f32 *, 4);
-    temp_ft2f = M2C_FIELD(arg0, f32 *, 8);
-    temp_ft1 = M2C_FIELD(arg1, f32 *, 4) - temp_ft1f;
-    temp_ft0f = M2C_FIELD(arg2, f32 *, 8) - temp_ft2f;
-    temp_ft0 = M2C_FIELD(arg2, f32 *, 4) - temp_ft1f;
-    temp_fv1f = M2C_FIELD(arg1, f32 *, 8) - temp_ft2f;
-    temp_fv0f = M2C_FIELD(arg0, f32 *, 0);
-    temp_fv1 = M2C_FIELD(arg2, f32 *, 0) - temp_fv0f;
-    temp_fv0 = M2C_FIELD(arg1, f32 *, 0) - temp_fv0f;
-    temp_ft2 = (temp_ft1 * temp_ft0f) - (temp_ft0 * temp_fv1f);
-    temp_fv1f_2 = (temp_fv1f * temp_fv1) - (temp_ft0f * temp_fv0);
-    temp_fv0_2 = (temp_fv0 * temp_ft0) - (temp_fv1 * temp_ft1);
-    var_a0 = 0;
-    M2C_FIELD(arg3, f32 *, 0) = temp_ft2;
-    M2C_FIELD(arg3, f32 *, 4) = temp_fv1f_2;
-    M2C_FIELD(arg3, f32 *, 8) = temp_fv0_2;
-    M2C_FIELD(arg3, f32 *, 0xC) = (f32) ((temp_fv0f * temp_ft2) + (temp_ft1f * temp_fv1f_2) + (temp_ft2f * temp_fv0_2));
-    if (temp_ft2 < 0.0f) {
-        var_a0 = 1;
+    pointAY = M2C_FIELD(pointA, f32 *, 4);
+    pointAZ = M2C_FIELD(pointA, f32 *, 8);
+    edge1Y = M2C_FIELD(pointB, f32 *, 4) - pointAY;
+    edge2Z = M2C_FIELD(pointC, f32 *, 8) - pointAZ;
+    edge2Y = M2C_FIELD(pointC, f32 *, 4) - pointAY;
+    edge1Z = M2C_FIELD(pointB, f32 *, 8) - pointAZ;
+    pointAX = M2C_FIELD(pointA, f32 *, 0);
+    edge2X = M2C_FIELD(pointC, f32 *, 0) - pointAX;
+    edge1X = M2C_FIELD(pointB, f32 *, 0) - pointAX;
+    normalX = (edge1Y * edge2Z) - (edge2Y * edge1Z);
+    normalY = (edge1Z * edge2X) - (edge2Z * edge1X);
+    normalZ = (edge1X * edge2Y) - (edge2X * edge1Y);
+    normalSigns = 0;
+    M2C_FIELD(plane, f32 *, 0) = normalX;
+    M2C_FIELD(plane, f32 *, 4) = normalY;
+    M2C_FIELD(plane, f32 *, 8) = normalZ;
+    M2C_FIELD(plane, f32 *, 0xC) = (f32) ((pointAX * normalX) + (pointAY * normalY) + (pointAZ * normalZ));
+    if (normalX < 0.0f) {
+        normalSigns = 1;
     }
-    if (temp_fv0_2 > 0.0f) {
-        var_a0 |= 2;
+    if (normalZ > 0.0f) {
+        normalSigns |= 2;
     }
-    if (temp_fv1f_2 < 0.0f) {
-        var_a0 |= 4;
+    if (normalY < 0.0f) {
+        normalSigns |= 4;
     }
-    temp_v1 = sp + (var_a0 * 0xC);
-    M2C_FIELD(arg3, s32 *, 0x10) = (s32) M2C_FIELD(temp_v1, s32 *, 0);
-    M2C_FIELD(arg3, s32 *, 0x14) = (s32) M2C_FIELD(temp_v1, s32 *, 4);
-    M2C_FIELD(arg3, s32 *, 0x18) = (s32) M2C_FIELD(temp_v1, s32 *, 8);
-    temp_v1_2 = sp + ((~var_a0 & 7) * 0xC);
-    M2C_FIELD(arg3, s32 *, 0x1C) = (s32) M2C_FIELD(temp_v1_2, s32 *, 0);
-    M2C_FIELD(arg3, s32 *, 0x20) = (s32) M2C_FIELD(temp_v1_2, s32 *, 4);
-    M2C_FIELD(arg3, s32 *, 0x24) = (s32) M2C_FIELD(temp_v1_2, s32 *, 8);
+    signVector = sp + (normalSigns * 0xC);
+    M2C_FIELD(plane, s32 *, 0x10) = (s32) M2C_FIELD(signVector, s32 *, 0);
+    M2C_FIELD(plane, s32 *, 0x14) = (s32) M2C_FIELD(signVector, s32 *, 4);
+    M2C_FIELD(plane, s32 *, 0x18) = (s32) M2C_FIELD(signVector, s32 *, 8);
+    oppositeSignVector = sp + ((~normalSigns & 7) * 0xC);
+    M2C_FIELD(plane, s32 *, 0x1C) = (s32) M2C_FIELD(oppositeSignVector, s32 *, 0);
+    M2C_FIELD(plane, s32 *, 0x20) = (s32) M2C_FIELD(oppositeSignVector, s32 *, 4);
+    M2C_FIELD(plane, s32 *, 0x24) = (s32) M2C_FIELD(oppositeSignVector, s32 *, 8);
 }
 

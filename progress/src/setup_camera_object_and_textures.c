@@ -7,7 +7,7 @@ extern s32 gLevelId;
 extern s32 gCameraViewIndex;
 extern s32 D_8002D250;
 extern s32 gCameraEventFlags;
-extern s32 D_8004AE38;
+extern s32 gCameraArchive;
 extern void *gCameraAuxBuffer[];
 extern S80075568 gCamera;
 extern S80075F20 gEntryTotals;
@@ -57,7 +57,7 @@ void setup_camera_object_and_textures(u8 requestKind)
             case 15: textureBank = 0x1F; break;
             }
           }
-          load_model_from_archive(&D_8004AE38, modelId, auxId, &gCamera.obj, gCameraAuxBuffer, 0x8202);
+          load_model_from_archive(&gCameraArchive, modelId, auxId, &gCamera.obj, gCameraAuxBuffer, 0x8202);
           gCamera.buf = alloc_zeroed_memory(0x4000);
           load_texture_bank(textureBank, gCamera.buf, 1);
           gCameraAuxBuffer[1] = alloc_zeroed_memory(gCamera.obj->count << 3);

@@ -40,7 +40,7 @@ extern Vec50 D_8002DCC8[];
 extern Entity50 gCamera;
 extern Vec50 D_80074F70;
 extern State50 *D_80072D10;
-extern s32 gLevelId, D_800305A4, D_8002D4B0, gCameraSnapFrames, D_80030E34, D_80030E3C;
+extern s32 gLevelId, gPreviousLevelId, D_8002D4B0, gCameraSnapFrames, D_80030E34, D_80030E3C;
 extern s8 gAreaId;
 extern struct { s32 mode, area; } D_800458F0;
 extern s32 gFrameTicks;
@@ -88,7 +88,7 @@ f32 __repair_phase_min;
 
     if (state->state == 0) {
         D_80072D10 = state;
-        if (D_800305A4 == table.entries[index].level &&
+        if (gPreviousLevelId == table.entries[index].level &&
             gAreaId == table.entries[index].area) {
             state->state = 3;
             state->timer = 0;

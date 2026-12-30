@@ -54,7 +54,7 @@ void func_802A16D4(Vec3 *, f32 *, f32, Vec3 *);
 void finish_expired_effect(Obj *);
 void play_effect_sound(Obj *, s32);
 void play_sound_by_index(Obj *, s32);
-void func_802A7E94(Vec3 *, s32 *, f32, s32, s32, s32, s32);
+void spawn_child_effect_with_fields(Vec3 *, s32 *, f32, s32, s32, s32, s32);
 void func_802AFD70(Part *, Obj *);
 extern s32 gParticleVelBase;
 extern s16 D_00216BC6;
@@ -167,7 +167,7 @@ void func_802AF0B8(Obj *arg0) {
                 sp30.z += randomOffset(75.0f);
                 spawn_effect(0x29, &sp30, &gParticleVelBase, randomScaled(4.0f) + 8.0f, randomScaled(0.45f) + 0.15f, 1);
             }
-            func_802A7E94(&arg0->pos, &gParticleVelBase, 500.0f, 500, 40, 10, 0);
+            spawn_child_effect_with_fields(&arg0->pos, &gParticleVelBase, 500.0f, 500, 40, 10, 0);
         }
         break;
     case 3:

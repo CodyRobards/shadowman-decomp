@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023193C(f32 *);                           /* extern */
+s32 classify_sphere_vs_frustum(f32 *);                           /* extern */
 
 s32 func_80236B20(void *arg0) {
     f32 sp10[4];
@@ -21,6 +21,6 @@ s32 func_80236B20(void *arg0) {
     sp10[1] = M2C_FIELD(arg0, f32 *, 8);
     sp10[2] = M2C_FIELD(arg0, f32 *, 0xC);
     sp10[3] = M2C_FIELD(arg0, f32 *, 0x10);
-    return (func_8023193C(sp10) & 1) ^ 1;
+    return (classify_sphere_vs_frustum(sp10) & 1) ^ 1;
 }
 

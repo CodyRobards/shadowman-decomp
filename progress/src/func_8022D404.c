@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s32 func_80104CFC(M2C_UNK *, M2C_UNK);              /* extern */
 extern s32 D_8002D1F8;
-extern M2C_UNK D_8004AE00;
+extern M2C_UNK gTextureBankArchive;
 
 void func_8022D404(void) {
-    D_8002D1F8 = func_80104CFC(&D_8004AE00, 0);
+    D_8002D1F8 = func_80104CFC(&gTextureBankArchive, 0);
 }
 

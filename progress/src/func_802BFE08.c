@@ -45,7 +45,7 @@ extern MapEntry D_21A15C[];
 extern Block2DBD0 gActorSlots;
 extern s32 gEffectTableIndex;
 extern struct { u8 pad00[0x14]; s32 flags; } gMotionAccum;
-extern u8 D_800374B4[], gCameraMotionTable[], D_8004AE48[];
+extern u8 D_800374B4[], gCameraMotionTable[], gTextureArchive[];
 extern s32 D_80044E80, D_80044E8C;
 extern s16 D_80044EA0[];
 extern Slot gContacts[];
@@ -149,7 +149,7 @@ void func_802BFE08(void)
     }
     gCamera.model = memBlockAllocZeroed(0x8D40, 2, 0);
     gCameraAuxBuffer = memBlockAllocZeroed(0xA28, 2, 0);
-    gCamera.m80 = func_8021DD0C(D_8004AE48, index);
+    gCamera.m80 = func_8021DD0C(gTextureArchive, index);
     load_camera_model();
     if (gLevels[gLevelId].kind == 1 && D_8007DC05 != 0) update_camera_texture(0);
     gCameraMotion.count = *gCameraMotion.m48;

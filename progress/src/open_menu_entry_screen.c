@@ -47,7 +47,7 @@ extern u8 D_202C3C[];
 extern u8 D_246C08[];
 extern u8 gCurrentViewChanged;
 extern u8 D_8002DBB0[];
-extern u8 D_8004ADF8[];
+extern u8 gGameArchive[];
 extern void *gCurrentView;
 extern u8 gMenuState[];
 extern LoadedMenuObject *gLoadedMenuObject;
@@ -85,7 +85,7 @@ void open_menu_entry_screen(MenuEntryDesc *entry) {
     }
     gCurrentViewChanged = 1;
     gCurrentView = D_246C08;
-    gLoadedMenuObject = load_and_fixup_asset((s32)D_8004ADF8, *(s16 *)((s32)entry + (gEffectState.slotIndex << 1)), &cfg);
+    gLoadedMenuObject = load_and_fixup_asset((s32)gGameArchive, *(s16 *)((s32)entry + (gEffectState.slotIndex << 1)), &cfg);
     open_menu_screen(gLoadedMenuObject->nodeList);
     rotate_menu_pending_result(gMenuState);
     if ((u8 *)entry == D_8002DBB0) {

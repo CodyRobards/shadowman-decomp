@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8023A8A0();
-extern char D_8004AE38[];
+extern char gCameraArchive[];
 
 void func_8023A864(void *arg0) {
     s32 var_a1;
 
     var_a1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x10) == D_8004AE38) {
+    if (M2C_FIELD(arg0, s32 *, 0x10) == gCameraArchive) {
         var_a1 = M2C_FIELD(arg0, s16 *, 0x14) == 0x2C1;
     }
     func_8023A8A0(arg0, var_a1);

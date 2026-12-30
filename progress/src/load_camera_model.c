@@ -2,7 +2,7 @@ extern s32 D_80075F50;
 extern u8 gEntryTotals[];
 extern s32 gCameraViewIndex;
 extern s16 gCameraViewTable[][3];
-extern u8 D_8004AE48[];
+extern u8 gTextureArchive[];
 extern s32 gLevelId;
 extern u8 gCameraAuxBuffer[];
 extern s32 gTransitionMesh[];
@@ -41,7 +41,7 @@ void load_camera_model(void) {
         gCameraViewIndex = 0;
     }
     modelSlot = gTransitionMesh;
-    load_model_from_archive(D_8004AE48, gCameraViewTable[gCameraViewIndex][0], gCameraViewTable[gCameraViewIndex][1], modelSlot, gCameraAuxBuffer, 4);
+    load_model_from_archive(gTextureArchive, gCameraViewTable[gCameraViewIndex][0], gCameraViewTable[gCameraViewIndex][1], modelSlot, gCameraAuxBuffer, 4);
     if (gCameraViewIndex != 0) {
         cameraWords = modelSlot - 0x19;
         cameraWords[0x20] = load_texture_bank(gCameraViewTable[gCameraViewIndex][2], cameraWords[0x20], 0);

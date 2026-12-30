@@ -1,9 +1,9 @@
-s32 func_8023193C(f32 *);
+s32 classify_sphere_vs_frustum(f32 *);
 s32 get_sector_at_point();
 s32 set_active_model();
 extern s32 gRegionVisibleBits;
 extern s32 gActiveModelId;
-extern f32 D_8002D2BC;
+extern f32 gVisibilityRadiusScale;
 extern s32 gCurrentLevel;
 extern s32 gObjectList;
 extern f32 *gView;
@@ -15,7 +15,7 @@ s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
     s32 n;
 
     if (arg2 & 1) {
-        r = arg1 * D_8002D2BC;
+        r = arg1 * gVisibilityRadiusScale;
         dx = arg0[0] - gView[0];
         dy = arg0[1] - gView[1];
         dz = arg0[2] - gView[2];
@@ -28,7 +28,7 @@ s32 func_802329F0(f32 *arg0, f32 arg1, s32 arg2) {
         sp10[1] = arg0[1];
         sp10[2] = arg0[2];
         sp10[3] = arg1;
-        if (func_8023193C(sp10) & 1) {
+        if (classify_sphere_vs_frustum(sp10) & 1) {
             return 0;
         }
     }

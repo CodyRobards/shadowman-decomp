@@ -9,7 +9,7 @@ void func_80262ED8(void);
 void func_8025CE84(void);
 void update_frame_phase2(void);
 void func_8025D4C4(void);
-void func_8025D7FC(void);
+void update_pending_level_transition(void);
 void update_frame_timing(void);
 
 void run_frame_updates(void) {
@@ -28,7 +28,7 @@ void run_frame_updates(void) {
     gUpdateFlags = 2;
     update_frame_phase2();
     func_8025D4C4();
-    func_8025D7FC();
+    update_pending_level_transition();
     update_frame_timing();
 }
 

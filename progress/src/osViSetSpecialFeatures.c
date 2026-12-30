@@ -47,53 +47,58 @@ typedef struct {
     __OSViScale y;
 } __OSViContext;
 
-extern __OSViContext *D_80027784;
+extern __OSViContext *gOsViContext;
 u32 __osDisableInt(void);
 void __osRestoreInt(u32);
 
 /* Turns VI special features on or off (bit set = on, bit clear = off) in the current
    VI context's control word, then marks the context as changed. Interrupts are
    disabled while the context is edited. */
-void osViSetSpecialFeatures(u32 func) {
+/**
+ * Turns VI special features on or off in the current VI context's control word: each set bit in
+ * featureFlags enables the matching control bit and each following bit disables it, then the context
+ * is marked changed. Interrupts are disabled while the control word is edited and restored afterwards.
+ */
+void osViSetSpecialFeatures(u32 featureFlags) {
     register u32 saveMask;
 
     saveMask = __osDisableInt();
 
-    if ((func & 0x0001) != 0) {
-        D_80027784->control |= 0x00008;
+    if ((featureFlags & 0x0001) != 0) {
+        gOsViContext->control |= 0x00008;
     }
 
-    if ((func & 0x0002) != 0) {
-        D_80027784->control &= ~0x00008;
+    if ((featureFlags & 0x0002) != 0) {
+        gOsViContext->control &= ~0x00008;
     }
 
-    if ((func & 0x0004) != 0) {
-        D_80027784->control |= 0x00004;
+    if ((featureFlags & 0x0004) != 0) {
+        gOsViContext->control |= 0x00004;
     }
 
-    if ((func & 0x0008) != 0) {
-        D_80027784->control &= ~0x00004;
+    if ((featureFlags & 0x0008) != 0) {
+        gOsViContext->control &= ~0x00004;
     }
 
-    if ((func & 0x0010) != 0) {
-        D_80027784->control |= 0x00010;
+    if ((featureFlags & 0x0010) != 0) {
+        gOsViContext->control |= 0x00010;
     }
 
-    if ((func & 0x0020) != 0) {
-        D_80027784->control &= ~0x00010;
+    if ((featureFlags & 0x0020) != 0) {
+        gOsViContext->control &= ~0x00010;
     }
 
-    if ((func & 0x0040) != 0) {
-        D_80027784->control |= 0x10000;
-        D_80027784->control &= ~0x00300;
+    if ((featureFlags & 0x0040) != 0) {
+        gOsViContext->control |= 0x10000;
+        gOsViContext->control &= ~0x00300;
     }
 
-    if ((func & 0x0080) != 0) {
-        D_80027784->control &= ~0x10000;
-        D_80027784->control |= D_80027784->modep->comRegs.ctrl & 0x00300;
+    if ((featureFlags & 0x0080) != 0) {
+        gOsViContext->control &= ~0x10000;
+        gOsViContext->control |= gOsViContext->modep->comRegs.ctrl & 0x00300;
     }
 
-    D_80027784->state |= 0x08;
+    gOsViContext->state |= 0x08;
 
     __osRestoreInt(saveMask);
 }

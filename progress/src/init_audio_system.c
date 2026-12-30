@@ -18,8 +18,8 @@ typedef struct { s32 maxSounds; s32 maxEvents; void *heap; u8 player[0x54]; s32 
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 pad10[8]; s16 unk18; } MusicState;
 typedef struct { f32 channelA; f32 channelB; } AudioVolumes;
 
-extern s32 D_8004AE30;
-extern s32 D_8004AEAC;
+extern s32 gAudioBankSize;
+extern s32 gAudioBankRomAddress;
 extern s32 gAudioHeap;
 extern void *D_8004DA80;
 extern MusicState gMusicState;
@@ -76,8 +76,8 @@ void init_audio_system(void) {
     audioConfig.maxACMDSize = 0x600;
     audio_manager_init(&synConfig, 0x7A, &audioConfig);
     D_8004DAD8 = 0;
-    audioBankBuffer = func_8010670C(D_8004AE30, 0);
-    stream_set_offset(audioBankBuffer, D_8004AEAC);
+    audioBankBuffer = func_8010670C(gAudioBankSize, 0);
+    stream_set_offset(audioBankBuffer, gAudioBankRomAddress);
     bankHeader = *(void ***)((u8 *)audioBankBuffer + 4);
     bankValue = *(s32 *)((u8 *)bankHeader[1] + 0xC);
     D_8004DA80 = bankHeader;

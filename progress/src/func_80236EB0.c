@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80236B20(s32);                             /* extern */
-M2C_UNK func_80236B64(s32);                         /* extern */
+M2C_UNK apply_light_to_vertices(s32);                         /* extern */
 M2C_UNK func_80236DB8();                            /* extern */
 
 void func_80236EB0(s32 arg0) {
     func_80236DB8();
     if (func_80236B20(arg0) != 0) {
-        func_80236B64(arg0);
+        apply_light_to_vertices(arg0);
     }
 }
 

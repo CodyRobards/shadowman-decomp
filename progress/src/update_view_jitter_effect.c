@@ -13,10 +13,10 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-f32 randomOffset(f32); s32 finish_expired_effect(void*); s32 update_effect(); s32 func_802A7E94(void*,s32*,f32,s32,s32,s32,s32);
+f32 randomOffset(f32); s32 finish_expired_effect(void*); s32 update_effect(); s32 spawn_child_effect_with_fields(void*,s32*,f32,s32,s32,s32,s32);
 extern s32 gParticleVelBase; extern void *gView; extern s32 gEffectFrameTimes;
 typedef struct {f32 x,y,z;} R;
-void func_802B4E28(void *arg0) {
+void update_view_jitter_effect(void *arg0) {
 s32 *base; f32 temp_f0,temp_f20,temp_f21,temp_f22,temp_f22_2,temp_f2,temp_f5; void *temp_v0; f32 temp;
 do { update_effect(); } while (0);
 temp_v0=(void*)0x210000;
@@ -31,7 +31,7 @@ temp=*(f32*)((s8*)arg0+0x30);
 temp_f5=*(f32*)((s8*)arg0+0x2c);
 temp_f2=*(f32*)0x216ABC;
 temp_f22_2=temp_f22/temp_f5; base=&gParticleVelBase;
-func_802A7E94((s8*)arg0+0x54,base,temp_f21-((temp/temp_f5)*temp_f21),(!(temp_f2<=temp_f22_2))?(s32)temp_f22_2:(s32)((s32)(temp_f22_2-temp_f2)|0x80000000),1,0x21,0);
+spawn_child_effect_with_fields((s8*)arg0+0x54,base,temp_f21-((temp/temp_f5)*temp_f21),(!(temp_f2<=temp_f22_2))?(s32)temp_f22_2:(s32)((s32)(temp_f22_2-temp_f2)|0x80000000),1,0x21,0);
 temp_f0=*(f32*)((s8*)arg0+0x30)-*(f32*)((s8*)&gEffectDelta);
 *(f32*)((s8*)arg0+0x30)=temp_f0;
 if(temp_f0<=0.0f) *(f32*)((s8*)arg0+0x30)=0.0f;

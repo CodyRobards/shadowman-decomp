@@ -1,5 +1,5 @@
 s32 func_80236B20(void *);
-void func_80236B64(void *);
+void apply_light_to_vertices(void *);
 extern u16 D_80052776;
 extern f32 D_00202400;
 
@@ -22,7 +22,7 @@ void func_80236EEC(void *arg0) {
         *(f32 *)((u8 *)arg0 + 0x18) = (f32)((s32)(*(u8 *)(*(u8 **)((u8 *)arg0 + 0x44) + idx) - 0x30)) * *(f32 *)0x202400;
     }
     if (func_80236B20(arg0) != 0) {
-        func_80236B64(arg0);
+        apply_light_to_vertices(arg0);
     }
 }
 

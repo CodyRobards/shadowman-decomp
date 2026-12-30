@@ -25,8 +25,8 @@ extern u16 *menuAssetBase;
 extern s8 gCurrentViewChanged;
 extern s32 gFrameBufferIndex;
 extern s32 gDefaultListHead;
-extern u8 D_8004ADF8[];
-extern u8 D_8004AE08[];
+extern u8 gGameArchive[];
+extern u8 gMenuArchive[];
 extern s8 D_8004DF42;
 extern void *gCurrentView;
 extern u8 D_80059640;
@@ -66,15 +66,15 @@ void open_menu_over_current_frame(void) {
     gCurrentViewChanged = 1;
     gCurrentView = D_228904;
     flush_menu_backdrop_cache();
-    gMenuAssetRoot = load_and_fixup_asset(D_8004ADF8, 1, &relocBases);
+    gMenuAssetRoot = load_and_fixup_asset(gGameArchive, 1, &relocBases);
     if (gMenuAssetRoot == NULL) {
         gCurrentViewChanged = 1;
         gCurrentView = gPreviousView;
     }
     open_menu_screen(gMenuAssetRoot->mid);
     D_80059640 = gSceneObjectId;
-    gIconIds = alloc_zeroed_memory(asset_length(D_8004AE08, 4));
-    func_8022EFF4(D_8004AE08, 4, gIconIds);
+    gIconIds = alloc_zeroed_memory(asset_length(gMenuArchive, 4));
+    func_8022EFF4(gMenuArchive, 4, gIconIds);
     if (flag_is_set(0xA3) != 0) {
         gMenuAssetRoot->mid->ent->flags |= 0x80;
     }
