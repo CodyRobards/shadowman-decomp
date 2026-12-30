@@ -165666,60 +165666,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4b3f192434816a85e06b21dbf9f5eb6f8ae5113e3239ca1378fa366250fe46f3:2eeb7cac97f3bcba04192deafebe43e408c066a0879597920316f63218c42cbf"
  },
  {
-  "function": "pull_aux_bus_sources",
-  "text": "Inherited machine draft compiles at current score 2575, 49 instructions vs target 55. Four independent local repair variants (pointer_local_merge and parameter integer type tweaks) all unchanged. Target saves $s4/$s3/$s5 early, uses $a2 as moving descriptor pointer and $v0 as count for blez. Target exact descriptor sequence: load arg4, move to v0, increment a2 by 8, store first constant; sll v1,s3,1; store; move v0,a2; store second constant and size; load count; blez v0 exit with a2 +=8 delay. Loop preserves v0 across callback by stack store at sp+0x10, calls via vtable offset 4, then reloads count and compares. Existing source miscasts arg4 pointer arithmetic and uses incorrect local/register lifetimes; broad CFG and allocation mismatch remains.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796277512.2940676,
-  "score_before": 2575,
-  "score_after": 2575,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "pull_aux_bus_sources",
-  "text": "Best revision f58e33fd5a052d5e7bbe scores 1790 (was 2575). Typed rewrite: u32 *d stores d[0..3], cur = arg4+16, loop calls DrawFn from *(*obj+4) with cur as 5th arg. 060b04d5df2ab42c6ce8 (split stores via e=d+2) same 1790, different order. Remaining diff: target keeps moving descriptor pointer in $a2 and spills it to 0x10($sp) before each jalr, and computes the initial stores in a different order. Next step: try writing the loop with the 5th argument stored from a local that is spilled before the call.\nTyped rewrite with u32 descriptor stores and function-pointer loop; split-store variant\n2575 -> 1790; split-store variant unchanged at 1790",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277660.9968374,
-  "score_before": 2575,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "pull_aux_bus_sources",
-  "text": "Best revision f58e33fd5a052d5e7bbe scores 1790 (target 55 insns, candidate 51). Re-compiled the saved source this session: same 1790, same diff; the source was already reached twice, so no new information. Remaining diff: target first stores $s2/$s3/$s4/$s5 and moves $a0 into $s2 three times, uses $a2 as a moving descriptor pointer (addiu by 8 twice) and spills it to 0x10($sp) before each jalr; candidate instead uses a separate cur pointer ($a1 = v0+0x10) and blez on a reloaded count. Next step: write the descriptor stores and loop so that the moving pointer is a u32 local incremented by 8 in place (cur += 8 after each store pair), and keep the loop count loaded from arg0+0x14 into a saved register.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796278753.7510107,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "pull_aux_bus_sources",
-  "text": "(claude-haiku-low-38) Tried cur = d + 4 as u32* with the cursor reassigned from fn() return. Score unchanged at 1790 (same diff as saved best; the first mismatch is the arg-spill order around 0x20($sp)/0x30($sp)). Still open: the target keeps the descriptor pointer in $a2 and advances it by 8 twice. Next step (untested): hold the cursor in a separate local advanced by +8 after each store pair, so it lives in $a2 across the jalr.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796279350.7119176,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "pull_aux_bus_sources",
-  "text": "(claude-haiku-low-38) The saved C loads the callback as *(obj) + 4 (two-level deref). The target does lw obj from *list, then lw 4(obj), so the callback is *(DrawFn *)((u8 *)obj + 4). That change alone scored 1840 (worse than 1790) because the loop's register/order layout also changed. Next step (untested): combine the fn-load fix with the cursor kept in a separate local advanced by 8 after each store pair, so the cursor stays in $a2 across the loop.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796279388.5746415,
-  "score_before": 1790,
-  "score_after": 1790,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
-  "function": "pull_aux_bus_sources",
-  "text": "polish_function rejected local renames for this function (kept in a file with thousands of preceding declaration lines); renamed only the function and added the description. PC check with equivalent standalone typedefs: 0 errors/warnings. No pointer/integer casts to fix here (busVoid/filter is cast to ALAuxBus* as matched).",
-  "by": "opencode-muse-ember-1.1-6",
-  "created_at": 1798660919.5143015,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:37d0007be470f2eb39e429df4dbba3c97f0dd535e9c42a9e9c08a5681e51f8c6:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
- },
- {
   "function": "setup_save_menu_screen_item_table",
   "text": "PC check: 0 errors, 10 pointer-size warnings from the (int)(char *) casts storing saveDataBase offsets into the int gSaveMenuItemTable. Casts kept verbatim for the SN64 match (siblings setup_save_menu_item_entries/setup_save_menu_item_table do the same); on a 64-bit PC make the table uintptr_t[] and drop the casts. fix_for_pc was refused (no PC baseline compiled yet: run Compile for PC in Port readiness first), so the uintptr_t form is unverified against the console build. D_8007DB68 kept as its own symbol (pointer slot to the save-data driver) per project convention \u2014 other functions declare the same address as s32[]/neighbours, folding would shift codegen.",
   "by": "opencode-muse-ember-1.1-3",
@@ -165944,5 +165890,59 @@
   "score_before": 220,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:916cbf1b7756476e5c24ebd7de855f0083105035dca7c943c0df13dac382a623"
+ },
+ {
+  "function": "pull_aux_bus_sources",
+  "text": "Inherited machine draft compiles at current score 2575, 49 instructions vs target 55. Four independent local repair variants (pointer_local_merge and parameter integer type tweaks) all unchanged. Target saves $s4/$s3/$s5 early, uses $a2 as moving descriptor pointer and $v0 as count for blez. Target exact descriptor sequence: load arg4, move to v0, increment a2 by 8, store first constant; sll v1,s3,1; store; move v0,a2; store second constant and size; load count; blez v0 exit with a2 +=8 delay. Loop preserves v0 across callback by stack store at sp+0x10, calls via vtable offset 4, then reloads count and compares. Existing source miscasts arg4 pointer arithmetic and uses incorrect local/register lifetimes; broad CFG and allocation mismatch remains.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796277512.2940676,
+  "score_before": 2575,
+  "score_after": 2575,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
+ },
+ {
+  "function": "pull_aux_bus_sources",
+  "text": "Best revision f58e33fd5a052d5e7bbe scores 1790 (was 2575). Typed rewrite: u32 *d stores d[0..3], cur = arg4+16, loop calls DrawFn from *(*obj+4) with cur as 5th arg. 060b04d5df2ab42c6ce8 (split stores via e=d+2) same 1790, different order. Remaining diff: target keeps moving descriptor pointer in $a2 and spills it to 0x10($sp) before each jalr, and computes the initial stores in a different order. Next step: try writing the loop with the 5th argument stored from a local that is spilled before the call.\nTyped rewrite with u32 descriptor stores and function-pointer loop; split-store variant\n2575 -> 1790; split-store variant unchanged at 1790",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796277660.9968374,
+  "score_before": 2575,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
+ },
+ {
+  "function": "pull_aux_bus_sources",
+  "text": "Best revision f58e33fd5a052d5e7bbe scores 1790 (target 55 insns, candidate 51). Re-compiled the saved source this session: same 1790, same diff; the source was already reached twice, so no new information. Remaining diff: target first stores $s2/$s3/$s4/$s5 and moves $a0 into $s2 three times, uses $a2 as a moving descriptor pointer (addiu by 8 twice) and spills it to 0x10($sp) before each jalr; candidate instead uses a separate cur pointer ($a1 = v0+0x10) and blez on a reloaded count. Next step: write the descriptor stores and loop so that the moving pointer is a u32 local incremented by 8 in place (cur += 8 after each store pair), and keep the loop count loaded from arg0+0x14 into a saved register.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796278753.7510107,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
+ },
+ {
+  "function": "pull_aux_bus_sources",
+  "text": "(claude-haiku-low-38) Tried cur = d + 4 as u32* with the cursor reassigned from fn() return. Score unchanged at 1790 (same diff as saved best; the first mismatch is the arg-spill order around 0x20($sp)/0x30($sp)). Still open: the target keeps the descriptor pointer in $a2 and advances it by 8 twice. Next step (untested): hold the cursor in a separate local advanced by +8 after each store pair, so it lives in $a2 across the jalr.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796279350.7119176,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
+ },
+ {
+  "function": "pull_aux_bus_sources",
+  "text": "(claude-haiku-low-38) The saved C loads the callback as *(obj) + 4 (two-level deref). The target does lw obj from *list, then lw 4(obj), so the callback is *(DrawFn *)((u8 *)obj + 4). That change alone scored 1840 (worse than 1790) because the loop's register/order layout also changed. Next step (untested): combine the fn-load fix with the cursor kept in a separate local advanced by 8 after each store pair, so the cursor stays in $a2 across the loop.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796279388.5746415,
+  "score_before": 1790,
+  "score_after": 1790,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
+ },
+ {
+  "function": "pull_aux_bus_sources",
+  "text": "polish_function rejected local renames for this function (kept in a file with thousands of preceding declaration lines); renamed only the function and added the description. PC check with equivalent standalone typedefs: 0 errors/warnings. No pointer/integer casts to fix here (busVoid/filter is cast to ALAuxBus* as matched).",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798660919.5143015,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:37d0007be470f2eb39e429df4dbba3c97f0dd535e9c42a9e9c08a5681e51f8c6:c317f2c1ababfbc7e0ce40d9970c96761e54681df2908a6715df7e566a23fe20"
  }
 ]
