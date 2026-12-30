@@ -2,38 +2,33 @@ typedef struct { f32 x, y, z; s32 flags; } XVtx;
 typedef struct { s16 x, y, z; } SVtx;
 typedef struct { u8 pad0[0x3C]; f32 m[3][3]; f32 t[3]; u8 pad6C[0x60]; f32 sx; u8 padD0[4]; f32 sy; u8 padD8[8]; f32 ox; f32 oy; u8 padE8[0x1C]; f32 aspect; } XView;
 typedef struct { u8 pad0[0x18]; SVtx *verts; } XModel;
-extern XView *gView;
-extern SVtx *gTransitionPositions;
-extern XVtx *gTransitionPoints;
+extern XView *D_8005EA2C;
+extern SVtx *D_800619D4;
+extern XVtx *D_800619D8;
 
-/**
- * Transforms count s16 model vertices starting at first by the view matrix into the transition point
- * array, optionally projecting them to screen positions and computing frustum clip flags per vertex.
- * Returns 0 if every vertex is clipped, 1 if all are inside, and 2 if the range is partially clipped.
- */
-s32 transform_and_project_vertices(XModel *model, u16 first, u16 count, u8 project)
+s32 func_802249B0(XModel *model, u16 first, u16 count, u8 project)
 {
-    XVtx *transformed = gTransitionPoints;
-    XView *view = gView;
+    XVtx *out = D_800619D8;
+    XView *view = D_8005EA2C;
     SVtx *v = &model->verts[first];
     f32 aspect = view->aspect;
     f32 (*m)[3] = view->m;
     f32 m00 = m[0][0], m01 = m[0][1], m02 = m[0][2], tx = m[3][0];
     f32 m10 = m[1][0], m11 = m[1][1], m12 = m[1][2], ty = m[3][1];
     f32 m20 = m[2][0], m21 = m[2][1], m22 = m[2][2], tz = m[3][2];
-    s16 orFlags = 0;
+    s16 orF = 0;
     s32 i, f;
     f32 vx, vy, vz, x, y, z;
 
     if (project) {
-        s16 andFlags = 0xFF;
-        SVtx *screenVerts = gTransitionPositions;
+        s16 andF = 0xFF;
+        SVtx *scr = D_800619D4;
         f32 sx = view->sx;
         f32 sy = view->sy;
         f32 ox = view->ox;
         f32 oy = view->oy;
 
-        for (i = 0; i < count; i++, v++, transformed++, screenVerts++) {
+        for (i = 0; i < count; i++, v++, out++, scr++) {
             vx = v->x;
             vy = v->y;
             vz = v->z;
@@ -45,24 +40,24 @@ s32 transform_and_project_vertices(XModel *model, u16 first, u16 count, u8 proje
             y = vx * m10 + vy * m11 + vz * m12 + ty;
             if (z < y) f |= 8;
             if (y < -z) f |= 4;
-            andFlags &= f;
-            orFlags |= f;
+            andF &= f;
+            orF |= f;
             y *= aspect;
-            transformed->x = x;
-            transformed->y = y;
-            transformed->z = z;
-            transformed->flags = f;
+            out->x = x;
+            out->y = y;
+            out->z = z;
+            out->flags = f;
             if (z < 1.0f) z = 0.0f;
             else z = 1.0f / z;
-            screenVerts->x = x * sx * z + ox;
-            screenVerts->y = y * sy * z + oy;
-            screenVerts->z = z;
+            scr->x = x * sx * z + ox;
+            scr->y = y * sy * z + oy;
+            scr->z = z;
         }
-        if (andFlags) return 0;
-        if (!orFlags) return 1;
+        if (andF) return 0;
+        if (!orF) return 1;
         return 2;
     }
-    for (i = 0; i < count; i++, v++, transformed++) {
+    for (i = 0; i < count; i++, v++, out++) {
         vx = v->x;
         vy = v->y;
         vz = v->z;
@@ -70,10 +65,10 @@ s32 transform_and_project_vertices(XModel *model, u16 first, u16 count, u8 proje
         y = vx * m10 + vy * m11 + vz * m12 + ty;
         z = vx * m20 + vy * m21 + vz * m22 + tz;
         y *= aspect;
-        transformed->x = x;
-        transformed->y = y;
-        transformed->z = z;
-        transformed->flags = 0;
+        out->x = x;
+        out->y = y;
+        out->z = z;
+        out->flags = 0;
     }
     return 1;
 }
