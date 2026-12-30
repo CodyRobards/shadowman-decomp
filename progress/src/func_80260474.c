@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802470A0(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK spawn_slot_actor(M2C_UNK, M2C_UNK);            /* extern */
 
 void func_80260474(void) {
-    func_802470A0(0x1D, 1);
-    func_802470A0(7, 0);
+    spawn_slot_actor(0x1D, 1);
+    spawn_slot_actor(7, 0);
 }
 

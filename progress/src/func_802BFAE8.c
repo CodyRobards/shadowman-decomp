@@ -1,4 +1,4 @@
-extern s32 D_80072C18;
+extern s32 gCameraMotionJointIndex;
 extern void *D_80075560;
 extern void *gTransitionMesh;
 inline static int inline_fn(int arg0)
@@ -19,7 +19,7 @@ void func_802BFAE8(f32 arg0_in)
     var_a2 = 0;
     row_global = &gTransitionMesh;
     arg0 = arg0_in;
-    temp_a3 = (*((s32 *) (((char *) D_80075560) + 8))) + (D_80072C18 * 0xC);
+    temp_a3 = (*((s32 *) (((char *) D_80075560) + 8))) + (gCameraMotionJointIndex * 0xC);
   }
   while (0);
   {

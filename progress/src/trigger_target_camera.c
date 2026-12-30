@@ -26,7 +26,7 @@ extern f32 fabsf(f32);
 extern f64 func_8011B670(f64, f64);
 extern void func_8022B090(void);
 extern s32 func_8022B588(void *);
-extern void func_8023B094(void *);
+extern void update_object_rotation_matrix(void *);
 extern void func_8023CEE0(void *, void *);
 extern void func_80262ED8(void);
 extern s32 gCameraSnapFrames;
@@ -105,7 +105,7 @@ void trigger_target_camera(Arg802C1034 *arg0) {
         if (D_8004567C == 0x221) {
             cam->pos.x = o->pos.x + off.x;
             cam->pos.z = o->pos.z + off.z;
-            func_8023B094(cam);
+            update_object_rotation_matrix(cam);
             func_8023CEE0(cam, gCameraMotion);
             D_80030E34 = 8;
         } else {
@@ -117,7 +117,7 @@ void trigger_target_camera(Arg802C1034 *arg0) {
             d.z = o->z - cam->pos.z;
             cam->rotY = func_8011B670(d.x, d.z) * *(f64 *)0x218298;
             cam->rotY = cam->rotY + D_8007BDA0;
-            func_8023B094(cam);
+            update_object_rotation_matrix(cam);
             func_8023CEE0(cam, gCameraMotion);
         }
         func_80262ED8();

@@ -9,7 +9,7 @@ s32 func_802422FC();
 s32 func_802429C0();
 s32 func_80242A20();
 s32 func_80242B40();
-s32 func_80260CA0();
+s32 load_level_object_records();
 s32 func_80260E74();
 s32 init_viewports_and_camera_ranges();
 s32 func_80268840();
@@ -90,7 +90,7 @@ void load_level(s32 levelId) {
     func_802429C0();
     set_level_spawn_data();
     if (gLevels[levelId].unk1A != -1 && (D_8002C0F0 & 0x20)) {
-        func_80260CA0(gLevels[levelId].unkC, gLevels[levelId].unk1A);
+        load_level_object_records(gLevels[levelId].unkC, gLevels[levelId].unk1A);
     }
     func_802D0850(D_209F38);
     if (gLevels[levelId].unk1C != -1) {

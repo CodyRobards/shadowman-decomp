@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 void *func_801088D4();                              /* extern */
 M2C_UNK sendMessage(M2C_UNK *, void *, M2C_UNK);  /* extern */
-extern M2C_UNK D_8004DF20;
+extern M2C_UNK gAudioMesgQueue;
 
 void func_80108AAC(s16 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
@@ -27,7 +27,7 @@ void func_80108AAC(s16 arg0, s32 arg1, s32 arg2) {
             M2C_FIELD(temp_v0, s8 *, 0xA) = arg1;
             M2C_FIELD(temp_v0, s16 *, 0xC) = arg0;
             M2C_FIELD(temp_v0, s16 *, 0xE) = arg2;
-            sendMessage(&D_8004DF20, temp_v0, 1);
+            sendMessage(&gAudioMesgQueue, temp_v0, 1);
         }
     }
 }

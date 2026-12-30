@@ -17,7 +17,7 @@ s32 build_view_matrix(s32, f32 *);
 void *alloc_fixed_matrix(void);
 void convert_float_matrix_to_fixed(f32 *, void *);
 Gfx_802245B8 *alloc_display_list(s32);
-Gfx_802245B8 *func_80238A54(Gfx_802245B8 *, f32 *);
+Gfx_802245B8 *emit_light_commands(Gfx_802245B8 *, f32 *);
 void func_802255D4(u16);
 void func_80225660(u16);
 void func_802256EC(u16);
@@ -55,7 +55,7 @@ void build_and_enqueue_model_display_list(void *unused, Obj_802245B8 *modelObj) 
         if (modelDisplayList == 0) {
             return;
         }
-        dlWritePos = func_80238A54(modelDisplayList, combinedMatrix);
+        dlWritePos = emit_light_commands(modelDisplayList, combinedMatrix);
         setOtherModeA = 0x38;
     } else {
         modelDisplayList = alloc_display_list(4);

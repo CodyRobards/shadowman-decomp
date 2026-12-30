@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK sendMessage(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_8001E5A8;
-extern M2C_UNK D_8004DF20;
+extern M2C_UNK gAudioMesgQueue;
 
 void waitPiDmaDone(void) {
-    sendMessage(&D_8004DF20, &D_8001E5A8, 1);
+    sendMessage(&gAudioMesgQueue, &D_8001E5A8, 1);
 }

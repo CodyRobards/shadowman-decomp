@@ -90,7 +90,7 @@ extern CameraMotionView gCameraMotion;
 extern ContactSlotsView gContacts;
 extern s32 D_80044F60;
 extern CameraSweepView gCameraSweep;
-extern s32 D_80072C18;
+extern s32 gCameraMotionJointIndex;
 extern CameraView gCamera;
 extern s32 gUnderwater;
 extern f32 D_8007BDDC;
@@ -158,7 +158,7 @@ void prepare_camera_contact_query(void)
     D_8007BED4 = 0;
     if (!((gUnderwater == 0) && !(motion->motionModeFlags & 4))) {
         contacts->slot11Enabled = 1;
-        targetBase = (void *)((D_80072C18 << 6) + motion->cameraTargetTable);
+        targetBase = (void *)((gCameraMotionJointIndex << 6) + motion->cameraTargetTable);
         targetOffset[0] = ((f32 *)targetBase)[9] - gCamera.positionX;
         targetOffset[1] = ((f32 *)targetBase)[10] - gCamera.positionY;
         targetOffset[2] = ((f32 *)targetBase)[11] - gCamera.positionZ;

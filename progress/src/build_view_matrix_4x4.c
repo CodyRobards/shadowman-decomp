@@ -1,6 +1,6 @@
 extern void *gView;
 
-void func_80222860(void *arg0, void *arg1) {
+void build_view_matrix_4x4(void *arg0, void *arg1) {
     char *a = (char *)arg0;
     char *b = (char *)arg1;
     f32 t;

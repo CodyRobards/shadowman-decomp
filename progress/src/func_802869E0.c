@@ -55,7 +55,7 @@ void func_8010D1A0(Boss *);
 void *pick_random_candidate_entry(Boss *, void **, s32);
 void func_8010D9EC(Anim *, Boss *);
 void func_8010E7D8(Boss *, void *);
-void func_8023B094(Obj *);
+void update_object_rotation_matrix(Obj *);
 s32 flag_is_set(s32);
 u8 func_8026F8FC(void);
 void set_actor_state(u8);
@@ -120,7 +120,7 @@ void func_802869E0(void)
     gBody->vel->c = 0;
     gBody->vel->e = 0;
     gBody->vel->g = 0;
-    func_8023B094(gBody);
+    update_object_rotation_matrix(gBody);
     D_8007B1E0 = make_pointer_from_halves(gActor->field94, gActor->field92);
     D_8007B1E0->field20 = 0.8f;
     gActor->flags &= ~0x10;

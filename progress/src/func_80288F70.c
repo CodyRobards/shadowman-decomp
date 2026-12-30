@@ -56,7 +56,7 @@ s32 play_actor_anim(s32, s32);
 s32 force_play_actor_anim(s32, s32);
 s32 try_start_actor_attack(f32, s32);
 s32 actor_try_start_attack(s32, s32);
-s32 func_802725CC(s32);
+s32 try_commit_actor_attack(s32);
 s32 func_80275C34(s32, s32);
 void func_80270430(s32);
 void func_80274F0C(s32, f32);
@@ -137,7 +137,7 @@ void func_80288F70(void) {
         arg2 = *(s32 *)&first->unk10;
         actor->unk44 = flags & ~0x8000;
         if ((u8)actor_try_start_attack(arg1, arg2) == 1 ||
-            (u8)func_802725CC(6) == 1) {
+            (u8)try_commit_actor_attack(6) == 1) {
             break;
         }
         if ((u8)func_80275C34(9, 0x4B) == 1) {
@@ -241,7 +241,7 @@ void func_80288F70(void) {
     case 19:
         gActor->unk3C = 4;
         if ((u8)try_record_actor_aim(2, speed) == 1 ||
-            (u8)func_802725CC(6) == 1) {
+            (u8)try_commit_actor_attack(6) == 1) {
             break;
         }
         ((s32 (*)(s32, f32))actor_try_start_attack)(7, D_00212078[gActor->unk40].unk10);

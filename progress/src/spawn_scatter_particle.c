@@ -26,7 +26,13 @@ typedef struct {
 
 Rec *spawn_particle(void *, s32, s32 *);
 
-Rec *spawn_scatter_particle(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) {
+/**
+ * Spawns one scatter particle at position (jittered by up to 1.2 units): the direction vector is
+ * rotated by random angles, scaled by 0.8-1.0, and stored as its velocity. Sets the particle kind to
+ * 7, default lifetime/size fields, directionScale at +0x5C, particleSize in both size fields, and
+ * kindFlag at +0x72. Returns the particle, or NULL if spawn_particle failed.
+ */
+Rec *spawn_scatter_particle(f32 *position, f32 *direction, f32 directionScale, f32 particleSize, s32 kindFlag) {
     f32 in[3];
     f32 out[3];
     f32 m[11];
@@ -34,7 +40,7 @@ Rec *spawn_scatter_particle(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) 
     f32 x, y, z;
     f32 scale;
 
-    r = spawn_particle(arg0, 0, &D_80036D98);
+    r = spawn_particle(position, 0, &D_80036D98);
     if (r != 0) {
         r->f6C = 7; r->f50 = r->f54 = 15.0f; r->f58 = 2.0f; r->fC = r->f4C = 48.0f;
         r->f0 += randomOffset(1.2f);
@@ -44,9 +50,9 @@ Rec *spawn_scatter_particle(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) 
         in[1] = randomOffset(40.0f);
         in[2] = 0;
         anglesToMatrix(in, m);
-        x = arg1[0];
-        y = arg1[1];
-        z = arg1[2];
+        x = direction[0];
+        y = direction[1];
+        z = direction[2];
         out[0] = x * m[0] + y * m[1] + z * m[2];
         out[1] = x * m[3] + y * m[4] + z * m[5];
         out[2] = x * m[6] + y * m[7] + z * m[8];
@@ -54,9 +60,9 @@ Rec *spawn_scatter_particle(f32 *arg0, f32 *arg1, f32 arg2, f32 arg3, s32 arg4) 
         r->f18 = out[0] * scale;
         r->f1C = out[1] * scale;
         r->f20 = out[2] * scale;
-        r->f5C = arg2;
-        r->f50 = r->f54 = arg3;
-        r->f72 = arg4;
+        r->f5C = directionScale;
+        r->f50 = r->f54 = particleSize;
+        r->f72 = kindFlag;
         r->fC = r->f4C;
     }
     return r;

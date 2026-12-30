@@ -12,7 +12,7 @@ typedef struct {
 
 Msg80108A18 *func_801088D4(void);
 void sendMessage(void *, void *, s32);
-extern s32 D_8004DF20;
+extern s32 gAudioMesgQueue;
 
 void func_80108A18(s8 arg0, s16 arg1, s8 arg2, s8 arg3, s16 arg4, f32 arg5) {
     Msg80108A18 *msg;
@@ -27,7 +27,7 @@ void func_80108A18(s8 arg0, s16 arg1, s8 arg2, s8 arg3, s16 arg4, f32 arg5) {
         msg->unkE = arg4;
         msg->unk10 = arg5;
         msg->unkC = arg1;
-        sendMessage(&D_8004DF20, msg, 1);
+        sendMessage(&gAudioMesgQueue, msg, 1);
     }
 }
 

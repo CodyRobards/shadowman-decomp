@@ -7,7 +7,7 @@ extern FrameLists gFrameDisplayLists[];
 extern s32 gFrameBufferIndex;
 extern u32 gFrameBuffers[];
 extern u32 menuAssetBase;
-extern s32 D_800591E0;
+extern s32 gPendingOtherModeLMask;
 extern GfxCmd *gDisplayListLayer0End;
 extern GfxCmd *gDisplayListPosLayer0;
 extern GfxCmd *gDisplayListLayer0Start;
@@ -21,8 +21,8 @@ extern GfxCmd *gDisplayListLayer2Start;
 /* Write one display-list command at the cursor and advance it. */
 #define GCMD(pkt, a, b) { GfxCmd *_g = (GfxCmd *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
 /* Write the 0xE2 other-mode command, picking its second word by bit 0x40
- * of D_800591E0 (the two layer modes this game switches between). */
-#define RMODE(pkt, a, b) { if (D_800591E0 & 0x40) { GCMD(pkt, 0xE200001C, a); } else { GCMD(pkt, 0xE200001C, b); } }
+ * of gPendingOtherModeLMask (the two layer modes this game switches between). */
+#define RMODE(pkt, a, b) { if (gPendingOtherModeLMask & 0x40) { GCMD(pkt, 0xE200001C, a); } else { GCMD(pkt, 0xE200001C, b); } }
 
 /**
  * Begin a frame's display lists. Called at the top of each frame, this

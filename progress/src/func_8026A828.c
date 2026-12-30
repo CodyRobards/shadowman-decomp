@@ -88,7 +88,7 @@ void func_80230D88(u16, SpawnModel **);
 void compute_shape_bounds(SpawnModel *, void *);
 SpawnNode *create_task(s32 *, SpawnObject *, s32, void *, s32);
 void *load_shape(s32, s32);
-void func_8023B094(SpawnObject *);
+void update_object_rotation_matrix(SpawnObject *);
 s32 create_model_instance(s32);
 SpawnObject *alloc_object(void);
 s32 **func_80261408(void);
@@ -247,7 +247,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     }
     compute_shape_bounds(obj->model, (u8 *)obj->model + 0xC);
     obj->unk71 = gSoundGroupIndex;
-    func_8023B094(obj);
+    update_object_rotation_matrix(obj);
     obj->node = create_task(func_80261408()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
     obj->node->definition = &D_203A10[type];
     if (resource != -1) {

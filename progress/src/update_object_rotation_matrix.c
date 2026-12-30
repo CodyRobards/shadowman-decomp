@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 build_rotation_matrix(s32, s32, s32);               /* extern */
 
-void func_8023B094(void *arg0) {
+void update_object_rotation_matrix(void *arg0) {
     f32 temp_fv0f;
 
     build_rotation_matrix(arg0 + 0x18, arg0 + 0x34, arg0 + 0x24);

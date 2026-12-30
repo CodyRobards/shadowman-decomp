@@ -22,7 +22,7 @@ typedef struct {
 s32 func_80108AAC();
 s32 func_80108B30();
 s32 playSound();
-s32 func_8023B094();
+s32 update_object_rotation_matrix();
 s32 func_8023CEE0();
 s32 start_motion();
 s32 set_slot_actor();
@@ -148,7 +148,7 @@ void update_object_trigger(Arg *ctx)
                 camera->unk24 = obj->unk24 + fwdX;
                 camera->unk2C = obj->unk2C + tmpVec[2];
                 camera->unk1C = obj->unk1C;
-                func_8023B094(&gCamera);
+                update_object_rotation_matrix(&gCamera);
                 func_8023CEE0(&gCamera, &gCameraMotion);
                 func_80262ED8();
                 start_motion(&gCamera, &gCameraMotion, 0x7E, 0xA, 0x28, 2);

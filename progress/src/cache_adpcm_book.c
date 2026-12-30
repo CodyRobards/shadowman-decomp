@@ -7,7 +7,7 @@ typedef struct Node
 } Node;
 extern Node *D_8004DAD8;
 extern s32 D_8001E5AC;
-extern s32 D_8004DA70[];
+extern s32 gAudioHeap[];
 extern Node *alloc_from_heap(s32, s32, s32 *, s32, s32);
 extern void get_dram_physical_address(void *);
 extern void invalidate_cache_range(void *, int);
@@ -41,7 +41,7 @@ void cache_adpcm_book(s32 arg0, s32 arg1)
 
   if (freeNode == NULL)
   {
-    freeNode = alloc_from_heap(0, 0, D_8004DA70, 1, 0x90);
+    freeNode = alloc_from_heap(0, 0, gAudioHeap, 1, 0x90);
     freeNode->next = D_8004DAD8;
     D_8004DAD8 = freeNode;
     D_8001E5AC += 1;

@@ -3,7 +3,7 @@ typedef struct { char pad0[0xC]; f32 x, y, z; } T568;
 extern T518 gCameraMotion;
 extern T568 gCamera;
 extern s32 D_80072BD8;
-extern s32 D_80072C18;
+extern s32 gCameraMotionJointIndex;
 void transform_motion_point(T518 *, s32, s32 *, f32 *);
 
 void func_802CCC60(void) {
@@ -15,7 +15,7 @@ void func_802CCC60(void) {
         zero[0] = 0;
         zero[1] = 0;
         zero[2] = 0;
-        transform_motion_point(&gCameraMotion, D_80072C18, zero, b);
+        transform_motion_point(&gCameraMotion, gCameraMotionJointIndex, zero, b);
         transform_motion_point(&gCameraMotion, D_80072BD8, zero, a);
         s = *(f32 *)0x218764;
         gCamera.x += (b[0] - a[0]) * s;

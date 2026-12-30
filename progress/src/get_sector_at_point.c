@@ -28,7 +28,7 @@ typedef struct {
 extern Tree_80232908 *gCurrentLevel;
 extern Vec_80232908 gLevelOrigin;
 
-s32 func_80232908(Vec_80232908 *point) {
+s32 get_sector_at_point(Vec_80232908 *point) {
     Vec_80232908 delta;
     s32 index;
     Node_80232908 *nodes;

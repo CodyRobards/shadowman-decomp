@@ -49,7 +49,7 @@ typedef struct {
 } MotionEntry;
 
 s32 flag_is_set(s32);
-void func_8023B094(void *);
+void update_object_rotation_matrix(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_8027363C(void *, s32);
 void func_80273BCC(void);
@@ -103,7 +103,7 @@ void start_current_body_motion(MotionEntry *entry) {
         D_8007B0B4->position = childActor->position;
         D_8007B0B4->homePosition = childActor->position;
         D_8007B0B4->rotation = childActor->rotation;
-        func_8023B094(D_8007B0B4);
+        update_object_rotation_matrix(D_8007B0B4);
         gBody = D_8007B0B4;
         gActor = D_8007B0B0;
         func_80273BCC();
@@ -111,7 +111,7 @@ void start_current_body_motion(MotionEntry *entry) {
         body->subObj->fC = 0;
         body->subObj->fE = 0;
         body->subObj->f10 = 0;
-        func_8023B094(body);
+        update_object_rotation_matrix(body);
         D_8007B0B0->stateA6 = 0x8C;
         D_8007B0B0->subState9A = 1;
         break;
@@ -129,14 +129,14 @@ void start_current_body_motion(MotionEntry *entry) {
         D_8007B0B4->position = spawnPos;
         D_8007B0B4->homePosition = spawnPos;
         D_8007B0B4->rotation = spawnRot;
-        func_8023B094(D_8007B0B4);
+        update_object_rotation_matrix(D_8007B0B4);
         body = D_8007B0B4;
         body->subObj->fC = 0;
         gBody = body;
         body->subObj->fE = 0;
         gActor = D_8007B0B0;
         body->subObj->f10 = 0;
-        func_8023B094(body);
+        update_object_rotation_matrix(body);
         D_8007B0B0->stateA6 = 0x8C;
         D_8007B0B0->subState9A = 2;
         if (D_8007B0B4->teamId != 8) {

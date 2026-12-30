@@ -16,14 +16,14 @@ M2C_UNK setup_camera_object_and_textures(M2C_UNK);                     /* extern
 M2C_UNK restore_default_camera_pointers();                            /* extern */
 extern s32 D_8004563C;
 extern s8 D_8007BD98;
-extern s8 D_8007BDF8;
+extern s8 gCameraObjectEnabled;
 
 void func_802BFA9C(void) {
     if (D_8004563C < 3) {
         D_8007BD98 = 1;
         restore_default_camera_pointers();
         setup_camera_object_and_textures(0);
-        D_8007BDF8 = 1;
+        gCameraObjectEnabled = 1;
     }
 }
 

@@ -2,7 +2,7 @@ s32 func_80103480(void *, void *, s32);
 void func_801133B0(void *, void *, void *);
 void func_8011360C(void *);
 void convert_float_matrix_to_fixed(void *, void *);
-void func_80222860(void *, void *);
+void build_view_matrix_4x4(void *, void *);
 extern s32 gFrameBufferIndex;
 extern char D_80052780[];
 extern char D_800538C8[];
@@ -33,7 +33,7 @@ void func_8021F064(void) {
     func_8011360C(&sp10);
     sp10.unk_28 = *(f32 *)0x2000B0;
     convert_float_matrix_to_fixed(&sp10, D_80058E68);
-    func_80222860(gView + 0x3C, &sp10);
+    build_view_matrix_4x4(gView + 0x3C, &sp10);
     func_80103480(D_80058EA8, &sp10, 0x40);
     sp10.unk_30[0] = *(f32 *)(gView + 0x60);
     sp10.unk_30[1] = *(f32 *)(gView + 0x64) * *(f32 *)(gView + 0x104);

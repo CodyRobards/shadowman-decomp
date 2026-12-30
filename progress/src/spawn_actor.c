@@ -85,7 +85,7 @@ s32 randomNext(void);
 s32 func_8021DD0C(s32, s16);
 void *create_task(s32, void *, s32, void *, s32);
 void *load_shape(s32, s32);
-void func_8023B094(void *);
+void update_object_rotation_matrix(void *);
 void *create_model_instance(void *);
 Obj2830 *alloc_object(void);
 void *func_8023CA10(s32, s32);
@@ -220,7 +220,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         anim->unk3E = anim->unk48->count;
         anim->unk40 = memBlockAllocZeroed(anim->unk3E * 0x40, 2, 0);
         start_motion(obj, anim, 0, 0x14, 0, 2);
-        func_8023B094(obj);
+        update_object_rotation_matrix(obj);
         func_8023CEE0(obj, anim);
         func_8023E7C4(anim, obj);
         obj->unk0.x = obj->unk24.x;
@@ -292,7 +292,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         func_80274A3C(D_8007AFB0);
     }
     obj->unk78 = -1;
-    func_8023B094(obj);
+    update_object_rotation_matrix(obj);
     func_802BA2CC(ai, obj);
     return ai;
 }

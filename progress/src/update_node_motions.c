@@ -19,7 +19,7 @@ extern s32 D_8006A504;
 extern u8 gCamera[];
 void func_8022F9D8(AnimSeq *);
 void anglesToMatrix(f32 *, f32 *);
-void func_8023B094(void *);
+void update_object_rotation_matrix(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void tick_motion_events(MotionState *, u8 *);
 
@@ -36,7 +36,7 @@ void update_node_motions(u8 *node, MotionState *motions) {
     gBody = node;
     anglesToMatrix((f32 *)(node + 0x18), (f32 *)(node + 0x34));
     if (node == gCamera) {
-        func_8023B094(node);
+        update_object_rotation_matrix(node);
     }
     for (slot = 0; slot < 3; slot++) {
         if (motions->ids[slot] != -1) {

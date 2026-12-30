@@ -1,5 +1,5 @@
 extern u32 gDisplayListPosLayer0;
-extern u32 D_800591E0;
+extern u32 gPendingOtherModeLMask;
 
 void func_802255D4(s32 arg0) {
     u32 var_a2;
@@ -8,13 +8,13 @@ void func_802255D4(s32 arg0) {
 
     if (arg0 & 9) {
         var_a2 = 0;
-        if ((arg0 & 1) && !(D_800591E0 & 1)) {
+        if ((arg0 & 1) && !(gPendingOtherModeLMask & 1)) {
             var_a2 = 0x400;
-            D_800591E0 |= 1;
+            gPendingOtherModeLMask |= 1;
         }
-        if ((arg0 & 8) && !(D_800591E0 & 8)) {
+        if ((arg0 & 8) && !(gPendingOtherModeLMask & 8)) {
             var_a2 |= 0x20000;
-            D_800591E0 |= 8;
+            gPendingOtherModeLMask |= 8;
         }
         if (var_a2 != 0) {
             temp_v0 = gDisplayListPosLayer0;

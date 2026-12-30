@@ -7,7 +7,7 @@ typedef struct {
     s32 *cursor;
 } StreamHeader;
 extern StreamHeader D_800512D8;
-extern s16 D_80028828;
+extern s16 gStreamBitsRemaining;
 extern s16 gHuffBitBuf;
 extern s16 gHuffBitCount;
 extern s16 D_8002882E;
@@ -22,7 +22,7 @@ s32 stream_start(s32 *data, u32 clock, s32 *frames) {
     D_800512D8.unk4 = *D_800512D8.cursor++;
     D_8002882E = 0;
     gMdctTablesReady = 0;
-    D_80028828 = 0;
+    gStreamBitsRemaining = 0;
     gHuffBitBuf = 0;
     gHuffBitCount = 0;
     *frames = D_800512D8.frames;

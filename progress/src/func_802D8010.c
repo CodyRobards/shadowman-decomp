@@ -5,7 +5,7 @@ extern char D_25C440[];
 extern char D_2D810C[];
 extern s8 gCurrentViewChanged;
 extern char *gCurrentView;
-extern s32 D_800591E0;
+extern s32 gPendingOtherModeLMask;
 extern s16 D_8007DB74;
 extern u8 gEffectState[];
 void func_8022AD94(s32);
@@ -24,7 +24,7 @@ void func_802D8010(void) {
     func_801042FC();
     build_gamma_lut();
     func_802255C0();
-    D_800591E0 &= ~0x80;
+    gPendingOtherModeLMask &= ~0x80;
     if (D_8007DB68[3] & 0x8000) {
         gCurrentViewChanged = 1;
         gCurrentView = D_2D810C;

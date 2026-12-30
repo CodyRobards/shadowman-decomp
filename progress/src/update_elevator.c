@@ -54,7 +54,7 @@ extern Position gPrevCameraPos;
 
 s32 playSound(s16, void *, s32);
 void stop_sound_voice(s32);
-void func_8023B094(void *);
+void update_object_rotation_matrix(void *);
 void func_8025D79C(s32);
 
 /**
@@ -96,7 +96,7 @@ void update_elevator(ActorNode *node)
             *delay = 0;
             break;
         }
-        func_8023B094(actor);
+        update_object_rotation_matrix(actor);
         break;
 
     case 0:

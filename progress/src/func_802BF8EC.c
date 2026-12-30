@@ -10,8 +10,8 @@ extern u8 D_2BF5B4[];
 extern u8 D_2BF78C[];
 extern void *D_80075510;
 extern u8 gCameraPos[];
-extern s32 D_8007BE14;
-extern V3 D_8007BE38;
+extern s32 gCameraObjectTextureLevel;
+extern V3 gCameraObjectOffset;
 static inline void set(V3 *a, f32 x, f32 y, f32 z) { a->x = x; a->y = y; a->z = z; }
 void func_802BF8EC(void) {
     Node *node;
@@ -20,7 +20,7 @@ void func_802BF8EC(void) {
     func_802393D4(node, D_80075510);
     obj = node->obj;
     node->func = D_2BF5B4;
-    obj->v24.x = 0.0f; obj->v24.y = 2.0f; obj->v24.z = 11.0f; obj->v18.x = 0.0f; obj->v18.y = 180.0f; obj->v18.z = 0.0f; D_8007BE14 = -1; obj->model->flags &= ~4; D_8007BE38.x = 0.0f; D_8007BE38.y = 8.0f; D_8007BE38.z = 7.0f;
+    obj->v24.x = 0.0f; obj->v24.y = 2.0f; obj->v24.z = 11.0f; obj->v18.x = 0.0f; obj->v18.y = 180.0f; obj->v18.z = 0.0f; gCameraObjectTextureLevel = -1; obj->model->flags &= ~4; gCameraObjectOffset.x = 0.0f; gCameraObjectOffset.y = 8.0f; gCameraObjectOffset.z = 7.0f;
     node = spawn_object(gCameraPos, gCameraPos - 0xC, 0x2F, 0, 0, &D_2041F8[1]);
     func_802393D4(node, D_80075510);
     obj = node->obj;

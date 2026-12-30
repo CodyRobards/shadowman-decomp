@@ -1,6 +1,6 @@
 extern s32 multiply_3x4_matrices(void *, void *, void *);
 extern void buildYawMatrix(f32);
-extern void func_8023B094(void *);
+extern void update_object_rotation_matrix(void *);
 extern void func_802685F4(void);
 extern u8 gYawMatrix[];
 extern f32 D_80044E94;
@@ -29,7 +29,7 @@ void func_802BAB68(void) {
     *(f32 *)(dst + 0x24) = d;
     *(f32 *)(dst + 0x28) = e;
     *(f32 *)(dst + 0x2C) = g;
-    func_8023B094(dst);
+    update_object_rotation_matrix(dst);
     if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
         buildYawMatrix(D_80044E94);
         temp_a0 = dst + 0x34;

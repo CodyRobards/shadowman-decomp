@@ -1,5 +1,5 @@
 s32 func_80230A3C();
-s32 func_802470A0();
+s32 spawn_slot_actor();
 s32 retire_actor();
 s32 func_8026D780();
 extern volatile long gActorSlots[];
@@ -42,7 +42,7 @@ void set_slot_actor(s32 arg0, s32 arg1)
     { u8 *bp = gActorSlots; temp_v1_3 = bp + arg1 * 0x10; }
     *((s32 *) (((char *) temp_v1_3) + 8)) = 1;
     *((s32 *) (((char *) temp_v1_3) + 4)) = arg0;
-    func_802470A0(arg0, arg1);
+    spawn_slot_actor(arg0, arg1);
     return;
   }
   { u8 *bp = (u8 *) D_80075B40; temp_s0_2 = (u16 *) (bp + arg1 * 2); }

@@ -2,7 +2,7 @@ void transformVector(f32, f32, f32, f32 *, void *);
 double fabs(double);
 typedef struct { u8 pad0[0xC]; f32 x, y, z; u8 pad18[0xC]; f32 vx, vy, vz; u8 pad30[4]; u8 mtx[0x24]; } O28CF48;
 typedef struct { u8 pad0[0x74]; f32 unk74; u8 pad78[0x26]; s16 unk9E; u8 padA0[0x10]; f32 unkB0; f32 unkB4; } P28CF48;
-void func_8023B094(O28CF48 *);
+void update_object_rotation_matrix(O28CF48 *);
 extern O28CF48 *gBody;
 extern P28CF48 *gActor;
 extern s32 D_80052770[];
@@ -20,7 +20,7 @@ void func_8028CF48(void)
     x = gBody->x;
     y = gBody->y;
     z = gBody->z;
-    func_8023B094(gBody);
+    update_object_rotation_matrix(gBody);
     side = 0.0f;
     speed = gActor->unkB0;
     {

@@ -45,7 +45,7 @@ s32 task_is_active(s32);
 void func_802601F4(s32);
 void func_802604A0(void);
 void func_8029E488(ScriptActor *);
-void func_802470A0(s32, s32);
+void spawn_slot_actor(s32, s32);
 void func_802A44F4(void);
 void retire_actor(void *);
 void func_80264698(s32);
@@ -110,7 +110,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         return cmd->next;
     }
     case 5:
-        func_802470A0(8, 0);
+        spawn_slot_actor(8, 0);
         return cmd->next;
     case 6: {
         ScriptActor *actor = gActorSlots[0].actor;
@@ -154,7 +154,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         restore_current_actor();
         return cmd->next;
     case 14:
-        func_802470A0(0x1d, 1);
+        spawn_slot_actor(0x1d, 1);
         return cmd->next;
     case 15: {
         ScriptActor *actor = gActorSlots[1].actor;

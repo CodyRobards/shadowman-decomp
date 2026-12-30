@@ -5,38 +5,46 @@ typedef struct { u8 pad[0x44]; s32 outputRate; } Synth;
 extern Synth *D_80027410;
 void update_lowpass_coefficients(LowPass *);
 
-s32 set_fx_delay_param(void *filter, s32 paramID, void *param) {
-    Fx *f = (Fx *) filter;
-    s32 p = (paramID - 2) % 8;
-    s32 s = (paramID - 2) / 8;
-    s32 val = *(s32 *) param;
+/**
+ * libaudio FX parameter handler for a delay line: paramID packs a delay section ((paramID-2)/8) and a
+ * field selector ((paramID-2)%8), and param points at the new s32 value. Cases 0/1 set the section's
+ * input/output DMA addresses (masked to 8-byte alignment), 2/3/4 set feedback/feed-forward
+ * coefficients and gain, 5 converts a resample increment in thousandths of the synth output rate, 6
+ * scales the resampler gain by the section's output-minus-input span, and 7 sets the lowpass cutoff
+ * and refreshes its coefficients. Called through the FX filter's set-param table; always returns 0.
+ */
+s32 set_fx_delay_param(void *fxFilter, s32 paramID, void *param) {
+    Fx *fx = (Fx *) fxFilter;
+    s32 paramKind = (paramID - 2) % 8;
+    s32 section = (paramID - 2) / 8;
+    s32 value = *(s32 *) param;
 
-    switch (p) {
+    switch (paramKind) {
     case 0:
-        f->delay[s].input = val & 0xFFFFFFF8;
+        fx->delay[section].input = value & 0xFFFFFFF8;
         break;
     case 1:
-        f->delay[s].output = val & 0xFFFFFFF8;
+        fx->delay[section].output = value & 0xFFFFFFF8;
         break;
     case 3:
-        f->delay[s].ffcoef = (s16) val;
+        fx->delay[section].ffcoef = (s16) value;
         break;
     case 2:
-        f->delay[s].fbcoef = (s16) val;
+        fx->delay[section].fbcoef = (s16) value;
         break;
     case 4:
-        f->delay[s].gain = (s16) val;
+        fx->delay[section].gain = (s16) value;
         break;
     case 5:
-        f->delay[s].rsinc = ((((f32) val) / 1000) * 2.0f) / D_80027410->outputRate;
+        fx->delay[section].rsinc = ((((f32) value) / 1000) * 2.0f) / D_80027410->outputRate;
         break;
     case 6:
-        f->delay[s].rsgain = (((f32) val) / 173123.404906676f) * (f->delay[s].output - f->delay[s].input);
+        fx->delay[section].rsgain = (((f32) value) / 173123.404906676f) * (fx->delay[section].output - fx->delay[section].input);
         break;
     case 7:
-        if (f->delay[s].lp) {
-            f->delay[s].lp->fc = (s16) val;
-            update_lowpass_coefficients(f->delay[s].lp);
+        if (fx->delay[section].lp) {
+            fx->delay[section].lp->fc = (s16) value;
+            update_lowpass_coefficients(fx->delay[section].lp);
         }
         break;
     }

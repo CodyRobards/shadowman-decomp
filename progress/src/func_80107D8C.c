@@ -2,7 +2,7 @@ void *func_801088D4();
 volatile unsigned short sendMessage(void *, void *, s32);
 extern s8 D_8001FDA4[];
 extern s16 D_8004DF18;
-extern s32 D_8004DF20;
+extern s32 gAudioMesgQueue;
 extern s8 D_8004E050[];
 void func_80107D8C(s32 arg0, s16 arg1, s32 arg2, s32 arg3)
 {
@@ -30,7 +30,7 @@ void func_80107D8C(s32 arg0, s16 arg1, s32 arg2, s32 arg3)
     *((s16 *) (D_8004E050 + 4)) = arg3;
     D_8004E050[3] = (s8) arg2;
     *((s16 *) (D_8004E050 + 6)) = arg0;
-    sendMessage(&D_8004DF20, temp_v0, 1);
+    sendMessage(&gAudioMesgQueue, temp_v0, 1);
   }
 }
 

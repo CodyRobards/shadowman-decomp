@@ -30,7 +30,7 @@ extern void *alloc_fixed_matrix(void);
 extern void func_8021D4DC(void);
 extern void func_8021D53C(void);
 extern void begin_frame_display_lists(void);
-extern void func_8021DFEC(void);
+extern void finish_frame_rsp_task(void);
 extern void func_8021E1B8(void);
 extern void func_8021E2EC(void);
 extern void func_8021F1E0(void);
@@ -42,7 +42,7 @@ extern void draw_centered_text(void *, char *, s32, s32, s32, s32, s32);
 extern void func_80221EF0(void);
 extern void func_802226C4(s32);
 extern void func_80222A14(void);
-extern void func_80225AF0(s32);
+extern void flush_pending_other_mode_l(s32);
 extern void func_8022D5A0(void);
 extern void func_8022FAE8(void);
 extern void func_80230AA0(void);
@@ -67,7 +67,7 @@ extern f32 D_80052780[16], D_800527C0, D_800527C4;
 extern s32 D_80053860;
 extern Gfx *gDisplayListPosLayer0, *gDisplayListPos;
 typedef struct { u8 pad0[0x40]; f32 proj[16]; u16 persp; u8 pad82[0x1806]; } Fr; extern Fr D_80053888[];
-extern s32 D_800591E0;
+extern s32 gPendingOtherModeLMask;
 extern Vec3f *gView;
 extern s32 gCameraModeIndex;
 extern DebugPlayer gCamera;
@@ -100,7 +100,7 @@ void func_8021D5A0(void)
         func_8021F1E0();
         func_80221EF0();
         D_80052760 = 0;
-        D_800591E0 &= ~0x3F;
+        gPendingOtherModeLMask &= ~0x3F;
 
         gCmd(gDisplayListPosLayer0++, 0xDE000000, (u32)&D_8002C120);
         gCmd(gDisplayListPosLayer0++, 0xDC080008, (u32)&gViewport);
@@ -132,7 +132,7 @@ void func_8021D5A0(void)
         if (gCurrentView != NULL) {
             gCurrentView();
         }
-        func_80225AF0(0x3F);
+        flush_pending_other_mode_l(0x3F);
         func_8022FAE8();
         func_80230AA0();
 
@@ -175,7 +175,7 @@ void func_8021D5A0(void)
         gCmd(gDisplayListPos++, 0xFC119623, 0xFF2FFFFF);
         build_node_display_list();
         render_sprite_queue();
-        func_8021DFEC();
+        finish_frame_rsp_task();
         func_802226C4(1);
         if (D_8002C1B8 > 0) {
             receiveMessage(&D_80053860, 0, 1);

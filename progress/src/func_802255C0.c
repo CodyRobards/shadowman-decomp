@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800591E0;
+extern s32 gPendingOtherModeLMask;
 
 void func_802255C0(void) {
-    D_800591E0 |= 0x40;
+    gPendingOtherModeLMask |= 0x40;
 }
 

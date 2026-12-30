@@ -14,7 +14,7 @@ typedef struct {
 
 extern s32 gCameraEventFlags, gSplashDone, D_80044FB8;
 extern f32 gWaterLevel;
-extern s32 gWaterFxActive, gCameraInWater, D_80072BD0, D_80072C18;
+extern s32 gWaterFxActive, gCameraInWater, D_80072BD0, gCameraMotionJointIndex;
 extern f32 D_800754F0, gCameraPosY;
 extern u8 gCameraMotion[];
 extern u16 gCameraMotionMode;
@@ -66,7 +66,7 @@ void update_water_effects(void) {
         } else {
             gSplashDone = 0;
         }
-        transform_motion_point(gCameraMotion, D_80072C18, &localOrigin, &nodePos);
+        transform_motion_point(gCameraMotion, gCameraMotionJointIndex, &localOrigin, &nodePos);
         if (nodePos.y == 0.0f && nodePos.x == 0.0f && nodePos.z == 0.0f) {
             gUnderwater = 0;
         } else if (nodePos.y < gWaterLevel - (*(const f32 *)0x20DF3C)) {

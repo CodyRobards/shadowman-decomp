@@ -14,7 +14,7 @@ typedef struct {
 typedef struct { u8 pad[0x14]; f32 dt; } Time8029798C;
 typedef struct { u8 r, g, b; } Rgb8029798C;
 extern Time8029798C gEffectState;
-extern Rgb8029798C D_80036B28;
+extern Rgb8029798C gSpriteParticleColor;
 extern s32 gLoadedObject;
 void spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, s32);
 s32 acquireObject(s32);
@@ -44,7 +44,7 @@ void func_8029798C(Obj8029798C *obj) {
     gLoadedObject = acquireObject(0x1B);
     if (gLoadedObject != 0) {
         s = *(f32 *)0x215930;
-        spawnSprite(obj->x, obj->y, obj->z, s, s, obj->size, D_80036B28.r, D_80036B28.g, D_80036B28.b, 0xFF, gLoadedObject);
+        spawnSprite(obj->x, obj->y, obj->z, s, s, obj->size, gSpriteParticleColor.r, gSpriteParticleColor.g, gSpriteParticleColor.b, 0xFF, gLoadedObject);
     }
 }
 

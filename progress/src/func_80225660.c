@@ -1,5 +1,5 @@
 extern u32 gDisplayListPos;
-extern u32 D_800591E0;
+extern u32 gPendingOtherModeLMask;
 
 void func_80225660(s32 arg0) {
     u32 var_a2;
@@ -8,13 +8,13 @@ void func_80225660(s32 arg0) {
 
     if (arg0 & 0x12) {
         var_a2 = 0;
-        if ((arg0 & 2) && !(D_800591E0 & 2)) {
+        if ((arg0 & 2) && !(gPendingOtherModeLMask & 2)) {
             var_a2 = 0x400;
-            D_800591E0 |= 2;
+            gPendingOtherModeLMask |= 2;
         }
-        if ((arg0 & 0x10) && !(D_800591E0 & 0x10)) {
+        if ((arg0 & 0x10) && !(gPendingOtherModeLMask & 0x10)) {
             var_a2 |= 0x20000;
-            D_800591E0 |= 0x10;
+            gPendingOtherModeLMask |= 0x10;
         }
         if (var_a2 != 0) {
             temp_v0 = gDisplayListPos;

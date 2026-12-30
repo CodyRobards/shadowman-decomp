@@ -1,62 +1,71 @@
-typedef union { s32 word; struct { s16 lo, hi; } h; } Range_91C;
-typedef struct { u8 pad[0xA]; s16 x, y, z, w; } Cfg_91C;
+typedef union { s32 word; struct { s16 lo, hi; } halves; } ViRange;
+typedef struct { u8 pad[0xA]; s16 x, y, z, w; } ViewportOffsets;
 typedef struct {
     u8 pad0[8];
-    s32 unk8;
+    s32 width;
     u8 padC[0x10];
-    Range_91C depth;
+    ViRange depth;
     s32 depthScale;
     u8 pad24[4];
     s32 unk28;
-    Range_91C scale0;
-    Range_91C range0;
+    ViRange scale0;
+    ViRange range0;
     u8 pad34[8];
     s32 unk3C;
-    Range_91C scale1;
-    Range_91C range1;
-} View_91C;
+    ViRange scale1;
+    ViRange range1;
+} ViModeRanges;
 extern u16 gScreenWidth, gScreenHeight;
-extern View_91C *gCurrentViMode;
-extern Cfg_91C gViewportConfig;
+extern ViModeRanges *gCurrentViMode;
+extern ViewportOffsets gViewportConfig;
 
-void recalculate_vi_mode_ranges(s32 x, s32 y, s32 z, s32 w)
+/**
+ * Recalculates the current VI mode's display/depth ranges for the screen
+ * size: combines the four caller offsets with the interpolated viewport
+ * config, shifts the depth range (by the negated x/z offsets) and the two
+ * scale ranges (by the negated y/w offsets), then derives the vertical
+ * scale from the screen height and the depth scale from the screen width,
+ * clamping each range's high end so it never exceeds its old value.
+ * Called by set_video_mode with all-zero offsets after a mode change.
+ */
+void recalculate_vi_mode_ranges(s32 xOffset, s32 yOffset, s32 zOffset, s32 wOffset)
 {
-    Range_91C r[2], old[2];
-    Range_91C d, oldD, s;
-    s32 q, n, h;
-    View_91C *p = gCurrentViMode;
+    ViRange ranges[2], oldRanges[2];
+    ViRange depthRange, oldDepthRange, scale;
+    s32 depthScale, height, width;
+    ViModeRanges *viMode = gCurrentViMode;
 
-    x = -(x + gViewportConfig.x);
-    z = -(z + gViewportConfig.z);
-    d = p->depth;
-    oldD = d;
-    old[0] = r[0] = p->range0;
-    y = -(y + gViewportConfig.y);
-    w = -(w + gViewportConfig.w);
-    h = gScreenWidth;
-    n = gScreenHeight;
-    old[1] = r[1] = p->range1;
-    s = p->scale0;
-    d.h.lo = oldD.h.lo + z / 2 - x;
-    d.h.hi = oldD.h.hi - z * 2 - x;
-    r[0].h.lo = old[0].h.lo + w / 2 - y;
-    r[0].h.hi = old[0].h.hi - w * 2 - y;
-    r[1].h.lo = old[1].h.lo + w / 2 - y;
-    r[1].h.hi = old[1].h.hi - w * 2 - y;
-    s.h.hi = ((n - 6) << 11) / (r[0].h.hi - r[0].h.lo);
-    r[0].h.hi -= 3;
-    r[1].h.hi -= 3;
-    q = (h << 10) / (d.h.hi - d.h.lo);
-    if (r[0].h.hi > old[0].h.hi) r[0].h.hi = old[0].h.hi;
-    if (r[1].h.hi > old[1].h.hi) r[1].h.hi = old[1].h.hi;
-    if (d.h.hi > oldD.h.hi) d.h.hi = oldD.h.hi;
-    p->scale0 = s;
-    p->scale1 = s;
-    p->range0 = r[0];
-    p->range1 = r[1];
-    p->unk28 = 0;
-    p->unk3C = h * 2;
-    p->unk8 = h;
-    p->depthScale = q;
-    p->depth = d;
+    xOffset = -(xOffset + gViewportConfig.x);
+    zOffset = -(zOffset + gViewportConfig.z);
+    depthRange = viMode->depth;
+    oldDepthRange = depthRange;
+    oldRanges[0] = ranges[0] = viMode->range0;
+    yOffset = -(yOffset + gViewportConfig.y);
+    wOffset = -(wOffset + gViewportConfig.w);
+    width = gScreenWidth;
+    height = gScreenHeight;
+    oldRanges[1] = ranges[1] = viMode->range1;
+    scale = viMode->scale0;
+    depthRange.halves.lo = oldDepthRange.halves.lo + zOffset / 2 - xOffset;
+    depthRange.halves.hi = oldDepthRange.halves.hi - zOffset * 2 - xOffset;
+    ranges[0].halves.lo = oldRanges[0].halves.lo + wOffset / 2 - yOffset;
+    ranges[0].halves.hi = oldRanges[0].halves.hi - wOffset * 2 - yOffset;
+    ranges[1].halves.lo = oldRanges[1].halves.lo + wOffset / 2 - yOffset;
+    ranges[1].halves.hi = oldRanges[1].halves.hi - wOffset * 2 - yOffset;
+    scale.halves.hi = ((height - 6) << 11) / (ranges[0].halves.hi - ranges[0].halves.lo);
+    ranges[0].halves.hi -= 3;
+    ranges[1].halves.hi -= 3;
+    depthScale = (width << 10) / (depthRange.halves.hi - depthRange.halves.lo);
+    if (ranges[0].halves.hi > oldRanges[0].halves.hi) ranges[0].halves.hi = oldRanges[0].halves.hi;
+    if (ranges[1].halves.hi > oldRanges[1].halves.hi) ranges[1].halves.hi = oldRanges[1].halves.hi;
+    if (depthRange.halves.hi > oldDepthRange.halves.hi) depthRange.halves.hi = oldDepthRange.halves.hi;
+    viMode->scale0 = scale;
+    viMode->scale1 = scale;
+    viMode->range0 = ranges[0];
+    viMode->range1 = ranges[1];
+    viMode->unk28 = 0;
+    viMode->unk3C = width * 2;
+    viMode->width = width;
+    viMode->depthScale = depthScale;
+    viMode->depth = depthRange;
 }

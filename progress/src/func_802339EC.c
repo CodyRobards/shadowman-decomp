@@ -21,7 +21,7 @@ typedef struct {
     u8 padE[0x14];
 } S_802339EC_entry;
 
-M2C_UNK func_80233B0C(s32);        /* extern */
+M2C_UNK compute_tree_leaf_stats(s32);        /* extern */
 extern M2C_UNK D_8005E9D0;
 extern M2C_UNK D_8005E9E8;
 extern void *gCurrentLevel;
@@ -42,7 +42,7 @@ void func_802339EC(void *arg1) {
             M2C_FIELD(&D_8005E9D0, s32 *, 0) = 0;
             M2C_FIELD(&D_8005EA00, s32 *, 0) = 0x186A0;
             M2C_FIELD(&D_8005E9E8, s32 *, 0) = 0;
-            func_80233B0C(var_s1);
+            compute_tree_leaf_stats(var_s1);
             var_s1 += 1;
             var_a1 = gCurrentLevel;
             ((S_802339EC_entry *)M2C_FIELD(var_a1, s32 *, 4))[var_idx].f6 = (u16) M2C_FIELD(&D_8005EA04, u16 *, 2);

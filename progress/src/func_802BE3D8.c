@@ -24,7 +24,7 @@ M2C_UNK pop_view_matrix(void *);                      /* extern */
 M2C_UNK multiply_3x4_matrices(void *, M2C_UNK *, void *);   /* extern */
 M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK advance_object_animation(M2C_UNK *);                   /* extern */
-M2C_UNK func_8023B094(M2C_UNK *);                   /* extern */
+M2C_UNK update_object_rotation_matrix(M2C_UNK *);                   /* extern */
 M2C_UNK func_8023CEE0(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK update_node_motions(M2C_UNK *, s32);              /* extern */
 M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
@@ -93,7 +93,7 @@ extern M2C_UNK D_8006A4F0;
 extern s32 D_8006A504;
 extern M2C_UNK gSweepState;
 extern s32 D_8006A5B8;
-extern s32 D_80072C18;
+extern s32 gCameraMotionJointIndex;
 extern s32 gUpdateFlags;
 extern M2C_UNK D_80075078;
 extern s32 gAltViewActive;
@@ -421,7 +421,7 @@ block_19:
                 D_8007BE44 = 0;
                 D_8007BE80 = temp_v1;
             }
-            func_8023B094((M2C_UNK *)&gCamera);
+            update_object_rotation_matrix((M2C_UNK *)&gCamera);
             if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0 = (u8 *)&gCamera + 0x34;
@@ -570,7 +570,7 @@ block_19:
             gCamera.position.y = (f32) (gCamera.position.y - M2C_FIELD(&gCameraOffset, f32 *, 4));
             gCamera.position.z = (f32) (gCamera.position.z - M2C_FIELD(&gCameraOffset, f32 *, 8));
             advance_object_animation((M2C_UNK *)&gCamera);
-            func_8023B094((M2C_UNK *)&gCamera);
+            update_object_rotation_matrix((M2C_UNK *)&gCamera);
             if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0_2 = (u8 *)&gCamera + 0x34;
@@ -637,7 +637,7 @@ block_19:
             if (gAltViewActive != 0) {
                 func_802A2A78();
             }
-            func_8023B094((M2C_UNK *)&gCamera);
+            update_object_rotation_matrix((M2C_UNK *)&gCamera);
             if ((gUnderwater != 0) && (D_80044E94 != 0.0f)) {
                 buildYawMatrix(D_80044E94);
                 temp_a0_3 = (u8 *)&gCamera + 0x34;
@@ -666,7 +666,7 @@ block_19:
                     }
                 }
                 if (gTransitionRadiusSq > 0.0f) {
-                    { s32 b = gCameraTargets; temp_v0_7 = (D_80072C18 << 6) + b; }
+                    { s32 b = gCameraTargets; temp_v0_7 = (gCameraMotionJointIndex << 6) + b; }
                     temp_f17_10 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m24) - M2C_FIELD(&gTransitionCenter, f32 *, 0);
                     temp_f3_7 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m28) - M2C_FIELD(&gTransitionCenter, f32 *, 4);
                     temp_f0_5 = (((Rec_func_802BE3D8_temp_v0_7 *) temp_v0_7)->m2C) - M2C_FIELD(&gTransitionCenter, f32 *, 8);

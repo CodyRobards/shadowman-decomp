@@ -81,7 +81,7 @@ void func_802917BC(void);
 void find_best_visible_node(void);
 void func_80291AC8(s32);
 u8 actor_try_start_attack(s32, s32);
-u8 func_802725CC(s32);
+u8 try_commit_actor_attack(s32);
 void play_actor_anim(s32, s32);
 void func_80270430(s32);
 void commit_actor_attack(s32);
@@ -100,7 +100,7 @@ void func_80108AAC(s32, s32, s32);
 void func_80274204(s32);
 void force_play_actor_anim(s32, s32);
 u8 begin_attack_if_in_range(s32, f32);
-void func_8023B094(void *);
+void update_object_rotation_matrix(void *);
 void update_aim_entry(s32, s32, void *, void *, void *, void *, f32);
 
 void func_80290BE0(void) {
@@ -189,7 +189,7 @@ void func_80290BE0(void) {
         if (gActor->f3C != 2 && !(u8)x && gActor->f4F == 0) {
             s = (u16)gActor->f20;
             gActor->f20 = -1;
-            if (func_802725CC(6) == 1) {
+            if (try_commit_actor_attack(6) == 1) {
                 if (gActor->f3C != 3) break;
                 func_80291AC8(-1);
                 break;
@@ -298,7 +298,7 @@ L27C:
                 if (360.0f < g) g -= 360.0f;
                 gBody->f1C = g;
                 gActor->f2C = (u32)g;
-                func_8023B094(gBody);
+                update_object_rotation_matrix(gBody);
             }
         } else {
             gActor->fC8 = 0;

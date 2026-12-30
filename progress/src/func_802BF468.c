@@ -6,7 +6,7 @@ extern E45640 D_80045640[];
 extern u8 D_8004566C[];
 extern s16 D_80044EA0[];
 extern S75568 gCamera;
-s32 func_8022C730(s16, s32, s32);
+s32 load_texture_bank(s16, s32, s32);
 s32 flag_is_set(s32);
 void func_802965A0(void);
 void func_80295D78(void);
@@ -31,7 +31,7 @@ void func_802BF468(u8 arg0) {
                 break;
             }
         }
-        gCamera.unk80 = func_8022C730(D_80044EA0[(s16)i], gCamera.unk80, 0);
+        gCamera.unk80 = load_texture_bank(D_80044EA0[(s16)i], gCamera.unk80, 0);
     }
     gCameraEventFlags = flags;
     func_802965A0();

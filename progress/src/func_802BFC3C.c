@@ -7,7 +7,7 @@ extern s32 gLevelId;
 extern u8 D_80075560[];
 extern s32 gTransitionMesh[];
 extern u8 gLevels[];
-s32 func_8022C730();
+s32 load_texture_bank();
 s32 func_8023B8B8();
 s32 func_802BF468();
 s32 func_802BFAE8(f32);
@@ -37,7 +37,7 @@ void func_802BFC3C(void) {
     func_8023B8B8(D_8004AE48, D_80045640[D_8004563C][0], D_80045640[D_8004563C][1], s1, D_80075560, 4);
     if (D_8004563C != 0) {
         s0 = s1 - 0x19;
-        s0[0x20] = func_8022C730(D_80045640[D_8004563C][2], s0[0x20], 0);
+        s0[0x20] = load_texture_bank(D_80045640[D_8004563C][2], s0[0x20], 0);
     } else {
         func_802BF468(1);
     }

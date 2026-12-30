@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK set_actor_state(s32);                         /* extern */
-s32 func_802721D8(s16);                             /* extern */
+s32 random_below(s16);                             /* extern */
 
 void func_80272314(s16 arg0, s32 arg1) {
-    if ((func_802721D8(arg0) << 0x10) == 0) {
+    if ((random_below(arg0) << 0x10) == 0) {
         set_actor_state(arg1 & 0xFF);
     }
 }

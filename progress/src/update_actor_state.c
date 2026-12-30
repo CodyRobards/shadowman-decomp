@@ -43,7 +43,7 @@ typedef struct {
 s32 playSound(s32, s32, s32, s32);
 s32 randomNext(void);
 s32 screen_fade_active(void);
-s32 func_8023B094(BodyObject *);
+s32 update_object_rotation_matrix(BodyObject *);
 s32 flag_is_set(s32);
 void apply_actor_damage(void);
 void run_actor_move_step(void);
@@ -118,7 +118,7 @@ void update_actor_state(void) {
     gBody->aimState->unkC = 0;
     gBody->aimState->unkE = 0;
     gBody->aimState->unk10 = 0;
-    func_8023B094(gBody);
+    update_object_rotation_matrix(gBody);
     switch (gActor->state) {
     case 1:
         set_actor_state(2);
@@ -151,5 +151,5 @@ void update_actor_state(void) {
         yaw -= fullTurn;
     }
     gBody->yaw = yaw;
-    func_8023B094(gBody);
+    update_object_rotation_matrix(gBody);
 }

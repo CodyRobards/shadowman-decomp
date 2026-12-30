@@ -1,22 +1,30 @@
-typedef struct { u16 unk0; u16 unk2; u8 *data; } E74;
-typedef struct { void *owner; s16 id; s16 state; u8 pad[0x18]; } E70;
-typedef struct { u8 pad0[0x2C]; s16 anim; u8 pad2E[0xA]; } E4F4;
+typedef struct { u16 link; u16 flags; u8 *data; } TextureHeapSlot;
+typedef struct { void *owner; s16 textureId; s16 state; u8 pad[0x18]; } TextureTableEntry;
+typedef struct { u8 pad00[0x2C]; s16 animId; u8 pad2E[0xA]; } CameraMotionTableEntry;
 s32 memBlockAllocZeroed();
 void clear_texture_heap_globals(void);
 extern s16 gPreloadAnimListLargeRam[];
 extern s16 gPreloadAnimListSmallRam[];
 extern u32 gRamSize;
-extern E4F4 gCameraMotionTable[];
+extern CameraMotionTableEntry gCameraMotionTable[];
 extern u8 D_8004AE48[];
-extern E70 *gTextureTable;
-extern E74 *gTextureHeapSlots;
+extern TextureTableEntry *gTextureTable;
+extern TextureHeapSlot *gTextureHeapSlots;
 extern u8 *gTextureHeapData;
 extern u16 gTextureHeapSlotCount;
 
+/* Boot-time texture heap setup, called during early init. Clears the old
+ * globals, then sizes the heap by RAM: more than 4 MB gets 0x600 256-byte
+ * slots instead of 0x300. It allocates the slot array, the data block
+ * carved into one 256-byte chunk per slot, and the 0x76C-entry texture
+ * table, then pre-registers every animation from the RAM-size-dependent
+ * preload list (a -1-terminated list of gCameraMotionTable indices) so
+ * its texture id is already in the table with state 4. The owner value
+ * D_8004AE48 is the tag pre-registered entries carry. */
 void init_texture_heap(void) {
-    u32 i;
-    s16 *list;
-    s32 j;
+    u32 index;
+    s16 *preloadList;
+    s32 listPos;
 
     clear_texture_heap_globals();
     if (gRamSize > 0x400000) {
@@ -24,44 +32,44 @@ void init_texture_heap(void) {
     } else {
         gTextureHeapSlotCount = 0x300;
     }
-    gTextureHeapSlots = (E74 *)memBlockAllocZeroed(gTextureHeapSlotCount * 8, 3, 0);
+    gTextureHeapSlots = (TextureHeapSlot *)memBlockAllocZeroed(gTextureHeapSlotCount * 8, 3, 0);
     gTextureHeapData = (u8 *)memBlockAllocZeroed(gTextureHeapSlotCount << 8, 3, 0);
-    gTextureTable = (E70 *)memBlockAllocZeroed(0xED80, 3, 0);
+    gTextureTable = (TextureTableEntry *)memBlockAllocZeroed(0xED80, 3, 0);
     {
-    u8 *data;
-    data = gTextureHeapData;
-    for (i = 0; i < gTextureHeapSlotCount; i++) {
-        gTextureHeapSlots[i].data = data;
-        data += 0x100;
-        gTextureHeapSlots[i].unk0 = 0xFFFF;
-        gTextureHeapSlots[i].unk2 = 0;
+    u8 *slotData;
+    slotData = gTextureHeapData;
+    for (index = 0; index < gTextureHeapSlotCount; index++) {
+        gTextureHeapSlots[index].data = slotData;
+        slotData += 0x100;
+        gTextureHeapSlots[index].link = 0xFFFF;
+        gTextureHeapSlots[index].flags = 0;
     }
     }
-    list = (gRamSize > 0x400000) ? gPreloadAnimListLargeRam : gPreloadAnimListSmallRam;
-    if (*list != -1) {
-        j = 0;
+    preloadList = (gRamSize > 0x400000) ? gPreloadAnimListLargeRam : gPreloadAnimListSmallRam;
+    if (*preloadList != -1) {
+        listPos = 0;
         do {
-        s32 anim;
+        s32 animId;
         s32 found;
-        anim = gCameraMotionTable[list[j++]].anim;
+        animId = gCameraMotionTable[preloadList[listPos++]].animId;
         found = 0;
 
-        for (i = 0; i < 0x76C; i++) {
-            if (gTextureTable[i].owner == D_8004AE48 && gTextureTable[i].id == anim) {
+        for (index = 0; index < 0x76C; index++) {
+            if (gTextureTable[index].owner == D_8004AE48 && gTextureTable[index].textureId == animId) {
                 found = 1;
                 break;
             }
         }
         do { do { do { if (!found) {
-            for (i = 0; i < 0x76C; i++) {
-                if (gTextureTable[i].owner == NULL && gTextureTable[i].id == 0) {
-                    gTextureTable[i].owner = D_8004AE48;
-                    do { do { gTextureTable[i].id = anim; } while (0); } while (0);
-                    gTextureTable[i].state = 4;
+            for (index = 0; index < 0x76C; index++) {
+                if (gTextureTable[index].owner == NULL && gTextureTable[index].textureId == 0) {
+                    gTextureTable[index].owner = D_8004AE48;
+                    do { do { gTextureTable[index].textureId = animId; } while (0); } while (0);
+                    gTextureTable[index].state = 4;
                     break;
                 }
             }
         } } while (0); } while (0); } while (0);
-        } while (list[j] != -1);
+        } while (preloadList[listPos] != -1);
     }
 }

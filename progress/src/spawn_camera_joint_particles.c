@@ -8,7 +8,7 @@ void spawn_ambient_particle(Vec3f *, Vec3f *, s32);
 extern s32 gWaterLevel;
 extern s32 D_80072BD4;
 extern s32 D_80072BD8;
-extern s32 D_80072C18;
+extern s32 gCameraMotionJointIndex;
 extern f32 D_800754F0;
 extern s32 gCameraMotion;
 extern Player gCamera;
@@ -24,7 +24,7 @@ void spawn_camera_joint_particles(u32 count) {
     Vec3f vel;
     Vec3f offset;
     Vec3f joint;
-    s32 bones[3] = { D_80072BD4, D_80072BD8, D_80072C18 };
+    s32 bones[3] = { D_80072BD4, D_80072BD8, gCameraMotionJointIndex };
     u32 n = 3;
     u32 each = count / n;
     u32 i, j;

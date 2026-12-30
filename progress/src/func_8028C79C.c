@@ -11,7 +11,7 @@ typedef struct {
 typedef struct { u8 pad[0x1C]; f32 unk1C; } Obj_8028C79C;
 extern Obj_8028C79C *gBody;
 extern State_8028C79C *gActor;
-void func_8023B094(void *);
+void update_object_rotation_matrix(void *);
 s32 play_actor_anim(s32, s32);
 s32 set_state_if_anim_done(s32);
 s32 actor_near_body(f32);
@@ -20,7 +20,7 @@ void func_8028CF48(void);
 
 void func_8028C79C(void) {
     gBody->unk1C = gActor->unkB8;
-    func_8023B094(gBody);
+    update_object_rotation_matrix(gBody);
     switch (gActor->unk9E) {
     case 5:
         play_actor_anim(5, 100);

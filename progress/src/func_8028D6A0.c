@@ -44,7 +44,7 @@ extern s16 D_80036410[];
 
 s32 playSound(s16, Vec3_D6A0 *, s32);
 s32 randomNext(void);
-void func_8023B094(Actor_D6A0 *);
+void update_object_rotation_matrix(Actor_D6A0 *);
 s32 func_8026F8FC(void);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
@@ -88,7 +88,7 @@ void func_8028D6A0(void)
         playSound(0x34, &gBody->pos, 0);
     }
     gBody->yaw = gActor->yaw;
-    func_8023B094(gBody);
+    update_object_rotation_matrix(gBody);
     dist = gActor->dist;
     if (gActor->state >= 2 && gActor->state != 21) {
         D_8007B250 = func_80272214(4000.0f);
@@ -207,5 +207,5 @@ void func_8028D6A0(void)
     a += 180.0f;
     WRAP(a)
     gBody->yaw = a;
-    func_8023B094(gBody);
+    update_object_rotation_matrix(gBody);
 }

@@ -23,7 +23,7 @@ M2C_UNK func_80239864(M2C_UNK *, void *);           /* extern */
 M2C_UNK buildYawMatrix(f32);                         /* extern */
 M2C_UNK draw_object_model(void *);              /* extern */
 M2C_UNK advance_object_animation(void *);                      /* extern */
-M2C_UNK func_8023B094(void *);                      /* extern */
+M2C_UNK update_object_rotation_matrix(void *);                      /* extern */
 M2C_UNK func_8023CEE0(void *, void *);              /* extern */
 M2C_UNK update_node_motions(void *, void *);              /* extern */
 M2C_UNK build_transition_lists_for_instance(void *, void *);              /* extern */
@@ -258,7 +258,7 @@ part2:
         if (gFreezeUpdates != 0) {
             goto end;
         }
-        func_8023B094(a);
+        update_object_rotation_matrix(a);
         if (func_802734B0(a) == 0 && !(gActor->m44 & 0x02000000)) {
             XFORM2(a);
             a->m7E &= ~0x20;

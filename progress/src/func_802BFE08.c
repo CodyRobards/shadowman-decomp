@@ -58,7 +58,7 @@ extern u8 D_8004566C[];
 extern Block45930 D_80045930;
 extern s32 gObjectList, gContactEntryCount;
 extern s32 D_80072BC0, D_80072BC4, D_80072BC8, D_80072BCC, D_80072BD0, D_80072BD4, D_80072BD8, D_80072BDC, D_80072BE0, D_80072BE4, D_80072BE8;
-extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, D_80072C18, gCameraTargetIndex;
+extern s32 D_80072BF0, D_80072BF4, D_80072BF8, D_80072C00, D_80072C04, D_80072C08, D_80072C0C, D_80072C10, D_80072C14, gCameraMotionJointIndex, gCameraTargetIndex;
 extern s32 gLevelId, gAltViewActive;
 typedef struct { u8 pad00[8]; Instance *m8; } Node;
 extern Node *D_80075510;
@@ -71,7 +71,7 @@ extern u8 D_8007BD98;
 extern Vec D_8007BDA8, gPrevCameraPos;
 extern IVec gAimTargets, gExternalMotion, gMotionImpulse;
 extern s32 D_8007BDF4;
-extern u8 D_8007BDF8;
+extern u8 gCameraObjectEnabled;
 extern s32 gPrevAimTargetPos, gApproachActor;
 extern struct { s32 x, y; } D_8007BE98;
 extern Save gEffectState;
@@ -79,7 +79,7 @@ extern u8 D_8007DB79, gGameMode, D_8007DC05;
 
 void *memBlockAllocZeroed(s32, s32, s32);
 s32 func_8021DD0C(void *, s16);
-void func_8023B094(Instance *);
+void update_object_rotation_matrix(Instance *);
 void func_8023CEE0(Instance *, Anim *);
 void func_8023DCBC(void *);
 void start_motion(Instance *, Anim *, s32, s32, s32, s32);
@@ -123,11 +123,11 @@ void func_802BFE08(void)
     start_motion(&gCamera, &gCameraMotion, 1, 0xA, 0, 2);
     gUnderwater = 0;
     if (gLevels[gLevelId].kind == 0) {
-        D_8007BDF8 = 0;
+        gCameraObjectEnabled = 0;
         index = D_80045640[D_8004563C].index;
         gMotionAccum.flags = 0;
     } else {
-        D_8007BDF8 = 1;
+        gCameraObjectEnabled = 1;
         func_802BF8EC();
         if (D_80045640[D_8004563C].index != -1) index = D_80045640[D_8004563C].index;
         else index = D_80044EA0[D_8007DB79];
@@ -143,7 +143,7 @@ void func_802BFE08(void)
     if (gLevelId == 0x10 && (task_is_active(0x10) + task_is_active(0x11) + task_is_active(0x1C) == 3 || gGameMode == 4)) {
         if (D_8004563C < 2) {
             index = 5;
-            D_8007BDF8 = 0;
+            gCameraObjectEnabled = 0;
             D_8007BD98 = 0;
         }
     }
@@ -167,7 +167,7 @@ void func_802BFE08(void)
     D_80072C00 = 8;
     D_80072BC8 = 9;
     gCameraTargetIndex = 4;
-    D_80072C18 = 5;
+    gCameraMotionJointIndex = 5;
     D_80072BD8 = 0;
     D_80072BF0 = 0x12;
     D_80072C10 = 0x13;
@@ -179,7 +179,7 @@ void func_802BFE08(void)
     D_80072BC0 = 0x11;
     func_8023EC64(gCamera.model, &gCameraMotion);
     gCamera.m7E |= 0xC;
-    func_8023B094(&gCamera);
+    update_object_rotation_matrix(&gCamera);
     gCameraMotion.m0 = -1;
     gCameraMotion.m2 = -1;
     start_motion(&gCamera, &gCameraMotion, 0, 0xA, 0, 2);

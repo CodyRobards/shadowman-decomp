@@ -32,10 +32,10 @@ extern C81380 *gBody;
 extern P81380 *gActor;
 extern E81380 gLevels[];
 extern s32 gLevelId;
-extern u8 D_8007BDF8;
+extern u8 gCameraObjectEnabled;
 extern s32 gFrameTicks;
 f32 trace_floor_height(s32, s32, s32);
-void func_8023B094(void *);
+void update_object_rotation_matrix(void *);
 void apply_actor_damage(void *);
 void func_80274468(void);
 void func_802744E8(void);
@@ -55,7 +55,7 @@ static inline void xform81380(V81380 *out, s16 *in, f32 (*m)[3]) {
 /**
  * Per-frame actor update run through a table. In actor state 0x62 it snaps the body's height to the
  * traced floor (plus an offset), refreshes the body matrix and recomputes the body position from the
- * joint point through that matrix. Then, gated by the level's flag and D_8007BDF8, it marks the damage
+ * joint point through that matrix. Then, gated by the level's flag and gCameraObjectEnabled, it marks the damage
  * receiver and applies the pending hit; reaction 0 starts the death sound/immunity and counts down a
  * timer before finishing, reaction 0xE revives health to 1, clears flag 0x2000 and sets actor state 2.
  * A receiver state of 8 is reset to 0 at the end.
@@ -66,11 +66,11 @@ void process_actor_damage_reaction(void) {
 
     if (gActor->unk38 == 0x62) {
         *(f32 *)&gBody->unk28f = trace_floor_height(gBody->unk24, gBody->unk28f, gBody->unk2C) + *(f32 *)0x214B00;
-        func_8023B094(gBody);
+        update_object_rotation_matrix(gBody);
         xform81380(&gBody->pos, (s16 *)((u8 *)gBody->unk64 + 0xC), gBody->m);
     }
     damageData = gBody->unk68;
-    if (gLevels[gLevelId].unk8 == 0 || D_8007BDF8 == 0) {
+    if (gLevels[gLevelId].unk8 == 0 || gCameraObjectEnabled == 0) {
         damageData->unkC = 0;
         return;
     }

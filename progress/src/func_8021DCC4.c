@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80104458(M2C_UNK *, s16);              /* extern */
-s32 func_8022C730(s16, M2C_UNK, s32);               /* extern */
+s32 load_texture_bank(s16, M2C_UNK, s32);               /* extern */
 extern M2C_UNK D_8004AE00;
 
 void func_8021DCC4(void *arg0) {
@@ -21,6 +21,6 @@ void func_8021DCC4(void *arg0) {
 
     func_80104458(&D_8004AE00, M2C_FIELD(arg0, s16 *, 0x14));
     temp_a0 = M2C_FIELD(arg0, s16 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 8) = func_8022C730(temp_a0, 0, temp_a0 == 0x35);
+    M2C_FIELD(arg0, s32 *, 8) = load_texture_bank(temp_a0, 0, temp_a0 == 0x35);
 }
 

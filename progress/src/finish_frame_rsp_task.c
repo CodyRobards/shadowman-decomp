@@ -30,7 +30,7 @@ extern u32 gDisplayListLayer0Start;
 extern u8 gFrameDisplayLists[][0x1888];
 s32 alloc_display_list(s32);
 #define DL(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->w0 = (a); _g->w1 = (u32)(b); }
-void func_8021DFEC(void)
+void finish_frame_rsp_task(void)
 {
   Task_21DFEC *tab1;
   Task_21DFEC *t;

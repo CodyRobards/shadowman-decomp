@@ -19,7 +19,7 @@ extern f32 gFrameDelta;
 
 typedef struct { s32 w[3]; } __repair_words3;
 typedef struct { s32 f0; s32 f4; u8 pad_8[0x4]; s32 fC; s32 f10; u8 pad_14[0x4]; s32 f18; s32 f1C; } PtrRec_temp_s1;
-void func_80250668(void *arg0) {
+void update_actor_rise_state(void *arg0) {
     s32 __repair_store_0;
     s32 __repair_store_1;
     s32 __repair_store_2;

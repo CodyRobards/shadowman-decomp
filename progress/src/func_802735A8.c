@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 object_visibility_test(void *);                          /* extern */
 s32 func_802329F0(void *, f32, M2C_UNK);            /* extern */
-M2C_UNK func_8023B094(void *);                      /* extern */
+M2C_UNK update_object_rotation_matrix(void *);                      /* extern */
 s32 func_802734B0();                                /* extern */
 
 void func_802735A8(void *arg0) {
@@ -23,7 +23,7 @@ void func_802735A8(void *arg0) {
         M2C_FIELD(arg0, u16 *, 0x78) = (u16) (M2C_FIELD(arg0, u16 *, 0x78) | 8);
         if (func_802329F0(arg0, (f32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), u16 *, 0x12), 1) != 0) {
             M2C_FIELD(arg0, u16 *, 0x78) = (u16) (M2C_FIELD(arg0, u16 *, 0x78) | 0x10);
-            func_8023B094(arg0);
+            update_object_rotation_matrix(arg0);
             M2C_FIELD(arg0, u16 *, 0x78) = (u16) (M2C_FIELD(arg0, u16 *, 0x78) | object_visibility_test(arg0));
         }
     }

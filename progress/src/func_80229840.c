@@ -4,7 +4,7 @@ typedef struct S_func_80229840_arg0 {
     u8 unk_08[0x14];
     f32 (*unk_1C)(f32);
 } S_func_80229840_arg0;
-u64 func_8011E150(f32);
+u64 convert_f32_to_u64(f32);
 s64 func_8011E3B0(f32);
 #define FLOAT_TO_U32_AT(x, address) ({ f32 _x = (x); f32 _limit = *(f32 *)(address); u32 _result; if (!(_limit <= _x)) _result = (s32)_x; else { _result = (s32)(_x - _limit); _result |= 0x80000000; }; _result; })
 void func_80229840(S_func_80229840_arg0 *arg0, f32 value)

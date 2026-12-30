@@ -1,7 +1,7 @@
 extern u16 get_actor_weapon_stat_tenths(void);
 extern void *gActor;
 
-void func_802727A0(void) {
+void reset_actor_attack_cooldown(void) {
     u32 value;
     switch (get_actor_weapon_stat_tenths() & 0xFFFF) {
     case 4: value = 0x64; break;

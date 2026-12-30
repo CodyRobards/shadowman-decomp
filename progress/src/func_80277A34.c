@@ -12,7 +12,7 @@ extern V3 D_2142E8;
 extern V3 D_2142F4;
 s32 flag_is_set(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_8023B094(void *);
+void update_object_rotation_matrix(void *);
 void func_8027363C(s32, s32);
 
 void func_80277A34(void) {
@@ -36,13 +36,13 @@ void func_80277A34(void) {
             *(V3 *)((u8 *)D_8007B0B4 + 0x24) = pos;
             *(V3 *)D_8007B0B4 = pos;
             *(V3 *)((u8 *)D_8007B0B4 + 0x18) = rot;
-            func_8023B094(D_8007B0B4);
+            update_object_rotation_matrix(D_8007B0B4);
             D_8007B0B4->unk64->unkC = 0;
             gBody = D_8007B0B4;
             D_8007B0B4->unk64->unkE = 0;
             gActor = D_8007B0B0;
             D_8007B0B4->unk64->unk10 = 0;
-            func_8023B094(D_8007B0B4);
+            update_object_rotation_matrix(D_8007B0B4);
             D_8007B0B0->unkA6 = 0x8C;
             D_8007B0B0->unk9A = state;
             if (D_8007B0B4->unk71 != 8) {

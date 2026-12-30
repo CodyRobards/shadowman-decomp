@@ -83,7 +83,7 @@ extern PuzzleEffect *gEntityPool;
 extern s32 find_free_entity_slot(void);
 extern void func_80237470(void *);
 extern void update_puzzle_mechanism(void *);
-extern void func_8023B094(void *);
+extern void update_object_rotation_matrix(void *);
 extern s32 playSound(s16, s32, s32);
 extern s8 *play_sound_at(s32, s32, u16);
 extern void stop_sound(s8 *);
@@ -219,7 +219,7 @@ s32 __repair_phase_i;
             stop_sound(state->sound2);
             *state->platform->platformState = 1;
             update_puzzle_mechanism(state);
-            func_8023B094(state->platform);
+            update_object_rotation_matrix(state->platform);
         } else {
             state->mode = 3;
         }

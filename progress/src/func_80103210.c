@@ -16,7 +16,7 @@ M2C_UNK func_80104460();                            /* extern */
 M2C_UNK func_80105AB0();                            /* extern */
 M2C_UNK func_801061A0();                            /* extern */
 M2C_UNK init_tlb_page_manager();                            /* extern */
-M2C_UNK func_80107BC0();                            /* extern */
+M2C_UNK init_audio_system();                            /* extern */
 M2C_UNK func_80115EA4(M2C_UNK);                     /* extern */
 M2C_UNK apply_vi_mode(M2C_UNK *);                   /* extern */
 M2C_UNK func_8021D5A0(s32);                         /* extern */
@@ -34,7 +34,7 @@ void func_80103210(s32 arg0) {
     func_801061A0();
     init_tlb_page_manager();
     func_80104460();
-    func_80107BC0();
+    init_audio_system();
     init_texture_heap();
     func_802305A0();
     func_8022D404();

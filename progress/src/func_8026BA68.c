@@ -81,7 +81,7 @@ void play_indexed_sound();
 void update_swirl_mesh_colors_and_uvs(void *, f32, u8);
 void func_8026CB44();
 void push_view_matrix();
-void func_8023B094();
+void update_object_rotation_matrix();
 void multiply_3x4_matrices();
 void build_instance_vertex_lights();
 void project_and_draw_model();
@@ -305,7 +305,7 @@ void func_8026BA68(s32 arg0) {
             update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
             push_view_matrix(gView + 0x3C);
-            func_8023B094(&model);
+            update_object_rotation_matrix(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
             build_instance_vertex_lights(&model);
@@ -318,7 +318,7 @@ void func_8026BA68(s32 arg0) {
             update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
             func_8026CB44(&model, 0);
             push_view_matrix(gView + 0x3C);
-            func_8023B094(&model);
+            update_object_rotation_matrix(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
             build_instance_vertex_lights(&model);
@@ -332,7 +332,7 @@ void func_8026BA68(s32 arg0) {
             model.unk80 = acquireObject(7);
             func_8026CB44(&model, 2);
             push_view_matrix(gView + 0x3C);
-            func_8023B094(&model);
+            update_object_rotation_matrix(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);
             multiply_3x4_matrices(gView + 0x3C, model.mtx, gView + 0x3C);
             build_instance_vertex_lights(&model);

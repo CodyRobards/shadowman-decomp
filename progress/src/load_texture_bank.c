@@ -80,7 +80,7 @@ extern s32 gTexPalBuf;
     (entry)->palette = image;                                         \
     image += (entry)->width * (entry)->height * 4
 
-ImageEntry *func_8022C730(s32 bank, ImageEntry *destination, u8 arena) {
+ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     s32 paletteBase;
     s32 cursor;
     s32 allocSize = 0;

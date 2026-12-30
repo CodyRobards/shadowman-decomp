@@ -3,7 +3,7 @@ s32 build_instance_vertex_lights();
 s32 push_view_matrix();
 s32 pop_view_matrix();
 s32 multiply_3x4_matrices();
-s32 func_8023B094();
+s32 update_object_rotation_matrix();
 s32 func_8026CB44();
 s32 acquireObject();
 void *get_model(s32, f32);
@@ -109,7 +109,7 @@ void draw_state3_effect_and_child_sprites(s8 *arg0) {
             return;
         }
         push_view_matrix(gView + 0x3C);
-        func_8023B094(st.sp10);
+        update_object_rotation_matrix(st.sp10);
         multiply_3x4_matrices(st.sp44, st.spA0, st.spD0);
         multiply_3x4_matrices(gView + 0x3C, st.spD0, gView + 0x3C);
         build_instance_vertex_lights(st.sp10);
@@ -122,7 +122,7 @@ void draw_state3_effect_and_child_sprites(s8 *arg0) {
         st.spA0[4] = *(f32 *)(arg0 + 0x20) * scale_2;
         st.spA0[8] = *(f32 *)(arg0 + 0x20) * scale_2;
         push_view_matrix(gView + 0x3C);
-        func_8023B094(st.sp10);
+        update_object_rotation_matrix(st.sp10);
         multiply_3x4_matrices(st.sp44, st.spA0, st.spD0);
         multiply_3x4_matrices(gView + 0x3C, st.spD0, gView + 0x3C);
         build_instance_vertex_lights(st.sp10);

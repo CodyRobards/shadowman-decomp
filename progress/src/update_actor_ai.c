@@ -42,7 +42,7 @@ extern u8 D_80034650[];
 void func_80273BCC(void); void func_80273E28(void); void apply_actor_damage(void);
 u8 func_8026F8FC(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void get_actor_yaw_difference(Entity *);
 void func_80275B84(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void play_actor_state_animation(s32, s32, s32, s32);
-void play_actor_anim(s32, s32); void set_actor_state(s32); u8 func_802725CC(s32); u8 actor_try_start_attack(s32, s32);
+void play_actor_anim(s32, s32); void set_actor_state(s32); u8 try_commit_actor_attack(s32); u8 actor_try_start_attack(s32, s32);
 void func_80270430(s32); void func_802705B8(s32); void func_80277528(s32); void func_80275B40(s32, s32, s32, s32);
 void func_80277400(s32); void commit_actor_attack(s32); void func_802747B0(void *, s32); void func_80275274(s32, s32, s32);
 u8 try_actor_attack(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
@@ -98,7 +98,7 @@ void update_actor_ai(void) {
     case 2:
         gActor->flags &= ~0x8000;
         play_actor_anim(9, 75);
-        if (func_802725CC(6) != 1 && actor_try_start_attack(7, gWeaponInfo[gActor->kind].unk10) != 1) {
+        if (try_commit_actor_attack(6) != 1 && actor_try_start_attack(7, gWeaponInfo[gActor->kind].unk10) != 1) {
             func_80270430(4);
         }
         break;

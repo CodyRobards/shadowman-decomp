@@ -12,7 +12,7 @@ typedef struct
 extern CursorRec8_ *gDisplayListPos;
 typedef struct { s32 w0; s32 w1; } CursorRec8__;
 extern CursorRec8__ *gDisplayListPosLayer2;
-extern s32 D_800591E0;
+extern s32 gPendingOtherModeLMask;
 short func_80225778(s32 arg0)
 {
   s32 var_a2;
@@ -27,12 +27,12 @@ short func_80225778(s32 arg0)
     var_a2 = 0;
     if (arg0 & 1)
     {
-      if (!(D_800591E0 & 1))
+      if (!(gPendingOtherModeLMask & 1))
       {
         do
         {
           var_a2 = 0x400;
- do { D_800591E0 |= 1; } while (0);
+ do { gPendingOtherModeLMask |= 1; } while (0);
           goto block_4;
         }
         while (0);
@@ -43,10 +43,10 @@ short func_80225778(s32 arg0)
       block_4:
 
     }
-    if (((arg0 & 8) != 0) && (!(D_800591E0 & 8)))
+    if (((arg0 & 8) != 0) && (!(gPendingOtherModeLMask & 8)))
     {
       var_a2 |= 0x20000;
-      D_800591E0 |= 8;
+      gPendingOtherModeLMask |= 8;
     }
     if (var_a2 != 0)
     {
@@ -60,10 +60,10 @@ short func_80225778(s32 arg0)
     var_a2_2 = 0;
     if (arg0 & 2)
     {
-      if (!(D_800591E0 & 2))
+      if (!(gPendingOtherModeLMask & 2))
       {
         var_a2_2 = 0x400;
-        D_800591E0 |= 2;
+        gPendingOtherModeLMask |= 2;
         goto block_14;
       }
       var_v0_2 = arg0 & 0x10;
@@ -73,10 +73,10 @@ short func_80225778(s32 arg0)
       block_14:
       var_v0_2 = arg0 & 0x10;
     }
-    if ((var_v0_2 != 0) && (!(D_800591E0 & 0x10)))
+    if ((var_v0_2 != 0) && (!(gPendingOtherModeLMask & 0x10)))
     {
       var_a2_2 |= 0x20000;
-      D_800591E0 |= 0x10;
+      gPendingOtherModeLMask |= 0x10;
     }
     if (var_a2_2 != 0)
     {
@@ -90,14 +90,14 @@ short func_80225778(s32 arg0)
     var_a2_3 = 0;
     if (arg0 & 4)
     {
-      if (!(D_800591E0 & 4))
+      if (!(gPendingOtherModeLMask & 4))
       {
         var_a2_3 = 0x400;
         do
         {
           do
           {
-            D_800591E0 |= 4;
+            gPendingOtherModeLMask |= 4;
           }
           while (0);
           goto block_24;
@@ -110,10 +110,10 @@ short func_80225778(s32 arg0)
       block_24:
 
     }
-    if (((arg0 & 0x20) != 0) && (!(D_800591E0 & 0x20)))
+    if (((arg0 & 0x20) != 0) && (!(gPendingOtherModeLMask & 0x20)))
     {
       var_a2_3 |= 0x20000;
-      D_800591E0 |= 0x20;
+      gPendingOtherModeLMask |= 0x20;
     }
     if (var_a2_3 != 0)
     {

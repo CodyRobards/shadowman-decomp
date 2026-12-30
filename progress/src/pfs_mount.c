@@ -33,16 +33,25 @@ s32 check_pfs_status(void *, s32);
 s32 osPfsChecker(Pfs802DD030 *);
 s32 pfs_repair_id(Pfs802DD030 *, PackId802DD030 *, PackId802DD030 *);
 s32 pfs_resync_id_blocks(Pfs802DD030 *, PackId802DD030 *);
-void func_802DEC84(u16 *, u16 *, u16 *);
+void pfs_compute_checksum_pair(u16 *, u16 *, u16 *);
 s32 __osPfsSelectBank(Pfs802DD030 *);
 
-s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
-    s32 k;
+/**
+ * Mounts (initializes) the controller Pak filesystem on the given channel: waits for the SI queue,
+ * checks the Pak status under the pad read lock, stores the queue/channel in the Pfs state, selects a
+ * bank and reads the Pack ID from page 1. If the ID checksum pair does not match, the ID blocks are
+ * resynced; if the ID's deviceid bit 0 is clear, the ID is repaired (error 0xB if it is still clear
+ * afterwards). The ID is copied into the Pfs state, the directory/inode table layout is derived from
+ * the bank count, the label is read from page 7 and osPfsChecker validates the filesystem; status bit
+ * 0 is the
+ */
+s32 pfs_mount(void *queue, Pfs802DD030 *pfs, s32 channel) {
+    s32 idx;
     s32 ret;
     u8 temp[32];
     PackId802DD030 newid;
-    u16 sum;
-    u16 isum;
+    u16 calcChecksum;
+    u16 calcInvertedChecksum;
     PackId802DD030 *id;
 
     init_si_queue_and_wait();
@@ -63,9 +72,9 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
     if (ret != 0) {
         return ret;
     }
-    func_802DEC84((u16 *)temp, &sum, &isum);
+    pfs_compute_checksum_pair((u16 *)temp, &calcChecksum, &calcInvertedChecksum);
     id = (PackId802DD030 *)temp;
-    if (((PackId802DD030 *)temp)->checksum != sum || ((PackId802DD030 *)temp)->inverted_checksum != isum) {
+    if (((PackId802DD030 *)temp)->checksum != calcChecksum || ((PackId802DD030 *)temp)->inverted_checksum != calcInvertedChecksum) {
         ret = pfs_resync_id_blocks(pfs, id);
         if (ret != 0) {
             return ret;
@@ -81,8 +90,8 @@ s32 func_802DD030(void *queue, Pfs802DD030 *pfs, s32 channel) {
             return 0xB;
         }
     }
-    for (k = 0; k < 32; k++) {
-        pfs->id[k] = ((u8 *)id)[k];
+    for (idx = 0; idx < 32; idx++) {
+        pfs->id[idx] = ((u8 *)id)[idx];
     }
     pfs->version = id->version;
     pfs->banks = id->banks;

@@ -21,7 +21,7 @@ extern SndState gSoundPlayer;
 extern SndGlob gMusicState;
 extern volatile u8 D_8004DAD4;
 extern f32 gAudioVolumes;
-extern u8 D_8004DF20[];
+extern u8 gAudioMesgQueue[];
 void update_music(void);
 void sndp_set_sound(void *, s16);
 s32 sndp_sound_state(void *);
@@ -111,7 +111,7 @@ void update_sound_player(void) {
             break;
         }
     }
-    while (receiveMessage(D_8004DF20, &message, 0) != -1) {
+    while (receiveMessage(gAudioMesgQueue, &message, 0) != -1) {
         switch (*message) {
         case 0:
             func_801085C4(soundPlayer);

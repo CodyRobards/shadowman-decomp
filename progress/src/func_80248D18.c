@@ -59,7 +59,7 @@ s32 playSound(s16, s32, s32);
 void stop_sound_voice(s32);
 void sample_anim_track(void *, f32, Vec48D18 *);
 void compute_shape_bounds(void *, void *);
-void func_8023B094(Actor48D18 *);
+void update_object_rotation_matrix(Actor48D18 *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_80247600(Object48D18 *);
 void func_80248C84(void);
@@ -171,7 +171,7 @@ modeZero:
             player->previous = player->position;
             actor->height += player->position.y;
             actor->y += player->position.y;
-            func_8023B094(actor);
+            update_object_rotation_matrix(actor);
             compute_shape_bounds(actor->matrix, actor->matrix + 0xC);
         }
         D_80073324 = state;

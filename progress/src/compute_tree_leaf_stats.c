@@ -13,7 +13,7 @@ extern s32 D_800619D0;
 extern Model *gActiveModel;
 extern u8 D_8007DB7D;
 
-void func_80233B0C(s32 arg0)
+void compute_tree_leaf_stats(s32 arg0)
 {
     s16 total = 0;
     if (arg0 < 0) {
@@ -56,7 +56,7 @@ void func_80233B0C(s32 arg0)
             }
         }
     } else {
-        func_80233B0C(gCurrentLevel->trees[arg0].left);
-        func_80233B0C(gCurrentLevel->trees[arg0].right);
+        compute_tree_leaf_stats(gCurrentLevel->trees[arg0].left);
+        compute_tree_leaf_stats(gCurrentLevel->trees[arg0].right);
     }
 }

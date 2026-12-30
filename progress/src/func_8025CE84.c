@@ -1,4 +1,4 @@
-s32 func_80232908(void *);
+s32 get_sector_at_point(void *);
 void func_8025CF70(void *, void *);
 void set_active_model(s32, s32, s32);
 extern s32 gRegionVisibleBits;
@@ -21,7 +21,7 @@ void func_8025CE84(void)
   s32 idx;
   char *p;
   set_active_model(gObjectList, gActiveModelId, 0);
-  idx = func_80232908(gView);
+  idx = get_sector_at_point(gView);
   p = (*((char **) (gCurrentLevel + 8))) + (idx * 0x28);
   a = (f32) (*((s16 *) (p + 0x18)));
   a = a - (*((f32 *) (gView + 0x30)));
