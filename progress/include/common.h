@@ -481,6 +481,8 @@ typedef struct {
 /* Current actor node, pointed to by gActor (the node set_current_actor
  * loads from the actor entry at +0x6C). Fields used by the teleport and
  * attack setup helpers:
+ *   mode          +0x38 byte: behaviour variant; values 1/2/3 select
+ *                 attack animations in the teleport-attack setups
  *   attackType    +0x3B byte passed to commit_actor_attack
  *   flags         +0x44 / +0x48 bitfields (setup sets/clears bits 2 and 1
  *                 of the first and bit 6 of the second)
@@ -491,25 +493,38 @@ typedef struct {
  *                 randomNext() % teleportRange as its forward offset
  *   position      +0x70 current position (teleport helper target);
  *                 the B0 triple below is a second saved position
- *   savedPosition +0xB0 position triple saved from the body before teleporting
+ *   teleportHome  +0x90 short toggle: 0 = next teleport lands at a random
+ *                 spot, 1 = next teleport returns to savedPosition (the
+ *                 random-spot helpers set it, the home helpers clear it)
+ *   teleportTimer +0xA0 short countdown to the next teleport, reloaded
+ *                 with a random delay by every teleport helper
+ *   savedPosition +0xB0 home position triple, saved from the body before
+ *                 teleporting and copied into position by the home helpers
  *   basePosition  +0xBC position triple the teleport offset is added to
  *   fieldD4       +0xD4 float, set to a random 127..637 there */
 typedef struct {
     u8 pad00[0x2C];
-    s16 savedYaw;
-    u8 pad2E[0xD];
-    s8 attackType;
+    u16 savedYaw;
+    u8 pad2E[0x38 - 0x2E];
+    u8 mode;
+    u8 pad39[2];
+    u8 attackType;
     u8 pad3C[8];
     s32 flags44;
     s32 flags48;
-    u8 pad4C[0x48];
+    u8 pad4C[0x70 - 0x4C];
+    f32 position[3];
+    u8 pad7C[0x90 - 0x7C];
+    u16 teleportHome;
+    s16 field92;
     s16 field94;
     s16 field96;
     u8 pad98[2];
     s16 field9A;
     u8 pad9C[2];
     s16 teleportRange;
-    u8 padA0[0x10];
+    s16 teleportTimer;
+    u8 padA2[0x10 - 2];
     f32 savedPosition[3];
     f32 basePosition[3];
     u8 padC8[0xC];
@@ -560,3 +575,25 @@ typedef struct {
     void *base;
     s32 entryCount;
 } AssetArchive;
+
+/* Partner object moved by update_timed_partner_state: position Vec3 at +0x24,
+ * rotation bytes at +0x34 (passed to transformVector), gate flag s16 at +0x7A. */
+typedef struct TimedStatePartner44924 {
+    u8 pad0[0x24];
+    f32 x, y, z;
+    u8 pad30[4];
+    u8 rotation[0x46];
+    s16 flag;
+} TimedStatePartner44924;
+/* State object for update_timed_partner_state: state id at +8, partner pointer at +0xC,
+ * movement limit at +0x18, tick accumulator at +0x38. The pad at +0x1C holds the
+ * countdown timer fields at +0x30/+0x34 used by tick_countdown_timer. */
+typedef struct TimedState44924 {
+    u8 pad0[8];
+    s32 state;
+    TimedStatePartner44924 *partner;
+    u8 pad10[8];
+    s32 limit;
+    u8 pad1C[0x1C];
+    s32 accumulator;
+} TimedState44924;

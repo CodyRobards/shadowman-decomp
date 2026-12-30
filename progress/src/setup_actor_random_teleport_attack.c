@@ -1,7 +1,7 @@
 s32 randomNext();
 void set_current_actor(void);
 s32 restore_current_actor(s32);
-s32 func_80290320();
+s32 teleport_actor_to_random_spot_short_timer();
 extern ShadowmanActorBody *gBody;
 extern ShadowmanActorNode *gActor;
 
@@ -35,7 +35,7 @@ void setup_actor_random_teleport_attack(void)
   gActor->flags48 = (s32) (gActor->flags48 & (~0x40));
   gActor->field96 = (s16) ((randomNext() & 0xFF) + 0xFF);
   gActor->attackType = 1;
-  func_80290320();
+  teleport_actor_to_random_spot_short_timer();
   fieldD4Roll = randomNext();
   gActor->fieldD4 = (f32) ((fieldD4Roll % 511) + 0x7F);
   restore_current_actor(fieldD4Roll / 511);

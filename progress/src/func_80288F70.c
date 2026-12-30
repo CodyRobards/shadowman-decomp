@@ -46,7 +46,7 @@ extern u8 D_80035400[], D_80035408[];
 
 void func_80273BCC(void);
 void apply_actor_damage(void);
-s32 func_8026EE9C(s32);
+s32 try_enter_actor_state_when_facing_camera_motion(s32);
 s32 func_8026F8FC(void);
 f32 get_actor_yaw_difference(void);
 void func_80275B84(s32, f32);
@@ -89,7 +89,7 @@ void func_80288F70(void) {
     func_80273BCC();
     apply_actor_damage();
     if (gActor->unk3B != 0x17) {
-        func_8026EE9C(0x17);
+        try_enter_actor_state_when_facing_camera_motion(0x17);
     }
     if (!(u8)func_8026F8FC()) {
         return;

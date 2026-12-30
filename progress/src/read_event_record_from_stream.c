@@ -12,36 +12,58 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct { f32 minX; f32 maxX; f32 minY; f32 maxY; f32 minZ; f32 maxZ; } EventBox_2460;
+typedef struct { f32 x; f32 y; f32 z; f32 radius; } EventCenterRadius_2460;
+/* One zone-trigger record as read from the event stream (0x54 bytes); the
+ * stream layout matches EventRecordSource in load_event_records_from_stream. */
+typedef struct {
+    s32 flags;
+    s32 zoneId;
+    s32 checkIndex;
+    EventBox_2460 box;
+    EventCenterRadius_2460 centerRadius;
+    s32 preCheck0;
+    s32 preCheck1;
+    s32 checkArgs[6];
+} StreamEventRecord;
+
 s32 setMem();
-s32 sort_float_pairs();
-s16 stream_read_s16();
-s32 stream_read_u32();
-f32 stream_read_f32();
-s32 compute_box_center_and_radius();
+void sort_float_pairs(f32 *);
+s16 stream_read_s16(s32);
+s32 stream_read_u32(s32);
+f32 stream_read_f32(s32);
+void compute_box_center_and_radius(f32 *, f32 *);
 
-void read_event_record_from_stream(void *arg0, s32 arg1) {
-    void *temp_s1;
+/**
+ * Reads one zone-trigger record from the event stream into record
+ * (zeroed first). The stream order is: zone id and check-callback index
+ * (s16s), flags, the two pre-check words, the six check argument words,
+ * then the box bounds (mins, then maxes). Finally each axis pair of the
+ * box is sorted ascending and the box centre/radius derived into
+ * record->centerRadius.
+ */
+void read_event_record_from_stream(StreamEventRecord *record, s32 stream) {
+    f32 *box;
 
-    setMem(arg0, 0, 0x54);
-    M2C_FIELD(arg0, s32 *, 4) = (s32) stream_read_s16(arg1);
-    M2C_FIELD(arg0, s32 *, 0) = stream_read_u32(arg1);
-    M2C_FIELD(arg0, s32 *, 8) = (s32) stream_read_s16(arg1);
-    M2C_FIELD(arg0, s32 *, 0x38) = (s32) stream_read_s16(arg1);
-    M2C_FIELD(arg0, s32 *, 0x34) = (s32) stream_read_s16(arg1);
-    M2C_FIELD(arg0, s32 *, 0x3C) = stream_read_u32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x40) = stream_read_u32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x44) = stream_read_u32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x48) = stream_read_u32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x4C) = stream_read_u32(arg1);
-    M2C_FIELD(arg0, s32 *, 0x50) = stream_read_u32(arg1);
-    M2C_FIELD(arg0, f32 *, 0xC) = stream_read_f32(arg1);
-    M2C_FIELD(arg0, f32 *, 0x14) = stream_read_f32(arg1);
-    M2C_FIELD(arg0, f32 *, 0x1C) = stream_read_f32(arg1);
-    M2C_FIELD(arg0, f32 *, 0x10) = stream_read_f32(arg1);
-    M2C_FIELD(arg0, f32 *, 0x18) = stream_read_f32(arg1);
-    temp_s1 = arg0 + 0xC;
-    M2C_FIELD(arg0, f32 *, 0x20) = stream_read_f32(arg1);
-    sort_float_pairs(temp_s1);
-    compute_box_center_and_radius(temp_s1, arg0 + 0x24);
+    setMem(record, 0, 0x54);
+    record->zoneId = (s32)stream_read_s16(stream);
+    record->flags = stream_read_u32(stream);
+    record->checkIndex = (s32)stream_read_s16(stream);
+    record->preCheck1 = (s32)stream_read_s16(stream);
+    record->preCheck0 = (s32)stream_read_s16(stream);
+    record->checkArgs[0] = stream_read_u32(stream);
+    record->checkArgs[1] = stream_read_u32(stream);
+    record->checkArgs[2] = stream_read_u32(stream);
+    record->checkArgs[3] = stream_read_u32(stream);
+    record->checkArgs[4] = stream_read_u32(stream);
+    record->checkArgs[5] = stream_read_u32(stream);
+    record->box.minX = stream_read_f32(stream);
+    record->box.minY = stream_read_f32(stream);
+    record->box.minZ = stream_read_f32(stream);
+    record->box.maxX = stream_read_f32(stream);
+    record->box.maxY = stream_read_f32(stream);
+    box = &record->box.minX;
+    record->box.maxZ = stream_read_f32(stream);
+    sort_float_pairs(box);
+    compute_box_center_and_radius(box, &record->centerRadius.x);
 }
-

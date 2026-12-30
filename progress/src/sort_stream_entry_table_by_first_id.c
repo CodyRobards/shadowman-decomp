@@ -1,7 +1,7 @@
 typedef struct { s16 key; s16 pad; s32 b; s32 c; } Row;
 typedef struct { s16 count; s16 pad; Row *rows; } Tbl;
 
-void func_8026DFDC(Tbl **arg0) {
+void sort_stream_entry_table_by_first_id(Tbl **arg0) {
     Tbl *t = *arg0;
     Row *rows = t->rows;
     s32 i, j;

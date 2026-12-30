@@ -21,42 +21,50 @@ s32 vec3_normalize();
 void *spawn_particle();
 extern char D_80036C68[];
 
-void *spawn_directional_particle(s32 arg0, void *arg1, void *arg2, s32 arg3, s32 arg4, f32 arg5, f32 arg6, f32 arg7, s32 arg8) {
-    f32 temp_f0;
-    f32 temp_f0_2;
-    f32 temp_f14;
-    f32 temp_f20;
-    f32 var_f20;
-    f64 var_f2;
-    void *temp_v0;
+/**
+ * Allocates a particle with spawn_particle(origin, NULL, D_80036C68); when one is available it stores
+ * particleType at +0x6C, sizeB4 at +0x4C, sizeB0 at +0xC, flagByte at +0x72 (clearing +0x73), and the
+ * variant as an unsigned-converted float at +0x58. sizeValue (bumped by the constant at 0x215FA0 when
+ * equal to it) goes to +0x50/+0x54. The direction is normalized in place, and the position at +0x24 is
+ * basePosition plus the two-argument angle helper func_8011B7E0 (the project's sqrtf symbol) applied
+ * to the direction's horizontal components, scaled by the constant at 0x215FA4. Returns the particle,
+ * or NULL when the pool is empty.
+ */
+void *spawn_directional_particle(s32 origin, void *direction, void *basePosition, s32 particleType, s32 variant, f32 sizeB4, f32 sizeValue, f32 sizeB0, s32 flagByte) {
+    f32 thresholdConstant;
+    f32 directionZ;
+    f32 directionX;
+    f32 angleScale;
+    f32 adjustedSize;
+    f64 variantAsDouble;
+    void *particle;
 
-    var_f20 = arg6;
-    temp_v0 = spawn_particle(arg0, 0, D_80036C68);
-    if (temp_v0 != NULL) {
-        temp_f0 = *(f32 *)0x215FA0;
-        if (var_f20 == temp_f0) {
-            var_f20 += temp_f0;
+    adjustedSize = sizeValue;
+    particle = spawn_particle(origin, 0, D_80036C68);
+    if (particle != NULL) {
+        thresholdConstant = *(f32 *)0x215FA0;
+        if (adjustedSize == thresholdConstant) {
+            adjustedSize += thresholdConstant;
         }
-        M2C_FIELD(temp_v0, s32 *, 0x6C) = arg3;
-        M2C_FIELD(temp_v0, s8 *, 0x73) = 0;
-        M2C_FIELD(temp_v0, f32 *, 0x50) = var_f20;
-        M2C_FIELD(temp_v0, f32 *, 0x54) = var_f20;
-        M2C_FIELD(temp_v0, f32 *, 0x4C) = arg5;
-        M2C_FIELD(temp_v0, f32 *, 0xC) = arg7;
-        vec3_normalize(arg1);
-        temp_f14 = M2C_FIELD(arg1, f32 *, 0);
-        temp_f0_2 = M2C_FIELD(arg1, f32 *, 8);
-        temp_f20 = *(f32 *)0x215FA4;
-        M2C_FIELD(temp_v0, f32 *, 0x24) = (f32) ((func_8011B7E0(sqrtf((temp_f14 * temp_f14) + (temp_f0_2 * temp_f0_2)), temp_f14) * temp_f20) + M2C_FIELD(arg2, f32 *, 0));
-        M2C_FIELD(temp_v0, f32 *, 0x28) = (f32) ((func_8011B7E0(M2C_FIELD(arg1, f32 *, 0), M2C_FIELD(arg1, f32 *, 8)) * temp_f20) + M2C_FIELD(arg2, f32 *, 4));
-        var_f2 = (f64) arg4;
-        M2C_FIELD(temp_v0, f32 *, 0x2C) = (f32) M2C_FIELD(arg2, f32 *, 8);
-        if (arg4 < 0) {
-            var_f2 += *(f64 *)0x215FA8;
+        M2C_FIELD(particle, s32 *, 0x6C) = particleType;
+        M2C_FIELD(particle, s8 *, 0x73) = 0;
+        M2C_FIELD(particle, f32 *, 0x50) = adjustedSize;
+        M2C_FIELD(particle, f32 *, 0x54) = adjustedSize;
+        M2C_FIELD(particle, f32 *, 0x4C) = sizeB4;
+        M2C_FIELD(particle, f32 *, 0xC) = sizeB0;
+        vec3_normalize(direction);
+        directionX = M2C_FIELD(direction, f32 *, 0);
+        directionZ = M2C_FIELD(direction, f32 *, 8);
+        angleScale = *(f32 *)0x215FA4;
+        M2C_FIELD(particle, f32 *, 0x24) = (f32) ((func_8011B7E0(sqrtf((directionX * directionX) + (directionZ * directionZ)), directionX) * angleScale) + M2C_FIELD(basePosition, f32 *, 0));
+        M2C_FIELD(particle, f32 *, 0x28) = (f32) ((func_8011B7E0(M2C_FIELD(direction, f32 *, 0), M2C_FIELD(direction, f32 *, 8)) * angleScale) + M2C_FIELD(basePosition, f32 *, 4));
+        variantAsDouble = (f64) variant;
+        M2C_FIELD(particle, f32 *, 0x2C) = (f32) M2C_FIELD(basePosition, f32 *, 8);
+        if (variant < 0) {
+            variantAsDouble += *(f64 *)0x215FA8;
         }
-        M2C_FIELD(temp_v0, f32 *, 0x58) = (f32) var_f2;
-        M2C_FIELD(temp_v0, s8 *, 0x72) = (s8) arg8;
+        M2C_FIELD(particle, f32 *, 0x58) = (f32) variantAsDouble;
+        M2C_FIELD(particle, s8 *, 0x72) = (s8) flagByte;
     }
-    return temp_v0;
+    return particle;
 }
-

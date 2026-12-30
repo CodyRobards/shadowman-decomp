@@ -96,7 +96,7 @@ void start_motion(void *, void *, s32, s32, s32, s32);
 void compute_model_bounding_center(void *, void *);
 s32 *func_80261418(void);
 u32 get_state_value(s32);
-void func_8026E0BC(void *, s16, void *, s16, void *);
+void load_stream_entry_tables(void *, s16, void *, s16, void *);
 s32 testFlag(s32);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3 *);
@@ -206,7 +206,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     if (model != NULL) {
         if (D_8007B018[gWeaponInfo[type].unk68] == NULL) {
             D_8007B018[gWeaponInfo[type].unk68] = read_streamed_entry_table(gGameArchive, gWeaponInfo[type].unk68 + 0x36);
-            func_8026E0BC(gGameArchive, gWeaponInfo[type].unk66, D_8007B018[gWeaponInfo[type].unk68], D_212038[type], model);
+            load_stream_entry_tables(gGameArchive, gWeaponInfo[type].unk66, D_8007B018[gWeaponInfo[type].unk68], D_212038[type], model);
         }
         func_8023DCBC(model);
         anim = D_8007AFB0->unk10C = memBlockAllocZeroed(sizeof(Anim2830), 2, 0);

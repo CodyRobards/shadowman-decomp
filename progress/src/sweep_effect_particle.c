@@ -5,11 +5,11 @@ typedef struct { f32 cx, cy; } Pair;
 typedef struct { Vec3f pos; u8 pad0C[0xC]; Vec3f vel; u8 pad24[0x24]; void *f48; u8 pad4C[8]; f32 f54; } Obj;
 void setup_face_plane(s32);
 f32 trace_sweep(Vec3f *, Vec3f *, f32);
-s32 func_80296F90(Obj *, s32);
+s32 reset_particle_on_impact(Obj *, s32);
 s32 set_active_model(s32, s32, s32);
 extern s32 gActiveModelId;
 extern Vec3f gParticleVelBase;
-extern s32 D_80036C90;
+extern s32 gFallingParticleTag;
 extern s32 gObjectList;
 extern s32 gActiveModel;
 extern s32 gTraceMode;
@@ -74,8 +74,8 @@ s32 sweep_effect_particle(Obj *particle, f32 bounceScale)
             particle->vel.x = velocity.x * bounceScale;
             particle->vel.y = velocity.y * bounceScale;
             particle->vel.z = velocity.z * bounceScale;
-            if (particle->f48 == &D_80036C90) {
-                func_80296F90(particle, 0);
+            if (particle->f48 == &gFallingParticleTag) {
+                reset_particle_on_impact(particle, 0);
             }
             return 0;
         }

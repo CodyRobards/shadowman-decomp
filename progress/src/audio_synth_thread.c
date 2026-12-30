@@ -7,27 +7,33 @@ extern s32 gAudioFrameCounter;
 extern char gAudioFrameBuffers[];
 extern char gAudioThreadQueue[];
 
+/**
+ * Audio synthesis thread entry point, started by audio_manager_init on gAudioThreadQueue. It registers
+ * event 6 to arrive as message 4, then loops receiving messages: message 3 hangs forever, message 4
+ * (or every 21st message 2) renders successive frame buffers (selected by gAudioFrameCounter % 3) via
+ * render_audio_buffer while the AI DMA is not busy, passing the previously rendered buffer each time.
+ */
 void audio_synth_thread(void) {
-    s32 sp10[4];
-    u32 sp20;
-    u32 s2;
-    u32 s3;
+    s32 threadNode[4];
+    u32 message;
+    u32 lastBuffer;
+    u32 msg2Count;
 
-    s2 = 0;
-    s3 = 0;
+    lastBuffer = 0;
+    msg2Count = 0;
     set_os_event_message(6, gAudioThreadQueue, 4);
-    list_insert_node(sp10, gAudioThreadQueue, 3);
+    list_insert_node(threadNode, gAudioThreadQueue, 3);
     for (;;) {
-        receiveMessage(gAudioThreadQueue, &sp20, 1);
-        switch (sp20) {
+        receiveMessage(gAudioThreadQueue, &message, 1);
+        switch (message) {
             case 3:
                 goto hang;
             case 2:
-                s3 += 1;
-                if (s3 < 0x15) {
+                msg2Count += 1;
+                if (msg2Count < 0x15) {
                     continue;
                 }
-                s3 = 0;
+                msg2Count = 0;
                 break;
             case 4:
                 break;
@@ -38,8 +44,8 @@ void audio_synth_thread(void) {
             if (get_ai_status() & 0x80000000) {
                 break;
             }
-            s2 = render_audio_buffer(gAudioFrameBuffers + ((u32)((u32)gAudioFrameCounter % 3)) * 0x1C, s2, ((u32)((u32)gAudioFrameCounter % 3)));
-            if (s2 == 0) {
+            lastBuffer = render_audio_buffer(gAudioFrameBuffers + ((u32)((u32)gAudioFrameCounter % 3)) * 0x1C, lastBuffer, ((u32)((u32)gAudioFrameCounter % 3)));
+            if (lastBuffer == 0) {
                 break;
             }
         }

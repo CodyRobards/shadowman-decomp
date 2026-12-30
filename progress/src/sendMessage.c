@@ -12,11 +12,11 @@ typedef struct OSMesgQueue_s {
     OSMesg      *msg;
 } OSMesgQueue;
 
-extern OSThread *D_800285E0;
+extern OSThread *gRunningThread;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
 extern void func_80117E1C(OSThread **);
-extern OSThread *func_80118008(OSThread **);
+extern OSThread *dequeue_thread(OSThread **);
 extern void resume_thread(OSThread *);
 
 /* Sends msg to mq. If the queue is full, OS_MESG_BLOCK (flags == 1) sleeps the
@@ -30,7 +30,7 @@ s32 sendMessage(OSMesgQueue* mq, OSMesg msg, s32 flags) {
 
     while ((((  mq  )->validCount)  >= ( mq )->msgCount) ) {
         if (flags == 1 ) {
-            D_800285E0->state = (1 << 3) ;
+            gRunningThread->state = (1 << 3) ;
             func_80117E1C(&mq->fullqueue);
         } else {
             __osRestoreInt(saveMask);
@@ -43,7 +43,7 @@ s32 sendMessage(OSMesgQueue* mq, OSMesg msg, s32 flags) {
     mq->validCount++;
 
     if (mq->mtqueue->next != 0 ) {
-        resume_thread(func_80118008(&mq->mtqueue));
+        resume_thread(dequeue_thread(&mq->mtqueue));
     }
 
     __osRestoreInt(saveMask);

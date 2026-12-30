@@ -17,7 +17,7 @@ void func_80225D28(void);
 void emit_active_model_display_lists(void);
 void traverse_bsp_collect_faces(s32, s32);
 void func_80237708(void);
-void func_80237750(void);
+void emit_entity_pool_lights(void);
 void update_emitter_lights(void);
 
 void collect_and_emit_active_object(void *arg0) {
@@ -30,7 +30,7 @@ void collect_and_emit_active_object(void *arg0) {
         gLoadedObject = ((Arg0 *) arg0)->m80;
         if (((TA0 *) temp_a0)->m3E == 2) {
             update_emitter_lights();
-            func_80237750();
+            emit_entity_pool_lights();
             *(Words3 *)gViewPosition = *(Words3 *)((s8 *)gView + 0x30);
             gModelPlanes = ((Rec3 *) gActiveModel)->m1C;
             func_80225D28();

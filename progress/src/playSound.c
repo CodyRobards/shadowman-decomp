@@ -1,34 +1,43 @@
-typedef s16 (*Cb80109318)(s16);
-typedef struct { s32 unk0; Cb80109318 cb1; Cb80109318 cb2; } E80109318;
+typedef s16 (*SoundIdRemap)(s16);
+typedef struct { s32 innerDistSq; SoundIdRemap idRemap1; SoundIdRemap idRemap2; } SoundTableEntry;
 s32 start_sound_voice(s16, s8, s8, s16, f32, u8);
 f32 sound_volume_for_distance(void *, s32);
 void transform_to_camera_space(void *, s32);
-extern E80109318 gSoundTable[];
+extern SoundTableEntry gSoundTable[];
 
-s32 playSound(s16 arg0, s32 arg1, s32 arg2) {
-    u8 sp18[16];
-    E80109318 *e;
-    s32 len;
+/**
+ * Plays a positional sound. The sound id must be below 0x1FF; the table
+ * entry's two optional remap callbacks may rewrite it, and it is validated
+ * again afterwards (returning -1 when out of range). With a position, the
+ * point is transformed to camera space and the volume is computed from
+ * the distance by sound_volume_for_distance using the entry's squared
+ * inner distance; without one, full volume (30000) is used. The voice is
+ * started with the pitch constant at 0x10068C and returns its result.
+ */
+s32 playSound(s16 soundId, s32 position, s32 voiceMode) {
+    u8 cameraSpacePos[16];
+    SoundTableEntry *entry;
+    s32 volume;
 
-    if ((u16)arg0 < 0x1FF) {
-        e = &gSoundTable[arg0];
-        if (e->cb1 != 0) {
-            arg0 = e->cb1(arg0);
+    if ((u16)soundId < 0x1FF) {
+        entry = &gSoundTable[soundId];
+        if (entry->idRemap1 != 0) {
+            soundId = entry->idRemap1(soundId);
         }
-        if (e->cb2 != 0) {
-            arg0 = e->cb2(arg0);
+        if (entry->idRemap2 != 0) {
+            soundId = entry->idRemap2(soundId);
         }
-        if ((u16)arg0 < 0x1FF) {
+        if ((u16)soundId < 0x1FF) {
             goto ok;
         }
     }
     return -1;
 ok:
-    if (arg1 != 0) {
-        transform_to_camera_space(sp18, arg1);
-        len = sound_volume_for_distance(sp18, gSoundTable[arg0].unk0);
+    if (position != 0) {
+        transform_to_camera_space(cameraSpacePos, position);
+        volume = sound_volume_for_distance(cameraSpacePos, gSoundTable[soundId].innerDistSq);
     } else {
-        len = 0x7530;
+        volume = 0x7530;
     }
-    return start_sound_voice(arg0, 0, 0x3F, len, *(f32 *)0x10068C, arg2);
+    return start_sound_voice(soundId, 0, 0x3F, volume, *(f32 *)0x10068C, voiceMode);
 }

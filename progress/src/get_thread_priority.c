@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800285E0;
+extern void *gRunningThread;
 
 s32 get_thread_priority(void *arg0) {
     void *var_a0;
 
     var_a0 = arg0;
     if (var_a0 == NULL) {
-        var_a0 = D_800285E0;
+        var_a0 = gRunningThread;
     }
     return M2C_FIELD(var_a0, s32 *, 4);
 }

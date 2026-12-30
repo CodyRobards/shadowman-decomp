@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern void *gBody;
 extern f32 D_80075584;
 
-f32 func_802722BC(void) {
+f32 get_body_yaw_minus_camera_yaw(void) {
     f32 temp_fv0;
     f32 var_fv0f;
 

@@ -1,6 +1,6 @@
 f32 randomScaled ( f32 ) ;
 void * spawn_particle ( s32 , s32 , char * ) ;
-extern char D_80036C90 [ ] ;
+extern char gFallingParticleTag [ ] ;
 typedef struct {
 unsigned char pad_0 [ 36 ] ;
 f32 f24 ;
@@ -24,7 +24,7 @@ f32 y ;
 f32 z ;
 f32 s ;
 f32 a ;
-p = spawn_particle ( arg0 , arg1 , D_80036C90 ) ;
+p = spawn_particle ( arg0 , arg1 , gFallingParticleTag ) ;
 if ( p ) {
 do {
 x = * ( ( f32 * ) 0x215C64 ) ;

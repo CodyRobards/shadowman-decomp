@@ -57,7 +57,7 @@ f32 get_actor_yaw_difference(void);
 void func_80274A90(s32, s16 *, s32);
 void commit_actor_attack(s32);
 s32 func_8028DD98(s32, f32);
-void func_8028E114(s32);
+void update_actor_attack_timers(s32);
 void integrate_body_force(f32, f32, f32, f32);
 void apply_weapon_model(u8);
 f32 distance_within_radius(f32, f32, f32, f32, f32, f32, f32);
@@ -131,7 +131,7 @@ void func_8028D6A0(void)
         return;
     case 2:
         play_actor_anim(12, 0x4B);
-        func_8028E114(21);
+        update_actor_attack_timers(21);
         break;
     case 21:
         apply_weapon_model(0x25);

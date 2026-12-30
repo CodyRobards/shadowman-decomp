@@ -46,7 +46,7 @@ void play_actor_state_animation(s32, s32, s32, s32);
 void commit_actor_attack(u8);
 u8 func_8029001C(void);
 void func_80290098(f32);
-void func_80290320(void);
+void teleport_actor_to_random_spot_short_timer(void);
 void func_8029045C(void);
 
 extern ActorState *gActor;
@@ -154,7 +154,7 @@ void update_wander_ai(void)
         if (distance_within_radius(gActor->home.x, gActor->home.y, gActor->home.z, gBody->pos.x, gBody->pos.y, gBody->pos.z, 200.0f) != -1.0f || gActor->wanderTimer <= 0) {
             gActor->field38 = 0;
             if (gActor->field90 == 0) {
-                func_80290320();
+                teleport_actor_to_random_spot_short_timer();
             } else {
                 func_8029045C();
             }

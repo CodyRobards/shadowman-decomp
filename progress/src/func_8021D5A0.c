@@ -19,7 +19,7 @@ typedef struct {
 
 extern u32 func_801040A0(void);
 extern s32 count_heap_blocks(void);
-extern void func_801041C4(void);
+extern void snapshot_heap_block_lists(void);
 extern void func_8010798C(DebugStats *);
 extern void convert_float_matrix_to_fixed(void *, void *);
 extern void make_perspective_projection_matrix(f32 *, s16 *, f32, f32, f32, f32, f32);
@@ -87,7 +87,7 @@ void func_8021D5A0(void)
     gActionButtonMap = gActionButtonPresets[D_80000326];
     func_8021D53C();
     func_8022D5A0();
-    func_801041C4();
+    snapshot_heap_block_lists();
 
     for (;;) {
         f32 aspect;

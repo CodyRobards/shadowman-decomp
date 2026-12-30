@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
 M2C_UNK load_stream_entries(s32, s16, void *);            /* extern */
 
-void func_8026DF44(s32 arg0, s16 arg1, void **arg2) {
+void allocate_and_load_stream_entries(s32 arg0, s16 arg1, void **arg2) {
     void *temp_a2;
     void *temp_v0;
 

@@ -24,7 +24,14 @@ extern M2C_UNK gCameraMotion;
 extern s16 D_80075522;
 extern M2C_UNK gCamera;
 
-void func_802C515C(void) {
+/**
+ * Per-frame camera update for this camera mode: starts motion 4 unless buttons 0x28 are both held or
+ * bit 0x01000000 is held, starts motion 0x33 when bit 1 is not held and motion 0x98 once for held bit
+ * 0x80 (latched by gCameraButton80Latch), then pans with the stick, aims yaw at the target, updates
+ * ground contact, runs the underwater motion while the camera-motion field at +0xA is zero, and starts
+ * underwater camera motions.
+ */
+void update_camera_pan_then_yaw_motions(void) {
     if ((gInputHeld & 0x28) != 0x28) {
         if (!(gInputHeld & 0x01000000)) {
             start_motion(&gCamera, &gCameraMotion, 4, 0xA, 0x2D, 2);

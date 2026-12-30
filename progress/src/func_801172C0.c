@@ -2,7 +2,7 @@ s32 __osDisableInt(void);
 void func_80117370(s32, void *);
 void func_80117E1C(s32);
 int __osRestoreInt(s32);
-extern void *D_800285E0;
+extern void *gRunningThread;
 void func_801172C0(void *arg0) {
     s32 saved;
     u16 v;
@@ -10,7 +10,7 @@ void func_801172C0(void *arg0) {
     v = arg0 ? *(u16 *)((u8 *)arg0 + 0x10) : 4;
     switch (v) {
         case 4:
-            *(s16 *)((u8 *)D_800285E0 + 0x10) = 1;
+            *(s16 *)((u8 *)gRunningThread + 0x10) = 1;
             func_80117E1C(0);
             break;
         case 2:

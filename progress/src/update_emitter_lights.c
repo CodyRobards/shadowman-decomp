@@ -1,5 +1,5 @@
 /* Light-pool entry (0x5C bytes in gEntityPool): `type` selects a handler in
- * func_80237750's switch (type 6 = steady point light, drawn by
+ * emit_entity_pool_lights's switch (type 6 = steady point light, drawn by
  * func_80237514/accumulate_light_shades when `frameStamp` is the current
  * frame). `rangeSq` is the squared falloff range accumulate_light_shades
  * compares against squared distances. `brightness` (+0x18) is the level the

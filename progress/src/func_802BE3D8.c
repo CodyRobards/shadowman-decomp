@@ -48,7 +48,7 @@ M2C_UNK func_802BBAE4();                            /* extern */
 M2C_UNK update_camera_contact_yaw();                            /* extern */
 M2C_UNK try_player_approach();                            /* extern */
 M2C_UNK update_camera_motion_entry3();                            /* extern */
-M2C_UNK func_802BC8F0(M2C_UNK);                     /* extern */
+M2C_UNK update_aim_for_camera_motion_slot(M2C_UNK);                     /* extern */
 M2C_UNK func_802BCA28();                            /* extern */
 M2C_UNK update_camera_motion_aim_angles();                            /* extern */
 M2C_UNK func_802BD2B0();                            /* extern */
@@ -506,8 +506,8 @@ block_19:
             update_camera_motion_aim_angles();
             func_802BCA28();
             update_camera_motion_entry3();
-            func_802BC8F0(0);
-            func_802BC8F0(1);
+            update_aim_for_camera_motion_slot(0);
+            update_aim_for_camera_motion_slot(1);
             if (gInputHeld & 0x80) {
                 M2C_FIELD(&gCameraOffset, f32 *, 0) = 0.0f;
                 M2C_FIELD(&gCameraOffset, f32 *, 4) = 0.0f;

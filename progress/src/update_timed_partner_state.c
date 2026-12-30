@@ -5,7 +5,7 @@ extern s32 tick_countdown_timer(A_44924 *);
 extern void complete_state_transition(A_44924 *);
 extern void playSound(s32, void *, s32);
 extern void transformVector(f32, f32, f32, f32 *, void *);
-s32 func_80244924(A_44924 *a) {
+s32 update_timed_partner_state(A_44924 *a) {
     B_44924 *b = a->b;
     switch (a->state) {
     case 1:

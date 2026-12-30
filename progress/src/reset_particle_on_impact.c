@@ -5,7 +5,7 @@ s32 get_model_frame_count();
 extern char gSweepState[];
 f32 sqrtf(f32);
 
-void func_80296F90(void *arg0) {
+void reset_particle_on_impact(void *arg0) {
     f32 temp_fa0;
     f32 temp_fv0;
     f32 temp_fv0_2;
