@@ -35,7 +35,7 @@ u8 steer_actor_toward_goal(Actor *);
 u8 func_8010BE98(Actor *, s32);
 void turn_body_yaw_scaled(f32);
 f32 trace_collision(Vec3 *, Vec3 *, f32);
-s16 func_8010D490(Vec3 *, s32, s32);
+s16 find_nearest_reachable_node(Vec3 *, s32, s32);
 s16 find_nearest_clear_node(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
 u8 func_8010D1B0(Actor *, f32);
@@ -195,7 +195,7 @@ s32 __repair_phase_t;
             switch (s->state) {
             case 0:
                 a->f28 = -3;
-                a->f2C = func_8010D490(&gBody->pos, a->f44, a->f48);
+                a->f2C = find_nearest_reachable_node(&gBody->pos, a->f44, a->f48);
                 if (a->f2C == -1) s->flag = 1;
                 s->state++;
                 break;

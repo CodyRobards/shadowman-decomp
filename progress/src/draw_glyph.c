@@ -11,7 +11,7 @@ extern f32 screenScaleY;
 extern u8 D_8002C260[];
 void queue_sprite(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
 
-s32 func_802217EC(Font *font, s16 x, s16 y, u8 ch, f32 sx, f32 sy, f32 ox, f32 oy, u8 r, u8 g, u8 b, u8 a)
+s32 draw_glyph(Font *font, s16 x, s16 y, u8 ch, f32 sx, f32 sy, f32 ox, f32 oy, u8 r, u8 g, u8 b, u8 a)
 {
     void *image;
     f32 px;

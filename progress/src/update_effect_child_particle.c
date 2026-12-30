@@ -69,7 +69,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 void buildRotationMatrix(void *, void *);
 ParticleTexture *acquireObject(s32);
-void func_8029B6C4(void *, void *);
+void spawn_jittered_particle(void *, void *);
 
 void update_effect_child_particle(Particle *p, Particle *parent)
 {
@@ -180,7 +180,7 @@ void update_effect_child_particle(Particle *p, Particle *parent)
     position.x = p->position.x + parent->position.x;
     position.y = p->position.y + parent->position.y;
     position.z = p->position.z + parent->position.z;
-    func_8029B6C4(&position, &direction);
+    spawn_jittered_particle(&position, &direction);
   }
   position = p->position;
   if (p->state == 0)

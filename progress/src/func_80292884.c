@@ -3,7 +3,7 @@ extern Ctx gNodesHeader;
 extern s32 *gNodeBucketEntries;
 extern u32 *gNodeBucketCounts;
 extern u32 gNodeBucketBase;
-extern s32 *D_8003694C;
+extern s32 *gNodeGoalDistances;
 extern s32 gNodeBucketTotal;
 u32 func_80292CDC(s32);
 s32 func_80292884(void)
@@ -24,9 +24,9 @@ s32 func_80292884(void)
   for (; i < count; i++)
   {
     id = list[i];
-    if (D_8003694C[id] == -1)
+    if (gNodeGoalDistances[id] == -1)
     {
-      D_8003694C[id] = gNodeBucketBase;
+      gNodeGoalDistances[id] = gNodeBucketBase;
       func_80292CDC(id);
     }
   }

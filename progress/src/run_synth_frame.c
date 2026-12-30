@@ -22,12 +22,12 @@ typedef struct {
 } Synth;
 typedef struct { s32 w0, w1; } Cmd;
 
-extern Synth *D_80027410;
-s32 func_80110A50(Synth *, Player **);
-s32 func_80110AF8(Synth *, s32);
+extern Synth *gSynthDriver;
+s32 synth_find_next_client(Synth *, Player **);
+s32 synth_scale_samples(Synth *, s32);
 void _collectPVoices(Synth *);
 
-Cmd *func_80110784(Cmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
+Cmd *run_synth_frame(Cmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
     Player *client;
     Filt *output;
     s16 tmp;
@@ -37,18 +37,18 @@ Cmd *func_80110784(Cmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen) {
     Cmd *cmdlEnd;
     Cmd *cmdPtr;
 
-    drvr = D_80027410;
+    drvr = gSynthDriver;
     cmdlEnd = cmdList;
     lOutBuf = outBuf;
     tmp = 0;
     if (drvr->head == 0) {
         *cmdLen = 0;
     } else {
-        drvr->paramSamples = func_80110A50(drvr, &client);
+        drvr->paramSamples = synth_find_next_client(drvr, &client);
         while (drvr->paramSamples - drvr->curSamples < outLen) {
             drvr->paramSamples &= ~0xF;
-            client->samplesLeft += func_80110AF8(drvr, (*client->handler)(client));
-            drvr->paramSamples = func_80110A50(drvr, &client);
+            client->samplesLeft += synth_scale_samples(drvr, (*client->handler)(client));
+            drvr->paramSamples = synth_find_next_client(drvr, &client);
         }
         drvr->paramSamples &= ~0xF;
 

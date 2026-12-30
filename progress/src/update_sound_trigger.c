@@ -12,14 +12,21 @@ extern volatile s16 D_8004DF18;
 extern s16 D_8004DF40;
 extern P *gView;
 
-void func_80109AD4(Obj *a) {
-    S *s = a->p;
+/**
+ * If updates are enabled and the view position is inside this sound-trigger zone's box, plays the
+ * zone's sound: state 1 just marks it fired (state 2); otherwise a level-dependent jump table (kept
+ * for matching) either records the sound id, plays it unless music is already playing one of
+ * {1,0x33,0x45}, or plays it with a scaled first parameter. Afterwards, if the zone's b5 flag is set,
+ * the node is unlinked via func_802391FC.
+ */
+void update_sound_trigger(Obj *node) {
+    S *zone = node->p;
 
     if ((gUpdateFlags & 1) && D_800458F0 == 0 && gEffectState.unk6 != 1 && gEffectState.unk8C != 5 &&
-        s != 0 && s->state != 2 && s->id != D_8004DF18 &&
-        point_inside_box(gView->x, gView->y, gView->z, s->box)) {
-        if (s->state == 1) {
-            s->state = 2;
+        zone != 0 && zone->state != 2 && zone->id != D_8004DF18 &&
+        point_inside_box(gView->x, gView->y, gView->z, zone->box)) {
+        if (zone->state == 1) {
+            zone->state = 2;
             return;
         }
         {
@@ -28,21 +35,21 @@ void func_80109AD4(Obj *a) {
             if ((u32)swv < 0x13) {
                 goto *(void *)jtbl_1006A0[swv];
             }
-            func_80107D8C((s32)((f32)s->h8 * *(f32 *)0x1006EC), s->id, s->b4, s->h6);
+            func_80107D8C((s32)((f32)zone->h8 * *(f32 *)0x1006EC), zone->id, zone->b4, zone->h6);
             goto Lend;
         }
 La:
-        D_8004DF40 = s->id;
+        D_8004DF40 = zone->id;
         goto Lend;
 Lb:
         if (func_80108B80() && (D_8004DF18 == 1 || D_8004DF18 == 0x33 || D_8004DF18 == 0x45)) {
             goto Lend;
         }
 Ldef:
-        func_80107D8C((s32)((f32)s->h8 * *(f32 *)0x1006EC), s->id, s->b4, s->h6);
+        func_80107D8C((s32)((f32)zone->h8 * *(f32 *)0x1006EC), zone->id, zone->b4, zone->h6);
 Lend:
-        if (s->b5) {
-            func_802391FC(a);
+        if (zone->b5) {
+            func_802391FC(node);
         }
     }
 }

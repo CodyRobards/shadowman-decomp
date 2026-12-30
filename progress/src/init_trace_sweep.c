@@ -16,7 +16,7 @@ typedef struct {
 } Sweep;
 extern s32 gTraceAnyHitOnly;
 
-void func_8024059C(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
+/* Set up a sphere-sweep trace for trace_sweep/traceLineOfSight: stores the start and end points (end is also the current hit end), the radius-expanded bounds at both ends, the delta and its length, squared length and inverse, the midpoint and diameter, and the reach (length + radius); clears the hit flag and collision count and the any-hit-only trace mode. */ void init_trace_sweep(Vec3f *from, Vec3f *to, f32 radius, Sweep *sweep) {
     sweep->from.x = from->x;
     sweep->from.y = from->y;
     sweep->from.z = from->z;

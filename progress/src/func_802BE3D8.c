@@ -52,7 +52,7 @@ M2C_UNK func_802BC8F0(M2C_UNK);                     /* extern */
 M2C_UNK func_802BCA28();                            /* extern */
 M2C_UNK update_camera_motion_aim_angles();                            /* extern */
 M2C_UNK func_802BD2B0();                            /* extern */
-M2C_UNK func_802BD554();                            /* extern */
+M2C_UNK update_directional_light_shadow_fade();                            /* extern */
 M2C_UNK func_802BD70C();                            /* extern */
 M2C_UNK func_802BDD60();                   /* extern */
 M2C_UNK func_802BDFA8(f32, f32, f32);               /* extern */
@@ -150,7 +150,7 @@ extern s32 gAimFallbackPlayerCount;
 extern s32 D_8007BE44;
 extern M2C_UNK D_8007BE50;
 extern s32 D_8007BE5C;
-extern M2C_UNK D_8007BE64;
+extern M2C_UNK gBaseDirectionalLightColor;
 extern void *gApproachActor;
 extern s32 D_8007BE80;
 extern M2C_UNK gTransitionCenter;
@@ -658,7 +658,7 @@ block_19:
             M2C_FIELD(var_s0_3, f32 *, -0x34) = (f32) ((temp_f2_6 * *(f32 *)var_s1_2) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 4)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 8)) + M2C_FIELD(var_s0_3, f32 *, 0x24));
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m4) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0xC)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x10)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x14)) + M2C_FIELD(var_s0_3, f32 *, 0x28));
             (((Rec_func_802BE3D8_temp_s2 *) temp_s2)->m8) = (f32) ((temp_f2_6 * M2C_FIELD(var_s0_3, f32 *, 0x18)) + (temp_f7 * M2C_FIELD(var_s0_3, f32 *, 0x1C)) + (temp_f6_3 * M2C_FIELD(var_s0_3, f32 *, 0x20)) + M2C_FIELD(var_s0_3, f32 *, 0x2C));
-            func_802BD554();
+            update_directional_light_shadow_fade();
             if ((gAltViewActive == 0) && (gView != &D_80075078)) {
                 if (gCameraMotion.type != 0xB0) {
                     if (!(D_80075F50 & 8)) {
@@ -693,9 +693,9 @@ block_19:
             }
             var_s0_4 = (u8 *)&D_80075598 + 4;
             pop_view_matrix(var_s0_4);
-            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->r = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->r;
-            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->g = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->g;
-            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->b = ((struct { u8 r; u8 g; u8 b; } *)&D_8007BE64)->b;
+            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->r = ((struct { u8 r; u8 g; u8 b; } *)&gBaseDirectionalLightColor)->r;
+            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->g = ((struct { u8 r; u8 g; u8 b; } *)&gBaseDirectionalLightColor)->g;
+            ((struct { u8 r; u8 g; u8 b; } *)&gDirectionalLightColor)->b = ((struct { u8 r; u8 g; u8 b; } *)&gBaseDirectionalLightColor)->b;
             temp_s0 = var_s0_4 - 0x34;
             (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m24) + M2C_FIELD(&gCameraOffset, f32 *, 0));
             (((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) = (f32) ((((Rec_func_802BE3D8_temp_s0 *) temp_s0)->m28) + M2C_FIELD(&gCameraOffset, f32 *, 4));

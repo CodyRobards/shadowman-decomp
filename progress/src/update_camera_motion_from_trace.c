@@ -1,67 +1,77 @@
-typedef struct { f32 x, y, z; } Vec3_5B44;
+typedef struct { f32 x, y, z; } CameraVec3;
 typedef struct {
     u8 pad0[0xC];
-    f32 unkC, unk10, unk14;
+    f32 rootOffsetX, rootOffsetY, rootOffsetZ;
     u8 pad18[4];
-    f32 unk1C;
+    f32 yaw;
     u8 pad20[4];
-    Vec3_5B44 pos;
+    CameraVec3 position;
     u8 pad30[4];
-    f32 m[3][3];
-} Rec_5B44;
-typedef struct { u8 pad0; u8 unk1; } Obj_5B44;
-typedef struct { u8 pad0[0x78]; s32 unk78; u8 pad7C[0x14]; Obj_5B44 *unk90; } Glob_5B44;
+    f32 rotation[3][3];
+} CameraObject;
+typedef struct { u8 pad0; u8 flags; } TracedObject;
+typedef struct { u8 pad0[0x78]; s32 traceHit; u8 pad7C[0x14]; TracedObject *tracedObject; } SweepTraceState;
 void start_motion(void *, void *, s32, s32, s32, s32);
 s32 camera_motion_frame_before_limit(void);
 void spawn_camera_event_effects(void);
 void trigger_camera_relative_motion(void);
-void trace_line_mode1(Vec3_5B44 *, Vec3_5B44 *, f32);
-f32 get_object_longest_edge_yaw(Obj_5B44 *);
+void trace_line_mode1(CameraVec3 *, CameraVec3 *, f32);
+f32 get_object_longest_edge_yaw(TracedObject *);
 extern s32 gInputHeld;
-extern Glob_5B44 gSweepState;
+extern SweepTraceState gSweepState;
 extern char gCameraMotion[];
-extern Rec_5B44 gCamera;
+extern CameraObject gCamera;
 
+/**
+ * Per-frame camera update driven by a look-ahead trace. While the current
+ * camera motion has not passed its frame limit and button 1 is not held,
+ * motion 0x35 is simply restarted. Otherwise camera event effects and
+ * relative motion run, a trace is cast from above the camera position to
+ * a point ahead of it (the look offset rotated by the camera matrix);
+ * when the trace finds no object the camera root offsets are zeroed and
+ * motion 0x36 starts, and when the traced object carries flag 8 its
+ * longest-edge yaw is adopted before motion 0x35 restarts.
+ */
 void update_camera_motion_from_trace(void) {
-    Vec3_5B44 v;
-    Vec3_5B44 out;
-    Vec3_5B44 *src;
-    f32 (*m)[3];
-    Rec_5B44 *rec;
-    Obj_5B44 *obj;
-    f32 k;
-    f32 x;
+    CameraVec3 aheadOffset;
+    CameraVec3 traceEnd;
+    CameraVec3 *src;
+    f32 (*rotation)[3];
+    CameraObject *camera;
+    TracedObject *traced;
+    f32 verticalOffset;
+    f32 zeroOffset;
 
     if (camera_motion_frame_before_limit() != 0 && !(gInputHeld & 1)) {
     start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);return;}
     {
         spawn_camera_event_effects();
         trigger_camera_relative_motion();
-        src = &v;
-        k = *(f32 *)0x2184C4;
-        v.x = 0.0f;
-        v.y = k;
-        v.z = *(f32 *)0x2184C8;
-        m = gCamera.m;
-        out.x = src->y * m[0][1] + src->z * m[0][2];
-        out.y = src->y * m[1][1] + src->z * m[1][2];
-        out.z = src->y * m[2][1] + src->z * m[2][2];
-        rec = &gCamera;
-        out.x += rec->pos.x;
-        out.y += rec->pos.y;
-        out.z += rec->pos.z;
-        x = v.x;
-        v = rec->pos;
-        v.y += k;
-        trace_line_mode1(&v, &out, 5.0f);
-        obj = gSweepState.unk90;
-        if (obj == 0 || gSweepState.unk78 == 0) {
-            rec->unkC = x;
-            rec->unk10 = x;
-            rec->unk14 = x;
-            start_motion(rec, gCameraMotion, 0x36, 0xA, 0x1E, 2);
+        src = &aheadOffset;
+        verticalOffset = *(f32 *)0x2184C4;
+        aheadOffset.x = 0.0f;
+        aheadOffset.y = verticalOffset;
+        aheadOffset.z = *(f32 *)0x2184C8;
+        rotation = gCamera.rotation;
+        traceEnd.x = src->y * rotation[0][1] + src->z * rotation[0][2];
+        traceEnd.y = src->y * rotation[1][1] + src->z * rotation[1][2];
+        traceEnd.z = src->y * rotation[2][1] + src->z * rotation[2][2];
+        camera = &gCamera;
+        traceEnd.x += camera->position.x;
+        traceEnd.y += camera->position.y;
+        traceEnd.z += camera->position.z;
+        zeroOffset = aheadOffset.x;
+        aheadOffset = camera->position;
+        aheadOffset.y += verticalOffset;
+        trace_line_mode1(&aheadOffset, &traceEnd, 5.0f);
+        traced = gSweepState.tracedObject;
+        if (traced == 0 || gSweepState.traceHit == 0) {
+            camera->rootOffsetX = zeroOffset;
+            camera->rootOffsetY = zeroOffset;
+            camera->rootOffsetZ = zeroOffset;
+            start_motion(camera, gCameraMotion, 0x36, 0xA, 0x1E, 2);
             return;
-        } else if (obj->unk1 & 8) {
+        } else if (traced->flags & 8) {
             goto angle;
         }
     }
@@ -69,7 +79,5 @@ normal:
     start_motion(&gCamera, gCameraMotion, 0x35, 0xA, 0x1E, 2);
     return;
 angle:
-    rec->unk1C = get_object_longest_edge_yaw(obj);
+    camera->yaw = get_object_longest_edge_yaw(traced);
 }
-
-

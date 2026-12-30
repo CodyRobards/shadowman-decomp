@@ -4,7 +4,7 @@ typedef struct { s32 a; s32 b; Obj *obj; char pad[8]; } Ent;
 extern Ent D_80045930[];
 extern char gCamera[];
 s32 func_80257138();
-s32 func_8027363C();
+s32 move_node_to_team_list();
 
 void *func_802D5004(char *arg0) {
     Ent *e = D_80045930;
@@ -12,7 +12,7 @@ void *func_802D5004(char *arg0) {
     o->b71 = arg0[0xB];
     if (o->sub != NULL) {
         if ((char *)o != gCamera && o->sub->kind == 1) {
-            func_8027363C(o->sub, *(s32 *)(arg0 + 8));
+            move_node_to_team_list(o->sub, *(s32 *)(arg0 + 8));
         }
         if (o->sub->kind == 2 && o->sub->id == 0x20B) {
             func_80257138(o->sub, *(s32 *)(arg0 + 8));

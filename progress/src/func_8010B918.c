@@ -6,7 +6,7 @@ typedef struct { char pad0[0xC]; s32 id; char box[1]; } Obj;
 typedef struct { V3i pos; f32 angle; u16 val; s16 snd; s16 idx; s16 pad; Obj *obj; } Ent;
 typedef struct Node { struct Node *next; struct Node *prev; Ent *ent; } Node;
 s32 point_inside_box(f32, f32, f32, void *);
-void func_8027363C(void *, s32);
+void move_node_to_team_list(void *, s32);
 extern Node **D_8002D494;
 extern G gCamera;
 extern H *D_8004EC90[];
@@ -33,7 +33,7 @@ s32 func_8010B918(void) {
                             t->rx = 0;
                             t->ry = ent->angle;
                             t->rz = 0;
-                            func_8027363C(D_8004EC90[ent->idx], ent->snd);
+                            move_node_to_team_list(D_8004EC90[ent->idx], ent->snd);
                         }
                         D_8004EC20[ent->idx] = ent->val;
                         return ent->val;

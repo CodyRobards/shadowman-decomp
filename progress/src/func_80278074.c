@@ -8,7 +8,7 @@ extern s32 D_8007B0B8;
 s32 flag_is_set();
 void set_current_actor();
 void restore_current_actor();
-void func_8027363C();
+void move_node_to_team_list();
 
 void func_80278074(void *arg0) {
     s32 t;
@@ -23,7 +23,7 @@ void func_80278074(void *arg0) {
         D_8007B0B4->p64->a = 0;
         D_8007B0B4->p64->b = 0;
         D_8007B0B4->p64->c = 0;
-        func_8027363C(D_8007B0B4->f88, 8);
+        move_node_to_team_list(D_8007B0B4->f88, 8);
         D_8007B0B0->f9a = 2;
     }
     D_8007B0B8 = 0;

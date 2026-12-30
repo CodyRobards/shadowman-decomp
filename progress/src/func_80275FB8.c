@@ -1,6 +1,6 @@
 extern signed char D_8007AFE1;
 extern signed char D_8007AFE0;
-s32 func_8027363C();
+s32 move_node_to_team_list();
 s32 func_80275F40();
 extern char D_8004EC80[];
 extern s32 gLevelId;
@@ -27,7 +27,7 @@ void func_80275FB8(void) {
     if ((gLevelId == 3) || (gLevelId == 0x13)) {
         temp_v0 = func_80275F40(0x1F);
         if (temp_v0 != 0) {
-            func_8027363C(temp_v0, 0x10);
+            move_node_to_team_list(temp_v0, 0x10);
         }
     }
 }

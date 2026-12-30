@@ -16,11 +16,11 @@ typedef struct { u8 pad0[0x7A]; s16 state; u8 pad7C[8]; TriggerModelPart *part84
 struct ZoneTriggerObject { u8 pad0[8]; s32 activated; TriggerModel *model; ZoneTrigger *trigger; u8 pad14[0x3C]; };
 typedef struct { s32 flags; s32 state; u8 pad[0x54]; } AutoResetRecord;
 typedef struct { u8 pad[0x24]; TriggerVec3 pos; } TriggerCamera;
-extern s32 D_8002D480;
+extern s32 gZoneTriggerCount;
 extern s32 gObjectRecordCount;
 extern s32 gSoundGroupIndex;
 extern ZoneTriggerObject gObjectRecordTable[];
-extern AutoResetRecord D_800707A8[];
+extern AutoResetRecord gZoneTriggers[];
 extern TriggerCamera gCamera;
 extern u8 gCameraPos[];
 s32 point_inside_box(f32, f32, f32, void *);
@@ -108,8 +108,8 @@ void update_object_zone_triggers(void) {
     }
     {
         s32 recordIndex;
-        for (recordIndex = 0; recordIndex < D_8002D480; recordIndex++) {
-            AutoResetRecord *record = &D_800707A8[recordIndex];
+        for (recordIndex = 0; recordIndex < gZoneTriggerCount; recordIndex++) {
+            AutoResetRecord *record = &gZoneTriggers[recordIndex];
             if (record->flags & 0x80) {
                 record->state = (record->flags & 0x20) ? 0 : 2;
             }

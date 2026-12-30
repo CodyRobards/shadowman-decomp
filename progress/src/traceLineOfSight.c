@@ -24,7 +24,7 @@ extern State418 gSweepState;
 extern s32 gTraceResult;
 extern s32 gTraceAnyHitOnly;
 extern s32 gTraceMode;
-void func_8024059C(s32, s32, f32, State418 *);
+void init_trace_sweep(s32, s32, f32, State418 *);
 void func_80240A80(s32);
 void func_802412CC(void);
 void init_level_relative_sweep(s32, s32, f32, State418 *);
@@ -57,12 +57,12 @@ s32 traceLineOfSight(s32 arg0, s32 arg1, f32 arg2, s32 arg3) {
         func_80241A24(state);
         if (state->unk78 != 1 && (arg3 & 2)) {
             gTraceMode = 2;
-            func_8024059C(arg0, arg1, arg2, state);
+            init_trace_sweep(arg0, arg1, arg2, state);
             gTraceAnyHitOnly = 1;
             func_802412CC();
         }
     } else if (arg3 & 2) {
-        func_8024059C(arg0, arg1, arg2, state);
+        init_trace_sweep(arg0, arg1, arg2, state);
         if (state->unk58 == 0.0f) {
 fail:
             return 0;

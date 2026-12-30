@@ -10,63 +10,70 @@ void func_8025DD0C(s32, u8);
 void apply_model_color(s32);
 extern s32 gLoadedObject;
 extern s32 gView;
-void draw_object(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+/**
+ * Draws an object if it has a model (+0x64) and model list (+0x80): builds its rotation matrix from
+ * the angles at +0x18 (multiplying when flags&2, directly otherwise), copies the position at +0x24
+ * into the matrix translation, scales the matrix rows by the scale at +0x30, selects the model
+ * (advanced by modelIndex*0x10 when positive), pushes the view matrix, multiplies it by the object
+ * matrix, projects/draws the model, and pops the matrix.
+ */
+void draw_object(void *object, s32 flags, s32 arg2, s32 modelIndex)
 {
-  s32 sp10[4];
+  s32 rotationMatrix[4];
   s32 scratch[8];
   s32 sp40[12];
-  s32 temp_v0;
-  void *temp_a0;
-  void *temp_a0_2;
-  void *temp_s1;
+  s32 selectedModel;
+  void *angles;
+  void *viewMatrix;
+  void *objectMatrix;
   f32 scale;
   setMem(&sp40, 0, 0x30);
-  if (((*((s32 *) (((char *) arg0) + 0x64))) != 0) && ((*((s32 *) (((char *) arg0) + 0x80))) != 0))
+  if (((*((s32 *) (((char *) object) + 0x64))) != 0) && ((*((s32 *) (((char *) object) + 0x80))) != 0))
   {
-    temp_a0 = arg0 + 0x18;
-    if (arg1 & 2)
+    angles = object + 0x18;
+    if (flags & 2)
     {
-      buildRotationMatrix(temp_a0, &sp10);
+      buildRotationMatrix(angles, &rotationMatrix);
       ;
-      multiply_matrix(arg0 + 0x34, &sp10, arg0 + 0x34);
+      multiply_matrix(object + 0x34, &rotationMatrix, object + 0x34);
     }
     else
     {
-      anglesToMatrix(temp_a0, arg0 + 0x34);
+      anglesToMatrix(angles, object + 0x34);
     }
-    temp_s1 = arg0 + 0x34;
-    *((f32 *) (((char *) temp_s1) + 0x24)) = *((f32 *) (((char *) arg0) + 0x24));
-    *((f32 *) (((char *) temp_s1) + 0x28)) = *((f32 *) (((char *) arg0) + 0x28));
-    *((f32 *) (((char *) temp_s1) + 0x2C)) = *((f32 *) (((char *) arg0) + 0x2C));
-    scale = *((f32 *) (((char *) arg0) + 0x30));
-    *((f32 *) (((char *) arg0) + 0x34)) *= scale;
-    *((f32 *) (((char *) temp_s1) + 0x4)) *= scale;
-    *((f32 *) (((char *) temp_s1) + 0x8)) *= scale;
-    *((f32 *) (((char *) temp_s1) + 0xC)) *= scale;
-    *((f32 *) (((char *) temp_s1) + 0x10)) *= scale;
-    *((f32 *) (((char *) temp_s1) + 0x14)) *= scale;
-    *((f32 *) (((char *) temp_s1) + 0x18)) *= scale;
-    *((f32 *) (((char *) temp_s1) + 0x1C)) *= scale;
-    *((f32 *) (((char *) temp_s1) + 0x20)) *= scale;
-    func_8025DD0C(*((s32 *) (((char *) arg0) + 0x64)), *((u8 *) (((char *) arg0) + 0x70)));
-    if (arg1 & 4)
+    objectMatrix = object + 0x34;
+    *((f32 *) (((char *) objectMatrix) + 0x24)) = *((f32 *) (((char *) object) + 0x24));
+    *((f32 *) (((char *) objectMatrix) + 0x28)) = *((f32 *) (((char *) object) + 0x28));
+    *((f32 *) (((char *) objectMatrix) + 0x2C)) = *((f32 *) (((char *) object) + 0x2C));
+    scale = *((f32 *) (((char *) object) + 0x30));
+    *((f32 *) (((char *) object) + 0x34)) *= scale;
+    *((f32 *) (((char *) objectMatrix) + 0x4)) *= scale;
+    *((f32 *) (((char *) objectMatrix) + 0x8)) *= scale;
+    *((f32 *) (((char *) objectMatrix) + 0xC)) *= scale;
+    *((f32 *) (((char *) objectMatrix) + 0x10)) *= scale;
+    *((f32 *) (((char *) objectMatrix) + 0x14)) *= scale;
+    *((f32 *) (((char *) objectMatrix) + 0x18)) *= scale;
+    *((f32 *) (((char *) objectMatrix) + 0x1C)) *= scale;
+    *((f32 *) (((char *) objectMatrix) + 0x20)) *= scale;
+    func_8025DD0C(*((s32 *) (((char *) object) + 0x64)), *((u8 *) (((char *) object) + 0x70)));
+    if (flags & 4)
     {
-      apply_model_color(*((s32 *) (((char *) arg0) + 0x64)));
+      apply_model_color(*((s32 *) (((char *) object) + 0x64)));
     }
-    if (arg3 > 0)
+    if (modelIndex > 0)
     {
-      temp_v0 = (*((s32 *) (((char *) arg0) + 0x80))) + (arg3 * 0x10);
-      *((s32 *) (((char *) arg0) + 0x80)) = temp_v0;
-      gLoadedObject = temp_v0;
+      selectedModel = (*((s32 *) (((char *) object) + 0x80))) + (modelIndex * 0x10);
+      *((s32 *) (((char *) object) + 0x80)) = selectedModel;
+      gLoadedObject = selectedModel;
     }
     else
     {
-      gLoadedObject = *((s32 *) (((char *) arg0) + 0x80));
+      gLoadedObject = *((s32 *) (((char *) object) + 0x80));
     }
     push_view_matrix((f32 *) (gView + 0x3C));
-    temp_a0_2 = (void *) (gView + 0x3C);
-    multiply_3x4_matrices(gView + 0x3C, temp_s1, gView + 0x3C);
-    project_and_draw_model(arg0, 1);
+    viewMatrix = (void *) (gView + 0x3C);
+    multiply_3x4_matrices(gView + 0x3C, objectMatrix, gView + 0x3C);
+    project_and_draw_model(object, 1);
     pop_view_matrix((f32 *) (gView + 0x3C));
   }
 }

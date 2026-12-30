@@ -51,7 +51,7 @@ typedef struct {
 s32 flag_is_set(s32);
 void update_object_rotation_matrix(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_8027363C(void *, s32);
+void move_node_to_team_list(void *, s32);
 void func_80273BCC(void);
 
 extern Vec3 D_2142E8;
@@ -140,7 +140,7 @@ void start_current_body_motion(MotionEntry *entry) {
         D_8007B0B0->stateA6 = 0x8C;
         D_8007B0B0->subState9A = 2;
         if (D_8007B0B4->teamId != 8) {
-            func_8027363C(D_8007B0B4->teamNode, 8);
+            move_node_to_team_list(D_8007B0B4->teamNode, 8);
         }
         break;
     }

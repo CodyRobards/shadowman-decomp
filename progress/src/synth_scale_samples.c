@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80110AF8(void *arg0, s32 arg1) {
+s32 synth_scale_samples(void *arg0, s32 arg1) {
     return (s32) (((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44) * *(f32 *)0x102170) + *(f32 *)0x102174);
 }
 

@@ -1,5 +1,5 @@
 float sqrtf(float);
-void func_80245D5C(float *a, float *b) {
+void compute_box_center_and_radius(float *a, float *b) {
     float h = *(float *)0x202968;
     float dx, dy, dz;
     b[0] = (a[1] + a[0]) * h;

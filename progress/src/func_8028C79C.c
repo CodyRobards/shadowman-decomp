@@ -16,7 +16,7 @@ s32 play_actor_anim(s32, s32);
 s32 set_state_if_anim_done(s32);
 s32 actor_near_body(f32);
 void func_8028D100(void);
-void func_8028CF48(void);
+void update_body_movement_toward_target(void);
 
 void func_8028C79C(void) {
     gBody->unk1C = gActor->unkB8;
@@ -59,7 +59,7 @@ void func_8028C79C(void) {
             gActor->unk9E = -1;
         } else {
             func_8028D100();
-            func_8028CF48();
+            update_body_movement_toward_target();
         }
         break;
     }

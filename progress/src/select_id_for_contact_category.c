@@ -1,10 +1,16 @@
 s32 func_80265490(void); s32 randomNext(void); s32 func_80108EEC(void);
-s32 func_80109080(void) {
-    s32 v;
+/**
+ * Called through a table, with no direct callers. If the gate check passes it returns one of two ids
+ * (0x10B/0x10C) at random; otherwise it asks the contact scan for the current category and maps it to
+ * a fixed id, or to one of a random pair for several categories, returning -1 when the scan finds no
+ * category (and for category 4).
+ */
+s32 select_id_for_contact_category(void) {
+    s32 category;
     if (func_80265490() != 0) return (s16)(randomNext() % 2 + 0x10B);
-    v = (s16)func_80108EEC();
-    if (v == -1) return -1;
-    switch (v) {
+    category = (s16)func_80108EEC();
+    if (category == -1) return -1;
+    switch (category) {
     case 3: return 0x143;
     case 15: return 0x13B;
     case 16: return 0xF9;

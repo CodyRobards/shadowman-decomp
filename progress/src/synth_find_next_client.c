@@ -16,7 +16,7 @@ M2C_UNK audio_assert_noop(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_102150;
 extern M2C_UNK D_102154;
 
-s32 func_80110A50(void *arg0, void **arg1) {
+s32 synth_find_next_client(void *arg0, void **arg1) {
     s32 var_s0;
     void *var_a0;
 

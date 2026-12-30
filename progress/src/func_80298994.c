@@ -4,7 +4,7 @@ typedef struct { V3 pos; V3 vel; u8 pad18[0x2C]; Buf *unk44; s32 unk48; f32 unk4
 s32 allocZeroedBlock(s32, s32, s32);
 f32 randomOffset(f32);
 Obj *spawn_particle(V3 *, V3 *, s32 *);
-void *func_8029B6C4(void *, f32 *);
+void *spawn_jittered_particle(void *, f32 *);
 extern s32 D_80036CC8;
 
 void func_80298994(V3 *arg0, V3 *arg1) {
@@ -41,7 +41,7 @@ void func_80298994(V3 *arg0, V3 *arg1) {
                 p.y += randomOffset(b);
                 i++;
                 p.z += randomOffset(b);
-                func_8029B6C4(&p, &v.x);
+                spawn_jittered_particle(&p, &v.x);
             } while (i < 0x20);
         }
     }

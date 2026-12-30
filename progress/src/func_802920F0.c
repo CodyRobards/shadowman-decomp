@@ -17,7 +17,7 @@ extern M2C_UNK gNodesHeader;
 extern s32 gNodeBucketEntries;
 extern s32 gNodeBucketCounts;
 extern s32 gNodes;
-extern s32 D_8003694C;
+extern s32 gNodeGoalDistances;
 
 s32 func_802920F0(void) {
     s32 *__base_D_80036940;
@@ -34,7 +34,7 @@ s32 func_802920F0(void) {
     if ((*__base_D_80036940) != 0) {
         (*__base_D_80036940) = 0;
     }
-    __base_D_8003694C = &D_8003694C;
+    __base_D_8003694C = &gNodeGoalDistances;
     if ((*__base_D_8003694C) != 0) {
         (*__base_D_8003694C) = 0;
     }

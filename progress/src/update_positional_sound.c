@@ -9,76 +9,87 @@ extern s32 gDefaultListHead;
 extern s32 gObjectListHeads;
 extern s32 D_800458F0;
 extern s32 gUpdateFlags;
-inline static s32 inline_fn(void *arg0)
+inline static s32 inline_fn(void *soundState)
 {
-  return *((s32 *) (((char *) arg0) + 4));
+  return *((s32 *) (((char *) soundState) + 4));
 }
 
-void update_positional_sound(void *arg0)
+/**
+ * Per-frame update of a positional sound task, run through its task-list
+ * callback. It works out the sound's volume from its camera-relative
+ * distance (quartered while D_800458F0 is set), starts the voice when the
+ * volume reaches 0xFA1, sends a voice update when the volume moves by at
+ * least 0x1F5, and stops the voice and moves the node back to its per-type
+ * list when it becomes inaudible. The 0x800000 bit at soundState+4 marks a
+ * playing voice; a type of 0x7F means the node belongs to no list, and
+ * moving the node to gDefaultListHead marks it as playing.
+ *
+ * Node layout (soundState = node + 8): +0 world position pointer,
+ * +4 voice id (s8) and flags (s32), +6 sound id (u16), +0xC last volume (s16).
+ */
+void update_positional_sound(void *node)
 {
-  s32 sp18[4];
-  s32 temp_a0;
-  s32 temp_v0;
-  s32 temp_v0_3;
-  s32 var_a1;
-  s32 var_s1;
-  s32 var_v0;
-  s8 temp_v0_2;
-  void *temp_s0;
-  temp_s0 = ((char *) arg0) + 8;
+  s32 cameraPos[4];
+  s32 clearedFlags;
+  s32 unusedTemp;
+  s32 setFlags;
+  s32 listHead;
+  s32 volume;
+  s32 volumeDelta;
+  s8 voiceId;
+  void *soundState;
+  soundState = ((char *) node) + 8;
   if (gUpdateFlags & 1)
   {
-    transform_to_camera_space(&sp18, *((s32 *) (((char *) arg0) + 8)));
-    var_s1 = (s32) sound_volume_for_distance(&sp18, *((u32 *) (gSoundTable + ((*((u16 *) (((char *) temp_s0) + 6))) * 0xC))));
+    transform_to_camera_space(&cameraPos, *((s32 *) (((char *) node) + 8)));
+    volume = (s32) sound_volume_for_distance(&cameraPos, *((u32 *) (gSoundTable + ((*((u16 *) (((char *) soundState) + 6))) * 0xC))));
     if (D_800458F0 != 0)
     {
-      var_s1 = var_s1 >> 2;
+      volume = volume >> 2;
     }
-    if (inline_fn(temp_s0) & 0x800000)
+    if (inline_fn(soundState) & 0x800000)
     {
-      if ((var_s1 < 0xFA1) == 0)
+      if ((volume < 0xFA1) == 0)
       {
-        var_v0 = (*((s16 *) (((char *) temp_s0) + 0xC))) - var_s1;
-        if (var_v0 < 0)
+        volumeDelta = (*((s16 *) (((char *) soundState) + 0xC))) - volume;
+        if (volumeDelta < 0)
         {
-          var_v0 = -var_v0;
+          volumeDelta = -volumeDelta;
         }
-        if (var_v0 >= 0x1F5)
+        if (volumeDelta >= 0x1F5)
         {
-          do { update_sound_voice(*((u8 *) (((char *) temp_s0) + 4)), (s16) (*((u16 *) (((char *) temp_s0) + 6))), 0, 0x3F, (s32) ((s16) var_s1), *((f32 *) 0x100698)); } while (0);
-          *((s16 *) (((char *) temp_s0) + 0xC)) = (s16) var_s1;
+          do { update_sound_voice(*((u8 *) (((char *) soundState) + 4)), (s16) (*((u16 *) (((char *) soundState) + 6))), 0, 0x3F, (s32) ((s16) volume), *((f32 *) 0x100698)); } while (0);
+          *((s16 *) (((char *) soundState) + 0xC)) = (s16) volume;
         }
       }
       else
       {
-        stop_sound_voice(*((s8 *) (((char *) temp_s0) + 4)));
-        temp_a0 = inline_fn(temp_s0) & 0xFF7FFFFF;
-        *((s32 *) (((char *) temp_s0) + 4)) = temp_a0;
-        if ((temp_a0 & 0x7F0000) != 0x7F0000)
+        stop_sound_voice(*((s8 *) (((char *) soundState) + 4)));
+        clearedFlags = inline_fn(soundState) & 0xFF7FFFFF;
+        *((s32 *) (((char *) soundState) + 4)) = clearedFlags;
+        if ((clearedFlags & 0x7F0000) != 0x7F0000)
         {
-          var_a1 = *((s32 *) (((2 * (((s32) (temp_a0 << 9)) >> 0x19)) * 2) + gObjectListHeads));
-          move_node_to_list_tail(arg0, var_a1);
+          listHead = *((s32 *) (((2 * (((s32) (clearedFlags << 9)) >> 0x19)) * 2) + gObjectListHeads));
+          move_node_to_list_tail(node, listHead);
         }
       }
     }
     else
-      if ((var_s1 < 0xFA1) == 0)
+      if ((volume < 0xFA1) == 0)
     {
-      temp_v0_2 = start_sound_voice((s16) (*((u16 *) (((char *) temp_s0) + 6))), 0, 0x3F, (s16) var_s1, *((f32 *) 0x10069C), 1);
-      *((s8 *) (((char *) temp_s0) + 4)) = temp_v0_2;
-      if (temp_v0_2 != (-1))
+      voiceId = start_sound_voice((s16) (*((u16 *) (((char *) soundState) + 6))), 0, 0x3F, (s16) volume, *((f32 *) 0x10069C), 1);
+      *((s8 *) (((char *) soundState) + 4)) = voiceId;
+      if (voiceId != (-1))
       {
-        *((s16 *) (((char *) temp_s0) + 0xC)) = (s16) var_s1;
-        temp_v0_3 = (*((s32 *) (((char *) temp_s0) + 4))) | 0x800000;
-        *((s32 *) (((char *) temp_s0) + 4)) = temp_v0_3;
-        if ((temp_v0_3 & 0x7F0000) != 0x7F0000)
+        *((s16 *) (((char *) soundState) + 0xC)) = (s16) volume;
+        setFlags = (*((s32 *) (((char *) soundState) + 4))) | 0x800000;
+        *((s32 *) (((char *) soundState) + 4)) = setFlags;
+        if ((setFlags & 0x7F0000) != 0x7F0000)
         {
-          var_a1 = gDefaultListHead;
-          move_node_to_list_tail(arg0, var_a1);
+          listHead = gDefaultListHead;
+          move_node_to_list_tail(node, listHead);
         }
       }
     }
   }
 }
-
-

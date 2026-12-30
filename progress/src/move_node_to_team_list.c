@@ -1,7 +1,7 @@
 typedef struct N { struct N *next; struct N *prev; char *owner; } N;
 extern N **gTeamListHeads;
 
-void func_8027363C(N *a, s32 i) {
+void move_node_to_team_list(N *a, s32 i) {
     N *p = a->prev;
     N *n = a->next;
     char *o = a->owner;

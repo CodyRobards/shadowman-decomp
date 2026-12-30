@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80110050();                            /* extern */
-extern s32 D_80027410;
+extern s32 gSynthDriver;
 
 void func_8010EFE0(void) {
     s32 *__base_D_80027410;
-    __base_D_80027410 = &D_80027410;
+    __base_D_80027410 = &gSynthDriver;
     if ((*__base_D_80027410) != 0) {
         func_80110050();
         (*__base_D_80027410) = 0;

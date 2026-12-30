@@ -8,7 +8,7 @@ extern B *D_8007B0B4;
 extern f32 D_802142E0;
 extern f32 D_802142E4;
 void func_802D2180(void *);
-void func_8027363C(void *, s32);
+void move_node_to_team_list(void *, s32);
 void accumulate_actor_velocity_and_move(void);
 
 void func_80277950(void) {
@@ -18,7 +18,7 @@ void func_80277950(void) {
         switch (D_8007B0B0->state) {
         case 0:
             if (D_8007B0B4->mode != 9) {
-                func_8027363C(D_8007B0B4->p, 9);
+                move_node_to_team_list(D_8007B0B4->p, 9);
                 D_8007B0B4->f = *(f32 *)0x2142E0;
             }
             break;

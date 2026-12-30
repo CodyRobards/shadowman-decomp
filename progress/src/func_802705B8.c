@@ -34,7 +34,7 @@ extern Brain *gActor;
 extern Actor *gBody;
 extern Actor gCamera;
 extern Node *gNodes;
-extern s32 *D_8003694C;
+extern s32 *gNodeGoalDistances;
 extern s32 D_800311FC;
 extern s32 gLevelId;
 extern KindInfo gWeaponInfo[];
@@ -48,7 +48,7 @@ s32 randomNext(void);
 void actor_enter_state_3(void);
 void set_actor_state(u8);
 s16 find_next_node_toward_goal(s16, s16);
-s16 func_80292344(s16);
+s16 find_best_aligned_junction_node(s16);
 s32 get_node_count(void);
 void commit_actor_attack(s32);
 void func_8026F800(u8);
@@ -95,7 +95,7 @@ void func_802705B8(s32 arg0) {
         }
         node = gActor->node;
         if (gActor->unk18 == gCameraGoalNode && D_800311FC == gActor->unk18) {
-            link = D_8003694C[node];
+            link = gNodeGoalDistances[node];
             if (link == -1) {
                 if (gActor->kind == 0x24 && randomNext() % 100 < 50 && (gActor->unk48 & 0x1000)) {
                     gActor->unk3C = 2;
@@ -176,7 +176,7 @@ void func_802705B8(s32 arg0) {
             set_actor_state(0xB);
             return;
         }
-        near = func_80292344(gActor->node);
+        near = find_best_aligned_junction_node(gActor->node);
         setDest(near);
         gActor->unk18 = gActor->unk1A = near;
         gActor->unk3C = 3;

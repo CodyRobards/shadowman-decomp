@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8027363C(void *, s32);                 /* extern */
+M2C_UNK move_node_to_team_list(void *, s32);                 /* extern */
 s32 func_802736D4(f32, f32, s32);                   /* extern */
 
 void func_8027368C(void *arg0) {
@@ -22,7 +22,7 @@ void func_8027368C(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, void **, 8);
     temp_v0_2 = func_802736D4(M2C_FIELD(temp_v0, f32 *, 0), M2C_FIELD(temp_v0, f32 *, 4), M2C_FIELD(temp_v0, s32 *, 8));
     if (temp_v0_2 >= 0) {
-        func_8027363C(arg0, temp_v0_2);
+        move_node_to_team_list(arg0, temp_v0_2);
     }
 }
 

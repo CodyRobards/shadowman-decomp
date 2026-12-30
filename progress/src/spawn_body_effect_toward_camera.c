@@ -13,7 +13,7 @@ static inline s32 rnd_802896E0(u16 n) {
     return randomNext() % n + 1;
 }
 
-void func_802896E0(void) {
+void spawn_body_effect_toward_camera(void) {
     Vec3_802896E0 pos;
     Vec3_802896E0 vel;
     Vec3_802896E0 rot;

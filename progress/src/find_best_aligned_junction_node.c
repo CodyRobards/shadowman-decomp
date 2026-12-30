@@ -6,7 +6,7 @@ extern Actor *gBody;
 f32 yaw_between_points(Vec3 *, Vec3 *);
 s32 func_80292588(s32);
 f32 fabsf(f32);
-s32 func_80292344(s32 arg0) {
+s32 find_best_aligned_junction_node(s32 arg0) {
     u32 i = 0;
     s32 best = arg0;
     s32 n;

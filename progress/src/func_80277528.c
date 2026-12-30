@@ -35,7 +35,7 @@ void actor_enter_state_3(void);
 s16 find_visible_node_within_range(s32, f32);
 void commit_actor_attack(s32);
 extern E277528 *gNodes;
-extern s32 *D_8003694C;
+extern s32 *gNodeGoalDistances;
 extern s32 gBody;
 extern S277528 *gActor;
 void func_80277528(s32 arg0)
@@ -55,7 +55,7 @@ void func_80277528(s32 arg0)
     gActor->unk78 = gNodes[idx].unkC;
     gActor->unk16 = idx;
     gActor->unk1A = idx;
-    if ((gActor->unkC == 0) && (D_8003694C[idx] == (-1)))
+    if ((gActor->unkC == 0) && (gNodeGoalDistances[idx] == (-1)))
     {
       if (gActor->unk40 != 0x21)
       {

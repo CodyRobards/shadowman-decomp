@@ -10,7 +10,7 @@ extern Ctx gNodesHeader;
 extern s32 gNodeBucketEntries;
 extern s32 gNodeBucketCounts;
 extern s32 gNodeBucketBase;
-extern s32 D_8003694C;
+extern s32 gNodeGoalDistances;
 s32 memBlockAllocZeroed(s32, s32, s32);
 inline static int inline_fn()
 {
@@ -21,7 +21,7 @@ s32 func_802924F8(void)
 {
   gNodeBucketEntries = memBlockAllocZeroed(gNodesHeader.f10 * inline_fn(), 2, 0);
   gNodeBucketBase = 0;
-  D_8003694C = memBlockAllocZeroed(gNodesHeader.f8 << 2, 2, 0);
+  gNodeGoalDistances = memBlockAllocZeroed(gNodesHeader.f8 << 2, 2, 0);
   gNodeBucketCounts = memBlockAllocZeroed(gNodesHeader.fC << 2, 2, 0);
   return 1;
 }

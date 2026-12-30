@@ -30,19 +30,25 @@ extern s32 D_8007B018[];
 extern S287258O *D_8007B1E0;
 extern s32 D_8007B1E4;
 
-void func_80287258(s32 arg0)
+/**
+ * Initializes the current actor's type-5 sub-object for the given body (cf. init_actor_object3/4):
+ * records body and actor sub-object in init globals, forces anim 5, allocs 0x174-byte zeroed object
+ * (address split across actor unk92/unk94), marks type 5, sets state 2, loads weapons 0x38/0x1E, fills
+ * object table pointers/bytes, restores previous actor.
+ */
+void init_actor_object5(s32 body)
 {
-    u32 v;
+    u32 allocAddr;
     S287258O *obj;
 
     set_current_actor();
-    D_80045930.unk6C = arg0;
+    D_80045930.unk6C = body;
     D_80045930.unk70 = gActor->unk10C;
     force_play_actor_anim(5, 0);
     gActor->unk44 |= 0x200208A;
-    v = memBlockAllocZeroed(0x174, 2, 0);
-    gActor->unk94 = v;
-    gActor->unk92 = v >> 16;
+    allocAddr = memBlockAllocZeroed(0x174, 2, 0);
+    gActor->unk94 = allocAddr;
+    gActor->unk92 = allocAddr >> 16;
     D_8007B1E0 = obj = make_pointer_from_halves(gActor->unk94, gActor->unk92);
     obj->unk0 = 5;
     set_actor_state(2);

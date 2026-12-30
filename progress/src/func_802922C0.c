@@ -1,5 +1,5 @@
 extern s32 gNodes;
-extern s32 D_8003694C;
+extern s32 gNodeGoalDistances;
 inline static int inline_fn(s32 arg0, s32 arg1)
 {
   return (arg0 * 0x34) + arg1;
@@ -18,7 +18,7 @@ s32 func_802922C0(s32 arg0)
   var_t0 = 0;
   if (var_a1 != (-1))
   {
-    u32 *tbl = (u32 *)D_8003694C;
+    u32 *tbl = (u32 *)gNodeGoalDistances;
     s32 neg1 = -1;
     var_a2 = temp_v1;
     for (;;)

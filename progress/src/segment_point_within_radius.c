@@ -1,44 +1,50 @@
-typedef struct { f32 x, y, z; } Vec1504;
+#define SEGMENT_PARAM_MAX (*(f32 *)0x20279C)
+typedef struct { f32 x, y, z; } SegmentPoint;
 
-s32 segment_point_within_radius(Vec1504 *a, Vec1504 *b, f32 r1, Vec1504 *p, f32 r2) {
-    f32 dist;
-    f32 abx, aby, abz;
-    f32 dx, dy, dz;
-    f32 len;
-    f32 t;
+/**
+ * Tests whether a point lies within a swept segment: true if the point is
+ * within (startRadius + pointRadius) of either endpoint, or within that
+ * combined radius of the closest point on the segment between them.
+ * Used by the effect/actor sweep contact checks. Returns 1 on a hit.
+ */
+s32 segment_point_within_radius(SegmentPoint *segmentStart, SegmentPoint *segmentEnd, f32 startRadius, SegmentPoint *point, f32 pointRadius) {
+    f32 combinedRadiusSq;
+    f32 segmentDX, segmentDY, segmentDZ;
+    f32 deltaX, deltaY, deltaZ;
+    f32 segmentLengthSq;
+    f32 projectionT;
 
-    dist = r2 + r1;
-    dist *= dist;
-    aby = b->y - a->y;
-    abz = b->z - a->z;
-    dy = p->y - b->y;
-    dz = p->z - b->z;
-    dx = p->x - b->x;
-    abx = b->x - a->x;
-    len = abx * abx + aby * aby + abz * abz;
-    if (dx * dx + dy * dy + dz * dz < dist) {
+    combinedRadiusSq = pointRadius + startRadius;
+    combinedRadiusSq *= combinedRadiusSq;
+    segmentDY = segmentEnd->y - segmentStart->y;
+    segmentDZ = segmentEnd->z - segmentStart->z;
+    deltaY = point->y - segmentEnd->y;
+    deltaZ = point->z - segmentEnd->z;
+    deltaX = point->x - segmentEnd->x;
+    segmentDX = segmentEnd->x - segmentStart->x;
+    segmentLengthSq = segmentDX * segmentDX + segmentDY * segmentDY + segmentDZ * segmentDZ;
+    if (deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ < combinedRadiusSq) {
         return 1;
     }
-    dx = p->x - a->x;
-    dy = p->y - a->y;
-    dz = p->z - a->z;
-    if (dx * dx + dy * dy + dz * dz < dist) {
+    deltaX = point->x - segmentStart->x;
+    deltaY = point->y - segmentStart->y;
+    deltaZ = point->z - segmentStart->z;
+    if (deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ < combinedRadiusSq) {
         return 1;
     }
-    if (len == 0.0f) {
-        t = dx * abx + dy * aby + dz * abz;
+    if (segmentLengthSq == 0.0f) {
+        projectionT = deltaX * segmentDX + deltaY * segmentDY + deltaZ * segmentDZ;
     } else {
-        t = (dx * abx + dy * aby + dz * abz) / len;
+        projectionT = (deltaX * segmentDX + deltaY * segmentDY + deltaZ * segmentDZ) / segmentLengthSq;
     }
-    if (t < 0.0f || t > *(f32 *)0x20279C) {
+    if (projectionT < 0.0f || projectionT > SEGMENT_PARAM_MAX) {
         return 0;
     }
-    dx = a->x + abx * t;
-    dy = a->y + aby * t;
-    dz = a->z + abz * t;
-    dx = p->x - dx;
-    dy = p->y - dy;
-    dz = p->z - dz;
-    return dx * dx + dy * dy + dz * dz < dist;
+    deltaX = segmentStart->x + segmentDX * projectionT;
+    deltaY = segmentStart->y + segmentDY * projectionT;
+    deltaZ = segmentStart->z + segmentDZ * projectionT;
+    deltaX = point->x - deltaX;
+    deltaY = point->y - deltaY;
+    deltaZ = point->z - deltaZ;
+    return deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ < combinedRadiusSq;
 }
-

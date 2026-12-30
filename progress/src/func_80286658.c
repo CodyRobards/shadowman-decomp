@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802866B0(f32, f32);                    /* extern */
+M2C_UNK spawn_body_particle_and_effect(f32, f32);                    /* extern */
 
 void func_80286658(void) {
-    func_802866B0(*(f32 *)0x214F60, *(f32 *)0x214F64);
+    spawn_body_particle_and_effect(*(f32 *)0x214F60, *(f32 *)0x214F64);
 }
 

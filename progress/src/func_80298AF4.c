@@ -20,7 +20,7 @@ f32 randomOffset(f32);
 f32 randomScaled(f32);
 f32 vec3_normalize(Vec3f *);
 s32 acquireObject(s32);
-void func_8029B6C4(Vec3f *, Vec3f *);
+void spawn_jittered_particle(Vec3f *, Vec3f *);
 extern Texture *gLoadedObject;
 extern Vec3f *gView;
 extern GameState gEffectState;
@@ -61,7 +61,7 @@ void func_80298AF4(Spark *arg0) {
         pos.x = arg0->pos.x + randomOffset(3.0f);
         pos.y = arg0->pos.y + randomOffset(3.0f);
         pos.z = arg0->pos.z + randomOffset(3.0f);
-        func_8029B6C4(&pos, &vel);
+        spawn_jittered_particle(&pos, &vel);
     }
     arg0->life -= gEffectState.dt;
     if (arg0->life <= 0.0f) {

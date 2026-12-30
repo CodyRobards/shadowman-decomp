@@ -17,9 +17,9 @@ s32 sort_float_pairs();
 s16 stream_read_s16();
 s32 stream_read_u32();
 f32 stream_read_f32();
-s32 func_80245D5C();
+s32 compute_box_center_and_radius();
 
-void func_80246460(void *arg0, s32 arg1) {
+void read_event_record_from_stream(void *arg0, s32 arg1) {
     void *temp_s1;
 
     setMem(arg0, 0, 0x54);
@@ -42,6 +42,6 @@ void func_80246460(void *arg0, s32 arg1) {
     temp_s1 = arg0 + 0xC;
     M2C_FIELD(arg0, f32 *, 0x20) = stream_read_f32(arg1);
     sort_float_pairs(temp_s1);
-    func_80245D5C(temp_s1, arg0 + 0x24);
+    compute_box_center_and_radius(temp_s1, arg0 + 0x24);
 }
 

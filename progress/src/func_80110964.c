@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80027410;
+extern void *gSynthDriver;
 
 void func_80110964(M2C_UNK *arg0) {
     void *__repair_link_base;
 
-    __repair_link_base = D_80027410;
+    __repair_link_base = gSynthDriver;
     *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
     M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;
 }

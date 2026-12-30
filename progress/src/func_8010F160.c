@@ -39,7 +39,7 @@ void alEvtqNew(void *, void *, s32);
 void alSynAddPlayer(void *, void *);
 void queue_timed_event(void *, SndEvent *, s32);
 s32 alEvtqNextEvent(void *, SndEvent *);
-extern void *D_80027410;
+extern void *gSynthDriver;
 extern void D_10F6CC(void);
 
 void func_8010F160(SndPlayer *sndp, SndConfig *c) {
@@ -58,7 +58,7 @@ void func_8010F160(SndPlayer *sndp, SndConfig *c) {
     }
     ptr = alloc_from_heap(0, 0, c->heap, 1, c->maxEvents * 0x1C);
     alEvtqNew(sndp->evtq, ptr, c->maxEvents);
-    sndp->drvr = D_80027410;
+    sndp->drvr = gSynthDriver;
     sndp->node.next = NULL;
     sndp->node.handler = D_10F6CC;
     sndp->node.clientData = sndp;
