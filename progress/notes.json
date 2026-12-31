@@ -2156,15 +2156,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:236eee9901e0692b31c946e43b91c3860c84c1a61fa0cbc9f2540b8d66f5ae91"
  },
  {
-  "function": "func_80118230",
-  "text": "Four C variants: m2c-structure with (u8*) offsets (2045, best); D_800285E0 cached into a local at top (2607); do-while list walk with break (2360).\nBest 2045 (62%). Target's D_800285E0 is loaded into $s0 right after the NULL test and reused for the final compare; list-walk loop shape and the bne/move $a0 ordering differ.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795493800.2543166,
-  "score_before": 2045,
-  "score_after": 2045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "dequeue_next_sp_task",
   "text": "Best score 315 retained. Candidate direct field-read C matches all but six instructions, chiefly register lifetime in flags-clear block: target loads node->flags into v0, tests low bit 8, later reloads node->flags into v0, and masks with -9 held in v1. Candidate `s32 flags = node->flags;` emits load into v1, and reuses it for clear, causing extra/missing instructions. Removing shared flags temporarily became worse (796) due stack and layout changes. Local single_use_inline variant had no effect; symbol-address-local failed compilation; weight ladder worse (610). Tried incorrect patch deleting flags declaration (compile error); last_compiling restored to the 610 variant. Saved best remains clean revision 31e9f361cc4a17f920af score 315.\nNext step: use saved_best then try a volatile local or split the flag test and clearing into separate source expressions while preserving a node flags reload, to force target's two lw v0 instructions without disrupting prologue.",
   "by": "codex-gpt-6-luna-low-1",
@@ -6244,15 +6235,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:236eee9901e0692b31c946e43b91c3860c84c1a61fa0cbc9f2540b8d66f5ae91"
  },
  {
-  "function": "func_80118230",
-  "text": "Not solved this session. Tried: (1) plain while(1)/break list walk with direct global access: 1135. (2) same, with `void **head = &D_800285DC` and `*head` reads/writes: 1117. Both are worse than saved best 967, and both add a stack frame (extra sw $s1/$s2 spills) that the target does not have. The target keeps &D_800285DC only transiently and loads D_800285E0 into $s0 before the walk. Next step: restore saved_best (get_candidate base=\"saved_best\"), then change only the frame: remove the `head` pointer and the extra saved-register live across the call to func_80117370, so the only callee-saved reg is $s0 (D_800285E0 cache). Untested.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795552538.3683279,
-  "score_before": 1135,
-  "score_after": 1117,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "multiply_matrix_4x4",
   "text": "Index-based 4x4 loops scored 3425; pointer-walking rewrite (acc into sp, col += 4, row += 4 per i) scored 2200; both worse than the 405 draft. Re-running the pointer rewrite gave no change.\nBest stays 405 (saved draft, revision 91f9ca1e65d965383bfc). The pointer rewrite is closer in structure but still differs in loop nesting: the target reinits t1 (k/j) per row and keeps the arg row base in t7.",
   "by": "claude-haiku-low-3",
@@ -7793,15 +7775,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_80118230",
-  "text": "Saved best historical score 967; current recheck of source scores 970. Simplified fully explicit pointer/list candidate also 970, so restore saved best. It matches much of loop structure, but target carries D_800285E0 in $s0, producing target's initial NULL-resolve path and branch to offset 0x4c; compiler chose $v0 base and branch target 0x50. Global D_800285DC target materializes address once (lui/addiu then lw/sw 0(base)); candidate uses direct relocation loads/stores. Added a volatile read had no change. Redundant early NULL fallback worsened to 1431. Last compile move-on threshold 4/4 reached.\nexplicit pointer/list rewrite (970), volatile global read (no change), early null fallback (1431 regression)\nSaved best retained; current best verified 970 versus saved historical 967.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795561138.8296182,
-  "score_before": 1117,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "release_tlb_page_group_and_free_node",
   "text": "Saved best score 359, verified. Target frame 0x48, stores s16 return at sp+0x28; uses s0=sp+0x10, stores at sp+0x30, passes sp+0x3c to func_80116D80 and later loads it for func_80103B98. Baseline frame is 0x40, pointer/local slots differ. Tried replacing final sp3C use with *(volatile int *)((char *)&sp38+4), worse 827 and frame expanded 0x50. Tried changing locals to scalar layout but compile failed because array accesses no longer valid. Next step: build locals with explicit byte buffer/unions to force target offsets while preserving array expressions; target's sp+0x3c out arg must be accessed correctly.",
   "by": "codex-gpt-6-luna-low-4",
@@ -8771,15 +8744,6 @@
   "score_before": 1465,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:16a89f58c89f7a564e2db31324553d93ab65ff3eecced4630889b35b6d249fd9"
- },
- {
-  "function": "func_80118230",
-  "text": "haiku-low session: plain-pointer rewrite (for(;;) list walk, early D_800285E0 load) scored 2070, worse than saved best 967. Target loads D_800285E0 into $s0 before the walk and keeps &D_800285DC only transiently; compiler here reloads the global each time. Next step: restore saved_best 967 and try hoisting `D_800285E0` into a local before __osDisableInt, with the walk done via a single base pointer (&D_800285DC) as in the saved draft.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795575247.3245356,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "shake_camera_for_current_script_actor",
@@ -9989,15 +9953,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:7514013172093f5ca017cc569dfd2968fbf7b075e0881c245683244831d60129"
  },
  {
-  "function": "func_80118230",
-  "text": "Haiku-low session 2: hoisting D_800285E0 into a local before the walk (def = D_800285E0) scored 1992, worse than saved best 967. Target loads D_800285E0 into $s0 early (lui/lw $s0) and keeps the D_800285DC address in $v1 via addiu before the `beq $v1,$v0,0x4c` exit; the candidate loads into $v0 and moves to $s1 instead. Next step: restore saved_best (967) and retry only the early `lui $s0,%hi(D_800285E0); lw $s0,%lo(...)($s0)` ordering.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795581745.6513128,
-  "score_before": 1135,
-  "score_after": 1135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "set_area_transition_center_from_entry",
   "text": "Rechecked saved best at 555. Explicit record-layout variant equal; goto loop-form worse 655; fence-open equal. Recompiled exact saved source, same 555 and same diff. Target uses conditional delay-slot lui $v0 for D_8007BEA8, then loads arg object at 8($a0), loads float literal 0x217F50, computes t0 base, reads three words into a1-a3, stores vector, then stores float to D_80045438+4. Candidate has register allocation/addressing differences despite same instruction count.\ninferred record, goto, fence local repairs; saved source recompile confirms 555\nNo score improvement; mismatches include target v0/v1 and t0 base address vs candidate a1-based stores",
   "by": "codex-gpt-6-luna-low-1",
@@ -10215,15 +10170,6 @@
   "created_at": 1795583030.5282328,
   "score_before": 820,
   "score_after": 820
- },
- {
-  "function": "func_80118230",
-  "text": "Fresh C from the asm: struct priority@4, queue@8, next@0xC, state@0x10 (the earlier candidate had next at 0). Unlink-from-list with goto done, then func_80118020 if t == D_800285E0. Scored 2570 (best of my 3 tries; the saved best 967 is far better). Remaining diffs: the target's unlink-at-head path is laid out as a tail jump (j +0x4c, twice) with the store in a shared block; mine emits a plain if/else. Also the D_800285DC address is kept in $v1 and reused (addiu v1,v1,%lo). Next step: write the head-unlink as one shared block with a goto so the two j's appear, and keep &D_800285DC in a pointer local.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795583031.5309384,
-  "score_before": 1135,
-  "score_after": 1135,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "al_resampler_param",
@@ -10951,15 +10897,6 @@
   "score_before": 820,
   "score_after": 820,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
-  "function": "func_80118230",
-  "text": "Not matched. Compiled a clean rewrite (2355), worse than the saved best 967. The target uses the early D_800285E0 load into $s0 and a tail jump at the unlink-at-head path, which my rewrite did not reproduce. The session is ending, so I can't get closer in this pass. Next step: start from saved best 967 (get_candidate base=saved_best), keep the D_800285E0 load into $s0 before the walk, and lay out the head-unlink path as a goto to the shared tail rather than a fall-through.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795585179.2004735,
-  "score_before": 2355,
-  "score_after": 2355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "mirror_texture_pixels_horizontally",
@@ -12090,15 +12027,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:61993a482aafe1a3551ec32d8452f738ed32051e2f0f648ad485000263a1a8ee"
  },
  {
-  "function": "func_80118230",
-  "text": "Not matched. This session compiled a rewrite (2355) that still lacks the early D_800285E0 load into $s0 and the tail-jump layout of the unlink-at-head path; the saved best (967, revision d3082d87d5bf45b342e9) is the better starting point. Tried: 2 compiles of the rewrite, no improvement. Next step: restore saved_best and change only the unlink-at-head layout (goto-based tail jump to the D_800285E0 check) rather than rewriting the list walk.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795589750.380189,
-  "score_before": 2355,
-  "score_after": 2355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "spawn_typed_particle",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved best stays 660. The target draft has 8 params but the stack loads (0x44/0x48/0x4C from caller area) and the 0x215BB4 constant reload before the 0x58 store show the real order differs. Did not get to a new compile this session (low budget). Next step: rebuild the signature from stack-slot usage (args 4-7 at caller sp+0x10..0x1C) and reorder the 0x215BB0/0x215BB4 loads to follow the target's lwc1 sequence.",
   "by": "claude-haiku-low-1",
@@ -12927,14 +12855,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:4f719f0cbeb96ea3c7fe7a8652d8411f16d46bda7746ca06158727da0a922770"
  },
  {
-  "function": "func_80118230",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released without new attempts. Prior agents: the m2c-style rewrite scores 2355, saved best 967 (revision d3082d87d5bf45b342e9). Target loads D_800285E0 into $s0 early and tail-jumps on the unlink-at-head path; the rewrite does not reproduce either. Next step: get_candidate(base=saved_best) and restructure the unlink loop so the head-unlink branch is a tail call to func_80118020.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795619828.3111837,
-  "score_before": 967,
-  "score_after": 967
- },
- {
   "function": "build_save_menu_item_pointers_sparse",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to avoid holding the claim. Prior handoffs report best 730-750 with the residual in register allocation of the D_80059648 load ($v1 in target, $a1 in candidate). Untested next step: compile_patch that keeps the pointer in the register the target uses for the stores.",
   "by": "claude-haiku-low-8",
@@ -13445,15 +13365,6 @@
   "score_before": 442,
   "score_after": 442,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:fb4b4da0bb8eea533212162b41fc3b52a40e217e365f1464ac4e961014fa9ad1"
- },
- {
-  "function": "func_80118230",
-  "text": "Not matched. One rewrite this session (2212, worse than saved best 967). It used a local base pointer and a single-exit loop, which put the D_800285DC address load after the saved-register stores and changed the stack layout (ra at 0x1c). Next step: restore saved_best (revision d3082d87d5bf45b342e9) and change only the stack-slot assignment, keeping the early D_800285DC load into $s2 before the first branch.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795624395.0615757,
-  "score_before": 2212,
-  "score_after": 2212,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "draw_acquired_effect_object",
@@ -14767,15 +14678,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:87a511c418d3bbc985994e4246cfbaf1e015e0a34c23e48f2311d0975d6f2d2a"
  },
  {
-  "function": "func_80118230",
-  "text": "Session (haiku-low-30): recompiled the held candidate 451f0e0 unchanged: score 2070, worse than saved best 967. Target loads D_800285E0 into $s0 early (lui $s0 before the first branch), and the candidate loads it via $v0 instead. Mismatch is control flow: target tail-jumps to func_80118230+0x4c on the unlink-at-head path. Not matched. Next step: get_candidate(base=\"saved_best\") (revision d3082d87d5bf45b342e9), then keep the early D_800285E0 load into $s0 before the NULL test and change only the join/tail-jump shape.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795654441.0956373,
-  "score_before": 2045,
-  "score_after": 2045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "encode_pak_char",
   "text": "Score 100 (58 vs 59 insns): only missing row is the final case 0x40's `jr $ra`; GCC merges it with the implicit epilogue `jr $ra; nop`. Tried and judged: return 0;, default: return 0;, default: break;, return; all unchanged (same diff, 100). return 0xFF; gives 59 insns and a separate final jr but score 560 (sll/lui order reversed, default delay slot addiu 0xFF instead of nop, table `?.rdata`). Do not repeat.",
   "by": "opencode-hy4-flash-free-11",
@@ -15046,14 +14948,6 @@
   "score_before": 2488,
   "score_after": 2488,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:6a7714b28af5b6e5ec5c5c36899a1052377346d487206ccb1831d7573c5d0d44"
- },
- {
-  "function": "func_80118230",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Saved best 967 (revision d3082d87d5bf45b342e9). Target tail-jumps to func_80118230+0x4c on the unlink-at-head path and loads D_800285E0 into $s0 early. The m2c draft is unlikely to match as written. Next step: rebuild from the saved_best source, starting with the head-unlink branch structure.",
-  "by": "claude-haiku-low-27",
-  "created_at": 1795656493.1189373,
-  "score_before": 967,
-  "score_after": 967
  },
  {
   "function": "divide64",
@@ -16212,15 +16106,6 @@
   "score_before": 395,
   "score_after": 395,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b9123746f7e94e3ad558f926054f869c348cbe50502e2b13c2734b045f12f899"
- },
- {
-  "function": "func_80118230",
-  "text": "Not matched; releasing now. Reason it can't get closer this session: the m2c-style draft is structurally far from the target (2355, 48 vs 54 insns). The target's first real difference is that it loads D_800285E0 into $s0 before the list check and tail-jumps on the unlink-at-head path to func_80118230+0x4c; the draft's branch shape does not reproduce either. Saved best stays rev d3082d87d5bf45b342e9 at 967. Next step: get_candidate(base=\"saved_best\"), then restructure only the head-unlink branch so D_800285E0 is loaded first and the head path jumps to a shared return.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795668591.3796852,
-  "score_before": 2355,
-  "score_after": 2355,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "load_texture_animation_modes",
@@ -18087,15 +17972,6 @@
   "score_before": 965,
   "score_after": 710,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:555cc0358a0cacdc5ce61c4743bc2705766ca978fc4e7329f9fff2c542b33958"
- },
- {
-  "function": "func_80118230",
-  "text": "Not matched. Tried a clean rewrite (struct: p0@0, p4@4, f8@8, fC@0xC next ptr, f10@0x10 u16 state). Best this session 2070 (rewritten), worse than saved best 967. Remaining diffs: the target keeps D_800285E0 in $s0 early (lui $s0 / lw $s0 before the head-unlink test), tail-jumps to +0x4c, and loads D_800285DC through $v1 with addiu before lw. My rewrite puts the D_800285E0 load late. Next step: restart from saved_best (get_candidate base=saved_best) and load D_800285E0 into s0 right after __osDisableInt, before the arg0 NULL test.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795682367.710897,
-  "score_before": 2045,
-  "score_after": 2045,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "spawn_center_flash_particle",
@@ -34085,15 +33961,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:61993a482aafe1a3551ec32d8452f738ed32051e2f0f648ad485000263a1a8ee"
  },
  {
-  "function": "func_80118230",
-  "text": "Rechecked inherited m2c score 761. Sentinel-separated constants, symbol-address local tweaks, and arm swapping scored 1928/1738/1546. A typed Node rewrite scored 2360. Restoring saved_best and using a typed pointer-field rewrite with the original D_800285DC global access returned score 761. Taking `base = &D_800285DC` scored 957 and shifted it into s2, worsening the frame. Best remains 761. Target uses s0/s1 saved at sp+0x10/0x14 and ra at sp+0x18; source representation that yields explicit D_800285DC address calculation remains unresolved.\nOnly best candidate m2c restored and rechecked at score 761; rewrites did not improve.\nTarget forms D_800285DC address in v1 (lui/addiu/lw), while direct global-pointer access folds into a different register/load schedule. Address-local attempt uses s2 and regresses.",
-  "by": "codex-gpt-6-luna-low-13",
-  "created_at": 1796074307.9983144,
-  "score_before": 2310,
-  "score_after": 761,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "make_physical_sp_task_copy",
   "text": "Released after two tested structural alternatives. Saved candidate rechecks at 495; direct array-base rewrite scored 6764, while explicitly preserving base in a result local improved to 683 but remains worse. Target's prologue/epilogue establish 0x20 frame, $s0 global base, $s1 return copy; memcpy setup is a1=arg0,a0=s0,a2=0x40 with s1 save in delay slot. Remaining repeated global offset calls in saved best likely result from bad source declaration/type and branch wrapper. Check matched memcpy ABI (u8* dst,u8* src,s32), and change only one signature/type with bounded compile.",
   "by": "codex-gpt-6-luna-low-9",
@@ -35665,15 +35532,6 @@
   "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:61993a482aafe1a3551ec32d8452f738ed32051e2f0f648ad485000263a1a8ee"
  },
  {
-  "function": "func_80118230",
-  "text": "Best 770, rev 25ea68b869d7f0ea6721 (53 vs 54 insns). Structure: osDestroyThread-like; NULL path does `t=D_800285E0; goto check;` (check: if(t==D_800285E0) func_80118020(); restore). Remaining: target NULL path jumps to +0x4c (the `beq t,D_800285E0` compare right after unlink, i.e. its own copy) and uses lui/addiu base $v1 for D_800285DC with lw/sw ($v1); mine folds %lo and jumps to +0xa0. Tried &D_800285DC pointer local (same 770). Next step: duplicate the compare so NULL path jumps into the compare point, e.g. restructure with if(t==0){t=D_800285E0;} else {...} unlink guarded by `else`, or make the unlink block a nested else of the state check.",
-  "by": "claude-sonnet-5-5-2",
-  "created_at": 1796171236.837009,
-  "score_before": 2040,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "draw_loaded_object_quad",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compiles this session. The earlier handoffs already cover this function: the saved best is 717, and the only residual is the 0x50 versus 0x48 frame. Next step: drop the inline_fn wrappers and write the f32 conversions as direct casts, so no extra float homes are allocated.",
   "by": "claude-sonnet-5-5-3",
@@ -36015,15 +35873,6 @@
   "score_before": 3617,
   "score_after": 830,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9a2b243f5b788f790ea9d4cd9abceab5d46186760e0fd3ee4ae2c3d2dfc874e3"
- },
- {
-  "function": "func_80118230",
-  "text": "Saved 770 candidate skips unlinking when input is NULL, unlike the jump to 8011827C in the ROM. Reported corrected revision 2d3e21c10697be4920b5 scored 970 with 9 differing rows (head global materialization and delay-slot motion). A temporary for the head scored 1135, and a guarded do-while scored 2070.\nCorrected NULL path and used direct comparison with D_800285DC.\n970, nine differing rows; saved 770 has wrong NULL behavior.",
-  "by": "codex-gpt-6.2-sol-low-1",
-  "created_at": 1796187838.9684422,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "make_physical_sp_task_copy",
@@ -36533,15 +36382,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4fd94efd79c346bf5f363fc7f3b44273a590d37c917d15def4b72a995df85a8a"
  },
  {
-  "function": "func_80118230",
-  "text": "Tried duplicating the NULL-path compare (t = D_800285E0; if (t == D_800285E0) func_80118020(); __osRestoreInt(mask); return;): scored 1210, worse than saved 770. Target's NULL path jumps to +0x4c and reloads D_800285DC via an addiu base, which this form does not reproduce. Next step (untested): address D_800285DC through a local base pointer (T **head = &D_800285DC;) in the unlink, keeping the goto-based shared check.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796195292.400902,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "assign_canonical_huffman_codes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Saved 300 differs only by the compiler's divide-by-zero guard around divu (known residual, see proposal #30064771279). Flags to remove the guard do not compile on sn-n64-281. Stopping here for this session.",
   "by": "claude-haiku-low-38",
@@ -36668,14 +36508,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
- },
- {
-  "function": "func_80118230",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unchanged so the claim does not sit idle. Saved 770 draft is far from match. Prior handoff's untested next step (local base pointer for D_800285DC) still applies.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796196222.1471868,
-  "score_before": 761,
-  "score_after": 761
  },
  {
   "function": "assign_canonical_huffman_codes",
@@ -36807,15 +36639,6 @@
   "score_before": 1010,
   "score_after": 1010,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_80118230",
-  "text": "Not matched. Best remains saved 770. Two untested-by-me variants scored worse: direct D_800285DC globals (970) and local head pointer with rewritten frame (1007). Target frame: $s0=t, $s1=mask, $ra at 0x18(sp), frame 0x20; target keeps D_800285DC base in a register (addiu $v1,$v1,%lo) and reuses it for lw/sw. Next step: start from saved 770 C, add a second saved-register local so the head base lives in $s1 and mask in $s1 is avoided; check frame size before touching control flow.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796197208.0262895,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "assign_canonical_huffman_codes",
@@ -39104,15 +38927,6 @@
   "score_after": 200
  },
  {
-  "function": "func_80118230",
-  "text": "Recompiled saved candidate (25ea68b8...): score 770, unchanged. Remaining diff: target loads D_800285E0 into $s0 via lui $s0 and jumps to 0x4c (the unlink start), while the C jumps to the final comparison (0xa0). Next step: make the NULL path fall into the unlink block (e.g. t = D_800285E0 then unlink-head code) rather than goto check, and use the addiu $v1 base for D_800285DC.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796233397.2669704,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "assign_canonical_huffman_codes",
   "text": "Recompiled candidate (rev 99c3680c65d0): score 300, unchanged. Remaining diff is the compiler's divide-by-zero guard around the divu (target has none; yours has bnez $s2 + break 7). Prior handoff says flags that remove the guard don't compile on sn-n64-281. Untested next step: express the division so the divisor is provably nonzero to GCC (e.g. shift-based computation of q instead of code / inc), or try a different divide form, keeping the loop structure.",
   "by": "claude-haiku-low-37",
@@ -39250,15 +39064,6 @@
   "score_before": 1010,
   "score_after": 1010,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_80118230",
-  "text": "claude-haiku-low-37: Tried the handoff's fix (NULL path sets t = D_800285E0 and falls into the unlink block, no goto). Scored 970, worse than the saved best 770, so the 770 candidate remains the best. Remaining target difference: the NULL path reloads D_800285E0 and jumps to the unlink start (0x4c); the unlink block reuses $v1 = &D_800285DC for both the load and the store. Next step: start from saved best 770 and try a local `T **head = &D_800285DC;` used for both the compare and the `*head = t->tlnext` store.",
-  "by": "claude-haiku-low-37",
-  "created_at": 1796234347.8983622,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "make_physical_sp_task_copy",
@@ -40201,15 +40006,6 @@
   "score_before": 925,
   "score_after": 925,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:ef9b3e1bfa2da804c9f7528f3e8860f90a8f509ecb3d09b7c89a6396413ba3db"
- },
- {
-  "function": "func_80118230",
-  "text": "NULL path fallthrough into unlink block; local branch orientation and temporary-hoist variants\nNULL path C control flow",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796281155.01138,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "make_physical_sp_task_copy",
@@ -42055,15 +41851,6 @@
   "score_before": 1240,
   "score_after": 1240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_80118230",
-  "text": "Checked quality concern against target. For input t==0, target loads D_800285E0 then jumps to 0x8011827C, beginning list unlinking; saved-best C skips unlinking via direct branch to final current-thread comparison and is likely semantically wrong. The alternative that continues unlinking scores 970 versus current saved-best 770 (so retain 770 baseline for matching, but preserve this semantic issue). Current alternative compile mismatch around null-path destination and register/address setup; first mismatch after common prefix shows expected beq $v1,$v0,0x4c and D_800285DC address materialization.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796312773.462427,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "make_physical_sp_task_copy",
@@ -44009,15 +43796,6 @@
   "score_after": 300
  },
  {
-  "function": "func_80118230",
-  "text": "Session 13:00, 4 compiles, best 770 (54 target vs 53 ours, source with `goto check` on null path). Residual in saved best: target null path uses `lui $s0,%hi(D_800285E0); lw $s0,...; j +0x4c; nop` and the head compare uses `beq $v1,$v0,0x4c; nop` plus `addiu $v1,$v1,%lo(D_800285DC); lw/sw 0($v1)`; ours uses $v0 for the first lui, jumps to +0xa0/+0x50 with a `lui` in the delay slot, and folds D_800285DC accesses to `%lo(sym)($v1)`. Tried: baseline goto-check 770; semantically corrected null fallthrough 970 (jump +0x50, lui in delay slot); corrected + live `T **base=&D_800285DC` 1007 (extra $s2 spill, frame shift); corrected + do-while unlink loop 2005 (49 insns, major restructure). Next step: keep the goto-check source and find a scheduling/source form that leaves the null jump's delay slot empty while emitting `lui/addiu` for D_800285DC; do not retry live base pointers or do-while loop reshaping.",
-  "by": "manual-6e7539c919624e01",
-  "created_at": 1796497469.7772253,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "assign_canonical_huffman_codes",
   "text": "Toolchain blocker, no C fix found. Baseline rechecked this session: score 300 (target 55 insns, ours 58). Sole real diff is the SN64 zero-divisor guard for `code / inc`: ours emits `bnez $s2,0x7c; nop; break 7` before the bare `divu $zero,$s3,$s2`; the two loop bnez offsets also shift by 3 instructions. Target has an unguarded bare divu. Historical: 17 local repairs best 200; saved best 300 reached 16 times by 5 agents; divide-no-trap flags fail to compile on sn-n64-281. No further compiles this session because the blocker is documented. Next step: skip C reshaping; revisit only if project info exposes a no-divide-trap profile for this address, then recompile the saved 300 source unchanged.",
   "by": "manual-6e7539c919624e01",
@@ -44318,15 +44096,6 @@
   "score_before": 6837,
   "score_after": 6017,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:35086b648ed8ebb617b7471f899c480d7860aac5511a5f721e794f4db33c3d4f"
- },
- {
-  "function": "func_80118230",
-  "text": "Semantically correct structure (no goto; null path falls into unlink) scores 970, worse than saved 770 whose goto-check version wrongly skips unlink on null path - do not treat 770 as correct. Remaining diffs vs 970 candidate: (1) null path target lui $s0,%hi(D_800285E0); lw $s0,%lo($s0) reuses t's register as address base, ours lui $v0; lw $s0,%lo($v0). (2) target materializes &D_800285DC: lui $v1; addiu $v1,%lo; lw $v0,0($v1); sw $v0,0($v1) in head==t branch; ours folds to %lo(D_800285DC)($v1) (53 vs 54 insns, branch targets off by 4). (3) ours schedules lui $v1,%hi(D_800285DC) into the null-path j and state beq delay slots and emits it twice; target has nop there and one lui at the head block. Tried: Thread **headp=&D_800285DC assigned before __osDisableInt = 822 (headp kept in $s1 across call, extra $s2/frame, 56 insns); assigned right after mask = 1007 (live across func_80117370 call); assigned just before head compare = 970 (identical to direct global, folds). Same folding seen in func_80116790.\nheadp=&D_800285DC assigned (a) before __osDisableInt call = 822, extra callee-saved reg and frame growth; (b) after mask = 1007, live across func_80117370; (c) just before head compare = 970, folds exactly like direct global access. Direct global corrected structure = 970.\n970 candidate differs from target only in: lui $v0 vs lui $s0 for D_800285E0 null load, missing addiu $v1,%lo(D_800285DC) materialization (lw/sw operands), lui $v1 scheduled into delay slots instead of nop + single lui at head block, branch targets 0x50 vs 0x4c.",
-  "by": "opencode-tinsel-alpha-free-1",
-  "created_at": 1796511801.1630106,
-  "score_before": 770,
-  "score_after": 770,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "setup_actor_teleport_attack",
@@ -46853,15 +46622,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80118230",
-  "text": "osDestroyThread (libultra). reported_corrected C (rev 2d3e21c10697be4920b5, 970) is semantically right (null->t=__osRunningThread then unlink); saved 770 'goto check' skips unlinking and is wrong. Remaining diffs are compiler-style, same as func_80116790 (osCreateThread): target materializes &D_800285DC with lui+addiu and uses 0($v1) for lw/sw where sn-n64-281 folds %lo; target leaves nop in j delay slots where ours copies the target's lui. Evidence suggests libultra here was built with a different compiler/profile than sn-n64-281 -O2; C spelling unlikely to fix.\nlibultra-shaped C with null->running thread then unlink\n970; residual = unfolded &D_800285DC (lui/addiu) and unfilled j delay slots",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796636577.9907975,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "vec3_normalize",
   "text": "Still profile-blocked: target bare sqrt.s with 0x10 frame. __builtin_sqrtf under ordinary profile emits c.eq NaN guard + sqrtf call fallback (score 3099, frame 0x38, s0/f20 saves). Needs -ffast-math compiler-map range (proposal #30064771677); no C spelling fix. Next step: once a fast-math profile range is available, recompile the clean __builtin_sqrtf normalize version.",
   "by": "claude-opus-5-5-high-1",
@@ -46957,15 +46717,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
- },
- {
-  "function": "func_80118230",
-  "text": "osDestroyThread. The canonical libultra C (null -> t=__osRunningThread then fall through to unlink; loop with succ temp) scores 970 and is semantically right. A `T **aq = &D_800285DC` pointer local gives byte-identical output (970). Remaining diff: the target loads &D_800285DC with lui+addiu as one unit and leaves nops in the j/beq delay slots, where sn-n64-281 -O2 splits HIGH/LO_SUM and puts the lui in those slots. That matches an unsplit `la` macro, i.e. libultra was built with a different compiler/profile (osCreateThread func_80116790 has the same symptom). Next step: check this libultra range against another compiler (gcc-2.7.2-kmc, or -O1/-mno-split-addresses style flags) instead of changing the C.",
-  "by": "claude-opus-5-5-high-1",
-  "created_at": 1796637618.2742763,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "assign_canonical_huffman_codes",
@@ -47863,15 +47614,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80118230",
-  "text": "osDestroyThread (libultra). semantically-correct C measured at 970 (revision 2d3e21c1): 9 differing rows. Same two systemic residuals as func_80116790 (osCreateThread): (1) target materializes &D_800285DC as lui+addiu then lw/sw 0($v1), sn-n64-281 folds %lo into both accesses - this is the -mno-split-addresses style of the SDK build, not a C issue; (2) target keeps nop in j delay slots. Remaining rows are regalloc (D_800285E0 load lands in v0 instead of s0) and layout (+4 shift from the missing addiu). The saved 770 C has `goto check` and skips unlinking - semantically wrong; prefer 2d3e21c1.\nnatural C (reported_corrected) compiled: 970, 9 rows\nno C-level lever found; the addiu is a compiler address-splitting choice",
-  "by": "opencode-subq-savant-1.4-free-7",
-  "created_at": 1796715958.7724934,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "update_frame_buffer_addresses",
   "text": "Plateau at 40 (4 register rows). Target roles: a1=&D_8002C114 (live pointer, incremented in bnez delay slot), v1=hi(D_8002C112), v0=hi(D_8002C110), a3=hi(D_800597B0), a0=product, a2=i. Candidate swaps v1<->a1 (C112 hi vs C114 base). This session: pointer form `s32 *out=(s32*)D_8002C114; *out++=...` scored 475 (roles moved: i=a1,out=a2); out-declared-first 665; `((s32*)D_8002C114)[i]` 450; `(i<<2)` 40. All 20+19 historical trials and the Deep Permuter also stalled at 40. The target's C114 base is fully materialized (addiu) because it is a live pointer; the remaining choice is purely allocator priority between the short-lived hi(C112) and the long-lived C114 pointer.",
   "by": "opencode-subq-savant-1.4-free-7",
@@ -48233,15 +47975,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
  },
  {
-  "function": "func_80118230",
-  "text": "Correct structure is reported_corrected revision 2d3e21c10697be4920b5 (NULL path falls into unlink, unlike saved_best goto-check version): scores 970, only 9 diff rows. Residuals: (1) target materializes &D_800285DC in $v1 `lui/addiu; lw $v0,0($v1); sw $v0,0($v1)` vs ours %lo-folded lw/sw (53 vs 54 insns, branch offsets off by 4); tried local `T **base=&D_800285DC` used for load+store \u2014 GCC 281 folds it back (identical 970). Same materialization pattern as func_80116790 (libultra SDK): ROM compiler does not %lo-fold here. (2) lui $s0 vs $v0 for D_800285E0 load in NULL path, likely cascades from (1). Next step: SDK-profile trial (older SN64/libultra build profile) on revision 2d3e21c1; if materialization appears, regalloc should follow.\nreported_corrected structure (970, 9 diff rows); local T**base=&D_800285DC variant (970 identical, folded)\nno improvement; residual is &D_800285DC materialization + lui reg choice",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796742677.0853987,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "assign_canonical_huffman_codes",
   "text": "Re-verified this session: candidate scores 300 (saved notes said 200 under older inputs); sole inserted rows are `bnez $s2; nop; break 7` zero-divisor guard around target bare `divu $zero,$s3,$s2` (code/inc), plus two branch-offset operands shifted by those 3 insns. Accepted Shadowman SN64 divmodsi4 trap-template profile issue; no C spelling (unsigned already correct). Next step: retry identical C under trap-disabled compiler-map range.",
   "by": "opencode-tinsel-alpha-free-2",
@@ -48276,15 +48009,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
- },
- {
-  "function": "func_80118230",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nStructure (reported_corrected 2d3e21c) scores 970, 9 rows: only missing lui/addiu $v1 materialization of &D_800285DC at 8011827C (53 vs 54 insns; target uses lw/sw 0($v1) for head compare+store). Variants all fold back to %lo addressing (970 identical): T**base=&D at join (assign or block-init), head=*base forms, base[0], volatile T** pointee (batch stopped at unchanged-output limit after 2 of these). Defining base=&D before __osDisableInt (420a04e8) avoids the fold (CSE EBB boundary) and scores 822, but base takes callee-saved $s1, mask goes to $s2, frame grows by 4, and lui/addiu lands at entry instead of 8011827C in $v1. Next step: find a spelling where base is defined in a predecessor block of the 8011827C join but after the state call \u2014 or a profile where CSE does not substitute &symbol into MEM(base) within a block. Note SN C89: declarations after statements fail to parse (use block or top decls).",
-  "by": "opencode-tinsel-alpha-free-2",
-  "created_at": 1796743927.2300851,
-  "score_before": 970,
-  "score_after": 822,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "assign_canonical_huffman_codes",
@@ -48771,14 +48495,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80118230",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: same SDK profile residual as func_80116790 (target lui+addiu materialization of &D_800285DC, sn64 %lo-folds; reported_corrected 970 / saved 770 with wrong goto-check structure). Extensive variants in notes all fold back; needs SDK profile/set-aside review, not C spelling.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796761809.562415,
-  "score_before": 761,
-  "score_after": 761
- },
- {
   "function": "assign_canonical_huffman_codes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: accepted Shadowman tip - bare divu in ROM vs asn64 zero-check trap (bnez/break 7) under current profile is a compiler-flag issue (-mno-check-zero-division range), no C spelling; unsigned division form already correct at score 300.",
   "by": "opencode-muse-ember-1.1-free-1",
@@ -48865,15 +48581,6 @@
   "score_before": 850,
   "score_after": 755,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
- },
- {
-  "function": "func_80118230",
-  "text": "try_local_repairs on 2d3e21c1 (6 variants): branch_orientation 1770 worse, temp hoist (top/block) 970 equal, loop_goto 2170 worse, symbol_address_local 970 equal, volatile D_800285E0 970 equal. First mismatch remains lui reg s0 vs v0 for D_800285E0 address. Current baseline 970 (reported_corrected), saved_best 770 different goto structure. Next step: SDK profile investigation for lui+addiu materialization / %lo folding, not more C spelling variants.",
-  "by": "opencode-muse-ember-1.1-free-1",
-  "created_at": 1796762774.4907389,
-  "score_before": 822,
-  "score_after": 822,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "assign_canonical_huffman_codes",
@@ -49403,14 +49110,6 @@
   "created_at": 1796778015.963902,
   "score_before": 225,
   "score_after": 225
- },
- {
-  "function": "func_80118230",
-  "text": "Deep permuter: score 770 \u2192 770; 0 improvements; 1115 candidates tested; 0 cached skips; 0 rejected; 880s elapsed. Current candidate families finished.",
-  "by": "restored",
-  "created_at": 1796778822.4822083,
-  "score_before": 770,
-  "score_after": 770
  },
  {
   "function": "init_si_queue_and_wait",
@@ -50261,15 +49960,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
  },
  {
-  "function": "func_80118230",
-  "text": "Control flow is now correct: target NULL path loads D_800285E0 then jumps to the unlink block; the inherited saved draft used `goto check` and skipped unlinking. Fixing that (removing the goto, or `goto unlink`) keeps score 970 but makes the C semantically match. Remaining mismatch is codegen only: target does `lui v1,%hi(D_800285DC); addiu v1,v1,%lo(D_800285DC); lw v0,0(v1); ...; sw v0,0(v1)`, while sn-n64-281 folds %lo into each lw/sw and rematerializes lui (and fills the delay slot, hence 53 vs 54 insns). Tried, all 970 with identical diff: T** head local, D_800285DC = D_800285DC->tlnext, goto unlink. Consistent with knowledge #30064771696: LO_SUM folding for pointer variables is a compiler-version/profile behavior, not fixable by C spelling. No try_compiler/search_flags tools in this session.\nforcing D_800285DC address reuse via T** head and via D_800285DC->tlnext; goto unlink variant\nscore unchanged 970; identical instruction diff, %lo still folded",
-  "by": "opencode-subq-savant-1.4-free-low-1",
-  "created_at": 1796853712.9551308,
-  "score_before": 822,
-  "score_after": 822,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "assign_canonical_huffman_codes",
   "text": "Target has bare `divu $zero,$s3,$s2`; candidate emits `bnez $s2; nop; break 7` first (3 extra insns, 58 vs 55). This is the MIPS divmodsi4 zero-division-check template controlled by a target flag, not C. Tried: unsigned spelling (current, 300), signed spelling, local repairs (21 trials, best 200), deep permuter (1194 candidates, 0 improvements). No look-alike matched twin exists. Family targets have no compiler_settings family and compiler trials are unavailable in this session, so the profile cannot be changed from here.\nexact recompile of saved unsigned-division candidate\nscore 300 unchanged; sole residual is asn64/GCC zero-divisor guard (bnez $s2; nop; break 7) before divu, which shifts the two loop back-branch offsets",
   "by": "opencode-subq-savant-1.4-free-low-1",
@@ -50493,15 +50183,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:f14b5e7b1a0c0972df62923ca0999d1e09982b73da272404abfd32b6b8dd172c"
- },
- {
-  "function": "func_80118230",
-  "text": "Rev 20659b37037c47ba5f9c, 970, correct flow (saved_best 770 skipped unlink via goto). 9 rows left: entry lui $s0 vs $v0 for D_800285E0; target materializes &D_800285DC in $v1 (lui/addiu %lo, 0($v1) accesses), ours folds %lo. Block-local T** pp gave 970; early pp 1007; local repairs equal/worse. Likely SN64 version w/o LO_SUM folding for pointer vars.\nBlock-local pp=&D_800285DC (970); early pp (1007); assign-late pp (970 identical); try_local_repairs (1770/970).\n970, 9 rows: lui $s0/$v0 entry regalloc + missing addiu %lo into $v1.",
-  "by": "opencode-muse-ember-1.1-free-low-1",
-  "created_at": 1796859021.8193827,
-  "score_before": 822,
-  "score_after": 822,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "assign_canonical_huffman_codes",
@@ -53186,15 +52867,6 @@
   "score_after": 900
  },
  {
-  "function": "func_80118230",
-  "text": "Valid C must NOT skip the unlink block on the NULL path: target loads D_800285E0 then jumps to .L8011827C (unlink); the saved 770 candidate jumps straight to the final check and is semantically wrong. Correct structure (`if (t==0) t=D_800285E0; else if (t->state!=1) func_80117370(t->queue,t);` then unlink) scores 970. Remaining diff: target materializes `&D_800285DC` once via `lui/addiu` and uses `0($v1)` for both the lw and the sw; candidate keeps `lui` + `%lo(...)($v1)` forms and hoists an extra `lui` into the two branch delay slots. Tried: local `T **pp = &D_800285DC` with `*pp` accesses -> still 970 (no change); swapping equality operand `t == D_800285DC` -> 975 (worse). Next untested: maybe original wrote the address-taking form directly, e.g. `T **q = &D_800285DC;` at top with uses only in store, or restructure so load+store share one expression; also null-path address temp is $s0 in target vs $v0 in candidate.",
-  "by": "opencode-subq-savant-1.4-free-low-2",
-  "created_at": 1796931658.4238093,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "assign_canonical_huffman_codes",
   "text": "[Released without compiling it once; notes not checked by a compile.] Sole residual is the unsigned-division zero-check: target `divu $zero,$s3,$s2` vs candidate `bnez $s2; nop; break 7` before `divu`. This is the divmodsi4 zero-division-check template (compiler profile, -mno-check-zero-division), not a C spelling: the divisor `inc` is a runtime loop value, so GCC cannot prove it nonzero, and no C spelling removes the check without changing the arithmetic. search_flags/try_compiler/suggest/compiler_experiments are disabled in this session, so the profile cannot be tested here. Baseline otherwise matches (score 300, branch offsets follow from the inserted check).\nunsigned division spelling (u32 code/inc); local repairs 21 trials (best 200); deep permuter families exhausted\nresidual unchanged: zero-check inserted around divu",
   "by": "opencode-subq-savant-1.4-free-low-2",
@@ -53506,15 +53178,6 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:1575853870782efa624cfa3a25a7612e6f941a7f9848ba20d458c8763ef91afc"
- },
- {
-  "function": "func_80118230",
-  "text": "Residual is compiler profile, not C spelling: target materializes &D_800285DC via lui+addiu and accesses through 0 offset; project default SN64 profile folds %lo into lw/sw. Local pointer variant folds identically (970). Same issue as func_80116790. Proposed set_aside_sdk with evidence. Best C is reported_corrected revision 2d3e21c1 (970) with correct NULL-path fallthrough.",
-  "by": "opencode-beam-contributor-3",
-  "created_at": 1796940615.3026528,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "spawn_slot_actor",
@@ -54043,15 +53706,6 @@
   "score_before": 4933,
   "score_after": 4933,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:71cc1348ed3e62cedb40f41b3bb4ac8f41757560d46341408650d9bd442ef4c7"
- },
- {
-  "function": "func_80118230",
-  "text": "Structurally correct candidate is rev 2d3e21c10697be4920b5 (rechecked 970): NULL path `t = D_800285E0;` then falls through to unlink block, matching target (j to 0x4c/unlink). Saved best score 770 (rev 25ea68b8) is structurally wrong (goto skips unlink on NULL). Remaining 970 diffs are compiler/profile, not C: target uses `lui+addiu %lo` for &D_800285DC then base lw/sw; sn-n64-281 folds to `lw/sw %lo($v1)` and hoists lui into delay slots; NULL path also allocates lui base in v0 vs target s0. Tried explicit-pointer variant (head=D_800285DC) with no change. Prior handoffs report extensive variants fold back; same residual as func_80116790. Proposed set_aside_sdk (pending user review) as libultra-like thread dequeue called after eret with a0=0.\nCompiled reported_corrected structure and a head=D_800285DC variant\nBoth stayed 970 with identical diff: %lo-folded D_800285DC access, lui scheduled into delay slots, NULL-path base reg v0 instead of s0",
-  "by": "opencode-iceman-contributor-free-2",
-  "created_at": 1796953691.1646254,
-  "score_before": 970,
-  "score_after": 970,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  },
  {
   "function": "advance_effect_frame_wrapped",
@@ -65953,14 +65607,6 @@
   "created_at": 1796778015.963902,
   "score_before": 225,
   "score_after": 225
- },
- {
-  "function": "func_80118230",
-  "text": "Deep permuter: score 770 \u2192 770; 0 improvements; 1115 candidates tested; 0 cached skips; 0 rejected; 880s elapsed. Current candidate families finished.",
-  "by": "RR.permuter-42949673404",
-  "created_at": 1796778822.4822083,
-  "score_before": 770,
-  "score_after": 770
  },
  {
   "function": "init_si_queue_and_wait",
@@ -169246,15 +168892,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:dfed7c9e25d4e4157c95d92e41ab2b3bdfebc13bf89a3ae64ab002b7883d4338"
  },
  {
-  "function": "func_80118230",
-  "text": "Best 720 (revision 9ea84e225cef38f1cf8a, 54 insns, 7 diff rows remain): (1) lui $s0,%hi(gRunningThread)+lw $s0,%lo($s0) vs ours lui/lw via $v0 \u2014 t=gRunningThread load into callee-saved $s0 won't coalesce address temp into $s0 under any spelling tried; (2) target materializes &D_800285DC as lui $v1,%hi(D)+addiu $v1,%lo(D) then lw/sw 0($v1); symbol &D head-pointer always folds to %lo loads (incl. register, volatile deref, (s32)&D cast \u2014 all judged, 770-970); absolute (T**)(s32)0x800285DC gives matching insn count but lui 0x8002+ori 0x85dc and dbr hoists lui into the state==1 beq delay slot (target nop); (3) goto-check structure (best layout) has j to check block vs target j to head block \u2014 fallthrough scored 920 (extra delay hoist into j). Tried and judged: direct D pred-in-else+goto 770; pred-before-if 1135; head assigned before unlink call -> $s2 spill 1197; arg-copy local and declaration-order swaps neutral 720; branch_orientation repair 1870. Loop body (while priority!=-1, tlnext==t) matches once head rows are ignored.",
-  "by": "opencode-muse-ember-1.1-13",
-  "created_at": 1798751279.0019352,
-  "score_before": 1135,
-  "score_after": 720,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
- },
- {
   "function": "vi_swap_context",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 1; 13 differing rows (6 register, 2 operand, 2 inserted, 3 deleted; advisory).\nTarget: lui $v0, 0xa440\nCandidate: lui $v1, 0xa440\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x58\nr T: lui $v0, 0xa440 | C: lui $v1, 0xa440\n> T:  | C: lui $v0, %hi(gOsViContext)\n  = sw $fp, 0x50($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 1130 (rev 56c3d65af345152bd1ff; improved from 1430 by spelling u32->f64 conversion explicitly: f64 d=(s32)t; if((s32)t<0) d+=*(f64*)0x102570; then *sp=vc->y.factor*(f32)d -- this fixed the ldc1 const rows). Remaining 13 rows: (1) entry: target lui $v0,0xa440 / lui $fp,%hi(gOsViContext)/lw $fp,%lo($fp)/ori $v0,$v0,0x10 vs candidate lui $v1 / lui $v0,%hi / lw $fp,%lo($v0) / ori $v1; (2) float->u32 const: target lui $at,0x10;lwc1 0x2578($at) vs candidate %hi(D_00102578); (3) tail: target lui $v0,%hi(gCurrent)+addiu $v0,%lo then lw $t4,($v0)/sw $t8,($v0), and lui $at,%hi(gOs) for final store vs candidate lw/sw %lo($v0) and lui $v0. Tried and identical output (1130/1430): swapping vc/field statement order, decl-init vc/vm/field, vp pointer for VI read, full-constant VI read, declaration reorders, tail *vc instead of *gCurrent, tail temp-old var, tail pp=&gCurrent trick. Worse: explicit float->u32 split (limit local or reload, if(!(limit<=prod)) form) scored 1445-1725 with allocation cascade; volatile gCurrent extern 3267; try_local_repairs merge_integer_lifetimes 4165. Next step: find source form that makes SN64 CSE-materialize &gCurrentViContextPtr as full lui+addiu address in $v0 (lw/sw via ($v0)) and coalesce gOs hi into $fp at entry -- possibly a different SN64 compiler minor version for this function (try_compiler sn-n64-272-0001 / gcc-2.7.2-kmc on rev 56c3 source), or an address-taken form for both globals that survives optimization.",
   "by": "opencode-muse-ember-1.1-13",
@@ -169758,5 +169395,368 @@
   "created_at": 1798754123.0699282,
   "score_before": 465,
   "score_after": 0
+ },
+ {
+  "function": "func_80118230",
+  "text": "Four C variants: m2c-structure with (u8*) offsets (2045, best); D_800285E0 cached into a local at top (2607); do-while list walk with break (2360).\nBest 2045 (62%). Target's D_800285E0 is loaded into $s0 right after the NULL test and reused for the final compare; list-walk loop shape and the bne/move $a0 ordering differ.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795493800.2543166,
+  "score_before": 2045,
+  "score_after": 2045,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Not solved this session. Tried: (1) plain while(1)/break list walk with direct global access: 1135. (2) same, with `void **head = &D_800285DC` and `*head` reads/writes: 1117. Both are worse than saved best 967, and both add a stack frame (extra sw $s1/$s2 spills) that the target does not have. The target keeps &D_800285DC only transiently and loads D_800285E0 into $s0 before the walk. Next step: restore saved_best (get_candidate base=\"saved_best\"), then change only the frame: remove the `head` pointer and the extra saved-register live across the call to func_80117370, so the only callee-saved reg is $s0 (D_800285E0 cache). Untested.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795552538.3683279,
+  "score_before": 1135,
+  "score_after": 1117,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Saved best historical score 967; current recheck of source scores 970. Simplified fully explicit pointer/list candidate also 970, so restore saved best. It matches much of loop structure, but target carries D_800285E0 in $s0, producing target's initial NULL-resolve path and branch to offset 0x4c; compiler chose $v0 base and branch target 0x50. Global D_800285DC target materializes address once (lui/addiu then lw/sw 0(base)); candidate uses direct relocation loads/stores. Added a volatile read had no change. Redundant early NULL fallback worsened to 1431. Last compile move-on threshold 4/4 reached.\nexplicit pointer/list rewrite (970), volatile global read (no change), early null fallback (1431 regression)\nSaved best retained; current best verified 970 versus saved historical 967.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795561138.8296182,
+  "score_before": 1117,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "haiku-low session: plain-pointer rewrite (for(;;) list walk, early D_800285E0 load) scored 2070, worse than saved best 967. Target loads D_800285E0 into $s0 before the walk and keeps &D_800285DC only transiently; compiler here reloads the global each time. Next step: restore saved_best 967 and try hoisting `D_800285E0` into a local before __osDisableInt, with the walk done via a single base pointer (&D_800285DC) as in the saved draft.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795575247.3245356,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Haiku-low session 2: hoisting D_800285E0 into a local before the walk (def = D_800285E0) scored 1992, worse than saved best 967. Target loads D_800285E0 into $s0 early (lui/lw $s0) and keeps the D_800285DC address in $v1 via addiu before the `beq $v1,$v0,0x4c` exit; the candidate loads into $v0 and moves to $s1 instead. Next step: restore saved_best (967) and retry only the early `lui $s0,%hi(D_800285E0); lw $s0,%lo(...)($s0)` ordering.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795581745.6513128,
+  "score_before": 1135,
+  "score_after": 1135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Fresh C from the asm: struct priority@4, queue@8, next@0xC, state@0x10 (the earlier candidate had next at 0). Unlink-from-list with goto done, then func_80118020 if t == D_800285E0. Scored 2570 (best of my 3 tries; the saved best 967 is far better). Remaining diffs: the target's unlink-at-head path is laid out as a tail jump (j +0x4c, twice) with the store in a shared block; mine emits a plain if/else. Also the D_800285DC address is kept in $v1 and reused (addiu v1,v1,%lo). Next step: write the head-unlink as one shared block with a goto so the two j's appear, and keep &D_800285DC in a pointer local.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795583031.5309384,
+  "score_before": 1135,
+  "score_after": 1135,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Not matched. Compiled a clean rewrite (2355), worse than the saved best 967. The target uses the early D_800285E0 load into $s0 and a tail jump at the unlink-at-head path, which my rewrite did not reproduce. The session is ending, so I can't get closer in this pass. Next step: start from saved best 967 (get_candidate base=saved_best), keep the D_800285E0 load into $s0 before the walk, and lay out the head-unlink path as a goto to the shared tail rather than a fall-through.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795585179.2004735,
+  "score_before": 2355,
+  "score_after": 2355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Not matched. This session compiled a rewrite (2355) that still lacks the early D_800285E0 load into $s0 and the tail-jump layout of the unlink-at-head path; the saved best (967, revision d3082d87d5bf45b342e9) is the better starting point. Tried: 2 compiles of the rewrite, no improvement. Next step: restore saved_best and change only the unlink-at-head layout (goto-based tail jump to the D_800285E0 check) rather than rewriting the list walk.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795589750.380189,
+  "score_before": 2355,
+  "score_after": 2355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released without new attempts. Prior agents: the m2c-style rewrite scores 2355, saved best 967 (revision d3082d87d5bf45b342e9). Target loads D_800285E0 into $s0 early and tail-jumps on the unlink-at-head path; the rewrite does not reproduce either. Next step: get_candidate(base=saved_best) and restructure the unlink loop so the head-unlink branch is a tail call to func_80118020.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795619828.3111837,
+  "score_before": 967,
+  "score_after": 967
+ },
+ {
+  "function": "func_80118230",
+  "text": "Not matched. One rewrite this session (2212, worse than saved best 967). It used a local base pointer and a single-exit loop, which put the D_800285DC address load after the saved-register stores and changed the stack layout (ra at 0x1c). Next step: restore saved_best (revision d3082d87d5bf45b342e9) and change only the stack-slot assignment, keeping the early D_800285DC load into $s2 before the first branch.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795624395.0615757,
+  "score_before": 2212,
+  "score_after": 2212,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Session (haiku-low-30): recompiled the held candidate 451f0e0 unchanged: score 2070, worse than saved best 967. Target loads D_800285E0 into $s0 early (lui $s0 before the first branch), and the candidate loads it via $v0 instead. Mismatch is control flow: target tail-jumps to func_80118230+0x4c on the unlink-at-head path. Not matched. Next step: get_candidate(base=\"saved_best\") (revision d3082d87d5bf45b342e9), then keep the early D_800285E0 load into $s0 before the NULL test and change only the join/tail-jump shape.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795654441.0956373,
+  "score_before": 2045,
+  "score_after": 2045,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Saved best 967 (revision d3082d87d5bf45b342e9). Target tail-jumps to func_80118230+0x4c on the unlink-at-head path and loads D_800285E0 into $s0 early. The m2c draft is unlikely to match as written. Next step: rebuild from the saved_best source, starting with the head-unlink branch structure.",
+  "by": "claude-haiku-low-27",
+  "created_at": 1795656493.1189373,
+  "score_before": 967,
+  "score_after": 967
+ },
+ {
+  "function": "func_80118230",
+  "text": "Not matched; releasing now. Reason it can't get closer this session: the m2c-style draft is structurally far from the target (2355, 48 vs 54 insns). The target's first real difference is that it loads D_800285E0 into $s0 before the list check and tail-jumps on the unlink-at-head path to func_80118230+0x4c; the draft's branch shape does not reproduce either. Saved best stays rev d3082d87d5bf45b342e9 at 967. Next step: get_candidate(base=\"saved_best\"), then restructure only the head-unlink branch so D_800285E0 is loaded first and the head path jumps to a shared return.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795668591.3796852,
+  "score_before": 2355,
+  "score_after": 2355,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Not matched. Tried a clean rewrite (struct: p0@0, p4@4, f8@8, fC@0xC next ptr, f10@0x10 u16 state). Best this session 2070 (rewritten), worse than saved best 967. Remaining diffs: the target keeps D_800285E0 in $s0 early (lui $s0 / lw $s0 before the head-unlink test), tail-jumps to +0x4c, and loads D_800285DC through $v1 with addiu before lw. My rewrite puts the D_800285E0 load late. Next step: restart from saved_best (get_candidate base=saved_best) and load D_800285E0 into s0 right after __osDisableInt, before the arg0 NULL test.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795682367.710897,
+  "score_before": 2045,
+  "score_after": 2045,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Rechecked inherited m2c score 761. Sentinel-separated constants, symbol-address local tweaks, and arm swapping scored 1928/1738/1546. A typed Node rewrite scored 2360. Restoring saved_best and using a typed pointer-field rewrite with the original D_800285DC global access returned score 761. Taking `base = &D_800285DC` scored 957 and shifted it into s2, worsening the frame. Best remains 761. Target uses s0/s1 saved at sp+0x10/0x14 and ra at sp+0x18; source representation that yields explicit D_800285DC address calculation remains unresolved.\nOnly best candidate m2c restored and rechecked at score 761; rewrites did not improve.\nTarget forms D_800285DC address in v1 (lui/addiu/lw), while direct global-pointer access folds into a different register/load schedule. Address-local attempt uses s2 and regresses.",
+  "by": "codex-gpt-6-luna-low-13",
+  "created_at": 1796074307.9983144,
+  "score_before": 2310,
+  "score_after": 761,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Best 770, rev 25ea68b869d7f0ea6721 (53 vs 54 insns). Structure: osDestroyThread-like; NULL path does `t=D_800285E0; goto check;` (check: if(t==D_800285E0) func_80118020(); restore). Remaining: target NULL path jumps to +0x4c (the `beq t,D_800285E0` compare right after unlink, i.e. its own copy) and uses lui/addiu base $v1 for D_800285DC with lw/sw ($v1); mine folds %lo and jumps to +0xa0. Tried &D_800285DC pointer local (same 770). Next step: duplicate the compare so NULL path jumps into the compare point, e.g. restructure with if(t==0){t=D_800285E0;} else {...} unlink guarded by `else`, or make the unlink block a nested else of the state check.",
+  "by": "claude-sonnet-5-5-2",
+  "created_at": 1796171236.837009,
+  "score_before": 2040,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Saved 770 candidate skips unlinking when input is NULL, unlike the jump to 8011827C in the ROM. Reported corrected revision 2d3e21c10697be4920b5 scored 970 with 9 differing rows (head global materialization and delay-slot motion). A temporary for the head scored 1135, and a guarded do-while scored 2070.\nCorrected NULL path and used direct comparison with D_800285DC.\n970, nine differing rows; saved 770 has wrong NULL behavior.",
+  "by": "codex-gpt-6.2-sol-low-1",
+  "created_at": 1796187838.9684422,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Tried duplicating the NULL-path compare (t = D_800285E0; if (t == D_800285E0) func_80118020(); __osRestoreInt(mask); return;): scored 1210, worse than saved 770. Target's NULL path jumps to +0x4c and reloads D_800285DC via an addiu base, which this form does not reproduce. Next step (untested): address D_800285DC through a local base pointer (T **head = &D_800285DC;) in the unlink, keeping the goto-based shared check.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796195292.400902,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unchanged so the claim does not sit idle. Saved 770 draft is far from match. Prior handoff's untested next step (local base pointer for D_800285DC) still applies.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796196222.1471868,
+  "score_before": 761,
+  "score_after": 761
+ },
+ {
+  "function": "func_80118230",
+  "text": "Not matched. Best remains saved 770. Two untested-by-me variants scored worse: direct D_800285DC globals (970) and local head pointer with rewritten frame (1007). Target frame: $s0=t, $s1=mask, $ra at 0x18(sp), frame 0x20; target keeps D_800285DC base in a register (addiu $v1,$v1,%lo) and reuses it for lw/sw. Next step: start from saved 770 C, add a second saved-register local so the head base lives in $s1 and mask in $s1 is avoided; check frame size before touching control flow.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796197208.0262895,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Recompiled saved candidate (25ea68b8...): score 770, unchanged. Remaining diff: target loads D_800285E0 into $s0 via lui $s0 and jumps to 0x4c (the unlink start), while the C jumps to the final comparison (0xa0). Next step: make the NULL path fall into the unlink block (e.g. t = D_800285E0 then unlink-head code) rather than goto check, and use the addiu $v1 base for D_800285DC.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796233397.2669704,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "claude-haiku-low-37: Tried the handoff's fix (NULL path sets t = D_800285E0 and falls into the unlink block, no goto). Scored 970, worse than the saved best 770, so the 770 candidate remains the best. Remaining target difference: the NULL path reloads D_800285E0 and jumps to the unlink start (0x4c); the unlink block reuses $v1 = &D_800285DC for both the load and the store. Next step: start from saved best 770 and try a local `T **head = &D_800285DC;` used for both the compare and the `*head = t->tlnext` store.",
+  "by": "claude-haiku-low-37",
+  "created_at": 1796234347.8983622,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "NULL path fallthrough into unlink block; local branch orientation and temporary-hoist variants\nNULL path C control flow",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796281155.01138,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Checked quality concern against target. For input t==0, target loads D_800285E0 then jumps to 0x8011827C, beginning list unlinking; saved-best C skips unlinking via direct branch to final current-thread comparison and is likely semantically wrong. The alternative that continues unlinking scores 970 versus current saved-best 770 (so retain 770 baseline for matching, but preserve this semantic issue). Current alternative compile mismatch around null-path destination and register/address setup; first mismatch after common prefix shows expected beq $v1,$v0,0x4c and D_800285DC address materialization.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796312773.462427,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Session 13:00, 4 compiles, best 770 (54 target vs 53 ours, source with `goto check` on null path). Residual in saved best: target null path uses `lui $s0,%hi(D_800285E0); lw $s0,...; j +0x4c; nop` and the head compare uses `beq $v1,$v0,0x4c; nop` plus `addiu $v1,$v1,%lo(D_800285DC); lw/sw 0($v1)`; ours uses $v0 for the first lui, jumps to +0xa0/+0x50 with a `lui` in the delay slot, and folds D_800285DC accesses to `%lo(sym)($v1)`. Tried: baseline goto-check 770; semantically corrected null fallthrough 970 (jump +0x50, lui in delay slot); corrected + live `T **base=&D_800285DC` 1007 (extra $s2 spill, frame shift); corrected + do-while unlink loop 2005 (49 insns, major restructure). Next step: keep the goto-check source and find a scheduling/source form that leaves the null jump's delay slot empty while emitting `lui/addiu` for D_800285DC; do not retry live base pointers or do-while loop reshaping.",
+  "by": "manual-6e7539c919624e01",
+  "created_at": 1796497469.7772253,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Semantically correct structure (no goto; null path falls into unlink) scores 970, worse than saved 770 whose goto-check version wrongly skips unlink on null path - do not treat 770 as correct. Remaining diffs vs 970 candidate: (1) null path target lui $s0,%hi(D_800285E0); lw $s0,%lo($s0) reuses t's register as address base, ours lui $v0; lw $s0,%lo($v0). (2) target materializes &D_800285DC: lui $v1; addiu $v1,%lo; lw $v0,0($v1); sw $v0,0($v1) in head==t branch; ours folds to %lo(D_800285DC)($v1) (53 vs 54 insns, branch targets off by 4). (3) ours schedules lui $v1,%hi(D_800285DC) into the null-path j and state beq delay slots and emits it twice; target has nop there and one lui at the head block. Tried: Thread **headp=&D_800285DC assigned before __osDisableInt = 822 (headp kept in $s1 across call, extra $s2/frame, 56 insns); assigned right after mask = 1007 (live across func_80117370 call); assigned just before head compare = 970 (identical to direct global, folds). Same folding seen in func_80116790.\nheadp=&D_800285DC assigned (a) before __osDisableInt call = 822, extra callee-saved reg and frame growth; (b) after mask = 1007, live across func_80117370; (c) just before head compare = 970, folds exactly like direct global access. Direct global corrected structure = 970.\n970 candidate differs from target only in: lui $v0 vs lui $s0 for D_800285E0 null load, missing addiu $v1,%lo(D_800285DC) materialization (lw/sw operands), lui $v1 scheduled into delay slots instead of nop + single lui at head block, branch targets 0x50 vs 0x4c.",
+  "by": "opencode-tinsel-alpha-free-1",
+  "created_at": 1796511801.1630106,
+  "score_before": 770,
+  "score_after": 770,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e5f30539843fbc52b586d764b293c42d936f0a2dd4b345cc9878dd5cf9e1d8ec:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "osDestroyThread (libultra). reported_corrected C (rev 2d3e21c10697be4920b5, 970) is semantically right (null->t=__osRunningThread then unlink); saved 770 'goto check' skips unlinking and is wrong. Remaining diffs are compiler-style, same as func_80116790 (osCreateThread): target materializes &D_800285DC with lui+addiu and uses 0($v1) for lw/sw where sn-n64-281 folds %lo; target leaves nop in j delay slots where ours copies the target's lui. Evidence suggests libultra here was built with a different compiler/profile than sn-n64-281 -O2; C spelling unlikely to fix.\nlibultra-shaped C with null->running thread then unlink\n970; residual = unfolded &D_800285DC (lui/addiu) and unfilled j delay slots",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796636577.9907975,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "osDestroyThread. The canonical libultra C (null -> t=__osRunningThread then fall through to unlink; loop with succ temp) scores 970 and is semantically right. A `T **aq = &D_800285DC` pointer local gives byte-identical output (970). Remaining diff: the target loads &D_800285DC with lui+addiu as one unit and leaves nops in the j/beq delay slots, where sn-n64-281 -O2 splits HIGH/LO_SUM and puts the lui in those slots. That matches an unsplit `la` macro, i.e. libultra was built with a different compiler/profile (osCreateThread func_80116790 has the same symptom). Next step: check this libultra range against another compiler (gcc-2.7.2-kmc, or -O1/-mno-split-addresses style flags) instead of changing the C.",
+  "by": "claude-opus-5-5-high-1",
+  "created_at": 1796637618.2742763,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "osDestroyThread (libultra). semantically-correct C measured at 970 (revision 2d3e21c1): 9 differing rows. Same two systemic residuals as func_80116790 (osCreateThread): (1) target materializes &D_800285DC as lui+addiu then lw/sw 0($v1), sn-n64-281 folds %lo into both accesses - this is the -mno-split-addresses style of the SDK build, not a C issue; (2) target keeps nop in j delay slots. Remaining rows are regalloc (D_800285E0 load lands in v0 instead of s0) and layout (+4 shift from the missing addiu). The saved 770 C has `goto check` and skips unlinking - semantically wrong; prefer 2d3e21c1.\nnatural C (reported_corrected) compiled: 970, 9 rows\nno C-level lever found; the addiu is a compiler address-splitting choice",
+  "by": "opencode-subq-savant-1.4-free-7",
+  "created_at": 1796715958.7724934,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e65c881a67aeff294412a647ed16864529a3f17e2486f236b52c334254f9f93b:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Correct structure is reported_corrected revision 2d3e21c10697be4920b5 (NULL path falls into unlink, unlike saved_best goto-check version): scores 970, only 9 diff rows. Residuals: (1) target materializes &D_800285DC in $v1 `lui/addiu; lw $v0,0($v1); sw $v0,0($v1)` vs ours %lo-folded lw/sw (53 vs 54 insns, branch offsets off by 4); tried local `T **base=&D_800285DC` used for load+store \u2014 GCC 281 folds it back (identical 970). Same materialization pattern as func_80116790 (libultra SDK): ROM compiler does not %lo-fold here. (2) lui $s0 vs $v0 for D_800285E0 load in NULL path, likely cascades from (1). Next step: SDK-profile trial (older SN64/libultra build profile) on revision 2d3e21c1; if materialization appears, regalloc should follow.\nreported_corrected structure (970, 9 diff rows); local T**base=&D_800285DC variant (970 identical, folded)\nno improvement; residual is &D_800285DC materialization + lui reg choice",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796742677.0853987,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nStructure (reported_corrected 2d3e21c) scores 970, 9 rows: only missing lui/addiu $v1 materialization of &D_800285DC at 8011827C (53 vs 54 insns; target uses lw/sw 0($v1) for head compare+store). Variants all fold back to %lo addressing (970 identical): T**base=&D at join (assign or block-init), head=*base forms, base[0], volatile T** pointee (batch stopped at unchanged-output limit after 2 of these). Defining base=&D before __osDisableInt (420a04e8) avoids the fold (CSE EBB boundary) and scores 822, but base takes callee-saved $s1, mask goes to $s2, frame grows by 4, and lui/addiu lands at entry instead of 8011827C in $v1. Next step: find a spelling where base is defined in a predecessor block of the 8011827C join but after the state call \u2014 or a profile where CSE does not substitute &symbol into MEM(base) within a block. Note SN C89: declarations after statements fail to parse (use block or top decls).",
+  "by": "opencode-tinsel-alpha-free-2",
+  "created_at": 1796743927.2300851,
+  "score_before": 970,
+  "score_after": 822,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: same SDK profile residual as func_80116790 (target lui+addiu materialization of &D_800285DC, sn64 %lo-folds; reported_corrected 970 / saved 770 with wrong goto-check structure). Extensive variants in notes all fold back; needs SDK profile/set-aside review, not C spelling.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796761809.562415,
+  "score_before": 761,
+  "score_after": 761
+ },
+ {
+  "function": "func_80118230",
+  "text": "try_local_repairs on 2d3e21c1 (6 variants): branch_orientation 1770 worse, temp hoist (top/block) 970 equal, loop_goto 2170 worse, symbol_address_local 970 equal, volatile D_800285E0 970 equal. First mismatch remains lui reg s0 vs v0 for D_800285E0 address. Current baseline 970 (reported_corrected), saved_best 770 different goto structure. Next step: SDK profile investigation for lui+addiu materialization / %lo folding, not more C spelling variants.",
+  "by": "opencode-muse-ember-1.1-free-1",
+  "created_at": 1796762774.4907389,
+  "score_before": 822,
+  "score_after": 822,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Deep permuter: score 770 \u2192 770; 0 improvements; 1115 candidates tested; 0 cached skips; 0 rejected; 880s elapsed. Current candidate families finished.",
+  "by": "restored",
+  "created_at": 1796778822.4822083,
+  "score_before": 770,
+  "score_after": 770
+ },
+ {
+  "function": "func_80118230",
+  "text": "Control flow is now correct: target NULL path loads D_800285E0 then jumps to the unlink block; the inherited saved draft used `goto check` and skipped unlinking. Fixing that (removing the goto, or `goto unlink`) keeps score 970 but makes the C semantically match. Remaining mismatch is codegen only: target does `lui v1,%hi(D_800285DC); addiu v1,v1,%lo(D_800285DC); lw v0,0(v1); ...; sw v0,0(v1)`, while sn-n64-281 folds %lo into each lw/sw and rematerializes lui (and fills the delay slot, hence 53 vs 54 insns). Tried, all 970 with identical diff: T** head local, D_800285DC = D_800285DC->tlnext, goto unlink. Consistent with knowledge #30064771696: LO_SUM folding for pointer variables is a compiler-version/profile behavior, not fixable by C spelling. No try_compiler/search_flags tools in this session.\nforcing D_800285DC address reuse via T** head and via D_800285DC->tlnext; goto unlink variant\nscore unchanged 970; identical instruction diff, %lo still folded",
+  "by": "opencode-subq-savant-1.4-free-low-1",
+  "created_at": 1796853712.9551308,
+  "score_before": 822,
+  "score_after": 822,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Rev 20659b37037c47ba5f9c, 970, correct flow (saved_best 770 skipped unlink via goto). 9 rows left: entry lui $s0 vs $v0 for D_800285E0; target materializes &D_800285DC in $v1 (lui/addiu %lo, 0($v1) accesses), ours folds %lo. Block-local T** pp gave 970; early pp 1007; local repairs equal/worse. Likely SN64 version w/o LO_SUM folding for pointer vars.\nBlock-local pp=&D_800285DC (970); early pp (1007); assign-late pp (970 identical); try_local_repairs (1770/970).\n970, 9 rows: lui $s0/$v0 entry regalloc + missing addiu %lo into $v1.",
+  "by": "opencode-muse-ember-1.1-free-low-1",
+  "created_at": 1796859021.8193827,
+  "score_before": 822,
+  "score_after": 822,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7bc28231b156474af290ea7050c9b3aab02ad30bc12b5403e7abef68f64d8251:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Valid C must NOT skip the unlink block on the NULL path: target loads D_800285E0 then jumps to .L8011827C (unlink); the saved 770 candidate jumps straight to the final check and is semantically wrong. Correct structure (`if (t==0) t=D_800285E0; else if (t->state!=1) func_80117370(t->queue,t);` then unlink) scores 970. Remaining diff: target materializes `&D_800285DC` once via `lui/addiu` and uses `0($v1)` for both the lw and the sw; candidate keeps `lui` + `%lo(...)($v1)` forms and hoists an extra `lui` into the two branch delay slots. Tried: local `T **pp = &D_800285DC` with `*pp` accesses -> still 970 (no change); swapping equality operand `t == D_800285DC` -> 975 (worse). Next untested: maybe original wrote the address-taking form directly, e.g. `T **q = &D_800285DC;` at top with uses only in store, or restructure so load+store share one expression; also null-path address temp is $s0 in target vs $v0 in candidate.",
+  "by": "opencode-subq-savant-1.4-free-low-2",
+  "created_at": 1796931658.4238093,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a0edeed9f85d5adb7ba95ca379908f624e1a98b5234cff5f4ea6e5cb43d3e2f0:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Residual is compiler profile, not C spelling: target materializes &D_800285DC via lui+addiu and accesses through 0 offset; project default SN64 profile folds %lo into lw/sw. Local pointer variant folds identically (970). Same issue as func_80116790. Proposed set_aside_sdk with evidence. Best C is reported_corrected revision 2d3e21c1 (970) with correct NULL-path fallthrough.",
+  "by": "opencode-beam-contributor-3",
+  "created_at": 1796940615.3026528,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:71d3e0f819fc89875cc10b6298ccfc38c2eedc9b53ea169aee739ef2bbb0bdc2:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Structurally correct candidate is rev 2d3e21c10697be4920b5 (rechecked 970): NULL path `t = D_800285E0;` then falls through to unlink block, matching target (j to 0x4c/unlink). Saved best score 770 (rev 25ea68b8) is structurally wrong (goto skips unlink on NULL). Remaining 970 diffs are compiler/profile, not C: target uses `lui+addiu %lo` for &D_800285DC then base lw/sw; sn-n64-281 folds to `lw/sw %lo($v1)` and hoists lui into delay slots; NULL path also allocates lui base in v0 vs target s0. Tried explicit-pointer variant (head=D_800285DC) with no change. Prior handoffs report extensive variants fold back; same residual as func_80116790. Proposed set_aside_sdk (pending user review) as libultra-like thread dequeue called after eret with a0=0.\nCompiled reported_corrected structure and a head=D_800285DC variant\nBoth stayed 970 with identical diff: %lo-folded D_800285DC access, lui scheduled into delay slots, NULL-path base reg v0 instead of s0",
+  "by": "opencode-iceman-contributor-free-2",
+  "created_at": 1796953691.1646254,
+  "score_before": 970,
+  "score_after": 970,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c3a603c3825034dd837961d398e9b5dee3df8473e0ab6eadfc69a58704bafee1:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
+ },
+ {
+  "function": "func_80118230",
+  "text": "Deep permuter: score 770 \u2192 770; 0 improvements; 1115 candidates tested; 0 cached skips; 0 rejected; 880s elapsed. Current candidate families finished.",
+  "by": "RR.permuter-42949673404",
+  "created_at": 1796778822.4822083,
+  "score_before": 770,
+  "score_after": 770
+ },
+ {
+  "function": "func_80118230",
+  "text": "Best 720 (revision 9ea84e225cef38f1cf8a, 54 insns, 7 diff rows remain): (1) lui $s0,%hi(gRunningThread)+lw $s0,%lo($s0) vs ours lui/lw via $v0 \u2014 t=gRunningThread load into callee-saved $s0 won't coalesce address temp into $s0 under any spelling tried; (2) target materializes &D_800285DC as lui $v1,%hi(D)+addiu $v1,%lo(D) then lw/sw 0($v1); symbol &D head-pointer always folds to %lo loads (incl. register, volatile deref, (s32)&D cast \u2014 all judged, 770-970); absolute (T**)(s32)0x800285DC gives matching insn count but lui 0x8002+ori 0x85dc and dbr hoists lui into the state==1 beq delay slot (target nop); (3) goto-check structure (best layout) has j to check block vs target j to head block \u2014 fallthrough scored 920 (extra delay hoist into j). Tried and judged: direct D pred-in-else+goto 770; pred-before-if 1135; head assigned before unlink call -> $s2 spill 1197; arg-copy local and declaration-order swaps neutral 720; branch_orientation repair 1870. Loop body (while priority!=-1, tlnext==t) matches once head rows are ignored.",
+  "by": "opencode-muse-ember-1.1-13",
+  "created_at": 1798751279.0019352,
+  "score_before": 1135,
+  "score_after": 720,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:ac341d5ba566915f34b160b0ce87deeca6e45092cfd4ca80f478a98b669a836c:5e08f807768458278c0aae4b73faa25afa89afb880b7ef1ea4f73a785dcc2c03"
  }
 ]

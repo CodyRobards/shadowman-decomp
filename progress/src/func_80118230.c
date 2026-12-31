@@ -5,18 +5,16 @@ void unlink_thread_from_queue(T **, T *);
 void func_80118020(void);
 extern T *D_800285DC;
 extern T *gRunningThread;
-
 void func_80118230(T *t) {
     s32 mask = __osDisableInt();
     T *pred;
     T **head;
     if (t == 0) {
         t = gRunningThread;
-        goto check;
     } else if (t->state != 1) {
         unlink_thread_from_queue(t->queue, t);
     }
-    head = (T **)(s32)0x800285DC;
+    head = &D_800285DC;
     if (*head == t) {
         *head = t->tlnext;
     } else {
@@ -29,7 +27,6 @@ void func_80118230(T *t) {
             pred = pred->tlnext;
         }
     }
-check:
     if (t == gRunningThread) {
         func_80118020();
     }
