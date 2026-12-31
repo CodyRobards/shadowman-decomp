@@ -25,8 +25,8 @@ void alEvtqFlush(void **arg0) {
     M2C_UNK *var_s1;
     s32 temp_s3;
 
-    var_s1 = M2C_FIELD(arg0, M2C_UNK **, 8);
     temp_s3 = set_interrupt_mask(1);
+    var_s1 = M2C_FIELD(arg0, M2C_UNK **, 8);
     if (var_s1 != NULL) {
         do {
             temp_s0 = *var_s1;
