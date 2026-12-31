@@ -163454,188 +163454,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:4676a694bf862f5f4d0c9ebb9221e8973a9ba915da8ae80c3698d8e06cad3231"
  },
  {
-  "function": "dma_transfer_and_wait",
-  "text": "Best score 300 (91.6%). Only remaining diff: target has `break 1, 2` where the draft calls __builtin_trap, which is not a known symbol (linker error). Could not find a C construct that emits a MIPS break without an inline asm. Next step: find an IDO-style assert/abort construct that emits `break 1, 2`; do not guess the trap address.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795492922.2847426,
-  "score_before": 315,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Stalled on one unresolved construct. Measured: best candidate fafc0e6876873d49ad27 at score 300 (target `break 1, 2` vs ours `jal __builtin_trap`, which fails to link). Tried a division-by-zero stand-in (revision 3621246d54ec292b6fc6): the compiler optimised the branch away and the score stayed 300. Next step: find an IDO-style construct that emits `break 1, 2` at the failed-check path; do not guess the trap address.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795548957.0291207,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Reviewed target full assembly: failure path uses `break 1, 2` and then falls into cleanup call. Saved candidate score 300; compile reproduced score 300, mismatch specifically break opcode vs unresolved __builtin_trap call. Alternative local edits already exhausted and a zero division rewrite optimized branch away. No supported source construct found; do not attempt inline assembly per decomp tools constraints.\nSaved candidate rechecked score 300; tried compile equivalent with explicit osCreateMesgQueue arg cast, same score. Existing zero-divisor alternative also did not improve.\nTarget requires actual MIPS break instruction and call fall-through; common __builtin_trap cannot link and division-by-zero is optimized away.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795558465.830069,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Measured two distinct constructs this turn: saved __builtin_trap => jal unresolved; M2C_BREAK mapped to __builtin_mips_break => jal unresolved plus argument setup. No inline assembly allowed, and prior history confirms division by zero optimized away. Exact residual is native `break 1, 2` followed by fall-through cleanup. I cannot identify a supported pure-C SN64 construct to emit this instruction; further compile guesses are not warranted. Saved best remains 300; leave structured handoff for subsequent function.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795561869.1790621,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at score 300. Only difference is the native `break 1, 2` before the cleanup call; __builtin_trap and __builtin_mips_break both emit an unresolved jal. Tried: local reorderings, zero-division rewrite (optimized away). Next step: find a pure-C construct that emits a native break opcode, or confirm via compiler_experiments whether the profile maps a trap/assert macro to break.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795573145.0289264,
-  "score_before": 300,
-  "score_after": 300
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Cannot get closer from C: the target's native `break 1, 2` has no pure-C source that emits it here (__builtin_trap and __builtin_mips_break both give an unresolved jal; the linker does not know __builtin_trap). Four prior agents hit the same wall. Next step: a compiler-level break intrinsic or a project-known symbol for __builtin_trap is needed.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795586345.4793794,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on a native `break 1, 2` before the cleanup call; __builtin_trap and __builtin_mips_break both emit an unresolved jal. Four prior agents hit the same wall. Not re-compiled this session. Next step: find a compiler-level break intrinsic or confirm via compiler_experiments whether any profile emits native break.",
-  "by": "claude-haiku-low-31",
-  "created_at": 1795660791.7859976,
-  "score_before": 300,
-  "score_after": 300
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Why it can't get closer: the only remaining differing row is a native MIPS `break 1, 2` opcode, which no pure-C construct in this toolchain emits; all trap builtins become unresolved jals, volatile arithmetic/stores become other opcodes, and no compiler flag/profile changes it. Near-match rev ee34a619142fc2cf5e94 = 200 (target break vs our lw from `*(volatile s32 *)sp38`); all surrounding instructions now match. Original used an inline-asm assert macro. Next agent should look for a project-defined BREAK/assert macro or accept it as hand-written assembly.",
-  "by": "opencode-hy4-flash-free-12",
-  "created_at": 1795672870.2675347,
-  "score_before": 300,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Best pure-C candidate 200/300: everything matches except the target's native `break 1, 2` at 0x8010632C (branch body of the result!=0 test), replaced by a volatile load or a jal. Confirmed again: __builtin_trap() compiles to an unresolved `jal ?__builtin_trap` + nop (score 300), and compiler_experiments across sn-n64-281, gcc-2.7.2-kmc, gcc-egcs-2.91.66, gcc-4.4.0-n64, ido-7.1, gcc-2.8.1-pm-sn-as (300/305/700/2629/3402/300) never emit native break. No pure-C construct in this toolchain produces that opcode.",
-  "by": "opencode-hy4-flash-free-10",
-  "created_at": 1795675232.805851,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Release reason: blocked, not C. Best candidate (revision d9cbf7f75a8d7660ebd9) scores 200 and is otherwise identical to target; the only difference is the native `break 1, 2` at the start of the result!=0 branch (row 24). Compiled this session, the candidate emits `lw $v0,0x38($sp)` there. Earlier notes show __builtin_trap and __builtin_mips_break produce an unresolved jal instead. Further C variants cannot emit a break. Next step: find a compiler-level way to emit a native break, or confirm none exists in sn-n64-281.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795680721.5911448,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on the native `break 1, 2` at the start of the result!=0 branch (row 24). Best 200 differs only there. Prior notes: __builtin_trap and __builtin_mips_break both emit an unresolved jal, so no pure-C form found. Next step: check whether any compiler profile emits a native break from a builtin (compiler_experiments), otherwise treat as not reachable from C.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795692333.5082774,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Best score 200 (not matched). Only difference: target row 24 `break 1, 2` vs our `lw $v0, 0x38($sp)`. Five agents hit this wall. search_flags on all 11 variants of SN64 GCC 2.8.1 gives 200 with no change; flags are not the cause. Builtins __builtin_trap / __builtin_mips_break emit an unresolved jal, so no pure-C form is known. Next step for a human: decide whether a native `break` can be expressed in this toolchain; if not, mark not_c with reason \"requires native break 1,2\".",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795696190.853745,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled. Best 200 (prior agents) differs only at the native `break 1, 2` before the cleanup call; __builtin_trap and __builtin_mips_break both emit an unresolved jal. Next step: check whether any compiler profile emits a native break from a builtin via compiler_experiments.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795701270.1179838,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Best score 200 differs only at the native `break 1, 2` at the start of the result!=0 branch. C-level builtins (__builtin_trap, __builtin_mips_break) emit unresolved jal calls here, and this project forbids inline asm, so no pure-C form reproduces the instruction. Not reachable from C in this toolchain as far as tried; a human should decide whether this one needs a different approach.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795705279.6504552,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Recompiled candidate ee34a619142fc2cf5e94: score 200, still only row [24] `break 1, 2` vs our `lw $v0, 0x38($sp)`. Prior agents found __builtin_trap and __builtin_mips_break emit unresolved jal. Not yet tried in this session: compiler_experiments for a profile that emits native break from a builtin. Next step: check that; otherwise leave as-is.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795709609.4487906,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Blocked on the single native MIPS `break 1, 2` opcode at the start of the result!=0 branch (row 24). Pure-C candidate ee34a619142fc2cf5e94 (saved_best, score 200) matches all 38 surrounding instructions; only `break 1, 2` vs `lw $v0,0x38($sp)` differs. __builtin_trap() and __builtin_mips_break() emit an unresolved `jal ?__builtin_trap` + nop (score 300); compiler_experiments across sn-n64-281, gcc-2.7.2-kmc, gcc-egcs, ido-7.1, gcc-2.8.1-pm-sn-as, gcc-4.4.0-n64 never produce a native break; search_flags for all SN64 2.8.1 variants stays at 200; zero-division is optimised away. Original used a project inline-asm assert/trap macro; no pure-C spelling in this toolchain.",
-  "by": "opencode-hy4-flash-free-15",
-  "created_at": 1795812401.944626,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocker persists: target has native `break 1, 2` (encoding 0x00000402) in the result!=0 arm; every pure-C form tested emits something else. This session compiler_experiments: __builtin_trap() (300), __builtin_mips_break(1,2) (500), __builtin_unreachable() (300), abort() (400), *(volatile s32*)0=0 (215: sw $zero,($v0)), 1/zero (350); under gcc-2.7.2-kmc/gcc-2.8.1-pm/ido-5.3/gcc-egcs-2.91.66 __builtin_trap/abort still emit calls, none native break. Best 200 (saved_best ee34a619142fc2cf5e94) matches the other 35 instructions with `*(volatile s32*)sp38` standing in for the break. Function lives in SDK-ish code_80103060 unit and calls osCreateMesgQueue; likely an inline breakpoint from SDK macro. Saved best retained.",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795907855.3580208,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Can't get closer: best 200, the only remaining row is a native `break 1, 2` from an original inline-asm assert macro; no pure-C spelling in this toolchain emits it. Tested this session: `*(volatile s32 *)0;` 215 (lw via zero); null store 305; `__builtin_trap()` 300/305/460/700 across sn-n64-281, gcc-2.7.2-kmc, sn-n64-272-970404, egcs-2.91.66; `__builtin_abort`, `abort`, `__builtin_mips_break` all unresolved jals; runtime zero-division 1562. Prior search_flags on all 11 variants unchanged. Further C tuning cannot close this gap.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795909859.7605662,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Best remains score 200 (rechecked saved draft). Tests: volatile read retained 200 with only target break 1,2 vs lw; __asm_break(1,2) score 500 due call/argument instructions; __builtin_trap score 300 but emits jal unresolved; infinite loop score 645 with extensive register/flow regression; goto done with plain return score 400, leaves bnez vs target beqz plus omitted move/break. Likely target break is compiler-generated from an impossible/nonreturning callee path, but source forms tried did not reproduce it. Next step: inspect func_80106240 return polarity and try expressing the caller condition as a direct early return followed by unconditional callee call to see if compiler places break in the delay slot path.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795944880.782774,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "Candidate freshly rechecked at score 200: all 38 surrounding instructions match; target row 24 is native `break 1, 2` (0x00000402), candidate emits `lw $v0,0x38($sp)`. Prior recorded source forms __builtin_trap, __builtin_mips_break(1,2), __builtin_unreachable, abort, volatile fault, and 1/zero did not match. Current profile experiments on sn-n64-281 default, -mno-split-addresses, and gcc-2.8.1-pm-sn-as all stayed score 200. Pure C cannot express the exact break instruction based on available trials; next step would require a compiler builtin/flag or a project's approved C-to-assembly extension.",
-  "by": "codex-gpt-6-luna-low-13",
-  "created_at": 1796073495.262544,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
- },
- {
-  "function": "dma_transfer_and_wait",
-  "text": "The only residue is `break 1, 2` in the failure arm (all other 38 insns already match at score 200). GCC 2.8.1 MIPS only emits break from its divide checks (codes 7/6), never code (1,2); earlier agents tried trap builtins, abort, volatile faults and 1/0 without success. This is most likely an inline-asm assert macro in the original source, so pure C cannot produce it.",
-  "by": "claude-sonnet-5-5-4",
-  "created_at": 1796091719.691336,
-  "score_before": 200,
-  "score_after": 200
- },
- {
   "function": "dma_copy",
   "text": "PC/port note: romAddress, ramBuffer and size stay s32/M2C_UNK (ramBuffer is really a pointer) because that is the matched SN64 signature; on a 64-bit port these should be pointer/size types.",
   "by": "opencode-muse-ember-1.1-6",
@@ -169692,5 +169510,187 @@
   "created_at": 1798752836.9737773,
   "score_before": 300,
   "score_after": 300
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Best score 300 (91.6%). Only remaining diff: target has `break 1, 2` where the draft calls __builtin_trap, which is not a known symbol (linker error). Could not find a C construct that emits a MIPS break without an inline asm. Next step: find an IDO-style assert/abort construct that emits `break 1, 2`; do not guess the trap address.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795492922.2847426,
+  "score_before": 315,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Stalled on one unresolved construct. Measured: best candidate fafc0e6876873d49ad27 at score 300 (target `break 1, 2` vs ours `jal __builtin_trap`, which fails to link). Tried a division-by-zero stand-in (revision 3621246d54ec292b6fc6): the compiler optimised the branch away and the score stayed 300. Next step: find an IDO-style construct that emits `break 1, 2` at the failed-check path; do not guess the trap address.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795548957.0291207,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Reviewed target full assembly: failure path uses `break 1, 2` and then falls into cleanup call. Saved candidate score 300; compile reproduced score 300, mismatch specifically break opcode vs unresolved __builtin_trap call. Alternative local edits already exhausted and a zero division rewrite optimized branch away. No supported source construct found; do not attempt inline assembly per decomp tools constraints.\nSaved candidate rechecked score 300; tried compile equivalent with explicit osCreateMesgQueue arg cast, same score. Existing zero-divisor alternative also did not improve.\nTarget requires actual MIPS break instruction and call fall-through; common __builtin_trap cannot link and division-by-zero is optimized away.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795558465.830069,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Measured two distinct constructs this turn: saved __builtin_trap => jal unresolved; M2C_BREAK mapped to __builtin_mips_break => jal unresolved plus argument setup. No inline assembly allowed, and prior history confirms division by zero optimized away. Exact residual is native `break 1, 2` followed by fall-through cleanup. I cannot identify a supported pure-C SN64 construct to emit this instruction; further compile guesses are not warranted. Saved best remains 300; leave structured handoff for subsequent function.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795561869.1790621,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at score 300. Only difference is the native `break 1, 2` before the cleanup call; __builtin_trap and __builtin_mips_break both emit an unresolved jal. Tried: local reorderings, zero-division rewrite (optimized away). Next step: find a pure-C construct that emits a native break opcode, or confirm via compiler_experiments whether the profile maps a trap/assert macro to break.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795573145.0289264,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Cannot get closer from C: the target's native `break 1, 2` has no pure-C source that emits it here (__builtin_trap and __builtin_mips_break both give an unresolved jal; the linker does not know __builtin_trap). Four prior agents hit the same wall. Next step: a compiler-level break intrinsic or a project-known symbol for __builtin_trap is needed.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795586345.4793794,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on a native `break 1, 2` before the cleanup call; __builtin_trap and __builtin_mips_break both emit an unresolved jal. Four prior agents hit the same wall. Not re-compiled this session. Next step: find a compiler-level break intrinsic or confirm via compiler_experiments whether any profile emits native break.",
+  "by": "claude-haiku-low-31",
+  "created_at": 1795660791.7859976,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Why it can't get closer: the only remaining differing row is a native MIPS `break 1, 2` opcode, which no pure-C construct in this toolchain emits; all trap builtins become unresolved jals, volatile arithmetic/stores become other opcodes, and no compiler flag/profile changes it. Near-match rev ee34a619142fc2cf5e94 = 200 (target break vs our lw from `*(volatile s32 *)sp38`); all surrounding instructions now match. Original used an inline-asm assert macro. Next agent should look for a project-defined BREAK/assert macro or accept it as hand-written assembly.",
+  "by": "opencode-hy4-flash-free-12",
+  "created_at": 1795672870.2675347,
+  "score_before": 300,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Best pure-C candidate 200/300: everything matches except the target's native `break 1, 2` at 0x8010632C (branch body of the result!=0 test), replaced by a volatile load or a jal. Confirmed again: __builtin_trap() compiles to an unresolved `jal ?__builtin_trap` + nop (score 300), and compiler_experiments across sn-n64-281, gcc-2.7.2-kmc, gcc-egcs-2.91.66, gcc-4.4.0-n64, ido-7.1, gcc-2.8.1-pm-sn-as (300/305/700/2629/3402/300) never emit native break. No pure-C construct in this toolchain produces that opcode.",
+  "by": "opencode-hy4-flash-free-10",
+  "created_at": 1795675232.805851,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Release reason: blocked, not C. Best candidate (revision d9cbf7f75a8d7660ebd9) scores 200 and is otherwise identical to target; the only difference is the native `break 1, 2` at the start of the result!=0 branch (row 24). Compiled this session, the candidate emits `lw $v0,0x38($sp)` there. Earlier notes show __builtin_trap and __builtin_mips_break produce an unresolved jal instead. Further C variants cannot emit a break. Next step: find a compiler-level way to emit a native break, or confirm none exists in sn-n64-281.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795680721.5911448,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on the native `break 1, 2` at the start of the result!=0 branch (row 24). Best 200 differs only there. Prior notes: __builtin_trap and __builtin_mips_break both emit an unresolved jal, so no pure-C form found. Next step: check whether any compiler profile emits a native break from a builtin (compiler_experiments), otherwise treat as not reachable from C.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795692333.5082774,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Best score 200 (not matched). Only difference: target row 24 `break 1, 2` vs our `lw $v0, 0x38($sp)`. Five agents hit this wall. search_flags on all 11 variants of SN64 GCC 2.8.1 gives 200 with no change; flags are not the cause. Builtins __builtin_trap / __builtin_mips_break emit an unresolved jal, so no pure-C form is known. Next step for a human: decide whether a native `break` can be expressed in this toolchain; if not, mark not_c with reason \"requires native break 1,2\".",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795696190.853745,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not re-compiled. Best 200 (prior agents) differs only at the native `break 1, 2` before the cleanup call; __builtin_trap and __builtin_mips_break both emit an unresolved jal. Next step: check whether any compiler profile emits a native break from a builtin via compiler_experiments.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795701270.1179838,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Best score 200 differs only at the native `break 1, 2` at the start of the result!=0 branch. C-level builtins (__builtin_trap, __builtin_mips_break) emit unresolved jal calls here, and this project forbids inline asm, so no pure-C form reproduces the instruction. Not reachable from C in this toolchain as far as tried; a human should decide whether this one needs a different approach.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795705279.6504552,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Recompiled candidate ee34a619142fc2cf5e94: score 200, still only row [24] `break 1, 2` vs our `lw $v0, 0x38($sp)`. Prior agents found __builtin_trap and __builtin_mips_break emit unresolved jal. Not yet tried in this session: compiler_experiments for a profile that emits native break from a builtin. Next step: check that; otherwise leave as-is.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795709609.4487906,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Blocked on the single native MIPS `break 1, 2` opcode at the start of the result!=0 branch (row 24). Pure-C candidate ee34a619142fc2cf5e94 (saved_best, score 200) matches all 38 surrounding instructions; only `break 1, 2` vs `lw $v0,0x38($sp)` differs. __builtin_trap() and __builtin_mips_break() emit an unresolved `jal ?__builtin_trap` + nop (score 300); compiler_experiments across sn-n64-281, gcc-2.7.2-kmc, gcc-egcs, ido-7.1, gcc-2.8.1-pm-sn-as, gcc-4.4.0-n64 never produce a native break; search_flags for all SN64 2.8.1 variants stays at 200; zero-division is optimised away. Original used a project inline-asm assert/trap macro; no pure-C spelling in this toolchain.",
+  "by": "opencode-hy4-flash-free-15",
+  "created_at": 1795812401.944626,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocker persists: target has native `break 1, 2` (encoding 0x00000402) in the result!=0 arm; every pure-C form tested emits something else. This session compiler_experiments: __builtin_trap() (300), __builtin_mips_break(1,2) (500), __builtin_unreachable() (300), abort() (400), *(volatile s32*)0=0 (215: sw $zero,($v0)), 1/zero (350); under gcc-2.7.2-kmc/gcc-2.8.1-pm/ido-5.3/gcc-egcs-2.91.66 __builtin_trap/abort still emit calls, none native break. Best 200 (saved_best ee34a619142fc2cf5e94) matches the other 35 instructions with `*(volatile s32*)sp38` standing in for the break. Function lives in SDK-ish code_80103060 unit and calls osCreateMesgQueue; likely an inline breakpoint from SDK macro. Saved best retained.",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795907855.3580208,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Can't get closer: best 200, the only remaining row is a native `break 1, 2` from an original inline-asm assert macro; no pure-C spelling in this toolchain emits it. Tested this session: `*(volatile s32 *)0;` 215 (lw via zero); null store 305; `__builtin_trap()` 300/305/460/700 across sn-n64-281, gcc-2.7.2-kmc, sn-n64-272-970404, egcs-2.91.66; `__builtin_abort`, `abort`, `__builtin_mips_break` all unresolved jals; runtime zero-division 1562. Prior search_flags on all 11 variants unchanged. Further C tuning cannot close this gap.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795909859.7605662,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Best remains score 200 (rechecked saved draft). Tests: volatile read retained 200 with only target break 1,2 vs lw; __asm_break(1,2) score 500 due call/argument instructions; __builtin_trap score 300 but emits jal unresolved; infinite loop score 645 with extensive register/flow regression; goto done with plain return score 400, leaves bnez vs target beqz plus omitted move/break. Likely target break is compiler-generated from an impossible/nonreturning callee path, but source forms tried did not reproduce it. Next step: inspect func_80106240 return polarity and try expressing the caller condition as a direct early return followed by unconditional callee call to see if compiler places break in the delay slot path.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795944880.782774,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "Candidate freshly rechecked at score 200: all 38 surrounding instructions match; target row 24 is native `break 1, 2` (0x00000402), candidate emits `lw $v0,0x38($sp)`. Prior recorded source forms __builtin_trap, __builtin_mips_break(1,2), __builtin_unreachable, abort, volatile fault, and 1/zero did not match. Current profile experiments on sn-n64-281 default, -mno-split-addresses, and gcc-2.8.1-pm-sn-as all stayed score 200. Pure C cannot express the exact break instruction based on available trials; next step would require a compiler builtin/flag or a project's approved C-to-assembly extension.",
+  "by": "codex-gpt-6-luna-low-13",
+  "created_at": 1796073495.262544,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:1048306ea7f23777a6296fc6098e8696a94214562ab545f86bbbe448bff6fb4a"
+ },
+ {
+  "function": "dma_transfer_and_wait",
+  "text": "The only residue is `break 1, 2` in the failure arm (all other 38 insns already match at score 200). GCC 2.8.1 MIPS only emits break from its divide checks (codes 7/6), never code (1,2); earlier agents tried trap builtins, abort, volatile faults and 1/0 without success. This is most likely an inline-asm assert macro in the original source, so pure C cannot produce it.",
+  "by": "claude-sonnet-5-5-4",
+  "created_at": 1796091719.691336,
+  "score_before": 200,
+  "score_after": 200
  }
 ]
