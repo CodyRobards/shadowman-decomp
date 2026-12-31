@@ -33,7 +33,7 @@ extern s32 D_800458F0;
 extern u32 *gDisplayListPosLayer0;
 extern s32 gObjectList;
 extern s32 gLevelId;
-extern s32 D_80074BF0;
+extern s32 gLevelObjectListHead;
 extern u8 D_8007C2E1;
 
 typedef struct { u32 w0; u32 w1; } Gfx;
@@ -67,7 +67,7 @@ void update_frame_phase2(void) {
     if (D_800458F0 != 0 && D_8007C2E1 != 0) {
         queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);
     }
-    call_linked_list_callbacks(D_80074BF0);
+    call_linked_list_callbacks(gLevelObjectListHead);
     update_active_model_actor_lists(gActiveModelId);
     update_and_draw_particles();
     update_spawn_nodes();

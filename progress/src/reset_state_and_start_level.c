@@ -26,7 +26,7 @@ M2C_UNK reset_effect_state_by_game_mode();                            /* extern 
 M2C_UNK activate_current_level();                            /* extern */
 M2C_UNK func_8025C8D4();                            /* extern */
 M2C_UNK start_level_and_place_camera();                            /* extern */
-M2C_UNK func_8025CD54();                            /* extern */
+M2C_UNK reset_actor_lists_and_object_types();                            /* extern */
 M2C_UNK func_8025CDE4();                            /* extern */
 M2C_UNK func_8025CE04();                            /* extern */
 M2C_UNK activate_first_entry_of_type(M2C_UNK);                     /* extern */
@@ -80,7 +80,7 @@ void reset_state_and_start_level(void) {
     gFixedSpotLightActive = 0;
     D_8001FDF2 = 0;
     func_8025C5AC();
-    func_8025CD54();
+    reset_actor_lists_and_object_types();
     func_8025C5DC();
     reset_effect_state_by_game_mode();
     init_effect_pools_and_colors();

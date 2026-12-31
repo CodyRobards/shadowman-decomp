@@ -1,8 +1,8 @@
 typedef struct N { struct N *next; } N;
 void func_8025BF58(void *);
 extern s32 gFrameCounters[];
-extern N *D_80074BA4;
-extern N *D_80074BA8;
+extern N *gDestroyQueueCurrentHead;
+extern N *gDestroyQueueNextHead;
 
 void destroy_queued_objects(void) {
     N *node;
@@ -10,7 +10,7 @@ void destroy_queued_objects(void) {
     N *first;
 
     if (gFrameCounters[1] != 0) {
-        node = D_80074BA4;
+        node = gDestroyQueueCurrentHead;
         if ((cur = node->next) != 0) {
             for (node = cur; node->next != 0; node = first) {
                 cur = node;
@@ -18,9 +18,9 @@ void destroy_queued_objects(void) {
                 func_8025BF58(cur);
             }
         }
-        node = D_80074BA4;
-        D_80074BA4 = D_80074BA8;
-        D_80074BA8 = node;
+        node = gDestroyQueueCurrentHead;
+        gDestroyQueueCurrentHead = gDestroyQueueNextHead;
+        gDestroyQueueNextHead = node;
     }
 }
 

@@ -2,7 +2,7 @@ typedef struct { char pad[4]; int a; int b; char pad2[0x59]; char c; } S;
 int __osPfsSelectBank(void *);
 int osPfsRawWrite(int, int, int, int, int);
 
-void func_802DC5C0(S *arg0, int arg1, int arg2, char arg3) {
+void __osPfsWritePage(S *arg0, int arg1, int arg2, char arg3) {
     int i;
     arg0->c = arg3;
     if (__osPfsSelectBank(arg0) == 0) {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023904C(void *);                          /* extern */
+s32 create_list_head(void *);                          /* extern */
 M2C_UNK create_task(s32, void *, M2C_UNK, M2C_UNK, s32); /* extern */
 
 void create_record_task(void *arg0) {
@@ -21,7 +21,7 @@ void create_record_task(void *arg0) {
     temp_s0 = M2C_FIELD(arg0, void **, 0xC);
     if (M2C_FIELD(temp_s0, s16 *, 0x7A) != 0x7F) {
         if (M2C_FIELD(temp_s0, s32 *, 0x84) == 0) {
-            M2C_FIELD(temp_s0, s32 *, 0x84) = func_8023904C(arg0);
+            M2C_FIELD(temp_s0, s32 *, 0x84) = create_list_head(arg0);
         }
         create_task(M2C_FIELD(temp_s0, s32 *, 0x84), arg0, 0x4556, 0, 0);
     }

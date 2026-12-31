@@ -10,7 +10,7 @@ extern s32 gLevelId;
 extern s32 gCameraPos;
 extern PlatformActor *gActiveRisingPlatform;
 void func_802534E0(PlatformActor *, PlatformBounds *);
-void *func_8023904C(void);
+void *create_list_head(void);
 void *func_80239174(void *, PlatformBounds *, s32, s32, s32);
 s32 playSound(s16 arg0, s32 arg1, s32 arg2);
 s32 point_inside_box(f32, f32, f32, PlatformBounds *);
@@ -36,7 +36,7 @@ void update_rising_platform(PlatformActor *platform) {
     case 0:
         func_802534E0(platform, &platformData->bounds);
         if (gCollisionBoxListHead == 0) {
-            gCollisionBoxListHead = func_8023904C();
+            gCollisionBoxListHead = create_list_head();
         }
         func_80239174(gCollisionBoxListHead, &platformData->bounds, 0, 0, 0);
         platformData->pos = platformObj->pos;

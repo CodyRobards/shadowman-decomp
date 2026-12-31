@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_802390CC();                              /* extern */
 M2C_UNK func_80239454(void *);                      /* extern */
 
-void *func_8023904C(void) {
+void *create_list_head(void) {
     void *temp_v0;
     void *temp_v0_2;
 

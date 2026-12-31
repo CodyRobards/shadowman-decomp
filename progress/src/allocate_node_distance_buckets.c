@@ -17,7 +17,7 @@ inline static int inline_fn()
   return gNodesHeader.fC * 4;
 }
 
-s32 func_802924F8(void)
+s32 allocate_node_distance_buckets(void)
 {
   gNodeBucketEntries = memBlockAllocZeroed(gNodesHeader.f10 * inline_fn(), 2, 0);
   gNodeBucketBase = 0;

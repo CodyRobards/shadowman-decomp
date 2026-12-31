@@ -6,7 +6,7 @@ s32 start_motion();
 extern s32 gInputHeld;
 extern f32 gTransitionRadiusSq;
 
-void func_802C3D10(void) {
+void start_camera_transition_motion_on_input(void) {
     if ((gTransitionRadiusSq == *(f32 *)0x21840C) && (gCameraMotion.flags & 2)) {
         if (gInputHeld & 1) {
             gCamera.v = 0;

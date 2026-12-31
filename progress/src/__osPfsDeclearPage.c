@@ -6,7 +6,7 @@
 /* identical to __osPfsDeclearPage in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osPfsDeclearPage in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800099D0 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
-s32 func_802DC5C0(u8 *, s32, s32, u8);
+s32 __osPfsWritePage(u8 *, s32, s32, u8);
 
 /**
  * Declares up to pages_to_declare free inode pages in one PFS bank: scans the inode table for
@@ -58,7 +58,7 @@ s32 __osPfsDeclearPage(u8 *pfs, u16 *inode, s32 pages_to_declare, s32 *start_pag
                 u8 *inode_entry_bytes = (u8 *)(inode + previous_page);
                 inode_entry_bytes[0] = bank;
                 inode_entry_bytes[1] = page_index;
-                result = func_802DC5C0(pfs, previous_page, (s32)page_data, bank & 0xFF);
+                result = __osPfsWritePage(pfs, previous_page, (s32)page_data, bank & 0xFF);
                 if (result != 0) {
                     return result;
                 }
@@ -75,7 +75,7 @@ s32 __osPfsDeclearPage(u8 *pfs, u16 *inode, s32 pages_to_declare, s32 *start_pag
         u16 *last_inode_entry = inode + previous_page;
         *last_inode_entry = 1;
     }
-    result = func_802DC5C0(pfs, previous_page, (s32)page_data, bank);
+    result = __osPfsWritePage(pfs, previous_page, (s32)page_data, bank);
     *last_page_out = 0;
     return result;
 }

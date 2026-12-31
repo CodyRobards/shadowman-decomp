@@ -18,7 +18,7 @@ extern s32 gObjectList;
 extern s32 *gView;
 extern s32 gEntityPoolCount;
 extern s32 gEntityPool;
-extern s32 D_80074BF0;
+extern s32 gLevelObjectListHead;
 extern s32 gMode1Camera;
 extern s8 gSceneObjectId;
 extern s8 gMaxVertexRangeLocked;
@@ -53,7 +53,7 @@ void activate_current_level(void) {
     gMaxVertexRangeLocked = 1;
     gCurrentViewChanged = 1;
     gCurrentView = &D_25D6EC;
-    call_linked_list_callbacks(D_80074BF0);
+    call_linked_list_callbacks(gLevelObjectListHead);
     gView = &gMode1Camera;
     D_80030E3C = D_80030E34;
     update_active_camera();

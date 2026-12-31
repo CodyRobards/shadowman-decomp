@@ -16,11 +16,16 @@ f32 trace_floor_height(s32, s32, s32);                   /* extern */
 extern void *gBody;
 extern void *gActor;
 
+/**
+ * Sets the current actor's airborne flag (bit 0x40000 at actor+0x44) when the actor is not already
+ * flagged, a flag at its +0x10C sub-object (+0x1C, bit 0x40) is clear, and tracing the floor height at
+ * the body position differs from the ROM sentinel at 0x214140.
+ */
 void update_actor_airborne_flag(void) {
-    void **__base_D_8007AFF8;
-    __base_D_8007AFF8 = &gActor;
-    if (!(M2C_FIELD(M2C_FIELD((*__base_D_8007AFF8), void **, 0x10C), u16 *, 0x1C) & 0x40) && !(M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) & 0x40000) && (trace_floor_height(M2C_FIELD(gBody, s32 *, 0x24), M2C_FIELD(gBody, s32 *, 0x28), M2C_FIELD(gBody, s32 *, 0x2C)) != *(f32 *)0x214140)) {
-        M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) | 0x40000);
+    void **actorSlot;
+    actorSlot = &gActor;
+    if (!(M2C_FIELD(M2C_FIELD((*actorSlot), void **, 0x10C), u16 *, 0x1C) & 0x40) && !(M2C_FIELD((*actorSlot), s32 *, 0x44) & 0x40000) && (trace_floor_height(M2C_FIELD(gBody, s32 *, 0x24), M2C_FIELD(gBody, s32 *, 0x28), M2C_FIELD(gBody, s32 *, 0x2C)) != *(f32 *)0x214140)) {
+        M2C_FIELD((*actorSlot), s32 *, 0x44) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x44) | 0x40000);
     }
 }
 

@@ -56,7 +56,7 @@ extern s32 gTextureEntries;
 extern s32 gObjectList;
 extern s32 D_80072CB0;
 extern s32 gLevelId;
-extern s32 D_80074BF0;
+extern s32 gLevelObjectListHead;
 extern char gMode1Camera[];
 extern s32 D_80075510;
 
@@ -78,7 +78,7 @@ void load_level(s32 levelId) {
         gViewModelActive = 1;
         load_view_model(gLevels[levelId].unkC, gLevels[levelId].unk10, gLevels[levelId].unk12);
     }
-    D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
+    D_80075510 = func_80239174(gLevelObjectListHead, 0, 0, D_2C0674, 0x20);
     init_level_gauge_state(236.0f, 160.0f, 64.0f, gLevels[levelId].unk9);
     gFrameCounters = 2;
     if (gLevels[levelId].unk18 != -1) {

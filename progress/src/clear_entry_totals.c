@@ -21,24 +21,30 @@ extern s8 gAreaId;
 extern M2C_UNK gCollectedEntryFlags;
 extern s16 gSpawnRecordTable;
 
-void clear_entry_totals(s32 arg0) {
-    M2C_UNK *__base_D_80030610;
-    s32 var_v1;
-    void *var_v0;
+/**
+ * Resets entry/menu progress for a fresh start: resets menu entry flags and cursor, zeroes
+ * gEntryTotals, clears the high byte of each of the 16 entryStats counters, zeroes the collected-entry
+ * flags, sets the current area id to -1 and the spawn record table selector to 1, and reinitialises
+ * the level gauges when reset_gauges is nonzero.
+ */
+void clear_entry_totals(s32 reset_gauges) {
+    M2C_UNK *stats_base;
+    s32 remaining;
+    void *stat_byte;
 
     reset_menu_entry_flags_and_cursor();
     setMem(&gEntryTotals, 0, 0x34);
-    var_v1 = 0xF;
-    __base_D_80030610 = &entryStats;
-    var_v0 = (void *) ((0x1E) + (s32) __base_D_80030610);
+    remaining = 0xF;
+    stats_base = &entryStats;
+    stat_byte = (void *) ((0x1E) + (s32) stats_base);
     do {
-        M2C_FIELD(var_v0, s8 *, 1) = 0;
-        var_v1 -= 1;
-        var_v0 -= 2;
-    } while (var_v1 >= 0);
+        M2C_FIELD(stat_byte, s8 *, 1) = 0;
+        remaining -= 1;
+        stat_byte -= 2;
+    } while (remaining >= 0);
     setMem(&gCollectedEntryFlags, 0, 0x11);
     gAreaId = -1;
-    if (arg0 != 0) {
+    if (reset_gauges != 0) {
         init_level_gauge_values();
     }
     gSpawnRecordTable = 1;

@@ -24,7 +24,7 @@ void func_8025C60C(void);
 void reset_effect_state_by_game_mode(void);
 void activate_current_level(void);
 void func_8025C8D4(void);
-void func_8025CD54(void);
+void reset_actor_lists_and_object_types(void);
 void func_8025CE04(void);
 void activate_first_entry_of_type(s32);
 void set_flag(s32);
@@ -51,7 +51,7 @@ void func_8025C444(void) {
     gFixedSpotLightActive = 0;
     D_8001FDF2 = 0;
     func_8025C5AC();
-    func_8025CD54();
+    reset_actor_lists_and_object_types();
     func_8025C5DC();
     reset_effect_state_by_game_mode();
     init_effect_pools_and_colors();

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 memBlockAllocZeroed();
-s32 func_8023904C();
+s32 create_list_head();
 extern s32 D_8002D490;
 extern s32 D_8002D494;
 extern s32 D_8002D498;
@@ -24,7 +24,7 @@ extern s32 gHighestModelEntryIndex;
 
 /**
  * Creates the global list heads if missing: allocates zeroed arrays of gHighestModelEntryIndex+1 heads
- * for the object lists and team lists and fills each slot with a fresh head from func_8023904C, then
+ * for the object lists and team lists and fills each slot with a fresh head from create_list_head, then
  * creates the singleton heads D_8002D490, D_8002D494, D_8002D498 and gDefaultListHead. Called by
  * func_80260E74 after those globals are cleared.
  */
@@ -48,7 +48,7 @@ void initialize_list_heads(void) {
                 do {
                     objectByteOffset = objectIndex * 4;
                     objectIndex += 1;
-                    *(s32 *)(objectByteOffset + gObjectListHeads) = func_8023904C();
+                    *(s32 *)(objectByteOffset + gObjectListHeads) = create_list_head();
                 } while (objectIndex < objectCount);
             }
         }
@@ -63,22 +63,22 @@ void initialize_list_heads(void) {
                 do {
                     teamByteOffset = teamIndex * 4;
                     teamIndex += 1;
-                    *(s32 *)(teamByteOffset + gTeamListHeads) = func_8023904C();
+                    *(s32 *)(teamByteOffset + gTeamListHeads) = create_list_head();
                 } while (teamIndex < teamCount);
             }
         }
     }
     if (D_8002D490 == 0) {
-        D_8002D490 = func_8023904C();
+        D_8002D490 = create_list_head();
     }
     if (D_8002D494 == 0) {
-        D_8002D494 = func_8023904C();
+        D_8002D494 = create_list_head();
     }
     if (D_8002D498 == 0) {
-        D_8002D498 = func_8023904C();
+        D_8002D498 = create_list_head();
     }
     if (gDefaultListHead == 0) {
-        gDefaultListHead = func_8023904C();
+        gDefaultListHead = create_list_head();
     }
 }
 
