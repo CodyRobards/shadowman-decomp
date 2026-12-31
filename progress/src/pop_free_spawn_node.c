@@ -12,19 +12,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK *gFreeSpawnNodes;
+/* One 0x9C-byte spawn node from the pool built by init_spawn_node_pool
+ * (50 nodes threaded through gFreeSpawnNodes by their first word). */
+typedef struct FreeSpawnNode {
+    struct FreeSpawnNode *next;
+    u8 pad04[0x98];
+} FreeSpawnNode;
 
-M2C_UNK *pop_free_spawn_node(void) {
-    M2C_UNK **__base_D_8007BD60;
-    M2C_UNK *temp_a0;
-    M2C_UNK *temp_s0;
+void *setMem(void *addr, s32 value, s32 count);
+extern FreeSpawnNode *gFreeSpawnNodes;
 
-    __base_D_8007BD60 = &gFreeSpawnNodes;
-    temp_s0 = (*__base_D_8007BD60);
-    temp_a0 = temp_s0;
-    (*__base_D_8007BD60) = *temp_s0;
-    setMem(temp_a0, 0, 0x9C);
-    return temp_s0;
+/**
+ * Pops the head node off the free spawn-node list (the node at
+ * gFreeSpawnNodes, whose first word links to the next free node),
+ * zeroes all 0x9C bytes of the popped node, and returns it ready for
+ * reuse as a spawn/effect instance. This is the out-of-line form of
+ * the pop spawn_effect_at inlines; the caller must have ensured the
+ * free list is not empty.
+ */
+FreeSpawnNode *pop_free_spawn_node(void) {
+    FreeSpawnNode *node;
+
+    node = gFreeSpawnNodes;
+    gFreeSpawnNodes = node->next;
+    setMem(node, 0, 0x9C);
+    return node;
 }
-

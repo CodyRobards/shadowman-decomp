@@ -14,14 +14,36 @@ typedef s32 M2C_UNK32;
 
 extern s32 gFlaggedObjectFound;
 
-void note_object_for_camera_scan(s32 arg0, void *arg1) {
-    void *temp_a1;
+/* Actor node the camera-scan callback tests (the attackType/flags44
+ * slots of ShadowmanActorNode): attack type byte at +0x3B, flags word
+ * at +0x44. */
+typedef struct {
+    u8 pad00[0x3B];
+    u8 attackType;
+    u8 pad3C[8];
+    s32 flags44;
+} CameraScanActor;
+
+/* Object handed to the camera-scan callback: its actor node is at +0x6C. */
+typedef struct {
+    u8 pad00[0x6C];
+    CameraScanActor *actor;
+} CameraScanLinkedObject;
+
+/**
+ * Camera-scan callback (passed to for_each_object by
+ * camera_object_scan_is_clear): if no flagged object has been found yet
+ * and this object's actor has attackType >= 2 with flags44 bit 1 set,
+ * set gFlaggedObjectFound so the caller knows the camera must avoid
+ * this object. The list object argument is unused.
+ */
+void note_object_for_camera_scan(void *unusedObject, CameraScanLinkedObject *linkedObject) {
+    CameraScanActor *actor;
 
     if (gFlaggedObjectFound == 0) {
-        temp_a1 = M2C_FIELD(arg1, void **, 0x6C);
-        if (((u8) M2C_FIELD(temp_a1, u8 *, 0x3B) >= 2U) && (M2C_FIELD(temp_a1, s32 *, 0x44) & 2)) {
+        actor = linkedObject->actor;
+        if ((actor->attackType >= 2U) && (actor->flags44 & 2)) {
             gFlaggedObjectFound = 1;
         }
     }
 }
-

@@ -5,7 +5,7 @@ extern s32 D_202970[];
 s32 stream_read_s16(void *);
 s32 stream_read_u8(void *);
 s32 randomNext(void);
-void func_8010A020(s32, s32);
+void set_sound_table_id_remap2(s32, s32);
 
 /**
  * Load a stream of 12-byte entries.
@@ -14,7 +14,7 @@ void func_8010A020(s32, s32);
  * zero-fills secondaryValue and field8, then reads a candidate count and
  * that many candidate ids, keeping the one at a randomly chosen position
  * (modulo the count) in chosenId (-1 if the count is zero). The chosen id
- * is then registered in the id table via func_8010A020 with a value picked
+ * is then registered in the id table via set_sound_table_id_remap2 with a value picked
  * from the 8-word D_211DE4 table by a following byte, and a final byte
  * (when nonzero) selects secondaryValue from D_202970[byte - 1].
  */
@@ -45,7 +45,7 @@ void load_stream_entries(void *stream, s32 entryCount, StreamEntry *entries) {
                 do { do { do { stream_read_s16(stream); } while (0); } while (0); } while (0);
             }
         } } while (0);
-        do { do { do { func_8010A020(entries->chosenId, categoryValues.values[stream_read_u8(stream) & 0xFF]); } while (0); } while (0); } while (0);
+        do { do { do { set_sound_table_id_remap2(entries->chosenId, categoryValues.values[stream_read_u8(stream) & 0xFF]); } while (0); } while (0); } while (0);
         secondaryIndex = stream_read_u8(stream) & 0xFF;
         if (secondaryIndex != 0) {
             entries->secondaryValue = D_202970[secondaryIndex - 1];

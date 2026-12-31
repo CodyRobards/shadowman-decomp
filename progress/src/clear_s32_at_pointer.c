@@ -12,15 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80110050();                            /* extern */
-extern s32 gSynthDriver;
-
-void func_8010EFE0(void) {
-    s32 *__base_D_80027410;
-    __base_D_80027410 = &gSynthDriver;
-    if ((*__base_D_80027410) != 0) {
-        func_80110050();
-        (*__base_D_80027410) = 0;
-    }
+void clear_s32_at_pointer(s32 *arg0) {
+    *arg0 = 0;
 }
 

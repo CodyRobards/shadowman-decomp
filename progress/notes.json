@@ -1050,7 +1050,7 @@
   "score_after": null
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Score 60: only diff is `sw $ra,0x10($sp)` placed after `lb $a1` in target (mine earlier, before lbu/addu). Source: func_80107D8C(0, D_201400[D_8002C970], 0, 0x7F) with extern s8 D_201400[]; u8 D_8002C970. Tried temps, proto types (s8/u32/K&R), pointer forms, -O1/other compilers: no change. Next step: try wrapping in different statement shape (e.g. local s32 zero via volatile-free static, or index arithmetic cast order) to alter scheduling.",
   "by": "api-claude-sonnet-5-5-3",
   "created_at": 1795241004.996614,
@@ -1705,7 +1705,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:03cdfdde7890c0c7da0278e1eff09c6f09d9d0d2bdc4e559bf472f29869e26f9"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Best stays 60 (rev 8ca775e2d752fb0fc1ea). Remaining diff: target places `sw $ra,0x10($sp)` after the `lb $a1` load; ours places it before lbu/addu. Tried this session: index held in local s32 (score 100, worse, lui/addiu order swapped). Next step: try an explicit nested call-argument form, or check whether the call's argument evaluation order can be forced via a separate `s8 v = D_201400[...]` before the call.",
   "by": "claude-haiku-low-1",
   "created_at": 1795489316.2173991,
@@ -2197,7 +2197,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_8010A020",
+  "function": "set_sound_table_id_remap2",
   "text": "Target: idx=(s16)arg0; if ((u16)arg0 < 0x1FF) { p = D_8001E5B0 + idx*12; ((s32*)p)[2] = arg1 } (sw at +8). Writing `D + arg0*12 + 8` directly scored 975 (saved best 300): the compiler folded the +8 into the address and reordered the sll/sra pair. Next step: keep the saved best shape and write the index as an s16 local, then `p = D + idx*12` with `*(s32*)(p+8)=arg1` as separate statements.",
   "by": "claude-haiku-low-1",
   "created_at": 1795491553.3703196,
@@ -6784,7 +6784,7 @@
   "score_after": null
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Best stays 60 (saved). Tried a local s32 index variable: score 100, worse, because the compiler swaps the lui order of D_201400 and D_8002C970. Earlier notes already cover temps, prototypes, and pointer forms. Remaining diff: sw $ra,0x10($sp) must come after the lb $a1 load.\nLocal s32 index variable (idx = D_8002C970; then D_201400[idx]).\nScore 100 (worse than saved 60); lui order swapped.",
   "by": "claude-haiku-low-2",
   "created_at": 1795552726.341216,
@@ -8380,7 +8380,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Best remains verified score 60. Rechecked candidate; target and candidate have same 15 instructions, only ordering/register allocation differs: target does lbu D_8002C970, move a2,a0, addu index, lb a1, then saves ra; candidate saves ra before load/index operations. Local batch tested call_one_shot_scope and matched_integer_prototype with no change; call_arity worsened to 380. Casted explicit index expression recovered from 380 to 60 but same diff. Historical trials covered many cast/temp/prototype forms; no improvement.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795561781.2454917,
@@ -9449,7 +9449,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c2b05a9e17bae0462042dbc10d7d04f1eb6dc4e1a2fbbcf6f3b12842f8259520"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Session 3: tried s32 temp (60, same diff) and (u32)/(s32) casts on the call args (60, same diff). Residual unchanged: the target stores $ra after the lb $a1 load; the draft stores it first. Next step: test a statement that forces a call-preserved value before the call (e.g. a second call or volatile-like use), untested.",
   "by": "claude-haiku-low-9",
   "created_at": 1795576802.7826474,
@@ -11235,7 +11235,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:77a3d8f07437373cde09feb5dfc62db32b319cbd71d99556e12ef5a0fb037116"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Fresh baseline 60, identical 15 instructions with only save-$ra order difference: target delays sw ra until after index load and lb; compiler saves before those expressions. Explicit index/value temporaries changed addresses/registers and worsened to 100. Restored saved best. Prior attempts already exhausted casts, signedness, call-one-shot and local repair families. Next step: test forcing argument/index computation into side-effecting expression sequencing, e.g. split into volatile index load then load byte before issuing call; avoid unused volatile values because they might alter code.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795584288.632246,
@@ -16278,7 +16278,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9359b5aa6eee777f6d06b737d8af40f63a3ae7d4cbcabacdfbd3330153087762"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Saved candidate baseline score 60; local repairs call scope/prototype/arity/index-width retained baseline. Target emits stack allocation at entry before loading symbols, while candidate comparison indicates call-site RA save reordered later (instruction order only); likely source/call form needed to control prologue ordering. Claim packet reports SN64 compiler failure/toolchain discrepancy; verify profile before further edits.",
   "by": "codex-gpt-6-luna-low-8",
   "created_at": 1795660779.4657264,
@@ -16536,7 +16536,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:eabc8f049f4194fa94b412bf7f6a3318662ffc24c52166b4f200b19f6424512a"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Best score 60. Target and candidate contain the same 15 instructions; only order differs: target saves $ra after loading the table byte and moving call args, while candidate saves $ra before addu/lb. Tested original expression, local value, table/index locals, and s8 callee parameter; all retained the same diff. Next experiment: use an indirect callee function pointer or a separate statement to force argument table-load completion before compiler emits the ra spill.",
   "by": "codex-gpt-6-luna-low-8",
   "created_at": 1795663740.5351958,
@@ -17608,7 +17608,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:8635ed628add8098e035f043317afc1149eb9fe07ff8f3053bd6c5aaa1c2b34c"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Best 60 (96%), not matched. Target: the lb of D_201400[D_8002C970] is scheduled before `sw $ra,0x10($sp)`, and the sw sits right before the jal; ours stores $ra first. Tried: call with direct index (60), s32 temp (60), s8 temp (60). Next step: the sw placement is a scheduling issue; try a non-leaf-prologue variant that forces the sw after the loads (e.g. take the address `s8 *p = D_201400;` and index `p[D_8002C970]`), or check whether the target function is called as a two-statement wrapper.",
   "by": "claude-haiku-low-23",
   "created_at": 1795673238.441326,
@@ -18016,7 +18016,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:bf3eff433c1b9368e120dd57fd21ee0565ebb4fd13db2bd7ee725402f5e98a6f"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Current baseline rechecked 60; only mismatch is saving ra too early. Target evaluates table byte, sets call args, then sw ra immediately before jal; candidate sw ra before address/index loads. Tried direct expression, explicit a/c/b locals, and callee second arg s8 (same 60; prior history 9 local trials, 21 repeated diffs).\ndirect expression, locals for args and signed-byte callee prototype; same scheduling diff\ncandidate saves ra before loading table byte; target saves it immediately before jal after argument setup",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795675966.0506709,
@@ -19362,7 +19362,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:3203cd981c18833b780b26442045b52bae64a7e2e9d68b9f3026e14033252f26"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Not matched. Best 60 (rev 8ca775e2d752fb0fc1ea), judged 34+ times. Only diff: target places sw $ra after the lb (addu, lb, sw ra, jal), candidate puts sw ra first. Staging the index through a local (rev 75cfda52) gave no change. Next step: try a void-return variant with an explicit call-argument temp for the lb result in a nested block, or a second statement for the 0x7F constant.",
   "by": "claude-haiku-low-2",
   "created_at": 1795685762.0861726,
@@ -22438,7 +22438,7 @@
   "score_after": 615
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Not matched; best 60. Pointer-local variant `s8 *tbl = D_201400; func_80107D8C(0, tbl[D_8002C970], 0, 0x7F);` also scores 60 (same diff, seen 24 times). Only remaining diff: sw $ra, 0x10($sp) placed before the address loads in the candidate; target places it after the lb and before the jal. Next step: try moving the table-index read into a separate statement before the pointer declaration, or make func_80107D8C's second arg a s8 local, so the compiler emits sw $ra after lb.",
   "by": "claude-haiku-low-4",
   "created_at": 1795719303.400771,
@@ -24931,7 +24931,7 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior agents stalled at best 60 with one diff (sw $ra placement relative to the lb/jal). Next step: a nested-block temp for the lb result as the first call argument.",
   "by": "claude-haiku-low-3",
   "created_at": 1795805481.1027875,
@@ -25532,7 +25532,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:576ac5f0e92328669d3d4cd0a190762eab17f74fec1df2f6d7dbadd4ca3d69e1"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Best candidate is the saved_best form (score 60, 96%): func_80107D8C(0, D_201400[D_8002C970], 0, 0x7F). Remaining difference: the target saves $ra (sw $ra,0x10($sp)) before the address computation, and the candidate schedules its stores differently. Tried a local idx = D_8002C970 first: worse (100), because the lui/addiu order changes. Next step: try moving the index load into a nested block, or a cast on D_201400 (e.g. (s8 *)D_201400) to shift the address-computation order.",
   "by": "claude-haiku-low-8",
   "created_at": 1795809797.5915189,
@@ -30232,7 +30232,7 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Re-checked saved candidate (df039250d24e6b7379f0): score 60, same diff. The only remaining difference is the sw $ra,0x10($sp) position. Correction to earlier handoff: the target stores $ra AFTER lbu/addu/lb (lui, lui, addiu, addu $a0, lbu, move $a2, addu, lb, sw $ra, jal), not before the address computation. The candidate places the sw earlier, between the lbu and the move. Tried this session: u32 index (260, emits lw), nested-block temp (60, same diff). Next step: try an explicit call-site ordering where the index load is unrelated to the frame setup, e.g. compute the address into a local via a pointer (s8 *p = &D_201400[D_8002C970]; func_80107D8C(0, *p, 0, 0x7F)), to see if the sw moves after the lb.",
   "by": "claude-haiku-low-6",
   "created_at": 1795929567.6657372,
@@ -35082,7 +35082,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c571ff3c49cb069e0c2dc5b97ae6d29d2022b7f80d9196c36f33267f7e9aae40"
  },
  {
-  "function": "func_80228648",
+  "function": "request_indexed_sound",
   "text": "Two source-order/local-zero trials left score at 60; exact mismatch is solely $ra save scheduled before the byte-index/add/load, while target schedules sw $ra after lb $a1 and immediately before jal. Saved best rechecks at 60 and already shares this diff across 29+ trials by many agents. Further plain statement reorderings likely ineffective. Keep callee type s16 (matched definition). Potential route: induce stack/frame setup through explicit call argument expression/volatile temporary, rather than local s8 temp.",
   "by": "codex-gpt-6-luna-low-9",
   "created_at": 1796074441.9038556,
@@ -168570,5 +168570,14 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e47c705565471d3fdf160299fc8a370942275541d4fd3cce2c5129931577309b:17bab14da35d6139d3d0d0807c70b1a80755cffd26afefdbffca8424032c9377"
+ },
+ {
+  "function": "decrement_effect_life_until_expired",
+  "text": "Readable/matching after polish (renamed arg0->effect, temp_fv0->remainingLife). Remaining PC/cleanups for next polisher: (1) delta currently *(f32*)0x21685C absolute; sibling life-tick copies (advance_effect_life_after_update, update_effect_and_count_down_life) match using M2C_FIELD(&gEffectFrameTimes, f32 *, 4), i.e. gEffectDelta at 0x8007DB8C - try that spelling. (2) finish_expired_effect() is called with no argument, relying on effect still in $a0 (K&R decl); siblings declare finish_expired_effect(void*) and pass effect explicitly and match. Typed EffectTickOwner* rewrite was refused (rolled back to func_ name at that time), so prefer small compile_patch steps with replace_matched. (3) extern M2C_UNK gEffectFrameTimes; was added by a replace_matched patch (rev 3c1d6ef3007ca9ea34f0) but delta not yet switched. check_for_pc not run on final source.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798708466.3638492,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:dc24806f85c6f24e9080c1c97e4623976db72ed5e4c806e3546691daed23b614:0996189410bdc0b75690b6bb50ef5af2ed45b9fee8c64e6d34f1192835258687"
  }
 ]

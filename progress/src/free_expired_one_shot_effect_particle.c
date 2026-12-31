@@ -15,10 +15,15 @@ typedef s32 M2C_UNK32;
 s32 free_effect_emitter_if_expired();
 extern char gOneShotEffectFlags[];
 
-void free_expired_one_shot_effect_particle(void *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) {
-        *(M2C_FIELD(arg0, s32 *, 0x6C) + gOneShotEffectFlags) = 0;
-        free_effect_emitter_if_expired();
+/**
+ * Retires a one-shot effect particle when its life runs out: once life
+ * reaches zero, clears the gOneShotEffectFlags entry for the particle's
+ * motion slot (set by spawn_effect_once) so the effect can spawn again,
+ * then hands the particle to free_effect_emitter_if_expired to free it.
+ */
+void free_expired_one_shot_effect_particle(OneShotEffectParticle *particle) {
+    if (particle->life <= 0.0f) {
+        gOneShotEffectFlags[particle->motionSlot] = 0;
+        free_effect_emitter_if_expired(particle);
     }
 }
-

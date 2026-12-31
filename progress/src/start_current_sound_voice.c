@@ -12,7 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80110050(s32 *arg0) {
-    *arg0 = 0;
+M2C_UNK start_sound_voice(s16, M2C_UNK, M2C_UNK, M2C_UNK, f32, s32); /* extern */
+extern s16 gCurrentSoundId;
+
+void start_current_sound_voice(void) {
+    start_sound_voice(gCurrentSoundId, 0, 0x3F, 0x7FFD, *(f32 *)0x201420, 0);
 }
 

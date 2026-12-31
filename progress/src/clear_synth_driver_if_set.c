@@ -12,10 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK start_sound_voice(s16, M2C_UNK, M2C_UNK, M2C_UNK, f32, s32); /* extern */
-extern s16 D_8002C972;
+M2C_UNK clear_s32_at_pointer();                            /* extern */
+extern s32 gSynthDriver;
 
-void func_80228684(void) {
-    start_sound_voice(D_8002C972, 0, 0x3F, 0x7FFD, *(f32 *)0x201420, 0);
+void clear_synth_driver_if_set(void) {
+    s32 *__base_D_80027410;
+    __base_D_80027410 = &gSynthDriver;
+    if ((*__base_D_80027410) != 0) {
+        clear_s32_at_pointer();
+        (*__base_D_80027410) = 0;
+    }
 }
 

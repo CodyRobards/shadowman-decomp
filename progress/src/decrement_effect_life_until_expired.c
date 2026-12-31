@@ -13,13 +13,20 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK finish_expired_effect();                            /* extern */
+extern M2C_UNK gEffectFrameTimes;
 
-void decrement_effect_life_until_expired(void *arg0) {
-    f32 temp_fv0;
+/**
+ * Effect life-tick callback: counts the effect owner's remaining life (+0x30) down by the frame delta
+ * at 0x21685C (gEffectFrameTimes[1]) and, once it reaches zero or below, calls finish_expired_effect
+ * to stop its looped sound and free its node. Unlike sibling life-tick callbacks it does not run
+ * update_effect first or clamp the timer at zero.
+ */
+void decrement_effect_life_until_expired(void *effect) {
+    f32 remainingLife;
 
-    temp_fv0 = M2C_FIELD(arg0, const f32 *, 0x30) - *(f32 *)0x21685C;
-    M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
-    if (temp_fv0 <= 0.0f) {
+    remainingLife = M2C_FIELD(effect, const f32 *, 0x30) - *(f32 *)0x21685C;
+    M2C_FIELD(effect, f32 *, 0x30) = remainingLife;
+    if (remainingLife <= 0.0f) {
         finish_expired_effect();
     }
 }

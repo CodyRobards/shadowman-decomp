@@ -16,6 +16,11 @@ M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* exter
 extern M2C_UNK gCameraMotion;
 extern M2C_UNK gCamera;
 
+/**
+ * Starts the camera surface motion on the camera object: calls start_motion with object &gCamera,
+ * motion state &gCameraMotion, motion id 0x2C, start frame 0xA, parameter 0x4B, in motion slot 2.
+ * Called by update_camera_motion_and_particles and update_camera_with_surface_motion.
+ */
 void start_camera_surface_motion(void) {
     start_motion(&gCamera, &gCameraMotion, 0x2C, 0xA, 0x4B, 2);
 }

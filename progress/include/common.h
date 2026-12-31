@@ -1423,3 +1423,18 @@ typedef struct OneShotEffectParticle {
     u8 pad58[0x6C - 0x58];
     s32 motionSlot;
 } OneShotEffectParticle;
+
+/* Sound id remap callback: called by playSound with a sound id, returns
+ * the id to use instead. A NULL slot is skipped. */
+typedef s16 (*ShadowmanSoundIdRemap)(s16);
+
+/* One entry (12 bytes) of gSoundTable, indexed by sound id (< 0x1FF):
+ *   innerDistSq  squared inner distance used for volume falloff
+ *   idRemap1     first optional callback that may rewrite the sound id
+ *   idRemap2     second optional callback that may rewrite the sound id
+ *                (set_sound_table_id_remap2 writes this slot) */
+typedef struct ShadowmanSoundTableEntry {
+    s32 innerDistSq;
+    ShadowmanSoundIdRemap idRemap1;
+    ShadowmanSoundIdRemap idRemap2;
+} ShadowmanSoundTableEntry;

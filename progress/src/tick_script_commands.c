@@ -21,7 +21,7 @@ void set_letterbox(s32, s32);
 void run_frame_updates(void);
 void set_state_value(s32, s32);
 void reload_current_scene(void);
-void func_802D5DF0(void);
+void update_wave_playback_position(void);
 s32 update_and_check_busy_flags(void);
 extern ScriptCommandHandler gScriptCommandHandlers[];
 extern s32 D_2286E8;
@@ -69,7 +69,7 @@ void tick_script_commands(void) {
         set_letterbox(0x28, 0xF);
     }
     run_frame_updates();
-    func_802D5DF0();
+    update_wave_playback_position();
     if (gPendingScriptCommandIndex != -1 && ((gPadPressed & 0x1000) || (gInputHeld & 0x400))) {
         gScriptQueueState.busyFlag2 = 0;
         gScriptQueueState.busyFlag4 = 0;

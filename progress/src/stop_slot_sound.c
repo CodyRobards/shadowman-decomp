@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 s32 stop_sound_voice();
 extern char gSlotSoundHandles[];
 
-void stop_slot_sound(s32 arg0) {
-    char *__base_D_80045884;
-    s32 *temp_s0;
+/* Stops the sound voice held in slot slotIndex (called with slots 0 and 1 by update_actor_slot_input) and clears that slot's entry in gSlotSoundHandles to -1 (no voice). */ void stop_slot_sound(s32 slotIndex) {
+    char *handlesBase;
+    s32 *handleSlot;
 
-    __base_D_80045884 = gSlotSoundHandles;
-    temp_s0 = (arg0 * 4) + __base_D_80045884;
-    stop_sound_voice(*temp_s0);
-    *temp_s0 = -1;
+    handlesBase = gSlotSoundHandles;
+    handleSlot = (slotIndex * 4) + handlesBase;
+    stop_sound_voice(*handleSlot);
+    *handleSlot = -1;
 }
 
