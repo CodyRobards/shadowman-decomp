@@ -676,15 +676,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:28f3c66476ef90cdb0ec0672e3fdfc39b3e0efa6fb7d7f3de343c63d49185593"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Same unchecked-div blocker as func_802721D8/func_80274124: target 'div $zero,$v0,$s0; mfhi' with no bnez/break7 or -1 checks; sn-n64-281 always emits checks (s32 and u32 tried; -mno-check-zero-division/-divide-checks/-divide-traps invalid; other compilers worse). Correct structure (rev 086379533c3c, score 1170 only due to div checks): func_8011BA20(&b,0,0xC) is memset(vec,0,12) (NOT arg0-taking), a=D_2186F8 as 12-byte struct copy, float const D_218704 (0x218704). Remaining float reg order: target loads D_80075590 into f1 then sub (f1 - b.y), D_800754F0 into f0. Next step: find source form that makes gcc omit zero check (e.g. hand-expanded divide via asm-free trick) or accept needs compiler-flag change.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795239388.8401139,
-  "score_before": 1793,
-  "score_after": 885,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "setup_save_menu_screen_item_table",
   "text": "Sibling of func_802DABEC (same shape, same stuck diff, 700). Target keeps D_8007DB68 ptr in $v1 and reloads ->p (offset 8) each store; ours puts ptr in $a1 and the scheduler sinks the 0x2d0 store after sb's, and final lw a1 is placed later. Tried: int/unsigned/char* p, local S* temp, register, struct-typed globals, arg forms: all 700-710. Next step: try making the final arg a separate global-pointer reload (e.g. cast through different struct type) or an unusual declaration so the ptr pseudo isn't tied to arg reg a1.\ntypes of p, temps, struct globals\nstays at 700, a1 vs v1 pointer register",
   "by": "api-claude-sonnet-5-5-3",
@@ -968,14 +959,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4d2f2d30d1c253d2b59ca1f55e1057ede8f0741ab606570cc5a2477825be2c2f"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by the same unchecked-divide issue noted for func_802721D8/func_80274124: target has a bare div with no zero check, while sn-n64-281 always emits checks. Did not re-test this session; no new evidence.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795488567.898268,
-  "score_before": 975,
-  "score_after": 975
  },
  {
   "function": "apply_script_placement_to_object",
@@ -5442,14 +5425,6 @@
   "score_after": 20
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Same blocker as the inherited notes: the target has a bare unchecked `div` (div $zero,$v0,$s0; mfhi), and sn-n64-281 always emits zero-check code. Next step: confirm whether an alternate profile or divide form avoids the check before more C work.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795547295.0300372,
-  "score_before": 975,
-  "score_after": 975
- },
- {
   "function": "build_pif_pak_command_packet",
   "text": "Current candidate still score 110 after recheck. Difference begins global pointer loaded into v1 instead of v0, missing move v1,v0 and zero materialization encoding differs; symbol signedness and byte table type variants yielded no instruction changes. Next step: express the global base and PIF pointer as separate locals so compiler emits the target copy from v0 to v1.",
   "by": "codex-gpt-6-luna-low-1",
@@ -5963,15 +5938,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9359b5aa6eee777f6d06b737d8af40f63a3ae7d4cbcabacdfbd3330153087762"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Best scored candidate improved from 975 to 890 by correcting func_8011BA20 to its matched signature s8 *(s8 *, s8, s32), making arg0 signed, and representing the local as an s32/f32 union. Further f32 volatile, algebra regrouping and explicit temporary trials remained 890 or worsened (up to 1290). Target has bare signed div with no divide-by-zero check, while SN64 emits guarded divu even after signed signature; target also addresses D_218704 via absolute lui $at/lwc1 rather than relocatable global. Remaining FPU order/register mismatches follow from calculation expression. Next step: test a compiler/profile hypothesis for bare div; then address the float expression order using saved best.\nMatched-callee signature and union local improved score 975\u2192890; volatile and arithmetic regrouping did not improve.\nTarget signed div has no guard, while SN64 emits divu plus zero check/break. Float block still has FPU register order mismatch and global D_218704 relocation instead of fixed address sequence.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795548804.1410453,
-  "score_before": 975,
-  "score_after": 890,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "start_random_underwater_motion",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at session end, not worked. Start from saved best 720 (the `%3` form). Untested idea: the target reuses the a0 setup across the 0x2D block, so try hoisting the D_80075568 load before the r==1 test.",
   "by": "claude-haiku-low-1",
@@ -6422,15 +6388,6 @@
   "created_at": 1795553145.0265124,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Stalled at 890. search_flags: all 11 flag variants score 890 (flags are not the cause). Remaining diff is the unchecked signed `div $zero,$v0,$s0` (no zero guard) vs this compiler's `divu` + `bnez`/`break 7` for `%`, plus float operand order and the D_218704 `lui $v0` vs `lui $at` load. Next step: find a C form for the signed modulo that the compiler does not guard (e.g. dividing by a volatile copy of arg0, or a different signed expression), or try_compiler with a different toolchain to see whether one omits the zero check.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795553155.190949,
-  "score_before": 890,
-  "score_after": 890,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
   "function": "setup_save_menu_screen_item_table",
@@ -7023,15 +6980,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Best C is at revision 5836314b913c4759fcdf, score 820. Signed-to-unsigned modulo (% (u32)arg0) gives divu and an extra zero-check (bnez/nop/break 7) that the target lacks, plus float/lui/lwc1 order differences. search_flags across 11 variants of the project's compiler: no change (all 820). The target's bare div with no zero check is not reproduced by any tried source or flag form. Next step: a profile-level question about how the original emitted an unchecked divide; check before more C edits.\nSigned-to-unsigned modulo (% (u32)arg0) and search_flags over 11 compiler flag variants.\nScore 820 (84.8%); flags made no difference. Zero-check and divu still differ from target's bare div.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795555129.6806042,
-  "score_before": 890,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "setup_save_menu_screen_item_table",
   "text": "Recompiled saved draft (a0098f7b): score 700, same as the saved best; the diff is the one already reached by 3 earlier agents. Row 33 is an address difference: target store is at 0x8007E058 (array index 8 region), ours at 0x8007E054 (index 7), so the store sequence is shifted by one element. Check which D_8007E038[] index the 0x2a8 store (`addiu $v0,$v0,0x2a8` / `sw $v0,0x1c($a0)`) should land on before reordering statements. Target keeps the D_8007DB68 pointer in $v1 across the 8($v1) reloads, draft keeps it in $a1. Next step: fix the store index for the 0x2a8 value first (likely D_8007E038[7] vs [8] and the trailing D_8007E038[16] store), then try a register-only change.",
   "by": "claude-haiku-low-4",
@@ -7376,15 +7324,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c7853a85fccc89ca0e2f920be2e9d80d9d75cf486503c00f60f05e8b347a10f"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Best verified score 820/54 target insns. Main unreproduced sequence target signed bare div with no zero check; draft uses divu+bnez/nop/break. Prior exhaustive source forms and 11 flag variants no better. Separate float residual: target loads 0x00218704 via lui at/lwc1 -0x78fc and f-register order differs; literal/global address form doesn't replicate.\nsaved_best recompiled score 820; explicit (s32)arg0 cast had no effect; 11 compiler flag variants and numerous signed/unsigned divide forms already failed per prior evidence\nNo improvement; retain verified 820 best",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795559007.623997,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "is_angle_within_tolerance",
   "text": "Best remains the saved candidate at 511 (rechecked). Adding an unused f32 local changed nothing (511, same 42-instruction output). Rewriting the final negated <= test as > degraded to 851 and changed c.le.s f0,f20 / bc1t into c.lt.s f20,f0 / bc1f; restore saved_best. Float lifetime local-repair families offered no untried applicable proposals. Frame remains -0x28 vs target -0x20, sdc1 $f20 at +0x20 vs +0x18, ra at +0x18 vs +0x10. Source math/register allocation still diverges substantially. Next agent should start from saved_best; avoid test rewrite. Consider prototype/lifetime hypothesis for arg2 to have it saved into $f20 at entry before conversion, and reduce frame locals only if preserving call and compare setup.",
   "by": "codex-gpt-6-luna-low-1",
@@ -7568,14 +7507,6 @@
   "score_before": 690,
   "score_after": 690,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:e5848e4775adfbe4e8bacd81b901fb0d62dc4389ebd1c0a34a01a20ee428d8c7"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior agents report the bare signed div (no zero check) is not reproduced by any source form or of 11 compiler flag variants (best 820). Next step: check whether the target's zero-check-free div comes from a signed % on an s32 expression with the divide-by-zero check suppressed by a different compiler profile (try_compiler on ido-5.3 / sn-n64-272-0004), before more source rewrites.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795560392.9814224,
-  "score_before": 820,
-  "score_after": 820
  },
  {
   "function": "prepare_pif_controller_read",
@@ -9798,15 +9729,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:eced4cae17a38d881a1eb24a6e75d09e426e5e9ff0b10cc94f8bea0328310575"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Stalled at saved best 820 (84.8%). This session: (1) re-compiled saved candidate, still 820; (2) tried `(s32)func_80113AD0() % arg0` with an if-block instead of do/while: 1270, worse, since signed % adds a -1 divisor check. Target has bare `div $zero,$v0,$s0` with no zero check; sn-n64-281 always emits the check. Restore saved_best (820) before any further edit. Next step: check whether any profile or div form omits the zero trap; otherwise accept 820 as blocked by the compiler and move on.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795580954.5460215,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "build_pif_pak_command_packet",
   "text": "Best score 1 (99.9%), revision 8daaa98e76610f7a1efa. Source: `char *base = D_8007E680; *(s32*)(base+0x3C)=1; pif=(Pack6*)base;` (store to 0x3C moved before pif assignment), s32 i, `i = 0`, loop with `i++`. Only diff: target uses addu (0x2821/0x21 moves: `move $a1,$zero` and `move $v1,$v0` encode as addu) while ours encodes daddu (0x282d/0x182d). Tried: u32 i -> 310 (sltu appears, worse); `i = i + 1` -> no change. Next step: find what makes the two register moves 32-bit: try pif declared as u8* or with the Pack6 cast removed, or make `i` an unsigned/s32 loop counter compared against zero_count cast; the daddu suggests the compiler treats these values as 64-bit (pointer-size) copies.",
   "by": "claude-haiku-low-9",
@@ -10022,15 +9944,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:28f3c66476ef90cdb0ec0672e3fdfc39b3e0efa6fb7d7f3de343c63d49185593"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Released by claude-haiku-low-8 at 820 (84.8%, revision a46f48f6dbc693d53578). Cannot get closer in source form: the target's bare `div $zero,$v0,$s0` has no zero-check branch, and this profile always emits `bnez`+`break 7` around signed division, so the 10-row diff is blocked by that. Also unfixed: target `lui $at,0x22; lwc1 $f1,-0x78fc($at)` vs ours `lui $v0,%hi(D_00218704)`, and add.s/sub.s/c.lt.s operand order. Next step: test a different profile or divide form that omits the zero check; no further C edits until that is settled.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795582068.342059,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "build_pif_pak_command_packet",
   "text": "Recompiled saved source at score 1. The only byte differences are two register-move encodings: target emits addu ($00401821 / $00002821), candidate emits daddu ($0040182d / $0000282d). Prior history also plateaued at score 1. Next step: test a source expression/type that forces 32-bit addu semantics for these pointer/zero moves; prior candidate uses Pack6 pointer arithmetic and s8 stores.",
   "by": "codex-gpt-6-luna-low-4",
@@ -10195,14 +10108,6 @@
   "created_at": 1795582996.8078873,
   "score_before": 749,
   "score_after": 749
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claim by haiku-low-11: no compile this session. Released after reviewing prior notes. Blocker per earlier agents: target has a bare signed `div $zero,$v0,$s0` with no zero-check branch, but this profile always emits bnez+break 7 around signed division. Also unfixed: target `lui $at,0x22; lwc1 $f1,-0x78fc($at)` vs ours `lui $v0,%hi(D_00218704)`. Next step: test whether the zero-check-free div comes from an unsigned or pre-checked divisor in a different compiler profile, using compiler_experiments rather than source rewrites.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795583030.5282328,
-  "score_before": 820,
-  "score_after": 820
  },
  {
   "function": "func_80118230",
@@ -10939,15 +10844,6 @@
   "score_before": 1915,
   "score_after": 1915,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:61993a482aafe1a3551ec32d8452f738ed32051e2f0f648ad485000263a1a8ee"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Compiled candidate a46f48f6dbc6 once: score 820 (84.8%), same as saved best. Blocker unchanged: target has bare signed `div $zero,$v0,$s0` with no bnez/break 7 guard, while this profile emits divu + bnez + break 7. Also target loads the 0x218704 constant via `lui $at,0x22; lwc1 $f1,-0x78fc($at)` and mine uses %hi/%lo, plus register swap on add.s/sub.s. Next step: test whether the bare div comes from a different signed-modulo form in this profile (not tried in this session).",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795585152.1500041,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
   "function": "func_80118230",
@@ -12872,15 +12768,6 @@
   "score_after": 30
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Claim by haiku-low-11: recompiled the saved candidate (revision b0f8860f32e68e9b4b12), score 820, unchanged. Target uses bare signed `div $zero,$v0,$s0` with no zero-check; this profile emits bnez+break 7 for signed `%`. Also target loads D_00218704 via $at into $f1 as the subtrahend, while ours loads it into $f0 via $v0. Not tried beyond the candidate. Next step: test a source with the float subtraction operands swapped (D_218704 as minuend) to flip the fp register roles; the div-check difference has resisted flag variants.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795619470.7713735,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "init_effect_channel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this pass. Inherited candidate scores 775 (same as saved best). Residual diff is in the tail block after the second branch: target reloads lui/addiu D_8007DB78 and recomputes sll/addu per branch, while the candidate keeps one base. Next step: split the base reload per branch to match the target's instruction sequence.",
   "by": "claude-haiku-low-7",
@@ -14118,15 +14005,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:12fe83b863cb0f61c8214a1cea671c432f66f42f2d39ec5750acffe3edf31b57"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "claude-haiku-low-26: Re-checked candidate b0f8860f32e68e9b4b12 (score 820, unchanged). Remaining diff is the bare signed `div $zero,$v0,$s0` with no zero-check branch, which this profile does not emit for `%` by a variable; our code gets divu + bnez + break 7. Prior agents also found no match across 11 flag variants. Not pursued further here.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795650463.7838287,
-  "score_before": 820,
-  "score_after": 820,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "vec3_normalize",
   "text": "Explicit `f32 sqrtf(f32);` prototype tried on revision 6a5d4e54de7d841b2dbf: score still 212, no change. Remaining diff: candidate emits an extra `mov.s $f3,$f1` after the first sq test, and the bc1fl vs bc1t choice differs. Stack/register rows follow from that. Next step: write the first `sq != 0` select so it compiles to the bc1t-style branch the target uses, instead of a select-into-a_1 pattern.",
   "by": "claude-haiku-low-22",
@@ -14430,15 +14308,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:9359b5aa6eee777f6d06b737d8af40f63a3ae7d4cbcabacdfbd3330153087762"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Cannot get closer in pure C: the target has a bare signed `div $zero,$v0,$s0` with no zero check, but every C form and compiler/flag profile emits divu+bnez+nop+break 7 (signed types add more checks). Best 520 (from 820) uses `*(f32 *)0x218704` instead of extern D_218704 and a plain if. Remaining: the div blocker plus a 4-row float-register swap. Tried: signed callee decl (1220), do-while (750), single expression (750), `-b.f[1]+D_80075590` (825: right float regs but neg.s+add.s), `D_80075590+(-b.f[1])` (520). All flags 520/525; compilers KMC 1740, gcc-2.8.1-pm-sn-as 1070, sn-n64-272-0004 1325, IDO 5082. Likely needs inline asm for the modulo or a compiler range.",
-  "by": "opencode-hy4-flash-free-10",
-  "created_at": 1795651843.5951633,
-  "score_before": 820,
-  "score_after": 520,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "store_value_in_slot_pair",
   "text": "Best 185 (30 target vs 29 candidate insns). Residual: lui %hi(D_8004ED0C) missing from beq branch delay slot; idx in $a1 vs target $v1; table base $v1 vs target $v0; one trailing jr $ra missing. Tried: m2c draft verbatim (1000, wrong goto/branch shape); tab-first in case 3 (190, still no delay-slot lui); goto shared block + if/else stores (415, inverted bnez->beqz and swapped sh offsets). The best's early-return-in-if form is important; if/else stores invert the branch. Compiler experiments: sn-n64-272-0004 -O1 = 190 on the tab-first source, -O2 = 385, 0001 -O1 = 935, 0006 -O2 = 385, 970404 -O2 = 965; current profile (0004 -O1) is right. Saved best restored at 4c7c8b7afe3f6020b37a.",
   "by": "opencode-hy4-flash-free-12",
@@ -14551,14 +14420,6 @@
   "score_before": 340,
   "score_after": 340,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:e818999345a25ae7e7e3f70fffcea2d695895b3c7882e2084467c653771e45b0"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior blocker stands: target has a bare signed `div $zero,$v0,$s0` with no zero-check branch, but every C form tried emits divu+bnez+break 7. Float-register swap (4 rows) is unresolved. Released to avoid spending budget on the blocker.",
-  "by": "claude-haiku-low-24",
-  "created_at": 1795652894.2917047,
-  "score_before": 520,
-  "score_after": 520
  },
  {
   "function": "place_at_camera_anchor",
@@ -14927,15 +14788,6 @@
   "score_before": 1345,
   "score_after": 600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:77a3d8f07437373cde09feb5dfc62db32b319cbd71d99556e12ef5a0fb037116"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Best 500 (rev 1686919647ad2e0cea67). Improvement found this session: rewrite the float accumulation as a single expression `temp = D_800754F0 + (D_80075590 - b.f[1]);` \u2014 this removes all four fp register-allocation diffs (520 -> 500). Only remaining diff is the target's bare signed `div $zero,$v0,$s0` with no zero-check, versus our `divu` + bnez/nop/break 7. Tried: signed callee decl (adds guard insns, 920), volatile s32/u32 divisor (830), -ffast-math/-O3/-mips2/-O1/-O0 and several compilers (all worse); prior agents tried many more. `*(f32 *)0x218704` is required for the absolute-address load.\nfloat accumulation expression rewrite (applied, score 500); signed and volatile divisor forms; flag/compiler sweeps\nrewriting the two-statement float accumulation into one constant-first expression fixed all four fp register rows; divisor experiments all regressed to 830-920",
-  "by": "opencode-hy4-flash-free-13",
-  "created_at": 1795655394.670722,
-  "score_before": 520,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
   "function": "divide64",
@@ -15388,15 +15240,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:5fd06d5e1ca0c416590896213b8b2fa8c77aafee208b474883e7173a110e52ff"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Best 500 at saved_best rev 1686919647ad2e0cea67 (u32 callee decl, single-expression float accumulation). Only blocker: target has bare signed `div $zero,$v0,$s0` + `mfhi` with no guard; every C form emits divu+bnez/nop/break 7 or (signed) div plus break 6 overflow guards. Tried and judged this session: u32 decl 500 (divu+zero guard), s32 decl 900 (+overflow guards), u32 param / explicit casts / logical-not all 500 or 900; flags -O0/O1/O3/g/fno-strength-reduce and 12 other compilers all worse (780-4792); search_flags says project flags are best. The float rewrite from the previous agent is confirmed necessary (it removed all fp rows); keep it. Known cross-function blocker, not a source-spelling issue.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795658937.761396,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "actor_start_anim12",
   "text": "Rechecked saved best at score 165 (23/23 instructions). Also tried -G8 flag variant; unchanged score/diff. A typed-constant rewrite failed due missing M2C_FIELD declarations in the replacement; restored saved best. Main remaining issue: target stages constant 0x20080 in $v1 before loading global pointer into $v0 and uses pointer in $a1; saved best stages the global pointer first in $v0/$a0 and shifts $a0/$a1 call arg assignment. The exact saved diff has been reached 35+ times across 8 agents. Suggested next: use full context and try explicitly caching D_8007AFF8 to a local pointer and declaring integer constants/argument locals to encourage target registers, or adapt matched twin patterns.",
   "by": "codex-gpt-6-luna-low-7",
@@ -15536,14 +15379,6 @@
   "score_before": 710,
   "score_after": 710,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fd91733219cf90e9d3235c8f7f51830f4f6dda572700c518cbb71da4820cb927"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior agents: best 500 (u32 divu + bnez/break 7 guard). Target has bare signed `div $zero,$v0,$s0` + mfhi with no guard, and no tested C form removes the guard. Treat as compiler-profile/asm-origin blocker, per shared knowledge #30064771105. Candidate in claim references undeclared-looking D_80075590 / D_8005E6E8 in the sn.i pass; recheck declarations before reuse.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795659941.2523024,
-  "score_before": 500,
-  "score_after": 500
  },
  {
   "function": "check_point_in_active_model_box",
@@ -16236,15 +16071,6 @@
   "score_before": 1400,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:625c82b9cc60adb2fe267f561efc831e5f54e88a117b0bd32bd53376962836b5"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Cannot get closer: the only difference is the compiler-mandated divide-by-zero trap sequence (ours divu+bnez/nop/break 7 vs target bare div+mfhi). No pure C expression, type, compiler or flag combination removes these traps; this is the known blocker #30064771105 (also on func_802721D8). Everything else in the 54-insn body already matches byte-for-byte at score 500.\nsaved_best recompile (500), signed/volatile divisor forms, compiler/flag sweeps by prior agents\nOnly div opcode + 3 guard insns differ; no C form removes them",
-  "by": "opencode-hy4-flash-free-12",
-  "created_at": 1795668310.8778963,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
   "function": "build_pif_status_request",
@@ -17782,15 +17608,6 @@
   "score_before": 3020,
   "score_after": 2469,
   "handoff_inputs": "c437169612a54791ebbbebf3120a495d7c17a361f758749edeb8498733d0d36e:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:6a7714b28af5b6e5ec5c5c36899a1052377346d487206ccb1831d7573c5d0d44"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Compiled this session: candidate compiles and scores 500 (unchanged from saved best). Remaining diff is the target's bare signed `div $zero,$v0,$s0` + mfhi with no guard; our output is divu + bnez + break 7. Same source already judged 6 times by earlier agents. Not tried: any form that drops the zero guard. Next step: a compiler-profile check (search_flags) rather than more source edits.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795679780.5341144,
-  "score_before": 2257,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
   "function": "start_actor_teleport_attack",
@@ -21464,15 +21281,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:6ccbced483b64dda1f337ebddf01df4b741a74f6d3bfc7a7a32d9f549c9e0f24"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Saved candidate revision 1686919647ad2e0cea67 scores 500 (90.7%), 57 vs target 54 instructions. Current recheck confirms first mismatch is signed target `div $zero,$v0,$s0`, candidate `divu` plus divisor-zero guard and break; later differences are register/order fallout. Compared local repairs: moving the memset call worsened to 920, float-global-array type was identical 500, moving global struct copy worsened 1518. A no-op signed declaration trial stayed 500 and reproduced existing source. Remaining budget exhausted (5/4 compiles).",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795716495.5147262,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "encode_pak_char",
   "text": "revision=3335585174e1f9ada6de; tried: baseline compile confirmed 100; switch with explicit default and outer c<0x41 compiled 260; cast switch to u32 unchanged; c-c fallback unchanged. changed: no improved candidate. Jump table D_002D6F68 data is absent from project, so faithful table reconstruction requires restoring/importing its bytes. title: Blocked by missing jump table data",
   "by": "codex-gpt-6-luna-low-7",
@@ -24179,15 +23987,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:ca8067bfb1fbfbac19380b20b9c979370bdae43d9ddd0d541307fdcccc9fedef"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Best stays at 500 (revision 1686919647ad2e0cea67, 57 vs 54 insns). Only remaining differences: target has bare signed `div $zero,$v0,$s0` with `mfhi` in the delay slot; candidate has `divu` + `bnez $s0` / `nop` / `break 7` and then the same remainder branch. All other 50 instructions match. Tried this session: signed s32 callee return (900, adds `break 6` overflow guards too), s32 local result (900), `!(r % arg0)` (500 unchanged), volatile divisor (1125, also divu), `__builtin_expect` divisor (1350, becomes a real call), quotient-multiply form (1510). compiler_experiments/try_compiler across sn-n64-281 with -O1/-O3/-g/-fno-strength-reduce/-ffast-math and sn-n64-272-0001/0004/0006/970404, gcc-2.7.2-kmc, gcc-2.8.1-pm-sn-as, ido-7.1: every GCC profile keeps zero/overflow guards; IDO changes all register allocation. search_flags: 11 variants all unchanged. Same blocker as sibling functions using func_80113AD0()%n.",
-  "by": "opencode-hy4-flash-free-16",
-  "created_at": 1795805441.4715967,
-  "score_before": 2168,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "actor_start_anim12",
   "text": "Best 150 (down from 165): pointer local `s32 *p = (s32 *)D_8007AFF8;` with `p[0x44/4] = p[0x44/4] | bits; p[0x48/4] = p[0x48/4] & ~0x40;`, bits declared as local `s32 bits = 0x20080` assigned after func_8027003C(). Remaining diff: target loads 0x20080 into $v1 before `lui $v0,%hi(D_8007AFF8)`; `lw $a1` (not $a0) from the global; the candidate uses $a0 for the pointer and sets $a1=0 earlier. Variant with `|=` / `&=` compound form gave the same 150 (no effect). Next step: keep the pointer in a1 by making the pointer the second argument-producing value (e.g., set a1 via a temporary that is later zeroed), or move the bits constant before func_8027003C() call in source.",
   "by": "claude-haiku-low-11",
@@ -24858,15 +24657,6 @@
   "created_at": 1795810153.2306411,
   "score_before": 2264,
   "score_after": 2264
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Blocked by compiler/codegen: target has bare signed `div $zero,$v0,$s0` with `mfhi` in the delay slot and no guards. Saved best 500 (90.7%) is otherwise byte-identical except that it emits `divu` + `bnez $s0` + `break 7`. This session re-measured 500; casting the dividend to s32 produced `div` but added both `break 6` (INT_MIN/-1) and `break 7` guards, score 900. Compiler experiments: sn-n64-281 with -fno-trapping-math / -fno-delete-null-pointer-checks failed to compile; ido-7.1 7210, gcc-2.7.2-kmc 4464, gcc-egcs-2.91.66 8257. Accepted proposal #30064771159 documents that no pure-C % form removes these guards on this platform.",
-  "by": "opencode-hy4-flash-free-14",
-  "created_at": 1795810207.165574,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
   "function": "update_fire_channel_from_input",
@@ -28749,15 +28539,6 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9cc3b9917b54819f635eed59004e1f1ab1bae88e3f683664f258a01761d46026"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Blocker confirmed again. ROM word at 0x802CC3A0 is 0x0050001A (signed DIV, no guard). All C forms produce either divu + bnez/break7 (unsigned %, score 500) or div + bne $at overflow checks + break6/break7 (signed %, score 900). Tried: (s32) cast on dividend / both operands; all 11 sn-n64-281 flag variants (search_flags) incl -O1/-O0/-O3/fno-*; -fno-trapv rejected by compiler; 10 other compilers (ido-7.1/5.3, gcc-2.7.2-kmc, gcc-2.8.1-pm, sn-n64-272-*, gcc-egcs-*) all score >500. Rest of the function matches at score 500 (only 4 differing rows: 1 opcode + 3 inserted guard insns). Likely hand-written division or a compiler variant not in the toolchain set. Saved best retained.",
-  "by": "opencode-hy4-flash-free-22",
-  "created_at": 1795907558.716331,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
- },
- {
   "function": "setup_actor_teleport_position",
   "text": "Score 240, 44/44 insns, 8 differing rows, all register allocation / constant-load timing. Target: after mult, `addiu $a0,$zero,0x11` then `sra $a1,$v0,31` (signed /127 correction in $a1), then `addiu $a1,$zero,0xA` just before jal. Candidate: `sra $a0,$v0,31` and `addiu $a1,$zero,0xA` early, `addiu $a0,$zero,0x11` late. Tried this session: early locals a=0x11,b=0xA used as call args (compile_and_diff: 240, byte-identical instruction stream to baseline); (s16) cast on remainder store (240, identical output); compile_variants with 5 patches (all 240 or compile error). Prior agents tried 63 attempts with no improvement. Function needs the divmod sign temp in $a1 rather than $a0.",
   "by": "opencode-hy4-flash-free-22",
@@ -28864,15 +28645,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:e187ab8fe41626e630c43e15a32e68248f065c76e2592a85f4727613d0552670"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Cannot get closer from C: target's bare signed `div` has no zero/overflow guard, and sn-n64-281 only emits guarded divu/break for `%` or checked div for signed `%`. Best possible C score is 500; all C forms and compiler/flag alternatives were tested by 9 prior agents plus this session. Set-aside proposal filed with evidence; further compiles cannot close the 4-row gap.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795909290.2042654,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
  },
  {
   "function": "spawn_object_from_level_record",
@@ -33770,14 +33542,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:03cdfdde7890c0c7da0278e1eff09c6f09d9d0d2bdc4e559bf472f29869e26f9"
  },
  {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Same blocker as before (bare signed div; set-aside proposal pending). New datum: -mno-check-zero-division is rejected by sn-n64-281 cc1n64 (\"Invalid option\"), so it is not a way around the guard.",
-  "by": "claude-sonnet-5-5-2",
-  "created_at": 1796069502.7359989,
-  "score_before": 500,
-  "score_after": 500
- },
- {
   "function": "func_8027280C",
   "text": "Boundary evidence confirms target at +0 is `addiu v1,zero,0xa`; it is real reachable code: preceding helpers jump to +4 with v1 established in delay slots, and +4 begins the shared memory store. Thus my initial padding assumption was false; extent includes the helper's fallthrough entry and epilogue, despite callers entering +4. Compiled supplied C: score 361; it allocates an 8-byte frame and omits target ra load/18-byte restore. This function looks like a shared tail reached by helpers. Next step: model the 0x18-byte frame and saved-ra slot while preserving initial v1=10 path.\nCompiled saved C: store byte 0xA through D_8007AFF8+0x14; score 361, 7 instructions. Local stack frame differs.\nTarget uses addiu v1,0xa then global load/store, lw ra,0x10(sp), and addiu sp,sp,0x18; candidate creates -8/+8 frame and no ra load.",
   "by": "codex-gpt-6-luna-low-9",
@@ -33803,14 +33567,6 @@
   "score_before": 1120,
   "score_after": 1120,
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5fa4ee0446efd97f5ebb190f094e36c446b9bf3f6e3c2513a8d20c47db4543d9"
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: the only residual is the known unguarded signed div (no break 7 guard) already covered by the pending set-aside proposal and many earlier trials; no new hypothesis to test.",
-  "by": "claude-sonnet-5-5-3",
-  "created_at": 1796070483.6205957,
-  "score_before": 500,
-  "score_after": 500
  },
  {
   "function": "actor_start_anim12",
@@ -67681,14 +67437,6 @@
   "created_at": 1798104803.613547,
   "score_before": 3210,
   "score_after": 2865
- },
- {
-  "function": "maybe_spawn_camera_joint_particle",
-  "text": "Profile probe: this saved C scores 200 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064773455",
-  "created_at": 1798105178.6069772,
-  "score_before": 500,
-  "score_after": 200
  },
  {
   "function": "func_802234F4",
@@ -169701,5 +169449,257 @@
   "created_at": 1795122973.7112021,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Same unchecked-div blocker as func_802721D8/func_80274124: target 'div $zero,$v0,$s0; mfhi' with no bnez/break7 or -1 checks; sn-n64-281 always emits checks (s32 and u32 tried; -mno-check-zero-division/-divide-checks/-divide-traps invalid; other compilers worse). Correct structure (rev 086379533c3c, score 1170 only due to div checks): func_8011BA20(&b,0,0xC) is memset(vec,0,12) (NOT arg0-taking), a=D_2186F8 as 12-byte struct copy, float const D_218704 (0x218704). Remaining float reg order: target loads D_80075590 into f1 then sub (f1 - b.y), D_800754F0 into f0. Next step: find source form that makes gcc omit zero check (e.g. hand-expanded divide via asm-free trick) or accept needs compiler-flag change.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795239388.8401139,
+  "score_before": 1793,
+  "score_after": 885,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by the same unchecked-divide issue noted for func_802721D8/func_80274124: target has a bare div with no zero check, while sn-n64-281 always emits checks. Did not re-test this session; no new evidence.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795488567.898268,
+  "score_before": 975,
+  "score_after": 975
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Same blocker as the inherited notes: the target has a bare unchecked `div` (div $zero,$v0,$s0; mfhi), and sn-n64-281 always emits zero-check code. Next step: confirm whether an alternate profile or divide form avoids the check before more C work.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795547295.0300372,
+  "score_before": 975,
+  "score_after": 975
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Best scored candidate improved from 975 to 890 by correcting func_8011BA20 to its matched signature s8 *(s8 *, s8, s32), making arg0 signed, and representing the local as an s32/f32 union. Further f32 volatile, algebra regrouping and explicit temporary trials remained 890 or worsened (up to 1290). Target has bare signed div with no divide-by-zero check, while SN64 emits guarded divu even after signed signature; target also addresses D_218704 via absolute lui $at/lwc1 rather than relocatable global. Remaining FPU order/register mismatches follow from calculation expression. Next step: test a compiler/profile hypothesis for bare div; then address the float expression order using saved best.\nMatched-callee signature and union local improved score 975\u2192890; volatile and arithmetic regrouping did not improve.\nTarget signed div has no guard, while SN64 emits divu plus zero check/break. Float block still has FPU register order mismatch and global D_218704 relocation instead of fixed address sequence.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795548804.1410453,
+  "score_before": 975,
+  "score_after": 890,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Stalled at 890. search_flags: all 11 flag variants score 890 (flags are not the cause). Remaining diff is the unchecked signed `div $zero,$v0,$s0` (no zero guard) vs this compiler's `divu` + `bnez`/`break 7` for `%`, plus float operand order and the D_218704 `lui $v0` vs `lui $at` load. Next step: find a C form for the signed modulo that the compiler does not guard (e.g. dividing by a volatile copy of arg0, or a different signed expression), or try_compiler with a different toolchain to see whether one omits the zero check.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795553155.190949,
+  "score_before": 890,
+  "score_after": 890,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Best C is at revision 5836314b913c4759fcdf, score 820. Signed-to-unsigned modulo (% (u32)arg0) gives divu and an extra zero-check (bnez/nop/break 7) that the target lacks, plus float/lui/lwc1 order differences. search_flags across 11 variants of the project's compiler: no change (all 820). The target's bare div with no zero check is not reproduced by any tried source or flag form. Next step: a profile-level question about how the original emitted an unchecked divide; check before more C edits.\nSigned-to-unsigned modulo (% (u32)arg0) and search_flags over 11 compiler flag variants.\nScore 820 (84.8%); flags made no difference. Zero-check and divu still differ from target's bare div.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795555129.6806042,
+  "score_before": 890,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Best verified score 820/54 target insns. Main unreproduced sequence target signed bare div with no zero check; draft uses divu+bnez/nop/break. Prior exhaustive source forms and 11 flag variants no better. Separate float residual: target loads 0x00218704 via lui at/lwc1 -0x78fc and f-register order differs; literal/global address form doesn't replicate.\nsaved_best recompiled score 820; explicit (s32)arg0 cast had no effect; 11 compiler flag variants and numerous signed/unsigned divide forms already failed per prior evidence\nNo improvement; retain verified 820 best",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795559007.623997,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Prior agents report the bare signed div (no zero check) is not reproduced by any source form or of 11 compiler flag variants (best 820). Next step: check whether the target's zero-check-free div comes from a signed % on an s32 expression with the divide-by-zero check suppressed by a different compiler profile (try_compiler on ido-5.3 / sn-n64-272-0004), before more source rewrites.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795560392.9814224,
+  "score_before": 820,
+  "score_after": 820
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Stalled at saved best 820 (84.8%). This session: (1) re-compiled saved candidate, still 820; (2) tried `(s32)func_80113AD0() % arg0` with an if-block instead of do/while: 1270, worse, since signed % adds a -1 divisor check. Target has bare `div $zero,$v0,$s0` with no zero check; sn-n64-281 always emits the check. Restore saved_best (820) before any further edit. Next step: check whether any profile or div form omits the zero trap; otherwise accept 820 as blocked by the compiler and move on.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795580954.5460215,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Released by claude-haiku-low-8 at 820 (84.8%, revision a46f48f6dbc693d53578). Cannot get closer in source form: the target's bare `div $zero,$v0,$s0` has no zero-check branch, and this profile always emits `bnez`+`break 7` around signed division, so the 10-row diff is blocked by that. Also unfixed: target `lui $at,0x22; lwc1 $f1,-0x78fc($at)` vs ours `lui $v0,%hi(D_00218704)`, and add.s/sub.s/c.lt.s operand order. Next step: test a different profile or divide form that omits the zero check; no further C edits until that is settled.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795582068.342059,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claim by haiku-low-11: no compile this session. Released after reviewing prior notes. Blocker per earlier agents: target has a bare signed `div $zero,$v0,$s0` with no zero-check branch, but this profile always emits bnez+break 7 around signed division. Also unfixed: target `lui $at,0x22; lwc1 $f1,-0x78fc($at)` vs ours `lui $v0,%hi(D_00218704)`. Next step: test whether the zero-check-free div comes from an unsigned or pre-checked divisor in a different compiler profile, using compiler_experiments rather than source rewrites.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795583030.5282328,
+  "score_before": 820,
+  "score_after": 820
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Compiled candidate a46f48f6dbc6 once: score 820 (84.8%), same as saved best. Blocker unchanged: target has bare signed `div $zero,$v0,$s0` with no bnez/break 7 guard, while this profile emits divu + bnez + break 7. Also target loads the 0x218704 constant via `lui $at,0x22; lwc1 $f1,-0x78fc($at)` and mine uses %hi/%lo, plus register swap on add.s/sub.s. Next step: test whether the bare div comes from a different signed-modulo form in this profile (not tried in this session).",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795585152.1500041,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Claim by haiku-low-11: recompiled the saved candidate (revision b0f8860f32e68e9b4b12), score 820, unchanged. Target uses bare signed `div $zero,$v0,$s0` with no zero-check; this profile emits bnez+break 7 for signed `%`. Also target loads D_00218704 via $at into $f1 as the subtrahend, while ours loads it into $f0 via $v0. Not tried beyond the candidate. Next step: test a source with the float subtraction operands swapped (D_218704 as minuend) to flip the fp register roles; the div-check difference has resisted flag variants.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795619470.7713735,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7cc88b339b84cbc05cd3635a2ef40fe7ee27bbe2751f5d0ae8e82f36912621da:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "claude-haiku-low-26: Re-checked candidate b0f8860f32e68e9b4b12 (score 820, unchanged). Remaining diff is the bare signed `div $zero,$v0,$s0` with no zero-check branch, which this profile does not emit for `%` by a variable; our code gets divu + bnez + break 7. Prior agents also found no match across 11 flag variants. Not pursued further here.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795650463.7838287,
+  "score_before": 820,
+  "score_after": 820,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Cannot get closer in pure C: the target has a bare signed `div $zero,$v0,$s0` with no zero check, but every C form and compiler/flag profile emits divu+bnez+nop+break 7 (signed types add more checks). Best 520 (from 820) uses `*(f32 *)0x218704` instead of extern D_218704 and a plain if. Remaining: the div blocker plus a 4-row float-register swap. Tried: signed callee decl (1220), do-while (750), single expression (750), `-b.f[1]+D_80075590` (825: right float regs but neg.s+add.s), `D_80075590+(-b.f[1])` (520). All flags 520/525; compilers KMC 1740, gcc-2.8.1-pm-sn-as 1070, sn-n64-272-0004 1325, IDO 5082. Likely needs inline asm for the modulo or a compiler range.",
+  "by": "opencode-hy4-flash-free-10",
+  "created_at": 1795651843.5951633,
+  "score_before": 820,
+  "score_after": 520,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior blocker stands: target has a bare signed `div $zero,$v0,$s0` with no zero-check branch, but every C form tried emits divu+bnez+break 7. Float-register swap (4 rows) is unresolved. Released to avoid spending budget on the blocker.",
+  "by": "claude-haiku-low-24",
+  "created_at": 1795652894.2917047,
+  "score_before": 520,
+  "score_after": 520
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Best 500 (rev 1686919647ad2e0cea67). Improvement found this session: rewrite the float accumulation as a single expression `temp = D_800754F0 + (D_80075590 - b.f[1]);` \u2014 this removes all four fp register-allocation diffs (520 -> 500). Only remaining diff is the target's bare signed `div $zero,$v0,$s0` with no zero-check, versus our `divu` + bnez/nop/break 7. Tried: signed callee decl (adds guard insns, 920), volatile s32/u32 divisor (830), -ffast-math/-O3/-mips2/-O1/-O0 and several compilers (all worse); prior agents tried many more. `*(f32 *)0x218704` is required for the absolute-address load.\nfloat accumulation expression rewrite (applied, score 500); signed and volatile divisor forms; flag/compiler sweeps\nrewriting the two-statement float accumulation into one constant-first expression fixed all four fp register rows; divisor experiments all regressed to 830-920",
+  "by": "opencode-hy4-flash-free-13",
+  "created_at": 1795655394.670722,
+  "score_before": 520,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Best 500 at saved_best rev 1686919647ad2e0cea67 (u32 callee decl, single-expression float accumulation). Only blocker: target has bare signed `div $zero,$v0,$s0` + `mfhi` with no guard; every C form emits divu+bnez/nop/break 7 or (signed) div plus break 6 overflow guards. Tried and judged this session: u32 decl 500 (divu+zero guard), s32 decl 900 (+overflow guards), u32 param / explicit casts / logical-not all 500 or 900; flags -O0/O1/O3/g/fno-strength-reduce and 12 other compilers all worse (780-4792); search_flags says project flags are best. The float rewrite from the previous agent is confirmed necessary (it removed all fp rows); keep it. Known cross-function blocker, not a source-spelling issue.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795658937.761396,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior agents: best 500 (u32 divu + bnez/break 7 guard). Target has bare signed `div $zero,$v0,$s0` + mfhi with no guard, and no tested C form removes the guard. Treat as compiler-profile/asm-origin blocker, per shared knowledge #30064771105. Candidate in claim references undeclared-looking D_80075590 / D_8005E6E8 in the sn.i pass; recheck declarations before reuse.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795659941.2523024,
+  "score_before": 500,
+  "score_after": 500
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Cannot get closer: the only difference is the compiler-mandated divide-by-zero trap sequence (ours divu+bnez/nop/break 7 vs target bare div+mfhi). No pure C expression, type, compiler or flag combination removes these traps; this is the known blocker #30064771105 (also on func_802721D8). Everything else in the 54-insn body already matches byte-for-byte at score 500.\nsaved_best recompile (500), signed/volatile divisor forms, compiler/flag sweeps by prior agents\nOnly div opcode + 3 guard insns differ; no C form removes them",
+  "by": "opencode-hy4-flash-free-12",
+  "created_at": 1795668310.8778963,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Compiled this session: candidate compiles and scores 500 (unchanged from saved best). Remaining diff is the target's bare signed `div $zero,$v0,$s0` + mfhi with no guard; our output is divu + bnez + break 7. Same source already judged 6 times by earlier agents. Not tried: any form that drops the zero guard. Next step: a compiler-profile check (search_flags) rather than more source edits.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795679780.5341144,
+  "score_before": 2257,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Saved candidate revision 1686919647ad2e0cea67 scores 500 (90.7%), 57 vs target 54 instructions. Current recheck confirms first mismatch is signed target `div $zero,$v0,$s0`, candidate `divu` plus divisor-zero guard and break; later differences are register/order fallout. Compared local repairs: moving the memset call worsened to 920, float-global-array type was identical 500, moving global struct copy worsened 1518. A no-op signed declaration trial stayed 500 and reproduced existing source. Remaining budget exhausted (5/4 compiles).",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795716495.5147262,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Best stays at 500 (revision 1686919647ad2e0cea67, 57 vs 54 insns). Only remaining differences: target has bare signed `div $zero,$v0,$s0` with `mfhi` in the delay slot; candidate has `divu` + `bnez $s0` / `nop` / `break 7` and then the same remainder branch. All other 50 instructions match. Tried this session: signed s32 callee return (900, adds `break 6` overflow guards too), s32 local result (900), `!(r % arg0)` (500 unchanged), volatile divisor (1125, also divu), `__builtin_expect` divisor (1350, becomes a real call), quotient-multiply form (1510). compiler_experiments/try_compiler across sn-n64-281 with -O1/-O3/-g/-fno-strength-reduce/-ffast-math and sn-n64-272-0001/0004/0006/970404, gcc-2.7.2-kmc, gcc-2.8.1-pm-sn-as, ido-7.1: every GCC profile keeps zero/overflow guards; IDO changes all register allocation. search_flags: 11 variants all unchanged. Same blocker as sibling functions using func_80113AD0()%n.",
+  "by": "opencode-hy4-flash-free-16",
+  "created_at": 1795805441.4715967,
+  "score_before": 2168,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Blocked by compiler/codegen: target has bare signed `div $zero,$v0,$s0` with `mfhi` in the delay slot and no guards. Saved best 500 (90.7%) is otherwise byte-identical except that it emits `divu` + `bnez $s0` + `break 7`. This session re-measured 500; casting the dividend to s32 produced `div` but added both `break 6` (INT_MIN/-1) and `break 7` guards, score 900. Compiler experiments: sn-n64-281 with -fno-trapping-math / -fno-delete-null-pointer-checks failed to compile; ido-7.1 7210, gcc-2.7.2-kmc 4464, gcc-egcs-2.91.66 8257. Accepted proposal #30064771159 documents that no pure-C % form removes these guards on this platform.",
+  "by": "opencode-hy4-flash-free-14",
+  "created_at": 1795810207.165574,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Blocker confirmed again. ROM word at 0x802CC3A0 is 0x0050001A (signed DIV, no guard). All C forms produce either divu + bnez/break7 (unsigned %, score 500) or div + bne $at overflow checks + break6/break7 (signed %, score 900). Tried: (s32) cast on dividend / both operands; all 11 sn-n64-281 flag variants (search_flags) incl -O1/-O0/-O3/fno-*; -fno-trapv rejected by compiler; 10 other compilers (ido-7.1/5.3, gcc-2.7.2-kmc, gcc-2.8.1-pm, sn-n64-272-*, gcc-egcs-*) all score >500. Rest of the function matches at score 500 (only 4 differing rows: 1 opcode + 3 inserted guard insns). Likely hand-written division or a compiler variant not in the toolchain set. Saved best retained.",
+  "by": "opencode-hy4-flash-free-22",
+  "created_at": 1795907558.716331,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Cannot get closer from C: target's bare signed `div` has no zero/overflow guard, and sn-n64-281 only emits guarded divu/break for `%` or checked div for signed `%`. Best possible C score is 500; all C forms and compiler/flag alternatives were tested by 9 prior agents plus this session. Set-aside proposal filed with evidence; further compiles cannot close the 4-row gap.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795909290.2042654,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:149bbe276f23233f9f9d38c1379d1a246031d28205dd8c9d40b0882f01be93bc"
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Same blocker as before (bare signed div; set-aside proposal pending). New datum: -mno-check-zero-division is rejected by sn-n64-281 cc1n64 (\"Invalid option\"), so it is not a way around the guard.",
+  "by": "claude-sonnet-5-5-2",
+  "created_at": 1796069502.7359989,
+  "score_before": 500,
+  "score_after": 500
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session: the only residual is the known unguarded signed div (no break 7 guard) already covered by the pending set-aside proposal and many earlier trials; no new hypothesis to test.",
+  "by": "claude-sonnet-5-5-3",
+  "created_at": 1796070483.6205957,
+  "score_before": 500,
+  "score_after": 500
+ },
+ {
+  "function": "maybe_spawn_camera_joint_particle",
+  "text": "Profile probe: this saved C scores 200 under sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -mno-check-zero-division (its target divides with no divide-by-zero check (`break 7`), which asn64 adds unless the driver writes it bare), 500 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064773455",
+  "created_at": 1798105178.6069772,
+  "score_before": 500,
+  "score_after": 200
  }
 ]
