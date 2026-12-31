@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 extern s32 gPendingOtherModeLMask;
 
+/**
+ * Sets bit 0x40 in gPendingOtherModeLMask, marking the pending-other-mode request consumed by the
+ * menu/view switching code (switch_to_pending_view and related paths check this mask).
+ */
 void set_pending_other_mode_l_bit_0x40(void) {
     gPendingOtherModeLMask |= 0x40;
 }

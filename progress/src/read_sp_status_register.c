@@ -12,6 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Returns the RSP SP_STATUS register (memory-mapped at 0xA4040010). Caller sp_task_yielded polls it
+ * while handling a signal-processor task.
+ */
 s32 read_sp_status_register(void) {
     return *(volatile s32 *)0xA4040010;
 }

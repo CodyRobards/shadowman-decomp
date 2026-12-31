@@ -7,7 +7,7 @@ u8 encode_pak_char(u8);
 s32 sendMessage(void *, void *, s32);
 s32 receiveMessage(void *, void *, s32);
 s32 mapSaveReply(s32);
-void reportResult(void *, s32);
+void report_result(void *, s32);
 void saveGameData(void *);
 extern u8 gSaveMenuState[];
 extern u8 gSineToggleQueue[];
@@ -49,19 +49,19 @@ void request_save_by_name_and_report_result(void *saveMenu) {
     }
     switch (mapSaveReply(pakReply.msg)) {
     case 2:
-        reportResult(saveMenu, D_8007E03C);
+        report_result(saveMenu, D_8007E03C);
         break;
     case 3:
-        reportResult(saveMenu, D_8007E050);
+        report_result(saveMenu, D_8007E050);
         break;
     case 4:
-        reportResult(saveMenu, D_8007E044);
+        report_result(saveMenu, D_8007E044);
         break;
     case 5:
-        reportResult(saveMenu, D_8007E044);
+        report_result(saveMenu, D_8007E044);
         break;
     case 7:
-        reportResult(saveMenu, gSaveMenuItemTable);
+        report_result(saveMenu, gSaveMenuItemTable);
         break;
     default:
         D_8007DC15 = pakReply.statusBytes[3];

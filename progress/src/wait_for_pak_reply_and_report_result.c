@@ -1,13 +1,13 @@
 extern s32 gSineToggleQueue, D_80046380, gSaveMenuState, D_8007E03C, D_8007E050, D_8007E058, gSaveMenuList;
 s32 receiveMessage(void *, s32 *, s32);
 s32 sendMessage(void *, void *, s32);
-s32 reportResult(s32, s32);
+s32 report_result(s32, s32);
 u32 mapSaveReply(s32);
 
 /**
  * Sends the pre-queued message at D_80046380 on the Controller Pak queue, waits for the reply on the
  * save-menu queue and maps it with mapSaveReply: codes 2, 3 and 4/6 report the failure results
- * D_8007E03C, D_8007E050 and D_8007E058, any other code reports gSaveMenuList, via reportResult on the
+ * D_8007E03C, D_8007E050 and D_8007E058, any other code reports gSaveMenuList, via report_result on the
  * save menu.
  */
 void wait_for_pak_reply_and_report_result(s32 saveMenu) {
@@ -31,6 +31,6 @@ void wait_for_pak_reply_and_report_result(s32 saveMenu) {
         result = gSaveMenuList;
         break;
     }
-    reportResult(saveMenu, result);
+    report_result(saveMenu, result);
 }
 

@@ -12,7 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sp_write_status(s32 arg0) {
-    *(volatile s32 *)0xA4040010 = arg0;
+/**
+ * Writes value to the RSP SP_STATUS register at 0xA4040010 (halt/interrupt/clear-status bits, e.g.
+ * 0x125 to start a task, 0x400 to clear status). MMIO address must stay literal to match.
+ */
+void sp_write_status(s32 status) {
+    *(volatile s32 *)0xA4040010 = status;
 }
 

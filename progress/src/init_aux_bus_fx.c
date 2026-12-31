@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK init_fx(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK al_mainbus_param(s32, M2C_UNK, s32);           /* extern */
-M2C_UNK func_80112E18(s32, M2C_UNK, s32);           /* extern */
+M2C_UNK set_fx_source_param(s32, M2C_UNK, s32);           /* extern */
 
 /**
  * Sets up one aux-bus FX entry (0x4C-byte entries at synth+0x34 + 0x20) for a synth with fxType != 0:
@@ -29,7 +29,7 @@ s32 init_aux_bus_fx(void *synth, s16 auxBusIndex, M2C_UNK config, M2C_UNK heap) 
     fxOffset = auxBusIndex * 0x4C;
     init_fx(M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20, config, heap);
     fxEntry = M2C_FIELD(synth, s32 *, 0x34) + fxOffset;
-    func_80112E18(fxEntry + 0x20, 1, fxEntry);
+    set_fx_source_param(fxEntry + 0x20, 1, fxEntry);
     al_mainbus_param(M2C_FIELD(synth, s32 *, 0x30), 2, M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20);
     return M2C_FIELD(synth, s32 *, 0x34) + fxOffset + 0x20;
 }

@@ -2,7 +2,7 @@ typedef s32 M2C_UNK;
 M2C_UNK receiveMessage(M2C_UNK *, s32 *, M2C_UNK);
 M2C_UNK sendMessage(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK);
 s32 allocBuffer(M2C_UNK);
-M2C_UNK reportResult(s32, s32);
+M2C_UNK report_result(s32, s32);
 M2C_UNK loadGameData(s32, s32);
 u32 mapSaveReply(s32);
 extern M2C_UNK D_80046380;
@@ -35,13 +35,13 @@ void request_load_and_report_result(s32 saveMenu) {
     resultCode = mapSaveReply(replyStatus);
     switch (resultCode) {
         case 2:
-            reportResult(saveMenu, D_8007E03C);
+            report_result(saveMenu, D_8007E03C);
             return;
         case 3:
-            reportResult(saveMenu, D_8007E050);
+            report_result(saveMenu, D_8007E050);
             return;
         case 4:
-            reportResult(saveMenu, D_8007E06C);
+            report_result(saveMenu, D_8007E06C);
             return;
         default:
             loadGameData(saveMenu, saveBuffer);

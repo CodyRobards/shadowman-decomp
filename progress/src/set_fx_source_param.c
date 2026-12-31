@@ -12,8 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void reportResult(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, u16 *, 0x36) = (u16) (M2C_FIELD(arg0, u16 *, 0x36) | 0x88);
+/**
+ * Audio-FX filter parameter setter handling only param 1 (set source): stores the given source pointer
+ * into the FX first word. Its only caller, init_aux_bus_fx, uses it to point a freshly initialised
+ * aux-bus FX at its entry base; always returns 0.
+ */
+s32 set_fx_source_param(s32 *fxSourceSlot, s32 paramId, s32 source) {
+    if (paramId == 1) {
+        *fxSourceSlot = source;
+    }
+    return 0;
 }
 

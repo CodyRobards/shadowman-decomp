@@ -3,7 +3,7 @@ extern s32 D_8007E03C, D_8007E044, D_8007E050;
 extern struct { s32 first, second, enabled, special; } gSaveMenuItemTable;
 s32 step_save_pak_scan(void);
 void begin_save_pak_scan(s8);
-void reportResult(void *, s32);
+void report_result(void *, s32);
 /**
  * Polls the Controller Pak save-scan on behalf of the save menu. While the menu is already active it
  * reports the pending result code (D_8007E03C) unless D_80059088 is 1; otherwise it steps the scan one
@@ -13,7 +13,7 @@ void reportResult(void *, s32);
 void poll_save_menu_status(void *owner) {
     s32 scanStatus;
     if (gSaveMenuActive) {
-        if (D_80059088 != 1) reportResult(owner, D_8007E03C);
+        if (D_80059088 != 1) report_result(owner, D_8007E03C);
         return;
     }
     scanStatus = step_save_pak_scan();
@@ -23,11 +23,11 @@ void poll_save_menu_status(void *owner) {
     }
     switch (scanStatus - 2) {
     case 4: D_8004638C = 1; begin_save_pak_scan(0); return;
-    case 0: if (D_8007E03C) reportResult(owner, D_8007E03C); return;
-    case 1: if (D_8007E050) reportResult(owner, D_8007E050); return;
-    case 2: if (gSaveMenuItemTable.enabled) reportResult(owner, gSaveMenuItemTable.special); return;
-    case 3: if (D_8007E044) reportResult(owner, D_8007E044); return;
-    case 5: if (gSaveMenuItemTable.first) reportResult(owner, gSaveMenuItemTable.first); return;
+    case 0: if (D_8007E03C) report_result(owner, D_8007E03C); return;
+    case 1: if (D_8007E050) report_result(owner, D_8007E050); return;
+    case 2: if (gSaveMenuItemTable.enabled) report_result(owner, gSaveMenuItemTable.special); return;
+    case 3: if (D_8007E044) report_result(owner, D_8007E044); return;
+    case 5: if (gSaveMenuItemTable.first) report_result(owner, gSaveMenuItemTable.first); return;
     }
 }
 

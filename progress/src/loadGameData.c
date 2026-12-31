@@ -21,13 +21,13 @@ extern int D_8007E06C;
 extern s32 D_8007E070;
 extern f32 gAudioVolumes[2];
 extern u32 computeChecksum(u8 *, u32);
-extern void reportResult(void *, s32);
+extern void report_result(void *, s32);
 extern void *memcpy(void *, const void *, unsigned int);
 /**
  * Validates a saved-game image and applies it to live game state: after checking the trailing checksum
  * and the 0x11 version stamp, it restores option flags, audio volumes, the action-button layout,
  * unlock-flag bits, slot stats and the item tables from the image, then reports success or the
- * checksum/version failure via reportResult on the task that requested the load. Counterpart of
+ * checksum/version failure via report_result on the task that requested the load. Counterpart of
  * saveGameData.
  */
 void loadGameData(void *task, u8 *saveImage)
@@ -141,7 +141,7 @@ void loadGameData(void *task, u8 *saveImage)
   if (status != 0)
   {
     notify:
-    reportResult(task, status);
+    report_result(task, status);
 
   }
 }

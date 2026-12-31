@@ -14,9 +14,14 @@ typedef s32 M2C_UNK32;
 
 extern void *gBody;
 
+/**
+ * Clear the current actor body's velocity triple at +0xC/+0x10/+0x14
+ * (ShadowmanActorBody.velocity; the middle word is the fall step that
+ * update_actor_ground_contact advances and zeroes on landing). The
+ * words are cleared with integer zero stores, as the original does.
+ */
 void clear_body_velocity(void) {
     M2C_FIELD(gBody, s32 *, 0xC) = 0;
     M2C_FIELD(gBody, s32 *, 0x10) = 0;
     M2C_FIELD(gBody, s32 *, 0x14) = 0;
 }
-

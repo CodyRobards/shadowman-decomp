@@ -1,7 +1,7 @@
 typedef struct { s32 unk_00; u8 unk_04; } S802D9658;
 void sendMessage(void *, void *, s32);
 void receiveMessage(void *, s32 *, s32);
-void reportResult(void *, s32);
+void report_result(void *, s32);
 u32 mapSaveReply(s32);
 extern u8 D_80046380[];
 extern u8 D_8004638C;
@@ -36,13 +36,13 @@ void request_save_and_report_result(void *saveMenu) {
     switch (resultCode) {
     case 0:
     case 3:
-        reportResult(saveMenu, D_8007E050);
+        report_result(saveMenu, D_8007E050);
         break;
     case 2:
-        reportResult(saveMenu, D_8007E03C);
+        report_result(saveMenu, D_8007E03C);
         break;
     case 7:
-        reportResult(saveMenu, gSaveMenuItemTable);
+        report_result(saveMenu, gSaveMenuItemTable);
         break;
     default:
         gSaveRequest.unk_00 = 3;
@@ -51,7 +51,7 @@ void request_save_and_report_result(void *saveMenu) {
         resultCode = mapSaveReply(replyStatus);
         D_8004638C = 1;
         if (resultCode == 0) {
-            reportResult(saveMenu, D_8007E048);
+            report_result(saveMenu, D_8007E048);
             break;
         }
         if (resultCode - 2 >= 6) {
@@ -59,16 +59,16 @@ void request_save_and_report_result(void *saveMenu) {
         }
         goto *jtbl_2D6DD8[resultCode - 2];
     inner_a:
-        reportResult(saveMenu, D_8007E050);
+        report_result(saveMenu, D_8007E050);
         break;
     inner_b:
-        reportResult(saveMenu, D_8007E03C);
+        report_result(saveMenu, D_8007E03C);
         break;
     inner_c:
-        reportResult(saveMenu, D_8007E04C);
+        report_result(saveMenu, D_8007E04C);
         break;
     inner_d:
-        reportResult(saveMenu, gSaveMenuItemTable);
+        report_result(saveMenu, gSaveMenuItemTable);
         break;
     }
 end:

@@ -14,8 +14,13 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80045F80;
 
-void *func_802D5250(void *arg0) {
-    D_80045F80 = (s32) M2C_FIELD(arg0, f32 *, 4);
-    return arg0 + 8;
+/**
+ * Script command handler reached through a dispatch table: stores the command's float operand at +4,
+ * converted to s32, into the global D_80045F80 (zeroed by init_camera_for_new_scene alongside the
+ * camera offsets), and returns command+8 so the interpreter advances to the next command.
+ */
+void *script_advance_storing_float_operand(void *command) {
+    D_80045F80 = (s32) M2C_FIELD(command, f32 *, 4);
+    return command + 8;
 }
 

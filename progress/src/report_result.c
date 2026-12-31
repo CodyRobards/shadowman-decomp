@@ -12,10 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80112E18(s32 *arg0, s32 arg1, s32 arg2) {
-    if (arg1 == 1) {
-        *arg0 = arg2;
-    }
-    return 0;
+void report_result(void *arg0, s32 arg1) {
+    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+    M2C_FIELD(arg0, u16 *, 0x36) = (u16) (M2C_FIELD(arg0, u16 *, 0x36) | 0x88);
 }
 

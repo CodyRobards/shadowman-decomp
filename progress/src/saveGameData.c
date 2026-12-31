@@ -26,7 +26,7 @@ extern u32 computeChecksum(u8 *, u32);
 extern s32 sendMessage(void *, void *, s32);
 extern s32 receiveMessage(void *, s32 *, s32);
 extern u32 mapSaveReply(s32);
-extern s32 reportResult(s32, s32);
+extern s32 report_result(s32, s32);
 extern void *memcpy(void *, const void *, unsigned int);
 typedef struct 
 {
@@ -72,7 +72,7 @@ inline static u32 inline_fn(u32 arg0)
  * the unlock flags, the slot/collectible/effect records, then a byte-sum checksum
  * over the first 0x48D3 bytes. The block is queued as gSaveRequest command 6, the
  * reply message is mapped to a result category, and that status code is handed to
- * reportResult on the task object that initiated the save.
+ * report_result on the task object that initiated the save.
  */
 void saveGameData(s32 task)
 {
@@ -191,5 +191,5 @@ void saveGameData(s32 task)
 
   }
 
-  reportResult(task, status);
+  report_result(task, status);
 }

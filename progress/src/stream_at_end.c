@@ -12,7 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 stream_at_end(void *arg0) {
-    return (u32) M2C_FIELD(arg0, u32 *, 4) >= (u32) M2C_FIELD(arg0, u32 *, 8);
+/**
+ * Returns whether a chunked stream has been read to its end: the current read
+ * position (+4) has reached or passed the stream length (+8), compared as
+ * unsigned 32-bit values. Callers (e.g. seek_past_stream_magic, the archive
+ * loaders) stop reading and fail/bail out when this is true.
+ */
+s32 stream_at_end(ChunkedStream *stream) {
+    return (u32)stream->position >= (u32)stream->length;
 }
-
