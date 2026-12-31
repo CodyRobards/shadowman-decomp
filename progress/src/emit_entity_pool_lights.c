@@ -10,8 +10,8 @@ extern void func_80236EB0(void *);
 extern void animate_timed_pool_light(void *);
 extern void func_80237514(void *);
 extern void apply_pulsing_pool_light(void *);
-extern void func_80237570(void *);
-extern void func_802375D4(void *);
+extern void update_two_phase_pool_light(void *);
+extern void apply_flickering_pool_light(void *);
 extern void animate_sequenced_pool_light(void *);
 extern void setup_actor_spot_light(void);
 
@@ -38,8 +38,8 @@ void emit_entity_pool_lights(void) {
                 case 3: animate_timed_pool_light(entry); break;
                 case 4: func_80237514(entry); break;
                 case 5: apply_pulsing_pool_light(entry); break;
-                case 6: func_80237570(entry); break;
-                case 7: func_802375D4(entry); break;
+                case 6: update_two_phase_pool_light(entry); break;
+                case 7: apply_flickering_pool_light(entry); break;
                 case 8: animate_sequenced_pool_light(entry); break;
                 }
             }

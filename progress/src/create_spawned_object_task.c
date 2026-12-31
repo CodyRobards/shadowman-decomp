@@ -1,7 +1,7 @@
 s32 create_task();
 void *alloc_object();
 void free_object();
-s32 get_sound_group_list_heads();
+s32 get_object_list_heads();
 s32 find_object_spawn_arg();
 s32 set_active_model();
 extern char D_229320[];
@@ -33,6 +33,6 @@ s32 create_spawned_object_task(SpawnSourceDef *spawnDef, s32 taskArg) {
     }
     obj->field0C = *(s32 *)((u8 *)spawnDef + 0x18);
     obj->field10 = *(s32 *)((u8 *)spawnDef + 0x18);
-    obj->taskHandle = create_task(*(s32 *)(uintptr_t)((gSoundGroupIndex * 4) + get_sound_group_list_heads()), obj, taskArg, D_229320, 0x20000);
+    obj->taskHandle = create_task(*(s32 *)(uintptr_t)((gSoundGroupIndex * 4) + get_object_list_heads()), obj, taskArg, D_229320, 0x20000);
     return 1;
 }

@@ -5,7 +5,7 @@ s32 force_play_actor_anim(s32, s32);
 void start_actor_reaction(s32);
 void trigger_actor_reaction_once(void);
 void func_802745BC(void);
-s32 func_802BA118(s32, u32);
+s32 lookup_actor_table_value(s32, u32);
 s32 lookup_effect_kind(s32);
 /**
  * Plays the animation belonging to the actor's current animState (-1, 0, 1 or 2):
@@ -64,7 +64,7 @@ s32 play_actor_state_animation(s32 state0AnimId, s32 state1AnimId, s32 state2Ani
         } else {
             start_actor_reaction(state2AnimId);
         }
-        switch (func_802BA118(gActor->actorIndex, gActor->animState)) {
+        switch (lookup_actor_table_value(gActor->actorIndex, gActor->animState)) {
         case 5:
         case 6:
             func_802745BC();

@@ -12,24 +12,31 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void init_effect_lifetime(void *arg0) {
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    void *temp_a1;
-    void *temp_v1;
+/**
+ * Initialises an effect's two lifetime fields (+0x2C and +0x30). When the effect has a linked object
+ * (+0x08) whose own +0x08 points to a table of 0x50-byte records and the record selected by the
+ * effect's index (+0x44) has a non-sentinel duration field (+0x24, compared against the float at
+ * 0x21630C), both fields are set to the first record's duration; otherwise both are set to the default
+ * duration at 0x216310.
+ */
+void init_effect_lifetime(void *effect) {
+    f32 lifetime;
+    f32 defaultLifetime;
+    void *effectLink;
+    void *lifetimeTable;
 
-    temp_a1 = M2C_FIELD(arg0, void **, 8);
-    if (temp_a1 != NULL) {
-        temp_v1 = M2C_FIELD(temp_a1, void **, 8);
-        if (M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x44) * 0x50) + temp_v1), f32 *, 0x24) != *(f32 *)0x21630C) {
-            temp_fv0 = M2C_FIELD(temp_v1, f32 *, 0x24);
-            M2C_FIELD(arg0, f32 *, 0x2C) = temp_fv0;
-            M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
+    effectLink = M2C_FIELD(effect, void **, 8);
+    if (effectLink != NULL) {
+        lifetimeTable = M2C_FIELD(effectLink, void **, 8);
+        if (M2C_FIELD(((M2C_FIELD(effect, s32 *, 0x44) * 0x50) + lifetimeTable), f32 *, 0x24) != *(f32 *)0x21630C) {
+            lifetime = M2C_FIELD(lifetimeTable, f32 *, 0x24);
+            M2C_FIELD(effect, f32 *, 0x2C) = lifetime;
+            M2C_FIELD(effect, f32 *, 0x30) = lifetime;
             return;
         }
     }
-    temp_fv0_2 = *(f32 *)0x216310;
-    M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0_2;
-    M2C_FIELD(arg0, f32 *, 0x2C) = temp_fv0_2;
+    defaultLifetime = *(f32 *)0x216310;
+    M2C_FIELD(effect, f32 *, 0x30) = defaultLifetime;
+    M2C_FIELD(effect, f32 *, 0x2C) = defaultLifetime;
 }
 

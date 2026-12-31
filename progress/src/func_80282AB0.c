@@ -161,7 +161,7 @@ void start_level_entry(s32);
 void update_object_rotation_matrix(Obj *);
 s32 make_pointer_from_halves(s32, s32);
 f32 yaw_between_points(Vec3 *, void *);
-void func_8010D13C(Ent *, void *, void *);
+void prepend_record_to_owner_list(Ent *, void *, void *);
 s16 find_nearest_visible_node(Vec3 *, f32);
 void set_actor_state(s32);
 void func_80283994(void);
@@ -185,7 +185,7 @@ u8 steer_actor_toward_goal(Ent *);
 s16 find_nearest_reachable_node(Vec3 *, s32, s16);
 void update_script_actor_anim_loop_flag(Ent *);
 void restart_script_actor_animation(Ent *, s32);
-u8 func_8010D988(void);
+u8 is_actor_wait_condition_met(void);
 void turn_actor_body_yaw_clamped(Ent *, void *);
 void advance_actor_body_along_vector(Player *, Ent *);
 
@@ -230,7 +230,7 @@ void func_80282AB0(void) {
         t->m128 = 1;
         D_8007B1A0->m12C = 1200;
         gAreaEntrySlotClaimedFlags.m3 = 1;
-        func_8010D13C(D_8007B1A0, (char *) D_8007B1A0 + 0x74, &D_800331B8);
+        prepend_record_to_owner_list(D_8007B1A0, (char *) D_8007B1A0 + 0x74, &D_800331B8);
         D_8007B1A0->m28 = find_nearest_visible_node(&gBody->m24, 2000.0f);
         gActor->m44 &= ~0x40000;
         set_actor_state(2);
@@ -270,7 +270,7 @@ void func_80282AB0(void) {
             Link *l = D_8007B1A0->m104;
             if (l->mC != &D_80033620 && l != (Link *) ((char *) D_8007B1A0 + 0x74)) {
                 func_8010D1A0(D_8007B1A0);
-                func_8010D13C(D_8007B1A0, (char *) D_8007B1A0 + 0xBC, &D_80033620);
+                prepend_record_to_owner_list(D_8007B1A0, (char *) D_8007B1A0 + 0xBC, &D_80033620);
             }
         }
         if (D_8007B1A0->m128 == 0) {
@@ -386,13 +386,13 @@ void func_80282AB0(void) {
             D_8007B1A0->m13C++;
             break;
         case 1:
-            if (func_8010D988() != 0) {
+            if (is_actor_wait_condition_met() != 0) {
                 play_script_actor_animation(D_8007B1A0, 8);
                 D_8007B1A0->m13C++;
             }
             break;
         case 2:
-            if (func_8010D988() != 0) {
+            if (is_actor_wait_condition_met() != 0) {
                 set_actor_state(2);
             }
             break;

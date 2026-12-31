@@ -16,17 +16,22 @@ M2C_UNK finish_expired_effect(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
 extern M2C_UNK gEffectFrameTimes;
 
-void tick_effect_lifetime_and_finish_when_expired(void *arg0) {
-    f32 temp_fv0;
+/**
+ * Per-frame tick for a timed effect (called through a callback table): runs the generic effect update,
+ * counts the lifetime at +0x30 down by gEffectFrameTimes[1], clamps it at zero, and calls
+ * finish_expired_effect once it has expired.
+ */
+void tick_effect_lifetime_and_finish_when_expired(void *effect) {
+    f32 remainingLifetime;
 
     update_effect();
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
-    if (temp_fv0 <= 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
+    remainingLifetime = M2C_FIELD(effect, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
+    M2C_FIELD(effect, f32 *, 0x30) = remainingLifetime;
+    if (remainingLifetime <= 0.0f) {
+        M2C_FIELD(effect, f32 *, 0x30) = 0.0f;
     }
-    if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-        finish_expired_effect(arg0);
+    if (M2C_FIELD(effect, f32 *, 0x30) <= 0.0f) {
+        finish_expired_effect(effect);
     }
 }
 

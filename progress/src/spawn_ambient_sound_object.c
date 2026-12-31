@@ -27,7 +27,7 @@ extern s32 gLevelId;
 s32 play_sound_at(Vec3f *, s32, s32);
 s32 create_task(s32, SpawnedObject *, s32, s32, s32);
 SpawnedObject *alloc_object(void);
-s32 *get_sound_group_list_heads(void);
+s32 *get_object_list_heads(void);
 s32 flag_is_set(s32);
 s32 set_active_model(s32, s32, s32);
 
@@ -68,14 +68,14 @@ s32 spawn_ambient_sound_object(SpawnTemplate *spawnTemplate, s32 taskType) {
         if (flag_is_set(0x63) != 0) {
             play_sound_at(&obj->pos, 0x7F, 0x10D);
         } else {
-            create_task(get_sound_group_list_heads()[gSoundGroupIndex], obj, taskType, 0, 0x10000);
+            create_task(get_object_list_heads()[gSoundGroupIndex], obj, taskType, 0, 0x10000);
         }
         break;
     case 14:
         if (flag_is_set(0x64) != 0) {
             play_sound_at(&obj->pos, 0x7F, 0x10D);
         } else {
-            create_task(get_sound_group_list_heads()[gSoundGroupIndex], obj, taskType, 0, 0x10000);
+            create_task(get_object_list_heads()[gSoundGroupIndex], obj, taskType, 0, 0x10000);
         }
         break;
     }

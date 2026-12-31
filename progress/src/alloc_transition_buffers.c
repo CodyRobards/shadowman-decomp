@@ -17,6 +17,10 @@ extern s32 gMaxVertexRange;
 extern s32 gTransitionPositions;
 extern s32 gTransitionPoints;
 
+/**
+ * Allocates the level-transition scratch buffers sized by gMaxVertexRange: a zeroed point array (16
+ * bytes per vertex) and a zeroed position array (6 bytes per vertex).
+ */
 void alloc_transition_buffers(void) {
     gTransitionPoints = memBlockAllocZeroed(gMaxVertexRange * 0x10, 2, 0);
     gTransitionPositions = memBlockAllocZeroed(gMaxVertexRange * 6, 2, 0, gMaxVertexRange);

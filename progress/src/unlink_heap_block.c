@@ -12,28 +12,59 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gHeapBlockHead;
-extern void *gCachedFreeDescriptor;
+/* Heap-block descriptor (20 bytes), as in take_free_block: +0x00/+0x04 are
+ * the used-list links while taken, +0x08 is the block start address, and
+ * the byte at +0x0C is the state (0 = free in the descriptor pool; the
+ * rest of that word packs the size, see take_free_block/coalesce_heap_blocks).
+ * +0x10 links the descriptor into the free pool. Kept candidate-local:
+ * adding it to the shared header breaks take_free_block, which defines
+ * its own copy. */
+typedef struct HeapBlockDescriptor HeapBlockDescriptor;
+struct HeapBlockDescriptor {
+    HeapBlockDescriptor *usedNext;
+    HeapBlockDescriptor *usedPrev;
+    u32 start;
+    u8 state;
+    u8 pad0D[3];
+    HeapBlockDescriptor *poolNext;
+};
 
-void unlink_heap_block(void *arg0) {
-    void **temp_v1;
-    void *temp_v1_2;
+/* The two pointer words at gHeapBlockHead. unlink_heap_block replaces
+ * either one with the removed block's usedNext when it points at it. */
+typedef struct {
+    HeapBlockDescriptor *first;
+    HeapBlockDescriptor *tail;
+} HeapBlockHeads;
 
-    temp_v1 = M2C_FIELD(arg0, void ***, 4);
-    if (temp_v1 != NULL) {
-        *temp_v1 = M2C_FIELD(arg0, void **, 0);
+extern HeapBlockHeads gHeapBlockHead;
+extern HeapBlockDescriptor *gCachedFreeDescriptor;
+
+/**
+ * Unlinks a heap-block descriptor from the used-block list: splices its
+ * usedPrev/usedNext neighbours together, fixes up the list-head words if
+ * the block was first or tail, clears its state byte to 0 (free in the
+ * descriptor pool) and caches it in gCachedFreeDescriptor, where
+ * take_free_block will try it first. Called by coalesce_heap_blocks when
+ * merging/freeing blocks and by memBlockAllocAligned.
+ */
+void unlink_heap_block(HeapBlockDescriptor *block) {
+    HeapBlockDescriptor *prev;
+    HeapBlockDescriptor *next;
+
+    prev = block->usedPrev;
+    if (prev != NULL) {
+        prev->usedNext = block->usedNext;
     }
-    temp_v1_2 = M2C_FIELD(arg0, void **, 0);
-    if (temp_v1_2 != NULL) {
-        M2C_FIELD(temp_v1_2, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    next = block->usedNext;
+    if (next != NULL) {
+        next->usedPrev = block->usedPrev;
     }
-    if (arg0 == M2C_FIELD(&gHeapBlockHead, void **, 0)) {
-        M2C_FIELD(&gHeapBlockHead, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0);
+    if (block == gHeapBlockHead.first) {
+        gHeapBlockHead.first = block->usedNext;
     }
-    if (arg0 == M2C_FIELD(&gHeapBlockHead, void **, 4)) {
-        M2C_FIELD(&gHeapBlockHead, void **, 4) = (void *) M2C_FIELD(arg0, void **, 0);
+    if (block == gHeapBlockHead.tail) {
+        gHeapBlockHead.tail = block->usedNext;
     }
-    M2C_FIELD(arg0, s8 *, 0xC) = 0;
-    gCachedFreeDescriptor = arg0;
+    block->state = 0;
+    gCachedFreeDescriptor = block;
 }
-

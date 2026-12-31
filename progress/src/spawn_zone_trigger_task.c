@@ -1,6 +1,6 @@
 void *memBlockAllocZeroed(s32, s32, s32);
 void create_task(s32 *arg0, void *arg1, s32 arg2, void *arg3, s32 arg4);
-s32 get_sound_group_list_heads(void);
+s32 get_object_list_heads(void);
 extern char D_1006F0[];
 extern char gZoneTriggerTaskStack[];
 
@@ -32,5 +32,5 @@ void spawn_zone_trigger_task(void *trigger) {
     if ((*(s32 *)((char *)(triggerRecord) + 0x44)) != 0) {
         (*(s8 *)((char *)(taskArg) + 0)) = 1;
     }
-    create_task((s32 *)(*(s32 *)(((*(s32 *)((char *)(triggerRecord) + 0xC)) * 4) + get_sound_group_list_heads())), taskArg, 0, gZoneTriggerTaskStack, 0x100);
+    create_task((s32 *)(*(s32 *)(((*(s32 *)((char *)(triggerRecord) + 0xC)) * 4) + get_object_list_heads())), taskArg, 0, gZoneTriggerTaskStack, 0x100);
 }

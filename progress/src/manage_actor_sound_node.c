@@ -28,7 +28,7 @@ typedef struct SndNode {
 void *allocZeroedBlock(s32, s32, s32);
 SndNode *pop_sound_node_free_list();
 void free_sound_node(SndNode *, s32);
-s32 func_802BA118(u8, s32);
+s32 lookup_actor_table_value(u8, s32);
 s32 func_802BA180(s8);
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 D_8007AFAC;
@@ -97,7 +97,7 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
             selectedNode->unk04 = resolvedSoundId;
             resolvedSoundId = func_802BA180(actor->unk55);
             if (resolvedSoundId != -1) {
-                resolvedSoundId = func_802BA118(actor->unk40, resolvedSoundId);
+                resolvedSoundId = lookup_actor_table_value(actor->unk40, resolvedSoundId);
                 if (resolvedSoundId != -1) {
                     selectedNode->unk0C = resolvedSoundId;
                 }
@@ -171,7 +171,7 @@ check:
             selectedNode->unk1C = *(f32 *)0x217CAC;
             resolvedSoundId = func_802BA180(actor->unk55);
             if (resolvedSoundId != -1) {
-                resolvedSoundId = func_802BA118(actor->unk40, resolvedSoundId);
+                resolvedSoundId = lookup_actor_table_value(actor->unk40, resolvedSoundId);
                 if (resolvedSoundId != -1) {
                     selectedNode->unk0C = resolvedSoundId;
                 }

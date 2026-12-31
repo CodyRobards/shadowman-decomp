@@ -15,15 +15,21 @@ typedef s32 M2C_UNK32;
 M2C_UNK update_texture_table_pointers(void *, M2C_UNK);             /* extern */
 M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* extern */
 
-void free_texture_table_entry(void *arg0) {
-    u16 temp_v1;
+/**
+ * If the texture table entry is not pinned (u16 flags at entry+6, bit 0) and is resident in the
+ * texture heap (bit 1 set), frees its heap slots by the owner at its first heap pointer+8, zeroes the
+ * owner field of its heap pointers via update_texture_table_pointers(entry, 0), and clears the
+ * resident bit.
+ */
+void free_texture_table_entry(void *entry) {
+    u16 flags;
 
-    temp_v1 = M2C_FIELD(arg0, u16 *, 6);
-    if (!(temp_v1 & 1)) {
-        if ((temp_v1 & 2)) {
-            free_texture_heap_slots_for_owner(M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 8));
-            update_texture_table_pointers(arg0, 0);
-            M2C_FIELD(arg0, u16 *, 6) = (u16) (M2C_FIELD(arg0, u16 *, 6) & 0xFFFD);
+    flags = M2C_FIELD(entry, u16 *, 6);
+    if (!(flags & 1)) {
+        if ((flags & 2)) {
+            free_texture_heap_slots_for_owner(M2C_FIELD(M2C_FIELD(entry, void **, 8), s32 *, 8));
+            update_texture_table_pointers(entry, 0);
+            M2C_FIELD(entry, u16 *, 6) = (u16) (M2C_FIELD(entry, u16 *, 6) & 0xFFFD);
         }
     }
 }

@@ -6,7 +6,7 @@ s32 func_80232DB0();
 s32 refresh_view_camera_matrices();
 s32 insert_new_object_node();
 s32 mark_texture_entry_for_reload();
-s32 func_802429C0();
+s32 reset_zone_and_object_counts_and_stage_from_flags();
 s32 link_zone_triggers_to_objects();
 s32 load_and_spawn_zone_triggers();
 s32 load_level_object_records();
@@ -17,7 +17,7 @@ s32 init_level_gauge_state(f32, f32, f32, u8);
 s32 set_level_spawn_data();
 s32 flag_is_set();
 s32 reset_level_globals();
-s32 func_8029225C();
+s32 init_level_node_graph();
 s32 func_802D0850();
 s32 set_active_model();
 s32 func_802D1F54();
@@ -82,12 +82,12 @@ void load_level(s32 levelId) {
     init_level_gauge_state(236.0f, 160.0f, 64.0f, gLevels[levelId].unk9);
     gFrameCounters = 2;
     if (gLevels[levelId].unk18 != -1) {
-        func_8029225C(gLevels[levelId].unkC, gLevels[levelId].unk18);
+        init_level_node_graph(gLevels[levelId].unkC, gLevels[levelId].unk18);
     }
     reset_level_globals();
     reset_area_entry_slot_state();
     initialize_all_object_lists();
-    func_802429C0();
+    reset_zone_and_object_counts_and_stage_from_flags();
     set_level_spawn_data();
     if (gLevels[levelId].unk1A != -1 && (gSystemFlags & 0x20)) {
         load_level_object_records(gLevels[levelId].unkC, gLevels[levelId].unk1A);

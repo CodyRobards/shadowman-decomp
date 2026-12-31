@@ -91,7 +91,7 @@ void *load_shape(s32, s32);
 void update_object_rotation_matrix(SpawnObject *);
 s32 create_model_instance(s32);
 SpawnObject *alloc_object(void);
-s32 **get_sound_group_list_heads(void);
+s32 **get_object_list_heads(void);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type, s32 tag, s32 slot) {
@@ -248,7 +248,7 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     compute_shape_bounds(obj->model, (u8 *)obj->model + 0xC);
     obj->unk71 = gSoundGroupIndex;
     update_object_rotation_matrix(obj);
-    obj->node = create_task(get_sound_group_list_heads()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
+    obj->node = create_task(get_object_list_heads()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
     obj->node->definition = &gActorInfoTable[type];
     if (resource != -1) {
         D_80075B40[slot] = *gModelTableRomDefs[resource].ids;

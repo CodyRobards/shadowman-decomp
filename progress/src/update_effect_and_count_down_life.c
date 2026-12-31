@@ -16,17 +16,23 @@ M2C_UNK finish_expired_effect(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
 extern M2C_UNK gEffectFrameTimes;
 
-void update_effect_and_count_down_life(void *arg0) {
-    f32 temp_fv0;
+/**
+ * Effect-owner update step (called through a table, with the owner in $a0): runs the per-frame
+ * contact/motion update (update_effect, which receives that same $a0), then counts the owner's life
+ * timer at +0x30 down by the frame delta (gEffectFrameTimes+4, i.e. gEffectDelta), clamps it at zero,
+ * and calls finish_expired_effect once it runs out.
+ */
+void update_effect_and_count_down_life(void *effect) {
+    f32 remainingLife;
 
     update_effect();
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
-    if (temp_fv0 <= 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
+    remainingLife = M2C_FIELD(effect, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
+    M2C_FIELD(effect, f32 *, 0x30) = remainingLife;
+    if (remainingLife <= 0.0f) {
+        M2C_FIELD(effect, f32 *, 0x30) = 0.0f;
     }
-    if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-        finish_expired_effect(arg0);
+    if (M2C_FIELD(effect, f32 *, 0x30) <= 0.0f) {
+        finish_expired_effect(effect);
     }
 }
 

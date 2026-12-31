@@ -10,6 +10,10 @@ extern u32 gOsTimerCompareBaseCount;
 
 /* Schedules the next timer interrupt: the compare value is the current count plus tim.
  * Interrupts are masked while the compare register is written. */
+/**
+ * libultra: schedules the next timer interrupt by setting the compare register to the current count
+ * plus tim, with interrupts masked during the write.
+ */
 void __osSetTimerIntr(OSTime tim)
 {
     OSTime newCompare;

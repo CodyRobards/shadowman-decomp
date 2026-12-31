@@ -53,7 +53,7 @@ s32 func_8022D430();
 s32 set_video_mode(u16);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void reset_effect_and_node_state(void);
-void func_80236750(void);
+void reset_transition_and_effect_state(void);
 void init_viewports_and_camera_ranges(void);
 void init_level_gauge_values(void);
 void func_80296640(void);
@@ -134,7 +134,7 @@ void init_game_mode(void)
     D_8007DAC0[i] = D_21A15C[i].c;
   }
 
-  func_80236750();
+  reset_transition_and_effect_state();
   init_viewports_and_camera_ranges();
   gView = gMode0Camera;
   *((f32 *) (gMode0Camera + 0x104)) = *((f32 *) 0x2D6D98);

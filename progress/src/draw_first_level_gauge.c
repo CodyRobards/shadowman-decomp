@@ -14,7 +14,7 @@ extern E756A0 gLevelGaugeFrameBuffers[];
 extern s32 gFrameBufferIndex;
 extern f32 D_0020E1F8;
 void func_80269224(void);
-void func_80269278(void);
+void set_level_gauge_random_flash_color(void);
 void draw_first_level_gauge1_segments(void);
 void draw_level_gauge_value_spans(void);
 void draw_level_gauge_segments(void);
@@ -36,7 +36,7 @@ s32 draw_first_level_gauge(void) {
     draw_level_gauge_segments();
     gLevelGaugeFrameBuffers[gFrameBufferIndex].flashColor = 0;
     if (gLevelGaugeState.currentGaugeValue != 0 && gLevelGaugeState.currentGaugeValue == gLevelGaugeState.previousGaugeValue) {
-        func_80269278();
+        set_level_gauge_random_flash_color();
     }
     queue_scaled_centered_sprite(gLevelGaugeState.x, gLevelGaugeState.y, 0x40, 0x40, gLevelGaugeState.textureIds[1] + 0x200, &gLevelGaugeFrameBuffers[gFrameBufferIndex], ({ f32 t = gLevelGaugeState.alphaValue * *(f32 *)0x20E1F8; f32 k = *(f32 *)0x20E1FC; u32 r; if (!(k <= t)) { r = (s32)t; } else { r = (s32)(t - k); r = r | 0x80000000; } r; }));
     return 1;

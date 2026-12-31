@@ -50,7 +50,7 @@ void compute_actor_object_body_axes(Boss *);
 u8 steer_actor_toward_goal(Boss *);
 s16 find_nearest_visible_node(Vec3 *, f32);
 void advance_actor_body_along_vector(Player *, Boss *);
-void func_8010D13C(Boss *, void *, void *);
+void prepend_record_to_owner_list(Boss *, void *, void *);
 void func_8010D1A0(Boss *);
 void *pick_random_candidate_entry(Boss *, void **, s32);
 void func_8010D9EC(Anim *, Boss *);
@@ -126,7 +126,7 @@ void func_802869E0(void)
     gActor->flags &= ~0x10;
     if (gCurrentScriptActor->field170 == 1) {
         D_8004EC85 = 1;
-        func_8010D13C(gCurrentScriptActor, gCurrentScriptActor->anim74, D_800347C0);
+        prepend_record_to_owner_list(gCurrentScriptActor, gCurrentScriptActor->anim74, D_800347C0);
         gActor->flags &= ~0x40000;
         gCurrentScriptActor->field28 = find_nearest_visible_node(&gBody->pos, 2000.0f);
         gCurrentScriptActor->field170++;
@@ -150,7 +150,7 @@ void func_802869E0(void)
         }
         if (gCurrentScriptActor->field138 != 0 && gCurrentScriptActor->anim->data != D_80034B38 && gCurrentScriptActor->anim != (Anim *)gCurrentScriptActor->anim74) {
             func_8010D1A0(gCurrentScriptActor);
-            func_8010D13C(gCurrentScriptActor, gCurrentScriptActor->animBC, D_80034B38);
+            prepend_record_to_owner_list(gCurrentScriptActor, gCurrentScriptActor->animBC, D_80034B38);
         }
         if (gCurrentScriptActor->field128 == 0) {
             if (gCurrentScriptActor->field12C < 0x4B0) {
@@ -168,7 +168,7 @@ void func_802869E0(void)
                     anims[1] = D_80034A14;
                     next = pick_random_candidate_entry(gCurrentScriptActor, anims, 2);
                     if (next != NULL) {
-                        func_8010D13C(gCurrentScriptActor, gCurrentScriptActor->animBC, next);
+                        prepend_record_to_owner_list(gCurrentScriptActor, gCurrentScriptActor->animBC, next);
                     }
                 }
             }
@@ -180,7 +180,7 @@ void func_802869E0(void)
     case 0:
         switch (D_8007B1E4) {
         case 0:
-            func_8010D13C(gCurrentScriptActor, gCurrentScriptActor->anim74, D_80034858);
+            prepend_record_to_owner_list(gCurrentScriptActor, gCurrentScriptActor->anim74, D_80034858);
             distSq(&gBody->pos, &home, &d, &dist);
             if (dist > 570025.0f) {
                 D_8007B1E4 = 2;

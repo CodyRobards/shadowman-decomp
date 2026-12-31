@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void vector_cross_product(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, f32 *, 0) = (f32) ((M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 8)) - (M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 4)));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) ((M2C_FIELD(arg0, f32 *, 8) * M2C_FIELD(arg1, f32 *, 0)) - (M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 8)));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) ((M2C_FIELD(arg0, f32 *, 0) * M2C_FIELD(arg1, f32 *, 4)) - (M2C_FIELD(arg0, f32 *, 4) * M2C_FIELD(arg1, f32 *, 0)));
+/**
+ * Computes the cross product left x right of the two 3-float vectors and stores it in out
+ * (componentwise: out.x = left.y*right.z - left.z*right.y, and so on cyclically).
+ */
+void vector_cross_product(void *left, void *right, void *out) {
+    M2C_FIELD(out, f32 *, 0) = (f32) ((M2C_FIELD(left, f32 *, 4) * M2C_FIELD(right, f32 *, 8)) - (M2C_FIELD(left, f32 *, 8) * M2C_FIELD(right, f32 *, 4)));
+    M2C_FIELD(out, f32 *, 4) = (f32) ((M2C_FIELD(left, f32 *, 8) * M2C_FIELD(right, f32 *, 0)) - (M2C_FIELD(left, f32 *, 0) * M2C_FIELD(right, f32 *, 8)));
+    M2C_FIELD(out, f32 *, 8) = (f32) ((M2C_FIELD(left, f32 *, 0) * M2C_FIELD(right, f32 *, 4)) - (M2C_FIELD(left, f32 *, 4) * M2C_FIELD(right, f32 *, 0)));
 }
 

@@ -39,11 +39,11 @@ s16 find_nearest_reachable_node(Vec3 *, s32, s32);
 s16 find_nearest_clear_node(Vec3 *, s32, s32);
 s32 func_8010D0CC(Script *);
 u8 turn_body_toward_target_point_until_in_range(Actor *, f32);
-u8 func_8010D988(Actor *);
+u8 is_actor_wait_condition_met(Actor *);
 u8 turn_body_to_face_target(Actor *, Vec3 *, s32);
 void run_script_body_yaw_command(Script *, Actor *, s32);
 void func_8010D1A0(Actor *);
-void func_8010D13C(Actor *, u8 *, s32);
+void prepend_record_to_owner_list(Actor *, u8 *, s32);
 void add_camera_shake(f32, Vec3 *, s32, s32);
 f32 __builtin_fabsf(f32);
 
@@ -289,7 +289,7 @@ s32 __repair_phase_t;
             s->flag = 1;
             break;
         case 18:
-            if (func_8010D988(a)) s->flag = 1;
+            if (is_actor_wait_condition_met(a)) s->flag = 1;
             break;
         case 20:
             play_script_actor_animation(a, s->cur->arg);
@@ -357,7 +357,7 @@ s32 __repair_phase_t;
         if (*(volatile u8 *)&c->dur != 0xFE) break;
     }
     if (next != NULL) s->cur = next;
-    if (dbg != 0) func_8010D13C(a, a->fBC, dbg);
+    if (dbg != 0) prepend_record_to_owner_list(a, a->fBC, dbg);
     return 1;
 }
 

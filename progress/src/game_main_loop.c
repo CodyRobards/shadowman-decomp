@@ -23,12 +23,12 @@ extern void snapshot_heap_block_lists(void);
 extern void func_8010798C(DebugStats *);
 extern void convert_float_matrix_to_fixed(void *, void *);
 extern void make_perspective_projection_matrix(f32 *, s16 *, f32, f32, f32, f32, f32);
-extern void func_80113B7C(void *, f32, f32, f32);
+extern void make_diagonal_scale_float_matrix(void *, f32, f32, f32);
 extern void receiveMessage(void *, s32, s32);
 extern s32 sprintf(char *, const char *, ...);
 extern void *alloc_fixed_matrix(void);
-extern void func_8021D4DC(void);
-extern void func_8021D53C(void);
+extern void wait_for_pending_rsp_tasks(void);
+extern void init_game_systems(void);
 extern void begin_frame_display_lists(void);
 extern void finish_frame_rsp_task(void);
 extern void submit_frame_rsp_task(void);
@@ -56,7 +56,7 @@ extern u8 D_80000326;
 extern s32 gSystemFlags;
 extern s32 gViewport, D_8002C120;
 extern u16 gScreenWidth, gScreenHeight;
-extern s32 D_8002C1B8;
+extern s32 gPendingRspTaskCount;
 extern u8 gCurrentViewChanged, D_8002C1BD, D_8002C1BE;
 extern s32 gFrameBufferIndex;
 extern u8 gBackgroundTaskPending;
@@ -85,7 +85,7 @@ void game_main_loop(void)
     D_800527C4 = 15.0f;
     gCurrentFadeValue = 20000.0f;
     gActionButtonMap = gActionButtonPresets[D_80000326];
-    func_8021D53C();
+    init_game_systems();
     setup_framebuffers_and_video_mode();
     snapshot_heap_block_lists();
 
@@ -117,7 +117,7 @@ void game_main_loop(void)
 
         gCmd(gDisplayListPosLayer0++, 0xDB0E0000, D_80053888[gFrameBufferIndex].persp);
         gCmd(gDisplayListPosLayer0++, 0xDA380007, (u32)&D_80053888[gFrameBufferIndex]);
-        func_80113B7C(D_80052780, 1.0f, 1.0f, -1.0f);
+        make_diagonal_scale_float_matrix(D_80052780, 1.0f, 1.0f, -1.0f);
         identity = alloc_fixed_matrix();
         convert_float_matrix_to_fixed(D_80052780, identity);
 
@@ -177,16 +177,16 @@ void game_main_loop(void)
         render_sprite_queue();
         finish_frame_rsp_task();
         throttle_frame_rate(1);
-        if (D_8002C1B8 > 0) {
+        if (gPendingRspTaskCount > 0) {
             receiveMessage(&gRspTaskDoneQueue, 0, 1);
-            D_8002C1B8--;
+            gPendingRspTaskCount--;
         }
         if (gCurrentViewChanged != 0) {
-            func_8021D4DC();
+            wait_for_pending_rsp_tasks();
         } else {
             throttle_frame_rate(2);
             submit_frame_rsp_task();
-            D_8002C1B8++;
+            gPendingRspTaskCount++;
         }
     }
 }

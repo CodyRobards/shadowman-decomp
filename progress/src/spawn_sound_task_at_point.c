@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *create_task();
-s32 get_sound_group_list_heads();
+s32 get_object_list_heads();
 extern char D_10954C[];
 extern s32 gSoundGroupIndex;
 
@@ -43,7 +43,7 @@ void spawn_sound_task_at_point(void *point, s16 soundId, s16 soundParam, s8 soun
 
     if (((u32) (soundId & 0xFFFF) < 0x1FFU)) {
         if ((point != 0)) {
-            task = create_task(*(s32 *)((gSoundGroupIndex * 4) + get_sound_group_list_heads()), 0, 0, D_10954C, 0x10);
+            task = create_task(*(s32 *)((gSoundGroupIndex * 4) + get_object_list_heads()), 0, 0, D_10954C, 0x10);
             payload = (SoundTaskPayload *)((s8 *)task + 8);
             payload->point = point;
             payload->field04 = 0;

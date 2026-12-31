@@ -12,22 +12,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 free_heap_blocks_for_key();
-s32 func_80230D5C();
-extern char gModelCacheEntries[];
+typedef struct {
+    u16 flags;
+    u16 pad02;
+    s32 word04;
+    s32 *refs[8];
+} ModelCacheEntry;
 
-void evict_model_cache_entry(s32 arg0) {
-    char *__base_D_800598A0;
-    u16 temp_a0;
-    void *temp_s0;
+void free_heap_blocks_for_key(s32 key);
+void clear_model_cache_entry_refs(ModelCacheEntry *entry);
+extern ModelCacheEntry gModelCacheEntries[];
 
-    __base_D_800598A0 = gModelCacheEntries;
-    temp_s0 = ((arg0 & 0xFFFF) * 0x28) + __base_D_800598A0;
-    temp_a0 = M2C_FIELD(temp_s0, u16 *, 0);
-    if (temp_a0 & 1) {
-        M2C_FIELD(temp_s0, u16 *, 0) = (u16) (temp_a0 & 0xFFFC);
-        free_heap_blocks_for_key(*M2C_FIELD(temp_s0, s32 **, 8));
-        func_80230D5C(temp_s0);
+/**
+ * Evicts the model-cache entry at the given index (only the low 16 bits
+ * of the argument are used): if the entry is occupied (flags bit 0), its
+ * low two flag bits are cleared, the heap blocks allocated under its
+ * first reference's key are freed, and its eight reference slots are
+ * cleared. Entries are 0x28 bytes: flags at +0, an untouched word at +4,
+ * and the eight reference pointers at +8..+0x24.
+ */
+void evict_model_cache_entry(s32 entryIndex) {
+    char *entriesBase;
+    u16 flags;
+    ModelCacheEntry *entry;
+
+    entriesBase = (char *)gModelCacheEntries;
+    entry = (ModelCacheEntry *)(((entryIndex & 0xFFFF) * 0x28) + entriesBase);
+    flags = entry->flags;
+    if (flags & 1) {
+        entry->flags = (u16)(flags & 0xFFFC);
+        free_heap_blocks_for_key(*entry->refs[0]);
+        clear_model_cache_entry_refs(entry);
     }
 }
-

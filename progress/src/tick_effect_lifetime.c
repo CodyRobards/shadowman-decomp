@@ -16,17 +16,22 @@ M2C_UNK finish_expired_effect(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
 extern M2C_UNK gEffectFrameTimes;
 
-void tick_effect_lifetime(void *arg0) {
-    f32 temp_fv0;
+/**
+ * Per-tick effect lifetime update: after update_effect(), subtracts the frame delta (second float of
+ * gEffectFrameTimes) from the effect's remaining life (+0x30), clamps it to zero, and finishes the
+ * effect via finish_expired_effect once it reaches zero.
+ */
+void tick_effect_lifetime(void *effect) {
+    f32 remainingLife;
 
     update_effect();
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
-    if (temp_fv0 <= 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x30) = 0.0f;
+    remainingLife = M2C_FIELD(effect, f32 *, 0x30) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
+    M2C_FIELD(effect, f32 *, 0x30) = remainingLife;
+    if (remainingLife <= 0.0f) {
+        M2C_FIELD(effect, f32 *, 0x30) = 0.0f;
     }
-    if (M2C_FIELD(arg0, f32 *, 0x30) <= 0.0f) {
-        finish_expired_effect(arg0);
+    if (M2C_FIELD(effect, f32 *, 0x30) <= 0.0f) {
+        finish_expired_effect(effect);
     }
 }
 

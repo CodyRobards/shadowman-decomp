@@ -75,7 +75,7 @@ s32 flag_is_set();
 void apply_actor_damage(void);
 void update_object_rotation_matrix();
 s32 make_pointer_from_halves(s32, s32);
-void func_8010D13C();
+void prepend_record_to_owner_list();
 void set_actor_state();
 s32 find_nearest_visible_node(void *, f32);
 void update_actor_ground_contact(void);
@@ -174,7 +174,7 @@ void func_80278130(void)
                 return;
             }
             gAreaEntrySlotClaimedFlags[4] = 1;
-            func_8010D13C(temp_v0, (u8 *)temp_v0 + 0x74, D_80031460);
+            prepend_record_to_owner_list(temp_v0, (u8 *)temp_v0 + 0x74, D_80031460);
             gActor->flags &= ~0x10;
             gActor->flags &= 0xFFFBFFFF;
             set_actor_state(2);
@@ -213,7 +213,7 @@ void func_80278130(void)
             if (*(void **)((u8 *)temp_a1_2 + 0x0C) != D_800317B8) {
                 if (temp_a1_2 != (void *)((u8 *)gActorObject4 + 0x74)) {
                     func_8010D1A0(gActorObject4);
-                    func_8010D13C(gActorObject4, (u8 *)gActorObject4 + 0xBC, D_800317B8);
+                    prepend_record_to_owner_list(gActorObject4, (u8 *)gActorObject4 + 0xBC, D_800317B8);
                 }
             }
         }
@@ -244,7 +244,7 @@ void func_80278130(void)
                     if (temp_v0_3 != 0) {
                         if (*(void **)((u8 *)gActorObject4->field104 + 0x0C) != temp_v0_3) {
                             func_8010D1A0(gActorObject4);
-                            func_8010D13C(gActorObject4, (u8 *)gActorObject4 + 0xBC, temp_v0_3);
+                            prepend_record_to_owner_list(gActorObject4, (u8 *)gActorObject4 + 0xBC, temp_v0_3);
                         }
                     }
                 }

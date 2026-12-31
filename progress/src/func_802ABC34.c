@@ -12,7 +12,7 @@ void spawn_typed_particle(f32 *, f32 *, f32, f32, f32, s32, f32, s32);
 void play_sound_by_index(void *, s32);
 void run_contact_callback(void *, void *);
 s32 func_802B6E08(void);
-s32 func_802BA118(u8, s32);
+s32 lookup_actor_table_value(u8, s32);
 void record_contact_hit(void *, void *, void *);
 extern s32 gParticleVelBase;
 extern s32 D_800458F0;
@@ -87,7 +87,7 @@ void func_802ABC34(Obj *obj, s32 arg1, void **arg2) {
                 flag = 1;
             }
             if ((*((u8 *)s4 + 0x3B) == 0xE && *(s16 *)((u8 *)s4 + 0x5A) == 1) || *((u8 *)s4 + 0x40) == 0x19 || flag) {
-                switch (func_802BA118(*((u8 *)s4 + 0x40), 2)) {
+                switch (lookup_actor_table_value(*((u8 *)s4 + 0x40), 2)) {
                 case 4:
                 case 5:
                 case 6:

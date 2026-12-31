@@ -24,7 +24,7 @@ extern s32 gSoundGroupIndex;
 void create_task(s32, TaskObject *, s32, s32, s32);
 void build_matrix(Vec *, Vec *, Vec *);
 TaskObject *alloc_object(void);
-s32 *get_sound_group_list_heads(void);
+s32 *get_object_list_heads(void);
 
 /**
  * Allocate a task object, initialise it from a position and a rotation,
@@ -35,7 +35,7 @@ s32 *get_sound_group_list_heads(void);
  * are cleared, the behaviour id (+0x7A) and sound group index (+0x71)
  * are stored, and build_matrix fills the matrix at +0x34 from the
  * rotation and position. Finally create_task appends the object to
- * the list headed by get_sound_group_list_heads()[gSoundGroupIndex],
+ * the list headed by get_object_list_heads()[gSoundGroupIndex],
  * passing through the caller's third argument.
  */
 void init_object_and_create_task(Vec *position, Vec *rotation, s32 taskArgument, s16 behaviourId) {
@@ -59,5 +59,5 @@ void init_object_and_create_task(Vec *position, Vec *rotation, s32 taskArgument,
     taskObject->behaviourId = behaviourId;
     taskObject->soundGroupIndex = gSoundGroupIndex;
     build_matrix(&taskObject->rotation, taskObject->matrix, &taskObject->position);
-    create_task(get_sound_group_list_heads()[gSoundGroupIndex], taskObject, taskArgument, 0, 0x2000);
+    create_task(get_object_list_heads()[gSoundGroupIndex], taskObject, taskArgument, 0, 0x2000);
 }

@@ -10,7 +10,7 @@ typedef struct {
     SoundTaskData data;
 } SoundTaskNode;
 SoundTaskNode *create_task(s32, s32, s32, u8 *, s32);
-s32 *get_sound_group_list_heads(void);
+s32 *get_object_list_heads(void);
 extern u8 D_1096B0[];
 extern s32 gDefaultListHead;
 extern s32 gSoundGroupIndex;
@@ -34,7 +34,7 @@ SoundTaskNode *play_sound_at(void *position, s32 unusedParam, u16 soundId) {
     if (gSoundGroupIndex == -1) {
         node = create_task(gDefaultListHead, 0, 0, D_1096B0, 0x10);
     } else {
-        node = create_task(get_sound_group_list_heads()[gSoundGroupIndex], 0, 0, D_1096B0, 0x10);
+        node = create_task(get_object_list_heads()[gSoundGroupIndex], 0, 0, D_1096B0, 0x10);
     }
     data = &node->data;
     data->position = position;

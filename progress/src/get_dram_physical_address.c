@@ -15,15 +15,20 @@ typedef s32 M2C_UNK32;
 
 s32 func_80118480();                                /* extern */
 
-s32 get_dram_physical_address(s32 arg0) {
+/**
+ * Converts a KSEG0 (0x80000000-0x9FFFFFFF) or KSEG1 (0xA0000000-0xBFFFFFFF) virtual address to its
+ * DRAM physical address by masking off the segment bits (& 0x1FFFFFFF). Addresses outside those ranges
+ * fall through to the handwritten coprocessor-read helper func_80118480.
+ */
+s32 get_dram_physical_address(s32 virtualAddress) {
 
-    if (arg0 < 0) {
-        if ((u32) arg0 <= 0x9FFFFFFFU) {
-            return arg0 & 0x1FFFFFFF;
+    if (virtualAddress < 0) {
+        if ((u32) virtualAddress <= 0x9FFFFFFFU) {
+            return virtualAddress & 0x1FFFFFFF;
         }
         goto block_4;
     }
 block_4:
-    return ((u32) (arg0 + 0x60000000) <= 0x1FFFFFFFU) ? arg0 & 0x1FFFFFFF : func_80118480();
+    return ((u32) (virtualAddress + 0x60000000) <= 0x1FFFFFFFU) ? virtualAddress & 0x1FFFFFFF : func_80118480();
 }
 

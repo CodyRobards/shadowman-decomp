@@ -17,6 +17,10 @@ M2C_UNK unpack_archive_entry_sync(M2C_UNK, s32, s32, M2C_UNK *); /* extern */
 s32 asset_length();                                /* extern */
 extern M2C_UNK gEntryUnpackReplyQueue;
 
+/**
+ * Allocates a zeroed block sized by asset_length(archive, entryId) (pool 3), queues a synchronous
+ * unpack of that archive entry into it, and returns the buffer address.
+ */
 s32 alloc_and_unpack_archive_entry(s32 arg0, M2C_UNK arg1) {
     s32 temp_v0;
 

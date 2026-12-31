@@ -1,3 +1,8 @@
+/**
+ * Computes the Controller Pak (PFS) CRC-8 (polynomial 0x85, initial value 0) over 32 data bytes,
+ * followed by one extra zero byte that flushes the register. Used by osPfsRawRead/osPfsRawWrite and
+ * the controller motor on/off routines.
+ */
 s32 pfs_data_crc(u8 *arg0) {
     u8 crc = 0;
     s32 i;

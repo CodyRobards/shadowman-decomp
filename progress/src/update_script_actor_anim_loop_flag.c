@@ -34,7 +34,7 @@ typedef struct {
  *   previousAnimCounter (+0x60) animState->counter seen last tick
  *   animLooped          (+0x64) set when the counter wrapped (looping
  *                               animation) or flag bit 1 was set; read
- *                               back by func_8010D988's anim-done check */
+ *                               back by is_actor_wait_condition_met's anim-done check */
 typedef struct {
     u8 pad00[0x60];
     s32 previousAnimCounter;
