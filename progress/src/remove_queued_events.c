@@ -17,27 +17,34 @@ s32 set_interrupt_mask(s32);                             /* extern */
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
 
-void remove_queued_events(void *arg0, s32 arg1) {
-    s32 temp_s4;
-    void *temp_s1;
-    void *var_s0;
+/**
+ * Remove every timed event queued for a voice: with interrupts masked, walk the time-sorted list at
+ * queue+8; for each node whose event sound (+0x10) is voice, add the node's time delta (+8) to the
+ * next node's delta, unlink the node, and link it onto the queue's free list at +0. Restores the
+ * previous interrupt mask. Called when a sound voice ends so its pending decay/release/end events
+ * never fire.
+ */
+void remove_queued_events(void *queue, s32 voice) {
+    s32 savedInterruptMask;
+    void *next;
+    void *node;
 
-    temp_s4 = set_interrupt_mask(1);
-    var_s0 = M2C_FIELD(arg0, void **, 8);
-    if (var_s0 != NULL) {
+    savedInterruptMask = set_interrupt_mask(1);
+    node = M2C_FIELD(queue, void **, 8);
+    if (node != NULL) {
         __repair_rows: {
-            temp_s1 = M2C_FIELD(var_s0, void **, 0);
-            if (M2C_FIELD(var_s0, s32 *, 0x10) == arg1) {
-                if (temp_s1 != NULL) {
-                    M2C_FIELD(temp_s1, s32 *, 8) = (s32) (M2C_FIELD(temp_s1, s32 *, 8) + M2C_FIELD(var_s0, s32 *, 8));
+            next = M2C_FIELD(node, void **, 0);
+            if (M2C_FIELD(node, s32 *, 0x10) == voice) {
+                if (next != NULL) {
+                    M2C_FIELD(next, s32 *, 8) = (s32) (M2C_FIELD(next, s32 *, 8) + M2C_FIELD(node, s32 *, 8));
                 }
-                alUnlink(var_s0);
-                alLink(var_s0, arg0);
+                alUnlink(node);
+                alLink(node, queue);
             }
-            var_s0 = temp_s1;
+            node = next;
         }
-if (var_s0 != NULL) goto __repair_rows;
+if (node != NULL) goto __repair_rows;
     }
-    set_interrupt_mask(temp_s4);
+    set_interrupt_mask(savedInterruptMask);
 }
 

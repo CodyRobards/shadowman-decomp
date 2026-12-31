@@ -3,7 +3,7 @@ typedef struct { f32 x; f32 y; f32 z; } TrackedPoint23;
 typedef struct { u8 pad00[0x66]; u8 contactFlag; u8 pad67[0x15C - 0x67]; TrackedPoint23 previousPoint; } CameraShakeTracker23;
 typedef struct { u8 pad00[0x10C]; s32 motionPointTable; } ActorWithMotionPoints23;
 extern ActorWithMotionPoints23 *gActor;
-extern CameraShakeTracker23 *D_8007B0C0;
+extern CameraShakeTracker23 *gActorObject4;
 s32 shake_camera_on_segment_contact(TrackedPoint23 *, TrackedPoint23 *, f32);
 void transform_motion_point(s32, s32, MotionPointInput23 *, TrackedPoint23 *);
 
@@ -27,10 +27,10 @@ void update_tracked_motion_point_23_camera_shake(void) {
     localPoint.y = 0;
     localPoint.z = 0;
     transform_motion_point(gActor->motionPointTable, 0x17, &localPoint, &worldPoint);
-    if (D_8007B0C0->contactFlag == 0) {
-        if (shake_camera_on_segment_contact(&worldPoint, &D_8007B0C0->previousPoint, 15.000001f) & 0xFF) {
-            D_8007B0C0->contactFlag = 1;
+    if (gActorObject4->contactFlag == 0) {
+        if (shake_camera_on_segment_contact(&worldPoint, &gActorObject4->previousPoint, 15.000001f) & 0xFF) {
+            gActorObject4->contactFlag = 1;
         }
     }
-    D_8007B0C0->previousPoint = worldPoint;
+    gActorObject4->previousPoint = worldPoint;
 }

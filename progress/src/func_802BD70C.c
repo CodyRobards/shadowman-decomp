@@ -37,7 +37,7 @@ extern Model *gActiveModel;
 extern World gCameraMotion;
 extern Body gCamera;
 extern s32 D_8007BE5C;
-extern Plane *D_8007BE60;
+extern Plane *gCurrentContactPlane;
 extern Vec3f gExternalMotion;
 
 #define DOT(out, v, p) (*(out) = (v).x * (p)->x + (v).y * (p)->y + (v).z * (p)->z + (p)->d)
@@ -134,7 +134,7 @@ void func_802BD70C(s32 arg0, s32 arg1) {
                             gExternalMotion.z += 2.0f * push.z;
                         } else {
                             cls = obj->actor->cls;
-                            D_8007BE60 = plane;
+                            gCurrentContactPlane = plane;
                             D_8007BE5C = i;
                             touch = cls->touch;
                             gCameraSweep.entries[i].touched = 1;

@@ -12,7 +12,7 @@ s32 func_80242B40();
 s32 load_level_object_records();
 s32 func_80260E74();
 s32 init_viewports_and_camera_ranges();
-s32 func_80268840();
+s32 load_view_model();
 s32 init_level_gauge_state(f32, f32, f32, u8);
 s32 set_level_spawn_data();
 s32 flag_is_set();
@@ -50,7 +50,7 @@ extern char D_209F38[];
 extern char D_2C0674[];
 extern s32 gSystemFlags;
 extern s32 gActiveModelId;
-extern s32 D_800305A0;
+extern s32 gViewModelActive;
 extern s16 gFrameCounters;
 extern s32 gTextureEntries;
 extern s32 gObjectList;
@@ -73,10 +73,10 @@ void load_level(s32 levelId) {
     init_viewports_and_camera_ranges();
     refresh_view_camera_matrices(gMode1Camera);
     if (gLevels[levelId].unk10 == -1) {
-        D_800305A0 = 0;
+        gViewModelActive = 0;
     } else {
-        D_800305A0 = 1;
-        func_80268840(gLevels[levelId].unkC, gLevels[levelId].unk10, gLevels[levelId].unk12);
+        gViewModelActive = 1;
+        load_view_model(gLevels[levelId].unkC, gLevels[levelId].unk10, gLevels[levelId].unk12);
     }
     D_80075510 = func_80239174(D_80074BF0, 0, 0, D_2C0674, 0x20);
     init_level_gauge_state(236.0f, 160.0f, 64.0f, gLevels[levelId].unk9);

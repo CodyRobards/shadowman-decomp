@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK transform_motion_point(s32, M2C_UNK, s32 *, s32);    /* extern */
-M2C_UNK func_80278EA8();                            /* extern */
+M2C_UNK check_camera_shake_on_motion_segment();                            /* extern */
 extern void *gActor;
-extern s32 D_8007B0C0;
+extern s32 gActorObject4;
 
 void func_80278F50(void) {
     s32 sp10[3];
@@ -23,7 +23,7 @@ void func_80278F50(void) {
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = 0;
-    transform_motion_point(M2C_FIELD(gActor, const s32 *, 0x10C), 4, sp10, D_8007B0C0 + 0x150);
-    func_80278EA8();
+    transform_motion_point(M2C_FIELD(gActor, const s32 *, 0x10C), 4, sp10, gActorObject4 + 0x150);
+    check_camera_shake_on_motion_segment();
 }
 

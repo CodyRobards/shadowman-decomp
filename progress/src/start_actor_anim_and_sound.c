@@ -1,4 +1,3 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,41 +15,32 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void set_current_actor(char *); /* matched callee */
-void restore_current_actor(void); /* matched callee */
-s32 force_play_actor_anim(s32, s32); /* matched callee */
-s32 play_sound_at(s32, M2C_UNK, M2C_UNK);           /* extern */
-extern s32 gBody;
-extern void *gActor;
+void set_current_actor(char *);
+void restore_current_actor(void);
+s32 force_play_actor_anim(s32, s32);
+s32 play_sound_at(void *, s32, s32);
+extern ShadowmanActorBody *gBody;
+extern ShadowmanActorNode *gActor;
 
-typedef struct {
-    char pad0[0x40];
-    u8 m40;
-    char pad41[0x3];
-    s32 m44;
-    s32 m48;
-    char pad4C[0xE];
-    u16 m5A;
-    char pad5C[0x34];
-    s16 m90;
-    char pad92[0x12];
-    u16 mA4;
-    char padA6[0x62];
-    s32 m108;
-} Rec_func_80288E2C_D_8007AFF8;
-
-void start_actor_anim_and_sound(s8 *arg0) {
-    set_current_actor(arg0);
+/**
+ * Make the given actor the current actor, force animation 0xE, and arm
+ * its flags (flags44 bits 0x22088, flags48 bit 0x10) while clearing
+ * teleportHome. Plays the positional sound at the body position and
+ * stores its handle in the actor node; weapon 0x23 additionally sets
+ * teleportHome, flags44 bit 0x10000 and copies field5A into fieldA4.
+ * Restores the previous current actor before returning.
+ */
+void start_actor_anim_and_sound(char *actorBody) {
+    set_current_actor(actorBody);
     force_play_actor_anim(0xE, 0x64);
-    (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m90) = 0;
-    (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) = (s32) ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) | 0x22088);
-    (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m108) = play_sound_at(gBody + 0x24, 0x7F, -1);
-    if ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m40) == 0x23) {
-        (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m90) = 1;
-        (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) = (s32) ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m44) | 0x10000);
-        (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->mA4) = (u16) (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m5A);
+    gActor->teleportHome = 0;
+    gActor->flags44 |= 0x22088;
+    gActor->soundHandle = play_sound_at(gBody->position, 0x7F, -1);
+    if (gActor->weaponIndex == 0x23) {
+        gActor->teleportHome = 1;
+        gActor->flags44 |= 0x10000;
+        gActor->fieldA4 = gActor->field5A;
     }
-    (((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m48) = (s32) ((((Rec_func_80288E2C_D_8007AFF8 *) gActor)->m48) | 0x10);
+    gActor->flags48 |= 0x10;
     restore_current_actor();
 }
-

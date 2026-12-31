@@ -12,25 +12,44 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80239398();
-s32 func_80261408();
+void *create_task();
+s32 get_sound_group_list_heads();
 extern char D_10954C[];
-extern s32 D_8005EA0C;
+extern s32 gSoundGroupIndex;
 
-void func_80109870(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
-    void *temp_v0;
-    void *temp_v0_2;
+/* Positional-sound task payload, stored at task+8 in a 0x10-byte task node:
+ * the sound point it plays at, a zeroed word, the level author's sound
+ * parameter, and the sound id (0..0x1FE) plus its byte parameter. */
+typedef struct SoundTaskPayload {
+    void *point;
+    s16 field04;
+    s16 soundParam;
+    u8 pad08[4];
+    s16 soundId;
+    s8 soundParamByte;
+} SoundTaskPayload;
 
-    if (((u32) (arg1 & 0xFFFF) < 0x1FFU)) {
-        if ((arg0 != 0)) {
-            temp_v0 = func_80239398(*(s32 *)((D_8005EA0C * 4) + func_80261408()), 0, 0, D_10954C, 0x10);
-            M2C_FIELD(temp_v0, s32 *, 8) = arg0;
-            temp_v0_2 = temp_v0 + 8;
-            M2C_FIELD(temp_v0_2, s16 *, 4) = 0;
-            M2C_FIELD(temp_v0_2, s16 *, 6) = arg2;
-            M2C_FIELD(temp_v0_2, s16 *, 0xC) = arg1;
-            M2C_FIELD(temp_v0_2, s8 *, 0xE) = arg3;
+/**
+ * Queues a positional sound task for a level sound point. Called by
+ * load_level_sound_points for the randomly chosen sound of a type-1 point:
+ * if the sound id is in range and a point is given, a 0x10-byte task node
+ * (handler D_10954C) is appended to the current sound group's task list,
+ * holding the point, the sound id, and the point's two sound parameters.
+ * Does nothing for an out-of-range id or a missing point.
+ */
+void spawn_sound_task_at_point(void *point, s16 soundId, s16 soundParam, s8 soundParamByte) {
+    void *task;
+    SoundTaskPayload *payload;
+
+    if (((u32) (soundId & 0xFFFF) < 0x1FFU)) {
+        if ((point != 0)) {
+            task = create_task(*(s32 *)((gSoundGroupIndex * 4) + get_sound_group_list_heads()), 0, 0, D_10954C, 0x10);
+            payload = (SoundTaskPayload *)((s8 *)task + 8);
+            payload->point = point;
+            payload->field04 = 0;
+            payload->soundParam = soundParam;
+            payload->soundId = soundId;
+            payload->soundParamByte = soundParamByte;
         }
     }
 }
-

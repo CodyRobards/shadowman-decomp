@@ -16,25 +16,45 @@ M2C_UNK audio_assert_noop(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_102150;
 extern M2C_UNK D_102154;
 
-s32 synth_find_next_client(void *arg0, void **arg1) {
-    s32 var_s0;
-    void *var_a0;
+/* Synth driver state: head of the client list at +0, current sample count at +0x20. */
+typedef struct SynthClient {
+    struct SynthClient *next;
+    char pad4[0xC];
+    s32 samplesLeft;
+} SynthClient;
 
-    var_s0 = 0x7FFFFFFF;
-    if (M2C_FIELD(arg0, void **, 0) == NULL) {
+typedef struct {
+    SynthClient *firstClient;
+    char pad4[0x1C];
+    s32 curSamples;
+} SynthDriver;
+
+/**
+ * Finds the synth client that becomes due soonest: walks the client list
+ * from firstClient and keeps the player whose samplesLeft - curSamples
+ * is smallest, storing it in *nextClientOut. Returns that player's
+ * samplesLeft (for the caller's paramSamples). An empty list trips the
+ * audio assert (line 0x133) and the return then reads through NULL+0x10,
+ * as in the original.
+ */
+s32 synth_find_next_client(SynthDriver *synth, SynthClient **nextClientOut) {
+    s32 bestDelta;
+    SynthClient *player;
+
+    bestDelta = 0x7FFFFFFF;
+    if (synth->firstClient == NULL) {
         audio_assert_noop(&D_102150, &D_102154, 0x133);
     }
-    *arg1 = NULL;
-    var_a0 = M2C_FIELD(arg0, void **, 0);
-    if (var_a0 != NULL) {
+    *nextClientOut = NULL;
+    player = synth->firstClient;
+    if (player != NULL) {
         do {
-            if ((M2C_FIELD(var_a0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20)) < var_s0) {
-                *arg1 = var_a0;
-                var_s0 = M2C_FIELD(var_a0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20);
+            if ((player->samplesLeft - synth->curSamples) < bestDelta) {
+                *nextClientOut = player;
+                bestDelta = player->samplesLeft - synth->curSamples;
             }
-            var_a0 = M2C_FIELD(var_a0, void **, 0);
-        } while (var_a0 != NULL);
+            player = player->next;
+        } while (player != NULL);
     }
-    return M2C_FIELD(*arg1, s32 *, 0x10);
+    return (*nextClientOut)->samplesLeft;
 }
-

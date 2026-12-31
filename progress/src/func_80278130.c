@@ -113,7 +113,7 @@ extern s16 D_8004EC28;
 extern void *D_8004EC88[];
 extern u8 D_80031460[];
 extern Actor *gActor;
-extern ActorObj *D_8007B0C0;
+extern ActorObj *gActorObject4;
 extern Row209890 gLevels[];
 extern s32 gLevelId;
 extern u8 gFrameCounters[];
@@ -168,7 +168,7 @@ void func_80278130(void)
         ((ActorObj *)temp_v0)->field40 = D_800273F2;
         ((ActorObj *)temp_v0)->field48 = gType4SecondTableCount;
         *(f32 *)((u8 *)temp_v0 + 0x20) = *(f32 *)0x214310;
-        D_8007B0C0 = temp_v0;
+        gActorObject4 = temp_v0;
         if (D_8004EC80[4] == 0) {
             if (D_8004EC28 == -1) {
                 return;
@@ -178,7 +178,7 @@ void func_80278130(void)
             gActor->flags &= ~0x10;
             gActor->flags &= 0xFFFBFFFF;
             set_actor_state(2);
-            D_8007B0C0->field28 = find_nearest_visible_node((u8 *)gBody + 0x24, 2000.0f);
+            gActorObject4->field28 = find_nearest_visible_node((u8 *)gBody + 0x24, 2000.0f);
         }
         gActor->flags &= ~0x10;
         update_actor_ground_contact();
@@ -191,10 +191,10 @@ void func_80278130(void)
         }
         get_actor_yaw_difference();
         if (gActor->mode != 1) {
-            func_8010C0E8(D_8007B0C0);
-            update_script_actor_line_of_sight_yaw(D_8007B0C0);
+            func_8010C0E8(gActorObject4);
+            update_script_actor_line_of_sight_yaw(gActorObject4);
         }
-        update_weapon_model_sequence(D_8007B0C0);
+        update_weapon_model_sequence(gActorObject4);
         temp_a1 = gActor->mode;
         if (temp_a1 == 0 || temp_a1 == 0xE) {
             goto dispatch;
@@ -204,31 +204,31 @@ void func_80278130(void)
         }
         temp_v0_2 = find_entry_at_body_by_kind(4);
         if ((temp_v0_2 & 0xFFFF) != 0xFFFF && gActor->mode != 0x14) {
-            D_8007B0C0->field2C = temp_v0_2;
-            D_8007B0C0->field140 = 0;
+            gActorObject4->field2C = temp_v0_2;
+            gActorObject4->field140 = 0;
             set_actor_state(0x14);
         }
-        if (D_8007B0C0->field138 != 0) {
-            temp_a1_2 = D_8007B0C0->field104;
+        if (gActorObject4->field138 != 0) {
+            temp_a1_2 = gActorObject4->field104;
             if (*(void **)((u8 *)temp_a1_2 + 0x0C) != D_800317B8) {
-                if (temp_a1_2 != (void *)((u8 *)D_8007B0C0 + 0x74)) {
-                    func_8010D1A0(D_8007B0C0);
-                    func_8010D13C(D_8007B0C0, (u8 *)D_8007B0C0 + 0xBC, D_800317B8);
+                if (temp_a1_2 != (void *)((u8 *)gActorObject4 + 0x74)) {
+                    func_8010D1A0(gActorObject4);
+                    func_8010D13C(gActorObject4, (u8 *)gActorObject4 + 0xBC, D_800317B8);
                 }
             }
         }
-        if (D_8007B0C0->field128 == 0) {
-            temp_a0 = D_8007B0C0->field12C;
+        if (gActorObject4->field128 == 0) {
+            temp_a0 = gActorObject4->field12C;
             if (temp_a0 < 0x4B0) {
-                D_8007B0C0->field12C = temp_a0 + *(s32 *)(((u8 *)&gFrameTicks));
+                gActorObject4->field12C = temp_a0 + *(s32 *)(((u8 *)&gFrameTicks));
             } else {
-                D_8007B0C0->field128 = 1;
+                gActorObject4->field128 = 1;
             }
         }
         if (D_8004EC88[0] == gBody || D_8004EC88[1] == gBody) {
-            if (D_8007B0C0->field104 != (void *)((u8 *)D_8007B0C0 + 0x74)) {
-                temp_v1_3 = D_8007B0C0->field13E + D_80052776;
-                D_8007B0C0->field13E = temp_v1_3;
+            if (gActorObject4->field104 != (void *)((u8 *)gActorObject4 + 0x74)) {
+                temp_v1_3 = gActorObject4->field13E + D_80052776;
+                gActorObject4->field13E = temp_v1_3;
                 if ((temp_v1_3 & 0xFFFF) >= 0x29) {
                     var_a1 = &D_80031730;
                     sp88 = 0;
@@ -240,17 +240,17 @@ void func_80278130(void)
                         var_a1 = D_800315E4;
                         append_candidate_entry(sp38, var_a1, &sp88);
                     }
-                    temp_v0_3 = pick_random_candidate_entry(D_8007B0C0, sp38, sp88);
+                    temp_v0_3 = pick_random_candidate_entry(gActorObject4, sp38, sp88);
                     if (temp_v0_3 != 0) {
-                        if (*(void **)((u8 *)D_8007B0C0->field104 + 0x0C) != temp_v0_3) {
-                            func_8010D1A0(D_8007B0C0);
-                            func_8010D13C(D_8007B0C0, (u8 *)D_8007B0C0 + 0xBC, temp_v0_3);
+                        if (*(void **)((u8 *)gActorObject4->field104 + 0x0C) != temp_v0_3) {
+                            func_8010D1A0(gActorObject4);
+                            func_8010D13C(gActorObject4, (u8 *)gActorObject4 + 0xBC, temp_v0_3);
                         }
                     }
                 }
             }
         } else {
-            D_8007B0C0->field13E = 0;
+            gActorObject4->field13E = 0;
         }
 
 dispatch:
@@ -263,10 +263,10 @@ case0_lbl:
             if (flag_is_set(0x82) != 0) {
                 return;
             }
-            if (D_8007B0C0->field5C == 0) {
-                transform_motion_point(gActor->field10C, D_8007B0C0->field65, origin, transformed);
+            if (gActorObject4->field5C == 0) {
+                transform_motion_point(gActor->field10C, gActorObject4->field65, origin, transformed);
                 spawn_object(transformed, (u8 *)gBody + 0x18, 0x14, 0, 0, D_203D80);
-                D_8007B0C0->field5C = 1;
+                gActorObject4->field5C = 1;
             }
             return;
 case1_lbl:
@@ -314,32 +314,32 @@ case3_lbl:
             return;
 case4_lbl:
             gActor->flags &= ~0x8000;
-            func_8010D9EC(D_8007B0C0->field104, D_8007B0C0);
+            func_8010D9EC(gActorObject4->field104, gActorObject4);
             goto dispatch_end;
 case5_lbl:
-            if (D_8007B0C0->field54 == 0) {
-                D_8007B0C0->field54 = 1;
-                D_8007B0C0->field4E = 0;
-                D_8007B0C0->field52 = 0;
+            if (gActorObject4->field54 == 0) {
+                gActorObject4->field54 = 1;
+                gActorObject4->field4E = 0;
+                gActorObject4->field52 = 0;
             }
             play_random_actor_anim_until_done(2, D_800313F0, 2);
-            D_8007B0C0->field5D = 1;
+            gActorObject4->field5D = 1;
             goto dispatch_end;
 case6_lbl:
-            switch (D_8007B0C0->field140) {
+            switch (gActorObject4->field140) {
             case 0:
-                D_8007B0C0->field28 = -3;
-                D_8007B0C0->field140++;
+                gActorObject4->field28 = -3;
+                gActorObject4->field140++;
                 /* fall through */
             case 1:
-                play_script_actor_animation(D_8007B0C0, *(u16 *)((u8 *)D_8007B0C0->field68 + 2));
-                if ((steer_actor_toward_goal(D_8007B0C0) & 0xFF) != 0) {
-                    D_8007B0C0->field140++;
+                play_script_actor_animation(gActorObject4, *(u16 *)((u8 *)gActorObject4->field68 + 2));
+                if ((steer_actor_toward_goal(gActorObject4) & 0xFF) != 0) {
+                    gActorObject4->field140++;
                 }
                 break;
             case 2:
-                if (D_8007B0C0->field01 == 0) {
-                    play_script_actor_animation(D_8007B0C0, 8);
+                if (gActorObject4->field01 == 0) {
+                    play_script_actor_animation(gActorObject4, 8);
                 } else {
                     set_actor_state(2);
                 }
@@ -354,8 +354,8 @@ default_lbl:
             set_actor_state(2);
         }
 dispatch_end:
-        func_8010E7D8(D_8007B0C0, D_8003188C);
-        advance_actor_body_along_vector(gActor, D_8007B0C0);
+        func_8010E7D8(gActorObject4, D_8003188C);
+        advance_actor_body_along_vector(gActor, gActorObject4);
         D_8004EC88[0] = 0;
         D_8004EC88[1] = 0;
     }

@@ -19,7 +19,7 @@ void func_8027006C(void);
 extern ActorInitGlobals gObjectTypeTable;
 extern CurrentActor *gActor;
 extern ActorInitFlags D_8007AFE0;
-extern ActorObject4 *D_8007B0C0;
+extern ActorObject4 *gActorObject4;
 extern s16 D_8004EC28;
 extern u8 D_8004EC84;
 extern s32 D_8007B018[];
@@ -34,7 +34,7 @@ extern ActorVec3f D_8007B0D8;
  * actor's unk10C sub-object in the init globals, forces animation 0xF,
  * sets the actor flags, allocates the 0x168-byte zeroed object (its address
  * is stored split across the actor's unk92/unk94 halves), marks it type 4
- * and stores it in D_8007B0C0, switches the actor to state 2, loads weapons
+ * and stores it in gActorObject4, switches the actor to state 2, loads weapons
  * 0x2E and 7 into the body, then fills in the object's table pointers and
  * weapon/animation bytes, copies the body's two vectors (with the +0x24 one
  * first overwritten from the ROM vector at 0x21436C) into the D_8007B0C8 /
@@ -53,7 +53,7 @@ void init_actor_object4(s32 body) {
     allocAddr = memBlockAllocZeroed(0x168, 2, 0);
     gActor->unk94 = allocAddr;
     gActor->unk92 = allocAddr >> 16;
-    D_8007B0C0 = obj = (ActorObject4 *)make_pointer_from_halves(gActor->unk94, gActor->unk92);
+    gActorObject4 = obj = (ActorObject4 *)make_pointer_from_halves(gActor->unk94, gActor->unk92);
     obj->unk0 = 4;
     D_8004EC28 = -1;
     D_8004EC84 = 0;

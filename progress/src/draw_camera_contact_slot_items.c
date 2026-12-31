@@ -8,7 +8,7 @@ typedef struct { Bank *bank; Holder *holder; Ref *ref; } Slot;
 typedef struct { s32 active; u8 pad4[0x12]; s16 count; s32 pad18; Slot slots[5]; } Group;
 extern Group gContacts[];
 extern s32 D_8007BE5C;
-extern s32 D_8007BE60;
+extern s32 gCurrentContactPlane;
 
 /**
  * Iterates the active camera-contact groups and their slots; for each kind-2 item with a draw
@@ -39,7 +39,7 @@ void draw_camera_contact_slot_items(void) {
                     if (item != NULL && item->kind == 2) {
                         ops = item->ops;
                       if (ops->draw != NULL) {
-                        D_8007BE60 = bank->base + group->slots[slotIndex].ref->index * 0x10;
+                        gCurrentContactPlane = bank->base + group->slots[slotIndex].ref->index * 0x10;
                         D_8007BE5C = groupIndex;
                         ops->draw(holder->item);
                       }

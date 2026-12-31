@@ -32,13 +32,13 @@ typedef struct
 extern s32 gLoadedObject;
 extern s32 gActiveModelId;
 extern s32 gViewSectorIndex;
-extern s32 D_800305A0;
+extern s32 gViewModelActive;
 extern GfxDLPair *gDisplayListPosLayer0;
 extern s32 gViewSectorIndex;
 extern LevelSectorFlags *gCurrentLevel;
 extern s32 gObjectList;
 extern u8 *gView;
-extern ViewDrawState D_80075610;
+extern ViewDrawState gViewModelState;
 extern u8 gFreezeUpdates;
 extern f32 D_20E1D4;
 void set_active_model(s32, s32, s32);
@@ -57,8 +57,8 @@ void pop_view_matrix(void *);
  * model, finds the view object's level sector and checks its bit in the
  * level's sector flags, builds a 4x4 float matrix from the view matrix and
  * converts it to fixed point, emits display-list commands around setting
- * up D_80075610 from the view position (advancing its unk1C field by a ROM
- * float constant), combines the view matrix into D_80075610's matrix, draws
+ * up gViewModelState from the view position (advancing its unk1C field by a ROM
+ * float constant), combines the view matrix into gViewModelState's matrix, draws
  * the model with that matrix, then pops the view matrix and emits the
  * closing display-list commands.
  */
@@ -66,7 +66,7 @@ void draw_view_model(void)
 {
   f32 mf[4][4];
   void *fixedMatrix;
-  if ((D_800305A0 != 0) && (gFreezeUpdates == 0))
+  if ((gViewModelActive != 0) && (gFreezeUpdates == 0))
   {
     set_active_model(gObjectList, gActiveModelId, 0);
     gViewSectorIndex = get_sector_at_point(gView);
@@ -80,15 +80,15 @@ void draw_view_model(void)
           convert_float_matrix_to_fixed(mf, fixedMatrix);
           GCMD(0xD9FFFFFF, 0x200004);
           GCMD(0xE200001C, 0x0F0A4000);
-          D_80075610.x = ((ViewObject *) gView)->x;
-          D_80075610.y = ((ViewObject *) gView)->y;
-          D_80075610.z = ((ViewObject *) gView)->z;
-          D_80075610.unk1C += *((f32 *) 0x20E1D4);
-          update_object_rotation_matrix(&D_80075610);
+          gViewModelState.x = ((ViewObject *) gView)->x;
+          gViewModelState.y = ((ViewObject *) gView)->y;
+          gViewModelState.z = ((ViewObject *) gView)->z;
+          gViewModelState.unk1C += *((f32 *) 0x20E1D4);
+          update_object_rotation_matrix(&gViewModelState);
           push_view_matrix(gView + 0x3C);
-          multiply_3x4_matrices(gView + 0x3C, D_80075610.matrix, gView + 0x3C);
-          gLoadedObject = D_80075610.unk80;
-          draw_model_with_view_matrix(&D_80075610, 1);
+          multiply_3x4_matrices(gView + 0x3C, gViewModelState.matrix, gView + 0x3C);
+          gLoadedObject = gViewModelState.unk80;
+          draw_model_with_view_matrix(&gViewModelState, 1);
           pop_view_matrix(gView + 0x3C);
           GCMD(0xE7000000, 0);
           GCMD(0xD9FFFFFF, 1);
