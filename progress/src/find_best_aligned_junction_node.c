@@ -4,11 +4,11 @@ typedef struct { u8 pad0[0x18]; Vec3 rot; Vec3 pos; } Actor;
 extern PathNode *gNodes;
 extern Actor *gBody;
 f32 yaw_between_points(Vec3 *, Vec3 *);
-s32 func_80292588(s32);
+s32 count_node_links(s32);
 f32 fabsf(f32);
 /**
  * Walks node's unmasked links (up to 4); for each neighbour that is a junction (degree >= 2 via
- * func_80292588), computes the absolute yaw difference from the body's facing, normalised to 0..180
+ * count_node_links), computes the absolute yaw difference from the body's facing, normalised to 0..180
  * degrees, and keeps the smallest. Returns that neighbour id, or node itself if none qualifies.
  */
 s32 find_best_aligned_junction_node(s32 arg0) {
@@ -35,7 +35,7 @@ s32 find_best_aligned_junction_node(s32 arg0) {
             if (yawDiff > 180.0f) {
                 yawDiff = fabsf(yawDiff - 360.0f);
             }
-            if (func_80292588(n) >= 2 && yawDiff <= bestAngle) {
+            if (count_node_links(n) >= 2 && yawDiff <= bestAngle) {
                 best = n;
                 bestAngle = fabsf(yawDiff);
             }

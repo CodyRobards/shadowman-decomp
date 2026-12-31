@@ -1,18 +1,35 @@
-typedef struct { int a; int key; int c; int val; } Ent;
-extern int D_8002D56C[];
-extern Ent gActorSlots[];
+/* One 16-byte current-actor slot in gActorSlots: the actor id it is
+ * registered under and the value stored for that id. */
+typedef struct {
+    s32 unk00;
+    s32 actorId;
+    s32 unk08;
+    s32 value;
+} ActorSlotEntry;
 
-int lookup_current_actor_slot_value(int arg0) {
-    int r = 0;
-    int i = 0;
-    Ent *base = gActorSlots;
-    int *p = D_8002D56C;
+extern s32 gCurrentActorSlotIndices[];
+extern ActorSlotEntry gActorSlots[];
+
+/**
+ * Looks up soughtId among the two current actor slots listed in
+ * gCurrentActorSlotIndices and returns the matching slot's value.
+ * Returns 0 if neither slot has that actor id (a matching slot whose
+ * value is 0 is indistinguishable from no match).
+ */
+s32 lookup_current_actor_slot_value(s32 soughtId) {
+    s32 value = 0;
+    s32 slotIndex = 0;
+    ActorSlotEntry *slotsBase = gActorSlots;
+    s32 *indexPtr = gCurrentActorSlotIndices;
+    ActorSlotEntry *entry;
+
     do {
-        Ent *e = (Ent *)((*p << 4) + (int)base);
-        i++;
-        if (e->key == arg0) r = e->val;
-        p++;
-    } while (i < 2 && r == 0);
-    return r;
+        entry = (ActorSlotEntry *)((*indexPtr << 4) + (s32)slotsBase);
+        slotIndex++;
+        if (entry->actorId == soughtId) {
+            value = entry->value;
+        }
+        indexPtr++;
+    } while (slotIndex < 2 && value == 0);
+    return value;
 }
-

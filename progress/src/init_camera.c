@@ -81,7 +81,7 @@ void *memBlockAllocZeroed(s32, s32, s32);
 s32 lookup_texture_entry(void *, s16);
 void update_object_rotation_matrix(Instance *);
 void evaluate_animation_set(Instance *, Anim *);
-void func_8023DCBC(void *);
+void register_object_records_in_texture_table(void *);
 void start_motion(Instance *, Anim *, s32, s32, s32, s32);
 void clone_array_from_model_to_motion(Model *, Anim *);
 u8 task_is_active(s32);
@@ -113,7 +113,7 @@ void init_camera(void)
     gObjectTypeTable.mC = &gCameraMotion;
     gObjectTypeTable.m1C = &gCamera;
     gObjectTypeTable.m20 = &gCameraMotion;
-    func_8023DCBC(D_800374B4);
+    register_object_records_in_texture_table(D_800374B4);
     gAltViewActive = 0;
     gCamera.anim = &gCameraMotion;
     gCameraMotion.m30 = gCameraMotionTable;

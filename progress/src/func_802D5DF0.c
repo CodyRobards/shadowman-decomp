@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802290C4(s32 *, M2C_UNK *);            /* extern */
+M2C_UNK get_sound_position_scaled(s32 *, M2C_UNK *);            /* extern */
 extern s32 gWavePlaybackPosition;
 
 void func_802D5DF0(void) {
@@ -20,7 +20,7 @@ void func_802D5DF0(void) {
     M2C_UNK sp10;
 
     __base_D_8007C8F4 = &gWavePlaybackPosition;
-    func_802290C4(__base_D_8007C8F4, &sp10);
+    get_sound_position_scaled(__base_D_8007C8F4, &sp10);
     (*__base_D_8007C8F4) *= 0xA;
 }
 

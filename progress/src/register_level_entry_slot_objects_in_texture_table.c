@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023DCBC();
+s32 register_object_records_in_texture_table();
 extern s32 D_8007DA70;
 
-void func_802D6260(void) {
+void register_level_entry_slot_objects_in_texture_table(void) {
     char *var_s0;
     s32 temp_a0;
     s32 var_s1;
@@ -26,7 +26,7 @@ void func_802D6260(void) {
         temp_a0 = *(s32 *)var_s0;
         var_s1 += 1;
         if (temp_a0 != 0) {
-            func_8023DCBC(temp_a0);
+            register_object_records_in_texture_table(temp_a0);
         }
         var_s0 += 4;
     } while (var_s1 < 0x14);

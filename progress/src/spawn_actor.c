@@ -91,7 +91,7 @@ Obj2830 *alloc_object(void);
 void *lookup_remap_index_source(s32, s32);
 void remap_shape_indices(void *, void *);
 void evaluate_animation_set(void *, void *);
-void func_8023DCBC(void *);
+void register_object_records_in_texture_table(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void compute_model_bounding_center(void *, void *);
 s32 *func_80261418(void);
@@ -208,7 +208,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
             D_8007B018[gWeaponInfo[type].unk68] = read_streamed_entry_table(gGameArchive, gWeaponInfo[type].unk68 + 0x36);
             load_stream_entry_tables(gGameArchive, gWeaponInfo[type].unk66, D_8007B018[gWeaponInfo[type].unk68], D_212038[type], model);
         }
-        func_8023DCBC(model);
+        register_object_records_in_texture_table(model);
         anim = D_8007AFB0->unk10C = memBlockAllocZeroed(sizeof(Anim2830), 2, 0);
         anim->unk30 = D_8007B018[gWeaponInfo[type].unk68];
         anim->unk34 = model;

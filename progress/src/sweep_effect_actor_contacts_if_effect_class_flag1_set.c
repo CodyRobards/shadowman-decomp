@@ -16,10 +16,17 @@ M2C_UNK for_each_object(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_2A706C;
 extern void *gCurEffectClass;
 
-void func_802B7028(void *arg0) {
+/**
+ * Effect-class gate for one object: indexes the current effect-class table (0x50-byte entries at
+ * *(gCurEffectClass + 8)) by the object's word at +0x44, and if that entry's byte at +0x30 has bit 0
+ * set, walks the team's objects via for_each_object with sweep_effect_actor_contacts as the callback.
+ * Called through a callback table; neighbouring helpers gate on other bits or check an extra object
+ * byte.
+ */
+void sweep_effect_actor_contacts_if_effect_class_flag1_set(void *object) {
 char *__repair_addr;
 
-__repair_addr = (char *)(((M2C_FIELD(arg0, s32 *, 0x44) * 0x50) + M2C_FIELD(gCurEffectClass, s32 *, 8)));
+__repair_addr = (char *)(((M2C_FIELD(object, s32 *, 0x44) * 0x50) + M2C_FIELD(gCurEffectClass, s32 *, 8)));
 
     if (M2C_FIELD(__repair_addr, u8 *, 0x30) & 1) {
         for_each_object(&D_2A706C);

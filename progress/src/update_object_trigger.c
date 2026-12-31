@@ -32,7 +32,7 @@ s32 get_state_value();
 s32 call_effect_channel_handler();
 s32 set_flag();
 s32 flag_is_set();
-s32 func_802A2C1C();
+s32 spawn_activation_burst_particle();
 s32 clear_slot_actors();
 extern u8 D_203AEC[];
 extern s32 gInputPressed;
@@ -132,7 +132,7 @@ void update_object_trigger(Arg *ctx)
                 call_effect_channel_handler(8, -0x64);
                 call_effect_channel_handler(0, 0x3E8);
                 call_effect_channel_handler(1, 0x2710);
-                func_802A2C1C(&obj->unk24);
+                spawn_activation_burst_particle(&obj->unk24);
                 clear_slot_actors(1);
                 queue_sound(0x54, 0x3F, 0x7FFF);
                 playSound(0x17A, &camera->unk24, 0);

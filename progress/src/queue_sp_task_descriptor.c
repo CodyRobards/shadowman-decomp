@@ -1,7 +1,7 @@
 extern char gSpTaskState[];
 extern void *D_8004AEC0;
 
-void func_80105EE8(void *arg0) {
+void queue_sp_task_descriptor(void *arg0) {
     s32 *hdr;
     s32 type;
     void **base;

@@ -1,26 +1,23 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern char gLevels[];
+/* One gLevels record (0x34 bytes); only the s16 at +8 is read here. */
+typedef struct {
+    u8 pad00[8];
+    s16 field08;
+    u8 pad0A[0x34 - 0x0A];
+} LevelRecord;
+extern LevelRecord gLevels[];
 extern s32 gLevelId;
 
-s16 maybe_increment_id_for_current_level(s16 arg0) {
-    char *__base_D_209890;
-    __base_D_209890 = gLevels;
-    if (M2C_FIELD(((gLevelId * 0x34) + __base_D_209890), s16 *, 8) == 0) {
-        return arg0;
+/**
+ * Return id, or id + 1 when the current level record says so.
+ *
+ * If the s16 at +8 of gLevels[gLevelId] is zero the id is returned
+ * unchanged; otherwise id + 1 is returned. One of the small id-adjustment
+ * helpers in this segment (next to get_camera_contact_sound_id), reached
+ * through a table rather than called directly.
+ */
+s16 maybe_increment_id_for_current_level(s16 id) {
+    if (gLevels[gLevelId].field08 == 0) {
+        return id;
     }
-    return (s16) (arg0 + 1);
+    return (s16)(id + 1);
 }
-

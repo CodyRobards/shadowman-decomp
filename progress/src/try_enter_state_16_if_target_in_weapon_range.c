@@ -1,23 +1,24 @@
-/* adapted from matched code */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-s32 func_80272144(f32, s32);
-extern u8 D_212078[];
-extern void *D_8007AFF8;
-s32 func_80280F60(void) {
-    u8 *__base_D_212078;
-    s32 result;
-    __base_D_212078 = D_212078;
-    result = func_80272144(M2C_FIELD(((M2C_FIELD(D_8007AFF8, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10), 0x16);
-    return (result & 0xFF) != 0;
+s32 set_actor_state_if_target_in_range(f32, s32);
+
+/* One 0x6C-byte weapon entry in gWeaponInfo; only the attack range used here. */
+typedef struct {
+    u8 pad00[0x10];
+    f32 range;
+    u8 pad14[0x6C - 0x14];
+} State16WeaponInfo;
+
+extern State16WeaponInfo gWeaponInfo[];
+extern ShadowmanActorNode *gActor;
+
+/**
+ * If the current actor's target is within the current weapon's range
+ * (the range field of the gWeaponInfo entry selected by the actor's
+ * weapon index), enter actor state 0x16 and return 1; otherwise
+ * return 0 without changing state.
+ */
+s32 try_enter_state_16_if_target_in_weapon_range(void) {
+    s32 enteredState;
+
+    enteredState = set_actor_state_if_target_in_range(gWeaponInfo[gActor->weaponIndex].range, 0x16);
+    return (enteredState & 0xFF) != 0;
 }

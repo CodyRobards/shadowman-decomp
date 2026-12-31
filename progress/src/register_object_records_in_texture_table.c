@@ -12,18 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK set_flag(M2C_UNK);                     /* extern */
-s32 flag_is_set(M2C_UNK);                         /* extern */
-extern f32 gTransitionRadiusSq;
+s32 ensure_obj_registered_in_texture_table();
 
-s32 func_802D39F8(void) {
+void register_object_records_in_texture_table(s32 *arg0) {
+    char *var_s0;
 
-    if (flag_is_set(0x8B) == 0) {
-        if (gTransitionRadiusSq == *(f32 *)0x21A090) {
-            set_flag(0x8B);
-            return 1;
-        }
+    var_s0 = arg0;
+    if (*(s32 *)var_s0 != 0) {
+        do {
+            ensure_obj_registered_in_texture_table(var_s0);
+            var_s0 += 0xC;
+        } while (*(s32 *)var_s0 != 0);
     }
-    return 0;
 }
 

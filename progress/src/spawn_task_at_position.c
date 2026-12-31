@@ -24,7 +24,7 @@ typedef struct { unsigned char pad_0[12]; short field_C; short field_E; short fi
  * object pointer at +0x14), and appends it with create_task to the list headed by D_8002D498 - the
  * area-kind list that find_entry_at_body_by_kind matches on the kind at +0x10 and returns the value at
  * +0xC from, and find_nearest_object probes by the position at +0. Always returns 1. Called by
- * func_8026194C with a position built from an object record's fields.
+ * spawn_area_task_from_object_record with a position built from an object record's fields.
  */
 s32 spawn_task_at_position(void *position, s32 value, s32 kind, s16 auxValue) {
     void *taskRecord;

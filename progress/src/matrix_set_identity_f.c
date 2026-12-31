@@ -1,31 +1,35 @@
 /* adapted from similar verified C in guMtxIdentF in PENNY RACERS (matched), with its names changed by decompdecomp */
 /* identical to matrix_set_identity_f in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void matrix_set_identity_f(s32 *arg0)
+/**
+ * Sets a 4x4 float matrix (16 words) to the identity: diagonal entries get 1.0f (loaded from the ROM
+ * constant at 0x00102458) and every off-diagonal entry gets 0.
+ */
+void matrix_set_identity_f(s32 *matrix)
 {
-  s32 i;
-  s32 j;
-  s32 *p;
-  s32 *diag;
+  s32 row;
+  s32 col;
+  s32 *entry;
+  s32 *diagonalEntry;
   f32 one;
 
-  i = 0;
+  row = 0;
   one = *(f32 *)0x00102458;
-  diag = arg0;
+  diagonalEntry = matrix;
   do {
-    j = 0;
-    p = arg0;
+    col = 0;
+    entry = matrix;
     do {
-      if (i == j) {
-        *(f32 *)diag = one;
+      if (row == col) {
+        *(f32 *)diagonalEntry = one;
       } else {
-        *p = 0;
+        *entry = 0;
       }
-      j++;
-      p++;
-    } while (j < 4);
-    diag += 5;
-    i++;
-    arg0 += 4;
-  } while (i < 4);
+      col++;
+      entry++;
+    } while (col < 4);
+    diagonalEntry += 5;
+    row++;
+    matrix += 4;
+  } while (row < 4);
 }
 

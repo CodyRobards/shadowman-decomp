@@ -3,7 +3,7 @@ s32 sweep_texture_slots();
 s32 init_camera_for_new_scene();
 s32 load_level_script_asset();
 s32 resolve_anim_track_references();
-s32 func_802D6260();
+s32 register_level_entry_slot_objects_in_texture_table();
 extern s32 gCurrentActorIndex;
 extern s32 D_80045B64[];
 extern char gLevelArchive[];
@@ -33,7 +33,7 @@ typedef struct {
  * callback. If the callback returns 1: clears the 0x14 entries in
  * D_8007DA70, loads the entry's script asset, attaches its anim tracks,
  * records the current actor index, initialises the camera for the new
- * scene and clears the pending flag. func_802D6260 always runs afterwards.
+ * scene and clears the pending flag. register_level_entry_slot_objects_in_texture_table always runs afterwards.
  */
 void start_level_entry(s32 entryIndex) {
     LevelScriptEntry *entry;
@@ -68,7 +68,7 @@ void start_level_entry(s32 entryIndex) {
                     init_camera_for_new_scene();
                     gLevelEntryPending = 0;
                 }
-                func_802D6260();
+                register_level_entry_slot_objects_in_texture_table();
             }
         }
     }

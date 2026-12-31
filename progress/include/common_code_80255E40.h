@@ -200,3 +200,19 @@ struct FlaggedCallbackObject {
     u8 pad04[0x14];
     s32 flags;
 };
+
+/* Object record handed to the spawn-from-record behaviour handlers
+ * (spawn_area_task_from_object_record, and its neighbour
+ * set_active_model_and_spawn_queued_task, which reads the same
+ * position at +4/+8/+0xC and object id at +0x24):
+ *   valueSource first word is a pointer; its first u16 is passed as
+ *               the spawned task's value (+0xC of the task record)
+ *   position    world position triple copied into the spawn call
+ *   auxValue    s16 at +0x24 (the neighbour handler's object id),
+ *               passed as the task's aux value */
+typedef struct S_func_8026194C_arg0 {
+    u16 *valueSource;
+    f32 position[3];
+    u8 pad10[0x14];
+    s16 auxValue;
+} S_func_8026194C_arg0;

@@ -10,17 +10,23 @@ typedef struct H {
 } H;
 extern u8 gButtonCodeToggleFlags;
 
-N *move_menu_selection_to_prev_item(H *arg0, N *arg1) {
+/**
+ * Moves the menu selection to the previous item: if the current item has flag 0x40 the selection
+ * stays, otherwise it follows the item's next link (+0x34), wrapping from the end of the list back to
+ * the head item (menu->first). Items with flag 0x100 are skipped unless gButtonCodeToggleFlags is set.
+ * Called by update_and_draw_menu when the up/prev pad button is pressed.
+ */
+N *move_menu_selection_to_prev_item(H *menu, N *currentItem) {
     for (;;) {
-        if (arg1->flags & 0x40) {
-            return arg1;
+        if (currentItem->flags & 0x40) {
+            return currentItem;
         }
-        arg1 = arg1->next;
-        if (arg1 == NULL) {
-            arg1 = arg0->first;
+        currentItem = currentItem->next;
+        if (currentItem == NULL) {
+            currentItem = menu->first;
         }
-        if (!(arg1->flags & 0x100) || gButtonCodeToggleFlags != 0) {
-            return arg1;
+        if (!(currentItem->flags & 0x100) || gButtonCodeToggleFlags != 0) {
+            return currentItem;
         }
     }
 }

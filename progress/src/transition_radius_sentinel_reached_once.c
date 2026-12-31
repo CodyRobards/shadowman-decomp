@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8002D174;
-extern f32 D_8002D178;
-extern s32 D_8005277C;
+M2C_UNK set_flag(M2C_UNK);                     /* extern */
+s32 flag_is_set(M2C_UNK);                         /* extern */
+extern f32 gTransitionRadiusSq;
 
-void func_802290C4(s32 *arg0) {
-    f64 var_fv1;
+s32 transition_radius_sentinel_reached_once(void) {
 
-    var_fv1 = (f64) D_8002D174;
-    if (D_8002D174 < 0) {
-        var_fv1 += *(f64 *)0x201D70;
+    if (flag_is_set(0x8B) == 0) {
+        if (gTransitionRadiusSq == *(f32 *)0x21A090) {
+            set_flag(0x8B);
+            return 1;
+        }
     }
-    *arg0 = (s32) ((f32) var_fv1 * D_8002D178);
-    D_8002D174 += D_8005277C;
+    return 0;
 }
 

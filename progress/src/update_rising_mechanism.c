@@ -29,7 +29,7 @@ void transformVector(f32, f32, f32, Vec *, void *);
 f32 distance_between_points(void *, Vec *);
 void send_nearby_actors_to_node(Obj *, f32);
 u8 flagged_actor_within_dist(Obj *, f32);
-void func_8025A340(Arg *);
+void seek_rising_mechanism_child_to_last_frame(Arg *);
 void register_actor_spawn(Obj *, s32);
 void playSound(s32, Vec *, s32);
 extern char gCameraPos[];
@@ -65,7 +65,7 @@ void update_rising_mechanism(Arg *arg0)
     }
     switch (s->state) {
     case 0:
-        func_8025A340(arg0);
+        seek_rising_mechanism_child_to_last_frame(arg0);
         transformVector(obj->info->x, obj->info->y - obj->info->h, obj->info->z, &s->pos, obj->unk34);
         s->pos.x += obj->vel.x;
         s->pos.y += obj->vel.y;
