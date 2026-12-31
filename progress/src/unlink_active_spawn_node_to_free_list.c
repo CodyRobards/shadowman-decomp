@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern void *gFreeSpawnNodes;
 extern void *gActiveSpawnNodes;
 
-void func_802A62E0(void *arg0) {
+void unlink_active_spawn_node_to_free_list(void *arg0) {
     void **temp_v1;
     void *temp_v1_2;
     void *temp_v1_3;

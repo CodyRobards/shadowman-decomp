@@ -47,7 +47,7 @@ extern s32 gFrameTicks;
 extern void *D_80072C48;
 extern void update_active_camera(void);
 extern void snapshot_transition_actors(Entity50 *, State50 *);
-extern void func_80250D5C(Entity50 *, State50 *);
+extern void restore_snapshot_actor_positions(Entity50 *, State50 *);
 extern void start_level_entry(s32);
 extern s32 playSound(s16, Vec50 *, s32);
 extern void *play_sound_at(Vec50 *, s32, u16);
@@ -215,7 +215,7 @@ f32 __repair_phase_min;
         if (__builtin_fabs((f64)entity->velocity.z) < epsilon &&
             __builtin_fabs((f64)entity->velocity.x) < epsilon) {
             entity->position = state->saved;
-            func_80250D5C(entity, state);
+            restore_snapshot_actor_positions(entity, state);
             for (i = 7; i >= 0; i--)
                 state->slots[i] = 0;
             state->state = 1;
@@ -228,5 +228,5 @@ f32 __repair_phase_min;
     default:
         return;
     }
-    func_80250D5C(entity, state);
+    restore_snapshot_actor_positions(entity, state);
 }

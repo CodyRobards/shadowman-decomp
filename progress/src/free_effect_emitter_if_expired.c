@@ -13,17 +13,23 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK memBlockFree(s32);                         /* extern */
-M2C_UNK func_80296C80(void *);                      /* extern */
+M2C_UNK return_particle_to_free_list(void *);                      /* extern */
 
-void free_effect_emitter_if_expired(void *arg0) {
-    s32 temp_a0;
+/**
+ * Retires a pooled effect particle/emitter once expired: if its timer at +0x54 has run down (<= 0) and
+ * the timer at +0x50 is non-negative, frees the memory block it owns at +0x44 (if any) with
+ * memBlockFree, then unlinks it from the active particle list onto the free list. Callers that force
+ * expiry zero both timers first.
+ */
+void free_effect_emitter_if_expired(void *emitter) {
+    s32 ownedBlock;
 
-    if ((M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) && (M2C_FIELD(arg0, f32 *, 0x50) >= 0.0f)) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x44);
-        if (temp_a0 != 0) {
-            memBlockFree(temp_a0);
+    if ((M2C_FIELD(emitter, f32 *, 0x54) <= 0.0f) && (M2C_FIELD(emitter, f32 *, 0x50) >= 0.0f)) {
+        ownedBlock = M2C_FIELD(emitter, s32 *, 0x44);
+        if (ownedBlock != 0) {
+            memBlockFree(ownedBlock);
         }
-        func_80296C80(arg0);
+        return_particle_to_free_list(emitter);
     }
 }
 

@@ -16,7 +16,7 @@ M2C_UNK finish_expired_effect(void *);                      /* extern */
 M2C_UNK update_effect();                            /* extern */
 extern M2C_UNK gEffectFrameTimes;
 
-void func_802A7F2C(void *arg0) {
+void update_effect_and_count_down_life(void *arg0) {
     f32 temp_fv0;
 
     update_effect();

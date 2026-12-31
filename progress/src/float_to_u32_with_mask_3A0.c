@@ -1,0 +1,30 @@
+extern u32 D_80075F50;
+/**
+ * Converts value to a u32 bit pattern via the split signed conversion (subtracting the 2^31 threshold
+ * constant at 0x202A54 for large values), clears bits 0x3A0, stores the result to the shared scratch
+ * global D_80075F50, and returns it as a float with the 2^32 correction for values that read as
+ * negative. One of a family of masked float-to-u32 helpers (cf. float_to_u32_with_mask_3C0).
+ */
+f32 float_to_u32_with_mask_3A0(f32 value)
+{
+  s32 converted;
+  f64 convertedDouble;
+  if (!((*((f32 *) 0x202A54)) <= value))
+  {
+    converted = (s32) value;
+  }
+  else
+  {
+    converted = ((s32) (value - (*((f32 *) 0x202A54)))) | 0x80000000;
+  }
+  converted &= ~0x3A0;
+  D_80075F50 = converted;
+  convertedDouble = (f64) converted;
+  if (converted < 0)
+  {
+    convertedDouble += *((f64 *) 0x202A58);
+  }
+  return (f32) convertedDouble;
+}
+
+

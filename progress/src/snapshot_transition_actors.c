@@ -35,7 +35,7 @@ extern SnapActor gCamera;
  * self->listIndex with key 2 / id 0x21F (slot 1). A found actor is stored
  * in D_80072CAC; if its data is active it is deactivated, field18 cleared
  * and its position reset to its data position. The sibling
- * func_80250D5C later writes self->pos + deltas back into the actors.
+ * restore_snapshot_actor_positions later writes self->pos + deltas back into the actors.
  */
 void snapshot_transition_actors(SnapActor *self, TransitionSnapshot *out) {
     SnapActor *found;

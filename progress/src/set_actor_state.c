@@ -14,17 +14,24 @@ typedef s32 M2C_UNK32;
 
 extern void *gActor;
 
-void set_actor_state(u8 arg0) {
-    void **__base_D_8007AFF8;
-    __base_D_8007AFF8 = &gActor;
-    if (!(M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) & 0x10000000)) {
-        if (M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B) != (arg0 & 0xFF)) {
-            M2C_FIELD((*__base_D_8007AFF8), s8 *, 0x3E) = 0;
-            M2C_FIELD((*__base_D_8007AFF8), s8 *, 0x3D) = 0x28;
+/**
+ * Sets the current actor's (gActor) state id at +0x3B unless flags at +0x44 have bit 0x10000000 set.
+ * On a state change it clears the byte at +0x3E and sets +0x3D to 0x28; it always resets the float at
+ * +0x6C to the ROM constant at 0x213F40 and clears bit 0x400 of the +0x44 flags. The M2C_FIELD
+ * accesses (and their reload of gActor) are kept for the match; see SetActorStateActor in the header
+ * for field names.
+ */
+void set_actor_state(u8 newState) {
+    void **actorSlot;
+    actorSlot = &gActor;
+    if (!(M2C_FIELD((*actorSlot), s32 *, 0x44) & 0x10000000)) {
+        if (M2C_FIELD((*actorSlot), u8 *, 0x3B) != (newState & 0xFF)) {
+            M2C_FIELD((*actorSlot), s8 *, 0x3E) = 0;
+            M2C_FIELD((*actorSlot), s8 *, 0x3D) = 0x28;
         }
-        M2C_FIELD((*__base_D_8007AFF8), u8 *, 0x3B) = arg0;
-        M2C_FIELD((*__base_D_8007AFF8), f32 *, 0x6C) = (f32) *(f32 *)0x213F40;
-        M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) = (s32) (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x44) & ~0x400);
+        M2C_FIELD((*actorSlot), u8 *, 0x3B) = newState;
+        M2C_FIELD((*actorSlot), f32 *, 0x6C) = (f32) *(f32 *)0x213F40;
+        M2C_FIELD((*actorSlot), s32 *, 0x44) = (s32) (M2C_FIELD((*actorSlot), s32 *, 0x44) & ~0x400);
     }
 }
 

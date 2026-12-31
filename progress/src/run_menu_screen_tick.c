@@ -22,7 +22,12 @@ extern s32 gInputPressed;
 extern M2C_UNK *gCurrentView;
 extern M2C_UNK *D_80074C44;
 
-void func_8025F1E8(void) {
+/**
+ * Per-frame update for the item-select menu view (called through a view pointer, not directly): polls
+ * input, moves the cursor/selection, draws the menu, and if Start (0x2000) is pressed switches back to
+ * the main view (gMainView / D_25FB40) and flags the view change.
+ */
+void run_menu_screen_tick(void) {
     update_input_state();
     update_menu_cursor_and_selection();
     drawMenuScreen();

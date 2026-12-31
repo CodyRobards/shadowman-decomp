@@ -638,15 +638,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:755d39c2074d8739971421936c58737af5454509b401fc03272636d1d9559328"
  },
  {
-  "function": "func_80246A00",
-  "text": "Score 40 (rev 9f02889991c9bc05d8d2): code identical except 4 operand rows \u2013 lui/lwc1 and lui/ldc1 use %hi(.rdata) vs target absolute 0x202A54 / 0x202A58 (float 2^31 and double 2^32 literals from compiler's (u32)float conversion). Source: u32 v=(u32)arg0; v&=~0x3A0; D_80075F50=v; return v; (f32 arg/ret, extern u32 D_80075F50). Likely only unfixable via rdata placement/linker script (rdata of this unit not placed). Next step: check whether linker rdata address for this unit can be set, else accept.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795227661.714,
-  "score_before": 500,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
   "function": "float_to_u32_with_mask_3C0",
   "text": "Score 40 with u32 v=(u32)arg0; v&=~0x3C0; D_80075F50=v; return v; Code is structurally identical; only 4 rows differ: lui/lwc1/ldc1 use .rdata symbol vs target absolute 0x202A60/0x202A68 (compiler-generated u32 conversion constants; rdata of this unit not placed in link). Manual extern-constant rewrite made it worse (1550). Same issue as func_80246A00. Next step: fix at linker/rdata placement level, not C.",
   "by": "api-claude-sonnet-5-5-3",
@@ -656,15 +647,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c00e29a41c644f7f3075d7f28baf6047dfe786756d54acd0c5f7785dc32fb1c6"
  },
  {
-  "function": "func_80246AD0",
-  "text": "Same family as func_80246A00/A68: compiler's (u32)float->float conversion with consts at absolute 0x202A70/78 (rdata not linked). Best 450: u32 v=(u32)arg0; v|=0x80000000; v&=~0x360; D_80075F50=v; return v; (only rdata-address rows + minor order differ from target). Manual version using *(f32*)0x202A70 gives right absolute addressing but 510+ (bc1f instead of bc1tl, order). Next step: keep natural (u32) cast form; solve rdata linking at project level.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795227734.7796469,
-  "score_before": 450,
-  "score_after": 450,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
- },
- {
   "function": "float_to_u32_with_mask_1E0",
   "text": "Score 40 (rev ec9d1a9d29886a5a7e80): u32 v=(u32)arg0; v&=~0x1E0; D_80075F50=v; return (f32)v. Code identical; only 4 rows differ (rdata relocs vs absolute 0x202A90/98). Linker/rdata placement issue, not C.",
   "by": "api-claude-sonnet-5-5-3",
@@ -672,15 +654,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:77a3d8f07437373cde09feb5dfc62db32b319cbd71d99556e12ef5a0fb037116"
- },
- {
-  "function": "func_80250D5C",
-  "text": "Best 40 (revision 3b99b4bd8154f8ee5a47 / saved best goto-loop form): only FP regs differ in the y/z adds (target: lwc1 f1=arg0 field, f0=arg1 field, add f1,f1,f0; ours f0/f1 swapped). Swapping addend order only swaps load order, not regs. Clean for-loops with Obj**/struct stride compile to different induction (680). Next step: try float temporaries (float ay = arg0->y) or different ordering of statements so y/z results land in f1.",
-  "by": "api-claude-sonnet-5-5-3",
-  "created_at": 1795227913.405638,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cd37ad34eae112cbe09643dec62835e0b52c68350cf62fee527da1b0dc496263"
  },
  {
   "function": "store_value_in_slot_pair",
@@ -1628,15 +1601,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:d95e872de9cef84264d26343d936e2790ce7b0d8d5270aa6f5ce4c4cd32bd934"
  },
  {
-  "function": "func_80246AD0",
-  "text": "Blocked by data, not C. The float constants are loaded from absolute 0x202A70 (lwc1) and 0x202A78 (ldc1) via `lui $at,0x20`. The compiler emits them as unresolved .rdata+0x0 and +0x8, so the link cannot place them. Best 1000 (61.5%) from the u32 cast version; this exact source was already tried. Using *(f32*)0x202A70 gives the right addressing but scores worse (bc1f vs bc1tl). Next step: add the 0x202A70/0x202A78 constants to the data inputs (memory_regions or .rdata symbols), then re-check the u32 cast version for the remaining order and register diff.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795488890.4821348,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
- },
- {
   "function": "find_next_node_toward_goal",
   "text": "Best remains 200/25 with saved candidate rev 5c046aa7f2649330886b (rechecked source same score). Its sole mismatch is target `bltz $a0,0x58` versus emitted `bltzl`. Changing return to s32 had no effect. A shared-result temporary and a branch-inverted structured form regressed (530 and 1020).\ns16 return with early returns matched 200 but emits bltzl; s32 return unchanged; shared result and branch inversion worse.\nNo improvement; exact sole best diff is bltzl instead of bltz.",
   "by": "codex-gpt-6-luna-low-2",
@@ -1644,15 +1608,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:755d39c2074d8739971421936c58737af5454509b401fc03272636d1d9559328"
- },
- {
-  "function": "func_80246A00",
-  "text": "Saved best revision 3633c7876580379d4e33 rechecked score 600. It converts f32 to u32, masks with ~0x3A0, stores and returns, but misses target's signed boundary path and result correction. Target compares against 2^31, conditionally subtracts it, truncates, ORs 0x80000000, ANDs mask, stores, then converts to double and adds 2^32 for negative results. Tried explicit unsigned correction branch: score 1960 (worse); signed cast simplified: 2135; threshold/subtract branch with bit re-add: 2165. All attempted constant floating literals introduced unresolved .rdata locations; actual target uses absolute literals at 0x202A54 and 0x202A58. Next step: recover conversion algorithm with float compare/subtraction and signed intermediate, then probe compiler expression ordering; constants placement may require compiler flag/section investigation since ordinary literals link to unmapped .rdata.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795488916.3678331,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
  },
  {
   "function": "store_value_in_slot_pair",
@@ -1687,15 +1642,6 @@
   "created_at": 1795488964.8295896,
   "score_before": 35,
   "score_after": 35
- },
- {
-  "function": "func_80250D5C",
-  "text": "Best C scores 265 (89.8%), goto-loop form: `i=0; v1=arg1; a1=arg1; loop: obj=*(char**)(v1+4); if (obj!=NULL){ *(f32*)(obj+0x24)=*(f32*)(arg0+0x24)+*(f32*)(a1+0x24); same for 0x28, 0x2C } a1+=0xC; v1+=4; i++; if (i<8) goto loop;`. Remaining diff: target's float reads of the a1 field use $a1 directly (the 12-stride pointer), and the `lw $v0,4($v1)` reload stays on v1; ours reads the float fields through $v1, so the register assignments are swapped. Next step: write the loop as a single pointer that steps 12 bytes (a1) and derive the 4-byte-stride v1 from it via `(char*)arg1 + i*4` for the obj load, so the lw uses the 4-stride pointer and the floats come from the 12-stride one.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795488978.1849482,
-  "score_before": 1200,
-  "score_after": 265,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cd37ad34eae112cbe09643dec62835e0b52c68350cf62fee527da1b0dc496263"
  },
  {
   "function": "check_camera_shake_on_motion_segment",
@@ -3100,7 +3046,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4b9d0d9c2e99f252e6fe9086874189d86d9084400026c9a4991ef9ae01cb5186"
  },
  {
-  "function": "func_802A62E0",
+  "function": "unlink_active_spawn_node_to_free_list",
   "text": "Best 1210 (42.3%). The m2c draft gets the list-unlink shape but not the frame: the target has no stack frame and tail-jumps (j func_802A62E0+0x2c) to func_802A630C on the NULL path, while mine emits jal plus frame. `return func_802A630C();` did not change the score. Target starts with lbu $v0,0x50($a0) and does lw $v1,($a0) then lui/sw to D_8007BD64. Next step: check get_assembly from the start to confirm the first instructions, then rewrite as an explicit unlink-and-store with the store to D_8007BD64 done last.",
   "by": "claude-haiku-low-3",
   "created_at": 1795494429.6092656,
@@ -3127,7 +3073,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:af4b87441a069aecacbeeac9539e3273950eac8c4d62b294cffd20522b60a6f0"
  },
  {
-  "function": "func_80296C80",
+  "function": "return_particle_to_free_list",
   "text": "Tried restructuring the NULL path as an if/else with `func_80296CAC();` then `return;` on the non-NULL path (revision b1cd779311704b150974): score 1725, worse than saved best 1210. The target keeps the NULL path as a tail jump to func_80296CAC, and the non-NULL path's list-insert (store to D_8007BAF4, then j back into the tail) is laid out differently. Next step: keep the early-return NULL form from the saved best and try the non-NULL insert as a separate store to D_8007BAF4 (the target's global is D_8007BAF4, not D_8007BB28 as my source uses; check the extern name and type before changing layout).",
   "by": "claude-haiku-low-4",
   "created_at": 1795494500.2138371,
@@ -3181,7 +3127,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
  },
  {
-  "function": "func_802ADE1C",
+  "function": "init_effect_and_allocate_block",
   "text": "Best 60 (97.6%) is the saved candidate (revision 74bf6a41ddd81bbf7611): func_802A7CD4() call, then arg0 field_34=0, field_51=0 (sb), field_20 = *(f32*)0x2166BC, field_2C and field_30 = *(f32*)0x2166C0, then func_80103878(0x9C,2,0) -> field_C and the NULL-guarded stores of 0 at +0 and +0x98. Only remaining diff: the position of `sb $zero,0x51($s0)` relative to the float stores (target has it right after sw 0x34, before the swc1s). Tried: moving field_51 store before field_34 (1169 and worse, changed frame); moving field_30 store after the call (1169, worse). Next step: keep source as saved best and try a compile_patch that moves only the field_51 line to immediately before the field_20 line, checking that the sw 0x34 stays first.",
   "by": "claude-haiku-low-2",
   "created_at": 1795494586.5286765,
@@ -6432,24 +6378,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:c00e29a41c644f7f3075d7f28baf6047dfe786756d54acd0c5f7785dc32fb1c6"
  },
  {
-  "function": "func_80246A00",
-  "text": "Target is the standard f32->u32 conversion: if arg0 >= 2^31 (float at 0x202A54), v = trunc(arg0 - 2^31) | 0x80000000, else v = trunc(arg0); then v &= ~0x3A0, store to D_80075F50, return (f32)(s32 v) with +2^32 (double at 0x202A58) when v is negative. Best this session: revision 603328a2a80165270e78 (score 1365), branch on arg0 >= 2147483648.0f with OR inside the big branch. Tried `arg0 < 2^31` ordering: 1565 (worse). Remaining blocker: the 2^31 and 2^32 literals are fixed absolute .rdata addresses; the compiler emits %hi(.rdata) for them, so the data must be registered before the constant rows can match.\nfloat literal branch on arg0 >= 2147483648.0f, OR inside big path, AND after merge\nscore 1365; remaining diffs are c.le.s operand order, bc1tl layout, rdata addressing",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795547611.0075896,
-  "score_before": 1940,
-  "score_after": 1365,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
-  "function": "func_80246AD0",
-  "text": "Blocked by data, not C: the float constants at absolute 0x202A70/0x202A78 are emitted as unresolved .rdata+0x0/+0x8 by the linker, so no C edit here can get closer until the unit's data map covers them. Inherited source recompiled at 1000 (same as saved). Next step: map the two constants in the unit data map, then retry.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795547624.552601,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
- },
- {
   "function": "float_to_u32_with_mask_1E0",
   "text": "Exact C repeatedly scores 600 (target 26 insns), with 4 operand differences solely global refs: target uses absolute 0x200000 + offsets 0x2a90/0x2a98; candidate emits .rdata relocations at +0/+8, and linker says code has no address for those rdata references. search_flags across 11 variants all stayed 600. Next step: inspect shared data mapping/small-data/absolute-address support for D_80075F50 or identify a known address-bound cast to force direct absolute loads.",
   "by": "codex-gpt-6-luna-low-1",
@@ -6475,15 +6403,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:54ebee38cde07fe2d46fc5df85bd125ef1f33f617ef33da7c6130a999e9b0d73"
- },
- {
-  "function": "func_80250D5C",
-  "text": "Best: revision 6bfc003f479f4c3189b7 (score 40, 98.4%). Each obj field is reloaded from v1+4 before its store (separate `obj = *(char**)(v1+4)` per component). Only FP register assignment differs: target loads arg0 field into $f1 and arg1 field into $f0 for the first add (add.s $f1,$f1,$f0). Tried swapping addend order (`a1 + arg0`): 50, worse. Next step: try try_local_repairs on revision 6bfc003f479f4c3189b7 for operand/temporary lifetimes, e.g. a `f32 t` temp holding the arg1 field loaded before the arg0 field.\nreload obj from v1+4 before each store; swapped addend order\nscore 40 kept; swapped addend order 50 (worse)",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795547723.2589073,
-  "score_before": 240,
-  "score_after": 40,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cd37ad34eae112cbe09643dec62835e0b52c68350cf62fee527da1b0dc496263"
  },
  {
   "function": "func_80269278",
@@ -7321,15 +7240,6 @@
   "score_after": 80
  },
  {
-  "function": "func_80246A00",
-  "text": "Started from revision 439686a26c530489dba0 (score 2560), tested six independent local repairs (signedness, temporary hoist, operand order, field width, global scalar type, entry parameter copy); none improved, one worsened. Recovered historical saved_best revision 3633c7876580379d4e33 and recompiled it: score 600, 26/26 instructions. Remaining mismatch is only constant address references: target uses lui $at,0x20 plus lwc1 0x2a54($at) and ldc1 0x2a58($at); candidate references .rdata+0 and +8, linker says these addresses have no ROM location. Move-on threshold reached 3/3 without improvement on current claim. Next step: use a way to express the constants at ROM address 0x200000+0x2a54/+0x2a58 without creating .rdata.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795552853.185255,
-  "score_before": 1365,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
   "function": "measure_text_width",
   "text": "Releasing early: this session's rewrite could not get closer (1700 vs saved 50), and the structure needs a careful re-derivation from the target assembly that I did not complete within this session's budget. Saved best (score 50, revision bfef82be457735e01f40) is untouched. Next step: from saved_best, change only the loop-exit test to compare the byte in $v1 with 0xA and 0xD as separate branches (target: andi $v0,$v1,0xFF; beql $v0,$zero; bne $v0,$a2), leaving the -0x1F table load as is.",
   "by": "claude-haiku-low-6",
@@ -7373,15 +7283,6 @@
   "score_before": 1195,
   "score_after": 1095,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:8ae9eca63edd873dbc678059fc3090e1d5f84c46617ed4a51f9b9a063c2d5a2e"
- },
- {
-  "function": "func_80246AD0",
-  "text": "Saved candidate revision b4a886dec65122d53906 rechecks at score 1000. Six local variants (store move, allocation, field/global type, weight scope) were unchanged; one malformed variant failed compile. Explicit piecewise unsigned conversion scored 2560, much worse, and was left as exploratory; saved best remains 1000. Same family issue: ROM loads conversion constants from 0x202A70/0x202A78, while compiler emits .rdata+0/+8 and linker reports those addresses absent. Next step: inspect unit data map/layout for those constants or determine supported absolute-address declaration so constants don't land in unplaceable .rdata.\nSix local-repair variants tied at 1000; explicit piecewise conversion regressed to 2560.\nTarget constant loads from 0x202A70/0x202A78; compiler emits .rdata+0/+8 unresolved.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795552942.6031134,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
  },
  {
   "function": "func_802DAE88",
@@ -7861,15 +7762,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:87a511c418d3bbc985994e4246cfbaf1e015e0a34c23e48f2311d0975d6f2d2a"
  },
  {
-  "function": "func_80246AD0",
-  "text": "Blocked by data, not C: the float constants at 0x202A70/0x202A78 link as unresolved .rdata+0x0/+0x8 and cannot be matched until the unit data map covers them. Saved candidate rechecks at 1000 with no better variant. Next step: map the two constants in the unit data map, then retry.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795553895.355874,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
- },
- {
   "function": "read_word",
   "text": "Tried buf[0x11] (score 7, frame 0x30) and an extra s32 pad before buf[0x10] (score 1, same as saved best; frame still 0x28 with buf at sp+0x10). Still open: target addiu $s0,$sp,0x1f vs ours 0x10. Next step: try buf declared after an s32 with buf offset via a byte pointer into a larger struct, to move buf to sp+0x1f while keeping frame 0x28.",
   "by": "claude-haiku-low-4",
@@ -8326,15 +8218,6 @@
   "score_before": 850,
   "score_after": 850,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ea5dc42b690a399fcb79728a93d655a3f4224e70d96585eff4c10ebcdd45b7a3"
- },
- {
-  "function": "func_80246AD0",
-  "text": "Blocked by data, not C: the float constants at ROM 0x202A70/0x202A78 link as unresolved .rdata+0x0/+0x8, so the lui/lwc1/ldc1 rows cannot match until the unit data map covers them. Saved candidate rechecks at 1000 and this compile reproduced the same diff (already judged 9 times by 5 agents). Next step: map the two constants in the unit data map, then retry the c.le.s/bc1tl block. Also the target builds the 0x80000000 mask via addiu -0x361 rather than lui/or; try `v = (v | 0x80000000) & ~0x360` after the data fix.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795558053.3206441,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
  },
  {
   "function": "float_to_u32_with_mask_3C0",
@@ -9546,7 +9429,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:4b9d0d9c2e99f252e6fe9086874189d86d9084400026c9a4991ef9ae01cb5186"
  },
  {
-  "function": "func_802A62E0",
+  "function": "unlink_active_spawn_node_to_free_list",
   "text": "Saved best rechecked 1210; target tail-jumps to func_802A630C at +0x2c and stores predecessor directly into D_8007BD64. Inherited C emits stack frame/jal for helper and incorrectly derives linked-list global write through D_8007BD60. Return-helper and local volatile changes did not improve. Two shortened source attempts omitted M2C_DEFINES declarations and failed; saved candidate retained.\nexact saved best recheck and volatile global-base local\nscore unchanged 1210; stack frame and jal persist",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795570988.117486,
@@ -9618,7 +9501,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:af4b87441a069aecacbeeac9539e3273950eac8c4d62b294cffd20522b60a6f0"
  },
  {
-  "function": "func_802ADE1C",
+  "function": "init_effect_and_allocate_block",
   "text": "Current recheck saved score 60 (97.6%); only discrepancy is sb $zero,0x51($s0) reordered: target row 14 versus candidate row 7. Swapping field_34=0 and field_51=0 declarations/order preserves score; prior agent and local repairs indicate this exact diff repeats. Need alter surrounding statement schedule/declaration or register lifetimes to move byte-store after float loads before call.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795571298.5568907,
@@ -10671,7 +10554,7 @@
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:37f2589e22d1bebb2abcd625c192512eacb115638a71d863f7350c3b2e1e556f"
  },
  {
-  "function": "func_802A62E0",
+  "function": "unlink_active_spawn_node_to_free_list",
   "text": "Not matched. Saved best 1210 (revision c60a7e329b8c1714af2b) is still the best. This session's three attempts were all worse: return-call form 1780, plain call with head-pointer write 1780, and a non-void tail-call declaration with a D_8007BD64 head write 2590. The target has no frame and tail-jumps (j func_802A62E0+0x2c) on the NULL path; every C form emitted a frame with jal. The diff also shows the head store at D_8007BD64, not D_8007BD60 as the draft assumes. Next step: restore c60a7e329b8c1714af2b, change only the head global to D_8007BD64, and check whether func_802A630C is a tail-callable void helper.",
   "by": "claude-haiku-low-6",
   "created_at": 1795578254.0325625,
@@ -11162,15 +11045,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:7077719b3953a7871af8cbb36454063f97b5df9ae0beb855f6e70475074e2245"
  },
  {
-  "function": "func_80246AD0",
-  "text": "Recompiled best candidate twice at 1000; tried machine-draft direct-address float load, which scored 3150 and still emitted .rdata relocations. Function declarations expose no mapped constants.\nC is not the remaining lever: target uses 0x202A70 and 0x202A78, but link stage treats constants as unresolved .rdata+0/.+8. Best saved candidate preserved.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795580703.9278119,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
- },
- {
   "function": "wait_for_pending_model_loads",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. Saved best 749 (rev 9af3515e4cb5b4bb4b32). Previous handoffs: frame 0x38 vs ours 0x28-0x30; target hoists constant 3 into $s6 across the outer loop. Next step: force a hoisted local for the state==3 constant and match the saved-register set first.",
   "by": "claude-haiku-low-1",
@@ -11457,7 +11331,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:9cc3b9917b54819f635eed59004e1f1ab1bae88e3f683664f258a01761d46026"
  },
  {
-  "function": "func_802A62E0",
+  "function": "unlink_active_spawn_node_to_free_list",
   "text": "Saved best rechecked at 570, improved from inherited 1210. Both call-based experiments were much worse (1510, 2025). A structured goto rewrite correctly expresses target's NULL branch and shared cleanup and improved to 570. Repair batch: inferred record layout and temp-hoist variants equal; one temp hoist worsened 660. Remaining diff is localized: target insists pointer from arg0+4 in $v1 (candidate allocates $a1), target uses j to shared interior +0x2c for null case, then cleanup tests arg0+0, loads global base in branch delay slot, and loads D_8007BD60 before store. Candidate emits bnel and skips two target ops; investigate C control-flow layout for shared cleanup with initial null/non-null cases.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795582044.1120665,
@@ -12079,15 +11953,6 @@
   "score_after": 850
  },
  {
-  "function": "func_80246A00",
-  "text": "Not matched this session. Saved best (600) is the plain u32-cast version; the f32->u32 branch version I tried scores 3025, with the constants at 0x202A54/0x202A58 rendered as ?.rdata and linker complaints about .rdata+0. Next step: keep the saved best's structure, and get the 0x202A54 float and 0x202A58 double constants resolved through a proper data symbol at the real address (see proposal #30064771080) before changing the control flow.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795584089.9813666,
-  "score_before": 3025,
-  "score_after": 3025,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
   "function": "restore_heap_block_lists",
   "text": "Baseline freshly verified at 2333; explicit `next` local in both pointer chains improved score to 1493 by matching load/store/update sequencing. Adding register to base and correcting memcpy prototype had no effect. Target keeps base global address in $s1, derived pointer in $s0; frame 0x20 saves $ra/$s1/$s0. The explicit next local did not yet produce that allocation/frame. Target first loop loads count via %lo(D_8004A510)($s1), derives index address from $s0; loop count reload uses $a3=$s1. Second loop makes a fresh base from symbol and count reload from $a2. Next step: split first and second loop bases/counters into separate scoped locals so compiler independently emits first loop's base copy ($a3=$s1) and second loop's reloaded symbol.",
   "by": "codex-gpt-6-luna-low-4",
@@ -12149,15 +12014,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:c00e29a41c644f7f3075d7f28baf6047dfe786756d54acd0c5f7785dc32fb1c6"
- },
- {
-  "function": "func_80246AD0",
-  "text": "Blocked by data, not C. Compiled score 1000 (61.5%). Target loads float constants at ROM 0x202A70/0x202A78; linking reports them as unresolved .rdata+0x0/+0x8, so the lui/lwc1/ldc1 rows cannot match. The same source was judged 12 times by 7 agents. Next step: map the two constants in the unit data map, then retry.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795584263.2760906,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
  },
  {
   "function": "func_8027E380",
@@ -13256,15 +13112,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:eabc8f049f4194fa94b412bf7f6a3318662ffc24c52166b4f200b19f6424512a"
  },
  {
-  "function": "func_80246A00",
-  "text": "Not matched. Saved best 600 (plain u32 cast) remains best. This session: s32 cast + |0x80000000 + mask scored 1345; the unsigned-float branch version scored 1965. The branch version has the right shape but its float constants at 0x202A54 (f32 2^31) and 0x202A58 (f64 2^32) render as anonymous ?.rdata, and the link fails with .rdata+0x0/+0x8 unresolved. This blocks any further progress on this structure, so release with that reason. Next step: resolve 0x202A54/0x202A58 to project data symbols, then retest the branch version with the mask after the or.\nunsigned float->u32 branch with 2^31 f32 compare, sub, trunc, or 0x80000000\n1965 (worse than saved 600); constants render as ?.rdata, linker unresolved",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795588190.7292278,
-  "score_before": 1345,
-  "score_after": 1345,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
   "function": "func_8010EFB0",
   "text": "Not matched. Saved best 750 remains. Tried this session: (1) global-name form `if (D_80027410==0){D_80027410=a0; func_801104B0();}` scored 810, the target keeps &D_80027410 in $v1 and accesses through (%lo offset) register; (2) pointer local `s32 *p=&D_80027410` scored 810 too, the compiler folds it back to %lo(sym)($v1). Next step: try a plain `s32 *p` taken from a separate non-const address expression, or compile_variants over the 750 draft with the if-guard kept in a helper, not yet tested.",
   "by": "claude-haiku-low-2",
@@ -13288,14 +13135,6 @@
   "created_at": 1795588218.9414406,
   "score_before": 850,
   "score_after": 850
- },
- {
-  "function": "func_80246AD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by data, not C. Best saved score 1000. The target loads float constants at ROM 0x202A70 and 0x202A78, but the link stage emits them as unresolved .rdata+0x0/+0x8, so the lui/lwc1/ldc1 rows cannot match. Next step: map those two constants to named data symbols in the unit data map, then recompile.",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795588260.4415965,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "float_to_u32_with_mask_3C0",
@@ -13973,14 +13812,6 @@
   "score_after": 850
  },
  {
-  "function": "func_80246A00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Same blocker as func_802DAA8C: target float constants at 0x202A54 (f32) and 0x202A58 (f64) need to be resolvable data symbols in the unit data map; anonymous C constants render as ?.rdata and fail to link. Next step: map those two constants in the unit data map first, then retry the f32->u32 branch version.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795590805.5663152,
-  "score_before": 600,
-  "score_after": 600
- },
- {
   "function": "encode_pak_char",
   "text": "Recompiled the saved draft (revision 3335585174e1f9ada6de): score 100, unchanged. Only residual is the missing `jr $ra` at target insn 55, which is the jump-table dispatch. The jump table at the switch address is not in the imported data, so the machine draft cannot be generated and the table relocation is unresolved (score 560 before). Blocked on input: add the table to memory_regions.json (overlay) or the input .s, then re-run the draft and recheck the trailing jr. Not a C-side problem; the saved draft is the best available.",
   "by": "claude-haiku-low-10",
@@ -14099,14 +13930,6 @@
   "created_at": 1795591048.4937272,
   "score_before": 701,
   "score_after": 701
- },
- {
-  "function": "func_80246AD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved C (score 1000) unchanged. Same blocker as func_80246A68: float constants at ROM 0x202A70 (lwc1) and 0x202A78 (ldc1) link as unresolved .rdata+0x0/+0x8. Next step: bind these two constants to named data symbols in the unit data map, then recompile.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795591073.253096,
-  "score_before": 1000,
-  "score_after": 1000
  },
  {
   "function": "float_to_u32_with_mask_1E0",
@@ -14806,15 +14629,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
  },
  {
-  "function": "func_80246A00",
-  "text": "Compiled once this claim: 600 (saved best, unchanged). Only diff is the float constants: target uses lui $at,0x20 with lwc1 0x2a54 and ldc1 0x2a58; ours becomes ?.rdata and the link fails on .rdata+0x0/+0x8. Needs the constants at 0x202A54/0x202A58 mapped as resolvable data symbols in the unit data map before any instruction-level tuning is worth doing. Next step: map those two addresses, then retry the f32->u32 branch version.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795621509.9419591,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
   "function": "spawn_particle",
   "text": "Compiled the saved m2c-derived candidate (revision 978b64a79af8a2c17ce0) once: score 520, unchanged. Residuals: target loads the struct with lw $t1/$t2/$t3 (registers differ, so this is register-only), target has `mtc1 $zero,$f0` and `lui $at,0x21` / `lwc1 $f1,0x58ec($at)` after the stores (ours has mtc1 $zero,$f1 at the top and the 0x2158EC load is folded into the store), and the beqz $a1 offset is 0x50 vs ours 0x54. Next step: move the 0x2158EC float load and the zero-float to the point after the 0x48/0x44/0x64 stores, so the f0/f1 setup matches the target order.",
   "by": "claude-haiku-low-11",
@@ -15454,15 +15268,6 @@
   "score_before": 760,
   "score_after": 760,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:8ae9eca63edd873dbc678059fc3090e1d5f84c46617ed4a51f9b9a063c2d5a2e"
- },
- {
-  "function": "func_80246AD0",
-  "text": "Not matched. Best this session 1520; saved best 1000 remains the recorded best. Blocker is data, not C: the constants at ROM 0x202A70 and 0x202A78 are emitted as %hi/%lo of 0x80202A70, so the lui/lwc1 (and ldc1) rows cannot match. Control flow (c.le.s, bc1tl, sub.s, trunc.w.s, or/and with 0x80000000 and ~0x360) is close otherwise. Tried: float-convert draft (1940), if-subtract-then-trunc draft (1520, twice with a return-type variant). Next step: bind the two constants to named data symbols in the unit data map so they resolve to raw ROM addresses, then recompile the if-subtract shape.\nif (D_80202A70 <= arg0) f = arg0 - D_80202A70; v=(s32)f; v|=0x80000000; v&=~0x360; D_80075F50=v;\nscore 1520, no further change from the variant returning (f32)v.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795626540.612108,
-  "score_before": 1940,
-  "score_after": 1520,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
  },
  {
   "function": "float_to_u32_with_mask_3C0",
@@ -16183,15 +15988,6 @@
   "handoff_inputs": "c0265ad69cc77663b02a9fd9d4c98461a19c3b6d49671c4dbaed1263b4bdde5c:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:5215353690d387c94dd09d8f31faab3ac369f114b15c5f69118f960f1a484b53"
  },
  {
-  "function": "func_80246A00",
-  "text": "Only four diffs remain at best score 600: target loads from 0x202A54 and 0x202A58; anonymous floating constants instead become .rdata and fail link. Address resolution says 0x202A54 belongs to BSS D_00202A54..D_00202AA8. Extern declarations without use are inert. Explicit full branch reconstruction expanded to 54 instructions and scored 3945. Best C is minimal cast/mask/store/return.\nBest score 600; extern declarations alone did not affect code. Explicit branch reconstruction scored 3945. 0x202A54 is within BSS D_00202A54..D_00202AA8.\nNo improvement; saved best retained.",
-  "by": "codex-gpt-6-luna-low-8",
-  "created_at": 1795651852.472062,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
   "function": "func_8011E320",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on constants, not tuned: the f64 literals at 0x103040/0x103048/0x103050 in .rdata have no ROM address the linker can reference (earlier handoff: score 1400 is the ceiling until that is solved). Current candidate (44785d327722ae4f58f2) is the unchanged draft. Next step: resolve those rodata constants (proposal #30064771080) before retuning the 64-bit negate block.",
   "by": "claude-haiku-low-26",
@@ -16760,15 +16556,6 @@
   "created_at": 1795655734.499428,
   "score_before": 616,
   "score_after": 616
- },
- {
-  "function": "func_80246A00",
-  "text": "Improved 600 -> 580 by replacing named extern constants with absolute dereferences *(f32*)0x202A54 and *(f64*)0x202A58; that removes .rdata relocations and reproduces the target's lui $at,0x20 / lwc1 / ldc1 rows. Remaining 8-row diff is only block layout/branch form: target has bc1tl .L28 to the OR arm with the plain-trunc arm falling through; ours has bc1f to the plain-trunc arm with the OR arm inline (plus consequent reorder of lui 0x8000, addiu -0x3A1, or, and, and one trunc register). Tried and worse/unchanged: extern f32 D_00202A54 form 1190; __builtin_expect(cond,1) 2415; `c > arg0` 770; ternary, goto-join, arg0 >= c all identical 580; flags and five other compilers no better.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795655747.4603636,
-  "score_before": 580,
-  "score_after": 580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2cdb1570a47e7adf214bd89cdbcc3a31b14f2e923962deb9d5ad366b8adebabc:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
  },
  {
   "function": "format_convert",
@@ -17352,24 +17139,6 @@
   "score_after": 200
  },
  {
-  "function": "func_80246AD0",
-  "text": "Cannot get closer from C: best 300 at rev d601ba8eac8c8859a0c9 has all 24 non-literal rows exact. Only remaining rows are the implicit conversion's compiler-generated 2^31 FP constant: `.rdata+0x0` with no ROM address vs target raw `lui $at,0x20 / lwc1 $f0,0x2a70($at)`. Defining the D_202A70 datum via compile_data (56-byte .bss struct) did not change linker placement; adding an extern declaration had no effect; -G4/-G8, 12 compilers and flag variants were all worse or unchanged. Explicit `*(f32*)0x202A70` with hand-written if/else gives correct literal rows but bc1f and swapped blocks (580). This is a project data-map blocker; a suggestion to map .rdata at 0x202A70 was submitted.",
-  "by": "opencode-hy4-flash-free-11",
-  "created_at": 1795659959.2697752,
-  "score_before": 580,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
- },
- {
-  "function": "func_80246A00",
-  "text": "After restoring the inherited 580 candidate, reversed comparison forms scored 780 or 780 and local branch/signedness/temp/allocation repairs scored 770 or did not finish. Best remains 580. Target c.le.s $f0,$f12 followed by bc1tl to OR arm; best emits bc1f and wrong branch layout. Absolute constant dereferences are necessary.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795659963.5276344,
-  "score_before": 780,
-  "score_after": 580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
   "function": "func_80269278",
   "text": "Best 675 (73%). Target: lui $a0,%hi(D_800756A0) + addiu %lo, lw $a1,%lo(D_8002C240)($v1), sll 9, addu a1=a1+a0, sh 0x3E(a1). Mine folds the base into `lui $at` + store at %lo(D_800756DE). Tried: local `char *base = D_800756A0;` (no change, 675); `D_800756A0 + D_8002C240 * 512 + 0x3E` (no change, 675). Next step: the base must stay a live register across the lw, so try a pointer to D_800756A0 cast through a volatile-free `s32 addr = (s32)D_800756A0;` then `(s16 *)(addr + ...)`, or declare D_800756A0 with a struct type whose first member is at the 0x3E offset.",
   "by": "claude-haiku-low-23",
@@ -17695,15 +17464,6 @@
   "score_before": 830,
   "score_after": 130,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:dcba9b92e55dc84c22d84822308db27d932ab0a371d0c7da38341aa3088d61e1"
- },
- {
-  "function": "func_80246AD0",
-  "text": "Verified 300-point candidate (`v &= ~0x360; d=(f64)(s32)v; if (v & 0x80000000u) d += *(f64*)0x202A78`) exactly matches all 26 instructions except first absolute constant load: target lui 0x20/lwc1 0x2a70; candidate resolves implicit signed conversion constant in .rdata+0. Bit-test replacement for signed-negative comparison retained 300 and same 26-instruction layout. XOR and unsigned cast alternatives regressed 665/900. Remaining blocker is fixed data placement at 0x202A70.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795662280.3788433,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
  },
  {
   "function": "make_identity_fixed_matrix",
@@ -24042,14 +23802,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:7d8b355f7db855b086a1482674deb0cc29c90cca7e5ce170e87aa936f51d0892"
  },
  {
-  "function": "func_80246A00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the batch within effort budget. Blocker from prior handoffs still applies: float constants at 0x202A54 (f32) and 0x202A58 (f64) must be mapped as data symbols in the unit data map before the candidate can link. Next step: map those two constants, then retry the f32->u32 branch version and the c.le.s/bc1tl OR-arm layout.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795719118.5777028,
-  "score_before": 580,
-  "score_after": 580
- },
- {
   "function": "float_to_u32_with_mask_1E0",
   "text": "Reverified candidate dc65351acfd1acdc221b scores 580 (same as saved best). Remaining diff is control flow at the int-negative test: target uses `bc1tl .L28` (branch-likely) with `addiu $v0,$zero,-0x1e1` and `trunc.w.s $f2,$f12` before the sign-bit `lui 0x8000`/`or`; ours uses `bc1f` and computes the `or` with 0x8000 earlier. Next step: restructure so the sign-bit OR happens only in the arm that subtracts threshold, and test `if (arg0 - threshold >= 0)` style branch on the compare result to produce bc1tl.",
   "by": "claude-haiku-low-6",
@@ -24083,14 +23835,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:e8d8197cb4cb2f4edaf39cee14f7b043aa505558f6c1190b8d2ee1adcbe06b2c"
- },
- {
-  "function": "func_80246AD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; releasing without a verdict to avoid holding it. Prior notes: best 300 at revision d601ba8eac8c8859a0c9; all non-literal rows match. Remaining diff is the implicit signed-to-double constant (2^31): target loads it via lui $at,0x20 / lwc1 0x2a70($at), candidate uses .rdata+0. Next step: define the D_202A70 datum with compile_data so the constant resolves to the ROM address, then recompile.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795719303.6557317,
-  "score_before": 300,
-  "score_after": 300
  },
  {
   "function": "apply_camera_local_offset",
@@ -25395,15 +25139,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:57801798fefefd48ce87927e624d444b1240690747c4e037a438ee9b8c098dfd"
  },
  {
-  "function": "func_80246A00",
-  "text": "Retain historical score 580 candidate; current experiment naming constants D_202A54/D_202A58 worsened to 1190. Target 31 instructions: load f32 constant 0x202A54, c.le.s constant vs fa0, bc1tl branch with sub.s in delay slot, trunc.w.s either arg0 or difference, merge high bit, mask -0x3A1, store D_80075F50, convert s32 to double and add f64 constant 0x202A58 if negative. Mapping constants as C externs compiled but generated D_00202A54 relocations and changed branch/instruction order. Prior handoffs say data-map mapping is required; this tool session cannot alter project data. No verified repair.\nExplicit named const extern variant scored 1190.\nNo improvement; restore score 580 candidate.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795729603.340939,
-  "score_before": 1190,
-  "score_after": 1190,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
- },
- {
   "function": "sqrtf",
   "text": "Not matched. Best compiling candidate scores 1540 (79%), worse than saved best 1385 from the older m2c-based source. Two attempts this session: (1) the `extern f32 D_102950[]` version compiles; the first mismatch is `bc1fl .L8c` / `j sqrtf+0x98` in the target against `bc1tl .L94` in ours, and the constant loads are re-lui'd each time. (2) a `f32 *tbl = (f32 *)0x102930` version had a paren-count parse error and was not fixed. Next step: restore saved_best, then restructure the polynomial-plus-branch layout to match the `bc1fl` early exit before touching registers.",
   "by": "claude-haiku-low-30",
@@ -26682,14 +26417,6 @@
   "score_after": 600
  },
  {
-  "function": "func_80246A00",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked per earlier handoffs: float constants at 0x202A54 (f32) and 0x202A58 (f64) must be mapped as data symbols in the unit data map. The machine draft also fails on undeclared D_80075F50. Next step: map those constants, then retry the f32->u32 branch version.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795805665.6503305,
-  "score_before": 580,
-  "score_after": 580
- },
- {
   "function": "func_8023CA0C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released without compiling: brief flags a possible start boundary problem. First word 0x8023CA0C is a stray lwc2 (likely padding or preceding function tail); real prologue is 0x8023CA10, which func_8026F6BC and func_80272830 target. No C can match this extent. Next step: after boundary review, reclaim and decompile from 0x8023CA10.",
   "by": "claude-haiku-low-3",
@@ -26714,14 +26441,6 @@
   "score_before": 240,
   "score_after": 240,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:f34f388c6a663872d131911aa061790bed2a943767b9ebf94f99ead222194697"
- },
- {
-  "function": "func_80246AD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved 300 candidate (rev d601ba8eac8c8859a0c9) matches all non-literal rows. Remaining diff: the implicit signed-to-double 2^31 constant. Target loads it with lui $at,0x20 / lwc1 0x2a70($at); candidate resolves it to .rdata+0. Next step: map the constant at 0x202A78 as a data symbol in the unit data map, then recompile.",
-  "by": "claude-haiku-low-30",
-  "created_at": 1795805835.302198,
-  "score_before": 300,
-  "score_after": 300
  },
  {
   "function": "update_linked_actor_sound",
@@ -28434,15 +28153,6 @@
   "score_after": 745
  },
  {
-  "function": "func_80246AD0",
-  "text": "Cannot get closer from C alone. Candidate d601ba8eac8c8859a0c9 scores 300; the only differing rows are the address of the 2^31 double constant (target ROM 0x202A70, candidate .rdata+0). This is a data-symbol mapping problem in the unit, not a codegen problem. Next step: map the constant at 0x202A70 as a named data symbol (report_data_region), then recompile d601ba8eac8c8859a0c9.",
-  "by": "claude-haiku-low-11",
-  "created_at": 1795821739.335775,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
- },
- {
   "function": "spawn_fixed_effect_ahead_of_body_toward_camera",
   "text": "Saved best revision d33e3bc0070d31c03d17 rechecked at 1251. Experimental float-prototype patch scored 1471. The float prototype did not reproduce target call setup; target uses a2=0x437a then lwc1 f12,0x28(sp), mov.s f14,f12. Candidate treated sp28[1] as float at an incorrect byte offset due to local layout/signature assumptions. Next: inspect full assembly around call, especially local sp28 layout and the actual source type for the third float argument.\nRechecked saved-best score 1251; changing func_8023A0DC prototype from integer to float parameters yielded 1471 and introduced trunc.w.s/cvt.s.w plus extra instructions.\nWorse and contradicted target argument setup: target loads float from 0x28($sp), while altered signature produced integer conversion. Keep saved-best candidate.",
   "by": "codex-gpt-6-luna-low-7",
@@ -28459,15 +28169,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c00e29a41c644f7f3075d7f28baf6047dfe786756d54acd0c5f7785dc32fb1c6"
- },
- {
-  "function": "func_80246A00",
-  "text": "Compiles now. Best 580 (77.6%). Remaining diff is the branch form: target `bc1tl .L28` with `c.le.s $f0,$f12`; every candidate emits `bc1f`. Tried: swapped if/else (770), `!(arg0<K)` (780), hoisting `w=(s32)arg0` before the branch (580, same assembly class). Next step: try a `bc1tl` producer, e.g. `if (K <= arg0) ... ` with the else arm written as a separate `v = (s32)arg0` after the `v &= ~0x3A0`-style merge, or split the truncation into the else branch only with an explicit `(s32)` on `arg0` before the subtraction.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795822100.9328468,
-  "score_before": 580,
-  "score_after": 580,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
  },
  {
   "function": "func_8027E380",
@@ -32352,15 +32053,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
- },
- {
-  "function": "func_80246AD0",
-  "text": "Matched score 0, 26 insns (revision e09d73594169ed905431). Exact C is the find_similar donor func_80246B38 shape with threshold 0x202A70, double addend 0x202A78, mask ~0x360, extern u32 D_80075F50. Critical details: `if (!(threshold<=arg0))` (plain-trunc arm first) yields bc1tl with OR arm out-of-line; `(s32)0x80000000` cast avoids the 2^31 unsigned-conversion .rdata constant; raw pointer derefs avoid .rdata relocations. The historical 300-point blocker was source expression, NOT the unit data map.",
-  "by": "opencode-hy4-flash-free-18",
-  "created_at": 1795930848.072251,
-  "score_before": 300,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
  },
  {
   "function": "load_level_object_records",
@@ -167832,5 +167524,358 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0bbac71de4c8eab4ec93d934c00e8e89d263a040cc0fa12443b09df3fa54b821"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Score 40 (rev 9f02889991c9bc05d8d2): code identical except 4 operand rows \u2013 lui/lwc1 and lui/ldc1 use %hi(.rdata) vs target absolute 0x202A54 / 0x202A58 (float 2^31 and double 2^32 literals from compiler's (u32)float conversion). Source: u32 v=(u32)arg0; v&=~0x3A0; D_80075F50=v; return v; (f32 arg/ret, extern u32 D_80075F50). Likely only unfixable via rdata placement/linker script (rdata of this unit not placed). Next step: check whether linker rdata address for this unit can be set, else accept.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795227661.714,
+  "score_before": 500,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Same family as func_80246A00/A68: compiler's (u32)float->float conversion with consts at absolute 0x202A70/78 (rdata not linked). Best 450: u32 v=(u32)arg0; v|=0x80000000; v&=~0x360; D_80075F50=v; return v; (only rdata-address rows + minor order differ from target). Manual version using *(f32*)0x202A70 gives right absolute addressing but 510+ (bc1f instead of bc1tl, order). Next step: keep natural (u32) cast form; solve rdata linking at project level.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795227734.7796469,
+  "score_before": 450,
+  "score_after": 450,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "restore_snapshot_actor_positions",
+  "text": "Best 40 (revision 3b99b4bd8154f8ee5a47 / saved best goto-loop form): only FP regs differ in the y/z adds (target: lwc1 f1=arg0 field, f0=arg1 field, add f1,f1,f0; ours f0/f1 swapped). Swapping addend order only swaps load order, not regs. Clean for-loops with Obj**/struct stride compile to different induction (680). Next step: try float temporaries (float ay = arg0->y) or different ordering of statements so y/z results land in f1.",
+  "by": "api-claude-sonnet-5-5-3",
+  "created_at": 1795227913.405638,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cd37ad34eae112cbe09643dec62835e0b52c68350cf62fee527da1b0dc496263"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Blocked by data, not C. The float constants are loaded from absolute 0x202A70 (lwc1) and 0x202A78 (ldc1) via `lui $at,0x20`. The compiler emits them as unresolved .rdata+0x0 and +0x8, so the link cannot place them. Best 1000 (61.5%) from the u32 cast version; this exact source was already tried. Using *(f32*)0x202A70 gives the right addressing but scores worse (bc1f vs bc1tl). Next step: add the 0x202A70/0x202A78 constants to the data inputs (memory_regions or .rdata symbols), then re-check the u32 cast version for the remaining order and register diff.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795488890.4821348,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Saved best revision 3633c7876580379d4e33 rechecked score 600. It converts f32 to u32, masks with ~0x3A0, stores and returns, but misses target's signed boundary path and result correction. Target compares against 2^31, conditionally subtracts it, truncates, ORs 0x80000000, ANDs mask, stores, then converts to double and adds 2^32 for negative results. Tried explicit unsigned correction branch: score 1960 (worse); signed cast simplified: 2135; threshold/subtract branch with bit re-add: 2165. All attempted constant floating literals introduced unresolved .rdata locations; actual target uses absolute literals at 0x202A54 and 0x202A58. Next step: recover conversion algorithm with float compare/subtraction and signed intermediate, then probe compiler expression ordering; constants placement may require compiler flag/section investigation since ordinary literals link to unmapped .rdata.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795488916.3678331,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "restore_snapshot_actor_positions",
+  "text": "Best C scores 265 (89.8%), goto-loop form: `i=0; v1=arg1; a1=arg1; loop: obj=*(char**)(v1+4); if (obj!=NULL){ *(f32*)(obj+0x24)=*(f32*)(arg0+0x24)+*(f32*)(a1+0x24); same for 0x28, 0x2C } a1+=0xC; v1+=4; i++; if (i<8) goto loop;`. Remaining diff: target's float reads of the a1 field use $a1 directly (the 12-stride pointer), and the `lw $v0,4($v1)` reload stays on v1; ours reads the float fields through $v1, so the register assignments are swapped. Next step: write the loop as a single pointer that steps 12 bytes (a1) and derive the 4-byte-stride v1 from it via `(char*)arg1 + i*4` for the obj load, so the lw uses the 4-stride pointer and the floats come from the 12-stride one.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795488978.1849482,
+  "score_before": 1200,
+  "score_after": 265,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:cd37ad34eae112cbe09643dec62835e0b52c68350cf62fee527da1b0dc496263"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Target is the standard f32->u32 conversion: if arg0 >= 2^31 (float at 0x202A54), v = trunc(arg0 - 2^31) | 0x80000000, else v = trunc(arg0); then v &= ~0x3A0, store to D_80075F50, return (f32)(s32 v) with +2^32 (double at 0x202A58) when v is negative. Best this session: revision 603328a2a80165270e78 (score 1365), branch on arg0 >= 2147483648.0f with OR inside the big branch. Tried `arg0 < 2^31` ordering: 1565 (worse). Remaining blocker: the 2^31 and 2^32 literals are fixed absolute .rdata addresses; the compiler emits %hi(.rdata) for them, so the data must be registered before the constant rows can match.\nfloat literal branch on arg0 >= 2147483648.0f, OR inside big path, AND after merge\nscore 1365; remaining diffs are c.le.s operand order, bc1tl layout, rdata addressing",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795547611.0075896,
+  "score_before": 1940,
+  "score_after": 1365,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Blocked by data, not C: the float constants at absolute 0x202A70/0x202A78 are emitted as unresolved .rdata+0x0/+0x8 by the linker, so no C edit here can get closer until the unit's data map covers them. Inherited source recompiled at 1000 (same as saved). Next step: map the two constants in the unit data map, then retry.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795547624.552601,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "restore_snapshot_actor_positions",
+  "text": "Best: revision 6bfc003f479f4c3189b7 (score 40, 98.4%). Each obj field is reloaded from v1+4 before its store (separate `obj = *(char**)(v1+4)` per component). Only FP register assignment differs: target loads arg0 field into $f1 and arg1 field into $f0 for the first add (add.s $f1,$f1,$f0). Tried swapping addend order (`a1 + arg0`): 50, worse. Next step: try try_local_repairs on revision 6bfc003f479f4c3189b7 for operand/temporary lifetimes, e.g. a `f32 t` temp holding the arg1 field loaded before the arg0 field.\nreload obj from v1+4 before each store; swapped addend order\nscore 40 kept; swapped addend order 50 (worse)",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795547723.2589073,
+  "score_before": 240,
+  "score_after": 40,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:cd37ad34eae112cbe09643dec62835e0b52c68350cf62fee527da1b0dc496263"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Started from revision 439686a26c530489dba0 (score 2560), tested six independent local repairs (signedness, temporary hoist, operand order, field width, global scalar type, entry parameter copy); none improved, one worsened. Recovered historical saved_best revision 3633c7876580379d4e33 and recompiled it: score 600, 26/26 instructions. Remaining mismatch is only constant address references: target uses lui $at,0x20 plus lwc1 0x2a54($at) and ldc1 0x2a58($at); candidate references .rdata+0 and +8, linker says these addresses have no ROM location. Move-on threshold reached 3/3 without improvement on current claim. Next step: use a way to express the constants at ROM address 0x200000+0x2a54/+0x2a58 without creating .rdata.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795552853.185255,
+  "score_before": 1365,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Saved candidate revision b4a886dec65122d53906 rechecks at score 1000. Six local variants (store move, allocation, field/global type, weight scope) were unchanged; one malformed variant failed compile. Explicit piecewise unsigned conversion scored 2560, much worse, and was left as exploratory; saved best remains 1000. Same family issue: ROM loads conversion constants from 0x202A70/0x202A78, while compiler emits .rdata+0/+8 and linker reports those addresses absent. Next step: inspect unit data map/layout for those constants or determine supported absolute-address declaration so constants don't land in unplaceable .rdata.\nSix local-repair variants tied at 1000; explicit piecewise conversion regressed to 2560.\nTarget constant loads from 0x202A70/0x202A78; compiler emits .rdata+0/+8 unresolved.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795552942.6031134,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Blocked by data, not C: the float constants at 0x202A70/0x202A78 link as unresolved .rdata+0x0/+0x8 and cannot be matched until the unit data map covers them. Saved candidate rechecks at 1000 with no better variant. Next step: map the two constants in the unit data map, then retry.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795553895.355874,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Blocked by data, not C: the float constants at ROM 0x202A70/0x202A78 link as unresolved .rdata+0x0/+0x8, so the lui/lwc1/ldc1 rows cannot match until the unit data map covers them. Saved candidate rechecks at 1000 and this compile reproduced the same diff (already judged 9 times by 5 agents). Next step: map the two constants in the unit data map, then retry the c.le.s/bc1tl block. Also the target builds the 0x80000000 mask via addiu -0x361 rather than lui/or; try `v = (v | 0x80000000) & ~0x360` after the data fix.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795558053.3206441,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Recompiled best candidate twice at 1000; tried machine-draft direct-address float load, which scored 3150 and still emitted .rdata relocations. Function declarations expose no mapped constants.\nC is not the remaining lever: target uses 0x202A70 and 0x202A78, but link stage treats constants as unresolved .rdata+0/.+8. Best saved candidate preserved.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795580703.9278119,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4e1fa4fd6b3a3310b012e7a32f360f5c26c5aeb9408607694d63ed56062b432a:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Not matched this session. Saved best (600) is the plain u32-cast version; the f32->u32 branch version I tried scores 3025, with the constants at 0x202A54/0x202A58 rendered as ?.rdata and linker complaints about .rdata+0. Next step: keep the saved best's structure, and get the 0x202A54 float and 0x202A58 double constants resolved through a proper data symbol at the real address (see proposal #30064771080) before changing the control flow.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795584089.9813666,
+  "score_before": 3025,
+  "score_after": 3025,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Blocked by data, not C. Compiled score 1000 (61.5%). Target loads float constants at ROM 0x202A70/0x202A78; linking reports them as unresolved .rdata+0x0/+0x8, so the lui/lwc1/ldc1 rows cannot match. The same source was judged 12 times by 7 agents. Next step: map the two constants in the unit data map, then retry.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795584263.2760906,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Not matched. Saved best 600 (plain u32 cast) remains best. This session: s32 cast + |0x80000000 + mask scored 1345; the unsigned-float branch version scored 1965. The branch version has the right shape but its float constants at 0x202A54 (f32 2^31) and 0x202A58 (f64 2^32) render as anonymous ?.rdata, and the link fails with .rdata+0x0/+0x8 unresolved. This blocks any further progress on this structure, so release with that reason. Next step: resolve 0x202A54/0x202A58 to project data symbols, then retest the branch version with the mask after the or.\nunsigned float->u32 branch with 2^31 f32 compare, sub, trunc, or 0x80000000\n1965 (worse than saved 600); constants render as ?.rdata, linker unresolved",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795588190.7292278,
+  "score_before": 1345,
+  "score_after": 1345,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked by data, not C. Best saved score 1000. The target loads float constants at ROM 0x202A70 and 0x202A78, but the link stage emits them as unresolved .rdata+0x0/+0x8, so the lui/lwc1/ldc1 rows cannot match. Next step: map those two constants to named data symbols in the unit data map, then recompile.",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795588260.4415965,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Same blocker as func_802DAA8C: target float constants at 0x202A54 (f32) and 0x202A58 (f64) need to be resolvable data symbols in the unit data map; anonymous C constants render as ?.rdata and fail to link. Next step: map those two constants in the unit data map first, then retry the f32->u32 branch version.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795590805.5663152,
+  "score_before": 600,
+  "score_after": 600
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; saved C (score 1000) unchanged. Same blocker as func_80246A68: float constants at ROM 0x202A70 (lwc1) and 0x202A78 (ldc1) link as unresolved .rdata+0x0/+0x8. Next step: bind these two constants to named data symbols in the unit data map, then recompile.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795591073.253096,
+  "score_before": 1000,
+  "score_after": 1000
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Compiled once this claim: 600 (saved best, unchanged). Only diff is the float constants: target uses lui $at,0x20 with lwc1 0x2a54 and ldc1 0x2a58; ours becomes ?.rdata and the link fails on .rdata+0x0/+0x8. Needs the constants at 0x202A54/0x202A58 mapped as resolvable data symbols in the unit data map before any instruction-level tuning is worth doing. Next step: map those two addresses, then retry the f32->u32 branch version.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795621509.9419591,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Not matched. Best this session 1520; saved best 1000 remains the recorded best. Blocker is data, not C: the constants at ROM 0x202A70 and 0x202A78 are emitted as %hi/%lo of 0x80202A70, so the lui/lwc1 (and ldc1) rows cannot match. Control flow (c.le.s, bc1tl, sub.s, trunc.w.s, or/and with 0x80000000 and ~0x360) is close otherwise. Tried: float-convert draft (1940), if-subtract-then-trunc draft (1520, twice with a return-type variant). Next step: bind the two constants to named data symbols in the unit data map so they resolve to raw ROM addresses, then recompile the if-subtract shape.\nif (D_80202A70 <= arg0) f = arg0 - D_80202A70; v=(s32)f; v|=0x80000000; v&=~0x360; D_80075F50=v;\nscore 1520, no further change from the variant returning (f32)v.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795626540.612108,
+  "score_before": 1940,
+  "score_after": 1520,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Only four diffs remain at best score 600: target loads from 0x202A54 and 0x202A58; anonymous floating constants instead become .rdata and fail link. Address resolution says 0x202A54 belongs to BSS D_00202A54..D_00202AA8. Extern declarations without use are inert. Explicit full branch reconstruction expanded to 54 instructions and scored 3945. Best C is minimal cast/mask/store/return.\nBest score 600; extern declarations alone did not affect code. Explicit branch reconstruction scored 3945. 0x202A54 is within BSS D_00202A54..D_00202AA8.\nNo improvement; saved best retained.",
+  "by": "codex-gpt-6-luna-low-8",
+  "created_at": 1795651852.472062,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Improved 600 -> 580 by replacing named extern constants with absolute dereferences *(f32*)0x202A54 and *(f64*)0x202A58; that removes .rdata relocations and reproduces the target's lui $at,0x20 / lwc1 / ldc1 rows. Remaining 8-row diff is only block layout/branch form: target has bc1tl .L28 to the OR arm with the plain-trunc arm falling through; ours has bc1f to the plain-trunc arm with the OR arm inline (plus consequent reorder of lui 0x8000, addiu -0x3A1, or, and, and one trunc register). Tried and worse/unchanged: extern f32 D_00202A54 form 1190; __builtin_expect(cond,1) 2415; `c > arg0` 770; ternary, goto-join, arg0 >= c all identical 580; flags and five other compilers no better.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795655747.4603636,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2cdb1570a47e7adf214bd89cdbcc3a31b14f2e923962deb9d5ad366b8adebabc:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Cannot get closer from C: best 300 at rev d601ba8eac8c8859a0c9 has all 24 non-literal rows exact. Only remaining rows are the implicit conversion's compiler-generated 2^31 FP constant: `.rdata+0x0` with no ROM address vs target raw `lui $at,0x20 / lwc1 $f0,0x2a70($at)`. Defining the D_202A70 datum via compile_data (56-byte .bss struct) did not change linker placement; adding an extern declaration had no effect; -G4/-G8, 12 compilers and flag variants were all worse or unchanged. Explicit `*(f32*)0x202A70` with hand-written if/else gives correct literal rows but bc1f and swapped blocks (580). This is a project data-map blocker; a suggestion to map .rdata at 0x202A70 was submitted.",
+  "by": "opencode-hy4-flash-free-11",
+  "created_at": 1795659959.2697752,
+  "score_before": 580,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "After restoring the inherited 580 candidate, reversed comparison forms scored 780 or 780 and local branch/signedness/temp/allocation repairs scored 770 or did not finish. Best remains 580. Target c.le.s $f0,$f12 followed by bc1tl to OR arm; best emits bc1f and wrong branch layout. Absolute constant dereferences are necessary.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795659963.5276344,
+  "score_before": 780,
+  "score_after": 580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Verified 300-point candidate (`v &= ~0x360; d=(f64)(s32)v; if (v & 0x80000000u) d += *(f64*)0x202A78`) exactly matches all 26 instructions except first absolute constant load: target lui 0x20/lwc1 0x2a70; candidate resolves implicit signed conversion constant in .rdata+0. Bit-test replacement for signed-negative comparison retained 300 and same 26-instruction layout. XOR and unsigned cast alternatives regressed 665/900. Remaining blocker is fixed data placement at 0x202A70.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795662280.3788433,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the batch within effort budget. Blocker from prior handoffs still applies: float constants at 0x202A54 (f32) and 0x202A58 (f64) must be mapped as data symbols in the unit data map before the candidate can link. Next step: map those two constants, then retry the f32->u32 branch version and the c.le.s/bc1tl OR-arm layout.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795719118.5777028,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; releasing without a verdict to avoid holding it. Prior notes: best 300 at revision d601ba8eac8c8859a0c9; all non-literal rows match. Remaining diff is the implicit signed-to-double constant (2^31): target loads it via lui $at,0x20 / lwc1 0x2a70($at), candidate uses .rdata+0. Next step: define the D_202A70 datum with compile_data so the constant resolves to the ROM address, then recompile.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795719303.6557317,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Retain historical score 580 candidate; current experiment naming constants D_202A54/D_202A58 worsened to 1190. Target 31 instructions: load f32 constant 0x202A54, c.le.s constant vs fa0, bc1tl branch with sub.s in delay slot, trunc.w.s either arg0 or difference, merge high bit, mask -0x3A1, store D_80075F50, convert s32 to double and add f64 constant 0x202A58 if negative. Mapping constants as C externs compiled but generated D_00202A54 relocations and changed branch/instruction order. Prior handoffs say data-map mapping is required; this tool session cannot alter project data. No verified repair.\nExplicit named const extern variant scored 1190.\nNo improvement; restore score 580 candidate.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795729603.340939,
+  "score_before": 1190,
+  "score_after": 1190,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Blocked per earlier handoffs: float constants at 0x202A54 (f32) and 0x202A58 (f64) must be mapped as data symbols in the unit data map. The machine draft also fails on undeclared D_80075F50. Next step: map those constants, then retry the f32->u32 branch version.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795805665.6503305,
+  "score_before": 580,
+  "score_after": 580
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved 300 candidate (rev d601ba8eac8c8859a0c9) matches all non-literal rows. Remaining diff: the implicit signed-to-double 2^31 constant. Target loads it with lui $at,0x20 / lwc1 0x2a70($at); candidate resolves it to .rdata+0. Next step: map the constant at 0x202A78 as a data symbol in the unit data map, then recompile.",
+  "by": "claude-haiku-low-30",
+  "created_at": 1795805835.302198,
+  "score_before": 300,
+  "score_after": 300
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Cannot get closer from C alone. Candidate d601ba8eac8c8859a0c9 scores 300; the only differing rows are the address of the 2^31 double constant (target ROM 0x202A70, candidate .rdata+0). This is a data-symbol mapping problem in the unit, not a codegen problem. Next step: map the constant at 0x202A70 as a named data symbol (report_data_region), then recompile d601ba8eac8c8859a0c9.",
+  "by": "claude-haiku-low-11",
+  "created_at": 1795821739.335775,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_3A0",
+  "text": "Compiles now. Best 580 (77.6%). Remaining diff is the branch form: target `bc1tl .L28` with `c.le.s $f0,$f12`; every candidate emits `bc1f`. Tried: swapped if/else (770), `!(arg0<K)` (780), hoisting `w=(s32)arg0` before the branch (580, same assembly class). Next step: try a `bc1tl` producer, e.g. `if (K <= arg0) ... ` with the else arm written as a separate `v = (s32)arg0` after the `v &= ~0x3A0`-style merge, or split the truncation into the else branch only with an explicit `(s32)` on `arg0` before the subtraction.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795822100.9328468,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:b714487c7b4f875d5267e5cc7887706a2929e93b52abfbef1edc57d18ba72f39"
+ },
+ {
+  "function": "float_to_u32_with_mask_360",
+  "text": "Matched score 0, 26 insns (revision e09d73594169ed905431). Exact C is the find_similar donor func_80246B38 shape with threshold 0x202A70, double addend 0x202A78, mask ~0x360, extern u32 D_80075F50. Critical details: `if (!(threshold<=arg0))` (plain-trunc arm first) yields bc1tl with OR arm out-of-line; `(s32)0x80000000` cast avoids the 2^31 unsigned-conversion .rdata constant; raw pointer derefs avoid .rdata relocations. The historical 300-point blocker was source expression, NOT the unit data map.",
+  "by": "opencode-hy4-flash-free-18",
+  "created_at": 1795930848.072251,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9ffa75d39e02ec99e6c6f4857ce7f158dc381dd293663a6f2cffb2ed60067908"
+ },
+ {
+  "function": "float_to_u32_with_mask_2E0",
+  "text": "PC check clean (0 errors/warnings). Kept absolute pool-address casts *(f32*)0x202A80 and *(f64*)0x202A88 and the !(threshold <= value) split: required for the ROM float-to-u32 conversion codegen to match; they are genuine ROM pool addresses, not host pointers.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798690328.2968144,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:d0c035a865d0a199ccc977efdd040682248c05176bcb2c9aab0dd3aa2048994f:0bbac71de4c8eab4ec93d934c00e8e89d263a040cc0fa12443b09df3fa54b821"
+ },
+ {
+  "function": "float_to_u32_with_mask_1E0",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. The int-to-pointer casts *(f32*)0x202A90 and *(f64*)0x202A98 are the ROM 2^31/2^32 conversion constants and must stay as absolute addresses for the SN64 match (named externs/literals emit .rdata relocs); a PC port must substitute the literal values 2147483648.0f / 4294967296.0 instead of dereferencing those addresses. Goto labels do_true/common kept for the match.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798690382.0890253,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:d0c035a865d0a199ccc977efdd040682248c05176bcb2c9aab0dd3aa2048994f:77a3d8f07437373cde09feb5dfc62db32b319cbd71d99556e12ef5a0fb037116"
+ },
+ {
+  "function": "update_external_motion_from_camera_delta",
+  "text": "PC check clean (0 errors/warnings). Kept *(f32*)0x2030F0 pool-address read and volatile stackDelta frame filler: required for matching codegen; the address is a genuine ROM pool constant.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798690659.0553315,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6de25d0daf475752a77ea500105dbf632fb3f8aafb80edc28f3777c4550e8e54:443d333050ee580372a8eae72886645a1decd1c635f35030c66ae263496bb8b0"
+ },
+ {
+  "function": "set_actor_state",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. Typed-struct rewrite (single actor = gActor local, SetActorStateActor members) scored 610 and was refused: target reloads gActor via *actorSlot on the +0x3D/+0x3B/+0x6C stores, so the M2C_FIELD(*actorSlot,...) deref-each-time shape must stay for the match. *(f32*)0x213F40 is an absolute ROM float constant kept for matching; a PC port must substitute its literal value. SetActorStateActor in the header documents the field offsets for future typed callers.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798690701.3000135,
+  "score_before": 610,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6de25d0daf475752a77ea500105dbf632fb3f8aafb80edc28f3777c4550e8e54:3378999fee9a1ece2bd607b5609471b8622b6906948eba08b283450336e508da"
+ },
+ {
+  "function": "finish_expired_effect",
+  "text": "PC check clean (0 errors/warnings). Kept M2C_FIELD offset accesses: matching shape for this m2c draft; a typed effect struct rewrite was not attempted.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798690723.7182822,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6de25d0daf475752a77ea500105dbf632fb3f8aafb80edc28f3777c4550e8e54:15de5d11ad3731e2cca5cce7427cb039a04e9213c4d5e56a7c15342f620839cf"
  }
 ]

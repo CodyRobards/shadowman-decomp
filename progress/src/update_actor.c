@@ -42,7 +42,7 @@ s32 point_hits_box_list(GameObj *, f32, s32);
 void buildRotationMatrix(f32 *, f32 (*)[3]);
 void draw_object_model(GameObj *);
 void advance_object_animation(GameObj *);
-void func_8025B40C(Actor *);
+void set_rotated_frame_draw_order(Actor *);
 s32 set_active_model(s32, s32, s32);
 extern s32 gActiveModelId;
 extern s32 gObjectList;
@@ -135,7 +135,7 @@ void update_actor(Actor *actor) {
         if (!(visibility & 1)) {
             if (((s16)obj->flags & 0x8000) || point_hits_box_list(obj, obj->model->radius, 5) != 0) {
                 if ((u32)(type - 0xB0) < 0xB) {
-                    func_8025B40C(actor);
+                    set_rotated_frame_draw_order(actor);
                 }
                 draw_object_model(obj);
             }

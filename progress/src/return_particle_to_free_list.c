@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 extern void *gFreeParticles;
 extern void *gActiveParticles;
-void func_80296C80(void *arg0) {
+void return_particle_to_free_list(void *arg0) {
     void *next;
     void *prev;
     next = M2C_FIELD(arg0, void **, 0x40);

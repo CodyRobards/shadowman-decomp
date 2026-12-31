@@ -1095,3 +1095,24 @@ typedef struct {
     u8 pad0C[9];
     s8 selectedIndex;
 } ShadowmanMenuPage;
+
+/* Current actor (gActor) fields used by set_actor_state:
+ *   stateId   +0x3B byte: current actor state/action id (the same slot
+ *             ShadowmanActorNode calls attackType); set_actor_state(newState)
+ *             writes it unless flags44 bit 0x10000000 is set
+ *   field3D   +0x3D byte: set to 0x28 when the state changes
+ *   field3E   +0x3E byte: cleared when the state changes
+ *   flags44   +0x44 bitfields: bit 0x10000000 blocks set_actor_state,
+ *             bit 0x400 is cleared by every successful call
+ *   field6C   +0x6C f32: reset to the ROM constant at 0x213F40 on every call */
+typedef struct {
+    u8 pad00[0x3B];
+    u8 stateId;
+    u8 pad3C;
+    s8 field3D;
+    s8 field3E;
+    u8 pad3F[0x44 - 0x3F];
+    s32 flags44;
+    u8 pad48[0x6C - 0x48];
+    f32 field6C;
+} SetActorStateActor;
