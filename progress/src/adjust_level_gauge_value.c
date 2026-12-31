@@ -1,6 +1,6 @@
 extern struct { char pad[0x88]; int x; } gLevelGaugeState;
 extern int D_80075B04;
-int func_8026A150(int a) {
+int adjust_level_gauge_value(int a) {
     int v = gLevelGaugeState.x + a;
     gLevelGaugeState.x = v;
     if (v < 0) {

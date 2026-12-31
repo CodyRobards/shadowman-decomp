@@ -12,20 +12,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80249A30(void *arg0) {
-    s32 *temp_a0;
-    s32 temp_v1;
+/**
+ * Advance the actor behaviour's phase: from phase 0 or 2 it goes to
+ * phase 3, from phase 1 to phase 4; any other phase is left unchanged.
+ * The phase word lives in the behaviour state reached via the entry's
+ * actor node (+0x6C).
+ */
+void update_actor_behaviour_phase(BehaviourPhaseEntry *entry) {
+    BehaviourPhaseState *state;
+    s32 phase;
 
-    temp_a0 = M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 **, 0x6C);
-    temp_v1 = *temp_a0;
-    switch (temp_v1) {                              /* irregular */
+    state = entry->actor->state;
+    phase = state->phase;
+    switch (phase) {
     case 1:
-        *temp_a0 = 4;
+        state->phase = 4;
         return;
     case 0:
     case 2:
-        *temp_a0 = 3;
+        state->phase = 3;
         return;
     }
 }
-

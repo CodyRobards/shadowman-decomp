@@ -8,7 +8,7 @@ typedef struct {
 extern S75AA8 gLevelGaugeState;
 extern void queue_scaled_centered_sprite(f32, f32, s16, s16, s32, s32, u8);
 
-void func_80269224(void) {
+void queue_first_level_gauge_base_sprite_with_context(void) {
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
     queue_scaled_centered_sprite(gLevelGaugeState.x, gLevelGaugeState.y, 0x40, 0x40, *gLevelGaugeState.p10 + 0x200, *gLevelGaugeState.p10, ((u8 *)&gLevelGaugeState)[0x6B]);

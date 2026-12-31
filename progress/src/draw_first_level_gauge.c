@@ -13,7 +13,7 @@ extern S75AA8_B gLevelGaugeState;
 extern E756A0 gLevelGaugeFrameBuffers[];
 extern s32 gFrameBufferIndex;
 extern f32 D_0020E1F8;
-void func_80269224(void);
+void queue_first_level_gauge_base_sprite_with_context(void);
 void set_level_gauge_random_flash_color(void);
 void draw_first_level_gauge1_segments(void);
 void draw_level_gauge_value_spans(void);
@@ -30,7 +30,7 @@ void queue_scaled_centered_sprite(f32, f32, s32, s32, s32, E756A0 *, u8);
  * alphaValue scaled by a ROM float constant. Always returns 1.
  */
 s32 draw_first_level_gauge(void) {
-    func_80269224();
+    queue_first_level_gauge_base_sprite_with_context();
     draw_first_level_gauge1_segments();
     draw_level_gauge_value_spans();
     draw_level_gauge_segments();
