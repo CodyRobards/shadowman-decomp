@@ -5,7 +5,7 @@ extern s32 gBody;
 extern u8 *gActor;
 extern f32 D_213F00;
 
-s32 func_8026F760(void) {
+s32 apply_weapon_camera_shake(void) {
     s32 ret;
     s32 temp_s0;
 

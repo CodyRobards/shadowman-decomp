@@ -987,3 +987,23 @@ struct PaletteCycleSlot {
 typedef struct {
     f32 m[4][4];
 } Matrix4f;
+
+/* ---- motion transform (transform_motion_point) --------------------- */
+
+/* One motion transform (0x40 bytes): a 3x3 matrix plus the translation
+ * applied after it. transform_motion_point computes, for input point p,
+ *   out.x = p.x*m[0][0] + p.y*m[0][1] + p.z*m[0][2] + translation.x
+ * (and likewise for y/z with rows 1/2). */
+typedef struct {
+    f32 matrix[3][3];
+    f32 translation[3];
+    u8 pad30[0x10];
+} MotionTransform;
+
+/* Object owning a motion-transform table, pointed to at +0x40 (the
+ * camera-motion and actor-motion objects callers pass to
+ * transform_motion_point). */
+typedef struct {
+    u8 pad00[0x40];
+    MotionTransform *transforms;
+} MotionTransformOwner;

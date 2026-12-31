@@ -32,7 +32,7 @@ M2C_UNK build_transition_lists_for_instance(f32 *, M2C_UNK *);            /* ext
 M2C_UNK compute_model_bounding_center(M2C_UNK *, f32 *);            /* extern */
 M2C_UNK tick_motion_events(M2C_UNK *, M2C_UNK *);        /* extern */
 M2C_UNK update_camera_motion_impulse();                   /* extern */
-s32 func_80265490();                                /* extern */
+s32 is_camera_underwater();                                /* extern */
 M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 M2C_UNK update_camera_motion(M2C_UNK *);                   /* extern */
 M2C_UNK update_camera_motion_rotated(M2C_UNK *);                   /* extern */
@@ -676,7 +676,7 @@ block_19:
                             queue_surface_decal((M2C_UNK *)&gCamera, 400.0f, temp_f0_6, temp_f0_6, 3);
                         }
                     }
-                } else if (func_80265490() == 0) {
+                } else if (is_camera_underwater() == 0) {
                     if (gFreezeUpdates == 0) {
                         temp_f0_7 = *(f32 *)0x2181B4;
                         queue_surface_decal((M2C_UNK *)&gCamera, 400.0f, temp_f0_7, temp_f0_7, 3);

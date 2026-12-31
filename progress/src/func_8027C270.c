@@ -56,7 +56,7 @@ extern S_D_80075568_Layout gCamera;
 extern Rec212 gWeaponInfo[];
 
 s32 randomNext(void);
-s32 func_8026F760(f32);
+s32 apply_weapon_camera_shake(f32);
 s32 func_8026FD80(f32, s32);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
@@ -222,7 +222,7 @@ void func_8027C270(void) {
     } else {
         kind = get_actor_weapon_stat_tenths();
         if (kind != 0 && fabs(gBody->m28 - gCamera.pos.y) < *(f64 *)0x2146B8) {
-            if ((u8)func_8026F760(gWeaponInfo[gActor->m40].m10) == 1) {
+            if ((u8)apply_weapon_camera_shake(gWeaponInfo[gActor->m40].m10) == 1) {
                 if (kind == 1) {
                     gActor->mAA = 60;
                 }

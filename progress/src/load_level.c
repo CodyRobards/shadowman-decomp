@@ -5,7 +5,7 @@ s32 func_80225CD0();
 s32 func_80232DB0();
 s32 refresh_view_camera_matrices();
 s32 func_80239174();
-s32 func_802422FC();
+s32 mark_texture_entry_for_reload();
 s32 func_802429C0();
 s32 link_zone_triggers_to_objects();
 s32 func_80242B40();
@@ -125,12 +125,12 @@ void load_level(s32 levelId) {
     switch (gLevelId) {
     case 0xC:
         if (flag_is_set(0x63)) {
-            func_802422FC();
+            mark_texture_entry_for_reload();
         }
         break;
     case 0xE:
         if (flag_is_set(0x64)) {
-            func_802422FC();
+            mark_texture_entry_for_reload();
         }
         break;
     }

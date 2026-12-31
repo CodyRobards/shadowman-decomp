@@ -12,18 +12,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void transform_motion_point(void *arg0, s32 arg1, void *arg2, void *arg3) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_fv1f;
-    void *temp_a1;
+/**
+ * Transform inputPoint (an xyz point) by one motion entry and store the result in outputPoint.
+ * motionObject holds a table of 0x40-byte motion transforms at +0x40; entry transformIndex is a 3x3
+ * matrix (floats at +0x00..+0x20) plus a translation vector at +0x24. Each output component is
+ * inputPoint dotted with one matrix row plus the matching translation component, e.g. outputPoint.x =
+ * inputX*m[0][0] + inputY*m[0][1] + inputZ*m[0][2] + translation.x. The M2C_FIELD offsets are kept as
+ * written because the plain struct indexing changes register allocation; see MotionTransform in
+ * context.h for the layo
+ */
+void transform_motion_point(void *motionObject, s32 transformIndex, void *inputPoint, void *outputPoint) {
+    f32 inputZ;
+    f32 inputY;
+    f32 inputX;
+    void *transform;
 
-    temp_fv1f = M2C_FIELD(arg2, f32 *, 0);
-    temp_a1 = (arg1 << 6) + M2C_FIELD(arg0, s32 *, 0x40);
-    temp_ft0f = M2C_FIELD(arg2, f32 *, 4);
-    temp_ft0 = M2C_FIELD(arg2, f32 *, 8);
-    M2C_FIELD(arg3, f32 *, 0) = (f32) ((temp_fv1f * M2C_FIELD(temp_a1, f32 *, 0)) + (temp_ft0f * M2C_FIELD(temp_a1, f32 *, 4)) + (temp_ft0 * M2C_FIELD(temp_a1, f32 *, 8)) + M2C_FIELD(temp_a1, f32 *, 0x24));
-    M2C_FIELD(arg3, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(temp_a1, f32 *, 0xC)) + (temp_ft0f * M2C_FIELD(temp_a1, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(temp_a1, f32 *, 0x14)) + M2C_FIELD(temp_a1, f32 *, 0x28));
-    M2C_FIELD(arg3, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(temp_a1, f32 *, 0x18)) + (temp_ft0f * M2C_FIELD(temp_a1, f32 *, 0x1C)) + (temp_ft0 * M2C_FIELD(temp_a1, f32 *, 0x20)) + M2C_FIELD(temp_a1, f32 *, 0x2C));
+    inputX = M2C_FIELD(inputPoint, f32 *, 0);
+    transform = (transformIndex << 6) + M2C_FIELD(motionObject, s32 *, 0x40);
+    inputY = M2C_FIELD(inputPoint, f32 *, 4);
+    inputZ = M2C_FIELD(inputPoint, f32 *, 8);
+    M2C_FIELD(outputPoint, f32 *, 0) = (f32) ((inputX * M2C_FIELD(transform, f32 *, 0)) + (inputY * M2C_FIELD(transform, f32 *, 4)) + (inputZ * M2C_FIELD(transform, f32 *, 8)) + M2C_FIELD(transform, f32 *, 0x24));
+    M2C_FIELD(outputPoint, f32 *, 4) = (f32) ((inputX * M2C_FIELD(transform, f32 *, 0xC)) + (inputY * M2C_FIELD(transform, f32 *, 0x10)) + (inputZ * M2C_FIELD(transform, f32 *, 0x14)) + M2C_FIELD(transform, f32 *, 0x28));
+    M2C_FIELD(outputPoint, f32 *, 8) = (f32) ((inputX * M2C_FIELD(transform, f32 *, 0x18)) + (inputY * M2C_FIELD(transform, f32 *, 0x1C)) + (inputZ * M2C_FIELD(transform, f32 *, 0x20)) + M2C_FIELD(transform, f32 *, 0x2C));
 }
 

@@ -1,4 +1,4 @@
-extern s32 func_80265490(void);
+extern s32 is_camera_underwater(void);
 extern s32 find_lowest_contact_category(void);
 extern u32 gApproachPlaced;
 /**
@@ -11,7 +11,7 @@ extern u32 gApproachPlaced;
 s32 select_underwater_id_for_contact_category(void) {
     s32 category;
     gApproachPlaced = 0;
-    if (func_80265490()) return 0x138;
+    if (is_camera_underwater()) return 0x138;
     category = (s16)find_lowest_contact_category();
     if (category == -1) return -1;
     switch (category) {

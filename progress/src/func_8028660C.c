@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8026F760(f32);
+s32 apply_weapon_camera_shake(f32);
 extern u8 gWeaponInfo[];
 extern void *gActor;
 
 void func_8028660C(void) {
     u8 *__base_D_212078;
     __base_D_212078 = gWeaponInfo;
-    func_8026F760(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10));
+    apply_weapon_camera_shake(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10));
 }
 

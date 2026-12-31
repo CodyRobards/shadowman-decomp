@@ -18,7 +18,7 @@ extern char D_80036D88[];
 /* Warning: Gap in callee-saved word stack region.
  * Saved: [0x10, 0x20, 0x24, 0x28, 0x2c], gap at: 0x14. */
 typedef struct { unsigned char pad_0[12]; float field_C; float field_10; float field_14; unsigned char pad_18[52]; float field_4C; float field_50; float field_54; } __repair_record_temp_v0;
-void func_80297F20(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
+void spawn_particle_at_position(s32 arg0, f32 arg1, f32 arg2, f32 arg3) {
     f32 temp_fv0;
     void *temp_v0;
 

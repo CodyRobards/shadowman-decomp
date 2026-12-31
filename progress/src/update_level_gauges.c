@@ -6,7 +6,7 @@ extern void update_first_level_gauge(void *);
 extern void func_8026A38C(void *);
 extern void func_8026A420(void *);
 extern void func_8026A4B4(void *);
-extern void func_8026A548(void *);
+extern void update_fifth_level_gauge_timer(void *);
 extern void tick_gauge_colour_fade(void);
 
 s32 update_level_gauges(void *arg0) {
@@ -16,7 +16,7 @@ s32 update_level_gauges(void *arg0) {
         func_8026A38C(arg0);
         func_8026A420(arg0);
         func_8026A4B4(arg0);
-        func_8026A548(arg0);
+        update_fifth_level_gauge_timer(arg0);
         tick_gauge_colour_fade();
         return 1;
     }

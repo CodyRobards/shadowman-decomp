@@ -16,32 +16,38 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void quat_normalize(void *arg0) {
-    f32 temp_f0;
-    f32 temp_f4;
-    f32 temp_f5;
-    f32 temp_f6;
-    f32 temp_f7;
-    f32 temp_f9;
+/**
+ * Normalizes the quaternion (w,x,y,z at offsets 0..0xC) in place to unit length by scaling each
+ * component by 1/sqrt(length squared). If the length squared is zero, resets it to the identity
+ * quaternion (x=y=z=0, w from the pool constant). Called by euler_triple_to_quaternion after building
+ * a quaternion from Euler angles.
+ */
+void quat_normalize(void *quat) {
+    f32 lengthSquared;
+    f32 z;
+    f32 y;
+    f32 x;
+    f32 w;
+    f32 scale;
 
-    temp_f7 = M2C_FIELD(arg0, f32 *, 0);
-    temp_f6 = M2C_FIELD(arg0, f32 *, 4);
-    temp_f5 = M2C_FIELD(arg0, f32 *, 8);
-    temp_f4 = M2C_FIELD(arg0, f32 *, 0xC);
-    temp_f0 = (temp_f7 * temp_f7) + (temp_f6 * temp_f6) + (temp_f5 * temp_f5) + (temp_f4 * temp_f4);
-    if (temp_f0 > 0.0f) {
-        temp_f9 = *(f32 *)0x202658 / (f32) sqrt((f64) temp_f0);
-        M2C_FIELD(arg0, f32 *, 0) = (f32) (temp_f7 * temp_f9);
-        M2C_FIELD(arg0, f32 *, 4) = (f32) (temp_f6 * temp_f9);
-        M2C_FIELD(arg0, f32 *, 8) = (f32) (temp_f5 * temp_f9);
-        M2C_FIELD(arg0, f32 *, 0xC) = (f32) (temp_f4 * temp_f9);
+    w = M2C_FIELD(quat, f32 *, 0);
+    x = M2C_FIELD(quat, f32 *, 4);
+    y = M2C_FIELD(quat, f32 *, 8);
+    z = M2C_FIELD(quat, f32 *, 0xC);
+    lengthSquared = (w * w) + (x * x) + (y * y) + (z * z);
+    if (lengthSquared > 0.0f) {
+        scale = *(f32 *)0x202658 / (f32) sqrt((f64) lengthSquared);
+        M2C_FIELD(quat, f32 *, 0) = (f32) (w * scale);
+        M2C_FIELD(quat, f32 *, 4) = (f32) (x * scale);
+        M2C_FIELD(quat, f32 *, 8) = (f32) (y * scale);
+        M2C_FIELD(quat, f32 *, 0xC) = (f32) (z * scale);
     } else {
-        M2C_FIELD(arg0, f32 *, 4) = 0.0f;
+        M2C_FIELD(quat, f32 *, 4) = 0.0f;
         {
-        f32 fallback = *(f32 *)0x20265C;
-        M2C_FIELD(arg0, f32 *, 8) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0xC) = 0.0f;
-        M2C_FIELD(arg0, f32 *, 0) = fallback;
+        f32 fallbackW = *(f32 *)0x20265C;
+        M2C_FIELD(quat, f32 *, 8) = 0.0f;
+        M2C_FIELD(quat, f32 *, 0xC) = 0.0f;
+        M2C_FIELD(quat, f32 *, 0) = fallbackW;
         }
     }
 }
