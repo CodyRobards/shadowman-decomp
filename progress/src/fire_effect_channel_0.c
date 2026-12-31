@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK fire_aimed_effect_channel(M2C_UNK);                     /* extern */
 
+/**
+ * Fires the aimed weapon/effect on channel 0 by calling fire_aimed_effect_channel(0). Called when the
+ * fire button is released with enough charge (see update_fire_channel_from_input).
+ */
 void fire_effect_channel_0(void) {
     fire_aimed_effect_channel(0);
 }

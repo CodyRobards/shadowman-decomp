@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawn_camera_aim_effect(M2C_UNK);                     /* extern */
+M2C_UNK spawnEffectBurst(M2C_UNK);                     /* extern */
 
-void func_80265820(void) {
-    spawn_camera_aim_effect(0);
+/**
+ * Spawns the effect burst for the left side (side 0) of the actor by forwarding to spawnEffectBurst,
+ * which sprays particles around the spawned effect and queues its sound.
+ */
+void spawn_left_effect_burst(void) {
+    spawnEffectBurst(0);
 }
 

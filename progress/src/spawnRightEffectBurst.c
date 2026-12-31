@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK spawnEffectBurst(M2C_UNK);                     /* extern */
 
+/**
+ * Spawns the right-side effect burst (side 1) of the actor, alongside spawn_left_effect_burst (side 0)
+ * and the shared spawnEffectBurst worker.
+ */
 void spawnRightEffectBurst(void) {
     spawnEffectBurst(1);
 }

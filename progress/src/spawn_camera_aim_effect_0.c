@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawn_camera_motion_aim_effect(M2C_UNK);                     /* extern */
+M2C_UNK spawn_camera_aim_effect(M2C_UNK);                     /* extern */
 
-void func_80266700(void) {
-    spawn_camera_motion_aim_effect(1);
+/**
+ * Table/callback shim (no direct callers): spawns the camera aim effect with kind 0 via
+ * spawn_camera_aim_effect(0).
+ */
+void spawn_camera_aim_effect_0(void) {
+    spawn_camera_aim_effect(0);
 }
 

@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawn_aimed_effect_for_channel(M2C_UNK);                     /* extern */
+void spawn_camera_aim_effects(s32 slot);                     /* extern */
 
-void func_80265B4C(void) {
-    spawn_aimed_effect_for_channel(1);
+/**
+ * Spawns the slot-0 pair of camera-aim effects. Thin wrapper over
+ * spawn_camera_aim_effects(0), called through a table/pointer (no direct
+ * callers); its sister at 80265530 does the same for slot 1.
+ */
+void spawn_camera_aim_effects_slot0(void) {
+    spawn_camera_aim_effects(0);
 }
-

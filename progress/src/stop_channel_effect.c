@@ -14,6 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK send_channel_stop_message();                            /* extern */
 
+/**
+ * Table-dispatched callback that stops the running channel effect by forwarding to
+ * send_channel_stop_message (posts a type-3 stop message to the channel-control queue); called on menu
+ * open and transitions.
+ */
 void stop_channel_effect(void) {
     send_channel_stop_message();
 }

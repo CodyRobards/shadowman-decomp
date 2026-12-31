@@ -16,6 +16,10 @@ extern s32 D_80058E00;
 extern s32 gDisplayNodeListHead;
 extern s32 gDisplayEntryCount;
 
+/**
+ * Clears the display-node list state (D_80058E00, gDisplayNodeListHead and gDisplayEntryCount),
+ * emptying the list built by register_display_node/build_node_display_list.
+ */
 void reset_display_nodes(void) {
     D_80058E00 = 0;
     gDisplayNodeListHead = 0;

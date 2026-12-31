@@ -14,6 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK update_camera_effect(M2C_UNK);                     /* extern */
 
+/**
+ * Spawns the camera effect for slot 1: a thin wrapper that forwards to update_camera_effect with
+ * argument 1, which derives the effect's position and velocity from the camera motion, view and aim
+ * state, snaps it to level geometry and spawns it.
+ */
 void update_camera_effect_1(void) {
     update_camera_effect(1);
 }

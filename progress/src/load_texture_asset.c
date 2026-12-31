@@ -12,9 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK alloc_and_unpack_archive_entry();                            /* extern */
+s32 alloc_and_unpack_archive_entry(void *archive, s32 entryId); /* extern */
 
-void load_texture_asset(void) {
-    alloc_and_unpack_archive_entry();
+/**
+ * Allocates and unpacks one archive entry (a texture) and returns the
+ * unpacked buffer address. Thin pass-through to
+ * alloc_and_unpack_archive_entry; the fading-sprite slideshow calls it
+ * with the menu archive and the current entry's texture id.
+ */
+s32 load_texture_asset(void *archive, s32 entryId) {
+    return alloc_and_unpack_archive_entry(archive, entryId);
 }
-

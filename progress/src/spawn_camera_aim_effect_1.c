@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK fire_effect_from_camera(M2C_UNK);                     /* extern */
+M2C_UNK spawn_camera_aim_effect(M2C_UNK);                     /* extern */
 
-void func_80266884(void) {
-    fire_effect_from_camera(0);
+/**
+ * Slot-1 wrapper: spawns the camera-aim effect for slot 1 by calling spawn_camera_aim_effect(1). Its
+ * sibling spawn_camera_aim_effect_0 does the same for slot 0.
+ */
+void spawn_camera_aim_effect_1(void) {
+    spawn_camera_aim_effect(1);
 }
 

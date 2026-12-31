@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_texture_heap_slots_for_owner();                            /* extern */
 
+/**
+ * Thin shim that frees the texture heap slots owned by the current owner (via
+ * free_texture_heap_slots_for_owner); called from the menu and view-switch cleanup paths.
+ */
 void unload_textures_for_owner(void) {
     free_texture_heap_slots_for_owner();
 }

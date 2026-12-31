@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawn_camera_aim_effects(M2C_UNK);                     /* extern */
+void fire_weapon_shot(s32 weaponIndex);                     /* extern */
 
-void func_80265530(void) {
-    spawn_camera_aim_effects(1);
+/**
+ * Fires weapon 0's shot effect. Thin wrapper over fire_weapon_shot(0),
+ * called through a table/pointer (no direct callers); its sister at
+ * 80265F48 does the same for weapon 1.
+ */
+void fire_weapon_shot_weapon0(void) {
+    fire_weapon_shot(0);
 }
-

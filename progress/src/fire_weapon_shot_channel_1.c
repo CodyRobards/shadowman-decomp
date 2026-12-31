@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 load_model_from_stream();
+M2C_UNK fire_weapon_shot(M2C_UNK);                     /* extern */
 
-void func_8023CA48(s32 arg0) {
-    load_model_from_stream(arg0, 0);
+/**
+ * Fires the weapon shot for channel/weapon index 1 by calling fire_weapon_shot(1), the channel-1
+ * counterpart of fire_effect_channel_0. Reached through a pointer/table rather than a direct call.
+ */
+void fire_weapon_shot_channel_1(void) {
+    fire_weapon_shot(1);
 }
 

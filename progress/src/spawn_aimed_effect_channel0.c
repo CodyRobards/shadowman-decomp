@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawnEffectBurst(M2C_UNK);                     /* extern */
+M2C_UNK spawn_aimed_effect_for_channel(M2C_UNK);                     /* extern */
 
-void spawnLeftEffectBurst(void) {
-    spawnEffectBurst(0);
+/**
+ * Shim (mirrors spawn_effect_channel1): spawns the aimed effect for channel 0 via
+ * spawn_aimed_effect_for_channel(0).
+ */
+void spawn_aimed_effect_channel0(void) {
+    spawn_aimed_effect_for_channel(0);
 }
 

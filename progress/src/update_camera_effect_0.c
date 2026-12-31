@@ -14,6 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK update_camera_effect(M2C_UNK);                     /* extern */
 
+/**
+ * Slot-0 wrapper: updates/spawns the camera effect for slot 0 by calling update_camera_effect(0),
+ * which works out the spawn point and velocity from the camera-motion anchor, aim state and view
+ * direction, sweep-snaps the point to level geometry, and starts the effect channel.
+ */
 void update_camera_effect_0(void) {
     update_camera_effect(0);
 }

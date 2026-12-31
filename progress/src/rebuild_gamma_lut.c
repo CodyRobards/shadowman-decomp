@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK build_gamma_lut();                            /* extern */
 
+/**
+ * Rebuilds the gamma-correction lookup table by calling build_gamma_lut(); invoked during the
+ * model/light reset in func_802CF620 so colours are re-gamma-encoded for the new state.
+ */
 void rebuild_gamma_lut(void) {
     build_gamma_lut();
 }

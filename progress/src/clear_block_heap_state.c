@@ -16,6 +16,11 @@ extern s32 gHeapBlockTable;
 extern s32 gHeapBlockData;
 extern s32 D_80059898;
 
+/**
+ * Resets the block-heap state used by init_block_heap: clears gHeapBlockTable, gHeapBlockData and the
+ * following state word D_80059898 (also used by heap_allocate_blocks; its exact role was not verified
+ * here, so its generated name is kept).
+ */
 void clear_block_heap_state(void) {
     gHeapBlockTable = 0;
     gHeapBlockData = 0;

@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawn_camera_aim_effects(M2C_UNK);                     /* extern */
+s32 load_model_from_stream();
 
-void func_80265514(void) {
-    spawn_camera_aim_effects(0);
+/**
+ * Table-dispatched wrapper that loads the owner's model from its stream using the default allocator
+ * (load_model_from_stream with altAllocator = 0).
+ */
+void load_model_default_allocator(s32 owner) {
+    load_model_from_stream(owner, 0);
 }
 

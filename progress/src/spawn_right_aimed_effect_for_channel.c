@@ -12,9 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawn_camera_aim_effect(M2C_UNK);                     /* extern */
+M2C_UNK spawn_aimed_effect_for_channel(M2C_UNK);                     /* extern */
 
-void func_8026583C(void) {
-    spawn_camera_aim_effect(1);
+/**
+ * Spawns the aimed effect for the right channel (channel 1), delegating to
+ * spawn_aimed_effect_for_channel; the channel-0 counterpart is the wrapper at 0x80265B30.
+ */
+void spawn_right_aimed_effect_for_channel(void) {
+    spawn_aimed_effect_for_channel(1);
 }
 

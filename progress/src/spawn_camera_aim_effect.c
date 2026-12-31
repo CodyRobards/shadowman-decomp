@@ -39,7 +39,7 @@ static inline void rotate_vec_by_camera_matrix_yz(AimVec3 *out, f32 (*m)[3], Aim
 
 /**
  * Spawns the camera-aim effect for one slot (called with slot 0/1 by the
- * two tiny wrappers func_80265820/func_8026583C). It works out a spawn
+ * two tiny wrappers spawn_camera_aim_effect_0/spawn_camera_aim_effect_1). It works out a spawn
  * point on a camera-motion anchor and a velocity: toward the aim target
  * in alternate view, along the normalized aim direction when a target is
  * locked, otherwise straight ahead of the camera. Unless the current

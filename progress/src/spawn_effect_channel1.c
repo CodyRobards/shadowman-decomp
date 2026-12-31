@@ -14,6 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK fire_aimed_effect_channel(M2C_UNK);                     /* extern */
 
+/**
+ * Shim that fires aimed effect channel 1 via fire_aimed_effect_channel(1); called from
+ * update_camera_effect_channel1.
+ */
 void spawn_effect_channel1(void) {
     fire_aimed_effect_channel(1);
 }
