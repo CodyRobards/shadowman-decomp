@@ -31,7 +31,7 @@ extern void transformVector(f32, f32, f32, void *, void *);
 extern f32 distance_sq_between_points(void *, void *);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern void func_8024C030(void *);
-extern void func_8025F15C(s16);
+extern void set_menu_cursor_to_entry_id(s16);
 extern void func_80263020(void *, void *, void *);
 extern void call_effect_channel_handler(s32, s32);
 extern void set_flag(s32);
@@ -243,7 +243,7 @@ void update_transition(Transition *transition)
   func_8024C030(transition);
   if (transition->type != 0x13)
   {
-    func_8025F15C(transition->type);
+    set_menu_cursor_to_entry_id(transition->type);
     gCurrentViewChanged = on;
     gCurrentView = &D_25EB34;
   }

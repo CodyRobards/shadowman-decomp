@@ -1,30 +1,37 @@
-typedef struct { s16 time; u8 unk2; u8 value; } Entry_3CC4;
+typedef struct { s16 time; u8 unused2; u8 value; } TimedEntry;
 
-extern Entry_3CC4 D_21AB8C[];
-extern u8 D_80045C3C;
+extern TimedEntry gTimedEntryTable[];
+extern u8 gTimedEntryIndex;
 extern u8 gEntryTotals[2];
-extern u8 D_8007C320;
+extern u8 gUseFixedEntryTotals;
 
+/**
+ * Sets the entry totals from the timed table (game mode 5, called by
+ * reset_effect_state_by_game_mode). If the one-shot fixed-totals flag is
+ * set, the totals become {4, 0x18} and the flag clears. Otherwise the
+ * current timed entry (at gTimedEntryIndex) provides totals[0] (its time)
+ * and totals[1] (its value), the index advances, and it wraps to 0 when
+ * the next entry's time is negative.
+ */
 void set_entry_totals_from_timed_table(void) {
-    s32 i;
+    s32 index;
 
-    if (D_8007C320 != 0) {
+    if (gUseFixedEntryTotals != 0) {
         gEntryTotals[0] = 4;
         gEntryTotals[1] = 0x18;
-        D_8007C320 = 0;
+        gUseFixedEntryTotals = 0;
         return;
     }
-    i = D_80045C3C;
-    D_80045C3C = i + 1;
-    gEntryTotals[0] = D_21AB8C[i].time;
+    index = gTimedEntryIndex;
+    gTimedEntryIndex = index + 1;
+    gEntryTotals[0] = gTimedEntryTable[index].time;
     {
-        u8 value = D_21AB8C[(u8)i].value;
-        s32 next = D_21AB8C[D_80045C3C].time;
+        u8 entryValue = gTimedEntryTable[(u8)index].value;
+        s32 nextTime = gTimedEntryTable[gTimedEntryIndex].time;
 
-        gEntryTotals[1] = value;
-        if (next < 0) {
-            D_80045C3C = 0;
+        gEntryTotals[1] = entryValue;
+        if (nextTime < 0) {
+            gTimedEntryIndex = 0;
         }
     }
 }
-

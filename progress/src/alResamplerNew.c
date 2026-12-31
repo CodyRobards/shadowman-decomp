@@ -18,7 +18,12 @@ extern char D_1122B0[];
 extern char D_112470[];
 
 typedef struct { unsigned char pad_0[20]; int field_14; float field_18; int field_1C; int field_20; int field_24; int field_28; int field_2C; int field_30; } __repair_record_arg0;
-void func_8011124C(void *arg0, s32 arg1) {
+/**
+ * Libultra alResamplerNew: initialise a resampler filter on the given heap, wiring its pull/param
+ * handlers, allocating its 0x20-byte resample state, and resetting ratio/sample/param-link state.
+ * Called by new_audio_synth for every voice's resampler.
+ */
+void alResamplerNew(void *arg0, s32 arg1) {
     init_filter(arg0, D_1122B0, D_112470, 1);
     ((__repair_record_arg0*)arg0)->field_14 = alloc_from_heap(0, 0, arg1, 1, 0x20);
     ((__repair_record_arg0*)arg0)->field_20 = 0;

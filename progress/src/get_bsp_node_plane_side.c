@@ -2,15 +2,20 @@ extern float gContactQuerySphere[];
 extern u8 *gCollisionNodeTable;
 extern u8 *gActiveModel;
 
-s32 get_bsp_node_plane_side(s32 arg0) {
-    s32 var_v0;
-    float *temp_v1;
+/**
+ * Returns which side of a BSP node's splitting plane the contact sphere's centre lies on: -1 when the
+ * plane equation (normal·centre + offset) is negative, else 1. Called by
+ * traverse_bsp_for_sphere_contacts while walking the node tree.
+ */
+s32 get_bsp_node_plane_side(s32 nodeIndex) {
+    s32 side;
+    float *plane;
 
-    temp_v1 = (float *)(*(u8 **)(gActiveModel + 0x1C) + (*(s16 *)(gCollisionNodeTable + arg0 * 0x22) * 0x10));
-    var_v0 = -1;
-    if (!(((temp_v1[0] * gContactQuerySphere[0]) + (temp_v1[1] * gContactQuerySphere[1]) + (temp_v1[2] * gContactQuerySphere[2]) + temp_v1[3]) < 0.0f)) {
-        var_v0 = 1;
+    plane = (float *)(*(u8 **)(gActiveModel + 0x1C) + (*(s16 *)(gCollisionNodeTable + nodeIndex * 0x22) * 0x10));
+    side = -1;
+    if (!(((plane[0] * gContactQuerySphere[0]) + (plane[1] * gContactQuerySphere[1]) + (plane[2] * gContactQuerySphere[2]) + plane[3]) < 0.0f)) {
+        side = 1;
     }
-    return var_v0;
+    return side;
 }
 

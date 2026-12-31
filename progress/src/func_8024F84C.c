@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80248210(void *);                      /* extern */
+M2C_UNK shatter_actor_into_fragments(void *);                      /* extern */
 M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_24F7E0;
 extern s32 gWantedActorId;
@@ -22,6 +22,6 @@ void func_8024F84C(void *arg0) {
         gWantedActorId = 0x1A6;
         dispatch_flagged_callbacks(2, &D_24F7E0);
     }
-    func_80248210(arg0);
+    shatter_actor_into_fragments(arg0);
 }
 

@@ -4108,7 +4108,7 @@ void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
 Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
 s32     func_80110C1C(void *filter, s32 paramID, void *param);
 
-void    func_8011124C(ALResampler *r, ALHeap *hp);
+void    alResamplerNew(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
 s32     al_resampler_param(void *f, s32 paramID, void *param);
 
@@ -4301,7 +4301,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         alLoadNew(&pvoice->decoder, synth->dma, heap);
         al_load_param(&pvoice->decoder, AL_FILTER_SET_SOURCE, 0);
 
-        func_8011124C(&pvoice->resampler, heap);
+        alResamplerNew(&pvoice->resampler, heap);
         al_resampler_param(&pvoice->resampler, AL_FILTER_SET_SOURCE, &pvoice->decoder);
 
         al_envmixer_new(&pvoice->envmixer, heap);

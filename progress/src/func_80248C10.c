@@ -1,7 +1,7 @@
 typedef struct { char pad[0x50]; unsigned char b50; char pad2; short h52; } S;
 extern S *gEffectContactOwner;
 void register_actor_spawn(int, int);
-void func_80248210(void *);
+void shatter_actor_into_fragments(void *);
 void func_80248C10(int *arg0) {
     S *p = gEffectContactOwner;
     if (p != 0) {
@@ -10,7 +10,7 @@ void func_80248C10(int *arg0) {
             if (p->b50 != 10) return;
         case 10:
             register_actor_spawn(arg0[2], 0);
-            func_80248210(arg0);
+            shatter_actor_into_fragments(arg0);
         }
     }
 }

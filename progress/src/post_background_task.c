@@ -4,7 +4,7 @@ extern u8 D_8002C271;
 extern s8 D_800590E0;
 extern s8 D_80059118;
 
-void func_8022254C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void post_background_task(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s8 *__base_D_80059118;
     s8 *p;
     s8 *base;

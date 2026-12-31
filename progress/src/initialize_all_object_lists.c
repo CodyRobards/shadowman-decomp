@@ -13,8 +13,13 @@ extern s32 gExtraObjectListIds;
 extern s32 gObjectListHeads;
 extern s32 gTeamListHeads;
 
-s32 func_80260E74(void) {
-    s32 var_v0;
+/**
+ * Level-load reset of the object-list globals (called from load_level, result dropped): clears every
+ * list-head word, recreates the heads with initialize_list_heads, then builds the extra object id
+ * table. Returns 1 only if that table was built and the object list heads exist, else 0.
+ */
+s32 initialize_all_object_lists(void) {
+    s32 success;
 
     D_80030C50 = 0;
     gExtraObjectListIds = 0;
@@ -25,11 +30,11 @@ s32 func_80260E74(void) {
     D_8002D498 = 0;
     gDefaultListHead = 0;
     gCollisionBoxListHead = 0;
-    var_v0 = 0;
+    success = 0;
     initialize_list_heads();
     if (build_extra_object_id_table() != 0) {
-        var_v0 = get_sound_group_list_heads() != 0;
+        success = get_sound_group_list_heads() != 0;
     }
-    return var_v0;
+    return success;
 }
 

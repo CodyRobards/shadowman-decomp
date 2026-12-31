@@ -18,9 +18,9 @@ void *alloc_fixed_matrix(void);
 void convert_float_matrix_to_fixed(f32 *, void *);
 Gfx_802245B8 *alloc_display_list(s32);
 Gfx_802245B8 *emit_light_commands(Gfx_802245B8 *, f32 *);
-void func_802255D4(u16);
-void func_80225660(u16);
-void func_802256EC(u16);
+void queue_pending_other_mode_l_layer0(u16);
+void queue_pending_other_mode_l_layer1(u16);
+void queue_pending_other_mode_l_layer2(u16);
 void emit_othermode_layer0(u16);
 void emit_othermode_layer1(u16);
 void emit_othermode_layer2(u16);
@@ -78,19 +78,19 @@ void build_and_enqueue_model_display_list(void *unused, Obj_802245B8 *modelObj) 
     CMD(dlWritePos++, 0xDF000000, 0);
     if ((modelObj->flags.word & 0x7F) == 1) {
         if (modelObj->dl40 != 0) {
-            func_802255D4(setOtherModeA);
+            queue_pending_other_mode_l_layer0(setOtherModeA);
             emit_othermode_layer0(setOtherModeB);
             CMD(gDisplayListPosLayer0++, 0xDE000000, modelDisplayList);
             CMD(gDisplayListPosLayer0++, 0xDE000000, modelObj->dl40);
         }
         if (modelObj->dl44 != 0) {
-            func_80225660(setOtherModeA);
+            queue_pending_other_mode_l_layer1(setOtherModeA);
             emit_othermode_layer1(setOtherModeB);
             CMD(gDisplayListPos++, 0xDE000000, modelDisplayList);
             CMD(gDisplayListPos++, 0xDE000000, modelObj->dl44);
         }
         if (modelObj->dl48 != 0) {
-            func_802256EC(setOtherModeA);
+            queue_pending_other_mode_l_layer2(setOtherModeA);
             emit_othermode_layer2(setOtherModeB);
             CMD(gDisplayListPosLayer2++, 0xDE000000, modelDisplayList);
             CMD(gDisplayListPosLayer2++, 0xDE000000, modelObj->dl48);

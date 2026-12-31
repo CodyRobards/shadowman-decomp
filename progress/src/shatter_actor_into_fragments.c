@@ -80,7 +80,7 @@ extern Game *gEffectContactOwner;
 extern s32 gLevelId;
 extern Ent209890 gLevels[];
 
-void func_80248210(Actor *arg0) {
+void shatter_actor_into_fragments(Actor *arg0) {
     Vec3f pos;
     Vec3f rot;
     s32 total;

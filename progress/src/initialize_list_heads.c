@@ -26,7 +26,7 @@ extern s32 gHighestModelEntryIndex;
  * Creates the global list heads if missing: allocates zeroed arrays of gHighestModelEntryIndex+1 heads
  * for the object lists and team lists and fills each slot with a fresh head from create_list_head, then
  * creates the singleton heads D_8002D490, D_8002D494, D_8002D498 and gDefaultListHead. Called by
- * func_80260E74 after those globals are cleared.
+ * initialize_all_object_lists after those globals are cleared.
  */
 void initialize_list_heads(void) {
     s32 objectCount;

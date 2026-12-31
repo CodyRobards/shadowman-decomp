@@ -76,7 +76,7 @@ f32 absolute_yaw_difference(f32, f32);
 f32 func_80272214(f32);
 f32 get_actor_yaw_difference(void);
 void func_80274468(void);
-void func_802744E8(void);
+void trigger_actor_reaction_once(void);
 void playSound(s32, void *, s32);
 void stop_sound(s32, void *);
 u8 refresh_actor_line_of_sight_if_due(void);
@@ -234,7 +234,7 @@ void func_80279A60(void) {
         dz = n->z - c->z2C;
         if (fabsf(dx) + fabsf(dz) + fabsf(dy) < *(f32 *)0x214448 || c->y28 < n->y) {
             playSound(0x52, &c->x24, 0);
-            func_802744E8();
+            trigger_actor_reaction_once();
             set_actor_state(1);
         }
         break;

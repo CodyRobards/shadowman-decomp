@@ -10,7 +10,7 @@ s32 func_802429C0();
 s32 link_zone_triggers_to_objects();
 s32 load_and_spawn_zone_triggers();
 s32 load_level_object_records();
-s32 func_80260E74();
+s32 initialize_all_object_lists();
 s32 init_viewports_and_camera_ranges();
 s32 load_view_model();
 s32 init_level_gauge_state(f32, f32, f32, u8);
@@ -24,7 +24,7 @@ s32 func_802D1F54();
 s32 load_level_events();
 void initialize_puzzle_objects();
 void func_80248D18();
-void func_80259A2C();
+void initialize_elevator_objects();
 typedef struct {
     s32 unk0;
     s32 unk4;
@@ -86,7 +86,7 @@ void load_level(s32 levelId) {
     }
     reset_level_globals();
     func_8010E86C();
-    func_80260E74();
+    initialize_all_object_lists();
     func_802429C0();
     set_level_spawn_data();
     if (gLevels[levelId].unk1A != -1 && (gSystemFlags & 0x20)) {
@@ -114,7 +114,7 @@ void load_level(s32 levelId) {
         func_80248D18(D_80072CB0);
     case 3:
     case 19:
-        func_80259A2C();
+        initialize_elevator_objects();
         break;
     }
     set_active_model(gObjectList, gLevels[levelId].unk4, 1);

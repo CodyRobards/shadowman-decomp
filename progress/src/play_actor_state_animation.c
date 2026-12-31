@@ -3,7 +3,7 @@ typedef struct { u8 pad0[0x40]; u8 actorIndex; u8 pad41[3]; s32 flags; s32 flags
 extern Actor *gActor;
 s32 force_play_actor_anim(s32, s32);
 void start_actor_reaction(s32);
-void func_802744E8(void);
+void trigger_actor_reaction_once(void);
 void func_802745BC(void);
 s32 func_802BA118(s32, u32);
 s32 lookup_effect_kind(s32);
@@ -13,7 +13,7 @@ s32 lookup_effect_kind(s32);
  * animArg is passed through to the motion starter. States 1 and 2 clear the
  * 0x08000000 flag bit first and fall back to start_actor_reaction when the wanted
  * motion is -1 or already playing; state 0 returns -1 instead when flags2 bit
- * 0x10 is set, and also returns -1 (after func_802744E8) for the listed actor
+ * 0x10 is set, and also returns -1 (after trigger_actor_reaction_once) for the listed actor
  * indexes when unk55 is 1. The result is the animState played, or -1 for an
  * unknown state / no animation played.
  */
@@ -33,7 +33,7 @@ s32 play_actor_state_animation(s32 state0AnimId, s32 state1AnimId, s32 state2Ani
             case 39:
             case 54:
             case 55:
-                func_802744E8();
+                trigger_actor_reaction_once();
                 return -1;
             }
         }
@@ -46,7 +46,7 @@ s32 play_actor_state_animation(s32 state0AnimId, s32 state1AnimId, s32 state2Ani
             return 0;
         }
         if (lookup_effect_kind(gActor->actorIndex) == 3) {
-            func_802744E8();
+            trigger_actor_reaction_once();
         }
         return 0;
     case 1:

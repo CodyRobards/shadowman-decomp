@@ -62,7 +62,7 @@ s32 playSound(s16, s32, s32);
 s32 play_sound_at(Vec5724C *, s32, s32);
 void stop_sound(s32);
 void move_node_to_object_list(Node5724C *, s32);
-void func_802571C0(Node5724C *);
+void refresh_node_area_from_position(Node5724C *);
 void func_80263020(Vec5724C *, Vec5724C *, Vec5724C *);
 
 #define F5724C(addr) (*(f32 *)(addr))
@@ -268,8 +268,8 @@ set_destination:
                 }
 
                 obj->renderZ = obj->pos.z = obj->pos.z + state->speed;
-                func_802571C0(self);
-                func_802571C0(state->partner);
+                refresh_node_area_from_position(self);
+                refresh_node_area_from_position(state->partner);
 
                 if (__builtin_fabs((f64)(obj->pos.z - state->targetZ)) < 4.0) {
                     other->active = 0;
