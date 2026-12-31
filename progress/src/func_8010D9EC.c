@@ -29,7 +29,7 @@ extern Player *gBody;
 extern Player gCamera;
 extern Glob *gActor;
 
-s32 func_8010BCF4(Actor *);
+s32 update_script_actor_anim_loop_flag(Actor *);
 void play_script_actor_animation(Actor *, s32);
 u8 steer_actor_toward_goal(Actor *);
 u8 restart_script_actor_animation(Actor *, s32);
@@ -124,7 +124,7 @@ s32 __repair_phase_t;
     if (s->cur->dur < 0xFE) {
         s->timer += D_80052776;
     }
-    func_8010BCF4(a);
+    update_script_actor_anim_loop_flag(a);
 
     k0 = *(f32 *)0x102048;
     k1 = *(f32 *)0x10204C;

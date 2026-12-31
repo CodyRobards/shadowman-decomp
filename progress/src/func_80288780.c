@@ -76,7 +76,7 @@ void update_actor_airborne_flag(void);
 void accumulate_actor_velocity_and_move(void);
 s32 commit_attack_if_in_facing_range(f32, f32, s32);
 void try_enter_actor_state16_when_in_range(f32, s32);
-void func_80274204(s32);
+void set_state_if_anim_done_with_weapon_init(s32);
 void play_actor_state_animation(s32, s32, s32, s32);
 void decide_actor_attack_or_idle_anim(void *, s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
@@ -280,7 +280,7 @@ Lcase15:
     goto Ldone;
 Lcase16:
     play_actor_anim(0xD, 0x4B);
-    func_80274204(2);
+    set_state_if_anim_done_with_weapon_init(2);
     goto Ldone;
 Lcase17:
     gActor->unk54 = 0xA;

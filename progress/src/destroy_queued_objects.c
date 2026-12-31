@@ -1,26 +1,32 @@
 typedef struct N { struct N *next; } N;
-void func_8025BF58(void *);
+void destroy_object_node(void *);
 extern s32 gFrameCounters[];
 extern N *gDestroyQueueCurrentHead;
 extern N *gDestroyQueueNextHead;
 
+/**
+ * Runs on ticked frames (gFrameCounters[1] != 0) from run_frame_updates: destroys every queued object
+ * node in the current destroy queue except the head node and the final node (destroy_object_node frees
+ * each node's object and unlinks it), then swaps the current/next queue heads so the other queue
+ * becomes current. The next queue collects objects queued for destruction during the frame.
+ */
 void destroy_queued_objects(void) {
-    N *node;
-    N *cur;
-    N *first;
+    N *listNode;
+    N *nodeToDestroy;
+    N *nextNode;
 
     if (gFrameCounters[1] != 0) {
-        node = gDestroyQueueCurrentHead;
-        if ((cur = node->next) != 0) {
-            for (node = cur; node->next != 0; node = first) {
-                cur = node;
-                first = cur->next;
-                func_8025BF58(cur);
+        listNode = gDestroyQueueCurrentHead;
+        if ((nodeToDestroy = listNode->next) != 0) {
+            for (listNode = nodeToDestroy; listNode->next != 0; listNode = nextNode) {
+                nodeToDestroy = listNode;
+                nextNode = nodeToDestroy->next;
+                destroy_object_node(nodeToDestroy);
             }
         }
-        node = gDestroyQueueCurrentHead;
+        listNode = gDestroyQueueCurrentHead;
         gDestroyQueueCurrentHead = gDestroyQueueNextHead;
-        gDestroyQueueNextHead = node;
+        gDestroyQueueNextHead = listNode;
     }
 }
 

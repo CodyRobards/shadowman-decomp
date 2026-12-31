@@ -5,7 +5,7 @@ typedef struct { char pad0[6]; u8 unk6; char pad7[0x85]; u8 unk8C; } G;
 s32 point_inside_box(f32, f32, f32, void *);
 s32 func_80108B80(void);
 void send_audio_sound_request(s32, s32, s32, s32);
-void func_802391FC(void *);
+void unlink_and_free_list_node(void *);
 extern s32 gUpdateFlags, D_800458F0, gLevelId;
 extern G gEffectState;
 extern volatile s16 D_8004DF18;
@@ -17,7 +17,7 @@ extern P *gView;
  * zone's sound: state 1 just marks it fired (state 2); otherwise a level-dependent jump table (kept
  * for matching) either records the sound id, plays it unless music is already playing one of
  * {1,0x33,0x45}, or plays it with a scaled first parameter. Afterwards, if the zone's b5 flag is set,
- * the node is unlinked via func_802391FC.
+ * the node is unlinked via unlink_and_free_list_node.
  */
 void update_sound_trigger(Obj *node) {
     S *zone = node->p;
@@ -49,7 +49,7 @@ Ldef:
         send_audio_sound_request((s32)((f32)zone->h8 * *(f32 *)0x1006EC), zone->id, zone->b4, zone->h6);
 Lend:
         if (zone->b5) {
-            func_802391FC(node);
+            unlink_and_free_list_node(node);
         }
     }
 }

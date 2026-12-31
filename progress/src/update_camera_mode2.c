@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK calcAnglesToTarget(M2C_UNK *, s32, s32);         /* extern */
-extern M2C_UNK D_80075198;
-extern s32 D_800753E0;
+extern M2C_UNK gMode2CamPos;
+extern s32 gMode2CamTargetPos;
 
-void func_8026304C(void *arg0) {
-    calcAnglesToTarget(&D_80075198, D_800753E0, arg0 + 0x18);
+void update_camera_mode2(void *arg0) {
+    calcAnglesToTarget(&gMode2CamPos, gMode2CamTargetPos, arg0 + 0x18);
     M2C_FIELD(arg0, f32 *, 0x18) = (f32) -M2C_FIELD(arg0, f32 *, 0x18);
     M2C_FIELD(arg0, f32 *, 0x1C) = (f32) -M2C_FIELD(arg0, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(&D_80075198, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(&D_80075198, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(&D_80075198, f32 *, 8);
+    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 0);
+    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 4);
+    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 8);
 }
 

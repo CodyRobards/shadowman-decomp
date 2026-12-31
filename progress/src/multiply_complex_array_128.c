@@ -12,36 +12,41 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void multiply_complex_array_128(s32 arg0, s32 arg1, s32 arg2) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
-    f32 temp_fv1;
-    f32 temp_fv1_2;
-    f32 temp_fv1f;
-    s16 temp_v0;
-    s16 var_a3;
-    s32 temp_v0_2;
-    void *temp_a0;
+/**
+ * Multiplies 128 complex values in place by per-index complex factors: values holds 128 (real, imag)
+ * float pairs (8-byte stride), realFactors/imagFactors hold the matching factor components (4-byte
+ * stride). Each entry becomes (real*factorReal - imag*factorImag, real*factorImag + imag*factorReal).
+ */
+void multiply_complex_array_128(s32 values, s32 realFactors, s32 imagFactors) {
+    f32 realTimesFactorReal;
+    f32 factorReal;
+    f32 factorImag;
+    f32 imag;
+    f32 imagTimesFactorReal;
+    f32 real;
+    f32 realTimesFactorImag;
+    f32 imagTimesFactorImag;
+    s16 nextIndex;
+    s16 i;
+    s32 floatOffset;
+    void *entry;
 
-    var_a3 = 0;
+    i = 0;
     do {
-        temp_a0 = (var_a3 * 8) + arg0;
-        temp_v0_2 = var_a3 * 4;
-        temp_fv1 = M2C_FIELD(temp_a0, f32 *, 0);
-        temp_ft0f = *(f32 *)(temp_v0_2 + arg1);
-        temp_ft0 = temp_fv1 * temp_ft0f;
-        temp_fv0f = M2C_FIELD(temp_a0, f32 *, 4);
-        temp_fv0 = *(f32 *)(temp_v0_2 + arg2);
-        temp_fv1f = temp_fv0f * temp_fv0;
-        temp_fv1_2 = temp_fv1 * temp_fv0;
-        temp_fv0f_2 = temp_fv0f * temp_ft0f;
-        temp_v0 = var_a3 + 1;
-        var_a3 = temp_v0;
-        M2C_FIELD(temp_a0, f32 *, 0) = (f32) (temp_ft0 - temp_fv1f);
-        M2C_FIELD(temp_a0, f32 *, 4) = (f32) (temp_fv1_2 + temp_fv0f_2);
-    } while (temp_v0 < 0x80);
+        entry = (i * 8) + values;
+        floatOffset = i * 4;
+        real = M2C_FIELD(entry, f32 *, 0);
+        factorReal = *(f32 *)(floatOffset + realFactors);
+        realTimesFactorReal = real * factorReal;
+        imag = M2C_FIELD(entry, f32 *, 4);
+        factorImag = *(f32 *)(floatOffset + imagFactors);
+        imagTimesFactorImag = imag * factorImag;
+        realTimesFactorImag = real * factorImag;
+        imagTimesFactorReal = imag * factorReal;
+        nextIndex = i + 1;
+        i = nextIndex;
+        M2C_FIELD(entry, f32 *, 0) = (f32) (realTimesFactorReal - imagTimesFactorImag);
+        M2C_FIELD(entry, f32 *, 4) = (f32) (realTimesFactorImag + imagTimesFactorReal);
+    } while (nextIndex < 0x80);
 }
 

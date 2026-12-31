@@ -95,7 +95,7 @@ s32 set_state_if_anim_done();
 s32 randomNext();
 void queue_sound();
 void play_actor_anim();
-void func_80274204();
+void set_state_if_anim_done_with_weapon_init();
 void func_8010D9EC();
 void play_random_actor_anim_until_done();
 void play_script_actor_animation();
@@ -307,7 +307,7 @@ case1_lbl:
             goto dispatch_end;
 case2_lbl:
             play_actor_anim(0xD, 75);
-            func_80274204(2);
+            set_state_if_anim_done_with_weapon_init(2);
             goto dispatch_end;
 case3_lbl:
             play_actor_anim(0xC, 100);

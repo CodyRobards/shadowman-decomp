@@ -1,14 +1,18 @@
 extern f32 sqrtf(f32);
-void normalizeVec(f32 *v) {
-    f32 n = v[0]*v[0] + v[1]*v[1] + v[2]*v[2];
-    if (n != 0.0f) {
-        f32 k = *(f32 *)0x202394 / sqrtf(n);
-        v[0] *= k;
-        v[1] *= k;
-        v[2] *= k;
+/**
+ * Normalize a 3-vector in place: scale it by the constant at 0x202394 divided by the square root of
+ * its squared length. A zero vector becomes (0, 0, constant at 0x202398).
+ */
+void normalizeVec(f32 *vec) {
+    f32 lengthSq = vec[0]*vec[0] + vec[1]*vec[1] + vec[2]*vec[2];
+    if (lengthSq != 0.0f) {
+        f32 invLength = *(f32 *)0x202394 / sqrtf(lengthSq);
+        vec[0] *= invLength;
+        vec[1] *= invLength;
+        vec[2] *= invLength;
     } else {
-        v[0] = 0.0f;
-        v[1] = 0.0f;
-        v[2] = *(f32 *)0x202398;
+        vec[0] = 0.0f;
+        vec[1] = 0.0f;
+        vec[2] = *(f32 *)0x202398;
     }
 }

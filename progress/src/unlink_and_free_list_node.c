@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_list_node();                            /* extern */
 
-void func_802391FC(void *arg0) {
+void unlink_and_free_list_node(void *arg0) {
     void **temp_v1;
     void *temp_v0;
 

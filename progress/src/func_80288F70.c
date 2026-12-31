@@ -73,7 +73,7 @@ void try_play_actor_attack_anim(s32, s32, s32);
 s32 begin_attack_if_in_range(s32, f32);
 void func_80271370(void);
 void try_play_actor_anim_pair(s32, s32, s32);
-void func_80274204(s32);
+void set_state_if_anim_done_with_weapon_init(s32);
 s32 try_record_actor_aim(s8, f32);
 void start_attack_turn_if_yaw_off_target(void);
 void accumulate_actor_velocity_and_move(void);
@@ -220,7 +220,7 @@ void func_80288F70(void) {
         break;
     case 13:
         play_actor_anim(0x1B, 0x4B);
-        func_80274204(2);
+        set_state_if_anim_done_with_weapon_init(2);
         break;
     case 21:
         turn_body_toward_actor_yaw(0x13);

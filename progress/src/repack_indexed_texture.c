@@ -14,32 +14,39 @@ typedef s32 M2C_UNK32;
 
 extern s32 gRotatedTextureScratch;
 
-void repack_indexed_texture(void *arg0) {
-    s8 *temp_a0;
-    u32 temp_a3;
-    u32 temp_lo;
-    u32 var_a1;
-    u32 var_a2;
-    u8 temp_v1;
-    u8 *temp;
+/**
+ * After a texture has been rotated into the gRotatedTextureScratch buffer (the
+ * rotate_indexed_texture_pixels_* helpers), packs it back into the texture: for each of pixelCount =
+ * height(texture+5) * (width(texture+4) >> 1) pixels, reads the rotated byte at scratch + index*2 and
+ * writes pixel | (pixel << 4) to the texture data (pointer at +0xC), duplicating the 4-bit palette
+ * index into both nibbles. Called by the clockwise, counter-clockwise and 180-degree rotation helpers.
+ */
+void repack_indexed_texture(void *texture) {
+    s8 *destPixel;
+    u32 pairsPerRow;
+    u32 pairCount;
+    u32 colIndex;
+    u32 rowBase;
+    u8 pixel;
+    u8 *scratchPixel;
 
-    temp_a3 = (u8) M2C_FIELD(arg0, u8 *, 4) >> 1;
-    temp_lo = M2C_FIELD(arg0, u8 *, 5) * temp_a3;
-    var_a2 = 0;
-    if (temp_lo != 0) {
+    pairsPerRow = (u8) M2C_FIELD(texture, u8 *, 4) >> 1;
+    pairCount = M2C_FIELD(texture, u8 *, 5) * pairsPerRow;
+    rowBase = 0;
+    if (pairCount != 0) {
         do {
-            var_a1 = 0;
-            do { if (temp_a3 != 0) {
+            colIndex = 0;
+            do { if (pairsPerRow != 0) {
                 do {
-                    temp = (u8 *)(gRotatedTextureScratch + ((var_a2 + var_a1) * 2));
-                    temp_a0 = M2C_FIELD(arg0, s32 *, 0xC) + var_a2 + var_a1;
-                    temp_v1 = *temp;
-                    var_a1 += 1;
-                    *temp_a0 = temp_v1 + (temp_v1 << 4);
-                } while (var_a1 < temp_a3);
+                    scratchPixel = (u8 *)(gRotatedTextureScratch + ((rowBase + colIndex) * 2));
+                    destPixel = M2C_FIELD(texture, s32 *, 0xC) + rowBase + colIndex;
+                    pixel = *scratchPixel;
+                    colIndex += 1;
+                    *destPixel = pixel + (pixel << 4);
+                } while (colIndex < pairsPerRow);
             } } while (0);
-            var_a2 += temp_a3;
-        } while (var_a2 < temp_lo);
+            rowBase += pairsPerRow;
+        } while (rowBase < pairCount);
     }
 }
 

@@ -14,27 +14,33 @@ typedef s32 M2C_UNK32;
 
 extern f32 gFrameDelta;
 
-void update_pulsing_pool_light_intensity(void *arg0) {
-    f32 temp_fv0;
-    f32 temp_fv0_2;
-    f32 temp_fv0f;
-    f32 temp_fv0f_2;
+/**
+ * Steps a pulsing pool-light entry's intensity (+0x18) by gFrameDelta each frame as a triangle wave:
+ * while the direction flag (+0x40) is 0 it rises at the +0x3C rate and flips to 1 (clamped) at the
+ * +0x48 maximum; while the flag is 1 it falls at the +0x38 rate and flips back to 0 (clamped) at the
+ * +0x4C minimum. Called by apply_pulsing_pool_light before the light is applied to its vertices.
+ */
+void update_pulsing_pool_light_intensity(void *entry) {
+    f32 risingIntensity;
+    f32 fallingIntensity;
+    f32 maxIntensity;
+    f32 minIntensity;
 
-    if (M2C_FIELD(arg0, s16 *, 0x40) == 0) {
-        temp_fv0 = M2C_FIELD(arg0, f32 *, 0x18) + (M2C_FIELD(arg0, f32 *, 0x3C) * gFrameDelta);
-        temp_fv0f = M2C_FIELD(arg0, f32 *, 0x48);
-        M2C_FIELD(arg0, f32 *, 0x18) = temp_fv0;
-        if (temp_fv0f < temp_fv0) {
-            M2C_FIELD(arg0, f32 *, 0x18) = temp_fv0f;
-            M2C_FIELD(arg0, s16 *, 0x40) = 1;
+    if (M2C_FIELD(entry, s16 *, 0x40) == 0) {
+        risingIntensity = M2C_FIELD(entry, f32 *, 0x18) + (M2C_FIELD(entry, f32 *, 0x3C) * gFrameDelta);
+        maxIntensity = M2C_FIELD(entry, f32 *, 0x48);
+        M2C_FIELD(entry, f32 *, 0x18) = risingIntensity;
+        if (maxIntensity < risingIntensity) {
+            M2C_FIELD(entry, f32 *, 0x18) = maxIntensity;
+            M2C_FIELD(entry, s16 *, 0x40) = 1;
         }
     } else {
-        temp_fv0_2 = M2C_FIELD(arg0, f32 *, 0x18) - (M2C_FIELD(arg0, f32 *, 0x38) * gFrameDelta);
-        temp_fv0f_2 = M2C_FIELD(arg0, f32 *, 0x4C);
-        M2C_FIELD(arg0, f32 *, 0x18) = temp_fv0_2;
-        if (temp_fv0_2 < temp_fv0f_2) {
-            M2C_FIELD(arg0, f32 *, 0x18) = temp_fv0f_2;
-            M2C_FIELD(arg0, s16 *, 0x40) = 0;
+        fallingIntensity = M2C_FIELD(entry, f32 *, 0x18) - (M2C_FIELD(entry, f32 *, 0x38) * gFrameDelta);
+        minIntensity = M2C_FIELD(entry, f32 *, 0x4C);
+        M2C_FIELD(entry, f32 *, 0x18) = fallingIntensity;
+        if (fallingIntensity < minIntensity) {
+            M2C_FIELD(entry, f32 *, 0x18) = minIntensity;
+            M2C_FIELD(entry, s16 *, 0x40) = 0;
         }
     }
 }

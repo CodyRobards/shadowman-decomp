@@ -12,16 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void transform_vec_by_matrix(void *arg0, void *arg1, void *arg2) {
-    f32 temp_ft0;
-    f32 temp_ft0f;
-    f32 temp_fv1f;
+/**
+ * Transforms a 3-float vector by a 3x3 row-major matrix (no translation): outVec = inVec * matrix,
+ * i.e. each output component is the dot product of inVec with one matrix row. Used to rotate offsets,
+ * e.g. a pivot-swing object's swing offset.
+ */
+void transform_vec_by_matrix(void *inVec, void *outVec, void *matrix) {
+    f32 inZ;
+    f32 inY;
+    f32 inX;
 
-    temp_fv1f = M2C_FIELD(arg0, f32 *, 0);
-    temp_ft0f = M2C_FIELD(arg0, f32 *, 4);
-    temp_ft0 = M2C_FIELD(arg0, f32 *, 8);
-    M2C_FIELD(arg1, f32 *, 0) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 0)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 4)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 8)));
-    M2C_FIELD(arg1, f32 *, 4) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 0xC)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0x10)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x14)));
-    M2C_FIELD(arg1, f32 *, 8) = (f32) ((temp_fv1f * M2C_FIELD(arg2, f32 *, 0x18)) + (temp_ft0f * M2C_FIELD(arg2, f32 *, 0x1C)) + (temp_ft0 * M2C_FIELD(arg2, f32 *, 0x20)));
+    inX = M2C_FIELD(inVec, f32 *, 0);
+    inY = M2C_FIELD(inVec, f32 *, 4);
+    inZ = M2C_FIELD(inVec, f32 *, 8);
+    M2C_FIELD(outVec, f32 *, 0) = (f32) ((inX * M2C_FIELD(matrix, f32 *, 0)) + (inY * M2C_FIELD(matrix, f32 *, 4)) + (inZ * M2C_FIELD(matrix, f32 *, 8)));
+    M2C_FIELD(outVec, f32 *, 4) = (f32) ((inX * M2C_FIELD(matrix, f32 *, 0xC)) + (inY * M2C_FIELD(matrix, f32 *, 0x10)) + (inZ * M2C_FIELD(matrix, f32 *, 0x14)));
+    M2C_FIELD(outVec, f32 *, 8) = (f32) ((inX * M2C_FIELD(matrix, f32 *, 0x18)) + (inY * M2C_FIELD(matrix, f32 *, 0x1C)) + (inZ * M2C_FIELD(matrix, f32 *, 0x20)));
 }
 

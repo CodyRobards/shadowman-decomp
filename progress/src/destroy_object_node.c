@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802391FC(void *);                      /* extern */
+M2C_UNK unlink_and_free_list_node(void *);                      /* extern */
 M2C_UNK free_object(s32);                         /* extern */
 
-void func_8025BF58(void *arg0) {
+void destroy_object_node(void *arg0) {
     free_object(M2C_FIELD(arg0, const s32 *, 8));
-    func_802391FC(arg0);
+    unlink_and_free_list_node(arg0);
 }
 

@@ -1,4 +1,4 @@
-extern float D_80075198[];
-extern int D_800753E0;
-void func_80263020(int a, float *b, int c) { D_80075198[0] = b[0]; D_80075198[1] = b[1]; D_800753E0 = c; D_80075198[2] = b[2]; }
+extern float gMode2CamPos[];
+extern int gMode2CamTargetPos;
+void func_80263020(int a, float *b, int c) { gMode2CamPos[0] = b[0]; gMode2CamPos[1] = b[1]; gMode2CamTargetPos = c; gMode2CamPos[2] = b[2]; }
 

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802391FC(s32);                         /* extern */
+M2C_UNK unlink_and_free_list_node(s32);                         /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
 void func_8024C784(s32 arg0) {
     if (flag_is_set(0xA) != 0) {
-        func_802391FC(arg0);
+        unlink_and_free_list_node(arg0);
     }
 }
 

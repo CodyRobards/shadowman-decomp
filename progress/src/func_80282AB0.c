@@ -177,13 +177,13 @@ void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32);
 u8 set_state_if_anim_done(s32);
 void load_sound_by_name(s32, char *, s32, s32);
-void func_80274204(s32);
+void set_state_if_anim_done_with_weapon_init(s32);
 void func_8010D9EC(Link *, Ent *);
 void play_random_actor_anim_until_done(s32, void *, s32);
 void play_script_actor_animation(Ent *, u16);
 u8 steer_actor_toward_goal(Ent *);
 s16 find_nearest_reachable_node(Vec3 *, s32, s16);
-void func_8010BCF4(Ent *);
+void update_script_actor_anim_loop_flag(Ent *);
 void restart_script_actor_animation(Ent *, s32);
 u8 func_8010D988(void);
 void turn_actor_body_yaw_clamped(Ent *, void *);
@@ -330,7 +330,7 @@ void func_80282AB0(void) {
         break;
     case 13:
         play_actor_anim(0x10, 0x4B);
-        func_80274204(2);
+        set_state_if_anim_done_with_weapon_init(2);
         break;
     case 1:
         play_actor_anim(0xC, 0x64);
@@ -379,7 +379,7 @@ void func_80282AB0(void) {
         }
         break;
     case 22:
-        func_8010BCF4(D_8007B1A0);
+        update_script_actor_anim_loop_flag(D_8007B1A0);
         switch (D_8007B1A0->m13C) {
         case 0:
             restart_script_actor_animation(D_8007B1A0, 9);

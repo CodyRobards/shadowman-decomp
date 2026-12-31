@@ -5,7 +5,7 @@ extern char gWeaponInfo[];
 extern void *gActor;
 
 typedef struct { unsigned char pad[68]; int value; } __repair_field_44;
-s32 func_80274204(s32 arg0) {
+s32 set_state_if_anim_done_with_weapon_init(s32 arg0) {
     char *__base_D_212078;
     if (!((((__repair_field_44 *)gActor)->value) & 0x2000)) {
         __base_D_212078 = gWeaponInfo;

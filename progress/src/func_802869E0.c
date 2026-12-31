@@ -63,7 +63,7 @@ void apply_actor_damage(void);
 void play_actor_anim(s32, s32);
 void get_actor_yaw_difference(void);
 void retire_current_actor(void);
-void func_80274204(s32);
+void set_state_if_anim_done_with_weapon_init(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
 void trace_and_record_floor_height(void);
 void update_current_actor_emitter_points(void);
@@ -206,7 +206,7 @@ void func_802869E0(void)
         break;
     case 13:
         play_actor_anim(6, 0x4B);
-        func_80274204(2);
+        set_state_if_anim_done_with_weapon_init(2);
         break;
     case 1:
         play_actor_anim(5, 0x64);

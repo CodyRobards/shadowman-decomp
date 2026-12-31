@@ -97,7 +97,7 @@ void func_80271370(void);
 void try_play_actor_anim_pair(s32, s32, s32);
 s32 randomNext(void);
 void queue_sound(s32, s32, s32);
-void func_80274204(s32);
+void set_state_if_anim_done_with_weapon_init(s32);
 void force_play_actor_anim(s32, s32);
 u8 begin_attack_if_in_range(s32, f32);
 void update_object_rotation_matrix(void *);
@@ -264,7 +264,7 @@ void func_80290BE0(void) {
         break;
     case 13:
         play_actor_anim(0x14, 0x4B);
-        func_80274204(2);
+        set_state_if_anim_done_with_weapon_init(2);
         break;
     case 6:
         release_aim_entries_7_8_9();
