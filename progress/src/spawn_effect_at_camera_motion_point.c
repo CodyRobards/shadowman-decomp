@@ -17,17 +17,22 @@ M2C_UNK transform_motion_point(M2C_UNK *, s32, M2C_UNK *, M2C_UNK *); /* extern 
 s32 spawn_effect_at(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK play_indexed_sound(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_21792C;
-extern s32 D_80072BC8;
+extern s32 D_80072BCC;
 extern M2C_UNK gCameraMotion;
 
-void func_802CEE3C(void) {
-    char sp18[0x10];
-    char sp28[0x10];
+/**
+ * Transforms the zero point by camera-motion entry D_80072BCC (so the result is that entry's
+ * translation) and spawns effect definition D_21792C at that point with a zero direction; if the spawn
+ * fails, it plays indexed sound 0x48 at the point instead.
+ */
+void spawn_effect_at_camera_motion_point(void) {
+    char zeroPoint[0x10];
+    char motionPoint[0x10];
 
-    setMem(sp18, 0, 0xC);
-    transform_motion_point(&gCameraMotion, D_80072BC8, sp18, sp28);
-    if (spawn_effect_at(sp28, sp18, &D_21792C, 0, 0, 0) == 0) {
-        play_indexed_sound(sp28, 0x48);
+    setMem(zeroPoint, 0, 0xC);
+    transform_motion_point(&gCameraMotion, D_80072BCC, zeroPoint, motionPoint);
+    if (spawn_effect_at(motionPoint, zeroPoint, &D_21792C, 0, 0, 0) == 0) {
+        play_indexed_sound(motionPoint, 0x48);
     }
 }
 

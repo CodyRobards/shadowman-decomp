@@ -3351,7 +3351,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:04585c792269592f9472046bcdb70ad92d1ace463324ddcf2061f94260a3e06c"
  },
  {
-  "function": "func_8029001C",
+  "function": "trace_los_from_body_to_raised_camera",
   "text": "Best 270 (91.2%), saved as revision c56f98113324289fb390. Key finding: the callee func_80240418 takes four args (f32*, f32*, s32 0x41A00000 in $a2, s32 1 in $a3); the draft's 2-arg call was the main error. Remaining diff: the target emits `lui $a2,0x41a0` before the sp20 block and the `addiu $a0/$a1,$sp` pair after it, while mine emits the lui at the call site. Tried: hoisting the constant into a local k (still 270, no change). Next step: write sp20 stores as one block with the sp10 stores interleaved and the call args as sp20, sp10, constant, 1 without the local; or try compile_patch on the sp20/sp10 order to match the a0/a1 addiu placement.",
   "by": "claude-haiku-low-2",
   "created_at": 1795494666.4128008,
@@ -9992,7 +9992,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:b9123746f7e94e3ad558f926054f869c348cbe50502e2b13c2734b045f12f899"
  },
  {
-  "function": "func_8029001C",
+  "function": "trace_los_from_body_to_raised_camera",
   "text": "Best saved candidate remains score 270 (rechecked); no exact match. Repeated current-compiler probes: cast 20.0f to s32 scored 360; call-arity repair failed because signature requires four args; declaration removal and scope rewrite failed compilation; local batch fields/temporary were equal, store reorder worse, explicit scope worse. Restored saved_best candidate c56f98113324289fb390. Full target pattern: sets $a2 via lui 0x41A0 before preparing sp20/sp10 pointer args, while candidate historically differs in scheduling/constants. Avoid repeating those variants. Next examine matched twins func_8027D840/func_8028AB24 and express scale as float typed 20.0f using proven prototype `void func_80240418(f32 *, f32 *, f32, s32);`\u2014but preserve target immediate formation (lui $a2,0x41a0), possibly test compile-level constant form (e.g. union/float bit pun only if tool supports) and vary source ordering. Function is otherwise understood: coordinate arrays, vertical adjustment from 0x215640, helper with scale 20 and mode 1, returns D_8006A58B.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795571721.2970188,
@@ -11009,7 +11009,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:55d4cd84f98b83a7a575e1788c630a5c56ea894032ec2c6d4341a5811d1d041c"
  },
  {
-  "function": "func_8029001C",
+  "function": "trace_los_from_body_to_raised_camera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; handed back unchanged. Saved best 270 (c56f98113324289fb390) with the 4-arg call to func_80240418 is the starting point. Residual per the work packet: the target puts `addiu $a0,$sp,0x20` and the `lui $a2,0x41a0` in different positions around the sp20 block. Next step: reorder the sp10/sp20 fills so the `sp20` address materialises before the sp10 loads.",
   "by": "claude-haiku-low-8",
   "created_at": 1795578284.7634566,
@@ -12987,7 +12987,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:198f060a9b4b58056cb0d6b0de7ddc9c5544e6823dff6b0fbb57a3f99817f26a"
  },
  {
-  "function": "func_8029001C",
+  "function": "trace_los_from_body_to_raised_camera",
   "text": "Rechecked saved best at 270 (31 insns). Tried filling sp20 entirely before sp10: score 1861, severe register/address changes; restored saved best. Local repair families also showed statement swap worse (490), struct layout/address temp/temp hoist neutral (270), call arity worse (360), scope wrapping worse (450). A full baseline recompile remained 270. Target has `lui v1` early, loads D_80075568 floats/adds, then dereferences D_8006A4FC and sets a0 before sp20 stores. `lui a2,0x41a0` is after the sp10 computation in target, before sp20 stores. Repeated source variants retain 270. No reusable global tip established.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795585463.9314926,
@@ -19488,7 +19488,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:6f191dca3782994f43bf1aa23a7b8bf43969667e085191faf08232d0406dff3b"
  },
  {
-  "function": "func_8029001C",
+  "function": "trace_los_from_body_to_raised_camera",
   "text": "Saved best 270 rechecked. Target loads D_80075568 vector, computes y+0x215640, then loads D_8006A4FC vector and calls func_80240418. Target places lui a2 at instruction 12, a0 stack address at 18, a1 at 21; saved candidate instead emits a0/a1 before lui a2. Moving call before second-vector load or reversing vector load groups scored 1526/1861. Reordered function within scope scored 270 unchanged. Next step: reshape sp20 loads as individual statements with delayed address argument setup, or try a typed 3-float struct view for the second vector to influence scheduling.",
   "by": "codex-gpt-6-luna-low-8",
   "created_at": 1795673189.192471,
@@ -20251,7 +20251,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c1b84cffeafd5902c9f0f00e5e48f75ba89e136aaf4b75eba2c4c177ecf9815d"
  },
  {
-  "function": "func_8029001C",
+  "function": "trace_los_from_body_to_raised_camera",
   "text": "Best retained c56f98113324289fb390 score 270; tried local record layout and address temporary (both tied), call arity reduced to two args worsened to 360; one-arg variant interrupted by project progress change. Target order: sp10 vector stores at 0x10/14/18, then load global A, target `lui a2,0x41a0`, stores/load vector B with `addiu a0,$sp,0x20` at instruction 18, `addiu a1,$sp,0x10` at 21, `addiu a3,zero,1` at 24; target call stores last sp20 word in delay slot. Candidate function computes same data but emits a0 too early. Next structurally reorder setup (especially delay slot/store scheduling); no need to alter call arity.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795677692.467289,
@@ -25785,7 +25785,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
-  "function": "func_8029001C",
+  "function": "trace_los_from_body_to_raised_camera",
   "text": "Stalled at 270 (91.2%). Saved candidate recompiled: same score, same source judged 16 times by 6 agents. Remaining diff is order only: target has `addiu $a0,$sp,0x20` before the `lui $a2,0x41a0` and the `addiu $a1,$sp,0x10`, but the candidate puts those last. Next step: move the `func_80240418` argument setup so the sp20 pointer and 0x41A00000 are materialized before the sp10 fills.",
   "by": "claude-haiku-low-10",
   "created_at": 1795726667.7314453,
@@ -28944,7 +28944,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:04eedd56bc213c5478d095a72d11c7a5de1bae2923c66e545d2dc878474f8ec0"
  },
  {
-  "function": "func_8029001C",
+  "function": "trace_los_from_body_to_raised_camera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted by me; released unchanged. Saved best 270 (91.2%) is order-only. Target has `addiu $a0,$sp,0x20` before `lui $a2,0x41a0` and `addiu $a1,$sp,0x10`, while the candidate sets those up last. Next step: move the sp20 pointer/argument setup before the sp10 fills in C, then recompile.",
   "by": "claude-haiku-low-4",
   "created_at": 1795819369.358211,
@@ -167580,5 +167580,41 @@
   "score_before": 880,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:7ac04a7069d3a1df150bcef6af5b6bf6e3f4267f9ef85919646acc51a0ced860"
+ },
+ {
+  "function": "update_script_actor_anim_loop_flag",
+  "text": "Done: renamed from func_8010BCF4, typed candidate-local AnimState/AnimDef/script-actor structs (shared-header versions broke acquireObject, rejected), still byte-identical (rev bc28c25c35b3dff264ff). check_for_pc passed clean. Filed in actor folder earlier.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798685956.889048,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:b415e3969915d99619dc8868b2883ac0704c8d8dc2f56947193dfddf0e4cb477"
+ },
+ {
+  "function": "trace_los_from_body_to_raised_camera",
+  "text": "Porting note: the camera-height offset is read through absolute ROM address 0x215640 (unmapped segment, value not read here); it stays a genuine 32-bit game address to preserve the match. check_for_pc: 0 errors, 0 pointer-size warnings. Polarity of gTraceResultByte (which value means blocked vs clear) was not verified against the sweep writers; only the wander-AI cue (0 = respawn at camera) is documented.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798685981.0503511,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:851d8fd2665e14adec7d1e95f5cf4f6ebefc37bf71fa00bdeae4e9699a5dc7c4"
+ },
+ {
+  "function": "spawn_effect_at_camera_motion_point",
+  "text": "Porting note: effect definition D_21792C lives in an unmapped segment and kept its D_ name; it is the SpawnDef* argument of spawn_effect_at. Motion index D_80072BCC meaning not pinned. No direct callers found (reached via pointer/table). m2c prelude kept for the match.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798686057.0330515,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:6d62183d161fd34b6ab779779387b1c23976c85276a4bb3342e6487e8f4200bd"
+ },
+ {
+  "function": "update_camera_mode2",
+  "text": "PC-clean (check_for_pc 0 errors): calcAnglesToTarget typed (f32*,f32*,f32*), gMode2CamPos as f32[3], gMode2CamTargetPos as f32* here. Note the data definition/setter func_80263020 still type gMode2CamTargetPos as s32 holding that pointer value; reconcile type when merging for PC port.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798686112.0513582,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:fa24753616128d05c99d123bce951f4ca85c83889ac238b8cd2e0a8d955d8843:b27e755ac9ecc7cf5e79023d98d1b9613ebd5aff7c4e13b8e1c5578e3ec0c025"
  }
 ]

@@ -12,16 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK calcAnglesToTarget(M2C_UNK *, s32, s32);         /* extern */
-extern M2C_UNK gMode2CamPos;
-extern s32 gMode2CamTargetPos;
+void calcAnglesToTarget(f32 *, f32 *, f32 *);
+extern f32 gMode2CamPos[3];
+extern f32 *gMode2CamTargetPos;
 
-void update_camera_mode2(void *arg0) {
-    calcAnglesToTarget(&gMode2CamPos, gMode2CamTargetPos, arg0 + 0x18);
-    M2C_FIELD(arg0, f32 *, 0x18) = (f32) -M2C_FIELD(arg0, f32 *, 0x18);
-    M2C_FIELD(arg0, f32 *, 0x1C) = (f32) -M2C_FIELD(arg0, f32 *, 0x1C);
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 8);
+/**
+ * Camera mode 2 update (called with &gMode2Camera): computes pitch/yaw from the stored mode-2 camera
+ * position (gMode2CamPos, set by func_80263020) to the stored target position pointer via
+ * calcAnglesToTarget into camera+0x18, negates both angles, then copies the stored position into the
+ * camera at +0/+4/+8.
+ */
+void update_camera_mode2(void *camera) {
+    calcAnglesToTarget(gMode2CamPos, gMode2CamTargetPos, (f32 *)((char *)camera + 0x18));
+    M2C_FIELD(camera, f32 *, 0x18) = (f32) -M2C_FIELD(camera, f32 *, 0x18);
+    M2C_FIELD(camera, f32 *, 0x1C) = (f32) -M2C_FIELD(camera, f32 *, 0x1C);
+    M2C_FIELD(camera, f32 *, 0) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 0);
+    M2C_FIELD(camera, f32 *, 4) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 4);
+    M2C_FIELD(camera, f32 *, 8) = (f32) M2C_FIELD(&gMode2CamPos, f32 *, 8);
 }
-

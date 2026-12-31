@@ -1,4 +1,4 @@
-extern void func_80113B00(void *, f32, f32, s32);
+extern void make_diagonal_scale_fixed_matrix(void *, f32, f32, s32);
 extern s32 D_800591A0;
 extern s16 D_80059200[];
 
@@ -17,6 +17,6 @@ void func_80225CD0(void) {
         p--;
     } while (i >= 0);
     f = *(f32 *)0x2001B0;
-    func_80113B00(&D_800591A0, f, f, 0xBE800000);
+    make_diagonal_scale_fixed_matrix(&D_800591A0, f, f, 0xBE800000);
 }
 

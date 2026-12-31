@@ -44,14 +44,8 @@ typedef struct {
 extern CurrentActorAnimNode *gActor;
 
 /**
- * Track the current actor's animation for a script actor, once per tick.
- * When the current animation loops (defs[anim].loop == 1), animLooped is
- * set if the animation counter has dropped below the value stored last
- * tick, i.e. the animation wrapped around; for a non-looping animation
- * animLooped instead mirrors anim flag bit 1. The current counter is then
- * stored as the new previous value. Callers (the script-actor tick and the
- * state-22 case in func_80282AB0) read animLooped via func_8010D988 to
- * decide whether to advance their animation state.
+ * Sets the script actor's animLooped flag when its current animation loops (counter wraps) or anim
+ * flag bit 1 is set, then stores the current counter.
  */
 void update_script_actor_anim_loop_flag(ScriptActorAnimTracker *actor) {
     ActorAnimState *animState;

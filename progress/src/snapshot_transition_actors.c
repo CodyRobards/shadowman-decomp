@@ -24,7 +24,7 @@ typedef struct {
     SnapshotVec deltas[8];
 } TransitionSnapshot;
 
-SnapNode *func_80239730(s32, s32, s32);
+SnapNode *find_list_node_by_key_and_id(s32, s32, s32);
 extern s32 *gObjectListHeads;
 extern SnapActor *D_80072CAC;
 extern SnapActor gCamera;
@@ -51,7 +51,7 @@ void snapshot_transition_actors(SnapActor *self, TransitionSnapshot *out) {
         out->deltas[0].z = gCamera.pos.z - self->pos.z;
         found = 0;
         i = 1;
-        node = func_80239730(table[self->listIndex], 2, 0x21F);
+        node = find_list_node_by_key_and_id(table[self->listIndex], 2, 0x21F);
     }
     if (node != 0) {
         found = node->actor;
