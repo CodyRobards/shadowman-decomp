@@ -15,10 +15,16 @@ typedef s32 M2C_UNK32;
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
-s32 func_802D3938(void) {
+/**
+ * One-shot trigger for global flag 0x6F: the first call sets the flag with set_flag(0x6F) and returns
+ * 1, and every later call returns 0 because flag_is_set(0x6F) is now true. Small table-called
+ * predicate like its neighbour trigger_flag_a3_once; what flag 0x6F represents in game terms is not
+ * yet known.
+ */
+s32 trigger_flag_6f_once(void) {
 
-    if (flag_is_set(0x9D) == 0) {
-        set_flag(0x9D);
+    if (flag_is_set(0x6F) == 0) {
+        set_flag(0x6F);
         return 1;
     }
     return 0;

@@ -16,9 +16,15 @@ M2C_UNK refresh_body_variant(s32);                         /* extern */
 extern s32 D_800458F0;
 extern s32 gBody;
 
-void func_80287410(void) {
+/**
+ * If the shared flag word D_800458F0 is nonzero, refreshes the current
+ * body's variant byte via refresh_body_variant(gBody) -- the timed
+ * variant cycling used while the effect/ambience flag is on. When the
+ * flag is clear it does nothing, leaving the body at variant 1. Reached
+ * through a function table rather than a direct call.
+ */
+void refresh_current_body_variant(void) {
     if (D_800458F0 != 0) {
         refresh_body_variant(gBody);
     }
 }
-

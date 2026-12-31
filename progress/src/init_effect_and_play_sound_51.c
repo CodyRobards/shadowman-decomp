@@ -13,11 +13,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK init_effect_lifetime();                            /* extern */
-M2C_UNK play_sound_by_index(s32, M2C_UNK);                /* extern */
+void init_effect_lifetime(void *);                            /* extern */
+void play_sound_by_index(void *, s32);                /* extern */
 
-void func_802B19DC(s32 arg0) {
-    init_effect_lifetime();
-    play_sound_by_index(arg0, 51);
+/**
+ * Effect spawn callback (no direct callers; reached through a pointer):
+ * initialises the effect's lifetime fields, then plays indexed sound 51
+ * (0x33) at the effect's position. The effect pointer arrives in $a0 and
+ * is preserved in $s0 across both calls.
+ */
+void init_effect_and_play_sound_51(void *effect) {
+    init_effect_lifetime(effect);
+    play_sound_by_index(effect, 51);
 }
-

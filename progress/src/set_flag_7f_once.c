@@ -12,12 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK set_slot_actor(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
-extern M2C_UNK D_2CEBA4;
+void set_flag(s32);                     /* extern */
+s32 flag_is_set(s32);                         /* extern */
 
-void func_802CECE4(void) {
-    set_slot_actor(-1, 0);
-    dispatch_flagged_callbacks(2, &D_2CEBA4);
+/**
+ * One-shot latch for global flag 0x7F: if it is not set yet, set it and
+ * return 1; otherwise return 0. Same shape as set_flag_9d_once; callers
+ * guard one-time trigger effects.
+ */
+s32 set_flag_7f_once(void) {
+    if (flag_is_set(0x7F) == 0) {
+        set_flag(0x7F);
+        return 1;
+    }
+    return 0;
 }
-

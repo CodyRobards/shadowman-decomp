@@ -15,7 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
-s32 func_802D3968(void) {
+/**
+ * One-shot latch on flag 0x66: if the flag is clear, sets it and returns 1; otherwise returns 0.
+ * Callers (reached through a pointer/table) use the 1 to run their action only the first time.
+ */
+s32 claim_flag_66_once(void) {
 
     if (flag_is_set(0x66) == 0) {
         set_flag(0x66);

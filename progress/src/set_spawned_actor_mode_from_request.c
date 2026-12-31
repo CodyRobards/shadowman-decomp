@@ -12,15 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK set_flag(M2C_UNK);                     /* extern */
-s32 flag_is_set(M2C_UNK);                         /* extern */
+extern char gObjectTypeTable[];
 
-s32 func_802D39C8(void) {
-
-    if (flag_is_set(0x71) == 0) {
-        set_flag(0x71);
-        return 1;
-    }
-    return 0;
+void *set_spawned_actor_mode_from_request(void *arg0) {
+    char *__base_D_80045930;
+    __base_D_80045930 = gObjectTypeTable;
+    M2C_FIELD(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 4) * 0x14) + __base_D_80045930), void **, 8), u16 *, 0x7A) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
+    return arg0 + 0xC;
 }
 

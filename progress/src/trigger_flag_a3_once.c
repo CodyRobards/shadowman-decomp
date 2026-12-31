@@ -15,10 +15,16 @@ typedef s32 M2C_UNK32;
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
-s32 func_802D3A48(void) {
+/**
+ * One-shot trigger for global flag 0xA3: the first call sets the flag with set_flag(0xA3) and returns
+ * 1, and every later call returns 0 because flag_is_set(0xA3) is now true. Small table-called
+ * predicate like its neighbour that tests flag 0x6D; flag 0xA3 is also read by
+ * open_menu_over_current_frame, though what it represents in game terms is not yet known.
+ */
+s32 trigger_flag_a3_once(void) {
 
-    if (flag_is_set(0x7F) == 0) {
-        set_flag(0x7F);
+    if (flag_is_set(0xA3) == 0) {
+        set_flag(0xA3);
         return 1;
     }
     return 0;

@@ -12,14 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 gCameraSnapFrames;
-extern s32 gCameraSlotCounter;
-extern s32 gSavedCameraSlotCounter;
+M2C_UNK activate_first_entry_of_type(s32);                         /* extern */
 
-void func_802C8A18(void) {
-    if (gCameraSlotCounter >= 3) {
-        gCameraSnapFrames = 2;
-        gCameraSlotCounter = gSavedCameraSlotCounter;
-    }
+void *activate_cursor_entry_type_and_advance(const void *arg0) {
+    activate_first_entry_of_type(M2C_FIELD(arg0, const s32 *, 4));
+    return arg0 + 8;
 }
 

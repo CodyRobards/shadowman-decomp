@@ -15,8 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK commit_actor_attack(s32);                         /* extern */
 extern void *gActor;
 
-void begin_actor_attack(s32 arg0) {
+/**
+ * Sets flag 0x40 in the current actor's flags word at +0x44 (gActor), which
+ * makes commit_actor_attack use the weapon's alternate yaw-tolerance byte
+ * when choosing the turn step. Then commits the attack by entering the
+ * given attack state (low byte).
+ */
+void begin_actor_attack(s32 attackState) {
     M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x40);
-    commit_actor_attack(arg0 & 0xFF);
+    commit_actor_attack(attackState & 0xFF);
 }
-

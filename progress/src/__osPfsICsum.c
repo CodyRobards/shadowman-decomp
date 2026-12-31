@@ -1,5 +1,5 @@
 s32 osPfsRawRead(s32, s32, u16, s32 *);
-s32 func_802DEC54(s32 *, s32);
+s32 checksum_sum_bytes(s32 *, s32);
 s32 __osPfsSelectBank(void *);
 
 /**
@@ -25,7 +25,7 @@ s32 __osPfsICsum(void *pfs, u8 startPage, u16 *checksum, s8 bank) {
             __osPfsSelectBank(pfs);
             return result;
         }
-        *checksum += func_802DEC54(block, 0x20);
+        *checksum += checksum_sum_bytes(block, 0x20);
     }
     *(s8 *)((char *)pfs + 0x65) = 0;
     return __osPfsSelectBank(pfs);

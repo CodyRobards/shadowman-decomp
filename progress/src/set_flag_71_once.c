@@ -12,15 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK set_flag(M2C_UNK);                     /* extern */
-s32 flag_is_set(M2C_UNK);                         /* extern */
+void set_flag(s32);                     /* extern */
+s32 flag_is_set(s32);                         /* extern */
 
-s32 func_802D38D4(void) {
-
-    if (flag_is_set(0xA3) == 0) {
-        set_flag(0xA3);
+/**
+ * One-shot latch for global flag 0x71: if it is not set yet, set it and
+ * return 1; otherwise return 0. Called through a pointer/table, so
+ * callers guard one-time trigger effects with it.
+ */
+s32 set_flag_71_once(void) {
+    if (flag_is_set(0x71) == 0) {
+        set_flag(0x71);
         return 1;
     }
     return 0;
 }
-

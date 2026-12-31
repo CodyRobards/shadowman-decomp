@@ -12,15 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gEffectFrameTimes;
+M2C_UNK activate_object_and_reset_entity_pool(s32);                         /* extern */
 
-void func_8029FBE0(void *arg0) {
-    f32 temp_fv0;
-
-    temp_fv0 = M2C_FIELD(arg0, f32 *, 0x54) - M2C_FIELD(&gEffectFrameTimes, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 0x54) = temp_fv0;
-    if (temp_fv0 <= 0.0f) {
-        M2C_FIELD(arg0, f32 *, 0x54) = 0.0f;
-    }
+void *activate_object_script_command(const void *arg0) {
+    activate_object_and_reset_entity_pool(M2C_FIELD(arg0, const s32 *, 4));
+    return arg0 + 8;
 }
 

@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802A3868();                            /* extern */
+M2C_UNK expire_collect_particle_now();                            /* extern */
 extern s32 gCameraModeIndex;
 
 void func_802BA674(void) {
     gCameraModeIndex = 0;
-    func_802A3868();
+    expire_collect_particle_now();
 }
 
