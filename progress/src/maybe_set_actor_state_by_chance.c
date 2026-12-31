@@ -19,7 +19,7 @@ s32 random_below(s16);                             /* extern */
  * Rolls random_below(chanceDivisor) and, only when the roll is 0 (a 1-in-chanceDivisor chance; the
  * <<0x10 comparison sign-extends the s16 roll and is kept for the match), calls
  * set_actor_state(newState & 0xFF). The sole caller, func_8027C270, passes 0x7F and 0x17, so it
- * switches the current actor to state 0 logo17 with probability 1/127.
+ * switches the current actor to state 0x17 with probability 1/127.
  */
 void maybe_set_actor_state_by_chance(s16 chanceDivisor, s32 newState) {
     if ((random_below(chanceDivisor) << 0x10) == 0) {

@@ -12,12 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK apply_weapon_model(u8);                          /* extern */
-extern void *gType3Object;
+M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
+extern M2C_UNK *gFreeSpawnNodes;
 
-void func_802839D4(void) {
-    M2C_FIELD(gType3Object, u8 *, 0x56) = (u8) M2C_FIELD(gType3Object, u8 *, 0x58);
-    M2C_FIELD(gType3Object, u8 *, 0x57) = (u8) M2C_FIELD(gType3Object, u8 *, 0x5A);
-    apply_weapon_model(M2C_FIELD(gType3Object, u8 *, 0x56));
+M2C_UNK *pop_free_spawn_node(void) {
+    M2C_UNK **__base_D_8007BD60;
+    M2C_UNK *temp_a0;
+    M2C_UNK *temp_s0;
+
+    __base_D_8007BD60 = &gFreeSpawnNodes;
+    temp_s0 = (*__base_D_8007BD60);
+    temp_a0 = temp_s0;
+    (*__base_D_8007BD60) = *temp_s0;
+    setMem(temp_a0, 0, 0x9C);
+    return temp_s0;
 }
 

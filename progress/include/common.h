@@ -1412,3 +1412,14 @@ typedef struct Type3ObjectWeaponState {
     u8 savedQueuedWeaponIndex0;
     u8 savedQueuedWeaponIndex1;
 } Type3ObjectWeaponState;
+
+/* One-shot effect particle spawned by spawn_effect_once: life at +0x54
+ * counts down to expiry, and motionSlot at +0x6C indexes
+ * gOneShotEffectFlags (set on spawn, cleared on expiry by
+ * free_expired_one_shot_effect_particle). */
+typedef struct OneShotEffectParticle {
+    u8 pad00[0x54];
+    f32 life;
+    u8 pad58[0x6C - 0x58];
+    s32 motionSlot;
+} OneShotEffectParticle;

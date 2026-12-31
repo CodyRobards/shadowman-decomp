@@ -10,7 +10,7 @@ extern s16 D_216C26;
 void init_effect_lifetime(void *);
 void *play_sound_at(Vec9130 *, s32, s16);
 
-void func_802A9130(Obj9130 *obj) {
+void init_effect_and_play_sound(Obj9130 *obj) {
     init_effect_lifetime(obj);
     obj->vel.x = 0.0f;
     obj->sound = play_sound_at(&obj->pos, 0x7F, D_216C26);

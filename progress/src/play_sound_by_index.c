@@ -1,3 +1,16 @@
-s32 playSound(s16,s32,s32);
-extern const s16 D_216BC4[];
-void play_sound_by_index(s32 arg0,s32 arg1){s16 x=D_216BC4[arg1];if(x!=-1)playSound(x,arg0+0x54,0);}
+s32 playSound(s16, s32, s32);
+extern const s16 gIndexedSoundIdTable[];
+
+/**
+ * Plays the sound whose id is gIndexedSoundIdTable[soundIndex] (-1 in
+ * the table means no sound, so nothing plays) at the position stored at
+ * +0x54 in the effect record, with voice mode 0. Callers pass small
+ * indexes (for example 0xB for the scatter effect) identifying which
+ * indexed sound the effect should start with.
+ */
+void play_sound_by_index(void *effect, s32 soundIndex) {
+    s16 soundId = gIndexedSoundIdTable[soundIndex];
+    if (soundId != -1) {
+        playSound(soundId, (s32)effect + 0x54, 0);
+    }
+}

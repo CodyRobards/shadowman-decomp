@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK playSound(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK transform_motion_point(s32, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
-extern M2C_UNK gParticleVelBase;
-extern s32 gSavedMotionObject;
+M2C_UNK finish_expired_effect();                            /* extern */
 
-void func_8028C3B0(void) {
-    char sp10[0x10];
+void decrement_effect_life_until_expired(void *arg0) {
+    f32 temp_fv0;
 
-    transform_motion_point(gSavedMotionObject, 0, &gParticleVelBase, sp10);
-    playSound(-1, sp10, 0);
+    temp_fv0 = M2C_FIELD(arg0, const f32 *, 0x30) - *(f32 *)0x21685C;
+    M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
+    if (temp_fv0 <= 0.0f) {
+        finish_expired_effect();
+    }
 }
 

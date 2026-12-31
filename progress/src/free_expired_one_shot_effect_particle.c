@@ -12,19 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setMem(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK *gFreeSpawnNodes;
+s32 free_effect_emitter_if_expired();
+extern char gOneShotEffectFlags[];
 
-M2C_UNK *func_802B7224(void) {
-    M2C_UNK **__base_D_8007BD60;
-    M2C_UNK *temp_a0;
-    M2C_UNK *temp_s0;
-
-    __base_D_8007BD60 = &gFreeSpawnNodes;
-    temp_s0 = (*__base_D_8007BD60);
-    temp_a0 = temp_s0;
-    (*__base_D_8007BD60) = *temp_s0;
-    setMem(temp_a0, 0, 0x9C);
-    return temp_s0;
+void free_expired_one_shot_effect_particle(void *arg0) {
+    if (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) {
+        *(M2C_FIELD(arg0, s32 *, 0x6C) + gOneShotEffectFlags) = 0;
+        free_effect_emitter_if_expired();
+    }
 }
 

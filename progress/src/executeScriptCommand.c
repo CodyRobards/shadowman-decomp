@@ -60,7 +60,7 @@ void control_camera_particle_effect(s32);
 void control_second_camera_particle_effect(s32);
 void start_scrolling_text(s32, s16);
 void func_80250370(void);
-void func_802839D4(void);
+void apply_first_saved_weapon_model(void);
 void set_state_value(s32, s32);
 s32 get_state_value(s32);
 void send_audio_sound_request(s32, s16, s32, s32);
@@ -250,7 +250,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         return cmd->next;
     case 34:
         set_current_actor(D_80045A78);
-        func_802839D4();
+        apply_first_saved_weapon_model();
         restore_current_actor();
         return cmd->next;
     case 35:
