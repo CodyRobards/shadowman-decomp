@@ -45,7 +45,7 @@ void play_actor_action_sound_if_still(s32, f32); void transformVector(f32, f32, 
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 try_commit_actor_attack(s32); u8 actor_try_start_attack(s32, s32);
 void advance_actor_to_target_node(s32); void func_802705B8(s32); void actor_attack_nearest_visible_node(s32); void func_80275B40(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32); void commit_actor_attack(s32); void decide_actor_attack_or_idle_anim(void *, s32); void try_play_actor_attack_anim(s32, s32, s32);
-u8 try_actor_attack(s32, s32); void func_80271F04(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
+u8 try_actor_attack(s32, s32); void try_play_actor_anim_pair(s32, s32, s32); void func_80274204(s32); void func_80271370(void);
 void try_record_actor_aim(s32, f32); u8 actor_sweep_ahead_and_maybe_attack(f32);
 
 /**
@@ -175,7 +175,7 @@ void update_actor_ai(void) {
             gActor->health = 1;
             gActor->flags &= ~0x2000;
         }
-        func_80271F04(14, 18, 10);
+        try_play_actor_anim_pair(14, 18, 10);
         set_state_if_anim_done(13);
         break;
     case 13:

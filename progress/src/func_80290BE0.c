@@ -94,7 +94,7 @@ void play_random_actor_anim_until_done(s32, void *, s32);
 void func_80275B40(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32);
 void func_80271370(void);
-void func_80271F04(s32, s32, s32);
+void try_play_actor_anim_pair(s32, s32, s32);
 s32 randomNext(void);
 void queue_sound(s32, s32, s32);
 void func_80274204(s32);
@@ -255,7 +255,7 @@ void func_80290BE0(void) {
             gActor->f5A = 1;
             gActor->f44 &= ~0x2000;
         }
-        func_80271F04(0x11, 0x19, 0xA);
+        try_play_actor_anim_pair(0x11, 0x19, 0xA);
         if (set_state_if_anim_done(0xD) == 1) {
             if (gLevels[gLevelId].f8 == 0) {
                 queue_sound((randomNext() & 0x10) ? 0x32 : 0x33, 0x3F, 0x7FFF);

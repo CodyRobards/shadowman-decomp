@@ -1,6 +1,6 @@
 extern s32 gNodeSearchGoal;
 extern s32 gPendingNodeGoal;
-extern s16 func_802922C0(s16);
+extern s16 pick_neighbor_closest_to_goal(s16);
 
 s16 find_next_node_toward_goal(s16 arg0, s16 arg1) {
     if (gNodeSearchGoal != arg1) {
@@ -11,7 +11,7 @@ s16 find_next_node_toward_goal(s16 arg0, s16 arg1) {
     }
     if (arg0 >= 0)
     {
-    return func_802922C0(arg0);
+    return pick_neighbor_closest_to_goal(arg0);
     }
     return -1;
 }

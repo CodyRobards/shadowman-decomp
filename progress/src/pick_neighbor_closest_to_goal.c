@@ -5,7 +5,7 @@ inline static int inline_fn(s32 arg0, s32 arg1)
   return (arg0 * 0x34) + arg1;
 }
 
-s32 func_802922C0(s32 arg0)
+s32 pick_neighbor_closest_to_goal(s32 arg0)
 {
   s32 var_a0;
   s32 var_a1;

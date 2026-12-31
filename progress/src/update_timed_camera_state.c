@@ -17,7 +17,7 @@ extern s8 gSceneObjectId;
 extern s32 D_80075B20;
 extern s32 D_8002D48C;
 s32 receive_reply_is_zero(s32);
-void func_8022B090(void);
+void send_channel_stop_message(void);
 s32 tick_countdown_timer(A43B08 *);
 void transformVector(f32, f32, f32, void *, void *);
 void set_active_model(s32, s32, s32);
@@ -43,7 +43,7 @@ s32 update_timed_camera_state(A43B08 *step) {
         break;
     case 1:
         receive_reply_is_zero((s32)gSaveMenuState);
-        func_8022B090();
+        send_channel_stop_message();
         if (tick_countdown_timer(step)) {
             if (subState->flags & 0x40) {
                 D_80045C40 = 0;

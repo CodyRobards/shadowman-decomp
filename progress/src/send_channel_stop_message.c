@@ -17,14 +17,20 @@ extern s32 gChannelCommandIndex;
 extern char gChannelCommandMessages[];
 extern char gSineOnOffState[];
 
-void func_8022B090(void) {
-    char *__base_D_800596F0;
-    s32 *temp_a1;
+/**
+ * Sends a type-3 (stop) channel-control message to the gSineOnOffState queue: marks the current
+ * rotating slot in gChannelCommandMessages (3 slots of 0x18 bytes) with type 3, posts it with
+ * sendMessage, and advances the slot index modulo 3. Called on menu open and transitions to stop the
+ * running channel effect handled by run_channel_control_loop.
+ */
+void send_channel_stop_message(void) {
+    char *messageBase;
+    s32 *message;
 
-    __base_D_800596F0 = gChannelCommandMessages;
-    temp_a1 = (gChannelCommandIndex * 0x18) + __base_D_800596F0;
-    *temp_a1 = 3;
-    sendMessage(gSineOnOffState, temp_a1, 1);
+    messageBase = gChannelCommandMessages;
+    message = (gChannelCommandIndex * 0x18) + messageBase;
+    *message = 3;
+    sendMessage(gSineOnOffState, message, 1);
     gChannelCommandIndex = (gChannelCommandIndex + 1) % 3;
 }
 

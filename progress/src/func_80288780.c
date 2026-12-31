@@ -69,7 +69,7 @@ s32 advance_actor_to_target_node(s32);
 void func_802705B8(s32);
 void apply_actor_damage(void);
 void func_80271370(void);
-u8 func_80271F04(s32, s32, s32);
+u8 try_play_actor_anim_pair(s32, s32, s32);
 s32 play_actor_anim(s32, s32);
 s32 actor_try_start_attack(s32, f32);
 void update_actor_airborne_flag(void);
@@ -275,7 +275,7 @@ Lcase15:
         actor->unk5A = 1;
         actor->unk44 &= ~0x2000;
     }
-    func_80271F04(8, 0x11, 0x50);
+    try_play_actor_anim_pair(8, 0x11, 0x50);
     set_state_if_anim_done(0xD);
     goto Ldone;
 Lcase16:

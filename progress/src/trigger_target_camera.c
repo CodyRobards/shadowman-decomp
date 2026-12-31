@@ -24,7 +24,7 @@ typedef struct {
 extern f32 sqrtf(f32, f32);
 extern f32 fabsf(f32);
 extern f64 atan2_double_value(f64, f64);
-extern void func_8022B090(void);
+extern void send_channel_stop_message(void);
 extern s32 receive_reply_is_zero(void *);
 extern void update_object_rotation_matrix(void *);
 extern void evaluate_animation_set(void *, void *);
@@ -89,7 +89,7 @@ void trigger_target_camera(Arg802C1034 *arg0) {
         gCameraTargetFound = 1;
         D_8007BE78 = arg0;
         receive_reply_is_zero(gSaveMenuState);
-        func_8022B090();
+        send_channel_stop_message();
         if (gCameraTargetActorId == 0x220) {
             cam->rotY = o->rotY - *(f32 *)0x218294;
             cam->pos.x = o->pos.x + off.x;

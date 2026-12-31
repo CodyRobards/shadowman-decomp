@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern f32 gFrameDelta;
 
-void func_80236CC8(void *arg0) {
+void update_pulsing_pool_light_intensity(void *arg0) {
     f32 temp_fv0;
     f32 temp_fv0_2;
     f32 temp_fv0f;

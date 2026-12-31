@@ -14,10 +14,10 @@ extern u8 D_80036AF8[], gSaveMenuState[];
 extern void *jtbl_202100[];
 void queue_sprite(s16, s16, s16, s16, s16, s16, void *, void *, u16, u16, u8, u8, u8, u8);
 s32 receive_reply_is_zero(s32);
-void func_8022B090(void);
+void send_channel_stop_message(void);
 void free_texture_heap_slots_for_owner(void *);
 #define FADE_U8(value, addr) ({ f32 fadeValue = (value); u32 fadeResult; if (!(*(f32 *)(addr) <= fadeValue)) { fadeResult = (s32)fadeValue; } else { fadeResult = (s32)(fadeValue - *(f32 *)(addr)); fadeResult |= 0x80000000; } (u8)fadeResult; })
-#define FADE_TRIGGER(fade) if ((fade)->trigger != 0 && (fade)->remaining < (fade)->duration >> 1) { (fade)->trigger--; receive_reply_is_zero((s32)gSaveMenuState); func_8022B090(); }
+#define FADE_TRIGGER(fade) if ((fade)->trigger != 0 && (fade)->remaining < (fade)->duration >> 1) { (fade)->trigger--; receive_reply_is_zero((s32)gSaveMenuState); send_channel_stop_message(); }
 void update_screen_fade_state(void)
 {
     f32 opacity;

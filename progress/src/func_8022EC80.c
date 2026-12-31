@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK restore_heap_block_lists();                            /* extern */
-M2C_UNK func_8022B090();                            /* extern */
+M2C_UNK send_channel_stop_message();                            /* extern */
 M2C_UNK receive_reply_is_zero(M2C_UNK *);                   /* extern */
 M2C_UNK func_802429C0();                            /* extern */
 M2C_UNK wait_for_pending_model_loads();                            /* extern */
@@ -21,7 +21,7 @@ extern M2C_UNK gSaveMenuState;
 
 void func_8022EC80(void) {
     receive_reply_is_zero(&gSaveMenuState);
-    func_8022B090();
+    send_channel_stop_message();
     wait_for_pending_model_loads();
     func_802429C0();
     restore_heap_block_lists();

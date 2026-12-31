@@ -1,7 +1,7 @@
 typedef struct { f32 x, y, z; } Vec44F0C;
 typedef struct { f32 m[3][3]; } Mtx44F0C;
 extern void *gTransitionParticle; extern s32 gSaveMenuState;
-void func_8022B090(void); s32 receive_reply_is_zero(void *); void complete_state_transition(void *); s32 tick_countdown_timer(void *); void *spawn_transition_particle(void); s32 activate_model_and_snap_camera(f32 *, s8);
+void send_channel_stop_message(void); s32 receive_reply_is_zero(void *); void complete_state_transition(void *); s32 tick_countdown_timer(void *); void *spawn_transition_particle(void); s32 activate_model_and_snap_camera(f32 *, s8);
 
 static inline void rotate_offset(Vec44F0C *rotated, Mtx44F0C *matrix, Vec44F0C *input) {
     rotated->x = input->y * matrix->m[0][1] + input->z * matrix->m[0][2];
@@ -35,7 +35,7 @@ s32 update_model_switch_transition(void *transition) {
     goto done;
 s1:
     receive_reply_is_zero(&gSaveMenuState);
-    func_8022B090();
+    send_channel_stop_message();
     if (tick_countdown_timer(transition)) {
         if (*(s32 *)((u8 *)transition + 0x38) == state) {
             if (gTransitionParticle == 0 || *(f32 *)((u8 *)gTransitionParticle + 0x54) <= *(f32 *)0x20291C) {

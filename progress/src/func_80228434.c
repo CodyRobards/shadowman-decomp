@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022B090();                            /* extern */
+M2C_UNK send_channel_stop_message();                            /* extern */
 
 void func_80228434(void) {
-    func_8022B090();
+    send_channel_stop_message();
 }
 

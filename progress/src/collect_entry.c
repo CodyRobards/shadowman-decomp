@@ -11,7 +11,7 @@ extern s32 gEntryLevelThresholds[];
 extern u8 gCameraMotion[];
 extern u8 gCameraPos[];
 void receive_reply_is_zero(void *);
-void func_8022B090(void);
+void send_channel_stop_message(void);
 void set_collected_entry_bit(s32);
 s32 get_state_value(s32);
 void set_state_value(s32, s32);
@@ -40,7 +40,7 @@ s32 collect_entry(s32 spiritObject) {
     s32 previousGauge;
 
     receive_reply_is_zero(gSaveMenuState);
-    func_8022B090();
+    send_channel_stop_message();
     leveledUp = 0;
     if (!(gCameraMotionMode & 4)) {
         for (index = 0; index < 20; index++) {

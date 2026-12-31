@@ -1,34 +1,39 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+typedef struct {
+    s32 messageType;
+    s32 unk4;
+    s8 voiceId;
+    s8 unk9;
+    s8 unkA;
+    s8 padB;
+    s16 soundId;
+    s16 volume;
+    f32 floatValue;
+} AudioMessage;
 
-void *allocate_audio_message_buffer();                              /* extern */
-M2C_UNK sendMessage(M2C_UNK *, void *, M2C_UNK);  /* extern */
-extern M2C_UNK gAudioMesgQueue;
+AudioMessage *allocate_audio_message_buffer(void);
+void sendMessage(void *, void *, s32);
+extern s32 gAudioMesgQueue;
 
-void queue_sound(s16 arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
+/**
+ * Queues a one-shot sound on the audio thread: unless soundId is -1 ("no
+ * sound"), it allocates a free audio-message buffer and, if one is available,
+ * fills it as a type-3/sub-kind-5 message carrying the given byte parameter,
+ * soundId and volume, then sends it on gAudioMesgQueue. Callers typically
+ * pass 0x3F for the byte and 0x7FFF (near-max) for the volume. Does nothing
+ * when soundId is -1 or no message buffer is free.
+ */
+void queue_sound(s16 soundId, s32 byteParam, s32 volume) {
+    AudioMessage *msg;
 
-    if (arg0 != -1) {
-        temp_v0 = allocate_audio_message_buffer();
-        if (temp_v0 != NULL) {
-            M2C_FIELD(temp_v0, s32 *, 0) = 3;
-            M2C_FIELD(temp_v0, s32 *, 4) = 5;
-            M2C_FIELD(temp_v0, s8 *, 0xA) = arg1;
-            M2C_FIELD(temp_v0, s16 *, 0xC) = arg0;
-            M2C_FIELD(temp_v0, s16 *, 0xE) = arg2;
-            sendMessage(&gAudioMesgQueue, temp_v0, 1);
+    if (soundId != -1) {
+        msg = allocate_audio_message_buffer();
+        if (msg != NULL) {
+            msg->messageType = 3;
+            msg->unk4 = 5;
+            msg->unkA = byteParam;
+            msg->soundId = soundId;
+            msg->volume = volume;
+            sendMessage(&gAudioMesgQueue, msg, 1);
         }
     }
 }
-

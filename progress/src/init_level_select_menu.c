@@ -16,7 +16,7 @@ extern s8 menuCursorRow;
 extern u8 menuSelection;
 extern s32 gEffectState;
 extern s32 gSaveMenuState;
-void func_8022B090(void);
+void send_channel_stop_message(void);
 void receive_reply_is_zero(s32 *);
 void flush_menu_backdrop_cache(void);
 s32 load_relocated_archive_entry(s32 *, s32, s32);
@@ -48,7 +48,7 @@ void init_level_select_menu(void)
   u32 entryIndex;
   s32 unlocked;
   struct Entry { s16 flagId; u8 available; u8 levelKey; u8 rest[24]; } *entries;
-  func_8022B090();
+  send_channel_stop_message();
   receive_reply_is_zero(&gSaveMenuState);
   gCurrentViewChanged = 1;
   gCurrentView = &D_25F1E8;

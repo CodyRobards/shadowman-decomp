@@ -8,7 +8,7 @@ void waitPiDmaDone(void);
 void flush_menu_backdrop_cache(void);
 void open_menu_screen(void *);
 Root8A *load_and_fixup_asset(void *, s32, Blk5 *);
-void func_8022B090(void);
+void send_channel_stop_message(void);
 void receive_reply_is_zero(void *);
 void load_relocated_archive_entry(void *, s32, s32);
 void sweep_texture_slots(s32);
@@ -57,7 +57,7 @@ void open_menu_over_current_frame(void) {
     waitPiDmaDone();
     D_8004DF42 = 0;
     receive_reply_is_zero(gSaveMenuState);
-    func_8022B090();
+    send_channel_stop_message();
     backdropPixels = menuAssetBase;
     framePixels = gFrameBuffers[(gFrameBufferIndex + 1) % 2];
     for (pixelIndex = 0; pixelIndex < gScreenWidth * gScreenHeight; pixelIndex++) {

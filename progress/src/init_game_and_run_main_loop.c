@@ -12,21 +12,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK start_unpack_thread_and_alloc_buffers();                            /* extern */
-M2C_UNK init_sp_task_queue_and_thread();                            /* extern */
-M2C_UNK init_secondary_thread();                            /* extern */
-M2C_UNK init_tlb_page_manager();                            /* extern */
-M2C_UNK init_audio_system();                            /* extern */
-M2C_UNK init_os_device_manager(M2C_UNK);                     /* extern */
-M2C_UNK apply_vi_mode(M2C_UNK *);                   /* extern */
-M2C_UNK game_main_loop(s32);                         /* extern */
-M2C_UNK open_texture_bank_stream();                            /* extern */
-M2C_UNK init_texture_heap();                            /* extern */
-M2C_UNK init_block_heap();                            /* extern */
-M2C_UNK osViBlack(M2C_UNK);                         /* extern */
-extern M2C_UNK gBootViMode;
+void start_unpack_thread_and_alloc_buffers(void);
+void init_sp_task_queue_and_thread(void);
+void init_secondary_thread(void);
+void init_tlb_page_manager(void);
+void init_audio_system(void);
+void init_os_device_manager(s32);
+void apply_vi_mode(void *);
+void game_main_loop(s32);
+void open_texture_bank_stream(void);
+void init_texture_heap(void);
+void init_block_heap(void);
+void osViBlack(s32);
+extern char gBootViMode;
 
-void init_game_and_run_main_loop(s32 arg0) {
+/**
+ * Boot entry, run before the game starts (its incoming argument is passed
+ * on unused to game_main_loop). Brings up the OS devices (0xFE), applies
+ * the boot VI mode and blanks the display, creates the SP task queue and
+ * secondary threads, initialises the TLB page manager, starts the archive
+ * unpack thread and allocations, initialises audio, texture and block
+ * heaps, opens the texture bank stream, and finally enters game_main_loop,
+ * which never returns.
+ */
+void init_game_and_run_main_loop(s32 bootArg) {
     init_os_device_manager(0xFE);
     apply_vi_mode(&gBootViMode);
     osViBlack(1);
@@ -38,6 +47,5 @@ void init_game_and_run_main_loop(s32 arg0) {
     init_texture_heap();
     init_block_heap();
     open_texture_bank_stream();
-    game_main_loop(arg0);
+    game_main_loop(bootArg);
 }
-

@@ -8,7 +8,7 @@ void list_insert_node(ListNode16 *, void *, s32);
 void list_remove_node(ListNode16 *);
 void receiveMessage(void *, ChannelMsg **, s32);
 void sendMessage(void *, void *, s32);
-void func_8022B090(void);
+void send_channel_stop_message(void);
 extern ChannelQueueState gSineOnOffState;
 extern A8022B5F0 gEffectState;
 extern B8022B5F0 gCameraMotion;
@@ -42,7 +42,7 @@ void run_channel_control_loop(void)
         receiveMessage(&gSineOnOffState, &msg, 1);
         if (msg == (ChannelMsg *)2) {
             if (gEffectState.unk5 == 0 || D_800458F0 != 0 || (gCameraMotion.unk1C & 4)) {
-                func_8022B090();
+                send_channel_stop_message();
             }
             if (D_8002D1E0[gSineOnOffState.channelIndex]()) {
                 gSineOnOffState.unk2E = 0;

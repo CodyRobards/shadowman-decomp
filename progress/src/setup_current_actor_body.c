@@ -3,7 +3,7 @@ extern void *gActor;
 s32 set_current_actor(void);
 s32 restore_current_actor(void *);
 
-void func_80282A24(u8 *arg0) {
+void setup_current_actor_body(u8 *arg0) {
     u8 *p;
     u8 *g;
     f32 a, b, c;

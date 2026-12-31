@@ -14,24 +14,30 @@ typedef s32 M2C_UNK32;
 
 s32 is_light_sphere_visible(void *);                          /* extern */
 M2C_UNK apply_light_to_vertices(void *);                      /* extern */
-M2C_UNK func_80236CC8(void *);                      /* extern */
+M2C_UNK update_pulsing_pool_light_intensity(void *);                      /* extern */
 s32 is_light_entry_cache_valid(void *);                          /* extern */
 M2C_UNK accumulate_light_shades(void *);                      /* extern */
 M2C_UNK deactivate_light_pool_entry();                            /* extern */
 extern s32 gFrameCount;
 
-void func_80237490(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0x30) != gFrameCount) {
+/**
+ * Handles one pulsing entity-pool light: if the entry's frame stamp (+0x30) is not the current frame
+ * it is deactivated; otherwise its intensity is pulsed, and when its sphere is visible the light is
+ * applied to its vertices if the cached shades are still valid, or accumulated into the shade list if
+ * they are not.
+ */
+void apply_pulsing_pool_light(void *entry) {
+    if (M2C_FIELD(entry, s32 *, 0x30) != gFrameCount) {
         deactivate_light_pool_entry();
         return;
     }
-    func_80236CC8(arg0);
-    if (is_light_sphere_visible(arg0) != 0) {
-        if (is_light_entry_cache_valid(arg0) != 0) {
-            apply_light_to_vertices(arg0);
+    update_pulsing_pool_light_intensity(entry);
+    if (is_light_sphere_visible(entry) != 0) {
+        if (is_light_entry_cache_valid(entry) != 0) {
+            apply_light_to_vertices(entry);
             return;
         }
-        accumulate_light_shades(arg0);
+        accumulate_light_shades(entry);
     }
 }
 

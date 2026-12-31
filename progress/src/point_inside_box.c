@@ -12,13 +12,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 point_inside_box(f32 arg0, f32 arg1, f32 arg2, void *arg3) {
-    s32 var_v0;
+/* Axis-aligned bounding box: a point is inside when it lies strictly
+ * between min and max on each axis. */
+typedef struct PointInsideBox {
+    f32 minX, maxX, minY, maxY, minZ, maxZ;
+} PointInsideBox;
 
-    var_v0 = 0;
-    if ((M2C_FIELD(arg3, f32 *, 0) < arg0) && (arg0 < M2C_FIELD(arg3, f32 *, 4)) && (M2C_FIELD(arg3, f32 *, 8) < arg1) && (arg1 < M2C_FIELD(arg3, f32 *, 0xC)) && (M2C_FIELD(arg3, f32 *, 0x10) < arg2) && (arg2 < M2C_FIELD(arg3, f32 *, 0x14))) {
-        var_v0 = 1;
+/**
+ * Returns 1 when the point (x, y, z) lies strictly inside the given
+ * axis-aligned box, and 0 otherwise. Used by the trigger/zone and entry
+ * lookups to test whether the camera, body or a point falls within a
+ * volume.
+ */
+s32 point_inside_box(f32 x, f32 y, f32 z, PointInsideBox *box) {
+    s32 inside;
+
+    inside = 0;
+    if ((box->minX < x) && (x < box->maxX) && (box->minY < y) && (y < box->maxY) && (box->minZ < z) && (z < box->maxZ)) {
+        inside = 1;
     }
-    return var_v0;
+    return inside;
 }
-

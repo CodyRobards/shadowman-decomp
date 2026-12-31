@@ -30,7 +30,7 @@ extern s32 gTransitionRowBase;
 typedef struct { f32 x, y, z; } Vec3;
 extern Vec3 gTransitionCenter;
 extern s32 gSaveMenuState[];
-void func_8022B090(void);
+void send_channel_stop_message(void);
 s32 receive_reply_is_zero(void *);
 void start_screen_fade(s32, s16, s8, s8, s8);
 s32 screen_fade_active(void);
@@ -109,7 +109,7 @@ void update_area_transition(void) {
             gNextLevelId = table.entries[tableIndex].value;
             gAreaId = table.entries[tableIndex].id;
             receive_reply_is_zero(gSaveMenuState);
-            func_8022B090();
+            send_channel_stop_message();
         }
     }
     if (gTransitionRadiusSq <= 1.0f || outside == pointCount) {
