@@ -1,27 +1,27 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64 -ffast-math, tried by autopilot */
-f64 atan2_double_value(f64, f64); /* matched callee */
-f64 asin(f64 arg0) {
-    f64 temp_f14;
-    f64 temp_f2;
-    f64 temp_f2_2;
-    f64 var_f0;
-
-    temp_f2 = *(f64 *)0x1028A0;
-    var_f0 = *(f64 *)0x1028A8;
-    if (!(temp_f2 < fabs(arg0))) {
-        temp_f2_2 = *(f64 *)0x1028B0;
-        temp_f14 = sqrt(temp_f2 - (arg0 * arg0));
-        if (temp_f14 == temp_f2_2) {
-            var_f0 = *(f64 *)0x1028B8;
-            if (!(temp_f2_2 < arg0)) {
-                return *(f64 *)0x1028C0;
-            }
-            /* Duplicate return node #5. Try simplifying control flow for better match */
-            return var_f0;
+extern f64 atan2_double_value(f64, f64);
+extern f64 fabs(f64);
+extern f64 sqrt(f64);
+f64 asin(f64 x)
+{
+    f64 bound = *(f64 *)0x1028A0;
+    f64 mag = fabs(x);
+    f64 fallback = *(f64 *)0x1028A8;
+    f64 root;
+    f64 cmp;
+    if (!(bound < mag)) {
+        f64 zero = *(f64 *)0x1028B0;
+        f64 result;
+        cmp = bound - x * x;
+        root = sqrt(cmp);
+        result = root;
+        if (root == zero) {
+            result = *(f64 *)0x1028B8;
+            if (!(zero < x))
+                result = *(f64 *)0x1028C0;
+            return result;
+        } else {
+            return atan2_double_value(x, result);
         }
-        var_f0 = atan2_double_value(arg0, temp_f14);
-        /* Duplicate return node #5. Try simplifying control flow for better match */
-        return var_f0;
     }
-    return var_f0;
+    return fallback;
 }
