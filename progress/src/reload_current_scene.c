@@ -16,7 +16,7 @@ void request_actor_scene(s32, s32, s32);
 void set_active_model(s32, s8, s32);
 void func_802D1F00(void);
 extern s8 gCurrentViewChanged;
-extern SC2A0 D_8002C2A0;
+extern SC2A0 gAcquiredObjectTable;
 extern SDBD0 gActorSlots;
 extern s32 D_8002DBD4;
 extern s32 D_800458F0;
@@ -54,7 +54,7 @@ extern u8 gGameMode;
  * asset is restarted with music command 0x32, then cleared.
  * Finally the current actor's callback runs (with a second script
  * stop in game modes 4/5), and the pending entry indexed by
- * D_8002C2A0+0x1A2 is freed unless it holds the 0x3F sentinel.
+ * gAcquiredObjectTable+0x1A2 is freed unless it holds the 0x3F sentinel.
  * Always returns 1; callers drop the result.
  */
 s32 reload_current_scene(void) {
@@ -111,9 +111,9 @@ s32 reload_current_scene(void) {
             }
         }
     }
-    if (D_8002C2A0.pendingIndex != 0x3F) {
-        evict_model_cache_entry(D_8002C2A0.pendingIndex);
-        D_8002C2A0.pendingIndex = 0x3F;
+    if (gAcquiredObjectTable.pendingIndex != 0x3F) {
+        evict_model_cache_entry(gAcquiredObjectTable.pendingIndex);
+        gAcquiredObjectTable.pendingIndex = 0x3F;
     }
     return 1;
 }

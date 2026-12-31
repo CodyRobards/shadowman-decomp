@@ -26,7 +26,7 @@ void evict_model_cache_entry(u16);
 Obj8029FD28 *spawn_particle(void *, s32, void *);
 extern u16 gScreenWidth;
 extern u16 gScreenHeight;
-extern State8029FD28 D_8002C2A0;
+extern State8029FD28 gAcquiredObjectTable;
 extern u8 gParticleVelBase[];
 extern u8 gCenterFlashParticleType[];
 
@@ -43,8 +43,8 @@ Obj8029FD28 *spawn_center_flash_particle(void)
     Obj8029FD28 *obj;
 
     obj = spawn_particle(gParticleVelBase, 0, gCenterFlashParticleType);
-    evict_model_cache_entry(D_8002C2A0.evictedModelCacheIndex);
-    D_8002C2A0.evictedModelCacheIndex = 0x3F;
+    evict_model_cache_entry(gAcquiredObjectTable.evictedModelCacheIndex);
+    gAcquiredObjectTable.evictedModelCacheIndex = 0x3F;
     if (obj != NULL) {
         obj->pos.x = gScreenWidth >> 1;
         obj->pos.y = gScreenHeight >> 1;

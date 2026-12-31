@@ -17,12 +17,17 @@ extern void *gBody;
 extern M2C_UNK gAimOrigin;
 extern M2C_UNK gAttackAimTarget;
 
-void cast_downward_ray_from_body(f32 arg0) {
+/**
+ * Sets the aim ray from the current actor body's position (gBody+0x24) to a point directly below it,
+ * downwardOffset lower in Y, then runs the mode-3 trace sweep between them. Returns the trace result
+ * in $f0 for callers checking the distance to the ground below.
+ */
+void cast_downward_ray_from_body(f32 downwardOffset) {
     M2C_FIELD(&gAimOrigin, f32 *, 0) = (f32) M2C_FIELD(gBody, f32 *, 0x24);
     M2C_FIELD(&gAimOrigin, f32 *, 4) = (f32) M2C_FIELD(gBody, f32 *, 0x28);
     M2C_FIELD(&gAimOrigin, f32 *, 8) = (f32) M2C_FIELD(gBody, f32 *, 0x2C);
     M2C_FIELD(&gAttackAimTarget, f32 *, 0) = (f32) M2C_FIELD(gBody, f32 *, 0x24);
-    M2C_FIELD(&gAttackAimTarget, f32 *, 4) = (f32) (M2C_FIELD(gBody, f32 *, 0x28) - arg0);
+    M2C_FIELD(&gAttackAimTarget, f32 *, 4) = (f32) (M2C_FIELD(gBody, f32 *, 0x28) - downwardOffset);
     M2C_FIELD(&gAttackAimTarget, f32 *, 8) = (f32) M2C_FIELD(gBody, f32 *, 0x2C);
     run_trace_sweep_with_mode(&gAimOrigin, &gAttackAimTarget, 0x3F800000, 3);
 }

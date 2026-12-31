@@ -1,12 +1,12 @@
 typedef struct { s32 object; s32 asset; s16 loadedFlag; s16 assetId; } AcquiredObjectEntry;
-extern AcquiredObjectEntry D_8002C2A0[];
+extern AcquiredObjectEntry gAcquiredObjectTable[];
 extern s32 gDefaultEffectArchiveEntry;
 s32 touch_model_cache_entry(s16);
 s32 load_entry_asset_if_needed(s32, AcquiredObjectEntry *);
 
 /**
  * Returns the acquired object word for a slot of the 77-entry acquire table
- * at D_8002C2A0 (12-byte entries: acquired object at +0, loaded asset at +4,
+ * at gAcquiredObjectTable (12-byte entries: acquired object at +0, loaded asset at +4,
  * loaded flag byte at +8, asset id at +0xA). Slot 0x2F is special: it returns
  * the default effect-archive entry instead of a table slot. For a normal slot
  * whose object word is still zero, the slot's asset is loaded first; for an
@@ -22,7 +22,7 @@ s32 acquireObject(s32 index)
   {
     return gDefaultEffectArchiveEntry;
   }
-  table = D_8002C2A0;
+  table = gAcquiredObjectTable;
   entry = &table[index];
   if (entry->object == 0)
   {
@@ -32,5 +32,5 @@ s32 acquireObject(s32 index)
   {
     touch_model_cache_entry(entry->assetId);
   }
-  return D_8002C2A0[index].object;
+  return gAcquiredObjectTable[index].object;
 }

@@ -1,6 +1,6 @@
 extern s32 gUpdateFlags;
 extern s32 gEntryTotals;
-extern s32 D_8002C2A0;
+extern s32 gAcquiredObjectTable;
 /**
  * Behaviour callback for the actor at entry+8: when updates are enabled, the actor's behaviour id
  * (+0x7A) is 1 and its +0x14 field differs from the ROM sentinel, it clears the behaviour id,
@@ -36,7 +36,7 @@ joined:
             entryTotals[11] = entryTotals[11] | (1 << flagIndex);
             playSound(8, 0, 0);
             spawn_center_screen_particle();
-            modelIndexTable = (s16 *)&D_8002C2A0;
+            modelIndexTable = (s16 *)&gAcquiredObjectTable;
             evict_model_cache_entry(modelIndexTable[0xD1]);
             modelIndexTable[0xD1] = 0x37;
             *(f32 *)((s8 *)actor + 0x14) = *(f32 *)0x20310C;

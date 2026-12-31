@@ -13,22 +13,29 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *spawn_particle();
-extern char D_80036D88[];
+extern char gWaterParticleTemplate[];
 
-typedef struct { unsigned char pad_0[12]; float field_C; float field_10; float field_14; unsigned char pad_18[52]; float field_4C; float field_50; float field_54; } __repair_record_temp_v0;
-void spawn_splash_particle(s32 arg0) {
-    f32 temp_fv0;
-    void *temp_v0;
+typedef struct { unsigned char pad_0[12]; float size; float field_10; float field_14; unsigned char pad_18[52]; float scale; float duration; float life; } __repair_record_temp_v0;
+/**
+ * Spawns a splash particle at the given position (no velocity) using the
+ * water particle template, then fills in its scale (+0x4C), duration
+ * (+0x50) and life (+0x54) from ROM float constants (duration and life get
+ * the same constant) and its size fields (+0xC/+0x10/+0x14) from three more
+ * ROM constants. Called by update_water_effects when the camera crosses
+ * the water surface; does nothing if the particle pool is empty.
+ */
+void spawn_splash_particle(s32 position) {
+    f32 lifetime;
+    void *particle;
 
-    temp_v0 = spawn_particle(arg0, 0, D_80036D88);
-    if (temp_v0 != NULL) {
-        temp_fv0 = *(f32 *)0x21594C;
-        ((__repair_record_temp_v0*)temp_v0)->field_4C = (f32) *(f32 *)0x215948;
-        ((__repair_record_temp_v0*)temp_v0)->field_54 = temp_fv0;
-        ((__repair_record_temp_v0*)temp_v0)->field_50 = temp_fv0;
-        ((__repair_record_temp_v0*)temp_v0)->field_C = (f32) *(f32 *)0x215950;
-        ((__repair_record_temp_v0*)temp_v0)->field_10 = (f32) *(f32 *)0x215954;
-        ((__repair_record_temp_v0*)temp_v0)->field_14 = (f32) *(f32 *)0x215958;
+    particle = spawn_particle(position, 0, gWaterParticleTemplate);
+    if (particle != NULL) {
+        lifetime = *(f32 *)0x21594C;
+        ((__repair_record_temp_v0*)particle)->scale = (f32) *(f32 *)0x215948;
+        ((__repair_record_temp_v0*)particle)->life = lifetime;
+        ((__repair_record_temp_v0*)particle)->duration = lifetime;
+        ((__repair_record_temp_v0*)particle)->size = (f32) *(f32 *)0x215950;
+        ((__repair_record_temp_v0*)particle)->field_10 = (f32) *(f32 *)0x215954;
+        ((__repair_record_temp_v0*)particle)->field_14 = (f32) *(f32 *)0x215958;
     }
 }
-
