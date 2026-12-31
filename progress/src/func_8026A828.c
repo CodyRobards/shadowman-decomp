@@ -63,7 +63,7 @@ struct SpawnObject
 };
 extern s32 gSoundGroupIndex;
 extern const SpawnResources gModelTableRomDefs[];
-extern const SpawnDefinition D_203A10[];
+extern const SpawnDefinition gActorInfoTable[];
 extern const SpawnMode gLevels[];
 extern char D_25B6C0[];
 extern s32 gLoadedObject;
@@ -136,8 +136,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk4A[slot] = -1;
         gEffectState.active[slot] = 0;
         resource = -1;
-        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
-        obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
+        gLoadedObject = obj->resource = lookup_texture_entry(gActorInfoTable[type].archive, gActorInfoTable[type].resource);
+        obj->model = load_shape(gActorInfoTable[type].archive, gActorInfoTable[type].model);
         break;
     case 3:
         gEffectState.mode[slot] = 6;
@@ -146,8 +146,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk4A[slot] = -1;
         gEffectState.active[slot] = 0;
         resource = -1;
-        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
-        obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
+        gLoadedObject = obj->resource = lookup_texture_entry(gActorInfoTable[type].archive, gActorInfoTable[type].resource);
+        obj->model = load_shape(gActorInfoTable[type].archive, gActorInfoTable[type].model);
         break;
     case 2:
         gEffectState.mode[slot] = 5;
@@ -157,8 +157,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.active[slot] = 0;
         gEffectState.vec[slot][0] = 0.0f;
         resource = -1;
-        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
-        obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
+        gLoadedObject = obj->resource = lookup_texture_entry(gActorInfoTable[type].archive, gActorInfoTable[type].resource);
+        obj->model = load_shape(gActorInfoTable[type].archive, gActorInfoTable[type].model);
         break;
     case 30:
         gEffectState.elapsed[slot] = 0.0f;
@@ -179,8 +179,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.unk4A[slot] = -1;
         gEffectState.active[slot] = 0;
         resource = -1;
-        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
-        obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
+        gLoadedObject = obj->resource = lookup_texture_entry(gActorInfoTable[type].archive, gActorInfoTable[type].resource);
+        obj->model = load_shape(gActorInfoTable[type].archive, gActorInfoTable[type].model);
         break;
     case 10:
         gEffectState.mode[slot] = 7;
@@ -193,8 +193,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.vec[slot][2] = 0.0f;
         gEffectState.vec[slot][3] = 0.0f;
         resource = -1;
-        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
-        obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
+        gLoadedObject = obj->resource = lookup_texture_entry(gActorInfoTable[type].archive, gActorInfoTable[type].resource);
+        obj->model = load_shape(gActorInfoTable[type].archive, gActorInfoTable[type].model);
         break;
     case 29:
         gEffectState.mode[slot] = 8;
@@ -205,8 +205,8 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         gEffectState.vec[slot][0] = 0.0f;
         gEffectState.vec[slot][1] = 0.0f;
         resource = -1;
-        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
-        obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
+        gLoadedObject = obj->resource = lookup_texture_entry(gActorInfoTable[type].archive, gActorInfoTable[type].resource);
+        obj->model = load_shape(gActorInfoTable[type].archive, gActorInfoTable[type].model);
         break;
     case 12:
         gEffectState.elapsed[slot] = 0.0f;
@@ -230,26 +230,26 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
         break;
     default:
         resource = -1;
-        gLoadedObject = obj->resource = lookup_texture_entry(D_203A10[type].archive, D_203A10[type].resource);
-        obj->model = load_shape(D_203A10[type].archive, D_203A10[type].model);
+        gLoadedObject = obj->resource = lookup_texture_entry(gActorInfoTable[type].archive, gActorInfoTable[type].resource);
+        obj->model = load_shape(gActorInfoTable[type].archive, gActorInfoTable[type].model);
         gEffectState.active[slot] = 0;
         break;
     }
-    if (!(D_203A10[type].flags & 0xC)) {
+    if (!(gActorInfoTable[type].flags & 0xC)) {
         obj->model->flags &= ~8;
     }
-    obj->flags = D_203A10[type].flags & ~1;
+    obj->flags = gActorInfoTable[type].flags & ~1;
     obj->unk7A = tag;
     obj->unk30 = 1.0f;
     obj->unk71 = gSoundGroupIndex;
-    if (D_203A10[type].effect != 0) {
-        obj->effect = create_model_instance(D_203A10[type].effect);
+    if (gActorInfoTable[type].effect != 0) {
+        obj->effect = create_model_instance(gActorInfoTable[type].effect);
     }
     compute_shape_bounds(obj->model, (u8 *)obj->model + 0xC);
     obj->unk71 = gSoundGroupIndex;
     update_object_rotation_matrix(obj);
     obj->node = create_task(get_sound_group_list_heads()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
-    obj->node->definition = &D_203A10[type];
+    obj->node->definition = &gActorInfoTable[type];
     if (resource != -1) {
         D_80075B40[slot] = *gModelTableRomDefs[resource].ids;
         func_80230D88(D_80075B40[slot], &obj->model);

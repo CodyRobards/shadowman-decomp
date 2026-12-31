@@ -30,7 +30,7 @@ void alSndpSetVol(void *, s16);
 void alSndpPlay(void *);
 void alSndpStop(void *);
 s32 receiveMessage(void *, void *, s32);
-void func_801085C4(void *);
+void stop_all_playing_sound_slots(void *);
 void func_8010830C(void *);
 void func_80108568(void *, void *);
 s32 find_and_retune_playing_sound(void *, void *, s32);
@@ -114,7 +114,7 @@ void update_sound_player(void) {
     while (receiveMessage(gAudioMesgQueue, &message, 0) != -1) {
         switch (*message) {
         case 0:
-            func_801085C4(soundPlayer);
+            stop_all_playing_sound_slots(soundPlayer);
             break;
         case 3:
             gMusicState.unk8 = message;

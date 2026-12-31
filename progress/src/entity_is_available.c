@@ -3,12 +3,17 @@ extern Ent gMenuEntries[];
 extern u8 gMenuLevelModeMask;
 void set_menu_level_mode(s32);
 
-s32 entity_is_available(s32 arg0) {
-    s32 i;
-    for (i = 0; i < 0x1E; i++) {
-        if (gMenuEntries[i].id == arg0) {
-            set_menu_level_mode(arg0);
-            return (gMenuEntries[i].flags & gMenuLevelModeMask) != 0;
+/**
+ * Searches the 0x1E menu/level entries for entityId; if found, sets the menu level mode for it and
+ * returns whether the entry's flags overlap the current level-mode mask. Returns 0 when no entry
+ * matches. Used before restoring actor slots.
+ */
+s32 entity_is_available(s32 entityId) {
+    s32 entryIndex;
+    for (entryIndex = 0; entryIndex < 0x1E; entryIndex++) {
+        if (gMenuEntries[entryIndex].id == entityId) {
+            set_menu_level_mode(entityId);
+            return (gMenuEntries[entryIndex].flags & gMenuLevelModeMask) != 0;
         }
     }
     return 0;

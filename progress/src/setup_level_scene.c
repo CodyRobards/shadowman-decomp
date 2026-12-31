@@ -3,7 +3,7 @@ typedef struct { s32 unk0; s32 unk4; u8 pad[0x2C]; } T8026EA40;
 typedef struct { u8 pad0[0x18]; s32 unk18; f32 unk1C; u8 pad20[4]; f32 x, y, z; u8 pad30[0x41]; u8 unk71; } O8026EA40;
 typedef struct { u8 pad0[0x24]; f32 x, y, z, w; } P8026EA40;
 typedef union { s32 w; u8 b[4]; } U8026EA40;
-extern E8026EA40 D_800311A0[];
+extern E8026EA40 gLevelStartInfo[];
 extern s32 gLevelId;
 extern s32 gNextLevelId;
 extern s8 gAreaId;
@@ -29,7 +29,7 @@ void start_level_entry(s32);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void func_802600D8(s32);
 void place_level_camera_and_set_active_model(void);
-void func_80251E40(void);
+void swap_spawned_object_values_by_area(void);
 void clear_level_transition_state(void);
 
 /**
@@ -40,7 +40,7 @@ void clear_level_transition_state(void);
  * timer (D_80075546) reaches 0x12D.
  */
 void setup_level_scene(void) {
-    if (D_800311A0[gLevelId].b == 1) {
+    if (gLevelStartInfo[gLevelId].b == 1) {
         if (func_8026E9E0() != 0) {
             call_effect_channel_handler(1, 0x1388);
             gNextLevelId = 4;
@@ -80,7 +80,7 @@ void setup_level_scene(void) {
     switch (gLevelId) {
     case 10:
         place_level_camera_and_set_active_model();
-        func_80251E40();
+        swap_spawned_object_values_by_area();
         clear_level_transition_state();
         break;
     case 6:

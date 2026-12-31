@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sendMessage(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_8004F088;
+extern M2C_UNK gSiMesgQueue;
 
 void releasePadReadLock(void) {
-    sendMessage(&D_8004F088, 0, 0);
+    sendMessage(&gSiMesgQueue, 0, 0);
 }

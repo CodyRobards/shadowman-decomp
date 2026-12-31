@@ -23,6 +23,11 @@ extern s32 gInputPressed;
 extern M2C_UNK *gCurrentView;
 extern M2C_UNK *D_80074C44;
 
+/**
+ * Per-frame update of the menu grid view: refreshes input state and frame timing, handles grid input
+ * and draws the grid with its cursor/detail text. If pressed bit 0x2000 is set it switches away,
+ * pointing D_80074C44 at D_25D6EC and gCurrentView at D_25E928 and flagging the view as changed.
+ */
 void update_menu_grid_frame(void) {
     update_input_state();
     update_frame_timing();

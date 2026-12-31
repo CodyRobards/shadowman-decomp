@@ -12,33 +12,40 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8005E6C0;
+extern u8 gButtonCodeToggleFlags;
 
-void *move_menu_selection_to_next_item(void *arg0, void *arg1) {
-    void *var_a1;
+/**
+ * Moves the menu selection to the next item: follows the item's +0x38 link from the current item,
+ * wrapping from the end of the list to the head item (menu+4) and back down its +0x34 link chain to
+ * the tail. Items with flag 0x100 are skipped (the search continues) unless the first button-code
+ * toggle flag is set; if the current item itself has flag 0x20 the selection does not move. Called by
+ * update_and_draw_menu when the down/next pad button is pressed.
+ */
+void *move_menu_selection_to_next_item(void *menu, void *currentItem) {
+    void *item;
 
-    var_a1 = arg1;
+    item = currentItem;
     for (;;) {
-        if (M2C_FIELD(var_a1, u16 *, 0x1E) & 0x20) {
-            return var_a1;
+        if (M2C_FIELD(item, u16 *, 0x1E) & 0x20) {
+            return item;
         }
-        if (!(M2C_FIELD(var_a1, u16 *, 0x1E) & 0x20)) {
-            var_a1 = M2C_FIELD(var_a1, void **, 0x38);
-            if (var_a1 == NULL) {
-                var_a1 = M2C_FIELD(arg0, void **, 4);
-                if (M2C_FIELD(var_a1, s32 *, 0x34) != 0) {
+        if (!(M2C_FIELD(item, u16 *, 0x1E) & 0x20)) {
+            item = M2C_FIELD(item, void **, 0x38);
+            if (item == NULL) {
+                item = M2C_FIELD(menu, void **, 4);
+                if (M2C_FIELD(item, s32 *, 0x34) != 0) {
                     do {
-                        var_a1 = M2C_FIELD(var_a1, void **, 0x34);
-                    } while (M2C_FIELD(var_a1, s32 *, 0x34) != 0);
+                        item = M2C_FIELD(item, void **, 0x34);
+                    } while (M2C_FIELD(item, s32 *, 0x34) != 0);
                 }
             }
-            if (!(M2C_FIELD(var_a1, u16 *, 0x1E) & 0x100) || (D_8005E6C0 != 0)) {
-                return var_a1;
+            if (!(M2C_FIELD(item, u16 *, 0x1E) & 0x100) || (gButtonCodeToggleFlags != 0)) {
+                return item;
             }
             continue;
         }
         break;
     }
-    return var_a1;
+    return item;
 }
 

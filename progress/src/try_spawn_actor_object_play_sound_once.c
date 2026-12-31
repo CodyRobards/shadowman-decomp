@@ -17,12 +17,18 @@ s32 try_spawn_actor_object(void *);                          /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
 s32 flag_is_set(M2C_UNK);                         /* extern */
 
-void func_8024F6D4(void *arg0) {
-    void *temp_s0;
+/**
+ * One step of an actor behaviour: takes the actor from entry+8, and when the actor's behaviour state
+ * (word at +0x6C) is 1, global flag 0xA2 is not yet set, and try_spawn_actor_object succeeds in
+ * spawning the actor's object, plays sound 0x195 at the actor's position (+0x24) and sets flag 0xA2 so
+ * the sound plays only once.
+ */
+void try_spawn_actor_object_play_sound_once(void *entry) {
+    void *actor;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 8);
-    if ((*M2C_FIELD(temp_s0, s32 **, 0x6C) == 1) && (flag_is_set(0xA2) == 0) && (try_spawn_actor_object(temp_s0) & 0xFF)) {
-        playSound(0x195, temp_s0 + 0x24, 0);
+    actor = M2C_FIELD(entry, void **, 8);
+    if ((*M2C_FIELD(actor, s32 **, 0x6C) == 1) && (flag_is_set(0xA2) == 0) && (try_spawn_actor_object(actor) & 0xFF)) {
+        playSound(0x195, actor + 0x24, 0);
         set_flag(0xA2);
     }
 }

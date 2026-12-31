@@ -1,6 +1,6 @@
 typedef struct { s16 type; u8 pad; u8 flags; u8 unknown[28]; } Entry;
 extern Entry D_80030630[30];
-extern u8 D_80074C48[];
+extern u8 gRemainingInstanceCounts[];
 /**
  * Activate the first inactive entry of the given type in the 30-entry
  * table at D_80030630: type 25 aliases to 7, types 23/20/1 increment
@@ -18,9 +18,9 @@ s32 activate_first_entry_of_type(u32 entryType)
     u32 fallbackTypeA, fallbackTypeB;
     if (entryType == 25) entryType = 7;
     switch (entryType) {
-    case 23: D_80074C48[1]++; break;
-    case 20: D_80074C48[0]++; break;
-    case 1: D_80074C48[2]++; break;
+    case 23: gRemainingInstanceCounts[1]++; break;
+    case 20: gRemainingInstanceCounts[0]++; break;
+    case 1: gRemainingInstanceCounts[2]++; break;
     }
     fallbackTypeA = 26;
     entryTable = D_80030630;

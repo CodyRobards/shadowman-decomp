@@ -1,4 +1,4 @@
-extern u8 D_8005E6C0;
+extern u8 gButtonCodeToggleFlags;
 
 s32 current_menu_item_is_valid(void *arg0) {
     void *temp_a1;
@@ -11,7 +11,7 @@ s32 current_menu_item_is_valid(void *arg0) {
         return 0;
     }
     if (*(u16 *)((s8 *)temp_a1 + 0x1E) & 0x100) {
-        if (D_8005E6C0 == 0) {
+        if (gButtonCodeToggleFlags == 0) {
             return 0;
         }
     }

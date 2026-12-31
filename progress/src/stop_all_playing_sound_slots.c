@@ -15,21 +15,27 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK gMusicState;
 extern s32 gSoundPlayerSlots;
 
-void func_801085C4(void) {
-    s32 *var_v1;
-    s32 temp_v0;
-    s32 var_a0;
+/**
+ * Handles sound-player message 0 (stop all): walks the 16 sound slots (12 bytes apart) and moves any
+ * in state 1 (starting/playing) or 6 (set volume, then play) to state 4, which update_sound_player
+ * stops and releases. If the music is playing (gMusicState state 1) and not looping (s16 at +0x14 ==
+ * 0), it also moves the music to stopping state 3.
+ */
+void stop_all_playing_sound_slots(void) {
+    s32 *slot;
+    s32 slotState;
+    s32 slotIndex;
 
-    var_v1 = &gSoundPlayerSlots;
-    var_a0 = 0;
+    slot = &gSoundPlayerSlots;
+    slotIndex = 0;
     do {
-        temp_v0 = *var_v1;
-        if ((temp_v0 == 1) || (temp_v0 == 6)) {
-            *var_v1 = 4;
+        slotState = *slot;
+        if ((slotState == 1) || (slotState == 6)) {
+            *slot = 4;
         }
-        var_a0 += 1;
-        var_v1 += 3;
-    } while (var_a0 < 0x10);
+        slotIndex += 1;
+        slot += 3;
+    } while (slotIndex < 0x10);
     if ((M2C_FIELD(&gMusicState, s32 *, 0) == 1) && (M2C_FIELD(&gMusicState, s16 *, 0x14) == 0)) {
         M2C_FIELD(&gMusicState, s32 *, 0) = 3;
     }

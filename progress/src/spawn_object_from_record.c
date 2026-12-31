@@ -11,7 +11,7 @@ s32 hash_string(char *);
 s32 flag_is_set(s32);
 void set_active_model(s32, s32, s32);
 void register_object_for_type(s32, Obj61DB8 *);
-extern Info61DB8 D_203A10[];
+extern Info61DB8 gActorInfoTable[];
 extern Info61DB8 D_203A3C[];
 extern Row61DB8 gLevels[];
 extern char D_20DC7C[];
@@ -20,7 +20,7 @@ extern void *gActiveObject;
 extern s32 gObjectList;
 extern Obj61DB8 *D_80072CB0;
 extern s8 D_80073330[];
-extern Obj61DB8 *D_80073360;
+extern Obj61DB8 *gSpawnedType144Object;
 extern s32 gLevelId;
 
 static inline Obj61DB8 *spawn61DB8(Src61DB8 *src, f32 *pos, f32 *vel, s32 type) {
@@ -62,7 +62,7 @@ s32 spawn_object_from_record(Src61DB8 *record, s32 spawnType) {
     gActiveObject = find_object_by_id(gObjectList, record->unk24);
     if (gActiveObject == 0) return 0;
     set_active_model(gObjectList, record->unk24, 1);
-    spawnedObj = spawn_object(pos, vel, spawnType, record->unk18, record->unk1C, &D_203A10[spawnType]);
+    spawnedObj = spawn_object(pos, vel, spawnType, record->unk18, record->unk1C, &gActorInfoTable[spawnType]);
     if (spawnedObj != 0) {
         if (spawnedObj->unk16 != 0x10) {
             register_object_for_type(spawnType, spawnedObj);
@@ -82,7 +82,7 @@ s32 spawn_object_from_record(Src61DB8 *record, s32 spawnType) {
                 }
             }
             if (spawnType == 0x144) {
-                D_80073360 = spawnedObj;
+                gSpawnedType144Object = spawnedObj;
             }
         }
         chainedObj = 0;

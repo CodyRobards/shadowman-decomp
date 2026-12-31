@@ -2,6 +2,11 @@
 void set_flag(s32); /* matched callee */
 extern s32 gLiftDropSteps9;
 
+/**
+ * After tick_lift_drop_step_state advances the level-9 lift step counter (1..5), sets story flags 0x90
+ * up to 0x90+gLiftDropSteps9-1: the switch falls through, so step 5 sets flags 0x94, 0x93, 0x92, 0x91
+ * and 0x90, step 1 only 0x90. Level 9's counterpart of apply_other_level_lift_step_flags.
+ */
 void apply_level9_lift_step_flags(void) {
     switch (gLiftDropSteps9) {
     case 5:

@@ -60,7 +60,7 @@ s32 register_actor_spawn();
 s32 spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
 s32 func_8029D29C();
 s32 spawn_particle_scatter(Vec3f *, f32);
-extern char D_203A10[];
+extern char gActorInfoTable[];
 extern char D_2060BC[];
 extern char D_247A20[];
 extern char D_203CA4[];
@@ -202,7 +202,7 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; gFragmentModel.m40 = obj->
             obj->model = &gFragmentModel;
             arg0->func = D_247A20;
             arg0->id = 0;
-            arg0->kind = (Kind *)D_203A10;
+            arg0->kind = (Kind *)gActorInfoTable;
             switch ((s16)(obj->m7A - 2)) {
             case 31:
                 if (get_state_value(3) > 0) {

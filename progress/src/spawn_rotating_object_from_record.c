@@ -1,7 +1,7 @@
 void *spawn_object();
 s32 activate_shape_entities();
 s32 set_active_model();
-extern char D_203A10[];
+extern char gActorInfoTable[];
 extern s32 gObjectList;
 
 /* Spawn record for a placed object: a float position, whole-degree
@@ -22,7 +22,7 @@ typedef struct {
 
 /**
  * Spawns the object described by a spawn record at its position with the given type (also the index
- * into the definition table at D_203A10): wraps the record's yaw into range, makes its model active,
+ * into the definition table at gActorInfoTable): wraps the record's yaw into range, makes its model active,
  * then activates the spawned object's shape entities. Always returns 1.
  */
 s32 spawn_rotating_object_from_record(SpawnRecord *record, s32 object_type) {
@@ -57,7 +57,7 @@ s32 spawn_rotating_object_from_record(SpawnRecord *record, s32 object_type) {
         } while (temp_fv0f <= var_fv0);
     }
     set_active_model(gObjectList, record->model_id, 1);
-    spawned_task = spawn_object(position, rotation, object_type, record->owner, record->time, (object_type * 0x2C) + D_203A10);
+    spawned_task = spawn_object(position, rotation, object_type, record->owner, record->time, (object_type * 0x2C) + gActorInfoTable);
     if (spawned_task != NULL) {
         activate_shape_entities((*(s32 *)((char *)(spawned_task) + 8)));
     }

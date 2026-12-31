@@ -4,7 +4,7 @@ extern signed char menuEntry0Alt;
 extern signed char gMenuCursorCol;
 extern signed char gMenuCursorRow;
 extern signed char gMenuCursorIndex;
-extern signed char D_80074C48[];
+extern signed char gRemainingInstanceCounts[];
 
 void reset_menu_entry_flags_and_cursor(void) {
     int i;
@@ -12,7 +12,7 @@ void reset_menu_entry_flags_and_cursor(void) {
         gMenuEntries[i].b3 &= 0xC7;
     }
     for (i = 0; i < 3; i++) {
-        D_80074C48[i] = 0;
+        gRemainingInstanceCounts[i] = 0;
     }
     gMenuCursorCol = 0;
     gMenuCursorRow = 0;

@@ -26,7 +26,7 @@ typedef struct TextLine {
 
 extern u8 *gFonts[];
 extern u8 gEffectState[];
-extern u8 D_8005E6C0;
+extern u8 gButtonCodeToggleFlags;
 extern u16 gScreenWidth;
 extern char gTextStrFormat[];
 extern char gTextIntFormat[];
@@ -43,7 +43,7 @@ void get_menu_scale(void *, s16, f32 *, f32 *);
  * Draws a menu's linked list of TextLine entries each frame: resolves every line's TextValue into text
  * (choice string, decimal or integer), applies the fade timer's alpha and scale, dims lines that are
  * not the selected one, and draws them aligned with the right font. Lines flagged 0x100 are skipped
- * unless D_8005E6C0 is set. Used by the menu update while the menu's text flag is on.
+ * unless gButtonCodeToggleFlags is set. Used by the menu update while the menu's text flag is on.
  */
 void draw_menu_text(void *menu, u16 x, u16 y, TextLine *line, TextLine *selected, s32 timer) {
     char buffer[256];
@@ -129,7 +129,7 @@ void draw_menu_text(void *menu, u16 x, u16 y, TextLine *line, TextLine *selected
             } else {
                 text = (u8 *)line->format[gEffectState[0x8E]];
             }
-            if (!(line->flags & 0x100) || D_8005E6C0 != 0) {
+            if (!(line->flags & 0x100) || gButtonCodeToggleFlags != 0) {
                 u16 align = line->align;
                 if (align & 4) {
                     if (align & 1) {

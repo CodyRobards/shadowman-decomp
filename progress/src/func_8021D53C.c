@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK init_rsp_task_buffer_queue();                            /* extern */
-M2C_UNK func_8021E280();                            /* extern */
+M2C_UNK init_frame_buffers();                            /* extern */
 M2C_UNK init_pad_thread();                            /* extern */
 M2C_UNK func_802224D0();                            /* extern */
 M2C_UNK func_8022B80C();                            /* extern */
@@ -30,7 +30,7 @@ void func_8021D53C(void) {
     func_8022B80C();
     func_802224D0();
     init_rsp_task_buffer_queue();
-    func_8021E280();
+    init_frame_buffers();
     func_80230DC0();
 }
 

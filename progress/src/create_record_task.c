@@ -15,15 +15,20 @@ typedef s32 M2C_UNK32;
 s32 create_list_head(void *);                          /* extern */
 M2C_UNK create_task(s32, void *, M2C_UNK, M2C_UNK, s32); /* extern */
 
-void create_record_task(void *arg0) {
-    void *temp_s0;
+/**
+ * Queues a level object record as a task on its owner (the pointer at record+0xC): unless the owner's
+ * short at +0x7A is 0x7F, lazily creates the owner's task list head at +0x84 if it is null, then
+ * appends a task node carrying this record with payload id 0x4556 via create_task.
+ */
+void create_record_task(void *record) {
+    void *owner;
 
-    temp_s0 = M2C_FIELD(arg0, void **, 0xC);
-    if (M2C_FIELD(temp_s0, s16 *, 0x7A) != 0x7F) {
-        if (M2C_FIELD(temp_s0, s32 *, 0x84) == 0) {
-            M2C_FIELD(temp_s0, s32 *, 0x84) = create_list_head(arg0);
+    owner = M2C_FIELD(record, void **, 0xC);
+    if (M2C_FIELD(owner, s16 *, 0x7A) != 0x7F) {
+        if (M2C_FIELD(owner, s32 *, 0x84) == 0) {
+            M2C_FIELD(owner, s32 *, 0x84) = create_list_head(record);
         }
-        create_task(M2C_FIELD(temp_s0, s32 *, 0x84), arg0, 0x4556, 0, 0);
+        create_task(M2C_FIELD(owner, s32 *, 0x84), record, 0x4556, 0, 0);
     }
 }
 

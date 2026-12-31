@@ -71,13 +71,18 @@ extern M2C_UNK D_001025A0;
 extern M2C_UNK D_001025A4;
 extern M2C_UNK D_A0000000;
 
-s32 siWriteWordChecked(s32 arg0, s32 arg1) {
-    if (arg0 & 3) {
+/**
+ * Checked Serial Interface word write: calls the empty assert handler if siAddress is not
+ * word-aligned, returns -1 without writing while the SI is busy, otherwise writes wordValue to the
+ * uncached address siAddress|0xA0000000 and returns 0.
+ */
+s32 siWriteWordChecked(s32 siAddress, s32 wordValue) {
+    if (siAddress & 3) {
         audio_assert_noop(&D_001025A0, &D_001025A4, 0x34);
     }
     if (si_is_busy() != 0) {
         return -1;
     }
-    *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;
+    *(volatile u32 *)(siAddress | 0xA0000000U) = wordValue;
     return 0;
 }

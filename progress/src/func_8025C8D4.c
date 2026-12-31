@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8026EC98();                            /* extern */
+M2C_UNK maybe_apply_default_area_and_start_level_entry();                            /* extern */
 M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_20A088;
 
 void func_8025C8D4(void) {
     func_802D0850(&D_20A088);
-    func_8026EC98();
+    maybe_apply_default_area_and_start_level_entry();
 }
 

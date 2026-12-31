@@ -14,16 +14,23 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK memBlockFree(void *);                      /* extern */
 
-s32 close_stream(void *arg0) {
-    if (M2C_FIELD(arg0, s32 *, 0xC) & 2) {
-        memBlockFree(M2C_FIELD(arg0, void **, 0x1C));
-        memBlockFree(M2C_FIELD(arg0, void **, 0x20));
-        memBlockFree(M2C_FIELD(arg0, void **, 0x28));
-        memBlockFree(M2C_FIELD(arg0, void **, 0x14));
-        memBlockFree(arg0);
+/**
+ * Close a chunked asset stream.
+ *
+ * If the stream owns its allocations (flags bit 1), free its four buffers
+ * (unpack state, block buffer, unpack scratch and block table) and then
+ * the stream itself. Otherwise just clear the flags so the stream is
+ * left closed but still allocated. Always returns 0.
+ */
+s32 close_stream(ChunkedStream *stream) {
+    if (stream->flags & 2) {
+        memBlockFree((void *)stream->unpackState);
+        memBlockFree(stream->blockBuffer);
+        memBlockFree((void *)stream->unpackScratch);
+        memBlockFree(stream->blockTable);
+        memBlockFree(stream);
     } else {
-        M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        stream->flags = 0;
     }
     return 0;
 }
-

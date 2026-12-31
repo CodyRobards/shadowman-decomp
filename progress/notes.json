@@ -2063,15 +2063,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:6cd2af6cc191b2e8f6c4bd06fb4f3fe408a602e6312ddffabd7fda764b4d07c3"
  },
  {
-  "function": "func_8021E280",
-  "text": "Best saved candidate revision ccb03d0bf49c251b9920 scores 150; target has 27 instructions and remaining mismatch is address scaling sra $v0,$v0,14 vs candidate sra by 12. Reordered loop variable initialization, explicit s16 loop and index*16 shift expression variants did not alter mismatch; manually staging s32 loop index with s16 casts regressed to 915. Next experiment: try a typed pointer to an array of four s32 values (or array index * 4) so scaling by 16 arises naturally while preserving the saved draft's temp_v0/var_v1 sequencing.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795489786.1381302,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:81db8fc263b9d22102dab297e941aa746cb18020cf7cdd149966345c6e8e8f0c"
- },
- {
   "function": "decrement_cached_asset_refcount",
   "text": "Saved best 430 remains best. Two rewrites this claim both scored worse: a do-while with `break` and the found flag (1120, revision 20bf0702d88c109f9550), and the same wrapped in `if (p != sentinel)` (1020, revision 6ed5cfa88c66b21ecdab). Target differs in control shape: its found branch sets $a3=1 and jumps to the common tail that tests `$a3 != 1` against a constant 1 in $v0, and the loop tail is `bne $v1,$t0` where $t0 holds &D_80061990 (sentinel compared in a register). Next step: keep the saved best and try a while loop whose condition is the sentinel compare, with the match tested before the advance, so the found jump goes to the tail directly.",
   "by": "claude-haiku-low-2",
@@ -2529,7 +2520,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9ab769d0322d6fcf20da460ddfad421915a4c3b1a508736374d7659be423ed1d"
  },
  {
-  "function": "func_8011B3F4",
+  "function": "float_to_s16_round_and_clamp",
   "text": "Best 530 (80.3%), revision 6c89b29c56dc091e776f: if (arg0 >= 0.0f) x = arg0 + *(f32*)0x102888; else { x = arg0 - *(f32*)0x102890; if (x < *(f32*)0x102894) x = *(f32*)0x102894; } return (s16)(s32)x; The shared return tail is a j to func_8011B3F4+0x4c, so the first arm must not call func_8011B440 (the m2c draft's call scored 1290). Remaining diff: the target loads 0x10288C and compares with c.lt.s (operand order differs) and uses a branch-likely bc1tl with a delay-slot mov.s f12,f0 for the clamp; the trunc register pair differs (f1 vs f2). Tried: clamp constant 0x10288C (1145, worse). Next step: write the clamp as if (x < c) x = c in the branch-likely shape and check the lui/lwc1 placement for the 0x2888 arm.",
   "by": "claude-haiku-low-4",
   "created_at": 1795491675.2533717,
@@ -3064,7 +3055,7 @@
   "score_after": 200
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Best saved 265 (permuter). Two source forms rechecked this session: nested-if (280) and the single && form (280); both are 90% and differ only in registers. Remaining diff: target loads D_8002D420 through $v0 (lui $v0) and keeps the 0x28 constant in $t0 for both the compare and the 5th stack argument; ours uses $v1/$a0 and stores $a0 to 0x10($sp) earlier. Next step: restore saved_best (265) and try holding 0x28 in a single local used for both the compare and the stack argument, so the compiler reuses one register.",
   "by": "claude-haiku-low-2",
   "created_at": 1795494335.1961336,
@@ -6938,7 +6929,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:28f3c66476ef90cdb0ec0672e3fdfc39b3e0efa6fb7d7f3de343c63d49185593"
  },
  {
-  "function": "func_8011B3F4",
+  "function": "float_to_s16_round_and_clamp",
   "text": "Best score 360 (revision eeaa05f1f13dbbc816c3): clamp written in both arms (if (0x10288C < x) x = 0x10288C in arm 1; if (x < 0x102894) x = 0x102894 in arm 1's else). Target's arm 1 jumps (j .L8011B440) into the shared compare/bc1tl tail, so the clamp is one shared block. Still differs: branch target offset (+0x4c vs +0x54) and trunc/mfc1 register (f1 vs f2). Dropping the (s32) cast gave no change. Next step: try a single shared clamp by computing limit and flag before the branch, or a goto-based shared tail.",
   "by": "claude-haiku-low-1",
   "created_at": 1795548694.462969,
@@ -9726,7 +9717,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:87e147f8bca27885bcf75aa167a6d33d6c7b7d61f86fa8228c10bb4686533dac"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Saved best 265 (revision 9d1d215cfe3469fd3960), rechecked. Tried unsigned 0x28 literal (score 265) and nested-if form (280); no improvement. Residual primarily register allocation/order: target uses v0 for D_8002D420 address, v1 loaded value, t0 constant 0x28 for compare and stack arg; saved draft differs. Deep permuter prior work extensive.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795571413.325284,
@@ -10787,7 +10778,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unworked to free the claim.",
   "by": "claude-haiku-low-3",
   "created_at": 1795578313.0798233,
@@ -11520,7 +11511,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:57fb3859d0eef8d6a73c6da9f0ec0d0e81c818c15963fc52599f95a7822d5182"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Saved candidate rechecked 265. One straightforward early-return rewrite scored 280 with only register allocation / ordering differences around flags and mask; added explicit mask temporary scored 485. Preserve saved candidate. Target has prologue before range check completes (global load, frame allocation, sltiu); frame store ra in range-check branch delay slot; then flags compare uses t0=0x28 and its delay slot loads 0x01000000 upper half. Call args setup and stack stores match shape but target uses t0 for 0x28 stack arg and v0=2 for final stack arg.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795581975.850011,
@@ -18866,7 +18857,7 @@
   "score_after": 1493
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Saved best historical 265; fresh simple early-return variant 280, and local declaration/temp variant 490. Target key control flow loads D_800751A8 into v0, sltiu v0,v0,3, allocates 0x20 frame before branch and saves ra in delay slot. Later global bitmask uses v0 address temp, v1 data, t0=0x28; call delay stores v0=2 after t0 argument store. Preserve saved best; variants regressed.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795672367.111132,
@@ -19142,7 +19133,7 @@
   "score_after": 225
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "claude-haiku-low-31: Compiled the m2c-based candidate: 280 (saved best 265 unchanged). Remaining diff is register choice (D_8002D420 base in $v1 vs $v0, 0x28 in $a0 vs $t0) and the stack arg reuse order. Next step: reorder the condition operands and the stack-arg temp to match the target's `lui $v0` then `addiu $t0,0x28`.",
   "by": "claude-haiku-low-31",
   "created_at": 1795673335.9834363,
@@ -19560,7 +19551,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c0ec5606587905c49254ffb07af46653bccf5148e6bd0983135f7ea1041217c7"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Current recheck confirms saved best 265; local-repair batch (explicit loop backedge, temp hoist, field width, goto form, address local, pointer shape) did not improve. A manual shared local `n=0x28` used for both the test and 4th/5th call args improved some argument stack-store rows but worsened score to 280; register marker at function start worsened to 485. Restored saved best. Target materializes 0x28 in $t0 before mask compare and stores $t0 at sp+0x10 after loading globals; candidate independently materializes argument 0x28 and has different $v0/$v1/$a0 assignments. Next step: test a distinct local assigned from the masked comparison operand (`n = x & 0x68`) then compare to 0x28, keeping the call's 4th arg literal and 5th arg sourced from that local, to encourage $t0 lifetime without extending it through all arguments.",
   "by": "codex-gpt-6-luna-low-8",
   "created_at": 1795675375.4763374,
@@ -20719,7 +20710,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:721768d3a605ad9561a7c33cf40632ced3152ad9a0708a9d4f1d33a2159cbe21"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBaseline saved/rechecked score 265, revision 9d1d215cfe3469fd3960. Two try_local_repairs batches explored explicit_loop_backedge, temporary_hoist, field_width, loop_goto_form, symbol_address_local, global_address_table and signature/global-type combinations; nothing improved. Loop/goto variants regressed to 280; others unchanged. Target mismatch starts at D_8002D420 base assignment: target uses lui v0; lw v1, lo(v0), while C uses lui a0; lw a0, lo(a0); target then loads 0x28 in t0 vs C v1. Function released automatically after unchanged-output limit. Next step: inspect get_assembly(focus=\"mismatch\") and try a source ordering that forces the D_8002D420 address in v0 while retaining its loaded value in v1.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795683920.2335525,
@@ -21201,7 +21192,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:a5336dc4c686cb8fe77f59b664b44a80fcbbb18bd2d9d44dc0a78051fe65f6a5"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Best remains 265 (saved C, the `do { ... } while (0)` form of the m2c draft). Tried: `s32 t = 0x28` local in the condition (485, worse); a variant with an `addiu` order change at revision 92097fbccde138546efa (280). Diff is register-only now: target keeps 0x28 in $t0 and loads D_8002D420 via $v0, candidate uses $a0/$v1 and the 0x2 store goes through $v0 earlier. Next step: try the target's call-argument order with the 0x33 and 0x28 literals passed through locals, and try_local_repairs on register temporaries.",
   "by": "claude-haiku-low-4",
   "created_at": 1795686752.3279998,
@@ -21526,7 +21517,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:7be41056d0cc439bfcb48e6a4d20bf23dd7a9e92f20160c925f2dcb8af4046e5"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Stopped at low effort. The split `s32 t = 0x28` variant scores 485, worse than saved 265. Its first divergence is the 0x28 constant placement and the D_8002D420 load register (target lui $v0 and 0x28 in $t0 before the store; candidate reuses $a0). Saved best 265 remains. Next step: restore saved_best (revision 9d1d215cfe3469fd3960) and try materialising the 0x28 constant into $t0 before the lui.",
   "by": "claude-haiku-low-4",
   "created_at": 1795688854.328886,
@@ -24716,7 +24707,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:86e90f40b6cd55ef46a834d032e1256e83b1e7e9d96948812bb90b3626fc2fb7"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Tried the single-expression 0x28 split variant on top of the m2c draft: scored 280, worse than saved best 265 (revision 9d1d215cfe3469fd3960). Mismatch is register choice: target does lui $v0 + lw $v1 for D_8002D420 and holds 0x28 in $t0 before the store; candidate uses $v1/$a0. Next step: restore saved_best (9d1d215cfe3469fd3960) and try declaring the 0x28 constant as a local assigned before the D_8002D420 load, or try_local_repairs on the saved candidate.",
   "by": "claude-haiku-low-1",
   "created_at": 1795721988.617948,
@@ -27560,7 +27551,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9b0c7ddda5c67961306823a49a944133f0ba14237361e894c56581c3b1b19296"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Clean C (if D_800751A8>=3U { f=D_8002D420; if ((f&0x68)==0x28 || (f&0x1000000)) func_8023DF7C(D_80075568, D_80075518, 0x33, 0x28, 0x28, 2); }) scores 280, saved best 265 (90% match). Remaining diff is register/order only: target loads D_8002D420 via $v0 and holds 0x28 in $t0 before the store; candidate uses $v1/$a0. Hoisting `s32 k = 0x28` into a local and using it in the compare and the store scored 485 (worse; the bnez encoding also changed). Next step: restore saved_best (rev 9d1d215cfe3469fd3960) and try writing the flag load as `(*(u32 *)&D_8002D420)` or swapping the if-order so the 0x28 literal is materialised before the lui.",
   "by": "claude-haiku-low-4",
   "created_at": 1795810152.5305157,
@@ -32984,7 +32975,7 @@
   "score_after": 470
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed as a batch neighbour but not yet worked on; no attempts made. Released so it is available for the next agent.",
   "by": "claude-haiku-low-8",
   "created_at": 1795938003.3441882,
@@ -36219,7 +36210,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:492214e88506a7ad6bb862b17d769dd06812e6cd61f1a22110a0c50fe779ad9c"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Not matched. Saved best 265 (90%). This session: clean rewrite scored 280; `s32 k = 0x28` local variant also 280 (no effect). Target loads D_8002D420 via $v0 (lui $v0; lw $v1,%lo($v0)) and keeps 0x28 in $t0 across the call; candidate picks $v1 and $a0. Untested next step: restore saved_best and try a pointer-based load of D_8002D420 so GCC takes $v0 as the base register.",
   "by": "claude-haiku-low-10",
   "created_at": 1795968387.612232,
@@ -37555,7 +37546,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:9bdf447540bb990ea9afecbeb1927c2b3db98fd191e786db3a3949b46f47b355"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Rechecked saved candidate at 265 and tried explicit goto and local flag/mask forms; one exploratory attempt failed compile due duplicate typedefs. A local mask form compiled at 280. Saved best remains 265. Mismatch is largely register scheduling around D_8002D420 and constant/argument setup.",
   "by": "codex-gpt-6-luna-low-14",
   "created_at": 1796077018.1891084,
@@ -39504,7 +39495,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:d9cdb9a6c47bd59b8ea0d15891501d9666841aafe9f7c90a1b7465d6fe29b691"
  },
  {
-  "function": "func_802BA730",
+  "function": "maybe_start_camera_motion_33_from_input",
   "text": "Rechecked baseline scores 270. Nesting the condition and reading flags into a local kept score 270. Reusing a constant local for the comparison and fifth argument with a void prototype scored 450 and recovered v1 for flags, but emitted the comparison immediate in a0. Using the masked flags as the fifth arg on the equality edge scored 610.",
   "by": "codex-gpt-6.2-sol-low-3",
   "created_at": 1796188596.6525407,
@@ -167742,5 +167733,86 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:eff5b8ca6c4fad2d7979d7703f50e6f97064c2be859e4e8cf233d963068072ce"
+ },
+ {
+  "function": "init_effect_with_default_velocity",
+  "text": "PC port blockers kept for exact match: float at effect+0x20 is read via absolute ROM address *(f32*)0x216624 (compiles on PC but is a raw console address, needs the ROM constant symbol when porting), and init_effect_lifetime() is called with no argument relying on effect already being in $a0 / K&R declaration; a PC prototype should take the effect pointer. __repair_record_arg0/__repair_words3 are match scaffolding for the effect struct offsets.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798688813.5383544,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c11c49ed9480758ab250869c7d7043be042e9636bc41a5cb58d53978ab58a822:3ab9f0ce6d2c1e67f1daefb8ecda36d7c090292b9335aa29b3d9ad3f6b6388aa"
+ },
+ {
+  "function": "weapon_shake_sound_67",
+  "text": "PC check clean (0 errors/warnings). Note: this file declares gBody as s32 and passes gBody+0x24 to playSound as integer address arithmetic; per the shared header gBody is really a ShadowmanActorBody*, so a pointer-typed rewrite would be more honest but risks changing matched codegen \u2014 left in matched shape. Twin func_80288710 does the same with sound 0x4E.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798688819.1887286,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c11c49ed9480758ab250869c7d7043be042e9636bc41a5cb58d53978ab58a822:eff5b8ca6c4fad2d7979d7703f50e6f97064c2be859e4e8cf233d963068072ce"
+ },
+ {
+  "function": "init_si_queue_and_wait",
+  "text": "data_8004F088 is a second extern alias for the same address as gSiMesgQueue (0x8004F088), kept as its own symbol for the exact match (folding it into gSiMesgQueue changes register allocation in similar functions). The empty if/else on (0x100 & (unsigned long)initFlag) is match scaffolding, not real logic.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798689258.2257915,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "12aa80db038858804031ff8241991c493cf7b5f503361f4cefc04a973f5ee993:73d8e6f2b6a6efe1c15bcf81738b3448cc310dcd406216b6f97714024f1dcd6e:ca0129ba336642b31e7d07ec6340fb69469e618f905721c53b8c3a48d7479fff"
+ },
+ {
+  "function": "init_frame_buffers",
+  "text": "Best saved candidate revision ccb03d0bf49c251b9920 scores 150; target has 27 instructions and remaining mismatch is address scaling sra $v0,$v0,14 vs candidate sra by 12. Reordered loop variable initialization, explicit s16 loop and index*16 shift expression variants did not alter mismatch; manually staging s32 loop index with s16 casts regressed to 915. Next experiment: try a typed pointer to an array of four s32 values (or array index * 4) so scaling by 16 arises naturally while preserving the saved draft's temp_v0/var_v1 sequencing.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795489786.1381302,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:81db8fc263b9d22102dab297e941aa746cb18020cf7cdd149966345c6e8e8f0c"
+ },
+ {
+  "function": "siWriteWordChecked",
+  "text": "PC check: 0 errors, 1 pointer-size warning at the *(volatile u32 *)(siAddress | 0xA0000000U) cast. This is a genuine 32-bit N64 SI hardware address (uncached segment); changing it to a uintptr_t/pointer form risks changing the matched console codegen, so left as-is for the port shim to handle.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798689290.3378649,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:9dddd3c4e2fbac058c19b6da1d9ab820ba34ee587725dc1263a4744b4fe77577:48f21b26bd36b14c2d7f5983a6f38e4c3b410fddfb6474b59050b3a79b165404"
+ },
+ {
+  "function": "close_stream",
+  "text": "PC check: 0 errors, 2 pointer-size warnings. ChunkedStream.unpackState/unpackScratch are s32 in context.h but hold pointers passed to memBlockFree(void*); casts (void*)s32 kept for the console match. Changing the header fields to void* (or uintptr_t casts) needs rechecking other ChunkedStream users.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798689356.459821,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:9dddd3c4e2fbac058c19b6da1d9ab820ba34ee587725dc1263a4744b4fe77577:77c36e85cbabb02f5df6e5e3ede9d9e30c36cd7a90ba1bcfd41662be2b1489ac"
+ },
+ {
+  "function": "float_to_s16_round_and_clamp",
+  "text": "The four *(f32 *)0x102888..0x102894 constants are unmapped ROM floats (segment not loaded); kept as absolute addresses because naming them would move the lwc1 relocations. PC build will need those constants defined.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798689357.5322104,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:769cd0681dc630261e7f89c8569a301600a79fffec5cc21d01d40904805f8528:f9f77281b94fa6a06c1ea430f9e99b75b04aef2eaa62a69f5f86c469150e77e3"
+ },
+ {
+  "function": "init_frame_buffers",
+  "text": "PC port note: bufferPtr is an s32 holding a pointer (memBlockAllocZeroed returns s32 in the matched interface) and the table store casts through (u8*)&gFrameBufferPtrs with a shifted index; both compile clean on PC check but a port should use a real pointer type. gFrameBufferPtrs (0x800569B0) is distinct from the existing gFrameBuffers symbol at 0x8002C114.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798689390.8709998,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:9dddd3c4e2fbac058c19b6da1d9ab820ba34ee587725dc1263a4744b4fe77577:81db8fc263b9d22102dab297e941aa746cb18020cf7cdd149966345c6e8e8f0c"
+ },
+ {
+  "function": "apply_wanted_actor_info",
+  "text": "Offsets are raw struct access via char* casts kept for the exact match: actorObj+0x14 = actor id (s16), +8 = entity pointer; entity+0x6C points to the record written (words 0,1,2,4; word 3 untouched), entity+0x1C is a rotation float. T2C is a 0x2C-byte actor-info entry view matching the Info layout in spawn_slot_actor (position floats at +0xC, so f14 at +0x14 is the z float). A port should use those struct types instead of byte offsets.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798689440.931454,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:9dddd3c4e2fbac058c19b6da1d9ab820ba34ee587725dc1263a4744b4fe77577:ee9ea13e5f89803260c7419983762d23597db7a0e8d74f24a439816310e7286e"
  }
 ]

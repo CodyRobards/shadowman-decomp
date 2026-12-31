@@ -14,21 +14,26 @@ typedef s32 M2C_UNK32;
 s32 receiveMessage(s32 *, s32 *, s32);
 s32 sendMessage(s32 *, s32, s32);
 s32 osCreateMesgQueue(s32 *, s32 *, s32) __attribute__((pure));
-extern s32 D_80027710;
-extern s32 D_8004F080;
+extern s32 gSiQueueInitialized;
+extern s32 gSiMesgBuffer;
 extern s32 data_8004F088;
-extern s32 D_8004F088;
+extern s32 gSiMesgQueue;
+/**
+ * Ensures the SI message queue exists (creating it with a one-entry buffer and priming it on first
+ * use), then blocks receiving a message from it, waiting for SI/PIF DMA completion. Used by controller
+ * and Pak code before starting SI DMA.
+ */
 void init_si_queue_and_wait(void) {
- s32 *__base_D_80027710;
- s32 sp10;
- __base_D_80027710=&D_80027710;
- if ((*__base_D_80027710)==0) {
-  (*__base_D_80027710)=1;
-  if (0x100 & (unsigned long)__base_D_80027710) {
+ s32 *initFlag;
+ s32 receivedMsg;
+ initFlag=&gSiQueueInitialized;
+ if ((*initFlag)==0) {
+  (*initFlag)=1;
+  if (0x100 & (unsigned long)initFlag) {
   } else {
   }
-  osCreateMesgQueue(&data_8004F088,&D_8004F080,1);
-  sendMessage(&D_8004F088,0,0);
+  osCreateMesgQueue(&data_8004F088,&gSiMesgBuffer,1);
+  sendMessage(&gSiMesgQueue,0,0);
  }
- receiveMessage(&D_8004F088,&sp10,1);
+ receiveMessage(&gSiMesgQueue,&receivedMsg,1);
 }

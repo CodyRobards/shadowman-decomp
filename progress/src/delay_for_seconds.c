@@ -8,6 +8,11 @@ extern s32 osSetTimer(Timer227 *, u64, u64, void *, void *);
 extern s32 receiveMessage(void *, void *, s32);
 extern s32 D_80059100;
 
+/**
+ * Blocks for approximately the given number of seconds: converts seconds times the tick-rate constant
+ * at 0x20017C to timer ticks, arms a one-shot timer that posts to the queue at D_80059100, then waits
+ * (blocking) to receive that timer message. Called by throttle_frame_rate to cap the frame rate.
+ */
 void delay_for_seconds(f32 seconds)
 {
     Timer227 timer;

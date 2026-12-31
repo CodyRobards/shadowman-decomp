@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK sendMessage(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_80027710;
-extern M2C_UNK D_8004F080;
-extern M2C_UNK D_8004F088;
+extern s32 gSiQueueInitialized;
+extern M2C_UNK gSiMesgBuffer;
+extern M2C_UNK gSiMesgQueue;
 
 void init_si_queue(void) {
-    D_80027710 = 1;
-    osCreateMesgQueue(&D_8004F088, &D_8004F080, 1);
-    sendMessage(&D_8004F088, 0, 0);
+    gSiQueueInitialized = 1;
+    osCreateMesgQueue(&gSiMesgQueue, &gSiMesgBuffer, 1);
+    sendMessage(&gSiMesgQueue, 0, 0);
 }
 

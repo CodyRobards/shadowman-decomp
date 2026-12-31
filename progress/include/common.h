@@ -1054,3 +1054,16 @@ typedef struct ObjectRecordEntry {
     s32 owner;
     s32 pad10[16];
 } ObjectRecordEntry;
+
+/* One step (0x10 bytes) of a camera-offset script, eaten by
+ * run_camera_offset_step which returns the next step: axis (0=X, 1=Y, 2=Z)
+ * selects which timed camera offset to set, offset is its magnitude and
+ * duration its starting timer value (counted down per frame by
+ * apply_camera_offset). The leading word is the dispatch opcode the caller
+ * reads to pick this handler; this step does not read it. */
+typedef struct CameraOffsetStep {
+    s32 opcode;
+    s32 axis;
+    f32 offset;
+    s32 duration;
+} CameraOffsetStep;
