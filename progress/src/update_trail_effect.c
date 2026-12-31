@@ -8,7 +8,7 @@ M2C_UNK quat_from_vectors(f32 *, f32 *, M2C_UNK *);
 M2C_UNK vec3_normalize(f32 *);
 M2C_UNK build_direction_matrix(void *, f32 *);
 void update_effect(void *);
-void func_802AA3E0(void *);
+void free_trail_buffer_and_retire_effect(void *);
 extern M2C_UNK D_80036DCC;
 typedef struct { f32 x, y, z; } F32x3;
 typedef struct {
@@ -158,6 +158,6 @@ void update_trail_effect(Rec_func_802A9950_arg0 *arg0)
         arg0->m30 = 0.0f;
     }
     if (arg0->m30 <= 0.0f) {
-        func_802AA3E0(arg0);
+        free_trail_buffer_and_retire_effect(arg0);
     }
 }

@@ -12,16 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8023A8A0();
-extern char gCameraArchive[];
+M2C_UNK start_motion(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+extern M2C_UNK gCameraMotion;
+extern M2C_UNK gCamera;
 
-void func_8023A864(void *arg0) {
-    s32 var_a1;
-
-    var_a1 = 0;
-    if (M2C_FIELD(arg0, s32 *, 0x10) == gCameraArchive) {
-        var_a1 = M2C_FIELD(arg0, s16 *, 0x14) == 0x2C1;
-    }
-    func_8023A8A0(arg0, var_a1);
+void clear_camera_slot1_motion(void) {
+    start_motion(&gCamera, &gCameraMotion, -1, 0xA, 0, 1);
 }
 

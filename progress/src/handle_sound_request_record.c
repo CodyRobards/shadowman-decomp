@@ -14,8 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK send_audio_sound_request(s32, s16, s32, s32);          /* extern */
 
-void *func_802D3F2C(const void *arg0) {
-    send_audio_sound_request(M2C_FIELD(arg0, const s32 *, 4), M2C_FIELD(arg0, const s16 *, 0xA), M2C_FIELD(arg0, const s32 *, 0xC), M2C_FIELD(arg0, const s32 *, 0x10));
-    return arg0 + 0x14;
+/**
+ * Handle one sound-request record: queue a sound request from its fields at +4, +0xA (the sound id),
+ * +0xC and +0x10 via send_audio_sound_request, then return the next record at +0x14.
+ */
+void *handle_sound_request_record(const void *record) {
+    send_audio_sound_request(M2C_FIELD(record, const s32 *, 4), M2C_FIELD(record, const s16 *, 0xA), M2C_FIELD(record, const s32 *, 0xC), M2C_FIELD(record, const s32 *, 0x10));
+    return record + 0x14;
 }
 

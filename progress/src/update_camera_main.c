@@ -143,7 +143,7 @@ extern FrameVec D_8007BDC8;
 extern s32 gActiveRisingPlatform;
 extern void *gAimTargets;
 extern void *D_8007BDEC;
-extern s32 D_8007BDF4;
+extern s32 gPendingCameraShotEntry;
 extern s32 gAimCandidateCount;
 extern M2C_UNK gCameraOffset;
 extern s32 gAimFallbackPlayerCount;
@@ -416,8 +416,8 @@ block_19:
             gPrevCameraPos = gCamera.position;
             D_8007BDC8 = gCamera.rotation;
             if (M2C_FIELD(&gFrameCounters, s32 *, 4) != 0) {
-                temp_v1 = D_8007BDF4;
-                D_8007BDF4 = 0;
+                temp_v1 = gPendingCameraShotEntry;
+                gPendingCameraShotEntry = 0;
                 D_8007BE44 = 0;
                 D_8007BE80 = temp_v1;
             }

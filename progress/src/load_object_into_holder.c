@@ -69,7 +69,7 @@ extern s32 gLevelStream;
 extern s32 gMaxVertexRange;
 extern u8 gMaxVertexRangeLocked;
 
-void func_8023A8A0(Holder *arg0, u8 arg1) {
+void load_object_into_holder(Holder *arg0, u8 arg1) {
     s32 f;
     s32 e;
     s32 d;

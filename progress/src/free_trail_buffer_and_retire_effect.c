@@ -15,13 +15,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK memBlockFree(s32);                         /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
 
-void func_802AA3E0(void *arg0) {
-    s32 temp_a0;
+/**
+ * Retires a trail/ribbon effect whose life has run out: frees its owned trail buffer block (heap block
+ * id at +0xC) if it has one, then finishes the expired effect, which stops its looped sound and moves
+ * it to the free list. Called by update_trail_effect when the effect speed reaches zero.
+ */
+void free_trail_buffer_and_retire_effect(void *effect) {
+    s32 trailBufferBlockId;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xC);
-    if (temp_a0 != 0) {
-        memBlockFree(temp_a0);
+    trailBufferBlockId = M2C_FIELD(effect, s32 *, 0xC);
+    if (trailBufferBlockId != 0) {
+        memBlockFree(trailBufferBlockId);
     }
-    finish_expired_effect(arg0);
+    finish_expired_effect(effect);
 }
-

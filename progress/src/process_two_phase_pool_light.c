@@ -14,12 +14,17 @@ typedef s32 M2C_UNK32;
 
 s32 is_light_sphere_visible(s32);                             /* extern */
 M2C_UNK apply_light_to_vertices(s32);                         /* extern */
-M2C_UNK update_pulsing_pool_light_intensity();                            /* extern */
+M2C_UNK animate_two_phase_pool_light();                            /* extern */
 
-void func_80236E38(s32 arg0) {
-    update_pulsing_pool_light_intensity();
-    if (is_light_sphere_visible(arg0) != 0) {
-        apply_light_to_vertices(arg0);
+/**
+ * Advances the two-phase (blinking) pool light's animation for this entity-pool entry, then, if the
+ * light's bounding sphere is inside the view frustum, bakes its contribution into its vertices. Called
+ * per entry by emit_entity_pool_lights.
+ */
+void process_two_phase_pool_light(s32 light) {
+    animate_two_phase_pool_light();
+    if (is_light_sphere_visible(light) != 0) {
+        apply_light_to_vertices(light);
     }
 }
 

@@ -12,13 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sound_effect_suppression_active();                                /* extern */
-M2C_UNK set_flag(M2C_UNK);                     /* extern */
-s32 flag_is_set(M2C_UNK);                         /* extern */
+extern s32 sound_effect_suppression_active(void);
+extern void set_flag(s32 flagIndex);
+extern s32 flag_is_set(s32 flagIndex);
 
-void func_80250BF0(void) {
+/**
+ * Sets global flag 0x2B, but only once and only while sound/effects are
+ * not suppressed: if either check fails the flag is left alone so a later
+ * call can still set it. (What flag 0x2B gates in the game is not yet
+ * pinned down; no direct caller is known -- it is reached through a table.)
+ */
+void set_flag_43_if_sound_not_suppressed(void) {
     if ((sound_effect_suppression_active() == 0) && (flag_is_set(0x2B) == 0)) {
         set_flag(0x2B);
     }
 }
-

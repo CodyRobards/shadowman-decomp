@@ -1,7 +1,7 @@
 extern struct { u8 pad[0x8C]; u8 a; u8 b; s32 c; } gEffectState;
 extern s32 D_8007E078;
 void func_802295E8(void);
-void func_80229588(void);
+void request_menu_stack_pop_or_finish(void);
 
 void func_802DAEE8(void) {
     gEffectState.a = 0;
@@ -27,6 +27,6 @@ void func_802D9620(void) {
     if (D_8007E078 != 0) {
         func_802295E8();
     } else {
-        func_80229588();
+        request_menu_stack_pop_or_finish();
     }
 }

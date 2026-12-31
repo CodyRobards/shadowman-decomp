@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,21 +11,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void set_identity_matrix(void *arg0) {
-    f32 temp_fv0;
-
-    temp_fv0 = *(f32 *)0x202490;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x24) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x28) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x2C) = 0;
-    M2C_FIELD(arg0, f32 *, 0) = temp_fv0;
-    M2C_FIELD(arg0, f32 *, 0x10) = temp_fv0;
-    M2C_FIELD(arg0, f32 *, 0x20) = temp_fv0;
+/**
+ * Reset a 3x4 transform to the identity: the 3x3 rotation becomes the
+ * identity matrix and the translation becomes zero. Callers use it to
+ * initialise a fresh body/viewport transform before filling in their own
+ * values (move_body_with_collision, init_viewport_rect).
+ */
+void set_identity_matrix(Matrix3x4 *matrix) {
+    matrix->rotation[0][1] = 0.0f;
+    matrix->rotation[0][2] = 0.0f;
+    matrix->translation[0] = 0.0f;
+    matrix->rotation[1][0] = 0.0f;
+    matrix->rotation[1][2] = 0.0f;
+    matrix->translation[1] = 0.0f;
+    matrix->rotation[2][0] = 0.0f;
+    matrix->rotation[2][1] = 0.0f;
+    matrix->translation[2] = 0.0f;
+    matrix->rotation[0][0] = 1.0f;
+    matrix->rotation[1][1] = 1.0f;
+    matrix->rotation[2][2] = 1.0f;
 }
-

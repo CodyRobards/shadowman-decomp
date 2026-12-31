@@ -961,7 +961,8 @@ typedef struct EffectTickOwner EffectTickOwner;
 struct EffectTickOwner {
     u8 pad00[8];
     EffectTickClass *type;
-    u8 pad0C[0x24];
+    void *ownedBlock; /* +0x0C auxiliary heap block owned by this effect subtype (e.g. trail history), freed on expiry */
+    u8 pad10[0x20];
     f32 lifeRemaining;
     u8 pad34[0x10];
     s32 state;

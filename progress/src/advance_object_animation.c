@@ -1,6 +1,6 @@
 s32 update_anim_entity(void);
 s32 move_camera_along_shot_velocity(s32);
-extern s32 D_8007BDF4;
+extern s32 gPendingCameraShotEntry;
 extern s32 D_8007BE80;
 inline static f32 inline_fn(f32 *value)
 {
@@ -15,7 +15,7 @@ inline static f32 inline_fn(f32 *value)
  * the object position (+0x24..0x2C), copies the new position into the
  * secondary vector at +0x58, and moves the camera along the shot
  * velocity when the object's shot entry (+0x88) is one of the two
- * special entries D_8007BDF4/D_8007BE80. Note update_anim_entity is
+ * special entries gPendingCameraShotEntry/D_8007BE80. Note update_anim_entity is
  * called with no argument in the target code ($a0 still holds object).
  * The byte-offset casts are kept as-is: spelling these accesses as
  * struct members changes SN64's scheduling and no longer matches.
@@ -36,7 +36,7 @@ volatile unsigned int advance_object_animation(void *object)
       *((f32 *) (((char *) object) + 0x24)) += *((f32 *) (((char *) motion) + 0x28));
       shotEntryValue = *((s32 *) (((char *) object) + 0x88));
       *((f32 *) (((char *) object) + 0x28)) += *((f32 *) (((char *) motion) + 0x2C));
-      firstShotEntry = D_8007BDF4;
+      firstShotEntry = gPendingCameraShotEntry;
       *((f32 *) (((char *) object) + 0x2C)) += inline_fn((f32 *) (((char *) motion) + 0x30));
       *((f32 *) (((char *) object) + 0x5C)) = inline_fn((f32 *) (((char *) object) + 0x28));
       *((f32 *) (((char *) object) + 0x58)) = *((f32 *) (((char *) object) + 0x24));

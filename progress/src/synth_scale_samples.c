@@ -12,7 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 synth_scale_samples(void *arg0, s32 arg1) {
-    return (s32) (((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44) * *(f32 *)0x102170) + *(f32 *)0x102174);
+/** Scales a synth-frame value by the synth's output rate and a ROM float
+ * scale, plus a ROM float offset, truncated to an integer sample count.
+ * run_synth_frame adds the result to the next client's samplesLeft. */
+s32 synth_scale_samples(SamplesDurationSynth *synth, s32 value) {
+    return (s32) (((f32) value * (f32) synth->outputRate * *(f32 *)0x102170) + *(f32 *)0x102174);
 }
-

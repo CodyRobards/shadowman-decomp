@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802BA5A8();                            /* extern */
+M2C_UNK select_both_camera_slots();                            /* extern */
 extern s32 D_80030E34;
 
 void func_802BA57C(void) {
     if (D_80030E34 >= 3) {
-        func_802BA5A8();
+        select_both_camera_slots();
     }
 }
 

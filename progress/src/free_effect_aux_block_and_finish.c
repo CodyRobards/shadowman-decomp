@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8002DC4C;
-extern void *D_8007BDF4;
+M2C_UNK memBlockFree(s32);                         /* extern */
+M2C_UNK finish_expired_effect(void *);                      /* extern */
 
-void func_80247600(void *arg0) {
-    void *temp_v0;
+void free_effect_aux_block_and_finish(void *arg0) {
+    s32 temp_a0;
 
-    temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 8), void **, 0x68);
-    if ((temp_v0 != NULL) && (*M2C_FIELD(temp_v0, s32 **, 0x10) & 4)) {
-        D_8007BDF4 = arg0;
-        D_8002DC4C = 1;
+    temp_a0 = M2C_FIELD(arg0, s32 *, 0xC);
+    if (temp_a0 != 0) {
+        memBlockFree(temp_a0);
     }
+    finish_expired_effect(arg0);
 }
 

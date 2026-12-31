@@ -15,13 +15,18 @@ typedef s32 M2C_UNK32;
 M2C_UNK memBlockFree(s32);                         /* extern */
 M2C_UNK finish_expired_effect(void *);                      /* extern */
 
-void dispose_expired_effect(void *arg0) {
-    s32 temp_a0;
+/**
+ * Disposes of an expired effect: frees its owned block (the pointer at +0xC, when nonzero) back to the
+ * memory-block heap, then calls finish_expired_effect, which stops its looped sound and unlinks it to
+ * the free list if its life has run out. Called by update_effect_lifetime.
+ */
+void dispose_expired_effect(void *effect) {
+    s32 ownedBlock;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0xC);
-    if (temp_a0 != 0) {
-        memBlockFree(temp_a0);
+    ownedBlock = M2C_FIELD(effect, s32 *, 0xC);
+    if (ownedBlock != 0) {
+        memBlockFree(ownedBlock);
     }
-    finish_expired_effect(arg0);
+    finish_expired_effect(effect);
 }
 

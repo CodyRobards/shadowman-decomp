@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80229588(void *);                      /* extern */
+M2C_UNK request_menu_stack_pop_or_finish(void *);                      /* extern */
 M2C_UNK open_save_menu();                            /* extern */
 
 void func_802DA4C4(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x30) = 0;
     open_save_menu();
     if (M2C_FIELD(arg0, s32 *, 0x30) == 0) {
-        func_80229588(arg0);
+        request_menu_stack_pop_or_finish(arg0);
     }
 }
 

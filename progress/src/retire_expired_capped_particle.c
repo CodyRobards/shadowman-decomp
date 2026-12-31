@@ -15,8 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK free_effect_emitter_if_expired();                            /* extern */
 extern s32 gCappedParticleCount;
 
-void func_802A1A5C(void *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x54) == 0.0f) {
+/**
+ * Retire a capped particle whose life timer (+0x54) has reached zero: decrement gCappedParticleCount
+ * and hand the particle to free_effect_emitter_if_expired, which frees its aux block and returns it to
+ * the free list. Reached through a particle handler table rather than a direct call.
+ */
+void retire_expired_capped_particle(void *particle) {
+    if (M2C_FIELD(particle, f32 *, 0x54) == 0.0f) {
         gCappedParticleCount -= 1;
         free_effect_emitter_if_expired();
     }

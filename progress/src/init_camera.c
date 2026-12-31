@@ -70,7 +70,7 @@ extern Block75F58 gSlotActorSaveRecord;
 extern u8 gCameraLevelKind;
 extern Vec D_8007BDA8, gPrevCameraPos;
 extern IVec gAimTargets, gExternalMotion, gMotionImpulse;
-extern s32 D_8007BDF4;
+extern s32 gPendingCameraShotEntry;
 extern u8 gCameraObjectEnabled;
 extern s32 gPrevAimTargetPos, gApproachActor;
 extern struct { s32 x, y; } D_8007BE98;
@@ -234,7 +234,7 @@ void init_camera(void)
     gMotionImpulse.y = 0;
     gMotionImpulse.z = 0;
     gApproachActor = 0;
-    D_8007BDF4 = 0;
+    gPendingCameraShotEntry = 0;
     gCamera.m78 = (gCamera.m78 & 0xFFF8) | 2;
     D_80075510->m8 = &gCamera;
     if (gLevels[gLevelId].kind == 2) gCamera.room = -1;

@@ -15,12 +15,19 @@ typedef s32 M2C_UNK32;
 M2C_UNK clear_s32_at_pointer();                            /* extern */
 extern s32 gSynthDriver;
 
+/**
+ * Clears the synth-driver state word (gSynthDriver) when it is set: if the word is nonzero, it calls
+ * the one-line helper clear_s32_at_pointer to zero through a pointer and then stores zero to the word
+ * again. The helper is called with no argument, relying on the caller having passed &gSynthDriver in
+ * $a0 (the same address this function keeps in a saved register); written out, that call is
+ * clear_s32_at_pointer(&gSynthDriver). Called through a table, with no direct callers known.
+ */
 void clear_synth_driver_if_set(void) {
-    s32 *__base_D_80027410;
-    __base_D_80027410 = &gSynthDriver;
-    if ((*__base_D_80027410) != 0) {
+    s32 *synthDriverWord;
+    synthDriverWord = &gSynthDriver;
+    if ((*synthDriverWord) != 0) {
         clear_s32_at_pointer();
-        (*__base_D_80027410) = 0;
+        (*synthDriverWord) = 0;
     }
 }
 

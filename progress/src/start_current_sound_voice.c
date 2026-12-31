@@ -15,6 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK start_sound_voice(s16, M2C_UNK, M2C_UNK, M2C_UNK, f32, s32); /* extern */
 extern s16 gCurrentSoundId;
 
+/**
+ * Plays the stored sound (gCurrentSoundId) through start_sound_voice at near-maximum volume 0x7FFD,
+ * with second voice parameter 0x3F, the ROM pitch float at 0x201420, and voice mode 0. Called through
+ * a table, so it has no direct callers.
+ */
 void start_current_sound_voice(void) {
     start_sound_voice(gCurrentSoundId, 0, 0x3F, 0x7FFD, *(f32 *)0x201420, 0);
 }

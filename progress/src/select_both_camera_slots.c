@@ -18,7 +18,13 @@ extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
 
-void func_802BA5A8(void) {
+/**
+ * Select both camera slots for a 2-frame snap: set gCameraSnapFrames to 2, copy the saved slot value
+ * D_80030E3C into D_80030E34, then call select_first_camera_slot and select_second_camera_slot (each
+ * repeats the snap setup with its own flag/selection). Its sibling
+ * reset_both_camera_slots_and_restore_actors additionally restores the slot actors.
+ */
+void select_both_camera_slots(void) {
     gCameraSnapFrames = 2;
     D_80030E34 = D_80030E3C;
     select_first_camera_slot();

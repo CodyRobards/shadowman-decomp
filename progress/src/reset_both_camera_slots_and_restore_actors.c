@@ -28,7 +28,7 @@ extern s32 D_80030E3C;
  * yet established), then selects the first and then the second camera
  * slot (each repeats the snap setup with its own slot flag/selection),
  * and finally restores both slot actors with flag 1. The preceding
- * sibling func_802BA5A8 performs the same reset without the restore.
+ * sibling select_both_camera_slots performs the same reset without the restore.
  */
 void reset_both_camera_slots_and_restore_actors(void) {
     gCameraSnapFrames = 2;

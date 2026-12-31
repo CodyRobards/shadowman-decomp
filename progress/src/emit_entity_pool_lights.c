@@ -4,9 +4,9 @@ typedef struct { u16 kind; u8 pad02[0x5A]; } LightPoolEntry;
 extern u8 *gEntityPool;
 extern s32 gEntityPoolCount;
 extern s32 gSavedShadeCount;
-extern void func_80236E38(void *);
-extern void func_80236E74(void *);
-extern void func_80236EB0(void *);
+extern void apply_pulsing_pool_light_if_visible(void *);
+extern void process_two_phase_pool_light(void *);
+extern void apply_light_sphere_if_visible(void *);
 extern void animate_timed_pool_light(void *);
 extern void accumulate_visible_pool_light(void *);
 extern void apply_pulsing_pool_light(void *);
@@ -32,9 +32,9 @@ void emit_entity_pool_lights(void) {
             s32 lightType = (s16)(entry->kind - 2);
             if ((u32)lightType < 9) {
                 switch (lightType) {
-                case 0: func_80236E38(entry); break;
-                case 1: func_80236E74(entry); break;
-                case 2: func_80236EB0(entry); break;
+                case 0: apply_pulsing_pool_light_if_visible(entry); break;
+                case 1: process_two_phase_pool_light(entry); break;
+                case 2: apply_light_sphere_if_visible(entry); break;
                 case 3: animate_timed_pool_light(entry); break;
                 case 4: accumulate_visible_pool_light(entry); break;
                 case 5: apply_pulsing_pool_light(entry); break;

@@ -61,7 +61,7 @@ void sample_anim_track(void *, f32, Vec48D18 *);
 void compute_shape_bounds(void *, void *);
 void update_object_rotation_matrix(Actor48D18 *);
 void start_motion(void *, void *, s32, s32, s32, s32);
-void func_80247600(Object48D18 *);
+void queue_camera_shot_for_flagged_entry(Object48D18 *);
 void queue_random_sound(void);
 s32 flag_is_set(s32);
 s32 find_level_spawn_arg(void *);
@@ -87,7 +87,7 @@ static inline void startTrack48D18(State48D18 *state, TrackPlayer48D18 *player,
     *(volatile s32 *)&player->mode = 2;
     sample_anim_track(player->track, player->time, &player->position);
     player->previous = player->position;
-    func_80247600(object);
+    queue_camera_shot_for_flagged_entry(object);
 }
 
 void func_80248D18(Object48D18 *object) {
