@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,11 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK read_s32_from_cartridge_rom(M2C_UNK, M2C_UNK *);          /* extern */
+s32 reportResult();
+extern s32 gSaveMenuList;
 
-void func_801032CC(void) {
-    M2C_UNK sp10;
-
-    read_s32_from_cartridge_rom(0xC, &sp10);
+void report_save_menu_list_result(s32 arg0) {
+    reportResult(arg0, gSaveMenuList);
 }
 

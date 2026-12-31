@@ -13,9 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK retire_actor(s32);                         /* extern */
-extern s32 D_8007AFAC;
+extern s32 gCurrentActorEntry;
 
+/**
+ * Retires the actor entry currently being processed (gCurrentActorEntry, set by the per-entry update
+ * dispatcher before calling the entry's update function): hands it to retire_actor, which marks it
+ * retiring (state 0x10) and links it onto the immediate-retire or destroy queue.
+ */
 void retire_current_actor(void) {
-    retire_actor(D_8007AFAC);
+    retire_actor(gCurrentActorEntry);
 }
 

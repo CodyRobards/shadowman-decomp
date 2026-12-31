@@ -12,11 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK trace_sweep();                            /* extern */
+f32 trace_sweep(s32, s32, f32);                            /* extern */
 extern s32 gTraceMode;
 
-void trace_collision(void) {
+/**
+ * Runs a collision trace from fromPtr to toPtr with the given radius:
+ * sets gTraceMode to 3 (both the level-relative sweep, bit 1, and the
+ * absolute sweep, bit 2, keeping the nearer obstruction) and delegates
+ * to trace_sweep, returning its nearest-obstruction reach (0 if none).
+ * The arguments are passed straight through to trace_sweep.
+ */
+f32 trace_collision(s32 fromPtr, s32 toPtr, f32 radius) {
     gTraceMode = 3;
-    trace_sweep();
+    return trace_sweep(fromPtr, toPtr, radius);
 }
-

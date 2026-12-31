@@ -15,12 +15,18 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK gAssetCacheEndNode;
 extern M2C_UNK gAssetCacheStartNode;
 
+/**
+ * Reinitializes the doubly-linked asset-cache list to empty: the start sentinel (gAssetCacheStartNode)
+ * gets prev=NULL (offset +4) and next=&gAssetCacheEndNode (offset +0), and the end sentinel
+ * (gAssetCacheEndNode) gets prev=startNode and next=NULL. Called from
+ * reset_transition_and_effect_state.
+ */
 void reset_asset_cache_list(void) {
-    M2C_UNK *__base_D_800619B0;
-    __base_D_800619B0 = &gAssetCacheStartNode;
-    M2C_FIELD(__base_D_800619B0, s32 *, 4) = 0;
-    M2C_FIELD(__base_D_800619B0, M2C_UNK **, 0) = &gAssetCacheEndNode;
-    M2C_FIELD(&gAssetCacheEndNode, M2C_UNK **, 4) = __base_D_800619B0;
+    M2C_UNK *startNode;
+    startNode = &gAssetCacheStartNode;
+    M2C_FIELD(startNode, s32 *, 4) = 0;
+    M2C_FIELD(startNode, M2C_UNK **, 0) = &gAssetCacheEndNode;
+    M2C_FIELD(&gAssetCacheEndNode, M2C_UNK **, 4) = startNode;
     M2C_FIELD(&gAssetCacheEndNode, s32 *, 0) = 0;
 }
 

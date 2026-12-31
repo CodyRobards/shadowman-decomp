@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gCameraMotionTable;
 
-void func_802BA7D8(void) {
+void set_0x40_bit_on_camera_motion_table_fields(void) {
     s8 *temp;
     temp = (s8 *)(&gCameraMotionTable);
     (*(u16 *)(temp + (0x378))) = (u16) ((*(u16 *)(temp + (0x378))) | 0x40);

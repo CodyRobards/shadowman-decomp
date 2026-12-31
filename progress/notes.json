@@ -2537,15 +2537,6 @@
   "score_after": 220
  },
  {
-  "function": "func_802BA7D8",
-  "text": "Two |= statements via extern unsigned char D_8003A4F4[] (score 30, best); split a/b temporaries (40); unsigned int temps (40); local constant variant and inline-pointer variant via try_local_repairs (30, no change).\nBest 30, 6 register diffs. The target keeps $v0 as the base and reuses $v1/$a0 as load temps; every candidate picks $a0 as base and $t6..$t9 for temps. Allocator-steering with temporaries has not moved it.",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795494079.965585,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "628f5e610f2b5a91852db764f5508fabcb4e60949ce1175df7e4bd065d00341a:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1c6b9ed14b60a7fe971c69ab5dd38712c57e95492f2dc8802ae8d15ed4b43f71"
- },
- {
   "function": "multiply_matrix_4x4",
   "text": "Best candidate revision 91f9ca1e65d965383bfc scores 405. Corrected m2c\u2019s invalid pointer math by treating the local matrix as byte storage, casting offsets to f32*, and keeping the second-matrix address as a byte offset; this improved 3235\u2192535\u2192420. Reusing the outer row counter for the copy pass improved 420\u2192405. Reusing both row and column counters regressed to 430; direct arg0 pointer increment had same score; volatile accumulator pointer regressed to 575. Remaining 25-ish differing rows are largely register allocation and three missing moves/loop branch offsets. No match.\nByte-offset pointer draft; merged only outer row index with copy-pass row index. Merging both row and column counters and making the temp accumulator volatile regressed.\nBest 405; mostly register allocation differences remain, with target using distinct t3 row / t1 column counters and t5 byte offset.",
   "by": "codex-gpt-6-luna-low-4",
@@ -2650,15 +2641,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:b574c6ba04675b9d0ccf8d296dfc489e27086f18463e32f6408fef6a2b759ee3"
- },
- {
-  "function": "func_802BA7D8",
-  "text": "Best 30 (register-only). Body: two lhu/ori/sh on D_8003A4F4+0x378 and +0x7A0. Target loads into $v1/$a0 with base $v0; mine uses t6..t9 and a different base. Tried: direct indexing, pointer temps, named loads x/y. Pointer-offset form at 30, others 40. Next step: try_local_repairs allocation families on the best source.",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795494335.346004,
-  "score_before": 30,
-  "score_after": 30,
-  "handoff_inputs": "628f5e610f2b5a91852db764f5508fabcb4e60949ce1175df7e4bd065d00341a:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1c6b9ed14b60a7fe971c69ab5dd38712c57e95492f2dc8802ae8d15ed4b43f71"
  },
  {
   "function": "apply_camera_preset_offset_and_restore_actors",
@@ -168982,5 +168964,50 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:e3dbbe02b2ec5cba9efef3f412cf1f95343fc72dc82a421e97198d2e4adfeaa7:88317b312fe6501da95bb44e24a373b7f77de166ea2fcabd5c4c6e420850242d"
+ },
+ {
+  "function": "count_heap_blocks",
+  "text": "Corrected stale void signature/comment: both callers (coalesce_heap_blocks, game_main_loop) read the s32 count in $v0, so return type is s32 and the count_list_nodes result is returned (codegen unchanged). The head pointer is loaded as s32 via *(s32*)&gHeapBlockHead because gHeapBlockHead is declared char[] and count_list_nodes is prototyped s32 here (its definition takes s32*); kept match-required shape. PC check clean.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798721402.544635,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:594bf4746a0565a9fbeeef83d68765f061e8398e94b34c04c0e9185da63146f0:6dc2e160add732d7b31d1140bce85f158b69e3974c0e9ba770de47e8e5f9cbdf"
+ },
+ {
+  "function": "allocBuffer",
+  "text": "Corrected dropped result: callers alloc_sprite_record/apply_spot_light read $v0, so return type is s32 and alloc_display_list result is returned (codegen unchanged). Param is a byte size rounded up to 16 bytes via ((size+0xF)>>4)*2 8-byte units. PC check clean.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798721489.8688405,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:594bf4746a0565a9fbeeef83d68765f061e8398e94b34c04c0e9185da63146f0:1941b2c43f9f445063cd3878fa4763580871e7fe0b258cc2fb959ed5309dfdf3"
+ },
+ {
+  "function": "trace_collision",
+  "text": "Signature corrected from void(void) dropping trace_sweep result: assembly leaves a0/a1/$a2 (radius bits, -mfp32) untouched for trace_sweep and returns its $f0; callers pass from/to/radius and two read the f32 result. Now f32 trace_collision(s32,s32,f32) delegating directly; still matches score 0. gTraceMode=3 means both sweep bits (trace_sweep: bit1 level-relative, bit2 absolute). PC check clean.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798721642.2505033,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:594bf4746a0565a9fbeeef83d68765f061e8398e94b34c04c0e9185da63146f0:ad6f2db11101632ea86f4c805fb7cb72083de2edcdef041b94b1ee190218e0ac"
+ },
+ {
+  "function": "set_0x40_bit_on_camera_motion_table_fields",
+  "text": "Two |= statements via extern unsigned char D_8003A4F4[] (score 30, best); split a/b temporaries (40); unsigned int temps (40); local constant variant and inline-pointer variant via try_local_repairs (30, no change).\nBest 30, 6 register diffs. The target keeps $v0 as the base and reuses $v1/$a0 as load temps; every candidate picks $a0 as base and $t6..$t9 for temps. Allocator-steering with temporaries has not moved it.",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795494079.965585,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "628f5e610f2b5a91852db764f5508fabcb4e60949ce1175df7e4bd065d00341a:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1c6b9ed14b60a7fe971c69ab5dd38712c57e95492f2dc8802ae8d15ed4b43f71"
+ },
+ {
+  "function": "set_0x40_bit_on_camera_motion_table_fields",
+  "text": "Best 30 (register-only). Body: two lhu/ori/sh on D_8003A4F4+0x378 and +0x7A0. Target loads into $v1/$a0 with base $v0; mine uses t6..t9 and a different base. Tried: direct indexing, pointer temps, named loads x/y. Pointer-offset form at 30, others 40. Next step: try_local_repairs allocation families on the best source.",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795494335.346004,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "628f5e610f2b5a91852db764f5508fabcb4e60949ce1175df7e4bd065d00341a:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:1c6b9ed14b60a7fe971c69ab5dd38712c57e95492f2dc8802ae8d15ed4b43f71"
  }
 ]

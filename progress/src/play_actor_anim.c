@@ -14,7 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 play_body_anim();
 
-s32 play_actor_anim(s32 arg0, s32 arg1) {
-    return play_body_anim(arg0, 0xA, arg1) & 0xFF;
+/**
+ * Starts the given body motion on the current actor at frame 0xA via play_body_anim, returning its
+ * result masked to a byte (1 if started, 0 if already playing or wrong actor type).
+ */
+s32 play_actor_anim(s32 motionId, s32 motionArg) {
+    return play_body_anim(motionId, 0xA, motionArg) & 0xFF;
 }
 

@@ -14,9 +14,13 @@ typedef s32 M2C_UNK32;
 
 extern u16 gCameraMotionMode;
 
-void func_802543A0(void *arg0) {
+/**
+ * Table-dispatched actor handler (no direct callers are known): when bit 0x400
+ * of gCameraMotionMode is set, sets the actor entity's mode word (+0x7A,
+ * entry->entity->mode) to 2. Otherwise it does nothing.
+ */
+void maybe_set_actor_mode_2_for_camera_motion(ShadowmanActorEntry *entry) {
     if (gCameraMotionMode & 0x400) {
-        M2C_FIELD(M2C_FIELD(arg0, void **, 8), s16 *, 0x7A) = 2;
+        entry->entity->mode = 2;
     }
 }
-

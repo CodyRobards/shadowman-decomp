@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,8 +14,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK clear_actor_slot(M2C_UNK);                     /* extern */
 M2C_UNK call_effect_channel_handler(M2C_UNK, M2C_UNK);            /* extern */
 
+/**
+ * Sends -10000 to effect channel 4 (via call_effect_channel_handler(4, -10000)),
+ * then clears actor slot 0 (clear_actor_slot(0)). No direct callers were found
+ * in the game code; this entry point is reached through a pointer or table.
+ */
 void reset_effect_channel4_and_actor_slot0(void) {
     call_effect_channel_handler(4, -0x2710);
     clear_actor_slot(0);
 }
-

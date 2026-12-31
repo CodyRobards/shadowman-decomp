@@ -117,7 +117,7 @@ extern s32 gUpdateFlags;
 extern s8 gSceneObjectId;
 extern Link *D_8007AF84;
 extern f32 D_8007AFA8;
-extern Obj *D_8007AFAC;
+extern Obj *gCurrentActorEntry;
 extern s16 gCurrentActorType;
 extern s32 *gActiveSweepState;
 extern f32 gStepHeight;
@@ -186,7 +186,7 @@ void func_80276424(Obj *arg0) {
             gActor->mE2 = gActiveModel->m3E != 2;
         }
         assign_entry_to_zone_at_its_position(arg0);
-        D_8007AFAC = arg0;
+        gCurrentActorEntry = arg0;
         gActor->m44 &= ~0x20;
         resolve_melee_hits(gActor);
         if (gActor->m44 & 0x100000) {

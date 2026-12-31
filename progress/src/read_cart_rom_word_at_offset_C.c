@@ -12,10 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK stop_sound(s32);                         /* extern */
-extern s32 D_80072C44;
+M2C_UNK read_s32_from_cartridge_rom(M2C_UNK, M2C_UNK *);          /* extern */
 
-void func_80250370(void) {
-    stop_sound(D_80072C44);
+void read_cart_rom_word_at_offset_C(void) {
+    M2C_UNK sp10;
+
+    read_s32_from_cartridge_rom(0xC, &sp10);
 }
 

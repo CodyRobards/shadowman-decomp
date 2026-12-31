@@ -15,6 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK trace_sweep();                            /* extern */
 extern s32 gTraceMode;
 
+/**
+ * Sets gTraceMode to 1 (level-relative sweep only, no absolute sweep) and runs trace_sweep. Used by
+ * the camera code to trace its movement against the level.
+ */
 void trace_line_mode1(void) {
     gTraceMode = 1;
     trace_sweep();

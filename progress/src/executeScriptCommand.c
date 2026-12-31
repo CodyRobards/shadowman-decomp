@@ -59,7 +59,7 @@ void set_slot_actor(s32, s32);
 void control_camera_particle_effect(s32);
 void control_second_camera_particle_effect(s32);
 void start_scrolling_text(s32, s16);
-void func_80250370(void);
+void stop_camera_sweep_sound(void);
 void apply_first_saved_weapon_model(void);
 void set_state_value(s32, s32);
 s32 get_state_value(s32);
@@ -246,7 +246,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         }
         return cmd->next;
     case 33:
-        func_80250370();
+        stop_camera_sweep_sound();
         return cmd->next;
     case 34:
         set_current_actor(D_80045A78);

@@ -17,6 +17,10 @@ extern s32 gTextureHeapSlots;
 extern s32 gTextureHeapData;
 extern s32 gTextureHeapFailedAllocSize;
 
+/**
+ * Resets the texture heap state to empty: clears its slot count, heap base pointer, texture table and
+ * the recorded failed-allocation size. Called when the texture heap is initialised.
+ */
 void clear_texture_heap_globals(void) {
     gTextureHeapSlots = 0;
     gTextureHeapData = 0;

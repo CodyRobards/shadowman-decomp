@@ -7,7 +7,7 @@ extern Emit_80250150 gAnimEmitterA;
 extern Emit_80250150 gAnimEmitterB;
 extern u8 gAnimationArchive[];
 extern u8 gYawMatrix[];
-extern s32 D_80072C44;
+extern s32 gCameraSweepSoundNode;
 extern Vec_80250150 gCameraSweepPosition;
 extern Vec_80250150 gCameraSweepRotation;
 extern Cam_80250150 gCamera;
@@ -35,7 +35,7 @@ void update_camera_sweep_task(Task_80250150 *task) {
         gAnimEmitterA.track = track;
         gAnimEmitterB.track = track;
         task->state++;
-        D_80072C44 = play_sound_at((u8 *)&obj->pos, 0x7F, 0x145);
+        gCameraSweepSoundNode = play_sound_at((u8 *)&obj->pos, 0x7F, 0x145);
     } else {
         Vec_80250150 cameraOffset;
         f32 heightOffset;

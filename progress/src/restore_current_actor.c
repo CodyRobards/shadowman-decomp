@@ -17,6 +17,11 @@ extern s32 gSavedActor;
 extern s32 gActor;
 extern s32 gSavedBody;
 
+/**
+ * Restores the previously saved current actor/body pair: copies gSavedBody back into gBody and
+ * gSavedActor back into gActor. This undoes set_current_actor, which saved the pair before switching
+ * to another body's actor, so callers can return to their own actor context.
+ */
 void restore_current_actor(void) {
     gBody = gSavedBody;
     gActor = gSavedActor;

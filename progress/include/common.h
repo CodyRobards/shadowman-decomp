@@ -1538,3 +1538,21 @@ typedef struct {
     u8 pad00[0x2C];
     SynthParamRecord *paramFreeList;
 } SynthDriverParamList;
+
+/* Header of a packed (RNC/RNX) chunk in the scratch buffer (see
+ * unpack_chunk_checked's local PackedChunkHeader for the same layout):
+ *   tag              +0x00 chunk magic (e.g. CHUNK_MAGIC_RNC_V1)
+ *   unpackedLength   +0x04 decompressed size; unpack_init sets the
+ *                    bit-reader's end pointer to output + this
+ *   packedLength     +0x08 stored size
+ *   expectedChecksum +0x0C checksum of the decompressed data
+ * The packed bitstream itself starts at +0x12 (unpack_init points the
+ * bit-reader's `in` there). */
+typedef struct UnpackChunkHeader {
+    u32 tag;
+    u32 unpackedLength;
+    u32 packedLength;
+    u32 expectedChecksum;
+    u16 pad10;
+    u8 packedData[1];
+} UnpackChunkHeader;

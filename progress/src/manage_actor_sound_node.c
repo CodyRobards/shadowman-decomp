@@ -31,7 +31,7 @@ void free_sound_node(SndNode *, s32);
 s32 lookup_actor_table_value(u8, s32);
 s32 func_802BA180(s8);
 typedef struct { s32 value; } __repair_global_s32;
-extern __repair_global_s32 D_8007AFAC;
+extern __repair_global_s32 gCurrentActorEntry;
 extern s32 gEffectNodeFreeList;
 extern SndNode *gEffectNodeList;
 extern s32 D_8007BD8C;
@@ -89,7 +89,7 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
             selectedNode->unk17 = 0;
             selectedNode->unk14 = commandType;
             selectedNode->unk19 = 0;
-            resolvedSoundId = D_8007AFAC.value;
+            resolvedSoundId = gCurrentActorEntry.value;
             selectedNode->owner = actor;
             selectedNode->unk08 = soundParam;
             selectedNode->unk20 = 0;
@@ -144,7 +144,7 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
                 volumePair[1] = defaultVolume;
                 selectedNode->unk16 = 1;
             } }
-            selectedNode->unk04 = D_8007AFAC.value;
+            selectedNode->unk04 = gCurrentActorEntry.value;
             selectedNode->next = gEffectNodeList;
             if (gEffectNodeList != NULL) {
                 gEffectNodeList->prev = selectedNode;

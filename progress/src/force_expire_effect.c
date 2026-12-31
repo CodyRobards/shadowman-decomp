@@ -14,11 +14,15 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_effect_emitter_if_expired();                            /* extern */
 
-void force_expire_effect(void *arg0) {
+/**
+ * Forces an effect emitter to expire now by zeroing its timers at +0x50 and +0x54, then calls
+ * free_effect_emitter_if_expired to retire it to the free list.
+ */
+void force_expire_effect(void *emitter) {
     f32 __repair_fzero = 0.0f;
 
-    M2C_FIELD(arg0, f32 *, 0x50) = __repair_fzero;
-    M2C_FIELD(arg0, f32 *, 0x54) = __repair_fzero;
+    M2C_FIELD(emitter, f32 *, 0x50) = __repair_fzero;
+    M2C_FIELD(emitter, f32 *, 0x54) = __repair_fzero;
     free_effect_emitter_if_expired();
 }
 

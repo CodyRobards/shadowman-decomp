@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_8003B688;
+extern f32 gSlotRestoreFloat;
 
 void func_802BA7A0(void) {
-    D_8003B688 = *(f32 *)0x217F40;
+    gSlotRestoreFloat = *(f32 *)0x217F40;
 }
 

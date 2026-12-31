@@ -12,21 +12,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *gHeapBlockHead;
+/* Heap block descriptor (16 bytes): next/prev link it into the free or
+ * used heap-block list; +8 holds its start address/size/flags. */
+typedef struct HeapBlock {
+    struct HeapBlock *next;
+    struct HeapBlock *prev;
+    s32 pad08[2];
+} HeapBlock;
+
+extern HeapBlock *gHeapBlockHead;
 
 /**
  * Walks the heap-block list headed by gHeapBlockHead from its head to the end, following each block's
- * first word (next link) until NULL. The walk has no stores and no result is used, so it touches every
+ * next link until NULL. The walk has no stores and no result is used, so it touches every
  * block in the list in the original code; there are no known direct callers.
  */
 void walk_first_heap_block_list_to_end(void) {
-    M2C_UNK *node;
+    HeapBlock *node;
 
     node = gHeapBlockHead;
     if (node != NULL) {
         do {
-            node = *node;
+            node = node->next;
         } while (node != NULL);
     }
 }
-

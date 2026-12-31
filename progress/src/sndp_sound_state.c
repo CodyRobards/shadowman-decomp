@@ -12,7 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 sndp_sound_state(void *arg0) {
-    return M2C_FIELD(((M2C_FIELD(arg0, s32 *, 0x3C) * 0x30) + M2C_FIELD(arg0, s32 *, 0x40)), s32 *, 0x28);
+/**
+ * Returns the state of the sound player's current voice slot
+ * (slots[currentVoice].state): 0 while the voice is idle/stopped,
+ * nonzero while it is active. update_music and update_sound_player
+ * poll it to tell whether the current voice has finished.
+ */
+s32 sndp_sound_state(ShadowmanSndPlayer *player) {
+    return player->slots[player->currentVoice].state;
 }
-

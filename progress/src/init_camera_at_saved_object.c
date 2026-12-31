@@ -15,7 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK init_camera_at_active_object(s8);                          /* extern */
 extern s8 gSavedSceneObjectId;
 
-void func_80228784(void) {
+/**
+ * Re-initializes the camera at the saved scene object: passes gSavedSceneObjectId (the object stored
+ * when the scene was saved/loaded) to init_camera_at_active_object, which snaps the camera to that
+ * object's position. Called via pointer/table (no direct callers).
+ */
+void init_camera_at_saved_object(void) {
     init_camera_at_active_object(gSavedSceneObjectId);
 }
 

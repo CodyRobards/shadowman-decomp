@@ -12,10 +12,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 acquire_cached_asset_entry();                                /* extern */
-extern s32 D_800619A8;
+/* Asset-cache entry (0x18 bytes): one loaded asset (data, filled in by the
+ * loader callback) keyed by (archive, entryId, loader) in the doubly-linked
+ * cache between the gAssetCacheStartNode and gAssetCacheEndNode sentinels. */
+typedef struct CachedAssetEntry CachedAssetEntry;
+struct CachedAssetEntry {
+    CachedAssetEntry *next;
+    CachedAssetEntry *prev;
+    void *data;
+    void (*loader)(CachedAssetEntry *);
+    void *archive;
+    s16 entryId;
+    u16 refCount;
+};
 
-void acquire_and_remember_asset_entry(void) {
-    D_800619A8 = acquire_cached_asset_entry();
+CachedAssetEntry *acquire_cached_asset_entry(void *, s32, void (*)(CachedAssetEntry *));
+extern CachedAssetEntry *gLastAcquiredAssetEntry;
+
+/**
+ * Forwards (archive, entryId, loader) unchanged to acquire_cached_asset_entry -
+ * the callers set those argument registers and read the returned entry (its
+ * data word at +8 in the texture/anim/shape loaders) - remembers the result in
+ * gLastAcquiredAssetEntry, and returns the same entry to the caller.
+ */
+CachedAssetEntry *acquire_and_remember_asset_entry(void *archive, s32 entryId, void (*loader)(CachedAssetEntry *)) {
+    CachedAssetEntry *entry;
+
+    entry = acquire_cached_asset_entry(archive, entryId, loader);
+    gLastAcquiredAssetEntry = entry;
+    return entry;
 }
-
