@@ -1,12 +1,18 @@
 extern char D_21DCC4[];
 extern char gTextureBankArchive[];
 extern s32 *func_80236594();
-s32 lookup_texture_entry(s32 arg0, s16 arg1) {
-    if (arg1 == -1) {
+/**
+ * Returns the cached data for a texture-bank entry: 0 when textureEntryId is -1, otherwise word 2 (the
+ * loaded data) of the asset-cache entry for (gTextureBankArchive, textureEntryId, loader D_21DCC4)
+ * acquired via func_80236594. Its first argument is unused; the texture-bank archive global is used
+ * instead.
+ */
+s32 lookup_texture_entry(s32 unusedArg, s16 textureEntryId) {
+    if (textureEntryId == -1) {
         return 0;
     } else {
-        s32 *p = func_80236594(gTextureBankArchive, arg1, D_21DCC4);
-        return p[2];
+        s32 *cacheEntry = func_80236594(gTextureBankArchive, textureEntryId, D_21DCC4);
+        return cacheEntry[2];
     }
 }
 

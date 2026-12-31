@@ -1234,3 +1234,43 @@ typedef struct ShadowmanCameraMotion {
     void *motionObject;
     void *motionBuffer;
 } ShadowmanCameraMotion;
+
+/* Linear bump heap handed to alloc_from_heap (libultra-style audio heaps):
+ *   base      start address of the heap storage
+ *   nextFree  next free address; alloc_from_heap bumps it by the 16-byte
+ *             aligned request (count * itemSize, rounded up) and returns
+ *             the old value, or 0 if base+size would be exceeded
+ *   size      heap size in bytes (base + size is the end bound) */
+typedef struct ShadowmanHeap {
+    u32 base;
+    u32 nextFree;
+    u32 size;
+} ShadowmanHeap;
+
+/* TLB page manager counters at gTlbPageManager+4 (9 words), copied as a
+ * block by copy_tlb_page_manager_stats for the debug timing display:
+ *   faultCount/compressedLoadCount/rawLoadCount  load counts from
+ *     handle_tlb_page_fault, lastFaultAddress the page that faulted last
+ *   unk14/unk18  counters not yet identified
+ *   maxNodeCounter/minNodeCounter/headNodeCounter  per-node use counters
+ *     from update_tlb_page_node_counter_stats (manager+0x1C/+0x20/+0x24) */
+typedef struct {
+    s32 faultCount;
+    s32 compressedLoadCount;
+    s32 rawLoadCount;
+    u32 lastFaultAddress;
+    s32 unk14;
+    s32 unk18;
+    u32 maxNodeCounter;
+    u32 minNodeCounter;
+    s32 headNodeCounter;
+} TlbPageManagerStats;
+
+/* One pooled entity record (0x5C bytes) in gEntityPool: state at +0x00
+ * (s16; -1 = free slot, 6 = freshly allocated by find_free_entity_slot
+ * callers such as refresh_actor_spawn_entity, which also fills the
+ * position floats at +4/+8/+0xC). gEntityPoolCount is the slot count. */
+typedef struct {
+    s16 state;
+    u8 pad02[0x5A];
+} EntityPoolSlot;

@@ -1,14 +1,19 @@
-s32 compareInt64(s32 arg0, u32 arg1, s32 arg2, u32 arg3) {
-    if (arg0 < arg2) {
+/**
+ * Three-way compare of two 64-bit integers passed as signed-high/unsigned-low word pairs: returns 0 if
+ * a < b (high words compared signed, then low words unsigned), 2 if a > b, and 1 if they are equal.
+ * Callers compare a value against zero before converting it.
+ */
+s32 compareInt64(s32 aHigh, u32 aLow, s32 bHigh, u32 bLow) {
+    if (aHigh < bHigh) {
         return 0;
     }
-    if (arg2 < arg0) {
+    if (bHigh < aHigh) {
         return 2;
     }
-    if (arg1 < arg3) {
+    if (aLow < bLow) {
         return 0;
     }
-    if (arg3 < arg1) {
+    if (bLow < aLow) {
         return 2;
     }
     return 1;

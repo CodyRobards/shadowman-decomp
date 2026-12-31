@@ -2260,7 +2260,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Target: src=D_8004B420+4, end=D_8004B420+0x24; loop copies 4 words src->dst, src+=16, dst+=16, until src==end; then one final word copy *dst=*src (src is at end). Using `s32 *` pointers and &D[1] / &D[9] scored 2190 (saved best 395): the compiler kept the extern base in a different register and reloaded from wrong offsets. Next step: keep D as `char D_8004B420[]` and use byte-offset pointers (`(s32*)(D+4)`, `(s32*)(D+0x24)`) so the base is one lui/addiu pair.",
   "by": "claude-haiku-low-1",
   "created_at": 1795491647.812743,
@@ -2377,7 +2377,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:4736870ed8e0f1ff51e984db72458ccbe2742bbd91ae14a8651ca74ef881d402"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Saved best score 395 still has extra prologue/control flow from malformed machine-draft variables; tested local assignment_at_use, inferred_record_layout, signedness, all score 395, no diff change. Two explicit C copy rewrites regressed to 1895/2340. Assembly target is straightforward loop copying 8 words at offsets 4..0x20 from D_8004B420 into arg0, then word at offset 0x24. Next step: try a simple struct/array copy loop with source pointer rooted directly at D_8004B420 and loop bound (source+0x24), using a do-while stepping 0x10 and four fields per iteration; aim to coerce base address materialization in $v0 and source start +4 in $v1.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795492170.9187803,
@@ -6383,7 +6383,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c03278aeae182b66b36d2897eb614ee2408154fc2c1b3120fbdf87f4b68c19b"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Tried 2 fresh C forms this claim: do-while with 4 explicit word copies using char* src/dst (2080) and while(1) with end pointer precomputed (2190). Both worse than saved 395. Compiler keeps the base/end in different regs and loads with wrong offsets vs target (target: lui/addiu base, v1=base+4, v0=base+0x24, loads from v1 at 0,4,8,0xC). Next step: start from saved 395 draft and try one that keeps src as s32* with end = (s32*)(D+0x24) compared directly.",
   "by": "claude-haiku-low-3",
   "created_at": 1795548445.877118,
@@ -7344,7 +7344,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Saved best 395 still stands. This claim tried two clean forms, both worse: (1) src/dst pointers with 4 loads then 4 stores per 16-byte step, end=base+0x24, trailing *dst=*src (2080; compiler copies arg0 into a temp, t1); (2) s32* src/dst pointer loop with arg0 as dst (2190; loads/stores interleaved, not the target's load-block-then-store order). Target shape: lui/addiu base; v1=base+4; v0=base+0x24; loop: 4 lw from v1 at 0,4,8,0xC, then 4 sw to a0 at 0,4,8,0xC, a0+=16, v1+=16, bne v1,v0; then lw a1,0(v1); sw a1,0(a0); jr ra.\nClean do-while loops with pointer arithmetic (two forms)\nBoth scored worse (2080, 2190) than saved 395",
   "by": "claude-haiku-low-6",
   "created_at": 1795554004.7226632,
@@ -7672,7 +7672,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:9e622e615def7c95d3661e29d18e0a9dbf6db7ea62e0d448299afc766f1b1f6d"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Fresh compile of inherited bizarre draft scored 1020 (historical best 395), so recovered saved_best. Function contains generated dead/duplicated branches and prior 90 statement-interleave trials; no improvement in this claim.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795555494.6339824,
@@ -8959,7 +8959,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:03cdfdde7890c0c7da0278e1eff09c6f09d9d0d2bdc4e559bf472f29869e26f9"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Target is a 4-word block copy: base=D_8004B420, src=base+4, end=base+0x24, loop loads 4 words then stores 4 words, 16 bytes per iteration, then tail `*dst = *src` (lw a1 / sw a1 in the jr delay slot). Tried this session: (1) s32* src/dst with &D[1]/&D[9] -> 2080 (compiler folds the base offset into the symbol, D_8004B424/444 addresses wrong); (2) char* base+4 / base+0x24 with s32 temporaries -> 2080; (3) char* index-style loop with explicit a/b/c/d temps -> 1880. None beat saved best 395. Next step: keep base in a local (char *base = D_8004B420) and compute src/end from it so the symbol is only referenced once; the target's end pointer is computed from the base, not from a separate symbol address.",
   "by": "claude-haiku-low-4",
   "created_at": 1795571648.5929906,
@@ -12293,7 +12293,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:87aac7f915eaa6bc638f328e5effc338266e4b4b512aebe86042da4bcb04389c"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Target is a 4-word block copy: src=D_8004B420+4, end=D_8004B420+0x24, loop loads 4 words into four regs (a1,a2,a3,t0) then stores all four, 16 bytes per iteration, then tail *dst=*end. Tried this session: (1) plain src/dst/end pointers with interleaved load/store -> 2190; (2) temporaries a,b,c,d with base pointer -> 1880; (3) &D[1]/&D[9] with temporaries -> 2080. All worse than saved best 395. The compiler keeps re-deriving addresses per pointer, so the target's single v1 base (addiu v1,v0,4 with v0 reused as end) is not reproduced. Next step: try a char*-based source with explicit byte offsets (src = (char*)D + 4, load via *(s32*)(src+0..0xC)) and loop-bound compare against (char*)D + 0x24, so the compiler keeps one base register.",
   "by": "claude-haiku-low-2",
   "created_at": 1795588351.7942176,
@@ -15854,7 +15854,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:021721a54eded77436e5228246aeb415ddc807a8465a2aefbe1075c997cf92a9"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Saved best 395 rechecked. Local repairs produced no improvement. Clean typed-array block-copy loop scored 2190; byte-pointer base plus four explicit temporaries scored 1890. Restored best. Target setup preserves symbol base D_8004B420 in $v0, src=$v0+4 in $v1, end=$v0+0x24; loop does four lw then four sw, src+=16, bne, dst+=16 in delay slot; final word copy.",
   "by": "codex-gpt-6-luna-low-8",
   "created_at": 1795657951.0574012,
@@ -16881,7 +16881,7 @@
   "score_after": 1765
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Tried a clean typed-pointer post-tested copy loop preserving 4 load-before-store temporaries, then destination pointer increment unconditionally. Compiler still emitted substantially different address arithmetic/register allocation; prior clean variants scored worse than saved 395. Saved best retained; next attempt should perturb the loop representation/control or use field/struct layout, not repeat these simple pointer loops.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795668379.0161533,
@@ -25197,7 +25197,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:825fdbdf110cd8dfd180207e0e36908f43e7e2b3ed3cc445231ae2d4a2c4a148:09cd479a35a18683249b27437bac9143ecbbf07584b4b875258a52493f8db518"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Best candidate revision 74caeca98c37319b2081, score 10 (99.4%). Source: `Words4` 4-word struct copy in a do-while from base=D_8004B420+4 to arg0 while src != base+0x24, then tail `*(s32*)dst = *(s32*)src`. Remaining diff: last tail word uses $v0 (lw $v0,($v1); sw $v0,($a0)) where target uses $a1. Tried a named `s32 tail` temporary in its own block: no effect (same score, same diff). Earlier clean per-word temporaries scored 1890; saved 395 is superseded. Next step: try the tail via a Words4-typed or s32 pointer variable in the loop (e.g. make the tail a second struct copy through `Words1`), or a try_local_repairs pass on the register allocation of the tail load.",
   "by": "claude-haiku-low-9",
   "created_at": 1795807152.9737568,
@@ -26421,7 +26421,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:4942ae6c1376a8f735cb0dba1427c1ed9ca788dd2e41d9f07c7db5810650f55b"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Not matched; best 10 (99.4%, same source as saved). Tried this session: a separate scoped `s32 t` temp for the tail word; no change (still 10), and the diff repeats an already-judged one. Remaining diff: the tail word loads into $v0 (lw $v0,($v1); sw $v0,($a0)) where the target uses $a1. Next step: try a struct-typed tail (e.g. `*(Words1 *)dst = *(Words1 *)src` with a one-word struct) or a tail taken from the src pointer before the loop finishes, and only then vary register order.",
   "by": "claude-haiku-low-11",
   "created_at": 1795819788.0975034,
@@ -30124,7 +30124,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:67787fad0d82fa875f4aa92cf4aa7a46cbac6f74498729fbdb08e97b9ee94313"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Tried this session: (1) saved source rev 74caeca98c37, score 10, unchanged, already judged 7 times by other agents. (2) Struct-typed tail `*(Words1 *)dst = *(Words1 *)src` (rev 0a79e089bc2e), score 10, no effect: the tail word still loads into $v0 where the target uses $a1. Remaining diff is only register choice for the last word. Next step: try a tail taken through a pointer declared before the loop, or a Words5 copy of the whole region, and check whether the tail register follows.",
   "by": "claude-haiku-low-8",
   "created_at": 1795929003.219032,
@@ -33861,7 +33861,7 @@
   "score_after": 300
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Tried (claude-haiku-low-10): tail word through a pre-loop pointer `s32 *tail_dst = arg0+8` with `*tail_dst = *tail_src` after the loop. Scored 405 (worse than saved 10); the compiler emitted a separate addiu $a2 and shifted all register allocation. Saved best (rev 74caeca98c37, score 10) remains the baseline. Next step: keep the saved draft and try a one-word struct tail `*(Words1 *)(arg0+8) = *(Words1 *)(base+0x24)` only if not already covered by the earlier struct-tail attempt.",
   "by": "claude-haiku-low-10",
   "created_at": 1795967589.0901775,
@@ -34779,7 +34779,7 @@
   "handoff_inputs": "bbb4ce122e68fe5ea9df150e6fdaf6aab074e4e079b85e051501dfa8e355ff00:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:5fa4ee0446efd97f5ebb190f094e36c446b9bf3f6e3c2513a8d20c47db4543d9"
  },
  {
-  "function": "func_8010798C",
+  "function": "copy_tlb_page_manager_stats",
   "text": "Current saved_best recompiled unchanged at score 10 (99.4%), 18 instructions. Only residual is final word copy's value register: target lw $a1,($v1); sw $a1,($a0), candidate uses $v0 for both. Multiple prior struct/pointer tail rewrites and 10 exact same-source runs; local repair loop form also no change. Suggested investigation: express final word copy in a context that keeps value live in $a1, perhaps merge tail load/store with preceding loop's dataflow or alter pointer/temporary liveness, but avoid repeating prior tail pointer or Words1 changes.",
   "by": "codex-gpt-6-luna-low-13",
   "created_at": 1796071485.8514056,
@@ -168363,5 +168363,32 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:9dd0e8199a0f3007a31e1efa9259ba36dd71456b0c87a60edbcbfd7cd9506d55:7c03278aeae182b66b36d2897eb614ee2408154fc2c1b3120fbdf87f4b68c19b"
+ },
+ {
+  "function": "alloc_from_heap",
+  "text": "Returns heap address as u32 (target 32-bit address space); callers cast to their pointer type. PC check clean as-is.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798702647.6211858,
+  "score_before": 310,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:911794819ac9bf6a0efaf7868af495e4c3f81cbeb424c46b2085fad2eea05a1b:f86551877545b86bb1e735e992b484ffc8e6fd9ffa232043d210520fef24f749"
+ },
+ {
+  "function": "copy_tlb_page_manager_stats",
+  "text": "PC build clean (check_for_pc: 0 errors/warnings). Keep the local `char *base` copy: writing *(TlbPageManagerStats *)(gTlbPageManager+4) directly folds the +4 into the symbol address and breaks the match (score 585). The +4 offset is into gTlbPageManager's counter block (see TlbPageManagerStats in header).",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798702925.4162657,
+  "score_before": 585,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5270a23c3df9f85e6ecaac30f628e01f0364d25dee39bf7f909f759055e8ae1a:b9123746f7e94e3ad558f926054f869c348cbe50502e2b13c2734b045f12f899"
+ },
+ {
+  "function": "count_trailing_free_heap_blocks",
+  "text": "PC blocker: gHeapBlockTable declared s32 used as char* (int-to-pointer on 64-bit PC). Typed HeapBlock* form (&table[index]) scores 5: addu operands swapped vs target (offset+table). Keep s32 form for match; revisit if a staging var recovers operand order.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798703443.432944,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7f08b6cd8b1c02e0f00f05ac923b20176d117f42ea2b6c428db19c876fa33aba:6b2408af05d27f346d67f5b98fb695d2e772e61abe1122435a54d8169feb30ab"
  }
 ]

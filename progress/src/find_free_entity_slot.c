@@ -1,21 +1,27 @@
 extern u32 gEntityPoolCount;
-extern char *gEntityPool;
+extern EntityPoolSlot *gEntityPool;
 
+/**
+ * find_free_entity_slot — scan the entity pool (gEntityPoolCount slots of
+ * 0x5C bytes) for the first slot whose state is -1 (free) and return its
+ * index, or -1 if the pool is full. Callers (actor spawn/light refresh,
+ * puzzle and emitter updates) then claim that slot for a new entity.
+ */
 s32 find_free_entity_slot(void) {
     u32 i = 0;
     u32 n;
-    char *p;
-    s32 neg;
+    EntityPoolSlot *slot;
+    s32 freeState;
     if (gEntityPoolCount != 0) {
-        neg = -1;
+        freeState = -1;
         n = gEntityPoolCount;
-        p = gEntityPool;
+        slot = gEntityPool;
         do {
-            if (*(s16 *)p == neg) {
+            if (slot->state == freeState) {
                 return i;
             }
             i++;
-            p += 0x5C;
+            slot++;
         } while (i < n);
     }
     return -1;

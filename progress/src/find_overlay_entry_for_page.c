@@ -14,21 +14,25 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gPageNodeListHead;
 
-M2C_UNK *find_overlay_entry_for_page(u32 arg0) {
-    M2C_UNK *var_v1;
-    u16 temp_a1;
+/**
+ * Walks the TLB page-group list headed by the gPageNodeListHead sentinel and returns the group whose
+ * page range [basePage, basePage+pageCount) contains pageNumber, or NULL if no group covers it.
+ */
+M2C_UNK *find_overlay_entry_for_page(u32 pageNumber) {
+    M2C_UNK *node;
+    u16 basePage;
 
-    var_v1 = &gPageNodeListHead;
+    node = &gPageNodeListHead;
     if (&gPageNodeListHead != NULL) {
 loop_1:
-        temp_a1 = M2C_FIELD(var_v1, u16 *, 4);
-        if ((arg0 < temp_a1) || (arg0 >= (u32) (temp_a1 + M2C_FIELD(var_v1, u16 *, 6)))) {
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0);
-            if (var_v1 != NULL) {
+        basePage = M2C_FIELD(node, u16 *, 4);
+        if ((pageNumber < basePage) || (pageNumber >= (u32) (basePage + M2C_FIELD(node, u16 *, 6)))) {
+            node = M2C_FIELD(node, M2C_UNK **, 0);
+            if (node != NULL) {
                 goto loop_1;
             }
         }
     }
-    return var_v1;
+    return node;
 }
 

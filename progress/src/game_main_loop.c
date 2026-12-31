@@ -20,7 +20,7 @@ typedef struct {
 extern u32 func_801040A0(void);
 extern s32 count_heap_blocks(void);
 extern void snapshot_heap_block_lists(void);
-extern void func_8010798C(DebugStats *);
+extern void copy_tlb_page_manager_stats(DebugStats *);
 extern void convert_float_matrix_to_fixed(void *, void *);
 extern void make_perspective_projection_matrix(f32 *, s16 *, f32, f32, f32, f32, f32);
 extern void make_diagonal_scale_float_matrix(void *, f32, f32, f32);
@@ -162,7 +162,7 @@ void game_main_loop(void)
             func_80246710();
         }
         if (gSystemFlags & 0x10) {
-            func_8010798C(&debug.stats);
+            copy_tlb_page_manager_stats(&debug.stats);
             sprintf(debug.timing, D_200038, debug.stats.values[2], debug.stats.values[1]);
             draw_string_at(&D_1007A0, debug.timing, 0x14, 0xB4, 0xFF, 0xFF, 0xFF, 0xFF);
         }

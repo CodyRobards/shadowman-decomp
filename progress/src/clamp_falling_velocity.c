@@ -12,15 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80104458(M2C_UNK *, s16);              /* extern */
-s32 load_texture_bank(s16, M2C_UNK, s32);               /* extern */
-extern M2C_UNK gTextureBankArchive;
+void clamp_falling_velocity(void *arg0) {
+    f32 temp_fv0f;
+    s16 temp_v1;
+    void *temp_a0;
 
-void func_8021DCC4(void *arg0) {
-    s16 temp_a0;
-
-    func_80104458(&gTextureBankArchive, M2C_FIELD(arg0, s16 *, 0x14));
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0x14);
-    M2C_FIELD(arg0, s32 *, 8) = load_texture_bank(temp_a0, 0, temp_a0 == 0x35);
+    temp_v1 = M2C_FIELD(arg0, s16 *, 0x14);
+    if ((temp_v1 == 0x1C1) || (temp_v1 == 0x1CD) || (temp_v1 == 0x17B)) {
+        temp_a0 = M2C_FIELD(arg0, void **, 8);
+        temp_fv0f = *(f32 *)0x2030E4;
+        if (temp_fv0f < M2C_FIELD(temp_a0, f32 *, 0x10)) {
+            M2C_FIELD(temp_a0, f32 *, 0x10) = temp_fv0f;
+        }
+    }
 }
 

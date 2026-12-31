@@ -14,9 +14,15 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gExternalMotion;
 
-void accumulate_external_motion(void *arg0, f32 arg1) {
-    M2C_FIELD(&gExternalMotion, f32 *, 0) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 0) + (M2C_FIELD(arg0, f32 *, 0) * arg1));
-    M2C_FIELD(&gExternalMotion, f32 *, 4) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 4) + (M2C_FIELD(arg0, f32 *, 4) * arg1));
-    M2C_FIELD(&gExternalMotion, f32 *, 8) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 8) + (M2C_FIELD(arg0, f32 *, 8) * arg1));
+/**
+ * Adds a scaled vector into the global external-motion accumulator gExternalMotion (a Vec3f cleared by
+ * init_camera_for_new_scene for a new scene), component by component: each component of
+ * gExternalMotion increases by the matching component of *vector times scale. Kept in M2C_FIELD form
+ * because the Vec3f typedef is not usable in this TU without breaking the match.
+ */
+void accumulate_external_motion(void *vector, f32 scale) {
+    M2C_FIELD(&gExternalMotion, f32 *, 0) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 0) + (M2C_FIELD(vector, f32 *, 0) * scale));
+    M2C_FIELD(&gExternalMotion, f32 *, 4) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 4) + (M2C_FIELD(vector, f32 *, 4) * scale));
+    M2C_FIELD(&gExternalMotion, f32 *, 8) = (f32) (M2C_FIELD(&gExternalMotion, f32 *, 8) + (M2C_FIELD(vector, f32 *, 8) * scale));
 }
 
