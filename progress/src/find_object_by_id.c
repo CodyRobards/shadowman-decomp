@@ -14,20 +14,25 @@ struct Link33 {
 extern Link33 **gObjectList;
 extern Position33 gLevelOrigin;
 
+/**
+ * Walks the gObjectList linked list comparing each object's id against id; on a match it copies that
+ * object's position (at +0x24) into gLevelOrigin and returns the object, otherwise returns null. The
+ * first argument is ignored by the target code (callers pass gObjectList).
+ */
 void *find_object_by_id(s32 unused, s32 id)
 {
-    Link33 *link = *gObjectList;
+    Link33 *listLink = *gObjectList;
     Object33 *object;
     Position33 *destination = &gLevelOrigin;
-    if (link->next) {
+    if (listLink->next) {
         do {
-            object = link->object;
+            object = listLink->object;
             if (*object->id == id) {
                 gLevelOrigin = object->position;
                 return object;
             }
-            link = link->next;
-        } while (link->next);
+            listLink = listLink->next;
+        } while (listLink->next);
     }
     return 0;
 }

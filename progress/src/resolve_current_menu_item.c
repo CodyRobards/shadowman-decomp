@@ -1,14 +1,24 @@
 extern u8 gButtonCodeToggleFlags;
-void *resolve_current_menu_item(void *arg0) {
-    s8 i = *(s8 *)((u8 *)arg0 + 0x15);
-    void *p;
-    if (i != -1) return (u8 *)*(void **)((u8 *)arg0 + 4) + i * 0x3C;
-    p = *(void **)((u8 *)arg0 + 4);
-    if (p == 0) goto done;
+
+/**
+ * Resolves a menu page's current item. If the page already has a selected
+ * index (-1 = none), the item is simply firstItem + index * 0x3C. Otherwise
+ * it walks the item list and returns the first item that is not hidden
+ * (flags & 0x100), unless a button-code toggle flag is set, in which case
+ * hidden items count too; returns NULL when the list is empty or every
+ * item is hidden. Callers (open_menu_screen, advance_menu_state) cache the
+ * result in the page's currentItem field.
+ */
+ShadowmanMenuItem *resolve_current_menu_item(ShadowmanMenuPage *menuPage) {
+    s8 selectedIndex = menuPage->selectedIndex;
+    ShadowmanMenuItem *item;
+    if (selectedIndex != -1) return (ShadowmanMenuItem *)((u8 *)menuPage->firstItem + selectedIndex * 0x3C);
+    item = menuPage->firstItem;
+    if (item == 0) goto done;
     for (;;) {
-        if (((*(u16 *)((u8 *)p + 0x1E) & 0x100) == 0) || gButtonCodeToggleFlags) return p;
-        p = *(void **)((u8 *)p + 0x34);
-        if (p == 0) break;
+        if (((item->flags & 0x100) == 0) || gButtonCodeToggleFlags) return item;
+        item = item->next;
+        if (item == 0) break;
     }
 done:
     return 0;

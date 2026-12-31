@@ -1,5 +1,5 @@
 s32 set_interrupt_mask(s32);
-extern void *D_8004AEC8;
+extern void *gMaskedMessageListenerHead;
 
 void list_remove_node(void *arg0) {
     s32 temp_a0;
@@ -15,7 +15,7 @@ void list_remove_node(void *arg0) {
     if (temp_v0 != 0) {
         *(void **)((char *)temp_v0 + 8) = temp_v1;
     } else {
-        D_8004AEC8 = temp_v1;
+        gMaskedMessageListenerHead = temp_v1;
     }
     set_interrupt_mask(temp_a0);
 }

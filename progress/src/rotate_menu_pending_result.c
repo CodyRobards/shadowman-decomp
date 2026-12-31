@@ -14,25 +14,31 @@ typedef s32 M2C_UNK32;
 
 s32 reportResult();
 
-void rotate_menu_pending_result(void *arg0) {
-    s32 var_a1;
-    u16 temp_v1;
+/**
+ * When the menu state's 0x100 flag is set, takes the pending menu pointer from the +0x30 slot (flag
+ * 0x20) or the +0x2C slot (flag 0x40), clears that slot, installs it as the current menu at +0x28 if
+ * that slot is empty, clears flags 0x100/0x20/0x40, and re-reports the pointer via reportResult.
+ * Called by open_menu_entry_screen on gMenuState after opening a menu screen.
+ */
+void rotate_menu_pending_result(void *menuState) {
+    s32 pendingMenu;
+    u16 flags;
 
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0x36);
-    var_a1 = 0;
-    if (temp_v1 & 0x100) {
-        if (temp_v1 & 0x20) {
-            var_a1 = M2C_FIELD(arg0, s32 *, 0x30);
-            M2C_FIELD(arg0, s32 *, 0x30) = 0;
-        } else if (temp_v1 & 0x40) {
-            var_a1 = M2C_FIELD(arg0, s32 *, 0x2C);
-            M2C_FIELD(arg0, s32 *, 0x2C) = 0;
+    flags = M2C_FIELD(menuState, u16 *, 0x36);
+    pendingMenu = 0;
+    if (flags & 0x100) {
+        if (flags & 0x20) {
+            pendingMenu = M2C_FIELD(menuState, s32 *, 0x30);
+            M2C_FIELD(menuState, s32 *, 0x30) = 0;
+        } else if (flags & 0x40) {
+            pendingMenu = M2C_FIELD(menuState, s32 *, 0x2C);
+            M2C_FIELD(menuState, s32 *, 0x2C) = 0;
         }
-        if (M2C_FIELD(arg0, s32 *, 0x28) == 0) {
-            M2C_FIELD(arg0, s32 *, 0x28) = var_a1;
+        if (M2C_FIELD(menuState, s32 *, 0x28) == 0) {
+            M2C_FIELD(menuState, s32 *, 0x28) = pendingMenu;
         }
-        M2C_FIELD(arg0, u16 *, 0x36) &= 0xFE1F;
-        reportResult(arg0, var_a1);
+        M2C_FIELD(menuState, u16 *, 0x36) &= 0xFE1F;
+        reportResult(menuState, pendingMenu);
     }
 }
 

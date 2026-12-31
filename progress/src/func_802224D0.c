@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 s32 create_thread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_2225D8;
-extern s32 D_800590D8;
+extern s32 gBackgroundLoaderThreadId;
 extern M2C_UNK D_800590FC;
 extern M2C_UNK D_80059100;
 
 void func_802224D0(void) {
     osCreateMesgQueue(&D_80059100, &D_800590FC, 1);
-    D_800590D8 = create_thread(&D_2225D8, 0x200, 0x73, 0xB);
+    gBackgroundLoaderThreadId = create_thread(&D_2225D8, 0x200, 0x73, 0xB);
 }
 

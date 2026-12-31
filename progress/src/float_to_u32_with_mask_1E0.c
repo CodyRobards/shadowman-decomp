@@ -1,6 +1,6 @@
 extern u32 D_80075F50;
 
-f32 func_80246BA0(f32 arg0) {
+f32 float_to_u32_with_mask_1E0(f32 arg0) {
     f32 threshold = *(f32 *)0x202A90;
     s32 v;
     f64 d;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8022F970();
+s32 ensure_obj_registered_in_texture_table();
 
 void func_8023DCBC(s32 *arg0) {
     char *var_s0;
@@ -20,7 +20,7 @@ void func_8023DCBC(s32 *arg0) {
     var_s0 = arg0;
     if (*(s32 *)var_s0 != 0) {
         do {
-            func_8022F970(var_s0);
+            ensure_obj_registered_in_texture_table(var_s0);
             var_s0 += 0xC;
         } while (*(s32 *)var_s0 != 0);
     }

@@ -13,19 +13,24 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
-extern void *D_8004AEC8;
+extern void *gMaskedMessageListenerHead;
 
-void send_message_to_masked_listeners(s32 arg0, M2C_UNK arg1) {
-    void *var_s0;
+/**
+ * Walks the masked message listener list and, for each listener whose mask overlaps listenerMask,
+ * sends the message to its message queue at +4 with flags 0. Callers use it for frame-tick (mask 1,
+ * message 2) and shutdown (mask 2, message 3) broadcasts.
+ */
+void send_message_to_masked_listeners(s32 listenerMask, M2C_UNK message) {
+    void *listener;
 
-    var_s0 = D_8004AEC8;
-    if (var_s0 != NULL) {
+    listener = gMaskedMessageListenerHead;
+    if (listener != NULL) {
         do {
-            if (M2C_FIELD(var_s0, s32 *, 0) & arg0) {
-                sendMessage(M2C_FIELD(var_s0, s32 *, 4), arg1, 0);
+            if (M2C_FIELD(listener, s32 *, 0) & listenerMask) {
+                sendMessage(M2C_FIELD(listener, s32 *, 4), message, 0);
             }
-            var_s0 = M2C_FIELD(var_s0, void **, 8);
-        } while (var_s0 != NULL);
+            listener = M2C_FIELD(listener, void **, 8);
+        } while (listener != NULL);
     }
 }
 

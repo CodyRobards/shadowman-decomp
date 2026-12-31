@@ -1067,3 +1067,31 @@ typedef struct CameraOffsetStep {
     f32 offset;
     s32 duration;
 } CameraOffsetStep;
+
+/* ---- menu page / item list (resolve_current_menu_item) ------------ */
+
+/* One menu item (0x3C bytes) in a page's item list: flags at +0x1E
+ * (draw: 1/0x10 positioning, 0x80 dim-when-unselected, 0x100 hidden
+ * unless a button-code toggle is on; activate: 2 finish, 4 cancel,
+ * 8 transition), value at +0x28, onActivate at +0x2C and nextMenu at
+ * +0x30 (see activate_menu_item, whose local MenuItem/TextLine copies
+ * describe the same record), and next item in the list at +0x34. */
+typedef struct ShadowmanMenuItem ShadowmanMenuItem;
+struct ShadowmanMenuItem {
+    u8 pad00[0x1E];
+    u16 flags;
+    u8 pad20[0x14];
+    ShadowmanMenuItem *next;
+    u8 pad38[4];
+};
+
+/* Menu page (gMenuState+0x28 current / +0x30 incoming): first item of
+ * the list at +4, the resolved current item cached at +8, and the
+ * selected item's index into the list at +0x15 (-1 = none resolved). */
+typedef struct {
+    u8 pad00[4];
+    ShadowmanMenuItem *firstItem;
+    ShadowmanMenuItem *currentItem;
+    u8 pad0C[9];
+    s8 selectedIndex;
+} ShadowmanMenuPage;

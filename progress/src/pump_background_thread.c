@@ -15,16 +15,22 @@ typedef s32 M2C_UNK32;
 M2C_UNK set_thread_priority(s32, M2C_UNK);                /* extern */
 M2C_UNK resume_thread(s32);                         /* extern */
 M2C_UNK stop_thread(s32);                         /* extern */
-extern s32 D_800590D8;
+extern s32 gBackgroundLoaderThreadId;
 
+/**
+ * Spun on while a model is still loading (state 3), by wait_for_pending_model_loads and
+ * set_active_model mode 1, to give the background loader thread (gBackgroundLoaderThreadId) slices of
+ * the CPU: it stops the thread, sets its priority to 0x76 and resumes it, then stops it again,
+ * restores its creation priority 0x73 and resumes it.
+ */
 void pump_background_thread(void) {
-    s32 *__base_D_800590D8;
-    __base_D_800590D8 = &D_800590D8;
-    stop_thread((*__base_D_800590D8));
-    set_thread_priority((*__base_D_800590D8), 0x76);
-    resume_thread((*__base_D_800590D8));
-    stop_thread((*__base_D_800590D8));
-    set_thread_priority((*__base_D_800590D8), 0x73);
-    resume_thread((*__base_D_800590D8));
+    s32 *backgroundThreadId;
+    backgroundThreadId = &gBackgroundLoaderThreadId;
+    stop_thread((*backgroundThreadId));
+    set_thread_priority((*backgroundThreadId), 0x76);
+    resume_thread((*backgroundThreadId));
+    stop_thread((*backgroundThreadId));
+    set_thread_priority((*backgroundThreadId), 0x73);
+    resume_thread((*backgroundThreadId));
 }
 

@@ -1,28 +1,33 @@
-void sort_float_pairs(f32 *arg0)
+/**
+ * Sorts each adjacent pair among the first six floats ascending in place: (values[0], values[1]),
+ * (values[2], values[3]) and (values[4], values[5]). Called while reading stream/event records, where
+ * each pair is a (min, max)-style range.
+ */
+void sort_float_pairs(f32 *values)
 {
-    f32 temp_fv0;
-    f32 temp_fv0f;
-    f32 temp_fv0_2;
-    f32 temp_fv0_2f;
-    f32 temp_fv0_3;
-    f32 temp_fv0_3f;
+    f32 second;
+    f32 first;
+    f32 fourth;
+    f32 third;
+    f32 sixth;
+    f32 fifth;
 
-    temp_fv0f = arg0[0];
-    temp_fv0 = arg0[1];
-    if (temp_fv0 < temp_fv0f) {
-        arg0[0] = temp_fv0;
-        arg0[1] = temp_fv0f;
+    first = values[0];
+    second = values[1];
+    if (second < first) {
+        values[0] = second;
+        values[1] = first;
     }
-    temp_fv0_2f = arg0[2];
-    temp_fv0_2 = arg0[3];
-    if (temp_fv0_2 < temp_fv0_2f) {
-        arg0[2] = temp_fv0_2;
-        arg0[3] = temp_fv0_2f;
+    third = values[2];
+    fourth = values[3];
+    if (fourth < third) {
+        values[2] = fourth;
+        values[3] = third;
     }
-    temp_fv0_3f = arg0[4];
-    temp_fv0_3 = arg0[5];
-    if (temp_fv0_3 < temp_fv0_3f) {
-        arg0[4] = temp_fv0_3;
-        arg0[5] = temp_fv0_3f;
+    fifth = values[4];
+    sixth = values[5];
+    if (sixth < fifth) {
+        values[4] = sixth;
+        values[5] = fifth;
     }
 }
