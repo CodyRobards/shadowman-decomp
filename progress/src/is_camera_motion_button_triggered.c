@@ -1,4 +1,4 @@
-s32 func_8024319C(void);
+s32 is_camera_within_motion_angle_limits(void);
 extern s32 gInputHeld;
 extern s32 gInputPressed;
 extern s32 D_8002D488;
@@ -23,7 +23,7 @@ s32 is_camera_motion_button_triggered(void)
     u16 *motionWords;
 
     triggered = 0;
-    motionCheck = func_8024319C();
+    motionCheck = is_camera_within_motion_angle_limits();
     if (motionCheck == 1) {
         if (D_800458F0 != 0) {
             if (D_80045C40 & 0x400) {

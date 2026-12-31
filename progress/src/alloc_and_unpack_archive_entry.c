@@ -17,7 +17,7 @@ M2C_UNK unpack_archive_entry_sync(M2C_UNK, s32, s32, M2C_UNK *); /* extern */
 s32 asset_length();                                /* extern */
 extern M2C_UNK gEntryUnpackReplyQueue;
 
-s32 func_80104BF0(s32 arg0, M2C_UNK arg1) {
+s32 alloc_and_unpack_archive_entry(s32 arg0, M2C_UNK arg1) {
     s32 temp_v0;
 
     temp_v0 = allocZeroedBlock(asset_length(), 3, 0);

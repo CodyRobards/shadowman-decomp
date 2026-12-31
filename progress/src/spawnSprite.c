@@ -27,8 +27,8 @@ extern SpriteCam *gView;
 extern f32 D_80058E20[4][4];
 extern s32 gDisplayEntryCount;
 extern s32 D_80058E0C;
-extern s16 D_800569F0;
-extern s16 D_800569F2;
+extern s16 gScreenHeightTimes4;
+extern s16 gScreenWidthTimes4;
 extern SpriteEntry gDisplayEntries[];
 void register_display_node(u32 *);
 /* Projects a world point through the view matrix and, if the on-screen sprite is big enough and on screen, appends a sprite-list entry (and patches the caller's display word). */
@@ -87,11 +87,11 @@ void spawnSprite(f32 x, f32 y, f32 z, f32 sizeX, f32 sizeY, f32 scale, u8 fieldE
   }
   left = screenX - (w >> 1);
   top = screenY - (h >> 1);
-  if (left >= D_800569F2)
+  if (left >= gScreenWidthTimes4)
   {
     return;
   }
-  if (top >= D_800569F0)
+  if (top >= gScreenHeightTimes4)
   {
     return;
   }

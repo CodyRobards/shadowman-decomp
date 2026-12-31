@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s16 D_8007552E;
-extern f32 D_80075584;
+extern f32 gCameraYaw;
 extern f32 gApproachYaw;
 
 void func_802C6BBC(void) {
-    D_80075584 = gApproachYaw - (f32) (((0x1F4 - D_8007552E) * 0xB4) / 500);
+    gCameraYaw = gApproachYaw - (f32) (((0x1F4 - D_8007552E) * 0xB4) / 500);
 }
 

@@ -1,4 +1,4 @@
-s32 func_80104BF0(s32 *, s32);
+s32 alloc_and_unpack_archive_entry(s32 *, s32);
 void send_audio_sound_request(s32, s16, s32, s32);
 void waitPiDmaDone(void);
 s32 func_80221E98(s32);
@@ -139,7 +139,7 @@ void init_game_mode(void)
   gView = gMode0Camera;
   *((f32 *) (gMode0Camera + 0x104)) = *((f32 *) 0x2D6D98);
   func_80296640();
-  D_8007DB68.unk8 = func_80104BF0(&gMenuArchive, 0x36);
+  D_8007DB68.unk8 = alloc_and_unpack_archive_entry(&gMenuArchive, 0x36);
   switch ((u32) gEffectState.f90)
   {
     case 0:

@@ -12,7 +12,7 @@ typedef struct { u8 pad0[4]; s32 spriteAsset; u8 pad8[4]; u16 pulsePhase; } Effe
  * the pulsing text/sprite overlay (and suppresses the menu ticker in
  * advance_and_draw_text_lines); overlayTextIndex selects its string from D_80045F90. */
 typedef struct { u8 pad0[2]; u8 overlayActive; u8 pad3[0x8B]; u8 overlayTextIndex; } EffectOverlayFlags;
-s32 func_80104BF0(void *, s32);
+s32 alloc_and_unpack_archive_entry(void *, s32);
 void func_8021F16C(s32);
 void func_8021F1E0(void);
 void build_node_display_list(void);
@@ -68,7 +68,7 @@ void render_frame_sprites_and_effect_overlay(void)
     if ((s16)D_8007DB68.pulsePhase < 0) D_8007DB68.pulsePhase += 0xFE;
     textAlpha = abs((s16)D_8007DB68.pulsePhase - 0x7F)*2;
     draw_centered_text(statsFont, D_80045F90[gEffectState.overlayTextIndex], 0xBE, 0xFF, 0xFF, 0xFF, textAlpha);
-    if (D_8007DB68.spriteAsset == 0) D_8007DB68.spriteAsset = func_80104BF0(gMenuArchive, 0x3B);
+    if (D_8007DB68.spriteAsset == 0) D_8007DB68.spriteAsset = alloc_and_unpack_archive_entry(gMenuArchive, 0x3B);
     queue_sprite((s16)(screenScaleX * *(f32 *)0x21D4A4), (s16)(screenScaleY * *(f32 *)0x21D4A8), (s16)(screenScaleX * *(f32 *)0x21D4AC), (s16)(screenScaleY * *(f32 *)0x21D4B0), 0xA0, 0x40, D_8007DB68.spriteAsset, 0.0f, 0, 3, 0xFF, 0xFF, 0xFF, 0xA0);
     draw_sprite_queue_and_effect_overlay(0);
   }

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_80075584;
+extern f32 gCameraYaw;
 extern f32 gApproachYaw;
 
 void func_802BA52C(void) {
-    D_80075584 = gApproachYaw;
+    gCameraYaw = gApproachYaw;
 }
 

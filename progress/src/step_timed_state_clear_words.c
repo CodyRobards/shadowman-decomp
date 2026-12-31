@@ -1,7 +1,7 @@
 typedef struct A { char pad[8]; int state; struct { char pad[0x68]; int *p; } *c; } A;
 extern int tick_countdown_timer(A *);
 extern void complete_state_transition(A *);
-int func_80243668(A *arg0) {
+int step_timed_state_clear_words(A *arg0) {
     int *p;
     switch ((unsigned)arg0->state) {
     case 0:

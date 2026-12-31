@@ -24,7 +24,7 @@ typedef struct {
     s32 unk18;
 } CameraWord18;
 
-extern int D_80075580;
+extern int gCameraPitch;
 s32 start_motion();
 s32 update_water_impulse();
 s32 pan_camera_with_stick(f32);

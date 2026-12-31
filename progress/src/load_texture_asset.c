@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80104BF0();                            /* extern */
+M2C_UNK alloc_and_unpack_archive_entry();                            /* extern */
 
 void load_texture_asset(void) {
-    func_80104BF0();
+    alloc_and_unpack_archive_entry();
 }
 

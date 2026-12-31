@@ -4,7 +4,7 @@ typedef struct Obj { char pad[8]; s32 state; Sub *sub; } Obj;
 extern s32 tick_countdown_timer(Obj *);
 extern void complete_state_transition(Obj *);
 
-s32 func_80244E7C(Obj *arg0) {
+s32 step_timed_state_zero_fields(Obj *arg0) {
     switch ((u32)arg0->state) {
     case 0:
         break;

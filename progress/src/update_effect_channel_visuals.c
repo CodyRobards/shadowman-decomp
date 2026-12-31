@@ -54,7 +54,7 @@ extern u8 D_80030F90[];
 extern u8 D_80030F9C[];
 extern u8 *gView;
 extern s32 gLoadedObject;
-extern s32 D_80075580;
+extern s32 gCameraPitch;
 extern s32 gUnderwater;
 extern u8 D_80031211;
 extern s32 gNextLevelId;
@@ -274,7 +274,7 @@ void update_effect_channel_visuals(s32 arg0) {
             gEffectState.e[arg0].f74 = 0.0f;
             gEffectState.e[arg0].f78 = 0.0f;
             init_effect_channel(arg0, 2);
-            D_80075580 = 0;
+            gCameraPitch = 0;
             gUnderwater = 0;
             play_indexed_sound(gView + 0x60, 8);
             D_80031211 = 1;

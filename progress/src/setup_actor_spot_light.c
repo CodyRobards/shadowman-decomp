@@ -3,7 +3,7 @@ extern char gYawMatrix[];
 extern char D_80031C50[];
 extern int gActorSpotLightActive;
 extern char *gCameraTargets;
-extern float D_80075584;
+extern float gCameraYaw;
 extern int gFixedSpotLightActive;
 extern char D_8002DC0C[];
 void apply_spot_light();
@@ -35,7 +35,7 @@ body:
         light_pos[1] = target[0x28 / 4];
         gActorSpotLightActive = 1;
         light_pos[2] = target[0x2C / 4];
-        buildYawMatrix(D_80075584);
+        buildYawMatrix(gCameraYaw);
         push_view_matrix((f32 *)&gYawMatrix);
         spotlight_data = (int *)&D_8002DC0C;
         pop_view_matrix((f32 *)spotlight_data);

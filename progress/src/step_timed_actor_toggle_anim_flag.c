@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void complete_state_transition(void *); /* matched callee */
 s32 tick_countdown_timer(void *); /* matched callee */
-s32 func_80243780(void *arg0) {
+s32 step_timed_actor_toggle_anim_flag(void *arg0) {
     s32 *temp_v1_2;
     u32 temp_v1;
 

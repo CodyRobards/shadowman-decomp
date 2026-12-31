@@ -6,7 +6,7 @@ extern s32 gInputHeld;
 extern Obj_C49AC *D_8004EC88[2];
 extern Obj_C49AC *gAimTargets[2];
 extern S75568_C49AC gCamera;
-extern f32 D_80075584;
+extern f32 gCameraYaw;
 
 static inline f32 distSq_C49AC(V3_C49AC *a, V3_C49AC *b) {
     f32 x = a->x - b->x;
@@ -84,5 +84,5 @@ void update_camera_yaw_to_aim_target(void) {
     while (angle > *(f32 *)0x21846C) {
         angle -= *(f32 *)0x21846C;
     }
-    D_80075584 = angle;
+    gCameraYaw = angle;
 }

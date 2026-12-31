@@ -14,36 +14,41 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* extern */
 
-void free_texture_entries(s32 arg0, s32 arg1) {
-    s32 var_a0;
-    s32 var_s1;
-    u16 temp_v1;
-    void *var_s0;
+/**
+ * Walks count entries (0x18 bytes apart, starting 0x10 bytes into the table) and frees the
+ * texture-heap slots for each entry's owner, using the entry's alternate field when flag bit 0 is set
+ * and skipping entries with flag bits 0x6 set. Unless flag bit 0x8 is set, each occupied entry's two
+ * fields are then cleared.
+ */
+void free_texture_entries(void *table, s32 count) {
+    s32 owner;
+    s32 index;
+    u16 flags;
+    void *cursor;
 
-    var_s1 = 0;
-    if (arg1 > 0) {
-        var_s0 = arg0 + 0x10;
+    index = 0;
+    if (count > 0) {
+        cursor = (char *) table + 0x10;
         __repair_rows: {
-            var_a0 = M2C_FIELD(var_s0, s32 *, 0);
-            if (var_a0 != 0) {
-                temp_v1 = M2C_FIELD(var_s0, u16 *, -2);
-                if (!(temp_v1 & 6)) {
-                    if (temp_v1 & 1) {
-                        var_a0 = M2C_FIELD(var_s0, s32 *, 4);
+            owner = M2C_FIELD(cursor, s32 *, 0);
+            if (owner != 0) {
+                flags = M2C_FIELD(cursor, u16 *, -2);
+                if (!(flags & 6)) {
+                    if (flags & 1) {
+                        owner = M2C_FIELD(cursor, s32 *, 4);
                     }
-                    free_texture_heap_slots_for_owner(var_a0);
+                    free_texture_heap_slots_for_owner(owner);
                 }
-                var_s1 += 1;
-                if (!(M2C_FIELD(var_s0, u16 *, -2) & 8)) {
-                    M2C_FIELD(var_s0, s32 *, 4) = 0;
-                    M2C_FIELD(var_s0, s32 *, 0) = 0;
+                index += 1;
+                if (!(M2C_FIELD(cursor, u16 *, -2) & 8)) {
+                    M2C_FIELD(cursor, s32 *, 4) = 0;
+                    M2C_FIELD(cursor, s32 *, 0) = 0;
                 }
             } else {
-                var_s1 += 1;
+                index += 1;
             }
-            var_s0 += 0x18;
+            cursor += 0x18;
         }
-if (var_s1 < arg1) goto __repair_rows;
+if (index < count) goto __repair_rows;
     }
 }
-

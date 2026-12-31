@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *gBody;
-extern f32 D_80075584;
+extern f32 gCameraYaw;
 
 f32 get_body_yaw_minus_camera_yaw(void) {
     f32 temp_fv0;
     f32 var_fv0f;
 
-    var_fv0f = M2C_FIELD(gBody, f32 *, 0x1C) - D_80075584;
+    var_fv0f = M2C_FIELD(gBody, f32 *, 0x1C) - gCameraYaw;
     if (var_fv0f < 0.0f) {
         var_fv0f += *(f32 *)0x213FE0;
     }

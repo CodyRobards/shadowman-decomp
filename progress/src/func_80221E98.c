@@ -1,11 +1,11 @@
-extern void *func_80104BF0(void *, s16);
+extern void *alloc_and_unpack_archive_entry(void *, s16);
 extern char gGameArchive;
 u8 *func_80221E98(s16 arg0)
 {
   u8 *p;
   u32 i;
   u8 *base;
- base = func_80104BF0(&gGameArchive, arg0);
+ base = alloc_and_unpack_archive_entry(&gGameArchive, arg0);
   i = 0;
   p = base;
   loop_goto_1:

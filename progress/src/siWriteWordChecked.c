@@ -66,7 +66,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK audio_assert_noop(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-s32 func_801158C0();                                /* extern */
+s32 si_is_busy();                                /* extern */
 extern M2C_UNK D_001025A0;
 extern M2C_UNK D_001025A4;
 extern M2C_UNK D_A0000000;
@@ -75,7 +75,7 @@ s32 siWriteWordChecked(s32 arg0, s32 arg1) {
     if (arg0 & 3) {
         audio_assert_noop(&D_001025A0, &D_001025A4, 0x34);
     }
-    if (func_801158C0() != 0) {
+    if (si_is_busy() != 0) {
         return -1;
     }
     *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;

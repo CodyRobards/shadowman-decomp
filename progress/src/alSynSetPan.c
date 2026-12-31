@@ -1,55 +1,55 @@
-/* Partial candidate from function #85899348303 in project #20; rechecked locally. */
-/* adapted from similar verified C in alSynSetPan in Asteroids Hyper 64 (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPan in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 void *__allocParam();
 
-/* Queues a pan change for a voice. If the voice has a handler and a parameter block can be
- * allocated, the block gets type 0xC, the pan value (low byte), a time of the synth's time
- * (+0x1C) plus the voice object's +0xD8 field, and no next link. The voice's object at +0xC
- * then gets it through its handler (msg 3). */
+/* Queues a pan change for a voice. If the voice has a unit (voice+8) and a
+ * parameter block can be allocated, the block gets type 0xC, the pan value
+ * (low byte), a time of the synth's time (+0x1C) plus the unit's +0xD8
+ * field, and no next link. The unit's owner (unit+0xC) then gets it through
+ * its handler (owner+8, msg 3).
+ * voiceUnit/offsetOrOwner are reused as scratch for the type constant, the
+ * pan value and the handler pointer: that reuse is what the original
+ * register allocation does, and spelling it out keeps the match. */
 void alSynSetPan(void *synth, void *voice, s32 pan)
 {
-  s32 (*handler)(void *, s32, void *);
-  s32 time;
+  s32 (*voiceUnit)(void *, s32, void *);
+  s32 startTime;
   s32 panValue;
-  void *param;
-  void *obj;
-  void *voicePtr;
-  void *synthPtr;
+  void *event;
+  void *offsetOrOwner;
+  void *voiceArg;
+  void *synthArg;
 
-  voicePtr = voice;
-  handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-  synthPtr = synth;
+  voiceArg = voice;
+  voiceUnit = *((s32 (**)(void *, s32, void *)) (((char *) voiceArg) + 8));
+  synthArg = synth;
   panValue = pan;
-  if (handler != NULL)
+  if (voiceUnit != NULL)
   {
-    param = __allocParam();
-    if (param != NULL)
+    event = __allocParam();
+    if (event != NULL)
     {
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      time = *((s32 *) (((char *) synthPtr) + 0x1C));
-      obj = *((void **) (((char *) handler) + 0xD8));
-      *((s16 *) (((char *) param) + 8)) = 0xC;
-      handler = (s32 (*)(void *, s32, void *)) 0xC;
+      voiceUnit = *((s32 (**)(void *, s32, void *)) (((char *) voiceArg) + 8));
+      startTime = *((s32 *) (((char *) synthArg) + 0x1C));
+      offsetOrOwner = *((void **) (((char *) voiceUnit) + 0xD8));
+      *((s16 *) (((char *) event) + 8)) = 0xC;
+      voiceUnit = (s32 (*)(void *, s32, void *)) 0xC;
       do
       {
 #ifdef PORT
-        *((s32 *) (((char *) param) + 0xC)) = panValue & 0xFF;
-        *((s32 *) (((char *) param) + 0)) = 0;
-        time += *((s32 *) (((char *) handler) + 0xD8));
+        *((s32 *) (((char *) event) + 0xC)) = panValue & 0xFF;
+        *((s32 *) (((char *) event) + 0)) = 0;
+        startTime += (s32) (long) offsetOrOwner;
 #else
-        handler = (s32 (*)(void *, s32, void *)) (panValue & 0xFF);
-        do { *((s32 (**)(void *, s32, void *)) (((char *) param) + 0xC)) = handler; *((s32 *) (((char *) param) + 0)) = 0; } while (0);
-        time += obj;
+        voiceUnit = (s32 (*)(void *, s32, void *)) (panValue & 0xFF);
+        do { *((s32 (**)(void *, s32, void *)) (((char *) event) + 0xC)) = voiceUnit; *((s32 *) (((char *) event) + 0)) = 0; } while (0);
+        startTime += offsetOrOwner;
 #endif
-        *((s32 *) (((char *) param) + 4)) = time;
+        *((s32 *) (((char *) event) + 4)) = startTime;
       }
       while (0);
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) voicePtr) + 8));
-      obj = *((void **) (((char *) handler) + 0xC));
-      handler = *((s32 (**)(void *, s32, void *)) (((char *) obj) + 8));
-      handler(obj, 3, param);
+      voiceUnit = *((s32 (**)(void *, s32, void *)) (((char *) voiceArg) + 8));
+      offsetOrOwner = *((void **) (((char *) voiceUnit) + 0xC));
+      voiceUnit = *((s32 (**)(void *, s32, void *)) (((char *) offsetOrOwner) + 8));
+      voiceUnit(offsetOrOwner, 3, event);
     }
   }
 }
-

@@ -51,8 +51,8 @@ extern CameraState *D_80075510;
 extern CameraSubject gCameraMotion;
 extern CameraObject *gCameraTargets;
 extern CameraPlayer gCamera;
-extern f32 D_80075580;
-extern f32 D_80075584;
+extern f32 gCameraPitch;
+extern f32 gCameraYaw;
 extern s32 gUnderwater;
 
 static inline void func_802630C8_xform(CameraVec *in, f32 *out) {
@@ -129,9 +129,9 @@ void func_802630C8(Camera *arg0) {
             D_80030E34 = 1;
         }
         if (D_80030E34 < 3) {
-            buildYawMatrix(D_80075584 + D_80030C78 * 60);
+            buildYawMatrix(gCameraYaw + D_80030C78 * 60);
         } else {
-            buildYawMatrix(D_80075584);
+            buildYawMatrix(gCameraYaw);
         }
     }
     if ((D_80044FB8 != 0) || (gCameraMotion.flags & 0x200) || (gCameraMotion.mode == 0x40)) {
@@ -149,7 +149,7 @@ void func_802630C8(Camera *arg0) {
         sp40.z *= 0.5f;
     }
     if ((gUnderwater != 0) && (D_80030E34 == 0)) {
-        r = D_80075580;
+        r = gCameraPitch;
         if (90.0f < r) {
             r = 90.0f;
         }
