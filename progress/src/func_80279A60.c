@@ -73,7 +73,7 @@ void transformVector(f32, f32, f32, f32 *, void *);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
 f32 absolute_yaw_difference(f32, f32);
-f32 func_80272214(f32);
+f32 get_actor_range_or_sentinel(f32);
 f32 get_actor_yaw_difference(void);
 void handle_anim_state_2_and_start_sound(void);
 void trigger_actor_reaction_once(void);
@@ -143,7 +143,7 @@ void func_80279A60(void) {
         *(Vec3 *)((u8 *)&D_80031C6C - 0x1C) = pos;
     }
     if (gActor->state != 0) {
-        D_8007B0F0 = func_80272214(*(f32 *)0x21440C);
+        D_8007B0F0 = get_actor_range_or_sentinel(*(f32 *)0x21440C);
         if (gActor->mA6 < 0x33) {
             if (gActor->mA4 != 0) {
                 gActor->mA4 = 0;

@@ -55,7 +55,7 @@ void advance_actor_node_sequence(u8);
 void record_actor_aim_points(Vec, Vec, f32);
 u16 get_actor_weapon_stat_decile(void);
 f32 get_actor_yaw_difference(void);
-f32 func_80272214(f32);
+f32 get_actor_range_or_sentinel(f32);
 s32 try_commit_attack_5_if_off_target(void);
 
 static inline void setDest(s16 node) {
@@ -214,26 +214,26 @@ void func_802705B8(s32 arg0) {
     gActor->unk3C = 4;
     if (get_actor_weapon_stat_decile() == 1) {
         angle = get_actor_yaw_difference();
-        if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
+        if (get_actor_range_or_sentinel(1000.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
             actor_enter_state_3();
             return;
         }
     }
     if (get_actor_weapon_stat_decile() == 2) {
         angle = get_actor_yaw_difference();
-        if (func_80272214(1500.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
+        if (get_actor_range_or_sentinel(1500.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
             actor_enter_state_3();
             return;
         }
     }
     if (get_actor_weapon_stat_decile() == 3) {
-        if (func_80272214(1500.0f) == -1.0f) {
+        if (get_actor_range_or_sentinel(1500.0f) == -1.0f) {
             actor_enter_state_3();
             return;
         }
     }
     if (get_actor_weapon_stat_decile() == 4) {
-        if (func_80272214(3000.0f) == -1.0f) {
+        if (get_actor_range_or_sentinel(3000.0f) == -1.0f) {
             actor_enter_state_3();
             return;
         }

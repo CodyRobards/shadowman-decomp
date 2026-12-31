@@ -16,16 +16,22 @@ M2C_UNK set_current_actor();                            /* extern */
 M2C_UNK restore_current_actor(void *);                      /* extern */
 extern M2C_UNK gObjectTypeTable;
 extern void *gActor;
-extern s32 D_8007B1D0;
+extern s32 gDetachedSlot0Actor;
 
-void func_80285CB8(s32 arg0) {
-    M2C_UNK *__base_D_80045930;
+/**
+ * Makes the given body object (passed in $a0 to set_current_actor) the current actor, publishes it at
+ * gObjectTypeTable+0x44 together with the actor word at +0x10C at +0x48, sets bit 0x80 of the actor's
+ * flags at +0x44, restores the previous current actor, and clears the detached slot-0 actor
+ * (gDetachedSlot0Actor).
+ */
+void activate_body_object_at_type_slot44(s32 bodyObject) {
+    M2C_UNK *objectTypeTable;
     do { set_current_actor(); } while (0);
-    __base_D_80045930 = &gObjectTypeTable;
-    M2C_FIELD(__base_D_80045930, s32 *, 0x44) = arg0;
-    M2C_FIELD(__base_D_80045930, s32 *, 0x48) = (s32) M2C_FIELD(gActor, s32 *, 0x10C);
+    objectTypeTable = &gObjectTypeTable;
+    M2C_FIELD(objectTypeTable, s32 *, 0x44) = bodyObject;
+    M2C_FIELD(objectTypeTable, s32 *, 0x48) = (s32) M2C_FIELD(gActor, s32 *, 0x10C);
     M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x80);
     restore_current_actor(gActor);
-    D_8007B1D0 = 0;
+    gDetachedSlot0Actor = 0;
 }
 

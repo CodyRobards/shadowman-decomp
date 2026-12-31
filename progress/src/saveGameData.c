@@ -10,7 +10,7 @@ extern u8 D_80075B14[];
 extern u8 gSpawnRecordTable[];
 extern u8 gCollectedEntryFlags[];
 extern u8 gSlotActorSaveRecord[];
-extern u8 D_8004EC20[];
+extern u8 gAreaEntrySlotIds[];
 extern u8 gRemainingInstanceCounts[];
 extern u8 D_8004E050[];
 extern u8 gSineToggleQueue[];
@@ -131,7 +131,7 @@ void saveGameData(s32 task)
     while (index < 0x1E);
   }
   cursor += 4;
-  memcpy(cursor, D_8004EC20, 12);
+  memcpy(cursor, gAreaEntrySlotIds, 12);
   cursor += 12;
   memcpy(cursor, gRemainingInstanceCounts, 3);
   cursor += 3;

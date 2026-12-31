@@ -13,13 +13,18 @@ typedef s32 M2C_UNK32;
 s32 memBlockAllocAligned();
 s32 setMem();
 
-s32 allocZeroedBlock(s32 arg0, s32 arg1, s32 arg2) {
-    s32 r;
+/**
+ * Allocates a zeroed heap block of size bytes aligned to 1<<alignShift (the third argument is passed
+ * through to memBlockAllocAligned, which ignores it, with flags 0) and returns its address; a size of
+ * 0 returns 0 without allocating.
+ */
+s32 allocZeroedBlock(s32 size, s32 alignShift, s32 unused) {
+    s32 block;
 
-    if (arg0 == 0) {
+    if (size == 0) {
         return 0;
     }
-    r = memBlockAllocAligned(arg0, arg1, arg2, 0);
-    setMem(r, 0, arg0);
-    return r;
+    block = memBlockAllocAligned(size, alignShift, unused, 0);
+    setMem(block, 0, size);
+    return block;
 }

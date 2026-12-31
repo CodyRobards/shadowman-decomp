@@ -1126,7 +1126,7 @@ typedef struct {
     f32 translation[3];
 } Matrix3x4;
 
-/* Actor node behind the random sound-variant behaviour (func_80249454):
+/* Actor node behind the random sound-variant behaviour (play_random_actor_sound_variant):
  * the s16 state/behaviour id at +0x7A (the same slot the sound-trigger and
  * lowering behaviours switch on) must be 0 for the sound to play. */
 typedef struct {
@@ -1134,8 +1134,52 @@ typedef struct {
     s16 state;
 } ActorSoundVariantActor;
 
-/* Entry handed to func_80249454: actor node at +8. */
+/* Entry handed to play_random_actor_sound_variant: actor node at +8. */
 typedef struct {
     u8 pad00[8];
     ActorSoundVariantActor *actor;
 } ActorSoundVariantEntry;
+
+/* ---- actor position-capture behaviour ---------------------------- */
+
+/* Behaviour state at actor+0x6C for the actors that capture their world
+ * position when a phase starts (update_actor_saved_position_sound, which
+ * also stores its sound handle at +0x1C, and update_actor_position_capture):
+ * the position's y/z components truncated to integers, the full position
+ * copied into savedPosition, and the counter at +0x18 cleared. */
+typedef struct {
+    s32 phase;
+    s32 capturedPosY;
+    s32 capturedPosZ;
+    EffectVec savedPosition;
+    s32 counter;
+    s32 soundHandle;
+} ActorPositionCaptureState;
+
+/* Actor node driven by the position-capture behaviours: world position
+ * at +0x24, capture state at +0x6C. */
+typedef struct {
+    u8 pad00[0x24];
+    EffectVec position;
+    u8 pad30[0x3C];
+    ActorPositionCaptureState *captureState;
+} ActorPositionCaptureNode;
+
+/* Entry handed to the position-capture behaviours: actor node at +8. */
+typedef struct {
+    u8 pad00[8];
+    ActorPositionCaptureNode *actor;
+} ActorPositionCaptureEntry;
+
+/* Audio synth driver (_collectPVoices' view of Synth; run_synth_frame
+ * defines its own fuller Synth locally):
+ *   voices        +0x04 list head (&synth->voices is passed to alLink) of
+ *                 the collected voices
+ *   pendingVoice  +0x14 head of the voices queued during rendering;
+ *                 alUnlink advances this head as each voice is moved */
+typedef struct {
+    void *unk00;
+    void *voices;
+    u8 pad08[0xC];
+    void *pendingVoice;
+} SynthVoiceLists;

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,18 +14,25 @@ typedef s32 M2C_UNK32;
 extern void *gBody;
 extern f32 gCameraYaw;
 
+/**
+ * Returns the body yaw (gBody rotation[1] at +0x1C) minus the camera yaw,
+ * wrapped into [0, 360) with the ROM full-turn constants at 0x213FE0 and
+ * 0x213FE4: a negative difference gets a full turn added, and a difference
+ * past a full turn gets one subtracted. Called by
+ * try_enter_actor_state_when_facing_camera_motion among the actor-facing
+ * checks.
+ */
 f32 get_body_yaw_minus_camera_yaw(void) {
-    f32 temp_fv0;
-    f32 var_fv0f;
+    f32 yawDifference;
+    f32 fullTurn;
 
-    var_fv0f = M2C_FIELD(gBody, f32 *, 0x1C) - gCameraYaw;
-    if (var_fv0f < 0.0f) {
-        var_fv0f += *(f32 *)0x213FE0;
+    yawDifference = ((ShadowmanActorBody *)gBody)->rotation[1] - gCameraYaw;
+    if (yawDifference < 0.0f) {
+        yawDifference += *(f32 *)0x213FE0;
     }
-    temp_fv0 = *(f32 *)0x213FE4;
-    if (temp_fv0 < var_fv0f) {
-        var_fv0f -= temp_fv0;
+    fullTurn = *(f32 *)0x213FE4;
+    if (fullTurn < yawDifference) {
+        yawDifference -= fullTurn;
     }
-    return var_fv0f;
+    return yawDifference;
 }
-

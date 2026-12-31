@@ -19,6 +19,11 @@ extern s32 gSiQueueInitialized;
 extern M2C_UNK gSiMesgBuffer;
 extern M2C_UNK gSiMesgQueue;
 
+/**
+ * Initialise the serial-interface (SI) message queue used for controller/PIF transfers: mark it
+ * initialised, create gSiMesgQueue over the one-slot gSiMesgBuffer, and post an initial empty message
+ * to it.
+ */
 void init_si_queue(void) {
     gSiQueueInitialized = 1;
     osCreateMesgQueue(&gSiMesgQueue, &gSiMesgBuffer, 1);

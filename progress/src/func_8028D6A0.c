@@ -52,7 +52,7 @@ f32 absolute_yaw_difference(f32, f32);
 s32 play_actor_anim(s32, s32);
 s32 force_play_actor_anim(s32, s32);
 s32 set_state_if_anim_done(s32);
-f32 func_80272214(f32);
+f32 get_actor_range_or_sentinel(f32);
 f32 get_actor_yaw_difference(void);
 void play_random_actor_anim_until_done(s32, s16 *, s32);
 void commit_actor_attack(s32);
@@ -91,7 +91,7 @@ void func_8028D6A0(void)
     update_object_rotation_matrix(gBody);
     dist = gActor->dist;
     if (gActor->state >= 2 && gActor->state != 21) {
-        D_8007B250 = func_80272214(4000.0f);
+        D_8007B250 = get_actor_range_or_sentinel(4000.0f);
         if ((u8)try_record_actor_aim_points(gActor->state, dist) == 1 && gActor->unk14 <= 0) {
             gActor->unk14 = 0x1E;
             set_actor_state(6);

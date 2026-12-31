@@ -3,7 +3,7 @@ s32 asset_length(s32, s16);
 s32 alloc_zeroed_memory(s32);
 extern s32 gEntryUnpackReplyQueue;
 extern s32 D_800596A0;
-extern s32 D_800596A4;
+extern s32 gMenuSpriteEnterCallback;
 extern s32 D_800596A8;
 inline static int scaled_offset(s32 index, int bias, s32 addend)
 {
@@ -55,7 +55,7 @@ void *load_and_fixup_asset(s32 assetId, s16 assetIndex, void *relocBases)
   relocField10 = WORD(relocBases, 0x10);
   relocField8 = WORD(relocBases, 8);
   WORD(header, 8) = (s32) entry;
-  D_800596A4 = relocFieldC;
+  gMenuSpriteEnterCallback = relocFieldC;
   headerOffset = WORD(header, 4);
   D_800596A0 = relocField10;
   D_800596A8 = relocField8;

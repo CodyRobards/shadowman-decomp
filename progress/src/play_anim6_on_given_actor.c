@@ -21,8 +21,13 @@ void restore_current_actor(void); /* matched callee */
 s32 force_play_actor_anim(s32, s32); /* matched callee */
 extern void *gActor;
 
-void func_802886B8(s8 *arg0) {
-    set_current_actor(arg0);
+/**
+ * Make the actor belonging to body current, set bit 0x10 of its flags at +0x48 and bits 0x22088 of its
+ * flags at +0x44, force-play animation 6 (argument 0x4B) on it, then restore the previously current
+ * actor.
+ */
+void play_anim6_on_given_actor(s8 *body) {
+    set_current_actor(body);
     M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) | 0x10);
     M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x22088);
     force_play_actor_anim(6, 0x4B);

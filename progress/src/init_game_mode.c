@@ -56,7 +56,7 @@ void reset_effect_and_node_state(void);
 void reset_transition_and_effect_state(void);
 void init_viewports_and_camera_ranges(void);
 void init_level_gauge_values(void);
-void func_80296640(void);
+void init_acquired_object_table(void);
 void open_menu_or_save_menu(void);
 void init_menu_wave_tables(void);
 typedef struct 
@@ -138,7 +138,7 @@ void init_game_mode(void)
   init_viewports_and_camera_ranges();
   gView = gMode0Camera;
   *((f32 *) (gMode0Camera + 0x104)) = *((f32 *) 0x2D6D98);
-  func_80296640();
+  init_acquired_object_table();
   D_8007DB68.unk8 = alloc_and_unpack_archive_entry(&gMenuArchive, 0x36);
   switch ((u32) gEffectState.f90)
   {

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gActor;
 
-f32 func_80272214(f32 arg0) {
+f32 get_actor_range_or_sentinel(f32 arg0) {
     f32 temp_fv1;
     f32 temp_fv1f;
     f32 var_fv0;

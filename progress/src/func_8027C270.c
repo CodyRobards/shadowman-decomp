@@ -57,7 +57,7 @@ extern Rec212 gWeaponInfo[];
 
 s32 randomNext(void);
 s32 apply_weapon_camera_shake(f32);
-s32 func_8026FD80(f32, s32);
+s32 try_set_actor_state_when_target_in_range(f32, s32);
 void set_actor_state(u8);
 void turn_body_yaw(f32);
 s32 play_actor_anim(s32, s32);
@@ -97,7 +97,7 @@ void func_8027C270(void) {
         play_actor_state_animation(-1, -1, -1, 0);
         return;
     case 1:
-        func_8026FD80(gWeaponInfo[gActor->m40].m2C, 2);
+        try_set_actor_state_when_target_in_range(gWeaponInfo[gActor->m40].m2C, 2);
         return;
     case 2:
         play_actor_anim(0, 0);

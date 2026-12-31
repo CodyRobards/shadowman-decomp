@@ -24,7 +24,7 @@ typedef struct {
 } ScriptActorSlot;
 
 extern ScriptActorSlot gActorSlots[];
-extern ScriptActor *D_8007B0B8, *D_8007B1D0;
+extern ScriptActor *D_8007B0B8, *gDetachedSlot0Actor;
 extern ScriptActor *D_8007C850, *D_8007C854, *D_8007C858;
 extern u8 D_002C2B4C[], D_002D46A8[], D_002286E8[];
 extern u8 gGameArchive[];
@@ -116,14 +116,14 @@ void *executeScriptCommand(ScriptCommand *cmd)
         ScriptActor *actor = gActorSlots[0].actor;
         actor->script = NULL;
         gActorSlots[0].actor = NULL;
-        D_8007B1D0 = actor;
+        gDetachedSlot0Actor = actor;
         gActorSlots[0].status = 0;
         gActorSlots[0].id = -1;
         break;
     }
     case 7: {
-        ScriptActor *actor = D_8007B1D0;
-        D_8007B1D0 = NULL;
+        ScriptActor *actor = gDetachedSlot0Actor;
+        gDetachedSlot0Actor = NULL;
         D_8007C854 = actor;
         actor->script = D_002C2B4C;
         spawn_camera_particles_and_screen_fade();

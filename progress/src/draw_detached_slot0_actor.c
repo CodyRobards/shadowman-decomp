@@ -22,7 +22,7 @@ extern s32 gLoadedObject;
 extern void *D_80045978;
 extern s32 gView;
 extern s32 gBody;
-extern void *D_8007B1D0;
+extern void *gDetachedSlot0Actor;
 
 typedef struct { unsigned char pad_0[24]; int field_18; int field_1C; float field_20; float field_24; float field_28; float field_2C; float field_30; unsigned char pad_34[48]; void * field_64; unsigned char pad_68[24]; int field_80; } __repair_record_temp_s1;
 /**
@@ -43,9 +43,9 @@ void draw_detached_slot0_actor(void) {
     f32 scale;
     void *detachedActor;
 
-    __base_D_8007B1D0 = &D_8007B1D0;
+    __base_D_8007B1D0 = &gDetachedSlot0Actor;
     if ((*__base_D_8007B1D0) != NULL) {
-        detachedActor = M2C_FIELD(D_8007B1D0, void **, 8);
+        detachedActor = M2C_FIELD(gDetachedSlot0Actor, void **, 8);
         ((__repair_record_temp_s1*)detachedActor)->field_18 = 0;
         ((__repair_record_temp_s1*)detachedActor)->field_1C = 0;
         ((__repair_record_temp_s1*)detachedActor)->field_20 = (f32) *(f32 *)0x214ED4;

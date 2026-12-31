@@ -27,7 +27,7 @@ typedef struct {
 } TlbPageManager;
 
 void byte_memset(void *, s32, s32);
-void func_801062CC(void *, void *, s32);
+void dma_transfer_and_wait(void *, void *, s32);
 void start_tlb_page_threads(void);
 void link_list_node(void *, void *);
 void set_tlb_entry(s32, s32, s32, s32, s32, s32);
@@ -77,7 +77,7 @@ void init_tlb_page_manager(void) {
     gTlbPageManager.unk1604 = 0;
     gTlbPageManager.unk15FC = 0;
     if (gRamSize > 0x5FFFFF) {
-        func_801062CC(gCopiedRegionStart, (void *)(uintptr_t)0x80600000, gTlbPageManager.pageCount << 12);
+        dma_transfer_and_wait(gCopiedRegionStart, (void *)(uintptr_t)0x80600000, gTlbPageManager.pageCount << 12);
         set_tlb_entry(0, 0x1FE000, 0x200000, 0x600000, -1, 7);
         gTlbPageManager.copiedRegionMapped = 1;
     }

@@ -11,7 +11,7 @@ extern Node **D_8002D494;
 extern G gCamera;
 extern H *D_8004EC90[];
 extern u8 gAreaEntrySlotClaimedFlags[];
-extern u16 D_8004EC20[];
+extern u16 gAreaEntrySlotIds[];
 extern u8 D_8007AFA4, D_8007AFE2;
 
 /**
@@ -44,7 +44,7 @@ s32 find_area_entry_at_camera(void) {
                             transform->rotZ = 0;
                             move_node_to_team_list(D_8004EC90[entry->slotIndex], entry->team);
                         }
-                        D_8004EC20[entry->slotIndex] = entry->value;
+                        gAreaEntrySlotIds[entry->slotIndex] = entry->value;
                         return entry->value;
                     }
                 }

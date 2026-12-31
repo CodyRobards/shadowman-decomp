@@ -15,17 +15,22 @@ typedef s32 M2C_UNK32;
 extern char gWeaponInfo[];
 extern void *gActor;
 
+/**
+ * Returns 1 when the current actor's distance value at +0x80 is at or beyond its equipped weapon's
+ * range squared (weaponInfo entry weaponIndex*0x6C, range float at +0x14), else 0. The weighted
+ * candidate pickers use it to choose far/short-range attack entries.
+ */
 s32 is_actor_beyond_weapon_range(void) {
-    char *__base_D_212078;
-    f32 temp_fv0;
-    s32 var_v0;
+    char *weaponInfoBase;
+    f32 weaponRange;
+    s32 beyondRange;
 
-    __base_D_212078 = gWeaponInfo;
-    temp_fv0 = M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x14);
-    var_v0 = 0;
-    if (!(M2C_FIELD(gActor, f32 *, 0x80) < (temp_fv0 * temp_fv0))) {
-        var_v0 = 1;
+    weaponInfoBase = gWeaponInfo;
+    weaponRange = M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + weaponInfoBase), f32 *, 0x14);
+    beyondRange = 0;
+    if (!(M2C_FIELD(gActor, f32 *, 0x80) < (weaponRange * weaponRange))) {
+        beyondRange = 1;
     }
-    return var_v0;
+    return beyondRange;
 }
 

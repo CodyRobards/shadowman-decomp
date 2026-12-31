@@ -12,12 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801062CC(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK dma_transfer_and_wait(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osWritebackDCacheAll();                     /* extern */
 
-void dma_copy(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
+/**
+ * Synchronously DMA size bytes from romAddress to the RAM buffer ramBuffer: flush the whole data cache
+ * before the transfer and again after it completes, so the copy does not read stale cached data and
+ * later reads see the new contents.
+ */
+void dma_copy(s32 romAddress, M2C_UNK ramBuffer, M2C_UNK size) {
     osWritebackDCacheAll();
-    func_801062CC(arg0, arg1, arg2);
+    dma_transfer_and_wait(romAddress, ramBuffer, size);
     osWritebackDCacheAll();
 }
 

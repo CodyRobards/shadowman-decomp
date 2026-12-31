@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK evict_flagged_model_cache_entries();                            /* extern */
-M2C_UNK func_80296640();                            /* extern */
+M2C_UNK init_acquired_object_table();                            /* extern */
 M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_209FCC;
 
 void func_8025C5DC(void) {
     func_802D0850(&D_209FCC);
     evict_flagged_model_cache_entries();
-    func_80296640();
+    init_acquired_object_table();
 }
 

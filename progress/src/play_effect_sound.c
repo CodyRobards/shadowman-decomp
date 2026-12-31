@@ -14,12 +14,18 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSound(s16, void *, M2C_UNK);        /* extern */
 
-void play_effect_sound(void *arg0, s32 arg1) {
-    void *temp_a0;
+/**
+ * Plays the effect owner's sound for the given slot (callers pass 0, 2 or 3, e.g. 2 for a
+ * camera-object contact). It locates the owner's class state record
+ * (owner->type->states[owner->state], 0x50-byte records) and, unless the slot word at
+ * record+0x34+soundSlot*4 is -1, plays the sound id stored in its high halfword (+0x36) at the owner's
+ * position (owner+0x54).
+ */
+void play_effect_sound(void *effectOwner, s32 soundSlot) {
+    void *stateRecord;
 
-    temp_a0 = (M2C_FIELD(arg0, s32 *, 0x44) * 0x50) + M2C_FIELD(M2C_FIELD(arg0, void **, 8), s32 *, 8) + (arg1 * 4);
-    if (M2C_FIELD(temp_a0, s32 *, 0x34) != -1) {
-        playSound(M2C_FIELD(temp_a0, s16 *, 0x36), arg0 + 0x54, 0);
+    stateRecord = (void *)(uintptr_t)((M2C_FIELD(effectOwner, s32 *, 0x44) * 0x50) + M2C_FIELD(M2C_FIELD(effectOwner, void **, 8), s32 *, 8) + (soundSlot * 4));
+    if (M2C_FIELD(stateRecord, s32 *, 0x34) != -1) {
+        playSound(M2C_FIELD(stateRecord, s16 *, 0x36), effectOwner + 0x54, 0);
     }
 }
-

@@ -9,7 +9,7 @@ extern u8 D_80075B14[];
 extern u8 gSpawnRecordTable[];
 extern u8 gCollectedEntryFlags[];
 extern u8 gSlotActorSaveRecord[];
-extern u8 D_8004EC20[];
+extern u8 gAreaEntrySlotIds[];
 extern u8 gRemainingInstanceCounts[];
 extern u8 D_8004E050[];
 extern s32 D_80075B10;
@@ -94,7 +94,7 @@ void loadGameData(void *task, u8 *saveImage)
   }
   while (i < 0x1E);
   saveImage += 4;
-  memcpy(D_8004EC20, saveImage, 12);
+  memcpy(gAreaEntrySlotIds, saveImage, 12);
   saveImage += 12;
   memcpy(gRemainingInstanceCounts, saveImage, 3);
   saveImage += 3;

@@ -16,21 +16,26 @@ extern s32 gWavePlaybackPosition;
 extern M2C_UNK gWaveMarkerTimes;
 extern s32 gCurrentWaveMarkerIndex;
 
+/**
+ * Check whether wave playback has passed the current marker time. Returns 1 immediately when there is
+ * no marker (-1) or playback position is negative; otherwise, if the marker time is behind the
+ * playback position, advances gCurrentWaveMarkerIndex and returns 1, else returns 0.
+ */
 s32 poll_wave_marker_passed(void) {
-    M2C_UNK *__base_D_8007C900;
-    s32 temp_v1;
-    s32 var_a1;
+    M2C_UNK *markerTimes;
+    s32 currentMarkerTime;
+    s32 passed;
 
-    __base_D_8007C900 = &gWaveMarkerTimes;
-    temp_v1 = (__base_D_8007C900)[gCurrentWaveMarkerIndex];
-    var_a1 = 0;
-    if ((temp_v1 == -1) || (gWavePlaybackPosition < 0)) {
+    markerTimes = &gWaveMarkerTimes;
+    currentMarkerTime = (markerTimes)[gCurrentWaveMarkerIndex];
+    passed = 0;
+    if ((currentMarkerTime == -1) || (gWavePlaybackPosition < 0)) {
         return 1;
     }
-    if (temp_v1 < gWavePlaybackPosition) {
+    if (currentMarkerTime < gWavePlaybackPosition) {
         gCurrentWaveMarkerIndex += 1;
-        var_a1 = 1;
+        passed = 1;
     }
-    return var_a1;
+    return passed;
 }
 

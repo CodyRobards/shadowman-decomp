@@ -14,17 +14,25 @@ typedef s32 M2C_UNK32;
 
 extern s32 (*D_800596A0)(s32);
 
-void exit_menu(s32 arg0, void *arg1) {
-    s32 (*temp_v0)();
+/**
+ * Leaves the current menu: if the menu entry's exit callback (function
+ * pointer at +0x20) is set, calls it with no arguments; then, if the
+ * global callback D_800596A0 (saved by load_and_fixup_asset from its
+ * relocBases +0x10 field) is set, calls it with the word at menu+0xC.
+ * Mirror of enter_menu, which uses the +0x1C callback and gMenuSpriteEnterCallback.
+ * menuState is unused, and a NULL menu does nothing. Called by
+ * advance_menu_state when a menu is exited.
+ */
+void exit_menu(s32 menuState, void *menu) {
+    s32 (*exitCallback)();
 
-    if (arg1 != NULL) {
-        temp_v0 = M2C_FIELD(arg1, s32 (**)(), 0x20);
-        if (temp_v0 != NULL) {
-            temp_v0();
+    if (menu != NULL) {
+        exitCallback = M2C_FIELD(menu, s32 (**)(), 0x20);
+        if (exitCallback != NULL) {
+            exitCallback();
         }
         if (D_800596A0 != NULL) {
-            D_800596A0(M2C_FIELD(arg1, s32 *, 0xC));
+            D_800596A0(M2C_FIELD(menu, s32 *, 0xC));
         }
     }
 }
-
