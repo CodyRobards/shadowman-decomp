@@ -103962,15 +103962,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:58a7d4065b69fd4870ff62670cc2f8957ff634d726a2933108571c52b2c416ee"
  },
  {
-  "function": "resume_thread",
-  "text": "Best 895 (87.0%) at revision 227f0382395f72102a1b. Names: __osDisableInt = func_8003EAC0; func_80117FB8 = enqueue (8003E83C); func_80118008 = dequeue head (8003E884); D_800285D8 = ready queue (OSThread*), D_800285E0 = current thread. Remaining: target loads t->state (lhu) right after the __osDisableInt call and does `lw $v0,($a0)` on D_800285D8 without a separate address temp; mine orders the loads differently. Local `cur` variable had no effect.\nNext step: try moving the switch to read t->state into a local before the call, or swap the two if-arms of the queue check.\ncur local for final priority check\nno change, 895",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795504183.96008,
-  "score_before": 2970,
-  "score_after": 895,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
- },
- {
   "function": "handle_tlb_page_fault",
   "text": "Best 2815 (78.0%, revision cd3dd5aa26804b66906e). Rewrote the m2c draft with plain pointer arithmetic and typed temps. Main differences: target keeps the func_80106EF0 result in s4 and the base in s2 (ours swaps s3/s4 and loads 0x120/0x124 from the wrong saved reg); the 0xFF compare is hoisted in target but not ours; and the 0x1000 shift/subtract ordering differs. Next step: fix the register assignment of the func_80106EF0 result (make temp_v0 the s4 value by reordering the 0x124 read) before touching the call arguments.",
   "by": "claude-haiku-low-4",
@@ -103996,24 +103987,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:58a7d4065b69fd4870ff62670cc2f8957ff634d726a2933108571c52b2c416ee"
- },
- {
-  "function": "resume_thread",
-  "text": "Baseline confirmed 835 with inputs; whole-function rewrite identical score. Target tail calls resolved as func_80118020 and func_80117E1C (candidate had older aliases D_8003E894 / D_8003E734). Target schedules D_800285E0 in $a1 and passes address of D_800285D8 in $a0 to func_80117E1C; header-wide prototype edit rejected because breaks many matched functions. Needs candidate-local prototypes if possible. No improved revision.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795687490.9354393,
-  "score_before": 1887,
-  "score_after": 835,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
- },
- {
-  "function": "resume_thread",
-  "text": "Baseline confirmed 835 with inputs; whole-function rewrite identical score. Target tail calls resolved as func_80118020 and func_80117E1C (candidate had older aliases D_8003E894 / D_8003E734). Target schedules D_800285E0 in $a1 and passes address of D_800285D8 in $a0 to func_80117E1C; header-wide prototype edit rejected because breaks many matched functions. Needs candidate-local prototypes if possible. No improved revision.\n\nBest verified score 835 (87.8%, 70 candidate vs 69 target insns), no improvement after compiling baseline-equivalent rewrite. Tail target uses calls func_80118020 and func_80117E1C, and target passes current thread in $a1 and ready queue address in $a0; old aliases in saved source differ. Header-wide prototype change was rejected because it broke 1376 matched functions. Candidate-local declarations/signatures are likely next avenue.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795687490.9354393,
-  "score_before": 1887,
-  "score_after": 835,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
  },
  {
   "function": "handle_tlb_page_fault",
@@ -104043,24 +104016,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:58a7d4065b69fd4870ff62670cc2f8957ff634d726a2933108571c52b2c416ee"
  },
  {
-  "function": "resume_thread",
-  "text": "Recovered target call names and corrected func_80117E1C to unspecified/no-argument prototype; score improved from verified 835 to 550 and then 340. Best current revision b0a43e0c99e7aa71d921, retained. Target scheduler comparison uses D_800285E0 thread pointer in $a1, then D_800285D8 head pointer; attempts to change comparison orientation, switch layout/case order, pointer staging, etc. no improvement or worsened. Ten mismatches remain, chiefly compiler register allocation around switch/state read and global pointer comparison. Saved baseline rechecked. Claim budget exhausted.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795727015.9683487,
-  "score_before": 1842,
-  "score_after": 340,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
- },
- {
-  "function": "resume_thread",
-  "text": "Best saved revision b0a43e0c99e7aa71d921 (score 340, rechecked). Remaining diff: target does `lui/addiu $a0,%lo(D_800285D8)` then `lw $v0,($a0)` (reads D_800285D8 through its address, then ->priority), while candidate uses `lw $v0,%lo(D_800285D8)($v0)` directly. Tried this session: a local `OSThread **hp = &D_800285D8;` used in the priority compare scored 955 (worse); the target also re-materialises the address at several call sites, which the candidate does not. Next step: try writing the head read as `(*(OSThread **)&D_800285D8)->priority` or a helper pointer used only in the else-if, without touching the switch.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795728287.345717,
-  "score_before": 340,
-  "score_after": 340,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
- },
- {
   "function": "update_glow_trail_effect",
   "text": "Applied word_block_copy; score improved 2667 to 1707. Operand temporary and stack run array trials did not improve; array version worsened to 2570. Frame pad attempt put declarations after a statement and failed C89 compilation. Best candidate remains revision 10d59f834394f56a6b7e score 1707.\nword_block_copy (score 1707); operand temporary and stack run array (no improvement / worse). Frame pad failed C89 due declaration placement.\nTarget prologue reserves 0x40, current candidate reserves 0x38.",
   "by": "codex-gpt-6-luna-low-1",
@@ -104088,15 +104043,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:58a7d4065b69fd4870ff62670cc2f8957ff634d726a2933108571c52b2c416ee"
  },
  {
-  "function": "resume_thread",
-  "text": "Not matched. Best is saved_best 280 (revision b0a43e0c99e7aa71d921; the older 340 figure is stale). Remaining diff is codegen-level: target pointer copies are addu-encoded (00808021, 02002821, 02202021, 00402821) while our compile emits daddu (0080802d, 0200282d, 0220202d, 0040282d) in every variant tried. Tried: s32 saveMask/__osRestoreInt (280, no change); caching D_800285E0 in a local (1014, worse, stack frame 0x28 vs 0x20). Next step: find a C form that makes pointer copies compile to addu (e.g. the OSThread pointer types or a cast path), keep saved_best 280 as the base, and do not add locals that enlarge the frame.\ns32 saveMask/__osRestoreInt; cached D_800285E0 local\nno change (280) and worse (1014, frame 0x28)",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795837812.362624,
-  "score_before": 280,
-  "score_after": 280,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
- },
- {
   "function": "handle_tlb_page_fault",
   "text": "Best is saved_best bd8d97d6d1e9 at score 1665. Store at 0x14 scores 1815 (worse). Counter at +4 with store at 0x14 scores 2725. Target stores at 0x10 and uses lui $v0 base. Next step: restore saved_best and compare the first differing rows (base register choice and addiu $v0,$v0,-1 vs addiu $v0,$zero,1) rather than offsets.",
   "by": "claude-haiku-low-11",
@@ -104113,15 +104059,6 @@
   "score_before": 3227,
   "score_after": 3227,
   "handoff_inputs": "67f65bb7158a09a4bdb401fad0ef93de1e57b910d02b4ffc5fe25cca5bc44934:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9bc03688773b23d9f19d0ea092c0df79318b2dae1ad1770da628a0def1c47a0a"
- },
- {
-  "function": "resume_thread",
-  "text": "Tried this session: (1) re-compiled saved draft b0a43e0c99e7aa71d921 -> 280, unchanged. (2) s32 pointer variant (thread held as s32 and cast on each access) -> 280, no effect on instruction diff. Residual is unchanged: target pointer copies use addu encodings (00808021, 02002821, 00409021, 02202021, 00402821); this build emits daddu for all pointer moves. Also target loads D_800285D8 via lui/addiu $a0 then lw through $a0, draft uses lui $v0. Next step: a different pointer-typed signature is likely needed (e.g. parameter typed as u32 with OSThread cast at call sites), or an inspection of other matched functions in this unit that use addu for pointer copies.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795939994.4307947,
-  "score_before": 280,
-  "score_after": 280,
-  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
  },
  {
   "function": "handle_tlb_page_fault",
@@ -104157,15 +104094,6 @@
   "score_before": 1050,
   "score_after": 1050,
   "handoff_inputs": "e577ac0a0d65f87ebea2388945f474a2737968d7219de08a69d7fb8c9add19e0:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:0decf1b7aea20a654174e3cc9ffa82b23d0887a1e5b8fc809c2cb30ddba98fcf"
- },
- {
-  "function": "resume_thread",
-  "text": "libultra osStartThread. Clean struct+switch C scores 830 (symbolic D_800285E0; use get_candidate saved_best). Residual comes from unsplit addresses in target (lui r; lw r,%lo(r) / lui s1; addiu s1,s1, never in delay slots; beql on queue==NULL). Casting D_800285E0 to constant 0x800285E0 reproduces its lw form (score 1020, rev 36a38d1e) but D_800285D8 la still splits; section attributes are rejected. Next step: try this C with gcc-2.7.2-kmc or -mno-split-addresses if compiler trials are available (proposed set_aside_sdk).",
-  "by": "claude-sonnet-5-5-low-2",
-  "created_at": 1796192046.1782727,
-  "score_before": 2306,
-  "score_after": 830,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
  },
  {
   "function": "handle_tlb_page_fault",
@@ -169574,5 +169502,77 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:b7bde1eeeafe1eea8b66d6b4a66ca48fe3d65cf707ee2f81d578cd2ca8d50e65"
+ },
+ {
+  "function": "resume_thread",
+  "text": "Best 895 (87.0%) at revision 227f0382395f72102a1b. Names: __osDisableInt = func_8003EAC0; func_80117FB8 = enqueue (8003E83C); func_80118008 = dequeue head (8003E884); D_800285D8 = ready queue (OSThread*), D_800285E0 = current thread. Remaining: target loads t->state (lhu) right after the __osDisableInt call and does `lw $v0,($a0)` on D_800285D8 without a separate address temp; mine orders the loads differently. Local `cur` variable had no effect.\nNext step: try moving the switch to read t->state into a local before the call, or swap the two if-arms of the queue check.\ncur local for final priority check\nno change, 895",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795504183.96008,
+  "score_before": 2970,
+  "score_after": 895,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
+ },
+ {
+  "function": "resume_thread",
+  "text": "Baseline confirmed 835 with inputs; whole-function rewrite identical score. Target tail calls resolved as func_80118020 and func_80117E1C (candidate had older aliases D_8003E894 / D_8003E734). Target schedules D_800285E0 in $a1 and passes address of D_800285D8 in $a0 to func_80117E1C; header-wide prototype edit rejected because breaks many matched functions. Needs candidate-local prototypes if possible. No improved revision.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795687490.9354393,
+  "score_before": 1887,
+  "score_after": 835,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
+ },
+ {
+  "function": "resume_thread",
+  "text": "Baseline confirmed 835 with inputs; whole-function rewrite identical score. Target tail calls resolved as func_80118020 and func_80117E1C (candidate had older aliases D_8003E894 / D_8003E734). Target schedules D_800285E0 in $a1 and passes address of D_800285D8 in $a0 to func_80117E1C; header-wide prototype edit rejected because breaks many matched functions. Needs candidate-local prototypes if possible. No improved revision.\n\nBest verified score 835 (87.8%, 70 candidate vs 69 target insns), no improvement after compiling baseline-equivalent rewrite. Tail target uses calls func_80118020 and func_80117E1C, and target passes current thread in $a1 and ready queue address in $a0; old aliases in saved source differ. Header-wide prototype change was rejected because it broke 1376 matched functions. Candidate-local declarations/signatures are likely next avenue.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795687490.9354393,
+  "score_before": 1887,
+  "score_after": 835,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
+ },
+ {
+  "function": "resume_thread",
+  "text": "Recovered target call names and corrected func_80117E1C to unspecified/no-argument prototype; score improved from verified 835 to 550 and then 340. Best current revision b0a43e0c99e7aa71d921, retained. Target scheduler comparison uses D_800285E0 thread pointer in $a1, then D_800285D8 head pointer; attempts to change comparison orientation, switch layout/case order, pointer staging, etc. no improvement or worsened. Ten mismatches remain, chiefly compiler register allocation around switch/state read and global pointer comparison. Saved baseline rechecked. Claim budget exhausted.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795727015.9683487,
+  "score_before": 1842,
+  "score_after": 340,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
+ },
+ {
+  "function": "resume_thread",
+  "text": "Best saved revision b0a43e0c99e7aa71d921 (score 340, rechecked). Remaining diff: target does `lui/addiu $a0,%lo(D_800285D8)` then `lw $v0,($a0)` (reads D_800285D8 through its address, then ->priority), while candidate uses `lw $v0,%lo(D_800285D8)($v0)` directly. Tried this session: a local `OSThread **hp = &D_800285D8;` used in the priority compare scored 955 (worse); the target also re-materialises the address at several call sites, which the candidate does not. Next step: try writing the head read as `(*(OSThread **)&D_800285D8)->priority` or a helper pointer used only in the else-if, without touching the switch.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795728287.345717,
+  "score_before": 340,
+  "score_after": 340,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
+ },
+ {
+  "function": "resume_thread",
+  "text": "Not matched. Best is saved_best 280 (revision b0a43e0c99e7aa71d921; the older 340 figure is stale). Remaining diff is codegen-level: target pointer copies are addu-encoded (00808021, 02002821, 02202021, 00402821) while our compile emits daddu (0080802d, 0200282d, 0220202d, 0040282d) in every variant tried. Tried: s32 saveMask/__osRestoreInt (280, no change); caching D_800285E0 in a local (1014, worse, stack frame 0x28 vs 0x20). Next step: find a C form that makes pointer copies compile to addu (e.g. the OSThread pointer types or a cast path), keep saved_best 280 as the base, and do not add locals that enlarge the frame.\ns32 saveMask/__osRestoreInt; cached D_800285E0 local\nno change (280) and worse (1014, frame 0x28)",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795837812.362624,
+  "score_before": 280,
+  "score_after": 280,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
+ },
+ {
+  "function": "resume_thread",
+  "text": "Tried this session: (1) re-compiled saved draft b0a43e0c99e7aa71d921 -> 280, unchanged. (2) s32 pointer variant (thread held as s32 and cast on each access) -> 280, no effect on instruction diff. Residual is unchanged: target pointer copies use addu encodings (00808021, 02002821, 00409021, 02202021, 00402821); this build emits daddu for all pointer moves. Also target loads D_800285D8 via lui/addiu $a0 then lw through $a0, draft uses lui $v0. Next step: a different pointer-typed signature is likely needed (e.g. parameter typed as u32 with OSThread cast at call sites), or an inspection of other matched functions in this unit that use addu for pointer copies.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795939994.4307947,
+  "score_before": 280,
+  "score_after": 280,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
+ },
+ {
+  "function": "resume_thread",
+  "text": "libultra osStartThread. Clean struct+switch C scores 830 (symbolic D_800285E0; use get_candidate saved_best). Residual comes from unsplit addresses in target (lui r; lw r,%lo(r) / lui s1; addiu s1,s1, never in delay slots; beql on queue==NULL). Casting D_800285E0 to constant 0x800285E0 reproduces its lw form (score 1020, rev 36a38d1e) but D_800285D8 la still splits; section attributes are rejected. Next step: try this C with gcc-2.7.2-kmc or -mno-split-addresses if compiler trials are available (proposed set_aside_sdk).",
+  "by": "claude-sonnet-5-5-low-2",
+  "created_at": 1796192046.1782727,
+  "score_before": 2306,
+  "score_after": 830,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:c72870b610b1fadcc0478f7a33f9dc2b7243edc3409f24fa2e2fcf56655c128a"
  }
 ]
