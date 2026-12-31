@@ -1522,3 +1522,19 @@ typedef struct {
     DoublyLinkedListNode *head;
     DoublyLinkedListNode *tail;
 } DoublyLinkedList;
+
+/* One synth parameter-update record (libultra ALParam): only its first
+ * word, the free-list/queue link `next`, is touched while it sits on the
+ * driver's free list; the remaining fields are written by the voice
+ * setters that allocate it (__allocParam) before queueing it. */
+typedef struct SynthParamRecord SynthParamRecord;
+struct SynthParamRecord {
+    SynthParamRecord *next;
+};
+
+/* Synthesizer driver (gSynthDriver) as __allocParam reads it: the head
+ * of the free parameter-record list at +0x2C. */
+typedef struct {
+    u8 pad00[0x2C];
+    SynthParamRecord *paramFreeList;
+} SynthDriverParamList;

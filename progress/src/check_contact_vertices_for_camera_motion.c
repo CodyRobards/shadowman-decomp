@@ -7,7 +7,7 @@ struct S_D_80044EB0 { u8 pad0[0x16]; s16 unk16; u8 pad18[4]; Ent ent[5]; };
 typedef struct { f32 x, y, z; } Vec3;
 extern S_D_80044EB0 gContacts;
 extern Mdl *gActiveModel;
-extern s16 D_80075546;
+extern s16 gCameraMotionCounter;
 void update_camera_velocity_motion(void);
 
 static inline void applyMat(Vec3 *out, Vt *in, f32 (*m)[3]) {
@@ -24,7 +24,7 @@ static inline void applyMat(Vec3 *out, Vt *in, f32 (*m)[3]) {
  * transformed by the object's 3x3 matrix otherwise; a Y below -0.8 sets
  * gActiveModel and calls update_camera_velocity_motion, then stops. The
  * same update also runs up front when contacts are flagged (unk16 nonzero)
- * and the camera-motion field D_80075546 is at least 0x29.
+ * and the camera-motion field gCameraMotionCounter is at least 0x29.
  */
 void check_contact_vertices_for_camera_motion(void) {
     S_D_80044EB0 *contacts = &gContacts;
@@ -36,7 +36,7 @@ void check_contact_vertices_for_camera_motion(void) {
     Obj *object;
     Vt *vertex;
 
-    if (contacts->unk16 != 0 && D_80075546 >= 0x29) {
+    if (contacts->unk16 != 0 && gCameraMotionCounter >= 0x29) {
         update_camera_velocity_motion();
     }
     entryIndex = 0;

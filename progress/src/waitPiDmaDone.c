@@ -13,9 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sendMessage(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_8001E5A8;
+extern M2C_UNK gPiDmaWaitMessage;
 extern M2C_UNK gAudioMesgQueue;
 
+/**
+ * Waits for outstanding PI DMA to finish by blocking-sending a dummy
+ * message (gPiDmaWaitMessage) to gAudioMesgQueue; the blocking flag (1)
+ * means the call does not return until the message is queued. Scene
+ * setup code calls this after starting DMA loads so the loaded data is
+ * resident before it is used.
+ */
 void waitPiDmaDone(void) {
-    sendMessage(&gAudioMesgQueue, &D_8001E5A8, 1);
+    sendMessage(&gAudioMesgQueue, &gPiDmaWaitMessage, 1);
 }

@@ -18,7 +18,7 @@ extern f32 *gMode2CamTargetPos;
 
 /**
  * Camera mode 2 update (called with &gMode2Camera): computes pitch/yaw from the stored mode-2 camera
- * position (gMode2CamPos, set by func_80263020) to the stored target position pointer via
+ * position (gMode2CamPos, set by set_mode2_camera_position_and_target) to the stored target position pointer via
  * calcAnglesToTarget into camera+0x18, negates both angles, then copies the stored position into the
  * camera at +0/+4/+8.
  */

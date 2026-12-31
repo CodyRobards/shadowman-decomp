@@ -5,7 +5,7 @@ extern int gWaterFxActive;
 extern float gFrameDelta;
 extern SA gCameraMotion;
 extern SB gCamera;
-extern short D_80075546;
+extern short gCameraMotionCounter;
 void start_motion(void *, void *, int, int, int, int);
 void setup_level_scene(void);
 void update_ambient_particles(void);
@@ -29,7 +29,7 @@ void update_underwater_fx_and_scene(void) {
         gCamera.x18 = current + (*(float *)0x2183A4 - current) * gFrameDelta * *(float *)0x2183A8;
         }
     }
-    if (D_80075546 >= 0x12D) {
+    if (gCameraMotionCounter >= 0x12D) {
         setup_level_scene();
         reset_ambient_effect_after_level_setup();
     } else {

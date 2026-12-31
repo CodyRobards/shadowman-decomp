@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK spawn_body_particle_and_effect(f32, f32);                    /* extern */
 
-void func_80286658(void) {
+/**
+ * Preset wrapper that spawns the body spin particle and camera-directed effect using the float pair at
+ * 0x214F60/0x214F64 as its lateral offset and height raise. Its sibling at 0x80286684 passes the next
+ * pair (0x214F68/0x214F6C); it is reached through a pointer or table, not a direct call.
+ */
+void spawn_body_particle_and_effect_a(void) {
     spawn_body_particle_and_effect(*(f32 *)0x214F60, *(f32 *)0x214F64);
 }
 

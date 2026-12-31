@@ -14,10 +14,37 @@ typedef s32 M2C_UNK32;
 
 extern char gObjectTypeTable[];
 
-void *set_spawned_actor_mode_from_request(void *arg0) {
-    char *__base_D_80045930;
-    __base_D_80045930 = gObjectTypeTable;
-    M2C_FIELD(M2C_FIELD(((M2C_FIELD(arg0, s32 *, 4) * 0x14) + __base_D_80045930), void **, 8), u16 *, 0x7A) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
-    return arg0 + 0xC;
-}
+/* One entry (0x14 bytes) of the per-object-type table at
+ * gObjectTypeTable; the spawned actor for that type is kept at +8
+ * (the same layout spawn_actor_from_request indexes). */
+typedef struct {
+    char pad[8];
+    ShadowmanActorEntity *actor;
+    char tail[8];
+} ObjectTypeTableEntry;
 
+/* Stream request for this handler: the object type selects the spawned
+ * actor, mode (+0x0A) is the behaviour/mode id written into that actor,
+ * and the parameter bytes follow at +0x0C (the pointer returned). */
+typedef struct {
+    s32 pad00;
+    s32 objectType;
+    u8 pad08[2];
+    u16 mode;
+    u8 params[1];
+} ActorModeRequest;
+
+/**
+ * Apply a stream request to a spawned actor: look the actor up in
+ * gObjectTypeTable by the request's object type and store the request's
+ * mode id into the actor's mode field at +0x7A. Returns a pointer to
+ * the parameter bytes after the 0xC-byte request header, so stream
+ * readers can continue from there.
+ */
+void *set_spawned_actor_mode_from_request(ActorModeRequest *request) {
+    ShadowmanActorEntity *actor;
+
+    actor = ((ObjectTypeTableEntry *)gObjectTypeTable)[request->objectType].actor;
+    actor->mode = request->mode;
+    return request->params;
+}

@@ -14,7 +14,7 @@ typedef struct ShapeRecord {
     s8 stateByte;
 } ShapeRecord;
 
-CachedAssetEntry *func_80236594(void *archive, s32 entryId, void *loader);
+CachedAssetEntry *acquire_and_remember_asset_entry(void *archive, s32 entryId, void *loader);
 extern char D_23A864[];
 
 /**
@@ -25,7 +25,7 @@ void *load_shape(void *archive, s32 shapeIndex) {
     CachedAssetEntry *assetEntry;
     ShapeRecord *shapeData;
 
-    assetEntry = func_80236594(archive, shapeIndex, (void *)D_23A864);
+    assetEntry = acquire_and_remember_asset_entry(archive, shapeIndex, (void *)D_23A864);
     shapeData = (ShapeRecord *)assetEntry->data;
     if (shapeData != NULL) {
         shapeData->stateByte = 2;

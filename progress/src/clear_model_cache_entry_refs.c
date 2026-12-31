@@ -12,22 +12,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clear_model_cache_entry_refs(void *arg0) {
-    s32 *temp_v0;
-    u32 var_v1;
-    void *var_a0;
+/**
+ * Clears the back-references of a model cache entry being evicted: for each of its 8 slots, zeroes the
+ * referenced word (if any) and nulls the slot pointer.
+ */
+void clear_model_cache_entry_refs(void *entries) {
+    s32 *refSlot;
+    u32 i;
+    void *entry;
 
-    var_a0 = arg0;
-    var_v1 = 0;
+    entry = entries;
+    i = 0;
     __repair_rows: {
-        temp_v0 = M2C_FIELD(var_a0, s32 **, 8);
-        if (temp_v0 != NULL) {
-            *temp_v0 = 0;
+        refSlot = M2C_FIELD(entry, s32 **, 8);
+        if (refSlot != NULL) {
+            *refSlot = 0;
         }
-        M2C_FIELD(var_a0, s32 **, 8) = NULL;
-        var_v1 += 1;
-        var_a0 += 4;
+        M2C_FIELD(entry, s32 **, 8) = NULL;
+        i += 1;
+        entry += 4;
     }
-if (var_v1 < 8U) goto __repair_rows;
+if (i < 8U) goto __repair_rows;
 }
 

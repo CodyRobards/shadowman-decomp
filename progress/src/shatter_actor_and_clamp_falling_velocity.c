@@ -12,10 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 acquire_cached_asset_entry();                                /* extern */
-extern s32 D_800619A8;
+M2C_UNK shatter_actor_into_fragments();                            /* extern */
+M2C_UNK dispatch_flagged_callbacks(M2C_UNK, M2C_UNK *);          /* extern */
+extern M2C_UNK D_24F0E4;
 
-void func_80236594(void) {
-    D_800619A8 = acquire_cached_asset_entry();
+void shatter_actor_and_clamp_falling_velocity(void) {
+    shatter_actor_into_fragments();
+    dispatch_flagged_callbacks(2, &D_24F0E4);
 }
 

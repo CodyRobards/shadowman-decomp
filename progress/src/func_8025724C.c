@@ -63,7 +63,7 @@ s32 play_sound_at(Vec5724C *, s32, s32);
 void stop_sound(s32);
 void move_node_to_object_list(Node5724C *, s32);
 void refresh_node_area_from_position(Node5724C *);
-void func_80263020(Vec5724C *, Vec5724C *, Vec5724C *);
+void set_mode2_camera_position_and_target(Vec5724C *, Vec5724C *, Vec5724C *);
 
 #define F5724C(addr) (*(f32 *)(addr))
 #define D5724C(addr) (*(f64 *)(addr))
@@ -200,7 +200,7 @@ set_destination:
             for (; rooms.room[i] >= 0; i++) {
                 if (rooms.room[i] == room) break;
             }
-            func_80263020(&gMode2Camera, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &gCameraPos, &obj->pos);
+            set_mode2_camera_position_and_target(&gMode2Camera, rooms.room[i] >= 0 ? &D_8002DFA8[i] : &gCameraPos, &obj->pos);
         } else {
             s16 command;
             command = obj->command;

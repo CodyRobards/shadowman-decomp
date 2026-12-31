@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK spawn_body_particle_and_effect(f32, f32);                    /* extern */
 
-void func_80286684(void) {
+/**
+ * Table-dispatched wrapper (no direct callers) spawning a body particle and effect via
+ * spawn_body_particle_and_effect with the fixed offset constants at pool addresses 0x214F68/0x214F6C;
+ * sibling variant_1 at 0x80286658 uses the preceding pair.
+ */
+void spawn_body_particle_and_effect_variant_2(void) {
     spawn_body_particle_and_effect(*(f32 *)0x214F68, *(f32 *)0x214F6C);
 }
 

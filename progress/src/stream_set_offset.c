@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 void *find_overlay_entry_for_page(u32);                           /* extern */
 
-void stream_set_offset(u32 arg0, s32 arg1) {
-    M2C_FIELD(find_overlay_entry_for_page(arg0 >> 0xC), s32 *, 0xC) = arg1;
+/**
+ * Stores sourceOffset into the +0xC word of the TLB page-group node covering targetAddress (page =
+ * targetAddress >> 12, found via find_overlay_entry_for_page). Callers in load_archive_entry,
+ * init_audio_system and update_music use it to register a stream source for a freshly loaded buffer.
+ */
+void stream_set_offset(u32 targetAddress, s32 sourceOffset) {
+    M2C_FIELD(find_overlay_entry_for_page(targetAddress >> 0xC), s32 *, 0xC) = sourceOffset;
 }
 

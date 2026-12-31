@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK update_camera_action_motion();                            /* extern */
-extern s16 D_80075546;
+extern s16 gCameraMotionCounter;
 
 void func_802C7088(void) {
-    if (D_80075546 >= 0xB) {
+    if (gCameraMotionCounter >= 0xB) {
         update_camera_action_motion();
     }
 }

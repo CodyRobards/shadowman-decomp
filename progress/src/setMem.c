@@ -1,15 +1,19 @@
-s8 *setMem(s8 *arg0, s8 arg1, s32 arg2) {
-    s8 *var_a3;
-    s32 var_v1;
+/**
+ * Fills size bytes at dest with fillByte and returns dest, like memset; used to zero freshly allocated
+ * blocks and records.
+ */
+s8 *setMem(s8 *dest, s8 fillByte, s32 size) {
+    s8 *cursor;
+    s32 remaining;
 
-    var_a3 = arg0;
-    var_v1 = arg2 - 1;
-    if (arg2 != 0) {
+    cursor = dest;
+    remaining = size - 1;
+    if (size != 0) {
         do {
-            *var_a3 = arg1;
-            var_v1 -= 1;
-            var_a3 += 1;
-        } while (var_v1 != -1);
+            *cursor = fillByte;
+            remaining -= 1;
+            cursor += 1;
+        } while (remaining != -1);
     }
-    return arg0;
+    return dest;
 }

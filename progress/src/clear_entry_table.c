@@ -14,17 +14,20 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gEntryTable;
 
+/**
+ * Zeroes both words of each of the 20 entries in the entry table (gEntryTable, 8 bytes per entry).
+ */
 void clear_entry_table(void) {
-    M2C_UNK *var_v1;
-    u32 var_a0;
+    M2C_UNK *entry;
+    u32 entryIndex;
 
-    var_a0 = 0;
-    var_v1 = &gEntryTable;
+    entryIndex = 0;
+    entry = &gEntryTable;
     do {
-        M2C_FIELD(var_v1, s32 *, 4) = 0;
-        M2C_FIELD(var_v1, s32 *, 0) = 0;/*__repair_loop_weight*/do {
-        var_a0 += 1;} while (0);
-        var_v1 += 2;
-    } while (var_a0 < 0x14U);
+        M2C_FIELD(entry, s32 *, 4) = 0;
+        M2C_FIELD(entry, s32 *, 0) = 0;/*__repair_loop_weight*/do {
+        entryIndex += 1;} while (0);
+        entry += 2;
+    } while (entryIndex < 0x14U);
 }
 

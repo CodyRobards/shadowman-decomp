@@ -32,7 +32,7 @@ extern f32 distance_sq_between_points(void *, void *);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
 extern void finish_transition_actor_replacement(void *);
 extern void set_menu_cursor_to_entry_id(s16);
-extern void func_80263020(void *, void *, void *);
+extern void set_mode2_camera_position_and_target(void *, void *, void *);
 extern void call_effect_channel_handler(s32, s32);
 extern void set_flag(s32);
 extern void register_actor_spawn(void *, unsigned short);
@@ -150,7 +150,7 @@ void update_transition(Transition *transition)
     gCameraModeIndex = 3;
     position.z += data->offset.z;
     gActiveModelId = data->field71;
-    func_80263020(gMode2Camera, &position, &data->origin);
+    set_mode2_camera_position_and_target(gMode2Camera, &position, &data->origin);
     transition->state = 1;
     D_8002DC60 = -0x1CC;
     switch ((s16) (transition->type - 0xC))

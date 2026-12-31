@@ -14,10 +14,14 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK read_stream_bytes(f32 *, M2C_UNK, M2C_UNK, s32); /* extern */
 
-f32 stream_read_f32(s32 arg0) {
-    f32 sp10;
+/**
+ * Reads the next 4 bytes from a chunked asset stream as a single-precision float and returns it. Used
+ * by the level/event/effect record loaders.
+ */
+f32 stream_read_f32(s32 stream) {
+    f32 value;
 
-    read_stream_bytes(&sp10, 4, 1, arg0);
-    return sp10;
+    read_stream_bytes(&value, 4, 1, stream);
+    return value;
 }
 

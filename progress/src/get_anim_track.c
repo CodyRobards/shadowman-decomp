@@ -12,16 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80236594();
+void *acquire_and_remember_asset_entry();
 extern char D_230EEC[];
 
-s32 get_anim_track(s32 arg0, s32 arg1) {
-    s32 var_v0;
+/**
+ * Returns the loaded anim-track data for animTrackId in archive: -1 when animTrackId is -1 (no track),
+ * otherwise the word at +8 (the entry's loaded data) of the cached asset entry acquired with the
+ * stream-record-table loader at D_230EEC. Callers pass the animation archive with track ids from
+ * model/camera/effect records.
+ */
+s32 get_anim_track(s32 archive, s32 animTrackId) {
+    s32 animTrackData;
 
-    var_v0 = -1;
-    if (arg1 != -1) {
-        var_v0 = M2C_FIELD(func_80236594(arg0, arg1, D_230EEC), s32 *, 8);
+    animTrackData = -1;
+    if (animTrackId != -1) {
+        animTrackData = M2C_FIELD(acquire_and_remember_asset_entry(archive, animTrackId, D_230EEC), s32 *, 8);
     }
-    return var_v0;
+    return animTrackData;
 }
 

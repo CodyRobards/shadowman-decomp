@@ -14,6 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 
+/**
+ * Begins a fade-in from black: starts a mode-1 screen fade over 30 ticks with black (0,0,0) colour.
+ */
 void start_fade_in_from_black(void) {
     start_screen_fade(1, 0x1E, 0, 0, 0);
 }

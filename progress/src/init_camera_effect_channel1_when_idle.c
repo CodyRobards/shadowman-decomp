@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK check_camera_ground_contact();                            /* extern */
-extern s16 D_80075546;
+M2C_UNK init_effect_channel(M2C_UNK, M2C_UNK);            /* extern */
+extern u8 gEffectChannel1Index;
 
-void func_802C3CE4(void) {
-    if (D_80075546 >= 0x15) {
-        check_camera_ground_contact();
+void init_camera_effect_channel1_when_idle(void) {
+    if (gEffectChannel1Index == 0) {
+        init_effect_channel(1, 1);
     }
 }
 

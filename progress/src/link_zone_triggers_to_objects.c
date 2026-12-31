@@ -1,5 +1,5 @@
 s32 spawn_zone_trigger_task(s32 *);
-s32 func_80236594(s32, s16, s32 *);
+s32 acquire_and_remember_asset_entry(s32, s16, s32 *);
 extern s32 D_245E4C;
 extern s32 D_2462B0;
 extern s32 gZoneTriggerCount;
@@ -8,7 +8,7 @@ extern s32 gObjectRecordTable;
 extern s32 gZoneTriggers;
 inline static int inline_fn(s32 arg0, s16 arg1)
 {
-  return !func_80236594(arg0, arg1, &D_245E4C);
+  return !acquire_and_remember_asset_entry(arg0, arg1, &D_245E4C);
 }
 
 inline static char *inline_fn2()
@@ -33,7 +33,7 @@ s32 link_zone_triggers_to_objects(s32 arg0, s16 arg1, s16 arg2)
     return 0;
   }
   a0v = arg0;
-  if (!func_80236594(a0v, arg1, &D_2462B0))
+  if (!acquire_and_remember_asset_entry(a0v, arg1, &D_2462B0))
   {
     return 0;
   }

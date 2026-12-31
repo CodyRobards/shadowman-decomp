@@ -21,7 +21,7 @@ void send_channel_stop_message(void);
 s32 tick_countdown_timer(A43B08 *);
 void transformVector(f32, f32, f32, void *, void *);
 void set_active_model(s32, s32, s32);
-void func_80263020(void *, void *, void *);
+void set_mode2_camera_position_and_target(void *, void *, void *);
 void complete_state_transition(A43B08 *);
 
 /**
@@ -57,7 +57,7 @@ s32 update_timed_camera_state(A43B08 *step) {
             gCameraModeIndex = 3;
             gActiveModelId = model->modelId;
             set_active_model(gObjectList, gActiveModelId, 1);
-            func_80263020(gMode2Camera, model->cameraPos, &D_80070798);
+            set_mode2_camera_position_and_target(gMode2Camera, model->cameraPos, &D_80070798);
             step->state = 2;
         } else {
             step->state = 0;

@@ -17,7 +17,7 @@ extern s32 gCameraSlotCounter;
 extern s32 gSavedCameraSlotCounter;
 extern void *D_80075510;
 
-void func_802BA648(void) {
+void arm_camera_snap_and_restore_slot_counter(void) {
     gCameraSnapFrames = 2;
     gCameraSlotCounter = gSavedCameraSlotCounter;
     M2C_FIELD(D_80075510, s16 *, 0x16) = 2;

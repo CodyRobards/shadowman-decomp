@@ -40,7 +40,7 @@ extern s32 D_8007DC08;
 
 void reload_alt_camera_object(void);
 ScriptActor *spawn_particle_with_base_velocity(void *, f32, s32);
-void func_80260474(void);
+void spawn_actors_0x1d_in_slot1_and_7_in_slot0(void);
 s32 task_is_active(s32);
 void decrement_actor_instance_count(s32);
 void retire_and_clear_slot_actors(void);
@@ -93,7 +93,7 @@ void *executeScriptCommand(ScriptCommand *cmd)
         return cmd->next;
     }
     case 2:
-        func_80260474();
+        spawn_actors_0x1d_in_slot1_and_7_in_slot0();
         return cmd->next;
     case 40:
         if ((u8)task_is_active(0x1d)) {

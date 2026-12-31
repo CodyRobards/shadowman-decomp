@@ -15,7 +15,7 @@ extern CameraContactVec gGroundContactPos;
 
 /**
  * Check whether the camera has settled on the ground and switch its
- * motion (slot 2) accordingly; called from func_802C3CE4 when a camera
+ * motion (slot 2) accordingly; called from maybe_check_camera_ground_contact when a camera
  * counter reaches 0x15. With the gContactsActiveFlag mode flag clear, a low
  * camera field10 starts motion 0x12 (after clearing two fields of the
  * camera-motion data), and a finished external motion starts motion 0

@@ -14,8 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK activate_object_and_reset_entity_pool(s32);                         /* extern */
 
-void *activate_object_script_command(const void *arg0) {
-    activate_object_and_reset_entity_pool(M2C_FIELD(arg0, const s32 *, 4));
-    return arg0 + 8;
+/**
+ * Script command handler (called through the dispatch table, like parse_text_script_command):
+ * activates the object/model named by the s32 operand at record+4 via
+ * activate_object_and_reset_entity_pool, then returns record+8, the next script record.
+ */
+void *activate_object_script_command(const void *record) {
+    activate_object_and_reset_entity_pool(M2C_FIELD(record, const s32 *, 4));
+    return record + 8;
 }
 

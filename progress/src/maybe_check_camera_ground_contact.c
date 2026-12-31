@@ -1,4 +1,4 @@
-/* machine draft (m2c) for sn-n64-281 -G0 -mips3 -O2 -mgas -meb -mcpu=VR4300 -mhard-float -mfp64, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,10 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK spawn_slot_actor(M2C_UNK, M2C_UNK);            /* extern */
+M2C_UNK check_camera_ground_contact();                            /* extern */
+extern s16 gCameraMotionCounter;
 
-void func_80260474(void) {
-    spawn_slot_actor(0x1D, 1);
-    spawn_slot_actor(7, 0);
+void maybe_check_camera_ground_contact(void) {
+    if (gCameraMotionCounter >= 0x15) {
+        check_camera_ground_contact();
+    }
 }
 

@@ -12,17 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_800276D0;
+extern u32 gRandomState;
 
+/**
+ * Advances the global random state (gRandomState) with a multiply-and-shift step — next = ((4*state +
+ * 2) * (4*state + 3)) >> 2 — stores it back, and returns it. Callers take the low bits (modulo or &
+ * masks) for random choices.
+ */
 u32 randomNext(void) {
-    u32 *__base_D_800276D0;
-    s32 temp_v1;
-    u32 temp_v0;
+    u32 *state;
+    s32 scaledState;
+    u32 nextValue;
 
-    __base_D_800276D0 = &D_800276D0;
-    temp_v1 = (*__base_D_800276D0) * 4;
-    temp_v0 = (u32) ((temp_v1 + 2) * (temp_v1 + 3)) >> 2;
-    (*__base_D_800276D0) = temp_v0;
-    return temp_v0;
+    state = &gRandomState;
+    scaledState = (*state) * 4;
+    nextValue = (u32) ((scaledState + 2) * (scaledState + 3)) >> 2;
+    (*state) = nextValue;
+    return nextValue;
 }
 

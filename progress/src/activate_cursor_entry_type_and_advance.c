@@ -14,8 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK activate_first_entry_of_type(s32);                         /* extern */
 
-void *activate_cursor_entry_type_and_advance(const void *arg0) {
-    activate_first_entry_of_type(M2C_FIELD(arg0, const s32 *, 4));
-    return arg0 + 8;
+/**
+ * One step of a walk over 8-byte records: activates the first table
+ * entry of the type stored at cursor+4 (activate_first_entry_of_type),
+ * then returns cursor+8 so the caller can step to the next record.
+ * The activate call's result is discarded. Reached through a table.
+ */
+void *activate_cursor_entry_type_and_advance(const void *cursor) {
+    activate_first_entry_of_type(M2C_FIELD(cursor, const s32 *, 4));
+    return cursor + 8;
 }
-

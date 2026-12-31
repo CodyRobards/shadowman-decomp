@@ -37,7 +37,7 @@ void clear_level_transition_state(void);
  * otherwise fades in, resets actor flags, loads the level's model, copies the gCurrentLevel start
  * position/yaw into the camera, clears both actor slots and starts the camera motions. Afterwards,
  * levels 6-8 and 10 get their area-specific camera/model fixups. Called from the scene update once its
- * timer (D_80075546) reaches 0x12D.
+ * timer (gCameraMotionCounter) reaches 0x12D.
  */
 void setup_level_scene(void) {
     if (gLevelStartInfo[gLevelId].b == 1) {

@@ -98,7 +98,7 @@ extern Vec3 D_8007BDA8;
 extern Vec3 gCameraOffset;
 extern Mesh *gActiveModel;
 extern f32 gLevelOrigin[];
-extern s16 D_80075546;
+extern s16 gCameraMotionCounter;
 extern u32 gInputHeld;
 void normalizeVec(Vec3 *);
 f32 trace_line_mode1(Vec3 *, Vec3 *, f32);
@@ -274,7 +274,7 @@ void update_camera_follow(void)
     return;
   }
   limit = F32_AT(0x217F88);
-  if ((((movement < limit) && (D_80075546 < 5)) || (F32_AT(0x217F8C) < direction)) || (limit < (((gCameraOffset.x * gCameraOffset.x) + (gCameraOffset.y * gCameraOffset.y)) + ((&gCameraOffset)->z * gCameraOffset.z))))
+  if ((((movement < limit) && (gCameraMotionCounter < 5)) || (F32_AT(0x217F8C) < direction)) || (limit < (((gCameraOffset.x * gCameraOffset.x) + (gCameraOffset.y * gCameraOffset.y)) + ((&gCameraOffset)->z * gCameraOffset.z))))
   {
     return;
   }

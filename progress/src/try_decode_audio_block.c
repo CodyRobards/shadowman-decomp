@@ -12,12 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK select_both_camera_slots();                            /* extern */
-extern s32 gCameraSlotCounter;
+s16 decode_audio_block(void *block);                     /* extern */
 
-void func_802BA57C(void) {
-    if (gCameraSlotCounter >= 3) {
-        select_both_camera_slots();
-    }
+/**
+ * Attempts to decode one audio block. Returns 1 on success and 0 on
+ * failure: decode_audio_block's 1/-1 result is inverted and shifted
+ * so its sign bit becomes the boolean. Called through a pointer/table
+ * (no direct callers in the ROM).
+ */
+u32 try_decode_audio_block(void *block) {
+    return (u32) ~decode_audio_block(block) >> 31;
 }
-

@@ -15,7 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK create_thread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_22B5F0;
 
+/**
+ * Creates and starts the channel-control thread via create_thread:
+ * entry point is run_channel_control_loop at 0x8022B5F0, passed here
+ * as the address of D_22B5F0 (0x0022B5F0, segment bit clear) and kept
+ * in that form because it is what the original code materializes.
+ * Stack is 0x100 words (2048 bytes), priority 0x77, thread id 9.
+ */
 void start_channel_control_thread(void) {
     create_thread(&D_22B5F0, 0x100, 0x77, 9);
 }
-

@@ -42,7 +42,7 @@ s32 alloc_zeroed_memory(s32);
 extern u32 D_8002C1B4;
 extern s32 D_8002D1F0;
 extern s32 D_8002D1F4;
-extern s32 *D_8002D1F8;
+extern s32 *gTextureBankStream;
 extern s32 gTexRawBuf;
 extern s32 gTextureRollScratch;
 extern s32 gRotatedTextureScratch;
@@ -108,7 +108,7 @@ ImageEntry *load_texture_bank(s32 bank, ImageEntry *destination, u8 arena) {
     s8 *flags;
     u32 size;
 
-    stream = D_8002D1F8;
+    stream = gTextureBankStream;
     stream_seek_to(stream, 0, 0);
     read_stream_bytes(&paletteBase, 4, 1, stream);
     stream_seek_to(stream, (bank + 1) * 10, 0);

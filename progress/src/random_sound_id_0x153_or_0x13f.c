@@ -12,10 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK apply_variant_to_body_records(s32, s32);                    /* extern */
-extern s32 gOverlayEffectAngle;
+s32 randomNext();                                /* extern */
 
-void func_8025B694(void *arg0) {
-    apply_variant_to_body_records(M2C_FIELD(arg0, s32 *, 8), ((s32) gOverlayEffectAngle >> 1) & 7);
+/**
+ * Picks one of two sound IDs at random: returns 0x153 if the low bit of the next random value is set,
+ * otherwise 0x13F. Called through a table for random ambience/sound selection.
+ */
+s32 random_sound_id_0x153_or_0x13f(void) {
+
+    if (randomNext() & 1) {
+        return 0x153;
+    }
+    return 0x13F;
 }
 
