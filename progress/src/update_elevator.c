@@ -55,7 +55,7 @@ extern Position gPrevCameraPos;
 s32 playSound(s16, void *, s32);
 void stop_sound_voice(s32);
 void update_object_rotation_matrix(void *);
-void func_8025D79C(s32);
+void activate_object_and_reset_entity_pool(s32);
 
 /**
  * State machine for an elevator-style platform that carries the player between grid heights. It
@@ -162,7 +162,7 @@ void update_elevator(ActorNode *node)
         state->timer = 0x15E;
         player->surface = surfaces.value[state->row][state->column];
         actor->surface = surfaces.value[state->row][state->column];
-        func_8025D79C(surfaces.value[state->row][state->column]);
+        activate_object_and_reset_entity_pool(surfaces.value[state->row][state->column]);
         playSound(0x162, &player->pos, 0);
         D_80072C3C = playSound(0x160, &player->pos, 1);
         break;

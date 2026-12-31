@@ -58,7 +58,7 @@ s32 task_is_active();
 s32 get_state_value();
 s32 register_actor_spawn();
 s32 spawn_effect(s32, Vec3f *, Vec3f *, f32, f32, s32);
-s32 func_8029D29C();
+s32 spawn_static_particle();
 s32 spawn_particle_scatter(Vec3f *, f32);
 extern char gActorInfoTable[];
 extern char D_2060BC[];
@@ -207,7 +207,7 @@ obj->m7E &= 0xFFFA; obj->m78 |= 2; obj->m7E |= 0x400; gFragmentModel.m40 = obj->
             case 31:
                 if (get_state_value(3) > 0) {
                     if (gLevels[gLevelId].unk8 == 1) {
-                        func_8029D29C(&pos);
+                        spawn_static_particle(&pos);
                     }
                 }
                 break;

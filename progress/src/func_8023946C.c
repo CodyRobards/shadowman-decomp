@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_800698B4;
-extern s32 D_8006A4C0;
+extern s32 gFreeObjectList;
 
 void func_8023946C(void) {
     D_800698B4 = 0;
-    D_8006A4C0 = 0;
+    gFreeObjectList = 0;
 }
 

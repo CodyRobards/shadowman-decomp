@@ -14,7 +14,7 @@ void start_motion(Obj_C3E58 *, void *, s32, s32, s32, s32);
 void spawn_effect_once(s32, s32);
 f32 trace_line_mode1(V3_C3E58 *, V3_C3E58 *, f32);
 void clear_slot_actors(s32);
-s32 func_802C3E08(void);
+s32 camera_event_allowed_in_current_level(void);
 f32 get_object_longest_edge_yaw(void *);
 extern V3_C3E58 D_218414;
 extern s32 gInputHeld;
@@ -75,7 +75,7 @@ void try_snap_camera_yaw_to_target(void) {
         f32 old = dir.x;
         f32 hit = trace_line_mode1(&obj->pos, &end, 1.0f);
         if (gSweepState.unk_90 != NULL && hit != old &&
-            (gSweepState.unk_90[1] & 8) && func_802C3E08() != 0) {
+            (gSweepState.unk_90[1] & 8) && camera_event_allowed_in_current_level() != 0) {
             h = get_object_longest_edge_yaw(gSweepState.unk_90);
             d = __builtin_fabsf(obj->unk_1C - h);
             if (*(f32 *)0x218424 < d) {

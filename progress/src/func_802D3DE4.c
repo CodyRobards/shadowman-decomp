@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK reset_text_line_queue();                            /* extern */
-extern s32 D_8007C2DC;
+extern s32 gCurrentTextEntryIndex;
 
 s32 func_802D3DE4(s32 arg0) {
-    D_8007C2DC = -1;
+    gCurrentTextEntryIndex = -1;
     reset_text_line_queue();
     return arg0 + 4;
 }

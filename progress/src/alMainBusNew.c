@@ -17,10 +17,16 @@ s32 init_filter();
 extern s32 D_00112140;
 extern s32 D_00112280;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    init_filter(arg0, &D_00112140, &D_00112280, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/**
+ * Initialises an ALMainBus (libultra main bus): sets its ALFilter header to the main-bus pull/param
+ * handlers (mix_audio_bus_sources / al_mainbus_param) with type 7 (AL_MAINBUS), zeroes the source
+ * count, and records the caller-supplied source array and its capacity (maxSources). new_audio_synth
+ * creates the synth's main bus with this.
+ */
+void alMainBusNew(void *mainBus, s32 sources, s32 maxSources) {
+    init_filter(mainBus, &D_00112140, &D_00112280, 7);
+    M2C_FIELD(mainBus, s32 *, 0x14) = 0;
+    M2C_FIELD(mainBus, s32 *, 0x18) = maxSources;
+    M2C_FIELD(mainBus, s32 *, 0x1C) = sources;
 }
 

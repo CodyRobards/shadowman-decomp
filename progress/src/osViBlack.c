@@ -6,19 +6,23 @@ extern u16 *gOsViContext;
 
 /* Turns the VI blank bit (0x20 in the VI control word at gOsViContext) on when
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
+/**
+ * Turns the VI blank bit (0x20 in the VI control word at gOsViContext) on when active is non-zero, off
+ * otherwise, with interrupts disabled around the update.
+ */
 void osViBlack(s32 active)
 {
-    s32 saved_int;
-    u16 *ctrl;
+    s32 savedInterrupts;
+    u16 *viControl;
 
-    saved_int = __osDisableInt(active);
+    savedInterrupts = __osDisableInt(active);
     if (active & 0xFF) {
-        ctrl = gOsViContext;
-        *ctrl = *ctrl | 0x20;
+        viControl = gOsViContext;
+        *viControl = *viControl | 0x20;
     } else {
-        ctrl = gOsViContext;
-        *ctrl = *ctrl & 0xFFDF;
+        viControl = gOsViContext;
+        *viControl = *viControl & 0xFFDF;
     }
-    __osRestoreInt(saved_int);
+    __osRestoreInt(savedInterrupts);
 }
 

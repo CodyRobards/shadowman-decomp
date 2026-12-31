@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_8007552E;
+extern s16 gCameraYawOffsetSetting;
 
 void func_802BA560(void) {
-    D_8007552E = 0x50;
+    gCameraYawOffsetSetting = 0x50;
 }
 

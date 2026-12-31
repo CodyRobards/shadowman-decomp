@@ -32,7 +32,7 @@ void alSndpStop(void *);
 s32 receiveMessage(void *, void *, s32);
 void stop_all_playing_sound_slots(void *);
 void queue_music_track(void *);
-void func_80108568(void *, void *);
+void stop_playing_sound_by_tag(void *, void *);
 s32 find_and_retune_playing_sound(void *, void *, s32);
 s32 start_sound_in_slot_and_find_next_free(void *, void *, s32, s8);
 
@@ -123,7 +123,7 @@ void update_sound_player(void) {
             queue_music_track(message);
             break;
         case 5:
-            func_80108568(soundPlayer, message);
+            stop_playing_sound_by_tag(soundPlayer, message);
             break;
         case 6:
             freeSlot = find_and_retune_playing_sound(soundPlayer, message, freeSlot);

@@ -7,7 +7,7 @@ extern s32 gObjectList;
 extern s32 gActiveObjectIds[];
 extern s8 gSceneObjectId;
 void call_linked_list_callbacks(s32);
-void func_80239774(s32);
+void call_linked_list_state_1_or_2_callbacks(s32);
 void refresh_active_object_id_list(void);
 s32 set_active_model(s32, s32, s32);
 
@@ -33,8 +33,8 @@ void update_active_model_actor_lists(s32 activeModelId) {
                 call_linked_list_callbacks(gObjectListHeads[gActiveObjectIds[activeIndex]]);
                 call_linked_list_callbacks(gTeamListHeads[gActiveObjectIds[activeIndex]]);
             } else {
-                func_80239774(gObjectListHeads[gActiveObjectIds[activeIndex]]);
-                func_80239774(gTeamListHeads[gActiveObjectIds[activeIndex]]);
+                call_linked_list_state_1_or_2_callbacks(gObjectListHeads[gActiveObjectIds[activeIndex]]);
+                call_linked_list_state_1_or_2_callbacks(gTeamListHeads[gActiveObjectIds[activeIndex]]);
             }
         }
         if (set_active_model(gObjectList, savedModelId, 0) == 0) {

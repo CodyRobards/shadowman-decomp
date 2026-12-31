@@ -23,7 +23,7 @@ extern T45930 gObjectTypeTable[];
 extern char D_8007C140[];
 extern char gMode4Camera[];
 extern void apply_camera_offset(void);
-extern void func_802D27D0(void);
+extern void smooth_camera_position(void);
 extern void smooth_camera_angles(void);
 extern void advance_mode4_camera_points(void);
 extern void refresh_view_camera_matrices(void *);
@@ -54,14 +54,14 @@ void dispatch_camera_update(void)
     switch (D_8007C2D0) {
     case 0:
         apply_camera_offset();
-        func_802D27D0();
+        smooth_camera_position();
         smooth_camera_angles();
         refresh_view_camera_matrices(D_8007C140);
         break;
     case 1:
         apply_camera_offset();
         camA = &gScriptQueueState;
-        func_802D27D0();
+        smooth_camera_position();
         fromPos = camA->position;
         toPos = *gObjectTypeTable[camA->targetIndex].v;
         calcAnglesToTarget(&fromPos.x, &toPos.x, &camA->targetAngles.x);
@@ -79,7 +79,7 @@ void dispatch_camera_update(void)
     case 3:
         apply_camera_offset();
         camB = &gScriptQueueState;
-        func_802D27D0();
+        smooth_camera_position();
         fromPos = camB->position;
         toPos = *gObjectTypeTable[camB->targetIndex].v;
         calcAnglesToTarget(&fromPos.x, &toPos.x, &camB->targetAngles.x);

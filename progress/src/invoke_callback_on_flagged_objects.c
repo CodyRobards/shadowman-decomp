@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,19 +11,25 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void invoke_callback_on_flagged_objects(void *arg0, s32 arg1, M2C_UNK (*arg2)(void *)) {
-    void *temp_s0;
-    void *var_a0;
+/**
+ * Walks a linked list of objects (next pointer at +0x00) and calls
+ * `callback` on each object whose flag word at +0x18 shares any bit with
+ * `flagMask`. The next pointer is saved before the callback runs, so a
+ * callback may safely unlink its object. Used by the flagged-object
+ * dispatchers (menu, sounds, model activation) over the object lists.
+ */
+void invoke_callback_on_flagged_objects(void *firstObject, s32 flagMask, M2C_UNK (*callback)(void *)) {
+    FlaggedCallbackObject *nextObject;
+    FlaggedCallbackObject *currentObject;
 
-    var_a0 = arg0;
-    if (var_a0 != NULL) {
+    currentObject = (FlaggedCallbackObject *)firstObject;
+    if (currentObject != NULL) {
         do {
-            temp_s0 = M2C_FIELD(var_a0, void **, 0);
-            if (M2C_FIELD(var_a0, s32 *, 0x18) & arg1) {
-                arg2(var_a0);
+            nextObject = currentObject->next;
+            if (currentObject->flags & flagMask) {
+                callback(currentObject);
             }
-            var_a0 = temp_s0;
-        } while (var_a0 != NULL);
+            currentObject = nextObject;
+        } while (currentObject != NULL);
     }
 }
-

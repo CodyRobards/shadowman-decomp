@@ -8,7 +8,7 @@ typedef struct {
 /* Parent effect object (0x74 bytes): the anchor its child particles orbit
  * while it waits, and the sprite that fades once it wakes up.
  *   0x00 pos        world position
- *   0x0C intensity  magnitude handed to func_80260AF0
+ *   0x0C intensity  magnitude handed to trigger_effect_activation_sound
  *   0x28 phase      advanced every frame, faster once active
  *   0x44 children   child particles ticked below
  *   0x4C size       sprite size, shrinks once active
@@ -35,14 +35,14 @@ extern EffectClock gEffectState;
 extern S_D_80075568_Layout gCamera;
 extern EffectFrame *gLoadedObject;
 s32 spawnSprite(f32, f32, f32, f32, f32, f32, s32, s32, s32, s32, EffectFrame *);
-void func_80260AF0(EffectObject *, s32);
+void trigger_effect_activation_sound(EffectObject *, s32);
 EffectFrame *acquireObject(s32);
 void update_effect_child_particle(void *, EffectObject *);
 
 /**
  * Updates a parent effect for one frame. While it waits it advances its phase
  * and counts down; as soon as the camera is within 80 units it calls
- * func_80260AF0 (its sound plus camera motion), starts an 80-second life and
+ * trigger_effect_activation_sound (its sound plus camera motion), starts an 80-second life and
  * turns active, where it shrinks and fades instead. It then ticks every child
  * particle in its list and, while object 0x17's frames are loaded, draws its
  * own sprite quad scaled and faded by the life it has left.
@@ -66,7 +66,7 @@ void update_effect_parent(EffectObject *effect)
         toCamera.y = effect->pos.y - gCamera.pos.y;
         toCamera.z = effect->pos.z - gCamera.pos.z;
         if (toCamera.x * toCamera.x + toCamera.y * toCamera.y + toCamera.z * toCamera.z < 6400.0f) {
-            func_80260AF0(effect, effect->intensity);
+            trigger_effect_activation_sound(effect, effect->intensity);
             effect->remaining = effect->lifetime = 80.0f;
             effect->state++;
         }

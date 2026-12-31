@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8006A4C0;
+extern void *gFreeObjectList;
 
 void free_object(void *arg0) {
     void *temp_v1;
 
-    temp_v1 = D_8006A4C0;
-    D_8006A4C0 = arg0;
+    temp_v1 = gFreeObjectList;
+    gFreeObjectList = arg0;
     M2C_FIELD(arg0, void **, 0x88) = temp_v1;
 }
 

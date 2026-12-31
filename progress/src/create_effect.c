@@ -40,13 +40,13 @@ f32 randomScaled(f32);
 void buildRotationMatrix(Vec3 *, Matrix);
 s32 testFlag(s32);
 Effect *spawn_particle_with_sound(Vec3 *, f32);
-Effect *func_8029D29C(Vec3 *);
+Effect *spawn_static_particle(Vec3 *);
 Effect *spawn_rising_particle(Vec3 *, Vec3 *);
 Effect *spawnLight(Vec3 *, f32, u8, u8, u8, s32);
 Effect *spawn_random_lifetime_particle(Vec3 *);
 Effect *spawn_velocity_effect_particle(Vec3 *, Vec3 *, f32, f32);
 Effect *spawn_particle_with_base_velocity(Vec3 *, f32, s32);
-Effect *func_802A51A8(Vec3 *, Vec3 *);
+Effect *spawn_tinted_velocity_particle(Vec3 *, Vec3 *);
 inline static void transform(Vec3 *out, const Vec3 *in, Matrix matrix)
 {
   out->x = ((in->x * matrix[0][0]) + (in->y * matrix[0][1])) + (in->z * matrix[0][2]);
@@ -99,7 +99,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       break;
 
     case 1:
-      effect = func_8029D29C(&pos);
+      effect = spawn_static_particle(&pos);
       break;
 
     case 4:
@@ -194,7 +194,7 @@ s32 create_effect(EffectInput *input, u32 effectKind)
       buildRotationMatrix(&angles, matrix);
       transform(&dir, &baseDir, matrix);
       scale(&dir, 12.0f);
-      effect = func_802A51A8(&pos, &dir);
+      effect = spawn_tinted_velocity_particle(&pos, &dir);
       break;
     }
 

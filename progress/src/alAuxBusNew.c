@@ -1,5 +1,3 @@
-/* identical to alAuxBusNew in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,10 +15,14 @@ s32 init_filter();
 extern s32 D_00110B40;
 extern s32 D_00110C1C;
 
-void alAuxBusNew(void *arg0, s32 arg1, s32 arg2) {
-    init_filter(arg0, &D_00110B40, &D_00110C1C, 6);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/**
+ * Initialises an ALAuxBus (libultra aux bus): sets its ALFilter header to the aux-bus pull/param
+ * handlers with type 6 (AL_AUXBUS), zeroes the source count, and records the caller-supplied source
+ * array and its capacity (maxSources). new_audio_synth creates the synth's aux bus with this.
+ */
+void alAuxBusNew(void *auxBus, void *sources, s32 maxSources) {
+    init_filter(auxBus, &D_00110B40, &D_00110C1C, 6);
+    M2C_FIELD(auxBus, s32 *, 0x14) = 0;
+    M2C_FIELD(auxBus, s32 *, 0x18) = maxSources;
+    M2C_FIELD(auxBus, s32 *, 0x1C) = sources;
 }
-

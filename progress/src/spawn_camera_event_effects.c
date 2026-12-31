@@ -13,11 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK spawn_effect_once(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_802C3E08();                                /* extern */
+s32 camera_event_allowed_in_current_level();                                /* extern */
 extern s32 gCameraEventFlags;
 
+/**
+ * When camera-event flag bit 3 (value 8) is set and the current level allows camera events, spawns the
+ * kind-8 one-off particle effect in camera-motion slots 9, 13, 16 and 20. Called from the camera
+ * snap/alignment paths.
+ */
 void spawn_camera_event_effects(void) {
-    if ((gCameraEventFlags & 8) && (func_802C3E08() != 0)) {
+    if ((gCameraEventFlags & 8) && (camera_event_allowed_in_current_level() != 0)) {
         spawn_effect_once(8, 9);
         spawn_effect_once(8, 0xD);
         spawn_effect_once(8, 0x10);

@@ -24,17 +24,17 @@ void pack_real_array_into_complex_128(s32 destPairs, s32 sourceSamples) {
     s16 nextIndex;
     s16 i;
     s32 byteOffset;
-    void *entry;
+    void *destEntry;
 
     i = 0;
     do {
         byteOffset = i * 8;
-        entry = byteOffset + destPairs;
+        destEntry = byteOffset + destPairs;
         oddSample = ((0xFF - (i * 2)) * 4) + sourceSamples;
         evenSample = *(f32 *)(byteOffset + sourceSamples);
         nextIndex = i + 1;
         i = nextIndex;
-        M2C_FIELD(entry, f32 *, 0) = evenSample;
-        M2C_FIELD(entry, f32 *, 4) = (f32) *oddSample;
+        M2C_FIELD(destEntry, f32 *, 0) = evenSample;
+        M2C_FIELD(destEntry, f32 *, 4) = (f32) *oddSample;
     } while (nextIndex < 0x80);
 }

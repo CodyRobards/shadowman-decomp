@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8025D79C(s32);                         /* extern */
+M2C_UNK activate_object_and_reset_entity_pool(s32);                         /* extern */
 
 void *func_802D43C4(const void *arg0) {
-    func_8025D79C(M2C_FIELD(arg0, const s32 *, 4));
+    activate_object_and_reset_entity_pool(M2C_FIELD(arg0, const s32 *, 4));
     return arg0 + 8;
 }
 

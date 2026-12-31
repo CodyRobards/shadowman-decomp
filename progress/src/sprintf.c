@@ -15,15 +15,20 @@ typedef s32 M2C_UNK32;
 s32 vformat();
 extern char D_118728[];
 
-s32 sprintf(s32 arg0, s32 arg1, ...) {
+/**
+ * Formats the variadic arguments into buffer per the format string by calling vformat with routine
+ * D_118728 as its output callback, NUL-terminates at buffer[length] when the result is non-negative,
+ * and returns the character count (or vformat's negative result).
+ */
+s32 sprintf(s32 buffer, s32 format, ...) {
     char *__repair_ap;
-    s32 temp_v0;
+    s32 length;
 
-    __repair_ap = (char *) __builtin_next_arg(arg1);
-    temp_v0 = vformat(D_118728, arg0, arg1, __repair_ap);
-    if (temp_v0 >= 0) {
-        *(s8 *)(arg0 + temp_v0) = 0;
+    __repair_ap = (char *) __builtin_next_arg(format);
+    length = vformat(D_118728, buffer, format, __repair_ap);
+    if (length >= 0) {
+        *(s8 *)(buffer + length) = 0;
     }
-    return temp_v0;
+    return length;
 }
 

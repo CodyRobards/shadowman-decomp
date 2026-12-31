@@ -17,7 +17,7 @@ extern P8026EA40 *gCurrentLevel;
 extern s32 gActiveModelId;
 extern u8 gCameraMotion[];
 extern s32 gCameraSnapFrames;
-s32 func_8026E9E0(void);
+s32 is_level_zero_alternate_route_enabled(void);
 void call_effect_channel_handler(s32, s32);
 void start_screen_fade(s32, s32, s32, s32, s32);
 void reset_level_entry_flags(void);
@@ -41,7 +41,7 @@ void clear_level_transition_state(void);
  */
 void setup_level_scene(void) {
     if (gLevelStartInfo[gLevelId].b == 1) {
-        if (func_8026E9E0() != 0) {
+        if (is_level_zero_alternate_route_enabled() != 0) {
             call_effect_channel_handler(1, 0x1388);
             gNextLevelId = 4;
             gAreaId = 0x13;

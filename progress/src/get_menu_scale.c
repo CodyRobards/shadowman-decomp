@@ -12,20 +12,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void get_menu_scale(void *arg0, s16 arg1, f32 *arg2, f32 *arg3) {
-    f32 temp_fv0;
-    f32 temp_fv0f;
+/**
+ * Computes the menu text scale and writes the same value to both scaleX and scaleY. When the menu
+ * state's flags at +0x36 have bit 0x100 set and scaleInput is non-zero, the scale is scaleInput
+ * multiplied by a ROM constant plus another ROM constant; otherwise it is a fixed ROM default scale.
+ * Callers (draw_menu_text, draw_status_screen, etc.) pass the menu state and its +0x38 s16 value.
+ */
+void get_menu_scale(void *menuState, s16 scaleInput, f32 *scaleX, f32 *scaleY) {
+    f32 defaultScale;
+    f32 scaledValue;
 
-    if ((M2C_FIELD(arg0, u16 *, 0x36) & 0x100)) {
-        if ((arg1 != 0)) {
-            temp_fv0f = ((f32) arg1 * *(f32 *)0x201E1C) + *(f32 *)0x201E20;
-            *arg2 = temp_fv0f;
-            *arg3 = temp_fv0f;
+    if ((M2C_FIELD(menuState, u16 *, 0x36) & 0x100)) {
+        if ((scaleInput != 0)) {
+            scaledValue = ((f32) scaleInput * *(f32 *)0x201E1C) + *(f32 *)0x201E20;
+            *scaleX = scaledValue;
+            *scaleY = scaledValue;
             return;
         }
     }
-    temp_fv0 = *(f32 *)0x201E24;
-    *arg3 = temp_fv0;
-    *arg2 = temp_fv0;
+    defaultScale = *(f32 *)0x201E24;
+    *scaleY = defaultScale;
+    *scaleX = defaultScale;
 }
 

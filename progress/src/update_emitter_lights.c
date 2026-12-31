@@ -1,6 +1,6 @@
 /* Light-pool entry (0x5C bytes in gEntityPool): `type` selects a handler in
  * emit_entity_pool_lights's switch (type 6 = steady point light, drawn by
- * func_80237514/accumulate_light_shades when `frameStamp` is the current
+ * accumulate_visible_pool_light/accumulate_light_shades when `frameStamp` is the current
  * frame). `rangeSq` is the squared falloff range accumulate_light_shades
  * compares against squared distances. `brightness` (+0x18) is the level the
  * flickering light types animate between their min/max fields. */

@@ -16,17 +16,22 @@ void *allocate_audio_message_buffer();                              /* extern */
 M2C_UNK sendMessage(M2C_UNK *, void *, M2C_UNK);  /* extern */
 extern M2C_UNK gAudioMesgQueue;
 
-void stop_sound_voice(s32 arg0) {
-    void *temp_v0;
+/**
+ * Asks the audio thread to stop a voice: unless voiceId is -1 (no voice), spins until a buffer is free
+ * in the audio message pool, fills it with type 5 / sub-command 2 / the voice id byte, and sends it
+ * (blocking) on gAudioMesgQueue.
+ */
+void stop_sound_voice(s32 voiceId) {
+    void *message;
 
-    if (arg0 != -1) {
+    if (voiceId != -1) {
         do {
-            temp_v0 = allocate_audio_message_buffer();
-        } while (temp_v0 == NULL);
-        M2C_FIELD(temp_v0, s32 *, 0) = 5;
-        M2C_FIELD(temp_v0, s32 *, 4) = 2;
-        M2C_FIELD(temp_v0, s8 *, 8) = arg0;
-        sendMessage(&gAudioMesgQueue, temp_v0, 1);
+            message = allocate_audio_message_buffer();
+        } while (message == NULL);
+        M2C_FIELD(message, s32 *, 0) = 5;
+        M2C_FIELD(message, s32 *, 4) = 2;
+        M2C_FIELD(message, s8 *, 8) = voiceId;
+        sendMessage(&gAudioMesgQueue, message, 1);
     }
 }
 

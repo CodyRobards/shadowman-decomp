@@ -188,3 +188,15 @@ typedef struct {
     u8 pad20[4];
     s16 modelId;
 } ObjectSpawnTaskRecord;
+
+/* One object in the flagged-callback lists walked by
+ * invoke_callback_on_flagged_objects: next object at +0x00 (NULL ends the
+ * list) and a flag word at +0x18; the callback runs on an object when its
+ * flags share any bit with the caller's mask. Callers pass the list's
+ * first object. */
+typedef struct FlaggedCallbackObject FlaggedCallbackObject;
+struct FlaggedCallbackObject {
+    FlaggedCallbackObject *next;
+    u8 pad04[0x14];
+    s32 flags;
+};
