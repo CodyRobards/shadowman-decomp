@@ -53,10 +53,10 @@ s32 get_node_count(void);
 void commit_actor_attack(s32);
 void advance_actor_node_sequence(u8);
 void record_actor_aim_points(Vec, Vec, f32);
-u16 func_80276148(void);
+u16 get_actor_weapon_stat_decile(void);
 f32 get_actor_yaw_difference(void);
 f32 func_80272214(f32);
-s32 func_8026EFD4(void);
+s32 try_commit_attack_5_if_off_target(void);
 
 static inline void setDest(s16 node) {
     s32 index = node;
@@ -166,7 +166,7 @@ void func_802705B8(s32 arg0) {
     if (gSavedActorTimer == 0.0f) {
         gActor->unk44 |= 0x40000000;
     }
-    if (func_80276148() == 0) {
+    if (get_actor_weapon_stat_decile() == 0) {
         actor_enter_state_3();
         return;
     }
@@ -194,12 +194,12 @@ void func_802705B8(s32 arg0) {
     }
     if (gSavedActorTimer > 0.0f) {
         gActor->unk44 &= ~0x40000000;
-        if (func_80276148() != 9 && func_80276148() >= 7 && !(gActor->unk48 & 0x800) && gActor->unk4F == 0 &&
+        if (get_actor_weapon_stat_decile() != 9 && get_actor_weapon_stat_decile() >= 7 && !(gActor->unk48 & 0x800) && gActor->unk4F == 0 &&
             (randomNext() & 0x7F) > 60) {
             gActor->unk4F = (randomNext() & 3) + 2;
             gActor->unk18 = gActor->unk22 = gCameraGoalNode;
         }
-        if (func_80276148() != 9) {
+        if (get_actor_weapon_stat_decile() != 9) {
             if (gActor->unkC != 0) {
                 gActor->unk10 = gActor->unkC;
                 return;
@@ -212,27 +212,27 @@ void func_802705B8(s32 arg0) {
     }
     gActor->unk44 &= ~0x40;
     gActor->unk3C = 4;
-    if (func_80276148() == 1) {
+    if (get_actor_weapon_stat_decile() == 1) {
         angle = get_actor_yaw_difference();
         if (func_80272214(1000.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
             actor_enter_state_3();
             return;
         }
     }
-    if (func_80276148() == 2) {
+    if (get_actor_weapon_stat_decile() == 2) {
         angle = get_actor_yaw_difference();
         if (func_80272214(1500.0f) == -1.0f || angle < D_8007B00C || angle > gAimYawFarLimit) {
             actor_enter_state_3();
             return;
         }
     }
-    if (func_80276148() == 3) {
+    if (get_actor_weapon_stat_decile() == 3) {
         if (func_80272214(1500.0f) == -1.0f) {
             actor_enter_state_3();
             return;
         }
     }
-    if (func_80276148() == 4) {
+    if (get_actor_weapon_stat_decile() == 4) {
         if (func_80272214(3000.0f) == -1.0f) {
             actor_enter_state_3();
             return;
@@ -240,5 +240,5 @@ void func_802705B8(s32 arg0) {
     }
     gActor->unk4F = 0;
     commit_actor_attack((u8)arg0);
-    func_8026EFD4();
+    try_commit_attack_5_if_off_target();
 }

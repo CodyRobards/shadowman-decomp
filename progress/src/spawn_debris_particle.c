@@ -1,20 +1,29 @@
 typedef struct { s32 w[3]; } Words3;
-void *spawn_particle(s32, s32, void *);
+void *spawn_particle(void *, void *, void *);
 extern char D_80036C60[];
-void *spawn_debris_particle(s32 arg0, s32 arg1, s32 arg2, s32 arg3, Words3 *arg4, Words3 *arg5, f32 arg6, f32 arg7)
+
+/**
+ * Spawns a debris particle from the D_80036C60 template at the given
+ * position/velocity and configures it as a tumbling debris chunk:
+ * texture, rotation triple, spin triple, scale, and life (stored as
+ * both duration and life). State and frame are reset to 0. The second
+ * argument is unused by this function (callers still pass a value).
+ * Returns the particle, or NULL when the free pool was empty.
+ */
+void *spawn_debris_particle(s32 texture, s32 unused, void *position, void *velocity, Words3 *rotation, Words3 *spin, f32 scale, f32 life)
 {
-  Words3 *temp_v0;
-  temp_v0 = spawn_particle(arg2, arg3, D_80036C60);
-  if (temp_v0 != NULL)
+  Words3 *particle;
+  particle = spawn_particle(position, velocity, D_80036C60);
+  if (particle != NULL)
   {
-    *(s32 *)((char *) temp_v0 + 0x6C) = arg0;
-    *(Words3 *)((char *) temp_v0 + 0x24) = *arg4;
-    *(Words3 *)((char *) temp_v0 + 0x30) = *arg5;
-    *(f32 *)((char *) temp_v0 + 0x4C) = arg6;
-    *(f32 *)((char *) temp_v0 + 0x50) = arg7;
-    *(f32 *)((char *) temp_v0 + 0x54) = arg7;
-    *(s8 *)((char *) temp_v0 + 0x73) = 0;
-    *(s32 *)((char *) temp_v0 + 0x58) = 0;
+    *(s32 *)((char *) particle + 0x6C) = texture;
+    *(Words3 *)((char *) particle + 0x24) = *rotation;
+    *(Words3 *)((char *) particle + 0x30) = *spin;
+    *(f32 *)((char *) particle + 0x4C) = scale;
+    *(f32 *)((char *) particle + 0x50) = life;
+    *(f32 *)((char *) particle + 0x54) = life;
+    *(s8 *)((char *) particle + 0x73) = 0;
+    *(s32 *)((char *) particle + 0x58) = 0;
   }
-  return temp_v0;
+  return particle;
 }

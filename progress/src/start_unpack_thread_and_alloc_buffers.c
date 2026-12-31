@@ -18,15 +18,24 @@ M2C_UNK create_thread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK D_100560;
 extern M2C_UNK D_104500;
 extern s32 gCompressedChunkBuffer;
-extern s32 D_8004ADDC;
+extern s32 gDecompressedChunkBuffer;
 extern s32 gSharedChunkTable;
 extern s32 gUnpackStateBuffer;
 
-void func_80104460(void) {
+/**
+ * Boot-time setup for archive-entry unpacking, called during startup before the audio system starts.
+ * Points every asset archive descriptor at its ROM blob (init_asset_archives), starts the entry-unpack
+ * loader thread (entry point &D_104500 = entry_unpack_loader_loop at 0x80104500, thread id 2, priority
+ * 0x75, 0x200-word stack; the D_ symbol must stay because the relocation compares by that name), then
+ * allocates the shared zeroed buffers used by that thread and the chunked-stream reader:
+ * gCompressedChunkBuffer and gDecompressedChunkBuffer (0x4200 each, 32-byte aligned),
+ * gUnpackStateBuffer (0x314, 1
+ */
+void start_unpack_thread_and_alloc_buffers(void) {
     init_asset_archives();
     create_thread(&D_104500, 0x200, 0x75, 2);
     gCompressedChunkBuffer = allocZeroedBlock(0x4200, 5, &D_100560);
-    D_8004ADDC = allocZeroedBlock(0x4200, 5, &D_100560);
+    gDecompressedChunkBuffer = allocZeroedBlock(0x4200, 5, &D_100560);
     gUnpackStateBuffer = allocZeroedBlock(0x314, 4, &D_100560);
     gSharedChunkTable = allocZeroedBlock(0x800, 4, &D_100560);
 }

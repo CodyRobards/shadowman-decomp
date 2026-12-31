@@ -33,7 +33,7 @@ s32 set_state_if_anim_done(u8);                              /* extern */
 M2C_UNK resolve_melee_hits(void *);                      /* extern */
 s32 check_point_in_active_model_box(void *);                          /* extern */
 M2C_UNK func_8027368C(void *);                      /* extern */
-u16 func_80276148(void);                             /* extern */
+u16 get_actor_weapon_stat_decile(void);                             /* extern */
 M2C_UNK func_802763B4(s32);                         /* extern */
 M2C_UNK draw_actor_model_type35();                            /* extern */
 M2C_UNK draw_detached_slot0_actor();                            /* extern */
@@ -207,7 +207,7 @@ void func_80276424(Obj *arg0) {
                     }
                     gActor->m48 &= ~0x100000;
                     if (a->m71 == gSceneObjectId || (a->m78 |= 8) != 0
-                        || (gActor->m48 |= 0x100000, func_80276148() == 9)) {
+                        || (gActor->m48 |= 0x100000, get_actor_weapon_stat_decile() == 9)) {
                         fn();
                     }
                     gActor->m48 &= ~0x80000;

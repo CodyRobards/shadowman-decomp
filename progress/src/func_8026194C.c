@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8010BC54(f32 *, u16, s32, s16);            /* extern */
+s32 spawn_task_at_position(f32 *, u16, s32, s16);            /* extern */
 
 s32 func_8026194C(void *arg0, s32 arg1) {
     f32 sp10[3];
@@ -20,6 +20,6 @@ s32 func_8026194C(void *arg0, s32 arg1) {
     sp10[0] = M2C_FIELD(arg0, f32 *, 4);
     sp10[1] = M2C_FIELD(arg0, f32 *, 8);
     sp10[2] = M2C_FIELD(arg0, f32 *, 0xC);
-    return (func_8010BC54(sp10, *M2C_FIELD(arg0, u16 **, 0), arg1 & 0xFFFF, M2C_FIELD(arg0, s16 *, 0x24)) & 0xFF) != 0;
+    return (spawn_task_at_position(sp10, *M2C_FIELD(arg0, u16 **, 0), arg1 & 0xFFFF, M2C_FIELD(arg0, s16 *, 0x24)) & 0xFF) != 0;
 }
 

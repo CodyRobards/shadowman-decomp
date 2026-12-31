@@ -19,6 +19,11 @@ extern s32 gTextLineQueueCurrentIndex;
 /* Queues the next wrapped line: advances the current-line ring index,
  * remembers the previously drawn index, bumps the draw index, then fills
  * the new slot (text, node, char offset 0) and its wrapped length. */
+/**
+ * Advances the 4-slot text-line ring buffers and queues one wrapped line: fills the new current slot
+ * with the given text and node, char offset 0, and the wrapped length computed by
+ * find_wrapped_text_line_length.
+ */
 void queue_next_text_line(TextLineNode *node, u8 *text) {
     s32 previousDrawIndex;
     gTextLineQueueCurrentIndex = (gTextLineQueueCurrentIndex + 1) % 4;

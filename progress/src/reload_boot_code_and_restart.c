@@ -2,32 +2,38 @@ extern void __osDisableInt(void);
 extern void osViBlack(s32);
 extern s32 D_80300000;
 
+/**
+ * Restart path for the exception handler (handle_unexpected_exception): blacks the screen for a
+ * million iterations, disables interrupts, then copies 0x4000 words (64 KB) of boot code from
+ * cartridge ROM at 0xB0001000 into RDRAM at 0x80300000, waiting for the PI DMA status register
+ * (0xA4600010) to idle before each word, and finally jumps to the reloaded boot code at 0x80300000.
+ */
 void reload_boot_code_and_restart(void) {
-    s32 *var_a1;
-    s32 *var_v1;
-    s32 temp_v0;
-    s32 var_s0;
-    s32 var_s0_2;
-    volatile s32 *poll;
+    s32 *romSource;
+    s32 *ramDest;
+    s32 word;
+    s32 delayCount;
+    s32 copyCount;
+    volatile s32 *piStatus;
     
 
-    var_s0 = 0;
+    delayCount = 0;
     do {
         osViBlack(1);
-        var_s0 += 1;
-    } while (var_s0 < 0xF4240);
-    var_s0_2 = 0;
+        delayCount += 1;
+    } while (delayCount < 0xF4240);
+    copyCount = 0;
     __osDisableInt();
-    var_a1 = (s32 *)0xB0001000;
-    var_v1 = (s32 *)0x80300000;
-    poll = (volatile s32 *)0xA4600010;
+    romSource = (s32 *)0xB0001000;
+    ramDest = (s32 *)0x80300000;
+    piStatus = (volatile s32 *)0xA4600010;
     do {
-        while (*poll & 3) {}
-        temp_v0 = *var_a1;
-        var_a1 += 1;
-        var_s0_2 += 1;
-        *var_v1 = temp_v0;
-        var_v1 += 1;
-    } while (var_s0_2 < 0x4000);
+        while (*piStatus & 3) {}
+        word = *romSource;
+        romSource += 1;
+        copyCount += 1;
+        *ramDest = word;
+        ramDest += 1;
+    } while (copyCount < 0x4000);
     __asm__("lui $4, 0x8030\n\tjalr $4\n\tnop");
 }

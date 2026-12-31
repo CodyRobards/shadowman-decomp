@@ -11,7 +11,7 @@ M2C_UNK copy_body_position_to_actor();
 M2C_UNK func_80273898();
 f32 find_ground_height(CameraVec, f32, f32);
 M2C_UNK actor_enter_state_3(void);
-s32 func_80276148();
+s32 get_actor_weapon_stat_decile();
 extern CameraProfile gWeaponInfo[];
 extern s32 gTraceActive;
 extern void *gBody;
@@ -83,7 +83,7 @@ void move_actor(f32 dx, f32 dy, f32 dz, s32 animFlags) {
             ((PtrRec_D_8006A4FC *) gBody)->f14 = 0;
             ((PtrRec_D_8006A4FC *) gBody)->f10 = 0;
             if ((M2C_FIELD(gActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gActor, s32 *, 0x44) & 0x20000)) {
-                if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
+                if ((u32) (get_actor_weapon_stat_decile() & 0xFFFF) >= 6U) {
                     M2C_FIELD(gActor, u16 *, 0x22) = (u16) gCameraGoalNode;
                     M2C_FIELD(gActor, u16 *, 0x18) = (u16) gCameraGoalNode;
                     M2C_FIELD(gActor, s8 *, 0x4F) = 4;
@@ -121,7 +121,7 @@ block_28: {
                 ((PtrRec_D_8006A4FC *) gBody)->f14 = zero;
                 ((PtrRec_D_8006A4FC *) gBody)->f10 = zero;
                 if ((M2C_FIELD(gActor, s16 *, 0x5A) > 0) && (M2C_FIELD(gActor, s8 *, 0x4C) == 0) && (M2C_FIELD(gActor, s32 *, 0x44) & 0x20000)) {
-                    if ((u32) (func_80276148() & 0xFFFF) >= 6U) {
+                    if ((u32) (get_actor_weapon_stat_decile() & 0xFFFF) >= 6U) {
                         M2C_FIELD(gActor, u16 *, 0x22) = (u16) gCameraGoalNode;
                         M2C_FIELD(gActor, u16 *, 0x18) = (u16) gCameraGoalNode;
                         M2C_FIELD(gActor, s8 *, 0x4F) = 4;

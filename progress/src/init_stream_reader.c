@@ -1,6 +1,6 @@
 extern ChunkedStream gChunkedStreamReader;
 extern s32 gCompressedChunkBuffer;
-extern s32 D_8004ADDC;
+extern s32 gDecompressedChunkBuffer;
 extern s32 gUnpackStateBuffer;
 s32 read_word(s32);
 s32 build_entry_chunk_table(s32 *, s32, void *);
@@ -19,7 +19,7 @@ s32 init_stream_reader(s32 *archive, s32 entryIndex) {
     stream->length = read_word(*archive + entryIndex * 0xC + 4);
     stream->flags = 1;
     stream->unpackState = gCompressedChunkBuffer;
-    stream->blockBuffer = (u8 *)(uintptr_t)D_8004ADDC;
+    stream->blockBuffer = (u8 *)(uintptr_t)gDecompressedChunkBuffer;
     stream->unpackScratch = gUnpackStateBuffer;
     stream->position = 0;
     stream->currentBlock = -1;

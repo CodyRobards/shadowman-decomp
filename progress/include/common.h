@@ -572,7 +572,7 @@ typedef struct {
 } ActorAdvanceEntry;
 
 /* ROM asset archive descriptor, one per archive blob in the cartridge ROM.
- * Initialised by init_asset_archives at startup (called from func_80104460
+ * Initialised by init_asset_archives at startup (called from start_unpack_thread_and_alloc_buffers
  * before the audio thread is created):
  *   base       cartridge ROM address (0xB0.../0xB1...) of the archive blob;
  *              loaders index it as base + entryId * 12 (see asset_length)
@@ -980,3 +980,10 @@ struct PaletteCycleSlot {
     s16 field08;
     s16 field0A;
 };
+
+/* 4x4 single-precision matrix, row-major (each row is four consecutive
+ * floats). transform_by_matrix_column reads column 0/1/2 plus the
+ * translation row, i.e. it applies the transposed matrix to a point. */
+typedef struct {
+    f32 m[4][4];
+} Matrix4f;

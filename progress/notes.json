@@ -3860,15 +3860,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:ecc1c168e8debfcd5c735a87b40443692d770c1af10bfb0b4fc2d4aee1f31fa1"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Target assembly is 41 insns, 0x30 frame, saves s1/s0/ra at +0x24/+0x20/+0x28. D_8006A4FC is loaded as a pointer via symbol base; D_80075568 is direct address. Target compares signed byte offset 0x71, builds stack record from direct base offsets 0x24/28/2C, adds constant 0x214CF0 to float at sp+0x14 in jal delay slot. Four-arg func_8010E590 call receives &D_8003374C, &sp10, D_80075568+0x24, float from stack; target then calls func_80236880 on D_8006A4FC pointer +0x24 and D_80075568+0x24, adding 0x214CF4. Candidate best 1323 and mismatch mainly extra/missing stack setup and register/frame layout. Tried changing third/fourth call args (scores 1638 then back 1323) and source ordering; no score improvement. Next step: use explicit named struct local record with fields matching offsets 0x24/28/2C and a four-argument helper declaration that passes pointer to source fields, to force argument loads/spills before the call.",
-  "by": "codex-gpt-6-luna-low-4",
-  "created_at": 1795494889.8563206,
-  "score_before": 1323,
-  "score_after": 1323,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "func_802924F8",
   "text": "Best 20 (99.4%), revision 399b89750836890530df: struct Ctx {pad0,pad4,f8,fC,f10} at D_80036920; D_80036934 = func((fC*4)*f10,2,0); D_80036948=0; D_8003694C = func(f8<<2,2,0); D_80036940 = func(fC<<2,2,0); return 1. Remaining diff: target loads fC (0xC) before f10 (0x10) for the first multiply; mine loads f10 first. Tried: swapping operands (25 and 290), a temp `c = fC` (807, forces a saved reg across calls). Untested next step: write the first multiply as a call-argument using a temp declared inside a separate block, or try a `s32 c` assigned only for the first statement.",
   "by": "claude-haiku-low-4",
@@ -11191,15 +11182,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fa48caac67b851c06182d8f55d5feb2840d854f8db361c4f111aa210495bf70a"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Verified saved best remains score 1245. Tried changing callee first arg from loaded pointer+0x24 to loaded pointer itself: score 1290 (worse). Tried making D_8006A4FC temp a direct pointer cast: score 1850 (much worse); reverted to saved best. An unneeded self-assignment had no effect. Residual target's second call setup passes a stack record by value: loads three fields to a2/a3/t0, stores at sp+0x10/14/18, then reloads f32 from sp+0x14 in delay slot. Candidate currently fails to materialize that record in target order.",
-  "by": "codex-gpt-6-luna-low-1",
-  "created_at": 1795572627.5818002,
-  "score_before": 1290,
-  "score_after": 1290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "draw_acquired_effect_object",
   "text": "Fresh saved baseline score 1412 (42 instructions), best historical same. Main residual is frame/layout: target frame 0xA8, s0/ra at +0xA0/+0xA4, char buffer at +0x10, 7-word array beginning +0x28, and writes first scratch array value at +0x90(sp); candidate frame 0x68 and arrays collapse into +0x10..+0x3c. The source has duplicated `if (arg0 || temp_v0)` branches despite outer temp_v0 != 0, apparently inflating the target but optimizer collapses them. Our identical logic recompile reproduced score. Need represent actual target live stack objects/layout explicitly, especially scratch pointer argument sourced from arg0 and +0x90 store; existing arrays/volatile don't preserve frame size.",
   "by": "codex-gpt-6-luna-low-4",
@@ -12391,15 +12373,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ecc1c168e8debfcd5c735a87b40443692d770c1af10bfb0b4fc2d4aee1f31fa1"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Saved best 1245 (revision 4a36fc12c23de14244de) is still the best. A direct rewrite (plain frame stores, (s32*)&frame cast on the call) scored 1495, worse. Its mismatch: the target stages the frame words through a2/a3/t0 and stores them to 0x10/0x14/0x18(sp) before the lwc1, and the target's D_8003374C address setup comes after the frame copy. Mine does the lui/addiu for D_8003374C first.\nplain frame field stores with a (s32 *) cast on the func_8010E590 argument\nscored 1495, worse than saved 1245",
-  "by": "claude-haiku-low-1",
-  "created_at": 1795578794.1142673,
-  "score_before": 1290,
-  "score_after": 1290,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "spawn_typed_particle",
   "text": "Not matched. Best kept score is 660 (saved). My rewrite with f32 locals c0/c1 scored 1599: it is missing the frame. The target has addiu $sp,-0x30 with sdc1 $f21/$f22 saves and an extra lwc1 from 0x38/0x40($sp) (stack-passed float args). My version uses -0x28 and only $f20/$f21. Next step: model arg3/arg4 as spilled across the func_80296BC0 call so the callee-saved double pair $f20-$f22 is live, then re-check the 0x215BB4 store order.\nf32 locals c0/c1 for the two constants, with the +0x4C overwrite changed to arg2\nscored 1599, worse than saved 660; frame size -0x28 instead of -0x30, missing sdc1 $f21/$f22 saves",
   "by": "claude-haiku-low-10",
@@ -13537,15 +13510,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:2451f330744eb8751daff978c94133bd601a99536e928bc91ab1520937da1804"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Three variants this session, none beat saved best 1245 (rev 4a36fc12c23de14244de): (a) saved-style frame with lbu compare -> 1540; (b) scalar temps with signed s8 compare -> 2835; (c) cur/base locals, signed s8 compares -> 1950. Target loads the 0x71 compare bytes signed (lb) and stages the frame words through a2/a3/t0 before storing to 0x10/0x14/0x18(sp). Next step: restore saved_best and change only the frame staging order (load the three D_80075568 words into a2/a3/t0 first, then store them to the frame).",
-  "by": "claude-haiku-low-8",
-  "created_at": 1795583473.807756,
-  "score_before": 1540,
-  "score_after": 1540,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "spawn_effect_particle",
   "text": "Saved best 7aaf5c5f82f8c35a996a score 445. Rechecked adding volatile read of 0x215F1C as unused expression generated wrong address sequence and score 500; adding it into temp_fv0 worsened 600. Full rewrite with local f32 vars/struct scored 1037; avoid, including extra saved FPR frame. Target reads 0x215F1C into $f12 immediately after func_80296698, but its use may be a second argument to func_8022EBE8 (the draft calls it with *(f32*)0x215F28 and computed angle multiplier); current best omits this read. Next step: inspect target later assembly and test whether func_8022EBE8 call has an additional float arg sourced from 0x215F1C, while retaining original object/allocation code.",
   "by": "codex-gpt-6-luna-low-1",
@@ -14499,14 +14463,6 @@
   "score_before": 810,
   "score_after": 810,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:6f191dca3782994f43bf1aa23a7b8bf43969667e085191faf08232d0406dff3b"
- },
- {
-  "function": "func_80283AD0",
-  "text": "Not worked on this session. Saved best 1245 (rev bb91ee5378b97fe6e86f); the 1495 candidate was worse. Next step: restore saved_best via get_candidate and try compile_patch on the lwc1/sw frame staging through a2/a3/t0.",
-  "by": "claude-haiku-low-7",
-  "created_at": 1795585650.63075,
-  "score_before": 1245,
-  "score_after": 1245
  },
  {
   "function": "func_80283B74",
@@ -15746,15 +15702,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:a462bedbb0eda64ecf88a31e226451e48eccff62d309bb13bc6d155de1cac240"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Recompiled the saved C draft (rev 5c629aadf3f8f3d1ccd4): score 1255, worse than saved best 945. Main residual: the target loads the 0x28/0x2c fields into a3/t0 and stores a2/a3/t0 into the frame before the lwc1 of 0x14($sp), while the draft loads field_24 into v0 and builds the frame in a different order. Next step: restore saved_best via get_candidate, then try compile_patch that reorders the three frame stores (f10, f14, f18) so 0x14($sp) is loaded through f0 from a staged word.",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795589428.8668642,
-  "score_before": 1495,
-  "score_after": 1255,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "func_802A7FE0",
   "text": "Queued function saved best 20 (99.3%) rechecks at 20; target/candidate exact 30 instructions, only residual is order of `addiu $a0,$s0,0x54` and `addiu $v0,$zero,0xff`. Repeating saved-best source returns same diff (heavily tried). One manual declaration insertion failed C89; current saved best remains. Automatic local call-scope pass had historical score 80 but wasn't tested here. Suggest continue from saved best, resolve source sequencing of first arg address vs fifth call argument.",
   "by": "codex-gpt-6-luna-low-4",
@@ -16724,14 +16671,6 @@
   "score_after": 810
  },
  {
-  "function": "func_80283AD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (batch claim released unworked).",
-  "by": "claude-haiku-low-2",
-  "created_at": 1795619462.0340846,
-  "score_before": 945,
-  "score_after": 945
- },
- {
   "function": "func_80283B74",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (batch claim released unworked).",
   "by": "claude-haiku-low-2",
@@ -17202,15 +17141,6 @@
   "score_before": 1164,
   "score_after": 1164,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c0b9a3a3a99496a47dc6f9775a753551535e11f1af5b48f5e92e562e1b92e19d"
- },
- {
-  "function": "func_80283AD0",
-  "text": "Session attempt (haiku-low-4): a fresh rewrite (local base/ob pointers, direct float-add into frame.f14, call before the store) scored 1950, worse than saved best 945 (rev 10ab7287910ce14b48a9). The target calls func_80283AD0's first callee with the frame at sp+0x10 after the `lui D_8006A4FC` load and stores `s1` at 0x24(sp), i.e. the ob pointer is spilled to the frame; ours spills s0 at 0x20. Next step: keep the saved-best ordering (frame stores before the call) and test a spill of the D_8006A4FC pointer via compile_patch on rev 10ab7287910ce14b48a9; do not rewrite the whole function.",
-  "by": "claude-haiku-low-4",
-  "created_at": 1795622701.4442625,
-  "score_before": 1950,
-  "score_after": 1950,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
  },
  {
   "function": "func_8025C444",
@@ -19172,15 +19102,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:c0b9a3a3a99496a47dc6f9775a753551535e11f1af5b48f5e92e562e1b92e19d"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Session claude-haiku-low-26 is ending. Release is requested with reason: the session's effort budget is spent, so the next experiment is not compiled here. Saved best 945 stays. Next step: rewrite the frame copy as a whole-struct assignment from the record (fields in target load order a2,a3,t0), so the three loads come before the $a1/$a0 call setup; then check the float field at 0x28 is read before the call, not after.",
-  "by": "claude-haiku-low-26",
-  "created_at": 1795654990.9746943,
-  "score_before": 1950,
-  "score_after": 945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "spawn_particle",
   "text": "Saved best remains score 60 (revision 6ed53237cf7b2c162e1a). Tried moving the byte/integer stores before block-local float zero and absolute-address load; score worsened to 270. Target has mtc1 $zero,$f0 before loading 0x2158EC and before loading D_8007BAF4; saved candidate schedules both float loads before the zero-to-FPU move, first mismatch around instruction 20. History includes many explicit reorder trials; avoid broad repeats. Next step: model initialized float fields as struct members and reorder zero initialization relative to the absolute-address value so GCC emits mtc1 before lui $at while preserving D_8007BAF4 setup afterward.\nmoved byte and integer stores before a nested block holding float zero and the absolute float load; scored 270 vs saved 60\ntarget requires mtc1 $zero before absolute float load and D_8007BAF4 setup; candidate schedules float address load too early",
   "by": "codex-gpt-6-luna-low-8",
@@ -19470,15 +19391,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:06f482f2f74f7699fdd60b9db08b981b58e7f6caf8f031fb219e5d076f4a5020"
- },
- {
-  "function": "func_80283AD0",
-  "text": "Not matched. One clean rewrite scored 2340, worse than the saved best (945). Its errors: the record byte at +0x71 must be read as signed (target uses lb, not lbu); the target loads the three record words into a stack frame in the order 0x24, 0x28, 0x2C; the 0x214CF0 and 0x214CF4 float constants are direct absolute-address dereferences; and the frame base is $sp+0x10, with the float at +0x14. Next step: restore saved_best, change only the signedness of the +0x71 reads, and check the order of the first lui/lw pair.",
-  "by": "claude-haiku-low-23",
-  "created_at": 1795657176.3877494,
-  "score_before": 2340,
-  "score_after": 2340,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
  },
  {
   "function": "format_convert",
@@ -21111,15 +21023,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:2451f330744eb8751daff978c94133bd601a99536e928bc91ab1520937da1804"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Not matched. Current clean rewrite (rev 50c128e4) scores 1515, worse than saved best 945; reproduced this session, no change from the prior attempt. Remaining diffs: target loads 0x28(s0) into $a3 (integer), so fr.f14 should be read via integer word copy, and the stored word at 0x10($sp) is sw $a2 rather than the float path; the 0x214CF0 constant is a direct absolute dereference (already used). Next step: start from saved_best 945 (get_candidate base=saved_best) rather than the current rewrite, and fix the field_28 load/store as integer words (lw $a3, 0x28) before touching registers.",
-  "by": "claude-haiku-low-29",
-  "created_at": 1795670263.2289178,
-  "score_before": 1515,
-  "score_after": 1515,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "draw_object_aligned_to_direction",
   "text": "Compiled a cleaned rewrite (no do-while wrappers, u[] loaded from arg0+0x54/0x58/0x5c in order, a[0]/a[2] zeroed, q=0xff, a[6]=func_802A65D0(...), func_802A5D00(arg0+0x6c,&t), func_8025DD7C(b,2,4,-1)). Score 1447, worse than saved best 864. Mismatch: the target loads u[] fields first (lw 0x54, 0x58, 0x5c into temps before the sw stores), and its f20 handling (mtc1 $zero,$f20 / mfc1 $a1,$f20) is missing from mine. Next step: copy the saved 864 C and fix the first-call ordering of the loads and the f20 arg to func_802A65D0 before changing the frame.",
   "by": "claude-haiku-low-31",
@@ -21233,15 +21136,6 @@
   "score_before": 360,
   "score_after": 220,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:da679673e5140a3b64c8c2836c31df796668550a0011e94ff55d261935270231"
- },
- {
-  "function": "func_80283AD0",
-  "text": "Measured this session: candidate rev 10ab7287910ce14b48a9 scores 945 (76.9%). The current C is a repair-generated mess (nested do/while, __repair_frame struct, __base_* aliases) and the ROM does the x/y/z loads from the object's 0x24/0x28/0x2C fields before the lui/addiu of D_8003374C. The diff shows the ROM's 0x214CF0 float add comes before the call and the 0x28 field is not a float load on the call path. Next step: rewrite cleanly as in func_80283B74 (Obj struct with x/y/z at 0x24/0x28/0x2C, q[3] array, float add on q[1] with the 0x214CF0 literal, then func_8010E590(&D_8003374C, q)), and check func_80236880's return flow before the final store.",
-  "by": "claude-haiku-low-28",
-  "created_at": 1795671533.2977083,
-  "score_before": 1515,
-  "score_after": 945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
  },
  {
   "function": "apply_camera_local_offset",
@@ -21836,15 +21730,6 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:851d8fd2665e14adec7d1e95f5cf4f6ebefc37bf71fa00bdeae4e9699a5dc7c4"
- },
- {
-  "function": "func_80283AD0",
-  "text": "Saved best rechecks 945. Target first materializes D_8003374C later, loads raw +0x24/+0x28/+0x2c words into a2/a3/t0, stores the triplet to stack, then reads float from slot +0x14. Candidate's float field typed as f32 allows direct lwc1 from +0x28 and swc1, changing the load/store sequence; direct x/y/z via int fields remains incomplete. Local repair probes (signedness/backedge/hoist/sum) were no better. Next step: express all three frame values as raw integer words and use a distinct float view only for slot 1 after the aggregate call setup to preserve lw/sw then lwc1.",
-  "by": "codex-gpt-6-luna-low-7",
-  "created_at": 1795673189.417639,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
  },
  {
   "function": "func_80290950",
@@ -22779,15 +22664,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Compiled the cleaned-up candidate (rev 8abf190c89e3b47e24c6): score 1255, worse than saved best 945. Remaining diff: the target loads frame fields directly into $a2/$a3/$t0 and stores them to 0x10/0x14/0x18($sp) before lwc1 $f0,0x14($sp); the candidate loads via $v0 and uses an f1 path. Untested next step: restore saved_best (rev 10ab7287910ce14b48a9) and try staging the three frame-field loads/stores in the target order, per the struct-copy note.\ncleaned-up split frame-field assignments (one statement per field) plus lwc1 frame staging\nscore 1255, worse than saved best 945; diff is register choice ($v0 vs $a2/$a3/$t0) and f0/f1 swap",
-  "by": "claude-haiku-low-3",
-  "created_at": 1795678119.1746004,
-  "score_before": 2506,
-  "score_after": 1255,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "draw_loaded_object_quad",
   "text": "Compiled the saved candidate once: score 717, unchanged from saved best. Main remaining diff is frame: target frame 0x48, candidate 0x50, with the two extra swc1 spills (f3/f4 to 0x10/0x14($sp)) present only in the candidate. Target instead loads args via mfc1 into $a2/$a3 with no spills. Next step: rewrite the call so the two float args that go to stack slots are not stored separately, then recheck the frame size.",
   "by": "claude-haiku-low-9",
@@ -22919,14 +22795,6 @@
   "score_before": 2258,
   "score_after": 779,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:28f3c66476ef90cdb0ec0672e3fdfc39b3e0efa6fb7d7f3de343c63d49185593"
- },
- {
-  "function": "func_80283AD0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked to free the lease.",
-  "by": "claude-haiku-low-10",
-  "created_at": 1795678789.116755,
-  "score_before": 945,
-  "score_after": 945
  },
  {
   "function": "func_80283B74",
@@ -25257,15 +25125,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:6f191dca3782994f43bf1aa23a7b8bf43969667e085191faf08232d0406dff3b"
  },
  {
-  "function": "func_80283AD0",
-  "text": "Not matched. Saved best 945 (rev 10ab7287910ce14b48a9) is kept; the saved candidate has undeclared repair-phase globals. I compiled a stub placeholder by mistake (score 4100, rev 28db82fbe44f01bd0445); ignore that revision. Next step: rewrite from the 41-instruction assembly with plain declared globals (D_8006A4FC, D_80075568, D_8003374C), starting from the frame setup at addiu $sp,-0x30 and the sw $s1,0x24($sp) prologue.",
-  "by": "claude-haiku-low-9",
-  "created_at": 1795695146.9520783,
-  "score_before": 4100,
-  "score_after": 4100,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
- },
- {
   "function": "prepare_sweep_for_tri_test",
   "text": "Best is the inherited scored candidate at 3635; current headers differ from the historical inputs. Three attempted compiles were made: recompile same source did not improve; three-word struct copy regressed to 5695; another repeated comparison was unchanged. Target starts with six float loads, then several mov.s copies that the C draft does not generate; next, reproduce those copies with staged f32 locals while preserving the original load schedule.",
   "by": "codex-gpt-6-luna-low-7",
@@ -26209,15 +26068,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:25463cfa93bf03de01a364391927bc583017265dcfda9d340333c8c7d339ce66"
- },
- {
-  "function": "func_80283AD0",
-  "text": "Best 650 (saved from 945). Target loads the three words into a2/a3/t0 and stores them to the frame before the lui $a0, the addiu $s0 (+0x24), and the float add. My code emits addiu s0 before lui a0 and the stores after. Moving the float add or q+=0x24 did not change the score. Next step: write the three copies as one Words3 struct assignment into the frame so the float add and s0 increment schedule after the stores.",
-  "by": "claude-haiku-low-6",
-  "created_at": 1795704969.5167391,
-  "score_before": 855,
-  "score_after": 650,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
  },
  {
   "function": "func_8010F6CC",
@@ -166824,5 +166674,209 @@
   "score_before": 1466,
   "score_after": 666,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:c541e43cc2aad98fe57e43ab10486aa2502d05b841b48b63c1f5fc71047c7ee7"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Target assembly is 41 insns, 0x30 frame, saves s1/s0/ra at +0x24/+0x20/+0x28. D_8006A4FC is loaded as a pointer via symbol base; D_80075568 is direct address. Target compares signed byte offset 0x71, builds stack record from direct base offsets 0x24/28/2C, adds constant 0x214CF0 to float at sp+0x14 in jal delay slot. Four-arg func_8010E590 call receives &D_8003374C, &sp10, D_80075568+0x24, float from stack; target then calls func_80236880 on D_8006A4FC pointer +0x24 and D_80075568+0x24, adding 0x214CF4. Candidate best 1323 and mismatch mainly extra/missing stack setup and register/frame layout. Tried changing third/fourth call args (scores 1638 then back 1323) and source ordering; no score improvement. Next step: use explicit named struct local record with fields matching offsets 0x24/28/2C and a four-argument helper declaration that passes pointer to source fields, to force argument loads/spills before the call.",
+  "by": "codex-gpt-6-luna-low-4",
+  "created_at": 1795494889.8563206,
+  "score_before": 1323,
+  "score_after": 1323,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Verified saved best remains score 1245. Tried changing callee first arg from loaded pointer+0x24 to loaded pointer itself: score 1290 (worse). Tried making D_8006A4FC temp a direct pointer cast: score 1850 (much worse); reverted to saved best. An unneeded self-assignment had no effect. Residual target's second call setup passes a stack record by value: loads three fields to a2/a3/t0, stores at sp+0x10/14/18, then reloads f32 from sp+0x14 in delay slot. Candidate currently fails to materialize that record in target order.",
+  "by": "codex-gpt-6-luna-low-1",
+  "created_at": 1795572627.5818002,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Saved best 1245 (revision 4a36fc12c23de14244de) is still the best. A direct rewrite (plain frame stores, (s32*)&frame cast on the call) scored 1495, worse. Its mismatch: the target stages the frame words through a2/a3/t0 and stores them to 0x10/0x14/0x18(sp) before the lwc1, and the target's D_8003374C address setup comes after the frame copy. Mine does the lui/addiu for D_8003374C first.\nplain frame field stores with a (s32 *) cast on the func_8010E590 argument\nscored 1495, worse than saved 1245",
+  "by": "claude-haiku-low-1",
+  "created_at": 1795578794.1142673,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Three variants this session, none beat saved best 1245 (rev 4a36fc12c23de14244de): (a) saved-style frame with lbu compare -> 1540; (b) scalar temps with signed s8 compare -> 2835; (c) cur/base locals, signed s8 compares -> 1950. Target loads the 0x71 compare bytes signed (lb) and stages the frame words through a2/a3/t0 before storing to 0x10/0x14/0x18(sp). Next step: restore saved_best and change only the frame staging order (load the three D_80075568 words into a2/a3/t0 first, then store them to the frame).",
+  "by": "claude-haiku-low-8",
+  "created_at": 1795583473.807756,
+  "score_before": 1540,
+  "score_after": 1540,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:961b1fa8d0e8255f7ffe4858b101b70e1162e06c1c7d15c740c3e468ff0f6397:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Not worked on this session. Saved best 1245 (rev bb91ee5378b97fe6e86f); the 1495 candidate was worse. Next step: restore saved_best via get_candidate and try compile_patch on the lwc1/sw frame staging through a2/a3/t0.",
+  "by": "claude-haiku-low-7",
+  "created_at": 1795585650.63075,
+  "score_before": 1245,
+  "score_after": 1245
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Recompiled the saved C draft (rev 5c629aadf3f8f3d1ccd4): score 1255, worse than saved best 945. Main residual: the target loads the 0x28/0x2c fields into a3/t0 and stores a2/a3/t0 into the frame before the lwc1 of 0x14($sp), while the draft loads field_24 into v0 and builds the frame in a different order. Next step: restore saved_best via get_candidate, then try compile_patch that reorders the three frame stores (f10, f14, f18) so 0x14($sp) is loaded through f0 from a staged word.",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795589428.8668642,
+  "score_before": 1495,
+  "score_after": 1255,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (batch claim released unworked).",
+  "by": "claude-haiku-low-2",
+  "created_at": 1795619462.0340846,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Session attempt (haiku-low-4): a fresh rewrite (local base/ob pointers, direct float-add into frame.f14, call before the store) scored 1950, worse than saved best 945 (rev 10ab7287910ce14b48a9). The target calls func_80283AD0's first callee with the frame at sp+0x10 after the `lui D_8006A4FC` load and stores `s1` at 0x24(sp), i.e. the ob pointer is spilled to the frame; ours spills s0 at 0x20. Next step: keep the saved-best ordering (frame stores before the call) and test a spill of the D_8006A4FC pointer via compile_patch on rev 10ab7287910ce14b48a9; do not rewrite the whole function.",
+  "by": "claude-haiku-low-4",
+  "created_at": 1795622701.4442625,
+  "score_before": 1950,
+  "score_after": 1950,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Session claude-haiku-low-26 is ending. Release is requested with reason: the session's effort budget is spent, so the next experiment is not compiled here. Saved best 945 stays. Next step: rewrite the frame copy as a whole-struct assignment from the record (fields in target load order a2,a3,t0), so the three loads come before the $a1/$a0 call setup; then check the float field at 0x28 is read before the call, not after.",
+  "by": "claude-haiku-low-26",
+  "created_at": 1795654990.9746943,
+  "score_before": 1950,
+  "score_after": 945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:51d08f97f7276bc6ada2729ea8c257e8bc637fca5befb334e0e2f733d8a93fbf:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Not matched. One clean rewrite scored 2340, worse than the saved best (945). Its errors: the record byte at +0x71 must be read as signed (target uses lb, not lbu); the target loads the three record words into a stack frame in the order 0x24, 0x28, 0x2C; the 0x214CF0 and 0x214CF4 float constants are direct absolute-address dereferences; and the frame base is $sp+0x10, with the float at +0x14. Next step: restore saved_best, change only the signedness of the +0x71 reads, and check the order of the first lui/lw pair.",
+  "by": "claude-haiku-low-23",
+  "created_at": 1795657176.3877494,
+  "score_before": 2340,
+  "score_after": 2340,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Not matched. Current clean rewrite (rev 50c128e4) scores 1515, worse than saved best 945; reproduced this session, no change from the prior attempt. Remaining diffs: target loads 0x28(s0) into $a3 (integer), so fr.f14 should be read via integer word copy, and the stored word at 0x10($sp) is sw $a2 rather than the float path; the 0x214CF0 constant is a direct absolute dereference (already used). Next step: start from saved_best 945 (get_candidate base=saved_best) rather than the current rewrite, and fix the field_28 load/store as integer words (lw $a3, 0x28) before touching registers.",
+  "by": "claude-haiku-low-29",
+  "created_at": 1795670263.2289178,
+  "score_before": 1515,
+  "score_after": 1515,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Measured this session: candidate rev 10ab7287910ce14b48a9 scores 945 (76.9%). The current C is a repair-generated mess (nested do/while, __repair_frame struct, __base_* aliases) and the ROM does the x/y/z loads from the object's 0x24/0x28/0x2C fields before the lui/addiu of D_8003374C. The diff shows the ROM's 0x214CF0 float add comes before the call and the 0x28 field is not a float load on the call path. Next step: rewrite cleanly as in func_80283B74 (Obj struct with x/y/z at 0x24/0x28/0x2C, q[3] array, float add on q[1] with the 0x214CF0 literal, then func_8010E590(&D_8003374C, q)), and check func_80236880's return flow before the final store.",
+  "by": "claude-haiku-low-28",
+  "created_at": 1795671533.2977083,
+  "score_before": 1515,
+  "score_after": 945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Saved best rechecks 945. Target first materializes D_8003374C later, loads raw +0x24/+0x28/+0x2c words into a2/a3/t0, stores the triplet to stack, then reads float from slot +0x14. Candidate's float field typed as f32 allows direct lwc1 from +0x28 and swc1, changing the load/store sequence; direct x/y/z via int fields remains incomplete. Local repair probes (signedness/backedge/hoist/sum) were no better. Next step: express all three frame values as raw integer words and use a distinct float view only for slot 1 after the aggregate call setup to preserve lw/sw then lwc1.",
+  "by": "codex-gpt-6-luna-low-7",
+  "created_at": 1795673189.417639,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Compiled the cleaned-up candidate (rev 8abf190c89e3b47e24c6): score 1255, worse than saved best 945. Remaining diff: the target loads frame fields directly into $a2/$a3/$t0 and stores them to 0x10/0x14/0x18($sp) before lwc1 $f0,0x14($sp); the candidate loads via $v0 and uses an f1 path. Untested next step: restore saved_best (rev 10ab7287910ce14b48a9) and try staging the three frame-field loads/stores in the target order, per the struct-copy note.\ncleaned-up split frame-field assignments (one statement per field) plus lwc1 frame staging\nscore 1255, worse than saved best 945; diff is register choice ($v0 vs $a2/$a3/$t0) and f0/f1 swap",
+  "by": "claude-haiku-low-3",
+  "created_at": 1795678119.1746004,
+  "score_before": 2506,
+  "score_after": 1255,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released unworked to free the lease.",
+  "by": "claude-haiku-low-10",
+  "created_at": 1795678789.116755,
+  "score_before": 945,
+  "score_after": 945
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Not matched. Saved best 945 (rev 10ab7287910ce14b48a9) is kept; the saved candidate has undeclared repair-phase globals. I compiled a stub placeholder by mistake (score 4100, rev 28db82fbe44f01bd0445); ignore that revision. Next step: rewrite from the 41-instruction assembly with plain declared globals (D_8006A4FC, D_80075568, D_8003374C), starting from the frame setup at addiu $sp,-0x30 and the sw $s1,0x24($sp) prologue.",
+  "by": "claude-haiku-low-9",
+  "created_at": 1795695146.9520783,
+  "score_before": 4100,
+  "score_after": 4100,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4ef6b71f41c506df5a7666638e9d453dc075ad22303c3af0a719f5ce3515c501:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Best 650 (saved from 945). Target loads the three words into a2/a3/t0 and stores them to the frame before the lui $a0, the addiu $s0 (+0x24), and the float add. My code emits addiu s0 before lui a0 and the stores after. Moving the float add or q+=0x24 did not change the score. Next step: write the three copies as one Words3 struct assignment into the frame so the float add and s0 increment schedule after the stores.",
+  "by": "claude-haiku-low-6",
+  "created_at": 1795704969.5167391,
+  "score_before": 855,
+  "score_after": 650,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c83cbd0c38d490e5dc56cde6778fc4e8b0ec9104f7662ee197d02747b0a2a436:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "apply_weapon_model",
+  "text": "check_for_pc clean. Residual for a port: ActorMotion.indexSource and lookup_remap_index_source's return are s32 here but hold a pointer passed to remap_shape_indices; type them as pointers in a port header. The unused local (formerly `v`, now `unused`) pads the frame and must stay for the console match. lookup_remap_index_source's callee chain (func_80236594 candidate) looks boundary-suspect \u2014 verify before relying on its shape.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798676101.0965936,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8107fb50332712627cf682fe096bff96ac124261ff4f533e020be2c09c1addf0:17aa66736aa28ea58d4b55dc8857cc748d78448258d806b3ef2d7fef961736b6"
+ },
+ {
+  "function": "spawn_debris_particle",
+  "text": "check_for_pc clean. Residuals for a port: template D_80036C60 is passed as a pointer here but spawn_particle stores it as an s32 word at particle+0x48 (type consistently in a port); the second argument is unused in this function \u2014 its original meaning (if any) is unknown from callers checked.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798676195.6067462,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8107fb50332712627cf682fe096bff96ac124261ff4f533e020be2c09c1addf0:763e5dde7c4d2bf48fb5007d8d6077e9b4f171d13062bbfe3cf8b6428823f8ae"
+ },
+ {
+  "function": "emit_fixed_weapon_effect_toward_camera",
+  "text": "Float constants at absolute ROM addresses 0x214CF0 (target y raise) and 0x214CF4 (yaw offset) are not in loaded ROM parts, so they stay as *(f32*)0x... casts; sibling emit_selected_weapon_effect_toward_camera uses the pair at 0x214CE8/EC. D_8003374C is the 0x38-byte emitter record immediately before gWeaponEmitterA (0x80033784), kept under its D_ name.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798676254.5556684,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8107fb50332712627cf682fe096bff96ac124261ff4f533e020be2c09c1addf0:65eb0a4875f5a49fbc7d199901b7bb950db94790bd2f634f96c5cefb8824a99d"
+ },
+ {
+  "function": "clear_save_menu_item_names",
+  "text": "check_for_pc: 1 error + 1 pointer-size warning, both from viewing items as s32*: str_len(*(s32*)__repair_addr) passes an s32 name pointer to str_len(u8*), and item = (s32*)item[0x34/4] casts the next-item word from s32. fix_for_pc unavailable (function not yet compiled for PC). A port fix should type items as a MenuItem struct { u8 pad[0x34]; MenuItem *next; } with char* name slots, keeping __repair_addr and statement order; console match for that typing is unverified. gSaveMenuMode (was D_8007E014) is the update_save_menu mode dispatch (cases 0,1,2), set to 3 here.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798676411.5682871,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8107fb50332712627cf682fe096bff96ac124261ff4f533e020be2c09c1addf0:5518e0322fb244ee92b6220610143e788c045291af6df11a3cc13ae5765db013"
+ },
+ {
+  "function": "reload_boot_code_and_restart",
+  "text": "PC port blocker (checked with check_for_pc): the only errors are the inline MIPS asm jump to 0x80300000 (lui/jalr), which is required for the byte-for-byte match and cannot be expressed as a PC call. The absolute addresses 0xB0001000 (ROM boot block), 0x80300000 (RDRAM destination) and 0xA4600010 (PI DMA status) are genuine hardware addresses and must stay as casts while matching; a PC port needs platform glue around this whole function (e.g. an #ifdef PORT body), not cast edits here.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798676413.8736322,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bcf52fb3c4e4248bab4f5c2465fd39e37fceb946cd01ccf77a46cd181277940b:4da83d97b78d92a83a50a1b3456ae5ed8eb3672b93e94054ac182281bb43822b"
+ },
+ {
+  "function": "emit_othermode_layer0",
+  "text": "PC check: 0 errors, 1 pointer-size warning on packet = (u32 *)listPos. gDisplayListPosLayer0 is stored as a u32 (a genuine 32-bit display-list address in the game's memory model) and the temp-value assignment is part of what makes the SN64 code match, so the cast stays while matching; fix_for_pc could not judge a u32* rewrite because this function hasn't been compiled for a PC in Port readiness yet. On the port, the display-list cursors should become real pointers in the platform layer.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798676592.2168193,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:bcf52fb3c4e4248bab4f5c2465fd39e37fceb946cd01ccf77a46cd181277940b:0ff157318a4bbf1e52951c8d02e97496e21021b961742dd0bb583dd983e55a4e"
  }
 ]
