@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075F30[];
+extern char gFlags[];
 
 void set_flag(s32 arg0) {
     s32 *temp_a1;
@@ -26,7 +26,7 @@ void set_flag(s32 arg0) {
         var_a0 = temp_v1 + 0x1F;
     }
     temp_a0 = var_a0 >> 5;
-    temp_a1 = (temp_a0 * 4) + D_80075F30;
+    temp_a1 = (temp_a0 * 4) + gFlags;
     *temp_a1 |= 1 << (temp_v1 - (temp_a0 << 5));
 }
 

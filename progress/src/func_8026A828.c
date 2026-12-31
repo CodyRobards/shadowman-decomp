@@ -71,7 +71,7 @@ extern s32 D_8002C684[];
 extern s32 D_8002C7C4[];
 extern s32 D_8002C7D4[];
 extern s32 gLevelId;
-extern u16 D_80075B40[];
+extern u16 gSlotModelEntryIds[];
 typedef struct {
     u8 pad00[0x2C];
     u8 active[4];
@@ -251,11 +251,11 @@ SpawnNode *func_8026A828(SpawnVector *position, SpawnVector *rotation, s32 type,
     obj->node = create_task(get_object_list_heads()[gSoundGroupIndex], obj, type, D_25B6C0, 2);
     obj->node->definition = &gActorInfoTable[type];
     if (resource != -1) {
-        D_80075B40[slot] = *gModelTableRomDefs[resource].ids;
-        func_80230D88(D_80075B40[slot], &obj->model);
-        func_80230D88(D_80075B40[slot], &obj->node->owner->model);
+        gSlotModelEntryIds[slot] = *gModelTableRomDefs[resource].ids;
+        func_80230D88(gSlotModelEntryIds[slot], &obj->model);
+        func_80230D88(gSlotModelEntryIds[slot], &obj->node->owner->model);
     } else {
-        D_80075B40[slot] = 0xFFFF;
+        gSlotModelEntryIds[slot] = 0xFFFF;
     }
     return obj->node;
 }

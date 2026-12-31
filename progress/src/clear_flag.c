@@ -12,19 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_80075F30[];
+extern char gFlags[];
 
-void func_8026E2AC(s32 arg0) {
-    s32 *temp_a0;
-    s32 temp_v1;
-    s32 var_v1;
+/**
+ * Clears bit `flag` in the gFlags bitset: word index is flag/32 (adjusted for negatives), bit is
+ * flag%32. Counterpart to set_flag and flag_is_set.
+ */
+void clear_flag(s32 flag) {
+    s32 *word;
+    s32 wordIndex;
+    s32 adjustedFlag;
 
-    var_v1 = arg0;
-    if (arg0 < 0) {
-        var_v1 = arg0 + 0x1F;
+    adjustedFlag = flag;
+    if (flag < 0) {
+        adjustedFlag = flag + 0x1F;
     }
-    temp_v1 = var_v1 >> 5;
-    temp_a0 = (temp_v1 * 4) + D_80075F30;
-    *temp_a0 &= ~(1 << (arg0 - (temp_v1 << 5)));
+    wordIndex = adjustedFlag >> 5;
+    word = (wordIndex * 4) + gFlags;
+    *word &= ~(1 << (flag - (wordIndex << 5)));
 }
 

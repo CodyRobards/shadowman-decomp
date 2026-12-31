@@ -1274,3 +1274,19 @@ typedef struct {
     s16 state;
     u8 pad02[0x5A];
 } EntityPoolSlot;
+
+/* Record configured by apply_record_settings (called through a pointer/table):
+ *   value38  +0x38 f32; set from the argument, or from the ROM float default
+ *            at 0x217C8C when the argument is 0.0f
+ *   byte48   +0x48 s8, byte49 +0x49 s8, byte4A +0x4A u8: three setting bytes
+ *   flags50  +0x50 bit0 set on configure (active flag) */
+typedef struct S_func_802B6F5C_arg0 {
+    u8 pad00[0x38];
+    f32 value38;
+    u8 pad3C[0xC];
+    s8 byte48;
+    s8 byte49;
+    u8 byte4A;
+    u8 pad4B[5];
+    u8 flags50;
+} S_func_802B6F5C_arg0;

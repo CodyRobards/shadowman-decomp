@@ -85,7 +85,7 @@ void charge_or_commit_actor_attack(s32, f32);
 void try_record_aim_or_commit_attack(s32, f32);
 s32 func_80275244(ActorState *);
 void try_play_actor_attack_anim(s32, s32, s32);
-s32 func_80275468(s16);
+s32 current_actor_list_contains_id(s16);
 void start_attack_turn_if_yaw_off_target(void);
 void func_80275B40(s32, s32, s32, s32);
 void play_actor_action_sound_if_still(s32, f32);
@@ -169,7 +169,7 @@ Lcase4:
     ready = func_80275244(actor);
     do { if (ready == 1) {
         updated = advance_actor_to_target_node(4);
-        if (updated == ready && (u8)func_80275468(gActor->unk16) == updated) {
+        if (updated == ready && (u8)current_actor_list_contains_id(gActor->unk16) == updated) {
             set_actor_state(0x15);
         }
     } else {

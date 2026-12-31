@@ -13,7 +13,7 @@ void init_effect_channel(s32, s8);
 s32 spawn_effect_at(AimVec3 *, AimVec3 *, void *, s32, s32, s32);
 void play_indexed_sound(AimVec3 *, s32);
 extern char D_21784C[];
-extern u8 D_80030EA4[];
+extern u8 gSlotAimEffectSpawned[];
 extern AimVec3 D_80036B84;
 extern AimVec3 D_80036B90;
 extern s32 D_800458F0;
@@ -97,9 +97,9 @@ void spawn_camera_aim_effect(s32 slot) {
     }
     if (spawn_effect_at(&pos, &vel, D_21784C, 0, 0, 0) == 0) {
         play_indexed_sound(&pos, 0x48);
-        D_80030EA4[slot] = 0;
+        gSlotAimEffectSpawned[slot] = 0;
     } else {
-        D_80030EA4[slot] = 1;
+        gSlotAimEffectSpawned[slot] = 1;
     }
     init_effect_channel(slot, 1);
 }

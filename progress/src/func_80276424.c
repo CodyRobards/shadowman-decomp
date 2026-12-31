@@ -32,7 +32,7 @@ M2C_UNK tick_motion_events(void *, void *);              /* extern */
 s32 set_state_if_anim_done(u8);                              /* extern */
 M2C_UNK resolve_melee_hits(void *);                      /* extern */
 s32 check_point_in_active_model_box(void *);                          /* extern */
-M2C_UNK func_8027368C(void *);                      /* extern */
+M2C_UNK assign_entry_to_zone_at_its_position(void *);                      /* extern */
 u16 get_actor_weapon_stat_decile(void);                             /* extern */
 M2C_UNK restore_previous_active_model(s32);                         /* extern */
 M2C_UNK draw_actor_model_type35();                            /* extern */
@@ -185,7 +185,7 @@ void func_80276424(Obj *arg0) {
         } else {
             gActor->mE2 = gActiveModel->m3E != 2;
         }
-        func_8027368C(arg0);
+        assign_entry_to_zone_at_its_position(arg0);
         D_8007AFAC = arg0;
         gActor->m44 &= ~0x20;
         resolve_melee_hits(gActor);

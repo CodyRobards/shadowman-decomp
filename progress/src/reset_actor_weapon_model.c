@@ -19,9 +19,13 @@ extern f32 m2c_fbits;
 M2C_UNK apply_weapon_model(M2C_UNK);                     /* extern */
 extern void *gActor;
 
-void func_80288F24(void) {
-    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) & 0xFFFEFFFF);
+/**
+ * Clears bit 16 of the current actor's flags44, applies weapon model
+ * 0x20 via apply_weapon_model, and clears teleportHome so the next
+ * teleport lands at a random spot instead of the saved home position.
+ */
+void reset_actor_weapon_model(void) {
+    ((ShadowmanActorNode *)gActor)->flags44 &= 0xFFFEFFFF;
     apply_weapon_model(0x20);
-    M2C_FIELD(gActor, s16 *, 0x90) = 0;
+    ((ShadowmanActorNode *)gActor)->teleportHome = 0;
 }
-

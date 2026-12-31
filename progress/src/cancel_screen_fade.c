@@ -12,14 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK set_current_actor();                            /* extern */
-M2C_UNK restore_current_actor(void);             /* extern */
-extern void *gActor;
+extern M2C_UNK gScreenFadeState;
 
-void func_80287C74(void) {
-    set_current_actor();
-    M2C_FIELD(gActor, s32 *, 0x44) = (s32) (M2C_FIELD(gActor, s32 *, 0x44) | 0x22088);
-    M2C_FIELD(gActor, s32 *, 0x48) = (s32) (M2C_FIELD(gActor, s32 *, 0x48) | 0x10);
-    restore_current_actor();
+void cancel_screen_fade(void) {
+    M2C_FIELD(&gScreenFadeState, s8 *, 0) = 2;
+    M2C_FIELD(&gScreenFadeState, s16 *, 8) = -1;
+    M2C_FIELD(&gScreenFadeState, s8 *, 2) = 0;
+    M2C_FIELD(&gScreenFadeState, s8 *, 3) = 0;
+    M2C_FIELD(&gScreenFadeState, s8 *, 4) = 0;
 }
 

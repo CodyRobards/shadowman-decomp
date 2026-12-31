@@ -20,7 +20,7 @@ void free_texture_heap_slots_for_owner(s32);
 void func_80108D10(void);
 void func_8025C5AC(void);
 void func_8025C5DC(void);
-void func_8025C60C(void);
+void reset_model_tables_and_start_fade_in(void);
 void reset_effect_state_by_game_mode(void);
 void activate_current_level(void);
 void func_8025C8D4(void);
@@ -57,7 +57,7 @@ void func_8025C444(void) {
     init_effect_pools_and_colors();
     start_level_and_place_camera();
     D_80030C50 = 0;
-    func_8025C60C();
+    reset_model_tables_and_start_fade_in();
     activate_current_level();
     func_8025C8D4();
     func_8025CDE4();

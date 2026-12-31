@@ -12,6 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * For falling objects of type 0x1C1, 0x1CD or 0x17B, clamps the body's vertical velocity: if velY is
+ * greater than the limit constant at 0x2030E4, velY is set to that constant. Called through a table
+ * (no direct callers); apply_gravity_to_falling_body steps the same body's velY each tick.
+ */
 void clamp_falling_velocity(void *arg0) {
     f32 temp_fv0f;
     s16 temp_v1;

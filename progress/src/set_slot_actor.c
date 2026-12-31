@@ -3,7 +3,7 @@ s32 spawn_slot_actor();
 s32 retire_actor();
 s32 func_8026D780();
 extern volatile long gActorSlots[];
-extern u16 D_80075B40[];
+extern u16 gSlotModelEntryIds[];
 extern char gEffectState[];
 inline static char *inline_fn(s32 arg0, int arg1, char *arg2)
 {
@@ -19,7 +19,7 @@ inline static char *inline_fn(s32 arg0, int arg1, char *arg2)
  * model's flags set, is retired, and the slot record (16 bytes per slot
  * in gActorSlots: actor pointer at +0, actor id at +4, active flag at
  * +8) is emptied. For a real actor, the slot's previously stored entry
- * id (D_80075B40[slot], 0xFFFF when empty) is unloaded if present, the
+ * id (gSlotModelEntryIds[slot], 0xFFFF when empty) is unloaded if present, the
  * slot is marked active with the new id, and spawn_slot_actor creates
  * the actor. When clearing, the stored entry id is unloaded and set to
  * 0xFFFF, the slot id becomes -1, and that -1 is mirrored into the
@@ -55,9 +55,9 @@ void set_slot_actor(s32 actorId, s32 slot)
   }
   if (actorId != (-1))
   {
-    if (D_80075B40[slot] != 0xFFFF)
+    if (gSlotModelEntryIds[slot] != 0xFFFF)
     {
-      evict_model_cache_entry(D_80075B40[slot]);
+      evict_model_cache_entry(gSlotModelEntryIds[slot]);
     }
     { u8 *bp = gActorSlots; slotRecordForSpawn = bp + slot * 0x10; }
     *((s32 *) (((char *) slotRecordForSpawn) + 8)) = 1;
@@ -65,7 +65,7 @@ void set_slot_actor(s32 actorId, s32 slot)
     spawn_slot_actor(actorId, slot);
     return;
   }
-  { u8 *bp = (u8 *) D_80075B40; slotEntryId = (u16 *) (bp + slot * 2); }
+  { u8 *bp = (u8 *) gSlotModelEntryIds; slotEntryId = (u16 *) (bp + slot * 2); }
   if ((*slotEntryId) != 0xFFFF)
   {
     if (1)

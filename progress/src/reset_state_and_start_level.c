@@ -21,7 +21,7 @@ M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* extern */
 M2C_UNK func_8025C5AC();                            /* extern */
 M2C_UNK func_8025C5DC();                            /* extern */
-M2C_UNK func_8025C60C();                            /* extern */
+M2C_UNK reset_model_tables_and_start_fade_in();                            /* extern */
 M2C_UNK reset_effect_state_by_game_mode();                            /* extern */
 M2C_UNK activate_current_level();                            /* extern */
 M2C_UNK func_8025C8D4();                            /* extern */
@@ -86,7 +86,7 @@ void reset_state_and_start_level(void) {
     init_effect_pools_and_colors();
     start_level_and_place_camera();
     D_80030C50 = 0;
-    func_8025C60C();
+    reset_model_tables_and_start_fade_in();
     activate_current_level();
     func_8025C8D4();
     func_8025CDE4();

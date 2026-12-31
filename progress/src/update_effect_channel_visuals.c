@@ -39,7 +39,7 @@ typedef struct {
 
 extern S2DBD0 gActorSlots[];
 extern S7DB78 gEffectState;
-extern u8 D_80030EA4[];
+extern u8 gSlotAimEffectSpawned[];
 extern s32 D_80075500[];
 extern u8 gCameraPos[];
 extern u8 gCameraMotion[];
@@ -117,13 +117,13 @@ void update_effect_channel_visuals(s32 arg0) {
         } else if (gEffectState.unk48[arg0] == 1 && gEffectState.unk40[arg0] == 0.0f) {
             Obj38 *p = gEffectState.unk38[arg0];
             if (p != NULL && p->unk73 == 0) {
-                if (D_80030EA4[arg0] == 0) {
+                if (gSlotAimEffectSpawned[arg0] == 0) {
                     p->unk54 = 1.0f;
                 } else {
                     p->unk54 = 200.0f;
                 }
                 p->unk73 = 1;
-                D_80030EA4[arg0] = 0;
+                gSlotAimEffectSpawned[arg0] = 0;
             }
         }
         break;
