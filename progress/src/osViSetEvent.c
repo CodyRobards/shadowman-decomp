@@ -13,18 +13,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Stores the retrace message and count into the VI state block, with interrupts off. */
-s32 __osDisableInt();                                /* extern */
+s32 __osDisableInt(void);                                /* extern */
 M2C_UNK __osRestoreInt(s32);                         /* extern */
-extern void *gOsViContext;
 
-void osViSetEvent(s32 mq, s32 msg, s16 retraceCount) {
-    s32 saved;
+/* The parts of the OS VI context this call touches: the retrace count at
+ * +2 (a halfword inside the first word), and the message queue (+0x10)
+ * and message (+0x14) the VI interrupt handler sends to on retrace. */
+typedef struct {
+    u16 pad00;
+    s16 retraceCount;
+    u8 pad04[0xC];
+    void *mq;
+    void *msg;
+} OsViContext;
 
-    saved = __osDisableInt();
-    M2C_FIELD(gOsViContext, s32 *, 0x10) = mq;
-    M2C_FIELD(gOsViContext, s32 *, 0x14) = msg;
-    M2C_FIELD(gOsViContext, s16 *, 2) = retraceCount;
-    __osRestoreInt(saved);
+extern OsViContext *gOsViContext;
+
+/**
+ * Register the vertical-retrace event: with interrupts disabled, store
+ * the message queue, the message to send it, and how many retraces pass
+ * per message into the VI context, then restore interrupts. The VI
+ * handler posts msg to mq every retraceCount retraces; the game's sole
+ * caller (init_sp_task_queue_and_thread) hooks message 2 to the SP task
+ * queue with a count of 1.
+ */
+void osViSetEvent(void *mq, void *msg, s16 retraceCount) {
+    s32 savedIntState;
+
+    savedIntState = __osDisableInt();
+    gOsViContext->mq = mq;
+    gOsViContext->msg = msg;
+    gOsViContext->retraceCount = retraceCount;
+    __osRestoreInt(savedIntState);
 }
-

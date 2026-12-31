@@ -2,7 +2,7 @@ void matrix_set_identity_f(f32 *);
 void convert_float_matrix_to_fixed(f32 *, void *);
 /**
  * Builds a diagonal scale matrix with scaleX, scaleY and scaleZ on the diagonal (1.0 in the corner)
- * and converts it to the fixed-point Mtx format the RSP expects. Caller func_80225CD0 uses it to
+ * and converts it to the fixed-point Mtx format the RSP expects. Caller init_face_chain_and_scale_matrix uses it to
  * initialise a global scope/view matrix.
  */
 void make_diagonal_scale_fixed_matrix(void *fixedMatrix, f32 scaleX, f32 scaleY, f32 scaleZ)

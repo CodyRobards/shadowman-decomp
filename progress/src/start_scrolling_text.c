@@ -15,7 +15,7 @@ extern s8 D_8007DB7E;
 s32 allocZeroedBlock(s32, s32, s32);
 s32 unpack_archive_entry_sync(s16, s32, s32, s32 *);
 s32 asset_length(s32, s16);
-s32 func_80221E98(s32, u16);
+s32 load_and_rebase_archive_entry(s32, u16);
 void reset_text_line_queue(void);
 
 /**
@@ -27,7 +27,7 @@ void reset_text_line_queue(void);
  * textBase and the text cursor both point at the buffer, lineOffset and
  * fadeStarted are cleared, and scrollY starts at the screen height so the
  * text creeps in from the bottom. Finally it sets D_8007DB7E and loads
- * archive entry 0x35 through func_80221E98 into D_8002D18C. Called from
+ * archive entry 0x35 through load_and_rebase_archive_entry into D_8002D18C. Called from
  * executeScriptCommand.
  */
 void start_scrolling_text(s32 archive, s16 textEntry)
@@ -48,5 +48,5 @@ void start_scrolling_text(s32 archive, s16 textEntry)
     screenHeight = gScreenHeight;
     D_8007DB7E = 1;
     state->scrollY = (f32)screenHeight;
-    D_8002D18C = func_80221E98(0x35, screenHeight);
+    D_8002D18C = load_and_rebase_archive_entry(0x35, screenHeight);
 }

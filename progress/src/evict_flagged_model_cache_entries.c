@@ -15,18 +15,22 @@ typedef s32 M2C_UNK32;
 s32 evict_model_cache_entry();
 extern u16 gModelCacheEntries;
 
-void func_80230CD0(void) {
-    char *var_s1;
-    u32 var_s0;
+/**
+ * Walks all 500 model-cache entries in gModelCacheEntries (0x28 bytes apart) and evicts every entry
+ * whose flag word has bit 0 set, passing its index to evict_model_cache_entry.
+ */
+void evict_flagged_model_cache_entries(void) {
+    char *entry;
+    u32 index;
 
-    var_s0 = 0;
-    var_s1 = &gModelCacheEntries;
+    index = 0;
+    entry = &gModelCacheEntries;
     do {
-        if (*(u16 *)var_s1 & 1) {
-            evict_model_cache_entry(var_s0 & 0xFFFF);
+        if (*(u16 *)entry & 1) {
+            evict_model_cache_entry(index & 0xFFFF);
         }
-        var_s0 += 1;
-        var_s1 += 0x28;
-    } while (var_s0 < 0x1F4U);
+        index += 1;
+        entry += 0x28;
+    } while (index < 0x1F4U);
 }
 

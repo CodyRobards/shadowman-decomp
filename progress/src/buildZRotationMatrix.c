@@ -16,17 +16,22 @@ f32 math_cos(f32);                             /* extern */
 f32 math_sin(f32);                             /* extern */
 extern M2C_UNK gZRotationMatrix;
 
-void buildZRotationMatrix(f32 arg0) {
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fv0;
+/**
+ * Builds the Z-axis rotation into gZRotationMatrix: converts angleDegrees to radians with the ROM
+ * float at 0x20249C, then stores cos at +0x00/+0x10 and -sin at +0x04, sin at +0x0C (the 2x2 block;
+ * other entries are left as-is).
+ */
+void buildZRotationMatrix(f32 angleDegrees) {
+    f32 angleRadians;
+    f32 sine;
+    f32 cosine;
 
-    temp_fs0 = arg0 * *(f32 *)0x20249C;
-    temp_fs0_2 = math_sin(temp_fs0);
-    temp_fv0 = math_cos(temp_fs0);
-    M2C_FIELD(&gZRotationMatrix, f32 *, 0) = temp_fv0;
-    M2C_FIELD(&gZRotationMatrix, f32 *, 4) = (f32) -temp_fs0_2;
-    M2C_FIELD(&gZRotationMatrix, f32 *, 0xC) = temp_fs0_2;
-    M2C_FIELD(&gZRotationMatrix, f32 *, 0x10) = temp_fv0;
+    angleRadians = angleDegrees * *(f32 *)0x20249C;
+    sine = math_sin(angleRadians);
+    cosine = math_cos(angleRadians);
+    M2C_FIELD(&gZRotationMatrix, f32 *, 0) = cosine;
+    M2C_FIELD(&gZRotationMatrix, f32 *, 4) = (f32) -sine;
+    M2C_FIELD(&gZRotationMatrix, f32 *, 0xC) = sine;
+    M2C_FIELD(&gZRotationMatrix, f32 *, 0x10) = cosine;
 }
 

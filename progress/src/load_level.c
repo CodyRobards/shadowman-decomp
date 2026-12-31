@@ -1,7 +1,7 @@
 s32 load_level_sound_points();
 s32 reset_area_entry_slot_state();
 s32 lookup_texture_entry();
-s32 func_80225CD0();
+s32 init_face_chain_and_scale_matrix();
 s32 func_80232DB0();
 s32 refresh_view_camera_matrices();
 s32 insert_new_object_node();
@@ -121,7 +121,7 @@ void load_level(s32 levelId) {
     gActiveModelId = gLevels[levelId].unk4;
     load_level_sound_points();
     func_802D1F54();
-    func_80225CD0();
+    init_face_chain_and_scale_matrix();
     switch (gLevelId) {
     case 0xC:
         if (flag_is_set(0x63)) {

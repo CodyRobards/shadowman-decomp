@@ -21,7 +21,7 @@ void draw_text(void *, char *, s32, s32, s32, Color, f32, f32);
 void set_hud_alpha(u8);
 f32 get_menu_alpha(void *, s16);
 unsigned char get_menu_scale(void *, s16, f32 *, f32 *);
-char *func_8025FD6C(s32);
+char *get_level_name(s32);
 extern u8 menuFont[];
 extern u8 statsFont[];
 extern Color D_2013D8;
@@ -47,7 +47,7 @@ inline static const f32 inline_fn()
 /**
  * Draws the level status screen: it queues the status icons selected by gMotionAccum's flags down the
  * left column, prints the level's entryStats figures and statValue with their icons on the right, and
- * draws the level's name (func_8025FD6C) centred at the top. Everything is tinted with the widget's
+ * draws the level's name (get_level_name) centred at the top. Everything is tinted with the widget's
  * fade alpha, which set_hud_alpha applies at the end; the stats block is skipped on level 0x15.
  */
 void draw_status_screen(S_func_80227E00_arg0 *widget)
@@ -132,7 +132,7 @@ void draw_status_screen(S_func_80227E00_arg0 *widget)
     queue_sprite_quad(*((const f32 *) 0x2013FC), statY, 0.0f, 0.0f, screenScaleX, screenScaleY, 32, 32, gIconIds[5] + 32, gIconIds[5], 0, 0, color.r, color.g, color.b, color.a);
     draw_text(statsFont, D_2013E0, 185, 70, 0, color, sx, sy);
   }
-  draw_text(menuFont, func_8025FD6C(gLevelId), 160, 20, 1, color, sx, sy);
+  draw_text(menuFont, get_level_name(gLevelId), 160, 20, 1, color, sx, sy);
   set_hud_alpha(color.a);
 }
 

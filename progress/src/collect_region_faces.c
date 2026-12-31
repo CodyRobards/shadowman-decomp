@@ -41,7 +41,7 @@ typedef struct {
 
 extern Material *gLoadedObject;
 extern u16 D_800591F0, D_800591F2, D_800591F4;
-extern u16 D_80059200[];
+extern u16 gMaterialFaceHeadIndex[];
 extern u16 D_80059400, D_80059402, D_80059404, D_8005941C;
 extern View *gView;
 extern Clip *gTransitionPoints;
@@ -50,7 +50,7 @@ s32 test_model_against_view_frustum(Model *, u16, u16);
 
 static inline void link_face(Face *face, s32 index)
 {
-    face->previous = D_80059200[face->material];
+    face->previous = gMaterialFaceHeadIndex[face->material];
     if ((s16)face->previous == -1) {
         switch (gLoadedObject[face->material].type) {
         case 0:
@@ -67,7 +67,7 @@ static inline void link_face(Face *face, s32 index)
             break;
         }
     }
-    D_80059200[face->material] = index;
+    gMaterialFaceHeadIndex[face->material] = index;
 }
 
 /**
@@ -144,7 +144,7 @@ void collect_region_faces(Region *region, u8 checkClip)
                     plane = &model->planes[face->plane];
                     if (!(plane->x*x + plane->y*y + plane->z*z + plane->d >= 0.0f)) {
                         {
-                            u16 prev = D_80059200[face->material];
+                            u16 prev = gMaterialFaceHeadIndex[face->material];
                             s32 faceCount = face->count;
                             s32 nextCount;
                             s32 nextCount_2;
@@ -179,7 +179,7 @@ void collect_region_faces(Region *region, u8 checkClip)
                                     break;
                                 }
                             }
-                            D_80059200[face->material] = faceIndex;
+                            gMaterialFaceHeadIndex[face->material] = faceIndex;
                         }
                     }
                 }

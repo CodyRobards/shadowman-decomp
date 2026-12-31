@@ -21,7 +21,7 @@ void update_animated_texture_uv_offsets(u8, Tex262 *);
 extern Tex262 *gLoadedObject;
 extern u16 gTextureUvOffsetS;
 extern u16 gTextureUvOffsetT;
-extern s16 D_80059200[];
+extern s16 gMaterialFaceHeadIndex[];
 extern u8 gGammaLut[];
 extern u8 gPaletteIndexTable[];
 
@@ -135,8 +135,8 @@ Vtx262 *emit_mesh_display_list(Gfx262 *gfx, Vtx262 *vtx, Mesh262 *mesh, s16 idx)
         gfx = g;
         s = gTextureUvOffsetS;
         t = gTextureUvOffsetT;
-        fi = D_80059200[idx];
-        D_80059200[idx] = -1;
+        fi = gMaterialFaceHeadIndex[idx];
+        gMaterialFaceHeadIndex[idx] = -1;
         idx = gLoadedObject[idx].h.b.next;
         do {
             Face262 *face = &mesh->faces[fi];

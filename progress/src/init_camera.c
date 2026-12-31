@@ -83,7 +83,7 @@ void update_object_rotation_matrix(Instance *);
 void evaluate_animation_set(Instance *, Anim *);
 void func_8023DCBC(void *);
 void start_motion(Instance *, Anim *, s32, s32, s32, s32);
-void func_8023EC64(Model *, Anim *);
+void clone_array_from_model_to_motion(Model *, Anim *);
 u8 task_is_active(s32);
 void update_water_effects(void);
 void set_flag(s32);
@@ -177,7 +177,7 @@ void init_camera(void)
     D_80072C04 = 0xF;
     D_80072BD0 = 0x10;
     D_80072BC0 = 0x11;
-    func_8023EC64(gCamera.model, &gCameraMotion);
+    clone_array_from_model_to_motion(gCamera.model, &gCameraMotion);
     gCamera.m7E |= 0xC;
     update_object_rotation_matrix(&gCamera);
     gCameraMotion.m0 = -1;

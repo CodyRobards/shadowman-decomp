@@ -1116,3 +1116,26 @@ typedef struct {
     u8 pad48[0x6C - 0x48];
     f32 field6C;
 } SetActorStateActor;
+
+/* 3x4 transform (48 bytes): a row-major 3x3 rotation in rotation[3][3]
+ * followed by translation[3], the fourth row multiply_3x4_matrices reads
+ * through the flat 12-float layout. gYawMatrix at 0x8002D390 is one (48 bytes
+ * up to gZRotationMatrix); transform_vec3 reads only the 3x3 part. */
+typedef struct {
+    f32 rotation[3][3];
+    f32 translation[3];
+} Matrix3x4;
+
+/* Actor node behind the random sound-variant behaviour (func_80249454):
+ * the s16 state/behaviour id at +0x7A (the same slot the sound-trigger and
+ * lowering behaviours switch on) must be 0 for the sound to play. */
+typedef struct {
+    u8 pad00[0x7A];
+    s16 state;
+} ActorSoundVariantActor;
+
+/* Entry handed to func_80249454: actor node at +8. */
+typedef struct {
+    u8 pad00[8];
+    ActorSoundVariantActor *actor;
+} ActorSoundVariantEntry;

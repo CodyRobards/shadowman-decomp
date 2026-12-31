@@ -24,7 +24,7 @@ extern s32 gSystemFlags;
 extern Gfx224 *gDisplayListPosLayer0;
 extern Gfx224 *gDisplayListPos;
 extern Gfx224 *gDisplayListPosLayer2;
-extern s32 D_800591A0;
+extern s32 gFixedScaleMatrix;
 #define PKT(pkt, a, b) { Gfx224 *_g = (pkt); _g->w0 = (a); _g->w1 = (u32)(uintptr_t)(b); }
 
 /**
@@ -65,7 +65,7 @@ void build_transition_display_lists(Obj224 *arg0, u8 arg1) {
         }
         emit_othermode_layer0(0x3F);
         PKT(gDisplayListPosLayer0++, 0xDE000000, dl);
-        PKT(g++, 0xDA380002, &D_800591A0);
+        PKT(g++, 0xDA380002, &gFixedScaleMatrix);
         r = func_802234F4(g, r, rec, verts, rec->counts[0], 0, 0);
         verts += rec->counts[0];
     }
@@ -78,7 +78,7 @@ void build_transition_display_lists(Obj224 *arg0, u8 arg1) {
         }
         emit_othermode_layer1(0x3F);
         PKT(gDisplayListPos++, 0xDE000000, dl);
-        PKT(g++, 0xDA380002, &D_800591A0);
+        PKT(g++, 0xDA380002, &gFixedScaleMatrix);
         r = func_802234F4(g, r, rec, verts, rec->counts[1], 1, 0);
         verts += rec->counts[1];
     }
@@ -91,7 +91,7 @@ void build_transition_display_lists(Obj224 *arg0, u8 arg1) {
         }
         emit_othermode_layer2(0x3F);
         PKT(gDisplayListPosLayer2++, 0xDE000000, dl);
-        PKT(g++, 0xDA380002, &D_800591A0);
+        PKT(g++, 0xDA380002, &gFixedScaleMatrix);
         func_802234F4(g, r, rec, verts, rec->counts[2], 2, 0);
     }
 }

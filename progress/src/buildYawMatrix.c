@@ -16,17 +16,24 @@ f32 math_cos(f32);                             /* extern */
 f32 math_sin(f32);                             /* extern */
 extern M2C_UNK gYawMatrix;
 
-void buildYawMatrix(f32 arg0) {
-    f32 temp_fs0;
-    f32 temp_fs0_2;
-    f32 temp_fv0;
+/**
+ * Builds the yaw (Y-axis) rotation matrix in gYawMatrix from an angle in
+ * degrees: the ROM constant at 0x202498 converts it to radians, then the
+ * 3x3 rotation is filled as [cos, ., sin; ., ., .; -sin, ., cos], leaving
+ * the other entries and the translation row untouched. Camera and actor
+ * updates call this with their yaw (the +0x1C slot) before transforming
+ * vectors with gYawMatrix.
+ */
+void buildYawMatrix(f32 yawDegrees) {
+    f32 yawRadians;
+    f32 sinValue;
+    f32 cosValue;
 
-    temp_fs0 = arg0 * *(f32 *)0x202498;
-    temp_fs0_2 = math_sin(temp_fs0);
-    temp_fv0 = math_cos(temp_fs0);
-    M2C_FIELD(&gYawMatrix, f32 *, 0) = temp_fv0;
-    M2C_FIELD(&gYawMatrix, f32 *, 0x18) = (f32) -temp_fs0_2;
-    M2C_FIELD(&gYawMatrix, f32 *, 8) = temp_fs0_2;
-    M2C_FIELD(&gYawMatrix, f32 *, 0x20) = temp_fv0;
+    yawRadians = yawDegrees * *(f32 *)0x202498;
+    sinValue = math_sin(yawRadians);
+    cosValue = math_cos(yawRadians);
+    ((Matrix3x4 *)&gYawMatrix)->rotation[0][0] = cosValue;
+    ((Matrix3x4 *)&gYawMatrix)->rotation[2][0] = (f32) -sinValue;
+    ((Matrix3x4 *)&gYawMatrix)->rotation[0][2] = sinValue;
+    ((Matrix3x4 *)&gYawMatrix)->rotation[2][2] = cosValue;
 }
-
