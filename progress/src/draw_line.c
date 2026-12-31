@@ -18,7 +18,7 @@ typedef struct
 } Cam_8022E848;
 u8 *alloc_vertices(s32);
 void queue_primitive(u8 *, s32, u8 *, u8, u8, u8 *);
-void func_80222C6C(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
+void fill_vertex_record(void *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, u8 *);
 extern u8 *gLoadedObject;
 extern u8 D_80058E68[];
 extern Cam_8022E848 *gView;
@@ -64,9 +64,9 @@ s32 draw_line(Vec_8022E848 *arg0, Vec_8022E848 *arg1, f32 arg2, s32 arg3, u8 arg
     y *= invLength;
     x *= arg2;
     y *= arg2;
-    func_80222C6C(verts, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
-    func_80222C6C(verts + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
-    func_80222C6C(verts + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
-    func_80222C6C(verts + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    fill_vertex_record(verts, x1 - y, y1 + x, z1, 0, 1.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    fill_vertex_record(verts + 0x10, x0 - y, y0 + x, z0, 0, 1.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    fill_vertex_record(verts + 0x20, x0 + y, y0 - x, z0, 0, 0.0f, 1.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
+    fill_vertex_record(verts + 0x30, x1 + y, y1 - x, z1, 0, 0.0f, 0.0f, arg7[0], arg7[1], arg7[2], arg4, gLoadedObject + arg3 * 0x10);
     queue_primitive(verts, 0, D_80058E68, 4, 2, gLoadedObject + arg3 * 0x10);
 }

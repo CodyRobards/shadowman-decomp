@@ -88,7 +88,7 @@ void *load_shape(s32, s32);
 void update_object_rotation_matrix(void *);
 void *create_model_instance(void *);
 Obj2830 *alloc_object(void);
-void *func_8023CA10(s32, s32);
+void *lookup_remap_index_source(s32, s32);
 void remap_shape_indices(void *, void *);
 void evaluate_animation_set(void *, void *);
 void func_8023DCBC(void *);
@@ -215,7 +215,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         anim->unk0 = anim->unk2 = anim->unk4 = -1;
         anim->unk1C = anim->unk1A = anim->unk18 = 0;
         anim->unk1E = anim->unk20 = anim->unk22 = -1;
-        anim->unk48 = func_8023CA10(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk64);
+        anim->unk48 = lookup_remap_index_source(gWeaponInfo[type].unk4C, gWeaponInfo[type].unk64);
         remap_shape_indices(anim->unk48, obj->unk64);
         anim->unk3E = anim->unk48->count;
         anim->unk40 = memBlockAllocZeroed(anim->unk3E * 0x40, 2, 0);

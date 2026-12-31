@@ -1,6 +1,6 @@
 extern s32 D_0023CA48;
 extern s32 *func_80236594(s32 a, s32 b, s32 *c);
-s32 func_8023CA10(s32 arg0, s32 arg1) {
+s32 lookup_remap_index_source(s32 arg0, s32 arg1) {
     if (arg1 == -1) {
         return 0;
     } else {

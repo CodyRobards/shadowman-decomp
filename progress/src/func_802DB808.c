@@ -6,7 +6,7 @@ typedef struct { u8 pad0[0x3C]; f32 mtx[9]; } CamB808;
 
 f32 math_sin(f32);
 VtxB808 *alloc_vertices(s32);
-void func_80222C6C(VtxB808 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, TexB808 *);
+void fill_vertex_record(VtxB808 *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, TexB808 *);
 void func_80222D10(VtxB808 *, s32, s32, TexB808 *, Vec3 *);
 void push_view_matrix(f32 *);
 void pop_view_matrix(f32 *);
@@ -88,10 +88,10 @@ void func_802DB808(u8 alpha)
         bot1.x = next.x;
         bot1.y = next.y - h;
         bot1.z = next.z;
-        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 0.0f, 0.9375f, shade, shade, shade, shade, gLoadedObject + 4);
-        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 1.0f, 0.9375f, shade, shade, shade, shade, gLoadedObject + 4);
-        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 1.0f, 0.1f, shade, shade, shade, shade, gLoadedObject + 4);
-        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 0.0f, 0.1f, shade, shade, shade, shade, gLoadedObject + 4);
+        fill_vertex_record(&verts[0], top0.x, top0.y, top0.z, 0, 0.0f, 0.9375f, shade, shade, shade, shade, gLoadedObject + 4);
+        fill_vertex_record(&verts[1], bot0.x, bot0.y, bot0.z, 0, 1.0f, 0.9375f, shade, shade, shade, shade, gLoadedObject + 4);
+        fill_vertex_record(&verts[2], bot1.x, bot1.y, bot1.z, 0, 1.0f, 0.1f, shade, shade, shade, shade, gLoadedObject + 4);
+        fill_vertex_record(&verts[3], top1.x, top1.y, top1.z, 0, 0.0f, 0.1f, shade, shade, shade, shade, gLoadedObject + 4);
         func_80222D10(verts, 4, 4, gLoadedObject + 4, &origin);
 
         nv = 0;
@@ -132,11 +132,11 @@ void func_802DB808(u8 alpha)
                 cur.x = next.x;
             }
             v1 = v + step;
-            func_80222C6C(&verts[nv++], top0.x, top0.y, top0.z, 0, 0.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
-            func_80222C6C(&verts[nv++], bot0.x, bot0.y, bot0.z, 0, 1.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
+            fill_vertex_record(&verts[nv++], top0.x, top0.y, top0.z, 0, 0.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
+            fill_vertex_record(&verts[nv++], bot0.x, bot0.y, bot0.z, 0, 1.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
             v = v1;
-            func_80222C6C(&verts[nv++], bot1.x, bot1.y, bot1.z, 0, 1.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
-            func_80222C6C(&verts[nv++], top1.x, top1.y, top1.z, 0, 0.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
+            fill_vertex_record(&verts[nv++], bot1.x, bot1.y, bot1.z, 0, 1.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
+            fill_vertex_record(&verts[nv++], top1.x, top1.y, top1.z, 0, 0.0f, v, shade, shade, shade, shade, gLoadedObject + 3);
         }
         func_80222D10(verts, nv, 4, gLoadedObject + 3, &origin);
 
@@ -162,10 +162,10 @@ void func_802DB808(u8 alpha)
         bot1.x = next.x;
         bot1.y = -h;
         bot1.z = next.z;
-        func_80222C6C(&verts[0], top0.x, top0.y, top0.z, 0, 1.0f, 0.09375f, shade, shade, shade, shade, gLoadedObject + 4);
-        func_80222C6C(&verts[1], bot0.x, bot0.y, bot0.z, 0, 0.0f, 0.09375f, shade, shade, shade, shade, gLoadedObject + 4);
-        func_80222C6C(&verts[2], bot1.x, bot1.y, bot1.z, 0, 0.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
-        func_80222C6C(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
+        fill_vertex_record(&verts[0], top0.x, top0.y, top0.z, 0, 1.0f, 0.09375f, shade, shade, shade, shade, gLoadedObject + 4);
+        fill_vertex_record(&verts[1], bot0.x, bot0.y, bot0.z, 0, 0.0f, 0.09375f, shade, shade, shade, shade, gLoadedObject + 4);
+        fill_vertex_record(&verts[2], bot1.x, bot1.y, bot1.z, 0, 0.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
+        fill_vertex_record(&verts[3], top1.x, top1.y, top1.z, 0, 1.0f, 0.9f, shade, shade, shade, shade, gLoadedObject + 4);
         func_80222D10(verts, 4, 4, gLoadedObject + 4, &origin);
     }
     pop_view_matrix(gView->mtx);

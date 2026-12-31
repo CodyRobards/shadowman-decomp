@@ -1,17 +1,31 @@
-s32 find_wrapped_text_line_length();
-struct E { int a; int b; int c; int d; };
-extern struct E gTextLineQueue[];
+typedef struct TextLineNode TextLineNode;
+typedef u32 (*TextLineLengthFn)(TextLineNode *, u8 *, s32);
+
+/* One queued line of the on-screen text box (4 slots in a ring): the text
+ * and the node it came from, the character offset drawn from, and the
+ * wrapped length of the next line. Layout as in advance_and_draw_text_lines. */
+typedef struct {
+    u8 *text;
+    TextLineNode *node;
+    u32 charOffset;
+    u32 nextLineOffset;
+} TextLineQueueEntry;
+
+u32 find_wrapped_text_line_length(TextLineQueueEntry *, u8 *, s32);
+extern TextLineQueueEntry gTextLineQueue[];
 extern s32 gTextLineQueueDrawIndex;
 extern s32 gTextLineQueueCurrentIndex;
 
-void queue_next_text_line(s32 arg0, s32 arg1) {
-    s32 old;
+/* Queues the next wrapped line: advances the current-line ring index,
+ * remembers the previously drawn index, bumps the draw index, then fills
+ * the new slot (text, node, char offset 0) and its wrapped length. */
+void queue_next_text_line(TextLineNode *node, u8 *text) {
+    s32 previousDrawIndex;
     gTextLineQueueCurrentIndex = (gTextLineQueueCurrentIndex + 1) % 4;
-    old = gTextLineQueueDrawIndex;
-    gTextLineQueueDrawIndex = (old + 1) % 4;
-    gTextLineQueue[gTextLineQueueCurrentIndex].a = arg1;
-    gTextLineQueue[gTextLineQueueCurrentIndex].b = arg0;
-    gTextLineQueue[gTextLineQueueCurrentIndex].c = 0;
-    gTextLineQueue[gTextLineQueueCurrentIndex].d = find_wrapped_text_line_length(&gTextLineQueue[gTextLineQueueCurrentIndex], arg1, old);
+    previousDrawIndex = gTextLineQueueDrawIndex;
+    gTextLineQueueDrawIndex = (previousDrawIndex + 1) % 4;
+    gTextLineQueue[gTextLineQueueCurrentIndex].text = text;
+    gTextLineQueue[gTextLineQueueCurrentIndex].node = node;
+    gTextLineQueue[gTextLineQueueCurrentIndex].charOffset = 0;
+    gTextLineQueue[gTextLineQueueCurrentIndex].nextLineOffset = find_wrapped_text_line_length(&gTextLineQueue[gTextLineQueueCurrentIndex], text, previousDrawIndex);
 }
-

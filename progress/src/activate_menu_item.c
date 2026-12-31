@@ -1,6 +1,6 @@
 void mark_object_finished(void *);
 void cancel_menu(void *);
-void begin_menu_transition(void *, s32);
+void begin_menu_transition(void *, void *);
 
 typedef struct MenuPage MenuPage;
 typedef struct MenuItem MenuItem;
@@ -53,7 +53,7 @@ void activate_menu_item(MenuState *menu, MenuItem *item) {
     } else if (flags & 4) {
         cancel_menu(menu);
     } else if (flags & 8) {
-        begin_menu_transition(menu, (s32)item->nextMenu);
+        begin_menu_transition(menu, item->nextMenu);
         if (item->flags & 0x200) {
             menu->flags |= 0x200;
         }

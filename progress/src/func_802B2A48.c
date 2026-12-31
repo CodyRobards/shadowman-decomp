@@ -50,7 +50,7 @@ extern RibbonTexture D_80036B9C[];
 extern s32 D_8002C844;
 RibbonVertex *alloc_vertices(s32);
 void func_80222D10(RibbonVertex *, s32, s32, RibbonTexture *, RibbonVec *);
-void func_80222C6C(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
+void fill_vertex_record(RibbonVertex *, f32, f32, f32, s32, f32, f32, s32, s32, s32, s32, RibbonTexture *);
 void buildZRotationMatrix(f32);
 void draw_object(RibbonDraw *, s32, s32, s32);
 s32 acquireObject(s32);
@@ -163,8 +163,8 @@ void func_802B2A48(Ribbon *ribbon)
 r1 = red;
 g1 = green;
 b1 = blue;
-            func_80222C6C(&vertices[vertexCount], top.x, top.y, top.z, 0, 0.0f, t, r0, g0, b0, alpha, gLoadedObject + 3);
-            func_80222C6C(&vertices[vertexCount + 1], bottom.x, bottom.y, bottom.z, 0, 1.0f, t, r0, g0, b0, alpha, gLoadedObject + 3);
+            fill_vertex_record(&vertices[vertexCount], top.x, top.y, top.z, 0, 0.0f, t, r0, g0, b0, alpha, gLoadedObject + 3);
+            fill_vertex_record(&vertices[vertexCount + 1], bottom.x, bottom.y, bottom.z, 0, 1.0f, t, r0, g0, b0, alpha, gLoadedObject + 3);
 alpha -= alphaStep;
 red -= redStep;
 green -= greenStep;
@@ -174,8 +174,8 @@ blue -= blueStep;
             top2 = bottom2;
             top2.y += 2.0f;
             bottom2.y -= 2.0f;
-            func_80222C6C(&vertices[vertexCount + 2], bottom2.x, bottom2.y, bottom2.z, 0, 1.0f, t, r1, g1, b1, alpha, gLoadedObject + 3);
-            func_80222C6C(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, gLoadedObject + 3);
+            fill_vertex_record(&vertices[vertexCount + 2], bottom2.x, bottom2.y, bottom2.z, 0, 1.0f, t, r1, g1, b1, alpha, gLoadedObject + 3);
+            fill_vertex_record(&vertices[vertexCount + 3], top2.x, top2.y, top2.z, 0, 0.0f, t, r1, g1, b1, alpha, gLoadedObject + 3);
         }
         if (vertexCount > 0) {
             func_80222D10(vertices, vertexCount, 4, gLoadedObject, &ribbon->pos);
