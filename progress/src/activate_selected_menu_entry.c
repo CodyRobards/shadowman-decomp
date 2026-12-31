@@ -13,7 +13,7 @@ extern u8 D_8002DBA0[];
 extern u8 gKind4MenuEntryDesc[];
 extern s8 menuActorEntry[];
 void open_menu_entry_screen(void *);
-void clear_menu_equip_slot(s32);
+void unequip_menu_entry(s32);
 void activate_selected_menu_entry(s32 arg0)
 {
   Rec *base = gMenuEntries;
@@ -41,7 +41,7 @@ void activate_selected_menu_entry(s32 arg0)
     if (!arg0) mode = 0x10;
     if (gMenuEntries[gMenuCursorIndex].flags & 8)
     {
-      clear_menu_equip_slot(arg0);
+      unequip_menu_entry(arg0);
       if (gMenuEntries[gMenuCursorIndex].flags & gMenuLevelModeMask)
       {
         menuActorEntry[arg0] = gMenuCursorIndex;
@@ -51,5 +51,5 @@ void activate_selected_menu_entry(s32 arg0)
       return;
     }
   }
-  clear_menu_equip_slot(arg0);
+  unequip_menu_entry(arg0);
 }
