@@ -38,7 +38,7 @@ M2C_UNK restore_previous_active_model(s32);                         /* extern */
 M2C_UNK draw_actor_model_type35();                            /* extern */
 M2C_UNK draw_detached_slot0_actor();                            /* extern */
 M2C_UNK draw_oriented_actor_quad(void *);                      /* extern */
-M2C_UNK func_802BA110();              /* extern */
+M2C_UNK noop_actor_update_hook();              /* extern */
 M2C_UNK update_camera_aim(void *);
 s32 set_active_model(s32, s8, M2C_UNK);                /* extern */
 typedef struct {
@@ -222,7 +222,7 @@ void update_and_draw_actor_entry(Obj *entry) {
                     }
                 }
             }
-            func_802BA110(gActor, gBody);
+            noop_actor_update_hook(gActor, gBody);
             gActor->m44 &= ~0x800000;
         }
         if (gActor->m4C != 0) {

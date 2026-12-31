@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSound();
 s32 advance_triggered_object_state();
-s32 func_8025B644();
+s32 noop_stub_8025B644();
 extern s32 gObjectListHeads;
 
 /**
@@ -29,7 +29,7 @@ void trigger_nearby_type_014f_objects(void *self) {
     void *selfActor;
     void *object;
 
-    func_8025B644();
+    noop_stub_8025B644();
     selfActor = M2C_FIELD(self, void **, 8);
     object = *(s32 *)*(s32 *)((M2C_FIELD(selfActor, s8 *, 0x71) * 4) + gObjectListHeads);
     if (object != NULL) {

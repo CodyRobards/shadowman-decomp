@@ -28,7 +28,7 @@ void reset_actor_lists_and_object_types(void);
 void reset_level_transition_state(void);
 void activate_first_entry_of_type(s32);
 void set_flag(s32);
-void func_8026ED04(void);
+void noop_stub_8026ED04(void);
 void clear_actor_object_lookup_table(void);
 void init_effect_pools_and_colors(void);
 
@@ -65,7 +65,7 @@ void func_8025C444(void) {
     set_flag(0x2E);
     set_flag(0x32);
     activate_first_entry_of_type(0);
-    func_8026ED04();
+    noop_stub_8026ED04();
     D_80031211 = 0;
     if (D_8004DF48 != 0) {
         D_8004DF48 = 0;

@@ -54,7 +54,7 @@ extern void transformVector(f32, f32, f32, void *, void *);
 extern void transform_vector_by_matrix(f32, f32, f32, void *, void *);
 extern s32 sweep_sphere_contacts(SweepVec *, SweepVec *, s32, s32);
 extern void setup_face_plane(SweepHit *);
-extern void func_802CB820(void);
+extern void noop_camera_sweep_hook(void);
 
 /**
  * Sweeps each active probe along the motion, up to 5 collision passes: on the closest hit it advances
@@ -245,7 +245,7 @@ void sweep_with_collision_response(Sweep *sweep, f32 bounce) {
         D_8005EA6C = z + dz;
         if (pass >= 5) {
             if (sweep == &gCameraSweep) {
-                func_802CB820();
+                noop_camera_sweep_hook();
             }
             break;
         }

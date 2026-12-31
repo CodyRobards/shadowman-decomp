@@ -102,7 +102,7 @@ s32 flag_is_set(s32);
 s32 find_level_spawn_arg(Vec3 *);
 void *read_streamed_entry_table(void *, s16);
 void set_actor_active_flags(Ai2830 *);
-void func_802BA2CC(Ai2830 *, Obj2830 *);
+void noop_post_spawn_actor_hook(Ai2830 *, Obj2830 *);
 void apply_selected_effect_transform(void *);
 extern const u8 D_212038[];
 extern const Type2830 gWeaponInfo[];
@@ -300,6 +300,6 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     }
     obj->unk78 = -1;
     update_object_rotation_matrix(obj);
-    func_802BA2CC(ai, obj);
+    noop_post_spawn_actor_hook(ai, obj);
     return ai;
 }

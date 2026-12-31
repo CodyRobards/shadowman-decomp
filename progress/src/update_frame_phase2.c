@@ -5,7 +5,7 @@ extern State gEffectState;
 void queue_sprite();
 s32 find_object_by_id();
 void collect_and_emit_active_object();
-void func_802387D0();
+void noop_frame_phase2_hook();
 void call_linked_list_callbacks();
 void update_palette_cycling();
 void update_screen_fade();
@@ -16,7 +16,7 @@ void handle_view_switch_buttons();
 void update_active_model_actor_lists();
 void draw_view_model();
 void update_level_gauges();
-void func_80273634();
+void noop_frame_phase2_before_effects_hook();
 void update_and_draw_particles();
 void update_flares();
 void update_spawn_nodes();
@@ -44,12 +44,12 @@ typedef struct { u32 w0; u32 w1; } Gfx;
  * draws the view/active models, updates actors, particles, spawn nodes and flares, then draws the
  * fullscreen overlay sprite and level gauges. D_800458F0 is the overlay-active flag gating the sprite,
  * overlay render and gauges; gEffectState.unk6 enables the scrolling text and suppresses gauges, and
- * unk20==0 enables flare updates. func_802387D0 and func_80273634 are empty hooks called only from
+ * unk20==0 enables flare updates. noop_frame_phase2_hook and noop_frame_phase2_before_effects_hook are empty hooks called only from
  * here.
  */
 void update_frame_phase2(void) {
     update_palette_cycling();
-    func_802387D0();
+    noop_frame_phase2_hook();
     draw_view_model();
     update_screen_fade();
     if (gFreezeUpdates == 0) {
@@ -62,7 +62,7 @@ void update_frame_phase2(void) {
             GFX(0xE200001C, 0x552078);
         }
     }
-    func_80273634();
+    noop_frame_phase2_before_effects_hook();
     update_effect_nodes();
     if (D_800458F0 != 0 && D_8007C2E1 != 0) {
         queue_sprite(0, 0, gScreenWidth, gScreenHeight, 2, 2, D_80036AF8, 0, 0, 3, 0, 0, 0, 0xFF);

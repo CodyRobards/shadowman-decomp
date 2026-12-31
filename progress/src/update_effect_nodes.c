@@ -26,7 +26,7 @@ void spawn_effect_at_each_model_point(Rec *, s32, s32);
 void free_sound_node(Rec *, s32);
 void update_timed_debris_burst_effect(Rec *, s32, s32);
 void burst_six_particles_and_free_node(Rec *, s32, s32);
-void func_802BA2DC(void);
+void effect_update_nodes_end_noop(void);
 
 /**
  * Walks the effect node list each frame: runs the type/flag-gated sound-effect updates,
@@ -111,5 +111,5 @@ void update_effect_nodes(void) {
             node = nextNode;
         } while (node != NULL);
     }
-    func_802BA2DC();
+    effect_update_nodes_end_noop();
 }

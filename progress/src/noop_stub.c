@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,7 +11,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801064B4(void) {
-
+/** Empty stub: returns immediately. Its only caller, the boot routine
+ *  func_80116920, calls it between invalidate_icache and a cartridge
+ *  ROM header read; in this build it has no effect (placeholder/hook). */
+void noop_stub(void) {
 }
-

@@ -12,7 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void clear_s32_at_pointer(s32 *arg0) {
-    *arg0 = 0;
+/**
+ * Stores zero through ptr. Called by clear_synth_driver_if_set to clear a synth-driver word through a
+ * pointer.
+ */
+void clear_s32_at_pointer(s32 *ptr) {
+    *ptr = 0;
 }
 

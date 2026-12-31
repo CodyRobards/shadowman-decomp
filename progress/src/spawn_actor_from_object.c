@@ -7,7 +7,7 @@ typedef struct {
     char pad20[4];
     s16 modelId;
 } Obj;
-s32 func_80273FF8();
+s32 returns_one_stub_80273FF8();
 void spawn_actor(f32 *, f32 *, s32, u32, s32, s32);
 void set_active_model(s32, s32, s32);
 extern s32 gObjectList;
@@ -22,7 +22,7 @@ s32 spawn_actor_from_object(Obj *object, s32 actorType) {
     f32 spawnPos[3];
     f32 spawnRot[3];
 
-    if ((func_80273FF8() & 0xFF) == 1) {
+    if ((returns_one_stub_80273FF8() & 0xFF) == 1) {
         spawnPos[0] = object->pos[0];
         spawnPos[1] = object->pos[1];
         spawnPos[2] = object->pos[2];

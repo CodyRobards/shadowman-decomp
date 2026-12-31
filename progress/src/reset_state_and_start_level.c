@@ -31,7 +31,7 @@ M2C_UNK call_level_reset_hook();                            /* extern */
 M2C_UNK reset_level_transition_state();                            /* extern */
 M2C_UNK activate_first_entry_of_type(M2C_UNK);                     /* extern */
 M2C_UNK set_flag(M2C_UNK);                     /* extern */
-M2C_UNK func_8026ED04();                            /* extern */
+M2C_UNK noop_stub_8026ED04();                            /* extern */
 M2C_UNK clear_actor_object_lookup_table();                            /* extern */
 M2C_UNK init_effect_pools_and_colors();                            /* extern */
 extern s8 D_8001FDF2;
@@ -94,7 +94,7 @@ void reset_state_and_start_level(void) {
     set_flag(0x2E);
     set_flag(0x32);
     activate_first_entry_of_type(0);
-    func_8026ED04();
+    noop_stub_8026ED04();
     D_80031211 = 0;
     if (D_8004DF48 != 0) {
         D_8004DF48 = 0;

@@ -18,7 +18,7 @@ typedef struct Node802B7270 {
 } Node802B7270;
 
 Node802B7270 *memBlockAllocZeroed(s32, s32, s32);
-void func_802BA2D4(void);
+void noop_effect_node_pool_init_hook(void);
 extern Node802B7270 *gEffectNodeFreeList;
 extern Node802B7270 *gEffectNodePoolBase;
 extern s32 gEffectNodeList;
@@ -27,7 +27,7 @@ extern s32 gEffectNodeList;
  * Initializes the effect node pool: clears the active node list, allocates a 0x960-byte zeroed block
  * (50 nodes of 0x30 bytes) into the free-list head and pool base, links nodes 0-48 to their successors
  * (terminating node 49 with a null next) while zeroing their known fields, then calls the empty
- * func_802BA2D4 hook.
+ * noop_effect_node_pool_init_hook hook.
  */
 void init_effect_node_pool(void) {
     u32 nodeIndex;
@@ -49,6 +49,6 @@ void init_effect_node_pool(void) {
         gEffectNodePoolBase[nodeIndex].unk19 = 0;
     }
     gEffectNodePoolBase[nodeIndex].next = 0;
-    func_802BA2D4();
+    noop_effect_node_pool_init_hook();
 }
 

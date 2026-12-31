@@ -5,7 +5,7 @@ s32 digit_char_or_zero(s32);
 s32 text_delimiter_code(s32);
 s32 uppercase_ascii_down_by_0x20(s32);
 s32 hex_digit_or_zero(s32);
-u32 func_80227024(u32);
+u32 is_ascii_byte(u32);
 u8 *str_chr(u8 *, s32);
 s32 parse_s32(u8 *, u8 **, s32);
 u32 parse_u32(u8 *, u8 **, s32);
@@ -45,7 +45,7 @@ s32 sscanf_inner(u8 *input, u8 *format0, void ***args)
   READ_T();
   while (*format)
   {
-    if (!func_80227024(*format))
+    if (!is_ascii_byte(*format))
     {
       remaining = str_len(format);
       if (remaining > 0)

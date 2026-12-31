@@ -45,9 +45,9 @@ extern void clear_screen_buffers(void);
 extern void flush_pending_other_mode_l(s32);
 extern void setup_framebuffers_and_video_mode(void);
 extern void cleanup_stale_texture_table_entries(void);
-extern void func_80230AA0(void);
+extern void noop_stub_80230AA0(void);
 extern void emit_pending_effect_mode_commands(void);
-extern void func_80246710(void);
+extern void noop_stub_80246710(void);
 
 extern s32 D_1007A0;
 extern const char D_200000[], D_20002C[], D_200038[];
@@ -145,7 +145,7 @@ void game_main_loop(void)
         }
         flush_pending_other_mode_l(0x3F);
         cleanup_stale_texture_table_entries();
-        func_80230AA0();
+        noop_stub_80230AA0();
 
         if (gSystemFlags & 1) {
             u32 heapUsedKb;
@@ -170,7 +170,7 @@ void game_main_loop(void)
         }
 
         if (gSystemFlags & 0x400) {
-            func_80246710();
+            noop_stub_80246710();
         }
         if (gSystemFlags & 0x10) {
             copy_tlb_page_manager_stats(&debug.stats);

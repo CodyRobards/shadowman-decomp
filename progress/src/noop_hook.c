@@ -12,6 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Empty no-op stub: the body is just jr ra. Directly called from 13 places across transition, camera,
+ * effects and weapon code, each passing a small integer (0, 1 or 4) in $a0 that it ignores, and every
+ * caller drops the result — a placeholder hook for a subsystem that does nothing in this build.
+ */
 void noop_hook(void) {
 
 }

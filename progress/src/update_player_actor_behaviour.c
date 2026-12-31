@@ -79,7 +79,7 @@ void play_actor_state_animation(s32, s32, s32, s32);
 void release_aim_entries_7_8_9(void);
 void update_aim_entries_7_through_9_toward_camera(void);
 void find_best_visible_node(void);
-void func_80291AC8(s32);
+void player_actor_attack_noop(s32);
 u8 actor_try_start_attack(s32, s32);
 u8 try_commit_actor_attack(s32);
 void play_actor_anim(s32, s32);
@@ -198,7 +198,7 @@ void update_player_actor_behaviour(void) {
             gActor->f20 = -1;
             if (try_commit_actor_attack(6) == 1) {
                 if (gActor->f3C != 3) break;
-                func_80291AC8(-1);
+                player_actor_attack_noop(-1);
                 break;
             }
             gActor->f20 = s;
@@ -341,7 +341,7 @@ L27C:
     case 23:
         update_aim_entries_7_through_9_toward_camera();
         gActor->f94 = 0;
-        if (begin_attack_if_in_range(6, sv) == 1) func_80291AC8(-1);
+        if (begin_attack_if_in_range(6, sv) == 1) player_actor_attack_noop(-1);
         {
             Obj *p = gActor;
             p->fC4 = p->fC4 - (f32)gFrameCounters[1];
@@ -351,7 +351,7 @@ L27C:
                 break;
             }
             if (set_state_if_anim_done(p->f3B) == 1) {
-                func_80291AC8(-1);
+                player_actor_attack_noop(-1);
                 r = randomNext() % 100;
                 if (r < 0x64) force_play_actor_anim(0xF, 0x64);
                 if (r < 0x46) force_play_actor_anim(0x20, 0x64);

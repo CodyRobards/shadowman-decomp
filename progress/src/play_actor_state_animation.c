@@ -4,7 +4,7 @@ extern Actor *gActor;
 s32 force_play_actor_anim(s32, s32);
 void start_actor_reaction(s32);
 void trigger_actor_reaction_once(void);
-void func_802745BC(void);
+void noop_post_state2_anim_hook(void);
 s32 lookup_actor_table_value(s32, u32);
 s32 lookup_effect_kind(s32);
 /**
@@ -67,7 +67,7 @@ s32 play_actor_state_animation(s32 state0AnimId, s32 state1AnimId, s32 state2Ani
         switch (lookup_actor_table_value(gActor->actorIndex, gActor->animState)) {
         case 5:
         case 6:
-            func_802745BC();
+            noop_post_state2_anim_hook();
             break;
         }
         return 2;

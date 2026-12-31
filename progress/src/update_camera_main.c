@@ -44,7 +44,7 @@ M2C_UNK update_aim_sweep_and_marker();                            /* extern */
 M2C_UNK apply_camera_sweep_transform();                            /* extern */
 M2C_UNK update_camera_follow();                            /* extern */
 M2C_UNK prepare_camera_contact_query();                            /* extern */
-M2C_UNK func_802BBAE4();                            /* extern */
+M2C_UNK noop_after_camera_motion_flags_hook();                            /* extern */
 M2C_UNK update_camera_contact_yaw();                            /* extern */
 M2C_UNK try_player_approach();                            /* extern */
 M2C_UNK update_camera_motion_entry3();                            /* extern */
@@ -498,7 +498,7 @@ block_19:
                 }
             }
             update_camera_motion_slot_flags();
-            func_802BBAE4();
+            noop_after_camera_motion_flags_hook();
             gAimFallbackPlayerCount = 0;
             gAimCandidateCount = 0;
             update_aim_targets();

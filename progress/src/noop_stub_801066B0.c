@@ -12,6 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/**
+ * Empty stub that returns immediately and does nothing. It sits between init_tlb_page_manager and
+ * build_cumulative_offsets in the boot/runtime code; no direct caller or ROM function pointer to it
+ * was found, so it is likely a placeholder or hook called indirectly.
+ */
 void noop_stub_801066B0(void) {
 
 }
