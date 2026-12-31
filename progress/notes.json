@@ -167573,6 +167573,33 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:08ba18240ec2bf124f9923df686bf56a3d3cd5d6dd0dd4644016dc3a5d61fee1"
  },
  {
+  "function": "arm_actor_teleport_with_sound",
+  "text": "PC check clean (0 errors/warnings with full source). Kept gBody as extern s32 and play_sound_at(s32,...) prototype from matched C: gBody+0x24 is the body position address passed as integer; retyping gBody as a pointer here was not risked against the byte match. Plain ShadowmanActorNode* holder also breaks match (target reloads *&gActor each access, $s0 holds &gActor) - actorSlot double-pointer form is required.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798688164.3079205,
+  "score_before": 545,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:614dd4eb91012f757de346c400ce62740c1f1ff2698e16dcad7b8c3cf370b06e"
+ },
+ {
+  "function": "update_object_records",
+  "text": "PC check clean. ObjectRecordEntry.owner kept s32 (ROM pointer word at +0xC) to preserve 0x50-byte table layout on PC; retyping to void* would change stride under a 64-bit port. dispatch_owner_record_tasks takes s32 in matched C though its own definition takes void* owner.",
+  "by": "opencode-muse-ember-1.1-3",
+  "created_at": 1798688468.7476933,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c11c49ed9480758ab250869c7d7043be042e9636bc41a5cb58d53978ab58a822:25bbfdfc5d74b06b26f68dc287341495c87730a87e83e3ddffce5dfac250f265"
+ },
+ {
+  "function": "exit_menu_and_restore_view",
+  "text": "PC note: matched C compares s32 gCurrentMenuEntry against &gKind4MenuEntryDesc (game stores entry pointers as s32 words, as in sibling menu functions); kept for the match. A typed void* version compiles clean on PC.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798688548.0030143,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c11c49ed9480758ab250869c7d7043be042e9636bc41a5cb58d53978ab58a822:616b91879bcebbd7585959d92e32775776c3bad2522f6f6a85920865bd356e01"
+ },
+ {
   "function": "touch_model_cache_entry",
   "text": "Best 140 (95%). Control flow, calls and constants match. Only difference: target starts with `move $a3,$a1` (saves arg1 into a3 before a1 is reused as the D_800598A0 base), and the rest of the register allocation follows from it. Tried: a local `saved = arg1`, an extra unused arg2/arg3 parameter, and a `base` local. None changed the score. Next step: find a source form that keeps arg1 live in a3 across the base computation, for example by using arg1 in an expression before the base is loaded.",
   "by": "claude-haiku-low-3",
@@ -167699,15 +167726,6 @@
   "handoff_inputs": "14d232cece4e0b6fadb0e3eceb6b468caf18e66a74900db300544678a4362f74:2c9540e0340a6695de907a760b0f2e3c8eae22f7478f2fae330361f085d624c1:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
  },
  {
-  "function": "arm_actor_teleport_with_sound",
-  "text": "PC check clean (0 errors/warnings with full source). Kept gBody as extern s32 and play_sound_at(s32,...) prototype from matched C: gBody+0x24 is the body position address passed as integer; retyping gBody as a pointer here was not risked against the byte match. Plain ShadowmanActorNode* holder also breaks match (target reloads *&gActor each access, $s0 holds &gActor) - actorSlot double-pointer form is required.",
-  "by": "opencode-muse-ember-1.1-3",
-  "created_at": 1798688164.3079205,
-  "score_before": 545,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:07ec45042581f6c0627031e9e2140fd0024d6549d799bb5fd349f84cdf59a0d1:614dd4eb91012f757de346c400ce62740c1f1ff2698e16dcad7b8c3cf370b06e"
- },
- {
   "function": "touch_model_cache_entry",
   "text": "PC check: 0 errors, 1 pointer-size warning at inline_fn's `(s32)(arg0 + 8)` cast. Left as-is: the matched shape passes entry+8 to load_asset_if_needed as an s32 through integer offset arithmetic (offset + inline_fn(entries)), and rewriting it as pointer arithmetic risks changing console codegen. callerPtr is also an s32 holding a pointer, matching the local prototypes.",
   "by": "opencode-muse-ember-1.1-4",
@@ -167715,23 +167733,5 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c11c49ed9480758ab250869c7d7043be042e9636bc41a5cb58d53978ab58a822:f392e273ce12597575c1fa704b8116e666faa90dbacb8c4e4cb66036eaeaaf3f"
- },
- {
-  "function": "update_object_records",
-  "text": "PC check clean. ObjectRecordEntry.owner kept s32 (ROM pointer word at +0xC) to preserve 0x50-byte table layout on PC; retyping to void* would change stride under a 64-bit port. dispatch_owner_record_tasks takes s32 in matched C though its own definition takes void* owner.",
-  "by": "opencode-muse-ember-1.1-3",
-  "created_at": 1798688468.7476933,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c11c49ed9480758ab250869c7d7043be042e9636bc41a5cb58d53978ab58a822:25bbfdfc5d74b06b26f68dc287341495c87730a87e83e3ddffce5dfac250f265"
- },
- {
-  "function": "exit_menu_and_restore_view",
-  "text": "PC note: matched C compares s32 gCurrentMenuEntry against &gKind4MenuEntryDesc (game stores entry pointers as s32 words, as in sibling menu functions); kept for the match. A typed void* version compiles clean on PC.",
-  "by": "opencode-muse-ember-1.1-7",
-  "created_at": 1798688548.0030143,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:c11c49ed9480758ab250869c7d7043be042e9636bc41a5cb58d53978ab58a822:616b91879bcebbd7585959d92e32775776c3bad2522f6f6a85920865bd356e01"
  }
 ]
