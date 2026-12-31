@@ -38,7 +38,7 @@ extern s32 D_80030C78;
 extern CameraView D_80030CD4;
 extern CameraFov *D_80030D00;
 extern CameraMode gCameraModes[];
-extern s32 D_80030E34;
+extern s32 gCameraSlotCounter;
 extern s32 D_80030E38;
 extern s32 D_80044FB8;
 extern f32 gTransitionRadiusSq;
@@ -102,10 +102,10 @@ void func_802630C8(Camera *arg0) {
         gMode5Camera.rot2.z = 0.0f;
     }
     if (gAltViewActive == 0) {
-        if (D_80030E34 == 3) {
-            D_80030E34 = D_80030E38;
+        if (gCameraSlotCounter == 3) {
+            gCameraSlotCounter = D_80030E38;
         }
-        D_80030E38 = D_80030E34;
+        D_80030E38 = gCameraSlotCounter;
         if (gInputPressed & 0x40000) {
             D_80030C78++;
             if (D_80030C78 >= 6) {
@@ -118,17 +118,17 @@ void func_802630C8(Camera *arg0) {
                 D_80030C78 = 5;
             }
         }
-        if ((gInputPressed & 0x10000) && (D_80030E34 > 0)) {
-            D_80030E34--;
+        if ((gInputPressed & 0x10000) && (gCameraSlotCounter > 0)) {
+            gCameraSlotCounter--;
         }
-        if ((gInputPressed & 0x20000) && (D_80030E34 < 2)) {
-            D_80030E34++;
+        if ((gInputPressed & 0x20000) && (gCameraSlotCounter < 2)) {
+            gCameraSlotCounter++;
         }
         if (gInputPressed & 0x100000) {
             D_80030C78 = 0;
-            D_80030E34 = 1;
+            gCameraSlotCounter = 1;
         }
-        if (D_80030E34 < 3) {
+        if (gCameraSlotCounter < 3) {
             buildYawMatrix(gCameraYaw + D_80030C78 * 60);
         } else {
             buildYawMatrix(gCameraYaw);
@@ -143,23 +143,23 @@ void func_802630C8(Camera *arg0) {
         sp20.y = gCameraMotion.object->height;
         D_80030D00->unk10 = 24.0f;
     }
-    sp40 = gCameraModes[D_80030E34].offset;
+    sp40 = gCameraModes[gCameraSlotCounter].offset;
     if (D_8002DC40 != 0) {
         D_8002DC40 = 0;
         sp40.z *= 0.5f;
     }
-    if ((gUnderwater != 0) && (D_80030E34 == 0)) {
+    if ((gUnderwater != 0) && (gCameraSlotCounter == 0)) {
         r = gCameraPitch;
         if (90.0f < r) {
             r = 90.0f;
         }
         sp40.z -= r;
     }
-    if ((gCameraMotion.flags & 0x400) && (D_80030E34 == 2)) {
+    if ((gCameraMotion.flags & 0x400) && (gCameraSlotCounter == 2)) {
         sp40.z -= 50.0f;
         sp40.x -= 50.0f;
     }
-    if ((D_80030E34 == 0) && ((gCameraMotion.id == 0x14) || (gCameraMotion.id == 0x64))) {
+    if ((gCameraSlotCounter == 0) && ((gCameraMotion.id == 0x14) || (gCameraMotion.id == 0x64))) {
         sp40.z -= 100.0f;
     }
     func_802630C8_xform(&sp40, sp10);
@@ -168,7 +168,7 @@ void func_802630C8(Camera *arg0) {
     }
     reset_contact_entry_count();
     D_8002D320 = 1;
-    range = gCameraModes[D_80030E34].range;
+    range = gCameraModes[gCameraSlotCounter].range;
     sp30[0] = sp20.x + sp10[0] * 0.5f;
     sp30[1] = sp20.y + sp10[1] * 0.5f;
     sp30[2] = sp20.z + sp10[2] * 0.5f;
@@ -197,7 +197,7 @@ void func_802630C8(Camera *arg0) {
     arg0->pos.x += (arg0->target.x - arg0->pos.x) / posRate;
     arg0->pos.y += (arg0->target.y - arg0->pos.y) / posRate;
     arg0->pos.z += (arg0->target.z - arg0->pos.z) / posRate;
-    func_802630C8_xform(&gCameraModes[D_80030E34].focus, sp10);
+    func_802630C8_xform(&gCameraModes[gCameraSlotCounter].focus, sp10);
     sp10[0] += sp20.x;
     sp10[1] += sp20.y;
     sp10[2] += sp20.z;
@@ -246,7 +246,7 @@ void func_802630C8(Camera *arg0) {
             arg0->rot.y = arg0->rot.y - ad / rotRate;
         }
     }
-    if ((D_80030E34 == 3) && (gAltViewActive == 0) &&
+    if ((gCameraSlotCounter == 3) && (gAltViewActive == 0) &&
         (fabsf(arg0->pos.x - arg0->target.x) + fabsf(arg0->pos.y - arg0->target.y) + fabsf(arg0->pos.z - arg0->target.z) < 75.0f)) {
         gAltViewActive = 1;
     }

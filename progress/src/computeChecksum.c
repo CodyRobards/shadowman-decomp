@@ -1,20 +1,25 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-u32 computeChecksum(u8 *arg0, u32 arg1) {
-    u32 var_v1;
-    u32 var_a2;
-    u8 *var_v0;
+/**
+ * Returns the checksum of a byte buffer: the sum (mod 2^32) of its first `length` bytes, or 0 for a
+ * zero-length buffer. Used to verify unpacked chunks in unpack_chunk_checked and to write/verify the
+ * save-game checksum (over 0x48D3 bytes) in saveGameData and loadGameData.
+ */
+u32 computeChecksum(u8 *data, u32 length) {
+    u32 index;
+    u32 checksum;
+    u8 *cursor;
 
-    var_v1 = 0;
-    var_a2 = 0;
-    if (arg1 != 0) {
-        var_v0 = arg0;
+    index = 0;
+    checksum = 0;
+    if (length != 0) {
+        cursor = data;
         do {
-            var_v0 = arg0 + var_v1;
-            var_v1 += 1;
-            var_a2 += *var_v0;
-        } while (var_v1 < arg1);
+            cursor = data + index;
+            index += 1;
+            checksum += *cursor;
+        } while (index < length);
     }
-    return var_a2;
+    return checksum;
 }
 

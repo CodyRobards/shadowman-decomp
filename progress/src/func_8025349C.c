@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80073348;
+extern M2C_UNK gPendingCameraWater;
 
 void func_8025349C(void) {
-    M2C_FIELD(&D_80073348, s32 *, 0) = 0;
-    M2C_FIELD(&D_80073348, s32 *, 4) = 0;
+    M2C_FIELD(&gPendingCameraWater, s32 *, 0) = 0;
+    M2C_FIELD(&gPendingCameraWater, s32 *, 4) = 0;
 }
 

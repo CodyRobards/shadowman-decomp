@@ -17,7 +17,12 @@ M2C_UNK init_acquired_object_table();                            /* extern */
 M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_209FCC;
 
-void func_8025C5DC(void) {
+/**
+ * One step of the level-start reset (called by reset_state_and_start_level): passes &D_209FCC to the
+ * empty stub func_802D0850, evicts model-cache entries flagged for eviction, then re-initialises the
+ * acquired-object table for the new level.
+ */
+void evict_flagged_models_and_init_acquired_table(void) {
     func_802D0850(&D_209FCC);
     evict_flagged_model_cache_entries();
     init_acquired_object_table();

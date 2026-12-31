@@ -1,5 +1,3 @@
-/* identical to alUnlink in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -13,17 +11,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alUnlink(void *arg0) {
-    void **temp_v1_2;
-    void *temp_v1;
+/* Node of a doubly-linked list: next at +0, prev at +4 (the libaudio
+ * queue/list nodes this unlinks). */
+typedef struct AlListNode {
+    struct AlListNode *next;
+    struct AlListNode *prev;
+} AlListNode;
 
-    temp_v1 = M2C_FIELD(arg0, void **, 0);
-    if (temp_v1 != NULL) {
-        M2C_FIELD(temp_v1, void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+/**
+ * Unlinks node from its doubly-linked list: its next node's prev is
+ * pointed back at node's prev, and its prev node's next is pointed
+ * forward at node's next. Either neighbour may be NULL (list ends).
+ * Used all over the audio library for event queues, DMA buffers and
+ * voices.
+ */
+void alUnlink(AlListNode *node) {
+    AlListNode *next;
+    AlListNode *prev;
+
+    next = node->next;
+    if (next != NULL) {
+        next->prev = node->prev;
     }
-    temp_v1_2 = M2C_FIELD(arg0, void ***, 4);
-    if (temp_v1_2 != NULL) {
-        *temp_v1_2 = M2C_FIELD(arg0, void **, 0);
+    prev = node->prev;
+    if (prev != NULL) {
+        prev->next = node->next;
     }
 }
-

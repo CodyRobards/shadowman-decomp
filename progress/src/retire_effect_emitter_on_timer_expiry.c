@@ -14,9 +14,25 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_effect_emitter_if_expired();                            /* extern */
 
-void retire_effect_emitter_on_timer_expiry(void *arg0) {
-    if (M2C_FIELD(arg0, f32 *, 0x54) <= 0.0f) {
+/* Effect emitter record (see spawn_effect_emitter): the duration at
+ * +0x50 (started at 100.0) and the life timer at +0x54 counted down by
+ * update_effect_emitter. */
+typedef struct {
+    u8 pad00[0x50];
+    f32 duration;
+    f32 life;
+} TimerExpiringEmitter;
+
+/**
+ * Retire an effect emitter once its life timer has run out: if the
+ * timer at +0x54 is <= 0, hand the emitter to
+ * free_effect_emitter_if_expired, which re-checks both timers, frees
+ * the block the emitter owns and returns it to the particle free list.
+ * The emitter is still in $a0 at the call, as the unprototyped callee
+ * declaration expects.
+ */
+void retire_effect_emitter_on_timer_expiry(TimerExpiringEmitter *emitter) {
+    if (emitter->life <= 0.0f) {
         free_effect_emitter_if_expired();
     }
 }
-

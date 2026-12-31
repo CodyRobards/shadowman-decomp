@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 gBody;
-extern s32 D_8007AFB0;
+extern s32 gSavedActor;
 extern s32 gActor;
-extern s32 D_8007B0AC;
+extern s32 gSavedBody;
 
 void restore_current_actor(void) {
-    gBody = D_8007B0AC;
-    gActor = D_8007AFB0;
+    gBody = gSavedBody;
+    gActor = gSavedActor;
 }
 

@@ -17,7 +17,7 @@ void call_linked_list_callbacks();
 void update_input_state(s32 *);
 void update_object_zone_triggers();
 void func_8025349C();
-void func_802534B0();
+void apply_camera_water_level();
 void setup_level_camera_and_actors();
 void update_active_model_actor_lists();
 void update_pending_node_goal(S_D_209890 *);
@@ -80,7 +80,7 @@ void update_frame_phase1(void)
   D_8007B000 = 0;
   gInputRingIndex = (gInputRingIndex + 1) % 10;
   gInputHistory[gInputRingIndex] = gInputPressed;
- do { update_input_state(&gInputHistory[gInputRingIndex]); set_active_model(gObjectList, gActiveModelId, 0); update_object_zone_triggers(); if (((gCameraModeIndex == 2) || (gCameraModeIndex == 5)) || (gCameraModeIndex == 4)) { process_level_zones_at_point(gView->x, gView->y, gView->z); } else { tickCount = gFrameTicks; if (tickCount > 0) { cameraStep.x = (gCamera.pos.x - gPrevCameraPos.x) / (f32)tickCount; cameraStep.y = (gCamera.pos.y - gPrevCameraPos.y) / (f32)tickCount; cameraStep.z = (gCamera.pos.z - gPrevCameraPos.z) / (f32)tickCount; interpolatedPos = gPrevCameraPos; for (substep = 0; substep < gFrameTicks; substep++) { interpolatedPos.x += cameraStep.x; interpolatedPos.y += cameraStep.y; interpolatedPos.z += cameraStep.z; process_level_zones_at_point(interpolatedPos.x, interpolatedPos.y, interpolatedPos.z); } } else { process_level_zones_at_point(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z); } } func_802534B0(); if (gLevels[gLevelId].unk18 != 0) { update_pending_node_goal(gLevels); } func_8010A05C(); func_8025349C(); call_linked_list_callbacks(gLevelObjectListHead); contacts = gContacts; if ((*((s32 *) (contacts + 0x108))) != 0) { gCamera.pos.y += *((f32 *) 0x20A198); } update_active_model_actor_lists(gActiveModelId); } while (0);
+ do { update_input_state(&gInputHistory[gInputRingIndex]); set_active_model(gObjectList, gActiveModelId, 0); update_object_zone_triggers(); if (((gCameraModeIndex == 2) || (gCameraModeIndex == 5)) || (gCameraModeIndex == 4)) { process_level_zones_at_point(gView->x, gView->y, gView->z); } else { tickCount = gFrameTicks; if (tickCount > 0) { cameraStep.x = (gCamera.pos.x - gPrevCameraPos.x) / (f32)tickCount; cameraStep.y = (gCamera.pos.y - gPrevCameraPos.y) / (f32)tickCount; cameraStep.z = (gCamera.pos.z - gPrevCameraPos.z) / (f32)tickCount; interpolatedPos = gPrevCameraPos; for (substep = 0; substep < gFrameTicks; substep++) { interpolatedPos.x += cameraStep.x; interpolatedPos.y += cameraStep.y; interpolatedPos.z += cameraStep.z; process_level_zones_at_point(interpolatedPos.x, interpolatedPos.y, interpolatedPos.z); } } else { process_level_zones_at_point(gCamera.pos.x, gCamera.pos.y, gCamera.pos.z); } } apply_camera_water_level(); if (gLevels[gLevelId].unk18 != 0) { update_pending_node_goal(gLevels); } func_8010A05C(); func_8025349C(); call_linked_list_callbacks(gLevelObjectListHead); contacts = gContacts; if ((*((s32 *) (contacts + 0x108))) != 0) { gCamera.pos.y += *((f32 *) 0x20A198); } update_active_model_actor_lists(gActiveModelId); } while (0);
   func_8010BB8C();
   if ((*((s32 *) (contacts + 0x108))) != 0)
   {

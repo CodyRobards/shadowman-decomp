@@ -14,14 +14,18 @@ typedef s32 M2C_UNK32;
 
 extern s32 gFirstCameraSlotFlag;
 extern s32 gCameraSnapFrames;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
+extern s32 gCameraSlotCounter;
+extern s32 gSavedCameraSlotCounter;
 extern s32 gCameraSlotSelection;
 
+/**
+ * Select the first camera slot: mark the first-slot flag active, set the slot selection to 0, arm a
+ * 2-frame camera snap, and restore the current camera-slot counter from its saved copy.
+ */
 void select_first_camera_slot(void) {
     gFirstCameraSlotFlag = 1;
     gCameraSlotSelection = 0;
     gCameraSnapFrames = 2;
-    D_80030E34 = D_80030E3C;
+    gCameraSlotCounter = gSavedCameraSlotCounter;
 }
 

@@ -40,7 +40,7 @@ extern Vec50 D_8002DCC8[];
 extern Entity50 gCamera;
 extern Vec50 gMode1Camera;
 extern State50 *D_80072D10;
-extern s32 gLevelId, gPreviousLevelId, D_8002D4B0, gCameraSnapFrames, D_80030E34, D_80030E3C;
+extern s32 gLevelId, gPreviousLevelId, D_8002D4B0, gCameraSnapFrames, gCameraSlotCounter, gSavedCameraSlotCounter;
 extern s8 gAreaId;
 extern struct { s32 mode, area; } D_800458F0;
 extern s32 gFrameTicks;
@@ -101,19 +101,19 @@ f32 __repair_phase_min;
     case 1:
         index = entity->selected;
         if (index == state->state) {
-            if (D_80030E34 < 3) {
+            if (gCameraSlotCounter < 3) {
                 gCameraSnapFrames = index;
-                D_80030E3C = D_80030E34;
-                D_80030E34 = 5;
+                gSavedCameraSlotCounter = gCameraSlotCounter;
+                gCameraSlotCounter = 5;
                 update_active_camera();
             }
             if (D_8002D4B0 == 2) {
                 state->timer = 20;
                 state->state = 4;
-                if (D_80030E34 < 3) {
+                if (gCameraSlotCounter < 3) {
                     gCameraSnapFrames = index;
-                    D_80030E3C = D_80030E34;
-                    D_80030E34 = 5;
+                    gSavedCameraSlotCounter = gCameraSlotCounter;
+                    gCameraSlotCounter = 5;
                     update_active_camera();
                 }
                 *selection = index;
@@ -134,8 +134,8 @@ f32 __repair_phase_min;
         }
         return;
     case 2:
-        if (D_80030E34 == 5)
-            D_80030E34 = D_80030E3C;
+        if (gCameraSlotCounter == 5)
+            gCameraSlotCounter = gSavedCameraSlotCounter;
         i = 0;
         if (gFrameTicks > 0) {
             min = *(f32 *)0x20324C;

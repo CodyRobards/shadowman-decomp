@@ -12,12 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK handle_wanted_actor_spawn();                            /* extern */
-extern s32 gWantedActorId;
+extern M2C_UNK gEntryTable;
 
-void func_8024AB48(void *arg0) {
-    if (M2C_FIELD(arg0, s16 *, 0x14) == gWantedActorId) {
-        handle_wanted_actor_spawn();
-    }
+void clear_entry_table(void) {
+    M2C_UNK *var_v1;
+    u32 var_a0;
+
+    var_a0 = 0;
+    var_v1 = &gEntryTable;
+    do {
+        M2C_FIELD(var_v1, s32 *, 4) = 0;
+        M2C_FIELD(var_v1, s32 *, 0) = 0;/*__repair_loop_weight*/do {
+        var_a0 += 1;} while (0);
+        var_v1 += 2;
+    } while (var_a0 < 0x14U);
 }
 

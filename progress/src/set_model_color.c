@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80074C10;
+extern s32 gCurrentModelColor;
 
 void set_model_color(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    D_80074C10 = (arg1 << 0x18) | ((arg2 & 0xFF) << 0x10) | ((arg3 & 0xFF) << 8) | (arg0 & 0xFF);
+    gCurrentModelColor = (arg1 << 0x18) | ((arg2 & 0xFF) << 0x10) | ((arg3 & 0xFF) << 8) | (arg0 & 0xFF);
 }
 

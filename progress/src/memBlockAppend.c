@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,20 +11,36 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void memBlockAppend(M2C_UNK *arg0, M2C_UNK *arg1) {
-    M2C_UNK *var_a1;
-    M2C_UNK *var_v0;
+/* Heap block descriptor (16 bytes): next/prev link it into the free or
+ * used heap-block list; +8 holds its start address/size/flags. */
+typedef struct HeapBlock {
+    struct HeapBlock *next;
+    struct HeapBlock *prev;
+    s32 pad08[2];
+} HeapBlock;
 
-    var_a1 = arg1;
-    var_v0 = NULL;
-    if (var_a1 != NULL) {
+/**
+ * Appends a heap block to the tail of a doubly-linked heap-block list:
+ * walks list's next links to the last node, then points that tail's
+ * next at block and block's prev back at the tail. Does nothing when
+ * list is NULL (callers then set the list head themselves). Called by
+ * the heap allocator when linking a new descriptor into the used/free
+ * lists.
+ */
+void memBlockAppend(HeapBlock *block, HeapBlock *list) {
+    HeapBlock *node;
+    HeapBlock *tail;
+
+    node = list;
+    tail = NULL;
+    if (node != NULL) {
         do {
-            var_v0 = var_a1;
-            var_a1 = *var_v0;
-        } while (var_a1 != NULL);
+            tail = node;
+            node = tail->next;
+        } while (node != NULL);
     }
-    if (var_v0 != NULL) {
-        *var_v0 = arg0;
-        M2C_FIELD(arg0, M2C_UNK **, 4) = var_v0;
+    if (tail != NULL) {
+        tail->next = block;
+        block->prev = tail;
     }
 }

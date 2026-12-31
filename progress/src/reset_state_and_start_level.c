@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 M2C_UNK func_80108D10();                            /* extern */
 M2C_UNK start_screen_fade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK free_texture_heap_slots_for_owner(s32);                         /* extern */
-M2C_UNK func_8025C5AC();                            /* extern */
-M2C_UNK func_8025C5DC();                            /* extern */
+M2C_UNK reset_transition_and_clear_entry_table();                            /* extern */
+M2C_UNK evict_flagged_models_and_init_acquired_table();                            /* extern */
 M2C_UNK reset_model_tables_and_start_fade_in();                            /* extern */
 M2C_UNK reset_effect_state_by_game_mode();                            /* extern */
 M2C_UNK activate_current_level();                            /* extern */
@@ -79,9 +79,9 @@ void reset_state_and_start_level(void) {
     D_8004DF40 = 0;
     gFixedSpotLightActive = 0;
     D_8001FDF2 = 0;
-    func_8025C5AC();
+    reset_transition_and_clear_entry_table();
     reset_actor_lists_and_object_types();
-    func_8025C5DC();
+    evict_flagged_models_and_init_acquired_table();
     reset_effect_state_by_game_mode();
     init_effect_pools_and_colors();
     start_level_and_place_camera();

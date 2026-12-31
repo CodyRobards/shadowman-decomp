@@ -79,7 +79,7 @@ void set_camera_mode();
 void init_effect_channel();
 void play_indexed_sound();
 void update_swirl_mesh_colors_and_uvs(void *, f32, u8);
-void func_8026CB44();
+void stamp_per_vertex_byte();
 void push_view_matrix();
 void update_object_rotation_matrix();
 void multiply_3x4_matrices();
@@ -303,7 +303,7 @@ void update_effect_channel_visuals(s32 arg0) {
             model.unk80 = acquireObject(0x13);
             model.unk64 = get_model(0xA, 0);
             update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle, ((u8 *)&color)[3]);
-            func_8026CB44(&model, 0);
+            stamp_per_vertex_byte(&model, 0);
             push_view_matrix(gView + 0x3C);
             update_object_rotation_matrix(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);
@@ -316,7 +316,7 @@ void update_effect_channel_visuals(s32 arg0) {
             mtx[4] = 1.4f;
             mtx[8] = 1.4f;
             update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
-            func_8026CB44(&model, 0);
+            stamp_per_vertex_byte(&model, 0);
             push_view_matrix(gView + 0x3C);
             update_object_rotation_matrix(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);
@@ -330,7 +330,7 @@ void update_effect_channel_visuals(s32 arg0) {
             mtx[8] = 1.2f;
             update_swirl_mesh_colors_and_uvs(&model, (f32)gOverlayEffectAngle + 100.0f, ((u8 *)&color)[3]);
             model.unk80 = acquireObject(7);
-            func_8026CB44(&model, 2);
+            stamp_per_vertex_byte(&model, 2);
             push_view_matrix(gView + 0x3C);
             update_object_rotation_matrix(&model);
             multiply_3x4_matrices(model.mtx, mtx, model.mtx);

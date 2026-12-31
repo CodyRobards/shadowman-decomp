@@ -14,18 +14,24 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gMenuEntries;
 
-void set_menu_entry_count(s32 arg0, s16 arg1) {
-    M2C_UNK *var_v1;
-    s32 var_a2;
+/**
+ * Sets the count of every menu entry whose id matches: walks all 0x1E entries of gMenuEntries (32
+ * bytes apart, advancing by 8 words) and, where the s16 id at +0 equals `entryId`, writes `count` into
+ * the s16 at +6. init_menu_screen calls it with state values from get_state_value and bytes of
+ * gRemainingInstanceCounts (and 0) to fill in the menu's entry counts at startup.
+ */
+void set_menu_entry_count(s32 entryId, s16 count) {
+    M2C_UNK *entry;
+    s32 index;
 
-    var_a2 = 0;
-    var_v1 = &gMenuEntries;
+    index = 0;
+    entry = &gMenuEntries;
     do {
-        if (M2C_FIELD(var_v1, s16 *, 0) == arg0) {
-            M2C_FIELD(var_v1, s16 *, 6) = arg1;
+        if (M2C_FIELD(entry, s16 *, 0) == entryId) {
+            M2C_FIELD(entry, s16 *, 6) = count;
         }
-        var_a2 += 1;
-        var_v1 += 8;
-    } while (var_a2 < 0x1E);
+        index += 1;
+        entry += 8;
+    } while (index < 0x1E);
 }
 

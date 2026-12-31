@@ -8,7 +8,7 @@ extern G296C gCameraMotion;
 extern Sel296C gAimTargets;
 extern BE70_296C D_8007BE70;
 extern s32 D_002C1E7C;
-extern s32 D_80030E34;
+extern s32 gCameraSlotCounter;
 extern f32 gAimConeHalfAngle;
 extern s32 gAimSlot;
 extern s32 D_800458F0;
@@ -22,7 +22,7 @@ void evaluateTargetCandidate(Obj296C *, s32);
 
 /**
  * Slot-2 fallback auto-aim pass, run after update_aim_targets from the main loop. If camera-motion
- * flags, overlay/effect state, the camera-mode index or D_80030E34 say aiming is off, it clears the
+ * flags, overlay/effect state, the camera-mode index or gCameraSlotCounter say aiming is off, it clears the
  * fallback target and returns; if a camera-motion item already pins slot 0 or slot 1, it copies that
  * target into the fallback slot. Otherwise it resets the aim defaults (slot 2, best score 0, ROM
  * max-distance/cone constants), re-evaluates the previous fallback target unless its entry kind is
@@ -33,7 +33,7 @@ void update_aim_target_fallback(void) {
     Ent296C *previousTarget;
     Obj296C *targetEntry;
 
-    if ((cameraMotion->flags & 0x01040000) || D_800458F0 != 0 || (*(u16 *)&cameraMotion->flags & 0x400) || D_8007DB9B != 0 || (cameraMotion->items[cameraMotion->unk4].flags4 & 0x10) || gCameraModeIndex != 0 || D_80030E34 >= 3) {
+    if ((cameraMotion->flags & 0x01040000) || D_800458F0 != 0 || (*(u16 *)&cameraMotion->flags & 0x400) || D_8007DB9B != 0 || (cameraMotion->items[cameraMotion->unk4].flags4 & 0x10) || gCameraModeIndex != 0 || gCameraSlotCounter >= 3) {
         gAimTargetPos = 0;
         return;
     }

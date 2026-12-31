@@ -14,14 +14,21 @@ typedef s32 M2C_UNK32;
 
 extern s32 gSecondCameraSlotFlag;
 extern s32 gCameraSnapFrames;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
+extern s32 gCameraSlotCounter;
+extern s32 gSavedCameraSlotCounter;
 extern s32 gCameraSlotSelection;
 
+/**
+ * Select the second camera slot: mark it active (gSecondCameraSlotFlag = 1), set the camera slot
+ * selection to 1, start a 2-frame camera snap (gCameraSnapFrames = 2), and restore the current camera
+ * value gCameraSlotCounter from its saved counterpart gSavedCameraSlotCounter. Called by select_both_camera_slots and
+ * reset_both_camera_slots_and_restore_actors alongside select_first_camera_slot, which does the same
+ * setup with its own flag and selection 0.
+ */
 void select_second_camera_slot(void) {
     gSecondCameraSlotFlag = 1;
     gCameraSlotSelection = 1;
     gCameraSnapFrames = 2;
-    D_80030E34 = D_80030E3C;
+    gCameraSlotCounter = gSavedCameraSlotCounter;
 }
 

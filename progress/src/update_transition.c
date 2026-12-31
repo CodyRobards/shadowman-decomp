@@ -30,7 +30,7 @@ extern void receive_reply_is_zero(void *);
 extern void transformVector(f32, f32, f32, void *, void *);
 extern f32 distance_sq_between_points(void *, void *);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
-extern void func_8024C030(void *);
+extern void finish_transition_actor_replacement(void *);
 extern void set_menu_cursor_to_entry_id(s16);
 extern void func_80263020(void *, void *, void *);
 extern void call_effect_channel_handler(s32, s32);
@@ -240,7 +240,7 @@ void update_transition(Transition *transition)
     }
     register_actor_spawn(data, 0);
   }
-  func_8024C030(transition);
+  finish_transition_actor_replacement(transition);
   if (transition->type != 0x13)
   {
     set_menu_cursor_to_entry_id(transition->type);

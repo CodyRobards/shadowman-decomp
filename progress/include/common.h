@@ -1508,3 +1508,17 @@ typedef struct StoredChannelCommand {
     f32 paramY;
     f32 paramZ;
 } StoredChannelCommand;
+
+/* Intrusive doubly-linked list (head/tail pair, e.g. gTlbMappedNodeList):
+ * link_list_node appends at the tail, prepend_list_node inserts at the
+ * head. Node layout matches the first two words both functions touch;
+ * a node's own payload follows at +8 in its owning record. */
+typedef struct DoublyLinkedListNode DoublyLinkedListNode;
+struct DoublyLinkedListNode {
+    DoublyLinkedListNode *next;
+    DoublyLinkedListNode *prev;
+};
+typedef struct {
+    DoublyLinkedListNode *head;
+    DoublyLinkedListNode *tail;
+} DoublyLinkedList;

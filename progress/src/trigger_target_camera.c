@@ -30,8 +30,8 @@ extern void update_object_rotation_matrix(void *);
 extern void evaluate_animation_set(void *, void *);
 extern void update_active_camera(void);
 extern s32 gCameraSnapFrames;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
+extern s32 gCameraSlotCounter;
+extern s32 gSavedCameraSlotCounter;
 extern f32 gAimConeHalfAngle;
 extern s32 gCameraTargetFound;
 extern s32 gCameraTargetActorId;
@@ -69,7 +69,7 @@ void trigger_target_camera(Arg802C1034 *arg0) {
 
     id = arg0->id;
     if (id != gCameraTargetActorId) return;
-    if (D_80030E34 >= 3) return;
+    if (gCameraSlotCounter >= 3) return;
     o = arg0->obj;
     if (id == 0x27 && (o->flags & 0x1000)) return;
     __base_D_80045680 = &gCameraTargetOffset;
@@ -98,16 +98,16 @@ void trigger_target_camera(Arg802C1034 *arg0) {
             cam->pos.z = o->pos.z + off.z;
             return;
         }
-        prevCamMode = D_80030E34;
+        prevCamMode = gCameraSlotCounter;
         gCameraSnapFrames = 1;
-        D_80030E34 = 5;
-        D_80030E3C = prevCamMode;
+        gCameraSlotCounter = 5;
+        gSavedCameraSlotCounter = prevCamMode;
         if (gCameraTargetActorId == 0x221) {
             cam->pos.x = o->pos.x + off.x;
             cam->pos.z = o->pos.z + off.z;
             update_object_rotation_matrix(cam);
             evaluate_animation_set(cam, gCameraMotion);
-            D_80030E34 = 8;
+            gCameraSlotCounter = 8;
         } else {
             if (gCameraTargetActorId != 0x206) {
                 cam->pos.x = o->pos.x + off.x;

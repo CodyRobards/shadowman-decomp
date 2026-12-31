@@ -15,12 +15,19 @@ typedef s32 M2C_UNK32;
 extern u8 gBackgroundTaskPending;
 extern M2C_UNK gBackgroundTaskQueue;
 
+/**
+ * Returns 1 if the background thread is busy and 0 otherwise: either a task is pending
+ * (gBackgroundTaskPending != 0) or the background task queue is full. The queue (BackgroundTaskQueue
+ * at gBackgroundTaskQueue, as laid out in post_background_task) is full when its validCount word at +8
+ * is >= its msgCount word at +0x10. Used by activate_model_entry to avoid queueing a model load while
+ * a task is already in flight.
+ */
 s32 is_background_task_busy(void) {
-    M2C_UNK *__base_D_800590E0;
+    M2C_UNK *queue;
     if (gBackgroundTaskPending != 0) {
         return 1;
     }
-    __base_D_800590E0 = &gBackgroundTaskQueue;
-    return M2C_FIELD(__base_D_800590E0, s32 *, 8) >= M2C_FIELD(__base_D_800590E0, s32 *, 0x10);
+    queue = &gBackgroundTaskQueue;
+    return M2C_FIELD(queue, s32 *, 8) >= M2C_FIELD(queue, s32 *, 0x10);
 }
 

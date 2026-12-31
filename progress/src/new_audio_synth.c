@@ -4106,7 +4106,7 @@ typedef struct ALAuxBus_s {
 
 void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
 Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_80110C1C(void *filter, s32 paramID, void *param);
+s32     al_auxbus_param(void *filter, s32 paramID, void *param);
 
 void    alResamplerNew(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
@@ -4307,7 +4307,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         al_envmixer_new(&pvoice->envmixer, heap);
         al_env_mixer_param(&pvoice->envmixer, AL_FILTER_SET_SOURCE, &pvoice->resampler);
 
-        func_80110C1C(synth->auxBus, AL_FILTER_ADD_SOURCE, &pvoice->envmixer);
+        al_auxbus_param(synth->auxBus, AL_FILTER_ADD_SOURCE, &pvoice->envmixer);
 
         pvoice->channelKnob   = (ALFilter *)&pvoice->envmixer;
     }

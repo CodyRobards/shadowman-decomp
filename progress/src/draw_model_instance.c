@@ -31,7 +31,7 @@ s8 *setMem(s8 *, s8, s32);
 s32 acquireObject(s32);
 s32 get_model(s32, f32);
 void update_model_ripple(Handle *, u8, s32, s32, f32);
-void func_8026CB44(Handle *, u16);
+void stamp_per_vertex_byte(Handle *, u16);
 void push_view_matrix(void *);
 void anglesToMatrix(Work *, Mtx34 *);
 void multiply_3x4_matrices(void *, void *, void *);
@@ -86,7 +86,7 @@ void draw_model_instance(s32 modelId, u32 frame, s32 objectId, s32 vertexByte, s
     model = get_model(modelId, (f32) d);
   }
   { s32 a = rippleRotation; s32 b = ripplePhase; f32 f = rippleT; work.model = model; update_model_ripple(&instance, alpha, a, b, f); }
-  func_8026CB44(&instance, vertexByte);
+  stamp_per_vertex_byte(&instance, vertexByte);
   scaleMatrix.m[0][0] = scaleFactors[0];
   scaleMatrix.m[1][1] = scaleFactors[1];
   scaleMatrix.m[2][2] = scaleFactors[2];

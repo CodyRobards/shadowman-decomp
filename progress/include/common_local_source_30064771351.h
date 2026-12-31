@@ -121,3 +121,18 @@ extern s16 D_80044EB0_unk_16;
 extern f32 D_1005E0;
 extern f32 D_1005E4;
 extern f32 D_1005E8;
+
+/* Audio bus source list (ALMainBus/ALAuxBus view past the 0x14-byte
+ * ADPCM filter header): the buses keep an array of source filters in
+ * `sources`, count filled slots in `sourceCount` (capacity
+ * `maxSources`). al_mainbus_param and al_auxbus_param append a source
+ * at sourceCount++ on AL_FILTER_ADD_SOURCE (2). The sources array is
+ * the sourceArray new_audio_synth allocates and hands to alAuxBusNew /
+ * alMainBusNew. */
+typedef struct ShadowmanAudioBusSources {
+    u8 pad00[0x14];
+    s32 sourceCount;
+    s32 maxSources;
+    void **sources;
+} ShadowmanAudioBusSources;
+#define AL_FILTER_ADD_SOURCE 2

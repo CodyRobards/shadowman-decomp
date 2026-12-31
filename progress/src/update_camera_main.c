@@ -73,7 +73,7 @@ extern u16 D_8002D422;
 extern s32 gInputPressed;
 extern u16 D_8002D426;
 extern M2C_UNK gActorSlots;
-extern s32 D_80030E34;
+extern s32 gCameraSlotCounter;
 extern M2C_UNK gMotionAccum;
 extern M2C_UNK gCameraMotionTable;
 extern s32 D_80044E8C;
@@ -402,7 +402,7 @@ void update_camera_main(void) {
                 gInputPressed &= 0xFE7FFFF0;
             }
             if (((gCameraModeIndex == 0) || (gCameraModeIndex == 6) || (gCameraModeIndex == 2)) && (D_8007DB9B == 0)) {
-                if (D_80030E34 >= 3) {
+                if (gCameraSlotCounter >= 3) {
                     goto block_19;
                 }
             } else {

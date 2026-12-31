@@ -12,18 +12,24 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void prepend_list_node(void *arg0, void *arg1) {
-    void *temp_v0;
+/**
+ * Insert a node at the head of a doubly-linked list: the node becomes
+ * the new head (and the tail too when the list was empty), taking the
+ * old head as its next. The mirror of link_list_node, which appends
+ * at the tail; handle_tlb_page_load_complete uses this for a mapped
+ * TLB page node whose frame-table entry was already present.
+ */
+void prepend_list_node(DoublyLinkedList *list, DoublyLinkedListNode *node) {
+    DoublyLinkedListNode *oldHead;
 
-    M2C_FIELD(arg1, s32 *, 4) = 0;
-    M2C_FIELD(arg1, void **, 0) = (void *) M2C_FIELD(arg0, void **, 0);
-    temp_v0 = M2C_FIELD(arg0, void **, 0);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, void **, 4) = arg1;
+    node->prev = NULL;
+    node->next = list->head;
+    oldHead = list->head;
+    if (oldHead != NULL) {
+        oldHead->prev = node;
     }
-    M2C_FIELD(arg0, void **, 0) = arg1;
-    if (M2C_FIELD(arg0, void **, 4) == NULL) {
-        M2C_FIELD(arg0, void **, 4) = arg1;
+    list->head = node;
+    if (list->tail == NULL) {
+        list->tail = node;
     }
 }
-

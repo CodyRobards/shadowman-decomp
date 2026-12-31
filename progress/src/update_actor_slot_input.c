@@ -44,7 +44,7 @@ extern s32 gInputPressed;
 extern ActorSlots gActorSlots;
 extern s32 D_8002DBE4;
 extern s32 D_8002DBE8;
-extern s32 D_80030E34;
+extern s32 gCameraSlotCounter;
 extern ActivePair gQueuedActors;
 extern s32 D_80044E88;
 extern s16 gQueuedInput;
@@ -116,10 +116,10 @@ void update_actor_slot_input(void) {
             }
         }
     }
-    if ((gInputPressed & 0x100) && D_80030E34 < 3 && gUnderwater == 0) {
+    if ((gInputPressed & 0x100) && gCameraSlotCounter < 3 && gUnderwater == 0) {
         load_first_slot_actor(1);
     }
-    if ((gInputPressed & 0x200) && D_80030E34 < 3) {
+    if ((gInputPressed & 0x200) && gCameraSlotCounter < 3) {
         if (gUnderwater != 0) {
             goto check_pending;
         }

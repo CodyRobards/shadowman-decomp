@@ -8,8 +8,8 @@ extern Vec3_3C8 gPrevCameraPos;
 extern s32 gActiveModelId;
 extern E_3C8 **gObjectListHeads;
 extern s32 gCameraSnapFrames;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
+extern s32 gCameraSlotCounter;
+extern s32 gSavedCameraSlotCounter;
 extern s32 gCameraTargetActorId;
 extern s32 gCameraTargetFound;
 extern Vec3_3C8 gCameraTargetOffset;
@@ -43,7 +43,7 @@ void activate_model_and_snap_camera(Vec3_3C8 *cameraPos, s32 modelId)
     gCameraPos.pos = *cameraPos;
     gPrevCameraPos = *cameraPos;
     gCameraPos.unk4D = modelId;
-    D_80030E34 = D_80030E3C;
+    gCameraSlotCounter = gSavedCameraSlotCounter;
     if (gCurrentLevel->unk10 != 0) {
         gEntityPool = gCurrentLevel->unk10;
         gEntityPoolCount = gCurrentLevel->unk1C;
@@ -57,6 +57,6 @@ void activate_model_and_snap_camera(Vec3_3C8 *cameraPos, s32 modelId)
     gCameraTargetActorId = 0x1F7;
     gAimConeHalfAngle = *(f32 *)0x218140;
     invoke_callback_on_flagged_objects(gObjectListHeads[gSoundGroupIndex]->unk0, 2, D_2C1034);
-    D_80030E34 = D_80030E3C;
+    gCameraSlotCounter = gSavedCameraSlotCounter;
 }
 

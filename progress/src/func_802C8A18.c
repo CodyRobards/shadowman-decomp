@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 gCameraSnapFrames;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
+extern s32 gCameraSlotCounter;
+extern s32 gSavedCameraSlotCounter;
 
 void func_802C8A18(void) {
-    if (D_80030E34 >= 3) {
+    if (gCameraSlotCounter >= 3) {
         gCameraSnapFrames = 2;
-        D_80030E34 = D_80030E3C;
+        gCameraSlotCounter = gSavedCameraSlotCounter;
     }
 }
 

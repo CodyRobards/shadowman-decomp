@@ -56,7 +56,7 @@ typedef struct
 } amConfigT;
 void alLink(ALLink *, ALLink *);
 void *alloc_from_heap(s32, s32, void *, s32, s32);
-void func_8010EFB0(void *, ALSynConfigT *);
+void init_audio_synth_once(void *, ALSynConfigT *);
 s32 set_audio_dac_rate(u32);
 void create_thread(void *, s32, s32, s32);
 void sendMessage(void *, s32, s32);
@@ -116,7 +116,7 @@ void audio_manager_init(ALSynConfigT *synConfig, s32 priority, amConfigT *audioC
     {
       gAudioFrameSampleCount = (gAudioFrameSampleCount & (~0xF)) + 0x10;
     }
-    func_8010EFB0(D_8004E0CC, synConfig);
+    init_audio_synth_once(D_8004E0CC, synConfig);
     gAudioDmaBuffers[0].node.prev = 0; gAudioDmaBuffers[0].node.next = 0;
     for (index = 0; index < 0x3B; index++)
     {

@@ -15,9 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK reset_text_line_queue();                            /* extern */
 extern s32 gCurrentTextEntryIndex;
 
-s32 func_802D3DE4(s32 arg0) {
+/**
+ * Table-dispatched text step: sets the current text entry index to -1 (none), clears the queued text
+ * lines via reset_text_line_queue, and returns the next step address (stepAddress + 4).
+ */
+s32 reset_text_queue_step(s32 stepAddress) {
     gCurrentTextEntryIndex = -1;
     reset_text_line_queue();
-    return arg0 + 4;
+    return stepAddress + 4;
 }
 

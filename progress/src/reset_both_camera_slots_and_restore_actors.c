@@ -16,14 +16,14 @@ M2C_UNK restore_slot_actors(M2C_UNK);                     /* extern */
 M2C_UNK select_first_camera_slot();                       /* extern */
 M2C_UNK select_second_camera_slot();                      /* extern */
 extern s32 gCameraSnapFrames;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
+extern s32 gCameraSlotCounter;
+extern s32 gSavedCameraSlotCounter;
 
 /**
  * Reset both camera slots and restore their actors.
  *
  * Starts a 2-frame camera snap (gCameraSnapFrames = 2) and copies
- * D_80030E3C into D_80030E34 (the current slot value taking the saved/
+ * gSavedCameraSlotCounter into gCameraSlotCounter (the current slot value taking the saved/
  * pending one; the pair is left unnamed as their exact roles are not
  * yet established), then selects the first and then the second camera
  * slot (each repeats the snap setup with its own slot flag/selection),
@@ -32,7 +32,7 @@ extern s32 D_80030E3C;
  */
 void reset_both_camera_slots_and_restore_actors(void) {
     gCameraSnapFrames = 2;
-    D_80030E34 = D_80030E3C;
+    gCameraSlotCounter = gSavedCameraSlotCounter;
     select_first_camera_slot();
     select_second_camera_slot();
     restore_slot_actors(1);

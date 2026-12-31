@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK select_both_camera_slots();                            /* extern */
-extern s32 D_80030E34;
+extern s32 gCameraSlotCounter;
 
 void func_802BA57C(void) {
-    if (D_80030E34 >= 3) {
+    if (gCameraSlotCounter >= 3) {
         select_both_camera_slots();
     }
 }

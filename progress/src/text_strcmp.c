@@ -1,15 +1,18 @@
-s32 text_strcmp(u8 *arg0, u8 *arg1) {
-    u8 a;
-    u8 b;
+/**
+ * Case-sensitive strcmp for game text strings.
+ */
+s32 text_strcmp(u8 *left, u8 *right) {
+    u8 left_char;
+    u8 right_char;
     while (1) {
-        a = *arg0;
-        arg0++;
-        b = *arg1;
-        arg1++;
-        if (a == b) {
-            if (a != 0) continue;
+        left_char = *left;
+        left++;
+        right_char = *right;
+        right++;
+        if (left_char == right_char) {
+            if (left_char != 0) continue;
             return 0;
         }
-        return a - b;
+        return left_char - right_char;
     }
 }

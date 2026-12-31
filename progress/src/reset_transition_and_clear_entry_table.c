@@ -13,13 +13,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK reset_transition_and_effect_state();                            /* extern */
-M2C_UNK func_80260510();                            /* extern */
+M2C_UNK clear_entry_table();                            /* extern */
 M2C_UNK func_802D0850(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_209FA4;
 
-void func_8025C5AC(void) {
+/**
+ * Called during reset_state_and_start_level: invokes the argument-spilling stub func_802D0850 with the
+ * tag pointer D_209FA4 (it only stores $a0-$a3 to the stack), resets the transition/effect state, then
+ * zeroes the entry table.
+ */
+void reset_transition_and_clear_entry_table(void) {
     func_802D0850(&D_209FA4);
     reset_transition_and_effect_state();
-    func_80260510();
+    clear_entry_table();
 }
 

@@ -114,7 +114,7 @@ extern void *D_8004EC90[];
 extern s32 gSoundGroupIndex;
 extern u8 gCurrentSoundGroup;
 extern s32 gLevelId;
-extern Ai2830 *D_8007AFB0;
+extern Ai2830 *gSavedActor;
 extern void *D_8007B018[];
 extern u8 D_8007B0A8;
 
@@ -188,20 +188,20 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
     if (gWeaponInfo[type].unk54 != NULL) {
         obj->unk68 = create_model_instance(gWeaponInfo[type].unk54);
     }
-    ai = D_8007AFB0 = memBlockAllocZeroed(sizeof(Ai2830), 2, 0);
-    D_8007AFB0->pos = obj->unk24;
-    D_8007AFB0->unk40 = type;
-    D_8007AFB0->unk3F = D_8007B0A8;
-    D_8007AFB0->unk110 = 0;
-    D_8007AFB0->unk6C = -1.0f;
-    D_8007AFB0->unk3C = 2;
-    D_8007AFB0->unk16 = -1;
-    D_8007AFB0->unk20 = -1;
-    D_8007AFB0->unk22 = -1;
-    D_8007AFB0->unk24 = -2;
-    D_8007AFB0->unk34 = -1;
-    D_8007AFB0->unk5A = gWeaponInfo[type].unk4;
-    D_8007AFB0->unk41 = gWeaponInfo[type].unk48;
+    ai = gSavedActor = memBlockAllocZeroed(sizeof(Ai2830), 2, 0);
+    gSavedActor->pos = obj->unk24;
+    gSavedActor->unk40 = type;
+    gSavedActor->unk3F = D_8007B0A8;
+    gSavedActor->unk110 = 0;
+    gSavedActor->unk6C = -1.0f;
+    gSavedActor->unk3C = 2;
+    gSavedActor->unk16 = -1;
+    gSavedActor->unk20 = -1;
+    gSavedActor->unk22 = -1;
+    gSavedActor->unk24 = -2;
+    gSavedActor->unk34 = -1;
+    gSavedActor->unk5A = gWeaponInfo[type].unk4;
+    gSavedActor->unk41 = gWeaponInfo[type].unk48;
     model = gWeaponInfo[type].unk58;
     if (model != NULL) {
         if (D_8007B018[gWeaponInfo[type].unk68] == NULL) {
@@ -209,7 +209,7 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
             load_stream_entry_tables(gGameArchive, gWeaponInfo[type].unk66, D_8007B018[gWeaponInfo[type].unk68], D_212038[type], model);
         }
         register_object_records_in_texture_table(model);
-        anim = D_8007AFB0->unk10C = memBlockAllocZeroed(sizeof(Anim2830), 2, 0);
+        anim = gSavedActor->unk10C = memBlockAllocZeroed(sizeof(Anim2830), 2, 0);
         anim->unk30 = D_8007B018[gWeaponInfo[type].unk68];
         anim->unk34 = model;
         anim->unk0 = anim->unk2 = anim->unk4 = -1;
@@ -227,34 +227,34 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         obj->unk0.y = obj->unk24.y;
         obj->unk0.z = obj->unk24.z;
     }
-    D_8007AFB0->unk3B = 1;
+    gSavedActor->unk3B = 1;
     if ((s32)flags < 0) {
-        D_8007AFB0->unk48 |= 0x800;
+        gSavedActor->unk48 |= 0x800;
     }
     if (script == NULL) {
-        D_8007AFB0->unkC = NULL;
-        D_8007AFB0->unk10 = NULL;
+        gSavedActor->unkC = NULL;
+        gSavedActor->unk10 = NULL;
     } else {
-        D_8007AFB0->unkC = script;
-        D_8007AFB0->unk10 = script;
-        D_8007AFB0->unk1A = D_8007AFB0->unk18 = D_8007AFB0->unk16 = *D_8007AFB0->unk10++;
-        D_8007AFB0->unk3C = 3;
+        gSavedActor->unkC = script;
+        gSavedActor->unk10 = script;
+        gSavedActor->unk1A = gSavedActor->unk18 = gSavedActor->unk16 = *gSavedActor->unk10++;
+        gSavedActor->unk3C = 3;
     }
-    D_8007AFB0->unk51 = 3;
-    D_8007AFB0->unk53 = randomNext() % 10;
-    D_8007AFB0->unk40 = type;
-    D_8007AFB0->unk44 |= 0x8000102;
-    D_8007AFB0->unk48 |= 0x40;
+    gSavedActor->unk51 = 3;
+    gSavedActor->unk53 = randomNext() % 10;
+    gSavedActor->unk40 = type;
+    gSavedActor->unk44 |= 0x8000102;
+    gSavedActor->unk48 |= 0x40;
     if (flags & 0x80000) {
-        D_8007AFB0->unk48 |= 0x80;
-        D_8007AFB0->unk44 &= ~2;
-        D_8007AFB0->unk44 |= 0x10;
-        D_8007AFB0->unk44 &= ~0x8000000;
+        gSavedActor->unk48 |= 0x80;
+        gSavedActor->unk44 &= ~2;
+        gSavedActor->unk44 |= 0x10;
+        gSavedActor->unk44 &= ~0x8000000;
     }
-    D_8007AFB0->unk38 = flags;
+    gSavedActor->unk38 = flags;
     obj->unk18.x = 0;
     obj->unk7E = 0xC;
-    obj->unk6C = D_8007AFB0;
+    obj->unk6C = gSavedActor;
     obj->unk71 = gCurrentSoundGroup;
     switch (type) {
     case 0x2C:
@@ -288,8 +288,8 @@ void *spawn_actor(Vec3 *pos, Vec3 *rot, u8 type, u32 flags, u16 *script, u8 arg5
         gWeaponInfo[type].unk5C(obj);
     }
     if (find_level_spawn_arg(pos) == 0x7F) {
-        D_8007AFB0 = obj->unk6C;
-        set_actor_active_flags(D_8007AFB0);
+        gSavedActor = obj->unk6C;
+        set_actor_active_flags(gSavedActor);
     }
     obj->unk78 = -1;
     update_object_rotation_matrix(obj);

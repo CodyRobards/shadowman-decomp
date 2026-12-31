@@ -15,8 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK retire_actor();                            /* extern */
 M2C_UNK activate_first_entry_of_type(s16);                         /* extern */
 
-void func_8024C030(void *arg0) {
+/**
+ * Finishes a level transition (called last by update_transition): retires the transition actor itself
+ * - retire_actor() is called with no explicit argument, so $a0 still holds the transition passed in -
+ * then activates the first entry of the transition's type (the s16 at +0x14) so a replacement can
+ * spawn.
+ */
+void finish_transition_actor_replacement(void *transition) {
     retire_actor();
-    activate_first_entry_of_type(M2C_FIELD(arg0, s16 *, 0x14));
+    activate_first_entry_of_type(M2C_FIELD(transition, s16 *, 0x14));
 }
 

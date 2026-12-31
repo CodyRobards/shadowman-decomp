@@ -10,8 +10,8 @@ extern s32 D_20A068;
 extern s32 D_25D6EC;
 extern s8 gCurrentViewChanged;
 extern s32 D_800305B0;
-extern s32 D_80030E34;
-extern s32 D_80030E3C;
+extern s32 gCameraSlotCounter;
+extern s32 gSavedCameraSlotCounter;
 extern s32 *gCurrentView;
 extern void *gCurrentLevel;
 extern s32 gObjectList;
@@ -46,8 +46,8 @@ void activate_current_level(void) {
         gEntityPoolCount = *(s16 *)((char *)gCurrentLevel + 0x1C);
         reset_active_entities(gCurrentLevel);
     }
-    if (D_80030E34 >= 3 && D_80030E3C < 4) {
-        D_80030E34 = D_80030E3C;
+    if (gCameraSlotCounter >= 3 && gSavedCameraSlotCounter < 4) {
+        gCameraSlotCounter = gSavedCameraSlotCounter;
     }
     alloc_transition_buffers();
     gMaxVertexRangeLocked = 1;
@@ -55,6 +55,6 @@ void activate_current_level(void) {
     gCurrentView = &D_25D6EC;
     call_linked_list_callbacks(gLevelObjectListHead);
     gView = &gMode1Camera;
-    D_80030E3C = D_80030E34;
+    gSavedCameraSlotCounter = gCameraSlotCounter;
     update_active_camera();
 }

@@ -12,11 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK shatter_actor_into_fragments(s32);                         /* extern */
-M2C_UNK set_flag(M2C_UNK);                     /* extern */
+void shatter_actor_into_fragments(void *actor);
+void set_flag(s32 flagIndex);
 
-void func_8024F89C(s32 arg0) {
+/**
+ * Destroy-style callback reached through a table (no direct callers
+ * in the ROM): mark global flag 160 (0xA0) as set, then break the
+ * actor up into flying fragments via shatter_actor_into_fragments.
+ */
+void shatter_actor_and_set_flag160(void *actor) {
     set_flag(0xA0);
-    shatter_actor_into_fragments(arg0);
+    shatter_actor_into_fragments(actor);
 }
-

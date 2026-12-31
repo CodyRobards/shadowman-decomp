@@ -4,7 +4,7 @@ s32 push_view_matrix();
 s32 pop_view_matrix();
 s32 multiply_3x4_matrices();
 s32 update_object_rotation_matrix();
-s32 func_8026CB44();
+s32 stamp_per_vertex_byte();
 s32 acquireObject();
 void *get_model(s32, f32);
 s32 acquire_and_spawn_offset_sprite();
@@ -76,7 +76,7 @@ void draw_state3_effect_and_child_sprites(s8 *arg0) {
         if (st.sp90 == 0 || st.sp74 == NULL) {
             return;
         }
-        func_8026CB44(st.sp10, 0);
+        stamp_per_vertex_byte(st.sp10, 0);
         tex = st.sp74;
         p = *(u8 **)(tex + 0x28);
         i = 0;

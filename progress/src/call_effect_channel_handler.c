@@ -13,8 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 
-extern int (*D_80030EE0[])();
-void call_effect_channel_handler(s32 arg0, M2C_UNK arg1) {
-    D_80030EE0[arg0](arg1);
+extern int (*gEffectChannelHandlers[])();
+/**
+ * Invokes the handler for one effect channel: calls gEffectChannelHandlers[channel] with `value` as
+ * its sole argument. Callers pass small channel indices (0, 1, 4, 6-9, ...) with effect parameters
+ * (e.g. -100, 1000, 10000, 0x32) to drive effects such as transitions and camera/menu feedback from
+ * actor triggers, level setup and menu code.
+ */
+void call_effect_channel_handler(s32 channel, M2C_UNK value) {
+    gEffectChannelHandlers[channel](value);
 }
 

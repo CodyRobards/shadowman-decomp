@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,9 +11,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK read_word(s32);                         /* extern */
+s32 read_word(s32);       /* extern */
 
-void asset_length(s32 *arg0, s32 arg1) {
-    read_word(*arg0 + (arg1 * 0xC) + 4);
+/**
+ * Returns the length of archive entry entryIndex: the word at +4 of
+ * the entry's 12-byte table record, read from the archive base
+ * address stored in *archiveBase (e.g. &gMusicArchive) with
+ * read_word, which handles both RAM and other-side (DMA) addresses.
+ * Callers use the result as the allocation size for the entry.
+ */
+s32 asset_length(s32 *archiveBase, s32 entryIndex) {
+    return read_word(*archiveBase + (entryIndex * 0xC) + 4);
 }
-
