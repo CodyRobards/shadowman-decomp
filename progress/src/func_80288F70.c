@@ -57,7 +57,7 @@ s32 force_play_actor_anim(s32, s32);
 s32 try_start_actor_attack(f32, s32);
 s32 actor_try_start_attack(s32, s32);
 s32 try_commit_actor_attack(s32);
-s32 func_80275C34(s32, s32);
+s32 try_play_actor_anim_and_clear_goal_node(s32, s32);
 void advance_actor_to_target_node(s32);
 void try_record_aim_or_commit_attack(s32, f32);
 void commit_attack_if_in_facing_range(f32, f32, s32);
@@ -140,7 +140,7 @@ void func_80288F70(void) {
             (u8)try_commit_actor_attack(6) == 1) {
             break;
         }
-        if ((u8)func_80275C34(9, 0x4B) == 1) {
+        if ((u8)try_play_actor_anim_and_clear_goal_node(9, 0x4B) == 1) {
             return;
         }
         advance_actor_to_target_node(4);

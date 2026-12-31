@@ -12,18 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK play_actor_anim(s32);                         /* extern */
-extern void *gActor;
-
-s32 func_80275C34(s32 arg0) {
-    void **__base_D_8007AFF8;
-
-    __base_D_8007AFF8 = &gActor;
-    if (M2C_FIELD((*__base_D_8007AFF8), s32 *, 0x48) & 0x800) {
-        play_actor_anim(arg0 & 0xFFFF);
-        M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x20) = -1;
-        return 1;
-    }
-    return 0;
+s32 read_sp_status_register(void) {
+    return *(volatile s32 *)0xA4040010;
 }
 

@@ -1,4 +1,4 @@
-s32 func_8022F130();
+s32 save_current_camera_pointers_as_defaults();
 s32 sweep_texture_slots();
 s32 init_camera_for_new_scene();
 s32 load_level_script_asset();
@@ -41,7 +41,7 @@ void start_level_entry(s32 entryIndex) {
     s32 slot;
     s32 entriesBase;
 
-    func_8022F130();
+    save_current_camera_pointers_as_defaults();
     sweep_texture_slots(0);
     gLevelEntryPending = 1;
     D_8007C328 = 0;

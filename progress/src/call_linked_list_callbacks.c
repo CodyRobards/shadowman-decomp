@@ -12,21 +12,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void call_linked_list_callbacks(void **arg0) {
-    M2C_UNK (*temp_v0)(void *);
-    void *temp_s0;
-    void *var_a0;
+/**
+ * Walks the singly linked list headed by *listHead (next pointer at +0x00)
+ * and calls each node's callback at +0x10 with the node itself, skipping
+ * nodes whose callback is NULL. The next pointer is read before the
+ * callback runs, so a callback may safely unlink its own node. Used to
+ * tick the level, model and actor lists each frame phase.
+ */
+void call_linked_list_callbacks(void **listHead) {
+    M2C_UNK (*callback)(void *);
+    void *nextNode;
+    void *node;
 
-    var_a0 = *arg0;
-    if (var_a0 != NULL) {
+    node = *listHead;
+    if (node != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_a0, M2C_UNK (**)(void *), 0x10);
-            temp_s0 = M2C_FIELD(var_a0, void **, 0);
-            if (temp_v0 != NULL) {
-                temp_v0(var_a0);
+            callback = M2C_FIELD(node, M2C_UNK (**)(void *), 0x10);
+            nextNode = M2C_FIELD(node, void **, 0);
+            if (callback != NULL) {
+                callback(node);
             }
-            var_a0 = temp_s0;
-        } while (var_a0 != NULL);
+            node = nextNode;
+        } while (node != NULL);
     }
 }
-

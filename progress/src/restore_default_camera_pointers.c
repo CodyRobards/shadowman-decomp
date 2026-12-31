@@ -2,10 +2,10 @@ typedef struct { unsigned char pad_0[100]; void *cameraObject; unsigned char pad
 typedef struct { unsigned char pad_0[0x48]; void *motionObject; void *motionBuffer; } CameraMotionState;
 s32 free_texture_heap_slots_for_owner(void *);
 extern s32 gCameraObjectLoaded;
-extern void *D_80059840;
-extern void *D_80059858;
-extern void *D_8005985C;
-extern void *D_80059860;
+extern void *gDefaultCameraTextureBuffer;
+extern void *gDefaultCameraObject;
+extern void *gDefaultCameraMotionObject;
+extern void *gDefaultCameraMotionBuffer;
 extern CameraMotionState gCameraMotion;
 extern CameraObjectState gCamera;
 
@@ -16,7 +16,7 @@ extern CameraObjectState gCamera;
  * camera-motion pointers (+0x48/+0x4C), clears the loaded flag and
  * zeroes the two s16s at camera-object +80/+82. Either way it then
  * points gCamera and gCameraMotion back at their default objects/
- * buffers held in the D_80059840..60 defaults.
+ * buffers held in the gDefaultCameraTextureBuffer..60 defaults.
  */
 void restore_default_camera_pointers(void)
 {
@@ -31,8 +31,8 @@ void restore_default_camera_pointers(void)
         *(s16 *)((char *)gCamera.cameraObject + 82) = 0;
         *objectCounts = 0;
     }
-    gCamera.cameraObject = D_80059858;
-    gCamera.textureBuffer = D_80059840;
-    gCameraMotion.motionObject = D_8005985C;
-    gCameraMotion.motionBuffer = D_80059860;
+    gCamera.cameraObject = gDefaultCameraObject;
+    gCamera.textureBuffer = gDefaultCameraTextureBuffer;
+    gCameraMotion.motionObject = gDefaultCameraMotionObject;
+    gCameraMotion.motionBuffer = gDefaultCameraMotionBuffer;
 }

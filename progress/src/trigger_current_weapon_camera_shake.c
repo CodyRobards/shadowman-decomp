@@ -1,5 +1,4 @@
-/* draft from the matched look-alike func_8028C448 (100% similar), tried by autopilot */
-/* identical to func_80279A10 (matched), with its names changed by decompdecomp */
+/* identical to shake_camera_for_current_weapon (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -18,8 +17,9 @@ s32 apply_weapon_camera_shake(f32);
 extern u8 gWeaponInfo[];
 extern void *gActor;
 
-void func_8027EEAC(void) {
+void trigger_current_weapon_camera_shake(void) {
     u8 *__base_D_212078;
     __base_D_212078 = gWeaponInfo;
     apply_weapon_camera_shake(M2C_FIELD(((M2C_FIELD(gActor, u8 *, 0x40) * 0x6C) + __base_D_212078), f32 *, 0x10));
 }
+

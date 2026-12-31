@@ -14,22 +14,28 @@ typedef s32 M2C_UNK32;
 
 extern void *gActor;
 
-f32 get_actor_range_or_sentinel(f32 arg0) {
-    f32 temp_fv1;
-    f32 temp_fv1f;
-    f32 var_fv0;
+/**
+ * Returns distance when the current actor has a usable range (gActor+0x80) that is not the sentinel
+ * float at 0x213FD4 and is less than distance squared; otherwise returns that sentinel. Callers pass a
+ * candidate range/distance and test the result against their own sentinel constant to decide whether
+ * the actor is in range (attack, aim and camera-shake range checks).
+ */
+f32 get_actor_range_or_sentinel(f32 distance) {
+    f32 sentinel;
+    f32 actorRange;
+    f32 result;
 
-    temp_fv1 = *(f32 *)0x213FD4;
-    temp_fv1f = M2C_FIELD(gActor, f32 *, 0x80);
-    var_fv0 = arg0;
-    if (temp_fv1f != temp_fv1) {
-        if (!(temp_fv1f < (var_fv0 * var_fv0))) {
+    sentinel = *(f32 *)0x213FD4;
+    actorRange = M2C_FIELD(gActor, f32 *, 0x80);
+    result = distance;
+    if (actorRange != sentinel) {
+        if (!(actorRange < (result * result))) {
             return (*(f32 *)0x213FD4);
         }
         /* Duplicate return node #4. Try simplifying control flow for better match */
-        return var_fv0;
+        return result;
     }
-    var_fv0 = temp_fv1;
-    return var_fv0;
+    result = sentinel;
+    return result;
 }
 

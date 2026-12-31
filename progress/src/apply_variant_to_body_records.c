@@ -1,17 +1,23 @@
-void apply_variant_to_body_records(void *arg0, s8 arg1) {
-    u32 var_a2;
-    void *temp_a3;
-    s8 *var_v1;
+/**
+ * Writes the variant byte into every record of the body's model: takes the model pointer at body+0x64,
+ * and if the word at model+0x50 is nonzero, walks the 0x12-byte records starting at the table at
+ * model+0x14 offset by the u16 at model+0x50, storing variant at each record+2 until the index passes
+ * the u16 count at model+0x52. Called by refresh_body_variant with the rolled variant (or 1 to reset).
+ */
+void apply_variant_to_body_records(void *body, s8 variant) {
+    u32 recordIndex;
+    void *model;
+    s8 *record;
 
-    temp_a3 = *(void **)((char *)arg0 + 0x64);
-    if (*(s32 *)((char *)temp_a3 + 0x50) != 0) {
-        var_a2 = 0;
-        var_v1 = (s8 *)(*(char **)((char *)temp_a3 + 0x14) + *(u16 *)((char *)temp_a3 + 0x50) * 0x12);
+    model = *(void **)((char *)body + 0x64);
+    if (*(s32 *)((char *)model + 0x50) != 0) {
+        recordIndex = 0;
+        record = (s8 *)(*(char **)((char *)model + 0x14) + *(u16 *)((char *)model + 0x50) * 0x12);
         do {
-            var_v1[2] = arg1;
-            var_a2 += 1;
-            var_v1 += 0x12;
-        } while (*(u16 *)(*(char **)((char *)arg0 + 0x64) + 0x52) >= var_a2);
+            record[2] = variant;
+            recordIndex += 1;
+            record += 0x12;
+        } while (*(u16 *)(*(char **)((char *)body + 0x64) + 0x52) >= recordIndex);
     }
 }
 

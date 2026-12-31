@@ -16,11 +16,18 @@ s32 create_thread(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_2225D8;
 extern s32 gBackgroundLoaderThreadId;
-extern M2C_UNK D_800590FC;
-extern M2C_UNK D_80059100;
+extern M2C_UNK gTimerDelayQueueBuffer;
+extern M2C_UNK gTimerDelayQueue;
 
+/**
+ * Boot-time setup (from init_game_systems): create the one-slot timer message queue gTimerDelayQueue
+ * over gTimerDelayQueueBuffer — the queue delay_for_seconds arms its one-shot timer on and blocks on —
+ * then create and start the background task thread (entry background_task_thread_loop at D_2225D8,
+ * stack 0x200 words, priority 0x73, id 0xB), storing its control block in gBackgroundLoaderThreadId.
+ * The thread loop creates its own separate task queue when it runs.
+ */
 void start_background_task_thread(void) {
-    osCreateMesgQueue(&D_80059100, &D_800590FC, 1);
+    osCreateMesgQueue(&gTimerDelayQueue, &gTimerDelayQueueBuffer, 1);
     gBackgroundLoaderThreadId = create_thread(&D_2225D8, 0x200, 0x73, 0xB);
 }
 

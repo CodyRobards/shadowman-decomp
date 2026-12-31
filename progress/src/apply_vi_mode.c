@@ -6,21 +6,27 @@
 s32 __osDisableInt();
 s32 __osRestoreInt();
 extern void *gOsViContext;
-void apply_vi_mode(void *arg0)
+/**
+ * Installs a new VI mode (libultra osViSetMode): with interrupts disabled, stores mode at
+ * gOsViContext+8, sets the context's halfword at +0 to 1, and copies the mode's word at +4 into
+ * context+0xC, then restores interrupts. The extra savedMode argument to __osRestoreInt is a dead
+ * register pass-through kept for the match.
+ */
+void apply_vi_mode(void *mode)
 {
-  void *new_var3;
-  void **new_var2;
-  char *new_var;
-  s32 temp_v0;
-  void *temp_a1;
-  temp_v0 = __osDisableInt();
-  new_var = (char *) gOsViContext;
-  *((void **) (((char *) gOsViContext) + 8)) = arg0;
+  void *savedMode;
+  void **modeSlot;
+  char *context;
+  s32 savedInterruptMask;
+  void *unusedTemp;
+  savedInterruptMask = __osDisableInt();
+  context = (char *) gOsViContext;
+  *((void **) (((char *) gOsViContext) + 8)) = mode;
   ;
-  new_var2 = (void **) (((char *) gOsViContext) + 8);
-  *((s16 *) (new_var + 0)) = 1;
-  new_var3 = *new_var2;
-  *((s32 *) (new_var + 0xC)) = (s32) (*((s32 *) (((char *) (*new_var2)) + 4)));
-  __osRestoreInt(temp_v0, new_var3);
+  modeSlot = (void **) (((char *) gOsViContext) + 8);
+  *((s16 *) (context + 0)) = 1;
+  savedMode = *modeSlot;
+  *((s32 *) (context + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
+  __osRestoreInt(savedInterruptMask, savedMode);
 }
 

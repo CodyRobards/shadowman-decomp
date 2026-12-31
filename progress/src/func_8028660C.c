@@ -1,4 +1,4 @@
-/* identical to func_80279A10 (matched), with its names changed by decompdecomp */
+/* identical to shake_camera_for_current_weapon (matched), with its names changed by decompdecomp */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;

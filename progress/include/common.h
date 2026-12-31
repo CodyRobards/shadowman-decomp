@@ -503,7 +503,11 @@ typedef struct {
  *   basePosition  +0xBC position triple the teleport offset is added to
  *   fieldD4       +0xD4 float, set to a random 127..637 there */
 typedef struct {
-    u8 pad00[0x2C];
+    u8 pad00[0x20];
+    /* Pending goal node (+0x20): func_802705B8 copies it into the
+     * actor's target-node slots when it is not -1. */
+    s16 pendingGoalNode;
+    u8 pad22[0x2C - 0x22];
     u16 savedYaw;
     u8 pad2E[0x38 - 0x2E];
     u8 mode;
@@ -1204,3 +1208,29 @@ typedef struct {
     u8 pad00[8];
     BehaviourPhaseActor *actor;
 } BehaviourPhaseEntry;
+
+/* ---- camera object / camera motion (gCamera / gCameraMotion) ----- */
+
+/* Camera object whose pointers the default-camera globals save
+ * (save_current_camera_pointers_as_defaults stores these fields into
+ * gDefaultCameraObject/gDefaultCameraTextureBuffer; the camera object
+ * is freed/repointed by restore_default_camera_pointers):
+ *   cameraObject   +0x64 object owning the camera texture-heap slots
+ *   textureBuffer  +0x80 buffer whose texture-heap slots are freed too
+ * Declare `extern ShadowmanCameraObject gCamera;` locally in a file. */
+typedef struct ShadowmanCameraObject {
+    u8 pad00[0x64];
+    void *cameraObject;
+    u8 pad68[0x18];
+    void *textureBuffer;
+} ShadowmanCameraObject;
+
+/* Camera-motion object: motionObject (+0x48) and motionBuffer (+0x4C)
+ * are the two pointers saved into gDefaultCameraMotionObject/
+ * gDefaultCameraMotionBuffer and freed/restored alongside the camera.
+ * Declare `extern ShadowmanCameraMotion gCameraMotion;` locally. */
+typedef struct ShadowmanCameraMotion {
+    u8 pad00[0x48];
+    void *motionObject;
+    void *motionBuffer;
+} ShadowmanCameraMotion;

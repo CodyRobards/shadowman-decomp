@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800698B4;
+extern void *gFreeListHead;
 
 void free_list_node(void *arg0) {
     void *temp_v1;
 
-    temp_v1 = D_800698B4;
+    temp_v1 = gFreeListHead;
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    D_800698B4 = arg0;
+    gFreeListHead = arg0;
     M2C_FIELD(arg0, void **, 0) = temp_v1;
 }
 

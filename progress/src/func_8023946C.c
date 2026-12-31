@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800698B4;
+extern s32 gFreeListHead;
 extern s32 gFreeObjectList;
 
 void func_8023946C(void) {
-    D_800698B4 = 0;
+    gFreeListHead = 0;
     gFreeObjectList = 0;
 }
 

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8002D3F0;
-extern char D_800698C0[];
+extern s32 gViewMatrixStackDepth;
+extern char gViewMatrixStack[];
 
 void pop_view_matrix(f32 *arg0) {
     s32 *__base_D_8002D3F0;
@@ -24,11 +24,11 @@ void pop_view_matrix(f32 *arg0) {
     s32 var_a2;
     char *__base_D_800698C0;
 
-    __base_D_800698C0 = D_800698C0;
+    __base_D_800698C0 = gViewMatrixStack;
 
     var_a0 = arg0;
     var_a2 = 0;
-    __base_D_8002D3F0 = &D_8002D3F0;
+    __base_D_8002D3F0 = &gViewMatrixStackDepth;
     temp_v0 = (*__base_D_8002D3F0) - 1;
     var_a1 = temp_v0 * 4;
     (*__base_D_8002D3F0) = temp_v0;

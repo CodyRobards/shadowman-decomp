@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80239408();                              /* extern */
+void *take_or_alloc_list_node();                              /* extern */
 
 void allocate_list_node(void) {
-    M2C_FIELD(func_80239408(), s32 *, 0x18) = 0;
+    M2C_FIELD(take_or_alloc_list_node(), s32 *, 0x18) = 0;
 }
 
