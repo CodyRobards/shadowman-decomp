@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 is_camera_within_motion_angle_limits();                                /* extern */
 s32 func_80245778(s32);                             /* extern */
-s32 func_80245D1C(s32);                             /* extern */
+s32 lookup_paired_id_value(s32);                             /* extern */
 
 s32 func_802432A4(void *arg0) {
     s32 var_v0;
 
     var_v0 = 0;
     if (is_camera_within_motion_angle_limits() == 1) {
-        var_v0 = func_80245778(func_80245D1C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 0x44)));
+        var_v0 = func_80245778(lookup_paired_id_value(M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 0x44)));
     }
     return var_v0;
 }

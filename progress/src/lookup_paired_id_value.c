@@ -1,6 +1,6 @@
 extern s32 D_8002D574[];
 
-s32 func_80245D1C(s32 arg0) {
+s32 lookup_paired_id_value(s32 arg0) {
     s32 *var_v1;
     s32 var_a2;
     u32 var_a1;

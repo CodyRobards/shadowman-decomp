@@ -1,7 +1,12 @@
 s32 flag_is_set(s32);
 extern s32 gLiftDropStepsOther;
 
-void func_80242FD8(void) {
+/**
+ * Derives gLiftDropStepsOther (0-5) from the story flags: highest set flag among 0x95-0x99 wins,
+ * giving 1-5; no flag set leaves 0. Run at level setup alongside the level-9 equivalent (flags
+ * 0x90-0x94) so the lift/drop sequence resumes at the saved step.
+ */
+void init_lift_drop_other_steps_from_flags(void) {
     gLiftDropStepsOther = 0;
     if (flag_is_set(0x99)) {
         gLiftDropStepsOther = 5;

@@ -7,21 +7,27 @@ extern D *find_list_node_by_key_and_id(s32, s32, s32);
 extern void set_flag(s32);
 extern void set_object_spawn_arg(C *, s32);
 
-void *handle_flag_8a_trigger(A *arg0) {
-    D *d;
-    C *c;
-    B *p;
-    set_flag(arg0->b);
-    if (arg0->b == 0x8A) {
-        d = find_list_node_by_key_and_id(gObjectListHeads->x, 2, 0xF7);
-        if (d != NULL) {
-            c = d->c;
-            p = c->p;
-            p->f = 1;
-            p->t = 6;
-            set_object_spawn_arg(c, 1);
+/**
+ * Sets the flag bit trigger->b (bit index into the flag array). For flag
+ * 0x8A it looks up the object-list node with key 2 and id 0xF7, and when
+ * found sets its object's state fields (type=6, flag byte=1) and records
+ * the object's spawn arg, arming that object. Returns the address of
+ * trigger->c, an out slot its table-dispatch caller fills in.
+ */
+void *handle_flag_8a_trigger(A *trigger) {
+    D *foundNode;
+    C *foundObject;
+    B *objectState;
+    set_flag(trigger->b);
+    if (trigger->b == 0x8A) {
+        foundNode = find_list_node_by_key_and_id(gObjectListHeads->x, 2, 0xF7);
+        if (foundNode != NULL) {
+            foundObject = foundNode->c;
+            objectState = foundObject->p;
+            objectState->f = 1;
+            objectState->t = 6;
+            set_object_spawn_arg(foundObject, 1);
         }
     }
-    return &arg0->c;
+    return &trigger->c;
 }
-

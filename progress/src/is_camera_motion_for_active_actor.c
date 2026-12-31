@@ -13,16 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 is_camera_within_motion_angle_limits();                                /* extern */
-s32 func_80245D1C(s32);                             /* extern */
+s32 lookup_paired_id_value(s32);                             /* extern */
 extern M2C_UNK gActorSlots;
 
-s32 func_8024322C(void *arg0) {
+s32 is_camera_motion_for_active_actor(void *arg0) {
     M2C_UNK *__base_D_8002DBD0;
     s32 temp_v0;
     s32 var_v0;
 
     var_v0 = 0;
-    if ((is_camera_within_motion_angle_limits() == 1) && ((temp_v0 = func_80245D1C(M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 0x44)), (M2C_FIELD((__base_D_8002DBD0 = &gActorSlots), s32 *, 4) == temp_v0)) || (var_v0 = 0, (M2C_FIELD(__base_D_8002DBD0, s32 *, 0x14) == temp_v0)))) {
+    if ((is_camera_within_motion_angle_limits() == 1) && ((temp_v0 = lookup_paired_id_value(M2C_FIELD(M2C_FIELD(arg0, void **, 0x10), s32 *, 0x44)), (M2C_FIELD((__base_D_8002DBD0 = &gActorSlots), s32 *, 4) == temp_v0)) || (var_v0 = 0, (M2C_FIELD(__base_D_8002DBD0, s32 *, 0x14) == temp_v0)))) {
         var_v0 = 1;
     }
     return var_v0;

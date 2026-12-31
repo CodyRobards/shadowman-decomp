@@ -17,7 +17,7 @@ M2C_UNK commit_actor_attack(u8);                          /* extern */
 extern void *gBody;
 extern void *gActor;
 
-void func_8029045C(void) {
+void teleport_actor_home_short_timer(void) {
     void **__base_D_8007AFF8;
     __base_D_8007AFF8 = &gActor;
     M2C_FIELD((*__base_D_8007AFF8), s16 *, 0x90) = 0;

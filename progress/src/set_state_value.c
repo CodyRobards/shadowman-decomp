@@ -6,13 +6,13 @@ extern f32 gSpritePulseTimer;
 extern char gLevelGaugeState[];
 extern s32 D_80075AF4;
 
-void set_state_value(s32 arg0, s32 arg1) {
-    char *b = gLevelGaugeState;
-    s32 *p = (s32 *)(b + arg0 * 4);
-    if (p[27] == arg1) {
+/* Writes newValue to word 27 of gauge-state entry stateIndex (read back by get_state_value), sets the sprite pulse timer from a ROM constant (different value when the stored value actually changes), marks word 19 of the gauge state dirty, and forces gauge 2's colour to magenta (red+blue, no green). The timer/gauge constants at 0x20E1E4-0x20E1EC are in an unloaded segment, so they stay as absolute addresses. */ void set_state_value(s32 stateIndex, s32 newValue) {
+    char *stateBase = gLevelGaugeState;
+    s32 *stateEntry = (s32 *)(stateBase + stateIndex * 4);
+    if (stateEntry[27] == newValue) {
         gSpritePulseTimer = *(f32 *)0x20E1E4;
     } else {
-        p[27] = arg1;
+        stateEntry[27] = newValue;
         gSpritePulseTimer = *(f32 *)0x20E1E8;
     }
     D_80075AF4 = 1;

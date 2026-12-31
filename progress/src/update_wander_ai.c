@@ -47,7 +47,7 @@ void commit_actor_attack(u8);
 u8 trace_los_from_body_to_raised_camera(void);
 void step_wandering_actor_forward(f32);
 void teleport_actor_to_random_spot_short_timer(void);
-void func_8029045C(void);
+void teleport_actor_home_short_timer(void);
 
 extern ActorState *gActor;
 extern Obj *gBody;
@@ -156,7 +156,7 @@ void update_wander_ai(void)
             if (gActor->field90 == 0) {
                 teleport_actor_to_random_spot_short_timer();
             } else {
-                func_8029045C();
+                teleport_actor_home_short_timer();
             }
         }
         if (gActor->field38 == 1) {
