@@ -1,14 +1,20 @@
 extern s32 gEffectContactOwner;
 
-void run_contact_callback(s32 arg0, void *arg1) {
-    void (*temp_a1)(void *);
+/**
+ * Runs an effect/object's contact callback: the function pointer at
+ * *(contact+0xC)+0x20, if non-NULL. contactOwner is first stored in
+ * gEffectContactOwner so the callback can tell who made contact, and
+ * the callback is skipped while the object's state at +0x16 is 0x10
+ * (retiring). Called from the plane/effect contact handlers.
+ */
+void run_contact_callback(s32 contactOwner, void *contact) {
+    void (*callback)(void *);
 
-    temp_a1 = *(void (**)(void *))((s8 *)*(void **)((s8 *)arg1 + 0xC) + 0x20);
-    if (temp_a1 != NULL) {
-        gEffectContactOwner = arg0;
-        if (*(s16 *)((s8 *)arg1 + 0x16) != 0x10) {
-            temp_a1(arg1);
+    callback = *(void (**)(void *))((s8 *)*(void **)((s8 *)contact + 0xC) + 0x20);
+    if (callback != NULL) {
+        gEffectContactOwner = contactOwner;
+        if (*(s16 *)((s8 *)contact + 0x16) != 0x10) {
+            callback(contact);
         }
     }
 }
-

@@ -14,12 +14,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 init_filter();
-extern s32 D_001130C0;
-extern s32 D_001131C0;
+extern s32 gAlSaveFilterCoeffs1;
+extern s32 gAlSaveFilterCoeffs2;
 
-void alSaveNew(void *arg0) {
-    init_filter(arg0, &D_001130C0, &D_001131C0, 3);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
+/**
+ * Initialise a save filter: init_filter stores the two coefficient tables at +4/+8, clears the pair at
+ * +0xC, and records filter order 3 at +0x10; then the filter's +0x14 state word is zeroed and +0x18 is
+ * set to 1.
+ */
+void alSaveNew(void *saveFilter) {
+    init_filter(saveFilter, &gAlSaveFilterCoeffs1, &gAlSaveFilterCoeffs2, 3);
+    M2C_FIELD(saveFilter, s32 *, 0x14) = 0;
+    M2C_FIELD(saveFilter, s32 *, 0x18) = 1;
 }
 

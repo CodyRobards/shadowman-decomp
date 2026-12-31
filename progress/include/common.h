@@ -1290,3 +1290,100 @@ typedef struct S_func_802B6F5C_arg0 {
     u8 pad4B[5];
     u8 flags50;
 } S_func_802B6F5C_arg0;
+
+/* ---- sound player voice slots (sndp_free_sound, sndp_alloc_sound) ---- */
+
+/* One voice slot (0x30 bytes) in a sound player's slot array
+ * (ShadowmanSndPlayer.slots, allocated by sndp_alloc_sound):
+ *   sound    +0x1C sound descriptor pointer; NULL = free slot
+ *   priority +0x20 s16 priority set to 5 on allocation
+ *   volume   +0x24 f32 volume set on allocation
+ *   state    +0x28 s32 voice state: 0 = idle/stopped (alSndpPlay queues
+ *            a play event for the current voice only while this is 0,
+ *            sndp_sound_state returns it, and sndp_free_sound only frees
+ *            a slot whose state is 0); nonzero while the voice is active.
+ *            Zeroed by sndp_alloc_sound. */
+typedef struct ShadowmanSndSlot {
+    u8 pad00[0x1C];
+    void *sound;
+    s16 priority;
+    u8 pad22[2];
+    f32 volume;
+    s32 state;
+    u8 pad2C[4];
+} ShadowmanSndSlot;
+
+/* Sound player (the ALSndPlayer other files define locally): an indexed
+ * array of voice slots plus the index of the current/target voice.
+ *   currentVoice +0x3C slot index the play/pitch/volume events target
+ *                (set by sndp_set_sound, read by sndp_sound_state);
+ *                -1 = none (sndp_free_sound clears it when freeing
+ *                the current voice's slot)
+ *   slots        +0x40 array of ShadowmanSndSlot, 0x30 bytes each
+ *   slotCount    +0x44 number of slots in the array */
+typedef struct ShadowmanSndPlayer {
+    u8 pad00[0x3C];
+    s32 currentVoice;
+    ShadowmanSndSlot *slots;
+    s32 slotCount;
+} ShadowmanSndPlayer;
+
+/* Libultra VI context (gOsViContext), the display state osViSwapBuffer
+ * updates with interrupts masked:
+ *   control     +0x00 u16 status/control word; osViSwapBuffer sets bit
+ *               0x10 when installing a new framebuffer
+ *   frameBuffer +0x04 address of the buffer currently being displayed */
+typedef struct ShadowmanOsViContext {
+    u16 control;
+    u16 pad02;
+    void *frameBuffer;
+} ShadowmanOsViContext;
+
+/* Pool-light record whose bounding sphere is_light_sphere_visible tests:
+ * centre xyz at +4/+8/+0xC and radius at +0x10. */
+typedef struct LightSphereRecord {
+    u8 pad00[4];
+    f32 centerX;
+    f32 centerY;
+    f32 centerZ;
+    f32 radius;
+} LightSphereRecord;
+
+/* Intrusive doubly-linked-list node (libultra ALLink shape):
+ *   next      next node in the list (reused as the free-list link by
+ *             free_list_node once the node is unlinked)
+ *   prevSlot  address of the slot that points at this node - either the
+ *             list head variable or the previous node's next field - so
+ *             unlink_and_free_list_node can splice this node out in O(1) */
+typedef struct ListLink ListLink;
+struct ListLink {
+    ListLink *next;
+    ListLink **prevSlot;
+};
+
+/* Actor structs shared by table-dispatched actor behaviours (the entry is
+ * passed to handlers such as update_lift_trip_platform). */
+typedef struct ShadowmanActorInfo {
+    u8 pad00[0xC];
+    f32 x;          /* 0x0C */
+    f32 y;          /* 0x10 */
+    f32 z;          /* 0x14 */
+    u8 pad18[0x10];
+    u8 kind;        /* 0x28 */
+    u8 pad29[3];
+} ShadowmanActorInfo; /* 0x2C bytes, one gActorInfoTable entry */
+typedef struct ShadowmanActorEntity {
+    u8 pad00[0x6C];
+    void *sequenceState; /* 0x6C */
+    u8 pad70[0xA];
+    s16 mode;            /* 0x7A */
+    u8 pad7C[2];
+    u16 flags;           /* 0x7E; bit 0 cleared on sequence advance/contact */
+} ShadowmanActorEntity; /* at least 0x80 bytes */
+typedef struct ShadowmanActorEntry {
+    u8 pad00[8];
+    ShadowmanActorEntity *entity; /* 0x08 */
+    ShadowmanActorInfo *info;     /* 0x0C */
+    void *updateFunc;             /* 0x10 */
+    s16 actorId;                  /* 0x14 */
+} ShadowmanActorEntry;

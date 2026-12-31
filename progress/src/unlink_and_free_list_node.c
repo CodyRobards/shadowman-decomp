@@ -14,18 +14,22 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK free_list_node();                            /* extern */
 
-void unlink_and_free_list_node(void *arg0) {
-    void **temp_v1;
-    void *temp_v0;
+/* Unlink a node from its doubly-linked list and push it onto the free list.
+ * The node's prevSlot points at the slot that referenced it (the list head
+ * or the previous node's next field); if the node has a next node, that
+ * node's prevSlot is repointed at the same slot. free_list_node then reuses
+ * the node's next/prevSlot words as its free-list links. */
+void unlink_and_free_list_node(ListLink *node) {
+    ListLink **prevSlot;
+    ListLink *next;
 
-    temp_v1 = M2C_FIELD(arg0, void ***, 4);
-    if (temp_v1 != NULL) {
-        temp_v0 = M2C_FIELD(arg0, void **, 0);
-        if (temp_v0 != NULL) {
-            *temp_v1 = temp_v0;
-            M2C_FIELD(M2C_FIELD(arg0, void **, 0), void ***, 4) = (void **) M2C_FIELD(arg0, void ***, 4);
+    prevSlot = node->prevSlot;
+    if (prevSlot != NULL) {
+        next = node->next;
+        if (next != NULL) {
+            *prevSlot = next;
+            node->next->prevSlot = node->prevSlot;
         }
     }
-    free_list_node();
+    free_list_node(node);
 }
-

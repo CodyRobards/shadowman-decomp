@@ -15,8 +15,13 @@ typedef s32 M2C_UNK32;
 s32 unlink_heap_block_by_id();                                /* extern */
 M2C_UNK coalesce_heap_blocks();                            /* extern */
 
-s32 memBlockFree(s32 arg0) {
-    if (arg0 != 0) {
+/**
+ * Free a heap block by id: for a nonzero blockId, unlink that block from the allocated list onto the
+ * free list (unlink_heap_block_by_id, which receives the id in $a0) and, on success, coalesce
+ * neighbouring free blocks; returns 0 on success and -1 for id 0 or when no block has that id.
+ */
+s32 memBlockFree(s32 blockId) {
+    if (blockId != 0) {
         if (unlink_heap_block_by_id() != -1) {
             coalesce_heap_blocks();
             return 0;

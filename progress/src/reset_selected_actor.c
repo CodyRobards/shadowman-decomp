@@ -25,7 +25,7 @@ extern ActorBodyPosition *gBody;
 void set_current_actor(s32);
 void restore_current_actor(void);
 void force_play_actor_anim(s32, s32);
-void func_802749F8(ResetActorNode *);
+void conditionally_activate_actor_flags(ResetActorNode *);
 
 /* Resets the selected actor's placement (behaviour entry called through
    a pointer table, so no direct callers): makes the given actor entry
@@ -47,7 +47,7 @@ void reset_selected_actor(s32 actorEntry) {
     gActor->teleportRange = -1;
     force_play_actor_anim(5, 0);
     gActor->flags48 |= 0x1000;
-    func_802749F8(gActor);
+    conditionally_activate_actor_flags(gActor);
     gActor->flags44 |= 0x10;
     gBody->position[0] = 0;
     gBody->position[1] = 0;

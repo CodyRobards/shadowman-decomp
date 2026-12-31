@@ -14,8 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK start_screen_fade(s32, s32, u8, u8, s32);       /* extern */
 
-void *func_802D4594(void *arg0) {
-    start_screen_fade(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), M2C_FIELD(arg0, u8 *, 0xF), M2C_FIELD(arg0, u8 *, 0x13), (s32) M2C_FIELD(arg0, u8 *, 0x17));
-    return arg0 + 0x18;
+/**
+ * Plays one 0x18-byte screen-fade record (called through a table): passes the s32 mode at +4, duration
+ * at +8 and colour bytes at +0xF/+0x13/+0x17 to start_screen_fade, then returns record+0x18, the next
+ * record.
+ */
+void *play_screen_fade_record(void *record) {
+    start_screen_fade(M2C_FIELD(record, s32 *, 4), M2C_FIELD(record, s32 *, 8), M2C_FIELD(record, u8 *, 0xF), M2C_FIELD(record, u8 *, 0x13), (s32) M2C_FIELD(record, u8 *, 0x17));
+    return record + 0x18;
 }
 

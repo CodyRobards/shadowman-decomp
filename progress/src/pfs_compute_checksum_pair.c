@@ -1,14 +1,19 @@
-s32 pfs_compute_checksum_pair(u16 *arg0, u16 *arg1, u16 *arg2) {
-    u32 i = 0;
-    u16 t;
-    *arg2 = 0;
-    *arg1 = 0;
+/**
+ * Computes the PFS checksum pair over 14 u16 words (0x1C bytes) at data: *sumOut accumulates each
+ * word, *complementOut accumulates each word's bitwise complement (~word) (both zeroed first); always
+ * returns 0. Called by pfs_mount and pfs_identify_pak to validate a Pak.
+ */
+s32 pfs_compute_checksum_pair(u16 *data, u16 *sumOut, u16 *complementOut) {
+    u32 offset = 0;
+    u16 word;
+    *complementOut = 0;
+    *sumOut = 0;
     do {
-        t = *(u16 *)((u8 *)arg0 + i);
-        i += 2;
-        *arg1 += t;
-        *arg2 += ~t;
-    } while (i < 0x1C);
+        word = *(u16 *)((u8 *)data + offset);
+        offset += 2;
+        *sumOut += word;
+        *complementOut += ~word;
+    } while (offset < 0x1C);
     return 0;
 }
 

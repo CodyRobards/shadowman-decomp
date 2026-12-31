@@ -1,19 +1,43 @@
 s32 set_actor_state(s32);
 extern void *gActor;
-inline static s16 inline_fn(void *arg0)
+
+/* Current-animation record pointed to at gActor+0x10C: the s16 flags at
+ * +0x1C carry bit 1 (value 2) once the animation has finished. */
+typedef struct {
+    u8 pad00[0x1C];
+    s16 flags;
+} CurrentAnim72100;
+
+/* Current actor (gActor) as far as this helper reads it: the pointer to
+ * the running animation at +0x10C. */
+typedef struct {
+    u8 pad00[0x10C];
+    CurrentAnim72100 *currentAnim;
+} AnimDoneActor72100;
+
+inline static s16 current_anim_flags(CurrentAnim72100 *anim)
 {
-  return *((s16 *) (((char *) arg0) + 0x1C));
+  return anim->flags;
 }
 
-s32 set_state_if_anim_done(s32 arg0)
+/**
+ * Advance the current actor to a new state once its animation is done.
+ *
+ * If there is no running animation (gActor+0x10C is NULL), or its flags
+ * at +0x1C have bit 1 set, call set_actor_state(newState & 0xFF) and
+ * return 1 (done/advanced); while the animation is still playing,
+ * return 0 without touching the actor state. Callers poll this each
+ * frame (e.g. play_*_anim_until_done) to chain the next action.
+ */
+s32 set_state_if_anim_done(s32 newState)
 {
-  void *temp_v0;
-  temp_v0 = *((void **) (((char *) gActor) + 0x10C));
-  if (temp_v0 != NULL)
+  CurrentAnim72100 *currentAnim;
+  currentAnim = ((AnimDoneActor72100 *)gActor)->currentAnim;
+  if (currentAnim != NULL)
   {
-    if (inline_fn(temp_v0) & 2)
+    if (current_anim_flags(currentAnim) & 2)
     {
-      set_actor_state(arg0 & 0xFF);
+      set_actor_state(newState & 0xFF);
       goto block_3;
     }
   }
@@ -25,5 +49,3 @@ s32 set_state_if_anim_done(s32 arg0)
   }
   return 0;
 }
-
-

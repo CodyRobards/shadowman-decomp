@@ -12,15 +12,22 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void sndp_free_sound(void *arg0, s16 arg1) {
-    void *temp_v1;
+/**
+ * Frees one voice slot of a sound player: if the slot's voice state is 0
+ * (idle/stopped, see sndp_sound_state), clears its sound pointer so
+ * sndp_alloc_sound can hand the slot out again, and resets the player's
+ * current-voice index to -1 when the freed slot was the current voice.
+ * A slot still playing (nonzero state) is left alone. Called by the
+ * music and sound-player updates when a sound has finished or been stopped.
+ */
+void sndp_free_sound(ShadowmanSndPlayer *soundPlayer, s16 slotIndex) {
+    ShadowmanSndSlot *slot;
 
-    temp_v1 = (arg1 * 0x30) + M2C_FIELD(arg0, s32 *, 0x40);
-    if (M2C_FIELD(temp_v1, s32 *, 0x28) == 0) {
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = 0;
-        if (M2C_FIELD(arg0, s32 *, 0x3C) == arg1) {
-            M2C_FIELD(arg0, s32 *, 0x3C) = -1;
+    slot = (ShadowmanSndSlot *)((slotIndex * (s32)sizeof(ShadowmanSndSlot)) + (s32)(intptr_t)soundPlayer->slots);
+    if (slot->state == 0) {
+        slot->sound = NULL;
+        if (soundPlayer->currentVoice == slotIndex) {
+            soundPlayer->currentVoice = -1;
         }
     }
 }
-

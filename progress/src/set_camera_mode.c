@@ -19,8 +19,13 @@ extern s32 gCameraMode;
 extern s32 gAltViewActive;
 extern s32 gCameraModeIndex;
 
-void set_camera_mode(s32 arg0) {
-    gCameraMode = arg0;
+/**
+ * Switch the camera to the given mode: store it to gCameraMode, reset the shot tick counter, refresh
+ * the mode-6 camera's view matrices, then set the camera mode index to 7 and clear the alternate-view
+ * flag.
+ */
+void set_camera_mode(s32 mode) {
+    gCameraMode = mode;
     gCameraShotTicks = 0;
     refresh_view_camera_matrices(&gMode6Camera);
     gCameraModeIndex = 7;

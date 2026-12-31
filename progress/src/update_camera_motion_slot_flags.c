@@ -31,7 +31,7 @@ void update_actor_slot_input(void);
  * entry (indexed by firstEntry/secondEntry, skipping -1 and the ids
  * 0x102/0x103) has flag bit 1 set, recording that slot (0, then 1 if both
  * qualify) in gCameraSlotSelection. The same flag/selection pair is set
- * directly by the slot camera-snap setters func_802C8D44/func_802C8D78.
+ * directly by the slot camera-snap setters select_first_camera_slot/select_second_camera_slot.
  * Called from the camera update (update_camera_main) after the camera follow.
  */
 void update_camera_motion_slot_flags(void) {

@@ -87,7 +87,7 @@ s32 func_80275244(ActorState *);
 void try_play_actor_attack_anim(s32, s32, s32);
 s32 current_actor_list_contains_id(s16);
 void start_attack_turn_if_yaw_off_target(void);
-void func_80275B40(s32, s32, s32, s32);
+void play_actor_anim_if_not_playing(s32, s32, s32, s32);
 void play_actor_action_sound_if_still(s32, f32);
 void turn_body_toward_actor_yaw(s32);
 void actor_attack_nearest_visible_node(s32);
@@ -231,9 +231,9 @@ Lcase8:
     goto Ldone;
 Lcase9:
     if (gActor->unk90 == 1) {
-        func_80275B40(0x10, 4, 4, 0x4B);
+        play_actor_anim_if_not_playing(0x10, 4, 4, 0x4B);
     } else {
-        func_80275B40(0x18, 0x16, 0x16, 0x4B);
+        play_actor_anim_if_not_playing(0x18, 0x16, 0x16, 0x4B);
     }
     turn_body_toward_actor_yaw(2);
     if (gActor->unk3C == 3) {

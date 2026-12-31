@@ -17,6 +17,11 @@ M2C_UNK call_effect_channel_handler(M2C_UNK, M2C_UNK);            /* extern */
 extern u16 gCameraMotionMode;
 extern M2C_UNK gCameraPos;
 
+/**
+ * Called by update_and_draw_falling_effect when a falling effect lands close by: unless bit 4 of
+ * gCameraMotionMode is set, plays sound 0xEC at the camera position (playSound's listener-position
+ * form) and notifies effect channel 5 with parameter 1000 via call_effect_channel_handler.
+ */
 void play_close_range_effect_sound(void) {
     if (!(gCameraMotionMode & 4)) {
         playSound(0xEC, &gCameraPos, 0);

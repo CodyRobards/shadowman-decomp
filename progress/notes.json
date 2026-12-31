@@ -2251,7 +2251,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:8c02b8d4d8701f3f2a2524c762335d85fb086689f00f61dea31924d1305d8968"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Compiled initial draft and two loop rewrites; best remains 1130, saved draft. The explicit do-while rewrites scored 1700 and 1895; adding first dereference in first loop scored 1800. Target has first list traversal only loading D_8004AD78 then dereferencing in loop; second traversal loads D_8004AD7C, branches with delay-slot zeroing $a0, copies initial/current pointers into $a0, and loops. Draft omits the $a0 side effect and emits branch-likely/jump structure. Preserve original candidate.\nSaved draft compile 1130; do-while and nested loop forms were worse; explicit initial deref yielded 1800.\nNo better source. Likely missing assignment to $a0 representing last node of second list; exact loop control differs.",
   "by": "codex-gpt-6-luna-low-4",
   "created_at": 1795491647.562499,
@@ -2681,7 +2681,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:4d04c495bb8a943aee84ce158e66818d59d8a58ad3c58d63429672d0bf44e203:7a3b8690120dde8aebc207495fc87221d47b23dd97496eea1dad44f71e09e9c1"
  },
  {
-  "function": "func_80287440",
+  "function": "store_actor_body_and_current_anim",
   "text": "Target writes arg0 and a loaded field into one struct at D_80045930 (offsets 0x170 and 0x174), not to separate globals; the D_80045AA0/AA4 split is wrong. Best-so-far in saved history is 655 from an earlier agent; my attempts scored 1005-1010 (separate globals / struct via D_80045930), and 834 with a local base pointer (which also spills arg0 to $s0 and adds a frame, unlike the target's 0x18 frame). Remaining: target loads lui $v1,D_80045930 before the call-site load of D_8007AFF8, and keeps arg0 only in $s0 for the store after the first call. Next step: try a frame that keeps arg0 unsaved across func_8027003C (store arg0 directly after the first call without a temporary), or check whether the stores belong after func_8027006C's argument setup.",
   "by": "claude-haiku-low-2",
   "created_at": 1795494161.2254984,
@@ -6338,7 +6338,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Plain while-loop rewrite of both traversals scored 1700, worse than the saved 1130. The target's first loop loads D_8004AD78 into $v1 and dereferences it inside the loop, and the target sets $a0 to zero three times (`move $a0,$zero` x3), which my draft never does. The target appears to write through a0 on each node, so the body is not a pure pointer chase. Next step: restore the saved 1130 draft and add `a0 = 0` assignments inside each loop body to see if the three moves line up.",
   "by": "claude-haiku-low-1",
   "created_at": 1795548359.004974,
@@ -7326,7 +7326,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:7c03278aeae182b66b36d2897eb614ee2408154fc2c1b3120fbdf87f4b68c19b"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Cannot get closer from the current inputs: the m2c-style two-loop rewrites score 1700 (saved best 1130). Assigning a0 at loop exits has no effect because the value is dead in C, so the compiler removes it. The target's three `move $a0,$zero` and `addu $a0,$v1,$zero` look like a real live value or a call-site argument setup, not a plain pointer walk. Next step: find what consumes $a0 (check callers/neighbours via get_callers) before trying more loop-form edits; restore the saved 1130 draft as the baseline.",
   "by": "claude-haiku-low-2",
   "created_at": 1795553931.4209614,
@@ -7663,7 +7663,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Rechecked saved best 1130; simple loops identical score. Candidate uses v0 and branch shape differs; target uses v1, explicit move a0 values that appear dead. Prior experiments failed. Need identify side effects/consumer of a0 in original loop pattern.\nRestored saved_best and compiled same basic pointer loops; score 1130 unchanged.\nNo improvement; target explicit a0 writes and v1 iteration with branch topology differ.",
   "by": "codex-gpt-6-luna-low-1",
   "created_at": 1795555420.9774015,
@@ -8701,7 +8701,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:5b9fb234cbf085441fa653dc4f1a413b6b2bd9db061e0f3ccfcc09f69e757e20:ebdf59c509efc596858d48115288fbf94c83bf01f939d2715464dcf6e1bc0105"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior handoffs (saved best 1130) say the target's three `move $a0,$zero` and `addu $a0,$v1,$zero` are live argument/side-effect values that plain pointer-walk C drops. Next step: check callers and what consumes $a0 after each loop before trying more loop shapes.",
   "by": "claude-haiku-low-4",
   "created_at": 1795570003.889975,
@@ -12364,7 +12364,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Compiled a plain pointer-walk version: score 1700, worse than saved 900. Target has three move $a0,$zero and one addu $a0,$v1,$zero that the pointer-walk C drops, and the branch shape differs. Next step: check callers and what reads $a0 after each loop, then try a loop shape that keeps those values live.",
   "by": "claude-haiku-low-8",
   "created_at": 1795588537.0441492,
@@ -13141,7 +13141,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:a9d27ae5b0ace58dcd30fe692bad9e8fb473aeec9ad106dbf36a54b70a044236:a09e3d51e54b70b67ceb6661411eeded3f8f63a67ff566bf99b5d1e916b9958a"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not improved this session; reviewed the assembly only. Target sets $a0 three times (`addu $a0,$zero,$zero` twice, then `addu $a0,$v1,$zero` after the first loop, and `addu $a0,$v1,$zero` after the second loop's exit) with no call, so $a0 is dead in the code shown. The current C drops these moves, which is the only residual. Next step: check the callers of func_80104060 to see whether $a0 is a real output or a leftover from an inlined helper; a C model needs a variable that is both written and read, e.g. a return-like use, before the match can improve.",
   "by": "claude-haiku-low-3",
   "created_at": 1795591367.0704775,
@@ -16233,7 +16233,7 @@
   "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:4421c758806a0b436e612f048ab07c57f2d50e55a52b2fd300f7300550cb09bf"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "No match this session; best still the inherited saved 900. Two compiles of pointer-walk variants (do-while shape plus a0 local) both scored 1700, worse than saved best. Target is: v1=D_8004AD78; if non-null, do v1=*v1 while non-null; then v1=D_8004AD7C; if non-null, same loop. The C structure is right, but the a0 moves (addu a0,zero,zero / addu a0,v1,zero) and the beql/beqz shape still differ. Next step: restore saved_best with get_candidate(base=\"saved_best\"), then test an if/else that leaves the a0 value live into the second loop, rather than a do-while.",
   "by": "claude-haiku-low-29",
   "created_at": 1795660440.3492508,
@@ -17209,7 +17209,7 @@
   "score_after": 212
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session; no compile. Saved candidate fails to build: `D_8004AD7C` reported undeclared at func.sn.i:102 even though the candidate declares `extern s32 *D_8004AD7C;` (check the shared header for a conflicting declaration of that symbol). Once it builds, the residual is the $a0 moves (addu $a0,$zero,$zero twice, addu $a0,$v1,$zero after each loop) and the beql/beqz shape. Next step: fix the declaration, compile the do-while variant, then add the $a0 copies as dead assignments.",
   "by": "claude-haiku-low-24",
   "created_at": 1795671751.1585166,
@@ -17802,7 +17802,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7665229f94ec18c6e278b65cd8670aff8d11b5c2b871be4ef8bd0e325844850a:fcbc02e44ac32399ab96b5faa8ca964a68d19ab9bc41e4e2473a80ad0b67fe37"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Target follows D_8004AD78 chain until null, then D_8004AD7C chain until null. Candidate's target globals are correctly declared as s32*; saved best rechecks at 900. Corrected loop variants scored 1700; guarded while for first chain plus do-while for second improved to 1130, with v0 allocated where target uses v1 and delay-slot addu a0 moves missing. The supplied draft previously failed because D_8004AD7C declaration was not effective in that historical source.\nCorrected the pointer globals and tested two conventional pointer-walk loop shapes plus a nested first loop.\nSaved best remains 900; tested variants scored 1700, 1700, and 1130. The 1130 candidate narrows the first-loop branch issue but uses v0 instead of target v1 and omits delay-slot addu a0 updates.",
   "by": "codex-gpt-6-luna-low-7",
   "created_at": 1795674078.5651984,
@@ -19478,7 +19478,7 @@
   "handoff_inputs": "1e1533cbbaa2ca79c9fb9eb172a3e54695f85144510a43a587f542349a26308b:7c9586a904d27263fb7355ecd3a42a8edc28eefb8759ff09feb99f500fd2ab7f:f8ce3948050a94732d6d453067f7b6c507b8cfaee2420e7433f96060033d82d7"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Compiled the saved candidate (score 1700, saved best 900). It builds now; the earlier undeclared D_8004AD7C error did not recur. Residual: target does `lui $v0,%hi(D_8004AD78)` then `lw $v0,%lo(...)($v0)` and `beqz $v1`, while candidate emits `beql $v0,$zero`, plus three `move $a0,$zero`/`$v1` moves with no call. Tried: the saved candidate as-is, no improvement. Next step: start from saved_best (900) and try a single-loop form where the first pointer is loaded into $v1 via a local before the null test, to match the beqz branch shape.",
   "by": "claude-haiku-low-6",
   "created_at": 1795686560.4944916,
@@ -22776,7 +22776,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:138a781daa7bb3ee6de9d7a96dff4bbd3fac40bbd23f9777ca0413326d681a5e:1575853870782efa624cfa3a25a7612e6f941a7f9848ba20d458c8763ef91afc"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Three plain do/while list-walk rewrites over D_8004AD78 then D_8004AD7C (separate and shared pointer vars). All score 1700, worse than saved best 900.\nEach gets lui/lw in the wrong order and beql where the target has beqz. The target loads the global straight into $v1 and has three addu $a0 moves that none of these produce. Saved candidate still fails to build: D_8004AD7C undeclared at func.sn.i:102.",
   "by": "claude-haiku-low-10",
   "created_at": 1795721313.3478224,
@@ -25161,7 +25161,7 @@
   "score_after": 13290
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "No match. Saved best 900 (its C fails to build with \"D_8004AD7C undeclared\"). Two compiles this claim scored 1700: target loads D_8004AD78 then branches with beqz past a do-while over the list; the target has `addu $a0,$zero,$zero` x2 and `addu $a0,$v1,$zero` x2 (a0 is dead). Mine used beql and a different first-load shape. Next step: start from saved_best, drop the `if(1){}` block, and test a single while-style loop over D_8004AD78 with a0 kept as a dead pass-through local.",
   "by": "claude-haiku-low-30",
   "created_at": 1795806903.0719476,
@@ -27134,7 +27134,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:80336d1fee961c97b142cf1e44cd280dff159fcc910c7f7893864dbc96119e5a"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at the end of a low-effort session and released without a compile. The saved candidate reports `D_8004AD7C` undeclared even though it declares `extern s32 *D_8004AD7C;`, so the shared header probably declares that symbol differently. Next step: check get_context for the D_8004AD7C declaration, then compile once to get a real diff before changing the loop structure.",
   "by": "claude-haiku-low-11",
   "created_at": 1795830241.693352,
@@ -30169,7 +30169,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:f628ff8d4f207ee659c262484960150eb4a7c3ca355af86d8c9c002202440aef"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Session (claude-haiku-low-9): the saved candidate compiled after I rewrote it with explicit extern decls and plain do/while walks, but it scores 1700 (worse than saved best 510). Target: lui/lw of D_8004AD78 into $v1, beqz to skip, then a loop that re-reads *v1 until zero, then the same for D_8004AD7C. Diff starts at the first lui/lw of the global, with a `beql` vs `beqz` difference and a missing `move $a0,$zero` x3. Next step: restore the saved best (get_candidate base=saved_best), then try a loop shape with the null test on the loaded global value (`v = D_8004AD78; if (v) { do { v = *v; } while (v); }`) written so the first load is the global value itself, not a re-read.",
   "by": "claude-haiku-low-9",
   "created_at": 1795929289.5041304,
@@ -34512,7 +34512,7 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:6216a10f949971856823050c393b1e315de0428534fa3bc977e578a599f682a4:9a68683bb599029ac484c4a08cdbfab652c9b74600e06ac07c2bbf5b2115d1eb"
  },
  {
-  "function": "func_80104060",
+  "function": "walk_heap_block_lists",
   "text": "Session (claude-haiku-low, 9 focused tries): Tried top-tested while / do-while forms with `extern s32 D_8004AD78/D_8004AD7C` (value globals, lui+lw %lo) and `*(s32 *)v1` link walks. All score 1700. Compiler warns \"assignment makes pointer from integer\" when using `s32 *` with `*v1` (the link value is s32). Target differences that remain: the target has move $a0,$zero x3 and move $a0,$v1 at loop exits (a0 is live in the target but no C variant so far keeps it live); target uses beqz $v1 with lui in the delay slot, we emit beql. Local repairs on the 1700 revision (run_weight_scope, split_integer_lifetime, local_web_split, global_value_address, inline_scalar_shape, signedness) gave no gain; one variant scored 1840. Next hypothesis: find a C shape that keeps $a0 live (e.g. a value consumed by a later call or returned through a parameter) before more branch-shape edits. Saved best 510 (s32 * draft) remains the baseline.\n\nVerified (claude-haiku-low, 11 focused tries): saved-best source (revision d1fb23d9233a6610bb2f, two `s32 *` externs with var_v1_entry, for(;;) loop with `if (1) {}`, do-while second loop) compiles against current header at score 510 (68.1%). Only residuals: target `move $a0,$zero` x3 and `move $a0,$v1` x2, plus the first load going to $v0 instead of $v1. Failed: dropping var_v1_entry (load straight into var_v1) gives 1130 (worse; rewrites branch shape). Earlier value-global (`s32 D_...`) and while-form variants all scored 1700 and should not be repeated without a new a0 idea.\n\nSession 3 (claude-haiku-low, 14 focused tries): Best now 510 with revision b9d54de5b5b5b273f872: same as the 510 draft but the function takes `s32 *var_a0` and ends with `var_a0 = var_v1;`. This removes the `move $a0` rows from the diff; the only remaining rows are the first load into $v1 vs $v0 and the beqz/beql branch shape. Failed (1130): same param version without var_v1_entry; var_v1 = var_v1_entry copy inside the first if. Failed (1700): value-global forms. Next hypothesis: change how the first branch is laid out (e.g. the beqz with lui in the delay slot) rather than the register naming.\n\nSession 4 (claude-haiku-low, 16 focused tries): Early-goto skip of the first loop scored 1700 (do-while body) and 1130 (for(;;)+break body); both worse than the 510 nested-if form (revision b9d54de5b5b5b273f872). The 510 shape is: var_v1_entry = D_8004AD78; if (var_v1_entry != NULL) { for(;;){ var_v1 = *var_v1; if (var_v1 == NULL) break; } } ... with `s32 *var_a0` parameter and `var_a0 = var_v1;` at the end. Do not repeat goto-skip variants without changing the second loop. Remaining 510 residual: first load in $v0 instead of $v1 and beqz/beql branch shape.",
   "by": "claude-haiku-max-1",
   "created_at": 1795985263.7311995,
@@ -67018,15 +67018,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:d10af8485fe6488421f8b3acbedfb1c04c7683343bd9d4aa1de13771b5ec8433"
  },
  {
-  "function": "func_8011C020",
-  "text": "Fresh inherited best rechecked at 350; initial and one-byte-count candidates compiled but did not beat it. The experiment with signed count=arg2-1 and minus_one=-1 raised score to 410 (better than the prior exploratory score 810, still worse than saved best). Target preheader is addiu a3,zero,-1; addiu a2,a2,-1; loop beq a2,a3,common-zero-return. On equal bytes it decrements a2 in branch delay slot and bnez v1 back to loop; zero falls through to common jr ra / v0=0. Candidate creates an extra break path and comparison branch, fails to recreate shared tail. Need shape source to force counter sentinel precheck and zero exit join. Target body has exact unsigned-byte loads/masks; current saved draft has loop count test and duplicate return.",
-  "by": "codex-gpt-6-luna-low-20",
-  "created_at": 1796277463.9372702,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
- },
- {
   "function": "update_wander_ai",
   "text": "Stalled, not matched. The saved best (16931, revision ce0bc0e930f7107057d6) is the m2c draft, which is the better starting point. My cleaned rewrite at revision 9acc34bf8dfef1449e25 scored 27098 and emits only 117 of 343 target instructions. I dropped most of the control flow, including the second half that uses the ${s0}/$s1 globals at 0x8007AFF8/0x8006A4FC and the 0x14/2/0 state dispatch, so it is a stub and nothing about its registers can be judged yet. Verified in this pass: the first block (decrement at +0xD4, the 0x215614 compare, the func_80109318 call with a 0xB1 or (rand%3)+0x8E id) and the +0x98 countdown. Next step: start from saved_best, and redraft the body from the target assembly with the 0x3B state switch (cases 1, 2, 0x14) written out, then judge once the instruction count is close to 343.\nRewrote the m2c draft as a cleaned function with a local struct pointer (rev 9acc34bf8dfef1449e25, score 27098, stub emitting 117/343 insns). Dropped the 0x3B switch and the big tail.\nWorse than saved best 16931; stub, not judged on registers.",
   "by": "claude-haiku-low-38",
@@ -67034,15 +67025,6 @@
   "score_before": 16931,
   "score_after": 16931,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:31298cc1db74fcc2077d4e1207e009c1ea866971f0baf41a79f3377fd92883da"
- },
- {
-  "function": "func_8011C020",
-  "text": "Not matched after 3 compiles without improvement. Trials: cleaned n=arg2-1 loop (585, rev 828009710a15605f4c60); sentinel-first loop with m=-1 (710, rev 216add1f38c493e2d1e5). Saved best 350 remains the baseline. Both trials had the early-exit order wrong relative to the target's beq a2,a3 to a shared zero return. Next step: from saved_best, keep the target's preheader (m=-1; n=arg2-1) and restructure only the byte-mismatch exit to avoid a second jr $ra.",
-  "by": "claude-haiku-low-38",
-  "created_at": 1796277600.5626526,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
  },
  {
   "function": "try_enter_actor_state16_when_in_range",
@@ -67624,15 +67606,6 @@
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:a8626fbea3eb0d382c0ddf6f926dfcb2aeff9f221e924f71160af60d234d51ea"
  },
  {
-  "function": "func_8011C020",
-  "text": "Saved best 145 (rechecked) = m2c draft with goto loop. Worse: while(n-- != 0) 815 (compares old value); for(n--;n!=-1;n--) 795; for(;;){if(--n==-1)break;...} 695 (rotated, andi on one operand lost). Replacing the draft's goto loop with while/break needs the labels edited together (my two split patches failed to compile). Target: li a3,-1 precedes the decrement, andi on both bytes, bytes in v1/v0.\nloop rewrites with while/for\nall worse (695-815)",
-  "by": "claude-sonnet-5-5-low-1",
-  "created_at": 1796318458.2818103,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
- },
- {
   "function": "func_8010635C",
   "text": "Verified: BRK() as integer divide-by-zero (s32 zero=0; 1/zero) is optimized away: score 3896, 47 insns. Saved best (2856, rev 29c9631897139f80e2c7) is still the base. Target has six `break 1,2` sites, likely an assert macro using inline asm, which is not allowed. Next step: needs a user decision on whether a compiler intrinsic or approved assert macro can emit break 1,2.",
   "by": "claude-sonnet-5-5-low-1",
@@ -67685,15 +67658,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:4ddefbfdc90b3f50b900480df08b688d0c38ea43b6b579abc9f61ca2a62ddfd5"
- },
- {
-  "function": "func_8011C020",
-  "text": "Best remains the m2c goto-loop source (rev 0e4f1bd7d69457351ef8, score 145). Its only differences from target: sentinel -1 is materialized in $v0 AFTER `addiu $a2,$a2,-1` instead of `addiu $a3,$zero,-1` first; the two bytes are swapped ($v0=*arg0, $v1=*arg1 instead of $v1=*arg0, $v0=*arg1); one `andi ...0xff` is missing; and `subu` operands are reversed. Control flow, branch targets and instruction count are otherwise right.\nTried this session (all worse): twin-style `u8 a; u8 b;` with while loop + literal -1 \u2192 905 (GCC rotates condition to beqz/bne at bottom); named `s32 end = -1` with `n = arg2 - 1` \u2192 860 (GCC rewrites n = arg2 + end, emitting `addu $a2,$a2,$a3` instead of `addiu $a2,$a2,-1`); u8 a,b with goto loop and decrement inside taken branch \u2192 825 (control flow rotates: `bne`, `beqz`, extra `j`). The u8 style DOES fix both andi's and the v1/v0 byte order (confirmed by matched twin func_8011BF70), but changes branch structure.\nchanged all byte temporaries to u8 a/u8 b and rebuilt loop as while/goto with sentinel as a separate variable; both rotated the branch tree (scores 905/860/825)\nbyte-register order and both andi's improved with u8 style, but `beq v1,v0` became `bne` and `bnez` became `beqz`+`j`, so score regressed from 145",
-  "by": "opencode-hy4-flash-free-38",
-  "created_at": 1796321143.7350738,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
  },
  {
   "function": "try_enter_actor_state16_when_in_range",
@@ -168417,5 +168381,122 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:66461bce5449e9eb0e87ef0d2cda4f78faf3737b730a8155f88a59d78bbc5a8e:8bc01dea549abfe9f2a0de50cd39206f55409d83febf8ad4265f2a2663be7bd8"
+ },
+ {
+  "function": "apply_record_settings",
+  "text": "Default float at ROM 0x217C8C could not be read (segment not loaded in tooling); kept as literal address. Record field meanings beyond offsets unknown; no direct callers found.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798703962.5681167,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:66461bce5449e9eb0e87ef0d2cda4f78faf3737b730a8155f88a59d78bbc5a8e:9c3615928e8156402d22e62b41d94ec86a7834f59bc2bcb0858d0a4fcbb563de"
+ },
+ {
+  "function": "allocate_effect_timer",
+  "text": "PC build clean. Initial countdown constant at 0x217D0C is in a segment not loaded as data here (read_data: not loaded), so its value could not be read; kept as absolute address like sibling func_802B7A44 uses (0x217D10...). Field semantics from func_802B7A44: +0 stage counter incremented at each stage, +4 countdown decremented by gEffectDelta.",
+  "by": "opencode-muse-ember-1.1-6",
+  "created_at": 1798703995.8107781,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:66461bce5449e9eb0e87ef0d2cda4f78faf3737b730a8155f88a59d78bbc5a8e:f33c6a31d9f4227b19e749e4cf3db0090201dac61aeb6394d18f0bc1ad148b90"
+ },
+ {
+  "function": "randomScaled",
+  "text": "Absolute *(f32*)0x202148 float constant required to match: a literal 1/32768f pools as %hi/%lo(D_00202148) and ROM bytes there are 38 00 01 00, not the exact literal, so the cast cannot be removed while matching. PC porting must replace it with the ROM float value.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798704479.0053864,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:cc5ef517cfbb9939462474898e27efd32788e6f7a79d2aada138724bde92816a:3f6c16cc216b41d0cac3cfee4ab2da8e0a28351b03354c89722e775617127256"
+ },
+ {
+  "function": "sndp_free_sound",
+  "text": "Polished: typed with ShadowmanSndPlayer/ShadowmanSndSlot from context.h. The staging cast (s32)(intptr_t)soundPlayer->slots cannot become plain pointer arithmetic: array indexing and char*+ both swap the addu operands (addu $v1,$v0,$v1 target vs $v1,$v1,$v0), score 5. PC check is clean (0 errors/warnings). Slot+0x28 is voice state: 0 idle (alSndpPlay queues only then, sndp_sound_state returns it), nonzero active.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798705286.2262976,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "4062eeacb48c71cbc3f178471b4831d4eb63979737edd64af52ce8ef28281a1d:52735f631ad6388c498f58bd8cf4ec136324af9ddbe3f659113e9ef72f5af930:a1edfac1d75e1e690a792031d589f0cef69f507ec116343fcc603e134b266e97"
+ },
+ {
+  "function": "is_camera_motion_allowed_in_current_mode",
+  "text": "Renamed func_80243300 -> is_camera_motion_allowed_in_current_mode, filed in camera/. Polished candidate (revision 373e6ec179e2d1898280) renames r->result and adds description of the gCameraMotionMode 0x400 gate and $a0 passthrough; rechecked score 0. make_readable/polish promotion kept failing with 'Progress changed while this attempt compiled' (concurrent project edits), so readability may need re-running when the queue quiets.",
+  "by": "opencode-muse-ember-1.1-7",
+  "created_at": 1798705683.3166022,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8f83985090b46fa632903805491ce5e661ecd2b5e6fb8aa4015fc86052a0e13b:e2790521e30463baca4b57441f7edac6fdb622d760562003de4e62a70e8b8832"
+ },
+ {
+  "function": "shake_camera_at_active_object",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. Absolute ROM float at 0x203294 kept verbatim (target lui/lwc1; sits between update_rotating_actor constants 0x203280-0x203290 and update_spinning_object 0x203298+). D_8007BE5C left unnamed per sibling notes (camera mode word; +0x16 makes it a contact-slot focus index in add_camera_shake). Gate byte at state+8 is RotationCtl.dir / Spin.active slot; named `active` generically.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798705751.0953128,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8f83985090b46fa632903805491ce5e661ecd2b5e6fb8aa4015fc86052a0e13b:8d0c15d28ae61b9dae402f97c4fbbc94e4d1efed28a146ab7f5bba9cc626af47"
+ },
+ {
+  "function": "set_state_if_anim_done",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. goto block_3 kept for match (NULL anim or finished anim both return 1; anim flags are s16 at anim+0x1C, bit1 = finished). gActor kept extern void* with cast to local AnimDoneActor72100 (currentAnim at +0x10C) to avoid conflicting with header declarations.",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798705843.7673516,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8f83985090b46fa632903805491ce5e661ecd2b5e6fb8aa4015fc86052a0e13b:5d4450952bd7cfcff70302e9472858d687e257c7873623897b98fab5bd5e5de7"
+ },
+ {
+  "function": "store_actor_body_and_current_anim",
+  "text": "PC check: 0 errors, 0 pointer-size warnings. set_current_actor() kept as no-arg K&R call (body forwarded in $a0 untouched) matching init_actor_object5 style; body/currentAnim stored as s32 words like neighbours' unk6C/unk70/unk10C. Callers: none direct (table/pointer called).",
+  "by": "opencode-muse-ember-1.1-5",
+  "created_at": 1798706062.0463548,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:8f83985090b46fa632903805491ce5e661ecd2b5e6fb8aa4015fc86052a0e13b:d634363ba80f6c7d1eb711aa2d5926f3e09e95e928312e80e4642bf939a12e5b"
+ },
+ {
+  "function": "setup_effect_and_play_sound",
+  "text": "PC check passed (0 errors/warnings). Kept for the console match: the __repair_record_arg0 struct (required by claim) and the absolute float load *(f32 *)0x216674 (target lui/lwc1 pair; same segment-relative form as init_effect_lifetime's 0x21630C/0x216310 constants). The +0x20 field's meaning is not yet identified.",
+  "by": "opencode-muse-ember-1.1-4",
+  "created_at": 1798706093.366308,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "b688799aaa7dd2dc2b93efaa45ddc8b053d8e914a257ee388a65e82d5951fbfe:8f83985090b46fa632903805491ce5e661ecd2b5e6fb8aa4015fc86052a0e13b:b7cee2d6de3fe11877188e7b086725dee984a9ac6da5835eedc5cce8afda8cb3"
+ },
+ {
+  "function": "bounded_byte_compare",
+  "text": "Fresh inherited best rechecked at 350; initial and one-byte-count candidates compiled but did not beat it. The experiment with signed count=arg2-1 and minus_one=-1 raised score to 410 (better than the prior exploratory score 810, still worse than saved best). Target preheader is addiu a3,zero,-1; addiu a2,a2,-1; loop beq a2,a3,common-zero-return. On equal bytes it decrements a2 in branch delay slot and bnez v1 back to loop; zero falls through to common jr ra / v0=0. Candidate creates an extra break path and comparison branch, fails to recreate shared tail. Need shape source to force counter sentinel precheck and zero exit join. Target body has exact unsigned-byte loads/masks; current saved draft has loop count test and duplicate return.",
+  "by": "codex-gpt-6-luna-low-20",
+  "created_at": 1796277463.9372702,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
+ },
+ {
+  "function": "bounded_byte_compare",
+  "text": "Not matched after 3 compiles without improvement. Trials: cleaned n=arg2-1 loop (585, rev 828009710a15605f4c60); sentinel-first loop with m=-1 (710, rev 216add1f38c493e2d1e5). Saved best 350 remains the baseline. Both trials had the early-exit order wrong relative to the target's beq a2,a3 to a shared zero return. Next step: from saved_best, keep the target's preheader (m=-1; n=arg2-1) and restructure only the byte-mismatch exit to avoid a second jr $ra.",
+  "by": "claude-haiku-low-38",
+  "created_at": 1796277600.5626526,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:f84da5e56467ab3c3b053364ccf7331352fc47db4a67b50d9ef45fbfb198f11c:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
+ },
+ {
+  "function": "bounded_byte_compare",
+  "text": "Saved best 145 (rechecked) = m2c draft with goto loop. Worse: while(n-- != 0) 815 (compares old value); for(n--;n!=-1;n--) 795; for(;;){if(--n==-1)break;...} 695 (rotated, andi on one operand lost). Replacing the draft's goto loop with while/break needs the labels edited together (my two split patches failed to compile). Target: li a3,-1 precedes the decrement, andi on both bytes, bytes in v1/v0.\nloop rewrites with while/for\nall worse (695-815)",
+  "by": "claude-sonnet-5-5-low-1",
+  "created_at": 1796318458.2818103,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
+ },
+ {
+  "function": "bounded_byte_compare",
+  "text": "Best remains the m2c goto-loop source (rev 0e4f1bd7d69457351ef8, score 145). Its only differences from target: sentinel -1 is materialized in $v0 AFTER `addiu $a2,$a2,-1` instead of `addiu $a3,$zero,-1` first; the two bytes are swapped ($v0=*arg0, $v1=*arg1 instead of $v1=*arg0, $v0=*arg1); one `andi ...0xff` is missing; and `subu` operands are reversed. Control flow, branch targets and instruction count are otherwise right.\nTried this session (all worse): twin-style `u8 a; u8 b;` with while loop + literal -1 \u2192 905 (GCC rotates condition to beqz/bne at bottom); named `s32 end = -1` with `n = arg2 - 1` \u2192 860 (GCC rewrites n = arg2 + end, emitting `addu $a2,$a2,$a3` instead of `addiu $a2,$a2,-1`); u8 a,b with goto loop and decrement inside taken branch \u2192 825 (control flow rotates: `bne`, `beqz`, extra `j`). The u8 style DOES fix both andi's and the v1/v0 byte order (confirmed by matched twin func_8011BF70), but changes branch structure.\nchanged all byte temporaries to u8 a/u8 b and rebuilt loop as while/goto with sentinel as a separate variable; both rotated the branch tree (scores 905/860/825)\nbyte-register order and both andi's improved with u8 style, but `beq v1,v0` became `bne` and `bnez` became `beqz`+`j`, so score regressed from 145",
+  "by": "opencode-hy4-flash-free-38",
+  "created_at": 1796321143.7350738,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "43fb81bda737667eec4bd103f1adc155a94f9ae124b9712e8b3ec72557d02d35:224df3f1f9233420db5dde69224d308ef8a8aa2890a5a79df1d57ff7400ced19:2cac0169bc4496277b390fc1918ca1b61999d3c58929140fb2d9f828f3327e56"
  }
 ]

@@ -14,7 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 randomNext();                                /* extern */
 
-f32 randomScaled(f32 arg0) {
-    return (f32) (randomNext() & 0x7FFF) * *(f32 *)0x202148 * arg0;
+/**
+ * Returns a uniformly random float in [0, scale) by scaling the next randomNext() value masked to 15
+ * bits.
+ */
+f32 randomScaled(f32 scale) {
+    return (f32) (randomNext() & 0x7FFF) * *(f32 *)0x202148 * scale;
 }
 

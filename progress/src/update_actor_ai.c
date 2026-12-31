@@ -43,7 +43,7 @@ void update_actor_airborne_flag(void); void accumulate_actor_velocity_and_move(v
 u8 refresh_actor_line_of_sight_if_due(void); u8 set_state_if_anim_done(s32); void force_play_actor_anim(s32, s32); void get_actor_yaw_difference(Entity *);
 void play_actor_action_sound_if_still(s32, f32); void transformVector(f32, f32, f32, f32 *, void *); void play_actor_state_animation(s32, s32, s32, s32);
 void play_actor_anim(s32, s32); void set_actor_state(s32); u8 try_commit_actor_attack(s32); u8 actor_try_start_attack(s32, s32);
-void advance_actor_to_target_node(s32); void func_802705B8(s32); void actor_attack_nearest_visible_node(s32); void func_80275B40(s32, s32, s32, s32);
+void advance_actor_to_target_node(s32); void func_802705B8(s32); void actor_attack_nearest_visible_node(s32); void play_actor_anim_if_not_playing(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32); void commit_actor_attack(s32); void decide_actor_attack_or_idle_anim(void *, s32); void try_play_actor_attack_anim(s32, s32, s32);
 u8 try_actor_attack(s32, s32); void try_play_actor_anim_pair(s32, s32, s32); void set_state_if_anim_done_with_weapon_init(s32); void func_80271370(void);
 void try_record_actor_aim(s32, f32); u8 actor_sweep_ahead_and_maybe_attack(f32);
@@ -116,7 +116,7 @@ void update_actor_ai(void) {
         actor_attack_nearest_visible_node(5);
         return;
     case 5:
-        func_80275B40(9, 9, 9, 75);
+        play_actor_anim_if_not_playing(9, 9, 9, 75);
         turn_body_toward_actor_yaw(2);
         if (gActor->state == 2) {
             gActor->unk94 = 0;

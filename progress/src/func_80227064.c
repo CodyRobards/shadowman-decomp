@@ -4,7 +4,7 @@
 s32 func_80226F38(s32);
 s32 text_delimiter_code(s32);
 s32 func_80226FC8(s32);
-s32 func_80226FE0(s32);
+s32 hex_digit_or_zero(s32);
 u32 func_80227024(u32);
 u8 *str_chr(u8 *, s32);
 s32 parse_s32(u8 *, u8 **, s32);
@@ -339,7 +339,7 @@ s32 func_80227064(u8 *input, u8 *format0, void ***args)
       {
         if (base == 16)
         {
-          if (!func_80226FE0(ch))
+          if (!hex_digit_or_zero(ch))
           {
             break;
           }

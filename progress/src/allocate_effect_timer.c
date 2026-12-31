@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,17 +11,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);     /* extern */
+void *allocZeroedBlock(M2C_UNK, M2C_UNK, M2C_UNK);
 
-typedef struct { int field_0; float field_4; } __repair_record_temp_v0;
-void allocate_effect_timer(void *arg0) {
-    void *temp_v0;
+typedef struct { s32 state; f32 timeLeft; } EffectTimerData;
+/**
+ * Lazily allocates the effect node's private timer data (8 bytes,
+ * stored at node+0x20): stage counter 0 and a countdown initialised
+ * from the constant at 0x217D0C. update_effect_nodes calls this when
+ * the node's timer slot is still NULL; func_802B7A44 then counts
+ * timeLeft down by gEffectDelta.
+ */
+void allocate_effect_timer(void *node) {
+    EffectTimerData *timer;
 
-    temp_v0 = allocZeroedBlock(8, 2, 0);
-    M2C_FIELD(arg0, void **, 0x20) = temp_v0;
-    if (temp_v0 != NULL) {
-        ((__repair_record_temp_v0*)temp_v0)->field_0 = 0;
-        ((__repair_record_temp_v0*)temp_v0)->field_4 = (f32) *(f32 *)0x217D0C;
+    timer = allocZeroedBlock(8, 2, 0);
+    M2C_FIELD(node, EffectTimerData **, 0x20) = timer;
+    if (timer != NULL) {
+        timer->state = 0;
+        timer->timeLeft = *(f32 *)0x217D0C;
     }
 }
-

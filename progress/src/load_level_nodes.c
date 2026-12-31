@@ -17,7 +17,7 @@ extern NodeEntry *gNodes;
 extern u8 gNodeFileMagic[];
 s32 init_stream_reader(s32 *, s32);
 u32 read_stream_bytes(void *, s32, u32, s32);
-s32 func_8011C020(void *, void *, s32);
+s32 bounded_byte_compare(void *, void *, s32);
 s32 close_stream(s32);
 s32 memBlockAllocZeroed(s32, s32, s32);
 s32 memBlockFree(s32);
@@ -49,7 +49,7 @@ s32 load_level_nodes(s32 *arg0, s16 arg1)
   }
   {
     index = read_stream_bytes(&gNodesHeader, 0x14, 1, stream);
-    if (((index != 1) || (func_8011C020(&gNodesHeader, gNodeFileMagic, 4) != 0)) || (gNodesHeader.version != 1))
+    if (((index != 1) || (bounded_byte_compare(&gNodesHeader, gNodeFileMagic, 4) != 0)) || (gNodesHeader.version != 1))
     {
       close_stream(stream);
       return 0;

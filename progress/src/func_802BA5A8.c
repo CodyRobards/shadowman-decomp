@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802C8D44();                            /* extern */
-M2C_UNK func_802C8D78();                            /* extern */
+M2C_UNK select_first_camera_slot();                            /* extern */
+M2C_UNK select_second_camera_slot();                            /* extern */
 extern s32 gCameraSnapFrames;
 extern s32 D_80030E34;
 extern s32 D_80030E3C;
@@ -21,7 +21,7 @@ extern s32 D_80030E3C;
 void func_802BA5A8(void) {
     gCameraSnapFrames = 2;
     D_80030E34 = D_80030E3C;
-    func_802C8D44();
-    func_802C8D78();
+    select_first_camera_slot();
+    select_second_camera_slot();
 }
 

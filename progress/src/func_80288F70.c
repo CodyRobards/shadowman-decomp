@@ -64,7 +64,7 @@ void commit_attack_if_in_facing_range(f32, f32, s32);
 void func_802705B8(s32);
 void actor_attack_nearest_visible_node(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
-void func_80275B40(s32, s32, s32, s32);
+void play_actor_anim_if_not_playing(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32);
 void decide_actor_attack_or_idle_anim(void *, s32);
 s32 try_actor_attack(u8, f32);
@@ -170,7 +170,7 @@ void func_80288F70(void) {
         play_random_actor_anim_until_done(2, D_80035400, 2);
         break;
     case 5:
-        func_80275B40(4, 0x13, 0x13, 0x4B);
+        play_actor_anim_if_not_playing(4, 0x13, 0x13, 0x4B);
         turn_body_toward_actor_yaw(2);
         if (gActor->unk3C == 3) {
             return;
@@ -226,7 +226,7 @@ void func_80288F70(void) {
         turn_body_toward_actor_yaw(0x13);
         break;
     case 6:
-        func_80275B40(4, 0x13, 0x13, 0x4B);
+        play_actor_anim_if_not_playing(4, 0x13, 0x13, 0x4B);
         turn_body_toward_actor_yaw(0xA);
         break;
     case 10:

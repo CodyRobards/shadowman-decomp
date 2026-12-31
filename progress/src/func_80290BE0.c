@@ -91,7 +91,7 @@ u8 set_state_if_anim_done(s32);
 void func_802705B8(s32);
 void actor_attack_nearest_visible_node(s32);
 void play_random_actor_anim_until_done(s32, void *, s32);
-void func_80275B40(s32, s32, s32, s32);
+void play_actor_anim_if_not_playing(s32, s32, s32, s32);
 void turn_body_toward_actor_yaw(s32);
 void func_80271370(void);
 void try_play_actor_anim_pair(s32, s32, s32);
@@ -236,7 +236,7 @@ void func_80290BE0(void) {
         play_random_actor_anim_until_done(2, D_80036640, 4);
         break;
     case 5:
-        func_80275B40(0x18, 0x18, 0x18, 0x4B);
+        play_actor_anim_if_not_playing(0x18, 0x18, 0x18, 0x4B);
         turn_body_toward_actor_yaw(2);
         if (gActor->f3C == 3) return;
         break;
@@ -268,7 +268,7 @@ void func_80290BE0(void) {
         break;
     case 6:
         release_aim_entries_7_8_9();
-        func_80275B40(0x18, 0x18, 0x18, 0x4B);
+        play_actor_anim_if_not_playing(0x18, 0x18, 0x18, 0x4B);
         turn_body_toward_actor_yaw(0xA);
         if (gActor->f3B != 0xA) return;
         {
@@ -325,7 +325,7 @@ L27C:
         }
         break;
     case 24:
-        func_80275B40(0x18, 0x18, 0x18, 0x4B);
+        play_actor_anim_if_not_playing(0x18, 0x18, 0x18, 0x4B);
         turn_body_toward_actor_yaw(0x17);
         if (gActor->f3B != 0x17) return;
         force_play_actor_anim(0x20, 0x64);

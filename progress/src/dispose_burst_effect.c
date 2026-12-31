@@ -14,13 +14,17 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK memBlockFree(void *);                      /* extern */
 M2C_UNK stop_sound(s32);                         /* extern */
-extern void *gBurstEffect;
+extern ParticleEffectState *gBurstEffect;
 
+/**
+ * Free the camera particle-burst effect if one is active: stop its
+ * looping sound (the handle at +0x200C), release its block, and
+ * clear the global pointer so it cannot be disposed twice.
+ */
 void dispose_burst_effect(void) {
     if (gBurstEffect != NULL) {
-        stop_sound(M2C_FIELD(gBurstEffect, s32 *, 0x200C));
+        stop_sound((s32)(uintptr_t)gBurstEffect->sound);
         memBlockFree(gBurstEffect);
         gBurstEffect = NULL;
     }
 }
-

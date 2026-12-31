@@ -14,15 +14,21 @@ typedef s32 M2C_UNK32;
 
 s32 ensure_obj_registered_in_texture_table();
 
-void register_object_records_in_texture_table(s32 *arg0) {
-    char *var_s0;
+/**
+ * Register every object record in a null-terminated array in the texture table: walk the 12-byte
+ * records (stride 0xC) from records, calling ensure_obj_registered_in_texture_table on each, until a
+ * record whose first word is 0 marks the end. Called by spawn_actor/camera/level setup for a model's
+ * object list before it is used.
+ */
+void register_object_records_in_texture_table(s32 *records) {
+    char *record;
 
-    var_s0 = arg0;
-    if (*(s32 *)var_s0 != 0) {
+    record = records;
+    if (*(s32 *)record != 0) {
         do {
-            ensure_obj_registered_in_texture_table(var_s0);
-            var_s0 += 0xC;
-        } while (*(s32 *)var_s0 != 0);
+            ensure_obj_registered_in_texture_table(record);
+            record += 0xC;
+        } while (*(s32 *)record != 0);
     }
 }
 

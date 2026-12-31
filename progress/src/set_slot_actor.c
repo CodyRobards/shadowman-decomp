@@ -1,7 +1,7 @@
 s32 evict_model_cache_entry();
 s32 spawn_slot_actor();
 s32 retire_actor();
-s32 func_8026D780();
+s32 release_slot_effect_emitter();
 extern volatile long gActorSlots[];
 extern u16 gSlotModelEntryIds[];
 extern char gEffectState[];
@@ -15,7 +15,7 @@ inline static char *inline_fn(s32 arg0, int arg1, char *arg2)
  * where actorId -1 clears the slot instead.
  *
  * In both cases the slot's effect channel is released first
- * (func_8026D780), then any actor already in the slot has bit 2 of its
+ * (release_slot_effect_emitter), then any actor already in the slot has bit 2 of its
  * model's flags set, is retired, and the slot record (16 bytes per slot
  * in gActorSlots: actor pointer at +0, actor id at +4, active flag at
  * +8) is emptied. For a real actor, the slot's previously stored entry
@@ -38,7 +38,7 @@ void set_slot_actor(s32 actorId, s32 slot)
   void *existingActor;
   void *actorModel;
   void *slotRecordForSpawn;
-  func_8026D780(slot);
+  release_slot_effect_emitter(slot);
   { u8 *bp = gActorSlots; slotRecord = bp + slot * 0x10; }
   existingActor = *((void **) (((char *) slotRecord) + 0));
   if (existingActor != NULL)

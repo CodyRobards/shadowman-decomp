@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alloc_display_list(s32);                         /* extern */
-extern s32 D_800569B8;
+extern s32 gDisplayListCursor;
 
 void alloc_vertices(s32 arg0) {
-    if (D_800569B8 & 0xF) {
+    if (gDisplayListCursor & 0xF) {
         alloc_display_list(1);
     }
     alloc_display_list(arg0 * 2);

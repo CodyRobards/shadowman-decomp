@@ -1,3 +1,4 @@
+/* identical to stream_read_s16 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,10 +15,12 @@ typedef s32 M2C_UNK32;
 
 s32 stream_read_byte();
 
-s16 stream_read_s16(s32 arg0) {
-    s32 temp_s0;
+/* Read a big-endian signed 16-bit value from a chunked asset stream: the
+ * first byte is the high byte, the second the low byte. Used by the level
+ * loaders (sound points, vec3s, triangle records, BSP nodes, ...). */
+s16 stream_read_s16(ChunkedStream *stream) {
+    s32 highByte;
 
-    temp_s0 = stream_read_byte(arg0) & 0xFF;
-    return (s16) ((stream_read_byte(arg0) & 0xFF) + (temp_s0 << 8));
+    highByte = stream_read_byte(stream) & 0xFF;
+    return (s16) ((stream_read_byte(stream) & 0xFF) + (highByte << 8));
 }
-

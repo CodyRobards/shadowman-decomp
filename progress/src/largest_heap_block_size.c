@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gHeapBlockHead;
 
-u32 func_801040D4(void) {
+u32 largest_heap_block_size(void) {
     u32 temp_v1;
     u32 var_a1;
     void *var_a0;
