@@ -12,9 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 flag_is_set(M2C_UNK);                         /* extern */
+extern M2C_UNK gCamera;
 
-s32 func_802D381C(void) {
-    return flag_is_set(0x41) == 0;
+/**
+ * Tilts the camera by a fixed step: adds the ROM float constant at
+ * 0x217F30 to the camera pitch at gCamera+0x18 (0x80075580, gCameraPitch).
+ * Called through a table (no direct callers found).
+ */
+void add_constant_to_camera_pitch(void) {
+    M2C_UNK *cameraBase;
+    cameraBase = &gCamera;
+    M2C_FIELD(cameraBase, f32 *, 0x18) = (f32) (M2C_FIELD(cameraBase, f32 *, 0x18) + *(f32 *)0x217F30);
 }
-

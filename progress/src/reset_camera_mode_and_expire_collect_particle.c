@@ -12,9 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK gEffectFrameTimes;
+M2C_UNK expire_collect_particle_now();                            /* extern */
+extern s32 gCameraModeIndex;
 
-void func_802B717C(void *arg0, f32 arg1) {
-    M2C_FIELD(arg0, f32 *, 0x70) = (f32) (M2C_FIELD(arg0, f32 *, 0x70) - (arg1 * M2C_FIELD(&gEffectFrameTimes, f32 *, 4)));
+/**
+ * Camera-mode reset step: sets the camera mode index to 0, then force-expires the spirit-collect
+ * particle via expire_collect_particle_now. Called through a table with no direct callers known.
+ */
+void reset_camera_mode_and_expire_collect_particle(void) {
+    gCameraModeIndex = 0;
+    expire_collect_particle_now();
 }
 

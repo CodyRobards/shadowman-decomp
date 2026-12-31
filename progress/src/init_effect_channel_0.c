@@ -14,7 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK init_effect_channel(M2C_UNK, M2C_UNK);            /* extern */
 
-void func_802CF228(void) {
+/**
+ * Initialises effect channel 0 with starting effect index 0 by calling init_effect_channel(0, 0),
+ * which loads that channel's parameters from its selected effect definition when a channel is pending.
+ * Called indirectly through a table (no direct callers); sibling wrappers initialise the other
+ * channels the same way.
+ */
+void init_effect_channel_0(void) {
     init_effect_channel(0, 0);
 }
 

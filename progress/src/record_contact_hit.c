@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s8 func_802BA180();
+s8 lookup_weapon_spawn_def_value();
 extern f32 D_216B9C[];
 
 /**
@@ -23,7 +23,7 @@ extern f32 D_216B9C[];
  * at target+8. The value is converted to s32 and its upper 16 bits are added
  * to the u16 at hitEffect+0x1C; the byte at effect+0x53 is copied to
  * hitEffect+0x55, and a weapon-spawn-def lookup by the effect kind
- * (func_802BA180) is stored as an s8 at hitEffect+0x56. The second argument
+ * (lookup_weapon_spawn_def_value) is stored as an s8 at hitEffect+0x56. The second argument
  * (the target, per callers) is not used by this function.
  */
 void record_contact_hit(void *hitEffect, s32 contactedTargetUnused, void *effect) {
@@ -52,6 +52,6 @@ block_6:
         damageAsInt = (s32) damageValue;
         *(u16 *)((u8 *)hitEffect + 0x1C) = (u16)(*(u16 *)((u8 *)hitEffect + 0x1C) + ((u16 *)&damageAsInt)[1]);
         *(u8 *)((u8 *)hitEffect + 0x55) = *(u8 *)((u8 *)effect + 0x53);
-        *(s8 *)((u8 *)hitEffect + 0x56) = func_802BA180(*(s16 *)((u8 *)effect + 0x52), target);
+        *(s8 *)((u8 *)hitEffect + 0x56) = lookup_weapon_spawn_def_value(*(s16 *)((u8 *)effect + 0x52), target);
     }
 }

@@ -16,7 +16,11 @@ extern s32 gCameraSnapFrames;
 extern s32 gCameraSlotCounter;
 extern s32 gSavedCameraSlotCounter;
 
-void func_802BA628(void) {
+/**
+ * Resets the camera snap counter to 2 frames and restores the current camera slot counter from its
+ * saved value. Called through a table with no direct callers known.
+ */
+void restore_saved_camera_slot_counter(void) {
     gCameraSnapFrames = 2;
     gCameraSlotCounter = gSavedCameraSlotCounter;
 }

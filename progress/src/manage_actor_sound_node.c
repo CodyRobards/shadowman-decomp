@@ -29,7 +29,7 @@ void *allocZeroedBlock(s32, s32, s32);
 SndNode *pop_sound_node_free_list();
 void free_sound_node(SndNode *, s32);
 s32 lookup_actor_table_value(u8, s32);
-s32 func_802BA180(s8);
+s32 lookup_weapon_spawn_def_value(s8);
 typedef struct { s32 value; } __repair_global_s32;
 extern __repair_global_s32 gCurrentActorEntry;
 extern s32 gEffectNodeFreeList;
@@ -95,7 +95,7 @@ s32 manage_actor_sound_node(u32 commandType, Actor *actor, s32 soundParam) {
             selectedNode->unk20 = 0;
             selectedNode->unk1C = defaultVolume;
             selectedNode->unk04 = resolvedSoundId;
-            resolvedSoundId = func_802BA180(actor->unk55);
+            resolvedSoundId = lookup_weapon_spawn_def_value(actor->unk55);
             if (resolvedSoundId != -1) {
                 resolvedSoundId = lookup_actor_table_value(actor->unk40, resolvedSoundId);
                 if (resolvedSoundId != -1) {
@@ -169,7 +169,7 @@ check:
             break;
         case 1:
             selectedNode->unk1C = *(f32 *)0x217CAC;
-            resolvedSoundId = func_802BA180(actor->unk55);
+            resolvedSoundId = lookup_weapon_spawn_def_value(actor->unk55);
             if (resolvedSoundId != -1) {
                 resolvedSoundId = lookup_actor_table_value(actor->unk40, resolvedSoundId);
                 if (resolvedSoundId != -1) {

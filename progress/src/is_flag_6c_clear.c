@@ -12,12 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802AE80C(void *arg0) {
-    f32 temp_fv0;
+s32 flag_is_set(M2C_UNK);                         /* extern */
 
-    temp_fv0 = *(f32 *)0x216744;
-    M2C_FIELD(arg0, f32 *, 0x2C) = temp_fv0;
-    M2C_FIELD(arg0, f32 *, 0x30) = temp_fv0;
-    M2C_FIELD(arg0, u8 *, 0x50) = (u8) (M2C_FIELD(arg0, u8 *, 0x50) & 0xFB);
+/**
+ * Returns 1 when global flag 0x6C is clear (flag_is_set(0x6C) == 0), else 0.
+ * One of a run of small table-called flag-clear predicates; the next
+ * functions test flags 0x6D and 0x6E the same way. What flag 0x6C means
+ * in game terms is not yet known.
+ */
+s32 is_flag_6c_clear(void) {
+    return flag_is_set(0x6C) == 0;
 }
-

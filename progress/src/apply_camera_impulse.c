@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK call_effect_channel_handler(M2C_UNK, s32);                /* extern */
 
-void apply_camera_impulse(s32 arg0) {
-    call_effect_channel_handler(1, -arg0);
+/**
+ * Reports a camera impulse to effect channel 1 by calling its handler with the negated strength
+ * (call_effect_channel_handler(1, -strength)). Callers such as add_camera_shake pass the truncated
+ * shake strength; the channel handler applies it to the camera.
+ */
+void apply_camera_impulse(s32 strength) {
+    call_effect_channel_handler(1, -strength);
 }
 

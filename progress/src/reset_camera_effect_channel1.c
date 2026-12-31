@@ -14,7 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK init_effect_channel(M2C_UNK, M2C_UNK);            /* extern */
 
-void func_802CF248(void) {
+/**
+ * Resets camera effect channel 1 to effect 0 by calling init_effect_channel(1, 0), which loads that
+ * effect definition's parameters into the channel state. Reached through a pointer/table (no direct
+ * callers); it sits directly before begin_camera_effect_channel0 in the camera code.
+ */
+void reset_camera_effect_channel1(void) {
     init_effect_channel(1, 0);
 }
 
