@@ -2,7 +2,7 @@ typedef struct Node { struct Node *next; char pad[0x10]; s16 id; s16 pad2; s32 k
 extern Node **gTeamListHeads;
 extern s32 gHighestModelEntryIndex;
 
-Node *func_80275F40(s16 id) {
+Node *find_kind1_node_by_id(s16 id) {
     s32 i;
     Node *n;
     for (i = 0; i <= gHighestModelEntryIndex; i++) {

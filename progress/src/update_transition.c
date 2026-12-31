@@ -26,7 +26,7 @@ extern void send_audio_sound_request(s32, s16, s32, s32);
 extern void queue_sound(s16, s32, s32);
 extern void func_80109DB4();
 extern void func_8022B090(void);
-extern void func_8022B588(void *);
+extern void receive_reply_is_zero(void *);
 extern void transformVector(f32, f32, f32, void *, void *);
 extern f32 distance_sq_between_points(void *, void *);
 extern void start_motion(void *, void *, s32, s32, s32, s32);
@@ -131,7 +131,7 @@ void update_transition(Transition *transition)
   skipSound:
     do
     {
-      func_8022B588(gSaveMenuState);
+      receive_reply_is_zero(gSaveMenuState);
     }
     while (0);
     func_8022B090();

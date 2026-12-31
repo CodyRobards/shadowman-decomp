@@ -20,20 +20,27 @@ s32 call_effect_channel_handler(s32, s32);
 extern Slot802A7C3C gActorSlots[];
 extern Data802A7C3C gEffectState;
 
+/**
+ * Returns 1 if this frame's effect hit should be suppressed: finds the first actor slot (0 or 1) whose
+ * state is 0xA, and if that slot's effect flag (gEffectState.flags[slotIndex]) is 1 and effect channel
+ * handler 5 called with -100 returns nonzero, it resets that channel's timer
+ * (timers[slotIndex].unk_00) to the float constant at 0x00216308 and reports suppression. Called by
+ * update_effect for kind-3 contacts, where a suppressed hit skips the camera shake.
+ */
 s32 effect_hit_suppressed(void)
 {
-    s32 i;
+    s32 slotIndex;
 
     if (gActorSlots[0].state == 0xA) {
-        i = 0;
+        slotIndex = 0;
     } else if (gActorSlots[1].state == 0xA) {
-        i = 1;
+        slotIndex = 1;
     } else {
         return 0;
     }
-    if (gEffectState.flags[i] == 1) {
+    if (gEffectState.flags[slotIndex] == 1) {
         if (call_effect_channel_handler(5, -0x64) != 0) {
-            gEffectState.timers[i].unk_00 = *(f32 *)0x216308;
+            gEffectState.timers[slotIndex].unk_00 = *(f32 *)0x216308;
             return 1;
         }
     }

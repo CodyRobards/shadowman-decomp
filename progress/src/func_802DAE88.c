@@ -1,4 +1,4 @@
-extern s32 func_8022B588(void *);
+extern s32 receive_reply_is_zero(void *);
 extern s32 sendMessage(void *, void *, s32);
 extern s32 receiveMessage(void *, void *, s32);
 extern char gSineOnOffState[];
@@ -15,7 +15,7 @@ void func_802DAE88(void) {
     s64 sp28[1];
 
     msg.sp14 = (s32)gSaveMenuState;
-    if (func_8022B588((void *)msg.sp14) != 0) {
+    if (receive_reply_is_zero((void *)msg.sp14) != 0) {
         msg.sp10 = 0;
     } else {
         msg.sp10 = 1;

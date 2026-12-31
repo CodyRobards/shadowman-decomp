@@ -10,7 +10,7 @@ void move_node_to_team_list(void *, s32);
 extern Node **D_8002D494;
 extern G gCamera;
 extern H *D_8004EC90[];
-extern u8 D_8004EC80[];
+extern u8 gAreaEntrySlotClaimedFlags[];
 extern u16 D_8004EC20[];
 extern u8 D_8007AFA4, D_8007AFE2;
 
@@ -34,7 +34,7 @@ s32 find_area_entry_at_camera(void) {
             if (entry != 0) {
                 object = entry->object;
                 if (object != 0 && object->objectId == gCamera.currentAreaId) {
-                    if (D_8004EC90[entry->slotIndex] != 0 && D_8004EC80[entry->slotIndex] == 0 &&
+                    if (D_8004EC90[entry->slotIndex] != 0 && gAreaEntrySlotClaimedFlags[entry->slotIndex] == 0 &&
                         point_inside_box(gCamera.x, gCamera.y + *(f32 *)0x101F60, gCamera.z, object->bounds)) {
                         if ((entry->slotIndex == 0 && D_8007AFE2 == 0) || (entry->slotIndex == 2 && D_8007AFA4 == 0)) {
                             T *transform = D_8004EC90[entry->slotIndex]->transform;

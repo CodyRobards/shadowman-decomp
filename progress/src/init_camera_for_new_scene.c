@@ -1,7 +1,7 @@
 s32 send_audio_sound_request(s32, s32, s32, s32);
 s32 waitPiDmaDone();
 s32 func_8022B090();
-s32 func_8022B588(s32 *);
+s32 receive_reply_is_zero(s32 *);
 s32 init_viewport_rect(s32 *, f32, f32, f32, f32, f32, f32);
 s32 start_motion(s32 *, s32 *, s32, s32, s32, s32);
 s32 set_slot_actor();
@@ -127,7 +127,7 @@ s32 init_camera_for_new_scene(void) {
     gCurrentView = &D_2D6340;
     D_8007BF40 = 0;
     D_8004AEB4 = 0;
-    func_8022B588(&gSaveMenuState);
+    receive_reply_is_zero(&gSaveMenuState);
     func_8022B090();
     return 1;
 }

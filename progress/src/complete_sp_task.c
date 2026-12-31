@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK sendMessage(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osViSwapBuffer(s32);                        /* extern */
 
-void func_80105D98(void *arg0) {
+void complete_sp_task(void *arg0) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_v1;

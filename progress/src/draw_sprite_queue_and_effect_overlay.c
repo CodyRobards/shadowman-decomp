@@ -4,22 +4,27 @@ void render_sprite_queue();
 void reset_sprite_queue_state();
 void draw_menu_wave_overlay();
 
-void draw_sprite_queue_and_effect_overlay(s32 arg0) {
-    Gfx *g;
+/**
+ * Flushes the queued sprites and resets the sprite queue for the next frame, then emits three raw RDP
+ * command words and draws the menu wave overlay at the given alpha, where an alpha byte of 0 defaults
+ * to fully opaque (0xFF).
+ */
+void draw_sprite_queue_and_effect_overlay(s32 alpha) {
+    Gfx *command;
     render_sprite_queue();
     reset_sprite_queue_state();
-    if ((arg0 & 0xFF) == 0) {
-        arg0 = 0xFF;
+    if ((alpha & 0xFF) == 0) {
+        alpha = 0xFF;
     }
-    g = gDisplayListPos++;
-    g->w0 = 0xE7000000;
-    g->w1 = 0;
-    g = gDisplayListPos++;
-    g->w0 = 0xE3000C00;
-    g->w1 = 0x80000;
-    g = gDisplayListPos++;
-    g->w0 = 0xFC121824;
-    g->w1 = 0xFF33FFFF;
-    draw_menu_wave_overlay((u8)arg0, g);
+    command = gDisplayListPos++;
+    command->w0 = 0xE7000000;
+    command->w1 = 0;
+    command = gDisplayListPos++;
+    command->w0 = 0xE3000C00;
+    command->w1 = 0x80000;
+    command = gDisplayListPos++;
+    command->w0 = 0xFC121824;
+    command->w1 = 0xFF33FFFF;
+    draw_menu_wave_overlay((u8)alpha, command);
 }
 

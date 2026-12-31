@@ -2,35 +2,40 @@ f32 randomScaled(f32);
 s32 get_particle_frame_count(s32);
 void *spawn_particle(void *, void *, s32);
 extern s32 D_80036C20;
-typedef struct 
-{
-  char pad0[0x4C];
-  f32 m4C;
-  f32 m50;
-  f32 m54;
-  s32 m58;
-  f32 m5C;
-  char pad60[0xC];
-  s32 m6C;
-  char pad70[0x2];
-  s8 m72;
-} Rec_func_802A5110_temp_v0;
-void *spawn_camera_mote_particle(void *arg0, void *arg1)
-{
-  f32 temp_fv0;
-  f32 temp_fv0_2;
-  f32 next_arg;
-  f32 v1;
-  f32 v2;
-  void *temp_v0;
-  temp_v0 = spawn_particle(arg0, arg1, (s32)&D_80036C20);
-  if (temp_v0 != NULL)
-  {
- { ((Rec_func_802A5110_temp_v0 *) temp_v0)->m6C = 0x3A; temp_fv0 = (f32) get_particle_frame_count(0x3A); ((Rec_func_802A5110_temp_v0 *) temp_v0)->m50 = temp_fv0; ((Rec_func_802A5110_temp_v0 *) temp_v0)->m54 = temp_fv0; ((Rec_func_802A5110_temp_v0 *) temp_v0)->m58 = 0; v1 = randomScaled(*((f32 *) 0x21620C)); v2 = *((f32 *) 0x216210); next_arg = *((f32 *) 0x216214); temp_fv0_2 = v1 + v2; }
-    ((Rec_func_802A5110_temp_v0 *) temp_v0)->m72 = 1;
-    ((Rec_func_802A5110_temp_v0 *) temp_v0)->m4C = temp_fv0_2;
-    ((Rec_func_802A5110_temp_v0 *) temp_v0)->m5C = (f32) (randomScaled(next_arg) + (*((f32 *) 0x216218)));
-  }
-  return temp_v0;
-}
 
+/**
+ * Spawns one drifting mote particle (called by update_swirl_particle
+ * at a jittered camera-motion point). Allocates a particle with
+ * template data at D_80036C20 and, if the pool had one free, sets its
+ * texture/object id to 0x3A, its duration and life to that id's frame
+ * count, frame 0, flags = 1, a scale of randomScaled(ROM float at
+ * 0x21620C) plus the ROM float at 0x216210, and a drag of
+ * randomScaled(ROM float at 0x216214) plus the ROM float at 0x216218.
+ * Returns the particle, or NULL if the pool was empty.
+ */
+void *spawn_camera_mote_particle(void *position, void *velocity)
+{
+    EffectParticle *particle = (EffectParticle *) spawn_particle(position, velocity, (s32) &D_80036C20);
+    f32 lifetimeFrames;
+    f32 scaleRandom;
+    f32 scaleBase;
+    f32 dragRandomScale;
+    f32 scale;
+
+    if (particle != NULL)
+    {
+        particle->texture = 0x3A;
+        lifetimeFrames = (f32) get_particle_frame_count(0x3A);
+        particle->duration = lifetimeFrames;
+        particle->life = lifetimeFrames;
+        particle->frame = 0;
+        scaleRandom = randomScaled(*((f32 *) 0x21620C));
+        scaleBase = *((f32 *) 0x216210);
+        dragRandomScale = *((f32 *) 0x216214);
+        scale = scaleRandom + scaleBase;
+        particle->flags = 1;
+        particle->scale = scale;
+        particle->drag = randomScaled(dragRandomScale) + (*((f32 *) 0x216218));
+    }
+    return particle;
+}

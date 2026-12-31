@@ -8,7 +8,7 @@ s32 audio_assert_noop(void *, void *, s32);
 /* Reads one 32-bit word from the cartridge (ROM) at romOffset, relative to gCartBaseAddress,
  * through the uncached cart window, into *dst. Waits until the PI DMA/IO is idle first.
  * Asserts when dst is NULL. Always returns 0. */
-s32 func_80115670(s32 romOffsetArg, s32 *dstArg)
+s32 read_s32_from_cartridge_rom(s32 romOffsetArg, s32 *dstArg)
 {
   s32 *dst;
   s32 romOffset;

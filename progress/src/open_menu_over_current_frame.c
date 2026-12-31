@@ -9,7 +9,7 @@ void flush_menu_backdrop_cache(void);
 void open_menu_screen(void *);
 Root8A *load_and_fixup_asset(void *, s32, Blk5 *);
 void func_8022B090(void);
-void func_8022B588(void *);
+void receive_reply_is_zero(void *);
 void load_relocated_archive_entry(void *, s32, s32);
 void sweep_texture_slots(s32);
 s32 alloc_zeroed_memory(s32);
@@ -56,7 +56,7 @@ void open_menu_over_current_frame(void) {
     invoke_callback_on_flagged_objects(gDefaultListHead, 0x10, D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
-    func_8022B588(gSaveMenuState);
+    receive_reply_is_zero(gSaveMenuState);
     func_8022B090();
     backdropPixels = menuAssetBase;
     framePixels = gFrameBuffers[(gFrameBufferIndex + 1) % 2];

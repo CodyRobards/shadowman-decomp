@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK gMusicState;
-extern s32 D_8004DB48;
+extern s32 gSoundPlayerSlots;
 
 void func_801085C4(void) {
     s32 *var_v1;
     s32 temp_v0;
     s32 var_a0;
 
-    var_v1 = &D_8004DB48;
+    var_v1 = &gSoundPlayerSlots;
     var_a0 = 0;
     do {
         temp_v0 = *var_v1;

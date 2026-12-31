@@ -3,7 +3,7 @@ extern s32 sendMessage(s32 *, s32 *, s32);
 extern s32 D_8002D1A8[];
 extern s32 gSineToggleQueue;
 
-s32 func_8022B588(s32 arg0) {
+s32 receive_reply_is_zero(s32 arg0) {
     s32 sp10;
     s32 *p;
 

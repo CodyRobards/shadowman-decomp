@@ -19,7 +19,7 @@ typedef struct {
     s32 unk10;
 } SndInfo;
 
-extern SndSlot D_8004DB48[];
+extern SndSlot gSoundPlayerSlots[];
 extern f32 gAudioVolumes;
 s16 sndp_alloc_sound(void *, void *);
 void sndp_set_sound(void *, s16);
@@ -42,8 +42,8 @@ s32 start_sound_in_slot_and_find_next_free(void *sndp, SndInfo *soundRequest, s3
     if (slotIndex == -1) {
         return -1;
     }
-    slot = &D_8004DB48[slotIndex];
-    slot->id = sndp_alloc_sound(sndp, (*((void ***)D_8004DB48 - 1))[soundRequest->unkC]);
+    slot = &gSoundPlayerSlots[slotIndex];
+    slot->id = sndp_alloc_sound(sndp, (*((void ***)gSoundPlayerSlots - 1))[soundRequest->unkC]);
     if (slot->id >= 0) {
         slot->active = 1;
         slot->unk7 = startFlag;

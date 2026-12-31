@@ -1,33 +1,43 @@
 typedef struct {
-    s32 unk0;
+    s32 messageType;
     s32 unk4;
-    s8 unk8;
+    s8 voiceId;
     s8 unk9;
     s8 unkA;
     s8 padB;
-    s16 unkC;
-    s16 unkE;
-    f32 unk10;
-} Msg80108A18;
+    s16 soundId;
+    s16 volume;
+    f32 floatValue;
+} AudioMessage;
 
-Msg80108A18 *allocate_audio_message_buffer(void);
+AudioMessage *allocate_audio_message_buffer(void);
 void sendMessage(void *, void *, s32);
 extern s32 gAudioMesgQueue;
 
-void update_sound_voice(s8 arg0, s16 arg1, s8 arg2, s8 arg3, s16 arg4, f32 arg5) {
-    Msg80108A18 *msg;
+/**
+ * Queues a type-6 audio message asking the sound player to retune an
+ * already-playing voice (see find_and_retune_playing_sound, which
+ * matches the slot whose tag equals voiceId; if none matches and
+ * soundId != -1 it starts that sound instead). Allocates a message
+ * buffer and, if one was available, fills it with type 6 in both
+ * leading words, voiceId, the two caller bytes unk9/unkA (0 and 0x3F
+ * from both callers), volume, floatValue, and soundId, then sends it
+ * on gAudioMesgQueue with priority/flag 1. Callers pass a
+ * distance-scaled volume and a ROM float constant.
+ */
+void update_sound_voice(s8 voiceId, s16 soundId, s8 unk9Arg, s8 unkAArg, s16 volume, f32 floatValue) {
+    AudioMessage *msg;
 
     msg = allocate_audio_message_buffer();
     if (msg != 0) {
-        msg->unk0 = 6;
+        msg->messageType = 6;
         msg->unk4 = 6;
-        msg->unk8 = arg0;
-        msg->unk9 = arg2;
-        msg->unkA = arg3;
-        msg->unkE = arg4;
-        msg->unk10 = arg5;
-        msg->unkC = arg1;
+        msg->voiceId = voiceId;
+        msg->unk9 = unk9Arg;
+        msg->unkA = unkAArg;
+        msg->volume = volume;
+        msg->floatValue = floatValue;
+        msg->soundId = soundId;
         sendMessage(&gAudioMesgQueue, msg, 1);
     }
 }
-

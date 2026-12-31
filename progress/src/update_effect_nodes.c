@@ -14,7 +14,7 @@ typedef struct Rec {
 extern Rec *gEffectNodeList;
 extern void *jtbl_217CB0[];
 extern void *jtbl_217CE0[];
-void func_802B98A8(Rec *, s32, s32);
+void update_effect_node_motion_or_sound(Rec *, s32, s32);
 void spawn_timed_effects_at_model_points(Rec *, s32, s32);
 void allocate_ring_effect_data(Rec *);
 void allocate_particle_effect_data(Rec *);
@@ -55,7 +55,7 @@ void update_effect_nodes(void) {
             nextNode = node->f28;
             if (*((u8 *)node + 0x17) == enabledValue) {
                 if (node->f10 == 0) {
-                    func_802B98A8(node, node->f00, node->f08);
+                    update_effect_node_motion_or_sound(node, node->f00, node->f08);
                 } else if (node->f10 < 4) {
                     spawn_timed_effects_at_model_points(node, node->f00, node->f08);
                 }

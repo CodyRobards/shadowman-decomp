@@ -23,14 +23,20 @@ extern M2C_UNK gCamera;
 extern M2C_UNK gCameraPos;
 extern u8 D_8007DBC0;
 
-void func_802CE6D8(void) {
-    s32 *__base_D_80075508;
+/**
+ * Camera-motion callback reached through a table. While input bit 0x100 is clear in gInputHeld: if the
+ * flag byte D_8007DBC0 is nonzero it stops the current camera effect sound (clearing
+ * gCameraEffectSounds) and plays indexed sound 0x23 at the camera position; then it resets effect
+ * channel 0 and starts motion 0xEA on the camera (frame 0xA, slot 0).
+ */
+void trigger_camera_motion_when_input_bit_clear(void) {
+    s32 *cameraEffectSoundPtr;
     if (!(gInputHeld & 0x100)) {
         if (D_8007DBC0 != 0) {
-            __base_D_80075508 = &gCameraEffectSounds;
-            if ((*__base_D_80075508) != 0) {
-                stop_sound((*__base_D_80075508));
-                (*__base_D_80075508) = 0;
+            cameraEffectSoundPtr = &gCameraEffectSounds;
+            if ((*cameraEffectSoundPtr) != 0) {
+                stop_sound((*cameraEffectSoundPtr));
+                (*cameraEffectSoundPtr) = 0;
             }
             play_indexed_sound(&gCameraPos, 0x23);
         }

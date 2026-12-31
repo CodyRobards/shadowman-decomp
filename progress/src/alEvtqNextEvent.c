@@ -17,23 +17,28 @@ s32 alUnlink(void *);                           /* extern */
 s32 copy_bytes(void *, s16 *, s32);      /* extern */
 s32 set_interrupt_mask(s32);                             /* extern */
 
-s32 alEvtqNextEvent(void *arg0, s16 *arg1) {
-    s32 temp_s2;
-    s32 var_s0;
-    void *temp_s0;
+/**
+ * With interrupts masked, takes the event queue's head event (at +0x8), unlinks it, copies its 16-byte
+ * payload at +0xC into the caller's buffer, relinks it into the queue, and returns its word at +0x8.
+ * An empty queue writes -1 into the buffer and returns 0.
+ */
+s32 alEvtqNextEvent(void *evtq, s16 *event) {
+    s32 savedMask;
+    s32 result;
+    void *headEvent;
 
-    temp_s2 = set_interrupt_mask(1);
-    temp_s0 = (*(void **)((s8 *)arg0 + 8));
-    if (temp_s0 != NULL) {
-        alUnlink(temp_s0);
-        copy_bytes(temp_s0 + 0xC, arg1, 0x10);
-        alLink(temp_s0, arg0);
-        var_s0 = (*(s32 *)((s8 *)temp_s0 + 8));
+    savedMask = set_interrupt_mask(1);
+    headEvent = (*(void **)((s8 *)evtq + 8));
+    if (headEvent != NULL) {
+        alUnlink(headEvent);
+        copy_bytes(headEvent + 0xC, event, 0x10);
+        alLink(headEvent, evtq);
+        result = (*(s32 *)((s8 *)headEvent + 8));
     } else {
-        *arg1 = -1;
-        var_s0 = 0;
+        *event = -1;
+        result = 0;
     }
-    set_interrupt_mask(temp_s2);
-    return var_s0;
+    set_interrupt_mask(savedMask);
+    return result;
 }
 

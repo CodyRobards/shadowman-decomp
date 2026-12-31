@@ -15,15 +15,20 @@ typedef s32 M2C_UNK32;
 void *memBlockAllocZeroed(s32, M2C_UNK, M2C_UNK);         /* extern */
 M2C_UNK load_stream_entries(s32, s16, void *);            /* extern */
 
-void allocate_and_load_stream_entries(s32 arg0, s16 arg1, void **arg2) {
-    void *temp_a2;
-    void *temp_v0;
+/**
+ * Allocates an 8-byte entry-table header and an entryCount-sized array of 12-byte stream entries,
+ * stores the count and array pointer in the header, writes the header into the streamed entry's table
+ * slot, and loads the entries from the stream reader.
+ */
+void allocate_and_load_stream_entries(s32 reader, s16 entryCount, void **entryTableSlot) {
+    void *entries;
+    void *header;
 
-    temp_v0 = memBlockAllocZeroed(8, 2, 0);
-    *arg2 = temp_v0;
-    temp_a2 = memBlockAllocZeroed(arg1 * 0xC, 2, 0);
-    M2C_FIELD(temp_v0, s16 *, 0) = arg1;
-    M2C_FIELD(temp_v0, void **, 4) = temp_a2;
-    load_stream_entries(arg0, arg1, temp_a2);
+    header = memBlockAllocZeroed(8, 2, 0);
+    *entryTableSlot = header;
+    entries = memBlockAllocZeroed(entryCount * 0xC, 2, 0);
+    M2C_FIELD(header, s16 *, 0) = entryCount;
+    M2C_FIELD(header, void **, 4) = entries;
+    load_stream_entries(reader, entryCount, entries);
 }
 

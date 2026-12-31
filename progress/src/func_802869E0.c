@@ -54,7 +54,7 @@ void func_8010D13C(Boss *, void *, void *);
 void func_8010D1A0(Boss *);
 void *pick_random_candidate_entry(Boss *, void **, s32);
 void func_8010D9EC(Anim *, Boss *);
-void func_8010E7D8(Boss *, void *);
+void turn_actor_body_yaw_clamped(Boss *, void *);
 void update_object_rotation_matrix(Obj *);
 s32 flag_is_set(s32);
 u8 refresh_actor_line_of_sight_if_due(void);
@@ -229,7 +229,7 @@ void func_802869E0(void)
         set_actor_state(2);
         break;
     }
-    func_8010E7D8(gCurrentScriptActor, D_80034B4C);
+    turn_actor_body_yaw_clamped(gCurrentScriptActor, D_80034B4C);
     advance_actor_body_along_vector(gActor, gCurrentScriptActor);
     D_8004EC88[0] = NULL;
     D_8004EC88[1] = NULL;

@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80115670(M2C_UNK, M2C_UNK *);          /* extern */
+M2C_UNK read_s32_from_cartridge_rom(M2C_UNK, M2C_UNK *);          /* extern */
 
 void func_801032CC(void) {
     M2C_UNK sp10;
 
-    func_80115670(0xC, &sp10);
+    read_s32_from_cartridge_rom(0xC, &sp10);
 }
 

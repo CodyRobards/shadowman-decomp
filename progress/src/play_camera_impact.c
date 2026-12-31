@@ -2,7 +2,7 @@
 typedef struct { u8 pad[0x1C]; u16 mode; } CameraMotionModeBits;
 void playSound(s32, void *, s32);
 void func_8022B090(void);
-void func_8022B588(void *);
+void receive_reply_is_zero(void *);
 void start_motion(void *, void *, s32, s32, s32, s32);
 void burst_actor(void *);
 s32 pick_random_impact_motion();
@@ -31,7 +31,7 @@ void play_camera_impact(void *impactPos, s32 kind, s32 focusIndex)
 {
     CameraMotionModeBits *motion;
 
-    func_8022B588(gSaveMenuState);
+    receive_reply_is_zero(gSaveMenuState);
     func_8022B090();
     if (gAltViewActive) {
         gAltViewActive = 0;

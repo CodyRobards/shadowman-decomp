@@ -27,7 +27,7 @@ extern void func_802D27D0(void);
 extern void smooth_camera_angles(void);
 extern void advance_mode4_camera_points(void);
 extern void refresh_view_camera_matrices(void *);
-extern void func_80263CB0(void *);
+extern void update_camera_mode4(void *);
 extern void calcAnglesToTarget(f32 *, f32 *, f32 *);
 extern f64 math_sin_double(f64);
 
@@ -35,7 +35,7 @@ extern f64 math_sin_double(f64);
  * Camera update selected by mode D_8007C2D0. Modes 1 and 3 aim the camera
  * at the target point table entry targetIndex (negating the computed
  * angles), mode 4 aims from pointA to pointB and copies pointA into the
- * camera position, mode 2 runs func_80263CB0 on the alternate camera
+ * camera position, mode 2 runs update_camera_mode4 on the alternate camera
  * struct, and mode 0 just runs the setup stages. Every mode ends by
  * handing a camera struct to refresh_view_camera_matrices. Afterwards the shake angle
  * at +0x24C is advanced by math_sin_double(phase) * amplitude twice (two
@@ -73,7 +73,7 @@ void dispatch_camera_update(void)
         break;
     case 2:
         camAlt = (SBF58 *)gMode4Camera;
-        func_80263CB0(camAlt);
+        update_camera_mode4(camAlt);
         refresh_view_camera_matrices(camAlt);
         break;
     case 3:

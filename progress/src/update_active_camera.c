@@ -4,7 +4,7 @@ void update_camera_mode0(void *);
 void func_802630C8(void *);
 void func_8026304C(void *);
 void dispatch_camera_update(void);
-void func_80263CB0(void *);
+void update_camera_mode4(void *);
 void update_camera_mode5(void *);
 void updateCameraShot(void *);
 void refresh_view_camera_matrices(void *);
@@ -63,7 +63,7 @@ Lcase3:
   dispatch_camera_update();
   goto Lskip;
 Lcase4:
-  func_80263CB0(&gMode4Camera);
+  update_camera_mode4(&gMode4Camera);
   refresh_view_camera_matrices(&gMode4Camera);
   goto Lskip;
 Lcase5:

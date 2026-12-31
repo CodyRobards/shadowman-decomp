@@ -135,7 +135,7 @@ extern Ent *D_8007B1A0;
 extern s16 D_8004EC26;
 extern u16 gType3FirstTableCount;
 extern u16 gType3SecondTableCount;
-extern Flags D_8004EC80;
+extern Flags gAreaEntrySlotClaimedFlags;
 extern Pair D_8004EC88;
 extern s32 D_800331B8;
 extern s32 D_80033620;
@@ -186,7 +186,7 @@ s16 find_nearest_reachable_node(Vec3 *, s32, s16);
 void func_8010BCF4(Ent *);
 void restart_script_actor_animation(Ent *, s32);
 u8 func_8010D988(void);
-void func_8010E7D8(Ent *, void *);
+void turn_actor_body_yaw_clamped(Ent *, void *);
 void advance_actor_body_along_vector(Player *, Ent *);
 
 void func_80282AB0(void) {
@@ -222,14 +222,14 @@ void func_80282AB0(void) {
     t->m48 = gType3SecondTableCount;
     t->m20 = *(f32 *) 0x214C68;
     D_8007B1A0 = t;
-    if (D_8004EC80.m3 == 0) {
+    if (gAreaEntrySlotClaimedFlags.m3 == 0) {
         if (D_8004EC26 == -1) {
             gBody->m1C = yaw_between_points(&gBody->m24, &gCameraPos);
             return;
         }
         t->m128 = 1;
         D_8007B1A0->m12C = 1200;
-        D_8004EC80.m3 = 1;
+        gAreaEntrySlotClaimedFlags.m3 = 1;
         func_8010D13C(D_8007B1A0, (char *) D_8007B1A0 + 0x74, &D_800331B8);
         D_8007B1A0->m28 = find_nearest_visible_node(&gBody->m24, 2000.0f);
         gActor->m44 &= ~0x40000;
@@ -402,7 +402,7 @@ void func_80282AB0(void) {
         set_actor_state(2);
         break;
     }
-    func_8010E7D8(D_8007B1A0, &D_800337F4);
+    turn_actor_body_yaw_clamped(D_8007B1A0, &D_800337F4);
     advance_actor_body_along_vector(gActor, D_8007B1A0);
     D_8004EC88.m0 = 0;
     D_8004EC88.m4 = 0;

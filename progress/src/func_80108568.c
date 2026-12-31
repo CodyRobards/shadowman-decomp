@@ -1,11 +1,11 @@
-extern char D_8004DB48[];
+extern char gSoundPlayerSlots[];
 void func_80108568(s32 arg0, void *arg1)
 {
   char *var_a0;
   s32 temp_v0;
   s32 var_a2;
   *((s32 *) (((char *) arg1) + 4)) = 0;
-  do { do { do { var_a0 = D_8004DB48; } while (0); } while (0); } while (0);
+  do { do { do { var_a0 = gSoundPlayerSlots; } while (0); } while (0); } while (0);
   var_a2 = 0;
   for (;;)
   {

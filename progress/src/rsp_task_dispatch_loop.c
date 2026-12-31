@@ -1,7 +1,7 @@
 extern s32 gRspTaskQueue;
 void func_80105CAC(void);
 void func_80105D30(void);
-void func_80105E18(void);
+void finish_or_requeue_yielded_sp_task(void);
 void func_80105EB0(void);
 void func_80105EE8(void *);
 void start_next_sp_task(void);
@@ -20,7 +20,7 @@ void rsp_task_dispatch_loop(void) {
     for (;;) {
         receiveMessage(&gRspTaskQueue, &message, 1);
         switch ((s32)message) {
-        case 1: func_80105E18(); break;
+        case 1: finish_or_requeue_yielded_sp_task(); break;
         case 0: func_80105EB0(); break;
         case 2: func_80105CAC(); break;
         case 3: func_80105D30(); break;

@@ -1,6 +1,6 @@
 s32 setMem();
 extern char D_8004EC20[];
-extern char D_8004EC80[];
+extern char gAreaEntrySlotClaimedFlags[];
 extern char D_8004ECB4[];
 extern char D_8004ED08[];
 extern char D_8004ED0C[];
@@ -11,7 +11,7 @@ void func_8010E86C(void)
   s32 var_v1;
   char *__base_D_8004EC80;
   s16 minus_one;
- do { var_v1 = 6; minus_one = -1; __base_D_8004EC80 = D_8004EC80; __base_D_8004EC20 = D_8004EC20; } while (0);
+ do { var_v1 = 6; minus_one = -1; __base_D_8004EC80 = gAreaEntrySlotClaimedFlags; __base_D_8004EC20 = D_8004EC20; } while (0);
   var_a0 = __base_D_8004EC20 + 0xC;
   do
   {

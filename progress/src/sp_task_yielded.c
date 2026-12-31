@@ -1,7 +1,7 @@
 /* adapted from similar verified C in osSpTaskYielded in PENNY RACERS (matched), with its names changed by decompdecomp */
-/* identical to func_80115C90 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to sp_task_yielded in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 u32 func_80115CE0();
-s32 func_80115C90(void *arg0)
+s32 sp_task_yielded(void *arg0)
 {
   s32 temp_a0;
   u32 temp_v0;

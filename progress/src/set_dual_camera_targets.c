@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80075180;
-extern M2C_UNK D_800751B0;
+extern M2C_UNK gMode4CameraPositionPlayer;
+extern M2C_UNK gMode4CameraTargetPlayer;
 
 void set_dual_camera_targets(s32 arg0, s32 arg1, s32 arg2, s32 arg3, f32 arg4, f32 arg5) {
     M2C_UNK *__base_D_800751B0;
     M2C_UNK *__base_D_80075180;
-    __base_D_80075180 = &D_80075180;
+    __base_D_80075180 = &gMode4CameraPositionPlayer;
     M2C_FIELD(__base_D_80075180, s32 *, 0x14) = arg0;
     M2C_FIELD(__base_D_80075180, s32 *, 0x10) = arg2;
-    __base_D_800751B0 = &D_800751B0;
+    __base_D_800751B0 = &gMode4CameraTargetPlayer;
     M2C_FIELD(__base_D_800751B0, s32 *, 0x14) = arg1;
     M2C_FIELD(__base_D_800751B0, s32 *, 0x10) = arg3;
     M2C_FIELD(__base_D_80075180, f32 *, 0xC) = arg4;

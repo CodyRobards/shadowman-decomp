@@ -3270,7 +3270,7 @@ void    alSynSetFXMix(ALSynth *s, ALVoice *voice, u8 fxmix);
 void    alSynSetPriority(ALSynth *s, ALVoice *voice, s16 priority);
 s16     alSynGetPriority(ALSynth *s, ALVoice *voice);
 
-ALFxRef *func_80113200(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
+ALFxRef *init_aux_bus_fx(ALSynth *s, s16 bus, ALSynConfig *c, ALHeap *hp);
 ALFxRef alSynGetFXRef(ALSynth *s, s16 bus, s16 index);
 void    alSynFreeFX(ALSynth *s, ALFxRef *fx);
 void    alSynSetFXParam(ALSynth *s, ALFxRef fx, s16 paramID, void *param);
@@ -4092,7 +4092,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_80112280(void *filter, s32 paramID, void *param);
+s32     al_mainbus_param(void *filter, s32 paramID, void *param);
 
 
 
@@ -4281,9 +4281,9 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
     alMainBusNew(synth->mainBus, sourceArray, config->maxPVoices);
 
     if (config->fxType != 0 ){
-        func_80113200(synth, 0, config, heap);
+        init_aux_bus_fx(synth, 0, config, heap);
     } else
-    	func_80112280(synth->mainBus, AL_FILTER_ADD_SOURCE, &synth->auxBus[0]);
+    	al_mainbus_param(synth->mainBus, AL_FILTER_ADD_SOURCE, &synth->auxBus[0]);
 
     synth->pFreeList.next = 0;
     synth->pFreeList.prev = 0;

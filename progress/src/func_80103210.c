@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK start_unpack_thread_and_alloc_buffers();                            /* extern */
 M2C_UNK init_sp_task_queue_and_thread();                            /* extern */
-M2C_UNK func_801061A0();                            /* extern */
+M2C_UNK init_secondary_thread();                            /* extern */
 M2C_UNK init_tlb_page_manager();                            /* extern */
 M2C_UNK init_audio_system();                            /* extern */
 M2C_UNK init_os_device_manager(M2C_UNK);                     /* extern */
@@ -31,7 +31,7 @@ void func_80103210(s32 arg0) {
     apply_vi_mode(&D_80027940);
     osViBlack(1);
     init_sp_task_queue_and_thread();
-    func_801061A0();
+    init_secondary_thread();
     init_tlb_page_manager();
     start_unpack_thread_and_alloc_buffers();
     init_audio_system();

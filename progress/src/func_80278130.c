@@ -100,7 +100,7 @@ void func_8010D9EC();
 void play_random_actor_anim_until_done();
 void play_script_actor_animation();
 s32 steer_actor_toward_goal();
-void func_8010E7D8();
+void turn_actor_body_yaw_clamped();
 void advance_actor_body_along_vector();
 
 extern s32 D_800458F0;
@@ -108,7 +108,7 @@ extern void *gCurrentLevel;
 extern void *gBody;
 extern u16 gType4FirstTableCount;
 extern u16 gType4SecondTableCount;
-extern u8 D_8004EC80[];
+extern u8 gAreaEntrySlotClaimedFlags[];
 extern s16 D_8004EC28;
 extern void *D_8004EC88[];
 extern u8 D_80031460[];
@@ -169,11 +169,11 @@ void func_80278130(void)
         ((ActorObj *)temp_v0)->field48 = gType4SecondTableCount;
         *(f32 *)((u8 *)temp_v0 + 0x20) = *(f32 *)0x214310;
         gActorObject4 = temp_v0;
-        if (D_8004EC80[4] == 0) {
+        if (gAreaEntrySlotClaimedFlags[4] == 0) {
             if (D_8004EC28 == -1) {
                 return;
             }
-            D_8004EC80[4] = 1;
+            gAreaEntrySlotClaimedFlags[4] = 1;
             func_8010D13C(temp_v0, (u8 *)temp_v0 + 0x74, D_80031460);
             gActor->flags &= ~0x10;
             gActor->flags &= 0xFFFBFFFF;
@@ -354,7 +354,7 @@ default_lbl:
             set_actor_state(2);
         }
 dispatch_end:
-        func_8010E7D8(gActorObject4, D_8003188C);
+        turn_actor_body_yaw_clamped(gActorObject4, D_8003188C);
         advance_actor_body_along_vector(gActor, gActorObject4);
         D_8004EC88[0] = 0;
         D_8004EC88[1] = 0;

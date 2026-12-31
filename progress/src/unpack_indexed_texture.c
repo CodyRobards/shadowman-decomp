@@ -1,31 +1,36 @@
 extern s32 gTextureRollScratch;
-void unpack_indexed_texture(void *arg0)
+/**
+ * Unpacks a 4bpp indexed texture (width at +4, height at +5, packed pixel pointer at +0xC) to one byte
+ * per pixel in gTextureRollScratch, each packed byte becoming its high then low nibble; the
+ * rotate_indexed_texture_* helpers then rotate the unpacked pixels.
+ */
+void unpack_indexed_texture(void *texture)
 {
-  u32 temp_lo;
-  u32 var_a1;
-  u32 var_a2;
-  u32 var_v1;
-  u8 temp_a0;
-  var_v1 = (*((u8 *) (((char *) arg0) + 5))); temp_lo = var_v1 * (*((u8 *) (((char *) arg0) + 4)));
-  var_a2 = 0;
-  if (temp_lo != 0)
+  u32 pixelCount;
+  u32 col;
+  u32 rowOffset;
+  u32 height;
+  u8 packedPixel;
+  height = (*((u8 *) (((char *) texture) + 5))); pixelCount = height * (*((u8 *) (((char *) texture) + 4)));
+  rowOffset = 0;
+  if (pixelCount != 0)
   {
     do
     {
-      var_a1 = 0;
-      if ((*((u8 *) (((char *) arg0) + 4))) != 0)
+      col = 0;
+      if ((*((u8 *) (((char *) texture) + 4))) != 0)
       {
         do
         {
-          temp_a0 = *((u8 *) ((*((s32 *) (0xC + ((char *) arg0)))) + ((var_a2 + var_a1) >> 1)));
-          *((s8 *) ((gTextureRollScratch + var_a2) + var_a1)) = (s8) (temp_a0 >> 4);
-          *((s8 *) (((char *) ((gTextureRollScratch + var_a2) + var_a1)) + 1)) = (s8) (temp_a0 & 0xF);
-          var_a1 += 2;
+          packedPixel = *((u8 *) ((*((s32 *) (0xC + ((char *) texture)))) + ((rowOffset + col) >> 1)));
+          *((s8 *) ((gTextureRollScratch + rowOffset) + col)) = (s8) (packedPixel >> 4);
+          *((s8 *) (((char *) ((gTextureRollScratch + rowOffset) + col)) + 1)) = (s8) (packedPixel & 0xF);
+          col += 2;
         }
-        while (var_a1 < ((u8) (*((u8 *) (((char *) arg0) + 4)))));
+        while (col < ((u8) (*((u8 *) (((char *) texture) + 4)))));
       }
-      var_a2 += *((u8 *) (((char *) arg0) + 4));
+      rowOffset += *((u8 *) (((char *) texture) + 4));
     }
-    while (var_a2 < temp_lo);
+    while (rowOffset < pixelCount);
   }
 }

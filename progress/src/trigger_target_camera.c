@@ -25,7 +25,7 @@ extern f32 sqrtf(f32, f32);
 extern f32 fabsf(f32);
 extern f64 atan2_double_value(f64, f64);
 extern void func_8022B090(void);
-extern s32 func_8022B588(void *);
+extern s32 receive_reply_is_zero(void *);
 extern void update_object_rotation_matrix(void *);
 extern void evaluate_animation_set(void *, void *);
 extern void update_active_camera(void);
@@ -88,7 +88,7 @@ void trigger_target_camera(Arg802C1034 *arg0) {
     if (yawDiff < gAimConeHalfAngle || fullTurn - gAimConeHalfAngle < yawDiff) {
         gCameraTargetFound = 1;
         D_8007BE78 = arg0;
-        func_8022B588(gSaveMenuState);
+        receive_reply_is_zero(gSaveMenuState);
         func_8022B090();
         if (gCameraTargetActorId == 0x220) {
             cam->rotY = o->rotY - *(f32 *)0x218294;

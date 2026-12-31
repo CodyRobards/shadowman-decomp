@@ -7,7 +7,7 @@ extern struct { u8 v; } gAreaId;
 extern s32 gLevelId;
 extern s32 gNextLevelId;
 extern void func_80109D80(s32);
-extern void func_80275FB8(void);
+extern void reset_level_entry_flags(void);
 extern void func_80251E40(void);
 extern void wait_for_pending_model_loads(void);
 extern void func_802D18FC(void);
@@ -32,7 +32,7 @@ void process_pending_level_transition(s32 pendingIndex)
         entry = table + pendingIndex;
         gAreaId = entry->areaId;
         if (entry->levelId == gLevelId) {
-            func_80275FB8();
+            reset_level_entry_flags();
             if (gLevelId == 10) {
                 func_80251E40();
             }

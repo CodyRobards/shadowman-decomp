@@ -33,7 +33,7 @@ s32 receiveMessage(void *, void *, s32);
 void func_801085C4(void *);
 void func_8010830C(void *);
 void func_80108568(void *, void *);
-s32 func_801084D0(void *, void *, s32);
+s32 find_and_retune_playing_sound(void *, void *, s32);
 s32 start_sound_in_slot_and_find_next_free(void *, void *, s32, s8);
 
 /**
@@ -126,7 +126,7 @@ void update_sound_player(void) {
             func_80108568(soundPlayer, message);
             break;
         case 6:
-            freeSlot = func_801084D0(soundPlayer, message, freeSlot);
+            freeSlot = find_and_retune_playing_sound(soundPlayer, message, freeSlot);
             break;
         case 2:
             freeSlot = start_sound_in_slot_and_find_next_free(soundPlayer, message, freeSlot, 1);

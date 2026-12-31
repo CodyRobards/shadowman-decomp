@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_80105D98();
+s32 complete_sp_task();
 extern char gSpTaskState[];
 
 typedef struct { unsigned char pad[4]; void * value; } __repair_field_4;
@@ -22,6 +22,6 @@ void func_80105EB0(void) {
     temp_a0 = ((__repair_field_4 *)gSpTaskState)->value;
     ((__repair_field_4 *)gSpTaskState)->value = NULL;
     M2C_FIELD(temp_a0, s32 *, 0x10) &= ~2;
-    func_80105D98(temp_a0);
+    complete_sp_task(temp_a0);
 }
 

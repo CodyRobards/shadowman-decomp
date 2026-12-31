@@ -3,7 +3,7 @@ s32 stop_sound(s32);
 s32 waitPiDmaDone();
 s32 flush_menu_backdrop_cache();
 s32 func_8022B090();
-s32 func_8022B588(s32 *);
+s32 receive_reply_is_zero(s32 *);
 s32 load_relocated_archive_entry(s32 *, s32, s32);
 void set_menu_entry_count(s32, s32);
 s32 set_menu_level_mode();
@@ -51,7 +51,7 @@ typedef struct { s16 id; u8 icon; u8 flags; s16 detailType; s16 count; const cha
 /**
  * Prepares the menu screen when it opens: it runs invoke_callback_on_flagged_objects over the
  * flagged node list and waits for the PI DMA, sends the save-menu messages
- * (func_8022B588 plus func_8022B090), stops the three sound-id pairs
+ * (receive_reply_is_zero plus func_8022B090), stops the three sound-id pairs
  * (gEmitterSounds, gCameraEffectSounds and D_80075500), and requests the
  * menu's assets. It then refreshes menu state for the current level: the level
  * mode via set_menu_level_mode, entry counts from the game state via
@@ -70,7 +70,7 @@ void init_menu_screen(void)
     invoke_callback_on_flagged_objects(gDefaultListHead, 0x10, &D_109620);
     waitPiDmaDone();
     D_8004DF42 = 0;
-    func_8022B588(&gSaveMenuState);
+    receive_reply_is_zero(&gSaveMenuState);
     func_8022B090();
     /* record 3's flags byte */
     if (D_80075F4C != 0) {
