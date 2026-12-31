@@ -10,37 +10,30 @@ typedef struct ListHead {
     Node *head;
 } ListHead;
 
-extern ListHead gHeapBlockHead;
+extern ListHead D_8004AD78;
 s32 memBlockAppend(void *, s32);
 
-/**
- * Removes the heap block with the given id from the allocated doubly-linked list
- * (gHeapBlockHead.head): if the block's flags have bit 4 set it is left in place, otherwise it is
- * unlinked, its prev/next are cleared, and it is appended to the free list headed by
- * gHeapBlockHead.val via memBlockAppend. Returns 0 when the block was found either way, or -1 when no
- * block has that id. Called by memBlockFree, which coalesces the heap on success.
- */
-s32 unlink_heap_block_by_id(s32 id) {
-    ListHead *listHead = &gHeapBlockHead;
-    Node *node = listHead->head;
+s32 func_80103AFC(s32 id) {
+    ListHead *h = &D_8004AD78;
+    Node *n = h->head;
 
-    while (node != NULL) {
-        if (node->id == id) {
-            if (!(node->flags & 4)) {
-                if (node->prev != NULL) {
-                    *node->prev = node->next;
+    while (n != NULL) {
+        if (n->id == id) {
+            if (!(n->flags & 4)) {
+                if (n->prev != NULL) {
+                    *n->prev = n->next;
                 }
-                if (node->next != NULL) {
-                    node->next->prev = node->prev;
+                if (n->next != NULL) {
+                    n->next->prev = n->prev;
                 }
-                node->prev = NULL;
-                node->next = NULL;
-                memBlockAppend(node, gHeapBlockHead.val);
+                n->prev = NULL;
+                n->next = NULL;
+                memBlockAppend(n, D_8004AD78.val);
                 return 0;
             }
             return 0;
         }
-        node = node->next;
+        n = n->next;
     }
     return -1;
 }
